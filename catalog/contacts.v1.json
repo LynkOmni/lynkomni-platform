@@ -117,6 +117,24 @@
    "reply": "person"
   },
   {
+   "address": "lawenforcement@cruxomni.com",
+   "shown_on": "/legal/law-enforcement",
+   "lands_in": "company, law enforcement requests: checked against the law, logged, never answered without proper legal paperwork",
+   "reply": "person"
+  },
+  {
+   "address": "copyright@cruxomni.com",
+   "shown_on": "/legal/copyright",
+   "lands_in": "company, copyright and trademark notices about content on LynkOmni",
+   "reply": "person"
+  },
+  {
+   "address": "dpo@cruxomni.com",
+   "shown_on": "/legal/privacy",
+   "lands_in": "company, the data protection officer",
+   "reply": "person"
+  },
+  {
    "address": "compliance@cruxomni.com",
    "shown_on": "/legal/compliance",
    "lands_in": "company",

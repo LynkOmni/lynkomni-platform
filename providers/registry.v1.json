@@ -3553,6 +3553,20 @@
    "why": "LynkReach (master blueprint 97) reports and submits pages through these free sources; only the domain owner can verify the domain, and section 5 builds everything ready for it",
    "when": "when the website goes live (about 15 minutes)",
    "status": "open"
+  },
+  {
+   "id": "company-email-additions",
+   "what": "In Google Workspace (admin.google.com, Directory, Groups), create three groups on cruxomni.com exactly as the other 28: lawenforcement@cruxomni.com (law enforcement requests), copyright@cruxomni.com (copyright and trademark notices) and dpo@cruxomni.com (the data protection officer). Members: marvin@cruxomni.com; who can post: anyone on the web; then tell Claude.",
+   "why": "Agreed on 28 November 2026; the contacts map and the legal pages already show them, so mail must reach a real group before the website goes live.",
+   "when": "before the website goes live (section 5)",
+   "status": "open"
+  },
+  {
+   "id": "sending-subdomains",
+   "what": "When the app goes online, set up the sending subdomains mail.lynkomni.com, news.lynkomni.com and in.lynkomni.com with the email-sending service (Claude writes the records; you add them in Squarespace DNS), so the 9 sending addresses and the 4 automatic patterns work.",
+   "why": "LynkOmni's system emails come from these subdomains, kept apart from the main mailboxes.",
+   "when": "when the app goes online",
+   "status": "open"
   }
  ],
  "reminder": {

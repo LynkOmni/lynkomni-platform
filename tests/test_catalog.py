@@ -63,7 +63,7 @@ class Catalog(unittest.TestCase):
 
 class Contacts(unittest.TestCase):
     def test_the_agreed_counts(self):
-        self.assertEqual(len(CONTACTS["inbound"]), 28)           # the 28 Google Groups (blueprint section 39)
+        self.assertEqual(len(CONTACTS["inbound"]), 31)           # the 28 Google Groups (blueprint section 39) and the 3 company addresses agreed on 28 November 2026
         self.assertEqual(len(CONTACTS["senders"]), 9)            # 8 on mail. and 1 on news.
         self.assertTrue(all(s["address"].endswith(("@mail.lynkomni.com", "@news.lynkomni.com")) for s in CONTACTS["senders"]))
 
