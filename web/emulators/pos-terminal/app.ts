@@ -200,7 +200,7 @@ PH.q.ownPrinter = true;                                                 // the t
 /** How the LynkAttend screens look on this terminal, and the door speaking the person's own language after the PIN. */
 const atLook = (): AtLook => ({ t, icon, clock: (ms) => clock(ms), money: (c) => formatMoney(c, "USD", locale()), online: S.online, partner: !S.realUser, mayManage: S.role === "owner" || S.role === "manager" });
 const SPEAK = { t: (lang: string) => (k: string, vars: Record<string, string | number> = {}): string => (isTest() ? t(k, vars) : (PACKS[lang]?.texts[k] ?? EN[k] ?? k).replace(/\{(\w+)\}/g, (m, v: string) => (v in vars ? String(vars[v]) : m))),
-  dir: (lang: string): "ltr" | "rtl" => (S.lang === "xx-rtl" ? "rtl" : isTest() ? "ltr" : PACKS[lang]?.dir ?? "ltr"), code: (lang: string): string => (isTest() ? "en" : lang) };
+  dir: (lang: string): "ltr" | "rtl" => (S.lang === "xx-rtl" ? "rtl" : isTest() ? "ltr" : PACKS[lang]?.dir ?? "ltr"), code: (lang: string): string => (isTest() ? "en" : lang), own: (): string => S.lang, native: (lang: string): string => PACKS[lang]?.native ?? lang };
 const phCtx = (): { online: boolean; redraw: () => void; language: string } => ({ online: S.online, redraw: draw, language: S.lang });
 /** How the LynkQueue screens look on this terminal: the ticket prints on the receipt printer, so it is not drawn on the screen too. */
 const quLook = (): QuLook => ({ ...atLook(), place: SHOP, powered: `<small class="pb">${esc(t("ppl_qu_powered", { brand: "LynkOmni" }))}</small>`, paper: false });

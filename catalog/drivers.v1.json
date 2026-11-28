@@ -1022,5 +1022,207 @@
   "not_connected",
   "overdue",
   "not_working"
- ]
+ ],
+ "came_in": [
+  "hardware",
+  "stand_in",
+  "by_hand",
+  "file",
+  "paper"
+ ],
+ "came_in_rule": "DRIVER UPDATE D59: every record a device writes says how it came in (contract version 21: the optional came_in on every event a device may write; an event without it was written before version 21 and is never rewritten). The ladder's first three steps write hardware, the stand-in writes stand_in, typing writes by_hand, and the last step writes file or paper with the intake it came from.",
+ "ladder_came_in": {
+  "hardware": "hardware",
+  "same_kind": "hardware",
+  "nearby_device": "hardware",
+  "stand_in": "stand_in",
+  "by_hand": "by_hand",
+  "file_or_paper": "file"
+ },
+ "by_hand": {
+  "rule": "D18 step 5: typing it by hand always needs a reason; a row that touches money or stock needs a second person's check, never the person who typed it; a door, gate or turnstile opens by hand only with a manager's or the owner's own PIN, recorded with a reason, and safety sensors and the emergency open always win (D24).",
+  "reasons": [
+   "hardware_down",
+   "no_stand_in",
+   "hardware_wrong",
+   "other"
+  ],
+  "pin_kinds": [
+   "door_access",
+   "gate_controller",
+   "turnstile"
+  ],
+  "pin_roles": [
+   "owner",
+   "manager"
+  ],
+  "never": [
+   "card_reader",
+   "fiscal_device",
+   "ballot_scanner",
+   "security_key",
+   "relay_board",
+   "backup_power",
+   "condition_sensor",
+   "mesh_relay"
+  ]
+ },
+ "no_shortcut": {
+  "rule": "D24: money and law never take a shortcut.",
+  "card_reader": "other_payment_ways",
+  "fiscal_device": "country_rule",
+  "ballot_scanner": "election_paper_process",
+  "security_key": "another_registered_way",
+  "condition_sensor": "reading_missing",
+  "relay_board": "switch_by_itself",
+  "backup_power": "power_unit_only",
+  "mesh_relay": "cloud_when_online",
+  "door_access": "by_hand_with_pin",
+  "gate_controller": "by_hand_with_pin",
+  "turnstile": "by_hand_with_pin",
+  "alarm_panel": "panel_by_itself"
+ },
+ "touches": {
+  "rule": "What the rows a kind records touch: money and stock rows need a second person's check, by hand or from a file (D18, D20, D21).",
+  "barcode_scanner": [
+   "stock"
+  ],
+  "scale": [
+   "money",
+   "stock"
+  ],
+  "weighbridge": [
+   "money"
+  ],
+  "pump_controller": [
+   "money",
+   "stock"
+  ],
+  "tank_gauge": [
+   "stock"
+  ],
+  "ev_charger": [
+   "money"
+  ],
+  "utility_meter": [
+   "money"
+  ],
+  "cash_drawer": [
+   "money"
+  ],
+  "cash_acceptor": [
+   "money"
+  ]
+ },
+ "files": {
+  "rule": "D19, D20: a file, photo or paper form goes through LynkFiles; its type is read from its bytes (never its name) and programs and archives are refused; each gets a check report and nothing joins while the report shows an error; accepted rows become the same events the hardware writes, marked file or paper with the intake and who sent it; offline it waits sealed and shows the five states. Rows hold whole numbers only (D69).",
+  "max_bytes": 26214400,
+  "types": {
+   "count_file": [
+    "csv",
+    "json"
+   ],
+   "clock_export": [
+    "csv",
+    "json"
+   ],
+   "trip_file": [
+    "csv",
+    "json"
+   ],
+   "clip_file": [
+    "mp4"
+   ],
+   "ticket_photo": [
+    "png",
+    "jpeg",
+    "webp",
+    "pdf"
+   ],
+   "reading_photo": [
+    "png",
+    "jpeg",
+    "webp",
+    "pdf"
+   ],
+   "seal_photo": [
+    "png",
+    "jpeg",
+    "webp",
+    "pdf"
+   ],
+   "paper_log": [
+    "png",
+    "jpeg",
+    "webp",
+    "pdf"
+   ]
+  },
+  "photo_types": [
+   "png",
+   "jpeg",
+   "webp",
+   "pdf"
+  ],
+  "refused": [
+   "program",
+   "archive",
+   "unknown"
+  ],
+  "rows_from_photo": "typed by a person from the photo, kept with it (D21)",
+  "states": [
+   "queued",
+   "sent",
+   "accepted",
+   "confirmed",
+   "failed"
+  ]
+ },
+ "paper_forms": {
+  "rule": "D21: for long outages LynkFiles prints paper forms in the person's language; a photo of the filled form is kept with the rows typed from it, and money and stock rows need a second person's check.",
+  "attendance_sheet": [
+   "fingerprint_reader"
+  ],
+  "stock_count_sheet": [
+   "barcode_scanner",
+   "scale"
+  ],
+  "meter_readings": [
+   "utility_meter",
+   "tank_gauge",
+   "pump_controller",
+   "ev_charger",
+   "weighbridge"
+  ],
+  "gate_log": [
+   "gate_controller",
+   "tag_reader",
+   "turnstile",
+   "plate_camera",
+   "alarm_panel"
+  ],
+  "visitor_log": [
+   "door_access"
+  ]
+ },
+ "memory": {
+  "rule": "D22, D66: hardware that kept its own memory (a fingerprint clock, tracker or recorder) is read when it comes back; each record joins once by device and sequence number, so nothing is counted twice even if a file was sent too.",
+  "kinds": [
+   "fingerprint_reader",
+   "vehicle_tracker",
+   "obd_plug",
+   "satellite_tracker",
+   "video_recorder",
+   "tag_reader",
+   "e_seal"
+  ]
+ },
+ "receipts_without_paper": {
+  "rule": "D23: with no printer the receipt shows on screen as a code, or goes by message or email when the customer asks; a receipt is never lost because paper ran out.",
+  "ways": [
+   "screen_code",
+   "message",
+   "email"
+  ]
+ }
 }

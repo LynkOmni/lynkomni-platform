@@ -188,3 +188,6 @@
 .crumbs .crumb-menu li::before { content: none; }
 .crumbs .crumb-head { margin: 0 0 4px; color: var(--text-secondary); font-size: 12px; }
 .crumbs .crumb-copy { margin-block-start: 6px; min-block-size: var(--touch-target); white-space: normal; overflow-wrap: anywhere; }
+/* The door speaks the person's language: a small line says which, with one button back to the device's own (owner 2026-11-28) */
+.ph-langline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; font-size: var(--text-12); color: var(--text-secondary); }
+.ph-langline button { min-block-size: 44px; }

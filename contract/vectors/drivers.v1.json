@@ -1656,5 +1656,6125 @@
    "overdue",
    "broken"
   ]
- }
+ },
+ "ladder_walk": [
+  {
+   "role": "receipt_printer",
+   "have": {},
+   "step": {
+    "role": "receipt_printer",
+    "kind": "receipt_printer",
+    "step": "stand_in",
+    "came_in": "stand_in",
+    "needs": [],
+    "stand_in": "screen_receipt",
+    "rule": null
+   }
+  },
+  {
+   "role": "receipt_printer",
+   "have": {
+    "hardware": true
+   },
+   "step": {
+    "role": "receipt_printer",
+    "kind": "receipt_printer",
+    "step": "hardware",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "receipt_printer",
+   "have": {
+    "same_kind": true
+   },
+   "step": {
+    "role": "receipt_printer",
+    "kind": "receipt_printer",
+    "step": "same_kind",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "receipt_printer",
+   "have": {
+    "nearby_device": true
+   },
+   "step": {
+    "role": "receipt_printer",
+    "kind": "receipt_printer",
+    "step": "nearby_device",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "receipt_printer",
+   "have": {
+    "stand_in": false
+   },
+   "step": {
+    "role": "receipt_printer",
+    "kind": "receipt_printer",
+    "step": "by_hand",
+    "came_in": "by_hand",
+    "needs": [
+     "reason"
+    ],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "receipt_printer",
+   "have": {
+    "stand_in": false,
+    "by_hand": false
+   },
+   "step": {
+    "role": "receipt_printer",
+    "kind": "receipt_printer",
+    "step": null,
+    "came_in": null,
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "ticket_printer",
+   "have": {},
+   "step": {
+    "role": "ticket_printer",
+    "kind": "receipt_printer",
+    "step": "stand_in",
+    "came_in": "stand_in",
+    "needs": [],
+    "stand_in": "ticket_on_screen",
+    "rule": null
+   }
+  },
+  {
+   "role": "ticket_printer",
+   "have": {
+    "hardware": true
+   },
+   "step": {
+    "role": "ticket_printer",
+    "kind": "receipt_printer",
+    "step": "hardware",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "ticket_printer",
+   "have": {
+    "same_kind": true
+   },
+   "step": {
+    "role": "ticket_printer",
+    "kind": "receipt_printer",
+    "step": "same_kind",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "ticket_printer",
+   "have": {
+    "nearby_device": true
+   },
+   "step": {
+    "role": "ticket_printer",
+    "kind": "receipt_printer",
+    "step": "nearby_device",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "ticket_printer",
+   "have": {
+    "stand_in": false
+   },
+   "step": {
+    "role": "ticket_printer",
+    "kind": "receipt_printer",
+    "step": "by_hand",
+    "came_in": "by_hand",
+    "needs": [
+     "reason"
+    ],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "ticket_printer",
+   "have": {
+    "stand_in": false,
+    "by_hand": false
+   },
+   "step": {
+    "role": "ticket_printer",
+    "kind": "receipt_printer",
+    "step": null,
+    "came_in": null,
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "kitchen_printer",
+   "have": {},
+   "step": {
+    "role": "kitchen_printer",
+    "kind": "receipt_printer",
+    "step": "stand_in",
+    "came_in": "stand_in",
+    "needs": [],
+    "stand_in": "kitchen_ticket",
+    "rule": null
+   }
+  },
+  {
+   "role": "kitchen_printer",
+   "have": {
+    "hardware": true
+   },
+   "step": {
+    "role": "kitchen_printer",
+    "kind": "receipt_printer",
+    "step": "hardware",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "kitchen_printer",
+   "have": {
+    "same_kind": true
+   },
+   "step": {
+    "role": "kitchen_printer",
+    "kind": "receipt_printer",
+    "step": "same_kind",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "kitchen_printer",
+   "have": {
+    "nearby_device": true
+   },
+   "step": {
+    "role": "kitchen_printer",
+    "kind": "receipt_printer",
+    "step": "nearby_device",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "kitchen_printer",
+   "have": {
+    "stand_in": false
+   },
+   "step": {
+    "role": "kitchen_printer",
+    "kind": "receipt_printer",
+    "step": "by_hand",
+    "came_in": "by_hand",
+    "needs": [
+     "reason"
+    ],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "kitchen_printer",
+   "have": {
+    "stand_in": false,
+    "by_hand": false
+   },
+   "step": {
+    "role": "kitchen_printer",
+    "kind": "receipt_printer",
+    "step": null,
+    "came_in": null,
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "label_printer",
+   "have": {},
+   "step": {
+    "role": "label_printer",
+    "kind": "label_printer",
+    "step": "stand_in",
+    "came_in": "stand_in",
+    "needs": [],
+    "stand_in": "pdf_labels",
+    "rule": null
+   }
+  },
+  {
+   "role": "label_printer",
+   "have": {
+    "hardware": true
+   },
+   "step": {
+    "role": "label_printer",
+    "kind": "label_printer",
+    "step": "hardware",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "label_printer",
+   "have": {
+    "same_kind": true
+   },
+   "step": {
+    "role": "label_printer",
+    "kind": "label_printer",
+    "step": "same_kind",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "label_printer",
+   "have": {
+    "nearby_device": true
+   },
+   "step": {
+    "role": "label_printer",
+    "kind": "label_printer",
+    "step": "nearby_device",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "label_printer",
+   "have": {
+    "stand_in": false
+   },
+   "step": {
+    "role": "label_printer",
+    "kind": "label_printer",
+    "step": "by_hand",
+    "came_in": "by_hand",
+    "needs": [
+     "reason"
+    ],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "label_printer",
+   "have": {
+    "stand_in": false,
+    "by_hand": false
+   },
+   "step": {
+    "role": "label_printer",
+    "kind": "label_printer",
+    "step": null,
+    "came_in": null,
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "scanner",
+   "have": {},
+   "step": {
+    "role": "scanner",
+    "kind": "barcode_scanner",
+    "step": "stand_in",
+    "came_in": "stand_in",
+    "needs": [],
+    "stand_in": "camera_scanner",
+    "rule": null
+   }
+  },
+  {
+   "role": "scanner",
+   "have": {
+    "hardware": true
+   },
+   "step": {
+    "role": "scanner",
+    "kind": "barcode_scanner",
+    "step": "hardware",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "scanner",
+   "have": {
+    "same_kind": true
+   },
+   "step": {
+    "role": "scanner",
+    "kind": "barcode_scanner",
+    "step": "same_kind",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "scanner",
+   "have": {
+    "nearby_device": true
+   },
+   "step": {
+    "role": "scanner",
+    "kind": "barcode_scanner",
+    "step": "nearby_device",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "scanner",
+   "have": {
+    "stand_in": false
+   },
+   "step": {
+    "role": "scanner",
+    "kind": "barcode_scanner",
+    "step": "by_hand",
+    "came_in": "by_hand",
+    "needs": [
+     "reason",
+     "second_person"
+    ],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "scanner",
+   "have": {
+    "stand_in": false,
+    "by_hand": false
+   },
+   "step": {
+    "role": "scanner",
+    "kind": "barcode_scanner",
+    "step": "file_or_paper",
+    "came_in": "file",
+    "needs": [],
+    "stand_in": null,
+    "rule": null,
+    "file": "count_file",
+    "paper": "stock_count_sheet"
+   }
+  },
+  {
+   "role": "cash_drawer",
+   "have": {},
+   "step": {
+    "role": "cash_drawer",
+    "kind": "cash_drawer",
+    "step": "stand_in",
+    "came_in": "stand_in",
+    "needs": [],
+    "stand_in": "count_prompt",
+    "rule": null
+   }
+  },
+  {
+   "role": "cash_drawer",
+   "have": {
+    "hardware": true
+   },
+   "step": {
+    "role": "cash_drawer",
+    "kind": "cash_drawer",
+    "step": "hardware",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "cash_drawer",
+   "have": {
+    "same_kind": true
+   },
+   "step": {
+    "role": "cash_drawer",
+    "kind": "cash_drawer",
+    "step": "same_kind",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "cash_drawer",
+   "have": {
+    "nearby_device": true
+   },
+   "step": {
+    "role": "cash_drawer",
+    "kind": "cash_drawer",
+    "step": "nearby_device",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "cash_drawer",
+   "have": {
+    "stand_in": false
+   },
+   "step": {
+    "role": "cash_drawer",
+    "kind": "cash_drawer",
+    "step": "by_hand",
+    "came_in": "by_hand",
+    "needs": [
+     "reason",
+     "second_person"
+    ],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "cash_drawer",
+   "have": {
+    "stand_in": false,
+    "by_hand": false
+   },
+   "step": {
+    "role": "cash_drawer",
+    "kind": "cash_drawer",
+    "step": null,
+    "came_in": null,
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "scale",
+   "have": {},
+   "step": {
+    "role": "scale",
+    "kind": "scale",
+    "step": "stand_in",
+    "came_in": "stand_in",
+    "needs": [],
+    "stand_in": "typed_weight",
+    "rule": null
+   }
+  },
+  {
+   "role": "scale",
+   "have": {
+    "hardware": true
+   },
+   "step": {
+    "role": "scale",
+    "kind": "scale",
+    "step": "hardware",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "scale",
+   "have": {
+    "same_kind": true
+   },
+   "step": {
+    "role": "scale",
+    "kind": "scale",
+    "step": "same_kind",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "scale",
+   "have": {
+    "nearby_device": true
+   },
+   "step": {
+    "role": "scale",
+    "kind": "scale",
+    "step": "nearby_device",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "scale",
+   "have": {
+    "stand_in": false
+   },
+   "step": {
+    "role": "scale",
+    "kind": "scale",
+    "step": "by_hand",
+    "came_in": "by_hand",
+    "needs": [
+     "reason",
+     "second_person"
+    ],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "scale",
+   "have": {
+    "stand_in": false,
+    "by_hand": false
+   },
+   "step": {
+    "role": "scale",
+    "kind": "scale",
+    "step": "file_or_paper",
+    "came_in": "file",
+    "needs": [],
+    "stand_in": null,
+    "rule": null,
+    "file": "ticket_photo",
+    "paper": "stock_count_sheet"
+   }
+  },
+  {
+   "role": "card_reader",
+   "have": {},
+   "step": {
+    "role": "card_reader",
+    "kind": "card_reader",
+    "step": "stand_in",
+    "came_in": "stand_in",
+    "needs": [],
+    "stand_in": "tap_to_pay",
+    "rule": "other_payment_ways"
+   }
+  },
+  {
+   "role": "card_reader",
+   "have": {
+    "hardware": true
+   },
+   "step": {
+    "role": "card_reader",
+    "kind": "card_reader",
+    "step": "hardware",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": "other_payment_ways"
+   }
+  },
+  {
+   "role": "card_reader",
+   "have": {
+    "same_kind": true
+   },
+   "step": {
+    "role": "card_reader",
+    "kind": "card_reader",
+    "step": "same_kind",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": "other_payment_ways"
+   }
+  },
+  {
+   "role": "card_reader",
+   "have": {
+    "nearby_device": true
+   },
+   "step": {
+    "role": "card_reader",
+    "kind": "card_reader",
+    "step": "nearby_device",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": "other_payment_ways"
+   }
+  },
+  {
+   "role": "card_reader",
+   "have": {
+    "stand_in": false
+   },
+   "step": {
+    "role": "card_reader",
+    "kind": "card_reader",
+    "step": null,
+    "came_in": null,
+    "needs": [],
+    "stand_in": null,
+    "rule": "other_payment_ways"
+   }
+  },
+  {
+   "role": "card_reader",
+   "have": {
+    "stand_in": false,
+    "by_hand": false
+   },
+   "step": {
+    "role": "card_reader",
+    "kind": "card_reader",
+    "step": null,
+    "came_in": null,
+    "needs": [],
+    "stand_in": null,
+    "rule": "other_payment_ways"
+   }
+  },
+  {
+   "role": "fingerprint_reader",
+   "have": {},
+   "step": {
+    "role": "fingerprint_reader",
+    "kind": "fingerprint_reader",
+    "step": "stand_in",
+    "came_in": "stand_in",
+    "needs": [],
+    "stand_in": "idcn_entry",
+    "rule": null
+   }
+  },
+  {
+   "role": "fingerprint_reader",
+   "have": {
+    "hardware": true
+   },
+   "step": {
+    "role": "fingerprint_reader",
+    "kind": "fingerprint_reader",
+    "step": "hardware",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "fingerprint_reader",
+   "have": {
+    "same_kind": true
+   },
+   "step": {
+    "role": "fingerprint_reader",
+    "kind": "fingerprint_reader",
+    "step": "same_kind",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "fingerprint_reader",
+   "have": {
+    "nearby_device": true
+   },
+   "step": {
+    "role": "fingerprint_reader",
+    "kind": "fingerprint_reader",
+    "step": "nearby_device",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "fingerprint_reader",
+   "have": {
+    "stand_in": false
+   },
+   "step": {
+    "role": "fingerprint_reader",
+    "kind": "fingerprint_reader",
+    "step": "by_hand",
+    "came_in": "by_hand",
+    "needs": [
+     "reason"
+    ],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "fingerprint_reader",
+   "have": {
+    "stand_in": false,
+    "by_hand": false
+   },
+   "step": {
+    "role": "fingerprint_reader",
+    "kind": "fingerprint_reader",
+    "step": "file_or_paper",
+    "came_in": "file",
+    "needs": [],
+    "stand_in": null,
+    "rule": null,
+    "file": "clock_export",
+    "paper": "attendance_sheet"
+   }
+  },
+  {
+   "role": "pager",
+   "have": {},
+   "step": {
+    "role": "pager",
+    "kind": "pager_base",
+    "step": "stand_in",
+    "came_in": "stand_in",
+    "needs": [],
+    "stand_in": "phone_message",
+    "rule": null
+   }
+  },
+  {
+   "role": "pager",
+   "have": {
+    "hardware": true
+   },
+   "step": {
+    "role": "pager",
+    "kind": "pager_base",
+    "step": "hardware",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "pager",
+   "have": {
+    "same_kind": true
+   },
+   "step": {
+    "role": "pager",
+    "kind": "pager_base",
+    "step": "same_kind",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "pager",
+   "have": {
+    "nearby_device": true
+   },
+   "step": {
+    "role": "pager",
+    "kind": "pager_base",
+    "step": "nearby_device",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "pager",
+   "have": {
+    "stand_in": false
+   },
+   "step": {
+    "role": "pager",
+    "kind": "pager_base",
+    "step": "by_hand",
+    "came_in": "by_hand",
+    "needs": [
+     "reason"
+    ],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "pager",
+   "have": {
+    "stand_in": false,
+    "by_hand": false
+   },
+   "step": {
+    "role": "pager",
+    "kind": "pager_base",
+    "step": null,
+    "came_in": null,
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "camera",
+   "have": {},
+   "step": {
+    "role": "camera",
+    "kind": "camera",
+    "step": "stand_in",
+    "came_in": "stand_in",
+    "needs": [],
+    "stand_in": "phone_camera",
+    "rule": null
+   }
+  },
+  {
+   "role": "camera",
+   "have": {
+    "hardware": true
+   },
+   "step": {
+    "role": "camera",
+    "kind": "camera",
+    "step": "hardware",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "camera",
+   "have": {
+    "same_kind": true
+   },
+   "step": {
+    "role": "camera",
+    "kind": "camera",
+    "step": "same_kind",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "camera",
+   "have": {
+    "nearby_device": true
+   },
+   "step": {
+    "role": "camera",
+    "kind": "camera",
+    "step": "nearby_device",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "camera",
+   "have": {
+    "stand_in": false
+   },
+   "step": {
+    "role": "camera",
+    "kind": "camera",
+    "step": "by_hand",
+    "came_in": "by_hand",
+    "needs": [
+     "reason"
+    ],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "camera",
+   "have": {
+    "stand_in": false,
+    "by_hand": false
+   },
+   "step": {
+    "role": "camera",
+    "kind": "camera",
+    "step": "file_or_paper",
+    "came_in": "file",
+    "needs": [],
+    "stand_in": null,
+    "rule": null,
+    "file": "clip_file",
+    "paper": null
+   }
+  },
+  {
+   "role": "bump_bar",
+   "have": {},
+   "step": {
+    "role": "bump_bar",
+    "kind": "bump_bar",
+    "step": "stand_in",
+    "came_in": "stand_in",
+    "needs": [],
+    "stand_in": "on_screen_keys",
+    "rule": null
+   }
+  },
+  {
+   "role": "bump_bar",
+   "have": {
+    "hardware": true
+   },
+   "step": {
+    "role": "bump_bar",
+    "kind": "bump_bar",
+    "step": "hardware",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "bump_bar",
+   "have": {
+    "same_kind": true
+   },
+   "step": {
+    "role": "bump_bar",
+    "kind": "bump_bar",
+    "step": "same_kind",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "bump_bar",
+   "have": {
+    "nearby_device": true
+   },
+   "step": {
+    "role": "bump_bar",
+    "kind": "bump_bar",
+    "step": "nearby_device",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "bump_bar",
+   "have": {
+    "stand_in": false
+   },
+   "step": {
+    "role": "bump_bar",
+    "kind": "bump_bar",
+    "step": "by_hand",
+    "came_in": "by_hand",
+    "needs": [
+     "reason"
+    ],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "bump_bar",
+   "have": {
+    "stand_in": false,
+    "by_hand": false
+   },
+   "step": {
+    "role": "bump_bar",
+    "kind": "bump_bar",
+    "step": null,
+    "came_in": null,
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "speaker",
+   "have": {},
+   "step": {
+    "role": "speaker",
+    "kind": "speaker",
+    "step": "stand_in",
+    "came_in": "stand_in",
+    "needs": [],
+    "stand_in": "screen_text",
+    "rule": null
+   }
+  },
+  {
+   "role": "speaker",
+   "have": {
+    "hardware": true
+   },
+   "step": {
+    "role": "speaker",
+    "kind": "speaker",
+    "step": "hardware",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "speaker",
+   "have": {
+    "same_kind": true
+   },
+   "step": {
+    "role": "speaker",
+    "kind": "speaker",
+    "step": "same_kind",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "speaker",
+   "have": {
+    "nearby_device": true
+   },
+   "step": {
+    "role": "speaker",
+    "kind": "speaker",
+    "step": "nearby_device",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "speaker",
+   "have": {
+    "stand_in": false
+   },
+   "step": {
+    "role": "speaker",
+    "kind": "speaker",
+    "step": "by_hand",
+    "came_in": "by_hand",
+    "needs": [
+     "reason"
+    ],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "speaker",
+   "have": {
+    "stand_in": false,
+    "by_hand": false
+   },
+   "step": {
+    "role": "speaker",
+    "kind": "speaker",
+    "step": null,
+    "came_in": null,
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "feedback_buttons",
+   "have": {},
+   "step": {
+    "role": "feedback_buttons",
+    "kind": "feedback_buttons",
+    "step": "stand_in",
+    "came_in": "stand_in",
+    "needs": [],
+    "stand_in": "screen_rating",
+    "rule": null
+   }
+  },
+  {
+   "role": "feedback_buttons",
+   "have": {
+    "hardware": true
+   },
+   "step": {
+    "role": "feedback_buttons",
+    "kind": "feedback_buttons",
+    "step": "hardware",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "feedback_buttons",
+   "have": {
+    "same_kind": true
+   },
+   "step": {
+    "role": "feedback_buttons",
+    "kind": "feedback_buttons",
+    "step": "same_kind",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "feedback_buttons",
+   "have": {
+    "nearby_device": true
+   },
+   "step": {
+    "role": "feedback_buttons",
+    "kind": "feedback_buttons",
+    "step": "nearby_device",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "feedback_buttons",
+   "have": {
+    "stand_in": false
+   },
+   "step": {
+    "role": "feedback_buttons",
+    "kind": "feedback_buttons",
+    "step": "by_hand",
+    "came_in": "by_hand",
+    "needs": [
+     "reason"
+    ],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "feedback_buttons",
+   "have": {
+    "stand_in": false,
+    "by_hand": false
+   },
+   "step": {
+    "role": "feedback_buttons",
+    "kind": "feedback_buttons",
+    "step": null,
+    "came_in": null,
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "number_board",
+   "have": {},
+   "step": {
+    "role": "number_board",
+    "kind": "number_board",
+    "step": "stand_in",
+    "came_in": "stand_in",
+    "needs": [],
+    "stand_in": "screen_number",
+    "rule": null
+   }
+  },
+  {
+   "role": "number_board",
+   "have": {
+    "hardware": true
+   },
+   "step": {
+    "role": "number_board",
+    "kind": "number_board",
+    "step": "hardware",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "number_board",
+   "have": {
+    "same_kind": true
+   },
+   "step": {
+    "role": "number_board",
+    "kind": "number_board",
+    "step": "same_kind",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "number_board",
+   "have": {
+    "nearby_device": true
+   },
+   "step": {
+    "role": "number_board",
+    "kind": "number_board",
+    "step": "nearby_device",
+    "came_in": "hardware",
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "number_board",
+   "have": {
+    "stand_in": false
+   },
+   "step": {
+    "role": "number_board",
+    "kind": "number_board",
+    "step": "by_hand",
+    "came_in": "by_hand",
+    "needs": [
+     "reason"
+    ],
+    "stand_in": null,
+    "rule": null
+   }
+  },
+  {
+   "role": "number_board",
+   "have": {
+    "stand_in": false,
+    "by_hand": false
+   },
+   "step": {
+    "role": "number_board",
+    "kind": "number_board",
+    "step": null,
+    "came_in": null,
+    "needs": [],
+    "stand_in": null,
+    "rule": null
+   }
+  }
+ ],
+ "by_hand": [
+  {
+   "kind": "barcode_scanner",
+   "entry": {},
+   "problems": [
+    "reason_missing",
+    "second_person_missing"
+   ]
+  },
+  {
+   "kind": "barcode_scanner",
+   "entry": {
+    "reason": "hardware_down",
+    "by": "a"
+   },
+   "problems": [
+    "second_person_missing"
+   ]
+  },
+  {
+   "kind": "barcode_scanner",
+   "entry": {
+    "reason": "hardware_down",
+    "by": "a",
+    "checked_by": "a"
+   },
+   "problems": [
+    "second_person_is_same"
+   ]
+  },
+  {
+   "kind": "barcode_scanner",
+   "entry": {
+    "reason": "hardware_down",
+    "by": "a",
+    "checked_by": "b"
+   },
+   "problems": []
+  },
+  {
+   "kind": "barcode_scanner",
+   "entry": {
+    "reason": "other",
+    "by": "a",
+    "checked_by": "b",
+    "pin_role": "manager"
+   },
+   "problems": []
+  },
+  {
+   "kind": "barcode_scanner",
+   "entry": {
+    "reason": "other",
+    "by": "a",
+    "pin_role": "cashier"
+   },
+   "problems": [
+    "second_person_missing"
+   ]
+  },
+  {
+   "kind": "scale",
+   "entry": {},
+   "problems": [
+    "reason_missing",
+    "second_person_missing"
+   ]
+  },
+  {
+   "kind": "scale",
+   "entry": {
+    "reason": "hardware_down",
+    "by": "a"
+   },
+   "problems": [
+    "second_person_missing"
+   ]
+  },
+  {
+   "kind": "scale",
+   "entry": {
+    "reason": "hardware_down",
+    "by": "a",
+    "checked_by": "a"
+   },
+   "problems": [
+    "second_person_is_same"
+   ]
+  },
+  {
+   "kind": "scale",
+   "entry": {
+    "reason": "hardware_down",
+    "by": "a",
+    "checked_by": "b"
+   },
+   "problems": []
+  },
+  {
+   "kind": "scale",
+   "entry": {
+    "reason": "other",
+    "by": "a",
+    "checked_by": "b",
+    "pin_role": "manager"
+   },
+   "problems": []
+  },
+  {
+   "kind": "scale",
+   "entry": {
+    "reason": "other",
+    "by": "a",
+    "pin_role": "cashier"
+   },
+   "problems": [
+    "second_person_missing"
+   ]
+  },
+  {
+   "kind": "door_access",
+   "entry": {},
+   "problems": [
+    "reason_missing",
+    "manager_pin_missing"
+   ]
+  },
+  {
+   "kind": "door_access",
+   "entry": {
+    "reason": "hardware_down",
+    "by": "a"
+   },
+   "problems": [
+    "manager_pin_missing"
+   ]
+  },
+  {
+   "kind": "door_access",
+   "entry": {
+    "reason": "hardware_down",
+    "by": "a",
+    "checked_by": "a"
+   },
+   "problems": [
+    "manager_pin_missing"
+   ]
+  },
+  {
+   "kind": "door_access",
+   "entry": {
+    "reason": "hardware_down",
+    "by": "a",
+    "checked_by": "b"
+   },
+   "problems": [
+    "manager_pin_missing"
+   ]
+  },
+  {
+   "kind": "door_access",
+   "entry": {
+    "reason": "other",
+    "by": "a",
+    "checked_by": "b",
+    "pin_role": "manager"
+   },
+   "problems": []
+  },
+  {
+   "kind": "door_access",
+   "entry": {
+    "reason": "other",
+    "by": "a",
+    "pin_role": "cashier"
+   },
+   "problems": [
+    "manager_pin_missing"
+   ]
+  },
+  {
+   "kind": "card_reader",
+   "entry": {},
+   "problems": [
+    "never_by_hand"
+   ]
+  },
+  {
+   "kind": "card_reader",
+   "entry": {
+    "reason": "hardware_down",
+    "by": "a"
+   },
+   "problems": [
+    "never_by_hand"
+   ]
+  },
+  {
+   "kind": "card_reader",
+   "entry": {
+    "reason": "hardware_down",
+    "by": "a",
+    "checked_by": "a"
+   },
+   "problems": [
+    "never_by_hand"
+   ]
+  },
+  {
+   "kind": "card_reader",
+   "entry": {
+    "reason": "hardware_down",
+    "by": "a",
+    "checked_by": "b"
+   },
+   "problems": [
+    "never_by_hand"
+   ]
+  },
+  {
+   "kind": "card_reader",
+   "entry": {
+    "reason": "other",
+    "by": "a",
+    "checked_by": "b",
+    "pin_role": "manager"
+   },
+   "problems": [
+    "never_by_hand"
+   ]
+  },
+  {
+   "kind": "card_reader",
+   "entry": {
+    "reason": "other",
+    "by": "a",
+    "pin_role": "cashier"
+   },
+   "problems": [
+    "never_by_hand"
+   ]
+  },
+  {
+   "kind": "camera",
+   "entry": {},
+   "problems": [
+    "reason_missing"
+   ]
+  },
+  {
+   "kind": "camera",
+   "entry": {
+    "reason": "hardware_down",
+    "by": "a"
+   },
+   "problems": []
+  },
+  {
+   "kind": "camera",
+   "entry": {
+    "reason": "hardware_down",
+    "by": "a",
+    "checked_by": "a"
+   },
+   "problems": []
+  },
+  {
+   "kind": "camera",
+   "entry": {
+    "reason": "hardware_down",
+    "by": "a",
+    "checked_by": "b"
+   },
+   "problems": []
+  },
+  {
+   "kind": "camera",
+   "entry": {
+    "reason": "other",
+    "by": "a",
+    "checked_by": "b",
+    "pin_role": "manager"
+   },
+   "problems": []
+  },
+  {
+   "kind": "camera",
+   "entry": {
+    "reason": "other",
+    "by": "a",
+    "pin_role": "cashier"
+   },
+   "problems": []
+  }
+ ],
+ "sniff": {
+  "png": {
+   "hex": "89504e470d0a1a0a0000",
+   "type": "png"
+  },
+  "jpeg": {
+   "hex": "ffd8ffe000104a46",
+   "type": "jpeg"
+  },
+  "webp": {
+   "hex": "524946460000000057454250",
+   "type": "webp"
+  },
+  "pdf": {
+   "hex": "255044462d312e37",
+   "type": "pdf"
+  },
+  "mp4": {
+   "hex": "0000001866747970",
+   "type": "mp4"
+  },
+  "exe": {
+   "hex": "4d5a900003",
+   "type": "program"
+  },
+  "elf": {
+   "hex": "7f454c4602",
+   "type": "program"
+  },
+  "script": {
+   "hex": "23212f62696e2f7368",
+   "type": "program"
+  },
+  "zip": {
+   "hex": "504b030414",
+   "type": "archive"
+  },
+  "gzip": {
+   "hex": "1f8b0800",
+   "type": "archive"
+  },
+  "csv": {
+   "hex": "736b752c7174790a312c320a",
+   "type": "csv"
+  },
+  "json": {
+   "hex": "5b7b226174223a317d5d",
+   "type": "json"
+  },
+  "bom_csv": {
+   "hex": "efbbbf61742c7174790a",
+   "type": "csv"
+  },
+  "html": {
+   "hex": "3c68746d6c3e3c2f68746d6c3e",
+   "type": "unknown"
+  },
+  "binary": {
+   "hex": "0102000304",
+   "type": "unknown"
+  },
+  "empty": {
+   "hex": "",
+   "type": "unknown"
+  },
+  "bad_utf8": {
+   "hex": "c328",
+   "type": "unknown"
+  }
+ },
+ "intake": [
+  {
+   "kind": "barcode_scanner",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "barcode_scanner",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [],
+    "rows": 2,
+    "accepted": 2,
+    "needs_second": true,
+    "touches": [
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "barcode_scanner",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "qty": 1.5
+    }
+   ],
+   "report": {
+    "kind": "barcode_scanner",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "row_not_whole",
+      "row": 1,
+      "field": "qty"
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "barcode_scanner",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    },
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    }
+   ],
+   "report": {
+    "kind": "barcode_scanner",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "row_repeated",
+      "row": 3
+     }
+    ],
+    "rows": 3,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "barcode_scanner",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "barcode_scanner",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "row_time",
+      "row": 1
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "barcode_scanner",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [],
+   "report": {
+    "kind": "barcode_scanner",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "no_rows"
+     }
+    ],
+    "rows": 0,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "barcode_scanner",
+   "came_in": "file",
+   "hex": "89504e470d0a1a0a0000",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "barcode_scanner",
+    "came_in": "file",
+    "type": "png",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "png"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "barcode_scanner",
+   "came_in": "file",
+   "hex": "4d5a900003",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "barcode_scanner",
+    "came_in": "file",
+    "type": "program",
+    "errors": [
+     {
+      "code": "type_refused",
+      "type": "program"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "barcode_scanner",
+   "came_in": "file",
+   "hex": "504b030414",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "barcode_scanner",
+    "came_in": "file",
+    "type": "archive",
+    "errors": [
+     {
+      "code": "type_refused",
+      "type": "archive"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "barcode_scanner",
+   "came_in": "file",
+   "hex": "0000001866747970",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "barcode_scanner",
+    "came_in": "file",
+    "type": "mp4",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "mp4"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "barcode_scanner",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "barcode_scanner",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "barcode_scanner",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "qty": 1.5
+    }
+   ],
+   "report": {
+    "kind": "barcode_scanner",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_not_whole",
+      "row": 1,
+      "field": "qty"
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "barcode_scanner",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    },
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    }
+   ],
+   "report": {
+    "kind": "barcode_scanner",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_repeated",
+      "row": 3
+     }
+    ],
+    "rows": 3,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "barcode_scanner",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "barcode_scanner",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_time",
+      "row": 1
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "barcode_scanner",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [],
+   "report": {
+    "kind": "barcode_scanner",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "no_rows"
+     }
+    ],
+    "rows": 0,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "barcode_scanner",
+   "came_in": "paper",
+   "hex": "89504e470d0a1a0a0000",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "barcode_scanner",
+    "came_in": "paper",
+    "type": "png",
+    "errors": [],
+    "rows": 2,
+    "accepted": 2,
+    "needs_second": true,
+    "touches": [
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "barcode_scanner",
+   "came_in": "paper",
+   "hex": "4d5a900003",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "barcode_scanner",
+    "came_in": "paper",
+    "type": "program",
+    "errors": [
+     {
+      "code": "type_refused",
+      "type": "program"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "barcode_scanner",
+   "came_in": "paper",
+   "hex": "504b030414",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "barcode_scanner",
+    "came_in": "paper",
+    "type": "archive",
+    "errors": [
+     {
+      "code": "type_refused",
+      "type": "archive"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "barcode_scanner",
+   "came_in": "paper",
+   "hex": "0000001866747970",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "barcode_scanner",
+    "came_in": "paper",
+    "type": "mp4",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "mp4"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "fingerprint_reader",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "fingerprint_reader",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [],
+    "rows": 2,
+    "accepted": 2,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "fingerprint_reader",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "qty": 1.5
+    }
+   ],
+   "report": {
+    "kind": "fingerprint_reader",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "row_not_whole",
+      "row": 1,
+      "field": "qty"
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "fingerprint_reader",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    },
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    }
+   ],
+   "report": {
+    "kind": "fingerprint_reader",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "row_repeated",
+      "row": 3
+     }
+    ],
+    "rows": 3,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "fingerprint_reader",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "fingerprint_reader",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "row_time",
+      "row": 1
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "fingerprint_reader",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [],
+   "report": {
+    "kind": "fingerprint_reader",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "no_rows"
+     }
+    ],
+    "rows": 0,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "fingerprint_reader",
+   "came_in": "file",
+   "hex": "89504e470d0a1a0a0000",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "fingerprint_reader",
+    "came_in": "file",
+    "type": "png",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "png"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "fingerprint_reader",
+   "came_in": "file",
+   "hex": "4d5a900003",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "fingerprint_reader",
+    "came_in": "file",
+    "type": "program",
+    "errors": [
+     {
+      "code": "type_refused",
+      "type": "program"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "fingerprint_reader",
+   "came_in": "file",
+   "hex": "504b030414",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "fingerprint_reader",
+    "came_in": "file",
+    "type": "archive",
+    "errors": [
+     {
+      "code": "type_refused",
+      "type": "archive"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "fingerprint_reader",
+   "came_in": "file",
+   "hex": "0000001866747970",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "fingerprint_reader",
+    "came_in": "file",
+    "type": "mp4",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "mp4"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "fingerprint_reader",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "fingerprint_reader",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "fingerprint_reader",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "qty": 1.5
+    }
+   ],
+   "report": {
+    "kind": "fingerprint_reader",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_not_whole",
+      "row": 1,
+      "field": "qty"
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "fingerprint_reader",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    },
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    }
+   ],
+   "report": {
+    "kind": "fingerprint_reader",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_repeated",
+      "row": 3
+     }
+    ],
+    "rows": 3,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "fingerprint_reader",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "fingerprint_reader",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_time",
+      "row": 1
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "fingerprint_reader",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [],
+   "report": {
+    "kind": "fingerprint_reader",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "no_rows"
+     }
+    ],
+    "rows": 0,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "fingerprint_reader",
+   "came_in": "paper",
+   "hex": "89504e470d0a1a0a0000",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "fingerprint_reader",
+    "came_in": "paper",
+    "type": "png",
+    "errors": [],
+    "rows": 2,
+    "accepted": 2,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "fingerprint_reader",
+   "came_in": "paper",
+   "hex": "4d5a900003",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "fingerprint_reader",
+    "came_in": "paper",
+    "type": "program",
+    "errors": [
+     {
+      "code": "type_refused",
+      "type": "program"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "fingerprint_reader",
+   "came_in": "paper",
+   "hex": "504b030414",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "fingerprint_reader",
+    "came_in": "paper",
+    "type": "archive",
+    "errors": [
+     {
+      "code": "type_refused",
+      "type": "archive"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "fingerprint_reader",
+   "came_in": "paper",
+   "hex": "0000001866747970",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "fingerprint_reader",
+    "came_in": "paper",
+    "type": "mp4",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "mp4"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "scale",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "scale",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "money",
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "scale",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "qty": 1.5
+    }
+   ],
+   "report": {
+    "kind": "scale",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_not_whole",
+      "row": 1,
+      "field": "qty"
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "money",
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "scale",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    },
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    }
+   ],
+   "report": {
+    "kind": "scale",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_repeated",
+      "row": 3
+     }
+    ],
+    "rows": 3,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "money",
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "scale",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "scale",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_time",
+      "row": 1
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "money",
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "scale",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [],
+   "report": {
+    "kind": "scale",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "no_rows"
+     }
+    ],
+    "rows": 0,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "money",
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "scale",
+   "came_in": "file",
+   "hex": "89504e470d0a1a0a0000",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "scale",
+    "came_in": "file",
+    "type": "png",
+    "errors": [],
+    "rows": 2,
+    "accepted": 2,
+    "needs_second": true,
+    "touches": [
+     "money",
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "scale",
+   "came_in": "file",
+   "hex": "4d5a900003",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "scale",
+    "came_in": "file",
+    "type": "program",
+    "errors": [
+     {
+      "code": "type_refused",
+      "type": "program"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "money",
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "scale",
+   "came_in": "file",
+   "hex": "504b030414",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "scale",
+    "came_in": "file",
+    "type": "archive",
+    "errors": [
+     {
+      "code": "type_refused",
+      "type": "archive"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "money",
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "scale",
+   "came_in": "file",
+   "hex": "0000001866747970",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "scale",
+    "came_in": "file",
+    "type": "mp4",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "mp4"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "money",
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "scale",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "scale",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "money",
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "scale",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "qty": 1.5
+    }
+   ],
+   "report": {
+    "kind": "scale",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_not_whole",
+      "row": 1,
+      "field": "qty"
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "money",
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "scale",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    },
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    }
+   ],
+   "report": {
+    "kind": "scale",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_repeated",
+      "row": 3
+     }
+    ],
+    "rows": 3,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "money",
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "scale",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "scale",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_time",
+      "row": 1
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "money",
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "scale",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [],
+   "report": {
+    "kind": "scale",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "no_rows"
+     }
+    ],
+    "rows": 0,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "money",
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "scale",
+   "came_in": "paper",
+   "hex": "89504e470d0a1a0a0000",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "scale",
+    "came_in": "paper",
+    "type": "png",
+    "errors": [],
+    "rows": 2,
+    "accepted": 2,
+    "needs_second": true,
+    "touches": [
+     "money",
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "scale",
+   "came_in": "paper",
+   "hex": "4d5a900003",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "scale",
+    "came_in": "paper",
+    "type": "program",
+    "errors": [
+     {
+      "code": "type_refused",
+      "type": "program"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "money",
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "scale",
+   "came_in": "paper",
+   "hex": "504b030414",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "scale",
+    "came_in": "paper",
+    "type": "archive",
+    "errors": [
+     {
+      "code": "type_refused",
+      "type": "archive"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "money",
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "scale",
+   "came_in": "paper",
+   "hex": "0000001866747970",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "scale",
+    "came_in": "paper",
+    "type": "mp4",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "mp4"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": true,
+    "touches": [
+     "money",
+     "stock"
+    ]
+   }
+  },
+  {
+   "kind": "receipt_printer",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "receipt_printer",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "no_file_for_kind"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "receipt_printer",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "qty": 1.5
+    }
+   ],
+   "report": {
+    "kind": "receipt_printer",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "no_file_for_kind"
+     },
+     {
+      "code": "row_not_whole",
+      "row": 1,
+      "field": "qty"
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "receipt_printer",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    },
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    }
+   ],
+   "report": {
+    "kind": "receipt_printer",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "no_file_for_kind"
+     },
+     {
+      "code": "row_repeated",
+      "row": 3
+     }
+    ],
+    "rows": 3,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "receipt_printer",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "receipt_printer",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "no_file_for_kind"
+     },
+     {
+      "code": "row_time",
+      "row": 1
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "receipt_printer",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [],
+   "report": {
+    "kind": "receipt_printer",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "no_file_for_kind"
+     },
+     {
+      "code": "no_rows"
+     }
+    ],
+    "rows": 0,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "receipt_printer",
+   "came_in": "file",
+   "hex": "89504e470d0a1a0a0000",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "receipt_printer",
+    "came_in": "file",
+    "type": "png",
+    "errors": [
+     {
+      "code": "no_file_for_kind"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "receipt_printer",
+   "came_in": "file",
+   "hex": "4d5a900003",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "receipt_printer",
+    "came_in": "file",
+    "type": "program",
+    "errors": [
+     {
+      "code": "no_file_for_kind"
+     },
+     {
+      "code": "type_refused",
+      "type": "program"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "receipt_printer",
+   "came_in": "file",
+   "hex": "504b030414",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "receipt_printer",
+    "came_in": "file",
+    "type": "archive",
+    "errors": [
+     {
+      "code": "no_file_for_kind"
+     },
+     {
+      "code": "type_refused",
+      "type": "archive"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "receipt_printer",
+   "came_in": "file",
+   "hex": "0000001866747970",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "receipt_printer",
+    "came_in": "file",
+    "type": "mp4",
+    "errors": [
+     {
+      "code": "no_file_for_kind"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "receipt_printer",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "receipt_printer",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     },
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "receipt_printer",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "qty": 1.5
+    }
+   ],
+   "report": {
+    "kind": "receipt_printer",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     },
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_not_whole",
+      "row": 1,
+      "field": "qty"
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "receipt_printer",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    },
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    }
+   ],
+   "report": {
+    "kind": "receipt_printer",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     },
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_repeated",
+      "row": 3
+     }
+    ],
+    "rows": 3,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "receipt_printer",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "receipt_printer",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     },
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_time",
+      "row": 1
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "receipt_printer",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [],
+   "report": {
+    "kind": "receipt_printer",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     },
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "no_rows"
+     }
+    ],
+    "rows": 0,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "receipt_printer",
+   "came_in": "paper",
+   "hex": "89504e470d0a1a0a0000",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "receipt_printer",
+    "came_in": "paper",
+    "type": "png",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "receipt_printer",
+   "came_in": "paper",
+   "hex": "4d5a900003",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "receipt_printer",
+    "came_in": "paper",
+    "type": "program",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     },
+     {
+      "code": "type_refused",
+      "type": "program"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "receipt_printer",
+   "came_in": "paper",
+   "hex": "504b030414",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "receipt_printer",
+    "came_in": "paper",
+    "type": "archive",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     },
+     {
+      "code": "type_refused",
+      "type": "archive"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "receipt_printer",
+   "came_in": "paper",
+   "hex": "0000001866747970",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "receipt_printer",
+    "came_in": "paper",
+    "type": "mp4",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     },
+     {
+      "code": "type_not_allowed",
+      "type": "mp4"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "ballot_scanner",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "ballot_scanner",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "never_by_file"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "ballot_scanner",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "qty": 1.5
+    }
+   ],
+   "report": {
+    "kind": "ballot_scanner",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "never_by_file"
+     },
+     {
+      "code": "row_not_whole",
+      "row": 1,
+      "field": "qty"
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "ballot_scanner",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    },
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    }
+   ],
+   "report": {
+    "kind": "ballot_scanner",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "never_by_file"
+     },
+     {
+      "code": "row_repeated",
+      "row": 3
+     }
+    ],
+    "rows": 3,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "ballot_scanner",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "ballot_scanner",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "never_by_file"
+     },
+     {
+      "code": "row_time",
+      "row": 1
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "ballot_scanner",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [],
+   "report": {
+    "kind": "ballot_scanner",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "never_by_file"
+     },
+     {
+      "code": "no_rows"
+     }
+    ],
+    "rows": 0,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "ballot_scanner",
+   "came_in": "file",
+   "hex": "89504e470d0a1a0a0000",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "ballot_scanner",
+    "came_in": "file",
+    "type": "png",
+    "errors": [
+     {
+      "code": "never_by_file"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "ballot_scanner",
+   "came_in": "file",
+   "hex": "4d5a900003",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "ballot_scanner",
+    "came_in": "file",
+    "type": "program",
+    "errors": [
+     {
+      "code": "never_by_file"
+     },
+     {
+      "code": "type_refused",
+      "type": "program"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "ballot_scanner",
+   "came_in": "file",
+   "hex": "504b030414",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "ballot_scanner",
+    "came_in": "file",
+    "type": "archive",
+    "errors": [
+     {
+      "code": "never_by_file"
+     },
+     {
+      "code": "type_refused",
+      "type": "archive"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "ballot_scanner",
+   "came_in": "file",
+   "hex": "0000001866747970",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "ballot_scanner",
+    "came_in": "file",
+    "type": "mp4",
+    "errors": [
+     {
+      "code": "never_by_file"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "ballot_scanner",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "ballot_scanner",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     },
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "ballot_scanner",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "qty": 1.5
+    }
+   ],
+   "report": {
+    "kind": "ballot_scanner",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     },
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_not_whole",
+      "row": 1,
+      "field": "qty"
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "ballot_scanner",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    },
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    }
+   ],
+   "report": {
+    "kind": "ballot_scanner",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     },
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_repeated",
+      "row": 3
+     }
+    ],
+    "rows": 3,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "ballot_scanner",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "ballot_scanner",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     },
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_time",
+      "row": 1
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "ballot_scanner",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [],
+   "report": {
+    "kind": "ballot_scanner",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     },
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "no_rows"
+     }
+    ],
+    "rows": 0,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "ballot_scanner",
+   "came_in": "paper",
+   "hex": "89504e470d0a1a0a0000",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "ballot_scanner",
+    "came_in": "paper",
+    "type": "png",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "ballot_scanner",
+   "came_in": "paper",
+   "hex": "4d5a900003",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "ballot_scanner",
+    "came_in": "paper",
+    "type": "program",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     },
+     {
+      "code": "type_refused",
+      "type": "program"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "ballot_scanner",
+   "came_in": "paper",
+   "hex": "504b030414",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "ballot_scanner",
+    "came_in": "paper",
+    "type": "archive",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     },
+     {
+      "code": "type_refused",
+      "type": "archive"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "ballot_scanner",
+   "came_in": "paper",
+   "hex": "0000001866747970",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "ballot_scanner",
+    "came_in": "paper",
+    "type": "mp4",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     },
+     {
+      "code": "type_not_allowed",
+      "type": "mp4"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "door_access",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "door_access",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "door_access",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "qty": 1.5
+    }
+   ],
+   "report": {
+    "kind": "door_access",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_not_whole",
+      "row": 1,
+      "field": "qty"
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "door_access",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    },
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    }
+   ],
+   "report": {
+    "kind": "door_access",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_repeated",
+      "row": 3
+     }
+    ],
+    "rows": 3,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "door_access",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "door_access",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_time",
+      "row": 1
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "door_access",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [],
+   "report": {
+    "kind": "door_access",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "no_rows"
+     }
+    ],
+    "rows": 0,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "door_access",
+   "came_in": "file",
+   "hex": "89504e470d0a1a0a0000",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "door_access",
+    "came_in": "file",
+    "type": "png",
+    "errors": [],
+    "rows": 2,
+    "accepted": 2,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "door_access",
+   "came_in": "file",
+   "hex": "4d5a900003",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "door_access",
+    "came_in": "file",
+    "type": "program",
+    "errors": [
+     {
+      "code": "type_refused",
+      "type": "program"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "door_access",
+   "came_in": "file",
+   "hex": "504b030414",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "door_access",
+    "came_in": "file",
+    "type": "archive",
+    "errors": [
+     {
+      "code": "type_refused",
+      "type": "archive"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "door_access",
+   "came_in": "file",
+   "hex": "0000001866747970",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "door_access",
+    "came_in": "file",
+    "type": "mp4",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "mp4"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "door_access",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "door_access",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "door_access",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "qty": 1.5
+    }
+   ],
+   "report": {
+    "kind": "door_access",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_not_whole",
+      "row": 1,
+      "field": "qty"
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "door_access",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    },
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    }
+   ],
+   "report": {
+    "kind": "door_access",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_repeated",
+      "row": 3
+     }
+    ],
+    "rows": 3,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "door_access",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "door_access",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_time",
+      "row": 1
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "door_access",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [],
+   "report": {
+    "kind": "door_access",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "no_rows"
+     }
+    ],
+    "rows": 0,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "door_access",
+   "came_in": "paper",
+   "hex": "89504e470d0a1a0a0000",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "door_access",
+    "came_in": "paper",
+    "type": "png",
+    "errors": [],
+    "rows": 2,
+    "accepted": 2,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "door_access",
+   "came_in": "paper",
+   "hex": "4d5a900003",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "door_access",
+    "came_in": "paper",
+    "type": "program",
+    "errors": [
+     {
+      "code": "type_refused",
+      "type": "program"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "door_access",
+   "came_in": "paper",
+   "hex": "504b030414",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "door_access",
+    "came_in": "paper",
+    "type": "archive",
+    "errors": [
+     {
+      "code": "type_refused",
+      "type": "archive"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "door_access",
+   "came_in": "paper",
+   "hex": "0000001866747970",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "door_access",
+    "came_in": "paper",
+    "type": "mp4",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "mp4"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "vehicle_tracker",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "vehicle_tracker",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [],
+    "rows": 2,
+    "accepted": 2,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "vehicle_tracker",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "qty": 1.5
+    }
+   ],
+   "report": {
+    "kind": "vehicle_tracker",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "row_not_whole",
+      "row": 1,
+      "field": "qty"
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "vehicle_tracker",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    },
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    }
+   ],
+   "report": {
+    "kind": "vehicle_tracker",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "row_repeated",
+      "row": 3
+     }
+    ],
+    "rows": 3,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "vehicle_tracker",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "vehicle_tracker",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "row_time",
+      "row": 1
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "vehicle_tracker",
+   "came_in": "file",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [],
+   "report": {
+    "kind": "vehicle_tracker",
+    "came_in": "file",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "no_rows"
+     }
+    ],
+    "rows": 0,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "vehicle_tracker",
+   "came_in": "file",
+   "hex": "89504e470d0a1a0a0000",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "vehicle_tracker",
+    "came_in": "file",
+    "type": "png",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "png"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "vehicle_tracker",
+   "came_in": "file",
+   "hex": "4d5a900003",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "vehicle_tracker",
+    "came_in": "file",
+    "type": "program",
+    "errors": [
+     {
+      "code": "type_refused",
+      "type": "program"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "vehicle_tracker",
+   "came_in": "file",
+   "hex": "504b030414",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "vehicle_tracker",
+    "came_in": "file",
+    "type": "archive",
+    "errors": [
+     {
+      "code": "type_refused",
+      "type": "archive"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "vehicle_tracker",
+   "came_in": "file",
+   "hex": "0000001866747970",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "vehicle_tracker",
+    "came_in": "file",
+    "type": "mp4",
+    "errors": [
+     {
+      "code": "type_not_allowed",
+      "type": "mp4"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "vehicle_tracker",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "vehicle_tracker",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     },
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "vehicle_tracker",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "qty": 1.5
+    }
+   ],
+   "report": {
+    "kind": "vehicle_tracker",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     },
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_not_whole",
+      "row": 1,
+      "field": "qty"
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "vehicle_tracker",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    },
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    }
+   ],
+   "report": {
+    "kind": "vehicle_tracker",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     },
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_repeated",
+      "row": 3
+     }
+    ],
+    "rows": 3,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "vehicle_tracker",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [
+    {
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "vehicle_tracker",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     },
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "row_time",
+      "row": 1
+     }
+    ],
+    "rows": 1,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "vehicle_tracker",
+   "came_in": "paper",
+   "hex": "736b752c7174790a312c320a",
+   "rows": [],
+   "report": {
+    "kind": "vehicle_tracker",
+    "came_in": "paper",
+    "type": "csv",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     },
+     {
+      "code": "type_not_allowed",
+      "type": "csv"
+     },
+     {
+      "code": "no_rows"
+     }
+    ],
+    "rows": 0,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "vehicle_tracker",
+   "came_in": "paper",
+   "hex": "89504e470d0a1a0a0000",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "vehicle_tracker",
+    "came_in": "paper",
+    "type": "png",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "vehicle_tracker",
+   "came_in": "paper",
+   "hex": "4d5a900003",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "vehicle_tracker",
+    "came_in": "paper",
+    "type": "program",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     },
+     {
+      "code": "type_refused",
+      "type": "program"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "vehicle_tracker",
+   "came_in": "paper",
+   "hex": "504b030414",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "vehicle_tracker",
+    "came_in": "paper",
+    "type": "archive",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     },
+     {
+      "code": "type_refused",
+      "type": "archive"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  },
+  {
+   "kind": "vehicle_tracker",
+   "came_in": "paper",
+   "hex": "0000001866747970",
+   "rows": [
+    {
+     "at": 1,
+     "seq": 1,
+     "device": "d1",
+     "qty": 2
+    },
+    {
+     "at": 2,
+     "seq": 2,
+     "device": "d1",
+     "qty": 1
+    }
+   ],
+   "report": {
+    "kind": "vehicle_tracker",
+    "came_in": "paper",
+    "type": "mp4",
+    "errors": [
+     {
+      "code": "no_paper_form"
+     },
+     {
+      "code": "type_not_allowed",
+      "type": "mp4"
+     }
+    ],
+    "rows": 2,
+    "accepted": 0,
+    "needs_second": false,
+    "touches": []
+   }
+  }
+ ],
+ "memory": [
+  {
+   "seen": [],
+   "records": [
+    {
+     "device": "d1",
+     "seq": 3
+    },
+    {
+     "device": "d1",
+     "seq": 1
+    },
+    {
+     "device": "d2",
+     "seq": 1
+    },
+    {
+     "device": "d1",
+     "seq": 1
+    },
+    {
+     "device": "d1",
+     "seq": 2
+    }
+   ],
+   "out": {
+    "joined": [
+     {
+      "device": "d1",
+      "seq": 1
+     },
+     {
+      "device": "d1",
+      "seq": 2
+     },
+     {
+      "device": "d1",
+      "seq": 3
+     },
+     {
+      "device": "d2",
+      "seq": 1
+     }
+    ],
+    "duplicates": 1
+   }
+  },
+  {
+   "seen": [
+    [
+     "d1",
+     1
+    ]
+   ],
+   "records": [
+    {
+     "device": "d1",
+     "seq": 3
+    },
+    {
+     "device": "d1",
+     "seq": 1
+    },
+    {
+     "device": "d2",
+     "seq": 1
+    },
+    {
+     "device": "d1",
+     "seq": 1
+    },
+    {
+     "device": "d1",
+     "seq": 2
+    }
+   ],
+   "out": {
+    "joined": [
+     {
+      "device": "d1",
+      "seq": 2
+     },
+     {
+      "device": "d1",
+      "seq": 3
+     },
+     {
+      "device": "d2",
+      "seq": 1
+     }
+    ],
+    "duplicates": 2
+   }
+  },
+  {
+   "seen": [
+    [
+     "d1",
+     1
+    ],
+    [
+     "d1",
+     2
+    ],
+    [
+     "d1",
+     3
+    ],
+    [
+     "d2",
+     1
+    ]
+   ],
+   "records": [
+    {
+     "device": "d1",
+     "seq": 3
+    },
+    {
+     "device": "d1",
+     "seq": 1
+    },
+    {
+     "device": "d2",
+     "seq": 1
+    },
+    {
+     "device": "d1",
+     "seq": 1
+    },
+    {
+     "device": "d1",
+     "seq": 2
+    }
+   ],
+   "out": {
+    "joined": [],
+    "duplicates": 5
+   }
+  }
+ ]
 }

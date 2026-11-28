@@ -14,7 +14,7 @@ import { esc } from "./shell.js";
 import type { Icon, T } from "./shell.js";
 import { newId } from "./emulator.js";
 import { canRun, deliveryWays, fitScreen, hardwareAdvice, tones } from "./emulators.js";
-import { HwSim, hardwareLineHtml, hardwarePanelHtml } from "./hardware.js";
+import { HwSim, hardwareLineHtml, hardwarePanelHtml, intakeSheetHtml } from "./hardware.js";
 import { DeviceKeyboard } from "./keyboard.js";
 import type { Caps, EmulatorRegister, Tones, ToneSetting, Way } from "./emulators.js";
 import { PRIVATE_ENTRY, playSound, soundForAct } from "./keytones.js";
@@ -121,6 +121,11 @@ export class EmKit extends PageWait {
       case "vibration": this.setTone("vibration", v === "on"); break;
       case "volume": this.setTone("volume", v); break;
       case "hw": this.hwKind = v; this.press("key"); break;
+      case "intake": this.hw.open(v, "file"); this.press("key"); break;            // the ladder's last step (DRIVER UPDATE D19 to D21)
+      case "paper": this.hw.open(v, "paper"); this.press("key"); break;
+      case "fisample": this.hw.sample(v === "program" ? "program" : "good"); this.press("key"); break;
+      case "fisend": this.hw.send(L.online); this.press(this.hw.intake?.state === "failed" ? "error" : "confirm"); break;
+      case "ficlose": this.hw.close(); this.press("key"); break;
       case "way": this.lastWay = v; this.press(v === "print" ? "printer" : "confirm"); break;
       default: return false;
     }
@@ -279,10 +284,14 @@ export function wireKit(k: EmKit, o: { t: T; icon: Icon; online: () => boolean; 
       if (c) { screen.innerHTML = c + sh; return; }
       k.apply(screen, { t: o.t, online: o.online, redraw: o.redraw, retryAct: "emk:retry", retryClass: "emk-btn" });
       const b = k.banner(look());
-      const hl = hardwareLineHtml(o.t, k.hw);                        // a piece that is down shows what is used instead (D12, D18)
+      const locked = Boolean(screen.querySelector(".pinpad"));         // nothing is sent from a locked screen: the staff PIN comes first
+      if (locked) k.hw.close();
+      const hl = hardwareLineHtml(o.t, k.hw, !locked);               // a piece that is down shows what is used instead (D12, D18)
       if (hl) screen.insertAdjacentHTML("afterbegin", hl);
       if (b) screen.insertAdjacentHTML("afterbegin", b);
       if (sh) screen.insertAdjacentHTML("beforeend", sh);
+      const ih = locked ? "" : intakeSheetHtml(o.t, k.hw);                         // sending a file, photo or paper form instead (D19 to D21)
+      if (ih) screen.insertAdjacentHTML("beforeend", ih);
     },
   };
 }
