@@ -3546,6 +3546,13 @@
    "why": "The automatic setup builds Kotlin first and warns that it cannot build a quick database; our own workflow reads Kotlin without building it. The two cannot run at the same time, and only the owner can change the repository's settings",
    "when": "Now, before the pull request that adds .github/workflows/codeql.yml is merged",
    "status": "done"
+  },
+  {
+   "id": "webmaster-verification",
+   "what": "When the website goes live: with the company admin account (never a personal one), add lynkomni.com to Google Search Console as a whole-domain property and verify it with one DNS record in Squarespace (Domains, DNS Settings); then import it into Bing Webmaster in one click. IndexNow needs no account: LynkOmni publishes its own key file. The other national search engines follow (REMINDER item 18)",
+   "why": "LynkReach (master blueprint 97) reports and submits pages through these free sources; only the domain owner can verify the domain, and section 5 builds everything ready for it",
+   "when": "when the website goes live (about 15 minutes)",
+   "status": "open"
   }
  ],
  "reminder": {
