@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.131.6 (2026-11-28)
+Three company email addresses joined the contacts map (owner): lawenforcement@cruxomni.com (police and court requests, shown on the new page /legal/law-enforcement), copyright@cruxomni.com (copyright and trademark notices, on the new page /legal/copyright) and dpo@cruxomni.com (the data protection officer, on the Privacy policy). LynkOmni now uses 46 addresses: 31 mailboxes, 9 sending addresses, 4 automatic patterns and the 2 sign-in accounts. Creating the three groups and the sending subdomains is on the owner's list.
+
 ## v0.131.5 (2026-11-28)
 The owner's decisions of 28 November are written down, so nothing is left pending before section 5 continues.
 - LynkKiosk will show a small line saying which language is on, with one button back to the kiosk's own language (built with hardware part C).

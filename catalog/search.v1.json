@@ -635,6 +635,19 @@
    "status": "planned"
   },
   {
+   "url": "https://lynkomni.com/legal/copyright",
+   "kind": "legal",
+   "title_key": "seo_title_www-legal-copyright",
+   "description_key": "seo_desc_www-legal-copyright",
+   "breadcrumb": [
+    "/",
+    "/legal/copyright"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "planned"
+  },
+  {
    "url": "https://lynkomni.com/legal/cookies",
    "kind": "legal",
    "title_key": "seo_title_www-legal-cookies",
@@ -642,6 +655,19 @@
    "breadcrumb": [
     "/",
     "/legal/cookies"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "planned"
+  },
+  {
+   "url": "https://lynkomni.com/legal/law-enforcement",
+   "kind": "legal",
+   "title_key": "seo_title_www-legal-law-enforcement",
+   "description_key": "seo_desc_www-legal-law-enforcement",
+   "breadcrumb": [
+    "/",
+    "/legal/law-enforcement"
    ],
    "langs": "all",
    "build_section": 5,
