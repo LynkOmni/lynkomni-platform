@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Gcj7jEK2esjR6kwQfOUm7YYIu5RrsyOscL+4K0kCg+E='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-rpluvGLFuD8mQpHfO1hREua5RcrIVplatT9Z3Y64MOA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS Customer Screen</title>
 <meta name="description" content="Interactive emulator of the standalone customer-facing display some shops mount apart from the till: welcome, the basket line by line, the total with an estimate in a second currency, scan to pay and thank you. It shows only what the till sends.">
@@ -872,6 +872,9 @@ body { margin: 0; min-height: 100vh; }
 .crumbs .crumb-menu li::before { content: none; }
 .crumbs .crumb-head { margin: 0 0 4px; color: var(--text-secondary); font-size: 12px; }
 .crumbs .crumb-copy { margin-block-start: 6px; min-block-size: var(--touch-target); white-space: normal; overflow-wrap: anywhere; }
+/* The door speaks the person's language: a small line says which, with one button back to the device's own (owner 2026-11-28) */
+.ph-langline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; font-size: var(--text-12); color: var(--text-secondary); }
+.ph-langline button { min-block-size: 44px; }
 
 /* MASTER UPDATE section 3 on every Business app device: the bell button and its badge, banners on the device screen, the
    staff lock screen, the manager's approval, LynkAssist's queued state and the card screens. Tokens only; logical CSS so
@@ -5573,18 +5576,179 @@ function conditionsFor(r, role) {
         return [];
     return Object.entries(r.conditions).filter(([, v]) => (!v.kinds || v.kinds.includes(k.id)) && (!v.connections || v.connections.some((c) => k.connections.includes(c)))).map(([c]) => c);
 }
+const ir = (r) => r;
+const touchesOf = (r, kind) => { const v = ir(r).touches[kind]; return Array.isArray(v) ? v : []; };
+function paperForm(r, kind) {
+    for (const [form, kinds] of Object.entries(ir(r).paper_forms))
+        if (form !== "rule" && Array.isArray(kinds) && kinds.includes(kind))
+            return form;
+    return null;
+}
+function ladderWalk(r, role, have) {
+    const R = ir(r), kind = roleKind(r, role) ?? role, k = r.kinds.find((x) => x.id === kind);
+    const standIn = r.roles[role]?.stand_in ?? k?.virtual ?? null, rule = R.no_shortcut[kind] ?? null;
+    const fi = k && k.file_instead !== null && k.file_instead !== "never" ? k.file_instead : null;
+    for (const step of r.ladder) {
+        const ok = step === "hardware" || step === "same_kind" || step === "nearby_device" ? Boolean(have[step])
+            : step === "stand_in" ? Boolean(standIn) && have["stand_in"] !== false
+                : step === "by_hand" ? !R.by_hand.never.includes(kind) && have["by_hand"] !== false
+                    : fi !== null || paperForm(r, kind) !== null;
+        if (!ok)
+            continue;
+        const needs = [];
+        if (step === "by_hand") {
+            needs.push("reason");
+            if (touchesOf(r, kind).length)
+                needs.push("second_person");
+            if (R.by_hand.pin_kinds.includes(kind))
+                needs.push("manager_pin");
+        }
+        const out = { role, kind, step, came_in: R.ladder_came_in[step] ?? null, needs, stand_in: step === "stand_in" ? standIn : null, rule };
+        if (step === "file_or_paper") {
+            out.file = fi;
+            out.paper = paperForm(r, kind);
+        }
+        return out;
+    }
+    return { role, kind, step: null, came_in: null, needs: [], stand_in: null, rule };
+}
+function byHandProblems(r, kind, e) {
+    const R = ir(r), out = [];
+    if (R.by_hand.never.includes(kind))
+        return ["never_by_hand"];
+    if (!e.reason || !R.by_hand.reasons.includes(e.reason))
+        out.push("reason_missing");
+    if (touchesOf(r, kind).length) {
+        if (!e.checked_by)
+            out.push("second_person_missing");
+        else if (e.checked_by === e.by)
+            out.push("second_person_is_same");
+    }
+    if (R.by_hand.pin_kinds.includes(kind) && !R.by_hand.pin_roles.includes(e.pin_role ?? ""))
+        out.push("manager_pin_missing");
+    return out;
+}
+const starts = (b, sig, at = 0) => sig.every((x, i) => b[at + i] === x);
+const drvAscii = (s) => [...s].map((c) => c.charCodeAt(0));
+function sniffType(b) {
+    if (starts(b, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))
+        return "png";
+    if (starts(b, [0xff, 0xd8, 0xff]))
+        return "jpeg";
+    if (starts(b, drvAscii("RIFF")) && starts(b, drvAscii("WEBP"), 8))
+        return "webp";
+    if (starts(b, drvAscii("%PDF-")))
+        return "pdf";
+    if (starts(b, drvAscii("ftyp"), 4))
+        return "mp4";
+    if (starts(b, drvAscii("MZ")) || starts(b, [0x7f, 0x45, 0x4c, 0x46]) || starts(b, drvAscii("#!")) || [[0xcf, 0xfa, 0xed, 0xfe], [0xce, 0xfa, 0xed, 0xfe], [0xca, 0xfe, 0xba, 0xbe]].some((s) => starts(b, s)))
+        return "program";
+    if (starts(b, [0x50, 0x4b, 0x03, 0x04]) || starts(b, [0x1f, 0x8b, 0x08]) || starts(b, [0x37, 0x7a, 0xbc, 0xaf, 0x27, 0x1c]) || starts(b, drvAscii("Rar!")))
+        return "archive";
+    if (!b.length || b.includes(0))
+        return "unknown";
+    let text;
+    try {
+        text = new TextDecoder("utf-8", { fatal: true }).decode(b);
+    }
+    catch {
+        return "unknown";
+    }
+    const s = text.replace(/^[\ufeff \t\r\n]+/, "");
+    if (s.startsWith("{") || s.startsWith("["))
+        return "json";
+    const head = s.slice(0, 200);
+    if (head.includes("<") && head.includes(">"))
+        return "unknown";
+    return s ? "csv" : "unknown";
+}
+const drvWhole = (v) => typeof v === "number" && Number.isInteger(v);
+function checkIntake(r, kind, cameIn, data, rows) {
+    const R = ir(r), k = r.kinds.find((x) => x.id === kind), t = sniffType(data), errors = [];
+    let allowed = [];
+    if (cameIn === "paper") {
+        if (paperForm(r, kind) === null)
+            errors.push({ code: "no_paper_form" });
+        allowed = R.files.photo_types;
+    }
+    else if (cameIn === "file") {
+        const fi = k?.file_instead ?? null;
+        if (fi === "never")
+            errors.push({ code: "never_by_file" });
+        else if (fi === null)
+            errors.push({ code: "no_file_for_kind" });
+        else
+            allowed = R.files.types[fi] ?? [];
+    }
+    else
+        errors.push({ code: "not_an_intake" });
+    if (R.files.refused.includes(t))
+        errors.push({ code: "type_refused", type: t });
+    else if (allowed.length && !allowed.includes(t))
+        errors.push({ code: "type_not_allowed", type: t });
+    if (data.length > R.files.max_bytes)
+        errors.push({ code: "too_big" });
+    if (!rows.length)
+        errors.push({ code: "no_rows" });
+    const seen = new Set();
+    rows.forEach((row, i) => {
+        const at = row["at"];
+        if (!drvWhole(at) || at < 0)
+            errors.push({ code: "row_time", row: i + 1 });
+        if ("seq" in row) {
+            const q = row["seq"], key = `${String(row["device"] ?? "")}|${String(q)}`;
+            if (!drvWhole(q) || q < 0)
+                errors.push({ code: "row_seq", row: i + 1 });
+            else if (seen.has(key))
+                errors.push({ code: "row_repeated", row: i + 1 });
+            else
+                seen.add(key);
+        }
+        for (const [f, v] of Object.entries(row)) {
+            if (["at", "seq", "device", "what"].includes(f))
+                continue;
+            if (!(typeof v === "string" || drvWhole(v))) {
+                errors.push({ code: "row_not_whole", row: i + 1, field: f });
+                break;
+            }
+        }
+    });
+    const touches = touchesOf(r, kind);
+    return { kind, came_in: cameIn, type: t, errors, rows: rows.length, accepted: errors.length ? 0 : rows.length, needs_second: touches.length > 0, touches };
+}
+const mayJoin = (rep, sentBy, checkedBy) => !rep.errors.length && (!rep.needs_second || (Boolean(checkedBy) && checkedBy !== sentBy));
+function joinMemory(seen, records) {
+    const have = new Set(seen.map(([d, s]) => `${d}|${s}`)), joined = [];
+    let duplicates = 0;
+    for (const rec of [...records].sort((a, b) => (a.device < b.device ? -1 : a.device > b.device ? 1 : a.seq - b.seq))) {
+        const key = `${rec.device}|${rec.seq}`;
+        if (have.has(key)) {
+            duplicates++;
+            continue;
+        }
+        have.add(key);
+        joined.push(rec);
+    }
+    return { joined, duplicates };
+}
 
 // ---- ts/src/drivers.generated.js
-const DRIVERS = { "pack": { "name": "LynkDriver", "version": "1.4.0", "released_at": 1793232000, "kind": "normal", "signed": "sandbox" }, "previous": [{ "version": "1.3.2", "kind": "security", "released_at": 1792627200 }, { "version": "1.3.0", "kind": "required", "released_at": 1791936000 }], "update_days": { "security": 0, "required": 3, "normal": 7 }, "where": { "online": "/business/devices/driver", "offline": "/download/driver" }, "kinds": [{ "id": "receipt_printer", "connections": ["usb", "bluetooth", "network", "serial"], "virtual": "screen_receipt", "file_instead": null }, { "id": "label_printer", "connections": ["usb", "bluetooth", "network"], "virtual": "pdf_labels", "file_instead": null }, { "id": "barcode_scanner", "connections": ["usb", "bluetooth"], "virtual": "camera_scanner", "file_instead": "count_file" }, { "id": "cash_drawer", "connections": ["usb", "serial", "network"], "virtual": "count_prompt", "file_instead": null }, { "id": "customer_display", "connections": ["usb", "network", "bluetooth"], "virtual": "second_screen", "file_instead": null }, { "id": "kitchen_display", "connections": ["network"], "virtual": "kitchen_ticket", "file_instead": null }, { "id": "bump_bar", "connections": ["usb", "bluetooth"], "virtual": "on_screen_keys", "file_instead": null }, { "id": "scale", "connections": ["usb", "serial", "bluetooth"], "virtual": "typed_weight", "file_instead": "ticket_photo" }, { "id": "card_reader", "connections": ["usb", "bluetooth", "audio_jack"], "virtual": "tap_to_pay", "file_instead": null, "certified_by": "payment_provider" }, { "id": "nfc_reader", "connections": ["usb", "nfc"], "virtual": "phone_nfc", "file_instead": null }, { "id": "fiscal_device", "connections": ["usb", "network", "serial"], "virtual": null, "file_instead": null, "certified_by": "tax_authority" }, { "id": "camera", "connections": ["usb", "network"], "virtual": "phone_camera", "file_instead": "clip_file" }, { "id": "keypad", "connections": ["usb", "bluetooth"], "virtual": "on_screen_keys", "file_instead": null }, { "id": "remote", "connections": ["bluetooth"], "virtual": "on_screen_keys", "file_instead": null }, { "id": "mesh_relay", "connections": ["bluetooth", "network"], "virtual": null, "file_instead": null }, { "id": "vehicle_tracker", "connections": ["network", "bluetooth"], "virtual": "phone_tracker", "file_instead": "trip_file" }, { "id": "obd_plug", "connections": ["bluetooth", "network"], "virtual": "phone_tracker", "file_instead": "trip_file" }, { "id": "tag", "connections": ["bluetooth", "nfc"], "virtual": "phone_tracker", "file_instead": null }, { "id": "e_seal", "connections": ["nfc", "bluetooth", "network"], "virtual": "photo_seal", "file_instead": "seal_photo" }, { "id": "condition_sensor", "connections": ["bluetooth", "network"], "virtual": null, "file_instead": "reading_photo" }, { "id": "satellite_tracker", "connections": ["network"], "virtual": "phone_tracker", "file_instead": "trip_file" }, { "id": "fingerprint_reader", "connections": ["usb", "bluetooth", "serial"], "virtual": "idcn_entry", "file_instead": "clock_export" }, { "id": "pager_base", "connections": ["usb", "network", "serial"], "virtual": "phone_message", "file_instead": null }, { "id": "feedback_buttons", "connections": ["usb", "bluetooth", "network"], "virtual": "screen_rating", "file_instead": null }, { "id": "speaker", "connections": ["usb", "bluetooth", "audio_jack", "network"], "virtual": "screen_text", "file_instead": null }, { "id": "number_board", "connections": ["usb", "network", "serial"], "virtual": "screen_number", "file_instead": null }, { "id": "utility_meter", "connections": ["bluetooth", "network"], "virtual": "meter_reading_entry", "file_instead": "reading_photo" }, { "id": "door_access", "connections": ["network", "bluetooth"], "virtual": null, "file_instead": "paper_log" }, { "id": "video_recorder", "connections": ["network", "usb"], "virtual": "recorder_app", "file_instead": "clip_file" }, { "id": "gate_controller", "connections": ["network", "relay", "rs485"], "virtual": null, "file_instead": "paper_log" }, { "id": "relay_board", "connections": ["network", "relay", "usb"], "virtual": null, "file_instead": null }, { "id": "tag_reader", "connections": ["network", "rs485", "wiegand", "usb"], "virtual": "qr_pass", "file_instead": "paper_log" }, { "id": "plate_camera", "connections": ["network"], "virtual": "typed_plate", "file_instead": "clip_file" }, { "id": "weighbridge", "connections": ["serial", "network"], "virtual": "typed_weight", "file_instead": "ticket_photo", "certified_by": "weights_authority" }, { "id": "pump_controller", "connections": ["rs485", "serial", "network"], "virtual": "manual_pump_mode", "file_instead": "reading_photo" }, { "id": "tank_gauge", "connections": ["rs485", "serial", "network"], "virtual": "dip_reading_entry", "file_instead": "reading_photo" }, { "id": "ev_charger", "connections": ["network"], "virtual": "typed_reading", "file_instead": "reading_photo" }, { "id": "led_sign", "connections": ["network", "serial", "relay"], "virtual": "screen_sign", "file_instead": null }, { "id": "alarm_panel", "connections": ["network", "serial"], "virtual": null, "file_instead": "paper_log" }, { "id": "backup_power", "connections": ["network", "usb"], "virtual": null, "file_instead": null }, { "id": "intercom", "connections": ["network"], "virtual": "lynkchat_voice", "file_instead": null }, { "id": "turnstile", "connections": ["network", "relay", "wiegand"], "virtual": null, "file_instead": "paper_log" }, { "id": "ballot_scanner", "connections": ["usb", "network"], "virtual": null, "file_instead": "never" }, { "id": "security_key", "connections": ["usb", "nfc", "bluetooth"], "virtual": null, "file_instead": "never" }, { "id": "cash_acceptor", "connections": ["usb", "serial"], "virtual": "count_prompt", "file_instead": null }], "roles": { "receipt_printer": { "kind": "receipt_printer", "ways": ["network", "bluetooth", "usb", "device_print"] }, "ticket_printer": { "kind": "receipt_printer", "ways": ["network", "bluetooth", "usb", "device_print"], "stand_in": "ticket_on_screen" }, "kitchen_printer": { "kind": "receipt_printer", "ways": ["network", "usb"], "stand_in": "kitchen_ticket" }, "label_printer": { "kind": "label_printer", "ways": ["network", "bluetooth", "usb"] }, "scanner": { "kind": "barcode_scanner", "ways": ["bluetooth", "usb", "camera"] }, "cash_drawer": { "kind": "cash_drawer", "ways": ["drawer_cable"] }, "scale": { "kind": "scale", "ways": ["usb", "serial", "bluetooth"] }, "card_reader": { "kind": "card_reader", "ways": ["bluetooth"] }, "fingerprint_reader": { "kind": "fingerprint_reader", "ways": ["usb"] }, "pager": { "kind": "pager_base", "ways": ["bluetooth", "network"] }, "camera": { "kind": "camera", "ways": ["camera"] }, "bump_bar": { "kind": "bump_bar", "ways": ["usb", "bluetooth"] }, "speaker": { "kind": "speaker", "ways": ["bluetooth", "usb", "network"] }, "feedback_buttons": { "kind": "feedback_buttons", "ways": ["usb", "bluetooth", "network"] }, "number_board": { "kind": "number_board", "ways": ["network", "usb", "serial"] } }, "states": ["connected", "not_connected", "needs_update", "overdue", "not_working"], "ladder": ["hardware", "same_kind", "nearby_device", "stand_in", "by_hand", "file_or_paper"], "speed_targets_ms": { "find_first_device": 2000, "pair": 5000, "scan_to_screen": 100, "print_after_confirmed": 500, "stand_in_switch": 1000, "reconnect": 3000, "keeper_takeover": 10000, "app_ready": 2000 }, "future": { "interface_version": 1, "retire_notice_months": 12, "never_dropped_while_used": true, "new_kinds_by_register_only": true }, "conditions": { "connected": { "state": "connected", "warning": null }, "battery_low": { "state": "connected", "warning": "battery_low", "connections": ["bluetooth"] }, "unplugged": { "state": "not_connected", "warning": null }, "paper_out": { "state": "not_working", "warning": "paper_out", "kinds": ["receipt_printer", "label_printer"] }, "needs_update": { "state": "needs_update", "warning": null }, "overdue": { "state": "overdue", "warning": null }, "broken": { "state": "not_working", "warning": null } }, "stand_in_states": ["not_connected", "overdue", "not_working"] };
+const DRIVERS = { "pack": { "name": "LynkDriver", "version": "1.4.0", "released_at": 1793232000, "kind": "normal", "signed": "sandbox" }, "previous": [{ "version": "1.3.2", "kind": "security", "released_at": 1792627200 }, { "version": "1.3.0", "kind": "required", "released_at": 1791936000 }], "update_days": { "security": 0, "required": 3, "normal": 7 }, "where": { "online": "/business/devices/driver", "offline": "/download/driver" }, "kinds": [{ "id": "receipt_printer", "connections": ["usb", "bluetooth", "network", "serial"], "virtual": "screen_receipt", "file_instead": null }, { "id": "label_printer", "connections": ["usb", "bluetooth", "network"], "virtual": "pdf_labels", "file_instead": null }, { "id": "barcode_scanner", "connections": ["usb", "bluetooth"], "virtual": "camera_scanner", "file_instead": "count_file" }, { "id": "cash_drawer", "connections": ["usb", "serial", "network"], "virtual": "count_prompt", "file_instead": null }, { "id": "customer_display", "connections": ["usb", "network", "bluetooth"], "virtual": "second_screen", "file_instead": null }, { "id": "kitchen_display", "connections": ["network"], "virtual": "kitchen_ticket", "file_instead": null }, { "id": "bump_bar", "connections": ["usb", "bluetooth"], "virtual": "on_screen_keys", "file_instead": null }, { "id": "scale", "connections": ["usb", "serial", "bluetooth"], "virtual": "typed_weight", "file_instead": "ticket_photo" }, { "id": "card_reader", "connections": ["usb", "bluetooth", "audio_jack"], "virtual": "tap_to_pay", "file_instead": null, "certified_by": "payment_provider" }, { "id": "nfc_reader", "connections": ["usb", "nfc"], "virtual": "phone_nfc", "file_instead": null }, { "id": "fiscal_device", "connections": ["usb", "network", "serial"], "virtual": null, "file_instead": null, "certified_by": "tax_authority" }, { "id": "camera", "connections": ["usb", "network"], "virtual": "phone_camera", "file_instead": "clip_file" }, { "id": "keypad", "connections": ["usb", "bluetooth"], "virtual": "on_screen_keys", "file_instead": null }, { "id": "remote", "connections": ["bluetooth"], "virtual": "on_screen_keys", "file_instead": null }, { "id": "mesh_relay", "connections": ["bluetooth", "network"], "virtual": null, "file_instead": null }, { "id": "vehicle_tracker", "connections": ["network", "bluetooth"], "virtual": "phone_tracker", "file_instead": "trip_file" }, { "id": "obd_plug", "connections": ["bluetooth", "network"], "virtual": "phone_tracker", "file_instead": "trip_file" }, { "id": "tag", "connections": ["bluetooth", "nfc"], "virtual": "phone_tracker", "file_instead": null }, { "id": "e_seal", "connections": ["nfc", "bluetooth", "network"], "virtual": "photo_seal", "file_instead": "seal_photo" }, { "id": "condition_sensor", "connections": ["bluetooth", "network"], "virtual": null, "file_instead": "reading_photo" }, { "id": "satellite_tracker", "connections": ["network"], "virtual": "phone_tracker", "file_instead": "trip_file" }, { "id": "fingerprint_reader", "connections": ["usb", "bluetooth", "serial"], "virtual": "idcn_entry", "file_instead": "clock_export" }, { "id": "pager_base", "connections": ["usb", "network", "serial"], "virtual": "phone_message", "file_instead": null }, { "id": "feedback_buttons", "connections": ["usb", "bluetooth", "network"], "virtual": "screen_rating", "file_instead": null }, { "id": "speaker", "connections": ["usb", "bluetooth", "audio_jack", "network"], "virtual": "screen_text", "file_instead": null }, { "id": "number_board", "connections": ["usb", "network", "serial"], "virtual": "screen_number", "file_instead": null }, { "id": "utility_meter", "connections": ["bluetooth", "network"], "virtual": "meter_reading_entry", "file_instead": "reading_photo" }, { "id": "door_access", "connections": ["network", "bluetooth"], "virtual": null, "file_instead": "paper_log" }, { "id": "video_recorder", "connections": ["network", "usb"], "virtual": "recorder_app", "file_instead": "clip_file" }, { "id": "gate_controller", "connections": ["network", "relay", "rs485"], "virtual": null, "file_instead": "paper_log" }, { "id": "relay_board", "connections": ["network", "relay", "usb"], "virtual": null, "file_instead": null }, { "id": "tag_reader", "connections": ["network", "rs485", "wiegand", "usb"], "virtual": "qr_pass", "file_instead": "paper_log" }, { "id": "plate_camera", "connections": ["network"], "virtual": "typed_plate", "file_instead": "clip_file" }, { "id": "weighbridge", "connections": ["serial", "network"], "virtual": "typed_weight", "file_instead": "ticket_photo", "certified_by": "weights_authority" }, { "id": "pump_controller", "connections": ["rs485", "serial", "network"], "virtual": "manual_pump_mode", "file_instead": "reading_photo" }, { "id": "tank_gauge", "connections": ["rs485", "serial", "network"], "virtual": "dip_reading_entry", "file_instead": "reading_photo" }, { "id": "ev_charger", "connections": ["network"], "virtual": "typed_reading", "file_instead": "reading_photo" }, { "id": "led_sign", "connections": ["network", "serial", "relay"], "virtual": "screen_sign", "file_instead": null }, { "id": "alarm_panel", "connections": ["network", "serial"], "virtual": null, "file_instead": "paper_log" }, { "id": "backup_power", "connections": ["network", "usb"], "virtual": null, "file_instead": null }, { "id": "intercom", "connections": ["network"], "virtual": "lynkchat_voice", "file_instead": null }, { "id": "turnstile", "connections": ["network", "relay", "wiegand"], "virtual": null, "file_instead": "paper_log" }, { "id": "ballot_scanner", "connections": ["usb", "network"], "virtual": null, "file_instead": "never" }, { "id": "security_key", "connections": ["usb", "nfc", "bluetooth"], "virtual": null, "file_instead": "never" }, { "id": "cash_acceptor", "connections": ["usb", "serial"], "virtual": "count_prompt", "file_instead": null }], "roles": { "receipt_printer": { "kind": "receipt_printer", "ways": ["network", "bluetooth", "usb", "device_print"] }, "ticket_printer": { "kind": "receipt_printer", "ways": ["network", "bluetooth", "usb", "device_print"], "stand_in": "ticket_on_screen" }, "kitchen_printer": { "kind": "receipt_printer", "ways": ["network", "usb"], "stand_in": "kitchen_ticket" }, "label_printer": { "kind": "label_printer", "ways": ["network", "bluetooth", "usb"] }, "scanner": { "kind": "barcode_scanner", "ways": ["bluetooth", "usb", "camera"] }, "cash_drawer": { "kind": "cash_drawer", "ways": ["drawer_cable"] }, "scale": { "kind": "scale", "ways": ["usb", "serial", "bluetooth"] }, "card_reader": { "kind": "card_reader", "ways": ["bluetooth"] }, "fingerprint_reader": { "kind": "fingerprint_reader", "ways": ["usb"] }, "pager": { "kind": "pager_base", "ways": ["bluetooth", "network"] }, "camera": { "kind": "camera", "ways": ["camera"] }, "bump_bar": { "kind": "bump_bar", "ways": ["usb", "bluetooth"] }, "speaker": { "kind": "speaker", "ways": ["bluetooth", "usb", "network"] }, "feedback_buttons": { "kind": "feedback_buttons", "ways": ["usb", "bluetooth", "network"] }, "number_board": { "kind": "number_board", "ways": ["network", "usb", "serial"] } }, "states": ["connected", "not_connected", "needs_update", "overdue", "not_working"], "ladder": ["hardware", "same_kind", "nearby_device", "stand_in", "by_hand", "file_or_paper"], "speed_targets_ms": { "find_first_device": 2000, "pair": 5000, "scan_to_screen": 100, "print_after_confirmed": 500, "stand_in_switch": 1000, "reconnect": 3000, "keeper_takeover": 10000, "app_ready": 2000 }, "future": { "interface_version": 1, "retire_notice_months": 12, "never_dropped_while_used": true, "new_kinds_by_register_only": true }, "conditions": { "connected": { "state": "connected", "warning": null }, "battery_low": { "state": "connected", "warning": "battery_low", "connections": ["bluetooth"] }, "unplugged": { "state": "not_connected", "warning": null }, "paper_out": { "state": "not_working", "warning": "paper_out", "kinds": ["receipt_printer", "label_printer"] }, "needs_update": { "state": "needs_update", "warning": null }, "overdue": { "state": "overdue", "warning": null }, "broken": { "state": "not_working", "warning": null } }, "stand_in_states": ["not_connected", "overdue", "not_working"], "came_in": ["hardware", "stand_in", "by_hand", "file", "paper"], "ladder_came_in": { "hardware": "hardware", "same_kind": "hardware", "nearby_device": "hardware", "stand_in": "stand_in", "by_hand": "by_hand", "file_or_paper": "file" }, "by_hand": { "reasons": ["hardware_down", "no_stand_in", "hardware_wrong", "other"], "pin_kinds": ["door_access", "gate_controller", "turnstile"], "pin_roles": ["owner", "manager"], "never": ["card_reader", "fiscal_device", "ballot_scanner", "security_key", "relay_board", "backup_power", "condition_sensor", "mesh_relay"] }, "no_shortcut": { "card_reader": "other_payment_ways", "fiscal_device": "country_rule", "ballot_scanner": "election_paper_process", "security_key": "another_registered_way", "condition_sensor": "reading_missing", "relay_board": "switch_by_itself", "backup_power": "power_unit_only", "mesh_relay": "cloud_when_online", "door_access": "by_hand_with_pin", "gate_controller": "by_hand_with_pin", "turnstile": "by_hand_with_pin", "alarm_panel": "panel_by_itself" }, "touches": { "barcode_scanner": ["stock"], "scale": ["money", "stock"], "weighbridge": ["money"], "pump_controller": ["money", "stock"], "tank_gauge": ["stock"], "ev_charger": ["money"], "utility_meter": ["money"], "cash_drawer": ["money"], "cash_acceptor": ["money"] }, "files": { "max_bytes": 26214400, "types": { "count_file": ["csv", "json"], "clock_export": ["csv", "json"], "trip_file": ["csv", "json"], "clip_file": ["mp4"], "ticket_photo": ["png", "jpeg", "webp", "pdf"], "reading_photo": ["png", "jpeg", "webp", "pdf"], "seal_photo": ["png", "jpeg", "webp", "pdf"], "paper_log": ["png", "jpeg", "webp", "pdf"] }, "photo_types": ["png", "jpeg", "webp", "pdf"], "refused": ["program", "archive", "unknown"], "states": ["queued", "sent", "accepted", "confirmed", "failed"] }, "paper_forms": { "attendance_sheet": ["fingerprint_reader"], "stock_count_sheet": ["barcode_scanner", "scale"], "meter_readings": ["utility_meter", "tank_gauge", "pump_controller", "ev_charger", "weighbridge"], "gate_log": ["gate_controller", "tag_reader", "turnstile", "plate_camera", "alarm_panel"], "visitor_log": ["door_access"] }, "memory": { "kinds": ["fingerprint_reader", "vehicle_tracker", "obd_plug", "satellite_tracker", "video_recorder", "tag_reader", "e_seal"] } };
 
 // ---- ts/src/hardware.js
 
 
 
+
 const hwEsc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] ?? c);
 const HW_CONDITIONS = Object.keys(DRIVERS.conditions);
+const SAMPLE_BYTES = {
+    csv: [...new TextEncoder().encode("at,seq,qty\n1,1,2\n")], png: [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0],
+    mp4: [0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6f, 0x6d], program: [0x4d, 0x5a, 0x90, 0x00, 0x03],
+};
 class HwSim {
     roles;
+    intake = null;
     cond = {};
     constructor(roles) {
         this.roles = roles;
@@ -5600,19 +5764,67 @@ class HwSim {
     status(role) { return roleStatus(DRIVERS, role, this.cond[role] ?? "connected"); }
     problems() { return this.roles.map((r) => this.status(r)).filter((s) => s.state !== "connected" || s.warning); }
     down(role) { return this.status(role).next !== null; }
+    instead(role) {
+        const s = ladderWalk(DRIVERS, role, { stand_in: false, by_hand: false });
+        return { file: s.file ?? null, paper: s.paper ?? null };
+    }
+    open(role, cameIn) {
+        const w = this.instead(role);
+        if (!this.roles.includes(role) || !(cameIn === "file" ? w.file : w.paper))
+            return false;
+        this.intake = { role, kind: roleKind(DRIVERS, role) ?? role, came_in: cameIn, sample: null, report: null, state: "" };
+        return true;
+    }
+    sample(which) {
+        const i = this.intake;
+        if (!i)
+            return;
+        const types = i.came_in === "paper" ? (DRIVERS.files?.photo_types ?? []) : (DRIVERS.files?.types[this.instead(i.role).file ?? ""] ?? []);
+        const kind = which === "program" ? "program" : (["csv", "png", "mp4"].find((x) => types.includes(x)) ?? "png");
+        i.sample = which;
+        i.state = "";
+        i.report = checkIntake(DRIVERS, i.kind, i.came_in, new Uint8Array(SAMPLE_BYTES[kind] ?? []), [{ at: 1, seq: 1, device: "sample", qty: 2 }, { at: 2, seq: 2, device: "sample", qty: 5 }]);
+    }
+    send(online) {
+        const i = this.intake;
+        if (!i?.report)
+            return;
+        i.state = i.report.errors.length ? "failed" : !online ? "queued" : i.report.needs_second ? "sent" : "accepted";
+    }
+    close() { this.intake = null; }
+}
+function intakeSheetHtml(t, sim) {
+    const i = sim.intake;
+    if (!i)
+        return "";
+    const w = sim.instead(i.role), form = i.came_in === "paper" ? (w.paper ?? paperForm(DRIVERS, i.kind)) : null;
+    const what = i.came_in === "paper" ? t("emk_fi_paper_ready", { form: t(`emk_fi_form_${form ?? ""}`) }) : t(`emk_fi_what_${w.file ?? ""}`);
+    const r = i.report;
+    const report = !r ? "" : r.errors.length
+        ? noticeHtml(t, { level: "error", text: t(r.errors.some((e) => e.code === "type_refused") ? "emk_fi_refused" : r.errors.some((e) => e.code === "type_not_allowed") ? "emk_fi_wrong_type" : "emk_fi_rows_wrong"), how: t("emk_fi_fix") })
+        : noticeHtml(t, { level: "success", text: t("emk_fi_rows_ok", { n: String(r.accepted) }), ...(r.needs_second ? { how: t("emk_fi_second") } : {}) });
+    const chip = i.state ? `<p class="emk-note" role="status"><span class="chip st-${i.state}">${hwEsc(t(`st_${i.state}`))}</span></p>` : "";
+    return `<div class="emk-sheet" role="dialog" aria-label="${hwEsc(t(i.came_in === "paper" ? "emk_fi_paper" : "emk_fi_send"))}"><h2>${hwEsc(t(i.came_in === "paper" ? "emk_fi_paper" : "emk_fi_send"))}</h2>
+    <p>${hwEsc(what)}</p><div class="emk-choices"><button type="button" class="emk-choice" data-act="emk:fisample:good" aria-pressed="${i.sample === "good"}"><strong>${hwEsc(t(i.came_in === "paper" ? "emk_fi_sample_photo" : "emk_fi_sample_file"))}</strong></button>
+    <button type="button" class="emk-choice" data-act="emk:fisample:program" aria-pressed="${i.sample === "program"}"><strong>${hwEsc(t("emk_fi_sample_program"))}</strong></button></div>
+    ${report}${chip}<div class="emk-tabs"><button type="button" class="emk-btn primary" data-act="emk:fisend" ${r && !i.state ? "" : "disabled"} data-why="${hwEsc(t("emk_fi_pick_first"))}">${hwEsc(t("emk_fi_send_now"))}</button>
+    <button type="button" class="emk-btn" data-act="emk:ficlose">${hwEsc(t("emk_close"))}</button></div></div>`;
 }
 function hardwarePanelHtml(t, sim) {
     if (!sim.roles.length)
         return hardwareNoneHtml(t);
     return `<div class="ctl-extra" data-ctl="hardware" role="group" aria-label="${hwEsc(t("emk_hw_panel"))}"><p class="plabel">${hwEsc(t("emk_hw_panel"))}</p>${sim.roles.map((r) => `<label><span>${hwEsc(t(`emk_hw_${r}`))}</span> <select data-kit="hw:${r}">${conditionsFor(DRIVERS, r).map((c) => `<option value="${c}"${sim.cond[r] === c ? " selected" : ""}>${hwEsc(t(`emk_hwc_${c}`))}</option>`).join("")}</select></label>`).join("")}</div>`;
 }
-function hardwareLineHtml(t, sim) {
+function hardwareLineHtml(t, sim, signedIn = true) {
     const p = sim.problems();
     if (!p.length)
         return "";
     return `<div class="hwd-line" role="status">${p.map((s) => {
         const instead = s.stand_in ? ` ${hwEsc(t("emk_hw_using").replace("{x}", t(`emk_hws_${s.stand_in}`)))}` : s.next === "by_hand" ? ` ${hwEsc(t("emk_hw_by_hand"))}` : "";
-        return `<p><strong>${hwEsc(t(`emk_hw_${s.role}`))}:</strong> ${hwEsc(t(`emk_hwc_${sim.cond[s.role]}`))}.${instead}</p>`;
+        const w = s.next && signedIn ? sim.instead(s.role) : { file: null, paper: null }; // the ladder's last step (D19, D21): only after a staff PIN
+        const acts = (w.file ? `<button type="button" class="emk-btn" data-act="emk:intake:${s.role}">${hwEsc(t("emk_fi_send"))}</button>` : "")
+            + (w.paper ? `<button type="button" class="emk-btn" data-act="emk:paper:${s.role}">${hwEsc(t("emk_fi_paper"))}</button>` : "");
+        return `<p><strong>${hwEsc(t(`emk_hw_${s.role}`))}:</strong> ${hwEsc(t(`emk_hwc_${sim.cond[s.role]}`))}.${instead}</p>${acts ? `<p class="hwd-acts">${acts}</p>` : ""}`;
     }).join("")}</div>`;
 }
 
@@ -6140,6 +6352,26 @@ class EmKit extends PageWait {
                 this.hwKind = v;
                 this.press("key");
                 break;
+            case "intake":
+                this.hw.open(v, "file");
+                this.press("key");
+                break; // the ladder's last step (DRIVER UPDATE D19 to D21)
+            case "paper":
+                this.hw.open(v, "paper");
+                this.press("key");
+                break;
+            case "fisample":
+                this.hw.sample(v === "program" ? "program" : "good");
+                this.press("key");
+                break;
+            case "fisend":
+                this.hw.send(L.online);
+                this.press(this.hw.intake?.state === "failed" ? "error" : "confirm");
+                break;
+            case "ficlose":
+                this.hw.close();
+                this.press("key");
+                break;
             case "way":
                 this.lastWay = v;
                 this.press(v === "print" ? "printer" : "confirm");
@@ -6311,13 +6543,19 @@ function wireKit(k, o) {
             }
             k.apply(screen, { t: o.t, online: o.online, redraw: o.redraw, retryAct: "emk:retry", retryClass: "emk-btn" });
             const b = k.banner(look());
-            const hl = hardwareLineHtml(o.t, k.hw); // a piece that is down shows what is used instead (D12, D18)
+            const locked = Boolean(screen.querySelector(".pinpad")); // nothing is sent from a locked screen: the staff PIN comes first
+            if (locked)
+                k.hw.close();
+            const hl = hardwareLineHtml(o.t, k.hw, !locked); // a piece that is down shows what is used instead (D12, D18)
             if (hl)
                 screen.insertAdjacentHTML("afterbegin", hl);
             if (b)
                 screen.insertAdjacentHTML("afterbegin", b);
             if (sh)
                 screen.insertAdjacentHTML("beforeend", sh);
+            const ih = locked ? "" : intakeSheetHtml(o.t, k.hw); // sending a file, photo or paper form instead (D19 to D21)
+            if (ih)
+                screen.insertAdjacentHTML("beforeend", ih);
         },
     };
 }

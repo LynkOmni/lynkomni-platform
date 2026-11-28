@@ -34,7 +34,7 @@ export interface Rec { id: string; person: string; inAt: number; outAt: number |
 interface Visitor { id: string; name: string; host: string; doc: "official" | "work" | "none"; state: "inside" | "waiting_for_manager" | "refused" | "left"; allowedBy: string | null; guardian: boolean }
 interface Req { id: string; person: string; kind: "delete_my_details" | "dispute"; days: number; reminded: number; closed: string | null }
 interface Draft { name: string; idNumber: string; idDoc: "official" | "work"; set: AttendSet; id: string | null }
-interface DoorState { step: "pin" | "check" | "done"; dir: "in" | "out"; pin: string; pinFails: number; pausedUntil: number; member: Person | null; attempts: ("ok" | "fail")[]; broken: string[]; typed: string; checker: string | null; out: DoorOut | null; note: string; minutes: number }
+interface DoorState { step: "pin" | "check" | "done"; dir: "in" | "out"; pin: string; pinFails: number; pausedUntil: number; member: Person | null; attempts: ("ok" | "fail")[]; broken: string[]; typed: string; checker: string | null; out: DoorOut | null; note: string; minutes: number; ownLang: boolean }
 interface DoorDevice { id: string; name: string; locked: boolean }
 interface CourseEvent { id: string; name: string; attendees: number; sessions: number; cert: string }
 
@@ -70,7 +70,7 @@ export class AttendDesk {
   note = "";
   private lastMinutes = 0;
   constructor(private emit: AtEmit, readonly plans: Record<AtTier, AtPlan>, private now: () => number = Date.now) {}
-  static freshDoor(dir: "in" | "out" = "in"): DoorState { return { step: "pin", dir, pin: "", pinFails: 0, pausedUntil: 0, member: null, attempts: [], broken: [], typed: "", checker: null, out: null, note: "", minutes: 0 }; }
+  static freshDoor(dir: "in" | "out" = "in"): DoorState { return { step: "pin", dir, pin: "", pinFails: 0, pausedUntil: 0, member: null, attempts: [], broken: [], typed: "", checker: null, out: null, note: "", minutes: 0, ownLang: false }; }
 
   plan(): AtPlan { return this.plans[this.tier]; }
   person(id: string | null): Person | undefined { return this.people.find((p) => p.id === id); }
@@ -341,6 +341,7 @@ export class AttendDesk {
       case "digit": if (/^\d$/.test(v)) this.doorDigit(v); break;
       case "doorback": this.doorBack(); break;
       case "doornext": this.doorReset(); break;
+      case "ownlang": this.door.ownLang = true; break;                     // back to the kiosk's own language, for this visit only
       case "readerok": this.doorReader("ok"); break;
       case "readerfail": this.doorReader("fail"); break;
       case "readerbroken": this.doorReader("not_working"); break;
@@ -498,10 +499,15 @@ export function reportsView(d: AttendDesk, L: AtLook): string {
 
 /** The door on any device: Check-in or Check-out, the PIN (dots only), then the person's set; in the person's own language after
  *  the PIN. Works by touch, by the device's number keys, or by the on-screen keys with arrows and OK. */
-export function atDoor(d: AttendDesk, L: AtLook, speak?: { t: (lang: string) => T; dir: (lang: string) => "ltr" | "rtl"; code: (lang: string) => string }, keys = false): string {
+export interface DoorSpeak { t: (lang: string) => T; dir: (lang: string) => "ltr" | "rtl"; code: (lang: string) => string; own?: () => string; native?: (lang: string) => string }
+export function atDoor(d: AttendDesk, L: AtLook, speak?: DoorSpeak, keys = false): string {
   const D = d.door, m = D.member;
-  // once the person is known, the whole screen speaks their language, never a mix (owner report 2026-11-27)
-  const tl = m && speak ? speak.t(m.lang) : L.t, attrs = m && speak ? ` lang="${esc(speak.code(m.lang))}" dir="${speak.dir(m.lang)}"` : "";
+  // once the person is known, the whole screen speaks their language, never a mix (owner report 2026-11-27); a small line says which
+  // language is on, in theirs, with one button back labelled in the device's own language, for this visit only (owner 2026-11-28)
+  const own = speak?.own?.() ?? "", theirs = Boolean(m && speak && !D.ownLang);
+  const tl = theirs && m && speak ? speak.t(m.lang) : L.t, attrs = theirs && m && speak ? ` lang="${esc(speak.code(m.lang))}" dir="${speak.dir(m.lang)}"` : "";
+  const langLine = theirs && m && speak?.native && own && m.lang !== own
+    ? `<p class="ph-langline" role="status"><span>${esc(tl("ppl_at_lang_on", { lang: speak.native(m.lang) }))}</span> <button type="button" class="ghost" data-act="at:ownlang" lang="${esc(speak.code(own))}" dir="${speak.dir(own)}">${esc(L.t("ppl_at_lang_back", { lang: speak.native(own) }))}</button></p>` : "";
   const pad = keys ? `<div class="ph-keys" dir="ltr">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button type="button" data-act="at:digit:${n}">${n}</button>`).join("")}<button type="button" data-act="at:doorback" aria-label="${esc(tl("ppl_at_delete_key"))}">${L.icon("ui-arrow-left")}</button><button type="button" data-act="at:digit:0">0</button><span></span></div>` : "";
   if (D.step === "pin") return `<div class="ph-door" data-item="door_screen"><div class="ph-choices small">${(["in", "out"] as const).map((x) => `<button type="button" class="ph-choice" data-act="at:dir:${x}" ${atOn(D.dir === x)}><strong>${esc(tl(x === "in" ? "ppl_check_in" : "ppl_at_check_out"))}</strong></button>`).join("")}</div>
     <h2>${esc(tl("ppl_door_pin"))}</h2><div class="dots" role="img" aria-label="${esc(tl("ppl_digits_typed", { n: D.pin.length, of: PIN_LENGTH }))}">${Array.from({ length: PIN_LENGTH }, (_, i) => `<i class="${i < D.pin.length ? "on" : ""}"></i>`).join("")}</div>
@@ -509,14 +515,14 @@ export function atDoor(d: AttendDesk, L: AtLook, speak?: { t: (lang: string) => 
   if (D.step === "done" && D.out && m) {
     const ok = D.out.result === "in";
     const msg = ok ? tl(D.dir === "in" ? "ppl_door_welcome" : "ppl_door_bye", { name: m.name, time: L.clock(m.at) }) : tl(D.out.result === "pin_blocked" ? "ppl_door_blocked" : "ppl_door_see_manager");
-    return `<div class="ph-door done" data-item="door_screen"${attrs}>${L.icon(ok ? "ui-check" : "ui-warning", "bigcheck")}<h2 role="status">${esc(msg)}</h2>${ok && D.dir === "out" ? `<p>${esc(tl("ppl_at_today_time", { h: Math.floor(D.minutes / 60), m: D.minutes % 60 }))}</p>` : ""}
+    return `<div class="ph-door done" data-item="door_screen"${attrs}>${langLine}${L.icon(ok ? "ui-check" : "ui-warning", "bigcheck")}<h2 role="status">${esc(msg)}</h2>${ok && D.dir === "out" ? `<p>${esc(tl("ppl_at_today_time", { h: Math.floor(D.minutes / 60), m: D.minutes % 60 }))}</p>` : ""}
       ${ok && D.out.backup_from ? `<p class="sub">${esc(tl(`ppl_at_backup_${D.out.backup_from}`))}</p>` : ""}${ok ? m.flags.map((f) => `<p class="sub">${esc(tl(`ppl_flag_${f}`))}</p>`).join("") : ""}
       <button type="button" class="primary" data-act="at:doornext">${esc(tl("ppl_next_person"))}</button></div>`;
   }
   const means = D.out?.means, moved = D.out?.backup_from ? `<p class="note" role="status">${esc(tl(`ppl_at_backup_${D.out.backup_from}`))}</p>` : "";
-  if (means === "idcn" && m) return `<div class="ph-door" data-item="door_screen"${attrs}>${moved}${idcnEntry({ typed: D.typed.length, checkers: d.doorCheckers(), me: m.name, chosen: D.checker, triesLeft: d.idcnTriesLeft() }, tl)}${pad}
+  if (means === "idcn" && m) return `<div class="ph-door" data-item="door_screen"${attrs}>${langLine}${moved}${idcnEntry({ typed: D.typed.length, checkers: d.doorCheckers(), me: m.name, chosen: D.checker, triesLeft: d.idcnTriesLeft() }, tl)}${pad}
     <button type="button" class="primary" data-act="at:idcn" ${atOff(D.typed.length !== IDCN_LENGTH || !D.checker)}>${esc(tl(D.dir === "in" ? "ppl_check_in" : "ppl_at_check_out"))}</button></div>`;
-  return `<div class="ph-door" data-item="door_screen"${attrs}>${moved}<h2>${esc(tl(means === "face" ? "ppl_door_face" : "ppl_door_finger"))}</h2>${L.icon(means === "face" ? "ui-user" : "ui-lock", "bigcheck")}
+  return `<div class="ph-door" data-item="door_screen"${attrs}>${langLine}${moved}<h2>${esc(tl(means === "face" ? "ppl_door_face" : "ppl_door_finger"))}</h2>${L.icon(means === "face" ? "ui-user" : "ui-lock", "bigcheck")}
     <p class="sub">${esc(tl("ppl_reader_sandbox"))}</p><div class="ph-row" dir="ltr"><button type="button" class="primary" data-act="at:readerok">${esc(tl("ppl_reader_ok"))}</button>
     <button type="button" class="ghost" data-act="at:readerfail">${esc(tl("ppl_reader_fail"))}</button><button type="button" class="ghost" data-act="at:readerbroken">${esc(tl("ppl_reader_broken"))}</button></div></div>`;
 }

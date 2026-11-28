@@ -2,6 +2,17 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.132.0 (2026-11-29)
+DRIVER UPDATE part C: when hardware fails, the work still comes in (blueprint 95, D18 to D24 and D59).
+- The ladder now moves the work, in its fixed order: the hardware, another one of the same kind, a nearby device, the stand-in, typing it by hand, then a file, photo or paper form.
+- Typing by hand always needs a reason. Rows that touch money or stock wait for a second person, never the one who typed them. A door, gate or turnstile opens by hand only with a manager's or the owner's PIN.
+- Card readers, fiscal devices, ballot scanners and security keys are never typed or replaced by a file. A missing sensor reading stays missing.
+- Send a file instead and Print a paper form appear on a device when a piece of hardware is down (after the staff PIN). The file's type is read from its bytes; programs and archives are refused; each file gets a check report and nothing joins while it shows an error. Numbers must be whole.
+- Accepted rows become the same records the hardware writes, marked as coming from a file or paper. Records a device kept while cut off join once by device and sequence number, so nothing counts twice.
+- Contract version 21: every record a device writes may say how it came in (hardware, stand-in, by hand, file or paper), with six new events. Older records are never rewritten.
+- LynkKiosk (and every door): once the person is known, a small line says which language is on, in their language, with one button back labelled in the kiosk's own language, for that visit only.
+- 29 new screen words in all 38 languages.
+
 ## v0.131.6 (2026-11-28)
 Three company email addresses joined the contacts map (owner): lawenforcement@cruxomni.com (police and court requests, shown on the new page /legal/law-enforcement), copyright@cruxomni.com (copyright and trademark notices, on the new page /legal/copyright) and dpo@cruxomni.com (the data protection officer, on the Privacy policy). LynkOmni now uses 46 addresses: 31 mailboxes, 9 sending addresses, 4 automatic patterns and the 2 sign-in accounts. Creating the three groups and the sending subdomains is on the owner's list.
 

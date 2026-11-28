@@ -61,6 +61,8 @@ class Platform(_Base):
         s.office_money = OfficeMoney(s)                       # gift cards, store credit, deposits, matching and payment costs in LynkAcc (67.17)
         from services.files import Files
         s.files = Files(s)                                    # LynkFiles' document engine (SIX SERVICES UPDATE, section 4 step E3)
+        from services.hardware_intake import HardwareIntake
+        s.hardware_intake = HardwareIntake(s)                 # when hardware fails: typing by hand, files, paper forms, memory (DRIVER UPDATE part C)
         from services.hr import People
         s.hr = People(s)                                      # LynkHR in the cloud (SIX SERVICES UPDATE 69.3, build section 4B)
         from services.projects import Projects
