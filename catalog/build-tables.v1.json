@@ -2446,6 +2446,55 @@
      "done": {}
     }
    ]
+  },
+  {
+   "id": "97.6",
+   "update": "SEO UPDATE",
+   "blueprint_section": 97,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "LynkReach foundation (Phase 1): every public page built from the catalog, names register and billing; sitemap, canonical addresses, structured data and the public facts page; technical checks (Phase 3); the new rule \"seo\" in the one rulebook; the claims check; pages following real availability per country; now-called pages for retired names; plain no-script public pages; IndexNow, Google Search Console and Bing Webmaster verification; every language with hreflang (Phase 5); LynkReach in the names register",
+     "done": {}
+    },
+    {
+     "sections": [
+      "6"
+     ],
+     "part": "The help centre and FAQ from one source shared with LynkAssist's offline answers, with FAQ structured data",
+     "done": {}
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "Merchants' shop and listing pages in search by their choice, with local business and product structured data and the \"how people find you\" report",
+     "done": {}
+    },
+    {
+     "sections": [
+      "11"
+     ],
+     "part": "Developer pages and LynkDoc in search; LynkReach's own API",
+     "done": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "The LynkReach command center for staff: keyword intelligence, competitors (public pages only), content drafting with approval, rankings, authority, AI answers, brand protection and LynkOmni's own totals-only analytics (Phases 2, 4, 6, 7 and 8)",
+     "done": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "App store listings and their search in every language",
+     "done": {}
+    }
+   ]
   }
  ]
 }

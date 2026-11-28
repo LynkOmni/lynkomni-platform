@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.131.4 (2026-11-28)
+The SEO UPDATE is agreed and written into the master blueprint as section 97: LynkReach (Search visibility), LynkOmni's own system for being found in search engines, AI answers, app stores and every language and country, with its twenty engines, fourteen LynkOmni improvements and safety rules. Its build table 97.6 is in the build tables (sections 5, 6, 7, 11, 12 and 14). Nothing is built yet; no price change.
+
 ## v0.131.3 (2026-11-27)
 The newsletter is now called LynkLetter, with Newsletter as its plain word (owner).
 - LynkLetter is in the names register with its plain word and one-line description in all 38 languages; the footer's sign-up box is headed "LynkLetter (Newsletter)" above "Stay in the loop".
