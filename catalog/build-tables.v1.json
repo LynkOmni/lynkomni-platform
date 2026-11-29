@@ -801,7 +801,12 @@
       "5"
      ],
      "part": "The whole SEO base (speed budgets, sitemaps, robots, change notices, page data, titles and descriptions in 38 languages, language links, sharing cards, country and entity pages, templates and tools, glossary, comparisons, trust and company pages, the keyword register, the summary file for AI assistants, page owners and review dates, link checks, search measurement); the email template system, sender proof, sending streams and the safety phrase; LynkAssist's public quality page",
-     "done": {}
+     "done": {},
+     "progress": {
+      "5": [
+       "v0.134.0: step 1, sitemap, robots, titles and descriptions in 38 languages for the built pages, language addresses"
+      ]
+     }
     },
     {
      "sections": [
@@ -1016,7 +1021,12 @@
       "5"
      ],
      "part": "The website: header menu, folding footer, phone menu, sticky button, product and pricing pages",
-     "done": {}
+     "done": {},
+     "progress": {
+      "5": [
+       "v0.134.0: step 1, the website header (every product in its group, Solutions, Pricing, Developers, country and language, Open LynkOmni, the folding phone menu), a page for every product and the pricing page, from the registers"
+      ]
+     }
     },
     {
      "sections": [
@@ -1793,7 +1803,12 @@
       "5"
      ],
      "part": "Website pages, product pages, pricing and emails use the same labels; every product page's title, description, sharing card and app store text lead with the name and its plain word, and the keyword register takes every name, plain word, description, spoken form and old name in every language (catalog/search.v1.json names); the public Names A to Z page (lynkomni.com/names)",
-     "done": {}
+     "done": {},
+     "progress": {
+      "5": [
+       "v0.134.0: step 1, every product page's title leads with the Lynk name and its plain word, its description is the name's one-line description"
+      ]
+     }
     },
     {
      "sections": [
@@ -2458,7 +2473,12 @@
       "5"
      ],
      "part": "LynkReach foundation (Phase 1): every public page built from the catalog, names register and billing; sitemap, canonical addresses, structured data and the public facts page; technical checks (Phase 3); the new rule \"seo\" in the one rulebook; the claims check; pages following real availability per country; now-called pages for retired names; plain no-script public pages; IndexNow, Google Search Console and Bing Webmaster verification; every language with hreflang (Phase 5); LynkReach among the internal names (staff only, never a public name)",
-     "done": {}
+     "done": {},
+     "progress": {
+      "5": [
+       "v0.134.0: step 1, every built page drawn from the catalog, names register and billing (ts/src/site.ts, catalog/site.v1.json); the sitemap and robots file (tools/site_files.py); titles, descriptions, canonical addresses and page data for search engines"
+      ]
+     }
     },
     {
      "sections": [

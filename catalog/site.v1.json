@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "agreed": "2026-11-29 (build section 5 step 1: the website engine, home, product pages and pricing)",
+ "rule": "The website lynkomni.com is built only from the registers: every page in catalog/search.v1.json (address, title and description keys, breadcrumb, languages), every product from catalog/products.v1.json with its Lynk name and plain word (catalog/names.v1.json), its prices only from services/billing.py FAMILIES and its availability only from providers.availability. ts/src/site.ts draws every page (header, page, footer, page facts for search engines) and the same function serves the website emulator and the built site. Nothing on a page is typed by hand: no price, name, address or claim outside the registers. A page joins the sitemap only once it is built (built below); the rest stay planned in the search register.",
+ "built": [
+  "/",
+  "/pricing",
+  "/motion",
+  "/payments"
+ ],
+ "built_kinds": [
+  "product"
+ ],
+ "gates": {
+  "rule": "A regulated product shows \"Coming to your country soon.\" with Notify me until its licensed partner is signed in that country (providers.availability); every other product works everywhere.",
+  "lynkvcard": "vcard",
+  "lynkexchange": "exchange",
+  "lynkbet": "betting"
+ },
+ "prices": {
+  "rule": "Standard prices in US dollars a month, read from services/billing.py FAMILIES and held as whole cents. A person's own currency is shown at checkout by the payment partner; the website never converts a price itself.",
+  "currency": "USD"
+ },
+ "header": {
+  "rule": "catalog/navigation.v1.json header.website: Skip to content, the logo home, Products (every product in its menu group), Solutions, Pricing, search, country and language, Open LynkOmni.",
+  "links": [
+   "/pricing",
+   "/solutions",
+   "/developers"
+  ]
+ },
+ "facts": {
+  "rule": "Every built page carries its head from ts/src/pagehead.ts (title, description, canonical, one alternate per language and x-default, robots, sharing tags, breadcrumb data); a product page adds Product data with one Offer per tier from billing; the home page adds the Organization's name, address and logo only."
+ },
+ "payments_page": {
+  "path": "/payments",
+  "gate": "payments",
+  "rule": "Payments are internal (blueprint section 100): LynkMPay, LynkCheckout and LynkRecover are LynkOmni's own payment engines, never products, so they have no product page, menu entry or price. /payments is the one public page about getting paid: how each service is paid through licensed partners, shown as \"Coming to your country soon.\" with Notify me until a partner is signed."
+ },
+ "design": {
+  "agreed": "2026-11-29 (owner: a $500 billion level website, like the biggest technology companies but unique to LynkOmni)",
+  "look": "Light for reading, with deep dark showcase sections lit in LynkOmni violet (design tokens only; the dark sections use the dark token set); follows the visitor's dark mode.",
+  "hero": "Home: the moving network of every service and device linked to LynkOmni (the meaning of the name), then on scroll real LynkOmni screens working on a phone, a tablet and a computer, labelled Sample.",
+  "demos": "Every product page: a short automatic walkthrough on the devices people already own, then Try it yourself to switch device and connection and watch the five states.",
+  "motion": "Rich but calm: sections reveal, charts and counters draw, sliders move; every movement stops under reduced motion and in Lite mode, and nothing waits for an animation.",
+  "words": "Company wording only from the locked company profile (blueprint 81); every number from the registers or billing; sample screens labelled Sample."
+ }
+}

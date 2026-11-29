@@ -92,7 +92,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned"
+   "status": "built"
   },
   {
    "url": "https://lynkomni.com/about",
@@ -132,7 +132,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkAcademy",
    "plain_key": "nm_academy",
    "old_names": []
@@ -148,7 +148,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkAcc",
    "plain_key": "nm_acc",
    "old_names": [
@@ -192,7 +192,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkAssist",
    "plain_key": "nm_assist",
    "old_names": []
@@ -208,7 +208,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkStat",
    "plain_key": "nm_stat",
    "old_names": [
@@ -226,7 +226,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkAttend",
    "plain_key": "nm_attend",
    "old_names": []
@@ -242,7 +242,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkBet",
    "plain_key": "nm_bet",
    "old_names": []
@@ -297,7 +297,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkCCTV",
    "plain_key": "nm_cctv",
    "old_names": []
@@ -313,7 +313,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkChat",
    "plain_key": "nm_chat",
    "old_names": []
@@ -342,7 +342,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkCRM",
    "plain_key": "nm_crm",
    "old_names": []
@@ -358,7 +358,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkDev",
    "plain_key": "nm_dev",
    "old_names": []
@@ -454,7 +454,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkFiles",
    "plain_key": "nm_files",
    "old_names": []
@@ -470,7 +470,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkGate",
    "plain_key": "nm_gate",
    "old_names": []
@@ -486,7 +486,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkGrow",
    "plain_key": "nm_grow",
    "old_names": []
@@ -502,7 +502,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkGuard",
    "plain_key": "nm_guard",
    "old_names": []
@@ -558,7 +558,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkHR",
    "plain_key": "nm_hr",
    "old_names": []
@@ -587,7 +587,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkInv",
    "plain_key": "nm_inv",
    "old_names": []
@@ -694,7 +694,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned"
+   "status": "built"
   },
   {
    "url": "https://lynkomni.com/motion/air",
@@ -708,7 +708,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkMotion",
    "plain_key": "nm_motion",
    "old_names": []
@@ -725,7 +725,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkMotion",
    "plain_key": "nm_motion",
    "old_names": []
@@ -742,7 +742,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkMotion",
    "plain_key": "nm_motion",
    "old_names": []
@@ -784,7 +784,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkOps",
    "plain_key": "nm_ops",
    "old_names": []
@@ -827,7 +827,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned"
+   "status": "built"
   },
   {
    "url": "https://lynkomni.com/pos",
@@ -840,7 +840,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkPOS",
    "plain_key": "nm_pos",
    "old_names": []
@@ -856,7 +856,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned"
+   "status": "built"
   },
   {
    "url": "https://lynkomni.com/project",
@@ -869,7 +869,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkProject",
    "plain_key": "nm_project",
    "old_names": []
@@ -885,7 +885,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkProperty",
    "plain_key": "nm_property",
    "old_names": []
@@ -901,7 +901,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkSentry",
    "plain_key": "nm_sentry",
    "old_names": []
@@ -917,7 +917,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkQueue",
    "plain_key": "nm_queue",
    "old_names": []
@@ -933,7 +933,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkRewards",
    "plain_key": "nm_rewards",
    "old_names": []
@@ -975,7 +975,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkSchool",
    "plain_key": "nm_school",
    "old_names": []
@@ -1087,7 +1087,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkStock",
    "plain_key": "nm_stock",
    "old_names": []
@@ -1103,7 +1103,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkSuite",
    "plain_key": "nm_suite",
    "old_names": []
@@ -1145,7 +1145,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkSurvey",
    "plain_key": "nm_survey",
    "old_names": []
@@ -1161,7 +1161,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkTrace",
    "plain_key": "nm_trace",
    "old_names": []
@@ -1218,7 +1218,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkVCard",
    "plain_key": "nm_vcard",
    "old_names": []
@@ -1234,7 +1234,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned",
+   "status": "built",
    "name": "LynkVote",
    "plain_key": "nm_vote",
    "old_names": []

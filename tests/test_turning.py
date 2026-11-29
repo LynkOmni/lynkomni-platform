@@ -78,7 +78,7 @@ class BothDirections(unittest.TestCase):
     and devices that cannot turn (a card, a button phone, a computer window) are not listed."""
     TURNABLE = {"merchant-phone": ('value="phone"', 'value="side"'), "account-site": ('value="phone"', 'value="phone_side"'),
                 "counter-tablet": ('value="sideways"', 'value="upright"'), "rider-phone": ('"turn"',), "track-page": ('"turn"',),
-                "queue-page": ('"turn"',), "survey-page": ('"turn"',), "stock-scanner": ('"turn"',)}
+                "queue-page": ('"turn"',), "survey-page": ('"turn"',), "stock-scanner": ('"turn"',), "website": ('"turn"',)}
 
     def test_every_turnable_emulator_offers_both_directions(self):
         for emu, marks in self.TURNABLE.items():

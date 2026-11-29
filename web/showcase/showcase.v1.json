@@ -58,7 +58,8 @@
   },
   {
    "n": 5,
-   "title": "Website lynkomni.com"
+   "title": "Website lynkomni.com",
+   "version": "v0.134.0 (step 1: the website engine, the showcase home, a page with a walkthrough for every product, pricing with the LynkSuite comparison, and Getting paid)"
   },
   {
    "n": 6,
@@ -277,6 +278,14 @@
    "what": "What a person sees after opening a survey link or QR code, with no app and no account: who is asking, why and how long it takes, then one question a page in their own language, a code for one-per-phone surveys, an agreement step before a sensitive question, and Thank you. Answers made without internet stay on the phone and are sent later.",
    "try": "Press Start and answer; use the panel to switch to One per phone (type any 6 digits) or Anonymous, or switch the connection off before sending.",
    "url": "https://claude.ai/artifact/NrnUWFNhUjPeFMEjpYfbc8"
+  },
+  {
+   "id": "website",
+   "title": "LynkOmni Website",
+   "section": 5,
+   "what": "The public website on a phone and in a computer's browser: the home page with the moving network of every product and sample screens on three devices, a page with a walkthrough for every product, pricing with the LynkSuite comparison, and Getting paid, in 38 languages, light or dark, with what search engines see for each page.",
+   "try": "Scroll the home page; open a product and press Try it yourself, then Without internet; on Pricing choose Plus, Pro or Max to compare LynkSuite; open Getting paid to see Coming to your country soon with Notify me; turn on Dark screen and change the language.",
+   "url": "https://claude.ai/artifact/6hMkFuCh1oNLT44g7CxXdv"
   }
  ]
 }

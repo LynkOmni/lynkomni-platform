@@ -3,6 +3,7 @@
 Logos and icons come from the brand module, pictures from the visuals module, words from the design tokens, the country
 from the country pack and the on/off state from the provider ledger. Nothing here is typed by hand."""
 import json, os, sys
+from urllib.parse import urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
@@ -208,7 +209,7 @@ HREF = {"LynkMotion": "/motion", "LynkTrace": "/tracking", "LynkGuard": "/guard"
 
 # The brand places the screens ask for (brand/surfaces.v1.json): each place lists its choices in order with the smallest
 # width each needs, so the screen picks by the room it has (ts/src/brand.ts markFor). Screens never name a logo file.
-BRAND_PLACES = ("app-top-bar", "web-header", "side-menu", "auth-onboarding", "customer-welcome", "web-footer", "email-header")
+BRAND_PLACES = ("app-top-bar", "web-header", "side-menu", "auth-onboarding", "customer-welcome", "web-footer", "email-header", "web-showcase")
 
 
 def brand_places():
@@ -359,6 +360,40 @@ def launcher():
     return [{"family": p["family"], "name": billing.FAMILIES[p["family"]][1], "app": p.get("app") or ""} for p in products]
 
 
+def site():
+    """The website (build section 5, catalog/site.v1.json): every product with its page, Lynk name, menu group, plans and prices in
+    whole US cents (services/billing.py FAMILIES), its picture in both themes, and its availability gate; the pages built so far."""
+    from decimal import Decimal
+    with open(os.path.join(ROOT, "catalog", "site.v1.json"), encoding="utf-8") as f:
+        reg = json.load(f)
+    with open(os.path.join(ROOT, "catalog", "products.v1.json"), encoding="utf-8") as f:
+        products = json.load(f)["products"]
+    with open(os.path.join(ROOT, "catalog", "navigation.v1.json"), encoding="utf-8") as f:
+        groups = json.load(f)["groups"]
+    with open(os.path.join(ROOT, "catalog", "search.v1.json"), encoding="utf-8") as f:
+        pages = [p for p in json.load(f)["pages"] if urlparse(p["url"]).hostname == "lynkomni.com"]   # the website by whole host name
+    group_of = {fam: g["id"] for g in groups for fam in g["families"]}
+    out = []
+    for p in products:
+        fam = p["family"]
+        full, short, tiers, prices = billing.FAMILIES[fam][:4]
+        out.append({"family": fam, "name": short, "page": p["page"], "group": group_of.get(fam, ""), "tiers": list(tiers),
+                    "cents": [int(Decimal(str(x)) * 100) for x in prices], "gate": reg["gates"].get(fam),
+                    "picture": {th: svg(visuals.get(p["illustration"], th).path) for th in ("light", "dark")}})
+    built = set(reg["built"]) | {p["breadcrumb"][-1] for p in pages if p["kind"] in reg["built_kinds"]}
+    gates = sorted({g for k, g in reg["gates"].items() if k != "rule"})
+    codes = list(country_packs(phone=False))
+    open_ = {c: [g for g in gates if providers.availability(g, c)["state"] == "available"] for c in codes}
+    chart = {th: {"svg": svg(visuals.get("chart-pricing-ladder", th).path), "alt": visuals.get("chart-pricing-ladder", th).alt} for th in ("light", "dark")}
+    packs_dir = os.path.join(ROOT, "contract", "country-packs")
+    with open(os.path.join(ROOT, "design", "fonts", "scripts.v1.json"), encoding="utf-8") as f:
+        langs = len(json.load(f)["languages"])
+    counts = {"products": len(out), "languages": langs, "countries": len([x for x in os.listdir(packs_dir) if x.endswith(".json") and x != "XX.json"])}
+    suite = {"members": list(billing.SUITE_MEMBERS), "family": "lynksuite"}
+    return {"site": {"open": open_, "counts": counts, "suite": suite, "chart": chart, "products": out, "groups": [{"id": g["id"], "label": g["label_key"], "families": g["families"]} for g in groups],
+                     "pages": [{k: v for k, v in p.items() if k in ("url", "kind", "title_key", "description_key", "breadcrumb", "langs")} for p in pages if p["breadcrumb"][-1] in built]}}
+
+
 def main(emulator):
     with open(os.path.join(ROOT, "design", "tokens.v1.json"), encoding="utf-8") as f:
         states = json.load(f)["states"]
@@ -392,6 +427,7 @@ def main(emulator):
         "entitlements": {tier: entitlement("lynkpos", tier) for tier in billing.FAMILIES["lynkpos"][2]}, "checkout": {tier: entitlement("lynkcheckout", tier) for tier in billing.SERVICES["lynkcheckout"]},
         "fx": {k: float(v) for k, v in USD_RATES.items()},
         **(cards() if emulator == "vcard-card" else {}),
+        **(site() if emulator == "website" else {}),
         **({"automations": automations(3), "taxBp": tax_rates(), "autoSystem": auto_system()} if emulator == "owner-web" else {}),
         **({"planLimits": plan_limits(), "consentLinks": consent_links()} if emulator in ("owner-web", "merchant-phone") else {}),
         **({"assistLimits": assist_limits(), "taxBp": tax_rates()} if emulator == "merchant-phone" else {}),

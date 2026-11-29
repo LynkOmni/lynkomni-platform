@@ -392,6 +392,30 @@
    "note": "The welcome screen a customer sees on a shop's display (counter tablet's customer screen, standalone customer display). The blueprint names no place for it, so its default applies: the logo (section 30), falling back to the emblem under 96 px."
   },
   {
+   "id": "web-showcase",
+   "status": "live",
+   "kind": "web",
+   "offline": true,
+   "uses": [
+    {
+     "asset": "emblem",
+     "variants": [
+      "light",
+      "dark",
+      "contrast-light",
+      "contrast-dark"
+     ]
+    }
+   ],
+   "choose": [
+    {
+     "asset": "emblem"
+    }
+   ],
+   "colour": "theme",
+   "note": "Website showcase sections: the emblem at the centre of the moving network of everything linked to LynkOmni (build section 5)."
+  },
+  {
    "id": "loading-empty",
    "status": "planned",
    "kind": "web",
