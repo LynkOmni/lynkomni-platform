@@ -60,11 +60,18 @@ const GROUP_HEAD = 1.76;
 const ordered = (d: SiteData): SiteProduct[] => d.groups.flatMap((g) => groupOf(d, g.id));
 
 /** A price from whole cents, in the reader's own number format (US dollars: the person's own currency shows when they pay). */
+/** One number formatter per language and style, kept: building a formatter is slow, and a pricing page shows hundreds of prices. */
+const SITE_FMT = new Map<string, Intl.NumberFormat>();
+function siteFmt(locale: string, o: Intl.NumberFormatOptions): Intl.NumberFormat {
+  const k = `${locale}|${JSON.stringify(o)}`; let f = SITE_FMT.get(k);
+  if (!f) { f = new Intl.NumberFormat(locale, o); SITE_FMT.set(k, f); }
+  return f;
+}
 export function usd(cents: number, locale: string): string {
-  try { return new Intl.NumberFormat(locale, { style: "currency", currency: "USD", minimumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100); }
+  try { return siteFmt(locale, { style: "currency", currency: "USD", minimumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100); }
   catch { return `$${(cents / 100).toFixed(cents % 100 ? 2 : 0)}`; }
 }
-const num = (n: number, locale: string): string => { try { return new Intl.NumberFormat(locale).format(n); } catch { return String(n); } };
+const num = (n: number, locale: string): string => { try { return siteFmt(locale, {}).format(n); } catch { return String(n); } };
 /** A plan's price as the visitor chose to see it: a month, or a year at 10 months' price (billing yearly_cents). */
 const periodCents = (L: SiteLook, cents: number): number => (L.yearly ? cents * (L.yearlyMonths ?? 10) : cents);
 const priceText = (L: SiteLook, cents: number): string => (cents === 0 ? L.t("ws_tier_free") : L.t(L.yearly ? "ws_year" : "ws_month", { price: usd(periodCents(L, cents), L.locale) }));

@@ -2,7 +2,7 @@
 <html lang="en" data-view="site">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-zHbwQw0LME/db+y4xetRzN95+k54r6iq59IknbovXTE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-1fIQrs/1h4lkUGVeht5sr6b+9hmHz066ShWzWMyf+6Q='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Website</title>
 <meta name="description" content="Interactive emulator of the website lynkomni.com on a phone and in a computer's browser: the showcase home page, a page with a walkthrough for every product, pricing and Getting paid, in 38 languages, built only from the registers.">
@@ -1288,8 +1288,8 @@ body { margin: 0; min-height: 100vh; }
   .pl-table td::before { content: attr(data-tier); font-size: 12px; color: var(--text-secondary); font-weight: 500; }
   .pl-table td, .pl-table td > * { min-inline-size: 0; overflow-wrap: anywhere; }
 }
-/* A phone: the four plans in two rows of two, so long values in any language keep whole words. */
-@container (max-width: 440px) {
+/* A very small screen: the four plans in two rows of two, so long values in any language keep whole words. */
+@container (max-width: 280px) {
   .pl-table tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -1300,6 +1300,9 @@ body { margin: 0; min-height: 100vh; }
 .ws-periodbtn[aria-pressed="true"] { background: var(--bg-surface); box-shadow: 0 1px 4px var(--brand-glow); color: var(--brand-ink); }
 .ws-periodbtn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ws-saveflag { padding: 2px 8px; border-radius: var(--radius-pill); background: var(--brand-subtle); color: var(--brand-ink); font-size: 12px; font-weight: 700; }
+
+/* Below the visible screen, the browser lays a part out only when it scrolls near (speed budget: a tap never lays out the whole page). */
+.ws-pgroup, .ws-figure, .pl-compare { content-visibility: auto; contain-intrinsic-size: auto 480px; }
 
 /* The website in a computer's browser window or on a phone: original LynkOmni frames. Every colour is a design token. */
 .win { width: 1280px; height: 820px; border-radius: var(--radius-card); overflow: hidden; display: flex; flex-direction: column; background: var(--device-shell); box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--device-glass) 60%, transparent); position: relative; }
@@ -5838,9 +5841,19 @@ function addedAt(list, i) {
     const all = resolveTiers(list), now = all[i] ?? new Map(), before = i > 0 ? all[i - 1] ?? new Map() : new Map();
     return featureKeys(list).filter((k) => now.has(k) && !nothing(shown(k, now.get(k))) && (i === 0 || !same(shown(k, now.get(k)), shown(k, before.get(k)))));
 }
+const PLAN_FMT = new Map();
+function planFmt(locale, o) {
+    const k = `${locale}|${JSON.stringify(o)}`;
+    let f = PLAN_FMT.get(k);
+    if (!f) {
+        f = new Intl.NumberFormat(locale, o);
+        PLAN_FMT.set(k, f);
+    }
+    return f;
+}
 function valueText(key, v, t, locale) {
     const num = (n, o = {}) => { try {
-        return new Intl.NumberFormat(locale, o).format(n);
+        return planFmt(locale, o).format(n);
     }
     catch {
         return String(n);
@@ -5911,16 +5924,26 @@ const isOpen = (d, p, country) => !p.gate || (d.open[country] ?? []).includes(p.
 const groupOf = (d, id) => (d.groups.find((g) => g.id === id)?.families ?? []).map((f) => d.products.find((p) => p.family === f)).filter((p) => Boolean(p));
 const GROUP_HEAD = 1.76;
 const ordered = (d) => d.groups.flatMap((g) => groupOf(d, g.id));
+const SITE_FMT = new Map();
+function siteFmt(locale, o) {
+    const k = `${locale}|${JSON.stringify(o)}`;
+    let f = SITE_FMT.get(k);
+    if (!f) {
+        f = new Intl.NumberFormat(locale, o);
+        SITE_FMT.set(k, f);
+    }
+    return f;
+}
 function usd(cents, locale) {
     try {
-        return new Intl.NumberFormat(locale, { style: "currency", currency: "USD", minimumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100);
+        return siteFmt(locale, { style: "currency", currency: "USD", minimumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100);
     }
     catch {
         return `$${(cents / 100).toFixed(cents % 100 ? 2 : 0)}`;
     }
 }
 const num = (n, locale) => { try {
-    return new Intl.NumberFormat(locale).format(n);
+    return siteFmt(locale, {}).format(n);
 }
 catch {
     return String(n);
@@ -6251,7 +6274,7 @@ const look = () => ({ t, lang: S.lang, dark: S.dark, country: C.pack().code, loc
     logo: brandMark(DATA.brand.places, "web-header", S.dark, "ws-brand", 120), emblem: markFor(DATA.brand.places, "web-showcase", S.dark, 96).svg,
     demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, yearly: S.yearly, yearlyMonths: DATA.site.yearlyMonths });
 const address = () => addressIn(`${SITE_ORIGIN}${S.path}`, W.htmlLang() === "en" || S.lang.startsWith("xx") ? "en" : S.lang);
-const FOOT = { key: "", html: "" };
+const FOOT = { key: "", html: "", live: "" };
 function footer() {
     const p = C.pack(), key = `${S.lang}|${S.dark}|${p.code}|${NEWS.text}`;
     if (FOOT.key === key)
@@ -6273,7 +6296,19 @@ function draw() {
     el.classList.toggle("light", !S.dark);
     applyRoot(el, W);
     STOP?.(); // the content waits; the header stays
-    el.innerHTML = `<div class="ws-page">${siteHeaderHtml(DATA.site, look())}<main id="main" class="ws-main" tabindex="-1" data-wait-area data-shape="${shapeOf(S.path)}">${sitePageHtml(DATA.site, look(), S.path)}</main>${footer()}</div>`;
+    const top = `${siteHeaderHtml(DATA.site, look())}<main id="main" class="ws-main" tabindex="-1" data-wait-area data-shape="${shapeOf(S.path)}">${sitePageHtml(DATA.site, look(), S.path)}</main>`;
+    const page = el.querySelector(":scope > .ws-page"), live = page?.querySelector(":scope > footer.mainfoot"), liveKey = `${S.lang}|${S.dark}|${C.pack().code}`;
+    if (page && live && FOOT.live === liveKey) {
+        const tpl = document.createElement("template");
+        tpl.innerHTML = top;
+        [...page.children].forEach((c) => { if (c !== live)
+            c.remove(); });
+        page.insertBefore(tpl.content, live);
+    }
+    else {
+        el.innerHTML = `<div class="ws-page">${top}${footer()}</div>`;
+        FOOT.live = liveKey;
+    }
     const again = DRAWN === `${S.path}|${S.lang}|${S.dark}`;
     DRAWN = `${S.path}|${S.lang}|${S.dark}`;
     STOP = wireSiteMotion({ root: el, scroller: el, still: () => false, locale: () => C.locale(), again,

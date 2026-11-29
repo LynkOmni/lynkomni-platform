@@ -43,7 +43,7 @@ const look = (): SiteLook => ({ t, lang: S.lang, dark: S.dark, country: C.pack()
 /** The address the visitor sees: the main website carries the language as its first step (/fr/pricing); English has none. */
 const address = (): string => addressIn(`${SITE_ORIGIN}${S.path}`, W.htmlLang() === "en" || S.lang.startsWith("xx") ? "en" : S.lang);
 /** The footer changes only with the language, theme and country, so it is drawn once for each and kept (tap budget). */
-const FOOT = { key: "", html: "" };
+const FOOT = { key: "", html: "", live: "" };
 function footer(): string {
   const p = C.pack(), key = `${S.lang}|${S.dark}|${p.code}|${NEWS.text}`;
   if (FOOT.key === key) return FOOT.html;
@@ -63,7 +63,15 @@ function facts(): void {
 function draw(): void {
   const el = $("#screen"); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   STOP?.();                                                         // the content waits; the header stays
-  el.innerHTML = `<div class="ws-page">${siteHeaderHtml(DATA.site, look())}<main id="main" class="ws-main" tabindex="-1" data-wait-area data-shape="${shapeOf(S.path)}">${sitePageHtml(DATA.site, look(), S.path)}</main>${footer()}</div>`;
+  const top = `${siteHeaderHtml(DATA.site, look())}<main id="main" class="ws-main" tabindex="-1" data-wait-area data-shape="${shapeOf(S.path)}">${sitePageHtml(DATA.site, look(), S.path)}</main>`;
+  // The footer stays where it is while only the header and the page change (speed budget: a tap never lays the footer out again);
+  // a new language, theme or country draws everything.
+  const page = el.querySelector<HTMLElement>(":scope > .ws-page"), live = page?.querySelector<HTMLElement>(":scope > footer.mainfoot"), liveKey = `${S.lang}|${S.dark}|${C.pack().code}`;
+  if (page && live && FOOT.live === liveKey) {
+    const tpl = document.createElement("template"); tpl.innerHTML = top;
+    [...page.children].forEach((c) => { if (c !== live) c.remove(); });
+    page.insertBefore(tpl.content, live);
+  } else { el.innerHTML = `<div class="ws-page">${top}${footer()}</div>`; FOOT.live = liveKey; }
   const again = DRAWN === `${S.path}|${S.lang}|${S.dark}`; DRAWN = `${S.path}|${S.lang}|${S.dark}`;
   STOP = wireSiteMotion({ root: el, scroller: el, still: () => false, locale: () => C.locale(), again,
     onDemoTick: () => {                                               // the walkthrough moves to the next device; only it is redrawn
