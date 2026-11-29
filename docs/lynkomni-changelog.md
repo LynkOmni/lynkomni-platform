@@ -2,6 +2,10 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.135.2 (2026-11-29)
+- Every website hero now opens with a clear label pill instead of the small "LynkOmni" text that repeated the logo: the emblem with "Linking everything." on the home page, "Grows with you." on Pricing, "Built on trust." on Getting Paid, and the product's own mark with its group (for example Cards and Exchange) on product pages.
+- Group and category headings can no longer be confused with the items under them: in the footer, the website's product menu and group cards, and the app launcher, headings are in LynkOmni violet, heavier, with a violet bar at their start; product names in the footer are a little lighter.
+
 ## v0.135.1 (2026-11-29)
 - The newsletter box in the main footer no longer has empty space beside the sign-up form: a new LynkLetter picture (an open envelope with a letter showing a small rising chart, beside a bell) fills the text side down to the bottom of the form, in the page's own light or dark theme. On a phone it sits between the words and the form. It appears on every page with the main footer (the website, the browser and account sites, the owner's computer view).
 

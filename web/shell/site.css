@@ -23,7 +23,8 @@
 .ws-nav > a:hover, .ws-products > summary:hover { background: var(--bg-subtle); }
 .ws-products { position: relative; }
 .ws-mega { position: absolute; inset-inline-start: 0; inset-block-start: calc(100% + 8px); inline-size: min(980px, 92vw); max-block-size: 72vh; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; padding: 20px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); box-shadow: 0 30px 70px -30px color-mix(in srgb, var(--text-primary) 45%, transparent); }
-.ws-mgroup h3 { margin: 0 0 8px; font: 700 12px var(--font-heading); color: var(--brand-ink); }
+/* A group or category heading is never mistaken for an item in it (owner, 29 November 2026): the accessible violet, heavier, and a violet bar at its start. */
+.ws-mgroup h3 { margin: 0 0 8px; padding-inline-start: 8px; border-inline-start: 3px solid var(--brand-primary); font: 700 14px/1.3 var(--font-heading); color: var(--brand-ink); }
 .ws-mgroup ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .ws-mgroup a { display: flex; align-items: center; gap: 10px; min-block-size: 44px; padding: 6px 8px; border-radius: var(--radius-small); color: var(--text-primary); text-decoration: none; overflow-wrap: anywhere; }
 .ws-mgroup a:hover { background: var(--brand-subtle); }
@@ -52,7 +53,10 @@
 .ws-sec h2, .ws-sechead h2 { margin: 0; font: 800 clamp(26px, 4vw, 44px)/1.12 var(--font-heading); overflow-wrap: anywhere; }
 .ws-display { margin: 0; font: 800 clamp(38px, 7vw, 84px)/1.04 var(--font-heading); overflow-wrap: anywhere; }
 .ws-lead { margin: 0; font-size: clamp(17px, 2vw, 21px); line-height: 1.55; color: var(--text-secondary); overflow-wrap: anywhere; }
-.ws-kicker { display: inline-flex; align-items: center; gap: 10px; margin: 0; font: 700 14px var(--font-heading); color: var(--brand-ink); }
+.ws-eyebrow { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 6px 18px 6px 6px; border-radius: var(--radius-pill);
+  background: var(--brand-subtle); border: 1px solid color-mix(in srgb, var(--brand-primary) 30%, transparent); color: var(--brand-ink); font: 600 16px/1.3 var(--font-heading); max-inline-size: 100%; }
+.ws-ebmark { flex: none; display: grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: var(--radius-pill); background: var(--bg-surface); color: var(--brand-ink); }
+.ws-ebmark svg { inline-size: 22px; block-size: 22px; }
 .ws-note { margin: 0; font-size: 14px; color: var(--text-secondary); overflow-wrap: anywhere; }
 .ws-ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0; }
 .ws-plainline { margin: 0; font: 600 clamp(18px, 2.4vw, 26px) var(--font-heading); color: var(--text-secondary); }
@@ -140,7 +144,8 @@
 .ws-slide .ws-filltile a.ws-ghost, .ws-filltile a.ws-ghost { align-self: flex-start; display: inline-flex; padding: 0 18px; border: 1px solid var(--border-input); background: var(--bg-surface); }
 .ws-filltile p { margin: 0; color: var(--text-secondary); }
 .ws-slide { display: flex; flex-direction: column; gap: 12px; padding: 22px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); box-shadow: 0 20px 40px -32px color-mix(in srgb, var(--text-primary) 50%, transparent); }
-.ws-slide h3 { margin: 0; font: 700 18px var(--font-heading); }
+.ws-slide h3 { margin: 0; padding-inline-start: 10px; border-inline-start: 3px solid var(--brand-primary); font: 700 18px/1.3 var(--font-heading); color: var(--brand-ink); }
+.ws-slide.ws-filltile h3 { padding-inline-start: 0; border: 0; color: var(--text-primary); }
 .ws-slide ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .ws-slide a { display: flex; align-items: center; gap: 10px; min-block-size: 44px; padding: 4px 6px; border-radius: var(--radius-small); color: var(--text-primary); text-decoration: none; }
 .ws-slide a:hover { background: var(--brand-subtle); }
