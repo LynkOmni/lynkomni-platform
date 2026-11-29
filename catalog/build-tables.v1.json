@@ -804,7 +804,7 @@
      "done": {},
      "progress": {
       "5": [
-       "v0.133.0: step 1, sitemap, robots, titles and descriptions in 38 languages for the built pages, language addresses"
+       "v0.134.0: step 1, sitemap, robots, titles and descriptions in 38 languages for the built pages, language addresses"
       ]
      }
     },
@@ -1024,7 +1024,7 @@
      "done": {},
      "progress": {
       "5": [
-       "v0.133.0: step 1, the website header (every product in its group, Solutions, Pricing, Developers, country and language, Open LynkOmni, the folding phone menu), a page for every product and the pricing page, from the registers"
+       "v0.134.0: step 1, the website header (every product in its group, Solutions, Pricing, Developers, country and language, Open LynkOmni, the folding phone menu), a page for every product and the pricing page, from the registers"
       ]
      }
     },
@@ -1806,7 +1806,7 @@
      "done": {},
      "progress": {
       "5": [
-       "v0.133.0: step 1, every product page's title leads with the Lynk name and its plain word, its description is the name's one-line description"
+       "v0.134.0: step 1, every product page's title leads with the Lynk name and its plain word, its description is the name's one-line description"
       ]
      }
     },
@@ -2476,7 +2476,7 @@
      "done": {},
      "progress": {
       "5": [
-       "v0.133.0: step 1, every built page drawn from the catalog, names register and billing (ts/src/site.ts, catalog/site.v1.json); the sitemap and robots file (tools/site_files.py); titles, descriptions, canonical addresses and page data for search engines"
+       "v0.134.0: step 1, every built page drawn from the catalog, names register and billing (ts/src/site.ts, catalog/site.v1.json); the sitemap and robots file (tools/site_files.py); titles, descriptions, canonical addresses and page data for search engines"
       ]
      }
     },

@@ -2,6 +2,17 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.134.0 (2026-11-29)
+The website lynkomni.com, first step (build section 5), redesigned to the owner's level: the standard of the world's largest technology companies, unique to LynkOmni.
+- Light pages for reading with deep dark showcase sections lit in LynkOmni violet, following the visitor's dark mode.
+- The home page opens on "Linking everything": the LynkOmni emblem at the centre and every product's mark on two moving rings around it, each a link to its page. On scroll it turns into real sample screens on a phone, a computer and a tablet (a sale, a week of sales, an invoice), each labelled Sample and moving through queued, sent, accepted and confirmed.
+- Then the counts from the registers (37 products, 38 languages, every country), every product group in a slider, "Never stops" with a sale waiting offline and then confirmed, "Built on trust" and "Grows with you" in the locked company profile words, and the tag phrase to close.
+- Every product page plays a short walkthrough on a phone, a tablet and a computer, then lets the visitor take over: choose the device and switch the internet off to watch a record wait as queued.
+- The pricing page compares LynkSuite with its nine services bought one by one at the chosen plan level, with moving bars and what you keep each month, then every product's plans by group (filter chips) and the price ladder chart. Every figure comes from billing.
+- The new page /payments (Getting paid) explains that every service that takes money is paid through licensed partners and LynkOmni never holds the money; "Coming to your country soon." with Notify me until a partner is signed.
+- Movement is rich but calm: sections rise into view, counters count up, bars and charts grow. It all stops under reduced motion and in Lite mode, and nothing waits for an animation.
+- New words in all 38 languages; a new brand place, web-showcase, for the emblem at the centre of the network.
+
 ## v0.133.0 (2026-11-29)
 Payments are internal (owner): LynkMPay, LynkCheckout and LynkRecover are LynkOmni's own payment engines, never products.
 - They have no plan or price of their own and are gone from the website menus, footer, pricing and product pages; /mpay, /checkout and /recover now lead to one information page, /payments (built with the website in section 5).
