@@ -141,10 +141,15 @@ SPACE = """() => {
   for (const list of document.querySelectorAll('.mlist, .lgrid, .shell-nav, nav.side, .fcol ul, .fpays')) {
     if (!shown(list) || list.closest('.panel')) continue;
     const k = scale(list), items = [...list.children].filter((i) => shown(i) && i.matches('li, a, button, label'));
-    const rows = rowsOf(items.map((i) => Object.assign(i.getBoundingClientRect().toJSON(), { el: i })));
-    for (let i = 1; i < rows.length; i++) {
-      const space = (rows[i].top - rows[i - 1].top - Math.max(...rows[i - 1].items.map((r) => filled(r.el)))) / k;
-      if (space > 12) { bad.add('menu rows too far apart (' + Math.round(space) + ' px empty): ' + name(rows[i - 1].items[0].el)); break; }
+    // a list that flows on into the next column (the footer's balanced columns) is measured one column at a time
+    const flows = Boolean(list.closest('.fcols')), cols = new Map();
+    for (const i of items) { const r = Object.assign(i.getBoundingClientRect().toJSON(), { el: i }), key = flows ? Math.round(r.left) : 0; if (!cols.has(key)) cols.set(key, []); cols.get(key).push(r); }
+    for (const part of cols.values()) {
+      const rows = rowsOf(part);
+      for (let i = 1; i < rows.length; i++) {
+        const space = (rows[i].top - rows[i - 1].top - Math.max(...rows[i - 1].items.map((r) => filled(r.el)))) / k;
+        if (space > 12) { bad.add('menu rows too far apart (' + Math.round(space) + ' px empty): ' + name(rows[i - 1].items[0].el)); break; }
+      }
     }
   }
   for (const who of document.querySelectorAll('.who')) {
