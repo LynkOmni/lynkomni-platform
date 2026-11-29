@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "f56eaa6b17edd457c5cf5b11d28e5999860d0a63dc14c539907da9a5d0af5511",
+ "source_sha256": "98bb13aa786d05c2e91e3402d3711d2561454b3993e9c23f485da9c0ef7fe095",
  "texts": {
   "nm_academy": "படிப்புகள் மற்றும் பயிற்சி",
   "nm_acc": "கணக்கியல்",
@@ -48,6 +48,7 @@
   "nm_jobs": "வேலைகள் மற்றும் பணியமர்த்தல்",
   "nm_kiosk": "சுய சேவை கியோஸ்க்",
   "nm_letter": "செய்திமடல்",
+  "nm_market": "சந்தை",
   "nm_mesh": "ஆஃப்லைன் ரிலே",
   "nm_mobile": "தொலைபேசி",
   "nm_motion": "தினசரி கண்காணிப்பு",

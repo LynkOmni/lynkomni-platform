@@ -651,6 +651,15 @@
    "similar": []
   },
   {
+   "name": "LynkMarket",
+   "brand_first": "LynkMarket (Marketplace)",
+   "plain_first": "Marketplace (LynkMarket)",
+   "part_of": null,
+   "icon": null,
+   "spoken": "Link Market",
+   "similar": []
+  },
+  {
    "name": "LynkSafety",
    "brand_first": "LynkSafety (Safety & reporting)",
    "plain_first": "Safety & reporting (LynkSafety)",

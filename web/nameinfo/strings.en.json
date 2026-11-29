@@ -59,5 +59,6 @@
  "nma_vcard": "Cards for spending, issued by a licensed partner.",
  "nma_vote": "Run secure votes and elections for any group.",
  "nmi_what_a": "{name} ({plain}): {about}",
- "nmi_what_q": "What is {name}?"
+ "nmi_what_q": "What is {name}?",
+ "nma_market": "Find and buy from every Storefront: shops, sellers and suppliers in one place."
 }

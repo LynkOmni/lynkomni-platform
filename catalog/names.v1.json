@@ -415,6 +415,13 @@
    "spoken": "Link Letter"
   },
   {
+   "id": "market",
+   "name": "LynkMarket",
+   "kind": "service",
+   "icon": null,
+   "spoken": "Link Market"
+  },
+  {
    "id": "safety",
    "name": "LynkSafety",
    "kind": "service",

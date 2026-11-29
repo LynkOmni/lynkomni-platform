@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "f56eaa6b17edd457c5cf5b11d28e5999860d0a63dc14c539907da9a5d0af5511",
+ "source_sha256": "98bb13aa786d05c2e91e3402d3711d2561454b3993e9c23f485da9c0ef7fe095",
  "texts": {
   "nm_academy": "课程与培训",
   "nm_acc": "记账",
@@ -48,6 +48,7 @@
   "nm_jobs": "招聘与求职",
   "nm_kiosk": "自助服务终端",
   "nm_letter": "新闻通讯",
+  "nm_market": "在线市场",
   "nm_mesh": "离线中继",
   "nm_mobile": "手机",
   "nm_motion": "日常追踪",
