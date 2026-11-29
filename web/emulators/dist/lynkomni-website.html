@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-9kC5U+eP15bP8/0s2tbKSp04i3/EOCeM4HXgDW6Mp28='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-s4bTYnzk1sG/igRq8JjQtRKLsHvB/FxndeTZt4+uo7U='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Website</title>
 <meta name="description" content="Interactive emulator of the website lynkomni.com on a phone and in a computer's browser: the showcase home page, a page with a walkthrough for every product, pricing and Getting paid, in 38 languages, built only from the registers.">
@@ -429,7 +429,8 @@ body { margin: 0; min-height: 100vh; }
 .mainfoot .flogo .on-dark, .dark .mainfoot .flogo .on-light { display: none; }
 .dark .mainfoot .flogo .on-dark { display: inline-flex; }
 @media (prefers-color-scheme: dark) { :root:not(.light) .mainfoot:not(.light *) .flogo .on-light { display: none; } :root:not(.light) .mainfoot:not(.light *) .flogo .on-dark { display: inline-flex; } }
-.mainfoot h3 { margin: 0 0 8px; font: 600 14px var(--font-heading); }
+/* A group or category heading is never mistaken for an item in it (owner, 29 November 2026): the accessible violet, heavier, and a violet bar at its start. */
+.mainfoot h3 { margin: 0 0 8px; padding-inline-start: 8px; border-inline-start: 3px solid var(--brand-primary); font: 700 14px/1.3 var(--font-heading); color: var(--brand-ink); }
 .mainfoot ul { list-style: none; margin: 0; padding: 0; }
 .mainfoot li { margin: 0; }
 .mainfoot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-primary); text-decoration: none; overflow-wrap: anywhere; }
@@ -462,7 +463,7 @@ body { margin: 0; min-height: 100vh; }
 @container (max-width: 640px) { .fbody .fnews { grid-template-columns: minmax(0, 1fr); } }
 @container (max-width: 280px) { .fcols { columns: 1; } }
 /* A product's short name with its plain word beside it: "LynkAcc (Accounting)". */
-.mainfoot a .fname { font-weight: 600; }
+.mainfoot a .fname { font-weight: 500; }
 .mainfoot a .fplain { color: var(--text-secondary); font-weight: 400; }
 .fcol { min-width: 0; }
 .fpays li { display: flex; align-items: center; gap: 8px; min-height: 28px; }   /* words only, nothing to tap: no tap-sized rows (owner, 2026-11-19) */
@@ -1024,7 +1025,8 @@ body { margin: 0; min-height: 100vh; }
 .ws-nav > a:hover, .ws-products > summary:hover { background: var(--bg-subtle); }
 .ws-products { position: relative; }
 .ws-mega { position: absolute; inset-inline-start: 0; inset-block-start: calc(100% + 8px); inline-size: min(980px, 92vw); max-block-size: 72vh; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; padding: 20px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); box-shadow: 0 30px 70px -30px color-mix(in srgb, var(--text-primary) 45%, transparent); }
-.ws-mgroup h3 { margin: 0 0 8px; font: 700 12px var(--font-heading); color: var(--brand-ink); }
+/* A group or category heading is never mistaken for an item in it (owner, 29 November 2026): the accessible violet, heavier, and a violet bar at its start. */
+.ws-mgroup h3 { margin: 0 0 8px; padding-inline-start: 8px; border-inline-start: 3px solid var(--brand-primary); font: 700 14px/1.3 var(--font-heading); color: var(--brand-ink); }
 .ws-mgroup ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .ws-mgroup a { display: flex; align-items: center; gap: 10px; min-block-size: 44px; padding: 6px 8px; border-radius: var(--radius-small); color: var(--text-primary); text-decoration: none; overflow-wrap: anywhere; }
 .ws-mgroup a:hover { background: var(--brand-subtle); }
@@ -1053,7 +1055,10 @@ body { margin: 0; min-height: 100vh; }
 .ws-sec h2, .ws-sechead h2 { margin: 0; font: 800 clamp(26px, 4vw, 44px)/1.12 var(--font-heading); overflow-wrap: anywhere; }
 .ws-display { margin: 0; font: 800 clamp(38px, 7vw, 84px)/1.04 var(--font-heading); overflow-wrap: anywhere; }
 .ws-lead { margin: 0; font-size: clamp(17px, 2vw, 21px); line-height: 1.55; color: var(--text-secondary); overflow-wrap: anywhere; }
-.ws-kicker { display: inline-flex; align-items: center; gap: 10px; margin: 0; font: 700 14px var(--font-heading); color: var(--brand-ink); }
+.ws-eyebrow { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 6px 18px 6px 6px; border-radius: var(--radius-pill);
+  background: var(--brand-subtle); border: 1px solid color-mix(in srgb, var(--brand-primary) 30%, transparent); color: var(--brand-ink); font: 600 16px/1.3 var(--font-heading); max-inline-size: 100%; }
+.ws-ebmark { flex: none; display: grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: var(--radius-pill); background: var(--bg-surface); color: var(--brand-ink); }
+.ws-ebmark svg { inline-size: 22px; block-size: 22px; }
 .ws-note { margin: 0; font-size: 14px; color: var(--text-secondary); overflow-wrap: anywhere; }
 .ws-ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0; }
 .ws-plainline { margin: 0; font: 600 clamp(18px, 2.4vw, 26px) var(--font-heading); color: var(--text-secondary); }
@@ -1141,7 +1146,8 @@ body { margin: 0; min-height: 100vh; }
 .ws-slide .ws-filltile a.ws-ghost, .ws-filltile a.ws-ghost { align-self: flex-start; display: inline-flex; padding: 0 18px; border: 1px solid var(--border-input); background: var(--bg-surface); }
 .ws-filltile p { margin: 0; color: var(--text-secondary); }
 .ws-slide { display: flex; flex-direction: column; gap: 12px; padding: 22px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); box-shadow: 0 20px 40px -32px color-mix(in srgb, var(--text-primary) 50%, transparent); }
-.ws-slide h3 { margin: 0; font: 700 18px var(--font-heading); }
+.ws-slide h3 { margin: 0; padding-inline-start: 10px; border-inline-start: 3px solid var(--brand-primary); font: 700 18px/1.3 var(--font-heading); color: var(--brand-ink); }
+.ws-slide.ws-filltile h3 { padding-inline-start: 0; border: 0; color: var(--text-primary); }
 .ws-slide ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .ws-slide a { display: flex; align-items: center; gap: 10px; min-block-size: 44px; padding: 4px 6px; border-radius: var(--radius-small); color: var(--text-primary); text-decoration: none; }
 .ws-slide a:hover { background: var(--brand-subtle); }
@@ -5804,6 +5810,7 @@ function siteHeaderHtml(d, L) {
     ${link("/solutions", esc(t("ws_solutions")))}${link("/payments", esc(t("ws_pay_nav")))}${link("/pricing", esc(t("ws_pricing")))}${link("/developers", esc(t("ws_developers")))}<button type="button" class="ws-primary ws-navopen" data-act="site:app">${esc(t("ws_open"))}</button></nav>
 </div></header>`;
 }
+const eyebrow = (art, words) => `<p class="ws-eyebrow"><span class="ws-ebmark" aria-hidden="true">${art}</span><span>${esc(words)}</span></p>`;
 function crumbs(L, trail) {
     return `<nav class="ws-crumbs" aria-label="${esc(L.t("ws_crumbs"))}"><ol>${trail.map(([path, label], i) => `<li>${i === trail.length - 1 ? `<span aria-current="page">${esc(label)}</span>` : link(path, esc(label))}</li>`).join("")}</ol></nav>`;
 }
@@ -5832,7 +5839,7 @@ function sampleScreen(L, kind, offline = false) {
 const deviceHtml = (L, kind, inner, extra = "") => `<figure class="ws-dev ws-dev-${kind}"${extra}><div class="ws-glass">${inner}</div><figcaption>${esc(L.t(`ws_d_${kind}`))}</figcaption></figure>`;
 function homeHtml(d, L) {
     const t = L.t, c = d.counts;
-    const hero = `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext"><p class="ws-kicker">LynkOmni</p><h1 class="ws-display">${esc(t("ws_tagline"))}</h1>
+    const hero = `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext">${eyebrow(L.emblem, t("ws_profile_link_title"))}<h1 class="ws-display">${esc(t("ws_tagline"))}</h1>
     <p class="ws-lead">${esc(t("ws_plain_line"))}</p><p class="ws-ctas">${link("/start", esc(t("ws_start")), "ws-primary ws-big")}${link("/pricing", esc(t("ws_see_pricing")), "ws-ghost ws-big")}</p></div>${networkHtml(d, L)}</div>
     <p class="ws-meaning"><strong>${esc(t("ws_profile_link_title"))}</strong> ${esc(t("ws_profile_link"))}</p></section>`;
     const live = reveal(`<div class="ws-sechead"><h2>${esc(t("ws_live_title"))}</h2><p class="ws-lead">${esc(t("ws_profile_devices"))}</p></div>
@@ -5884,7 +5891,7 @@ function productHtml(d, L, p) {
     const trail = [["/", t("ws_home")], ...(parent && pageAt(d, parent) ? [[parent, nm]] : []), [p.page, p.name]];
     const more = groupOf(d, p.group).filter((x) => x.family !== p.family);
     return `<section class="ws-hero ws-show ws-producthero"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext">${crumbs(L, trail)}
-    <p class="ws-kicker">${mark(L, p)}<span>${esc(t(`ws_g_${p.group}`))}</span></p><h1 class="ws-display">${nameLabel(nm === p.name ? nm : p.name, t, "header")}</h1>
+    ${eyebrow(L.icon(iconOf(nameOf(p)) ?? "ui-info"), t(`ws_g_${p.group}`))}<h1 class="ws-display">${nameLabel(nm === p.name ? nm : p.name, t, "header")}</h1>
     ${nm !== p.name ? `<p class="ws-plainline">${esc(plainOf(nm, t))}</p>` : ""}<p class="ws-lead">${esc(aboutOf(nm, t))}</p><p class="ws-ctas">${notifyOrStart(L, open, p.family)}${open ? link("/pricing", esc(t("ws_see_pricing")), "ws-ghost ws-big") : ""}</p></div>${demoHtml(L, p)}</div></section>
     ${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_plans"))}</h2><p class="ws-note">${esc(t("ws_usd"))}</p></div>${plansHtml(L, p, d.recommended)}<p>${link("/pricing", esc(t("ws_compare")), "ws-textlink")}</p>`)}
     ${more.length ? reveal(`<div class="ws-sechead"><h2>${esc(t("ws_more_in", { group: t(`ws_g_${p.group}`) }))}</h2></div><ul class="ws-cards">${more.map((x) => card(L, x)).join("")}</ul>`) : ""}`;
@@ -5892,12 +5899,12 @@ function productHtml(d, L, p) {
 function motionHtml(d, L) {
     const list = d.products.filter((p) => p.page.startsWith("/motion/"));
     const nm = list[0] ? nameOf(list[0]) : "";
-    return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", L.t("ws_home")], ["/motion", nm]])}<h1 class="ws-display">${nameLabel(nm, L.t, "header")}</h1>
+    return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", L.t("ws_home")], ["/motion", nm]])}${list[0] ? eyebrow(L.icon(iconOf(nameOf(list[0])) ?? "ui-info"), L.t(`ws_g_${list[0].group}`)) : ""}<h1 class="ws-display">${nameLabel(nm, L.t, "header")}</h1>
     <p class="ws-lead">${esc(L.t("ws_motion_lead"))}</p></div></div></section>${reveal(`<ul class="ws-cards ws-cards-big">${list.map((p) => card(L, p)).join("")}</ul>`)}`;
 }
 function paymentsHtml(d, L) {
     const t = L.t, open = (d.open[L.country] ?? []).includes("payments");
-    return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/payments", t("ws_pay_nav")]])}<h1 class="ws-display">${esc(t("ws_pay_title"))}</h1>
+    return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/payments", t("ws_pay_nav")]])}${eyebrow(L.emblem, t("ws_profile_trust_title"))}<h1 class="ws-display">${esc(t("ws_pay_title"))}</h1>
     <p class="ws-lead">${esc(t("ws_pay_lead"))}</p><p class="ws-ctas">${notifyOrStart(L, open, "payments")}</p></div>${deviceHtml(L, "phone", sampleScreen(L, "phone"))}</div></section>
     ${reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_profile_trust_title"))}</h2><p>${esc(t("ws_profile_trust"))}</p></article><article class="ws-panel"><h2>${esc(t("ws_profile_never_title"))}</h2><p>${esc(t("ws_profile_never"))}</p></article></div>`)}`;
 }
@@ -5915,7 +5922,7 @@ function pricingHtml(d, L) {
     ${sep > whole ? `<p class="ws-save" role="status">${esc(t("ws_calc_save", { amount: usd(sep - whole, L.locale) }))}</p>` : ""}</div>
     <ul class="ws-minis">${members.map((p) => `<li>${link(pathOf(p) ?? p.page, `${mark(L, p)}<span>${esc(p.name)}</span><span class="ws-plain">${esc(usd(p.cents[lvl] ?? 0, L.locale))}</span>`)}</li>`).join("")}</ul>`, "ws-calcsec") : "";
     const chart = d.chart[L.dark ? "dark" : "light"];
-    return `<section class="ws-hero ws-pricehero"><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/pricing", t("ws_pricing")]])}<h1 class="ws-display">${esc(t("ws_pricing"))}</h1>
+    return `<section class="ws-hero ws-pricehero"><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/pricing", t("ws_pricing")]])}${eyebrow(L.emblem, t("ws_profile_grow_title"))}<h1 class="ws-display">${esc(t("ws_pricing"))}</h1>
     <p class="ws-lead">${esc(t("ws_pricing_lead"))}</p><p class="ws-note">${esc(t("ws_usd"))}</p></div></div></section>
     ${calc}
     ${reveal(`${chips}${shown.map((g) => `<div class="ws-pgroup"><h2>${esc(t(`ws_g_${g.id}`))}</h2><table class="ws-ptable"><thead><tr><th scope="col">${esc(t("ws_product"))}</th>${cols.map((c) => `<th scope="col"${c === d.recommended ? ' class="best"' : ""}>${esc(t(`ws_tier_${c}`))}${c === d.recommended ? ` <span class="ws-best">${esc(t("ws_recommended"))}</span>` : ""}</th>`).join("")}</tr></thead><tbody>${groupOf(d, g.id).map(row).join("")}</tbody></table></div>`).join("")}`)}${reveal(`<figure class="ws-figure"><div class="ws-chartimg" role="img" aria-label="${esc(chart.alt)}">${chart.svg}</div><figcaption class="ws-note">${esc(t("ws_usd"))}</figcaption></figure>`)}`;

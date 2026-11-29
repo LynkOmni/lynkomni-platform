@@ -81,6 +81,10 @@ export function siteHeaderHtml(d: SiteData, L: SiteLook): string {
 </div></header>`;
 }
 
+/** The label that opens every hero: a soft violet pill with a mark (the LynkOmni emblem, or the product's own mark) and a few
+ *  words that say something the headline does not (the meaning of the name, the product's group, a locked company line). Big
+ *  enough to read at a glance, never louder than the headline (owner, 29 November 2026). */
+const eyebrow = (art: string, words: string): string => `<p class="ws-eyebrow"><span class="ws-ebmark" aria-hidden="true">${art}</span><span>${esc(words)}</span></p>`;
 function crumbs(L: SiteLook, trail: [string, string][]): string {
   return `<nav class="ws-crumbs" aria-label="${esc(L.t("ws_crumbs"))}"><ol>${trail.map(([path, label], i) => `<li>${i === trail.length - 1 ? `<span aria-current="page">${esc(label)}</span>` : link(path, esc(label))}</li>`).join("")}</ol></nav>`;
 }
@@ -125,7 +129,7 @@ const deviceHtml = (L: SiteLook, kind: DemoDevice, inner: string, extra = ""): s
  *  devices; the counts from the registers; every product group in packed columns that leave no empty space; never stops; built on trust and grows with you; the close. */
 export function homeHtml(d: SiteData, L: SiteLook): string {
   const t = L.t, c = d.counts;
-  const hero = `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext"><p class="ws-kicker">LynkOmni</p><h1 class="ws-display">${esc(t("ws_tagline"))}</h1>
+  const hero = `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext">${eyebrow(L.emblem, t("ws_profile_link_title"))}<h1 class="ws-display">${esc(t("ws_tagline"))}</h1>
     <p class="ws-lead">${esc(t("ws_plain_line"))}</p><p class="ws-ctas">${link("/start", esc(t("ws_start")), "ws-primary ws-big")}${link("/pricing", esc(t("ws_see_pricing")), "ws-ghost ws-big")}</p></div>${networkHtml(d, L)}</div>
     <p class="ws-meaning"><strong>${esc(t("ws_profile_link_title"))}</strong> ${esc(t("ws_profile_link"))}</p></section>`;
   const live = reveal(`<div class="ws-sechead"><h2>${esc(t("ws_live_title"))}</h2><p class="ws-lead">${esc(t("ws_profile_devices"))}</p></div>
@@ -189,7 +193,7 @@ export function productHtml(d: SiteData, L: SiteLook, p: SiteProduct): string {
   const trail: [string, string][] = [["/", t("ws_home")], ...(parent && pageAt(d, parent) ? [[parent, nm] as [string, string]] : []), [p.page, p.name]];
   const more = groupOf(d, p.group).filter((x) => x.family !== p.family);
   return `<section class="ws-hero ws-show ws-producthero"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext">${crumbs(L, trail)}
-    <p class="ws-kicker">${mark(L, p)}<span>${esc(t(`ws_g_${p.group}`))}</span></p><h1 class="ws-display">${nameLabel(nm === p.name ? nm : p.name, t, "header")}</h1>
+    ${eyebrow(L.icon(iconOf(nameOf(p)) ?? "ui-info"), t(`ws_g_${p.group}`))}<h1 class="ws-display">${nameLabel(nm === p.name ? nm : p.name, t, "header")}</h1>
     ${nm !== p.name ? `<p class="ws-plainline">${esc(plainOf(nm, t))}</p>` : ""}<p class="ws-lead">${esc(aboutOf(nm, t))}</p><p class="ws-ctas">${notifyOrStart(L, open, p.family)}${open ? link("/pricing", esc(t("ws_see_pricing")), "ws-ghost ws-big") : ""}</p></div>${demoHtml(L, p)}</div></section>
     ${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_plans"))}</h2><p class="ws-note">${esc(t("ws_usd"))}</p></div>${plansHtml(L, p, d.recommended)}<p>${link("/pricing", esc(t("ws_compare")), "ws-textlink")}</p>`)}
     ${more.length ? reveal(`<div class="ws-sechead"><h2>${esc(t("ws_more_in", { group: t(`ws_g_${p.group}`) }))}</h2></div><ul class="ws-cards">${more.map((x) => card(L, x)).join("")}</ul>`) : ""}`;
@@ -198,14 +202,14 @@ export function productHtml(d: SiteData, L: SiteLook, p: SiteProduct): string {
 export function motionHtml(d: SiteData, L: SiteLook): string {
   const list = d.products.filter((p) => p.page.startsWith("/motion/"));
   const nm = list[0] ? nameOf(list[0]) : "";
-  return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", L.t("ws_home")], ["/motion", nm]])}<h1 class="ws-display">${nameLabel(nm, L.t, "header")}</h1>
+  return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", L.t("ws_home")], ["/motion", nm]])}${list[0] ? eyebrow(L.icon(iconOf(nameOf(list[0])) ?? "ui-info"), L.t(`ws_g_${list[0].group}`)) : ""}<h1 class="ws-display">${nameLabel(nm, L.t, "header")}</h1>
     <p class="ws-lead">${esc(L.t("ws_motion_lead"))}</p></div></div></section>${reveal(`<ul class="ws-cards ws-cards-big">${list.map((p) => card(L, p)).join("")}</ul>`)}`;
 }
 /** The page about getting paid (blueprint 100): every service that takes money is paid through licensed partners; LynkOmni never
  *  holds the money. Until a partner is signed in the country it says "Coming to your country soon." with Notify me. */
 export function paymentsHtml(d: SiteData, L: SiteLook): string {
   const t = L.t, open = (d.open[L.country] ?? []).includes("payments");
-  return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/payments", t("ws_pay_nav")]])}<h1 class="ws-display">${esc(t("ws_pay_title"))}</h1>
+  return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/payments", t("ws_pay_nav")]])}${eyebrow(L.emblem, t("ws_profile_trust_title"))}<h1 class="ws-display">${esc(t("ws_pay_title"))}</h1>
     <p class="ws-lead">${esc(t("ws_pay_lead"))}</p><p class="ws-ctas">${notifyOrStart(L, open, "payments")}</p></div>${deviceHtml(L, "phone", sampleScreen(L, "phone"))}</div></section>
     ${reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_profile_trust_title"))}</h2><p>${esc(t("ws_profile_trust"))}</p></article><article class="ws-panel"><h2>${esc(t("ws_profile_never_title"))}</h2><p>${esc(t("ws_profile_never"))}</p></article></div>`)}`;
 }
@@ -227,7 +231,7 @@ export function pricingHtml(d: SiteData, L: SiteLook): string {
     ${sep > whole ? `<p class="ws-save" role="status">${esc(t("ws_calc_save", { amount: usd(sep - whole, L.locale) }))}</p>` : ""}</div>
     <ul class="ws-minis">${members.map((p) => `<li>${link(pathOf(p) ?? p.page, `${mark(L, p)}<span>${esc(p.name)}</span><span class="ws-plain">${esc(usd(p.cents[lvl] ?? 0, L.locale))}</span>`)}</li>`).join("")}</ul>`, "ws-calcsec") : "";
   const chart = d.chart[L.dark ? "dark" : "light"];
-  return `<section class="ws-hero ws-pricehero"><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/pricing", t("ws_pricing")]])}<h1 class="ws-display">${esc(t("ws_pricing"))}</h1>
+  return `<section class="ws-hero ws-pricehero"><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/pricing", t("ws_pricing")]])}${eyebrow(L.emblem, t("ws_profile_grow_title"))}<h1 class="ws-display">${esc(t("ws_pricing"))}</h1>
     <p class="ws-lead">${esc(t("ws_pricing_lead"))}</p><p class="ws-note">${esc(t("ws_usd"))}</p></div></div></section>
     ${calc}
     ${reveal(`${chips}${shown.map((g) => `<div class="ws-pgroup"><h2>${esc(t(`ws_g_${g.id}`))}</h2><table class="ws-ptable"><thead><tr><th scope="col">${esc(t("ws_product"))}</th>${cols.map((c) => `<th scope="col"${c === d.recommended ? ' class="best"' : ""}>${esc(t(`ws_tier_${c}`))}${c === d.recommended ? ` <span class="ws-best">${esc(t("ws_recommended"))}</span>` : ""}</th>`).join("")}</tr></thead><tbody>${groupOf(d, g.id).map(row).join("")}</tbody></table></div>`).join("")}`)}${reveal(`<figure class="ws-figure"><div class="ws-chartimg" role="img" aria-label="${esc(chart.alt)}">${chart.svg}</div><figcaption class="ws-note">${esc(t("ws_usd"))}</figcaption></figure>`)}`;
