@@ -2496,6 +2496,62 @@
      "done": {}
     }
    ]
+  },
+  {
+   "id": "99.6",
+   "update": "COOKIE UPDATE",
+   "blueprint_section": 99,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "The storage register (catalog/storage.v1.json) and its tests, the browser check of what every page really keeps, cookieless public pages and the cookieless static host, the sign-in cookie settings (__Host-, Secure, HttpOnly, SameSite, under 200 bytes, renewed and cleared), settings read before the first screen and written when idle with size budgets, the Cookies page from the register in 38 languages, the Privacy choices link, country pack notes (unconfirmed)",
+     "done": {}
+    },
+    {
+     "sections": [
+      "6"
+     ],
+     "part": "The help article and LynkAssist's answer \"What does LynkOmni keep on my device?\" from the register",
+     "done": {}
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "Privacy choices joined with the Lite Storage page in the account (Clear my settings never clears queued records or drafts); saved settings in the data download",
+     "done": {}
+    },
+    {
+     "sections": [
+      "11"
+     ],
+     "part": "Embeds and widgets without cookies or with partitioned ones only; developer tokens never in script-readable storage",
+     "done": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "The browser check's report and the register's history for staff",
+     "done": {}
+    },
+    {
+     "sections": [
+      "13"
+     ],
+     "part": "Nothing personal kept on any shared device after Next person, sign-out or the lock, checked on each",
+     "done": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "The same register for app storage; the Apple and Google store privacy labels generated from it",
+     "done": {}
+    }
+   ]
   }
  ]
 }

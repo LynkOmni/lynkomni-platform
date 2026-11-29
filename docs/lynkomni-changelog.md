@@ -2,6 +2,12 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.132.1 (2026-11-29)
+COOKIE UPDATE planned (owner): master blueprint section 99, build table 99.6.
+- LynkOmni tracks nobody, so it needs no cookie banner. Everything a page or app keeps on a device will be listed in one register, with its purpose in plain words in 38 languages, and anything not listed fails the tests.
+- For speed, the public website sets no cookies at all, and the one small sign-in cookie lives only where signing in is needed.
+- The Cookies page will be built from the register, and Privacy choices joins the Lite Storage page. Built from section 5 onward; no price, plan or partner changes.
+
 ## v0.132.0 (2026-11-29)
 DRIVER UPDATE part C: when hardware fails, the work still comes in (blueprint 95, D18 to D24 and D59).
 - The ladder now moves the work, in its fixed order: the hardware, another one of the same kind, a nearby device, the stand-in, typing it by hand, then a file, photo or paper form.
