@@ -26389,7 +26389,7 @@
     "id": "price-lynkpos",
     "topic": "price",
     "q": "How much is LynkPOS?",
-    "a": "LynkPOS plans a month: Free $0, Plus $12, Pro $29, Max $79.",
+    "a": "LynkPOS plans a month: Free $0, Plus $15, Pro $35, Max $89.",
     "source": "services/billing.py"
    },
    {
@@ -26417,7 +26417,7 @@
     "id": "price-lynkinv",
     "topic": "price",
     "q": "How much is LynkInv?",
-    "a": "LynkInv plans a month: Free $0, Plus $5, Pro $15, Max $39.",
+    "a": "LynkInv plans a month: Free $0, Plus $7, Pro $19, Max $48.",
     "source": "services/billing.py"
    },
    {
@@ -26879,7 +26879,7 @@
     "id": "price-lynkops",
     "topic": "price",
     "q": "How much is LynkOps?",
-    "a": "LynkOps plans a month: Free $0, Plus $20, Pro $49, Max $129.",
+    "a": "LynkOps plans a month: Free $0, Plus $21, Pro $51, Max $133.",
     "source": "services/billing.py"
    },
    {
@@ -26893,7 +26893,7 @@
     "id": "price-lynksuite",
     "topic": "price",
     "q": "How much is LynkSuite?",
-    "a": "LynkSuite plans a month: Free $0, Plus $29, Pro $75, Max $195.",
+    "a": "LynkSuite plans a month: Free $0, Plus $32, Pro $81, Max $205.",
     "source": "services/billing.py"
    },
    {
@@ -27462,7 +27462,7 @@
     "id": "price-lynkpos",
     "topic": "price",
     "q": "كم سعر LynkPOS؟",
-    "a": "خطط LynkPOS شهريًا: Free $0, Plus $12, Pro $29, Max $79.",
+    "a": "خطط LynkPOS شهريًا: Free $0, Plus $15, Pro $35, Max $89.",
     "source": "services/billing.py"
    },
    {
@@ -27490,7 +27490,7 @@
     "id": "price-lynkinv",
     "topic": "price",
     "q": "كم سعر LynkInv؟",
-    "a": "خطط LynkInv شهريًا: Free $0, Plus $5, Pro $15, Max $39.",
+    "a": "خطط LynkInv شهريًا: Free $0, Plus $7, Pro $19, Max $48.",
     "source": "services/billing.py"
    },
    {
@@ -27952,7 +27952,7 @@
     "id": "price-lynkops",
     "topic": "price",
     "q": "كم سعر LynkOps؟",
-    "a": "خطط LynkOps شهريًا: Free $0, Plus $20, Pro $49, Max $129.",
+    "a": "خطط LynkOps شهريًا: Free $0, Plus $21, Pro $51, Max $133.",
     "source": "services/billing.py"
    },
    {
@@ -27966,7 +27966,7 @@
     "id": "price-lynksuite",
     "topic": "price",
     "q": "كم سعر LynkSuite؟",
-    "a": "خطط LynkSuite شهريًا: Free $0, Plus $29, Pro $75, Max $195.",
+    "a": "خطط LynkSuite شهريًا: Free $0, Plus $32, Pro $81, Max $205.",
     "source": "services/billing.py"
    },
    {
@@ -28535,7 +28535,7 @@
     "id": "price-lynkpos",
     "topic": "price",
     "q": "LynkPOSの料金はいくらですか？",
-    "a": "LynkPOSの月額プラン：Free $0, Plus $12, Pro $29, Max $79。",
+    "a": "LynkPOSの月額プラン：Free $0, Plus $15, Pro $35, Max $89。",
     "source": "services/billing.py"
    },
    {
@@ -28563,7 +28563,7 @@
     "id": "price-lynkinv",
     "topic": "price",
     "q": "LynkInvの料金はいくらですか？",
-    "a": "LynkInvの月額プラン：Free $0, Plus $5, Pro $15, Max $39。",
+    "a": "LynkInvの月額プラン：Free $0, Plus $7, Pro $19, Max $48。",
     "source": "services/billing.py"
    },
    {
@@ -29025,7 +29025,7 @@
     "id": "price-lynkops",
     "topic": "price",
     "q": "LynkOpsの料金はいくらですか？",
-    "a": "LynkOpsの月額プラン：Free $0, Plus $20, Pro $49, Max $129。",
+    "a": "LynkOpsの月額プラン：Free $0, Plus $21, Pro $51, Max $133。",
     "source": "services/billing.py"
    },
    {
@@ -29039,7 +29039,7 @@
     "id": "price-lynksuite",
     "topic": "price",
     "q": "LynkSuiteの料金はいくらですか？",
-    "a": "LynkSuiteの月額プラン：Free $0, Plus $29, Pro $75, Max $195。",
+    "a": "LynkSuiteの月額プラン：Free $0, Plus $32, Pro $81, Max $205。",
     "source": "services/billing.py"
    },
    {
@@ -29608,7 +29608,7 @@
     "id": "price-lynkpos",
     "topic": "price",
     "q": "Combien coûte LynkPOS ?",
-    "a": "Formules LynkPOS par mois : Free $0, Plus $12, Pro $29, Max $79.",
+    "a": "Formules LynkPOS par mois : Free $0, Plus $15, Pro $35, Max $89.",
     "source": "services/billing.py"
    },
    {
@@ -29636,7 +29636,7 @@
     "id": "price-lynkinv",
     "topic": "price",
     "q": "Combien coûte LynkInv ?",
-    "a": "Formules LynkInv par mois : Free $0, Plus $5, Pro $15, Max $39.",
+    "a": "Formules LynkInv par mois : Free $0, Plus $7, Pro $19, Max $48.",
     "source": "services/billing.py"
    },
    {
@@ -30098,7 +30098,7 @@
     "id": "price-lynkops",
     "topic": "price",
     "q": "Combien coûte LynkOps ?",
-    "a": "Formules LynkOps par mois : Free $0, Plus $20, Pro $49, Max $129.",
+    "a": "Formules LynkOps par mois : Free $0, Plus $21, Pro $51, Max $133.",
     "source": "services/billing.py"
    },
    {
@@ -30112,7 +30112,7 @@
     "id": "price-lynksuite",
     "topic": "price",
     "q": "Combien coûte LynkSuite ?",
-    "a": "Formules LynkSuite par mois : Free $0, Plus $29, Pro $75, Max $195.",
+    "a": "Formules LynkSuite par mois : Free $0, Plus $32, Pro $81, Max $205.",
     "source": "services/billing.py"
    },
    {
@@ -30681,7 +30681,7 @@
     "id": "price-lynkpos",
     "topic": "price",
     "q": "LynkPOS inagharimu kiasi gani?",
-    "a": "Mipango ya LynkPOS kwa mwezi: Free $0, Plus $12, Pro $29, Max $79.",
+    "a": "Mipango ya LynkPOS kwa mwezi: Free $0, Plus $15, Pro $35, Max $89.",
     "source": "services/billing.py"
    },
    {
@@ -30709,7 +30709,7 @@
     "id": "price-lynkinv",
     "topic": "price",
     "q": "LynkInv inagharimu kiasi gani?",
-    "a": "Mipango ya LynkInv kwa mwezi: Free $0, Plus $5, Pro $15, Max $39.",
+    "a": "Mipango ya LynkInv kwa mwezi: Free $0, Plus $7, Pro $19, Max $48.",
     "source": "services/billing.py"
    },
    {
@@ -31171,7 +31171,7 @@
     "id": "price-lynkops",
     "topic": "price",
     "q": "LynkOps inagharimu kiasi gani?",
-    "a": "Mipango ya LynkOps kwa mwezi: Free $0, Plus $20, Pro $49, Max $129.",
+    "a": "Mipango ya LynkOps kwa mwezi: Free $0, Plus $21, Pro $51, Max $133.",
     "source": "services/billing.py"
    },
    {
@@ -31185,7 +31185,7 @@
     "id": "price-lynksuite",
     "topic": "price",
     "q": "LynkSuite inagharimu kiasi gani?",
-    "a": "Mipango ya LynkSuite kwa mwezi: Free $0, Plus $29, Pro $75, Max $195.",
+    "a": "Mipango ya LynkSuite kwa mwezi: Free $0, Plus $32, Pro $81, Max $205.",
     "source": "services/billing.py"
    },
    {
@@ -31754,7 +31754,7 @@
     "id": "price-lynkpos",
     "topic": "price",
     "q": "LynkPOS多少钱？",
-    "a": "LynkPOS的月度方案：Free $0, Plus $12, Pro $29, Max $79。",
+    "a": "LynkPOS的月度方案：Free $0, Plus $15, Pro $35, Max $89。",
     "source": "services/billing.py"
    },
    {
@@ -31782,7 +31782,7 @@
     "id": "price-lynkinv",
     "topic": "price",
     "q": "LynkInv多少钱？",
-    "a": "LynkInv的月度方案：Free $0, Plus $5, Pro $15, Max $39。",
+    "a": "LynkInv的月度方案：Free $0, Plus $7, Pro $19, Max $48。",
     "source": "services/billing.py"
    },
    {
@@ -32244,7 +32244,7 @@
     "id": "price-lynkops",
     "topic": "price",
     "q": "LynkOps多少钱？",
-    "a": "LynkOps的月度方案：Free $0, Plus $20, Pro $49, Max $129。",
+    "a": "LynkOps的月度方案：Free $0, Plus $21, Pro $51, Max $133。",
     "source": "services/billing.py"
    },
    {
@@ -32258,7 +32258,7 @@
     "id": "price-lynksuite",
     "topic": "price",
     "q": "LynkSuite多少钱？",
-    "a": "LynkSuite的月度方案：Free $0, Plus $29, Pro $75, Max $195。",
+    "a": "LynkSuite的月度方案：Free $0, Plus $32, Pro $81, Max $205。",
     "source": "services/billing.py"
    },
    {
@@ -32827,7 +32827,7 @@
     "id": "price-lynkpos",
     "topic": "price",
     "q": "LynkPOS कितने का है?",
-    "a": "LynkPOS के मासिक प्लान: Free $0, Plus $12, Pro $29, Max $79।",
+    "a": "LynkPOS के मासिक प्लान: Free $0, Plus $15, Pro $35, Max $89।",
     "source": "services/billing.py"
    },
    {
@@ -32855,7 +32855,7 @@
     "id": "price-lynkinv",
     "topic": "price",
     "q": "LynkInv कितने का है?",
-    "a": "LynkInv के मासिक प्लान: Free $0, Plus $5, Pro $15, Max $39।",
+    "a": "LynkInv के मासिक प्लान: Free $0, Plus $7, Pro $19, Max $48।",
     "source": "services/billing.py"
    },
    {
@@ -33317,7 +33317,7 @@
     "id": "price-lynkops",
     "topic": "price",
     "q": "LynkOps कितने का है?",
-    "a": "LynkOps के मासिक प्लान: Free $0, Plus $20, Pro $49, Max $129।",
+    "a": "LynkOps के मासिक प्लान: Free $0, Plus $21, Pro $51, Max $133।",
     "source": "services/billing.py"
    },
    {
@@ -33331,7 +33331,7 @@
     "id": "price-lynksuite",
     "topic": "price",
     "q": "LynkSuite कितने का है?",
-    "a": "LynkSuite के मासिक प्लान: Free $0, Plus $29, Pro $75, Max $195।",
+    "a": "LynkSuite के मासिक प्लान: Free $0, Plus $32, Pro $81, Max $205।",
     "source": "services/billing.py"
    },
    {

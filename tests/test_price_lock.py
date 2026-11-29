@@ -7,12 +7,12 @@ import unittest
 from services import billing
 
 LOCKED_PRICES = {
-    "lynkpos": (0, 12, 29, 79), "lynkacc": (0, 6, 19, 49), "lynkinv": (0, 5, 15, 39), "lynkcrm": (0, 6, 19, 49),
-    "lynkops": (0, 20, 49, 129), "lynkstock": (0, 3, 9, 22), "lynkrewards": (0, 3, 9, 22),
+    "lynkpos": (0, 15, 35, 89), "lynkacc": (0, 6, 19, 49), "lynkinv": (0, 7, 19, 48), "lynkcrm": (0, 6, 19, 49),
+    "lynkops": (0, 21, 51, 133), "lynkstock": (0, 3, 9, 22), "lynkrewards": (0, 3, 9, 22),
     "lynkstat": (0, 12, 29, 79), "lynkgrow": (0, 4, 12, 32), "lynkchat": (0, 4, 11, 27),
     "lynkassist": (0, 6, 15, 35), "lynkvcard": (0, 4, 12, 30),
     "lynkdev": (0, 500, 2500, 15000), "lynkbooking": (0, 1.99, 3.99, 7.99), "lynkessential": (0, 2.99, 5.99, 11.99),
-    "lynksuite": (0, 29, 75, 195),
+    "lynksuite": (0, 32, 81, 205),
     "lynkguard": (0, 15, 49, 149),                                         # NEW UPDATE 1, 2026-11-10 (kept by the LOCATION UPDATE)
     # LOCATION UPDATE, owner approved 2026-11-26 (blueprint 91.6): LynkMotion's three ladders replace its $0/$9/$29/$79
     "lynkmotion_land": (0, 15, 49, 149), "lynkmotion_sea": (0, 19, 69, 199), "lynkmotion_air": (0, 29, 99, 299),
@@ -78,7 +78,7 @@ LOCKED_API = {"prices": {"tracking_shipment_cents": 1, "geocoding_per_1000_cents
 # new price, $2 a month for each extra slot on a paid tier. LynkAttend, LynkQueue and LynkSurvey keep their own locked units.
 LOCKED_EMULATORS = {"ladder": (1, 2, 5, None), "lynkpos": (1, 2, 5, None), "own_units": ("lynkbooking", "lynksentry", "lynkattend", "lynkqueue", "lynksurvey", "lynkbet", "lynkhr", "lynkproject", "lynkfiles"),   # build section 4B (2026-11-25): their devices follow their own locked units, no new limit
                     # owner 2026-11-19: extra devices priced so the next tier stays the better deal, and a day pass for events
-                    "extra_cents": {"lynkpos": 800, "lynkstock": 300, "lynkrewards": 300, "lynkessential": 200,
+                    "extra_cents": {"lynkpos": 1000, "lynkstock": 300, "lynkrewards": 300, "lynkessential": 200,
                                     "lynkmotion_land": 1400, "lynkmotion_sea": 1900, "lynkmotion_air": 2700, "lynktrace": 800, "lynkguard": 1400},
                     "day_pass": (100, 7)}
 

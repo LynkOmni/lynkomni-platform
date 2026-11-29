@@ -45,7 +45,7 @@ class Bill(unittest.TestCase):
         lines = self.b.bill("a")["lines"]
         self.assertEqual([(l["family"], l["side"]) for l in lines], [("lynkpos", "internal"), ("storefront", "external")])
         self.assertEqual(lines[1]["amount_minor"], self.rwf(29))
-        self.assertEqual(lines[0]["amount_minor"], self.rwf(12))               # the workspace price never changes
+        self.assertEqual(lines[0]["amount_minor"], self.rwf(15))               # the workspace price never changes
 
     def test_free_and_enterprise_add_no_line_and_suite_never_covers_storefront(self):
         self.b.set_plan("a", "lynksuite", "max")

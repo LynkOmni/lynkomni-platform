@@ -100,7 +100,7 @@ class T(unittest.TestCase):
         from services import billing as B
         self.assertEqual([self._ent(t)["proof_fee_cents"] for t in B.MT], [500, 500, 400, 300])
         self.assertEqual([self._ent(t)["proof_packs_per_month"] for t in B.MT], [3, 20, 100, None]); self.assertEqual([self._ent(t)["split_max_legs"] for t in B.MT], [0, 2, 5, None])
-        self.assertNotIn("lynkmpay", B.SUITE_MEMBERS); self.assertEqual(B.FAMILIES["lynksuite"][3], (0, 29, 75, 195))
+        self.assertNotIn("lynkmpay", B.SUITE_MEMBERS); self.assertEqual(B.FAMILIES["lynksuite"][3], (0, 32, 81, 205))
         for fam in ("lynkpos", "lynkacc"): self.assertIn(fam, B.SUITE_MEMBERS)
         self.p.billing.set_plan("m1", "lynksuite", "max")                      # Suite Max carries LynkAcc Max, so exports are included
         self.assertFalse(self.p.audit_export.export("m1")["fee_charged"]); self.assertIsNone(self.p.billing.entitlement("m1", "lynkmpay")["split_max_legs"])   # payments follow the highest plan (2026-11-29)

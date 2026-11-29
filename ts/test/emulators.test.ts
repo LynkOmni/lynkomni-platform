@@ -19,7 +19,7 @@ test("counting and the plan agree with the Python reference", () => {
   for (const c of V.downgrade) assert.deepEqual(downgrade(R, c.limit, c.family, CONNS), c.result, JSON.stringify(c));
   assert.equal(slots(R, "lynkpos", "free"), 1);
   for (const c of V.cheaper_tier) assert.equal(cheaperTier(R, c.family, c.tier, c.extras), c.next, JSON.stringify(c));
-  assert.equal(R.extra_cents["lynkpos"], 800);
+  assert.equal(R.extra_cents["lynkpos"], 1000);
 });
 test("codes work once, expire, and are Lynk Codes", () => {
   for (const c of V.code_valid) assert.equal(codeValid(R, c.issued, c.now, c.used), c.valid, JSON.stringify(c));
