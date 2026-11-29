@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "420dc77fa6eeb83268f90ec2ba2b4498b917ee7f8bfd1b460a7221869f5fe278",
+ "source_sha256": "3e3a1fd2467cd0e7bde24d2fcd0ce529974bbdf1a960fd02f7e40846d6b5a85e",
  "texts": {
   "seo_desc_www-home": "LynkOmni ለንግድ እና ለሕይወት የሚሆን ስርዓተ ክወና ነው፦ POS፣ ክፍያዎች፣ ሂሳብ፣ ደረሰኝ፣ ክምችት፣ ደመወዝ፣ ቦታ ማስያዝ እና ደንበኞች በአንድ መተግበሪያ። በመስመር ላይ ወይም ከመስመር ውጭ።",
   "seo_desc_www-motion": "ለየብስ፣ ለባሕር ወይም ለአየር LynkMotionን ይምረጡ።",
@@ -41,7 +41,7 @@
   "ws_facts": "የፍለጋ ሞተሮች የሚያዩት",
   "ws_g_ask_and_decide": "ጠይቅና ወስን",
   "ws_g_build": "ገንባ",
-  "ws_g_get_paid": "ክፍያ ተቀበል",
+  "ws_g_cards_and_exchange": "ካርዶች እና የገንዘብ ልውውጥ",
   "ws_g_learn_and_work": "ተማርና ሥራ",
   "ws_g_move_and_protect": "አጓጉዝና ጠብቅ",
   "ws_g_people": "ሰዎች",

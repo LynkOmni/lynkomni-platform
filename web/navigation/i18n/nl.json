@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "44c0404b494b0430738ea888253bd77cd1c9d740ac4e1c8830a8cd6dff0b0309",
+ "source_sha256": "c981679b472ff47cb317b4351ac814e66380894389565111220fb252a2da63a8",
  "texts": {
   "nv_account": "Account",
   "nv_activity": "Activiteit",
@@ -24,7 +24,7 @@
   "nv_files": "Bestanden",
   "nv_g_ask_and_decide": "Vragen en beslissen",
   "nv_g_build": "Bouwen",
-  "nv_g_get_paid": "Betaald worden",
+  "nv_g_cards_and_exchange": "Kaarten en valutawissel",
   "nv_g_learn_and_work": "Leren en werken",
   "nv_g_move_and_protect": "Verplaatsen en beschermen",
   "nv_g_people": "Personen",

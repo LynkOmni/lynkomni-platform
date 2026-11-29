@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "420dc77fa6eeb83268f90ec2ba2b4498b917ee7f8bfd1b460a7221869f5fe278",
+ "source_sha256": "3e3a1fd2467cd0e7bde24d2fcd0ce529974bbdf1a960fd02f7e40846d6b5a85e",
  "texts": {
   "seo_desc_www-home": "LynkOmni adalah sistem operasi untuk bisnis dan kehidupan: POS, pembayaran, akuntansi, faktur, stok, penggajian, pemesanan, dan pelanggan dalam satu aplikasi. Online atau offline.",
   "seo_desc_www-motion": "Pilih LynkMotion untuk darat, laut, atau udara.",
@@ -41,7 +41,7 @@
   "ws_facts": "Yang dilihat mesin pencari",
   "ws_g_ask_and_decide": "Tanya dan putuskan",
   "ws_g_build": "Bangun",
-  "ws_g_get_paid": "Dibayar",
+  "ws_g_cards_and_exchange": "Kartu dan Penukaran Mata Uang",
   "ws_g_learn_and_work": "Belajar dan bekerja",
   "ws_g_move_and_protect": "Pindahkan dan lindungi",
   "ws_g_people": "Orang",

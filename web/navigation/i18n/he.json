@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "44c0404b494b0430738ea888253bd77cd1c9d740ac4e1c8830a8cd6dff0b0309",
+ "source_sha256": "c981679b472ff47cb317b4351ac814e66380894389565111220fb252a2da63a8",
  "texts": {
   "nv_account": "חשבון",
   "nv_activity": "פעילות",
@@ -24,7 +24,7 @@
   "nv_files": "קבצים",
   "nv_g_ask_and_decide": "לשאול ולהחליט",
   "nv_g_build": "לבנות",
-  "nv_g_get_paid": "לקבל תשלום",
+  "nv_g_cards_and_exchange": "כרטיסים והמרת מטבע",
   "nv_g_learn_and_work": "ללמוד ולעבוד",
   "nv_g_move_and_protect": "להוביל ולהגן",
   "nv_g_people": "אנשים",

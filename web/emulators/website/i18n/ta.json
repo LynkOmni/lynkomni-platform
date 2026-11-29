@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "420dc77fa6eeb83268f90ec2ba2b4498b917ee7f8bfd1b460a7221869f5fe278",
+ "source_sha256": "3e3a1fd2467cd0e7bde24d2fcd0ce529974bbdf1a960fd02f7e40846d6b5a85e",
  "texts": {
   "seo_desc_www-home": "LynkOmni வணிகத்துக்கும் வாழ்க்கைக்குமான இயங்குதளம்: POS, கட்டணங்கள், கணக்கியல், விலைப்பட்டியல், இருப்பு, ஊதியம், முன்பதிவுகள், வாடிக்கையாளர்கள் ஒரே செயலியில். இணையத்துடனோ இல்லாமலோ.",
   "seo_desc_www-motion": "நிலம், கடல், வான் ஆகியவற்றுக்கு LynkMotion ஐத் தேர்ந்தெடுங்கள்.",
@@ -41,7 +41,7 @@
   "ws_facts": "தேடுபொறிகள் பார்ப்பவை",
   "ws_g_ask_and_decide": "கேட்டு முடிவெடு",
   "ws_g_build": "உருவாக்கு",
-  "ws_g_get_paid": "பணம் பெறு",
+  "ws_g_cards_and_exchange": "அட்டைகள் மற்றும் நாணய மாற்று",
   "ws_g_learn_and_work": "கற்று வேலை செய்",
   "ws_g_move_and_protect": "கொண்டுசென்று பாதுகா",
   "ws_g_people": "நபர்கள்",

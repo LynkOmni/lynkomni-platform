@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "420dc77fa6eeb83268f90ec2ba2b4498b917ee7f8bfd1b460a7221869f5fe278",
+ "source_sha256": "3e3a1fd2467cd0e7bde24d2fcd0ce529974bbdf1a960fd02f7e40846d6b5a85e",
  "texts": {
   "seo_desc_www-home": "LynkOmni to system operacyjny dla biznesu i życia: POS, płatności, księgowość, faktury, magazyn, płace, rezerwacje i klienci w jednej aplikacji. Online lub offline.",
   "seo_desc_www-motion": "Wybierz LynkMotion na lądzie, morzu lub w powietrzu.",
@@ -41,7 +41,7 @@
   "ws_facts": "Co widzą wyszukiwarki",
   "ws_g_ask_and_decide": "Pytaj i decyduj",
   "ws_g_build": "Twórz",
-  "ws_g_get_paid": "Otrzymuj płatności",
+  "ws_g_cards_and_exchange": "Karty i wymiana walut",
   "ws_g_learn_and_work": "Ucz się i pracuj",
   "ws_g_move_and_protect": "Przewoź i chroń",
   "ws_g_people": "Osoby",

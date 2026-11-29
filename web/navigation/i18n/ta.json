@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "44c0404b494b0430738ea888253bd77cd1c9d740ac4e1c8830a8cd6dff0b0309",
+ "source_sha256": "c981679b472ff47cb317b4351ac814e66380894389565111220fb252a2da63a8",
  "texts": {
   "nv_account": "கணக்கு",
   "nv_activity": "செயல்பாடு",
@@ -24,7 +24,7 @@
   "nv_files": "கோப்புகள்",
   "nv_g_ask_and_decide": "கேட்டு முடிவெடு",
   "nv_g_build": "உருவாக்கு",
-  "nv_g_get_paid": "பணம் பெறு",
+  "nv_g_cards_and_exchange": "அட்டைகள் மற்றும் நாணய மாற்று",
   "nv_g_learn_and_work": "கற்று வேலை செய்",
   "nv_g_move_and_protect": "கொண்டுசென்று பாதுகா",
   "nv_g_people": "நபர்கள்",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "420dc77fa6eeb83268f90ec2ba2b4498b917ee7f8bfd1b460a7221869f5fe278",
+ "source_sha256": "3e3a1fd2467cd0e7bde24d2fcd0ce529974bbdf1a960fd02f7e40846d6b5a85e",
  "texts": {
   "seo_desc_www-home": "LynkOmni د سوداګرۍ او ژوند عملیاتي سیستم دی: POS، تادیې، محاسبه، بیلونه، ګدام، معاشونه، بکینګ او پېرېدونکي په یو اپ کې. آنلاین یا آفلاین.",
   "seo_desc_www-motion": "د وچې، سمندر یا هوا لپاره LynkMotion وټاکئ.",
@@ -41,7 +41,7 @@
   "ws_facts": "هغه څه چې د لټون انجنونه یې ویني",
   "ws_g_ask_and_decide": "وپوښتئ او پرېکړه وکړئ",
   "ws_g_build": "جوړول",
-  "ws_g_get_paid": "پیسې ترلاسه کول",
+  "ws_g_cards_and_exchange": "کارتونه او د اسعارو تبادله",
   "ws_g_learn_and_work": "زده کړه او کار",
   "ws_g_move_and_protect": "لېږدول او ساتل",
   "ws_g_people": "خلک",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "420dc77fa6eeb83268f90ec2ba2b4498b917ee7f8bfd1b460a7221869f5fe278",
+ "source_sha256": "3e3a1fd2467cd0e7bde24d2fcd0ce529974bbdf1a960fd02f7e40846d6b5a85e",
  "texts": {
   "seo_desc_www-home": "LynkOmni, iş ve yaşam için işletim sistemidir: POS, ödemeler, muhasebe, faturalama, stok, bordro, rezervasyonlar ve müşteriler tek uygulamada. Çevrimiçi ya da çevrimdışı.",
   "seo_desc_www-motion": "Kara, deniz veya hava için LynkMotion'ı seçin.",
@@ -41,7 +41,7 @@
   "ws_facts": "Arama motorlarının gördükleri",
   "ws_g_ask_and_decide": "Sor ve karar ver",
   "ws_g_build": "Geliştir",
-  "ws_g_get_paid": "Ödeme al",
+  "ws_g_cards_and_exchange": "Kartlar ve Döviz",
   "ws_g_learn_and_work": "Öğren ve çalış",
   "ws_g_move_and_protect": "Taşı ve koru",
   "ws_g_people": "Kişiler",

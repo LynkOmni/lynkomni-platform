@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "44c0404b494b0430738ea888253bd77cd1c9d740ac4e1c8830a8cd6dff0b0309",
+ "source_sha256": "c981679b472ff47cb317b4351ac814e66380894389565111220fb252a2da63a8",
  "texts": {
   "nv_account": "Account",
   "nv_activity": "Activity",
@@ -24,7 +24,7 @@
   "nv_files": "Files",
   "nv_g_ask_and_decide": "Ask and Decide",
   "nv_g_build": "Build",
-  "nv_g_get_paid": "Get Paid",
+  "nv_g_cards_and_exchange": "Cards and Exchange",
   "nv_g_learn_and_work": "Learn and Work",
   "nv_g_move_and_protect": "Move and Protect",
   "nv_g_people": "People",

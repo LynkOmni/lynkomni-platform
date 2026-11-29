@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "420dc77fa6eeb83268f90ec2ba2b4498b917ee7f8bfd1b460a7221869f5fe278",
+ "source_sha256": "3e3a1fd2467cd0e7bde24d2fcd0ce529974bbdf1a960fd02f7e40846d6b5a85e",
  "texts": {
   "seo_desc_www-home": "LynkOmni ni mfumo wa uendeshaji wa biashara na maisha: POS, malipo, uhasibu, ankara, bidhaa, mishahara, uhifadhi na wateja katika programu moja. Mtandaoni au nje ya mtandao.",
   "seo_desc_www-motion": "Chagua LynkMotion kwa nchi kavu, bahari au angani.",
@@ -41,7 +41,7 @@
   "ws_facts": "Kile injini za utafutaji zinaona",
   "ws_g_ask_and_decide": "Uliza na uamue",
   "ws_g_build": "Jenga",
-  "ws_g_get_paid": "Lipwa",
+  "ws_g_cards_and_exchange": "Kadi na ubadilishaji fedha",
   "ws_g_learn_and_work": "Jifunze na ufanye kazi",
   "ws_g_move_and_protect": "Safirisha na linda",
   "ws_g_people": "Watu",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "420dc77fa6eeb83268f90ec2ba2b4498b917ee7f8bfd1b460a7221869f5fe278",
+ "source_sha256": "3e3a1fd2467cd0e7bde24d2fcd0ce529974bbdf1a960fd02f7e40846d6b5a85e",
  "texts": {
   "seo_desc_www-home": "LynkOmni هو نظام التشغيل للأعمال والحياة: POS والمدفوعات والمحاسبة والفوترة والمخزون والرواتب والحجوزات والعملاء في تطبيق واحد. متصلًا أو دون اتصال.",
   "seo_desc_www-motion": "اختر LynkMotion للبر أو البحر أو الجو.",
@@ -41,7 +41,7 @@
   "ws_facts": "ما تراه محركات البحث",
   "ws_g_ask_and_decide": "اسأل وقرّر",
   "ws_g_build": "البناء",
-  "ws_g_get_paid": "تحصيل المدفوعات",
+  "ws_g_cards_and_exchange": "البطاقات والصرف",
   "ws_g_learn_and_work": "تعلّم واعمل",
   "ws_g_move_and_protect": "انقل واحمِ",
   "ws_g_people": "الأشخاص",

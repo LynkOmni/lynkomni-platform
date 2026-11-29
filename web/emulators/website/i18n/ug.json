@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "420dc77fa6eeb83268f90ec2ba2b4498b917ee7f8bfd1b460a7221869f5fe278",
+ "source_sha256": "3e3a1fd2467cd0e7bde24d2fcd0ce529974bbdf1a960fd02f7e40846d6b5a85e",
  "texts": {
   "seo_desc_www-home": "LynkOmni سودا ۋە تۇرمۇشنىڭ مەشغۇلات سىستېمىسى: POS، پۇل تۆلەش، بوغالتىرلىق، ھېسابات، ئامبار، مائاش، زاكاز ۋە خېرىدارلار بىر ئەپتە. توردا ياكى تورسىز.",
   "seo_desc_www-motion": "قۇرۇقلۇق، دېڭىز ياكى ھاۋا ئۈچۈن LynkMotion نى تاللاڭ.",
@@ -41,7 +41,7 @@
   "ws_facts": "ئىزدەش ماتورلىرى كۆرىدىغانلار",
   "ws_g_ask_and_decide": "سوراپ قارار قىلىش",
   "ws_g_build": "قۇرۇش",
-  "ws_g_get_paid": "پۇل تاپشۇرۇۋېلىش",
+  "ws_g_cards_and_exchange": "كارتا ۋە پۇل ئالماشتۇرۇش",
   "ws_g_learn_and_work": "ئۆگىنىش ۋە ئىشلەش",
   "ws_g_move_and_protect": "يۆتكەش ۋە قوغداش",
   "ws_g_people": "كىشىلەر",

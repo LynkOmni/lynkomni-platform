@@ -42,7 +42,7 @@ test("quick create follows the role and hides on a focus screen", () => {
 test("the launcher shows My services first, then the eight groups, each family once", () => {
   const html = launcherGroupsHtml(NAV, look, { mine: ["lynkpos", "lynkacc"], name: (f) => f, productIcon: () => "ui-grid" });
   const groups = [...html.matchAll(/data-group="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(groups, ["mine", "sell", "get_paid", "run_the_office", "people", "move_and_protect", "learn_and_work", "ask_and_decide", "build"]);
+  assert.deepEqual(groups, ["mine", "sell", "cards_and_exchange", "run_the_office", "people", "move_and_protect", "learn_and_work", "ask_and_decide", "build"]);
   assert.equal((html.match(/data-act="place:lynkpos"/g) ?? []).length, 1);
 });
 
