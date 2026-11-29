@@ -20,7 +20,8 @@ _LOOK = RULE["look_alike_map"]
 
 def _product_and_brand_words():
     words = set(RULE["reserved_words"])
-    for p in _load("catalog", "products.v1.json")["products"]:
+    cat = _load("catalog", "products.v1.json")
+    for p in cat["products"] + cat.get("engines", []):   # the internal payment engines' names stay reserved too (2026-11-29)
         fam = p["family"]
         words.add(fam)
         if fam.startswith("lynk"):

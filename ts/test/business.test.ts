@@ -122,6 +122,6 @@ test("workspaces for a person, a company and an organisation match the Python re
     assert.deepEqual([...workspaceTabs(W, e, t)], v.tabs, `${e} ${t}`);
     for (const [k, w] of Object.entries(v.words)) assert.equal(workspaceWord(W, e, k), w);
     for (const [c, a] of Object.entries(v.accounts)) assert.equal(categoryAccount(W, e, c), a);
-    assert.deepEqual(["lynkpos", "lynkacc", "lynkinv", "lynkcrm", "lynkstock", "lynkrewards", "lynkstat", "lynkgrow", "lynkchat", "lynkmpay", "lynkrecover", "lynkcheckout", "lynkassist", "lynkvcard", "lynkdev", "lynkbooking", "lynkessential", "lynkops", "lynksuite"].filter((f) => isOfficeFamily(W, f)), v.office);
+    assert.deepEqual(["lynkpos", "lynkacc", "lynkinv", "lynkcrm", "lynkstock", "lynkrewards", "lynkstat", "lynkgrow", "lynkchat", "lynkassist", "lynkvcard", "lynkdev", "lynkbooking", "lynkessential", "lynkops", "lynksuite"].filter((f) => isOfficeFamily(W, f)), v.office);
   }
 });

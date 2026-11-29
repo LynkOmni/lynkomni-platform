@@ -64,9 +64,9 @@ def office_ok(family):
 
 def open_to(entity, family):
     """Every billing family is open to every entity (BIZZ & DEVICE, 2026-11-09); the law and licensed partners are the only limits."""
-    from services.billing import FAMILIES
+    from services.billing import SERVICES
     check(entity)
-    if family not in FAMILIES:
+    if family not in SERVICES:
         raise ValueError("unknown family")
     return True
 

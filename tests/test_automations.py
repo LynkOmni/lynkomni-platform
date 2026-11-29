@@ -19,8 +19,8 @@ class Automations(unittest.TestCase):
             self.assertIn(a["level"], R["levels"], a["id"])
             if a["assist"] is not None: self.assertIn(a["assist"], R["assist_roles"], a["id"])
             if a["family"] not in NON_FAMILY:
-                self.assertIn(a["family"], billing.FAMILIES, a["id"])
-                self.assertIn(a["min_tier"], billing.FAMILIES[a["family"]][2], a["id"])
+                self.assertIn(a["family"], billing.SERVICES, a["id"])
+                self.assertIn(a["min_tier"], billing.SERVICES[a["family"]], a["id"])
             self.assertRegex(a["trigger"], r"^(event|schedule|user|metric):", a["id"])
 
     def test_sensitive_work_is_never_automatic(self):

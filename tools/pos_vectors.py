@@ -16,7 +16,7 @@ TIERS = ("free", "plus", "pro", "max")
 
 def entitlement(family, tier):
     out = {}
-    for d in billing.FEATURES[family][: billing.FAMILIES[family][2].index(tier) + 1]: out.update(d)
+    for d in billing.FEATURES[family][: billing.SERVICES[family].index(tier) + 1]: out.update(d)
     return out
 
 

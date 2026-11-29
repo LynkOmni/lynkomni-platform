@@ -12,7 +12,7 @@ class Register(unittest.TestCase):
     def test_the_register_is_sound(self):
         self.assertEqual(W.validate(), [])
         self.assertEqual(set(W.ENTITIES), {"person", "company", "organisation"})
-        for f in W.OFFICE_FAMILIES: self.assertIn(f, billing.FAMILIES)
+        for f in W.OFFICE_FAMILIES: self.assertIn(f, billing.SERVICES)
         self.assertEqual(set(W.REGISTER["entities"]["organisation"]["kinds"]), {"nonprofit", "school", "faith", "association", "cooperative", "public_body"})
 
     def test_the_entity_never_changes_a_price_or_a_family(self):

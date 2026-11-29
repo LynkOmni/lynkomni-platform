@@ -13,7 +13,7 @@ ADDR = json.load(open(os.path.join(ROOT, "catalog", "addresses.v1.json"), encodi
 class Apis(unittest.TestCase):
     def test_every_billing_family_has_exactly_one_api(self):
         fams = [a["family"] for a in R["apis"] if a["family"] != "platform"]
-        self.assertEqual(sorted(fams), sorted(billing.FAMILIES))
+        self.assertEqual(sorted(fams), sorted(billing.SERVICES))
 
     def test_ids_unique_sections_known_usage_priced_in_billing(self):
         ids = [a["id"] for a in R["apis"]]

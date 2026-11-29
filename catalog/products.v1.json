@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "One product catalog (review P1, 2026-11-07). Billing, footer, website menus, app launcher and visuals must agree with it; tests/test_catalog.py checks. Every product has two sides (BIZZ & DEVICE, 2026-11-09): internal (the workspace, its app place) and external (the Storefront, /external + the place, or a stated reason); tests/test_catalog.py checks both.",
+ "note": "One product catalog (review P1, 2026-11-07). Billing, footer, website menus, app launcher and visuals must agree with it; tests/test_catalog.py checks. Every product has two sides (BIZZ & DEVICE, 2026-11-09): internal (the workspace, its app place) and external (the Storefront, /external + the place, or a stated reason); tests/test_catalog.py checks both. Internal payment engines (owner 2026-11-29): LynkMPay, LynkCheckout and LynkRecover are listed under engines, never products: no product page, no footer or menu place, no price; their features follow the account's highest plan, and the public page about getting paid is /payments.",
  "products": [
   {
    "family": "lynkpos",
@@ -12,45 +12,6 @@
    "sides": {
     "internal": "app.lynkomni.com/sell",
     "external": "app.lynkomni.com/external/sell",
-    "external_section": 3
-   }
-  },
-  {
-   "family": "lynkmpay",
-   "page": "/mpay",
-   "app": "app.lynkomni.com/business/money",
-   "menu": "Sell and get paid",
-   "illustration": "product-mpay",
-   "footer_id": "mpay",
-   "sides": {
-    "internal": "app.lynkomni.com/business/money",
-    "external": "app.lynkomni.com/external/business/money",
-    "external_section": 3
-   }
-  },
-  {
-   "family": "lynkcheckout",
-   "page": "/checkout",
-   "app": "app.lynkomni.com/business/pay-links",
-   "menu": "Sell and get paid",
-   "illustration": "product-checkout",
-   "footer_id": "checkout",
-   "sides": {
-    "internal": "app.lynkomni.com/business/pay-links",
-    "external": "app.lynkomni.com/external/business/pay-links",
-    "external_section": 3
-   }
-  },
-  {
-   "family": "lynkrecover",
-   "page": "/recover",
-   "app": "app.lynkomni.com/business/recovery",
-   "menu": "Sell and get paid",
-   "illustration": "product-recover",
-   "footer_id": "recover",
-   "sides": {
-    "internal": "app.lynkomni.com/business/recovery",
-    "external": "app.lynkomni.com/external/business/recovery",
     "external_section": 3
    }
   },
@@ -522,6 +483,38 @@
     "internal": "app.lynkomni.com/job",
     "external": "app.lynkomni.com/external/job",
     "external_section": "8B"
+   }
+  }
+ ],
+ "engines": [
+  {
+   "family": "lynkmpay",
+   "app": "app.lynkomni.com/business/money",
+   "illustration": "product-mpay",
+   "sides": {
+    "internal": "app.lynkomni.com/business/money",
+    "external": "app.lynkomni.com/external/business/money",
+    "external_section": 3
+   }
+  },
+  {
+   "family": "lynkcheckout",
+   "app": "app.lynkomni.com/business/pay-links",
+   "illustration": "product-checkout",
+   "sides": {
+    "internal": "app.lynkomni.com/business/pay-links",
+    "external": "app.lynkomni.com/external/business/pay-links",
+    "external_section": 3
+   }
+  },
+  {
+   "family": "lynkrecover",
+   "app": "app.lynkomni.com/business/recovery",
+   "illustration": "product-recover",
+   "sides": {
+    "internal": "app.lynkomni.com/business/recovery",
+    "external": "app.lynkomni.com/external/business/recovery",
+    "external_section": 3
    }
   }
  ]

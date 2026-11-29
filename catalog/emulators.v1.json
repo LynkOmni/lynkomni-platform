@@ -417,7 +417,7 @@
   },
   {
    "id": "pay.till",
-   "service": "lynkmpay",
+   "service": "lynkpos",
    "devices": [
     "LynkPOS",
     "LynkTab",
@@ -429,7 +429,7 @@
    "counted": true,
    "customer_facing": false,
    "user": "needed",
-   "shared_with": "lynkpos",
+   "shared_with": null,
    "checks": {
     "touch": true,
     "buttons_only": true,
@@ -446,7 +446,7 @@
   },
   {
    "id": "pay.qr_stand",
-   "service": "lynkcheckout",
+   "service": "lynkpos",
    "devices": [
     "LynkKiosk",
     "LynkTab",

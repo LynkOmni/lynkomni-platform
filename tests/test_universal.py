@@ -7,7 +7,7 @@ from core import build_sections as b, universal as u
 from services import billing
 
 ORDER = [str(n) for n in b.ORDER]
-FAMILIES = sorted(billing.FAMILIES)
+FAMILIES = sorted(billing.SERVICES)   # products and the internal payment engines
 
 
 class Universal(unittest.TestCase):

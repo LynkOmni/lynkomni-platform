@@ -9,8 +9,8 @@ from services import billing
 LOCKED_PRICES = {
     "lynkpos": (0, 12, 29, 79), "lynkacc": (0, 6, 19, 49), "lynkinv": (0, 5, 15, 39), "lynkcrm": (0, 6, 19, 49),
     "lynkops": (0, 20, 49, 129), "lynkstock": (0, 3, 9, 22), "lynkrewards": (0, 3, 9, 22),
-    "lynkstat": (0, 12, 29, 79), "lynkgrow": (0, 4, 12, 32), "lynkchat": (0, 4, 11, 27), "lynkmpay": (0, 5, 15, 38),
-    "lynkrecover": (0, 3, 7, 12), "lynkcheckout": (0, 3, 7, 15), "lynkassist": (0, 6, 15, 35), "lynkvcard": (0, 4, 12, 30),
+    "lynkstat": (0, 12, 29, 79), "lynkgrow": (0, 4, 12, 32), "lynkchat": (0, 4, 11, 27),
+    "lynkassist": (0, 6, 15, 35), "lynkvcard": (0, 4, 12, 30),
     "lynkdev": (0, 500, 2500, 15000), "lynkbooking": (0, 1.99, 3.99, 7.99), "lynkessential": (0, 2.99, 5.99, 11.99),
     "lynksuite": (0, 29, 75, 195),
     "lynkguard": (0, 15, 49, 149),                                         # NEW UPDATE 1, 2026-11-10 (kept by the LOCATION UPDATE)
@@ -78,7 +78,7 @@ LOCKED_API = {"prices": {"tracking_shipment_cents": 1, "geocoding_per_1000_cents
 # new price, $2 a month for each extra slot on a paid tier. LynkAttend, LynkQueue and LynkSurvey keep their own locked units.
 LOCKED_EMULATORS = {"ladder": (1, 2, 5, None), "lynkpos": (1, 2, 5, None), "own_units": ("lynkbooking", "lynksentry", "lynkattend", "lynkqueue", "lynksurvey", "lynkbet", "lynkhr", "lynkproject", "lynkfiles"),   # build section 4B (2026-11-25): their devices follow their own locked units, no new limit
                     # owner 2026-11-19: extra devices priced so the next tier stays the better deal, and a day pass for events
-                    "extra_cents": {"lynkpos": 800, "lynkmpay": 400, "lynkstock": 300, "lynkrewards": 300, "lynkcheckout": 200, "lynkessential": 200,
+                    "extra_cents": {"lynkpos": 800, "lynkstock": 300, "lynkrewards": 300, "lynkessential": 200,
                                     "lynkmotion_land": 1400, "lynkmotion_sea": 1900, "lynkmotion_air": 2700, "lynktrace": 800, "lynkguard": 1400},
                     "day_pass": (100, 7)}
 
@@ -213,6 +213,14 @@ class TestPriceLock(unittest.TestCase):
 
     def test_the_locked_list_covers_every_family(self):
         self.assertEqual(set(LOCKED_PRICES), set(billing.FAMILIES))
+
+    def test_payment_engines_have_no_price(self):
+        """PAYMENTS INTERNAL (owner 2026-11-29): LynkMPay, LynkCheckout and LynkRecover are internal engines with no plan or price;
+        LynkOmni earns only its share of each payment, taken by the licensed partner."""
+        self.assertEqual(set(billing.ENGINES), {"lynkmpay", "lynkcheckout", "lynkrecover"})
+        self.assertFalse(set(billing.ENGINES) & set(billing.FAMILIES))
+        self.assertFalse(set(billing.ENGINES) & set(billing.EMULATOR_EXTRA_CENTS))
+        self.assertEqual(billing.SERVICE_FEES["payment_partner_share_bps"], 30)
 
 
 

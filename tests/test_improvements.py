@@ -89,7 +89,7 @@ class T(unittest.TestCase):
         self.p.billing.set_plan("m1", "lynkacc", "max"); self.assertFalse(self.p.audit_export.export("m1")["fee_charged"]); self.assertEqual(len(self.rev("audit:export")), 1)
 
     def test_split_exact_sum_and_fee_and_no_funds_held(self):
-        s = self.p.split; self.p.billing.set_plan("m1", "lynkmpay", "pro")
+        s = self.p.split; self.p.billing.set_plan("m1", "lynkpos", "pro")
         with self.assertRaises(ValueError): s.create("m1", "p", 10001, {"supplier": 3000}, provider_confirmed=False)
         r = s.create("m1", "p", 10001, {"supplier": 3333, "agent": 1000}, provider_confirmed=True)
         self.assertTrue(r["id"].startswith("LOSPLT-")); self.assertEqual(sum(r["parts"].values()), 10001); self.assertEqual(r["held_by_lynkomni"], 0)
@@ -102,8 +102,8 @@ class T(unittest.TestCase):
         self.assertEqual([self._ent(t)["proof_packs_per_month"] for t in B.MT], [3, 20, 100, None]); self.assertEqual([self._ent(t)["split_max_legs"] for t in B.MT], [0, 2, 5, None])
         self.assertNotIn("lynkmpay", B.SUITE_MEMBERS); self.assertEqual(B.FAMILIES["lynksuite"][3], (0, 29, 75, 195))
         for fam in ("lynkpos", "lynkacc"): self.assertIn(fam, B.SUITE_MEMBERS)
-        self.p.billing.set_plan("m1", "lynksuite", "max")                      # Suite Max carries LynkAcc Max, so exports are included; MPay stays separate
-        self.assertFalse(self.p.audit_export.export("m1")["fee_charged"]); self.assertEqual(self.p.billing.entitlement("m1", "lynkmpay")["split_max_legs"], 0)
+        self.p.billing.set_plan("m1", "lynksuite", "max")                      # Suite Max carries LynkAcc Max, so exports are included
+        self.assertFalse(self.p.audit_export.export("m1")["fee_charged"]); self.assertIsNone(self.p.billing.entitlement("m1", "lynkmpay")["split_max_legs"])   # payments follow the highest plan (2026-11-29)
     def _ent(self, tier):
         from services import billing as B
         d = {}
@@ -115,10 +115,10 @@ class T(unittest.TestCase):
         with self.assertRaises(PermissionError): pk.create("m1", "p9", {"r": 9}, month="2026-11")
         pk.create("m1", "p10", {"r": 1}, month="2026-12")                       # a new month starts fresh
         with self.assertRaises(PermissionError): self.p.split.create("m1", "p", 1000, {"supplier": 1000}, provider_confirmed=True)   # Free has no splits
-        self.p.billing.set_plan("m1", "lynkmpay", "plus")
+        self.p.billing.set_plan("m1", "lynkpos", "plus")
         with self.assertRaises(PermissionError): self.p.split.create("m1", "p", 1000, {"a": 100, "b": 100, "c": 100}, provider_confirmed=True)
-        self.p.billing.set_plan("m1", "lynkmpay", "max"); a = self.p.split.create("m1", "p", 100000, {"a": 100, "b": 100, "c": 100}, provider_confirmed=True)
-        self.p.billing.set_plan("m1", "lynkmpay", "pro"); b = self.p.split.create("m1", "p", 100000, {"a": 100}, provider_confirmed=True); self.assertLess(a["fee_minor"], b["fee_minor"])
+        self.p.billing.set_plan("m1", "lynkpos", "max"); a = self.p.split.create("m1", "p", 100000, {"a": 100, "b": 100, "c": 100}, provider_confirmed=True)
+        self.p.billing.set_plan("m1", "lynkpos", "pro"); b = self.p.split.create("m1", "p", 100000, {"a": 100}, provider_confirmed=True); self.assertLess(a["fee_minor"], b["fee_minor"])
         self.assertEqual(self.p.audit_export.export("m1")["fee_charged"], True); self.p.billing.set_plan("m1", "lynkacc", "pro")
         self.p.audit_export.export("m1"); fees = [r["usd_minor"] for r in self.rev("audit:export")]; self.assertEqual(fees, [250, 150])
         self.assertGreater(self.p.edge.overage_minor("m1", 100), 0); self.p.billing.set_plan("m1", "lynkdev", "business"); self.assertEqual(self.p.edge.overage_minor("m1", 100), 0)   # 250 GB included

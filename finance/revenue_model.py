@@ -29,9 +29,12 @@ PRODUCTS = {                                        # of all merchants (not alre
     # New on 2026-11-07 (ASSUMPTIONS, no pilot data): LynkAcc keeps LynkLedger's share; LynkInv, LynkCRM and the LynkOps tier below.
     "lynkinv": (4, Decimal("1.5"), Decimal("0.2")), "lynkcrm": (3, 1, Decimal("0.2")), "lynkops": (3, 1, Decimal("0.2")),
 }
-ADDONS = {                                          # of merchants using payments
+ADDONS = {                                          # of merchants using payments; only for the old totals (see ENGINE_LINES)
     "lynkmpay": (8, 5, 2), "lynkrecover": (10, 5, 1), "lynkcheckout": (15, 6, 2),
 }
+# PAYMENTS INTERNAL (owner 2026-11-29): LynkMPay, LynkCheckout and LynkRecover are internal engines with no subscription. Their old
+# subscription lines leave the table; LynkOmni's share of each payment stays in the "payments" group below (an assumption).
+ENGINE_LINES = ("lynkmpay", "lynkrecover", "lynkcheckout")
 ASSIST = (4, Decimal("1.5"), Decimal("0.3"))        # LynkAssist, of all merchants
 # Consumer memberships, Plus / Pro / Max, of consumers (percent): Travel = LynkBooking, Connect = LynkEssential
 TRAVEL = (Decimal("0.8"), Decimal("0.2"), Decimal("0.05"))
@@ -40,7 +43,8 @@ CONNECT = (Decimal("1.0"), Decimal("0.3"), Decimal("0.08"))
 VCARD_STAGE3 = (28_000, 14_000, 3_000)
 
 ORDER = ["lynksuite", "lynkpos", "lynkacc", "lynkinv", "lynkcrm", "lynkops", "lynkstock", "lynkstat", "lynkrewards", "lynkgrow", "lynkchat",
-         "lynkmpay", "lynkrecover", "lynkcheckout", "lynkassist", "travel", "connect"]
+         "lynkassist", "travel", "connect"]
+OLD_ORDER = ORDER[:11] + list(ENGINE_LINES) + ORDER[11:]     # the table as printed before 2026-11-29
 
 
 def _r(x):
@@ -82,9 +86,9 @@ def messaging(stage):
     return _r(sum(s["lynksuite"]) + sum(s["lynkchat"]))
 
 
-def table(price_table=None):
+def table(price_table=None, order=None):
     pt = price_table or prices()
-    rows = {f: {st: line(f, st, pt) for st in STAGES} for f in ORDER}
+    rows = {f: {st: line(f, st, pt) for st in STAGES} for f in (order or ORDER)}
     rows["messaging"] = {st: messaging(st) for st in STAGES}
     rows["subtotal"] = {st: sum(r[st] for r in rows.values()) for st in STAGES}
     return rows
@@ -123,15 +127,15 @@ VCARD_OLD = {"stage1": OLD_GRAND["stage1"] - 4_146 - sum(g["stage1"] for g in OT
              "stage3": 667_188}
 
 
-def _exact_subscription_total(stage, price_table):
+def _exact_subscription_total(stage, price_table, order=None):
     s = subscribers(stage)
-    total = sum(sum(n * p for n, p in zip(s[f], price_table[f])) for f in ORDER) * INDEX[stage]
+    total = sum(sum(n * p for n, p in zip(s[f], price_table[f])) for f in (order or ORDER)) * INDEX[stage]
     return total + sum(s["lynksuite"]) + sum(s["lynkchat"])
 
 
 def subscription_change(stage):
     """Change in the monthly subscription lines (table 1) from the old prices to the current ones."""
-    return _exact_subscription_total(stage, prices()) - _exact_subscription_total(stage, prices(OLD_PRICES))
+    return _exact_subscription_total(stage, prices()) - _exact_subscription_total(stage, prices(OLD_PRICES), OLD_ORDER)
 
 
 def vcard_change(stage):
@@ -420,8 +424,8 @@ def people(stage):
 # next tier stays the better deal), and any tier can take a day pass for an event or a market day (SERVICE_FEES). Shown as its OWN
 # stream, kept OUTSIDE the agreed totals until pilot data exists, so no agreed figure moves. EVERY number below is an ASSUMPTION.
 EMULATOR_ASSUMPTIONS = {
-    "buyers": {"lynkpos": Decimal("2"), "lynkmpay": Decimal("0.5"), "lynkstock": Decimal("0.5"), "lynkrewards": Decimal("0.3"),
-               "lynkcheckout": Decimal("0.3"), "lynkessential": Decimal("0.2")},   # percent of all merchants buying monthly extra devices
+    "buyers": {"lynkpos": Decimal("2"), "lynkstock": Decimal("0.5"), "lynkrewards": Decimal("0.3"),
+               "lynkessential": Decimal("0.2")},   # percent of all merchants buying monthly extra devices (payment screens count under LynkPOS since 2026-11-29)
     "slots_each": Decimal("1.5"),                                      # extra devices per buying merchant
     "day_pass_users": Decimal("3"),                                    # percent of all merchants taking day passes
     "day_passes_each": Decimal("4"),                                   # device-days a month per day-pass user (market days, events)

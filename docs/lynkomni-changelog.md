@@ -2,6 +2,13 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.133.0 (2026-11-29)
+Payments are internal (owner): LynkMPay, LynkCheckout and LynkRecover are LynkOmni's own payment engines, never products.
+- They have no plan or price of their own and are gone from the website menus, footer, pricing and product pages; /mpay, /checkout and /recover now lead to one information page, /payments (built with the website in section 5).
+- Every service that takes money uses them, and their features (more partners, retries, LynkProof, LynkSplit, pay links, repeat payments) follow the business's highest LynkOmni plan, the same way support does.
+- LynkOmni earns only its share of each payment, taken by the licensed partner (0.3%, an assumption until contracts). The revenue model drops the three subscription lines: global stage about $1.27 million less a month, an assumption.
+- Payment screens on the till now count under LynkPOS devices. Their names stay reserved and are still explained inside the app. LynkVCard and LynkExchange stay products, because people use them directly.
+
 ## v0.132.1 (2026-11-29)
 COOKIE UPDATE planned (owner): master blueprint section 99, build table 99.6.
 - LynkOmni tracks nobody, so it needs no cookie banner. Everything a page or app keeps on a device will be listed in one register, with its purpose in plain words in 38 languages, and anything not listed fails the tests.

@@ -31,7 +31,7 @@ class Register(unittest.TestCase):
 
     def test_names_services_and_sections_are_real(self):
         for e in E.REG["emulators"]:
-            self.assertIn(e["service"], billing.FAMILIES, e["id"])
+            self.assertIn(e["service"], billing.SERVICES, e["id"])
             self.assertTrue(set(e["devices"]) <= set(E.DEVICE_NAMES), e["id"])
             self.assertIn(e["build_section"], build_sections.ORDER, e["id"])
             self.assertEqual(e["planned"], e["built_in"] is None, e["id"])

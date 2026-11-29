@@ -74,7 +74,7 @@ def due(section, families=None):
     """Everything still due in a build section: (family, rule, what)."""
     from services import billing
     out = []
-    for f, row in table(families or sorted(billing.FAMILIES)).items():
+    for f, row in table(families or sorted(billing.SERVICES)).items():
         for r, (state, where) in row.items():
             if state == "due" and str(where) == str(section):
                 out.append((f, r, RULES[r]["what"]))
