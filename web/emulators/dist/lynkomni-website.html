@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-9iJhRzoVgHBP8paqwrquQ3tcSK71GPGoGO+xUWXCOHg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-XS1dQcVss//8VRbXqksxGJ2K9rxxasd9SVZ14yC9+u8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Website</title>
 <meta name="description" content="Interactive emulator of the website lynkomni.com on a phone and in a computer's browser: the showcase home page, a page with a walkthrough for every product, pricing and Getting paid, in 38 languages, built only from the registers.">
@@ -992,13 +992,13 @@ body { margin: 0; min-height: 100vh; }
    reading, deep dark showcase sections (class "dark" takes the dark token set) lit in LynkOmni violet. Logical properties so
    right-to-left mirrors; text wraps in every language; no letter spacing (some scripts must never be spaced); every movement stops
    under reduced motion and in Lite mode (.ws-still). */
-.ws-page { display: flex; flex-direction: column; min-block-size: 100%; background: var(--bg-base); color: var(--text-primary); font: 16px/1.6 var(--font-body); }
+.ws-page { overflow-wrap: anywhere; display: flex; flex-direction: column; min-block-size: 100%; background: var(--bg-base); color: var(--text-primary); font: 16px/1.6 var(--font-body); }
 .ws-wrap { inline-size: 100%; max-inline-size: 1200px; margin: 0 auto; padding-inline: 24px; box-sizing: border-box; position: relative; }
 .ws-skip { position: absolute; inset-inline-start: 8px; inset-block-start: -80px; padding: 10px 14px; border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); z-index: 9; }
 .ws-skip:focus { inset-block-start: 8px; }
 
 /* Values each drawn item sets for itself (angle, delay, height, width, order); these are the defaults */
-.ws-page { --a: 0deg; --d: 0s; --h: 0%; --w: 0%; --i: 0; }
+.ws-page { --a: 0deg; --d: 0s; --h: 0%; --w: 0%; --i: 0; --x: 50%; --y: 50%; --r: 0%; }
 
 /* Header: glassy, sticky, the mega menu in columns */
 .ws-head { position: sticky; inset-block-start: 0; z-index: 6; background: color-mix(in srgb, var(--bg-surface) 86%, transparent); backdrop-filter: blur(14px); border-block-end: 1px solid var(--border-subtle); }
@@ -1048,10 +1048,10 @@ body { margin: 0; min-height: 100vh; }
 /* Dark showcase sections and their light */
 .ws-show { background: var(--bg-base); color: var(--text-primary); isolation: isolate; }
 .ws-show .ws-lead, .ws-show .ws-note { color: var(--text-secondary); }
-.ws-glow { position: absolute; inset: -20%; z-index: -1; pointer-events: none;
+.ws-glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; background-size: 140% 140%;
   background: radial-gradient(40% 50% at 20% 20%, var(--brand-glow), transparent 70%), radial-gradient(35% 45% at 85% 30%, color-mix(in srgb, var(--accent-hub) 45%, transparent), transparent 70%), radial-gradient(30% 40% at 60% 90%, color-mix(in srgb, var(--brand-primary) 35%, transparent), transparent 70%);
   opacity: .55; animation: ws-drift 18s ease-in-out infinite alternate; }
-@keyframes ws-drift { to { transform: translate3d(3%, -2%, 0) scale(1.06); } }
+@keyframes ws-drift { from { background-position: 0% 0%; } to { background-position: 100% 60%; } }
 
 /* Hero */
 .ws-hero { position: relative; padding-block: clamp(56px, 9vw, 120px) clamp(48px, 7vw, 96px); overflow: hidden; }
@@ -1061,21 +1061,25 @@ body { margin: 0; min-height: 100vh; }
 .ws-meaning strong { color: var(--text-primary); }
 
 /* Linking everything: the network */
-.ws-net { position: relative; inline-size: min(100%, 520px); aspect-ratio: 1; margin-inline: auto; --r-in: 31%; --r-out: 46%; }
+.ws-net { position: relative; inline-size: min(100%, 520px); aspect-ratio: 1; margin-inline: auto; }
 .ws-ring { position: absolute; inset: 50% auto auto 50%; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--brand-primary) 45%, transparent); transform: translate(-50%, -50%); }
 .ws-ring-in { inline-size: 62%; block-size: 62%; animation: ws-spin 90s linear infinite; }
-.ws-ring-out { inline-size: 92%; block-size: 92%; animation: ws-spin 140s linear infinite reverse; }
+.ws-ring-out { inline-size: 88%; block-size: 88%; animation: ws-spin 140s linear infinite reverse; }
 @keyframes ws-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
 .ws-nodes { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
-.ws-node { position: absolute; inset: 0; transform: rotate(var(--a)); pointer-events: none; }
-.ws-spoke { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; block-size: 1px; inline-size: var(--r-in);
+.ws-node { position: absolute; inset-inline-start: var(--x); inset-block-start: var(--y); inline-size: 0; block-size: 0; }
+.ws-spokes { position: absolute; inset: 0; }
+.ws-spokes i { position: absolute; inset-inline-start: 50%; inset-block-start: 50%; block-size: 1px; inline-size: var(--r); transform-origin: 0 0; transform: rotate(var(--a));
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand-primary) 55%, transparent)); background-size: 200% 100%; animation: ws-pulse 3.2s linear infinite; animation-delay: var(--d); }
-.ws-out .ws-spoke { inline-size: var(--r-out); opacity: .6; }
+.ws-spokes i.out { opacity: .6; }
+[dir="rtl"] .ws-spokes i { transform-origin: 100% 0; transform: rotate(calc(-1 * var(--a))); }
 @keyframes ws-pulse { from { background-position: 100% 0; } to { background-position: -100% 0; } }
-.ws-nlink { position: absolute; pointer-events: auto; inset-block-start: 50%; inset-inline-start: calc(50% + var(--r-in)); transform: translate(-50%, -50%) rotate(calc(-1 * var(--a))); display: grid; place-items: center; inline-size: 46px; block-size: 46px; border-radius: var(--radius-pill);
+.ws-nlink { position: absolute; inset-block-start: 0; inset-inline-start: 0; transform: translate(-50%, -50%); display: grid; place-items: center; inline-size: 46px; block-size: 46px; border-radius: var(--radius-pill);
   background: var(--bg-surface); color: var(--brand-ink); border: 1px solid var(--border-subtle); box-shadow: 0 10px 24px -12px var(--brand-glow); transition: transform .2s ease; }
-.ws-out .ws-nlink { inset-inline-start: calc(50% + var(--r-out)); inline-size: 40px; block-size: 40px; }
-.ws-nlink:hover, .ws-nlink:focus-visible { transform: translate(-50%, -50%) rotate(calc(-1 * var(--a))) scale(1.18); }
+[dir="rtl"] .ws-nlink { transform: translate(50%, -50%); }
+.ws-out .ws-nlink { inline-size: 40px; block-size: 40px; }
+.ws-nlink:hover, .ws-nlink:focus-visible { transform: translate(-50%, -50%) scale(1.15); }
+[dir="rtl"] .ws-nlink:hover, [dir="rtl"] .ws-nlink:focus-visible { transform: translate(50%, -50%) scale(1.15); }
 .ws-nmark { display: grid; place-items: center; } .ws-nmark svg { inline-size: 20px; block-size: 20px; }
 .ws-core { position: absolute; inset: 50% auto auto 50%; inline-size: 26%; aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; place-items: center; border-radius: 50%;
   background: radial-gradient(circle, color-mix(in srgb, var(--brand-primary) 30%, transparent), transparent 70%); animation: ws-breathe 4s ease-in-out infinite; }
@@ -1091,7 +1095,8 @@ body { margin: 0; min-height: 100vh; }
 .ws-dev-tablet .ws-glass { inline-size: 300px; block-size: 380px; border-radius: 26px; /* hardware shape */ }
 .ws-dev-computer .ws-glass { inline-size: 420px; block-size: 280px; border-radius: 14px; /* hardware shape */ border-block-end-width: 18px; }
 .ws-scr { display: flex; flex-direction: column; gap: 10px; block-size: 100%; padding: 16px; box-sizing: border-box; font-size: 13px; }
-.ws-scrtop { display: flex; align-items: center; gap: 8px; margin: 0; }
+.ws-scrtop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; min-inline-size: 0; }
+.ws-scrtop strong { min-inline-size: 0; overflow-wrap: anywhere; }
 .ws-tag { margin-inline-start: auto; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--status-neutral-bg); color: var(--status-neutral-text); font-size: 11px; font-weight: 600; }
 .ws-lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .ws-lines li, .ws-total { display: flex; justify-content: space-between; gap: 8px; margin: 0; }
@@ -1112,9 +1117,10 @@ body { margin: 0; min-height: 100vh; }
 .ws-counts span { color: var(--text-secondary); }
 
 /* Slider of the menu groups */
-.ws-sliderbtns { display: flex; gap: 8px; margin: 0; }
-.ws-slider { list-style: none; margin: 0; padding: 4px 0 18px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(280px, 340px); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; outline-offset: 4px; }
-.ws-slide { scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px; padding: 22px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); box-shadow: 0 20px 40px -32px color-mix(in srgb, var(--text-primary) 50%, transparent); }
+.ws-sliderbtns { display: flex; align-items: center; gap: 8px; margin: 0; }
+.ws-slider { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.ws-pageno { font: 600 14px var(--font-body); color: var(--text-secondary); min-inline-size: 48px; text-align: center; font-variant-numeric: tabular-nums; }
+.ws-slide { display: flex; animation: ws-swap .5s both; min-inline-size: 0; flex-direction: column; gap: 12px; padding: 22px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); box-shadow: 0 20px 40px -32px color-mix(in srgb, var(--text-primary) 50%, transparent); }
 .ws-slide h3 { margin: 0; font: 700 18px var(--font-heading); }
 .ws-slide ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .ws-slide a { display: flex; align-items: center; gap: 10px; min-block-size: 44px; padding: 4px 6px; border-radius: var(--radius-small); color: var(--text-primary); text-decoration: none; }
@@ -1128,7 +1134,7 @@ body { margin: 0; min-height: 100vh; }
 .ws-wire i { position: absolute; inset-block-start: -4px; inline-size: 10px; block-size: 10px; border-radius: 50%; background: var(--brand-primary); box-shadow: 0 0 16px var(--brand-glow); animation: ws-travel 2.4s ease-in-out infinite; }
 @keyframes ws-travel { from { inset-inline-start: 0; } to { inset-inline-start: calc(100% - 10px); } }
 .ws-cards2 { align-items: stretch; }
-.ws-panel { display: flex; flex-direction: column; gap: 12px; padding: clamp(22px, 3vw, 36px); border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
+.ws-panel { min-inline-size: 0; display: flex; flex-direction: column; gap: 12px; padding: clamp(22px, 3vw, 36px); border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
 .ws-panel h2 { font-size: clamp(22px, 3vw, 32px); }
 .ws-panel p { margin: 0; color: var(--text-secondary); }
 .ws-close { text-align: center; } .ws-close .ws-wrap { display: flex; flex-direction: column; align-items: center; gap: 24px; } .ws-close .ws-ctas { justify-content: center; }
@@ -1202,7 +1208,7 @@ body { margin: 0; min-height: 100vh; }
 [data-columns="1"] .ws-mega { position: static; inline-size: auto; max-block-size: none; box-shadow: none; grid-template-columns: 1fr; }
 [data-columns="1"] .ws-tools { inline-size: 100%; margin-inline-start: 0; }
 [data-columns="1"] .ws-wrap, [data-columns="1"] .ws-meaning { padding-inline: 16px; }
-[data-columns="1"] .ws-herogrid, [data-columns="1"] .ws-split { grid-template-columns: 1fr; }
+[data-columns="1"] .ws-herogrid, [data-columns="1"] .ws-split, [data-columns="1"] .ws-slider { grid-template-columns: 1fr; }
 [data-columns="1"] .ws-dev-computer .ws-glass { inline-size: min(300px, 80vw); block-size: 210px; }
 [data-columns="1"] .ws-dev-tablet .ws-glass { inline-size: 240px; block-size: 320px; }
 [data-columns="1"] .ws-barrow { grid-template-columns: 1fr auto; } [data-columns="1"] .ws-barrow .ws-meter { grid-column: 1 / -1; grid-row: 2; }
@@ -5727,6 +5733,7 @@ const pageAt = (d, path) => d.pages.find((p) => new URL(p.url).pathname === path
 const nameOf = (p) => forFamily(p.family) ?? p.name;
 const isOpen = (d, p, country) => !p.gate || (d.open[country] ?? []).includes(p.gate);
 const groupOf = (d, id) => (d.groups.find((g) => g.id === id)?.families ?? []).map((f) => d.products.find((p) => p.family === f)).filter((p) => Boolean(p));
+const SLIDES_PER_PAGE = 3;
 const ordered = (d) => d.groups.flatMap((g) => groupOf(d, g.id));
 function usd(cents, locale) {
     try {
@@ -5766,9 +5773,14 @@ function crumbs(L, trail) {
 }
 function networkHtml(d, L) {
     const list = ordered(d), inner = list.slice(0, 12), outer = list.slice(12);
-    const node = (p, i, n, ring) => `<li class="ws-node ws-${ring}" style="--a:${Math.round((360 / n) * i)}deg;--d:${((i % 7) * 0.4).toFixed(1)}s"><span class="ws-spoke" aria-hidden="true"></span>${link(pathOf(p) ?? p.page, mark(L, p, "ws-nmark"), "ws-nlink", `${p.name}: ${plainOf(nameOf(p), L.t)}`)}</li>`;
+    const at = (i, n, r) => {
+        const a = (2 * Math.PI * i) / n - Math.PI / 2;
+        return `--x:${(50 + r * Math.cos(a)).toFixed(2)}%;--y:${(50 + r * Math.sin(a)).toFixed(2)}%;--a:${Math.round((360 * i) / n - 90)}deg;--r:${r}%;--d:${((i % 7) * 0.4).toFixed(1)}s`;
+    };
+    const ring = (ps, r, cls) => ps.map((p, i) => `<li class="ws-node ${cls}" style="${at(i, ps.length, r)}">${link(pathOf(p) ?? p.page, mark(L, p, "ws-nmark"), "ws-nlink", `${p.name}: ${plainOf(nameOf(p), L.t)}`)}</li>`);
+    const spokes = [...inner.map((_, i) => at(i, inner.length, 31)), ...outer.map((_, i) => at(i, outer.length, 44))].map((st, i) => `<i class="${i < inner.length ? "in" : "out"}" style="${st}"></i>`).join("");
     return `<div class="ws-net" role="group" aria-label="${esc(L.t("ws_net_label"))}"><div class="ws-ring ws-ring-in" aria-hidden="true"></div><div class="ws-ring ws-ring-out" aria-hidden="true"></div>
-    <ul class="ws-nodes">${inner.map((p, i) => node(p, i, inner.length, "in")).join("")}${outer.map((p, i) => node(p, i, outer.length, "out")).join("")}</ul><div class="ws-core" aria-hidden="true">${L.emblem}</div></div>`;
+    <div class="ws-spokes" aria-hidden="true">${spokes}</div><ul class="ws-nodes">${[...ring(inner, 31, "ws-in"), ...ring(outer, 44, "ws-out")].join("")}</ul><div class="ws-core" aria-hidden="true">${L.emblem}</div></div>`;
 }
 const statesHtml = (L, offline) => `<ol class="ws-states${offline ? " off" : ""}">${(offline ? ["queued"] : ["queued", "sent", "accepted", "confirmed"]).map((s, i) => `<li class="chip st-${s}" style="--i:${i}">${L.icon(`status-${s}`)}<span>${esc(L.t(`st_${s}`))}</span></li>`).join("")}</ol>`;
 function sampleScreen(L, kind, offline = false) {
@@ -5794,8 +5806,11 @@ function homeHtml(d, L) {
     <div class="ws-devices ws-rise">${deviceHtml(L, "phone", sampleScreen(L, "phone"))}${deviceHtml(L, "computer", sampleScreen(L, "computer"))}${deviceHtml(L, "tablet", sampleScreen(L, "tablet"))}</div>`, "ws-live");
     const counter = (n, key) => `<li><strong class="ws-count" data-count="${n}">${esc(num(n, L.locale))}</strong><span>${esc(t(key))}</span></li>`;
     const counts = reveal(`<ul class="ws-counts">${counter(c.products, "ws_c_products")}${counter(c.languages, "ws_c_languages")}${counter(c.countries, "ws_c_countries")}</ul>`, "ws-band");
-    const slider = reveal(`<div class="ws-sechead ws-row"><h2>${esc(t("ws_explore"))}</h2><p class="ws-sliderbtns"><button type="button" class="ws-round" data-act="site:slide:-1" aria-label="${esc(t("ws_prev"))}">${L.icon("ui-arrow-left")}</button><button type="button" class="ws-round ws-flip" data-act="site:slide:1" aria-label="${esc(t("ws_next"))}">${L.icon("ui-arrow-left")}</button></p></div>
-    <ul class="ws-slider" data-slider tabindex="0" aria-label="${esc(t("ws_explore"))}">${d.groups.map((g) => `<li class="ws-slide"><h3>${esc(t(`ws_g_${g.id}`))}</h3><ul>${groupOf(d, g.id).map((p) => `<li>${link(pathOf(p) ?? p.page, nameBlock(L, p))}</li>`).join("")}</ul></li>`).join("")}</ul>`);
+    const pages = Math.ceil(d.groups.length / SLIDES_PER_PAGE), page = ((L.slide % pages) + pages) % pages;
+    const shown = d.groups.slice(page * SLIDES_PER_PAGE, page * SLIDES_PER_PAGE + SLIDES_PER_PAGE);
+    const slider = reveal(`<div class="ws-sechead ws-row"><h2>${esc(t("ws_explore"))}</h2><p class="ws-sliderbtns"><button type="button" class="ws-round" data-act="site:slide:-1" aria-label="${esc(t("ws_prev"))}">${L.icon("ui-arrow-left")}</button>
+    <span class="ws-pageno" aria-live="polite">${esc(num(page + 1, L.locale))} / ${esc(num(pages, L.locale))}</span><button type="button" class="ws-round ws-flip" data-act="site:slide:1" aria-label="${esc(t("ws_next"))}">${L.icon("ui-arrow-left")}</button></p></div>
+    <ul class="ws-slider" aria-label="${esc(t("ws_explore"))}">${shown.map((g) => `<li class="ws-slide"><h3>${esc(t(`ws_g_${g.id}`))}</h3><ul>${groupOf(d, g.id).map((p) => `<li>${link(pathOf(p) ?? p.page, nameBlock(L, p))}</li>`).join("")}</ul></li>`).join("")}</ul>`);
     const never = darkSec(`<div class="ws-split"><div><h2>${esc(t("ws_profile_never_title"))}</h2><p class="ws-lead">${esc(t("ws_profile_never"))}</p></div>
     <div class="ws-flow">${deviceHtml(L, "phone", sampleScreen(L, "phone", true))}<span class="ws-wire" aria-hidden="true"><i></i></span>${deviceHtml(L, "phone", sampleScreen(L, "phone"))}</div></div>`);
     const trust = reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_profile_trust_title"))}</h2><p>${esc(t("ws_profile_trust"))}</p></article>
@@ -5952,24 +5967,13 @@ function wireSiteMotion(h) {
         }, { root: h.scroller, threshold: 0, rootMargin: "0px 0px -8% 0px" });
         items.forEach((el) => io?.observe(el));
     }
-    const onClick = (e) => {
-        const b = e.target.closest('[data-act^="site:slide:"]');
-        if (!b)
-            return;
-        const s = h.root.querySelector("[data-slider]");
-        if (!s)
-            return;
-        const dir = Number(b.dataset["act"]?.split(":")[2] ?? "1") * (getComputedStyle(s).direction === "rtl" ? -1 : 1);
-        s.scrollBy({ left: dir * Math.max(240, s.clientWidth * 0.8), behavior: still ? "auto" : "smooth" });
-    };
-    h.root.addEventListener("click", onClick);
     const timer = !still && h.onDemoTick && h.root.querySelector(".ws-demo.auto") ? window.setInterval(() => {
         const demo = h.root.querySelector(".ws-demo.auto");
         if (document.hidden || !demo || demo.matches(":hover, :focus-within"))
             return;
         h.onDemoTick?.();
     }, 3500) : 0;
-    return () => { io?.disconnect(); h.root.removeEventListener("click", onClick); if (timer)
+    return () => { io?.disconnect(); if (timer)
         window.clearInterval(timer); };
 }
 
@@ -6040,7 +6044,7 @@ function turnDevice(reg, o, refit) {
 
 
 const PAGES = ["/", "/pricing", "/payments", "/pos", "/accounting", "/vcard", "/motion", "/motion/land", "/about"];
-const S = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", path: "/", shown: "computer", menu: false, notified: [], device: "phone", offline: false, trying: false, calc: 2, group: "" };
+const S = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", path: "/", shown: "computer", menu: false, notified: [], device: "phone", offline: false, trying: false, calc: 2, group: "", slide: 0 };
 const DEVICES_ORDER = ["phone", "tablet", "computer"];
 let STOP = null;
 let DRAWN = ""; // the page last drawn: a choice on it keeps what was already seen
@@ -6055,7 +6059,7 @@ const LOG = new EventLog(() => { const el = document.getElementById("log"); if (
 const NEWS = { text: "" };
 const look = () => ({ t, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
     logo: brandMark(DATA.brand.places, "web-header", S.dark, "ws-brand", 120), emblem: markFor(DATA.brand.places, "web-showcase", true, 96).svg,
-    demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group });
+    demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, slide: S.slide });
 const address = () => addressIn(`${SITE_ORIGIN}${S.path}`, W.htmlLang() === "en" || S.lang.startsWith("xx") ? "en" : S.lang);
 const FOOT = { key: "", html: "" };
 function footer() {
@@ -6120,7 +6124,7 @@ function act(a) {
     if (v === "menu")
         S.menu = !S.menu;
     else if (v === "slide")
-        return; // the slider moves itself (ts/src/sitemotion.ts)
+        S.slide += Number(x) || 1; // a whole page of groups at a time
     else if (v === "try")
         S.trying = true;
     else if (v === "device" && (x === "phone" || x === "tablet" || x === "computer")) {

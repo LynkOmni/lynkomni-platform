@@ -28,7 +28,7 @@ export interface SiteData { products: SiteProduct[]; groups: SiteGroup[]; pages:
 export type DemoDevice = "phone" | "tablet" | "computer";
 /** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
 export interface SiteLook { t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
-  demo: { device: DemoDevice; offline: boolean; trying: boolean }; calcTier: number; group: string }
+  demo: { device: DemoDevice; offline: boolean; trying: boolean }; calcTier: number; group: string; slide: number }
 
 export const SITE_ORIGIN = "https://lynkomni.com";
 /** The address of a website page in one language: the language is its first step (/fr/pricing); English has none. The same rule
@@ -46,6 +46,8 @@ export const nameOf = (p: SiteProduct): string => forFamily(p.family) ?? p.name;
 /** True when the product works in this country: every product without a gate, and a regulated one once its partner is signed. */
 export const isOpen = (d: SiteData, p: SiteProduct, country: string): boolean => !p.gate || (d.open[country] ?? []).includes(p.gate);
 const groupOf = (d: SiteData, id: string): SiteProduct[] => (d.groups.find((g) => g.id === id)?.families ?? []).map((f) => d.products.find((p) => p.family === f)).filter((p): p is SiteProduct => Boolean(p));
+/** How many product groups the home page's slider shows at once; the buttons move a whole page. */
+export const SLIDES_PER_PAGE = 3;
 const ordered = (d: SiteData): SiteProduct[] => d.groups.flatMap((g) => groupOf(d, g.id));
 
 /** A price from whole cents, in the reader's own number format (US dollars: the person's own currency shows when they pay). */
@@ -89,10 +91,13 @@ function crumbs(L: SiteLook, trail: [string, string][]): string {
  *  to the centre by a line a light runs along. Every mark is a link to its product; the order is the menu order. */
 export function networkHtml(d: SiteData, L: SiteLook): string {
   const list = ordered(d), inner = list.slice(0, 12), outer = list.slice(12);
-  const node = (p: SiteProduct, i: number, n: number, ring: "in" | "out"): string =>
-    `<li class="ws-node ws-${ring}" style="--a:${Math.round((360 / n) * i)}deg;--d:${((i % 7) * 0.4).toFixed(1)}s"><span class="ws-spoke" aria-hidden="true"></span>${link(pathOf(p) ?? p.page, mark(L, p, "ws-nmark"), "ws-nlink", `${p.name}: ${plainOf(nameOf(p), L.t)}`)}</li>`;
+  // Each mark sits on its ring by its own share of the circle (no rotation, so nothing reaches past the network's box).
+  const at = (i: number, n: number, r: number): string => { const a = (2 * Math.PI * i) / n - Math.PI / 2;
+    return `--x:${(50 + r * Math.cos(a)).toFixed(2)}%;--y:${(50 + r * Math.sin(a)).toFixed(2)}%;--a:${Math.round((360 * i) / n - 90)}deg;--r:${r}%;--d:${((i % 7) * 0.4).toFixed(1)}s`; };
+  const ring = (ps: SiteProduct[], r: number, cls: string): string[] => ps.map((p, i) => `<li class="ws-node ${cls}" style="${at(i, ps.length, r)}">${link(pathOf(p) ?? p.page, mark(L, p, "ws-nmark"), "ws-nlink", `${p.name}: ${plainOf(nameOf(p), L.t)}`)}</li>`);
+  const spokes = [...inner.map((_, i) => at(i, inner.length, 31)), ...outer.map((_, i) => at(i, outer.length, 44))].map((st, i) => `<i class="${i < inner.length ? "in" : "out"}" style="${st}"></i>`).join("");
   return `<div class="ws-net" role="group" aria-label="${esc(L.t("ws_net_label"))}"><div class="ws-ring ws-ring-in" aria-hidden="true"></div><div class="ws-ring ws-ring-out" aria-hidden="true"></div>
-    <ul class="ws-nodes">${inner.map((p, i) => node(p, i, inner.length, "in")).join("")}${outer.map((p, i) => node(p, i, outer.length, "out")).join("")}</ul><div class="ws-core" aria-hidden="true">${L.emblem}</div></div>`;
+    <div class="ws-spokes" aria-hidden="true">${spokes}</div><ul class="ws-nodes">${[...ring(inner, 31, "ws-in"), ...ring(outer, 44, "ws-out")].join("")}</ul><div class="ws-core" aria-hidden="true">${L.emblem}</div></div>`;
 }
 /** The states a record moves through, with their words (queued, sent, accepted, confirmed); without internet it waits as queued. */
 const statesHtml = (L: SiteLook, offline: boolean): string =>
@@ -126,8 +131,11 @@ export function homeHtml(d: SiteData, L: SiteLook): string {
     <div class="ws-devices ws-rise">${deviceHtml(L, "phone", sampleScreen(L, "phone"))}${deviceHtml(L, "computer", sampleScreen(L, "computer"))}${deviceHtml(L, "tablet", sampleScreen(L, "tablet"))}</div>`, "ws-live");
   const counter = (n: number, key: string): string => `<li><strong class="ws-count" data-count="${n}">${esc(num(n, L.locale))}</strong><span>${esc(t(key))}</span></li>`;
   const counts = reveal(`<ul class="ws-counts">${counter(c.products, "ws_c_products")}${counter(c.languages, "ws_c_languages")}${counter(c.countries, "ws_c_countries")}</ul>`, "ws-band");
-  const slider = reveal(`<div class="ws-sechead ws-row"><h2>${esc(t("ws_explore"))}</h2><p class="ws-sliderbtns"><button type="button" class="ws-round" data-act="site:slide:-1" aria-label="${esc(t("ws_prev"))}">${L.icon("ui-arrow-left")}</button><button type="button" class="ws-round ws-flip" data-act="site:slide:1" aria-label="${esc(t("ws_next"))}">${L.icon("ui-arrow-left")}</button></p></div>
-    <ul class="ws-slider" data-slider tabindex="0" aria-label="${esc(t("ws_explore"))}">${d.groups.map((g) => `<li class="ws-slide"><h3>${esc(t(`ws_g_${g.id}`))}</h3><ul>${groupOf(d, g.id).map((p) => `<li>${link(pathOf(p) ?? p.page, nameBlock(L, p))}</li>`).join("")}</ul></li>`).join("")}</ul>`);
+  const pages = Math.ceil(d.groups.length / SLIDES_PER_PAGE), page = ((L.slide % pages) + pages) % pages;
+  const shown = d.groups.slice(page * SLIDES_PER_PAGE, page * SLIDES_PER_PAGE + SLIDES_PER_PAGE);
+  const slider = reveal(`<div class="ws-sechead ws-row"><h2>${esc(t("ws_explore"))}</h2><p class="ws-sliderbtns"><button type="button" class="ws-round" data-act="site:slide:-1" aria-label="${esc(t("ws_prev"))}">${L.icon("ui-arrow-left")}</button>
+    <span class="ws-pageno" aria-live="polite">${esc(num(page + 1, L.locale))} / ${esc(num(pages, L.locale))}</span><button type="button" class="ws-round ws-flip" data-act="site:slide:1" aria-label="${esc(t("ws_next"))}">${L.icon("ui-arrow-left")}</button></p></div>
+    <ul class="ws-slider" aria-label="${esc(t("ws_explore"))}">${shown.map((g) => `<li class="ws-slide"><h3>${esc(t(`ws_g_${g.id}`))}</h3><ul>${groupOf(d, g.id).map((p) => `<li>${link(pathOf(p) ?? p.page, nameBlock(L, p))}</li>`).join("")}</ul></li>`).join("")}</ul>`);
   const never = darkSec(`<div class="ws-split"><div><h2>${esc(t("ws_profile_never_title"))}</h2><p class="ws-lead">${esc(t("ws_profile_never"))}</p></div>
     <div class="ws-flow">${deviceHtml(L, "phone", sampleScreen(L, "phone", true))}<span class="ws-wire" aria-hidden="true"><i></i></span>${deviceHtml(L, "phone", sampleScreen(L, "phone"))}</div></div>`);
   const trust = reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_profile_trust_title"))}</h2><p>${esc(t("ws_profile_trust"))}</p></article>

@@ -4,6 +4,7 @@ built page has its title and description in every language, the sitemap lists on
 by hand (no price, no Lynk name, no address outside the registers)."""
 import json, os, re, subprocess, sys, unittest
 from decimal import Decimal
+from urllib.parse import urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -42,7 +43,7 @@ class Site(unittest.TestCase):
     def test_built_pages_have_words_in_every_language(self):
         built = [p for p in SEARCH["pages"] if p["status"] == "built"]
         self.assertTrue(any(p["url"] == "https://lynkomni.com/pricing" for p in built))
-        self.assertTrue(all(p["url"].startswith("https://lynkomni.com") for p in built))
+        self.assertTrue(all(urlparse(p["url"]).hostname == "lynkomni.com" for p in built))   # whole host name, never a prefix
         packs = {f[:-5]: json.load(open(os.path.join(WORDS, "i18n", f), encoding="utf-8"))["texts"] for f in os.listdir(os.path.join(WORDS, "i18n"))}
         self.assertEqual(len(packs), 38)
         for p in built:

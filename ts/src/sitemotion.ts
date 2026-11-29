@@ -37,17 +37,10 @@ export function wireSiteMotion(h: MotionHost): () => void {
     }, { root: h.scroller, threshold: 0, rootMargin: "0px 0px -8% 0px" });
     items.forEach((el) => io?.observe(el));
   }
-  const onClick = (e: Event): void => {
-    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-act^="site:slide:"]'); if (!b) return;
-    const s = h.root.querySelector<HTMLElement>("[data-slider]"); if (!s) return;
-    const dir = Number(b.dataset["act"]?.split(":")[2] ?? "1") * (getComputedStyle(s).direction === "rtl" ? -1 : 1);
-    s.scrollBy({ left: dir * Math.max(240, s.clientWidth * 0.8), behavior: still ? "auto" : "smooth" });
-  };
-  h.root.addEventListener("click", onClick);
   const timer = !still && h.onDemoTick && h.root.querySelector(".ws-demo.auto") ? window.setInterval(() => {   // the walkthrough rests while the visitor is on it or the page is not shown
     const demo = h.root.querySelector(".ws-demo.auto");
     if (document.hidden || !demo || demo.matches(":hover, :focus-within")) return;
     h.onDemoTick?.();
   }, 3500) : 0;
-  return () => { io?.disconnect(); h.root.removeEventListener("click", onClick); if (timer) window.clearInterval(timer); };
+  return () => { io?.disconnect(); if (timer) window.clearInterval(timer); };
 }

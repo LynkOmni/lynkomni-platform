@@ -3,6 +3,7 @@
 Logos and icons come from the brand module, pictures from the visuals module, words from the design tokens, the country
 from the country pack and the on/off state from the provider ledger. Nothing here is typed by hand."""
 import json, os, sys
+from urllib.parse import urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
@@ -370,7 +371,7 @@ def site():
     with open(os.path.join(ROOT, "catalog", "navigation.v1.json"), encoding="utf-8") as f:
         groups = json.load(f)["groups"]
     with open(os.path.join(ROOT, "catalog", "search.v1.json"), encoding="utf-8") as f:
-        pages = [p for p in json.load(f)["pages"] if p["url"].startswith("https://lynkomni.com")]
+        pages = [p for p in json.load(f)["pages"] if urlparse(p["url"]).hostname == "lynkomni.com"]   # the website by whole host name
     group_of = {fam: g["id"] for g in groups for fam in g["families"]}
     out = []
     for p in products:
