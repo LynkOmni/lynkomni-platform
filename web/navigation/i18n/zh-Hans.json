@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "e4c11d0b9e91db9ea1b9bef6869e386eaa51da098d3bd52157c0f3af663c786e",
+ "source_sha256": "c981679b472ff47cb317b4351ac814e66380894389565111220fb252a2da63a8",
  "texts": {
   "nv_account": "账户",
   "nv_activity": "动态",
@@ -24,7 +24,7 @@
   "nv_files": "文件",
   "nv_g_ask_and_decide": "提问与决定",
   "nv_g_build": "开发",
-  "nv_g_get_paid": "收款",
+  "nv_g_cards_and_exchange": "卡片与货币兑换",
   "nv_g_learn_and_work": "学习与工作",
   "nv_g_move_and_protect": "运输与保护",
   "nv_g_people": "人员",

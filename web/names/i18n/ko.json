@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "f56eaa6b17edd457c5cf5b11d28e5999860d0a63dc14c539907da9a5d0af5511",
+ "source_sha256": "98bb13aa786d05c2e91e3402d3711d2561454b3993e9c23f485da9c0ef7fe095",
  "texts": {
   "nm_academy": "강좌 및 교육",
   "nm_acc": "회계",
@@ -48,6 +48,7 @@
   "nm_jobs": "채용 및 구인",
   "nm_kiosk": "셀프서비스 키오스크",
   "nm_letter": "뉴스레터",
+  "nm_market": "마켓플레이스",
   "nm_mesh": "오프라인 중계",
   "nm_mobile": "전화",
   "nm_motion": "일상 추적",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "f56eaa6b17edd457c5cf5b11d28e5999860d0a63dc14c539907da9a5d0af5511",
+ "source_sha256": "98bb13aa786d05c2e91e3402d3711d2561454b3993e9c23f485da9c0ef7fe095",
  "texts": {
   "nm_academy": "コースと研修",
   "nm_acc": "会計",
@@ -48,6 +48,7 @@
   "nm_jobs": "求人と採用",
   "nm_kiosk": "セルフサービス端末",
   "nm_letter": "ニュースレター",
+  "nm_market": "マーケットプレイス",
   "nm_mesh": "オフライン中継",
   "nm_mobile": "電話",
   "nm_motion": "毎日の追跡",

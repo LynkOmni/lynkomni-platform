@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "e4c11d0b9e91db9ea1b9bef6869e386eaa51da098d3bd52157c0f3af663c786e",
+ "source_sha256": "c981679b472ff47cb317b4351ac814e66380894389565111220fb252a2da63a8",
  "texts": {
   "nv_account": "Hesap",
   "nv_activity": "Etkinlik",
@@ -24,7 +24,7 @@
   "nv_files": "Dosyalar",
   "nv_g_ask_and_decide": "Sor ve karar ver",
   "nv_g_build": "Geliştir",
-  "nv_g_get_paid": "Ödeme al",
+  "nv_g_cards_and_exchange": "Kartlar ve Döviz",
   "nv_g_learn_and_work": "Öğren ve çalış",
   "nv_g_move_and_protect": "Taşı ve koru",
   "nv_g_people": "Kişiler",

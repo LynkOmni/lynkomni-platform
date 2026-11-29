@@ -6,7 +6,7 @@
    "family": "lynkpos",
    "page": "/pos",
    "app": "app.lynkomni.com/sell",
-   "menu": "Sell and get paid",
+   "menu": "Sell and Get Paid",
    "illustration": "product-pos",
    "footer_id": "pos",
    "sides": {
@@ -19,7 +19,7 @@
    "family": "lynkvcard",
    "page": "/vcard",
    "app": "app.lynkomni.com/business/cards",
-   "menu": "Sell and get paid",
+   "menu": "Sell and Get Paid",
    "illustration": "product-vcard",
    "footer_id": "vcard",
    "sides": {
@@ -32,7 +32,7 @@
    "family": "lynkacc",
    "page": "/accounting",
    "app": "app.lynkomni.com/accounting",
-   "menu": "Run your business",
+   "menu": "Run Your Business",
    "illustration": "product-acc",
    "footer_id": "acc",
    "sides": {
@@ -45,7 +45,7 @@
    "family": "lynkinv",
    "page": "/invoicing",
    "app": "app.lynkomni.com/invoicing",
-   "menu": "Run your business",
+   "menu": "Run Your Business",
    "illustration": "product-inv",
    "footer_id": "inv",
    "sides": {
@@ -58,7 +58,7 @@
    "family": "lynkcrm",
    "page": "/crm",
    "app": "app.lynkomni.com/crm",
-   "menu": "Run your business",
+   "menu": "Run Your Business",
    "illustration": "product-crm",
    "footer_id": "crm",
    "sides": {
@@ -71,7 +71,7 @@
    "family": "lynkops",
    "page": "/ops",
    "app": "app.lynkomni.com/business/plans",
-   "menu": "Run your business",
+   "menu": "Run Your Business",
    "illustration": "product-ops",
    "footer_id": "ops",
    "sides": {
@@ -84,7 +84,7 @@
    "family": "lynkstock",
    "page": "/stock",
    "app": "app.lynkomni.com/stock",
-   "menu": "Run your business",
+   "menu": "Run Your Business",
    "illustration": "product-stock",
    "footer_id": "stock",
    "sides": {
@@ -97,7 +97,7 @@
    "family": "lynkstat",
    "page": "/analytics",
    "app": "app.lynkomni.com/analytics",
-   "menu": "Run your business",
+   "menu": "Run Your Business",
    "illustration": "product-stat",
    "footer_id": "stat",
    "sides": {
@@ -110,7 +110,7 @@
    "family": "lynkrewards",
    "page": "/rewards",
    "app": "app.lynkomni.com/business/loyalty",
-   "menu": "Keep and grow customers",
+   "menu": "Keep and Grow Customers",
    "illustration": "product-rewards",
    "footer_id": "rewards",
    "sides": {
@@ -123,7 +123,7 @@
    "family": "lynkchat",
    "page": "/chat",
    "app": "app.lynkomni.com/chats",
-   "menu": "Keep and grow customers",
+   "menu": "Keep and Grow Customers",
    "illustration": "product-chat",
    "footer_id": "chat",
    "sides": {
@@ -136,7 +136,7 @@
    "family": "lynkgrow",
    "page": "/grow",
    "app": "app.lynkomni.com/business/growth",
-   "menu": "Keep and grow customers",
+   "menu": "Keep and Grow Customers",
    "illustration": "product-grow",
    "footer_id": "grow",
    "sides": {
@@ -149,7 +149,7 @@
    "family": "lynkassist",
    "page": "/ai",
    "app": "app.lynkomni.com/business/assistant",
-   "menu": "Keep and grow customers",
+   "menu": "Keep and Grow Customers",
    "illustration": "product-assist",
    "footer_id": "assist",
    "sides": {
@@ -162,7 +162,7 @@
    "family": "lynkmotion_land",
    "page": "/motion/land",
    "app": "app.lynkomni.com/motion/land",
-   "menu": "Move and protect",
+   "menu": "Move and Protect",
    "illustration": "product-motion-land",
    "footer_id": "motion",
    "sides": {
@@ -175,7 +175,7 @@
    "family": "lynkmotion_sea",
    "page": "/motion/sea",
    "app": "app.lynkomni.com/motion/sea",
-   "menu": "Move and protect",
+   "menu": "Move and Protect",
    "illustration": "product-motion-sea",
    "footer_id": "motion",
    "sides": {
@@ -188,7 +188,7 @@
    "family": "lynkmotion_air",
    "page": "/motion/air",
    "app": "app.lynkomni.com/motion/air",
-   "menu": "Move and protect",
+   "menu": "Move and Protect",
    "illustration": "product-motion-air",
    "footer_id": "motion",
    "sides": {
@@ -201,7 +201,7 @@
    "family": "lynktrace",
    "page": "/tracking",
    "app": "app.lynkomni.com/tracking",
-   "menu": "Move and protect",
+   "menu": "Move and Protect",
    "illustration": "product-trace",
    "footer_id": "trace",
    "sides": {
@@ -214,7 +214,7 @@
    "family": "lynkguard",
    "page": "/guard",
    "app": "app.lynkomni.com/guard",
-   "menu": "Move and protect",
+   "menu": "Move and Protect",
    "illustration": "product-guard",
    "footer_id": "guard",
    "sides": {
@@ -227,7 +227,7 @@
    "family": "lynksentry",
    "page": "/protection",
    "app": "app.lynkomni.com/protection",
-   "menu": "Move and protect",
+   "menu": "Move and Protect",
    "illustration": "product-sentry",
    "footer_id": "sentry",
    "sides": {
@@ -240,7 +240,7 @@
    "family": "lynkcctv",
    "page": "/cctv",
    "app": "app.lynkomni.com/cctv",
-   "menu": "Move and protect",
+   "menu": "Move and Protect",
    "illustration": "product-cctv",
    "footer_id": "cctv",
    "sides": {
@@ -253,7 +253,7 @@
    "family": "lynkgate",
    "page": "/gate",
    "app": "app.lynkomni.com/gate",
-   "menu": "Move and protect",
+   "menu": "Move and Protect",
    "illustration": "product-gate",
    "footer_id": "gate",
    "sides": {
@@ -266,7 +266,7 @@
    "family": "lynksuite",
    "page": "/suite",
    "app": "app.lynkomni.com/business/plans",
-   "menu": "Featured bundle",
+   "menu": "Featured Bundle",
    "illustration": "product-suite",
    "footer_id": "suite",
    "sides": {
@@ -293,7 +293,7 @@
    "family": "lynkbooking",
    "page": "https://booking.lynkomni.com",
    "app": "https://booking.lynkomni.com",
-   "menu": "For customers",
+   "menu": "For Customers",
    "illustration": "product-booking",
    "footer_id": "booking",
    "sides": {
@@ -306,7 +306,7 @@
    "family": "lynkessential",
    "page": "https://essential.lynkomni.com",
    "app": "https://essential.lynkomni.com",
-   "menu": "For customers",
+   "menu": "For Customers",
    "illustration": "product-essential",
    "footer_id": "essential",
    "sides": {
@@ -320,7 +320,7 @@
    "family": "lynkattend",
    "page": "/attendance",
    "app": "app.lynkomni.com/attendance",
-   "menu": "People and service",
+   "menu": "People and Service",
    "illustration": "product-attend",
    "footer_id": "attend",
    "sides": {
@@ -333,7 +333,7 @@
    "family": "lynkqueue",
    "page": "/queue",
    "app": "app.lynkomni.com/queue",
-   "menu": "People and service",
+   "menu": "People and Service",
    "illustration": "product-queue",
    "footer_id": "queue",
    "sides": {
@@ -346,7 +346,7 @@
    "family": "lynksurvey",
    "page": "/survey",
    "app": "app.lynkomni.com/survey",
-   "menu": "People and service",
+   "menu": "People and Service",
    "illustration": "product-survey",
    "footer_id": "survey",
    "sides": {
@@ -359,7 +359,7 @@
    "family": "lynkexchange",
    "page": "https://exchange.lynkomni.com",
    "app": "app.lynkomni.com/exchange",
-   "menu": "Sell and get paid",
+   "menu": "Sell and Get Paid",
    "illustration": "product-exchange",
    "footer_id": "exchange",
    "sides": {
@@ -372,7 +372,7 @@
    "family": "lynkbet",
    "page": "/bet",
    "app": "app.lynkomni.com/betting",
-   "menu": "Sell and get paid",
+   "menu": "Sell and Get Paid",
    "illustration": "product-bet",
    "footer_id": "bet",
    "sides": {
@@ -385,7 +385,7 @@
    "family": "lynkvote",
    "page": "/voting",
    "app": "app.lynkomni.com/voting",
-   "menu": "People and service",
+   "menu": "People and Service",
    "illustration": "product-vote",
    "footer_id": "vote",
    "sides": {
@@ -398,7 +398,7 @@
    "family": "lynkhr",
    "page": "/hr",
    "app": "app.lynkomni.com/hr",
-   "menu": "People and service",
+   "menu": "People and Service",
    "illustration": "product-hr",
    "footer_id": "hr",
    "sides": {
@@ -411,7 +411,7 @@
    "family": "lynkproject",
    "page": "/project",
    "app": "app.lynkomni.com/project",
-   "menu": "Run your business",
+   "menu": "Run Your Business",
    "illustration": "product-project",
    "footer_id": "project",
    "sides": {
@@ -424,7 +424,7 @@
    "family": "lynkschool",
    "page": "/school",
    "app": "app.lynkomni.com/school",
-   "menu": "People and service",
+   "menu": "People and Service",
    "illustration": "product-school",
    "footer_id": "school",
    "sides": {
@@ -437,7 +437,7 @@
    "family": "lynkacademy",
    "page": "/academy",
    "app": "app.lynkomni.com/business/academy",
-   "menu": "People and service",
+   "menu": "People and Service",
    "illustration": "product-academy",
    "footer_id": "academy",
    "sides": {
@@ -450,7 +450,7 @@
    "family": "lynkproperty",
    "page": "/property",
    "app": "app.lynkomni.com/property",
-   "menu": "Run your business",
+   "menu": "Run Your Business",
    "illustration": "product-property",
    "footer_id": "property",
    "sides": {
@@ -463,7 +463,7 @@
    "family": "lynkfiles",
    "page": "/files",
    "app": "app.lynkomni.com/files",
-   "menu": "Run your business",
+   "menu": "Run Your Business",
    "illustration": "product-files",
    "footer_id": "files",
    "sides": {
@@ -476,7 +476,7 @@
    "family": "lynkjobs",
    "page": "https://job.lynkomni.com",
    "app": "app.lynkomni.com/job",
-   "menu": "People and service",
+   "menu": "People and Service",
    "illustration": "product-jobs",
    "footer_id": "jobs",
    "sides": {

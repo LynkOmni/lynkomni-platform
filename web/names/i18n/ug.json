@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "f56eaa6b17edd457c5cf5b11d28e5999860d0a63dc14c539907da9a5d0af5511",
+ "source_sha256": "98bb13aa786d05c2e91e3402d3711d2561454b3993e9c23f485da9c0ef7fe095",
  "texts": {
   "nm_academy": "دەرسلەر ۋە تەربىيىلەش",
   "nm_acc": "بوغالتىرىيە",
@@ -48,6 +48,7 @@
   "nm_jobs": "خىزمەت ۋە ئىشقا ئېلىش",
   "nm_kiosk": "ئۆزى مۇلازىمەت كىئوسكى",
   "nm_letter": "خەۋەرنامە",
+  "nm_market": "بازار",
   "nm_mesh": "تورسىز يەتكۈزگۈچ",
   "nm_mobile": "تېلېفون",
   "nm_motion": "كۈندىلىك ئىز قوغلاش",

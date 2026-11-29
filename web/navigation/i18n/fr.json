@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "e4c11d0b9e91db9ea1b9bef6869e386eaa51da098d3bd52157c0f3af663c786e",
+ "source_sha256": "c981679b472ff47cb317b4351ac814e66380894389565111220fb252a2da63a8",
  "texts": {
   "nv_account": "Compte",
   "nv_activity": "Activité",
@@ -24,7 +24,7 @@
   "nv_files": "Fichiers",
   "nv_g_ask_and_decide": "Demander et décider",
   "nv_g_build": "Développer",
-  "nv_g_get_paid": "Être payé",
+  "nv_g_cards_and_exchange": "Cartes et change",
   "nv_g_learn_and_work": "Apprendre et travailler",
   "nv_g_move_and_protect": "Déplacer et protéger",
   "nv_g_people": "Personnes",

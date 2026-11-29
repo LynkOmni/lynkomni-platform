@@ -80,5 +80,6 @@
  "nm_vcard": "Virtual cards",
  "nm_vote": "Voting",
  "nm_welcome_start": "Start here",
- "nm_welcome_title": "Welcome to {name}"
+ "nm_welcome_title": "Welcome to {name}",
+ "nm_market": "Marketplace"
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "e4c11d0b9e91db9ea1b9bef6869e386eaa51da098d3bd52157c0f3af663c786e",
+ "source_sha256": "c981679b472ff47cb317b4351ac814e66380894389565111220fb252a2da63a8",
  "texts": {
   "nv_account": "계정",
   "nv_activity": "활동",
@@ -24,7 +24,7 @@
   "nv_files": "파일",
   "nv_g_ask_and_decide": "묻고 결정하기",
   "nv_g_build": "개발",
-  "nv_g_get_paid": "결제 받기",
+  "nv_g_cards_and_exchange": "카드 및 환전",
   "nv_g_learn_and_work": "배우고 일하기",
   "nv_g_move_and_protect": "운송하고 보호하기",
   "nv_g_people": "사람",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "e4c11d0b9e91db9ea1b9bef6869e386eaa51da098d3bd52157c0f3af663c786e",
+ "source_sha256": "c981679b472ff47cb317b4351ac814e66380894389565111220fb252a2da63a8",
  "texts": {
   "nv_account": "帳戶",
   "nv_activity": "動態",
@@ -24,7 +24,7 @@
   "nv_files": "檔案",
   "nv_g_ask_and_decide": "提問與決定",
   "nv_g_build": "開發",
-  "nv_g_get_paid": "收款",
+  "nv_g_cards_and_exchange": "卡片與貨幣兌換",
   "nv_g_learn_and_work": "學習與工作",
   "nv_g_move_and_protect": "運輸與保護",
   "nv_g_people": "人員",

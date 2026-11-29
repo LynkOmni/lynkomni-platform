@@ -2,6 +2,18 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.135.0 (2026-11-29)
+The owner's review of the website, fixed across the ecosystem.
+- One theme at a time: the website no longer mixes dark sections into the light theme. In the light theme everything is light, in the dark theme everything is dark, with the same design; showcase sections use the theme's own soft violet and blue tints. This is now a rule for every screen.
+- The two rings of product marks now really turn, slowly and in opposite directions, and stop while you point at them so a mark is never moving when you pick it. Before, only the dashed circles turned, too slowly to see.
+- No empty space: the product groups on the home page are shared over three columns that end level, each finished by a card (LynkSuite, Getting Paid, Start free) that fills it; the footer's lists now flow into balanced columns under the newsletter on every size, two columns on a phone. Cards on the browser frame page pack the same way. A new check fails any stretched box with a large blank area.
+- The group "Get paid" is now "Cards and Exchange" (owner): since payments became internal it holds only LynkVCard (cards) and LynkExchange (currency exchange), which are not ways of getting paid. All eight groups were checked again; the others fit what their products do.
+- Start Case for category names in English: Cards and Exchange, Run the Office, Move and Protect, Learn and Work, Ask and Decide, Getting Paid, Payment Methods, Follow Us, Move & Protect, People & Service, Work & Records, Install Web App.
+- LynkOmni's marketplace has its short name, LynkMarket (plain word Marketplace): the place to find and buy from every Storefront, shops, sellers and suppliers. It is in the names register with its description in 38 languages, and lynkmarket, market and marketplace are reserved usernames. Storefront stays the plain word for a seller's own side.
+- Every plan list marks the Recommended plan (Pro, the middle paid plan; never called "most popular").
+- On a phone the website header is one row: logo, country and language, Menu; Open LynkOmni moves into the menu.
+- A full-screen copy of the website (web/emulators/dist/full/lynkomni-website.html) opens with no frame or panel and takes the layout of the phone or computer it is opened on.
+
 ## v0.134.0 (2026-11-29)
 The website lynkomni.com, first step (build section 5), redesigned to the owner's level: the standard of the world's largest technology companies, unique to LynkOmni.
 - Light pages for reading with deep dark showcase sections lit in LynkOmni violet, following the visitor's dark mode.

@@ -20,9 +20,13 @@ import { wireSiteMotion } from "../../../ts/src/sitemotion.js";
 
 declare const DATA: Build & { site: SiteData };
 const PAGES = ["/", "/pricing", "/payments", "/pos", "/accounting", "/vcard", "/motion", "/motion/land", "/about"] as const;
-const S: PanelState & { path: string; shown: "computer" | "phone"; menu: boolean; notified: string[]; device: DemoDevice; offline: boolean; trying: boolean; calc: number; group: string; slide: number } =
-  { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", path: "/", shown: "computer", menu: false, notified: [], device: "phone", offline: false, trying: false, calc: 2, group: "", slide: 0 };
+const S: PanelState & { path: string; shown: "computer" | "phone"; menu: boolean; notified: string[]; device: DemoDevice; offline: boolean; trying: boolean; calc: number; group: string } =
+  { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", path: "/", shown: "computer", menu: false, notified: [], device: "phone", offline: false, trying: false, calc: 2, group: "" };
 const DEVICES_ORDER: DemoDevice[] = ["phone", "tablet", "computer"];
+/** The full-screen copy of this page (web/emulators/dist/full/lynkomni-website.html, written by web/build.mjs): the website fills the browser it is opened in,
+ *  phone or computer, with no frame or panel, and follows that browser's light or dark setting. */
+const SITE_VIEW = document.documentElement.dataset["view"] === "site";
+const siteShape = (): "phone" | "computer" => (window.innerWidth < 760 ? "phone" : "computer");
 let STOP: (() => void) | null = null;
 let DRAWN = "";                                                       // the page last drawn: a choice on it keeps what was already seen
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -34,8 +38,8 @@ const WAIT = new PageWait();
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, () => "", t("no_events")); });
 const NEWS = { text: "" };
 const look = (): SiteLook => ({ t, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
-  logo: brandMark(DATA.brand.places, "web-header", S.dark, "ws-brand", 120), emblem: markFor(DATA.brand.places, "web-showcase", true, 96).svg,
-  demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, slide: S.slide });
+  logo: brandMark(DATA.brand.places, "web-header", S.dark, "ws-brand", 120), emblem: markFor(DATA.brand.places, "web-showcase", S.dark, 96).svg,
+  demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group });
 /** The address the visitor sees: the main website carries the language as its first step (/fr/pricing); English has none. */
 const address = (): string => addressIn(`${SITE_ORIGIN}${S.path}`, W.htmlLang() === "en" || S.lang.startsWith("xx") ? "en" : S.lang);
 /** The footer changes only with the language, theme and country, so it is drawn once for each and kept (tap budget). */
@@ -68,7 +72,8 @@ function draw(): void {
     } });
   wireEmails(el, { t, onEmail: (_id, v) => { NEWS.text = v.text; } });
   const win = $("#win"); win.dataset["device"] = S.shown; win.setAttribute("data-turn", S.shown === "phone" ? (S.turn ?? "upright") : "upright");
-  applyLayout(el, layoutFor(DEVICES, S.shown === "phone" ? turnedShape(S.turn ?? "upright", { interface: "phone.touch", width: 390, height: 844 }) : { interface: "computer.pointer", width: 1280, height: 800 }));
+  applyLayout(el, layoutFor(DEVICES, SITE_VIEW ? { interface: S.shown === "phone" ? "phone.touch" : "computer.pointer", width: window.innerWidth, height: window.innerHeight }
+    : S.shown === "phone" ? turnedShape(S.turn ?? "upright", { interface: "phone.touch", width: 390, height: 844 }) : { interface: "computer.pointer", width: 1280, height: 800 }));
   $("#url").textContent = address(); const a = document.getElementById("address"); if (a) a.textContent = address();
   document.title = `${titleOf(DATA.site, S.path, t)} · LynkOmni Website`;
   facts();
@@ -81,7 +86,6 @@ function act(a: string): void {
   const [k = "", v = "", x = ""] = a.split(":");
   if (k !== "site") return;
   if (v === "menu") S.menu = !S.menu;
-  else if (v === "slide") S.slide += Number(x) || 1;                               // a whole page of groups at a time
   else if (v === "try") S.trying = true;
   else if (v === "device" && (x === "phone" || x === "tablet" || x === "computer")) { S.device = x; S.trying = true; }
   else if (v === "offline") S.offline = !S.offline;
@@ -92,7 +96,10 @@ function act(a: string): void {
   else if (v === "globe") { document.querySelector<HTMLElement>('[data-ctl="lang"] select, #panel select')?.focus(); return; }
   const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep;       // a choice on the page keeps the place on it
 }
-function fit(): void { fitToWidth($("#rig"), S.shown === "phone" ? (S.turn === "sideways" ? 860 : 420) : 1280); }
+function fit(): void {
+  if (SITE_VIEW) { document.documentElement.style.setProperty("--fit", "1"); return; }
+  fitToWidth($("#rig"), S.shown === "phone" ? (S.turn === "sideways" ? 860 : 420) : 1280);
+}
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + anyDeviceHtml(t);
   stateButtons($("#stateButtons"), PAGES, (k) => go(k));
@@ -100,6 +107,11 @@ function panel(): void {
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? "";
+  if (SITE_VIEW) {
+    S.shown = siteShape();
+    try { S.dark = matchMedia("(prefers-color-scheme: dark)").matches; } catch { /* the light theme */ }
+    addEventListener("resize", () => { const was = S.shown; S.shown = siteShape(); if (was !== S.shown) S.menu = false; draw(); });
+  }
   panel(); draw(); fit();
   document.addEventListener("click", (e) => {
     const g = (e.target as HTMLElement).closest<HTMLElement>("[data-go]");
@@ -113,4 +125,4 @@ main();
 /** Every Lynk name on the website carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
 watchNames(document.body, () => t);
 /** The device's own on-screen keyboard on a phone (owner, 2026-11-27): the newsletter box types with the keyboard inside the screen. */
-new DeviceKeyboard(() => (S.shown === "phone" ? document.getElementById("screen") : null), (k) => t(k));
+new DeviceKeyboard(() => (S.shown === "phone" && !SITE_VIEW ? document.getElementById("screen") : null), (k) => t(k));   // a real phone uses its own keyboard

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "f56eaa6b17edd457c5cf5b11d28e5999860d0a63dc14c539907da9a5d0af5511",
+ "source_sha256": "98bb13aa786d05c2e91e3402d3711d2561454b3993e9c23f485da9c0ef7fe095",
  "texts": {
   "nm_academy": "دوره‌ها و آموزش",
   "nm_acc": "حسابداری",
@@ -48,6 +48,7 @@
   "nm_jobs": "مشاغل و استخدام",
   "nm_kiosk": "کیوسک سلف‌سرویس",
   "nm_letter": "خبرنامه",
+  "nm_market": "بازارچه",
   "nm_mesh": "رله آفلاین",
   "nm_mobile": "تلفن",
   "nm_motion": "ردیابی روزانه",

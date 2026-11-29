@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "e4c11d0b9e91db9ea1b9bef6869e386eaa51da098d3bd52157c0f3af663c786e",
+ "source_sha256": "c981679b472ff47cb317b4351ac814e66380894389565111220fb252a2da63a8",
  "texts": {
   "nv_account": "መለያ",
   "nv_activity": "እንቅስቃሴ",
@@ -24,7 +24,7 @@
   "nv_files": "ፋይሎች",
   "nv_g_ask_and_decide": "ጠይቅና ወስን",
   "nv_g_build": "ገንባ",
-  "nv_g_get_paid": "ክፍያ ተቀበል",
+  "nv_g_cards_and_exchange": "ካርዶች እና የገንዘብ ልውውጥ",
   "nv_g_learn_and_work": "ተማርና ሥራ",
   "nv_g_move_and_protect": "አጓጉዝና ጠብቅ",
   "nv_g_people": "ሰዎች",

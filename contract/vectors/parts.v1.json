@@ -27233,6 +27233,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-market",
+    "topic": "how_to",
+    "q": "What is LynkMarket?",
+    "a": "LynkMarket (Marketplace): Find and buy from every Storefront: shops, sellers and suppliers in one place.",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "what-safety",
     "topic": "how_to",
     "q": "What is LynkSafety?",
@@ -28303,6 +28310,13 @@
     "topic": "how_to",
     "q": "ما هو LynkLetter؟",
     "a": "LynkLetter (النشرة الإخبارية): تحديثات المنتجات ونصائح وأخبار LynkOmni عبر البريد الإلكتروني، فقط عندما تطلبها.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-market",
+    "topic": "how_to",
+    "q": "ما هو LynkMarket؟",
+    "a": "LynkMarket (السوق): ابحث واشترِ من كل Storefront: المتاجر والبائعون والموردون في مكان واحد.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -29379,6 +29393,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-market",
+    "topic": "how_to",
+    "q": "LynkMarketとは何ですか？",
+    "a": "LynkMarket（マーケットプレイス）：すべての Storefront で探して買えます：お店、販売者、仕入れ先が一か所に。",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "what-safety",
     "topic": "how_to",
     "q": "LynkSafetyとは何ですか？",
@@ -30449,6 +30470,13 @@
     "topic": "how_to",
     "q": "Qu'est-ce que LynkLetter ?",
     "a": "LynkLetter (Lettre d'information) : Nouveautés produits, conseils et actualités de LynkOmni par e-mail, seulement si vous le demandez.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-market",
+    "topic": "how_to",
+    "q": "Qu'est-ce que LynkMarket ?",
+    "a": "LynkMarket (Place de marché) : Trouvez et achetez auprès de chaque Storefront : boutiques, vendeurs et fournisseurs au même endroit.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -31525,6 +31553,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-market",
+    "topic": "how_to",
+    "q": "LynkMarket ni nini?",
+    "a": "LynkMarket (Soko la mtandaoni): Tafuta na ununue kutoka kila Storefront: maduka, wauzaji na wasambazaji mahali pamoja.",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "what-safety",
     "topic": "how_to",
     "q": "LynkSafety ni nini?",
@@ -32598,6 +32633,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-market",
+    "topic": "how_to",
+    "q": "LynkMarket是什么？",
+    "a": "LynkMarket（在线市场）：在每个 Storefront 查找和购买：商店、卖家和供应商汇聚一处。",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "what-safety",
     "topic": "how_to",
     "q": "LynkSafety是什么？",
@@ -33668,6 +33710,13 @@
     "topic": "how_to",
     "q": "LynkLetter क्या है?",
     "a": "LynkLetter (न्यूज़लेटर): उत्पाद अपडेट, सुझाव और LynkOmni की ख़बरें ईमेल पर, केवल जब आप चाहें।",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-market",
+    "topic": "how_to",
+    "q": "LynkMarket क्या है?",
+    "a": "LynkMarket (मार्केटप्लेस): हर Storefront से खोजें और खरीदें: दुकानें, विक्रेता और सप्लायर एक ही जगह।",
     "source": "catalog/names.v1.json"
    },
    {

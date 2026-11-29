@@ -14,7 +14,7 @@
   "sdk", "exchange", "booking", "bookings", "essential", "essentials", "developer", "developers", "enterprise", "agents", "agent",
   "suppliers", "supplier", "ads", "invoice", "invoices", "receipt", "receipts", "quote", "quotes", "standing", "verify", "verified",
   "cash", "refund", "refunds", "void", "fiscal", "tax", "government", "bank", "banks", "police", "test", "demo", "sample", "null", "undefined", "anonymous",
-    "lynkletter"
+    "lynkletter", "lynkmarket", "market", "marketplace"
   ],
  "look_alike_map": {"0": "o", "1": "l", "3": "e", "4": "a", "5": "s", "7": "t", "8": "b", "9": "g", "_": "", ".": "", "i": "l", "j": "l", "rn": "m", "vv": "w"},
  "ownership": {

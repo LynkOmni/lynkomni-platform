@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "e4c11d0b9e91db9ea1b9bef6869e386eaa51da098d3bd52157c0f3af663c786e",
+ "source_sha256": "c981679b472ff47cb317b4351ac814e66380894389565111220fb252a2da63a8",
  "texts": {
   "nv_account": "Tài khoản",
   "nv_activity": "Hoạt động",
@@ -24,7 +24,7 @@
   "nv_files": "Tệp",
   "nv_g_ask_and_decide": "Hỏi và quyết định",
   "nv_g_build": "Xây dựng",
-  "nv_g_get_paid": "Nhận tiền",
+  "nv_g_cards_and_exchange": "Thẻ và đổi tiền",
   "nv_g_learn_and_work": "Học và làm việc",
   "nv_g_move_and_protect": "Di chuyển và bảo vệ",
   "nv_g_people": "Mọi người",

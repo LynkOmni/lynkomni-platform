@@ -283,6 +283,11 @@ for (const e of EMULATORS) {
     mkdirSync(OUT, { recursive: true });
     writeFileSync(target, html);
     console.log(`wrote web/emulators/dist/${e.out} (${Math.round(html.length / 1024)} KB)`);
+    if (e.id === "website") {   // the full-screen copy: the same page, opened with no frame or panel (data-view="site")
+      mkdirSync(join(OUT, "full"), { recursive: true });
+      writeFileSync(join(OUT, "full", e.out), html.replace('<html lang="en">', '<html lang="en" data-view="site">'));
+      console.log(`wrote web/emulators/dist/full/${e.out} (the website full screen)`);
+    }
   }
 }
 // The part gallery of the showcase (INTERFACE UPDATE 73.8): every app-shell and page-template part, drawn by the real parts.
