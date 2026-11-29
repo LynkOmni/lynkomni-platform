@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-KzJ5WYeVH3nLylkrHX8PE5kqRuoBAlnqBCh0RTUw2PQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-5Tw5TcGtpZxAgMgVQAhgyhYo9nEJ8hzloTHtR8ABemE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Rider App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the staff phone an own rider uses (N8): the deliveries assigned to them, pickup at the shop, the customer's code or a photo of the parcel at the door, all offline with the code and sent when a link exists.">
@@ -2659,7 +2659,8 @@ function buildFooter(o) {
                 txt(lang, "compliance", "compliance", "/legal/compliance"), txt(lang, "accessibility", "accessibility", "/legal/accessibility")] },
     };
 }
-const newsArt = (data) => (data.pictures?.newsLight && data.pictures.newsDark ? { light: data.pictures.newsLight, dark: data.pictures.newsDark } : undefined);
+const newsArt = (data) => (data.pictures?.newsLight && data.pictures.newsDark ? { light: decorative(data.pictures.newsLight), dark: decorative(data.pictures.newsDark) } : undefined);
+const decorative = (svg) => svg.replace(/<title[^>]*>[\s\S]*?<\/title>/g, "").replace(/\s(?:id|aria-labelledby|aria-describedby)="[^"]*"/g, "").replace(/\srole="img"/g, "");
 const FOOTER_EMAIL_ID = "fnewsEmail";
 function mainFooterHtml(f, esc, icon, logo, emailBox, art) {
     const link = (i) => `<li><a href="${esc(i.href)}">${i.plain ? `<span class="fname">${esc(i.label)}</span> <span class="fplain">(${esc(i.plain)})</span>` : esc(i.label)}</a></li>`;

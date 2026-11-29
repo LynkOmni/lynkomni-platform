@@ -128,7 +128,10 @@ export function buildFooter(o: { now: Date; pack: Pack | null; lang: string; wor
  *  FOOTER_EMAIL_ID; section 4C point 1): the footer never draws its own field. Subscribe stays off until the address is right. */
 /** The LynkLetter picture for the newsletter box (visuals spot-newsletter in both themes), when the page carries it. */
 export const newsArt = (data: { pictures?: { newsLight?: string; newsDark?: string } }): { light: string; dark: string } | undefined =>
-  (data.pictures?.newsLight && data.pictures.newsDark ? { light: data.pictures.newsLight, dark: data.pictures.newsDark } : undefined);
+  (data.pictures?.newsLight && data.pictures.newsDark ? { light: decorative(data.pictures.newsLight), dark: decorative(data.pictures.newsDark) } : undefined);
+/** A picture shown only for looks (the words beside it say the same): its title and ids are taken out, so the light and the dark
+ *  copy never repeat an id on the page and a screen reader does not read it. */
+const decorative = (svg: string): string => svg.replace(/<title[^>]*>[\s\S]*?<\/title>/g, "").replace(/\s(?:id|aria-labelledby|aria-describedby)="[^"]*"/g, "").replace(/\srole="img"/g, "");
 export const FOOTER_EMAIL_ID = "fnewsEmail";
 /** art: the LynkLetter picture (visuals spot-newsletter, both themes); it fills the newsletter box beside the sign-up form, so the
  *  box has no empty space (owner, 29 November 2026). */

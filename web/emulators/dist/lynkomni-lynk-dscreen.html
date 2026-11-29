@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-HMIsFgLCXUYnCM/0xZcp4rcr+NYW/7xdEiixvcA9k48='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-D6KU9VhGf9CBjYToOXH/0BNGs1KwM0CR9+tx0++bdhg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkDScreen</title>
 <meta name="description" content="Interactive emulator of LynkDScreen, the main calling screen of LynkQueue: the tickets being called and their counters, the chime and the voice, back soon, how many are waiting and the QR code to join, with or without internet.">
@@ -2707,7 +2707,8 @@ function buildFooter(o) {
                 txt(lang, "compliance", "compliance", "/legal/compliance"), txt(lang, "accessibility", "accessibility", "/legal/accessibility")] },
     };
 }
-const newsArt = (data) => (data.pictures?.newsLight && data.pictures.newsDark ? { light: data.pictures.newsLight, dark: data.pictures.newsDark } : undefined);
+const newsArt = (data) => (data.pictures?.newsLight && data.pictures.newsDark ? { light: decorative(data.pictures.newsLight), dark: decorative(data.pictures.newsDark) } : undefined);
+const decorative = (svg) => svg.replace(/<title[^>]*>[\s\S]*?<\/title>/g, "").replace(/\s(?:id|aria-labelledby|aria-describedby)="[^"]*"/g, "").replace(/\srole="img"/g, "");
 const FOOTER_EMAIL_ID = "fnewsEmail";
 function mainFooterHtml(f, esc, icon, logo, emailBox, art) {
     const link = (i) => `<li><a href="${esc(i.href)}">${i.plain ? `<span class="fname">${esc(i.label)}</span> <span class="fplain">(${esc(i.plain)})</span>` : esc(i.label)}</a></li>`;
