@@ -39,10 +39,16 @@
  },
  "design": {
   "agreed": "2026-11-29 (owner: a $500 billion level website, like the biggest technology companies but unique to LynkOmni)",
-  "look": "Light for reading, with deep dark showcase sections lit in LynkOmni violet (design tokens only; the dark sections use the dark token set); follows the visitor's dark mode.",
+  "look": "One theme at a time (owner, 29 November 2026): light all through in the light theme and dark all through in the dark theme, the same design in both, following the visitor's choice; showcase sections are set apart by the theme's own soft violet and blue tints, never by the other theme. This applies across the whole LynkOmni ecosystem.",
   "hero": "Home: the moving network of every service and device linked to LynkOmni (the meaning of the name), then on scroll real LynkOmni screens working on a phone, a tablet and a computer, labelled Sample.",
   "demos": "Every product page: a short automatic walkthrough on the devices people already own, then Try it yourself to switch device and connection and watch the five states.",
-  "motion": "Rich but calm: sections reveal, charts and counters draw, sliders move; every movement stops under reduced motion and in Lite mode, and nothing waits for an animation.",
-  "words": "Company wording only from the locked company profile (blueprint 81); every number from the registers or billing; sample screens labelled Sample."
+  "motion": "Rich but calm: sections reveal, charts and counters draw, the two rings of product marks turn slowly in opposite directions and stop while pointed at or focused; every movement stops under reduced motion and in Lite mode, and nothing waits for an animation.",
+  "words": "Company wording only from the locked company profile (blueprint 81); every number from the registers or billing; sample screens labelled Sample.",
+  "space": "No empty space (owner, 29 November 2026): cards of different heights are packed into balanced columns rather than stretched side by side, the footer's lists flow into balanced columns beside the newsletter, and the same holds across the ecosystem.",
+  "case": "Category and group names (menu groups, footer column headings) are written in Start Case in English, e.g. Get Paid, Run the Office (owner, 29 November 2026); other languages keep their own capital rules."
+ },
+ "recommended_tier": {
+  "tier": "pro",
+  "rule": "The plan marked Recommended on every product and on the pricing page (Claude's choice by common practice, the middle paid plan; the owner can change it here). It never claims to be the most popular: no such numbers exist yet."
  }
 }

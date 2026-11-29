@@ -18,23 +18,27 @@
 .mainfoot a:hover, .mainfoot a:focus-visible { text-decoration: underline; }
 /* The tagline sits close under the logo and a clear gap above the columns. Scoped to .mainfoot so a page's own paragraph reset (the shell's .shell p) never wipes it (owner, 19 November 2026). */
 .mainfoot .ftag { margin: 4px 0 24px; color: var(--text-secondary); }
-.fcols, .frow { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(160px, 100%), 1fr)); gap: 16px 24px; }
-.fcols { grid-auto-flow: row dense; }
-/* A long list takes as many tracks as its span and flows into balanced sub-columns (footer.ts PER_COLUMN); on a narrow footer it
-   takes the full width and its sub-columns are as many as fit, so nothing is ever cut off or left empty. */
-.fcol[data-span="2"] { grid-column: span 2; } .fcol[data-span="3"] { grid-column: span 3; }
-.fcol ul { columns: var(--span, 1) 150px; column-gap: 24px; }
+/* The lists flow through balanced columns (as many as fit, each at least 170 px) beside the newsletter, so every column ends level and
+   nothing is left empty (owner, 29 November 2026). A short list stays together under its heading; a long one may go on in the next
+   column, and a heading never ends a column on its own. */
+.fbody { display: flex; flex-direction: column; gap: 28px; }
+.fbody .fnews { order: -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px 32px; align-items: start; }
+.fnews-text, .fnews-form { min-inline-size: 0; }
+.fnews-form fieldset { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.fcols { columns: 150px; column-gap: 24px; }
+.fcol { margin-block-end: 20px; }
+.fcol li:nth-child(-n+2) { break-before: avoid; }   /* a list never leaves only its heading or one link behind */
+.fcol h3 { break-after: avoid; }
 .fcol li { break-inside: avoid; }
-@container (max-width: 560px) { .fcol[data-span="2"], .fcol[data-span="3"] { grid-column: 1 / -1; } }
-@container (max-width: 380px) { .fcols, .frow { grid-template-columns: 1fr; } }
+@container (max-width: 640px) { .fbody .fnews { grid-template-columns: minmax(0, 1fr); } }
+@container (max-width: 280px) { .fcols { columns: 1; } }
 /* A product's short name with its plain word beside it: "LynkAcc (Accounting)". */
 .mainfoot a .fname { font-weight: 600; }
 .mainfoot a .fplain { color: var(--text-secondary); font-weight: 400; }
-.frow { margin-block-start: 24px; }
 .fcol { min-width: 0; }
 .fpays li { display: flex; align-items: center; gap: 8px; min-height: 28px; }   /* words only, nothing to tap: no tap-sized rows (owner, 2026-11-19) */
 .fpays .ic { inline-size: 20px; block-size: 20px; flex: none; }
-.fnews { min-width: 0; grid-column: span 2; }
+.fnews { min-width: 0; padding: 20px; border-radius: var(--radius-card); border: 1px solid var(--border-subtle); }
 .mainfoot .fnews p { margin: 0 0 8px; color: var(--text-secondary); overflow-wrap: anywhere; }
 .fnews .lf-field { margin-block-end: 8px; }
 /* topics sit in two even columns, so the choices line up and the rows stay close (owner report 2026-11-19) */
@@ -50,10 +54,7 @@
 .flegal { margin-block-start: 24px; padding-block-start: 16px; border-block-start: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; }
 .flegal ul { display: flex; flex-wrap: wrap; gap: 0 16px; }
 .mainfoot .fcopy { margin: 0; color: var(--text-secondary); font-size: 13px; overflow-wrap: anywhere; }
-@media (max-width: 600px) { .fnews { grid-column: auto; } }
 /* Short footer inside apps: one line, the fixed copyright text. */
 .shortfoot { padding: 12px 8px; text-align: center; }
 .shortfoot p { margin: 0; color: var(--text-secondary); font-size: 11px; overflow-wrap: anywhere; }
-/* A very narrow footer (a watch, 41 B): one column, and the newsletter takes the full width instead of spanning two tracks. */
-@container (max-width: 380px) { .frow .fnews { grid-column: 1 / -1; } }
 @container (max-width: 240px) { .fnews fieldset { grid-template-columns: minmax(0, 1fr); } }

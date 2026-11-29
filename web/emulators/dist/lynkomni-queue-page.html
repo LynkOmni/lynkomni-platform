@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-MxRKR8f8M77W925j4KxdVTrqwc2uOjrY06VDokOTg1U='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-a21Xiqu+BrXD7FexEodqfVBiJr5IRRCUgJ3HFBYHaWo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkQueue on Your Phone</title>
 <meta name="description" content="Interactive emulator of the LynkQueue page a person opens on their own phone, with no app and no account: see the wait, join the queue, follow the ticket, Running late and Leave queue, and the place's public queue page.">
@@ -437,23 +437,27 @@ body { margin: 0; min-height: 100vh; }
 .mainfoot a:hover, .mainfoot a:focus-visible { text-decoration: underline; }
 /* The tagline sits close under the logo and a clear gap above the columns. Scoped to .mainfoot so a page's own paragraph reset (the shell's .shell p) never wipes it (owner, 19 November 2026). */
 .mainfoot .ftag { margin: 4px 0 24px; color: var(--text-secondary); }
-.fcols, .frow { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(160px, 100%), 1fr)); gap: 16px 24px; }
-.fcols { grid-auto-flow: row dense; }
-/* A long list takes as many tracks as its span and flows into balanced sub-columns (footer.ts PER_COLUMN); on a narrow footer it
-   takes the full width and its sub-columns are as many as fit, so nothing is ever cut off or left empty. */
-.fcol[data-span="2"] { grid-column: span 2; } .fcol[data-span="3"] { grid-column: span 3; }
-.fcol ul { columns: var(--span, 1) 150px; column-gap: 24px; }
+/* The lists flow through balanced columns (as many as fit, each at least 170 px) beside the newsletter, so every column ends level and
+   nothing is left empty (owner, 29 November 2026). A short list stays together under its heading; a long one may go on in the next
+   column, and a heading never ends a column on its own. */
+.fbody { display: flex; flex-direction: column; gap: 28px; }
+.fbody .fnews { order: -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px 32px; align-items: start; }
+.fnews-text, .fnews-form { min-inline-size: 0; }
+.fnews-form fieldset { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.fcols { columns: 150px; column-gap: 24px; }
+.fcol { margin-block-end: 20px; }
+.fcol li:nth-child(-n+2) { break-before: avoid; }   /* a list never leaves only its heading or one link behind */
+.fcol h3 { break-after: avoid; }
 .fcol li { break-inside: avoid; }
-@container (max-width: 560px) { .fcol[data-span="2"], .fcol[data-span="3"] { grid-column: 1 / -1; } }
-@container (max-width: 380px) { .fcols, .frow { grid-template-columns: 1fr; } }
+@container (max-width: 640px) { .fbody .fnews { grid-template-columns: minmax(0, 1fr); } }
+@container (max-width: 280px) { .fcols { columns: 1; } }
 /* A product's short name with its plain word beside it: "LynkAcc (Accounting)". */
 .mainfoot a .fname { font-weight: 600; }
 .mainfoot a .fplain { color: var(--text-secondary); font-weight: 400; }
-.frow { margin-block-start: 24px; }
 .fcol { min-width: 0; }
 .fpays li { display: flex; align-items: center; gap: 8px; min-height: 28px; }   /* words only, nothing to tap: no tap-sized rows (owner, 2026-11-19) */
 .fpays .ic { inline-size: 20px; block-size: 20px; flex: none; }
-.fnews { min-width: 0; grid-column: span 2; }
+.fnews { min-width: 0; padding: 20px; border-radius: var(--radius-card); border: 1px solid var(--border-subtle); }
 .mainfoot .fnews p { margin: 0 0 8px; color: var(--text-secondary); overflow-wrap: anywhere; }
 .fnews .lf-field { margin-block-end: 8px; }
 /* topics sit in two even columns, so the choices line up and the rows stay close (owner report 2026-11-19) */
@@ -469,12 +473,9 @@ body { margin: 0; min-height: 100vh; }
 .flegal { margin-block-start: 24px; padding-block-start: 16px; border-block-start: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; }
 .flegal ul { display: flex; flex-wrap: wrap; gap: 0 16px; }
 .mainfoot .fcopy { margin: 0; color: var(--text-secondary); font-size: 13px; overflow-wrap: anywhere; }
-@media (max-width: 600px) { .fnews { grid-column: auto; } }
 /* Short footer inside apps: one line, the fixed copyright text. */
 .shortfoot { padding: 12px 8px; text-align: center; }
 .shortfoot p { margin: 0; color: var(--text-secondary); font-size: 11px; overflow-wrap: anywhere; }
-/* A very narrow footer (a watch, 41 B): one column, and the newsletter takes the full width instead of spanning two tracks. */
-@container (max-width: 380px) { .frow .fnews { grid-column: 1 / -1; } }
 @container (max-width: 240px) { .fnews fieldset { grid-template-columns: minmax(0, 1fr); } }
 
 /* Every Lynk name carries its plain word (catalog/names.v1.json, ts/src/names.ts). Colours only from design tokens. */
@@ -2846,15 +2847,15 @@ const PER_COLUMN = 6;
 const spanFor = (items) => Math.max(1, Math.min(3, Math.ceil(items / PER_COLUMN)));
 const T = {
     en: { products: "Products", solutions: "Solutions", developers: "Developers", enterprise: "Enterprise & Partners", company: "Company", resources: "Resources", support: "Support",
-        social: "Follow us", download: "Download", payments: "Payment methods", pricing: "Pricing", merchants: "Merchants & Retail", suppliers: "Suppliers & Marketplace", currency: "Currency & Crypto", cards: "Business Cards & Spend", entItem: "Enterprise", integrations: "Custom Integrations", partners: "Partner Program", agents: "Become an Agent",
+        social: "Follow Us", download: "Download", payments: "Payment Methods", pricing: "Pricing", merchants: "Merchants & Retail", suppliers: "Suppliers & Marketplace", currency: "Currency & Crypto", cards: "Business Cards & Spend", entItem: "Enterprise", integrations: "Custom Integrations", partners: "Partner Program", agents: "Become an Agent",
         about: "About Us", leadership: "Leadership", careers: "Careers", newsroom: "Newsroom", investors: "Investors", contact: "Contact", how: "How It Works", trust: "Security & Trust", roadmap: "Roadmap",
         blog: "Blog", brand: "Brand Kit", help: "Help Center", vuln: "Report a Vulnerability",
-        appstore: "App Store", gplay: "Google Play", pwa: "Install web app", terms: "Terms", privacy: "Privacy", cookies: "Cookies", compliance: "Compliance & Licenses", accessibility: "Accessibility",
+        appstore: "App Store", gplay: "Google Play", pwa: "Install Web App", terms: "Terms", privacy: "Privacy", cookies: "Cookies", compliance: "Compliance & Licenses", accessibility: "Accessibility",
         language: "Language", region: "Region", tagline: "Run it all. Anywhere. Nonstop.", nlTitle: "Stay in the loop",
         individuals: "Individuals & Freelancers", companies: "Companies", organisations: "Organisations & Non-profits", logoHome: "LynkOmni home",
-        move: "Move & protect",
-        people: "People & service",
-        work: "Work & records",
+        move: "Move & Protect",
+        people: "People & Service",
+        work: "Work & Records",
         nlText: "Product updates, merchant tips and LynkOmni news.", nlEmail: "Email address", nlConsent: "I agree to receive LynkOmni emails and understand I can unsubscribe at any time.",
         pm_bank_transfer: "Bank transfer", pm_qr: "QR payment", pm_crypto: "Crypto", follow: "Follow LynkOmni", nlTopics: "Topics", footerLabel: "LynkOmni site links", nlButton: "Subscribe", nlNote: "We will send a confirmation email first. You are not subscribed until you confirm.", tProduct: "Product updates", tMerchant: "Merchant tips", tDev: "Developer updates", tCompany: "Company news" },
     fr: { products: "Produits", solutions: "Solutions", developers: "Développeurs", enterprise: "Entreprises et partenaires", company: "Entreprise", resources: "Ressources", support: "Assistance",
@@ -2954,13 +2955,13 @@ function mainFooterHtml(f, esc, icon, logo, emailBox) {
     const n = f.newsletter;
     const topics = n.topics.map((x, i) => `<label class="ftopic"><input type="checkbox" name="topic${i}"> ${esc(x)}</label>`).join("");
     return `<footer class="mainfoot" role="contentinfo" aria-label="${esc(f.labels.footer)}">
-${mark}<p class="ftag">${esc(f.tagline)}</p><div class="fcols">${cols}</div>
-<div class="frow"><section class="fcol"><h3>${esc(f.payments.title)}</h3><ul class="fpays">${pay}</ul></section>
-<section class="fcol"><h3>${esc(f.labels.social)}</h3><ul>${social}</ul></section>
-<section class="fcol"><h3>${esc(f.labels.download)}</h3><ul>${f.download.map((d) => `<li><a href="/download#${esc(d.id)}">${esc(d.label)}</a></li>`).join("")}</ul></section>
-<div class="fnews" role="group" aria-labelledby="fnewsTitle"><h3 id="fnewsTitle"><span class="fname">${esc(n.name)}</span> <span class="fplain">(${esc(n.plain)})</span></h3><p class="fnews-title">${esc(n.title)}</p><p>${esc(n.text)}</p>${emailBox ? emailBox(n.email) : ""}
+${mark}<p class="ftag">${esc(f.tagline)}</p><div class="fbody"><div class="fcols">${cols}
+<section class="fcol" data-span="1"><h3>${esc(f.payments.title)}</h3><ul class="fpays">${pay}</ul></section>
+<section class="fcol" data-span="1"><h3>${esc(f.labels.social)}</h3><ul>${social}</ul></section>
+<section class="fcol" data-span="1"><h3>${esc(f.labels.download)}</h3><ul>${f.download.map((d) => `<li><a href="/download#${esc(d.id)}">${esc(d.label)}</a></li>`).join("")}</ul></section></div>
+<div class="fnews" role="group" aria-labelledby="fnewsTitle"><div class="fnews-text"><h3 id="fnewsTitle"><span class="fname">${esc(n.name)}</span> <span class="fplain">(${esc(n.plain)})</span></h3><p class="fnews-title">${esc(n.title)}</p><p>${esc(n.text)}</p></div><div class="fnews-form">${emailBox ? emailBox(n.email) : ""}
 <fieldset><legend>${esc(f.labels.topics)}</legend>${topics}</fieldset><label class="fconsent"><input type="checkbox" required> <span>${esc(n.consent)}</span></label>
-<button type="button" data-act="footer:news"${emailBox ? ` data-needs-email="${FOOTER_EMAIL_ID}" disabled` : ""}>${esc(n.button)}</button><p class="fnote">${esc(n.note)}</p></div></div>
+<button type="button" data-act="footer:news"${emailBox ? ` data-needs-email="${FOOTER_EMAIL_ID}" disabled` : ""}>${esc(n.button)}</button><p class="fnote">${esc(n.note)}</p></div></div></div>
 <div class="flegal"><p class="fcopy">${esc(f.legal.copyright)}</p><ul>${f.legal.links.map(link).join("")}</ul></div></footer>`;
 }
 const shortFooterHtml = (now, tz) => `<footer class="shortfoot" role="contentinfo"><p>${shortFooter(now, tz)}</p></footer>`;

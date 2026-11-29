@@ -4,8 +4,8 @@ import { plainOf } from "./names.js";
  *  time zone, language and payment methods follow the country pack. Translations are DRAFTS pending native-speaker review. */
 export interface Pack { code: string; name: string; currency: string; tz: string; languages: string[]; providers: string[]; card_networks: string[]; wallets: string[] }
 export interface Item { id: string; label: string; href: string; brand?: boolean; plain?: string }
-/** `span` is how many grid tracks the column takes: a list longer than PER_COLUMN links flows into more sub-columns, so no column
- *  runs much taller than the others and no space is left empty. Every future column or item follows the same rule. */
+/** `span` marks a list longer than PER_COLUMN links: it may continue into the next column, while a short list always stays
+ *  together. All lists flow through balanced columns, so they end level and no space is left empty. Every future column follows. */
 export interface Column { id: string; title: string; items: Item[]; span: number }
 /** The tallest a footer list may run before it wraps into another sub-column (owner, 9 November 2026: even display, no empty space). */
 export const PER_COLUMN = 6;
@@ -13,15 +13,15 @@ export const spanFor = (items: number): number => Math.max(1, Math.min(3, Math.c
 
 const T: Record<string, Record<string, string>> = {
   en: { products: "Products", solutions: "Solutions", developers: "Developers", enterprise: "Enterprise & Partners", company: "Company", resources: "Resources", support: "Support",
-    social: "Follow us", download: "Download", payments: "Payment methods", pricing: "Pricing", merchants: "Merchants & Retail", suppliers: "Suppliers & Marketplace",  currency: "Currency & Crypto", cards: "Business Cards & Spend", entItem: "Enterprise", integrations: "Custom Integrations", partners: "Partner Program", agents: "Become an Agent",
+    social: "Follow Us", download: "Download", payments: "Payment Methods", pricing: "Pricing", merchants: "Merchants & Retail", suppliers: "Suppliers & Marketplace",  currency: "Currency & Crypto", cards: "Business Cards & Spend", entItem: "Enterprise", integrations: "Custom Integrations", partners: "Partner Program", agents: "Become an Agent",
     about: "About Us", leadership: "Leadership", careers: "Careers", newsroom: "Newsroom", investors: "Investors", contact: "Contact", how: "How It Works", trust: "Security & Trust", roadmap: "Roadmap",
     blog: "Blog", brand: "Brand Kit", help: "Help Center", vuln: "Report a Vulnerability",
-    appstore: "App Store", gplay: "Google Play", pwa: "Install web app", terms: "Terms", privacy: "Privacy", cookies: "Cookies", compliance: "Compliance & Licenses", accessibility: "Accessibility",
+    appstore: "App Store", gplay: "Google Play", pwa: "Install Web App", terms: "Terms", privacy: "Privacy", cookies: "Cookies", compliance: "Compliance & Licenses", accessibility: "Accessibility",
     language: "Language", region: "Region", tagline: "Run it all. Anywhere. Nonstop.", nlTitle: "Stay in the loop",
     individuals: "Individuals & Freelancers", companies: "Companies", organisations: "Organisations & Non-profits", logoHome: "LynkOmni home",
-    move: "Move & protect",
-    people: "People & service",
-    work: "Work & records",
+    move: "Move & Protect",
+    people: "People & Service",
+    work: "Work & Records",
     nlText: "Product updates, merchant tips and LynkOmni news.", nlEmail: "Email address", nlConsent: "I agree to receive LynkOmni emails and understand I can unsubscribe at any time.",
     pm_bank_transfer: "Bank transfer", pm_qr: "QR payment", pm_crypto: "Crypto", follow: "Follow LynkOmni", nlTopics: "Topics", footerLabel: "LynkOmni site links", nlButton: "Subscribe", nlNote: "We will send a confirmation email first. You are not subscribed until you confirm.", tProduct: "Product updates", tMerchant: "Merchant tips", tDev: "Developer updates", tCompany: "Company news" },
   fr: { products: "Produits", solutions: "Solutions", developers: "Développeurs", enterprise: "Entreprises et partenaires", company: "Entreprise", resources: "Ressources", support: "Assistance",
@@ -136,14 +136,16 @@ export function mainFooterHtml(f: ReturnType<typeof buildFooter>, esc: (s: strin
   const pay = f.payments.options.map((o) => `<li class="fpay"><span class="ic" aria-hidden="true">${icon(o.icon)}</span>${esc(o.label)}</li>`).join("");
   const n = f.newsletter;
   const topics = n.topics.map((x, i) => `<label class="ftopic"><input type="checkbox" name="topic${i}"> ${esc(x)}</label>`).join("");
+  // Every list flows into balanced columns beside the newsletter, so the columns end level and nothing is left empty (owner,
+  // 29 November 2026); on a narrow footer the newsletter goes below and the lists keep as many columns as fit.
   return `<footer class="mainfoot" role="contentinfo" aria-label="${esc(f.labels.footer)}">
-${mark}<p class="ftag">${esc(f.tagline)}</p><div class="fcols">${cols}</div>
-<div class="frow"><section class="fcol"><h3>${esc(f.payments.title)}</h3><ul class="fpays">${pay}</ul></section>
-<section class="fcol"><h3>${esc(f.labels.social)}</h3><ul>${social}</ul></section>
-<section class="fcol"><h3>${esc(f.labels.download)}</h3><ul>${f.download.map((d) => `<li><a href="/download#${esc(d.id)}">${esc(d.label)}</a></li>`).join("")}</ul></section>
-<div class="fnews" role="group" aria-labelledby="fnewsTitle"><h3 id="fnewsTitle"><span class="fname">${esc(n.name)}</span> <span class="fplain">(${esc(n.plain)})</span></h3><p class="fnews-title">${esc(n.title)}</p><p>${esc(n.text)}</p>${emailBox ? emailBox(n.email) : ""}
+${mark}<p class="ftag">${esc(f.tagline)}</p><div class="fbody"><div class="fcols">${cols}
+<section class="fcol" data-span="1"><h3>${esc(f.payments.title)}</h3><ul class="fpays">${pay}</ul></section>
+<section class="fcol" data-span="1"><h3>${esc(f.labels.social)}</h3><ul>${social}</ul></section>
+<section class="fcol" data-span="1"><h3>${esc(f.labels.download)}</h3><ul>${f.download.map((d) => `<li><a href="/download#${esc(d.id)}">${esc(d.label)}</a></li>`).join("")}</ul></section></div>
+<div class="fnews" role="group" aria-labelledby="fnewsTitle"><div class="fnews-text"><h3 id="fnewsTitle"><span class="fname">${esc(n.name)}</span> <span class="fplain">(${esc(n.plain)})</span></h3><p class="fnews-title">${esc(n.title)}</p><p>${esc(n.text)}</p></div><div class="fnews-form">${emailBox ? emailBox(n.email) : ""}
 <fieldset><legend>${esc(f.labels.topics)}</legend>${topics}</fieldset><label class="fconsent"><input type="checkbox" required> <span>${esc(n.consent)}</span></label>
-<button type="button" data-act="footer:news"${emailBox ? ` data-needs-email="${FOOTER_EMAIL_ID}" disabled` : ""}>${esc(n.button)}</button><p class="fnote">${esc(n.note)}</p></div></div>
+<button type="button" data-act="footer:news"${emailBox ? ` data-needs-email="${FOOTER_EMAIL_ID}" disabled` : ""}>${esc(n.button)}</button><p class="fnote">${esc(n.note)}</p></div></div></div>
 <div class="flegal"><p class="fcopy">${esc(f.legal.copyright)}</p><ul>${f.legal.links.map(link).join("")}</ul></div></footer>`;
 }
 /** The short footer inside apps (section 26 C): one line, the fixed copyright text with the year in the viewer's time zone. */

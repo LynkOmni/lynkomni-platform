@@ -6,9 +6,9 @@
  "ft_company": "Company",
  "ft_resources": "Resources",
  "ft_support": "Support",
- "ft_social": "Follow us",
+ "ft_social": "Follow Us",
  "ft_download": "Download",
- "ft_payments": "Payment methods",
+ "ft_payments": "Payment Methods",
  "ft_pricing": "Pricing",
  "ft_merchants": "Merchants & Retail",
  "ft_suppliers": "Suppliers & Marketplace",
@@ -33,7 +33,7 @@
  "ft_vuln": "Report a Vulnerability",
  "ft_appstore": "App Store",
  "ft_gplay": "Google Play",
- "ft_pwa": "Install web app",
+ "ft_pwa": "Install Web App",
  "ft_terms": "Terms",
  "ft_privacy": "Privacy",
  "ft_cookies": "Cookies",
@@ -62,7 +62,7 @@
  "ft_companies": "Companies",
  "ft_organisations": "Organisations & Non-profits",
  "ft_logoHome": "LynkOmni home",
- "ft_move": "Move & protect",
- "ft_people": "People & service",
- "ft_work": "Work & records"
+ "ft_move": "Move & Protect",
+ "ft_people": "People & Service",
+ "ft_work": "Work & Records"
 }

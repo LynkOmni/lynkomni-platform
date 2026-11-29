@@ -1,5 +1,6 @@
-/* The website lynkomni.com (build section 5; ts/src/site.ts, movement in ts/src/sitemotion.ts). Design tokens only: light for
-   reading, deep dark showcase sections (class "dark" takes the dark token set) lit in LynkOmni violet. Logical properties so
+/* The website lynkomni.com (build section 5; ts/src/site.ts, movement in ts/src/sitemotion.ts). Design tokens only, one theme at a
+   time (owner, 29 November 2026): the light theme is light all through and the dark theme dark all through; showcase sections are
+   set apart by the theme's own soft violet and blue tints, never by switching to the other theme. Logical properties so
    right-to-left mirrors; text wraps in every language; no letter spacing (some scripts must never be spaced); every movement stops
    under reduced motion and in Lite mode (.ws-still). */
 .ws-page { overflow-wrap: anywhere; display: flex; flex-direction: column; min-block-size: 100%; background: var(--bg-base); color: var(--text-primary); font: 16px/1.6 var(--font-body); }
@@ -8,7 +9,7 @@
 .ws-skip:focus { inset-block-start: 8px; }
 
 /* Values each drawn item sets for itself (angle, delay, height, width, order); these are the defaults */
-.ws-page { --a: 0deg; --d: 0s; --h: 0%; --w: 0%; --i: 0; --x: 50%; --y: 50%; --r: 0%; }
+.ws-page { --a: 0deg; --d: 0s; --h: 0%; --w: 0%; --i: 0; }
 
 /* Header: glassy, sticky, the mega menu in columns */
 .ws-head { position: sticky; inset-block-start: 0; z-index: 6; background: color-mix(in srgb, var(--bg-surface) 86%, transparent); backdrop-filter: blur(14px); border-block-end: 1px solid var(--border-subtle); }
@@ -30,7 +31,8 @@
 .ws-plain { display: block; font-size: 13px; font-weight: 400; color: var(--text-secondary); overflow-wrap: anywhere; }
 .ws-mark, .ws-mmark { display: inline-grid; place-items: center; flex: none; inline-size: 36px; block-size: 36px; border-radius: var(--radius-control); background: var(--brand-subtle); color: var(--brand-ink); }
 .ws-mark svg, .ws-mmark svg { inline-size: 20px; block-size: 20px; }
-.ws-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-inline-start: auto; }
+.ws-tools { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; order: 3; }
+.ws-nav .ws-navopen { display: none; }
 .ws-primary, .ws-ghost, .ws-menubtn, .ws-round { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-block-size: 44px; padding: 0 18px; border-radius: var(--radius-control); font: 600 15px var(--font-body); text-decoration: none; cursor: pointer; transition: transform .15s ease, box-shadow .2s ease, background .2s ease; }
 .ws-primary { background: var(--brand-primary); color: var(--on-brand); border: 1px solid var(--brand-primary); box-shadow: 0 10px 30px -12px var(--brand-glow); }
 .ws-primary:hover { background: var(--brand-hover); transform: translateY(-1px); box-shadow: 0 16px 36px -14px var(--brand-glow); }
@@ -56,11 +58,11 @@
 .ws-plainline { margin: 0; font: 600 clamp(18px, 2.4vw, 26px) var(--font-heading); color: var(--text-secondary); }
 
 /* Dark showcase sections and their light */
-.ws-show { background: var(--bg-base); color: var(--text-primary); isolation: isolate; }
+.ws-show { background: linear-gradient(180deg, var(--bg-subtle), var(--bg-base)); color: var(--text-primary); isolation: isolate; border-block: 1px solid var(--border-subtle); }
 .ws-show .ws-lead, .ws-show .ws-note { color: var(--text-secondary); }
 .ws-glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; background-size: 140% 140%;
-  background: radial-gradient(40% 50% at 20% 20%, var(--brand-glow), transparent 70%), radial-gradient(35% 45% at 85% 30%, color-mix(in srgb, var(--accent-hub) 45%, transparent), transparent 70%), radial-gradient(30% 40% at 60% 90%, color-mix(in srgb, var(--brand-primary) 35%, transparent), transparent 70%);
-  opacity: .55; animation: ws-drift 18s ease-in-out infinite alternate; }
+  background: radial-gradient(40% 50% at 20% 20%, var(--brand-subtle), transparent 70%), radial-gradient(35% 45% at 85% 30%, color-mix(in srgb, var(--accent-hub) 18%, transparent), transparent 70%), radial-gradient(30% 40% at 60% 90%, color-mix(in srgb, var(--brand-primary) 14%, transparent), transparent 70%);
+  opacity: .7; animation: ws-drift 18s ease-in-out infinite alternate; }
 @keyframes ws-drift { from { background-position: 0% 0%; } to { background-position: 100% 60%; } }
 
 /* Hero */
@@ -71,28 +73,30 @@
 .ws-meaning strong { color: var(--text-primary); }
 
 /* Linking everything: the network */
-.ws-net { position: relative; inline-size: min(100%, 520px); aspect-ratio: 1; margin-inline: auto; }
+.ws-net { position: relative; inline-size: min(100%, 520px); aspect-ratio: 1; margin-inline: auto; container-type: inline-size; }
 .ws-ring { position: absolute; inset: 50% auto auto 50%; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--brand-primary) 45%, transparent); transform: translate(-50%, -50%); }
-.ws-ring-in { inline-size: 62%; block-size: 62%; animation: ws-spin 90s linear infinite; }
-.ws-ring-out { inline-size: 88%; block-size: 88%; animation: ws-spin 140s linear infinite reverse; }
-@keyframes ws-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.ws-ring-in { inline-size: 62%; block-size: 62%; } .ws-ring-out { inline-size: 88%; block-size: 88%; }
+/* Each mark sits at the centre and is carried out to its ring and round it: the inner ring turns one way, the outer the other.
+   Both stop while the network is pointed at or focused, and under reduced motion and in Lite mode they rest in place. */
 .ws-nodes { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
-.ws-node { position: absolute; inset-inline-start: var(--x); inset-block-start: var(--y); inline-size: 0; block-size: 0; }
+.ws-node, .ws-spokes i { position: absolute; top: 50%; left: 50%;   /* a drawing, not text: the same in both directions */ --rad: 31cqi; --turn: 1turn; }
+.ws-node.ws-out, .ws-spokes i.ws-out { --rad: 44cqi; --turn: -1turn; }
+.ws-node { inline-size: 0; block-size: 0; transform: rotate(var(--a)) translateX(var(--rad)) rotate(calc(-1 * var(--a))); animation: ws-orbit 70s linear infinite; }
+.ws-node.ws-out { animation-duration: 110s; }
+@keyframes ws-orbit { to { transform: rotate(calc(var(--a) + var(--turn))) translateX(var(--rad)) rotate(calc(-1 * var(--a) - var(--turn))); } }
 .ws-spokes { position: absolute; inset: 0; }
-.ws-spokes i { position: absolute; inset-inline-start: 50%; inset-block-start: 50%; block-size: 1px; inline-size: var(--r); transform-origin: 0 0; transform: rotate(var(--a));
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand-primary) 55%, transparent)); background-size: 200% 100%; animation: ws-pulse 3.2s linear infinite; animation-delay: var(--d); }
-.ws-spokes i.out { opacity: .6; }
-[dir="rtl"] .ws-spokes i { transform-origin: 100% 0; transform: rotate(calc(-1 * var(--a))); }
-@keyframes ws-pulse { from { background-position: 100% 0; } to { background-position: -100% 0; } }
-.ws-nlink { position: absolute; inset-block-start: 0; inset-inline-start: 0; transform: translate(-50%, -50%); display: grid; place-items: center; inline-size: 46px; block-size: 46px; border-radius: var(--radius-pill);
+.ws-spokes i { block-size: 1px; inline-size: var(--rad); transform-origin: 0 0; transform: rotate(var(--a)); animation: ws-sweep 70s linear infinite;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand-primary) 50%, transparent)); }
+.ws-spokes i.ws-out { animation-duration: 110s; opacity: .55; }
+@keyframes ws-sweep { to { transform: rotate(calc(var(--a) + var(--turn))); } }
+.ws-net:hover .ws-node, .ws-net:focus-within .ws-node, .ws-net:hover .ws-spokes i, .ws-net:focus-within .ws-spokes i { animation-play-state: paused; }
+.ws-nlink { position: absolute; top: 0; left: 0; transform: translate(-50%, -50%); display: grid; place-items: center; inline-size: 46px; block-size: 46px; border-radius: var(--radius-pill);
   background: var(--bg-surface); color: var(--brand-ink); border: 1px solid var(--border-subtle); box-shadow: 0 10px 24px -12px var(--brand-glow); transition: transform .2s ease; }
-[dir="rtl"] .ws-nlink { transform: translate(50%, -50%); }
 .ws-out .ws-nlink { inline-size: 40px; block-size: 40px; }
 .ws-nlink:hover, .ws-nlink:focus-visible { transform: translate(-50%, -50%) scale(1.15); }
-[dir="rtl"] .ws-nlink:hover, [dir="rtl"] .ws-nlink:focus-visible { transform: translate(50%, -50%) scale(1.15); }
 .ws-nmark { display: grid; place-items: center; } .ws-nmark svg { inline-size: 20px; block-size: 20px; }
 .ws-core { position: absolute; inset: 50% auto auto 50%; inline-size: 26%; aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; place-items: center; border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--brand-primary) 30%, transparent), transparent 70%); animation: ws-breathe 4s ease-in-out infinite; }
+  background: radial-gradient(circle, var(--brand-subtle), transparent 70%); animation: ws-breathe 4s ease-in-out infinite; }
 .ws-core svg { inline-size: 64%; block-size: auto; }
 @keyframes ws-breathe { 50% { box-shadow: 0 0 60px 10px var(--brand-glow); } }
 
@@ -126,11 +130,16 @@
 .ws-count { font: 800 clamp(44px, 7vw, 76px)/1 var(--font-heading); color: var(--brand-ink); font-variant-numeric: tabular-nums; }
 .ws-counts span { color: var(--text-secondary); }
 
-/* Slider of the menu groups */
-.ws-sliderbtns { display: flex; align-items: center; gap: 8px; margin: 0; }
-.ws-slider { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.ws-pageno { font: 600 14px var(--font-body); color: var(--text-secondary); min-inline-size: 48px; text-align: center; font-variant-numeric: tabular-nums; }
-.ws-slide { display: flex; animation: ws-swap .5s both; min-inline-size: 0; flex-direction: column; gap: 12px; padding: 22px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); box-shadow: 0 20px 40px -32px color-mix(in srgb, var(--text-primary) 50%, transparent); }
+/* Every product group as a card, packed into balanced columns so no card is stretched and no space is left empty */
+.ws-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+.ws-gcol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; min-inline-size: 0; }
+[data-columns="1"] .ws-groups { grid-template-columns: minmax(0, 1fr); }
+.ws-filltile { flex: 1; background: linear-gradient(160deg, var(--brand-subtle), var(--bg-surface)); }
+.ws-filltile .ws-pic { flex: 1; display: grid; place-items: center; min-block-size: 96px; } .ws-filltile .ws-pic svg { max-inline-size: 100%; max-block-size: 220px; block-size: 100%; }
+.ws-filltile .ws-emblem svg { inline-size: 96px; block-size: 96px; }
+.ws-slide .ws-filltile a.ws-ghost, .ws-filltile a.ws-ghost { align-self: flex-start; display: inline-flex; padding: 0 18px; border: 1px solid var(--border-input); background: var(--bg-surface); }
+.ws-filltile p { margin: 0; color: var(--text-secondary); }
+.ws-slide { display: flex; flex-direction: column; gap: 12px; padding: 22px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); box-shadow: 0 20px 40px -32px color-mix(in srgb, var(--text-primary) 50%, transparent); }
 .ws-slide h3 { margin: 0; font: 700 18px var(--font-heading); }
 .ws-slide ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .ws-slide a { display: flex; align-items: center; gap: 10px; min-block-size: 44px; padding: 4px 6px; border-radius: var(--radius-small); color: var(--text-primary); text-decoration: none; }
@@ -161,6 +170,9 @@
 .ws-tier { display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); transition: transform .2s ease, box-shadow .2s ease; }
 .ws-tier:hover { transform: translateY(-3px); box-shadow: 0 24px 48px -30px var(--brand-glow); border-color: var(--brand-primary); }
 .ws-tier h3 { margin: 0; font: 700 18px var(--font-heading); }
+.ws-tier.best { border: 2px solid var(--brand-primary); box-shadow: 0 24px 48px -30px var(--brand-glow); }
+.ws-best { align-self: flex-start; display: inline-flex; padding: 2px 10px; border-radius: var(--radius-pill); background: var(--brand-primary); color: var(--on-brand); font: 600 12px var(--font-body); }
+.ws-ptable th .ws-best { margin-inline-start: 6px; vertical-align: middle; }
 .ws-price { margin: 0; font: 800 26px var(--font-heading); }
 .ws-tier .ws-primary, .ws-tier .ws-ghost { margin-block-start: auto; }
 .ws-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
@@ -216,9 +228,12 @@
 [data-columns="1"] .ws-nav { display: none; flex-basis: 100%; flex-direction: column; align-items: stretch; }
 [data-columns="1"] .ws-nav.open { display: flex; }
 [data-columns="1"] .ws-mega { position: static; inline-size: auto; max-block-size: none; box-shadow: none; grid-template-columns: 1fr; }
-[data-columns="1"] .ws-tools { inline-size: 100%; margin-inline-start: 0; }
+[data-columns="1"] .ws-nav { order: 4; }
+[data-columns="1"] .ws-toolopen, [data-columns="1"] .ws-globe > span:last-child { display: none; }
+[data-columns="1"] .ws-globe { inline-size: 44px; padding: 0; }
+[data-columns="1"] .ws-nav .ws-navopen { display: inline-flex; margin-block-start: 8px; }
 [data-columns="1"] .ws-wrap, [data-columns="1"] .ws-meaning { padding-inline: 16px; }
-[data-columns="1"] .ws-herogrid, [data-columns="1"] .ws-split, [data-columns="1"] .ws-slider { grid-template-columns: 1fr; }
+[data-columns="1"] .ws-herogrid, [data-columns="1"] .ws-split { grid-template-columns: 1fr; }
 [data-columns="1"] .ws-dev-computer .ws-glass { inline-size: min(300px, 80vw); block-size: 210px; }
 [data-columns="1"] .ws-dev-tablet .ws-glass { inline-size: 240px; block-size: 320px; }
 [data-columns="1"] .ws-barrow { grid-template-columns: 1fr auto; } [data-columns="1"] .ws-barrow .ws-meter { grid-column: 1 / -1; grid-row: 2; }

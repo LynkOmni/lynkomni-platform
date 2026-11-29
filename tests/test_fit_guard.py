@@ -153,6 +153,26 @@ SPACE = """() => {
     const nr = n.getBoundingClientRect(), ir = id.getBoundingClientRect();
     if (ir.top < nr.bottom - 2 && ir.left >= nr.right - 1) bad.add('name and LynkOmni ID run together on one line');
   }
+  // No empty space (owner, 29 November 2026): a box (a border or a filled background) set beside a taller one in a row is never
+  // stretched to match it with a large blank area under its own content; pack the boxes in balanced columns instead.
+  const boxy = (e) => { const c = getComputedStyle(e); return parseFloat(c.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)|transparent/.test(c.backgroundColor); };
+  const contentBottom = (el) => { let bottom = -Infinity; const take = (q) => { if (q.height > 0) bottom = Math.max(bottom, q.bottom); };
+    el.querySelectorAll('a, button, label, input, select, textarea, svg, img, canvas, video').forEach((x) => { if (shown(x)) take(x.getBoundingClientRect()); });
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); while (w.nextNode()) { if (!(w.currentNode.textContent || '').trim()) continue; const r = document.createRange(); r.selectNodeContents(w.currentNode); [...r.getClientRects()].forEach(take); }
+    return bottom; };
+  for (const parent of document.querySelectorAll('#screen *, #display *, .lscreen *')) {
+    const pc = getComputedStyle(parent);
+    if (!(pc.display.includes('grid') || (pc.display.includes('flex') && pc.flexDirection.startsWith('row'))) || !shown(parent) || parent.closest('.panel, svg')) continue;
+    const kids = [...parent.children].filter((c) => shown(c) && boxy(c));
+    if (kids.length < 2) continue;
+    for (const k of kids) {
+      const r = k.getBoundingClientRect(), sc = scale(k); if (r.height / sc < 120) continue;
+      const same = kids.filter((o) => o !== k && Math.abs(o.getBoundingClientRect().top - r.top) < 4);
+      const cb = contentBottom(k); if (!same.length || cb === -Infinity) continue;
+      const empty = (r.bottom - (parseFloat(getComputedStyle(k).paddingBottom) || 0) - cb) / sc;
+      if (empty > 96 && same.some((o) => contentBottom(o) - o.getBoundingClientRect().top > cb - r.top + 96 * sc)) bad.add('empty space in a stretched box (' + Math.round(empty) + ' px): ' + name(k));
+    }
+  }
   return [...bad];
 }"""
 
