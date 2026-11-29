@@ -168,7 +168,8 @@ SPACE = """() => {
   for (const parent of document.querySelectorAll('#screen *, #display *, .lscreen *')) {
     const pc = getComputedStyle(parent);
     if (!(pc.display.includes('grid') || (pc.display.includes('flex') && pc.flexDirection.startsWith('row'))) || !shown(parent) || parent.closest('.panel, svg')) continue;
-    const kids = [...parent.children].filter((c) => shown(c) && boxy(c));
+    // side bars and rails run the full height beside the page on purpose: they are frames, not boxes of content
+    const kids = [...parent.children].filter((c) => shown(c) && boxy(c) && !c.matches('nav, aside, header, footer, [role="navigation"]') && !c.querySelector(':scope > nav, :scope > [role="navigation"]'));
     if (kids.length < 2) continue;
     for (const k of kids) {
       const r = k.getBoundingClientRect(), sc = scale(k); if (r.height / sc < 120) continue;
