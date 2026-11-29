@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.135.1 (2026-11-29)
+- The newsletter box in the main footer no longer has empty space beside the sign-up form: a new LynkLetter picture (an open envelope with a letter showing a small rising chart, beside a bell) fills the text side down to the bottom of the form, in the page's own light or dark theme. On a phone it sits between the words and the form. It appears on every page with the main footer (the website, the browser and account sites, the owner's computer view).
+
 ## v0.135.0 (2026-11-29)
 The owner's review of the website, fixed across the ecosystem.
 - One theme at a time: the website no longer mixes dark sections into the light theme. In the light theme everything is light, in the dark theme everything is dark, with the same design; showcase sections use the theme's own soft violet and blue tints. This is now a rule for every screen.

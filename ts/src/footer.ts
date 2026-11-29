@@ -126,8 +126,13 @@ export function buildFooter(o: { now: Date; pack: Pack | null; lang: string; wor
  *  `icon` draws a LynkOmni icon by id; `logo` holds the logo artwork for the light and the dark theme. */
 /** emailBox is the newsletter's email field, drawn by the shared email part (ts/src/emailfield.ts emailFieldHtml with id
  *  FOOTER_EMAIL_ID; section 4C point 1): the footer never draws its own field. Subscribe stays off until the address is right. */
+/** The LynkLetter picture for the newsletter box (visuals spot-newsletter in both themes), when the page carries it. */
+export const newsArt = (data: { pictures?: { newsLight?: string; newsDark?: string } }): { light: string; dark: string } | undefined =>
+  (data.pictures?.newsLight && data.pictures.newsDark ? { light: data.pictures.newsLight, dark: data.pictures.newsDark } : undefined);
 export const FOOTER_EMAIL_ID = "fnewsEmail";
-export function mainFooterHtml(f: ReturnType<typeof buildFooter>, esc: (s: string) => string, icon: (id: string) => string, logo?: { light: string; dark: string }, emailBox?: (label: string) => string): string {
+/** art: the LynkLetter picture (visuals spot-newsletter, both themes); it fills the newsletter box beside the sign-up form, so the
+ *  box has no empty space (owner, 29 November 2026). */
+export function mainFooterHtml(f: ReturnType<typeof buildFooter>, esc: (s: string) => string, icon: (id: string) => string, logo?: { light: string; dark: string }, emailBox?: (label: string) => string, art?: { light: string; dark: string }): string {
   const link = (i: Item): string => `<li><a href="${esc(i.href)}">${i.plain ? `<span class="fname">${esc(i.label)}</span> <span class="fplain">(${esc(i.plain)})</span>` : esc(i.label)}</a></li>`;
   const cols = f.columns.map((c) => `<section class="fcol" data-span="${c.span}" style="--span:${c.span}"><h3>${esc(c.title)}</h3><ul>${c.items.map(link).join("")}</ul></section>`).join("");
   const mark = logo ? `<a class="flogo" href="/" aria-label="${esc(f.labels.home)}"><span class="on-light">${logo.light}</span><span class="on-dark">${logo.dark}</span></a>` : "";
@@ -143,7 +148,7 @@ ${mark}<p class="ftag">${esc(f.tagline)}</p><div class="fbody"><div class="fcols
 <section class="fcol" data-span="1"><h3>${esc(f.payments.title)}</h3><ul class="fpays">${pay}</ul></section>
 <section class="fcol" data-span="1"><h3>${esc(f.labels.social)}</h3><ul>${social}</ul></section>
 <section class="fcol" data-span="1"><h3>${esc(f.labels.download)}</h3><ul>${f.download.map((d) => `<li><a href="/download#${esc(d.id)}">${esc(d.label)}</a></li>`).join("")}</ul></section></div>
-<div class="fnews" role="group" aria-labelledby="fnewsTitle"><div class="fnews-text"><h3 id="fnewsTitle"><span class="fname">${esc(n.name)}</span> <span class="fplain">(${esc(n.plain)})</span></h3><p class="fnews-title">${esc(n.title)}</p><p>${esc(n.text)}</p></div><div class="fnews-form">${emailBox ? emailBox(n.email) : ""}
+<div class="fnews" role="group" aria-labelledby="fnewsTitle"><div class="fnews-text"><h3 id="fnewsTitle"><span class="fname">${esc(n.name)}</span> <span class="fplain">(${esc(n.plain)})</span></h3><p class="fnews-title">${esc(n.title)}</p><p>${esc(n.text)}</p>${art ? `<span class="fart" aria-hidden="true"><span class="on-light">${art.light}</span><span class="on-dark">${art.dark}</span></span>` : ""}</div><div class="fnews-form">${emailBox ? emailBox(n.email) : ""}
 <fieldset><legend>${esc(f.labels.topics)}</legend>${topics}</fieldset><label class="fconsent"><input type="checkbox" required> <span>${esc(n.consent)}</span></label>
 <button type="button" data-act="footer:news"${emailBox ? ` data-needs-email="${FOOTER_EMAIL_ID}" disabled` : ""}>${esc(n.button)}</button><p class="fnote">${esc(n.note)}</p></div></div></div>
 <div class="flegal"><p class="fcopy">${esc(f.legal.copyright)}</p><ul>${f.legal.links.map(link).join("")}</ul></div></footer>`;

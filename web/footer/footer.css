@@ -24,6 +24,16 @@
 .fbody { display: flex; flex-direction: column; gap: 28px; }
 .fbody .fnews { order: -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px 32px; align-items: start; }
 .fnews-text, .fnews-form { min-inline-size: 0; }
+/* the LynkLetter picture fills the text side of the box down to the bottom of the form, in the page's own theme */
+.fbody .fnews { align-items: stretch; }
+.fnews-text { display: flex; flex-direction: column; }
+.fart { flex: 1; display: flex; align-items: center; justify-content: center; min-block-size: 120px; margin-block-start: 8px; }
+.fart > span { display: flex; inline-size: 100%; block-size: 100%; justify-content: center; }
+.fart svg { inline-size: auto; block-size: 100%; max-block-size: 240px; max-inline-size: 100%; }
+.mainfoot .fart .on-dark, .dark .mainfoot .fart .on-light { display: none; }
+.dark .mainfoot .fart .on-dark { display: flex; }
+@media (prefers-color-scheme: dark) { :root:not(.light) .mainfoot:not(.light *) .fart .on-light { display: none; } :root:not(.light) .mainfoot:not(.light *) .fart .on-dark { display: flex; } }
+@container (max-width: 640px) { .fart { min-block-size: 0; max-block-size: 160px; } }
 .fnews-form fieldset { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .fcols { columns: 150px; column-gap: 24px; }
 .fcol { margin-block-end: 20px; }

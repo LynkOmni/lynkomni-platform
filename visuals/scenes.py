@@ -446,6 +446,20 @@ def _noresults(p):
     return wrap(p, b, 1)
 
 
+@scene("newsletter")
+def _newsletter(p):
+    """LynkLetter (the newsletter): an open envelope with a letter rising out of it, the letter holding a small rising chart and
+    text lines (product updates and tips), with a bell and sparkles for news that arrives only when asked."""
+    letter = (rr(108, 46, 104, 112, 8, p.surface) + rr(108, 46, 104, 22, 8, p.accent_soft) +
+              path("M122 86h56M122 100h76M122 114h64", stroke=p.ink2, stroke_width=2.5) +
+              path("M124 144l18-14 14 8 22-20", stroke=p.accent_ink, stroke_width=3) + circ(178, 118, 4, p.accent, stroke="none"))
+    env = (path("M84 132l76 48 76-48V196H84Z", p.accent_soft) + path("M84 196l60-40M236 196l-60-40", stroke=p.ink2, stroke_width=2) +
+           path("M84 132l76 48 76-48", stroke=p.ink, stroke_width=2.5))
+    bell = (path("M256 74a14 14 0 0 1 28 0v12l6 8h-40l6-8Z", p.accent) + circ(270, 98, 4, p.accent, stroke="none"))
+    b = letter + env + bell + sparkle(70, 84, 9, p.accent) + sparkle(250, 150, 7, p.accent) + circ(62, 150, 5, p.accent_soft)
+    return wrap(p, b, 2)
+
+
 @scene("success")
 def _success(p):
     conf = (rr(80, 62, 10, 10, 2, p.accent, stroke="none", transform="rotate(20 85 67)") + circ(246, 70, 5, p.warn_bg, stroke=p.warn, stroke_width=2) +
