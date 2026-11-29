@@ -1,0 +1,97 @@
+/** The website lynkomni.com (build section 5, step 1; catalog/site.v1.json), shown in a computer's browser or on a phone. Every page
+ *  is drawn by the shared website part (ts/src/site.ts) from the registers: this file holds only the window, the panel and the
+ *  address the visitor is on. Links move between pages inside the window; Open LynkOmni leaves for the app, which has its own emulators. */
+import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
+import { layoutFor } from "../../../ts/src/interfaces.js";
+import { applyLayout, turnedShape } from "../../../ts/src/turn.js";
+import { DEVICES } from "../../../ts/src/interfaces.generated.js";
+import { Country, EventLog, Words, applyRoot, esc, fitToWidth, pageWaiting, panelChange, panelHtml, stateButtons } from "../../../ts/src/emulator.js";
+import type { Build, PanelState } from "../../../ts/src/emulator.js";
+import { brandMark } from "../../../ts/src/brand.js";
+import { PageWait } from "../../../ts/src/placeholder.js";
+import { watchNames } from "../../../ts/src/names.js";
+import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
+import { buildFooter, mainFooterHtml, FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
+import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
+import { markFor } from "../../../ts/src/brand.js";
+import { SITE_ORIGIN, addressIn, pageFacts, siteHeaderHtml, sitePageHtml, titleOf } from "../../../ts/src/site.js";
+import type { SiteData, SiteLook } from "../../../ts/src/site.js";
+
+declare const DATA: Build & { site: SiteData };
+const PAGES = ["/", "/pricing", "/pos", "/accounting", "/mpay", "/motion", "/motion/land", "/vcard", "/about"] as const;
+const S: PanelState & { path: string; shown: "computer" | "phone"; menu: boolean; notified: string[] } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", path: "/", shown: "computer", menu: false, notified: [] };
+const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
+const C = new Country(DATA, () => S.country, () => S.lang);
+const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
+const icon = (id: string): string => `<span class="ic" aria-hidden="true">${DATA.icons[id] ?? ""}</span>`;
+const WAIT = new PageWait();
+/** The website sends nothing on its own: the log stays empty (Notify me keeps its consent and contact in the account, services/waitlist.py). */
+const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, () => "", t("no_events")); });
+const NEWS = { text: "" };
+const look = (): SiteLook => ({ t, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
+  logo: brandMark(DATA.brand.places, "web-header", S.dark, "ws-brand", 120) });
+/** The address the visitor sees: the main website carries the language as its first step (/fr/pricing); English has none. */
+const address = (): string => addressIn(`${SITE_ORIGIN}${S.path}`, W.htmlLang() === "en" || S.lang.startsWith("xx") ? "en" : S.lang);
+/** The footer changes only with the language, theme and country, so it is drawn once for each and kept (tap budget). */
+const FOOT = { key: "", html: "" };
+function footer(): string {
+  const p = C.pack(), key = `${S.lang}|${S.dark}|${p.code}|${NEWS.text}`;
+  if (FOOT.key === key) return FOOT.html;
+  FOOT.key = key;
+  return (FOOT.html = mainFooterHtml(buildFooter({ now: new Date(), lang: S.lang, words: (k) => t(k), pack: { code: p.code, name: p.name, currency: p.currency, tz: p.tz, languages: [], providers: p.providers, card_networks: p.card_networks, wallets: p.wallets } }),
+    esc, (id) => DATA.icons[id] ?? "", { light: markFor(DATA.brand.places, "web-footer", false, 160).svg, dark: markFor(DATA.brand.places, "web-footer", true, 160).svg },
+    (label) => emailFieldHtml({ t }, { id: FOOTER_EMAIL_ID, label, text: NEWS.text })));
+}
+function facts(): void {
+  const f = pageFacts(DATA.site, S.path, S.lang, t);
+  $("#facts").innerHTML = `<dl><dt>${esc(t("ws_f_title"))}</dt><dd>${esc(f.title)}</dd><dt>${esc(t("ws_f_desc"))}</dt><dd>${esc(f.description)}</dd>
+    <dt>${esc(t("ws_f_address"))}</dt><dd><code>${esc(f.canonical)}</code></dd><dt>${esc(t("ws_f_langs"))}</dt><dd>${f.langs}</dd>
+    <dt>${esc(t("ws_f_data"))}</dt><dd><pre>${esc(JSON.stringify(f.data, null, 1) ?? "")}</pre></dd></dl>`;
+  $("#factsHead").textContent = t("ws_facts");
+}
+function draw(): void {
+  const el = $("#screen"); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
+  const shape = S.path === "/pricing" ? "table" : S.path === "/" || S.path === "/motion" ? "cards" : "record";   // the content waits; the header stays
+  el.innerHTML = `<div class="ws-page">${siteHeaderHtml(DATA.site, look())}<main id="main" class="ws-main" tabindex="-1" data-wait-area data-shape="${shape}">${sitePageHtml(DATA.site, look(), S.path)}</main>${footer()}</div>`;
+  wireEmails(el, { t, onEmail: (_id, v) => { NEWS.text = v.text; } });
+  const win = $("#win"); win.dataset["device"] = S.shown; win.setAttribute("data-turn", S.shown === "phone" ? (S.turn ?? "upright") : "upright");
+  applyLayout(el, layoutFor(DEVICES, S.shown === "phone" ? turnedShape(S.turn ?? "upright", { interface: "phone.touch", width: 390, height: 844 }) : { interface: "computer.pointer", width: 1280, height: 800 }));
+  $("#url").textContent = address(); const a = document.getElementById("address"); if (a) a.textContent = address();
+  document.title = `${titleOf(DATA.site, S.path, t)} · LynkOmni Website`;
+  facts();
+  pageWaiting(WAIT, S, el, t, draw);
+}
+function go(path: string): void {
+  S.path = path; S.menu = false; draw(); $("#screen").scrollTop = 0; $("#main")?.focus();
+}
+function act(a: string): void {
+  const [k = "", v = "", x = ""] = a.split(":");
+  if (k !== "site") return;
+  if (v === "menu") S.menu = !S.menu;
+  else if (v === "app") return;                                                   // Open LynkOmni leaves the website for the app: its own emulators
+  else if (v === "notify" && x && !S.notified.includes(x)) S.notified.push(x);   // told once: consent and contact live in the account (services/waitlist.py)
+  else if (v === "globe") { document.querySelector<HTMLElement>('[data-ctl="lang"] select, #panel select')?.focus(); return; }
+  draw();
+}
+function fit(): void { fitToWidth($("#rig"), S.shown === "phone" ? (S.turn === "sideways" ? 860 : 420) : 1280); }
+function panel(): void {
+  $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + anyDeviceHtml(t);
+  stateButtons($("#stateButtons"), PAGES, (k) => go(k));
+  const lg = document.getElementById("log"); if (lg) lg.innerHTML = LOG.html(esc, () => "", t("no_events"));
+}
+function main(): void {
+  S.country = DATA.packOrder[0] ?? "";
+  panel(); draw(); fit();
+  document.addEventListener("click", (e) => {
+    const g = (e.target as HTMLElement).closest<HTMLElement>("[data-go]");
+    if (g) { e.preventDefault(); go(g.dataset["go"] ?? "/"); return; }
+    const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? "");
+  });
+  $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); fit(); });
+  $("#cShown").addEventListener("change", (e) => { S.shown = (e.target as HTMLSelectElement).value === "phone" ? "phone" : "computer"; S.menu = false; draw(); fit(); });
+}
+main();
+/** Every Lynk name on the website carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
+watchNames(document.body, () => t);
+/** The device's own on-screen keyboard on a phone (owner, 2026-11-27): the newsletter box types with the keyboard inside the screen. */
+new DeviceKeyboard(() => (S.shown === "phone" ? document.getElementById("screen") : null), (k) => t(k));

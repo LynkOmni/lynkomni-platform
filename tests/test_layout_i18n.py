@@ -417,6 +417,7 @@ DEVICES = {
     "queue-page": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "survey-page": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "files-signing": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),     # build section 4B: the LynkFiles signing tablet
+    "website": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),           # build section 5: the website lynkomni.com
 }
 DEVICE_FILE = lambda e: os.path.join(ROOT, "web", "emulators", "dist", f"lynkomni-{e}.html")
 OVERFLOW_IN = OVERFLOW.replace("() => {\n  const d = document.querySelector('#display')", "(sel) => {\n  const d = document.querySelector(sel)")

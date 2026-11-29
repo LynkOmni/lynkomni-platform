@@ -1,0 +1,5 @@
+# lynkomni.com: every public page may be read; app, account, pay, staff, partner and API hosts are separate and never indexed.
+User-agent: *
+Allow: /
+
+Sitemap: https://lynkomni.com/sitemap.xml

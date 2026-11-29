@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LynkOmni Website</title>
+<meta name="description" content="Interactive emulator of the website lynkomni.com on a phone and in a computer's browser: the home page, a page for every product and the pricing page, in 38 languages, built only from the registers.">
+<style>/*@TOKENS@*/
+/*@STYLE@*/</style>
+</head>
+<body>
+<header class="pagehead">
+  <h1>LynkOmni Website <span class="draft">Draft design</span></h1>
+  <p class="address" aria-live="polite">Address: <code id="address"></code></p>
+  <p>Interactive emulator of the public website on a phone and in a computer's browser (build section 5, step 1): the header with every product in its group, the home page, a page for every product with its plans and prices from billing, and the pricing page, in 38 languages. Every word, name, price and address comes from the registers. Regulated products say "Coming to your country soon." until their licensed partner is signed. Not reviewed by a designer yet.</p>
+</header>
+<main class="stage">
+  <section class="rig" id="rig" aria-label="The website in a browser" data-width="1280">
+    <div class="fit"><div class="win" id="win" data-device="computer"><div class="chrome"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><div class="urlbar" role="group" aria-label="Address bar"><span class="lockic">/*@I:ui-lock@*/</span><span class="url" id="url"></span></div></div><div class="pscreen light" id="screen"></div><div class="homebar" aria-hidden="true"></div></div></div>
+  </section>
+  <aside class="panel" aria-label="Emulator controls">
+    <div id="panel"></div>
+    <label class="row"><span>Shown on</span> <select id="cShown"><option value="computer">A computer's browser</option><option value="phone">A phone</option></select></label>
+    <h3 id="factsHead">What search engines see</h3>
+    <div id="facts" class="facts"></div>
+  </aside>
+</main>
+<script>/*@SCRIPT@*/</script>
+</body>
+</html>

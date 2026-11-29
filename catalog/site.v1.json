@@ -1,0 +1,37 @@
+{
+ "version": 1,
+ "agreed": "2026-11-29 (build section 5 step 1: the website engine, home, product pages and pricing)",
+ "rule": "The website lynkomni.com is built only from the registers: every page in catalog/search.v1.json (address, title and description keys, breadcrumb, languages), every product from catalog/products.v1.json with its Lynk name and plain word (catalog/names.v1.json), its prices only from services/billing.py FAMILIES and its availability only from providers.availability. ts/src/site.ts draws every page (header, page, footer, page facts for search engines) and the same function serves the website emulator and the built site. Nothing on a page is typed by hand: no price, name, address or claim outside the registers. A page joins the sitemap only once it is built (built below); the rest stay planned in the search register.",
+ "built": [
+  "/",
+  "/pricing",
+  "/motion"
+ ],
+ "built_kinds": [
+  "product"
+ ],
+ "gates": {
+  "rule": "A regulated product shows \"Coming to your country soon.\" with Notify me until its licensed partner is signed in that country (providers.availability); every other product works everywhere.",
+  "lynkmpay": "payments",
+  "lynkcheckout": "paylinks",
+  "lynkrecover": "recovery",
+  "lynkvcard": "vcard",
+  "lynkexchange": "exchange",
+  "lynkbet": "betting"
+ },
+ "prices": {
+  "rule": "Standard prices in US dollars a month, read from services/billing.py FAMILIES and held as whole cents. A person's own currency is shown at checkout by the payment partner; the website never converts a price itself.",
+  "currency": "USD"
+ },
+ "header": {
+  "rule": "catalog/navigation.v1.json header.website: Skip to content, the logo home, Products (every product in its menu group), Solutions, Pricing, search, country and language, Open LynkOmni.",
+  "links": [
+   "/pricing",
+   "/solutions",
+   "/developers"
+  ]
+ },
+ "facts": {
+  "rule": "Every built page carries its head from ts/src/pagehead.ts (title, description, canonical, one alternate per language and x-default, robots, sharing tags, breadcrumb data); a product page adds Product data with one Offer per tier from billing; the home page adds the Organization's name, address and logo only."
+ }
+}

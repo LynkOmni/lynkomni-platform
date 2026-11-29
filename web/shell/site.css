@@ -1,0 +1,64 @@
+/* The website lynkomni.com (build section 5; ts/src/site.ts). Design tokens only; logical properties so right-to-left mirrors;
+   text wraps in every language; the menu folds behind one button on a narrow screen. */
+.ws-page { display: flex; flex-direction: column; min-block-size: 100%; background: var(--bg-base); color: var(--text-primary); font: 15px/1.55 var(--font-body); }
+.ws-skip { position: absolute; inset-inline-start: 8px; inset-block-start: -60px; padding: 8px 12px; border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); z-index: 5; }
+.ws-skip:focus { inset-block-start: 8px; }
+.ws-head { position: sticky; inset-block-start: 0; z-index: 3; background: var(--bg-surface); border-block-end: 1px solid var(--border-subtle); }
+.ws-bar { display: flex; align-items: center; gap: 12px; padding: 10px 16px; flex-wrap: wrap; }
+.ws-logo { display: inline-flex; align-items: center; min-block-size: 44px; }
+.ws-brand { display: inline-flex; inline-size: 120px; } .ws-brand svg { inline-size: 100%; block-size: auto; display: block; }
+.ws-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; flex: 1; min-inline-size: 0; }
+.ws-nav > a, .ws-products > summary { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0 12px; border-radius: var(--radius-control); color: var(--text-primary); text-decoration: none; font-weight: 600; cursor: pointer; }
+.ws-nav > a:hover, .ws-products > summary:hover { background: var(--bg-subtle); }
+.ws-products { position: relative; }
+.ws-mega { position: absolute; inset-inline-start: 0; inset-block-start: calc(100% + 6px); inline-size: min(880px, 92vw); max-block-size: 70vh; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; padding: 16px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); box-shadow: 0 16px 40px -20px color-mix(in srgb, var(--text-primary) 40%, transparent); }
+.ws-mgroup h3 { margin: 0 0 6px; font: 600 13px var(--font-heading); color: var(--text-secondary); }
+.ws-mgroup ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.ws-mgroup a { display: block; padding: 6px 8px; border-radius: var(--radius-small); color: var(--text-primary); text-decoration: none; overflow-wrap: anywhere; }
+.ws-mgroup a:hover { background: var(--bg-subtle); }
+.ws-plain { display: block; font-size: 13px; font-weight: 400; color: var(--text-secondary); overflow-wrap: anywhere; }
+.ws-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-inline-start: auto; }
+.ws-primary, .ws-ghost, .ws-menubtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-block-size: 44px; padding: 0 16px; border-radius: var(--radius-control); font: 600 14px var(--font-body); text-decoration: none; cursor: pointer; }
+.ws-primary { background: var(--brand-primary); color: var(--on-brand); border: 1px solid var(--brand-primary); }
+.ws-ghost, .ws-menubtn { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-input); }
+.ws-menubtn { display: none; }
+.ws-main { flex: 1; inline-size: 100%; max-inline-size: 1160px; margin: 0 auto; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; outline: none; }
+.ws-crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: var(--text-secondary); }
+.ws-crumbs li + li::before { content: "/"; margin-inline-end: 6px; color: var(--text-secondary); }
+.ws-crumbs a { color: var(--brand-ink); }
+.ws-hero { display: flex; flex-direction: column; gap: 10px; padding: 8px 0; }
+.ws-hero h1 { margin: 0; font: 700 clamp(26px, 5vw, 44px)/1.15 var(--font-heading); overflow-wrap: anywhere; }
+.ws-product { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+.ws-product > div { flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px; min-inline-size: 0; }
+.ws-lead { margin: 0; font-size: 18px; color: var(--text-secondary); overflow-wrap: anywhere; }
+.ws-plainline { margin: 0; font-weight: 600; color: var(--text-secondary); }
+.ws-ctas { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; }
+.ws-h2, .ws-section h2 { margin: 0; font: 700 22px var(--font-heading); }
+.ws-group h3 { margin: 0 0 8px; font: 600 16px var(--font-heading); }
+.ws-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.ws-card a { display: flex; flex-direction: column; gap: 4px; block-size: 100%; box-sizing: border-box; padding: 12px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary); text-decoration: none; overflow-wrap: anywhere; }
+.ws-card a:hover { border-color: var(--brand-primary); }
+.ws-pic { display: block; inline-size: 64px; block-size: 48px; } .ws-pic svg { inline-size: 100%; block-size: 100%; display: block; }
+.ws-pic.big { inline-size: min(320px, 100%); block-size: auto; aspect-ratio: 4 / 3; flex: 0 1 320px; }
+.ws-section { display: flex; flex-direction: column; gap: 10px; }
+.ws-plans, .ws-price { border-collapse: collapse; inline-size: 100%; max-inline-size: 640px; }
+.ws-price { max-inline-size: none; }
+.ws-plans caption { text-align: start; font: 700 20px var(--font-heading); padding-block-end: 8px; }
+.ws-plans th, .ws-plans td, .ws-price th, .ws-price td { padding: 10px 12px; border-block-end: 1px solid var(--border-subtle); text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+.ws-price thead th { font-size: 13px; color: var(--text-secondary); }
+.ws-price a { display: inline-flex; flex-direction: column; justify-content: center; min-block-size: 44px; color: var(--text-primary); text-decoration: none; font-weight: 600; }
+.ws-tiername { color: var(--text-secondary); font-size: 13px; }
+.ws-note { margin: 0; font-size: 13px; color: var(--text-secondary); overflow-wrap: anywhere; }
+.ws-soon { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 10px 12px; border-radius: var(--radius-card); background: var(--status-info-bg); color: var(--status-info-text); border: 1px solid var(--status-info-border); overflow-wrap: anywhere; }
+.ws-soon .ic { flex: none; }
+/* A narrow screen: the menu folds behind one button, and a price table turns into one card per product */
+[data-columns="1"] .ws-menubtn { display: inline-flex; }
+[data-columns="1"] .ws-nav { display: none; flex-basis: 100%; flex-direction: column; align-items: stretch; }
+[data-columns="1"] .ws-nav.open { display: flex; }
+[data-columns="1"] .ws-mega { position: static; inline-size: auto; max-block-size: none; box-shadow: none; }
+[data-columns="1"] .ws-tools { inline-size: 100%; margin-inline-start: 0; }
+[data-columns="1"] .ws-price thead { display: none; }
+[data-columns="1"] .ws-price tr { display: grid; grid-template-columns: 1fr 1fr; padding-block: 8px; border-block-end: 1px solid var(--border-subtle); }
+[data-columns="1"] .ws-price th { grid-column: 1 / -1; border: 0; }
+[data-columns="1"] .ws-price td { border: 0; padding-block: 4px; }
+[data-columns="1"] .ws-price td::before { content: attr(data-tier) ": "; color: var(--text-secondary); }

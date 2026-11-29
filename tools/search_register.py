@@ -67,6 +67,9 @@ def build():
     product_pages = {p["page"] for p in products if p.get("page", "").startswith("/")}
     page_name = {p["page"]: names.for_family(p["family"]) for p in products if p.get("page", "").startswith("/")}
     indexed = [h["host"] for h in addr["hosts"] if h["indexed"]]
+    with open(os.path.join(ROOT, "catalog", "site.v1.json"), encoding="utf-8") as f:
+        site = json.load(f)                       # build section 5: the website's pages built so far join the sitemap as "built"
+    built = set(site["built"])
     pages = []
     for host in indexed:
         paths = addr["website_paths"] if host == "lynkomni.com" else addr["shop_paths"] if host == "shop.lynkomni.com" else ["/"]
@@ -78,6 +81,8 @@ def build():
                           "title_key": f"seo_title_{slug}", "description_key": f"seo_desc_{slug}",
                           "breadcrumb": trail(host, path) if host in ("lynkomni.com", "shop.lynkomni.com") else ["/"],
                           "langs": "all", "build_section": HOST_SECTION[host], "status": "planned"})
+            if host == "lynkomni.com" and (path in built or pages[-1]["kind"] in site["built_kinds"]):
+                pages[-1]["status"] = "built"
             if host == "lynkomni.com" and page_name.get(path):
                 n = page_name[path]
                 pages[-1].update({"name": n, "plain_key": names.plain_key(n), "old_names": [o for o, x in names.NOW_CALLED.items() if names.BY_ID[x["id"]]["name"] == n]})
