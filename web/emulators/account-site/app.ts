@@ -10,7 +10,7 @@ import { DAY, PAGES, RECOVERY, REGISTRATION_STEPS, SECURITY_EVENT_KEY, SIGN_UP_S
 import type { ApplicationStatus, Consent, Page, RecoveryPath, RegistrationStep, SignUpState } from "../../../ts/src/account.js";
 import type { UserState } from "../../../ts/src/pos.js";
 import { brandMark, markFor } from "../../../ts/src/brand.js";
-import { buildFooter, mainFooterHtml, FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
+import { buildFooter, mainFooterHtml, newsArt, FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { signUpHtml, signInHtml, recoverHtml, lostPhoneHtml, securityHtml, waysStart, waysAct, waysInput, waysTyped } from "../../../ts/src/waysview.js";
@@ -46,7 +46,7 @@ interface CountryPack { code: string; name: string; currency: string; tz: string
 interface BuildData {
   icons: Record<string, string>;
   brand: { body: string; receipt: string; places: BrandPlaces };
-  pictures: { offLight: string; offDark: string; offAlt: string };
+  pictures: { offLight: string; offDark: string; offAlt: string; newsLight?: string; newsDark?: string };
   statePictures: Record<string, Record<"light" | "dark", { svg: string; alt: string; contrast?: string }>>;
   packs: Record<string, CountryPack>; packOrder: string[];
   addresses: AddressMap;
@@ -129,7 +129,7 @@ const appFooter = (): string => {
   const p = pack();
   return mainFooterHtml(buildFooter({ now: new Date(), lang: S.lang, words: (k) => (k in EN ? t(k) : undefined),
     pack: { code: p.code, name: p.name, currency: p.currency, tz: p.tz, languages: [], providers: p.providers, card_networks: p.card_networks, wallets: p.wallets } }), esc, (id) => DATA.icons[id] ?? "",
-    { light: markFor(DATA.brand.places, "web-footer", false, FOOTER_LOGO_ROOM[S.size]).svg, dark: markFor(DATA.brand.places, "web-footer", true, FOOTER_LOGO_ROOM[S.size]).svg }, newsBox);
+    { light: markFor(DATA.brand.places, "web-footer", false, FOOTER_LOGO_ROOM[S.size]).svg, dark: markFor(DATA.brand.places, "web-footer", true, FOOTER_LOGO_ROOM[S.size]).svg }, newsBox, newsArt(DATA));
 };
 /** Room for the footer logo (brand surface web-footer): the full logo whenever 120 px or more is free, which is every size here. */
 const FOOTER_LOGO_ROOM: Record<string, number> = { computer: 180, tablet: 180, phone: 160 };

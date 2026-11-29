@@ -1826,6 +1826,24 @@
     "onboarding"
    ],
    "budget_kb": 12
+  },
+  {
+   "id": "spot-newsletter",
+   "kind": "illustration",
+   "scene": "newsletter",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark",
+    "contrast-light",
+    "contrast-dark"
+   ],
+   "alt": "An open envelope with a letter rising out of it, the letter showing a small rising chart, beside a bell",
+   "purpose": "The LynkLetter (newsletter) box in the main footer of every website and web app: shows what the newsletter brings and fills the box beside the sign-up form",
+   "used_in": [
+    "footer"
+   ],
+   "budget_kb": 12
   }
  ]
 }

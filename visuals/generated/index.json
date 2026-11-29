@@ -2878,6 +2878,41 @@
      "bytes": 1592
     }
    ]
+  },
+  "spot-newsletter": {
+   "kind": "illustration",
+   "alt": "An open envelope with a letter rising out of it, the letter showing a small rising chart, beside a bell",
+   "purpose": "The LynkLetter (newsletter) box in the main footer of every website and web app: shows what the newsletter brings and fills the box beside the sign-up form",
+   "used_in": [
+    "footer"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "illustrations/spot-newsletter.light.svg",
+     "sha256": "a878925a9bae95c94e38583d0eba578ec0dc47ffda3a67cee4fdacaa318c43ad",
+     "bytes": 1773
+    },
+    {
+     "theme": "dark",
+     "file": "illustrations/spot-newsletter.dark.svg",
+     "sha256": "3d8f01b7413f15c133c52684527b7bc2e0d62e30591211f3cb4190a8085963cc",
+     "bytes": 1773
+    },
+    {
+     "theme": "contrast-light",
+     "file": "illustrations/spot-newsletter.contrast-light.svg",
+     "sha256": "eb27ac2d568c567ca95264e3f616b5d7d736b3a39700a62be746ebf0c7ad9f0d",
+     "bytes": 1773
+    },
+    {
+     "theme": "contrast-dark",
+     "file": "illustrations/spot-newsletter.contrast-dark.svg",
+     "sha256": "6964842f3ed23f0bf7865ebc49d203e9dec36332fcad6f1be03bd64dd7f70786",
+     "bytes": 1773
+    }
+   ]
   }
  }
 }
