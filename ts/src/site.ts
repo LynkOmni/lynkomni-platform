@@ -11,6 +11,7 @@
  * a tablet and a computer (labelled Sample); every product page plays a short walkthrough and then lets the visitor try it; movement
  * is rich but calm and stops under reduced motion and in Lite mode (ts/src/sitemotion.ts). Pages are plain strings (no DOM).
  */
+import { whatYouGetHtml, planCompareHtml, type TierFeatures } from "./plans.js";
 import { esc } from "./shell.js";
 import { aboutOf, forFamily, iconOf, nameLabel, plainOf } from "./names.js";
 import { NAME_INFO_KEYS } from "./nameinfo.js";
@@ -21,7 +22,9 @@ export const SITE_NAME_INFO = NAME_INFO_KEYS;
 
 type T = (k: string, vars?: Record<string, string | number>) => string;
 export interface SearchPageLite { url: string; kind: string; title_key: string; description_key: string; breadcrumb: string[]; langs: "all" | string[] }
-export interface SiteProduct { family: string; name: string; page: string; group: string; tiers: string[]; cents: number[]; gate: string | null; picture: { light: string; dark: string } }
+export interface SiteProduct { family: string; name: string; page: string; group: string; tiers: string[]; cents: number[]; gate: string | null; picture: { light: string; dark: string };
+  /** What each plan gives (billing FEATURES, each tier its own additions); present only once every feature of the product has words. */
+  features?: TierFeatures[] }
 export interface SiteGroup { id: string; label: string; families: string[] }
 export interface SiteData { products: SiteProduct[]; groups: SiteGroup[]; pages: SearchPageLite[]; open: Record<string, string[]>;
   counts: { products: number; languages: number; countries: number }; recommended: string; suite: { members: string[]; family: string };
@@ -164,7 +167,7 @@ export function homeHtml(d: SiteData, L: SiteLook): string {
 /** The plans of one product as cards: each tier's name and its monthly price from billing (Free first, always). */
 export function plansHtml(L: SiteLook, p: SiteProduct, recommended: string): string {
   return `<ul class="ws-tiers">${p.tiers.map((tier, i) => `<li class="ws-tier${i === 0 ? " free" : ""}${tier === recommended ? " best" : ""}" style="--i:${i}">${tier === recommended ? `<span class="ws-best">${esc(L.t("ws_recommended"))}</span>` : ""}<h3>${esc(L.t(`ws_tier_${tier}`))}</h3><p class="ws-price">${esc(priceText(L, p.cents[i] ?? 0))}</p>
-    ${link("/start", esc(i === 0 ? L.t("ws_start") : L.t("ws_choose", { tier: L.t(`ws_tier_${tier}`) })), i === 0 ? "ws-primary" : "ws-ghost")}</li>`).join("")}</ul>`;
+    ${p.features ? whatYouGetHtml(p.features, p.tiers, i, L.t, L.locale, L.icon) : ""}${link("/start", esc(i === 0 ? L.t("ws_start") : L.t("ws_choose", { tier: L.t(`ws_tier_${tier}`) })), i === 0 ? "ws-primary" : "ws-ghost")}</li>`).join("")}</ul>${p.features ? planCompareHtml(p.features, p.tiers, L.t, L.locale, L.icon, recommended) : ""}`;
 }
 /** The walkthrough on a product page: the product on the devices people already own. It plays by itself (sitemotion: the device
  *  changes every few seconds); Try it yourself stops it and lets the visitor pick the device and switch the internet off, to watch a

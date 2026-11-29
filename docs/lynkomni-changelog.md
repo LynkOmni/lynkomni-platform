@@ -2,6 +2,10 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.136.0 (2026-11-29)
+- Every plan card on a product page now says what you get: Free lists what it includes, and Plus, Pro and Max say "Everything in (the plan before), plus" and list what they add, with numbers, "Unlimited" and prices in the reader's own digits. Under the cards, "Compare every feature" opens a full table of every feature on every plan (on a phone it turns into one small card per feature). The Recommended plan is marked on its card and in the table, and its badge now sits in the card's corner so all four cards line up.
+- Everything comes from billing (each plan's features) and the new plan words (web/plans) in 38 languages; nothing is typed by hand. The first batch covers the Sell group: LynkPOS, LynkStock, LynkRewards, LynkGrow, LynkBooking, LynkEssential and LynkBet. The other groups follow in batches; a product shows its details only once every one of its features has words.
+
 ## v0.135.2 (2026-11-29)
 - Every website hero now opens with a clear label pill instead of the small "LynkOmni" text that repeated the logo: the emblem with "Linking everything." on the home page, "Grows with you." on Pricing, "Built on trust." on Getting Paid, and the product's own mark with its group (for example Cards and Exchange) on product pages.
 - Group and category headings can no longer be confused with the items under them: in the footer, the website's product menu and group cards, and the app launcher, headings are in LynkOmni violet, heavier, with a violet bar at their start; product names in the footer are a little lighter.
