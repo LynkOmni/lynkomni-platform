@@ -14,12 +14,17 @@ import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 import { buildFooter, mainFooterHtml, FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
 import { markFor } from "../../../ts/src/brand.js";
-import { SITE_ORIGIN, addressIn, pageFacts, siteHeaderHtml, sitePageHtml, titleOf } from "../../../ts/src/site.js";
-import type { SiteData, SiteLook } from "../../../ts/src/site.js";
+import { SITE_ORIGIN, addressIn, pageFacts, productDemoHtml, shapeOf, siteHeaderHtml, sitePageHtml, titleOf } from "../../../ts/src/site.js";
+import type { DemoDevice, SiteData, SiteLook } from "../../../ts/src/site.js";
+import { wireSiteMotion } from "../../../ts/src/sitemotion.js";
 
 declare const DATA: Build & { site: SiteData };
-const PAGES = ["/", "/pricing", "/pos", "/accounting", "/mpay", "/motion", "/motion/land", "/vcard", "/about"] as const;
-const S: PanelState & { path: string; shown: "computer" | "phone"; menu: boolean; notified: string[] } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", path: "/", shown: "computer", menu: false, notified: [] };
+const PAGES = ["/", "/pricing", "/payments", "/pos", "/accounting", "/vcard", "/motion", "/motion/land", "/about"] as const;
+const S: PanelState & { path: string; shown: "computer" | "phone"; menu: boolean; notified: string[]; device: DemoDevice; offline: boolean; trying: boolean; calc: number; group: string } =
+  { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", path: "/", shown: "computer", menu: false, notified: [], device: "phone", offline: false, trying: false, calc: 2, group: "" };
+const DEVICES_ORDER: DemoDevice[] = ["phone", "tablet", "computer"];
+let STOP: (() => void) | null = null;
+let DRAWN = "";                                                       // the page last drawn: a choice on it keeps what was already seen
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
@@ -29,7 +34,8 @@ const WAIT = new PageWait();
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, () => "", t("no_events")); });
 const NEWS = { text: "" };
 const look = (): SiteLook => ({ t, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
-  logo: brandMark(DATA.brand.places, "web-header", S.dark, "ws-brand", 120) });
+  logo: brandMark(DATA.brand.places, "web-header", S.dark, "ws-brand", 120), emblem: markFor(DATA.brand.places, "web-showcase", true, 96).svg,
+  demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group });
 /** The address the visitor sees: the main website carries the language as its first step (/fr/pricing); English has none. */
 const address = (): string => addressIn(`${SITE_ORIGIN}${S.path}`, W.htmlLang() === "en" || S.lang.startsWith("xx") ? "en" : S.lang);
 /** The footer changes only with the language, theme and country, so it is drawn once for each and kept (tap budget). */
@@ -51,8 +57,15 @@ function facts(): void {
 }
 function draw(): void {
   const el = $("#screen"); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
-  const shape = S.path === "/pricing" ? "table" : S.path === "/" || S.path === "/motion" ? "cards" : "record";   // the content waits; the header stays
-  el.innerHTML = `<div class="ws-page">${siteHeaderHtml(DATA.site, look())}<main id="main" class="ws-main" tabindex="-1" data-wait-area data-shape="${shape}">${sitePageHtml(DATA.site, look(), S.path)}</main>${footer()}</div>`;
+  STOP?.();                                                         // the content waits; the header stays
+  el.innerHTML = `<div class="ws-page">${siteHeaderHtml(DATA.site, look())}<main id="main" class="ws-main" tabindex="-1" data-wait-area data-shape="${shapeOf(S.path)}">${sitePageHtml(DATA.site, look(), S.path)}</main>${footer()}</div>`;
+  const again = DRAWN === `${S.path}|${S.lang}|${S.dark}`; DRAWN = `${S.path}|${S.lang}|${S.dark}`;
+  STOP = wireSiteMotion({ root: el, scroller: el, still: () => false, locale: () => C.locale(), again,
+    onDemoTick: () => {                                               // the walkthrough moves to the next device; only it is redrawn
+      if (S.trying) return;
+      S.device = DEVICES_ORDER[(DEVICES_ORDER.indexOf(S.device) + 1) % DEVICES_ORDER.length] ?? "phone";
+      const box = el.querySelector("[data-demo] > .ws-dev"); if (box) box.outerHTML = productDemoHtml(DATA.site, look(), S.path);
+    } });
   wireEmails(el, { t, onEmail: (_id, v) => { NEWS.text = v.text; } });
   const win = $("#win"); win.dataset["device"] = S.shown; win.setAttribute("data-turn", S.shown === "phone" ? (S.turn ?? "upright") : "upright");
   applyLayout(el, layoutFor(DEVICES, S.shown === "phone" ? turnedShape(S.turn ?? "upright", { interface: "phone.touch", width: 390, height: 844 }) : { interface: "computer.pointer", width: 1280, height: 800 }));
@@ -62,16 +75,22 @@ function draw(): void {
   pageWaiting(WAIT, S, el, t, draw);
 }
 function go(path: string): void {
-  S.path = path; S.menu = false; draw(); $("#screen").scrollTop = 0; $("#main")?.focus();
+  S.path = path; S.menu = false; S.trying = false; S.offline = false; S.device = "phone"; draw(); $("#screen").scrollTop = 0; $("#main")?.focus();
 }
 function act(a: string): void {
   const [k = "", v = "", x = ""] = a.split(":");
   if (k !== "site") return;
   if (v === "menu") S.menu = !S.menu;
+  else if (v === "slide") return;                                                 // the slider moves itself (ts/src/sitemotion.ts)
+  else if (v === "try") S.trying = true;
+  else if (v === "device" && (x === "phone" || x === "tablet" || x === "computer")) { S.device = x; S.trying = true; }
+  else if (v === "offline") S.offline = !S.offline;
+  else if (v === "calc") S.calc = Number(x) || 2;
+  else if (v === "group") S.group = x;
   else if (v === "app") return;                                                   // Open LynkOmni leaves the website for the app: its own emulators
   else if (v === "notify" && x && !S.notified.includes(x)) S.notified.push(x);   // told once: consent and contact live in the account (services/waitlist.py)
   else if (v === "globe") { document.querySelector<HTMLElement>('[data-ctl="lang"] select, #panel select')?.focus(); return; }
-  draw();
+  const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep;       // a choice on the page keeps the place on it
 }
 function fit(): void { fitToWidth($("#rig"), S.shown === "phone" ? (S.turn === "sideways" ? 860 : 420) : 1280); }
 function panel(): void {

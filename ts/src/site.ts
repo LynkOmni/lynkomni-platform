@@ -1,19 +1,34 @@
 /**
  * The website lynkomni.com (build section 5; catalog/site.v1.json). Every page is drawn here, from the registers only: the pages and
- * their titles from catalog/search.v1.json, every product from catalog/products.v1.json with its Lynk name and plain word
- * (catalog/names.v1.json), its plans and prices from services/billing.py (whole US cents) and its availability from the provider
- * ledger. The same functions serve the website emulator and the built site; nothing on a page is typed by hand.
- * Pages are plain strings (no DOM), so a build step can write them as files; the head comes from ts/src/pagehead.ts.
+ * their titles from catalog/search.v1.json, every product from catalog/products.v1.json with its Lynk name, plain word and mark
+ * (catalog/names.v1.json), its plans and prices from services/billing.py (whole US cents), its availability from the provider ledger,
+ * every count from the registers and every company sentence from the locked company profile (blueprint 81). The same functions serve
+ * the website emulator and the built site; nothing on a page is typed by hand.
+ *
+ * Design (owner, 29 November 2026; catalog/site.v1.json design): light for reading with deep dark showcase sections in LynkOmni
+ * violet; the home opens on the moving network of everything linked to LynkOmni and turns, on scroll, into real screens on a phone,
+ * a tablet and a computer (labelled Sample); every product page plays a short walkthrough and then lets the visitor try it; movement
+ * is rich but calm and stops under reduced motion and in Lite mode (ts/src/sitemotion.ts). Pages are plain strings (no DOM).
  */
 import { esc } from "./shell.js";
-import type { SearchPage } from "./pagehead.js";
-import { aboutOf, forFamily, nameLabel, plainOf } from "./names.js";
+import { aboutOf, forFamily, iconOf, nameLabel, plainOf } from "./names.js";
+import { NAME_INFO_KEYS } from "./nameinfo.js";
+
+/** Every product page leads with its one-line description (web/nameinfo): importing the part makes those words travel with
+ *  the page (web/emulators/build_data.py DEEP_WORDS), and "What is {name}?" is asked with the same words. */
+export const SITE_NAME_INFO = NAME_INFO_KEYS;
 
 type T = (k: string, vars?: Record<string, string | number>) => string;
+export interface SearchPageLite { url: string; kind: string; title_key: string; description_key: string; breadcrumb: string[]; langs: "all" | string[] }
 export interface SiteProduct { family: string; name: string; page: string; group: string; tiers: string[]; cents: number[]; gate: string | null; picture: { light: string; dark: string } }
 export interface SiteGroup { id: string; label: string; families: string[] }
-export interface SiteData { products: SiteProduct[]; groups: SiteGroup[]; pages: SearchPage[]; open: Record<string, string[]> }
-export interface SiteLook { t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; icon: (id: string) => string; menu: boolean; notified: string[] }
+export interface SiteData { products: SiteProduct[]; groups: SiteGroup[]; pages: SearchPageLite[]; open: Record<string, string[]>;
+  counts: { products: number; languages: number; countries: number }; suite: { members: string[]; family: string };
+  chart: Record<"light" | "dark", { svg: string; alt: string }> }
+export type DemoDevice = "phone" | "tablet" | "computer";
+/** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
+export interface SiteLook { t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
+  demo: { device: DemoDevice; offline: boolean; trying: boolean }; calcTier: number; group: string }
 
 export const SITE_ORIGIN = "https://lynkomni.com";
 /** The address of a website page in one language: the language is its first step (/fr/pricing); English has none. The same rule
@@ -25,30 +40,40 @@ export function addressIn(url: string, lang: string): string {
 /** The path of a page on the website, or null for a product that lives on its own host (built in its own section). */
 export const pathOf = (p: SiteProduct): string | null => (p.page.startsWith("/") ? p.page : null);
 export const productAt = (d: SiteData, path: string): SiteProduct | undefined => d.products.find((p) => p.page === path);
-export const pageAt = (d: SiteData, path: string): SearchPage | undefined => d.pages.find((p) => new URL(p.url).pathname === path);
-/** The Lynk name that carries a product's plain word and description (LynkMotion's three products share one name). */
+export const pageAt = (d: SiteData, path: string): SearchPageLite | undefined => d.pages.find((p) => new URL(p.url).pathname === path);
+/** The Lynk name that carries a product's plain word, description and mark (LynkMotion's three products share one name). */
 export const nameOf = (p: SiteProduct): string => forFamily(p.family) ?? p.name;
 /** True when the product works in this country: every product without a gate, and a regulated one once its partner is signed. */
 export const isOpen = (d: SiteData, p: SiteProduct, country: string): boolean => !p.gate || (d.open[country] ?? []).includes(p.gate);
+const groupOf = (d: SiteData, id: string): SiteProduct[] => (d.groups.find((g) => g.id === id)?.families ?? []).map((f) => d.products.find((p) => p.family === f)).filter((p): p is SiteProduct => Boolean(p));
+const ordered = (d: SiteData): SiteProduct[] => d.groups.flatMap((g) => groupOf(d, g.id));
 
 /** A price from whole cents, in the reader's own number format (US dollars: the person's own currency shows when they pay). */
 export function usd(cents: number, locale: string): string {
   try { return new Intl.NumberFormat(locale, { style: "currency", currency: "USD", minimumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100); }
   catch { return `$${(cents / 100).toFixed(cents % 100 ? 2 : 0)}`; }
 }
+const num = (n: number, locale: string): string => { try { return new Intl.NumberFormat(locale).format(n); } catch { return String(n); } };
 const priceText = (L: SiteLook, cents: number): string => (cents === 0 ? L.t("ws_tier_free") : L.t("ws_month", { price: usd(cents, L.locale) }));
 const link = (path: string, inner: string, cls = "", label = ""): string => `<a href="${esc(path)}" data-go="${esc(path)}"${cls ? ` class="${cls}"` : ""}${label ? ` aria-label="${esc(label)}"` : ""}>${inner}</a>`;
+/** A product's own mark from the brand module (the names register says which), never a product name drawn in a picture. */
+const mark = (L: SiteLook, p: SiteProduct, cls = "ws-mark"): string => { const id = iconOf(nameOf(p)); return id ? `<span class="${cls}" aria-hidden="true">${L.icon(id)}</span>` : ""; };
+const plainLine = (L: SiteLook, p: SiteProduct): string => `<span class="ws-plain">${esc(plainOf(nameOf(p), L.t))}</span>`;
+const nameBlock = (L: SiteLook, p: SiteProduct): string => `${mark(L, p)}<span class="ws-nb"><strong>${esc(p.name)}</strong>${plainLine(L, p)}</span>`;
+const reveal = (inner: string, cls = ""): string => `<section class="ws-sec ws-reveal${cls ? ` ${cls}` : ""}"><div class="ws-wrap">${inner}</div></section>`;
+const darkSec = (inner: string, cls = ""): string => `<section class="ws-sec ws-show dark ws-reveal${cls ? ` ${cls}` : ""}"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap">${inner}</div></section>`;
+const notifyOrStart = (L: SiteLook, open: boolean, key: string): string => open ? `${link("/start", esc(L.t("ws_start")), "ws-primary ws-big")}`
+  : `<span class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(L.t("ws_coming"))}</span></span>${L.notified.includes(key) ? `<span class="ws-note" role="status">${esc(L.t("ws_notify_done"))}</span>` : `<button type="button" class="ws-ghost ws-big" data-act="site:notify:${esc(key)}">${esc(L.t("ws_notify"))}</button>`}`;
 
 /** The header (catalog/navigation.v1.json header.website): Skip to content, the logo home, Products with every product in its group,
- *  Solutions, Pricing, Developers, country and language, Open LynkOmni. On a phone the menu folds behind one button. */
+ *  Solutions, Getting paid, Pricing, Developers, country and language, Open LynkOmni. On a phone the menu folds behind one button. */
 export function siteHeaderHtml(d: SiteData, L: SiteLook): string {
   const t = L.t;
-  const groups = d.groups.map((g) => `<section class="ws-mgroup"><h3>${esc(t(`ws_g_${g.id}`))}</h3><ul>${g.families.map((f) => d.products.find((p) => p.family === f)).filter((p): p is SiteProduct => Boolean(p))
-    .map((p) => `<li>${link(pathOf(p) ?? p.page, `${esc(p.name)} <span class="ws-plain">${esc(plainOf(nameOf(p), t))}</span>`)}</li>`).join("")}</ul></section>`).join("");
+  const groups = d.groups.map((g) => `<section class="ws-mgroup"><h3>${esc(t(`ws_g_${g.id}`))}</h3><ul>${groupOf(d, g.id).map((p) => `<li>${link(pathOf(p) ?? p.page, nameBlock(L, p))}</li>`).join("")}</ul></section>`).join("");
   return `<a class="ws-skip" href="#main">${esc(t("ws_skip"))}</a><header class="ws-head"><div class="ws-bar">${link("/", L.logo, "ws-logo", `LynkOmni: ${t("ws_home")}`)}
-    <button type="button" class="ws-menubtn" data-act="site:menu" aria-expanded="${L.menu}" aria-controls="wsMenu">${L.icon("ui-menu")}<span>${esc(t(L.menu ? "ws_close" : "ws_menu"))}</span></button>
+    <button type="button" class="ws-menubtn" data-act="site:menu" aria-expanded="${L.menu}" aria-controls="wsMenu">${L.icon(L.menu ? "ui-close" : "ui-menu")}<span>${esc(t(L.menu ? "ws_close" : "ws_menu"))}</span></button>
     <nav class="ws-nav${L.menu ? " open" : ""}" id="wsMenu" aria-label="${esc(t("ws_products"))}"><details class="ws-products"><summary>${esc(t("ws_products"))}</summary><div class="ws-mega">${groups}</div></details>
-    ${link("/solutions", esc(t("ws_solutions")))}${link("/pricing", esc(t("ws_pricing")))}${link("/developers", esc(t("ws_developers")))}</nav>
+    ${link("/solutions", esc(t("ws_solutions")))}${link("/payments", esc(t("ws_pay_nav")))}${link("/pricing", esc(t("ws_pricing")))}${link("/developers", esc(t("ws_developers")))}</nav>
     <div class="ws-tools"><button type="button" class="ws-ghost" data-act="site:globe" aria-label="${esc(t("ws_country_lang"))}">${L.icon("ui-globe")}<span>${esc(L.country)} · ${esc(L.lang)}</span></button>
     <button type="button" class="ws-primary" data-act="site:app">${esc(t("ws_open"))}</button></div></div></header>`;
 }
@@ -56,64 +81,151 @@ export function siteHeaderHtml(d: SiteData, L: SiteLook): string {
 function crumbs(L: SiteLook, trail: [string, string][]): string {
   return `<nav class="ws-crumbs" aria-label="${esc(L.t("ws_crumbs"))}"><ol>${trail.map(([path, label], i) => `<li>${i === trail.length - 1 ? `<span aria-current="page">${esc(label)}</span>` : link(path, esc(label))}</li>`).join("")}</ol></nav>`;
 }
-const card = (L: SiteLook, p: SiteProduct): string =>
-  `<li class="ws-card">${link(pathOf(p) ?? p.page, `<span class="ws-pic" aria-hidden="true">${L.dark ? p.picture.dark : p.picture.light}</span><strong>${esc(p.name)}</strong><span class="ws-plain">${esc(plainOf(nameOf(p), L.t))}</span>`)}</li>`;
 
-/** The home page: the tag phrase, the plain line and every product in its menu group (company profile, blueprint 81.2). */
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Moving parts: each is drawn complete and still; ts/src/sitemotion.ts only adds movement where the visitor allows it.
+
+/** "Linking everything": LynkOmni's emblem (brand module) at the centre and every product's mark on two rings around it, each joined
+ *  to the centre by a line a light runs along. Every mark is a link to its product; the order is the menu order. */
+export function networkHtml(d: SiteData, L: SiteLook): string {
+  const list = ordered(d), inner = list.slice(0, 12), outer = list.slice(12);
+  const node = (p: SiteProduct, i: number, n: number, ring: "in" | "out"): string =>
+    `<li class="ws-node ws-${ring}" style="--a:${Math.round((360 / n) * i)}deg;--d:${((i % 7) * 0.4).toFixed(1)}s"><span class="ws-spoke" aria-hidden="true"></span>${link(pathOf(p) ?? p.page, mark(L, p, "ws-nmark"), "ws-nlink", `${p.name}: ${plainOf(nameOf(p), L.t)}`)}</li>`;
+  return `<div class="ws-net" role="group" aria-label="${esc(L.t("ws_net_label"))}"><div class="ws-ring ws-ring-in" aria-hidden="true"></div><div class="ws-ring ws-ring-out" aria-hidden="true"></div>
+    <ul class="ws-nodes">${inner.map((p, i) => node(p, i, inner.length, "in")).join("")}${outer.map((p, i) => node(p, i, outer.length, "out")).join("")}</ul><div class="ws-core" aria-hidden="true">${L.emblem}</div></div>`;
+}
+/** The states a record moves through, with their words (queued, sent, accepted, confirmed); without internet it waits as queued. */
+const statesHtml = (L: SiteLook, offline: boolean): string =>
+  `<ol class="ws-states${offline ? " off" : ""}">${(offline ? ["queued"] : ["queued", "sent", "accepted", "confirmed"]).map((s, i) => `<li class="chip st-${s}" style="--i:${i}">${L.icon(`status-${s}`)}<span>${esc(L.t(`st_${s}`))}</span></li>`).join("")}</ol>`;
+/** A sample screen inside a device frame: what LynkOmni shows there, labelled Sample, with sample amounts in whole cents. */
+function sampleScreen(L: SiteLook, kind: DemoDevice, offline = false): string {
+  const t = L.t, money = (c: number): string => usd(c, L.locale);
+  const top = (k: string): string => `<p class="ws-scrtop"><strong>${esc(t(k))}</strong><span class="ws-tag">${esc(t("ws_sample"))}</span></p>`;
+  if (kind === "phone") return `<div class="ws-scr">${top("ws_s_sale")}<ul class="ws-lines"><li><span>${esc(t("ws_s_item1"))}</span><span>${money(450)}</span></li><li><span>${esc(t("ws_s_item2"))}</span><span>${money(1200)}</span></li></ul>
+    <p class="ws-total"><span>${esc(t("ws_s_total"))}</span><strong>${money(1650)}</strong></p>${statesHtml(L, offline)}</div>`;
+  if (kind === "tablet") return `<div class="ws-scr">${top("ws_s_invoice")}<ul class="ws-lines"><li><span>${esc(t("ws_s_item1"))}</span><span>${money(18000)}</span></li><li><span>${esc(t("ws_s_item2"))}</span><span>${money(30000)}</span></li></ul>
+    <p class="ws-total"><span>${esc(t("ws_s_total"))}</span><strong>${money(48000)}</strong></p>${statesHtml(L, offline)}</div>`;
+  const week = [42000, 51500, 38000, 60250, 72000, 91000, 30500], max = Math.max(...week);
+  return `<div class="ws-scr">${top("ws_s_week")}<div class="ws-chart" aria-hidden="true">${week.map((v, i) => `<i style="--h:${Math.round((v / max) * 100)}%;--i:${i}"></i>`).join("")}</div>
+    <p class="ws-total"><span>${esc(t("ws_s_total"))}</span><strong>${money(week.reduce((a, b) => a + b, 0))}</strong></p></div>`;
+}
+const deviceHtml = (L: SiteLook, kind: DemoDevice, inner: string, extra = ""): string =>
+  `<figure class="ws-dev ws-dev-${kind}"${extra}><div class="ws-glass">${inner}</div><figcaption>${esc(L.t(`ws_d_${kind}`))}</figcaption></figure>`;
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Pages
+
+/** The home page (company profile, blueprint 81.2): the tag phrase and the plain line over the moving network; real screens on three
+ *  devices; the counts from the registers; every product group in a slider; never stops; built on trust and grows with you; the close. */
 export function homeHtml(d: SiteData, L: SiteLook): string {
-  const t = L.t;
-  return `<section class="ws-hero"><h1>${esc(t("ws_tagline"))}</h1><p class="ws-lead">${esc(t("ws_plain_line"))}</p>
-    <p class="ws-ctas">${link("/start", esc(t("ws_start")), "ws-primary")}${link("/pricing", esc(t("ws_pricing")), "ws-ghost")}</p></section>
-    <h2 class="ws-h2">${esc(t("ws_explore"))}</h2>${d.groups.map((g) => `<section class="ws-group"><h3>${esc(t(`ws_g_${g.id}`))}</h3><ul class="ws-cards">${g.families
-      .map((f) => d.products.find((p) => p.family === f)).filter((p): p is SiteProduct => Boolean(p)).map((p) => card(L, p)).join("")}</ul></section>`).join("")}`;
+  const t = L.t, c = d.counts;
+  const hero = `<section class="ws-hero ws-show dark"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext"><p class="ws-kicker">LynkOmni</p><h1 class="ws-display">${esc(t("ws_tagline"))}</h1>
+    <p class="ws-lead">${esc(t("ws_plain_line"))}</p><p class="ws-ctas">${link("/start", esc(t("ws_start")), "ws-primary ws-big")}${link("/pricing", esc(t("ws_see_pricing")), "ws-ghost ws-big")}</p></div>${networkHtml(d, L)}</div>
+    <p class="ws-meaning"><strong>${esc(t("ws_profile_link_title"))}</strong> ${esc(t("ws_profile_link"))}</p></section>`;
+  const live = reveal(`<div class="ws-sechead"><h2>${esc(t("ws_live_title"))}</h2><p class="ws-lead">${esc(t("ws_profile_devices"))}</p></div>
+    <div class="ws-devices ws-rise">${deviceHtml(L, "phone", sampleScreen(L, "phone"))}${deviceHtml(L, "computer", sampleScreen(L, "computer"))}${deviceHtml(L, "tablet", sampleScreen(L, "tablet"))}</div>`, "ws-live");
+  const counter = (n: number, key: string): string => `<li><strong class="ws-count" data-count="${n}">${esc(num(n, L.locale))}</strong><span>${esc(t(key))}</span></li>`;
+  const counts = reveal(`<ul class="ws-counts">${counter(c.products, "ws_c_products")}${counter(c.languages, "ws_c_languages")}${counter(c.countries, "ws_c_countries")}</ul>`, "ws-band");
+  const slider = reveal(`<div class="ws-sechead ws-row"><h2>${esc(t("ws_explore"))}</h2><p class="ws-sliderbtns"><button type="button" class="ws-round" data-act="site:slide:-1" aria-label="${esc(t("ws_prev"))}">${L.icon("ui-arrow-left")}</button><button type="button" class="ws-round ws-flip" data-act="site:slide:1" aria-label="${esc(t("ws_next"))}">${L.icon("ui-arrow-left")}</button></p></div>
+    <ul class="ws-slider" data-slider tabindex="0" aria-label="${esc(t("ws_explore"))}">${d.groups.map((g) => `<li class="ws-slide"><h3>${esc(t(`ws_g_${g.id}`))}</h3><ul>${groupOf(d, g.id).map((p) => `<li>${link(pathOf(p) ?? p.page, nameBlock(L, p))}</li>`).join("")}</ul></li>`).join("")}</ul>`);
+  const never = darkSec(`<div class="ws-split"><div><h2>${esc(t("ws_profile_never_title"))}</h2><p class="ws-lead">${esc(t("ws_profile_never"))}</p></div>
+    <div class="ws-flow">${deviceHtml(L, "phone", sampleScreen(L, "phone", true))}<span class="ws-wire" aria-hidden="true"><i></i></span>${deviceHtml(L, "phone", sampleScreen(L, "phone"))}</div></div>`);
+  const trust = reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_profile_trust_title"))}</h2><p>${esc(t("ws_profile_trust"))}</p></article>
+    <article class="ws-panel"><h2>${esc(t("ws_profile_grow_title"))}</h2><p>${esc(t("ws_profile_grow"))}</p><p>${link("/pricing", esc(t("ws_see_pricing")), "ws-ghost")}</p></article></div>`);
+  const close = darkSec(`<h2 class="ws-display">${esc(t("ws_tagline"))}</h2><p class="ws-ctas">${link("/start", esc(t("ws_start")), "ws-primary ws-big")}</p>`, "ws-close");
+  return hero + live + counts + slider + never + trust + close;
 }
 
-/** The plans of one product: each tier's name and its monthly price from billing (Free is always first). */
+/** The plans of one product as cards: each tier's name and its monthly price from billing (Free first, always). */
 export function plansHtml(L: SiteLook, p: SiteProduct): string {
-  return `<table class="ws-plans"><caption>${esc(L.t("ws_plans"))}</caption><tbody>${p.tiers.map((tier, i) =>
-    `<tr><th scope="row">${esc(L.t(`ws_tier_${tier}`))}</th><td>${esc(priceText(L, p.cents[i] ?? 0))}</td></tr>`).join("")}</tbody></table>`;
+  return `<ul class="ws-tiers">${p.tiers.map((tier, i) => `<li class="ws-tier${i === 0 ? " free" : ""}" style="--i:${i}"><h3>${esc(L.t(`ws_tier_${tier}`))}</h3><p class="ws-price">${esc(priceText(L, p.cents[i] ?? 0))}</p>
+    ${link("/start", esc(i === 0 ? L.t("ws_start") : L.t("ws_choose", { tier: L.t(`ws_tier_${tier}`) })), i === 0 ? "ws-primary" : "ws-ghost")}</li>`).join("")}</ul>`;
 }
-/** A product page: its Lynk name with the plain word, the one-line description, its picture, whether it works in this country
- *  (otherwise "Coming to your country soon." with Notify me, told once) and its plans. */
+/** The walkthrough on a product page: the product on the devices people already own. It plays by itself (sitemotion: the device
+ *  changes every few seconds); Try it yourself stops it and lets the visitor pick the device and switch the internet off, to watch a
+ *  record wait as queued and then go on to confirmed. */
+function demoScreen(L: SiteLook, p: SiteProduct): string {
+  return deviceHtml(L, L.demo.device, `<div class="ws-scr ws-prodscr"><p class="ws-scrtop">${mark(L, p)}<strong>${esc(p.name)}</strong><span class="ws-tag">${esc(L.t("ws_sample"))}</span></p>
+    <span class="ws-pic" aria-hidden="true">${L.dark ? p.picture.dark : p.picture.light}</span>${statesHtml(L, L.demo.offline)}</div>`, ` data-device="${L.demo.device}"`);
+}
+function demoHtml(L: SiteLook, p: SiteProduct): string {
+  const t = L.t, D = L.demo;
+  const tabs = (["phone", "tablet", "computer"] as const).map((k) => `<button type="button" class="ws-chipbtn" data-act="site:device:${k}" aria-pressed="${D.device === k}">${esc(t(`ws_d_${k}`))}</button>`).join("");
+  const controls = D.trying ? `<div class="ws-democtl" role="group" aria-label="${esc(t("ws_try"))}">${tabs}<button type="button" class="ws-chipbtn" data-act="site:offline" aria-pressed="${D.offline}">${esc(t("ws_offline"))}</button></div>
+    <p class="ws-note" role="status">${esc(t(D.offline ? "ws_offline_note" : "ws_online_note"))}</p>`
+    : `<p class="ws-ctas"><button type="button" class="ws-ghost" data-act="site:try">${esc(t("ws_try"))}</button></p>`;
+  return `<div class="ws-demo${D.trying ? " trying" : " auto"}" data-demo>${demoScreen(L, p)}${controls}</div>`;
+}
+/** The device of the walkthrough at this address alone, for the host to swap in as it moves on: its buttons stay where they are. */
+export function productDemoHtml(d: SiteData, L: SiteLook, path: string): string { const p = productAt(d, path); return p ? demoScreen(L, p) : ""; }
+const card = (L: SiteLook, p: SiteProduct): string =>
+  `<li class="ws-card">${link(pathOf(p) ?? p.page, `<span class="ws-pic" aria-hidden="true">${L.dark ? p.picture.dark : p.picture.light}</span>${nameBlock(L, p)}`)}</li>`;
+/** A product page: name and plain word, its description, the walkthrough, availability in this country (otherwise "Coming to your
+ *  country soon." with Notify me, told once), its plans, and more from its group. */
 export function productHtml(d: SiteData, L: SiteLook, p: SiteProduct): string {
   const t = L.t, nm = nameOf(p), open = isOpen(d, p, L.country);
   const parent = p.page.split("/").slice(0, -1).join("/");
   const trail: [string, string][] = [["/", t("ws_home")], ...(parent && pageAt(d, parent) ? [[parent, nm] as [string, string]] : []), [p.page, p.name]];
-  const told = L.notified.includes(p.family);
-  const cta = open ? `${link("/start", esc(t("ws_start")), "ws-primary")}`
-    : `<p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(t("ws_coming"))}</span></p>${told ? `<p class="ws-note" role="status">${esc(t("ws_notify_done"))}</p>` : `<button type="button" class="ws-ghost" data-act="site:notify:${esc(p.family)}">${esc(t("ws_notify"))}</button>`}`;
-  return `${crumbs(L, trail)}<section class="ws-hero ws-product"><div><h1>${nameLabel(nm === p.name ? nm : p.name, t, "header")}</h1>
-    ${nm !== p.name ? `<p class="ws-plainline">${esc(plainOf(nm, t))}</p>` : ""}<p class="ws-lead">${esc(aboutOf(nm, t))}</p><div class="ws-ctas">${cta}</div></div>
-    <span class="ws-pic big" role="img" aria-label="${esc(p.name)}">${L.dark ? p.picture.dark : p.picture.light}</span></section>
-    <section class="ws-section">${plansHtml(L, p)}<p class="ws-note">${esc(t("ws_usd"))}</p><p>${link("/pricing", esc(t("ws_compare")))}</p></section>`;
+  const more = groupOf(d, p.group).filter((x) => x.family !== p.family);
+  return `<section class="ws-hero ws-show dark ws-producthero"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext">${crumbs(L, trail)}
+    <p class="ws-kicker">${mark(L, p)}<span>${esc(t(`ws_g_${p.group}`))}</span></p><h1 class="ws-display">${nameLabel(nm === p.name ? nm : p.name, t, "header")}</h1>
+    ${nm !== p.name ? `<p class="ws-plainline">${esc(plainOf(nm, t))}</p>` : ""}<p class="ws-lead">${esc(aboutOf(nm, t))}</p><p class="ws-ctas">${notifyOrStart(L, open, p.family)}${open ? link("/pricing", esc(t("ws_see_pricing")), "ws-ghost ws-big") : ""}</p></div>${demoHtml(L, p)}</div></section>
+    ${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_plans"))}</h2><p class="ws-note">${esc(t("ws_usd"))}</p></div>${plansHtml(L, p)}<p>${link("/pricing", esc(t("ws_compare")), "ws-textlink")}</p>`)}
+    ${more.length ? reveal(`<div class="ws-sechead"><h2>${esc(t("ws_more_in", { group: t(`ws_g_${p.group}`) }))}</h2></div><ul class="ws-cards">${more.map((x) => card(L, x)).join("")}</ul>`) : ""}`;
 }
 /** The LynkMotion page: its three products, for land, sea and air. */
 export function motionHtml(d: SiteData, L: SiteLook): string {
   const list = d.products.filter((p) => p.page.startsWith("/motion/"));
-  return `${crumbs(L, [["/", L.t("ws_home")], ["/motion", list[0] ? nameOf(list[0]) : ""]])}<section class="ws-hero"><h1>${nameLabel(list[0] ? nameOf(list[0]) : "", L.t, "header")}</h1>
-    <p class="ws-lead">${esc(L.t("ws_motion_lead"))}</p></section><ul class="ws-cards">${list.map((p) => card(L, p)).join("")}</ul>`;
+  const nm = list[0] ? nameOf(list[0]) : "";
+  return `<section class="ws-hero ws-show dark"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", L.t("ws_home")], ["/motion", nm]])}<h1 class="ws-display">${nameLabel(nm, L.t, "header")}</h1>
+    <p class="ws-lead">${esc(L.t("ws_motion_lead"))}</p></div></div></section>${reveal(`<ul class="ws-cards ws-cards-big">${list.map((p) => card(L, p)).join("")}</ul>`)}`;
 }
-/** The pricing page: every product in its menu group with each plan's monthly price, all from billing. */
+/** The page about getting paid (blueprint 100): every service that takes money is paid through licensed partners; LynkOmni never
+ *  holds the money. Until a partner is signed in the country it says "Coming to your country soon." with Notify me. */
+export function paymentsHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, open = (d.open[L.country] ?? []).includes("payments");
+  return `<section class="ws-hero ws-show dark"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/payments", t("ws_pay_nav")]])}<h1 class="ws-display">${esc(t("ws_pay_title"))}</h1>
+    <p class="ws-lead">${esc(t("ws_pay_lead"))}</p><p class="ws-ctas">${notifyOrStart(L, open, "payments")}</p></div>${deviceHtml(L, "phone", sampleScreen(L, "phone"))}</div></section>
+    ${reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_profile_trust_title"))}</h2><p>${esc(t("ws_profile_trust"))}</p></article><article class="ws-panel"><h2>${esc(t("ws_profile_never_title"))}</h2><p>${esc(t("ws_profile_never"))}</p></article></div>`)}`;
+}
+/** The pricing page: LynkSuite next to its services bought one by one at the same plan level, every product's plans by group, and the
+ *  price ladder chart (visuals module). Every figure comes from billing. */
 export function pricingHtml(d: SiteData, L: SiteLook): string {
   const t = L.t, cols = ["free", "plus", "pro", "max"];
-  const row = (p: SiteProduct): string => `<tr><th scope="row">${link(pathOf(p) ?? p.page, `${esc(p.name)} <span class="ws-plain">${esc(plainOf(nameOf(p), t))}</span>`)}</th>${p.tiers.map((tier, i) =>
+  const shown = L.group ? d.groups.filter((g) => g.id === L.group) : d.groups;
+  const chips = `<div class="ws-chips" role="group" aria-label="${esc(t("ws_products"))}"><button type="button" class="ws-chipbtn" data-act="site:group:" aria-pressed="${!L.group}">${esc(t("ws_all"))}</button>${d.groups.map((g) =>
+    `<button type="button" class="ws-chipbtn" data-act="site:group:${g.id}" aria-pressed="${L.group === g.id}">${esc(t(`ws_g_${g.id}`))}</button>`).join("")}</div>`;
+  const row = (p: SiteProduct): string => `<tr><th scope="row">${link(pathOf(p) ?? p.page, nameBlock(L, p))}</th>${p.tiers.map((tier, i) =>
     `<td data-tier="${esc(t(`ws_tier_${tier}`))}">${p.tiers.length === 4 && tier !== cols[i] ? `<span class="ws-tiername">${esc(t(`ws_tier_${tier}`))}</span> ` : ""}${esc(priceText(L, p.cents[i] ?? 0))}</td>`).join("")}</tr>`;
-  return `${crumbs(L, [["/", t("ws_home")], ["/pricing", t("ws_pricing")]])}<section class="ws-hero"><h1>${esc(t("ws_pricing"))}</h1><p class="ws-lead">${esc(t("ws_pricing_lead"))}</p><p class="ws-note">${esc(t("ws_usd"))}</p></section>
-    ${d.groups.map((g) => `<section class="ws-section"><h2>${esc(t(`ws_g_${g.id}`))}</h2><table class="ws-price"><thead><tr><th scope="col">${esc(t("ws_product"))}</th>${cols.map((c) => `<th scope="col">${esc(t(`ws_tier_${c}`))}</th>`).join("")}</tr></thead><tbody>${g.families
-      .map((f) => d.products.find((p) => p.family === f)).filter((p): p is SiteProduct => Boolean(p)).map(row).join("")}</tbody></table></section>`).join("")}`;
+  const suite = d.products.find((p) => p.family === d.suite.family), members = d.suite.members.map((f) => d.products.find((p) => p.family === f)).filter((p): p is SiteProduct => Boolean(p));
+  const lvl = Math.min(Math.max(L.calcTier, 1), 3), sep = members.reduce((a, p) => a + (p.cents[lvl] ?? 0), 0), whole = suite?.cents[lvl] ?? 0;
+  const calc = suite ? darkSec(`<div class="ws-sechead"><h2>${esc(t("ws_calc_title", { suite: suite.name }))}</h2><p class="ws-lead">${esc(t("ws_calc_lead", { suite: suite.name, n: members.length }))}</p></div>
+    <div class="ws-chips" role="group" aria-label="${esc(t("ws_plans"))}">${[1, 2, 3].map((i) => `<button type="button" class="ws-chipbtn" data-act="site:calc:${i}" aria-pressed="${lvl === i}">${esc(t(`ws_tier_${cols[i]}`))}</button>`).join("")}</div>
+    <div class="ws-calc"><div class="ws-barrow"><span>${esc(t("ws_calc_separate"))}</span><span class="ws-meter" style="--w:100%"></span><strong>${esc(t("ws_month", { price: usd(sep, L.locale) }))}</strong></div>
+    <div class="ws-barrow ws-suite"><span>${esc(suite.name)}</span><span class="ws-meter" style="--w:${sep ? Math.round((whole / sep) * 100) : 100}%"></span><strong>${esc(t("ws_month", { price: usd(whole, L.locale) }))}</strong></div>
+    ${sep > whole ? `<p class="ws-save" role="status">${esc(t("ws_calc_save", { amount: usd(sep - whole, L.locale) }))}</p>` : ""}</div>
+    <ul class="ws-minis">${members.map((p) => `<li>${link(pathOf(p) ?? p.page, `${mark(L, p)}<span>${esc(p.name)}</span><span class="ws-plain">${esc(usd(p.cents[lvl] ?? 0, L.locale))}</span>`)}</li>`).join("")}</ul>`, "ws-calcsec") : "";
+  const chart = d.chart[L.dark ? "dark" : "light"];
+  return `<section class="ws-hero ws-pricehero"><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/pricing", t("ws_pricing")]])}<h1 class="ws-display">${esc(t("ws_pricing"))}</h1>
+    <p class="ws-lead">${esc(t("ws_pricing_lead"))}</p><p class="ws-note">${esc(t("ws_usd"))}</p></div></div></section>
+    ${calc}
+    ${reveal(`${chips}${shown.map((g) => `<div class="ws-pgroup"><h2>${esc(t(`ws_g_${g.id}`))}</h2><table class="ws-ptable"><thead><tr><th scope="col">${esc(t("ws_product"))}</th>${cols.map((c) => `<th scope="col">${esc(t(`ws_tier_${c}`))}</th>`).join("")}</tr></thead><tbody>${groupOf(d, g.id).map(row).join("")}</tbody></table></div>`).join("")}`)}${reveal(`<figure class="ws-figure"><div class="ws-chartimg" role="img" aria-label="${esc(chart.alt)}">${chart.svg}</div><figcaption class="ws-note">${esc(t("ws_usd"))}</figcaption></figure>`)}`;
 }
 /** A page the build has not reached yet: said plainly, with the way home (never a placeholder text). */
 export function laterHtml(L: SiteLook, path: string): string {
-  return `${crumbs(L, [["/", L.t("ws_home")], [path, path]])}<section class="ws-hero"><p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(L.t("ws_later"))}</span></p><p>${link("/", esc(L.t("ws_home")))}</p></section>`;
+  return `<section class="ws-hero"><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", L.t("ws_home")], [path, path]])}<p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(L.t("ws_later"))}</span></p><p>${link("/", esc(L.t("ws_home")), "ws-ghost")}</p></div></div></section>`;
 }
-/** The page for an address: the home, pricing and LynkMotion pages, a product page, or the not-yet-built note. */
+/** The page for an address. */
 export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/") return homeHtml(d, L);
   if (path === "/pricing") return pricingHtml(d, L);
   if (path === "/motion") return motionHtml(d, L);
+  if (path === "/payments") return paymentsHtml(d, L);
   const p = productAt(d, path);
   return p ? productHtml(d, L, p) : laterHtml(L, path);
 }
+/** The skeleton shape of each page while it waits (ts/src/placeholder.ts). */
+export const shapeOf = (path: string): string => (path === "/pricing" ? "table" : path === "/" || path === "/motion" ? "cards" : "record");
 
 /** The title of a page in the reader's language: a product page leads with its name and plain word (catalog/search.v1.json names). */
 export function titleOf(d: SiteData, path: string, t: T): string {
@@ -128,8 +240,8 @@ export function descriptionOf(d: SiteData, path: string, t: T): string {
   const pg = pageAt(d, path);
   return pg ? t(pg.description_key) : "";
 }
-/** Structured data for search engines: the organisation on the home page; a product with one offer per plan (whole cents read as
- *  a price, never a float carried in data); nothing else is claimed. */
+/** Structured data for search engines: the organisation on the home page; a product with one offer per plan (whole cents written as
+ *  a price); nothing else is claimed. */
 export function pageData(d: SiteData, path: string, t: T): Record<string, unknown> | null {
   const p = productAt(d, path);
   if (p) return { "@context": "https://schema.org", "@type": "Product", name: p.name, description: aboutOf(nameOf(p), t), brand: { "@type": "Brand", name: "LynkOmni" },

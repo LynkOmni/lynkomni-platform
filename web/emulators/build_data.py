@@ -208,7 +208,7 @@ HREF = {"LynkMotion": "/motion", "LynkTrace": "/tracking", "LynkGuard": "/guard"
 
 # The brand places the screens ask for (brand/surfaces.v1.json): each place lists its choices in order with the smallest
 # width each needs, so the screen picks by the room it has (ts/src/brand.ts markFor). Screens never name a logo file.
-BRAND_PLACES = ("app-top-bar", "web-header", "side-menu", "auth-onboarding", "customer-welcome", "web-footer", "email-header")
+BRAND_PLACES = ("app-top-bar", "web-header", "side-menu", "auth-onboarding", "customer-welcome", "web-footer", "email-header", "web-showcase")
 
 
 def brand_places():
@@ -383,7 +383,13 @@ def site():
     gates = sorted({g for k, g in reg["gates"].items() if k != "rule"})
     codes = list(country_packs(phone=False))
     open_ = {c: [g for g in gates if providers.availability(g, c)["state"] == "available"] for c in codes}
-    return {"site": {"open": open_, "products": out, "groups": [{"id": g["id"], "label": g["label_key"], "families": g["families"]} for g in groups],
+    chart = {th: {"svg": svg(visuals.get("chart-pricing-ladder", th).path), "alt": visuals.get("chart-pricing-ladder", th).alt} for th in ("light", "dark")}
+    packs_dir = os.path.join(ROOT, "contract", "country-packs")
+    with open(os.path.join(ROOT, "design", "fonts", "scripts.v1.json"), encoding="utf-8") as f:
+        langs = len(json.load(f)["languages"])
+    counts = {"products": len(out), "languages": langs, "countries": len([x for x in os.listdir(packs_dir) if x.endswith(".json") and x != "XX.json"])}
+    suite = {"members": list(billing.SUITE_MEMBERS), "family": "lynksuite"}
+    return {"site": {"open": open_, "counts": counts, "suite": suite, "chart": chart, "products": out, "groups": [{"id": g["id"], "label": g["label_key"], "families": g["families"]} for g in groups],
                      "pages": [{k: v for k, v in p.items() if k in ("url", "kind", "title_key", "description_key", "breadcrumb", "langs")} for p in pages if p["breadcrumb"][-1] in built]}}
 
 
