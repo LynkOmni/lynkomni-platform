@@ -2,6 +2,12 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.135.3 (2026-11-29)
+Continue with Google, Microsoft and Apple planned (owner): master blueprint section 101, build table 101.8.
+- They sit under LynkOmni's own options after "or". The phone number with its code is required on all of them, and every other sign-up rule stays the same.
+- Names brought in from Google, Microsoft or Apple are set out in LynkOmni's format and must be confirmed by the person. Their logos keep their own colours on these three buttons only.
+- Built from section 5 onward; the owner's Google, Microsoft and Apple set-up comes at go-live. No price, plan or product change.
+
 ## v0.135.2 (2026-11-29)
 - Every website hero now opens with a clear label pill instead of the small "LynkOmni" text that repeated the logo: the emblem with "Linking everything." on the home page, "Grows with you." on Pricing, "Built on trust." on Getting Paid, and the product's own mark with its group (for example Cards and Exchange) on product pages.
 - Group and category headings can no longer be confused with the items under them: in the footer, the website's product menu and group cards, and the app launcher, headings are in LynkOmni violet, heavier, with a violet bar at their start; product names in the footer are a little lighter.
