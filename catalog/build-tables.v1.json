@@ -2572,6 +2572,41 @@
      "done": {}
     }
    ]
+  },
+  {
+   "id": "101.8",
+   "update": "OUTSIDE SIGN-IN UPDATE",
+   "blueprint_section": 101,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "The ways-in register entries for Continue with Google, Microsoft and Apple (sub-options under the main options after \"or\"), the rules in Python and TypeScript with shared test cases, the sandbox providers behind one interface and their provider ledger entries (who pays: none), the buttons on every sign-up and sign-in screen (account site, Business app, web app), Check your details (name in LynkOmni's format, confirmed before going on; email confirmed; email code unless Google or Apple verified it; phone and its code always), linking and unlinking on the Security page, the security, storage and message register entries, account events without names, emails or provider numbers, the logo exception for these three buttons through the brand module and the Partner Hub, all 38 languages, the emulator cases and tests",
+     "done": {}
+    },
+    {
+     "sections": [
+      "6"
+     ],
+     "part": "The help article and LynkAssist's answers about signing in with Google, Microsoft and Apple",
+     "done": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "The per-provider off switch and the totals of ways chosen (groups under 5 hidden)",
+     "done": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "The phone's own secure sign-in sheet for each provider, App Store rule 4.8 checked, the three buttons in LynkOmni Lite's small core",
+     "done": {}
+    }
+   ]
   }
  ]
 }

@@ -3567,6 +3567,13 @@
    "why": "LynkOmni's system emails come from these subdomains, kept apart from the main mailboxes.",
    "when": "when the app goes online",
    "status": "open"
+  },
+  {
+   "id": "outside-sign-in-setup",
+   "what": "At go-live, set up the three outside sign-in ways with the company admin accounts: Google, create the sign-in client in Google Cloud and get its consent screen verified (it needs the Privacy and Terms pages); Microsoft, register LynkOmni as an app (free) and later complete publisher verification; Apple, turn on Sign in with Apple in the Apple Developer account and register LynkOmni's sending addresses for Hide my email. Claude prepares every setting and the exact steps",
+   "why": "Continue with Google, Microsoft and Apple (master blueprint 101) run on sandbox providers until the owner's accounts exist; only the owner can create and verify them",
+   "when": "at go-live, after REMINDER items 12 and 13",
+   "status": "open"
   }
  ],
  "reminder": {
