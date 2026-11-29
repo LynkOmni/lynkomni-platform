@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "3e3a1fd2467cd0e7bde24d2fcd0ce529974bbdf1a960fd02f7e40846d6b5a85e",
+ "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
  "texts": {
   "seo_desc_www-home": "LynkOmniはビジネスと暮らしのためのオペレーティングシステムです。POS、決済、会計、請求、在庫、給与、予約、顧客をひとつのアプリで。オンラインでもオフラインでも。",
   "seo_desc_www-motion": "陸・海・空にLynkMotionを。",
@@ -64,6 +64,7 @@
   "ws_pay_lead": "お金を受け取るすべてのサービスは認可を受けたパートナーを通じて支払われ、対面では現金が常に選択肢の一つです。LynkOmni がお客様のお金を預かることはありません。",
   "ws_pay_nav": "支払いを受け取る",
   "ws_pay_title": "お客様が使うあらゆる方法で支払いを受け取れます。",
+  "ws_placeholder_prices": "お住まいの国で認可を受けたカード発行会社と契約するまで、カードの料金と上限は仮のものです。",
   "ws_plain_line": "インターネットがあってもなくても、ビジネスもお金も毎日の暮らしもひとつのアプリで動かせます。",
   "ws_plans": "プラン",
   "ws_pricing": "料金",

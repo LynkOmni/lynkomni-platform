@@ -2,12 +2,18 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
-## v0.135.3 (2026-11-29)
+## v0.136.1 (2026-11-29)
 Continue with Google, Microsoft and Apple planned (owner): master blueprint section 101, build table 101.8.
 - They sit under LynkOmni's own options after "or". The phone number with its code is required on all of them, and every other sign-up rule stays the same.
 - Names brought in from Google, Microsoft or Apple are set out in LynkOmni's format and must be confirmed by the person. Their logos keep their own colours on these three buttons only.
 - Built from section 5 onward; the owner's Google, Microsoft and Apple set-up comes at go-live. No price, plan or product change.
 
+## v0.136.0 (2026-11-29)
+- Every plan card on a product page now says what you get: Free lists what it includes, and Plus, Pro and Max say "Everything in (the plan before), plus" and list what they add, with numbers, "Unlimited" and prices in the reader's own digits. Under the cards, "Compare every feature" opens a full table of every feature on every plan (on a phone it turns into one small card per feature). The Recommended plan is marked on its card and in the table, and its badge now sits in the card's corner so all four cards line up.
+- Everything comes from billing (each plan's features) and the new plan words (web/plans) in 38 languages; nothing is typed by hand. This version covers 14 products: the Sell group (LynkPOS, LynkStock, LynkRewards, LynkGrow, LynkBooking, LynkEssential, LynkBet), Cards and Exchange (LynkVCard, LynkExchange), People (LynkChat, LynkAttend, LynkQueue, LynkHR) and Build (LynkDev). The office, location, learning and decision products follow in the next batches; a product shows its details only once every one of its features has words.
+- An extra that a plan cannot buy shows as not included (never "Unlimited"), monthly limits in dollars show as money, and "Ads shown" reads the right way round as "No ads".
+- LynkVCard's plan section now says its prices and limits are placeholders until the licensed card issuer is signed (catalog/site.v1.json placeholder_prices), as the card rules always required.
+- The account site answers a tap faster: its footer is built once per language, size and country and stays in place while the rest of the screen changes, so a tap no longer lays the whole footer out again (the first-tap speed budget had started failing on main after the footer picture was added).
 ## v0.135.2 (2026-11-29)
 - Every website hero now opens with a clear label pill instead of the small "LynkOmni" text that repeated the logo: the emblem with "Linking everything." on the home page, "Grows with you." on Pricing, "Built on trust." on Getting Paid, and the product's own mark with its group (for example Cards and Exchange) on product pages.
 - Group and category headings can no longer be confused with the items under them: in the footer, the website's product menu and group cards, and the app launcher, headings are in LynkOmni violet, heavier, with a violet bar at their start; product names in the footer are a little lighter.

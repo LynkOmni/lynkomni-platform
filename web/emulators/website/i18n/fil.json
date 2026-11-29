@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "3e3a1fd2467cd0e7bde24d2fcd0ce529974bbdf1a960fd02f7e40846d6b5a85e",
+ "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
  "texts": {
   "seo_desc_www-home": "Ang LynkOmni ang operating system para sa negosyo at buhay: POS, bayad, accounting, invoice, imbentaryo, sahod, booking at mga customer sa iisang app. Online o offline.",
   "seo_desc_www-motion": "Piliin ang LynkMotion para sa lupa, dagat o himpapawid.",
@@ -64,6 +64,7 @@
   "ws_pay_lead": "Bawat serbisyong tumatanggap ng pera ay binabayaran sa pamamagitan ng mga lisensyadong partner, at palaging isa sa mga pagpipilian ang cash nang harapan. Hindi kailanman hawak ng LynkOmni ang pera mo.",
   "ws_pay_nav": "Pagtanggap ng bayad",
   "ws_pay_title": "Tumanggap ng bayad sa bawat paraang ginagamit ng mga customer mo.",
+  "ws_placeholder_prices": "Pansamantala ang mga presyo at limitasyon ng card hangga't hindi pa pumipirma ang lisensyadong tagapag-isyu ng card sa inyong bansa.",
   "ws_plain_line": "Isang app para patakbuhin ang iyong negosyo, pera at buhay sa bawat araw, may internet man o wala.",
   "ws_plans": "Mga plano",
   "ws_pricing": "Presyo",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "3e3a1fd2467cd0e7bde24d2fcd0ce529974bbdf1a960fd02f7e40846d6b5a85e",
+ "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
  "texts": {
   "seo_desc_www-home": "LynkOmni 是面向商业和生活的操作系统：POS、支付、会计、开票、库存、工资、预订和客户，尽在一个应用。在线或离线均可。",
   "seo_desc_www-motion": "陆地、海上或空中，选择 LynkMotion。",
@@ -64,6 +64,7 @@
   "ws_pay_lead": "每项收钱的服务都通过持牌合作伙伴收款，当面交易时现金始终是选项之一。LynkOmni 从不持有您的资金。",
   "ws_pay_nav": "收款",
   "ws_pay_title": "用您的顾客使用的每一种方式收款。",
+  "ws_placeholder_prices": "在您所在国家/地区的持牌发卡机构签约之前，卡片价格和限额均为暂定。",
   "ws_plain_line": "一个应用，打理你的生意、钱和日常生活，有没有网络都能用。",
   "ws_plans": "套餐",
   "ws_pricing": "价格",
