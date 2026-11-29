@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni איז די אָפּערירונג־סיסטעם פֿאַר געשעפֿט און לעבן: POS, צאָלונגען, בוכהאַלטעריע, רעכענונגען, סחורה, געהאַלט, באַשטעלונגען און קונים אין איין אַפּ. אָנליין אָדער אָפֿליין.",
   "seo_desc_www-motion": "קלײַבט LynkMotion פֿאַר לאַנד, ים אָדער לופֿט.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: באַקומען באַצאָלט",
   "seo_title_www-pricing": "LynkOmni: פּרײַזן",
   "ws_all": "אַלע",
+  "ws_billing": "צאָל־פּעריאָד",
   "ws_c_countries": "לענדער און טעריטאָריעס",
   "ws_c_languages": "שפּראַכן",
   "ws_c_products": "פּראָדוקטן",
   "ws_calc_lead": "{suite} ברענגט צוזאַמען {n} דינסטן פֿאַר איין פּרייז. קלייַבט אַ פּלאַן־מדרגה צו פֿאַרגלײַכן.",
   "ws_calc_save": "איר האַלט {amount} אַ חודש.",
+  "ws_calc_save_year": "איר שפּאָרט {amount} אַ יאָר.",
   "ws_calc_separate": "יעדער באַזונדער",
   "ws_calc_title": "{suite} אָדער יעדער דינסט באַזונדער",
   "ws_choose": "קלייַבט {tier}",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "פֿירן דעם ביוראָ",
   "ws_g_sell": "פֿאַרקויפֿן",
   "ws_home": "היים",
-  "ws_later": "דער בלאַט קומט אין אַ שפּעטערן שריט פֿון בויען דעם זײַטל.",
+  "ws_later": "דער בלאַט קומט באַלד.",
   "ws_live_title": "עס מאַכט די מכשירים וואָס איר האָט פֿאַר פּראָפֿעסיאָנעלע געצייג.",
   "ws_menu": "מעניו",
   "ws_month": "{price} אַ חודש",
+  "ws_monthly": "חודשלעך",
+  "ws_months_free": "{n} חדשים אומזיסט",
   "ws_more_in": "מער אין {group}",
   "ws_motion_lead": "קלײַבט LynkMotion פֿאַר לאַנד, ים אָדער לופֿט.",
   "ws_net_label": "יעדער LynkOmni פּראָדוקט, פֿאַרבונדן אין איין פּלאַטפֿאָרמע",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "פּראָ",
   "ws_tier_starter": "אָנהייב",
   "ws_try": "פּרוּווט אַליין",
-  "ws_usd": "פּרײַזן אין אַמעריקאַנער דאָלאַרן אַ חודש. אײַער אייגן געלט ווערט געוויזן בײַם צאָלן."
+  "ws_year": "{price} אַ יאָר",
+  "ws_yearly": "יערלעך"
  }
 }

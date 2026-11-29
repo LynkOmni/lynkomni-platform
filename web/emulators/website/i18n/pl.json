@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni to system operacyjny dla biznesu i życia: POS, płatności, księgowość, faktury, magazyn, płace, rezerwacje i klienci w jednej aplikacji. Online lub offline.",
   "seo_desc_www-motion": "Wybierz LynkMotion na lądzie, morzu lub w powietrzu.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: Otrzymywanie płatności",
   "seo_title_www-pricing": "LynkOmni: Cennik",
   "ws_all": "Wszystkie",
+  "ws_billing": "Okres rozliczeniowy",
   "ws_c_countries": "Kraje i terytoria",
   "ws_c_languages": "Języki",
   "ws_c_products": "Produkty",
   "ws_calc_lead": "{suite} łączy {n} usług w jednej cenie. Wybierz poziom planu, aby porównać.",
   "ws_calc_save": "Zostaje Ci {amount} miesięcznie.",
+  "ws_calc_save_year": "Zostaje Ci {amount} rocznie.",
   "ws_calc_separate": "Każda osobno",
   "ws_calc_title": "{suite} lub każda usługa osobno",
   "ws_choose": "Wybierz {tier}",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "Prowadź biuro",
   "ws_g_sell": "Sprzedaż",
   "ws_home": "Start",
-  "ws_later": "Ta strona pojawi się w późniejszym etapie budowy witryny.",
+  "ws_later": "Ta strona pojawi się wkrótce.",
   "ws_live_title": "Zmienia Twoje urządzenia w profesjonalne narzędzia.",
   "ws_menu": "Menu",
   "ws_month": "{price} miesięcznie",
+  "ws_monthly": "Miesięcznie",
+  "ws_months_free": "{n} miesiące gratis",
   "ws_more_in": "Więcej w {group}",
   "ws_motion_lead": "Wybierz LynkMotion na lądzie, morzu lub w powietrzu.",
   "ws_net_label": "Każdy produkt LynkOmni połączony w jednej platformie",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "Pro",
   "ws_tier_starter": "Startowy",
   "ws_try": "Wypróbuj sam",
-  "ws_usd": "Ceny w dolarach amerykańskich miesięcznie. Twoja waluta pojawi się przy płatności."
+  "ws_year": "{price} rocznie",
+  "ws_yearly": "Rocznie"
  }
 }

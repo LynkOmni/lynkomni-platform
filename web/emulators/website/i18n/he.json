@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni היא מערכת ההפעלה לעסקים ולחיים: POS, תשלומים, הנהלת חשבונות, חשבוניות, מלאי, שכר, הזמנות ולקוחות באפליקציה אחת. מקוון או לא מקוון.",
   "seo_desc_www-motion": "בחרו ב-LynkMotion ליבשה, לים או לאוויר.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: קבלת תשלומים",
   "seo_title_www-pricing": "LynkOmni: מחירים",
   "ws_all": "הכול",
+  "ws_billing": "תקופת חיוב",
   "ws_c_countries": "מדינות וטריטוריות",
   "ws_c_languages": "שפות",
   "ws_c_products": "מוצרים",
   "ws_calc_lead": "{suite} מאחד {n} שירותים במחיר אחד. בחרו רמת תוכנית כדי להשוות.",
   "ws_calc_save": "נשארים לכם {amount} בחודש.",
+  "ws_calc_save_year": "אתם חוסכים {amount} בשנה.",
   "ws_calc_separate": "כל אחד בנפרד",
   "ws_calc_title": "{suite} או כל שירות בנפרד",
   "ws_choose": "בחירת {tier}",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "לנהל את המשרד",
   "ws_g_sell": "מכירה",
   "ws_home": "בית",
-  "ws_later": "הדף הזה יגיע בשלב מאוחר יותר של בניית האתר.",
+  "ws_later": "הדף הזה יגיע בקרוב.",
   "ws_live_title": "הופך את המכשירים שכבר יש לכם לכלים מקצועיים.",
   "ws_menu": "תפריט",
   "ws_month": "{price} לחודש",
+  "ws_monthly": "חודשי",
+  "ws_months_free": "{n} חודשים חינם",
   "ws_more_in": "עוד ב{group}",
   "ws_motion_lead": "בחרו ב-LynkMotion ליבשה, לים או לאוויר.",
   "ws_net_label": "כל מוצר של LynkOmni, מחובר בפלטפורמה אחת",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "פרו",
   "ws_tier_starter": "בסיסי",
   "ws_try": "נסו בעצמכם",
-  "ws_usd": "המחירים בדולר אמריקאי לחודש. המטבע שלכם יוצג בזמן התשלום."
+  "ws_year": "{price} לשנה",
+  "ws_yearly": "שנתי"
  }
 }

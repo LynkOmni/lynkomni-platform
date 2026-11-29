@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni व्यवसाय और जीवन का ऑपरेटिंग सिस्टम है: POS, भुगतान, अकाउंटिंग, इनवॉइसिंग, इन्वेंटरी, पेरोल, बुकिंग और ग्राहक एक ही ऐप में। ऑनलाइन या ऑफ़लाइन।",
   "seo_desc_www-motion": "ज़मीन, समुद्र या हवा के लिए LynkMotion चुनें।",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: भुगतान पाना",
   "seo_title_www-pricing": "LynkOmni: कीमतें",
   "ws_all": "सभी",
+  "ws_billing": "बिलिंग अवधि",
   "ws_c_countries": "देश और क्षेत्र",
   "ws_c_languages": "भाषाएँ",
   "ws_c_products": "उत्पाद",
   "ws_calc_lead": "{suite} एक कीमत में {n} सेवाएँ साथ लाता है। तुलना के लिए प्लान का स्तर चुनें।",
   "ws_calc_save": "आप हर महीने {amount} बचाते हैं।",
+  "ws_calc_save_year": "आप हर वर्ष {amount} बचाते हैं।",
   "ws_calc_separate": "हर एक अलग से",
   "ws_calc_title": "{suite} या हर सेवा अलग से",
   "ws_choose": "{tier} चुनें",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "दफ़्तर चलाएँ",
   "ws_g_sell": "बेचें",
   "ws_home": "होम",
-  "ws_later": "यह पेज साइट बनाने के अगले चरण में आएगा।",
+  "ws_later": "यह पेज जल्द आ रहा है।",
   "ws_live_title": "यह आपके अपने डिवाइस को पेशेवर औज़ार बना देता है।",
   "ws_menu": "मेनू",
   "ws_month": "{price} प्रति माह",
+  "ws_monthly": "मासिक",
+  "ws_months_free": "{n} महीने मुफ़्त",
   "ws_more_in": "{group} में और",
   "ws_motion_lead": "ज़मीन, समुद्र या हवा के लिए LynkMotion चुनें।",
   "ws_net_label": "LynkOmni का हर प्रोडक्ट, एक प्लेटफ़ॉर्म में जुड़ा हुआ",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "प्रो",
   "ws_tier_starter": "शुरुआती",
   "ws_try": "खुद आज़माएँ",
-  "ws_usd": "कीमतें अमेरिकी डॉलर में प्रति माह हैं। भुगतान करते समय आपकी अपनी मुद्रा दिखती है।"
+  "ws_year": "{price} प्रति वर्ष",
+  "ws_yearly": "वार्षिक"
  }
 }

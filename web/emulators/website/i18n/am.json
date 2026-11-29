@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni ለንግድ እና ለሕይወት የሚሆን ስርዓተ ክወና ነው፦ POS፣ ክፍያዎች፣ ሂሳብ፣ ደረሰኝ፣ ክምችት፣ ደመወዝ፣ ቦታ ማስያዝ እና ደንበኞች በአንድ መተግበሪያ። በመስመር ላይ ወይም ከመስመር ውጭ።",
   "seo_desc_www-motion": "ለየብስ፣ ለባሕር ወይም ለአየር LynkMotionን ይምረጡ።",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: ክፍያ መቀበል",
   "seo_title_www-pricing": "LynkOmni: ዋጋ",
   "ws_all": "ሁሉም",
+  "ws_billing": "የክፍያ ጊዜ",
   "ws_c_countries": "አገሮች እና ግዛቶች",
   "ws_c_languages": "ቋንቋዎች",
   "ws_c_products": "ምርቶች",
   "ws_calc_lead": "{suite} {n} አገልግሎቶችን በአንድ ዋጋ ያሰባስባል። ለማነጻጸር የዕቅድ ደረጃ ይምረጡ።",
   "ws_calc_save": "በወር {amount} ይቀርልዎታል።",
+  "ws_calc_save_year": "በዓመት {amount} ይቆጥባሉ።",
   "ws_calc_separate": "እያንዳንዱ ለብቻው",
   "ws_calc_title": "{suite} ወይም እያንዳንዱ አገልግሎት ለብቻው",
   "ws_choose": "{tier} ይምረጡ",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "ቢሮውን አስተዳድር",
   "ws_g_sell": "ሽጥ",
   "ws_home": "መነሻ",
-  "ws_later": "ይህ ገጽ በድረ ገጹ ግንባታ በኋለኛው ደረጃ ይመጣል።",
+  "ws_later": "ይህ ገጽ በቅርቡ ይመጣል።",
   "ws_live_title": "ያሉዎትን መሣሪያዎች ወደ ሙያዊ መሣሪያዎች ይቀይራል።",
   "ws_menu": "ምናሌ",
   "ws_month": "በወር {price}",
+  "ws_monthly": "ወርሃዊ",
+  "ws_months_free": "{n} ወራት በነጻ",
   "ws_more_in": "ተጨማሪ በ{group}",
   "ws_motion_lead": "ለየብስ፣ ለባሕር ወይም ለአየር LynkMotionን ይምረጡ።",
   "ws_net_label": "እያንዳንዱ የLynkOmni ምርት፣ በአንድ መድረክ የተገናኘ",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "ፕሮ",
   "ws_tier_starter": "ጀማሪ",
   "ws_try": "ራስዎ ይሞክሩት",
-  "ws_usd": "ዋጋዎች በአሜሪካ ዶላር በወር ናቸው። የራስዎ ገንዘብ ሲከፍሉ ይታያል።"
+  "ws_year": "በዓመት {price}",
+  "ws_yearly": "ዓመታዊ"
  }
 }

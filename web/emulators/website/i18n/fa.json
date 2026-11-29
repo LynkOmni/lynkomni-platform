@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni سیستم‌عامل کسب‌وکار و زندگی است: POS، پرداخت، حسابداری، صورت‌حساب، انبار، حقوق، رزرو و مشتریان در یک برنامه. آنلاین یا آفلاین.",
   "seo_desc_www-motion": "LynkMotion را برای خشکی، دریا یا هوا انتخاب کنید.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: دریافت پول",
   "seo_title_www-pricing": "LynkOmni: قیمت‌ها",
   "ws_all": "همه",
+  "ws_billing": "دوره صورت‌حساب",
   "ws_c_countries": "کشورها و قلمروها",
   "ws_c_languages": "زبان‌ها",
   "ws_c_products": "محصولات",
   "ws_calc_lead": "{suite} تعداد {n} سرویس را با یک قیمت گرد هم می‌آورد. برای مقایسه یک سطح طرح را انتخاب کنید.",
   "ws_calc_save": "ماهانه {amount} برایتان می‌ماند.",
+  "ws_calc_save_year": "سالانه {amount} صرفه‌جویی می‌کنید.",
   "ws_calc_separate": "هر کدام جداگانه",
   "ws_calc_title": "{suite} یا هر سرویس به‌تنهایی",
   "ws_choose": "انتخاب {tier}",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "اداره دفتر",
   "ws_g_sell": "فروش",
   "ws_home": "خانه",
-  "ws_later": "این صفحه در مرحله بعدی ساخت سایت می‌آید.",
+  "ws_later": "این صفحه به‌زودی می‌آید.",
   "ws_live_title": "دستگاه‌هایی را که دارید به ابزارهای حرفه‌ای تبدیل می‌کند.",
   "ws_menu": "منو",
   "ws_month": "ماهانه {price}",
+  "ws_monthly": "ماهانه",
+  "ws_months_free": "{n} ماه رایگان",
   "ws_more_in": "موارد بیشتر در {group}",
   "ws_motion_lead": "LynkMotion را برای خشکی، دریا یا هوا انتخاب کنید.",
   "ws_net_label": "همه محصولات LynkOmni، پیوسته در یک پلتفرم",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "پرو",
   "ws_tier_starter": "پایه",
   "ws_try": "خودتان امتحان کنید",
-  "ws_usd": "قیمت‌ها به دلار آمریکا و ماهانه است. واحد پول خودتان هنگام پرداخت نشان داده می‌شود."
+  "ws_year": "{price} در سال",
+  "ws_yearly": "سالانه"
  }
 }

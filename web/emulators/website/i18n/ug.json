@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni سودا ۋە تۇرمۇشنىڭ مەشغۇلات سىستېمىسى: POS، پۇل تۆلەش، بوغالتىرلىق، ھېسابات، ئامبار، مائاش، زاكاز ۋە خېرىدارلار بىر ئەپتە. توردا ياكى تورسىز.",
   "seo_desc_www-motion": "قۇرۇقلۇق، دېڭىز ياكى ھاۋا ئۈچۈن LynkMotion نى تاللاڭ.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: پۇل تاپشۇرۇۋېلىش",
   "seo_title_www-pricing": "LynkOmni: باھالار",
   "ws_all": "ھەممىسى",
+  "ws_billing": "ھېسابات مۇددىتى",
   "ws_c_countries": "دۆلەت ۋە رايونلار",
   "ws_c_languages": "تىللار",
   "ws_c_products": "مەھسۇلاتلار",
   "ws_calc_lead": "{suite} {n} مۇلازىمەتنى بىر باھادا جەملەيدۇ. سېلىشتۇرۇش ئۈچۈن پىلان دەرىجىسىنى تاللاڭ.",
   "ws_calc_save": "ھەر ئايدا {amount} تېجەيسىز.",
+  "ws_calc_save_year": "يىلىغا {amount} تېجەيسىز.",
   "ws_calc_separate": "ھەربىرى ئايرىم",
   "ws_calc_title": "{suite} ياكى ھەر مۇلازىمەت ئايرىم",
   "ws_choose": "{tier} نى تاللاڭ",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "ئىشخانىنى باشقۇرۇش",
   "ws_g_sell": "سېتىش",
   "ws_home": "باش بەت",
-  "ws_later": "بۇ بەت تور بېكەت قۇرۇشنىڭ كېيىنكى باسقۇچىدا كېلىدۇ.",
+  "ws_later": "بۇ بەت پات ئارىدا كېلىدۇ.",
   "ws_live_title": "ئۆزىڭىزدىكى ئۈسكۈنىلەرنى كەسپىي قوراللارغا ئايلاندۇرىدۇ.",
   "ws_menu": "تىزىملىك",
   "ws_month": "ئايدا {price}",
+  "ws_monthly": "ئايلىق",
+  "ws_months_free": "{n} ئاي ھەقسىز",
   "ws_more_in": "{group} دىكى تېخىمۇ كۆپ",
   "ws_motion_lead": "قۇرۇقلۇق، دېڭىز ياكى ھاۋا ئۈچۈن LynkMotion نى تاللاڭ.",
   "ws_net_label": "LynkOmni نىڭ ھەر بىر مەھسۇلاتى بىر سۇپىدا ئۇلانغان",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "پىرو",
   "ws_tier_starter": "باشلىنىش",
   "ws_try": "ئۆزىڭىز سىناپ بېقىڭ",
-  "ws_usd": "باھالار ئامېرىكا دوللىرى بىلەن ئايلىق. پۇل تۆلىگەندە ئۆز پۇلىڭىز كۆرسىتىلىدۇ."
+  "ws_year": "يىلىغا {price}",
+  "ws_yearly": "يىللىق"
  }
 }

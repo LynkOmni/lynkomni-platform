@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni — це операційна система для бізнесу й життя: POS, платежі, бухгалтерія, рахунки, склад, зарплата, бронювання і клієнти в одному застосунку. Онлайн чи офлайн.",
   "seo_desc_www-motion": "Оберіть LynkMotion для суходолу, моря чи повітря.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: Отримання оплати",
   "seo_title_www-pricing": "LynkOmni: Ціни",
   "ws_all": "Усі",
+  "ws_billing": "Період оплати",
   "ws_c_countries": "Країни та території",
   "ws_c_languages": "Мови",
   "ws_c_products": "Продукти",
   "ws_calc_lead": "{suite} об'єднує {n} сервісів за одну ціну. Оберіть рівень плану для порівняння.",
   "ws_calc_save": "Ви зберігаєте {amount} на місяць.",
+  "ws_calc_save_year": "Ви зберігаєте {amount} на рік.",
   "ws_calc_separate": "Кожен окремо",
   "ws_calc_title": "{suite} або кожен сервіс окремо",
   "ws_choose": "Обрати {tier}",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "Вести офіс",
   "ws_g_sell": "Продаж",
   "ws_home": "Головна",
-  "ws_later": "Ця сторінка з'явиться на наступному етапі створення сайту.",
+  "ws_later": "Ця сторінка незабаром з'явиться.",
   "ws_live_title": "Він перетворює ваші пристрої на професійні інструменти.",
   "ws_menu": "Меню",
   "ws_month": "{price} на місяць",
+  "ws_monthly": "Щомісяця",
+  "ws_months_free": "{n} місяці безкоштовно",
   "ws_more_in": "Більше в групі {group}",
   "ws_motion_lead": "Оберіть LynkMotion для суходолу, моря чи повітря.",
   "ws_net_label": "Усі продукти LynkOmni, пов'язані в одній платформі",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "Про",
   "ws_tier_starter": "Початковий",
   "ws_try": "Спробуйте самі",
-  "ws_usd": "Ціни в доларах США на місяць. Свою валюту ви побачите під час оплати."
+  "ws_year": "{price} на рік",
+  "ws_yearly": "Щороку"
  }
 }

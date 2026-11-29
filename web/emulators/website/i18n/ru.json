@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni — это операционная система для бизнеса и жизни: POS, платежи, бухгалтерия, счета, склад, зарплата, бронирования и клиенты в одном приложении. Онлайн или офлайн.",
   "seo_desc_www-motion": "Выберите LynkMotion для суши, моря или воздуха.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: Получение оплаты",
   "seo_title_www-pricing": "LynkOmni: Цены",
   "ws_all": "Все",
+  "ws_billing": "Период оплаты",
   "ws_c_countries": "Страны и территории",
   "ws_c_languages": "Языки",
   "ws_c_products": "Продукты",
   "ws_calc_lead": "{suite} объединяет {n} сервисов за одну цену. Выберите уровень тарифа для сравнения.",
   "ws_calc_save": "Вы сохраняете {amount} в месяц.",
+  "ws_calc_save_year": "Вы экономите {amount} в год.",
   "ws_calc_separate": "Каждый отдельно",
   "ws_calc_title": "{suite} или каждый сервис отдельно",
   "ws_choose": "Выбрать {tier}",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "Вести офис",
   "ws_g_sell": "Продажа",
   "ws_home": "Главная",
-  "ws_later": "Эта страница появится на следующем этапе создания сайта.",
+  "ws_later": "Эта страница скоро появится.",
   "ws_live_title": "Он превращает ваши устройства в профессиональные инструменты.",
   "ws_menu": "Меню",
   "ws_month": "{price} в месяц",
+  "ws_monthly": "Ежемесячно",
+  "ws_months_free": "{n} месяца бесплатно",
   "ws_more_in": "Ещё в группе {group}",
   "ws_motion_lead": "Выберите LynkMotion для суши, моря или воздуха.",
   "ws_net_label": "Все продукты LynkOmni, связанные в одной платформе",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "Про",
   "ws_tier_starter": "Начальный",
   "ws_try": "Попробуйте сами",
-  "ws_usd": "Цены в долларах США в месяц. Вашу валюту вы увидите при оплате."
+  "ws_year": "{price} в год",
+  "ws_yearly": "Ежегодно"
  }
 }

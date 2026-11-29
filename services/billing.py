@@ -459,6 +459,17 @@ def _price_cents(family, tier):
     return int(round(FAMILIES[family][3][MT.index(tier)] * 100))
 
 
+# Paying yearly (owner 2026-11-07, shown on the website 2026-11-29): a year costs 10 months' price for every family, so two months
+# are free (about 17% off, the common global standard). Whole cents only; Free stays free.
+YEARLY_MONTHS = 10
+
+
+def yearly_cents(family, tier):
+    """The price of one year of a plan, in whole US cents: 10 months' price."""
+    _, _, tiers, prices = FAMILIES[family][:4]
+    return int(round(prices[tiers.index(tier)] * 100)) * YEARLY_MONTHS
+
+
 def location_discount_cents(tiers):
     """The monthly discount, in US cents, for an account holding location products on paid tiers (tiers maps a family to its tier).
     The bigger of the LynkMotion area discount and the four-product discount applies, never both."""

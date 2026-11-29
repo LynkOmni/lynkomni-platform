@@ -20,8 +20,8 @@ import { wireSiteMotion } from "../../../ts/src/sitemotion.js";
 
 declare const DATA: Build & { site: SiteData };
 const PAGES = ["/", "/pricing", "/payments", "/pos", "/accounting", "/vcard", "/motion", "/motion/land", "/about"] as const;
-const S: PanelState & { path: string; shown: "computer" | "phone"; menu: boolean; notified: string[]; device: DemoDevice; offline: boolean; trying: boolean; calc: number; group: string } =
-  { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", path: "/", shown: "computer", menu: false, notified: [], device: "phone", offline: false, trying: false, calc: 2, group: "" };
+const S: PanelState & { path: string; shown: "computer" | "phone"; menu: boolean; notified: string[]; device: DemoDevice; offline: boolean; trying: boolean; calc: number; group: string; yearly: boolean } =
+  { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", path: "/", shown: "computer", menu: false, notified: [], device: "phone", offline: false, trying: false, calc: 2, group: "", yearly: false };
 const DEVICES_ORDER: DemoDevice[] = ["phone", "tablet", "computer"];
 /** The full-screen copy of this page (web/emulators/dist/full/lynkomni-website.html, written by web/build.mjs): the website fills the browser it is opened in,
  *  phone or computer, with no frame or panel, and follows that browser's light or dark setting. */
@@ -39,7 +39,7 @@ const LOG = new EventLog(() => { const el = document.getElementById("log"); if (
 const NEWS = { text: "" };
 const look = (): SiteLook => ({ t, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
   logo: brandMark(DATA.brand.places, "web-header", S.dark, "ws-brand", 120), emblem: markFor(DATA.brand.places, "web-showcase", S.dark, 96).svg,
-  demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group });
+  demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, yearly: S.yearly, yearlyMonths: DATA.site.yearlyMonths });
 /** The address the visitor sees: the main website carries the language as its first step (/fr/pricing); English has none. */
 const address = (): string => addressIn(`${SITE_ORIGIN}${S.path}`, W.htmlLang() === "en" || S.lang.startsWith("xx") ? "en" : S.lang);
 /** The footer changes only with the language, theme and country, so it is drawn once for each and kept (tap budget). */
@@ -54,7 +54,8 @@ function footer(): string {
 }
 function facts(): void {
   const f = pageFacts(DATA.site, S.path, S.lang, t);
-  $("#facts").innerHTML = `<dl><dt>${esc(t("ws_f_title"))}</dt><dd>${esc(f.title)}</dd><dt>${esc(t("ws_f_desc"))}</dt><dd>${esc(f.description)}</dd>
+  const here = DATA.site.products.find((p) => p.page === S.path);
+  $("#facts").innerHTML = `${here?.placeholder ? `<p class="note">${esc(t("ws_placeholder_prices"))}</p>` : ""}<dl><dt>${esc(t("ws_f_title"))}</dt><dd>${esc(f.title)}</dd><dt>${esc(t("ws_f_desc"))}</dt><dd>${esc(f.description)}</dd>
     <dt>${esc(t("ws_f_address"))}</dt><dd><code>${esc(f.canonical)}</code></dd><dt>${esc(t("ws_f_langs"))}</dt><dd>${f.langs}</dd>
     <dt>${esc(t("ws_f_data"))}</dt><dd><pre>${esc(JSON.stringify(f.data, null, 1) ?? "")}</pre></dd></dl>`;
   $("#factsHead").textContent = t("ws_facts");
@@ -91,6 +92,7 @@ function act(a: string): void {
   else if (v === "offline") S.offline = !S.offline;
   else if (v === "calc") S.calc = Number(x) || 2;
   else if (v === "group") S.group = x;
+  else if (v === "period") S.yearly = x === "year";
   else if (v === "app") return;                                                   // Open LynkOmni leaves the website for the app: its own emulators
   else if (v === "notify" && x && !S.notified.includes(x)) S.notified.push(x);   // told once: consent and contact live in the account (services/waitlist.py)
   else if (v === "globe") { document.querySelector<HTMLElement>('[data-ctl="lang"] select, #panel select')?.focus(); return; }

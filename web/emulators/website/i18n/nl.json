@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni is het besturingssysteem voor bedrijf en leven: POS, betalingen, boekhouding, facturen, voorraad, salarissen, boekingen en klanten in één app. Online of offline.",
   "seo_desc_www-motion": "Kies LynkMotion voor land, zee of lucht.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: Betaald worden",
   "seo_title_www-pricing": "LynkOmni: Prijzen",
   "ws_all": "Alle",
+  "ws_billing": "Factuurperiode",
   "ws_c_countries": "Landen en gebieden",
   "ws_c_languages": "Talen",
   "ws_c_products": "Producten",
   "ws_calc_lead": "{suite} brengt {n} diensten samen voor één prijs. Kies een abonnementsniveau om te vergelijken.",
   "ws_calc_save": "U houdt {amount} per maand over.",
+  "ws_calc_save_year": "U houdt {amount} per jaar over.",
   "ws_calc_separate": "Elk los",
   "ws_calc_title": "{suite} of elke dienst los",
   "ws_choose": "Kies {tier}",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "Het kantoor runnen",
   "ws_g_sell": "Verkopen",
   "ws_home": "Start",
-  "ws_later": "Deze pagina komt in een latere stap van de bouw van de site.",
+  "ws_later": "Deze pagina komt binnenkort.",
   "ws_live_title": "Het maakt van uw eigen apparaten professionele hulpmiddelen.",
   "ws_menu": "Menu",
   "ws_month": "{price} per maand",
+  "ws_monthly": "Maandelijks",
+  "ws_months_free": "{n} maanden gratis",
   "ws_more_in": "Meer in {group}",
   "ws_motion_lead": "Kies LynkMotion voor land, zee of lucht.",
   "ws_net_label": "Elk LynkOmni product, verbonden in één platform",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "Pro",
   "ws_tier_starter": "Starter",
   "ws_try": "Probeer het zelf",
-  "ws_usd": "Prijzen in Amerikaanse dollars per maand. Uw eigen munt ziet u bij het betalen."
+  "ws_year": "{price} per jaar",
+  "ws_yearly": "Jaarlijks"
  }
 }

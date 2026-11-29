@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni ڪاروبار ۽ زندگيءَ جو آپريٽنگ سسٽم آهي: POS، ادائگيون، حساب ڪتاب، بل، اسٽاڪ، پگهار، بڪنگ ۽ گراهڪ هڪ ايپ ۾. آن لائن يا آف لائن.",
   "seo_desc_www-motion": "خشڪي، سمنڊ يا هوا لاءِ LynkMotion چونڊيو.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: ادائگي وٺڻ",
   "seo_title_www-pricing": "LynkOmni: قيمتون",
   "ws_all": "سڀ",
+  "ws_billing": "بل جي مدت",
   "ws_c_countries": "ملڪ ۽ علائقا",
   "ws_c_languages": "ٻوليون",
   "ws_c_products": "پراڊڪٽس",
   "ws_calc_lead": "{suite} هڪ قيمت ۾ {n} خدمتون گڏ ڪري ٿو. ڀيٽ لاءِ پلان جو درجو چونڊيو.",
   "ws_calc_save": "توهان هر مهيني {amount} بچايو ٿا.",
+  "ws_calc_save_year": "توهان سالانو {amount} بچايو ٿا.",
   "ws_calc_separate": "هر هڪ الڳ",
   "ws_calc_title": "{suite} يا هر خدمت الڳ",
   "ws_choose": "{tier} چونڊيو",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "آفيس هلايو",
   "ws_g_sell": "وڪرو",
   "ws_home": "گهر",
-  "ws_later": "هي صفحو سائيٽ ٺاهڻ جي ايندڙ مرحلي ۾ ايندو.",
+  "ws_later": "هي صفحو جلد اچي رهيو آهي.",
   "ws_live_title": "اهو توهان جي پنهنجن ڊوائيسن کي پيشه ور اوزار بڻائي ٿو.",
   "ws_menu": "مينيو",
   "ws_month": "{price} مهيني ۾",
+  "ws_monthly": "مهينيوار",
+  "ws_months_free": "{n} مهينا مفت",
   "ws_more_in": "{group} ۾ وڌيڪ",
   "ws_motion_lead": "خشڪي، سمنڊ يا هوا لاءِ LynkMotion چونڊيو.",
   "ws_net_label": "LynkOmni جي هر پراڊڪٽ، هڪ پليٽ فارم ۾ ڳنڍيل",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "پرو",
   "ws_tier_starter": "ابتدائي",
   "ws_try": "پاڻ آزمايو",
-  "ws_usd": "قيمتون آمريڪي ڊالرن ۾ مهيني جون آهن. ادائگي وقت توهان جي پنهنجي ڪرنسي ڏيکاري ويندي."
+  "ws_year": "{price} سالانو",
+  "ws_yearly": "سالياني"
  }
 }

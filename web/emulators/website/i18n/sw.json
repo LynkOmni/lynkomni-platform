@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni ni mfumo wa uendeshaji wa biashara na maisha: POS, malipo, uhasibu, ankara, bidhaa, mishahara, uhifadhi na wateja katika programu moja. Mtandaoni au nje ya mtandao.",
   "seo_desc_www-motion": "Chagua LynkMotion kwa nchi kavu, bahari au angani.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: Kupokea malipo",
   "seo_title_www-pricing": "LynkOmni: Bei",
   "ws_all": "Zote",
+  "ws_billing": "Kipindi cha malipo",
   "ws_c_countries": "Nchi na maeneo",
   "ws_c_languages": "Lugha",
   "ws_c_products": "Bidhaa",
   "ws_calc_lead": "{suite} inaunganisha huduma {n} kwa bei moja. Chagua kiwango cha mpango ili kulinganisha.",
   "ws_calc_save": "Unabaki na {amount} kwa mwezi.",
+  "ws_calc_save_year": "Unabaki na {amount} kwa mwaka.",
   "ws_calc_separate": "Kila moja peke yake",
   "ws_calc_title": "{suite} au kila huduma peke yake",
   "ws_choose": "Chagua {tier}",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "Endesha ofisi",
   "ws_g_sell": "Uza",
   "ws_home": "Nyumbani",
-  "ws_later": "Ukurasa huu unakuja katika hatua ya baadaye ya kujenga tovuti.",
+  "ws_later": "Ukurasa huu unakuja hivi karibuni.",
   "ws_live_title": "Inageuza vifaa ulivyo navyo kuwa zana za kitaalamu.",
   "ws_menu": "Menyu",
   "ws_month": "{price} kwa mwezi",
+  "ws_monthly": "Kila mwezi",
+  "ws_months_free": "Miezi {n} bure",
   "ws_more_in": "Zaidi katika {group}",
   "ws_motion_lead": "Chagua LynkMotion kwa nchi kavu, bahari au angani.",
   "ws_net_label": "Kila bidhaa ya LynkOmni, imeunganishwa katika jukwaa moja",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "Pro",
   "ws_tier_starter": "Mwanzo",
   "ws_try": "Jaribu mwenyewe",
-  "ws_usd": "Bei ni kwa dola za Marekani kwa mwezi. Sarafu yako mwenyewe huonyeshwa unapolipa."
+  "ws_year": "{price} kwa mwaka",
+  "ws_yearly": "Kila mwaka"
  }
 }

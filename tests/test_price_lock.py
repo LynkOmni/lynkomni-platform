@@ -208,6 +208,14 @@ class TestPriceLock(unittest.TestCase):
         self.assertEqual(b.six_bundle_discount_cents({"lynkhr": "plus", "lynkfiles": "free"}), 0)           # two paid plans needed
         self.assertEqual(b.vote_bundle_discount_cents({"lynkvote": "pro", "lynkqueue": "plus"}), 580)
 
+    def test_a_year_costs_ten_months(self):
+        """Owner 2026-11-07: a year costs 10 months' price for every family (two months free); Free stays free."""
+        self.assertEqual(billing.YEARLY_MONTHS, 10)
+        for fam in billing.FAMILIES:
+            for tier in billing.FAMILIES[fam][2]:
+                self.assertEqual(billing.yearly_cents(fam, tier), int(round(billing.FAMILIES[fam][3][billing.FAMILIES[fam][2].index(tier)] * 100)) * 10)
+        self.assertEqual(billing.yearly_cents("lynkpos", "plus"), 15000)
+
     def test_every_standard_price_matches_the_locked_list(self):
         self.assertEqual({k: v[3] for k, v in billing.FAMILIES.items()}, LOCKED_PRICES)
 

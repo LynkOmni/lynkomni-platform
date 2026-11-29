@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "I-LynkOmni iwuhlelo lokusebenza lwebhizinisi nempilo: POS, izinkokhelo, ukubalwa kwemali, ama-invoyisi, isitoko, amaholo, ukubhukha namakhasimende ku-app eyodwa. Ku-inthanethi noma ngaphandle kwayo.",
   "seo_desc_www-motion": "Khetha i-LynkMotion yomhlaba, ulwandle noma umoya.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: Ukukhokhelwa",
   "seo_title_www-pricing": "LynkOmni: Amanani",
   "ws_all": "Konke",
+  "ws_billing": "Isikhathi sokukhokha",
   "ws_c_countries": "Amazwe nezindawo",
   "ws_c_languages": "Izilimi",
   "ws_c_products": "Imikhiqizo",
   "ws_calc_lead": "{suite} ihlanganisa izinsiza ezingu-{n} ngentengo eyodwa. Khetha izinga lohlelo ukuze uqhathanise.",
   "ws_calc_save": "Ugcina u-{amount} ngenyanga.",
+  "ws_calc_save_year": "Wonga u-{amount} ngonyaka.",
   "ws_calc_separate": "Ngayinye yodwa",
   "ws_calc_title": "{suite} noma insiza ngayinye yodwa",
   "ws_choose": "Khetha {tier}",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "Phatha ihhovisi",
   "ws_g_sell": "Thengisa",
   "ws_home": "Ekhaya",
-  "ws_later": "Leli khasi lizofika esinyathelweni esilandelayo sokwakha isayithi.",
+  "ws_later": "Leli khasi lizofika maduze.",
   "ws_live_title": "Iguqula amadivayisi onawo abe amathuluzi angochwepheshe.",
   "ws_menu": "Imenyu",
   "ws_month": "{price} ngenyanga",
+  "ws_monthly": "Ngenyanga",
+  "ws_months_free": "Izinyanga ezingu-{n} mahhala",
   "ws_more_in": "Okwengeziwe ku-{group}",
   "ws_motion_lead": "Khetha i-LynkMotion yomhlaba, ulwandle noma umoya.",
   "ws_net_label": "Wonke umkhiqizo we-LynkOmni, uxhunywe endaweni eyodwa",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "Pro",
   "ws_tier_starter": "Isiqalo",
   "ws_try": "Zizamele wena",
-  "ws_usd": "Amanani ngamadola aseMelika ngenyanga. Imali yakho ikhonjiswa uma ukhokha."
+  "ws_year": "{price} ngonyaka",
+  "ws_yearly": "Ngonyaka"
  }
 }

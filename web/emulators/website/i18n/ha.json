@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni tsarin aiki ne na kasuwanci da rayuwa: POS, biyan kuɗi, lissafi, takardun kuɗi, kaya, albashi, ajiyar wuri da abokan ciniki a manhaja ɗaya. A kan layi ko a waje.",
   "seo_desc_www-motion": "Zaɓi LynkMotion don ƙasa, teku ko sama.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: Karɓar kuɗi",
   "seo_title_www-pricing": "LynkOmni: Farashi",
   "ws_all": "Duka",
+  "ws_billing": "Lokacin biya",
   "ws_c_countries": "Ƙasashe da yankuna",
   "ws_c_languages": "Harsuna",
   "ws_c_products": "Kayayyaki",
   "ws_calc_lead": "{suite} tana haɗa hidimomi {n} a farashi ɗaya. Zaɓi matakin tsari don kwatantawa.",
   "ws_calc_save": "Kuna ajiye {amount} a wata.",
+  "ws_calc_save_year": "Kana ajiye {amount} a shekara.",
   "ws_calc_separate": "Kowace daban",
   "ws_calc_title": "{suite} ko kowace hidima daban",
   "ws_choose": "Zaɓi {tier}",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "Gudanar da ofis",
   "ws_g_sell": "Sayarwa",
   "ws_home": "Gida",
-  "ws_later": "Wannan shafi zai zo a mataki na gaba na gina shafin.",
+  "ws_later": "Wannan shafin yana zuwa nan ba da jimawa ba.",
   "ws_live_title": "Yana mayar da na'urorin da kuke da su kayan aikin ƙwararru.",
   "ws_menu": "Menu",
   "ws_month": "{price} a wata",
+  "ws_monthly": "Kowane wata",
+  "ws_months_free": "Watanni {n} kyauta",
   "ws_more_in": "Ƙari a cikin {group}",
   "ws_motion_lead": "Zaɓi LynkMotion don ƙasa, teku ko sama.",
   "ws_net_label": "Kowace samfurin LynkOmni, an haɗa su a dandali ɗaya",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "Pro",
   "ws_tier_starter": "Farko",
   "ws_try": "Gwada da kanku",
-  "ws_usd": "Farashi a dalar Amurka a wata. Kuɗin ƙasarka yana bayyana lokacin biya."
+  "ws_year": "{price} a shekara",
+  "ws_yearly": "Kowace shekara"
  }
 }

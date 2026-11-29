@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni est le système d'exploitation des entreprises et de la vie : POS, paiements, comptabilité, facturation, stocks, paie, réservations et clients dans une seule application. En ligne ou hors ligne.",
   "seo_desc_www-motion": "Choisissez LynkMotion pour la terre, la mer ou les airs.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni : Se faire payer",
   "seo_title_www-pricing": "LynkOmni: Tarifs",
   "ws_all": "Tout",
+  "ws_billing": "Période de facturation",
   "ws_c_countries": "Pays et territoires",
   "ws_c_languages": "Langues",
   "ws_c_products": "Produits",
   "ws_calc_lead": "{suite} réunit {n} services pour un seul prix. Choisissez un niveau de plan pour comparer.",
   "ws_calc_save": "Vous gardez {amount} par mois.",
+  "ws_calc_save_year": "Vous gardez {amount} par an.",
   "ws_calc_separate": "Chacun séparément",
   "ws_calc_title": "{suite} ou chaque service séparément",
   "ws_choose": "Choisir {tier}",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "Gérer le bureau",
   "ws_g_sell": "Vendre",
   "ws_home": "Accueil",
-  "ws_later": "Cette page arrive à une étape ultérieure de la création du site.",
+  "ws_later": "Cette page arrive bientôt.",
   "ws_live_title": "Il transforme les appareils que vous possédez en outils professionnels.",
   "ws_menu": "Menu",
   "ws_month": "{price} par mois",
+  "ws_monthly": "Mensuel",
+  "ws_months_free": "{n} mois offerts",
   "ws_more_in": "Plus dans {group}",
   "ws_motion_lead": "Choisissez LynkMotion pour la terre, la mer ou les airs.",
   "ws_net_label": "Chaque produit LynkOmni, relié dans une seule plateforme",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "Pro",
   "ws_tier_starter": "Débutant",
   "ws_try": "Essayez vous-même",
-  "ws_usd": "Prix en dollars américains par mois. Votre propre devise s'affiche au paiement."
+  "ws_year": "{price} par an",
+  "ws_yearly": "Annuel"
  }
 }

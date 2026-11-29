@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni کاروبار اور زندگی کا آپریٹنگ سسٹم ہے: POS، ادائیگیاں، اکاؤنٹنگ، انوائسنگ، انوینٹری، تنخواہ، بکنگ اور گاہک ایک ایپ میں۔ آن لائن یا آف لائن۔",
   "seo_desc_www-motion": "خشکی، سمندر یا فضا کے لیے LynkMotion منتخب کریں۔",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: ادائیگی وصول کرنا",
   "seo_title_www-pricing": "LynkOmni: قیمتیں",
   "ws_all": "سب",
+  "ws_billing": "بلنگ کی مدت",
   "ws_c_countries": "ممالک اور علاقے",
   "ws_c_languages": "زبانیں",
   "ws_c_products": "مصنوعات",
   "ws_calc_lead": "{suite} ایک قیمت میں {n} سروسز کو یکجا کرتا ہے۔ موازنے کے لیے پلان کی سطح منتخب کریں۔",
   "ws_calc_save": "آپ ہر ماہ {amount} بچاتے ہیں۔",
+  "ws_calc_save_year": "آپ سالانہ {amount} بچاتے ہیں۔",
   "ws_calc_separate": "ہر ایک الگ",
   "ws_calc_title": "{suite} یا ہر سروس الگ سے",
   "ws_choose": "{tier} منتخب کریں",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "دفتر چلائیں",
   "ws_g_sell": "فروخت",
   "ws_home": "ہوم",
-  "ws_later": "یہ صفحہ سائٹ بنانے کے اگلے مرحلے میں آئے گا۔",
+  "ws_later": "یہ صفحہ جلد آ رہا ہے۔",
   "ws_live_title": "یہ آپ کے اپنے آلات کو پیشہ ورانہ اوزار بنا دیتا ہے۔",
   "ws_menu": "مینو",
   "ws_month": "{price} ماہانہ",
+  "ws_monthly": "ماہانہ",
+  "ws_months_free": "{n} مہینے مفت",
   "ws_more_in": "{group} میں مزید",
   "ws_motion_lead": "خشکی، سمندر یا فضا کے لیے LynkMotion منتخب کریں۔",
   "ws_net_label": "LynkOmni کی ہر پروڈکٹ، ایک پلیٹ فارم میں جڑی ہوئی",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "پرو",
   "ws_tier_starter": "ابتدائی",
   "ws_try": "خود آزمائیں",
-  "ws_usd": "قیمتیں امریکی ڈالر میں ماہانہ ہیں۔ ادائیگی کے وقت آپ کی اپنی کرنسی دکھائی جاتی ہے۔"
+  "ws_year": "{price} سالانہ",
+  "ws_yearly": "سالانہ"
  }
 }
