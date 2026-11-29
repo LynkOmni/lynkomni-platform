@@ -11,7 +11,7 @@ The owner's review of the website, fixed across the ecosystem.
 - Start Case for category names in English: Cards and Exchange, Run the Office, Move and Protect, Learn and Work, Ask and Decide, Getting Paid, Payment Methods, Follow Us, Move & Protect, People & Service, Work & Records, Install Web App.
 - Every plan list marks the Recommended plan (Pro, the middle paid plan; never called "most popular").
 - On a phone the website header is one row: logo, country and language, Menu; Open LynkOmni moves into the menu.
-- A full-screen copy of the website (web/site/index.html) opens with no frame or panel and takes the layout of the phone or computer it is opened on.
+- A full-screen copy of the website (web/emulators/dist/full/lynkomni-website.html) opens with no frame or panel and takes the layout of the phone or computer it is opened on.
 
 ## v0.134.0 (2026-11-29)
 The website lynkomni.com, first step (build section 5), redesigned to the owner's level: the standard of the world's largest technology companies, unique to LynkOmni.

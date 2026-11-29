@@ -23,7 +23,7 @@ const PAGES = ["/", "/pricing", "/payments", "/pos", "/accounting", "/vcard", "/
 const S: PanelState & { path: string; shown: "computer" | "phone"; menu: boolean; notified: string[]; device: DemoDevice; offline: boolean; trying: boolean; calc: number; group: string } =
   { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", path: "/", shown: "computer", menu: false, notified: [], device: "phone", offline: false, trying: false, calc: 2, group: "" };
 const DEVICES_ORDER: DemoDevice[] = ["phone", "tablet", "computer"];
-/** The full-screen copy of this page (web/site/index.html, written by web/build.mjs): the website fills the browser it is opened in,
+/** The full-screen copy of this page (web/emulators/dist/full/lynkomni-website.html, written by web/build.mjs): the website fills the browser it is opened in,
  *  phone or computer, with no frame or panel, and follows that browser's light or dark setting. */
 const SITE_VIEW = document.documentElement.dataset["view"] === "site";
 const siteShape = (): "phone" | "computer" => (window.innerWidth < 760 ? "phone" : "computer");

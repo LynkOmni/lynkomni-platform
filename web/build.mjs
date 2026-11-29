@@ -284,9 +284,9 @@ for (const e of EMULATORS) {
     writeFileSync(target, html);
     console.log(`wrote web/emulators/dist/${e.out} (${Math.round(html.length / 1024)} KB)`);
     if (e.id === "website") {   // the full-screen copy: the same page, opened with no frame or panel (data-view="site")
-      mkdirSync(join(ROOT, "web", "site"), { recursive: true });
-      writeFileSync(join(ROOT, "web", "site", "index.html"), html.replace('<html lang="en">', '<html lang="en" data-view="site">'));
-      console.log("wrote web/site/index.html (the website full screen)");
+      mkdirSync(join(OUT, "full"), { recursive: true });
+      writeFileSync(join(OUT, "full", e.out), html.replace('<html lang="en">', '<html lang="en" data-view="site">'));
+      console.log(`wrote web/emulators/dist/full/${e.out} (the website full screen)`);
     }
   }
 }
