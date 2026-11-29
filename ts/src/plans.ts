@@ -17,7 +17,9 @@ type Resolved = Map<string, PlanValue>;
  *  plan gets the line when the feature is off. */
 const INVERTED = new Set(["ads"]);
 const label = (key: string, t: T): string => t(INVERTED.has(key) ? `pf_no_${key}` : `pf_${key}`);
-const shown = (key: string, v: PlanValue | undefined): PlanValue | undefined => (INVERTED.has(key) && typeof v === "boolean" ? !v : v);
+/** A price with no amount (an extra that a plan cannot buy) is "not included", never "Unlimited". */
+const isPlanMoney = (key: string): boolean => key.includes("_cents") || key.endsWith("_usd");
+const shown = (key: string, v: PlanValue | undefined): PlanValue | undefined => (INVERTED.has(key) && typeof v === "boolean" ? !v : v === null && isPlanMoney(key) ? false : v);
 
 /** Each tier with everything it has: the tiers before it, then its own additions and changes (billing.entitlement). */
 export function resolveTiers(list: readonly TierFeatures[]): Resolved[] {
@@ -35,7 +37,7 @@ const nothing = (v: PlanValue | undefined): boolean => v === undefined || v === 
 /** What a tier adds over the one before it, in billing's order (for Free: everything it has that is switched on or counted). */
 export function addedAt(list: readonly TierFeatures[], i: number): string[] {
   const all = resolveTiers(list), now = all[i] ?? new Map(), before = i > 0 ? all[i - 1] ?? new Map() : new Map();
-  return featureKeys(list).filter((k) => now.has(k) && !nothing(shown(k, now.get(k))) && (i === 0 || !same(now.get(k), before.get(k))));
+  return featureKeys(list).filter((k) => now.has(k) && !nothing(shown(k, now.get(k))) && (i === 0 || !same(shown(k, now.get(k)), shown(k, before.get(k)))));
 }
 /** A value in words: a price for _cents, a share for _bps and _pct, Unlimited for no limit, a word for a word value, product names
  *  for product ids, a number in the reader's own digits otherwise. */
@@ -45,7 +47,8 @@ export function valueText(key: string, v: PlanValue, t: T, locale: string): stri
   if (v === true) return t("pl_included");
   if (v === false) return t("pl_not_included");
   if (typeof v === "number") {
-    if (key.endsWith("_cents")) return num(v / 100, { style: "currency", currency: "USD", minimumFractionDigits: v % 100 ? 2 : 0 });
+    if (key.includes("_cents")) return num(v / 100, { style: "currency", currency: "USD", minimumFractionDigits: v % 100 ? 2 : 0 });
+    if (key.endsWith("_usd")) return num(v, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
     if (key.endsWith("_bps")) return `${num(v / 100, { maximumFractionDigits: 2 })}%`;
     if (key.endsWith("_pct")) return `${num(v, { maximumFractionDigits: 2 })}%`;
     return num(v);

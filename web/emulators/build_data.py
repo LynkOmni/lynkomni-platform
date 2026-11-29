@@ -401,6 +401,8 @@ def site():
         out.append({"family": fam, "name": short, "page": p["page"], "group": group_of.get(fam, ""), "tiers": list(tiers),
                     "cents": [int(Decimal(str(x)) * 100) for x in prices], "gate": reg["gates"].get(fam),
                     "picture": {th: svg(visuals.get(p["illustration"], th).path) for th in ("light", "dark")}})
+        if fam in reg.get("placeholder_prices", {}).get("families", []):
+            out[-1]["placeholder"] = True
         feats = plan_features(fam)
         if feats:
             out[-1]["features"] = feats

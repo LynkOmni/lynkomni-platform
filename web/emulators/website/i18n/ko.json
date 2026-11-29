@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "3e3a1fd2467cd0e7bde24d2fcd0ce529974bbdf1a960fd02f7e40846d6b5a85e",
+ "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
  "texts": {
   "seo_desc_www-home": "LynkOmni는 비즈니스와 생활을 위한 운영 체제입니다: POS, 결제, 회계, 청구, 재고, 급여, 예약, 고객을 하나의 앱에서. 온라인이든 오프라인이든.",
   "seo_desc_www-motion": "육지, 바다, 하늘에는 LynkMotion을 선택하세요.",
@@ -64,6 +64,7 @@
   "ws_pay_lead": "돈을 받는 모든 서비스는 허가받은 파트너를 통해 결제되며, 대면 거래에서는 현금이 언제나 선택지 중 하나입니다. LynkOmni는 고객님의 돈을 절대 보관하지 않습니다.",
   "ws_pay_nav": "결제 받기",
   "ws_pay_title": "고객이 쓰는 모든 방법으로 결제를 받으세요.",
+  "ws_placeholder_prices": "거주 국가의 인가받은 카드 발급사와 계약하기 전까지 카드 가격과 한도는 임시입니다.",
   "ws_plain_line": "인터넷이 있어도 없어도 비즈니스, 돈, 일상생활을 하나의 앱으로 운영하세요.",
   "ws_plans": "요금제",
   "ws_pricing": "요금",

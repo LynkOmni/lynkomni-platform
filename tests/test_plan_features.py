@@ -12,7 +12,8 @@ sys.path.insert(0, os.path.join(ROOT, "web", "emulators"))
 from services import billing  # noqa: E402
 import build_data  # noqa: E402
 
-COVERED = ("lynkpos", "lynkstock", "lynkrewards", "lynkgrow", "lynkbooking", "lynkessential", "lynkbet")   # the Sell group (v0.136.0)
+COVERED = ("lynkpos", "lynkstock", "lynkrewards", "lynkgrow", "lynkbooking", "lynkessential", "lynkbet",   # Sell
+           "lynkvcard", "lynkexchange", "lynkchat", "lynkattend", "lynkqueue", "lynkhr", "lynkdev")   # Cards and Exchange, People, Build (v0.136.0)
 
 
 class PlanFeatures(unittest.TestCase):

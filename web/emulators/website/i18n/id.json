@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "3e3a1fd2467cd0e7bde24d2fcd0ce529974bbdf1a960fd02f7e40846d6b5a85e",
+ "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
  "texts": {
   "seo_desc_www-home": "LynkOmni adalah sistem operasi untuk bisnis dan kehidupan: POS, pembayaran, akuntansi, faktur, stok, penggajian, pemesanan, dan pelanggan dalam satu aplikasi. Online atau offline.",
   "seo_desc_www-motion": "Pilih LynkMotion untuk darat, laut, atau udara.",
@@ -64,6 +64,7 @@
   "ws_pay_lead": "Setiap layanan yang menerima uang dibayar melalui mitra berlisensi, dan uang tunai selalu menjadi salah satu pilihan secara langsung. LynkOmni tidak pernah menyimpan uang Anda.",
   "ws_pay_nav": "Menerima pembayaran",
   "ws_pay_title": "Terima pembayaran dengan setiap metode yang dipakai pelanggan Anda.",
+  "ws_placeholder_prices": "Harga dan batas kartu masih sementara sampai penerbit kartu berizin di negara Anda menandatangani kerja sama.",
   "ws_plain_line": "Satu aplikasi untuk menjalankan bisnis, uang, dan kehidupan sehari-hari Anda, dengan atau tanpa internet.",
   "ws_plans": "Paket",
   "ws_pricing": "Harga",

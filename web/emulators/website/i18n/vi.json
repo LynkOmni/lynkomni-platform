@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "3e3a1fd2467cd0e7bde24d2fcd0ce529974bbdf1a960fd02f7e40846d6b5a85e",
+ "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
  "texts": {
   "seo_desc_www-home": "LynkOmni là hệ điều hành cho kinh doanh và cuộc sống: POS, thanh toán, kế toán, hóa đơn, kho hàng, lương, đặt chỗ và khách hàng trong một ứng dụng. Trực tuyến hoặc ngoại tuyến.",
   "seo_desc_www-motion": "Chọn LynkMotion cho đất liền, biển hoặc trên không.",
@@ -64,6 +64,7 @@
   "ws_pay_lead": "Mọi dịch vụ nhận tiền đều được thanh toán qua đối tác được cấp phép, và tiền mặt luôn là một lựa chọn khi trực tiếp. LynkOmni không bao giờ giữ tiền của bạn.",
   "ws_pay_nav": "Nhận thanh toán",
   "ws_pay_title": "Nhận thanh toán qua mọi phương thức khách hàng của bạn dùng.",
+  "ws_placeholder_prices": "Giá và hạn mức thẻ là tạm thời cho đến khi tổ chức phát hành thẻ được cấp phép tại quốc gia của bạn ký kết.",
   "ws_plain_line": "Một ứng dụng để vận hành công việc kinh doanh, tiền bạc và cuộc sống hằng ngày, dù có hay không có internet.",
   "ws_plans": "Gói",
   "ws_pricing": "Bảng giá",

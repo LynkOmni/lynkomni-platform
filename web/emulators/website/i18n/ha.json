@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "3e3a1fd2467cd0e7bde24d2fcd0ce529974bbdf1a960fd02f7e40846d6b5a85e",
+ "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
  "texts": {
   "seo_desc_www-home": "LynkOmni tsarin aiki ne na kasuwanci da rayuwa: POS, biyan kuɗi, lissafi, takardun kuɗi, kaya, albashi, ajiyar wuri da abokan ciniki a manhaja ɗaya. A kan layi ko a waje.",
   "seo_desc_www-motion": "Zaɓi LynkMotion don ƙasa, teku ko sama.",
@@ -64,6 +64,7 @@
   "ws_pay_lead": "Kowace hidima da ke karɓar kuɗi ana biyan ta ne ta hannun abokan hulɗa masu lasisi, kuma kuɗin hannu koyaushe ɗaya ne daga cikin zaɓuɓɓuka ido da ido. LynkOmni ba ta taɓa riƙe kuɗinku ba.",
   "ws_pay_nav": "Karɓar kuɗi",
   "ws_pay_title": "Karɓi kuɗi ta kowace hanya da abokan cinikinku ke amfani da ita.",
+  "ws_placeholder_prices": "Farashi da iyakokin kati na wucin gadi ne har sai mai bayar da kati mai lasisi ya sa hannu a ƙasarku.",
   "ws_plain_line": "Manhaja guda don gudanar da kasuwancinka, kuɗinka da rayuwarka ta yau da kullum, da intanet ko ba tare da shi ba.",
   "ws_plans": "Tsari",
   "ws_pricing": "Farashi",

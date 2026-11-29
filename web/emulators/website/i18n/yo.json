@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "3e3a1fd2467cd0e7bde24d2fcd0ce529974bbdf1a960fd02f7e40846d6b5a85e",
+ "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
  "texts": {
   "seo_desc_www-home": "LynkOmni ni ètò ìṣiṣẹ́ fún iṣòwò àti ìgbésí ayé: POS, ìsanwó, ìṣirò owó, ìwé-owó, ọjà, owó oṣù, ìfipamọ́ àti oníbàárà nínú áàpù kan. Lórí ayélujára tàbí láìsí.",
   "seo_desc_www-motion": "Yan LynkMotion fún ilẹ̀, òkun tàbí ojú ọ̀run.",
@@ -64,6 +64,7 @@
   "ws_pay_lead": "Gbogbo iṣẹ́ tí ń gba owó ni a ń san nípasẹ̀ àwọn alábàáṣiṣẹ́ tó ní ìwé àṣẹ, owó ọwọ́ sì máa ń jẹ́ ọ̀kan lára àwọn àṣàyàn lójúkojú. LynkOmni kì í di owó rẹ mú rárá.",
   "ws_pay_nav": "Gbígba owó",
   "ws_pay_title": "Gba owó nípa gbogbo ọ̀nà tí àwọn oníbàárà rẹ ń lò.",
+  "ws_placeholder_prices": "Iye owó àti ààlà káàdì jẹ́ ti ìgbà díẹ̀ títí olùfúnni káàdì tó ní ìwé àṣẹ yóò fi buwọ́lù ní orílẹ̀-èdè rẹ.",
   "ws_plain_line": "Áàpù kan láti ṣàkóso iṣẹ́ rẹ, owó rẹ àti ìgbésí ayé rẹ ojoojúmọ́, pẹ̀lú íńtánẹ́ẹ̀tì tàbí láìsí rẹ̀.",
   "ws_plans": "Ètò",
   "ws_pricing": "Iye owó",

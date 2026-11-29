@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-02EkYP2PJ3HthTcdlUyGRY1iG3bu2CAM324AsfNTOWI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-OwyJdw+WzcVsIF14AIQxHJZ/J7ZIjngIiODbnxov7RU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -6440,6 +6440,51 @@ const appFooter = () => {
     return mainFooterHtml(buildFooter({ now: new Date(), lang: S.lang, words: (k) => (k in EN ? t(k) : undefined),
         pack: { code: p.code, name: p.name, currency: p.currency, tz: p.tz, languages: [], providers: p.providers, card_networks: p.card_networks, wallets: p.wallets } }), esc, (id) => DATA.icons[id] ?? "", { light: markFor(DATA.brand.places, "web-footer", false, FOOTER_LOGO_ROOM[S.size]).svg, dark: markFor(DATA.brand.places, "web-footer", true, FOOTER_LOGO_ROOM[S.size]).svg }, newsBox, newsArt(DATA));
 };
+const FOOT = { key: "", el: null };
+const footKey = () => `${S.lang}|${S.size}|${pack().code}|${signedIn()}`;
+function placeFooter(root) {
+    const slot = root.querySelector("#footSlot");
+    if (!slot)
+        return;
+    if (!FOOT.el || FOOT.key !== footKey()) {
+        const box = document.createElement("div");
+        box.innerHTML = appFooter();
+        FOOT.el = box.firstElementChild;
+        FOOT.key = footKey();
+    }
+    if (FOOT.el)
+        slot.replaceWith(FOOT.el);
+    else
+        slot.remove();
+}
+function patchShell(d, html) {
+    const live = d.querySelector(":scope > .shell"), foot = FOOT.el, liveMain = live?.querySelector("#main");
+    if (!live || !foot || !liveMain || foot.parentElement !== liveMain || FOOT.key !== footKey())
+        return false;
+    const tpl = document.createElement("template");
+    tpl.innerHTML = html;
+    const next = tpl.content.querySelector(".shell"), nextMain = next?.querySelector("#main");
+    if (!next || !nextMain || next.children.length !== live.children.length)
+        return false;
+    nextMain.querySelector("#footSlot")?.remove();
+    while (liveMain.firstChild && liveMain.firstChild !== foot)
+        liveMain.firstChild.remove();
+    for (const n of [...nextMain.childNodes])
+        liveMain.insertBefore(n, foot);
+    const nextBody = nextMain.parentElement, liveBody = liveMain.parentElement;
+    const nextKids = [...next.children];
+    [...live.children].forEach((old, i) => {
+        const nu = nextKids[i];
+        if (old === liveBody && nu === nextBody) {
+            const nuKids = [...nu.children];
+            [...old.children].forEach((o, j) => { const n = nuKids[j]; if (o !== liveMain && n)
+                o.replaceWith(n); });
+        }
+        else
+            old.replaceWith(nu);
+    });
+    return true;
+}
 const FOOTER_LOGO_ROOM = { computer: 180, tablet: 180, phone: 160 };
 const locale = () => `${isTest() ? "en" : S.lang}-${pack().code}`;
 const money = (minor) => { try {
@@ -6880,7 +6925,11 @@ function draw() {
     const head = header({ logo, nav: items, notifications: signedIn() ? S.lines.filter((l) => !l.read && MESSAGES.priorities[MESSAGES.kinds[l.kind]?.priority ?? "low"]?.raises_count).length : 0, signedIn: signedIn(), title: S.size === "computer" ? undefined : t("site_short"), surface: "app" }, S.size, t, icon);
     const nav = signedIn() ? navigation(items, S.size, t, icon) : "";
     const toasts = S.undo.openToasts(Date.now()).map((u) => undoToast(u, Date.now(), t, icon)).join("");
-    d.innerHTML = `<div class="shell">${head}<div class="shell-body">${S.size === "phone" ? "" : nav}<main class="shell-main" id="main"><div data-wait-area data-wrap>${crumbs()}${page()}</div><div class="footer-line">${esc(S.realUser ? "" : t("sandbox"))} <span class="deeplink">account.lynkomni.com${esc(screenPath())}</span></div>${appFooter()}</main></div>${S.size === "phone" ? nav : ""}${overlay()}<div class="toasts">${toasts}</div></div>`;
+    const shellHtml = `<div class="shell">${head}<div class="shell-body">${S.size === "phone" ? "" : nav}<main class="shell-main" id="main"><div data-wait-area data-wrap>${crumbs()}${page()}</div><div class="footer-line">${esc(S.realUser ? "" : t("sandbox"))} <span class="deeplink">account.lynkomni.com${esc(screenPath())}</span></div><div id="footSlot"></div></main></div>${S.size === "phone" ? nav : ""}${overlay()}<div class="toasts">${toasts}</div></div>`;
+    if (!patchShell(d, shellHtml)) {
+        d.innerHTML = shellHtml;
+        placeFooter(d);
+    }
     const side = S.testSize === "phone_side" && S.size === "phone"; // TURN UPDATE 76.8: the phone turned sideways (844 by 390)
     $("#device").className = `device ${S.size}${side ? " side" : ""}`;
     if (S.testSize !== "auto")

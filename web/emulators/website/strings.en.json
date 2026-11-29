@@ -93,5 +93,6 @@
  "ws_d_phone": "Phone",
  "ws_d_tablet": "Tablet",
  "ws_d_computer": "Computer",
- "ws_recommended": "Recommended"
+ "ws_recommended": "Recommended",
+ "ws_placeholder_prices": "Card prices and limits are placeholders until the licensed card issuer is signed in your country."
 }

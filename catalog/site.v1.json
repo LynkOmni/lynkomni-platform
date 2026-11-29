@@ -50,5 +50,11 @@
  "recommended_tier": {
   "tier": "pro",
   "rule": "The plan marked Recommended on every product and on the pricing page (Claude's choice by common practice, the middle paid plan; the owner can change it here). It never claims to be the most popular: no such numbers exist yet."
+ },
+ "placeholder_prices": {
+  "families": [
+   "lynkvcard"
+  ],
+  "rule": "Prices and limits of these products are placeholders until their licensed partner is signed (CLAUDE.md, LynkVCard: tier prices and limits shown anywhere are read from billing and labelled placeholders); their plan section says so in the visitor's language (ws_placeholder_prices)."
  }
 }
