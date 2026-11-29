@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "3e3a1fd2467cd0e7bde24d2fcd0ce529974bbdf1a960fd02f7e40846d6b5a85e",
+ "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
  "texts": {
   "seo_desc_www-home": "LynkOmni est le système d'exploitation des entreprises et de la vie : POS, paiements, comptabilité, facturation, stocks, paie, réservations et clients dans une seule application. En ligne ou hors ligne.",
   "seo_desc_www-motion": "Choisissez LynkMotion pour la terre, la mer ou les airs.",
@@ -64,6 +64,7 @@
   "ws_pay_lead": "Chaque service qui encaisse de l'argent est payé par des partenaires agréés, et les espèces sont toujours l'un des choix en personne. LynkOmni ne détient jamais votre argent.",
   "ws_pay_nav": "Se faire payer",
   "ws_pay_title": "Faites-vous payer par tous les moyens qu'utilisent vos clients.",
+  "ws_placeholder_prices": "Les prix et plafonds des cartes sont provisoires jusqu'à la signature de l'émetteur de cartes agréé dans votre pays.",
   "ws_plain_line": "Une seule app pour gérer votre activité, votre argent et votre quotidien, avec ou sans internet.",
   "ws_plans": "Formules",
   "ws_pricing": "Tarifs",

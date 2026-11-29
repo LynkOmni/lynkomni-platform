@@ -32,7 +32,7 @@ def uses_shell(emulator):
 
 # Word folders a page carries when it uses the module anywhere, even through another shared part (the footer and the
 # shell use ts/src/names.ts): every Lynk name a page shows must carry its plain word (catalog/names.v1.json).
-DEEP_WORDS = (("errorbox", os.path.join("web", "fields")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")))
+DEEP_WORDS = (("errorbox", os.path.join("web", "fields")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")))
 
 
 def imported_modules(emulator):
@@ -360,6 +360,27 @@ def launcher():
     return [{"family": p["family"], "name": billing.FAMILIES[p["family"]][1], "app": p.get("app") or ""} for p in products]
 
 
+def plan_features(family):
+    """What each plan of a product gives (billing FEATURES: each tier its own additions), for the plan cards and Compare every
+    feature, or None while any feature or word value of the product still has no words in web/plans (pf_<feature>, pv_<value>);
+    a value that is a product's family id shows as its Lynk name."""
+    with open(os.path.join(ROOT, "web", "plans", "strings.en.json"), encoding="utf-8") as f:
+        words = json.load(f)
+    tiers = billing.FEATURES.get(family)
+    if not tiers:
+        return None
+    out = []
+    for d in tiers:
+        row = []
+        for k, v in d.items():
+            vals = list(v) if isinstance(v, tuple) else [v]
+            if not ({f"pf_{k}", f"pf_no_{k}"} & set(words)) or any(isinstance(x, str) and x not in billing.FAMILIES and f"pv_{x}" not in words for x in vals):
+                return None
+            row.append([k, list(v) if isinstance(v, tuple) else v])   # pairs keep billing's order through sorted JSON
+        out.append(row)
+    return out
+
+
 def site():
     """The website (build section 5, catalog/site.v1.json): every product with its page, Lynk name, menu group, plans and prices in
     whole US cents (services/billing.py FAMILIES), its picture in both themes, and its availability gate; the pages built so far."""
@@ -380,6 +401,11 @@ def site():
         out.append({"family": fam, "name": short, "page": p["page"], "group": group_of.get(fam, ""), "tiers": list(tiers),
                     "cents": [int(Decimal(str(x)) * 100) for x in prices], "gate": reg["gates"].get(fam),
                     "picture": {th: svg(visuals.get(p["illustration"], th).path) for th in ("light", "dark")}})
+        if fam in reg.get("placeholder_prices", {}).get("families", []):
+            out[-1]["placeholder"] = True
+        feats = plan_features(fam)
+        if feats:
+            out[-1]["features"] = feats
     built = set(reg["built"]) | {p["breadcrumb"][-1] for p in pages if p["kind"] in reg["built_kinds"]}
     gates = sorted({g for k, g in reg["gates"].items() if k != "rule"})
     codes = list(country_packs(phone=False))

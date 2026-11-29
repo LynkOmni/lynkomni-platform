@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "3e3a1fd2467cd0e7bde24d2fcd0ce529974bbdf1a960fd02f7e40846d6b5a85e",
+ "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
  "texts": {
   "seo_desc_www-home": "LynkOmni es el sistema operativo para los negocios y la vida: POS, pagos, contabilidad, facturación, inventario, nóminas, reservas y clientes en una sola aplicación. Con o sin conexión.",
   "seo_desc_www-motion": "Elija LynkMotion para tierra, mar o aire.",
@@ -64,6 +64,7 @@
   "ws_pay_lead": "Cada servicio que recibe dinero cobra a través de socios con licencia, y el efectivo siempre es una de las opciones en persona. LynkOmni nunca guarda tu dinero.",
   "ws_pay_nav": "Cobrar",
   "ws_pay_title": "Cobra con cualquier método que usen tus clientes.",
+  "ws_placeholder_prices": "Los precios y límites de las tarjetas son provisionales hasta que se firme con el emisor de tarjetas autorizado en tu país.",
   "ws_plain_line": "Una app para gestionar tu negocio, tu dinero y tu día a día, con o sin internet.",
   "ws_plans": "Planes",
   "ws_pricing": "Precios",

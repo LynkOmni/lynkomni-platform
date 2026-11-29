@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "3e3a1fd2467cd0e7bde24d2fcd0ce529974bbdf1a960fd02f7e40846d6b5a85e",
+ "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
  "texts": {
   "seo_desc_www-home": "LynkOmni is het besturingssysteem voor bedrijf en leven: POS, betalingen, boekhouding, facturen, voorraad, salarissen, boekingen en klanten in één app. Online of offline.",
   "seo_desc_www-motion": "Kies LynkMotion voor land, zee of lucht.",
@@ -64,6 +64,7 @@
   "ws_pay_lead": "Elke dienst die geld ontvangt, wordt betaald via erkende partners, en contant geld is ter plaatse altijd een van de keuzes. LynkOmni houdt nooit uw geld.",
   "ws_pay_nav": "Betaald worden",
   "ws_pay_title": "Word betaald via elke methode die uw klanten gebruiken.",
+  "ws_placeholder_prices": "Kaartprijzen en limieten zijn voorlopig tot de erkende kaartuitgever in uw land heeft getekend.",
   "ws_plain_line": "Eén app voor je bedrijf, je geld en je dagelijks leven, met of zonder internet.",
   "ws_plans": "Abonnementen",
   "ws_pricing": "Prijzen",

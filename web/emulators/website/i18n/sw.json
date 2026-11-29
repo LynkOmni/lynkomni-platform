@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "3e3a1fd2467cd0e7bde24d2fcd0ce529974bbdf1a960fd02f7e40846d6b5a85e",
+ "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
  "texts": {
   "seo_desc_www-home": "LynkOmni ni mfumo wa uendeshaji wa biashara na maisha: POS, malipo, uhasibu, ankara, bidhaa, mishahara, uhifadhi na wateja katika programu moja. Mtandaoni au nje ya mtandao.",
   "seo_desc_www-motion": "Chagua LynkMotion kwa nchi kavu, bahari au angani.",
@@ -64,6 +64,7 @@
   "ws_pay_lead": "Kila huduma inayopokea pesa hulipwa kupitia washirika wenye leseni, na pesa taslimu daima ni moja ya chaguo ana kwa ana. LynkOmni haishiki pesa zako kamwe.",
   "ws_pay_nav": "Kupokea malipo",
   "ws_pay_title": "Pokea malipo kwa kila njia wanayotumia wateja wako.",
+  "ws_placeholder_prices": "Bei na vikomo vya kadi ni vya muda hadi mtoaji wa kadi mwenye leseni asaini katika nchi yako.",
   "ws_plain_line": "Programu moja ya kuendesha biashara yako, pesa zako na maisha yako ya kila siku, ukiwa na intaneti au bila.",
   "ws_plans": "Mipango",
   "ws_pricing": "Bei",

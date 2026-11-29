@@ -131,6 +131,40 @@ const appFooter = (): string => {
     pack: { code: p.code, name: p.name, currency: p.currency, tz: p.tz, languages: [], providers: p.providers, card_networks: p.card_networks, wallets: p.wallets } }), esc, (id) => DATA.icons[id] ?? "",
     { light: markFor(DATA.brand.places, "web-footer", false, FOOTER_LOGO_ROOM[S.size]).svg, dark: markFor(DATA.brand.places, "web-footer", true, FOOTER_LOGO_ROOM[S.size]).svg }, newsBox, newsArt(DATA));
 };
+/** The footer changes only with the language, the size and the country, so it is built once for each and the same element is put
+ *  back after every redraw instead of being parsed again (speed budget: a tap never re-parses the footer and its pictures). */
+const FOOT: { key: string; el: HTMLElement | null } = { key: "", el: null };
+const footKey = (): string => `${S.lang}|${S.size}|${pack().code}|${signedIn()}`;
+function placeFooter(root: HTMLElement): void {
+  const slot = root.querySelector<HTMLElement>("#footSlot"); if (!slot) return;
+  if (!FOOT.el || FOOT.key !== footKey()) {
+    const box = document.createElement("div"); box.innerHTML = appFooter();
+    FOOT.el = box.firstElementChild as HTMLElement | null; FOOT.key = footKey();
+  }
+  if (FOOT.el) slot.replaceWith(FOOT.el); else slot.remove();
+}
+/** A redraw with the same frame (size, language, country, signed in or not) keeps the footer where it is and swaps everything else
+ *  around it, so the browser never lays the footer out again for a tap; anything else draws the whole screen. */
+function patchShell(d: HTMLElement, html: string): boolean {
+  const live = d.querySelector<HTMLElement>(":scope > .shell"), foot = FOOT.el, liveMain = live?.querySelector<HTMLElement>("#main");
+  if (!live || !foot || !liveMain || foot.parentElement !== liveMain || FOOT.key !== footKey()) return false;
+  const tpl = document.createElement("template"); tpl.innerHTML = html;
+  const next = tpl.content.querySelector<HTMLElement>(".shell"), nextMain = next?.querySelector<HTMLElement>("#main");
+  if (!next || !nextMain || next.children.length !== live.children.length) return false;
+  nextMain.querySelector("#footSlot")?.remove();
+  while (liveMain.firstChild && liveMain.firstChild !== foot) liveMain.firstChild.remove();
+  for (const n of [...nextMain.childNodes]) liveMain.insertBefore(n, foot);
+  const nextBody = nextMain.parentElement, liveBody = liveMain.parentElement;
+  const nextKids = [...next.children];
+  [...live.children].forEach((old, i) => {
+    const nu = nextKids[i] as HTMLElement;
+    if (old === liveBody && nu === nextBody) {
+      const nuKids = [...nu.children];
+      [...old.children].forEach((o, j) => { const n = nuKids[j]; if (o !== liveMain && n) o.replaceWith(n); });
+    } else old.replaceWith(nu);
+  });
+  return true;
+}
 /** Room for the footer logo (brand surface web-footer): the full logo whenever 120 px or more is free, which is every size here. */
 const FOOTER_LOGO_ROOM: Record<string, number> = { computer: 180, tablet: 180, phone: 160 };
 const locale = (): string => `${isTest() ? "en" : S.lang}-${pack().code}`;
@@ -518,7 +552,8 @@ function draw(): void { const dv = document.getElementById("cDevice"); if (dv) d
   const head = header({ logo, nav: items, notifications: signedIn() ? S.lines.filter((l) => !l.read && MESSAGES.priorities[MESSAGES.kinds[l.kind]?.priority ?? "low"]?.raises_count).length : 0, signedIn: signedIn(), title: S.size === "computer" ? undefined : t("site_short"), surface: "app" }, S.size, t, icon);
   const nav = signedIn() ? navigation(items, S.size, t, icon) : "";
   const toasts = S.undo.openToasts(Date.now()).map((u) => undoToast(u, Date.now(), t, icon)).join("");
-  d.innerHTML = `<div class="shell">${head}<div class="shell-body">${S.size === "phone" ? "" : nav}<main class="shell-main" id="main"><div data-wait-area data-wrap>${crumbs()}${page()}</div><div class="footer-line">${esc(S.realUser ? "" : t("sandbox"))} <span class="deeplink">account.lynkomni.com${esc(screenPath())}</span></div>${appFooter()}</main></div>${S.size === "phone" ? nav : ""}${overlay()}<div class="toasts">${toasts}</div></div>`;
+  const shellHtml = `<div class="shell">${head}<div class="shell-body">${S.size === "phone" ? "" : nav}<main class="shell-main" id="main"><div data-wait-area data-wrap>${crumbs()}${page()}</div><div class="footer-line">${esc(S.realUser ? "" : t("sandbox"))} <span class="deeplink">account.lynkomni.com${esc(screenPath())}</span></div><div id="footSlot"></div></main></div>${S.size === "phone" ? nav : ""}${overlay()}<div class="toasts">${toasts}</div></div>`;
+  if (!patchShell(d, shellHtml)) { d.innerHTML = shellHtml; placeFooter(d); }
   const side = S.testSize === "phone_side" && S.size === "phone";      // TURN UPDATE 76.8: the phone turned sideways (844 by 390)
   $("#device").className = `device ${S.size}${side ? " side" : ""}`;
   if (S.testSize !== "auto") applyLayout(d, layoutFor(DEVICES, { interface: S.choice.interface, ...(side ? { width: 844, height: 390 } : { width: { computer: 1280, tablet: 800, phone: 390 }[S.size] ?? 1280, height: { computer: 800, tablet: 1280, phone: 844 }[S.size] ?? 800 }) }));
