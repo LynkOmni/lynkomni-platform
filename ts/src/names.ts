@@ -12,7 +12,7 @@ import { NAMES_EN, NAMES_REG } from "./names.generated.js";
 
 export type Say = (key: string, vars?: Record<string, string | number>) => string;
 export type NamesMode = "brand_first" | "plain_first";
-export interface NameEntry { id: string; name: string; kind: "product" | "service" | "feature" | "card_group" | "device"; family?: string; families?: string[]; part_of?: string; about?: boolean; icon?: string | null; spoken: string }
+export interface NameEntry { id: string; name: string; kind: "product" | "engine" | "service" | "feature" | "card_group" | "device"; family?: string; families?: string[]; part_of?: string; about?: boolean; icon?: string | null; spoken: string }
 export interface NamesRegister { max_plain_chars: number; company: string[]; internal: string[]; retired: string[]; names: NameEntry[];
   now_called: { old: string; id: string; since: string }[]; similar: { id: string; names: string[] }[]; familiar_after: number;
   plain_word_check: { allowed_short: string[]; words_never: string[]; rule?: string }; asks: { min_shown: number; rule?: string } }

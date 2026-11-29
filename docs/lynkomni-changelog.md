@@ -2,6 +2,14 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.133.0 (2026-11-29)
+Payments are internal (owner): LynkMPay, LynkCheckout and LynkRecover are LynkOmni's own payment engines, never products.
+- They have no plan or price of their own and are gone from the website menus, footer, pricing and product pages; /mpay, /checkout and /recover now lead to one information page, /payments (built with the website in section 5).
+- Every service that takes money uses them (LynkPOS, LynkInv, LynkSchool, LynkAcademy, LynkProperty, LynkJobs, LynkBooking, LynkBet, LynkEssential), and their features (more partners, retries, LynkProof, LynkSplit, pay links, repeat payments) come with that service at its own tier.
+- To make up for the retired tiers, the services that carry most payments were topped up: LynkPOS $15/$35/$89 (was $12/$29/$79), LynkInv $7/$19/$48 (was $5/$15/$39), LynkOps $21/$51/$133 (was $20/$49/$129) and LynkSuite $32/$81/$205 (was $29/$75/$195, still about 36% below its nine services). One more LynkPOS device is now $10 a month (the locked rule: Pro price per device times 1.35). The other services that take money keep their prices.
+- LynkOmni also earns its share of each payment, taken by the licensed partner (0.3%, an assumption until contracts). In the revenue model the global stage comes back to about $40.50 million a month, as before; the adoption mix is an assumption.
+- Payment screens on the till now count under LynkPOS devices. Their names stay reserved and are still explained inside the app. LynkVCard and LynkExchange stay products, because people use them directly.
+
 ## v0.132.1 (2026-11-29)
 COOKIE UPDATE planned (owner): master blueprint section 99, build table 99.6.
 - LynkOmni tracks nobody, so it needs no cookie banner. Everything a page or app keeps on a device will be listed in one register, with its purpose in plain words in 38 languages, and anything not listed fails the tests.

@@ -1504,26 +1504,26 @@
     {
      "theme": "light",
      "file": "charts/chart-pricing-ladder.light.svg",
-     "sha256": "7bad916a7c455a9186da403a1b9be7ed752ef3ff0a85508f35347ca0787e9a3c",
-     "bytes": 45754
+     "sha256": "c3d56c5e4199a4533ff772b82474bed5f8b90111c6b48a64b6941e0b09ebf553",
+     "bytes": 42396
     },
     {
      "theme": "dark",
      "file": "charts/chart-pricing-ladder.dark.svg",
-     "sha256": "951ddaaa5d2ce802a97d0b5b9e76dab75abe1e528dc5587598262a35812699f1",
-     "bytes": 45754
+     "sha256": "284dca8cce31fea75e84d1a8ba3c2c0b23c2f80b3dfd06f6470c45f44652e4c5",
+     "bytes": 42396
     },
     {
      "theme": "contrast-light",
      "file": "charts/chart-pricing-ladder.contrast-light.svg",
-     "sha256": "c7ed73462acb2d136d6ada463f9862950c41330ddfc360c4111df776071d6f9a",
-     "bytes": 45754
+     "sha256": "846b17566e81c0208b8f68bb0b4fda4dcffa348fb1e447dc79ec0a55405ed360",
+     "bytes": 42396
     },
     {
      "theme": "contrast-dark",
      "file": "charts/chart-pricing-ladder.contrast-dark.svg",
-     "sha256": "64b1e38c91a296cfa2616668ea5ff4abef941c596cc9c3b4f1e08ccdac083c8d",
-     "bytes": 45754
+     "sha256": "7dd5fc7adb0b720d9760e7f8b26b021a8c5d3792046e9cf5c2b322fad8dca15e",
+     "bytes": 42396
     }
    ]
   },
@@ -1539,25 +1539,25 @@
     {
      "theme": "light",
      "file": "charts/chart-revenue-path.light.svg",
-     "sha256": "c5ea92d27f3d8ccf97c7013d3f75893e4ad0f1fc983faa15314f3459ad2c09b1",
+     "sha256": "d5bffd468d4d67a68dee82509adc651c513c62c45abe5272ece8de92f99ae094",
      "bytes": 11297
     },
     {
      "theme": "dark",
      "file": "charts/chart-revenue-path.dark.svg",
-     "sha256": "a4d922ba435acc23a07eb886b09102561d6a56c9e8074ae282713f96a17f6376",
+     "sha256": "b913ef55d6f9fa1c50bc661bd624e6ec9207e38b045b22900eac1d773ae72611",
      "bytes": 11297
     },
     {
      "theme": "contrast-light",
      "file": "charts/chart-revenue-path.contrast-light.svg",
-     "sha256": "0e623f03c276851c3f7d832c4caafb42bc2f09b5df78e8cef661e8a892d17402",
+     "sha256": "07f74f99aa3a5f1227a01f4349c7998d0bd1403a852b638d156e686c07b46784",
      "bytes": 11297
     },
     {
      "theme": "contrast-dark",
      "file": "charts/chart-revenue-path.contrast-dark.svg",
-     "sha256": "973488c38546387d18387cb9baafc95d55d9d788e6f9a48520ed8a719ba9ce48",
+     "sha256": "7a28b632a9a6effa8b1d5cb5dd484ac119db499693f40b11e8b6f58cff2815ce",
      "bytes": 11297
     }
    ]

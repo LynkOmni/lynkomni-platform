@@ -222,7 +222,7 @@ def brand_places():
 
 def entitlement(family, tier):
     out = {}
-    for d in billing.FEATURES[family][: billing.FAMILIES[family][2].index(tier) + 1]:
+    for d in billing.FEATURES[family][: billing.SERVICES[family].index(tier) + 1]:
         out.update(d)
     return out
 
@@ -389,7 +389,7 @@ def main(emulator):
         "packs": packs, "packOrder": list(packs),   # the country chooser: the sample pack first, then every real pack
         "serviceCatalog": [{"service": sv, "id": nm.lower(), "name": nm, "icon": ic, "href": HREF.get(nm, f"/{sv}")} for sv, nm, ic in SERVICES], "methods": list(METHOD_ITEMS), "offMessage": off["message"],
         # what each LynkPOS plan allows (billing FEATURES merged up to the tier) and the PLACEHOLDER rates behind the second-currency estimate (core/money.py, ledger fx_rates)
-        "entitlements": {tier: entitlement("lynkpos", tier) for tier in billing.FAMILIES["lynkpos"][2]}, "checkout": {tier: entitlement("lynkcheckout", tier) for tier in billing.FAMILIES["lynkcheckout"][2]},
+        "entitlements": {tier: entitlement("lynkpos", tier) for tier in billing.FAMILIES["lynkpos"][2]}, "checkout": {tier: entitlement("lynkcheckout", tier) for tier in billing.SERVICES["lynkcheckout"]},
         "fx": {k: float(v) for k, v in USD_RATES.items()},
         **(cards() if emulator == "vcard-card" else {}),
         **({"automations": automations(3), "taxBp": tax_rates(), "autoSystem": auto_system()} if emulator == "owner-web" else {}),

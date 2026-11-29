@@ -69,8 +69,8 @@ export function columns(lang: string, words?: Words): Column[] {
   const tt = (k: string): string => say(lang, words, k);
   const cols: Omit<Column, "span">[] = [
     { id: "products", title: tt("products"), items: [brand("suite", "LynkSuite", "/suite"), brand("pos", "LynkPOS", "/pos"), brand("stock", "LynkStock", "/stock"), brand("acc", "LynkAcc", "/accounting"), brand("inv", "LynkInv", "/invoicing"), brand("crm", "LynkCRM", "/crm"), brand("ops", "LynkOps", "/ops"),
-      brand("stat", "LynkStat", "/analytics"), brand("grow", "LynkGrow", "/grow"), brand("rewards", "LynkRewards", "/rewards"), brand("chat", "LynkChat", "/chat"), brand("mpay", "LynkMPay", "/mpay"),
-      brand("checkout", "LynkCheckout", "/checkout"), brand("recover", "LynkRecover", "/recover"), brand("vcard", "LynkVCard", "/vcard"), brand("exchange", "LynkExchange", "https://exchange.lynkomni.com"), brand("assist", "LynkAssist", "/ai"), txt(lang, "pricing", "pricing", "/pricing")] },
+      brand("stat", "LynkStat", "/analytics"), brand("grow", "LynkGrow", "/grow"), brand("rewards", "LynkRewards", "/rewards"), brand("chat", "LynkChat", "/chat"),
+      brand("vcard", "LynkVCard", "/vcard"), brand("exchange", "LynkExchange", "https://exchange.lynkomni.com"), brand("assist", "LynkAssist", "/ai"), txt(lang, "pricing", "pricing", "/pricing")] },
     { id: "move", title: tt("move"), items: [brand("motion", "LynkMotion", "/motion"), brand("trace", "LynkTrace", "/tracking"), brand("guard", "LynkGuard", "/guard"),
       brand("sentry", "LynkSentry", "/protection"), brand("cctv", "LynkCCTV", "/cctv"), brand("gate", "LynkGate", "/gate")] },
     { id: "people", title: tt("people"), items: [brand("attend", "LynkAttend", "/attendance"), brand("queue", "LynkQueue", "/queue"), brand("survey", "LynkSurvey", "/survey"), brand("vote", "LynkVote", "/voting")] },

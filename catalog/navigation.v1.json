@@ -20,9 +20,6 @@
    "id": "get_paid",
    "label_key": "nv_g_get_paid",
    "families": [
-    "lynkmpay",
-    "lynkcheckout",
-    "lynkrecover",
     "lynkvcard",
     "lynkexchange"
    ]

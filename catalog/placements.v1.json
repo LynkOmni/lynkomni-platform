@@ -36,54 +36,36 @@
   },
   {
    "id": "lynkmpay",
-   "kind": "product",
+   "kind": "engine",
    "places": [
     "app_nav",
-    "footer",
     "help",
-    "launcher",
-    "pricing_page",
-    "product_page",
-    "search",
-    "showcase",
-    "sitemap",
-    "website_header"
+    "settings"
    ],
-   "section": 1
+   "section": 1,
+   "what": "Takes card, mobile money and other payments inside every LynkOmni service, through licensed partners"
   },
   {
    "id": "lynkcheckout",
-   "kind": "product",
+   "kind": "engine",
    "places": [
     "app_nav",
-    "footer",
     "help",
-    "launcher",
-    "pricing_page",
-    "product_page",
-    "search",
-    "showcase",
-    "sitemap",
-    "website_header"
+    "settings"
    ],
-   "section": 1
+   "section": 1,
+   "what": "Pay links and QR codes inside LynkInv, LynkBooking and the other services that ask for payment"
   },
   {
    "id": "lynkrecover",
-   "kind": "product",
+   "kind": "engine",
    "places": [
     "app_nav",
-    "footer",
     "help",
-    "launcher",
-    "pricing_page",
-    "product_page",
-    "search",
-    "showcase",
-    "sitemap",
-    "website_header"
+    "settings"
    ],
-   "section": 1
+   "section": 1,
+   "what": "Follows up failed payments inside the services that take them"
   },
   {
    "id": "lynkvcard",
@@ -3478,6 +3460,17 @@
     "sitemap"
    ],
    "section": 4
+  },
+  {
+   "id": "payments_page",
+   "kind": "item",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 5,
+   "what": "The public page about getting paid on LynkOmni (/payments): how payments work through licensed partners, shown as Coming to your country soon. until a partner is signed"
   }
  ]
 }

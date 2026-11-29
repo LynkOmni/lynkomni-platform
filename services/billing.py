@@ -13,18 +13,15 @@ from services.control import COMPANY
 MT = ("free", "plus", "pro", "max")
 # id: full name, short name, tiers, standard USD price per tier, kind, inside LynkSuite?
 FAMILIES = {
- "lynkpos":      ("LynkOmni Point of Sale", "LynkPOS", MT, (0, 12, 29, 79), "merchant", True),
+ "lynkpos":      ("LynkOmni Point of Sale", "LynkPOS", MT, (0, 15, 35, 89), "merchant", True),      # PAYMENTS INTERNAL top-up 2026-11-29 (was 12, 29, 79): carries payments
  "lynkacc":      ("LynkOmni Accounting", "LynkAcc", MT, (0, 6, 19, 49), "merchant", True),       # took over LynkLedger (2026-11-07); OFFICE UPDATE top-up 2026-11-18 (was 15, 40)
- "lynkinv":      ("LynkOmni Invoicing", "LynkInv", MT, (0, 5, 15, 39), "merchant", True),        # moved out of LynkCheckout (2026-11-07); OFFICE UPDATE top-up (was 12, 32)
+ "lynkinv":      ("LynkOmni Invoicing", "LynkInv", MT, (0, 7, 19, 48), "merchant", True),        # PAYMENTS INTERNAL top-up 2026-11-29 (was 5, 15, 39);        # moved out of LynkCheckout (2026-11-07); OFFICE UPDATE top-up (was 12, 32)
  "lynkcrm":      ("LynkOmni CRM", "LynkCRM", MT, (0, 6, 19, 49), "merchant", True),             # OFFICE UPDATE top-up 2026-11-18 (was 15, 40)
  "lynkstock":    ("LynkOmni Inventory and Reordering", "LynkStock", MT, (0, 3, 9, 22), "merchant", True),
  "lynkrewards":  ("LynkOmni Loyalty", "LynkRewards", MT, (0, 3, 9, 22), "merchant", True),
  "lynkstat":     ("LynkOmni Analytics", "LynkStat", MT, (0, 12, 29, 79), "merchant", True),      # took over LynkDash (2026-11-08)
  "lynkgrow":     ("LynkOmni Growth Engine", "LynkGrow", MT, (0, 4, 12, 32), "merchant", True),
  "lynkchat":     ("LynkOmni Chat", "LynkChat", MT, (0, 4, 11, 27), "merchant", True),
- "lynkmpay":     ("LynkOmni Merchant Payments", "LynkMPay", MT, (0, 5, 15, 38), "merchant", False),
- "lynkrecover":  ("LynkOmni Payment Failure Recovery", "LynkRecover", MT, (0, 3, 7, 12), "merchant", False),
- "lynkcheckout": ("LynkOmni Pay-by-Link and QR", "LynkCheckout", MT, (0, 3, 7, 15), "merchant", False),
  "lynkassist":   ("LynkOmni Assistant", "LynkAssist", MT, (0, 6, 15, 35), "merchant", False),
  "lynkvcard":    ("LynkOmni Virtual Card", "LynkVCard", MT, (0, 4, 12, 30), "merchant", False),   # add-on family, never inside LynkSuite
  "lynkdev":      ("LynkOmni Developer Infrastructure", "LynkDev", ("free", "starter", "business", "enterprise"), (0, 500, 2500, 15000), "developer", False),
@@ -55,9 +52,27 @@ FAMILIES = {
  "lynkfiles":     ("LynkOmni Files", "LynkFiles", MT, (0, 4, 11, 29), "office", False),
  "lynkjobs":     ("LynkOmni Jobs", "LynkJobs", MT, (0, 15, 45, 129), "office", False),            # employers; seekers' LynkJobs Pass: JOBS_PASS_PRICES
  "lynkbet":      ("LynkOmni Betting", "LynkBet", MT, (0, 7, 19, 45), "merchant", False),   # BETTING UPDATE (owner 2026-11-24, blueprint 86): per shop, add-on outside LynkSuite
- "lynkops":      ("LynkOmni Operations", "LynkOps", MT, (0, 20, 49, 129), "bundle", True),       # a tier: LynkAcc, LynkInv, LynkCRM and LynkStat together
- "lynksuite":    ("LynkOmni Suite", "LynkSuite", MT, (0, 29, 75, 195), "suite", False),
+ "lynkops":      ("LynkOmni Operations", "LynkOps", MT, (0, 21, 51, 133), "bundle", True),       # PAYMENTS INTERNAL top-up 2026-11-29 (was 20, 49, 129);       # a tier: LynkAcc, LynkInv, LynkCRM and LynkStat together
+ "lynksuite":    ("LynkOmni Suite", "LynkSuite", MT, (0, 32, 81, 205), "suite", False),   # PAYMENTS INTERNAL top-up 2026-11-29 (was 29, 75, 195)
 }
+# PAYMENTS INTERNAL (owner 2026-11-29): LynkMPay, LynkCheckout and LynkRecover are LynkOmni's internal payment engines, never products:
+# no plan, no price, no product page, no place in the website menus, footer or pricing. Each service that takes money uses them
+# (PAYMENT_SERVICES) and gets their features at its OWN tier (owner: "assigned to the other services based on the tier of the
+# services"); the services that carry payments were topped up to make up for the retired tiers. LynkOmni earns only its share of
+# each payment, taken by the licensed partner (SERVICE_FEES payment_partner_share_bps, an assumption until contracts).
+ENGINES = {
+ "lynkmpay":     ("LynkOmni Merchant Payments", "LynkMPay", MT, "engine"),
+ "lynkcheckout": ("LynkOmni Pay-by-Link and QR", "LynkCheckout", MT, "engine"),
+ "lynkrecover":  ("LynkOmni Payment Failure Recovery", "LynkRecover", MT, "engine"),
+}
+SERVICES = {**{k: v[2] for k, v in FAMILIES.items()}, **{k: v[2] for k, v in ENGINES.items()}}   # every service id and its tiers
+_ALL_ENGINES = ("lynkmpay", "lynkcheckout", "lynkrecover")
+PAYMENT_SERVICES = {          # service: the engines it uses; the engines' features follow this service's own tier
+    "lynkpos": _ALL_ENGINES, "lynkinv": _ALL_ENGINES, "lynkschool": _ALL_ENGINES, "lynkacademy": _ALL_ENGINES,
+    "lynkproperty": _ALL_ENGINES, "lynkjobs": _ALL_ENGINES, "lynkbooking": ("lynkmpay", "lynkcheckout"),
+    "lynkbet": ("lynkmpay",), "lynkessential": ("lynkmpay", "lynkrecover"),
+}
+
 BUNDLE_KINDS = ("bundle", "suite")
 OPS_MEMBERS = ["lynkacc", "lynkinv", "lynkcrm", "lynkstat"]          # the four services inside LynkOps (LynkStat joined 2026-11-08)
 SUITE_MEMBERS = [k for k, v in FAMILIES.items() if v[5] and v[4] not in BUNDLE_KINDS]   # the nine products inside LynkSuite
@@ -374,7 +389,7 @@ FEATURES["lynkbet"] = [
 # again. A family with no device number gets the LynkPOS ladder. Customer-facing screens are free and unlimited and practice mode
 # never counts (core/emulators.py). Extra devices on Plus and Pro: EMULATOR_EXTRA_CENTS; a day pass for events: SERVICE_FEES.
 EMULATOR_LADDER = (1, 2, 5, None)
-EMULATOR_FAMILIES = ("lynkpos", "lynkstock", "lynkrewards", "lynkmpay", "lynkcheckout", "lynkessential", "lynkbooking", "lynkmotion_land", "lynkmotion_sea", "lynkmotion_air", "lynktrace", "lynkguard", "lynksentry",
+EMULATOR_FAMILIES = ("lynkpos", "lynkstock", "lynkrewards", "lynkessential", "lynkbooking", "lynkmotion_land", "lynkmotion_sea", "lynkmotion_air", "lynktrace", "lynkguard", "lynksentry",
                      "lynkattend", "lynkqueue", "lynksurvey", "lynkbet", "lynkhr", "lynkproject", "lynkfiles")   # build section 4B: no new limit, their own locked units
 for _f in EMULATOR_FAMILIES:
     for _i in range(len(MT)):
@@ -387,6 +402,7 @@ for _f in EMULATOR_FAMILIES:
         FEATURES[_f][_i]["emulator_slots"] = _v
 # Fees that are not tier limits (second review; assumptions until contracts): shares are paid by partners, never by merchants.
 SERVICE_FEES = {
+    "payment_partner_share_bps": 30,   # LynkOmni's share of each electronic payment, taken by the licensed partner (an assumption)
     "standing_payment_share_bps": 30, "get_paid_early_referral_bps": 50, "delivery_share_cents": 10, "extended_warranty_referral_cents": 100,
     "lease_margin_cents_per_month": 100, "registration_referral_cents": 500, "academy_certificate_cents": 1000,
     "lynkstat_setup_cents": 9900,      # LynkOps Setup includes it, so it is never charged twice
@@ -406,7 +422,7 @@ SERVICE_FEES = {
 # One more staff device a month, per family, on Plus and Pro (Max has no limit; Free upgrades or takes a day pass). Owner 2026-11-19:
 # each is the Pro price per device times 1.35, rounded up to whole dollars (at least $2), so stacking extras never beats the next
 # tier and the panel says so when the next tier costs less. LOCKED with the prices (tests/test_price_lock.py).
-EMULATOR_EXTRA_CENTS = {"lynkpos": 800, "lynkmpay": 400, "lynkstock": 300, "lynkrewards": 300, "lynkcheckout": 200, "lynkessential": 200,
+EMULATOR_EXTRA_CENTS = {"lynkpos": 1000, "lynkstock": 300, "lynkrewards": 300, "lynkessential": 200,
                         "lynkmotion_land": 1400, "lynkmotion_sea": 1900, "lynkmotion_air": 2700, "lynktrace": 800, "lynkguard": 1400}
 # LynkBooking: its devices follow its own places (BOOKING_PLACES_INCLUDED). LOCATION UPDATE (2026-11-26): LynkMotion's three ladders and
 # LynkTrace follow the same locked rule (Pro price / 5 devices x 1.35, rounded up); LynkTrace keeps LynkMotion's earlier 800.
@@ -649,7 +665,7 @@ class Billing:
         for e in s.c.store.of(account, "subscription.set"):
             h[e["payload"]["family"]] = e["payload"]["tier"]
         return h
-    def _idx(s, family, tier): return FAMILIES[family][2].index(tier)
+    def _idx(s, family, tier): return SERVICES[family].index(tier)
     def _usd(s, family, tier): return FAMILIES[family][3][s._idx(family, tier)]
     def _covered(s, held, fam):
         """The tier of `fam` that bundles and inclusions already provide, from what the account holds."""
@@ -678,10 +694,20 @@ class Billing:
             top = own if s._idx(fam, own) > s._idx(fam, via) else via
             out[fam] = {"tier": top, "source": "bundle" if (via != "free" and s._idx(fam, via) >= s._idx(fam, own)) else "standalone"}
         return out
-    def tier(s, account, family): return s.effective(account)[family]["tier"]
-    def entitlement(s, account, family):
+    def tier(s, account, family, service=None):
+        """A product's tier. For an internal payment engine: the tier of the service using it (`service`), or, when no service is
+        named, the highest tier among the account's services that use that engine (an engine has no plan of its own)."""
+        if family in ENGINES:
+            eff = s.effective(account)
+            users = [service] if service else [f for f, e in PAYMENT_SERVICES.items() if family in e]
+            for u in users:
+                if family not in PAYMENT_SERVICES.get(u, ()):
+                    raise ValueError(f"{u} does not use {family}")
+            return MT[max(MT.index(eff[u]["tier"]) for u in users)]
+        return s.effective(account)[family]["tier"]
+    def entitlement(s, account, family, service=None):
         ent = {}
-        for d in FEATURES[family][: s._idx(family, s.tier(account, family)) + 1]:
+        for d in FEATURES[family][: s._idx(family, s.tier(account, family, service)) + 1]:
             ent.update(d)
         return ent
     def support_level(s, account):

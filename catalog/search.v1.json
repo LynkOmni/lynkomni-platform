@@ -319,22 +319,6 @@
    "old_names": []
   },
   {
-   "url": "https://lynkomni.com/checkout",
-   "kind": "product",
-   "title_key": "seo_title_www-checkout",
-   "description_key": "seo_desc_www-checkout",
-   "breadcrumb": [
-    "/",
-    "/checkout"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "planned",
-   "name": "LynkCheckout",
-   "plain_key": "nm_checkout",
-   "old_names": []
-  },
-  {
    "url": "https://lynkomni.com/contact",
    "kind": "company",
    "title_key": "seo_title_www-contact",
@@ -635,19 +619,6 @@
    "status": "planned"
   },
   {
-   "url": "https://lynkomni.com/legal/copyright",
-   "kind": "legal",
-   "title_key": "seo_title_www-legal-copyright",
-   "description_key": "seo_desc_www-legal-copyright",
-   "breadcrumb": [
-    "/",
-    "/legal/copyright"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "planned"
-  },
-  {
    "url": "https://lynkomni.com/legal/cookies",
    "kind": "legal",
    "title_key": "seo_title_www-legal-cookies",
@@ -655,6 +626,19 @@
    "breadcrumb": [
     "/",
     "/legal/cookies"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "planned"
+  },
+  {
+   "url": "https://lynkomni.com/legal/copyright",
+   "kind": "legal",
+   "title_key": "seo_title_www-legal-copyright",
+   "description_key": "seo_desc_www-legal-copyright",
+   "breadcrumb": [
+    "/",
+    "/legal/copyright"
    ],
    "langs": "all",
    "build_section": 5,
@@ -764,22 +748,6 @@
    "old_names": []
   },
   {
-   "url": "https://lynkomni.com/mpay",
-   "kind": "product",
-   "title_key": "seo_title_www-mpay",
-   "description_key": "seo_desc_www-mpay",
-   "breadcrumb": [
-    "/",
-    "/mpay"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "planned",
-   "name": "LynkMPay",
-   "plain_key": "nm_mpay",
-   "old_names": []
-  },
-  {
    "url": "https://lynkomni.com/names",
    "kind": "help",
    "title_key": "seo_title_www-names",
@@ -843,6 +811,19 @@
     "/",
     "/partners",
     "/partners/accountants"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "planned"
+  },
+  {
+   "url": "https://lynkomni.com/payments",
+   "kind": "page",
+   "title_key": "seo_title_www-payments",
+   "description_key": "seo_desc_www-payments",
+   "breadcrumb": [
+    "/",
+    "/payments"
    ],
    "langs": "all",
    "build_section": 5,
@@ -939,22 +920,6 @@
    "status": "planned",
    "name": "LynkQueue",
    "plain_key": "nm_queue",
-   "old_names": []
-  },
-  {
-   "url": "https://lynkomni.com/recover",
-   "kind": "product",
-   "title_key": "seo_title_www-recover",
-   "description_key": "seo_desc_www-recover",
-   "breadcrumb": [
-    "/",
-    "/recover"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "planned",
-   "name": "LynkRecover",
-   "plain_key": "nm_recover",
    "old_names": []
   },
   {

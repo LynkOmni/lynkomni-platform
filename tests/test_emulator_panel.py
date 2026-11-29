@@ -31,7 +31,7 @@ class Register(unittest.TestCase):
 
     def test_names_services_and_sections_are_real(self):
         for e in E.REG["emulators"]:
-            self.assertIn(e["service"], billing.FAMILIES, e["id"])
+            self.assertIn(e["service"], billing.SERVICES, e["id"])
             self.assertTrue(set(e["devices"]) <= set(E.DEVICE_NAMES), e["id"])
             self.assertIn(e["build_section"], build_sections.ORDER, e["id"])
             self.assertEqual(e["planned"], e["built_in"] is None, e["id"])
@@ -59,7 +59,7 @@ class Rules(unittest.TestCase):
         self.assertEqual(E.may_connect(1, "lynkpos", conns, {"device": "e", "emulator": "pos.customer_display"}), (True, None))   # free and unlimited
         self.assertEqual(E.may_connect(1, "lynkpos", conns, {"device": "e", "emulator": "pos.terminal", "practice": True}), (True, None))
         self.assertEqual(E.may_connect("own_units", "lynkqueue", conns, {"device": "e", "emulator": "queue.counter"}), (True, None))
-        self.assertEqual(E.slots("lynkpos", "plus"), 2); self.assertIsNone(E.slots("lynkstock", "max")); self.assertEqual(E.extra_slot_cents("lynkpos"), 800); self.assertIsNone(E.extra_slot_cents("lynkattend"))
+        self.assertEqual(E.slots("lynkpos", "plus"), 2); self.assertIsNone(E.slots("lynkstock", "max")); self.assertEqual(E.extra_slot_cents("lynkpos"), 1000); self.assertIsNone(E.extra_slot_cents("lynkattend"))
 
     def test_codes_work_once_and_expire(self):
         self.assertTrue(E.code_valid(T0, T0 + 599)); self.assertFalse(E.code_valid(T0, T0 + 601)); self.assertFalse(E.code_valid(T0, T0 + 5, used=True))
@@ -155,7 +155,7 @@ class Panel(unittest.TestCase):
         self.assertEqual(self.give("pos.counter_tablet", tab)[1]["state"], "confirmed")
         u = self.e.usage(self.m, self.boss)
         self.assertEqual((u["lynkpos"]["in_use"], u["lynkpos"]["limit"], u["free_screens"]), (2, 2, 1))
-        self.assertEqual(self.e.buy_extra_slot(self.m, "lynkpos", self.boss), {"extra": 1, "monthly_cents": 800, "cheaper_tier": None})
+        self.assertEqual(self.e.buy_extra_slot(self.m, "lynkpos", self.boss), {"extra": 1, "monthly_cents": 1000, "cheaper_tier": None})
         self.assertEqual(self.e.buy_extra_slot(self.m, "lynkpos", self.boss, n=2)["cheaper_tier"], "pro")        # Plus with 3 extras costs more than Pro
 
     def test_safe_disconnect_waits_for_an_offline_device_and_shows_the_message(self):

@@ -14,7 +14,7 @@ BLUEPRINT_OLD = {
 
 class TestRevenueModel(unittest.TestCase):
     def test_model_reproduces_the_blueprint_at_the_old_prices(self):
-        t = R.table(R.prices(R.OLD_PRICES))
+        t = R.table(R.prices(R.OLD_PRICES), R.OLD_ORDER)   # the table as printed, payment engines included
         for fam, printed in BLUEPRINT_OLD.items():
             for st, want in zip(R.STAGES, printed):
                 # Stage 3 matches to the dollar; Stages 1 and 2 can differ by $1 where the blueprint rounded a total
@@ -27,14 +27,14 @@ class TestRevenueModel(unittest.TestCase):
     def test_new_prices_give_these_totals(self):
         # Price version 3 (2026-11-08) with BOOKING UPDATE (2026-11-18: LynkBooking Pass at $1.99, $3.99 and $7.99, and no flat appointment fee; OFFICE UPDATE 2026-11-19: LynkAcc, LynkInv and LynkCRM top-up). The adoption mix is an ASSUMPTION.
         t = R.totals()
-        self.assertEqual(t["stage1"]["grand"], 13890)
-        self.assertEqual(t["stage2"]["grand"], 1142666)
-        self.assertEqual(t["stage3"]["grand"], 40503613)
-        self.assertEqual(t["stage3"]["subscriptions"], 17599563)
+        self.assertEqual(t["stage1"]["grand"], 14375)   # PAYMENTS INTERNAL (2026-11-29): payment subscriptions gone, LynkPOS, LynkInv, LynkOps and LynkSuite topped up
+        self.assertEqual(t["stage2"]["grand"], 1149632)
+        self.assertEqual(t["stage3"]["grand"], 40504713)
+        self.assertEqual(t["stage3"]["subscriptions"], 17600663)
         self.assertEqual(t["stage3"]["vcard"], 713938)
 
     def test_suite_line_at_stage_3(self):
-        self.assertEqual(R.table()["lynksuite"]["stage3"], 6099500)
+        self.assertEqual(R.table()["lynksuite"]["stage3"], 6616500)
 
     def test_path_is_consistent(self):
         p = R.path()
@@ -46,10 +46,10 @@ class TestRevenueModel(unittest.TestCase):
 
     def test_summary_numbers(self):
         s = R.summary()
-        self.assertEqual(s["yearly"]["stage3"], 486043356)
-        self.assertEqual(s["range"]["stage3"], (20251807, 60755420))
+        self.assertEqual(s["yearly"]["stage3"], 486056556)
+        self.assertEqual(s["range"]["stage3"], (20252357, 60757070))
         self.assertEqual(str(s["per_merchant"]["stage3"]), "20.25")
-        self.assertEqual(s["cumulative"], 550438994)
+        self.assertEqual(s["cumulative"], 551120470)
 
     def test_new_section_28_lines_do_not_depend_on_subscription_prices(self):
         # LynkProof, LynkSplit, LynkAudit exports, bandwidth and seats are per-use fees, so the blueprint's $24,825 a month
@@ -63,7 +63,7 @@ class EcosystemTotal(unittest.TestCase):
     def test_totals_per_day_month_year(self):
         t = R.ecosystem_totals()
         self.assertEqual({st: (t[st]["day"], t[st]["month"], t[st]["year"]) for st in R.STAGES},
-                         {"stage1": (711, 21632, 259584), "stage2": (46470, 1413452, 16961424), "stage3": (1513870, 46046891, 552562692)})
+                         {"stage1": (726, 22079, 264948), "stage2": (46680, 1419861, 17038332), "stage3": (1513904, 46047903, 552574836)})
         self.assertEqual(str(t["stage3"]["per_merchant"]), "23.02")
     def test_streams_add_up_and_costs_are_negative(self):
         for st in R.STAGES:
@@ -74,7 +74,7 @@ class EcosystemTotal(unittest.TestCase):
         self.assertEqual(R.ecosystem("stage3")["agent_commissions"], 1_800_000)
     def test_seven_year_path(self):
         p = R.ecosystem_path()
-        self.assertEqual(p[7]["year"], 402329565); self.assertEqual(sum(v["year"] for v in p.values()), 636773782)
+        self.assertEqual(p[7]["year"], 402460799); self.assertEqual(sum(v["year"] for v in p.values()), 637359827)
 
     def test_second_review_rows(self):
         e = R.ecosystem("stage3")
@@ -87,7 +87,7 @@ class ExpensesAndProfit(unittest.TestCase):
     def test_profit_per_stage(self):
         from finance import expense_model as X
         got = {st: (X.profit(st)["expenses"]["month"], X.profit(st)["net"]["month"], X.profit(st)["net"]["year"]) for st in R.STAGES}
-        self.assertEqual(got, {"stage1": (36595, -14963, -179556), "stage2": (1173588, 179898, 2158776), "stage3": (19990966, 19541944, 234503328)})
+        self.assertEqual(got, {"stage1": (36619, -14540, -174480), "stage2": (1174250, 184208, 2210496), "stage3": (20003764, 19533104, 234397248)})
     def test_loss_pays_no_tax_and_rows_add_up(self):
         from finance import expense_model as X
         self.assertEqual(X.profit("stage1")["tax"], 0)
@@ -132,7 +132,7 @@ class ExpensesAndProfit(unittest.TestCase):
         # outside the agreed totals until pilot data exists
         got = {st: R.emulator_slots(st) for st in R.STAGES}
         self.assertEqual({st: (g["extra"], g["day_passes"], g["month"]) for st, g in got.items()},
-                         {"stage1": (202, 126, 328), "stage2": (11_556, 4_800, 16_356), "stage3": (353_100, 132_000, 485_100)})
+                         {"stage1": (215, 126, 341), "stage2": (12_312, 4_800, 17_112), "stage3": (376_200, 132_000, 508_200)})
         self.assertTrue(all(g["assumption"] for g in got.values()))
 
     def test_new_families_stream_is_separate_and_an_assumption(self):

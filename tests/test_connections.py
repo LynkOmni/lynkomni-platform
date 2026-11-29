@@ -19,7 +19,7 @@ def contract_events():
 
 class Connections(unittest.TestCase):
     def test_every_link_joins_two_real_services(self):
-        known = set(billing.FAMILIES) | set(C.PLATFORM)
+        known = set(billing.SERVICES) | set(C.PLATFORM)
         for l in C.LINKS.values():
             self.assertIn(l["from"], known, l["id"]); self.assertIn(l["to"], known, l["id"])
             self.assertNotEqual(l["from"], l["to"], l["id"])
@@ -51,7 +51,7 @@ class Connections(unittest.TestCase):
 
     def test_every_service_is_connected(self):
         """Everything connected (the quality bar): every billing family and platform service has at least one link."""
-        for s in list(billing.FAMILIES) + list(C.PLATFORM):
+        for s in list(billing.SERVICES) + list(C.PLATFORM):
             self.assertTrue(C.links_for(s), f"{s} has no link")
 
     def test_ids_are_unique_and_the_map_has_no_doubles(self):
