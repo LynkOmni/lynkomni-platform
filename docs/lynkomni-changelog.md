@@ -2,6 +2,12 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.137.0 (2026-11-29)
+- Monthly or Yearly: every product page and the pricing page have one switch for all their prices. Yearly shows the price of a whole year at 10 months' price, so two months are free (about 17% off, the owner's decision of 7 November and the common global standard); the LynkSuite calculator and its savings follow the switch. The rule lives in services/billing.py (YEARLY_MONTHS, yearly_cents) and is pinned by the price lock.
+- Compare every feature fits the space it is given, not the browser window: on a narrow screen each feature becomes a small card with its four plans side by side (two by two on a phone), so words are never split letter by letter and no value is pushed across an empty gap. This also fixes the phone view inside the website emulator.
+- Build and rule notes are off the website: the lines "Prices in US dollars a month. Your own currency is shown when you pay." are gone, and the note that card prices are placeholders now sits only in the emulator's review panel. A page not built yet says "This page is coming soon."
+- The website answers a tap faster: its footer stays in place while the page changes, prices reuse one number formatter per language, and parts below the visible screen are laid out only when they scroll near (the Pricing tap went from about 146 ms to well under the 120 ms budget).
+
 ## v0.136.1 (2026-11-29)
 Continue with Google, Microsoft and Apple planned (owner): master blueprint section 101, build table 101.8.
 - They sit under LynkOmni's own options after "or". The phone number with its code is required on all of them, and every other sign-up rule stays the same.

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni adalah sistem operasi untuk bisnis dan kehidupan: POS, pembayaran, akuntansi, faktur, stok, penggajian, pemesanan, dan pelanggan dalam satu aplikasi. Online atau offline.",
   "seo_desc_www-motion": "Pilih LynkMotion untuk darat, laut, atau udara.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: Menerima pembayaran",
   "seo_title_www-pricing": "LynkOmni: Harga",
   "ws_all": "Semua",
+  "ws_billing": "Periode tagihan",
   "ws_c_countries": "Negara dan wilayah",
   "ws_c_languages": "Bahasa",
   "ws_c_products": "Produk",
   "ws_calc_lead": "{suite} menyatukan {n} layanan dengan satu harga. Pilih tingkat paket untuk membandingkan.",
   "ws_calc_save": "Anda hemat {amount} per bulan.",
+  "ws_calc_save_year": "Anda hemat {amount} per tahun.",
   "ws_calc_separate": "Tiap layanan terpisah",
   "ws_calc_title": "{suite} atau setiap layanan terpisah",
   "ws_choose": "Pilih {tier}",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "Jalankan kantor",
   "ws_g_sell": "Jual",
   "ws_home": "Beranda",
-  "ws_later": "Halaman ini hadir di tahap berikutnya pembangunan situs.",
+  "ws_later": "Halaman ini segera hadir.",
   "ws_live_title": "Mengubah perangkat yang Anda miliki menjadi alat profesional.",
   "ws_menu": "Menu",
   "ws_month": "{price} per bulan",
+  "ws_monthly": "Bulanan",
+  "ws_months_free": "Gratis {n} bulan",
   "ws_more_in": "Lainnya di {group}",
   "ws_motion_lead": "Pilih LynkMotion untuk darat, laut, atau udara.",
   "ws_net_label": "Setiap produk LynkOmni, terhubung dalam satu platform",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "Pro",
   "ws_tier_starter": "Pemula",
   "ws_try": "Coba sendiri",
-  "ws_usd": "Harga dalam dolar AS per bulan. Mata uang Anda sendiri ditampilkan saat membayar."
+  "ws_year": "{price} per tahun",
+  "ws_yearly": "Tahunan"
  }
 }

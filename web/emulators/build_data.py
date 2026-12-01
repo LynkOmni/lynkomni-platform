@@ -416,7 +416,7 @@ def site():
         langs = len(json.load(f)["languages"])
     counts = {"products": len(out), "languages": langs, "countries": len([x for x in os.listdir(packs_dir) if x.endswith(".json") and x != "XX.json"])}
     suite = {"members": list(billing.SUITE_MEMBERS), "family": "lynksuite"}
-    return {"site": {"open": open_, "counts": counts, "recommended": reg["recommended_tier"]["tier"], "suite": suite, "chart": chart, "products": out, "groups": [{"id": g["id"], "label": g["label_key"], "families": g["families"]} for g in groups],
+    return {"site": {"open": open_, "counts": counts, "recommended": reg["recommended_tier"]["tier"], "yearlyMonths": billing.YEARLY_MONTHS, "suite": suite, "chart": chart, "products": out, "groups": [{"id": g["id"], "label": g["label_key"], "families": g["families"]} for g in groups],
                      "pages": [{k: v for k, v in p.items() if k in ("url", "kind", "title_key", "description_key", "breadcrumb", "langs")} for p in pages if p["breadcrumb"][-1] in built]}}
 
 

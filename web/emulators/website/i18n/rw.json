@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni ni sisitemu y'imikorere y'ubucuruzi n'ubuzima: POS, kwishyura, ibaruramari, inyemezabuguzi, ububiko, imishahara, gufata imyanya n'abakiriya muri porogaramu imwe. Kuri interineti cyangwa utayiriho.",
   "seo_desc_www-motion": "Hitamo LynkMotion ku butaka, mu nyanja cyangwa mu kirere.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: Kwishyurwa",
   "seo_title_www-pricing": "LynkOmni: Ibiciro",
   "ws_all": "Byose",
+  "ws_billing": "Igihe cyo kwishyura",
   "ws_c_countries": "Ibihugu n'intara",
   "ws_c_languages": "Indimi",
   "ws_c_products": "Ibicuruzwa",
   "ws_calc_lead": "{suite} ihuza serivisi {n} ku giciro kimwe. Hitamo urwego rw'ifatabuguzi kugira ngo ugereranye.",
   "ws_calc_save": "Usigarana {amount} ku kwezi.",
+  "ws_calc_save_year": "Usigarana {amount} ku mwaka.",
   "ws_calc_separate": "Buri imwe ukwayo",
   "ws_calc_title": "{suite} cyangwa buri serivisi ukwayo",
   "ws_choose": "Hitamo {tier}",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "Yobora ibiro",
   "ws_g_sell": "Gurisha",
   "ws_home": "Ahabanza",
-  "ws_later": "Uru rupapuro ruzaza mu ntambwe ikurikira yo kubaka urubuga.",
+  "ws_later": "Uru rupapuro ruraza vuba.",
   "ws_live_title": "Ihindura ibikoresho ufite ibikoresho by'umwuga.",
   "ws_menu": "Menyu",
   "ws_month": "{price} ku kwezi",
+  "ws_monthly": "Buri kwezi",
+  "ws_months_free": "Amezi {n} y'ubuntu",
   "ws_more_in": "Ibindi muri {group}",
   "ws_motion_lead": "Hitamo LynkMotion ku butaka, mu nyanja cyangwa mu kirere.",
   "ws_net_label": "Buri gicuruzwa cya LynkOmni, gihujwe ku rubuga rumwe",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "Pro",
   "ws_tier_starter": "Itangiriro",
   "ws_try": "Gerageza ubwawe",
-  "ws_usd": "Ibiciro ni mu madolari y'Amerika ku kwezi. Ifaranga ryawe rigaragara igihe wishyura."
+  "ws_year": "{price} ku mwaka",
+  "ws_yearly": "Buri mwaka"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni, iş ve yaşam için işletim sistemidir: POS, ödemeler, muhasebe, faturalama, stok, bordro, rezervasyonlar ve müşteriler tek uygulamada. Çevrimiçi ya da çevrimdışı.",
   "seo_desc_www-motion": "Kara, deniz veya hava için LynkMotion'ı seçin.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: Ödeme almak",
   "seo_title_www-pricing": "LynkOmni: Fiyatlar",
   "ws_all": "Tümü",
+  "ws_billing": "Fatura dönemi",
   "ws_c_countries": "Ülkeler ve bölgeler",
   "ws_c_languages": "Diller",
   "ws_c_products": "Ürünler",
   "ws_calc_lead": "{suite}, {n} hizmeti tek fiyatta bir araya getirir. Karşılaştırmak için bir plan düzeyi seçin.",
   "ws_calc_save": "Ayda {amount} cebinizde kalır.",
+  "ws_calc_save_year": "Yılda {amount} cebinizde kalır.",
   "ws_calc_separate": "Her biri ayrı",
   "ws_calc_title": "{suite} ya da her hizmet kendi başına",
   "ws_choose": "{tier} seçin",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "Ofisi yönet",
   "ws_g_sell": "Sat",
   "ws_home": "Ana sayfa",
-  "ws_later": "Bu sayfa site yapımının sonraki bir adımında gelecek.",
+  "ws_later": "Bu sayfa yakında geliyor.",
   "ws_live_title": "Sahip olduğunuz cihazları profesyonel araçlara dönüştürür.",
   "ws_menu": "Menü",
   "ws_month": "Aylık {price}",
+  "ws_monthly": "Aylık",
+  "ws_months_free": "{n} ay ücretsiz",
   "ws_more_in": "{group} içinde daha fazlası",
   "ws_motion_lead": "Kara, deniz veya hava için LynkMotion'ı seçin.",
   "ws_net_label": "Her LynkOmni ürünü tek platformda bağlı",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "Pro",
   "ws_tier_starter": "Başlangıç",
   "ws_try": "Kendiniz deneyin",
-  "ws_usd": "Fiyatlar aylık ABD doları cinsindendir. Kendi para biriminiz ödeme sırasında gösterilir."
+  "ws_year": "Yılda {price}",
+  "ws_yearly": "Yıllık"
  }
 }

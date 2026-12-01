@@ -25,16 +25,19 @@ export interface SearchPageLite { url: string; kind: string; title_key: string; 
 export interface SiteProduct { family: string; name: string; page: string; group: string; tiers: string[]; cents: number[]; gate: string | null; picture: { light: string; dark: string };
   /** What each plan gives (billing FEATURES, each tier its own additions); present only once every feature of the product has words. */
   features?: TierFeatures[];
-  /** Prices and limits are placeholders until the licensed partner is signed (catalog/site.v1.json placeholder_prices). */
+  /** Prices and limits are placeholders until the licensed partner is signed (catalog/site.v1.json placeholder_prices); said in the
+   *  emulator's review panel only, never on the website (owner 2026-11-29: no build or rule notes on visitor pages). */
   placeholder?: boolean }
 export interface SiteGroup { id: string; label: string; families: string[] }
 export interface SiteData { products: SiteProduct[]; groups: SiteGroup[]; pages: SearchPageLite[]; open: Record<string, string[]>;
-  counts: { products: number; languages: number; countries: number }; recommended: string; suite: { members: string[]; family: string };
+  counts: { products: number; languages: number; countries: number }; recommended: string; yearlyMonths: number; suite: { members: string[]; family: string };
   chart: Record<"light" | "dark", { svg: string; alt: string }> }
 export type DemoDevice = "phone" | "tablet" | "computer";
 /** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
 export interface SiteLook { t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
-  demo: { device: DemoDevice; offline: boolean; trying: boolean }; calcTier: number; group: string }
+  demo: { device: DemoDevice; offline: boolean; trying: boolean }; calcTier: number; group: string;
+  /** Prices for a year (10 months' price, billing YEARLY_MONTHS) instead of a month: the visitor's Monthly or Yearly choice. */
+  yearly?: boolean; yearlyMonths?: number }
 
 export const SITE_ORIGIN = "https://lynkomni.com";
 /** The address of a website page in one language: the language is its first step (/fr/pricing); English has none. The same rule
@@ -57,12 +60,26 @@ const GROUP_HEAD = 1.76;
 const ordered = (d: SiteData): SiteProduct[] => d.groups.flatMap((g) => groupOf(d, g.id));
 
 /** A price from whole cents, in the reader's own number format (US dollars: the person's own currency shows when they pay). */
+/** One number formatter per language and style, kept: building a formatter is slow, and a pricing page shows hundreds of prices. */
+const SITE_FMT = new Map<string, Intl.NumberFormat>();
+function siteFmt(locale: string, o: Intl.NumberFormatOptions): Intl.NumberFormat {
+  const k = `${locale}|${JSON.stringify(o)}`; let f = SITE_FMT.get(k);
+  if (!f) { f = new Intl.NumberFormat(locale, o); SITE_FMT.set(k, f); }
+  return f;
+}
 export function usd(cents: number, locale: string): string {
-  try { return new Intl.NumberFormat(locale, { style: "currency", currency: "USD", minimumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100); }
+  try { return siteFmt(locale, { style: "currency", currency: "USD", minimumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100); }
   catch { return `$${(cents / 100).toFixed(cents % 100 ? 2 : 0)}`; }
 }
-const num = (n: number, locale: string): string => { try { return new Intl.NumberFormat(locale).format(n); } catch { return String(n); } };
-const priceText = (L: SiteLook, cents: number): string => (cents === 0 ? L.t("ws_tier_free") : L.t("ws_month", { price: usd(cents, L.locale) }));
+const num = (n: number, locale: string): string => { try { return siteFmt(locale, {}).format(n); } catch { return String(n); } };
+/** A plan's price as the visitor chose to see it: a month, or a year at 10 months' price (billing yearly_cents). */
+const periodCents = (L: SiteLook, cents: number): number => (L.yearly ? cents * (L.yearlyMonths ?? 10) : cents);
+const priceText = (L: SiteLook, cents: number): string => (cents === 0 ? L.t("ws_tier_free") : L.t(L.yearly ? "ws_year" : "ws_month", { price: usd(periodCents(L, cents), L.locale) }));
+/** Monthly or Yearly: one switch for every price on the page; Yearly says what it saves. */
+function periodHtml(L: SiteLook): string {
+  const t = L.t, free = 12 - (L.yearlyMonths ?? 10);
+  return `<div class="ws-period" role="group" aria-label="${esc(t("ws_billing"))}"><button type="button" class="ws-periodbtn" data-act="site:period:month" aria-pressed="${!L.yearly}">${esc(t("ws_monthly"))}</button><button type="button" class="ws-periodbtn" data-act="site:period:year" aria-pressed="${!!L.yearly}">${esc(t("ws_yearly"))} <span class="ws-saveflag">${esc(t("ws_months_free", { n: free }))}</span></button></div>`;
+}
 const link = (path: string, inner: string, cls = "", label = ""): string => `<a href="${esc(path)}" data-go="${esc(path)}"${cls ? ` class="${cls}"` : ""}${label ? ` aria-label="${esc(label)}"` : ""}>${inner}</a>`;
 /** A product's own mark from the brand module (the names register says which), never a product name drawn in a picture. */
 const mark = (L: SiteLook, p: SiteProduct, cls = "ws-mark"): string => { const id = iconOf(nameOf(p)); return id ? `<span class="${cls}" aria-hidden="true">${L.icon(id)}</span>` : ""; };
@@ -200,7 +217,7 @@ export function productHtml(d: SiteData, L: SiteLook, p: SiteProduct): string {
   return `<section class="ws-hero ws-show ws-producthero"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext">${crumbs(L, trail)}
     ${eyebrow(L.icon(iconOf(nameOf(p)) ?? "ui-info"), t(`ws_g_${p.group}`))}<h1 class="ws-display">${nameLabel(nm === p.name ? nm : p.name, t, "header")}</h1>
     ${nm !== p.name ? `<p class="ws-plainline">${esc(plainOf(nm, t))}</p>` : ""}<p class="ws-lead">${esc(aboutOf(nm, t))}</p><p class="ws-ctas">${notifyOrStart(L, open, p.family)}${open ? link("/pricing", esc(t("ws_see_pricing")), "ws-ghost ws-big") : ""}</p></div>${demoHtml(L, p)}</div></section>
-    ${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_plans"))}</h2><p class="ws-note">${esc(t("ws_usd"))}</p>${p.placeholder ? `<p class="ws-note">${esc(t("ws_placeholder_prices"))}</p>` : ""}</div>${plansHtml(L, p, d.recommended)}<p>${link("/pricing", esc(t("ws_compare")), "ws-textlink")}</p>`)}
+    ${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_plans"))}</h2>${periodHtml(L)}</div>${plansHtml(L, p, d.recommended)}<p>${link("/pricing", esc(t("ws_compare")), "ws-textlink")}</p>`)}
     ${more.length ? reveal(`<div class="ws-sechead"><h2>${esc(t("ws_more_in", { group: t(`ws_g_${p.group}`) }))}</h2></div><ul class="ws-cards">${more.map((x) => card(L, x)).join("")}</ul>`) : ""}`;
 }
 /** The LynkMotion page: its three products, for land, sea and air. */
@@ -231,15 +248,15 @@ export function pricingHtml(d: SiteData, L: SiteLook): string {
   const lvl = Math.min(Math.max(L.calcTier, 1), 3), sep = members.reduce((a, p) => a + (p.cents[lvl] ?? 0), 0), whole = suite?.cents[lvl] ?? 0;
   const calc = suite ? showSec(`<div class="ws-sechead"><h2>${esc(t("ws_calc_title", { suite: suite.name }))}</h2><p class="ws-lead">${esc(t("ws_calc_lead", { suite: suite.name, n: members.length }))}</p></div>
     <div class="ws-chips" role="group" aria-label="${esc(t("ws_plans"))}">${[1, 2, 3].map((i) => `<button type="button" class="ws-chipbtn" data-act="site:calc:${i}" aria-pressed="${lvl === i}">${esc(t(`ws_tier_${cols[i]}`))}</button>`).join("")}</div>
-    <div class="ws-calc"><div class="ws-barrow"><span>${esc(t("ws_calc_separate"))}</span><span class="ws-meter" style="--w:100%"></span><strong>${esc(t("ws_month", { price: usd(sep, L.locale) }))}</strong></div>
-    <div class="ws-barrow ws-suite"><span>${esc(suite.name)}</span><span class="ws-meter" style="--w:${sep ? Math.round((whole / sep) * 100) : 100}%"></span><strong>${esc(t("ws_month", { price: usd(whole, L.locale) }))}</strong></div>
-    ${sep > whole ? `<p class="ws-save" role="status">${esc(t("ws_calc_save", { amount: usd(sep - whole, L.locale) }))}</p>` : ""}</div>
-    <ul class="ws-minis">${members.map((p) => `<li>${link(pathOf(p) ?? p.page, `${mark(L, p)}<span>${esc(p.name)}</span><span class="ws-plain">${esc(usd(p.cents[lvl] ?? 0, L.locale))}</span>`)}</li>`).join("")}</ul>`, "ws-calcsec") : "";
+    <div class="ws-calc"><div class="ws-barrow"><span>${esc(t("ws_calc_separate"))}</span><span class="ws-meter" style="--w:100%"></span><strong>${esc(priceText(L, sep))}</strong></div>
+    <div class="ws-barrow ws-suite"><span>${esc(suite.name)}</span><span class="ws-meter" style="--w:${sep ? Math.round((whole / sep) * 100) : 100}%"></span><strong>${esc(priceText(L, whole))}</strong></div>
+    ${sep > whole ? `<p class="ws-save" role="status">${esc(t(L.yearly ? "ws_calc_save_year" : "ws_calc_save", { amount: usd(periodCents(L, sep - whole), L.locale) }))}</p>` : ""}</div>
+    <ul class="ws-minis">${members.map((p) => `<li>${link(pathOf(p) ?? p.page, `${mark(L, p)}<span>${esc(p.name)}</span><span class="ws-plain">${esc(usd(periodCents(L, p.cents[lvl] ?? 0), L.locale))}</span>`)}</li>`).join("")}</ul>`, "ws-calcsec") : "";
   const chart = d.chart[L.dark ? "dark" : "light"];
   return `<section class="ws-hero ws-pricehero"><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/pricing", t("ws_pricing")]])}${eyebrow(L.emblem, t("ws_profile_grow_title"))}<h1 class="ws-display">${esc(t("ws_pricing"))}</h1>
-    <p class="ws-lead">${esc(t("ws_pricing_lead"))}</p><p class="ws-note">${esc(t("ws_usd"))}</p></div></div></section>
+    <p class="ws-lead">${esc(t("ws_pricing_lead"))}</p>${periodHtml(L)}</div></div></section>
     ${calc}
-    ${reveal(`${chips}${shown.map((g) => `<div class="ws-pgroup"><h2>${esc(t(`ws_g_${g.id}`))}</h2><table class="ws-ptable"><thead><tr><th scope="col">${esc(t("ws_product"))}</th>${cols.map((c) => `<th scope="col"${c === d.recommended ? ' class="best"' : ""}>${esc(t(`ws_tier_${c}`))}${c === d.recommended ? ` <span class="ws-best">${esc(t("ws_recommended"))}</span>` : ""}</th>`).join("")}</tr></thead><tbody>${groupOf(d, g.id).map(row).join("")}</tbody></table></div>`).join("")}`)}${reveal(`<figure class="ws-figure"><div class="ws-chartimg" role="img" aria-label="${esc(chart.alt)}">${chart.svg}</div><figcaption class="ws-note">${esc(t("ws_usd"))}</figcaption></figure>`)}`;
+    ${reveal(`${chips}${shown.map((g) => `<div class="ws-pgroup"><h2>${esc(t(`ws_g_${g.id}`))}</h2><table class="ws-ptable"><thead><tr><th scope="col">${esc(t("ws_product"))}</th>${cols.map((c) => `<th scope="col"${c === d.recommended ? ' class="best"' : ""}>${esc(t(`ws_tier_${c}`))}${c === d.recommended ? ` <span class="ws-best">${esc(t("ws_recommended"))}</span>` : ""}</th>`).join("")}</tr></thead><tbody>${groupOf(d, g.id).map(row).join("")}</tbody></table></div>`).join("")}`)}${reveal(`<figure class="ws-figure"><div class="ws-chartimg" role="img" aria-label="${esc(chart.alt)}">${chart.svg}</div></figure>`)}`;
 }
 /** A page the build has not reached yet: said plainly, with the way home (never a placeholder text). */
 export function laterHtml(L: SiteLook, path: string): string {

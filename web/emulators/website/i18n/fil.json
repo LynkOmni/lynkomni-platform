@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "Ang LynkOmni ang operating system para sa negosyo at buhay: POS, bayad, accounting, invoice, imbentaryo, sahod, booking at mga customer sa iisang app. Online o offline.",
   "seo_desc_www-motion": "Piliin ang LynkMotion para sa lupa, dagat o himpapawid.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: Pagtanggap ng bayad",
   "seo_title_www-pricing": "LynkOmni: Presyo",
   "ws_all": "Lahat",
+  "ws_billing": "Panahon ng singil",
   "ws_c_countries": "Mga bansa at teritoryo",
   "ws_c_languages": "Mga wika",
   "ws_c_products": "Mga produkto",
   "ws_calc_lead": "Pinagsasama ng {suite} ang {n} serbisyo sa iisang presyo. Pumili ng antas ng plano para maghambing.",
   "ws_calc_save": "Natitipid mo ang {amount} kada buwan.",
+  "ws_calc_save_year": "Matitipid ninyo ang {amount} bawat taon.",
   "ws_calc_separate": "Bawat isa nang hiwalay",
   "ws_calc_title": "{suite} o bawat serbisyo nang hiwalay",
   "ws_choose": "Piliin ang {tier}",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "Patakbuhin ang opisina",
   "ws_g_sell": "Magbenta",
   "ws_home": "Home",
-  "ws_later": "Darating ang pahinang ito sa susunod na hakbang ng pagbuo ng site.",
+  "ws_later": "Darating na ang pahinang ito.",
   "ws_live_title": "Ginagawa nitong propesyonal na kagamitan ang mga device na pag-aari mo.",
   "ws_menu": "Menu",
   "ws_month": "{price} kada buwan",
+  "ws_monthly": "Buwanan",
+  "ws_months_free": "Libre ang {n} buwan",
   "ws_more_in": "Higit pa sa {group}",
   "ws_motion_lead": "Piliin ang LynkMotion para sa lupa, dagat o himpapawid.",
   "ws_net_label": "Bawat produkto ng LynkOmni, magkakaugnay sa iisang plataporma",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "Pro",
   "ws_tier_starter": "Panimula",
   "ws_try": "Subukan mo mismo",
-  "ws_usd": "Presyo sa dolyar ng US kada buwan. Ang sarili mong pera ay makikita kapag nagbayad ka."
+  "ws_year": "{price} bawat taon",
+  "ws_yearly": "Taunan"
  }
 }

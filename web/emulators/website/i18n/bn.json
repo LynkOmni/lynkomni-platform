@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni ব্যবসা ও জীবনের অপারেটিং সিস্টেম: POS, পেমেন্ট, হিসাব, ইনভয়েস, মজুত, বেতন, বুকিং ও গ্রাহক এক অ্যাপে। অনলাইন বা অফলাইন।",
   "seo_desc_www-motion": "স্থল, সমুদ্র বা আকাশের জন্য LynkMotion বেছে নিন।",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: অর্থ গ্রহণ",
   "seo_title_www-pricing": "LynkOmni: মূল্য",
   "ws_all": "সব",
+  "ws_billing": "বিলের সময়কাল",
   "ws_c_countries": "দেশ ও অঞ্চল",
   "ws_c_languages": "ভাষা",
   "ws_c_products": "পণ্য",
   "ws_calc_lead": "{suite} এক দামে {n}টি সেবা একসাথে আনে। তুলনা করতে প্ল্যানের স্তর বেছে নিন।",
   "ws_calc_save": "আপনি মাসে {amount} বাঁচান।",
+  "ws_calc_save_year": "বছরে আপনার {amount} বাঁচে।",
   "ws_calc_separate": "প্রতিটি আলাদা",
   "ws_calc_title": "{suite} নাকি প্রতিটি সেবা আলাদাভাবে",
   "ws_choose": "{tier} বেছে নিন",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "অফিস চালান",
   "ws_g_sell": "বিক্রি",
   "ws_home": "হোম",
-  "ws_later": "এই পাতাটি সাইট তৈরির পরের ধাপে আসবে।",
+  "ws_later": "এই পাতাটি শিগগিরই আসছে।",
   "ws_live_title": "এটি আপনার নিজের ডিভাইসকে পেশাদার সরঞ্জামে পরিণত করে।",
   "ws_menu": "মেনু",
   "ws_month": "মাসে {price}",
+  "ws_monthly": "মাসিক",
+  "ws_months_free": "{n} মাস ফ্রি",
   "ws_more_in": "{group}-এ আরও",
   "ws_motion_lead": "স্থল, সমুদ্র বা আকাশের জন্য LynkMotion বেছে নিন।",
   "ws_net_label": "LynkOmni-এর প্রতিটি পণ্য, একটি প্ল্যাটফর্মে যুক্ত",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "প্রো",
   "ws_tier_starter": "শুরুর",
   "ws_try": "নিজে চেষ্টা করুন",
-  "ws_usd": "দাম মার্কিন ডলারে মাসিক। পেমেন্টের সময় আপনার নিজের মুদ্রা দেখানো হয়।"
+  "ws_year": "বছরে {price}",
+  "ws_yearly": "বার্ষিক"
  }
 }

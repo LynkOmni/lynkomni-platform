@@ -39,10 +39,17 @@ export function addedAt(list: readonly TierFeatures[], i: number): string[] {
   const all = resolveTiers(list), now = all[i] ?? new Map(), before = i > 0 ? all[i - 1] ?? new Map() : new Map();
   return featureKeys(list).filter((k) => now.has(k) && !nothing(shown(k, now.get(k))) && (i === 0 || !same(shown(k, now.get(k)), shown(k, before.get(k)))));
 }
+/** One number formatter per language and style, kept (a comparison shows hundreds of values). */
+const PLAN_FMT = new Map<string, Intl.NumberFormat>();
+function planFmt(locale: string, o: Intl.NumberFormatOptions): Intl.NumberFormat {
+  const k = `${locale}|${JSON.stringify(o)}`; let f = PLAN_FMT.get(k);
+  if (!f) { f = new Intl.NumberFormat(locale, o); PLAN_FMT.set(k, f); }
+  return f;
+}
 /** A value in words: a price for _cents, a share for _bps and _pct, Unlimited for no limit, a word for a word value, product names
  *  for product ids, a number in the reader's own digits otherwise. */
 export function valueText(key: string, v: PlanValue, t: T, locale: string): string {
-  const num = (n: number, o: Intl.NumberFormatOptions = {}): string => { try { return new Intl.NumberFormat(locale, o).format(n); } catch { return String(n); } };
+  const num = (n: number, o: Intl.NumberFormatOptions = {}): string => { try { return planFmt(locale, o).format(n); } catch { return String(n); } };
   if (v === null) return t("pl_unlimited");
   if (v === true) return t("pl_included");
   if (v === false) return t("pl_not_included");

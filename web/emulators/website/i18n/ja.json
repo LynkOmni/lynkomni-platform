@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmniはビジネスと暮らしのためのオペレーティングシステムです。POS、決済、会計、請求、在庫、給与、予約、顧客をひとつのアプリで。オンラインでもオフラインでも。",
   "seo_desc_www-motion": "陸・海・空にLynkMotionを。",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni：支払いを受け取る",
   "seo_title_www-pricing": "LynkOmni: 料金",
   "ws_all": "すべて",
+  "ws_billing": "請求の期間",
   "ws_c_countries": "国と地域",
   "ws_c_languages": "言語",
   "ws_c_products": "製品",
   "ws_calc_lead": "{suite} は {n} のサービスを一つの価格にまとめます。比較するプランの段階を選んでください。",
   "ws_calc_save": "毎月 {amount} が手元に残ります。",
+  "ws_calc_save_year": "年に {amount} お得です。",
   "ws_calc_separate": "それぞれ個別に",
   "ws_calc_title": "{suite} か、各サービスを個別に",
   "ws_choose": "{tier}を選ぶ",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "オフィスを運営",
   "ws_g_sell": "販売",
   "ws_home": "ホーム",
-  "ws_later": "このページはサイト構築の次の段階で公開されます。",
+  "ws_later": "このページは近日公開です。",
   "ws_live_title": "お手持ちの機器をプロの道具に変えます。",
   "ws_menu": "メニュー",
   "ws_month": "月額{price}",
+  "ws_monthly": "月払い",
+  "ws_months_free": "{n} か月分無料",
   "ws_more_in": "{group}のほかの製品",
   "ws_motion_lead": "陸・海・空にLynkMotionを。",
   "ws_net_label": "LynkOmni のすべての製品を一つのプラットフォームでつなぐ",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "プロ",
   "ws_tier_starter": "スターター",
   "ws_try": "試してみる",
-  "ws_usd": "価格は米ドルの月額です。お支払いのときにお客様の通貨で表示されます。"
+  "ws_year": "年 {price}",
+  "ws_yearly": "年払い"
  }
 }

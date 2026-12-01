@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni คือระบบปฏิบัติการสำหรับธุรกิจและชีวิต: POS การชำระเงิน บัญชี ใบแจ้งหนี้ สต็อก เงินเดือน การจอง และลูกค้าในแอปเดียว ทั้งออนไลน์และออฟไลน์",
   "seo_desc_www-motion": "เลือก LynkMotion สำหรับทางบก ทางทะเล หรือทางอากาศ",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: การรับเงิน",
   "seo_title_www-pricing": "LynkOmni: ราคา",
   "ws_all": "ทั้งหมด",
+  "ws_billing": "รอบการเรียกเก็บเงิน",
   "ws_c_countries": "ประเทศและดินแดน",
   "ws_c_languages": "ภาษา",
   "ws_c_products": "ผลิตภัณฑ์",
   "ws_calc_lead": "{suite} รวม {n} บริการไว้ในราคาเดียว เลือกระดับแผนเพื่อเปรียบเทียบ",
   "ws_calc_save": "คุณประหยัดได้ {amount} ต่อเดือน",
+  "ws_calc_save_year": "คุณประหยัดได้ปีละ {amount}",
   "ws_calc_separate": "แต่ละบริการแยกกัน",
   "ws_calc_title": "{suite} หรือแต่ละบริการแยกกัน",
   "ws_choose": "เลือก {tier}",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "บริหารสำนักงาน",
   "ws_g_sell": "ขาย",
   "ws_home": "หน้าหลัก",
-  "ws_later": "หน้านี้จะมาในขั้นตอนถัดไปของการสร้างเว็บไซต์",
+  "ws_later": "หน้านี้จะมาเร็ว ๆ นี้",
   "ws_live_title": "เปลี่ยนอุปกรณ์ที่คุณมีให้เป็นเครื่องมือมืออาชีพ",
   "ws_menu": "เมนู",
   "ws_month": "{price} ต่อเดือน",
+  "ws_monthly": "รายเดือน",
+  "ws_months_free": "ฟรี {n} เดือน",
   "ws_more_in": "เพิ่มเติมใน {group}",
   "ws_motion_lead": "เลือก LynkMotion สำหรับทางบก ทางทะเล หรือทางอากาศ",
   "ws_net_label": "ผลิตภัณฑ์ LynkOmni ทุกตัว เชื่อมต่อกันในแพลตฟอร์มเดียว",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "โปร",
   "ws_tier_starter": "เริ่มต้น",
   "ws_try": "ลองด้วยตัวเอง",
-  "ws_usd": "ราคาเป็นดอลลาร์สหรัฐต่อเดือน สกุลเงินของคุณจะแสดงตอนชำระเงิน"
+  "ws_year": "ปีละ {price}",
+  "ws_yearly": "รายปี"
  }
 }

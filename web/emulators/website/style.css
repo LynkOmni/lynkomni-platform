@@ -30,3 +30,6 @@
 [data-view="site"] .rig, [data-view="site"] .fit { display: block; width: 100%; zoom: 1; }
 [data-view="site"] .win, [data-view="site"] .win[data-device="phone"] { width: 100%; height: 100vh; height: 100dvh; padding: 0; border-radius: 0; box-shadow: none; background: none; }
 [data-view="site"] .win[data-device="phone"] .pscreen { border-radius: 0; }
+
+/* The review note beside the facts (card prices are placeholders) wraps in every language. */
+#facts .note { overflow-wrap: anywhere; margin: 0 0 8px; }

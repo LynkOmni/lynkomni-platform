@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni è il sistema operativo per il lavoro e la vita: POS, pagamenti, contabilità, fatturazione, magazzino, buste paga, prenotazioni e clienti in un'unica app. Online o offline.",
   "seo_desc_www-motion": "Scegli LynkMotion per terra, mare o aria.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: Farsi pagare",
   "seo_title_www-pricing": "LynkOmni: Prezzi",
   "ws_all": "Tutte",
+  "ws_billing": "Periodo di fatturazione",
   "ws_c_countries": "Paesi e territori",
   "ws_c_languages": "Lingue",
   "ws_c_products": "Prodotti",
   "ws_calc_lead": "{suite} riunisce {n} servizi a un solo prezzo. Scegli un livello di piano per confrontare.",
   "ws_calc_save": "Risparmi {amount} al mese.",
+  "ws_calc_save_year": "Risparmi {amount} all'anno.",
   "ws_calc_separate": "Ognuno separato",
   "ws_calc_title": "{suite} o ogni servizio separato",
   "ws_choose": "Scegli {tier}",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "Gestisci l'ufficio",
   "ws_g_sell": "Vendi",
   "ws_home": "Home",
-  "ws_later": "Questa pagina arriva in una fase successiva della creazione del sito.",
+  "ws_later": "Questa pagina arriva presto.",
   "ws_live_title": "Trasforma i dispositivi che hai già in strumenti professionali.",
   "ws_menu": "Menu",
   "ws_month": "{price} al mese",
+  "ws_monthly": "Mensile",
+  "ws_months_free": "{n} mesi gratis",
   "ws_more_in": "Altro in {group}",
   "ws_motion_lead": "Scegli LynkMotion per terra, mare o aria.",
   "ws_net_label": "Ogni prodotto LynkOmni, collegato in un'unica piattaforma",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "Pro",
   "ws_tier_starter": "Base",
   "ws_try": "Provalo tu",
-  "ws_usd": "Prezzi in dollari USA al mese. La tua valuta compare al pagamento."
+  "ws_year": "{price} all'anno",
+  "ws_yearly": "Annuale"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni es el sistema operativo para los negocios y la vida: POS, pagos, contabilidad, facturación, inventario, nóminas, reservas y clientes en una sola aplicación. Con o sin conexión.",
   "seo_desc_www-motion": "Elija LynkMotion para tierra, mar o aire.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: Cobrar",
   "seo_title_www-pricing": "LynkOmni: Precios",
   "ws_all": "Todas",
+  "ws_billing": "Período de facturación",
   "ws_c_countries": "Países y territorios",
   "ws_c_languages": "Idiomas",
   "ws_c_products": "Productos",
   "ws_calc_lead": "{suite} reúne {n} servicios por un solo precio. Elige un nivel de plan para comparar.",
   "ws_calc_save": "Te quedas con {amount} al mes.",
+  "ws_calc_save_year": "Te quedas con {amount} al año.",
   "ws_calc_separate": "Cada uno por separado",
   "ws_calc_title": "{suite} o cada servicio por separado",
   "ws_choose": "Elegir {tier}",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "Llevar la oficina",
   "ws_g_sell": "Vender",
   "ws_home": "Inicio",
-  "ws_later": "Esta página llega en un paso posterior de la creación del sitio.",
+  "ws_later": "Esta página llegará pronto.",
   "ws_live_title": "Convierte los dispositivos que ya tienes en herramientas profesionales.",
   "ws_menu": "Menú",
   "ws_month": "{price} al mes",
+  "ws_monthly": "Mensual",
+  "ws_months_free": "{n} meses gratis",
   "ws_more_in": "Más en {group}",
   "ws_motion_lead": "Elija LynkMotion para tierra, mar o aire.",
   "ws_net_label": "Cada producto de LynkOmni, conectado en una sola plataforma",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "Pro",
   "ws_tier_starter": "Inicial",
   "ws_try": "Pruébalo tú mismo",
-  "ws_usd": "Precios en dólares estadounidenses al mes. Su propia moneda se muestra al pagar."
+  "ws_year": "{price} al año",
+  "ws_yearly": "Anual"
  }
 }

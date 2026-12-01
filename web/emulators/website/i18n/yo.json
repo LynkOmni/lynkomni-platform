@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni ni ètò ìṣiṣẹ́ fún iṣòwò àti ìgbésí ayé: POS, ìsanwó, ìṣirò owó, ìwé-owó, ọjà, owó oṣù, ìfipamọ́ àti oníbàárà nínú áàpù kan. Lórí ayélujára tàbí láìsí.",
   "seo_desc_www-motion": "Yan LynkMotion fún ilẹ̀, òkun tàbí ojú ọ̀run.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: Gbígba owó",
   "seo_title_www-pricing": "LynkOmni: Iye owó",
   "ws_all": "Gbogbo rẹ̀",
+  "ws_billing": "Àkókò ìsanwó",
   "ws_c_countries": "Àwọn orílẹ̀-èdè àti agbègbè",
   "ws_c_languages": "Àwọn èdè",
   "ws_c_products": "Àwọn ọjà",
   "ws_calc_lead": "{suite} kó iṣẹ́ {n} jọ fún iye owó kan. Yan ìpele ètò láti fi wé ara wọn.",
   "ws_calc_save": "O máa ń ṣẹ́ku {amount} lóṣù.",
+  "ws_calc_save_year": "O ń fi {amount} pamọ́ lọ́dún.",
   "ws_calc_separate": "Ọ̀kọ̀ọ̀kan lọ́tọ̀",
   "ws_calc_title": "{suite} tàbí iṣẹ́ kọ̀ọ̀kan lọ́tọ̀",
   "ws_choose": "Yan {tier}",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "Ṣàkóso ọ́fíìsì",
   "ws_g_sell": "Tà",
   "ws_home": "Ilé",
-  "ws_later": "Ojú-ìwé yìí ń bọ̀ ní ìgbésẹ̀ tó tẹ̀lé e ti kíkọ́ ojú-òpó.",
+  "ws_later": "Ojú-ìwé yìí ń bọ̀ láìpẹ́.",
   "ws_live_title": "Ó sọ àwọn ẹ̀rọ tí o ní di irinṣẹ́ ọ̀jọ̀gbọ́n.",
   "ws_menu": "Àkójọ",
   "ws_month": "{price} lóṣù",
+  "ws_monthly": "Oṣooṣù",
+  "ws_months_free": "Oṣù {n} lọ́fẹ̀ẹ́",
   "ws_more_in": "Púpọ̀ sí i nínú {group}",
   "ws_motion_lead": "Yan LynkMotion fún ilẹ̀, òkun tàbí ojú ọ̀run.",
   "ws_net_label": "Gbogbo ọjà LynkOmni, tí a so pọ̀ nínú pẹpẹ kan",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "Pro",
   "ws_tier_starter": "Ìbẹ̀rẹ̀",
   "ws_try": "Gbìyànjú fúnra rẹ",
-  "ws_usd": "Iye owó jẹ́ dọ́là Amẹ́ríkà lóṣù. Owó tìrẹ á hàn nígbà tí o bá ń sanwó."
+  "ws_year": "{price} lọ́dún",
+  "ws_yearly": "Ọdọọdún"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni is the operating system for business and life: POS, payments, accounting, invoicing, inventory, payroll, bookings and customers in one app. Online or offline.",
   "seo_desc_www-motion": "Choose LynkMotion for land, sea or air.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: Getting paid",
   "seo_title_www-pricing": "LynkOmni: Pricing",
   "ws_all": "All",
+  "ws_billing": "Billing period",
   "ws_c_countries": "Countries and territories",
   "ws_c_languages": "Languages",
   "ws_c_products": "Products",
   "ws_calc_lead": "{suite} brings {n} services together for one price. Choose a plan level to compare.",
   "ws_calc_save": "You keep {amount} a month.",
+  "ws_calc_save_year": "You keep {amount} a year.",
   "ws_calc_separate": "Each on its own",
   "ws_calc_title": "{suite} or each service on its own",
   "ws_choose": "Choose {tier}",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "Run the Office",
   "ws_g_sell": "Sell",
   "ws_home": "Home",
-  "ws_later": "This page arrives in a later step of the website build.",
+  "ws_later": "This page is coming soon.",
   "ws_live_title": "It turns the devices you own into professional tools.",
   "ws_menu": "Menu",
   "ws_month": "{price} a month",
+  "ws_monthly": "Monthly",
+  "ws_months_free": "{n} months free",
   "ws_more_in": "More in {group}",
   "ws_motion_lead": "Choose LynkMotion for land, sea or air.",
   "ws_net_label": "Every LynkOmni product, linked in one platform",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "Pro",
   "ws_tier_starter": "Starter",
   "ws_try": "Try it yourself",
-  "ws_usd": "Prices in US dollars a month. Your own currency is shown when you pay."
+  "ws_year": "{price} a year",
+  "ws_yearly": "Yearly"
  }
 }

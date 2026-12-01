@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni는 비즈니스와 생활을 위한 운영 체제입니다: POS, 결제, 회계, 청구, 재고, 급여, 예약, 고객을 하나의 앱에서. 온라인이든 오프라인이든.",
   "seo_desc_www-motion": "육지, 바다, 하늘에는 LynkMotion을 선택하세요.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: 결제 받기",
   "seo_title_www-pricing": "LynkOmni: 요금",
   "ws_all": "전체",
+  "ws_billing": "결제 주기",
   "ws_c_countries": "국가 및 지역",
   "ws_c_languages": "언어",
   "ws_c_products": "제품",
   "ws_calc_lead": "{suite}는 {n}개 서비스를 하나의 가격으로 묶습니다. 비교할 요금제 단계를 고르세요.",
   "ws_calc_save": "매달 {amount}를 아낍니다.",
+  "ws_calc_save_year": "1년에 {amount}를 아낍니다.",
   "ws_calc_separate": "각각 따로",
   "ws_calc_title": "{suite} 또는 각 서비스 따로",
   "ws_choose": "{tier} 선택",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "사무실 운영",
   "ws_g_sell": "판매",
   "ws_home": "홈",
-  "ws_later": "이 페이지는 사이트 구축의 다음 단계에서 공개됩니다.",
+  "ws_later": "이 페이지는 곧 공개됩니다.",
   "ws_live_title": "가지고 있는 기기를 전문 도구로 바꿉니다.",
   "ws_menu": "메뉴",
   "ws_month": "월 {price}",
+  "ws_monthly": "월간",
+  "ws_months_free": "{n}개월 무료",
   "ws_more_in": "{group}의 다른 제품",
   "ws_motion_lead": "육지, 바다, 하늘에는 LynkMotion을 선택하세요.",
   "ws_net_label": "모든 LynkOmni 제품이 하나의 플랫폼으로 연결",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "프로",
   "ws_tier_starter": "스타터",
   "ws_try": "직접 해 보기",
-  "ws_usd": "가격은 미국 달러 월 요금입니다. 결제할 때 사용자의 통화로 표시됩니다."
+  "ws_year": "연 {price}",
+  "ws_yearly": "연간"
  }
 }

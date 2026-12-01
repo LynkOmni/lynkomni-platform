@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni ialah sistem pengendalian untuk perniagaan dan kehidupan: POS, pembayaran, perakaunan, invois, inventori, gaji, tempahan dan pelanggan dalam satu aplikasi. Dalam talian atau luar talian.",
   "seo_desc_www-motion": "Pilih LynkMotion untuk darat, laut atau udara.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: Menerima bayaran",
   "seo_title_www-pricing": "LynkOmni: Harga",
   "ws_all": "Semua",
+  "ws_billing": "Tempoh pengebilan",
   "ws_c_countries": "Negara dan wilayah",
   "ws_c_languages": "Bahasa",
   "ws_c_products": "Produk",
   "ws_calc_lead": "{suite} menghimpunkan {n} perkhidmatan untuk satu harga. Pilih tahap pelan untuk membandingkan.",
   "ws_calc_save": "Anda simpan {amount} sebulan.",
+  "ws_calc_save_year": "Anda jimat {amount} setahun.",
   "ws_calc_separate": "Setiap satu berasingan",
   "ws_calc_title": "{suite} atau setiap perkhidmatan secara berasingan",
   "ws_choose": "Pilih {tier}",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "Urus pejabat",
   "ws_g_sell": "Jual",
   "ws_home": "Utama",
-  "ws_later": "Halaman ini tiba dalam langkah kemudian pembinaan laman.",
+  "ws_later": "Halaman ini akan tiba tidak lama lagi.",
   "ws_live_title": "Ia menjadikan peranti yang anda miliki alat profesional.",
   "ws_menu": "Menu",
   "ws_month": "{price} sebulan",
+  "ws_monthly": "Bulanan",
+  "ws_months_free": "Percuma {n} bulan",
   "ws_more_in": "Lagi dalam {group}",
   "ws_motion_lead": "Pilih LynkMotion untuk darat, laut atau udara.",
   "ws_net_label": "Setiap produk LynkOmni, dihubungkan dalam satu platform",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "Pro",
   "ws_tier_starter": "Permulaan",
   "ws_try": "Cuba sendiri",
-  "ws_usd": "Harga dalam dolar AS sebulan. Mata wang anda sendiri ditunjukkan semasa membayar."
+  "ws_year": "{price} setahun",
+  "ws_yearly": "Tahunan"
  }
 }

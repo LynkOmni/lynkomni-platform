@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni là hệ điều hành cho kinh doanh và cuộc sống: POS, thanh toán, kế toán, hóa đơn, kho hàng, lương, đặt chỗ và khách hàng trong một ứng dụng. Trực tuyến hoặc ngoại tuyến.",
   "seo_desc_www-motion": "Chọn LynkMotion cho đất liền, biển hoặc trên không.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: Nhận thanh toán",
   "seo_title_www-pricing": "LynkOmni: Bảng giá",
   "ws_all": "Tất cả",
+  "ws_billing": "Kỳ thanh toán",
   "ws_c_countries": "Quốc gia và vùng lãnh thổ",
   "ws_c_languages": "Ngôn ngữ",
   "ws_c_products": "Sản phẩm",
   "ws_calc_lead": "{suite} gộp {n} dịch vụ với một mức giá. Chọn một cấp gói để so sánh.",
   "ws_calc_save": "Bạn giữ lại {amount} mỗi tháng.",
+  "ws_calc_save_year": "Bạn tiết kiệm {amount} mỗi năm.",
   "ws_calc_separate": "Từng dịch vụ riêng",
   "ws_calc_title": "{suite} hay từng dịch vụ riêng",
   "ws_choose": "Chọn {tier}",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "Điều hành văn phòng",
   "ws_g_sell": "Bán",
   "ws_home": "Trang chủ",
-  "ws_later": "Trang này có ở bước sau của việc xây dựng trang web.",
+  "ws_later": "Trang này sắp ra mắt.",
   "ws_live_title": "Biến các thiết bị bạn có thành công cụ chuyên nghiệp.",
   "ws_menu": "Menu",
   "ws_month": "{price} mỗi tháng",
+  "ws_monthly": "Hằng tháng",
+  "ws_months_free": "Miễn phí {n} tháng",
   "ws_more_in": "Thêm trong {group}",
   "ws_motion_lead": "Chọn LynkMotion cho đất liền, biển hoặc trên không.",
   "ws_net_label": "Mọi sản phẩm LynkOmni, kết nối trong một nền tảng",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "Pro",
   "ws_tier_starter": "Khởi đầu",
   "ws_try": "Tự trải nghiệm",
-  "ws_usd": "Giá tính bằng đô la Mỹ mỗi tháng. Tiền tệ của bạn hiện khi thanh toán."
+  "ws_year": "{price} mỗi năm",
+  "ws_yearly": "Hằng năm"
  }
 }

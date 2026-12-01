@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni سیستەمی کارپێکردنی بازرگانی و ژیانە: POS، پارەدان، ژمێریاری، پسوولە، کۆگا، مووچە، حیجزکردن و کڕیاران لە یەک ئەپدا. سەرهێڵ یان دەرهێڵ.",
   "seo_desc_www-motion": "LynkMotion بۆ وشکانی، دەریا یان ئاسمان هەڵبژێرە.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: وەرگرتنی پارە",
   "seo_title_www-pricing": "LynkOmni: نرخەکان",
   "ws_all": "هەموو",
+  "ws_billing": "ماوەی پارەدان",
   "ws_c_countries": "وڵاتان و هەرێمەکان",
   "ws_c_languages": "زمانەکان",
   "ws_c_products": "بەرهەمەکان",
   "ws_calc_lead": "{suite} {n} خزمەتگوزاری بە یەک نرخ کۆدەکاتەوە. ئاستێکی پلان هەڵبژێرە بۆ بەراوردکردن.",
   "ws_calc_save": "مانگانە {amount} بۆت دەمێنێتەوە.",
+  "ws_calc_save_year": "ساڵانە {amount} دەپارێزیت.",
   "ws_calc_separate": "هەریەکە بە جیا",
   "ws_calc_title": "{suite} یان هەر خزمەتگوزارییەک بە جیا",
   "ws_choose": "{tier} هەڵبژێرە",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "نووسینگە بەڕێوەببە",
   "ws_g_sell": "فرۆشتن",
   "ws_home": "سەرەکی",
-  "ws_later": "ئەم پەڕەیە لە هەنگاوێکی دواتری دروستکردنی ماڵپەڕەکە دێت.",
+  "ws_later": "ئەم پەڕەیە بەم زووانە دێت.",
   "ws_live_title": "ئامێرەکانی خۆت دەکاتە ئامرازی پیشەیی.",
   "ws_menu": "لیست",
   "ws_month": "{price} لە مانگێکدا",
+  "ws_monthly": "مانگانە",
+  "ws_months_free": "{n} مانگ بەخۆڕایی",
   "ws_more_in": "زیاتر لە {group}",
   "ws_motion_lead": "LynkMotion بۆ وشکانی، دەریا یان ئاسمان هەڵبژێرە.",
   "ws_net_label": "هەموو بەرهەمێکی LynkOmni، بەستراوە لە یەک پلاتفۆرمدا",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "پرۆ",
   "ws_tier_starter": "سەرەتا",
   "ws_try": "خۆت تاقی بکەرەوە",
-  "ws_usd": "نرخەکان بە دۆلاری ئەمریکی و مانگانەن. دراوی خۆت لە کاتی پارەدان پیشان دەدرێت."
+  "ws_year": "{price} لە ساڵێکدا",
+  "ws_yearly": "ساڵانە"
  }
 }

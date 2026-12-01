@@ -35,11 +35,10 @@
  "ws_tier_enterprise": "Enterprise",
  "ws_month": "{price} a month",
  "ws_notify_done": "We will tell you once, when it arrives.",
- "ws_usd": "Prices in US dollars a month. Your own currency is shown when you pay.",
  "ws_compare": "Compare every plan",
  "ws_motion_lead": "Choose LynkMotion for land, sea or air.",
  "ws_pricing_lead": "Every product starts free. Pay only for the plan you choose.",
- "ws_later": "This page arrives in a later step of the website build.",
+ "ws_later": "This page is coming soon.",
  "ws_f_title": "Title",
  "ws_f_desc": "Description",
  "ws_f_address": "Address",
@@ -94,5 +93,11 @@
  "ws_d_tablet": "Tablet",
  "ws_d_computer": "Computer",
  "ws_recommended": "Recommended",
- "ws_placeholder_prices": "Card prices and limits are placeholders until the licensed card issuer is signed in your country."
+ "ws_placeholder_prices": "Card prices and limits are placeholders until the licensed card issuer is signed in your country.",
+ "ws_year": "{price} a year",
+ "ws_billing": "Billing period",
+ "ws_monthly": "Monthly",
+ "ws_yearly": "Yearly",
+ "ws_months_free": "{n} months free",
+ "ws_calc_save_year": "You keep {amount} a year."
 }

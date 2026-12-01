@@ -263,7 +263,7 @@
 .pl-compare summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .pl-scroll { overflow-x: auto; padding: 0 18px 18px; }
 .pl-table { border-collapse: collapse; inline-size: 100%; }
-.pl-table th, .pl-table td { padding: 10px 12px; font-size: 14px; border-block-end: 1px solid var(--border-subtle); text-align: start; vertical-align: middle; overflow-wrap: anywhere; }
+.pl-table th, .pl-table td { padding: 10px 12px; font-size: 14px; border-block-end: 1px solid var(--border-subtle); text-align: start; vertical-align: middle; overflow-wrap: break-word; word-break: normal; }
 .pl-table thead th { font-size: 13px; color: var(--text-secondary); }
 .pl-table thead th.best { color: var(--brand-ink); }
 .pl-table tbody th { font-weight: 500; }
@@ -273,11 +273,31 @@
 .pl-yes { color: var(--brand-primary); }
 .pl-no { color: var(--text-secondary); }
 .pl-val { font-weight: 600; }
-@media (max-width: 640px) {
+/* Narrow space (container, not the browser window: the emulator's phone frame counts too): one card per feature, its four plans
+   side by side in even columns, each value under its plan's name, so nothing squeezes and no row is stretched across empty space. */
+.pl-compare { container-type: inline-size; }
+@container (max-width: 760px) {
+  .pl-scroll { overflow-x: visible; padding: 0 14px 14px; }
   .pl-table thead { display: none; }
-  .pl-table, .pl-table tbody, .pl-table tr { display: block; }
-  .pl-table tr { padding-block: 10px; border-block-end: 1px solid var(--border-subtle); }
-  .pl-table tbody th { display: block; border: 0; padding: 0 0 6px; font-weight: 700; }
-  .pl-table td { display: flex; justify-content: space-between; gap: 12px; border: 0; padding: 4px 0; }
-  .pl-table td::before { content: attr(data-tier); color: var(--text-secondary); }
+  .pl-table, .pl-table tbody { display: block; }
+  .pl-table tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 8px; padding-block: 12px; border-block-end: 1px solid var(--border-subtle); }
+  .pl-table tbody th { grid-column: 1 / -1; border: 0; padding: 0; font-weight: 700; }
+  .pl-table td { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; border: 0; padding: 0; font-size: 13px; }
+  .pl-table td::before { content: attr(data-tier); font-size: 12px; color: var(--text-secondary); font-weight: 500; }
+  .pl-table td, .pl-table td > * { min-inline-size: 0; overflow-wrap: anywhere; }
 }
+/* A very small screen: the four plans in two rows of two, so long values in any language keep whole words. */
+@container (max-width: 280px) {
+  .pl-table tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+/* Monthly or Yearly (billing YEARLY_MONTHS: a year costs 10 months' price). One switch for every price on the page. */
+.ws-period { display: inline-flex; align-self: flex-start; inline-size: fit-content; max-inline-size: 100%; flex-wrap: wrap; gap: 4px; padding: 4px; margin-block: 8px 4px; border-radius: var(--radius-pill); background: var(--bg-subtle); border: 1px solid var(--border-subtle); }
+.ws-periodbtn { min-block-size: 44px; padding: 0 18px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--text-primary); font: 600 15px var(--font-body); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.ws-periodbtn[aria-pressed="true"] { background: var(--bg-surface); box-shadow: 0 1px 4px var(--brand-glow); color: var(--brand-ink); }
+.ws-periodbtn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ws-saveflag { padding: 2px 8px; border-radius: var(--radius-pill); background: var(--brand-subtle); color: var(--brand-ink); font-size: 12px; font-weight: 700; }
+
+/* Below the visible screen, the browser lays a part out only when it scrolls near (speed budget: a tap never lays out the whole page). */
+.ws-pgroup, .ws-figure, .pl-compare { content-visibility: auto; contain-intrinsic-size: auto 480px; }

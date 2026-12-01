@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "65ea48abc177f098fe501ec2d76e2afdffe2e08c3e7a498ff2295f77414403a1",
+ "source_sha256": "3b30bd1908ff73be397fb066a550f926740e7d7cf8072023fac8efd3af47595b",
  "texts": {
   "seo_desc_www-home": "LynkOmni د سوداګرۍ او ژوند عملیاتي سیستم دی: POS، تادیې، محاسبه، بیلونه، ګدام، معاشونه، بکینګ او پېرېدونکي په یو اپ کې. آنلاین یا آفلاین.",
   "seo_desc_www-motion": "د وچې، سمندر یا هوا لپاره LynkMotion وټاکئ.",
@@ -15,11 +15,13 @@
   "seo_title_www-payments": "LynkOmni: پیسې ترلاسه کول",
   "seo_title_www-pricing": "LynkOmni: بیې",
   "ws_all": "ټول",
+  "ws_billing": "د بل موده",
   "ws_c_countries": "هېوادونه او سیمې",
   "ws_c_languages": "ژبې",
   "ws_c_products": "محصولات",
   "ws_calc_lead": "{suite} په یوه بیه {n} خدمتونه سره راټولوي. د پرتلې لپاره د پلان کچه وټاکئ.",
   "ws_calc_save": "تاسو په میاشت کې {amount} سپموئ.",
+  "ws_calc_save_year": "په کال کې {amount} سپموئ.",
   "ws_calc_separate": "هر یو جلا",
   "ws_calc_title": "{suite} یا هر خدمت جلا",
   "ws_choose": "{tier} وټاکئ",
@@ -48,10 +50,12 @@
   "ws_g_run_the_office": "دفتر چلول",
   "ws_g_sell": "پلور",
   "ws_home": "کور",
-  "ws_later": "دا پاڼه د سایټ جوړولو په راتلونکي پړاو کې راځي.",
+  "ws_later": "دا پاڼه ډېر ژر راځي.",
   "ws_live_title": "هغه وسایل چې تاسو یې لرئ مسلکي اوزارو ته اړوي.",
   "ws_menu": "مینو",
   "ws_month": "په میاشت کې {price}",
+  "ws_monthly": "میاشتنی",
+  "ws_months_free": "{n} میاشتې وړیا",
   "ws_more_in": "په {group} کې نور",
   "ws_motion_lead": "د وچې، سمندر یا هوا لپاره LynkMotion وټاکئ.",
   "ws_net_label": "د LynkOmni هر محصول، په یوه پلاټفارم کې نښلول شوی",
@@ -101,6 +105,7 @@
   "ws_tier_pro": "پرو",
   "ws_tier_starter": "پیلامه",
   "ws_try": "پخپله یې وازمویئ",
-  "ws_usd": "بیې په امریکايي ډالرو میاشتنۍ دي. ستاسو خپله پیسه د تادیې پر مهال ښودل کېږي."
+  "ws_year": "په کال کې {price}",
+  "ws_yearly": "کلنی"
  }
 }
