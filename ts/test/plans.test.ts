@@ -24,6 +24,14 @@ test("Free lists what it has; a higher plan only what it adds, and no ads counts
   assert.deepEqual(addedAt(LIST, 1), ["devices", "ads", "receipts", "promoted_listing_from_cents"]);
   assert.deepEqual(addedAt(LIST, 2), ["devices", "custom_roles"]);
 });
+test("no value means Unlimited for a count but Not included for a kind named in words", () => {
+  const list: TierFeatures[] = [[["org_tree", null], ["places", 1]], [["org_tree", "branches"], ["places", null]]];
+  const all = resolveTiers(list);
+  assert.equal(all[0]?.get("org_tree"), false);
+  assert.equal(all[1]?.get("places"), null);
+  assert.deepEqual(addedAt(list, 0), ["places"]);
+  assert.match(planCompareHtml(list, ["free", "plus"], t, "en", icon, "plus"), /Not included/);
+});
 test("values read as words, money and the reader's digits", () => {
   assert.equal(valueText("devices", null, t, "en"), "Unlimited");
   assert.equal(valueText("promoted_listing_from_cents", 1000, t, "en"), "$10");

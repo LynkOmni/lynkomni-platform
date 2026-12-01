@@ -2,12 +2,18 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.138.8 (2026-12-01)
+- What each plan gives, last batch (section 5): LynkAssist, LynkMotion Land, Sea and Air, LynkTrace, LynkGuard, LynkSentry, LynkCCTV, LynkGate, LynkSurvey, LynkVote, LynkProject, LynkSchool, LynkAcademy and LynkJobs now list what every plan includes, with Compare every feature, in all 38 languages. Every product is covered (36 with features; LynkSuite keeps its calculator), and a new test fails if a future product ships without its plan words.
+- Fixed: a plan with no value for something named in words (for example LynkSurvey Free has no organization structure) showed "Unlimited"; it now shows "Not included". Counts with no limit still show "Unlimited".
+- File formats read as "CSV file", "SPSS file" and so on in every language, never translated.
+
 ## v0.138.7 (2026-12-01)
 - The website's moving network of products (owner): pointing at a product mark, moving to it with the keyboard, or tapping it once on a touch screen shows a small label beside it with the product's name and its plain word in the reader's language (for example "LynkAcc" over "Accounting"); a second tap opens the product. One neat label for the whole network, placed inside it on the side facing the centre, never covering another label; the rings stay still while it shows; it closes on Escape, a tap elsewhere or scrolling, and appears without movement under reduced motion and in Lite mode.
 
 ## v0.138.6 (2026-12-01)
 - LynkMarket delivery decisions (owner): added to master blueprint section 104 as 104.7 and 104.8, with new rows in build table 104.6. The seller sets its own delivery fee and the buyer can pick a signed-up delivery option with its fee, time and rating; the full fee shows before paying. Every individual rider and every delivery company (and each of its riders) is fully verified through licensed partners before the first order, and an order closes only on the buyer's hand-over code.
 - LynkOmni's delivery share is now 10% of the delivery fee, only on deliveries it matched (0% on a seller's own riders or outside courier), taken by the payment partner; it replaces the flat $0.10 a delivery (billing SERVICE_FEES delivery_share_bps, pinned; Python and TypeScript with shared vectors). The revenue model shows it as its own stream; the adoption mix and average fee are assumptions. Provider ledger: delivery_law (later) and delivery-verification-partners (owner action).
+
 ## v0.138.4 (2026-12-01)
 - What each plan gives, second batch (section 5): LynkAcc, LynkInv, LynkCRM, LynkStat, LynkOps, LynkProperty and LynkFiles now list what every plan includes, with Compare every feature, in all 38 languages (21 of 37 products covered). The remaining 16 follow in the next batch.
 
