@@ -274,6 +274,11 @@
    "id": "no_outside_bills",
    "what": "LynkOmni never pays an outside bill for anyone, only its own mandatory running costs: every partner names who pays (the user, the licensed partner, or no charge) and every expense line is LynkOmni's own or passed through (owner, 2026-11-26)",
    "enforced_by": "providers/check.py, tests/test_who_pays.py"
+  },
+  {
+   "id": "design_quality",
+   "what": "Every screen built or changed gets every UI and UX adjustment and improvement it needs in the same change, and ships well designed with no mistakes, glitches or breaks: nothing cut, overlapping, stretched or left blank, no raw words or build notes, every state, error and empty state designed, every control working by touch, keys and mouse, fast, and the same in every language, theme, size and direction (owner, 2026-12-01)",
+   "enforced_by": "tests/test_fit_guard.py, tests/test_layout_i18n.py, tests/test_panels.py, tests/test_turning.py, tests/test_errors.py, tests/test_speed_budget.py"
   }
  ],
  "not_applicable": {
