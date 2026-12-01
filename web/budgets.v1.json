@@ -146,8 +146,8 @@
   "partner-hub": {
    "first_tap": "[data-act=\"pin:2\"]",
    "root": "#screen",
-   "file_kb": 1120,
-   "file_kb_reason": "Set 1 December 2026 for Partner Hub Connect (PROVIDER DIRECTORY UPDATE 105, v0.141.0): the staff page carries the whole provider directory it searches (every provider and, for every service, which countries each ordered list of providers covers, else the authority or the gap; about 120 KB packed), the shared device parts and the staff PIN pad with the shell words it shows, and its words in all 38 languages. A real staff page asks the cloud for one service and country at a time. First-screen and tap budgets are unchanged."
+   "file_kb": 1200,
+   "file_kb_reason": "Raised from 1120 on 1 December 2026 (v0.141.1) for the 112 service names in all 38 languages (about 50 KB). Set 1 December 2026 for Partner Hub Connect (PROVIDER DIRECTORY UPDATE 105, v0.141.0): the staff page carries the whole provider directory it searches (every provider and, for every service, which countries each ordered list of providers covers, else the authority or the gap; about 120 KB packed), the shared device parts and the staff PIN pad with the shell words it shows, and its words in all 38 languages. A real staff page asks the cloud for one service and country at a time. First-screen and tap budgets are unchanged."
   }
  }
 }

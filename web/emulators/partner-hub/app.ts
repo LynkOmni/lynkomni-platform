@@ -98,7 +98,7 @@ function providerCard(p: HubProvider, first: boolean): string {
     <button type="button" class="btn" data-act="hub:start:${esc(p.id)}">${esc(t("hub_connect"))}</button></li>`;
 }
 function findHtml(): string {
-  const slots = HD.slots.map((s) => `<option value="${esc(s.id)}"${s.id === S.slot ? " selected" : ""}>${esc(s.name)}</option>`).join("");
+  const slots = HD.slots.map((s) => `<option value="${esc(s.id)}"${s.id === S.slot ? " selected" : ""}>${esc(t(`hub_slot_${s.id}`))}</option>`).join("");
   const sl = slotOf(S.slot);
   const places = (sl ? slotCountries(sl) : []).map((c) => [c, regionName(c)] as const).sort((a, b) => a[1].localeCompare(b[1], W.htmlLang()));
   const f = find(HD, S.slot, S.place);
@@ -125,7 +125,7 @@ function connHtml(): string {
     : `<li class="hub-key"><label class="field"><span><code>${esc(k)}</code></span><input type="password" id="hubKey-${esc(k)}" autocomplete="off" spellcheck="false" data-sensitive data-in="hub:key:${esc(k)}" value=""></label><button type="button" class="btn" data-act="hub:save:${esc(k)}">${esc(t("hub_save_key"))}</button></li>`).join("")
     : "";
   const live = c.step === "live", gone = c.step === "unplugged";
-  return `<section class="hub-pane" aria-labelledby="hubConn"><h2 id="hubConn">${esc(p.name)} · ${esc(sl.name)} · ${esc(regionName(c.country))}</h2>${stepsHtml()}
+  return `<section class="hub-pane" aria-labelledby="hubConn"><h2 id="hubConn">${esc(p.name)} · ${esc(t(`hub_slot_${sl.id}`))} · ${esc(regionName(c.country))}</h2>${stepsHtml()}
     <article class="hub-block"><h3>${esc(partWord("request"))}</h3>
       <dl class="hub-dl"><dt>${esc(t("hub_signup"))}</dt><dd><code>${esc(p.signup ?? "")}</code> · ${esc(t(`hub_route_${p.route}`))}</dd><dt>${esc(t("hub_docs"))}</dt><dd><code>${esc(p.docs)}</code></dd>
       <dt>${esc(t("hub_who_pays"))}</dt><dd>${esc(t(`hub_pays_${sl.who_pays}`))}</dd><dt>${esc(t("hub_ask"))}</dt><dd><ul lang="en" dir="ltr">${rq.asks.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></dd></dl>

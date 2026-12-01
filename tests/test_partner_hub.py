@@ -18,6 +18,16 @@ class PartnerHubConnect(unittest.TestCase):
         r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "partnerhub_vectors.py"), "--check"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
+    def test_every_ledger_slot_has_its_words(self):
+        """The screen shows each service in the reader's language (hub_slot_<id>), never the English ledger name; a new
+        ledger slot fails here until its words are in strings.en.json (and so, through the pack check, in every language)."""
+        import providers
+        words = json.load(open(os.path.join(ROOT, "web", "emulators", "partner-hub", "strings.en.json"), encoding="utf-8"))
+        missing = [i["id"] for i in providers.items() if f"hub_slot_{i['id']}" not in words]
+        self.assertEqual(missing, [])
+        self.assertNotIn("s.name)", APP)
+        self.assertNotIn("sl.name)", APP)
+
     def test_the_address_is_in_the_address_map(self):
         addresses = json.load(open(os.path.join(ROOT, "catalog", "addresses.v1.json"), encoding="utf-8"))
         self.assertIn("/partner-hub/connect", addresses["staff_paths"])
