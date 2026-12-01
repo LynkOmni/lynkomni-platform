@@ -163,23 +163,38 @@ def initials(name):
 
 
 # ---- pictures -------------------------------------------------------------------------------------------------------------------
-def picture_problem(kind, width, height, size_bytes):
-    """Why a picture of this kind cannot be kept, or None: too small, too big, too heavy or the wrong shape."""
+def picture_problems(kind, width, height, size_bytes):
+    """Every rule of the kind this picture breaks, all at once, each with the numbers to show: too heavy (file size), too small,
+    too big (pixels) and the wrong shape. An empty list means the size, dimensions and shape are right."""
     k = KINDS.get(kind)
     if not k:
-        return "unknown_kind"
+        return [{"reason": "unknown_kind"}]
+    out = []
     if size_bytes > k["max_bytes"]:
-        return "too_heavy"
-    if min(width, height) < k["min_side"]:
-        return "too_small"
-    if max(width, height) > k["max_side"]:
-        return "too_big"
+        out.append({"reason": "too_heavy", "have": size_bytes, "limit": k["max_bytes"]})
+    if width < k["min"][0] or height < k["min"][1]:
+        out.append({"reason": "too_small", "have": [width, height], "need": list(k["min"])})
+    if width > k["max"][0] or height > k["max"][1]:
+        out.append({"reason": "too_big", "have": [width, height], "limit": list(k["max"])})
     rw, rh = k["ratio"]
     longer, shorter = max(width * rh, height * rw), min(width * rh, height * rw)
-    limit = k.get("max_ratio")
-    if limit is not None and longer > shorter * limit:
-        return "wrong_shape"
-    return None
+    limit, tol = k.get("max_ratio"), k.get("shape_tolerance_pct")
+    if (limit is not None and longer > shorter * limit) or (tol is not None and (longer - shorter) * 100 > shorter * tol):
+        out.append({"reason": "wrong_shape", "have": [width, height], "need": list(k["ratio"])})
+    return out
+
+
+def picture_problem(kind, width, height, size_bytes):
+    """The first rule broken, or None (picture_problems has them all)."""
+    p = picture_problems(kind, width, height, size_bytes)
+    return p[0]["reason"] if p else None
+
+
+def size_rules(kind):
+    """What the upload screen shows before a file is chosen: best, smallest and largest size, file size, shape and types."""
+    k = KINDS[kind]
+    return {"best": list(k["best"]), "min": list(k["min"]), "max": list(k["max"]), "max_bytes": k["max_bytes"], "ratio": list(k["ratio"]),
+            "any_shape_up_to": k.get("max_ratio"), "types": list(B["pictures"]["accept"]), "checks": list(B["pictures"]["scan"]["checks"][kind])}
 
 
 def crop_box(kind, width, height, zoom_pct=100, x_pct=50, y_pct=50, ratio=None):

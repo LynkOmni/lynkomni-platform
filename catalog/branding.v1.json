@@ -39,8 +39,19 @@
    "avatar": {
     "who": "person",
     "shape": "circle",
-    "min_side": 128,
-    "max_side": 6000,
+    "best": [
+     1024,
+     1024
+    ],
+    "min": [
+     256,
+     256
+    ],
+    "max": [
+     6000,
+     6000
+    ],
+    "shape_tolerance_pct": 2,
     "max_bytes": 8388608,
     "ratio": [
      1,
@@ -58,8 +69,18 @@
    "logo": {
     "who": "business",
     "shape": "rounded_square",
-    "min_side": 64,
-    "max_side": 2048,
+    "best": [
+     512,
+     512
+    ],
+    "min": [
+     64,
+     64
+    ],
+    "max": [
+     2048,
+     2048
+    ],
     "max_bytes": 262144,
     "ratio": [
      1,
@@ -79,8 +100,19 @@
    "cover": {
     "who": "business",
     "shape": "wide",
-    "min_side": 400,
-    "max_side": 6000,
+    "best": [
+     2400,
+     800
+    ],
+    "min": [
+     1200,
+     400
+    ],
+    "max": [
+     6000,
+     2000
+    ],
+    "shape_tolerance_pct": 2,
     "max_bytes": 8388608,
     "ratio": [
      3,
@@ -112,8 +144,19 @@
    "product_photo": {
     "who": "business",
     "shape": "square",
-    "min_side": 320,
-    "max_side": 6000,
+    "best": [
+     2048,
+     2048
+    ],
+    "min": [
+     600,
+     600
+    ],
+    "max": [
+     6000,
+     6000
+    ],
+    "shape_tolerance_pct": 2,
     "max_bytes": 8388608,
     "ratio": [
      1,
@@ -130,6 +173,141 @@
     "first_is_cover": true,
     "needs_description": true
    }
+  },
+  "rules_note": "Owner, 2026-12-01: every picture upload shows its best size, smallest and largest size, file size limit, shape and file types before a file is chosen, and that pictures carry no writing, watermark, frame or code. A picture that breaks any rule is refused and every reason is said at once with its fix. The device checks first so nothing is sent for nothing; the cloud checks again and only its answer counts.",
+  "scan": {
+   "who_runs": "LynkOmni's own scanner (core/picture_scan.py, ts/src/picturescan.ts) on every picture of every kind, in every country; no partner. The device runs it first, the cloud again before anything is kept.",
+   "size": 480,
+   "window_div": 20,
+   "window_min": 4,
+   "contrast": 28,
+   "faint": [
+    8,
+    28
+   ],
+   "char": {
+    "min_h": 5,
+    "max_h_pct": 30,
+    "max_w_x10": 20,
+    "fill_pct": [
+     12,
+     90
+    ],
+    "min_area": 10
+   },
+   "line": {
+    "min_chars": 4,
+    "faint_min_chars": 6,
+    "height_x10": 18,
+    "gap_x10": 12,
+    "centre_x10": 5,
+    "faint_min_width_pct": 12,
+    "widths": 3
+   },
+   "logo_lettering_lines": 2,
+   "corner_pct": 22,
+   "corner_height_pct": 6,
+   "blank_var": 16,
+   "dark_mean": 20,
+   "bright_mean": 245,
+   "bright_var": 400,
+   "blur_active": 2,
+   "blur_min_active_per_mille": 10,
+   "blur_energy": 30,
+   "frame_pct": 6,
+   "frame_tolerance": 6,
+   "qr": {
+    "min_total": 14,
+    "finders": 3,
+    "clear": 14,
+    "size_x10": 13,
+    "square_x100": 30,
+    "corner_x100": 15
+   },
+   "barcode": {
+    "rows": 12,
+    "stripes": 24,
+    "min_width": 48,
+    "widths": 3
+   },
+   "duplicate_bits": 5,
+   "checks": {
+    "avatar": [
+     "blank",
+     "too_dark",
+     "too_bright",
+     "blurry",
+     "frame",
+     "text",
+     "watermark",
+     "code"
+    ],
+    "logo": [
+     "blank",
+     "blurry",
+     "text",
+     "watermark",
+     "code"
+    ],
+    "cover": [
+     "blank",
+     "too_dark",
+     "too_bright",
+     "blurry",
+     "frame",
+     "text",
+     "watermark",
+     "code"
+    ],
+    "product_photo": [
+     "blank",
+     "too_dark",
+     "too_bright",
+     "blurry",
+     "text",
+     "watermark",
+     "code",
+     "duplicate"
+    ]
+   },
+   "logo_note": "A logo's own lettering (up to two lines, like the business name) is part of the mark and allowed; small writing in a corner, faint writing over it and codes are still refused.",
+   "ask_for_check": [
+    "text",
+    "watermark",
+    "code",
+    "frame",
+    "blurry"
+   ],
+   "ask_note": "When the person believes the scan is wrong, Ask for a check keeps the picture hidden for a person at LynkOmni to decide (staff review, section 12); it never shows before that.",
+   "not_pictures": "Documents, photos of paper forms, receipts and chat files are documents, not display pictures: they go through LynkFiles and hardware intake and may carry writing.",
+   "keeps": "A refused picture keeps nothing; only a count by reason, for staff to tune the scanner.",
+   "corner_min_chars": 5,
+   "blurry_note": "Owner, 2026-12-01: blurry pictures are not allowed, for every kind, logos included."
+  },
+  "reasons": {
+   "empty": "another",
+   "program": "another",
+   "gif": "another",
+   "svg_or_markup": "another",
+   "animated": "another",
+   "not_a_picture": "another",
+   "damaged": "another",
+   "too_heavy": "smaller",
+   "too_big": "smaller",
+   "too_small": "another",
+   "wrong_shape": "crop",
+   "blank": "another",
+   "too_dark": "another",
+   "too_bright": "another",
+   "blurry": "another",
+   "frame": "trim",
+   "text": "another",
+   "watermark": "another",
+   "code": "another",
+   "duplicate": "another",
+   "too_many": "another",
+   "logo_rules": "another",
+   "not_allowed": "another"
   }
  },
  "avatar_visibility": {

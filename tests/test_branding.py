@@ -36,6 +36,16 @@ def webp(w, h, exif=b""):
     return b"RIFF" + struct.pack("<I", 4 + len(body)) + b"WEBP" + body
 
 
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import picture_samples as PSM  # noqa: E402
+
+
+def real(im, extra=b""):
+    """A made-up picture that passes the scanner, as PNG bytes; extra chunks go after the header."""
+    b = PSM.png_bytes(im)
+    return b[:33] + extra + b[33:]
+
+
 class Register(unittest.TestCase):
     def test_vectors_and_the_typescript_register_are_current(self):
         r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "branding_vectors.py"), "--check"], capture_output=True, text=True)
@@ -98,12 +108,12 @@ class Intake(unittest.TestCase):
         self.assertEqual(I.inspect(out), ("webp", 512, 512))
 
     def test_nothing_shows_before_the_scan_and_events_carry_no_picture(self):
-        held = png(400, 400, _chunk(b"tEXt", b"x\x00hold"))
+        held = real(PSM.logo(size=400), _chunk(b"tEXt", b"x\x00hold"))
         self.im.safety = I.SandboxPictureSafety(hold={__import__("hashlib").sha256(I.strip("png", held)).hexdigest()})
         r = self.im.add("m1", "logo", held)
         self.assertEqual(r["state"], "accepted")
         self.assertEqual(self.im.shown("m1", "logo"), [], "a held picture waits for a person")
-        ok = self.im.add("m1", "logo", png(256, 256))
+        ok = self.im.add("m1", "logo", real(PSM.logo(size=256)))
         self.assertEqual(self.im.shown("m1", "logo"), [ok["picture_id"]], "one logo: the old one is deleted")
         for e in self.p.c.store.since("m1"):
             if e["type"].startswith("Picture"):
@@ -112,9 +122,9 @@ class Intake(unittest.TestCase):
 
     def test_product_photos_up_to_ten_in_order(self):
         item = "0190f0c0-0000-7000-8000-000000000001"
-        ids = [self.im.add("m1", "product_photo", png(400 + i, 400 + i), for_id=item)["picture_id"] for i in range(10)]
+        ids = [self.im.add("m1", "product_photo", real(PSM.scene(600 + i, 600 + i, seed=10 + i)), for_id=item)["picture_id"] for i in range(10)]
         with self.assertRaises(I.PictureRefused) as e:
-            self.im.add("m1", "product_photo", png(500, 500), for_id=item)
+            self.im.add("m1", "product_photo", real(PSM.scene(700, 700, seed=99)), for_id=item)
         self.assertEqual(e.exception.reason, "too_many")
         self.im.reorder("m1", item, list(reversed(ids)))
         self.assertEqual(self.im.shown("m1", "product_photo", item)[0], ids[-1], "the first is the cover")
@@ -138,7 +148,7 @@ class Intake(unittest.TestCase):
         self.assertNotIn("pictures", regions.SERVICES)
         self.assertFalse([i for i in providers.items() if i["id"].startswith("picture")])
         self.assertTrue({"picture_storage", "picture_safety_scan", "picture_processing"} <= {x["id"] for x in providers.registry()["later"]})
-        self.assertEqual(self.im.add("m1", "logo", png(256, 256))["state"], "confirmed")
+        self.assertEqual(self.im.add("m1", "logo", real(PSM.logo(size=256)))["state"], "confirmed")
 
     def test_brand_colours_and_where_they_show(self):
         out = self.im.set_colours("m1", "#ffd400", "#0A7D3B")
@@ -153,7 +163,7 @@ class Intake(unittest.TestCase):
 
     def test_a_persons_picture_follows_their_choice(self):
         person = self.p.account.begin_sign_up("grace.k", "en", 1_800_000_000, adult_confirmed=True)["person"]
-        r = self.im.add(person, "avatar", png(512, 512))
+        r = self.im.add(person, "avatar", real(PSM.scene(512, 512)))
         self.assertEqual(self.im.shown(person, "avatar", viewer="anyone"), [], "default: only businesses the person deals with")
         self.assertEqual(self.im.shown(person, "avatar", viewer="business"), [r["picture_id"]])
         self.im.set_visibility(person, "nobody")

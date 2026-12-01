@@ -11,7 +11,7 @@ export interface Palette { colour: string; light: ModePalette; dark: ModePalette
 
 const SCALE = 10_000_000, LUM = 10_000, OFF = (SCALE * LUM) / 20;
 const PAL = BRANDING.palette;
-const KINDS = BRANDING.pictures.kinds as Record<string, { min_side: number; max_side: number; max_bytes: number; ratio: readonly number[]; max_ratio?: number; safe_area_pct?: { inline: number; block: number } }>;
+const KINDS = BRANDING.pictures.kinds as Record<string, { best: readonly number[]; min: readonly number[]; max: readonly number[]; max_bytes: number; shape_tolerance_pct?: number; ratio: readonly number[]; max_ratio?: number; safe_area_pct?: { inline: number; block: number } }>;
 
 const tokenOf = (name: string, mode: Mode): string => ((tokens as unknown as Record<Mode, Record<string, string>>)[mode][name] ?? "").toUpperCase();
 
@@ -101,16 +101,23 @@ export function initials(name: string | null | undefined): string {
 }
 
 // ---- pictures ---------------------------------------------------------------------------------------------------------------
-export function pictureProblem(kind: string, width: number, height: number, sizeBytes: number): string | null {
+export interface PictureRuleBroken { reason: string; have?: number | number[]; need?: number[]; limit?: number | number[] }
+/** Every size rule of the kind this picture breaks, all at once, with the numbers to show (core/branding.py picture_problems). */
+export function pictureProblems(kind: string, width: number, height: number, sizeBytes: number): PictureRuleBroken[] {
   const k = KINDS[kind];
-  if (!k) return "unknown_kind";
-  if (sizeBytes > k.max_bytes) return "too_heavy";
-  if (Math.min(width, height) < k.min_side) return "too_small";
-  if (Math.max(width, height) > k.max_side) return "too_big";
+  if (!k) return [{ reason: "unknown_kind" }];
+  const out: PictureRuleBroken[] = [];
+  if (sizeBytes > k.max_bytes) out.push({ reason: "too_heavy", have: sizeBytes, limit: k.max_bytes });
+  if (width < (k.min[0] ?? 0) || height < (k.min[1] ?? 0)) out.push({ reason: "too_small", have: [width, height], need: [...k.min] });
+  if (width > (k.max[0] ?? 0) || height > (k.max[1] ?? 0)) out.push({ reason: "too_big", have: [width, height], limit: [...k.max] });
   const rw = k.ratio[0] ?? 1, rh = k.ratio[1] ?? 1;
   const longer = Math.max(width * rh, height * rw), shorter = Math.min(width * rh, height * rw);
-  if (k.max_ratio !== undefined && longer > shorter * k.max_ratio) return "wrong_shape";
-  return null;
+  if ((k.max_ratio !== undefined && longer > shorter * k.max_ratio) || (k.shape_tolerance_pct !== undefined && (longer - shorter) * 100 > shorter * k.shape_tolerance_pct))
+    out.push({ reason: "wrong_shape", have: [width, height], need: [...k.ratio] });
+  return out;
+}
+export function pictureProblem(kind: string, width: number, height: number, sizeBytes: number): string | null {
+  return pictureProblems(kind, width, height, sizeBytes)[0]?.reason ?? null;
 }
 const idiv = (a: number, b: number): number => Math.floor(a / b);
 /** The part kept (left, top, width, height): the largest box of the kind's shape (or the given ratio), smaller by zoom, placed by x and y. */
