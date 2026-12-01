@@ -14,7 +14,8 @@ import { phoneFieldHtml, wireFields, countryNamer, phoneValue, phoneDisplay, typ
 import { codeFieldHtml, resendWait, asciiDigits } from "../../../ts/src/codefield.js";
 import { signUpHtml, signInHtml, recoverHtml, lostPhoneHtml, waysStart, waysAct, waysInput, waysTyped } from "../../../ts/src/waysview.js";
 import type { WaysLook } from "../../../ts/src/waysview.js";
-import { avatarHtml, setBrandPlaceholders, brandSettingsHtml, brandStart, brandAct, brandInput, brandPicture, brandColourFrom } from "../../../ts/src/brandview.js";
+import { avatarHtml, setBrandPlaceholders, brandSettingsHtml, brandStart, brandAct, brandInput, brandPicture, brandColourFrom, fitBox, trimBox, smallerSize } from "../../../ts/src/brandview.js";
+import { BRANDING } from "../../../ts/src/branding.generated.js";
 import type { BrandPic } from "../../../ts/src/brandview.js";
 import { tokens } from "../../../ts/src/tokens.js";
 import { palette } from "../../../ts/src/branding.js";
@@ -1364,7 +1365,15 @@ function bdAct(a: string): void {
   }
   if (a.startsWith("bd:preview:")) bdPreviewPicked = true;
   if (a === "bd:pick:logo" || a === "bd:pick:cover") { document.getElementById(`bdFile${a.slice(8)}`)?.click(); return; }   // Change on the picture opens the file picker
+  const fix = /^bd:(logo|cover):(fit|shrink|trim)$/.exec(a);
+  if (fix) { bdFix(fix[1] as "logo" | "cover", fix[2] ?? ""); return; }
+  const ask = /^bd:(logo|cover):ask$/.exec(a);
   const r = brandAct(BS, a, bdSample);
+  if (ask && BS.why?.asked && bdLast) {   // the picture waits hidden for a person at LynkOmni
+    const kind = ask[1] as "logo" | "cover", img = bdLast.img;
+    const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight; c.getContext("2d")?.drawImage(img, 0, 0);
+    c.toBlob((b) => { if (b) void b.arrayBuffer().then((buf) => bdSend(kind, new Uint8Array(buf), "held")); }, "image/png");
+  }
   if (r.record) {
     const p = palette(r.record.main), q = palette(r.record.second);
     if (p) emit("BrandColoursSet", { main: p.colour, ...(q ? { second: q.colour } : {}), adjusted: p.adjusted || !!q?.adjusted, near_lynkomni: p.near_lynkomni });
@@ -1373,23 +1382,62 @@ function bdAct(a: string): void {
   }
   if (r.redraw) draw();
 }
+/** The last chosen picture, kept on the device only while its problems show, so Crop to fit, Make it smaller and Trim the edges can
+ *  work on it; nothing of it is sent before every rule passes. */
+const PICTURE_SCAN_SIZE = BRANDING.pictures.scan.size;
+let bdLast: { kind: "logo" | "cover"; img: HTMLImageElement; name: string } | null = null;
+function bdScanCopy(img: HTMLImageElement): { w: number; h: number; rgba: Uint8ClampedArray } | null {
+  const f = Math.max(1, Math.ceil(Math.max(img.naturalWidth, img.naturalHeight) / PICTURE_SCAN_SIZE));
+  const w = Math.max(1, Math.floor(img.naturalWidth / f)), h = Math.max(1, Math.floor(img.naturalHeight / f));
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const g = c.getContext("2d"); if (!g) return null;
+  g.drawImage(img, 0, 0, w, h);
+  return { w, h, rgba: g.getImageData(0, 0, w, h).data };
+}
+function bdCheck(kind: "logo" | "cover", bytes: Uint8Array<ArrayBuffer>, name: string, type: string): void {
+  // the page only shows pictures from data addresses (web/pagesafety.v1.json img-src data:), so the file is read as one first
+  const r = new FileReader();
+  r.onload = () => {
+    const src = String(r.result), img = new Image();
+    img.onload = () => {
+      if (!brandPicture(BS, kind, bytes, img.naturalWidth, img.naturalHeight, src, name, bdScanCopy(img))) { bdLast = { kind, img, name }; draw(); return; }
+      bdLast = null;
+      bdSend(kind, bytes, "shown");
+    };
+    img.onerror = () => { brandPicture(BS, kind, bytes, 0, 0, "", name); draw(); };
+    img.src = src;
+  };
+  r.readAsDataURL(new Blob([bytes], { type }));
+}
+function bdSend(kind: "logo" | "cover", bytes: Uint8Array<ArrayBuffer>, result: "shown" | "held"): void {
+  void crypto.subtle.digest("SHA-256", bytes).then((d) => {   // queued here; the cloud checks it again, cleans, sizes and scans it before it shows
+    const pid = uuid7(Date.now(), (n) => crypto.getRandomValues(new Uint8Array(n)));
+    emit("PictureAdded", { picture_id: pid, kind, sha256: Array.from(new Uint8Array(d), (x) => x.toString(16).padStart(2, "0")).join("") });
+    draw();
+    if (online()) window.setTimeout(() => {
+      emit("PictureChecked", { picture_id: pid, result }, "server");
+      const pic = BS[kind]; if (result === "shown" && pic && pic.state === "queued") pic.state = "confirmed";
+      draw();
+    }, 700);
+  });
+}
 function bdFile(el: HTMLInputElement): void {
   const kind = el.dataset["file"] === "bd:cover" ? "cover" : "logo", f = el.files?.[0];
   if (!f) return;
-  void f.arrayBuffer().then((buf) => {
-    const bytes = new Uint8Array(buf), url = URL.createObjectURL(f), img = new Image();
-    const done = (w: number, h: number, src: string): void => {
-      if (!brandPicture(BS, kind, bytes, w, h, src, f.name)) { draw(); return; }
-      void crypto.subtle.digest("SHA-256", bytes).then((d) => {   // queued here; the cloud cleans, sizes and scans it before it shows
-        const pid = uuid7(Date.now(), (n) => crypto.getRandomValues(new Uint8Array(n)));
-        emit("PictureAdded", { picture_id: pid, kind, sha256: Array.from(new Uint8Array(d), (x) => x.toString(16).padStart(2, "0")).join("") });
-        draw();
-        if (online()) window.setTimeout(() => { const pic = BS[kind]; if (pic && pic.state === "queued") { pic.state = "confirmed"; emit("PictureChecked", { picture_id: pid, result: "shown" }, "server"); draw(); } }, 700); });
-    };
-    img.onload = () => { const r = new FileReader(); r.onload = () => { done(img.naturalWidth, img.naturalHeight, String(r.result)); URL.revokeObjectURL(url); }; r.readAsDataURL(f); };
-    img.onerror = () => { brandPicture(BS, kind, bytes, 0, 0, ""); URL.revokeObjectURL(url); draw(); };
-    img.src = url;
-  });
+  void f.arrayBuffer().then((buf) => { bdCheck(kind, new Uint8Array(buf), f.name, f.type || "image/png"); el.value = ""; });
+}
+/** Crop to fit, Make it smaller and Trim the edges: the device redraws the picture and checks it again from the start. */
+function bdFix(kind: "logo" | "cover", how: string): void {
+  const last = bdLast; if (!last || last.kind !== kind) return;
+  const W = last.img.naturalWidth, H = last.img.naturalHeight;
+  let box: [number, number, number, number] = [0, 0, W, H];
+  if (how === "fit") box = fitBox(kind, W, H);
+  if (how === "trim") box = trimBox(BS.why?.problems ?? [], W, H) ?? box;
+  const [ow, oh] = how === "shrink" || how === "fit" ? smallerSize(kind, box[2], box[3]) : [box[2], box[3]];
+  const c = document.createElement("canvas"); c.width = ow; c.height = oh;
+  const g = c.getContext("2d"); if (!g) return;
+  g.drawImage(last.img, box[0], box[1], box[2], box[3], 0, 0, ow, oh);
+  c.toBlob((b) => { if (b) void b.arrayBuffer().then((buf) => bdCheck(kind, new Uint8Array(buf), last.name, b.type)); }, "image/webp", 0.9);
 }
 const SF_SCREENS: Record<string, () => string> = { storefront: storefrontHome, sflistings: storefrontListings, sfnew: storefrontNew, sfstock: storefrontStock, sfchats: storefrontChats, sfpayouts: storefrontPayouts, driver: driverScreen, brand: brandScreen };
 function business(): string {

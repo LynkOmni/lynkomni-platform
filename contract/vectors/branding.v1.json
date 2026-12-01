@@ -786,7 +786,7 @@
     800,
     500000
    ],
-   "expect": null
+   "expect": "wrong_shape"
   },
   {
    "a": [
