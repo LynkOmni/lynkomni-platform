@@ -58,7 +58,7 @@ import type { SvLook, SvPlan } from "../../../ts/src/surveydesk.js";
 import { doorSamples, atDoor, checkInsView, checkersView, devicesView, eventsView, leaveView, peopleView, registerView, reportsView, shiftsView, visitorsView, wasThisYou } from "../../../ts/src/attenddesk.js";
 import type { AtLook, AtPlan, AtTier } from "../../../ts/src/attenddesk.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
-import { ScreenTrail, wireSystemBack } from "../../../ts/src/history.js";
+import { LeaveGuard, ScreenTrail, wireSystemBack } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 let TRAIL: ScreenTrail<Place> | null = null;   // Back and Forward (set up by startTrail once the app has drawn)
 import { quickCreateButton, quickCreateHtml, tabsHtml } from "../../../ts/src/appshell.js";
@@ -1878,7 +1878,7 @@ function startTrail(): void {
     flowOf: (a) => FLOWS[a.split("?")[0] ?? a] ?? null,
     popup: () => (S.sheet ? "sheet" : null),
     closePopup: () => { S.sheet = false; draw(); },
-  }, { device: "phone", keys: true });
+  }, { device: "phone", keys: true, guard: new LeaveGuard(HISTORY_RULES, () => document.getElementById("display"), (k) => t(k)) });
   wireSystemBack($("#display"), () => TRAIL?.back());
   document.getElementById("hBack")?.addEventListener("click", () => TRAIL?.back());
   document.getElementById("hFwd")?.addEventListener("click", () => TRAIL?.forward());

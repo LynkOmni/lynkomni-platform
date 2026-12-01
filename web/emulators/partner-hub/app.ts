@@ -19,7 +19,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { HubConnections, PARTS, find, partsOf, requestMessage, slotCountries } from "../../../ts/src/partnerhub.js";
 import type { Env, HubData, HubProvider, HubResult } from "../../../ts/src/partnerhub.js";
 import { HUB_RULES } from "../../../ts/src/partnerhub.generated.js";
-import { ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
+import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 
 declare const DATA: Build & { partnerHub: HubData };
@@ -199,7 +199,7 @@ function startTrail(): void {
     snapshot: () => ({ tab: S.tab, slot: S.slot, place: S.place, conn: S.conn }),
     restore: (c) => { Object.assign(S, c); S.msg = null; draw(); },
     view: () => ({ scroll: document.querySelector<HTMLElement>("#screen .hub-main")?.scrollTop ?? 0 }),
-  }, { device: "computer", keys: true });
+  }, { device: "computer", keys: true, guard: new LeaveGuard(HISTORY_RULES, () => document.getElementById("screen"), (k) => t(k)) });
   BAR = wireBrowserBar(document, { back: () => TRAIL?.back(), forward: () => TRAIL?.forward(), reload: () => draw(), canBack: () => TRAIL?.canBack() ?? false, canForward: () => TRAIL?.canForward() ?? false });
   BAR();
 }

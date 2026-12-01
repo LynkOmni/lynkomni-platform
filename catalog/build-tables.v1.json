@@ -2669,7 +2669,9 @@
       "5"
      ],
      "part": "The history rules in the navigation register (catalog/navigation.v1.json history) with Python and TypeScript rules and shared test cases; the shared part ts/src/history.ts on the browser's own history; Back and Forward in the device key register; the universal rule history; the browser check that presses Back and Forward through every screen of every emulator; the website (every page its own address, the browser bar with Back, Forward and Reload in the emulators, the full-screen copy on the real browser's history, scroll, focus and open parts restored, instant Back with the back-forward cache never blocked, pop-ups and menus closing on Back); every screen built before section 5 moved onto it (Business app, account site, shell, owner view, office and work pages, every device emulator with its own Back gesture, button or key); safe Back after payments, refunds, sign-up and votes (steps replaced in history); Leave without saving? with Save draft; private pages never cached and cleared at sign-out, Lock everything and staff Lock; no secrets in addresses; basic-phone 00 Main menu and voice back; all 38 languages",
-     "done": {}
+     "done": {
+      "5": "v0.144.0"
+     }
     },
     {
      "sections": [

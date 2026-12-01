@@ -4,13 +4,17 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlparse
 from core.regions import country, resolve_country
 from services.platform import Platform, ServiceOff
+from core.history import cache_headers
 
 P = Platform(os.environ.get("LYNK_DB", "lynkomni.db"))
 
 class H(BaseHTTPRequestHandler):
     def _send(s, code, obj):
         b = json.dumps(obj).encode()
-        s.send_response(code); s.send_header("Content-Type", "application/json"); s.send_header("Content-Length", str(len(b))); s.end_headers(); s.wfile.write(b)
+        s.send_response(code); s.send_header("Content-Type", "application/json"); s.send_header("Content-Length", str(len(b)))
+        for k, v in cache_headers((s.headers.get("Host") or "").split(":")[0]).items():   # private answers are never cached (NAVIGATION UPDATE 102.5)
+            s.send_header(k, v)
+        s.end_headers(); s.wfile.write(b)
     def do_GET(s):
         u = urlparse(s.path); q = {k: v[0] for k, v in parse_qs(u.query).items()}
         if u.path == "/v1/dashboard":

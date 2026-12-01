@@ -8,6 +8,7 @@ export interface HistoryRules {
   moves: Record<string, string | Record<string, string>>;
   restore: string[]; done_replaces: string[]; focus_screens: string[]; unsaved_choices: string[];
   never_in_address: string[]; private_never_cached: boolean; clear_on: string[];
+  cache: { rule?: string; private: Record<string, string>; public: Record<string, string> }; unsaved: { rule?: string; skip_kinds: string[] };
   recent: { max: number; where: string; shared_devices: boolean; cleared_on: string[] };
   outside_arrival: string; keys: { back: string[]; forward: string[] }; rtl_keys_mirror: boolean;
   basic_phone: { back: string; main_menu: string; voice_back: string }; max_entries: number;
@@ -26,7 +27,7 @@ export function moveKind(R: HistoryRules, kind: string, device: Device = "comput
 }
 
 function isSecret(R: HistoryRules, name: string): boolean {
-  const n = name.toLowerCase().replace(/-/g, "_");
+  const n = name.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase().replace(/-/g, "_");   // staffPin and staff-pin read as staff_pin
   return R.never_in_address.some((w) => n === w || n.endsWith("_" + w) || n.startsWith(w + "_"));
 }
 
@@ -51,6 +52,18 @@ export function keyAction(R: HistoryRules, k: KeyFacts): "back" | "forward" | nu
   if (R.keys.back.includes(name)) return "back";
   if (R.keys.forward.includes(name)) return "forward";
   return null;
+}
+
+/** The headers for a page on a host (NAVIGATION UPDATE 102.5): private (not indexed, or unknown) is never cached, so Back
+ *  after sign-out or Lock never shows it from memory; public may be kept and is checked again before reuse. */
+export function cacheHeaders(R: HistoryRules, publicHosts: readonly string[], host: string): Record<string, string> {
+  return { ...R.cache[publicHosts.includes((host ?? "").toLowerCase()) ? "public" : "private"] };
+}
+/** Whether typing in a field counts as unsaved work: never a search, filter or field already kept as a draft, never a secret. */
+export function unsavedField(R: HistoryRules, name: string, kind = "text", kept = false): boolean {
+  if (kept || R.unsaved.skip_kinds.includes(kind)) return false;
+  const words = (name ?? "").replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase().split(/[^a-z0-9]+/);   // any word of the name, not only its ends
+  return !(isSecret(R, name ?? "") || words.some((w) => R.never_in_address.includes(w)));
 }
 
 export interface Ask { ask: "focus" | "unsaved"; choices: string[] }
@@ -222,6 +235,7 @@ export class BrowserTrail {
   /** keys: listen to Alt with the arrows, Cmd with [ and ] and the mouse's own buttons. Only where there is no real browser bar
    *  (a framed emulator, an installed app, a kiosk): a real browser already does this itself. */
   constructor(readonly R: HistoryRules, readonly win: WindowLike, readonly host: Host, start: Omit<Start, "address"> & { keys?: boolean } = {}) {
+    (globalThis as { __lynkTrail?: unknown }).__lynkTrail = this;   // browser checks read probe() (tests/test_history_walk.py)
     const address = win.location.pathname + win.location.search + win.location.hash;
     this.trail = new Trail(R, { ...start, address });
     if (this.trail.outside && this.trail.parent !== null) {   // came from outside: build the path behind the page
@@ -245,6 +259,12 @@ export class BrowserTrail {
       const way = keyAction(R, { button: e.button });
       if (way) { e.preventDefault?.(); way === "back" ? this.back() : this.forward(); }
     }) as (e: never) => void);
+  }
+
+  /** For checks: where the trail is. */
+  probe(): { here: string; shown: string; index: number; entries: string[]; canBack: boolean; canForward: boolean } {
+    const t = this.trail;
+    return { here: t.here.address, shown: t.here.address, index: t.index, entries: t.entries.map((e) => e.address), canBack: t.canBack(), canForward: t.canForward() };
   }
 
   private mark(popup?: string): Mark { return popup ? { lo: this.trail.index, gen: this.gen, popup } : { lo: this.trail.index, gen: this.gen }; }
@@ -414,8 +434,15 @@ export class ScreenTrail<T> {
    *  seen becomes the start, so Back never brings the lock screen back. */
   private blank: boolean;
 
-  constructor(readonly R: HistoryRules, readonly host: ScreenHost<T>, opts: { win?: WindowLike; device?: Device; keys?: boolean } = {}) {
+  readonly guard: LeaveGuard | null;
+  constructor(readonly R: HistoryRules, readonly host: ScreenHost<T>, opts: { win?: WindowLike; device?: Device; keys?: boolean; guard?: LeaveGuard } = {}) {
     const start = host.address() || "/";
+    this.guard = opts.guard ?? null;
+    const g = this.guard;
+    if (g && !host.leaving) {   // Leave without saving? on Back, from what was typed on this place (NAVIGATION UPDATE 102.5)
+      host = { ...host, leaving: () => ({ screen: null, dirty: g.dirty }), ask: (q) => g.ask(q, this.nav.trail.here.address) };
+      (this as { host: ScreenHost<T> }).host = host;
+    }
     this.blank = !host.address();
     this.copies.set(start, host.snapshot());
     this.nav = new BrowserTrail(R, opts.win ?? new MemoryWindow(start), {
@@ -425,7 +452,8 @@ export class ScreenTrail<T> {
       ask: host.ask ? (q) => host.ask!(q) : undefined,
       closePopup: () => { this.restoring = true; try { host.closePopup?.(); } finally { this.restoring = false; } this.lastPopup = null; },
     }, { device: opts.device ?? "phone", keys: opts.keys ?? true });
-    this.nav.trail.here.flow = host.flowOf?.(start) ?? null;   // a first screen inside a flow (sign-in) leaves history when it is done
+    this.nav.trail.here.flow = host.flowOf?.(start) ?? null;
+    (globalThis as { __lynkTrail?: unknown }).__lynkTrail = this;   // a first screen inside a flow (sign-in) leaves history when it is done
   }
 
   private show(address: string, state: ViewState, how: "back" | "forward" | "up" | "go"): void {
@@ -434,6 +462,13 @@ export class ScreenTrail<T> {
     this.restoring = true;
     try { this.host.restore(structuredClone(copy), how); this.host.putView?.(state); } finally { this.restoring = false; }
     this.lastPopup = this.host.popup?.() ?? null;
+    this.guard?.arrived(address);
+  }
+
+  /** For checks: where the trail is, and the place the screen shows now (they must be the same after Back or Forward). */
+  probe(): { here: string; shown: string; index: number; entries: string[]; canBack: boolean; canForward: boolean } {
+    const t = this.nav.trail;   // a lock before any place is not a place: it reads as the trail's start
+    return { here: t.here.address, shown: this.host.address() || (this.blank ? t.here.address : ""), index: t.index, entries: t.entries.map((e) => e.address), canBack: t.canBack(), canForward: t.canForward() };
   }
 
   /** Call at the end of every draw. */
@@ -449,8 +484,9 @@ export class ScreenTrail<T> {
       this.lastPopup = pop;
     }
     const flowHere = t.here.flow, flowNew = this.host.flowOf?.(address) ?? null;
-    if (this.blank) { this.blank = false; this.copies.clear(); this.copies.set(address, this.host.snapshot()); this.nav.clear("next_pin", address); return; }   // the first place after a PIN starts the trail
+    if (this.blank) { this.blank = false; this.copies.clear(); this.copies.set(address, this.host.snapshot()); this.nav.clear("next_pin", address); this.guard?.arrived(address); return; }   // the first place after a PIN starts the trail
     if (address === here) { this.copies.set(address, this.host.snapshot()); return; }
+    this.guard?.moved(here, address);   // an in-app move never loses typing: it is kept as a draft and put back on return
     if (flowHere && flowNew !== flowHere && this.R.done_replaces.includes(flowHere) && t.flowStart(flowHere) <= t.index && this.isEnd(address)) {
       this.copies.set(address, this.host.snapshot());
       this.nav.complete(flowHere, address);
@@ -467,7 +503,109 @@ export class ScreenTrail<T> {
   canBack(): boolean { return this.nav.trail.canBack(); }
   canForward(): boolean { return this.nav.trail.canForward(); }
   /** Sign-out, Lock everything, a staff Lock, the end of a visit: nothing behind is left to go back to. */
-  clear(reason: string): void { const a = this.host.address() || "/"; this.blank = !this.host.address(); this.copies.clear(); this.copies.set(a, this.host.snapshot()); this.nav.clear(reason, a); }
+  clear(reason: string): void { this.guard?.clear(); const a = this.host.address() || "/"; this.blank = !this.host.address(); this.copies.clear(); this.copies.set(a, this.host.snapshot()); this.nav.clear(reason, a); }
+}
+
+/** The words the leave question uses (web/pos, prefix hi_). */
+export type HistoryWords = (key: string) => string;
+type Field = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+
+/** Leave without saving? (NAVIGATION UPDATE 102.5). Watches typing on the place on screen (catalog/navigation.v1.json
+ *  history.unsaved: never searches, filters, fields already kept as a draft, or secrets). Back asks Save draft, Leave or
+ *  Stay (a focus screen asks Leave or Stay); an in-app move keeps the typing as a draft so nothing is ever lost; a kept draft
+ *  is typed back in when the person returns; sign-out and Lock forget every draft. */
+export class LeaveGuard {
+  private typed = new Map<string, string>();
+  private originals = new Map<string, string>();   // what each field held before the typing, so Leave puts it back
+  private kept = new Map<string, Map<string, string>>();
+  private putting = false;
+  constructor(readonly R: HistoryRules, readonly root: () => HTMLElement | null, readonly t: HistoryWords, doc: Document | null = typeof document === "undefined" ? null : document) {
+    doc?.addEventListener("input", (e) => this.onInput(e.target as Field | null));
+    doc?.addEventListener("change", (e) => this.onInput(e.target as Field | null));
+    // the place's main button (a form's primary button, the save bar, or one marked data-saves) saves or sends what was typed
+    doc?.addEventListener("click", (e) => {
+      const b = (e.target as HTMLElement | null)?.closest?.("button.primary, .pk-save button.primary, [data-saves]");
+      const r = this.root();
+      if (b && r && r.contains(b) && !b.closest(".hi-ask")) this.saved();
+    }, true);
+  }
+  private onInput(el: Field | null): void {
+    if (this.putting || !el || !("value" in el)) return;
+    const r = this.root();
+    if (!r || !r.contains(el) || el.closest(".hi-ask")) return;
+    const kind = el.tagName === "TEXTAREA" ? "textarea" : el.tagName === "SELECT" ? "select" : (el as HTMLInputElement).type;
+    const kept = !!el.closest("[data-draft],[data-filter],[data-recents],[data-sensitive],[data-unsaved=\"off\"]");
+    const name = el.id || el.getAttribute("name") || "";
+    if (!name || !unsavedField(this.R, name, kind, kept)) return;
+    if (!this.originals.has(name)) this.originals.set(name, el.tagName === "SELECT" ? ([...(el as HTMLSelectElement).options].find((o) => o.defaultSelected)?.value ?? "") : (el as HTMLInputElement).defaultValue);
+    this.typed.set(name, el.value);
+  }
+  get dirty(): boolean { return this.typed.size > 0; }
+  /** What was typed on this place was saved or sent: nothing to ask about. Call it from the save or send handler. */
+  saved(): void { this.typed.clear(); this.originals.clear(); }
+  /** The person moved to another place inside the app: keep what they typed as a draft for the place they left. */
+  moved(from: string, _to: string): void { if (this.typed.size) this.kept.set(from, new Map(this.typed)); this.typed.clear(); this.originals.clear(); }
+  /** A place is on screen again: type its kept draft back in, through the page's own input handlers. */
+  arrived(address: string): void {
+    this.typed.clear(); this.originals.clear();
+    const d = this.kept.get(address), r = this.root();
+    if (!d || !r) return;
+    this.putting = true;
+    try {
+      for (const [id, v] of d) {
+        const el = r.querySelector<Field>(`[id="${id.replace(/"/g, "")}"], [name="${id.replace(/"/g, "")}"]`);
+        if (!el) continue;
+        if (!this.originals.has(id)) this.originals.set(id, el.tagName === "SELECT" ? ([...(el as HTMLSelectElement).options].find((o) => o.defaultSelected)?.value ?? "") : (el as HTMLInputElement).defaultValue);
+        if (el.value !== v) { el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); }
+        this.typed.set(id, v);   // still unsaved: Back asks again
+      }
+    } finally { this.putting = false; }
+  }
+  clear(): void { this.typed.clear(); this.originals.clear(); this.kept.clear(); }
+  /** Leave: put every typed field back as it was, through the page's own input handlers, so nothing typed stays behind. */
+  private undo(): void {
+    const r = this.root();
+    this.putting = true;
+    try {
+      for (const [id, was] of this.originals) {
+        const el = r?.querySelector<Field>(`[id="${id.replace(/"/g, "")}"], [name="${id.replace(/"/g, "")}"]`);
+        if (el && el.value !== was) { el.value = was; el.dispatchEvent(new Event("input", { bubbles: true })); }
+      }
+    } finally { this.putting = false; }
+    this.typed.clear(); this.originals.clear();
+  }
+  /** Back asked to leave: draw the question inside the screen and answer with the person's choice. */
+  ask(q: Ask, from: string): Promise<string> {
+    const r = this.root();
+    if (!r) return Promise.resolve("stay");
+    r.querySelector(".hi-ask")?.remove();
+    if (getComputedStyle(r).position === "static") r.style.position = "relative";   // the question sits inside the screen
+    const focus = q.ask === "focus";
+    const e = (k: string) => this.t(k).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c] as string));
+    const btn = (c: string, cls: string) => `<button type="button" class="${cls}" data-hi="${c}">${e(c === "save_draft" ? "hi_save_draft" : c === "leave" ? "hi_leave" : "hi_stay")}</button>`;
+    r.insertAdjacentHTML("beforeend", `<div class="hi-ask" role="alertdialog" aria-modal="true" aria-labelledby="hiAskT" aria-describedby="hiAskD"><div class="hi-box">
+      <h2 id="hiAskT">${e(focus ? "hi_focus_title" : "hi_leave_title")}</h2><p id="hiAskD">${e(focus ? "hi_focus_text" : "hi_leave_text")}</p>
+      <div class="hi-row">${q.choices.includes("save_draft") ? btn("save_draft", "primary") : ""}${btn("leave", focus ? "secondary danger" : "secondary")}${btn("stay", q.choices.includes("save_draft") ? "link" : "primary")}</div></div></div>`);
+    const box = r.querySelector<HTMLElement>(".hi-ask")!;
+    (box.querySelector<HTMLElement>('[data-hi="stay"]'))?.focus();
+    return new Promise((done) => {
+      const end = (choice: string) => {
+        box.remove();
+        if (choice === "save_draft") { this.kept.set(from, new Map(this.typed)); this.undo(); }   // kept for the return; the page itself starts clean
+        else if (choice === "leave") { this.kept.delete(from); this.undo(); }
+        done(choice);
+      };
+      box.addEventListener("click", (ev) => { const b = (ev.target as HTMLElement).closest<HTMLElement>("[data-hi]"); if (b) { ev.stopPropagation(); end(b.dataset["hi"] ?? "stay"); } });
+      box.addEventListener("keydown", (ev) => { if (ev.key === "Escape") { ev.stopPropagation(); end("stay"); } });
+    });
+  }
+}
+
+/** A private page (NAVIGATION UPDATE 102.5): when the browser shows it again from its back-forward cache after sign-out or
+ *  Lock, it is never shown from memory: the page goes to sign-in at once. Its headers (cacheHeaders) already say no-store. */
+export function wirePrivatePage(win: { addEventListener: (t: string, f: (e: { persisted?: boolean }) => void) => void; location: { replace: (to: string) => void } },
+  signedIn: () => boolean, signInAddress: string): void {
+  win.addEventListener("pageshow", (e) => { if (e.persisted && !signedIn()) win.location.replace(signInAddress); });
 }
 
 /** Where a device screen is: the same id and register path its panel reports; a step of one place carries ?step=<step>.
@@ -484,13 +622,16 @@ export function deviceTrail<T extends object>(R: HistoryRules, o: {
   popup?: () => string | null; closePopup?: () => void; device?: Device;
   /** A focus screen that Back never leaves half done (a payment waiting for the provider): Back by any means stays put. */
   hold?: () => boolean;
+  /** Leave without saving? on Back for what was typed on a place (a LeaveGuard on the device screen). */
+  guard?: LeaveGuard;
 }): ScreenTrail<Partial<T>> {
   const address = (): string => {
     const w = o.where();
     if (!w) return "";
     return w.step ? `${w.path}${w.path.includes("?") ? "&" : "?"}step=${encodeURIComponent(w.step)}` : w.path;
   };
-  return new ScreenTrail<Partial<T>>(R, {
+  let tr: ScreenTrail<Partial<T>> | null = null;
+  tr = new ScreenTrail<Partial<T>>(R, {
     address,
     snapshot: () => Object.fromEntries(o.keys.map((k) => [k, structuredClone(o.state[k])])) as Partial<T>,
     restore: (c) => { Object.assign(o.state, c); o.draw(); },
@@ -498,8 +639,10 @@ export function deviceTrail<T extends object>(R: HistoryRules, o: {
     putView: (v) => { const el = o.scroll?.(); if (el) requestAnimationFrame(() => { el.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; }); },
     flowOf: (a) => o.flowOf?.(a) ?? o.flows?.[a] ?? o.flows?.[a.split("?")[0] ?? a] ?? null,   // a whole address (with its step) first, then its path
     popup: o.popup, closePopup: o.closePopup,
-    ...(o.hold ? { leaving: () => ({ screen: o.hold!() ? "payment" : null, dirty: false }), ask: () => Promise.resolve("stay") } : {}),
-  }, { device: o.device ?? "tablet", keys: true });
+    ...(o.hold ? { leaving: () => ({ screen: o.hold!() ? "payment" : null, dirty: o.guard?.dirty ?? false }),
+      ask: (q: Ask) => (o.hold!() ? Promise.resolve("stay") : o.guard ? o.guard.ask(q, tr?.nav.trail.here.address ?? "") : Promise.resolve("leave")) } : {}),
+  }, { device: o.device ?? "tablet", keys: true, guard: o.guard });
+  return tr;
 }
 
 /** The phone's own Back gesture on an emulated phone screen: a swipe in from either side edge goes back, like the

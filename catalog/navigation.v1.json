@@ -712,6 +712,21 @@
    "leave",
    "stay"
   ],
+  "unsaved": {
+   "rule": "Typing in a field is unsaved work until it is saved or sent. Not counted: searches and filters, fields already kept as a draft on the device (data-draft), and secrets (any field named like never_in_address), which are never kept in a draft either. Save draft keeps the typed values for that place until sign-out or Lock and puts them back when the person returns; Leave forgets them; Stay stays.",
+   "skip_kinds": [
+    "search",
+    "password",
+    "hidden",
+    "file",
+    "checkbox",
+    "radio",
+    "range",
+    "color",
+    "submit",
+    "button"
+   ]
+  },
   "never_in_address": [
    "code",
    "otp",
@@ -729,6 +744,15 @@
    "backup_code"
   ],
   "private_never_cached": true,
+  "cache": {
+   "rule": "A page on a host that search engines do not index (catalog/addresses.v1.json hosts indexed false), or on a host not in the map, is private: never kept in the browser's cache or its back-forward cache, so Back after sign-out or Lock never shows it from memory. A public page may be kept and is checked again before it is reused, so Back stays instant.",
+   "private": {
+    "Cache-Control": "no-store"
+   },
+   "public": {
+    "Cache-Control": "no-cache"
+   }
+  },
   "clear_on": [
    "sign_out",
    "lock_everything",
@@ -769,7 +793,7 @@
   },
   "max_entries": 50,
   "screens": {
-   "rule": "Every emulator is listed once: on_trail (it joins through ScreenTrail, deviceTrail or BrowserTrail and calls seen() after every draw), one_place (a page with no places to move between, with the reason), own_way (a device that goes back its own way, with how) or due (what is still to join, with the step it joins in). tests/test_history.py checks it; build table 102.10 stays open while anything is due.",
+   "rule": "Every emulator is listed once: on_trail (it joins through ScreenTrail, deviceTrail or BrowserTrail and calls seen() after every draw), one_place (a page with no places to move between, with the reason), own_way (a device that goes back its own way, with how) or due (what is still to join, with the build section it joins in). tests/test_history.py checks it; a build section's row of table 102.10 is done only when nothing due names that section.",
    "on_trail": [
     "website",
     "browser-frame",

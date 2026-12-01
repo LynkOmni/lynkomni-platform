@@ -80,6 +80,29 @@ class Rules(unittest.TestCase):
                     self.assertRegex(src, r'clear\("(staff_lock|visit_end)"\)', "a Lock leaves nothing behind")
         for e, why in {**sc["one_place"], **sc["own_way"], **sc["due"]}.items():
             self.assertGreater(len(why), 30, e)
+        import re
+        done = [s for t in json.load(open(os.path.join(ROOT, "catalog", "build-tables.v1.json"), encoding="utf-8"))["tables"] if t["id"] == "102.10" for r in t["rows"] for s in r.get("done", {})]
+        for e, what in sc["due"].items():
+            m = re.search(r"section (\w+)", what)
+            self.assertIsNotNone(m, f"{e}: say which build section it joins in")
+            self.assertNotIn(m.group(1), done, f"{e} is still due in section {m.group(1)}, so that row of 102.10 is not done")
+
+
+    def test_private_pages_are_never_cached(self):
+        """Every host search engines do not index (and any host not in the map) is private: no-store, so a page is never
+        shown from memory after sign-out or Lock; public pages are checked again before reuse. The API sends the same."""
+        hosts = json.load(open(os.path.join(ROOT, "catalog", "addresses.v1.json"), encoding="utf-8"))["hosts"]
+        for h in hosts:
+            want = "no-cache" if h.get("indexed") else "no-store"
+            self.assertEqual(H.cache_headers(h["host"])["Cache-Control"], want, h["host"])
+        self.assertEqual(H.cache_headers("unknown.example")["Cache-Control"], "no-store")
+        self.assertIn("cache_headers(", open(os.path.join(ROOT, "server.py"), encoding="utf-8").read())
+
+    def test_secrets_never_count_as_a_draft(self):
+        for name in ("staffPin", "hubKey-api", "otp", "card_number", "recovery_code", "pin"):
+            self.assertFalse(H.unsaved_field(name), name)
+        self.assertTrue(H.unsaved_field("noteIn"))
+        self.assertFalse(H.unsaved_field("noteIn", kept=True))
 
 
 if __name__ == "__main__":

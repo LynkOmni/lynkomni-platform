@@ -1,7 +1,8 @@
 __pycache__/
 *.db
 ts/dist/
-ts/node_modules/
+ts/node_modules
+node_modules
 rust/**/target/
 android/**/build/
 ios/.build/

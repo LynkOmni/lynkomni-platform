@@ -169,3 +169,16 @@ test("deviceTrail: a device's places come from its panel place, a lock is never 
   S.locked = true; to("lock"); assert.equal(trail.canBack(), false, "a Lock clears the trail");
   S.locked = false; to("sell"); assert.deepEqual(addrs(), ["/sell"], "the next person starts fresh");
 });
+
+test("private pages are never cached and typing counts as unsaved only where it should (NAVIGATION UPDATE 102.5)", async () => {
+  const { cacheHeaders, unsavedField, wirePrivatePage } = await import("../src/history.js");
+  const { HISTORY_PUBLIC_HOSTS } = await import("../src/history.generated.js");
+  assert.deepEqual([...HISTORY_PUBLIC_HOSTS], V.public_hosts);
+  for (const c of V.cache) assert.deepEqual(cacheHeaders(R, HISTORY_PUBLIC_HOSTS, c.host), c.expect, c.host);
+  for (const c of V.unsaved) assert.equal(unsavedField(R, c.name, c.kind, c.kept), c.expect, c.name);
+  let shown: ((e: { persisted?: boolean }) => void) | null = null; const went: string[] = []; let signed = true;
+  wirePrivatePage({ addEventListener: (_t, f) => { shown = f; }, location: { replace: (to) => { went.push(to); } } }, () => signed, "/sign-in");
+  shown!({ persisted: true }); assert.deepEqual(went, [], "signed in: the page may come back");
+  signed = false; shown!({ persisted: false }); assert.deepEqual(went, []);
+  shown!({ persisted: true }); assert.deepEqual(went, ["/sign-in"], "after sign-out a page from the back-forward cache goes to sign-in");
+});
