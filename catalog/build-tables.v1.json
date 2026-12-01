@@ -2607,6 +2607,74 @@
      "done": {}
     }
    ]
+  },
+  {
+   "id": "102.10",
+   "update": "NAVIGATION UPDATE",
+   "blueprint_section": 102,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "The history rules in the navigation register (catalog/navigation.v1.json history) with Python and TypeScript rules and shared test cases; the shared part ts/src/history.ts on the browser's own history; Back and Forward in the device key register; the universal rule history; the browser check that presses Back and Forward through every screen of every emulator; the website (every page its own address, the browser bar with Back, Forward and Reload in the emulators, the full-screen copy on the real browser's history, scroll, focus and open parts restored, instant Back with the back-forward cache never blocked, pop-ups and menus closing on Back); every screen built before section 5 moved onto it (Business app, account site, shell, owner view, office and work pages, every device emulator with its own Back gesture, button or key); safe Back after payments, refunds, sign-up and votes (steps replaced in history); Leave without saving? with Save draft; private pages never cached and cleared at sign-out, Lock everything and staff Lock; no secrets in addresses; basic-phone 00 Main menu and voice back; all 38 languages",
+     "done": {}
+    },
+    {
+     "sections": [
+      "6"
+     ],
+     "part": "Help, support and status pages on the shared history part",
+     "done": {}
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "Customer app, shop and pay pages: the on-screen Back arrow naming where it goes, the path built behind links, emails, notifications, QR codes and search results, Recent (last 10 places, device only, cleared at sign-out), the pay focus frame asking before leaving",
+     "done": {}
+    },
+    {
+     "sections": [
+      "7B",
+      "8",
+      "8B",
+      "9",
+      "9B",
+      "10"
+     ],
+     "part": "Each service's screens on the shared history part (addresses, restored state, safe Back after money moves)",
+     "done": {}
+    },
+    {
+     "sections": [
+      "11"
+     ],
+     "part": "Developer places on the shared history part",
+     "done": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "Staff tools and the partner door: private pages never cached, history cleared at sign-out; own totals of dead ends (Back pressed twice to leave, groups under 5 hidden)",
+     "done": {}
+    },
+    {
+     "sections": [
+      "13"
+     ],
+     "part": "Kiosks, big screens and shared devices: Back within one visit, history cleared when the visit ends, the device goes idle or the next staff PIN is entered",
+     "done": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "Phone apps: Android back with the predictive preview, iPhone edge swipe, the app restored where it was after the phone closes it, Recent in the app",
+     "done": {}
+    }
+   ]
   }
  ]
 }
