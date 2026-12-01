@@ -230,6 +230,14 @@ class TestPriceLock(unittest.TestCase):
         self.assertFalse(set(billing.ENGINES) & set(billing.EMULATOR_EXTRA_CENTS))
         self.assertEqual(billing.SERVICE_FEES["payment_partner_share_bps"], 30)
 
+    def test_delivery_share(self):
+        """MARKETPLACE UPDATE (owner 2026-12-01, blueprint 104.7): 10% of the delivery fee, only on deliveries LynkOmni matched;
+        it replaced the flat $0.10 a delivery."""
+        from merchant.delivery import Deliveries
+        self.assertEqual(billing.SERVICE_FEES["delivery_share_bps"], 1000)
+        self.assertNotIn("delivery_share_cents", billing.SERVICE_FEES)
+        self.assertEqual((Deliveries.lynkomni_share_cents(150), Deliveries.lynkomni_share_cents(150, matched=False)), (15, 0))
+
 
 
 # BETTING UPDATE (owner 2026-11-24, blueprint 86): what each LynkBet tier includes, its extras, the bundle and the operator's share.

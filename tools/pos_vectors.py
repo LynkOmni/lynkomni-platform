@@ -7,7 +7,7 @@ import json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from merchant import agent as AG, automations as AU, business as B, devices as D, restaurant as R  # noqa: E402
+from merchant import agent as AG, automations as AU, business as B, delivery as DL, devices as D, restaurant as R  # noqa: E402
 from core import workspaces as WS  # noqa: E402
 from services import billing  # noqa: E402
 
@@ -50,7 +50,7 @@ def build():
                       "fast_checkout": list(B.FAST_CHECKOUT), "receipt_channels": list(B.RECEIPT_CHANNELS), "business_sections": list(B.BUSINESS_SECTIONS), "till_actions": list(D.TILL_ACTIONS),
                       "agent_services": list(AG.SERVICES), "collection_kinds": list(AG.COLLECTION_KINDS), "finance_products": list(AG.FINANCE_PRODUCTS), "agent_states": list(AG.STATES),
                       "low_float_ratio": AG.LOW_FLOAT_RATIO, "idle_lock_s": AU.IDLE_LOCK_S, "sync_order": list(AU.SYNC_ORDER), "device_kinds": list(D.KINDS), "kitchen_without_screen": R.KITCHEN_WITHOUT_SCREEN,
-                      "tip_share": R.Restaurant.tip_share_for_lynkomni(1000), "delivery_share_cents": billing.SERVICE_FEES["delivery_share_cents"], "proof_warning_key": B.PROOF_WARNING_KEY},
+                      "tip_share": R.Restaurant.tip_share_for_lynkomni(1000), "delivery_share_bps": billing.SERVICE_FEES["delivery_share_bps"], "delivery_shares": [{"fee": f, "matched": m, "share": DL.Deliveries.lynkomni_share_cents(f, m)} for f in (0, 1, 9, 150, 999, 2500) for m in (True, False)], "proof_warning_key": B.PROOF_WARNING_KEY},
         "web_rule": web, "limit_check": limits, "low_float": low, "cash": cash, "statement": {**statement, "matched": s_m, "total": s_t, "mismatches": s_mm},
         "tiers": tiers, "voice": voice, "home_cards": home, "sync": sync,
         "workspaces": [{"entity": e, "type": t, "tabs": list(WS.tabs(e, t, B.TABS[t])), "words": {k: WS.word(e, k) for k in ("tab_customers", "tab_business", "it_customers", "tab_home")},

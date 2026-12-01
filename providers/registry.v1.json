@@ -1092,7 +1092,8 @@
     "quote API (price and time before booking)",
     "booking, pickup and delivery callbacks",
     "proof of delivery by code or parcel photo (never a person)",
-    "LynkOmni's share terms (about $0.10 a delivery, paid by the partner)"
+    "LynkOmni's share terms (10% of the delivery fee on deliveries LynkOmni matched, taken by the payment partner; 0% on a seller's own or outside delivery; billing SERVICE_FEES delivery_share_bps)",
+    "full verification before the first order: company registration, owners, licence, tax number, insurance, payout account in the company's name, and every rider verified like an individual rider (master blueprint 104.8)"
    ],
    "placeholders": [
     {
@@ -1104,7 +1105,7 @@
     "visual": "state-coming-soon",
     "message": "Coming to your country soon."
    },
-   "notes": "LynkOmni never employs riders. Own staff riders record pickup and delivery on the staff device, offline with the code, and need no partner. NEW UPDATE 1: partner carriers in LynkTrace (one tracking link across carriers) use the same partners.",
+   "notes": "LynkOmni never employs riders. Own staff riders record pickup and delivery on the staff device, offline with the code, and need no partner. NEW UPDATE 1: partner carriers in LynkTrace (one tracking link across carriers) use the same partners. MARKETPLACE UPDATE additions (2026-12-01, blueprint 104.7 and 104.8): verified individual riders may sign up where the country's law allows; an order closes only on the buyer's hand-over code.",
    "integrate": [
     "Sign the delivery partner for the country",
     "Real adapter behind DeliveryPartner",
@@ -3699,6 +3700,18 @@
     }
    ],
    "done_when": "TICKETING_WAIT_S and the floor come from the signed contracts and the owner's approval."
+  },
+  {
+   "id": "delivery_law",
+   "name": "Delivery, rider and food-safety rules of each country checked by the lawyer",
+   "blocks": [
+    "delivery"
+   ],
+   "status": "pending",
+   "why_not_now": "Needs the lawyer: whether individuals may deliver for pay, which licences and insurance riders and companies need, where record checks are allowed, consumer and food-safety rules for food, cold goods and groceries sold online, and parcel photos as proof.",
+   "placeholders": [],
+   "done_when": "Each country's delivery rules are confirmed in writing and kept in its pack; where individuals may not deliver for pay only verified companies sign up.",
+   "blocks_note": "individual riders and food delivery in any country"
   }
  ],
  "user_actions": [
@@ -3911,6 +3924,13 @@
    "what": "Apply for LynkOmni's own IATA accreditation when the volume justifies it (phase 5)",
    "why": "Phase 5 of the travel build; not needed at the start because Duffel's Managed Content covers ticketing",
    "when": "phase 5, when the numbers justify it",
+   "status": "open"
+  },
+  {
+   "id": "delivery-verification-partners",
+   "what": "Choose and sign, per country, the identity and business-check partners that verify delivery riders and companies (ID with a live face match, company register, record checks where the law allows). Claude prepares the partner list and the agreement points",
+   "why": "Master blueprint 104.8: nobody receives a delivery order until fully verified through a licensed partner; only the owner can sign partners",
+   "when": "before build section 7B goes live in a country",
    "status": "open"
   }
  ],
