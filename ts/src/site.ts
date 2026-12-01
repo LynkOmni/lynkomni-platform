@@ -31,13 +31,17 @@ export interface SiteProduct { family: string; name: string; page: string; group
 export interface SiteGroup { id: string; label: string; families: string[] }
 export interface SiteData { products: SiteProduct[]; groups: SiteGroup[]; pages: SearchPageLite[]; open: Record<string, string[]>;
   counts: { products: number; languages: number; countries: number }; recommended: string; yearlyMonths: number; suite: { members: string[]; family: string };
-  chart: Record<"light" | "dark", { svg: string; alt: string }> }
+  chart: Record<"light" | "dark", { svg: string; alt: string }>;
+  /** What the Cookies page lists (catalog/storage.v1.json): every item kept on a device, the three kinds and what LynkOmni never does. */
+  storage: { kinds: string[]; never: string[]; items: { id: string; place: string; kind: string; keep: string; synced: boolean }[] } }
 export type DemoDevice = "phone" | "tablet" | "computer";
 /** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
 export interface SiteLook { t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
   demo: { device: DemoDevice; offline: boolean; trying: boolean }; calcTier: number; group: string;
   /** Prices for a year (10 months' price, billing YEARLY_MONTHS) instead of a month: the visitor's Monthly or Yearly choice. */
-  yearly?: boolean; yearlyMonths?: number }
+  yearly?: boolean; yearlyMonths?: number;
+  /** How many settings Clear my settings just removed on this device (the Cookies page says so), or null before. */
+  cleared?: number | null }
 
 export const SITE_ORIGIN = "https://lynkomni.com";
 /** The address of a website page in one language: the language is its first step (/fr/pricing); English has none. The same rule
@@ -263,6 +267,25 @@ export function pricingHtml(d: SiteData, L: SiteLook): string {
     ${calc}
     ${reveal(`${chips}${shown.map((g) => `<div class="ws-pgroup"><h2>${esc(t(`ws_g_${g.id}`))}</h2><table class="ws-ptable"><thead><tr><th scope="col">${esc(t("ws_product"))}</th>${cols.map((c) => `<th scope="col"${c === d.recommended ? ' class="best"' : ""}>${esc(t(`ws_tier_${c}`))}${c === d.recommended ? ` <span class="ws-best">${esc(t("ws_recommended"))}</span>` : ""}</th>`).join("")}</tr></thead><tbody>${groupOf(d, g.id).map(row).join("")}</tbody></table></div>`).join("")}`)}${reveal(`<figure class="ws-figure"><div class="ws-chartimg" role="img" aria-label="${esc(chart.alt)}">${chart.svg}</div></figure>`)}`;
 }
+/** The Cookies page (COOKIE UPDATE, blueprint 99), drawn from the storage register only: what LynkOmni never does, everything it keeps
+ *  on a device by kind (what for, where, how long, whether it follows the account), and Your choices with Clear my settings. */
+export function cookiesHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, st = d.storage;
+  const never = `<ul class="ws-never">${st.never.map((n) => `<li>${L.icon("ui-close")}<span>${esc(t(`ws_ck_never_${n}`))}</span></li>`).join("")}</ul>`;
+  const table = (kind: string): string => {
+    const rows = st.items.filter((i) => i.kind === kind);
+    if (!rows.length) return `<p class="ws-ck-none">${esc(t(`ws_ck_none_${kind}`))}</p>`;
+    return `<table class="ws-ptable ws-cktable"><thead><tr><th scope="col">${esc(t("ws_ck_what"))}</th><th scope="col">${esc(t("ws_ck_where"))}</th><th scope="col">${esc(t("ws_ck_how_long"))}</th><th scope="col">${esc(t("ws_ck_follows"))}</th></tr></thead><tbody>${rows.map((i) =>
+      `<tr><th scope="row">${esc(t(`ws_ck_${i.id}`))}</th><td data-tier="${esc(t("ws_ck_where"))}">${esc(t(`ws_ck_place_${i.place}`))}</td><td data-tier="${esc(t("ws_ck_how_long"))}">${esc(t(`ws_ck_keep_${i.keep}`))}</td><td data-tier="${esc(t("ws_ck_follows"))}">${esc(t(i.synced ? "ws_ck_synced" : "ws_ck_device_only"))}</td></tr>`).join("")}</tbody></table>`;
+  };
+  const kinds = st.kinds.map((k) => `<div class="ws-pgroup" id="ck-${k}"><h2>${esc(t(`ws_ck_kind_${k}`))}</h2><p class="ws-lead">${esc(t(`ws_ck_kind_${k}_about`))}</p>${table(k)}</div>`).join("");
+  const done = L.cleared == null ? "" : `<p class="ws-soon" role="status">${L.icon("ui-check")}<span>${esc(t("ws_ck_cleared", { n: L.cleared }))}</span></p>`;
+  const choices = `<article class="ws-panel" id="choices"><h2>${esc(t("ws_ck_choices"))}</h2><p>${esc(t("ws_ck_choices_about"))}</p><p>${esc(t("ws_ck_gpc"))}</p>
+    <p class="ws-ctas"><button type="button" class="ws-ghost" data-act="site:clear">${esc(t("ws_ck_clear"))}</button></p><p class="ws-ck-note">${esc(t("ws_ck_clear_keeps"))}</p>${done}</article>`;
+  return `<section class="ws-hero ws-pricehero"><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/legal/cookies", t("ws_ck_nav")]])}${eyebrow(L.emblem, t("ws_ck_eyebrow"))}<h1 class="ws-display">${esc(t("ws_ck_title"))}</h1>
+    <p class="ws-lead">${esc(t("ws_ck_lead"))}</p></div></div></section>
+    ${reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_ck_never"))}</h2>${never}</article>${choices}</div>`)}${reveal(kinds)}`;
+}
 /** A page the build has not reached yet: said plainly, with the way home (never a placeholder text). */
 export function laterHtml(L: SiteLook, path: string): string {
   return `<section class="ws-hero"><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", L.t("ws_home")], [path, path]])}<p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(L.t("ws_later"))}</span></p><p>${link("/", esc(L.t("ws_home")), "ws-ghost")}</p></div></div></section>`;
@@ -273,11 +296,12 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/pricing") return pricingHtml(d, L);
   if (path === "/motion") return motionHtml(d, L);
   if (path === "/payments") return paymentsHtml(d, L);
+  if (path === "/legal/cookies") return cookiesHtml(d, L);
   const p = productAt(d, path);
   return p ? productHtml(d, L, p) : laterHtml(L, path);
 }
 /** The skeleton shape of each page while it waits (ts/src/placeholder.ts). */
-export const shapeOf = (path: string): string => (path === "/pricing" ? "table" : path === "/" || path === "/motion" ? "cards" : "record");
+export const shapeOf = (path: string): string => (path === "/pricing" || path === "/legal/cookies" ? "table" : path === "/" || path === "/motion" ? "cards" : "record");
 
 /** The title of a page in the reader's language: a product page leads with its name and plain word (catalog/search.v1.json names). */
 export function titleOf(d: SiteData, path: string, t: T): string {

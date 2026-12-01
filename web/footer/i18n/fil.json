@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "273d8730c922e48c4d8fb1964ee2ea1ba3c32f92c1e4adaa78b7e2e5d80f550f",
+ "source_sha256": "de91024724b152b2fa1dae1c5cd8763ebb2801d3b8dc7a0f6c53a5270747720a",
  "texts": {
   "ft_about": "Tungkol sa amin",
   "ft_accessibility": "Accessibility",
@@ -54,6 +54,7 @@
   "ft_pm_qr": "Bayad sa QR",
   "ft_pricing": "Presyo",
   "ft_privacy": "Privacy",
+  "ft_privacy_choices": "Mga pili sa privacy",
   "ft_products": "Mga produkto",
   "ft_pwa": "I-install ang web app",
   "ft_region": "Rehiyon",

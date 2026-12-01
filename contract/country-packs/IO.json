@@ -174,5 +174,13 @@
    "sample": "3801234"
   },
   "source": "worldwide numbering data (phonenumbers 9.0.44, Apache 2.0)"
+ },
+ "storage": {
+  "notice_wording": null,
+  "consent_needed_for": null,
+  "ask_again_months": null,
+  "regulator": null,
+  "confirmed": false,
+  "note": "Set per country after the lawyer's check (REMINDER item 9); unknown until then, and the strict default of catalog/storage.v1.json applies."
  }
 }

@@ -75,6 +75,8 @@ for (const e of EMULATORS) if (!e.modules.includes("ts/src/hints.js") && (HINTED
 // PLACEHOLDER UPDATE 83: every page waits well (ts/src/placeholder.ts PageWait: first open, skeletons, Updating, busy buttons).
 // The shared emulator helpers use it, so the part joins every page first (it imports nothing).
 for (const e of EMULATORS) { e.modules = e.modules.filter((m) => m !== "ts/src/placeholder.js"); e.modules.unshift("ts/src/placeholder.js"); }
+// everything a page keeps on the device goes through the one storage part (COOKIE UPDATE 99; catalog/storage.v1.json)
+for (const e of EMULATORS) { e.modules = e.modules.filter((m) => m !== "ts/src/storage.js" && m !== "ts/src/storage.generated.js"); e.modules.unshift("ts/src/storage.generated.js", "ts/src/storage.js"); }
 for (const e of EMULATORS) {
   const at = e.modules.findIndex((m) => m === "ts/src/footer.js" || m.startsWith("SH="));
   // Section 4C point 1: every phone and email field is drawn by ts/src/fields.ts; a page whose screens have such a field carries

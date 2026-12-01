@@ -140,8 +140,8 @@
   "website": {
    "first_tap": "[data-go=\"/pricing\"]",
    "root": "#screen",
-   "file_kb": 1525,
-   "file_kb_reason": "Raised from 1500 on 1 December 2026 (v0.144.0) for Leave without saving? (its words in all 38 languages) and the private-page part of the shared Back and Forward part. Build section 5 step 1 (29 November 2026): the website carries every product's picture in both themes (40 products), every Lynk name's plain word and one-line description in all 38 languages, the footer and the website's own words. The real website sends one page in one language at a time."
+   "file_kb": 1610,
+   "file_kb_reason": "Raised from 1525 on 1 December 2026 (v0.148.0) for the Cookies page and its words in all 38 languages (COOKIE UPDATE 99). Raised from 1500 on 1 December 2026 (v0.144.0) for Leave without saving? (its words in all 38 languages) and the private-page part of the shared Back and Forward part. Build section 5 step 1 (29 November 2026): the website carries every product's picture in both themes (40 products), every Lynk name's plain word and one-line description in all 38 languages, the footer and the website's own words. The real website sends one page in one language at a time."
   },
   "partner-hub": {
    "first_tap": "[data-act=\"pin:2\"]",

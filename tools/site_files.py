@@ -3,7 +3,7 @@
 built page of lynkomni.com in every language, and robots.txt. Only built pages are listed; a planned
 page joins when its step builds it. Never edit the files by hand: change the registers and run
 
-    python3 tools/site_files.py          writes web/site/sitemap.xml and web/site/robots.txt
+    python3 tools/site_files.py          writes web/site/sitemap.xml, robots.txt and _headers
     python3 tools/site_files.py --check  fails when either is out of date (tests/test_site.py)"""
 import json, os, sys
 from xml.sax.saxutils import escape
@@ -37,7 +37,11 @@ def files():
     out.append("</urlset>")
     robots = ("# lynkomni.com: every public page may be read; app, account, pay, staff, partner and API hosts are separate and never indexed.\n"
               "User-agent: *\nAllow: /\n\nSitemap: https://lynkomni.com/sitemap.xml\n")
-    return {"sitemap.xml": "\n".join(out) + "\n", "robots.txt": robots}
+    sys.path.insert(0, ROOT)
+    from core import storage as ST
+    head = "# The static host's headers for every public page (core/storage.py public_headers): cached close to the reader, never a cookie.\n/*\n"
+    headers = head + "".join(f"  {k}: {v}\n" for k, v in ST.public_headers().items())
+    return {"sitemap.xml": "\n".join(out) + "\n", "robots.txt": robots, "_headers": headers}
 
 
 def main(check=False):
@@ -51,7 +55,7 @@ def main(check=False):
             open(path, "w", encoding="utf-8").write(text)
     if bad:
         print("out of date: " + ", ".join(bad) + " (run python3 tools/site_files.py)"); return 1
-    print("website files are current" if check else "wrote web/site/sitemap.xml and web/site/robots.txt")
+    print("website files are current" if check else "wrote web/site/sitemap.xml, robots.txt and _headers")
     return 0
 
 

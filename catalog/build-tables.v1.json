@@ -2578,7 +2578,9 @@
       "5"
      ],
      "part": "The storage register (catalog/storage.v1.json) and its tests, the browser check of what every page really keeps, cookieless public pages and the cookieless static host, the sign-in cookie settings (__Host-, Secure, HttpOnly, SameSite, under 200 bytes, renewed and cleared), settings read before the first screen and written when idle with size budgets, the Cookies page from the register in 38 languages, the Privacy choices link, country pack notes (unconfirmed)",
-     "done": {}
+     "done": {
+      "5": "v0.148.0"
+     }
     },
     {
      "sections": [

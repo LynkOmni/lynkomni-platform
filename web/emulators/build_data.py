@@ -417,7 +417,15 @@ def site():
     counts = {"products": len(out), "languages": langs, "countries": len([x for x in os.listdir(packs_dir) if x.endswith(".json") and x != "XX.json"])}
     suite = {"members": list(billing.SUITE_MEMBERS), "family": "lynksuite"}
     return {"site": {"open": open_, "counts": counts, "recommended": reg["recommended_tier"]["tier"], "yearlyMonths": billing.YEARLY_MONTHS, "suite": suite, "chart": chart, "products": out, "groups": [{"id": g["id"], "label": g["label_key"], "families": g["families"]} for g in groups],
-                     "pages": [{k: v for k, v in p.items() if k in ("url", "kind", "title_key", "description_key", "breadcrumb", "langs")} for p in pages if p["breadcrumb"][-1] in built]}}
+                     "pages": [{k: v for k, v in p.items() if k in ("url", "kind", "title_key", "description_key", "breadcrumb", "langs")} for p in pages if p["breadcrumb"][-1] in built],
+                     "storage": _storage_lite()}}
+
+
+def _storage_lite():
+    """What the Cookies page lists (catalog/storage.v1.json through core/storage.py): every item, the three kinds and the never list."""
+    from core import storage as ST
+    return {"kinds": list(ST.KINDS), "never": list(ST.R["never"]),
+            "items": [{k: i[k] for k in ("id", "place", "kind", "keep", "synced")} for i in ST.R["items"]]}
 
 
 

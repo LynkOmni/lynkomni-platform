@@ -10,6 +10,7 @@ import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { brandMark } from "../../../ts/src/brand.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import { watchNames } from "../../../ts/src/names.js";
+import { clearMySettings } from "../../../ts/src/storage.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 import { buildFooter, mainFooterHtml, newsArt, FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
@@ -22,8 +23,8 @@ import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 
 declare const DATA: Build & { site: SiteData };
 const PAGES = ["/", "/pricing", "/payments", "/pos", "/accounting", "/vcard", "/motion", "/motion/land", "/about"] as const;
-const S: PanelState & { path: string; shown: "computer" | "phone"; menu: boolean; notified: string[]; device: DemoDevice; offline: boolean; trying: boolean; calc: number; group: string; yearly: boolean } =
-  { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", path: "/", shown: "computer", menu: false, notified: [], device: "phone", offline: false, trying: false, calc: 2, group: "", yearly: false };
+const S: PanelState & { path: string; shown: "computer" | "phone"; menu: boolean; notified: string[]; device: DemoDevice; offline: boolean; trying: boolean; calc: number; group: string; yearly: boolean; cleared: number | null } =
+  { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", path: "/", shown: "computer", menu: false, notified: [], device: "phone", offline: false, trying: false, calc: 2, group: "", yearly: false, cleared: null };
 const DEVICES_ORDER: DemoDevice[] = ["phone", "tablet", "computer"];
 /** The full-screen copy of this page (web/emulators/dist/full/lynkomni-website.html, written by web/build.mjs): the website fills the browser it is opened in,
  *  phone or computer, with no frame or panel, and follows that browser's light or dark setting. */
@@ -41,7 +42,7 @@ const LOG = new EventLog(() => { const el = document.getElementById("log"); if (
 const NEWS = { text: "" };
 const look = (): SiteLook => ({ t, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
   logo: brandMark(DATA.brand.places, "web-header", S.dark, "ws-brand", 120), emblem: markFor(DATA.brand.places, "web-showcase", S.dark, 96).svg,
-  demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, yearly: S.yearly, yearlyMonths: DATA.site.yearlyMonths });
+  demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, yearly: S.yearly, yearlyMonths: DATA.site.yearlyMonths, cleared: S.cleared });
 /** The address the visitor sees: the main website carries the language as its first step (/fr/pricing); English has none. */
 const address = (): string => addressIn(`${SITE_ORIGIN}${S.path}`, W.htmlLang() === "en" || S.lang.startsWith("xx") ? "en" : S.lang);
 /** The footer changes only with the language, theme and country, so it is drawn once for each and kept (tap budget). */
@@ -96,7 +97,7 @@ function draw(): void {
  *  its own in-memory history with the browser bar's Back, Forward and Reload, Alt with the arrows and the mouse's buttons. */
 let NAV: BrowserTrail;
 function open(path: string, scroll: number): void {
-  S.path = path; S.menu = false; S.trying = false; S.offline = false; S.device = "phone"; draw();
+  S.path = path; S.menu = false; S.trying = false; S.offline = false; S.device = "phone"; S.cleared = null; draw();
   $("#main")?.focus({ preventScroll: true });
   restoreScroll(scroll);
 }
@@ -129,6 +130,7 @@ function act(a: string): void {
   else if (v === "calc") S.calc = Number(x) || 2;
   else if (v === "group") S.group = x;
   else if (v === "period") S.yearly = x === "year";
+  else if (v === "clear") S.cleared = clearMySettings();                         // Clear my settings: only the visitor's own choices on this device
   else if (v === "app") return;                                                   // Open LynkOmni leaves the website for the app: its own emulators
   else if (v === "notify" && x && !S.notified.includes(x)) S.notified.push(x);   // told once: consent and contact live in the account (services/waitlist.py)
   else if (v === "globe") { document.querySelector<HTMLElement>('[data-ctl="lang"] select, #panel select')?.focus(); return; }
@@ -160,6 +162,8 @@ function main(): void {
   document.addEventListener("click", (e) => {
     const g = (e.target as HTMLElement).closest<HTMLElement>("[data-go]");
     if (g) { e.preventDefault(); go(g.dataset["go"] ?? "/"); return; }
+    const f = (e.target as HTMLElement).closest<HTMLAnchorElement>("footer.mainfoot a[href^='/']");   // the footer's own pages open on the website
+    if (f) { e.preventDefault(); const [path = "/", part] = (f.getAttribute("href") ?? "/").split("#"); go(path); if (part) document.getElementById(part)?.scrollIntoView({ block: "start" }); return; }
     const h = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-hist]");
     if (h && !h.disabled) { const w = h.dataset["hist"]; if (w === "back") NAV.back(); else if (w === "forward") NAV.forward(); else { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
     const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? "");

@@ -1,0 +1,4 @@
+# The static host's headers for every public page (core/storage.py public_headers): cached close to the reader, never a cookie.
+/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+  Vary: Accept-Encoding

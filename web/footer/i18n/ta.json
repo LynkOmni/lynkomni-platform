@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "273d8730c922e48c4d8fb1964ee2ea1ba3c32f92c1e4adaa78b7e2e5d80f550f",
+ "source_sha256": "de91024724b152b2fa1dae1c5cd8763ebb2801d3b8dc7a0f6c53a5270747720a",
  "texts": {
   "ft_about": "எங்களைப் பற்றி",
   "ft_accessibility": "அணுகல்தன்மை",
@@ -54,6 +54,7 @@
   "ft_pm_qr": "QR பணம் செலுத்தல்",
   "ft_pricing": "விலை",
   "ft_privacy": "தனியுரிமை",
+  "ft_privacy_choices": "தனியுரிமைத் தேர்வுகள்",
   "ft_products": "தயாரிப்புகள்",
   "ft_pwa": "இணையச் செயலியை நிறுவவும்",
   "ft_region": "பகுதி",

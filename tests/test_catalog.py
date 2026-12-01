@@ -44,7 +44,7 @@ class Catalog(unittest.TestCase):
 
     def test_every_footer_link_is_a_known_address(self):
         for href in re.findall(r'(?:brand|txt)\([^)]*"((?:/|https://)[^"]*)"\)', FOOTER):
-            self.assertTrue(known(href), href)
+            self.assertTrue(known(href.split("#")[0]), href)   # a part of a page (#choices) belongs to its page's address
 
     def test_every_product_app_place_is_in_the_address_map(self):
         """Blueprint 43 D: one address map. A product's place in the Business app must be a registered app path,

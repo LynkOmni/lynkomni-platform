@@ -6,7 +6,8 @@
   "/",
   "/pricing",
   "/motion",
-  "/payments"
+  "/payments",
+  "/legal/cookies"
  ],
  "built_kinds": [
   "product"

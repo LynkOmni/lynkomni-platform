@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "273d8730c922e48c4d8fb1964ee2ea1ba3c32f92c1e4adaa78b7e2e5d80f550f",
+ "source_sha256": "de91024724b152b2fa1dae1c5cd8763ebb2801d3b8dc7a0f6c53a5270747720a",
  "texts": {
   "ft_about": "हमारे बारे में",
   "ft_accessibility": "सुलभता",
@@ -54,6 +54,7 @@
   "ft_pm_qr": "QR से भुगतान",
   "ft_pricing": "कीमतें",
   "ft_privacy": "गोपनीयता",
+  "ft_privacy_choices": "निजता के विकल्प",
   "ft_products": "उत्पाद",
   "ft_pwa": "वेब ऐप इंस्टॉल करें",
   "ft_region": "क्षेत्र",

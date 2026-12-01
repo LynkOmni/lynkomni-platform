@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Ez8gPtgWEhrgB0L0nP3kK68jqvyEvBJmbYdxABq+wJE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ivEpdj1NCengRlLCLg7Q6IAjyHPzf7/NkLwR6yJEXLQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Partner Hub Connect on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own staff screen at staff.lynkomni.com/partner-hub/connect: find who can provide a service in a country, request access, add keys to the secret store, test in the sandbox, record the contract, two approvals, go live and unplug.">
@@ -1128,7 +1128,123 @@ function keepLinksInPage(doc) {
 if (typeof document !== "undefined")
     keepLinksInPage(document);
 
+// ---- ts/src/storage.generated.js
+const STORAGE = { "budgets": { "local_storage_bytes": 65536, "write_after_idle_ms": 400, "write_latest_ms": 2000 }, "items": [{ "id": "signin", "key": "__Host-lynk_s", "kind": "essential", "max_bytes": 200, "place": "cookie", "status": "planned" }, { "id": "draft", "key": "lynk.draft.*", "kind": "essential", "max_bytes": 8192, "place": "local_storage", "status": "in_use" }, { "id": "queue", "key": "lynkomni-queue", "kind": "essential", "max_bytes": 52428800, "place": "indexed_db", "status": "planned" }, { "id": "app_files", "key": "lynkomni-app-*", "kind": "essential", "max_bytes": 31457280, "place": "cache", "status": "planned" }, { "id": "recent_searches", "key": "lynk.recent.*", "kind": "your_choice", "max_bytes": 2048, "place": "local_storage", "status": "in_use" }, { "id": "names_first", "key": "lynkomni.names.v1", "kind": "your_choice", "max_bytes": 64, "place": "local_storage", "status": "in_use" }, { "id": "names_device", "key": "lynkomni.names.device.v1", "kind": "your_choice", "max_bytes": 64, "place": "local_storage", "status": "in_use" }, { "id": "names_brackets", "key": "lynkomni.names.keep.v1", "kind": "your_choice", "max_bytes": 16, "place": "local_storage", "status": "in_use" }, { "id": "names_seen", "key": "lynkomni.names.seen.v1", "kind": "your_choice", "max_bytes": 4096, "place": "local_storage", "status": "in_use" }, { "id": "names_welcomed", "key": "lynkomni.names.welcomed.v1", "kind": "your_choice", "max_bytes": 2048, "place": "local_storage", "status": "in_use" }, { "id": "names_renamed", "key": "lynkomni.names.renamed.v1", "kind": "your_choice", "max_bytes": 2048, "place": "local_storage", "status": "in_use" }, { "id": "sounds", "key": "lynkomni.sounds.v1", "kind": "your_choice", "max_bytes": 512, "place": "local_storage", "status": "in_use" }], "kinds": ["essential", "your_choice", "optional"], "never": ["third_party_cookies", "tracking_pixels", "fingerprinting", "cross_site_tracking", "advertising_cookies", "selling_data"] };
+
+// ---- ts/src/storage.js
+
+const ST_ITEMS = STORAGE.items;
+const ST_BUDGET = STORAGE.budgets;
+const stMatches = (pattern, key) => (pattern.endsWith("*") ? key.startsWith(pattern.slice(0, -1)) : key === pattern);
+function storageItemFor(place, key) {
+    return ST_ITEMS.find((i) => i.place === place && stMatches(i.key, key)) ?? null;
+}
+const stLocal = () => { try {
+    return typeof localStorage === "undefined" ? null : localStorage;
+}
+catch {
+    return null;
+} };
+const stMemory = new Map(); // this visit's values: what the store refused, and writes still waiting
+const stPending = new Set();
+const stRefused = new Set();
+let stTimer = null;
+const stBytes = (s) => new TextEncoder().encode(s).length;
+function keptValue(key) {
+    if (stMemory.has(key))
+        return stMemory.get(key) ?? null;
+    try {
+        return stLocal()?.getItem(key) ?? null;
+    }
+    catch {
+        return null;
+    }
+}
+function keepValue(key, value) {
+    stMemory.set(key, value);
+    const it = storageItemFor("local_storage", key);
+    if (!it) {
+        stRefused.add(key);
+        return;
+    } // not in the register: this visit only
+    if (value !== null && stBytes(value) > it.max_bytes)
+        return; // over its size: this visit only
+    stPending.add(key);
+    stSchedule();
+}
+function stSchedule() {
+    if (stTimer !== null)
+        return;
+    const run = () => { stTimer = null; flushKept(); };
+    const idle = globalThis.requestIdleCallback;
+    stTimer = setTimeout(() => (idle ? idle(run, { timeout: ST_BUDGET.write_latest_ms }) : run()), ST_BUDGET.write_after_idle_ms);
+}
+function flushKept() {
+    const s = stLocal();
+    for (const key of [...stPending]) {
+        stPending.delete(key);
+        const v = stMemory.get(key) ?? null;
+        try {
+            if (!s)
+                continue;
+            if (v === null) {
+                s.removeItem(key);
+                stMemory.delete(key);
+                continue;
+            }
+            if (stUsed(s) - stBytes(s.getItem(key) ?? "") + stBytes(v) > ST_BUDGET.local_storage_bytes)
+                continue;
+            s.setItem(key, v);
+            stMemory.delete(key);
+        }
+        catch { /* full or blocked: it stays in memory for this visit */ }
+    }
+}
+function stUsed(s) {
+    let n = 0;
+    for (let i = 0; i < s.length; i++) {
+        const k = s.key(i);
+        if (k && storageItemFor("local_storage", k))
+            n += stBytes(k) + stBytes(s.getItem(k) ?? "");
+    }
+    return n;
+}
+function clearMySettings() {
+    const s = stLocal();
+    let n = 0;
+    const mine = (k) => storageItemFor("local_storage", k)?.kind === "your_choice";
+    for (const k of [...stMemory.keys()])
+        if (mine(k)) {
+            stMemory.delete(k);
+            stPending.delete(k);
+            n++;
+        }
+    try {
+        if (s) {
+            const keys = [];
+            for (let i = 0; i < s.length; i++) {
+                const k = s.key(i);
+                if (k && mine(k))
+                    keys.push(k);
+            }
+            for (const k of keys) {
+                s.removeItem(k);
+                n++;
+            }
+        }
+    }
+    catch { /* blocked store: nothing kept there */ }
+    return n;
+}
+const refusedKeys = () => [...stRefused];
+if (typeof addEventListener === "function") {
+    addEventListener("pagehide", () => flushKept());
+    addEventListener("visibilitychange", () => { if (typeof document !== "undefined" && document.visibilityState === "hidden")
+        flushKept(); });
+}
+
 // ---- ts/src/placeholder.js
+
 const SHAPES = ["list", "cards", "record", "form", "table", "chart", "chat", "tracker", "tiles", "media", "text"];
 const TIMING = { SHOW_AFTER: 300, MIN_SHOW: 300, SLOW_AFTER: 8000 };
 function loadingPhase(elapsedMs, cached) {
@@ -1285,29 +1401,14 @@ class PageWait {
     }
 }
 const PH_SENSITIVE = 'input[type="password"], [data-sensitive], [autocomplete="one-time-code"]';
-const phStore = () => { try {
-    return typeof localStorage === "undefined" ? null : localStorage;
-}
-catch {
-    return null;
-} };
 const phReadList = (k) => { try {
-    const v = JSON.parse(phStore()?.getItem(k) ?? "[]");
+    const v = JSON.parse(keptValue(k) ?? "[]");
     return Array.isArray(v) ? v.filter((x) => typeof x === "string").slice(0, RECENT_MAX) : [];
 }
 catch {
     return [];
 } };
-const phWrite = (k, v) => { try {
-    const s = phStore();
-    if (!s)
-        return;
-    if (v === null)
-        s.removeItem(k);
-    else
-        s.setItem(k, v);
-}
-catch { /* storage full or blocked: typing goes on */ } };
+const phWrite = (k, v) => keepValue(k, v); // ts/src/storage.ts: registered keys only, written when idle
 const RECENT_MAX = 5;
 const phFormats = new Map();
 const phNum = (n, el) => {
@@ -1374,13 +1475,7 @@ function phDraft(el, t) {
         return;
     } // emptied by the screen after the first open: sent or thrown away
     phRestored.add(k);
-    let kept = "";
-    try {
-        kept = phStore()?.getItem(k) ?? "";
-    }
-    catch {
-        kept = "";
-    }
+    const kept = keptValue(k) ?? "";
     if (!kept)
         return;
     el.value = kept;
@@ -1955,6 +2050,7 @@ const NAMES_EN = { "plain": { "nm_academy": "Courses & training", "nm_acc": "Acc
 // ---- ts/src/names.js
 
 
+
 const NM_REG = NAMES_REG;
 const NM_BY_NAME = new Map(NM_REG.names.map((n) => [n.name, n]));
 const NM_BY_ID = new Map(NM_REG.names.map((n) => [n.id, n]));
@@ -1994,22 +2090,8 @@ function labelText(name, say, mode = "brand_first") {
 }
 const NM_KEY = "lynkomni.names.v1", NM_DEVICE_KEY = "lynkomni.names.device.v1";
 let nmMemory = null, nmDeviceMemory = null;
-const nmRead = (k) => { try {
-    const v = typeof localStorage !== "undefined" ? localStorage.getItem(k) : null;
-    return v === "plain_first" || v === "brand_first" ? v : null;
-}
-catch {
-    return null;
-} };
-const nmWrite = (k, v) => { try {
-    if (typeof localStorage !== "undefined") {
-        if (v)
-            localStorage.setItem(k, v);
-        else
-            localStorage.removeItem(k);
-    }
-}
-catch { /* kept for this visit */ } };
+const nmRead = (k) => { const v = keptValue(k); return v === "plain_first" || v === "brand_first" ? v : null; };
+const nmWrite = (k, v) => keepValue(k, v);
 function personMode() { return nmRead(NM_KEY) ?? nmMemory ?? "brand_first"; }
 function setPersonMode(m) { nmMemory = m; nmWrite(NM_KEY, m); }
 function deviceMode() { return nmRead(NM_DEVICE_KEY) ?? nmDeviceMemory; }
@@ -2354,18 +2436,8 @@ function paperLines(lines, say, width = 32) {
 }
 const NM_SEEN = "lynkomni.names.seen.v1", NM_KEEP = "lynkomni.names.keep.v1", NM_WELCOMED = "lynkomni.names.welcomed.v1", NM_RENAMED = "lynkomni.names.renamed.v1";
 const nmMem = {};
-const nmGet = (k) => { try {
-    const v = typeof localStorage !== "undefined" ? localStorage.getItem(k) : null;
-    return v ?? nmMem[k] ?? null;
-}
-catch {
-    return nmMem[k] ?? null;
-} };
-const nmSet = (k, v) => { nmMem[k] = v; try {
-    if (typeof localStorage !== "undefined")
-        localStorage.setItem(k, v);
-}
-catch { /* kept for this visit */ } };
+const nmGet = (k) => keptValue(k) ?? nmMem[k] ?? null;
+const nmSet = (k, v) => { nmMem[k] = v; keepValue(k, v); };
 const nmJson = (k, d) => { try {
     return JSON.parse(nmGet(k) ?? "");
 }
@@ -2474,7 +2546,7 @@ const T = {
         social: "Follow Us", download: "Download", payments: "Payment Methods", pricing: "Pricing", merchants: "Merchants & Retail", suppliers: "Suppliers & Marketplace", currency: "Currency & Crypto", cards: "Business Cards & Spend", entItem: "Enterprise", integrations: "Custom Integrations", partners: "Partner Program", agents: "Become an Agent",
         about: "About Us", leadership: "Leadership", careers: "Careers", newsroom: "Newsroom", investors: "Investors", contact: "Contact", how: "How It Works", trust: "Security & Trust", roadmap: "Roadmap",
         blog: "Blog", brand: "Brand Kit", help: "Help Center", vuln: "Report a Vulnerability",
-        appstore: "App Store", gplay: "Google Play", pwa: "Install Web App", terms: "Terms", privacy: "Privacy", cookies: "Cookies", compliance: "Compliance & Licenses", accessibility: "Accessibility",
+        appstore: "App Store", gplay: "Google Play", pwa: "Install Web App", terms: "Terms", privacy: "Privacy", cookies: "Cookies", privacy_choices: "Privacy choices", compliance: "Compliance & Licenses", accessibility: "Accessibility",
         language: "Language", region: "Region", tagline: "Run it all. Anywhere. Nonstop.", nlTitle: "Stay in the loop",
         individuals: "Individuals & Freelancers", companies: "Companies", organisations: "Organisations & Non-profits", logoHome: "LynkOmni home",
         move: "Move & Protect",
@@ -2564,7 +2636,7 @@ function buildFooter(o) {
         columns: columns(lang, o.words), social: [...SOCIAL], socialLinks: SOCIAL.map((id) => ({ id, href: SOCIAL_LINKS[id] })), download: [{ id: "appstore", label: t(lang, "appstore") }, { id: "gplay", label: t(lang, "gplay") }, { id: "pwa", label: t(lang, "pwa") }],
         payments: { title: t(lang, "payments"), marks: paymentMarks(o.pack), options: paymentOptions(o.pack).map((x) => ({ ...x, label: GENERIC_METHODS.includes(x.id) ? t(lang, `pm_${x.id}`) : x.label })) },
         labels: { language: t(lang, "language"), region: t(lang, "region"), social: t(lang, "social"), download: t(lang, "download"), topics: t(lang, "nlTopics"), footer: t(lang, "footerLabel"), home: t(lang, "logoHome") },
-        legal: { copyright: copyright(currentYear(o.now, tz)), links: [txt(lang, "terms", "terms", "/legal/terms"), txt(lang, "privacy", "privacy", "/legal/privacy"), txt(lang, "cookies", "cookies", "/legal/cookies"),
+        legal: { copyright: copyright(currentYear(o.now, tz)), links: [txt(lang, "terms", "terms", "/legal/terms"), txt(lang, "privacy", "privacy", "/legal/privacy"), txt(lang, "cookies", "cookies", "/legal/cookies"), txt(lang, "privacy_choices", "privacy_choices", "/legal/cookies#choices"),
                 txt(lang, "compliance", "compliance", "/legal/compliance"), txt(lang, "accessibility", "accessibility", "/legal/accessibility")] },
     };
 }
