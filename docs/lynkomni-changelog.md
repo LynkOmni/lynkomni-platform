@@ -2,6 +2,11 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.137.1 (2026-12-01)
+- Back and forward everywhere planned (owner): master blueprint section 102, NAVIGATION UPDATE, build table 102.10. Every place gets its own address and every move is remembered, so Back and Forward return a person exactly where they were (scroll, filters, tabs and drafts kept) by every means: browser buttons, phone gestures and back buttons, keyboard and mouse buttons, a Back key on buttons-only devices and an on-screen Back where there is no browser bar.
+- Back is safe: it never repeats a payment, vote or sign-up, never shows a private page after sign-out or Lock, and asks before leaving unsaved work. Pop-ups close first on phones; links from outside get a path back inside LynkOmni; shared devices clear history after each visit.
+- Built from section 5 (the website, the shared part and every screen built so far) through section 14 (the phone apps). No price, plan or product change.
+
 ## v0.137.0 (2026-11-29)
 - Monthly or Yearly: every product page and the pricing page have one switch for all their prices. Yearly shows the price of a whole year at 10 months' price, so two months are free (about 17% off, the owner's decision of 7 November and the common global standard); the LynkSuite calculator and its savings follow the switch. The rule lives in services/billing.py (YEARLY_MONTHS, yearly_cents) and is pinned by the price lock.
 - Compare every feature fits the space it is given, not the browser window: on a narrow screen each feature becomes a small card with its four plans side by side (two by two on a phone), so words are never split letter by letter and no value is pushed across an empty gap. This also fixes the phone view inside the website emulator.
