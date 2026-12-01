@@ -4,7 +4,7 @@ A screen button on a staff device waits on the lock screen; a person types their
 that visit screens through the panel do the same with the first person's sample PIN, so every check looks at the real screen."""
 
 # device: the first person's sample PIN (web/emulators/<device>/app.ts STAFF)
-PINS = {"counter-tablet": "1234", "stock-scanner": "2468", "rider-phone": "1357", "kitchen-screen": "3691", "bet-counter": "1234"}
+PINS = {"counter-tablet": "1234", "stock-scanner": "2468", "rider-phone": "1357", "kitchen-screen": "3691", "bet-counter": "1234", "partner-hub": "2468"}
 # Buttons that only lock, pick a person, ask for the duress PIN or open a manager's approval pad.
 NOT_A_SCREEN = {"locked", "lock_screen", "pick_staff", "duress", "approve_second"}
 

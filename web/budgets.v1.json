@@ -142,6 +142,12 @@
    "root": "#screen",
    "file_kb": 1500,
    "file_kb_reason": "Build section 5 step 1 (29 November 2026): the website carries every product's picture in both themes (40 products), every Lynk name's plain word and one-line description in all 38 languages, the footer and the website's own words. The real website sends one page in one language at a time."
+  },
+  "partner-hub": {
+   "first_tap": "[data-act=\"pin:2\"]",
+   "root": "#screen",
+   "file_kb": 1120,
+   "file_kb_reason": "Set 1 December 2026 for Partner Hub Connect (PROVIDER DIRECTORY UPDATE 105, v0.141.0): the staff page carries the whole provider directory it searches (every provider and, for every service, which countries each ordered list of providers covers, else the authority or the gap; about 120 KB packed), the shared device parts and the staff PIN pad with the shell words it shows, and its words in all 38 languages. A real staff page asks the cloud for one service and country at a time. First-screen and tap budgets are unchanged."
   }
  }
 }
