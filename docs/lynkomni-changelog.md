@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.138.4 (2026-12-01)
+- What each plan gives, second batch (section 5): LynkAcc, LynkInv, LynkCRM, LynkStat, LynkOps, LynkProperty and LynkFiles now list what every plan includes, with Compare every feature, in all 38 languages (21 of 37 products covered). The remaining 16 follow in the next batch.
+
 ## v0.138.3 (2026-12-01)
 - LynkMarket sells every category (owner): the marketplace is for everything a shop offers (food and drink, groceries, goods, services, digital products and the rest), not only digital products. Delivery companies and agents sign up per country; a business can use them or its own riders, but every order is tracked on LynkOmni with a tracking code that only LynkOmni issues, so the buyer always gets the goods. Master blueprint section 104, MARKETPLACE UPDATE, build table 104.6 (sections 7, 7B, 9, 11, 12 and 14). No price, plan or product change.
 - The brand-sync pictures of icons 1.13.0 (app icons, favicon, sharing card, install icons) are in, from the bot's pull request #234, which is closed as included.
