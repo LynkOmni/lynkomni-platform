@@ -62,5 +62,25 @@ class Rules(unittest.TestCase):
         self.assertIn("history", [e["id"] for e in u["everywhere"]])
 
 
+    def test_every_emulator_is_on_the_trail_or_says_why(self):
+        """Every emulator is listed once (navigation register history.screens): on the trail, one place with its reason, or due
+        with the step it joins in. One on the trail really joins: it uses ScreenTrail, deviceTrail or BrowserTrail and calls
+        seen() after its draws (or the website's own trail), and a staff device clears the trail when it locks."""
+        sc = H.RULES["screens"]
+        here = sorted(d for d in os.listdir(os.path.join(ROOT, "web", "emulators")) if os.path.isfile(os.path.join(ROOT, "web", "emulators", d, "app.ts")))
+        listed = sc["on_trail"] + list(sc["one_place"]) + list(sc["due"])
+        self.assertEqual(sorted(listed), here, "each emulator is listed exactly once")
+        self.assertEqual(len(listed), len(set(listed)))
+        for e in sc["on_trail"]:
+            src = open(os.path.join(ROOT, "web", "emulators", e, "app.ts"), encoding="utf-8").read()
+            with self.subTest(emulator=e):
+                self.assertRegex(src, r"\b(deviceTrail|ScreenTrail|BrowserTrail)\b")
+                self.assertTrue("seen()" in src or "BrowserTrail" in src, "calls seen() after every draw")
+                if "StaffGate(" in src or "StaffLock" in src:
+                    self.assertRegex(src, r'clear\("(staff_lock|visit_end)"\)', "a Lock leaves nothing behind")
+        for e, why in {**sc["one_place"], **sc["due"]}.items():
+            self.assertGreater(len(why), 30, e)
+
+
 if __name__ == "__main__":
     unittest.main()

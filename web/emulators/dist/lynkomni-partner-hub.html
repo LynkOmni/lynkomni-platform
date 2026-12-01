@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ZV5vtvC/fBeYzn/FKhQjKigIR1XGsA+cvIiGf6WSKKc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-v4CB/VeFUnozWzfzGE2NOTJo95f6cjlH89Uog7PDbiw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Partner Hub Connect on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own staff screen at staff.lynkomni.com/partner-hub/connect: find who can provide a service in a country, request access, add keys to the secret store, test in the sandbox, record the contract, two approvals, go live and unplug.">
@@ -5631,10 +5631,12 @@ class ScreenTrail {
     copies = new Map();
     restoring = false;
     lastPopup = null;
+    blank;
     constructor(R, host, opts = {}) {
         this.R = R;
         this.host = host;
         const start = host.address() || "/";
+        this.blank = !host.address();
         this.copies.set(start, host.snapshot());
         this.nav = new BrowserTrail(R, opts.win ?? new MemoryWindow(start), {
             show: (address, state, how) => this.show(address, state, how),
@@ -5680,6 +5682,13 @@ class ScreenTrail {
             this.lastPopup = pop;
         }
         const flowHere = t.here.flow, flowNew = this.host.flowOf?.(address) ?? null;
+        if (this.blank) {
+            this.blank = false;
+            this.copies.clear();
+            this.copies.set(address, this.host.snapshot());
+            this.nav.clear("next_pin", address);
+            return;
+        } // the first place after a PIN starts the trail
         if (address === here) {
             this.copies.set(address, this.host.snapshot());
             return;
@@ -5697,7 +5706,26 @@ class ScreenTrail {
     forward() { this.nav.forward(); }
     canBack() { return this.nav.trail.canBack(); }
     canForward() { return this.nav.trail.canForward(); }
-    clear(reason) { const a = this.host.address() || "/"; this.copies.clear(); this.copies.set(a, this.host.snapshot()); this.nav.clear(reason, a); }
+    clear(reason) { const a = this.host.address() || "/"; this.blank = !this.host.address(); this.copies.clear(); this.copies.set(a, this.host.snapshot()); this.nav.clear(reason, a); }
+}
+function deviceTrail(R, o) {
+    const address = () => {
+        const w = o.where();
+        if (!w)
+            return "";
+        return w.step ? `${w.path}${w.path.includes("?") ? "&" : "?"}step=${encodeURIComponent(w.step)}` : w.path;
+    };
+    return new ScreenTrail(R, {
+        address,
+        snapshot: () => Object.fromEntries(o.keys.map((k) => [k, structuredClone(o.state[k])])),
+        restore: (c) => { Object.assign(o.state, c); o.draw(); },
+        view: () => ({ scroll: o.scroll?.()?.scrollTop ?? 0 }),
+        putView: (v) => { const el = o.scroll?.(); if (el)
+            requestAnimationFrame(() => { el.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; }); },
+        flowOf: (a) => o.flows?.[a] ?? o.flows?.[a.split("?")[0] ?? a] ?? null, // a whole address (with its step) first, then its path
+        popup: o.popup, closePopup: o.closePopup,
+        ...(o.hold ? { leaving: () => ({ screen: o.hold() ? "payment" : null, dirty: false }), ask: () => Promise.resolve("stay") } : {}),
+    }, { device: o.device ?? "tablet", keys: true });
 }
 function wireSystemBack(el, onBack) {
     let from = null;

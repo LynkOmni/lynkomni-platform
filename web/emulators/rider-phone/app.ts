@@ -2,6 +2,8 @@
  *  them, records pickup at the shop and delivery at the door with the customer's code or a photo of the parcel (never of a
  *  person). Steps are device events (DeliveryPickedUp, DeliveryDelivered) that work offline and are sent when a link exists.
  *  LynkOmni never employs riders: the rider is the shop's own staff. */
+import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
+import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
 import type { UserState } from "../../../ts/src/pos.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
@@ -134,8 +136,15 @@ const KW = wireKit(KIT, { t, icon: (id) => icon(id), online: () => S.online, red
 /** The rider's phone can have a touch screen or a keypad with no touch (catalog/devices.v1.json rider-phone): the panel chooses,
  *  and the keypad version is used with the arrows, OK and Back under the phone (owner, 2026-11-26). */
 const DM = new DeviceMode(DEVICES, "rider-phone");
-const DEV = wireDevice(DM, { t, icon, screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => { S.open = ""; draw(); }, redraw: () => draw(), rtl: () => document.getElementById("screen")?.getAttribute("dir") === "rtl" });
-function draw(): void { drawScreen(); KW.after($("#screen")); wireNotices($("#screen")); }
+const DEV = wireDevice(DM, { t, icon, screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => back(), redraw: () => draw(), rtl: () => document.getElementById("screen")?.getAttribute("dir") === "rtl" });
+function draw(): void { drawScreen(); KW.after($("#screen")); wireNotices($("#screen")); if (!GATE.open) TRAIL?.clear("staff_lock"); else TRAIL?.seen(); }
+/** Back and Forward (NAVIGATION UPDATE 102): the list and an open delivery; Back from a delivery goes back through the trail. */
+let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
+function startTrail(): void {
+  TRAIL = deviceTrail(HISTORY_RULES, { where: () => (GATE.open ? { id: S.open ? "delivery" : "deliveries", path: "/deliveries", step: S.open ? "delivery" : undefined } : null),
+    state: S, keys: ["open"], draw: () => draw(), scroll: () => $("#screen").querySelector<HTMLElement>(".rbody"), device: "phone" });
+}
+function back(): void { if (TRAIL?.canBack()) TRAIL.back(); else { S.open = ""; draw(); } }
 function drawScreen(): void {
   const el = $("#screen"); if (!el) return;
   if (RK.device === "rider-phone") DEV.draw(el);
@@ -155,7 +164,7 @@ function act(a: string): void {
   if (GATE.act(a)) return;
   const [k = "", v = ""] = a.split(":"); const j = job();
   if (k === "open") { S.open = S.jobs.some((x) => x.id === v) ? v : ""; S.typed = ""; S.msg = ""; }
-  else if (k === "back") S.open = "";
+  else if (k === "back") { back(); return; }
   else if (k === "shift") { RX.onShift = v === "on"; if (!RX.onShift) S.share = false; }
   else if (k === "sos") { if (v === "ask") RX.sos = "confirm"; else if (v === "cancel") RX.sos = ""; else if (v === "send") { RX.sos = "sent"; LOG.emit("ProtectionAlertRaised", { alert_id: newId(), subject_id: "rider-1", alert: "sos", level: "urgent" }); } }
   else if (k === "pickup" && j && nextDeliveryStep(j.state) === "picked_up") { j.state = "picked_up"; S.trip = 0; LOG.emit("DeliveryPickedUp", { delivery_id: j.id }); }
@@ -199,6 +208,6 @@ function main(): void {
   addEventListener("resize", () => (window as unknown as { __refit: () => void }).__refit());
   (window as unknown as { __refit: () => void }).__refit();
 }
-main();
+main(); startTrail();
 /** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
 watchNames(document.body, () => t);
