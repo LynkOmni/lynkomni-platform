@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.138.1 (2026-12-01)
+- New rule for the whole build (owner): every screen that is built or changed gets all the UI and UX adjustments and improvements it needs in the same change, and must be well designed with no mistakes, glitches or breaks. Before any work is called done it is looked at on phone, tablet and computer sizes, light and dark, long languages and right to left, by touch, keys and mouse, online and offline, and anything wrong is fixed before it reaches the owner. It joined the rules for everything (catalog/universal.v1.json, design_quality), checked by the fit guard, layout, panel, turning, error and speed tests. No price, plan or product change.
+
 ## v0.138.0 (2026-12-01)
 Travel booking planned and its sandbox partners in place (owner): the LynkOmni Booking Portal plan (flights and every other booking) joined master blueprint section 64 as 64.12, with build table 64.12.
 - Money (owner decision, option A with B as backup): where the airline, hotel or supplier can take the traveller's card, it is the merchant of record and owes every fare refund; where it cannot, a licensed payment or travel partner holds the money; otherwise the offer is not sold. LynkOmni never holds customer funds and charges only its own service fee through its payment engine.
