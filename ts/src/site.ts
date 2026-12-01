@@ -121,10 +121,15 @@ export function networkHtml(d: SiteData, L: SiteLook): string {
   // Every mark starts at its own share of the ring and the two rings turn slowly in opposite directions (web/shell/site.css
   // ws-orbit); they stop while a person points at or focuses the network, so a mark is never moving when it is picked.
   const at = (i: number, n: number): string => `--a:${Math.round((360 * i) / n - 90)}deg;--d:${((i % 7) * 0.4).toFixed(1)}s`;
-  const ring = (ps: SiteProduct[], cls: string): string => ps.map((p, i) => `<li class="ws-node ${cls}" style="${at(i, ps.length)}">${link(pathOf(p) ?? p.page, mark(L, p, "ws-nmark"), "ws-nlink", `${p.name}: ${plainOf(nameOf(p), L.t)}`)}</li>`).join("");
+  // Each mark carries its name and plain word for the label that pops up beside it (ts/src/sitemotion.ts wireNetTips): the Lynk name
+  // is never translated, the plain word is in the reader's language. Screen readers already hear both from the link's own name.
+  const ring = (ps: SiteProduct[], cls: string): string => ps.map((p, i) => {
+    const plain = plainOf(nameOf(p), L.t), href = pathOf(p) ?? p.page;
+    return `<li class="ws-node ${cls}" style="${at(i, ps.length)}"><a href="${esc(href)}" data-go="${esc(href)}" class="ws-nlink" aria-label="${esc(`${p.name}: ${plain}`)}" data-tip-name="${esc(p.name)}" data-tip-plain="${esc(plain)}">${mark(L, p, "ws-nmark")}</a></li>`;
+  }).join("");
   const spokes = (ps: SiteProduct[], cls: string): string => ps.map((_, i) => `<i class="${cls}" style="${at(i, ps.length)}"></i>`).join("");
   return `<div class="ws-net" role="group" aria-label="${esc(L.t("ws_net_label"))}"><div class="ws-ring ws-ring-in" aria-hidden="true"></div><div class="ws-ring ws-ring-out" aria-hidden="true"></div>
-    <div class="ws-spokes" aria-hidden="true">${spokes(inner, "ws-in")}${spokes(outer, "ws-out")}</div><ul class="ws-nodes">${ring(inner, "ws-in")}${ring(outer, "ws-out")}</ul><div class="ws-core" aria-hidden="true">${L.emblem}</div></div>`;
+    <div class="ws-spokes" aria-hidden="true">${spokes(inner, "ws-in")}${spokes(outer, "ws-out")}</div><ul class="ws-nodes">${ring(inner, "ws-in")}${ring(outer, "ws-out")}</ul><div class="ws-core" aria-hidden="true">${L.emblem}</div><div class="ws-ntip" aria-hidden="true" data-names="off" hidden><strong></strong><span></span></div></div>`;
 }
 /** The states a record moves through, with their words (queued, sent, accepted, confirmed); without internet it waits as queued. */
 const statesHtml = (L: SiteLook, offline: boolean): string =>

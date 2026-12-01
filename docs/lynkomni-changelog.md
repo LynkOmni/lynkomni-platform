@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.138.7 (2026-12-01)
+- The website's moving network of products (owner): pointing at a product mark, moving to it with the keyboard, or tapping it once on a touch screen shows a small label beside it with the product's name and its plain word in the reader's language (for example "LynkAcc" over "Accounting"); a second tap opens the product. One neat label for the whole network, placed inside it on the side facing the centre, never covering another label; the rings stay still while it shows; it closes on Escape, a tap elsewhere or scrolling, and appears without movement under reduced motion and in Lite mode.
+
 ## v0.138.4 (2026-12-01)
 - What each plan gives, second batch (section 5): LynkAcc, LynkInv, LynkCRM, LynkStat, LynkOps, LynkProperty and LynkFiles now list what every plan includes, with Compare every feature, in all 38 languages (21 of 37 products covered). The remaining 16 follow in the next batch.
 
