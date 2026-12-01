@@ -2,6 +2,13 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.138.2 (2026-12-01)
+- Real names to sign up, a display name for everyone else (owner): master blueprint section 103, REAL NAME UPDATE, build table 103.9. Everyone signs up with their legal name (a business with its registered name), kept only in the private vault as before, and chooses a display name that everyone else sees, shown with the @username. The legal name is used only where the law or a licensed partner requires it (identity and age checks, payment, card, exchange, lending, insurance and betting partners, tax documents where confirmed, employment, identity signatures, leases, school enrolment, official election rolls, legal requests), always told first and listed afterwards in the account.
+- Display names can be changed up to 3 times in 30 days, never pretend to be someone else, and show a "was called" note for 14 days after a change. An optional Identity checked mark never reveals the legal name.
+- Section 102 (back and forward everywhere, v0.137.1) was missing from the master blueprint itself; it is now written there from its project doc.
+- Built from section 5 (the rules, the display name step on every sign-up screen, the gate on the legal name) through section 14. No price, plan or product change.
+- Dependencies: @types/node 26.6.6 to 26.6.11 for the TypeScript tools (Dependabot #233, merged green).
+
 ## v0.138.1 (2026-12-01)
 - New rule for the whole build (owner): every screen that is built or changed gets all the UI and UX adjustments and improvements it needs in the same change, and must be well designed with no mistakes, glitches or breaks. Before any work is called done it is looked at on phone, tablet and computer sizes, light and dark, long languages and right to left, by touch, keys and mouse, online and offline, and anything wrong is fixed before it reaches the owner. It joined the rules for everything (catalog/universal.v1.json, design_quality), checked by the fit guard, layout, panel, turning, error and speed tests. No price, plan or product change.
 
