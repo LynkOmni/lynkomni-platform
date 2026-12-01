@@ -6,17 +6,21 @@
  *  catalog/business-app.v1.json with its address; tests/test_business_app.py checks the emulator shows each one. Rules come from
  *  ts/src/pos.ts, merchant.ts, business.ts and agent.ts; payments and the cloud are sandboxes (test money only).
  *  Draft until a designer reviews it. Built into one offline HTML file by web/build.mjs; colours only from the design tokens. */
-import { logoInitialsHtml } from "../../../ts/src/placeholder.js";
 import { SHARED_PAGES, sampleShared, sharedPage, sharedTitle, sharedAct, sharedInput, plansLimitsHtml } from "../../../ts/src/sharedview.js";
 import type { SharedLook, SharedPage, ConsentLink } from "../../../ts/src/sharedview.js";
 import { hintFor } from "../../../ts/src/hints.js";
+import { logoInitialsHtml } from "../../../ts/src/placeholder.js";
 import { phoneFieldHtml, wireFields, countryNamer, phoneValue, phoneDisplay, type FieldCtx } from "../../../ts/src/fields.js";
 import { codeFieldHtml, resendWait, asciiDigits } from "../../../ts/src/codefield.js";
 import { signUpHtml, signInHtml, recoverHtml, lostPhoneHtml, waysStart, waysAct, waysInput, waysTyped } from "../../../ts/src/waysview.js";
 import type { WaysLook } from "../../../ts/src/waysview.js";
+import { avatarHtml, setBrandPlaceholders, brandSettingsHtml, brandStart, brandAct, brandInput, brandPicture, brandColourFrom } from "../../../ts/src/brandview.js";
+import type { BrandPic } from "../../../ts/src/brandview.js";
+import { tokens } from "../../../ts/src/tokens.js";
+import { palette } from "../../../ts/src/branding.js";
 import { emailFieldHtml } from "../../../ts/src/emailfield.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
-import { Cart, PosError, change, formatMoney, paymentPayload, paymentState, qtyText, quickCash, salePayload } from "../../../ts/src/pos.js";
+import { Cart, PosError, change, formatMoney, paymentPayload, paymentState, qtyText, quickCash, salePayload, uuid7 } from "../../../ts/src/pos.js";
 import type { PaymentMethod, PaymentPayload, PaymentStatus, Product, SalePayload, UserState } from "../../../ts/src/pos.js";
 import { adjust, afterSale, canChangeSettings, canSeeProfit, counted, daySummary, homeBlocks, insight, maySync, mode, pending, stockAlerts, stockState } from "../../../ts/src/merchant.js";
 import type { DaySale, Levels, Link, Role, StockItem } from "../../../ts/src/merchant.js";
@@ -32,7 +36,7 @@ import { AGENT_SERVICES, COLLECTION_KINDS, FINANCE_PRODUCTS, combinedLimits, com
 import type { AgentState, Limits } from "../../../ts/src/agent.js";
 import { TEST_LANGS, esc, newId, pick, pseudo, publicId, randomBelow, randomBytes } from "../../../ts/src/emulator.js";
 import { ADS } from "../../../ts/src/ads.generated.js";
-import { brandMark } from "../../../ts/src/brand.js";
+import { brandMark, markFor } from "../../../ts/src/brand.js";
 import { shortFooterHtml } from "../../../ts/src/footer.js";
 import { check, handleFieldHtml, HANDLE_LABEL } from "../../../ts/src/usernames.js";
 import { kitchenOutput, mayOpenTable, restaurantLimits } from "../../../ts/src/restaurant.js";
@@ -124,7 +128,7 @@ type Tab = "home" | "sell" | "stock" | "chats" | "business" | "services" | "floa
 type View = "main" | "basket" | "pay" | "cash" | "momo" | "split" | "credit" | "waiting" | "done" | "receipt" | "off" | "sales" | "sale" | "shift" | "practice"
   | "item" | "add" | "received" | "count" | "remove" | "move" | "suppliers" | "reorder" | "marketplace" | "labels" | "import" | "thread" | "svc" | "deliveries" | "delivery"
   | "notifications" | "account" | "hub" | "setting" | "cashcheck"
-  | "storefront" | "sflistings" | "sfnew" | "sfstock" | "sfchats" | "sfpayouts" | "driver";
+  | "storefront" | "sflistings" | "sfnew" | "sfstock" | "sfchats" | "sfpayouts" | "driver" | "brand";
 /** Agent point mode (blueprint 42 C and 42 I): the sample partners are sandbox partners; the float sits in the agent's own
  *  account at each partner and is only read from it. The device asks; the partner alone confirms. */
 interface Partner { id: string; name: string; float: number; limits: Limits; bps: number }
@@ -821,7 +825,7 @@ function topBar(title: string, back?: string): string {
   return `<div class="top${focus ? " focus" : ""}">${back ? `<button class="iconbtn back" data-act="${back}" aria-label="${esc(t("back"))}">${icon("ui-arrow-left")}</button>` : `${brandMark(DATA.brand.places, "app-top-bar", S.theme === "dark", "logo")}`}
     <h1>${esc(title)}</h1>${focus ? "" : DSH.helpButton() + quickCreateButton(NAV, barLook(), { role: S.role, screen: screenId(), act: "qc" })}<button class="netchip${off ? " off" : ""}" data-act="sheet" aria-label="${esc(t(off ? "offline" : "online"))}. ${esc(t("sync"))}${p.count ? ` · ${p.count}` : ""}">${icon(off ? "ui-offline" : "ui-sync")}${p.count ? `<span class="count">${p.count}</span>` : ""}</button>
     ${focus ? "" : `<button class="iconbtn bell" data-act="view:notifications" aria-label="${esc(t("notifications"))}${n ? ` (${n})` : ""}">${icon("ui-bell")}${n ? `<span class="dot">${n}</span>` : ""}</button>
-    <button class="iconbtn avatarbtn" data-act="view:account" aria-label="${esc(t("account"))}"><span class="initials" aria-hidden="true">${esc(initials)}</span></button>`}</div>${focus ? "" : DSH.crumbs(S.size === "phone" || S.size === "side")}`;
+    <button class="iconbtn avatarbtn" data-act="view:account" aria-label="${esc(t("account"))}">${avatarHtml({ name: initials, size: "s", kind: "person", label: t("account") })}</button>`}</div>${focus ? "" : DSH.crumbs(S.size === "phone" || S.size === "side")}`;
 }
 const TAB_ICON: Record<string, string> = { home: "ui-home", sell: "ui-cart", stock: "product-stock", chats: "product-chat", business: "product-dash", services: "ui-grid", float: "ui-float",
   invoices: "ui-receipt", customers: "ui-user", tables: "ui-grid", kitchen: "ui-receipt", books: "ui-doc" };
@@ -1265,7 +1269,7 @@ const HOLDS = new Reservations((type, payload) => { emit(type, payload, "server"
 const DRV = { installed: "1.4.0" as string | null, days: 0, attached: ["receipt_printer", "barcode_scanner", "cash_drawer"] };
 const drvNow = (): number => DRIVERS.pack.released_at + DRV.days * 86400;
 const drv = () => driverState(DRIVERS, DRV.installed, drvNow());
-const SF_VIEW: Record<string, string> = { storefront: "storefront", storefront_listings: "sflistings", storefront_new_listing: "sfnew", storefront_stock: "sfstock", storefront_chats: "sfchats", storefront_payouts: "sfpayouts", driver: "driver" };
+const SF_VIEW: Record<string, string> = { storefront: "storefront", storefront_listings: "sflistings", storefront_new_listing: "sfnew", storefront_stock: "sfstock", storefront_chats: "sfchats", storefront_payouts: "sfpayouts", driver: "driver", brand_settings: "brand" };
 const sfBar = (title: string, back: string): string => `${topBar(title, back)}<p class="sidechip sf" data-side="external">${icon("ui-cart")}<span>${esc(t("sf_title"))}</span></p>`;
 const sfPlanLine = (): string => t("sf_plan_line", { plan: t("tier_free"), share: new Intl.NumberFormat(locale(), { style: "percent", maximumFractionDigits: 2 }).format((DATA.storefront?.share_bps.free ?? 0) / 10000) });
 function heldList(): string {
@@ -1325,7 +1329,69 @@ function driverScreen(): string {
     <div class="card" data-item="attached_hardware"><h2>${esc(t("drv_attached"))}</h2><ul class="list">${DRV.attached.map((k) => `<li>${esc(t("drv_k_" + k))}${prompt.includes(k) ? ` · <strong>${esc(t("drv_needs"))}</strong>` : ""}</li>`).join("")}</ul></div>
     <div class="card" data-item="virtual_devices"><h2>${esc(t("drv_virtual"))}</h2>${virt ? `<ul class="list">${virt}</ul>` : `<p class="sub">${esc(t("drv_virtual_none"))}</p>`}<p class="sub">${esc(t("drv_never_blocks"))}</p></div>${flash()}</div>`;
 }
-const SF_SCREENS: Record<string, () => string> = { storefront: storefrontHome, sflistings: storefrontListings, sfnew: storefrontNew, sfstock: storefrontStock, sfchats: storefrontChats, sfpayouts: storefrontPayouts, driver: driverScreen };
+// ---- Brand settings (PROFILE AND BRAND UPDATE 106, build table 106.9 section 5): logo, cover, colours and a live preview ---------
+const BS = brandStart("");
+/** The placeholder pictures (owner 2026-12-01): the person placeholder, LynkOmni's emblem for a business and its cover, from the brand module. */
+setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: markFor(DATA.brand.places, "placeholder-picture", false).svg,
+  cover: markFor(DATA.brand.places, "placeholder-cover", false).svg, edit: DATA.icons["ui-edit"] ?? "" });
+let bdPreviewPicked = false;   // the preview starts in the app's own theme until the owner picks one
+const bdLook = () => ({ t, icon: (id: string) => icon(id), btn: { primary: "primary inline", secondary: "ghost inline" } });
+/** A labelled sample picture drawn here from the design tokens (never stock or web art), so the page can be tried without a file. */
+function bdSample(kind: "logo" | "cover"): BrandPic | null {
+  const w = kind === "logo" ? 256 : 1500, h = kind === "logo" ? 256 : 500;
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const g = c.getContext("2d"); if (!g) return null;
+  const tk = tokens.light;
+  g.fillStyle = kind === "logo" ? tk["accent-booking"] : tk["accent-essential"]; g.fillRect(0, 0, w, h);
+  g.fillStyle = tk["accent-exchange"];
+  if (kind === "logo") { g.beginPath(); g.arc(w / 2, h / 2, w * 0.3, 0, Math.PI * 2); g.fill(); }
+  else { for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(w * (0.1 + i * 0.17), h * (i % 2 ? 0.3 : 0.7), h * 0.22, 0, Math.PI * 2); g.fill(); } }
+  return { src: c.toDataURL("image/png"), w, h, sample: true };
+}
+function brandScreen(): string {
+  BS.name = shop(); BS.available = !S.realUser;
+  if (!bdPreviewPicked) BS.preview = S.theme;
+  return `${topBar(t("bd_title"), "hub:settings")}<div class="body">${brandSettingsHtml(bdLook(), BS)}${flash()}</div>`;
+}
+function bdAct(a: string): void {
+  if (a === "bd:fromlogo") {
+    const src = BS.logo?.src; if (!src) return;
+    const img = new Image();
+    img.onload = () => { const c = document.createElement("canvas"); c.width = 64; c.height = 64; const g = c.getContext("2d"); if (!g) return;
+      g.drawImage(img, 0, 0, 64, 64); const hex = brandColourFrom(g.getImageData(0, 0, 64, 64).data);
+      if (hex) { brandInput(BS, "bd:main", hex); } else toast(t("bd_no_colour_in_logo")); draw(); };
+    img.src = src; return;
+  }
+  if (a.startsWith("bd:preview:")) bdPreviewPicked = true;
+  if (a === "bd:pick:logo" || a === "bd:pick:cover") { document.getElementById(`bdFile${a.slice(8)}`)?.click(); return; }   // Change on the picture opens the file picker
+  const r = brandAct(BS, a, bdSample);
+  if (r.record) {
+    const p = palette(r.record.main), q = palette(r.record.second);
+    if (p) emit("BrandColoursSet", { main: p.colour, ...(q ? { second: q.colour } : {}), adjusted: p.adjusted || !!q?.adjusted, near_lynkomni: p.near_lynkomni });
+    else if (a === "bd:reset") emit("BrandLookReset", {});
+    if (a === "bd:save") toast(t("bd_saved"));
+  }
+  if (r.redraw) draw();
+}
+function bdFile(el: HTMLInputElement): void {
+  const kind = el.dataset["file"] === "bd:cover" ? "cover" : "logo", f = el.files?.[0];
+  if (!f) return;
+  void f.arrayBuffer().then((buf) => {
+    const bytes = new Uint8Array(buf), url = URL.createObjectURL(f), img = new Image();
+    const done = (w: number, h: number, src: string): void => {
+      if (!brandPicture(BS, kind, bytes, w, h, src, f.name)) { draw(); return; }
+      void crypto.subtle.digest("SHA-256", bytes).then((d) => {   // queued here; the cloud cleans, sizes and scans it before it shows
+        const pid = uuid7(Date.now(), (n) => crypto.getRandomValues(new Uint8Array(n)));
+        emit("PictureAdded", { picture_id: pid, kind, sha256: Array.from(new Uint8Array(d), (x) => x.toString(16).padStart(2, "0")).join("") });
+        draw();
+        if (online()) window.setTimeout(() => { const pic = BS[kind]; if (pic && pic.state === "queued") { pic.state = "confirmed"; emit("PictureChecked", { picture_id: pid, result: "shown" }, "server"); draw(); } }, 700); });
+    };
+    img.onload = () => { const r = new FileReader(); r.onload = () => { done(img.naturalWidth, img.naturalHeight, String(r.result)); URL.revokeObjectURL(url); }; r.readAsDataURL(f); };
+    img.onerror = () => { brandPicture(BS, kind, bytes, 0, 0, ""); URL.revokeObjectURL(url); draw(); };
+    img.src = url;
+  });
+}
+const SF_SCREENS: Record<string, () => string> = { storefront: storefrontHome, sflistings: storefrontListings, sfnew: storefrontNew, sfstock: storefrontStock, sfchats: storefrontChats, sfpayouts: storefrontPayouts, driver: driverScreen, brand: brandScreen };
 function business(): string {
   if (S.view === "hub" && S.hub) return hubSection(S.hub);
   if (S.view === "setting" && S.setting) return settingScreen(S.setting);
@@ -1534,6 +1600,7 @@ function hubBody(id: string): string {
     case "growth": extra = `<label class="switch"><span>${esc(t("passport_share"))}</span><input type="checkbox" data-in="passport" ${S.passport ? "checked" : ""}></label><p class="sub">${esc(t("passport_help"))}</p>`; break;
   }
   if (id === "settings") extra += m3Settings();
+  if (id === "settings") extra += `<button class="rowbtn card" data-item="brand_link" data-act="view:brand">${avatarHtml({ name: shop(), src: BS.logo?.src ?? null, size: "s", shape: "square", label: t("bd_title") })}<span class="main"><span class="nm">${esc(t("bd_title"))}</span><span class="sub">${esc(t("bd_link_sub"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`;
   if (id === "settings") extra += `<button class="rowbtn card" data-item="driver_link" data-act="view:driver">${icon("ui-settings", "prod")}<span class="main"><span class="nm">LynkDriver</span><span class="sub">${esc(driverLine())}</span></span>${icon("ui-chevron-right", "ic fwd")}</button><button class="rowbtn card" data-item="storefront_plans_link" data-act="hub:plans_billing">${icon("ui-cart", "prod")}<span class="main"><span class="nm">${esc(t("sf_plan"))}</span><span class="sub">${esc(sfPlanLine())}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`;
   const act = (i: string): string => AT_HOME[i] ? `hub:${AT_HOME[i]}` : QU_HOME[i] ? `hub:${QU_HOME[i]}` : SV_HOME[i] ? `hub:${SV_HOME[i]}` : id === "settings" ? `setting:${i}` : WK_IDS.has(i) ? `page:${i}` : i === "statement_match" ? "matchstatement" : i === "wipe" ? "" : "";
   return `${topBar(t("it_" + id), back)}<div class="body">${webNote()}${rows(reg.items, act)}${extra}${flash()}</div>`;
@@ -1572,7 +1639,7 @@ function settingScreen(id: string): string {
     : id === "connected_apps" ? `<p class="info">${esc(t("st_no_apps"))}</p>`
     : id === "ad_categories" ? adSettings(sw, owner)
     : id === "taxes" ? `<ul class="list card">${row(t("st_tax_rate"), t("from_country_pack"))}${sw("prices_include_tax")}</ul><p class="sub">${esc(t("not_tax"))}</p>`
-    : id === "business_profile" ? `<ul class="list card">${row(t("st_shop_name"), shop())}${row(t("st_business_type"), t("type_" + S.btype))}${row(t("st_address"), t("not_set"))}<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(t("st_logo"))}</span><span class="ph-logo-row">${logoInitialsHtml(shop(), t)}</span><span class="sub">${esc(t("logo_rule"))}</span></span></div></li></ul>`
+    : id === "business_profile" ? `<ul class="list card">${row(t("st_shop_name"), shop())}${row(t("st_business_type"), t("type_" + S.btype))}${row(t("st_address"), t("not_set"))}<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(t("st_logo"))}</span><span class="ph-logo-row">${BS.logo && BS.logo.state && BS.logo.state !== "confirmed" ? logoInitialsHtml(shop(), t) : avatarHtml({ name: shop(), src: BS.logo?.src ?? null, size: "m", shape: "square", label: t("st_logo"), changeAct: "view:brand", changeLabel: t("bd_change") })}</span><span class="sub">${esc(t("logo_rule"))}</span></span><button class="ghost small" data-act="view:brand">${esc(t("bd_title"))}</button></div></li></ul>`
     : id === "data_privacy" ? `<ul class="list card">${row(t("st_export_data"), "", "exportfile")}${row(t("st_delete_business"), t("owner_only"))}</ul>`
     : `<ul class="list card">${items.map(sw).join("")}</ul>`;
   return `${topBar(t("it_" + id), "hub:settings")}<div class="body" data-setting="${id}">${fresh ? `<p class="info">${icon("ui-info")}<span>${esc(t("fresh_check"))}</span></p>` : ""}${owner ? "" : `<p class="info">${esc(t("owner_only"))}</p>`}${body}${flash()}</div>`;
@@ -1693,7 +1760,7 @@ function invoices(): string {
     <p class="sub">${esc(t("invoice_rules"))}</p><p class="sub">${esc(t("full_pages_web", { path: "/invoicing" }))}</p>${flash()}</div>`;
 }
 function customersTab(): string {
-  return `${topBar(ww("tab_customers"))}<div class="body"><ul class="list card">${CUSTOMERS.map((c) => `<li><div class="rowbtn static"><span class="avatar" aria-hidden="true">${esc(c.name.slice(0, 1))}</span><span class="main"><span class="nm">${esc(c.name)}</span><span class="sub">${esc(c.owes ? t("owes", { name: c.name, amount: money(c.owes) }) : t("owes_nothing"))}</span></span>
+  return `${topBar(ww("tab_customers"))}<div class="body"><ul class="list card">${CUSTOMERS.map((c) => `<li><div class="rowbtn static"><span class="avatar" aria-hidden="true">${icon("ui-user")}</span><span class="main"><span class="nm">${esc(c.name)}</span><span class="sub">${esc(c.owes ? t("owes", { name: c.name, amount: money(c.owes) }) : t("owes_nothing"))}</span></span>
     ${c.owes ? `<button class="ghost small" data-act="paidcredit:${c.id}">${esc(t("record_paid"))}</button>` : ""}</div></li>`).join("")}</ul>
     <p class="sub">${esc(t("credit_reminders"))}</p><p class="sub">${esc(t("full_pages_web", { path: "/crm" }))}</p>${flash()}</div>`;
 }
@@ -1792,7 +1859,7 @@ const VIEW_SCREEN: Record<string, string> = { basket: "basket", pay: "pay", cash
   sales: "sales_today", sale: "sales_today", shift: "shift", practice: "practice", item: "product", add: "add_product", received: "stock_received", count: "stock_count", remove: "stock_remove",
   move: "stock_move", suppliers: "suppliers", reorder: "reorder", marketplace: "marketplace", labels: "labels", import: "import_export", thread: "thread", notifications: "notifications",
   account: "account", setting: "settings", cashcheck: "shift", deliveries: "deliveries", delivery: "delivery",
-  storefront: "storefront", sflistings: "storefront_listings", sfnew: "storefront_new_listing", sfstock: "storefront_stock", sfchats: "storefront_chats", sfpayouts: "storefront_payouts", driver: "driver" };
+  storefront: "storefront", sflistings: "storefront_listings", sfnew: "storefront_new_listing", sfstock: "storefront_stock", sfchats: "storefront_chats", sfpayouts: "storefront_payouts", driver: "driver", brand: "brand_settings" };
 function screenId(): string {
   if (S.view === "hub") return S.hub || "business";
   if (S.view === "svc") return "services";
@@ -1966,6 +2033,7 @@ function act(a: string): void {
   if (namesAct(a, "nmc", "device")) { draw(); return; }   // the owner's choice of how names show on this device
   if (welcomeAct(a, "nmw")) { draw(); return; }           // the first-time welcome card closed: never again on this device
   if (k === "wy") { wyAct(a); return; }
+  if (k === "bd") { bdAct(a); return; }
   if (a === "qc") { S.qc = true; draw(); return; }
   if (a === "qcclose") { S.qc = false; draw(); return; }
   if (k === "qc") { openQuickCreate(v); return; }
@@ -2151,6 +2219,7 @@ function onInput(el: HTMLInputElement): void {
   if (el.id.startsWith("wy") && !k && !el.closest("[data-phone]")) WY_TYPED[el.id] = el.value;   // sign-up email and code boxes keep their text
   if (k === "la:remember") { LA.draft = el.value.slice(0, 200); return; }
   if (k.startsWith("wy:")) { waysInput(WY, k, el.value, el.checked); if (el.type === "checkbox") draw(); else waysTyped(document, WY, k, t); return; }
+  if (k.startsWith("bd:")) { brandInput(BS, k, el.value); if (el.type === "color") draw(); return; }
   if (el.id === "ofSearch") { OV.search(el.value); draw(); keepOf(el.id); return; }
   if (k.startsWith("of:")) { if (el.tagName !== "SELECT" && OV.input(k, el.value)) { draw(); keepOf(el.id); } return; }
   if (k.startsWith("shv:")) { if (el.tagName !== "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }   // the message pages (CONNECT UPDATE 71.7)
@@ -2191,6 +2260,8 @@ function onChange(el: HTMLInputElement & HTMLSelectElement): void {
   if ((el.dataset["act"] ?? "") === "ppl:checker") { PH.pickChecker(el.value); draw(); return; }
   if (k === "la:brief") { AX.brief = (el as HTMLInputElement).checked; draw(); return; }
   if (k.startsWith("wy:")) { waysInput(WY, k, el.value, (el as HTMLInputElement).checked); if ((el as HTMLInputElement).type === "checkbox" || el.tagName === "SELECT") draw(); return; }   // typing already updated in place
+  if ((el.dataset["file"] ?? "").startsWith("bd:")) { bdFile(el as HTMLInputElement); return; }
+  if (k.startsWith("bd:")) { brandInput(BS, k, el.value); draw(); return; }   // a colour typed in full, or the zoom let go
   if (k.startsWith("shv:")) { if (el.tagName === "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }
   if (k.startsWith("of:")) { if (el.tagName === "SELECT" && OV.input(k, el.value)) draw(); return; }
   if (k.startsWith("wk:")) { if (el.tagName === "SELECT" && WV.input(k, el.value)) draw(); return; }
@@ -2250,7 +2321,7 @@ function go(id: string): void {
   else if (id === "business") { S.tab = "business"; S.view = "main"; }
   else if (id === "settings") { S.tab = "business"; S.hub = "settings"; S.view = "hub"; }
   else if (id === "notifications" || id === "account") { S.view = id; }
-  else if (id in SF_VIEW) { S.tab = "business"; SF.side = id === "driver" ? "internal" : "external"; S.view = SF_VIEW[id] as View; }
+  else if (id in SF_VIEW) { S.tab = "business"; SF.side = id === "driver" || id === "brand_settings" ? "internal" : "external"; S.view = SF_VIEW[id] as View; }
   else if (id === "deliveries" || id === "delivery") { S.tab = "home"; S.view = id;
     if (!S.deliveries.length) { S.btype = "shop"; S.cart.add(CATALOG[0] as Item); payPart("cash", total(), total()); bookDelivery(); } S.view = id; }
   else { S.tab = "business"; S.hub = id; S.view = "hub"; }

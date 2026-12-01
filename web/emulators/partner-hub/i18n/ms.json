@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
+ "source_sha256": "3a9e333caa27d9a74070b680788e32df1c823c982a972143040631f2bc19ad44",
  "texts": {
   "hub_act_add_keys": "Kunci ditambah",
   "hub_act_approve": "Diluluskan",
@@ -151,6 +151,8 @@
   "hub_slot_mpesa": "Dompet M-Pesa",
   "hub_slot_people_messaging": "SMS untuk LynkAttend, LynkQueue dan LynkSurvey",
   "hub_slot_phone_owner_networks": "Rangkaian mudah alih untuk semakan pemilik nombor",
+  "hub_slot_picture_safety": "Semakan keselamatan gambar",
+  "hub_slot_picture_store": "Storan gambar",
   "hub_slot_pos_terminal_drivers": "Pemacu terminal",
   "hub_slot_protection_partner": "Rakan insurans berlesen",
   "hub_slot_qr": "Bayaran QR",

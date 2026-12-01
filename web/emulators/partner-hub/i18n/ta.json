@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
+ "source_sha256": "3a9e333caa27d9a74070b680788e32df1c823c982a972143040631f2bc19ad44",
  "texts": {
   "hub_act_add_keys": "சாவிகள் சேர்க்கப்பட்டன",
   "hub_act_approve": "ஒப்புதல் அளிக்கப்பட்டது",
@@ -151,6 +151,8 @@
   "hub_slot_mpesa": "M-Pesa பணப்பை",
   "hub_slot_people_messaging": "LynkAttend, LynkQueue, LynkSurvey க்கான SMS",
   "hub_slot_phone_owner_networks": "எண்ணின் உரிமையாளர் சோதனைக்கான கைபேசி வலையமைப்புகள்",
+  "hub_slot_picture_safety": "படப் பாதுகாப்புச் சோதனை",
+  "hub_slot_picture_store": "படச் சேமிப்பு",
   "hub_slot_pos_terminal_drivers": "முனைய இயக்கிகள்",
   "hub_slot_protection_partner": "உரிமம் பெற்ற காப்பீட்டுக் கூட்டாளர்",
   "hub_slot_qr": "QR கட்டணங்கள்",

@@ -1017,6 +1017,17 @@
    ]
   },
   {
+   "id": "brand_settings",
+   "path": "/business/settings/brand",
+   "items": [
+    "logo",
+    "cover",
+    "colours",
+    "preview",
+    "reset"
+   ]
+  },
+  {
    "id": "survey_surveys",
    "blueprint": "63 (NEW UPDATE 4, LynkSurvey in full; build section 3B)",
    "items": [

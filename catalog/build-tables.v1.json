@@ -2913,7 +2913,9 @@
       "5"
      ],
      "part": "The branding register (catalog/branding.v1.json: sizes, limits, crops, safe areas, where a business's look shows, the never-themed screens, defaults); the palette engine (core/branding.py, ts/src/branding.ts, contract vectors: one colour to an accessible light and dark palette, text always WCAG 2.2 AA); the image intake (services/images.py: type from bytes, no SVG or animation, sizes, WebP, location data removed, scanned before showing); the shared avatar, cover and picture parts; the Brand settings page in the Business app emulator (logo, cover, colours, live preview light and dark)",
-     "done": {}
+     "done": {
+      "5": "v0.146.0"
+     }
     },
     {
      "sections": [

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
+ "source_sha256": "3a9e333caa27d9a74070b680788e32df1c823c982a972143040631f2bc19ad44",
  "texts": {
   "hub_act_add_keys": "Imfunguzo zongeweho",
   "hub_act_approve": "Byemejwe",
@@ -151,6 +151,8 @@
   "hub_slot_mpesa": "Ikofi rya M-Pesa",
   "hub_slot_people_messaging": "SMS za LynkAttend, LynkQueue na LynkSurvey",
   "hub_slot_phone_owner_networks": "Imiyoboro ya telefone yo kugenzura nyir'umurongo",
+  "hub_slot_picture_safety": "Igenzura ry'umutekano w'amafoto",
+  "hub_slot_picture_store": "Ububiko bw'amafoto",
   "hub_slot_pos_terminal_drivers": "Porogaramu z'imashini zishyurirwaho",
   "hub_slot_protection_partner": "Umufatanyabikorwa w'ubwishingizi ufite uruhushya",
   "hub_slot_qr": "Kwishyura na QR",

@@ -73,13 +73,13 @@ def _packs(base):
 
 # The MASTER UPDATE section 1 parts (the bell, sign-in parts, LynkAssist, breadcrumbs): their words travel only in a file that
 # shows them, so a device that does not import them never carries their words (size budget).
-PART_MODULES = ("devicekit.ts", "signin.ts", "notify.ts", "assist.ts", "breadcrumbs.ts", "attenddesk.ts", "queuedesk.ts", "surveydesk.ts", "peoplehub.ts", "afterpay.ts", "officeview.ts", "workview.ts", "waysview.ts", "ads.ts", "hints.ts", "emkit.ts", "placeholder.ts")   # ads and hints: their words travel only with pages that import them
+PART_MODULES = ("devicekit.ts", "signin.ts", "notify.ts", "assist.ts", "breadcrumbs.ts", "attenddesk.ts", "queuedesk.ts", "surveydesk.ts", "peoplehub.ts", "afterpay.ts", "officeview.ts", "workview.ts", "waysview.ts", "ads.ts", "hints.ts", "emkit.ts", "placeholder.ts", "brandview.ts")   # ads and hints: their words travel only with pages that import them
 PART_WORDS = {"signin.ts": ("pin_", "match_"), "notify.ts": ("ntf_", "msg_"), "assist.ts": ("as_",), "breadcrumbs.ts": ("crumbs",), "peopleparts.ts": ("ppl_",),
               "attenddesk.ts": ("ppl_at_",), "queuedesk.ts": ("ppl_qu_",), "surveydesk.ts": ("ppl_sv_",),   # build section 3B: each desk's own words travel only with that desk
               "emkit.ts": ("emk_",), "emulatorpanel.ts": ("emp_",),
               "appshell.ts": ("nv_",), "chatview.ts": ("ch_",), "assistview.ts": ("at_",), "officeview.ts": ("of_",), "workview.ts": ("wk_",), "waysview.ts": ("wy_",),
               "fields.ts": ("fd_country", "fd_example", "fd_long", "fd_short", "fd_range", "fd_ok"), "emailfield.ts": ("fd_email",), "errorbox.ts": ("fd_error", "fd_warning", "fd_info", "fd_success", "fd_our_side", "fd_ref", "fd_try_again", "fd_contact_support", "fd_one_to_fix", "fd_things_to_fix", "fd_go_to", "fd_owner_", "fd_choose_other", "fd_type_again", "fd_wait_", "fd_ask_manager", "fd_check_retry", "fd_go_online", "fd_match_retry", "fd_use_", "fd_needs_approval", "fd_sign_in", "fd_smaller_amount", "fd_enter_cash", "fd_add_item"),
-              "codefield.ts": ("fd_code",), "history.ts": ("hi_",)}   # section 4C: each field part's words travel only with pages that use it                                                                   # section 4 step B2: the menu words travel only with the app shell                                  # build section 3A: the Emulator Panel's device side and the panel
+              "codefield.ts": ("fd_code",), "history.ts": ("hi_",), "brandview.ts": ("bd_",)}   # section 4C: each field part's words travel only with pages that use it                                                                   # section 4 step B2: the menu words travel only with the app shell                                  # build section 3A: the Emulator Panel's device side and the panel
 
 
 def part_words_left_out(emulator):
@@ -209,7 +209,7 @@ HREF = {"LynkMotion": "/motion", "LynkTrace": "/tracking", "LynkGuard": "/guard"
 
 # The brand places the screens ask for (brand/surfaces.v1.json): each place lists its choices in order with the smallest
 # width each needs, so the screen picks by the room it has (ts/src/brand.ts markFor). Screens never name a logo file.
-BRAND_PLACES = ("app-top-bar", "web-header", "side-menu", "auth-onboarding", "customer-welcome", "web-footer", "email-header", "web-showcase")
+BRAND_PLACES = ("app-top-bar", "web-header", "side-menu", "auth-onboarding", "customer-welcome", "web-footer", "email-header", "web-showcase", "placeholder-picture", "placeholder-cover")   # the last two: the LynkOmni placeholders (one colour, PROFILE AND BRAND UPDATE)
 
 
 def brand_places():
@@ -217,7 +217,7 @@ def brand_places():
     for sid in BRAND_PLACES:
         s = brand.surface(sid)
         out[sid] = [{"asset": c["asset"], "minWidthPx": c.get("minWidthPx", 0),
-                     **{th: svg(brand.asset(c["asset"], th).path) for th in ("light", "dark")}} for c in s["choose"]]
+                     **{th: svg(brand.asset(c["asset"], "mono" if s.get("colour") == "mono" else th).path) for th in ("light", "dark")}} for c in s["choose"]]
     return out
 
 

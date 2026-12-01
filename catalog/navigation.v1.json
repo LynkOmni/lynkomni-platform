@@ -389,7 +389,8 @@
     "documents",
     "branches_devices",
     "plans_billing",
-    "driver"
+    "driver",
+    "brand_settings"
    ],
    "reports": "reports",
    "automations": "automations",

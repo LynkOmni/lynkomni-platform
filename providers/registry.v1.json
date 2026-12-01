@@ -3130,6 +3130,78 @@
     "Set status to contract_signed, then switch the country on after the lawyer's check (later travel_country_rules)"
    ],
    "who_pays": "user"
+  },
+  {
+   "id": "picture_store",
+   "name": "Picture storage and delivery (profile pictures, logos, covers, product photos)",
+   "kind": "storage",
+   "used_by": [
+    "pictures"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.images:PictureStore",
+   "sandbox": "services.images:SandboxPictureStore",
+   "needed_from_provider": [
+    "object storage in the person's data region",
+    "image delivery with caching",
+    "deletion of every size on request",
+    "pricing per GB stored and delivered"
+   ],
+   "placeholders": [
+    {
+     "file": "services/images.py",
+     "token": "SandboxPictureStore"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "PROFILE AND BRAND UPDATE 106: only cleaned pictures (location and camera data removed) are kept; nothing shows before the safety scan; every plan, Free included.",
+   "integrate": [
+    "Choose the storage and delivery service through the Partner Hub",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed"
+   ],
+   "who_pays": "lynkomni_own"
+  },
+  {
+   "id": "picture_safety",
+   "name": "Picture safety scan (harmful and adult content, before any picture shows)",
+   "kind": "scanning",
+   "used_by": [
+    "pictures"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.images:PictureSafety",
+   "sandbox": "services.images:SandboxPictureSafety",
+   "needed_from_provider": [
+    "a scan that keeps no copy of the picture",
+    "clean, hold for a person, or refuse",
+    "no face recognition or identity use",
+    "sandbox and live API keys"
+   ],
+   "placeholders": [
+    {
+     "file": "services/images.py",
+     "token": "SandboxPictureSafety"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "PROFILE AND BRAND UPDATE 106.6: nothing shows to anyone else before a clean answer; held pictures wait for staff review (section 12). Its cost is inside every plan, Free included (owner, 2026-12-01).",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed"
+   ],
+   "who_pays": "user"
   }
  ],
  "later": [
@@ -3712,6 +3784,21 @@
    "placeholders": [],
    "done_when": "Each country's delivery rules are confirmed in writing and kept in its pack; where individuals may not deliver for pay only verified companies sign up.",
    "blocks_note": "individual riders and food delivery in any country"
+  },
+  {
+   "id": "picture_processing",
+   "name": "Picture resizing and WebP (the real picture processor)",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Resizing and WebP encoding need an image library in the production TypeScript media service; the Python reference has none in CI.",
+   "placeholders": [
+    {
+     "file": "services/images.py",
+     "token": "SandboxPictureProcessor"
+    }
+   ],
+   "done_when": "Every kept picture is the chosen crop at each size of catalog/branding.v1.json, encoded as WebP, with no location or camera data.",
+   "blocks_note": "showing resized pictures to real users"
   }
  ],
  "user_actions": [

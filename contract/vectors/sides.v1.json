@@ -115,6 +115,10 @@
    "side": "internal"
   },
   {
+   "address": "/business/settings/brand",
+   "side": "internal"
+  },
+  {
    "address": "/business/team",
    "side": "internal"
   },
@@ -1327,6 +1331,10 @@
   {
    "path": "/business/settings/tips",
    "kind": "workspace_only"
+  },
+  {
+   "path": "/business/settings/brand",
+   "kind": "shared"
   },
   {
    "path": "/business/team",

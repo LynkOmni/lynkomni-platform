@@ -1,0 +1,66 @@
+/* Profile pictures, logos, covers and the Brand settings page (PROFILE AND BRAND UPDATE, blueprint 106; ts/src/brandview.ts).
+   Colours only from the design tokens and, inside a preview of the business's own page, from its accessible palette. */
+.bd-av { display: inline-flex; align-items: center; justify-content: center; flex: none; overflow: hidden; background: var(--brand-subtle); color: var(--brand-ink); font-family: var(--font-heading); font-weight: 700; line-height: 1; }
+.bd-av .ph-pic { block-size: 100%; border-radius: 0; }
+.bd-av-circle { border-radius: var(--radius-pill); }
+.bd-av-square { border-radius: var(--radius-control); border: 1px solid var(--border-subtle); }
+.bd-av-s { inline-size: 32px; block-size: 32px; font-size: 13px; }
+.bd-av-m { inline-size: 40px; block-size: 40px; font-size: 15px; }
+.bd-av-l { inline-size: 64px; block-size: 64px; font-size: 22px; }
+.bd-cover { --bd-zoom: 1; --brand-fill: var(--brand-primary); position: relative; display: block; inline-size: 100%; overflow: hidden; border-radius: var(--radius-card); background: var(--brand-subtle); }
+.bd-cover .ph-pic { block-size: 100%; border-radius: 0; }
+.bd-cover .ph-pic img { transform: scale(var(--bd-zoom)); transform-origin: center; }
+.bd-pattern { position: absolute; inset: 0; background-color: var(--brand-subtle);
+  background-image: radial-gradient(circle at 20% 30%, var(--brand-glow) 0 18%, transparent 19%), radial-gradient(circle at 75% 70%, var(--brand-glow) 0 24%, transparent 25%), linear-gradient(135deg, transparent 0 60%, var(--brand-glow) 60% 61%, transparent 61%); }
+.bd-cover.bd-branded { background: var(--brand-subtle); }
+.bd-cover.bd-branded .bd-pattern { background-color: var(--brand-subtle);
+  background-image: radial-gradient(circle at 20% 30%, var(--brand-fill) 0 6%, transparent 7%), radial-gradient(circle at 75% 70%, var(--brand-fill) 0 10%, transparent 11%), linear-gradient(135deg, transparent 0 60%, var(--brand-fill) 60% 61%, transparent 61%); opacity: 0.85; }
+.bd-safe { position: absolute; border: 2px dashed var(--text-primary); border-radius: var(--radius-small); pointer-events: none; opacity: 0.6; }
+.bd { display: flex; flex-direction: column; gap: 10px; min-inline-size: 0; }
+.bd-card { gap: 8px; }
+.bd-show { display: flex; gap: 10px; align-items: center; min-inline-size: 0; }
+.bd-show-cover { display: block; }
+.bd-note { margin: 0; color: var(--text-secondary); font-size: 13px; overflow-wrap: anywhere; }
+.bd-sample { margin: 0; align-self: flex-start; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--status-neutral-bg); color: var(--status-neutral-text); font-size: 12px; font-weight: 600; }
+.bd-acts, .bd-seg, .bd-foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.bd-foot { justify-content: flex-end; }
+.bd-upload { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.bd-file { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; overflow: hidden; clip-path: inset(50%); }
+.bd-file:focus-visible + * , .bd-upload:focus-within { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.bd-colour { display: flex; flex-direction: column; gap: 4px; }
+.bd-colour label { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+.bd-colour-row { display: flex; gap: 8px; align-items: center; }
+.bd-colour-row .text { flex: 1; min-inline-size: 0; font-family: var(--font-mono); }
+.bd-swatch { flex: none; inline-size: 48px; block-size: 48px; padding: 0; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); cursor: pointer; }
+.bd-range { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.bd-range input { inline-size: 100%; }
+/* the preview of the business's own page: a framed sample screen in the chosen mode, never this page's theme */
+.bd-pv { --pv-page: var(--bg-base); --pv-text: var(--text-primary); --pv-muted: var(--text-secondary); --pv-fill: var(--brand-primary); --pv-on-fill: var(--on-brand); --pv-ink: var(--brand-ink); --pv-subtle: var(--brand-subtle); --pv-on-subtle: var(--text-primary);
+  margin: 0; padding: 10px; display: flex; flex-direction: column; gap: 8px; border-radius: var(--radius-card); border: 1px solid var(--border-strong); background: var(--pv-page); color: var(--pv-text); --brand-subtle: var(--pv-subtle); }
+.bd-pv-head { display: flex; gap: 10px; align-items: center; min-inline-size: 0; margin-block-start: -28px; padding-inline-start: 8px; }
+.bd-pv-head .bd-av { border: 3px solid var(--pv-page); background: var(--pv-subtle); color: var(--pv-on-subtle); }
+.bd-pv-head > div { min-inline-size: 0; padding-block-start: 24px; }
+.bd-pv .bd-pv-name { margin: 0; font: 700 16px var(--font-heading); color: var(--pv-text); overflow-wrap: anywhere; }
+.bd-pv .bd-pv-sub { margin: 0; font-size: 13px; color: var(--pv-muted); }
+.bd-pv-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.bd-pv-btn { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0 16px; border-radius: var(--radius-control); background: var(--pv-fill); color: var(--pv-on-fill); font-weight: 600; }
+.bd-pv-link { color: var(--pv-ink); font-weight: 600; text-decoration: underline; }
+.bd-pv .bd-pv-chips { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.bd-pv-chip, .bd-pv-chip2 { padding: 2px 10px; border-radius: var(--radius-pill); background: var(--pv-subtle); color: var(--pv-on-subtle); font-size: 12px; font-weight: 600; }
+.bd-pv-cap { font-size: 12px; color: var(--pv-muted); }
+
+.bd-seg [aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-primary); color: var(--brand-ink); font-weight: 700; }
+/* placeholders (owner 2026-12-01): the person placeholder and the LynkOmni emblem until a picture is added, and Change on them */
+.bd-av-ph { background: var(--bg-subtle); color: var(--text-secondary); }
+.bd-av-ph > span { display: flex; inline-size: 56%; block-size: 56%; }
+.bd-av-ph svg { inline-size: 100%; block-size: 100%; }
+.bd-av-ph-business { color: var(--brand-ink); background: var(--brand-subtle); }
+.bd-watermark { position: absolute; inset-block: 14%; inset-inline: 0; margin-inline: auto; block-size: 72%; aspect-ratio: 1; display: flex; color: var(--brand-ink); opacity: 0.18; }
+.bd-watermark svg { inline-size: 100%; block-size: 100%; }
+.bd-cover.bd-branded .bd-watermark { color: var(--brand-fill); opacity: 0.3; }
+.bd-av-wrap { position: relative; display: inline-flex; flex: none; padding-block-end: 8px; padding-inline-end: 8px; }
+.bd-change { position: absolute; inset-block-end: 6px; inset-inline-end: 6px; display: inline-flex; align-items: center; gap: 4px; min-block-size: 32px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); background: var(--bg-surface); color: var(--text-primary); font-size: 13px; font-weight: 600; cursor: pointer; }
+.bd-change svg { inline-size: 16px; block-size: 16px; }
+.bd-av-wrap .bd-change { inset-block-end: 0; inset-inline-end: 0; padding: 0; inline-size: 32px; justify-content: center; }
+.bd-change:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.bd .ghost.inline, .bd .primary.inline { max-inline-size: 100%; white-space: normal; }
