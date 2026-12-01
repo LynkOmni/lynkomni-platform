@@ -17,6 +17,8 @@ import { markFor } from "../../../ts/src/brand.js";
 import { SITE_ORIGIN, addressIn, pageFacts, productDemoHtml, shapeOf, siteHeaderHtml, sitePageHtml, titleOf } from "../../../ts/src/site.js";
 import type { DemoDevice, SiteData, SiteLook } from "../../../ts/src/site.js";
 import { wireSiteMotion } from "../../../ts/src/sitemotion.js";
+import { BrowserTrail, HashWindow, MemoryWindow } from "../../../ts/src/history.js";
+import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 
 declare const DATA: Build & { site: SiteData };
 const PAGES = ["/", "/pricing", "/payments", "/pos", "/accounting", "/vcard", "/motion", "/motion/land", "/about"] as const;
@@ -83,18 +85,44 @@ function draw(): void {
   const win = $("#win"); win.dataset["device"] = S.shown; win.setAttribute("data-turn", S.shown === "phone" ? (S.turn ?? "upright") : "upright");
   applyLayout(el, layoutFor(DEVICES, SITE_VIEW ? { interface: S.shown === "phone" ? "phone.touch" : "computer.pointer", width: window.innerWidth, height: window.innerHeight }
     : S.shown === "phone" ? turnedShape(S.turn ?? "upright", { interface: "phone.touch", width: 390, height: 844 }) : { interface: "computer.pointer", width: 1280, height: 800 }));
+  bar();
   $("#url").textContent = address(); const a = document.getElementById("address"); if (a) a.textContent = address();
   document.title = `${titleOf(DATA.site, S.path, t)} · LynkOmni Website`;
   facts();
   pageWaiting(WAIT, S, el, t, draw);
 }
+/** Back and Forward (NAVIGATION UPDATE 102): every page has its own address and every move goes through the one shared
+ *  history part. The full-screen copy runs on the real browser's history (the address after the #); the framed emulator on
+ *  its own in-memory history with the browser bar's Back, Forward and Reload, Alt with the arrows and the mouse's buttons. */
+let NAV: BrowserTrail;
+function open(path: string, scroll: number): void {
+  S.path = path; S.menu = false; S.trying = false; S.offline = false; S.device = "phone"; draw();
+  $("#main")?.focus({ preventScroll: true });
+  restoreScroll(scroll);
+}
+/** Back puts the page where it was: the place is set again while the page is still filling in (waiting parts, pictures), never past 1.5 s. */
+let RESTORE = 0;
+function restoreScroll(to: number): void {
+  const el = $("#screen"), mine = ++RESTORE, until = performance.now() + 1500;
+  const step = () => { if (mine !== RESTORE) return; el.scrollTop = to; if (Math.abs(el.scrollTop - to) > 1 && performance.now() < until) requestAnimationFrame(step); };
+  step();
+  el.addEventListener("wheel", () => { RESTORE += 1; }, { once: true, passive: true });   // the person scrolls: their place wins
+}
 function go(path: string): void {
-  S.path = path; S.menu = false; S.trying = false; S.offline = false; S.device = "phone"; draw(); $("#screen").scrollTop = 0; $("#main")?.focus();
+  if (path === S.path && !S.menu) { $("#screen").scrollTop = 0; return; }
+  if (NAV.go("page", path).did === "refused") return;
+  open(path, 0);
+}
+/** The browser bar's buttons follow what Back and Forward can do; their names are in the visitor's language. */
+function bar(): void {
+  if (!NAV) return;
+  const set = (id: string, word: string, on: boolean) => { const b = document.getElementById(id) as HTMLButtonElement | null; if (b) { b.disabled = !on; b.setAttribute("aria-label", t(word)); b.title = t(word); } };
+  set("hBack", "ws_back", NAV.trail.canBack()); set("hFwd", "ws_forward", NAV.trail.canForward()); set("hReload", "ws_reload", true);
 }
 function act(a: string): void {
   const [k = "", v = "", x = ""] = a.split(":");
   if (k !== "site") return;
-  if (v === "menu") S.menu = !S.menu;
+  if (v === "menu") { S.menu = !S.menu; if (S.menu) NAV.openPopup("menu"); else NAV.closedPopup(); }
   else if (v === "try") S.trying = true;
   else if (v === "device" && (x === "phone" || x === "tablet" || x === "computer")) { S.device = x; S.trying = true; }
   else if (v === "offline") S.offline = !S.offline;
@@ -120,16 +148,25 @@ function main(): void {
   if (SITE_VIEW) {
     S.shown = siteShape();
     try { S.dark = matchMedia("(prefers-color-scheme: dark)").matches; } catch { /* the light theme */ }
-    addEventListener("resize", () => { const was = S.shown; S.shown = siteShape(); if (was !== S.shown) S.menu = false; draw(); });
+    addEventListener("resize", () => { const was = S.shown; S.shown = siteShape(); if (NAV) NAV.trail.device = S.shown === "phone" ? "phone" : "computer"; if (was !== S.shown && S.menu) NAV.closedPopup(); if (was !== S.shown) S.menu = false; draw(); });
   }
+  NAV = new BrowserTrail(HISTORY_RULES, SITE_VIEW ? new HashWindow(window) : new MemoryWindow("/"), {
+    show: (path, state) => open(path, typeof state["scroll"] === "number" ? state["scroll"] : 0),
+    view: () => ({ scroll: $("#screen").scrollTop }),
+    closePopup: () => { S.menu = false; const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; },
+  }, { device: S.shown === "phone" ? "phone" : "computer", keys: !SITE_VIEW });
+  S.path = NAV.trail.here.address;
   panel(); draw(); fit();
   document.addEventListener("click", (e) => {
     const g = (e.target as HTMLElement).closest<HTMLElement>("[data-go]");
     if (g) { e.preventDefault(); go(g.dataset["go"] ?? "/"); return; }
+    const h = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-hist]");
+    if (h && !h.disabled) { const w = h.dataset["hist"]; if (w === "back") NAV.back(); else if (w === "forward") NAV.forward(); else { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
     const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? "");
   });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && S.menu) { e.preventDefault(); act("site:menu"); document.querySelector<HTMLElement>(".ws-menubtn")?.focus(); } });   // Escape closes the menu (102.6)
   $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); fit(); });
-  $("#cShown").addEventListener("change", (e) => { S.shown = (e.target as HTMLSelectElement).value === "phone" ? "phone" : "computer"; S.menu = false; draw(); fit(); });
+  $("#cShown").addEventListener("change", (e) => { S.shown = (e.target as HTMLSelectElement).value === "phone" ? "phone" : "computer"; if (S.menu) NAV.closedPopup(); NAV.trail.device = S.shown; S.menu = false; draw(); fit(); });
 }
 main();
 /** Every Lynk name on the website carries its plain word (catalog/names.v1.json, ts/src/names.ts). */

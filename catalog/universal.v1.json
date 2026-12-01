@@ -279,6 +279,11 @@
    "id": "design_quality",
    "what": "Every screen built or changed gets every UI and UX adjustment and improvement it needs in the same change, and ships well designed with no mistakes, glitches or breaks: nothing cut, overlapping, stretched or left blank, no raw words or build notes, every state, error and empty state designed, every control working by touch, keys and mouse, fast, and the same in every language, theme, size and direction (owner, 2026-12-01)",
    "enforced_by": "tests/test_fit_guard.py, tests/test_layout_i18n.py, tests/test_panels.py, tests/test_turning.py, tests/test_errors.py, tests/test_speed_budget.py"
+  },
+  {
+   "id": "history",
+   "what": "Every place has its own address and every move is remembered through the one shared history part: Back and Forward by every means return exactly where the person was, never repeat a payment, refund, vote, signature or sign-up, never show a private page after sign-out or Lock, never hold a secret in an address, and shared devices clear history after each visit (owner, 2026-12-01, blueprint 102)",
+   "enforced_by": "tests/test_history.py"
   }
  ],
  "not_applicable": {
