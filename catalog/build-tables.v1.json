@@ -2726,6 +2726,80 @@
      "done": {}
     }
    ]
+  },
+  {
+   "id": "103.9",
+   "update": "REAL NAME UPDATE",
+   "blueprint_section": 103,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "The register in catalog/ways-in.v1.json (display name rules: 1 to 50 characters in any script, kept as typed, reserved words shared with usernames, no address, email or phone number, no emoji-only name, no copy of a checked name, 3 changes in 30 days, was-called note for 14 days, old names kept 1 year; legal_name_uses: every use with its receiver and reason) with Python and TypeScript rules and shared test cases (python3 tools/waysin_vectors.py); the display name step after the legal name on every sign-up screen built in 4C and on the website (the box starts with the given name); the optional Latin spelling; identity/account.py display names and their history; the vault gate that refuses any read of the legal name outside a registered use, with the notice before sharing and the Where your legal name went list; LynkHR, LynkFiles signatures and the LynkVote roll (built earlier) moved onto the gate; the universal rule real_names; words in 38 languages; emulators updated",
+     "done": {}
+    },
+    {
+     "sections": [
+      "6"
+     ],
+     "part": "Help articles: Why we ask for your legal name; Where your legal name is used",
+     "done": {}
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "Account site Your names page (both names, who sees them, Where your legal name went, change the display name, fix a typo within 7 days, change the legal name by ID check, the Identity checked mark, off by default); customer app, shop and pay pages show people by display name with the @username; Storefront trading name and registered name; Continue with Google, Microsoft and Apple fill the legal name for confirmation and suggest the display name",
+     "done": {}
+    },
+    {
+     "sections": [
+      "7B",
+      "8",
+      "8B"
+     ],
+     "part": "Each service shows people by display name; LynkJobs gives an employer the legal name only when it hires",
+     "done": {}
+    },
+    {
+     "sections": [
+      "9",
+      "9B",
+      "10"
+     ],
+     "part": "Payment, card, lending, insurance and betting partners, LynkProperty leases, LynkSchool enrolment and exchange partners receive the legal name only through the gate; basic-phone legal and display names by menu or at a shop or agent point",
+     "done": {}
+    },
+    {
+     "sections": [
+      "11"
+     ],
+     "part": "Developer APIs and webhooks return the display name only (tested)",
+     "done": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "Staff tools: the display name review queue, past names, the consent-gated legal name view, legal requests (audit-logged)",
+     "done": {}
+    },
+    {
+     "sections": [
+      "13"
+     ],
+     "part": "Shared screens and kiosks show display names or initials only",
+     "done": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "Phone apps; store privacy labels list the legal name as collected for identity",
+     "done": {}
+    }
+   ]
   }
  ]
 }
