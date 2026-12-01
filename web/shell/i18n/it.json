@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "9811f6d9747a42f09ef81215177e27f1688cd304b1ab0bcb9b0de7884791b0d1",
+ "source_sha256": "28031a129a905ec363d4f66252cc49868f55d7252e6a046f9edf3036aff5f4ca",
  "texts": {
   "account_menu": "Account",
   "action_add": "Aggiungi il primo",
@@ -74,7 +74,6 @@
   "bd_no_colour_in_logo": "Il tuo logo non ha un colore netto. Scrivine uno.",
   "bd_not_colour": "Questo non è un codice colore. Scrivi # e sei lettere o cifre.",
   "bd_pick": "Scegli un colore",
-  "bd_pictures_soon": "L'aggiunta di immagini arriverà presto nel tuo paese. Le immagini provvisorie di LynkOmni e i tuoi colori funzionano già.",
   "bd_preview": "Anteprima",
   "bd_preview_dark": "Scuro",
   "bd_preview_light": "Chiaro",

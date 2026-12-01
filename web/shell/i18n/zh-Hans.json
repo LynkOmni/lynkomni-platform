@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "9811f6d9747a42f09ef81215177e27f1688cd304b1ab0bcb9b0de7884791b0d1",
+ "source_sha256": "28031a129a905ec363d4f66252cc49868f55d7252e6a046f9edf3036aff5f4ca",
  "texts": {
   "account_menu": "账户",
   "action_add": "添加第一个",
@@ -74,7 +74,6 @@
   "bd_no_colour_in_logo": "你的标志没有明显的颜色。请手动输入一种。",
   "bd_not_colour": "这不是颜色代码。请输入 # 和六个字母或数字。",
   "bd_pick": "选择颜色",
-  "bd_pictures_soon": "添加图片的功能即将在你的国家推出。LynkOmni 占位图和你的颜色已经可以使用。",
   "bd_preview": "预览",
   "bd_preview_dark": "深色",
   "bd_preview_light": "浅色",

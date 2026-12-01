@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "9811f6d9747a42f09ef81215177e27f1688cd304b1ab0bcb9b0de7884791b0d1",
+ "source_sha256": "28031a129a905ec363d4f66252cc49868f55d7252e6a046f9edf3036aff5f4ca",
  "texts": {
   "account_menu": "アカウント",
   "action_add": "最初の 1 件を追加",
@@ -74,7 +74,6 @@
   "bd_no_colour_in_logo": "ロゴにはっきりした色がありません。色を入力してください。",
   "bd_not_colour": "色のコードではありません。# と 6 文字の英数字を入力してください。",
   "bd_pick": "色を選ぶ",
-  "bd_pictures_soon": "画像の追加はまもなくお住まいの国で利用できるようになります。LynkOmni の仮の画像と色はすでに使えます。",
   "bd_preview": "プレビュー",
   "bd_preview_dark": "ダーク",
   "bd_preview_light": "ライト",

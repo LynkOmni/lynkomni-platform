@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "9811f6d9747a42f09ef81215177e27f1688cd304b1ab0bcb9b0de7884791b0d1",
+ "source_sha256": "28031a129a905ec363d4f66252cc49868f55d7252e6a046f9edf3036aff5f4ca",
  "texts": {
   "account_menu": "ھېسابات",
   "action_add": "تۇنجىسىنى قوشۇڭ",
@@ -74,7 +74,6 @@
   "bd_no_colour_in_logo": "لوگويىڭىزدا ئېنىق رەڭ يوق. بىر رەڭ يېزىڭ.",
   "bd_not_colour": "بۇ رەڭ كودى ئەمەس. # ۋە ئالتە ھەرپ ياكى رەقەم يېزىڭ.",
   "bd_pick": "رەڭ تاللاش",
-  "bd_pictures_soon": "رەسىم قوشۇش ئىقتىدارى پات ئارىدا دۆلىتىڭىزگە كېلىدۇ. LynkOmni نىڭ ۋاقىتلىق رەسىملىرى ۋە رەڭلىرىڭىز ئاللىقاچان ئىشلەۋاتىدۇ.",
   "bd_preview": "ئالدىن كۆرۈش",
   "bd_preview_dark": "قاراڭغۇ",
   "bd_preview_light": "يورۇق",

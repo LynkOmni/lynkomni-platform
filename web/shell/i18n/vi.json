@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "9811f6d9747a42f09ef81215177e27f1688cd304b1ab0bcb9b0de7884791b0d1",
+ "source_sha256": "28031a129a905ec363d4f66252cc49868f55d7252e6a046f9edf3036aff5f4ca",
  "texts": {
   "account_menu": "Tài khoản",
   "action_add": "Thêm mục đầu tiên",
@@ -74,7 +74,6 @@
   "bd_no_colour_in_logo": "Logo của bạn không có màu rõ ràng. Hãy gõ một màu.",
   "bd_not_colour": "Đây không phải mã màu. Hãy gõ # và sáu chữ cái hoặc chữ số.",
   "bd_pick": "Chọn màu",
-  "bd_pictures_soon": "Tính năng thêm ảnh sắp có ở quốc gia của bạn. Ảnh tạm của LynkOmni và màu sắc của bạn đã dùng được.",
   "bd_preview": "Xem trước",
   "bd_preview_dark": "Tối",
   "bd_preview_light": "Sáng",

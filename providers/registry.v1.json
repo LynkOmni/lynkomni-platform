@@ -3130,78 +3130,6 @@
     "Set status to contract_signed, then switch the country on after the lawyer's check (later travel_country_rules)"
    ],
    "who_pays": "user"
-  },
-  {
-   "id": "picture_store",
-   "name": "Picture storage and delivery (profile pictures, logos, covers, product photos)",
-   "kind": "storage",
-   "used_by": [
-    "pictures"
-   ],
-   "countries": "all",
-   "status": "sandbox",
-   "interface": "services.images:PictureStore",
-   "sandbox": "services.images:SandboxPictureStore",
-   "needed_from_provider": [
-    "object storage in the person's data region",
-    "image delivery with caching",
-    "deletion of every size on request",
-    "pricing per GB stored and delivered"
-   ],
-   "placeholders": [
-    {
-     "file": "services/images.py",
-     "token": "SandboxPictureStore"
-    }
-   ],
-   "when_off": {
-    "visual": "state-coming-soon",
-    "message": "Coming to your country soon."
-   },
-   "notes": "PROFILE AND BRAND UPDATE 106: only cleaned pictures (location and camera data removed) are kept; nothing shows before the safety scan; every plan, Free included.",
-   "integrate": [
-    "Choose the storage and delivery service through the Partner Hub",
-    "Write the real adapter next to the sandbox one behind the same interface",
-    "Run the shared tests against both adapters",
-    "Set status to contract_signed"
-   ],
-   "who_pays": "lynkomni_own"
-  },
-  {
-   "id": "picture_safety",
-   "name": "Picture safety scan (harmful and adult content, before any picture shows)",
-   "kind": "scanning",
-   "used_by": [
-    "pictures"
-   ],
-   "countries": "all",
-   "status": "sandbox",
-   "interface": "services.images:PictureSafety",
-   "sandbox": "services.images:SandboxPictureSafety",
-   "needed_from_provider": [
-    "a scan that keeps no copy of the picture",
-    "clean, hold for a person, or refuse",
-    "no face recognition or identity use",
-    "sandbox and live API keys"
-   ],
-   "placeholders": [
-    {
-     "file": "services/images.py",
-     "token": "SandboxPictureSafety"
-    }
-   ],
-   "when_off": {
-    "visual": "state-coming-soon",
-    "message": "Coming to your country soon."
-   },
-   "notes": "PROFILE AND BRAND UPDATE 106.6: nothing shows to anyone else before a clean answer; held pictures wait for staff review (section 12). Its cost is inside every plan, Free included (owner, 2026-12-01).",
-   "integrate": [
-    "Sign the agreement through the Partner Hub and get sandbox credentials",
-    "Write the real adapter next to the sandbox one behind the same interface",
-    "Run the shared tests against both adapters",
-    "Set status to contract_signed"
-   ],
-   "who_pays": "user"
   }
  ],
  "later": [
@@ -3799,6 +3727,36 @@
    ],
    "done_when": "Every kept picture is the chosen crop at each size of catalog/branding.v1.json, encoded as WebP, with no location or camera data.",
    "blocks_note": "showing resized pictures to real users"
+  },
+  {
+   "id": "picture_storage",
+   "name": "LynkOmni's own picture storage in each data region",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Production storage is part of LynkOmni's own cloud, set up with the rest of the infrastructure; the emulators keep pictures in memory.",
+   "placeholders": [
+    {
+     "file": "services/images.py",
+     "token": "SandboxPictureStore"
+    }
+   ],
+   "done_when": "Cleaned pictures are kept in the person's or business's data region on LynkOmni's own storage, delivered as images, and every size is deleted on removal.",
+   "blocks_note": "keeping real users' pictures"
+  },
+  {
+   "id": "picture_safety_scan",
+   "name": "LynkOmni's own picture safety scan",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "The scan runs on LynkOmni's own servers in production (open models for harmful and adult content and the known-illegal-image hash lists); the sandbox answers clean so the screens can be tried.",
+   "placeholders": [
+    {
+     "file": "services/images.py",
+     "token": "SandboxPictureSafety"
+    }
+   ],
+   "done_when": "Every picture is scanned on LynkOmni's own servers before anyone else sees it, keeps no copy outside LynkOmni, never recognises a face, and holds anything doubtful for a person.",
+   "blocks_note": "showing real users' pictures to others"
   }
  ],
  "user_actions": [

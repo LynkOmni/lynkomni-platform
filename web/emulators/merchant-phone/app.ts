@@ -1349,7 +1349,7 @@ function bdSample(kind: "logo" | "cover"): BrandPic | null {
   return { src: c.toDataURL("image/png"), w, h, sample: true };
 }
 function brandScreen(): string {
-  BS.name = shop(); BS.available = !S.realUser;
+  BS.name = shop();
   if (!bdPreviewPicked) BS.preview = S.theme;
   return `${topBar(t("bd_title"), "hub:settings")}<div class="body">${brandSettingsHtml(bdLook(), BS)}${flash()}</div>`;
 }

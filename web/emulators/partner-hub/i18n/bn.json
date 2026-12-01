@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "3a9e333caa27d9a74070b680788e32df1c823c982a972143040631f2bc19ad44",
+ "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
  "texts": {
   "hub_act_add_keys": "চাবি যোগ হয়েছে",
   "hub_act_approve": "অনুমোদিত",
@@ -151,8 +151,6 @@
   "hub_slot_mpesa": "M-Pesa ওয়ালেট",
   "hub_slot_people_messaging": "LynkAttend, LynkQueue ও LynkSurvey এর জন্য SMS",
   "hub_slot_phone_owner_networks": "নম্বরের মালিক যাচাইয়ের মোবাইল নেটওয়ার্ক",
-  "hub_slot_picture_safety": "ছবির নিরাপত্তা যাচাই",
-  "hub_slot_picture_store": "ছবি সংরক্ষণ",
   "hub_slot_pos_terminal_drivers": "টার্মিনাল ড্রাইভার",
   "hub_slot_protection_partner": "লাইসেন্সপ্রাপ্ত বিমা অংশীদার",
   "hub_slot_qr": "QR পেমেন্ট",

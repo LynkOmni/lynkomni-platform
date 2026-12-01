@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "9811f6d9747a42f09ef81215177e27f1688cd304b1ab0bcb9b0de7884791b0d1",
+ "source_sha256": "28031a129a905ec363d4f66252cc49868f55d7252e6a046f9edf3036aff5f4ca",
  "texts": {
   "account_menu": "حساب",
   "action_add": "اولین را اضافه کنید",
@@ -74,7 +74,6 @@
   "bd_no_colour_in_logo": "لوگوی شما رنگ روشنی ندارد. یک رنگ بنویسید.",
   "bd_not_colour": "این کد رنگ نیست. # و شش حرف یا رقم بنویسید.",
   "bd_pick": "انتخاب رنگ",
-  "bd_pictures_soon": "افزودن تصویر به‌زودی به کشور شما می‌آید. تصویرهای موقت LynkOmni و رنگ‌های شما از همین حالا کار می‌کنند.",
   "bd_preview": "پیش‌نمایش",
   "bd_preview_dark": "تیره",
   "bd_preview_light": "روشن",

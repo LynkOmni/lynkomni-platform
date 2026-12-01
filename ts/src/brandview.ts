@@ -76,10 +76,10 @@ export interface BrandPic { src: string; w: number; h: number; sample: boolean; 
 export interface BrandState {
   name: string; logo: BrandPic | null; cover: BrandPic | null; main: string; second: string; secondOn: boolean;
   zoom: number; x: number; y: number; preview: Mode; crop: "phone" | "computer";
-  why: { kind: "logo" | "cover"; reason: string } | null; saved: boolean; available: boolean;
+  why: { kind: "logo" | "cover"; reason: string } | null; saved: boolean;
 }
-export function brandStart(name: string, available = true): BrandState {
-  return { name, logo: null, cover: null, main: "", second: "", secondOn: false, zoom: 100, x: 50, y: 50, preview: "light", crop: "phone", why: null, saved: true, available };
+export function brandStart(name: string): BrandState {
+  return { name, logo: null, cover: null, main: "", second: "", secondOn: false, zoom: 100, x: 50, y: 50, preview: "light", crop: "phone", why: null, saved: true };
 }
 export interface BrandLook { t: T; icon: (id: string) => string; btn: { primary: string; secondary: string } }
 
@@ -109,19 +109,17 @@ function picCard(look: BrandLook, st: BrandState, kind: "logo" | "cover"): strin
   const k = BRANDING.pictures.kinds[kind];
   const rule = t(kind === "logo" ? "bd_logo_rule" : "bd_cover_rule", { min: k.min_side, kb: Math.floor(k.max_bytes / 1024) });
   const show = kind === "logo"
-    ? avatarHtml({ name: st.name, src: pic?.src ?? null, size: "l", shape: "square", label: t("bd_logo"), kind: "business", ...(st.available ? { changeAct: "bd:pick:logo", changeLabel: t(pic ? "bd_change" : "bd_add") } : {}) })
-    : coverHtml({ src: pic?.src ?? null, alt: t("bd_cover"), pal: kept(st), mode: st.preview, safe: true, crop: st.crop, zoom: st.zoom, ...(st.available ? { changeAct: "bd:pick:cover", changeLabel: t(pic ? "bd_change" : "bd_add") } : {}) });
+    ? avatarHtml({ name: st.name, src: pic?.src ?? null, size: "l", shape: "square", label: t("bd_logo"), kind: "business", changeAct: "bd:pick:logo", changeLabel: t(pic ? "bd_change" : "bd_add") })
+    : coverHtml({ src: pic?.src ?? null, alt: t("bd_cover"), pal: kept(st), mode: st.preview, safe: true, crop: st.crop, zoom: st.zoom, changeAct: "bd:pick:cover", changeLabel: t(pic ? "bd_change" : "bd_add") });
   const crops = kind === "cover" ? `<div class="bd-seg" role="group" aria-label="${bdEsc(t("bd_crop"))}">${(["phone", "computer"] as const).map((c) => `<button class="${look.btn.secondary}" data-act="bd:crop:${c}" aria-pressed="${st.crop === c}">${bdEsc(t(`bd_crop_${c}`))}</button>`).join("")}</div>`
     + `<p class="bd-note">${bdEsc(t("bd_safe_note"))}</p>` : "";
   const zoom = kind === "cover" && pic ? `<label class="bd-range"><span>${bdEsc(t("bd_zoom"))}</span><input type="range" min="100" max="400" step="10" value="${st.zoom}" data-in="bd:zoom" aria-valuetext="${st.zoom}%"></label>` : "";
   const sample = pic?.sample ? `<p class="bd-sample">${bdEsc(t("bd_sample"))}</p>`
     : pic ? uploadHtml(pic.name ?? t(kind === "logo" ? "bd_logo" : "bd_cover"), pic.state === "queued" ? 0 : 100, pic.state ?? "queued", t) : "";   // nothing shows to others before the cloud's scan
-  const upload = st.available
-    ? `<label class="${look.btn.secondary} bd-upload" for="bdFile${kind}">${look.icon("ui-plus")}<span>${bdEsc(t(pic ? "bd_change" : "bd_add"))}</span></label>`
+  const upload = `<label class="${look.btn.secondary} bd-upload" for="bdFile${kind}">${look.icon("ui-plus")}<span>${bdEsc(t(pic ? "bd_change" : "bd_add"))}</span></label>`
       + `<input class="bd-file" id="bdFile${kind}" type="file" accept="image/png,image/jpeg,image/webp" data-file="bd:${kind}" aria-describedby="bdFile${kind}-msg">`
       + `<button class="${look.btn.secondary}" data-act="bd:sample:${kind}">${bdEsc(t("bd_use_sample"))}</button>`
-      + (pic ? `<button class="${look.btn.secondary}" data-act="bd:remove:${kind}">${bdEsc(t("bd_remove"))}</button>` : "")
-    : noticeHtml(t, { level: "info", text: t("bd_pictures_soon") });
+      + (pic ? `<button class="${look.btn.secondary}" data-act="bd:remove:${kind}">${bdEsc(t("bd_remove"))}</button>` : "");
   return `<section class="card bd-card" data-item="${kind}"><h2>${bdEsc(t(kind === "logo" ? "bd_logo" : "bd_cover"))}</h2>`
     + `<div class="bd-show bd-show-${kind}">${show}</div>${sample}${crops}${zoom}${why}<p class="bd-note">${bdEsc(rule)}</p><div class="bd-acts">${upload}</div></section>`;
 }
@@ -167,7 +165,7 @@ export function brandAct(st: BrandState, act: string, sample: (kind: "logo" | "c
   else if (verb === "remove" && (arg === "logo" || arg === "cover")) { st[arg] = null; st.why = null; st.saved = false; }
   else if (verb === "sample" && (arg === "logo" || arg === "cover")) { st[arg] = sample(arg); st.why = null; st.saved = false; }
   else if (verb === "fromlogo") return { redraw: false };                    // the host reads the logo's pixels and calls brandInput with brandColourFrom
-  else if (verb === "reset") { const n = brandStart(st.name, st.available); Object.assign(st, n, { saved: true }); return { redraw: true, record: { main: null, second: null } }; }
+  else if (verb === "reset") { const n = brandStart(st.name); Object.assign(st, n, { saved: true }); return { redraw: true, record: { main: null, second: null } }; }
   else if (verb === "save") {
     if (st.main && !parseColour(st.main)) return { redraw: true };
     st.saved = true;

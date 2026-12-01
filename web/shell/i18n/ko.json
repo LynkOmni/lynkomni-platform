@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "9811f6d9747a42f09ef81215177e27f1688cd304b1ab0bcb9b0de7884791b0d1",
+ "source_sha256": "28031a129a905ec363d4f66252cc49868f55d7252e6a046f9edf3036aff5f4ca",
  "texts": {
   "account_menu": "계정",
   "action_add": "첫 항목 추가",
@@ -74,7 +74,6 @@
   "bd_no_colour_in_logo": "로고에 뚜렷한 색상이 없습니다. 직접 입력하세요.",
   "bd_not_colour": "색상 코드가 아닙니다. #과 영문자 또는 숫자 6개를 입력하세요.",
   "bd_pick": "색상 고르기",
-  "bd_pictures_soon": "이미지 추가 기능이 곧 내 국가에서 제공됩니다. LynkOmni 임시 이미지와 색상은 이미 사용할 수 있습니다.",
   "bd_preview": "미리 보기",
   "bd_preview_dark": "어둡게",
   "bd_preview_light": "밝게",
