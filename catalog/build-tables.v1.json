@@ -2808,16 +2808,23 @@
    "rows": [
     {
      "sections": [
+      "5"
+     ],
+     "part": "The website's LynkMarket and delivery pages, information only: every category, the ways to receive an order, the firm tracking rule and how delivery companies and riders sign up and are verified, in every language, with their search register entries.",
+     "done": {}
+    },
+    {
+     "sections": [
       "7"
      ],
-     "part": "LynkMarket for buyers in the customer app, shop and pay pages: every category a shop offers (food and drink, groceries, goods, services, digital products and the rest), search and filters by category, pickup or delivery at checkout, the LynkOmni tracking code on every order and the Track page for buyers",
+     "part": "LynkMarket for buyers in the customer app, shop and pay pages: every category a shop offers (food and drink, groceries, goods, services, digital products and the rest), search and filters by category, pickup or delivery at checkout, the LynkOmni tracking code on every order and the Track page for buyers Delivery fees (104.7): the seller sets its own delivery fee (fixed, by distance or area, free above an amount, or free); the buyer may pick a signed-up option with its fee, time and rating; the seller chooses what the buyer sees and may pay part of a fee; the full fee before paying; cash on delivery in catalog/cash.v1.json, owed to the seller.",
      "done": {}
     },
     {
      "sections": [
       "7B"
      ],
-     "part": "Delivery for LynkMarket orders: delivery companies and agents signed up per country, the business's own riders or the business's own outside courier, and every order tracked only on LynkOmni (catalog/tracking.v1.json; the tracking code is issued only by LynkOmni and outside couriers report their steps into it)",
+     "part": "Delivery for LynkMarket orders: delivery companies and agents signed up per country, the business's own riders or the business's own outside courier, and every order tracked only on LynkOmni (catalog/tracking.v1.json; the tracking code is issued only by LynkOmni and outside couriers report their steps into it) Full verification (104.8) of every individual rider and every company and each of its riders before the first order, through licensed partners, with re-checks and the Verified by LynkOmni badge; an order closes only on the buyer's hand-over code; LynkOmni's 10% share of matched delivery fees taken by the payment partner (billing SERVICE_FEES delivery_share_bps), billed monthly on cash deliveries, never on a failed or refunded delivery.",
      "done": {}
     },
     {
@@ -2838,7 +2845,7 @@
      "sections": [
       "12"
      ],
-     "part": "Delivery companies and agents sign up, are checked, measured and removed per country through the Partner Hub; LynkMarket listing checks and takedowns",
+     "part": "Delivery companies and agents sign up, are checked, measured and removed per country through the Partner Hub; LynkMarket listing checks and takedowns The verification review with two different staff approving, pauses with the deliverer's sellers told, and the delivery share report.",
      "done": {}
     },
     {

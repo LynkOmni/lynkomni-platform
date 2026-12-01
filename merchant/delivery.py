@@ -1,7 +1,7 @@
 """N8 Delivery and pickup (blueprint 44 I). From any order the merchant taps Deliver and picks a delivery partner's price and
 time, or their own staff rider. Proof of delivery is a code or a photo of the parcel, never of a person. LynkOmni never employs
 riders. The partner's price is shown before booking and paid to the partner through the licensed provider; the partner pays
-LynkOmni about $0.10 a delivery (billing SERVICE_FEES delivery_share_cents). Partners are SANDBOX adapters behind
+LynkOmni 10% of the delivery fee on deliveries it matched (billing SERVICE_FEES delivery_share_bps; blueprint 104.7). Partners are SANDBOX adapters behind
 DeliveryPartner (provider ledger: delivery_partners). Pickup uses the same codes as the LynkPOS collection point."""
 import hashlib, secrets, time
 
@@ -110,4 +110,8 @@ class Deliveries:
         if r[0] and not rider_consent: raise PermissionError("rider_consent_required")
         return s.p.tracking.t.set_progress("delivery", delivery_id, share, eta)
     @staticmethod
-    def lynkomni_share_cents(partner_deliveries): return partner_deliveries * billing.SERVICE_FEES["delivery_share_cents"]   # paid by the partner, an assumption until contracts
+    def lynkomni_share_cents(fee_cents, matched=True):
+        """LynkOmni's share of one delivery fee (whole cents, rounded down): only on a delivery by a company or rider signed up on
+        LynkOmni; 0 on the seller's own riders or its outside company. Taken by the payment partner; an assumption until contracts."""
+        if not isinstance(fee_cents, int) or fee_cents < 0: raise ValueError("fee_cents must be a whole number of minor units")
+        return fee_cents * billing.SERVICE_FEES["delivery_share_bps"] // 10_000 if matched else 0

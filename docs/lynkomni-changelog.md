@@ -2,6 +2,10 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.138.6 (2026-12-01)
+- LynkMarket delivery decisions (owner): added to master blueprint section 104 as 104.7 and 104.8, with new rows in build table 104.6. The seller sets its own delivery fee and the buyer can pick a signed-up delivery option with its fee, time and rating; the full fee shows before paying. Every individual rider and every delivery company (and each of its riders) is fully verified through licensed partners before the first order, and an order closes only on the buyer's hand-over code.
+- LynkOmni's delivery share is now 10% of the delivery fee, only on deliveries it matched (0% on a seller's own riders or outside courier), taken by the payment partner; it replaces the flat $0.10 a delivery (billing SERVICE_FEES delivery_share_bps, pinned; Python and TypeScript with shared vectors). The revenue model shows it as its own stream; the adoption mix and average fee are assumptions. Provider ledger: delivery_law (later) and delivery-verification-partners (owner action).
+
 ## v0.138.5 (2026-12-01)
 - What each plan gives, last batch (section 5): LynkAssist, LynkMotion Land, Sea and Air, LynkTrace, LynkGuard, LynkSentry, LynkCCTV, LynkGate, LynkSurvey, LynkVote, LynkProject, LynkSchool, LynkAcademy and LynkJobs now list what every plan includes, with Compare every feature, in all 38 languages. Every product is covered (36 with features; LynkSuite keeps its calculator), and a new test fails if a future product ships without its plan words.
 - Fixed: a plan with no value for something named in words (for example LynkSurvey Free has no organization structure) showed "Unlimited"; it now shows "Not included". Counts with no limit still show "Unlimited".
