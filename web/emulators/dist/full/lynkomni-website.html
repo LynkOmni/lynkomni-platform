@@ -2,7 +2,7 @@
 <html lang="en" data-view="site">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-OxGu3XnKtyyEIRWSn5LL84h80Jy3pk/rHI0rJkWSPsE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-x80VKZTNG2WAqVaqNohNIvmz8jLh8C+GDbQ0EkZ7tug='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Website</title>
 <meta name="description" content="Interactive emulator of the website lynkomni.com on a phone and in a computer's browser: the showcase home page, a page with a walkthrough for every product, pricing and Getting paid, in 38 languages, built only from the registers.">
@@ -1095,7 +1095,20 @@ body { margin: 0; min-height: 100vh; }
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand-primary) 50%, transparent)); }
 .ws-spokes i.ws-out { animation-duration: 110s; opacity: .55; }
 @keyframes ws-sweep { to { transform: rotate(calc(var(--a) + var(--turn))); } }
-.ws-net:hover .ws-node, .ws-net:focus-within .ws-node, .ws-net:hover .ws-spokes i, .ws-net:focus-within .ws-spokes i { animation-play-state: paused; }
+.ws-net:hover .ws-node, .ws-net:focus-within .ws-node, .ws-net:hover .ws-spokes i, .ws-net:focus-within .ws-spokes i,
+.ws-net.ws-tipping .ws-node, .ws-net.ws-tipping .ws-spokes i { animation-play-state: paused; }
+/* The label beside a pointed, focused or tapped mark (ts/src/sitemotion.ts wireNetTips): one small card inside the network, on the
+   side facing the centre, the Lynk name over its plain word; it never takes a pointer, so it never covers a mark from being picked. */
+.ws-ntip { position: absolute; z-index: 3; max-inline-size: min(220px, 70cqi); padding: 6px 10px; border-radius: var(--radius-card); pointer-events: none;
+  background: var(--bg-surface); border: 1px solid var(--border-subtle); box-shadow: 0 12px 28px -14px var(--brand-glow); text-align: center;
+  display: flex; flex-direction: column; gap: 1px; animation: ws-tipin .14s ease-out; }
+.ws-ntip[hidden] { display: none; }
+.ws-ntip strong { font-size: 13px; line-height: 1.3; color: var(--text-primary); overflow-wrap: anywhere; }
+.ws-ntip span { font-size: 12px; line-height: 1.3; color: var(--text-secondary); overflow-wrap: anywhere; }
+@keyframes ws-tipin { from { opacity: 0; transform: translateY(3px); } }
+.ws-ntip.below { animation-name: ws-tipin-below; } @keyframes ws-tipin-below { from { opacity: 0; transform: translateY(-3px); } }
+.ws-still .ws-ntip { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ws-ntip { animation: none; } }
 .ws-nlink { position: absolute; top: 0; left: 0; transform: translate(-50%, -50%); display: grid; place-items: center; inline-size: 46px; block-size: 46px; border-radius: var(--radius-pill);
   background: var(--bg-surface); color: var(--brand-ink); border: 1px solid var(--border-subtle); box-shadow: 0 10px 24px -12px var(--brand-glow); transition: transform .2s ease; }
 .ws-out .ws-nlink { inline-size: 40px; block-size: 40px; }
@@ -5979,10 +5992,13 @@ function crumbs(L, trail) {
 function networkHtml(d, L) {
     const list = ordered(d), inner = list.slice(0, 12), outer = list.slice(12);
     const at = (i, n) => `--a:${Math.round((360 * i) / n - 90)}deg;--d:${((i % 7) * 0.4).toFixed(1)}s`;
-    const ring = (ps, cls) => ps.map((p, i) => `<li class="ws-node ${cls}" style="${at(i, ps.length)}">${link(pathOf(p) ?? p.page, mark(L, p, "ws-nmark"), "ws-nlink", `${p.name}: ${plainOf(nameOf(p), L.t)}`)}</li>`).join("");
+    const ring = (ps, cls) => ps.map((p, i) => {
+        const plain = plainOf(nameOf(p), L.t), href = pathOf(p) ?? p.page;
+        return `<li class="ws-node ${cls}" style="${at(i, ps.length)}"><a href="${esc(href)}" data-go="${esc(href)}" class="ws-nlink" aria-label="${esc(`${p.name}: ${plain}`)}" data-tip-name="${esc(p.name)}" data-tip-plain="${esc(plain)}">${mark(L, p, "ws-nmark")}</a></li>`;
+    }).join("");
     const spokes = (ps, cls) => ps.map((_, i) => `<i class="${cls}" style="${at(i, ps.length)}"></i>`).join("");
     return `<div class="ws-net" role="group" aria-label="${esc(L.t("ws_net_label"))}"><div class="ws-ring ws-ring-in" aria-hidden="true"></div><div class="ws-ring ws-ring-out" aria-hidden="true"></div>
-    <div class="ws-spokes" aria-hidden="true">${spokes(inner, "ws-in")}${spokes(outer, "ws-out")}</div><ul class="ws-nodes">${ring(inner, "ws-in")}${ring(outer, "ws-out")}</ul><div class="ws-core" aria-hidden="true">${L.emblem}</div></div>`;
+    <div class="ws-spokes" aria-hidden="true">${spokes(inner, "ws-in")}${spokes(outer, "ws-out")}</div><ul class="ws-nodes">${ring(inner, "ws-in")}${ring(outer, "ws-out")}</ul><div class="ws-core" aria-hidden="true">${L.emblem}</div><div class="ws-ntip" aria-hidden="true" data-names="off" hidden><strong></strong><span></span></div></div>`;
 }
 const statesHtml = (L, offline) => `<ol class="ws-states${offline ? " off" : ""}">${(offline ? ["queued"] : ["queued", "sent", "accepted", "confirmed"]).map((s, i) => `<li class="chip st-${s}" style="--i:${i}">${L.icon(`status-${s}`)}<span>${esc(L.t(`st_${s}`))}</span></li>`).join("")}</ol>`;
 function sampleScreen(L, kind, offline = false) {
@@ -6159,6 +6175,75 @@ function countUp(el, locale) {
         requestAnimationFrame(step); };
     requestAnimationFrame(step);
 }
+function wireNetTips(root) {
+    const offs = [];
+    root.querySelectorAll(".ws-net").forEach((net) => {
+        const tip = net.querySelector(".ws-ntip");
+        if (!tip)
+            return;
+        let shownFor = null, tapped = null, touch = false; // tapped: shown by a first tap
+        const hide = () => { tip.hidden = true; shownFor = null; tapped = null; net.classList.remove("ws-tipping"); };
+        const show = (a) => {
+            const name = tip.querySelector("strong"), plain = tip.querySelector("span");
+            if (name)
+                name.textContent = a.dataset["tipName"] ?? "";
+            if (plain)
+                plain.textContent = a.dataset["tipPlain"] ?? "";
+            net.classList.add("ws-tipping");
+            tip.hidden = false;
+            shownFor = a;
+            const n = net.getBoundingClientRect(), m = a.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, gap = 8, edge = 4;
+            const cx = m.left + m.width / 2 - n.left, cy = m.top + m.height / 2 - n.top;
+            const below = cy < n.height / 2; // the side facing the centre
+            const x = Math.min(Math.max(cx - w / 2, edge), Math.max(edge, n.width - w - edge));
+            const y = below ? cy + m.height / 2 + gap : cy - m.height / 2 - gap - h;
+            tip.style.left = `${Math.round(x)}px`;
+            tip.style.top = `${Math.round(Math.min(Math.max(y, edge), Math.max(edge, n.height - h - edge)))}px`;
+            tip.classList.toggle("below", below);
+        };
+        const linkOf = (e) => e.target.closest(".ws-nlink");
+        const on = (type, fn, capture = false) => {
+            net.addEventListener(type, fn, capture);
+            offs.push(() => net.removeEventListener(type, fn, capture));
+        };
+        on("pointerdown", (e) => { touch = e.pointerType === "touch" || e.pointerType === "pen"; });
+        on("pointerover", (e) => { if (e.pointerType !== "mouse")
+            return; const a = linkOf(e); if (a && a !== shownFor)
+            show(a); });
+        on("pointerleave", (e) => { if (e.pointerType === "mouse")
+            hide(); });
+        on("focusin", (e) => { const a = linkOf(e); if (a && a !== shownFor) {
+            tapped = null;
+            show(a);
+        } });
+        on("focusout", (e) => { if (!net.contains(e.relatedTarget))
+            hide(); });
+        on("keydown", (e) => { if (e.key === "Escape" && shownFor) {
+            e.stopPropagation();
+            hide();
+        } });
+        on("click", (e) => {
+            const a = linkOf(e);
+            if (!a || !touch)
+                return;
+            if (tapped !== a) {
+                e.preventDefault();
+                e.stopPropagation();
+                show(a);
+                tapped = a;
+            } // focus on the press may already show it
+        }, true);
+        const away = (e) => { if (shownFor && !net.contains(e.target))
+            hide(); };
+        document.addEventListener("pointerdown", away, true);
+        offs.push(() => document.removeEventListener("pointerdown", away, true));
+        const scrolled = () => { if (shownFor)
+            hide(); };
+        document.addEventListener("scroll", scrolled, true);
+        offs.push(() => document.removeEventListener("scroll", scrolled, true));
+    });
+    return () => offs.forEach((off) => off());
+}
 function wireSiteMotion(h) {
     const still = h.still() || prefersStill();
     h.root.classList.toggle("ws-still", still);
@@ -6184,8 +6269,9 @@ function wireSiteMotion(h) {
             return;
         h.onDemoTick?.();
     }, 3500) : 0;
+    const tips = wireNetTips(h.root);
     return () => { io?.disconnect(); if (timer)
-        window.clearInterval(timer); };
+        window.clearInterval(timer); tips(); };
 }
 
 // ---- ts/src/turn.js

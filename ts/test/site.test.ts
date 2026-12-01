@@ -17,3 +17,19 @@ test("a product on its own host has no website path", () => {
   assert.equal(pathOf(p), null);
   assert.equal(pathOf({ ...p, page: "/pos" }), "/pos");
 });
+test("every mark on the network carries its name and its plain word in the reader's language for the label that pops up", async () => {
+  const { networkHtml } = await import("../src/site.js");
+  const products = ["lynkpos", "lynkacc"].map((f, i) => ({ family: f, name: i ? "LynkAcc" : "LynkPOS", page: i ? "/accounting" : "/pos", group: "g", tiers: [], cents: [], gate: null, picture: { light: "", dark: "" } }));
+  const d = { products, groups: [{ id: "g", label: "g", families: ["lynkpos", "lynkacc"] }] } as unknown as Parameters<typeof networkHtml>[0];
+  for (const lang of ["en", "fr"]) {
+    const t = (k: string): string => `${lang}:${k}`;
+    const html = networkHtml(d, { t, icon: () => "", emblem: "" } as unknown as Parameters<typeof networkHtml>[1]);
+    assert.equal((html.match(/class="ws-ntip"/g) ?? []).length, 1, "one label for the whole network");
+    assert.match(html, /class="ws-ntip" aria-hidden="true" data-names="off" hidden/);
+    for (const p of products) {
+      assert.ok(html.includes(`data-tip-name="${p.name}"`), p.name);                       // the Lynk name is never translated
+      const plain = /data-tip-name="([^"]+)" data-tip-plain="([^"]+)"/g;
+      for (const m of html.matchAll(plain)) assert.ok(m[2]?.startsWith(`${lang}:`), `${m[1]} ${lang}`);   // the plain word is in the reader's words
+    }
+  }
+});
