@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "abb194ae7c5bbaea0b4f86fa651349426ab507c8103ea07a5cd815406b11e8e0",
+ "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
  "texts": {
   "academy": "Академия",
   "academy_hint": "Короткий урок открывается рядом с экраном, о котором он рассказывает.",
@@ -238,6 +238,7 @@
   "key_left": "Влево",
   "key_ok": "ОК",
   "key_recall": "Вернуть",
+  "key_reload": "Обновить",
   "key_right": "Вправо",
   "key_up": "Вверх",
   "key_up_level": "На уровень выше",

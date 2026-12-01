@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-vkOQH+br5/EaVZ0bxHaaGyuL+NQEmQDNv0jsiEO1BxY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-pmRKosGrtCJ8CpGCXESp/a0/nBqC4gEJj8JojtISuwY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Website</title>
 <meta name="description" content="Interactive emulator of the website lynkomni.com on a phone and in a computer's browser: the showcase home page, a page with a walkthrough for every product, pricing and Getting paid, in 38 languages, built only from the registers.">
@@ -1317,22 +1317,23 @@ body { margin: 0; min-height: 100vh; }
 /* Below the visible screen, the browser lays a part out only when it scrolls near (speed budget: a tap never lays out the whole page). */
 .ws-pgroup, .ws-figure, .pl-compare { content-visibility: auto; contain-intrinsic-size: auto 480px; }
 
+/* The browser bar's Back, Forward and Reload in every emulator that draws a browser (NAVIGATION UPDATE 102.13); included with ts/src/history.ts. */
+.navbtns { display: inline-flex; gap: 2px; flex: none; }
+.navb { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 7px; border: 0; border-radius: var(--radius-pill); background: none; color: inherit; cursor: pointer; }
+.navb .ic { width: 18px; height: 18px; }
+.navb:hover:not(:disabled) { background: color-mix(in srgb, currentColor 14%, transparent); }   /* a tint of the bar's own text colour: right on a dark browser bar and on a light one */
+.navb:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.navb:disabled { opacity: .4; cursor: default; }
+.navb.fwd svg, .chrome:dir(rtl) .navb:not(.fwd) svg { transform: scaleX(-1); }
+.chrome:dir(rtl) .navb.fwd svg { transform: none; }
+.win[data-device="phone"] .navb, .device.phone .navb { width: 28px; height: 28px; padding: 6px; }
+
 /* The website in a computer's browser window or on a phone: original LynkOmni frames. Every colour is a design token. */
 .win { width: 1280px; height: 820px; border-radius: var(--radius-card); overflow: hidden; display: flex; flex-direction: column; background: var(--device-shell); box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--device-glass) 60%, transparent); position: relative; }
 .chrome { display: flex; align-items: center; gap: 10px; padding: 8px 12px; color: var(--on-device-key); }
 .dots { display: inline-flex; gap: 6px; } .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--device-key); }
 .urlbar { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; padding: 6px 10px; border-radius: var(--radius-pill); background: var(--device-key); color: var(--on-device-key); font: 12px var(--font-mono); }
 .urlbar .url { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: ltr; }
-/* NAVIGATION UPDATE 102.13: the browser bar's own Back, Forward and Reload (Forward is the Back arrow turned round; both turn round again right to left) */
-.navbtns { display: inline-flex; gap: 2px; flex: none; }
-.navb { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 7px; border: 0; border-radius: var(--radius-pill); background: none; color: inherit; cursor: pointer; }
-.navb .ic { width: 18px; height: 18px; }
-.navb:hover:not(:disabled) { background: var(--device-key); }
-.navb:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
-.navb:disabled { opacity: .4; cursor: default; }
-.navb.fwd svg, .chrome:dir(rtl) .navb:not(.fwd) svg { transform: scaleX(-1); }
-.chrome:dir(rtl) .navb.fwd svg { transform: none; }
-.win[data-device="phone"] .navb { width: 28px; height: 28px; padding: 6px; }
 .lockic { display: inline-flex; width: 14px; height: 14px; } .lockic svg { width: 100%; height: 100%; }
 .pscreen { flex: 1; overflow: auto; position: relative; background: var(--bg-base); color: var(--text-primary); }
 .pscreen.dark { color-scheme: dark; }
@@ -5081,6 +5082,7 @@ class StaffGate {
         this.idle = idle && !this.optional;
         this.open = this.optional;
         this.then = null;
+        this.h.onLock?.();
     }
     act(a) {
         this.last = Date.now();
@@ -6348,7 +6350,7 @@ function turnDevice(reg, o, refit) {
 }
 
 // ---- ts/src/history.generated.js
-const HISTORY_RULES = { "agreed": "2026-12-01 (NAVIGATION UPDATE, master blueprint section 102; built from section 5, v0.139.0)", "rule": "Every place has its own address and every move is remembered through one shared part: core/history.py is the reference and ts/src/history.ts must agree on every case of contract/vectors/history.v1.json (run python3 tools/history_vectors.py after a change). No screen writes the browser's history itself.", "moves": { "page": "push", "record": "push", "step": "push", "tab": "replace", "filter": "replace", "search": "replace", "sort": "replace", "expand": "replace", "theme": "replace", "language": "replace", "turn": "none", "popup": { "phone": "push", "tablet": "push", "computer": "none" } }, "restore": ["scroll", "tab", "filters", "search", "expanded", "selected", "draft", "focus"], "done_replaces": ["payment", "refund", "transfer", "vote", "signature", "sign_up", "recovery", "exchange", "booking"], "focus_screens": ["payment", "pin", "cash_count", "void", "signature", "ballot", "recovery"], "unsaved_choices": ["save_draft", "leave", "stay"], "never_in_address": ["code", "otp", "token", "pin", "password", "passcode", "secret", "key", "card", "pan", "cvv", "session", "recovery_code", "backup_code"], "private_never_cached": true, "clear_on": ["sign_out", "lock_everything", "staff_lock", "visit_end", "idle", "next_pin"], "recent": { "max": 10, "where": "device", "shared_devices": false, "cleared_on": ["sign_out", "lock_everything"] }, "outside_arrival": "up", "keys": { "back": ["Alt+ArrowLeft", "Meta+BracketLeft", "BrowserBack", "mouse:3"], "forward": ["Alt+ArrowRight", "Meta+BracketRight", "BrowserForward", "mouse:4"] }, "rtl_keys_mirror": false, "basic_phone": { "back": "0", "main_menu": "00", "voice_back": "back" }, "max_entries": 50 };
+const HISTORY_RULES = { "agreed": "2026-12-01 (NAVIGATION UPDATE, master blueprint section 102; built from section 5, v0.139.0)", "rule": "Every place has its own address and every move is remembered through one shared part: core/history.py is the reference and ts/src/history.ts must agree on every case of contract/vectors/history.v1.json (run python3 tools/history_vectors.py after a change). No screen writes the browser's history itself.", "moves": { "page": "push", "record": "push", "step": "push", "tab": "replace", "filter": "replace", "search": "replace", "sort": "replace", "expand": "replace", "theme": "replace", "language": "replace", "turn": "none", "popup": { "phone": "push", "tablet": "push", "computer": "none" } }, "restore": ["scroll", "tab", "filters", "search", "expanded", "selected", "draft", "focus"], "done_replaces": ["payment", "refund", "transfer", "vote", "signature", "sign_up", "sign_in", "recovery", "exchange", "booking"], "focus_screens": ["payment", "pin", "cash_count", "void", "signature", "ballot", "recovery"], "unsaved_choices": ["save_draft", "leave", "stay"], "never_in_address": ["code", "otp", "token", "pin", "password", "passcode", "secret", "key", "card", "pan", "cvv", "session", "recovery_code", "backup_code"], "private_never_cached": true, "clear_on": ["sign_out", "lock_everything", "staff_lock", "visit_end", "idle", "next_pin"], "recent": { "max": 10, "where": "device", "shared_devices": false, "cleared_on": ["sign_out", "lock_everything"] }, "outside_arrival": "up", "keys": { "back": ["Alt+ArrowLeft", "Meta+BracketLeft", "BrowserBack", "mouse:3"], "forward": ["Alt+ArrowRight", "Meta+BracketRight", "BrowserForward", "mouse:4"] }, "rtl_keys_mirror": false, "basic_phone": { "back": "0", "main_menu": "00", "voice_back": "back" }, "max_entries": 50 };
 
 // ---- ts/src/history.js
 const TRAIL_DEVICES = ["phone", "tablet", "computer"];
@@ -6752,6 +6754,119 @@ class HashWindow {
         return { pathname: q >= 0 ? raw.slice(0, q) : raw, search: q >= 0 ? raw.slice(q) : "", hash: "" };
     }
     addEventListener(type, fn) { this.win.addEventListener(type, fn); }
+}
+class ScreenTrail {
+    R;
+    host;
+    nav;
+    copies = new Map();
+    restoring = false;
+    lastPopup = null;
+    constructor(R, host, opts = {}) {
+        this.R = R;
+        this.host = host;
+        const start = host.address() || "/";
+        this.copies.set(start, host.snapshot());
+        this.nav = new BrowserTrail(R, opts.win ?? new MemoryWindow(start), {
+            show: (address, state, how) => this.show(address, state, how),
+            view: () => host.view?.() ?? {},
+            leaving: host.leaving ? () => host.leaving() : undefined,
+            ask: host.ask ? (q) => host.ask(q) : undefined,
+            closePopup: () => { this.restoring = true; try {
+                host.closePopup?.();
+            }
+            finally {
+                this.restoring = false;
+            } this.lastPopup = null; },
+        }, { device: opts.device ?? "phone", keys: opts.keys ?? true });
+        this.nav.trail.here.flow = host.flowOf?.(start) ?? null; // a first screen inside a flow (sign-in) leaves history when it is done
+    }
+    show(address, state, how) {
+        const copy = this.copies.get(address);
+        if (copy === undefined)
+            return;
+        this.restoring = true;
+        try {
+            this.host.restore(structuredClone(copy), how);
+            this.host.putView?.(state);
+        }
+        finally {
+            this.restoring = false;
+        }
+        this.lastPopup = this.host.popup?.() ?? null;
+    }
+    seen() {
+        if (this.restoring)
+            return;
+        const address = this.host.address();
+        if (!address)
+            return;
+        const t = this.nav.trail, here = t.here.address;
+        const pop = this.host.popup?.() ?? null;
+        if (pop !== this.lastPopup) {
+            if (pop && !this.lastPopup)
+                this.nav.openPopup(pop);
+            else if (!pop && this.lastPopup)
+                this.nav.closedPopup();
+            this.lastPopup = pop;
+        }
+        const flowHere = t.here.flow, flowNew = this.host.flowOf?.(address) ?? null;
+        if (address === here) {
+            this.copies.set(address, this.host.snapshot());
+            return;
+        }
+        if (flowHere && flowNew !== flowHere && this.R.done_replaces.includes(flowHere) && t.flowStart(flowHere) <= t.index && this.isEnd(address)) {
+            this.copies.set(address, this.host.snapshot());
+            this.nav.complete(flowHere, address);
+            return;
+        }
+        this.copies.set(address, this.host.snapshot());
+        this.nav.go(flowNew ? "step" : "page", address, {}, flowNew ?? undefined);
+    }
+    isEnd(address) { return !this.nav.trail.entries.slice(0, this.nav.trail.index).some((e) => e.address === address); }
+    back() { this.nav.back(); }
+    forward() { this.nav.forward(); }
+    canBack() { return this.nav.trail.canBack(); }
+    canForward() { return this.nav.trail.canForward(); }
+    clear(reason) { const a = this.host.address() || "/"; this.copies.clear(); this.copies.set(a, this.host.snapshot()); this.nav.clear(reason, a); }
+}
+function wireSystemBack(el, onBack) {
+    let from = null;
+    el.addEventListener("pointerdown", (e) => {
+        const r = el.getBoundingClientRect();
+        const edge = e.clientX - r.left < 18 || r.right - e.clientX < 18;
+        from = edge ? { x: e.clientX, y: e.clientY, edge } : null;
+    });
+    el.addEventListener("pointerup", (e) => {
+        if (!from)
+            return;
+        const dx = Math.abs(e.clientX - from.x), dy = Math.abs(e.clientY - from.y);
+        from = null;
+        if (dx > 56 && dy < 40)
+            onBack();
+    });
+    el.addEventListener("pointercancel", () => { from = null; });
+}
+function wireBrowserBar(doc, ways) {
+    doc.addEventListener("click", (e) => {
+        const b = e.target?.closest?.("button[data-hist]");
+        if (!b || b.disabled)
+            return;
+        const w = b.dataset["hist"];
+        if (w === "back")
+            ways.back();
+        else if (w === "forward")
+            ways.forward();
+        else
+            ways.reload();
+    });
+    return () => {
+        const set = (id, on) => { const el = doc.getElementById(id); if (el)
+            el.disabled = !on; };
+        set("hBack", ways.canBack());
+        set("hFwd", ways.canForward());
+        set("hReload", true);
+    };
 }
 
 // ---- web/emulators/website/app.js

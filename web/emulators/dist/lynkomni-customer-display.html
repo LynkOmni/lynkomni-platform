@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-pHtdP6HguyGh6/cCk9IAF2ExSjk9WXMn6VN+gQ5VZzA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Kogro7TbVzLXb9YHhxGXiFEGBJIwiGflvxWpnBgmQ4A='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS Customer Screen</title>
 <meta name="description" content="Interactive emulator of the standalone customer-facing display some shops mount apart from the till: welcome, the basket line by line, the total with an estimate in a second currency, scan to pay and thank you. It shows only what the till sends.">
@@ -4303,6 +4303,7 @@ class StaffGate {
         this.idle = idle && !this.optional;
         this.open = this.optional;
         this.then = null;
+        this.h.onLock?.();
     }
     act(a) {
         this.last = Date.now();

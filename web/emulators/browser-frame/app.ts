@@ -23,6 +23,8 @@ import { idcnEntry, quickRating, rateUs, scoreScale, ticketCard } from "../../..
 import { watchNames, namePair, nameEntries, namesSheet, namesFocusOf, focusName } from "../../../ts/src/names.js";
 import { NAME_INFO_KEYS } from "../../../ts/src/nameinfo.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
+import { ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
+import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 const HEADER_ROOM = { computer: 160, tablet: 160, phone: 160 } as const;   // px the shell header gives its brand place at each size; web-header shows the logo from 96 px (brand/surfaces.v1.json), so every size has room for it
 
 interface CountryPack { code: string; name: string; currency: string; tz: string; locale: string; sample: boolean; card_networks: string[]; wallets: string[]; providers: string[]; ready: Record<string, { ok: boolean; message: string }>; services: { service: string; id?: string; name: string; icon: string; plain: string; href?: string; state: "available" | "coming_soon" }[] }
@@ -321,6 +323,7 @@ function draw(): void { const dv = document.getElementById("cDevice"); if (dv) d
   if (WAIT.firstOpen !== FIRST.on) WAIT.setFirstOpen(FIRST.on);      // PLACEHOLDER UPDATE 83: the page waits well on a first open
   newsWire(d);
   WAIT.apply(d, { t, online: () => S.link !== "offline", redraw: draw, retryAct: PAGE_RETRY, retryClass: "ph-retry" });
+  TRAIL?.seen(); BAR?.();
 }
 /** Opening or closing a menu panel (launcher, account, language, search, help, sync) redraws only the panel, not the page under it:
  *  rebuilding the whole page made the first tap on a slow phone miss its 120 ms speed budget (web/budgets.v1.json). */
@@ -500,8 +503,31 @@ function init(): void {
     if (S.undo.openToasts(now).length || $(".toasts").children.length || before !== S.banners.length || S.waitUntil > now - 1000 || S.assistStep === "done") draw();
   }, 1000);
   $("#urgent").addEventListener("click", () => urgent());
-  draw(); drawLog();
+  draw(); startTrail(); drawLog();
 }
+/** Back and Forward (NAVIGATION UPDATE 102): every page has its address (screenPath), the shared history part watches after
+ *  each draw, and the browser bar's Back, Forward and Reload, Alt with the arrows and the mouse's buttons work. An open panel
+ *  closes on Back first on a phone; a finished sign-in or sign-up leaves history, and signing out clears it. */
+const PLACE_KEYS = ["screen", "side"] as const;
+type Place = { [K in (typeof PLACE_KEYS)[number]]: (typeof S)[K] };
+let TRAIL: ScreenTrail<Place> | null = null;
+let BAR: (() => void) | null = null;
+const FLOWS: Record<string, string> = { "/sell": "payment" };
+function startTrail(): void {
+  TRAIL = new ScreenTrail<Place>(HISTORY_RULES, {
+    address: () => screenPath(),
+    snapshot: () => Object.fromEntries(PLACE_KEYS.map((k) => [k, S[k]])) as Place,
+    restore: (c) => { Object.assign(S, c); S.overlay = null; draw(); },
+    view: () => ({ scroll: document.getElementById("main")?.scrollTop ?? 0 }),
+    putView: (v) => { requestAnimationFrame(() => { const m = document.getElementById("main"); if (m) m.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; }); },
+    flowOf: (a) => FLOWS[a.split("?")[0] ?? a] ?? null,
+    popup: () => S.overlay,
+    closePopup: () => { S.overlay = null; draw(); },
+  }, { device: S.size === "phone" ? "phone" : S.size === "tablet" ? "tablet" : "computer", keys: true });
+  BAR = wireBrowserBar(document, { back: () => TRAIL?.back(), forward: () => TRAIL?.forward(), reload: () => draw(), canBack: () => TRAIL?.canBack() ?? false, canForward: () => TRAIL?.canForward() ?? false });
+  BAR();
+}
+
 init();
 /** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
 watchNames(document.body, () => t);
@@ -510,3 +536,4 @@ void NAME_INFO_KEYS;   // this page carries the one-line descriptions, so search
 
 /** The device's own on-screen keyboard (owner, 2026-11-27): typing opens the keyboard drawn inside the device screen, never the tester's own. */
 new DeviceKeyboard(() => document.getElementById("display"), (k) => t(k), () => ["phone", "tablet"].includes(document.getElementById("display")?.dataset["deviceClass"] ?? ""));
+

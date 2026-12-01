@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "abb194ae7c5bbaea0b4f86fa651349426ab507c8103ea07a5cd815406b11e8e0",
+ "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
  "texts": {
   "academy": "ئاكادېمىيە",
   "academy_hint": "قىسقا دەرس ئۇ ئۆگىتىدىغان ئېكراننىڭ يېنىدا ئېچىلىدۇ.",
@@ -238,6 +238,7 @@
   "key_left": "سول",
   "key_ok": "ماقۇل",
   "key_recall": "قايتۇرۇش",
+  "key_reload": "قايتا يۈكلەش",
   "key_right": "ئوڭ",
   "key_up": "يۇقىرى",
   "key_up_level": "بىر قەۋەت يۇقىرى",

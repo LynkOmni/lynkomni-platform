@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-WTFBtllRxnOOfhvYusIfWGIFQFCWp43Lb4lV7X8wUgE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4Ts37rdv3TJyRBiujDKMlIbDqB+895JuylkkBPLlxJA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkCDisplay</title>
 <meta name="description" content="Interactive emulator of LynkCDisplay, the small LynkQueue screen above each counter: the ticket being served there, flashing when a new ticket is called, back soon and closed, with or without internet.">
@@ -4407,6 +4407,7 @@ class StaffGate {
         this.idle = idle && !this.optional;
         this.open = this.optional;
         this.then = null;
+        this.h.onLock?.();
     }
     act(a) {
         this.last = Date.now();

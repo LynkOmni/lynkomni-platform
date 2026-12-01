@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "abb194ae7c5bbaea0b4f86fa651349426ab507c8103ea07a5cd815406b11e8e0",
+ "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
  "texts": {
   "academy": "একাডেমি",
   "academy_hint": "একটি ছোট কোর্স যে স্ক্রিন শেখায় তার পাশে খোলে।",
@@ -238,6 +238,7 @@
   "key_left": "বাঁয়ে",
   "key_ok": "ঠিক আছে",
   "key_recall": "ফিরিয়ে আনুন",
+  "key_reload": "আবার লোড করুন",
   "key_right": "ডানে",
   "key_up": "উপরে",
   "key_up_level": "এক স্তর ওপরে",

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-wpUan+h3HICwOmjEz3EWzJxEqc76QvY0PpMllXZUzBg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-mrNxMwpdN6ViY7VaPVK199/OAOO9dFfXmfLqPqn1X0U='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Tracking Page</title>
 <meta name="description" content="Interactive emulator of the page a customer opens from a tracking link, with no account: each step of the order and its delivery, the promised time, live progress as a share of the trip, a missed promise, and a choice to hear each step by text message or chat.">
@@ -4680,6 +4680,7 @@ class StaffGate {
         this.idle = idle && !this.optional;
         this.open = this.optional;
         this.then = null;
+        this.h.onLock?.();
     }
     act(a) {
         this.last = Date.now();

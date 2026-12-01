@@ -128,3 +128,22 @@ test("a link inside an open phone menu takes the menu's step, so Back is never w
   assert.equal(shown.at(-1), "/");
   assert.equal(m.canGo(-1), false);
 });
+
+test("ScreenTrail: a screen-based app gets Back, finished sign-in and sales leave no step, a Lock clears the trail", async () => {
+  const { ScreenTrail } = await import("../src/history.js");
+  const S = { screen: "/sign-in", sheet: false };
+  const flows: Record<string, string> = { "/sign-in": "sign_in", "/sell/basket": "payment", "/sell/payment": "payment" };
+  let trail: InstanceType<typeof ScreenTrail<typeof S>>;
+  const draw = () => trail?.seen();
+  trail = new ScreenTrail(R, { address: () => S.screen, snapshot: () => ({ ...S }), restore: (c) => { Object.assign(S, c); draw(); },
+    flowOf: (a) => flows[a] ?? null, popup: () => (S.sheet ? "sheet" : null), closePopup: () => { S.sheet = false; } }, { keys: false });
+  const to = (a: string) => { S.screen = a; draw(); };
+  const tick = () => new Promise((r) => setTimeout(r, 0));
+  to("/"); assert.deepEqual(trail.nav.trail.entries.map((e) => e.address), ["/"], "sign-in left history once signed in");
+  to("/sell"); to("/sell/basket"); to("/sell/payment"); to("/sell/receipt");
+  assert.deepEqual(trail.nav.trail.entries.map((e) => e.address), ["/", "/sell", "/sell/receipt"]);
+  S.sheet = true; draw(); trail.back(); await tick();
+  assert.equal(S.sheet, false, "Back closed the sheet first"); assert.equal(S.screen, "/sell/receipt");
+  trail.back(); await tick(); assert.equal(S.screen, "/sell");
+  trail.clear("staff_lock"); assert.equal(trail.canBack(), false);
+});

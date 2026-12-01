@@ -58,6 +58,9 @@ import type { SvLook, SvPlan } from "../../../ts/src/surveydesk.js";
 import { doorSamples, atDoor, checkInsView, checkersView, devicesView, eventsView, leaveView, peopleView, registerView, reportsView, shiftsView, visitorsView, wasThisYou } from "../../../ts/src/attenddesk.js";
 import type { AtLook, AtPlan, AtTier } from "../../../ts/src/attenddesk.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
+import { ScreenTrail, wireSystemBack } from "../../../ts/src/history.js";
+import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
+let TRAIL: ScreenTrail<Place> | null = null;   // Back and Forward (set up by startTrail once the app has drawn)
 import { quickCreateButton, quickCreateHtml, tabsHtml } from "../../../ts/src/appshell.js";
 import type { BarLook } from "../../../ts/src/appshell.js";
 import { NAV } from "../../../ts/src/navigation.generated.js";
@@ -211,7 +214,7 @@ const TILL = new StaffLock([
   { person: "m1", name: "Eric", role: "manager", pin: "2580" },
   { person: "o1", name: "Grace", role: "owner", pin: "4719" },
 ]);
-const GATE = new StaffGate(TILL, { t: (k, v) => t(k, v), icon: (id) => icon(id), device: "merchant-phone", online: () => online(), redraw: () => draw(),
+const GATE = new StaffGate(TILL, { t: (k, v) => t(k, v), icon: (id) => icon(id), device: "merchant-phone", online: () => online(), redraw: () => draw(), onLock: () => TRAIL?.clear("staff_lock"),
   emit: (type, payload, origin) => { emit(type, payload, origin ?? "device"); } });
 GATE.open = true;                                                   // only a shared staff till locks; the owner's own phone does not
 const staffTill = (): boolean => S.toggles.has("staff_till");
@@ -1849,7 +1852,37 @@ const DM = new DeviceMode(DEVICES, "smartphone");
  *  practice mode, key tones and vibration, the hardware helper and the delivery menu. */
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "pos.merchant_phone", "Phone", { short_side: 390, touch: true, camera: true, speaker: true, device_print: true }, "android"), (type, payload, origin) => { emit(type, payload, origin); });
 const KW = wireKit(KIT, { t, icon: (id, cls) => icon(id, cls), online: () => online(), redraw: () => draw() });
-function draw(): void { const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ drawScreen(); KW.after($("#app")); wireFields($("#app"), fieldCtx()); wireNotices($("#app")); }
+function draw(): void { const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ drawScreen(); KW.after($("#app")); wireFields($("#app"), fieldCtx()); wireNotices($("#app")); TRAIL?.seen(); }
+/** Back and Forward (NAVIGATION UPDATE 102): every place of the app has its address from the screen register; the shared
+ *  history part watches after each draw, and Back (the phone's edge swipe, Alt with the Left arrow, the panel's Back) puts the
+ *  earlier place back. Finished sales and sign-up leave no step to go back into; signing out or locking clears the trail. */
+const PLACE_KEYS = ["screen", "tab", "view", "sheet", "hub", "setting", "thread", "product", "selected", "svc"] as const;
+type Place = Pick<typeof S, (typeof PLACE_KEYS)[number]>;
+function placeAddress(): string {
+  if (S.screen === "phone" || S.screen === "code") return "/sign-in";
+  if (S.screen === "signup") return "/sign-up";
+  if (S.screen === "recover") return "/recover";
+  if (S.screen !== "app") return "";
+  const fill: Record<string, string> = { product_id: S.product, LOCNV: S.thread };
+  const path = screenPath(screenId());
+  return path.replace(/\/\{([A-Za-z_]+)\}/g, (_, k: string) => (fill[k] ? `/${fill[k]}` : ""));
+}
+const FLOWS: Record<string, string> = { "/sell/basket": "payment", "/sell/payment": "payment", "/sign-up": "sign_up", "/sign-in": "sign_in", "/recover": "recovery" };
+function startTrail(): void {
+  TRAIL = new ScreenTrail<Place>(HISTORY_RULES, {
+    address: placeAddress,
+    snapshot: () => Object.fromEntries(PLACE_KEYS.map((k) => [k, S[k]])) as Place,
+    restore: (c) => { Object.assign(S, c); draw(); },
+    view: () => ({ scroll: $("#app").scrollTop }),
+    putView: (v) => { const el = $("#app"); requestAnimationFrame(() => { el.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; }); },
+    flowOf: (a) => FLOWS[a.split("?")[0] ?? a] ?? null,
+    popup: () => (S.sheet ? "sheet" : null),
+    closePopup: () => { S.sheet = false; draw(); },
+  }, { device: "phone", keys: true });
+  wireSystemBack($("#display"), () => TRAIL?.back());
+  document.getElementById("hBack")?.addEventListener("click", () => TRAIL?.back());
+  document.getElementById("hFwd")?.addEventListener("click", () => TRAIL?.forward());
+}
 // Section 4C point 1: every phone field is the shared part (ts/src/fields.ts); its country starts on the device's country.
 const fieldState: Record<string, (d: string) => void> = { phoneIn: (d) => { S.phone = d; }, staffIn: (d) => { S.staffPhone = d; }, momoIn: (d) => { S.input = d; }, anumIn: (d) => { S.number = d; } };
 const cc = (id: string): string => S.phoneCc[id] ?? pack().code;
@@ -2091,7 +2124,7 @@ function act(a: string): void {
       case "switchrole": S.role = S.role === "owner" ? "manager" : S.role === "manager" ? "cashier" : "owner"; ($("#cRole") as HTMLSelectElement).value = S.role; draw(); return;
       case "theme": S.theme = S.theme === "dark" ? "light" : "dark"; ($("#cDark") as HTMLInputElement).checked = S.theme === "dark"; draw(); return;
       case "help": DSH.act("dsh:help"); return;
-      case "signout": S.screen = "phone"; S.code = ""; S.view = "main"; S.tab = "home"; draw(); return;
+      case "signout": S.screen = "phone"; S.code = ""; S.view = "main"; S.tab = "home"; draw(); TRAIL?.clear("sign_out"); return;   // Back never shows the app after sign-out
       // agent point
       case "svc": S.svc = pick(AGENT_ALL as readonly string[], v, "bills"); S.view = "svc"; S.req = ""; S.amount = ""; S.number = ""; draw(); return;
       case "agentsend": agentSend(); return;
@@ -2282,7 +2315,7 @@ function fit(): void {   // scale the whole device down on small screens, never 
 }
 
 (window as unknown as { __go: (id: string) => void }).__go = go;
-wire(); draw(); drawLog();
+wire(); draw(); startTrail(); drawLog();
 /** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
 watchNames(document.body, () => t);
 void NAME_INFO_KEYS;   // this page carries the one-line descriptions, so search and the name notes say what each product does

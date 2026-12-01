@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "abb194ae7c5bbaea0b4f86fa651349426ab507c8103ea07a5cd815406b11e8e0",
+ "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
  "texts": {
   "academy": "اڪيڊمي",
   "academy_hint": "مختصر سبق ان اسڪرين جي ڀرسان کلي ٿو جيڪا اهو سيکاري ٿو.",
@@ -238,6 +238,7 @@
   "key_left": "کاٻي",
   "key_ok": "ٺيڪ",
   "key_recall": "واپس آڻيو",
+  "key_reload": "ٻيهر لوڊ ڪريو",
   "key_right": "ساڄي",
   "key_up": "مٿي",
   "key_up_level": "هڪ سطح مٿي",
