@@ -167,5 +167,14 @@ class ExpensesAndProfit(unittest.TestCase):
         self.assertTrue(all(g["assumption"] for g in got.values()))
         self.assertNotIn("betting", R.ECO_ROWS)
 
+    def test_delivery_stream_is_separate_and_an_assumption(self):
+        # MARKETPLACE UPDATE (2026-12-01, blueprint 104.7): 10% of the fee on deliveries LynkOmni matched, its own stream outside
+        # the agreed totals until pilot data exists. The adoption mix and the average fee are ASSUMPTIONS.
+        got = {st: R.delivery_update(st) for st in R.STAGES}
+        self.assertEqual({st: (g["deliveries"], g["month"]) for st, g in got.items()},
+                         {"stage1": (9000, 473), "stage2": (750000, 45000), "stage3": (24000000, 1980000)})
+        self.assertTrue(all(g["assumption"] for g in got.values()))
+        self.assertNotIn("delivery_update", R.ECO_ROWS)
+
 if __name__ == "__main__":
     unittest.main()
