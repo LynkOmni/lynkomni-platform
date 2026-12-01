@@ -284,6 +284,11 @@
    "id": "history",
    "what": "Every place has its own address and every move is remembered through the one shared history part: Back and Forward by every means return exactly where the person was, never repeat a payment, refund, vote, signature or sign-up, never show a private page after sign-out or Lock, never hold a secret in an address, and shared devices clear history after each visit (owner, 2026-12-01, blueprint 102)",
    "enforced_by": "tests/test_history.py"
+  },
+  {
+   "id": "real_names",
+   "what": "Every person signs up with their legal name (a business its registered name), kept only in the PII vault and never in an event, search, public page, list, export to others, API, webhook or advert, and is shown to everyone else by the display name they chose with the @username; the legal name passes only through the gate for a use listed in catalog/ways-in.v1.json legal_name_uses, after the person is told, and every pass is listed in Where your legal name went (owner, 2026-12-01, blueprint 103)",
+   "enforced_by": "tests/test_real_names.py"
   }
  ],
  "not_applicable": {

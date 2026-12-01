@@ -204,6 +204,22 @@ class Voting:
         report["codes"] = codes
         return report
 
+    def add_account_voter(s, m, vid, ref, person, group=None, weight=1):
+        """A LynkOmni account on the roll of a vote that needs the legal name (a public or certified roll): the name comes only
+        through the gate (REAL NAME UPDATE 103), told first and listed in Where your legal name went. Returns the voter's code once."""
+        v = s._vote(m, vid)
+        s._need(v, "set_up")
+        if v["roll_locked"]:
+            raise ValueError("the roll is locked")
+        if any(x["ref"] == ref for x in v["roll"]):
+            raise ValueError("already on the roll")
+        name_ref = s.p.account.share_legal_name_ref(person, "vote_roll", m)
+        code = secrets.token_urlsafe(12)
+        v["roll"] = list(v["roll"]) + [{"ref": ref, "group": group, "weight": int(weight), "vault": {"name": name_ref}}]
+        s.votes.put(vid, v)
+        s.voters.put(f"{vid}|{_fp(code)}", {"ref": ref, "used": False})
+        return code
+
     def lock_roll(s, m, vid):
         v = s._vote(m, vid)
         s._need(v, "set_up")

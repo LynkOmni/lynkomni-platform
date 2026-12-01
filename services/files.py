@@ -231,7 +231,12 @@ class Files:
         rid = uuid7()
         refs, tokens = [], []
         for i, who in enumerate(signers, 1):
-            ref = "vault:" + s.p.vault.put(f"{rid}|{i}", "signer", who)
+            if isinstance(who, dict):   # a LynkOmni account signing: an identity-checked or qualified signature needs the legal name, only through the gate
+                if level == "simple":
+                    raise ValueError("a simple signature uses the signer's own sign-in, not their legal name")
+                ref = "vault:" + s.p.account.share_legal_name_ref(who["person"], "qualified_signature", m)
+            else:
+                ref = "vault:" + s.p.vault.put(f"{rid}|{i}", "signer", who)
             tok = secrets.token_urlsafe(24)
             s.tokens.put(_sha(tok.encode()), {"request": rid, "turn": i})
             refs.append(ref); tokens.append(tok)

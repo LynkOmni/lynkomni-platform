@@ -60,7 +60,11 @@ class PhoneOwner:
             self._save(r["lover"], person, activity, method, country, r["state"], now, payer if payer == "partner" else requester)
             return {"state": r["state"], "method": method, "lover": r["lover"], "payer": payer}
         number_ref = _vault(self._number_ref(person))
-        name_ref = _vault(business_ref if business else self._legal_ref(person))
+        if business:
+            name_ref = _vault(business_ref)
+        else:   # the legal name passes only through the gate (REAL NAME UPDATE 103): told first, listed in Where your legal name went
+            self.a.tell_legal_name_use(person, "phone_owner_check", country, now)
+            name_ref = _vault(self.a.legal_name_ref_for(person, "phone_owner_check", country, now))
         lover = self.a.ids.assign("VER", uuid.uuid4().hex)
         sent = self.partner.kyc_match(lover, number_ref, name_ref, country)
         if not sent.get("ok"):
@@ -129,8 +133,3 @@ class PhoneOwner:
             raise ValueError("the account has no confirmed phone number")
         return r[0]
 
-    def _legal_ref(self, person):
-        r = self.db.execute("select legal_ref from acct_signup where person=?", (person,)).fetchone()
-        if not r or not r[0]:
-            raise ValueError("the account has no legal name")
-        return r[0]

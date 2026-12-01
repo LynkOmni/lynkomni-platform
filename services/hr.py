@@ -57,8 +57,12 @@ class People:
             raise PermissionError("the staff limit of LynkHR Free is reached; Plus adds more")
         u = uuid7()
         sid = s.p.ids.assign("STF", u.replace("-", ""))
+        # a LynkOmni account joining as staff ({"person": ...}): the legal name comes only through the gate (REAL NAME UPDATE 103),
+        # told first and listed in Where your legal name went; otherwise the name the organisation typed from its own records
+        name_ref = (s.p.account.share_legal_name_ref(name["person"], "employment", m) if isinstance(name, dict)
+                    else s.p.vault.put(sid, "staff_name", name))
         s.staff.put(sid, {"merchant": m, "uuid": u, "kind": worker_kind, "start": start_date, "role": role, "manager": manager, "branch": branch,
-                          "department": department, "name_ref": s.p.vault.put(sid, "staff_name", name), "salary": salary, "hourly_minor": hourly_minor,
+                          "department": department, "name_ref": name_ref, "salary": salary, "hourly_minor": hourly_minor,
                           "special": {}, "skills": [], "documents": {}, "done": {"joining": [], "leaving": []}, "left": None,
                           "probation_end": H.probation_end(start_date)})
         s._emit(m, "StaffRecordCreated", {"staff_id": u, "worker_kind": worker_kind, "start_date": start_date})

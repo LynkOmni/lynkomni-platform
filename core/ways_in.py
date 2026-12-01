@@ -2,7 +2,7 @@
 points 3 and 5, master blueprint section 87): the rules only, read from catalog/ways-in.v1.json. The account service that
 uses them is identity/account.py; ts/src/waysin.ts is the TypeScript port and contract/vectors/ways-in.v1.json keeps the two
 the same (python3 tools/waysin_vectors.py after a change). LynkOmni has no passwords and uses no outside company here."""
-import json, os
+import json, os, re, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(ROOT, "catalog", "ways-in.v1.json"), encoding="utf-8") as f:
@@ -76,6 +76,65 @@ def legal_name_problem(name):
     if any(ch.isdecimal() for ch in n):
         return "no_digits"
     return None
+
+
+# ---- display names (REAL NAME UPDATE, blueprint 103) ---------------------------------------------------------------------
+DISPLAY = W["display_name"]
+LEGAL_USES = {u["id"]: u for u in W["legal_name_uses"]}
+_CONTACT = re.compile(r"\d[\d\s().-]{5,}\d|[^\s@]+@[^\s@]+\.[^\s@]+|https?://|www\.|\b[a-z0-9-]+\.(?:com|net|org|app|io)\b", re.I)
+
+
+def display_name_tidy(name):
+    """The display name as kept: exactly as typed, only runs of spaces made one and the ends trimmed."""
+    return " ".join((name or "").split())
+
+
+def display_name_problem(name, checked=()):
+    """None when a display name may be used, else why (catalog/ways-in.v1.json display_name refused). Any script is fine and
+    the name is kept as typed. checked: display names of accounts whose identity is checked, which nobody else may copy."""
+    n = display_name_tidy(name)
+    if len(n) < DISPLAY["min"]:
+        return "empty"
+    if len(n) > DISPLAY["max"]:
+        return "too_long"
+    if _CONTACT.search(n) or sum(ch.isdecimal() for ch in n) >= 7:
+        return "contact"
+    if not any(unicodedata.category(ch)[0] in "LN" for ch in n):
+        return "emoji_only"
+    from core import usernames as U
+    words = [w for w in re.split(r"[^\w]+", n.lower()) if w]
+    brand = {U.skeleton(w) for w in U.RESERVED if w.startswith(("lynk", "cruxomni"))}   # LynkOmni's own names
+    if U.skeleton("".join(words)) in U._RESERVED_SKELETONS or any(U.skeleton(w) in brand for w in words):
+        return "reserved"   # the whole name may not be a reserved username, and no word of it LynkOmni's own brand
+    if n.lower() in {display_name_tidy(c).lower() for c in checked}:
+        return "copies_checked"
+    return None
+
+
+def display_name_start(legal_name):
+    """What the display name box starts with: the given name (the first word of the legal name)."""
+    parts = (legal_name or "").split()
+    return parts[0] if parts else ""
+
+
+def display_change_allowed(changed_at, now):
+    """At most changes.max changes within changes.window_days (the first name chosen at sign-up does not count)."""
+    window = DISPLAY["changes"]["window_days"] * DAY
+    return sum(1 for t in changed_at if now - t < window) < DISPLAY["changes"]["max"]
+
+
+def was_called(history, now):
+    """The earlier display name shown as "was called" for was_called_days after a change; history is [(name, at)] oldest
+    first. None when there is nothing to show."""
+    if len(history) < 2:
+        return None
+    name, at = history[-1][0], history[-1][1]
+    return history[-2][0] if now - at < DISPLAY["was_called_days"] * DAY and history[-2][0] != name else None
+
+
+def legal_name_use(use):
+    """The registered use of the legal name (receiver and reason), or None: anything not listed is refused by the gate."""
+    return LEGAL_USES.get(use)
 
 
 def basic_phone_allows(act, has_email):

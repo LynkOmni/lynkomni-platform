@@ -2,6 +2,8 @@
  *  points 3 and 5): the rules of core/ways_in.py, checked against contract/vectors/ways-in.v1.json. The register comes from
  *  ts/src/waysin.generated.ts (tools/waysin_vectors.py). LynkOmni has no passwords and uses no outside company here. */
 import { WAYS_IN } from "./waysin.generated.js";
+import { RESERVED } from "./usernames.generated.js";
+import { skeleton } from "./usernames.js";
 
 const WI_HOUR = 3600, WI_DAY = 86400;
 interface Way { id: string; kind: string; strength: number }
@@ -173,3 +175,39 @@ export function ownerMatchValid(matchedAt: number | null, now: number, numberCha
   if (simChangedAt !== null && simChangedAt > matchedAt) return false;
   return now - matchedAt < WI_OWNER.match_valid_days * WI_DAY;
 }
+
+// ---- display names (REAL NAME UPDATE, blueprint 103; core/ways_in.py) ---------------------------------------------------
+interface DisplayRule { min: number; max: number; changes: { max: number; window_days: number }; was_called_days: number }
+const WI_DISPLAY = (WAYS_IN as unknown as { display_name: DisplayRule }).display_name;
+const WI_USES = (WAYS_IN as unknown as { legal_name_uses: readonly { id: string; receiver: string; reason: string; section: string }[] }).legal_name_uses;
+const WI_CONTACT = /\p{Nd}[\p{Nd}\s().-]{5,}\p{Nd}|[^\s@]+@[^\s@]+\.[^\s@]+|https?:\/\/|www\.|\b[a-z0-9-]+\.(?:com|net|org|app|io)\b/iu;
+const WI_RESERVED_SK = new Set([...RESERVED].map((w) => skeleton(w)));
+const WI_BRAND_SK = new Set([...RESERVED].filter((w) => w.startsWith("lynk") || w.startsWith("cruxomni")).map((w) => skeleton(w)));
+/** The display name as kept: exactly as typed, only runs of spaces made one and the ends trimmed. */
+export const displayNameTidy = (name: string): string => (name ?? "").split(/\s+/u).filter(Boolean).join(" ");
+/** null when a display name may be used, else why (the same as core/ways_in.py display_name_problem). */
+export function displayNameProblem(name: string, checked: readonly string[] = []): string | null {
+  const n = displayNameTidy(name), len = [...n].length;
+  if (len < WI_DISPLAY.min) return "empty";
+  if (len > WI_DISPLAY.max) return "too_long";
+  if (WI_CONTACT.test(n) || [...n].filter((c) => /\p{Nd}/u.test(c)).length >= 7) return "contact";
+  if (!/[\p{L}\p{N}]/u.test(n)) return "emoji_only";
+  const words = n.toLowerCase().split(/[^\p{L}\p{N}_]+/u).filter(Boolean);
+  if (WI_RESERVED_SK.has(skeleton(words.join(""))) || words.some((w) => WI_BRAND_SK.has(skeleton(w)))) return "reserved";
+  if (checked.some((c) => displayNameTidy(c).toLowerCase() === n.toLowerCase())) return "copies_checked";
+  return null;
+}
+/** What the display name box starts with: the given name (the first word of the legal name). */
+export const displayNameStart = (legal: string): string => (legal ?? "").split(/\s+/u).filter(Boolean)[0] ?? "";
+export function displayChangeAllowed(changedAt: readonly number[], now: number): boolean {
+  const win = WI_DISPLAY.changes.window_days * WI_DAY;
+  return changedAt.filter((t) => now - t < win).length < WI_DISPLAY.changes.max;
+}
+/** The earlier display name shown as "was called" for a while after a change; history oldest first. */
+export function wasCalled(history: readonly [string, number][], now: number): string | null {
+  if (history.length < 2) return null;
+  const [name, at] = history[history.length - 1]!, prev = history[history.length - 2]![0];
+  return now - at < WI_DISPLAY.was_called_days * WI_DAY && prev !== name ? prev : null;
+}
+/** The registered use of the legal name, or null: anything not listed is refused by the gate. */
+export const legalNameUse = (use: string): { id: string; receiver: string; reason: string; section: string } | null => WI_USES.find((u) => u.id === use) ?? null;

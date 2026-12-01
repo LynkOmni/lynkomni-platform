@@ -8,6 +8,7 @@
       "username",
       "age",
       "legal_name",
+      "display_name",
       "email",
       "email_code",
       "phone",
@@ -58,7 +59,12 @@
       "min": 2,
       "max": 100,
       "separate_from_display_name": true,
-      "business_gives": "registered_name"
+      "business_gives": "registered_name",
+      "rule": "Asked once as on the ID document (a business gives its registered name), kept only in the PII vault, never in an event, search, public page, list, export to others, API, webhook or advert, and read only through the gate for a use in legal_name_uses (REAL NAME UPDATE, blueprint 103).",
+      "change": {
+        "typo_fix_days": 7,
+        "otherwise": "the licensed partner's ID check or the company registry check; never support or LynkAssist"
+      }
     },
     "offline_says": "connect_to_create",
     "keeps_typed_when_offline": true,
@@ -72,6 +78,122 @@
     },
     "demo_without_email": "ask_at_next_sign_in"
   },
+  "display_name": {
+    "rule": "Everyone else sees the display name, always with the @username (a business: its trading name). It is kept exactly as typed, in any script, and never translated.",
+    "min": 1,
+    "max": 50,
+    "starts_with": "given_name",
+    "latin_spelling": "optional: a Latin spelling for people who cannot read the script; shown beside it, never instead",
+    "refused": [
+      "empty",
+      "too_long",
+      "contact",
+      "emoji_only",
+      "reserved",
+      "copies_checked"
+    ],
+    "contact": "no web address, email or phone number (7 or more digits in a row)",
+    "reserved_from": "contract/usernames.v1.json and the usernames register (core/usernames.py RESERVED): the whole name may not be a reserved username, and no word of it may be one of LynkOmni's own names (lynk..., cruxomni), read through the look-alike skeleton",
+    "copies_checked": "the display name of an account whose identity is checked cannot be taken by another account",
+    "changes": {
+      "max": 3,
+      "window_days": 30
+    },
+    "was_called_days": 14,
+    "old_names_kept_days": 365
+  },
+  "legal_name_uses": [
+    {
+      "id": "phone_owner_check",
+      "receiver": "mobile_network",
+      "reason": "law",
+      "section": "4C"
+    },
+    {
+      "id": "identity_check",
+      "receiver": "identity_partner",
+      "reason": "licensed_partner",
+      "section": "4C"
+    },
+    {
+      "id": "employment",
+      "receiver": "employer",
+      "reason": "law",
+      "section": "4B"
+    },
+    {
+      "id": "qualified_signature",
+      "receiver": "trust_service_partner",
+      "reason": "law",
+      "section": "4"
+    },
+    {
+      "id": "vote_roll",
+      "receiver": "election_body",
+      "reason": "law",
+      "section": "4"
+    },
+    {
+      "id": "payments",
+      "receiver": "payment_partner",
+      "reason": "licensed_partner",
+      "section": "9"
+    },
+    {
+      "id": "cards",
+      "receiver": "card_issuer",
+      "reason": "licensed_partner",
+      "section": "9"
+    },
+    {
+      "id": "lending",
+      "receiver": "lender",
+      "reason": "licensed_partner",
+      "section": "9"
+    },
+    {
+      "id": "insurance",
+      "receiver": "insurer",
+      "reason": "licensed_partner",
+      "section": "9"
+    },
+    {
+      "id": "betting",
+      "receiver": "betting_operator",
+      "reason": "licensed_partner",
+      "section": "9"
+    },
+    {
+      "id": "exchange",
+      "receiver": "exchange_partner",
+      "reason": "licensed_partner",
+      "section": "9"
+    },
+    {
+      "id": "lease",
+      "receiver": "landlord",
+      "reason": "law",
+      "section": "9"
+    },
+    {
+      "id": "school_enrolment",
+      "receiver": "school",
+      "reason": "law",
+      "section": "9"
+    },
+    {
+      "id": "hire",
+      "receiver": "employer",
+      "reason": "law",
+      "section": "8"
+    },
+    {
+      "id": "legal_request",
+      "receiver": "authority",
+      "reason": "law",
+      "section": "12"
+    }
+  ],
   "basic_phone_sign_up": {
     "needs": [
       "phone",

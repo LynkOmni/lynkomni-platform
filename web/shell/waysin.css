@@ -45,3 +45,7 @@ ol.wy-list[dir="ltr"] { font-family: var(--font-mono, monospace); }
 .wy-via { display: flex; flex-direction: column; gap: 12px; }
 .wy-via-btn { display: flex; align-items: center; justify-content: center; gap: 10px; inline-size: 100%; }
 .wy-via-btn .ic { flex: none; }
+/* REAL NAME UPDATE 103: how others will see the display name, always with the @username */
+.wy-preview { margin: 0; padding: 10px 12px; border-radius: var(--radius-card); background: var(--bg-subtle); overflow-wrap: anywhere; }
+.wy-preview > span:first-child { color: var(--text-secondary); }
+.wy-preview .wy-handle { color: var(--text-secondary); unicode-bidi: isolate; }
