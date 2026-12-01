@@ -28,18 +28,38 @@ def build():
             raise SystemExit(f"sample {name}: the scanner says {[p['reason'] for p in got['problems']]}, expected {expect}")
         pics.append({"name": name, "kind": kind, "w": im.width, "h": im.height, "rgba_z": base64.b64encode(zlib.compress(raw, 9)).decode(), "expect": got})
     return {"version": 1, "description": "LynkOmni's own picture scanner and the size rules. core/picture_scan.py and core/branding.py are the reference.",
-            "pictures": pics,
-            "distance": [{"a": [a, b], "expect": P.distance(a, b)} for a, b in (("0000000000000000", "ffffffffffffffff"), ("f63d3fced6f4c262", "f63d3fced6f4c263"), ("8000000000000001", "0000000000000000"))],
+            "pictures": pics, **build_rules()}
+
+
+def build_rules():
+    return {"distance": [{"a": [a, b], "expect": P.distance(a, b)} for a, b in (("0000000000000000", "ffffffffffffffff"), ("f63d3fced6f4c262", "f63d3fced6f4c263"), ("8000000000000001", "0000000000000000"))],
             "picture_problems": [{"a": [k, w, h, s], "expect": BR.picture_problems(k, w, h, s)} for k, w, h, s in SIZES],
             "size_rules": {k: BR.size_rules(k) for k in BR.KINDS}}
 
 
+def check():
+    """The kept pictures are the test cases: their answers and every other case must still be what the reference says. The
+    pictures are not drawn again here (font drawing and squeezing differ a little between machines)."""
+    with open(OUT, encoding="utf-8") as f:
+        v = json.load(f)
+    bad = []
+    for p in v["pictures"]:
+        raw = zlib.decompress(base64.b64decode(p["rgba_z"]))
+        if P.scan(p["kind"], p["w"], p["h"], raw) != p["expect"]:
+            bad.append(p["name"])
+    fresh = build_rules()
+    for key in ("distance", "picture_problems", "size_rules"):
+        if v[key] != fresh[key]:
+            bad.append(key)
+    if bad:
+        sys.exit("out of date: contract/vectors/picture-scan.v1.json " + ", ".join(bad) + " (run python3 tools/picture_scan_vectors.py)")
+
+
 def main():
-    v = json.dumps(build(), indent=1, ensure_ascii=False, sort_keys=True) + "\n"
     if "--check" in sys.argv:
-        if not os.path.exists(OUT) or open(OUT, encoding="utf-8").read() != v:
-            sys.exit("out of date: contract/vectors/picture-scan.v1.json (run python3 tools/picture_scan_vectors.py)")
+        check()
         return
+    v = json.dumps(build(), indent=1, ensure_ascii=False, sort_keys=True) + "\n"
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(v)
     print("wrote", os.path.relpath(OUT, ROOT))
