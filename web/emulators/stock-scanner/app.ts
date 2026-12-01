@@ -1,6 +1,8 @@
 /** LynkStock handheld scanner (42 J build section 3): a rugged scanner with a trigger. Count (StockCounted), receive a supplier
  *  delivery (StockReceived) and adjust (StockAdjusted) by scanning, fully offline and queued; low and negative stock are shown
  *  with words, never by colour alone, and a negative level is a fact for the owner (the cloud flags it), never a block. */
+import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
+import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { qtyText } from "../../../ts/src/pos.js";
 import { layoutFor } from "../../../ts/src/interfaces.js";
 import { applyLayout, turnedShape } from "../../../ts/src/turn.js";
@@ -44,7 +46,7 @@ const ITEMS: Item[] = ([["p_rice", "6001", 24, 10], ["p_sugar", "6002", 6, 8], [
   .map(([name, barcode, lv, re]) => ({ id: newId(), name, barcode, level: lv * 1000, reorder: re * 1000 }));
 /** Touch or buttons (DEVICE 48.17.14): the registered hardware version decides; a button scanner works by its keys alone. */
 const DM = new DeviceMode(DEVICES, "handheld-scanner");
-const DEV = wireDevice(DM, { t, icon, screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => { S.cur = ""; draw(); }, redraw: () => draw(), rtl: () => document.getElementById("screen")?.dir === "rtl" });
+const DEV = wireDevice(DM, { t, icon, screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => { if (S.cur) { S.cur = ""; draw(); } else TRAIL?.back(); }, redraw: () => draw(), rtl: () => document.getElementById("screen")?.dir === "rtl" });
 const item = (): Item | undefined => ITEMS.find((i) => i.id === S.cur);
 const word = (i: Item): string => { const st = stockState(i.level, i.reorder); return st === "negative" ? t("negative_stock") : st === "low" ? t("low_stock") : ""; };
 
@@ -88,7 +90,13 @@ function screen(): string {
  *  practice mode, key tones and vibration, the hardware helper and the delivery menu. */
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "stock.scanner", "Scanner", { short_side: 360, touch: true, keys: true, camera: true, speaker: true, hardware: ["scanner"] }, "android"), (type, payload, origin) => { LOG.emit(type, payload, origin); });
 const KW = wireKit(KIT, { t, icon: (id) => icon(id), online: () => S.online, redraw: () => draw() });
-function draw(): void { drawScreen(); KW.after($("#screen")); }
+function draw(): void { drawScreen(); KW.after($("#screen")); if (!GATE.open) TRAIL?.clear("staff_lock"); else TRAIL?.seen(); }
+/** Back and Forward (NAVIGATION UPDATE 102): counting, receiving and removing are the scanner's places; Lock clears them. */
+let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
+function startTrail(): void {
+  TRAIL = deviceTrail(HISTORY_RULES, { where: () => (GATE.open ? { id: S.mode, path: S.mode === "count" ? "/stock/counts/new" : S.mode === "receive" ? "/stock/arrivals/new" : "/stock/removals/new" } : null),
+    state: S, keys: ["mode"], draw: () => draw(), scroll: () => $("#screen"), device: "phone" });
+}
 function drawScreen(): void { const el = $("#screen"); if (!el) return; DEV.draw(el);
   const turned = DM.touch() ? S.turn ?? "upright" : "upright"; document.querySelector(".gun")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8: the touch version turns
   applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
@@ -123,6 +131,6 @@ function main(): void {
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (GATE.tick()) draw(); }, 400);
   fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 420);
 }
-main();
+main(); startTrail();
 /** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
 watchNames(document.body, () => t);

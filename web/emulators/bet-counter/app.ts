@@ -5,6 +5,8 @@
  *  (refused slips are refunded in full); payouts, referrals and cancelling are online only. Two sides: the counter (workspace,
  *  /sell/betting) and the shop's Storefront betting page it manages (/external/betting). No country, currency or operator is
  *  written here: amounts are whole minor units of the chosen country's currency and the operators are sandbox samples. */
+import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
+import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import type { UserState } from "../../../ts/src/pos.js";
 import { noticeHtml, type Notice as Msg } from "../../../ts/src/errorbox.js";
 import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, panelChange, panelHtml, stateButtons } from "../../../ts/src/emulator.js";
@@ -353,11 +355,20 @@ function cancelBet(): void {
 
 /** Touch or buttons only (DEVICE 48.17.14): a counter without touch works with its arrows, OK and Back. */
 const DM = new DeviceMode(DEVICES, "smart-terminal");
-const DEV = wireDevice(DM, { t, icon: (id) => icon(id), screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => { act("go:home"); }, redraw: () => draw(), rtl: () => document.getElementById("screen")?.dir === "rtl" });
+const DEV = wireDevice(DM, { t, icon: (id) => icon(id), screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => { if (TRAIL?.canBack()) TRAIL.back(); else act("go:home"); }, redraw: () => draw(), rtl: () => document.getElementById("screen")?.dir === "rtl" });
 /** The device side of the Emulator Panel (ts/src/emkit.ts): connect request, disconnected and locked screens, practice mode, key tones and vibration. */
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "bet.counter", "Betting counter", { short_side: 420, touch: true, speaker: true }, "android"), (type, payload, origin) => { LOG.emit(type, payload, origin); });
 const KW = wireKit(KIT, { t, icon: (id) => icon(id), online: () => S.online, redraw: () => draw() });
-function draw(): void { drawScreen(); KW.after($("#screen")); }
+function draw(): void { drawScreen(); KW.after($("#screen")); if (S.view === "lock") TRAIL?.clear("staff_lock"); else TRAIL?.seen(); }
+/** Back and Forward (NAVIGATION UPDATE 102): every counter view is a step of the betting page (the Storefront page has its own
+ *  address); Back never leaves a payout while the operator's lock is on its way, and Lock clears the trail. */
+let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
+function startTrail(): void {
+  TRAIL = deviceTrail(HISTORY_RULES, {
+    where: () => (S.view === "lock" ? null : S.view === "storefront" ? { id: "betting_storefront", path: "/external/betting" } : { id: S.view, path: "/sell/betting", step: S.view === "home" ? undefined : S.view }),
+    state: S, keys: ["view"], draw: () => draw(), hold: () => S.lock === "sent", scroll: () => $("#screen"), device: "tablet",
+  });
+}
 function drawScreen(): void {
   const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); el.classList.toggle("lowlit", DSH.pictures);
   applyRoot(el, W); el.innerHTML = screen() + DSH.overlay();
@@ -512,6 +523,6 @@ function main(): void {
   }, 400);
   fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 460);
 }
-main();
+main(); startTrail();
 /** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
 watchNames(document.body, () => t);

@@ -766,6 +766,38 @@
    "main_menu": "00",
    "voice_back": "back"
   },
-  "max_entries": 50
+  "max_entries": 50,
+  "screens": {
+   "rule": "Every emulator is listed once: on_trail (it joins through ScreenTrail, deviceTrail or BrowserTrail and calls seen() after every draw), one_place (a page with no places to move between, with the reason) or due (what is still to join, with the step it joins in). tests/test_history.py checks it; build table 102.10 stays open while anything is due.",
+   "on_trail": [
+    "website",
+    "browser-frame",
+    "account-site",
+    "owner-web",
+    "merchant-phone",
+    "partner-hub",
+    "pos-terminal",
+    "counter-tablet",
+    "stock-scanner",
+    "rider-phone",
+    "kitchen-screen",
+    "bet-counter",
+    "lynk-kiosk",
+    "files-signing"
+   ],
+   "one_place": {
+    "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",
+    "queue-page": "One public page; its two tabs replace each other (moves.tab is replace), so nothing is behind it but the browser's own Back.",
+    "customer-display": "Faces the customer and follows the till's sale step by step; the customer never moves between places on it.",
+    "lynk-cdisplay": "Faces the customer and follows the counter; nothing on it moves between places.",
+    "lynk-dscreen": "A display screen showing called tickets; nobody taps it.",
+    "mesh-relay": "One status screen of the nearby relay; there are no places to move between."
+   },
+   "due": {
+    "survey-page": "Each question as a step of the survey page, from the shared survey part (ts/src/surveydesk.ts); NAVIGATION UPDATE section 5.",
+    "vcard-card": "The card details shown after the step-up check close on Back first, like any pop-up on a phone; NAVIGATION UPDATE section 5.",
+    "button-phone": "00 for the Main menu in every menu and the spoken word back, in core/channels.py, identity/basic_phone.py and their TypeScript ports; NAVIGATION UPDATE section 5."
+   }
+  }
  }
 }

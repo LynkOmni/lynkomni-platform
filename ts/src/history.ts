@@ -410,9 +410,13 @@ export class ScreenTrail<T> {
   private copies = new Map<string, T>();
   private restoring = false;
   private lastPopup: string | null = null;
+  /** Nothing real is behind yet (the trail began, or was cleared, on a lock or splash that is not a page): the first place
+   *  seen becomes the start, so Back never brings the lock screen back. */
+  private blank: boolean;
 
   constructor(readonly R: HistoryRules, readonly host: ScreenHost<T>, opts: { win?: WindowLike; device?: Device; keys?: boolean } = {}) {
     const start = host.address() || "/";
+    this.blank = !host.address();
     this.copies.set(start, host.snapshot());
     this.nav = new BrowserTrail(R, opts.win ?? new MemoryWindow(start), {
       show: (address, state, how) => this.show(address, state, how),
@@ -445,6 +449,7 @@ export class ScreenTrail<T> {
       this.lastPopup = pop;
     }
     const flowHere = t.here.flow, flowNew = this.host.flowOf?.(address) ?? null;
+    if (this.blank) { this.blank = false; this.copies.clear(); this.copies.set(address, this.host.snapshot()); this.nav.clear("next_pin", address); return; }   // the first place after a PIN starts the trail
     if (address === here) { this.copies.set(address, this.host.snapshot()); return; }
     if (flowHere && flowNew !== flowHere && this.R.done_replaces.includes(flowHere) && t.flowStart(flowHere) <= t.index && this.isEnd(address)) {
       this.copies.set(address, this.host.snapshot());
@@ -462,7 +467,39 @@ export class ScreenTrail<T> {
   canBack(): boolean { return this.nav.trail.canBack(); }
   canForward(): boolean { return this.nav.trail.canForward(); }
   /** Sign-out, Lock everything, a staff Lock, the end of a visit: nothing behind is left to go back to. */
-  clear(reason: string): void { const a = this.host.address() || "/"; this.copies.clear(); this.copies.set(a, this.host.snapshot()); this.nav.clear(reason, a); }
+  clear(reason: string): void { const a = this.host.address() || "/"; this.blank = !this.host.address(); this.copies.clear(); this.copies.set(a, this.host.snapshot()); this.nav.clear(reason, a); }
+}
+
+/** Where a device screen is: the same id and register path its panel reports; a step of one place carries ?step=<step>.
+ *  null for what is not a page (the staff PIN lock, a splash). */
+export interface DevicePlace { id: string; path: string; step?: string }
+
+/** A device emulator (a till, a counter tablet, a scanner, a kiosk...) on the shared history part: its addresses come from
+ *  the place its panel already reports (paths from the registers), the state keys that make a place are copied for Back,
+ *  and its own Back key goes back through the trail before it goes up. Call seen() at the end of every draw and clear()
+ *  on every staff Lock and at the end of each visit. */
+export function deviceTrail<T extends object>(R: HistoryRules, o: {
+  where: () => DevicePlace | null; state: T; keys: readonly (keyof T)[]; draw: () => void;
+  flows?: Record<string, string>; scroll?: () => HTMLElement | null;
+  popup?: () => string | null; closePopup?: () => void; device?: Device;
+  /** A focus screen that Back never leaves half done (a payment waiting for the provider): Back by any means stays put. */
+  hold?: () => boolean;
+}): ScreenTrail<Partial<T>> {
+  const address = (): string => {
+    const w = o.where();
+    if (!w) return "";
+    return w.step ? `${w.path}${w.path.includes("?") ? "&" : "?"}step=${encodeURIComponent(w.step)}` : w.path;
+  };
+  return new ScreenTrail<Partial<T>>(R, {
+    address,
+    snapshot: () => Object.fromEntries(o.keys.map((k) => [k, structuredClone(o.state[k])])) as Partial<T>,
+    restore: (c) => { Object.assign(o.state, c); o.draw(); },
+    view: () => ({ scroll: o.scroll?.()?.scrollTop ?? 0 }),
+    putView: (v) => { const el = o.scroll?.(); if (el) requestAnimationFrame(() => { el.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; }); },
+    flowOf: (a) => o.flows?.[a] ?? o.flows?.[a.split("?")[0] ?? a] ?? null,   // a whole address (with its step) first, then its path
+    popup: o.popup, closePopup: o.closePopup,
+    ...(o.hold ? { leaving: () => ({ screen: o.hold!() ? "payment" : null, dirty: false }), ask: () => Promise.resolve("stay") } : {}),
+  }, { device: o.device ?? "tablet", keys: true });
 }
 
 /** The phone's own Back gesture on an emulated phone screen: a swipe in from either side edge goes back, like the
