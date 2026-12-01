@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "9811f6d9747a42f09ef81215177e27f1688cd304b1ab0bcb9b0de7884791b0d1",
+ "source_sha256": "28031a129a905ec363d4f66252cc49868f55d7252e6a046f9edf3036aff5f4ca",
  "texts": {
   "account_menu": "帳戶",
   "action_add": "新增第一個",
@@ -74,7 +74,6 @@
   "bd_no_colour_in_logo": "你的標誌沒有明顯的顏色。請手動輸入一種。",
   "bd_not_colour": "這不是顏色代碼。請輸入 # 和六個字母或數字。",
   "bd_pick": "選擇顏色",
-  "bd_pictures_soon": "新增圖片的功能即將在你的國家推出。LynkOmni 預留圖和你的顏色已經可以使用。",
   "bd_preview": "預覽",
   "bd_preview_dark": "深色",
   "bd_preview_light": "淺色",

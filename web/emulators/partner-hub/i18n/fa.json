@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "3a9e333caa27d9a74070b680788e32df1c823c982a972143040631f2bc19ad44",
+ "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
  "texts": {
   "hub_act_add_keys": "کلیدها افزوده شد",
   "hub_act_approve": "تأیید شد",
@@ -151,8 +151,6 @@
   "hub_slot_mpesa": "کیف پول M-Pesa",
   "hub_slot_people_messaging": "پیامک برای LynkAttend، LynkQueue و LynkSurvey",
   "hub_slot_phone_owner_networks": "شبکه‌های موبایل برای بررسی صاحب شماره",
-  "hub_slot_picture_safety": "بررسی ایمنی تصاویر",
-  "hub_slot_picture_store": "نگهداری تصاویر",
   "hub_slot_pos_terminal_drivers": "درایورهای پایانه",
   "hub_slot_protection_partner": "شریک بیمه دارای مجوز",
   "hub_slot_qr": "پرداخت با QR",

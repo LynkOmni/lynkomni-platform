@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "3a9e333caa27d9a74070b680788e32df1c823c982a972143040631f2bc19ad44",
+ "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
  "texts": {
   "hub_act_add_keys": "Okhiye bangeziwe",
   "hub_act_approve": "Kuvunyiwe",
@@ -151,8 +151,6 @@
   "hub_slot_mpesa": "Isikhwama se-M-Pesa",
   "hub_slot_people_messaging": "Ama-SMS e-LynkAttend, i-LynkQueue ne-LynkSurvey",
   "hub_slot_phone_owner_networks": "Amanethiwekhi eselula okuhlola umnikazi wenombolo",
-  "hub_slot_picture_safety": "Ukuhlolwa kokuphepha kwezithombe",
-  "hub_slot_picture_store": "Isitoreji sezithombe",
   "hub_slot_pos_terminal_drivers": "Izishayeli zamatheminali",
   "hub_slot_protection_partner": "Uzakwethu womshwalense onelayisensi",
   "hub_slot_qr": "Izinkokhelo ze-QR",

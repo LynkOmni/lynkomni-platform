@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "3a9e333caa27d9a74070b680788e32df1c823c982a972143040631f2bc19ad44",
+ "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
  "texts": {
   "hub_act_add_keys": "چاٻيون شامل ٿيون",
   "hub_act_approve": "منظور ٿيو",
@@ -151,8 +151,6 @@
   "hub_slot_mpesa": "M-Pesa وارو بٽوو",
   "hub_slot_people_messaging": "LynkAttend، LynkQueue ۽ LynkSurvey لاءِ SMS",
   "hub_slot_phone_owner_networks": "نمبر جي مالڪ جي جاچ لاءِ موبائل نيٽ ورڪ",
-  "hub_slot_picture_safety": "تصويرن جي حفاظتي جانچ",
-  "hub_slot_picture_store": "تصويرن جو ذخيرو",
   "hub_slot_pos_terminal_drivers": "ٽرمينل ڊرائيور",
   "hub_slot_protection_partner": "لائسنس يافته انشورنس ڀائيوار",
   "hub_slot_qr": "QR ادائگيون",

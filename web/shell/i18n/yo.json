@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "9811f6d9747a42f09ef81215177e27f1688cd304b1ab0bcb9b0de7884791b0d1",
+ "source_sha256": "28031a129a905ec363d4f66252cc49868f55d7252e6a046f9edf3036aff5f4ca",
  "texts": {
   "account_menu": "Àkáǹtì",
   "action_add": "Ṣàfikún àkọ́kọ́",
@@ -74,7 +74,6 @@
   "bd_no_colour_in_logo": "Àmì rẹ kò ní àwọ̀ tó hàn kedere. Tẹ ọ̀kan.",
   "bd_not_colour": "Èyí kì í ṣe kóòdù àwọ̀. Tẹ # àti lẹ́tà tàbí nọ́mbà mẹ́fà.",
   "bd_pick": "Yan àwọ̀ kan",
-  "bd_pictures_soon": "Fífi àwòrán kún un ń bọ̀ sí orílẹ̀-èdè rẹ láìpẹ́. Àwọn àwòrán ìgbà díẹ̀ LynkOmni àti àwọn àwọ̀ rẹ ti ń ṣiṣẹ́ báyìí.",
   "bd_preview": "Àkọ́wò",
   "bd_preview_dark": "Òkùnkùn",
   "bd_preview_light": "Ìmọ́lẹ̀",

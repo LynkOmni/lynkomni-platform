@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "9811f6d9747a42f09ef81215177e27f1688cd304b1ab0bcb9b0de7884791b0d1",
+ "source_sha256": "28031a129a905ec363d4f66252cc49868f55d7252e6a046f9edf3036aff5f4ca",
  "texts": {
   "account_menu": "Akaunti",
   "action_add": "Ongeza ya kwanza",
@@ -74,7 +74,6 @@
   "bd_no_colour_in_logo": "Nembo yako haina rangi iliyo wazi. Andika moja.",
   "bd_not_colour": "Huu si msimbo wa rangi. Andika # na herufi au tarakimu sita.",
   "bd_pick": "Chagua rangi",
-  "bd_pictures_soon": "Kuongeza picha kunakuja nchini kwako hivi karibuni. Picha za muda za LynkOmni na rangi zako tayari zinafanya kazi.",
   "bd_preview": "Onyesho la awali",
   "bd_preview_dark": "Giza",
   "bd_preview_light": "Mwanga",

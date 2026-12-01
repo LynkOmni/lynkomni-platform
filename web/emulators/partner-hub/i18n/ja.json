@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "3a9e333caa27d9a74070b680788e32df1c823c982a972143040631f2bc19ad44",
+ "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
  "texts": {
   "hub_act_add_keys": "鍵を追加",
   "hub_act_approve": "承認済み",
@@ -151,8 +151,6 @@
   "hub_slot_mpesa": "M-Pesa ウォレット",
   "hub_slot_people_messaging": "LynkAttend・LynkQueue・LynkSurvey の SMS",
   "hub_slot_phone_owner_networks": "番号所有者確認のモバイル回線",
-  "hub_slot_picture_safety": "画像の安全チェック",
-  "hub_slot_picture_store": "画像の保存",
   "hub_slot_pos_terminal_drivers": "端末ドライバー",
   "hub_slot_protection_partner": "認可を受けた保険パートナー",
   "hub_slot_qr": "QR 決済",

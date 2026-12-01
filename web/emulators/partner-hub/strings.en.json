@@ -205,7 +205,5 @@
  "hub_widest": "Widest coverage",
  "role_partner_manager": "Partner manager",
  "role_security_reviewer": "Security reviewer",
- "role_support": "Support",
- "hub_slot_picture_store": "Picture storage",
- "hub_slot_picture_safety": "Picture safety scan"
+ "role_support": "Support"
 }

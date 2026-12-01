@@ -13,10 +13,9 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
             "chat_channels", "chat_calls", "pay_in_parts", "listing_sync", "outside_warehouses", "shop_plugins", "transport_bills", "government_fees",
             "betting", "phone_owner_match", "age_id_check",
             "travel_flights", "travel_stays", "travel_cars", "travel_activities", "travel_rail", "travel_esim", "travel_cover",
-            "travel_partner_pay", "pictures"]
-# PROFILE AND BRAND UPDATE (2026-12-01, master blueprint 106): "pictures" (profile pictures, logos, covers and product photos) needs the
-# picture store and the picture safety scan (services/images.py, ledger picture_store and picture_safety): nothing is shown before the
-# scan, so uploads stay off until both are signed in the country; initials, the designed defaults and brand colours work everywhere.
+            "travel_partner_pay"]
+# PROFILE AND BRAND UPDATE (owner 2026-12-01): pictures are LynkOmni's own work (its own storage and its own safety scan in
+# services/images.py), never a partner, so they are on in every country and are not a service here.
 # TRAVEL BOOKING (owner 2026-12-01, master blueprint 64.12): flights, stays, cars, activities, rail and bus, travel eSIMs and travel
 # cover inside LynkBooking each need their supplier, and every order LynkOmni approves needs the fraud partner; each stays off until
 # signed in the country (services/travel_partners.py). Money: the airline, hotel or supplier takes the traveller's card (option A);

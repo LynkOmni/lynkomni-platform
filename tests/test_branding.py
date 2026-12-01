@@ -131,10 +131,14 @@ class Intake(unittest.TestCase):
                     self.im.add("m1", kind, data)
                 self.assertEqual(e.exception.reason, why)
 
-    def test_uploads_wait_for_the_partners_in_a_country(self):
-        with self.assertRaises(I.PictureRefused) as e:
-            self.im.add("m1", "logo", png(256, 256), country="RW")
-        self.assertEqual(e.exception.reason, "coming_soon")
+    def test_pictures_need_no_partner_anywhere(self):
+        """Owner, 2026-12-01: pictures are LynkOmni's own work in every country (own storage and own scan), never a partner."""
+        from core import regions
+        import providers
+        self.assertNotIn("pictures", regions.SERVICES)
+        self.assertFalse([i for i in providers.items() if i["id"].startswith("picture")])
+        self.assertTrue({"picture_storage", "picture_safety_scan", "picture_processing"} <= {x["id"] for x in providers.registry()["later"]})
+        self.assertEqual(self.im.add("m1", "logo", png(256, 256))["state"], "confirmed")
 
     def test_brand_colours_and_where_they_show(self):
         out = self.im.set_colours("m1", "#ffd400", "#0A7D3B")

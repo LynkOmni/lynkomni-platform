@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "9811f6d9747a42f09ef81215177e27f1688cd304b1ab0bcb9b0de7884791b0d1",
+ "source_sha256": "28031a129a905ec363d4f66252cc49868f55d7252e6a046f9edf3036aff5f4ca",
  "texts": {
   "account_menu": "खाता",
   "action_add": "पहला जोड़ें",
@@ -74,7 +74,6 @@
   "bd_no_colour_in_logo": "आपके लोगो में कोई साफ़ रंग नहीं है। कोई रंग लिखें।",
   "bd_not_colour": "यह रंग कोड नहीं है। # और छह अक्षर या अंक लिखें।",
   "bd_pick": "रंग चुनें",
-  "bd_pictures_soon": "तस्वीरें जोड़ना जल्द ही आपके देश में आ रहा है। LynkOmni की अस्थायी तस्वीरें और आपके रंग अभी से काम करते हैं।",
   "bd_preview": "पूर्वावलोकन",
   "bd_preview_dark": "गहरा",
   "bd_preview_light": "हल्का",

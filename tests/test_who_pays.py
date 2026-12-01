@@ -11,7 +11,7 @@ class WhoPays(unittest.TestCase):
         reg = providers.registry()
         self.assertEqual(payer_problems(reg), [])
         own = {i["id"] for i in reg["items"] if i["who_pays"] == "lynkomni_own"}
-        self.assertLessEqual(own, {"edge_cdn", "mesh_relay", "logo_storage", "content_store", "picture_store", "fx_rates", "geo_lookup", "sms_otp"})
+        self.assertLessEqual(own, {"edge_cdn", "mesh_relay", "logo_storage", "content_store", "fx_rates", "geo_lookup", "sms_otp"})
         for i in reg["items"]:
             if i["kind"] in ("mobile_money", "bank_rail", "card_acquiring", "qr_rail", "identity", "checks", "voice", "post", "logistics", "biller"):
                 self.assertNotEqual(i["who_pays"], "lynkomni_own", i["id"])

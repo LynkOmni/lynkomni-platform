@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "3a9e333caa27d9a74070b680788e32df1c823c982a972143040631f2bc19ad44",
+ "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
  "texts": {
   "hub_act_add_keys": "Ключи добавлены",
   "hub_act_approve": "Одобрено",
@@ -151,8 +151,6 @@
   "hub_slot_mpesa": "Кошелёк M-Pesa",
   "hub_slot_people_messaging": "SMS для LynkAttend, LynkQueue и LynkSurvey",
   "hub_slot_phone_owner_networks": "Мобильные сети для проверки владельца номера",
-  "hub_slot_picture_safety": "Проверка безопасности изображений",
-  "hub_slot_picture_store": "Хранение изображений",
   "hub_slot_pos_terminal_drivers": "Драйверы терминалов",
   "hub_slot_protection_partner": "Лицензированный страховой партнёр",
   "hub_slot_qr": "Оплата по QR",

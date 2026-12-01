@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "9811f6d9747a42f09ef81215177e27f1688cd304b1ab0bcb9b0de7884791b0d1",
+ "source_sha256": "28031a129a905ec363d4f66252cc49868f55d7252e6a046f9edf3036aff5f4ca",
  "texts": {
   "account_menu": "Asusu",
   "action_add": "Ƙara na farko",
@@ -74,7 +74,6 @@
   "bd_no_colour_in_logo": "Tambarinka ba shi da launi bayyananne. Rubuta ɗaya.",
   "bd_not_colour": "Wannan ba lambar launi ba ce. Rubuta # da haruffa ko lambobi shida.",
   "bd_pick": "Zaɓi launi",
-  "bd_pictures_soon": "Ƙara hotuna yana zuwa ƙasarka nan ba da jimawa ba. Hotunan wucin gadi na LynkOmni da launukanka sun riga sun yi aiki.",
   "bd_preview": "Samfoti",
   "bd_preview_dark": "Duhu",
   "bd_preview_light": "Haske",

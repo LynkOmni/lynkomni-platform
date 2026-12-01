@@ -7,7 +7,7 @@ Every profile picture, logo, cover photo and product photo comes in here, on eve
 - location, camera and comment data are removed here, byte by byte, before anything is kept;
 - the kept part is the crop the person chose (core/branding.py crop_box), resized into the kind's sizes and kept as WebP by the
   picture processor (providers ledger later item picture_processing; the sandbox keeps the cleaned original);
-- nothing shows until the picture safety scan says it is clean (ledger item picture_safety); a held picture waits for a person
+- nothing shows until LynkOmni's own safety scan says it is clean (providers ledger later item picture_safety_scan); a held picture waits for a person
   (staff review, section 12) and a refused one is deleted;
 - every public picture can be reported; pictures are never used to recognise a face.
 Events carry the picture's id, kind and fingerprint only, never its bytes or a description's words (contract version 22; a
@@ -135,7 +135,7 @@ class PictureStore:
 
 class SandboxPictureStore(PictureStore):
     """SANDBOX: keeps pictures in memory. The real store keeps them in the person's data region and delivers them as images
-    (providers ledger picture_store)."""
+    (LynkOmni's own storage, providers ledger later item picture_storage)."""
     def __init__(self):
         self.files = {}
 
@@ -170,7 +170,7 @@ class PictureSafety:
 
 class SandboxPictureSafety(PictureSafety):
     """SANDBOX: answers clean so the screens can be tried, except for pictures given to hold or refuse in tests. The real
-    scan (ledger picture_safety) decides before any picture is shown to anyone else."""
+    scan on LynkOmni's own servers (ledger later item picture_safety_scan) decides before any picture is shown to anyone else."""
     def __init__(self, hold=(), refuse=()):
         self.hold, self.refuse = set(hold), set(refuse)
 
@@ -201,19 +201,10 @@ class Images:
         s.p.c.store.append(owner, "server", type_, payload)
 
     # -- adding ---------------------------------------------------------------------------------------------------------------------
-    @staticmethod
-    def available(country):
-        """Uploads are on in a country only once the picture store and the safety scan are signed there; until then screens show
-        "Coming to your country soon." and the designed defaults."""
-        from providers import ready
-        return ready("pictures", country)[0]
-
-    def add(s, owner, kind, data, for_id=None, zoom=100, x=50, y=50, visibility=None, country=None):
+    def add(s, owner, kind, data, for_id=None, zoom=100, x=50, y=50, visibility=None):
         """Checks, cleans, crops, sizes and scans a picture. Returns {"picture_id", "state"}: confirmed when it shows, accepted while
-        a person checks a held picture. Refused pictures raise PictureRefused and keep nothing. The cloud passes the owner's
-        country, so a real upload is refused until the partners are signed there; the sandbox and the emulators pass none."""
-        if country is not None and not s.available(country):
-            raise PictureRefused("coming_soon")
+        a person checks a held picture. Refused pictures raise PictureRefused and keep nothing. Pictures are LynkOmni's own work in
+        every country: no partner is needed."""
         if kind not in BR.KINDS:
             raise PictureRefused("unknown_kind")
         person = BR.KINDS[kind]["who"] == "person"

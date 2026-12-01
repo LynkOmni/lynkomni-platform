@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "3a9e333caa27d9a74070b680788e32df1c823c982a972143040631f2bc19ad44",
+ "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
  "texts": {
   "hub_act_add_keys": "أُضيفت المفاتيح",
   "hub_act_approve": "تمت الموافقة",
@@ -151,8 +151,6 @@
   "hub_slot_mpesa": "محفظة M-Pesa",
   "hub_slot_people_messaging": "رسائل نصية لـ LynkAttend وLynkQueue وLynkSurvey",
   "hub_slot_phone_owner_networks": "شبكات الهاتف للتحقق من صاحب الرقم",
-  "hub_slot_picture_safety": "فحص أمان الصور",
-  "hub_slot_picture_store": "تخزين الصور",
   "hub_slot_pos_terminal_drivers": "برامج تشغيل الأجهزة الطرفية",
   "hub_slot_protection_partner": "شريك تأمين مرخّص",
   "hub_slot_qr": "الدفع عبر QR",

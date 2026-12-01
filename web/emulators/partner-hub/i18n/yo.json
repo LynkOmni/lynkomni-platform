@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "3a9e333caa27d9a74070b680788e32df1c823c982a972143040631f2bc19ad44",
+ "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
  "texts": {
   "hub_act_add_keys": "A ti fi kọ́kọ́rọ́ kún un",
   "hub_act_approve": "A ti fọwọ́ sí i",
@@ -151,8 +151,6 @@
   "hub_slot_mpesa": "Àpò M-Pesa",
   "hub_slot_people_messaging": "SMS fún LynkAttend, LynkQueue àti LynkSurvey",
   "hub_slot_phone_owner_networks": "Nẹ́tíwọ̀ọ̀kì fóònù fún àyẹ̀wò olónígbà nọ́ńbà",
-  "hub_slot_picture_safety": "Àyẹ̀wò ààbò àwòrán",
-  "hub_slot_picture_store": "Ibi ìpamọ́ àwòrán",
   "hub_slot_pos_terminal_drivers": "Àwọn awakọ̀ ẹ̀rọ ìsanwó",
   "hub_slot_protection_partner": "Alábàáṣiṣẹ́ ìdánilójú tó ní ìwé-àṣẹ",
   "hub_slot_qr": "Ìsanwó QR",

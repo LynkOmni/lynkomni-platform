@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "3a9e333caa27d9a74070b680788e32df1c823c982a972143040631f2bc19ad44",
+ "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
  "texts": {
   "hub_act_add_keys": "נוספו מפתחות",
   "hub_act_approve": "אושר",
@@ -151,8 +151,6 @@
   "hub_slot_mpesa": "ארנק M-Pesa",
   "hub_slot_people_messaging": "SMS עבור LynkAttend, LynkQueue ו-LynkSurvey",
   "hub_slot_phone_owner_networks": "רשתות סלולר לבדיקת בעל המספר",
-  "hub_slot_picture_safety": "בדיקת בטיחות לתמונות",
-  "hub_slot_picture_store": "אחסון תמונות",
   "hub_slot_pos_terminal_drivers": "מנהלי התקן למסופים",
   "hub_slot_protection_partner": "שותף ביטוח מורשה",
   "hub_slot_qr": "תשלומי QR",
