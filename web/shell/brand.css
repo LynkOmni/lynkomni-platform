@@ -58,10 +58,9 @@
 .bd-watermark { position: absolute; inset-block: 14%; inset-inline: 0; margin-inline: auto; block-size: 72%; aspect-ratio: 1; display: flex; color: var(--brand-ink); opacity: 0.18; }
 .bd-watermark svg { inline-size: 100%; block-size: 100%; }
 .bd-cover.bd-branded .bd-watermark { color: var(--brand-fill); opacity: 0.3; }
-.bd-av-wrap { position: relative; display: inline-flex; flex: none; }
+.bd-av-wrap { position: relative; display: inline-flex; flex: none; padding-block-end: 8px; padding-inline-end: 8px; }
 .bd-change { position: absolute; inset-block-end: 6px; inset-inline-end: 6px; display: inline-flex; align-items: center; gap: 4px; min-block-size: 32px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); background: var(--bg-surface); color: var(--text-primary); font-size: 13px; font-weight: 600; cursor: pointer; }
 .bd-change svg { inline-size: 16px; block-size: 16px; }
-.bd-av-wrap .bd-change { inset-block-end: -6px; inset-inline-end: -6px; padding: 0; inline-size: 32px; justify-content: center; }
-.bd-av-wrap .bd-change-word { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+.bd-av-wrap .bd-change { inset-block-end: 0; inset-inline-end: 0; padding: 0; inline-size: 32px; justify-content: center; }
 .bd-change:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .bd .ghost.inline, .bd .primary.inline { max-inline-size: 100%; white-space: normal; }
