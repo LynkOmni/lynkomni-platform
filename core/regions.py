@@ -11,7 +11,13 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
             "hr_checks", "tenant_screening", "exam_boards", "notary", "pensions", "deposit_protection", "rent_insurance", "property_listings",
             "job_listings", "employer_of_record", "employment_services",
             "chat_channels", "chat_calls", "pay_in_parts", "listing_sync", "outside_warehouses", "shop_plugins", "transport_bills", "government_fees",
-            "betting", "phone_owner_match", "age_id_check"]
+            "betting", "phone_owner_match", "age_id_check",
+            "travel_flights", "travel_stays", "travel_cars", "travel_activities", "travel_rail", "travel_esim", "travel_cover",
+            "travel_partner_pay"]
+# TRAVEL BOOKING (owner 2026-12-01, master blueprint 64.12): flights, stays, cars, activities, rail and bus, travel eSIMs and travel
+# cover inside LynkBooking each need their supplier, and every order LynkOmni approves needs the fraud partner; each stays off until
+# signed in the country (services/travel_partners.py). Money: the airline, hotel or supplier takes the traveller's card (option A);
+# where it cannot, "travel_partner_pay" (a licensed payment or travel partner that holds the money, option B). LynkOmni never holds it.
 # NEUTRAL AGE GATE (2026-11-26): "age_id_check" (the licensed identity partner that clears a wrong under-age answer at sign-up; the
 # person pays its fee, shown first) is off until a partner is signed in the country (services/age_partners.py).
 # SECTION 4C point 4 (2026-11-26): "phone_owner_match" (the mobile network's KYC Match and SIM Swap for the phone owner check) is off

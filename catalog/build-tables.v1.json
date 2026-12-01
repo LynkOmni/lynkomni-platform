@@ -102,6 +102,57 @@
    ]
   },
   {
+   "id": "64.12",
+   "update": "TRAVEL BOOKING UPDATE",
+   "blueprint_section": 64,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "Groundwork, brought forward at the owner's request (2026-12-01): the money decision (option A, the airline, hotel or supplier takes the traveller's card, with option B, a licensed partner holding the money, as backup; LynkOmni never holds customer funds); the travel services in core/regions.py, each off until its supplier is signed; the suppliers, the cover partner, the fraud partner and the money partner behind their interfaces with sandboxes (services/travel_partners.py: money route, contribution floor, confirmed only on the supplier's ticket or reference, refund_due when paid but not delivered); their ledger entries, the lawyer's and the phase-gate later items and the owner's actions",
+     "done": {
+      "5": "v0.138.0"
+     }
+    },
+    {
+     "sections": [
+      "8"
+     ],
+     "part": "Phase 1, core and flights: the travel booking core in LynkBooking (search, hold, order, ticket, change, cancel, refund) with a new contract version for its events (searched, held, ordered, ticket issued, refund due, refund received, refund paid; devices never write the supplier's or provider's answers) and an order id added only through core/ids.py (trips use LOTRP-); the flight supplier's real adapter beside the sandbox; fare badges from the fare rules (refundable, change fee, bags) and full prices from the first screen; checkout with the service fee through the payment engine; the ticketing watchdog and idempotent answers; daily reconciliation in LynkAcc; the trips page with the refund tracker; the fraud partner; the travel compliance register per country; booking.lynkomni.com/flight screens and the LynkBooking emulator in 38 languages on the shared history part (blueprint 102)",
+     "done": {}
+    },
+    {
+     "sections": [
+      "9"
+     ],
+     "part": "Phase 2, protection and payments: travel cover and refund protection through the licensed insurer (never pre-ticked, a named claims payer), local payment methods, instalments through the licensed lender, price alerts and the price-drop watch. Phase 3, trip building: stays and cars from the flight supplier, tours and activities, travel eSIMs on the one pay-a-provider flow (blueprint 85), one basket and one trips page, each sold as a separate booking with its own terms and the separate-booking notice. Phase 4, ground: rail and bus, airport transfers and LynkBooking Pass benefits for travel",
+     "done": {}
+    },
+    {
+     "sections": [
+      "11"
+     ],
+     "part": "Phase 4, growth: flight and price feeds for search and comparison sites, built from the registers",
+     "done": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "Phase 5, scale: a second flight supplier behind the same interface where the data shows a gap, business travel for LynkOmni Business and white-label for agencies through the Partner Hub",
+     "done": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "Phase 5 and going live: own IATA accreditation when the volume justifies it, the lawyer's country checks and suppliers switched on country by country, each phase only after the previous phase's gate (later travel_phase_gates)",
+     "done": {}
+    }
+   ]
+  },
+  {
    "id": "65.9",
    "update": "EXCHANGE UPDATE",
    "blueprint_section": 65,
