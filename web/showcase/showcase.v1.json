@@ -286,6 +286,14 @@
    "what": "The public website on a phone and in a computer's browser: the home page with the moving network of every product and sample screens on three devices, a page with a walkthrough for every product, pricing with the LynkSuite comparison, and Getting paid, in 38 languages, light or dark, with what search engines see for each page.",
    "try": "Scroll the home page; open a product and press Try it yourself, then Without internet; on Pricing choose Plus, Pro or Max to compare LynkSuite; open Getting paid to see Coming to your country soon with Notify me; turn on Dark screen and change the language.",
    "url": "https://claude.ai/artifact/6hMkFuCh1oNLT44g7CxXdv"
+  },
+  {
+   "id": "partner-hub",
+   "title": "Partner Hub Connect on a Staff Laptop (LynkPC)",
+   "section": 5,
+   "what": "LynkOmni's own staff screen for connecting providers: sign in with your own staff PIN, find who can provide a service in a country (widest coverage first, else the country's authority, else the reason for the gap), copy the ready request, add the keys to the secret store (never shown again), test in the provider's sandbox, record the signed contract, two different people approve going live, and unplug. Every step is in the audit log without a key; the Coverage tab shows every service and country pair.",
+   "try": "Type Ana's PIN 2468, press Connect on MTN MoMo Open API, paste any test key and save it, press Test in the sandbox, add a document reference, add and test a live key, approve, then Lock and sign in as Ben (1357) to give the second approval. Cleo (8024) may look but never act.",
+   "url": "https://claude.ai/artifact/MVyNp3gNDsEAEDyTDCu5Yx"
   }
  ]
 }

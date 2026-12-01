@@ -25,7 +25,8 @@
   "track-page": "A page a customer opens on their own phone.",
   "queue-page": "A page a customer opens on their own phone.",
   "survey-page": "A page a person opens on their own phone.",
-  "website": "The public website lynkomni.com, open to anyone in any browser; nothing to connect or count."
+  "website": "The public website lynkomni.com, open to anyone in any browser; nothing to connect or count.",
+  "partner-hub": "LynkOmni's own staff screen in a staff member's browser (staff.lynkomni.com/partner-hub/connect); never assigned to a business."
  },
  "no_panel_services": [
   "lynkacc",

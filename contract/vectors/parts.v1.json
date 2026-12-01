@@ -13931,6 +13931,17 @@
   },
   {
    "host": "staff.lynkomni.com",
+   "path": "/partner-hub/connect",
+   "trail": [
+    "/",
+    "/partner-hub",
+    "/partner-hub/connect"
+   ],
+   "up": "/partner-hub",
+   "siblings": []
+  },
+  {
+   "host": "staff.lynkomni.com",
    "path": "/automations",
    "trail": [
     "/",

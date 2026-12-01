@@ -566,7 +566,8 @@
    "lynk-dscreen": "LynkDScreen",
    "lynk-cdisplay": "LynkCDisplay",
    "queue-page": "LynkMobile",
-   "survey-page": "LynkMobile"
+   "survey-page": "LynkMobile",
+   "partner-hub": "LynkPC"
   }
  },
  "shapes": {

@@ -81,7 +81,7 @@ class TimeToSkeleton(unittest.TestCase):
              "owner-web": OWN, "browser-frame": SHELL, "account-site": SHELL, "website": OWN}
     # first screen is sign-in, with nothing to load: the POS terminal, the betting counter (v0.97.1), the rider phone and the stock scanner (v0.98.0), the signing tablet (v0.131.0) and the Business app wait on every screen after it (checked
     # by the fit guard with First open); the button phone and the mesh relay never wait (catalog/placeholders.v1.json waits)
-    NOT_HERE = {"pos-terminal", "bet-counter", "files-signing", "rider-phone", "stock-scanner", "merchant-phone", "button-phone", "mesh-relay"}
+    NOT_HERE = {"partner-hub", "pos-terminal", "bet-counter", "files-signing", "rider-phone", "stock-scanner", "merchant-phone", "button-phone", "mesh-relay"}
 
     def test_every_page_is_measured_or_says_why_not(self):
         built = {f[len("lynkomni-"):-len(".html")] for f in os.listdir(DIST) if f.startswith("lynkomni-") and f.endswith(".html")}

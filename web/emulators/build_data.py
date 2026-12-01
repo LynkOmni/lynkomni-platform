@@ -21,7 +21,7 @@ def svg(path):
 
 
 # Shared word packs: an emulator that imports the module carries the folder's words too (one translation, used everywhere).
-SHARED_WORDS = (("ts/src/shell.js", os.path.join("web", "shell")), ("ts/src/deviceshell.js", os.path.join("web", "shell")), ("ts/src/queuedesk.js", os.path.join("web", "shell")), ("ts/src/surveydesk.js", os.path.join("web", "shell")), ("ts/src/trackview.js", os.path.join("web", "tracking")), ("ts/src/emulator.js", os.path.join("web", "pos")), ("ts/src/ads.js", os.path.join("web", "pos")), ("ts/src/placeholder.js", os.path.join("web", "wait")), ("ts/src/sharedview.js", os.path.join("web", "shared")), ("ts/src/hints.js", os.path.join("web", "shell")), ("ts/src/footer.js", os.path.join("web", "footer")), ("ts/src/appshell.js", os.path.join("web", "navigation")), ("ts/src/chatview.js", os.path.join("web", "chat")), ("ts/src/assistview.js", os.path.join("web", "assist")), ("ts/src/officeview.js", os.path.join("web", "office")), ("ts/src/workview.js", os.path.join("web", "work")), ("ts/src/waysview.js", os.path.join("web", "waysin")), ("ts/src/fields.js", os.path.join("web", "fields")), ("ts/src/emailfield.js", os.path.join("web", "fields")), ("ts/src/surveydesk.js", os.path.join("web", "fields")))
+SHARED_WORDS = (("ts/src/shell.js", os.path.join("web", "shell")), ("ts/src/deviceshell.js", os.path.join("web", "shell")), ("ts/src/queuedesk.js", os.path.join("web", "shell")), ("ts/src/surveydesk.js", os.path.join("web", "shell")), ("ts/src/trackview.js", os.path.join("web", "tracking")), ("ts/src/emulator.js", os.path.join("web", "pos")), ("ts/src/ads.js", os.path.join("web", "pos")), ("ts/src/placeholder.js", os.path.join("web", "wait")), ("ts/src/sharedview.js", os.path.join("web", "shared")), ("ts/src/hints.js", os.path.join("web", "shell")), ("ts/src/footer.js", os.path.join("web", "footer")), ("ts/src/appshell.js", os.path.join("web", "navigation")), ("ts/src/chatview.js", os.path.join("web", "chat")), ("ts/src/assistview.js", os.path.join("web", "assist")), ("ts/src/officeview.js", os.path.join("web", "office")), ("ts/src/workview.js", os.path.join("web", "work")), ("ts/src/waysview.js", os.path.join("web", "waysin")), ("ts/src/fields.js", os.path.join("web", "fields")), ("ts/src/emailfield.js", os.path.join("web", "fields")), ("ts/src/surveydesk.js", os.path.join("web", "fields")), ("ts/src/partnerhub.js", os.path.join("web", "shell")))   # Partner Hub Connect shows the shell's staff PIN pad
 
 
 def uses_shell(emulator):
@@ -420,6 +420,47 @@ def site():
                      "pages": [{k: v for k, v in p.items() if k in ("url", "kind", "title_key", "description_key", "breadcrumb", "langs")} for p in pages if p["breadcrumb"][-1] in built]}}
 
 
+
+def _bare(url):
+    """A provider's address shown as text for staff to type into their own browser: the page never links to or loads it."""
+    return url.split("://", 1)[-1] if url else url
+
+
+def partner_hub():
+    """The Partner Hub Connect screen's directory (PROVIDER DIRECTORY UPDATE 105): every provider the screen may show, and for
+    every slot which countries each ordered list of providers covers (widest coverage first), else the country's authority,
+    else the gap's reason. Countries are packed as two-letter codes run together, values as provider positions; no key or price."""
+    import providers
+    from providers import directory as D, connect as K
+    d = D.directory()
+    packs = set(d["groups"]["ALL"]) | set(d["groups"]["NO_RESIDENTS"])
+    order = {p["id"]: i for i, p in enumerate(d["providers"])}
+    auths, slots = [], []
+    for sid, item in D.slots().items():
+        inv = {}
+        for c in sorted(packs):
+            if not providers.applies(item, c):
+                continue
+            cand = D.candidates(sid, c)
+            if cand:
+                v = ".".join(str(order[p["id"]]) for p in cand)
+            else:
+                a = D.authority(sid, c)
+                if a:
+                    name = a["name"] if isinstance(a, dict) else str(a)
+                    if name not in auths:
+                        auths.append(name)
+                    v = f"A{auths.index(name)}"
+                else:
+                    v = "G:" + D.gap_reason(sid, c)
+            inv.setdefault(v, []).append(c)
+        slots.append({"id": sid, "name": item["name"], "who_pays": item.get("who_pays", "user"), "needs": item.get("needed_from_provider", []),
+                      "cells": {k: "".join(v) for k, v in inv.items()}})
+    provs = [{"id": p["id"], "name": p["name"], "slots": p["slots"], "countries": len(D.countries_of(p)), "route": p["route"], "sandbox": p["sandbox"],
+              "cost": p["cost"], "signup": _bare(p.get("signup")), "docs": _bare(p["docs"]), "connector": p.get("connect"),
+              "keys": K.key_names(p["connect"]) if p.get("connect") else [], "ask": p["ask_for"]} for p in d["providers"]]
+    return {"partnerHub": {"providers": provs, "slots": slots, "authorities": auths, "tally": D.tally()}}
+
 def main(emulator):
     with open(os.path.join(ROOT, "design", "tokens.v1.json"), encoding="utf-8") as f:
         states = json.load(f)["states"]
@@ -456,6 +497,7 @@ def main(emulator):
         "fx": {k: float(v) for k, v in USD_RATES.items()},
         **(cards() if emulator == "vcard-card" else {}),
         **(site() if emulator == "website" else {}),
+        **(partner_hub() if emulator == "partner-hub" else {}),
         **({"automations": automations(3), "taxBp": tax_rates(), "autoSystem": auto_system()} if emulator == "owner-web" else {}),
         **({"planLimits": plan_limits(), "consentLinks": consent_links()} if emulator in ("owner-web", "merchant-phone") else {}),
         **({"assistLimits": assist_limits(), "taxBp": tax_rates()} if emulator == "merchant-phone" else {}),

@@ -562,6 +562,7 @@
  },
  "staff_paths": [
   "/partner-hub",
+  "/partner-hub/connect",
   "/automations",
   "/control-center",
   "/support",
