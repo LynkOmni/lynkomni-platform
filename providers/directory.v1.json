@@ -1,6 +1,11 @@
 {
  "version": 1,
  "description": "Every provider LynkOmni can connect, by slot and country (owner request 2026-12-01, master blueprint section 105). The companion of the provider ledger (providers/registry.v1.json): the ledger says what waits on a provider; this says who can provide it in each country, how they connect, where to request access and exactly what to ask for. Providers covering many countries come first. Who pays a provider follows the slot's who_pays in the ledger (LynkOmni never pays an outside bill for anyone); cost says only whether the provider charges at all. Read only through providers/directory.py; checked by python3 providers/check.py. Researched from each provider's public developer pages on 2026-12-01: coverage, routes and fields are confirmed again at contract, and a connection goes live only after its sandbox test, a signed contract and two staff approvals.",
+ "requester": {
+  "company": "CruxOmni Group",
+  "product": "LynkOmni",
+  "note": "Owner, 2026-12-01: requests to providers come from CruxOmni Group, the registered company, for its product LynkOmni. ts/src/partnerhub.ts REQUESTER must agree (contract/vectors/partnerhub.v1.json)."
+ },
  "researched": "2026-12-01",
  "values": {
   "how": [
