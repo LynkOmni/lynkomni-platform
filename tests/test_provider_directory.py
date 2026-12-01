@@ -250,3 +250,23 @@ class PartnerHub(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RequesterTest(unittest.TestCase):
+    """Owner, 2026-12-01: a request to a provider comes from CruxOmni Group, the registered company, for its product LynkOmni,
+    and the Python and TypeScript messages agree on who asks."""
+
+    def test_the_registered_company_asks_for_its_product(self):
+        import re
+        from providers import directory as D
+        who = D.directory()["requester"]
+        footer = open(os.path.join(ROOT, "ts", "src", "footer.ts"), encoding="utf-8").read()
+        self.assertIn(f"LynkOmni is a product of {who['company']}.", footer)
+        ts = open(os.path.join(ROOT, "ts", "src", "partnerhub.ts"), encoding="utf-8").read()
+        self.assertIn(f'REQUESTER = {{ company: "{who["company"]}", product: "{who["product"]}" }}', ts)
+        pid = D.directory()["providers"][0]["id"]
+        p = D.provider(pid); slot = p["slots"][0]; country = sorted(D.countries_of(p))[0]
+        msg = D.request_pack(pid, slot, country)["message"]
+        self.assertTrue(msg.startswith(f"Subject: {who['company']} integration request: {who['product']} with "))
+        self.assertIn(f"{who['company']} would like to connect its product {who['product']} to ", msg)
+        self.assertNotRegex(msg, re.compile(r"^We ", re.M))

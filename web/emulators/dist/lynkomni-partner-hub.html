@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Ez8gPtgWEhrgB0L0nP3kK68jqvyEvBJmbYdxABq+wJE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-QaN5GpClFkyj8mLotYhxVpFj1Bvkb6kG4xVWd7yLbP8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Partner Hub Connect on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own staff screen at staff.lynkomni.com/partner-hub/connect: find who can provide a service in a country, request access, add keys to the secret store, test in the sandbox, record the contract, two approvals, go live and unplug.">
@@ -5066,12 +5066,13 @@ function find(data, slot, country) {
         return { kind: "gap", reason: cell.slice(2) };
     return { kind: "providers", providers: cell.split(".").map((i) => data.providers[Number(i)]).filter((p) => !!p) };
 }
+const REQUESTER = { company: "CruxOmni Group", product: "LynkOmni" };
 function requestMessage(p, s, country) {
     const asks = [...new Set([...p.ask, ...s.needs])];
-    const c = country.toUpperCase();
-    const message = [`Subject: LynkOmni integration request: ${p.name} for ${s.name} (${c})`, "",
-        `LynkOmni would like to connect ${p.name} for ${s.name.toLowerCase()} in ${c}.`, "Please share:", ...asks.map((a) => `- ${a}`), "",
-        "We can provide our company registration, licences held by our partners, a security questionnaire and our webhook addresses."].join("\n");
+    const c = country.toUpperCase(), { company, product } = REQUESTER;
+    const message = [`Subject: ${company} integration request: ${product} with ${p.name} for ${s.name} (${c})`, "",
+        `${company} would like to connect its product ${product} to ${p.name} for ${s.name} in ${c}.`, "Please share:", ...asks.map((a) => `- ${a}`), "",
+        `${company} can provide its company registration, the licences held by its partners, a security questionnaire and its webhook addresses.`].join("\n");
     return { asks, message };
 }
 const secretRef = (provider, env, name, country) => `secret://providers/${country ? `${provider}/${country}` : provider}/${env}/${name}`;

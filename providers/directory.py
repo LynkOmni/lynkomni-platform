@@ -133,14 +133,15 @@ def request_pack(pid, slot, country):
         raise ValueError(f"{pid} does not cover {c}")
     route = directory()["routes"][p["route"]]
     asks = list(dict.fromkeys(p["ask_for"] + item.get("needed_from_provider", [])))
+    who = directory()["requester"]
     message = "\n".join([
-        f"Subject: LynkOmni integration request: {p['name']} for {item['name']} ({c})",
+        f"Subject: {who['company']} integration request: {who['product']} with {p['name']} for {item['name']} ({c})",
         "",
-        f"LynkOmni would like to connect {p['name']} for {item['name'].lower()} in {c}.",
+        f"{who['company']} would like to connect its product {who['product']} to {p['name']} for {item['name']} in {c}.",
         "Please share:",
         *[f"- {a}" for a in asks],
         "",
-        "We can provide our company registration, licences held by our partners, a security questionnaire and our webhook addresses.",
+        f"{who['company']} can provide its company registration, the licences held by its partners, a security questionnaire and its webhook addresses.",
     ])
     return {"provider": pid, "slot": slot, "country": c, "route": p["route"], "route_words": route, "signup": p.get("signup"),
             "docs": p["docs"], "sandbox": p["sandbox"], "ask_for": asks, "who_pays": item.get("who_pays"), "cost": p["cost"], "connector": p.get("connect"),

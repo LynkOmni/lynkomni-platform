@@ -43,12 +43,14 @@ export function find(data: HubData, slot: string, country: string): Found {
 
 /** The ready request to send to a provider, the same words as providers/directory.py request_pack: in English, the language of
  *  business with providers; it never carries a key, a person's name or a price. */
+/** Who asks: the registered company and its product (providers/directory.v1.json requester; owner, 2026-12-01). */
+export const REQUESTER = { company: "CruxOmni Group", product: "LynkOmni" } as const;
 export function requestMessage(p: HubProvider, s: HubSlot, country: string): { asks: string[]; message: string } {
   const asks = [...new Set([...p.ask, ...s.needs])];
-  const c = country.toUpperCase();
-  const message = [`Subject: LynkOmni integration request: ${p.name} for ${s.name} (${c})`, "",
-    `LynkOmni would like to connect ${p.name} for ${s.name.toLowerCase()} in ${c}.`, "Please share:", ...asks.map((a) => `- ${a}`), "",
-    "We can provide our company registration, licences held by our partners, a security questionnaire and our webhook addresses."].join("\n");
+  const c = country.toUpperCase(), { company, product } = REQUESTER;
+  const message = [`Subject: ${company} integration request: ${product} with ${p.name} for ${s.name} (${c})`, "",
+    `${company} would like to connect its product ${product} to ${p.name} for ${s.name} in ${c}.`, "Please share:", ...asks.map((a) => `- ${a}`), "",
+    `${company} can provide its company registration, the licences held by its partners, a security questionnaire and its webhook addresses.`].join("\n");
   return { asks, message };
 }
 

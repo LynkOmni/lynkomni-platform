@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.147.1 (2026-12-01)
+- Requests to providers come from CruxOmni Group (owner): the ready message in the Partner Hub now reads "CruxOmni Group would like to connect its product LynkOmni to (provider) for (service) in (country)", because the company is registered as CruxOmni Group, not LynkOmni; the subject and the closing line say the same. Service names keep their own capitals (no more "airtel money"). Who asks lives once in providers/directory.v1.json requester, with the TypeScript and the shared vectors agreeing.
+
 ## v0.146.1 (2026-12-01)
 - Pictures are LynkOmni's own work (owner): storage, the safety scan and resizing run on LynkOmni's own servers, never through a partner, so profile pictures, logos, covers and product photos work in every country from the start. The two partner slots for pictures were taken out of the provider ledger, the directory and the Partner Hub, and the Brand look page no longer says pictures are coming soon; LynkOmni's own storage, scan and resizing are listed as its own work before go-live (ledger later items picture_storage, picture_safety_scan, picture_processing).
 
