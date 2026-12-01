@@ -16,7 +16,7 @@ COVERED = ("lynkpos", "lynkstock", "lynkrewards", "lynkgrow", "lynkbooking", "ly
            "lynkvcard", "lynkexchange", "lynkchat", "lynkattend", "lynkqueue", "lynkhr", "lynkdev",   # Cards and Exchange, People, Build (v0.136.0)
            "lynkacc", "lynkinv", "lynkcrm", "lynkstat", "lynkops", "lynkproperty", "lynkfiles",   # Run the Office and the rest (v0.138.4)
            "lynkassist", "lynkmotion_land", "lynkmotion_sea", "lynkmotion_air", "lynktrace", "lynkguard", "lynksentry", "lynkcctv", "lynkgate",
-           "lynksurvey", "lynkvote", "lynkproject", "lynkschool", "lynkacademy", "lynkjobs")   # every product with features (v0.138.5)
+           "lynksurvey", "lynkvote", "lynkproject", "lynkschool", "lynkacademy", "lynkjobs")   # every product with features (v0.138.8)
 
 
 class PlanFeatures(unittest.TestCase):
@@ -29,7 +29,7 @@ class PlanFeatures(unittest.TestCase):
             self.assertIsNotNone(build_data.plan_features(fam), f"{fam}: a feature or word value has no words in web/plans")
 
     def test_every_product_is_covered(self):
-        """Every product with features shows what each plan gives (v0.138.5); the internal payment engines have no page."""
+        """Every product with features shows what each plan gives (v0.138.8); the internal payment engines have no page."""
         products = {f for f in billing.FAMILIES if f in billing.FEATURES}
         self.assertEqual(products - set(COVERED), set())
 
