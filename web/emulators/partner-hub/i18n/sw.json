@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
+ "source_sha256": "3a9e333caa27d9a74070b680788e32df1c823c982a972143040631f2bc19ad44",
  "texts": {
   "hub_act_add_keys": "Funguo zimeongezwa",
   "hub_act_approve": "Imeidhinishwa",
@@ -151,6 +151,8 @@
   "hub_slot_mpesa": "Pochi ya M-Pesa",
   "hub_slot_people_messaging": "SMS kwa LynkAttend, LynkQueue na LynkSurvey",
   "hub_slot_phone_owner_networks": "Mitandao ya simu kwa ukaguzi wa mmiliki wa namba",
+  "hub_slot_picture_safety": "Ukaguzi wa usalama wa picha",
+  "hub_slot_picture_store": "Hifadhi ya picha",
   "hub_slot_pos_terminal_drivers": "Viendeshi vya vituo",
   "hub_slot_protection_partner": "Mshirika wa bima mwenye leseni",
   "hub_slot_qr": "Malipo ya QR",

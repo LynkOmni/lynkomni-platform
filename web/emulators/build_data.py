@@ -209,7 +209,7 @@ HREF = {"LynkMotion": "/motion", "LynkTrace": "/tracking", "LynkGuard": "/guard"
 
 # The brand places the screens ask for (brand/surfaces.v1.json): each place lists its choices in order with the smallest
 # width each needs, so the screen picks by the room it has (ts/src/brand.ts markFor). Screens never name a logo file.
-BRAND_PLACES = ("app-top-bar", "web-header", "side-menu", "auth-onboarding", "customer-welcome", "web-footer", "email-header", "web-showcase")
+BRAND_PLACES = ("app-top-bar", "web-header", "side-menu", "auth-onboarding", "customer-welcome", "web-footer", "email-header", "web-showcase", "placeholder-picture", "placeholder-cover")   # the last two: the LynkOmni placeholders (one colour, PROFILE AND BRAND UPDATE)
 
 
 def brand_places():
@@ -217,7 +217,7 @@ def brand_places():
     for sid in BRAND_PLACES:
         s = brand.surface(sid)
         out[sid] = [{"asset": c["asset"], "minWidthPx": c.get("minWidthPx", 0),
-                     **{th: svg(brand.asset(c["asset"], th).path) for th in ("light", "dark")}} for c in s["choose"]]
+                     **{th: svg(brand.asset(c["asset"], "mono" if s.get("colour") == "mono" else th).path) for th in ("light", "dark")}} for c in s["choose"]]
     return out
 
 

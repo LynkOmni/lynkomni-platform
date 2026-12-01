@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
+ "source_sha256": "3a9e333caa27d9a74070b680788e32df1c823c982a972143040631f2bc19ad44",
  "texts": {
   "hub_act_add_keys": "שליסלען צוגעגעבן",
   "hub_act_approve": "באַשטעטיקט",
@@ -151,6 +151,8 @@
   "hub_slot_mpesa": "M-Pesa בייטל",
   "hub_slot_people_messaging": "SMS פֿאַר LynkAttend, LynkQueue און LynkSurvey",
   "hub_slot_phone_owner_networks": "מאָבילע נעצן צו קאָנטראָלירן דעם באַזיצער פֿון נומער",
+  "hub_slot_picture_safety": "זיכערהייט־קאָנטראָל פֿאַר בילדער",
+  "hub_slot_picture_store": "בילדער־אָפּהיט",
   "hub_slot_pos_terminal_drivers": "טערמינאַל דרײַווערס",
   "hub_slot_protection_partner": "ליצענצירטער פֿאַרזיכערונג שותף",
   "hub_slot_qr": "QR צאָלונגען",

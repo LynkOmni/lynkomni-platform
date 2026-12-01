@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
+ "source_sha256": "3a9e333caa27d9a74070b680788e32df1c823c982a972143040631f2bc19ad44",
  "texts": {
   "hub_act_add_keys": "Naidagdag ang mga key",
   "hub_act_approve": "Naaprubahan",
@@ -151,6 +151,8 @@
   "hub_slot_mpesa": "Wallet ng M-Pesa",
   "hub_slot_people_messaging": "Mga text para sa LynkAttend, LynkQueue at LynkSurvey",
   "hub_slot_phone_owner_networks": "Mga mobile network para sa pagsusuri ng may-ari ng numero",
+  "hub_slot_picture_safety": "Pagsusuri sa kaligtasan ng larawan",
+  "hub_slot_picture_store": "Imbakan ng larawan",
   "hub_slot_pos_terminal_drivers": "Mga driver ng terminal",
   "hub_slot_protection_partner": "Lisensyadong partner sa insurance",
   "hub_slot_qr": "Mga bayad sa QR",

@@ -15,28 +15,44 @@ type T = (k: string, v?: Record<string, string | number>) => string;
 const bdEsc = (s: string): string => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
 
 // ---- the shared parts ---------------------------------------------------------------------------------------------------------
-export interface AvatarOpts { name: string; src?: string | null; size?: "s" | "m" | "l"; shape?: "circle" | "square"; label?: string }
+/** The placeholder pictures (owner 2026-12-01, catalog/branding.v1.json placeholders): the person placeholder icon, the LynkOmni
+ *  emblem for a business (brand place placeholder-picture) and for a cover (placeholder-cover), and the Change icon. Each page sets
+ *  them once from the brand module (it alone draws LynkOmni's marks); without them the initials show. */
+export interface BrandPlaceholders { person: string; business: string; cover: string; edit: string }
+let BD_ART: BrandPlaceholders | null = null;
+export function setBrandPlaceholders(p: BrandPlaceholders): void { BD_ART = p; }
+const changeBtn = (act?: string, label?: string): string =>
+  act && label ? `<button class="bd-change" data-act="${bdEsc(act)}" aria-label="${bdEsc(label)}" title="${bdEsc(label)}">${BD_ART?.edit ?? ""}<span class="bd-change-word">${bdEsc(label)}</span></button>` : "";
+
+export interface AvatarOpts { name: string; src?: string | null; size?: "s" | "m" | "l"; shape?: "circle" | "square"; label?: string;
+  kind?: "person" | "business"; changeAct?: string; changeLabel?: string }
 /** A person's picture (a circle) or a business's logo (a rounded square). Without a picture, or for a viewer who may not see it,
- *  the initials from the display name show on the token colours. Only a picture carried in the page (data:) is ever drawn. */
+ *  the placeholder shows: the person placeholder, or the LynkOmni emblem for a business (the name is always written beside it).
+ *  The owner's own picture carries a Change button (changeAct). Only a picture carried in the page (data:) is ever drawn. */
 export function avatarHtml(o: AvatarOpts): string {
   const size = o.size ?? "m", shape = o.shape ?? "circle", label = o.label ?? o.name;
-  const cls = `bd-av bd-av-${size} bd-av-${shape}`;
-  if (o.src && o.src.startsWith("data:image/")) return `<span class="${cls}">${pictureHtml(o.src, label, "1 / 1")}</span>`;
-  return `<span class="${cls} bd-av-initials" role="img" aria-label="${bdEsc(label)}"><span aria-hidden="true" dir="auto">${bdEsc(initials(o.name))}</span></span>`;
+  const kind = o.kind ?? (shape === "square" ? "business" : "person");
+  const cls = `bd-av bd-av-${size} bd-av-${shape}`, edit = changeBtn(o.changeAct, o.changeLabel);
+  const wrap = (inner: string): string => (edit ? `<span class="bd-av-wrap">${inner}${edit}</span>` : inner);
+  if (o.src && o.src.startsWith("data:image/")) return wrap(`<span class="${cls}">${pictureHtml(o.src, label, "1 / 1")}</span>`);
+  const art = BD_ART ? (kind === "business" ? BD_ART.business : BD_ART.person) : "";
+  if (art) return wrap(`<span class="${cls} bd-av-ph bd-av-ph-${kind}" role="img" aria-label="${bdEsc(label)}"><span aria-hidden="true">${art}</span></span>`);
+  return wrap(`<span class="${cls} bd-av-initials" role="img" aria-label="${bdEsc(label)}"><span aria-hidden="true" dir="auto">${bdEsc(initials(o.name))}</span></span>`);
 }
 
-export interface CoverOpts { src?: string | null; alt: string; pal?: Palette | null; mode: Mode; safe?: boolean; crop?: "phone" | "computer"; zoom?: number }
-/** A business's cover photo, or the designed pattern in its brand colour (the LynkOmni neutral pattern without one). The outer
- *  edges stay clear of the name, logo and buttons (the safe area), shown as a dashed frame while the owner edits. */
+export interface CoverOpts { src?: string | null; alt: string; pal?: Palette | null; mode: Mode; safe?: boolean; crop?: "phone" | "computer"; zoom?: number; changeAct?: string; changeLabel?: string }
+/** A business's cover photo, or the placeholder cover: the designed pattern in its brand colour (the neutral tint without one) with
+ *  the LynkOmni emblem as a faint watermark. The outer edges stay clear of the name, logo and buttons (the safe area), shown as a
+ *  dashed frame while the owner edits; the owner's own cover carries a Change button (changeAct). */
 export function coverHtml(o: CoverOpts): string {
   const crop = o.crop ?? "computer";
   const ratio = (BRANDING.pictures.kinds.cover.crops as Record<string, readonly number[]>)[crop] ?? [3, 1];
   const vars = paletteVars(o.pal ?? null, o.mode);
   const z = Math.min(400, Math.max(100, o.zoom ?? 100));
-  const pic = o.src && o.src.startsWith("data:image/") ? pictureHtml(o.src, o.alt, `${ratio[0] ?? 3} / ${ratio[1] ?? 1}`) : `<span class="bd-pattern" aria-hidden="true"></span>`;
+  const pic = o.src && o.src.startsWith("data:image/") ? pictureHtml(o.src, o.alt, `${ratio[0] ?? 3} / ${ratio[1] ?? 1}`) : `<span class="bd-pattern" aria-hidden="true">${BD_ART ? `<span class="bd-watermark">${BD_ART.cover}</span>` : ""}</span>`;
   const s = BRANDING.pictures.kinds.cover.safe_area_pct;
   const safe = o.safe ? `<span class="bd-safe" aria-hidden="true" style="inset: ${s.block}% ${s.inline}%"></span>` : "";
-  return `<span class="bd-cover${o.pal ? " bd-branded" : ""}" role="img" aria-label="${bdEsc(o.alt)}" data-crop="${crop}" style="aspect-ratio: ${ratio[0] ?? 3} / ${ratio[1] ?? 1};--bd-zoom:${z / 100};${vars}">${pic}${safe}</span>`;
+  return `<span class="bd-cover${o.pal ? " bd-branded" : ""}" role="img" aria-label="${bdEsc(o.alt)}" data-crop="${crop}" style="aspect-ratio: ${ratio[0] ?? 3} / ${ratio[1] ?? 1};--bd-zoom:${z / 100};${vars}">${pic}${safe}${changeBtn(o.changeAct, o.changeLabel)}</span>`;
 }
 
 // ---- a first look at a picture on the device --------------------------------------------------------------------------------
@@ -93,8 +109,8 @@ function picCard(look: BrandLook, st: BrandState, kind: "logo" | "cover"): strin
   const k = BRANDING.pictures.kinds[kind];
   const rule = t(kind === "logo" ? "bd_logo_rule" : "bd_cover_rule", { min: k.min_side, kb: Math.floor(k.max_bytes / 1024) });
   const show = kind === "logo"
-    ? avatarHtml({ name: st.name, src: pic?.src ?? null, size: "l", shape: "square", label: t("bd_logo") })
-    : coverHtml({ src: pic?.src ?? null, alt: t("bd_cover"), pal: kept(st), mode: st.preview, safe: true, crop: st.crop, zoom: st.zoom });
+    ? avatarHtml({ name: st.name, src: pic?.src ?? null, size: "l", shape: "square", label: t("bd_logo"), kind: "business", ...(st.available ? { changeAct: "bd:pick:logo", changeLabel: t(pic ? "bd_change" : "bd_add") } : {}) })
+    : coverHtml({ src: pic?.src ?? null, alt: t("bd_cover"), pal: kept(st), mode: st.preview, safe: true, crop: st.crop, zoom: st.zoom, ...(st.available ? { changeAct: "bd:pick:cover", changeLabel: t(pic ? "bd_change" : "bd_add") } : {}) });
   const crops = kind === "cover" ? `<div class="bd-seg" role="group" aria-label="${bdEsc(t("bd_crop"))}">${(["phone", "computer"] as const).map((c) => `<button class="${look.btn.secondary}" data-act="bd:crop:${c}" aria-pressed="${st.crop === c}">${bdEsc(t(`bd_crop_${c}`))}</button>`).join("")}</div>`
     + `<p class="bd-note">${bdEsc(t("bd_safe_note"))}</p>` : "";
   const zoom = kind === "cover" && pic ? `<label class="bd-range"><span>${bdEsc(t("bd_zoom"))}</span><input type="range" min="100" max="400" step="10" value="${st.zoom}" data-in="bd:zoom" aria-valuetext="${st.zoom}%"></label>` : "";

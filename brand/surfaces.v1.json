@@ -718,6 +718,48 @@
    ],
    "colour": "mono",
    "note": "The casing of LynkOmni devices and their emulators (POS terminal, scanner). The emblem in one colour, like a maker's mark. Never a product name, never another maker's logo."
+  },
+  {
+   "id": "placeholder-picture",
+   "status": "live",
+   "kind": "web",
+   "offline": true,
+   "uses": [
+    {
+     "asset": "emblem",
+     "variants": [
+      "mono"
+     ]
+    }
+   ],
+   "choose": [
+    {
+     "asset": "emblem"
+    }
+   ],
+   "colour": "mono",
+   "note": "The placeholder a business shows until it adds its own logo or profile picture (owner request 2026-12-01, PROFILE AND BRAND UPDATE 106): the emblem in one colour on a muted tint, never the full logo, with the business's own name always written beside it as text, so it never reads as an official LynkOmni page; the owner sees Change on it."
+  },
+  {
+   "id": "placeholder-cover",
+   "status": "live",
+   "kind": "web",
+   "offline": true,
+   "uses": [
+    {
+     "asset": "emblem",
+     "variants": [
+      "mono"
+     ]
+    }
+   ],
+   "choose": [
+    {
+     "asset": "emblem"
+    }
+   ],
+   "colour": "mono",
+   "note": "The placeholder cover a business shows until it adds its own (owner request 2026-12-01): the emblem in one colour as a faint watermark over the designed pattern in the business's colour (or the neutral tint), never the full logo; the owner sees Change on it."
   }
  ]
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
+ "source_sha256": "3a9e333caa27d9a74070b680788e32df1c823c982a972143040631f2bc19ad44",
  "texts": {
   "hub_act_add_keys": "已添加密钥",
   "hub_act_approve": "已批准",
@@ -151,6 +151,8 @@
   "hub_slot_mpesa": "M-Pesa 钱包",
   "hub_slot_people_messaging": "LynkAttend、LynkQueue 和 LynkSurvey 的短信",
   "hub_slot_phone_owner_networks": "号码机主核验的移动网络",
+  "hub_slot_picture_safety": "图片安全检查",
+  "hub_slot_picture_store": "图片存储",
   "hub_slot_pos_terminal_drivers": "终端驱动程序",
   "hub_slot_protection_partner": "持牌保险合作方",
   "hub_slot_qr": "QR 支付",

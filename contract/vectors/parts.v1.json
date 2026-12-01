@@ -5864,6 +5864,7 @@
    "up": "/business/settings",
    "siblings": [
     "/business/settings/tips",
+    "/business/settings/brand",
     "/business/settings/consents",
     "/business/settings/test-copy",
     "/business/settings/forward-by-email",
@@ -5882,6 +5883,26 @@
    "up": "/business/settings",
    "siblings": [
     "/business/settings/data-sharing",
+    "/business/settings/brand",
+    "/business/settings/consents",
+    "/business/settings/test-copy",
+    "/business/settings/forward-by-email",
+    "/business/settings/message-wording"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/settings/brand",
+   "trail": [
+    "/",
+    "/business",
+    "/business/settings",
+    "/business/settings/brand"
+   ],
+   "up": "/business/settings",
+   "siblings": [
+    "/business/settings/data-sharing",
+    "/business/settings/tips",
     "/business/settings/consents",
     "/business/settings/test-copy",
     "/business/settings/forward-by-email",
@@ -11763,6 +11784,7 @@
    "siblings": [
     "/business/settings/data-sharing",
     "/business/settings/tips",
+    "/business/settings/brand",
     "/business/settings/test-copy",
     "/business/settings/forward-by-email",
     "/business/settings/message-wording"
@@ -11798,6 +11820,7 @@
    "siblings": [
     "/business/settings/data-sharing",
     "/business/settings/tips",
+    "/business/settings/brand",
     "/business/settings/consents",
     "/business/settings/forward-by-email",
     "/business/settings/message-wording"
@@ -12034,6 +12057,7 @@
    "siblings": [
     "/business/settings/data-sharing",
     "/business/settings/tips",
+    "/business/settings/brand",
     "/business/settings/consents",
     "/business/settings/test-copy",
     "/business/settings/message-wording"
@@ -12069,6 +12093,7 @@
    "siblings": [
     "/business/settings/data-sharing",
     "/business/settings/tips",
+    "/business/settings/brand",
     "/business/settings/consents",
     "/business/settings/test-copy",
     "/business/settings/forward-by-email"

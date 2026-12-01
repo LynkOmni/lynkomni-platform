@@ -14,7 +14,7 @@ import { phoneFieldHtml, wireFields, countryNamer, phoneValue, phoneDisplay, typ
 import { codeFieldHtml, resendWait, asciiDigits } from "../../../ts/src/codefield.js";
 import { signUpHtml, signInHtml, recoverHtml, lostPhoneHtml, waysStart, waysAct, waysInput, waysTyped } from "../../../ts/src/waysview.js";
 import type { WaysLook } from "../../../ts/src/waysview.js";
-import { avatarHtml, brandSettingsHtml, brandStart, brandAct, brandInput, brandPicture, brandColourFrom } from "../../../ts/src/brandview.js";
+import { avatarHtml, setBrandPlaceholders, brandSettingsHtml, brandStart, brandAct, brandInput, brandPicture, brandColourFrom } from "../../../ts/src/brandview.js";
 import type { BrandPic } from "../../../ts/src/brandview.js";
 import { tokens } from "../../../ts/src/tokens.js";
 import { palette } from "../../../ts/src/branding.js";
@@ -36,7 +36,7 @@ import { AGENT_SERVICES, COLLECTION_KINDS, FINANCE_PRODUCTS, combinedLimits, com
 import type { AgentState, Limits } from "../../../ts/src/agent.js";
 import { TEST_LANGS, esc, newId, pick, pseudo, publicId, randomBelow, randomBytes } from "../../../ts/src/emulator.js";
 import { ADS } from "../../../ts/src/ads.generated.js";
-import { brandMark } from "../../../ts/src/brand.js";
+import { brandMark, markFor } from "../../../ts/src/brand.js";
 import { shortFooterHtml } from "../../../ts/src/footer.js";
 import { check, handleFieldHtml, HANDLE_LABEL } from "../../../ts/src/usernames.js";
 import { kitchenOutput, mayOpenTable, restaurantLimits } from "../../../ts/src/restaurant.js";
@@ -825,7 +825,7 @@ function topBar(title: string, back?: string): string {
   return `<div class="top${focus ? " focus" : ""}">${back ? `<button class="iconbtn back" data-act="${back}" aria-label="${esc(t("back"))}">${icon("ui-arrow-left")}</button>` : `${brandMark(DATA.brand.places, "app-top-bar", S.theme === "dark", "logo")}`}
     <h1>${esc(title)}</h1>${focus ? "" : DSH.helpButton() + quickCreateButton(NAV, barLook(), { role: S.role, screen: screenId(), act: "qc" })}<button class="netchip${off ? " off" : ""}" data-act="sheet" aria-label="${esc(t(off ? "offline" : "online"))}. ${esc(t("sync"))}${p.count ? ` · ${p.count}` : ""}">${icon(off ? "ui-offline" : "ui-sync")}${p.count ? `<span class="count">${p.count}</span>` : ""}</button>
     ${focus ? "" : `<button class="iconbtn bell" data-act="view:notifications" aria-label="${esc(t("notifications"))}${n ? ` (${n})` : ""}">${icon("ui-bell")}${n ? `<span class="dot">${n}</span>` : ""}</button>
-    <button class="iconbtn avatarbtn" data-act="view:account" aria-label="${esc(t("account"))}"><span class="initials" aria-hidden="true">${esc(initials)}</span></button>`}</div>${focus ? "" : DSH.crumbs(S.size === "phone" || S.size === "side")}`;
+    <button class="iconbtn avatarbtn" data-act="view:account" aria-label="${esc(t("account"))}">${avatarHtml({ name: initials, size: "s", kind: "person", label: t("account") })}</button>`}</div>${focus ? "" : DSH.crumbs(S.size === "phone" || S.size === "side")}`;
 }
 const TAB_ICON: Record<string, string> = { home: "ui-home", sell: "ui-cart", stock: "product-stock", chats: "product-chat", business: "product-dash", services: "ui-grid", float: "ui-float",
   invoices: "ui-receipt", customers: "ui-user", tables: "ui-grid", kitchen: "ui-receipt", books: "ui-doc" };
@@ -1331,6 +1331,9 @@ function driverScreen(): string {
 }
 // ---- Brand settings (PROFILE AND BRAND UPDATE 106, build table 106.9 section 5): logo, cover, colours and a live preview ---------
 const BS = brandStart("");
+/** The placeholder pictures (owner 2026-12-01): the person placeholder, LynkOmni's emblem for a business and its cover, from the brand module. */
+setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: markFor(DATA.brand.places, "placeholder-picture", false).svg,
+  cover: markFor(DATA.brand.places, "placeholder-cover", false).svg, edit: DATA.icons["ui-edit"] ?? "" });
 let bdPreviewPicked = false;   // the preview starts in the app's own theme until the owner picks one
 const bdLook = () => ({ t, icon: (id: string) => icon(id), btn: { primary: "primary inline", secondary: "ghost inline" } });
 /** A labelled sample picture drawn here from the design tokens (never stock or web art), so the page can be tried without a file. */
@@ -1360,6 +1363,7 @@ function bdAct(a: string): void {
     img.src = src; return;
   }
   if (a.startsWith("bd:preview:")) bdPreviewPicked = true;
+  if (a === "bd:pick:logo" || a === "bd:pick:cover") { document.getElementById(`bdFile${a.slice(8)}`)?.click(); return; }   // Change on the picture opens the file picker
   const r = brandAct(BS, a, bdSample);
   if (r.record) {
     const p = palette(r.record.main), q = palette(r.record.second);
@@ -1635,7 +1639,7 @@ function settingScreen(id: string): string {
     : id === "connected_apps" ? `<p class="info">${esc(t("st_no_apps"))}</p>`
     : id === "ad_categories" ? adSettings(sw, owner)
     : id === "taxes" ? `<ul class="list card">${row(t("st_tax_rate"), t("from_country_pack"))}${sw("prices_include_tax")}</ul><p class="sub">${esc(t("not_tax"))}</p>`
-    : id === "business_profile" ? `<ul class="list card">${row(t("st_shop_name"), shop())}${row(t("st_business_type"), t("type_" + S.btype))}${row(t("st_address"), t("not_set"))}<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(t("st_logo"))}</span><span class="ph-logo-row">${BS.logo ? avatarHtml({ name: shop(), src: BS.logo.src, size: "m", shape: "square", label: t("st_logo") }) : logoInitialsHtml(shop(), t)}</span><span class="sub">${esc(t("logo_rule"))}</span></span><button class="ghost small" data-act="view:brand">${esc(t("bd_title"))}</button></div></li></ul>`
+    : id === "business_profile" ? `<ul class="list card">${row(t("st_shop_name"), shop())}${row(t("st_business_type"), t("type_" + S.btype))}${row(t("st_address"), t("not_set"))}<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(t("st_logo"))}</span><span class="ph-logo-row">${BS.logo && BS.logo.state && BS.logo.state !== "confirmed" ? logoInitialsHtml(shop(), t) : avatarHtml({ name: shop(), src: BS.logo?.src ?? null, size: "m", shape: "square", label: t("st_logo"), changeAct: "view:brand", changeLabel: t("bd_change") })}</span><span class="sub">${esc(t("logo_rule"))}</span></span><button class="ghost small" data-act="view:brand">${esc(t("bd_title"))}</button></div></li></ul>`
     : id === "data_privacy" ? `<ul class="list card">${row(t("st_export_data"), "", "exportfile")}${row(t("st_delete_business"), t("owner_only"))}</ul>`
     : `<ul class="list card">${items.map(sw).join("")}</ul>`;
   return `${topBar(t("it_" + id), "hub:settings")}<div class="body" data-setting="${id}">${fresh ? `<p class="info">${icon("ui-info")}<span>${esc(t("fresh_check"))}</span></p>` : ""}${owner ? "" : `<p class="info">${esc(t("owner_only"))}</p>`}${body}${flash()}</div>`;
@@ -1756,7 +1760,7 @@ function invoices(): string {
     <p class="sub">${esc(t("invoice_rules"))}</p><p class="sub">${esc(t("full_pages_web", { path: "/invoicing" }))}</p>${flash()}</div>`;
 }
 function customersTab(): string {
-  return `${topBar(ww("tab_customers"))}<div class="body"><ul class="list card">${CUSTOMERS.map((c) => `<li><div class="rowbtn static"><span class="avatar" aria-hidden="true">${esc(c.name.slice(0, 1))}</span><span class="main"><span class="nm">${esc(c.name)}</span><span class="sub">${esc(c.owes ? t("owes", { name: c.name, amount: money(c.owes) }) : t("owes_nothing"))}</span></span>
+  return `${topBar(ww("tab_customers"))}<div class="body"><ul class="list card">${CUSTOMERS.map((c) => `<li><div class="rowbtn static"><span class="avatar" aria-hidden="true">${icon("ui-user")}</span><span class="main"><span class="nm">${esc(c.name)}</span><span class="sub">${esc(c.owes ? t("owes", { name: c.name, amount: money(c.owes) }) : t("owes_nothing"))}</span></span>
     ${c.owes ? `<button class="ghost small" data-act="paidcredit:${c.id}">${esc(t("record_paid"))}</button>` : ""}</div></li>`).join("")}</ul>
     <p class="sub">${esc(t("credit_reminders"))}</p><p class="sub">${esc(t("full_pages_web", { path: "/crm" }))}</p>${flash()}</div>`;
 }

@@ -184,7 +184,7 @@ export interface InboxRow { id: string; name: string; last: string; at: number |
 export function inboxRowHtml(reg: ChatRegister, look: ChatLook, r: InboxRow, o: { online: boolean; act?: string; pinnedWord?: string }): string {
   const s = r.sign ? liveSign(reg, r.sign.sign, r.sign.author, { onlineBoth: o.online, reducedMotion: look.reducedMotion }) : null;
   const sub = s ? `<span class="sub ch-row-sign">${chEsc(look.t(s.words))}</span>` : `<span class="sub">${chEsc(r.last)}</span>`;
-  return `<li${r.support ? ' data-item="support_pinned"' : ""}><button class="rowbtn" data-act="${o.act ?? "thread"}:${chEsc(r.id)}"><span class="avatar" aria-hidden="true">${r.support ? look.icon("product-chat") : chEsc(r.name.slice(0, 1))}</span>
+  return `<li${r.support ? ' data-item="support_pinned"' : ""}><button class="rowbtn" data-act="${o.act ?? "thread"}:${chEsc(r.id)}"><span class="avatar" aria-hidden="true">${r.support ? look.icon("product-chat") : look.icon("ui-user")}</span>
     <span class="main"><span class="nm">${chEsc(r.name)}${r.support && o.pinnedWord ? ` · ${chEsc(o.pinnedWord)}` : ""}${r.side === "external" ? ` · ${chEsc(look.t("ch_side_word"))}` : ""}</span>${sub}</span>
     ${r.muted ? `<span class="ch-muted" aria-label="${chEsc(look.t("ch_muted"))}">${look.icon("ui-bell")}</span>` : ""}${r.unread ? `<span class="pill ok">${r.unread}</span>` : `<span class="sub">${chEsc(r.at !== null ? look.clock(r.at) : "")}</span>`}</button></li>`;
 }

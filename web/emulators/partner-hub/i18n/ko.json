@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
+ "source_sha256": "3a9e333caa27d9a74070b680788e32df1c823c982a972143040631f2bc19ad44",
  "texts": {
   "hub_act_add_keys": "키 추가됨",
   "hub_act_approve": "승인됨",
@@ -151,6 +151,8 @@
   "hub_slot_mpesa": "M-Pesa 지갑",
   "hub_slot_people_messaging": "LynkAttend, LynkQueue, LynkSurvey용 문자",
   "hub_slot_phone_owner_networks": "번호 소유자 확인용 이동통신망",
+  "hub_slot_picture_safety": "이미지 안전 검사",
+  "hub_slot_picture_store": "이미지 저장",
   "hub_slot_pos_terminal_drivers": "단말기 드라이버",
   "hub_slot_protection_partner": "허가받은 보험 파트너",
   "hub_slot_qr": "QR 결제",
