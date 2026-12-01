@@ -7,6 +7,8 @@
 // Cached content is always shown first; a skeleton is only for content the device has never had.
 
 /** The shapes a skeleton can take: one per page template and part. */
+import { keptValue, keepValue } from "./storage.js";
+
 export type SkeletonShape = "list" | "cards" | "record" | "form" | "table" | "chart" | "chat" | "tracker" | "tiles" | "media" | "text";
 export const SHAPES: readonly SkeletonShape[] = ["list", "cards", "record", "form", "table", "chart", "chat", "tracker", "tiles", "media", "text"];
 
@@ -169,9 +171,8 @@ export class PageWait {
 
 // ---- 83.7: fields that help while people type (applied by every page's wait step, so no screen can forget them) ----------
 const PH_SENSITIVE = 'input[type="password"], [data-sensitive], [autocomplete="one-time-code"]';
-const phStore = (): Storage | null => { try { return typeof localStorage === "undefined" ? null : localStorage; } catch { return null; } };
-const phReadList = (k: string): string[] => { try { const v = JSON.parse(phStore()?.getItem(k) ?? "[]"); return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string").slice(0, RECENT_MAX) : []; } catch { return []; } };
-const phWrite = (k: string, v: string | null): void => { try { const s = phStore(); if (!s) return; if (v === null) s.removeItem(k); else s.setItem(k, v); } catch { /* storage full or blocked: typing goes on */ } };
+const phReadList = (k: string): string[] => { try { const v = JSON.parse(keptValue(k) ?? "[]"); return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string").slice(0, RECENT_MAX) : []; } catch { return []; } };
+const phWrite = (k: string, v: string | null): void => keepValue(k, v);   // ts/src/storage.ts: registered keys only, written when idle
 /** How many recent searches a box keeps. */
 export const RECENT_MAX = 5;
 const phFormats = new Map<string, Intl.NumberFormat>();
@@ -223,7 +224,7 @@ function phDraft(el: HTMLInputElement | HTMLTextAreaElement, t: (k: string) => s
   if (el.value) return;
   if (phRestored.has(k)) { phWrite(k, null); return; }                // emptied by the screen after the first open: sent or thrown away
   phRestored.add(k);
-  let kept = ""; try { kept = phStore()?.getItem(k) ?? ""; } catch { kept = ""; }
+  const kept = keptValue(k) ?? "";
   if (!kept) return;
   el.value = kept;
   el.dispatchEvent(new Event("input", { bubbles: true }));                // the screen's own state takes the kept words

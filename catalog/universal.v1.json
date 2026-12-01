@@ -299,6 +299,11 @@
    "id": "picture_rules",
    "what": "Every picture upload shows its best, smallest and largest size, file size, shape and types first; a picture that breaks any rule (size, dimensions, shape, writing, watermark, code, frame, blank, dark, bright, blurry or a double) is refused with every reason and its fix, checked on the device and again in the cloud by LynkOmni's own scanner (owner, 2026-12-01)",
    "enforced_by": "tests/test_picture_scan.py, ts/test/picturescan.test.ts"
+  },
+  {
+   "id": "storage_register",
+   "what": "Everything a page or app keeps on a device is listed in catalog/storage.v1.json and kept only through ts/src/storage.ts; never third-party cookies, tracking pixels, fingerprinting or advertising cookies; public pages set no cookie; the one sign-in cookie is __Host-, Secure, HttpOnly, SameSite Lax (Strict on staff and partner doors) and under 200 bytes; Clear my settings never clears drafts, queued records or sign-in (owner, 2026-11-29, blueprint 99)",
+   "enforced_by": "tests/test_storage.py, tests/test_storage_browser.py, ts/test/storage.test.ts"
   }
  ],
  "not_applicable": {

@@ -16,7 +16,7 @@ const T: Record<string, Record<string, string>> = {
     social: "Follow Us", download: "Download", payments: "Payment Methods", pricing: "Pricing", merchants: "Merchants & Retail", suppliers: "Suppliers & Marketplace",  currency: "Currency & Crypto", cards: "Business Cards & Spend", entItem: "Enterprise", integrations: "Custom Integrations", partners: "Partner Program", agents: "Become an Agent",
     about: "About Us", leadership: "Leadership", careers: "Careers", newsroom: "Newsroom", investors: "Investors", contact: "Contact", how: "How It Works", trust: "Security & Trust", roadmap: "Roadmap",
     blog: "Blog", brand: "Brand Kit", help: "Help Center", vuln: "Report a Vulnerability",
-    appstore: "App Store", gplay: "Google Play", pwa: "Install Web App", terms: "Terms", privacy: "Privacy", cookies: "Cookies", compliance: "Compliance & Licenses", accessibility: "Accessibility",
+    appstore: "App Store", gplay: "Google Play", pwa: "Install Web App", terms: "Terms", privacy: "Privacy", cookies: "Cookies", privacy_choices: "Privacy choices", compliance: "Compliance & Licenses", accessibility: "Accessibility",
     language: "Language", region: "Region", tagline: "Run it all. Anywhere. Nonstop.", nlTitle: "Stay in the loop",
     individuals: "Individuals & Freelancers", companies: "Companies", organisations: "Organisations & Non-profits", logoHome: "LynkOmni home",
     move: "Move & Protect",
@@ -114,7 +114,7 @@ export function buildFooter(o: { now: Date; pack: Pack | null; lang: string; wor
     columns: columns(lang, o.words), social: [...SOCIAL], socialLinks: SOCIAL.map((id) => ({ id, href: SOCIAL_LINKS[id] })), download: [{ id: "appstore", label: t(lang, "appstore") }, { id: "gplay", label: t(lang, "gplay") }, { id: "pwa", label: t(lang, "pwa") }],
     payments: { title: t(lang, "payments"), marks: paymentMarks(o.pack), options: paymentOptions(o.pack).map((x) => ({ ...x, label: GENERIC_METHODS.includes(x.id) ? t(lang, `pm_${x.id}`) : x.label })) },
     labels: { language: t(lang, "language"), region: t(lang, "region"), social: t(lang, "social"), download: t(lang, "download"), topics: t(lang, "nlTopics"), footer: t(lang, "footerLabel"), home: t(lang, "logoHome") },
-    legal: { copyright: copyright(currentYear(o.now, tz)), links: [txt(lang, "terms", "terms", "/legal/terms"), txt(lang, "privacy", "privacy", "/legal/privacy"), txt(lang, "cookies", "cookies", "/legal/cookies"),
+    legal: { copyright: copyright(currentYear(o.now, tz)), links: [txt(lang, "terms", "terms", "/legal/terms"), txt(lang, "privacy", "privacy", "/legal/privacy"), txt(lang, "cookies", "cookies", "/legal/cookies"), txt(lang, "privacy_choices", "privacy_choices", "/legal/cookies#choices"),
       txt(lang, "compliance", "compliance", "/legal/compliance"), txt(lang, "accessibility", "accessibility", "/legal/accessibility")] },
   };
 }

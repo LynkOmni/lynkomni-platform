@@ -314,3 +314,10 @@
 
 /* Below the visible screen, the browser lays a part out only when it scrolls near (speed budget: a tap never lays out the whole page). */
 .ws-pgroup, .ws-figure, .pl-compare { content-visibility: auto; contain-intrinsic-size: auto 480px; }
+/* The Cookies page (COOKIE UPDATE 99): what LynkOmni never does, and the register's items by kind */
+.ws-never { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ws-never li { display: flex; gap: 10px; align-items: flex-start; color: var(--text-primary); overflow-wrap: anywhere; }
+.ws-never svg { flex: none; inline-size: 20px; block-size: 20px; color: var(--brand-ink); margin-block-start: 2px; }
+.ws-ck-none, .ws-ck-note { margin: 0; color: var(--text-secondary); overflow-wrap: anywhere; }
+.ws-cktable th[scope="row"] { font-weight: 600; }
+.ws-cktable td { font-weight: 400; font-variant-numeric: normal; }

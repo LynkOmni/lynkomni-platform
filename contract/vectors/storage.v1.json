@@ -1,0 +1,107 @@
+{
+ "clearable": [
+  "names_brackets",
+  "names_device",
+  "names_first",
+  "names_renamed",
+  "names_seen",
+  "names_welcomed",
+  "recent_searches",
+  "sounds"
+ ],
+ "description": "Which register item a kept key belongs to (core/storage.py is the reference).",
+ "item_for": [
+  {
+   "a": [
+    "local_storage",
+    "lynk.draft.chat"
+   ],
+   "expect": "draft"
+  },
+  {
+   "a": [
+    "local_storage",
+    "lynk.draft."
+   ],
+   "expect": "draft"
+  },
+  {
+   "a": [
+    "local_storage",
+    "lynk.drafts"
+   ],
+   "expect": null
+  },
+  {
+   "a": [
+    "local_storage",
+    "lynk.recent.stock"
+   ],
+   "expect": "recent_searches"
+  },
+  {
+   "a": [
+    "local_storage",
+    "lynkomni.names.v1"
+   ],
+   "expect": "names_first"
+  },
+  {
+   "a": [
+    "local_storage",
+    "lynkomni.names.v2"
+   ],
+   "expect": null
+  },
+  {
+   "a": [
+    "local_storage",
+    "lynkomni.sounds.v1"
+   ],
+   "expect": "sounds"
+  },
+  {
+   "a": [
+    "local_storage",
+    "theme"
+   ],
+   "expect": null
+  },
+  {
+   "a": [
+    "cookie",
+    "__Host-lynk_s"
+   ],
+   "expect": "signin"
+  },
+  {
+   "a": [
+    "cookie",
+    "_ga"
+   ],
+   "expect": null
+  },
+  {
+   "a": [
+    "indexed_db",
+    "lynkomni-queue"
+   ],
+   "expect": "queue"
+  },
+  {
+   "a": [
+    "cache",
+    "lynkomni-app-1"
+   ],
+   "expect": "app_files"
+  },
+  {
+   "a": [
+    "session_storage",
+    "lynk.draft.x"
+   ],
+   "expect": null
+  }
+ ],
+ "version": 1
+}

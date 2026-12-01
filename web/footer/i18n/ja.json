@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "273d8730c922e48c4d8fb1964ee2ea1ba3c32f92c1e4adaa78b7e2e5d80f550f",
+ "source_sha256": "de91024724b152b2fa1dae1c5cd8763ebb2801d3b8dc7a0f6c53a5270747720a",
  "texts": {
   "ft_about": "会社概要",
   "ft_accessibility": "アクセシビリティ",
@@ -54,6 +54,7 @@
   "ft_pm_qr": "QR 決済",
   "ft_pricing": "料金",
   "ft_privacy": "プライバシー",
+  "ft_privacy_choices": "プライバシーの選択",
   "ft_products": "製品",
   "ft_pwa": "ウェブアプリをインストール",
   "ft_region": "地域",

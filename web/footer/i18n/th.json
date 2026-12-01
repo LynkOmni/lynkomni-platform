@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "273d8730c922e48c4d8fb1964ee2ea1ba3c32f92c1e4adaa78b7e2e5d80f550f",
+ "source_sha256": "de91024724b152b2fa1dae1c5cd8763ebb2801d3b8dc7a0f6c53a5270747720a",
  "texts": {
   "ft_about": "เกี่ยวกับเรา",
   "ft_accessibility": "การเข้าถึง",
@@ -54,6 +54,7 @@
   "ft_pm_qr": "ชำระด้วย QR",
   "ft_pricing": "ราคา",
   "ft_privacy": "ความเป็นส่วนตัว",
+  "ft_privacy_choices": "ตัวเลือกความเป็นส่วนตัว",
   "ft_products": "ผลิตภัณฑ์",
   "ft_pwa": "ติดตั้งเว็บแอป",
   "ft_region": "ภูมิภาค",

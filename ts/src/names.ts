@@ -7,6 +7,7 @@
  *  - watchNames runs explainNames whenever a screen redraws, so no screen has to remember to.
  *  Names are the same in every language; plain words (web/names, nm_<id>) and descriptions (web/nameinfo, nma_<id>) are
  *  translated. A person may choose plain words first; the owner may switch it on for the business's devices. */
+import { keptValue, keepValue } from "./storage.js";
 import { watchChoosers } from "./chooser.js";
 import { NAMES_EN, NAMES_REG } from "./names.generated.js";
 
@@ -66,8 +67,8 @@ export function labelText(name: string, say?: Say, mode: NamesMode = "brand_firs
 // ---------------------------------------------------------------- the person's and the device's choice
 const NM_KEY = "lynkomni.names.v1", NM_DEVICE_KEY = "lynkomni.names.device.v1";
 let nmMemory: NamesMode | null = null, nmDeviceMemory: NamesMode | null = null;
-const nmRead = (k: string): NamesMode | null => { try { const v = typeof localStorage !== "undefined" ? localStorage.getItem(k) : null; return v === "plain_first" || v === "brand_first" ? v : null; } catch { return null; } };
-const nmWrite = (k: string, v: NamesMode | null): void => { try { if (typeof localStorage !== "undefined") { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } } catch { /* kept for this visit */ } };
+const nmRead = (k: string): NamesMode | null => { const v = keptValue(k); return v === "plain_first" || v === "brand_first" ? v : null; };
+const nmWrite = (k: string, v: NamesMode | null): void => keepValue(k, v);
 /** The person's own choice (their account, Language and region), remembered on every device they sign in on. */
 export function personMode(): NamesMode { return nmRead(NM_KEY) ?? nmMemory ?? "brand_first"; }
 export function setPersonMode(m: NamesMode): void { nmMemory = m; nmWrite(NM_KEY, m); }
@@ -366,8 +367,8 @@ export function paperLines(lines: readonly string[], say?: Say, width = 32): str
 // ---- how often a person has opened each service (on this device only, never sent), and the brackets stepping back
 const NM_SEEN = "lynkomni.names.seen.v1", NM_KEEP = "lynkomni.names.keep.v1", NM_WELCOMED = "lynkomni.names.welcomed.v1", NM_RENAMED = "lynkomni.names.renamed.v1";
 const nmMem: Record<string, string> = {};
-const nmGet = (k: string): string | null => { try { const v = typeof localStorage !== "undefined" ? localStorage.getItem(k) : null; return v ?? nmMem[k] ?? null; } catch { return nmMem[k] ?? null; } };
-const nmSet = (k: string, v: string): void => { nmMem[k] = v; try { if (typeof localStorage !== "undefined") localStorage.setItem(k, v); } catch { /* kept for this visit */ } };
+const nmGet = (k: string): string | null => keptValue(k) ?? nmMem[k] ?? null;
+const nmSet = (k: string, v: string): void => { nmMem[k] = v; keepValue(k, v); };
 const nmJson = <T>(k: string, d: T): T => { try { return JSON.parse(nmGet(k) ?? "") as T; } catch { return d; } };
 // Read once and kept in memory: marking a screen asks for every name it shows, so storage is never read per name.
 let nmKeep: boolean | null = null, nmSeen: Record<string, number> | null = null;

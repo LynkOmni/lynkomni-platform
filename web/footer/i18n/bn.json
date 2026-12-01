@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "273d8730c922e48c4d8fb1964ee2ea1ba3c32f92c1e4adaa78b7e2e5d80f550f",
+ "source_sha256": "de91024724b152b2fa1dae1c5cd8763ebb2801d3b8dc7a0f6c53a5270747720a",
  "texts": {
   "ft_about": "আমাদের সম্পর্কে",
   "ft_accessibility": "প্রবেশযোগ্যতা",
@@ -54,6 +54,7 @@
   "ft_pm_qr": "QR পেমেন্ট",
   "ft_pricing": "মূল্য",
   "ft_privacy": "গোপনীয়তা",
+  "ft_privacy_choices": "গোপনীয়তার পছন্দ",
   "ft_products": "পণ্য",
   "ft_pwa": "ওয়েব অ্যাপ ইনস্টল করুন",
   "ft_region": "অঞ্চল",
