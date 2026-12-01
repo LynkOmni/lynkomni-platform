@@ -1,0 +1,381 @@
+// Back and Forward everywhere (NAVIGATION UPDATE, master blueprint section 102).
+// The one shared history part: the same rules as core/history.py (contract/vectors/history.v1.json decides), and
+// BrowserTrail, which runs them on the browser's own history. No screen writes the browser's history itself.
+// Every rule comes from catalog/navigation.v1.json "history" through history.generated.ts.
+
+export interface HistoryRules {
+  agreed: string; rule: string;
+  moves: Record<string, string | Record<string, string>>;
+  restore: string[]; done_replaces: string[]; focus_screens: string[]; unsaved_choices: string[];
+  never_in_address: string[]; private_never_cached: boolean; clear_on: string[];
+  recent: { max: number; where: string; shared_devices: boolean; cleared_on: string[] };
+  outside_arrival: string; keys: { back: string[]; forward: string[] }; rtl_keys_mirror: boolean;
+  basic_phone: { back: string; main_menu: string; voice_back: string }; max_entries: number;
+}
+export type Device = "phone" | "tablet" | "computer";
+export const TRAIL_DEVICES: readonly Device[] = ["phone", "tablet", "computer"];
+export type ViewState = Record<string, unknown>;
+export interface Entry { address: string; kind: string; flow: string | null; state: ViewState }
+export type Result = Record<string, unknown> & { did: string };
+
+export function moveKind(R: HistoryRules, kind: string, device: Device = "computer"): string {
+  const how = R.moves[kind];
+  if (how === undefined) throw new Error(`unknown move ${kind}`);
+  if (typeof how === "object") return how[device] ?? how.computer!;
+  return how;
+}
+
+function isSecret(R: HistoryRules, name: string): boolean {
+  const n = name.toLowerCase().replace(/-/g, "_");
+  return R.never_in_address.some((w) => n === w || n.endsWith("_" + w) || n.startsWith(w + "_"));
+}
+
+/** Names in an address that would put a secret into history. Empty is safe. */
+export function addressProblems(R: HistoryRules, address: string): string[] {
+  const hash = address.indexOf("#");
+  const frag = hash >= 0 ? address.slice(hash + 1) : "";
+  const noFrag = hash >= 0 ? address.slice(0, hash) : address;
+  const q = noFrag.indexOf("?");
+  const query = q >= 0 ? noFrag.slice(q + 1) : "";
+  const found: string[] = [];
+  for (const [k] of new URLSearchParams(query)) if (isSecret(R, k)) found.push(k);
+  if (frag.includes("=")) for (const [k, v] of new URLSearchParams(frag)) if (v !== "" && isSecret(R, k)) found.push(k);
+  return [...new Set(found)].sort();
+}
+
+export interface KeyFacts { key?: string; alt?: boolean; meta?: boolean; ctrl?: boolean; button?: number | null }
+/** Which way a key or mouse button goes: back, forward or null. The same on every device and in every direction. */
+export function keyAction(R: HistoryRules, k: KeyFacts): "back" | "forward" | null {
+  const name = k.button !== undefined && k.button !== null ? `mouse:${k.button}`
+    : (k.alt ? "Alt+" : "") + (k.meta ? "Meta+" : "") + (k.ctrl ? "Control+" : "") + (k.key ?? "");
+  if (R.keys.back.includes(name)) return "back";
+  if (R.keys.forward.includes(name)) return "forward";
+  return null;
+}
+
+export interface Ask { ask: "focus" | "unsaved"; choices: string[] }
+/** Before leaving a page: null to go, or what to ask (a focus screen mid-way, or unsaved changes). */
+export function leaveCheck(R: HistoryRules, screen: string | null = null, dirty = false): Ask | null {
+  if (screen !== null && R.focus_screens.includes(screen)) return { ask: "focus", choices: ["leave", "stay"] };
+  if (dirty) return { ask: "unsaved", choices: [...R.unsaved_choices] };
+  return null;
+}
+
+export interface Start { address: string; device?: Device; shared?: boolean; outside?: boolean; parent?: string | null }
+
+/** One person's trail on one device, the same as core/history.py History. */
+export class Trail {
+  entries: Entry[];
+  index = 0;
+  popups: string[] = [];
+  private recentList: string[] = [];
+  device: Device; readonly shared: boolean;
+  outside: boolean; parent: string | null;
+
+  constructor(readonly R: HistoryRules, s: Start) {
+    this.device = s.device ?? "computer";
+    if (!TRAIL_DEVICES.includes(this.device)) throw new Error(`unknown device ${this.device}`);
+    this.shared = s.shared ?? false;
+    this.outside = s.outside ?? false;
+    this.parent = s.parent ?? null;
+    this.entries = [{ address: s.address, kind: "page", flow: null, state: {} }];
+    this.seen(s.address, "page");
+  }
+  get here(): Entry { return this.entries[this.index]!; }
+  canBack(): boolean { return this.popups.length > 0 || this.index > 0 || (this.outside && this.parent !== null); }
+  canForward(): boolean { return this.popups.length === 0 && this.index < this.entries.length - 1; }
+  recent(): string[] { return this.shared && !this.R.recent.shared_devices ? [] : [...this.recentList]; }
+  snapshot() { return { index: this.index, addresses: this.entries.map((e) => e.address), popups: [...this.popups], recent: this.recent() }; }
+
+  private seen(address: string, kind: string): void {
+    if (this.shared || (kind !== "page" && kind !== "record")) return;
+    this.recentList = [address, ...this.recentList.filter((a) => a !== address)].slice(0, this.R.recent.max);
+  }
+
+  move(kind: string, address: string, state?: ViewState | null, flow?: string | null): Result {
+    const bad = addressProblems(this.R, address);
+    if (bad.length) return { did: "refused", why: "secret_in_address", names: bad };
+    const how = moveKind(this.R, kind, this.device);
+    if (how === "none") return { did: "none" };
+    const entry: Entry = { address, kind, flow: flow ?? null, state: { ...(state ?? {}) } };
+    if (how === "replace") {
+      entry.kind = this.here.kind;
+      entry.flow = flow === undefined || flow === null ? this.here.flow : flow;
+      entry.state = { ...this.here.state, ...entry.state };
+      this.entries[this.index] = entry;
+    } else {
+      this.entries.splice(this.index + 1);
+      this.entries.push(entry);
+      this.index += 1;
+      const over = this.entries.length - this.R.max_entries;
+      if (over > 0) { this.entries.splice(0, over); this.index -= over; }
+      this.popups = [];
+    }
+    this.seen(address, entry.kind);
+    return { did: how };
+  }
+
+  saveState(state: ViewState): ViewState {
+    const keep: ViewState = {};
+    for (const [k, v] of Object.entries(state)) if (this.R.restore.includes(k)) keep[k] = v;
+    this.here.state = keep;
+    return keep;
+  }
+
+  openPopup(name: string): Result { this.popups.push(name); return { did: moveKind(this.R, "popup", this.device) }; }
+  closePopup(): Result { const p = this.popups.pop(); return p === undefined ? { did: "none" } : { did: "close_popup", popup: p }; }
+
+  back(screen: string | null = null, dirty = false, confirmed = false): Result {
+    if (this.popups.length) return this.closePopup();
+    if (!confirmed) { const ask = leaveCheck(this.R, screen, dirty); if (ask) return { did: "ask", ...ask }; }
+    if (this.index > 0) { this.index -= 1; return { did: "back", to: this.here.address, state: { ...this.here.state } }; }
+    if (this.outside && this.parent !== null) {
+      this.entries.unshift({ address: this.parent, kind: "page", flow: null, state: {} });
+      this.outside = false; this.parent = null;
+      this.seen(this.entries[0]!.address, "page");
+      return { did: "up", to: this.here.address, state: {} };
+    }
+    return { did: "none" };
+  }
+
+  forward(): Result {
+    if (!this.canForward()) return { did: "none" };
+    this.index += 1;
+    return { did: "forward", to: this.here.address, state: { ...this.here.state } };
+  }
+
+  /** Where a finished flow's steps start (the entries complete() takes away). */
+  flowStart(flow: string): number {
+    const i = this.entries.slice(0, this.index + 1).findIndex((e) => e.flow === flow);
+    return i < 0 ? this.index + 1 : i;
+  }
+
+  complete(flow: string, address: string): Result {
+    if (!this.R.done_replaces.includes(flow)) throw new Error(`${flow} is not a flow that replaces its steps`);
+    this.entries.splice(this.flowStart(flow));
+    this.entries.push({ address, kind: "page", flow: null, state: {} });
+    this.index = this.entries.length - 1;
+    this.popups = [];
+    this.seen(address, "page");
+    return { did: "done", to: address, removed_steps: true };
+  }
+
+  clear(reason: string, landing: string): Result {
+    if (!this.R.clear_on.includes(reason)) throw new Error(`unknown reason ${reason}`);
+    this.entries = [{ address: landing, kind: "page", flow: null, state: {} }];
+    this.index = 0; this.popups = []; this.outside = false; this.parent = null;
+    if (this.R.recent.cleared_on.includes(reason) || this.shared) this.recentList = [];
+    return { did: "cleared", to: landing };
+  }
+}
+
+export interface Step { op: string; [k: string]: unknown }
+/** Run a scripted case of the shared vectors. */
+export function runScript(R: HistoryRules, script: { start: Start; steps: Step[] }) {
+  const h = new Trail(R, script.start);
+  return script.steps.map((s) => {
+    let r: Result;
+    switch (s.op) {
+      case "move": r = h.move(s.kind as string, s.address as string, s.state as ViewState | undefined, s.flow as string | undefined); break;
+      case "save": r = { did: "saved", kept: h.saveState(s.state as ViewState) }; break;
+      case "popup": r = h.openPopup(s.name as string); break;
+      case "back": r = h.back((s.screen as string) ?? null, (s.dirty as boolean) ?? false, (s.confirmed as boolean) ?? false); break;
+      case "forward": r = h.forward(); break;
+      case "complete": r = h.complete(s.flow as string, s.address as string); break;
+      case "clear": r = h.clear(s.reason as string, s.landing as string); break;
+      default: throw new Error(s.op);
+    }
+    return { result: r, ...h.snapshot(), can_back: h.canBack(), can_forward: h.canForward() };
+  });
+}
+
+// ---- On the browser's own history ------------------------------------------------------------------------------
+
+/** The parts of a window BrowserTrail uses (a real window, or a stand-in in tests and emulators without a browser bar). */
+export interface WindowLike {
+  history: { pushState(s: unknown, t: string, u?: string): void; replaceState(s: unknown, t: string, u?: string): void; go(n: number): void; readonly state: unknown };
+  location: { pathname: string; search: string; hash: string };
+  addEventListener(type: string, fn: (e: never) => void): void;
+}
+export interface Host {
+  /** Draw the place at this address and put the saved view back (scroll, tab, filters, search, open parts, selection, draft, focus). */
+  show(address: string, state: ViewState, how: "back" | "forward" | "up" | "go"): void;
+  /** The view as it is now, kept before leaving (only the restore keys are kept). */
+  view?(): ViewState;
+  /** The current screen and whether it holds unsaved work, so Back can ask first. */
+  leaving?(): { screen: string | null; dirty: boolean };
+  /** Ask the person (Leave without saving? or a focus screen mid-way); answers one of the choices. */
+  ask?(q: Ask): Promise<string>;
+  /** Close the top pop-up, sheet, menu or drawer. */
+  closePopup?(name: string): void;
+}
+interface Mark { lo: number; gen: number; popup?: string }
+
+/** Runs a Trail on the browser's history: one entry per place, replace for views, pop-ups that Back closes on phones,
+ *  finished flows taken out, cleared trails that never lead back into a private page, and the keys and mouse buttons. */
+export class BrowserTrail {
+  readonly trail: Trail;
+  private gen = 1;
+  private pending: (() => void) | null = null;
+  private quiet = 0;
+
+  /** keys: listen to Alt with the arrows, Cmd with [ and ] and the mouse's own buttons. Only where there is no real browser bar
+   *  (a framed emulator, an installed app, a kiosk): a real browser already does this itself. */
+  constructor(readonly R: HistoryRules, readonly win: WindowLike, readonly host: Host, start: Omit<Start, "address"> & { keys?: boolean } = {}) {
+    const address = win.location.pathname + win.location.search + win.location.hash;
+    this.trail = new Trail(R, { ...start, address });
+    if (this.trail.outside && this.trail.parent !== null) {   // came from outside: build the path behind the page
+      const parent = this.trail.parent;
+      this.trail.back();
+      win.history.replaceState(this.mark(), "", parent);
+      this.trail.forward();
+      win.history.pushState(this.mark(), "", address);
+    } else win.history.replaceState(this.mark(), "", address);
+    win.addEventListener("popstate", ((e: { state: unknown }) => this.onPop(e.state as Mark | null)) as (e: never) => void);
+    if (start.keys) this.listenKeys();
+  }
+
+  private listenKeys(): void {
+    const R = this.R, win = this.win;
+    win.addEventListener("keydown", ((e: KeyboardEvent) => {
+      const way = keyAction(R, { key: e.key === "[" ? "BracketLeft" : e.key === "]" ? "BracketRight" : e.key, alt: e.altKey, meta: e.metaKey, ctrl: e.ctrlKey });
+      if (way && !(e.target as HTMLElement | null)?.closest?.("input,textarea,[contenteditable]")) { e.preventDefault?.(); way === "back" ? this.back() : this.forward(); }
+    }) as (e: never) => void);
+    win.addEventListener("mouseup", ((e: MouseEvent) => {
+      const way = keyAction(R, { button: e.button });
+      if (way) { e.preventDefault?.(); way === "back" ? this.back() : this.forward(); }
+    }) as (e: never) => void);
+  }
+
+  private mark(popup?: string): Mark { return popup ? { lo: this.trail.index, gen: this.gen, popup } : { lo: this.trail.index, gen: this.gen }; }
+  private keepView(): void { if (this.host.view) this.trail.saveState(this.host.view()); }
+
+  /** Go somewhere inside the app. Refuses an address that would hold a secret. */
+  go(kind: string, address: string, state?: ViewState, flow?: string): Result {
+    this.keepView();
+    const popupStep = this.trail.popups.length > 0 && moveKind(this.R, "popup", this.trail.device) === "push";
+    const r = this.trail.move(kind, address, state, flow);
+    if (r.did === "push" && popupStep) this.win.history.replaceState(this.mark(), "", address);   // a link in an open menu: the menu's step becomes the page
+    else if (r.did === "push") this.win.history.pushState(this.mark(), "", address);
+    else if (r.did === "replace") this.win.history.replaceState(this.mark(), "", address);
+    return r;
+  }
+
+  openPopup(name: string): Result {
+    const r = this.trail.openPopup(name);
+    if (r.did === "push") this.win.history.pushState(this.mark(name), "", this.trail.here.address);
+    return r;
+  }
+  /** The pop-up was closed by its own button: take its step out so Back is never wasted. */
+  closedPopup(): void {
+    const top = this.trail.popups[this.trail.popups.length - 1];
+    if (top === undefined) return;
+    this.trail.closePopup();
+    if (moveKind(this.R, "popup", this.trail.device) === "push") { this.quiet += 1; this.win.history.go(-1); }
+  }
+
+  back(): void { this.win.history.go(-1); }
+  forward(): void { this.win.history.go(1); }
+
+  /** A payment, refund, vote, signature or sign-up is done: its steps leave the browser's history too. */
+  complete(flow: string, address: string): Result {
+    const steps = this.trail.index - this.trail.flowStart(flow);
+    const r = this.trail.complete(flow, address);
+    const land = () => this.win.history.replaceState(this.mark(), "", address);
+    if (steps > 0) { this.pending = land; this.quiet += 1; this.win.history.go(-steps); } else if (steps === 0) land();
+    else this.win.history.pushState(this.mark(), "", address);
+    return r;
+  }
+
+  /** Sign-out, Lock everything, a staff Lock, the end of a visit: nothing behind leads back into what was shown. */
+  clear(reason: string, landing: string): Result {
+    const r = this.trail.clear(reason, landing);
+    this.gen += 1;
+    this.win.history.replaceState(this.mark(), "", landing);
+    return r;
+  }
+
+  private onPop(m: Mark | null): void {
+    if (this.pending) { const p = this.pending; this.pending = null; this.quiet = Math.max(0, this.quiet - 1); p(); return; }
+    if (this.quiet > 0) { this.quiet -= 1; return; }
+    if (!m || m.gen !== this.gen) {   // an entry from before a sign-out or Lock: never shown again
+      this.win.history.replaceState(this.mark(), "", this.trail.here.address);
+      this.host.show(this.trail.here.address, { ...this.trail.here.state }, "go");
+      return;
+    }
+    const t = this.trail;
+    if (t.popups.length && m.lo === t.index && !m.popup) {   // Back closed the top pop-up
+      const r = t.closePopup(); this.host.closePopup?.(r.popup as string); return;
+    }
+    if (m.lo < t.index) {
+      const leave = this.host.leaving?.() ?? { screen: null, dirty: false };
+      const ask = leaveCheck(this.R, leave.screen, leave.dirty);
+      if (ask && this.host.ask) {
+        this.quiet += 1; this.win.history.go(t.index - m.lo);   // stay put while the person decides
+        void this.host.ask(ask).then((choice) => {
+          if (choice === "leave" || choice === "save_draft") { this.keepView(); this.quiet += 1; this.win.history.go(m.lo - t.index); this.step(m.lo, "back"); }
+        });
+        return;
+      }
+      this.keepView(); this.step(m.lo, "back");
+    } else if (m.lo > t.index) { this.keepView(); this.step(m.lo, "forward"); }
+  }
+
+  private step(to: number, how: "back" | "forward"): void {
+    const t = this.trail;
+    t.popups = [];
+    t.index = Math.max(0, Math.min(to, t.entries.length - 1));
+    this.host.show(t.here.address, { ...t.here.state }, how);
+  }
+}
+
+/** A browser history kept in memory: for a framed emulator, whose browser bar is drawn inside the page and must not
+ *  move the page that holds it. Behaves like the browser's: pushState drops the forward trail, go() fires popstate. */
+export class MemoryWindow implements WindowLike {
+  private list: { s: unknown; u: string }[];
+  private at = 0;
+  private on: Record<string, ((e: never) => void)[]> = {};
+  constructor(address: string) { this.list = [{ s: null, u: address }]; }
+  private get cur() { return this.list[this.at]!; }
+  private split(): [string, string, string] {
+    const u = this.cur.u, h = u.indexOf("#"), noH = h >= 0 ? u.slice(0, h) : u, q = noH.indexOf("?");
+    return [q >= 0 ? noH.slice(0, q) : noH, q >= 0 ? noH.slice(q) : "", h >= 0 ? u.slice(h) : ""];
+  }
+  readonly history = {
+    pushState: (s: unknown, _t: string, u?: string) => { this.list.splice(this.at + 1); this.list.push({ s, u: u ?? this.cur.u }); this.at += 1; },
+    replaceState: (s: unknown, _t: string, u?: string) => { this.list[this.at] = { s, u: u ?? this.cur.u }; },
+    go: (n: number) => {
+      const to = this.at + n;
+      if (n === 0 || to < 0 || to >= this.list.length) return;
+      this.at = to;
+      const state = this.cur.s;
+      queueMicrotask(() => (this.on["popstate"] ?? []).forEach((f) => (f as (e: { state: unknown }) => void)({ state })));
+    },
+    get state(): unknown { return null; },
+  };
+  get location() { const [pathname, search, hash] = this.split(); return { pathname, search, hash }; }
+  canGo(n: number): boolean { const to = this.at + n; return to >= 0 && to < this.list.length; }
+  addEventListener(type: string, fn: (e: never) => void): void {
+    if (type === "popstate") (this.on[type] ??= []).push(fn);
+    else (globalThis as { document?: Document }).document?.addEventListener(type, fn as unknown as EventListener);   // keys and mouse buttons inside the page
+  }
+}
+
+/** The real browser's history for a page that is one file (the full-screen website): the address lives after the #,
+ *  so reloading, sharing the link and the browser's own Back and Forward land on the same place. */
+export class HashWindow implements WindowLike {
+  constructor(readonly win: Window) {}
+  private wrap = (u?: string) => (u === undefined ? undefined : "#" + u);
+  readonly history = {
+    pushState: (s: unknown, t: string, u?: string) => this.win.history.pushState(s, t, this.wrap(u)),
+    replaceState: (s: unknown, t: string, u?: string) => this.win.history.replaceState(s, t, this.wrap(u)),
+    go: (n: number) => this.win.history.go(n),
+    get state(): unknown { return null; },
+  };
+  get location() {
+    const raw = this.win.location.hash.startsWith("#/") ? this.win.location.hash.slice(1) : "/";
+    const q = raw.indexOf("?");
+    return { pathname: q >= 0 ? raw.slice(0, q) : raw, search: q >= 0 ? raw.slice(q) : "", hash: "" };
+  }
+  addEventListener(type: string, fn: (e: never) => void): void { this.win.addEventListener(type, fn as unknown as EventListener); }
+}

@@ -99,5 +99,8 @@
  "ws_monthly": "Monthly",
  "ws_yearly": "Yearly",
  "ws_months_free": "{n} months free",
- "ws_calc_save_year": "You keep {amount} a year."
+ "ws_calc_save_year": "You keep {amount} a year.",
+ "ws_back": "Back",
+ "ws_forward": "Forward",
+ "ws_reload": "Reload"
 }

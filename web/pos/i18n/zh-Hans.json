@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "56c035a48dcc0bc3faeb6d3cc52569270da9ffd4c9a060afd7d5597622ea73cb",
+ "source_sha256": "abb194ae7c5bbaea0b4f86fa651349426ab507c8103ea07a5cd815406b11e8e0",
  "texts": {
   "academy": "学院",
   "academy_hint": "简短课程会在它所讲解的屏幕旁边打开。",
@@ -234,6 +234,7 @@
   "key_back": "返回",
   "key_clear": "清除",
   "key_down": "下",
+  "key_forward": "前进",
   "key_left": "左",
   "key_ok": "好",
   "key_recall": "调回",

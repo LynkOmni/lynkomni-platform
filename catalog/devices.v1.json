@@ -90,6 +90,14 @@
   "up": {
    "label_key": "key_up_level",
    "physical": "Alt+ArrowUp"
+  },
+  "back": {
+   "label_key": "key_back",
+   "physical": "Alt+ArrowLeft"
+  },
+  "forward": {
+   "label_key": "key_forward",
+   "physical": "Alt+ArrowRight"
   }
  },
  "safe_default": "universal",

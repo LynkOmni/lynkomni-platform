@@ -4,6 +4,16 @@
 .dots { display: inline-flex; gap: 6px; } .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--device-key); }
 .urlbar { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; padding: 6px 10px; border-radius: var(--radius-pill); background: var(--device-key); color: var(--on-device-key); font: 12px var(--font-mono); }
 .urlbar .url { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: ltr; }
+/* NAVIGATION UPDATE 102.13: the browser bar's own Back, Forward and Reload (Forward is the Back arrow turned round; both turn round again right to left) */
+.navbtns { display: inline-flex; gap: 2px; flex: none; }
+.navb { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 7px; border: 0; border-radius: var(--radius-pill); background: none; color: inherit; cursor: pointer; }
+.navb .ic { width: 18px; height: 18px; }
+.navb:hover:not(:disabled) { background: var(--device-key); }
+.navb:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.navb:disabled { opacity: .4; cursor: default; }
+.navb.fwd svg, .chrome:dir(rtl) .navb:not(.fwd) svg { transform: scaleX(-1); }
+.chrome:dir(rtl) .navb.fwd svg { transform: none; }
+.win[data-device="phone"] .navb { width: 28px; height: 28px; padding: 6px; }
 .lockic { display: inline-flex; width: 14px; height: 14px; } .lockic svg { width: 100%; height: 100%; }
 .pscreen { flex: 1; overflow: auto; position: relative; background: var(--bg-base); color: var(--text-primary); }
 .pscreen.dark { color-scheme: dark; }
