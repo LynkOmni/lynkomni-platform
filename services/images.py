@@ -17,6 +17,7 @@ import struct
 
 from contract.tools.validate_contract import uuid7
 from core import branding as BR
+from core import picture_scan as PS
 from services import merchant_logo
 from services.improvements import Table
 
@@ -25,10 +26,12 @@ PROGRAMS = (b"MZ", b"\x7fELF", b"#!", b"PK\x03\x04", b"\xca\xfe\xba\xbe", b"\xcf
 
 
 class PictureRefused(ValueError):
-    """Why a picture cannot be kept, as a reason code the screens turn into words (bi_* in web/shell)."""
-    def __init__(self, reason):
+    """Why a picture cannot be kept: reason is the first, problems every rule broken at once, each with its numbers or the boxes
+    where the scan found it (the screens turn them into words, bd_why_* in web/shell, with each reason's fix)."""
+    def __init__(self, reason, problems=None):
         super().__init__(reason)
         self.reason = reason
+        self.problems = problems or [{"reason": reason}]
 
 
 # ---- what the bytes are ------------------------------------------------------------------------------------------------------------
@@ -121,6 +124,21 @@ def strip(fmt, data):
     return {"png": _strip_png, "jpeg": _strip_jpeg, "webp": _strip_webp}[fmt](bytes(data))
 
 
+# ---- the pixels the scanner reads ----------------------------------------------------------------------------------------------
+def pixels(data):
+    """(width, height, RGBA bytes) of the picture made small for the scan (longest side at most scan.size), read with Pillow on
+    LynkOmni's own servers."""
+    import io
+    from PIL import Image
+    im = Image.open(io.BytesIO(bytes(data)))
+    im.load()
+    im = im.convert("RGBA")
+    f = (max(im.size) + PS.S["size"] - 1) // PS.S["size"]
+    if f > 1:
+        im = im.reduce(f)
+    return im.width, im.height, im.tobytes()
+
+
 # ---- partners: storage, processing and the safety scan ------------------------------------------------------------------------------
 class PictureStore:
     def put(self, key, data):
@@ -193,7 +211,7 @@ class Images:
         s.p = p
         s.store, s.processor, s.safety = store or SandboxPictureStore(), processor or SandboxPictureProcessor(), safety or SandboxPictureSafety()
         db = p.c.store.db
-        s.pics, s.looks = Table(db, "pictures"), Table(db, "brand_looks")
+        s.pics, s.looks, s.refusals = Table(db, "pictures"), Table(db, "brand_looks"), Table(db, "picture_refusals")
 
     def _emit(s, owner, type_, payload, person=False):
         if person:
@@ -201,44 +219,63 @@ class Images:
         s.p.c.store.append(owner, "server", type_, payload)
 
     # -- adding ---------------------------------------------------------------------------------------------------------------------
-    def add(s, owner, kind, data, for_id=None, zoom=100, x=50, y=50, visibility=None):
+    def add(s, owner, kind, data, for_id=None, zoom=100, x=50, y=50, visibility=None, ask_for_check=False):
         """Checks, cleans, crops, sizes and scans a picture. Returns {"picture_id", "state"}: confirmed when it shows, accepted while
-        a person checks a held picture. Refused pictures raise PictureRefused and keep nothing. Pictures are LynkOmni's own work in
-        every country: no partner is needed."""
+        a person checks a held picture. A picture that breaks any rule raises PictureRefused with every problem at once and keeps
+        nothing. ask_for_check: the person believes the scan is wrong; when every problem is one a person may look at again
+        (scan.ask_for_check), the picture is kept hidden until a person at LynkOmni decides. Pictures are LynkOmni's own work in every
+        country: no partner is needed."""
         if kind not in BR.KINDS:
             raise PictureRefused("unknown_kind")
         person = BR.KINDS[kind]["who"] == "person"
-        fmt, w, h = inspect(data)
-        why = BR.picture_problem(kind, w, h, len(data))
-        if why:
-            raise PictureRefused(why)
-        if kind == "logo":
+        try:
+            fmt, w, h = inspect(data)
+        except PictureRefused as e:
+            s._count(e.problems)
+            raise
+        problems = BR.picture_problems(kind, w, h, len(data))
+        if kind == "logo" and not problems:
             try:
                 merchant_logo.validate(data)
             except merchant_logo.LogoRejected:
-                raise PictureRefused("logo_rules")
+                problems.append({"reason": "logo_rules"})
         mine = [r for _, r in s.pics.items() if r["owner"] == owner and r["kind"] == kind and r.get("for_id") == for_id and r["state"] != "failed"]
         limit = BR.KINDS[kind]["count"]
         if kind == "product_photo" and len(mine) >= limit:
-            raise PictureRefused("too_many")
+            problems.append({"reason": "too_many", "limit": limit})
         clean = strip(fmt, data)
+        try:
+            pw, ph, rgba = pixels(clean)
+        except Exception:
+            s._count([{"reason": "damaged"}])
+            raise PictureRefused("damaged")
+        found = PS.scan(kind, pw, ph, rgba)
+        problems += [dict(p, scale=[w, pw]) for p in found["problems"]]
+        if "duplicate" in PS.CHECKS[kind] and any(r.get("fingerprint") and PS.distance(r["fingerprint"], found["fingerprint"]) <= PS.S["duplicate_bits"] for r in mine):
+            problems.append({"reason": "duplicate"})
+        held_by_person = bool(problems) and ask_for_check and all(p["reason"] in PS.S["ask_for_check"] for p in problems)
+        if problems and not held_by_person:
+            s._count(problems)
+            raise PictureRefused(problems[0]["reason"], problems)
         box = BR.crop_box(kind, w, h, zoom, x, y)
         pid = uuid7()
         sha = hashlib.sha256(clean).hexdigest()
         for size, blob in s.processor.sizes(fmt, clean, box, BR.KINDS[kind]["sizes"]).items():
             s.store.put(f"{pid}/{size}", blob)
-        scan = s.safety.scan(pid, clean)
+        scan = {"state": "held"} if held_by_person else s.safety.scan(pid, clean)
         state = {"clean": "confirmed", "held": "accepted", "pending": "accepted"}.get(scan["state"], "failed")
         if state == "failed":
             for size in BR.KINDS[kind]["sizes"]:
                 s.store.delete(f"{pid}/{size}")
+            s._count([{"reason": "not_allowed"}])
             raise PictureRefused("not_allowed")
         if limit == 1:                                   # one avatar, logo or cover: the old one is deleted
             for r in mine:
                 s._delete(r)
         position = len(mine) if limit > 1 else 0
         s.pics.put(pid, {"owner": owner, "kind": kind, "for_id": for_id, "sha256": sha, "box": list(box), "position": position,
-                         "state": state, "review": scan["state"] if state == "accepted" else None, "described": False,
+                         "state": state, "review": ("asked" if held_by_person else scan["state"]) if state == "accepted" else None, "described": False,
+                         "asked_about": [p["reason"] for p in problems] if held_by_person else [], "fingerprint": found["fingerprint"],
                          "visibility": visibility or (BR.B["avatar_visibility"]["default"] if person else None), "reports": 0})
         if person:
             s._emit(owner, "ProfilePictureChanged", {"lynkid": s.p.account._lynkid(owner), "visibility": s.pics.get(pid)["visibility"]}, person=True)
@@ -246,6 +283,30 @@ class Images:
             s._emit(owner, "PictureAdded", {"picture_id": pid, "kind": kind, "sha256": sha, **({"for_id": for_id} if for_id else {}), "order_index": position})
             s._emit(owner, "PictureChecked", {"picture_id": pid, "result": "shown" if state == "confirmed" else "held"})
         return {"picture_id": pid, "state": state}
+
+    def _count(s, problems):
+        """Refused pictures keep nothing: only a count by reason, for staff to tune the scanner."""
+        for p in problems:
+            r = s.refusals.get(p["reason"]) or {"count": 0}
+            s.refusals.put(p["reason"], {"count": r["count"] + 1})
+
+    def refusal_totals(s):
+        return {k: r["count"] for k, r in s.refusals.items()}
+
+    def decide(s, picture_id, show, by_staff):
+        """A person at LynkOmni decides on a picture held after Ask for a check (staff review, section 12): shown, or deleted."""
+        if not by_staff:
+            raise PermissionError("only a person at LynkOmni decides on a held picture")
+        r = s.pics.get(picture_id)
+        if not r or r["state"] != "accepted":
+            raise KeyError("no held picture")
+        if show:
+            r["state"], r["review"] = "confirmed", None
+        else:
+            s._delete(r)
+        if BR.KINDS[r["kind"]]["who"] != "person":
+            s._emit(r["owner"], "PictureChecked", {"picture_id": picture_id, "result": "shown" if show else "refused"})
+        return r["state"]
 
     def _delete(s, r):
         for size in BR.KINDS[r["kind"]]["sizes"]:

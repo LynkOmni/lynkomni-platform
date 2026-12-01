@@ -64,3 +64,12 @@
 .bd-av-wrap .bd-change { inset-block-end: 0; inset-inline-end: 0; padding: 0; inline-size: 32px; justify-content: center; }
 .bd-change:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .bd .ghost.inline, .bd .primary.inline { max-inline-size: 100%; white-space: normal; }
+/* the picture rules before a file is chosen, and the places the scan found on a refused picture (owner 2026-12-01) */
+.bd-rules { padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--bg-surface); }
+.bd .bd-rules .bd-rules-head { margin: 0 0 4px; font-weight: 700; font-size: 14px; color: var(--text-primary); }
+.bd-rules ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 2px; font-size: 13px; color: var(--text-primary); }
+.bd-rules li { overflow-wrap: anywhere; }
+.bd-marked { margin: 0; display: grid; gap: 4px; }
+.bd-marked-pic { position: relative; display: block; inline-size: min(100%, 320px); overflow: hidden; border-radius: var(--radius-card); }
+.bd-marked-pic .ph-pic { display: block; inline-size: 100%; }
+.bd-mark { position: absolute; border: 2px solid var(--status-danger-text); border-radius: var(--radius-small); box-shadow: 0 0 0 2px var(--bg-surface); pointer-events: none; }
