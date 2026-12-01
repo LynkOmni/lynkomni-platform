@@ -42,7 +42,7 @@ test("on the browser's history: Back and Forward restore the view, a filter adds
   const w = fakeWindow("/invoicing");
   const shown: [string, ViewState, string][] = [];
   let scroll = 0;
-  const b = new BrowserTrail(R, w, { show: (a, s, how) => shown.push([a, s, how]), view: () => ({ scroll, secret: "never kept" }) });
+  const b = new BrowserTrail(R, w, { show: (a, s, how) => shown.push([a, s, how]), view: () => ({ scroll, secret: "never kept" }) }, { keys: true });
   scroll = 300;
   b.go("filter", "/invoicing?view=overdue");
   b.go("record", "/invoicing/LOINV-7Q2M4K");
@@ -103,4 +103,28 @@ test("on a phone Back closes the pop-up first; unsaved work asks before leaving;
   assert.equal(o.list.length, 2);
   ob.back();
   assert.equal(seen.at(-1), "/invoicing", "Back stays inside LynkOmni");
+});
+
+test("the in-memory browser behaves like the browser's own history", async () => {
+  const { MemoryWindow } = await import("../src/history.js");
+  const m = new MemoryWindow("/");
+  const shown: string[] = [];
+  const b = new BrowserTrail(R, m, { show: (a) => shown.push(a) });
+  b.go("page", "/pricing"); b.go("page", "/pos");
+  assert.equal(m.location.pathname, "/pos");
+  b.back(); await new Promise((r) => setTimeout(r, 0));
+  assert.equal(shown.at(-1), "/pricing"); assert.ok(m.canGo(1));
+  b.go("page", "/about"); assert.equal(m.canGo(1), false, "a new page drops the forward trail");
+});
+
+test("a link inside an open phone menu takes the menu's step, so Back is never wasted", async () => {
+  const { MemoryWindow } = await import("../src/history.js");
+  const m = new MemoryWindow("/");
+  const shown: string[] = [];
+  const b = new BrowserTrail(R, m, { show: (a) => shown.push(a) }, { device: "phone" });
+  b.openPopup("menu");
+  b.go("page", "/pricing");
+  b.back(); await new Promise((r) => setTimeout(r, 0));
+  assert.equal(shown.at(-1), "/");
+  assert.equal(m.canGo(-1), false);
 });

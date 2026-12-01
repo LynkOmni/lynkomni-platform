@@ -13,7 +13,7 @@ export interface HistoryRules {
   basic_phone: { back: string; main_menu: string; voice_back: string }; max_entries: number;
 }
 export type Device = "phone" | "tablet" | "computer";
-export const DEVICES: readonly Device[] = ["phone", "tablet", "computer"];
+export const TRAIL_DEVICES: readonly Device[] = ["phone", "tablet", "computer"];
 export type ViewState = Record<string, unknown>;
 export interface Entry { address: string; kind: string; flow: string | null; state: ViewState }
 export type Result = Record<string, unknown> & { did: string };
@@ -69,12 +69,12 @@ export class Trail {
   index = 0;
   popups: string[] = [];
   private recentList: string[] = [];
-  readonly device: Device; readonly shared: boolean;
+  device: Device; readonly shared: boolean;
   outside: boolean; parent: string | null;
 
   constructor(readonly R: HistoryRules, s: Start) {
     this.device = s.device ?? "computer";
-    if (!DEVICES.includes(this.device)) throw new Error(`unknown device ${this.device}`);
+    if (!TRAIL_DEVICES.includes(this.device)) throw new Error(`unknown device ${this.device}`);
     this.shared = s.shared ?? false;
     this.outside = s.outside ?? false;
     this.parent = s.parent ?? null;
@@ -219,7 +219,9 @@ export class BrowserTrail {
   private pending: (() => void) | null = null;
   private quiet = 0;
 
-  constructor(readonly R: HistoryRules, readonly win: WindowLike, readonly host: Host, start: Omit<Start, "address"> = {}) {
+  /** keys: listen to Alt with the arrows, Cmd with [ and ] and the mouse's own buttons. Only where there is no real browser bar
+   *  (a framed emulator, an installed app, a kiosk): a real browser already does this itself. */
+  constructor(readonly R: HistoryRules, readonly win: WindowLike, readonly host: Host, start: Omit<Start, "address"> & { keys?: boolean } = {}) {
     const address = win.location.pathname + win.location.search + win.location.hash;
     this.trail = new Trail(R, { ...start, address });
     if (this.trail.outside && this.trail.parent !== null) {   // came from outside: build the path behind the page
@@ -230,6 +232,11 @@ export class BrowserTrail {
       win.history.pushState(this.mark(), "", address);
     } else win.history.replaceState(this.mark(), "", address);
     win.addEventListener("popstate", ((e: { state: unknown }) => this.onPop(e.state as Mark | null)) as (e: never) => void);
+    if (start.keys) this.listenKeys();
+  }
+
+  private listenKeys(): void {
+    const R = this.R, win = this.win;
     win.addEventListener("keydown", ((e: KeyboardEvent) => {
       const way = keyAction(R, { key: e.key === "[" ? "BracketLeft" : e.key === "]" ? "BracketRight" : e.key, alt: e.altKey, meta: e.metaKey, ctrl: e.ctrlKey });
       if (way && !(e.target as HTMLElement | null)?.closest?.("input,textarea,[contenteditable]")) { e.preventDefault?.(); way === "back" ? this.back() : this.forward(); }
@@ -246,8 +253,10 @@ export class BrowserTrail {
   /** Go somewhere inside the app. Refuses an address that would hold a secret. */
   go(kind: string, address: string, state?: ViewState, flow?: string): Result {
     this.keepView();
+    const popupStep = this.trail.popups.length > 0 && moveKind(this.R, "popup", this.trail.device) === "push";
     const r = this.trail.move(kind, address, state, flow);
-    if (r.did === "push") this.win.history.pushState(this.mark(), "", address);
+    if (r.did === "push" && popupStep) this.win.history.replaceState(this.mark(), "", address);   // a link in an open menu: the menu's step becomes the page
+    else if (r.did === "push") this.win.history.pushState(this.mark(), "", address);
     else if (r.did === "replace") this.win.history.replaceState(this.mark(), "", address);
     return r;
   }
@@ -318,4 +327,55 @@ export class BrowserTrail {
     t.index = Math.max(0, Math.min(to, t.entries.length - 1));
     this.host.show(t.here.address, { ...t.here.state }, how);
   }
+}
+
+/** A browser history kept in memory: for a framed emulator, whose browser bar is drawn inside the page and must not
+ *  move the page that holds it. Behaves like the browser's: pushState drops the forward trail, go() fires popstate. */
+export class MemoryWindow implements WindowLike {
+  private list: { s: unknown; u: string }[];
+  private at = 0;
+  private on: Record<string, ((e: never) => void)[]> = {};
+  constructor(address: string) { this.list = [{ s: null, u: address }]; }
+  private get cur() { return this.list[this.at]!; }
+  private split(): [string, string, string] {
+    const u = this.cur.u, h = u.indexOf("#"), noH = h >= 0 ? u.slice(0, h) : u, q = noH.indexOf("?");
+    return [q >= 0 ? noH.slice(0, q) : noH, q >= 0 ? noH.slice(q) : "", h >= 0 ? u.slice(h) : ""];
+  }
+  readonly history = {
+    pushState: (s: unknown, _t: string, u?: string) => { this.list.splice(this.at + 1); this.list.push({ s, u: u ?? this.cur.u }); this.at += 1; },
+    replaceState: (s: unknown, _t: string, u?: string) => { this.list[this.at] = { s, u: u ?? this.cur.u }; },
+    go: (n: number) => {
+      const to = this.at + n;
+      if (n === 0 || to < 0 || to >= this.list.length) return;
+      this.at = to;
+      const state = this.cur.s;
+      queueMicrotask(() => (this.on["popstate"] ?? []).forEach((f) => (f as (e: { state: unknown }) => void)({ state })));
+    },
+    get state(): unknown { return null; },
+  };
+  get location() { const [pathname, search, hash] = this.split(); return { pathname, search, hash }; }
+  canGo(n: number): boolean { const to = this.at + n; return to >= 0 && to < this.list.length; }
+  addEventListener(type: string, fn: (e: never) => void): void {
+    if (type === "popstate") (this.on[type] ??= []).push(fn);
+    else (globalThis as { document?: Document }).document?.addEventListener(type, fn as unknown as EventListener);   // keys and mouse buttons inside the page
+  }
+}
+
+/** The real browser's history for a page that is one file (the full-screen website): the address lives after the #,
+ *  so reloading, sharing the link and the browser's own Back and Forward land on the same place. */
+export class HashWindow implements WindowLike {
+  constructor(readonly win: Window) {}
+  private wrap = (u?: string) => (u === undefined ? undefined : "#" + u);
+  readonly history = {
+    pushState: (s: unknown, t: string, u?: string) => this.win.history.pushState(s, t, this.wrap(u)),
+    replaceState: (s: unknown, t: string, u?: string) => this.win.history.replaceState(s, t, this.wrap(u)),
+    go: (n: number) => this.win.history.go(n),
+    get state(): unknown { return null; },
+  };
+  get location() {
+    const raw = this.win.location.hash.startsWith("#/") ? this.win.location.hash.slice(1) : "/";
+    const q = raw.indexOf("?");
+    return { pathname: q >= 0 ? raw.slice(0, q) : raw, search: q >= 0 ? raw.slice(q) : "", hash: "" };
+  }
+  addEventListener(type: string, fn: (e: never) => void): void { this.win.addEventListener(type, fn as unknown as EventListener); }
 }
