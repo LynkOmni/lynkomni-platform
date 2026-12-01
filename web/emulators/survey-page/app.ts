@@ -2,6 +2,8 @@
  *  email, with no app and no account. Who is asking, why and how long it takes; agreement before a sensitive question; the code
  *  for "one per phone"; one question a page ("Why?" only after an unhappy answer); thank you, My answers and "Don't ask me again".
  *  The box beside it shows what the organisation sees (never fewer than 5 answers, never who gave an anonymous one). */
+import { deviceTrail, wireSystemBack, type ScreenTrail } from "../../../ts/src/history.js";
+import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { hardwareNoneHtml } from "../../../ts/src/devicenote.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import { Country, EventLog, Words, applyRoot, esc, fitToWidth, panelChange, panelHtml, stateButtons, pageWaiting } from "../../../ts/src/emulator.js";
@@ -34,6 +36,17 @@ const DM = new DeviceMode(DEVICES, "smartphone");
 const DEV = wireDevice(DM, { t, icon: (id) => icon(id), screen: () => document.getElementById("screen"), pad: () => null, back: () => undefined, redraw: () => draw(), rtl: () => document.getElementById("screen")?.dir === "rtl" });
 
 const WAIT = new PageWait();
+/** Back and Forward (NAVIGATION UPDATE 102): consent, the phone check and each question are steps of the survey page; once the
+ *  answers are sent they leave history (survey_answer), so Back never sends them twice. The phone's own edge swipe goes back. */
+const PLACE = { get step() { return D.phone.step; }, set step(v) { D.phone.step = v; }, get i() { return D.phone.i; }, set i(v) { D.phone.i = v; } };
+let TRAIL: ScreenTrail<Partial<typeof PLACE>> | null = null;
+const SURVEY_PATH = "/sample.place/survey";   // shop.lynkomni.com/(username)/survey
+function startTrail(): void {
+  TRAIL = deviceTrail(HISTORY_RULES, { where: () => ({ id: D.phone.step, path: SURVEY_PATH, step: D.phone.step === "consent" ? undefined : D.phone.step === "question" ? `q${D.phone.i + 1}` : D.phone.step }),
+    state: PLACE, keys: ["step", "i"], draw: () => draw(), scroll: () => document.querySelector<HTMLElement>("#screen .sp-body"), device: "phone",
+    flowOf: (a) => (/[?&]step=(code|q\d+)$/.test(a) ? "survey_answer" : null) });
+  wireSystemBack($("#screen"), () => TRAIL?.back());
+}
 function draw(): void {
   const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8
@@ -45,6 +58,7 @@ function draw(): void {
   tl.innerHTML = `<h3>${esc(t("sp_side"))}</h3>${mine ? `<p>${chip(mine.st)}</p>` : ""}${svScreenView(D, look())}<p class="sub">${esc(t("sp_side_note"))}</p>`;
   pageWaiting(WAIT, S, el, t, draw);                                  // PLACEHOLDER UPDATE 83
   wireCodes(el, { t, lang: S.lang });                                  // section 4C point 1: the code field's resend countdown
+  TRAIL?.seen();
 }
 function act(a: string): void {
   if (a.startsWith("sv:")) D.act(a, { online: S.online, partner: !S.realUser, redraw: draw });
@@ -61,7 +75,7 @@ function reset(k: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "plan", "country", "dark", "lang", "turn"], S, W, C, { tiers: TIERS }) + deviceChoiceHtml(DM, t) + hardwareNoneHtml(t);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["consent", "question", "anonymous", "sensitive", "one-per-phone", "done", "closed"], (k) => { reset(k); draw(); });
+  stateButtons($("#stateButtons"), ["consent", "question", "anonymous", "sensitive", "one-per-phone", "done", "closed"], (k) => { reset(k); draw(); TRAIL?.clear("visit_end"); });
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? "";
@@ -80,7 +94,7 @@ function main(): void {
   fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 380);
   $("#panel").addEventListener("change", () => fitToWidth($("#rig"), S.turn === "sideways" ? 700 : Number($("#rig").dataset["width"]) || 380));
 }
-main();
+main(); startTrail();
 /** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
 watchNames(document.body, () => t);
 

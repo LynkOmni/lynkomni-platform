@@ -480,7 +480,7 @@ export interface DevicePlace { id: string; path: string; step?: string }
  *  on every staff Lock and at the end of each visit. */
 export function deviceTrail<T extends object>(R: HistoryRules, o: {
   where: () => DevicePlace | null; state: T; keys: readonly (keyof T)[]; draw: () => void;
-  flows?: Record<string, string>; scroll?: () => HTMLElement | null;
+  flows?: Record<string, string>; flowOf?: (address: string) => string | null; scroll?: () => HTMLElement | null;
   popup?: () => string | null; closePopup?: () => void; device?: Device;
   /** A focus screen that Back never leaves half done (a payment waiting for the provider): Back by any means stays put. */
   hold?: () => boolean;
@@ -496,7 +496,7 @@ export function deviceTrail<T extends object>(R: HistoryRules, o: {
     restore: (c) => { Object.assign(o.state, c); o.draw(); },
     view: () => ({ scroll: o.scroll?.()?.scrollTop ?? 0 }),
     putView: (v) => { const el = o.scroll?.(); if (el) requestAnimationFrame(() => { el.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; }); },
-    flowOf: (a) => o.flows?.[a] ?? o.flows?.[a.split("?")[0] ?? a] ?? null,   // a whole address (with its step) first, then its path
+    flowOf: (a) => o.flowOf?.(a) ?? o.flows?.[a] ?? o.flows?.[a.split("?")[0] ?? a] ?? null,   // a whole address (with its step) first, then its path
     popup: o.popup, closePopup: o.closePopup,
     ...(o.hold ? { leaving: () => ({ screen: o.hold!() ? "payment" : null, dirty: false }), ask: () => Promise.resolve("stay") } : {}),
   }, { device: o.device ?? "tablet", keys: true });

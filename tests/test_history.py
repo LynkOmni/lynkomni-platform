@@ -68,7 +68,7 @@ class Rules(unittest.TestCase):
         seen() after its draws (or the website's own trail), and a staff device clears the trail when it locks."""
         sc = H.RULES["screens"]
         here = sorted(d for d in os.listdir(os.path.join(ROOT, "web", "emulators")) if os.path.isfile(os.path.join(ROOT, "web", "emulators", d, "app.ts")))
-        listed = sc["on_trail"] + list(sc["one_place"]) + list(sc["due"])
+        listed = sc["on_trail"] + list(sc["one_place"]) + list(sc["own_way"]) + list(sc["due"])
         self.assertEqual(sorted(listed), here, "each emulator is listed exactly once")
         self.assertEqual(len(listed), len(set(listed)))
         for e in sc["on_trail"]:
@@ -78,7 +78,7 @@ class Rules(unittest.TestCase):
                 self.assertTrue("seen()" in src or "BrowserTrail" in src, "calls seen() after every draw")
                 if "StaffGate(" in src or "StaffLock" in src:
                     self.assertRegex(src, r'clear\("(staff_lock|visit_end)"\)', "a Lock leaves nothing behind")
-        for e, why in {**sc["one_place"], **sc["due"]}.items():
+        for e, why in {**sc["one_place"], **sc["own_way"], **sc["due"]}.items():
             self.assertGreater(len(why), 30, e)
 
 

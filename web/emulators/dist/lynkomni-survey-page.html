@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-24xfs9TOnRrN7xRsBoQzW14AYQbuZpQLeTE8o3H+BJs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-efJr3l747v0jM+EgOKiL5pq4vJV34dPo1qgsVbReYlA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkSurvey on Your Phone</title>
 <meta name="description" content="Interactive emulator of the LynkSurvey page a person opens on their own phone, with no app and no account: who is asking and why, the code for one answer per phone, one question a page, and thank you with Don't ask me again.">
@@ -999,6 +999,17 @@ body { margin: 0; min-height: 100vh; }
 .ph-uname { overflow-wrap: anywhere; } .ph-ustate { color: var(--text-secondary); font-size: 13px; }
 .ph-logo-row { display: flex; align-items: center; gap: 8px; margin-block: 4px; }
 .ph-logo-row .ph-why { margin: 0; }
+
+/* The browser bar's Back, Forward and Reload in every emulator that draws a browser (NAVIGATION UPDATE 102.13); included with ts/src/history.ts. */
+.navbtns { display: inline-flex; gap: 2px; flex: none; }
+.navb { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 7px; border: 0; border-radius: var(--radius-pill); background: none; color: inherit; cursor: pointer; }
+.navb .ic { width: 18px; height: 18px; }
+.navb:hover:not(:disabled) { background: color-mix(in srgb, currentColor 14%, transparent); }   /* a tint of the bar's own text colour: right on a dark browser bar and on a light one */
+.navb:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.navb:disabled { opacity: .4; cursor: default; }
+.navb.fwd svg, .chrome:dir(rtl) .navb:not(.fwd) svg { transform: scaleX(-1); }
+.chrome:dir(rtl) .navb.fwd svg { transform: none; }
+.win[data-device="phone"] .navb, .device.phone .navb { width: 28px; height: 28px; padding: 6px; }
 
 /* A person's own phone answering a LynkSurvey survey. An original LynkOmni design; every colour is a design token. */
 .phone { inline-size: 340px; padding: 12px 10px 22px; border-radius: 34px; background: linear-gradient(160deg, var(--device-shell-edge), var(--device-shell) 40%, var(--device-glass)); position: relative; box-shadow: 0 24px 50px -22px color-mix(in srgb, var(--device-shell) 70%, transparent); }
@@ -6756,7 +6767,557 @@ function turnDevice(reg, o, refit) {
     refit?.();
 }
 
+// ---- ts/src/history.generated.js
+const HISTORY_RULES = { "agreed": "2026-12-01 (NAVIGATION UPDATE, master blueprint section 102; built from section 5, v0.139.0)", "rule": "Every place has its own address and every move is remembered through one shared part: core/history.py is the reference and ts/src/history.ts must agree on every case of contract/vectors/history.v1.json (run python3 tools/history_vectors.py after a change). No screen writes the browser's history itself.", "moves": { "page": "push", "record": "push", "step": "push", "tab": "replace", "filter": "replace", "search": "replace", "sort": "replace", "expand": "replace", "theme": "replace", "language": "replace", "turn": "none", "popup": { "phone": "push", "tablet": "push", "computer": "none" } }, "restore": ["scroll", "tab", "filters", "search", "expanded", "selected", "draft", "focus"], "done_replaces": ["payment", "refund", "transfer", "vote", "signature", "sign_up", "sign_in", "recovery", "exchange", "booking", "survey_answer"], "focus_screens": ["payment", "pin", "cash_count", "void", "signature", "ballot", "recovery"], "unsaved_choices": ["save_draft", "leave", "stay"], "never_in_address": ["code", "otp", "token", "pin", "password", "passcode", "secret", "key", "card", "pan", "cvv", "session", "recovery_code", "backup_code"], "private_never_cached": true, "clear_on": ["sign_out", "lock_everything", "staff_lock", "visit_end", "idle", "next_pin"], "recent": { "max": 10, "where": "device", "shared_devices": false, "cleared_on": ["sign_out", "lock_everything"] }, "outside_arrival": "up", "keys": { "back": ["Alt+ArrowLeft", "Meta+BracketLeft", "BrowserBack", "mouse:3"], "forward": ["Alt+ArrowRight", "Meta+BracketRight", "BrowserForward", "mouse:4"] }, "rtl_keys_mirror": false, "basic_phone": { "back": "0", "main_menu": "00", "voice_back": "back" }, "max_entries": 50 };
+
+// ---- ts/src/history.js
+const TRAIL_DEVICES = ["phone", "tablet", "computer"];
+function moveKind(R, kind, device = "computer") {
+    const how = R.moves[kind];
+    if (how === undefined)
+        throw new Error(`unknown move ${kind}`);
+    if (typeof how === "object")
+        return how[device] ?? how.computer;
+    return how;
+}
+function isSecret(R, name) {
+    const n = name.toLowerCase().replace(/-/g, "_");
+    return R.never_in_address.some((w) => n === w || n.endsWith("_" + w) || n.startsWith(w + "_"));
+}
+function addressProblems(R, address) {
+    const hash = address.indexOf("#");
+    const frag = hash >= 0 ? address.slice(hash + 1) : "";
+    const noFrag = hash >= 0 ? address.slice(0, hash) : address;
+    const q = noFrag.indexOf("?");
+    const query = q >= 0 ? noFrag.slice(q + 1) : "";
+    const found = [];
+    for (const [k] of new URLSearchParams(query))
+        if (isSecret(R, k))
+            found.push(k);
+    if (frag.includes("="))
+        for (const [k, v] of new URLSearchParams(frag))
+            if (v !== "" && isSecret(R, k))
+                found.push(k);
+    return [...new Set(found)].sort();
+}
+function keyAction(R, k) {
+    const name = k.button !== undefined && k.button !== null ? `mouse:${k.button}`
+        : (k.alt ? "Alt+" : "") + (k.meta ? "Meta+" : "") + (k.ctrl ? "Control+" : "") + (k.key ?? "");
+    if (R.keys.back.includes(name))
+        return "back";
+    if (R.keys.forward.includes(name))
+        return "forward";
+    return null;
+}
+function leaveCheck(R, screen = null, dirty = false) {
+    if (screen !== null && R.focus_screens.includes(screen))
+        return { ask: "focus", choices: ["leave", "stay"] };
+    if (dirty)
+        return { ask: "unsaved", choices: [...R.unsaved_choices] };
+    return null;
+}
+class Trail {
+    R;
+    entries;
+    index = 0;
+    popups = [];
+    recentList = [];
+    device;
+    shared;
+    outside;
+    parent;
+    constructor(R, s) {
+        this.R = R;
+        this.device = s.device ?? "computer";
+        if (!TRAIL_DEVICES.includes(this.device))
+            throw new Error(`unknown device ${this.device}`);
+        this.shared = s.shared ?? false;
+        this.outside = s.outside ?? false;
+        this.parent = s.parent ?? null;
+        this.entries = [{ address: s.address, kind: "page", flow: null, state: {} }];
+        this.seen(s.address, "page");
+    }
+    get here() { return this.entries[this.index]; }
+    canBack() { return this.popups.length > 0 || this.index > 0 || (this.outside && this.parent !== null); }
+    canForward() { return this.popups.length === 0 && this.index < this.entries.length - 1; }
+    recent() { return this.shared && !this.R.recent.shared_devices ? [] : [...this.recentList]; }
+    snapshot() { return { index: this.index, addresses: this.entries.map((e) => e.address), popups: [...this.popups], recent: this.recent() }; }
+    seen(address, kind) {
+        if (this.shared || (kind !== "page" && kind !== "record"))
+            return;
+        this.recentList = [address, ...this.recentList.filter((a) => a !== address)].slice(0, this.R.recent.max);
+    }
+    move(kind, address, state, flow) {
+        const bad = addressProblems(this.R, address);
+        if (bad.length)
+            return { did: "refused", why: "secret_in_address", names: bad };
+        const how = moveKind(this.R, kind, this.device);
+        if (how === "none")
+            return { did: "none" };
+        const entry = { address, kind, flow: flow ?? null, state: { ...(state ?? {}) } };
+        if (how === "replace") {
+            entry.kind = this.here.kind;
+            entry.flow = flow === undefined || flow === null ? this.here.flow : flow;
+            entry.state = { ...this.here.state, ...entry.state };
+            this.entries[this.index] = entry;
+        }
+        else {
+            this.entries.splice(this.index + 1);
+            this.entries.push(entry);
+            this.index += 1;
+            const over = this.entries.length - this.R.max_entries;
+            if (over > 0) {
+                this.entries.splice(0, over);
+                this.index -= over;
+            }
+            this.popups = [];
+        }
+        this.seen(address, entry.kind);
+        return { did: how };
+    }
+    saveState(state) {
+        const keep = {};
+        for (const [k, v] of Object.entries(state))
+            if (this.R.restore.includes(k))
+                keep[k] = v;
+        this.here.state = keep;
+        return keep;
+    }
+    openPopup(name) { this.popups.push(name); return { did: moveKind(this.R, "popup", this.device) }; }
+    closePopup() { const p = this.popups.pop(); return p === undefined ? { did: "none" } : { did: "close_popup", popup: p }; }
+    back(screen = null, dirty = false, confirmed = false) {
+        if (this.popups.length)
+            return this.closePopup();
+        if (!confirmed) {
+            const ask = leaveCheck(this.R, screen, dirty);
+            if (ask)
+                return { did: "ask", ...ask };
+        }
+        if (this.index > 0) {
+            this.index -= 1;
+            return { did: "back", to: this.here.address, state: { ...this.here.state } };
+        }
+        if (this.outside && this.parent !== null) {
+            this.entries.unshift({ address: this.parent, kind: "page", flow: null, state: {} });
+            this.outside = false;
+            this.parent = null;
+            this.seen(this.entries[0].address, "page");
+            return { did: "up", to: this.here.address, state: {} };
+        }
+        return { did: "none" };
+    }
+    forward() {
+        if (!this.canForward())
+            return { did: "none" };
+        this.index += 1;
+        return { did: "forward", to: this.here.address, state: { ...this.here.state } };
+    }
+    flowStart(flow) {
+        const i = this.entries.slice(0, this.index + 1).findIndex((e) => e.flow === flow);
+        return i < 0 ? this.index + 1 : i;
+    }
+    complete(flow, address) {
+        if (!this.R.done_replaces.includes(flow))
+            throw new Error(`${flow} is not a flow that replaces its steps`);
+        this.entries.splice(this.flowStart(flow));
+        this.entries.push({ address, kind: "page", flow: null, state: {} });
+        this.index = this.entries.length - 1;
+        this.popups = [];
+        this.seen(address, "page");
+        return { did: "done", to: address, removed_steps: true };
+    }
+    clear(reason, landing) {
+        if (!this.R.clear_on.includes(reason))
+            throw new Error(`unknown reason ${reason}`);
+        this.entries = [{ address: landing, kind: "page", flow: null, state: {} }];
+        this.index = 0;
+        this.popups = [];
+        this.outside = false;
+        this.parent = null;
+        if (this.R.recent.cleared_on.includes(reason) || this.shared)
+            this.recentList = [];
+        return { did: "cleared", to: landing };
+    }
+}
+function runScript(R, script) {
+    const h = new Trail(R, script.start);
+    return script.steps.map((s) => {
+        let r;
+        switch (s.op) {
+            case "move":
+                r = h.move(s.kind, s.address, s.state, s.flow);
+                break;
+            case "save":
+                r = { did: "saved", kept: h.saveState(s.state) };
+                break;
+            case "popup":
+                r = h.openPopup(s.name);
+                break;
+            case "back":
+                r = h.back(s.screen ?? null, s.dirty ?? false, s.confirmed ?? false);
+                break;
+            case "forward":
+                r = h.forward();
+                break;
+            case "complete":
+                r = h.complete(s.flow, s.address);
+                break;
+            case "clear":
+                r = h.clear(s.reason, s.landing);
+                break;
+            default: throw new Error(s.op);
+        }
+        return { result: r, ...h.snapshot(), can_back: h.canBack(), can_forward: h.canForward() };
+    });
+}
+class BrowserTrail {
+    R;
+    win;
+    host;
+    trail;
+    gen = 1;
+    pending = null;
+    quiet = 0;
+    constructor(R, win, host, start = {}) {
+        this.R = R;
+        this.win = win;
+        this.host = host;
+        const address = win.location.pathname + win.location.search + win.location.hash;
+        this.trail = new Trail(R, { ...start, address });
+        if (this.trail.outside && this.trail.parent !== null) { // came from outside: build the path behind the page
+            const parent = this.trail.parent;
+            this.trail.back();
+            win.history.replaceState(this.mark(), "", parent);
+            this.trail.forward();
+            win.history.pushState(this.mark(), "", address);
+        }
+        else
+            win.history.replaceState(this.mark(), "", address);
+        win.addEventListener("popstate", ((e) => this.onPop(e.state)));
+        if (start.keys)
+            this.listenKeys();
+    }
+    listenKeys() {
+        const R = this.R, win = this.win;
+        win.addEventListener("keydown", ((e) => {
+            const way = keyAction(R, { key: e.key === "[" ? "BracketLeft" : e.key === "]" ? "BracketRight" : e.key, alt: e.altKey, meta: e.metaKey, ctrl: e.ctrlKey });
+            if (way && !e.target?.closest?.("input,textarea,[contenteditable]")) {
+                e.preventDefault?.();
+                way === "back" ? this.back() : this.forward();
+            }
+        }));
+        win.addEventListener("mouseup", ((e) => {
+            const way = keyAction(R, { button: e.button });
+            if (way) {
+                e.preventDefault?.();
+                way === "back" ? this.back() : this.forward();
+            }
+        }));
+    }
+    mark(popup) { return popup ? { lo: this.trail.index, gen: this.gen, popup } : { lo: this.trail.index, gen: this.gen }; }
+    keepView() { if (this.host.view)
+        this.trail.saveState(this.host.view()); }
+    go(kind, address, state, flow) {
+        this.keepView();
+        const popupStep = this.trail.popups.length > 0 && moveKind(this.R, "popup", this.trail.device) === "push";
+        const r = this.trail.move(kind, address, state, flow);
+        if (r.did === "push" && popupStep)
+            this.win.history.replaceState(this.mark(), "", address); // a link in an open menu: the menu's step becomes the page
+        else if (r.did === "push")
+            this.win.history.pushState(this.mark(), "", address);
+        else if (r.did === "replace")
+            this.win.history.replaceState(this.mark(), "", address);
+        return r;
+    }
+    openPopup(name) {
+        const r = this.trail.openPopup(name);
+        if (r.did === "push")
+            this.win.history.pushState(this.mark(name), "", this.trail.here.address);
+        return r;
+    }
+    closedPopup() {
+        const top = this.trail.popups[this.trail.popups.length - 1];
+        if (top === undefined)
+            return;
+        this.trail.closePopup();
+        if (moveKind(this.R, "popup", this.trail.device) === "push") {
+            this.quiet += 1;
+            this.win.history.go(-1);
+        }
+    }
+    back() { this.win.history.go(-1); }
+    forward() { this.win.history.go(1); }
+    complete(flow, address) {
+        const steps = this.trail.index - this.trail.flowStart(flow);
+        const r = this.trail.complete(flow, address);
+        const land = () => this.win.history.replaceState(this.mark(), "", address);
+        if (steps > 0) {
+            this.pending = land;
+            this.quiet += 1;
+            this.win.history.go(-steps);
+        }
+        else if (steps === 0)
+            land();
+        else
+            this.win.history.pushState(this.mark(), "", address);
+        return r;
+    }
+    clear(reason, landing) {
+        const r = this.trail.clear(reason, landing);
+        this.gen += 1;
+        this.win.history.replaceState(this.mark(), "", landing);
+        return r;
+    }
+    onPop(m) {
+        if (this.pending) {
+            const p = this.pending;
+            this.pending = null;
+            this.quiet = Math.max(0, this.quiet - 1);
+            p();
+            return;
+        }
+        if (this.quiet > 0) {
+            this.quiet -= 1;
+            return;
+        }
+        if (!m || m.gen !== this.gen) { // an entry from before a sign-out or Lock: never shown again
+            this.win.history.replaceState(this.mark(), "", this.trail.here.address);
+            this.host.show(this.trail.here.address, { ...this.trail.here.state }, "go");
+            return;
+        }
+        const t = this.trail;
+        if (t.popups.length && m.lo === t.index && !m.popup) { // Back closed the top pop-up
+            const r = t.closePopup();
+            this.host.closePopup?.(r.popup);
+            return;
+        }
+        if (m.lo < t.index) {
+            const leave = this.host.leaving?.() ?? { screen: null, dirty: false };
+            const ask = leaveCheck(this.R, leave.screen, leave.dirty);
+            if (ask && this.host.ask) {
+                this.quiet += 1;
+                this.win.history.go(t.index - m.lo); // stay put while the person decides
+                void this.host.ask(ask).then((choice) => {
+                    if (choice === "leave" || choice === "save_draft") {
+                        this.keepView();
+                        this.quiet += 1;
+                        this.win.history.go(m.lo - t.index);
+                        this.step(m.lo, "back");
+                    }
+                });
+                return;
+            }
+            this.keepView();
+            this.step(m.lo, "back");
+        }
+        else if (m.lo > t.index) {
+            this.keepView();
+            this.step(m.lo, "forward");
+        }
+    }
+    step(to, how) {
+        const t = this.trail;
+        t.popups = [];
+        t.index = Math.max(0, Math.min(to, t.entries.length - 1));
+        this.host.show(t.here.address, { ...t.here.state }, how);
+    }
+}
+class MemoryWindow {
+    list;
+    at = 0;
+    on = {};
+    constructor(address) { this.list = [{ s: null, u: address }]; }
+    get cur() { return this.list[this.at]; }
+    split() {
+        const u = this.cur.u, h = u.indexOf("#"), noH = h >= 0 ? u.slice(0, h) : u, q = noH.indexOf("?");
+        return [q >= 0 ? noH.slice(0, q) : noH, q >= 0 ? noH.slice(q) : "", h >= 0 ? u.slice(h) : ""];
+    }
+    history = {
+        pushState: (s, _t, u) => { this.list.splice(this.at + 1); this.list.push({ s, u: u ?? this.cur.u }); this.at += 1; },
+        replaceState: (s, _t, u) => { this.list[this.at] = { s, u: u ?? this.cur.u }; },
+        go: (n) => {
+            const to = this.at + n;
+            if (n === 0 || to < 0 || to >= this.list.length)
+                return;
+            this.at = to;
+            const state = this.cur.s;
+            queueMicrotask(() => (this.on["popstate"] ?? []).forEach((f) => f({ state })));
+        },
+        get state() { return null; },
+    };
+    get location() { const [pathname, search, hash] = this.split(); return { pathname, search, hash }; }
+    canGo(n) { const to = this.at + n; return to >= 0 && to < this.list.length; }
+    addEventListener(type, fn) {
+        if (type === "popstate")
+            (this.on[type] ??= []).push(fn);
+        else
+            globalThis.document?.addEventListener(type, fn); // keys and mouse buttons inside the page
+    }
+}
+class HashWindow {
+    win;
+    constructor(win) {
+        this.win = win;
+    }
+    wrap = (u) => (u === undefined ? undefined : "#" + u);
+    history = {
+        pushState: (s, t, u) => this.win.history.pushState(s, t, this.wrap(u)),
+        replaceState: (s, t, u) => this.win.history.replaceState(s, t, this.wrap(u)),
+        go: (n) => this.win.history.go(n),
+        get state() { return null; },
+    };
+    get location() {
+        const raw = this.win.location.hash.startsWith("#/") ? this.win.location.hash.slice(1) : "/";
+        const q = raw.indexOf("?");
+        return { pathname: q >= 0 ? raw.slice(0, q) : raw, search: q >= 0 ? raw.slice(q) : "", hash: "" };
+    }
+    addEventListener(type, fn) { this.win.addEventListener(type, fn); }
+}
+class ScreenTrail {
+    R;
+    host;
+    nav;
+    copies = new Map();
+    restoring = false;
+    lastPopup = null;
+    blank;
+    constructor(R, host, opts = {}) {
+        this.R = R;
+        this.host = host;
+        const start = host.address() || "/";
+        this.blank = !host.address();
+        this.copies.set(start, host.snapshot());
+        this.nav = new BrowserTrail(R, opts.win ?? new MemoryWindow(start), {
+            show: (address, state, how) => this.show(address, state, how),
+            view: () => host.view?.() ?? {},
+            leaving: host.leaving ? () => host.leaving() : undefined,
+            ask: host.ask ? (q) => host.ask(q) : undefined,
+            closePopup: () => { this.restoring = true; try {
+                host.closePopup?.();
+            }
+            finally {
+                this.restoring = false;
+            } this.lastPopup = null; },
+        }, { device: opts.device ?? "phone", keys: opts.keys ?? true });
+        this.nav.trail.here.flow = host.flowOf?.(start) ?? null; // a first screen inside a flow (sign-in) leaves history when it is done
+    }
+    show(address, state, how) {
+        const copy = this.copies.get(address);
+        if (copy === undefined)
+            return;
+        this.restoring = true;
+        try {
+            this.host.restore(structuredClone(copy), how);
+            this.host.putView?.(state);
+        }
+        finally {
+            this.restoring = false;
+        }
+        this.lastPopup = this.host.popup?.() ?? null;
+    }
+    seen() {
+        if (this.restoring)
+            return;
+        const address = this.host.address();
+        if (!address)
+            return;
+        const t = this.nav.trail, here = t.here.address;
+        const pop = this.host.popup?.() ?? null;
+        if (pop !== this.lastPopup) {
+            if (pop && !this.lastPopup)
+                this.nav.openPopup(pop);
+            else if (!pop && this.lastPopup)
+                this.nav.closedPopup();
+            this.lastPopup = pop;
+        }
+        const flowHere = t.here.flow, flowNew = this.host.flowOf?.(address) ?? null;
+        if (this.blank) {
+            this.blank = false;
+            this.copies.clear();
+            this.copies.set(address, this.host.snapshot());
+            this.nav.clear("next_pin", address);
+            return;
+        } // the first place after a PIN starts the trail
+        if (address === here) {
+            this.copies.set(address, this.host.snapshot());
+            return;
+        }
+        if (flowHere && flowNew !== flowHere && this.R.done_replaces.includes(flowHere) && t.flowStart(flowHere) <= t.index && this.isEnd(address)) {
+            this.copies.set(address, this.host.snapshot());
+            this.nav.complete(flowHere, address);
+            return;
+        }
+        this.copies.set(address, this.host.snapshot());
+        this.nav.go(flowNew ? "step" : "page", address, {}, flowNew ?? undefined);
+    }
+    isEnd(address) { return !this.nav.trail.entries.slice(0, this.nav.trail.index).some((e) => e.address === address); }
+    back() { this.nav.back(); }
+    forward() { this.nav.forward(); }
+    canBack() { return this.nav.trail.canBack(); }
+    canForward() { return this.nav.trail.canForward(); }
+    clear(reason) { const a = this.host.address() || "/"; this.blank = !this.host.address(); this.copies.clear(); this.copies.set(a, this.host.snapshot()); this.nav.clear(reason, a); }
+}
+function deviceTrail(R, o) {
+    const address = () => {
+        const w = o.where();
+        if (!w)
+            return "";
+        return w.step ? `${w.path}${w.path.includes("?") ? "&" : "?"}step=${encodeURIComponent(w.step)}` : w.path;
+    };
+    return new ScreenTrail(R, {
+        address,
+        snapshot: () => Object.fromEntries(o.keys.map((k) => [k, structuredClone(o.state[k])])),
+        restore: (c) => { Object.assign(o.state, c); o.draw(); },
+        view: () => ({ scroll: o.scroll?.()?.scrollTop ?? 0 }),
+        putView: (v) => { const el = o.scroll?.(); if (el)
+            requestAnimationFrame(() => { el.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; }); },
+        flowOf: (a) => o.flowOf?.(a) ?? o.flows?.[a] ?? o.flows?.[a.split("?")[0] ?? a] ?? null, // a whole address (with its step) first, then its path
+        popup: o.popup, closePopup: o.closePopup,
+        ...(o.hold ? { leaving: () => ({ screen: o.hold() ? "payment" : null, dirty: false }), ask: () => Promise.resolve("stay") } : {}),
+    }, { device: o.device ?? "tablet", keys: true });
+}
+function wireSystemBack(el, onBack) {
+    let from = null;
+    el.addEventListener("pointerdown", (e) => {
+        const r = el.getBoundingClientRect();
+        const edge = e.clientX - r.left < 18 || r.right - e.clientX < 18;
+        from = edge ? { x: e.clientX, y: e.clientY, edge } : null;
+    });
+    el.addEventListener("pointerup", (e) => {
+        if (!from)
+            return;
+        const dx = Math.abs(e.clientX - from.x), dy = Math.abs(e.clientY - from.y);
+        from = null;
+        if (dx > 56 && dy < 40)
+            onBack();
+    });
+    el.addEventListener("pointercancel", () => { from = null; });
+}
+function wireBrowserBar(doc, ways) {
+    doc.addEventListener("click", (e) => {
+        const b = e.target?.closest?.("button[data-hist]");
+        if (!b || b.disabled)
+            return;
+        const w = b.dataset["hist"];
+        if (w === "back")
+            ways.back();
+        else if (w === "forward")
+            ways.forward();
+        else
+            ways.reload();
+    });
+    return () => {
+        const set = (id, on) => { const el = doc.getElementById(id); if (el)
+            el.disabled = !on; };
+        set("hBack", ways.canBack());
+        set("hFwd", ways.canForward());
+        set("hReload", true);
+    };
+}
+
 // ---- web/emulators/survey-page/app.js
+
+
 
 
 
@@ -6784,6 +7345,15 @@ const look = () => ({ t, icon, clock, money: (c) => C.money(c, "USD"), online: S
 const DM = new DeviceMode(DEVICES, "smartphone");
 const DEV = wireDevice(DM, { t, icon: (id) => icon(id), screen: () => document.getElementById("screen"), pad: () => null, back: () => undefined, redraw: () => draw(), rtl: () => document.getElementById("screen")?.dir === "rtl" });
 const WAIT = new PageWait();
+const PLACE = { get step() { return D.phone.step; }, set step(v) { D.phone.step = v; }, get i() { return D.phone.i; }, set i(v) { D.phone.i = v; } };
+let TRAIL = null;
+const SURVEY_PATH = "/sample.place/survey"; // shop.lynkomni.com/(username)/survey
+function startTrail() {
+    TRAIL = deviceTrail(HISTORY_RULES, { where: () => ({ id: D.phone.step, path: SURVEY_PATH, step: D.phone.step === "consent" ? undefined : D.phone.step === "question" ? `q${D.phone.i + 1}` : D.phone.step }),
+        state: PLACE, keys: ["step", "i"], draw: () => draw(), scroll: () => document.querySelector("#screen .sp-body"), device: "phone",
+        flowOf: (a) => (/[?&]step=(code|q\d+)$/.test(a) ? "survey_answer" : null) });
+    wireSystemBack($("#screen"), () => TRAIL?.back());
+}
 function draw() {
     const el = $("#screen");
     DEV.draw(el);
@@ -6801,6 +7371,7 @@ function draw() {
     tl.innerHTML = `<h3>${esc(t("sp_side"))}</h3>${mine ? `<p>${chip(mine.st)}</p>` : ""}${svScreenView(D, look())}<p class="sub">${esc(t("sp_side_note"))}</p>`;
     pageWaiting(WAIT, S, el, t, draw); // PLACEHOLDER UPDATE 83
     wireCodes(el, { t, lang: S.lang }); // section 4C point 1: the code field's resend countdown
+    TRAIL?.seen();
 }
 function act(a) {
     if (a.startsWith("sv:"))
@@ -6825,7 +7396,7 @@ function reset(k) {
 function panel() {
     $("#panel").innerHTML = panelHtml(["online", "firstopen", "plan", "country", "dark", "lang", "turn"], S, W, C, { tiers: TIERS }) + deviceChoiceHtml(DM, t) + hardwareNoneHtml(t);
     $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-    stateButtons($("#stateButtons"), ["consent", "question", "anonymous", "sensitive", "one-per-phone", "done", "closed"], (k) => { reset(k); draw(); });
+    stateButtons($("#stateButtons"), ["consent", "question", "anonymous", "sensitive", "one-per-phone", "done", "closed"], (k) => { reset(k); draw(); TRAIL?.clear("visit_end"); });
 }
 function main() {
     S.country = DATA.packOrder[0] ?? "";
@@ -6853,6 +7424,7 @@ function main() {
     $("#panel").addEventListener("change", () => fitToWidth($("#rig"), S.turn === "sideways" ? 700 : Number($("#rig").dataset["width"]) || 380));
 }
 main();
+startTrail();
 watchNames(document.body, () => t);
 new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k));
 

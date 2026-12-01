@@ -695,7 +695,8 @@
    "sign_in",
    "recovery",
    "exchange",
-   "booking"
+   "booking",
+   "survey_answer"
   ],
   "focus_screens": [
    "payment",
@@ -768,7 +769,7 @@
   },
   "max_entries": 50,
   "screens": {
-   "rule": "Every emulator is listed once: on_trail (it joins through ScreenTrail, deviceTrail or BrowserTrail and calls seen() after every draw), one_place (a page with no places to move between, with the reason) or due (what is still to join, with the step it joins in). tests/test_history.py checks it; build table 102.10 stays open while anything is due.",
+   "rule": "Every emulator is listed once: on_trail (it joins through ScreenTrail, deviceTrail or BrowserTrail and calls seen() after every draw), one_place (a page with no places to move between, with the reason), own_way (a device that goes back its own way, with how) or due (what is still to join, with the step it joins in). tests/test_history.py checks it; build table 102.10 stays open while anything is due.",
    "on_trail": [
     "website",
     "browser-frame",
@@ -783,7 +784,8 @@
     "kitchen-screen",
     "bet-counter",
     "lynk-kiosk",
-    "files-signing"
+    "files-signing",
+    "survey-page"
    ],
    "one_place": {
     "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",
@@ -793,10 +795,11 @@
     "lynk-dscreen": "A display screen showing called tickets; nobody taps it.",
     "mesh-relay": "One status screen of the nearby relay; there are no places to move between."
    },
+   "own_way": {
+    "button-phone": "Menus by numbers: 0 is Back and 00 the Main menu on every menu with a Back line, and on a voice call the spoken word back is 0 (core/channels.py, identity/basic_phone.py and their TypeScript ports, contract vectors)."
+   },
    "due": {
-    "survey-page": "Each question as a step of the survey page, from the shared survey part (ts/src/surveydesk.ts); NAVIGATION UPDATE section 5.",
-    "vcard-card": "The card details shown after the step-up check close on Back first, like any pop-up on a phone; NAVIGATION UPDATE section 5.",
-    "button-phone": "00 for the Main menu in every menu and the spoken word back, in core/channels.py, identity/basic_phone.py and their TypeScript ports; NAVIGATION UPDATE section 5."
+    "vcard-card": "A person's own card belongs to the personal app's card page, built with the customer app in section 7; there the details shown after the step-up check close on Back first, like any pop-up on a phone."
    }
   }
  }
