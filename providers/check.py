@@ -128,8 +128,62 @@ def payer_problems(reg=None):
     return out
 
 
+def directory_problems():
+    """The provider directory (providers/directory.v1.json): every provider is complete and uses known values, every slot it
+    names exists in the ledger, every slot has at least one provider or authority, and every gap has a written reason."""
+    from providers import directory, connect
+    d, out = directory.directory(), []
+    known, packs = set(directory.slots()), set(d["groups"]["ALL"]) | set(d["groups"]["NO_RESIDENTS"])
+    seen, conns = set(), connect.connectors()
+    for p in d["providers"]:
+        pid = p.get("id", "?")
+        if pid in seen: out.append(f"directory {pid}: duplicate id")
+        seen.add(pid)
+        for k in ("name", "slots", "covers", "how", "auth", "sandbox", "route", "docs", "ask_for", "cost"):
+            if not p.get(k): out.append(f"directory {pid}: missing {k}")
+        for s in p.get("slots", []):
+            if s not in known: out.append(f"directory {pid}: unknown slot {s}")
+        for c in p.get("covers", []) + p.get("except_", []):
+            if (c.startswith("@") and c[1:] not in d["groups"]) or (not c.startswith("@") and c not in packs):
+                out.append(f"directory {pid}: unknown country or group {c}")
+        for field, key in (("how", "how"), ("auth", "auth"), ("sandbox", "sandbox"), ("route", "route"), ("cost", "cost")):
+            vals = p.get(field) if isinstance(p.get(field), list) else [p.get(field)]
+            for v in vals:
+                if v not in d["values"][key]: out.append(f"directory {pid}: {field} {v!r} is not a known value")
+        for u in (p.get("docs"), p.get("signup")):
+            if u is not None and not str(u).startswith("https://"): out.append(f"directory {pid}: addresses must be https")
+        if p.get("connect") and p["connect"] not in conns: out.append(f"directory {pid}: connector {p['connect']} does not exist")
+    for sid in sorted(known):
+        if not any(sid in p["slots"] for p in d["providers"]) and not d["authorities"].get(sid):
+            out.append(f"slot {sid}: no provider or authority in the directory")
+    for sid, rows in directory.coverage().items():
+        for c, v in rows.items():
+            if v.startswith("gap:") and v[4:] not in d["gap_reasons"]: out.append(f"slot {sid} {c}: gap without a reason")
+    for cid in conns:
+        if not any(p.get("connect") == cid for p in d["providers"]): out.append(f"connector {cid}: no directory provider uses it")
+    return out
+
+
+def connector_problems():
+    """Ready-made connectors: test and live addresses are https, every operation has a method and path, and no key value
+    is written in the register (only key names)."""
+    from providers import connect
+    out = []
+    for cid, m in connect.connectors().items():
+        for env in connect.ENVS:
+            if not m["base"].get(env, "").startswith("https://"): out.append(f"connector {cid}: {env} address must be https")
+        for op, spec in m["ops"].items():
+            if spec.get("method") not in ("GET", "POST", "PUT", "PATCH", "DELETE") or not spec.get("path", "").startswith("/"):
+                out.append(f"connector {cid}: operation {op} needs a method and a path")
+        text = json.dumps(m)
+        for bad in ("sk_live_", "sk_test_", "FLWSECK", "Bearer ey"):
+            if bad in text: out.append(f"connector {cid}: looks like a key value is written in the register")
+        if m.get("confirm") not in ("status", "webhook", "webhook_then_status"): out.append(f"connector {cid}: confirm must say how a result is confirmed")
+    return out
+
+
 def problems(root=ROOT):
-    return entry_problems(root=root) + unregistered_markers(root=root) + country_problems() + coverage_problems() + payer_problems()
+    return entry_problems(root=root) + unregistered_markers(root=root) + country_problems() + coverage_problems() + payer_problems() + directory_problems() + connector_problems()
 
 
 if __name__ == "__main__":

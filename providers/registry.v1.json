@@ -3932,6 +3932,13 @@
    "why": "Master blueprint 104.8: nobody receives a delivery order until fully verified through a licensed partner; only the owner can sign partners",
    "when": "before build section 7B goes live in a country",
    "status": "open"
+  },
+  {
+   "id": "request-provider-keys",
+   "what": "For each country you open, request access from the chosen providers: in the Partner Hub (staff.lynkomni.com/partner-hub/connect) choose the slot and country, open the first provider, follow its sign-up or sales link and send the ready request message. When the keys arrive, paste them on the same screen and press Test; then file the signed contract and approve with a second person",
+   "why": "Master blueprint section 105: every provider is found and its connection built in; only you can open the accounts and sign the contracts",
+   "when": "when each country is prepared to go live (the screen is built in section 5)",
+   "status": "open"
   }
  ],
  "reminder": {
