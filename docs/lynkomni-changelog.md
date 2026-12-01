@@ -2,11 +2,19 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
-## v0.137.2 (2026-12-01)
+## v0.138.1 (2026-12-01)
 - Real names to sign up, a display name for everyone else (owner): master blueprint section 103, REAL NAME UPDATE, build table 103.9. Everyone signs up with their legal name (a business with its registered name), kept only in the private vault as before, and chooses a display name that everyone else sees, shown with the @username. The legal name is used only where the law or a licensed partner requires it (identity and age checks, payment, card, exchange, lending, insurance and betting partners, tax documents where confirmed, employment, identity signatures, leases, school enrolment, official election rolls, legal requests), always told first and listed afterwards in the account.
 - Display names can be changed up to 3 times in 30 days, never pretend to be someone else, and show a "was called" note for 14 days after a change. An optional Identity checked mark never reveals the legal name.
 - Section 102 (back and forward everywhere, v0.137.1) was missing from the master blueprint itself; it is now written there from its project doc.
 - Built from section 5 (the rules, the display name step on every sign-up screen, the gate on the legal name) through section 14. No price, plan or product change.
+
+## v0.138.0 (2026-12-01)
+Travel booking planned and its sandbox partners in place (owner): the LynkOmni Booking Portal plan (flights and every other booking) joined master blueprint section 64 as 64.12, with build table 64.12.
+- Money (owner decision, option A with B as backup): where the airline, hotel or supplier can take the traveller's card, it is the merchant of record and owes every fare refund; where it cannot, a licensed payment or travel partner holds the money; otherwise the offer is not sold. LynkOmni never holds customer funds and charges only its own service fee through its payment engine.
+- Eight travel services (flights, stays, cars, tours and activities, rail and bus, travel eSIMs, travel cover, the partner that holds the fare) stay "Coming to your country soon." until their supplier is signed in the country. The flight, stay and car supplier, the activities, rail and eSIM suppliers, the insurer, a fraud partner and the money partner work now as sandboxes behind their interfaces (services/travel_partners.py) and are in the provider ledger.
+- The rules every adapter keeps: an order is confirmed only by the supplier's ticket number or booking reference, a payment counts only when the provider confirms it, paid but not delivered (supplier failed, or no ticket in time) is refund_due, money is whole numbers, travellers go only as vault references.
+- The lawyer's and tax adviser's country checks, the phase gates and the ticketing wait are on the later list; the supplier accounts, the money partner, the lawyer's review and IATA accreditation are on the owner's list.
+- Build: the five phases go to section 8 (core and flights), 9 (protection, payments, trip building, rail and bus), 11 (feeds), 12 (second supplier, business travel, agencies) and 14 (going live country by country). No price, plan or product change.
 
 ## v0.137.1 (2026-12-01)
 - Back and forward everywhere planned (owner): master blueprint section 102, NAVIGATION UPDATE, build table 102.10. Every place gets its own address and every move is remembered, so Back and Forward return a person exactly where they were (scroll, filters, tabs and drafts kept) by every means: browser buttons, phone gestures and back buttons, keyboard and mouse buttons, a Back key on buttons-only devices and an on-screen Back where there is no browser bar.

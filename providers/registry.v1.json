@@ -2870,6 +2870,265 @@
     "Set status to contract_signed, then the country switches on by itself"
    ],
    "who_pays": "user"
+  },
+  {
+   "id": "travel_flight_stay_car_supplier",
+   "name": "Duffel",
+   "kind": "travel_supply",
+   "used_by": [
+    "travel_flights",
+    "travel_stays",
+    "travel_cars"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.travel_partners:TravelSupplier",
+   "sandbox": "services.travel_partners:SandboxTravelSupplier",
+   "needed_from_provider": [
+    "Managed Content agreement (no own IATA accreditation needed at the start)",
+    "approval for card payments where the airline or hotel is merchant of record (option A)",
+    "written confirmation that a separate LynkOmni service fee is allowed",
+    "sandbox and live API keys",
+    "webhook signing secret",
+    "per-order fee schedule, hold and ticketing rules"
+   ],
+   "placeholders": [
+    {
+     "file": "services/travel_partners.py",
+     "token": "SandboxTravelSupplier"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "Flights, stays and cars. Pay as you go, no setup fee or monthly minimum; its per-order fee is paid from that order (zero-spend model). Ticketing wait TICKETING_WAIT_S is a placeholder until the contract.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then switch the country on after the lawyer's check (later travel_country_rules)"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "travel_activities_supplier",
+   "name": "Viator",
+   "kind": "travel_supply",
+   "used_by": [
+    "travel_activities"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.travel_partners:TravelSupplier",
+   "sandbox": "services.travel_partners:SandboxTravelSupplier",
+   "needed_from_provider": [
+    "affiliate or merchant agreement",
+    "sandbox and live API keys",
+    "commission terms",
+    "cancellation and refund rules"
+   ],
+   "placeholders": [
+    {
+     "file": "services/travel_partners.py",
+     "token": "SandboxTravelSupplier"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "Tours and activities; GetYourGuide or Klook as a second source. Starts in the affiliate model: the supplier is merchant of record and pays LynkOmni commission.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then switch the country on after the lawyer's check (later travel_country_rules)"
+   ],
+   "who_pays": "none"
+  },
+  {
+   "id": "travel_rail_supplier",
+   "name": "Trainline",
+   "kind": "travel_supply",
+   "used_by": [
+    "travel_rail"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.travel_partners:TravelSupplier",
+   "sandbox": "services.travel_partners:SandboxTravelSupplier",
+   "needed_from_provider": [
+    "partner agreement",
+    "sandbox and live API keys",
+    "booking fee or commission terms",
+    "refund rules per operator"
+   ],
+   "placeholders": [
+    {
+     "file": "services/travel_partners.py",
+     "token": "SandboxTravelSupplier"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "Rail and bus; Omio as the other choice. Booking fee or commission per contract; the operator owes refunds.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then switch the country on after the lawyer's check (later travel_country_rules)"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "travel_esim_supplier",
+   "name": "Airalo",
+   "kind": "travel_supply",
+   "used_by": [
+    "travel_esim"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.travel_partners:TravelSupplier",
+   "sandbox": "services.travel_partners:SandboxTravelSupplier",
+   "needed_from_provider": [
+    "partner agreement",
+    "sandbox and live API keys",
+    "wholesale prices",
+    "fault and refund rules (usually non-refundable once installed, shown before purchase)"
+   ],
+   "placeholders": [
+    {
+     "file": "services/travel_partners.py",
+     "token": "SandboxTravelSupplier"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "Travel eSIMs through its partner API. LynkOmni sets its own margin; the wholesale cost is paid from that purchase.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then switch the country on after the lawyer's check (later travel_country_rules)"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "travel_cover_partner",
+   "name": "Cover Genius",
+   "kind": "insurance",
+   "used_by": [
+    "travel_cover"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.travel_partners:CoverPartner",
+   "sandbox": "services.travel_partners:SandboxCoverPartner",
+   "needed_from_provider": [
+    "distribution agreement with the licensed insurer",
+    "sandbox and live API keys",
+    "commission terms",
+    "policy wording per country and who pays claims"
+   ],
+   "placeholders": [
+    {
+     "file": "services/travel_partners.py",
+     "token": "SandboxCoverPartner"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "Travel cover and refund protection (XCover). The traveller pays the premium; the insurer pays every claim; never pre-ticked.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then switch the country on after the lawyer's check (later travel_country_rules)"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "travel_fraud_partner",
+   "name": "Travel fraud partner",
+   "kind": "fraud",
+   "used_by": [
+    "travel_flights",
+    "travel_stays",
+    "travel_cars",
+    "travel_esim",
+    "travel_partner_pay"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.travel_partners:FraudPartner",
+   "sandbox": "services.travel_partners:SandboxFraudPartner",
+   "needed_from_provider": [
+    "agreement priced per approved order with a chargeback guarantee",
+    "sandbox and live API keys",
+    "decision and appeal rules"
+   ],
+   "placeholders": [
+    {
+     "file": "services/travel_partners.py",
+     "token": "SandboxFraudPartner"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "Chosen at signing: priced per approved order with a chargeback guarantee. Per approved order, paid from that order's money; no annual licence. Partner chosen at signing.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then switch the country on after the lawyer's check (later travel_country_rules)"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "travel_money_partner",
+   "name": "Travel money partner",
+   "kind": "merchant_of_record",
+   "used_by": [
+    "travel_partner_pay"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.travel_partners:TravelMoneyPartner",
+   "sandbox": "services.travel_partners:SandboxTravelMoneyPartner",
+   "needed_from_provider": [
+    "licence to hold and settle customer funds in the country",
+    "merchant of record agreement covering suppliers and LynkOmni's share",
+    "fee schedule",
+    "refund and chargeback duties"
+   ],
+   "placeholders": [
+    {
+     "file": "services/travel_partners.py",
+     "token": "SandboxTravelMoneyPartner"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "Option B: a licensed payment or travel partner that holds the fare. Used only where the supplier cannot take the card (owner 2026-12-01). Its fee goes into the price; refund duty follows its contract.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then switch the country on after the lawyer's check (later travel_country_rules)"
+   ],
+   "who_pays": "user"
   }
  ],
  "later": [
@@ -3389,6 +3648,57 @@
    "placeholders": [],
    "done_when": "Each country's betting rules are confirmed in writing and kept in its pack; where betting is not allowed the service is never offered there.",
    "blocks_note": "betting in any country"
+  },
+  {
+   "id": "travel_country_rules",
+   "name": "Each country's travel rules checked by the lawyer and tax adviser",
+   "blocks": [
+    "travel_flights",
+    "travel_stays",
+    "travel_cars",
+    "travel_activities",
+    "travel_rail",
+    "travel_esim",
+    "travel_cover",
+    "travel_partner_pay"
+   ],
+   "status": "pending",
+   "why_not_now": "Needs the lawyer and tax adviser per launch country: seller-of-travel licences and bonds, ATOL and package travel (separate-booking notices until LynkOmni is an organiser), all-in pricing, refund duties (US DOT, EU 261, UK 261, Canada APPR), sanctions screening, data rules, and the VAT model (disclosed agent or margin scheme).",
+   "placeholders": [],
+   "done_when": "The country's travel compliance register entry is marked done by the lawyer or adviser and kept in its pack; until then every travel service shows Coming to your country soon.",
+   "blocks_note": "travel booking in any country"
+  },
+  {
+   "id": "travel_phase_gates",
+   "name": "Each travel phase opens to real travellers only when the previous phase's numbers hold",
+   "blocks": [
+    "travel_stays",
+    "travel_cars",
+    "travel_activities",
+    "travel_rail",
+    "travel_esim",
+    "travel_cover"
+   ],
+   "status": "pending",
+   "why_not_now": "Needs live numbers from real bookings: phase 1 needs 0 paid-but-unticketed orders and contribution at target for 4 weeks; phase 2 needs signed insurer contracts; phase 3 needs the lawyer's approval of the separate-booking notices; phase 4 needs price accuracy above 98%.",
+   "placeholders": [],
+   "done_when": "Each phase's gate is met and recorded in docs/lynkomni-decisions.md before the next phase is switched on."
+  },
+  {
+   "id": "travel_ticketing_wait",
+   "name": "The ticketing wait and the contribution floor set from the supplier contracts",
+   "blocks": [
+    "travel_flights"
+   ],
+   "status": "pending",
+   "why_not_now": "The longest wait for a ticket and the minimum contribution per order depend on the signed supplier and fraud contracts.",
+   "placeholders": [
+    {
+     "file": "services/travel_partners.py",
+     "token": "TICKETING_WAIT_S"
+    }
+   ],
+   "done_when": "TICKETING_WAIT_S and the floor come from the signed contracts and the owner's approval."
   }
  ],
  "user_actions": [
@@ -3573,6 +3883,34 @@
    "what": "At go-live, set up the three outside sign-in ways with the company admin accounts: Google, create the sign-in client in Google Cloud and get its consent screen verified (it needs the Privacy and Terms pages); Microsoft, register LynkOmni as an app (free) and later complete publisher verification; Apple, turn on Sign in with Apple in the Apple Developer account and register LynkOmni's sending addresses for Hide my email. Claude prepares every setting and the exact steps",
    "why": "Continue with Google, Microsoft and Apple (master blueprint 101) run on sandbox providers until the owner's accounts exist; only the owner can create and verify them",
    "when": "at go-live, after REMINDER items 12 and 13",
+   "status": "open"
+  },
+  {
+   "id": "travel-supplier-accounts",
+   "what": "Create the company accounts with the travel suppliers (Duffel; Viator; Trainline or Omio; Airalo; Cover Genius) and a fraud partner priced per approved order, and ask Duffel in writing for card payments where the airline or hotel is merchant of record and for permission to charge a separate service fee. Claude prepares the applications and the questions",
+   "why": "Travel booking (master blueprint 64.12) runs on sandbox suppliers until the company's own agreements exist; only the owner can sign them",
+   "when": "before build section 8 ends, so phase 1 can go live in section 14",
+   "status": "open"
+  },
+  {
+   "id": "travel-money-partner",
+   "what": "Choose and sign the licensed payment or travel partner that holds the fare where the airline or hotel cannot take the card (option B backup)",
+   "why": "Owner decision 2026-12-01: option A with B as backup; LynkOmni never holds customer funds, so offers the supplier cannot take payment for are sold only through this partner",
+   "when": "before travel goes live in a country (section 14)",
+   "status": "open"
+  },
+  {
+   "id": "travel-lawyer-review",
+   "what": "Have the lawyer and tax adviser check each launch country's travel rules (licences and bonds, package travel and separate-booking notices, refund duties, sanctions, data rules, VAT model) and confirm the names LynkBooking and LynkBooking Pass for travel",
+   "why": "Every travel service stays Coming to your country soon until its country's register entry is done (later travel_country_rules)",
+   "when": "before travel goes live in a country (section 14)",
+   "status": "open"
+  },
+  {
+   "id": "travel-iata",
+   "what": "Apply for LynkOmni's own IATA accreditation when the volume justifies it (phase 5)",
+   "why": "Phase 5 of the travel build; not needed at the start because Duffel's Managed Content covers ticketing",
+   "when": "phase 5, when the numbers justify it",
    "status": "open"
   }
  ],
