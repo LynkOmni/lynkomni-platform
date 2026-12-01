@@ -53,7 +53,19 @@ def gates(item):
     return [s for s in item["used_by"] if s not in p1]
 
 
+_LIVE = {"lookup": None}
+
+
+def set_live_lookup(fn):
+    """The Partner Hub (services/partner_connections.py) tells the ledger which slots are live per country: a connection is
+    live only after its test, a signed contract and two staff approvals. None switches the lookup off."""
+    _LIVE["lookup"] = fn
+
+
 def item_status(item, country):
+    fn = _LIVE["lookup"]
+    if fn and country and fn(item["id"], country):
+        return "live"
     return (item.get("country_status") or {}).get(country, item["status"])
 
 

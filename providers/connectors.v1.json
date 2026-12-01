@@ -1,0 +1,876 @@
+{
+ "version": 1,
+ "description": "Ready-made connections for providers in providers/directory.v1.json (owner request 2026-12-01, master blueprint section 105). Each entry gives the provider's test and live addresses, how requests are signed, a test call, how its notices are checked and how LynkOmni's operations map onto its API, so staff only add the keys the provider gives and press Test. Keys never live here: only the names of the keys, read from the secret store. Request shapes follow the provider's public documentation on 2026-12-01; the Test call and the sandbox run on connection confirm them before anything goes live. Read only through providers/connect.py.",
+ "checked": "2026-12-01",
+ "connectors": {
+  "stripe": {
+   "base": {
+    "test": "https://api.stripe.com",
+    "live": "https://api.stripe.com"
+   },
+   "auth": {
+    "scheme": "bearer",
+    "secret": "secret_key"
+   },
+   "health": {
+    "method": "GET",
+    "path": "/v1/balance"
+   },
+   "webhook": {
+    "scheme": "stripe_signature",
+    "header": "Stripe-Signature",
+    "secret": "webhook_secret",
+    "tolerance_s": 300
+   },
+   "ops": {
+    "charge": {
+     "method": "POST",
+     "path": "/v1/payment_intents",
+     "encode": "form",
+     "amount": "minor",
+     "body": {
+      "amount": "{amount}",
+      "currency": "{currency_lower}",
+      "automatic_payment_methods[enabled]": "true",
+      "metadata[lynk_key]": "{key}"
+     },
+     "idempotency_header": "Idempotency-Key",
+     "ref": "id"
+    },
+    "status": {
+     "method": "GET",
+     "path": "/v1/payment_intents/{ref}",
+     "state_field": "status",
+     "confirmed": [
+      "succeeded"
+     ],
+     "failed": [
+      "canceled"
+     ]
+    },
+    "refund": {
+     "method": "POST",
+     "path": "/v1/refunds",
+     "encode": "form",
+     "amount": "minor",
+     "body": {
+      "payment_intent": "{ref}",
+      "amount": "{amount}"
+     },
+     "idempotency_header": "Idempotency-Key",
+     "ref": "id"
+    }
+   },
+   "confirm": "webhook_then_status"
+  },
+  "adyen": {
+   "base": {
+    "test": "https://checkout-test.adyen.com/v71",
+    "live": "https://{live_prefix}-checkout-live.adyenpayments.com/checkout/v71"
+   },
+   "auth": {
+    "scheme": "header",
+    "header": "X-API-Key",
+    "secret": "api_key",
+    "extra": [
+     "merchant_account",
+     "live_prefix"
+    ]
+   },
+   "health": {
+    "method": "POST",
+    "path": "/paymentMethods",
+    "body": {
+     "merchantAccount": "{merchant_account}"
+    }
+   },
+   "webhook": {
+    "scheme": "adyen_hmac",
+    "secret": "hmac_key"
+   },
+   "ops": {
+    "charge": {
+     "method": "POST",
+     "path": "/sessions",
+     "amount": "minor",
+     "body": {
+      "merchantAccount": "{merchant_account}",
+      "amount": {
+       "value": "{amount}",
+       "currency": "{currency}"
+      },
+      "reference": "{key}",
+      "returnUrl": "{return_url}"
+     },
+     "idempotency_header": "Idempotency-Key",
+     "ref": "id"
+    }
+   },
+   "confirm": "webhook"
+  },
+  "flutterwave": {
+   "base": {
+    "test": "https://api.flutterwave.com/v3",
+    "live": "https://api.flutterwave.com/v3"
+   },
+   "auth": {
+    "scheme": "bearer",
+    "secret": "secret_key"
+   },
+   "health": {
+    "method": "GET",
+    "path": "/balances"
+   },
+   "webhook": {
+    "scheme": "shared_secret_header",
+    "header": "verif-hash",
+    "secret": "secret_hash"
+   },
+   "ops": {
+    "charge": {
+     "method": "POST",
+     "path": "/payments",
+     "amount": "major_string",
+     "body": {
+      "tx_ref": "{key}",
+      "amount": "{amount}",
+      "currency": "{currency}",
+      "redirect_url": "{return_url}",
+      "customer": {
+       "email": "{customer_email}"
+      }
+     },
+     "ref": "data.link"
+    },
+    "status": {
+     "method": "GET",
+     "path": "/transactions/verify_by_reference?tx_ref={key}",
+     "state_field": "data.status",
+     "confirmed": [
+      "successful"
+     ],
+     "failed": [
+      "failed"
+     ]
+    }
+   },
+   "confirm": "webhook_then_status"
+  },
+  "paystack": {
+   "base": {
+    "test": "https://api.paystack.co",
+    "live": "https://api.paystack.co"
+   },
+   "auth": {
+    "scheme": "bearer",
+    "secret": "secret_key"
+   },
+   "health": {
+    "method": "GET",
+    "path": "/balance"
+   },
+   "webhook": {
+    "scheme": "hmac_sha512_hex",
+    "header": "x-paystack-signature",
+    "secret": "secret_key"
+   },
+   "ops": {
+    "charge": {
+     "method": "POST",
+     "path": "/transaction/initialize",
+     "amount": "minor",
+     "body": {
+      "email": "{customer_email}",
+      "amount": "{amount}",
+      "currency": "{currency}",
+      "reference": "{key}",
+      "callback_url": "{return_url}"
+     },
+     "ref": "data.reference"
+    },
+    "status": {
+     "method": "GET",
+     "path": "/transaction/verify/{key}",
+     "state_field": "data.status",
+     "confirmed": [
+      "success"
+     ],
+     "failed": [
+      "failed",
+      "abandoned",
+      "reversed"
+     ]
+    }
+   },
+   "confirm": "webhook_then_status"
+  },
+  "pawapay": {
+   "base": {
+    "test": "https://api.sandbox.pawapay.io",
+    "live": "https://api.pawapay.io"
+   },
+   "auth": {
+    "scheme": "bearer",
+    "secret": "api_token"
+   },
+   "health": {
+    "method": "GET",
+    "path": "/active-conf"
+   },
+   "webhook": {
+    "scheme": "status_lookup"
+   },
+   "ops": {
+    "charge": {
+     "method": "POST",
+     "path": "/deposits",
+     "amount": "major_string",
+     "body": {
+      "depositId": "{key_uuid}",
+      "amount": "{amount}",
+      "currency": "{currency}",
+      "correspondent": "{network_code}",
+      "payer": {
+       "type": "MSISDN",
+       "address": {
+        "value": "{msisdn}"
+       }
+      },
+      "customerTimestamp": "{now_iso}",
+      "statementDescription": "{statement}"
+     },
+     "ref": "depositId"
+    },
+    "status": {
+     "method": "GET",
+     "path": "/deposits/{ref}",
+     "state_field": "0.status",
+     "confirmed": [
+      "COMPLETED"
+     ],
+     "failed": [
+      "FAILED"
+     ]
+    }
+   },
+   "confirm": "status",
+   "notes": "Merchant API v1 shape; switch to v2 paths when the account is opened on v2."
+  },
+  "mtn_momo": {
+   "base": {
+    "test": "https://sandbox.momodeveloper.mtn.com",
+    "live": "https://proxy.momoapi.mtn.com"
+   },
+   "auth": {
+    "scheme": "momo_token",
+    "token_path": "/collection/token/",
+    "user": "api_user",
+    "secret": "api_key",
+    "subscription_key": "subscription_key",
+    "extra": [
+     "target_environment"
+    ]
+   },
+   "health": {
+    "method": "GET",
+    "path": "/collection/v1_0/account/balance"
+   },
+   "webhook": {
+    "scheme": "status_lookup"
+   },
+   "ops": {
+    "charge": {
+     "method": "POST",
+     "path": "/collection/v1_0/requesttopay",
+     "amount": "major_string",
+     "reference_header": "X-Reference-Id",
+     "body": {
+      "amount": "{amount}",
+      "currency": "{currency}",
+      "externalId": "{key}",
+      "payer": {
+       "partyIdType": "MSISDN",
+       "partyId": "{msisdn}"
+      },
+      "payerMessage": "{statement}",
+      "payeeNote": "{statement}"
+     },
+     "ref": "@reference"
+    },
+    "status": {
+     "method": "GET",
+     "path": "/collection/v1_0/requesttopay/{ref}",
+     "state_field": "status",
+     "confirmed": [
+      "SUCCESSFUL"
+     ],
+     "failed": [
+      "FAILED",
+      "REJECTED",
+      "TIMEOUT"
+     ]
+    }
+   },
+   "confirm": "status"
+  },
+  "airtel_africa": {
+   "base": {
+    "test": "https://openapiuat.airtel.africa",
+    "live": "https://openapi.airtel.africa"
+   },
+   "auth": {
+    "scheme": "oauth2_client_credentials",
+    "token_path": "/auth/oauth2/token",
+    "token_body": "json",
+    "client_id": "client_id",
+    "secret": "client_secret",
+    "extra": [
+     "country",
+     "currency"
+    ]
+   },
+   "health": {
+    "method": "GET",
+    "path": "/standard/v1/users/{health_msisdn}",
+    "optional": true
+   },
+   "webhook": {
+    "scheme": "status_lookup"
+   },
+   "ops": {
+    "charge": {
+     "method": "POST",
+     "path": "/merchant/v1/payments/",
+     "amount": "major_string",
+     "headers": {
+      "X-Country": "{country}",
+      "X-Currency": "{currency}"
+     },
+     "body": {
+      "reference": "{statement}",
+      "subscriber": {
+       "country": "{country}",
+       "currency": "{currency}",
+       "msisdn": "{msisdn_local}"
+      },
+      "transaction": {
+       "amount": "{amount}",
+       "country": "{country}",
+       "currency": "{currency}",
+       "id": "{key}"
+      }
+     },
+     "ref": "@key"
+    },
+    "status": {
+     "method": "GET",
+     "path": "/standard/v1/payments/{ref}",
+     "headers": {
+      "X-Country": "{country}",
+      "X-Currency": "{currency}"
+     },
+     "state_field": "data.transaction.status",
+     "confirmed": [
+      "TS"
+     ],
+     "failed": [
+      "TF"
+     ]
+    }
+   },
+   "confirm": "status"
+  },
+  "mpesa_daraja": {
+   "base": {
+    "test": "https://sandbox.safaricom.co.ke",
+    "live": "https://api.safaricom.co.ke"
+   },
+   "auth": {
+    "scheme": "daraja_token",
+    "token_path": "/oauth/v1/generate?grant_type=client_credentials",
+    "client_id": "consumer_key",
+    "secret": "consumer_secret",
+    "extra": [
+     "short_code",
+     "passkey"
+    ]
+   },
+   "health": {
+    "method": "GET",
+    "path": "/oauth/v1/generate?grant_type=client_credentials",
+    "token_only": true
+   },
+   "webhook": {
+    "scheme": "status_lookup"
+   },
+   "ops": {
+    "charge": {
+     "method": "POST",
+     "path": "/mpesa/stkpush/v1/processrequest",
+     "amount": "major_whole",
+     "body": {
+      "BusinessShortCode": "{short_code}",
+      "Password": "{daraja_password}",
+      "Timestamp": "{daraja_timestamp}",
+      "TransactionType": "CustomerPayBillOnline",
+      "Amount": "{amount}",
+      "PartyA": "{msisdn}",
+      "PartyB": "{short_code}",
+      "PhoneNumber": "{msisdn}",
+      "CallBackURL": "{callback_url}",
+      "AccountReference": "{statement}",
+      "TransactionDesc": "{statement}"
+     },
+     "ref": "CheckoutRequestID"
+    },
+    "status": {
+     "method": "POST",
+     "path": "/mpesa/stkpushquery/v1/query",
+     "body": {
+      "BusinessShortCode": "{short_code}",
+      "Password": "{daraja_password}",
+      "Timestamp": "{daraja_timestamp}",
+      "CheckoutRequestID": "{ref}"
+     },
+     "state_field": "ResultCode",
+     "confirmed": [
+      "0"
+     ],
+     "failed_other": true
+    }
+   },
+   "confirm": "status"
+  },
+  "razorpay": {
+   "base": {
+    "test": "https://api.razorpay.com/v1",
+    "live": "https://api.razorpay.com/v1"
+   },
+   "auth": {
+    "scheme": "basic",
+    "user": "key_id",
+    "secret": "key_secret"
+   },
+   "health": {
+    "method": "GET",
+    "path": "/payments?count=1"
+   },
+   "webhook": {
+    "scheme": "hmac_sha256_hex",
+    "header": "X-Razorpay-Signature",
+    "secret": "webhook_secret"
+   },
+   "ops": {
+    "charge": {
+     "method": "POST",
+     "path": "/orders",
+     "amount": "minor",
+     "body": {
+      "amount": "{amount}",
+      "currency": "{currency}",
+      "receipt": "{key}"
+     },
+     "ref": "id"
+    },
+    "status": {
+     "method": "GET",
+     "path": "/orders/{ref}",
+     "state_field": "status",
+     "confirmed": [
+      "paid"
+     ],
+     "failed": []
+    }
+   },
+   "confirm": "webhook_then_status"
+  },
+  "xendit": {
+   "base": {
+    "test": "https://api.xendit.co",
+    "live": "https://api.xendit.co"
+   },
+   "auth": {
+    "scheme": "basic",
+    "user": "secret_key",
+    "secret": "",
+    "secret_is_user": true
+   },
+   "health": {
+    "method": "GET",
+    "path": "/balance"
+   },
+   "webhook": {
+    "scheme": "shared_secret_header",
+    "header": "x-callback-token",
+    "secret": "callback_token"
+   },
+   "ops": {
+    "charge": {
+     "method": "POST",
+     "path": "/v2/invoices",
+     "amount": "major_string",
+     "body": {
+      "external_id": "{key}",
+      "amount": "{amount}",
+      "currency": "{currency}"
+     },
+     "ref": "id"
+    },
+    "status": {
+     "method": "GET",
+     "path": "/v2/invoices/{ref}",
+     "state_field": "status",
+     "confirmed": [
+      "PAID",
+      "SETTLED"
+     ],
+     "failed": [
+      "EXPIRED"
+     ]
+    }
+   },
+   "confirm": "webhook_then_status"
+  },
+  "wise": {
+   "base": {
+    "test": "https://api.sandbox.transferwise.tech",
+    "live": "https://api.transferwise.com"
+   },
+   "auth": {
+    "scheme": "bearer",
+    "secret": "api_token",
+    "extra": [
+     "profile_id"
+    ]
+   },
+   "health": {
+    "method": "GET",
+    "path": "/v2/profiles"
+   },
+   "webhook": {
+    "scheme": "rsa_sha256",
+    "header": "X-Signature-SHA256",
+    "public_key": "wise_public_key"
+   },
+   "ops": {
+    "quote": {
+     "method": "POST",
+     "path": "/v3/profiles/{profile_id}/quotes",
+     "amount": "major_string",
+     "body": {
+      "sourceCurrency": "{currency}",
+      "targetCurrency": "{target_currency}",
+      "sourceAmount": "{amount}"
+     },
+     "ref": "id"
+    }
+   },
+   "confirm": "webhook_then_status"
+  },
+  "onfido": {
+   "base": {
+    "test": "https://api.eu.onfido.com/v3.6",
+    "live": "https://api.{region}.onfido.com/v3.6"
+   },
+   "auth": {
+    "scheme": "token_header",
+    "header": "Authorization",
+    "prefix": "Token token=",
+    "secret": "api_token",
+    "extra": [
+     "region"
+    ]
+   },
+   "health": {
+    "method": "GET",
+    "path": "/applicants?per_page=1"
+   },
+   "webhook": {
+    "scheme": "hmac_sha256_hex",
+    "header": "X-SHA2-Signature",
+    "secret": "webhook_token"
+   },
+   "ops": {
+    "check": {
+     "method": "POST",
+     "path": "/workflow_runs",
+     "body": {
+      "workflow_id": "{workflow_id}",
+      "applicant_id": "{applicant_id}"
+     },
+     "ref": "id"
+    }
+   },
+   "confirm": "webhook_then_status"
+  },
+  "smile_id": {
+   "base": {
+    "test": "https://testapi.smileidentity.com/v1",
+    "live": "https://api.smileidentity.com/v1"
+   },
+   "auth": {
+    "scheme": "smile_signature",
+    "partner": "partner_id",
+    "secret": "api_key"
+   },
+   "health": {
+    "method": "GET",
+    "path": "/services"
+   },
+   "webhook": {
+    "scheme": "smile_signature"
+   },
+   "ops": {
+    "check": {
+     "method": "POST",
+     "path": "/id_verification",
+     "body": {
+      "partner_id": "{partner_id}",
+      "timestamp": "{smile_timestamp}",
+      "signature": "{smile_signature}",
+      "country": "{country}",
+      "id_type": "{id_type}",
+      "partner_params": {
+       "job_id": "{key}",
+       "user_id": "{user_ref}",
+       "job_type": 5
+      }
+     },
+     "ref": "SmileJobID"
+    }
+   },
+   "confirm": "webhook"
+  },
+  "twilio": {
+   "base": {
+    "test": "https://api.twilio.com/2010-04-01",
+    "live": "https://api.twilio.com/2010-04-01"
+   },
+   "auth": {
+    "scheme": "basic",
+    "user": "account_sid",
+    "secret": "auth_token"
+   },
+   "health": {
+    "method": "GET",
+    "path": "/Accounts/{account_sid}.json"
+   },
+   "webhook": {
+    "scheme": "twilio_signature",
+    "header": "X-Twilio-Signature",
+    "secret": "auth_token"
+   },
+   "ops": {
+    "send": {
+     "method": "POST",
+     "path": "/Accounts/{account_sid}/Messages.json",
+     "encode": "form",
+     "body": {
+      "To": "{to}",
+      "MessagingServiceSid": "{messaging_service_sid}",
+      "Body": "{text}"
+     },
+     "ref": "sid"
+    }
+   },
+   "confirm": "webhook"
+  },
+  "infobip": {
+   "base": {
+    "test": "https://{base_subdomain}.api.infobip.com",
+    "live": "https://{base_subdomain}.api.infobip.com"
+   },
+   "auth": {
+    "scheme": "token_header",
+    "header": "Authorization",
+    "prefix": "App ",
+    "secret": "api_key",
+    "extra": [
+     "base_subdomain"
+    ]
+   },
+   "health": {
+    "method": "GET",
+    "path": "/account/1/balance"
+   },
+   "webhook": {
+    "scheme": "status_lookup"
+   },
+   "ops": {
+    "send": {
+     "method": "POST",
+     "path": "/sms/2/text/advanced",
+     "body": {
+      "messages": [
+       {
+        "destinations": [
+         {
+          "to": "{to}"
+         }
+        ],
+        "from": "{sender}",
+        "text": "{text}"
+       }
+      ]
+     },
+     "ref": "messages.0.messageId"
+    }
+   },
+   "confirm": "webhook"
+  },
+  "africas_talking": {
+   "base": {
+    "test": "https://api.sandbox.africastalking.com",
+    "live": "https://api.africastalking.com"
+   },
+   "auth": {
+    "scheme": "header",
+    "header": "apiKey",
+    "secret": "api_key",
+    "extra": [
+     "username"
+    ]
+   },
+   "health": {
+    "method": "GET",
+    "path": "/version1/user?username={username}"
+   },
+   "webhook": {
+    "scheme": "status_lookup"
+   },
+   "ops": {
+    "send": {
+     "method": "POST",
+     "path": "/version1/messaging",
+     "encode": "form",
+     "body": {
+      "username": "{username}",
+      "to": "{to}",
+      "message": "{text}",
+      "from": "{sender}"
+     },
+     "ref": "SMSMessageData.Recipients.0.messageId"
+    }
+   },
+   "confirm": "webhook",
+   "notes": "USSD comes to LynkOmni as a form post (sessionId, serviceCode, phoneNumber, text); the reply starts with CON or END (core/channels.py)."
+  },
+  "reloadly": {
+   "base": {
+    "test": "https://topups-sandbox.reloadly.com",
+    "live": "https://topups.reloadly.com"
+   },
+   "auth": {
+    "scheme": "oauth2_client_credentials",
+    "token_url": "https://auth.reloadly.com/oauth/token",
+    "token_body": "json",
+    "client_id": "client_id",
+    "secret": "client_secret",
+    "audience": {
+     "test": "https://topups-sandbox.reloadly.com",
+     "live": "https://topups.reloadly.com"
+    },
+    "accept": "application/com.reloadly.topups-v1+json"
+   },
+   "health": {
+    "method": "GET",
+    "path": "/accounts/balance"
+   },
+   "webhook": {
+    "scheme": "status_lookup"
+   },
+   "ops": {
+    "topup": {
+     "method": "POST",
+     "path": "/topups",
+     "amount": "major_string",
+     "body": {
+      "operatorId": "{operator_id}",
+      "amount": "{amount}",
+      "useLocalAmount": true,
+      "customIdentifier": "{key}",
+      "recipientPhone": {
+       "countryCode": "{country}",
+       "number": "{msisdn_local}"
+      }
+     },
+     "ref": "transactionId"
+    }
+   },
+   "confirm": "status"
+  },
+  "duffel": {
+   "base": {
+    "test": "https://api.duffel.com",
+    "live": "https://api.duffel.com"
+   },
+   "auth": {
+    "scheme": "bearer",
+    "secret": "access_token",
+    "headers": {
+     "Duffel-Version": "v2"
+    }
+   },
+   "health": {
+    "method": "GET",
+    "path": "/air/airlines?limit=1"
+   },
+   "webhook": {
+    "scheme": "timestamped_hmac",
+    "header": "X-Duffel-Signature",
+    "secret": "webhook_secret",
+    "tolerance_s": 300
+   },
+   "ops": {
+    "search": {
+     "method": "POST",
+     "path": "/air/offer_requests",
+     "body": {
+      "data": {
+       "slices": "{slices}",
+       "passengers": "{passengers}",
+       "cabin_class": "{cabin_class}"
+      }
+     },
+     "ref": "data.id"
+    }
+   },
+   "confirm": "webhook_then_status"
+  },
+  "airalo": {
+   "base": {
+    "test": "https://sandbox-partners-api.airalo.com/v2",
+    "live": "https://partners-api.airalo.com/v2"
+   },
+   "auth": {
+    "scheme": "oauth2_client_credentials",
+    "token_path": "/token",
+    "token_body": "form",
+    "client_id": "client_id",
+    "secret": "client_secret"
+   },
+   "health": {
+    "method": "GET",
+    "path": "/packages?limit=1"
+   },
+   "webhook": {
+    "scheme": "status_lookup"
+   },
+   "ops": {
+    "order": {
+     "method": "POST",
+     "path": "/orders",
+     "encode": "form",
+     "body": {
+      "quantity": "1",
+      "package_id": "{package_id}",
+      "type": "sim",
+      "description": "{key}"
+     },
+     "ref": "data.id"
+    }
+   },
+   "confirm": "status"
+  }
+ }
+}
