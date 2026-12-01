@@ -2800,6 +2800,55 @@
      "done": {}
     }
    ]
+  },
+  {
+   "id": "104.6",
+   "update": "MARKETPLACE UPDATE",
+   "blueprint_section": 104,
+   "rows": [
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "LynkMarket for buyers in the customer app, shop and pay pages: every category a shop offers (food and drink, groceries, goods, services, digital products and the rest), search and filters by category, pickup or delivery at checkout, the LynkOmni tracking code on every order and the Track page for buyers",
+     "done": {}
+    },
+    {
+     "sections": [
+      "7B"
+     ],
+     "part": "Delivery for LynkMarket orders: delivery companies and agents signed up per country, the business's own riders or the business's own outside courier, and every order tracked only on LynkOmni (catalog/tracking.v1.json; the tracking code is issued only by LynkOmni and outside couriers report their steps into it)",
+     "done": {}
+    },
+    {
+     "sections": [
+      "9"
+     ],
+     "part": "Categories that need their own rules: age-checked items, pharmacy, food safety and hot food times, groceries with weights, through the SERVICES UPDATE rules and the pay-a-provider flow where a provider sells",
+     "done": {}
+    },
+    {
+     "sections": [
+      "11"
+     ],
+     "part": "The delivery partner API and webhooks (take a job, report each step against the LynkOmni tracking code, proof at hand-over)",
+     "done": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "Delivery companies and agents sign up, are checked, measured and removed per country through the Partner Hub; LynkMarket listing checks and takedowns",
+     "done": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "Delivery partners switched on country by country after the lawyer's check (food, alcohol, pharmacy and courier rules)",
+     "done": {}
+    }
+   ]
   }
  ]
 }

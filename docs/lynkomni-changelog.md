@@ -2,6 +2,11 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.138.3 (2026-12-01)
+- LynkMarket sells every category (owner): the marketplace is for everything a shop offers (food and drink, groceries, goods, services, digital products and the rest), not only digital products. Delivery companies and agents sign up per country; a business can use them or its own riders, but every order is tracked on LynkOmni with a tracking code that only LynkOmni issues, so the buyer always gets the goods. Master blueprint section 104, MARKETPLACE UPDATE, build table 104.6 (sections 7, 7B, 9, 11, 12 and 14). No price, plan or product change.
+- The brand-sync pictures of icons 1.13.0 (app icons, favicon, sharing card, install icons) are in, from the bot's pull request #234, which is closed as included.
+- The old TODO list of 6 November is marked replaced by the build tables and the REMINDER (kept as history).
+
 ## v0.138.2 (2026-12-01)
 - Real names to sign up, a display name for everyone else (owner): master blueprint section 103, REAL NAME UPDATE, build table 103.9. Everyone signs up with their legal name (a business with its registered name), kept only in the private vault as before, and chooses a display name that everyone else sees, shown with the @username. The legal name is used only where the law or a licensed partner requires it (identity and age checks, payment, card, exchange, lending, insurance and betting partners, tax documents where confirmed, employment, identity signatures, leases, school enrolment, official election rolls, legal requests), always told first and listed afterwards in the account.
 - Display names can be changed up to 3 times in 30 days, never pretend to be someone else, and show a "was called" note for 14 days after a change. An optional Identity checked mark never reveals the legal name.
