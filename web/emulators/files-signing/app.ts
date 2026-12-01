@@ -5,6 +5,8 @@
  *  The verification code comes from ts/src/files.ts and never shows who signed. Staff side and signer side (owner, 2026-11-27): a staff
  *  member opens the tablet with their own PIN, prepares the document and hands it over; the signer stays inside reading and signing,
  *  with no way out to the staff side, and the tablet locks again whenever it comes back, so the next staff member types their PIN. */
+import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
+import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { Country, EventLog, Words, applyRoot, esc, fitRig, panelChange, panelHtml, stateButtons, randomBelow } from "../../../ts/src/emulator.js";
 import { turnDevice } from "../../../ts/src/turn.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
@@ -53,7 +55,7 @@ const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "files-si
 const staffSide = (): boolean => S.view === "ready";
 /** Back to the staff side: the tablet locks, so only a staff member with their own PIN takes it back. */
 function toStaff(): void { S.view = "ready"; GATE.lockNow(); }
-function back(): void { if (S.view === "sign") S.view = "read"; else toStaff(); }
+function back(): void { if (S.view === "sign") { if (TRAIL?.canBack()) TRAIL.back(); else S.view = "read"; } else toStaff(); }
 function hasMark(): boolean { return S.strokes.length > 0 || S.name.trim().length >= 2; }
 function onlineNote(): string { return S.online ? "" : `<p class="notice" role="status">${esc(t("fs_online_only"))}</p>`; }
 function head(): string {
@@ -86,11 +88,18 @@ function screen(): string {
 let REFIT: (() => void) | undefined;
 /** Turning (owner, 2026-11-26): Upright or Sideways from the panel; the body takes its turned shape and the screen its layout. */
 const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document.querySelector(".tab"), screens: [$("#screen")], turn: S.turn, width: 760, sidewaysWidth: 540, shape: { width: 1280, height: 800, device: "tablet" } }, REFIT);
+/** Back and Forward (NAVIGATION UPDATE 102): reading and signing are the signature's steps on LynkFiles; once signed or
+ *  declined they leave history, so Back never signs again; handing the tablet back locks it and clears the trail. */
+let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
+function startTrail(): void {
+  TRAIL = deviceTrail(HISTORY_RULES, { where: () => (!GATE.open ? null : { id: S.view, path: "/files", step: S.view === "ready" ? undefined : S.view }),
+    state: S, keys: ["view"], draw: () => draw(), flows: { "/files?step=read": "signature", "/files?step=sign": "signature" }, device: "tablet" });
+}
 function draw(): void { turnNow();
   const el = $("#screen"); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); DEV.draw(el); applyRoot(el, W);
   el.innerHTML = !GATE.open ? `<div class="tbody">${GATE.view()}</div>`
     : `<div class="tbody" data-wait-area data-shape="text">${staffSide() ? GATE.whoRow() : ""}${screen()}</div>`; $("#mark").innerHTML = DATA.brand.body;
-  wirePad(); KW.after(el);
+  wirePad(); KW.after(el); if (!GATE.open) TRAIL?.clear("staff_lock"); else TRAIL?.seen();
 }
 /** The signature box: a finger, a stylus or a mouse draws; the typed name and the buttons do the same without a gesture. */
 function wirePad(): void {
@@ -149,6 +158,6 @@ function main(): void {
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (staffSide() && GATE.tick()) draw(); }, 400);
   REFIT = fitRig($("#rig"), 760); turnNow();
 }
-main();
+main(); startTrail();
 /** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
 watchNames(document.body, () => t);

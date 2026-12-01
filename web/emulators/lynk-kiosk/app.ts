@@ -2,6 +2,8 @@
  *  check in or out (LynkAttend, ts/src/attenddesk.ts), take a ticket (LynkQueue) and give an answer (LynkSurvey). It works by
  *  touch or by buttons only (arrows, OK and Back move across the on-screen keys), with or without internet. The camera and the
  *  fingerprint reader on the body answer for Face and Finger; a PIN or an IDCN is only ever shown as dots. */
+import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
+import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { Country, EventLog, Words, applyRoot, esc, fitRig, panelChange, panelHtml, stateButtons } from "../../../ts/src/emulator.js";
 import { turnDevice } from "../../../ts/src/turn.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
@@ -68,7 +70,14 @@ const KW = wireKit(KIT, { t, icon: (id, cls) => icon(id, cls), online: () => S.o
 let REFIT: (() => void) | undefined;
 /** Turning (owner, 2026-11-26): Upright or Sideways from the panel; the body takes its turned shape and the screen its layout. */
 const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document.querySelector(".kiosk"), screens: [$("#screen")], turn: S.turn, width: 420, sidewaysWidth: 680, shape: { width: 1080, height: 1920, device: "self-order-kiosk" } }, REFIT);
-function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); }
+/** Back and Forward (NAVIGATION UPDATE 102): a visit is the kiosk's start and the one thing a person came for; going back to the
+ *  start ends the visit and clears the trail, so the next person never goes back into someone else's visit. */
+let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
+function startTrail(): void {
+  TRAIL = deviceTrail(HISTORY_RULES, { where: () => (S.mode === "door" ? { id: "door", path: "/attendance/door" } : { id: S.mode, path: "/queue/kiosk", step: S.mode === "home" ? undefined : S.mode }),
+    state: S, keys: ["mode"], draw: () => draw(), device: "tablet" });
+}
+function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); if (S.mode === "home") TRAIL?.clear("visit_end"); else TRAIL?.seen(); }
 function drawScreen(): void {
   const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = screen();
   $("#hint").innerHTML = S.mode === "door" ? doorSamples(PH.att, t).map((x) => esc(x)).join("<br>") : "";
@@ -131,6 +140,6 @@ function main(): void {
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400);
   REFIT = fitRig($("#rig"), 420); turnNow();
 }
-main();
+main(); startTrail();
 /** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
 watchNames(document.body, () => t);

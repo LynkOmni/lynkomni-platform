@@ -2,6 +2,8 @@
  *  display, receipt printer, scanner, cash drawer and card tap area. Runs the real rules from ts/src (sale, payments, stock,
  *  tabs by business type, tier limits, restaurant mode, shifts and cash counts, the web rule) on sandbox partners. Nothing
  *  about a country or a maker lives here: the country comes from its pack, the hardware is an original LynkOmni design. */
+import { deviceTrail, wireSystemBack, type ScreenTrail } from "../../../ts/src/history.js";
+import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { hintFor } from "../../../ts/src/hints.js";
 import { noticeHtml } from "../../../ts/src/errorbox.js";
 import { Cart, PosError, change, paymentPayload, paymentState, qtyText, quickCash, receiptLines, salePayload } from "../../../ts/src/pos.js";
@@ -76,6 +78,19 @@ const COSTS = Object.fromEntries(CATALOG.map((p) => [p.id, p.cost]));
 /** The app address of each place (catalog/addresses.v1.json app_paths), shown in the address line and used by search and help. */
 const TAB_PATH: Record<Tab, string> = { home: "/", sell: "/sell", stock: "/stock", chats: "/chats", business: "/business", tables: "/sell/tables", kitchen: "/sell/kitchen", invoices: "/invoicing", customers: "/crm", services: "/services", float: "/float" };
 const VIEW_PATH: Partial<Record<View, string>> = { pay: "/sell/payment", cash: "/sell/payment", waiting: "/sell/payment", done: "/sell/receipt", shift: "/sell/shifts", table: "/sell/tables", dayclose: "/business/daily-close", staff: "/business/team", deliver: "/deliveries", group: "/stock/marketplace/buy-together", setup: "/business/settings", credit: "/crm", voice: "/sell" };
+/** Back and Forward (NAVIGATION UPDATE 102): the cash and waiting steps, a table and talking to the till are steps of one address. */
+const VIEW_STEP: Partial<Record<View, true>> = { cash: true, waiting: true, table: true, voice: true, credit: true };
+let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
+function startTrail(): void {
+  TRAIL = deviceTrail(HISTORY_RULES, {
+    where: () => (!S.unlocked ? null : S.view !== "main" ? { id: S.view, path: VIEW_PATH[S.view] ?? "/", step: VIEW_STEP[S.view] ? S.view : undefined } : { id: S.tab, path: TAB_PATH[S.tab] }),
+    state: S, keys: ["tab", "view", "table"], draw: () => draw(), flows: { "/sell/payment": "payment" }, hold: () => S.view === "waiting",
+    scroll: () => $("#screen").querySelector<HTMLElement>(".body"), device: "tablet",
+  });
+  wireSystemBack($("#screen"), () => goBack());
+}
+/** The tablet's own Back (edge swipe, Alt with the Left arrow): never while a payment waits for the provider or the till is locked. */
+function goBack(): void { if (!S.unlocked || S.view === "waiting") return; TRAIL?.back(); }
 const named = (p: Product): Product => ({ ...p, name: t(p.name) });
 const money = (n: number): string => C.money(n);
 const toast = (m: string): void => { S.flash = m; draw(); window.setTimeout(() => { S.flash = ""; draw(); }, 1500); };
@@ -336,7 +351,7 @@ const DM = new DeviceMode(DEVICES, "wall-tablet");
  *  practice mode, key tones and vibration, the hardware helper and the delivery menu. */
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "pos.counter_tablet", "Counter tablet", { short_side: 800, touch: true, camera: true, speaker: true, device_print: true }, "android"), (type, payload, origin) => { LOG.emit(type, payload, origin); });
 const KW = wireKit(KIT, { t, icon: (id, cls) => icon(id, cls), online: () => S.online, redraw: () => draw() });
-function draw(): void { const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ drawScreen(); KW.after($("#screen").querySelector(".app") as HTMLElement); }
+function draw(): void { const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ drawScreen(); KW.after($("#screen").querySelector(".app") as HTMLElement); if (!S.unlocked) TRAIL?.clear("staff_lock"); else TRAIL?.seen(); }
 function drawScreen(): void {
   const screen = $("#screen"), app = screen.querySelector(".app") as HTMLElement; DM.apply(screen);
   screen.classList.toggle("light", !S.dark); screen.classList.toggle("dark", S.dark); screen.classList.toggle("lowlit", DSH.pictures); applyRoot(screen, W);
@@ -427,7 +442,7 @@ function bindPanel(): void {
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? "";
-  bindPanel(); draw();
+  bindPanel(); draw(); startTrail();
   document.addEventListener("click", (e) => { const tg = e.target as HTMLElement, b = tg.closest<HTMLElement>("[data-act]"); if (!b || b.hasAttribute("aria-disabled")) return;
     const a = b.dataset["act"] ?? ""; if (b.classList.contains("dsh-scrim") && tg.closest("[data-stop]")) return; if (DSH.act(a)) return; act(a); });
   document.addEventListener("keydown", (e) => { if (S.unlocked || DSH.panel || DSH.firstRun) DSH.key(e); });

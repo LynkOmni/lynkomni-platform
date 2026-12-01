@@ -1,6 +1,8 @@
 /** LynkPOS handheld terminal emulator. Draws an original LynkOmni handheld (printer, screen, keypad, tap area, card slot,
  *  scan key) and runs the real sale rules from ts/src/pos.ts against sandbox providers. Draft until a designer reviews it.
  *  Built into one offline HTML file by web/build.mjs. Colours come only from the design tokens (CSS variables). */
+import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
+import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { hintFor } from "../../../ts/src/hints.js";
 import { phoneFieldHtml, wireFields, countryNamer, type FieldCtx } from "../../../ts/src/fields.js";
 import { emailFieldHtml } from "../../../ts/src/emailfield.js";
@@ -249,6 +251,8 @@ function cancelKey(): void {
   if (S.screen === "lock") { S.input = ""; draw(); return; }
   if (S.screen === "door" && PH.door.step !== "pin") { PH.doorReset(); draw(); return; }   // Back at the door starts again for the next person
   if (S.screen === "waiting" && activePayment()?.status === "failed") { S.screen = "pay"; draw(); return; }
+  if (S.screen === "waiting") return;   // a payment waits for the provider: Back never leaves it half done (focus screen)
+  if (TRAIL?.canBack()) { S.input = ""; S.note = ""; TRAIL.back(); return; }   // Back goes to the place before (history), then up
   const to = back[S.screen]; if (to) { S.screen = to; S.input = ""; S.note = ""; draw(); }
 }
 function enter(): void {
@@ -357,6 +361,16 @@ function redeem(): void {
 const SCREEN_PATH: Record<Screen, string> = { lock: "/", home: "/", sell: "/sell", cart: "/sell/basket", pay: "/sell/payment", cash: "/sell/payment", momo: "/sell/payment",
   card: "/sell/payment", waiting: "/sell/payment", off: "/sell/payment", done: "/sell/receipt", menu: "/business", sales: "/sell/sales", sale: "/sell/sales", count: "/sell/shifts",
   shopqr: "/business/online-shop", pick: "/services", agent: "/services", agentdone: "/services", code: "/services", credit: "/crm", staff: "/business/team", door: "/attendance/door", reception: "/queue/reception", counter: "/queue/counter" };
+/** Back and Forward (NAVIGATION UPDATE 102): the payment's ways, a sale and the agent steps are steps of one address. */
+const STEP_OF: Partial<Record<Screen, true>> = { cash: true, momo: true, card: true, waiting: true, off: true, sale: true, agent: true, agentdone: true, code: true };
+let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
+function startTrail(): void {
+  TRAIL = deviceTrail(HISTORY_RULES, {
+    where: () => (S.screen === "lock" ? null : { id: S.screen, path: SCREEN_PATH[S.screen], step: STEP_OF[S.screen] ? S.screen : undefined }),
+    state: S, keys: ["screen", "selected", "tileGroup", "service"], draw: () => draw(),
+    flows: { "/sell/basket": "payment", "/sell/payment": "payment" }, hold: () => S.screen === "waiting" && activePayment()?.status !== "failed", scroll: () => document.querySelector<HTMLElement>("#display .app"), device: "phone",
+  });
+}
 const screenNow = (): DsScreen => ({ id: S.screen, title: document.querySelector("#display .app h1")?.textContent?.trim() || t("sample_shop"), path: SCREEN_PATH[S.screen] });
 function entries(): Entry[] {
   const go = (id: string, key: string, kind: Entry["kind"] = "action"): Entry => ({ id, kind, title: t(key), act: `go:${id}` });
@@ -585,7 +599,7 @@ const LIMITED_OK: Screen[] = ["lock", "sell", "cart", "pay", "cash", "done", "me
  *  practice mode, key tones and vibration, the hardware helper and the delivery menu. */
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "pos.terminal", "Counter 1", { short_side: 480, touch: true, keys: true, camera: true, speaker: true, device_print: true, hardware: ["receipt_printer", "cash_drawer"] }, "android"), (type, payload, origin) => { emit(type, payload, origin); });
 const KW = wireKit(KIT, { t, icon: (id, cls) => icon(id, cls), online: () => S.online, redraw: () => draw() });
-function draw(): void { drawScreen(); KW.after(document.querySelector("#display .app") as HTMLElement); wireFields($("#display"), fieldCtx()); wireNotices($("#display")); }
+function draw(): void { drawScreen(); KW.after(document.querySelector("#display .app") as HTMLElement); wireFields($("#display"), fieldCtx()); wireNotices($("#display")); if (S.screen === "lock") TRAIL?.clear("staff_lock"); else TRAIL?.seen(); }   // a Lock leaves nothing behind to go back to
 function drawScreen(): void {
   if (S.view === "limited" && !LIMITED_OK.includes(S.screen)) S.screen = "sell";
   const d = $("#display");
@@ -758,6 +772,6 @@ function wire(): void {
   window.setInterval(drawStatus, 30000);
 }
 
-wire(); draw(); drawLog();
+wire(); draw(); startTrail(); drawLog();
 /** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
 watchNames(document.body, () => t);

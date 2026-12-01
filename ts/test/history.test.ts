@@ -147,3 +147,25 @@ test("ScreenTrail: a screen-based app gets Back, finished sign-in and sales leav
   trail.back(); await tick(); assert.equal(S.screen, "/sell");
   trail.clear("staff_lock"); assert.equal(trail.canBack(), false);
 });
+
+test("deviceTrail: a device's places come from its panel place, a lock is never behind, payments collapse and Back holds while a payment waits", async () => {
+  const { deviceTrail } = await import("../src/history.js");
+  const S = { screen: "lock", locked: true };
+  const PATH: Record<string, string> = { home: "/", sell: "/sell", cart: "/sell/basket", pay: "/sell/payment", cash: "/sell/payment", waiting: "/sell/payment", done: "/sell/receipt" };
+  let trail: ReturnType<typeof deviceTrail<typeof S>> | null = null;
+  const draw = () => { if (S.locked) trail?.clear("staff_lock"); else trail?.seen(); };
+  trail = deviceTrail(R, { where: () => (S.locked ? null : { id: S.screen, path: PATH[S.screen]!, step: ["cash", "waiting"].includes(S.screen) ? S.screen : undefined }),
+    state: S, keys: ["screen"], draw, flows: { "/sell/basket": "payment", "/sell/payment": "payment" }, hold: () => S.screen === "waiting" });
+  const to = (s: string) => { S.screen = s; draw(); };
+  const tick = () => new Promise((r) => setTimeout(r, 0));
+  const addrs = () => trail!.nav.trail.entries.map((e) => e.address);
+  S.locked = false; to("home"); assert.deepEqual(addrs(), ["/"], "the first place after the PIN starts the trail; the lock is never behind it");
+  to("sell"); to("cart"); to("pay"); to("cash");
+  assert.deepEqual(addrs(), ["/", "/sell", "/sell/basket", "/sell/payment", "/sell/payment?step=cash"]);
+  trail.back(); await tick(); assert.equal(S.screen, "pay", "Back from a payment way goes to the choice of ways");
+  to("waiting"); trail.back(); await tick(); assert.equal(S.screen, "waiting", "Back never leaves a payment waiting for the provider");
+  to("done"); assert.deepEqual(addrs(), ["/", "/sell", "/sell/receipt"], "a finished sale leaves no step to go back into");
+  trail.back(); await tick(); assert.equal(S.screen, "sell");
+  S.locked = true; to("lock"); assert.equal(trail.canBack(), false, "a Lock clears the trail");
+  S.locked = false; to("sell"); assert.deepEqual(addrs(), ["/sell"], "the next person starts fresh");
+});

@@ -1,6 +1,8 @@
 /** LynkPOS kitchen screen (N1 restaurant mode, blueprint 44 I; 42 J added emulator): a wall-mounted display that shows each
  *  table order as the till sends it (OrderSentToKitchen), with a bump bar to mark items ready (KitchenItemReady). Works offline
  *  over the shop's network or LynkMesh; the plan decides how many screens a shop may run (billing FEATURES kitchen_screens). */
+import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
+import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { qtyText } from "../../../ts/src/pos.js";
 import type { UserState } from "../../../ts/src/pos.js";
 import type { PosEntitlement } from "../../../ts/src/business.js";
@@ -93,7 +95,12 @@ const KW = wireKit(KIT, { t, icon: (id) => icon(id), online: () => S.online, red
 let REFIT: (() => void) | undefined;
 /** Turning (owner, 2026-11-26): Upright or Sideways from the panel; the body takes its turned shape and the screen its layout. */
 const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: $("#wall"), screens: [$("#screen")], turn: S.turn, width: 1000, sidewaysWidth: 600, shape: { width: 1280, height: 720, device: "kitchen-screen" } }, REFIT);
-function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); }
+function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); if (!GATE.open) TRAIL?.clear("staff_lock"); else TRAIL?.seen(); }
+/** Back and Forward (NAVIGATION UPDATE 102): the kitchen screen is one place (/sell/kitchen); Lock clears the trail. */
+let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
+function startTrail(): void {
+  TRAIL = deviceTrail(HISTORY_RULES, { where: () => (GATE.open ? { id: "kitchen", path: "/sell/kitchen" } : null), state: S, keys: [], draw: () => draw(), device: "tablet" });
+}
 function drawScreen(): void { const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); el.classList.toggle("lowlit", DSH.pictures); applyRoot(el, W); el.innerHTML = screen() + DSH.overlay(); const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address(); }
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "plan", "country", "dark", "lang", "turn"], S, W, C, { tiers: TIERS }) + DEV.control();
@@ -134,6 +141,6 @@ function act(act_: string): void {
     else if (k === "bump") { const o = open(); if (a === "prev") S.sel = Math.max(0, S.sel - 1); if (a === "next") S.sel = Math.min(o.length - 1, S.sel + 1); if (a === "ready" && o[S.sel]) { ready(o[S.sel]!); return; } if (a === "recall") { const last = [...S.tickets].reverse().find((x) => x.bumped); if (last) { last.bumped = false; for (const l of last.lines) l.ready = false; } } draw(); }
   }
 }
-main();
+main(); startTrail();
 /** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
 watchNames(document.body, () => t);
