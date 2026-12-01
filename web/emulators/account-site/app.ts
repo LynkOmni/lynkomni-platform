@@ -40,6 +40,8 @@ import { TERMS_IN_FORCE, cardPlanName, contactWaitSeconds, coolOffSeconds, mayNo
 import { watchNames, namePair, nameEntries, namesChoice, namesAct, namesSheet, namesFocusOf, focusName, renameNotices, renameAct } from "../../../ts/src/names.js";
 import { NAME_INFO_KEYS } from "../../../ts/src/nameinfo.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
+import { ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
+import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 const HEADER_ROOM = { computer: 160, tablet: 160, phone: 160 } as const;   // px the shell header gives its brand place at each size; web-header shows the logo from 96 px (brand/surfaces.v1.json), so every size has room for it
 
 interface CountryPack { code: string; name: string; currency: string; tz: string; locale: string; sample: boolean; card_networks: string[]; wallets: string[]; providers: string[]; ready: Record<string, { ok: boolean; message: string }>; services: { service: string; id?: string; name: string; icon: string; plain: string; href?: string; state: "available" | "coming_soon" }[] }
@@ -565,6 +567,7 @@ function draw(): void { const dv = document.getElementById("cDevice"); if (dv) d
   if (WAIT.firstOpen !== FIRST.on) WAIT.setFirstOpen(FIRST.on);      // PLACEHOLDER UPDATE 83: the page waits well on a first open
   newsWire(d); wireFields(d, wyFieldCtx()); wireCodes(d, { t, lang: locale() }); wireNotices(d);
   WAIT.apply(d, { t, online: () => S.link !== "offline", redraw: draw, retryAct: PAGE_RETRY, retryClass: "ph-retry" });
+  TRAIL?.seen(); BAR?.();
 }
 function drawLog(): void {
   const box = $("#log");
@@ -599,7 +602,7 @@ function act(a: string): void {
     case "shell": {
       const map: Record<string, Overlay> = { launcher: "launcher", account: "account", globe: "globe", search: "cmd", help: "help", bell: "bell", sync: "sync", menu: "launcher" };
       if (v === "theme") { S.theme = S.theme === "dark" ? "light" : "dark"; $<HTMLInputElement>("#cDark").checked = S.theme === "dark"; S.overlay = null; draw(); return; }
-      if (v === "signout") { S.screen = "signin"; S.overlay = null; record("SessionRevoked", "server", { by: "self" }); draw(); return; }
+      if (v === "signout") { S.screen = "signin"; S.overlay = null; record("SessionRevoked", "server", { by: "self" }); draw(); TRAIL?.clear("sign_out"); return; }
       if (v === "signin") { S.screen = "signin"; S.overlay = null; draw(); return; }
       if (v === "voice") { S.overlay = null; draw(); return; }
       if (v === "view" || v === "why") { S.overlay = "view"; draw(); if (v === "why") $("#whyView")?.focus(); return; }
@@ -849,11 +852,34 @@ function init(): void {
   new ResizeObserver(fit).observe($("#rig")); fit();
   bind("#cSize", () => fit());
   window.setInterval(() => { if (S.undo.openToasts(Date.now()).length || $(".toasts").children.length) draw(); }, 1000);
-  draw(); drawLog();
+  draw(); startTrail(); drawLog();
   // The home screen shows no dates or numbers, so the formatters are first built on the first tap, which then feels slow on a weak
   // phone. They are built once the first screen is up and the page is idle instead (web/budgets.v1.json tap_ms).
   window.setTimeout(() => { try { n(0); clock(0); dateOf(0); whenOf(0); money(0); } catch { /* the formatter is built on first use instead */ } }, 0);
 }
+/** Back and Forward (NAVIGATION UPDATE 102): every page has its address (screenPath), the shared history part watches after
+ *  each draw, and the browser bar's Back, Forward and Reload, Alt with the arrows and the mouse's buttons work. An open panel
+ *  closes on Back first on a phone; a finished sign-in or sign-up leaves history, and signing out clears it. */
+const PLACE_KEYS = ["screen"] as const;
+type Place = { [K in (typeof PLACE_KEYS)[number]]: (typeof S)[K] };
+let TRAIL: ScreenTrail<Place> | null = null;
+let BAR: (() => void) | null = null;
+const FLOWS: Record<string, string> = { "/sign-in": "sign_in", "/sign-up": "sign_up", "/recover": "recovery" };
+function startTrail(): void {
+  TRAIL = new ScreenTrail<Place>(HISTORY_RULES, {
+    address: () => screenPath(),
+    snapshot: () => Object.fromEntries(PLACE_KEYS.map((k) => [k, S[k]])) as Place,
+    restore: (c) => { Object.assign(S, c); S.overlay = null; draw(); },
+    view: () => ({ scroll: document.getElementById("main")?.scrollTop ?? 0 }),
+    putView: (v) => { requestAnimationFrame(() => { const m = document.getElementById("main"); if (m) m.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; }); },
+    flowOf: (a) => FLOWS[a.split("?")[0] ?? a] ?? null,
+    popup: () => S.overlay,
+    closePopup: () => { S.overlay = null; draw(); },
+  }, { device: S.size === "phone" ? "phone" : S.size === "tablet" ? "tablet" : "computer", keys: true });
+  BAR = wireBrowserBar(document, { back: () => TRAIL?.back(), forward: () => TRAIL?.forward(), reload: () => draw(), canBack: () => TRAIL?.canBack() ?? false, canForward: () => TRAIL?.canForward() ?? false });
+  BAR();
+}
+
 init();
 /** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
 watchNames(document.body, () => t);
@@ -862,3 +888,4 @@ void NAME_INFO_KEYS;   // this page carries the one-line descriptions, so search
 
 /** The device's own on-screen keyboard (owner, 2026-11-27): typing opens the keyboard drawn inside the device screen, never the tester's own. */
 new DeviceKeyboard(() => document.getElementById("display"), (k) => t(k), () => ["phone", "tablet"].includes(document.getElementById("display")?.dataset["deviceClass"] ?? ""));
+

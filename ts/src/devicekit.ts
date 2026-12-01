@@ -93,7 +93,10 @@ export class StaffLock {
  *  path out. Wrong PINs make the person wait, then lock that PIN; nothing is ever deleted. "optional": the screen works without
  *  anyone signed in (the kitchen screen) and a person may sign in. */
 export interface GateHooks { t: T; icon: Icon; device: string; online: () => boolean; redraw: () => void;
-  emit: (type: string, payload: Record<string, unknown>, origin?: "device" | "server") => void; raise?: (kind: string, title: string) => void }
+  emit: (type: string, payload: Record<string, unknown>, origin?: "device" | "server") => void; raise?: (kind: string, title: string) => void;
+  /** Called on every lock (a person's own Lock, the idle lock, the duress view's end): the device's history is cleared so the next
+   *  person can never go back into the last one's screens (NAVIGATION UPDATE 102.12; ts/src/history.ts ScreenTrail.clear). */
+  onLock?: () => void }
 /** Who is signed in on a shared staff device, with Lock beside the name. Every screen that opened with a staff PIN shows it, so the
  *  person can lock the device the moment they step away (owner, 2026-11-25); the act is "gate:lock". */
 export function staffWhoRow(name: string, role: string, t: (k: string) => string, icon: (id: string) => string): string {
@@ -135,6 +138,7 @@ export class StaffGate {
   /** Lock now (Lock, or two minutes without use). On an optional screen this signs the person out and the screen stays. */
   lockNow(idle = false): void {
     this.signed = false; this.limited = false; this.pin = ""; this.picking = false; this.idle = idle && !this.optional; this.open = this.optional; this.then = null;
+    this.h.onLock?.();
   }
   /** Every act goes through here first: true when the gate handled it (while locked, nothing else runs). */
   act(a: string): boolean {

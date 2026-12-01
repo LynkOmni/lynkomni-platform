@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "abb194ae7c5bbaea0b4f86fa651349426ab507c8103ea07a5cd815406b11e8e0",
+ "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
  "texts": {
   "academy": "學院",
   "academy_hint": "簡短課程會在它所講解的畫面旁邊開啟。",
@@ -238,6 +238,7 @@
   "key_left": "左",
   "key_ok": "好",
   "key_recall": "調回",
+  "key_reload": "重新載入",
   "key_right": "右",
   "key_up": "上",
   "key_up_level": "返回上一層",

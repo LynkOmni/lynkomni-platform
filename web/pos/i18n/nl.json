@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "abb194ae7c5bbaea0b4f86fa651349426ab507c8103ea07a5cd815406b11e8e0",
+ "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
  "texts": {
   "academy": "Academie",
   "academy_hint": "Een korte cursus opent naast het scherm dat hij uitlegt.",
@@ -238,6 +238,7 @@
   "key_left": "Links",
   "key_ok": "OK",
   "key_recall": "Terughalen",
+  "key_reload": "Opnieuw laden",
   "key_right": "Rechts",
   "key_up": "Omhoog",
   "key_up_level": "Eén niveau omhoog",
