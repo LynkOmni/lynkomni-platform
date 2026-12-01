@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.143.1 (2026-12-01)
+- Profile pictures, logos, cover photos and brand colours planned (owner): master blueprint section 106, PROFILE AND BRAND UPDATE, with build table 106.9 in the build tables (sections 5, 7, 9, 12 and 14), the rule in CLAUDE.md and the decision logged. Nothing is built yet.
+
 ## v0.143.0 (2026-12-01)
 - Back and Forward, step 4 of section 5 (NAVIGATION UPDATE, blueprint 102.3): basic phones keep "0. Back" and every menu with a Back line now also offers "00. Main menu" (the selling menu, and the account menus: home when signed in, otherwise the start with nothing half typed kept); on a voice call the spoken word back is 0. Core/channels.py and identity/basic_phone.py agree with their TypeScript ports on new contract cases; the word ch_main_menu is in all 38 languages. The public survey page joins the trail: consent, the phone check and each question are steps, and once the answers are sent they leave history (survey_answer joined the flows that replace their steps), so Back never sends them twice; the phone's edge swipe goes back. The button phone is listed as going back its own way; only the personal card's details pop-up stays due, with the customer app in section 7.
 
