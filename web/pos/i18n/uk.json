@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "56c035a48dcc0bc3faeb6d3cc52569270da9ffd4c9a060afd7d5597622ea73cb",
+ "source_sha256": "abb194ae7c5bbaea0b4f86fa651349426ab507c8103ea07a5cd815406b11e8e0",
  "texts": {
   "academy": "Академія",
   "academy_hint": "Короткий курс відкривається поруч з екраном, якого він навчає.",
@@ -234,6 +234,7 @@
   "key_back": "Назад",
   "key_clear": "Очистити",
   "key_down": "Униз",
+  "key_forward": "Вперед",
   "key_left": "Ліворуч",
   "key_ok": "ОК",
   "key_recall": "Повернути",

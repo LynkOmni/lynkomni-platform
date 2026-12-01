@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "56c035a48dcc0bc3faeb6d3cc52569270da9ffd4c9a060afd7d5597622ea73cb",
+ "source_sha256": "abb194ae7c5bbaea0b4f86fa651349426ab507c8103ea07a5cd815406b11e8e0",
  "texts": {
   "academy": "آموزشگاه",
   "academy_hint": "یک درس کوتاه کنار صفحه‌ای که آموزش می‌دهد باز می‌شود.",
@@ -234,6 +234,7 @@
   "key_back": "بازگشت",
   "key_clear": "پاک کردن",
   "key_down": "پایین",
+  "key_forward": "جلو",
   "key_left": "چپ",
   "key_ok": "باشه",
   "key_recall": "بازخوانی",

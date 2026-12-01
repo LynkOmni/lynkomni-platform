@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "56c035a48dcc0bc3faeb6d3cc52569270da9ffd4c9a060afd7d5597622ea73cb",
+ "source_sha256": "abb194ae7c5bbaea0b4f86fa651349426ab507c8103ea07a5cd815406b11e8e0",
  "texts": {
   "academy": "아카데미",
   "academy_hint": "짧은 강의가 설명하는 화면 옆에 열립니다.",
@@ -234,6 +234,7 @@
   "key_back": "뒤로",
   "key_clear": "지우기",
   "key_down": "아래",
+  "key_forward": "앞으로",
   "key_left": "왼쪽",
   "key_ok": "확인",
   "key_recall": "다시 불러오기",

@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.139.0 (2026-12-01)
+- Back and Forward, step 1 of section 5 (NAVIGATION UPDATE, blueprint 102): the history rules are in catalog/navigation.v1.json "history" (which moves add a step and which only change the view, what is kept for Back, the flows whose steps leave history when done, the focus screens that ask before leaving, Leave without saving? with Save draft, the names that may never be in an address, what clears history, Recent, the keys and mouse buttons, the basic phone's 0 and 00). core/history.py is the reference and ts/src/history.ts (Trail, and BrowserTrail on the browser's own history) agrees on every case of contract/vectors/history.v1.json (python3 tools/history_vectors.py). Back and Forward joined the device keys (word key_forward in all 38 languages), and the rules register gained the everywhere rule "history" (tests/test_history.py). Screens move onto it in the next steps.
+
 ## v0.138.7 (2026-12-01)
 - The website's moving network of products (owner): pointing at a product mark, moving to it with the keyboard, or tapping it once on a touch screen shows a small label beside it with the product's name and its plain word in the reader's language (for example "LynkAcc" over "Accounting"); a second tap opens the product. One neat label for the whole network, placed inside it on the side facing the centre, never covering another label; the rings stay still while it shows; it closes on Escape, a tap elsewhere or scrolling, and appears without movement under reduced motion and in Lite mode.
 

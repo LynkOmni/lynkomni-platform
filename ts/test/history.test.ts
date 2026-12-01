@@ -1,0 +1,106 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { moveKind, addressProblems, keyAction, leaveCheck, runScript, BrowserTrail, type WindowLike, type Device, type ViewState } from "../src/history.js";
+import { HISTORY_RULES as R } from "../src/history.generated.js";
+
+const root = new URL("../../..", import.meta.url).pathname;
+const V = JSON.parse(readFileSync(`${root}/contract/vectors/history.v1.json`, "utf8"));
+
+test("moves, addresses, keys and leaving agree with the Python reference (NAVIGATION UPDATE 102)", () => {
+  for (const c of V.moves) assert.equal(moveKind(R, c.kind, c.device as Device), c.expect, `${c.kind} ${c.device}`);
+  for (const c of V.addresses) assert.deepEqual(addressProblems(R, c.address), c.expect, c.address);
+  for (const c of V.keys) assert.equal(keyAction(R, c), c.expect, JSON.stringify(c));
+  for (const c of V.leave) assert.deepEqual(leaveCheck(R, c.screen, c.dirty), c.expect, JSON.stringify(c));
+});
+
+test("every scripted trail agrees step by step", () => {
+  for (const s of V.scripts) assert.deepEqual(JSON.parse(JSON.stringify(runScript(R, s))), s.expect, s.name);
+});
+
+/** A stand-in for the browser's history: a list, a position and popstate fired on go(). */
+function fakeWindow(path: string) {
+  const list: { s: unknown; u: string }[] = [{ s: null, u: path }];
+  let at = 0;
+  const on: Record<string, ((e: unknown) => void)[]> = {};
+  const fire = (t: string, e: unknown) => (on[t] ?? []).forEach((f) => f(e));
+  const win: WindowLike & { list: typeof list; at: () => number; fire: typeof fire } = {
+    list, at: () => at, fire,
+    history: {
+      pushState(s, _t, u) { list.splice(at + 1); list.push({ s, u: u ?? list[at]!.u }); at += 1; },
+      replaceState(s, _t, u) { list[at] = { s, u: u ?? list[at]!.u }; },
+      go(n) { const to = at + n; if (to < 0 || to >= list.length) return; at = to; fire("popstate", { state: list[at]!.s }); },
+      get state() { return list[at]!.s; },
+    },
+    location: { get pathname() { return list[at]!.u.split(/[?#]/)[0]!; }, search: "", hash: "" },
+    addEventListener(type, fn) { (on[type] ??= []).push(fn as (e: unknown) => void); },
+  };
+  return win;
+}
+
+test("on the browser's history: Back and Forward restore the view, a filter adds no entry, keys and mouse buttons work", () => {
+  const w = fakeWindow("/invoicing");
+  const shown: [string, ViewState, string][] = [];
+  let scroll = 0;
+  const b = new BrowserTrail(R, w, { show: (a, s, how) => shown.push([a, s, how]), view: () => ({ scroll, secret: "never kept" }) });
+  scroll = 300;
+  b.go("filter", "/invoicing?view=overdue");
+  b.go("record", "/invoicing/LOINV-7Q2M4K");
+  assert.equal(w.list.length, 2, "the filter replaced the entry");
+  b.back();
+  assert.deepEqual(shown.at(-1), ["/invoicing?view=overdue", { scroll: 300 }, "back"]);
+  w.fire("keydown", { key: "ArrowRight", altKey: true, target: null });
+  assert.equal(shown.at(-1)![0], "/invoicing/LOINV-7Q2M4K");
+  w.fire("mouseup", { button: 3 });
+  assert.equal(shown.at(-1)![0], "/invoicing?view=overdue");
+  assert.equal(b.go("page", "/sign-in?code=123456").did, "refused");
+  assert.equal(w.list.length, 2, "a secret never reaches history");
+});
+
+test("a finished payment takes its steps out; after sign-out Back never shows a private page", () => {
+  const w = fakeWindow("/sell");
+  const shown: string[] = [];
+  const b = new BrowserTrail(R, w, { show: (a) => shown.push(a) });
+  b.go("step", "/sell/basket", {}, "payment");
+  b.go("step", "/sell/pay", {}, "payment");
+  b.complete("payment", "/sell/receipt");
+  assert.equal(w.list[w.at()]!.u, "/sell/receipt");
+  assert.equal(w.at(), 1, "the receipt sits where the basket was");
+  b.back();
+  assert.equal(shown.at(-1), "/sell");
+  b.forward();
+  b.go("page", "/payroll");
+  b.clear("sign_out", "/sign-in");
+  b.back();
+  assert.equal(w.list[w.at()]!.u, "/sign-in", "an entry from before sign-out is replaced by the sign-in");
+  assert.equal(shown.at(-1), "/sign-in");
+  assert.deepEqual(b.trail.recent(), []);
+});
+
+test("on a phone Back closes the pop-up first; unsaved work asks before leaving; from outside Back goes up", async () => {
+  const w = fakeWindow("/stock");
+  const closed: string[] = []; const shown: string[] = [];
+  let dirty = true; let answer = "stay";
+  const b = new BrowserTrail(R, w, {
+    show: (a) => shown.push(a), closePopup: (n) => closed.push(n),
+    leaving: () => ({ screen: null, dirty }), ask: async () => answer,
+  }, { device: "phone" });
+  b.go("page", "/stock/new");
+  b.openPopup("scanner");
+  b.back();
+  assert.deepEqual(closed, ["scanner"]);
+  b.back();
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(w.list[w.at()]!.u, "/stock/new", "Stay keeps the person on the page");
+  answer = "leave"; b.back();
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(shown.at(-1), "/stock");
+  dirty = false;
+
+  const o = fakeWindow("/invoicing/LOINV-7Q2M4K");
+  const seen: string[] = [];
+  const ob = new BrowserTrail(R, o, { show: (a) => seen.push(a) }, { outside: true, parent: "/invoicing" });
+  assert.equal(o.list.length, 2);
+  ob.back();
+  assert.equal(seen.at(-1), "/invoicing", "Back stays inside LynkOmni");
+});

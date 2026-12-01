@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "56c035a48dcc0bc3faeb6d3cc52569270da9ffd4c9a060afd7d5597622ea73cb",
+ "source_sha256": "abb194ae7c5bbaea0b4f86fa651349426ab507c8103ea07a5cd815406b11e8e0",
  "texts": {
   "academy": "கல்விக்கூடம்",
   "academy_hint": "கற்பிக்கும் திரைக்கு அருகில் ஒரு சிறு பாடம் திறக்கும்.",
@@ -234,6 +234,7 @@
   "key_back": "பின்செல்",
   "key_clear": "அழி",
   "key_down": "கீழே",
+  "key_forward": "முன்னே",
   "key_left": "இடது",
   "key_ok": "சரி",
   "key_recall": "மீட்டெடு",
