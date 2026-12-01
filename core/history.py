@@ -8,12 +8,32 @@ A History is one person's trail on one device: its entries (an address, the kind
 belongs to and the saved view state), where the person is in it, and the pop-ups open on top. Every answer is plain
 data, so the cloud, the device and the tests read it the same way.
 """
+import json
+import os
+import re
 from urllib.parse import urlsplit, parse_qsl
 
 from core.navigation import NAV
 
 RULES = NAV["history"]
 DEVICES = ("phone", "tablet", "computer")
+with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "addresses.v1.json"), encoding="utf-8") as _f:
+    PUBLIC_HOSTS = tuple(h["host"] for h in json.load(_f)["hosts"] if h.get("indexed"))
+
+
+def cache_headers(host):
+    """The headers for a page on a host: private (not indexed, or unknown) is never cached, so Back after sign-out or Lock
+    never shows it from memory; public may be kept and is checked again before reuse."""
+    return dict(RULES["cache"]["public" if (host or "").lower() in PUBLIC_HOSTS else "private"])
+
+
+def unsaved_field(name, kind="text", kept=False):
+    """Whether typing in this field counts as unsaved work (Leave without saving?): never a search, filter or a field
+    already kept as a draft, never a secret, never a kind that holds no typing."""
+    if kept or kind in RULES["unsaved"]["skip_kinds"]:
+        return False
+    words = re.split(r"[^a-z0-9]+", re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", name or "").lower())   # any word of the name, not only its ends
+    return not (_secret(name or "") or any(w in RULES["never_in_address"] for w in words))
 
 
 def move_kind(kind, device="computer"):
@@ -27,7 +47,7 @@ def move_kind(kind, device="computer"):
 
 
 def _secret(name):
-    n = name.lower().replace("-", "_")
+    n = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", name).lower().replace("-", "_")   # staffPin and staff-pin read as staff_pin
     return any(n == w or n.endswith("_" + w) or n.startswith(w + "_") for w in RULES["never_in_address"])
 
 

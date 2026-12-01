@@ -23,7 +23,7 @@ import { idcnEntry, quickRating, rateUs, scoreScale, ticketCard } from "../../..
 import { watchNames, namePair, nameEntries, namesSheet, namesFocusOf, focusName } from "../../../ts/src/names.js";
 import { NAME_INFO_KEYS } from "../../../ts/src/nameinfo.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
-import { ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
+import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 const HEADER_ROOM = { computer: 160, tablet: 160, phone: 160 } as const;   // px the shell header gives its brand place at each size; web-header shows the logo from 96 px (brand/surfaces.v1.json), so every size has room for it
 
@@ -523,7 +523,7 @@ function startTrail(): void {
     flowOf: (a) => FLOWS[a.split("?")[0] ?? a] ?? null,
     popup: () => S.overlay,
     closePopup: () => { S.overlay = null; draw(); },
-  }, { device: S.size === "phone" ? "phone" : S.size === "tablet" ? "tablet" : "computer", keys: true });
+  }, { device: S.size === "phone" ? "phone" : S.size === "tablet" ? "tablet" : "computer", keys: true, guard: new LeaveGuard(HISTORY_RULES, () => document.getElementById("display"), (k) => t(k)) });
   BAR = wireBrowserBar(document, { back: () => TRAIL?.back(), forward: () => TRAIL?.forward(), reload: () => draw(), canBack: () => TRAIL?.canBack() ?? false, canForward: () => TRAIL?.canForward() ?? false });
   BAR();
 }

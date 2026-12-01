@@ -8,3 +8,14 @@
 .navb.fwd svg, .chrome:dir(rtl) .navb:not(.fwd) svg { transform: scaleX(-1); }
 .chrome:dir(rtl) .navb.fwd svg { transform: none; }
 .win[data-device="phone"] .navb, .device.phone .navb { width: 28px; height: 28px; padding: 6px; }
+/* Leave without saving? (NAVIGATION UPDATE 102.5): drawn inside the screen by LeaveGuard.ask; slides up from the bottom on a phone, centred on anything wider. */
+.hi-ask { position: absolute; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; background: color-mix(in srgb, var(--text-primary) 40%, transparent); }
+.hi-box { width: 100%; max-width: 440px; max-height: 100%; overflow: auto; padding: 20px; background: var(--bg-surface); color: var(--text-primary); border-radius: var(--radius-card) var(--radius-card) 0 0; box-shadow: 0 -12px 32px -16px color-mix(in srgb, var(--text-primary) 45%, transparent); }
+.hi-box h2 { margin: 0 0 6px; font-size: 1.1em; }
+.hi-box p { margin: 0 0 16px; color: var(--text-secondary); }
+.hi-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.hi-row button { min-height: 44px; }
+[data-device-class]:not([data-device-class="phone"]):not([data-device-class="watch"]) .hi-ask { align-items: center; padding: 24px; }
+[data-device-class]:not([data-device-class="phone"]):not([data-device-class="watch"]) .hi-box { border-radius: var(--radius-card); }
+@media (prefers-reduced-motion: no-preference) { .hi-box { animation: hi-up .18s ease-out; } }
+@keyframes hi-up { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }

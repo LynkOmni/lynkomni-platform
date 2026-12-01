@@ -2669,7 +2669,9 @@
       "5"
      ],
      "part": "The history rules in the navigation register (catalog/navigation.v1.json history) with Python and TypeScript rules and shared test cases; the shared part ts/src/history.ts on the browser's own history; Back and Forward in the device key register; the universal rule history; the browser check that presses Back and Forward through every screen of every emulator; the website (every page its own address, the browser bar with Back, Forward and Reload in the emulators, the full-screen copy on the real browser's history, scroll, focus and open parts restored, instant Back with the back-forward cache never blocked, pop-ups and menus closing on Back); every screen built before section 5 moved onto it (Business app, account site, shell, owner view, office and work pages, every device emulator with its own Back gesture, button or key); safe Back after payments, refunds, sign-up and votes (steps replaced in history); Leave without saving? with Save draft; private pages never cached and cleared at sign-out, Lock everything and staff Lock; no secrets in addresses; basic-phone 00 Main menu and voice back; all 38 languages",
-     "done": {}
+     "done": {
+      "5": "v0.144.0"
+     }
     },
     {
      "sections": [
@@ -2895,6 +2897,48 @@
       "12"
      ],
      "part": "Staff tools: the go-live board per country (every slot, its provider, step, test result and approvals), the directory search, the yearly directory review (coverage, routes, closed or new providers), alerts when a provider's test call starts failing",
+     "done": {}
+    }
+   ]
+  },
+  {
+   "id": "106.9",
+   "update": "PROFILE AND BRAND UPDATE",
+   "blueprint_section": 106,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "The branding register (catalog/branding.v1.json: sizes, limits, crops, safe areas, where a business's look shows, the never-themed screens, defaults); the palette engine (core/branding.py, ts/src/branding.ts, contract vectors: one colour to an accessible light and dark palette, text always WCAG 2.2 AA); the image intake (services/images.py: type from bytes, no SVG or animation, sizes, WebP, location data removed, scanned before showing); the shared avatar, cover and picture parts; the Brand settings page in the Business app emulator (logo, cover, colours, live preview light and dark)",
+     "done": {}
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "Profile picture with crop and who can see it on the account site and in the customer app; the Storefront page, product and service pages (up to 10 photos each, per variant, descriptions for screen readers), booking, queue, survey and tracking pages in the business's look; the logo in customer emails; LynkMarket cards with logo and cover",
+     "done": {}
+    },
+    {
+     "sections": [
+      "9"
+     ],
+     "part": "Each service's customer-facing pages and devices (kiosk, customer display, queue screen) in the business's look; payment, refund, void, cash-count, fiscal, PIN and security screens never themed",
+     "done": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "Staff review of reported and held pictures and the impersonation review",
+     "done": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "The phone apps: camera and photo picker, crop, offline cache of the business's pictures",
      "done": {}
     }
    ]
