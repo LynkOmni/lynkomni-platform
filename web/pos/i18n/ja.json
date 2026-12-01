@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
+ "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
  "texts": {
   "academy": "アカデミー",
   "academy_hint": "短いレッスンが、その内容を説明する画面の横に開きます。",
@@ -90,6 +90,7 @@
   "ch_bye": "ありがとうございます。",
   "ch_end": "{n}. 終了",
   "ch_help": "数字で返信してください。SMS：販売は 1、商品、数量、暗証番号；今日は 2；在庫は 3。",
+  "ch_main_menu": "{n}. メインメニュー",
   "ch_menu_help": "{n}. ヘルプ",
   "ch_menu_sell": "{n}. 販売",
   "ch_menu_stock": "{n}. 在庫",

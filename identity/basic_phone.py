@@ -26,6 +26,7 @@ Rules:
   "Coming to your country soon." by the screens."""
 from identity.offline import pin_problem
 from core.ways_in import age_check
+from core import channels
 
 SCREENS = ("welcome", "pin", "locked", "age", "age_month", "age_day", "age_confirm", "too_young", "username", "new_pin", "pin_again", "terms", "created", "home",
            "messages", "read", "help", "states", "state", "pin_help", "pin_reset", "pin_reset_sent", "pin_reset_shop", "link_sent", "handed", "bye")
@@ -33,6 +34,7 @@ WELCOME = ("sign_in", "create", "help")
 HOME = ("messages", "help")
 HELP = ("states", "pin_help", "pin_reset", "link", "person")       # section 4C point 5: Reset my PIN by menu number
 STATES = ("queued", "sent", "accepted", "confirmed", "failed")
+MENUS = ("terms", "messages", "read", "help", "states", "state", "pin_help", "pin_reset")   # the menus with a Back line take 00 too
 MAX_LINES = 5                                   # messages listed on one page (a USSD screen holds about 182 characters)
 
 
@@ -46,7 +48,7 @@ def page(state, ctx):
     recovery (shown once after sign-up), case (a support case reference after a hand-over), security_unread (an unread security
     alert waits: LynkOmni never texts its own alerts, so it is shown first on the home page)."""
     s, note = state["screen"], ([(state["note"][0], state["note"][1])] if state.get("note") else [])
-    back = [("ch_back", {"n": 0})]
+    back = [("ch_back", {"n": 0}), ("ch_main_menu", {"n": channels.MAIN_MENU})]   # NAVIGATION UPDATE 102.3: 0 Back, 00 Main menu
     if state.get("limited"):                                   # the duress home: the same pages, no messages
         ctx = dict(ctx, lines=[])
     if s == "welcome":
@@ -118,6 +120,7 @@ def step(state, text, ctx):
     word key; taken(u) -> bool."""
     s, t = dict(state), (text or "").strip()
     scr = s["screen"]
+    if t == channels.MAIN_MENU and scr in MENUS: return (_to(s, "home") if s.get("signed_in") else start()), False, None   # before sign-in nothing half typed is kept
     num = t.isdigit()
     if scr == "welcome":
         if t == "0": return _to(s, "bye"), True, None

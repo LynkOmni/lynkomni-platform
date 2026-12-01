@@ -29,6 +29,8 @@ SESSIONS = [
     ["3", "3", "2"],
     ["3", "3", "0", "5"],
     ["9", "x", "0"],
+    ["1", "4719", "2", "1", "00", "2", "3", "00", "1", "00", "0"],
+    ["3", "00", "3", "1", "00", "0"],
 ]
 WAIT_SESSIONS = [["2"], ["1", "4719"]]   # a number that came out under age: Create is blocked until an ID check, sign-in still works
 TEXTS = [["New sign-in on your account", None], ["Low stock: Rice 1 kg", "LOSTK-1100-2200-3302"]]

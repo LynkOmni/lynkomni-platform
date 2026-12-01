@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
+ "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
  "texts": {
   "academy": "አካዳሚ",
   "academy_hint": "አጭር ትምህርት ከሚያስተምረው ማያ አጠገብ ይከፈታል።",
@@ -90,6 +90,7 @@
   "ch_bye": "እናመሰግናለን።",
   "ch_end": "{n}. ውጣ",
   "ch_help": "በቁጥር ይመልሱ። በጽሑፍ መልዕክት: ለመሸጥ 1፣ ምርት፣ ብዛት እና የሚስጥር ቁጥር፤ ለዛሬ 2፤ ለክምችት 3።",
+  "ch_main_menu": "{n}. ዋና ምናሌ",
   "ch_menu_help": "{n}. እገዛ",
   "ch_menu_sell": "{n}. ሽጥ",
   "ch_menu_stock": "{n}. ክምችት",

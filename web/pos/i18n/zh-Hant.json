@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
+ "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
  "texts": {
   "academy": "學院",
   "academy_hint": "簡短課程會在它所講解的畫面旁邊開啟。",
@@ -90,6 +90,7 @@
   "ch_bye": "謝謝。",
   "ch_end": "{n}. 離開",
   "ch_help": "請回覆數字。簡訊：1、商品、數量和密碼用於銷售；2 查看今天；3 查看庫存。",
+  "ch_main_menu": "{n}. 主選單",
   "ch_menu_help": "{n}. 說明",
   "ch_menu_sell": "{n}. 銷售",
   "ch_menu_stock": "{n}. 庫存",

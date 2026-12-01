@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
+ "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
  "texts": {
   "academy": "Akademi",
   "academy_hint": "Kursus ringkas dibuka di sebelah skrin yang diajarnya.",
@@ -90,6 +90,7 @@
   "ch_bye": "Terima kasih.",
   "ch_end": "{n}. Keluar",
   "ch_help": "Balas dengan nombor. Melalui SMS: 1, produk, kuantiti dan PIN untuk menjual; 2 untuk hari ini; 3 untuk stok.",
+  "ch_main_menu": "{n}. Menu utama",
   "ch_menu_help": "{n}. Bantuan",
   "ch_menu_sell": "{n}. Jual",
   "ch_menu_stock": "{n}. Stok",

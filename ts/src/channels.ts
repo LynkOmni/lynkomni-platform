@@ -9,19 +9,25 @@ export interface ChState { screen: ChScreen; prod: number | null; qty: number | 
 export type ChLine = [string, Record<string, string | number>];
 export interface ChCtx { products: [string, string, string][]; today: [number, string]; receipt?: string; pinOk: (t: string) => boolean; pinDuress?: (t: string) => boolean }
 
+/** NAVIGATION UPDATE 102.3: 00 goes to the Main menu from every menu with a Back line; 0 stays Back; the voice word back is 0. */
+export const CH_MAIN_MENU = "00";
+export const CH_SUB_MENUS: readonly ChScreen[] = ["product", "today", "stock", "help"];
+export const CH_VOICE_BACK = "back";
+export const chHeard = (text: string): string => { const t = (text ?? "").trim(); return t.toLowerCase() === CH_VOICE_BACK ? "0" : t; };
+const MM: ChLine = ["ch_main_menu", { n: CH_MAIN_MENU }];
 export const chStart = (): ChState => ({ screen: "menu", prod: null, qty: null });
 
 export function chPage(s: ChState, ctx: Omit<ChCtx, "pinOk">): ChLine[] {
   const P = ctx.products;
   switch (s.screen) {
     case "menu": return [["ch_title", {}], ...CH_MENU.map((k, i): ChLine => [`ch_menu_${k}`, { n: i + 1 }]), ["ch_end", { n: 0 }]];
-    case "product": return [["ch_pick_product", {}], ...P.map((p, i): ChLine => ["ch_product_line", { n: i + 1, name: p[0], price: p[1] }]), ["ch_back", { n: 0 }]];
+    case "product": return [["ch_pick_product", {}], ...P.map((p, i): ChLine => ["ch_product_line", { n: i + 1, name: p[0], price: p[1] }]), ["ch_back", { n: 0 }], MM];
     case "qty": return [["ch_qty", { name: P[s.prod ?? 0]?.[0] ?? "" }]];
     case "pin": return [["ch_pin", { qty: s.qty ?? 0, name: P[s.prod ?? 0]?.[0] ?? "" }]];
     case "done": return [["ch_sale_saved", { receipt: ctx.receipt ?? "" }]];
-    case "today": return [["ch_today", { count: ctx.today[0], total: ctx.today[1] }], ["ch_back", { n: 0 }]];
-    case "stock": return [...P.map((p): ChLine => ["ch_stock_line", { name: p[0], level: p[2] }]), ["ch_back", { n: 0 }]];
-    case "help": return [["ch_help", {}], ["ch_back", { n: 0 }]];
+    case "today": return [["ch_today", { count: ctx.today[0], total: ctx.today[1] }], ["ch_back", { n: 0 }], MM];
+    case "stock": return [...P.map((p): ChLine => ["ch_stock_line", { name: p[0], level: p[2] }]), ["ch_back", { n: 0 }], MM];
+    case "help": return [["ch_help", {}], ["ch_back", { n: 0 }], MM];
     default: return [["ch_bye", {}]];
   }
 }
@@ -29,6 +35,7 @@ export function chPage(s: ChState, ctx: Omit<ChCtx, "pinOk">): ChLine[] {
 const digit = (t: string): boolean => /^\d+$/.test(t);
 export function chStep(state: ChState, text: string, ctx: ChCtx): [ChState, boolean, { sale: number; qty_milli: number; duress?: true } | null] {
   const s: ChState = { ...state }, t = (text ?? "").trim();
+  if (t === CH_MAIN_MENU && CH_SUB_MENUS.includes(s.screen)) return [chStart(), false, null];
   switch (s.screen) {
     case "menu":
       if (t === "0") { s.screen = "bye"; return [s, true, null]; }

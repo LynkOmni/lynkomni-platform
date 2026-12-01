@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
+ "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
  "texts": {
   "academy": "Chuo",
   "academy_hint": "Somo fupi hufunguka kando ya skrini linayofundisha.",
@@ -90,6 +90,7 @@
   "ch_bye": "Asante.",
   "ch_end": "{n}. Toka",
   "ch_help": "Jibu kwa namba. Kwa SMS: 1, bidhaa, idadi na PIN kuuza; 2 kwa leo; 3 kwa hisa.",
+  "ch_main_menu": "{n}. Menyu kuu",
   "ch_menu_help": "{n}. Msaada",
   "ch_menu_sell": "{n}. Uza",
   "ch_menu_stock": "{n}. Hisa",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
+ "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
  "texts": {
   "academy": "Academy",
   "academy_hint": "A short course opens beside the screen it teaches.",
@@ -90,6 +90,7 @@
   "ch_bye": "Thank you.",
   "ch_end": "{n}. Exit",
   "ch_help": "Reply with a number. By text message: 1, product, quantity and PIN to sell; 2 for today; 3 for stock.",
+  "ch_main_menu": "{n}. Main menu",
   "ch_menu_help": "{n}. Help",
   "ch_menu_sell": "{n}. Sell",
   "ch_menu_stock": "{n}. Stock",

@@ -14,6 +14,15 @@ import re
 USSD_MAX = 182
 MENU = ("sell", "today", "stock", "help")
 SCREENS = ("menu", "product", "qty", "pin", "done", "today", "stock", "help", "bye")
+MAIN_MENU = "00"                                    # NAVIGATION UPDATE 102.3: 00 goes to the Main menu from every menu, 0 stays Back
+SUB_MENUS = ("product", "today", "stock", "help")   # the menus that have a Back line; typing screens (quantity, PIN) never take 00
+VOICE_BACK = "back"                                  # the voice gateway's word for back (its recogniser gives the meaning, not the language)
+
+
+def heard(text):
+    """A spoken reply from the voice menu as the digits the menus take: the word back is 0, like the key."""
+    t = (text or "").strip()
+    return "0" if t.lower() == VOICE_BACK else t
 
 
 def start():
@@ -26,7 +35,7 @@ def page(state, ctx):
     if s == "menu":
         return [("ch_title", {})] + [(f"ch_menu_{k}", {"n": i + 1}) for i, k in enumerate(MENU)] + [("ch_end", {"n": 0})]
     if s == "product":
-        return [("ch_pick_product", {})] + [("ch_product_line", {"n": i + 1, "name": p[0], "price": p[1]}) for i, p in enumerate(ctx["products"])] + [("ch_back", {"n": 0})]
+        return [("ch_pick_product", {})] + [("ch_product_line", {"n": i + 1, "name": p[0], "price": p[1]}) for i, p in enumerate(ctx["products"])] + [("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
     if s == "qty":
         return [("ch_qty", {"name": ctx["products"][state["prod"]][0]})]
     if s == "pin":
@@ -34,11 +43,11 @@ def page(state, ctx):
     if s == "done":
         return [("ch_sale_saved", {"receipt": ctx.get("receipt", "")})]
     if s == "today":
-        return [("ch_today", {"count": ctx["today"][0], "total": ctx["today"][1]}), ("ch_back", {"n": 0})]
+        return [("ch_today", {"count": ctx["today"][0], "total": ctx["today"][1]}), ("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
     if s == "stock":
-        return [("ch_stock_line", {"name": p[0], "level": p[2]}) for p in ctx["products"]] + [("ch_back", {"n": 0})]
+        return [("ch_stock_line", {"name": p[0], "level": p[2]}) for p in ctx["products"]] + [("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
     if s == "help":
-        return [("ch_help", {}), ("ch_back", {"n": 0})]
+        return [("ch_help", {}), ("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
     return [("ch_bye", {})]
 
 
@@ -47,6 +56,7 @@ def step(state, text, ctx):
     returned only after a correct PIN (ctx["pin_ok"](text))."""
     s, t = dict(state), (text or "").strip()
     scr = s["screen"]
+    if t == MAIN_MENU and scr in SUB_MENUS: return start(), False, None
     if scr == "menu":
         if t == "0": s["screen"] = "bye"; return s, True, None
         if t.isdigit() and 1 <= int(t) <= len(MENU):

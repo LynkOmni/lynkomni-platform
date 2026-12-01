@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
+ "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
  "texts": {
   "academy": "Academie",
   "academy_hint": "Een korte cursus opent naast het scherm dat hij uitlegt.",
@@ -90,6 +90,7 @@
   "ch_bye": "Dank u.",
   "ch_end": "{n}. Stoppen",
   "ch_help": "Antwoord met een cijfer. Per sms: 1, product, aantal en pincode om te verkopen; 2 voor vandaag; 3 voor voorraad.",
+  "ch_main_menu": "{n}. Hoofdmenu",
   "ch_menu_help": "{n}. Hulp",
   "ch_menu_sell": "{n}. Verkopen",
   "ch_menu_stock": "{n}. Voorraad",
