@@ -21,10 +21,18 @@ const label = (key: string, t: T): string => t(INVERTED.has(key) ? `pf_no_${key}
 const isPlanMoney = (key: string): boolean => key.includes("_cents") || key.endsWith("_usd");
 const shown = (key: string, v: PlanValue | undefined): PlanValue | undefined => (INVERTED.has(key) && typeof v === "boolean" ? !v : v === null && isPlanMoney(key) ? false : v);
 
+/** Features whose plans name a kind of thing in words (an organization structure: branches, full): there a plan without a value
+ *  has none of it ("Not included"), while for a count no value means no limit ("Unlimited"). */
+function wordKeys(list: readonly TierFeatures[]): Set<string> {
+  const out = new Set<string>();
+  for (const d of list) for (const [k, v] of d) if (typeof v === "string" || Array.isArray(v)) out.add(k);
+  return out;
+}
 /** Each tier with everything it has: the tiers before it, then its own additions and changes (billing.entitlement). */
 export function resolveTiers(list: readonly TierFeatures[]): Resolved[] {
+  const words = wordKeys(list);
   let acc: Resolved = new Map();
-  return list.map((d) => (acc = new Map([...acc, ...d])));
+  return list.map((d) => (acc = new Map([...acc, ...d.map(([k, v]): [string, PlanValue] => [k, v === null && words.has(k) ? false : v])])));
 }
 /** Every feature of a product in the order billing first names it. */
 export function featureKeys(list: readonly TierFeatures[]): string[] {
