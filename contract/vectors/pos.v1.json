@@ -138,7 +138,69 @@
   ],
   "kitchen_without_screen": "printed_tickets",
   "tip_share": 0,
-  "delivery_share_cents": 10,
+  "delivery_share_bps": 1000,
+  "delivery_shares": [
+   {
+    "fee": 0,
+    "matched": true,
+    "share": 0
+   },
+   {
+    "fee": 0,
+    "matched": false,
+    "share": 0
+   },
+   {
+    "fee": 1,
+    "matched": true,
+    "share": 0
+   },
+   {
+    "fee": 1,
+    "matched": false,
+    "share": 0
+   },
+   {
+    "fee": 9,
+    "matched": true,
+    "share": 0
+   },
+   {
+    "fee": 9,
+    "matched": false,
+    "share": 0
+   },
+   {
+    "fee": 150,
+    "matched": true,
+    "share": 15
+   },
+   {
+    "fee": 150,
+    "matched": false,
+    "share": 0
+   },
+   {
+    "fee": 999,
+    "matched": true,
+    "share": 99
+   },
+   {
+    "fee": 999,
+    "matched": false,
+    "share": 0
+   },
+   {
+    "fee": 2500,
+    "matched": true,
+    "share": 250
+   },
+   {
+    "fee": 2500,
+    "matched": false,
+    "share": 0
+   }
+  ],
   "proof_warning_key": "payment_proof_warning"
  },
  "web_rule": [

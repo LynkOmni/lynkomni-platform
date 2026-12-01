@@ -40,8 +40,9 @@ export const mayRequestPartnerDelivery = (usedThisMonth: number, e: DeliveryEnti
 export const mayAddRider = (haveRiders: number, e: DeliveryEntitlement): boolean => e.ownRiders === null || haveRiders < e.ownRiders;
 /** What the device may do to a delivery: own riders record steps offline; a partner reports its own. */
 export const nextDeliveryStep = (state: DeliveryState): DeliveryState | null => (state === "accepted" ? "picked_up" : state === "picked_up" ? "delivered" : null);
-export const DELIVERY_SHARE_CENTS = 10;   // paid by the partner, an assumption until contracts (billing SERVICE_FEES delivery_share_cents)
-export const lynkomniShareCents = (partnerDeliveries: number): number => partnerDeliveries * DELIVERY_SHARE_CENTS;
+export const DELIVERY_SHARE_BPS = 1000;   // of the delivery fee, only on deliveries LynkOmni matched; an assumption until contracts (billing SERVICE_FEES delivery_share_bps)
+/** LynkOmni's share of one delivery fee in whole minor units, rounded down; 0 on the seller's own or outside delivery. */
+export const lynkomniShareCents = (feeCents: number, matched = true): number => (matched ? Math.floor((feeCents * DELIVERY_SHARE_BPS) / 10_000) : 0);
 
 // ---- N11 buy together: no pooled money
 export const mayOpenGroup = (tier: string): boolean => tier === "pro" || tier === "max";

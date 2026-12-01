@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-YTtK/XEREJylDw/SWVLIo6F9rIx9P+G2ZuDs+7Z7fSA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-tdML+5ndJIkhRbj/0DMJJCpuxbm4ffEybHb8ofjSSRM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -4700,8 +4700,8 @@ function pickQuotes(quotes, routing, prefer = "cheapest") {
 const mayRequestPartnerDelivery = (usedThisMonth, e) => e.partnerDeliveriesPerMonth === null || usedThisMonth < e.partnerDeliveriesPerMonth;
 const mayAddRider = (haveRiders, e) => e.ownRiders === null || haveRiders < e.ownRiders;
 const nextDeliveryStep = (state) => (state === "accepted" ? "picked_up" : state === "picked_up" ? "delivered" : null);
-const DELIVERY_SHARE_CENTS = 10; // paid by the partner, an assumption until contracts (billing SERVICE_FEES delivery_share_cents)
-const lynkomniShareCents = (partnerDeliveries) => partnerDeliveries * DELIVERY_SHARE_CENTS;
+const DELIVERY_SHARE_BPS = 1000; // of the delivery fee, only on deliveries LynkOmni matched; an assumption until contracts (billing SERVICE_FEES delivery_share_bps)
+const lynkomniShareCents = (feeCents, matched = true) => (matched ? Math.floor((feeCents * DELIVERY_SHARE_BPS) / 10_000) : 0);
 const mayOpenGroup = (tier) => tier === "pro" || tier === "max";
 const groupOutcome = (total, target) => (total >= target ? "reached" : "failed");
 const chargedWhen = (outcome) => outcome === "reached"; // each shop pays the supplier for its own part; short means nobody pays

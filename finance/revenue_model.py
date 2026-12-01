@@ -546,3 +546,23 @@ def betting(stage):
     shops = (plans + extras) * idx
     share = Decimal(a["operators"][stage] * billing.bet_operator_share_cents(a["ggr_per_operator_usd"][stage] * 100)) / 100
     return {"plans": _r(shops), "operator_share": _r(share), "month": _r(shops + share), "assumption": True}
+
+
+# ---- MARKETPLACE UPDATE: LynkOmni's share of delivery fees (owner 2026-12-01, master blueprint 104.7) ------------
+# 10% of the delivery fee, only on deliveries by companies or riders signed up on LynkOmni (0% on a seller's own riders or outside
+# company), taken by the payment partner. Shown as its OWN stream, kept OUTSIDE the agreed totals until pilot data exists, so no
+# agreed figure moves. EVERY number below is an ASSUMPTION, labelled as such.
+DELIVERY_ASSUMPTIONS = {
+    "sellers": {"stage1": Decimal("0.02"), "stage2": Decimal("0.05"), "stage3": Decimal("0.08")},   # merchants using LynkOmni's deliverers
+    "deliveries": 150,                                                   # matched deliveries such a merchant sends a month
+    "fee_usd": Decimal("1.50"),                                          # average delivery fee before the price index
+}
+
+
+def delivery_update(stage):
+    """Monthly USD for one stage (whole dollars): LynkOmni's share of the fees of matched deliveries (price index applied). An
+    ASSUMPTION, outside the ecosystem totals."""
+    a = DELIVERY_ASSUMPTIONS
+    fees = Decimal(MERCHANTS[stage]) * a["sellers"][stage] * a["deliveries"] * a["fee_usd"] * INDEX[stage]
+    share = fees * Decimal(billing.SERVICE_FEES["delivery_share_bps"]) / 10_000
+    return {"deliveries": _r(Decimal(MERCHANTS[stage]) * a["sellers"][stage] * a["deliveries"]), "month": _r(share), "assumption": True}
