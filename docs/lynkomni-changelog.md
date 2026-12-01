@@ -2,6 +2,11 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.138.5 (2026-12-01)
+- What each plan gives, last batch (section 5): LynkAssist, LynkMotion Land, Sea and Air, LynkTrace, LynkGuard, LynkSentry, LynkCCTV, LynkGate, LynkSurvey, LynkVote, LynkProject, LynkSchool, LynkAcademy and LynkJobs now list what every plan includes, with Compare every feature, in all 38 languages. Every product is covered (36 with features; LynkSuite keeps its calculator), and a new test fails if a future product ships without its plan words.
+- Fixed: a plan with no value for something named in words (for example LynkSurvey Free has no organization structure) showed "Unlimited"; it now shows "Not included". Counts with no limit still show "Unlimited".
+- File formats read as "CSV file", "SPSS file" and so on in every language, never translated.
+
 ## v0.138.4 (2026-12-01)
 - What each plan gives, second batch (section 5): LynkAcc, LynkInv, LynkCRM, LynkStat, LynkOps, LynkProperty and LynkFiles now list what every plan includes, with Compare every feature, in all 38 languages (21 of 37 products covered). The remaining 16 follow in the next batch.
 
