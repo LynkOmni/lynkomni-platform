@@ -746,6 +746,19 @@
     "receiver"
    ],
    "note": "REAL NAME UPDATE 103: the legal name went to a receiver through the gate, for a registered use; listed in Where your legal name went; the name itself is never in an event"
+  },
+  "ProfilePictureChanged": {
+   "payload": [
+    "lynkid",
+    "visibility"
+   ],
+   "note": "PROFILE AND BRAND UPDATE 106: a profile picture was added or who may see it changed (everyone, businesses or nobody); never the picture"
+  },
+  "ProfilePictureRemoved": {
+   "payload": [
+    "lynkid"
+   ],
+   "note": "PROFILE AND BRAND UPDATE 106: the profile picture was removed and deleted; initials show again"
   }
  }
 }

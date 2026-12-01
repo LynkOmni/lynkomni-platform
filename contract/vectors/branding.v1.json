@@ -1,0 +1,1007 @@
+{
+ "contrast_x100": [
+  {
+   "a": [
+    "#FFFFFF",
+    "#000000"
+   ],
+   "expect": 2100
+  },
+  {
+   "a": [
+    "#777777",
+    "#FFFFFF"
+   ],
+   "expect": 447
+  },
+  {
+   "a": [
+    "#18181B",
+    "#FBF5DC"
+   ],
+   "expect": 1619
+  },
+  {
+   "a": [
+    "#7B4EFE",
+    "#FFFFFF"
+   ],
+   "expect": 481
+  }
+ ],
+ "crop_box": [
+  {
+   "a": [
+    "avatar",
+    4000,
+    3000,
+    100,
+    50,
+    50,
+    null
+   ],
+   "expect": [
+    500,
+    0,
+    3000,
+    3000
+   ]
+  },
+  {
+   "a": [
+    "avatar",
+    3000,
+    4000,
+    200,
+    0,
+    100,
+    null
+   ],
+   "expect": [
+    0,
+    2500,
+    1500,
+    1500
+   ]
+  },
+  {
+   "a": [
+    "cover",
+    4000,
+    3000,
+    100,
+    50,
+    50,
+    null
+   ],
+   "expect": [
+    0,
+    833,
+    4000,
+    1333
+   ]
+  },
+  {
+   "a": [
+    "cover",
+    3000,
+    1000,
+    150,
+    30,
+    70,
+    [
+     16,
+     9
+    ]
+   ],
+   "expect": [
+    544,
+    233,
+    1184,
+    666
+   ]
+  },
+  {
+   "a": [
+    "product_photo",
+    800,
+    800,
+    50,
+    50,
+    50,
+    null
+   ],
+   "expect": [
+    0,
+    0,
+    800,
+    800
+   ]
+  },
+  {
+   "a": [
+    "cover",
+    1920,
+    640,
+    900,
+    120,
+    -5,
+    null
+   ],
+   "expect": [
+    1440,
+    0,
+    480,
+    160
+   ]
+  }
+ ],
+ "description": "Brand colours, initials and pictures (blueprint 106). core/branding.py is the reference.",
+ "initials": [
+  {
+   "a": "Grace Uwase",
+   "expect": "GU"
+  },
+  {
+   "a": "amal",
+   "expect": "a"
+  },
+  {
+   "a": "Élodie de la Tour",
+   "expect": "ÉT"
+  },
+  {
+   "a": "李小龙",
+   "expect": "李"
+  },
+  {
+   "a": "สมชาย ใจดี",
+   "expect": "ส"
+  },
+  {
+   "a": "أمل خالد",
+   "expect": "أخ"
+  },
+  {
+   "a": "Ama 2 Shop",
+   "expect": "AS"
+  },
+  {
+   "a": "  ",
+   "expect": ""
+  },
+  {
+   "a": "🙂 Joy",
+   "expect": "J"
+  },
+  {
+   "a": "Ngũgĩ wa Thiong'o",
+   "expect": "NT"
+  },
+  {
+   "a": "Ζωή Παππά",
+   "expect": "ΖΠ"
+  },
+  {
+   "a": "Ольга Иванова",
+   "expect": "ОИ"
+  },
+  {
+   "a": "किरण कुमार",
+   "expect": "किकु"
+  },
+  {
+   "a": "Ẹ̀mí Àdùkẹ́",
+   "expect": "Ẹ̀À"
+  },
+  {
+   "a": "김 민준",
+   "expect": "김"
+  }
+ ],
+ "palette": [
+  {
+   "a": "#FFD400",
+   "expect": {
+    "adjusted": true,
+    "colour": "#FFD400",
+    "dark": {
+     "fill": "#FFD400",
+     "ink": "#FFD400",
+     "on_fill": "#000000",
+     "on_subtle": "#FAFAFA",
+     "subtle": "#3A3209"
+    },
+    "light": {
+     "fill": "#A88C00",
+     "ink": "#856E00",
+     "on_fill": "#000000",
+     "on_subtle": "#18181B",
+     "subtle": "#FBF5DC"
+    },
+    "near_lynkomni": false
+   }
+  },
+  {
+   "a": "#0A7D3B",
+   "expect": {
+    "adjusted": true,
+    "colour": "#0A7D3B",
+    "dark": {
+     "fill": "#0A7D3B",
+     "ink": "#238A4F",
+     "on_fill": "#FFFFFF",
+     "on_subtle": "#FAFAFA",
+     "subtle": "#092015"
+    },
+    "light": {
+     "fill": "#0A7D3B",
+     "ink": "#0A7D3B",
+     "on_fill": "#FFFFFF",
+     "on_subtle": "#18181B",
+     "subtle": "#DDEBE3"
+    },
+    "near_lynkomni": false
+   }
+  },
+  {
+   "a": "#E53935",
+   "expect": {
+    "adjusted": true,
+    "colour": "#E53935",
+    "dark": {
+     "fill": "#E53935",
+     "ink": "#E53935",
+     "on_fill": "#000000",
+     "on_subtle": "#FAFAFA",
+     "subtle": "#351313"
+    },
+    "light": {
+     "fill": "#E53935",
+     "ink": "#D73632",
+     "on_fill": "#000000",
+     "on_subtle": "#18181B",
+     "subtle": "#F7E3E2"
+    },
+    "near_lynkomni": false
+   }
+  },
+  {
+   "a": "#1E88E5",
+   "expect": {
+    "adjusted": true,
+    "colour": "#1E88E5",
+    "dark": {
+     "fill": "#1E88E5",
+     "ink": "#1E88E5",
+     "on_fill": "#000000",
+     "on_subtle": "#FAFAFA",
+     "subtle": "#0D2237"
+    },
+    "light": {
+     "fill": "#1E88E5",
+     "ink": "#1A75C5",
+     "on_fill": "#000000",
+     "on_subtle": "#18181B",
+     "subtle": "#E0ECF7"
+    },
+    "near_lynkomni": false
+   }
+  },
+  {
+   "a": "#111111",
+   "expect": {
+    "adjusted": true,
+    "colour": "#111111",
+    "dark": {
+     "fill": "#5D5D5D",
+     "ink": "#7A7A7A",
+     "on_fill": "#FFFFFF",
+     "on_subtle": "#FAFAFA",
+     "subtle": "#0B0B0C"
+    },
+    "light": {
+     "fill": "#111111",
+     "ink": "#111111",
+     "on_fill": "#FFFFFF",
+     "on_subtle": "#18181B",
+     "subtle": "#DEDEDE"
+    },
+    "near_lynkomni": false
+   }
+  },
+  {
+   "a": "#000000",
+   "expect": {
+    "adjusted": true,
+    "colour": "#000000",
+    "dark": {
+     "fill": "#616161",
+     "ink": "#7A7A7A",
+     "on_fill": "#FFFFFF",
+     "on_subtle": "#FAFAFA",
+     "subtle": "#070709"
+    },
+    "light": {
+     "fill": "#000000",
+     "ink": "#000000",
+     "on_fill": "#FFFFFF",
+     "on_subtle": "#18181B",
+     "subtle": "#DCDCDC"
+    },
+    "near_lynkomni": false
+   }
+  },
+  {
+   "a": "#FFFFFF",
+   "expect": {
+    "adjusted": true,
+    "colour": "#FFFFFF",
+    "dark": {
+     "fill": "#FFFFFF",
+     "ink": "#FFFFFF",
+     "on_fill": "#000000",
+     "on_subtle": "#FAFAFA",
+     "subtle": "#3A3A3C"
+    },
+    "light": {
+     "fill": "#8F8F8F",
+     "ink": "#707070",
+     "on_fill": "#000000",
+     "on_subtle": "#18181B",
+     "subtle": "#FBFBFB"
+    },
+    "near_lynkomni": false
+   }
+  },
+  {
+   "a": "#7B4EFE",
+   "expect": {
+    "adjusted": true,
+    "colour": "#7B4EFE",
+    "dark": {
+     "fill": "#7B4EFE",
+     "ink": "#8359FE",
+     "on_fill": "#FFFFFF",
+     "on_subtle": "#FAFAFA",
+     "subtle": "#20173C"
+    },
+    "light": {
+     "fill": "#7B4EFE",
+     "ink": "#7B4EFE",
+     "on_fill": "#FFFFFF",
+     "on_subtle": "#18181B",
+     "subtle": "#EBE5FA"
+    },
+    "near_lynkomni": true
+   }
+  },
+  {
+   "a": "#808080",
+   "expect": {
+    "adjusted": true,
+    "colour": "#808080",
+    "dark": {
+     "fill": "#808080",
+     "ink": "#808080",
+     "on_fill": "#000000",
+     "on_subtle": "#FAFAFA",
+     "subtle": "#212122"
+    },
+    "light": {
+     "fill": "#808080",
+     "ink": "#737373",
+     "on_fill": "#000000",
+     "on_subtle": "#18181B",
+     "subtle": "#EBEBEB"
+    },
+    "near_lynkomni": false
+   }
+  },
+  {
+   "a": "#FF6F00",
+   "expect": {
+    "adjusted": true,
+    "colour": "#FF6F00",
+    "dark": {
+     "fill": "#FF6F00",
+     "ink": "#FF6F00",
+     "on_fill": "#000000",
+     "on_subtle": "#FAFAFA",
+     "subtle": "#3A1D09"
+    },
+    "light": {
+     "fill": "#F06800",
+     "ink": "#BD5200",
+     "on_fill": "#000000",
+     "on_subtle": "#18181B",
+     "subtle": "#FBE9DC"
+    },
+    "near_lynkomni": false
+   }
+  },
+  {
+   "a": "#00BCD4",
+   "expect": {
+    "adjusted": true,
+    "colour": "#00BCD4",
+    "dark": {
+     "fill": "#00BCD4",
+     "ink": "#00BCD4",
+     "on_fill": "#000000",
+     "on_subtle": "#FAFAFA",
+     "subtle": "#072D33"
+    },
+    "light": {
+     "fill": "#009EB2",
+     "ink": "#007C8C",
+     "on_fill": "#000000",
+     "on_subtle": "#18181B",
+     "subtle": "#DCF3F5"
+    },
+    "near_lynkomni": false
+   }
+  },
+  {
+   "a": "#8BC34A",
+   "expect": {
+    "adjusted": true,
+    "colour": "#8BC34A",
+    "dark": {
+     "fill": "#8BC34A",
+     "ink": "#8BC34A",
+     "on_fill": "#000000",
+     "on_subtle": "#FAFAFA",
+     "subtle": "#232E18"
+    },
+    "light": {
+     "fill": "#6F9C3B",
+     "ink": "#597D2F",
+     "on_fill": "#000000",
+     "on_subtle": "#18181B",
+     "subtle": "#EDF3E5"
+    },
+    "near_lynkomni": false
+   }
+  },
+  {
+   "a": "#F48FB1",
+   "expect": {
+    "adjusted": true,
+    "colour": "#F48FB1",
+    "dark": {
+     "fill": "#F48FB1",
+     "ink": "#F48FB1",
+     "on_fill": "#000000",
+     "on_subtle": "#FAFAFA",
+     "subtle": "#38242C"
+    },
+    "light": {
+     "fill": "#C87591",
+     "ink": "#A15E75",
+     "on_fill": "#000000",
+     "on_subtle": "#18181B",
+     "subtle": "#F9EDF1"
+    },
+    "near_lynkomni": false
+   }
+  },
+  {
+   "a": "#3F51B5",
+   "expect": {
+    "adjusted": true,
+    "colour": "#3F51B5",
+    "dark": {
+     "fill": "#4354B6",
+     "ink": "#6574C4",
+     "on_fill": "#FFFFFF",
+     "on_subtle": "#FAFAFA",
+     "subtle": "#14172D"
+    },
+    "light": {
+     "fill": "#3F51B5",
+     "ink": "#3F51B5",
+     "on_fill": "#FFFFFF",
+     "on_subtle": "#18181B",
+     "subtle": "#E4E6F2"
+    },
+    "near_lynkomni": false
+   }
+  },
+  {
+   "a": "#795548",
+   "expect": {
+    "adjusted": true,
+    "colour": "#795548",
+    "dark": {
+     "fill": "#795548",
+     "ink": "#917469",
+     "on_fill": "#FFFFFF",
+     "on_subtle": "#FAFAFA",
+     "subtle": "#1F1817"
+    },
+    "light": {
+     "fill": "#795548",
+     "ink": "#795548",
+     "on_fill": "#FFFFFF",
+     "on_subtle": "#18181B",
+     "subtle": "#EBE6E5"
+    },
+    "near_lynkomni": false
+   }
+  },
+  {
+   "a": "#00E676",
+   "expect": {
+    "adjusted": true,
+    "colour": "#00E676",
+    "dark": {
+     "fill": "#00E676",
+     "ink": "#00E676",
+     "on_fill": "#000000",
+     "on_subtle": "#FAFAFA",
+     "subtle": "#073520"
+    },
+    "light": {
+     "fill": "#00A655",
+     "ink": "#008544",
+     "on_fill": "#000000",
+     "on_subtle": "#18181B",
+     "subtle": "#DCF8EA"
+    },
+    "near_lynkomni": false
+   }
+  },
+  {
+   "a": "#FFEB3B",
+   "expect": {
+    "adjusted": true,
+    "colour": "#FFEB3B",
+    "dark": {
+     "fill": "#FFEB3B",
+     "ink": "#FFEB3B",
+     "on_fill": "#000000",
+     "on_subtle": "#FAFAFA",
+     "subtle": "#3A3615"
+    },
+    "light": {
+     "fill": "#9E9225",
+     "ink": "#7A711C",
+     "on_fill": "#000000",
+     "on_subtle": "#18181B",
+     "subtle": "#FBF8E3"
+    },
+    "near_lynkomni": false
+   }
+  },
+  {
+   "a": "#9C27B0",
+   "expect": {
+    "adjusted": true,
+    "colour": "#9C27B0",
+    "dark": {
+     "fill": "#9C27B0",
+     "ink": "#B052C0",
+     "on_fill": "#FFFFFF",
+     "on_subtle": "#FAFAFA",
+     "subtle": "#260F2C"
+    },
+    "light": {
+     "fill": "#9C27B0",
+     "ink": "#9C27B0",
+     "on_fill": "#FFFFFF",
+     "on_subtle": "#18181B",
+     "subtle": "#EFE1F1"
+    },
+    "near_lynkomni": false
+   }
+  },
+  {
+   "a": "#607D8B",
+   "expect": {
+    "adjusted": true,
+    "colour": "#607D8B",
+    "dark": {
+     "fill": "#607D8B",
+     "ink": "#607D8B",
+     "on_fill": "#000000",
+     "on_subtle": "#FAFAFA",
+     "subtle": "#1A2025"
+    },
+    "light": {
+     "fill": "#607D8B",
+     "ink": "#5A7683",
+     "on_fill": "#000000",
+     "on_subtle": "#18181B",
+     "subtle": "#E8EBED"
+    },
+    "near_lynkomni": false
+   }
+  },
+  {
+   "a": "#C2185B",
+   "expect": {
+    "adjusted": true,
+    "colour": "#C2185B",
+    "dark": {
+     "fill": "#C2185B",
+     "ink": "#CE467C",
+     "on_fill": "#FFFFFF",
+     "on_subtle": "#FAFAFA",
+     "subtle": "#2E0C1B"
+    },
+    "light": {
+     "fill": "#C2185B",
+     "ink": "#C2185B",
+     "on_fill": "#FFFFFF",
+     "on_subtle": "#18181B",
+     "subtle": "#F3DFE7"
+    },
+    "near_lynkomni": false
+   }
+  },
+  {
+   "a": "#7D4CFC",
+   "expect": {
+    "adjusted": true,
+    "colour": "#7D4CFC",
+    "dark": {
+     "fill": "#7D4CFC",
+     "ink": "#8557FC",
+     "on_fill": "#FFFFFF",
+     "on_subtle": "#FAFAFA",
+     "subtle": "#20163B"
+    },
+    "light": {
+     "fill": "#7D4CFC",
+     "ink": "#7D4CFC",
+     "on_fill": "#FFFFFF",
+     "on_subtle": "#18181B",
+     "subtle": "#EBE5FA"
+    },
+    "near_lynkomni": true
+   }
+  },
+  {
+   "a": "ff6f00",
+   "expect": {
+    "adjusted": true,
+    "colour": "#FF6F00",
+    "dark": {
+     "fill": "#FF6F00",
+     "ink": "#FF6F00",
+     "on_fill": "#000000",
+     "on_subtle": "#FAFAFA",
+     "subtle": "#3A1D09"
+    },
+    "light": {
+     "fill": "#F06800",
+     "ink": "#BD5200",
+     "on_fill": "#000000",
+     "on_subtle": "#18181B",
+     "subtle": "#FBE9DC"
+    },
+    "near_lynkomni": false
+   }
+  },
+  {
+   "a": "#abc",
+   "expect": null
+  },
+  {
+   "a": "",
+   "expect": null
+  },
+  {
+   "a": "red",
+   "expect": null
+  }
+ ],
+ "picture_problem": [
+  {
+   "a": [
+    "avatar",
+    512,
+    512,
+    100000
+   ],
+   "expect": null
+  },
+  {
+   "a": [
+    "avatar",
+    100,
+    512,
+    1000
+   ],
+   "expect": "too_small"
+  },
+  {
+   "a": [
+    "avatar",
+    7000,
+    7000,
+    1000
+   ],
+   "expect": "too_big"
+  },
+  {
+   "a": [
+    "avatar",
+    512,
+    512,
+    9000000
+   ],
+   "expect": "too_heavy"
+  },
+  {
+   "a": [
+    "logo",
+    100,
+    500,
+    1000
+   ],
+   "expect": "wrong_shape"
+  },
+  {
+   "a": [
+    "logo",
+    400,
+    100,
+    1000
+   ],
+   "expect": null
+  },
+  {
+   "a": [
+    "logo",
+    512,
+    512,
+    300000
+   ],
+   "expect": "too_heavy"
+  },
+  {
+   "a": [
+    "cover",
+    1920,
+    640,
+    2000000
+   ],
+   "expect": null
+  },
+  {
+   "a": [
+    "cover",
+    300,
+    1000,
+    1000
+   ],
+   "expect": "too_small"
+  },
+  {
+   "a": [
+    "product_photo",
+    1000,
+    800,
+    500000
+   ],
+   "expect": null
+  },
+  {
+   "a": [
+    "nothing",
+    1,
+    1,
+    1
+   ],
+   "expect": "unknown_kind"
+  }
+ ],
+ "safe_area": [
+  {
+   "a": [
+    1920,
+    640
+   ],
+   "expect": [
+    230,
+    115,
+    1460,
+    410
+   ]
+  },
+  {
+   "a": [
+    960,
+    320
+   ],
+   "expect": [
+    115,
+    57,
+    730,
+    206
+   ]
+  },
+  {
+   "a": [
+    1000,
+    1000
+   ],
+   "expect": [
+    120,
+    180,
+    760,
+    640
+   ]
+  }
+ ],
+ "themed": [
+  {
+   "a": "storefront",
+   "expect": true
+  },
+  {
+   "a": "product_page",
+   "expect": true
+  },
+  {
+   "a": "service_page",
+   "expect": true
+  },
+  {
+   "a": "booking_page",
+   "expect": true
+  },
+  {
+   "a": "queue_page",
+   "expect": true
+  },
+  {
+   "a": "survey_page",
+   "expect": true
+  },
+  {
+   "a": "tracking_page",
+   "expect": true
+  },
+  {
+   "a": "kiosk",
+   "expect": true
+  },
+  {
+   "a": "customer_display",
+   "expect": true
+  },
+  {
+   "a": "queue_screen",
+   "expect": true
+  },
+  {
+   "a": "customer_email",
+   "expect": true
+  },
+  {
+   "a": "receipt_logo",
+   "expect": true
+  },
+  {
+   "a": "invoice_logo",
+   "expect": true
+  },
+  {
+   "a": "lynkmarket_card",
+   "expect": true
+  },
+  {
+   "a": "app_chrome",
+   "expect": false
+  },
+  {
+   "a": "staff_screens",
+   "expect": false
+  },
+  {
+   "a": "payment",
+   "expect": false
+  },
+  {
+   "a": "refund",
+   "expect": false
+  },
+  {
+   "a": "void",
+   "expect": false
+  },
+  {
+   "a": "cash_count",
+   "expect": false
+  },
+  {
+   "a": "fiscal",
+   "expect": false
+  },
+  {
+   "a": "pin",
+   "expect": false
+  },
+  {
+   "a": "sign_in",
+   "expect": false
+  },
+  {
+   "a": "security",
+   "expect": false
+  },
+  {
+   "a": "nowhere",
+   "expect": false
+  }
+ ],
+ "version": 1,
+ "visible": [
+  {
+   "a": [
+    "everyone",
+    "self"
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "everyone",
+    "business"
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "everyone",
+    "anyone"
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "businesses",
+    "self"
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "businesses",
+    "business"
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "businesses",
+    "anyone"
+   ],
+   "expect": false
+  },
+  {
+   "a": [
+    "nobody",
+    "self"
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "nobody",
+    "business"
+   ],
+   "expect": false
+  },
+  {
+   "a": [
+    "nobody",
+    "anyone"
+   ],
+   "expect": false
+  }
+ ]
+}

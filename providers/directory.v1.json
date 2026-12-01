@@ -6022,7 +6022,8 @@
    "slots": [
     "edge_cdn",
     "content_store",
-    "logo_storage"
+    "logo_storage",
+    "picture_store"
    ],
    "covers": [
     "@ALL"
@@ -6064,12 +6065,14 @@
   },
   {
    "id": "aws",
-   "name": "Amazon Web Services (S3, CloudFront, GuardDuty Malware Protection)",
+   "name": "Amazon Web Services (S3, CloudFront, GuardDuty Malware Protection, Rekognition content moderation)",
    "slots": [
     "edge_cdn",
     "content_store",
     "logo_storage",
-    "files_scanning"
+    "files_scanning",
+    "picture_store",
+    "picture_safety"
    ],
    "covers": [
     "@ALL"
@@ -10828,6 +10831,51 @@
    "docs": "https://developers.reloadly.com/utility-payments",
    "ask_for": [
     "client ID and secret (utilities audience)"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "google_cloud_vision",
+   "name": "Google Cloud Vision (SafeSearch detection)",
+   "slots": [
+    "picture_safety"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "service_account_jwt",
+   "sandbox": "self_serve",
+   "route": "self_serve",
+   "signup": "https://cloud.google.com/vision",
+   "docs": "https://cloud.google.com/vision/docs/detecting-safe-search",
+   "ask_for": [
+    "service account or API key with Vision enabled",
+    "data logging switched off"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "azure_content_safety",
+   "name": "Microsoft Azure AI Content Safety (image analysis)",
+   "slots": [
+    "picture_safety"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "api_key_header",
+   "sandbox": "self_serve",
+   "route": "self_serve",
+   "signup": "https://azure.microsoft.com/products/ai-services/ai-content-safety",
+   "docs": "https://learn.microsoft.com/azure/ai-services/content-safety/",
+   "ask_for": [
+    "resource endpoint and key"
    ],
    "cost": "paid"
   }

@@ -8,7 +8,7 @@ from core import build_sections as b
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R = json.load(open(os.path.join(ROOT, "catalog", "placeholders.v1.json"), encoding="utf-8"))
-SKIP_TYPES = ('type="hidden"', 'type="checkbox"', 'type="radio"', 'type="range"', 'type="file"')
+SKIP_TYPES = ('type="hidden"', 'type="checkbox"', 'type="radio"', 'type="range"', 'type="file"', 'type="color"')   # a colour picker is chosen, not typed: its hex box beside it has the hint
 
 
 def fields():

@@ -1,0 +1,61 @@
+{
+ "version": 1,
+ "agreed": "PROFILE AND BRAND UPDATE (owner 2026-12-01, master blueprint section 106, build table 106.9). Every person may show a profile picture; every shop, business and organisation may show its logo, a cover photo, its brand colours and its own product photos, or keep the designed default, on every plan including Free with no new price. Read through core/branding.py and ts/src/branding.ts (python3 tools/branding_vectors.py after a change).",
+ "plans": {
+  "every_plan": ["avatar", "logo", "cover", "colours", "product_photo"],
+  "note": "Owner, 2026-12-01: every plan, Free included, no new price. The logo on receipts and invoices still follows brand.INVOICE_BRANDING by tier."
+ },
+ "pictures": {
+  "accept": ["png", "jpeg", "webp"],
+  "refuse": ["svg", "gif", "animated", "program", "archive", "markup"],
+  "keep_as": "webp",
+  "remove": ["location", "camera", "comments", "colour_profile_names"],
+  "scan_before_show": true,
+  "report": true,
+  "never_for_faces": "Pictures are never used to recognise a face or confirm who someone is.",
+  "kinds": {
+   "avatar": {"who": "person", "shape": "circle", "min_side": 128, "max_side": 6000, "max_bytes": 8388608, "ratio": [1, 1], "sizes": [64, 128, 256, 512], "default": "initials", "count": 1},
+   "logo": {"who": "business", "shape": "rounded_square", "min_side": 64, "max_side": 2048, "max_bytes": 262144, "ratio": [1, 1], "max_ratio": 4, "sizes": [64, 128, 256, 512], "default": "initials", "count": 1, "also_checked_by": "services/merchant_logo.validate"},
+   "cover": {"who": "business", "shape": "wide", "min_side": 400, "max_side": 6000, "max_bytes": 8388608, "ratio": [3, 1], "sizes": [960, 1920, 2880], "default": "pattern", "count": 1,
+    "safe_area_pct": {"inline": 12, "block": 18},
+    "crops": {"phone": [16, 9], "computer": [3, 1]},
+    "note": "The name, logo and buttons never sit over the outer edges; both crops are previewed before saving."},
+   "product_photo": {"who": "business", "shape": "square", "min_side": 320, "max_side": 6000, "max_bytes": 8388608, "ratio": [1, 1], "sizes": [256, 768, 1536], "default": "category_picture", "count": 10, "per_variant": true, "first_is_cover": true, "needs_description": true}
+  }
+ },
+ "avatar_visibility": {
+  "choices": ["everyone", "businesses", "nobody"],
+  "default": "businesses",
+  "note": "Anyone who may not see the picture sees the initials. businesses means the businesses the person deals with."
+ },
+ "initials": {
+  "max_letters": 2,
+  "colours": {"bg": "brand-subtle", "text": "brand-ink"},
+  "note": "The first letter of the first word and of the last word, each with its marks; a script without spaces between words (Chinese, Japanese, Thai) takes its first letter only. Letters keep their own case."
+ },
+ "palette": {
+  "text_min_x10": 45,
+  "ui_min_x10": 30,
+  "step_pct": 2,
+  "subtle_mix_pct": {"light": 88, "dark": 80},
+  "modes": {
+   "light": {"page": "bg-base", "text": "text-primary", "toward": "#000000", "on_dark": "#FFFFFF"},
+   "dark": {"page": "bg-base", "text": "text-primary", "toward": "#FFFFFF", "on_dark": "#FFFFFF"}
+  },
+  "roles": ["fill", "on_fill", "ink", "subtle", "on_subtle"],
+  "near_lynkomni_distance_sq": 2400,
+  "note": "One colour becomes fill (buttons and bars), on_fill (text on the fill), ink (text and links in the colour on the page), subtle (a tinted surface) and on_subtle (text on it), for light and for dark. Text always reaches 4.5:1 and the fill 3:1 against the page (WCAG 2.2 AA); a colour that does not is moved step by step toward black in light mode and toward white in dark mode, and adjusted says so. Whole numbers only: the colour mix and the contrast use the shared table, so every language gives the same answer. near_lynkomni only flags a colour close to LynkOmni's own violet; a hold for review needs the name or logo too (staff review, section 12)."
+ },
+ "themed_places": ["storefront", "product_page", "service_page", "booking_page", "queue_page", "survey_page", "tracking_page", "kiosk", "customer_display", "queue_screen", "customer_email", "receipt_logo", "invoice_logo", "lynkmarket_card"],
+ "never_themed": ["app_chrome", "staff_screens", "payment", "refund", "void", "cash_count", "fiscal", "pin", "sign_in", "security"],
+ "never_themed_note": "These keep LynkOmni's standard look and may show only the business's logo and name, so customers always recognise a safe payment.",
+ "fonts": "Only the registered fonts of design/fonts/scripts.v1.json; a business never loads its own font.",
+ "defaults": {"theme": "neutral", "cover": "pattern", "product": "category_picture", "avatar": "initials", "logo": "initials"},
+ "impersonation": {
+  "hold_when": ["copies_another_brand", "lynkomni_logo", "lynkomni_name", "near_lynkomni_with_name_or_logo"],
+  "partner_logos": "Only with the partner's written brand licence through the Partner Hub."
+ },
+ "screens": {
+  "brand_settings": {"app_path": "/business/settings/brand", "section": "5", "shows": ["logo", "cover", "colours", "preview_light", "preview_dark", "reset"]}
+ }
+}

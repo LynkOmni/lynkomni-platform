@@ -63,6 +63,8 @@ class Platform(_Base):
         s.files = Files(s)                                    # LynkFiles' document engine (SIX SERVICES UPDATE, section 4 step E3)
         from services.hardware_intake import HardwareIntake
         s.hardware_intake = HardwareIntake(s)                 # when hardware fails: typing by hand, files, paper forms, memory (DRIVER UPDATE part C)
+        from services.images import Images
+        s.images = Images(s)                                  # pictures, logos, covers and brand colours (PROFILE AND BRAND UPDATE 106)
         from services.hr import People
         s.hr = People(s)                                      # LynkHR in the cloud (SIX SERVICES UPDATE 69.3, build section 4B)
         from services.projects import Projects

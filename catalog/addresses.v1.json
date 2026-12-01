@@ -209,6 +209,7 @@
   "/business/settings",
   "/business/settings/data-sharing",
   "/business/settings/tips",
+  "/business/settings/brand",
   "/business/team",
   "/chats",
   "/chats/{LOCNV}",
@@ -719,7 +720,8 @@
    "/stock/emulators",
    "/attendance/emulators",
    "/queue/emulators",
-   "/survey/emulators"
+   "/survey/emulators",
+   "/business/settings/brand"
   ],
   "workspace_only": [
    "/sell/basket",

@@ -82,7 +82,7 @@ export function buildPack(w: Record<string, string>): Entry[] {
   return out;
 }
 /** Words, plus three-letter pieces, so the search also works in languages written without spaces (same as the Python pack). */
-export function tokens(text: string): Set<string> {
+export function queryTokens(text: string): Set<string> {
   const t = Array.from(text).map((c) => (/[\p{L}\p{N}]/u.test(c) ? c.toLowerCase() : " ")).join("");
   const out = new Set(t.split(/\s+/).filter((w) => Array.from(w).length > 1));
   const flat = Array.from(t.replace(/ /g, ""));
@@ -90,8 +90,8 @@ export function tokens(text: string): Set<string> {
   return out;
 }
 export function lookup(pack: Entry[], query: string): Entry[] {
-  const q = tokens(query);
-  const scored = pack.map((e) => { const et = tokens(e.q); let s = 0; for (const x of q) if (et.has(x)) s++; return [s, e] as const; });
+  const q = queryTokens(query);
+  const scored = pack.map((e) => { const et = queryTokens(e.q); let s = 0; for (const x of q) if (et.has(x)) s++; return [s, e] as const; });
   return scored.sort((a, b) => b[0] - a[0]).filter(([s]) => s > 0).slice(0, 3).map(([, e]) => e);
 }
 

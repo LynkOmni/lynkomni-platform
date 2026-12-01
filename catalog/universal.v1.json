@@ -289,6 +289,11 @@
    "id": "real_names",
    "what": "Every person signs up with their legal name (a business its registered name), kept only in the PII vault and never in an event, search, public page, list, export to others, API, webhook or advert, and is shown to everyone else by the display name they chose with the @username; the legal name passes only through the gate for a use listed in catalog/ways-in.v1.json legal_name_uses, after the person is told, and every pass is listed in Where your legal name went (owner, 2026-12-01, blueprint 103)",
    "enforced_by": "tests/test_real_names.py"
+  },
+  {
+   "id": "brand_look",
+   "what": "Pictures, initials and covers come only from the shared parts (avatarHtml, coverHtml, pictureHtml); a business's look shows only on its own customer-facing places and never on LynkOmni's chrome or on payment, refund, void, cash-count, fiscal, PIN, sign-in or security screens; brand colours always pass WCAG 2.2 AA; every picture is checked by its bytes, cleaned of location and camera data and shown only after the safety scan, on every plan (owner, 2026-12-01, blueprint 106)",
+   "enforced_by": "tests/test_branding.py, tests/test_contract_v22.py"
   }
  ],
  "not_applicable": {

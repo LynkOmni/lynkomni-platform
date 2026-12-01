@@ -18,7 +18,7 @@ class ContractV21(unittest.TestCase):
     def test_built_from_v20_and_current(self):
         r = subprocess.run([sys.executable, str(ROOT / "contract" / "tools" / "build_v21.py"), "--check"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertEqual(CURRENT, 21)
+        self.assertGreaterEqual(CURRENT, 21)
 
     def test_every_device_event_may_say_how_it_came_in(self):
         self.assertEqual(set(V21["events"]) - set(V20["events"]), NEW)
@@ -50,7 +50,7 @@ class ContractV21(unittest.TestCase):
     def test_a_version_20_event_reads_as_version_21_unchanged(self):
         ev = {"schema_version": 20, "type": "SaleRecorded", "payload": {"sale_id": "x"}}
         up = upcast(dict(ev))
-        self.assertEqual((up["schema_version"], up["payload"]), (21, ev["payload"]))
+        self.assertEqual((up["schema_version"], up["payload"]), (CURRENT, ev["payload"]))
         self.assertNotIn("came_in", up["payload"])
 
 
