@@ -2900,6 +2900,48 @@
      "done": {}
     }
    ]
+  },
+  {
+   "id": "106.9",
+   "update": "PROFILE AND BRAND UPDATE",
+   "blueprint_section": 106,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "The branding register (catalog/branding.v1.json: sizes, limits, crops, safe areas, where a business's look shows, the never-themed screens, defaults); the palette engine (core/branding.py, ts/src/branding.ts, contract vectors: one colour to an accessible light and dark palette, text always WCAG 2.2 AA); the image intake (services/images.py: type from bytes, no SVG or animation, sizes, WebP, location data removed, scanned before showing); the shared avatar, cover and picture parts; the Brand settings page in the Business app emulator (logo, cover, colours, live preview light and dark)",
+     "done": {}
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "Profile picture with crop and who can see it on the account site and in the customer app; the Storefront page, product and service pages (up to 10 photos each, per variant, descriptions for screen readers), booking, queue, survey and tracking pages in the business's look; the logo in customer emails; LynkMarket cards with logo and cover",
+     "done": {}
+    },
+    {
+     "sections": [
+      "9"
+     ],
+     "part": "Each service's customer-facing pages and devices (kiosk, customer display, queue screen) in the business's look; payment, refund, void, cash-count, fiscal, PIN and security screens never themed",
+     "done": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "Staff review of reported and held pictures and the impersonation review",
+     "done": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "The phone apps: camera and photo picker, crop, offline cache of the business's pictures",
+     "done": {}
+    }
+   ]
   }
  ]
 }
