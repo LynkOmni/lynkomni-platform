@@ -402,8 +402,10 @@ for _f in EMULATOR_FAMILIES:
         FEATURES[_f][_i]["emulator_slots"] = _v
 # Fees that are not tier limits (second review; assumptions until contracts): shares are paid by partners, never by merchants.
 SERVICE_FEES = {
+    # MARKETPLACE UPDATE (owner 2026-12-01, blueprint 104.7): delivery_share_bps is LynkOmni's share of the delivery fee, only on
+    # deliveries by companies or riders signed up on LynkOmni (0% on a seller's own or outside delivery), taken by the payment partner.
     "payment_partner_share_bps": 30,   # LynkOmni's share of each electronic payment, taken by the licensed partner (an assumption)
-    "standing_payment_share_bps": 30, "get_paid_early_referral_bps": 50, "delivery_share_cents": 10, "extended_warranty_referral_cents": 100,
+    "standing_payment_share_bps": 30, "get_paid_early_referral_bps": 50, "delivery_share_bps": 1000, "extended_warranty_referral_cents": 100,
     "lease_margin_cents_per_month": 100, "registration_referral_cents": 500, "academy_certificate_cents": 1000,
     "lynkstat_setup_cents": 9900,      # LynkOps Setup includes it, so it is never charged twice
     # LOCATION UPDATE (2026-11-26): extras are tier features (extra_unit_cents, extra_vessel_cents, extra_aircraft_cents, extra_shipment_cents,

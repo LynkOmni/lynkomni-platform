@@ -5,7 +5,7 @@ import { BUSINESS_SECTIONS, BUSINESS_TYPES, FAST_CHECKOUT, HANDHELD_TILES, IDLE_
   homeCards, mayShowConfirmed, nextSetupStep, parseVoice, practiceLabel, receiptChannels, secondCurrency, syncOrder, webRule, within } from "../src/business.js";
 import type { BusinessType } from "../src/business.js";
 import { AGENT_SERVICES, AGENT_STATES, COLLECTION_KINDS, FINANCE_PRODUCTS, LOW_FLOAT_RATIO, cashDifference, combinedLimits, commission, floatForecastDays, limitCheck, lowFloat, matchStatement, mayHandOverCash, mayStart } from "../src/agent.js";
-import { DELIVERY_SHARE_CENTS, KITCHEN_WITHOUT_SCREEN, chargedWhen, deliveryEntitlement, groupOutcome, kitchenOutput, kitchenQueue, lynkomniShareCents, mayAddRider, mayCloseTable, mayOpenGroup, mayOpenTable,
+import { DELIVERY_SHARE_BPS, KITCHEN_WITHOUT_SCREEN, chargedWhen, deliveryEntitlement, groupOutcome, kitchenOutput, kitchenQueue, lynkomniShareCents, mayAddRider, mayCloseTable, mayOpenGroup, mayOpenTable,
   mayRequestPartnerDelivery, nextDeliveryStep, pickQuotes, restaurantLimits, splitNeedsAtLeast, tipShareForLynkOmni } from "../src/restaurant.js";
 
 const root = `${process.cwd()}/..`;
@@ -19,7 +19,7 @@ test("constants agree with the Python reference", () => {
   assert.deepEqual([...RECEIPT_CHANNELS], c.receipt_channels); assert.deepEqual([...BUSINESS_SECTIONS], c.business_sections); assert.deepEqual([...TILL_ACTIONS], c.till_actions);
   assert.deepEqual([...AGENT_SERVICES], c.agent_services); assert.deepEqual([...COLLECTION_KINDS], c.collection_kinds); assert.deepEqual([...FINANCE_PRODUCTS], c.finance_products); assert.deepEqual([...AGENT_STATES], c.agent_states);
   assert.equal(LOW_FLOAT_RATIO, c.low_float_ratio); assert.equal(IDLE_LOCK_S, c.idle_lock_s); assert.deepEqual([...SYNC_ORDER], c.sync_order);
-  assert.equal(KITCHEN_WITHOUT_SCREEN, c.kitchen_without_screen); assert.equal(tipShareForLynkOmni(1000), c.tip_share); assert.equal(DELIVERY_SHARE_CENTS, c.delivery_share_cents); assert.equal(PROOF_WARNING_KEY, c.proof_warning_key);
+  assert.equal(KITCHEN_WITHOUT_SCREEN, c.kitchen_without_screen); assert.equal(tipShareForLynkOmni(1000), c.tip_share); assert.equal(DELIVERY_SHARE_BPS, c.delivery_share_bps); for (const d of c.delivery_shares) assert.equal(lynkomniShareCents(d.fee, d.matched), d.share); assert.equal(PROOF_WARNING_KEY, c.proof_warning_key);
 });
 test("web rule, limits, low float, cash hand-over and statement vectors", () => {
   for (const v of V.web_rule) assert.equal(webRule(v.action, v.registered), v.rule, JSON.stringify(v));
@@ -46,7 +46,7 @@ test("tier limits agree: receipts, tables, kitchen, tips, delivery, groups", () 
   assert.equal(mayRequestPartnerDelivery(19, d), true); assert.equal(mayRequestPartnerDelivery(20, d), false); assert.equal(mayAddRider(0, d), false);
   const q = [{ partnerId: "a", price: 2000, etaS: 1800 }, { partnerId: "b", price: 1500, etaS: 3600 }];
   assert.equal(pickQuotes(q, false).length, 1); assert.equal(pickQuotes(q, true)[0]?.partnerId, "b"); assert.equal(pickQuotes(q, true, "fastest")[0]?.partnerId, "a");
-  assert.equal(nextDeliveryStep("accepted"), "picked_up"); assert.equal(nextDeliveryStep("delivered"), null); assert.equal(lynkomniShareCents(3), 30);
+  assert.equal(nextDeliveryStep("accepted"), "picked_up"); assert.equal(nextDeliveryStep("delivered"), null); assert.equal(lynkomniShareCents(300), 30); assert.equal(lynkomniShareCents(300, false), 0);
   assert.equal(groupOutcome(7000, 10000), "failed"); assert.equal(chargedWhen("failed"), false); assert.equal(chargedWhen("reached"), true);
   assert.equal(splitNeedsAtLeast, 2);
   const lines = [{ table: "T1", orderId: "o1", lineNo: 1, ready: false }, { table: "T1", orderId: "o1", lineNo: 2, ready: true }];
