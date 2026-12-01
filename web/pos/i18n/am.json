@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "abb194ae7c5bbaea0b4f86fa651349426ab507c8103ea07a5cd815406b11e8e0",
+ "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
  "texts": {
   "academy": "አካዳሚ",
   "academy_hint": "አጭር ትምህርት ከሚያስተምረው ማያ አጠገብ ይከፈታል።",
@@ -238,6 +238,7 @@
   "key_left": "ግራ",
   "key_ok": "እሺ",
   "key_recall": "መልስ",
+  "key_reload": "እንደገና ጫን",
   "key_right": "ቀኝ",
   "key_up": "ላይ",
   "key_up_level": "አንድ ደረጃ ወደ ላይ",

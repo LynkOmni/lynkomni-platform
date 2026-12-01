@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "abb194ae7c5bbaea0b4f86fa651349426ab507c8103ea07a5cd815406b11e8e0",
+ "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
  "texts": {
   "academy": "Ilé-ẹ̀kọ́",
   "academy_hint": "Ẹ̀kọ́ kúkúrú kan ṣí lẹ́gbẹ̀ẹ́ ojú-ìwé tí ó ń kọ́ni.",
@@ -238,6 +238,7 @@
   "key_left": "Òsì",
   "key_ok": "Ó dáa",
   "key_recall": "Dá padà",
+  "key_reload": "Tún gbé e",
   "key_right": "Ọ̀tún",
   "key_up": "Òkè",
   "key_up_level": "Gòkè ìpele kan",

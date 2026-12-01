@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-CrkYcZc6jT/32vXo5GthXwEKjJ47XFXnbKJ7i3CUkBI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-LRMTqdtK96n037oJgtZK+bWavNVq+qwW0EfuY8iJIM4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Shell on LynkPC</title>
 <meta name="description" content="Interactive emulator of the shared LynkOmni shell in a browser window at computer, tablet and phone size: header, navigation, launcher, account menu, every screen state, chat translation, username field and charts.">
@@ -1001,6 +1001,17 @@ html { font-size: 100%; }
 .ph-logo-row { display: flex; align-items: center; gap: 8px; margin-block: 4px; }
 .ph-logo-row .ph-why { margin: 0; }
 
+/* The browser bar's Back, Forward and Reload in every emulator that draws a browser (NAVIGATION UPDATE 102.13); included with ts/src/history.ts. */
+.navbtns { display: inline-flex; gap: 2px; flex: none; }
+.navb { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 7px; border: 0; border-radius: var(--radius-pill); background: none; color: inherit; cursor: pointer; }
+.navb .ic { width: 18px; height: 18px; }
+.navb:hover:not(:disabled) { background: color-mix(in srgb, currentColor 14%, transparent); }   /* a tint of the bar's own text colour: right on a dark browser bar and on a light one */
+.navb:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.navb:disabled { opacity: .4; cursor: default; }
+.navb.fwd svg, .chrome:dir(rtl) .navb:not(.fwd) svg { transform: scaleX(-1); }
+.chrome:dir(rtl) .navb.fwd svg { transform: none; }
+.win[data-device="phone"] .navb, .device.phone .navb { width: 28px; height: 28px; padding: 6px; }
+
 /* A browser window, original LynkOmni design (no maker's browser is copied), holding the shared shell. Tokens only. */
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -1099,7 +1110,10 @@ button, input, select { font: inherit; color: inherit; }
           <div class="tab light" id="tab" aria-hidden="true"><span class="favicon"><span class="fav-l"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 1390 1161" role="img" aria-label="LynkOmni" focusable="false"><path fill="#18181B" fill-rule="evenodd" d="M126 361.2L126 883.4L127.2 903.1L129.4 918.3L133.7 937.4L138.3 952.1L145.5 970.3L152.3 984L162.4 1000.9L171.2 1013.4L183.8 1028.4L194.5 1039.3L209.3 1052.2L221.7 1061.3L238.4 1071.6L252 1078.7L269.9 1086.2L288.6 1092.1L299.6 1094.8L315 1097.6L330.6 1099.2L342.2 1099.7L930.4 1099.8L923.7 1089.5L917.5 1078.6L910.8 1065.2L905.3 1052.5L901 1040.7L896.9 1028.1L893.1 1013.2L890.7 1000.5L888.8 987.3L887.6 972.5L887.3 953.8L505.2 953.8L487.8 952.5L472.2 949.3L456.8 944L442.5 936.8L429.2 927.9L416.4 916.7L406 904.7L396.9 891.2L390 877.1L385.7 865.5L382.8 853.8L380.9 842.4L380.2 830.7L380.2 573L380.9 552.6L382.9 531.4L385.1 515.4L387.9 499.9L391.3 484.9L395.4 469.7L400.2 454.4L405.6 439.6L411.8 424.5L418.3 410.4L425.7 396L433.6 382.2L442 368.6L450.9 355.7L460.7 342.6L470.6 330.5L487 312.6L487 51.8L426.5 51.9L408.5 53L389.6 55.3L366.2 59.7L344.2 65.7L322.6 73.2L301.6 82.4L290.7 88L269.3 100.4L259 107.2L249.1 114.4L239.6 122L221.5 138L204.9 155.2L197 164.3L189.3 174.1L182 184.1L168.7 204.8L162.7 215.5L155.4 230.1L148.9 244.9L143.2 260.1L138 276.3L134 292L130.7 307.9L128.3 324.8L126.8 340.8Z"/><path fill="#7C4DFF" fill-rule="evenodd" d="M816.9 722.5L824.7 720.6L828.6 720L838.8 720.6L848.9 723.8L852 725.6L858.8 730.3L997 868.4L1002.3 874.6L1006.7 883.5L1008.4 889.4L1009.4 895.6L1009.2 902.3L1008.1 908L1003.5 924L1001.3 934.1L999.7 946.2L999.2 958.3L999.7 968.7L1000.8 979.1L1002.7 989.3L1005.3 999.4L1009.4 1010.9L1014.3 1021.8L1020.2 1032.4L1027.1 1042.5L1033.6 1050.7L1042 1059.6L1051 1067.7L1060.6 1074.9L1072.5 1082.2L1085.1 1088.3L1098.1 1093.2L1111.4 1096.7L1125.2 1098.9L1139.1 1099.8L1152.9 1099.3L1166.7 1097.3L1180.2 1094.2L1193.3 1089.6L1206 1083.8L1218 1076.8L1229.2 1068.7L1239.6 1059.5L1249 1049.3L1257.4 1038.2L1263.9 1027.9L1269.3 1017.2L1273.3 1007.6L1277.1 996L1279.8 984.2L1281.5 972.2L1282.2 960L1281.9 949.6L1280.7 937.6L1278.4 925.6L1275.1 913.9L1271.4 904.1L1266.3 893L1260.2 882.6L1253.3 872.5L1245.6 863.3L1238.2 855.8L1230.4 848.8L1222.2 842.5L1213.4 836.9L1204.3 831.9L1194.8 827.6L1185.1 823.9L1173.3 820.6L1164.9 818.8L1154.6 817.5L1145.9 816.9L1137.3 816.8L1126.9 817.5L1114.7 819.2L1106.4 821L1090.6 825.6L1084.1 826.8L1081.8 826.8L1073.3 826.3L1069.4 825.3L1063.4 823.1L1060.1 821.5L1052.1 815.7L914 677.7L909.5 672L907.5 668.8L905 663.1L903.1 656.1L902.6 653.6L902.5 647L902.9 643.3L904.3 636.5L910.5 617.8L913.2 606.7L915.3 593.2L916.2 577.6L916 568L915 556.4L913.2 545L911 535.6L906.9 522.5L901.9 510L896.6 499.6L889.6 488L881.6 477.1L874 468.2L864.3 458.7L855.4 451.2L846 444.4L837.9 439.3L829.3 434.7L820.4 430.6L811.4 427L800.4 423.5L791.1 421.3L781.3 419.5L771.7 418.3L760.2 417.8L750.6 418L740.7 418.8L731.2 420.1L719.8 422.5L710.5 425.2L701.4 428.3L687.1 434.7L673.6 442.3L661 451.3L649.2 461.4L638.6 472.7L629.1 484.8L620.7 498L613.8 511.8L608.2 526.3L604 541.2L601.5 556.5L600.3 572L600.7 587.4L602.6 602.9L606 618L610.9 632.7L617.2 646.9L624.8 660.4L633.7 673L643.9 684.8L655.1 695.4L667.3 705L680.4 713.2L694.3 720.2L708.8 725.8L723.7 730L738.9 732.6L754.4 733.7L769.9 733.3L785.3 731.4L800.5 728ZM599 233.1L618.6 224.6L644.2 215.5L670.4 208.1L696.9 202.8L722.5 199.5L749.7 197.9L776.9 198.3L804 200.6L831 204.9L857.3 211L883.3 219.1L908.6 229L934.2 241.2L957.8 254.8L980.3 269.9L991.9 278.7L1003.3 287.9L1014.3 297.8L1024.7 307.7L1034.9 318.2L1044.2 328.6L1053.6 340L1063 352.1L1071.5 364.3L1079.2 376.3L1086.9 389L1093.8 401.8L1100 414.3L1106 427.5L1116.4 454.9L1123.3 477.8L1128.7 500.9L1132.7 524.6L1135.2 548.5L1136.2 573.9L1136.2 704.8L1154.9 705.1L1169.6 706.4L1184.3 708.5L1196.8 711L1210 714.4L1222.3 718.2L1234.7 722.7L1247.3 728.2L1259.2 734.1L1270.9 740.6L1282.2 747.9L1282.2 572.6L1281.8 554.1L1280.8 536L1279.2 519.3L1274.6 486.6L1267.8 453.9L1263.7 437.6L1259 421.4L1253.7 405.3L1246.8 386.4L1239.2 367.9L1230.9 349.5L1221.9 331.6L1212.2 314L1201.8 296.9L1191 280.4L1179.3 264L1167.1 248L1154.2 232.6L1140.8 217.7L1126.8 203.3L1112.2 189.4L1097.2 176.1L1081.6 163.4L1065.5 151.3L1042.9 135.9L1019.3 121.4L994.9 108.3L969.8 96.4L944.2 85.9L918 76.7L891.4 68.9L864.8 62.7L843.5 58.7L822 55.7L800.4 53.4L778.7 52.2L759.3 51.8L599 51.8Z"/></svg>
 </span><span class="fav-d"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 1390 1161" role="img" aria-label="LynkOmni" focusable="false"><path fill="#FFFFFF" fill-rule="evenodd" d="M126 361.2L126 883.4L127.2 903.1L129.4 918.3L133.7 937.4L138.3 952.1L145.5 970.3L152.3 984L162.4 1000.9L171.2 1013.4L183.8 1028.4L194.5 1039.3L209.3 1052.2L221.7 1061.3L238.4 1071.6L252 1078.7L269.9 1086.2L288.6 1092.1L299.6 1094.8L315 1097.6L330.6 1099.2L342.2 1099.7L930.4 1099.8L923.7 1089.5L917.5 1078.6L910.8 1065.2L905.3 1052.5L901 1040.7L896.9 1028.1L893.1 1013.2L890.7 1000.5L888.8 987.3L887.6 972.5L887.3 953.8L505.2 953.8L487.8 952.5L472.2 949.3L456.8 944L442.5 936.8L429.2 927.9L416.4 916.7L406 904.7L396.9 891.2L390 877.1L385.7 865.5L382.8 853.8L380.9 842.4L380.2 830.7L380.2 573L380.9 552.6L382.9 531.4L385.1 515.4L387.9 499.9L391.3 484.9L395.4 469.7L400.2 454.4L405.6 439.6L411.8 424.5L418.3 410.4L425.7 396L433.6 382.2L442 368.6L450.9 355.7L460.7 342.6L470.6 330.5L487 312.6L487 51.8L426.5 51.9L408.5 53L389.6 55.3L366.2 59.7L344.2 65.7L322.6 73.2L301.6 82.4L290.7 88L269.3 100.4L259 107.2L249.1 114.4L239.6 122L221.5 138L204.9 155.2L197 164.3L189.3 174.1L182 184.1L168.7 204.8L162.7 215.5L155.4 230.1L148.9 244.9L143.2 260.1L138 276.3L134 292L130.7 307.9L128.3 324.8L126.8 340.8Z"/><path fill="#7C4DFF" fill-rule="evenodd" d="M816.9 722.5L824.7 720.6L828.6 720L838.8 720.6L848.9 723.8L852 725.6L858.8 730.3L997 868.4L1002.3 874.6L1006.7 883.5L1008.4 889.4L1009.4 895.6L1009.2 902.3L1008.1 908L1003.5 924L1001.3 934.1L999.7 946.2L999.2 958.3L999.7 968.7L1000.8 979.1L1002.7 989.3L1005.3 999.4L1009.4 1010.9L1014.3 1021.8L1020.2 1032.4L1027.1 1042.5L1033.6 1050.7L1042 1059.6L1051 1067.7L1060.6 1074.9L1072.5 1082.2L1085.1 1088.3L1098.1 1093.2L1111.4 1096.7L1125.2 1098.9L1139.1 1099.8L1152.9 1099.3L1166.7 1097.3L1180.2 1094.2L1193.3 1089.6L1206 1083.8L1218 1076.8L1229.2 1068.7L1239.6 1059.5L1249 1049.3L1257.4 1038.2L1263.9 1027.9L1269.3 1017.2L1273.3 1007.6L1277.1 996L1279.8 984.2L1281.5 972.2L1282.2 960L1281.9 949.6L1280.7 937.6L1278.4 925.6L1275.1 913.9L1271.4 904.1L1266.3 893L1260.2 882.6L1253.3 872.5L1245.6 863.3L1238.2 855.8L1230.4 848.8L1222.2 842.5L1213.4 836.9L1204.3 831.9L1194.8 827.6L1185.1 823.9L1173.3 820.6L1164.9 818.8L1154.6 817.5L1145.9 816.9L1137.3 816.8L1126.9 817.5L1114.7 819.2L1106.4 821L1090.6 825.6L1084.1 826.8L1081.8 826.8L1073.3 826.3L1069.4 825.3L1063.4 823.1L1060.1 821.5L1052.1 815.7L914 677.7L909.5 672L907.5 668.8L905 663.1L903.1 656.1L902.6 653.6L902.5 647L902.9 643.3L904.3 636.5L910.5 617.8L913.2 606.7L915.3 593.2L916.2 577.6L916 568L915 556.4L913.2 545L911 535.6L906.9 522.5L901.9 510L896.6 499.6L889.6 488L881.6 477.1L874 468.2L864.3 458.7L855.4 451.2L846 444.4L837.9 439.3L829.3 434.7L820.4 430.6L811.4 427L800.4 423.5L791.1 421.3L781.3 419.5L771.7 418.3L760.2 417.8L750.6 418L740.7 418.8L731.2 420.1L719.8 422.5L710.5 425.2L701.4 428.3L687.1 434.7L673.6 442.3L661 451.3L649.2 461.4L638.6 472.7L629.1 484.8L620.7 498L613.8 511.8L608.2 526.3L604 541.2L601.5 556.5L600.3 572L600.7 587.4L602.6 602.9L606 618L610.9 632.7L617.2 646.9L624.8 660.4L633.7 673L643.9 684.8L655.1 695.4L667.3 705L680.4 713.2L694.3 720.2L708.8 725.8L723.7 730L738.9 732.6L754.4 733.7L769.9 733.3L785.3 731.4L800.5 728ZM599 233.1L618.6 224.6L644.2 215.5L670.4 208.1L696.9 202.8L722.5 199.5L749.7 197.9L776.9 198.3L804 200.6L831 204.9L857.3 211L883.3 219.1L908.6 229L934.2 241.2L957.8 254.8L980.3 269.9L991.9 278.7L1003.3 287.9L1014.3 297.8L1024.7 307.7L1034.9 318.2L1044.2 328.6L1053.6 340L1063 352.1L1071.5 364.3L1079.2 376.3L1086.9 389L1093.8 401.8L1100 414.3L1106 427.5L1116.4 454.9L1123.3 477.8L1128.7 500.9L1132.7 524.6L1135.2 548.5L1136.2 573.9L1136.2 704.8L1154.9 705.1L1169.6 706.4L1184.3 708.5L1196.8 711L1210 714.4L1222.3 718.2L1234.7 722.7L1247.3 728.2L1259.2 734.1L1270.9 740.6L1282.2 747.9L1282.2 572.6L1281.8 554.1L1280.8 536L1279.2 519.3L1274.6 486.6L1267.8 453.9L1263.7 437.6L1259 421.4L1253.7 405.3L1246.8 386.4L1239.2 367.9L1230.9 349.5L1221.9 331.6L1212.2 314L1201.8 296.9L1191 280.4L1179.3 264L1167.1 248L1154.2 232.6L1140.8 217.7L1126.8 203.3L1112.2 189.4L1097.2 176.1L1081.6 163.4L1065.5 151.3L1042.9 135.9L1019.3 121.4L994.9 108.3L969.8 96.4L944.2 85.9L918 76.7L891.4 68.9L864.8 62.7L843.5 58.7L822 55.7L800.4 53.4L778.7 52.2L759.3 51.8L599 51.8Z"/></svg>
 </span></span><span id="tabTitle">LynkOmni</span></div>
-          <div class="urlbar" role="group" aria-label="Address bar"><span class="lockic"><span class="ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <div class="navbtns"><button type="button" class="navb" id="hBack" data-hist="back" aria-label="Back" title="Back"><span class="ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+</span></button><button type="button" class="navb fwd" id="hFwd" data-hist="forward" aria-label="Forward" title="Forward"><span class="ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+</span></button><button type="button" class="navb" id="hReload" data-hist="reload" aria-label="Reload" title="Reload"><span class="ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></svg>
+</span></button></div><div class="urlbar" role="group" aria-label="Address bar"><span class="lockic"><span class="ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"/></svg>
 </span></span><span class="url" id="url">https://app.lynkomni.com/</span></div>
         </div>
         <div class="display light" id="display"></div>
@@ -3751,7 +3765,7 @@ const PIN_RULE = { "min": 4, "max": 8, "delays": { "3": 30, "5": 300, "7": 3600 
 const MESSAGE_SYSTEM = { "channels": ["bell", "push", "email", "text", "call"], "wording": { "max_chars": 320, "placeholders": ["{business}", "{record}", "{amount}", "{date}", "{time}", "{name}"], "required": ["{business}"] }, "wording_kinds": ["receipt", "order_step", "merchant_offer", "booking_confirmed", "document", "queue_your_turn", "queue_next_section", "queue_missed", "survey_invite", "survey_you_said", "pre_order_arrived", "hold_balance_due", "points_expiring", "reward_level_changed", "birthday_reward", "win_back", "basket_reminder", "collect_share_due", "digital_goods_ready", "donor_receipt", "fix_my_payment", "bet_result", "tracking_delay", "tracking_needs_you", "booking_reminder"], "broadcast": { "senders": ["owner", "manager"], "audiences": ["staff", "guardians", "tenants", "members"], "max_chars": 480, "per_day": 3 }, "email_in": { "bills": { "section": "4", "address": "{username}+bills@in.lynkomni.com" }, "files": { "section": "4", "address": "{username}+files@in.lynkomni.com" }, "cvs": { "section": "8B", "address": "{username}+cvs@in.lynkomni.com" } }, "min_shown": 5, "reply_text": { "yes": "YES", "stop": "STOP" }, "roles": ["owner", "manager", "front_desk", "cashier", "stock_staff", "kitchen_staff", "rider"], "corrections_per_message": 1 };
 const MESSAGES = { "priorities": { "critical": { "breaks_quiet_hours": true, "repeat_until_acknowledged": true, "capped": false, "raises_count": true }, "high": { "breaks_quiet_hours": false, "repeat_until_acknowledged": false, "capped": false, "raises_count": true }, "normal": { "breaks_quiet_hours": false, "repeat_until_acknowledged": false, "capped": true, "raises_count": true }, "low": { "breaks_quiet_hours": false, "repeat_until_acknowledged": false, "capped": true, "raises_count": false } }, "daily_cap": 20, "history_days": 90, "quiet_hours": { "start": 21, "end": 7 }, "kinds": { "new_sign_in": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "passkey_added": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "passkey_removed": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "recovery_started": { "area": "security", "priority": "critical", "group": "none", "can_turn_off": false, "actions": ["cancel_recovery"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "payout_change_requested": { "area": "security", "priority": "critical", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "device_hard_locked": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "device_copy_suspended": { "area": "security", "priority": "critical", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "offline_limit_reached": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "contact_change_requested": { "area": "security", "priority": "critical", "group": "none", "can_turn_off": false, "actions": ["cancel_change"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "cool_off_started": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "everything_locked": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "not_me_result": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "successor_requested": { "area": "security", "priority": "critical", "group": "none", "can_turn_off": false, "actions": ["i_am_here"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "account_created": { "area": "account", "priority": "normal", "group": "none", "can_turn_off": false, "actions": [], "basis": "legal", "sender": "notifications@mail.lynkomni.com" }, "data_export_ready": { "area": "account", "priority": "normal", "group": "none", "can_turn_off": false, "actions": [], "basis": "legal", "sender": "notifications@mail.lynkomni.com" }, "account_close_requested": { "area": "account", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["cancel_close"], "basis": "legal", "sender": "notifications@mail.lynkomni.com" }, "consent_ending": { "area": "account", "priority": "normal", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "location_share_started": { "area": "safety", "priority": "normal", "group": "none", "can_turn_off": false, "actions": [], "basis": "safety", "sender": "notifications@mail.lynkomni.com" }, "trip_plan_overdue": { "area": "safety", "priority": "critical", "group": "none", "can_turn_off": false, "actions": ["acknowledge"], "basis": "safety", "sender": "notifications@mail.lynkomni.com" }, "renewal_reminder": { "area": "billing", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "billing@mail.lynkomni.com" }, "sale_failed": { "area": "selling", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "cash_difference": { "area": "selling", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "day_close_ready": { "area": "selling", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "receipt": { "area": "proof", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "receipts@mail.lynkomni.com" }, "owner_summary": { "area": "selling", "priority": "low", "group": "summary", "can_turn_off": true, "actions": [], "basis": "opt_in", "sender": "notifications@mail.lynkomni.com" }, "stock_low": { "area": "stock", "priority": "normal", "group": "burst", "can_turn_off": true, "actions": ["draft_reorder"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "stock_negative": { "area": "stock", "priority": "high", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "stock_conflict": { "area": "stock", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "device_idle": { "area": "devices", "priority": "normal", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "device_health": { "area": "devices", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "driver_update": { "area": "devices", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "sync_retried": { "area": "devices", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "staff_request": { "area": "selling", "priority": "high", "group": "none", "can_turn_off": true, "actions": ["approve", "deny"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "agent_confirmed": { "area": "agent", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "agent_failed": { "area": "agent", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "commission_recorded": { "area": "agent", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "pickup_handed_over": { "area": "orders", "priority": "low", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "assist_fix_done": { "area": "assist", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["undo"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "assist_needs_confirm": { "area": "assist", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["confirm", "deny"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "invoice_paid": { "area": "office", "priority": "normal", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "invoices@mail.lynkomni.com" }, "invoice_overdue": { "area": "office", "priority": "normal", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "invoices@mail.lynkomni.com" }, "customer_credit_paid": { "area": "office", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "report_ready": { "area": "office", "priority": "low", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "incident_notice": { "area": "support", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "status@mail.lynkomni.com" }, "order_step": { "area": "orders", "priority": "normal", "group": "update", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "payout_confirmed": { "area": "money", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "payout_failed": { "area": "money", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "review_received": { "area": "storefront", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "merchant_offer": { "area": "marketing", "priority": "low", "group": "none", "can_turn_off": true, "actions": [], "basis": "opt_in", "sender": "updates@news.lynkomni.com" }, "zone_alert": { "area": "movement", "priority": "normal", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "protection_alert": { "area": "movement", "priority": "critical", "group": "none", "can_turn_off": false, "actions": ["acknowledge"], "basis": "safety", "sender": "notifications@mail.lynkomni.com" }, "last_report": { "area": "movement", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "safety", "sender": "notifications@mail.lynkomni.com" }, "booking_confirmed": { "area": "bookings", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "bookings@mail.lynkomni.com" }, "developer_key": { "area": "developers", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "developers@mail.lynkomni.com" }, "staff_case_handover": { "area": "staff", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "personal_reminder": { "area": "account", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["snooze", "done"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "document": { "area": "proof", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "receipts@mail.lynkomni.com" }, "large_void": { "area": "selling", "priority": "high", "group": "none", "can_turn_off": true, "actions": ["open"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "duress_alert": { "area": "safety", "priority": "critical", "group": "none", "can_turn_off": false, "actions": [], "basis": "safety", "sender": "no-reply@mail.lynkomni.com" }, "device_integrity": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["open"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "device_wiped": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "staff_pin_reset": { "area": "security", "priority": "normal", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "attend_pin_sent": { "area": "people", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "attend_was_this_you": { "area": "people", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["not_me"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "attend_flag_for_manager": { "area": "people", "priority": "high", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "attend_pin_blocked": { "area": "people", "priority": "high", "group": "none", "can_turn_off": true, "actions": ["recreate_pin"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "attend_request_raised": { "area": "people", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "legal", "sender": "notifications@mail.lynkomni.com" }, "attend_details_deleted": { "area": "people", "priority": "normal", "group": "none", "can_turn_off": false, "actions": [], "basis": "legal", "sender": "notifications@mail.lynkomni.com" }, "attend_visitor_arrived": { "area": "people", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "attend_visitor_decision": { "area": "people", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "queue_your_turn": { "area": "people", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "queue_next_section": { "area": "people", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "queue_missed": { "area": "people", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "queue_device_health": { "area": "people", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "survey_invite": { "area": "people", "priority": "low", "group": "summary", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "survey_call_back": { "area": "people", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "survey_please_check": { "area": "people", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "survey_reward": { "area": "people", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "survey_alert": { "area": "people", "priority": "normal", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "survey_you_said": { "area": "people", "priority": "low", "group": "summary", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "emulator_connect_asked": { "area": "devices", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "emulator_device_alert": { "area": "devices", "priority": "normal", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "emulator_reapproval": { "area": "devices", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "emulator_screen_view": { "area": "devices", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "notifications@mail.lynkomni.com" }, "vote_invitation": { "area": "voting", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["open_vote"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "vote_reminder": { "area": "voting", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["open_vote"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "ballot_receipt": { "area": "voting", "priority": "normal", "group": "none", "can_turn_off": false, "actions": ["check_my_vote"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "vote_results": { "area": "voting", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["see_results"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "vote_credential_reissued": { "area": "voting", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "vote_rules_changed": { "area": "voting", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["see_change"], "basis": "legal", "sender": "notifications@mail.lynkomni.com" }, "vote_anomaly_flagged": { "area": "voting", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["look_at_flag"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "please_sign": { "area": "files", "priority": "normal", "group": "update", "can_turn_off": false, "actions": ["open_to_sign"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "signature_signed": { "area": "files", "priority": "low", "group": "update", "can_turn_off": true, "actions": ["see_document"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "signature_completed": { "area": "files", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_document"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "signature_declined": { "area": "files", "priority": "high", "group": "update", "can_turn_off": false, "actions": ["see_document"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "exchange_completed": { "area": "money", "priority": "normal", "group": "update", "can_turn_off": false, "actions": ["see_order", "get_proof"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "exchange_failed": { "area": "money", "priority": "high", "group": "update", "can_turn_off": false, "actions": ["see_order"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "exchange_refunded": { "area": "money", "priority": "normal", "group": "update", "can_turn_off": false, "actions": ["see_order"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "leave_request_answered": { "area": "work", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_request"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "payslip_ready": { "area": "work", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_payslip"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "task_assigned": { "area": "projects", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_task"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "learner_absent": { "area": "school", "priority": "high", "group": "update", "can_turn_off": false, "actions": ["reply_to_school"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "report_card_ready": { "area": "school", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_report"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "rent_due": { "area": "home", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["pay"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "repair_update": { "area": "home", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_repair"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "application_update": { "area": "jobs", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_application"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "job_alert": { "area": "jobs", "priority": "low", "group": "none", "can_turn_off": true, "actions": ["see_job"], "basis": "opt_in", "sender": "notifications@mail.lynkomni.com" }, "pre_order_arrived": { "area": "orders", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["see_order"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "hold_balance_due": { "area": "orders", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "points_expiring": { "area": "selling", "priority": "low", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "reward_level_changed": { "area": "selling", "priority": "low", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "birthday_reward": { "area": "marketing", "priority": "low", "group": "none", "can_turn_off": true, "actions": [], "basis": "opt_in", "sender": "updates@news.lynkomni.com" }, "win_back": { "area": "marketing", "priority": "low", "group": "none", "can_turn_off": true, "actions": [], "basis": "opt_in", "sender": "updates@news.lynkomni.com" }, "basket_reminder": { "area": "marketing", "priority": "low", "group": "none", "can_turn_off": true, "actions": [], "basis": "opt_in", "sender": "updates@news.lynkomni.com" }, "collect_share_due": { "area": "money", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["pay_share"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "digital_goods_ready": { "area": "orders", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["open_item"], "basis": "transaction", "sender": "receipts@mail.lynkomni.com" }, "donor_receipt": { "area": "money", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "receipts@mail.lynkomni.com" }, "fix_my_payment": { "area": "money", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["fix_payment"], "basis": "transaction", "sender": "billing@mail.lynkomni.com" }, "card_renewal_soon": { "area": "money", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "dispute_deadline": { "area": "money", "priority": "high", "group": "none", "can_turn_off": true, "actions": ["open_dispute"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "cold_goods_alert": { "area": "stock", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "usage_low": { "area": "home", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "split_bill_share": { "area": "home", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "api_end_of_life": { "area": "developers", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "developers@mail.lynkomni.com" }, "bet_refused": { "area": "betting", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "bet_referral_step": { "area": "betting", "priority": "normal", "group": "update", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "bet_flag": { "area": "betting", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "bet_settlement": { "area": "betting", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "bet_shop_status": { "area": "betting", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "legal", "sender": "notifications@mail.lynkomni.com" }, "bet_result": { "area": "betting", "priority": "low", "group": "update", "can_turn_off": true, "actions": [], "basis": "opt_in", "sender": "notifications@mail.lynkomni.com" }, "tracking_exception": { "area": "tracking", "priority": "normal", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "tracking_delay": { "area": "tracking", "priority": "normal", "group": "update", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "tracking_needs_you": { "area": "tracking", "priority": "normal", "group": "update", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "assist_morning_brief": { "area": "assist", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "opt_in", "sender": "notifications@mail.lynkomni.com" }, "assist_saved_answer": { "area": "assist", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "opt_in", "sender": "notifications@mail.lynkomni.com" }, "urgent_broadcast": { "area": "people", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["seen"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "message_correction": { "area": "support", "priority": "normal", "group": "none", "can_turn_off": false, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "email_in_arrived": { "area": "office", "priority": "normal", "group": "burst", "can_turn_off": true, "actions": ["open_draft"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "message_wording_test": { "area": "office", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["approve_wording"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "fair_use_warning": { "area": "account", "priority": "high", "group": "daily", "can_turn_off": false, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "booking_reminder": { "area": "bookings", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["confirm"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "leave_request_waiting": { "area": "work", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_request"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "review_cycle_opened": { "area": "work", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["open_item"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "staff_document_expiring": { "area": "work", "priority": "high", "group": "update", "can_turn_off": false, "actions": ["open_item"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "hr_case_step": { "area": "work", "priority": "high", "group": "update", "can_turn_off": false, "actions": ["open_item"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "time_sheet_answered": { "area": "projects", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_request"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "change_request_decided": { "area": "projects", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_change"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "approval_waiting": { "area": "files", "priority": "normal", "group": "update", "can_turn_off": false, "actions": ["approve", "see_document"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "approval_answered": { "area": "files", "priority": "low", "group": "update", "can_turn_off": true, "actions": ["see_document"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "document_requested": { "area": "files", "priority": "normal", "group": "update", "can_turn_off": false, "actions": ["open_item"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "document_request_answered": { "area": "files", "priority": "low", "group": "update", "can_turn_off": true, "actions": ["see_document"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "number_removed_reassigned": { "area": "security", "priority": "critical", "group": "none", "can_turn_off": false, "actions": ["add_number"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "confirm_your_number": { "area": "security", "priority": "normal", "group": "none", "can_turn_off": false, "actions": ["confirm_number", "change_number"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "recovery_cancelled": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "recovery_completed": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["open"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "recovery_attempts_blocked": { "area": "security", "priority": "critical", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "backup_code_used": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" } } };
 const ASSIST = { "only_hand_over": ["credentials", "recovery", "tax_filing", "payroll", "finance_request", "exchange", "money_movement"], "never_auto": ["credentials", "recovery", "tax_filing", "payroll", "finance_request", "exchange", "personal_data", "consent", "money_movement"], "actions": { "explain_charge": { "area": "billing", "class": "A", "roles": ["person", "owner"], "limits": { "per_day": 50 }, "touches": [], "undo": null, "offline": "queue" }, "resend_receipt": { "area": "selling", "class": "A", "roles": ["owner", "manager", "cashier"], "limits": { "per_day": 100 }, "touches": ["message"], "undo": null, "offline": "queue" }, "rerun_sync": { "area": "devices", "class": "A", "roles": ["owner", "manager", "cashier"], "limits": { "per_day": 50 }, "touches": ["device"], "undo": null, "offline": "device" }, "reconnect_device": { "area": "devices", "class": "A", "roles": ["owner", "manager", "cashier"], "limits": { "per_day": 50 }, "touches": ["device"], "undo": null, "offline": "device" }, "mute_notification_kind": { "area": "notifications", "class": "B", "roles": ["person", "owner", "manager", "cashier", "stock_staff", "agent", "accountant"], "limits": { "per_day": 50 }, "touches": ["settings"], "undo": "unmute", "offline": "device" }, "snooze_notification": { "area": "notifications", "class": "A", "roles": ["person", "owner", "manager", "cashier", "stock_staff", "agent", "accountant"], "limits": { "per_day": 50 }, "touches": ["settings"], "undo": "unsnooze", "offline": "device" }, "end_plan_at_period_end": { "area": "billing", "class": "B", "roles": ["person", "owner"], "limits": { "per_day": 5 }, "touches": ["plan"], "undo": "keep_plan", "offline": "queue" }, "change_language": { "area": "account", "class": "B", "roles": ["person"], "limits": { "per_day": 50 }, "touches": ["settings"], "undo": "restore_setting", "offline": "queue" }, "stop_location_share": { "area": "safety", "class": "B", "roles": ["person"], "limits": { "per_day": 50 }, "touches": ["consent"], "undo": null, "offline": "queue" }, "sign_out_other_device": { "area": "security", "class": "C", "roles": ["person"], "limits": { "per_day": 10 }, "touches": ["sessions"], "undo": null, "offline": "cloud_check" }, "export_my_data": { "area": "account", "class": "C", "roles": ["person"], "limits": { "per_day": 2 }, "touches": ["personal_data"], "undo": null, "offline": "cloud_check" }, "close_account": { "area": "account", "class": "C", "roles": ["person"], "limits": { "per_day": 1 }, "touches": ["personal_data"], "undo": "cancel_close", "offline": "cloud_check" }, "lock_everything": { "area": "security", "class": "C", "roles": ["person", "owner"], "limits": { "per_day": 5 }, "touches": ["sessions", "cards", "api_keys"], "undo": null, "offline": "cloud_check" }, "recover_account": { "area": "security", "class": "D", "roles": ["person"], "limits": { "per_day": 3 }, "touches": ["credentials", "recovery"], "undo": null, "offline": "never" }, "change_passkeys": { "area": "security", "class": "D", "roles": ["person"], "limits": { "per_day": 3 }, "touches": ["credentials"], "undo": null, "offline": "never" }, "void_sale_within_rules": { "area": "selling", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 20, "max_minor": 5000000 }, "touches": ["books"], "undo": "restore_sale", "offline": "queue" }, "correct_price": { "area": "stock", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 200 }, "touches": ["books"], "undo": "restore_price", "offline": "queue" }, "correct_stock_quantity": { "area": "stock", "class": "B", "roles": ["owner", "manager", "stock_staff"], "limits": { "per_day": 200 }, "touches": ["books"], "undo": "restore_quantity", "offline": "queue" }, "release_stale_hold": { "area": "stock", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 50 }, "touches": ["books"], "undo": null, "offline": "queue" }, "retire_device": { "area": "devices", "class": "B", "roles": ["owner"], "limits": { "per_day": 5 }, "touches": ["device"], "undo": "restore_device", "offline": "queue" }, "enrol_device": { "area": "devices", "class": "C", "roles": ["owner"], "limits": { "per_day": 5 }, "touches": ["device"], "undo": null, "offline": "cloud_check" }, "wipe_lost_device": { "area": "devices", "class": "C", "roles": ["owner"], "limits": { "per_day": 2 }, "touches": ["device"], "undo": null, "offline": "cloud_check" }, "refund_payment": { "area": "money", "class": "D", "roles": ["owner", "manager"], "limits": { "per_day": 20 }, "touches": ["money_movement"], "undo": null, "offline": "never" }, "agent_request": { "area": "agent", "class": "D", "roles": ["agent"], "limits": { "per_day": 50 }, "touches": ["money_movement", "finance_request"], "undo": null, "offline": "never" }, "issue_credit_note": { "area": "office", "class": "B", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 50 }, "touches": ["books"], "undo": null, "offline": "queue" }, "file_tax_return": { "area": "office", "class": "D", "roles": ["owner", "accountant"], "limits": { "per_day": 2 }, "touches": ["tax_filing"], "undo": null, "offline": "never" }, "run_payroll": { "area": "office", "class": "D", "roles": ["owner"], "limits": { "per_day": 2 }, "touches": ["payroll"], "undo": null, "offline": "never" }, "book_redelivery": { "area": "orders", "class": "B", "roles": ["person", "owner"], "limits": { "per_day": 10 }, "touches": ["purchase"], "undo": "cancel_redelivery", "offline": "queue" }, "freeze_card": { "area": "cards", "class": "B", "roles": ["person", "owner"], "limits": { "per_day": 10 }, "touches": ["cards"], "undo": "unfreeze_with_check", "offline": "queue" }, "request_credit": { "area": "cards", "class": "D", "roles": ["person", "owner"], "limits": { "per_day": 2 }, "touches": ["finance_request"], "undo": null, "offline": "never" }, "exchange_request": { "area": "exchange", "class": "D", "roles": ["person", "owner"], "limits": { "per_day": 5 }, "touches": ["exchange"], "undo": null, "offline": "never" }, "rotate_api_key": { "area": "developers", "class": "B", "roles": ["owner"], "limits": { "per_day": 10 }, "touches": ["api_keys"], "undo": null, "offline": "queue" }, "reprint_receipt": { "area": "selling", "class": "A", "roles": ["owner", "manager", "cashier"], "limits": { "per_day": 200 }, "touches": ["device"], "undo": null, "offline": "device" }, "recount_cash": { "area": "cash", "class": "A", "roles": ["owner", "manager", "cashier"], "limits": { "per_day": 20 }, "touches": ["device"], "undo": null, "offline": "device" }, "hand_over_shift": { "area": "shifts", "class": "B", "roles": ["owner", "manager", "cashier"], "limits": { "per_day": 10 }, "touches": ["books"], "undo": null, "offline": "queue" }, "queue_open_counter": { "area": "queue", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 20 }, "touches": ["settings"], "undo": "close_counter", "offline": "device" }, "survey_write_it_for_me": { "area": "survey", "class": "B", "roles": ["owner", "manager", "creator"], "limits": { "per_day": 50 }, "touches": ["message"], "undo": "discard_draft", "offline": "never" }, "attend_explain_flag": { "area": "attendance", "class": "D", "roles": ["owner", "manager"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "never" }, "people_pair_device": { "area": "devices", "class": "A", "roles": ["owner", "manager"], "limits": { "per_day": 20 }, "touches": ["device"], "undo": "remove_device", "offline": "cloud_check" }, "queue_put_back_ticket": { "area": "queue", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 50 }, "touches": [], "undo": null, "offline": "device" }, "attend_fix_check_out": { "area": "attendance", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 50 }, "touches": [], "undo": null, "offline": "queue" }, "survey_pause": { "area": "survey", "class": "B", "roles": ["owner", "manager", "creator"], "limits": { "per_day": 20 }, "touches": ["settings"], "undo": "reopen_survey", "offline": "queue" }, "survey_send_reminders": { "area": "survey", "class": "A", "roles": ["owner", "manager", "creator"], "limits": { "per_day": 10 }, "touches": ["message"], "undo": null, "offline": "queue" }, "panel_explain_device": { "area": "emulators", "class": "A", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 200 }, "touches": [], "undo": null, "offline": "device" }, "panel_connect_device": { "area": "emulators", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 30 }, "touches": ["devices"], "undo": "disconnect_again", "offline": "never" }, "panel_disconnect_device": { "area": "emulators", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 30 }, "touches": ["devices"], "undo": "connect_again", "offline": "never" }, "panel_mark_lost": { "area": "emulators", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 10 }, "touches": ["devices"], "undo": "mark_found", "offline": "never" }, "panel_practice_mode": { "area": "emulators", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 30 }, "touches": ["devices"], "undo": "end_practice", "offline": "never" }, "acc_suggest_category": { "area": "office", "class": "A", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "acc_suggest_match": { "area": "office", "class": "A", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "acc_explain_statement": { "area": "office", "class": "A", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "acc_month_end_checklist": { "area": "office", "class": "A", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "inv_draft_from_chat": { "area": "office", "class": "B", "roles": ["owner", "manager", "accountant", "sales"], "limits": { "per_day": 100 }, "touches": [], "undo": "discard_draft", "offline": "device" }, "inv_draft_from_photo": { "area": "office", "class": "B", "roles": ["owner", "manager", "accountant", "sales"], "limits": { "per_day": 100 }, "touches": [], "undo": "discard_draft", "offline": "never" }, "inv_late_payer_plan": { "area": "office", "class": "B", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 100 }, "touches": [], "undo": "discard_draft", "offline": "device" }, "crm_customer_summary": { "area": "office", "class": "A", "roles": ["owner", "manager", "sales"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "crm_next_contact": { "area": "office", "class": "A", "roles": ["owner", "manager", "sales"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "stat_why_changed": { "area": "office", "class": "A", "roles": ["owner", "manager", "accountant", "sales"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "bet_explain": { "area": "betting", "class": "A", "roles": ["owner", "manager", "cashier"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "bet_safer_tools": { "area": "betting", "class": "A", "roles": ["person", "owner", "manager", "cashier"], "limits": { "per_day": 50 }, "touches": [], "undo": null, "offline": "device" }, "bet_referral_hand_over": { "area": "betting", "class": "D", "roles": ["owner", "manager", "cashier"], "limits": { "per_day": 20 }, "touches": ["money_movement"], "undo": null, "offline": "never" }, "ask_across": { "area": "connect", "class": "A", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "cloud_check" }, "assist_plan": { "area": "connect", "class": "B", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 20 }, "touches": [], "undo": null, "offline": "cloud_check" }, "morning_brief": { "area": "connect", "class": "A", "roles": ["owner", "manager"], "limits": { "per_day": 5 }, "touches": [], "undo": null, "offline": "cloud_check" }, "save_question": { "area": "connect", "class": "A", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 20 }, "touches": [], "undo": null, "offline": "cloud_check" }, "assist_usage": { "area": "connect", "class": "A", "roles": ["owner", "manager", "accountant", "sales"], "limits": { "per_day": 200 }, "touches": [], "undo": null, "offline": "device" }, "hr_draft_letter": { "area": "work", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "queue" }, "hr_answer_from_handbook": { "area": "work", "class": "A", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "hr_explain_balance": { "area": "work", "class": "A", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "hr_expiring_documents": { "area": "work", "class": "A", "roles": ["owner", "manager"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "hr_summarise_review": { "area": "work", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "queue" }, "hr_suggest_training": { "area": "work", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "queue" }, "pj_status_report": { "area": "projects", "class": "A", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "pj_spot_risk": { "area": "projects", "class": "A", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "pj_suggest_date": { "area": "projects", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "queue" }, "pj_actions_from_minutes": { "area": "projects", "class": "B", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "queue" }, "files_summarise": { "area": "files", "class": "A", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "files_key_dates": { "area": "files", "class": "A", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "files_file_scan": { "area": "files", "class": "B", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "queue" } }, "topics": { "price": { "class": 1 }, "plan_features": { "class": 1 }, "country_availability": { "class": 1 }, "how_to": { "class": 1 }, "status_word": { "class": 1 }, "my_next_charge": { "class": 2 }, "my_parcel": { "class": 2 }, "my_sale_state": { "class": 2 }, "my_plan": { "class": 2 }, "business_access_list": { "class": 3 }, "payout_last_digits": { "class": 3 }, "data_export": { "class": 3 }, "sign_in_history": { "class": 3 }, "profit": { "class": 4, "roles": ["owner", "manager"] }, "staff_figures": { "class": 4, "roles": ["owner"] }, "outlet_sales": { "class": 4, "roles": ["owner", "manager"] }, "customer_history": { "class": 4, "roles": ["owner", "manager", "cashier"] }, "password": { "class": 5 }, "codes_and_keys": { "class": 5 }, "full_card_number": { "class": 5 }, "other_person_data": { "class": 5 }, "customer_position": { "class": 5 }, "security_check_internals": { "class": 5 }, "device_today": { "class": 4, "roles": ["owner", "manager", "cashier"] }, "cash_expected": { "class": 4, "roles": ["owner", "manager", "cashier"] }, "queued_items": { "class": 2 }, "device_health": { "class": 2 }, "my_attendance": { "class": 2 }, "my_ticket": { "class": 2 }, "my_answers": { "class": 2 }, "queue_wait": { "class": 1 }, "attendance_how_to": { "class": 1 }, "survey_how_to": { "class": 1 } } };
-const ADDRESS_HOSTS = { "lynkomni.com": ["/", "/about", "/about/leadership", "/academy", "/accounting", "/ads", "/agents", "/ai", "/analytics", "/attendance", "/bet", "/blog", "/brand", "/careers", "/cctv", "/chat", "/contact", "/crm", "/developers", "/download", "/download/driver", "/enterprise", "/enterprise/integrations", "/faq", "/feedback", "/files", "/gate", "/grow", "/guard", "/hardware", "/hardware/lease", "/how-it-works", "/hr", "/investors", "/invoicing", "/legal/accessibility", "/legal/compliance", "/legal/cookies", "/legal/copyright", "/legal/law-enforcement", "/legal/privacy", "/legal/terms", "/motion", "/motion/air", "/motion/land", "/motion/sea", "/names", "/newsroom", "/ops", "/partners", "/partners/accountants", "/payments", "/pos", "/pricing", "/project", "/property", "/protection", "/queue", "/rewards", "/roadmap", "/safety", "/school", "/solutions", "/solutions/companies", "/solutions/individuals", "/solutions/merchants", "/solutions/organisations", "/solutions/suppliers", "/start", "/stock", "/suite", "/suppliers", "/support", "/survey", "/tracking", "/trust", "/trust/disclosure", "/trust/security", "/vcard", "/voting"], "app.lynkomni.com": ["/accounting", "/accounting/payroll", "/accounting/tax/returns", "/analytics", "/analytics/sell-through", "/analytics/shared", "/betting", "/business", "/business/academy", "/business/agent-earnings", "/business/pickup-point", "/business/assistant", "/business/automations", "/business/automations/history", "/business/cards", "/business/daily-close", "/business/devices", "/business/growth", "/business/growth/promotions", "/business/loyalty", "/business/money", "/business/online-shop", "/business/pay-links", "/business/plans", "/business/recovery", "/business/settings", "/business/settings/data-sharing", "/business/settings/tips", "/business/team", "/chats", "/chats/{LOCNV}", "/clients", "/crm", "/crm/repairs", "/crm/returns", "/crm/reviews", "/crm/warranties", "/deliveries", "/deliveries/{LODLV}", "/float", "/invoicing", "/invoicing/get-paid-early", "/invoicing/recurring", "/notifications", "/sell", "/sell/basket", "/sell/betting", "/sell/kitchen", "/sell/payment", "/sell/practice", "/sell/receipt", "/sell/sales", "/sell/shifts", "/sell/tables", "/services", "/stock", "/stock/arrivals/new", "/stock/counts/new", "/stock/import-export", "/stock/labels", "/stock/marketplace", "/stock/marketplace/buy-together", "/stock/moves/new", "/stock/products/new", "/stock/products/{product_id}", "/stock/purchase-orders", "/stock/removals/new", "/stock/suppliers", "/business/devices/driver", "/external/business", "/external/business/academy", "/external/sell", "/external/sell/sales", "/external/services", "/external/stock/marketplace", "/external/stock/purchase-orders", "/external/stock/products/new", "/external/stock/products/{product_id}", "/external/accounting", "/external/accounting/payroll", "/external/accounting/tax/returns", "/external/invoicing", "/external/invoicing/recurring", "/external/invoicing/get-paid-early", "/external/crm", "/external/crm/reviews", "/external/crm/returns", "/external/crm/warranties", "/external/clients", "/external/analytics", "/external/analytics/sell-through", "/external/chats", "/external/chats/{LOCNV}", "/external/deliveries", "/external/deliveries/{LODLV}", "/external/business/money", "/external/business/pay-links", "/external/business/recovery", "/external/business/cards", "/external/business/growth", "/external/business/growth/promotions", "/external/business/loyalty", "/external/business/assistant", "/external/business/automations", "/external/business/automations/history", "/external/business/plans", "/external/business/team", "/external/business/settings", "/external/business/settings/data-sharing", "/external/business/academy/listings", "/external/business/academy/listings/new", "/external/business/academy/listings/{LOLST}", "/external/sell/listings", "/external/sell/listings/new", "/external/sell/listings/{LOLST}", "/external/services/listings", "/external/services/listings/new", "/external/services/listings/{LOLST}", "/external/stock/listings", "/external/stock/listings/new", "/external/stock/listings/{LOLST}", "/external/business/money/payouts", "/external/support", "/tracking", "/tracking/shipments", "/tracking/shipments/new", "/tracking/shipments/{LOSHP}", "/tracking/deliveries", "/tracking/returns", "/tracking/exceptions", "/tracking/pickup-points", "/motion", "/motion/land", "/motion/sea", "/motion/air", "/motion/map", "/motion/places", "/motion/routes", "/motion/drivers", "/motion/trips", "/motion/trips/{LOTRP}", "/motion/zones", "/protection", "/guard", "/guard/assets", "/guard/assets/new", "/guard/assets/{LOAST}", "/protection/alerts", "/protection/incidents", "/protection/incidents/{LOSNT}", "/guard/rentals", "/external/tracking", "/external/tracking/shipments", "/external/tracking/shipments/new", "/external/tracking/shipments/{LOSHP}", "/external/tracking/deliveries", "/external/tracking/returns", "/external/tracking/exceptions", "/external/tracking/pickup-points", "/external/motion", "/external/motion/land", "/external/motion/sea", "/external/motion/air", "/external/motion/map", "/external/motion/places", "/external/motion/routes", "/external/motion/drivers", "/external/motion/trips", "/external/motion/trips/{LOTRP}", "/external/motion/zones", "/external/protection", "/external/guard", "/external/guard/rentals", "/attendance", "/attendance/people", "/attendance/people/new", "/attendance/people/{LOMEM}", "/attendance/check-ins", "/attendance/check-ins/{LOATT}", "/attendance/visitors", "/attendance/visitors/new", "/attendance/visitors/{LOVIS}", "/attendance/checkers", "/attendance/shifts", "/attendance/leave", "/attendance/events", "/attendance/devices", "/attendance/reports", "/attendance/door", "/queue", "/queue/places", "/queue/places/new", "/queue/sections", "/queue/counters", "/queue/tickets", "/queue/tickets/{LOTKT}", "/queue/appointments", "/queue/devices", "/queue/reports", "/queue/reception", "/queue/counter", "/queue/kiosk", "/queue/screen", "/survey", "/survey/surveys", "/survey/surveys/new", "/survey/surveys/{LOSRV}", "/survey/library", "/survey/results", "/survey/results/{LOSRV}", "/survey/tasks", "/survey/panel", "/survey/devices", "/survey/reports", "/survey/kiosk", "/external/attendance", "/external/attendance/events", "/external/attendance/reports", "/external/queue", "/external/queue/appointments", "/external/queue/reports", "/external/survey", "/external/survey/surveys", "/external/survey/surveys/new", "/external/survey/surveys/{LOSRV}", "/external/survey/results", "/external/survey/results/{LOSRV}", "/external/survey/reports", "/external/survey/panel", "/external/queue/public-page", "/business/emulators", "/sell/emulators", "/stock/emulators", "/attendance/emulators", "/queue/emulators", "/survey/emulators", "/external/business/emulators", "/external/sell/emulators", "/exchange", "/external/exchange", "/external/betting", "/voting", "/external/voting", "/hr", "/external/hr", "/project", "/external/project", "/school", "/external/school", "/property", "/external/property", "/files", "/external/files", "/job", "/external/job", "/booking", "/external/booking", "/business/calendar", "/external/business/calendar", "/business/contacts", "/external/business/contacts", "/business/recycle-bin", "/external/business/recycle-bin", "/business/audit", "/external/business/audit", "/business/settings/consents", "/external/business/settings/consents", "/business/settings/test-copy", "/external/business/settings/test-copy", "/business/team-inbox", "/external/business/team-inbox", "/business/urgent-messages", "/external/business/urgent-messages", "/business/message-results", "/external/business/message-results", "/business/settings/forward-by-email", "/external/business/settings/forward-by-email", "/business/settings/message-wording", "/external/business/settings/message-wording", "/cctv", "/gate", "/external/cctv", "/external/gate"], "account.lynkomni.com": ["/", "/billing", "/businesses", "/invoices", "/memberships", "/notifications", "/orders", "/orders/{LOORD}", "/payments", "/payslips", "/privacy", "/profile", "/recover", "/security", "/sign-in", "/sign-up", "/start", "/start/{LODOC}", "/storefront", "/support", "/transactions", "/wallet", "/trips", "/collect", "/messages", "/assist", "/attendance", "/tickets", "/answers", "/panel", "/votes", "/documents", "/work", "/school", "/home", "/bets"], "shop.lynkomni.com": ["/{username}", "/{username}/tables/{table}", "/{username}/reviews", "/track/{LODLV}", "/track/{LOORD}", "/explore/{list}", "/{username}/{list}/{LOLST}", "/track/{LOSHP}", "/track/{LOSHP}/custody", "/{username}/queue", "/track/{LOTKT}", "/{username}/surveys/{LOSRV}", "/{username}/surveys/{LOSRV}/verified", "/{username}/certificates/{LODOC}", "/{username}/betting"], "pay.lynkomni.com": ["/r/{LORCP}", "/quotes/{LOQUO}", "/standing/{LOSUB}", "/listings/{LOLST}"], "staff.lynkomni.com": ["/partner-hub", "/automations", "/control-center", "/support", "/safety", "/ads-review"] };
+const ADDRESS_HOSTS = { "lynkomni.com": ["/", "/about", "/about/leadership", "/academy", "/accounting", "/ads", "/agents", "/ai", "/analytics", "/attendance", "/bet", "/blog", "/brand", "/careers", "/cctv", "/chat", "/contact", "/crm", "/developers", "/download", "/download/driver", "/enterprise", "/enterprise/integrations", "/faq", "/feedback", "/files", "/gate", "/grow", "/guard", "/hardware", "/hardware/lease", "/how-it-works", "/hr", "/investors", "/invoicing", "/legal/accessibility", "/legal/compliance", "/legal/cookies", "/legal/copyright", "/legal/law-enforcement", "/legal/privacy", "/legal/terms", "/motion", "/motion/air", "/motion/land", "/motion/sea", "/names", "/newsroom", "/ops", "/partners", "/partners/accountants", "/payments", "/pos", "/pricing", "/project", "/property", "/protection", "/queue", "/rewards", "/roadmap", "/safety", "/school", "/solutions", "/solutions/companies", "/solutions/individuals", "/solutions/merchants", "/solutions/organisations", "/solutions/suppliers", "/start", "/stock", "/suite", "/suppliers", "/support", "/survey", "/tracking", "/trust", "/trust/disclosure", "/trust/security", "/vcard", "/voting"], "app.lynkomni.com": ["/accounting", "/accounting/payroll", "/accounting/tax/returns", "/analytics", "/analytics/sell-through", "/analytics/shared", "/betting", "/business", "/business/academy", "/business/agent-earnings", "/business/pickup-point", "/business/assistant", "/business/automations", "/business/automations/history", "/business/cards", "/business/daily-close", "/business/devices", "/business/growth", "/business/growth/promotions", "/business/loyalty", "/business/money", "/business/online-shop", "/business/pay-links", "/business/plans", "/business/recovery", "/business/settings", "/business/settings/data-sharing", "/business/settings/tips", "/business/team", "/chats", "/chats/{LOCNV}", "/clients", "/crm", "/crm/repairs", "/crm/returns", "/crm/reviews", "/crm/warranties", "/deliveries", "/deliveries/{LODLV}", "/float", "/invoicing", "/invoicing/get-paid-early", "/invoicing/recurring", "/notifications", "/sell", "/sell/basket", "/sell/betting", "/sell/kitchen", "/sell/payment", "/sell/practice", "/sell/receipt", "/sell/sales", "/sell/shifts", "/sell/tables", "/services", "/stock", "/stock/arrivals/new", "/stock/counts/new", "/stock/import-export", "/stock/labels", "/stock/marketplace", "/stock/marketplace/buy-together", "/stock/moves/new", "/stock/products/new", "/stock/products/{product_id}", "/stock/purchase-orders", "/stock/removals/new", "/stock/suppliers", "/business/devices/driver", "/external/business", "/external/business/academy", "/external/sell", "/external/sell/sales", "/external/services", "/external/stock/marketplace", "/external/stock/purchase-orders", "/external/stock/products/new", "/external/stock/products/{product_id}", "/external/accounting", "/external/accounting/payroll", "/external/accounting/tax/returns", "/external/invoicing", "/external/invoicing/recurring", "/external/invoicing/get-paid-early", "/external/crm", "/external/crm/reviews", "/external/crm/returns", "/external/crm/warranties", "/external/clients", "/external/analytics", "/external/analytics/sell-through", "/external/chats", "/external/chats/{LOCNV}", "/external/deliveries", "/external/deliveries/{LODLV}", "/external/business/money", "/external/business/pay-links", "/external/business/recovery", "/external/business/cards", "/external/business/growth", "/external/business/growth/promotions", "/external/business/loyalty", "/external/business/assistant", "/external/business/automations", "/external/business/automations/history", "/external/business/plans", "/external/business/team", "/external/business/settings", "/external/business/settings/data-sharing", "/external/business/academy/listings", "/external/business/academy/listings/new", "/external/business/academy/listings/{LOLST}", "/external/sell/listings", "/external/sell/listings/new", "/external/sell/listings/{LOLST}", "/external/services/listings", "/external/services/listings/new", "/external/services/listings/{LOLST}", "/external/stock/listings", "/external/stock/listings/new", "/external/stock/listings/{LOLST}", "/external/business/money/payouts", "/external/support", "/tracking", "/tracking/shipments", "/tracking/shipments/new", "/tracking/shipments/{LOSHP}", "/tracking/deliveries", "/tracking/returns", "/tracking/exceptions", "/tracking/pickup-points", "/motion", "/motion/land", "/motion/sea", "/motion/air", "/motion/map", "/motion/places", "/motion/routes", "/motion/drivers", "/motion/trips", "/motion/trips/{LOTRP}", "/motion/zones", "/protection", "/guard", "/guard/assets", "/guard/assets/new", "/guard/assets/{LOAST}", "/protection/alerts", "/protection/incidents", "/protection/incidents/{LOSNT}", "/guard/rentals", "/external/tracking", "/external/tracking/shipments", "/external/tracking/shipments/new", "/external/tracking/shipments/{LOSHP}", "/external/tracking/deliveries", "/external/tracking/returns", "/external/tracking/exceptions", "/external/tracking/pickup-points", "/external/motion", "/external/motion/land", "/external/motion/sea", "/external/motion/air", "/external/motion/map", "/external/motion/places", "/external/motion/routes", "/external/motion/drivers", "/external/motion/trips", "/external/motion/trips/{LOTRP}", "/external/motion/zones", "/external/protection", "/external/guard", "/external/guard/rentals", "/attendance", "/attendance/people", "/attendance/people/new", "/attendance/people/{LOMEM}", "/attendance/check-ins", "/attendance/check-ins/{LOATT}", "/attendance/visitors", "/attendance/visitors/new", "/attendance/visitors/{LOVIS}", "/attendance/checkers", "/attendance/shifts", "/attendance/leave", "/attendance/events", "/attendance/devices", "/attendance/reports", "/attendance/door", "/queue", "/queue/places", "/queue/places/new", "/queue/sections", "/queue/counters", "/queue/tickets", "/queue/tickets/{LOTKT}", "/queue/appointments", "/queue/devices", "/queue/reports", "/queue/reception", "/queue/counter", "/queue/kiosk", "/queue/screen", "/survey", "/survey/surveys", "/survey/surveys/new", "/survey/surveys/{LOSRV}", "/survey/library", "/survey/results", "/survey/results/{LOSRV}", "/survey/tasks", "/survey/panel", "/survey/devices", "/survey/reports", "/survey/kiosk", "/external/attendance", "/external/attendance/events", "/external/attendance/reports", "/external/queue", "/external/queue/appointments", "/external/queue/reports", "/external/survey", "/external/survey/surveys", "/external/survey/surveys/new", "/external/survey/surveys/{LOSRV}", "/external/survey/results", "/external/survey/results/{LOSRV}", "/external/survey/reports", "/external/survey/panel", "/external/queue/public-page", "/business/emulators", "/sell/emulators", "/stock/emulators", "/attendance/emulators", "/queue/emulators", "/survey/emulators", "/external/business/emulators", "/external/sell/emulators", "/exchange", "/external/exchange", "/external/betting", "/voting", "/external/voting", "/hr", "/external/hr", "/project", "/external/project", "/school", "/external/school", "/property", "/external/property", "/files", "/external/files", "/job", "/external/job", "/booking", "/external/booking", "/business/calendar", "/external/business/calendar", "/business/contacts", "/external/business/contacts", "/business/recycle-bin", "/external/business/recycle-bin", "/business/audit", "/external/business/audit", "/business/settings/consents", "/external/business/settings/consents", "/business/settings/test-copy", "/external/business/settings/test-copy", "/business/team-inbox", "/external/business/team-inbox", "/business/urgent-messages", "/external/business/urgent-messages", "/business/message-results", "/external/business/message-results", "/business/settings/forward-by-email", "/external/business/settings/forward-by-email", "/business/settings/message-wording", "/external/business/settings/message-wording", "/cctv", "/gate", "/external/cctv", "/external/gate"], "account.lynkomni.com": ["/", "/billing", "/businesses", "/invoices", "/memberships", "/notifications", "/orders", "/orders/{LOORD}", "/payments", "/payslips", "/privacy", "/profile", "/recover", "/security", "/sign-in", "/sign-up", "/start", "/start/{LODOC}", "/storefront", "/support", "/transactions", "/wallet", "/trips", "/collect", "/messages", "/assist", "/attendance", "/tickets", "/answers", "/panel", "/votes", "/documents", "/work", "/school", "/home", "/bets"], "shop.lynkomni.com": ["/{username}", "/{username}/tables/{table}", "/{username}/reviews", "/track/{LODLV}", "/track/{LOORD}", "/explore/{list}", "/{username}/{list}/{LOLST}", "/track/{LOSHP}", "/track/{LOSHP}/custody", "/{username}/queue", "/track/{LOTKT}", "/{username}/surveys/{LOSRV}", "/{username}/surveys/{LOSRV}/verified", "/{username}/certificates/{LODOC}", "/{username}/betting"], "pay.lynkomni.com": ["/r/{LORCP}", "/quotes/{LOQUO}", "/standing/{LOSUB}", "/listings/{LOLST}"], "staff.lynkomni.com": ["/partner-hub", "/partner-hub/connect", "/automations", "/control-center", "/support", "/safety", "/ads-review"] };
 const STOREFRONT_PREFIX = "/external";
 const FAMILIES = [["lynkpos", "LynkPOS", ["free", "plus", "pro", "max"], [0, 15, 35, 89]], ["lynkacc", "LynkAcc", ["free", "plus", "pro", "max"], [0, 6, 19, 49]], ["lynkinv", "LynkInv", ["free", "plus", "pro", "max"], [0, 7, 19, 48]], ["lynkcrm", "LynkCRM", ["free", "plus", "pro", "max"], [0, 6, 19, 49]], ["lynkstock", "LynkStock", ["free", "plus", "pro", "max"], [0, 3, 9, 22]], ["lynkrewards", "LynkRewards", ["free", "plus", "pro", "max"], [0, 3, 9, 22]], ["lynkstat", "LynkStat", ["free", "plus", "pro", "max"], [0, 12, 29, 79]], ["lynkgrow", "LynkGrow", ["free", "plus", "pro", "max"], [0, 4, 12, 32]], ["lynkchat", "LynkChat", ["free", "plus", "pro", "max"], [0, 4, 11, 27]], ["lynkassist", "LynkAssist", ["free", "plus", "pro", "max"], [0, 6, 15, 35]], ["lynkvcard", "LynkVCard", ["free", "plus", "pro", "max"], [0, 4, 12, 30]], ["lynkdev", "LynkDev", ["free", "starter", "business", "enterprise"], [0, 500, 2500, 15000]], ["lynkbooking", "LynkBooking", ["free", "plus", "pro", "max"], [0, 1.99, 3.99, 7.99]], ["lynkessential", "LynkEssential", ["free", "plus", "pro", "max"], [0, 2.99, 5.99, 11.99]], ["lynkmotion_land", "LynkMotion Land", ["free", "plus", "pro", "max"], [0, 15, 49, 149]], ["lynkmotion_sea", "LynkMotion Sea", ["free", "plus", "pro", "max"], [0, 19, 69, 199]], ["lynkmotion_air", "LynkMotion Air", ["free", "plus", "pro", "max"], [0, 29, 99, 299]], ["lynktrace", "LynkTrace", ["free", "plus", "pro", "max"], [0, 9, 29, 79]], ["lynkguard", "LynkGuard", ["free", "plus", "pro", "max"], [0, 15, 49, 149]], ["lynksentry", "LynkSentry", ["free", "plus", "pro", "max"], [0, 9, 29, 79]], ["lynkcctv", "LynkCCTV", ["free", "plus", "pro", "max"], [0, 19, 59, 149]], ["lynkgate", "LynkGate", ["free", "plus", "pro", "max"], [0, 29, 89, 249]], ["lynkattend", "LynkAttend", ["free", "plus", "pro", "max"], [0, 49.5, 95, 179]], ["lynkqueue", "LynkQueue", ["free", "plus", "pro", "max"], [0, 55, 115, 249]], ["lynksurvey", "LynkSurvey", ["free", "plus", "pro", "max"], [0, 59, 155, 249]], ["lynkexchange", "LynkExchange", ["free", "plus", "pro", "max"], [0, 9, 29, 79]], ["lynkvote", "LynkVote", ["free", "plus", "pro", "max"], [0, 9, 29, 99]], ["lynkhr", "LynkHR", ["free", "plus", "pro", "max"], [0, 9, 29, 79]], ["lynkproject", "LynkProject", ["free", "plus", "pro", "max"], [0, 5, 15, 39]], ["lynkschool", "LynkSchool", ["free", "plus", "pro", "max"], [0, 19, 55, 139]], ["lynkacademy", "LynkAcademy", ["free", "plus", "pro", "max"], [0, 19, 49, 129]], ["lynkproperty", "LynkProperty", ["free", "plus", "pro", "max"], [0, 9, 29, 79]], ["lynkfiles", "LynkFiles", ["free", "plus", "pro", "max"], [0, 4, 11, 29]], ["lynkjobs", "LynkJobs", ["free", "plus", "pro", "max"], [0, 15, 45, 129]], ["lynkbet", "LynkBet", ["free", "plus", "pro", "max"], [0, 7, 19, 45]], ["lynkops", "LynkOps", ["free", "plus", "pro", "max"], [0, 21, 51, 133]], ["lynksuite", "LynkSuite", ["free", "plus", "pro", "max"], [0, 32, 81, 205]]];
 const PRODUCT_PAGES = { "lynkpos": "/pos", "lynkvcard": "/vcard", "lynkacc": "/accounting", "lynkinv": "/invoicing", "lynkcrm": "/crm", "lynkops": "/ops", "lynkstock": "/stock", "lynkstat": "/analytics", "lynkrewards": "/rewards", "lynkchat": "/chat", "lynkgrow": "/grow", "lynkassist": "/ai", "lynkmotion_land": "/motion/land", "lynkmotion_sea": "/motion/sea", "lynkmotion_air": "/motion/air", "lynktrace": "/tracking", "lynkguard": "/guard", "lynksentry": "/protection", "lynkcctv": "/cctv", "lynkgate": "/gate", "lynksuite": "/suite", "lynkdev": "/developers", "lynkbooking": "https://booking.lynkomni.com", "lynkessential": "https://essential.lynkomni.com", "lynkattend": "/attendance", "lynkqueue": "/queue", "lynksurvey": "/survey", "lynkexchange": "https://exchange.lynkomni.com", "lynkbet": "/bet", "lynkvote": "/voting", "lynkhr": "/hr", "lynkproject": "/project", "lynkschool": "/school", "lynkacademy": "/academy", "lynkproperty": "/property", "lynkfiles": "/files", "lynkjobs": "https://job.lynkomni.com" };
@@ -4369,7 +4383,529 @@ function rateUs(icon, t) {
     return `<div class="rateus"><span class="qr" aria-hidden="true">${icon("ui-qr", "qrbig")}</span><div><p class="plabel">${esc(t("ppl_rate_us"))}</p><p class="muted">${esc(t("ppl_scan_to_answer"))}</p></div></div>`;
 }
 
+// ---- ts/src/history.generated.js
+const HISTORY_RULES = { "agreed": "2026-12-01 (NAVIGATION UPDATE, master blueprint section 102; built from section 5, v0.139.0)", "rule": "Every place has its own address and every move is remembered through one shared part: core/history.py is the reference and ts/src/history.ts must agree on every case of contract/vectors/history.v1.json (run python3 tools/history_vectors.py after a change). No screen writes the browser's history itself.", "moves": { "page": "push", "record": "push", "step": "push", "tab": "replace", "filter": "replace", "search": "replace", "sort": "replace", "expand": "replace", "theme": "replace", "language": "replace", "turn": "none", "popup": { "phone": "push", "tablet": "push", "computer": "none" } }, "restore": ["scroll", "tab", "filters", "search", "expanded", "selected", "draft", "focus"], "done_replaces": ["payment", "refund", "transfer", "vote", "signature", "sign_up", "sign_in", "recovery", "exchange", "booking"], "focus_screens": ["payment", "pin", "cash_count", "void", "signature", "ballot", "recovery"], "unsaved_choices": ["save_draft", "leave", "stay"], "never_in_address": ["code", "otp", "token", "pin", "password", "passcode", "secret", "key", "card", "pan", "cvv", "session", "recovery_code", "backup_code"], "private_never_cached": true, "clear_on": ["sign_out", "lock_everything", "staff_lock", "visit_end", "idle", "next_pin"], "recent": { "max": 10, "where": "device", "shared_devices": false, "cleared_on": ["sign_out", "lock_everything"] }, "outside_arrival": "up", "keys": { "back": ["Alt+ArrowLeft", "Meta+BracketLeft", "BrowserBack", "mouse:3"], "forward": ["Alt+ArrowRight", "Meta+BracketRight", "BrowserForward", "mouse:4"] }, "rtl_keys_mirror": false, "basic_phone": { "back": "0", "main_menu": "00", "voice_back": "back" }, "max_entries": 50 };
+
+// ---- ts/src/history.js
+const TRAIL_DEVICES = ["phone", "tablet", "computer"];
+function moveKind(R, kind, device = "computer") {
+    const how = R.moves[kind];
+    if (how === undefined)
+        throw new Error(`unknown move ${kind}`);
+    if (typeof how === "object")
+        return how[device] ?? how.computer;
+    return how;
+}
+function isSecret(R, name) {
+    const n = name.toLowerCase().replace(/-/g, "_");
+    return R.never_in_address.some((w) => n === w || n.endsWith("_" + w) || n.startsWith(w + "_"));
+}
+function addressProblems(R, address) {
+    const hash = address.indexOf("#");
+    const frag = hash >= 0 ? address.slice(hash + 1) : "";
+    const noFrag = hash >= 0 ? address.slice(0, hash) : address;
+    const q = noFrag.indexOf("?");
+    const query = q >= 0 ? noFrag.slice(q + 1) : "";
+    const found = [];
+    for (const [k] of new URLSearchParams(query))
+        if (isSecret(R, k))
+            found.push(k);
+    if (frag.includes("="))
+        for (const [k, v] of new URLSearchParams(frag))
+            if (v !== "" && isSecret(R, k))
+                found.push(k);
+    return [...new Set(found)].sort();
+}
+function keyAction(R, k) {
+    const name = k.button !== undefined && k.button !== null ? `mouse:${k.button}`
+        : (k.alt ? "Alt+" : "") + (k.meta ? "Meta+" : "") + (k.ctrl ? "Control+" : "") + (k.key ?? "");
+    if (R.keys.back.includes(name))
+        return "back";
+    if (R.keys.forward.includes(name))
+        return "forward";
+    return null;
+}
+function leaveCheck(R, screen = null, dirty = false) {
+    if (screen !== null && R.focus_screens.includes(screen))
+        return { ask: "focus", choices: ["leave", "stay"] };
+    if (dirty)
+        return { ask: "unsaved", choices: [...R.unsaved_choices] };
+    return null;
+}
+class Trail {
+    R;
+    entries;
+    index = 0;
+    popups = [];
+    recentList = [];
+    device;
+    shared;
+    outside;
+    parent;
+    constructor(R, s) {
+        this.R = R;
+        this.device = s.device ?? "computer";
+        if (!TRAIL_DEVICES.includes(this.device))
+            throw new Error(`unknown device ${this.device}`);
+        this.shared = s.shared ?? false;
+        this.outside = s.outside ?? false;
+        this.parent = s.parent ?? null;
+        this.entries = [{ address: s.address, kind: "page", flow: null, state: {} }];
+        this.seen(s.address, "page");
+    }
+    get here() { return this.entries[this.index]; }
+    canBack() { return this.popups.length > 0 || this.index > 0 || (this.outside && this.parent !== null); }
+    canForward() { return this.popups.length === 0 && this.index < this.entries.length - 1; }
+    recent() { return this.shared && !this.R.recent.shared_devices ? [] : [...this.recentList]; }
+    snapshot() { return { index: this.index, addresses: this.entries.map((e) => e.address), popups: [...this.popups], recent: this.recent() }; }
+    seen(address, kind) {
+        if (this.shared || (kind !== "page" && kind !== "record"))
+            return;
+        this.recentList = [address, ...this.recentList.filter((a) => a !== address)].slice(0, this.R.recent.max);
+    }
+    move(kind, address, state, flow) {
+        const bad = addressProblems(this.R, address);
+        if (bad.length)
+            return { did: "refused", why: "secret_in_address", names: bad };
+        const how = moveKind(this.R, kind, this.device);
+        if (how === "none")
+            return { did: "none" };
+        const entry = { address, kind, flow: flow ?? null, state: { ...(state ?? {}) } };
+        if (how === "replace") {
+            entry.kind = this.here.kind;
+            entry.flow = flow === undefined || flow === null ? this.here.flow : flow;
+            entry.state = { ...this.here.state, ...entry.state };
+            this.entries[this.index] = entry;
+        }
+        else {
+            this.entries.splice(this.index + 1);
+            this.entries.push(entry);
+            this.index += 1;
+            const over = this.entries.length - this.R.max_entries;
+            if (over > 0) {
+                this.entries.splice(0, over);
+                this.index -= over;
+            }
+            this.popups = [];
+        }
+        this.seen(address, entry.kind);
+        return { did: how };
+    }
+    saveState(state) {
+        const keep = {};
+        for (const [k, v] of Object.entries(state))
+            if (this.R.restore.includes(k))
+                keep[k] = v;
+        this.here.state = keep;
+        return keep;
+    }
+    openPopup(name) { this.popups.push(name); return { did: moveKind(this.R, "popup", this.device) }; }
+    closePopup() { const p = this.popups.pop(); return p === undefined ? { did: "none" } : { did: "close_popup", popup: p }; }
+    back(screen = null, dirty = false, confirmed = false) {
+        if (this.popups.length)
+            return this.closePopup();
+        if (!confirmed) {
+            const ask = leaveCheck(this.R, screen, dirty);
+            if (ask)
+                return { did: "ask", ...ask };
+        }
+        if (this.index > 0) {
+            this.index -= 1;
+            return { did: "back", to: this.here.address, state: { ...this.here.state } };
+        }
+        if (this.outside && this.parent !== null) {
+            this.entries.unshift({ address: this.parent, kind: "page", flow: null, state: {} });
+            this.outside = false;
+            this.parent = null;
+            this.seen(this.entries[0].address, "page");
+            return { did: "up", to: this.here.address, state: {} };
+        }
+        return { did: "none" };
+    }
+    forward() {
+        if (!this.canForward())
+            return { did: "none" };
+        this.index += 1;
+        return { did: "forward", to: this.here.address, state: { ...this.here.state } };
+    }
+    flowStart(flow) {
+        const i = this.entries.slice(0, this.index + 1).findIndex((e) => e.flow === flow);
+        return i < 0 ? this.index + 1 : i;
+    }
+    complete(flow, address) {
+        if (!this.R.done_replaces.includes(flow))
+            throw new Error(`${flow} is not a flow that replaces its steps`);
+        this.entries.splice(this.flowStart(flow));
+        this.entries.push({ address, kind: "page", flow: null, state: {} });
+        this.index = this.entries.length - 1;
+        this.popups = [];
+        this.seen(address, "page");
+        return { did: "done", to: address, removed_steps: true };
+    }
+    clear(reason, landing) {
+        if (!this.R.clear_on.includes(reason))
+            throw new Error(`unknown reason ${reason}`);
+        this.entries = [{ address: landing, kind: "page", flow: null, state: {} }];
+        this.index = 0;
+        this.popups = [];
+        this.outside = false;
+        this.parent = null;
+        if (this.R.recent.cleared_on.includes(reason) || this.shared)
+            this.recentList = [];
+        return { did: "cleared", to: landing };
+    }
+}
+function runScript(R, script) {
+    const h = new Trail(R, script.start);
+    return script.steps.map((s) => {
+        let r;
+        switch (s.op) {
+            case "move":
+                r = h.move(s.kind, s.address, s.state, s.flow);
+                break;
+            case "save":
+                r = { did: "saved", kept: h.saveState(s.state) };
+                break;
+            case "popup":
+                r = h.openPopup(s.name);
+                break;
+            case "back":
+                r = h.back(s.screen ?? null, s.dirty ?? false, s.confirmed ?? false);
+                break;
+            case "forward":
+                r = h.forward();
+                break;
+            case "complete":
+                r = h.complete(s.flow, s.address);
+                break;
+            case "clear":
+                r = h.clear(s.reason, s.landing);
+                break;
+            default: throw new Error(s.op);
+        }
+        return { result: r, ...h.snapshot(), can_back: h.canBack(), can_forward: h.canForward() };
+    });
+}
+class BrowserTrail {
+    R;
+    win;
+    host;
+    trail;
+    gen = 1;
+    pending = null;
+    quiet = 0;
+    constructor(R, win, host, start = {}) {
+        this.R = R;
+        this.win = win;
+        this.host = host;
+        const address = win.location.pathname + win.location.search + win.location.hash;
+        this.trail = new Trail(R, { ...start, address });
+        if (this.trail.outside && this.trail.parent !== null) { // came from outside: build the path behind the page
+            const parent = this.trail.parent;
+            this.trail.back();
+            win.history.replaceState(this.mark(), "", parent);
+            this.trail.forward();
+            win.history.pushState(this.mark(), "", address);
+        }
+        else
+            win.history.replaceState(this.mark(), "", address);
+        win.addEventListener("popstate", ((e) => this.onPop(e.state)));
+        if (start.keys)
+            this.listenKeys();
+    }
+    listenKeys() {
+        const R = this.R, win = this.win;
+        win.addEventListener("keydown", ((e) => {
+            const way = keyAction(R, { key: e.key === "[" ? "BracketLeft" : e.key === "]" ? "BracketRight" : e.key, alt: e.altKey, meta: e.metaKey, ctrl: e.ctrlKey });
+            if (way && !e.target?.closest?.("input,textarea,[contenteditable]")) {
+                e.preventDefault?.();
+                way === "back" ? this.back() : this.forward();
+            }
+        }));
+        win.addEventListener("mouseup", ((e) => {
+            const way = keyAction(R, { button: e.button });
+            if (way) {
+                e.preventDefault?.();
+                way === "back" ? this.back() : this.forward();
+            }
+        }));
+    }
+    mark(popup) { return popup ? { lo: this.trail.index, gen: this.gen, popup } : { lo: this.trail.index, gen: this.gen }; }
+    keepView() { if (this.host.view)
+        this.trail.saveState(this.host.view()); }
+    go(kind, address, state, flow) {
+        this.keepView();
+        const popupStep = this.trail.popups.length > 0 && moveKind(this.R, "popup", this.trail.device) === "push";
+        const r = this.trail.move(kind, address, state, flow);
+        if (r.did === "push" && popupStep)
+            this.win.history.replaceState(this.mark(), "", address); // a link in an open menu: the menu's step becomes the page
+        else if (r.did === "push")
+            this.win.history.pushState(this.mark(), "", address);
+        else if (r.did === "replace")
+            this.win.history.replaceState(this.mark(), "", address);
+        return r;
+    }
+    openPopup(name) {
+        const r = this.trail.openPopup(name);
+        if (r.did === "push")
+            this.win.history.pushState(this.mark(name), "", this.trail.here.address);
+        return r;
+    }
+    closedPopup() {
+        const top = this.trail.popups[this.trail.popups.length - 1];
+        if (top === undefined)
+            return;
+        this.trail.closePopup();
+        if (moveKind(this.R, "popup", this.trail.device) === "push") {
+            this.quiet += 1;
+            this.win.history.go(-1);
+        }
+    }
+    back() { this.win.history.go(-1); }
+    forward() { this.win.history.go(1); }
+    complete(flow, address) {
+        const steps = this.trail.index - this.trail.flowStart(flow);
+        const r = this.trail.complete(flow, address);
+        const land = () => this.win.history.replaceState(this.mark(), "", address);
+        if (steps > 0) {
+            this.pending = land;
+            this.quiet += 1;
+            this.win.history.go(-steps);
+        }
+        else if (steps === 0)
+            land();
+        else
+            this.win.history.pushState(this.mark(), "", address);
+        return r;
+    }
+    clear(reason, landing) {
+        const r = this.trail.clear(reason, landing);
+        this.gen += 1;
+        this.win.history.replaceState(this.mark(), "", landing);
+        return r;
+    }
+    onPop(m) {
+        if (this.pending) {
+            const p = this.pending;
+            this.pending = null;
+            this.quiet = Math.max(0, this.quiet - 1);
+            p();
+            return;
+        }
+        if (this.quiet > 0) {
+            this.quiet -= 1;
+            return;
+        }
+        if (!m || m.gen !== this.gen) { // an entry from before a sign-out or Lock: never shown again
+            this.win.history.replaceState(this.mark(), "", this.trail.here.address);
+            this.host.show(this.trail.here.address, { ...this.trail.here.state }, "go");
+            return;
+        }
+        const t = this.trail;
+        if (t.popups.length && m.lo === t.index && !m.popup) { // Back closed the top pop-up
+            const r = t.closePopup();
+            this.host.closePopup?.(r.popup);
+            return;
+        }
+        if (m.lo < t.index) {
+            const leave = this.host.leaving?.() ?? { screen: null, dirty: false };
+            const ask = leaveCheck(this.R, leave.screen, leave.dirty);
+            if (ask && this.host.ask) {
+                this.quiet += 1;
+                this.win.history.go(t.index - m.lo); // stay put while the person decides
+                void this.host.ask(ask).then((choice) => {
+                    if (choice === "leave" || choice === "save_draft") {
+                        this.keepView();
+                        this.quiet += 1;
+                        this.win.history.go(m.lo - t.index);
+                        this.step(m.lo, "back");
+                    }
+                });
+                return;
+            }
+            this.keepView();
+            this.step(m.lo, "back");
+        }
+        else if (m.lo > t.index) {
+            this.keepView();
+            this.step(m.lo, "forward");
+        }
+    }
+    step(to, how) {
+        const t = this.trail;
+        t.popups = [];
+        t.index = Math.max(0, Math.min(to, t.entries.length - 1));
+        this.host.show(t.here.address, { ...t.here.state }, how);
+    }
+}
+class MemoryWindow {
+    list;
+    at = 0;
+    on = {};
+    constructor(address) { this.list = [{ s: null, u: address }]; }
+    get cur() { return this.list[this.at]; }
+    split() {
+        const u = this.cur.u, h = u.indexOf("#"), noH = h >= 0 ? u.slice(0, h) : u, q = noH.indexOf("?");
+        return [q >= 0 ? noH.slice(0, q) : noH, q >= 0 ? noH.slice(q) : "", h >= 0 ? u.slice(h) : ""];
+    }
+    history = {
+        pushState: (s, _t, u) => { this.list.splice(this.at + 1); this.list.push({ s, u: u ?? this.cur.u }); this.at += 1; },
+        replaceState: (s, _t, u) => { this.list[this.at] = { s, u: u ?? this.cur.u }; },
+        go: (n) => {
+            const to = this.at + n;
+            if (n === 0 || to < 0 || to >= this.list.length)
+                return;
+            this.at = to;
+            const state = this.cur.s;
+            queueMicrotask(() => (this.on["popstate"] ?? []).forEach((f) => f({ state })));
+        },
+        get state() { return null; },
+    };
+    get location() { const [pathname, search, hash] = this.split(); return { pathname, search, hash }; }
+    canGo(n) { const to = this.at + n; return to >= 0 && to < this.list.length; }
+    addEventListener(type, fn) {
+        if (type === "popstate")
+            (this.on[type] ??= []).push(fn);
+        else
+            globalThis.document?.addEventListener(type, fn); // keys and mouse buttons inside the page
+    }
+}
+class HashWindow {
+    win;
+    constructor(win) {
+        this.win = win;
+    }
+    wrap = (u) => (u === undefined ? undefined : "#" + u);
+    history = {
+        pushState: (s, t, u) => this.win.history.pushState(s, t, this.wrap(u)),
+        replaceState: (s, t, u) => this.win.history.replaceState(s, t, this.wrap(u)),
+        go: (n) => this.win.history.go(n),
+        get state() { return null; },
+    };
+    get location() {
+        const raw = this.win.location.hash.startsWith("#/") ? this.win.location.hash.slice(1) : "/";
+        const q = raw.indexOf("?");
+        return { pathname: q >= 0 ? raw.slice(0, q) : raw, search: q >= 0 ? raw.slice(q) : "", hash: "" };
+    }
+    addEventListener(type, fn) { this.win.addEventListener(type, fn); }
+}
+class ScreenTrail {
+    R;
+    host;
+    nav;
+    copies = new Map();
+    restoring = false;
+    lastPopup = null;
+    constructor(R, host, opts = {}) {
+        this.R = R;
+        this.host = host;
+        const start = host.address() || "/";
+        this.copies.set(start, host.snapshot());
+        this.nav = new BrowserTrail(R, opts.win ?? new MemoryWindow(start), {
+            show: (address, state, how) => this.show(address, state, how),
+            view: () => host.view?.() ?? {},
+            leaving: host.leaving ? () => host.leaving() : undefined,
+            ask: host.ask ? (q) => host.ask(q) : undefined,
+            closePopup: () => { this.restoring = true; try {
+                host.closePopup?.();
+            }
+            finally {
+                this.restoring = false;
+            } this.lastPopup = null; },
+        }, { device: opts.device ?? "phone", keys: opts.keys ?? true });
+        this.nav.trail.here.flow = host.flowOf?.(start) ?? null; // a first screen inside a flow (sign-in) leaves history when it is done
+    }
+    show(address, state, how) {
+        const copy = this.copies.get(address);
+        if (copy === undefined)
+            return;
+        this.restoring = true;
+        try {
+            this.host.restore(structuredClone(copy), how);
+            this.host.putView?.(state);
+        }
+        finally {
+            this.restoring = false;
+        }
+        this.lastPopup = this.host.popup?.() ?? null;
+    }
+    seen() {
+        if (this.restoring)
+            return;
+        const address = this.host.address();
+        if (!address)
+            return;
+        const t = this.nav.trail, here = t.here.address;
+        const pop = this.host.popup?.() ?? null;
+        if (pop !== this.lastPopup) {
+            if (pop && !this.lastPopup)
+                this.nav.openPopup(pop);
+            else if (!pop && this.lastPopup)
+                this.nav.closedPopup();
+            this.lastPopup = pop;
+        }
+        const flowHere = t.here.flow, flowNew = this.host.flowOf?.(address) ?? null;
+        if (address === here) {
+            this.copies.set(address, this.host.snapshot());
+            return;
+        }
+        if (flowHere && flowNew !== flowHere && this.R.done_replaces.includes(flowHere) && t.flowStart(flowHere) <= t.index && this.isEnd(address)) {
+            this.copies.set(address, this.host.snapshot());
+            this.nav.complete(flowHere, address);
+            return;
+        }
+        this.copies.set(address, this.host.snapshot());
+        this.nav.go(flowNew ? "step" : "page", address, {}, flowNew ?? undefined);
+    }
+    isEnd(address) { return !this.nav.trail.entries.slice(0, this.nav.trail.index).some((e) => e.address === address); }
+    back() { this.nav.back(); }
+    forward() { this.nav.forward(); }
+    canBack() { return this.nav.trail.canBack(); }
+    canForward() { return this.nav.trail.canForward(); }
+    clear(reason) { const a = this.host.address() || "/"; this.copies.clear(); this.copies.set(a, this.host.snapshot()); this.nav.clear(reason, a); }
+}
+function wireSystemBack(el, onBack) {
+    let from = null;
+    el.addEventListener("pointerdown", (e) => {
+        const r = el.getBoundingClientRect();
+        const edge = e.clientX - r.left < 18 || r.right - e.clientX < 18;
+        from = edge ? { x: e.clientX, y: e.clientY, edge } : null;
+    });
+    el.addEventListener("pointerup", (e) => {
+        if (!from)
+            return;
+        const dx = Math.abs(e.clientX - from.x), dy = Math.abs(e.clientY - from.y);
+        from = null;
+        if (dx > 56 && dy < 40)
+            onBack();
+    });
+    el.addEventListener("pointercancel", () => { from = null; });
+}
+function wireBrowserBar(doc, ways) {
+    doc.addEventListener("click", (e) => {
+        const b = e.target?.closest?.("button[data-hist]");
+        if (!b || b.disabled)
+            return;
+        const w = b.dataset["hist"];
+        if (w === "back")
+            ways.back();
+        else if (w === "forward")
+            ways.forward();
+        else
+            ways.reload();
+    });
+    return () => {
+        const set = (id, on) => { const el = doc.getElementById(id); if (el)
+            el.disabled = !on; };
+        set("hBack", ways.canBack());
+        set("hFwd", ways.canForward());
+        set("hReload", true);
+    };
+}
+
 // ---- web/emulators/browser-frame/app.js
+
+
 
 
 
@@ -4712,6 +5248,8 @@ function draw() {
         WAIT.setFirstOpen(FIRST.on); // PLACEHOLDER UPDATE 83: the page waits well on a first open
     newsWire(d);
     WAIT.apply(d, { t, online: () => S.link !== "offline", redraw: draw, retryAct: PAGE_RETRY, retryClass: "ph-retry" });
+    TRAIL?.seen();
+    BAR?.();
 }
 function drawOverlay() {
     const box = document.getElementById("ovl");
@@ -5176,7 +5714,27 @@ function init() {
     }, 1000);
     $("#urgent").addEventListener("click", () => urgent());
     draw();
+    startTrail();
     drawLog();
+}
+const PLACE_KEYS = ["screen", "side"];
+let TRAIL = null;
+let BAR = null;
+const FLOWS = { "/sell": "payment" };
+function startTrail() {
+    TRAIL = new ScreenTrail(HISTORY_RULES, {
+        address: () => screenPath(),
+        snapshot: () => Object.fromEntries(PLACE_KEYS.map((k) => [k, S[k]])),
+        restore: (c) => { Object.assign(S, c); S.overlay = null; draw(); },
+        view: () => ({ scroll: document.getElementById("main")?.scrollTop ?? 0 }),
+        putView: (v) => { requestAnimationFrame(() => { const m = document.getElementById("main"); if (m)
+            m.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; }); },
+        flowOf: (a) => FLOWS[a.split("?")[0] ?? a] ?? null,
+        popup: () => S.overlay,
+        closePopup: () => { S.overlay = null; draw(); },
+    }, { device: S.size === "phone" ? "phone" : S.size === "tablet" ? "tablet" : "computer", keys: true });
+    BAR = wireBrowserBar(document, { back: () => TRAIL?.back(), forward: () => TRAIL?.forward(), reload: () => draw(), canBack: () => TRAIL?.canBack() ?? false, canForward: () => TRAIL?.canForward() ?? false });
+    BAR();
 }
 init();
 watchNames(document.body, () => t);

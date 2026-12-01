@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "abb194ae7c5bbaea0b4f86fa651349426ab507c8103ea07a5cd815406b11e8e0",
+ "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
  "texts": {
   "academy": "الأكاديمية",
   "academy_hint": "تُفتح دورة قصيرة بجانب الشاشة التي تشرحها.",
@@ -238,6 +238,7 @@
   "key_left": "يسار",
   "key_ok": "موافق",
   "key_recall": "استرجاع",
+  "key_reload": "إعادة التحميل",
   "key_right": "يمين",
   "key_up": "أعلى",
   "key_up_level": "مستوى واحد للأعلى",

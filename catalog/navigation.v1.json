@@ -692,6 +692,7 @@
    "vote",
    "signature",
    "sign_up",
+   "sign_in",
    "recovery",
    "exchange",
    "booking"

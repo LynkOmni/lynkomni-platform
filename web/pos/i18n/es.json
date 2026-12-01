@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "abb194ae7c5bbaea0b4f86fa651349426ab507c8103ea07a5cd815406b11e8e0",
+ "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
  "texts": {
   "academy": "Academia",
   "academy_hint": "Un curso corto se abre junto a la pantalla que explica.",
@@ -238,6 +238,7 @@
   "key_left": "Izquierda",
   "key_ok": "OK",
   "key_recall": "Recuperar",
+  "key_reload": "Recargar",
   "key_right": "Derecha",
   "key_up": "Arriba",
   "key_up_level": "Subir un nivel",

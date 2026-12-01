@@ -1,0 +1,10 @@
+/* The browser bar's Back, Forward and Reload in every emulator that draws a browser (NAVIGATION UPDATE 102.13); included with ts/src/history.ts. */
+.navbtns { display: inline-flex; gap: 2px; flex: none; }
+.navb { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 7px; border: 0; border-radius: var(--radius-pill); background: none; color: inherit; cursor: pointer; }
+.navb .ic { width: 18px; height: 18px; }
+.navb:hover:not(:disabled) { background: color-mix(in srgb, currentColor 14%, transparent); }   /* a tint of the bar's own text colour: right on a dark browser bar and on a light one */
+.navb:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.navb:disabled { opacity: .4; cursor: default; }
+.navb.fwd svg, .chrome:dir(rtl) .navb:not(.fwd) svg { transform: scaleX(-1); }
+.chrome:dir(rtl) .navb.fwd svg { transform: none; }
+.win[data-device="phone"] .navb, .device.phone .navb { width: 28px; height: 28px; padding: 6px; }

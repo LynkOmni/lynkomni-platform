@@ -379,3 +379,121 @@ export class HashWindow implements WindowLike {
   }
   addEventListener(type: string, fn: (e: never) => void): void { this.win.addEventListener(type, fn as unknown as EventListener); }
 }
+
+/** What a screen-based emulator gives ScreenTrail: where it is now, a copy of the state that makes that place, and how to put
+ *  a copy back. The emulator keeps changing its own state the way it always has; ScreenTrail watches after each draw. */
+export interface ScreenHost<T> {
+  /** The address of the place on screen now (from the address map); "" for a place that is not a page (a lock, a splash). */
+  address(): string;
+  /** A copy of the state that makes this place (screen, tab, open record, overlay); never a secret, a PIN or typed codes. */
+  snapshot(): T;
+  /** Put a copy back and draw it. */
+  restore(copy: T, how: "back" | "forward" | "up" | "go"): void;
+  /** The view to keep for Back (scroll and focus); optional. */
+  view?(): ViewState;
+  /** Put the kept view back after restore. */
+  putView?(v: ViewState): void;
+  /** The flow this address belongs to (payment, sign_up, ...) so its steps leave history when done. */
+  flowOf?(address: string): string | null;
+  /** The pop-up, sheet or menu open now, if any; Back closes it first on phones. */
+  popup?(): string | null;
+  closePopup?(): void;
+  leaving?(): { screen: string | null; dirty: boolean };
+  ask?(q: Ask): Promise<string>;
+}
+
+/** Moves a screen-based emulator onto the shared history part (NAVIGATION UPDATE 102): call seen() at the end of every draw.
+ *  A new address is a new step, the same address with another view replaces it, a finished flow takes its steps out,
+ *  and Back or Forward put the earlier copy of the state back. */
+export class ScreenTrail<T> {
+  readonly nav: BrowserTrail;
+  private copies = new Map<string, T>();
+  private restoring = false;
+  private lastPopup: string | null = null;
+
+  constructor(readonly R: HistoryRules, readonly host: ScreenHost<T>, opts: { win?: WindowLike; device?: Device; keys?: boolean } = {}) {
+    const start = host.address() || "/";
+    this.copies.set(start, host.snapshot());
+    this.nav = new BrowserTrail(R, opts.win ?? new MemoryWindow(start), {
+      show: (address, state, how) => this.show(address, state, how),
+      view: () => host.view?.() ?? {},
+      leaving: host.leaving ? () => host.leaving!() : undefined,
+      ask: host.ask ? (q) => host.ask!(q) : undefined,
+      closePopup: () => { this.restoring = true; try { host.closePopup?.(); } finally { this.restoring = false; } this.lastPopup = null; },
+    }, { device: opts.device ?? "phone", keys: opts.keys ?? true });
+    this.nav.trail.here.flow = host.flowOf?.(start) ?? null;   // a first screen inside a flow (sign-in) leaves history when it is done
+  }
+
+  private show(address: string, state: ViewState, how: "back" | "forward" | "up" | "go"): void {
+    const copy = this.copies.get(address);
+    if (copy === undefined) return;
+    this.restoring = true;
+    try { this.host.restore(structuredClone(copy), how); this.host.putView?.(state); } finally { this.restoring = false; }
+    this.lastPopup = this.host.popup?.() ?? null;
+  }
+
+  /** Call at the end of every draw. */
+  seen(): void {
+    if (this.restoring) return;
+    const address = this.host.address();
+    if (!address) return;
+    const t = this.nav.trail, here = t.here.address;
+    const pop = this.host.popup?.() ?? null;
+    if (pop !== this.lastPopup) {
+      if (pop && !this.lastPopup) this.nav.openPopup(pop);
+      else if (!pop && this.lastPopup) this.nav.closedPopup();
+      this.lastPopup = pop;
+    }
+    const flowHere = t.here.flow, flowNew = this.host.flowOf?.(address) ?? null;
+    if (address === here) { this.copies.set(address, this.host.snapshot()); return; }
+    if (flowHere && flowNew !== flowHere && this.R.done_replaces.includes(flowHere) && t.flowStart(flowHere) <= t.index && this.isEnd(address)) {
+      this.copies.set(address, this.host.snapshot());
+      this.nav.complete(flowHere, address);
+      return;
+    }
+    this.copies.set(address, this.host.snapshot());
+    this.nav.go(flowNew ? "step" : "page", address, {}, flowNew ?? undefined);
+  }
+  /** A flow ends when the person lands on its result (a receipt, a done page, home), not when they step back out of it. */
+  private isEnd(address: string): boolean { return !this.nav.trail.entries.slice(0, this.nav.trail.index).some((e) => e.address === address); }
+
+  back(): void { this.nav.back(); }
+  forward(): void { this.nav.forward(); }
+  canBack(): boolean { return this.nav.trail.canBack(); }
+  canForward(): boolean { return this.nav.trail.canForward(); }
+  /** Sign-out, Lock everything, a staff Lock, the end of a visit: nothing behind is left to go back to. */
+  clear(reason: string): void { const a = this.host.address() || "/"; this.copies.clear(); this.copies.set(a, this.host.snapshot()); this.nav.clear(reason, a); }
+}
+
+/** The phone's own Back gesture on an emulated phone screen: a swipe in from either side edge goes back, like the
+ *  system gesture on a real phone. Always also reachable by Alt with the Left arrow and the panel's Back. */
+export function wireSystemBack(el: HTMLElement, onBack: () => void): void {
+  let from: { x: number; y: number; edge: boolean } | null = null;
+  el.addEventListener("pointerdown", (e) => {
+    const r = el.getBoundingClientRect();
+    const edge = e.clientX - r.left < 18 || r.right - e.clientX < 18;
+    from = edge ? { x: e.clientX, y: e.clientY, edge } : null;
+  });
+  el.addEventListener("pointerup", (e) => {
+    if (!from) return;
+    const dx = Math.abs(e.clientX - from.x), dy = Math.abs(e.clientY - from.y);
+    from = null;
+    if (dx > 56 && dy < 40) onBack();
+  });
+  el.addEventListener("pointercancel", () => { from = null; });
+}
+
+/** The browser bar's Back, Forward and Reload buttons drawn in an emulator's browser frame (ids hBack, hFwd, hReload): wires
+ *  their clicks and returns update(), which greys out what cannot be done; call it after every draw. */
+export function wireBrowserBar(doc: Document, ways: { back: () => void; forward: () => void; reload: () => void; canBack: () => boolean; canForward: () => boolean }): () => void {
+  doc.addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement | null)?.closest?.<HTMLButtonElement>("button[data-hist]");
+    if (!b || b.disabled) return;
+    const w = b.dataset["hist"];
+    if (w === "back") ways.back(); else if (w === "forward") ways.forward(); else ways.reload();
+  });
+  return () => {
+    const set = (id: string, on: boolean) => { const el = doc.getElementById(id) as HTMLButtonElement | null; if (el) el.disabled = !on; };
+    set("hBack", ways.canBack()); set("hFwd", ways.canForward()); set("hReload", true);
+  };
+}

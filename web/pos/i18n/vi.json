@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "abb194ae7c5bbaea0b4f86fa651349426ab507c8103ea07a5cd815406b11e8e0",
+ "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
  "texts": {
   "academy": "Học viện",
   "academy_hint": "Một khóa học ngắn mở ra bên cạnh màn hình mà nó hướng dẫn.",
@@ -238,6 +238,7 @@
   "key_left": "Trái",
   "key_ok": "OK",
   "key_recall": "Gọi lại",
+  "key_reload": "Tải lại",
   "key_right": "Phải",
   "key_up": "Lên",
   "key_up_level": "Lên một cấp",

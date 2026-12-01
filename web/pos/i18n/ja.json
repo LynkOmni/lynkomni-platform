@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "abb194ae7c5bbaea0b4f86fa651349426ab507c8103ea07a5cd815406b11e8e0",
+ "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
  "texts": {
   "academy": "アカデミー",
   "academy_hint": "短いレッスンが、その内容を説明する画面の横に開きます。",
@@ -238,6 +238,7 @@
   "key_left": "左",
   "key_ok": "了解",
   "key_recall": "呼び戻し",
+  "key_reload": "再読み込み",
   "key_right": "右",
   "key_up": "上",
   "key_up_level": "1 つ上の階層へ",
