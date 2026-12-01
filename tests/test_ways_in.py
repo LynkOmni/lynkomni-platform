@@ -17,7 +17,7 @@ class Register(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr or r.stdout)
 
     def test_the_rules_the_owner_agreed(self):
-        self.assertEqual(WI.SIGN_UP["steps"], ["country", "username", "age", "legal_name", "email", "email_code", "phone", "phone_code", "passkey", "recovery"])
+        self.assertEqual(WI.SIGN_UP["steps"], ["country", "username", "age", "legal_name", "display_name", "email", "email_code", "phone", "phone_code", "passkey", "recovery"])
         self.assertTrue(WI.SIGN_UP["online_only"]); self.assertFalse(WI.SIGN_UP["temporary_offline_account"])
         self.assertEqual(WI.SIGN_UP["needs"], ["email", "phone"])
         self.assertFalse(WI.SIGN_UP["abuse"]["picture_puzzles"])

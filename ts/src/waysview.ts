@@ -8,7 +8,7 @@
  *  ways, strongest first, and an extra check for a new or unusual sign-in; the hub offers only the ways the person has, with their
  *  waits; never a password, questions, a text, email or call alone, or support finishing it; one Cancel on every old device. */
 import { WAYS_IN } from "./waysin.generated.js";
-import { signUpNext, ageCheck, ageBlocked, legalNameProblem, signInWays, extraChecks, recoveryWays, backupCodesLeftNote, checkup, contactsProblem,
+import { signUpNext, ageCheck, ageBlocked, legalNameProblem, displayNameProblem, displayNameStart, displayNameTidy, signInWays, extraChecks, recoveryWays, backupCodesLeftNote, checkup, contactsProblem,
   antiPhishingProblem, sessionHours, restrictedAfterRecovery, ownerCheckMethod, ownerCheckOutcome } from "./waysin.js";
 import { noticeHtml } from "./errorbox.js";
 import { asciiDigits } from "./codefield.js";
@@ -27,7 +27,7 @@ export interface WaysLook {
 }
 export interface WaysState {
   now: number; online: boolean; has: string[]; strongest: boolean; minAge: number;
-  su: { done: string[]; birth: { d: string; m: string; y: string }; ageOk: boolean; ageWrong: boolean; ageConfirm: boolean; ageRefusedAt: number | null; ageClearedAt: number | null; ageId: "none" | "sent"; legal: string; tried: boolean; username: string; codes: string[]; recovery: string; device: number; network: number };
+  su: { done: string[]; birth: { d: string; m: string; y: string }; ageOk: boolean; ageWrong: boolean; ageConfirm: boolean; ageRefusedAt: number | null; ageClearedAt: number | null; ageId: "none" | "sent"; legal: string; tried: boolean; display: string | null; latin: string; dtried: boolean; username: string; codes: string[]; recovery: string; device: number; network: number };
   si: { via: "email" | "username" | "phone" | null; who: string; step: "who" | "ways" | "extra" | "done"; unusual: string[]; remember: boolean; qr: boolean; numbers: number };
   rc: { problem: string | null; way: string | null; started: number | null; readyAt: number | null; cancelled: boolean; done: number | null; locked: boolean; blocked: boolean };
   sec: { left: number; shown: string[] | null; auth: "off" | "setup" | "on"; authKey: string; keys: number; contacts: string[]; word: string; wordSaved: boolean;
@@ -44,7 +44,7 @@ export function waysStart(now: number, random: (n: number) => number): WaysState
   const codes = Array.from({ length: WAYS_IN.backup_codes.count }, code);
   return {
     now, online: true, has: ["passkey", "other_device", "email_code", "text_code", "backup_code", "recovery_code", "email_and_phone", "id_check"], strongest: false, minAge: 18,
-    su: { done: [], birth: { d: "", m: "", y: "" }, ageOk: false, ageWrong: false, ageConfirm: false, ageRefusedAt: null, ageClearedAt: null, ageId: "none", legal: "", tried: false, username: "", codes, recovery: `${code()}-${code()}`, device: 0, network: 0 },
+    su: { done: [], birth: { d: "", m: "", y: "" }, ageOk: false, ageWrong: false, ageConfirm: false, ageRefusedAt: null, ageClearedAt: null, ageId: "none", legal: "", tried: false, display: null, latin: "", dtried: false, username: "", codes, recovery: `${code()}-${code()}`, device: 0, network: 0 },
     si: { via: null, who: "", step: "who", unusual: [], remember: true, qr: false, numbers: 10 + random(90) },
     rc: { problem: null, way: null, started: null, readyAt: null, cancelled: false, done: null, locked: false, blocked: false },
     sec: { left: WAYS_IN.backup_codes.count, shown: null, auth: "off", authKey: "", keys: 0, contacts: [], word: "", wordSaved: false, lock: [], old: ["Old tablet"], activity: [], appLock: false, privacy: false, basic: false, reach: true },
@@ -127,6 +127,21 @@ export function signUpHtml(look: WaysLook, st: WaysState): string {
       body = `<div class="wy-field"><label for="wyLegal">${wyEsc(t("wy_legal_label"))}</label><input class="text" id="wyLegal" data-in="wy:legal" autocomplete="name" value="${wyEsc(st.su.legal)}" placeholder="${wyEsc(t("hint_name"))}" aria-describedby="wyLegal-msg"></div>`
         + (why ? noticeHtml(t, { level: "error", text: t(`wy_legal_${why}`), field: "wyLegal", how: t("fd_type_again") }) : "")
         + `<p class="wy-note">${wyEsc(t("wy_legal_note"))}</p>${next()}`; break;
+    }
+    case "display_name": {
+      // REAL NAME UPDATE 103: the name everyone else sees, always with the @username; the box starts with the given name
+      const name = st.su.display ?? displayNameStart(st.su.legal);
+      const why = st.su.dtried ? displayNameProblem(name) : null;
+      const latinWhy = st.su.dtried && st.su.latin.trim() ? displayNameProblem(st.su.latin) : null;
+      const shown = displayNameTidy(name);
+      const notLatin = /[^\p{Script=Latin}\p{N}\p{P}\p{Zs}]/u.test(shown);
+      body = `<div class="wy-field"><label for="wyDisplay">${wyEsc(t("wy_display_label"))}</label><input class="text" id="wyDisplay" data-in="wy:display" autocomplete="nickname" maxlength="60" value="${wyEsc(name)}" placeholder="${wyEsc(t("hint_name"))}" aria-describedby="wyDisplay-msg"></div>`
+        + (why ? noticeHtml(t, { level: "error", text: t(`wy_display_${why}`), field: "wyDisplay", how: t("fd_type_again") }) : "")
+        + (notLatin || st.su.latin ? `<div class="wy-field"><label for="wyLatin">${wyEsc(t("wy_display_latin_label"))}</label><input class="text" id="wyLatin" data-in="wy:latin" maxlength="60" value="${wyEsc(st.su.latin)}" placeholder="${wyEsc(t("hint_name"))}" aria-describedby="wyLatin-msg"></div>`
+          + (latinWhy ? noticeHtml(t, { level: "error", text: t(`wy_display_${latinWhy}`), field: "wyLatin", how: t("fd_type_again") }) : "")
+          + `<p class="wy-note">${wyEsc(t("wy_display_latin_note"))}</p>` : "")
+        + (shown ? `<p class="wy-preview" data-names="off"><span>${wyEsc(t("wy_display_preview"))}</span> <b dir="auto">${wyEsc(shown)}</b> <span class="wy-handle" dir="ltr">@${wyEsc(st.su.username || HANDLE_HINT.user)}</span></p>` : "")
+        + `<p class="wy-note">${wyEsc(t("wy_display_note"))}</p>${next()}`; break;
     }
     case "email": body = `${look.emailField("wyEmail", t("wy_step_email"))}<p class="wy-note">${wyEsc(t("wy_email_note"))}</p>${next(true, ' data-needs-email="wyEmail" data-wait')}`; break;
     case "email_code": body = `${look.codeField("wyEmailCode", t("wy_step_email_code"))}<p class="wy-note">${wyEsc(t("wy_code_note"))}</p>${next(true, " data-wait")}`; break;
@@ -299,6 +314,10 @@ export function waysAct(st: WaysState, act: string, random: (n: number) => numbe
     }
     if (verb === "next" && arg) {
       if (arg === "legal_name") { st.su.tried = true; if (legalNameProblem(st.su.legal)) return {}; }
+      if (arg === "display_name") {
+        st.su.dtried = true; st.su.display = st.su.display ?? displayNameStart(st.su.legal);
+        if (displayNameProblem(st.su.display) || (st.su.latin.trim() && displayNameProblem(st.su.latin))) return {};
+      }
       if (arg === "age" && !st.su.ageOk) {
         if (ageBlocked(st.su.ageRefusedAt, st.su.ageClearedAt)) return {};
         if (st.su.ageConfirm) return {};
@@ -396,6 +415,8 @@ export function waysInput(st: WaysState, field: string, value: string, checked: 
     st.su.birth[k] = asciiDigits(value).replace(/[^0-9]/g, "").slice(0, k === "y" ? 4 : 2); st.su.ageWrong = false;
   }
   else if (f === "legal") { st.su.legal = value; st.su.tried = false; }
+  else if (f === "display") { st.su.display = value; st.su.dtried = false; }
+  else if (f === "latin") { st.su.latin = value; st.su.dtried = false; }
   else if (f === "username") st.su.username = value.trim().replace(/^@/, "").toLowerCase().slice(0, 30);
   else if (f === "who") st.si.who = value;
   else if (f === "remember") st.si.remember = checked;

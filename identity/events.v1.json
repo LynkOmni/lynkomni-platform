@@ -724,6 +724,28 @@
     "by"
    ],
    "note": "The person or the contact ended it"
+  },
+  "DisplayNameChanged": {
+   "payload": [
+    "lynkid"
+   ],
+   "note": "REAL NAME UPDATE 103: the display name was changed (the first one is chosen at sign-up, before AccountCreated); the name itself is never in an event"
+  },
+  "LegalNameUseTold": {
+   "payload": [
+    "lynkid",
+    "use",
+    "receiver"
+   ],
+   "note": "REAL NAME UPDATE 103: the person was told before their legal name goes to a receiver for a registered use"
+  },
+  "LegalNameShared": {
+   "payload": [
+    "lynkid",
+    "use",
+    "receiver"
+   ],
+   "note": "REAL NAME UPDATE 103: the legal name went to a receiver through the gate, for a registered use; listed in Where your legal name went; the name itself is never in an event"
   }
  }
 }

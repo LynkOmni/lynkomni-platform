@@ -76,6 +76,9 @@ class Account:
         create table if not exists acct_holds(ref text primary key, person text, kind text, since real, cleared real, how text);
         create table if not exists acct_requests(id text primary key, person text, opened real, due real, ready real, expires real);
         create table if not exists acct_apps(application_id text primary key, person text, lodoc text, country text, steps text, status text, gateway_ref text, lynkoid text);
+        create table if not exists acct_display_names(person text, name text, latin text, at real, first int);
+        create table if not exists acct_legal_told(person text, use text, receiver text, at real);
+        create table if not exists acct_legal_went(person text, use text, receiver text, at real);
         create table if not exists acct_standing(losub text primary key, person text, merchant text, cap_minor int, currency text, provider text, approved real, revoked real, uses int);""")
         from identity.arrive_safe import ArriveSafe
         s.safe = ArriveSafe(s)          # Arrive Safe and Collect Pass (NEW UPDATE 1, build section 2)
@@ -181,7 +184,86 @@ class Account:
         why = ways_in.legal_name_problem(legal_name)
         if why: raise ValueError(f"legal name: {why}")
         s.db.execute("update acct_signup set legal_ref=? where person=?", (legal_ref, person)); s.db.commit()
-        return {"next": "email"}
+        return {"next": "display_name", "start": ways_in.display_name_start(legal_name)}   # the display name box starts with the given name
+
+    # ---- display names and the legal name's gate (REAL NAME UPDATE, blueprint 103) --------------------------------------
+    def set_display_name(s, person, name, latin=None, now=None, checked=()):
+        """The name everyone else sees, always with the @username: kept exactly as typed (any script, never translated), with
+        an optional Latin spelling. The first one is chosen at sign-up; after that at most changes.max changes in
+        changes.window_days. checked: display names of identity-checked accounts, which nobody else may copy."""
+        from core import ways_in
+        t = _now(now)
+        why = ways_in.display_name_problem(name, checked)
+        if why: raise ValueError(f"display name: {why}")
+        if latin and ways_in.display_name_problem(latin, checked) not in (None,):
+            raise ValueError("display name: the Latin spelling follows the same rules")
+        rows = s.db.execute("select at, first from acct_display_names where person=? order by at", (person,)).fetchall()
+        first = not rows
+        if not first and not ways_in.display_change_allowed([r[0] for r in rows if not r[1]], t):
+            raise PermissionError("display name: changed too often; try again later")
+        s.db.execute("insert into acct_display_names values(?,?,?,?,?)", (person, ways_in.display_name_tidy(name), ways_in.display_name_tidy(latin) or None, t, int(first)))
+        s.db.commit()
+        if not first: s.emit(person, "DisplayNameChanged", {"lynkid": s._lynkid(person)}, now)   # the first one is part of AccountCreated
+        return {"next": "email"} if first else {"ok": True}
+    def display_name(s, person, now=None):
+        """What others see: the name, its Latin spelling if given, and the earlier name for a while after a change."""
+        from core import ways_in
+        rows = s.db.execute("select name, latin, at from acct_display_names where person=? order by at", (person,)).fetchall()
+        if not rows: return None
+        return {"name": rows[-1][0], "latin": rows[-1][1], "was_called": ways_in.was_called([(r[0], r[2]) for r in rows], _now(now))}
+    def past_display_names(s, person, now=None):
+        """Earlier display names, kept old_names_kept_days for safety reviews (staff tools, section 12), never shown publicly."""
+        from core import ways_in
+        keep = ways_in.DISPLAY["old_names_kept_days"] * 86400
+        rows = s.db.execute("select name, at from acct_display_names where person=? order by at", (person,)).fetchall()
+        return [{"name": n, "until": rows[i + 1][1]} for i, (n, _a) in enumerate(rows[:-1]) if _now(now) - rows[i + 1][1] < keep]
+    def fix_legal_name(s, person, legal_name, legal_ref, now=None):
+        """A typo in the legal name is fixed by the person within typo_fix_days of sign-up; later only the licensed partner's
+        ID check or the company registry check changes it, never support or LynkAssist."""
+        from core import ways_in
+        su = s.db.execute("select at from acct_signup where person=?", (person,)).fetchone()
+        if not su or _now(now) - (su[0] or 0) > ways_in.SIGN_UP["legal_name"]["change"]["typo_fix_days"] * 86400:
+            raise PermissionError("the legal name now changes only through the partner's ID check or the company registry check")
+        why = ways_in.legal_name_problem(legal_name)
+        if why: raise ValueError(f"legal name: {why}")
+        s.db.execute("update acct_signup set legal_ref=? where person=?", (legal_ref, person)); s.db.commit()
+        return {"ok": True}
+    def tell_legal_name_use(s, person, use, receiver, now=None):
+        """Before the legal name goes anywhere the person is told who receives it and why (a registered use only)."""
+        from core import ways_in
+        u = ways_in.legal_name_use(use)
+        if not u: raise PermissionError(f"{use!r} is not a registered use of the legal name (catalog/ways-in.v1.json legal_name_uses)")
+        s.db.execute("insert into acct_legal_told values(?,?,?,?)", (person, use, receiver, _now(now))); s.db.commit()
+        s.emit(person, "LegalNameUseTold", {"lynkid": s._lynkid(person), "use": use, "receiver": u["receiver"]}, now)
+        return {"use": use, "receiver": u["receiver"], "reason": u["reason"]}
+    def _legal_gate(s, person, use, receiver, now=None):
+        from core import ways_in
+        u = ways_in.legal_name_use(use)
+        if not u: raise PermissionError(f"{use!r} is not a registered use of the legal name")
+        if not s.db.execute("select 1 from acct_legal_told where person=? and use=? and receiver=?", (person, use, receiver)).fetchone():
+            raise PermissionError("tell the person first who receives their legal name and why (tell_legal_name_use)")
+        r = s.db.execute("select legal_ref from acct_signup where person=?", (person,)).fetchone()
+        if not r or not r[0]: raise ValueError("the account has no legal name")
+        s.db.execute("insert into acct_legal_went values(?,?,?,?)", (person, use, receiver, _now(now))); s.db.commit()
+        s.emit(person, "LegalNameShared", {"lynkid": s._lynkid(person), "use": use, "receiver": u["receiver"]}, now)
+        return r[0]
+    def legal_name_ref_for(s, person, use, receiver, now=None):
+        """The gate, for a partner that reads the vault itself: the vault reference, only for a registered use the person was
+        told about first; every pass is listed in Where your legal name went."""
+        return s._legal_gate(person, use, receiver, now)
+    def share_legal_name_ref(s, person, use, receiver, now=None):
+        """For a service the person has just agreed to (joining as staff, a checked signature, a roll they join): tell them
+        who receives the legal name and why, then pass the vault reference through the gate."""
+        s.tell_legal_name_use(person, use, receiver, now)
+        return s._legal_gate(person, use, receiver, now)
+    def legal_name_for(s, person, use, receiver, now=None):
+        """The gate: the legal name itself, only for a registered use the person was told about first."""
+        return s.p.vault.get(s._legal_gate(person, use, receiver, now))
+    def legal_name_went(s, person):
+        """Where your legal name went: every receiver, the use and when (the account site's Your names page, section 7)."""
+        from core import ways_in
+        return [{"use": u, "receiver": ways_in.legal_name_use(u)["receiver"], "at": at} for u, _r, at in
+                s.db.execute("select use, receiver, at from acct_legal_went where person=? order by at", (person,))]
     def send_contact_code(s, person, now=None, kind="email"):
         """SANDBOX: the code is returned so tests run offline. Production sends it by SMS or email and never returns it.
         Email and phone each get their own code. A code lasts 5 minutes; asking again waits a little longer each time and at
@@ -211,6 +293,8 @@ class Account:
         su = s.db.execute("select legal_ref from acct_signup where person=?", (person,)).fetchone()
         if not row or not row[0]: raise PermissionError("confirm the email and the phone number first, each with its own code")
         if not su or not su[0]: raise PermissionError("give the legal name as on your ID document first")
+        if not s.db.execute("select 1 from acct_display_names where person=?", (person,)).fetchone():
+            raise PermissionError("choose the display name others will see first")
         if not (phone_ref and email_ref): raise ValueError("an account needs both an email and a phone number")
         # one person, one contact (section 4C point 1): a personal email or phone number belongs to one personal account at a time
         for col, ref in (("phone", phone_ref), ("email", email_ref)):

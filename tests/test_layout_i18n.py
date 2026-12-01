@@ -323,7 +323,9 @@ class AccountLayout(DarkPass, unittest.TestCase):
         pg.fill("#wyUser", "..bad"); check("signup username error"); pg.fill("#wyUser", "grace.k"); pg.click('[data-act="wy:su:next:username"]')
         check("signup age"); pass_age(pg); check("signup legal name")
         pg.fill("#wyLegal", "R2D2"); pg.click('[data-act="wy:su:next:legal_name"]'); check("signup legal name error")
-        pg.fill("#wyLegal", "Grace Uwase"); pg.click('[data-act="wy:su:next:legal_name"]'); check("signup email")
+        pg.fill("#wyLegal", "Grace Uwase"); pg.click('[data-act="wy:su:next:legal_name"]'); check("signup display name")
+        pg.fill("#wyDisplay", "Grace 0788 123 456"); pg.click('[data-act="wy:su:next:display_name"]'); check("signup display name error")
+        pg.fill("#wyDisplay", "Grace"); pg.click('[data-act="wy:su:next:display_name"]'); check("signup email")
         for stp in ("email", "email_code", "phone", "phone_code"):
             pg.evaluate("s => document.querySelector(`[data-act=\"wy:su:next:${s}\"]`).removeAttribute('disabled')", stp)
             pg.click(f'[data-act="wy:su:next:{stp}"]'); check(f"signup after {stp}")

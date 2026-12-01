@@ -656,6 +656,299 @@
   }
  ],
  "description": "Sign-up, sign-in, protections, recovery and resets (section 4C points 3 and 5). core/ways_in.py is the reference.",
+ "display_change": [
+  {
+   "a": [
+    [],
+    0
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    [
+     0,
+     1,
+     2
+    ],
+    10
+   ],
+   "expect": false
+  },
+  {
+   "a": [
+    [
+     0,
+     1,
+     2
+    ],
+    2592000
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    [
+     0,
+     1
+    ],
+    10
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    2678400
+   ],
+   "expect": true
+  }
+ ],
+ "display_name": [
+  {
+   "a": [
+    "Ama",
+    []
+   ],
+   "expect": null,
+   "tidy": "Ama"
+  },
+  {
+   "a": [
+    "",
+    []
+   ],
+   "expect": "empty",
+   "tidy": ""
+  },
+  {
+   "a": [
+    "   ",
+    []
+   ],
+   "expect": "empty",
+   "tidy": ""
+  },
+  {
+   "a": [
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    []
+   ],
+   "expect": null,
+   "tidy": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "a": [
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    []
+   ],
+   "expect": "too_long",
+   "tidy": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "a": [
+    "Call 0788123456",
+    []
+   ],
+   "expect": "contact",
+   "tidy": "Call 0788123456"
+  },
+  {
+   "a": [
+    "ama@example.com",
+    []
+   ],
+   "expect": "contact",
+   "tidy": "ama@example.com"
+  },
+  {
+   "a": [
+    "Ama shop.com",
+    []
+   ],
+   "expect": "contact",
+   "tidy": "Ama shop.com"
+  },
+  {
+   "a": [
+    "www.ama",
+    []
+   ],
+   "expect": "contact",
+   "tidy": "www.ama"
+  },
+  {
+   "a": [
+    "🙂🙂",
+    []
+   ],
+   "expect": "emoji_only",
+   "tidy": "🙂🙂"
+  },
+  {
+   "a": [
+    "🙂 Ama",
+    []
+   ],
+   "expect": null,
+   "tidy": "🙂 Ama"
+  },
+  {
+   "a": [
+    "LynkOmni Support",
+    []
+   ],
+   "expect": "reserved",
+   "tidy": "LynkOmni Support"
+  },
+  {
+   "a": [
+    "Lynk0mni",
+    []
+   ],
+   "expect": "reserved",
+   "tidy": "Lynk0mni"
+  },
+  {
+   "a": [
+    "Joy Shop",
+    []
+   ],
+   "expect": null,
+   "tidy": "Joy Shop"
+  },
+  {
+   "a": [
+    "Shop",
+    []
+   ],
+   "expect": "reserved",
+   "tidy": "Shop"
+  },
+  {
+   "a": [
+    "MTN",
+    []
+   ],
+   "expect": "reserved",
+   "tidy": "MTN"
+  },
+  {
+   "a": [
+    "Grace LynkPOS",
+    []
+   ],
+   "expect": "reserved",
+   "tidy": "Grace LynkPOS"
+  },
+  {
+   "a": [
+    "Mama's   Kitchen ",
+    []
+   ],
+   "expect": null,
+   "tidy": "Mama's Kitchen"
+  },
+  {
+   "a": [
+    "Jean-Paul",
+    []
+   ],
+   "expect": null,
+   "tidy": "Jean-Paul"
+  },
+  {
+   "a": [
+    "محمد",
+    []
+   ],
+   "expect": null,
+   "tidy": "محمد"
+  },
+  {
+   "a": [
+    "李华",
+    []
+   ],
+   "expect": null,
+   "tidy": "李华"
+  },
+  {
+   "a": [
+    "हिन्दी",
+    []
+   ],
+   "expect": null,
+   "tidy": "हिन्दी"
+  },
+  {
+   "a": [
+    "Grace",
+    [
+     "grace"
+    ]
+   ],
+   "expect": "copies_checked",
+   "tidy": "Grace"
+  },
+  {
+   "a": [
+    "Grace U",
+    [
+     "Grace"
+    ]
+   ],
+   "expect": null,
+   "tidy": "Grace U"
+  },
+  {
+   "a": [
+    "Room 12",
+    []
+   ],
+   "expect": null,
+   "tidy": "Room 12"
+  },
+  {
+   "a": [
+    "Ama 1234567",
+    []
+   ],
+   "expect": "contact",
+   "tidy": "Ama 1234567"
+  },
+  {
+   "a": [
+    "Ama 123 456 7",
+    []
+   ],
+   "expect": "contact",
+   "tidy": "Ama 123 456 7"
+  }
+ ],
+ "display_start": [
+  {
+   "a": "Ama Kofi Mensah",
+   "expect": "Ama"
+  },
+  {
+   "a": "",
+   "expect": ""
+  },
+  {
+   "a": "  Jean  Claude ",
+   "expect": "Jean"
+  },
+  {
+   "a": "李华",
+   "expect": "李华"
+  }
+ ],
  "extra": [
   {
    "a": [],
@@ -807,6 +1100,43 @@
   {
    "a": "محمد علي",
    "expect": null
+  }
+ ],
+ "legal_uses": [
+  {
+   "a": "phone_owner_check",
+   "expect": {
+    "id": "phone_owner_check",
+    "reason": "law",
+    "receiver": "mobile_network",
+    "section": "4C"
+   }
+  },
+  {
+   "a": "employment",
+   "expect": {
+    "id": "employment",
+    "reason": "law",
+    "receiver": "employer",
+    "section": "4B"
+   }
+  },
+  {
+   "a": "marketing",
+   "expect": null
+  },
+  {
+   "a": "",
+   "expect": null
+  },
+  {
+   "a": "legal_request",
+   "expect": {
+    "id": "legal_request",
+    "reason": "law",
+    "receiver": "authority",
+    "section": "12"
+   }
   }
  ],
  "may_reset": [
@@ -9851,6 +10181,16 @@
     "age",
     "legal_name"
    ],
+   "expect": "display_name"
+  },
+  {
+   "done": [
+    "country",
+    "username",
+    "age",
+    "legal_name",
+    "display_name"
+   ],
    "expect": "email"
   },
   {
@@ -9859,6 +10199,7 @@
     "username",
     "age",
     "legal_name",
+    "display_name",
     "email"
    ],
    "expect": "email_code"
@@ -9869,6 +10210,7 @@
     "username",
     "age",
     "legal_name",
+    "display_name",
     "email",
     "email_code"
    ],
@@ -9880,6 +10222,7 @@
     "username",
     "age",
     "legal_name",
+    "display_name",
     "email",
     "email_code",
     "phone"
@@ -9892,6 +10235,7 @@
     "username",
     "age",
     "legal_name",
+    "display_name",
     "email",
     "email_code",
     "phone",
@@ -9905,6 +10249,7 @@
     "username",
     "age",
     "legal_name",
+    "display_name",
     "email",
     "email_code",
     "phone",
@@ -9919,6 +10264,7 @@
     "username",
     "age",
     "legal_name",
+    "display_name",
     "email",
     "email_code",
     "phone",
@@ -10056,6 +10402,68 @@
   }
  ],
  "version": 1,
+ "was_called": [
+  {
+   "a": [
+    [
+     [
+      "Ama",
+      0
+     ]
+    ],
+    5
+   ],
+   "expect": null
+  },
+  {
+   "a": [
+    [
+     [
+      "Ama",
+      0
+     ],
+     [
+      "Ama K",
+      100
+     ]
+    ],
+    200
+   ],
+   "expect": "Ama"
+  },
+  {
+   "a": [
+    [
+     [
+      "Ama",
+      0
+     ],
+     [
+      "Ama K",
+      100
+     ]
+    ],
+    1209700
+   ],
+   "expect": null
+  },
+  {
+   "a": [
+    [
+     [
+      "Ama",
+      0
+     ],
+     [
+      "Ama",
+      100
+     ]
+    ],
+    200
+   ],
+   "expect": null
+  }
+ ],
  "word": [
   {
    "a": "",

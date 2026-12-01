@@ -2739,7 +2739,9 @@
       "5"
      ],
      "part": "The register in catalog/ways-in.v1.json (display name rules: 1 to 50 characters in any script, kept as typed, reserved words shared with usernames, no address, email or phone number, no emoji-only name, no copy of a checked name, 3 changes in 30 days, was-called note for 14 days, old names kept 1 year; legal_name_uses: every use with its receiver and reason) with Python and TypeScript rules and shared test cases (python3 tools/waysin_vectors.py); the display name step after the legal name on every sign-up screen built in 4C and on the website (the box starts with the given name); the optional Latin spelling; identity/account.py display names and their history; the vault gate that refuses any read of the legal name outside a registered use, with the notice before sharing and the Where your legal name went list; LynkHR, LynkFiles signatures and the LynkVote roll (built earlier) moved onto the gate; the universal rule real_names; words in 38 languages; emulators updated",
-     "done": {}
+     "done": {
+      "5": "v0.145.0"
+     }
     },
     {
      "sections": [

@@ -8,7 +8,7 @@ const rnd = (n: number): number => { seed = (seed * 1103515245 + 12345) % 214748
 const look: WaysLook = { t: (k) => k, icon: () => "", when: (s) => String(s), num: (n) => String(n), btn: { primary: "p", secondary: "s" },
   phoneField: (id) => `<phone id="${id}">`, emailField: (id) => `<email id="${id}">`, codeField: (id) => `<code id="${id}">` };
 
-test("sign-up goes through the ten steps in order, online only, with both codes", () => {
+test("sign-up goes through the eleven steps in order, online only, with both codes", () => {
   const st = waysStart(0, rnd);
   st.online = false;
   assert.ok(/wy_offline_signup/.test(signUpHtml(look, st)));
@@ -44,6 +44,15 @@ test("sign-up goes through the ten steps in order, online only, with both codes"
   waysInput(st, "wy:legal", "R2D2", false); waysAct(st, "wy:su:next:legal_name", rnd);
   assert.ok(/wy_legal_no_digits/.test(signUpHtml(look, st)));
   waysInput(st, "wy:legal", "Grace Uwase", false); waysAct(st, "wy:su:next:legal_name", rnd);
+  // REAL NAME UPDATE 103: the display name box starts with the given name and shows how others will see it, with the @username
+  const dn = signUpHtml(look, st);
+  assert.ok(/id="wyDisplay"[^>]*value="Grace"/.test(dn) && /wy_display_preview/.test(dn) && /@grace\.k/.test(dn));
+  assert.ok(!/wyLatin/.test(dn), "the Latin spelling is offered only for a name in another script");
+  waysInput(st, "wy:display", "Grace 0788123456", false); waysAct(st, "wy:su:next:display_name", rnd);
+  assert.ok(/wy_display_contact/.test(signUpHtml(look, st)), "no phone number in a display name");
+  waysInput(st, "wy:display", "أمل", false);
+  assert.ok(/wyLatin/.test(signUpHtml(look, st)), "a name in another script may add a Latin spelling");
+  waysInput(st, "wy:display", "Grace", false); waysAct(st, "wy:su:next:display_name", rnd);
   assert.ok(/<email id="wyEmail">/.test(signUpHtml(look, st)));
   for (const s of ["email", "email_code", "phone", "phone_code", "passkey"]) waysAct(st, `wy:su:next:${s}`, rnd);
   const rec = signUpHtml(look, st);

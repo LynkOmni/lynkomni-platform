@@ -42,3 +42,16 @@ test("sign-up, sign-in, protections, recovery and resets agree with the Python r
   for (const c of V.to_strongest) assert.equal(toStrongest(c.a), c.expect, String(c.a));
   for (const c of V.may_reset) assert.deepEqual(mayReset(c.a[0], c.a[1], c.a[2], c.a[3]), c.expect, JSON.stringify(c.a));
 });
+
+test("display names and the legal name's uses agree with the Python reference (REAL NAME UPDATE 103)", async () => {
+  const W = await import("../src/waysin.js");
+  const V2 = JSON.parse(readFileSync(new URL("../../../contract/vectors/ways-in.v1.json", import.meta.url).pathname, "utf8"));
+  for (const c of V2.display_name) {
+    assert.equal(W.displayNameProblem(c.a[0], c.a[1]), c.expect, JSON.stringify(c.a));
+    assert.equal(W.displayNameTidy(c.a[0]), c.tidy, JSON.stringify(c.a));
+  }
+  for (const c of V2.display_start) assert.equal(W.displayNameStart(c.a), c.expect, c.a);
+  for (const c of V2.display_change) assert.equal(W.displayChangeAllowed(c.a[0], c.a[1]), c.expect, JSON.stringify(c.a));
+  for (const c of V2.was_called) assert.equal(W.wasCalled(c.a[0], c.a[1]), c.expect, JSON.stringify(c.a));
+  for (const c of V2.legal_uses) assert.deepEqual(W.legalNameUse(c.a), c.expect, c.a);
+});
