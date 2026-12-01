@@ -2856,6 +2856,46 @@
      "done": {}
     }
    ]
+  },
+  {
+   "id": "105.7",
+   "update": "PROVIDER DIRECTORY UPDATE",
+   "blueprint_section": 105,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "The provider directory (providers/directory.v1.json, providers/directory.py): every slot of the provider ledger with its real providers per country, how they connect, sandbox, where to request access, what to ask for and a ready request message; country authorities; every gap with its reason; the ready-made connectors (providers/connectors.v1.json, providers/connect.py) with test calls, signed notices, idempotent requests and status-only confirmation; the Partner Hub connection steps (services/partner_connections.py: start, add keys to the secret store, test, contract, two approvals, live, unplug) wired to providers.ready; the checks in providers/check.py; tests (built in v0.139.0); then the Partner Hub Connect screen for staff (staff.lynkomni.com/partner-hub/connect): choose slot and country, see the providers in order, copy the request message, paste keys (never shown again), press Test, record the contract, approve, unplug; coverage by country and slot with every gap and its reason; all 38 languages",
+     "done": {}
+    },
+    {
+     "sections": [
+      "7B",
+      "8",
+      "8B",
+      "9",
+      "9B",
+      "10"
+     ],
+     "part": "Each section turns on its slots with the providers chosen for each country: a ready-made connector added for every chosen provider that has none yet, run against its sandbox, before the country goes live",
+     "done": {}
+    },
+    {
+     "sections": [
+      "11"
+     ],
+     "part": "Developer documentation lists which providers are connected per country (names only with the partner's brand licence)",
+     "done": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "Staff tools: the go-live board per country (every slot, its provider, step, test result and approvals), the directory search, the yearly directory review (coverage, routes, closed or new providers), alerts when a provider's test call starts failing",
+     "done": {}
+    }
+   ]
   }
  ]
 }
