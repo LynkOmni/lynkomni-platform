@@ -19,6 +19,8 @@ import { watchNames } from "../../../ts/src/names.js";
 import { HubConnections, PARTS, find, partsOf, requestMessage, slotCountries } from "../../../ts/src/partnerhub.js";
 import type { Env, HubData, HubProvider, HubResult } from "../../../ts/src/partnerhub.js";
 import { HUB_RULES } from "../../../ts/src/partnerhub.generated.js";
+import { ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
+import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 
 declare const DATA: Build & { partnerHub: HubData };
 type Tab = "connect" | "coverage";
@@ -43,7 +45,7 @@ const STAFF = new StaffLock([
   { person: "s4", name: "Cleo", role: "support", pin: "8024" },
 ]);
 const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "partner-hub", online: () => S.online, redraw: () => draw(),
-  emit: (type, payload, origin) => { LOG.emit(type, payload, origin); } });
+  emit: (type, payload, origin) => { LOG.emit(type, payload, origin); }, onLock: () => TRAIL?.clear("staff_lock") });
 const DM = new DeviceMode(DEVICES, "computer", "non_touch");   // a staff laptop: mouse and keyboard, or a touch screen
 const CONNS = new HubConnections(HUB_RULES, (id) => HD.providers.find((p) => p.id === id));
 const me = (): { staff: string; role: string } => ({ staff: GATE.me()?.person ?? "", role: GATE.role() });
@@ -163,11 +165,12 @@ function screen(): string {
 function draw(): void {
   const el = $("#screen"); DM.apply(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   const keep = document.querySelector<HTMLElement>("#screen .hub-main")?.scrollTop ?? 0;
-  el.innerHTML = `<div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">${icon("ui-lock")}<span>staff.lynkomni.com/partner-hub/connect</span></span></div>${screen()}`;
+  el.innerHTML = `<div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>${navButtons()}<span class="url">${icon("ui-lock")}<span>staff.lynkomni.com${place()}</span></span></div>${screen()}`;
   const m = el.querySelector<HTMLElement>(".hub-main"); if (m) m.scrollTop = keep;
-  const ad = document.getElementById("address"); if (ad) ad.textContent = "https://staff.lynkomni.com/partner-hub/connect";
+  const ad = document.getElementById("address"); if (ad) ad.textContent = `https://staff.lynkomni.com${place()}`;
   wireNotices(el);
   pageWaiting(WAIT, { online: S.online, firstOpen: S.firstOpen }, el, t, draw);
+  TRAIL?.seen(); BAR?.();
 }
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang"], S, W, C) + deviceChoiceHtml(DM, t) + turnFixedHtml(t, "turn_fixed_laptop") + hardwareNoneHtml(t)
@@ -183,8 +186,25 @@ function panel(): void {
     GATE.goAfterPin(() => draw()); draw();
   });
 }
+/** Back and Forward (NAVIGATION UPDATE 102): the browser bar's Back, Forward and Reload, Alt with the arrows and the mouse's buttons;
+ *  the tab is a view of the page (?view=coverage). A staff Lock clears the trail, so the next person never goes back into it. */
+const place = (): string => `/partner-hub/connect${S.tab === "coverage" ? "?view=coverage" : ""}`;
+type Place = { tab: Tab; slot: string; place: string; conn: number };
+let TRAIL: ScreenTrail<Place> | null = null;
+let BAR: (() => void) | null = null;
+const navButtons = (): string => `<span class="navbtns">${(["back", "forward", "reload"] as const).map((w) => `<button type="button" class="navb${w === "forward" ? " fwd" : ""}" id="${w === "back" ? "hBack" : w === "forward" ? "hFwd" : "hReload"}" data-hist="${w}" aria-label="${esc(t(`key_${w}`))}" title="${esc(t(`key_${w}`))}"${w === "back" && !TRAIL?.canBack() ? " disabled" : w === "forward" && !TRAIL?.canForward() ? " disabled" : ""}>${icon(w === "reload" ? "ui-sync" : "ui-arrow-left")}</button>`).join("")}</span>`;
+function startTrail(): void {
+  TRAIL = new ScreenTrail<Place>(HISTORY_RULES, {
+    address: () => (GATE.open ? place() : ""),
+    snapshot: () => ({ tab: S.tab, slot: S.slot, place: S.place, conn: S.conn }),
+    restore: (c) => { Object.assign(S, c); S.msg = null; draw(); },
+    view: () => ({ scroll: document.querySelector<HTMLElement>("#screen .hub-main")?.scrollTop ?? 0 }),
+  }, { device: "computer", keys: true });
+  BAR = wireBrowserBar(document, { back: () => TRAIL?.back(), forward: () => TRAIL?.forward(), reload: () => draw(), canBack: () => TRAIL?.canBack() ?? false, canForward: () => TRAIL?.canForward() ?? false });
+  BAR();
+}
 function main(): void {
-  S.country = DATA.packOrder[0] ?? ""; panel(); draw();
+  S.country = DATA.packOrder[0] ?? ""; panel(); draw(); startTrail();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   document.addEventListener("input", (e) => {
     const el = e.target as HTMLInputElement, k = el.dataset["in"] ?? "";
