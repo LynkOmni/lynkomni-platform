@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
+ "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
  "texts": {
   "academy": "Akademi",
   "academy_hint": "Kısa bir ders, anlattığı ekranın yanında açılır.",
@@ -90,6 +90,7 @@
   "ch_bye": "Teşekkürler.",
   "ch_end": "{n}. Çıkış",
   "ch_help": "Bir sayıyla yanıtlayın. SMS ile: satmak için 1, ürün, miktar ve PIN; bugün için 2; stok için 3.",
+  "ch_main_menu": "{n}. Ana menü",
   "ch_menu_help": "{n}. Yardım",
   "ch_menu_sell": "{n}. Sat",
   "ch_menu_stock": "{n}. Stok",

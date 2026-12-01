@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
+ "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
  "texts": {
   "academy": "아카데미",
   "academy_hint": "짧은 강의가 설명하는 화면 옆에 열립니다.",
@@ -90,6 +90,7 @@
   "ch_bye": "감사합니다.",
   "ch_end": "{n}. 종료",
   "ch_help": "숫자로 답해 주세요. 문자 메시지: 판매는 1, 상품, 수량, 비밀번호; 오늘은 2; 재고는 3.",
+  "ch_main_menu": "{n}. 기본 메뉴",
   "ch_menu_help": "{n}. 도움말",
   "ch_menu_sell": "{n}. 판매",
   "ch_menu_stock": "{n}. 재고",

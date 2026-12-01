@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
+ "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
  "texts": {
   "academy": "אקדמיה",
   "academy_hint": "שיעור קצר נפתח ליד המסך שהוא מלמד.",
@@ -90,6 +90,7 @@
   "ch_bye": "תודה.",
   "ch_end": "{n}. יציאה",
   "ch_help": "יש להשיב במספר. בהודעת טקסט: 1, מוצר, כמות וקוד אישי למכירה; 2 להיום; 3 למלאי.",
+  "ch_main_menu": "{n}. תפריט ראשי",
   "ch_menu_help": "{n}. עזרה",
   "ch_menu_sell": "{n}. מכירה",
   "ch_menu_stock": "{n}. מלאי",

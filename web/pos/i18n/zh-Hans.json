@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
+ "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
  "texts": {
   "academy": "学院",
   "academy_hint": "简短课程会在它所讲解的屏幕旁边打开。",
@@ -90,6 +90,7 @@
   "ch_bye": "谢谢。",
   "ch_end": "{n}. 退出",
   "ch_help": "请回复数字。短信：1、商品、数量和密码用于销售；2 查看今天；3 查看库存。",
+  "ch_main_menu": "{n}. 主菜单",
   "ch_menu_help": "{n}. 帮助",
   "ch_menu_sell": "{n}. 销售",
   "ch_menu_stock": "{n}. 库存",

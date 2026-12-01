@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
+ "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
  "texts": {
   "academy": "Akademie",
   "academy_hint": "Ein kurzer Kurs öffnet sich neben dem Bildschirm, den er erklärt.",
@@ -90,6 +90,7 @@
   "ch_bye": "Danke.",
   "ch_end": "{n}. Beenden",
   "ch_help": "Antworten Sie mit einer Zahl. Per SMS: 1, Produkt, Menge und PIN zum Verkaufen; 2 für heute; 3 für den Bestand.",
+  "ch_main_menu": "{n}. Hauptmenü",
   "ch_menu_help": "{n}. Hilfe",
   "ch_menu_sell": "{n}. Verkaufen",
   "ch_menu_stock": "{n}. Bestand",

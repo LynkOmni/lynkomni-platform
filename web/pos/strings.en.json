@@ -83,6 +83,7 @@
  "ch_bye": "Thank you.",
  "ch_end": "{n}. Exit",
  "ch_help": "Reply with a number. By text message: 1, product, quantity and PIN to sell; 2 for today; 3 for stock.",
+ "ch_main_menu": "{n}. Main menu",
  "ch_menu_help": "{n}. Help",
  "ch_menu_sell": "{n}. Sell",
  "ch_menu_stock": "{n}. Stock",

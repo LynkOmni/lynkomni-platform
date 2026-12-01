@@ -5,6 +5,7 @@
  *  code once, to the person who just created the account. */
 import { pinProblem } from "./signin.js";
 import { ageCheck } from "./waysin.js";
+import { CH_MAIN_MENU } from "./channels.js";
 
 export type BpScreen = "welcome" | "pin" | "locked" | "age" | "age_month" | "age_day" | "age_confirm" | "too_young" | "username" | "new_pin" | "pin_again" | "terms" | "created" | "home"
   | "messages" | "read" | "help" | "states" | "state" | "pin_help" | "pin_reset" | "pin_reset_sent" | "pin_reset_shop" | "link_sent" | "handed" | "bye";
@@ -24,10 +25,12 @@ export const BP_MAX_LINES = 5;
 
 export const bpStart = (): BpState => ({ screen: "welcome", signed_in: false, limited: false, username: null, pin: null, note: null, pick: null, back: "welcome", birth: null });
 
+/** The menus with a Back line, which take 00 for the Main menu too (identity/basic_phone.py MENUS). */
+export const BP_MENUS: readonly string[] = ["terms", "messages", "read", "help", "states", "state", "pin_help", "pin_reset"];
 export function bpPage(state: BpState, ctx: BpCtx): BpLine[] {
   if (state.limited) ctx = { ...ctx, lines: [] };                 // the duress home: the same pages, no messages
   const note: BpLine[] = state.note ? [state.note] : [];
-  const back: BpLine[] = [["ch_back", { n: 0 }]];
+  const back: BpLine[] = [["ch_back", { n: 0 }], ["ch_main_menu", { n: CH_MAIN_MENU }]];   // NAVIGATION UPDATE 102.3: 0 Back, 00 Main menu
   switch (state.screen) {
     case "welcome": return [["bp_title", {}], ...BP_WELCOME.map((k, i): BpLine => [`bp_${k}`, { n: i + 1 }]), ["ch_end", { n: 0 }]];
     case "pin": return [...note, ["bp_enter_pin", {}]];
@@ -66,6 +69,7 @@ const num = (t: string): boolean => /^\d+$/.test(t);
 
 export function bpStep(state: BpState, text: string, ctx: BpCtx, rules: BpRules): [BpState, boolean, BpAction | null] {
   const s: BpState = { ...state }, t = (text ?? "").trim(), n = num(t) ? Number(t) : -1;
+  if (t === CH_MAIN_MENU && BP_MENUS.includes(s.screen)) return [s.signed_in ? to(s, "home") : bpStart(), false, null];   // before sign-in nothing half typed is kept
   switch (s.screen) {
     case "welcome": {
       if (t === "0") return [to(s, "bye"), true, null];

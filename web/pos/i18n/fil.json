@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
+ "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
  "texts": {
   "academy": "Academy",
   "academy_hint": "Bumubukas ang maikling kurso sa tabi ng screen na itinuturo nito.",
@@ -90,6 +90,7 @@
   "ch_bye": "Salamat.",
   "ch_end": "{n}. Lumabas",
   "ch_help": "Sumagot ng numero. Sa text: 1, produkto, dami at PIN para magbenta; 2 para sa ngayon; 3 para sa stock.",
+  "ch_main_menu": "{n}. Pangunahing menu",
   "ch_menu_help": "{n}. Tulong",
   "ch_menu_sell": "{n}. Magbenta",
   "ch_menu_stock": "{n}. Stock",

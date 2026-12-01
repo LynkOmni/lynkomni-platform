@@ -55,3 +55,9 @@ test("answering a survey by basic phone gives the same pages, ends and answers a
     }
   }
 });
+
+test("00 goes to the Main menu from every menu and the voice word back is 0 (NAVIGATION UPDATE 102.3)", async () => {
+  const { CH_MAIN_MENU, chHeard } = await import("../src/channels.js");
+  assert.equal(CH_MAIN_MENU, V.main_menu);
+  for (const c of V.heard) assert.equal(chHeard(c.text), c.digits, c.text);
+});

@@ -112,6 +112,12 @@
       {
        "n": 0
       }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
      ]
     ],
     "ends": false,
@@ -238,6 +244,12 @@
       "ch_back",
       {
        "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
       }
      ]
     ],
@@ -391,6 +403,12 @@
       {
        "n": 0
       }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
      ]
     ],
     "ends": false,
@@ -519,6 +537,12 @@
       {
        "n": 0
       }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
      ]
     ],
     "ends": false,
@@ -559,6 +583,12 @@
       "ch_back",
       {
        "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
       }
      ]
     ],
@@ -664,6 +694,12 @@
       {
        "n": 0
       }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
      ]
     ],
     "ends": false,
@@ -739,6 +775,12 @@
       {
        "n": 0
       }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
      ]
     ],
     "ends": false,
@@ -796,6 +838,12 @@
       "ch_back",
       {
        "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
       }
      ]
     ],
@@ -932,6 +980,12 @@
       "ch_back",
       {
        "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
       }
      ]
     ],
@@ -1141,6 +1195,490 @@
      ]
     ],
     "ends": true,
+    "action": null
+   }
+  ],
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "page": [
+     [
+      "ch_pick_product",
+      {}
+     ],
+     [
+      "ch_product_line",
+      {
+       "n": 1,
+       "name": "Rice 1 kg",
+       "price": "1,500"
+      }
+     ],
+     [
+      "ch_product_line",
+      {
+       "n": 2,
+       "name": "Sugar 1 kg",
+       "price": "1,400"
+      }
+     ],
+     [
+      "ch_product_line",
+      {
+       "n": 3,
+       "name": "Bread",
+       "price": "1,000"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "00",
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "2",
+    "page": [
+     [
+      "ch_today",
+      {
+       "count": 3,
+       "total": "4,200"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "00",
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "3",
+    "page": [
+     [
+      "ch_stock_line",
+      {
+       "name": "Rice 1 kg",
+       "level": "24"
+      }
+     ],
+     [
+      "ch_stock_line",
+      {
+       "name": "Sugar 1 kg",
+       "level": "6"
+      }
+     ],
+     [
+      "ch_stock_line",
+      {
+       "name": "Bread",
+       "level": "12"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "00",
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "4",
+    "page": [
+     [
+      "ch_help",
+      {}
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "00",
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "0",
+    "page": [
+     [
+      "ch_bye",
+      {}
+     ]
+    ],
+    "ends": true,
+    "action": null
+   }
+  ],
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "ch_title",
+      {}
+     ],
+     [
+      "ch_menu_sell",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_menu_today",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_menu_stock",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_menu_help",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "page": [
+     [
+      "ch_pick_product",
+      {}
+     ],
+     [
+      "ch_product_line",
+      {
+       "n": 1,
+       "name": "Rice 1 kg",
+       "price": "1,500"
+      }
+     ],
+     [
+      "ch_product_line",
+      {
+       "n": 2,
+       "name": "Sugar 1 kg",
+       "price": "1,400"
+      }
+     ],
+     [
+      "ch_product_line",
+      {
+       "n": 3,
+       "name": "Bread",
+       "price": "1,000"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "page": [
+     [
+      "ch_qty",
+      {
+       "name": "Rice 1 kg"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "00",
+    "page": [
+     [
+      "ch_qty",
+      {
+       "name": "Rice 1 kg"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "page": [
+     [
+      "ch_pin",
+      {
+       "qty": 1,
+       "name": "Rice 1 kg"
+      }
+     ]
+    ],
+    "ends": false,
     "action": null
    }
   ]
@@ -2767,5 +3305,32 @@
     }
    ]
   ]
- }
+ },
+ "main_menu": "00",
+ "heard": [
+  {
+   "text": "back",
+   "digits": "0"
+  },
+  {
+   "text": " Back ",
+   "digits": "0"
+  },
+  {
+   "text": "BACK",
+   "digits": "0"
+  },
+  {
+   "text": "1",
+   "digits": "1"
+  },
+  {
+   "text": "00",
+   "digits": "00"
+  },
+  {
+   "text": "backs",
+   "digits": "backs"
+  }
+ ]
 }

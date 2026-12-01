@@ -147,6 +147,12 @@
       {
        "n": 0
       }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
      ]
     ],
     "ends": false,
@@ -166,6 +172,12 @@
       "ch_back",
       {
        "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
       }
      ]
     ],
@@ -203,6 +215,12 @@
       "ch_back",
       {
        "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
       }
      ]
     ],
@@ -287,6 +305,12 @@
       {
        "n": 0
       }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
      ]
     ],
     "ends": false,
@@ -335,6 +359,12 @@
       {
        "n": 0
       }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
      ]
     ],
     "ends": false,
@@ -352,6 +382,12 @@
       "ch_back",
       {
        "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
       }
      ]
     ],
@@ -401,6 +437,12 @@
       {
        "n": 0
       }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
      ]
     ],
     "ends": false,
@@ -448,6 +490,12 @@
       "ch_back",
       {
        "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
       }
      ]
     ],
@@ -788,6 +836,12 @@
       {
        "n": 0
       }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
      ]
     ],
     "ends": false,
@@ -870,6 +924,12 @@
       "ch_back",
       {
        "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
       }
      ]
     ],
@@ -1496,6 +1556,12 @@
       {
        "n": 0
       }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
      ]
     ],
     "ends": false,
@@ -1750,6 +1816,12 @@
       {
        "n": 0
       }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
      ]
     ],
     "ends": false,
@@ -1834,6 +1906,12 @@
       {
        "n": 0
       }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
      ]
     ],
     "ends": false,
@@ -1933,6 +2011,12 @@
       {
        "n": 0
       }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
      ]
     ],
     "ends": false,
@@ -1950,6 +2034,12 @@
       "ch_back",
       {
        "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
       }
      ]
     ],
@@ -1999,6 +2089,12 @@
       {
        "n": 0
       }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
      ]
     ],
     "ends": false,
@@ -2098,6 +2194,12 @@
       {
        "n": 0
       }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
      ]
     ],
     "ends": false,
@@ -2127,6 +2229,12 @@
       "ch_back",
       {
        "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
       }
      ]
     ],
@@ -2227,6 +2335,12 @@
       {
        "n": 0
       }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
      ]
     ],
     "ends": false,
@@ -2256,6 +2370,12 @@
       "ch_back",
       {
        "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
       }
      ]
     ],
@@ -2354,6 +2474,12 @@
       {
        "n": 0
       }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
      ]
     ],
     "ends": false,
@@ -2383,6 +2509,12 @@
       "ch_back",
       {
        "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
       }
      ]
     ],
@@ -2431,6 +2563,12 @@
       "ch_back",
       {
        "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
       }
      ]
     ],
@@ -2528,6 +2666,731 @@
    },
    {
     "input": "x",
+    "screen": "welcome",
+    "page": [
+     [
+      "bp_title",
+      {}
+     ],
+     [
+      "bp_sign_in",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_create",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "0",
+    "screen": "bye",
+    "page": [
+     [
+      "ch_bye",
+      {}
+     ]
+    ],
+    "ends": true,
+    "action": null
+   }
+  ],
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "bp_title",
+      {}
+     ],
+     [
+      "bp_sign_in",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_create",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "pin",
+    "page": [
+     [
+      "bp_enter_pin",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "4719",
+    "screen": "home",
+    "page": [
+     [
+      "bp_alert",
+      {}
+     ],
+     [
+      "bp_home",
+      {}
+     ],
+     [
+      "bp_messages",
+      {
+       "n": 1,
+       "count": 3
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": {
+     "sign_in": true
+    }
+   },
+   {
+    "input": "2",
+    "screen": "help",
+    "page": [
+     [
+      "bp_help_title",
+      {}
+     ],
+     [
+      "bp_help_states",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_help_pin_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_help_pin_reset",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "bp_help_link",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "bp_help_person",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "states",
+    "page": [
+     [
+      "bp_states_title",
+      {}
+     ],
+     [
+      "bp_state_queued",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_state_sent",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_state_accepted",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "bp_state_confirmed",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "bp_state_failed",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "00",
+    "screen": "home",
+    "page": [
+     [
+      "bp_alert",
+      {}
+     ],
+     [
+      "bp_home",
+      {}
+     ],
+     [
+      "bp_messages",
+      {
+       "n": 1,
+       "count": 3
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "2",
+    "screen": "help",
+    "page": [
+     [
+      "bp_help_title",
+      {}
+     ],
+     [
+      "bp_help_states",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_help_pin_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_help_pin_reset",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "bp_help_link",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "bp_help_person",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "3",
+    "screen": "pin_reset",
+    "page": [
+     [
+      "bp_pin_reset",
+      {}
+     ],
+     [
+      "bp_pin_reset_menu",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_pin_reset_shop",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "00",
+    "screen": "home",
+    "page": [
+     [
+      "bp_alert",
+      {}
+     ],
+     [
+      "bp_home",
+      {}
+     ],
+     [
+      "bp_messages",
+      {
+       "n": 1,
+       "count": 3
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "messages",
+    "page": [
+     [
+      "bp_msg_line",
+      {
+       "n": 1,
+       "title": "New sign-in on your account"
+      }
+     ],
+     [
+      "bp_msg_line",
+      {
+       "n": 2,
+       "title": "Low stock: Rice 1 kg"
+      }
+     ],
+     [
+      "bp_msg_line",
+      {
+       "n": 3,
+       "title": "Your day is closed"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "00",
+    "screen": "home",
+    "page": [
+     [
+      "bp_alert",
+      {}
+     ],
+     [
+      "bp_home",
+      {}
+     ],
+     [
+      "bp_messages",
+      {
+       "n": 1,
+       "count": 3
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "0",
+    "screen": "bye",
+    "page": [
+     [
+      "ch_bye",
+      {}
+     ]
+    ],
+    "ends": true,
+    "action": null
+   }
+  ],
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "bp_title",
+      {}
+     ],
+     [
+      "bp_sign_in",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_create",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "3",
+    "screen": "help",
+    "page": [
+     [
+      "bp_help_title",
+      {}
+     ],
+     [
+      "bp_help_states",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_help_pin_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_help_pin_reset",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "bp_help_link",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "bp_help_person",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "00",
+    "screen": "welcome",
+    "page": [
+     [
+      "bp_title",
+      {}
+     ],
+     [
+      "bp_sign_in",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_create",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "3",
+    "screen": "help",
+    "page": [
+     [
+      "bp_help_title",
+      {}
+     ],
+     [
+      "bp_help_states",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_help_pin_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_help_pin_reset",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "bp_help_link",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "bp_help_person",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "states",
+    "page": [
+     [
+      "bp_states_title",
+      {}
+     ],
+     [
+      "bp_state_queued",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_state_sent",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_state_accepted",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "bp_state_confirmed",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "bp_state_failed",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "00",
     "screen": "welcome",
     "page": [
      [

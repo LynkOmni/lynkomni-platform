@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
+ "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
  "texts": {
   "academy": "Makaranta",
   "academy_hint": "Ɗan gajeren darasi yana buɗewa kusa da allon da yake koyarwa.",
@@ -90,6 +90,7 @@
   "ch_bye": "Na gode.",
   "ch_end": "{n}. Fita",
   "ch_help": "Amsa da lamba. Ta saƙon tes: 1, kaya, adadi da PIN don sayarwa; 2 don yau; 3 don kaya a ajiye.",
+  "ch_main_menu": "{n}. Babban menu",
   "ch_menu_help": "{n}. Taimako",
   "ch_menu_sell": "{n}. Sayar",
   "ch_menu_stock": "{n}. Kaya a ajiye",

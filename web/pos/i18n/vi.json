@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
+ "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
  "texts": {
   "academy": "Học viện",
   "academy_hint": "Một khóa học ngắn mở ra bên cạnh màn hình mà nó hướng dẫn.",
@@ -90,6 +90,7 @@
   "ch_bye": "Cảm ơn.",
   "ch_end": "{n}. Thoát",
   "ch_help": "Trả lời bằng một số. Qua tin nhắn: 1, sản phẩm, số lượng và mã PIN để bán; 2 cho hôm nay; 3 cho tồn kho.",
+  "ch_main_menu": "{n}. Menu chính",
   "ch_menu_help": "{n}. Trợ giúp",
   "ch_menu_sell": "{n}. Bán",
   "ch_menu_stock": "{n}. Tồn kho",

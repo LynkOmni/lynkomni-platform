@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "85960ef0d02c3372e4288f8c534d62cdb08610a484b4c6827b7510b71159e6b1",
+ "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
  "texts": {
   "academy": "สถาบันการเรียนรู้",
   "academy_hint": "บทเรียนสั้นจะเปิดข้างหน้าจอที่สอน",
@@ -90,6 +90,7 @@
   "ch_bye": "ขอบคุณ",
   "ch_end": "{n}. ออก",
   "ch_help": "ตอบด้วยตัวเลข ทาง SMS: 1 สินค้า จำนวน และ PIN เพื่อขาย; 2 สำหรับวันนี้; 3 สำหรับสต็อก",
+  "ch_main_menu": "{n}. เมนูหลัก",
   "ch_menu_help": "{n}. ความช่วยเหลือ",
   "ch_menu_sell": "{n}. ขาย",
   "ch_menu_stock": "{n}. สต็อก",
