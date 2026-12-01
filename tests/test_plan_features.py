@@ -13,7 +13,8 @@ from services import billing  # noqa: E402
 import build_data  # noqa: E402
 
 COVERED = ("lynkpos", "lynkstock", "lynkrewards", "lynkgrow", "lynkbooking", "lynkessential", "lynkbet",   # Sell
-           "lynkvcard", "lynkexchange", "lynkchat", "lynkattend", "lynkqueue", "lynkhr", "lynkdev")   # Cards and Exchange, People, Build (v0.136.0)
+           "lynkvcard", "lynkexchange", "lynkchat", "lynkattend", "lynkqueue", "lynkhr", "lynkdev",   # Cards and Exchange, People, Build (v0.136.0)
+           "lynkacc", "lynkinv", "lynkcrm", "lynkstat", "lynkops", "lynkproperty", "lynkfiles")   # Run the Office and the rest (v0.138.4)
 
 
 class PlanFeatures(unittest.TestCase):
