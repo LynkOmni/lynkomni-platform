@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-UQzWFA/Ixz21xozqAsBT7JAh0ji+y2JJGD4bGTD1M3g='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-mzVHvKb2nBKLdSCUhg1T9ALf3235mzm7rBN+DP7Fsow='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -1087,6 +1087,8 @@ body { margin: 0; min-height: 100vh; }
 .ph-uname { overflow-wrap: anywhere; } .ph-ustate { color: var(--text-secondary); font-size: 13px; }
 .ph-logo-row { display: flex; align-items: center; gap: 8px; margin-block: 4px; }
 .ph-logo-row .ph-why { margin: 0; }
+/* A hint is an example, never mistaken for a typed value: the same slanted, quieter look in every field and table (LynkAcc test 001, point 23) */
+input::placeholder, textarea::placeholder { font-style: italic; }
 
 /* The ad slot (ADS UPDATE 79, ts/src/ads.ts): always labelled, calm, no animation; drawn after the screen and never moving anything. */
 .ad-slot { margin-block: 8px 0; padding: 8px 10px; border: 1px dashed var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); display: flex; flex-direction: column; gap: 4px; }
@@ -10262,7 +10264,7 @@ class AccView {
         return `<select id="${id}" data-in="of:acc:${field}">${codes.map((k) => `<option value="${aclEsc(k)}"${k === sel ? " selected" : ""}>${aclEsc(`${k} ${this.acctName(k)}`)}</option>`).join("")}</select>`;
     }
     field(id, key, label, mode = "text", hint = "") {
-        return `<label class="of-field" for="${id}"><span>${aclEsc(this.t(label))}</span><input id="${id}" data-in="of:acc:${key}" inputmode="${mode}" autocomplete="off" value="${aclEsc(this.f[key] ?? "")}"${hint ? ` placeholder="${aclEsc(this.t(hint))}"` : ""}></label>`;
+        return `<label class="of-field" for="${id}"><span>${aclEsc(this.t(label))}</span><input id="${id}" data-in="of:acc:${key}" inputmode="${mode}" autocomplete="off" value="${aclEsc(this.f[key] ?? "")}"${hint ? ` placeholder="${aclEsc(this.t("of_grid_eg", { x: this.t(hint) }))}"` : ""}></label>`;
     }
     select(id, key, label, opts) {
         return `<label class="of-field" for="${id}"><span>${aclEsc(this.t(label))}</span><select id="${id}" data-in="of:acc:${key}">${opts.map(([v, l]) => `<option value="${aclEsc(v)}"${v === (this.f[key] ?? "") ? " selected" : ""}>${aclEsc(l)}</option>`).join("")}</select></label>`;
@@ -10321,7 +10323,7 @@ class AccView {
         }).join("");
         const form = boss ? `<div class="acl-form">${`<label class="of-field" for="aclWorkWhat"><span>${aclEsc(this.t("acl_w_what"))}</span><input id="aclWorkWhat" data-in="of:acc:work_what" autocomplete="off" value="${aclEsc(this.workF["what"] ?? "")}" placeholder="${aclEsc(this.t("of_grid_eg", { x: this.t("acl_hint_work") }))}"></label>`}
       <label class="of-field" for="aclWorkTo"><span>${aclEsc(this.t("acl_w_to"))}</span><select id="aclWorkTo" data-in="of:acc:work_to">${this.team.filter((p) => p.role !== "owner").map((p) => `<option value="${p.id}"${(this.workF["to"] || this.team[this.team.length - 1].id) === p.id ? " selected" : ""}>${aclEsc(this.nameOf(p.id))}</option>`).join("")}</select></label>
-      <label class="of-field" for="aclWorkDue"><span>${aclEsc(this.t("acl_f_due"))}</span><input id="aclWorkDue" data-in="of:acc:work_due" inputmode="numeric" autocomplete="off" value="${aclEsc(this.workF["due"] ?? "")}" placeholder="${aclEsc(this.t("of_hint_date"))}"></label></div>
+      <label class="of-field" for="aclWorkDue"><span>${aclEsc(this.t("acl_f_due"))}</span><input id="aclWorkDue" data-in="of:acc:work_due" inputmode="numeric" autocomplete="off" value="${aclEsc(this.workF["due"] ?? "")}" placeholder="${aclEsc(this.t("of_grid_eg", { x: this.t("of_hint_date") }))}"></label></div>
       <div class="acl-acts"><button class="secondary" data-act="of:acc:assign">${aclEsc(this.t("acl_w_assign"))}</button></div>` : `<p class="note">${aclEsc(this.t("acl_w_who_assigns"))}</p>`;
         return `<h2>${aclEsc(this.t("acl_work"))}</h2>${rows ? `<ul class="rows">${rows}</ul>` : `<p class="note">${aclEsc(this.t("acl_work_none"))}</p>`}${form}`;
     }
@@ -11177,7 +11179,7 @@ class AccView {
       <div class="acl-acts"><button class="primary" data-act="of:acc:eclprepare"${e.total === L.allowanceNow() ? ' disabled data-why="acl_why_no_change"' : ""}>${aclEsc(this.t("acl_ecl_prepare", { amount: this.c.money(e.total) }))}</button></div>
       ${this.table([["acl_bs_recv_gross", e.gross], ["acl_bs_allowance", -L.allowanceNow()], ["acl_bs_recv_net", e.gross - L.allowanceNow(), true]])}${this.outRow("acc_receivables")}${this.trail(4)}`;
     }
-    inputCell(key, dflt) { const v = this.f[key] ?? dflt; return `<input class="acl-cell" inputmode="decimal" aria-label="${aclEsc(this.t("acl_col_rate"))}" value="${aclEsc(v)}" placeholder="${aclEsc(this.t("of_hint_percent"))}" data-in="of:acc:${key}">`; }
+    inputCell(key, dflt) { const v = this.f[key] ?? dflt; return `<input class="acl-cell" inputmode="decimal" aria-label="${aclEsc(this.t("acl_col_rate"))}" value="${aclEsc(v)}" placeholder="${aclEsc(this.t("of_grid_eg", { x: this.t("of_hint_percent") }))}" data-in="of:acc:${key}">`; }
     flat(head, rows, num = []) {
         return `<div class="acl-scroll" role="region" tabindex="0" aria-label="${aclEsc(this.t(head[0] ?? ""))}"><table class="of-table acl-flat"><thead><tr>${head.map((h, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${aclEsc(this.t(h))}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${num.includes(i) ? ' class="of-num"' : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     }
@@ -12288,14 +12290,14 @@ class OfficeView {
     }
     cashForm() {
         return `<div class="of-form"><h2>${ofEsc(this.t("of_cash_received"))}</h2><p class="note">${ofEsc(this.t("of_cash_rule"))}</p>
-      <label class="of-field" for="ofCashAmt"><span>${ofEsc(this.t("of_cash_amount"))}</span><input id="ofCashAmt" data-in="of:cash:amount" inputmode="decimal" autocomplete="off" value="${ofEsc(this.cash)}" placeholder="${ofEsc(this.t("of_hint_price"))}"></label>
+      <label class="of-field" for="ofCashAmt"><span>${ofEsc(this.t("of_cash_amount"))}</span><input id="ofCashAmt" data-in="of:cash:amount" inputmode="decimal" autocomplete="off" value="${ofEsc(this.cash)}" placeholder="${ofEsc(this.t("of_grid_eg", { x: this.t("of_hint_price") }))}"></label>
       ${saveBarHtml({ label: this.t("of_record_cash"), act: "of:docash", disabled: this.minor(this.cash) <= 0 })}</div>`;
     }
     creditForm(v) {
         const amount = this.minor(this.credit.amount), too = amount > this.owed(v);
         return `<div class="of-form"><h2>${ofEsc(this.t("of_credit_note"))}</h2>
-      <label class="of-field" for="ofCreditAmt"><span>${ofEsc(this.t("of_credit_amount"))}</span><input id="ofCreditAmt" data-in="of:credit:amount" inputmode="decimal" autocomplete="off" value="${ofEsc(this.credit.amount)}" placeholder="${ofEsc(this.t("of_hint_price"))}"></label>
-      <label class="of-field" for="ofCreditWhy"><span>${ofEsc(this.t("of_credit_reason"))}</span><input id="ofCreditWhy" data-in="of:credit:reason" autocomplete="off" value="${ofEsc(this.credit.reason)}" placeholder="${ofEsc(this.t("of_hint_reason"))}"></label>
+      <label class="of-field" for="ofCreditAmt"><span>${ofEsc(this.t("of_credit_amount"))}</span><input id="ofCreditAmt" data-in="of:credit:amount" inputmode="decimal" autocomplete="off" value="${ofEsc(this.credit.amount)}" placeholder="${ofEsc(this.t("of_grid_eg", { x: this.t("of_hint_price") }))}"></label>
+      <label class="of-field" for="ofCreditWhy"><span>${ofEsc(this.t("of_credit_reason"))}</span><input id="ofCreditWhy" data-in="of:credit:reason" autocomplete="off" value="${ofEsc(this.credit.reason)}" placeholder="${ofEsc(this.t("of_grid_eg", { x: this.t("of_hint_reason") }))}"></label>
       ${too ? noticeHtml(this.t, { level: "error", text: this.t("of_credit_too_much"), field: "ofCreditAmt", fix: { label: this.t("fd_go_to", { field: this.t("of_credit_amount") }), focus: "ofCreditAmt" } }) : ""}
       ${saveBarHtml({ label: this.t("of_issue_credit_note"), act: "of:docredit", disabled: amount <= 0 || too || !this.credit.reason.trim(), secondary: { label: this.t("of_cancel"), act: "of:creditcancel" } })}</div>`;
     }
@@ -12304,7 +12306,7 @@ class OfficeView {
         const lines = qty > 0 && unit > 0 ? [{ qty, unit_minor: unit }] : [];
         const tot = lines.length ? totals(lines, this.c.taxBp() ? [{ kind: "sales", rate_bp: this.c.taxBp() }] : []) : null;
         const waits = tot ? needsApproval(OF_I, tot.total, 500000, this.c.user, []) : false;
-        const field = (id, label, hint, value, mode) => `<label class="of-field" for="${id}"><span>${ofEsc(this.t(label))}</span><input id="${id}" data-in="of:draft:${id}" inputmode="${mode}" autocomplete="off" value="${ofEsc(value)}" placeholder="${ofEsc(this.t(hint))}"></label>`;
+        const field = (id, label, hint, value, mode) => `<label class="of-field" for="${id}"><span>${ofEsc(this.t(label))}</span><input id="${id}" data-in="of:draft:${id}" inputmode="${mode}" autocomplete="off" value="${ofEsc(value)}" placeholder="${ofEsc(this.t("of_grid_eg", { x: this.t(hint) }))}"></label>`;
         return `<h1>${ofEsc(this.title("inv_new"))}</h1>${this.sample()}
       <label class="of-field" for="ofCustomer"><span>${ofEsc(this.t("of_customer"))}</span><select id="ofCustomer" data-in="of:draft:customer">${["c1", "c2", "c3"].map((c) => `<option value="${c}"${c === this.draft.customer ? " selected" : ""}>${ofEsc(this.custName(c))}</option>`).join("")}</select></label>
       ${field("ofItem", "of_item", "of_hint_item", this.draft.name, "text")}${field("ofQty", "of_quantity", "of_hint_qty", this.draft.qty, "decimal")}${field("ofPrice", "of_price", "of_hint_price", this.draft.price, "decimal")}
@@ -12389,7 +12391,7 @@ class OfficeView {
         const bp = (s) => Math.round(Number(s || "0") * 100);
         const base = { units: 1000, price_minor: 2500, unit_cost_minor: 1400, staff_minor: 300000 };
         const r = whatIf(STATS, base, { price_bp: bp(this.whatif.price), cost_bp: bp(this.whatif.cost), staff_hours_bp: bp(this.whatif.staff) });
-        const field = (k) => `<label class="of-field" for="ofWi_${k}"><span>${ofEsc(this.t(`of_change_${k}`))}</span><input id="ofWi_${k}" data-in="of:whatif:${k}" inputmode="decimal" autocomplete="off" value="${ofEsc(this.whatif[k])}" placeholder="${ofEsc(this.t("of_hint_percent"))}"></label>`;
+        const field = (k) => `<label class="of-field" for="ofWi_${k}"><span>${ofEsc(this.t(`of_change_${k}`))}</span><input id="ofWi_${k}" data-in="of:whatif:${k}" inputmode="decimal" autocomplete="off" value="${ofEsc(this.whatif[k])}" placeholder="${ofEsc(this.t("of_grid_eg", { x: this.t("of_hint_percent") }))}"></label>`;
         return `<h1>${ofEsc(this.title("stat_whatif"))}</h1>${this.sample()}${field("price")}${field("cost")}${field("staff")}
       <p class="of-estimate">${ofEsc(this.t("of_estimate"))}</p><table class="of-table"><tbody><tr><td>${ofEsc(this.t("of_units"))}</td><td class="of-num">${r.units}</td></tr><tr><td>${ofEsc(this.t("of_fig_sales"))}</td><td class="of-num">${ofEsc(this.c.money(r.revenue))}</td></tr><tr class="of-total"><td>${ofEsc(this.t("of_profit"))}</td><td class="of-num">${ofEsc(this.c.money(r.profit))}</td></tr></tbody></table>
       <p class="note">${ofEsc(this.t("of_whatif_rule"))}</p>`;

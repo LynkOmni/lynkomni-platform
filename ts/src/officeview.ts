@@ -276,14 +276,14 @@ export class OfficeView {
    *  more than is owed becomes the customer's credit balance (account 2510), never income. */
   private cashForm(): string {
     return `<div class="of-form"><h2>${ofEsc(this.t("of_cash_received"))}</h2><p class="note">${ofEsc(this.t("of_cash_rule"))}</p>
-      <label class="of-field" for="ofCashAmt"><span>${ofEsc(this.t("of_cash_amount"))}</span><input id="ofCashAmt" data-in="of:cash:amount" inputmode="decimal" autocomplete="off" value="${ofEsc(this.cash)}" placeholder="${ofEsc(this.t("of_hint_price"))}"></label>
+      <label class="of-field" for="ofCashAmt"><span>${ofEsc(this.t("of_cash_amount"))}</span><input id="ofCashAmt" data-in="of:cash:amount" inputmode="decimal" autocomplete="off" value="${ofEsc(this.cash)}" placeholder="${ofEsc(this.t("of_grid_eg", { x: this.t("of_hint_price") }))}"></label>
       ${saveBarHtml({ label: this.t("of_record_cash"), act: "of:docash", disabled: this.minor(this.cash) <= 0 })}</div>`;
   }
   private creditForm(v: Inv): string {
     const amount = this.minor(this.credit.amount), too = amount > this.owed(v);
     return `<div class="of-form"><h2>${ofEsc(this.t("of_credit_note"))}</h2>
-      <label class="of-field" for="ofCreditAmt"><span>${ofEsc(this.t("of_credit_amount"))}</span><input id="ofCreditAmt" data-in="of:credit:amount" inputmode="decimal" autocomplete="off" value="${ofEsc(this.credit.amount)}" placeholder="${ofEsc(this.t("of_hint_price"))}"></label>
-      <label class="of-field" for="ofCreditWhy"><span>${ofEsc(this.t("of_credit_reason"))}</span><input id="ofCreditWhy" data-in="of:credit:reason" autocomplete="off" value="${ofEsc(this.credit.reason)}" placeholder="${ofEsc(this.t("of_hint_reason"))}"></label>
+      <label class="of-field" for="ofCreditAmt"><span>${ofEsc(this.t("of_credit_amount"))}</span><input id="ofCreditAmt" data-in="of:credit:amount" inputmode="decimal" autocomplete="off" value="${ofEsc(this.credit.amount)}" placeholder="${ofEsc(this.t("of_grid_eg", { x: this.t("of_hint_price") }))}"></label>
+      <label class="of-field" for="ofCreditWhy"><span>${ofEsc(this.t("of_credit_reason"))}</span><input id="ofCreditWhy" data-in="of:credit:reason" autocomplete="off" value="${ofEsc(this.credit.reason)}" placeholder="${ofEsc(this.t("of_grid_eg", { x: this.t("of_hint_reason") }))}"></label>
       ${too ? noticeHtml(this.t, { level: "error", text: this.t("of_credit_too_much"), field: "ofCreditAmt", fix: { label: this.t("fd_go_to", { field: this.t("of_credit_amount") }), focus: "ofCreditAmt" } }) : ""}
       ${saveBarHtml({ label: this.t("of_issue_credit_note"), act: "of:docredit", disabled: amount <= 0 || too || !this.credit.reason.trim(), secondary: { label: this.t("of_cancel"), act: "of:creditcancel" } })}</div>`;
   }
@@ -293,7 +293,7 @@ export class OfficeView {
     const tot = lines.length ? totals(lines, this.c.taxBp() ? [{ kind: "sales", rate_bp: this.c.taxBp() }] : []) : null;
     const waits = tot ? needsApproval(OF_I, tot.total, 500000, this.c.user, []) : false;
     const field = (id: string, label: string, hint: string, value: string, mode: string): string =>
-      `<label class="of-field" for="${id}"><span>${ofEsc(this.t(label))}</span><input id="${id}" data-in="of:draft:${id}" inputmode="${mode}" autocomplete="off" value="${ofEsc(value)}" placeholder="${ofEsc(this.t(hint))}"></label>`;
+      `<label class="of-field" for="${id}"><span>${ofEsc(this.t(label))}</span><input id="${id}" data-in="of:draft:${id}" inputmode="${mode}" autocomplete="off" value="${ofEsc(value)}" placeholder="${ofEsc(this.t("of_grid_eg", { x: this.t(hint) }))}"></label>`;
     return `<h1>${ofEsc(this.title("inv_new"))}</h1>${this.sample()}
       <label class="of-field" for="ofCustomer"><span>${ofEsc(this.t("of_customer"))}</span><select id="ofCustomer" data-in="of:draft:customer">${["c1", "c2", "c3"].map((c) => `<option value="${c}"${c === this.draft.customer ? " selected" : ""}>${ofEsc(this.custName(c))}</option>`).join("")}</select></label>
       ${field("ofItem", "of_item", "of_hint_item", this.draft.name, "text")}${field("ofQty", "of_quantity", "of_hint_qty", this.draft.qty, "decimal")}${field("ofPrice", "of_price", "of_hint_price", this.draft.price, "decimal")}
@@ -368,7 +368,7 @@ export class OfficeView {
     const bp = (s: string): number => Math.round(Number(s || "0") * 100);
     const base = { units: 1000, price_minor: 2500, unit_cost_minor: 1400, staff_minor: 300000 };
     const r = whatIf(STATS, base, { price_bp: bp(this.whatif.price), cost_bp: bp(this.whatif.cost), staff_hours_bp: bp(this.whatif.staff) });
-    const field = (k: "price" | "cost" | "staff"): string => `<label class="of-field" for="ofWi_${k}"><span>${ofEsc(this.t(`of_change_${k}`))}</span><input id="ofWi_${k}" data-in="of:whatif:${k}" inputmode="decimal" autocomplete="off" value="${ofEsc(this.whatif[k])}" placeholder="${ofEsc(this.t("of_hint_percent"))}"></label>`;
+    const field = (k: "price" | "cost" | "staff"): string => `<label class="of-field" for="ofWi_${k}"><span>${ofEsc(this.t(`of_change_${k}`))}</span><input id="ofWi_${k}" data-in="of:whatif:${k}" inputmode="decimal" autocomplete="off" value="${ofEsc(this.whatif[k])}" placeholder="${ofEsc(this.t("of_grid_eg", { x: this.t("of_hint_percent") }))}"></label>`;
     return `<h1>${ofEsc(this.title("stat_whatif"))}</h1>${this.sample()}${field("price")}${field("cost")}${field("staff")}
       <p class="of-estimate">${ofEsc(this.t("of_estimate"))}</p><table class="of-table"><tbody><tr><td>${ofEsc(this.t("of_units"))}</td><td class="of-num">${r.units}</td></tr><tr><td>${ofEsc(this.t("of_fig_sales"))}</td><td class="of-num">${ofEsc(this.c.money(r.revenue))}</td></tr><tr class="of-total"><td>${ofEsc(this.t("of_profit"))}</td><td class="of-num">${ofEsc(this.c.money(r.profit))}</td></tr></tbody></table>
       <p class="note">${ofEsc(this.t("of_whatif_rule"))}</p>`;

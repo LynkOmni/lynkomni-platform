@@ -1101,6 +1101,8 @@ body { margin: 0; min-height: 100vh; }
 .ph-uname { overflow-wrap: anywhere; } .ph-ustate { color: var(--text-secondary); font-size: 13px; }
 .ph-logo-row { display: flex; align-items: center; gap: 8px; margin-block: 4px; }
 .ph-logo-row .ph-why { margin: 0; }
+/* A hint is an example, never mistaken for a typed value: the same slanted, quieter look in every field and table (LynkAcc test 001, point 23) */
+input::placeholder, textarea::placeholder { font-style: italic; }
 
 /* The customer's tracking page in a phone browser: an original LynkOmni phone body. Every colour is a design token. */
 .phone { width: 380px; height: 780px; border-radius: 52px; padding: 16px; position: relative; background: linear-gradient(160deg, var(--device-shell-edge), var(--device-shell) 30%, var(--device-glass)); box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--device-glass) 60%, transparent); }
