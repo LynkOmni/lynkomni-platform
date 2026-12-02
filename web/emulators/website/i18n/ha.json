@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "4d7e6049755111530d071e005e3bc29fbe75e9e589522ad3e56769c45baa45a7",
+ "source_sha256": "d9818888d6ca47d7bf09cef250eef26c444ee9aa6d20cdc6989358e3b59d3bf1",
  "texts": {
   "seo_desc_www-home": "LynkOmni tsarin aiki ne na kasuwanci da rayuwa: POS, biyan kuɗi, lissafi, takardun kuɗi, kaya, albashi, ajiyar wuri da abokan ciniki a manhaja ɗaya. A kan layi ko a waje.",
   "seo_desc_www-legal-cookies": "Duk abin da LynkOmni ke ajiyewa a na'urarka da dalili, ba tare da bibiya ba.",
@@ -29,6 +29,7 @@
   "ws_calc_title": "{suite} ko kowace hidima daban",
   "ws_choose": "Zaɓi {tier}",
   "ws_ck_app_files": "Yana ajiye fayilolin manhajar don ta buɗe da sauri kuma ta yi aiki ba intanet",
+  "ws_ck_books": "Littattafan kasuwancinka, an ajiye su a wannan na'ura har sai gajimare ya karɓe su",
   "ws_ck_choices": "Zaɓuɓɓukanka",
   "ws_ck_choices_about": "Babu abin da za a kunna ko a kashe, saboda LynkOmni ba ta ajiye komai na zaɓi. Kana iya share zaɓuɓɓukanka a wannan na'urar a kowane lokaci.",
   "ws_ck_clear": "Share saitunana",

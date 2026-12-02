@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "4d7e6049755111530d071e005e3bc29fbe75e9e589522ad3e56769c45baa45a7",
+ "source_sha256": "d9818888d6ca47d7bf09cef250eef26c444ee9aa6d20cdc6989358e3b59d3bf1",
  "texts": {
   "seo_desc_www-home": "Ang LynkOmni ang operating system para sa negosyo at buhay: POS, bayad, accounting, invoice, imbentaryo, sahod, booking at mga customer sa iisang app. Online o offline.",
   "seo_desc_www-legal-cookies": "Lahat ng itinatago ng LynkOmni sa device mo at kung bakit, nang walang pagsubaybay.",
@@ -29,6 +29,7 @@
   "ws_calc_title": "{suite} o bawat serbisyo nang hiwalay",
   "ws_choose": "Piliin ang {tier}",
   "ws_ck_app_files": "Itinatago ang mga file ng app para mabilis itong magbukas at gumana offline",
+  "ws_ck_books": "Ang mga libro ng iyong negosyo, nakatago sa device na ito hanggang makuha ng cloud",
   "ws_ck_choices": "Mga pili mo",
   "ws_ck_choices_about": "Walang bubuksan o papatayin, dahil walang itinatagong opsyonal ang LynkOmni. Puwede mong burahin ang sarili mong mga pili sa device na ito anumang oras.",
   "ws_ck_clear": "Burahin ang aking mga setting",

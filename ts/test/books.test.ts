@@ -2,8 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { rateBp, roundDiv, split, allocate, taxLine, billMove, approvers, mayApprove, match3, earlyDiscount, mileage, cardMatch, depreciation, loanSchedule, loanLines,
-  disposal, repeatDates, reversalDate, mayPost, twoPerson, closeMissing, bankMatch, trialBalance, statements, yearEndLines, cashFlow, equityChanges, revalue,
-  stockCost, consolidate, mirror, budgetVsActual, fundSpendOk, dimsOk, entityTools, type Line } from "../src/books.js";
+  disposal, matchLines, billDuplicate, dueAfter, expectedLoss, refsMatch, bankGroups, reconcile, isDuplicateLine, repeatDates, reversalDate, mayPost, twoPerson, closeMissing, bankMatch, trialBalance, statements, yearEndLines, cashFlow, equityChanges, revalue,
+  stockCost, consolidate, consolidateGroup, tbSides, depMonths, addMonths, depreciationTo, mirror, budgetVsActual, fundSpendOk, dimsOk, entityTools, type Line } from "../src/books.js";
 import { BOOKS, CHART } from "../src/books.generated.js";
 
 const root = new URL("../../..", import.meta.url).pathname;
@@ -39,6 +39,19 @@ test("dates, closing, two people and the bank", () => {
   for (const c of V.two_person) assert.deepEqual(twoPerson(BOOKS, c.k, c.p, c.a), c.expect);
   for (const c of V.close) assert.deepEqual(closeMissing(BOOKS, c.done), c.expect);
   assert.deepEqual(bankMatch(BOOKS, V.bank.lines, V.bank.items), V.bank.expect);
+  for (const c of V.bank_more) { assert.deepEqual(bankMatch(BOOKS, c.lines, c.items, undefined, c.windows ?? undefined, c.links), c.expect); assert.deepEqual(bankGroups(BOOKS, c.lines, c.items, c.windows ?? undefined), c.groups); }
+  for (const c of V.match_lines) assert.deepEqual(matchLines(c.po, c.rec, c.bill, c.tol), c.expect);
+  for (const c of V.bill_duplicate) assert.equal(billDuplicate(c.bill, c.existing), c.expect);
+  for (const [k, want] of Object.entries(V.due_date)) { const [d, n] = k.split("|"); assert.equal(dueAfter(d!, Number(n)), want); }
+  for (const c of V.expected_loss) assert.deepEqual(expectedLoss(BOOKS, c.b, c.r ?? undefined), c.expect);
+  for (const c of V.refs) assert.equal(refsMatch(c.a, c.b, c.links), c.expect, JSON.stringify(c));
+  for (const c of V.reconcile) assert.deepEqual(reconcile(c.o, c.c, c.l, c.b, c.open, c.nib), c.expect);
+  for (const c of V.duplicates) assert.equal(isDuplicateLine(c.line, c.existing), c.expect);
+  for (const c of V.dep_months) assert.equal(depMonths(BOOKS, c.f, c.u, c.day), c.expect, JSON.stringify(c));
+  for (const [k, want] of Object.entries(V.add_months)) { const [d, n] = k.split("|"); assert.equal(addMonths(d!, Number(n)), want, k); }
+  for (const c of V.depreciation_to) assert.equal(depreciationTo(BOOKS, c.a, c.u, c.conv ?? undefined), c.expect, JSON.stringify(c));
+  V.tb_sides.forEach((want: unknown, i: number) => assert.deepEqual(tbSides(CHART, [{ "1020": 100000, "3000": 100000 }, { "1020": 1000000, "3000": 1100000 }, { "1510": 5000, "1500": 9000, "3000": 4000 }, { "1020": -500, "2000": -500 }][i]!), want));
+  for (const c of V.consolidate_group) assert.deepEqual(consolidateGroup(BOOKS, CHART, c.in.entities, c.in.trade, c.in.balances, c.in.in_transit, c.in.unrealised), c.expect);
 });
 test("statements, revaluation, stock value and group books", () => {
   const ents = V.entries.map((e: { lines: unknown[] }) => ({ lines: lines(e.lines) }));

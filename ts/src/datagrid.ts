@@ -14,6 +14,8 @@ export class DataGrid {
     this.rows = Array.from({ length: start }, () => this.blank());
   }
   private blank(): GridRow { return Object.fromEntries(this.cols.map((c) => [c.key, this.fill[c.key] ?? ""])); }
+  /** A row nothing was typed in: every typing cell empty or as it started (a choice alone does not count as typing). */
+  private isBlank(r: GridRow): boolean { return this.cols.every((c) => c.kind === "choice" || (r[c.key] ?? "").trim() === "" || (r[c.key] ?? "") === (this.fill[c.key] ?? "")); }
   /** Rows with anything typed in them (a row left as it started counts as empty). */
   filled(): GridRow[] { return this.rows.filter((r) => this.cols.some((c) => (r[c.key] ?? "").trim() !== "" && (r[c.key] ?? "") !== (this.fill[c.key] ?? ""))); }
   reset(start = 2): void { this.rows = Array.from({ length: start }, () => this.blank()); }
@@ -30,10 +32,11 @@ export class DataGrid {
         if (!v) return;
         row[c.key] = c.kind === "choice" ? (c.options?.find(([val, lab]) => val === v || lab === v || lab.startsWith(`${v} `))?.[0] ?? row[c.key]!) : v;
       });
-      const emptyAt = this.rows.findIndex((r) => this.cols.every((c) => (r[c.key] ?? "") === (this.fill[c.key] ?? "")));
+      const emptyAt = this.rows.findIndex((r) => this.isBlank(r));
       if (emptyAt >= 0) this.rows[emptyAt] = row; else this.rows.push(row);
       n++;
     }
+    if (n) { const kept = this.rows.filter((r) => !this.isBlank(r)); if (kept.length) this.rows = kept; }   // a paste leaves no empty starting rows between its lines
     return n;
   }
   /** The table: one typing box per cell, Remove on each row, Add a row, and the paste box. problems[i] is row i's word key. */
@@ -43,13 +46,13 @@ export class DataGrid {
       if (c.kind === "choice" && !(c.options ?? []).some(([val]) => val === v) && (c.options ?? []).length) { this.rows[r]![c.key] = (c.options ?? []).some(([val]) => val === this.fill[c.key]) ? this.fill[c.key]! : c.options![0]![0]; }   // what shows is what is saved
       if (c.kind === "choice") return `<select id="${id}" aria-label="${esc(label)}" data-in="${prefix}:${this.id}:${r}:${c.key}">${(c.options ?? []).map(([val, lab]) => `<option value="${esc(val)}"${val === this.rows[r]![c.key] ? " selected" : ""}>${esc(lab)}</option>`).join("")}</select>`;
       const mode = c.kind === "amount" ? "decimal" : c.kind === "date" ? "numeric" : "text";
-      return `<input id="${id}" aria-label="${esc(label)}" data-in="${prefix}:${this.id}:${r}:${c.key}" inputmode="${mode}" autocomplete="off" value="${esc(v)}"${c.hint ? ` placeholder="${esc(t(c.hint))}"` : ""}>`;
+      return `<input id="${id}" aria-label="${esc(label)}" data-in="${prefix}:${this.id}:${r}:${c.key}" inputmode="${mode}" autocomplete="off" value="${esc(v)}"${c.hint && r === 0 ? ` placeholder="${esc(t("of_grid_eg", { x: t(c.hint) }))}"` : ""}>`;   // examples only on the first row, marked as examples, so an empty table never looks like real lines
     };
     const rows = this.rows.map((_, r) => {
       const why = problems[r];
       return `<tr${why ? ' class="dg-bad"' : ""}>${this.cols.map((c) => `<td data-label="${esc(t(c.label))}">${box(c, r)}</td>`).join("")}<td class="dg-act"><button class="link" data-act="${prefix}:${this.id}:del:${r}" aria-label="${esc(t("of_grid_remove", { n: r + 1 }))}"${this.rows.length <= 1 ? ' disabled data-why="of_grid_last"' : ""}>${esc(t("of_grid_remove_short"))}</button></td></tr>${why ? `<tr class="dg-why"><td colspan="${this.cols.length + 1}">${esc(t("of_grid_row", { n: r + 1 }))}: ${esc(t(why))}</td></tr>` : ""}`;
     }).join("");
-    return `<div class="dg-wrap"><table class="of-table dg"><thead><tr>${this.cols.map((c) => `<th>${esc(t(c.label))}</th>`).join("")}<th><span class="sr-only">${esc(t("of_col_action"))}</span></th></tr></thead><tbody>${rows}</tbody></table></div>
+    return `<div class="dg-wrap${this.cols.length >= 5 ? " dg-many" : ""}"><table class="of-table dg"><thead><tr>${this.cols.map((c) => `<th>${esc(t(c.label))}</th>`).join("")}<th><span class="sr-only">${esc(t("of_col_action"))}</span></th></tr></thead><tbody>${rows}</tbody></table></div>
       <div class="acl-acts"><button class="secondary" data-act="${prefix}:${this.id}:add">${esc(t("of_grid_add"))}</button></div>
       <details class="dg-paste"${this.pasted ? " open" : ""}><summary>${esc(t("of_grid_paste"))}</summary><label class="of-field" for="dg-${this.id}-paste"><span>${esc(t("of_grid_paste_how"))}</span><textarea id="dg-${this.id}-paste" rows="3" data-draft data-in="${prefix}:${this.id}:paste" placeholder="${esc(t("of_grid_paste_hint"))}"></textarea></label>
       <div class="acl-acts"><button class="secondary" data-act="${prefix}:${this.id}:fill">${esc(t("of_grid_fill"))}</button></div></details>`;

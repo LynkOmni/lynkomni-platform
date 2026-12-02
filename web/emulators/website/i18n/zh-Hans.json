@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "4d7e6049755111530d071e005e3bc29fbe75e9e589522ad3e56769c45baa45a7",
+ "source_sha256": "d9818888d6ca47d7bf09cef250eef26c444ee9aa6d20cdc6989358e3b59d3bf1",
  "texts": {
   "seo_desc_www-home": "LynkOmni 是面向商业和生活的操作系统：POS、支付、会计、开票、库存、工资、预订和客户，尽在一个应用。在线或离线均可。",
   "seo_desc_www-legal-cookies": "LynkOmni 在你设备上保存的全部内容及原因，不做任何追踪。",
@@ -29,6 +29,7 @@
   "ws_calc_title": "{suite} 还是逐项购买",
   "ws_choose": "选择{tier}",
   "ws_ck_app_files": "保存应用文件，让它打开更快并可离线使用",
+  "ws_ck_books": "您企业的账簿，在云端收到之前保存在此设备上",
   "ws_ck_choices": "你的选择",
   "ws_ck_choices_about": "没有需要开启或关闭的内容，因为 LynkOmni 不保存任何可选内容。你可以随时清除自己在这台设备上的选择。",
   "ws_ck_clear": "清除我的设置",

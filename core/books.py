@@ -186,6 +186,49 @@ def depreciation(cost, residual, years, method="straight_line", rate_bp=0):
     raise ValueError("unknown method")
 
 
+def dep_months(use_from, upto, day=None):
+    """Months of use from the date an asset is ready for use up to a date (both counted): a month counts in full when the asset
+    was ready by the convention's day of that month (BOOKS assets.convention), otherwise use starts the next month."""
+    day = BOOKS["assets"]["convention"]["day"] if day is None else day
+    y, m, d = (int(x) for x in use_from.split("-"))
+    Y, M, _ = (int(x) for x in upto.split("-"))
+    start = y * 12 + m - 1 + (1 if d > day else 0)
+    return max(0, Y * 12 + M - 1 - start + 1)
+
+
+def add_months(date, n):
+    """The same day n months later (the last day of a shorter month when needed)."""
+    d = _date(date)
+    mm = d.month - 1 + n
+    y, m = d.year + mm // 12, mm % 12 + 1
+    return _dt.date(y, m, min(d.day, _days_in_month(y, m))).isoformat()
+
+
+def depreciation_to(anchor, upto, convention=None):
+    """The loss of value since an asset's schedule anchor up to a date, by the business's convention. anchor: {"from": the date
+    use starts (or the date of the last change of estimate), "base": the carrying amount then, "residual", "months": the life
+    left in months, "method", "rate_bp"}. The schedule never goes below the residual value and ends exactly at it."""
+    conv = convention or BOOKS["assets"]["convention"]
+    dep, months = anchor["base"] - anchor["residual"], anchor["months"]
+    if dep <= 0 or months <= 0 or upto < anchor["from"]:
+        return 0
+    if anchor["method"] == "straight_line":
+        if conv["kind"] == "days":
+            total = (_date(add_months(anchor["from"], months)) - _date(anchor["from"])).days
+            used = min((_date(upto) - _date(anchor["from"])).days + 1, total)
+            return round_div(dep * max(0, used), total)
+        return round_div(dep * min(dep_months(anchor["from"], upto, conv.get("day")), months), months)
+    n = min(dep_months(anchor["from"], upto, conv.get("day", 15)), months)
+    book, year_start, done = anchor["base"], anchor["base"], 0
+    for i in range(n):
+        if i % 12 == 0:
+            year_start = book
+        amt = book - anchor["residual"] if i == months - 1 else min(round_div(year_start * anchor["rate_bp"], 120000), book - anchor["residual"])
+        book -= amt
+        done += amt
+    return done
+
+
 def disposal(cost, so_far, proceeds, method="bank"):
     """Lines for selling or writing off an asset: the cost and the loss so far leave the books; a gain or loss is posted."""
     lines = []
@@ -299,20 +342,49 @@ def year_end_lines(tb):
 
 
 # ---- banks -------------------------------------------------------------------------------------------------------------------
-def bank_match(lines, items, days=None):
-    """Statement lines matched to book items of the same amount within the days: a matching reference first, then the
-    nearest date, then the order. lines and items: [{"id", "amount", "day", "ref"}]."""
-    days = BOOKS["bank"]["match_days"] if days is None else days
+def _ref_tokens(text):
+    """The parts of a reference that identify it: runs of letters and digits that hold at least one digit (CHQ-301 gives 301)."""
+    out, cur = set(), ""
+    for ch in (text or "").upper() + " ":
+        if ch.isalnum():
+            cur += ch
+        else:
+            if any(c.isdigit() for c in cur):
+                out.add(cur)
+            cur = ""
+    return out
+
+
+def refs_match(line_ref, item_ref, links=()):
+    """A bank reference and a book reference name the same payment: the same number appears in both, or the person linked them."""
+    a, b = (line_ref or "").strip().upper(), (item_ref or "").strip().upper()
+    if not a or not b:
+        return False
+    if a == b or _ref_tokens(a) & _ref_tokens(b):
+        return True
+    return any((l.get("bank") or "").strip().upper() == a and (l.get("book") or "").strip().upper() == b for l in links)
+
+
+def window_for(kind, windows=None):
+    w = BOOKS["bank"]["windows"] if windows is None else windows
+    return int(w.get(kind or "other", w.get("other", BOOKS["bank"]["match_days"])))
+
+
+def bank_match(lines, items, days=None, windows=None, links=()):
+    """Statement lines matched to book items of the same amount: a matching reference first (however late it clears), then the
+    nearest date within the line's window, then the order. lines: [{"id", "amount", "day", "ref", "kind"?}]; items: [{"id",
+    "amount", "day", "ref"}]. days (one window for every kind) is kept for older callers."""
     used, matched, unmatched = set(), [], []
     for ln in lines:
+        lim = days if days is not None else window_for(ln.get("kind"), windows)
         best = None
         for i, it in enumerate(items):
             if i in used or it["amount"] != ln["amount"]:
                 continue
             gap = abs(it["day"] - ln["day"])
-            if gap > days:
+            ref = refs_match(ln.get("ref"), it.get("ref"), links)
+            if not ref and gap > lim:
                 continue
-            ref = bool(it.get("ref")) and it["ref"] in (ln.get("ref") or "")
             key = (0 if ref else 1, gap, i)
             if best is None or key < best:
                 best = key
@@ -321,6 +393,121 @@ def bank_match(lines, items, days=None):
         else:
             used.add(best[2]); matched.append([ln["id"], items[best[2]]["id"]])
     return {"matched": matched, "unmatched": unmatched}
+
+
+def _subset(target, cands, most):
+    """The first set of 2 to most candidates (fewest first, then in order) whose amounts add up exactly to target."""
+    from itertools import combinations
+    for n in range(2, most + 1):
+        for combo in combinations(range(len(cands)), n):
+            if sum(cands[i]["amount"] for i in combo) == target:
+                return [cands[i]["id"] for i in combo]
+    return None
+
+
+def bank_groups(lines, items, windows=None, most=None):
+    """Suggested matches of one line to several book items, or several lines to one item, where the amounts add up exactly.
+    Candidates have the same sign, are within the window of the line's kind and are the 12 nearest by date. Each line and item
+    is used once; lines are tried first (one deposit for several receipts), then items (one payment shown as several lines)."""
+    most = BOOKS["bank"]["group_max"] if most is None else most
+    groups, used_l, used_i = [], set(), set()
+    for ln in lines:
+        lim = window_for(ln.get("kind"), windows)
+        cands = sorted([it for it in items if it["id"] not in used_i and (it["amount"] > 0) == (ln["amount"] > 0) and abs(it["day"] - ln["day"]) <= lim],
+                       key=lambda it: (abs(it["day"] - ln["day"]), it["id"]))[:12]
+        got = _subset(ln["amount"], cands, most)
+        if got:
+            groups.append({"lines": [ln["id"]], "items": got}); used_l.add(ln["id"]); used_i.update(got)
+    for it in items:
+        if it["id"] in used_i:
+            continue
+        cands = sorted([ln for ln in lines if ln["id"] not in used_l and (ln["amount"] > 0) == (it["amount"] > 0) and abs(it["day"] - ln["day"]) <= window_for(ln.get("kind"), windows)],
+                       key=lambda ln: (abs(it["day"] - ln["day"]), ln["id"]))[:12]
+        got = _subset(it["amount"], cands, most)
+        if got:
+            groups.append({"lines": got, "items": [it["id"]]}); used_i.add(it["id"]); used_l.update(got)
+    return groups
+
+
+def match_lines(po, received, bill, tolerance_bp=0):
+    """Each bill line against its purchase order and the goods received (qty in thousandths, prices in minor units per unit):
+    the part received and priced within the tolerance may be approved, the rest is held with its reasons. Returns one row per
+    bill line: {sku, billed, ordered, received, price, po_price, diff_bp, issues, total, ok, held}."""
+    def by_sku(lines):
+        m = {}
+        for l in lines:
+            o = m.setdefault(l["sku"], {"qty": 0, "price": l.get("price_minor", 0)})
+            o["qty"] += l["qty"]
+        return m
+    p, r, out = by_sku(po), by_sku(received), []
+    for l in bill:
+        sku, qty, price = l["sku"], l["qty"], l.get("price_minor", 0)
+        total = round_div(qty * price, 1000)
+        pp, rr = p.get(sku), r.get(sku)
+        issues, ok = [], 0
+        po_price = pp["price"] if pp else 0
+        diff = round_div((price - po_price) * 10000, po_price) if pp and po_price else 0
+        if not pp:
+            issues.append("not_ordered")
+        elif not rr:
+            issues.append("not_received")
+        else:
+            if qty > rr["qty"] or qty > pp["qty"]:
+                issues.append("qty_over")
+            if price * 10000 > po_price * (10000 + tolerance_bp):
+                issues.append("price_over")
+            ok = 0 if "price_over" in issues else round_div(min(qty, rr["qty"], pp["qty"]) * price, 1000)
+        out.append({"sku": sku, "billed": qty, "ordered": pp["qty"] if pp else 0, "received": rr["qty"] if rr else 0, "price": price, "po_price": po_price,
+                    "diff_bp": diff, "issues": issues, "total": total, "ok": ok, "held": total - ok})
+    return out
+
+
+def bill_duplicate(bill, existing):
+    """Why a new bill is a duplicate: "same_number" (refused) or "same_total_date" (held), else None. Suppliers and numbers
+    compare without case or spaces."""
+    norm = lambda x: "".join(str(x or "").upper().split())
+    for b in existing:
+        if norm(b["supplier"]) == norm(bill["supplier"]) and norm(b["number"]) == norm(bill["number"]):
+            return "same_number"
+    for b in existing:
+        if norm(b["supplier"]) == norm(bill["supplier"]) and b["total"] == bill["total"] and b["date"] == bill["date"]:
+            return "same_total_date"
+    return None
+
+
+def due_date(date, days):
+    """The due date: the invoice date plus the terms in days."""
+    return (_dt.date.fromisoformat(date) + _dt.timedelta(days=int(days))).isoformat()
+
+
+def expected_loss(buckets, rates_bp=None):
+    """The expected credit loss by the provision matrix: each bucket's balance times its rate in basis points, rounded half away
+    from zero per bucket. buckets and rates follow BOOKS receivables.ecl.buckets. Returns {"by_bucket", "total"}."""
+    rates = BOOKS["receivables"]["ecl"]["rates_bp"] if rates_bp is None else rates_bp
+    by = [round_div(a * r, 10000) for a, r in zip(buckets, rates)]
+    return {"by_bucket": by, "total": sum(by)}
+
+
+def reconcile(opening, closing, lines, book_balance, open_items, not_in_books):
+    """One bank reconciliation from the statement's own balances. lines: the period's statement amounts; open_items: book amounts
+    not yet on the statement (money paid in positive, payments negative); not_in_books: statement amounts not yet in the books.
+    The difference is what is still unexplained (0 when the two agree)."""
+    lines_total = sum(lines)
+    in_transit = sum(a for a in open_items if a > 0)
+    unpresented = -sum(a for a in open_items if a < 0)
+    unrecorded = sum(not_in_books)
+    adjusted_bank = closing + in_transit - unpresented
+    adjusted_books = book_balance + unrecorded
+    return {"lines_total": lines_total, "lines_agree": opening + lines_total == closing, "lines_off": closing - opening - lines_total,
+            "in_transit": in_transit, "unpresented": unpresented, "adjusted_bank": adjusted_bank, "books": book_balance,
+            "unrecorded": unrecorded, "adjusted_books": adjusted_books, "difference": adjusted_bank - adjusted_books,
+            "agrees": opening + lines_total == closing and adjusted_bank == adjusted_books}
+
+
+def is_duplicate_line(line, existing):
+    """A statement line with the same date, amount and reference as one already in."""
+    norm = lambda r: " ".join((r or "").upper().split())
+    return any(x["date"] == line["date"] and x["amount"] == line["amount"] and norm(x.get("ref")) == norm(line.get("ref")) for x in existing)
 
 
 # ---- statements --------------------------------------------------------------------------------------------------------------
@@ -454,6 +641,116 @@ def consolidate(entities, intercompany_sales=0):
         combined["4000"] = combined.get("4000", 0) - intercompany_sales
         combined["5000"] = combined.get("5000", 0) - intercompany_sales
     return {"tb": {k: v for k, v in sorted(combined.items()) if v}, "difference": difference, "others_share": others}
+
+
+def tb_sides(tb):
+    """A trial balance's debit and credit totals (balances are on each account's normal side; contras and negatives cross over)."""
+    dr = cr = 0
+    for acct, bal in tb.items():
+        a = A.ACCOUNTS[acct]
+        debit_normal = (a["type"] in ("asset", "expense")) != bool(a.get("contra"))
+        if (bal >= 0) == debit_normal:
+            dr += abs(bal)
+        else:
+            cr += abs(bal)
+    return {"debits": dr, "credits": cr, "difference": dr - cr}
+
+
+def _equity_now(tb):
+    return sum((-b if A.ACCOUNTS[a].get("contra") else b) for a, b in tb.items() if A.ACCOUNTS[a]["group"] == "equity")
+
+
+def consolidate_group(entities, trade=(), balances=(), in_transit=(), unrealised=()):
+    """Group accounts from each company's own trial balance and the consolidation journals worked out from them.
+    entities: [{"id", "tb", "parent": bool, "own_bp", "acq": None or {"cost", "equity": {acct: amount}, "fva", "fva_account",
+    "nci_method", "nci_fair"}}]; trade: sales between group entities [{"seller", "buyer", "amount", "income", "cost"}];
+    balances: verified balances owed between them [{"owed_by", "owed_to", "amount"}]; in_transit: [{"from", "to", "amount",
+    "verified"}]; unrealised: profit still in the buyer's stock [{"seller", "holder", "amount"}].
+    Returns the journals (each with its lines, key and source companies), the adjustments, the consolidated trial balance, the
+    non-controlling interest, goodwill, the exceptions and whether the result is provisional."""
+    by = {e["id"]: e for e in entities}
+    ic_r, ic_p = BOOKS["group"]["intercompany_accounts"]
+    journals, exceptions = [], []
+    for e in entities:
+        s = tb_sides(e["tb"])
+        if s["difference"]:
+            exceptions.append({"key": "unbalanced", "entity": e["id"], "side": "debits" if s["difference"] > 0 else "credits", "amount": abs(s["difference"])})
+    for t in trade:
+        if t["amount"]:
+            journals.append({"key": "trade", "sources": [t["seller"], t["buyer"]], "lines": [[t.get("income", "4060"), t["amount"], 0], [t.get("cost", "5050"), 0, t["amount"]]]})
+    for c in in_transit:
+        if c["amount"]:
+            journals.append({"key": "in_transit", "sources": [c["from"], c["to"]], "lines": [["1050", c["amount"], 0], [ic_r, 0, c["amount"]]]})
+            if not c.get("verified"):
+                exceptions.append({"key": "transit_evidence", "entity": c["to"], "amount": c["amount"]})
+    for b in balances:
+        if b["amount"]:
+            journals.append({"key": "balances", "sources": [b["owed_by"], b["owed_to"]], "lines": [[ic_p, b["amount"], 0], [ic_r, 0, b["amount"]]]})
+    urp_by_seller = {}
+    for u in unrealised:
+        if u["amount"]:
+            journals.append({"key": "unrealised", "sources": [u["seller"], u["holder"]], "lines": [["5000", u["amount"], 0], ["1200", 0, u["amount"]]]})
+            urp_by_seller[u["seller"]] = urp_by_seller.get(u["seller"], 0) + u["amount"]
+    nci_rows, goodwill = [], 0
+    for e in entities:
+        if e.get("parent"):
+            continue
+        own = e.get("own_bp", 10000)
+        nci_bp = 10000 - own
+        st = statements(e["tb"])
+        equity_now = _equity_now(e["tb"])
+        urp = urp_by_seller.get(e["id"], 0)
+        acq = e.get("acq")
+        row = {"entity": e["id"], "nci_bp": nci_bp, "at_acquisition": 0, "since": 0, "profit": round_div((st["profit"] - urp) * nci_bp, 10000), "goodwill": 0}
+        if acq:
+            eq_acq = sum(acq["equity"].values())
+            net = eq_acq + acq.get("fva", 0)
+            nci_acq = acq.get("nci_fair", 0) if acq.get("nci_method") == "fair_value" else round_div(net * nci_bp, 10000)
+            gw = acq["cost"] + nci_acq - net
+            lines = [[a, v, 0] if v > 0 else [a, 0, -v] for a, v in sorted(acq["equity"].items()) if v]
+            if acq.get("fva"):
+                lines.append([acq.get("fva_account", "1500"), acq["fva"], 0] if acq["fva"] > 0 else [acq.get("fva_account", "1500"), 0, -acq["fva"]])
+            lines.append(["1550", 0, acq["cost"]])
+            if nci_acq:
+                lines.append(["3400", 0, nci_acq])
+            if gw > 0:
+                lines.append(["1560", gw, 0])
+            elif gw < 0:
+                lines.append(["4200", 0, -gw])
+            journals.append({"key": "investment", "sources": [e["id"]], "lines": lines})
+            since = round_div((equity_now - eq_acq) * nci_bp, 10000) if nci_bp else 0
+            row.update(at_acquisition=nci_acq, since=since, goodwill=max(gw, 0))
+            goodwill += max(gw, 0)
+        else:
+            exceptions.append({"key": "acquisition_missing", "entity": e["id"]})
+            since = round_div(equity_now * nci_bp, 10000) if nci_bp else 0
+            row.update(since=since)
+        if nci_bp and row["since"]:
+            v = row["since"]
+            journals.append({"key": "nci", "sources": [e["id"]], "lines": [["3100", v, 0], ["3400", 0, v]] if v > 0 else [["3400", -v, 0], ["3100", 0, -v]]})
+        row["closing"] = row["at_acquisition"] + row["since"] + row["profit"]
+        nci_rows.append(row)
+    combined = {}
+    for e in entities:
+        for a, b in e["tb"].items():
+            combined[a] = combined.get(a, 0) + b
+    adjust = {}
+    for j in journals:
+        for a, d, c in j["lines"]:
+            acc = A.ACCOUNTS[a]
+            debit_normal = (acc["type"] in ("asset", "expense")) != bool(acc.get("contra"))
+            adjust[a] = adjust.get(a, 0) + (d - c if debit_normal else c - d)
+    total = {a: combined.get(a, 0) + adjust.get(a, 0) for a in set(combined) | set(adjust)}
+    left = total.get(ic_r, 0) - total.get(ic_p, 0)
+    if left:
+        exceptions.append({"key": "intercompany_left", "entity": "", "amount": left})
+    st = statements({a: v for a, v in total.items() if v})
+    nci_profit = sum(r["profit"] for r in nci_rows)
+    nci_total = sum(r["closing"] for r in nci_rows)
+    return {"journals": journals, "adjust": {a: v for a, v in sorted(adjust.items()) if v}, "tb": {a: v for a, v in sorted(total.items()) if v},
+            "nci": nci_rows, "nci_total": nci_total, "goodwill": goodwill, "profit": st["profit"], "profit_owners": st["profit"] - nci_profit,
+            "profit_nci": nci_profit, "equity_owners": st["equity_with_profit"] - nci_total, "nci_balance": total.get("3400", 0),
+            "exceptions": exceptions, "provisional": bool(exceptions)}
 
 
 def mirror(invoice):

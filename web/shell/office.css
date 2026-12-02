@@ -94,3 +94,39 @@
 .dg-paste summary { cursor: pointer; color: var(--brand-ink); font-weight: 600; min-block-size: 44px; display: flex; align-items: center; }
 .dg-paste textarea { inline-size: 100%; }
 .out-row .out-label { color: var(--text-secondary); font-size: 13px; inline-size: 100%; }
+.dg input::placeholder { color: var(--text-secondary); font-style: italic; opacity: 1; }   /* a hint, never mistaken for a typed value */
+.of-table button.link, .of-table a.link { overflow-wrap: normal; word-break: keep-all; white-space: nowrap; }   /* an action word never splits inside itself */
+.dg select, .dg .lo-sel { min-inline-size: 9.5em; } .dg .lo-now { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* a choice in a typing table never breaks its word */
+.dg td:has(> input[inputmode="numeric"]), .dg td:has(> input[inputmode="decimal"]) { min-inline-size: 8em; }
+.dg th { overflow-wrap: normal; word-break: normal; hyphens: manual; vertical-align: bottom; }   /* a column name never splits inside a word */
+.dg input { min-inline-size: 7em; }
+.dg input[data-in$=":jno"] { min-inline-size: 3.5em; inline-size: 4em; }
+.dg input[data-in$=":party"], .dg input[data-in$=":desc"] { min-inline-size: 9em; }
+/* A grid with five or more columns needs more room to stay one row per line: below 760 px of its own space it becomes cards too. */
+@container (max-width: 760px) {
+  .dg-many > .dg, .dg-many > .dg > tbody, .dg-many > .dg > tbody > tr, .dg-many > .dg > tbody > tr > td { display: block; inline-size: 100%; }
+  .dg-many > .dg > thead { display: none; }
+  .dg-many > .dg > tbody > tr { padding: 8px 12px; margin-block-end: 8px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-surface); }
+  .dg-many > .dg > tbody > tr > td { padding: 6px 0; border-block-end: 1px solid var(--border-subtle); }
+  .dg-many > .dg > tbody > tr > td:last-child { border-block-end: 0; }
+  .dg-many > .dg > tbody > tr > td[data-label]::before { content: attr(data-label); display: block; margin-block-end: 2px; color: var(--text-secondary); font: 600 13px var(--font-body); }
+}
+/* LynkAcc registers and ageing stay rows wherever they fit; on a narrow screen they scroll inside their own box (never cards) */
+.acl-scroll { flex: none; max-inline-size: 100%; overflow-x: auto; border-radius: var(--radius-small); }
+.acl-scroll:focus-visible { outline: 2px solid var(--focus-ring, var(--brand-ink)); outline-offset: 2px; }
+.acl-flat { inline-size: 100%; border-collapse: collapse; }
+.acl-flat th, .acl-flat td { white-space: nowrap; padding: 8px 10px; vertical-align: top; }
+.acl-flat td:not(.of-num):not(:has(button, .link, select, input)) { white-space: normal; overflow-wrap: break-word; min-inline-size: 12ch; }   /* words wrap; amounts, buttons and links stay whole on one line */
+.acl-flat .acl-line { display: block; } .acl-flat .acl-line .of-num { white-space: nowrap; }   /* one journal line per row, its amount whole */
+.acl-flat th { overflow-wrap: normal; text-align: start; }
+.acl-flat td > .link { white-space: nowrap; }
+.acl-cell { inline-size: 6em; min-block-size: 44px; padding: 4px 8px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; text-align: end; }
+.acl-lines { margin-block-start: 6px; inline-size: 100%; }
+.acl-lines > summary { cursor: pointer; color: var(--brand-ink); font-weight: 600; min-block-size: 44px; display: flex; align-items: center; }
+.acl-pend { flex-wrap: wrap; }
+.acl-totals { font-feature-settings: var(--font-feature-tabular); }
+.acl-total td { font-weight: 700; border-block-start: 2px solid var(--border-strong); }
+/* a bill's heading: supplier, number, amount, state and due date set apart, wrapping on narrow screens */
+.acl-bill-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 16px; row-gap: 4px; }
+.acl-bill-head .of-num { margin-inline-start: auto; }
+.acl-bill { padding-block: 12px; border-block-end: 1px solid var(--border-subtle); list-style: none; }

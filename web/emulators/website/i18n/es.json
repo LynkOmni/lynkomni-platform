@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "4d7e6049755111530d071e005e3bc29fbe75e9e589522ad3e56769c45baa45a7",
+ "source_sha256": "d9818888d6ca47d7bf09cef250eef26c444ee9aa6d20cdc6989358e3b59d3bf1",
  "texts": {
   "seo_desc_www-home": "LynkOmni es el sistema operativo para los negocios y la vida: POS, pagos, contabilidad, facturación, inventario, nóminas, reservas y clientes en una sola aplicación. Con o sin conexión.",
   "seo_desc_www-legal-cookies": "Todo lo que LynkOmni guarda en tu dispositivo y por qué, sin ningún rastreo.",
@@ -29,6 +29,7 @@
   "ws_calc_title": "{suite} o cada servicio por separado",
   "ws_choose": "Elegir {tier}",
   "ws_ck_app_files": "Guarda los archivos de la app para que abra rápido y funcione sin conexión",
+  "ws_ck_books": "La contabilidad de su negocio, guardada en este dispositivo hasta que la tenga la nube",
   "ws_ck_choices": "Tus elecciones",
   "ws_ck_choices_about": "No hay nada que activar o desactivar, porque LynkOmni no guarda nada opcional. Puedes borrar tus propias elecciones en este dispositivo cuando quieras.",
   "ws_ck_clear": "Borrar mis ajustes",

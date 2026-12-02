@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "4d7e6049755111530d071e005e3bc29fbe75e9e589522ad3e56769c45baa45a7",
+ "source_sha256": "d9818888d6ca47d7bf09cef250eef26c444ee9aa6d20cdc6989358e3b59d3bf1",
  "texts": {
   "seo_desc_www-home": "LynkOmniはビジネスと暮らしのためのオペレーティングシステムです。POS、決済、会計、請求、在庫、給与、予約、顧客をひとつのアプリで。オンラインでもオフラインでも。",
   "seo_desc_www-legal-cookies": "追跡を一切せずに LynkOmni が端末に保存するすべてのものとその理由。",
@@ -29,6 +29,7 @@
   "ws_calc_title": "{suite} か、各サービスを個別に",
   "ws_choose": "{tier}を選ぶ",
   "ws_ck_app_files": "アプリのファイルを保存し、すぐ開いてオフラインでも動くようにします",
+  "ws_ck_books": "事業の帳簿。クラウドが受け取るまでこの端末に保存されます",
   "ws_ck_choices": "あなたの選択",
   "ws_ck_choices_about": "オンやオフにするものはありません。LynkOmni は任意のものを保存しないからです。この端末の自分の選択はいつでも消去できます。",
   "ws_ck_clear": "設定を消去",

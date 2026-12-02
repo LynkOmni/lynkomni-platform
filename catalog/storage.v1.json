@@ -7,22 +7,67 @@
   "your_choice": "A choice you made, kept so you do not make it again on this device. Clear my settings removes them all.",
   "optional": "Anything not needed and not your own choice. Off until you say yes; equal Yes and No; no cookie wall; Global Privacy Control counts as No; asked at most once a year."
  },
- "never": ["third_party_cookies", "tracking_pixels", "fingerprinting", "cross_site_tracking", "advertising_cookies", "selling_data"],
- "places": ["cookie", "local_storage", "session_storage", "indexed_db", "cache", "app_file"],
- "public_hosts": ["lynkomni.com", "shop.lynkomni.com", "booking.lynkomni.com", "essential.lynkomni.com", "exchange.lynkomni.com", "hub.lynkomni.com", "doc.lynkomni.com", "sdk.lynkomni.com", "status.lynkomni.com", "pay.lynkomni.com"],
+ "never": [
+  "third_party_cookies",
+  "tracking_pixels",
+  "fingerprinting",
+  "cross_site_tracking",
+  "advertising_cookies",
+  "selling_data"
+ ],
+ "places": [
+  "cookie",
+  "local_storage",
+  "session_storage",
+  "indexed_db",
+  "cache",
+  "app_file"
+ ],
+ "public_hosts": [
+  "lynkomni.com",
+  "shop.lynkomni.com",
+  "booking.lynkomni.com",
+  "essential.lynkomni.com",
+  "exchange.lynkomni.com",
+  "hub.lynkomni.com",
+  "doc.lynkomni.com",
+  "sdk.lynkomni.com",
+  "status.lynkomni.com",
+  "pay.lynkomni.com"
+ ],
  "public_note": "Public pages and the static host set no cookie at all; they are cached close to the reader. A setting kept in the browser on a public page is only the visitor's own choice (your_choice) and never leaves the device.",
  "signin_cookie": {
   "name": "__Host-lynk_s",
-  "hosts": {"app.lynkomni.com": "Lax", "account.lynkomni.com": "Lax", "staff.lynkomni.com": "Strict", "partners.lynkomni.com": "Strict"},
-  "attributes": ["Secure", "HttpOnly", "Path=/"],
+  "hosts": {
+   "app.lynkomni.com": "Lax",
+   "account.lynkomni.com": "Lax",
+   "staff.lynkomni.com": "Strict",
+   "partners.lynkomni.com": "Strict"
+  },
+  "attributes": [
+   "Secure",
+   "HttpOnly",
+   "Path=/"
+  ],
   "max_bytes": 200,
   "value": "An opaque random reference to the device-bound session (identity/device_session.py); never a name, an id that means anything, or account data.",
   "max_age_s": 2592000,
-  "renewed_on": ["sign_in", "step_up"],
-  "cleared_on": ["sign_out", "lock_everything", "account_deleted"],
+  "renewed_on": [
+   "sign_in",
+   "step_up"
+  ],
+  "cleared_on": [
+   "sign_out",
+   "lock_everything",
+   "account_deleted"
+  ],
   "note": "The __Host- prefix means the browser keeps it only for that exact host, over a secure connection, with no Domain attribute."
  },
- "budgets": {"local_storage_bytes": 65536, "write_after_idle_ms": 400, "write_latest_ms": 2000},
+ "budgets": {
+  "local_storage_bytes": 65536,
+  "write_after_idle_ms": 400,
+  "write_latest_ms": 2000
+ },
  "budgets_note": "Settings are read once before the first screen and written when the page is idle. A value larger than its item's max_bytes, or a full store, is kept in memory for this visit only; queued records and drafts are never cleared to make room.",
  "items": [
   {
@@ -35,7 +80,12 @@
    "max_bytes": 200,
    "cleared": "sign_out",
    "synced": false,
-   "hosts": ["app.lynkomni.com", "account.lynkomni.com", "staff.lynkomni.com", "partners.lynkomni.com"],
+   "hosts": [
+    "app.lynkomni.com",
+    "account.lynkomni.com",
+    "staff.lynkomni.com",
+    "partners.lynkomni.com"
+   ],
    "status": "planned",
    "section": "7"
   },
@@ -49,7 +99,12 @@
    "max_bytes": 8192,
    "cleared": "sent_or_thrown_away",
    "synced": false,
-   "hosts": ["app.lynkomni.com", "account.lynkomni.com", "staff.lynkomni.com", "partners.lynkomni.com"],
+   "hosts": [
+    "app.lynkomni.com",
+    "account.lynkomni.com",
+    "staff.lynkomni.com",
+    "partners.lynkomni.com"
+   ],
    "status": "in_use"
   },
   {
@@ -62,7 +117,9 @@
    "max_bytes": 52428800,
    "cleared": "accepted_by_cloud",
    "synced": false,
-   "hosts": ["app.lynkomni.com"],
+   "hosts": [
+    "app.lynkomni.com"
+   ],
    "status": "planned",
    "section": "7"
   },
@@ -76,7 +133,10 @@
    "max_bytes": 31457280,
    "cleared": "new_version_or_storage_page",
    "synced": false,
-   "hosts": ["app.lynkomni.com", "account.lynkomni.com"],
+   "hosts": [
+    "app.lynkomni.com",
+    "account.lynkomni.com"
+   ],
    "status": "planned",
    "section": "7"
   },
@@ -90,7 +150,12 @@
    "max_bytes": 2048,
    "cleared": "clear_my_settings",
    "synced": false,
-   "hosts": ["app.lynkomni.com", "account.lynkomni.com", "staff.lynkomni.com", "partners.lynkomni.com"],
+   "hosts": [
+    "app.lynkomni.com",
+    "account.lynkomni.com",
+    "staff.lynkomni.com",
+    "partners.lynkomni.com"
+   ],
    "status": "in_use"
   },
   {
@@ -103,7 +168,9 @@
    "max_bytes": 64,
    "cleared": "clear_my_settings",
    "synced": true,
-   "hosts": ["*"],
+   "hosts": [
+    "*"
+   ],
    "status": "in_use"
   },
   {
@@ -116,7 +183,9 @@
    "max_bytes": 64,
    "cleared": "clear_my_settings",
    "synced": false,
-   "hosts": ["app.lynkomni.com"],
+   "hosts": [
+    "app.lynkomni.com"
+   ],
    "status": "in_use"
   },
   {
@@ -129,7 +198,9 @@
    "max_bytes": 16,
    "cleared": "clear_my_settings",
    "synced": true,
-   "hosts": ["*"],
+   "hosts": [
+    "*"
+   ],
    "status": "in_use"
   },
   {
@@ -142,7 +213,9 @@
    "max_bytes": 4096,
    "cleared": "clear_my_settings",
    "synced": false,
-   "hosts": ["*"],
+   "hosts": [
+    "*"
+   ],
    "status": "in_use"
   },
   {
@@ -155,7 +228,9 @@
    "max_bytes": 2048,
    "cleared": "clear_my_settings",
    "synced": false,
-   "hosts": ["*"],
+   "hosts": [
+    "*"
+   ],
    "status": "in_use"
   },
   {
@@ -168,7 +243,9 @@
    "max_bytes": 2048,
    "cleared": "clear_my_settings",
    "synced": false,
-   "hosts": ["*"],
+   "hosts": [
+    "*"
+   ],
    "status": "in_use"
   },
   {
@@ -181,7 +258,24 @@
    "max_bytes": 512,
    "cleared": "clear_my_settings",
    "synced": true,
-   "hosts": ["*"],
+   "hosts": [
+    "*"
+   ],
+   "status": "in_use"
+  },
+  {
+   "id": "books",
+   "place": "local_storage",
+   "key": "lynkomni.books.v1*",
+   "kind": "essential",
+   "owner": "ts/src/accview.ts",
+   "keep": "until_accepted",
+   "max_bytes": 2097152,
+   "cleared": "accepted_by_cloud",
+   "synced": false,
+   "hosts": [
+    "app.lynkomni.com"
+   ],
    "status": "in_use"
   }
  ],

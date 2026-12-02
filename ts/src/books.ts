@@ -9,9 +9,10 @@ export interface BooksRegister {
   expenses: { card_match_days: number };
   closing: { checklist: string[]; year_end_account: string };
   two_person: { kinds: string[] };
-  bank: { match_days: number };
+  bank: { match_days: number; windows: Record<string, number>; group_max: number; window_max_days: number };
   statements: { cash_flow_groups: Record<string, string[]> };
-  group: { intercompany_accounts: string[] };
+  group: { intercompany_accounts: string[]; intercompany_reasons?: string[]; nci_methods?: string[] };
+  assets?: { methods: string[]; convention: AssetConvention; conditions: string[]; impairment: { bases: string[] } };
   dimensions: { kinds: string[] };
   entity_tools: Record<string, string[]>;
   [k: string]: unknown;
@@ -107,7 +108,8 @@ export const earlyDiscount = (amount: number, rateBp: number, withinDays: number
 // ---- staff spending ----------------------------------------------------------------------------------------------------------
 export const mileage = (kmThousandths: number, rate: number): number => mulDiv(kmThousandths, rate, 1000);
 export const allowance = (days: number, rate: number): number => days * rate;
-export interface Dated { id: string; amount: number; day: number; ref?: string }
+export interface Dated { id: string; amount: number; day: number; ref?: string; kind?: string }
+export interface RefLink { bank: string; book: string }
 export function cardMatch(B: BooksRegister, spends: readonly Dated[], receipts: readonly Dated[], days?: number) {
   const lim = days ?? B.expenses.card_match_days;
   const used = new Set<number>(), matched: [string, string][] = [], missing: string[] = [];
@@ -141,6 +143,44 @@ export function depreciation(cost: number, residual: number, years: number, meth
     return out;
   }
   throw new Error("unknown method");
+}
+/** How a period's loss of value is counted (catalog/books.v1.json assets.convention). */
+export interface AssetConvention { kind: string; day?: number }
+/** An asset's schedule from its anchor: when use starts (or the last change of estimate), the carrying amount then, the value
+ *  expected at the end, the life left in months, the method and its yearly rate. */
+export interface AssetAnchor { from: string; base: number; residual: number; months: number; method: string; rate_bp: number }
+/** Months of use from the date an asset is ready for use up to a date (both counted): a month counts in full when the asset was
+ *  ready by the convention's day of that month, otherwise use starts the next month. */
+export function depMonths(B: BooksRegister, useFrom: string, upto: string, day?: number): number {
+  const cut = day ?? B.assets!.convention.day ?? 15, [y, m, d] = parse(useFrom), [Y, M] = parse(upto);
+  const start = y * 12 + m - 1 + (d > cut ? 1 : 0);
+  return Math.max(0, Y * 12 + M - 1 - start + 1);
+}
+/** The same day n months later (the last day of a shorter month when needed). */
+export function addMonths(date: string, n: number): string {
+  const [y0, m0, d0] = parse(date), mm = m0 - 1 + n, y = y0 + Math.floor(mm / 12), m = (((mm % 12) + 12) % 12) + 1;
+  return iso(y, m, Math.min(d0, daysInMonth(y, m)));
+}
+/** The loss of value since an asset's anchor up to a date, by the business's convention; never below the value expected at the
+ *  end and ending exactly at it. */
+export function depreciationTo(B: BooksRegister, a: AssetAnchor, upto: string, convention?: AssetConvention): number {
+  const conv = convention ?? B.assets!.convention, dep = a.base - a.residual, months = a.months;
+  if (dep <= 0 || months <= 0 || upto < a.from) return 0;
+  if (a.method === "straight_line") {
+    if (conv.kind === "days") {
+      const total = dayNumber(addMonths(a.from, months)) - dayNumber(a.from), used = Math.min(dayNumber(upto) - dayNumber(a.from) + 1, total);
+      return mulDiv(dep, Math.max(0, used), total);
+    }
+    return mulDiv(dep, Math.min(depMonths(B, a.from, upto, conv.day), months), months);
+  }
+  const n = Math.min(depMonths(B, a.from, upto, conv.day ?? 15), months);
+  let book = a.base, yearStart = a.base, done = 0;
+  for (let i = 0; i < n; i++) {
+    if (i % 12 === 0) yearStart = book;
+    const amt = i === months - 1 ? book - a.residual : Math.min(mulDiv(yearStart, a.rate_bp, 120000), book - a.residual);
+    book -= amt; done += amt;
+  }
+  return done;
 }
 export function disposal(cost: number, soFar: number, proceeds: number, method = "bank"): Line[] {
   const lines: Line[] = [];
@@ -215,16 +255,37 @@ export function yearEndLines(B: BooksRegister, chart: Record<string, Account>, t
 }
 
 // ---- banks -------------------------------------------------------------------------------------------------------------------
-export function bankMatch(B: BooksRegister, lines: readonly Dated[], items: readonly Dated[], days?: number) {
-  const lim = days ?? B.bank.match_days;
+/** The parts of a reference that identify it: runs of letters and digits holding at least one digit (CHQ-301 gives 301). */
+function refTokens(text: string): Set<string> {
+  const out = new Set<string>(); let cur = "";
+  for (const ch of `${text.toUpperCase()} `) {
+    if (/^[\p{L}\p{N}]$/u.test(ch)) cur += ch;
+    else { if (/\p{N}/u.test(cur)) out.add(cur); cur = ""; }
+  }
+  return out;
+}
+/** A bank reference and a book reference name the same payment: the same number appears in both, or the person linked them. */
+export function refsMatch(lineRef: string | undefined, itemRef: string | undefined, links: readonly RefLink[] = []): boolean {
+  const a = (lineRef ?? "").trim().toUpperCase(), b = (itemRef ?? "").trim().toUpperCase();
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const tb = refTokens(b);
+  for (const x of refTokens(a)) if (tb.has(x)) return true;
+  return links.some((l) => l.bank.trim().toUpperCase() === a && l.book.trim().toUpperCase() === b);
+}
+export function windowFor(B: BooksRegister, kind: string | undefined, windows?: Record<string, number>): number {
+  const w = windows ?? B.bank.windows;
+  return Math.trunc(w[kind || "other"] ?? w["other"] ?? B.bank.match_days);
+}
+export function bankMatch(B: BooksRegister, lines: readonly Dated[], items: readonly Dated[], days?: number, windows?: Record<string, number>, links: readonly RefLink[] = []) {
   const used = new Set<number>(), matched: [string, string][] = [], unmatched: string[] = [];
   for (const ln of lines) {
+    const lim = days ?? windowFor(B, ln.kind, windows);
     let best: [number, number, number] | null = null;
     items.forEach((it, i) => {
       if (used.has(i) || it.amount !== ln.amount) return;
-      const gap = Math.abs(it.day - ln.day);
-      if (gap > lim) return;
-      const ref = !!it.ref && (ln.ref ?? "").includes(it.ref);
+      const gap = Math.abs(it.day - ln.day), ref = refsMatch(ln.ref, it.ref, links);
+      if (!ref && gap > lim) return;
       const key: [number, number, number] = [ref ? 0 : 1, gap, i];
       if (best === null || key[0] < best[0] || (key[0] === best[0] && (key[1] < best[1] || (key[1] === best[1] && key[2] < best[2])))) best = key;
     });
@@ -232,6 +293,84 @@ export function bankMatch(B: BooksRegister, lines: readonly Dated[], items: read
     else { const i = (best as [number, number, number])[2]; used.add(i); matched.push([ln.id, items[i]!.id]); }
   }
   return { matched, unmatched };
+}
+/** The first set of 2 to most candidates (fewest first, then in order) whose amounts add up exactly to target. */
+function bankSubset(target: number, cands: readonly Dated[], most: number): string[] | null {
+  const pick = (n: number, from: number, acc: number[]): number[] | null => {
+    if (acc.length === n) return acc.reduce((s, i) => s + cands[i]!.amount, 0) === target ? acc : null;
+    for (let i = from; i < cands.length; i++) { const got = pick(n, i + 1, [...acc, i]); if (got) return got; }
+    return null;
+  };
+  for (let n = 2; n <= most; n++) { const got = pick(n, 0, []); if (got) return got.map((i) => cands[i]!.id); }
+  return null;
+}
+const byGap = (day: number) => (x: Dated, y: Dated): number => (Math.abs(x.day - day) - Math.abs(y.day - day)) || (x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
+/** Suggested matches of one line to several book items, or several lines to one item, where the amounts add up exactly. */
+export function bankGroups(B: BooksRegister, lines: readonly Dated[], items: readonly Dated[], windows?: Record<string, number>, most?: number): { lines: string[]; items: string[] }[] {
+  const max = most ?? B.bank.group_max, groups: { lines: string[]; items: string[] }[] = [], usedL = new Set<string>(), usedI = new Set<string>();
+  for (const ln of lines) {
+    const lim = windowFor(B, ln.kind, windows);
+    const cands = items.filter((it) => !usedI.has(it.id) && (it.amount > 0) === (ln.amount > 0) && Math.abs(it.day - ln.day) <= lim).sort(byGap(ln.day)).slice(0, 12);
+    const got = bankSubset(ln.amount, cands, max);
+    if (got) { groups.push({ lines: [ln.id], items: got }); usedL.add(ln.id); got.forEach((g) => usedI.add(g)); }
+  }
+  for (const it of items) {
+    if (usedI.has(it.id)) continue;
+    const cands = lines.filter((ln) => !usedL.has(ln.id) && (ln.amount > 0) === (it.amount > 0) && Math.abs(it.day - ln.day) <= windowFor(B, ln.kind, windows)).sort(byGap(it.day)).slice(0, 12);
+    const got = bankSubset(it.amount, cands, max);
+    if (got) { groups.push({ lines: got, items: [it.id] }); usedI.add(it.id); got.forEach((g) => usedL.add(g)); }
+  }
+  return groups;
+}
+/** Each bill line against its purchase order and the goods received (see core/books.py match_lines). */
+export function matchLines(po: readonly ItemLine[], received: readonly ItemLine[], bill: readonly ItemLine[], toleranceBp = 0) {
+  const bySku = (lines: readonly ItemLine[]): Map<string, { qty: number; price: number }> => {
+    const m = new Map<string, { qty: number; price: number }>();
+    for (const l of lines) { const o = m.get(l.sku) ?? { qty: 0, price: l.price_minor ?? 0 }; o.qty += l.qty; m.set(l.sku, o); }
+    return m;
+  };
+  const p = bySku(po), r = bySku(received);
+  return bill.map((l) => {
+    const qty = l.qty, price = l.price_minor ?? 0, total = mulDiv(qty, price, 1000), pp = p.get(l.sku), rr = r.get(l.sku), issues: string[] = [];
+    const poPrice = pp ? pp.price : 0, diff = pp && poPrice ? roundDiv((price - poPrice) * 10000, poPrice) : 0;
+    let ok = 0;
+    if (!pp) issues.push("not_ordered");
+    else if (!rr) issues.push("not_received");
+    else {
+      if (qty > rr.qty || qty > pp.qty) issues.push("qty_over");
+      if (big(price) * 10000n > big(poPrice) * big(10000 + toleranceBp)) issues.push("price_over");
+      ok = issues.includes("price_over") ? 0 : mulDiv(Math.min(qty, rr.qty, pp.qty), price, 1000);
+    }
+    return { sku: l.sku, billed: qty, ordered: pp ? pp.qty : 0, received: rr ? rr.qty : 0, price, po_price: poPrice, diff_bp: diff, issues, total, ok, held: total - ok };
+  });
+}
+/** Why a new bill is a duplicate: "same_number" (refused) or "same_total_date" (held), else null. */
+export function billDuplicate(bill: { supplier: string; number: string; total: number; date: string }, existing: readonly { supplier: string; number: string; total: number; date: string }[]): string | null {
+  const norm = (x: unknown): string => String(x ?? "").toUpperCase().split(/\s+/).join("");
+  if (existing.some((b) => norm(b.supplier) === norm(bill.supplier) && norm(b.number) === norm(bill.number))) return "same_number";
+  if (existing.some((b) => norm(b.supplier) === norm(bill.supplier) && b.total === bill.total && b.date === bill.date)) return "same_total_date";
+  return null;
+}
+/** The due date: the invoice date plus the terms in days. */
+export const dueAfter = (date: string, days: number): string => new Date(Date.parse(`${date}T00:00:00Z`) + Math.trunc(days) * 86400000).toISOString().slice(0, 10);
+/** The expected credit loss by the provision matrix (see core/books.py expected_loss). */
+export function expectedLoss(B: BooksRegister, buckets: readonly number[], ratesBp?: readonly number[]) {
+  const rates = ratesBp ?? (B as unknown as { receivables: { ecl: { rates_bp: number[] } } }).receivables.ecl.rates_bp;
+  const by_bucket = buckets.slice(0, rates.length).map((a, i) => mulDiv(a, rates[i]!, 10000));
+  return { by_bucket, total: by_bucket.reduce((s, x) => s + x, 0) };
+}
+/** One bank reconciliation from the statement's own balances (see core/books.py reconcile). */
+export function reconcile(opening: number, closing: number, lines: readonly number[], bookBalance: number, openItems: readonly number[], notInBooks: readonly number[]) {
+  const lines_total = lines.reduce((s, x) => s + x, 0), in_transit = openItems.filter((a) => a > 0).reduce((s, a) => s + a, 0);
+  const unpresented = openItems.filter((a) => a < 0).reduce((s, a) => s - a, 0), unrecorded = notInBooks.reduce((s, a) => s + a, 0);
+  const adjusted_bank = closing + in_transit - unpresented, adjusted_books = bookBalance + unrecorded;
+  return { lines_total, lines_agree: opening + lines_total === closing, lines_off: closing - opening - lines_total, in_transit, unpresented, adjusted_bank, books: bookBalance,
+    unrecorded, adjusted_books, difference: adjusted_bank - adjusted_books, agrees: opening + lines_total === closing && adjusted_bank === adjusted_books };
+}
+/** A statement line with the same date, amount and reference as one already in. */
+export function isDuplicateLine(line: { date: string; amount: number; ref?: string }, existing: readonly { date: string; amount: number; ref?: string }[]): boolean {
+  const norm = (r?: string): string => (r ?? "").toUpperCase().split(/\s+/).filter(Boolean).join(" ");
+  return existing.some((x) => x.date === line.date && x.amount === line.amount && norm(x.ref) === norm(line.ref));
 }
 
 // ---- statements --------------------------------------------------------------------------------------------------------------
@@ -338,6 +477,77 @@ export function consolidate(B: BooksRegister, chart: Record<string, Account>, en
   const tb: Record<string, number> = {};
   for (const k of Object.keys(combined).sort()) if (combined[k]) tb[k] = combined[k]!;
   return { tb, difference, others_share: others };
+}
+/** A trial balance's debit and credit totals (balances on each account's normal side; contras and negatives cross over). */
+export function tbSides(chart: Record<string, Account>, tb: Record<string, number>): { debits: number; credits: number; difference: number } {
+  let dr = 0, cr = 0;
+  for (const [a, bal] of Object.entries(tb)) {
+    const acc = chart[a]!, debitNormal = (acc.type === "asset" || acc.type === "expense") !== !!acc.contra;
+    if ((bal >= 0) === debitNormal) dr += Math.abs(bal); else cr += Math.abs(bal);
+  }
+  return { debits: dr, credits: cr, difference: dr - cr };
+}
+export interface GroupAcq { cost: number; equity: Record<string, number>; fva?: number; fva_account?: string; nci_method?: string; nci_fair?: number }
+export interface GroupCompany { id: string; tb: Record<string, number>; parent?: boolean; own_bp?: number; acq?: GroupAcq | null }
+export interface GroupJournal { key: string; sources: string[]; lines: Line[] }
+export interface GroupException { key: string; entity: string; amount?: number; side?: string }
+export interface GroupNci { entity: string; nci_bp: number; at_acquisition: number; since: number; profit: number; goodwill: number; closing: number }
+/** Group accounts from each company's own trial balance and the consolidation journals worked out from them (core/books.py
+ *  consolidate_group is the reference): trade between group entities, verified balances, cash in transit, unrealised profit,
+ *  the investment against the equity at acquisition with goodwill, and the non-controlling interest. */
+export function consolidateGroup(B: BooksRegister, chart: Record<string, Account>, entities: readonly GroupCompany[],
+  trade: readonly { seller: string; buyer: string; amount: number; income?: string; cost?: string }[] = [],
+  balances: readonly { owed_by: string; owed_to: string; amount: number }[] = [],
+  inTransit: readonly { from: string; to: string; amount: number; verified?: boolean }[] = [],
+  unrealised: readonly { seller: string; holder: string; amount: number }[] = []) {
+  const [icR, icP] = B.group.intercompany_accounts as [string, string];
+  const journals: GroupJournal[] = [], exceptions: GroupException[] = [];
+  const equityNow = (tb: Record<string, number>): number => Object.entries(tb).reduce((s, [a, b]) => chart[a]!.group === "equity" ? s + (chart[a]!.contra ? -b : b) : s, 0);
+  for (const e of entities) { const s = tbSides(chart, e.tb); if (s.difference) exceptions.push({ key: "unbalanced", entity: e.id, side: s.difference > 0 ? "debits" : "credits", amount: Math.abs(s.difference) }); }
+  for (const t of trade) if (t.amount) journals.push({ key: "trade", sources: [t.seller, t.buyer], lines: [[t.income ?? "4060", t.amount, 0], [t.cost ?? "5050", 0, t.amount]] });
+  for (const c of inTransit) if (c.amount) {
+    journals.push({ key: "in_transit", sources: [c.from, c.to], lines: [["1050", c.amount, 0], [icR, 0, c.amount]] });
+    if (!c.verified) exceptions.push({ key: "transit_evidence", entity: c.to, amount: c.amount });
+  }
+  for (const b of balances) if (b.amount) journals.push({ key: "balances", sources: [b.owed_by, b.owed_to], lines: [[icP, b.amount, 0], [icR, 0, b.amount]] });
+  const urpBy: Record<string, number> = {};
+  for (const u of unrealised) if (u.amount) { journals.push({ key: "unrealised", sources: [u.seller, u.holder], lines: [["5000", u.amount, 0], ["1200", 0, u.amount]] }); urpBy[u.seller] = (urpBy[u.seller] ?? 0) + u.amount; }
+  const nci: GroupNci[] = [];
+  let goodwill = 0;
+  for (const e of entities) {
+    if (e.parent) continue;
+    const nciBp = 10000 - (e.own_bp ?? 10000), st = statements(chart, e.tb), eqNow = equityNow(e.tb), urp = urpBy[e.id] ?? 0, acq = e.acq;
+    const row: GroupNci = { entity: e.id, nci_bp: nciBp, at_acquisition: 0, since: 0, profit: mulDiv(st.profit - urp, nciBp, 10000), goodwill: 0, closing: 0 };
+    if (acq) {
+      const eqAcq = Object.values(acq.equity).reduce((s, v) => s + v, 0), net = eqAcq + (acq.fva ?? 0);
+      const nciAcq = acq.nci_method === "fair_value" ? acq.nci_fair ?? 0 : mulDiv(net, nciBp, 10000), gw = acq.cost + nciAcq - net;
+      const lines: Line[] = Object.keys(acq.equity).sort().filter((a) => acq.equity[a]).map((a) => acq.equity[a]! > 0 ? [a, acq.equity[a]!, 0] : [a, 0, -acq.equity[a]!]);
+      if (acq.fva) lines.push(acq.fva > 0 ? [acq.fva_account ?? "1500", acq.fva, 0] : [acq.fva_account ?? "1500", 0, -acq.fva]);
+      lines.push(["1550", 0, acq.cost]);
+      if (nciAcq) lines.push(["3400", 0, nciAcq]);
+      if (gw > 0) lines.push(["1560", gw, 0]); else if (gw < 0) lines.push(["4200", 0, -gw]);
+      journals.push({ key: "investment", sources: [e.id], lines });
+      row.at_acquisition = nciAcq; row.since = nciBp ? mulDiv(eqNow - eqAcq, nciBp, 10000) : 0; row.goodwill = Math.max(gw, 0); goodwill += Math.max(gw, 0);
+    } else {
+      exceptions.push({ key: "acquisition_missing", entity: e.id });
+      row.since = nciBp ? mulDiv(eqNow, nciBp, 10000) : 0;
+    }
+    if (nciBp && row.since) { const v = row.since; journals.push({ key: "nci", sources: [e.id], lines: v > 0 ? [["3100", v, 0], ["3400", 0, v]] : [["3400", -v, 0], ["3100", 0, -v]] }); }
+    row.closing = row.at_acquisition + row.since + row.profit;
+    nci.push(row);
+  }
+  const combined: Record<string, number> = {}, adjust: Record<string, number> = {};
+  for (const e of entities) for (const [a, b] of Object.entries(e.tb)) combined[a] = (combined[a] ?? 0) + b;
+  for (const j of journals) for (const [a, d, c] of j.lines) { const acc = chart[a]!, dn = (acc.type === "asset" || acc.type === "expense") !== !!acc.contra; adjust[a] = (adjust[a] ?? 0) + (dn ? d - c : c - d); }
+  const total: Record<string, number> = {};
+  for (const a of new Set([...Object.keys(combined), ...Object.keys(adjust)])) total[a] = (combined[a] ?? 0) + (adjust[a] ?? 0);
+  const left = (total[icR] ?? 0) - (total[icP] ?? 0);
+  if (left) exceptions.push({ key: "intercompany_left", entity: "", amount: left });
+  const clean = (r: Record<string, number>): Record<string, number> => Object.fromEntries(Object.keys(r).sort().filter((k) => r[k]).map((k) => [k, r[k]!]));
+  const tb = clean(total), st = statements(chart, tb);
+  const nciProfit = nci.reduce((s, r) => s + r.profit, 0), nciTotal = nci.reduce((s, r) => s + r.closing, 0);
+  return { journals, adjust: clean(adjust), tb, nci, nci_total: nciTotal, goodwill, profit: st.profit, profit_owners: st.profit - nciProfit, profit_nci: nciProfit,
+    equity_owners: st.equity_with_profit - nciTotal, nci_balance: total["3400"] ?? 0, exceptions, provisional: exceptions.length > 0 };
 }
 export interface GroupInvoice { from: string; to: string; number: string; lines: unknown[]; total_minor: number; currency: string }
 export const mirror = (inv: GroupInvoice) => ({ supplier: inv.from, entity: inv.to, ref: inv.number, lines: inv.lines, total_minor: inv.total_minor,
