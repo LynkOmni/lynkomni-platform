@@ -512,6 +512,7 @@ class FitGuard(unittest.TestCase):
                 pg.goto("file://" + f); pg.wait_for_timeout(300)
                 def look(where):
                     pg.mouse.move(0, 0)
+                    pg.evaluate("scrollTo(0, 0)")   # the device screen as a person sees it, not scrolled off by a long review panel (v0.150.0)
                     pg.evaluate(SETTLE)
                     bad = pg.evaluate(RAW) + pg.evaluate(NAMES) + pg.evaluate(CROWD) + pg.evaluate(AREAS) + pg.evaluate(EDGE) + pg.evaluate(CLIP) + pg.evaluate(CUT) + pg.evaluate(ICONS)
                     if bad:                   # look again after a moment: only what stays on screen counts
