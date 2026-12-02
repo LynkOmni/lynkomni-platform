@@ -894,5 +894,7 @@
  "of_acct_6120": "Insurance",
  "of_grid_eg": "e.g. {x}",
  "of_sample_business": "Sample business",
- "acl_dup_how": "Add them only if the statement truly shows them twice."
+ "acl_dup_how": "Add them only if the statement truly shows them twice.",
+ "of_acct_4050": "Sales returns and allowances",
+ "of_acct_6810": "Impairment loss on trade receivables"
 }

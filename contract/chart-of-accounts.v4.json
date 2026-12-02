@@ -1,6 +1,6 @@
 {
  "$id": "lynkomni/chart-of-accounts.v4",
- "description": "One global chart of accounts in the core (Step 0, blueprint 42 A). The double-entry journal is a projection of the event log at every tier: tiers decide which reports are shown, never what is recorded. A country that requires its own chart gets it as a country-pack mapping (`chart_of_accounts` in the pack: global code to the local code and name); the global codes are what every service, export and test use. Shared by every language, like the other contract files. Version 2 (OFFICE UPDATE, blueprint 66, section 4 step D1) keeps every version 1 code and posting unchanged and adds the accounts LynkAcc needs for bills, assets, loans, advances, held-back tax, group balances, funds and exchange rates. Each account has a `group` for the statements (cash, current_asset, non_current_asset, current_liability, non_current_liability, equity, income, other_income, cost_of_sales, expense); `contra` marks an account that grows against its type (loss of value so far); `intercompany` marks the balances removed in group books. Version 3 (owner rule 2026-12-02, every service complete for its sector: the full accounting cycle) keeps every version 2 code and posting unchanged and adds the accounts the period-end adjustments need: the allowance for doubtful debts (1105, set against what customers owe), the suspense account (1900, temporary, empty before any close), provisions (2900) and the owner's drawings (3050, set against owner's equity). Version 4 (2 December 2026, LynkAcc test 001): keeps every v3 code and posting and adds standard accounts every business needs from day one: 4510 Interest received, 6110 Bank charges and 6120 Insurance.",
+ "description": "One global chart of accounts in the core (Step 0, blueprint 42 A). The double-entry journal is a projection of the event log at every tier: tiers decide which reports are shown, never what is recorded. A country that requires its own chart gets it as a country-pack mapping (`chart_of_accounts` in the pack: global code to the local code and name); the global codes are what every service, export and test use. Shared by every language, like the other contract files. Version 2 (OFFICE UPDATE, blueprint 66, section 4 step D1) keeps every version 1 code and posting unchanged and adds the accounts LynkAcc needs for bills, assets, loans, advances, held-back tax, group balances, funds and exchange rates. Each account has a `group` for the statements (cash, current_asset, non_current_asset, current_liability, non_current_liability, equity, income, other_income, cost_of_sales, expense); `contra` marks an account that grows against its type (loss of value so far); `intercompany` marks the balances removed in group books. Version 3 (owner rule 2026-12-02, every service complete for its sector: the full accounting cycle) keeps every version 2 code and posting unchanged and adds the accounts the period-end adjustments need: the allowance for doubtful debts (1105, set against what customers owe), the suspense account (1900, temporary, empty before any close), provisions (2900) and the owner's drawings (3050, set against owner's equity). Version 4 (2 December 2026, LynkAcc test 001): keeps every v3 code and posting and adds standard accounts every business needs from day one: 4050 Sales returns and allowances (set against sales), 4510 Interest received, 6110 Bank charges, 6120 Insurance and 6810 Impairment loss on trade receivables (the expected credit loss charge, apart from 6800 Bad debts written off).",
  "accounts": {
   "1000": {
    "name": "Cash on hand",
@@ -197,6 +197,12 @@
    "type": "income",
    "group": "income"
   },
+  "4050": {
+   "name": "Sales returns and allowances",
+   "type": "income",
+   "group": "income",
+   "contra": true
+  },
   "4100": {
    "name": "Commission income",
    "type": "income",
@@ -287,6 +293,11 @@
   },
   "6800": {
    "name": "Bad debts written off",
+   "type": "expense",
+   "group": "expense"
+  },
+  "6810": {
+   "name": "Impairment loss on trade receivables",
    "type": "expense",
    "group": "expense"
   },
