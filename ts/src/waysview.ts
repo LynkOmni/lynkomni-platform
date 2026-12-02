@@ -54,7 +54,7 @@ export interface WaysState {
   /** The step-up card open now: the crucial action, what follows once it passes, the option chosen and what was typed. */
   step: StepUp | null;
 }
-export interface StepUp { action: string; then: string; option: string | null; typed: string; wrong: boolean; tries: number; last: number; ok: boolean }
+export interface StepUp { action: string; then: string; where: "inline" | "sheet"; option: string | null; typed: string; wrong: boolean; tries: number; last: number; ok: boolean }
 /** Sample accounts on the provider's page (labelled Sample): a verified and an unverified email, a Microsoft account (its email
  *  always gets LynkOmni's code) and an Apple private relay address. Nothing here is a real person. */
 const WY_OUT_SAMPLES: Record<string, { given: string; family: string; email: string; verified: boolean }[]> = {
@@ -130,7 +130,8 @@ function passwordLiveHtml(look: WaysLook, r: PasswordResult, field: string, trie
   const t = look.t, levels = WAYS_IN.password.meter as readonly string[], lv = levels.indexOf(r.meter);
   const meter = typed ? `<div class="wy-meter" data-level="${r.meter}"><span class="wy-meterbar" role="img" aria-label="${wyEsc(t("wy_pw_meter", { level: t(`wy_pw_lv_${r.meter}`) }))}">${levels.map((_, i) => `<i class="${i <= lv ? "on" : ""}"></i>`).join("")}</span><span class="wy-sub">${wyEsc(t("wy_pw_meter", { level: t(`wy_pw_lv_${r.meter}`) }))}</span></div>` : "";
   const shown = r.problems.filter((p) => tried || (typed && p !== "mismatch" && p !== "too_short"));
-  const probs = shown.map((p) => noticeHtml(t, { level: "error", text: t(`wy_pw_${p}`, { min: look.num(r.min), max: look.num(r.max) }), field, how: t("fd_type_again") })).join("");
+  // one message carries the box's id (the box points at it); any further problem is listed under it, never a second id
+  const probs = shown.map((p, i) => noticeHtml(t, { level: "error", text: t(`wy_pw_${p}`, { min: look.num(r.min), max: look.num(r.max) }), ...(i === 0 ? { field } : {}), how: t("fd_type_again") })).join("");
   const flags = typed ? r.flags.map((f) => noticeHtml(t, { level: "warning", text: t(`wy_pw_${f}`) })).join("") : "";
   return meter + probs + flags;
 }
@@ -175,9 +176,10 @@ export function stepUpHtml(look: WaysLook, st: WaysState): string {
     <div class="wy-suopts" role="radiogroup" aria-labelledby="wyStepT">${opts.map((o) => `<button type="button" class="${look.btn.secondary} wy-suopt" role="radio" aria-checked="${s.option === o.option}" data-act="wy:su2:opt:${o.option}"${s.ok ? " disabled" : ""}>${look.icon(SU_ICON[o.option] ?? "ui-lock")}<span class="wy-main"><span class="wy-nm">${wyEsc(t(`wy_su_opt_${o.option}`))}</span>${o.ready ? "" : `<span class="wy-sub">${wyEsc(t("wy_su_not_set"))}</span>`}</span></button>`).join("")}</div>
     ${wrong}${field}${s.ok ? "" : wyBtn(look, "secondary", "su2:cancel", t("wy_cancel"))}</section>`;
 }
-/** Opens the step-up card for a crucial action; once it passes, `then` runs (a wy: act). */
-export function stepUpOpen(st: WaysState, action: string, then: string): void {
-  st.step = { action, then, option: null, typed: "", wrong: false, tries: 0, last: 0, ok: false };
+/** Opens the step-up card for a crucial action; once it passes, `then` runs (a wy: act). A host that shows it in its own sheet
+ *  passes "sheet", so the page underneath never draws a second copy. */
+export function stepUpOpen(st: WaysState, action: string, then: string, where: "inline" | "sheet" = "inline"): void {
+  st.step = { action, then, where, option: null, typed: "", wrong: false, tries: 0, last: 0, ok: false };
 }
 
 // ---- sign-up -------------------------------------------------------------------------------------------------------------
@@ -423,10 +425,11 @@ export function securityHtml(look: WaysLook, st: WaysState): string {
   const contactsWhy = s.contacts.length ? contactsProblem(s.contacts) : null;
   const wordWhy = s.word ? antiPhishingProblem(s.word) : null;
   const ch = st.pw.ch;
-  const pwCard = sec("wy_pw_label", st.step && /^(password_change)$/.test(st.step.action) ? stepUpHtml(look, st)
+  const inline = st.step?.where === "inline" ? st.step : null;
+  const pwCard = sec("wy_pw_label", inline && inline.action === "password_change" ? stepUpHtml(look, st)
     : ch ? `${newPasswordHtml(look, st, "ch", t("wy_pw_new_label"))}<div class="wy-btns">${wyBtn(look, "primary", "pw:chset", t("wy_save"), " data-wait")}${wyBtn(look, "secondary", "pw:chno", t("wy_cancel"))}</div>`
     : `${st.pw.done ? noticeHtml(t, { level: "success", text: t("wy_pw_changed") }) : ""}<p class="wy-note">${wyEsc(t("wy_pw_set_note"))}</p>${wyBtn(look, "secondary", "pw:change", t("wy_pw_change"))}<p class="wy-note">${wyEsc(t("wy_pw_never"))}</p>`, "password");
-  const stepFor = (re: RegExp): string => (st.step && re.test(st.step.action) ? stepUpHtml(look, st) : "");
+  const stepFor = (re: RegExp): string => (inline && re.test(inline.action) ? stepUpHtml(look, st) : "");
   const parts = [
     sec("wy_checkup_title", (missing.length ? `<ul class="wy-rows">${missing.map((m) => `<li><span class="wy-main"><span class="wy-nm">${wyEsc(t(`wy_check_${m}`))}</span></span>${wyBtn(look, "secondary", `sec:fix:${m}`, t("wy_fix"))}</li>`).join("")}</ul>` : noticeHtml(t, { level: "success", text: t("wy_checkup_ok") })) + `<p class="wy-note">${wyEsc(t("wy_hold_note"))}</p>`, "checkup"),
     pwCard,
@@ -436,7 +439,7 @@ export function securityHtml(look: WaysLook, st: WaysState): string {
       : wyBtn(look, "secondary", "sec:authsetup", t("wy_auth_turn_on"))}`, "authenticator"),
     sec("wy_outside_title", `<p class="wy-note">${wyEsc(t("wy_outside_sec_note"))}</p><ul class="wy-rows">${OUTSIDE_IDS.map((id) => {
       const on = st.linked.includes(id), asking = st.linkAsk === id;
-      return `<li data-names="off"><span class="wy-main"><span class="wy-nm">${wyEsc(outsideName(id))}</span><span class="wy-sub">${wyEsc(t(on ? "wy_linked" : "wy_not_linked"))}</span></span>${asking ? "" : wyBtn(look, "secondary", `sec:out:${id}`, t(on ? "wy_unlink" : "wy_link"))}</li>${asking && st.step ? `<li class="wy-ask">${stepUpHtml(look, st)}</li>` : ""}`;
+      return `<li data-names="off"><span class="wy-main"><span class="wy-nm">${wyEsc(outsideName(id))}</span><span class="wy-sub">${wyEsc(t(on ? "wy_linked" : "wy_not_linked"))}</span></span>${asking ? "" : wyBtn(look, "secondary", `sec:out:${id}`, t(on ? "wy_unlink" : "wy_link"))}</li>${asking && inline && /link_outside_sign_in$/.test(inline.action) ? `<li class="wy-ask">${stepUpHtml(look, st)}</li>` : ""}`;
     }).join("")}</ul>`, "outside"),
     sec("wy_keys_title", `<p class="wy-note">${wyEsc(t("wy_keys_note"))}</p>${s.keys ? `<p class="wy-sub">${wyEsc(look.num(s.keys))}</p>` : ""}${wyBtn(look, "secondary", "sec:key", t("wy_add_key"))}`, "keys"),
     sec("wy_contacts_title", `<p class="wy-note">${wyEsc(t("wy_contacts_note"))}</p>${s.contacts.length ? `<ul class="wy-rows">${s.contacts.map((c) => `<li><span class="wy-main"><span class="wy-nm">${wyEsc(WY_PEOPLE[c] ?? c)}</span><span class="wy-sub" dir="ltr"><bdi>@${wyEsc(c)}</bdi></span></span></li>`).join("")}</ul>` : ""}${contactsWhy ? noticeHtml(t, { level: "warning", text: t(`wy_contacts_${contactsWhy}`) }) : ""}${s.contacts.length < WAYS_IN.recovery_contacts.max ? wyBtn(look, "secondary", "sec:contact", t("wy_add_contact")) : ""}`, "contacts"),

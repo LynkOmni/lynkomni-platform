@@ -586,7 +586,7 @@ const pick = <V extends string>(allowed: readonly V[], value: string, fallback: 
 const stepAction = (then: string): string => then.startsWith("lock:start") ? "sign_out_everywhere" : then.startsWith("lock:") ? "unlock_everything" : then.startsWith("adv:") ? "advanced_protection_change"
   : then.startsWith("contact:") ? "contact_change" : then.startsWith("assistc:") ? "assist_sensitive_action" : then.startsWith("passkey:") ? "remove_passkey" : then === "close" ? "close_account"
   : then.startsWith("recovery:") ? "new_recovery_code" : then.startsWith("merge:") ? "account_merge" : "close_account";
-const stepUp = (then: string): void => { S.stepup = { ok: false, then }; stepUpOpen(WY, stepAction(then), "go:stepok"); S.overlay = "stepup"; draw(); };
+const stepUp = (then: string): void => { S.stepup = { ok: false, then }; stepUpOpen(WY, stepAction(then), "go:stepok", "sheet"); S.overlay = "stepup"; draw(); };
 function act(a: string): void {
   if (namesAct(plain(a), "nmc", "person")) { draw(); return; }   // the person's own choice of how names show, on every device
   if (renameAct(plain(a), "nmr")) { draw(); return; }             // a one-time "has a new name" notice, closed
