@@ -479,8 +479,13 @@ class FitGuard(unittest.TestCase):
                 self.assertTrue(pg.locator("table.dg").count(), (state, kind))
                 bad = [x for x in pg.evaluate(SPACE) if x.startswith("table squeezed")]
                 self.assertEqual(bad, [], (state, kind))
-                across = pg.evaluate("""() => { const r = document.querySelector('table.dg tbody tr'); const c = [...r.children].map((td) => td.getBoundingClientRect()); return c.every((x) => Math.abs(x.top - c[0].top) < 4); }""")
-                self.assertTrue(across, f"{state} {kind}: a row's cells must sit on one line")
+                # one row per line while it fits: a grid of five or more columns needs 760 px of its own space, below that each row is one card
+                across = pg.evaluate("""() => { const w = document.querySelector('.dg-wrap'), many = w.classList.contains('dg-many'); if (many && w.clientWidth < 760) return 'cards'; const r = document.querySelector('table.dg tbody tr'); const c = [...r.children].map((td) => td.getBoundingClientRect()); return c.every((x) => Math.abs(x.top - c[0].top) < 4); }""")
+                if across == "cards":
+                    cards = pg.evaluate("""() => [...document.querySelectorAll('table.dg tbody tr')].every((tr) => getComputedStyle(tr).display === 'block' && tr.getBoundingClientRect().width > tr.parentElement.getBoundingClientRect().width * 0.9)""")
+                    self.assertTrue(cards, f"{state} {kind}: a wide grid that does not fit shows each row as a full-width card")
+                else:
+                    self.assertTrue(across, f"{state} {kind}: a row's cells must sit on one line")
                 pg.close()
             b.close()
 

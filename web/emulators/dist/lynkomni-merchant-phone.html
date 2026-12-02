@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-m8CwAlYR/lgFh5GbAk0nrBkXN2cm8SCn+xAUn7mh1yk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-+tbd9WCyaYw+8eaEUZ1jqTfNeB9/sweeWOKPa+mPc+I='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -1360,8 +1360,16 @@ html { font-size: 100%; }
 .dg th { overflow-wrap: normal; word-break: normal; hyphens: manual; vertical-align: bottom; }   /* a column name never splits inside a word */
 .dg input { min-inline-size: 7em; }
 .dg input[data-in$=":jno"] { min-inline-size: 3.5em; inline-size: 4em; }
-.dg-wrap { overflow-x: auto; }   /* a table wider than its space scrolls sideways inside itself, never cut */
 .dg input[data-in$=":party"], .dg input[data-in$=":desc"] { min-inline-size: 9em; }
+/* A grid with five or more columns needs more room to stay one row per line: below 760 px of its own space it becomes cards too. */
+@container (max-width: 760px) {
+  .dg-many > .dg, .dg-many > .dg > tbody, .dg-many > .dg > tbody > tr, .dg-many > .dg > tbody > tr > td { display: block; inline-size: 100%; }
+  .dg-many > .dg > thead { display: none; }
+  .dg-many > .dg > tbody > tr { padding: 8px 12px; margin-block-end: 8px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-surface); }
+  .dg-many > .dg > tbody > tr > td { padding: 6px 0; border-block-end: 1px solid var(--border-subtle); }
+  .dg-many > .dg > tbody > tr > td:last-child { border-block-end: 0; }
+  .dg-many > .dg > tbody > tr > td[data-label]::before { content: attr(data-label); display: block; margin-block-end: 2px; color: var(--text-secondary); font: 600 13px var(--font-body); }
+}
 
 /* The shared parts' pages (ts/src/sharedview.ts, CONNECT UPDATE 71.3): calendar, contacts, recycle bin, audit, consents, test copy,
    plans and limits. Design tokens only; logical properties so right-to-left mirrors; text wraps in every language. */
@@ -14938,7 +14946,7 @@ class DataGrid {
             const why = problems[r];
             return `<tr${why ? ' class="dg-bad"' : ""}>${this.cols.map((c) => `<td data-label="${esc(t(c.label))}">${box(c, r)}</td>`).join("")}<td class="dg-act"><button class="link" data-act="${prefix}:${this.id}:del:${r}" aria-label="${esc(t("of_grid_remove", { n: r + 1 }))}"${this.rows.length <= 1 ? ' disabled data-why="of_grid_last"' : ""}>${esc(t("of_grid_remove_short"))}</button></td></tr>${why ? `<tr class="dg-why"><td colspan="${this.cols.length + 1}">${esc(t("of_grid_row", { n: r + 1 }))}: ${esc(t(why))}</td></tr>` : ""}`;
         }).join("");
-        return `<div class="dg-wrap"><table class="of-table dg"><thead><tr>${this.cols.map((c) => `<th>${esc(t(c.label))}</th>`).join("")}<th><span class="sr-only">${esc(t("of_col_action"))}</span></th></tr></thead><tbody>${rows}</tbody></table></div>
+        return `<div class="dg-wrap${this.cols.length >= 5 ? " dg-many" : ""}"><table class="of-table dg"><thead><tr>${this.cols.map((c) => `<th>${esc(t(c.label))}</th>`).join("")}<th><span class="sr-only">${esc(t("of_col_action"))}</span></th></tr></thead><tbody>${rows}</tbody></table></div>
       <div class="acl-acts"><button class="secondary" data-act="${prefix}:${this.id}:add">${esc(t("of_grid_add"))}</button></div>
       <details class="dg-paste"${this.pasted ? " open" : ""}><summary>${esc(t("of_grid_paste"))}</summary><label class="of-field" for="dg-${this.id}-paste"><span>${esc(t("of_grid_paste_how"))}</span><textarea id="dg-${this.id}-paste" rows="3" data-draft data-in="${prefix}:${this.id}:paste" placeholder="${esc(t("of_grid_paste_hint"))}"></textarea></label>
       <div class="acl-acts"><button class="secondary" data-act="${prefix}:${this.id}:fill">${esc(t("of_grid_fill"))}</button></div></details>`;

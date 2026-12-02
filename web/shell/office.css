@@ -101,5 +101,13 @@
 .dg th { overflow-wrap: normal; word-break: normal; hyphens: manual; vertical-align: bottom; }   /* a column name never splits inside a word */
 .dg input { min-inline-size: 7em; }
 .dg input[data-in$=":jno"] { min-inline-size: 3.5em; inline-size: 4em; }
-.dg-wrap { overflow-x: auto; }   /* a table wider than its space scrolls sideways inside itself, never cut */
 .dg input[data-in$=":party"], .dg input[data-in$=":desc"] { min-inline-size: 9em; }
+/* A grid with five or more columns needs more room to stay one row per line: below 760 px of its own space it becomes cards too. */
+@container (max-width: 760px) {
+  .dg-many > .dg, .dg-many > .dg > tbody, .dg-many > .dg > tbody > tr, .dg-many > .dg > tbody > tr > td { display: block; inline-size: 100%; }
+  .dg-many > .dg > thead { display: none; }
+  .dg-many > .dg > tbody > tr { padding: 8px 12px; margin-block-end: 8px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-surface); }
+  .dg-many > .dg > tbody > tr > td { padding: 6px 0; border-block-end: 1px solid var(--border-subtle); }
+  .dg-many > .dg > tbody > tr > td:last-child { border-block-end: 0; }
+  .dg-many > .dg > tbody > tr > td[data-label]::before { content: attr(data-label); display: block; margin-block-end: 2px; color: var(--text-secondary); font: 600 13px var(--font-body); }
+}
