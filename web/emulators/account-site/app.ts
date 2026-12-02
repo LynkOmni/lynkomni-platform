@@ -359,9 +359,12 @@ const wait = (s: string): string => `<span class="status-wait">${icon("ui-sync")
 const off = (s: string): string => `<span class="status-off">${icon("ui-info")}<span>${esc(s)}</span></span>`;
 
 // ---------------------------------------------------------------- sign-in, sign-up, recovery
-function authSignIn(): string { wySync(); return signInHtml(wyLook(), WY); }
-function authSignUp(): string { wySync(); return signUpHtml(wyLook(), WY); }
-function authRecover(): string { wySync(); return `<div class="wy-stack">${recoverHtml(wyLook(), WY)}${WY.rc.problem === "lost_phone" ? lostPhoneHtml(wyLook(), WY) : ""}</div>`; }
+/** Sign-up, sign-in and Can't sign in? open with the LynkOmni logo centred above the box (brand place auth-onboarding; owner,
+ *  2 December 2026), like the Business app. */
+const authMark = (): string => `<div class="auth-mark">${brandMark(DATA.brand.places, "auth-onboarding", S.theme === "dark", "mark")}</div>`;
+function authSignIn(): string { wySync(); return authMark() + signInHtml(wyLook(), WY); }
+function authSignUp(): string { wySync(); return authMark() + signUpHtml(wyLook(), WY); }
+function authRecover(): string { wySync(); return `${authMark()}<div class="wy-stack">${recoverHtml(wyLook(), WY)}${WY.rc.problem === "lost_phone" ? lostPhoneHtml(wyLook(), WY) : ""}</div>`; }
 
 // ---------------------------------------------------------------- pages
 function page(): string {
@@ -552,7 +555,7 @@ function draw(): void { const dv = document.getElementById("cDevice"); if (dv) d
   for (const p of document.querySelectorAll<HTMLElement>("#panel, #log, #emkCtl")) { if (p.lang !== d.lang) p.lang = d.lang; if (p.dir !== d.dir) p.dir = d.dir; }   // the "Try it" controls speak the same language
   const logo = brandMark(DATA.brand.places, "web-header", S.theme === "dark", "brandfill", HEADER_ROOM[S.size]);
   const items = signedIn() ? navItems() : [];
-  const head = header({ logo, nav: items, notifications: signedIn() ? S.lines.filter((l) => !l.read && MESSAGES.priorities[MESSAGES.kinds[l.kind]?.priority ?? "low"]?.raises_count).length : 0, signedIn: signedIn(), title: S.size === "computer" ? undefined : t("site_short"), surface: "app" }, S.size, t, icon);
+  const head = header({ logo, nav: items, notifications: signedIn() ? S.lines.filter((l) => !l.read && MESSAGES.priorities[MESSAGES.kinds[l.kind]?.priority ?? "low"]?.raises_count).length : 0, signedIn: signedIn(), title: S.size === "computer" || !signedIn() ? undefined : t("site_short"), surface: "app" }, S.size, t, icon);
   const nav = signedIn() ? navigation(items, S.size, t, icon) : "";
   const toasts = S.undo.openToasts(Date.now()).map((u) => undoToast(u, Date.now(), t, icon)).join("");
   const shellHtml = `<div class="shell">${head}<div class="shell-body">${S.size === "phone" ? "" : nav}<main class="shell-main" id="main"><div data-wait-area data-wrap>${crumbs()}${page()}</div><div class="footer-line">${esc(S.realUser ? "" : t("sandbox"))} <span class="deeplink">account.lynkomni.com${esc(screenPath())}</span></div><div id="footSlot"></div></main></div>${S.size === "phone" ? nav : ""}${overlay()}<div class="toasts">${toasts}</div></div>`;

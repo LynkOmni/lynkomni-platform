@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-WE8SQAU2TttuIWtdHj/kYTN7dMgj6ZMmg1qC9LM97EE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-lSwTvJjvIPSTaGg2zfhHGrP9nD0L80b1K+hthGrX3MM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -1151,9 +1151,20 @@ ol.wy-list[dir="ltr"] { font-family: var(--font-mono, monospace); }
    its name as text until its own mark comes through the Partner Hub; the buttons keep the shared button shape. */
 .wy-or { display: flex; align-items: center; gap: 12px; margin: 0; color: var(--text-secondary); }
 .wy-or::before, .wy-or::after { content: ""; flex: 1; border-block-start: 1px solid var(--border-subtle); }
-.wy-outside { display: flex; flex-direction: column; gap: 8px; }
+.wy-outside { display: flex; flex-direction: column; gap: 12px; }
 .wy-out-btn { inline-size: 100%; justify-content: center; }
 .wy-rows li.wy-ask { flex-direction: column; align-items: stretch; gap: 8px; }
+/* Sign-up, sign-in and getting back in: one balanced column in the middle (owner, 2 December 2026). Full width on a phone; a
+   centred card with its own surface wherever the host gives it more room (container query, not the window). */
+.wy-auth-wrap { container-type: inline-size; inline-size: 100%; display: flex; flex-direction: column; align-items: center; }
+.wy.wy-auth { inline-size: 100%; max-inline-size: 460px; margin-inline: auto; }
+@container (min-width: 560px) {
+  .wy.wy-auth { padding: 32px; margin-block: 24px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); box-shadow: 0 1px 3px color-mix(in srgb, var(--text-primary) 8%, transparent); }
+}
+/* The LynkOmni logo opens every sign-up, sign-in and Can't sign in? page, centred above the box (owner, 2 December 2026). */
+.auth-mark { display: flex; justify-content: center; margin-block: 32px 0; }
+.auth-mark svg { inline-size: 180px; block-size: auto; }
+.auth-mark + .wy-auth-wrap .wy.wy-auth, .auth-mark + .wy-stack .wy.wy-auth:first-child { margin-block-start: 20px; }
 
 /* The browser bar's Back, Forward and Reload in every emulator that draws a browser (NAVIGATION UPDATE 102.13); included with ts/src/history.ts. */
 .navbtns { display: inline-flex; gap: 2px; flex: none; }
@@ -6063,6 +6074,7 @@ function waysStart(now, random) {
 }
 const wyBtn = (look, kind, act, label, extra = "") => `<button type="button" class="${look.btn[kind]}" data-act="wy:${wyEsc(act)}"${extra}>${wyEsc(label)}</button>`;
 const wyNever = (look) => `<div class="wy-never"><p class="wy-sub">${wyEsc(look.t("wy_never_title"))}</p><ul>${WAYS_IN.recovery.never.map((n) => `<li>${wyEsc(look.t(`wy_never_${n}`))}</li>`).join("")}</ul></div>`;
+const wyAuth = (html) => `<div class="wy-auth-wrap">${html.replace(/^<section class="wy"/, '<section class="wy wy-auth"')}</div>`;
 function outsideButtonsHtml(look, area) {
     if (!look.outside)
         return "";
@@ -6124,7 +6136,8 @@ const wyAge = (st) => {
     const b = st.su.birth, day = new Date(st.now * 1000);
     return ageCheck(Number(b.y), Number(b.m), Number(b.d), [day.getFullYear(), day.getMonth() + 1, day.getDate()], st.minAge);
 };
-function signUpHtml(look, st) {
+const signUpHtml = (look, st) => wyAuth(signUpHtmlBody(look, st));
+function signUpHtmlBody(look, st) {
     const t = look.t;
     if (st.out.provider && st.out.from === "su")
         return providerSheetHtml(look, st);
@@ -6240,7 +6253,8 @@ function whoHtml(look, st, id, next) {
     const need = via === "email" ? ` data-needs-email="${id}Email"` : via === "phone" ? ` data-needs-phone="${id}Phone"` : st.si.who.trim() ? "" : " disabled";
     return `${field}${next ? wyBtn(look, "primary", next.act, next.label, need) : ""}${wyBtn(look, "secondary", "si:via:none", t("wy_other_way"))}`;
 }
-function signInHtml(look, st) {
+const signInHtml = (look, st) => wyAuth(signInHtmlBody(look, st));
+function signInHtmlBody(look, st) {
     const t = look.t, si = st.si;
     if (st.out.provider && st.out.from === "si")
         return providerSheetHtml(look, st);
@@ -6272,7 +6286,8 @@ function signInHtml(look, st) {
     return `<section class="wy" data-wy="signin"><h1>${wyEsc(t("wy_signin_title"))}</h1>${body}${si.step === "done" ? "" : links}</section>`;
 }
 const waitWords = (look, h) => (h ? look.t("wy_wait_hours", { n: look.num(h) }) : look.t("wy_wait_none"));
-function recoverHtml(look, st) {
+const recoverHtml = (look, st) => wyAuth(recoverHtmlBody(look, st));
+function recoverHtmlBody(look, st) {
     const t = look.t, rc = st.rc;
     let body = "";
     if (rc.blocked)
@@ -6305,7 +6320,8 @@ function recoverHtml(look, st) {
     }
     return `<section class="wy" data-wy="recover"><h1>${wyEsc(t("wy_recover_title"))}</h1>${body}${wyNever(look)}${wyBtn(look, "secondary", "go:signin", t("wy_back"))}</section>`;
 }
-function lostPhoneHtml(look, st) {
+const lostPhoneHtml = (look, st) => wyAuth(lostPhoneHtmlBody(look, st));
+function lostPhoneHtmlBody(look, st) {
     const t = look.t;
     return `<section class="wy" data-wy="lost"><h1>${wyEsc(t("wy_lost_title"))}</h1><p class="wy-note">${wyEsc(t("wy_lost_note"))}</p>
     ${st.rc.locked ? noticeHtml(t, { level: "success", text: t("wy_lost_done") }) : `${whoHtml(look, st, "wyLostWho", null)}${st.si.via ? `${look.codeField("wyLostCode", t("wy_way_backup_code"))}${wyBtn(look, "primary", "rc:lostlock", t("wy_lock_now"), " data-wait")}` : ""}`}</section>`;
@@ -7817,9 +7833,10 @@ const kv = (k, v, action = "") => `<span class="k">${k}</span><span class="v">${
 const ok = (s) => `<span class="status-ok">${icon("ui-check")}<span>${esc(s)}</span></span>`;
 const wait = (s) => `<span class="status-wait">${icon("ui-sync")}<span>${esc(s)}</span></span>`;
 const off = (s) => `<span class="status-off">${icon("ui-info")}<span>${esc(s)}</span></span>`;
-function authSignIn() { wySync(); return signInHtml(wyLook(), WY); }
-function authSignUp() { wySync(); return signUpHtml(wyLook(), WY); }
-function authRecover() { wySync(); return `<div class="wy-stack">${recoverHtml(wyLook(), WY)}${WY.rc.problem === "lost_phone" ? lostPhoneHtml(wyLook(), WY) : ""}</div>`; }
+const authMark = () => `<div class="auth-mark">${brandMark(DATA.brand.places, "auth-onboarding", S.theme === "dark", "mark")}</div>`;
+function authSignIn() { wySync(); return authMark() + signInHtml(wyLook(), WY); }
+function authSignUp() { wySync(); return authMark() + signUpHtml(wyLook(), WY); }
+function authRecover() { wySync(); return `${authMark()}<div class="wy-stack">${recoverHtml(wyLook(), WY)}${WY.rc.problem === "lost_phone" ? lostPhoneHtml(wyLook(), WY) : ""}</div>`; }
 function page() {
     const now = T_NOW();
     switch (S.screen) {
@@ -8028,7 +8045,7 @@ function draw() {
     } // the "Try it" controls speak the same language
     const logo = brandMark(DATA.brand.places, "web-header", S.theme === "dark", "brandfill", HEADER_ROOM[S.size]);
     const items = signedIn() ? navItems() : [];
-    const head = header({ logo, nav: items, notifications: signedIn() ? S.lines.filter((l) => !l.read && MESSAGES.priorities[MESSAGES.kinds[l.kind]?.priority ?? "low"]?.raises_count).length : 0, signedIn: signedIn(), title: S.size === "computer" ? undefined : t("site_short"), surface: "app" }, S.size, t, icon);
+    const head = header({ logo, nav: items, notifications: signedIn() ? S.lines.filter((l) => !l.read && MESSAGES.priorities[MESSAGES.kinds[l.kind]?.priority ?? "low"]?.raises_count).length : 0, signedIn: signedIn(), title: S.size === "computer" || !signedIn() ? undefined : t("site_short"), surface: "app" }, S.size, t, icon);
     const nav = signedIn() ? navigation(items, S.size, t, icon) : "";
     const toasts = S.undo.openToasts(Date.now()).map((u) => undoToast(u, Date.now(), t, icon)).join("");
     const shellHtml = `<div class="shell">${head}<div class="shell-body">${S.size === "phone" ? "" : nav}<main class="shell-main" id="main"><div data-wait-area data-wrap>${crumbs()}${page()}</div><div class="footer-line">${esc(S.realUser ? "" : t("sandbox"))} <span class="deeplink">account.lynkomni.com${esc(screenPath())}</span></div><div id="footSlot"></div></main></div>${S.size === "phone" ? nav : ""}${overlay()}<div class="toasts">${toasts}</div></div>`;
