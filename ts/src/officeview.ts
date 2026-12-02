@@ -37,7 +37,7 @@ export interface OfficeCtx {
 }
 /** Each service's pages in the register's slots (overview, list, reports, automations, settings); records open from a list. */
 export const OFFICE_PAGES: Record<OfficeService, readonly { id: string; slot: string }[]> = {
-  lynkacc: [{ id: "acc_overview", slot: "overview" }, { id: "acc_record", slot: "list" }, { id: "acc_bills", slot: "list" }, { id: "acc_claims", slot: "list" }, { id: "acc_bank", slot: "list" }, { id: "acc_journal", slot: "list" }, { id: "acc_reports", slot: "reports" }, { id: "acc_assets", slot: "list" },
+  lynkacc: [{ id: "acc_overview", slot: "overview" }, { id: "acc_record", slot: "list" }, { id: "acc_bills", slot: "list" }, { id: "acc_claims", slot: "list" }, { id: "acc_bank", slot: "list" }, { id: "acc_journal", slot: "list" }, { id: "acc_adjust", slot: "list" }, { id: "acc_assets", slot: "list" }, { id: "acc_reconcile", slot: "reports" }, { id: "acc_reports", slot: "reports" },
     { id: "acc_close", slot: "reports" }, { id: "acc_tax", slot: "reports" }, { id: "acc_currency", slot: "reports" }, { id: "acc_stock", slot: "reports" }, { id: "acc_groups", slot: "reports" },
     { id: "acc_entity", slot: "settings" }, { id: "ent_flows", slot: "settings" }, { id: "ent_roles", slot: "settings" }, { id: "ent_entities", slot: "settings" }, { id: "ent_movein", slot: "settings" }],
   lynkinv: [{ id: "inv_overview", slot: "overview" }, { id: "inv_list", slot: "list" }, { id: "inv_new", slot: "list" }, { id: "inv_documents", slot: "list" }, { id: "inv_credit", slot: "reports" }, { id: "inv_ways", slot: "settings" }, { id: "inv_einvoice", slot: "settings" }],
@@ -98,7 +98,6 @@ export class OfficeView {
       case "crm_list": return this.crmList();
       case "crm_duplicates": return this.crmDuplicates();
       case "crm_pipeline": return this.crmPipeline();
-      case "acc_assets": return this.accAssets();
       case "acc_tax": return this.accTax();
       case "acc_currency": return this.accCurrency();
       case "acc_stock": return this.accStock();
@@ -135,12 +134,6 @@ export class OfficeView {
     return `<table class="of-table${head ? " of-stack" : ""}">${head ? `<thead><tr>${head.map((h) => `<th>${ofEsc(word(h))}</th>`).join("")}</tr></thead>` : ""}<tbody>${cells.map((r) => `<tr>${r.map((c, i) => `<td${i > 0 && /^[-\d]/.test(c) ? ' class="of-num"' : ""}${head?.[i] ? ` data-label="${ofEsc(word(head[i]!))}"` : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   }
   private m(n: number): string { return ofEsc(this.c.money(n)); }
-  private accAssets(): string {
-    const cost = 1200000, residual = 200000, years = 4, per = depreciation(cost, residual, years);
-    let left = cost;
-    const rows = per.map((d, i) => { left -= d; return [ofEsc(this.t("of_year_n", { n: i + 1 })), this.m(d), this.m(left)]; });
-    return `${this.head("acc_assets")}<p>${ofEsc(this.t("of_asset_line", { name: this.t("of_sample_asset"), cost: this.c.money(cost), years }))}</p>${this.rows(rows, ["of_col_year", "of_col_charge", "of_col_book_value"])}<p class="note">${ofEsc(this.t("of_assets_rule"))}</p>`;
-  }
   private accTax(): string {
     const bp = this.c.taxBp();
     const line = taxLine(100000, [{ kind: "sales", rate_bp: bp }, { kind: "withholding", rate_bp: 300 }]);
