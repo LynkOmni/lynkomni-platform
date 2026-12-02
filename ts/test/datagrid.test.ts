@@ -27,3 +27,17 @@ test("LynkAcc takes a journal from the table and many statement lines at once", 
   assert.equal(v.books.bank.length, 2); assert.equal(v.books.bank[1]!.amount, -2000);
   const doc = v.docFor("acc_reports"); assert.ok(doc.sections.length >= 6 && doc.title === "of_page_acc_reports");
 });
+
+test("a finished result is sent by email or as a statement in a chat, queued while offline", () => {
+  let on = false;
+  const v = new AccView({ t, money: (n) => String(n), icon: () => "", chip: (s) => `[${s}]`, today: "2026-12-02", taxBp: () => 0, online: () => on });
+  v.act("of:acc:sample");
+  v.act("of:acc:sendopen:acc_reports"); v.input("of:acc:sendto", "not-an-email"); v.act("of:acc:send:acc_reports");
+  assert.equal(v.sends.items.length, 0); assert.equal(v.note?.text, "of_send_why_email");
+  v.input("of:acc:sendto", "accountant@example.com"); v.act("of:acc:send:acc_reports");
+  assert.equal(v.sends.items[0]!.state, "queued");
+  on = true; v.draw("acc_reports"); assert.equal(v.sends.items[0]!.state, "sent");
+  v.act("of:acc:sendopen:acc_reconcile"); v.act("of:acc:sendway:chat"); v.input("of:acc:sendcustomer", "Sample customer"); v.act("of:acc:send:acc_reconcile");
+  assert.deepEqual([v.sends.items[0]!.way, v.sends.items[0]!.card, v.sends.items[0]!.to], ["chat", "statement", "Sample customer"]);
+  v.sends.cloudAnswer(v.sends.items[0]!.id, "accepted"); assert.ok(v.draw("acc_reconcile").includes("[accepted]"));
+});

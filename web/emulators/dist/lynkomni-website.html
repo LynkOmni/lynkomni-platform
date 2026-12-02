@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-WpqHxjiiD5anbipGobOCT6eEQdOqaD4EzRfEumdl+Y8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-JSXCjfYgLpK4z+aACvWJdV3sSCE91fuzuQoncCwTk80='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Website</title>
 <meta name="description" content="Interactive emulator of the website lynkomni.com on a phone and in a computer's browser: the showcase home page, a page with a walkthrough for every product, pricing and Getting paid, in 38 languages, built only from the registers.">
@@ -2598,7 +2598,7 @@ function emailFieldHtml(ctx, o) {
     const c = emailCheck(EMAIL_DOMAINS, o.text, !!o.deep);
     return `<div class="lf-field" data-email="${efEsc(o.id)}" data-deep="${o.deep ? "1" : "0"}" data-valid="${c.state === "ok" ? "1" : "0"}">
     <label for="${efEsc(o.id)}">${efEsc(o.label)}</label>
-    <input class="text lf-in" id="${efEsc(o.id)}" type="email" inputmode="email" autocomplete="email" dir="ltr" value="${efEsc(o.text)}" placeholder="name@example.com" aria-describedby="${efEsc(o.id)}-msg">
+    <input class="text lf-in" id="${efEsc(o.id)}"${o.dataIn ? ` data-in="${efEsc(o.dataIn)}"` : ""} type="email" inputmode="email" autocomplete="email" dir="ltr" value="${efEsc(o.text)}" placeholder="name@example.com" aria-describedby="${efEsc(o.id)}-msg">
     ${emailMessage(ctx, o.id, o.text, !!o.deep, !!o.submitted)}
   </div>`;
 }

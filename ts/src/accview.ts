@@ -13,11 +13,14 @@ import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 import { deliverOutput, outputsHtml, OUTPUT_KINDS } from "./outputs.js";
+import { SEND_FILES, SendOut } from "./sendout.js";
+import type { SendWay } from "./sendout.js";
+import { emailFieldHtml } from "./emailfield.js";
 import type { DocCell, DocSection, OutDoc, OutputKind } from "./outputs.js";
 import { saveBarHtml } from "./pagekit.js";
 
 type Tf = (key: string, vars?: Record<string, string | number>) => string;
-export interface AccCtx { decimals?: number; t: Tf; money: (minor: number) => string; icon: (id: string) => string; chip: (s: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string; today: string; taxBp: () => number }
+export interface AccCtx { online?: () => boolean; decimals?: number; t: Tf; money: (minor: number) => string; icon: (id: string) => string; chip: (s: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string; today: string; taxBp: () => number }
 export const ACC_PAGES = ["acc_overview", "acc_record", "acc_bills", "acc_claims", "acc_bank", "acc_journal", "acc_adjust", "acc_assets", "acc_reconcile", "acc_reports", "acc_close"] as const;
 export const ACC_KINDS = ["sale", "received", "expense", "bill", "claim", "owner_in", "drawings", "payout", "journal", "opening", "account"] as const;
 /** Adjustments a person chooses on the adjustments page (the year-end close has its own button on the close page). */
@@ -31,7 +34,7 @@ const ACL_CH = CHART as Record<string, Account>;
 
 export class AccView {
   books = new LiveBooks(ACC_PEOPLE); sampleOn = false; closed: string[] = []; who = "u-owner"; kind: Kind = "sale"; note: { ok: boolean; text: string } | null = null; ledgerOf = "1020";
-  adj: Adj = "accrual"; from = ""; f: Record<string, string> = {}; jl = new DataGrid("jl", [], 2); bl = new DataGrid("bl", [], 3); jlWhy: (string | null)[] = [];
+  adj: Adj = "accrual"; from = ""; f: Record<string, string> = {}; jl = new DataGrid("jl", [], 2); bl = new DataGrid("bl", [], 3); jlWhy: (string | null)[] = []; sends = new SendOut(); sendFor = ""; sendWay: SendWay = "email";
   constructor(private c: AccCtx) { this.clearForm(); }
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private clearForm(): void { this.f = { date: this.c.today, amount: "", tax: String(this.c.taxBp() / 100), way: "cash", account: "6000", supplier: "", customer: "", due: this.c.today, ref: "", what: "", fee: "", name: "", parent: "6000", years: "", residual: "0", method: "straight_line", rate: "", proceeds: "0" }; }
@@ -79,6 +82,7 @@ export class AccView {
   }
 
   draw(page: string): string {
+    if (this.c.online?.() ?? true) this.sends.online();
     switch (page) {
       case "acc_overview": return this.overview();
       case "acc_record": return this.record();
@@ -153,7 +157,29 @@ export class AccView {
   }
   // ---- finished results as files and print (ts/src/outputs.ts) --------------------------------------------------------------
   private cell(n: number): DocCell { return { text: this.c.money(n), minor: n, decimals: this.c.decimals ?? 2 }; }
-  private outRow(page: string): string { return outputsHtml((k) => this.t(k), aclEsc, `of:acc:out:${page}`); }
+  private outRow(page: string): string {
+    return `${outputsHtml((k) => this.t(k), aclEsc, `of:acc:out:${page}`)}<div class="acl-acts"><button class="secondary" data-act="of:acc:sendopen:${page}" aria-expanded="${this.sendFor === page}">${aclEsc(this.t("of_send_open"))}</button></div>${this.sendFor === page ? this.sendPanel(page) : ""}${this.sentList(page)}`;
+  }
+  /** Send this result by email to anyone, or as a card in a chat with one of the business's customers (customer statements). */
+  private sendPanel(page: string): string {
+    if (page !== "acc_reconcile") this.sendWay = "email";   // a chat goes only to a customer: their statement, from the reconcile page
+    const ways = (page === "acc_reconcile" ? (["email", "chat"] as const) : (["email"] as const)).map((w) => `<button class="pk-chip" aria-pressed="${w === this.sendWay}" data-act="of:acc:sendway:${w}">${aclEsc(this.t(`of_send_way_${w}`))}</button>`).join("");
+    const file = this.select("aclSendFile", "sendfile", "of_send_file", SEND_FILES.map((k) => [k, this.t(`of_out_${k}`)]));
+    const customers = this.books.aged("customers", this.c.today).map((r) => r.party);
+    const to = this.sendWay === "email" ? emailFieldHtml({ t: this.c.t }, { id: "aclSendTo", label: this.t("of_send_to"), text: this.f["sendto"] ?? "", dataIn: "of:acc:sendto" })
+      : customers.length ? this.select("aclSendCustomer", "sendcustomer", "acl_f_customer", [["", this.t("of_send_pick")], ...customers.map((c) => [c, c] as [string, string])])
+      : `<p class="note">${aclEsc(this.t("of_send_no_customers"))}</p>`;
+    const head = `<div class="of-form" role="group" aria-label="${aclEsc(this.t("of_send_open"))}"><div class="pk-chips" role="group" aria-label="${aclEsc(this.t("of_send_how"))}">${ways}</div>`;
+    if (this.sendWay === "chat" && !customers.length) return `${head}${to}</div>`;   // nobody to send to: no file or Send now, the By email choice above is the next step
+    return `${head}
+      ${to}${file}<p class="note">${aclEsc(this.t(this.sendWay === "email" ? "of_send_email_note" : "of_send_chat_note"))}</p>
+      <div class="acl-acts"><button class="primary" data-act="of:acc:send:${page}">${aclEsc(this.t("of_send_now"))}</button></div></div>`;
+  }
+  private sentList(page: string): string {
+    const items = this.sends.items.filter((i) => i.page === page);
+    if (!items.length) return "";
+    return `<ul class="rows acl-trail">${items.map((i) => `<li>${this.c.chip(i.state)}<span>${aclEsc(this.t(`of_send_line_${i.way}`, { to: i.to, file: this.t(`of_out_${i.file}`) }))}</span></li>`).join("")}</ul>`;
+  }
   /** The page's figures as one document for Word, Excel, CSV, print and PDF: the same numbers the page shows. */
   docFor(page: string): OutDoc {
     const L = this.books, [from, to] = this.range(), t = (k: string, v?: Record<string, string | number>) => this.t(k, v), m = (n: number) => this.cell(n);
@@ -330,6 +356,14 @@ export class AccView {
     else if (k === "grid") { const g = v === "bl" ? this.gridOf("bl") : this.gridOf("jl"), n = g.act(a.split(":").slice(3).join(":")); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; }
     else if (k === "out") { const kind = w as OutputKind; if ((OUTPUT_KINDS as readonly string[]).includes(kind)) { deliverOutput(this.docFor(v), kind); this.note = kind === "pdf" ? { ok: true, text: this.t("of_out_pdf_how") } : null; } }
     else if (k === "banklines") this.saveBankLines();
+    else if (k === "sendopen") { this.sendFor = this.sendFor === v ? "" : v; this.note = null; if (!this.f["sendfile"]) this.f["sendfile"] = "pdf"; }
+    else if (k === "sendway") { this.sendWay = v === "chat" ? "chat" : "email"; }
+    else if (k === "send") {
+      const card = "statement", to = this.sendWay === "email" ? this.f["sendto"] ?? "" : this.f["sendcustomer"] ?? "";
+      const why = this.sends.ask({ page: v, file: this.f["sendfile"] || "pdf", way: this.sendWay, to, card, online: this.c.online?.() ?? true });
+      this.note = why ? { ok: false, text: this.t(why) } : { ok: true, text: this.t(this.c.online?.() ?? true ? "of_send_sent" : "of_send_queued") };
+      if (!why) { this.sendFor = ""; this.f["sendto"] = ""; }
+    }
     else if (k === "save") this.save();
     else if (k === "approvebill") this.said(L.approveBill(v, who), "acl_ok_approved");
     else if (k === "paybill") this.said(L.payBill(v, { date: today, way: "bank", by: who }), "acl_ok_paid");

@@ -41,7 +41,7 @@ export function emailCheck(D: EmailDomains, text: string, deep = false): EmailCh
 // ---- the field message (where, why and how to fix; the official colours with a word, never colour alone) -------------------
 
 // ---- the email field ----------------------------------------------------------------------------------------------------------------------
-export interface EmailFieldOpts { id: string; label: string; text: string; deep?: boolean; submitted?: boolean }
+export interface EmailFieldOpts { id: string; label: string; text: string; deep?: boolean; submitted?: boolean; dataIn?: string }
 export function emailMessage(ctx: EmailCtx, id: string, text: string, deep: boolean, submitted: boolean): string {
   const c = emailCheck(EMAIL_DOMAINS, text, deep);
   if (c.state === "format" && submitted) return fieldMsgHtml(ctx.t, id, "error", ctx.t("fd_email_format"));
@@ -53,7 +53,7 @@ export function emailFieldHtml(ctx: EmailCtx, o: EmailFieldOpts): string {
   const c = emailCheck(EMAIL_DOMAINS, o.text, !!o.deep);
   return `<div class="lf-field" data-email="${efEsc(o.id)}" data-deep="${o.deep ? "1" : "0"}" data-valid="${c.state === "ok" ? "1" : "0"}">
     <label for="${efEsc(o.id)}">${efEsc(o.label)}</label>
-    <input class="text lf-in" id="${efEsc(o.id)}" type="email" inputmode="email" autocomplete="email" dir="ltr" value="${efEsc(o.text)}" placeholder="name@example.com" aria-describedby="${efEsc(o.id)}-msg">
+    <input class="text lf-in" id="${efEsc(o.id)}"${o.dataIn ? ` data-in="${efEsc(o.dataIn)}"` : ""} type="email" inputmode="email" autocomplete="email" dir="ltr" value="${efEsc(o.text)}" placeholder="name@example.com" aria-describedby="${efEsc(o.id)}-msg">
     ${emailMessage(ctx, o.id, o.text, !!o.deep, !!o.submitted)}
   </div>`;
 }
