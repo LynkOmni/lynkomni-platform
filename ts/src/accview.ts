@@ -89,7 +89,7 @@ export class AccView {
     return `<select id="${id}" data-in="of:acc:${field}">${codes.map((k) => `<option value="${aclEsc(k)}"${k === sel ? " selected" : ""}>${aclEsc(`${k} ${this.acctName(k)}`)}</option>`).join("")}</select>`;
   }
   private field(id: string, key: string, label: string, mode = "text", hint = ""): string {
-    return `<label class="of-field" for="${id}"><span>${aclEsc(this.t(label))}</span><input id="${id}" data-in="of:acc:${key}" inputmode="${mode}" autocomplete="off" value="${aclEsc(this.f[key] ?? "")}"${hint ? ` placeholder="${aclEsc(this.t(hint))}"` : ""}></label>`;
+    return `<label class="of-field" for="${id}"><span>${aclEsc(this.t(label))}</span><input id="${id}" data-in="of:acc:${key}" inputmode="${mode}" autocomplete="off" value="${aclEsc(this.f[key] ?? "")}"${hint ? ` placeholder="${aclEsc(this.t("of_grid_eg", { x: this.t(hint) }))}"` : ""}></label>`;
   }
   private select(id: string, key: string, label: string, opts: readonly [string, string][]): string {
     return `<label class="of-field" for="${id}"><span>${aclEsc(this.t(label))}</span><select id="${id}" data-in="of:acc:${key}">${opts.map(([v, l]) => `<option value="${aclEsc(v)}"${v === (this.f[key] ?? "") ? " selected" : ""}>${aclEsc(l)}</option>`).join("")}</select></label>`;
@@ -144,7 +144,7 @@ export class AccView {
     }).join("");
     const form = boss ? `<div class="acl-form">${`<label class="of-field" for="aclWorkWhat"><span>${aclEsc(this.t("acl_w_what"))}</span><input id="aclWorkWhat" data-in="of:acc:work_what" autocomplete="off" value="${aclEsc(this.workF["what"] ?? "")}" placeholder="${aclEsc(this.t("of_grid_eg", { x: this.t("acl_hint_work") }))}"></label>`}
       <label class="of-field" for="aclWorkTo"><span>${aclEsc(this.t("acl_w_to"))}</span><select id="aclWorkTo" data-in="of:acc:work_to">${this.team.filter((p) => p.role !== "owner").map((p) => `<option value="${p.id}"${(this.workF["to"] || this.team[this.team.length - 1]!.id) === p.id ? " selected" : ""}>${aclEsc(this.nameOf(p.id))}</option>`).join("")}</select></label>
-      <label class="of-field" for="aclWorkDue"><span>${aclEsc(this.t("acl_f_due"))}</span><input id="aclWorkDue" data-in="of:acc:work_due" inputmode="numeric" autocomplete="off" value="${aclEsc(this.workF["due"] ?? "")}" placeholder="${aclEsc(this.t("of_hint_date"))}"></label></div>
+      <label class="of-field" for="aclWorkDue"><span>${aclEsc(this.t("acl_f_due"))}</span><input id="aclWorkDue" data-in="of:acc:work_due" inputmode="numeric" autocomplete="off" value="${aclEsc(this.workF["due"] ?? "")}" placeholder="${aclEsc(this.t("of_grid_eg", { x: this.t("of_hint_date") }))}"></label></div>
       <div class="acl-acts"><button class="secondary" data-act="of:acc:assign">${aclEsc(this.t("acl_w_assign"))}</button></div>` : `<p class="note">${aclEsc(this.t("acl_w_who_assigns"))}</p>`;
     return `<h2>${aclEsc(this.t("acl_work"))}</h2>${rows ? `<ul class="rows">${rows}</ul>` : `<p class="note">${aclEsc(this.t("acl_work_none"))}</p>`}${form}`;
   }
@@ -899,7 +899,7 @@ export class AccView {
       ${this.table([["acl_bs_recv_gross", e.gross], ["acl_bs_allowance", -L.allowanceNow()], ["acl_bs_recv_net", e.gross - L.allowanceNow(), true]])}${this.outRow("acc_receivables")}${this.trail(4)}`;
   }
   /** A small typing box inside a table (a rate per bucket). */
-  private inputCell(key: string, dflt: string): string { const v = this.f[key] ?? dflt; return `<input class="acl-cell" inputmode="decimal" aria-label="${aclEsc(this.t("acl_col_rate"))}" value="${aclEsc(v)}" placeholder="${aclEsc(this.t("of_hint_percent"))}" data-in="of:acc:${key}">`; }
+  private inputCell(key: string, dflt: string): string { const v = this.f[key] ?? dflt; return `<input class="acl-cell" inputmode="decimal" aria-label="${aclEsc(this.t("acl_col_rate"))}" value="${aclEsc(v)}" placeholder="${aclEsc(this.t("of_grid_eg", { x: this.t("of_hint_percent") }))}" data-in="of:acc:${key}">`; }
   /** A table that stays as rows wherever it fits (ageing, registers); on a narrow screen it scrolls inside its own box. */
   private flat(head: readonly string[], rows: string[][], num: readonly number[] = []): string {
     return `<div class="acl-scroll" role="region" tabindex="0" aria-label="${aclEsc(this.t(head[0] ?? ""))}"><table class="of-table acl-flat"><thead><tr>${head.map((h, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${aclEsc(this.t(h))}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${num.includes(i) ? ' class="of-num"' : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
