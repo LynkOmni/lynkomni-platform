@@ -137,9 +137,29 @@
      "way": "quick_create",
      "file": "catalog/navigation.v1.json",
      "marker": "\"id\": \"new_customer\""
+    },
+    {
+     "way": "several_at_once",
+     "file": "ts/src/crmview.ts",
+     "marker": "new DataGrid(id, cols, 0)"
+    },
+    {
+     "way": "paste",
+     "file": "ts/src/datagrid.ts",
+     "marker": "paste(text: string): number"
+    },
+    {
+     "way": "arrives_by_itself",
+     "file": "ts/src/officeview.ts",
+     "marker": "owedBy: (name) => this.acc.books.owedBy(name)"
+    },
+    {
+     "way": "send_and_export",
+     "file": "ts/src/crmview.ts",
+     "marker": "outputsHtml("
     }
    ],
-   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+   "rest_with": "LynkCRM's next steps (catalog/requirements.v1.json step 3 onward): file import with column matching, copy, templates, many at once, keys and LynkAssist drafts"
   },
   "lynkdev": {
    "built": [],

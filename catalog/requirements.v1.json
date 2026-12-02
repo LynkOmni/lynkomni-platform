@@ -121,11 +121,7 @@
    ],
    "step": 2,
    "text": "Golden records with duplicate detection, merge with survivorship rules and data stewardship queues",
-   "status": "partial",
-   "evidence": {
-    "file": "core/crm.py",
-    "marker": "def duplicates(records):"
-   }
+   "status": "accepted"
   },
   {
    "id": "MDM-002",
@@ -1440,7 +1436,7 @@
    ],
    "step": 2,
    "text": "Accounts with hierarchy, subsidiaries, territory, lifecycle, account team and plans",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "C360-002",
@@ -1450,7 +1446,7 @@
    "doors": [],
    "step": 2,
    "text": "Contacts with roles, reporting lines, channels, language, time zone, consent and affiliations",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "C360-003",
@@ -1463,7 +1459,11 @@
    ],
    "step": 2,
    "text": "Customer 360 from sales, marketing, service, success, billing summary and usage, with source and freshness",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/crmview.ts",
+    "marker": "crl_owed_from"
+   }
   },
   {
    "id": "C360-004",
@@ -1473,11 +1473,7 @@
    "doors": [],
    "step": 2,
    "text": "Timeline, merge preview, survivorship and reversible merge",
-   "status": "partial",
-   "evidence": {
-    "file": "core/crm.py",
-    "marker": "def merge(records):"
-   }
+   "status": "accepted"
   },
   {
    "id": "LEAD-001",
@@ -2189,8 +2185,8 @@
     "MDM-001",
     "C360-003"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_crm01.test.ts; project doc claude/lynkomni-lynkcrm-test-crm01.md"
   },
   {
    "id": "CRM-02",
