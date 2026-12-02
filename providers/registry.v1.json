@@ -3802,6 +3802,36 @@
    "why_not_now": "On a device a finished result becomes a PDF through the print window's Save as PDF (ts/src/outputs.ts toPrintHtml), with the registered fonts of every script; a PDF attached to an email or a chat is made on LynkOmni's own servers from the same page, which run in production only.",
    "placeholders": [],
    "done_when": "The cloud renders toPrintHtml to a PDF with the registered fonts of every script and right-to-left pages, for attachments sent through the message system."
+  },
+  {
+   "id": "breached_password_list",
+   "name": "Breached-password list on LynkOmni's own servers",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "The checked list of breached passwords (hundreds of millions of hashes) and its regular updates are hosted with the rest of LynkOmni's infrastructure, which does not exist yet; identity/breached.py SandboxBreachedPasswords stands in.",
+   "placeholders": [
+    {
+     "file": "identity/breached.py",
+     "token": "SandboxBreachedPasswords"
+    }
+   ],
+   "done_when": "A k-anonymity range check (the first five characters of the list hash) runs on LynkOmni's own servers against a downloaded, regularly updated list; the password never leaves the server and is never logged; sign-up, change and reset refuse compromised passwords and a sign-in with one asks for a change.",
+   "blocks_note": "refusing compromised passwords for real users"
+  },
+  {
+   "id": "webauthn_verification",
+   "name": "Signed passkey and security-key check in the cloud",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Checking a passkey's signed assertion needs a reviewed WebAuthn library and real authenticators; identity/ways_in.py accepts the person's own, unremoved credential that the device reports, labelled as a stand-in.",
+   "placeholders": [
+    {
+     "file": "identity/ways_in.py",
+     "token": "_passkey_assertion_stand_in"
+    }
+   ],
+   "done_when": "Every passkey and security-key sign-in and step-up is checked by its signed assertion (challenge, origin and counter) with a reviewed library before a token is issued.",
+   "blocks_note": "passkey step-ups for real users"
   }
  ],
  "user_actions": [

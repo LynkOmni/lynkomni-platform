@@ -7,6 +7,7 @@ from identity.automations import RECOVERY_STEPS
 from services.flow import REGISTER, Flow, MAX_DEPTH
 from services.platform import Platform
 
+PW = "river stones under moonlight"   # PASSWORD UPDATE 107: every account has a password
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T0 = 1_800_000_000.0
 BUILT_SECTIONS = 3     # raise this as sections are built; every event trigger up to here must exist
@@ -22,7 +23,7 @@ class SignUpAndSecurity(unittest.TestCase):
     def signed_up(self, username="grace.k", **kw):
         s = self.a.begin_sign_up(username, "en", T0, adult_confirmed=True); p = s["person"]
         confirm_contacts(self.a, p, T0)
-        done = self.a.finish_sign_up(p, "pk-1", "Grace's phone", "pii_1", "pii_2", backup_contact="bk-1", now=T0, **kw)
+        done = self.a.finish_sign_up(p, "pk-1", "Grace's phone", "pii_1", "pii_2", backup_contact="bk-1", password=PW, now=T0, **kw)
         return p, s, done
 
     def test_sign_up_takes_a_username_checks_a_contact_and_shows_the_recovery_code_once(self):
@@ -36,11 +37,11 @@ class SignUpAndSecurity(unittest.TestCase):
         self.assertEqual(self.a.username_status("grace.k"), "taken")
         with self.assertRaises(ValueError): self.a.begin_sign_up("grace.k", "en", T0, adult_confirmed=True)
         types = [e["type"] for e in self.p.c.store.of(p, *EVENTS)]
-        self.assertEqual(types, ["AccountCreated", "PasskeyEnrolled", "TermsAccepted"])          # MASTER UPDATE 55: the terms agreed are recorded
+        self.assertEqual(types, ["AccountCreated", "PasswordSet", "PasskeyEnrolled", "TermsAccepted"])          # MASTER UPDATE 55: the terms agreed are recorded
         for e in self.p.c.store.of(p, *EVENTS):                                                           # payloads carry references only
             self.assertFalse(any(k in e["payload"] for k in ("phone", "email", "code", "recovery_code")))
         with self.assertRaises(PermissionError):                                                          # a contact must be verified first
-            q = self.a.begin_sign_up("other.one", "en", T0, adult_confirmed=True)["person"]; self.a.finish_sign_up(q, "pk", "x", "pii_3", "pii_4", now=T0)
+            q = self.a.begin_sign_up("other.one", "en", T0, adult_confirmed=True)["person"]; self.a.finish_sign_up(q, "pk", "x", "pii_3", "pii_4", password=PW, now=T0)
 
     def test_old_usernames_redirect_and_are_never_reissued(self):
         p, s, _ = self.signed_up()
@@ -159,7 +160,7 @@ class BusinessesAndMoney(unittest.TestCase):
     def setUp(self):
         os.environ.pop("LYNK_MODE", None); self.p = Platform(); self.a = self.p.account
         s = self.a.begin_sign_up("owner.one", "en", T0, adult_confirmed=True); self.owner = s["person"]; self.lid = s["lynkid"]
-        confirm_contacts(self.a, self.owner, T0); self.a.finish_sign_up(self.owner, "pk", "phone", "pii_1", "pii_2", now=T0)
+        confirm_contacts(self.a, self.owner, T0); self.a.finish_sign_up(self.owner, "pk", "phone", "pii_1", "pii_2", password=PW, now=T0)
         self.org = self.p.idp.register_org(self.owner, "Mama Shop", country="XX")["internal"]
     def tearDown(self): os.environ.pop("LYNK_MODE", None)
 

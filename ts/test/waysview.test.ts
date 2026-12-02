@@ -8,7 +8,7 @@ const rnd = (n: number): number => { seed = (seed * 1103515245 + 12345) % 214748
 const look: WaysLook = { t: (k) => k, icon: () => "", when: (s) => String(s), num: (n) => String(n), btn: { primary: "p", secondary: "s" },
   phoneField: (id) => `<phone id="${id}">`, emailField: (id) => `<email id="${id}">`, codeField: (id) => `<code id="${id}">` };
 
-test("sign-up goes through the eleven steps in order, online only, with both codes", () => {
+test("sign-up goes through the twelve steps in order, online only, with both codes", () => {
   const st = waysStart(0, rnd);
   st.online = false;
   assert.ok(/wy_offline_signup/.test(signUpHtml(look, st)));
@@ -56,7 +56,9 @@ test("sign-up goes through the eleven steps in order, online only, with both cod
   assert.ok(/wyLatin/.test(signUpHtml(look, st)), "a name in another script may add a Latin spelling");
   waysInput(st, "wy:display", "Grace", false); waysAct(st, "wy:su:next:display_name", rnd);
   assert.ok(/<email id="wyEmail">/.test(signUpHtml(look, st)));
-  for (const s of ["email", "email_code", "phone", "phone_code", "passkey"]) waysAct(st, `wy:su:next:${s}`, rnd);
+  for (const s of ["email", "email_code", "phone", "phone_code"]) waysAct(st, `wy:su:next:${s}`, rnd);
+  waysInput(st, "wy:pw:su1", "copper kettle on a windy hill", false); waysInput(st, "wy:pw:su2", "copper kettle on a windy hill", false);
+  waysAct(st, "wy:su:next:password", rnd); waysAct(st, "wy:su:next:passkey", rnd);
   const rec = signUpHtml(look, st);
   assert.equal((rec.match(/<li>/g) ?? []).length, 10, "ten backup codes, shown once");
   assert.equal(waysAct(st, "wy:su:next:recovery", rnd).event, "AccountCreated");
@@ -91,7 +93,7 @@ test("sign-in offers the person's ways strongest first and an extra check when u
 
 test("the hub shows never-allowed ways, locks first when someone else is in, and waits", () => {
   const st = waysStart(1000, rnd);
-  assert.ok(/wy_never_password/.test(recoverHtml(look, st)));
+  assert.ok(/wy_never_security_questions/.test(recoverHtml(look, st)) && !/wy_never_password/.test(recoverHtml(look, st)));
   waysAct(st, "wy:rc:problem:someone_else", rnd);
   assert.ok(/wy_lock_first/.test(recoverHtml(look, st)));
   waysAct(st, "wy:rc:lock", rnd);
@@ -159,7 +161,9 @@ test("Continue with Google, Microsoft and Apple: after or, in order, then Check 
   assert.ok(/wy_step_check_details/.test(cd) && /Ama Kwarteng/.test(cd) && /wy_email_code_next/.test(cd), "Microsoft's email always gets LynkOmni's code");
   waysAct(st, "wy:su:next:check_details", rnd);
   assert.ok(!st.su.done.includes("email_code"));
-  for (const s of ["email_code", "phone", "phone_code", "passkey", "recovery"]) waysAct(st, `wy:su:next:${s}`, rnd);
+  st.pw.su1 = st.pw.su2 = "copper kettle on a windy hill";
+  for (const s of ["email_code", "phone", "phone_code", "password", "passkey", "recovery"]) waysAct(st, `wy:su:next:${s}`, rnd);
+  assert.ok(st.su.done.includes("password"));
   assert.ok(st.linked.includes("microsoft"));
   const g = waysStart(0, rnd); waysAct(g, "wy:su:out:google", rnd); waysAct(g, "wy:out:pick:0", rnd); g.su.done = ["country", "username", "age"];
   waysAct(g, "wy:su:next:check_details", rnd);
@@ -171,7 +175,54 @@ test("Continue with Google, Microsoft and Apple: after or, in order, then Check 
   assert.deepEqual(waysAct(si, "wy:out:pick:0", rnd), { event: "SessionStarted" });
   const sec = waysStart(0, rnd);
   waysAct(sec, "wy:sec:out:apple", rnd);
-  assert.ok(/wy_fresh_check/.test(securityHtml(o, sec)) && !sec.linked.includes("apple"), "a fresh check first");
+  assert.ok(/wy_su_title/.test(securityHtml(o, sec)) && !sec.linked.includes("apple"), "the step-up card first: password, passkey or 2FA");
   assert.deepEqual(waysAct(sec, "wy:sec:outok:apple", rnd), { event: "OutsideSignInLinked" });
   assert.deepEqual(waysAct(sec, "wy:sec:out:google", rnd), {}); assert.deepEqual(waysAct(sec, "wy:sec:outok:google", rnd), { event: "OutsideSignInUnlinked" });
+});
+
+test("passwords: sign-up step, sign-in with waits, the step-up card with all three options (PASSWORD UPDATE 107)", () => {
+  const st = waysStart(1000, rnd);
+  st.su.start = "email"; st.su.done = ["country", "username", "age", "legal_name", "display_name", "email", "email_code", "phone", "phone_code"];
+  let html = signUpHtml(look, st);
+  assert.ok(/wy_step_password/.test(html) && /type="password"/.test(html) && /data-sensitive/.test(html) && !/placeholder=[^>]*wyPwsu"/.test(html));
+  st.pw.su1 = "password123456789"; st.pw.su2 = "password123456789";
+  waysAct(st, "wy:su:next:password", rnd);
+  assert.ok(!st.su.done.includes("password") && /wy_pw_common/.test(signUpHtml(look, st)), "a common password is refused with its fix");
+  st.pw.su1 = "copper kettle on a windy hill"; st.pw.su2 = "copper kettle on a windy hil";
+  waysAct(st, "wy:su:next:password", rnd);
+  assert.ok(/wy_pw_mismatch/.test(signUpHtml(look, st)));
+  st.pw.su2 = "copper kettle on a windy hill";
+  waysAct(st, "wy:su:next:password", rnd);
+  assert.ok(st.su.done.includes("password") && st.pw.su1 === "", "kept only until it is set");
+  assert.ok(/wy_not_now/.test(signUpHtml(look, st)), "the passkey is optional");
+  waysAct(st, "wy:su:skip:passkey", rnd);
+  assert.ok(st.su.done.includes("passkey"));
+  // sign-in with the password: wrong tries wait, never a wipe
+  const si = waysStart(1000, rnd); si.si.step = "ways";
+  assert.ok(/wy_way_password/.test(signInHtml(look, si)));
+  waysAct(si, "wy:si:way:password", rnd);
+  assert.equal(si.si.step, "password");
+  for (let i = 0; i < 5; i++) { si.pw.si = "not it at all"; waysAct(si, "wy:si:pw", rnd); }
+  assert.ok(/wy_pw_wait/.test(signInHtml(look, si)));
+  si.now += 301; si.pw.si = si.pw.known;
+  assert.deepEqual(waysAct(si, "wy:si:pw", rnd), { event: "SessionStarted" });
+  // the step-up card: always password, passkey and 2FA; any one is enough
+  const sec = waysStart(1000, rnd);
+  waysAct(sec, "wy:pw:change", rnd);
+  html = securityHtml(look, sec);
+  assert.ok(/wy_su_opt_password/.test(html) && /wy_su_opt_passkey/.test(html) && /wy_su_opt_two_factor/.test(html) && /wy_su_not_set/.test(html));
+  waysAct(sec, "wy:su2:opt:two_factor", rnd);
+  assert.ok(/wy_su_not_ready/.test(securityHtml(look, sec)), "2FA not set up: shown, with how to add it");
+  waysAct(sec, "wy:su2:opt:password", rnd); sec.step!.typed = "wrong words";
+  waysAct(sec, "wy:su2:go", rnd);
+  assert.ok(/wy_su_wrong/.test(securityHtml(look, sec)));
+  sec.step!.typed = sec.pw.known;
+  const r = waysAct(sec, "wy:su2:go", rnd);
+  assert.deepEqual(r.also, ["StepUpPassed"]); assert.ok(sec.pw.ch && !sec.step);
+  sec.pw.ch!.p1 = sec.pw.ch!.p2 = "copper kettle on a windy hill";
+  assert.deepEqual(waysAct(sec, "wy:pw:chset", rnd), { event: "PasswordChanged" });
+  const pk = waysStart(1000, rnd); waysAct(pk, "wy:sec:codes", rnd); waysAct(pk, "wy:su2:opt:passkey", rnd);
+  assert.deepEqual(waysAct(pk, "wy:su2:go", rnd), { event: "BackupCodesMade", also: ["StepUpPassed"] }, "a passkey is enough too");
+  const tf = waysStart(1000, rnd); tf.sec.auth = "on"; tf.pw.meets = false;
+  assert.ok(/wy_auth_off_needs_pw/.test(securityHtml(look, tf)), "2FA stays on while the password is short");
 });

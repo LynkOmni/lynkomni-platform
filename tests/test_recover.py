@@ -8,6 +8,7 @@ from tests._signup import confirm_contacts
 T0, H = 1_800_000_000, 3600
 
 
+PW = "river stones under moonlight"   # PASSWORD UPDATE 107: every account has a password
 class Hub(unittest.TestCase):
     def setUp(self):
         os.environ.pop("LYNK_MODE", None); self.p = Platform(); self.a = self.p.account; self.r = self.a.recover
@@ -15,7 +16,7 @@ class Hub(unittest.TestCase):
     def person(self, username="grace.k"):
         s = self.a.begin_sign_up(username, "en", T0, adult_confirmed=True)
         confirm_contacts(self.a, s["person"], T0)
-        done = self.a.finish_sign_up(s["person"], f"pk-{username}", "phone", f"pii_p_{username}", f"pii_e_{username}", now=T0)
+        done = self.a.finish_sign_up(s["person"], f"pk-{username}", "phone", f"pii_p_{username}", f"pii_e_{username}", password=PW, now=T0)
         return s["person"], done
 
     def test_the_hub_offers_only_the_ways_the_person_has_strongest_first(self):
@@ -28,8 +29,21 @@ class Hub(unittest.TestCase):
         self.assertEqual([w["id"] for w in ways["ways"]][:1], ["other_device"])
         self.assertIn({"id": "recovery_contacts", "wait_h": 24}, ways["ways"])
         self.assertEqual(self.r.ways(p, "someone_else")["first"], ["lock_everything"])
+        self.assertIn("backup_code", [w["id"] for w in self.r.ways(p, "forgot_password")["ways"]])   # PASSWORD UPDATE 107: the same hub
+
+    def test_a_forgotten_password_is_reset_only_after_a_recovery_way(self):
+        p, done = self.person()
+        res = self.r.start(p, "backup_code", {"code": done["backup_codes"][1]}, "new phone", T0)
+        with self.assertRaises(PermissionError):
+            self.r.reset_password("no-such", "a brand new password here", "a brand new password here", T0)
         with self.assertRaises(ValueError):
-            self.r.ways(p, "forgot_password")
+            self.r.reset_password(res["recovery_id"], "short", "short", T0)
+        self.r.reset_password(res["recovery_id"], "copper kettle on a windy hill", "copper kettle on a windy hill", T0 + 60)
+        self.assertTrue(self.a.ways.check_password(p, "copper kettle on a windy hill", T0 + 120)["ok"])
+        self.assertFalse(self.a.ways.check_password(p, PW, T0 + 130)["ok"])
+        with self.assertRaises(PermissionError):                       # once per recovery
+            self.r.reset_password(res["recovery_id"], "another long new password", "another long new password", T0 + 200)
+        self.assertTrue(self.r.restricted(p, "payouts", T0 + 300))       # the 24 restricted hours still apply
 
     def test_never_a_password_question_text_email_or_call_alone(self):
         p, _ = self.person()

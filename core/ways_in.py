@@ -1,7 +1,8 @@
 """Sign-up, sign-in, the ways to prove it's you, the account protections, the Can't sign in? hub and every reset (section 4C
 points 3 and 5, master blueprint section 87): the rules only, read from catalog/ways-in.v1.json. The account service that
 uses them is identity/account.py; ts/src/waysin.ts is the TypeScript port and contract/vectors/ways-in.v1.json keeps the two
-the same (python3 tools/waysin_vectors.py after a change). LynkOmni has no passwords and uses no outside company here."""
+the same (python3 tools/waysin_vectors.py after a change). Email, phone number and password are the standard way in, with passkeys, 2FA and recovery codes added (PASSWORD UPDATE,
+owner 2026-12-02, master blueprint section 107); no outside company proves who someone is here."""
 import json, os, re, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -14,6 +15,9 @@ OUTSIDE_BY_ID = {p["id"]: p for p in OUTSIDE["providers"]}
 WAYS = {w["id"]: w for w in W["ways"]}
 PROTECT, RECOVERY = W["protections"], W["recovery"]
 RESETS = {r["what"]: r for r in W["resets"]}
+PASSWORD, STEP_UP = W["password"], W["step_up"]
+with open(os.path.join(ROOT, "catalog", "common-passwords.v1.json"), encoding="utf-8") as f:
+    COMMON = json.load(f)
 HOUR, DAY = 3600, 86400
 
 
@@ -389,3 +393,135 @@ def owner_match_valid(matched_at, now, number_changed=False, sim_changed_at=None
     if sim_changed_at is not None and sim_changed_at > matched_at:
         return False
     return now - matched_at < OWNER["match_valid_days"] * DAY
+
+
+# ---- PASSWORD UPDATE (owner 2026-12-02, master blueprint section 107; NIST SP 800-63B-4) -----------------------------------
+# Length is what makes a password strong: no forced mix of letters, digits and symbols, spaces and every script allowed, paste
+# and password managers welcome. Common and compromised passwords are refused; the person's own details are flagged.
+_COMMON_WORDS = frozenset(COMMON["words"])
+_RUNS = ("abcdefghijklmnopqrstuvwxyz", "0123456789") + tuple(COMMON["keyboard_rows"])
+_TAIL = re.compile(r"^[0-9!@#$%^&*.?_-]+|[0-9!@#$%^&*.?_-]+$")
+
+
+def password_norm(password):
+    """The form every check compares: NFC, lower case, spaces removed."""
+    return "".join(unicodedata.normalize("NFC", password or "").lower().split())
+
+
+def password_length(password):
+    """Characters after Unicode NFC, in any script (an accent typed on its own still counts once)."""
+    return len(unicodedata.normalize("NFC", password or ""))
+
+
+def password_min(two_factor=False):
+    return PASSWORD["min_with_two_factor"] if two_factor else PASSWORD["min_alone"]
+
+
+def password_common(password):
+    """True for a password on the common list (also with digits or symbols only added before or after), one short part
+    repeated, or a straight run along the alphabet, the digits or a keyboard row (either way)."""
+    n = password_norm(password)
+    if not n:
+        return True                                              # nothing but spaces
+    if n in _COMMON_WORDS or _TAIL.sub("", n) in _COMMON_WORDS:
+        return True
+    if re.fullmatch(r"(.{1,4})\1+", n, re.S):
+        return True
+    return any(n in run or n in run[::-1] for run in _RUNS)
+
+
+def password_personal(password, personal=()):
+    """True when the password holds the person's own details: username, the part of the email before @, a part of the name,
+    or six or more digits of the phone number."""
+    n = password_norm(password)
+    for part in personal or ():
+        p = password_norm(part)
+        if not p:
+            continue
+        if "@" in p:
+            p = p.split("@", 1)[0]
+        digits = "".join(ch for ch in p if ch.isdecimal())
+        if digits and len(digits) >= 6 and len(digits) >= len(p) - 1:
+            if digits[-6:] in "".join(ch for ch in n if ch.isdecimal()):
+                return True
+            continue
+        if len(p) >= 3 and p in n:
+            return True
+    return False
+
+
+def password_meter(password, problems=(), personal=False):
+    """weak, fair, strong or very_strong: refused passwords are weak; then length decides, and the person's own details or
+    very few different characters keep it at fair at most."""
+    if problems:
+        return "weak"
+    n, length = password_norm(password), password_length(password)
+    distinct = len(set(n))
+    if length >= PASSWORD["very_strong_from"] and distinct >= PASSWORD["very_strong_distinct"]:
+        level = "very_strong"
+    elif length >= PASSWORD["min_alone"]:
+        level = "strong"
+    elif length >= PASSWORD["min_with_two_factor"]:
+        level = "fair"
+    else:
+        level = "weak"
+    if (personal or distinct < 4) and level in ("strong", "very_strong"):
+        level = "fair"
+    return level
+
+
+def password_check(password, confirm=None, personal=(), two_factor=False, compromised=False):
+    """Everything the screen and the cloud need: the problems that refuse it (too_short, too_long, common, compromised,
+    mismatch), the flags that only warn (personal), the meter and the minimum for this account."""
+    length, problems = password_length(password), []
+    if length < password_min(two_factor):
+        problems.append("too_short")
+    if length > PASSWORD["max"]:
+        problems.append("too_long")
+    if password_common(password):
+        problems.append("common")
+    if compromised:
+        problems.append("compromised")
+    if confirm is not None and unicodedata.normalize("NFC", confirm) != unicodedata.normalize("NFC", password or ""):
+        problems.append("mismatch")
+    flags = ["personal"] if password_personal(password, personal) else []
+    strength = [p for p in problems if p != "mismatch"]
+    return {"ok": not problems, "problems": problems, "flags": flags, "min": password_min(two_factor), "max": PASSWORD["max"],
+            "meter": password_meter(password, strength, bool(flags)), "meets_alone": not strength and length >= PASSWORD["min_alone"]}
+
+
+def password_wait(tries):
+    """Seconds to wait after this many wrong passwords in a row: never a wipe and never locked for good."""
+    w = PASSWORD["wrong_tries"]
+    if tries >= w["long_wait_after"]:
+        return w["long_wait_s"]
+    if tries >= w["wait_after"]:
+        return w["wait_s"]
+    return 0
+
+
+def two_factor_off_allowed(meets_alone):
+    """Turning 2FA off keeps the account safe only when the password is long enough on its own (15 or more)."""
+    return bool(meets_alone)
+
+
+# ---- step-up: crucial actions ask again, even when signed in (owner 2026-12-02) -----------------------------------------
+def step_up_needed(action):
+    return action in STEP_UP["actions"]
+
+
+def step_up_options(has):
+    """All three options, always in the same order; each says whether this person has it ready. Any one ready option is
+    enough; one that is not set up yet still shows, with how to add it."""
+    have = set(has or ())
+    ready = {"password": "password" in have, "passkey": "passkey" in have,
+             "two_factor": any(w in have for w in STEP_UP["two_factor_ways"])}
+    return [{"option": o, "ready": ready[o], "via": [w for w in STEP_UP["two_factor_ways"] if w in have] if o == "two_factor" else [o]}
+            for o in STEP_UP["options"]]
+
+
+def step_up_valid(passed_at, passed_for, action, now):
+    """A step-up counts for the action it was asked for, for a short time only."""
+    if passed_at is None or now - passed_at > STEP_UP["valid_s"] or now < passed_at:
+        return False
+    return passed_for == action or not STEP_UP["per_action"]

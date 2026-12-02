@@ -10,12 +10,13 @@ from tests._signup import confirm_contacts
 T0, DAY = 1_800_000_000, 86400
 
 
+PW = "river stones under moonlight"   # PASSWORD UPDATE 107: every account has a password
 class HoldNotText(unittest.TestCase):
     def setUp(self):
         os.environ.pop("LYNK_MODE", None); self.p = Platform(); self.a = self.p.account
         s = self.a.begin_sign_up("grace.k", "en", T0, adult_confirmed=True); self.me = s["person"]
         confirm_contacts(self.a, self.me, T0)
-        self.a.finish_sign_up(self.me, "pk-grace", "phone", "pii_p", "pii_e", now=T0)
+        self.a.finish_sign_up(self.me, "pk-grace", "phone", "pii_p", "pii_e", password=PW, now=T0)
         self.org = self.p.idp.register_org(self.me, "Mama Shop", country="XX")["internal"]
 
     def test_a_payout_change_nobody_was_reached_about_waits_until_read(self):

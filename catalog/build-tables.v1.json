@@ -2950,6 +2950,57 @@
      "done": {}
     }
    ]
+  },
+  {
+   "id": "107.6",
+   "update": "PASSWORD UPDATE",
+   "blueprint_section": 107,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "The password and step-up rules (catalog/ways-in.v1.json password and step_up, catalog/common-passwords.v1.json, core/ways_in.py, ts/src/waysin.ts, contract vectors): NIST SP 800-63B-4 lengths, common, compromised and personal checks, the strength meter, waits after wrong tries; Argon2id keeping (core/secrethash.py); the breach-list interface with its stand-in (identity/breached.py); the account side (identity/ways_in.py set, check, change, step-up for one action; identity/account.py password at sign-up, passkey optional; identity/recover.py reset after a recovery way); the password step, sign-in with a password, the change form and the step-up card with password, passkey and 2FA (ts/src/waysview.ts) in the account site and the Business app, in all 38 languages",
+     "done": {
+      "5": "v0.156.0"
+     }
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "The step-up card on every crucial action of the account site and the customer app (payout and contact changes, data download, closing, ownership); password autofill and the change-password address for password managers",
+     "done": {}
+    },
+    {
+     "sections": [
+      "9"
+     ],
+     "part": "Large payments, payouts, cards and exchange ask for the step-up card before the request goes to the licensed partner",
+     "done": {}
+    },
+    {
+     "sections": [
+      "11"
+     ],
+     "part": "Developer keys: a new key or a wider scope asks for the step-up card",
+     "done": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "Staff tools: support and LynkAssist never see or ask for a password; the breached-password list hosted and updated on LynkOmni's own servers (later item breached_password_list); the signed passkey check (later item webauthn_verification)",
+     "done": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "Store apps: the system password manager and passkeys on Android and iOS, the step-up card with the device's own fingerprint or face prompt",
+     "done": {}
+    }
+   ]
   }
  ]
 }

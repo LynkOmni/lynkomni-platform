@@ -6,10 +6,15 @@
  *  Rules kept on screen: sign-up is online only and keeps what was typed; email and phone are both needed, each with its own code;
  *  the legal name is kept apart from the display name; codes and the recovery code are shown once; sign-in offers the person's own
  *  ways, strongest first, and an extra check for a new or unusual sign-in; the hub offers only the ways the person has, with their
- *  waits; never a password, questions, a text, email or call alone, or support finishing it; one Cancel on every old device. */
+ *  waits; never questions, a text, email or call alone, or support finishing it; one Cancel on every old device.
+ *  PASSWORD UPDATE (owner 2026-12-02, master blueprint section 107): sign-up asks for a password after the phone code (the passkey
+ *  is offered, never required); sign-in offers the password among the person's ways and then 2FA when it is on; the password box
+ *  has Show, the strength meter and every problem with its fix while typing, never an example value; crucial actions ask again
+ *  with the step-up card (stepUpHtml): password, passkey and 2FA always shown, any one is enough. */
 import { WAYS_IN } from "./waysin.generated.js";
 import { signUpNext, signUpSteps, outsideName, emailNeedsCode, providerName, OUTSIDE_IDS, ageCheck, ageBlocked, legalNameProblem, displayNameProblem, displayNameStart, displayNameTidy, signInWays, extraChecks, recoveryWays, backupCodesLeftNote, checkup, contactsProblem,
-  antiPhishingProblem, sessionHours, restrictedAfterRecovery, ownerCheckMethod, ownerCheckOutcome } from "./waysin.js";
+  antiPhishingProblem, sessionHours, restrictedAfterRecovery, ownerCheckMethod, ownerCheckOutcome, passwordCheck, passwordWait, stepUpOptions, twoFactorOffAllowed } from "./waysin.js";
+import type { PasswordResult } from "./waysin.js";
 import { noticeHtml } from "./errorbox.js";
 import { asciiDigits } from "./codefield.js";
 import { check, handleFieldHtml, HANDLE_HINT } from "./usernames.js";
@@ -33,7 +38,7 @@ export interface WyOut { provider: string | null; from: "su" | "si" | "sec" | "s
 export interface WaysState {
   now: number; online: boolean; has: string[]; strongest: boolean; minAge: number;
   su: { start: string | null; done: string[]; birth: { d: string; m: string; y: string }; ageOk: boolean; ageWrong: boolean; ageConfirm: boolean; ageRefusedAt: number | null; ageClearedAt: number | null; ageId: "none" | "sent"; legal: string; tried: boolean; display: string | null; latin: string; dtried: boolean; username: string; codes: string[]; recovery: string; device: number; network: number };
-  si: { via: "email" | "username" | "phone" | null; who: string; step: "who" | "ways" | "extra" | "done"; unusual: string[]; remember: boolean; qr: boolean; numbers: number };
+  si: { via: "email" | "username" | "phone" | null; who: string; step: "who" | "ways" | "password" | "extra" | "done"; unusual: string[]; remember: boolean; qr: boolean; numbers: number };
   rc: { problem: string | null; way: string | null; started: number | null; readyAt: number | null; cancelled: boolean; done: number | null; locked: boolean; blocked: boolean };
   sec: { left: number; shown: string[] | null; auth: "off" | "setup" | "on"; authKey: string; keys: number; contacts: string[]; word: string; wordSaved: boolean;
     lock: string[]; old: string[]; activity: { type: string; at: number }[]; appLock: boolean; privacy: boolean; basic: boolean; reach: boolean };
@@ -42,7 +47,14 @@ export interface WaysState {
   /** Continue with Google, Microsoft or Apple (OUTSIDE SIGN-IN UPDATE 101): the provider page open now, the person's links, and a
    *  link or unlink waiting for its fresh check. */
   out: WyOut; linked: string[]; linkAsk: string | null;
+  /** Passwords (PASSWORD UPDATE 107): what is typed in each password box (kept only on the screen, never stored), whether Show
+   *  is on, the sample account's password facts (strong enough without 2FA, a breach found) and wrong tries in a row. */
+  pw: { known: string; su1: string; su2: string; suTried: boolean; show: boolean; si: string; siTries: number; siLast: number; siChange: boolean; meets: boolean;
+    ch: { p1: string; p2: string; tried: boolean } | null; done: boolean; rc1: string; rc2: string; rcTried: boolean; rcSet: boolean };
+  /** The step-up card open now: the crucial action, what follows once it passes, the option chosen and what was typed. */
+  step: StepUp | null;
 }
+export interface StepUp { action: string; then: string; option: string | null; typed: string; wrong: boolean; tries: number; last: number; ok: boolean }
 /** Sample accounts on the provider's page (labelled Sample): a verified and an unverified email, a Microsoft account (its email
  *  always gets LynkOmni's code) and an Apple private relay address. Nothing here is a real person. */
 const WY_OUT_SAMPLES: Record<string, { given: string; family: string; email: string; verified: boolean }[]> = {
@@ -52,19 +64,24 @@ const WY_OUT_SAMPLES: Record<string, { given: string; family: string; email: str
 };
 const wyEsc = (s: string): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const WY_ALPHABET = WAYS_IN.backup_codes.alphabet;
+/** The sample account's password (labelled Sample where it shows): until the person sets their own in sign-up, a change or a
+ *  reset on this page. A real password is never shown, kept on the page or sent anywhere but the sign-in itself. */
+export const WY_SAMPLE_PASSWORD = "river stones under moonlight";
 
 /** A fresh state for the sample person (Grace): the ways she has and her security settings. */
 export function waysStart(now: number, random: (n: number) => number): WaysState {
   const code = (): string => { let c = ""; for (let i = 0; i < WAYS_IN.backup_codes.length; i++) c += WY_ALPHABET[random(WY_ALPHABET.length)]; return `${c.slice(0, 5)}-${c.slice(5)}`; };
   const codes = Array.from({ length: WAYS_IN.backup_codes.count }, code);
   return {
-    now, online: true, has: ["passkey", "other_device", "email_code", "text_code", "backup_code", "recovery_code", "email_and_phone", "id_check"], strongest: false, minAge: 18,
+    now, online: true, has: ["password", "passkey", "other_device", "email_code", "text_code", "backup_code", "recovery_code", "email_and_phone", "id_check"], strongest: false, minAge: 18,
     su: { start: null, done: [], birth: { d: "", m: "", y: "" }, ageOk: false, ageWrong: false, ageConfirm: false, ageRefusedAt: null, ageClearedAt: null, ageId: "none", legal: "", tried: false, display: null, latin: "", dtried: false, username: "", codes, recovery: `${code()}-${code()}`, device: 0, network: 0 },
     si: { via: null, who: "", step: "who", unusual: [], remember: true, qr: false, numbers: 10 + random(90) },
     rc: { problem: null, way: null, started: null, readyAt: null, cancelled: false, done: null, locked: false, blocked: false },
     sec: { left: WAYS_IN.backup_codes.count, shown: null, auth: "off", authKey: "", keys: 0, contacts: [], word: "", wordSaved: false, lock: [], old: ["Old tablet"], activity: [], appLock: false, privacy: false, basic: false, reach: true },
     po: { consent: false, method: ownerCheckMethod(true), state: "none", until: null },
     out: { provider: null, from: null, cancelled: null, email: "", emailOk: false }, linked: ["google"], linkAsk: null,
+    pw: { known: WY_SAMPLE_PASSWORD, su1: "", su2: "", suTried: false, show: false, si: "", siTries: 0, siLast: 0, siChange: false, meets: true, ch: null, done: false, rc1: "", rc2: "", rcTried: false, rcSet: false },
+    step: null,
   };
 }
 
@@ -96,10 +113,71 @@ function providerSheetHtml(look: WaysLook, st: WaysState): string {
     <ul class="wy-rows">${(WY_OUT_SAMPLES[id] ?? []).map((a, i) => `<li><span class="wy-main"><span class="wy-nm">${wyEsc(`${a.given} ${a.family}`)}</span><span class="wy-sub" dir="ltr">${wyEsc(a.email)}</span></span>${wyBtn(look, "secondary", `out:pick:${i}`, t("wy_choose"))}</li>`).join("")}</ul>
     ${wyBtn(look, "secondary", "out:cancel", t("wy_cancel"))}</section>`;
 }
-/** Where a fresh check is needed for linking or unlinking (Security page). */
-function freshCheckHtml(look: WaysLook, id: string): string {
-  return `<p class="wy-note">${wyEsc(look.t("wy_fresh_check_note"))}</p>${look.codeField("wyOutCheck", look.t("wy_fresh_check"))}
-    <div class="wy-btns">${wyBtn(look, "primary", `sec:outok:${id}`, look.t("wy_confirm"), " data-wait")}${wyBtn(look, "secondary", "sec:outno", look.t("wy_cancel"))}</div>`;
+
+// ---- passwords (PASSWORD UPDATE, owner 2026-12-02, master blueprint section 107) --------------------------------------------
+/** The person's own details a password should not hold (flagged, never refused): username, names. */
+const wyPersonal = (st: WaysState): string[] => [st.su.username, st.su.legal, st.su.display ?? "", st.si.who].filter((x) => x.trim());
+/** The ways that count as 2FA on this sample account. */
+const wyTwoFactor = (st: WaysState): boolean => st.sec.auth === "on" || st.sec.keys > 0;
+/** A password box: its label, Show or Hide, no example value ever (a sensitive field), paste and password managers welcome. */
+function passwordBoxHtml(look: WaysLook, st: WaysState, id: string, label: string, value: string, input: string, auto: string): string {
+  const t = look.t;
+  return `<div class="wy-field wy-pw"><label for="${id}">${wyEsc(label)}</label><span class="wy-pwrow"><input class="text" id="${id}" type="${st.pw.show ? "text" : "password"}" data-in="wy:${input}" data-sensitive autocomplete="${auto}" autocapitalize="off" spellcheck="false" maxlength="${WAYS_IN.password.max * 2}" value="${wyEsc(value)}" aria-describedby="${id}-msg">`
+    + `<button type="button" class="${look.btn.secondary} wy-pwshow" data-act="wy:pw:show" aria-pressed="${st.pw.show}" aria-controls="${id}">${wyEsc(t(st.pw.show ? "wy_pw_hide" : "wy_pw_show"))}</button></span></div>`;
+}
+/** The meter and every problem with its fix, drawn again in place while the person types (waysTyped). */
+function passwordLiveHtml(look: WaysLook, r: PasswordResult, field: string, tried: boolean, typed: boolean): string {
+  const t = look.t, levels = WAYS_IN.password.meter as readonly string[], lv = levels.indexOf(r.meter);
+  const meter = typed ? `<div class="wy-meter" data-level="${r.meter}"><span class="wy-meterbar" role="img" aria-label="${wyEsc(t("wy_pw_meter", { level: t(`wy_pw_lv_${r.meter}`) }))}">${levels.map((_, i) => `<i class="${i <= lv ? "on" : ""}"></i>`).join("")}</span><span class="wy-sub">${wyEsc(t("wy_pw_meter", { level: t(`wy_pw_lv_${r.meter}`) }))}</span></div>` : "";
+  const shown = r.problems.filter((p) => tried || (typed && p !== "mismatch" && p !== "too_short"));
+  const probs = shown.map((p) => noticeHtml(t, { level: "error", text: t(`wy_pw_${p}`, { min: look.num(r.min), max: look.num(r.max) }), field, how: t("fd_type_again") })).join("");
+  const flags = typed ? r.flags.map((f) => noticeHtml(t, { level: "warning", text: t(`wy_pw_${f}`) })).join("") : "";
+  return meter + probs + flags;
+}
+/** A new password with its second box: sign-up, a change and a reset all use this one form. */
+/** The look of the last drawn password form, kept so the meter is drawn again in place while typing (no redraw, the box keeps its focus). */
+let liveLook: WaysLook | null = null;
+function newPasswordHtml(look: WaysLook, st: WaysState, kind: "su" | "ch" | "rc", label: string): string {
+  liveLook = look;
+  const t = look.t, v = kind === "su" ? [st.pw.su1, st.pw.su2, st.pw.suTried] as const : kind === "ch" ? [st.pw.ch?.p1 ?? "", st.pw.ch?.p2 ?? "", st.pw.ch?.tried ?? false] as const : [st.pw.rc1, st.pw.rc2, st.pw.rcTried] as const;
+  const r = passwordCheck(v[0], v[1], wyPersonal(st), kind !== "su" && wyTwoFactor(st));
+  const id = `wyPw${kind}`;
+  return passwordBoxHtml(look, st, id, label, v[0], `pw:${kind}1`, "new-password")
+    + passwordBoxHtml(look, st, `${id}2`, t("wy_pw_confirm_label"), v[1], `pw:${kind}2`, "new-password")
+    + `<div class="wy-pwlive" id="${id}-live" aria-live="polite">${passwordLiveHtml(look, r, id, v[2], !!v[0])}</div>`
+    + `<p class="wy-note">${wyEsc(t("wy_pw_rule", { min: look.num(r.min) }))}</p><p class="wy-note">${wyEsc(t("wy_pw_never"))}</p>`;
+}
+
+// ---- step-up: crucial actions ask again, even when signed in (owner, 2 December 2026) ---------------------------------------
+/** The ways the sample account has for a step-up. */
+const wyStepHas = (st: WaysState): string[] => [...st.has, ...(st.sec.auth === "on" ? ["authenticator"] : []), ...(st.sec.keys > 0 ? ["security_key"] : [])];
+const SU_ICON: Record<string, string> = { password: "ui-lock", passkey: "ui-user", two_factor: "ui-phone" };
+/** The step-up card: the action named, then password, passkey and 2FA, always all three in that order; any one is enough. An
+ *  option not set up yet still shows, with how to add it. Wrong tries wait like the password; the card never says which part was wrong. */
+export function stepUpHtml(look: WaysLook, st: WaysState): string {
+  const t = look.t, s = st.step;
+  if (!s) return "";
+  const opts = stepUpOptions(wyStepHas(st));
+  const wait = Math.max(0, s.last + passwordWait(s.tries) - st.now);
+  const chosen = opts.find((o) => o.option === s.option) ?? null;
+  let field = "";
+  if (s.ok) field = noticeHtml(t, { level: "success", text: t("wy_su_ok") });
+  else if (chosen && !chosen.ready) field = `${noticeHtml(t, { level: "info", text: t("wy_su_not_ready"), how: t("wy_su_set_up") })}${wyBtn(look, "secondary", `su2:setup:${chosen.option}`, t("wy_su_set_up"))}`;
+  else if (chosen?.option === "password") field = `${passwordBoxHtml(look, st, "wyStepPw", t("wy_pw_label"), s.typed, "su2:typed", "current-password")}${wyBtn(look, "primary", "su2:go", t("wy_su_confirm"), wait || !s.typed ? " disabled" : " data-wait")}`;
+  else if (chosen?.option === "passkey") field = wyBtn(look, "primary", "su2:go", t("wy_su_use_passkey"), wait ? " disabled" : " data-wait");
+  else if (chosen?.option === "two_factor") {
+    field = (chosen.via.includes("authenticator") ? `${look.codeField("wyStepCode", t("wy_su_code_label"))}${wyBtn(look, "primary", "su2:go", t("wy_su_confirm"), wait ? " disabled" : " data-wait")}` : "")
+      + (chosen.via.includes("security_key") ? wyBtn(look, chosen.via.includes("authenticator") ? "secondary" : "primary", "su2:key", t("wy_su_use_key"), wait ? " disabled" : " data-wait") : "");
+  }
+  const wrong = s.wrong && !s.ok ? noticeHtml(t, wait ? { level: "warning", text: t("wy_pw_wait", { n: look.num(Math.ceil(wait / 60)) }), how: t("fd_wait_retry") } : { level: "error", text: t("wy_su_wrong"), how: t("fd_type_again") }) : "";
+  return `<section class="wy-card wy-step" data-wy-part="stepup" role="group" aria-labelledby="wyStepT"><h2 id="wyStepT">${wyEsc(t("wy_su_title"))}</h2>
+    <p class="wy-note">${wyEsc(t("wy_su_note", { action: t(`wy_su_act_${s.action}`) }))}</p>
+    <div class="wy-suopts" role="radiogroup" aria-labelledby="wyStepT">${opts.map((o) => `<button type="button" class="${look.btn.secondary} wy-suopt" role="radio" aria-checked="${s.option === o.option}" data-act="wy:su2:opt:${o.option}"${s.ok ? " disabled" : ""}>${look.icon(SU_ICON[o.option] ?? "ui-lock")}<span class="wy-main"><span class="wy-nm">${wyEsc(t(`wy_su_opt_${o.option}`))}</span>${o.ready ? "" : `<span class="wy-sub">${wyEsc(t("wy_su_not_set"))}</span>`}</span></button>`).join("")}</div>
+    ${wrong}${field}${s.ok ? "" : wyBtn(look, "secondary", "su2:cancel", t("wy_cancel"))}</section>`;
+}
+/** Opens the step-up card for a crucial action; once it passes, `then` runs (a wy: act). */
+export function stepUpOpen(st: WaysState, action: string, then: string): void {
+  st.step = { action, then, option: null, typed: "", wrong: false, tries: 0, last: 0, ok: false };
 }
 
 // ---- sign-up -------------------------------------------------------------------------------------------------------------
@@ -221,7 +299,12 @@ function signUpHtmlBody(look: WaysLook, st: WaysState): string {
     case "email_code": body = `${look.codeField("wyEmailCode", t("wy_step_email_code"))}<p class="wy-note">${wyEsc(t("wy_code_note"))}</p>${next(true, " data-wait")}`; break;
     case "phone": body = `${look.phoneField("wyPhone", t("wy_step_phone"))}<p class="wy-note">${wyEsc(t("wy_phone_note"))}</p>${next(true, ' data-needs-phone="wyPhone" data-wait')}`; break;
     case "phone_code": body = `${look.codeField("wyPhoneCode", t("wy_step_phone_code"))}<p class="wy-note">${wyEsc(t("wy_code_note"))}</p>${next(true, " data-wait")}`; break;
-    case "passkey": body = `<p class="wy-note">${wyEsc(t("wy_passkey_note"))}</p>${wyBtn(look, "primary", "su:next:passkey", t("wy_add_passkey"))}`; break;
+    case "password": {
+      const r = passwordCheck(st.pw.su1, st.pw.su2, wyPersonal(st));
+      body = `${newPasswordHtml(look, st, "su", t("wy_pw_label"))}${next(true, r.ok ? "" : ` data-why="${wyEsc(t("wy_pw_rule", { min: look.num(r.min) }))}"`)}`; break;
+    }
+    case "passkey": body = `<p class="wy-note">${wyEsc(t("wy_passkey_note"))}</p><p class="wy-note">${wyEsc(t("wy_passkey_optional"))}</p>
+      <div class="wy-btns">${wyBtn(look, "primary", "su:next:passkey", t("wy_add_passkey"))}${wyBtn(look, "secondary", "su:skip:passkey", t("wy_not_now"))}</div>`; break;
     case "recovery": body = `${noticeHtml(t, { level: "warning", text: t("wy_recovery_note") })}
       <div class="wy-codes"><p class="wy-sub">${wyEsc(t("wy_recovery_code"))} <span class="wy-sample">${wyEsc(t("wy_sample"))}</span></p><p class="wy-code" dir="ltr">${wyEsc(st.su.recovery)}</p>
       <p class="wy-sub">${wyEsc(t("wy_backup_codes"))}</p><ol class="wy-list" dir="ltr">${st.su.codes.map((c) => `<li>${wyEsc(c)}</li>`).join("")}</ol></div>
@@ -270,13 +353,20 @@ function signInHtmlBody(look: WaysLook, st: WaysState): string {
       ${si.qr ? `<div class="wy-qr"><div class="wy-qrbox" role="img" aria-label="${wyEsc(t("wy_way_qr_code"))}">${look.icon("ui-qr")}</div><p class="wy-note">${wyEsc(t("wy_qr_note"))}</p></div>` : ""}
       <label class="wy-check"><input type="checkbox" data-in="wy:remember"${si.remember ? " checked" : ""}><span>${wyEsc(t("wy_remember"))}</span></label>
       <p class="wy-note">${wyEsc(t("wy_remember_note"))}</p>`;
+  } else if (si.step === "password") {
+    const wait = Math.max(0, st.pw.siLast + passwordWait(st.pw.siTries) - st.now);
+    body = `${passwordBoxHtml(look, st, "wySiPw", t("wy_pw_label"), st.pw.si, "pw:si", "current-password")}`
+      + (wait ? noticeHtml(t, { level: "warning", text: t("wy_pw_wait", { n: look.num(Math.ceil(wait / 60)) }), how: t("fd_wait_retry") })
+        : st.pw.siTries ? noticeHtml(t, { level: "error", text: t("wy_pw_wrong"), field: "wySiPw", how: t("fd_type_again") }) : "")
+      + wyBtn(look, "primary", "si:pw", t("wy_next"), wait || !st.pw.si ? " disabled" : " data-wait") + wyBtn(look, "secondary", "si:back", t("wy_other_way"));
   } else if (si.step === "extra") {
     const extra = extraChecks(st.has.concat(st.sec.auth === "on" ? ["authenticator"] : []));
     body = `<h2>${wyEsc(t("wy_extra_title"))}</h2><p class="wy-note">${wyEsc(t("wy_extra_note"))}</p>
       ${si.unusual.length ? `<ul class="wy-list">${si.unusual.map((u) => `<li>${wyEsc(t(`wy_unusual_${u}`))}</li>`).join("")}</ul>` : ""}
       ${look.codeField("wyExtraCode", t(`wy_way_${extra[0] ?? "backup_code"}`))}${wyBtn(look, "primary", "si:extra", t("wy_next"), " data-wait")}`;
   } else {
-    body = `${noticeHtml(t, { level: "success", text: t("wy_signed_in") })}<p class="wy-note">${wyEsc(t("wy_alert_note"))}</p>`
+    body = (st.pw.siChange ? `${noticeHtml(t, { level: "warning", text: t("wy_pw_change_needed"), how: t("wy_pw_change") })}${newPasswordHtml(look, st, "rc", t("wy_pw_new_label"))}${wyBtn(look, "primary", "pw:rcset", t("wy_save"), " data-wait")}` : "")
+      + `${noticeHtml(t, { level: "success", text: t("wy_signed_in") })}<p class="wy-note">${wyEsc(t("wy_alert_note"))}</p>`
       + (st.sec.basic ? noticeHtml(t, { level: "info", text: t("wy_basic_limits") }) : "");
   }
   return `<section class="wy" data-wy="signin"><h1>${wyEsc(t("wy_signin_title"))}</h1>${body}${si.step === "done" ? "" : links}</section>`;
@@ -292,7 +382,9 @@ function recoverHtmlBody(look: WaysLook, st: WaysState): string {
   if (rc.blocked) body = noticeHtml(t, { level: "error", text: t("wy_blocked"), how: t("fd_contact_support") });
   else if (rc.done !== null) {
     const restricted = restrictedAfterRecovery("payouts", rc.done, st.now);
-    body = `${noticeHtml(t, { level: "success", text: t("wy_recovered") })}${restricted ? noticeHtml(t, { level: "info", text: t("wy_restricted") }) : ""}${wyBtn(look, "primary", "rc:checkup", t("wy_open_checkup"))}`;
+    const reset = rc.problem === "forgot_password" ? (st.pw.rcSet ? noticeHtml(t, { level: "success", text: t("wy_pw_changed") })
+      : `<h2>${wyEsc(t("wy_pw_reset_title"))}</h2><p class="wy-note">${wyEsc(t("wy_pw_reset_note"))}</p>${newPasswordHtml(look, st, "rc", t("wy_pw_new_label"))}${wyBtn(look, "primary", "pw:rcset", t("wy_save"), " data-wait")}`) : "";
+    body = `${noticeHtml(t, { level: "success", text: t("wy_recovered") })}${restricted ? noticeHtml(t, { level: "info", text: t("wy_restricted") }) : ""}${reset}${wyBtn(look, rc.problem === "forgot_password" && !st.pw.rcSet ? "secondary" : "primary", "rc:checkup", t("wy_open_checkup"))}`;
   } else if (rc.cancelled) body = noticeHtml(t, { level: "info", text: t("wy_stopped") });
   else if (rc.started !== null && rc.readyAt !== null) {
     body = `${noticeHtml(t, { level: "info", text: t("wy_waiting", { when: look.when(rc.readyAt) }) })}<p class="wy-note">${wyEsc(t("wy_waiting_note"))}</p>
@@ -324,21 +416,27 @@ function lostPhoneHtmlBody(look: WaysLook, st: WaysState): string {
 /** The security page: the checkup first, then every way in and every protection, each with its own switch or fix. */
 export function securityHtml(look: WaysLook, st: WaysState): string {
   const t = look.t, s = st.sec;
-  const missing = checkup({ second_way: st.has.length > 1 && (s.keys > 0 || s.auth === "on" || st.has.includes("other_device")), backup_codes: !backupCodesLeftNote(s.left), recovery_contacts: s.contacts.length >= WAYS_IN.recovery_contacts.min,
+  const missing = checkup({ password_strong: st.pw.meets || wyTwoFactor(st), second_way: st.has.length > 1 && (s.keys > 0 || s.auth === "on" || st.has.includes("other_device")), backup_codes: !backupCodesLeftNote(s.left), recovery_contacts: s.contacts.length >= WAYS_IN.recovery_contacts.min,
     anti_phishing_word: s.wordSaved, old_devices: !s.old.length, number_confirmed: true, reachable: s.reach });
   const sec = (title: string, inner: string, id: string): string => `<section class="wy-card" data-wy-part="${id}"><h2>${wyEsc(t(title))}</h2>${inner}</section>`;
   const codesNote = backupCodesLeftNote(s.left);
   const contactsWhy = s.contacts.length ? contactsProblem(s.contacts) : null;
   const wordWhy = s.word ? antiPhishingProblem(s.word) : null;
+  const ch = st.pw.ch;
+  const pwCard = sec("wy_pw_label", st.step && /^(password_change)$/.test(st.step.action) ? stepUpHtml(look, st)
+    : ch ? `${newPasswordHtml(look, st, "ch", t("wy_pw_new_label"))}<div class="wy-btns">${wyBtn(look, "primary", "pw:chset", t("wy_save"), " data-wait")}${wyBtn(look, "secondary", "pw:chno", t("wy_cancel"))}</div>`
+    : `${st.pw.done ? noticeHtml(t, { level: "success", text: t("wy_pw_changed") }) : ""}<p class="wy-note">${wyEsc(t("wy_pw_set_note"))}</p>${wyBtn(look, "secondary", "pw:change", t("wy_pw_change"))}<p class="wy-note">${wyEsc(t("wy_pw_never"))}</p>`, "password");
+  const stepFor = (re: RegExp): string => (st.step && re.test(st.step.action) ? stepUpHtml(look, st) : "");
   const parts = [
     sec("wy_checkup_title", (missing.length ? `<ul class="wy-rows">${missing.map((m) => `<li><span class="wy-main"><span class="wy-nm">${wyEsc(t(`wy_check_${m}`))}</span></span>${wyBtn(look, "secondary", `sec:fix:${m}`, t("wy_fix"))}</li>`).join("")}</ul>` : noticeHtml(t, { level: "success", text: t("wy_checkup_ok") })) + `<p class="wy-note">${wyEsc(t("wy_hold_note"))}</p>`, "checkup"),
-    sec("wy_backup_codes", `<p class="wy-note">${wyEsc(t("wy_codes_left", { n: look.num(s.left) }))}</p>${codesNote ? noticeHtml(t, { level: "warning", text: t(`wy_codes_${codesNote}`) }) : ""}${s.shown ? `<ol class="wy-list" dir="ltr">${s.shown.map((c) => `<li>${wyEsc(c)}</li>`).join("")}</ol><span class="wy-sample">${wyEsc(t("wy_sample"))}</span>` : ""}${wyBtn(look, "secondary", "sec:codes", t("wy_make_new_codes"), " data-wait")}`, "codes"),
-    sec("wy_auth_title", `<p class="wy-note">${wyEsc(t("wy_auth_note"))}</p>${s.auth === "on" ? `<p class="wy-sub">${wyEsc(t("wy_auth_on"))}</p>${wyBtn(look, "secondary", "sec:authoff", t("wy_turn_off"))}<p class="wy-note">${wyEsc(t("wy_turn_off_note"))}</p>`
+    pwCard,
+    sec("wy_backup_codes", `${stepFor(/^new_backup_codes$/)}<p class="wy-note">${wyEsc(t("wy_codes_left", { n: look.num(s.left) }))}</p>${codesNote ? noticeHtml(t, { level: "warning", text: t(`wy_codes_${codesNote}`) }) : ""}${s.shown ? `<ol class="wy-list" dir="ltr">${s.shown.map((c) => `<li>${wyEsc(c)}</li>`).join("")}</ol><span class="wy-sample">${wyEsc(t("wy_sample"))}</span>` : ""}${wyBtn(look, "secondary", "sec:codes", t("wy_make_new_codes"), " data-wait")}`, "codes"),
+    sec("wy_auth_title", `<p class="wy-note">${wyEsc(t("wy_auth_note"))}</p>${s.auth === "on" ? `<p class="wy-sub">${wyEsc(t("wy_auth_on"))}</p>${stepFor(/^turn_off_two_factor$/)}${twoFactorOffAllowed(st.pw.meets) ? "" : noticeHtml(t, { level: "info", text: t("wy_auth_off_needs_pw", { min: look.num(WAYS_IN.password.min_alone) }), how: t("wy_pw_change") })}${wyBtn(look, "secondary", "sec:authoff", t("wy_turn_off"), twoFactorOffAllowed(st.pw.meets) ? "" : ` disabled data-why="${wyEsc(t("wy_auth_off_needs_pw", { min: look.num(WAYS_IN.password.min_alone) }))}"`)}<p class="wy-note">${wyEsc(t("wy_turn_off_note"))}</p>`
       : s.auth === "setup" ? `<p class="wy-sub">${wyEsc(t("wy_auth_key"))} <span class="wy-sample">${wyEsc(t("wy_sample"))}</span></p><p class="wy-code" dir="ltr">${wyEsc(s.authKey)}</p>${look.codeField("wyAuthCode", t("wy_way_authenticator"))}${wyBtn(look, "primary", "sec:authon", t("wy_auth_turn_on"), " data-wait")}`
       : wyBtn(look, "secondary", "sec:authsetup", t("wy_auth_turn_on"))}`, "authenticator"),
     sec("wy_outside_title", `<p class="wy-note">${wyEsc(t("wy_outside_sec_note"))}</p><ul class="wy-rows">${OUTSIDE_IDS.map((id) => {
       const on = st.linked.includes(id), asking = st.linkAsk === id;
-      return `<li data-names="off"><span class="wy-main"><span class="wy-nm">${wyEsc(outsideName(id))}</span><span class="wy-sub">${wyEsc(t(on ? "wy_linked" : "wy_not_linked"))}</span></span>${asking ? "" : wyBtn(look, "secondary", `sec:out:${id}`, t(on ? "wy_unlink" : "wy_link"))}</li>${asking ? `<li class="wy-ask">${freshCheckHtml(look, id)}</li>` : ""}`;
+      return `<li data-names="off"><span class="wy-main"><span class="wy-nm">${wyEsc(outsideName(id))}</span><span class="wy-sub">${wyEsc(t(on ? "wy_linked" : "wy_not_linked"))}</span></span>${asking ? "" : wyBtn(look, "secondary", `sec:out:${id}`, t(on ? "wy_unlink" : "wy_link"))}</li>${asking && st.step ? `<li class="wy-ask">${stepUpHtml(look, st)}</li>` : ""}`;
     }).join("")}</ul>`, "outside"),
     sec("wy_keys_title", `<p class="wy-note">${wyEsc(t("wy_keys_note"))}</p>${s.keys ? `<p class="wy-sub">${wyEsc(look.num(s.keys))}</p>` : ""}${wyBtn(look, "secondary", "sec:key", t("wy_add_key"))}`, "keys"),
     sec("wy_contacts_title", `<p class="wy-note">${wyEsc(t("wy_contacts_note"))}</p>${s.contacts.length ? `<ul class="wy-rows">${s.contacts.map((c) => `<li><span class="wy-main"><span class="wy-nm">${wyEsc(WY_PEOPLE[c] ?? c)}</span><span class="wy-sub" dir="ltr"><bdi>@${wyEsc(c)}</bdi></span></span></li>`).join("")}</ul>` : ""}${contactsWhy ? noticeHtml(t, { level: "warning", text: t(`wy_contacts_${contactsWhy}`) }) : ""}${s.contacts.length < WAYS_IN.recovery_contacts.max ? wyBtn(look, "secondary", "sec:contact", t("wy_add_contact")) : ""}`, "contacts"),
@@ -380,9 +478,56 @@ export function phoneOwnerHtml(look: WaysLook, st: WaysState): string {
 const WY_CODE_EVENTS: Record<string, string> = { codes: "BackupCodesMade", authon: "ExtraCheckTurnedOn", key: "SecurityKeyAdded", word: "AntiPhishingWordSet", lock: "CountryLockSet", contact: "RecoveryContactsSet" };
 /** Applies a wy: act. Returns the account event the cloud would write (for the host's event log), or null. The host's own
  *  acts (go:signup, go:recover, go:signin, rc:checkup) come back as { go } for it to follow. */
-export function waysAct(st: WaysState, act: string, random: (n: number) => number): { event?: string; go?: string } {
+export function waysAct(st: WaysState, act: string, random: (n: number) => number): { event?: string; go?: string; also?: string[] } {
   const [area, verb, arg] = act.replace(/^wy:/, "").split(":") as [string, string, string | undefined];
   if (area === "go") return { go: verb };
+  if (area === "pw") {
+    const pw = st.pw;
+    if (verb === "show") { pw.show = !pw.show; return {}; }
+    if (verb === "change") { stepUpOpen(st, "password_change", "pw:chopen"); return {}; }
+    if (verb === "chopen") { pw.ch = { p1: "", p2: "", tried: false }; pw.done = false; return {}; }
+    if (verb === "chno") { pw.ch = null; return {}; }
+    if (verb === "chset" && pw.ch) {
+      pw.ch.tried = true;
+      const r = passwordCheck(pw.ch.p1, pw.ch.p2, wyPersonal(st), wyTwoFactor(st));
+      if (!r.ok) return {};
+      pw.known = pw.ch.p1; pw.meets = r.meets_alone; pw.ch = null; pw.done = true;
+      st.sec.activity.unshift({ type: "PasswordChanged", at: st.now });
+      return { event: "PasswordChanged" };
+    }
+    if (verb === "rcset") {
+      pw.rcTried = true;
+      const r = passwordCheck(pw.rc1, pw.rc2, wyPersonal(st), wyTwoFactor(st));
+      if (!r.ok) return {};
+      pw.known = pw.rc1; pw.meets = r.meets_alone; pw.rc1 = ""; pw.rc2 = ""; pw.rcSet = true; pw.siChange = false;
+      st.sec.activity.unshift({ type: "PasswordChanged", at: st.now });
+      return { event: "PasswordChanged" };
+    }
+    return {};
+  }
+  if (area === "su2") {
+    const s = st.step;
+    if (!s) return {};
+    if (verb === "cancel") { st.step = null; st.linkAsk = null; return {}; }
+    if (verb === "opt") { s.option = arg ?? null; s.typed = ""; s.wrong = false; return {}; }
+    if (verb === "setup") {
+      st.step = null; st.linkAsk = null;
+      if (arg === "two_factor") return waysAct(st, "wy:sec:authsetup", random);
+      return { go: "security" };
+    }
+    if ((verb === "go" || verb === "key") && !s.ok) {
+      if (s.last + passwordWait(s.tries) > st.now) return {};
+      // the sample account: the password it was given; a passkey, a security key or an authenticator code on this device counts
+      const ok = s.option === "password" ? s.typed.normalize("NFC") === st.pw.known.normalize("NFC") : s.option !== null;
+      if (!ok) { s.tries += 1; s.last = st.now; s.wrong = true; s.typed = ""; return {}; }
+      const then = s.then;
+      st.step = null;
+      st.sec.activity.unshift({ type: "StepUpPassed", at: st.now });
+      const res = waysAct(st, `wy:${then}`, random);
+      return { ...res, also: ["StepUpPassed", ...(res.also ?? [])] };
+    }
+    return {};
+  }
   if (area === "out") {
     // the person's choice on the provider's page (sample): cancel, or an account; only a name and an email come back
     const o = st.out, id = o.provider ?? "";
@@ -422,7 +567,14 @@ export function waysAct(st: WaysState, act: string, random: (n: number) => numbe
       if (arg === "id" && ageBlocked(st.su.ageRefusedAt, st.su.ageClearedAt)) { st.su.ageId = "sent"; return {}; }   // the partner's answer is written by the cloud alone
       return {};
     }
+    if (verb === "skip" && arg === "passkey") { if (!st.su.done.includes("passkey")) st.su.done.push("passkey"); st.has = st.has.filter((w) => w !== "passkey"); return {}; }
     if (verb === "next" && arg) {
+      if (arg === "password") {
+        st.pw.suTried = true;
+        const r = passwordCheck(st.pw.su1, st.pw.su2, wyPersonal(st));
+        if (!r.ok) return {};
+        st.pw.known = st.pw.su1; st.pw.meets = r.meets_alone; st.pw.su1 = ""; st.pw.su2 = ""; st.pw.suTried = false;
+      }
       if (arg === "legal_name") { st.su.tried = true; if (legalNameProblem(st.su.legal)) return {}; }
       if (arg === "check_details") {
         st.su.tried = true; st.su.dtried = true; st.su.display = st.su.display ?? displayNameStart(st.su.legal);
@@ -450,8 +602,18 @@ export function waysAct(st: WaysState, act: string, random: (n: number) => numbe
     if (verb === "out" && arg && OUTSIDE_IDS.includes(arg)) { st.out = { provider: arg, from: "si", cancelled: null, email: "", emailOk: false }; return {}; }
     if (verb === "outnew" && arg && OUTSIDE_IDS.includes(arg)) { st.out = { provider: arg, from: "su", cancelled: null, email: "", emailOk: false }; return { go: "signup" }; }
     if (verb === "who") { st.si.step = "ways"; return {}; }
+    if (verb === "back") { st.si.step = "ways"; st.pw.si = ""; return {}; }
+    if (verb === "pw") {
+      const pw = st.pw;
+      if (pw.siLast + passwordWait(pw.siTries) > st.now) return {};
+      if (pw.si.normalize("NFC") !== pw.known.normalize("NFC")) { pw.siTries += 1; pw.siLast = st.now; pw.si = ""; return {}; }
+      pw.siTries = 0; pw.si = "";
+      st.si.step = st.si.unusual.length || wyTwoFactor(st) ? "extra" : "done";
+      return st.si.step === "done" ? { event: "SessionStarted" } : {};
+    }
     if (verb === "way") {
       if (arg === "qr_code") { st.si.qr = !st.si.qr; return {}; }
+      if (arg === "password") { st.si.step = "password"; st.pw.si = ""; return {}; }
       st.si.step = st.si.unusual.length || arg === "email_code" || arg === "text_code" ? "extra" : "done";
       return st.si.step === "done" ? { event: "SessionStarted" } : {};
     }
@@ -492,13 +654,17 @@ export function waysAct(st: WaysState, act: string, random: (n: number) => numbe
   }
   if (area === "sec") {
     const s = st.sec, ev = WY_CODE_EVENTS[verb];
+    if (verb === "codes" && arg !== "ok") { stepUpOpen(st, "new_backup_codes", "sec:codes:ok"); return {}; }
+    if (verb === "authoff" && arg !== "ok") { if (!twoFactorOffAllowed(st.pw.meets)) return {}; stepUpOpen(st, "turn_off_two_factor", "sec:authoff:ok"); return {}; }
     if (verb === "codes") { const fresh = waysStart(st.now, random).su.codes; s.shown = fresh; s.left = fresh.length; }
     else if (verb === "authsetup") { s.auth = "setup"; let k = ""; for (let i = 0; i < 32; i++) k += WY_ALPHABET[random(WY_ALPHABET.length)]; s.authKey = k.replace(/(.{4})/g, "$1 ").trim(); return {}; }
     else if (verb === "authon") s.auth = "on";
     else if (verb === "authoff") { s.auth = "off"; return { event: "ExtraCheckTurnedOff" }; }
     else if (verb === "key") s.keys += 1;
-    else if (verb === "out" && arg && OUTSIDE_IDS.includes(arg)) { st.linkAsk = arg; return {}; }   // a fresh check first
-    else if (verb === "outno") { st.linkAsk = null; return {}; }
+    else if (verb === "out" && arg && OUTSIDE_IDS.includes(arg)) {   // the step-up card first: password, passkey or 2FA
+      st.linkAsk = arg; stepUpOpen(st, st.linked.includes(arg) ? "unlink_outside_sign_in" : "link_outside_sign_in", `sec:outok:${arg}`); return {};
+    }
+    else if (verb === "outno") { st.linkAsk = null; st.step = null; return {}; }
     else if (verb === "outok" && arg && st.linkAsk === arg) {
       st.linkAsk = null;
       const on = st.linked.includes(arg);
@@ -515,6 +681,7 @@ export function waysAct(st: WaysState, act: string, random: (n: number) => numbe
     else if (verb === "notme") return { event: "EverythingLocked" };
     else if (verb === "fix") {
       if (arg === "reachable") { s.reach = true; return {}; }   // the sample: the email confirmed again, or the app signed in
+      if (arg === "password_strong") return waysAct(st, "wy:pw:change", random);
       const fixes: Record<string, string> = { backup_codes: "codes", recovery_contacts: "contact", old_devices: "old", second_way: "key" };
       if (arg === "recovery_contacts") { while (s.contacts.length < WAYS_IN.recovery_contacts.min - 1) waysAct(st, "wy:sec:contact", random); }
       return arg && fixes[arg] ? waysAct(st, `wy:sec:${fixes[arg]}`, random) : { go: "focus:wyWord" };
@@ -533,7 +700,20 @@ export function waysTyped(root: ParentNode, st: WaysState, field: string, _t: Wa
     if (next) next.disabled = !birthFilled(st.su.birth);
     return;
   }
-  if (field.replace(/^wy:/, "") !== "who") return;
+  const f = field.replace(/^wy:/, "");
+  const kind = /^pw:(su|ch|rc)[12]$/.exec(f)?.[1] as "su" | "ch" | "rc" | undefined;
+  if (kind) {
+    const v = kind === "su" ? [st.pw.su1, st.pw.su2, st.pw.suTried] as const : kind === "ch" ? [st.pw.ch?.p1 ?? "", st.pw.ch?.p2 ?? "", st.pw.ch?.tried ?? false] as const : [st.pw.rc1, st.pw.rc2, st.pw.rcTried] as const;
+    const live = root.querySelector<HTMLElement>(`#wyPw${kind}-live`);
+    if (live && liveLook) live.innerHTML = passwordLiveHtml(liveLook, passwordCheck(v[0], v[1], wyPersonal(st), kind !== "su" && wyTwoFactor(st)), `wyPw${kind}`, v[2], !!v[0]);
+    return;
+  }
+  if (f === "pw:si" || f === "su2:typed") {
+    const next = root.querySelector<HTMLButtonElement>(f === "pw:si" ? '[data-act$="si:pw"]' : '[data-act$="su2:go"]');
+    if (next) next.disabled = !(f === "pw:si" ? st.pw.si : st.step?.typed ?? "");
+    return;
+  }
+  if (f !== "who") return;
   const next = root.querySelector<HTMLButtonElement>('[data-act$="si:who"]');
   if (next) next.disabled = !st.si.who.trim();
 }
@@ -548,6 +728,14 @@ export function waysInput(st: WaysState, field: string, value: string, checked: 
   else if (f === "latin") { st.su.latin = value; st.su.dtried = false; }
   else if (f === "username") st.su.username = value.trim().replace(/^@/, "").toLowerCase().slice(0, 30);
   else if (f === "who") st.si.who = value;
+  else if (f === "pw:su1") st.pw.su1 = value;
+  else if (f === "pw:su2") st.pw.su2 = value;
+  else if (f === "pw:ch1" && st.pw.ch) st.pw.ch.p1 = value;
+  else if (f === "pw:ch2" && st.pw.ch) st.pw.ch.p2 = value;
+  else if (f === "pw:rc1") st.pw.rc1 = value;
+  else if (f === "pw:rc2") st.pw.rc2 = value;
+  else if (f === "pw:si") st.pw.si = value;
+  else if (f === "su2:typed" && st.step) { st.step.typed = value; st.step.wrong = false; }
   else if (f === "remember") st.si.remember = checked;
   else if (f === "word") { st.sec.word = value; st.sec.wordSaved = false; }
   else if (f === "strongest") st.strongest = checked;

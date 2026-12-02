@@ -4,6 +4,7 @@ import glob, json, os, re, subprocess, sys, unittest
 from core import phone as P
 from tests._signup import confirm_contacts
 
+PW = "river stones under moonlight"   # PASSWORD UPDATE 107: every account has a password
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -81,7 +82,7 @@ class Contacts(unittest.TestCase):
     def person(self, name, phone, email):
         s = self.a.begin_sign_up(name, "en", self.T0, adult_confirmed=True); who = s["person"]
         confirm_contacts(self.a, who, self.T0)
-        self.a.finish_sign_up(who, "pk", "phone", phone, email, now=self.T0); return who
+        self.a.finish_sign_up(who, "pk", "phone", phone, email, password=PW, now=self.T0); return who
 
     def test_codes_last_five_minutes_and_resending_waits(self):
         from identity.account import CodeWait
@@ -100,7 +101,7 @@ class Contacts(unittest.TestCase):
         self.person("ama.k", "pii_phone_1", "pii_mail_1")
         s = self.a.begin_sign_up("kofi.m", "en", self.T0, adult_confirmed=True); who = s["person"]
         confirm_contacts(self.a, who, self.T0)
-        with self.assertRaises(PermissionError): self.a.finish_sign_up(who, "pk", "phone", "pii_phone_1", "pii_mail_2", now=self.T0)
+        with self.assertRaises(PermissionError): self.a.finish_sign_up(who, "pk", "phone", "pii_phone_1", "pii_mail_2", password=PW, now=self.T0)
 
     def test_a_number_given_to_someone_else_leaves_the_account_and_numbers_are_confirmed_yearly(self):
         who = self.person("ama.k", "pii_phone_1", "pii_mail_1")

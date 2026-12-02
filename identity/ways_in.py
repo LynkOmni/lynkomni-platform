@@ -7,7 +7,8 @@ import base64, calendar, hashlib, hmac, json, secrets, struct, time, uuid
 
 
 from core import ways_in as WI
-from core.secrethash import code_hash, code_matches
+from core.secrethash import code_hash, code_matches, password_hash, password_matches, password_needs_rehash
+from identity.breached import SandboxBreachedPasswords
 
 DAY, HOUR = 86400, 3600
 CODE_ALPHABET = WI.W["backup_codes"]["alphabet"]           # no 0, O, 1 or I: easy to read from paper
@@ -45,7 +46,11 @@ class WaysIn:
         create table if not exists wi_tries(person text, at real);
         create table if not exists wi_extra_tries(person text, at real);
         create table if not exists wi_org(org text primary key, rules text);
-        create table if not exists wi_basic(person text primary key);""")
+        create table if not exists wi_basic(person text primary key);
+        create table if not exists wi_password(person text primary key, hash text, set_at real, meets_alone int, change_needed int);
+        create table if not exists wi_pw_tries(person text, at real);
+        create table if not exists wi_stepups(token text primary key, person text, action text, option text, at real);""")
+        self.breached = SandboxBreachedPasswords()     # production: the k-anonymity list check (later item breached_password_list)
 
     @property
     def _box(self):
@@ -135,6 +140,9 @@ class WaysIn:
         """Turning an extra check off needs a fresh check and waits out the cool-off (identity/protection.py)."""
         if not fresh_check:
             raise PermissionError("turning a check off needs a fresh check")
+        pw = self.db.execute("select meets_alone from wi_password where person=?", (person,)).fetchone()
+        if way == "authenticator" and pw and not WI.two_factor_off_allowed(pw[0]):
+            raise PermissionError(f"make your password at least {WI.PASSWORD['min_alone']} characters first: without 2FA it must be strong on its own")
         m = self.a.protect.may(person, "remove_passkey", now)
         if not m["ok"]:
             raise PermissionError(f"held: {m['why']}")
@@ -305,8 +313,16 @@ class WaysIn:
                 "anti_phishing_word": self.word_for_message(person) is not None,
                 "old_devices": not any(WI.old_device(l, _now(now)) for (l,) in self.db.execute("select last_used from wi_devices where person=?", (person,))),
                 "number_confirmed": True,
-                "reachable": self.reachable(person)}
+                "reachable": self.reachable(person),
+                "password_strong": self._password_strong(person)}
         return WI.checkup(have)
+
+    def _password_strong(self, person):
+        """Long enough on its own (15 or more), or 2FA on; an account with no password yet has nothing to fix here."""
+        r = self.db.execute("select meets_alone,change_needed from wi_password where person=?", (person,)).fetchone()
+        if not r:
+            return True
+        return not r[1] and (bool(r[0]) or "authenticator" in self.extras(person) or bool(self.security_keys(person)))
 
     # ---- basic phone accounts: phone and PIN only, limited until an email is added ------------------------------------
     def mark_basic_phone(self, person):
@@ -338,6 +354,125 @@ class WaysIn:
         return json.loads(r[0]) if r else {}
 
 
+    # ---- PASSWORD UPDATE (owner 2026-12-02, master blueprint section 107): kept only as Argon2id, never in an event -------
+    def has_password(self, person):
+        return bool(self.db.execute("select 1 from wi_password where person=?", (person,)).fetchone())
+
+    def password_check(self, person, password, confirm=None, personal=()):
+        """What the screen shows while typing, with the breach check the cloud adds."""
+        two_factor = "authenticator" in self.extras(person) or bool(self.security_keys(person))
+        return WI.password_check(password, confirm, personal, two_factor, self.breached.is_compromised(password))
+
+    def set_password(self, person, password, confirm, personal=(), how="sign_up", stepup_token=None, now=None):
+        """Sets or changes the password. A change needs a fresh step-up (catalog step_up actions password_change); a reset
+        comes only through Can't sign in? (identity/recover.py). The old password is never asked to be reused or hinted."""
+        if how == "change" and not self.a.auth.stepup_valid(stepup_token, now=now):
+            raise PermissionError("changing your password needs you to prove it's you first: password, passkey or 2FA")
+        r = self.password_check(person, password, confirm, personal)
+        if not r["ok"]:
+            raise ValueError("password refused: " + ", ".join(r["problems"]))
+        first = not self.has_password(person)
+        self.db.execute("insert or replace into wi_password values(?,?,?,?,0)", (person, password_hash(password), _now(now), int(r["meets_alone"])))
+        self.db.execute("delete from wi_pw_tries where person=?", (person,)); self.db.commit()
+        self._emit(person, "PasswordSet" if first else "PasswordChanged", {"how": how}, now)
+        if not first:
+            self.a.contact_notices.append({"kind": "every", "person": person, "message": "password_changed"})
+        return {"meter": r["meter"], "flags": r["flags"]}
+
+    def password_wait(self, person, now=None):
+        rows = [r[0] for r in self.db.execute("select at from wi_pw_tries where person=? order by at", (person,))]
+        if not rows:
+            return 0
+        wait = WI.password_wait(len(rows))
+        return max(0, int(rows[-1] + wait - _now(now))) if wait else 0
+
+    def check_password(self, person, password, now=None):
+        """A sign-in or step-up with the password: waits after wrong tries (never a wipe, never locked for good); a correct
+        password that has since appeared in a breach asks for a change at once."""
+        wait = self.password_wait(person, now)
+        if wait:
+            return {"ok": False, "wait_s": wait}
+        row = self.db.execute("select hash,change_needed from wi_password where person=?", (person,)).fetchone()
+        if not row or not password_matches(password, row[0]):
+            self.db.execute("insert into wi_pw_tries values(?,?)", (person, _now(now))); self.db.commit()
+            return {"ok": False, "wait_s": self.password_wait(person, now)}
+        self.db.execute("delete from wi_pw_tries where person=?", (person,))
+        if password_needs_rehash(row[0]):
+            self.db.execute("update wi_password set hash=? where person=?", (password_hash(password), person))
+        needed = bool(row[1])
+        if not needed and self.breached.is_compromised(password):
+            needed = True
+            self.db.execute("update wi_password set change_needed=1 where person=?", (person,))
+            self._emit(person, "PasswordChangeNeeded", {"why": "compromised_found"}, now)
+        self.db.commit()
+        two_factor = "authenticator" in self.extras(person) or bool(self.security_keys(person))
+        return {"ok": True, "change_needed": needed, "then": "two_factor" if two_factor else None}
+
+    def ways_ready(self, person):
+        """The ways this person has for a step-up: password, passkey, authenticator, security key."""
+        have = set()
+        if self.has_password(person):
+            have.add("password")
+        if self.db.execute("select 1 from acct_passkeys where person=? and revoked_at is null", (person,)).fetchone():
+            have.add("passkey")
+        if "authenticator" in self.extras(person):
+            have.add("authenticator")
+        if self.security_keys(person):
+            have.add("security_key")
+        return sorted(have)
+
+    # ---- step-up: crucial actions ask again even when signed in; all three options shown, any one is enough -------------
+    def step_up_options(self, person, action):
+        if not WI.step_up_needed(action):
+            raise ValueError(f"{action} is not a step-up action (catalog/ways-in.v1.json step_up.actions)")
+        return {"action": action, "options": WI.step_up_options(self.ways_ready(person)), "valid_s": WI.STEP_UP["valid_s"]}
+
+    def step_up(self, person, action, option, proof, now=None):
+        """Proves it is the person for one action. option: password (the password), passkey (the passkey the device just
+        used, by its locrd; the passkey_assertion_stand_in until the reviewed WebAuthn check, later item webauthn_verification),
+        or two_factor (an authenticator code, or a security key by its locrd). Returns a token for that action only, valid
+        for a short time; wrong tries wait like the password."""
+        if not WI.step_up_needed(action):
+            raise ValueError("not a step-up action")
+        ready = {o["option"]: o for o in WI.step_up_options(self.ways_ready(person))}
+        if option not in ready:
+            raise ValueError("choose password, passkey or 2FA")
+        if not ready[option]["ready"]:
+            raise PermissionError(f"{option} is not set up yet: add it in Security, or use another option")
+        ok, wait = False, 0
+        if option == "password":
+            r = self.check_password(person, proof, now); ok, wait = r["ok"], r.get("wait_s", 0)
+        elif option == "passkey":
+            ok = self._passkey_assertion_stand_in(person, proof, keys_only=False)
+        else:
+            if "authenticator" in ready["two_factor"]["via"] and str(proof or "").isdigit():
+                r = self.check_authenticator(person, proof, now); ok = r["ok"]; wait = r.get("wait_s", 0)
+            elif "security_key" in ready["two_factor"]["via"]:
+                ok = self._passkey_assertion_stand_in(person, proof, keys_only=True)
+        if not ok:
+            return {"ok": False, "wait_s": wait}
+        tok = secrets.token_hex(16)
+        until = _now(now) + WI.STEP_UP["valid_s"]
+        self.a.auth.db.execute("insert into istepups values(?,?,?,?)", (tok, person, "sensitive", until)); self.a.auth.db.commit()
+        self.db.execute("insert into wi_stepups values(?,?,?,?,?)", (tok, person, action, option, _now(now))); self.db.commit()
+        self._emit(person, "StepUpPassed", {"scope": "sensitive", "action": action, "option": option}, now)
+        return {"ok": True, "token": tok, "until": until}
+
+    def step_up_valid(self, token, action, now=None):
+        """The token counts only for the action it was asked for, for a short time."""
+        r = self.db.execute("select person,action,at from wi_stepups where token=?", (token or "",)).fetchone()
+        return bool(r) and WI.step_up_valid(r[2], r[1], action, _now(now)) and self.a.auth.stepup_valid(token, now=now)
+
+    def _passkey_assertion_stand_in(self, person, locrd, keys_only):
+        """The device's own platform checks the passkey or key; here the cloud accepts the credential the device reports when
+        it is the person's own and not removed. The signed-assertion check replaces this (later item webauthn_verification)."""
+        keys = {r[0] for r in self.db.execute("select locrd from wi_keys where person=? and revoked is null", (person,))}
+        if keys_only:
+            return locrd in keys
+        return bool(self.db.execute("select 1 from acct_passkeys where person=? and locrd=? and revoked_at is null", (person, locrd)).fetchone())
+
+
 SECURITY_EVENTS = ("SessionStarted", "SessionRevoked", "PasskeyEnrolled", "PasskeyRevoked", "SecurityKeyAdded", "BackupCodesMade", "BackupCodeUsed",
                    "ExtraCheckTurnedOn", "ExtraCheckTurnedOff", "RecoveryContactsSet", "AntiPhishingWordSet", "CountryLockSet", "SignInRefused",
-                   "OldDeviceSignedOut", "RecoveryStarted", "RecoveryCompleted", "RecoveryCancelled", "PayoutChangeRequested", "ContactRemoved")
+                   "OldDeviceSignedOut", "RecoveryStarted", "RecoveryCompleted", "RecoveryCancelled", "PayoutChangeRequested", "ContactRemoved",
+                   "PasswordSet", "PasswordChanged", "PasswordChangeNeeded", "StepUpPassed")

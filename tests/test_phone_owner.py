@@ -8,6 +8,7 @@ from services.phone_owner_partners import SandboxNetworkOwnerMatch
 from tests._signup import confirm_contacts
 
 T0, H, DAY = 1_800_000_000, 3600, 86400
+PW = "river stones under moonlight"   # PASSWORD UPDATE 107: every account has a password
 EMP = "employer_verification"
 
 
@@ -30,7 +31,7 @@ class PhoneOwnerCheck(unittest.TestCase):
     def person(self, username="grace.k"):
         s = self.a.begin_sign_up(username, "en", T0, adult_confirmed=True)
         confirm_contacts(self.a, s["person"], T0)
-        self.a.finish_sign_up(s["person"], f"pk-{username}", "phone", f"pii_p_{username}", f"pii_e_{username}", now=T0)
+        self.a.finish_sign_up(s["person"], f"pk-{username}", "phone", f"pii_p_{username}", f"pii_e_{username}", password=PW, now=T0)
         return s["person"]
 
     def events(self, person, type_):

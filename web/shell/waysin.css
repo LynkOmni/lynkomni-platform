@@ -67,3 +67,22 @@ ol.wy-list[dir="ltr"] { font-family: var(--font-mono, monospace); }
 .auth-mark { display: flex; justify-content: center; margin-block: 32px 0; }
 .auth-mark svg { inline-size: 180px; block-size: auto; }
 .auth-mark + .wy-auth-wrap .wy.wy-auth, .auth-mark + .wy-stack .wy.wy-auth:first-child { margin-block-start: 20px; }
+/* PASSWORD UPDATE 107: the password box with Show beside it, the strength meter (four steps, never colour alone: the level is a
+   word beside the bar) and the step-up card with its three options, always all shown. */
+.wy-pwrow { display: flex; gap: 8px; align-items: stretch; min-inline-size: 0; }
+.wy-pwrow input { flex: 1 1 auto; min-inline-size: 0; }
+.wy-pwshow { flex: none; min-block-size: 48px; }
+.wy-pwlive { display: flex; flex-direction: column; gap: 8px; }
+.wy-pwlive:empty { display: none; }
+.wy-meter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.wy-meterbar { display: flex; gap: 4px; flex: 1 1 8em; }
+.wy-meterbar i { flex: 1 1 0; block-size: 6px; border-radius: var(--radius-pill); background: var(--border-subtle); }
+.wy-meter[data-level="weak"] .wy-meterbar i.on { background: var(--status-danger-border); }
+.wy-meter[data-level="fair"] .wy-meterbar i.on { background: var(--status-warning-border); }
+.wy-meter[data-level="strong"] .wy-meterbar i.on, .wy-meter[data-level="very_strong"] .wy-meterbar i.on { background: var(--status-success-border); }
+.wy-suopts { display: flex; flex-wrap: wrap; gap: 8px; }   /* three in a row where they fit; a lone last one grows to the full row, never a gap beside it */
+.wy-suopts > .wy-suopt { flex: 1 1 10em; min-inline-size: 0; }
+.wy-suopt { display: flex; align-items: center; gap: 10px; justify-content: flex-start; text-align: start; min-block-size: 56px; white-space: normal; }
+.wy-suopt .ic { flex: none; }
+.wy-suopt[aria-checked="true"] { border-color: var(--brand-ink); box-shadow: inset 0 0 0 1px var(--brand-ink); }
+.wy-step { gap: 10px; }

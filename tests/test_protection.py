@@ -6,6 +6,7 @@ from services.platform import Platform
 from tests._signup import confirm_contacts
 
 T0 = 1_800_000_000.0
+PW = "river stones under moonlight"   # PASSWORD UPDATE 107: every account has a password
 DAY = P.DAY
 
 
@@ -14,7 +15,7 @@ class Protections(unittest.TestCase):
         os.environ.pop("LYNK_MODE", None); self.p = Platform(); self.a = self.p.account; self.x = self.a.protect
         s = self.a.begin_sign_up("grace.k", "en", T0, adult_confirmed=True); self.person = s["person"]
         confirm_contacts(self.a, self.person, T0)
-        self.done = self.a.finish_sign_up(self.person, "pk-1", "Grace's phone", "pii_1", "pii_2", backup_contact="bk-1", now=T0)
+        self.done = self.a.finish_sign_up(self.person, "pk-1", "Grace's phone", "pii_1", "pii_2", backup_contact="bk-1", password=PW, now=T0)
 
     def types(self):
         return [e["type"] for e in self.p.c.store.of(self.person, *EVENTS)]
@@ -155,7 +156,7 @@ class SignUpWays(unittest.TestCase):
     def make(self, username, phone, email):
         s = self.a.begin_sign_up(username, "en", T0, adult_confirmed=True)
         confirm_contacts(self.a, s["person"], T0)
-        self.a.finish_sign_up(s["person"], f"pk-{username}", "phone", phone, email, now=T0)
+        self.a.finish_sign_up(s["person"], f"pk-{username}", "phone", phone, email, password=PW, now=T0)
         return s["person"]
 
     def test_email_and_phone_are_both_needed(self):
@@ -165,12 +166,12 @@ class SignUpWays(unittest.TestCase):
             s = self.a.begin_sign_up(f"one.{len(str(phone))}{len(str(email))}", "en", T0, adult_confirmed=True)
             confirm_contacts(self.a, s["person"], T0)
             with self.assertRaises(ValueError):
-                self.a.finish_sign_up(s["person"], "pk-x", "phone", phone, email, now=T0)
+                self.a.finish_sign_up(s["person"], "pk-x", "phone", phone, email, password=PW, now=T0)
         s = self.a.begin_sign_up("half.done", "en", T0, adult_confirmed=True)
         self.a.set_legal_name(s["person"], "Half Done", "pii_l")
         self.a.confirm_contact(s["person"], self.a.send_contact_code(s["person"], T0, kind="email"), T0, kind="email")
         with self.assertRaises(PermissionError):                                       # the phone is not confirmed yet
-            self.a.finish_sign_up(s["person"], "pk-y", "phone", "pii_p3", "pii_e3", now=T0)
+            self.a.finish_sign_up(s["person"], "pk-y", "phone", "pii_p3", "pii_e3", password=PW, now=T0)
 
     def test_the_answer_never_reveals_whether_a_contact_has_an_account(self):
         self.make("grace.k", "pii_p1", "pii_e1")

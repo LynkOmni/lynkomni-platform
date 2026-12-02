@@ -13,7 +13,7 @@ import { brandMark, markFor } from "../../../ts/src/brand.js";
 import { buildFooter, mainFooterHtml, newsArt, FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
-import { signUpHtml, signInHtml, recoverHtml, lostPhoneHtml, securityHtml, waysStart, waysAct, waysInput, waysTyped } from "../../../ts/src/waysview.js";
+import { signUpHtml, signInHtml, recoverHtml, lostPhoneHtml, securityHtml, waysStart, waysAct, waysInput, waysTyped, stepUpHtml, stepUpOpen } from "../../../ts/src/waysview.js";
 import type { WaysLook } from "../../../ts/src/waysview.js";
 import { outsideShown } from "../../../ts/src/waysin.js";
 import { codeFieldHtml, wireCodes } from "../../../ts/src/codefield.js";
@@ -532,7 +532,7 @@ function overlay(): string {
     case "why": { const l = shownLines().find((x) => x.nid === S.whyNid); return l ? wrap("", whySheet(l, t, icon)) : ""; }
     case "sync": return wrap("bottom", syncSheet(sync(), t, icon, clock));
     case "names": return wrap("", namesSheet(t, S.namesFocus, { close: "closeoverlay", icon }));
-    case "stepup": return wrap("", `<div class="sheet" role="dialog" aria-labelledby="suT"><h2 id="suT">${esc(t("stepup_needed"))}</h2><p class="muted">${esc(t("stepup_hint"))}</p><div class="field"><label for="suCode">${esc(t("code_label"))}</label><input class="text" id="suCode" inputmode="numeric" value="771204"></div><button class="primary" data-act="stepup:ok">${esc(t("confirm"))}</button><button class="secondary" data-act="closeoverlay">${esc(t("cancel"))}</button></div>`);
+    case "stepup": return wrap("", `<div class="sheet" role="dialog" aria-labelledby="wyStepT">${(wySync(), stepUpHtml(wyLook(), WY))}</div>`);   // password, passkey and 2FA: any one (PASSWORD UPDATE 107)
     default: return "";
   }
 }
@@ -582,7 +582,11 @@ function drawLog(): void {
 /** Text from the page never carries HTML characters into state; a choice is only ever one of the known values. */
 const plain = (s: string): string => s.replace(/[<>"'&]/g, "");
 const pick = <V extends string>(allowed: readonly V[], value: string, fallback: V): V => allowed.find((x) => x === value) ?? fallback;
-const stepUp = (then: string): void => { S.stepup = { ok: false, then }; S.overlay = "stepup"; draw(); };
+/** Which crucial action (catalog/ways-in.v1.json step_up.actions) a step on this page is. */
+const stepAction = (then: string): string => then.startsWith("lock:start") ? "sign_out_everywhere" : then.startsWith("lock:") ? "unlock_everything" : then.startsWith("adv:") ? "advanced_protection_change"
+  : then.startsWith("contact:") ? "contact_change" : then.startsWith("assistc:") ? "assist_sensitive_action" : then.startsWith("passkey:") ? "remove_passkey" : then === "close" ? "close_account"
+  : then.startsWith("recovery:") ? "new_recovery_code" : then.startsWith("merge:") ? "account_merge" : "close_account";
+const stepUp = (then: string): void => { S.stepup = { ok: false, then }; stepUpOpen(WY, stepAction(then), "go:stepok"); S.overlay = "stepup"; draw(); };
 function act(a: string): void {
   if (namesAct(plain(a), "nmc", "person")) { draw(); return; }   // the person's own choice of how names show, on every device
   if (renameAct(plain(a), "nmr")) { draw(); return; }             // a one-time "has a new name" notice, closed
@@ -594,6 +598,9 @@ function act(a: string): void {
     case "keep": return;
     case "wy": {
       const r = waysAct(WY, plain(a), wySample);
+      for (const e of r.also ?? []) record(e, "server", e === "StepUpPassed" ? { scope: "sensitive" } : {});
+      if (r.go === "stepok") { act("stepup:ok"); return; }                                       // the step-up card passed: the page's own step goes on
+      if (S.overlay === "stepup" && !WY.step) { S.overlay = null; S.stepup = null; draw(); return; } // Cancel on the step-up card
       // a sign-in goes through the account's own sign-in step (new device alert and cool-off); a passkey on this device is known
       if (r.event === "SessionStarted") { act(`signin:${plain(a) === "wy:si:way:passkey" ? "passkey" : "other"}`); return; }
       if (r.event) record(r.event, "server", {});
@@ -710,7 +717,7 @@ function act(a: string): void {
     case "recovery": if (v === "newcode") { stepUp(a); } return;
     case "consent": { const i = Number(v.replace(/^withdraw:/, "")); const c = S.consents[i]; if (c) { c.withdrawn = now; secEvent("ConsentWithdrawn"); } draw(); return; }
     case "stepup": {
-      if (v === "ok") { const then = S.stepup?.then ?? ""; S.stepup = { ok: true, then }; S.overlay = null; record("StepUpPassed", "server", { scope: "sensitive" });
+      if (v === "ok") { const then = S.stepup?.then ?? ""; S.stepup = { ok: true, then }; S.overlay = null;
         if (/^(lock|adv|contact|merge|assistc):/.test(then)) { act(then); return; } if (then.startsWith("passkey:")) act(then); else if (then === "close") { S.closing = closesAt(now); record("AccountCloseRequested", "server", { closes_at: S.closing }); } else if (then === "recovery:newcode") { S.recoveryCode = "2B8N-4KQ7-M1XZ-9RCD"; record("RecoveryCodeRotated", "server", {}); } S.stepup = null; draw(); return; }
       stepUp(v); return;
     }

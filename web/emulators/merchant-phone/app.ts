@@ -1840,6 +1840,7 @@ const wyLook = (): WaysLook => ({ lang: S.lang, outside: outsideShown(S.toggles.
 const wySync = (): typeof WY => { WY.now = Math.floor(Date.now() / 1000); WY.online = online(); return WY; };
 function wyAct(a: string): void {
   const r = waysAct(WY, a, wySample);
+  for (const e of r.also ?? []) emit(e, {}, "server");
   if (r.go === "signup" || r.go === "recover") { S.screen = r.go; if (r.go === "signup") { WY.su.done = []; if (!WY.out.provider) WY.su.start = null; } }
   if (r.go === "signin") S.screen = "phone";
   // account events are written by the cloud only (identity/events.v1.json), so the log shows them as the cloud's
