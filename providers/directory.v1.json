@@ -7163,6 +7163,76 @@
    "cost": "free"
   },
   {
+   "id": "google_sign_in",
+   "name": "Sign in with Google (Google Identity)",
+   "slots": [
+    "outside_sign_in"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "oidc"
+   ],
+   "auth": "client_id_secret_body",
+   "sandbox": "self_serve",
+   "route": "self_serve",
+   "signup": "https://console.cloud.google.com/apis/credentials",
+   "docs": "https://developers.google.com/identity/openid-connect/openid-connect",
+   "ask_for": [
+    "OAuth client ID and secret for a web application, kept only in the secret store",
+    "the consent screen verified for openid, email and profile only"
+   ],
+   "cost": "free"
+  },
+  {
+   "id": "microsoft_sign_in",
+   "name": "Sign in with Microsoft (Microsoft identity platform)",
+   "slots": [
+    "outside_sign_in"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "oidc"
+   ],
+   "auth": "client_id_secret_body",
+   "sandbox": "self_serve",
+   "route": "self_serve",
+   "signup": "https://entra.microsoft.com/",
+   "docs": "https://learn.microsoft.com/entra/identity-platform/v2-protocols-oidc",
+   "ask_for": [
+    "application (client) ID and secret for personal and work accounts, kept only in the secret store",
+    "publisher verification for LynkOmni's domain"
+   ],
+   "cost": "free"
+  },
+  {
+   "id": "apple_sign_in",
+   "name": "Sign in with Apple",
+   "slots": [
+    "outside_sign_in"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "oidc"
+   ],
+   "auth": "signed_jwt",
+   "sandbox": "self_serve",
+   "route": "self_serve",
+   "signup": "https://developer.apple.com/account/resources/identifiers/list/serviceId",
+   "docs": "https://developer.apple.com/documentation/signinwithapple",
+   "ask_for": [
+    "Services ID and team ID",
+    "the sign-in key (.p8) to sign the client secret, kept only in the secret store",
+    "the private email relay set up for LynkOmni's sending domain"
+   ],
+   "cost": "free"
+  },
+  {
    "id": "microsoft_entra",
    "name": "Microsoft Entra ID (Graph API)",
    "slots": [

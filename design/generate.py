@@ -45,6 +45,9 @@ def css():
         s += (f"[data-device-class=\"{cls}\"] {{ --type-factor: {v['type_factor']}; --space-factor: {v['space_factor']}; "
               f"--min-text: {v['min_text_px'] / 16}rem; font-size: {round(v['type_factor'] * 100, 3)}%; }}\n")
     s += block(".dark", dark_only).replace(".dark {\n", ".dark {\n  color-scheme: dark;\n", 1)
+    # A screen marked .light stays light inside a page that follows a dark system theme: the theme the person chose wins
+    # (owner 2026-11-29, one theme at a time), and its logo, drawn for the light theme, keeps its contrast.
+    s += block(".light", {k: L[k] for k in dark_only}).replace(".light {\n", ".light {\n  color-scheme: light;\n", 1)
     s += "@media (prefers-color-scheme: dark) {\n" + block(":root:not(.light):not(.dark)", dark_only).replace("\n", "\n  ").replace(":root:not(.light):not(.dark) {\n", "  :root:not(.light):not(.dark) {\n  color-scheme: dark;\n", 1).rstrip(" ") + "}\n"
     s += "/* High contrast (sunlight mode): set data-contrast=\"high\" on <html>, or the device asks for it. */\n"
     s += block("[data-mode=\"sunlight\"]", cl) + block(".dark[data-mode=\"sunlight\"]", cd)

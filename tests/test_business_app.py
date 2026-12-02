@@ -231,6 +231,7 @@ class SignUpKeepsWhatIsTyped(unittest.TestCase):
                     pg = b.new_page(viewport={"width": 1200, "height": 1000})
                     pg.goto("file://" + os.path.join(ROOT, "web", "emulators", "dist", f"lynkomni-{name}.html")); pg.wait_for_selector("html[data-ready]")
                     pg.click(opener); pg.wait_for_timeout(200)
+                    pg.click('[data-act="wy:su:start:email"] >> visible=true'); pg.wait_for_timeout(200)   # OUTSIDE SIGN-IN 101: the start choice comes first
                     for _ in range(12):
                         if pg.locator("#wyPhone").count():
                             break

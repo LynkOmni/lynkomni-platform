@@ -11,7 +11,7 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
             "hr_checks", "tenant_screening", "exam_boards", "notary", "pensions", "deposit_protection", "rent_insurance", "property_listings",
             "job_listings", "employer_of_record", "employment_services",
             "chat_channels", "chat_calls", "pay_in_parts", "listing_sync", "outside_warehouses", "shop_plugins", "transport_bills", "government_fees",
-            "betting", "phone_owner_match", "age_id_check",
+            "betting", "phone_owner_match", "age_id_check", "outside_sign_in",
             "travel_flights", "travel_stays", "travel_cars", "travel_activities", "travel_rail", "travel_esim", "travel_cover",
             "travel_partner_pay"]
 # PROFILE AND BRAND UPDATE (owner 2026-12-01): pictures are LynkOmni's own work (its own storage and its own safety scan in

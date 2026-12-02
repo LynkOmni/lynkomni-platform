@@ -14,6 +14,7 @@ import { phoneFieldHtml, wireFields, countryNamer, phoneValue, phoneDisplay, typ
 import { codeFieldHtml, resendWait, asciiDigits } from "../../../ts/src/codefield.js";
 import { signUpHtml, signInHtml, recoverHtml, lostPhoneHtml, waysStart, waysAct, waysInput, waysTyped } from "../../../ts/src/waysview.js";
 import type { WaysLook } from "../../../ts/src/waysview.js";
+import { outsideShown } from "../../../ts/src/waysin.js";
 import { avatarHtml, setBrandPlaceholders, brandSettingsHtml, brandStart, brandAct, brandInput, brandPicture, brandColourFrom, fitBox, trimBox, smallerSize } from "../../../ts/src/brandview.js";
 import { BRANDING } from "../../../ts/src/branding.generated.js";
 import type { BrandPic } from "../../../ts/src/brandview.js";
@@ -1832,14 +1833,14 @@ let WY_SEED = 20261126;
 const wySample = (k: number): number => { WY_SEED = (WY_SEED * 1103515245 + 12345) % 2147483648; return Math.floor((WY_SEED / 2147483648) * k); };
 const WY = waysStart(Math.floor(Date.now() / 1000), wySample);
 const WY_TYPED: Record<string, string> = {};
-const wyLook = (): WaysLook => ({ lang: S.lang, t, icon: (id) => icon(id), when: (s0) => clock(s0 * 1000), num: (n) => String(n), btn: { primary: "primary", secondary: "ghost" },
+const wyLook = (): WaysLook => ({ lang: S.lang, outside: outsideShown(S.toggles.has("staff_till") ? "shared_staff_device" : "own_phone"), t, icon: (id) => icon(id), when: (s0) => clock(s0 * 1000), num: (n) => String(n), btn: { primary: "primary", secondary: "ghost" },
   phoneField: (id, label) => phoneField(id, label, WY_TYPED[id] ?? ""),
   emailField: (id, label) => emailFieldHtml({ t }, { id, label, text: WY_TYPED[id] ?? "" }),
   codeField: (id, label) => codeFieldHtml(fieldCtx(), { id, label, value: WY_TYPED[id] ?? "" }) });
 const wySync = (): typeof WY => { WY.now = Math.floor(Date.now() / 1000); WY.online = online(); return WY; };
 function wyAct(a: string): void {
   const r = waysAct(WY, a, wySample);
-  if (r.go === "signup" || r.go === "recover") { S.screen = r.go; if (r.go === "signup") WY.su.done = []; }
+  if (r.go === "signup" || r.go === "recover") { S.screen = r.go; if (r.go === "signup") { WY.su.done = []; if (!WY.out.provider) WY.su.start = null; } }
   if (r.go === "signin") S.screen = "phone";
   // account events are written by the cloud only (identity/events.v1.json), so the log shows them as the cloud's
   if (r.event === "SessionStarted" || r.event === "AccountCreated") { emit(r.event, { site: "merchant" }, "server"); S.screen = "choose"; }

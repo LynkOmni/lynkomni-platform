@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
+ "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
  "texts": {
   "hub_act_add_keys": "已添加密钥",
   "hub_act_approve": "已批准",
@@ -149,6 +149,7 @@
   "hub_slot_momo_mtn": "MTN Mobile Money 钱包",
   "hub_slot_monitoring_centre": "监控中心，全天候",
   "hub_slot_mpesa": "M-Pesa 钱包",
+  "hub_slot_outside_sign_in": "使用外部账号登录",
   "hub_slot_people_messaging": "LynkAttend、LynkQueue 和 LynkSurvey 的短信",
   "hub_slot_phone_owner_networks": "号码机主核验的移动网络",
   "hub_slot_pos_terminal_drivers": "终端驱动程序",

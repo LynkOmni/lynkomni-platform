@@ -8,7 +8,7 @@
  *  ways, strongest first, and an extra check for a new or unusual sign-in; the hub offers only the ways the person has, with their
  *  waits; never a password, questions, a text, email or call alone, or support finishing it; one Cancel on every old device. */
 import { WAYS_IN } from "./waysin.generated.js";
-import { signUpNext, ageCheck, ageBlocked, legalNameProblem, displayNameProblem, displayNameStart, displayNameTidy, signInWays, extraChecks, recoveryWays, backupCodesLeftNote, checkup, contactsProblem,
+import { signUpNext, signUpSteps, outsideName, emailNeedsCode, providerName, OUTSIDE_IDS, ageCheck, ageBlocked, legalNameProblem, displayNameProblem, displayNameStart, displayNameTidy, signInWays, extraChecks, recoveryWays, backupCodesLeftNote, checkup, contactsProblem,
   antiPhishingProblem, sessionHours, restrictedAfterRecovery, ownerCheckMethod, ownerCheckOutcome } from "./waysin.js";
 import { noticeHtml } from "./errorbox.js";
 import { asciiDigits } from "./codefield.js";
@@ -24,17 +24,32 @@ export interface WaysLook {
   t: WyT; icon: (id: string) => string; when: (epochS: number) => string; num: (n: number) => string;
   btn: { primary: string; secondary: string };
   phoneField: (id: string, label: string) => string; emailField: (id: string, label: string) => string; codeField: (id: string, label: string) => string;
+  /** Whether Continue with Google, Microsoft and Apple may show here: the host passes outsideShown(device kind), so never on a
+   *  shared staff device or a button phone. */
+  outside?: boolean;
 }
+/** A provider's page while the person is there (sample): which flow asked, and the account picked. */
+export interface WyOut { provider: string | null; from: "su" | "si" | "sec" | "si-none" | null; cancelled: string | null; email: string; emailOk: boolean }
 export interface WaysState {
   now: number; online: boolean; has: string[]; strongest: boolean; minAge: number;
-  su: { done: string[]; birth: { d: string; m: string; y: string }; ageOk: boolean; ageWrong: boolean; ageConfirm: boolean; ageRefusedAt: number | null; ageClearedAt: number | null; ageId: "none" | "sent"; legal: string; tried: boolean; display: string | null; latin: string; dtried: boolean; username: string; codes: string[]; recovery: string; device: number; network: number };
+  su: { start: string | null; done: string[]; birth: { d: string; m: string; y: string }; ageOk: boolean; ageWrong: boolean; ageConfirm: boolean; ageRefusedAt: number | null; ageClearedAt: number | null; ageId: "none" | "sent"; legal: string; tried: boolean; display: string | null; latin: string; dtried: boolean; username: string; codes: string[]; recovery: string; device: number; network: number };
   si: { via: "email" | "username" | "phone" | null; who: string; step: "who" | "ways" | "extra" | "done"; unusual: string[]; remember: boolean; qr: boolean; numbers: number };
   rc: { problem: string | null; way: string | null; started: number | null; readyAt: number | null; cancelled: boolean; done: number | null; locked: boolean; blocked: boolean };
   sec: { left: number; shown: string[] | null; auth: "off" | "setup" | "on"; authKey: string; keys: number; contacts: string[]; word: string; wordSaved: boolean;
     lock: string[]; old: string[]; activity: { type: string; at: number }[]; appLock: boolean; privacy: boolean; basic: boolean; reach: boolean };
   /** The phone owner check (point 4): consent, which check applies, and the answer written by the cloud (sample answers here). */
   po: { consent: boolean; method: string; state: "none" | "sent" | "confirmed" | "partial" | "failed" | "waiting"; until: number | null };
+  /** Continue with Google, Microsoft or Apple (OUTSIDE SIGN-IN UPDATE 101): the provider page open now, the person's links, and a
+   *  link or unlink waiting for its fresh check. */
+  out: WyOut; linked: string[]; linkAsk: string | null;
 }
+/** Sample accounts on the provider's page (labelled Sample): a verified and an unverified email, a Microsoft account (its email
+ *  always gets LynkOmni's code) and an Apple private relay address. Nothing here is a real person. */
+const WY_OUT_SAMPLES: Record<string, { given: string; family: string; email: string; verified: boolean }[]> = {
+  google: [{ given: "Grace", family: "Uwase", email: "grace.sample@example.com", verified: true }, { given: "Jean-Claude", family: "Habimana", email: "jean.sample@example.com", verified: false }],
+  microsoft: [{ given: "Ama", family: "Kwarteng", email: "ama.sample@example.com", verified: true }],
+  apple: [{ given: "Nadia", family: "Rahman", email: "x7k2q9@privaterelay.example", verified: true }],
+};
 const wyEsc = (s: string): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const WY_ALPHABET = WAYS_IN.backup_codes.alphabet;
 
@@ -44,11 +59,12 @@ export function waysStart(now: number, random: (n: number) => number): WaysState
   const codes = Array.from({ length: WAYS_IN.backup_codes.count }, code);
   return {
     now, online: true, has: ["passkey", "other_device", "email_code", "text_code", "backup_code", "recovery_code", "email_and_phone", "id_check"], strongest: false, minAge: 18,
-    su: { done: [], birth: { d: "", m: "", y: "" }, ageOk: false, ageWrong: false, ageConfirm: false, ageRefusedAt: null, ageClearedAt: null, ageId: "none", legal: "", tried: false, display: null, latin: "", dtried: false, username: "", codes, recovery: `${code()}-${code()}`, device: 0, network: 0 },
+    su: { start: null, done: [], birth: { d: "", m: "", y: "" }, ageOk: false, ageWrong: false, ageConfirm: false, ageRefusedAt: null, ageClearedAt: null, ageId: "none", legal: "", tried: false, display: null, latin: "", dtried: false, username: "", codes, recovery: `${code()}-${code()}`, device: 0, network: 0 },
     si: { via: null, who: "", step: "who", unusual: [], remember: true, qr: false, numbers: 10 + random(90) },
     rc: { problem: null, way: null, started: null, readyAt: null, cancelled: false, done: null, locked: false, blocked: false },
     sec: { left: WAYS_IN.backup_codes.count, shown: null, auth: "off", authKey: "", keys: 0, contacts: [], word: "", wordSaved: false, lock: [], old: ["Old tablet"], activity: [], appLock: false, privacy: false, basic: false, reach: true },
     po: { consent: false, method: ownerCheckMethod(true), state: "none", until: null },
+    out: { provider: null, from: null, cancelled: null, email: "", emailOk: false }, linked: ["google"], linkAsk: null,
   };
 }
 
@@ -56,6 +72,30 @@ const wyBtn = (look: WaysLook, kind: "primary" | "secondary", act: string, label
   `<button type="button" class="${look.btn[kind]}" data-act="wy:${wyEsc(act)}"${extra}>${wyEsc(label)}</button>`;
 const wyNever = (look: WaysLook): string =>
   `<div class="wy-never"><p class="wy-sub">${wyEsc(look.t("wy_never_title"))}</p><ul>${WAYS_IN.recovery.never.map((n) => `<li>${wyEsc(look.t(`wy_never_${n}`))}</li>`).join("")}</ul></div>`;
+
+// ---- Continue with Google, Microsoft and Apple (OUTSIDE SIGN-IN UPDATE 101) --------------------------------------------------
+/** "or", then the three buttons in the owner's order. Each shows the provider's name as text until its mark comes through the
+ *  Partner Hub with its brand licence; nothing from the provider loads before the tap. */
+function outsideButtonsHtml(look: WaysLook, area: "su" | "si"): string {
+  if (!look.outside) return "";
+  return `<p class="wy-or"><span>${wyEsc(look.t("wy_or"))}</span></p><div class="wy-outside">${OUTSIDE_IDS.map((id) =>
+    `<button type="button" class="${look.btn.secondary} wy-out-btn" data-act="wy:${area}:out:${id}" data-provider="${id}"><span data-names="off">${wyEsc(look.t("wy_continue_with", { name: outsideName(id) }))}</span></button>`).join("")}</div>
+    <p class="wy-note">${wyEsc(look.t("wy_outside_note"))}</p>`;
+}
+/** The provider's own page, played here with labelled sample accounts: LynkOmni only receives the name and the email. It is
+ *  drawn in LynkOmni's own look, never a copy of the provider's page, and it never asks for anything. */
+function providerSheetHtml(look: WaysLook, st: WaysState): string {
+  const t = look.t, id = st.out.provider ?? "", name = outsideName(id);
+  return `<section class="wy" data-wy="provider" data-names="off"><h1>${wyEsc(t("wy_at_provider", { name }))}</h1><span class="wy-sample">${wyEsc(t("wy_sample"))}</span>
+    <p class="wy-note">${wyEsc(t("wy_at_provider_note", { name }))}</p>
+    <ul class="wy-rows">${(WY_OUT_SAMPLES[id] ?? []).map((a, i) => `<li><span class="wy-main"><span class="wy-nm">${wyEsc(`${a.given} ${a.family}`)}</span><span class="wy-sub" dir="ltr">${wyEsc(a.email)}</span></span>${wyBtn(look, "secondary", `out:pick:${i}`, t("wy_choose"))}</li>`).join("")}</ul>
+    ${wyBtn(look, "secondary", "out:cancel", t("wy_cancel"))}</section>`;
+}
+/** Where a fresh check is needed for linking or unlinking (Security page). */
+function freshCheckHtml(look: WaysLook, id: string): string {
+  return `<p class="wy-note">${wyEsc(look.t("wy_fresh_check_note"))}</p>${look.codeField("wyOutCheck", look.t("wy_fresh_check"))}
+    <div class="wy-btns">${wyBtn(look, "primary", `sec:outok:${id}`, look.t("wy_confirm"), " data-wait")}${wyBtn(look, "secondary", "sec:outno", look.t("wy_cancel"))}</div>`;
+}
 
 // ---- sign-up -------------------------------------------------------------------------------------------------------------
 /** The sign-up screen: one step at a time in the fixed order, online only, with the step bar. */
@@ -102,7 +142,19 @@ const wyAge = (st: WaysState): "adult" | "under" | "no_such_date" => {
   return ageCheck(Number(b.y), Number(b.m), Number(b.d), [day.getFullYear(), day.getMonth() + 1, day.getDate()], st.minAge);
 };
 export function signUpHtml(look: WaysLook, st: WaysState): string {
-  const t = look.t, steps: readonly string[] = WAYS_IN.sign_up.steps, step = signUpNext(st.su.done);
+  const t = look.t;
+  if (st.out.provider && st.out.from === "su") return providerSheetHtml(look, st);
+  if (st.su.start === null && !st.online) {
+    return `<section class="wy" data-wy="signup"><h1>${wyEsc(t("wy_signup_title"))}</h1>${noticeHtml(t, { level: "warning", text: t("wy_offline_signup"), how: t("fd_go_online") })}</section>`;
+  }
+  if (st.su.start === null) {
+    // OUTSIDE SIGN-IN UPDATE 101: the main ways first (email, phone), then "or" and the three outside sign-ins
+    return `<section class="wy" data-wy="signup"><h1>${wyEsc(t("wy_signup_title"))}</h1><p class="wy-note">${wyEsc(t("wy_start_note"))}</p>
+      ${st.out.cancelled ? noticeHtml(t, { level: "info", text: t("wy_out_cancelled", { name: outsideName(st.out.cancelled) }), how: t("wy_choose_way") }) : ""}
+      <div class="wy-via">${(["email", "phone"] as const).map((v) => `<button type="button" class="${look.btn.secondary} wy-via-btn" data-act="wy:su:start:${v}">${look.icon(VIA_ICON[v])}<span>${wyEsc(t(`wy_start_${v}`))}</span></button>`).join("")}</div>
+      ${outsideButtonsHtml(look, "su")}${wyBtn(look, "secondary", "go:signin", t("wy_back"))}</section>`;
+  }
+  const steps: readonly string[] = signUpSteps(st.su.start), step = signUpNext(st.su.done, st.su.start);
   const idx = step === null ? steps.length : steps.indexOf(step);
   const bar = `<ol class="wy-bar" aria-label="${wyEsc(t("wy_step_of", { n: look.num(Math.min(idx + 1, steps.length)), total: look.num(steps.length) }))}">${steps.map((_, i) => `<li class="${i <= idx ? "on" : ""}"></li>`).join("")}</ol>`;
   if (!st.online && step !== null) {
@@ -143,6 +195,22 @@ export function signUpHtml(look: WaysLook, st: WaysState): string {
         + (shown ? `<p class="wy-preview" data-names="off"><span>${wyEsc(t("wy_display_preview"))}</span> <b dir="auto">${wyEsc(shown)}</b> <span class="wy-handle" dir="ltr">@${wyEsc(st.su.username || HANDLE_HINT.user)}</span></p>` : "")
         + `<p class="wy-note">${wyEsc(t("wy_display_note"))}</p>${next()}`; break;
     }
+    case "check_details": {
+      // the name the provider sent, set out in LynkOmni's format, and the email: confirmed or corrected before going on
+      const why = st.su.tried ? legalNameProblem(st.su.legal) : null;
+      const name = st.su.display ?? displayNameStart(st.su.legal);
+      const dwhy = st.su.dtried ? displayNameProblem(name) : null;
+      const pname = outsideName(st.su.start ?? "");
+      body = `<p class="wy-note" data-names="off">${wyEsc(t("wy_check_details_note", { name: pname }))}</p>
+        <div class="wy-field"><label for="wyLegal">${wyEsc(t("wy_legal_label"))}</label><input class="text" id="wyLegal" data-in="wy:legal" autocomplete="name" value="${wyEsc(st.su.legal)}" placeholder="${wyEsc(t("hint_name"))}" aria-describedby="wyLegal-msg"></div>`
+        + (why ? noticeHtml(t, { level: "error", text: t(`wy_legal_${why}`), field: "wyLegal", how: t("fd_type_again") }) : "")
+        + `<p class="wy-note">${wyEsc(t("wy_legal_note"))}</p>
+        <div class="wy-field"><label for="wyDisplay">${wyEsc(t("wy_display_label"))}</label><input class="text" id="wyDisplay" data-in="wy:display" autocomplete="nickname" maxlength="60" value="${wyEsc(name)}" placeholder="${wyEsc(t("hint_name"))}" aria-describedby="wyDisplay-msg"></div>`
+        + (dwhy ? noticeHtml(t, { level: "error", text: t(`wy_display_${dwhy}`), field: "wyDisplay", how: t("fd_type_again") }) : "")
+        + `<div class="wy-field"><span class="wy-sub">${wyEsc(t("wy_step_email"))}</span><p class="wy-nm" dir="ltr">${wyEsc(st.out.email)}</p></div>
+        ${noticeHtml(t, { level: "info", text: st.out.emailOk ? t("wy_email_proved", { name: pname }) : t("wy_email_code_next") })}${next()}`;
+      break;
+    }
     case "email": body = `${look.emailField("wyEmail", t("wy_step_email"))}<p class="wy-note">${wyEsc(t("wy_email_note"))}</p>${next(true, ' data-needs-email="wyEmail" data-wait')}`; break;
     case "email_code": body = `${look.codeField("wyEmailCode", t("wy_step_email_code"))}<p class="wy-note">${wyEsc(t("wy_code_note"))}</p>${next(true, " data-wait")}`; break;
     case "phone": body = `${look.phoneField("wyPhone", t("wy_step_phone"))}<p class="wy-note">${wyEsc(t("wy_phone_note"))}</p>${next(true, ' data-needs-phone="wyPhone" data-wait')}`; break;
@@ -156,7 +224,7 @@ export function signUpHtml(look: WaysLook, st: WaysState): string {
     default: body = `${noticeHtml(t, { level: "success", text: t("wy_signup_done") })}`;
   }
   const title = step === null ? "" : `<h2>${wyEsc(t(`wy_step_${step}`))}</h2>`;
-  const back = step === null || step === "recovery" ? "" : wyBtn(look, "secondary", idx > 0 ? "su:back" : "go:signin", t("wy_back"));
+  const back = step === null || step === "recovery" ? "" : wyBtn(look, "secondary", idx > 0 ? "su:back" : "su:start:none", t("wy_back"));
   return `<section class="wy" data-wy="signup"><h1>${wyEsc(t("wy_signup_title"))}</h1><p class="wy-sub">${wyEsc(t("wy_step_of", { n: look.num(Math.min(idx + 1, steps.length)), total: look.num(steps.length) }))}</p>${bar}${title}${body}${back}</section>`;
 }
 
@@ -181,10 +249,14 @@ function whoHtml(look: WaysLook, st: WaysState, id: string, next: { act: string;
 }
 export function signInHtml(look: WaysLook, st: WaysState): string {
   const t = look.t, si = st.si;
+  if (st.out.provider && st.out.from === "si") return providerSheetHtml(look, st);
   const links = `<div class="wy-links"><span class="wy-sub">${wyEsc(t("wy_no_account"))}</span>${wyBtn(look, "secondary", "go:signup", t("wy_create"))}${wyBtn(look, "secondary", "go:recover", t("wy_cant_sign_in"))}</div>`;
   let body = "";
   if (si.step === "who") {
-    body = whoHtml(look, st, "wyWho", { act: "si:who", label: t("wy_next") });
+    const missing = st.out.cancelled && st.out.from === "si-none";
+    body = (st.out.cancelled ? noticeHtml(t, { level: "info", text: t(missing ? "wy_out_not_linked" : "wy_out_cancelled", { name: outsideName(st.out.cancelled) }), how: t(missing ? "wy_out_not_linked_how" : "wy_choose_way") })
+      + (missing ? wyBtn(look, "primary", `si:outnew:${st.out.cancelled}`, t("wy_create")) : "") : "")
+      + whoHtml(look, st, "wyWho", { act: "si:who", label: t("wy_next") }) + (si.via ? "" : outsideButtonsHtml(look, "si"));
   } else if (si.step === "ways") {
     const ways = signInWays(st.has.concat(["qr_code"]), st.strongest);
     body = `<div class="wy-ways">${ways.map((w, i) => wyBtn(look, i === 0 ? "primary" : "secondary", `si:way:${w}`, t(`wy_way_${w}`))).join("")}</div>
@@ -255,6 +327,10 @@ export function securityHtml(look: WaysLook, st: WaysState): string {
     sec("wy_auth_title", `<p class="wy-note">${wyEsc(t("wy_auth_note"))}</p>${s.auth === "on" ? `<p class="wy-sub">${wyEsc(t("wy_auth_on"))}</p>${wyBtn(look, "secondary", "sec:authoff", t("wy_turn_off"))}<p class="wy-note">${wyEsc(t("wy_turn_off_note"))}</p>`
       : s.auth === "setup" ? `<p class="wy-sub">${wyEsc(t("wy_auth_key"))} <span class="wy-sample">${wyEsc(t("wy_sample"))}</span></p><p class="wy-code" dir="ltr">${wyEsc(s.authKey)}</p>${look.codeField("wyAuthCode", t("wy_way_authenticator"))}${wyBtn(look, "primary", "sec:authon", t("wy_auth_turn_on"), " data-wait")}`
       : wyBtn(look, "secondary", "sec:authsetup", t("wy_auth_turn_on"))}`, "authenticator"),
+    sec("wy_outside_title", `<p class="wy-note">${wyEsc(t("wy_outside_sec_note"))}</p><ul class="wy-rows">${OUTSIDE_IDS.map((id) => {
+      const on = st.linked.includes(id), asking = st.linkAsk === id;
+      return `<li data-names="off"><span class="wy-main"><span class="wy-nm">${wyEsc(outsideName(id))}</span><span class="wy-sub">${wyEsc(t(on ? "wy_linked" : "wy_not_linked"))}</span></span>${asking ? "" : wyBtn(look, "secondary", `sec:out:${id}`, t(on ? "wy_unlink" : "wy_link"))}</li>${asking ? `<li class="wy-ask">${freshCheckHtml(look, id)}</li>` : ""}`;
+    }).join("")}</ul>`, "outside"),
     sec("wy_keys_title", `<p class="wy-note">${wyEsc(t("wy_keys_note"))}</p>${s.keys ? `<p class="wy-sub">${wyEsc(look.num(s.keys))}</p>` : ""}${wyBtn(look, "secondary", "sec:key", t("wy_add_key"))}`, "keys"),
     sec("wy_contacts_title", `<p class="wy-note">${wyEsc(t("wy_contacts_note"))}</p>${s.contacts.length ? `<ul class="wy-rows">${s.contacts.map((c) => `<li><span class="wy-main"><span class="wy-nm">${wyEsc(WY_PEOPLE[c] ?? c)}</span><span class="wy-sub" dir="ltr"><bdi>@${wyEsc(c)}</bdi></span></span></li>`).join("")}</ul>` : ""}${contactsWhy ? noticeHtml(t, { level: "warning", text: t(`wy_contacts_${contactsWhy}`) }) : ""}${s.contacts.length < WAYS_IN.recovery_contacts.max ? wyBtn(look, "secondary", "sec:contact", t("wy_add_contact")) : ""}`, "contacts"),
     sec("wy_word_title", `<p class="wy-note">${wyEsc(t("wy_word_note"))}</p><div class="wy-field"><label for="wyWord">${wyEsc(t("wy_word_label"))}</label><input class="text" id="wyWord" data-in="wy:word" autocomplete="off" aria-describedby="wyWordRule" value="${wyEsc(s.word)}" placeholder="${wyEsc(t("wy_hint_word"))}"><p class="wy-sub" id="wyWordRule">${wyEsc(t("wy_word_rule"))}</p></div>${wordWhy ? noticeHtml(t, { level: "error", text: t(`wy_word_${wordWhy}`), field: "wyWord", how: t("fd_type_again") }) : ""}${s.wordSaved ? `<p class="wy-sub">${wyEsc(t("wy_saved"))}</p>` : ""}${wyBtn(look, "primary", "sec:word", t("wy_save"), s.word && !wordWhy ? " data-wait" : " disabled")}`, "word"),
@@ -298,8 +374,33 @@ const WY_CODE_EVENTS: Record<string, string> = { codes: "BackupCodesMade", autho
 export function waysAct(st: WaysState, act: string, random: (n: number) => number): { event?: string; go?: string } {
   const [area, verb, arg] = act.replace(/^wy:/, "").split(":") as [string, string, string | undefined];
   if (area === "go") return { go: verb };
+  if (area === "out") {
+    // the person's choice on the provider's page (sample): cancel, or an account; only a name and an email come back
+    const o = st.out, id = o.provider ?? "";
+    if (verb === "cancel") { o.cancelled = id; o.provider = null; if (o.from === "si") o.from = null; return {}; }
+    const a = (WY_OUT_SAMPLES[id] ?? [])[Number(arg ?? 0)];
+    if (verb !== "pick" || !a) return {};
+    o.provider = null; o.cancelled = null;
+    if (o.from === "su") {
+      const n = providerName(a.given, a.family, null);
+      st.su.start = id; st.su.done = []; st.su.legal = n.legal; st.su.display = n.display; st.su.tried = false; st.su.dtried = false;
+      o.email = a.email; o.emailOk = !emailNeedsCode(id, a.verified);
+      return {};
+    }
+    if (o.from === "si") {
+      if (st.linked.includes(id)) { st.si.step = st.si.unusual.length ? "extra" : "done"; o.from = null; return st.si.step === "done" ? { event: "SessionStarted" } : {}; }
+      o.cancelled = id; o.from = "si-none"; return {};   // never joined by email: no account uses this sign-in yet
+    }
+    return {};
+  }
   if (area === "su") {
     if (verb === "back") { st.su.done.pop(); return {}; }
+    if (verb === "start") {
+      if (arg === "email" || arg === "phone") { st.su.start = arg; st.su.done = []; st.out.cancelled = null; return {}; }
+      if (arg === "none") { st.su.start = null; st.su.done = []; return {}; }
+      return {};
+    }
+    if (verb === "out" && arg && OUTSIDE_IDS.includes(arg)) { st.out = { provider: arg, from: "su", cancelled: null, email: "", emailOk: false }; return {}; }
     if (verb === "age") {
       if (arg === "change" && st.su.ageConfirm) { st.su.ageConfirm = false; return {}; }
       if (arg === "yes" && st.su.ageConfirm && !st.su.ageOk) {
@@ -314,6 +415,11 @@ export function waysAct(st: WaysState, act: string, random: (n: number) => numbe
     }
     if (verb === "next" && arg) {
       if (arg === "legal_name") { st.su.tried = true; if (legalNameProblem(st.su.legal)) return {}; }
+      if (arg === "check_details") {
+        st.su.tried = true; st.su.dtried = true; st.su.display = st.su.display ?? displayNameStart(st.su.legal);
+        if (legalNameProblem(st.su.legal) || displayNameProblem(st.su.display)) return {};
+        if (st.out.emailOk && !st.su.done.includes("email_code")) st.su.done.push("email_code");   // the provider's verified address counts
+      }
       if (arg === "display_name") {
         st.su.dtried = true; st.su.display = st.su.display ?? displayNameStart(st.su.legal);
         if (displayNameProblem(st.su.display) || (st.su.latin.trim() && displayNameProblem(st.su.latin))) return {};
@@ -325,12 +431,15 @@ export function waysAct(st: WaysState, act: string, random: (n: number) => numbe
         st.su.ageConfirm = true; return {};   // Is this right? comes once before the check
       }      if (arg === "username" && !check(st.su.username).ok) return {};
       if (!st.su.done.includes(arg)) st.su.done.push(arg);
+      if (arg === "recovery" && st.su.start && OUTSIDE_IDS.includes(st.su.start) && !st.linked.includes(st.su.start)) st.linked.push(st.su.start);
       return arg === "recovery" ? { event: "AccountCreated" } : {};
     }
     return {};
   }
   if (area === "si") {
-    if (verb === "via") { st.si.via = arg === "email" || arg === "username" || arg === "phone" ? arg : null; return {}; }
+    if (verb === "via") { st.si.via = arg === "email" || arg === "username" || arg === "phone" ? arg : null; st.out.cancelled = null; if (st.out.from === "si-none") st.out.from = null; return {}; }
+    if (verb === "out" && arg && OUTSIDE_IDS.includes(arg)) { st.out = { provider: arg, from: "si", cancelled: null, email: "", emailOk: false }; return {}; }
+    if (verb === "outnew" && arg && OUTSIDE_IDS.includes(arg)) { st.out = { provider: arg, from: "su", cancelled: null, email: "", emailOk: false }; return { go: "signup" }; }
     if (verb === "who") { st.si.step = "ways"; return {}; }
     if (verb === "way") {
       if (arg === "qr_code") { st.si.qr = !st.si.qr; return {}; }
@@ -379,6 +488,17 @@ export function waysAct(st: WaysState, act: string, random: (n: number) => numbe
     else if (verb === "authon") s.auth = "on";
     else if (verb === "authoff") { s.auth = "off"; return { event: "ExtraCheckTurnedOff" }; }
     else if (verb === "key") s.keys += 1;
+    else if (verb === "out" && arg && OUTSIDE_IDS.includes(arg)) { st.linkAsk = arg; return {}; }   // a fresh check first
+    else if (verb === "outno") { st.linkAsk = null; return {}; }
+    else if (verb === "outok" && arg && st.linkAsk === arg) {
+      st.linkAsk = null;
+      const on = st.linked.includes(arg);
+      if (on && st.linked.length === 1 && !st.has.includes("passkey")) return {};   // always keep a way in
+      st.linked = on ? st.linked.filter((x) => x !== arg) : [...st.linked, arg];
+      const ev = on ? "OutsideSignInUnlinked" : "OutsideSignInLinked";
+      s.activity.unshift({ type: ev, at: st.now });
+      return { event: ev };
+    }
     else if (verb === "contact") { const pool = Object.keys(WY_PEOPLE); const next = pool.find((p) => !s.contacts.includes(p)); if (next) s.contacts.push(next); if (s.contacts.length < WAYS_IN.recovery_contacts.min) return {}; }
     else if (verb === "word") { if (antiPhishingProblem(s.word)) return {}; s.wordSaved = true; }
     else if (verb === "lock") { s.lock = s.lock.length ? [] : ["CM"]; }

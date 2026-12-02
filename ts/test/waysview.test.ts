@@ -13,6 +13,8 @@ test("sign-up goes through the eleven steps in order, online only, with both cod
   st.online = false;
   assert.ok(/wy_offline_signup/.test(signUpHtml(look, st)));
   st.online = true;
+  assert.ok(/wy:su:start:email/.test(signUpHtml(look, st)) && !/wy:su:out:google/.test(signUpHtml(look, st)), "the start choice; no outside buttons unless the host allows them");
+  waysAct(st, "wy:su:start:email", rnd);
   assert.ok(/wy_step_country/.test(signUpHtml(look, st)));
   waysAct(st, "wy:su:next:country", rnd);
   waysAct(st, "wy:su:next:username", rnd);
@@ -25,7 +27,7 @@ test("sign-up goes through the eleven steps in order, online only, with both cod
   const type = (y: string, m: string, d: string): void => { waysInput(st, "wy:birth_y", y, false); waysInput(st, "wy:birth_m", m, false); waysInput(st, "wy:birth_d", d, false); };
   type("1990", "2", "30"); waysAct(st, "wy:su:next:age", rnd);
   assert.ok(st.su.ageWrong && /wy_birth_invalid/.test(signUpHtml(look, st)), "a date that does not exist is explained");
-  const kid = waysStart(st.now, rnd); kid.su.done = ["country", "username"];
+  const kid = waysStart(st.now, rnd); kid.su.start = "email"; kid.su.done = ["country", "username"];
   waysInput(kid, "wy:birth_y", String(new Date(st.now * 1000).getFullYear() - 10), false); waysInput(kid, "wy:birth_m", "1", false); waysInput(kid, "wy:birth_d", "1", false);
   waysAct(kid, "wy:su:next:age", rnd);
   assert.ok(kid.su.ageConfirm && /wy_birth_confirm/.test(signUpHtml(look, kid)), "Is this right? once before the check");
@@ -140,4 +142,36 @@ test("the checkup asks for a working way to reach you and explains the hold", ()
   assert.ok(html.includes("wy_hold_note"), "LynkOmni holds a change instead of texting");
   waysAct(st, "wy:sec:fix:reachable", () => 0);
   assert.ok(!securityHtml(look, st).includes("wy_check_reachable"));
+});
+
+test("Continue with Google, Microsoft and Apple: after or, in order, then Check your details, the phone code always", () => {
+  const st = waysStart(0, rnd), o: WaysLook = { ...look, outside: true };
+  const html = signUpHtml(o, st);
+  const at = (id: string): number => html.indexOf(`wy:su:out:${id}`);
+  assert.ok(html.indexOf("wy:su:start:phone") < html.indexOf("wy_or") && html.indexOf("wy_or") < at("google") && at("google") < at("microsoft") && at("microsoft") < at("apple"));
+  assert.ok(!/wy:si:out/.test(signInHtml(look, st)), "never where the host does not allow them (shared staff devices, button phones)");
+  waysAct(st, "wy:su:out:microsoft", rnd);
+  assert.ok(/wy_at_provider/.test(signUpHtml(o, st)) && /wy_sample/.test(signUpHtml(o, st)), "the provider's page is a labelled sample");
+  waysAct(st, "wy:out:pick:0", rnd);
+  assert.equal(st.su.start, "microsoft");
+  st.su.done = ["country", "username", "age"];
+  const cd = signUpHtml(o, st);
+  assert.ok(/wy_step_check_details/.test(cd) && /Ama Kwarteng/.test(cd) && /wy_email_code_next/.test(cd), "Microsoft's email always gets LynkOmni's code");
+  waysAct(st, "wy:su:next:check_details", rnd);
+  assert.ok(!st.su.done.includes("email_code"));
+  for (const s of ["email_code", "phone", "phone_code", "passkey", "recovery"]) waysAct(st, `wy:su:next:${s}`, rnd);
+  assert.ok(st.linked.includes("microsoft"));
+  const g = waysStart(0, rnd); waysAct(g, "wy:su:out:google", rnd); waysAct(g, "wy:out:pick:0", rnd); g.su.done = ["country", "username", "age"];
+  waysAct(g, "wy:su:next:check_details", rnd);
+  assert.ok(g.su.done.includes("email_code"), "Google's verified email counts");
+  const si = waysStart(0, rnd);
+  waysAct(si, "wy:si:out:apple", rnd); waysAct(si, "wy:out:pick:0", rnd);
+  assert.ok(/wy_out_not_linked/.test(signInHtml(o, si)) && si.si.step === "who", "never joined by email: no account uses it yet");
+  waysAct(si, "wy:si:out:google", rnd);
+  assert.deepEqual(waysAct(si, "wy:out:pick:0", rnd), { event: "SessionStarted" });
+  const sec = waysStart(0, rnd);
+  waysAct(sec, "wy:sec:out:apple", rnd);
+  assert.ok(/wy_fresh_check/.test(securityHtml(o, sec)) && !sec.linked.includes("apple"), "a fresh check first");
+  assert.deepEqual(waysAct(sec, "wy:sec:outok:apple", rnd), { event: "OutsideSignInLinked" });
+  assert.deepEqual(waysAct(sec, "wy:sec:out:google", rnd), {}); assert.deepEqual(waysAct(sec, "wy:sec:outok:google", rnd), { event: "OutsideSignInUnlinked" });
 });

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
+ "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
  "texts": {
   "hub_act_add_keys": "Kunci ditambahkan",
   "hub_act_approve": "Disetujui",
@@ -149,6 +149,7 @@
   "hub_slot_momo_mtn": "Dompet MTN Mobile Money",
   "hub_slot_monitoring_centre": "Pusat pemantauan, siang dan malam",
   "hub_slot_mpesa": "Dompet M-Pesa",
+  "hub_slot_outside_sign_in": "Masuk dengan akun luar",
   "hub_slot_people_messaging": "SMS untuk LynkAttend, LynkQueue, dan LynkSurvey",
   "hub_slot_phone_owner_networks": "Jaringan seluler untuk pemeriksaan pemilik nomor",
   "hub_slot_pos_terminal_drivers": "Driver terminal",

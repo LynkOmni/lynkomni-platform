@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Sign-up, sign-in, the ways to prove it's you, the protections around an account, the Can't sign in? hub and every reset (section 4C points 3 and 5, master blueprint section 87). Read only through core/ways_in.py and ts/src/waysin.ts; shared cases in contract/vectors/ways-in.v1.json (python3 tools/waysin_vectors.py after a change). LynkOmni has no passwords and uses no outside company for any of this.",
+  "description": "Sign-up, sign-in, the ways to prove it's you, the protections around an account, the Can't sign in? hub and every reset (section 4C points 3 and 5, master blueprint section 87). Read only through core/ways_in.py and ts/src/waysin.ts; shared cases in contract/vectors/ways-in.v1.json (python3 tools/waysin_vectors.py after a change). LynkOmni has no passwords and no outside company proves who someone is: Continue with Google, Microsoft and Apple (outside_sign_in) only bring a name and an email, and the phone and its code are always LynkOmni's own.",
   "sign_up": {
     "online_only": true,
     "steps": [
@@ -76,7 +76,12 @@
       "hidden_check": "real_browser",
       "unusual_goes_to": "later_step"
     },
-    "demo_without_email": "ask_at_next_sign_in"
+    "demo_without_email": "ask_at_next_sign_in",
+    "starts": [
+      "email",
+      "phone"
+    ],
+    "starts_note": "Sign-up opens with Continue with email and Continue with phone, then \"or\" and the outside sign-ins (OUTSIDE SIGN-IN UPDATE 101). Both email and phone are always needed, each with its own code; starting with phone only asks the phone first."
   },
   "display_name": {
     "rule": "Everyone else sees the display name, always with the @username (a business: its trading name). It is kept exactly as typed, in any script, and never translated.",
@@ -797,5 +802,106 @@
     },
     "basic_phones": "Basic phones use USSD menus with the account PIN; the network session itself shows the number, so no text code is needed.",
     "alerts": "LynkOmni's own alerts never go by text: they repeat free until read, and the change they are about is held when nobody was reached (catalog/messages.v1.json own_messages)."
+  },
+  "outside_sign_in": {
+    "agreed": "OUTSIDE SIGN-IN UPDATE (owner 2026-11-29, master blueprint section 101, build table 101.8): Continue with Google, Microsoft and Apple, in that order, as sub-options shown after \"or\" under the main options.",
+    "providers": [
+      {
+        "id": "google",
+        "name": "Google",
+        "email_proof": "verified_counts",
+        "tokens_kept": "none"
+      },
+      {
+        "id": "microsoft",
+        "name": "Microsoft",
+        "email_proof": "email_code",
+        "tokens_kept": "none",
+        "work_and_personal": "kept_apart"
+      },
+      {
+        "id": "apple",
+        "name": "Apple",
+        "email_proof": "verified_counts",
+        "tokens_kept": "revoke_only",
+        "relay_email": true
+      }
+    ],
+    "main": {
+      "sign_up": [
+        "email",
+        "phone"
+      ],
+      "sign_in": [
+        "email",
+        "username",
+        "phone"
+      ]
+    },
+    "never_on": [
+      "shared_staff_device",
+      "button_phone"
+    ],
+    "asks": [
+      "openid",
+      "name",
+      "email"
+    ],
+    "protocol": {
+      "flow": "authorization_code",
+      "pkce": "S256",
+      "state": true,
+      "nonce": true,
+      "state_lifetime_s": 600
+    },
+    "flood": {
+      "per_network_minute": 20
+    },
+    "steps": [
+      "country",
+      "username",
+      "age",
+      "check_details",
+      "email_code",
+      "phone",
+      "phone_code",
+      "passkey",
+      "recovery"
+    ],
+    "check_details": {
+      "name_format": "given_then_family",
+      "keeps_case": true,
+      "confirmed_before_going_on": true,
+      "username_from_provider": false,
+      "age_from_provider": false
+    },
+    "phone_and_code_always": true,
+    "found_by": "provider_number_digest",
+    "joined_automatically": false,
+    "link_needs": "fresh_check",
+    "unlink_needs": "fresh_check",
+    "keep_one_way": true,
+    "recovery_alone": false,
+    "passkey_after_first_sign_in": true,
+    "deleting_account": "cancel_links_at_providers",
+    "marks": {
+      "from": "partner_hub",
+      "own_colours": true,
+      "until_uploaded": "name_as_text",
+      "note": "Each provider's own sign-in button mark comes from its published brand rules through the Partner Hub (brand licence on file) and keeps its own colours on these three buttons only; until it is uploaded, the button shows the provider's name as text."
+    },
+    "events": [
+      "OutsideSignInLinked",
+      "OutsideSignInUnlinked"
+    ],
+    "never_in_an_event": [
+      "name",
+      "email",
+      "provider_number",
+      "token"
+    ],
+    "partner": "outside_sign_in",
+    "who_pays": "none",
+    "providers_note": "name is the provider's own name, shown as written in every language (names are never translated)."
   }
 }

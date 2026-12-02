@@ -8,6 +8,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(ROOT, "catalog", "ways-in.v1.json"), encoding="utf-8") as f:
     W = json.load(f)
 SIGN_UP, BASIC, SIGN_IN, OFFLINE = W["sign_up"], W["basic_phone_sign_up"], W["sign_in"], W["offline_sign_in"]
+OUTSIDE = W["outside_sign_in"]
+OUTSIDE_IDS = tuple(p["id"] for p in OUTSIDE["providers"])
+OUTSIDE_BY_ID = {p["id"]: p for p in OUTSIDE["providers"]}
 WAYS = {w["id"]: w for w in W["ways"]}
 PROTECT, RECOVERY = W["protections"], W["recovery"]
 RESETS = {r["what"]: r for r in W["resets"]}
@@ -15,12 +18,58 @@ HOUR, DAY = 3600, 86400
 
 
 # ---- sign-up ------------------------------------------------------------------------------------------------------------
-def sign_up_next(done):
-    """The next sign-up step after the steps already done (in the fixed order), or None when every step is done."""
-    for s in SIGN_UP["steps"]:
+def sign_up_steps(start=None):
+    """The sign-up steps for how the person started: email (the fixed order), phone (the phone and its code before the email and
+    its code) or one of the outside sign-ins (Check your details in place of the legal name, display name and email; the email
+    code only when the provider's word does not count as proof)."""
+    steps = list(SIGN_UP["steps"])
+    if start == "phone":
+        i = steps.index("email")
+        steps = steps[:i] + ["phone", "phone_code", "email", "email_code"] + [x for x in steps[i:] if x not in ("email", "email_code", "phone", "phone_code")]
+    elif start in OUTSIDE_IDS:
+        steps = list(OUTSIDE["steps"])
+    return steps
+
+
+def sign_up_next(done, start=None):
+    """The next sign-up step after the steps already done (in the order for how the person started), or None when every step is done."""
+    for s in sign_up_steps(start):
         if s not in done:
             return s
     return None
+
+
+# ---- Continue with Google, Microsoft and Apple (OUTSIDE SIGN-IN UPDATE, blueprint 101) -------------------------------------
+def outside_shown(device_kind):
+    """The three buttons show after "or" under the main options everywhere a person uses their own device; never on a shared
+    staff device or a button phone."""
+    return device_kind not in OUTSIDE["never_on"]
+
+
+def email_needs_code(provider, email_verified):
+    """Google's and Apple's verified address counts as proof; Microsoft, and any address the provider has not verified, get
+    LynkOmni's own email code. No provider ever skips the phone code."""
+    p = OUTSIDE_BY_ID.get(provider)
+    return not (p and p["email_proof"] == "verified_counts" and email_verified is True)
+
+
+_NAME_KEEP = {"Lu", "Ll", "Lt", "Lm", "Lo", "Mn", "Mc", "Me", "Zs"}
+
+
+def _name_clean(text):
+    text = unicodedata.normalize("NFC", text or "")
+    out = "".join(c if (unicodedata.category(c) in _NAME_KEEP or c in "-'’.") else " " for c in text)
+    return " ".join(out.split())
+
+
+def provider_name(given=None, family=None, full=None):
+    """The name a provider sent, set out in LynkOmni's format for Check your details: given name then family name (or the full
+    name when that is all there is), letters, marks, spaces, hyphens, apostrophes and full stops only, single spaces, capitals
+    kept exactly as sent. The person confirms or corrects it before going on; the display name starts from the given name."""
+    g, f = _name_clean(given), _name_clean(family)
+    legal = " ".join(x for x in (g, f) if x) or _name_clean(full)
+    legal = legal[:SIGN_UP["legal_name"]["max"]].strip()
+    return {"legal": legal, "display": display_name_start(legal) if legal else "", "problem": legal_name_problem(legal) if legal else "empty"}
 
 
 def may_start_sign_up(online, device_hour, network_hour):

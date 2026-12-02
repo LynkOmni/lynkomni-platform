@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
+ "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
  "texts": {
   "hub_act_add_keys": "چاٻيون شامل ٿيون",
   "hub_act_approve": "منظور ٿيو",
@@ -149,6 +149,7 @@
   "hub_slot_momo_mtn": "MTN Mobile Money وارو بٽوو",
   "hub_slot_monitoring_centre": "نگراني مرڪز، ڏينهن ۽ رات",
   "hub_slot_mpesa": "M-Pesa وارو بٽوو",
+  "hub_slot_outside_sign_in": "ٻاهرين اڪائونٽس سان سائن ان",
   "hub_slot_people_messaging": "LynkAttend، LynkQueue ۽ LynkSurvey لاءِ SMS",
   "hub_slot_phone_owner_networks": "نمبر جي مالڪ جي جاچ لاءِ موبائل نيٽ ورڪ",
   "hub_slot_pos_terminal_drivers": "ٽرمينل ڊرائيور",

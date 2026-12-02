@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
+ "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
  "texts": {
   "hub_act_add_keys": "চাবি যোগ হয়েছে",
   "hub_act_approve": "অনুমোদিত",
@@ -149,6 +149,7 @@
   "hub_slot_momo_mtn": "MTN Mobile Money ওয়ালেট",
   "hub_slot_monitoring_centre": "নজরদারি কেন্দ্র, দিনরাত",
   "hub_slot_mpesa": "M-Pesa ওয়ালেট",
+  "hub_slot_outside_sign_in": "বাইরের অ্যাকাউন্ট দিয়ে সাইন ইন",
   "hub_slot_people_messaging": "LynkAttend, LynkQueue ও LynkSurvey এর জন্য SMS",
   "hub_slot_phone_owner_networks": "নম্বরের মালিক যাচাইয়ের মোবাইল নেটওয়ার্ক",
   "hub_slot_pos_terminal_drivers": "টার্মিনাল ড্রাইভার",

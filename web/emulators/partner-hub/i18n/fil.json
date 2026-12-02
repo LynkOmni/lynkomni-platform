@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
+ "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
  "texts": {
   "hub_act_add_keys": "Naidagdag ang mga key",
   "hub_act_approve": "Naaprubahan",
@@ -149,6 +149,7 @@
   "hub_slot_momo_mtn": "Wallet ng MTN Mobile Money",
   "hub_slot_monitoring_centre": "Sentro ng pagbabantay, araw at gabi",
   "hub_slot_mpesa": "Wallet ng M-Pesa",
+  "hub_slot_outside_sign_in": "Pag-sign in gamit ang ibang account",
   "hub_slot_people_messaging": "Mga text para sa LynkAttend, LynkQueue at LynkSurvey",
   "hub_slot_phone_owner_networks": "Mga mobile network para sa pagsusuri ng may-ari ng numero",
   "hub_slot_pos_terminal_drivers": "Mga driver ng terminal",
