@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ASsYnEbPs4Rn0IVzTOYT8CDJfbpK2ZZVPk61cGRAfWU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Yi9CT+tYTta65P+CfCRfazF1vE1tNwzcERdQ5ojfBpk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -8441,13 +8441,29 @@ function deliverOutput(d, kind) {
         f.onload = () => { f.contentWindow?.focus(); f.contentWindow?.print(); setTimeout(() => f.remove(), 60000); };
         return;
     }
-    const file = outputFile(d, kind), blob = new Blob([file.data], { type: file.type }), a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = file.name;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    const file = outputFile(d, kind), blob = new Blob([file.data], { type: file.type });
+    const plain = () => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = file.name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    };
+    const host = globalThis.claude;
+    if (!host?.use) {
+        plain();
+        return;
+    }
+    void host.use("downloads").then((dl) => {
+        const save = dl?.save;
+        if (!save) {
+            plain();
+            return;
+        }
+        save({ filename: file.name, data: blob }).catch(() => undefined); // declined or not possible: nothing is saved and nothing else happens
+    }, plain);
 }
 
 // ---- ts/src/sendout.js
@@ -9073,8 +9089,9 @@ class AccView {
         }
         if (rest === "from") {
             this.from = value;
+            this.f["from"] = value;
             return true;
-        }
+        } // the box is drawn from f, so the typing stays after each redraw
         if (rest.startsWith("grid:")) {
             const g = rest.startsWith("grid:bl:") ? this.gridOf("bl") : this.gridOf("jl");
             g.input(rest.slice(5), value);

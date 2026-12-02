@@ -437,7 +437,7 @@ export class AccView {
     const rest = key.slice(7);
     if (rest === "who") { this.who = ACC_PEOPLE.some((p) => p.id === value) ? value : this.who; this.note = null; return true; }
     if (rest === "ledgerof") { this.ledgerOf = value; return true; }
-    if (rest === "from") { this.from = value; return true; }
+    if (rest === "from") { this.from = value; this.f["from"] = value; return true; }   // the box is drawn from f, so the typing stays after each redraw
     if (rest.startsWith("grid:")) { const g = rest.startsWith("grid:bl:") ? this.gridOf("bl") : this.gridOf("jl"); g.input(rest.slice(5), value); return true; }
     this.f[rest] = value;
     return true;
