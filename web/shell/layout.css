@@ -1,0 +1,6 @@
+/* Rows line up across (owner, 2 December 2026; on every page). Inside any grid or wrapping row of fields, a table, an editable
+   grid of rows, its paste box and a row of actions always take the whole width, so rows read one line at a time across the
+   screen and never stack into a tall narrow strip beside empty space. The fit guard's SPACE check fails a table squeezed into one
+   column. */
+:is(.dg-wrap, .acl-wrap, .of-table-wrap, .dg-paste, .acl-acts, .rows-wide) { grid-column: 1 / -1; flex-basis: 100%; }
+:is(div, section, form, fieldset) > table { grid-column: 1 / -1; flex-basis: 100%; }

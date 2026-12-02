@@ -160,7 +160,7 @@ SPACE = """() => {
   }
   // No empty space (owner, 29 November 2026): a box (a border or a filled background) set beside a taller one in a row is never
   // stretched to match it with a large blank area under its own content; pack the boxes in balanced columns instead.
-  const boxy = (e) => { const c = getComputedStyle(e); return parseFloat(c.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)|transparent/.test(c.backgroundColor); };
+  const boxy = (e) => { const c = getComputedStyle(e); return parseFloat(c.borderTopWidth) > 0 || !/rgba\\(0, 0, 0, 0\\)|transparent/.test(c.backgroundColor); };
   const contentBottom = (el) => { let bottom = -Infinity; const take = (q) => { if (q.height > 0) bottom = Math.max(bottom, q.bottom); };
     el.querySelectorAll('a, button, label, input, select, textarea, svg, img, canvas, video').forEach((x) => { if (shown(x)) take(x.getBoundingClientRect()); });
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); while (w.nextNode()) { if (!(w.currentNode.textContent || '').trim()) continue; const r = document.createRange(); r.selectNodeContents(w.currentNode); [...r.getClientRects()].forEach(take); }
@@ -177,6 +177,25 @@ SPACE = """() => {
       const cb = contentBottom(k); if (!same.length || cb === -Infinity) continue;
       const empty = (r.bottom - (parseFloat(getComputedStyle(k).paddingBottom) || 0) - cb) / sc;
       if (empty > 96 && same.some((o) => contentBottom(o) - o.getBoundingClientRect().top > cb - r.top + 96 * sc)) bad.add('empty space in a stretched box (' + Math.round(empty) + ' px): ' + name(k));
+    }
+  }
+  // Rows line up across (owner, 2 December 2026): a table or an editable grid of rows is never squeezed into one column of a wider
+  // grid or row, where its rows stack into a tall narrow strip and the space beside it stays empty; it takes the whole width.
+  for (const tb of document.querySelectorAll('#screen table, #display table, .lscreen table')) {
+    if (!shown(tb) || tb.closest('.panel')) continue;
+    let item = tb, parent = tb.parentElement;
+    while (parent && parent !== document.body) {
+      const pc = getComputedStyle(parent);
+      const lays = pc.display.includes('grid') ? pc.gridTemplateColumns.split(' ').filter(Boolean).length > 1 : (pc.display.includes('flex') && pc.flexDirection.startsWith('row') && pc.flexWrap !== 'nowrap');
+      if (lays) {
+        const pr = parent.getBoundingClientRect(), ir = item.getBoundingClientRect();
+        // a page frame (a side bar or rail beside the main area) is not a squeeze; a grid of fields or cards is
+        const frame = [...parent.children].some((o) => o.matches('nav, aside, main, [role="navigation"], .rail, .side')) || item.matches('main');
+        if (!frame && pr.width > 360 && ir.width < pr.width * 0.7) bad.add('table squeezed into one column with empty space beside it: ' + name(tb));
+        break;
+      }
+      if (pc.display.includes('grid') || pc.display.includes('flex')) { item = parent; parent = parent.parentElement; continue; }
+      item = parent; parent = parent.parentElement;
     }
   }
   return [...bad];
@@ -444,6 +463,26 @@ class FitGuard(unittest.TestCase):
             btn.first.click()
             self.check(pg, f"{where}, {ov}", found)
             pg.keyboard.press("Escape")
+
+    def test_typing_grids_run_across(self):
+        """Rows line up across (owner, 2 December 2026): every editable grid (journal lines, opening balances, bank lines) takes
+        the whole width of its form and keeps one row per line while it fits, at computer size, light and dark."""
+        f = os.path.join(DIST, "lynkomni-owner-web.html")
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            for state, kind in (("acc_record", "journal"), ("acc_record", "opening"), ("acc_bank", None)):
+                pg = b.new_page(viewport={"width": 1500, "height": 1100})
+                pg.goto("file://" + f); pg.wait_for_timeout(300)
+                pg.click(f'[data-state="{state}"]'); pg.wait_for_timeout(200)
+                if kind:
+                    pg.click(f'[data-act="of:acc:kind:{kind}"]'); pg.wait_for_timeout(200)
+                self.assertTrue(pg.locator("table.dg").count(), (state, kind))
+                bad = [x for x in pg.evaluate(SPACE) if x.startswith("table squeezed")]
+                self.assertEqual(bad, [], (state, kind))
+                across = pg.evaluate("""() => { const r = document.querySelector('table.dg tbody tr'); const c = [...r.children].map((td) => td.getBoundingClientRect()); return c.every((x) => Math.abs(x.top - c[0].top) < 4); }""")
+                self.assertTrue(across, f"{state} {kind}: a row's cells must sit on one line")
+                pg.close()
+            b.close()
 
     def test_nothing_cut_squeezed_or_blocked_anywhere(self):
         self.assertGreater(len(glob.glob(os.path.join(DIST, "*.html"))), 10)
