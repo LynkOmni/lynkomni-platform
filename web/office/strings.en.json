@@ -780,5 +780,8 @@
  "of_send_line_chat": "{file} in the chat with {to}",
  "of_send_why_file": "Choose a file type.",
  "of_send_why_email": "Type the whole email address, like name@example.com.",
- "of_send_why_chat": "Choose the customer."
+ "of_send_why_chat": "Choose the customer.",
+ "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
+ "acl_own_accounts": "Your own accounts",
+ "acl_accounts_added": "{n} accounts added."
 }

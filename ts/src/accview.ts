@@ -34,7 +34,7 @@ const ACL_CH = CHART as Record<string, Account>;
 
 export class AccView {
   books = new LiveBooks(ACC_PEOPLE); sampleOn = false; closed: string[] = []; who = "u-owner"; kind: Kind = "sale"; note: { ok: boolean; text: string } | null = null; ledgerOf = "1020";
-  adj: Adj = "accrual"; from = ""; f: Record<string, string> = {}; jl = new DataGrid("jl", [], 2); bl = new DataGrid("bl", [], 3); jlWhy: (string | null)[] = []; sends = new SendOut(); sendFor = ""; sendWay: SendWay = "email";
+  adj: Adj = "accrual"; from = ""; f: Record<string, string> = {}; jl = new DataGrid("jl", [], 0); bl = new DataGrid("bl", [], 0); na = new DataGrid("na", [], 0); naWhy: (string | null)[] = []; jlWhy: (string | null)[] = []; sends = new SendOut(); sendFor = ""; sendWay: SendWay = "email";
   constructor(private c: AccCtx) { this.clearForm(); }
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private clearForm(): void { this.f = { date: this.c.today, amount: "", tax: String(this.c.taxBp() / 100), way: "cash", account: "6000", supplier: "", customer: "", due: this.c.today, ref: "", what: "", fee: "", name: "", parent: "6000", years: "", residual: "0", method: "straight_line", rate: "", proceeds: "0" }; }
@@ -124,7 +124,7 @@ export class AccView {
     else if (k === "claim") body = date + acct(["expense"]) + amount("acl_f_amount_plain") + this.field("aclWhat", "what", "acl_f_what", "text", "of_hint_reason");
     else if (k === "owner_in" || k === "drawings") body = date + amount("acl_f_amount_plain") + this.select("aclWay", "way", "acl_f_way", this.ways(false));
     else if (k === "payout") body = date + amount("acl_f_amount_plain") + this.field("aclFee", "fee", "acl_f_fee", "decimal", "of_hint_price");
-    else if (k === "account") body = this.field("aclName", "name", "acl_f_name", "text", "of_hint_item") + `<label class="of-field" for="aclParent"><span>${aclEsc(this.t("acl_f_parent"))}</span>${this.acctOptions(this.f["parent"] ?? "6000", ["asset", "liability", "equity", "income", "expense"], "parent", "aclParent")}</label>`;
+    else if (k === "account") body = `<p class="note">${aclEsc(this.t("acl_accounts_how"))}</p>${this.gridOf("na").html(this.c.t, aclEsc, "of:acc:grid", this.naWhy)}${this.ownList()}`;
     else if (k === "opening") body = date + `<p class="note">${aclEsc(this.t("acl_opening_note"))}</p>` + this.journalLines();
     else body = date + this.field("aclRef", "ref", "acl_f_ref", "text", "of_hint_reason") + this.journalLines();
     const waits = ["bill", "claim", "journal", "opening"].includes(k);
@@ -136,7 +136,24 @@ export class AccView {
     const chart = this.books.chart(), opts = Object.keys(chart).sort().map((k) => [k, `${k} ${this.acctName(k)}`] as [string, string]);
     return [{ key: "account", label: "acl_f_account", kind: "choice", options: opts }, { key: "debit", label: "acl_f_debit", kind: "amount", hint: "of_hint_price" }, { key: "credit", label: "acl_f_credit", kind: "amount", hint: "of_hint_price" }];
   }
-  private gridOf(id: "jl" | "bl"): DataGrid {
+  /** New accounts as a table: a name and the chart account it goes under (own accounts always sit under a chart account). */
+  private naCols(): GridCol[] {
+    const chart = this.books.chart(), opts = Object.keys(chart).filter((k) => !k.includes(".")).sort().map((k) => [k, `${k} ${this.acctName(k)}`] as [string, string]);
+    return [{ key: "name", label: "acl_f_name", kind: "text", hint: "of_hint_item" }, { key: "parent", label: "acl_f_parent", kind: "choice", options: opts }];
+  }
+  /** The business's own accounts so far, under the account each goes under. */
+  private ownList(): string {
+    const own = this.books.own;
+    if (!own.length) return "";
+    return `<h2>${aclEsc(this.t("acl_own_accounts"))}</h2><ul class="rows">${own.map((a) => `<li><span>${aclEsc(`${a.code} ${a.name}`)}</span><span class="note">${aclEsc(`${a.parent} ${this.acctName(a.parent)}`)}</span></li>`).join("")}</ul>`;
+  }
+  private gridOf(id: "jl" | "bl" | "na"): DataGrid {
+    if (id === "na") {
+      const old = this.na, g = new DataGrid("na", this.naCols(), 0, { parent: "6000" });
+      g.rows = old.rows.length ? old.rows : [{ name: "", parent: "6000" }, { name: "", parent: "6000" }];
+      (g as unknown as { pasted: string }).pasted = (old as unknown as { pasted: string }).pasted ?? "";
+      this.na = g; return g;
+    }
     const cols = id === "jl" ? this.jlCols() : [{ key: "date", label: "acl_f_date", kind: "date", hint: "of_hint_date" }, { key: "amount", label: "acl_money_in_out", kind: "amount", hint: "of_hint_price" }, { key: "ref", label: "acl_f_ref", kind: "text", hint: "of_hint_invoice" }] as GridCol[];
     const old = this[id], g = new DataGrid(id, cols, 0, id === "jl" ? { account: "6000" } : {});
     g.rows = old.rows.length ? old.rows : (id === "jl" ? [{ account: "6000", debit: "", credit: "" }, { account: "1000", debit: "", credit: "" }] : [{ date: "", amount: "", ref: "" }]);
@@ -353,7 +370,7 @@ export class AccView {
     else if (k === "fresh") { this.books = new LiveBooks(ACC_PEOPLE); this.sampleOn = false; this.note = null; }
     else if (k === "kind") { this.kind = (ACC_KINDS as readonly string[]).includes(v) ? v as Kind : "sale"; this.note = null; }
     else if (k === "new") { this.kind = (ACC_KINDS as readonly string[]).includes(v) ? v as Kind : "sale"; this.note = null; this.jump = "acc_record"; }
-    else if (k === "grid") { const g = v === "bl" ? this.gridOf("bl") : this.gridOf("jl"), n = g.act(a.split(":").slice(3).join(":")); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; }
+    else if (k === "grid") { const g = v === "bl" ? this.gridOf("bl") : v === "na" ? this.gridOf("na") : this.gridOf("jl"), n = g.act(a.split(":").slice(3).join(":")); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; }
     else if (k === "out") { const kind = w as OutputKind; if ((OUTPUT_KINDS as readonly string[]).includes(kind)) { deliverOutput(this.docFor(v), kind); this.note = kind === "pdf" ? { ok: true, text: this.t("of_out_pdf_how") } : null; } }
     else if (k === "banklines") this.saveBankLines();
     else if (k === "sendopen") { this.sendFor = this.sendFor === v ? "" : v; this.note = null; if (!this.f["sendfile"]) this.f["sendfile"] = "pdf"; }
@@ -406,7 +423,19 @@ export class AccView {
     this.said(r, "acl_ok_saved");
     if (r.ok) { f["name"] = ""; f["amount"] = ""; f["residual"] = "0"; f["years"] = ""; f["rate"] = ""; }
   }
+  /** Every typed or pasted new account at once; a row with a problem stays in the table with its reason beside it. */
+  private saveAccounts(): void {
+    const g = this.gridOf("na"), keep: typeof g.rows = [], why: (string | null)[] = []; let added = 0;
+    for (const r of g.filled()) {
+      const res = this.books.addAccount(r["name"] ?? "", r["parent"] ?? "");
+      if (res.ok) added++; else { keep.push(r); why.push(res.why); }
+    }
+    g.rows = keep.length ? keep : [{ name: "", parent: "6000" }, { name: "", parent: "6000" }];
+    this.naWhy = why;
+    this.note = why.length ? { ok: false, text: this.t(why[0] ?? "acl_why_name") } : added ? { ok: true, text: added === 1 ? this.t("acl_ok_account") : this.t("acl_accounts_added", { n: added }) } : { ok: false, text: this.t("acl_why_name") };
+  }
   private save(): void {
+    if (this.kind === "account") { this.saveAccounts(); return; }
     const L = this.books, f = this.f, by = this.who, n = this.minor(f["amount"]), bp = this.taxBp(), way = (f["way"] ?? "cash") as Way;
     const money = (x: number | null): x is number => x !== null && x > 0;
     let r: Result;
@@ -419,7 +448,6 @@ export class AccView {
       case "owner_in": r = !money(n) ? { ok: false, why: "acl_why_amount", id: null } : L.ownerIn({ date: f["date"] ?? "", amount: n, way, by }); break;
       case "drawings": r = !money(n) ? { ok: false, why: "acl_why_amount", id: null } : L.drawings({ date: f["date"] ?? "", amount: n, way, by }); break;
       case "payout": { const fee = this.minor(f["fee"] || "0"); r = !money(n) || fee === null ? { ok: false, why: "acl_why_amount", id: null } : L.payout({ date: f["date"] ?? "", amount: n, fee, by }); break; }
-      case "account": r = L.addAccount(f["name"] ?? "", f["parent"] ?? ""); break;
       default: {
         const lines: Line[] = []; let bad = false;
         this.jlWhy = this.jlProblems(); if (this.jlWhy.some(Boolean)) bad = true;
@@ -428,7 +456,7 @@ export class AccView {
       }
     }
     const waits = ["bill", "claim", "journal", "opening"].includes(this.kind);
-    this.said(r, waits ? "acl_ok_waits" : this.kind === "account" ? "acl_ok_account" : "acl_ok_saved");
+    this.said(r, waits ? "acl_ok_waits" : "acl_ok_saved");
     if (r.ok) { const keep = { date: f["date"] ?? this.c.today, way: f["way"] ?? "cash", account: f["account"] ?? "6000", tax: f["tax"] ?? "0" }; this.clearForm(); Object.assign(this.f, keep); if (this.kind === "journal" || this.kind === "opening") { this.jl.rows = []; this.jlWhy = []; } }
   }
   /** Typing in a LynkAcc field; returns true when it was one. */
@@ -438,7 +466,7 @@ export class AccView {
     if (rest === "who") { this.who = ACC_PEOPLE.some((p) => p.id === value) ? value : this.who; this.note = null; return true; }
     if (rest === "ledgerof") { this.ledgerOf = value; return true; }
     if (rest === "from") { this.from = value; this.f["from"] = value; return true; }   // the box is drawn from f, so the typing stays after each redraw
-    if (rest.startsWith("grid:")) { const g = rest.startsWith("grid:bl:") ? this.gridOf("bl") : this.gridOf("jl"); g.input(rest.slice(5), value); return true; }
+    if (rest.startsWith("grid:")) { const g = rest.startsWith("grid:bl:") ? this.gridOf("bl") : rest.startsWith("grid:na:") ? this.gridOf("na") : this.gridOf("jl"); g.input(rest.slice(5), value); return true; }
     this.f[rest] = value;
     return true;
   }

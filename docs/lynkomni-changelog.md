@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.153.0 (2026-12-02)
+- Add several accounts at once (owner question). LynkAcc's "A new account" is now a table: type one account per row, add rows, or paste a list from a spreadsheet, then one Save adds them all; a row with a problem (for example a name already there) stays in the table with its reason and the rest are added. Your own accounts are listed below with the account each goes under. Fixes found on the way: a choice in any editable table always holds the value it shows; the paste box stays open while it holds text so its button can be pressed; tables, notes and lists in a LynkAcc form take the full width (the journal and opening balance tables too). New words in 38 languages.
+
 ## v0.152.3 (2026-12-02)
 - Rows line up across (owner report: adding journal lines stacked the boxes in a narrow column on the right with empty space on the left). Every editable grid (journal lines, opening balances, bank lines) now takes the whole width of its form and keeps one row per line, Account, Debit, Credit and Remove side by side, while it fits; only below 440 px of its own space does each row become a small card. One rule on every page (web/shell/layout.css): inside any grid or wrapping row of fields, a table, an editable grid, its paste box and a row of actions take the whole width. The fit guard now fails any table squeezed into one column with empty space beside it, and a new check opens the journal, opening balances and bank lines to prove their rows run across. Number boxes in the grid got their inner spacing back.
 
