@@ -1,0 +1,61 @@
+"""Typing stays (owner report 2026-12-02, v0.152.2): pages redraw after each key, so a box must be drawn again from where its
+typing is kept. Every page with review screen buttons is opened on every screen, and every typing box on it gets two keys;
+both must still be in the box afterwards. CI layout job."""
+import glob, os, unittest
+
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:  # pragma: no cover
+    sync_playwright = None
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DIST = os.path.join(ROOT, "web", "emulators", "dist")
+BOXES = ("input[data-in]:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([disabled]):not([readonly]),"
+         " textarea[data-in]:not([disabled])")
+VISIBLE = "e => e.filter((x) => x.offsetParent && x.id && !x.closest('#panel')).map((x) => x.id)"
+
+
+@unittest.skipIf(sync_playwright is None, "needs the browser (CI layout job)")
+class TypingStays(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pw = sync_playwright().start()
+        cls.browser = cls.pw.chromium.launch()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.browser.close(); cls.pw.stop()
+
+    def test_every_box_keeps_what_was_typed(self):
+        tried = 0
+        for path in sorted(glob.glob(os.path.join(DIST, "lynkomni-*.html"))):
+            name = os.path.basename(path)
+            pg = self.browser.new_page(viewport={"width": 1440, "height": 900})
+            pg.goto("file://" + path); pg.wait_for_timeout(400)
+            for st in pg.eval_on_selector_all("[data-state]", "e => e.map((x) => x.dataset.state)"):
+                try:
+                    pg.click(f'[data-state="{st}"]', timeout=2000); pg.wait_for_timeout(120)
+                except Exception:
+                    continue
+                for box in pg.eval_on_selector_all(BOXES, VISIBLE):
+                    el = pg.locator(f'[id="{box}"]')
+                    try:
+                        el.click(timeout=1000)
+                    except Exception:
+                        continue   # covered by a pop-up on this screen; the fit guard checks covering
+                    pg.keyboard.press("End"); pg.keyboard.type("12", delay=20); pg.wait_for_timeout(60)
+                    again = pg.locator(f'[id="{box}"]')
+                    if again.count():
+                        tried += 1
+                        with self.subTest(page=name, screen=st, box=box):
+                            self.assertIn("12", again.input_value(timeout=1000), f"{name} {st}: what was typed in #{box} is lost after the redraw")
+                    try:
+                        pg.click(f'[data-state="{st}"]', timeout=2000); pg.wait_for_timeout(80)
+                    except Exception:
+                        break
+            pg.close()
+        self.assertGreater(tried, 20, "the walk typed into almost no boxes")
+
+
+if __name__ == "__main__":
+    unittest.main()

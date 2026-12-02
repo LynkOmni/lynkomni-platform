@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Cwubbdxz3gP/IlgVI8IfV2rX+KnKEWQDJ2+FozfW3lM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Zlh3hAJVqyEh3YxJm58D8ej0iZPi3wZNRNGv93bt6i0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -15516,8 +15516,9 @@ class AccView {
         }
         if (rest === "from") {
             this.from = value;
+            this.f["from"] = value;
             return true;
-        }
+        } // the box is drawn from f, so the typing stays after each redraw
         if (rest.startsWith("grid:")) {
             const g = rest.startsWith("grid:bl:") ? this.gridOf("bl") : this.gridOf("jl");
             g.input(rest.slice(5), value);

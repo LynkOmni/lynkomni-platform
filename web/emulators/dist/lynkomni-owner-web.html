@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-0EhWmDUOTylP0lKLFVwXYGQwjHVQDwxbECERbPs7PXA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-lvGxaitDaVZTJ9Bd/1CDCxTgLT/9ro7S9DjE5S6wyU4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -9071,8 +9071,9 @@ class AccView {
         }
         if (rest === "from") {
             this.from = value;
+            this.f["from"] = value;
             return true;
-        }
+        } // the box is drawn from f, so the typing stays after each redraw
         if (rest.startsWith("grid:")) {
             const g = rest.startsWith("grid:bl:") ? this.gridOf("bl") : this.gridOf("jl");
             g.input(rest.slice(5), value);
