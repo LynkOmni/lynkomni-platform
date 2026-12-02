@@ -1,4 +1,4 @@
-"""LynkProject's rules (SIX SERVICES UPDATE, master blueprint 69.4, 69.11 and 69.12; build section 4B), read from catalog/project.v1.json.
+"""LynkProj's rules (SIX SERVICES UPDATE, master blueprint 69.4, 69.11 and 69.12; build section 4B), read from catalog/project.v1.json.
 
 Task states and moves, tasks that wait on other tasks (never in a circle), the critical path, late and at-risk work, "My work",
 workload against what a person can give, time sheets approved by someone else and billed once, budgets and profit, baselines,

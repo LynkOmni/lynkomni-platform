@@ -2325,7 +2325,7 @@
    "viewers": {
     "merchant": "app.lynkomni.com/project"
    },
-   "note": "A task in LynkProject: to do, in progress, waiting on another task, done or cancelled. A guest sees only the tasks of the project they were invited to.",
+   "note": "A task in LynkProj: to do, in progress, waiting on another task, done or cancelled. A guest sees only the tasks of the project they were invited to.",
    "steps": [
     {
      "id": "to_do",

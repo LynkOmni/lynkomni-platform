@@ -1,5 +1,5 @@
-/** LynkHR, LynkProject and LynkFiles on screen (SIX SERVICES UPDATE 69.3, 69.4 and 69.7; build section 4B step 4): LynkHR at
- *  app.lynkomni.com/hr, LynkProject at /project and LynkFiles at /files, in the browser and inside the Business app. Every page is
+/** LynkHR, LynkProj and LynkFiles on screen (SIX SERVICES UPDATE 69.3, 69.4 and 69.7; build section 4B step 4): LynkHR at
+ *  app.lynkomni.com/hr, LynkProj at /project and LynkFiles at /files, in the browser and inside the Business app. Every page is
  *  drawn from the real rules (hr.ts, project.ts, files.ts) with the shared page parts (pagekit.ts); figures are computed, never
  *  typed, and the sample records are labelled Sample. Words live in web/work (prefix wk_). No DOM here: pages return HTML strings
  *  and the host binds data-act (wk:...) and data-in (wk:...).
@@ -176,7 +176,7 @@ export class WorkView {
       ["wk_col_person", "wk_col_document", "wk_col_ends", "wk_col_reminder"])}`;
   }
 
-  // ---- LynkProject -------------------------------------------------------------------------------------------------------------
+  // ---- LynkProj -------------------------------------------------------------------------------------------------------------
   private pjProjects(): string {
     const money = projectMoney(500000, [120000, 90000], 22500);
     return `${this.head("pj_projects", "wk_projects_rule")}${this.rows([[wkEsc(this.t("wk_sample_project")), wkEsc(this.t("wk_tasks_count", { done: this.tasks.filter((x) => x.state === "done").length, n: this.tasks.length })),

@@ -1,9 +1,9 @@
-"""LynkProject in the cloud (SIX SERVICES UPDATE, master blueprint 69.4, 69.11 and 69.12; build section 4B step 2), on the rules of core/project.py.
+"""LynkProj in the cloud (SIX SERVICES UPDATE, master blueprint 69.4, 69.11 and 69.12; build section 4B step 2), on the rules of core/project.py.
 
 Projects (public id LOPRJ-) from templates, tasks (LOTSK-) captured any way and moved through their states, tasks that wait on other
 tasks (never in a circle), milestones and baselines, time in whole minutes approved by someone else and billed through LynkInv once,
 costs posted through LynkAcc, change requests decided by a named person, guests who see only their project and never money, and
-minutes from a meeting (LynkFiles) turned into tasks for named people. Titles, notes and minutes stay in LynkProject's store; events
+minutes from a meeting (LynkFiles) turned into tasks for named people. Titles, notes and minutes stay in LynkProj's store; events
 carry ids, kinds, whole numbers and dates only. LynkAssist suggests and a person confirms every change."""
 import time
 
@@ -26,7 +26,7 @@ class Projects:
 
     def _need(s, m, feature, words):
         if not s.ent(m).get(feature):
-            raise PermissionError(f"{words} need a higher LynkProject plan")
+            raise PermissionError(f"{words} need a higher LynkProj plan")
 
     def _emit(s, m, type_, payload):
         s.p.c.store.append(m, "server", type_, payload)

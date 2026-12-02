@@ -707,7 +707,7 @@
   {
    "id": "projects",
    "family": "lynkproject",
-   "name": "LynkProject API",
+   "name": "LynkProj API",
    "can": "Projects, tasks, boards, time sheets and milestones, webhooks on task changes",
    "usage": "plan_limits",
    "build_section": "4B",

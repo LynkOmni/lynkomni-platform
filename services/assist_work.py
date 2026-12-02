@@ -1,4 +1,4 @@
-"""LynkAssist in LynkHR, LynkProject and LynkFiles (SIX SERVICES UPDATE 69.3, 69.4 and 69.7; ASSIST UPDATE 75.9; build section 4B):
+"""LynkAssist in LynkHR, LynkProj and LynkFiles (SIX SERVICES UPDATE 69.3, 69.4 and 69.7; ASSIST UPDATE 75.9; build section 4B):
 the skills, run through the same decisions, confirmations, offline rules, history and Undo as every Business app action
 (services/assist_business.py). Every action is in catalog/assist.v1.json; nothing here runs outside it.
 

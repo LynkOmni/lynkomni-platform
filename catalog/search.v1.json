@@ -870,9 +870,11 @@
    "langs": "all",
    "build_section": 5,
    "status": "built",
-   "name": "LynkProject",
+   "name": "LynkProj",
    "plain_key": "nm_project",
-   "old_names": []
+   "old_names": [
+    "LynkProject"
+   ]
   },
   {
    "url": "https://lynkomni.com/property",

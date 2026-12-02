@@ -474,7 +474,7 @@ def booking_update(stage):
 
 
 # ---- Section 4 part 1b: the eight new families (owner approved 2026-11-18; blueprint 65, 68 and 69) ----------------------------
-# LynkExchange business tiers (with LynkOmni's part of their own exchanges), LynkVote, LynkHR, LynkProject, LynkSchool,
+# LynkExchange business tiers (with LynkOmni's part of their own exchanges), LynkVote, LynkHR, LynkProj, LynkSchool,
 # LynkProperty, LynkFiles and LynkJobs, plus LynkJobs Pass for job seekers. Shown as their OWN stream, kept OUTSIDE the agreed
 # totals until pilot data exists, so no agreed figure moves. EVERY number below is an ASSUMPTION, labelled as such. Extras,
 # featured jobs, freelance work, paid contest votes and government agreements are left out until there is pilot data.

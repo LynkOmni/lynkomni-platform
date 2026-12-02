@@ -45,7 +45,7 @@ FAMILIES = {
  "lynkexchange": ("LynkOmni Exchange", "LynkExchange", MT, (0, 9, 29, 79), "money", False),         # EXCHANGE UPDATE (blueprint 65.6): business tiers
  "lynkvote":     ("LynkOmni Voting", "LynkVote", MT, (0, 9, 29, 99), "people", False),              # VOTE UPDATE (blueprint 68.11)
  "lynkhr":       ("LynkOmni People and HR", "LynkHR", MT, (0, 9, 29, 79), "office", False),        # SIX SERVICES UPDATE (blueprint 69.11)
- "lynkproject":  ("LynkOmni Projects", "LynkProject", MT, (0, 5, 15, 39), "office", False),
+ "lynkproject":  ("LynkOmni Projects", "LynkProj", MT, (0, 5, 15, 39), "office", False),
  "lynkschool":   ("LynkOmni School", "LynkSchool", MT, (0, 19, 55, 139), "office", False),   # Pro and Max topped up 2026-11-19 (blueprint 78.18)
  "lynkacademy":  ("LynkOmni Academy", "LynkAcademy", MT, (0, 19, 49, 129), "office", False),   # blueprint 78.12; per organisation, active learners only
  "lynkproperty": ("LynkOmni Property", "LynkProperty", MT, (0, 9, 29, 79), "office", False),

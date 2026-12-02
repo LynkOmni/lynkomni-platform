@@ -2103,7 +2103,7 @@
     "see_task"
    ],
    "build_section": "4B",
-   "note": "LynkProject: a task was given to you, with its due date Sent only when the task has an owner other than the person who made it."
+   "note": "LynkProj: a task was given to you, with its due date Sent only when the task has an owner other than the person who made it."
   },
   {
    "id": "learner_absent",

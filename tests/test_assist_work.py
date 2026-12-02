@@ -1,4 +1,4 @@
-"""LynkAssist's skills in LynkHR, LynkProject and LynkFiles (build section 4B, ASSIST UPDATE 75.9): every skill is in the register and
+"""LynkAssist's skills in LynkHR, LynkProj and LynkFiles (build section 4B, ASSIST UPDATE 75.9): every skill is in the register and
 built; drafts and suggestions never send, sign, share, enrol or change anything without the person's Confirm; it never decides about
 a person."""
 import os, unittest

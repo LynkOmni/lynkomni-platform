@@ -688,7 +688,7 @@
     "link": "project-chat",
     "build_section": "4B",
     "offline": "opens",
-    "note": "A customer project's progress (tasks done, the next milestone) and, at a stage, Accept that opens LynkProject's own sign-off; never shows costs or time rates"
+    "note": "A customer project's progress (tasks done, the next milestone) and, at a stage, Accept that opens LynkProj's own sign-off; never shows costs or time rates"
    }
   },
   "panels": {

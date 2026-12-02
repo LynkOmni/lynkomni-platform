@@ -68,7 +68,7 @@ class Platform(_Base):
         from services.hr import People
         s.hr = People(s)                                      # LynkHR in the cloud (SIX SERVICES UPDATE 69.3, build section 4B)
         from services.projects import Projects
-        s.projects = Projects(s)                              # LynkProject in the cloud (SIX SERVICES UPDATE 69.4, build section 4B)
+        s.projects = Projects(s)                              # LynkProj in the cloud (SIX SERVICES UPDATE 69.4, build section 4B)
         from services.vote import Voting
         s.vote = Voting(s)                                    # LynkVote in the cloud (VOTE UPDATE, section 4 step E2)
         from services.office_chat import OfficeChat

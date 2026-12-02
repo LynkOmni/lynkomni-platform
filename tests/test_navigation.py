@@ -52,7 +52,7 @@ class Menus(unittest.TestCase):
 
     def test_quick_create_follows_the_role_and_the_build_order(self):
         self.assertEqual(N.quick_create("cashier"), ["new_sale", "new_customer"])
-        self.assertNotIn("new_task", N.quick_create("owner", built=["4"]), "LynkProject is built in section 4B")
+        self.assertNotIn("new_task", N.quick_create("owner", built=["4"]), "LynkProj is built in section 4B")
 
     def test_every_service_menu_in_the_same_order(self):
         order = N.NAV["rail"]["service_menu_order"]

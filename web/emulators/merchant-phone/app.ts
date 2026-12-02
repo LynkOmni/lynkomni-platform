@@ -1595,7 +1595,7 @@ function officeHub(id: string, svc: OfficeService): string {
   const menu = `<div class="pk-chips of-pages" role="group" aria-label="${esc(t("it_" + id))}">${OFFICE_PAGES[svc].map((p) => `<button class="pk-chip" data-act="page:${esc(p.id)}" aria-pressed="${p.id === cur}">${esc(OV.title(p.id))}</button>`).join("")}</div>`;
   return `${menu}<div class="of-phone">${OV.draw(svc, cur)}</div>`;
 }
-// ---- LynkHR, LynkProject and LynkFiles in the Business app (build section 4B step 4): the same pages as the browser, drawn by ts/src/workview.ts ----
+// ---- LynkHR, LynkProj and LynkFiles in the Business app (build section 4B step 4): the same pages as the browser, drawn by ts/src/workview.ts ----
 const WK_HUB: Record<string, WorkService> = { people: "lynkhr", projects: "lynkproject", documents: "lynkfiles" };
 const WV = new WorkView({ t, money, icon, chip, nav: NAV, today: "2026-11-25" });
 let WKP = "";                                       // the page open inside its hub
@@ -2075,7 +2075,7 @@ function act(a: string): void {
   const [k, v = ""] = a.split(/:(.*)/s);
   if (S.screen === "app" && staffTill() && GATE.limited && duressBlocks(k ?? "", v)) return;   // the quiet duress view only sells for cash
   if (sharedAct(SHV, a)) { draw(); return; }                      // the shared pages (CONNECT UPDATE 71.3)
-  if (k === "page" && S.view === "hub" && WK_HUB[S.hub]) { WKP = v; WV.reset(); draw(); return; }   // a LynkHR, LynkProject or LynkFiles page inside its hub
+  if (k === "page" && S.view === "hub" && WK_HUB[S.hub]) { WKP = v; WV.reset(); draw(); return; }   // a LynkHR, LynkProj or LynkFiles page inside its hub
   if (k === "wk" && WV.act(a)) { draw(); return; }
   if (k === "page" && S.view === "hub" && OF_HUB[S.hub]) { OFP = v; OV.reset(); draw(); return; }   // an office page inside its hub
   if (k === "of" && OV.act(a)) { if (a.startsWith("of:go:")) { OFP = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) OFP = j; draw(); return; }
@@ -2360,7 +2360,7 @@ function go(id: string): void {
     const svc = (Object.keys(OFFICE_PAGES) as OfficeService[]).find((x) => OFFICE_PAGES[x].some((p) => p.id === id))!;
     S.tab = "business"; S.view = "hub"; S.hub = Object.keys(OF_HUB).find((h) => OF_HUB[h] === svc)!; OFP = id; OV.reset();
   }
-  else if (WK_IDS.has(id)) {   // a LynkHR, LynkProject or LynkFiles page opens inside its hub
+  else if (WK_IDS.has(id)) {   // a LynkHR, LynkProj or LynkFiles page opens inside its hub
     const svc = (Object.keys(WORK_PAGES) as WorkService[]).find((x) => WORK_PAGES[x].some((p) => p.id === id))!;
     S.tab = "business"; S.view = "hub"; S.hub = Object.keys(WK_HUB).find((h) => WK_HUB[h] === svc)!; WKP = id; WV.reset();
   }

@@ -1,5 +1,5 @@
 """Partners of the six services (SIX SERVICES UPDATE, owner approved 2026-11-18, master blueprint 69.13; sandbox adapters and ledger
-entries built in section 4, row 69.14). LynkHR, LynkProject, LynkSchool, LynkProperty, LynkFiles and LynkJobs work without a partner;
+entries built in section 4, row 69.14). LynkHR, LynkProj, LynkSchool, LynkProperty, LynkFiles and LynkJobs work without a partner;
 only these parts need one per country, each behind its interface with a working sandbox, and each stays "Coming to your country soon."
 until its partner is signed (providers/registry.v1.json). The trust-service partner for qualified signatures is in
 services/files_partners.py; the video partner and the connected meters and door access (through LynkDriver) are listed already.

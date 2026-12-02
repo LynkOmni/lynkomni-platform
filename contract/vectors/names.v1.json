@@ -434,12 +434,12 @@
    ]
   },
   {
-   "name": "LynkProject",
-   "brand_first": "LynkProject (Projects)",
-   "plain_first": "Projects (LynkProject)",
+   "name": "LynkProj",
+   "brand_first": "LynkProj (Projects)",
+   "plain_first": "Projects (LynkProj)",
    "part_of": null,
    "icon": "product-project",
-   "spoken": "Link Project",
+   "spoken": "Link Proj",
    "similar": []
   },
   {
@@ -969,6 +969,10 @@
   {
    "old": "LynkLedger",
    "expect": "LynkAcc"
+  },
+  {
+   "old": "LynkProject",
+   "expect": "LynkProj"
   },
   {
    "old": "LynkShield",

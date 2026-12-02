@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared vectors for LynkProject's rules (SIX SERVICES UPDATE, master blueprint 69.4): core/project.py is the reference and
+"""Shared vectors for LynkProj's rules (SIX SERVICES UPDATE, master blueprint 69.4): core/project.py is the reference and
 ts/src/project.ts must agree on every case. Also writes the register into ts/src/project.generated.ts.
   python3 tools/project_vectors.py          writes contract/vectors/project.v1.json and ts/src/project.generated.ts
   python3 tools/project_vectors.py --check  fails when either file is out of date (tests/test_project.py)"""
@@ -30,7 +30,7 @@ def build():
                {"id": "t3", "minutes": 60, "rate": 15000, "approved": False, "billable": True}, {"id": "t4", "minutes": 30, "rate": 15000, "approved": True, "billable": False},
                {"id": "t5", "minutes": 45, "rate": 15000, "approved": True, "billable": True, "billed": True}, {"id": "t6", "minutes": 1, "rate": 30, "approved": True, "billable": True}]
     items = [{"points": 3, "done_day": 1}, {"points": 5, "done_day": 3}, {"points": 8, "done_day": None}, {"points": 2, "done_day": 3}]
-    return {"version": 1, "description": "LynkProject's rules (SIX SERVICES UPDATE 69.4). core/project.py is the reference; ts/src/project.ts must agree.",
+    return {"version": 1, "description": "LynkProj's rules (SIX SERVICES UPDATE 69.4). core/project.py is the reference; ts/src/project.ts must agree.",
             "today": T, "tasks": tasks, "deps": deps,
             "moves": [{"f": f, "t": t, "expect": P.move_ok(f, t)} for f in P.PJ["states"] for t in P.PJ["states"]],
             "blockers": {t["id"]: P.blockers(t, tasks) for t in tasks},
