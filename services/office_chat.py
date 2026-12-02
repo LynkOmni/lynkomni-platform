@@ -14,7 +14,7 @@ import time, uuid
 from core import chat as CH
 from services.improvements import Table
 
-OFFICE_CARDS = {k: v for k, v in CH.CARDS.items() if v["service"] in ("lynkinv", "lynkacc", "lynkstat", "lynkfiles", "lynkhr", "lynkproject")}   # the LynkFiles, LynkHR and LynkProject cards joined in build section 4B
+OFFICE_CARDS = {k: v for k, v in CH.CARDS.items() if v["service"] in ("lynkinv", "lynkacc", "lynkstat", "lynkfiles", "lynkhr", "lynkproject")}   # the LynkFiles, LynkHR and LynkProj cards joined in build section 4B
 OPEN_CHATS_ROLES = ("owner", "manager")          # who may open the chats behind a figure (74.5: by role)
 
 

@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.155.0 (2026-12-02)
+- LynkProject is now LynkProj (owner). The new name shows everywhere a person sees it: menus, the footer, product pages, search, LynkAssist, messages and every emulator, in all 38 languages. The old name is kept only where the rules allow: search finds LynkProj when someone types LynkProject, accounts older than today see a one-time note, and LynkAssist answers "What is LynkProject?". Addresses, code names and published contract versions keep their old names. The build-tables check now finds a product by its current name too.
+
 ## v0.154.0 (2026-12-02)
 - Ways to work faster in every service (owner rule). One register, catalog/work-faster.v1.json, lists thirteen ways (adding several at once, paste from a spreadsheet, file import with column matching, data that arrives by itself from other services, remembered choices, copying an earlier record, templates and repeats, acting on many at once, quick create, keys, scanning, LynkAssist drafts, sending results) and, for every service, which ways it has today and when the rest arrive. A way is left out only with a written reason (for example a ballot is never copied). tests/test_work_faster.py checks every claim against the code, and it is now one of the rules for every service.
 

@@ -39,7 +39,7 @@ def _facts():
         "automations": {a.get("family") for a in autos},
         "emulator": lambda f: f'"{f}"' in emus,
         "connections": lambda f: f'"{f}"' in conns or f in conns,
-        "build_tables": lambda f: f in tables,
+        "build_tables": lambda f: f in tables or any(n["name"].lower() in tables for n in _load("catalog", "names.v1.json")["names"] if n.get("family") == f),   # rows name a product by its family id or its current name
         "ads": ads,
         "cash": lambda f: f'"{f}"' in cash,
         "storefront_side": {p["family"] for p in products if p.get("sides")},

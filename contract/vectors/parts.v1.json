@@ -26816,15 +26816,15 @@
    {
     "id": "price-lynkproject",
     "topic": "price",
-    "q": "How much is LynkProject?",
-    "a": "LynkProject plans a month: Free $0, Plus $5, Pro $15, Max $39.",
+    "q": "How much is LynkProj?",
+    "a": "LynkProj plans a month: Free $0, Plus $5, Pro $15, Max $39.",
     "source": "services/billing.py"
    },
    {
     "id": "where-lynkproject",
     "topic": "how_to",
-    "q": "Where is LynkProject?",
-    "a": "LynkProject is described at lynkomni.com/project.",
+    "q": "Where is LynkProj?",
+    "a": "LynkProj is described at lynkomni.com/project.",
     "source": "catalog/products.v1.json"
    },
    {
@@ -27138,8 +27138,8 @@
    {
     "id": "what-project",
     "topic": "how_to",
-    "q": "What is LynkProject?",
-    "a": "LynkProject (Projects): Plan work, share tasks and follow progress.",
+    "q": "What is LynkProj?",
+    "a": "LynkProj (Projects): Plan work, share tasks and follow progress.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -27462,6 +27462,13 @@
     "topic": "how_to",
     "q": "What is LynkLedger?",
     "a": "LynkLedger is now LynkAcc.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "renamed-LynkProject",
+    "topic": "how_to",
+    "q": "What is LynkProject?",
+    "a": "LynkProject is now LynkProj.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -27896,15 +27903,15 @@
    {
     "id": "price-lynkproject",
     "topic": "price",
-    "q": "كم سعر LynkProject؟",
-    "a": "خطط LynkProject شهريًا: Free $0, Plus $5, Pro $15, Max $39.",
+    "q": "كم سعر LynkProj؟",
+    "a": "خطط LynkProj شهريًا: Free $0, Plus $5, Pro $15, Max $39.",
     "source": "services/billing.py"
    },
    {
     "id": "where-lynkproject",
     "topic": "how_to",
-    "q": "أين أجد LynkProject؟",
-    "a": "يُوصف LynkProject في lynkomni.com/project.",
+    "q": "أين أجد LynkProj؟",
+    "a": "يُوصف LynkProj في lynkomni.com/project.",
     "source": "catalog/products.v1.json"
    },
    {
@@ -28218,8 +28225,8 @@
    {
     "id": "what-project",
     "topic": "how_to",
-    "q": "ما هو LynkProject؟",
-    "a": "LynkProject (المشاريع): خطّط للعمل ووزّع المهام وتابِع التقدّم.",
+    "q": "ما هو LynkProj؟",
+    "a": "LynkProj (المشاريع): خطّط للعمل ووزّع المهام وتابِع التقدّم.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -28542,6 +28549,13 @@
     "topic": "how_to",
     "q": "ما هو LynkLedger؟",
     "a": "أصبح LynkLedger الآن LynkAcc.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "renamed-LynkProject",
+    "topic": "how_to",
+    "q": "ما هو LynkProject؟",
+    "a": "أصبح LynkProject الآن LynkProj.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -28976,15 +28990,15 @@
    {
     "id": "price-lynkproject",
     "topic": "price",
-    "q": "LynkProjectの料金はいくらですか？",
-    "a": "LynkProjectの月額プラン：Free $0, Plus $5, Pro $15, Max $39。",
+    "q": "LynkProjの料金はいくらですか？",
+    "a": "LynkProjの月額プラン：Free $0, Plus $5, Pro $15, Max $39。",
     "source": "services/billing.py"
    },
    {
     "id": "where-lynkproject",
     "topic": "how_to",
-    "q": "LynkProjectはどこにありますか？",
-    "a": "LynkProjectの説明はlynkomni.com/projectにあります。",
+    "q": "LynkProjはどこにありますか？",
+    "a": "LynkProjの説明はlynkomni.com/projectにあります。",
     "source": "catalog/products.v1.json"
    },
    {
@@ -29298,8 +29312,8 @@
    {
     "id": "what-project",
     "topic": "how_to",
-    "q": "LynkProjectとは何ですか？",
-    "a": "LynkProject（プロジェクト）：仕事を計画し、タスクを共有し、進み具合を確認します。",
+    "q": "LynkProjとは何ですか？",
+    "a": "LynkProj（プロジェクト）：仕事を計画し、タスクを共有し、進み具合を確認します。",
     "source": "catalog/names.v1.json"
    },
    {
@@ -29622,6 +29636,13 @@
     "topic": "how_to",
     "q": "LynkLedgerとは何ですか？",
     "a": "LynkLedger は LynkAcc になりました。",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "renamed-LynkProject",
+    "topic": "how_to",
+    "q": "LynkProjectとは何ですか？",
+    "a": "LynkProject は LynkProj になりました。",
     "source": "catalog/names.v1.json"
    },
    {
@@ -30056,15 +30077,15 @@
    {
     "id": "price-lynkproject",
     "topic": "price",
-    "q": "Combien coûte LynkProject ?",
-    "a": "Formules LynkProject par mois : Free $0, Plus $5, Pro $15, Max $39.",
+    "q": "Combien coûte LynkProj ?",
+    "a": "Formules LynkProj par mois : Free $0, Plus $5, Pro $15, Max $39.",
     "source": "services/billing.py"
    },
    {
     "id": "where-lynkproject",
     "topic": "how_to",
-    "q": "Où trouver LynkProject ?",
-    "a": "LynkProject est présenté sur lynkomni.com/project.",
+    "q": "Où trouver LynkProj ?",
+    "a": "LynkProj est présenté sur lynkomni.com/project.",
     "source": "catalog/products.v1.json"
    },
    {
@@ -30378,8 +30399,8 @@
    {
     "id": "what-project",
     "topic": "how_to",
-    "q": "Qu'est-ce que LynkProject ?",
-    "a": "LynkProject (Projets) : Planifiez le travail, partagez les tâches et suivez l'avancement.",
+    "q": "Qu'est-ce que LynkProj ?",
+    "a": "LynkProj (Projets) : Planifiez le travail, partagez les tâches et suivez l'avancement.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -30702,6 +30723,13 @@
     "topic": "how_to",
     "q": "Qu'est-ce que LynkLedger ?",
     "a": "LynkLedger s'appelle désormais LynkAcc.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "renamed-LynkProject",
+    "topic": "how_to",
+    "q": "Qu'est-ce que LynkProject ?",
+    "a": "LynkProject s'appelle désormais LynkProj.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -31136,15 +31164,15 @@
    {
     "id": "price-lynkproject",
     "topic": "price",
-    "q": "LynkProject inagharimu kiasi gani?",
-    "a": "Mipango ya LynkProject kwa mwezi: Free $0, Plus $5, Pro $15, Max $39.",
+    "q": "LynkProj inagharimu kiasi gani?",
+    "a": "Mipango ya LynkProj kwa mwezi: Free $0, Plus $5, Pro $15, Max $39.",
     "source": "services/billing.py"
    },
    {
     "id": "where-lynkproject",
     "topic": "how_to",
-    "q": "LynkProject iko wapi?",
-    "a": "LynkProject imeelezwa kwenye lynkomni.com/project.",
+    "q": "LynkProj iko wapi?",
+    "a": "LynkProj imeelezwa kwenye lynkomni.com/project.",
     "source": "catalog/products.v1.json"
    },
    {
@@ -31458,8 +31486,8 @@
    {
     "id": "what-project",
     "topic": "how_to",
-    "q": "LynkProject ni nini?",
-    "a": "LynkProject (Miradi): Panga kazi, gawa majukumu na fuatilia maendeleo.",
+    "q": "LynkProj ni nini?",
+    "a": "LynkProj (Miradi): Panga kazi, gawa majukumu na fuatilia maendeleo.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -31782,6 +31810,13 @@
     "topic": "how_to",
     "q": "LynkLedger ni nini?",
     "a": "LynkLedger sasa ni LynkAcc.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "renamed-LynkProject",
+    "topic": "how_to",
+    "q": "LynkProject ni nini?",
+    "a": "LynkProject sasa ni LynkProj.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -32216,15 +32251,15 @@
    {
     "id": "price-lynkproject",
     "topic": "price",
-    "q": "LynkProject多少钱？",
-    "a": "LynkProject的月度方案：Free $0, Plus $5, Pro $15, Max $39。",
+    "q": "LynkProj多少钱？",
+    "a": "LynkProj的月度方案：Free $0, Plus $5, Pro $15, Max $39。",
     "source": "services/billing.py"
    },
    {
     "id": "where-lynkproject",
     "topic": "how_to",
-    "q": "LynkProject在哪里？",
-    "a": "LynkProject的介绍在lynkomni.com/project。",
+    "q": "LynkProj在哪里？",
+    "a": "LynkProj的介绍在lynkomni.com/project。",
     "source": "catalog/products.v1.json"
    },
    {
@@ -32538,8 +32573,8 @@
    {
     "id": "what-project",
     "topic": "how_to",
-    "q": "LynkProject是什么？",
-    "a": "LynkProject（项目）：规划工作、分配任务、跟进进度。",
+    "q": "LynkProj是什么？",
+    "a": "LynkProj（项目）：规划工作、分配任务、跟进进度。",
     "source": "catalog/names.v1.json"
    },
    {
@@ -32862,6 +32897,13 @@
     "topic": "how_to",
     "q": "LynkLedger是什么？",
     "a": "LynkLedger 现已更名为 LynkAcc。",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "renamed-LynkProject",
+    "topic": "how_to",
+    "q": "LynkProject是什么？",
+    "a": "LynkProject 现已更名为 LynkProj。",
     "source": "catalog/names.v1.json"
    },
    {
@@ -33296,15 +33338,15 @@
    {
     "id": "price-lynkproject",
     "topic": "price",
-    "q": "LynkProject कितने का है?",
-    "a": "LynkProject के मासिक प्लान: Free $0, Plus $5, Pro $15, Max $39।",
+    "q": "LynkProj कितने का है?",
+    "a": "LynkProj के मासिक प्लान: Free $0, Plus $5, Pro $15, Max $39।",
     "source": "services/billing.py"
    },
    {
     "id": "where-lynkproject",
     "topic": "how_to",
-    "q": "LynkProject कहाँ है?",
-    "a": "LynkProject का विवरण lynkomni.com/project पर है।",
+    "q": "LynkProj कहाँ है?",
+    "a": "LynkProj का विवरण lynkomni.com/project पर है।",
     "source": "catalog/products.v1.json"
    },
    {
@@ -33618,8 +33660,8 @@
    {
     "id": "what-project",
     "topic": "how_to",
-    "q": "LynkProject क्या है?",
-    "a": "LynkProject (परियोजनाएँ): काम की योजना बनाएँ, काम बाँटें और प्रगति देखें।",
+    "q": "LynkProj क्या है?",
+    "a": "LynkProj (परियोजनाएँ): काम की योजना बनाएँ, काम बाँटें और प्रगति देखें।",
     "source": "catalog/names.v1.json"
    },
    {
@@ -33942,6 +33984,13 @@
     "topic": "how_to",
     "q": "LynkLedger क्या है?",
     "a": "LynkLedger अब LynkAcc है।",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "renamed-LynkProject",
+    "topic": "how_to",
+    "q": "LynkProject क्या है?",
+    "a": "LynkProject अब LynkProj है।",
     "source": "catalog/names.v1.json"
    },
    {

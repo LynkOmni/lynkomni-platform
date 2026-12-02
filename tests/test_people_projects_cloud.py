@@ -1,4 +1,4 @@
-"""LynkHR, LynkProject and LynkFiles' flows in the cloud (build section 4B step 2, SIX SERVICES UPDATE 69.3, 69.4, 69.7 and 69.12):
+"""LynkHR, LynkProj and LynkFiles' flows in the cloud (build section 4B step 2, SIX SERVICES UPDATE 69.3, 69.4, 69.7 and 69.12):
 the services follow their rules, every event fits contract version 19, and no event carries a name, contact or anybody's words."""
 import json, os, unittest
 os.environ["LYNK_MODE"] = "sandbox"

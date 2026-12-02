@@ -67,7 +67,8 @@ test("the welcome card shows once; Names A to Z lists every name; a rename notic
   assert.ok(welcomeCard("LynkQueue", say, [{ label: "Places", act: "hub:queue_places" }], { act: "nmw" }).includes('data-act="nmw:queue"'));
   assert.equal((namesIndexHtml().match(/<li id="name-/g) ?? []).length, V.labels.length);
   assert.ok(renameNotices(say, "2026-10-01", { act: "nmr" }).includes("LynkDash"));
-  assert.equal(renameNotices(say, "2026-11-20", { act: "nmr" }), "");
+  assert.ok(renameNotices(say, "2026-11-20", { act: "nmr" }).includes("LynkProject has a new name: LynkProj"));   // renamed 2026-12-02
+  assert.equal(renameNotices(say, "2026-12-03", { act: "nmr" }), "");
 });
 test("brackets step back after ten openings unless kept; confusion is counted as totals only", () => {
   for (let i = 0; i < 10; i++) nameOpened("LynkSurvey");

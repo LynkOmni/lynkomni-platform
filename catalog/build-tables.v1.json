@@ -593,8 +593,8 @@
      },
      "progress": {
       "4B": [
-       "v0.108.0: LynkHR's and LynkProject's rules (catalog/hr.v1.json and catalog/project.v1.json read by core/hr.py, core/project.py, ts/src/hr.ts and ts/src/project.ts with shared vectors) and their tier features in billing",
-       "v0.109.0: LynkHR and LynkProject in the cloud (services/hr.py, services/projects.py), contract version 19, identifiers LOSTF-, LOPRJ- and LOTSK-, payroll figures to LynkAcc as a draft a second person posts, approved time billed once through LynkInv, project costs to LynkAcc, Move in for staff, leave balances, projects and tasks",
+       "v0.108.0: LynkHR's and LynkProj's rules (catalog/hr.v1.json and catalog/project.v1.json read by core/hr.py, core/project.py, ts/src/hr.ts and ts/src/project.ts with shared vectors) and their tier features in billing",
+       "v0.109.0: LynkHR and LynkProj in the cloud (services/hr.py, services/projects.py), contract version 19, identifiers LOSTF-, LOPRJ- and LOTSK-, payroll figures to LynkAcc as a draft a second person posts, approved time billed once through LynkInv, project costs to LynkAcc, Move in for staff, leave balances, projects and tasks",
        "v0.110.0: the three on screen in the browser (/hr, /project, /files) and the Business app hubs People, Projects and Documents (ts/src/workview.ts), in 38 languages"
       ]
      }
@@ -836,14 +836,14 @@
      "sections": [
       "4B"
      ],
-     "part": "Hire to work, document to record, meeting to action; the LynkFiles, LynkHR and LynkProject automations, assistant actions and messages",
+     "part": "Hire to work, document to record, meeting to action; the LynkFiles, LynkHR and LynkProj automations, assistant actions and messages",
      "done": {
       "4B": "v0.110.0"
      },
      "progress": {
       "4B": [
        "v0.109.0: the three journeys hire to work, document to record and meeting to action run end to end (tests/test_journeys_4b.py)",
-       "v0.109.0: the LynkHR, LynkProject and LynkFiles automations (7 new, 2 corrected) and messages (10 new, 2 corrected) in their registers"
+       "v0.109.0: the LynkHR, LynkProj and LynkFiles automations (7 new, 2 corrected) and messages (10 new, 2 corrected) in their registers"
       ]
      }
     },
@@ -950,7 +950,7 @@
      },
      "progress": {
       "4B": [
-       "v0.109.0: the LynkHR, LynkProject and LynkFiles trackers (leave, joining, leaving, review cycle, task, change request, milestone, time sheet, approval route, document request) in the tracking register, their APIs and 38 languages"
+       "v0.109.0: the LynkHR, LynkProj and LynkFiles trackers (leave, joining, leaving, review cycle, task, change request, milestone, time sheet, approval route, document request) in the tracking register, their APIs and 38 languages"
       ]
      }
     },
@@ -1057,7 +1057,7 @@
      "sections": [
       "4B"
      ],
-     "part": "LynkFiles, LynkHR and LynkProject on the templates",
+     "part": "LynkFiles, LynkHR and LynkProj on the templates",
      "done": {
       "4B": "v0.110.0"
      },
@@ -1168,13 +1168,13 @@
      "sections": [
       "4B"
      ],
-     "part": "LynkFiles, LynkHR and LynkProject cards",
+     "part": "LynkFiles, LynkHR and LynkProj cards",
      "done": {
       "4B": "v0.110.0"
      },
      "progress": {
       "4B": [
-       "v0.109.0: the LynkFiles, LynkHR and LynkProject cards (document, document request, offer, project update) in the chat register and the card sender, with links hr-chat and project-chat"
+       "v0.109.0: the LynkFiles, LynkHR and LynkProj cards (document, document request, offer, project update) in the chat register and the card sender, with links hr-chat and project-chat"
       ]
      }
     },
@@ -1285,13 +1285,13 @@
      "sections": [
       "4B"
      ],
-     "part": "LynkFiles, LynkHR and LynkProject skills",
+     "part": "LynkFiles, LynkHR and LynkProj skills",
      "done": {
       "4B": "v0.110.0"
      },
      "progress": {
       "4B": [
-       "v0.109.0: LynkAssist's skills in LynkHR, LynkProject and LynkFiles (services/assist_work.py, 13 actions in the assist register); it never decides about a person"
+       "v0.109.0: LynkAssist's skills in LynkHR, LynkProj and LynkFiles (services/assist_work.py, 13 actions in the assist register); it never decides about a person"
       ]
      }
     },
@@ -1559,7 +1559,7 @@
       "9B",
       "10"
      ],
-     "part": "No ad places (LynkFiles, LynkHR, LynkProject, LynkMotion, LynkGuard, LynkJobs, LynkSchool, LynkProperty and Exchange screens never show ads)",
+     "part": "No ad places (LynkFiles, LynkHR, LynkProj, LynkMotion, LynkGuard, LynkJobs, LynkSchool, LynkProperty and Exchange screens never show ads)",
      "nothing": true
     },
     {
@@ -1844,7 +1844,7 @@
      "sections": [
       "4"
      ],
-     "part": "The names register and its words in 38 languages; every emulator marks every name; launchers with plain words; search by plain word; LynkAssist's \"What is ...?\"; basic phones plain first; plain words first in the account and the Business app; the checks (v0.79.0). The 15 improvements: product marks beside names, the first-time welcome card, \"now called\" search and one-time notices, how to say each name, brackets that step back, \"Which one do I need?\", plain words in messages, on LynkOmni's own bills and on printed receipts, Names A to Z in the app, the plain-word check, the confusion totals service, LynkAssist's comparisons, and the search register's plain-word data (v0.81.0). Then, in v0.89.0: each Lynk name's own product mark released in lynkomni-icons and vendored (LynkAcc, LynkInv, LynkCRM, LynkOps, LynkStat, LynkExchange, LynkVote, LynkHR, LynkProject, LynkSchool, LynkAcademy, LynkProperty, LynkFiles, LynkJobs, LynkFAQ, LynkSupport, LynkStatus, LynkFeedback, LynkSafety, LynkFlow, LynkDriver, LynkID and LynkAudit's product; provider ledger ops_product_icons and product_marks_all), named in catalog/names.v1.json; LynkInv and LynkCRM joined the Business tab with their own marks",
+     "part": "The names register and its words in 38 languages; every emulator marks every name; launchers with plain words; search by plain word; LynkAssist's \"What is ...?\"; basic phones plain first; plain words first in the account and the Business app; the checks (v0.79.0). The 15 improvements: product marks beside names, the first-time welcome card, \"now called\" search and one-time notices, how to say each name, brackets that step back, \"Which one do I need?\", plain words in messages, on LynkOmni's own bills and on printed receipts, Names A to Z in the app, the plain-word check, the confusion totals service, LynkAssist's comparisons, and the search register's plain-word data (v0.81.0). Then, in v0.89.0: each Lynk name's own product mark released in lynkomni-icons and vendored (LynkAcc, LynkInv, LynkCRM, LynkOps, LynkStat, LynkExchange, LynkVote, LynkHR, LynkProj, LynkSchool, LynkAcademy, LynkProperty, LynkFiles, LynkJobs, LynkFAQ, LynkSupport, LynkStatus, LynkFeedback, LynkSafety, LynkFlow, LynkDriver, LynkID and LynkAudit's product; provider ledger ops_product_icons and product_marks_all), named in catalog/names.v1.json; LynkInv and LynkCRM joined the Business tab with their own marks",
      "done": {
       "4": "v0.89.0"
      }

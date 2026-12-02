@@ -1,4 +1,4 @@
-"""LynkProject's rules (SIX SERVICES UPDATE, master blueprint 69.4 and 69.12; build section 4B): catalog/project.v1.json read through
+"""LynkProj's rules (SIX SERVICES UPDATE, master blueprint 69.4 and 69.12; build section 4B): catalog/project.v1.json read through
 core/project.py and ts/src/project.ts with shared vectors. Tasks never wait in a circle; a task is done only when what it waits on
 is done; nobody approves their own time; billable time is billed once; a guest sees only their project and never money; field
 time and place only for staff on shift who agreed; LynkAssist never changes anything without a person's Confirm."""

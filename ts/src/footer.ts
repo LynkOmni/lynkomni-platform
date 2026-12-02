@@ -74,7 +74,7 @@ export function columns(lang: string, words?: Words): Column[] {
     { id: "move", title: tt("move"), items: [brand("motion", "LynkMotion", "/motion"), brand("trace", "LynkTrace", "/tracking"), brand("guard", "LynkGuard", "/guard"),
       brand("sentry", "LynkSentry", "/protection"), brand("cctv", "LynkCCTV", "/cctv"), brand("gate", "LynkGate", "/gate")] },
     { id: "people", title: tt("people"), items: [brand("attend", "LynkAttend", "/attendance"), brand("queue", "LynkQueue", "/queue"), brand("survey", "LynkSurvey", "/survey"), brand("vote", "LynkVote", "/voting")] },
-    { id: "work", title: tt("work"), items: [brand("hr", "LynkHR", "/hr"), brand("project", "LynkProject", "/project"), brand("files", "LynkFiles", "/files"), brand("property", "LynkProperty", "/property"),
+    { id: "work", title: tt("work"), items: [brand("hr", "LynkHR", "/hr"), brand("project", "LynkProj", "/project"), brand("files", "LynkFiles", "/files"), brand("property", "LynkProperty", "/property"),
       brand("school", "LynkSchool", "/school"), brand("academy", "LynkAcademy", "/academy"), brand("jobs", "LynkJobs", "https://job.lynkomni.com")] },
     { id: "solutions", title: tt("solutions"), items: [txt(lang, "merchants", "merchants", "/solutions/merchants"), txt(lang, "suppliers", "suppliers", "/solutions/suppliers"),
       txt(lang, "individuals", "individuals", "/solutions/individuals"), txt(lang, "companies", "companies", "/solutions/companies"), txt(lang, "organisations", "organisations", "/solutions/organisations"),

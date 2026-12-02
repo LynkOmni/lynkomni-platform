@@ -372,14 +372,14 @@
    "code": "PRJ",
    "prefix": "LOPRJ-",
    "name": "Project",
-   "purpose": "One project in LynkProject (SIX SERVICES UPDATE 69.4; added in build section 4B)",
+   "purpose": "One project in LynkProj (SIX SERVICES UPDATE 69.4; added in build section 4B)",
    "origin": "approved addition"
   },
   {
    "code": "TSK",
    "prefix": "LOTSK-",
    "name": "Task",
-   "purpose": "One task in a LynkProject project, opened by its own address (SIX SERVICES UPDATE 69.4; added in build section 4B)",
+   "purpose": "One task in a LynkProj project, opened by its own address (SIX SERVICES UPDATE 69.4; added in build section 4B)",
    "origin": "approved addition"
   }
  ]

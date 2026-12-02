@@ -36,7 +36,8 @@
   "LynkOne",
   "LynkPortal",
   "LynkVCards",
-  "LynkGPS"
+  "LynkGPS",
+  "LynkProject"
  ],
  "names": [
   {
@@ -269,11 +270,11 @@
   },
   {
    "id": "project",
-   "name": "LynkProject",
+   "name": "LynkProj",
    "kind": "product",
    "family": "lynkproject",
    "icon": "product-project",
-   "spoken": "Link Project"
+   "spoken": "Link Proj"
   },
   {
    "id": "school",
@@ -576,6 +577,11 @@
    "old": "LynkLedger",
    "id": "acc",
    "since": "2026-11-07"
+  },
+  {
+   "old": "LynkProject",
+   "id": "project",
+   "since": "2026-12-02"
   }
  ],
  "now_called_rule": "A retired name with a successor still finds the new name in search with a short \"now called\" note, and a person whose account is older than the change sees a one-time notice. A retired name appears only there; retired names without a successor are never shown. A renamed product adds its line here in the same change.",

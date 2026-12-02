@@ -325,7 +325,7 @@ def _hr(p):
 
 @scene("project")
 def _project(p):
-    """LynkProject: a board of three columns with task cards, one card moving across, and a progress bar underneath."""
+    """LynkProj: a board of three columns with task cards, one card moving across, and a progress bar underneath."""
     cols = "".join(rr(72 + 62 * i, 52, 54, 118, 8, p.accent_soft if i == 1 else p.surface) for i in range(3))
     cards = "".join(rr(78 + 62 * i, 64 + 26 * j, 42, 18, 4, p.ground, stroke_width=2) for i, k in ((0, 3), (1, 2), (2, 1)) for j in range(k))
     b = (cols + cards + rr(206, 98, 42, 18, 4, p.accent) + path("M196 107h-10", stroke=p.accent_ink, stroke_width=3) +

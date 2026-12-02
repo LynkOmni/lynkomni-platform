@@ -1,7 +1,7 @@
 {
  "version": 1,
- "agreed": "Owner, 18 November 2026: SIX SERVICES UPDATE (master blueprint section 69, 69.4 LynkProject, 69.11 further improvements, 69.12 rules). Built in build section 4B. Prices locked in section 4 part 1b (v0.49.0).",
- "rule": "LynkProject's rules, read only through core/project.py and ts/src/project.ts (python3 tools/project_vectors.py after a change). Every view shows the same data; a person picks the view. A guest sees only the project they were invited to. Time and place on field tasks are recorded only for staff on shift who agreed, by LynkMotion's rules, never in an event. LynkAssist drafts plans, reports and dates; a person confirms every change. Money is integer minor units; time is whole minutes; durations are whole days.",
+ "agreed": "Owner, 18 November 2026: SIX SERVICES UPDATE (master blueprint section 69, 69.4 LynkProj, 69.11 further improvements, 69.12 rules). Built in build section 4B. Prices locked in section 4 part 1b (v0.49.0).",
+ "rule": "LynkProj's rules, read only through core/project.py and ts/src/project.ts (python3 tools/project_vectors.py after a change). Every view shows the same data; a person picks the view. A guest sees only the project they were invited to. Time and place on field tasks are recorded only for staff on shift who agreed, by LynkMotion's rules, never in an event. LynkAssist drafts plans, reports and dates; a person confirms every change. Money is integer minor units; time is whole minutes; durations are whole days.",
  "states": ["todo", "doing", "waiting", "done", "cancelled"],
  "moves": {
   "todo": ["doing", "waiting", "done", "cancelled"],

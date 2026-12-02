@@ -1719,7 +1719,7 @@
     "contrast-dark"
    ],
    "alt": "A board of three columns with task cards, one card moving across, and a progress bar",
-   "purpose": "Empty state, feature header and onboarding for LynkProject",
+   "purpose": "Empty state, feature header and onboarding for LynkProj",
    "used_in": [
     "empty-state",
     "feature-header",

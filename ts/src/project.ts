@@ -1,4 +1,4 @@
-/** LynkProject's rules (SIX SERVICES UPDATE, master blueprint 69.4, 69.11 and 69.12; build section 4B): the TypeScript port of
+/** LynkProj's rules (SIX SERVICES UPDATE, master blueprint 69.4, 69.11 and 69.12; build section 4B): the TypeScript port of
  *  core/project.py, checked against contract/vectors/project.v1.json. The register travels in ts/src/project.generated.ts
  *  (python3 tools/project_vectors.py). Durations are whole days, time whole minutes, money integer minor units. */
 
