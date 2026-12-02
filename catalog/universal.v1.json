@@ -304,6 +304,11 @@
    "id": "storage_register",
    "what": "Everything a page or app keeps on a device is listed in catalog/storage.v1.json and kept only through ts/src/storage.ts; never third-party cookies, tracking pixels, fingerprinting or advertising cookies; public pages set no cookie; the one sign-in cookie is __Host-, Secure, HttpOnly, SameSite Lax (Strict on staff and partner doors) and under 200 bytes; Clear my settings never clears drafts, queued records or sign-in (owner, 2026-11-29, blueprint 99)",
    "enforced_by": "tests/test_storage.py, tests/test_storage_browser.py, ts/test/storage.test.ts"
+  },
+  {
+   "id": "real_use",
+   "what": "Every service is built for real use across its whole sector and by everyone it serves (a person, a small business, a large company, an institution, a public body): it takes in real data (typed, from other LynkOmni services by themselves, from checked files, from outside apps through the API, from business documents), processes it by the real rules of its field and delivers real results (reports, statements, exports, automations); no screen shows a figure that did not come from data entered or received (owner, 2026-12-02)",
+   "enforced_by": "tests/test_real_use.py, ts/test/acclive.test.ts, ts/test/officeview.test.ts"
   }
  ],
  "not_applicable": {

@@ -738,5 +738,8 @@
  "of_close_depreciation_posted": "Depreciation posted",
  "of_close_suspense_cleared": "Suspense account empty",
  "of_page_acc_adjust": "Period-end adjustments",
- "of_page_acc_reconcile": "Reconcile"
+ "of_page_acc_reconcile": "Reconcile",
+ "acl_auto_tick": "The books tick this by themselves once the step is done.",
+ "acl_f_asset": "Asset",
+ "acl_hint_asset": "Delivery van"
 }

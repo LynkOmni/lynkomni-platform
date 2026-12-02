@@ -175,7 +175,8 @@ export class AccView {
   }
   private kindWord(kind: string): string { return kind.startsWith("adj_") ? this.t(kind === "adj_accrual_back" ? "acl_e_accrual_back" : `acl_adj_${kind.slice(4)}`) : this.t(`acl_e_${kind}`); }
   private grid(head: readonly string[], rows: string[][], num: readonly number[] = []): string {
-    return `<table class="of-table"><thead><tr>${head.map((h, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${aclEsc(this.t(h))}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${num.includes(i) ? ' class="of-num"' : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    const wide = head.length > 4 ? " acl-wide" : "";
+    return `<div class="acl-wrap${wide}"><table class="of-table of-stack"><thead><tr>${head.map((h, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${aclEsc(this.t(h))}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${aclEsc(this.t(head[i] ?? ""))}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
   private agree(ok: boolean, yes: string, no: string): string { return `<p class="note">${this.c.chip(ok ? "confirmed" : "failed")} ${aclEsc(this.t(ok ? yes : no))}</p>`; }
   /** Period-end adjustments: each worked out from the books, shown before it is prepared, and posted when a second person approves. */
@@ -208,12 +209,12 @@ export class AccView {
     const rows = this.books.assets.map((x) => [aclEsc(x.name), aclEsc(x.date), aclEsc(this.c.money(x.cost)), aclEsc(this.c.money(x.so_far)), aclEsc(this.c.money(x.cost - x.so_far)),
       x.disposed ? aclEsc(this.t("acl_disposed")) : `${aclEsc(this.c.money(this.books.nextDepreciation(x)))}`,
       x.disposed || this.books.pending.some((p) => p.asset === x.id) ? "" : `<button class="link" data-act="of:acc:dispose:${x.id}">${aclEsc(this.t("acl_dispose"))}</button>`]);
-    const list = rows.length ? this.grid(["acl_f_name", "acl_f_date", "acl_col_cost", "acl_col_so_far", "of_col_book_value", "acl_col_next_year", "of_col_action"], rows, [2, 3, 4, 5]) : `<p class="note">${aclEsc(this.t("acl_no_assets"))}</p>`;
+    const list = rows.length ? this.grid(["acl_f_asset", "acl_f_date", "acl_col_cost", "acl_col_so_far", "of_col_book_value", "acl_col_next_year", "of_col_action"], rows, [2, 3, 4, 5]) : `<p class="note">${aclEsc(this.t("acl_no_assets"))}</p>`;
     const due = this.books.assets.reduce((s, x) => s + this.books.nextDepreciation(x), 0);
     const sell = this.f["dispose"] ? `<h2>${aclEsc(this.t("acl_dispose"))}</h2><div class="acl-form">${this.field("aclProceeds", "proceeds", "acl_f_proceeds", "decimal", "of_hint_price")}${this.select("aclPWay", "way", "acl_f_way", this.ways(false))}</div><div class="acl-acts"><button class="primary" data-act="of:acc:disposeok">${aclEsc(this.t("acl_prepare"))}</button></div>` : "";
     return `${this.head("acc_assets")}${list}${sell}
       <p class="note">${aclEsc(this.t("acl_depreciation_due", { amount: this.c.money(due) }))}</p><div class="acl-acts"><button class="secondary" data-act="of:acc:adjnow:depreciation"${due ? "" : " disabled"}>${aclEsc(this.t("acl_prepare_depreciation"))}</button></div>
-      <h2>${aclEsc(this.t("acl_buy_asset"))}</h2><div class="acl-form">${this.field("aclAName", "name", "acl_f_name", "text", "of_hint_item")}${this.field("aclADate", "date", "acl_f_date", "numeric", "of_hint_date")}${this.field("aclACost", "amount", "acl_col_cost", "decimal", "of_hint_price")}
+      <h2>${aclEsc(this.t("acl_buy_asset"))}</h2><div class="acl-form">${this.field("aclAName", "name", "acl_f_asset", "text", "acl_hint_asset")}${this.field("aclADate", "date", "acl_f_date", "numeric", "of_hint_date")}${this.field("aclACost", "amount", "acl_col_cost", "decimal", "of_hint_price")}
       ${this.field("aclAResidual", "residual", "acl_f_residual", "decimal", "of_hint_price")}${this.field("aclAYears", "years", "acl_f_years", "numeric", "of_hint_qty")}${this.select("aclAMethod", "method", "of_col_method", methods)}
       ${this.f["method"] === "reducing_balance" ? this.field("aclARate", "rate", "acl_f_rate", "decimal", "of_hint_percent") : ""}${this.select("aclAWay", "way", "acl_f_way", this.ways(false))}</div>
       ${saveBarHtml({ label: this.t("acl_save"), act: "of:acc:buyasset" })}<p class="note">${aclEsc(this.t("of_assets_rule"))}</p>${this.trail(4)}`;
@@ -222,7 +223,7 @@ export class AccView {
   private reconcile(): string {
     const c = this.books.controls(), b = this.books.bankRec(), today = this.c.today, m = (n: number) => aclEsc(this.c.money(n));
     const aged = (side: "customers" | "suppliers") => {
-      const rows = this.books.aged(side, today).map((r) => [aclEsc(r.party), ...r.buckets.map(m), m(r.total)]);
+      const rows = this.books.aged(side, today).map((r) => [aclEsc(r.party), ...r.buckets.map((x) => (x ? m(x) : "")), m(r.total)]);
       return rows.length ? this.grid([side === "customers" ? "acl_f_customer" : "acl_f_supplier", "acl_age_current", "acl_age_1_30", "acl_age_31_60", "acl_age_61_90", "acl_age_over_90", "acl_col_total"], rows, [1, 2, 3, 4, 5, 6]) : `<p class="note">${aclEsc(this.t("acl_nobody_owes"))}</p>`;
     };
     return `${this.head("acc_reconcile")}
@@ -256,7 +257,7 @@ export class AccView {
       controls_agreed: ctl.receivables_agree && ctl.payables_agree, suspense_cleared: ctl.suspense === 0, depreciation_posted: this.books.assets.every((x) => !this.books.nextDepreciation(x)) || posted("adj_depreciation"),
       adjustments_posted: this.books.entries.some((e) => e.kind.startsWith("adj_") && e.kind !== "adj_depreciation" && e.kind !== "adj_year_end") };
     const done = B.closing.checklist.filter((c) => auto[c] || this.closed.includes(c)), missing = closeMissing(B, done);
-    const items = B.closing.checklist.map((c) => `<li><label class="of-check"><input type="checkbox" data-act="of:acc:closed:${c}"${done.includes(c) ? " checked" : ""}${c in auto ? " disabled" : ""}><span>${aclEsc(this.t(`of_close_${c}`))}</span></label></li>`).join("");
+    const items = B.closing.checklist.map((c) => `<li><label class="of-check"><input type="checkbox" data-act="of:acc:closed:${c}"${done.includes(c) ? " checked" : ""}${c in auto ? ' disabled data-why="acl_auto_tick"' : ""}><span>${aclEsc(this.t(`of_close_${c}`))}</span></label></li>`).join("");
     return `${this.head("acc_close")}<p class="note">${aclEsc(this.t("of_lock_rule"))}</p><ul class="rows">${items}</ul>
       <p class="note">${aclEsc(missing.length ? this.t("of_still_missing", { n: missing.length }) : this.t("of_ready_to_close"))}</p>
       <p>${aclEsc(this.t("acl_lock_now", { date: this.books.lock ?? this.t("acl_none") }))}</p>
