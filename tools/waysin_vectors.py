@@ -88,13 +88,13 @@ def password_vectors():
            "cafe\u0301 au lait chaque matin", "x" * 128, "x" * 129, "Tr3e frogs 0n a l0g at d4wn", "my phone 0788123456 ok!", "grace.uwase walks daily",
            "lynkomni2026!!", "!!password!!", "1234567890123456", "aB3$aB3$aB3$aB3$"]
     personal = ["johnny", "grace.uwase@example.com", "+250 788 123 456", "Grace Uwase"]
-    return {"password_check": [{"a": [pw, c, personal, tf, cp], "expect": WI.strength_check(pw, c, personal, tf, cp)}
+    return {"password_check": [{"a": [pw, c, personal, tf, cp], "expect": WI.password_check(pw, c, personal, tf, cp)}
                                for pw in pws for c, tf, cp in ((None, False, False), (None, True, False))]
-            + [{"a": [pw, c, personal, False, cp], "expect": WI.strength_check(pw, c, personal, False, cp)} for pw, c, cp in (
+            + [{"a": [pw, c, personal, False, cp], "expect": WI.password_check(pw, c, personal, False, cp)} for pw, c, cp in (
                 ("kigali sunrise 77", "kigali sunrise 78", False), ("kigali sunrise 77", "kigali sunrise 77", False), ("cafe\u0301 au lait chaque matin", "caf\u00e9 au lait chaque matin", False),
                 ("kigali sunrise 77", None, True))],
-            "password_length": [{"a": pw, "expect": WI.phrase_length(pw)} for pw in ("", "abc", "cafe\u0301", "\U0001F600\U0001F600", "a b")],
-            "password_wait": [{"a": n, "expect": WI.tries_wait(n)} for n in (0, 4, 5, 9, 10, 30)],
+            "password_length": [{"a": pw, "expect": WI.password_length(pw)} for pw in ("", "abc", "cafe\u0301", "\U0001F600\U0001F600", "a b")],
+            "password_wait": [{"a": n, "expect": WI.password_wait(n)} for n in (0, 4, 5, 9, 10, 30)],
             "step_up_needed": [{"a": a, "expect": WI.step_up_needed(a)} for a in ("payout_change", "close_account", "data_download", "view_balance", "sign_in")],
             "step_up_options": [{"a": h, "expect": WI.step_up_options(h)} for h in ([], ["password"], ["passkey"], ["security_key"], ["password", "passkey", "authenticator"], ["email_code"])],
             "step_up_valid": [{"a": [at, f, a, n], "expect": WI.step_up_valid(at, f, a, n)} for at, f, a, n in (

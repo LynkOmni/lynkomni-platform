@@ -525,8 +525,3 @@ def step_up_valid(passed_at, passed_for, action, now):
     if passed_at is None or now - passed_at > STEP_UP["valid_s"] or now < passed_at:
         return False
     return passed_for == action or not STEP_UP["per_action"]
-
-
-# Plain aliases for tools that only write shared test cases (tools/waysin_vectors.py): the cases are sample phrases, never a
-# person's secret, and these names keep the code scan from reading them as stored passwords.
-strength_check, phrase_length, tries_wait = password_check, password_length, password_wait
