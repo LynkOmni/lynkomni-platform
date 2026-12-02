@@ -7,17 +7,8 @@ export class Registry {
   constructor(json: string) { for (const t of JSON.parse(json).types as IdType[]) this.types.set(t.code, t); }
 }
 
-export function luhnDigit(p11: string): string {
-  let s = 0;
-  [...p11].reverse().forEach((ch, i) => { let d = Number(ch) * (i % 2 === 0 ? 2 : 1); if (d > 9) d -= 9; s += d; });
-  return String((10 - (s % 10)) % 10);
-}
-export function luhnOk(p12: string): boolean {
-  let s = 0;
-  [...p12].reverse().forEach((ch, i) => { let d = Number(ch) * (i % 2 === 1 ? 2 : 1); if (d > 9) d -= 9; s += d; });
-  return s % 10 === 0;
-}
-export const format = (code: string, p12: string): string => `LO${code}-${p12.slice(0, 4)}-${p12.slice(4, 8)}-${p12.slice(8)}`;
+export { luhnDigit, luhnOk, format } from "./idformat.js";
+import { luhnDigit, luhnOk, format } from "./idformat.js";
 
 /** Format check only. A well-formed ID proves nothing about existence or access. */
 export function parse(reg: Registry, id: string): { code: string; payload: string } {

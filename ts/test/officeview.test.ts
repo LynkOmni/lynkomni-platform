@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { OfficeView, OFFICE_PAGES, OFFICE_SERVICES } from "../src/officeview.js";
+import { CRM_PAGES } from "../src/crmview.js";
 import { NAV } from "../src/navigation.generated.js";
 import { keepValue } from "../src/storage.js";
 import { ACC_KEEP } from "../src/accview.js";
@@ -19,8 +20,33 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc") assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
+});
+test("LynkCRM starts empty with a first step, and a loaded sample group is labelled Sample on every page", () => {
+  const v = view();
+  assert.ok(v.draw("lynkcrm", "crm_list").includes(EN["crl_empty"]!));
+  v.act("of:crm:sample");
+  for (const p of CRM_PAGES) assert.ok(v.draw("lynkcrm", p).includes(EN["crl_sample_on"]!), `${p} is labelled Sample`);
+  const top = v.crm.crm.tree()[0]!.a;
+  v.act(`of:crm:open:${top.id}`);
+  const html = v.draw("lynkcrm", "crm_list");
+  assert.ok(html.includes(top.name) && html.includes(EN["crl_owed"]!) && html.includes(EN["crl_owed_none"]!), "the customer page shows LynkAcc's balance");
+  v.act("of:acc:kind:sale"); v.draw("lynkacc", "acc_record");
+  v.input("of:acc:grid:sl:0:customer", top.name); v.input("of:acc:grid:sl:0:net", "1,000"); v.input("of:acc:grid:sl:0:tax", "0"); v.input("of:acc:grid:sl:0:due", "2026-12-31"); v.input("of:acc:grid:sl:0:way", "credit"); v.act("of:acc:save");
+  assert.equal(v.acc.books.owedBy(top.name), 100000);
+  assert.ok(v.draw("lynkcrm", "crm_list").includes("$1000.00"), "a credit sale in LynkAcc shows on the customer page in LynkCRM");
+});
+test("LynkCRM adds several accounts at once; a problem row stays with its reason", () => {
+  const v = view();
+  v.draw("lynkcrm", "crm_orgs");
+  v.input("of:crm:grid:ga:0:name", "North Star Holdings"); v.input("of:crm:grid:ga:0:country", "KE");
+  v.input("of:crm:grid:ga:1:name", "North Star Logistics"); v.input("of:crm:grid:ga:1:parent", "North Star Holdings");
+  v.act("of:crm:grid:ga:add"); v.input("of:crm:grid:ga:2:name", "Lost Ltd"); v.input("of:crm:grid:ga:2:parent", "Nobody");
+  v.act("of:crm:saveaccounts");
+  assert.equal(v.crm.crm.liveAccounts().length, 2);
+  assert.equal(v.crm.ga.rows.length, 1);
+  assert.ok(v.draw("lynkcrm", "crm_orgs").includes(EN["crl_why_parent"]!));
 });
 test("LynkAcc starts with empty books and every figure comes from entries made through its forms", () => {
   const v = view();
@@ -70,10 +96,15 @@ test("measures show nothing rather than a made-up number, and estimates are labe
 test("closing waits for every step and a second person; merging keeps the oldest and can be undone", () => {
   const v = view();
   assert.ok(/disabled/.test(v.draw("lynkacc", "acc_close")));
-  v.act("of:merge:LOCST-1001+LOCST-1004");
-  assert.equal(v.merged?.kept, "LOCST-1001");
-  v.act("of:unmerge");
-  assert.equal(v.merged, null);
+  v.act("of:crm:sample");
+  const g = v.crm.crm.queue().find((x) => x.kind === "account")!;
+  v.act(`of:crm:review:account:${g.ids.join("+")}`);
+  assert.ok(v.draw("lynkcrm", "crm_duplicates").includes(EN["crl_merge"]!), "a merge is previewed first");
+  v.act("of:crm:merge");
+  assert.equal(v.crm.crm.merges.length, 1);
+  assert.equal(v.crm.crm.account(v.crm.crm.merges[0]!.keep)!.created <= v.crm.crm.accounts.find((a) => a.id === v.crm.crm.merges[0]!.gone[0])!.created, true, "the oldest is kept");
+  v.act(`of:crm:undo:${v.crm.crm.merges[0]!.n}`);
+  assert.equal(v.crm.crm.merges[0]!.undone, true);
   v.act("of:deal:d1:won"); assert.equal(v.deals.find((d) => d.id === "d1")!.stage, "won");
   v.act("of:deal:d1:new"); assert.equal(v.deals.find((d) => d.id === "d1")!.stage, "won", "a won deal does not move back");
 });

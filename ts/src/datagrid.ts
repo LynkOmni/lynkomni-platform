@@ -4,7 +4,12 @@
  *  part for every service that needs it (LynkAcc journal lines, opening balances and bank lines first). Words: of_grid_* in
  *  web/office. Acts and inputs carry the host's prefix, so the host routes them as its own. */
 
-export interface GridCol { key: string; label: string; kind: "text" | "amount" | "date" | "choice"; options?: readonly [string, string][]; hint?: string }
+import { hintFor } from "./hints.js";
+import type { HintKind } from "./hints.js";
+
+/** A column. hint is a word key (an example in the reader's language); format is a hint that is a format, the same in every
+ *  language (an email, a phone number, a country code: example gives the page's own country code). */
+export interface GridCol { key: string; label: string; kind: "text" | "amount" | "date" | "choice"; options?: readonly [string, string][]; hint?: string; format?: HintKind; example?: string }
 export type GridRow = Record<string, string>;
 type Tf = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -46,7 +51,8 @@ export class DataGrid {
       if (c.kind === "choice" && !(c.options ?? []).some(([val]) => val === v) && (c.options ?? []).length) { this.rows[r]![c.key] = (c.options ?? []).some(([val]) => val === this.fill[c.key]) ? this.fill[c.key]! : c.options![0]![0]; }   // what shows is what is saved
       if (c.kind === "choice") return `<select id="${id}" aria-label="${esc(label)}" data-in="${prefix}:${this.id}:${r}:${c.key}">${(c.options ?? []).map(([val, lab]) => `<option value="${esc(val)}"${val === this.rows[r]![c.key] ? " selected" : ""}>${esc(lab)}</option>`).join("")}</select>`;
       const mode = c.kind === "amount" ? "decimal" : c.kind === "date" ? "numeric" : "text";
-      return `<input id="${id}" aria-label="${esc(label)}" data-in="${prefix}:${this.id}:${r}:${c.key}" inputmode="${mode}" autocomplete="off" value="${esc(v)}"${c.hint && r === 0 ? ` placeholder="${esc(t("of_grid_eg", { x: t(c.hint) }))}"` : ""}>`;   // examples only on the first row, marked as examples, so an empty table never looks like real lines
+      const eg = r !== 0 ? "" : c.hint ? t(c.hint) : c.format ? hintFor(c.format, t, undefined, c.example) : "";
+      return `<input id="${id}" aria-label="${esc(label)}" data-in="${prefix}:${this.id}:${r}:${c.key}" inputmode="${mode}" autocomplete="off" value="${esc(v)}"${eg ? ` placeholder="${esc(t("of_grid_eg", { x: eg }))}"` : ""}>`;   // examples only on the first row, marked as examples, so an empty table never looks like real lines
     };
     const rows = this.rows.map((_, r) => {
       const why = problems[r];
