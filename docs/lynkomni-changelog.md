@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.156.0 (2026-12-02)
+- Enterprise requirements register (step 1 of the LynkAcc and LynkCRM plans). catalog/requirements.v1.json holds every requirement of the LynkAcc ERP specification 2.0 and the LynkCRM specification 1.0 (154 in all). Each one names its home product, the other products that must also offer it on their own through the same engine, its build step and the Johnny task that proves it. There are 36 tasks at Microsoft-enterprise level with invented sample figures: ERP-01 to 13, CRM-01 to 10, one for each product raised to the same level (LynkInv, LynkStock, LynkHR, LynkProj, LynkGrow, LynkChat, LynkSurvey, LynkFiles, LynkStat, LynkAssist, LynkFlow), a second for LynkStock, and a new-subsidiary go-live. Nothing is accepted until its task passes with a written report; seven requirements are marked partial where code already exists. tests/test_requirements.py checks it, and it is now a rule for every service.
+
 ## v0.157.2 (2026-12-02)
 - Hints can no longer be mistaken for typed values (owner's point 23 of LynkAcc test 001, checked again everywhere). The tables already showed 'e.g. 1500' in a slanted, quieter style; the single fields of LynkAcc and the other office pages (reconciliation dates and balances, buying an asset, cash and credit amounts, drafts) showed a bare '2026-11-30' or '1500'. Every office hint now reads 'e.g. ...', and every hint in every LynkOmni field is slanted. The other two glitches of point 23 stay fixed: each page shows only its own messages, and 'Reverse' never breaks inside the word.
 
