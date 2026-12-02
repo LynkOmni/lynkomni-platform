@@ -1159,7 +1159,7 @@ export class AccView {
       this.note = res.refused.length ? { ok: false, text: `${this.t("acl_approved_n", { n: res.done })} ${this.t("acl_refused_n", { n: res.refused.length })} ${this.t(res.refused[0]!.why)}` } : { ok: true, text: this.t("acl_approved_n", { n: res.done }) };
     }
     else if (k === "recsave") { const o = this.recInput(); this.said(L.prepareRec({ from: o.from, to: o.to, opening: o.opening, closing: o.closing, by: who }), "acl_ok_rec_waits"); }
-    else if (k === "recok") this.said(L.approveRec(v, who), "acl_ok_approved");
+    else if (k === "recok") { this.said(L.approveRec(v, who), "acl_ok_approved"); if (this.note?.ok) { for (const x of ["recto", "recopen", "recclose"]) this.f[x] = ""; const nx = L.nextRec(); this.f["recfrom"] = nx?.from ?? ""; this.f["recopen"] = nx ? aclMajor(nx.opening) : ""; } }   // the next period starts where the approved one ended
     else if (k === "recno") this.said(L.rejectRec(v, who), "acl_ok_rejected");
     else if (k === "usecredit") this.said(L.applyCredit(decodeURIComponent(v), { date: today, by: who }), "acl_ok_saved");
     else if (k === "bankline") { const n = parseAmount(this.f["bamount"] ?? "", 2); this.said(n === null ? { ok: false, why: "acl_why_amount", id: null } : L.addBankLine({ date: this.f["bdate"] || today, amount: n, ref: this.f["bref"] ?? "" }), "acl_ok_saved"); if (this.note?.ok) { this.f["bamount"] = ""; this.f["bref"] = ""; } }
