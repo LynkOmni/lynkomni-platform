@@ -1491,8 +1491,8 @@ ol.wy-list[dir="ltr"] { font-family: var(--font-mono, monospace); }
 .auth-mark + .wy-auth-wrap .wy.wy-auth, .auth-mark + .wy-stack .wy.wy-auth:first-child { margin-block-start: 20px; }
 /* PASSWORD UPDATE 107: the password box with Show beside it, the strength meter (four steps, never colour alone: the level is a
    word beside the bar) and the step-up card with its three options, always all shown. */
-.wy-pwrow { display: flex; gap: 8px; align-items: stretch; min-inline-size: 0; }
-.wy-pwrow input { flex: 1 1 auto; min-inline-size: 0; }
+.wy-pwrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; min-inline-size: 0; }
+.wy-pwrow input { flex: 1 1 16em; min-inline-size: 0; }   /* the box keeps room for a long password; Show moves under it on a narrow screen */
 .wy-pwshow { flex: none; min-block-size: 48px; }
 .wy-pwlive { display: flex; flex-direction: column; gap: 8px; }
 .wy-pwlive:empty { display: none; }
