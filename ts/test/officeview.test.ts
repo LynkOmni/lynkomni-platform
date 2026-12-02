@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { OfficeView, OFFICE_PAGES, OFFICE_SERVICES } from "../src/officeview.js";
 import { CRM_PAGES } from "../src/crmview.js";
+import { SALES_PAGES } from "../src/salesview.js";
 import { NAV } from "../src/navigation.generated.js";
 import { keepValue } from "../src/storage.js";
 import { ACC_KEEP } from "../src/accview.js";
@@ -20,7 +21,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("LynkCRM starts empty with a first step, and a loaded sample group is labelled Sample on every page", () => {
@@ -36,6 +37,18 @@ test("LynkCRM starts empty with a first step, and a loaded sample group is label
   v.input("of:acc:grid:sl:0:customer", top.name); v.input("of:acc:grid:sl:0:net", "1,000"); v.input("of:acc:grid:sl:0:tax", "0"); v.input("of:acc:grid:sl:0:due", "2026-12-31"); v.input("of:acc:grid:sl:0:way", "credit"); v.act("of:acc:save");
   assert.equal(v.acc.books.owedBy(top.name), 100000);
   assert.ok(v.draw("lynkcrm", "crm_list").includes("$1000.00"), "a credit sale in LynkAcc shows on the customer page in LynkCRM");
+});
+test("Order to cash starts empty, and a loaded sample runs quote to invoice through LynkAcc, labelled Sample", () => {
+  const v = view();
+  assert.ok(v.draw("lynkinv", "so_orders").includes(EN["so_empty"]!), "starts empty with a first step");
+  v.act("of:so:sample");
+  for (const p of SALES_PAGES) { const svc = p === "acc_taxcodes" ? "lynkacc" : "lynkinv"; const html = v.draw(svc, p); assert.ok(html.includes(EN["so_sample_on"]!), `${p} is labelled Sample`); assert.ok(!html.includes("MISSING:"), p); }
+  const order = v.sales.sales.orders[0]!;
+  assert.equal(order.state, "confirmed");
+  v.act(`of:so:deliver:${order.no}`); v.act(`of:so:invoice:${order.no}`);
+  assert.ok(v.acc.books.owedBy(EN["of_sample_customer_1"]!) > 0, "the invoice is owed in LynkAcc");
+  assert.ok(v.acc.books.controls().receivables_agree, "the receivables control agrees with the customer list");
+  assert.equal(v.acc.books.balance("1200"), v.sales.stock.totalValue(), "stock in the books agrees with LynkStock");
 });
 test("LynkCRM adds several accounts at once; a problem row stays with its reason", () => {
   const v = view();

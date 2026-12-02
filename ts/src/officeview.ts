@@ -26,6 +26,7 @@ import type { CrmRegister } from "./crm.js";
 import { STATS } from "./stats.generated.js";
 import { ACC_PAGES, AccView } from "./accview.js";
 import { CRM_PAGES, CrmView } from "./crmview.js";
+import { SALES_PAGES, SalesView } from "./salesview.js";
 import { cohorts, evaluate, freshness, goal, publicTable, whatIf } from "./stats.js";
 
 type Tf = (key: string, vars?: Record<string, string | number>) => string;
@@ -43,8 +44,8 @@ export interface OfficeCtx {
 export const OFFICE_PAGES: Record<OfficeService, readonly { id: string; slot: string }[]> = {
   lynkacc: [{ id: "acc_overview", slot: "overview" }, { id: "acc_record", slot: "list" }, { id: "acc_receivables", slot: "list" }, { id: "acc_bills", slot: "list" }, { id: "acc_claims", slot: "list" }, { id: "acc_bank", slot: "list" }, { id: "acc_journal", slot: "list" }, { id: "acc_adjust", slot: "list" }, { id: "acc_assets", slot: "list" }, { id: "acc_reconcile", slot: "reports" }, { id: "acc_reports", slot: "reports" },
     { id: "acc_close", slot: "reports" }, { id: "acc_group", slot: "reports" }, { id: "acc_tax", slot: "reports" }, { id: "acc_currency", slot: "reports" }, { id: "acc_stock", slot: "reports" }, { id: "acc_groups", slot: "reports" },
-    { id: "acc_entity", slot: "settings" }, { id: "ent_flows", slot: "settings" }, { id: "ent_roles", slot: "settings" }, { id: "ent_entities", slot: "settings" }, { id: "ent_movein", slot: "settings" }],
-  lynkinv: [{ id: "inv_overview", slot: "overview" }, { id: "inv_list", slot: "list" }, { id: "inv_new", slot: "list" }, { id: "inv_documents", slot: "list" }, { id: "inv_credit", slot: "reports" }, { id: "inv_ways", slot: "settings" }, { id: "inv_einvoice", slot: "settings" }],
+    { id: "acc_taxcodes", slot: "settings" }, { id: "acc_entity", slot: "settings" }, { id: "ent_flows", slot: "settings" }, { id: "ent_roles", slot: "settings" }, { id: "ent_entities", slot: "settings" }, { id: "ent_movein", slot: "settings" }],
+  lynkinv: [{ id: "inv_overview", slot: "overview" }, { id: "inv_list", slot: "list" }, { id: "inv_new", slot: "list" }, { id: "so_orders", slot: "list" }, { id: "inv_documents", slot: "list" }, { id: "inv_credit", slot: "reports" }, { id: "so_credit", slot: "settings" }, { id: "inv_ways", slot: "settings" }, { id: "inv_einvoice", slot: "settings" }],
   lynkcrm: [{ id: "crm_list", slot: "overview" }, { id: "crm_orgs", slot: "list" }, { id: "crm_contacts", slot: "list" }, { id: "crm_cases", slot: "list" }, { id: "crm_duplicates", slot: "list" }, { id: "crm_history", slot: "reports" }, { id: "crm_pipeline", slot: "reports" }, { id: "crm_fields", slot: "settings" }, { id: "crm_teams", slot: "settings" }],
   lynkstat: [{ id: "stat_overview", slot: "overview" }, { id: "stat_measures", slot: "list" }, { id: "stat_whatif", slot: "list" }, { id: "stat_cohorts", slot: "reports" }, { id: "stat_public", slot: "settings" }],
 };
@@ -80,12 +81,15 @@ export class OfficeView {
   acc: AccView;
   /** LynkCRM's working customer master and screens (ts/src/crmview.ts); a customer's balance comes from LynkAcc's books. */
   crm: CrmView;
+  /** Order to cash (ts/src/salesview.ts): quotes to credit notes in LynkInv, stock in LynkStock, posting to the same books. */
+  sales: SalesView;
   constructor(private c: OfficeCtx) {
     this.acc = new AccView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, taxBp: c.taxBp, keep: { get: keptValue, set: keepValue }, ...(c.online ? { online: c.online } : {}) });
+    this.sales = new SalesView({ t: c.t, money: c.money, icon: c.icon, today: c.today, books: () => this.acc.books, ...(c.country ? { country: c.country } : {}) });
     this.crm = new CrmView({ t: c.t, money: c.money, icon: c.icon, today: c.today, owedBy: (name) => this.acc.books.owedBy(name), ...(c.country ? { country: c.country } : {}) });
   }
   /** A page the office asks the host to open next (read once). */
-  takeJump(): string | null { return this.acc.takeJump() ?? this.crm.takeJump(); }
+  takeJump(): string | null { return this.acc.takeJump() ?? this.crm.takeJump() ?? this.sales.takeJump(); }
 
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private sample(): string { return `<p class="of-sample">${this.c.icon("ui-info")}<span>${ofEsc(this.t("of_sample_note"))}</span></p>`; }
@@ -100,6 +104,7 @@ export class OfficeView {
     if (body) return body;
     if ((ACC_PAGES as readonly string[]).includes(page)) return this.acc.draw(page);
     if ((CRM_PAGES as readonly string[]).includes(page)) return this.crm.draw(page);
+    if ((SALES_PAGES as readonly string[]).includes(page)) return this.sales.draw(page);
     switch (page) {
       case "inv_overview": return this.invOverview();
       case "inv_list": return this.invList();
@@ -362,7 +367,7 @@ export class OfficeView {
   /** Handles "of:..." acts; returns false for anything else so the host can act on it. */
   act(a: string): boolean {
     if (!a.startsWith("of:")) return false;
-    if (this.acc.act(a) || this.crm.act(a)) return true;
+    if (this.acc.act(a) || this.crm.act(a) || this.sales.act(a)) return true;
     const [, k = "", v = "", w = ""] = a.split(":");
     if (k === "invfilter") this.invFilter = v;
     else if (k === "inv") { this.record = v; this.tab = "details"; this.crediting = false; this.creditNote = ""; this.cash = ""; this.cashNote = ""; }
@@ -394,7 +399,7 @@ export class OfficeView {
   /** Typing in an office field; returns true when it was one. */
   input(key: string, value: string): boolean {
     if (!key.startsWith("of:")) return false;
-    if (this.acc.input(key, value) || this.crm.input(key, value)) return true;
+    if (this.acc.input(key, value) || this.crm.input(key, value) || this.sales.input(key, value)) return true;
     const [, k = "", f = ""] = key.split(":");
     if (k === "entity") { this.entityKind = value; return true; }
     if (k === "measure") this.measure = value;
