@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-kKt8IM5nFt3V5+xT2Ok64YCKyeGkqZ9ljrRbyaEuSO4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-VHxVeh4YR0tmmvqGQBbASoqhv6KJfiA59qy+xrc2nhU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -17993,8 +17993,16 @@ class AccView {
             const o = this.recInput();
             this.said(L.prepareRec({ from: o.from, to: o.to, opening: o.opening, closing: o.closing, by: who }), "acl_ok_rec_waits");
         }
-        else if (k === "recok")
+        else if (k === "recok") {
             this.said(L.approveRec(v, who), "acl_ok_approved");
+            if (this.note?.ok) {
+                for (const x of ["recto", "recopen", "recclose"])
+                    this.f[x] = "";
+                const nx = L.nextRec();
+                this.f["recfrom"] = nx?.from ?? "";
+                this.f["recopen"] = nx ? aclMajor(nx.opening) : "";
+            }
+        } // the next period starts where the approved one ended
         else if (k === "recno")
             this.said(L.rejectRec(v, who), "acl_ok_rejected");
         else if (k === "usecredit")
