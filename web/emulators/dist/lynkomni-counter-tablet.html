@@ -1050,6 +1050,8 @@ body { margin: 0; min-height: 100vh; }
 .ph-uname { overflow-wrap: anywhere; } .ph-ustate { color: var(--text-secondary); font-size: 13px; }
 .ph-logo-row { display: flex; align-items: center; gap: 8px; margin-block: 4px; }
 .ph-logo-row .ph-why { margin: 0; }
+/* A hint is an example, never mistaken for a typed value: the same slanted, quieter look in every field and table (LynkAcc test 001, point 23) */
+input::placeholder, textarea::placeholder { font-style: italic; }
 
 /* The ad slot (ADS UPDATE 79, ts/src/ads.ts): always labelled, calm, no animation; drawn after the screen and never moving anything. */
 .ad-slot { margin-block: 8px 0; padding: 8px 10px; border: 1px dashed var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); display: flex; flex-direction: column; gap: 4px; }

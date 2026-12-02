@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.157.2 (2026-12-02)
+- Hints can no longer be mistaken for typed values (owner's point 23 of LynkAcc test 001, checked again everywhere). The tables already showed 'e.g. 1500' in a slanted, quieter style; the single fields of LynkAcc and the other office pages (reconciliation dates and balances, buying an asset, cash and credit amounts, drafts) showed a bare '2026-11-30' or '1500'. Every office hint now reads 'e.g. ...', and every hint in every LynkOmni field is slanted. The other two glitches of point 23 stay fixed: each page shows only its own messages, and 'Reverse' never breaks inside the word.
+
 ## v0.157.1 (2026-12-02)
 - LynkAcc's reconciliation: once a reconciliation is approved, the form moves to the next period by itself (it starts the day after, with the approved closing balance as its opening), instead of keeping the old dates and showing an error. Found while running test 001 again.
 
