@@ -7,6 +7,7 @@ import json, os, unittest
 from core import ways_in as WI
 from services.platform import Platform
 
+PW = "river stones under moonlight"   # PASSWORD UPDATE 107: every account has a password
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T0, DAY = 1_800_000_000, 86400
 
@@ -65,7 +66,7 @@ class Account(unittest.TestCase):
     def finish(self, person, username="grace.k"):
         for kind in ("email", "phone"):
             self.a.confirm_contact(person, self.a.send_contact_code(person, T0, kind=kind), T0, kind=kind)
-        self.a.finish_sign_up(person, f"pk-{username}", "phone", f"pii_p_{username}", f"pii_e_{username}", now=T0)
+        self.a.finish_sign_up(person, f"pk-{username}", "phone", f"pii_p_{username}", f"pii_e_{username}", password=PW, now=T0)
 
     def test_sign_up_asks_for_the_display_name_after_the_legal_name(self):
         person, r = self.begin()
@@ -73,9 +74,9 @@ class Account(unittest.TestCase):
         for kind in ("email", "phone"):
             self.a.confirm_contact(person, self.a.send_contact_code(person, T0, kind=kind), T0, kind=kind)
         with self.assertRaises(PermissionError):
-            self.a.finish_sign_up(person, "pk", "phone", "pii_p", "pii_e", now=T0)
+            self.a.finish_sign_up(person, "pk", "phone", "pii_p", "pii_e", password=PW, now=T0)
         self.assertEqual(self.a.set_display_name(person, "Grace", latin=None, now=T0), {"next": "email"})
-        self.a.finish_sign_up(person, "pk", "phone", "pii_p", "pii_e", now=T0)
+        self.a.finish_sign_up(person, "pk", "phone", "pii_p", "pii_e", password=PW, now=T0)
         self.assertEqual(self.a.display_name(person, T0)["name"], "Grace")
 
     def test_kept_as_typed_with_an_optional_latin_spelling(self):

@@ -6,6 +6,7 @@ from identity.arrive_safe import PASS_WINDOW_S, SHARE_MAX_HOURS, uuid7
 from services.platform import Platform
 from tests._signup import confirm_contacts
 
+PW = "river stones under moonlight"   # PASSWORD UPDATE 107: every account has a password
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T0 = 1_800_000_000.0
 CONTRACT = json.load(open(os.path.join(ROOT, "contract", "event-payloads.v4.json"), encoding="utf-8"))["events"]
@@ -21,7 +22,7 @@ class ArriveSafeTests(unittest.TestCase):
     def person(self, username):
         st = self.a.begin_sign_up(username, "en", T0, adult_confirmed=True); p = st["person"]
         confirm_contacts(self.a, p, T0)
-        self.a.finish_sign_up(p, f"pk-{username}", "phone", f"pii_ph_{username}", f"pii_em_{username}", backup_contact="bk", now=T0); return p
+        self.a.finish_sign_up(p, f"pk-{username}", "phone", f"pii_ph_{username}", f"pii_em_{username}", backup_contact="bk", password=PW, now=T0); return p
 
     def events(self, *types): return [e for e in self.p.c.store.of(self.me, *types)]
 

@@ -6,6 +6,7 @@ from identity.ways_in import totp
 from services.platform import Platform
 from tests._signup import confirm_contacts
 
+PW = "river stones under moonlight"   # PASSWORD UPDATE 107: every account has a password
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T0 = 1_800_000_000
 EVENTS = json.load(open(os.path.join(ROOT, "identity", "events.v1.json"), encoding="utf-8"))["events"]
@@ -17,16 +18,18 @@ class Register(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr or r.stdout)
 
     def test_the_rules_the_owner_agreed(self):
-        self.assertEqual(WI.SIGN_UP["steps"], ["country", "username", "age", "legal_name", "display_name", "email", "email_code", "phone", "phone_code", "passkey", "recovery"])
+        self.assertEqual(WI.SIGN_UP["steps"], ["country", "username", "age", "legal_name", "display_name", "email", "email_code", "phone", "phone_code", "password", "passkey", "recovery"])
         self.assertTrue(WI.SIGN_UP["online_only"]); self.assertFalse(WI.SIGN_UP["temporary_offline_account"])
-        self.assertEqual(WI.SIGN_UP["needs"], ["email", "phone"])
+        self.assertEqual(WI.SIGN_UP["needs"], ["email", "phone", "password"])   # PASSWORD UPDATE 107 (owner 2026-12-02)
+        self.assertTrue(WI.SIGN_UP["passkey_optional"])
         self.assertFalse(WI.SIGN_UP["abuse"]["picture_puzzles"])
         self.assertEqual(WI.BASIC["limited"], ["payouts", "cards", "exchange", "storefront_selling"])
         self.assertEqual(WI.W["backup_codes"]["count"], 10); self.assertEqual(WI.W["backup_codes"]["remind_at"], 2)
         self.assertEqual((WI.W["recovery_contacts"]["min"], WI.W["recovery_contacts"]["max"]), (3, 5))
         self.assertEqual(WI.PROTECT["old_devices_days"], 90)
         self.assertEqual(WI.SIGN_IN["codes"]["lifetime_s"], 300)
-        for never in ("password", "security_questions", "text_alone", "email_alone", "call_alone", "support_in_chat"):
+        self.assertNotIn("password", WI.RECOVERY["never"])                          # a reset comes through the hub, never by email or text alone
+        for never in ("security_questions", "text_alone", "email_alone", "call_alone", "support_in_chat"):
             self.assertIn(never, WI.RECOVERY["never"])
         self.assertEqual([w["id"] for w in WI.RECOVERY["ways"]], ["other_device", "backup_code", "recovery_code", "recovery_contacts", "email_and_phone", "id_check"])
         self.assertTrue(RESETS_OK)
@@ -79,7 +82,7 @@ class Account(unittest.TestCase):
     def sign_up(self, username="grace.k", device="d1", network="n1"):
         s = self.a.begin_sign_up(username, "en", T0, adult_confirmed=True, country="CM", device=device, network=network)
         confirm_contacts(self.a, s["person"], T0)
-        done = self.a.finish_sign_up(s["person"], f"pk-{username}", "phone", f"pii_p_{username}", f"pii_e_{username}", now=T0)
+        done = self.a.finish_sign_up(s["person"], f"pk-{username}", "phone", f"pii_p_{username}", f"pii_e_{username}", password=PW, now=T0)
         return s["person"], done
 
     def test_sign_up_is_online_only_with_limits_per_device_and_network(self):
@@ -98,7 +101,7 @@ class Account(unittest.TestCase):
         for kind in ("email", "phone"):
             self.a.confirm_contact(s["person"], self.a.send_contact_code(s["person"], T0, kind=kind), T0, kind=kind)
         with self.assertRaises(PermissionError):
-            self.a.finish_sign_up(s["person"], "pk", "phone", "pii_p", "pii_e", now=T0)
+            self.a.finish_sign_up(s["person"], "pk", "phone", "pii_p", "pii_e", password=PW, now=T0)
         person, _ = self.sign_up()
         self.assertNotIn("Grace Uwase", json.dumps(self.p.c.store.since(person)))
 

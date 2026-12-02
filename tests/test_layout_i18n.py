@@ -84,6 +84,11 @@ def measure(pg):
     return last
 
 
+
+def step_ok(pg):
+    """The step-up card (PASSWORD UPDATE 107): any one of password, passkey and 2FA is enough; here the passkey."""
+    pg.click('[data-act="wy:su2:opt:passkey"]'); pg.click('[data-act="wy:su2:go"]')
+
 class DarkPass:
     """The accessibility check again with the dark theme on: contrast differs by theme."""
     def dark_pass(self, b, url):
@@ -334,12 +339,25 @@ class AccountLayout(DarkPass, unittest.TestCase):
         for stp in ("email", "email_code", "phone", "phone_code"):
             pg.evaluate("s => document.querySelector(`[data-act=\"wy:su:next:${s}\"]`).removeAttribute('disabled')", stp)
             pg.click(f'[data-act="wy:su:next:{stp}"]'); check(f"signup after {stp}")
+        # PASSWORD UPDATE 107: the password step with its meter and every problem shown, then the optional passkey
+        pg.fill("#wyPwsu", "password123"); check("signup password typing"); pg.click('[data-act="wy:su:next:password"]'); check("signup password errors")
+        pg.fill("#wyPwsu", "copper kettle on a windy hill"); pg.fill("#wyPwsu2", "copper kettle on a windy hill"); pg.click('[data-act="wy:pw:show"]'); check("signup password shown")
+        pg.click('[data-act="wy:su:next:password"]'); check("signup passkey optional")
         pg.click('[data-act="wy:su:next:passkey"]'); check("signup recovery codes")
         pg.click('[data-act="wy:su:next:recovery"]'); check("signup done")
         pg.click('#stateButtons button[data-state="signin"]'); check("signin choices")
         pg.click('[data-act="wy:si:out:apple"]'); pg.click('[data-act="wy:out:pick:0"]'); check("signin outside not linked")
         pg.click('#stateButtons button[data-state="signin"]'); choose_and_type_who(pg); check("signin username"); pg.click('[data-act="wy:si:who"]'); check("signin ways")
         pg.click('[data-act="wy:si:way:qr_code"]'); check("signin qr")
+        pg.click('[data-act="wy:si:way:password"]'); check("signin password")
+        for _ in range(5):
+            pg.fill("#wySiPw", "not it at all"); pg.click('[data-act="wy:si:pw"]')
+        check("signin password wait")
+        # the step-up card on the security page: password, passkey and 2FA always shown, any one is enough
+        pg.click('#stateButtons button[data-state="security"]'); pg.click('[data-act="wy:pw:change"]'); check("security step-up")
+        pg.click('[data-act="wy:su2:opt:two_factor"]'); check("security step-up 2FA not set up")
+        pg.click('[data-act="wy:su2:opt:password"]'); pg.fill("#wyStepPw", "copper kettle on a windy hill"); pg.click('[data-act="wy:su2:go"]'); check("security new password")
+        pg.click('[data-act="wy:pw:chno"]')
         for problem in ("lost_phone", "someone_else"):
             pg.click('#stateButtons button[data-state="recover"]'); check("recover problems")
             pg.click(f'[data-act="wy:rc:problem:{problem}"]'); check(f"recover {problem}")
@@ -357,20 +375,20 @@ class AccountLayout(DarkPass, unittest.TestCase):
         pg.click('#stateButtons button[data-state="storefront"]'); check("my storefront"); pg.click('[data-act="idcheck:start"]'); check("identity sent")
         pg.click('#stateButtons button[data-state="support"]'); pg.click('[data-act="support:external"]'); check("seller support case")
         pg.click('#stateButtons button[data-state="security"]')
-        pg.locator('[data-act^="passkey:remove:"]').first.click(); check("step-up sheet"); pg.click('[data-act="stepup:ok"]'); check("passkey removed")
+        pg.locator('[data-act^="passkey:remove:"]').first.click(); check("step-up sheet"); step_ok(pg); check("passkey removed")
         pg.click('#stateButtons button[data-state="start"]'); pg.click('[data-act="start:begin"]'); check("start steps")
         for st in ("profile", "registration", "tax_number"):
             pg.click(f'[data-act="start:step:{st}"]')
         pg.click('[data-act="start:submit"]'); check("start submitted"); pg.click('[data-act="start:poll"]'); check("start approved")
         pg.click('#stateButtons button[data-state="privacy"]'); pg.click('[data-act="data:request"]'); check("data requested")
-        pg.click('[data-act="stepup:close"]'); pg.click('[data-act="stepup:ok"]'); check("closing")
+        pg.click('[data-act="stepup:close"]'); step_ok(pg); check("closing")
         # MASTER UPDATE section 2: Lock everything, the slow contact change, notification settings in use, LynkAssist's card and receipt, the cool-off
-        pg.click('#stateButtons button[data-state="security"]'); pg.click('#display [data-act="lock:start"]'); pg.click('[data-act="stepup:ok"]'); check("everything locked")
-        pg.click('#display [data-act="lock:undo"]'); pg.click('[data-act="stepup:ok"]')
-        pg.click('#stateButtons button[data-state="profile"]'); pg.click('[data-act="contact:start"]'); pg.click('[data-act="stepup:ok"]'); check("contact change waiting")
+        pg.click('#stateButtons button[data-state="security"]'); pg.click('#display [data-act="lock:start"]'); step_ok(pg); check("everything locked")
+        pg.click('#display [data-act="lock:undo"]'); step_ok(pg)
+        pg.click('#stateButtons button[data-state="profile"]'); pg.click('[data-act="contact:start"]'); step_ok(pg); check("contact change waiting")
         pg.click('#stateButtons button[data-state="notifications"]'); pg.click('[data-act="nset:deputy"]'); pg.click('[data-act="nset:remind"]'); pg.click('[data-act="nset:test"]'); check("notification settings in use")
         pg.click('#stateButtons button[data-state="assist"]'); pg.click('[data-act="assistc:lock_everything"]'); check("assist card")
-        pg.click('#display [data-act="assist:check"]'); pg.click('[data-act="stepup:ok"]'); pg.click('#display [data-act="assist:confirm"]'); check("assist receipt")
+        pg.click('#display [data-act="assist:check"]'); step_ok(pg); pg.click('#display [data-act="assist:confirm"]'); check("assist receipt")
         pg.click('#stateButtons button[data-state="signin"]'); choose_and_type_who(pg); pg.click('[data-act="wy:si:who"]'); pg.click('[data-act="wy:si:way:email_code"]'); check("signin extra check"); pg.click('[data-act="wy:si:extra"]'); pg.click('#stateButtons button[data-state="security"]'); check("cool-off")
         pg.click('#stateButtons button[data-state="overview"]')
         for ov in ("launcher", "account", "globe", "search", "help", "bell", "sync"):

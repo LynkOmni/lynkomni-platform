@@ -36,3 +36,37 @@ def code_matches(code: str, stored) -> bool:
         return False
     got = hashlib.scrypt((code or "").encode(), salt=bytes.fromhex(salt), **SCRYPT)
     return hmac.compare_digest(got.hex(), dk)
+
+
+# ---- PASSWORD UPDATE (owner 2026-12-02, master blueprint section 107): passwords are kept only as Argon2id ---------------
+# The settings come from catalog/ways-in.v1.json password.argon2id (the OWASP minimum: 19 MiB, 2 passes, 1 lane). The password
+# is normalised to Unicode NFC first, so the same password typed on any device or keyboard checks the same way. Never a plain
+# or fast hash, never logged, never in an event.
+import unicodedata
+
+
+def _argon2():
+    import json
+    from argon2 import PasswordHasher
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    a = json.load(open(os.path.join(here, "catalog", "ways-in.v1.json"), encoding="utf-8"))["password"]["argon2id"]
+    return PasswordHasher(time_cost=a["iterations"], memory_cost=a["memory_kib"], parallelism=a["parallelism"])
+
+
+def password_hash(password: str) -> str:
+    return _argon2().hash(unicodedata.normalize("NFC", password or ""))
+
+
+def password_matches(password: str, stored) -> bool:
+    if not isinstance(stored, str) or not stored.startswith("$argon2id$"):
+        return False
+    from argon2.exceptions import VerificationError, InvalidHashError
+    try:
+        return _argon2().verify(stored, unicodedata.normalize("NFC", password or ""))
+    except (VerificationError, InvalidHashError):
+        return False
+
+
+def password_needs_rehash(stored: str) -> bool:
+    """True when the stored hash used weaker settings than today's; rehash on the next correct sign-in."""
+    return _argon2().check_needs_rehash(stored)
