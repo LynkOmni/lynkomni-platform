@@ -53,6 +53,17 @@ ol.wy-list[dir="ltr"] { font-family: var(--font-mono, monospace); }
    its name as text until its own mark comes through the Partner Hub; the buttons keep the shared button shape. */
 .wy-or { display: flex; align-items: center; gap: 12px; margin: 0; color: var(--text-secondary); }
 .wy-or::before, .wy-or::after { content: ""; flex: 1; border-block-start: 1px solid var(--border-subtle); }
-.wy-outside { display: flex; flex-direction: column; gap: 8px; }
+.wy-outside { display: flex; flex-direction: column; gap: 12px; }
 .wy-out-btn { inline-size: 100%; justify-content: center; }
 .wy-rows li.wy-ask { flex-direction: column; align-items: stretch; gap: 8px; }
+/* Sign-up, sign-in and getting back in: one balanced column in the middle (owner, 2 December 2026). Full width on a phone; a
+   centred card with its own surface wherever the host gives it more room (container query, not the window). */
+.wy-auth-wrap { container-type: inline-size; inline-size: 100%; display: flex; flex-direction: column; align-items: center; }
+.wy.wy-auth { inline-size: 100%; max-inline-size: 460px; margin-inline: auto; }
+@container (min-width: 560px) {
+  .wy.wy-auth { padding: 32px; margin-block: 24px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); box-shadow: 0 1px 3px color-mix(in srgb, var(--text-primary) 8%, transparent); }
+}
+/* The LynkOmni logo opens every sign-up, sign-in and Can't sign in? page, centred above the box (owner, 2 December 2026). */
+.auth-mark { display: flex; justify-content: center; margin-block: 32px 0; }
+.auth-mark svg { inline-size: 180px; block-size: auto; }
+.auth-mark + .wy-auth-wrap .wy.wy-auth, .auth-mark + .wy-stack .wy.wy-auth:first-child { margin-block-start: 20px; }

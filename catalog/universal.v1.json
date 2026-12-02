@@ -277,7 +277,7 @@
   },
   {
    "id": "design_quality",
-   "what": "Every screen built or changed gets every UI and UX adjustment and improvement it needs in the same change, and ships well designed with no mistakes, glitches or breaks: nothing cut, overlapping, stretched or left blank, no raw words or build notes, every state, error and empty state designed, every control working by touch, keys and mouse, fast, and the same in every language, theme, size and direction (owner, 2026-12-01)",
+   "what": "Every screen built or changed gets every UI and UX adjustment and improvement it needs in the same change, and ships well designed with no mistakes, glitches or breaks: balanced on the screen (never a narrow form or card against one side with the other side empty; owner 2026-12-02), nothing cut, overlapping, stretched or left blank, no raw words or build notes, every state, error and empty state designed, every control working by touch, keys and mouse, fast, and the same in every language, theme, size and direction (owner, 2026-12-01)",
    "enforced_by": "tests/test_fit_guard.py, tests/test_layout_i18n.py, tests/test_panels.py, tests/test_turning.py, tests/test_errors.py, tests/test_speed_budget.py"
   },
   {

@@ -73,6 +73,11 @@ const wyBtn = (look: WaysLook, kind: "primary" | "secondary", act: string, label
 const wyNever = (look: WaysLook): string =>
   `<div class="wy-never"><p class="wy-sub">${wyEsc(look.t("wy_never_title"))}</p><ul>${WAYS_IN.recovery.never.map((n) => `<li>${wyEsc(look.t(`wy_never_${n}`))}</li>`).join("")}</ul></div>`;
 
+/** Sign-up, sign-in and getting back in sit in one balanced column in the middle of the screen (owner, 2 December 2026): full
+ *  width on a phone, a centred card with its own surface wherever the screen is wider (a container query on the wrapper, so it
+ *  follows the space the host gives it, never the browser window). */
+const wyAuth = (html: string): string => `<div class="wy-auth-wrap">${html.replace(/^<section class="wy"/, '<section class="wy wy-auth"')}</div>`;
+
 // ---- Continue with Google, Microsoft and Apple (OUTSIDE SIGN-IN UPDATE 101) --------------------------------------------------
 /** "or", then the three buttons in the owner's order. Each shows the provider's name as text until its mark comes through the
  *  Partner Hub with its brand licence; nothing from the provider loads before the tap. */
@@ -141,7 +146,8 @@ const wyAge = (st: WaysState): "adult" | "under" | "no_such_date" => {
   const b = st.su.birth, day = new Date(st.now * 1000);
   return ageCheck(Number(b.y), Number(b.m), Number(b.d), [day.getFullYear(), day.getMonth() + 1, day.getDate()], st.minAge);
 };
-export function signUpHtml(look: WaysLook, st: WaysState): string {
+export const signUpHtml = (look: WaysLook, st: WaysState): string => wyAuth(signUpHtmlBody(look, st));
+function signUpHtmlBody(look: WaysLook, st: WaysState): string {
   const t = look.t;
   if (st.out.provider && st.out.from === "su") return providerSheetHtml(look, st);
   if (st.su.start === null && !st.online) {
@@ -247,7 +253,8 @@ function whoHtml(look: WaysLook, st: WaysState, id: string, next: { act: string;
   const need = via === "email" ? ` data-needs-email="${id}Email"` : via === "phone" ? ` data-needs-phone="${id}Phone"` : st.si.who.trim() ? "" : " disabled";
   return `${field}${next ? wyBtn(look, "primary", next.act, next.label, need) : ""}${wyBtn(look, "secondary", "si:via:none", t("wy_other_way"))}`;
 }
-export function signInHtml(look: WaysLook, st: WaysState): string {
+export const signInHtml = (look: WaysLook, st: WaysState): string => wyAuth(signInHtmlBody(look, st));
+function signInHtmlBody(look: WaysLook, st: WaysState): string {
   const t = look.t, si = st.si;
   if (st.out.provider && st.out.from === "si") return providerSheetHtml(look, st);
   const links = `<div class="wy-links"><span class="wy-sub">${wyEsc(t("wy_no_account"))}</span>${wyBtn(look, "secondary", "go:signup", t("wy_create"))}${wyBtn(look, "secondary", "go:recover", t("wy_cant_sign_in"))}</div>`;
@@ -278,7 +285,8 @@ export function signInHtml(look: WaysLook, st: WaysState): string {
 // ---- Can't sign in? --------------------------------------------------------------------------------------------------------
 const waitWords = (look: WaysLook, h: number): string => (h ? look.t("wy_wait_hours", { n: look.num(h) }) : look.t("wy_wait_none"));
 /** The hub: what's wrong, then only the ways back in this person has, strongest first, with their waits. */
-export function recoverHtml(look: WaysLook, st: WaysState): string {
+export const recoverHtml = (look: WaysLook, st: WaysState): string => wyAuth(recoverHtmlBody(look, st));
+function recoverHtmlBody(look: WaysLook, st: WaysState): string {
   const t = look.t, rc = st.rc;
   let body = "";
   if (rc.blocked) body = noticeHtml(t, { level: "error", text: t("wy_blocked"), how: t("fd_contact_support") });
@@ -305,7 +313,8 @@ export function recoverHtml(look: WaysLook, st: WaysState): string {
   return `<section class="wy" data-wy="recover"><h1>${wyEsc(t("wy_recover_title"))}</h1>${body}${wyNever(look)}${wyBtn(look, "secondary", "go:signin", t("wy_back"))}</section>`;
 }
 /** The I lost my phone page: lock without signing in, with a backup code or the recovery code. */
-export function lostPhoneHtml(look: WaysLook, st: WaysState): string {
+export const lostPhoneHtml = (look: WaysLook, st: WaysState): string => wyAuth(lostPhoneHtmlBody(look, st));
+function lostPhoneHtmlBody(look: WaysLook, st: WaysState): string {
   const t = look.t;
   return `<section class="wy" data-wy="lost"><h1>${wyEsc(t("wy_lost_title"))}</h1><p class="wy-note">${wyEsc(t("wy_lost_note"))}</p>
     ${st.rc.locked ? noticeHtml(t, { level: "success", text: t("wy_lost_done") }) : `${whoHtml(look, st, "wyLostWho", null)}${st.si.via ? `${look.codeField("wyLostCode", t("wy_way_backup_code"))}${wyBtn(look, "primary", "rc:lostlock", t("wy_lock_now"), " data-wait")}` : ""}`}</section>`;
