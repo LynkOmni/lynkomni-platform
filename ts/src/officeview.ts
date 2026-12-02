@@ -11,8 +11,8 @@ import type { NavRegister } from "./navigation.js";
 import { listToolbarHtml, recordHeaderHtml, saveBarHtml } from "./pagekit.js";
 import { noticeHtml } from "./errorbox.js";
 import { BOOKS, CHART } from "./books.generated.js";
-import { allocate, bankMatch, billMove, budgetVsActual, closeMissing, consolidate, depreciation, mayApprove, revalue, statements, stockCost, taxLine, trialBalance, twoPerson } from "./books.js";
-import type { BooksRegister, Line } from "./books.js";
+import { allocate, budgetVsActual, consolidate, depreciation, mayApprove, revalue, statements, stockCost, taxLine } from "./books.js";
+import type { BooksRegister } from "./books.js";
 import { INVOICES } from "./invoices.generated.js";
 import { ageing, creditCheck, docAllowed, instalments, needsApproval, reminderDue, stages, totals, usage } from "./invoices.js";
 import type { InvoicesRegister } from "./invoices.js";
@@ -23,6 +23,7 @@ import { moveInCheck, flowSteps, parseAmount, roleProblems, splitCharges } from 
 import type { EnterpriseRegister } from "./enterprise.js";
 import type { CrmRegister } from "./crm.js";
 import { STATS } from "./stats.generated.js";
+import { ACC_PAGES, AccView } from "./accview.js";
 import { cohorts, evaluate, freshness, goal, publicTable, whatIf } from "./stats.js";
 
 type Tf = (key: string, vars?: Record<string, string | number>) => string;
@@ -36,7 +37,7 @@ export interface OfficeCtx {
 }
 /** Each service's pages in the register's slots (overview, list, reports, automations, settings); records open from a list. */
 export const OFFICE_PAGES: Record<OfficeService, readonly { id: string; slot: string }[]> = {
-  lynkacc: [{ id: "acc_overview", slot: "overview" }, { id: "acc_bills", slot: "list" }, { id: "acc_claims", slot: "list" }, { id: "acc_assets", slot: "list" }, { id: "acc_bank", slot: "list" },
+  lynkacc: [{ id: "acc_overview", slot: "overview" }, { id: "acc_record", slot: "list" }, { id: "acc_bills", slot: "list" }, { id: "acc_claims", slot: "list" }, { id: "acc_bank", slot: "list" }, { id: "acc_journal", slot: "list" }, { id: "acc_reports", slot: "reports" }, { id: "acc_assets", slot: "list" },
     { id: "acc_close", slot: "reports" }, { id: "acc_tax", slot: "reports" }, { id: "acc_currency", slot: "reports" }, { id: "acc_stock", slot: "reports" }, { id: "acc_groups", slot: "reports" },
     { id: "acc_entity", slot: "settings" }, { id: "ent_flows", slot: "settings" }, { id: "ent_roles", slot: "settings" }, { id: "ent_entities", slot: "settings" }, { id: "ent_movein", slot: "settings" }],
   lynkinv: [{ id: "inv_overview", slot: "overview" }, { id: "inv_list", slot: "list" }, { id: "inv_new", slot: "list" }, { id: "inv_documents", slot: "list" }, { id: "inv_credit", slot: "reports" }, { id: "inv_ways", slot: "settings" }, { id: "inv_einvoice", slot: "settings" }],
@@ -48,26 +49,11 @@ const OF_B = BOOKS as unknown as BooksRegister, OF_I = INVOICES as unknown as In
 const ofEsc = (s: string): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // ---- the sample business (labelled Sample on every page) -------------------------------------------------------------------------
-const ENTRIES: { lines: Line[] }[] = [
-  { lines: [["1000", 500000, 0], ["3000", 0, 500000]] },          // owner's money in
-  { lines: [["1100", 820000, 0], ["4000", 0, 820000]] },          // invoices issued
-  { lines: [["1020", 610000, 0], ["1100", 0, 610000]] },          // invoices paid to the bank
-  { lines: [["5000", 300000, 0], ["1300", 0, 300000]] },          // cost of goods sold
-  { lines: [["1300", 450000, 0], ["2000", 0, 450000]] },          // stock bought on credit
-  { lines: [["6100", 120000, 0], ["1020", 0, 120000]] },          // rent
-  { lines: [["6400", 45000, 0], ["1000", 0, 45000]] },            // phone and internet
-];
-interface Bill { id: string; supplier: string; total: number; state: string; preparer: string; due: string }
 interface Inv { id: string; number: number; customer: string; total: number; paid: number; credited?: number; cash?: number; state: string; issued: string; due: string; lines: { name: string; qty: number; unit: number }[] }
 interface Person { id: string; name: string; email?: string; phone?: string; created: string; owner: string; team: string; tags: string[]; consent: boolean }
 interface Deal { id: string; customer: string; amount: number; stage: string }
 
 export class OfficeView {
-  bills: Bill[] = [
-    { id: "b1", supplier: "of_sample_supplier_1", total: 450000, state: "awaiting_approval", preparer: "u-amina", due: "2026-11-28" },
-    { id: "b2", supplier: "of_sample_supplier_2", total: 120000, state: "approved", preparer: "u-jean", due: "2026-11-25" },
-    { id: "b3", supplier: "of_sample_supplier_3", total: 45000, state: "draft", preparer: "u-owner", due: "2026-12-05" },
-  ];
   invoices: Inv[] = [
     { id: "LOINV-1001", number: 1, customer: "c1", total: 250000, paid: 250000, state: "paid", issued: "2026-09-01", due: "2026-09-15", lines: [{ name: "of_sample_item_1", qty: 5000, unit: 50000 }] },
     { id: "LOINV-1002", number: 2, customer: "c2", total: 320000, paid: 100000, state: "part_paid", issued: "2026-10-02", due: "2026-10-16", lines: [{ name: "of_sample_item_2", qty: 2000, unit: 160000 }] },
@@ -81,23 +67,21 @@ export class OfficeView {
     { id: "LOCST-1004", name: "of_sample_customer_1", email: "AMINA@example.com ", created: "2026-10-30", owner: "u-jean", team: "south", tags: [], consent: false },
   ];
   deals: Deal[] = [{ id: "d1", customer: "LOCST-1001", amount: 400000, stage: "new" }, { id: "d2", customer: "LOCST-1003", amount: 900000, stage: "proposal" }, { id: "d3", customer: "LOCST-1002", amount: 150000, stage: "qualified" }];
-  bank = [{ id: "s1", amount: 610000, day: 20402, ref: "LOINV-1001" }, { id: "s2", amount: -120000, day: 20405, ref: "" }, { id: "s3", amount: -9900, day: 20406, ref: "" }];
-  book = [{ id: "e1", amount: 610000, day: 20401, ref: "LOINV-1001" }, { id: "e2", amount: -120000, day: 20405, ref: "" }];
-  closed: string[] = ["invoices_issued", "bills_entered"];
-  lockDate = ""; lockAsked = false;
-  matched: string[] = [];
-  billFilter = "all"; invFilter = "all"; crmFilter = "all"; query = "";
+  invFilter = "all"; crmFilter = "all"; query = "";
   record = ""; tab = "details";
   draft = { customer: "c1", name: "", qty: "", price: "" };
   merged: { kept: string; gone: string } | null = null;
   measure = "(sales - cost_of_sales) * 100 / sales"; whatif = { price: "10", cost: "0", staff: "0" };
   issuedNote = ""; cash = ""; cashNote = ""; crediting = false; credit = { amount: "", reason: "" }; creditNote = "";
-  constructor(private c: OfficeCtx) {}
+  /** LynkAcc's working books and screens (ts/src/accview.ts): every LynkAcc figure comes from entries made there. */
+  acc: AccView;
+  constructor(private c: OfficeCtx) { this.acc = new AccView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, taxBp: c.taxBp }); }
+  /** A page the office asks the host to open next (read once). */
+  takeJump(): string | null { return this.acc.takeJump(); }
 
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private sample(): string { return `<p class="of-sample">${this.c.icon("ui-info")}<span>${ofEsc(this.t("of_sample_note"))}</span></p>`; }
   private empty(word: string, next: string, act: string): string { return `<div class="of-empty"><p>${ofEsc(this.t(word))}</p><button class="secondary" data-act="${ofEsc(act)}">${ofEsc(this.t(next))}</button></div>`; }
-  private name(k: string): string { return k.startsWith("of_") ? this.t(k) : k; }
   pages(s: OfficeService): readonly { id: string; slot: string }[] { return OFFICE_PAGES[s]; }
   title(page: string): string { return this.t(`of_page_${page}`); }
   /** The line under the address bar: the office services work fully in any signed-in browser. */
@@ -106,18 +90,14 @@ export class OfficeView {
   draw(s: OfficeService, page: string): string {
     const body = this.record ? (s === "lynkinv" ? this.invoiceRecord() : s === "lynkcrm" ? this.personRecord() : "") : "";
     if (body) return body;
+    if ((ACC_PAGES as readonly string[]).includes(page)) return this.acc.draw(page);
     switch (page) {
-      case "acc_overview": return this.accOverview();
-      case "acc_bills": return this.accBills();
-      case "acc_bank": return this.accBank();
-      case "acc_close": return this.accClose();
       case "inv_overview": return this.invOverview();
       case "inv_list": return this.invList();
       case "inv_new": return this.invNew();
       case "crm_list": return this.crmList();
       case "crm_duplicates": return this.crmDuplicates();
       case "crm_pipeline": return this.crmPipeline();
-      case "acc_claims": return this.accClaims();
       case "acc_assets": return this.accAssets();
       case "acc_tax": return this.accTax();
       case "acc_currency": return this.accCurrency();
@@ -147,7 +127,6 @@ export class OfficeView {
 
 
   // ---- OFFICE UPDATE 66.2 to 66.6 in full (section 4 row 66.10): every page from the real rules, sample data labelled Sample ----
-  claims = [{ id: "cl1", who: "of_sample_staff_1", what: "of_claim_travel", total: 38000, state: "submitted", by: "u-amina" }, { id: "cl2", who: "of_sample_staff_2", what: "of_claim_meal", total: 12500, state: "approved", by: "u-jean" }];
   entityKind = "business";
   private head(page: string): string { return `<h1>${ofEsc(this.title(page))}</h1>${this.sample()}`; }
   private rows(cells: readonly (readonly string[])[], head?: readonly string[]): string {
@@ -156,11 +135,6 @@ export class OfficeView {
     return `<table class="of-table${head ? " of-stack" : ""}">${head ? `<thead><tr>${head.map((h) => `<th>${ofEsc(word(h))}</th>`).join("")}</tr></thead>` : ""}<tbody>${cells.map((r) => `<tr>${r.map((c, i) => `<td${i > 0 && /^[-\d]/.test(c) ? ' class="of-num"' : ""}${head?.[i] ? ` data-label="${ofEsc(word(head[i]!))}"` : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   }
   private m(n: number): string { return ofEsc(this.c.money(n)); }
-  private accClaims(): string {
-    const rows = this.claims.map((c) => [ofEsc(this.t(c.who)), ofEsc(this.t(c.what)), this.m(c.total), `${this.c.chip(c.state === "approved" ? "confirmed" : "sent")} ${ofEsc(this.t(`of_claim_${c.state}`))}`,
-      c.state === "submitted" ? (mayApprove(c.by, this.c.user) ? `<button class="primary" data-act="of:claim:${c.id}">${ofEsc(this.t("of_do_approve"))}</button>` : `<span class="of-why">${ofEsc(this.t("of_not_own_bill"))}</span>`) : ""]);
-    return `${this.head("acc_claims")}${this.rows(rows, ["of_col_who", "of_col_what", "of_col_amount", "of_col_state", "of_col_action"])}<p class="note">${ofEsc(this.t("of_claims_rule"))}</p>`;
-  }
   private accAssets(): string {
     const cost = 1200000, residual = 200000, years = 4, per = depreciation(cost, residual, years);
     let left = cost;
@@ -268,49 +242,6 @@ export class OfficeView {
   }
 
   // ---- LynkAcc -------------------------------------------------------------------------------------------------------------
-  private accOverview(): string {
-    const st = statements(CHART, trialBalance(CHART, ENTRIES));
-    const row = (k: string, v: number, strong = false): string => `<tr${strong ? ' class="of-total"' : ""}><td>${ofEsc(this.t(k))}</td><td class="of-num">${ofEsc(this.c.money(v))}</td></tr>`;
-    return `<h1>${ofEsc(this.title("acc_overview"))}</h1>${this.sample()}
-      <h2>${ofEsc(this.t("of_profit_loss"))}</h2><table class="of-table"><tbody>${row("of_income", st.income)}${row("of_fig_cost_of_sales", st.cost_of_sales)}${row("of_gross", st.gross, true)}${row("of_fig_expenses", st.expenses)}${row("of_profit", st.profit, true)}</tbody></table>
-      <h2>${ofEsc(this.t("of_balance_sheet"))}</h2><table class="of-table"><tbody>${row("of_assets", st.assets, true)}${row("of_liabilities", st.liabilities)}${row("of_equity_with_profit", st.equity_with_profit)}</tbody></table>
-      <p class="note">${this.c.chip(st.balanced ? "confirmed" : "failed")} ${ofEsc(this.t(st.balanced ? "of_balanced" : "of_not_balanced"))}</p>`;
-  }
-  private accBills(): string {
-    const chips = ["all", "to_approve", "to_pay"].map((id) => ({ id, label: this.t(`of_filter_${id}`), on: this.billFilter === id }));
-    const shown = this.bills.filter((b) => this.billFilter === "all" || (this.billFilter === "to_approve" ? b.state === "awaiting_approval" : b.state === "approved"))
-      .filter((b) => !this.query || this.name(b.supplier).toLowerCase().includes(this.query.toLowerCase()));
-    const rows = shown.map((b) => {
-      const own = !mayApprove(b.preparer, this.c.user);
-      const next = b.state === "draft" ? "submit" : b.state === "awaiting_approval" ? "approve" : b.state === "approved" ? "pay_all" : "";
-      const btn = next === "approve" && own ? `<span class="of-why">${ofEsc(this.t("of_not_own_bill"))}</span>`
-        : next ? `<button class="${next === "approve" ? "primary" : "secondary"}" data-act="of:bill:${b.id}:${next}">${ofEsc(this.t(next === "submit" ? "of_send_for_approval" : `of_do_${next}`))}</button>` : "";
-      return `<li><span>${ofEsc(this.name(b.supplier))}</span><span class="of-num">${ofEsc(this.c.money(b.total))}</span><span>${ofEsc(this.t(`of_state_${b.state}`))}</span><span>${ofEsc(this.t("of_due_on", { date: b.due }))}</span>${btn}</li>`;
-    }).join("");
-    return `<h1>${ofEsc(this.title("acc_bills"))}</h1>${this.sample()}${listToolbarHtml(this.t, { query: this.query, hint: this.t("of_hint_supplier"), chips, act: "of:billfilter", inputId: "ofSearch" })}
-      ${rows ? `<ul class="rows">${rows}</ul>` : this.empty("of_no_bills", "of_show_all", "of:billfilter:all")}<p class="note">${ofEsc(this.t("of_paid_when_confirmed"))}</p>`;
-  }
-  private accBank(): string {
-    const m = bankMatch(OF_B, this.bank, this.book);
-    const pairs = m.matched.map(([lineId]) => {
-      const line = this.bank.find((x) => x.id === lineId)!, done = this.matched.includes(lineId);
-      return `<li><span>${ofEsc(this.c.money(line.amount))}${line.ref ? ` · ${ofEsc(line.ref)}` : ""}</span><span class="of-tag">${ofEsc(this.t("of_suggestion"))}</span>${done ? this.c.chip("confirmed") : `<button class="primary" data-act="of:match:${lineId}">${ofEsc(this.t("of_confirm_match"))}</button>`}</li>`;
-    }).join("");
-    const left = m.unmatched.map((id: string) => { const line = this.bank.find((x) => x.id === id)!; return `<li><span>${ofEsc(this.c.money(line.amount))}</span><span>${ofEsc(this.t("of_no_match"))}</span></li>`; }).join("");
-    return `<h1>${ofEsc(this.title("acc_bank"))}</h1>${this.sample()}<p class="note">${ofEsc(this.t("of_bank_from_file"))}</p>
-      <h2>${ofEsc(this.t("of_matches"))}</h2>${pairs ? `<ul class="rows">${pairs}</ul>` : this.empty("of_nothing_to_match", "of_import_statement", "of:noop")}
-      <h2>${ofEsc(this.t("of_unmatched"))}</h2>${left ? `<ul class="rows">${left}</ul>` : `<p class="note">${ofEsc(this.t("of_all_matched"))}</p>`}`;
-  }
-  private accClose(): string {
-    const missing = closeMissing(OF_B, this.closed), lock = twoPerson(OF_B, "lock_date", this.c.user, null);
-    return `<h1>${ofEsc(this.title("acc_close"))}</h1>${this.sample()}<ul class="rows">${OF_B.closing.checklist.map((k) => { const done = this.closed.includes(k);
-        return `<li><span>${ofEsc(this.t(`of_close_${k}`))}</span><button class="switch${done ? " on" : ""}" role="switch" aria-checked="${done}" data-act="of:close:${k}">${ofEsc(this.t(done ? "of_done" : "of_to_do"))}</button></li>`; }).join("")}</ul>
-      <p class="${missing.length ? "warn" : "note"}">${ofEsc(missing.length ? this.t("of_still_missing", { n: missing.length }) : this.t("of_ready_to_close"))}</p>
-      <label class="of-field" for="ofLock"><span>${ofEsc(this.t("of_lock_date"))}</span><input id="ofLock" type="date" data-in="of:lock" value="${ofEsc(this.lockDate)}" placeholder="${ofEsc(this.t("of_hint_date"))}"></label>
-      <p class="note">${ofEsc(this.t("of_lock_rule"))}</p>${this.lockAsked ? `<p class="note">${this.c.chip("sent")} ${ofEsc(this.t("of_second_person_asked"))}</p>` : ""}
-      ${saveBarHtml({ label: this.t(lock.needed ? "of_ask_second_person" : "of_lock"), act: "of:lock", disabled: !this.lockDate || missing.length > 0 })}`;
-  }
-
   // ---- LynkInv -------------------------------------------------------------------------------------------------------------
   private owed(v: Inv): number { return v.total - v.paid - (v.credited ?? 0); }
   /** A typed amount in whole minor units, read exactly (enterprise parseAmount; never a float); 0 when it is not an amount. */
@@ -419,7 +350,7 @@ export class OfficeView {
 
   // ---- LynkStat ------------------------------------------------------------------------------------------------------------
   private figures(): Record<string, number> {
-    const st = statements(CHART, trialBalance(CHART, ENTRIES));
+    const st = this.acc.books.report();                                   // LynkStat reads LynkAcc's own books
     return { sales: st.income, cost_of_sales: st.cost_of_sales, expenses: st.expenses, refunds: 0, orders: this.invoices.length, customers: this.people.length,
       invoices_paid: this.invoices.filter((v) => v.state === "paid").length, invoices_open: this.open().length };
   }
@@ -465,15 +396,10 @@ export class OfficeView {
   /** Handles "of:..." acts; returns false for anything else so the host can act on it. */
   act(a: string): boolean {
     if (!a.startsWith("of:")) return false;
+    if (this.acc.act(a)) return true;
     const [, k = "", v = "", w = ""] = a.split(":");
-    if (k === "claim") { const c = this.claims.find((x) => x.id === v); if (c && c.state === "submitted" && mayApprove(c.by, this.c.user)) c.state = "approved"; }
-    else if (k === "billfilter") this.billFilter = v;
-    else if (k === "invfilter") this.invFilter = v;
+    if (k === "invfilter") this.invFilter = v;
     else if (k === "crmfilter") this.crmFilter = v;
-    else if (k === "bill") { const b = this.bills.find((x) => x.id === v); if (b) { if (w === "approve" && !mayApprove(b.preparer, this.c.user)) return true; const to = billMove(OF_B, b.state, w); if (to) b.state = to === "paid" ? "approved" : to; if (to === "paid") this.issuedNote = this.t("of_paid_when_confirmed"); } }
-    else if (k === "match") { if (!this.matched.includes(v)) this.matched.push(v); }
-    else if (k === "close") this.closed = this.closed.includes(v) ? this.closed.filter((x) => x !== v) : [...this.closed, v];
-    else if (k === "lock") this.lockAsked = true;
     else if (k === "inv") { this.record = v; this.tab = "details"; this.crediting = false; this.creditNote = ""; this.cash = ""; this.cashNote = ""; }
     else if (k === "person") { this.record = v; this.tab = "details"; }
     else if (k === "tab") this.tab = v === "more" ? "details" : v;
@@ -506,10 +432,10 @@ export class OfficeView {
   /** Typing in an office field; returns true when it was one. */
   input(key: string, value: string): boolean {
     if (!key.startsWith("of:")) return false;
+    if (this.acc.input(key, value)) return true;
     const [, k = "", f = ""] = key.split(":");
     if (k === "entity") { this.entityKind = value; return true; }
-    if (k === "lock") this.lockDate = value;
-    else if (k === "measure") this.measure = value;
+    if (k === "measure") this.measure = value;
     else if (k === "whatif") (this.whatif as Record<string, string>)[f] = value;
     else if (k === "credit") (this.credit as Record<string, string>)[f] = value;
     else if (k === "cash") this.cash = value;

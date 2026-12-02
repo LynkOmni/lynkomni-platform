@@ -2078,7 +2078,7 @@ function act(a: string): void {
   if (k === "page" && S.view === "hub" && WK_HUB[S.hub]) { WKP = v; WV.reset(); draw(); return; }   // a LynkHR, LynkProject or LynkFiles page inside its hub
   if (k === "wk" && WV.act(a)) { draw(); return; }
   if (k === "page" && S.view === "hub" && OF_HUB[S.hub]) { OFP = v; OV.reset(); draw(); return; }   // an office page inside its hub
-  if (k === "of" && OV.act(a)) { if (a.startsWith("of:go:")) { OFP = a.slice(6); OV.reset(); } draw(); return; }
+  if (k === "of" && OV.act(a)) { if (a.startsWith("of:go:")) { OFP = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) OFP = j; draw(); return; }
   if (namesAct(a, "nmc", "device")) { draw(); return; }   // the owner's choice of how names show on this device
   if (welcomeAct(a, "nmw")) { draw(); return; }           // the first-time welcome card closed: never again on this device
   if (k === "wy") { wyAct(a); return; }

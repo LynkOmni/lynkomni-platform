@@ -36,3 +36,17 @@
   .of-stack .of-num { white-space: normal; }
   .of-stack td > button { max-inline-size: 100%; white-space: normal; }
 }
+/* LynkAcc's working screens (ts/src/accview.ts): figure cards, forms that wrap into columns, journal lines, the trail */
+.acl-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); gap: 8px; }
+.acl-card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; min-block-size: 64px; text-align: start; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-secondary); font: 13px var(--font-body); cursor: pointer; }
+.acl-card strong { font: 700 18px var(--font-heading); color: var(--text-primary); overflow-wrap: anywhere; }
+.acl-card:hover { border-color: var(--border-strong); }
+.acl-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; align-items: end; }
+.acl-form .of-field { max-inline-size: none; }
+.acl-jl { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: end; grid-column: 1 / -1; }
+.acl-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.acl-who { max-inline-size: 320px; }
+.acl-trail li { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.of-check { display: flex; gap: 8px; align-items: center; min-block-size: 44px; }
+.of-check input { inline-size: 20px; block-size: 20px; }
+@media (max-width: 520px) { .acl-jl { grid-template-columns: 1fr; } }
