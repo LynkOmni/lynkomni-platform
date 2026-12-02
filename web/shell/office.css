@@ -74,8 +74,19 @@
 .of-check input { inline-size: 20px; block-size: 20px; }
 @media (max-width: 520px) { .acl-jl { grid-template-columns: 1fr; } }
 /* Editable tables (ts/src/datagrid.ts) and the output buttons (ts/src/outputs.ts). A row with a problem says why right under it. */
+/* An editable grid measures its own space: one row per line across while it fits, small cards (each cell named) only below 440 px. */
+.dg-wrap { container-type: inline-size; inline-size: 100%; }
+.dg { inline-size: 100%; }
 .dg td { vertical-align: top; }
-.dg input, .dg select { inline-size: 100%; min-inline-size: 7em; }
+@container (max-width: 440px) {
+  .dg, .dg tbody, .dg tr, .dg td { display: block; inline-size: 100%; }
+  .dg thead { display: none; }
+  .dg tr { padding: 8px 12px; margin-block-end: 8px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-surface); }
+  .dg td { padding: 6px 0; border-block-end: 1px solid var(--border-subtle); }
+  .dg td:last-child { border-block-end: 0; }
+  .dg td[data-label]::before { content: attr(data-label); display: block; margin-block-end: 2px; color: var(--text-secondary); font: 600 13px var(--font-body); }
+}
+.dg input, .dg select { inline-size: 100%; min-inline-size: 7em; padding-inline: 12px; }
 .dg-bad td { background: var(--status-danger-bg); }
 .dg-why td { color: var(--status-danger-text); font-size: 13px; padding-block-start: 0; }
 .dg-act { inline-size: 1%; white-space: nowrap; }

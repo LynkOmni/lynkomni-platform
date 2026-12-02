@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.152.1 (2026-12-02)
+- Rows line up across (owner report: adding journal lines stacked the boxes in a narrow column on the right with empty space on the left). Every editable grid (journal lines, opening balances, bank lines) now takes the whole width of its form and keeps one row per line, Account, Debit, Credit and Remove side by side, while it fits; only below 440 px of its own space does each row become a small card. One rule on every page (web/shell/layout.css): inside any grid or wrapping row of fields, a table, an editable grid, its paste box and a row of actions take the whole width. The fit guard now fails any table squeezed into one column with empty space beside it, and a new check opens the journal, opening balances and bank lines to prove their rows run across. Number boxes in the grid got their inner spacing back.
+
 ## v0.152.0 (2026-12-02)
 - Send finished results. Any LynkAcc result (statements, the journal, the bank reconciliation, the asset register) can now be sent by email to anyone: the email carries a secure link to the file that ends after a while, and the file is kept in LynkFiles. From the reconcile page a statement can also go as a statement card in the LynkChat conversation with a customer who owes. Offline it waits as queued and goes as soon as the device is online; it shows accepted only when LynkOmni's servers take it. One shared part (ts/src/sendout.ts) so every other service sends the same way. All new words are in 38 languages.
 
