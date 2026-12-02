@@ -143,7 +143,19 @@ export function deliverOutput(d: OutDoc, kind: OutputKind): void {
     f.onload = () => { f.contentWindow?.focus(); f.contentWindow?.print(); setTimeout(() => f.remove(), 60000); };
     return;
   }
-  const file = outputFile(d, kind), blob = new Blob([file.data as BlobPart], { type: file.type }), a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  const file = outputFile(d, kind), blob = new Blob([file.data as BlobPart], { type: file.type });
+  const plain = (): void => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  };
+  // A page shown inside a host that saves files for it (the review viewer the owner opens) hands the file to the host;
+  // the person still confirms there. Anywhere else, the browser's own download.
+  const host = (globalThis as { claude?: { use?: (n: string) => Promise<unknown> } }).claude;
+  if (!host?.use) { plain(); return; }
+  void host.use("downloads").then((dl) => {
+    const save = (dl as { save?: (r: { filename: string; data: Blob }) => Promise<unknown> } | null)?.save;
+    if (!save) { plain(); return; }
+    save({ filename: file.name, data: blob }).catch(() => undefined);   // declined or not possible: nothing is saved and nothing else happens
+  }, plain);
 }

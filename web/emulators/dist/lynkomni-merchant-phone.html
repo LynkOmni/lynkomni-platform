@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-2qhTJ+twUVc5K/AmFaMk3op/oxTpcR0z3/U2S/RE8Ss='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Cwubbdxz3gP/IlgVI8IfV2rX+KnKEWQDJ2+FozfW3lM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -14868,13 +14868,29 @@ function deliverOutput(d, kind) {
         f.onload = () => { f.contentWindow?.focus(); f.contentWindow?.print(); setTimeout(() => f.remove(), 60000); };
         return;
     }
-    const file = outputFile(d, kind), blob = new Blob([file.data], { type: file.type }), a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = file.name;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    const file = outputFile(d, kind), blob = new Blob([file.data], { type: file.type });
+    const plain = () => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = file.name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    };
+    const host = globalThis.claude;
+    if (!host?.use) {
+        plain();
+        return;
+    }
+    void host.use("downloads").then((dl) => {
+        const save = dl?.save;
+        if (!save) {
+            plain();
+            return;
+        }
+        save({ filename: file.name, data: blob }).catch(() => undefined); // declined or not possible: nothing is saved and nothing else happens
+    }, plain);
 }
 
 // ---- ts/src/sendout.js
