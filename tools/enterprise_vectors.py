@@ -43,7 +43,12 @@ def build():
               {"kind": "stock_levels", "header": ["product_ref", "place", "quantity"], "rows": [["P1", "shop", "40"], ["P9", "", "3"], ["P1", "store", "2.5"], ["P1", "", ""]], "known": {"products": ["P1", "P2"]}},
               {"kind": "points", "header": ["member_ref", "points"], "rows": [["M1", "120"], ["M1", "5"], ["M2", "-4"]], "known": {"members": ["M1", "M2"]}},
               {"kind": "bookings", "header": ["ref", "customer_ref", "starts_on", "total"], "rows": [["B1", "C1", "2026-12-01", "45.00"], ["B2", "C7", "2026-02-30", "x"]], "known": {"customers": ["C1"]}},
-              {"kind": "payees", "header": ["ref", "name"], "rows": [["Y1", "Supplier"]]}]
+              {"kind": "payees", "header": ["ref", "name"], "rows": [["Y1", "Supplier"]]},
+              {"kind": "bank_statement", "header": ["date", "amount", "reference", "description", "kind"], "rows": [["2026-12-03", "15000", "B002", "Deposit", "transfer"], ["2026-12-12", "-8500.00", "", "", "other"], ["2026-12-31", "0", "", "", ""], ["x", "", "", "", ""]]},
+              {"kind": "journal_lines", "header": ["journal", "date", "reference", "account", "party", "debit", "credit"], "accounts": ["1020", "2000", "6000"],
+               "rows": [["1", "2026-12-05", "CHQ-298", "2000", "Steelworks", "8500", ""], ["1", "2026-12-05", "CHQ-298", "1020", "", "", "8500"], ["2", "2026-12-12", "PY205", "6000", "", "100", ""], ["2", "2026-12-12", "PY205", "1020", "", "", "90"], ["3", "2026-12-40", "", "9999", "", "5", "5"]]},
+              {"kind": "purchase_orders", "header": ["number", "supplier_ref", "line", "item", "quantity", "unit_price", "ordered_on"], "rows": [["PO-1", "S1", "1", "Steel", "200000", "18.00", "2026-12-01"], ["PO-1", "S1", "2", "Bolts", "1.5", "x", ""]]},
+              {"kind": "goods_received", "header": ["number", "order_number", "line", "item", "quantity", "received_on"], "rows": [["GRN-1", "PO-1", "1", "Steel", "180000", "2026-12-10"], ["GRN-2", "", "", "", "", ""]]}]
     for c in checks:
         c["expect"] = E.check(c["kind"], c["header"], c["rows"], c.get("decimals", 2), "iso", c.get("known"), c.get("accounts"))
     return {"version": 1, "description": "The large-organisation set and Move in (OFFICE UPDATE 66.5, 66.6). core/enterprise.py is the reference.",

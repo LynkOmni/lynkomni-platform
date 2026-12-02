@@ -50,7 +50,7 @@ PERMS = load("permissions.v1.json")
 REGISTER = load("command-policy-register.v22.json")
 CURRENT_VERSION = max(REGISTRIES)                        # the newest version this validator reads
 STATES = load("state-machines.v1.json")
-CHART = load("chart-of-accounts.v3.json")["accounts"]   # JournalPosted names only accounts of the global chart
+CHART = load("chart-of-accounts.v4.json")["accounts"]   # JournalPosted names only accounts of the global chart
 SAMPLE_CURRENCY = load(os.path.join("country-packs", "XX.json"))["currency"]   # the neutral sample pack, never a real country
 
 # ---------------------------------------------------------------- mini JSON Schema

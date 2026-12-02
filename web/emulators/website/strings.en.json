@@ -155,5 +155,6 @@
  "ws_ck_clear_keeps": "Your sign-in, unsent typing and records waiting to be sent stay.",
  "ws_ck_cleared": "Settings cleared on this device: {n}.",
  "seo_title_www-legal-cookies": "LynkOmni: Cookies",
- "seo_desc_www-legal-cookies": "Everything LynkOmni keeps on your device and why, with no tracking."
+ "seo_desc_www-legal-cookies": "Everything LynkOmni keeps on your device and why, with no tracking.",
+ "ws_ck_books": "Your business's books, kept on this device until the cloud has them"
 }

@@ -23,9 +23,9 @@ test("LynkAcc takes a journal from the table and many statement lines at once", 
   v.act("of:acc:save"); assert.equal(v.books.pending.length, 0);
   assert.ok(v.draw("acc_record").includes("acl_why_one_side"));
   v.input("of:acc:grid:jl:0:credit", ""); v.act("of:acc:save"); assert.equal(v.books.pending.length, 1);
-  v.draw("acc_bank"); v.input("of:acc:grid:bl:paste", "2026-12-01\t500.00\tDeposit\n2026-12-02\t-20\tFee"); v.act("of:acc:grid:bl:fill"); v.act("of:acc:banklines");
+  v.draw("acc_bank"); v.input("of:acc:grid:bl:paste", "2026-12-01\t500.00\ttransfer\tDeposit\n2026-12-02\t-20\tother\tFee"); v.act("of:acc:grid:bl:fill"); v.act("of:acc:banklines");
   assert.equal(v.books.bank.length, 2); assert.equal(v.books.bank[1]!.amount, -2000);
-  const doc = v.docFor("acc_reports"); assert.ok(doc.sections.length >= 6 && doc.title === "of_page_acc_reports");
+  const doc = v.docFor("acc_reports"); assert.ok(doc.sections.length >= 6 && doc.title.startsWith("of_page_acc_reports"));
 });
 
 test("a finished result is sent by email or as a statement in a chat, queued while offline", () => {

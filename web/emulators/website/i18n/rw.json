@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "4d7e6049755111530d071e005e3bc29fbe75e9e589522ad3e56769c45baa45a7",
+ "source_sha256": "d9818888d6ca47d7bf09cef250eef26c444ee9aa6d20cdc6989358e3b59d3bf1",
  "texts": {
   "seo_desc_www-home": "LynkOmni ni sisitemu y'imikorere y'ubucuruzi n'ubuzima: POS, kwishyura, ibaruramari, inyemezabuguzi, ububiko, imishahara, gufata imyanya n'abakiriya muri porogaramu imwe. Kuri interineti cyangwa utayiriho.",
   "seo_desc_www-legal-cookies": "Ibyo LynkOmni ibika byose ku gikoresho cyawe n'impamvu, nta gukurikirana.",
@@ -29,6 +29,7 @@
   "ws_calc_title": "{suite} cyangwa buri serivisi ukwayo",
   "ws_choose": "Hitamo {tier}",
   "ws_ck_app_files": "Kibika dosiye za porogaramu kugira ngo ifunguke vuba kandi ikore nta murandasi",
+  "ws_ck_books": "Ibitabo by'ubucuruzi bwawe, bibitswe kuri iki gikoresho kugeza igicu kibibonye",
   "ws_ck_choices": "Amahitamo yawe",
   "ws_ck_choices_about": "Nta cyo gufungura cyangwa kuzimya gihari, kuko LynkOmni ntibika ikintu kitateganyijwe. Ushobora gusiba amahitamo yawe kuri iki gikoresho igihe cyose.",
   "ws_ck_clear": "Siba igenamiterere ryanjye",

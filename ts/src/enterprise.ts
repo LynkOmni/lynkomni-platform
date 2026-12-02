@@ -103,6 +103,7 @@ export function moveInCheck(E: EnterpriseRegister, kind: string, header: readonl
   const get = (r: readonly unknown[], c: string): string => { const i = idx.get(c); return i !== undefined && i < r.length ? String(r[i] ?? "") : ""; };
   let debit = 0, credit = 0, amount = 0;
   const refCol = "ref" in spec ? (spec as { ref: string | null }).ref : ({ chart: "code", customers: "ref", suppliers: "ref", open_invoices: "number", open_bills: "ref", voters: "ref" } as Record<string, string>)[kind];
+  const journals = new Map<string, [number, number]>();
   rows.forEach((r, i) => {
     const n = i + 1;
     for (const c of spec.required) if (get(r, c).trim() === "") errors.push({ row: n, column: c, issue: "required_empty" });
@@ -112,6 +113,7 @@ export function moveInCheck(E: EnterpriseRegister, kind: string, header: readonl
       const v = get(r, c).trim();
       if (!v) continue;
       if (t === "amount") { const a = parseAmount(v, decimals); if (a === null || a < 0) errors.push({ row: n, column: c, issue: "bad_amount" }); }
+      else if (t === "signed_amount") { if (!parseAmount(v, decimals)) errors.push({ row: n, column: c, issue: "bad_amount" }); }   // money in or out: never zero
       else if (t === "whole" && !/^[0-9]{1,12}$/.test(v)) errors.push({ row: n, column: c, issue: "bad_number" });
       else if (t === "date" && parseDate(v, dateFormat) === null) errors.push({ row: n, column: c, issue: "bad_date" });
     }
@@ -120,14 +122,17 @@ export function moveInCheck(E: EnterpriseRegister, kind: string, header: readonl
       if (v && known !== null && k in known && !(known[k] ?? []).includes(v)) errors.push({ row: n, column: c, issue: "unknown_ref" });
     }
     if (kind === "chart" && get(r, "type").trim() && !ACCOUNT_TYPES.includes(get(r, "type"))) errors.push({ row: n, column: "type", issue: "unknown_type" });
-    if (kind === "opening_balances") {
+    if (kind === "opening_balances" || kind === "journal_lines") {
       const acct = get(r, "account").trim();
       if (acct && accounts !== null && !accounts.includes(acct)) errors.push({ row: n, column: "account", issue: "unknown_account" });
       const d = get(r, "debit").trim() ? parseAmount(get(r, "debit"), decimals) : 0;
       const c = get(r, "credit").trim() ? parseAmount(get(r, "credit"), decimals) : 0;
       if (d === null || c === null || d < 0 || c < 0) errors.push({ row: n, column: d === null || (d ?? 0) < 0 ? "debit" : "credit", issue: "bad_amount" });
       else if (Boolean(d) === Boolean(c)) errors.push({ row: n, column: "debit", issue: "one_side_only" });
-      else { debit += d; credit += c; }
+      else {
+        debit += d; credit += c;
+        if (kind === "journal_lines") { const k = get(r, "journal").trim(), j = journals.get(k) ?? [n, 0]; j[1] += d - c; journals.set(k, j); }   // each journal balances on its own
+      }
     }
     for (const c of ["issued_on", "due_on", "received_on"]) if (idx.has(c) && get(r, c).trim() && parseDate(get(r, c), dateFormat) === null) errors.push({ row: n, column: c, issue: "bad_date" });
     if (kind === "open_invoices" || kind === "open_bills") {
@@ -141,5 +146,6 @@ export function moveInCheck(E: EnterpriseRegister, kind: string, header: readonl
   });
   if (kind === "opening_balances") { totals = { debit, credit }; if (debit !== credit) errors.push({ row: 0, column: "", issue: "not_balanced" }); }
   if (kind === "open_invoices" || kind === "open_bills") totals = { amount };
+  if (kind === "journal_lines") { totals = { debit, credit, journals: journals.size }; for (const [row, diff] of journals.values()) if (diff) errors.push({ row, column: "journal", issue: "not_balanced" }); }
   return { ok: !errors.length, count: rows.length, errors, totals };
 }

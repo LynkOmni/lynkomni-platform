@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "4d7e6049755111530d071e005e3bc29fbe75e9e589522ad3e56769c45baa45a7",
+ "source_sha256": "d9818888d6ca47d7bf09cef250eef26c444ee9aa6d20cdc6989358e3b59d3bf1",
  "texts": {
   "seo_desc_www-home": "LynkOmni ni mfumo wa uendeshaji wa biashara na maisha: POS, malipo, uhasibu, ankara, bidhaa, mishahara, uhifadhi na wateja katika programu moja. Mtandaoni au nje ya mtandao.",
   "seo_desc_www-legal-cookies": "Kila kitu LynkOmni inachohifadhi kwenye kifaa chako na sababu, bila ufuatiliaji.",
@@ -29,6 +29,7 @@
   "ws_calc_title": "{suite} au kila huduma peke yake",
   "ws_choose": "Chagua {tier}",
   "ws_ck_app_files": "Kinahifadhi faili za programu ili ifunguke haraka na ifanye kazi nje ya mtandao",
+  "ws_ck_books": "Vitabu vya biashara yako, vimehifadhiwa kwenye kifaa hiki hadi wingu livipate",
   "ws_ck_choices": "Chaguo zako",
   "ws_ck_choices_about": "Hakuna cha kuwasha au kuzima, kwa sababu LynkOmni haihifadhi chochote kisicho lazima. Unaweza kufuta chaguo zako mwenyewe kwenye kifaa hiki wakati wowote.",
   "ws_ck_clear": "Futa mipangilio yangu",

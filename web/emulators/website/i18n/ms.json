@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "4d7e6049755111530d071e005e3bc29fbe75e9e589522ad3e56769c45baa45a7",
+ "source_sha256": "d9818888d6ca47d7bf09cef250eef26c444ee9aa6d20cdc6989358e3b59d3bf1",
  "texts": {
   "seo_desc_www-home": "LynkOmni ialah sistem pengendalian untuk perniagaan dan kehidupan: POS, pembayaran, perakaunan, invois, inventori, gaji, tempahan dan pelanggan dalam satu aplikasi. Dalam talian atau luar talian.",
   "seo_desc_www-legal-cookies": "Semua yang disimpan LynkOmni pada peranti anda dan sebabnya, tanpa penjejakan.",
@@ -29,6 +29,7 @@
   "ws_calc_title": "{suite} atau setiap perkhidmatan secara berasingan",
   "ws_choose": "Pilih {tier}",
   "ws_ck_app_files": "Menyimpan fail aplikasi supaya cepat dibuka dan berfungsi luar talian",
+  "ws_ck_books": "Buku akaun perniagaan anda, disimpan pada peranti ini sehingga awan menerimanya",
   "ws_ck_choices": "Pilihan anda",
   "ws_ck_choices_about": "Tiada apa untuk dihidupkan atau dimatikan, kerana LynkOmni tidak menyimpan sebarang pilihan tambahan. Anda boleh mengosongkan pilihan sendiri pada peranti ini pada bila masa.",
   "ws_ck_clear": "Kosongkan tetapan saya",

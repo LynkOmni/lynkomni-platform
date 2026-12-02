@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "4d7e6049755111530d071e005e3bc29fbe75e9e589522ad3e56769c45baa45a7",
+ "source_sha256": "d9818888d6ca47d7bf09cef250eef26c444ee9aa6d20cdc6989358e3b59d3bf1",
  "texts": {
   "seo_desc_www-home": "LynkOmni 是面向商業與生活的作業系統：POS、支付、會計、開票、庫存、薪資、預約與客戶，盡在一個應用程式。線上或離線皆可。",
   "seo_desc_www-legal-cookies": "LynkOmni 在你裝置上保存的全部內容及原因，不做任何追蹤。",
@@ -29,6 +29,7 @@
   "ws_calc_title": "{suite} 還是逐項購買",
   "ws_choose": "選擇{tier}",
   "ws_ck_app_files": "保存應用程式檔案，讓它開啟更快並可離線使用",
+  "ws_ck_books": "您企業的帳簿，在雲端收到之前保存在此裝置上",
   "ws_ck_choices": "你的選擇",
   "ws_ck_choices_about": "沒有需要開啟或關閉的內容，因為 LynkOmni 不保存任何可選內容。你可以隨時清除自己在這台裝置上的選擇。",
   "ws_ck_clear": "清除我的設定",

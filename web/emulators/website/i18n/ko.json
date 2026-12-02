@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "4d7e6049755111530d071e005e3bc29fbe75e9e589522ad3e56769c45baa45a7",
+ "source_sha256": "d9818888d6ca47d7bf09cef250eef26c444ee9aa6d20cdc6989358e3b59d3bf1",
  "texts": {
   "seo_desc_www-home": "LynkOmni는 비즈니스와 생활을 위한 운영 체제입니다: POS, 결제, 회계, 청구, 재고, 급여, 예약, 고객을 하나의 앱에서. 온라인이든 오프라인이든.",
   "seo_desc_www-legal-cookies": "LynkOmni가 기기에 저장하는 모든 것과 그 이유, 추적은 전혀 없습니다.",
@@ -29,6 +29,7 @@
   "ws_calc_title": "{suite} 또는 각 서비스 따로",
   "ws_choose": "{tier} 선택",
   "ws_ck_app_files": "앱 파일을 보관해 빨리 열리고 오프라인에서도 작동",
+  "ws_ck_books": "사업체의 장부, 클라우드가 받을 때까지 이 기기에 보관됨",
   "ws_ck_choices": "내 선택",
   "ws_ck_choices_about": "LynkOmni는 선택 사항을 저장하지 않으므로 켜거나 끌 것이 없습니다. 이 기기에서 내 선택은 언제든 지울 수 있습니다.",
   "ws_ck_clear": "내 설정 지우기",

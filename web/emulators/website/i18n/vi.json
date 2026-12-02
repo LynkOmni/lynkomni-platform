@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "4d7e6049755111530d071e005e3bc29fbe75e9e589522ad3e56769c45baa45a7",
+ "source_sha256": "d9818888d6ca47d7bf09cef250eef26c444ee9aa6d20cdc6989358e3b59d3bf1",
  "texts": {
   "seo_desc_www-home": "LynkOmni là hệ điều hành cho kinh doanh và cuộc sống: POS, thanh toán, kế toán, hóa đơn, kho hàng, lương, đặt chỗ và khách hàng trong một ứng dụng. Trực tuyến hoặc ngoại tuyến.",
   "seo_desc_www-legal-cookies": "Mọi thứ LynkOmni lưu trên thiết bị của bạn và lý do, không hề theo dõi.",
@@ -29,6 +29,7 @@
   "ws_calc_title": "{suite} hay từng dịch vụ riêng",
   "ws_choose": "Chọn {tier}",
   "ws_ck_app_files": "Giữ tệp của ứng dụng để mở nhanh và chạy khi không có mạng",
+  "ws_ck_books": "Sổ sách của doanh nghiệp bạn, lưu trên thiết bị này cho đến khi đám mây nhận được",
   "ws_ck_choices": "Lựa chọn của bạn",
   "ws_ck_choices_about": "Không có gì để bật hay tắt, vì LynkOmni không lưu gì tùy chọn. Bạn có thể xóa lựa chọn của riêng mình trên thiết bị này bất cứ lúc nào.",
   "ws_ck_clear": "Xóa cài đặt của tôi",

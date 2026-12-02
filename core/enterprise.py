@@ -156,6 +156,7 @@ def check(kind, header, rows, decimals=2, date_format="iso", known=None, account
     idx = {c: i for i, c in enumerate(header)}
     get = lambda r, c: (r[idx[c]] if c in idx and idx[c] < len(r) else "")
     debit = credit = amount = 0
+    journals = {}
     ref_col = spec["ref"] if "ref" in spec else {"chart": "code", "customers": "ref", "suppliers": "ref", "open_invoices": "number", "open_bills": "ref", "voters": "ref"}.get(kind)
     for n, r in enumerate(rows, 1):
         for c in spec["required"]:
@@ -174,6 +175,8 @@ def check(kind, header, rows, decimals=2, date_format="iso", known=None, account
                 continue
             if t == "amount" and (parse_amount(v, decimals) is None or parse_amount(v, decimals) < 0):
                 errors.append({"row": n, "column": c, "issue": "bad_amount"})
+            elif t == "signed_amount" and not parse_amount(v, decimals):     # money in or out (a statement line): never zero
+                errors.append({"row": n, "column": c, "issue": "bad_amount"})
             elif t == "whole" and not re.fullmatch(r"[0-9]{1,12}", v):
                 errors.append({"row": n, "column": c, "issue": "bad_number"})
             elif t == "date" and parse_date(v, date_format) is None:
@@ -184,7 +187,7 @@ def check(kind, header, rows, decimals=2, date_format="iso", known=None, account
                 errors.append({"row": n, "column": c, "issue": "unknown_ref"})
         if kind == "chart" and str(get(r, "type")).strip() and get(r, "type") not in TYPES:
             errors.append({"row": n, "column": "type", "issue": "unknown_type"})
-        if kind == "opening_balances":
+        if kind in ("opening_balances", "journal_lines"):
             acct = str(get(r, "account")).strip()
             if acct and accounts is not None and acct not in accounts:
                 errors.append({"row": n, "column": "account", "issue": "unknown_account"})
@@ -196,6 +199,9 @@ def check(kind, header, rows, decimals=2, date_format="iso", known=None, account
                 errors.append({"row": n, "column": "debit", "issue": "one_side_only"})
             else:
                 debit += d; credit += c
+                if kind == "journal_lines":                            # each journal in the file balances on its own
+                    j = journals.setdefault(str(get(r, "journal")).strip(), [n, 0])
+                    j[1] += d - c
         for c in ("issued_on", "due_on", "received_on"):
             if c in idx and str(get(r, c)).strip() and parse_date(get(r, c), date_format) is None:
                 errors.append({"row": n, "column": c, "issue": "bad_date"})
@@ -216,4 +222,9 @@ def check(kind, header, rows, decimals=2, date_format="iso", known=None, account
             errors.append({"row": 0, "column": "", "issue": "not_balanced"})
     if kind in ("open_invoices", "open_bills"):
         totals = {"amount": amount}
+    if kind == "journal_lines":
+        totals = {"debit": debit, "credit": credit, "journals": len(journals)}
+        for j, (row, diff) in journals.items():
+            if diff:
+                errors.append({"row": row, "column": "journal", "issue": "not_balanced"})
     return {"ok": not errors, "count": len(rows), "errors": errors, "totals": totals}

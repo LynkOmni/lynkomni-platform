@@ -56,6 +56,17 @@ def build():
     lines = [{"id": "l1", "amount": 25000, "day": 5, "ref": "PAY LOINV-7KX2 thanks"}, {"id": "l2", "amount": 25000, "day": 6, "ref": ""},
              {"id": "l3", "amount": 1000, "day": 30, "ref": "fee"}, {"id": "l4", "amount": 25000, "day": 40, "ref": ""}]
     items = [{"id": "i1", "amount": 25000, "day": 6, "ref": ""}, {"id": "i2", "amount": 25000, "day": 3, "ref": "LOINV-7KX2"}, {"id": "i3", "amount": 1000, "day": 34, "ref": ""}]
+    bank_cases = [   # a cheque cleared 15 days later, a reference linked once, a deposit of three receipts, one payment shown as two lines
+        ([{"id": "c1", "amount": -680000, "day": 20, "ref": "CHQ 301", "kind": "cheque"}, {"id": "c2", "amount": -50000, "day": 20, "ref": "", "kind": "cheque"},
+          {"id": "c3", "amount": -50000, "day": 40, "ref": "", "kind": "transfer"}, {"id": "c4", "amount": 900000, "day": 10, "ref": "B002", "kind": "transfer"},
+          {"id": "c5", "amount": 450000, "day": 12, "ref": "DEP 7", "kind": "transfer"}, {"id": "c6", "amount": -100000, "day": 14, "ref": "", "kind": "transfer"},
+          {"id": "c7", "amount": -60000, "day": 15, "ref": "", "kind": "transfer"}],
+         [{"id": "e1", "amount": -680000, "day": 5, "ref": "CHQ-301"}, {"id": "e2", "amount": -50000, "day": 5, "ref": ""}, {"id": "e3", "amount": -50000, "day": 30, "ref": ""},
+          {"id": "e4", "amount": 900000, "day": 9, "ref": "RC101"}, {"id": "e5", "amount": 200000, "day": 11, "ref": "RC102"}, {"id": "e6", "amount": 150000, "day": 11, "ref": "RC103"},
+          {"id": "e7", "amount": 100000, "day": 12, "ref": "RC104"}, {"id": "e8", "amount": -160000, "day": 14, "ref": "PY9"}],
+         None, [{"bank": "B002", "book": "RC101"}]),
+        ([{"id": "d1", "amount": 1000, "day": 1, "ref": "", "kind": "cheque"}], [{"id": "f1", "amount": 1000, "day": 20, "ref": ""}], {"cheque": 10, "other": 3}, []),
+    ]
     ents = entries()
     tb = AC.trial_balance([{"lines": [tuple(l) for l in e["lines"]]} for e in ents])
     open_items = [{"id": "a", "foreign_minor": 10000, "booked_minor": 1300000, "side": "owed_to_us"}, {"id": "b", "foreign_minor": 5000, "booked_minor": 640000, "side": "we_owe"},
@@ -84,6 +95,27 @@ def build():
             "two_person": [{"k": k, "p": p, "a": a, "expect": B.two_person(k, p, a)} for k in ("manual_journal", "write_off", "bill") for p, a in (("u1", "u1"), ("u1", "u2"), ("u1", None))],
             "close": [{"done": d, "expect": B.close_missing(d)} for d in ([], ["bank_matched", "tax_reviewed"], list(B.BOOKS["closing"]["checklist"]))],
             "bank": {"lines": lines, "items": items, "expect": B.bank_match(lines, items)},
+            "bank_more": [{"lines": bl, "items": bi, "windows": w, "links": lk, "expect": B.bank_match(bl, bi, None, w, lk), "groups": B.bank_groups(bl, bi, w)} for bl, bi, w, lk in bank_cases],
+            "match_lines": [{"po": po_, "rec": rc_, "bill": bl_, "tol": t_, "expect": B.match_lines(po_, rc_, bl_, t_)} for po_, rc_, bl_, t_ in (
+                ([{"sku": "S", "qty": 200000, "price_minor": 1800}, {"sku": "B", "qty": 50000, "price_minor": 12000}], [{"sku": "S", "qty": 180000}, {"sku": "B", "qty": 50000}],
+                 [{"sku": "S", "qty": 200000, "price_minor": 1800}, {"sku": "B", "qty": 50000, "price_minor": 12600}, {"sku": "X", "qty": 1000, "price_minor": 5}], 200),
+                ([{"sku": "B", "qty": 50000, "price_minor": 12000}], [], [{"sku": "B", "qty": 50000, "price_minor": 12200}], 200),
+                ([{"sku": "B", "qty": 3, "price_minor": 333}], [{"sku": "B", "qty": 3}], [{"sku": "B", "qty": 3, "price_minor": 333}], 0))],
+            "bill_duplicate": [{"bill": b_, "existing": e_, "expect": B.bill_duplicate(b_, e_)} for b_, e_ in (
+                ({"supplier": "Acme", "number": "inv-778", "total": 200000, "date": "2026-12-31"}, [{"supplier": "ACME ", "number": "INV-778", "total": 1, "date": "2026-12-01"}]),
+                ({"supplier": "Acme", "number": "INV-779", "total": 200000, "date": "2026-12-31"}, [{"supplier": "Acme", "number": "INV-778", "total": 200000, "date": "2026-12-31"}]),
+                ({"supplier": "Acme", "number": "INV-780", "total": 5, "date": "2026-12-31"}, [{"supplier": "Other", "number": "INV-780", "total": 5, "date": "2026-12-31"}]))],
+            "due_date": {f"{d}|{n}": B.due_date(d, n) for d, n in (("2026-12-31", 30), ("2026-12-31", 60), ("2024-02-01", 28), ("2026-01-31", 0))},
+            "expected_loss": [{"b": b_, "r": r_, "expect": B.expected_loss(b_, r_)} for b_, r_ in (([2500000, 4650000, 0, 0, 0], None), ([3333, 1, 999, 50, 7], [150, 250, 500, 1000, 5000]))],
+            "refs": [{"a": a, "b": b, "links": lk, "expect": B.refs_match(a, b, lk)} for a, b, lk in (("CHQ 301", "CHQ-301", []), ("CHQ 302", "CHQ-301", []), ("B002", "RC101", []), ("b002", "RC101", [{"bank": "B002", "book": "rc101"}]),
+                     ("TRF FROM GLOBALTECH", "RC104", []), ("", "X1", []), ("DEP ٣٠١", "٣٠١", []), ("Invoice 12", "invoice-12", []))],
+            "reconcile": [{"o": o, "c": c, "l": l, "b": b, "open": op, "nib": n, "expect": B.reconcile(o, c, l, b, op, n)} for o, c, l, b, op, n in (
+                (12000000, 13421000, [1500000, -2500, 31000, -150000, -120000, -15000, 3400000, -1200000], 13991000, [1250000, -680000], []),
+                (11065000, 13421000, [2356000], 13991000, [-365000], []), (0, 100, [100], 50, [], [50]), (500, 400, [-50], 450, [], []))],
+            "duplicates": [{"line": ln, "existing": ex, "expect": B.is_duplicate_line(ln, ex)} for ln, ex in (
+                ({"date": "2026-12-03", "amount": 1500000, "ref": "B001"}, [{"date": "2026-12-03", "amount": 1500000, "ref": " b001 "}]),
+                ({"date": "2026-12-03", "amount": 1500000, "ref": "B001"}, [{"date": "2026-12-04", "amount": 1500000, "ref": "B001"}]),
+                ({"date": "2026-12-03", "amount": -15000, "ref": ""}, [{"date": "2026-12-03", "amount": -15000}]))],
             "entries": ents, "tb": tb, "statements": B.statements(tb), "year_end": B.year_end_lines(tb),
             "cash_flow": B.cash_flow(ents), "equity": B.equity_changes(0, [{"lines": [tuple(l) for l in e["lines"]]} for e in ents]),
             "revalue": [{"items": open_items, "num": n, "den": d, "expect": B.revalue(open_items, n, d)} for n, d in ((130, 1), (1281, 10), (127, 1))],
@@ -93,13 +125,31 @@ def build():
             "budget": [{"b": b, "a": a, "expect": B.budget_vs_actual(b, a)} for b, a in (({"sales": 100000, "travel": 0}, {"sales": 87500, "rent": 3000}), ({}, {}))],
             "funds": [{"f": f, "p": p, "expect": B.fund_spend_ok(f, p)} for f in ({"restricted": True, "purpose": "school_meals"}, {"restricted": False}) for p in ("school_meals", "rent")],
             "dims": [{"d": d, "expect": B.dims_ok(d)} for d in ({}, {"project": "p1", "fund": "f1"}, {"colour": "red"})],
+            "dep_months": [{"f": f, "u": u, "day": d, "expect": B.dep_months(f, u, d)} for f, u in (("2026-12-15", "2026-12-31"), ("2026-12-16", "2026-12-31"), ("2024-03-10", "2026-11-30"), ("2026-12-01", "2026-11-30")) for d in (15, 1)],
+            "add_months": {f"{d}|{n}": B.add_months(d, n) for d, n in (("2026-01-31", 1), ("2024-02-29", 12), ("2026-12-15", 60), ("2026-03-31", -1))},
+            "depreciation_to": [{"a": a_, "u": u_, "conv": cv, "expect": B.depreciation_to(a_, u_, cv)} for a_ in (
+                {"from": "2026-12-15", "base": 60000, "residual": 0, "months": 60, "method": "straight_line", "rate_bp": 0},
+                {"from": "2024-03-10", "base": 6000000, "residual": 0, "months": 60, "method": "straight_line", "rate_bp": 0},
+                {"from": "2026-01-01", "base": 1000001, "residual": 1000, "months": 36, "method": "reducing_balance", "rate_bp": 4000},
+                {"from": "2026-12-20", "base": 50000, "residual": 50000, "months": 24, "method": "straight_line", "rate_bp": 0})
+                for u_ in ("2026-11-30", "2026-12-31", "2028-06-30", "2040-01-01") for cv in (None, {"kind": "days"})],
+            "tb_sides": [B.tb_sides(t_) for t_ in ({"1020": 100000, "3000": 100000}, {"1020": 1000000, "3000": 1100000}, {"1510": 5000, "1500": 9000, "3000": 4000}, {"1020": -500, "2000": -500})],
+            "consolidate_group": [{"in": cg, "expect": B.consolidate_group(**cg)} for cg in (
+                {"entities": [{"id": "H", "parent": True, "tb": {"1550": 400000, "1600": 12000, "1020": 100000, "3000": 500000, "4000": 12000}},
+                              {"id": "S", "own_bp": 8000, "tb": {"1020": 300000, "2700": 10000, "3000": 200000, "3100": 50000, "4000": 100000, "5000": 60000},
+                               "acq": {"cost": 400000, "equity": {"3000": 200000, "3100": 30000}, "fva": 20000, "nci_method": "proportionate"}}],
+                 "trade": [{"seller": "H", "buyer": "S", "amount": 12000, "income": "4000", "cost": "5000"}], "balances": [{"owed_by": "S", "owed_to": "H", "amount": 10000}],
+                 "in_transit": [{"from": "S", "to": "H", "amount": 2000, "verified": False}], "unrealised": [{"seller": "S", "holder": "H", "amount": 3000}]},
+                {"entities": [{"id": "P", "parent": True, "tb": {"1020": 1000000, "3000": 1100000}}, {"id": "M", "own_bp": 8000, "tb": {"1020": 590000, "2000": 190000, "3000": 200000, "3100": 50000, "4000": 250000}},
+                              {"id": "D", "own_bp": 10000, "tb": {"1020": 1, "3000": 1}, "acq": {"cost": 0, "equity": {"3000": 1}, "nci_method": "fair_value", "nci_fair": 0}}],
+                 "trade": [], "balances": [], "in_transit": [{"from": "P", "to": "M", "amount": 500, "verified": True}], "unrealised": []})],
             "tools": {k: B.entity_tools(k) for k in ("household", "nonprofit", "school", "public_body", "cooperative", "spaceship")}}
 
 
 def ts_source():
     reg = json.dumps(B.BOOKS, ensure_ascii=False, separators=(",", ":"))
     chart = json.dumps(AC.ACCOUNTS, ensure_ascii=False, separators=(",", ":"))
-    return ("// GENERATED by tools/books_vectors.py from catalog/books.v1.json and contract/chart-of-accounts.v3.json. Do not edit by hand.\n"
+    return ("// GENERATED by tools/books_vectors.py from catalog/books.v1.json and contract/chart-of-accounts.v4.json. Do not edit by hand.\n"
             "import type { BooksRegister, Account } from \"./books.js\";\n"
             f"export const BOOKS = {reg} as unknown as BooksRegister;\n"
             f"export const CHART = {chart} as Record<string, Account>;\n")

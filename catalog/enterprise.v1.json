@@ -821,30 +821,171 @@
     "types": {}
    },
    "staff": {
-    "columns": ["ref", "name", "worker_kind", "start_on", "role", "department", "manager_ref", "salary"],
-    "required": ["ref", "name", "worker_kind", "start_on"],
+    "columns": [
+     "ref",
+     "name",
+     "worker_kind",
+     "start_on",
+     "role",
+     "department",
+     "manager_ref",
+     "salary"
+    ],
+    "required": [
+     "ref",
+     "name",
+     "worker_kind",
+     "start_on"
+    ],
     "ref": "ref",
-    "types": {"start_on": "date", "salary": "amount"},
-    "known": {"manager_ref": "staff"}
+    "types": {
+     "start_on": "date",
+     "salary": "amount"
+    },
+    "known": {
+     "manager_ref": "staff"
+    }
    },
    "leave_balances": {
-    "columns": ["staff_ref", "kind", "half_days"],
-    "required": ["staff_ref", "kind", "half_days"],
-    "types": {"half_days": "whole"},
-    "known": {"staff_ref": "staff"}
+    "columns": [
+     "staff_ref",
+     "kind",
+     "half_days"
+    ],
+    "required": [
+     "staff_ref",
+     "kind",
+     "half_days"
+    ],
+    "types": {
+     "half_days": "whole"
+    },
+    "known": {
+     "staff_ref": "staff"
+    }
    },
    "projects": {
-    "columns": ["ref", "name", "method", "starts_on", "budget"],
-    "required": ["ref", "name"],
+    "columns": [
+     "ref",
+     "name",
+     "method",
+     "starts_on",
+     "budget"
+    ],
+    "required": [
+     "ref",
+     "name"
+    ],
     "ref": "ref",
-    "types": {"starts_on": "date", "budget": "amount"}
+    "types": {
+     "starts_on": "date",
+     "budget": "amount"
+    }
    },
    "tasks": {
-    "columns": ["ref", "project_ref", "title", "state", "due_on", "owner"],
-    "required": ["ref", "project_ref", "title"],
+    "columns": [
+     "ref",
+     "project_ref",
+     "title",
+     "state",
+     "due_on",
+     "owner"
+    ],
+    "required": [
+     "ref",
+     "project_ref",
+     "title"
+    ],
     "ref": "ref",
-    "types": {"due_on": "date"},
-    "known": {"project_ref": "projects"}
+    "types": {
+     "due_on": "date"
+    },
+    "known": {
+     "project_ref": "projects"
+    }
+   },
+   "bank_statement": {
+    "columns": [
+     "date",
+     "amount",
+     "reference",
+     "description",
+     "kind"
+    ],
+    "required": [
+     "date",
+     "amount"
+    ],
+    "ref": null,
+    "types": {
+     "date": "date",
+     "amount": "signed_amount"
+    }
+   },
+   "journal_lines": {
+    "columns": [
+     "journal",
+     "date",
+     "reference",
+     "account",
+     "party",
+     "debit",
+     "credit"
+    ],
+    "required": [
+     "journal",
+     "date",
+     "account"
+    ],
+    "ref": null,
+    "types": {
+     "date": "date"
+    }
+   },
+   "purchase_orders": {
+    "columns": [
+     "number",
+     "supplier_ref",
+     "line",
+     "item",
+     "quantity",
+     "unit_price",
+     "ordered_on"
+    ],
+    "required": [
+     "number",
+     "supplier_ref",
+     "item",
+     "quantity",
+     "unit_price"
+    ],
+    "ref": null,
+    "types": {
+     "quantity": "whole",
+     "unit_price": "amount",
+     "ordered_on": "date"
+    }
+   },
+   "goods_received": {
+    "columns": [
+     "number",
+     "order_number",
+     "line",
+     "item",
+     "quantity",
+     "received_on"
+    ],
+    "required": [
+     "number",
+     "order_number",
+     "item",
+     "quantity"
+    ],
+    "ref": null,
+    "types": {
+     "quantity": "whole",
+     "received_on": "date"
+    }
    }
   },
   "date_formats": [
