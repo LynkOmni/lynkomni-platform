@@ -16,19 +16,31 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc") assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
-test("the person who entered a bill never approves it", () => {
-  const amina = view("manager", "u-amina");
-  assert.ok(amina.draw("lynkacc", "acc_bills").includes(EN["of_not_own_bill"]!));
-  amina.act("of:bill:b1:approve");
-  assert.equal(amina.bills.find((b) => b.id === "b1")!.state, "awaiting_approval");
-  const owner = view();
-  owner.act("of:bill:b1:approve");
-  assert.equal(owner.bills.find((b) => b.id === "b1")!.state, "approved");
-  owner.act("of:bill:b2:pay_all");
-  assert.equal(owner.bills.find((b) => b.id === "b2")!.state, "approved", "a payment counts only when the provider confirms");
+test("LynkAcc starts with empty books and every figure comes from entries made through its forms", () => {
+  const v = view();
+  assert.ok(v.draw("lynkacc", "acc_overview").includes(EN["acl_empty"]!));
+  v.act("of:acc:kind:sale"); v.input("of:acc:amount", "1,250.50"); v.input("of:acc:tax", "0"); v.input("of:acc:way", "cash"); v.act("of:acc:save");
+  assert.equal(v.acc.books.balance("1000"), 125050);
+  assert.ok(v.draw("lynkacc", "acc_overview").includes(EN["acl_cash"]!));
+  v.act("of:acc:sample");
+  const html = v.draw("lynkacc", "acc_bills");
+  assert.ok(html.includes(EN["of_sample_note"]!), "a loaded sample is labelled Sample");
+});
+test("the person who entered a bill never approves it, on the working screens", () => {
+  const v = view();
+  v.input("of:acc:who", "u-amina");
+  v.act("of:acc:new:bill"); assert.equal(v.takeJump(), "acc_record");
+  v.input("of:acc:supplier", "Paper shop"); v.input("of:acc:amount", "300"); v.input("of:acc:tax", "0"); v.act("of:acc:save");
+  const bill = v.acc.books.bills[0]!;
+  assert.ok(v.draw("lynkacc", "acc_bills").includes(EN["acl_why_own"]!));
+  v.act(`of:acc:approvebill:${bill.id}`);
+  assert.equal(bill.state, "awaiting_approval");
+  v.input("of:acc:who", "u-jean"); v.act(`of:acc:approvebill:${bill.id}`);
+  assert.equal(bill.state, "approved");
+  assert.equal(v.acc.books.summary().owed_to_suppliers, 30000);
 });
 test("a credit note never exceeds what is still owed and needs a reason", () => {
   const v = view();

@@ -273,7 +273,7 @@ function act(a: string): void {
   if (a === "launcher") { S.launcher = !S.launcher; draw(); return; }
   if (k === "office") { S.office = v; OV.reset(); draw(); return; }
   if (WV.act(a)) { draw(); return; }
-  if (OV.act(a)) { if (k === "of" && a.startsWith("of:go:")) { S.office = a.slice(6); OV.reset(); } draw(); return; }
+  if (OV.act(a)) { if (k === "of" && a.startsWith("of:go:")) { S.office = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) S.office = j; draw(); return; }
   if (k === "place") { S.launcher = false; S.office = ""; OV.reset(); const page = (Object.keys(PATH) as Page[]).find((p) => appOf(v) === `app.lynkomni.com${PATH[p]}` || (v === "lynkpos" && p === "sales")); if (page) { S.place = ""; S.page = page; } else S.place = v; draw(); return; }
   if (k === "go") { S.place = ""; S.page = PAGES.includes(v as Page) ? (v as Page) : "today"; S.why = ""; S.notice = ""; }
   if (k === "newsale") S.notice = t("needs_registered_device");
