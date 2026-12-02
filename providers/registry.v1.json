@@ -3793,6 +3793,15 @@
    ],
    "done_when": "Every picture is scanned on LynkOmni's own servers before anyone else sees it, keeps no copy outside LynkOmni, never recognises a face, and holds anything doubtful for a person.",
    "blocks_note": "showing real users' pictures to others"
+  },
+  {
+   "id": "pdf_renderer",
+   "name": "LynkOmni's own PDF renderer for documents sent by email or chat",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "On a device a finished result becomes a PDF through the print window's Save as PDF (ts/src/outputs.ts toPrintHtml), with the registered fonts of every script; a PDF attached to an email or a chat is made on LynkOmni's own servers from the same page, which run in production only.",
+   "placeholders": [],
+   "done_when": "The cloud renders toPrintHtml to a PDF with the registered fonts of every script and right-to-left pages, for attachments sent through the message system."
   }
  ],
  "user_actions": [

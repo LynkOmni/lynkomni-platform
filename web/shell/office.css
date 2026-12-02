@@ -73,3 +73,12 @@
 .of-check { display: flex; gap: 8px; align-items: center; min-block-size: 44px; }
 .of-check input { inline-size: 20px; block-size: 20px; }
 @media (max-width: 520px) { .acl-jl { grid-template-columns: 1fr; } }
+/* Editable tables (ts/src/datagrid.ts) and the output buttons (ts/src/outputs.ts). A row with a problem says why right under it. */
+.dg td { vertical-align: top; }
+.dg input, .dg select { inline-size: 100%; min-inline-size: 7em; }
+.dg-bad td { background: var(--status-danger-bg); }
+.dg-why td { color: var(--status-danger-text); font-size: 13px; padding-block-start: 0; }
+.dg-act { inline-size: 1%; white-space: nowrap; }
+.dg-paste summary { cursor: pointer; color: var(--brand-ink); font-weight: 600; min-block-size: 44px; display: flex; align-items: center; }
+.dg-paste textarea { inline-size: 100%; }
+.out-row .out-label { color: var(--text-secondary); font-size: 13px; inline-size: 100%; }
