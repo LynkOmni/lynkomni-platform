@@ -1,0 +1,289 @@
+{
+ "version": 1,
+ "agreed": "2026-12-02",
+ "rule": "Owner, 2026-12-02: add this across the entire LynkOmni ecosystem where applicable; there should be different ways to make work faster across every service. Every service has every way below unless a written reason says it does not apply; a way is claimed built only where its code exists, the rest arrive with the service's real-use change.",
+ "ways": [
+  {
+   "id": "several_at_once",
+   "what": "Add several records at once in an editable table instead of one per Save; one Save adds every good row and keeps each problem row with its reason",
+   "part": "ts/src/datagrid.ts DataGrid"
+  },
+  {
+   "id": "paste",
+   "what": "Paste rows copied from a spreadsheet straight into that table",
+   "part": "ts/src/datagrid.ts DataGrid paste"
+  },
+  {
+   "id": "import_file",
+   "what": "Bring in a whole file (spreadsheet, CSV, another app's export) with column matching and a check report before anything joins",
+   "part": "ts/src/enterprise.ts moveInCheck (Move in), LynkFiles"
+  },
+  {
+   "id": "arrives_by_itself",
+   "what": "Data from other LynkOmni services and connected apps arrives by itself, so nobody types it twice",
+   "part": "catalog/connections.v1.json, catalog/apis.v1.json"
+  },
+  {
+   "id": "remembered_choices",
+   "what": "A form keeps the person's last choices (date, payment way, account, place) for the next entry",
+   "part": "the service's own form"
+  },
+  {
+   "id": "copy_last",
+   "what": "Copy an earlier record as the start of a new one",
+   "part": "the service's own form"
+  },
+  {
+   "id": "templates_repeat",
+   "what": "Saved templates and repeating entries on a schedule, each still confirmed where the rules say so",
+   "part": "catalog/automations.v1.json (LynkFlow)"
+  },
+  {
+   "id": "bulk_actions",
+   "what": "Select many records in a list and act on them at once (approve, send, mark, export)",
+   "part": "ts/src/pagekit.ts list toolbar"
+  },
+  {
+   "id": "quick_create",
+   "what": "Create the most common record from anywhere in one tap",
+   "part": "catalog/navigation.v1.json quick_create, ts/src/appshell.ts"
+  },
+  {
+   "id": "shortcuts",
+   "what": "Keyboard keys for the common steps on computers and devices with keys, the same key meaning everywhere",
+   "part": "catalog/devices.v1.json keys"
+  },
+  {
+   "id": "scan",
+   "what": "Scan a code or document instead of typing, through whatever scanner or camera the person has",
+   "part": "catalog/drivers.v1.json role scanner, ts/src/hardware.ts"
+  },
+  {
+   "id": "assist_drafts",
+   "what": "LynkAssist drafts the entry from a photo, a message or a sentence; a person checks and saves it",
+   "part": "catalog/assist.v1.json, ts/src/assistview.ts"
+  },
+  {
+   "id": "send_and_export",
+   "what": "Finished results go out at once as print, PDF, Word, Excel or CSV, or by email or chat",
+   "part": "ts/src/outputs.ts, ts/src/sendout.ts"
+  }
+ ],
+ "services": {
+  "lynkacademy": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkacc": {
+   "built": [
+    {
+     "way": "several_at_once",
+     "file": "ts/src/accview.ts",
+     "marker": "new DataGrid(\"na\""
+    },
+    {
+     "way": "paste",
+     "file": "ts/src/accview.ts",
+     "marker": "new DataGrid(\"bl\""
+    },
+    {
+     "way": "remembered_choices",
+     "file": "ts/src/accview.ts",
+     "marker": "const keep = { date:"
+    },
+    {
+     "way": "send_and_export",
+     "file": "ts/src/accview.ts",
+     "marker": "outputsHtml("
+    }
+   ],
+   "rest_with": "LynkAcc's next steps: data from other services, file import with column matching, then copy, templates, many at once and keys"
+  },
+  "lynkassist": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkattend": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkbet": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section",
+   "not_applicable": {
+    "copy_last": "A bet slip is never copied into a new bet without the customer choosing it again",
+    "templates_repeat": "Bets are never placed on a schedule"
+   }
+  },
+  "lynkbooking": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkcctv": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkchat": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkcheckout": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkcrm": {
+   "built": [
+    {
+     "way": "quick_create",
+     "file": "catalog/navigation.v1.json",
+     "marker": "\"id\": \"new_customer\""
+    }
+   ],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkdev": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkessential": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkexchange": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section",
+   "not_applicable": {
+    "templates_repeat": "An exchange is never repeated on a schedule; each one is confirmed by the licensed partner"
+   }
+  },
+  "lynkfiles": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkgate": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkgrow": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkguard": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkhr": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkinv": {
+   "built": [
+    {
+     "way": "quick_create",
+     "file": "catalog/navigation.v1.json",
+     "marker": "\"id\": \"new_invoice\""
+    }
+   ],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkjobs": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkmotion_air": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkmotion_land": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkmotion_sea": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkmpay": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkops": {
+   "bundle": "A bundle of other services: each service inside it brings its own ways"
+  },
+  "lynkpos": {
+   "built": [
+    {
+     "way": "quick_create",
+     "file": "catalog/navigation.v1.json",
+     "marker": "\"id\": \"new_sale\""
+    }
+   ],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkproject": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkproperty": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkqueue": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkrecover": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkrewards": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkschool": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynksentry": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkstat": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkstock": {
+   "built": [
+    {
+     "way": "quick_create",
+     "file": "catalog/navigation.v1.json",
+     "marker": "\"id\": \"new_product\""
+    }
+   ],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynksuite": {
+   "bundle": "A bundle of other services: each service inside it brings its own ways"
+  },
+  "lynksurvey": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynktrace": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkvcard": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkvote": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section",
+   "not_applicable": {
+    "copy_last": "A ballot is never copied from another",
+    "templates_repeat": "A vote is never cast on a schedule",
+    "assist_drafts": "LynkAssist never fills in or casts a ballot"
+   }
+  }
+ }
+}
