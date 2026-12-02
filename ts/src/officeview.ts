@@ -31,7 +31,7 @@ export type OfficeService = "lynkacc" | "lynkinv" | "lynkcrm" | "lynkstat";
 export const OFFICE_SERVICES: readonly OfficeService[] = ["lynkacc", "lynkinv", "lynkcrm", "lynkstat"];
 export interface OfficeCtx {
   t: Tf; money: (minor: number) => string; icon: (id: string) => string; chip: (state: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string;
-  nav: NavRegister; role: string; user: string; today: string; taxBp: () => number;
+  nav: NavRegister; role: string; user: string; today: string; taxBp: () => number; online?: () => boolean;
   /** ADS UPDATE 79: the host's labelled ad slot for LynkStat Free (ts/src/ads.ts), or "" (no gap); drawn last on the overview. */
   ad?: () => string;
 }
@@ -75,7 +75,7 @@ export class OfficeView {
   issuedNote = ""; cash = ""; cashNote = ""; crediting = false; credit = { amount: "", reason: "" }; creditNote = "";
   /** LynkAcc's working books and screens (ts/src/accview.ts): every LynkAcc figure comes from entries made there. */
   acc: AccView;
-  constructor(private c: OfficeCtx) { this.acc = new AccView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, taxBp: c.taxBp }); }
+  constructor(private c: OfficeCtx) { this.acc = new AccView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, taxBp: c.taxBp, ...(c.online ? { online: c.online } : {}) }); }
   /** A page the office asks the host to open next (read once). */
   takeJump(): string | null { return this.acc.takeJump(); }
 

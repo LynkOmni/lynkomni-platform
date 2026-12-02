@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.152.0 (2026-12-02)
+- Send finished results. Any LynkAcc result (statements, the journal, the bank reconciliation, the asset register) can now be sent by email to anyone: the email carries a secure link to the file that ends after a while, and the file is kept in LynkFiles. From the reconcile page a statement can also go as a statement card in the LynkChat conversation with a customer who owes. Offline it waits as queued and goes as soon as the device is online; it shows accepted only when LynkOmni's servers take it. One shared part (ts/src/sendout.ts) so every other service sends the same way. All new words are in 38 languages.
+
 ## v0.151.0 (2026-12-02)
 - Editable tables and finished results as files (owner rule 2026-12-02). LynkAcc's journal lines, opening balances and bank statement lines are now tables you type into: add and remove rows, or paste many rows copied from a spreadsheet; each row is checked by the books' rules on save and a row with a problem says why right under it, while the good rows are kept. The reports, journal, reconciliations and asset register can be printed, saved as PDF (through the print window), and downloaded as a Word document, an Excel workbook (amounts as real numbers, one sheet per statement) or a CSV file, all built from the same figures the page shows, in the reader's language and writing direction; spreadsheet cells never run as formulas. The parts are shared (ts/src/datagrid.ts, ts/src/outputs.ts), so every other service uses the same ones as it is made fully working. All new words are in 38 languages.
 
