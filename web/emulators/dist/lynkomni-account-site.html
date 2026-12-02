@@ -435,7 +435,7 @@ html { font-size: 100%; }
 .shell .primary:hover { background: var(--brand-hover); color: var(--on-brand-hover); }
 .shell .primary[disabled] { opacity: .5; cursor: not-allowed; }
 .shell .secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font-weight: 600; }
-.shell .link { overflow-wrap: normal; word-break: normal; display: inline-flex; align-items: center; gap: 6px; padding: 0 6px; border: 0; background: none; color: var(--brand-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.shell .link { overflow-wrap: break-word; word-break: normal; display: inline-flex; align-items: center; gap: 6px; padding: 0 6px; border: 0; background: none; color: var(--brand-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---- header: logo place, navigation, then search, globe, help, bell, launcher, account ---- */
 .shell-header { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 6px 16px; background: var(--bg-surface); border-block-end: 1px solid var(--border-subtle); }
@@ -538,6 +538,7 @@ html { font-size: 100%; }
 .netchip.offline, .netchip.forced { border-color: var(--status-neutral-border); background: var(--status-neutral-bg); color: var(--status-neutral-text); }
 .netchip .badge { background: currentColor; color: var(--bg-surface); }
 .toast { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border-radius: var(--radius-card); background: var(--text-primary); color: var(--bg-surface); }
+.toast > span:first-child { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; } .toast .link { flex: none; }
 .toast .link { color: inherit; } .toast .left { color: inherit; opacity: .7; font-feature-settings: var(--font-feature-tabular); }
 .chat-lang { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 12px; border-radius: var(--radius-control); background: var(--status-info-bg); color: var(--status-info-text); font-size: var(--text-12); }
 .mnote { display: block; margin-block-start: 2px; color: var(--text-primary); font-size: var(--text-12); }   /* inside a bubble on bg-subtle, where text-secondary falls under 4.5:1 */
