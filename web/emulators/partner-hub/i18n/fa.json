@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
+ "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
  "texts": {
   "hub_act_add_keys": "کلیدها افزوده شد",
   "hub_act_approve": "تأیید شد",
@@ -149,6 +149,7 @@
   "hub_slot_momo_mtn": "کیف پول MTN Mobile Money",
   "hub_slot_monitoring_centre": "مرکز پایش، شب و روز",
   "hub_slot_mpesa": "کیف پول M-Pesa",
+  "hub_slot_outside_sign_in": "ورود با حساب‌های بیرونی",
   "hub_slot_people_messaging": "پیامک برای LynkAttend، LynkQueue و LynkSurvey",
   "hub_slot_phone_owner_networks": "شبکه‌های موبایل برای بررسی صاحب شماره",
   "hub_slot_pos_terminal_drivers": "درایورهای پایانه",

@@ -138,6 +138,48 @@
    "build_section": 2
   },
   {
+   "id": "outside_sign_in_linked",
+   "area": "security",
+   "trigger": "OutsideSignInLinked",
+   "audience": "person",
+   "basis": "security",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "no-reply@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [
+    "this_was_not_me"
+   ],
+   "build_section": 5
+  },
+  {
+   "id": "outside_sign_in_unlinked",
+   "area": "security",
+   "trigger": "OutsideSignInUnlinked",
+   "audience": "person",
+   "basis": "security",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "no-reply@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [
+    "this_was_not_me"
+   ],
+   "build_section": 5
+  },
+  {
    "id": "recovery_started",
    "area": "security",
    "trigger": "RecoveryStarted",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
+ "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
  "texts": {
   "hub_act_add_keys": "ئاچقۇچلار قوشۇلدى",
   "hub_act_approve": "تەستىقلاندى",
@@ -149,6 +149,7 @@
   "hub_slot_momo_mtn": "MTN Mobile Money ھەميان",
   "hub_slot_monitoring_centre": "نازارەت مەركىزى، كېچە-كۈندۈز",
   "hub_slot_mpesa": "M-Pesa ھەميان",
+  "hub_slot_outside_sign_in": "سىرتقى ھېسابات بىلەن كىرىش",
   "hub_slot_people_messaging": "LynkAttend، LynkQueue ۋە LynkSurvey ئۈچۈن SMS",
   "hub_slot_phone_owner_networks": "نومۇر ئىگىسىنى تەكشۈرۈش ئۈچۈن كۆچمە تورلار",
   "hub_slot_pos_terminal_drivers": "تېرمىنال قوزغاتقۇچلىرى",

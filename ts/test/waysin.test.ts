@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-  signUpNext, mayStartSignUp, ageCheck, ageBlocked, legalNameProblem, basicPhoneAllows, identifierKind, signInWays, extraChecks, sentCodeValid, offlineSignIn,
+  signUpNext, signUpSteps, outsideShown, emailNeedsCode, providerName, mayStartSignUp, ageCheck, ageBlocked, legalNameProblem, basicPhoneAllows, identifierKind, signInWays, extraChecks, sentCodeValid, offlineSignIn,
   unusual, countryAllowed, oldDevice, sessionHours, antiPhishingProblem, backupCodesLeftNote, checkup, recoveryWays, neverAllowed,
   restrictedAfterRecovery, contactsConfirmed, contactsProblem, toStrongest, mayReset, ownerCheckNeeded, ownerCheckMethod, ownerPayer, ownerCheckOutcome, ownerMatchValid,
 } from "../src/waysin.js";
@@ -12,6 +12,11 @@ const V = JSON.parse(readFileSync(`${root}/contract/vectors/ways-in.v1.json`, "u
 
 test("sign-up, sign-in, protections, recovery and resets agree with the Python reference (section 4C points 3 and 5)", () => {
   for (const c of V.sign_up_next) assert.equal(signUpNext(c.done), c.expect, JSON.stringify(c.done));
+  for (const c of V.sign_up_steps) assert.deepEqual(signUpSteps(c.a), c.expect, String(c.a));
+  for (const c of V.sign_up_next_start) assert.equal(signUpNext(c.a[0], c.a[1]), c.expect, JSON.stringify(c.a));
+  for (const c of V.outside_shown) assert.equal(outsideShown(c.a), c.expect, c.a);
+  for (const c of V.email_needs_code) assert.equal(emailNeedsCode(c.a[0], c.a[1]), c.expect, JSON.stringify(c.a));
+  for (const c of V.provider_name) assert.deepEqual(providerName(c.a[0], c.a[1], c.a[2]), c.expect, JSON.stringify(c.a));
   for (const c of V.may_start) assert.deepEqual(mayStartSignUp(c.a[0], c.a[1], c.a[2]), c.expect, JSON.stringify(c.a));
   for (const c of V.age_check) assert.equal(ageCheck(c.a[0], c.a[1], c.a[2], c.a[3], c.a[4]), c.expect, JSON.stringify(c.a));
   for (const c of V.age_blocked) assert.equal(ageBlocked(c.a[0], c.a[1]), c.expect, JSON.stringify(c.a));

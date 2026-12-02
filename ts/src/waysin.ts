@@ -1,6 +1,7 @@
 /** Sign-up, sign-in, the ways to prove it's you, the account protections, the Can't sign in? hub and every reset (section 4C
  *  points 3 and 5): the rules of core/ways_in.py, checked against contract/vectors/ways-in.v1.json. The register comes from
- *  ts/src/waysin.generated.ts (tools/waysin_vectors.py). LynkOmni has no passwords and uses no outside company here. */
+ *  ts/src/waysin.generated.ts (tools/waysin_vectors.py). LynkOmni has no passwords; an outside sign-in (Google, Microsoft, Apple)
+ *  only brings a name and an email, never proves who someone is. */
 import { WAYS_IN } from "./waysin.generated.js";
 import { RESERVED } from "./usernames.generated.js";
 import { skeleton } from "./usernames.js";
@@ -12,10 +13,42 @@ const byStrength = (a: Way, b: Way): number => b.strength - a.strength;
 const inList = (list: readonly string[], x: string): boolean => list.includes(x);
 
 // ---- sign-up -------------------------------------------------------------------------------------------------------------
-/** The next sign-up step after the steps already done, in the fixed order; null when every step is done. */
-export function signUpNext(done: readonly string[]): string | null {
-  for (const s of WAYS_IN.sign_up.steps) if (!done.includes(s)) return s;
+const WI_OUT = WAYS_IN.outside_sign_in;
+/** The three outside sign-ins, in the owner's order: Google, Microsoft, Apple (OUTSIDE SIGN-IN UPDATE 101). */
+export const OUTSIDE_IDS: readonly string[] = WI_OUT.providers.map((p) => p.id);
+/** The provider's own name, shown as written in every language (names are never translated). */
+export const outsideName = (id: string): string => WI_OUT.providers.find((p) => p.id === id)?.name ?? id;
+/** The sign-up steps for how the person started: email (the fixed order), phone (the phone and its code first) or an outside
+ *  sign-in (Check your details in place of the legal name, display name and email). */
+export function signUpSteps(start: string | null = null): string[] {
+  let steps: string[] = [...WAYS_IN.sign_up.steps];
+  if (start === "phone") {
+    const i = steps.indexOf("email");
+    steps = [...steps.slice(0, i), "phone", "phone_code", "email", "email_code", ...steps.slice(i).filter((x) => !["email", "email_code", "phone", "phone_code"].includes(x))];
+  } else if (start && OUTSIDE_IDS.includes(start)) steps = [...WI_OUT.steps];
+  return steps;
+}
+/** The next sign-up step after the steps already done, in the order for how the person started; null when every step is done. */
+export function signUpNext(done: readonly string[], start: string | null = null): string | null {
+  for (const s of signUpSteps(start)) if (!done.includes(s)) return s;
   return null;
+}
+/** The three buttons show wherever a person uses their own device; never on a shared staff device or a button phone. */
+export const outsideShown = (deviceKind: string): boolean => !(WI_OUT.never_on as readonly string[]).includes(deviceKind);
+/** Google's and Apple's verified address counts as proof; Microsoft and any unverified address get LynkOmni's email code. */
+export function emailNeedsCode(provider: string, emailVerified: boolean | null | undefined): boolean {
+  const p = WI_OUT.providers.find((x) => x.id === provider);
+  return !(p && p.email_proof === "verified_counts" && emailVerified === true);
+}
+const wiNameClean = (text: string | null | undefined): string =>
+  (text ?? "").normalize("NFC").replace(/[^\p{L}\p{M}\p{Zs}\-'\u2019.]/gu, " ").split(/\s+/u).filter(Boolean).join(" ");
+/** The name a provider sent, set out in LynkOmni's format for Check your details (core/ways_in.py provider_name): given name then
+ *  family name, letters, marks, spaces, hyphens, apostrophes and full stops only, capitals kept as sent. */
+export function providerName(given?: string | null, family?: string | null, full?: string | null): { legal: string; display: string; problem: string | null } {
+  const g = wiNameClean(given), f = wiNameClean(family);
+  let legal = [g, f].filter(Boolean).join(" ") || wiNameClean(full);
+  legal = Array.from(legal).slice(0, WAYS_IN.sign_up.legal_name.max).join("").trim();
+  return { legal, display: legal ? displayNameStart(legal) : "", problem: legal ? legalNameProblem(legal) : "empty" };
 }
 /** Sign-up is online only and limited per device and per network each hour; no picture puzzles. [ok, why] */
 export function mayStartSignUp(online: boolean, deviceHour: number, networkHour: number): [boolean, string | null] {

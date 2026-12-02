@@ -759,6 +759,20 @@
     "lynkid"
    ],
    "note": "PROFILE AND BRAND UPDATE 106: the profile picture was removed and deleted; initials show again"
+  },
+  "OutsideSignInLinked": {
+   "payload": [
+    "lynkid",
+    "provider"
+   ],
+   "note": "OUTSIDE SIGN-IN UPDATE (blueprint 101), cloud only: Continue with Google, Microsoft or Apple was linked (at the end of a sign-up or from the Security page after a fresh check); never a name, an email, the provider's number or a token"
+  },
+  "OutsideSignInUnlinked": {
+   "payload": [
+    "lynkid",
+    "provider"
+   ],
+   "note": "OUTSIDE SIGN-IN UPDATE (blueprint 101), cloud only: the link was removed after a fresh check, or when the account was deleted (the link is cancelled at the provider too)"
   }
  }
 }

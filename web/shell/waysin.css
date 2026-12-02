@@ -49,3 +49,10 @@ ol.wy-list[dir="ltr"] { font-family: var(--font-mono, monospace); }
 .wy-preview { margin: 0; padding: 10px 12px; border-radius: var(--radius-card); border: 1px solid var(--border-subtle); overflow-wrap: anywhere; }
 .wy-preview > span:first-child { color: var(--text-secondary); }
 .wy-preview .wy-handle { color: var(--text-secondary); unicode-bidi: isolate; }
+/* OUTSIDE SIGN-IN UPDATE 101: "or", then Continue with Google, Microsoft and Apple as sub-options under the main ways. Each shows
+   its name as text until its own mark comes through the Partner Hub; the buttons keep the shared button shape. */
+.wy-or { display: flex; align-items: center; gap: 12px; margin: 0; color: var(--text-secondary); }
+.wy-or::before, .wy-or::after { content: ""; flex: 1; border-block-start: 1px solid var(--border-subtle); }
+.wy-outside { display: flex; flex-direction: column; gap: 8px; }
+.wy-out-btn { inline-size: 100%; justify-content: center; }
+.wy-rows li.wy-ask { flex-direction: column; align-items: stretch; gap: 8px; }

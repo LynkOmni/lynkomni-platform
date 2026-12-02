@@ -32,7 +32,9 @@ class Register(unittest.TestCase):
         self.assertTrue(RESETS_OK)
 
     def test_no_brand_and_no_outside_company_is_named(self):
-        text = open(os.path.join(ROOT, "catalog", "ways-in.v1.json"), encoding="utf-8").read().lower()
+        reg = json.load(open(os.path.join(ROOT, "catalog", "ways-in.v1.json"), encoding="utf-8"))
+        reg.pop("outside_sign_in"); reg.pop("description")        # OUTSIDE SIGN-IN UPDATE (owner 2026-11-29): the three providers are named only there
+        text = json.dumps(reg, ensure_ascii=False).lower()
         for brand in ("google", "microsoft", "authy", "yubico", "captcha", "okta", "twilio"):
             self.assertNotIn(brand, text)
 

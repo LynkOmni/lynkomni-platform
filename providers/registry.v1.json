@@ -1984,6 +1984,42 @@
    "who_pays": "user"
   },
   {
+   "id": "outside_sign_in",
+   "name": "Continue with Google, Microsoft and Apple",
+   "kind": "identity",
+   "used_by": [
+    "outside_sign_in"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.outside_partners:OutsideProvider",
+   "sandbox": "services.outside_partners:SandboxOutsideProvider",
+   "needed_from_provider": [
+    "an OpenID Connect client for each provider (Google, Microsoft, Apple) with the sign-in addresses of account.lynkomni.com",
+    "only openid, name and email: never contacts, files or anything else",
+    "Apple: the Services ID, the key to sign the client secret and the private email relay set up for LynkOmni's sending domain",
+    "the providers' brand rules for their buttons, filed through the Partner Hub"
+   ],
+   "placeholders": [
+    {
+     "file": "services/outside_partners.py",
+     "token": "SandboxOutsideProvider"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "OUTSIDE SIGN-IN UPDATE (owner 2026-11-29, blueprint 101): a provider only brings a name and an email; the phone and its own code, the username, the age check, the passkey and recovery are always LynkOmni's own. No Google or Microsoft token kept; one Apple token only to cancel the link on deletion. While off, the provider buttons are simply not shown (email, username and phone always work); the Security page shows the when_off line beside each provider.",
+   "integrate": [
+    "Register the three clients (user action outside-sign-in-setup) and keep their secrets only in the secret store",
+    "Write the real adapters next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to live; the buttons appear by themselves"
+   ],
+   "who_pays": "none"
+  },
+  {
    "id": "files_qualified_signature",
    "name": "Trust-service partner for qualified signatures in LynkFiles",
    "kind": "trust_service",

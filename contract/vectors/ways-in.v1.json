@@ -949,6 +949,92 @@
    "expect": "李华"
   }
  ],
+ "email_needs_code": [
+  {
+   "a": [
+    "google",
+    true
+   ],
+   "expect": false
+  },
+  {
+   "a": [
+    "google",
+    false
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "google",
+    null
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "microsoft",
+    true
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "microsoft",
+    false
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "microsoft",
+    null
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "apple",
+    true
+   ],
+   "expect": false
+  },
+  {
+   "a": [
+    "apple",
+    false
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "apple",
+    null
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "other",
+    true
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "other",
+    false
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    "other",
+    null
+   ],
+   "expect": true
+  }
+ ],
  "extra": [
   {
    "a": [],
@@ -9278,6 +9364,24 @@
    "expect": false
   }
  ],
+ "outside_shown": [
+  {
+   "a": "own_phone",
+   "expect": true
+  },
+  {
+   "a": "computer",
+   "expect": true
+  },
+  {
+   "a": "shared_staff_device",
+   "expect": false
+  },
+  {
+   "a": "button_phone",
+   "expect": false
+  }
+ ],
  "owner_method": [
   {
    "a": [
@@ -9688,6 +9792,140 @@
     5
    ],
    "expect": true
+  }
+ ],
+ "provider_name": [
+  {
+   "a": [
+    "Grace",
+    "Uwase",
+    null
+   ],
+   "expect": {
+    "display": "Grace",
+    "legal": "Grace Uwase",
+    "problem": null
+   }
+  },
+  {
+   "a": [
+    "Grace 🙂",
+    "UWASE",
+    null
+   ],
+   "expect": {
+    "display": "Grace",
+    "legal": "Grace UWASE",
+    "problem": null
+   }
+  },
+  {
+   "a": [
+    null,
+    null,
+    "  Jean-Claude   Habimana "
+   ],
+   "expect": {
+    "display": "Jean-Claude",
+    "legal": "Jean-Claude Habimana",
+    "problem": null
+   }
+  },
+  {
+   "a": [
+    null,
+    null,
+    "李小龙"
+   ],
+   "expect": {
+    "display": "李小龙",
+    "legal": "李小龙",
+    "problem": null
+   }
+  },
+  {
+   "a": [
+    "Nguyễn",
+    "Thị Lan",
+    null
+   ],
+   "expect": {
+    "display": "Nguyễn",
+    "legal": "Nguyễn Thị Lan",
+    "problem": null
+   }
+  },
+  {
+   "a": [
+    "محمد",
+    "علي",
+    null
+   ],
+   "expect": {
+    "display": "محمد",
+    "legal": "محمد علي",
+    "problem": null
+   }
+  },
+  {
+   "a": [
+    null,
+    null,
+    null
+   ],
+   "expect": {
+    "display": "",
+    "legal": "",
+    "problem": "empty"
+   }
+  },
+  {
+   "a": [
+    "O’Brien",
+    null,
+    null
+   ],
+   "expect": {
+    "display": "O’Brien",
+    "legal": "O’Brien",
+    "problem": null
+   }
+  },
+  {
+   "a": [
+    "A",
+    null,
+    null
+   ],
+   "expect": {
+    "display": "A",
+    "legal": "A",
+    "problem": "too_short"
+   }
+  },
+  {
+   "a": [
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    null,
+    null
+   ],
+   "expect": {
+    "display": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "legal": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "problem": null
+   }
+  },
+  {
+   "a": [
+    "Ana María",
+    "López",
+    null
+   ],
+   "expect": {
+    "display": "Ana",
+    "legal": "Ana María López",
+    "problem": null
+   }
   }
  ],
  "recovery_ways": [
@@ -10280,6 +10518,150 @@
     "country"
    ],
    "expect": "username"
+  }
+ ],
+ "sign_up_next_start": [
+  {
+   "a": [
+    [
+     "country",
+     "username",
+     "age"
+    ],
+    "phone"
+   ],
+   "expect": "legal_name"
+  },
+  {
+   "a": [
+    [
+     "country",
+     "username",
+     "age"
+    ],
+    "apple"
+   ],
+   "expect": "check_details"
+  },
+  {
+   "a": [
+    [
+     "country",
+     "username",
+     "age",
+     "check_details"
+    ],
+    "google"
+   ],
+   "expect": "email_code"
+  }
+ ],
+ "sign_up_steps": [
+  {
+   "a": null,
+   "expect": [
+    "country",
+    "username",
+    "age",
+    "legal_name",
+    "display_name",
+    "email",
+    "email_code",
+    "phone",
+    "phone_code",
+    "passkey",
+    "recovery"
+   ]
+  },
+  {
+   "a": "email",
+   "expect": [
+    "country",
+    "username",
+    "age",
+    "legal_name",
+    "display_name",
+    "email",
+    "email_code",
+    "phone",
+    "phone_code",
+    "passkey",
+    "recovery"
+   ]
+  },
+  {
+   "a": "phone",
+   "expect": [
+    "country",
+    "username",
+    "age",
+    "legal_name",
+    "display_name",
+    "phone",
+    "phone_code",
+    "email",
+    "email_code",
+    "passkey",
+    "recovery"
+   ]
+  },
+  {
+   "a": "google",
+   "expect": [
+    "country",
+    "username",
+    "age",
+    "check_details",
+    "email_code",
+    "phone",
+    "phone_code",
+    "passkey",
+    "recovery"
+   ]
+  },
+  {
+   "a": "microsoft",
+   "expect": [
+    "country",
+    "username",
+    "age",
+    "check_details",
+    "email_code",
+    "phone",
+    "phone_code",
+    "passkey",
+    "recovery"
+   ]
+  },
+  {
+   "a": "apple",
+   "expect": [
+    "country",
+    "username",
+    "age",
+    "check_details",
+    "email_code",
+    "phone",
+    "phone_code",
+    "passkey",
+    "recovery"
+   ]
+  },
+  {
+   "a": "facebook",
+   "expect": [
+    "country",
+    "username",
+    "age",
+    "legal_name",
+    "display_name",
+    "email",
+    "email_code",
+    "phone",
+    "phone_code",
+    "passkey",
+    "recovery"
+   ]
   }
  ],
  "to_strongest": [

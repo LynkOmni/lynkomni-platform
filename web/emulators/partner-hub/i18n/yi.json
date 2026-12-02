@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "d35fc03dcc63d270531af4ac496ef9edd0a5c0593ac69165a687c54b88c613c1",
+ "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
  "texts": {
   "hub_act_add_keys": "שליסלען צוגעגעבן",
   "hub_act_approve": "באַשטעטיקט",
@@ -149,6 +149,7 @@
   "hub_slot_momo_mtn": "MTN Mobile Money בייטל",
   "hub_slot_monitoring_centre": "אָבזערוואַציע צענטער, טאָג און נאַכט",
   "hub_slot_mpesa": "M-Pesa בייטל",
+  "hub_slot_outside_sign_in": "אַרײַנגיין מיט דרויסנדיקע חשבונות",
   "hub_slot_people_messaging": "SMS פֿאַר LynkAttend, LynkQueue און LynkSurvey",
   "hub_slot_phone_owner_networks": "מאָבילע נעצן צו קאָנטראָלירן דעם באַזיצער פֿון נומער",
   "hub_slot_pos_terminal_drivers": "טערמינאַל דרײַווערס",

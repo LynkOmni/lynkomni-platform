@@ -318,7 +318,12 @@ class AccountLayout(DarkPass, unittest.TestCase):
         for st in ["signin"] + self.PAGES:
             pg.click(f'#stateButtons button[data-state="{st}"]'); check(st)
         # section 4C points 3 and 5: the shared sign-up, sign-in and Can't sign in? part (ts/src/waysview.ts)
-        pg.click('#stateButtons button[data-state="signup"]'); check("signup country")
+        # OUTSIDE SIGN-IN UPDATE 101: the start choice, the provider's page (sample), Check your details
+        pg.click('#stateButtons button[data-state="signup"]'); check("signup start")
+        pg.click('[data-act="wy:su:out:google"]'); check("signup at provider")
+        pg.click('[data-act="wy:out:pick:1"]'); pg.click('[data-act="wy:su:next:country"]'); pg.fill("#wyUser", "jean.h2"); pg.click('[data-act="wy:su:next:username"]')
+        pass_age(pg); check("signup check details")
+        pg.click('#stateButtons button[data-state="signup"]'); pg.click('[data-act="wy:su:start:email"]'); check("signup country")
         pg.click('[data-act="wy:su:next:country"]'); check("signup username")
         pg.fill("#wyUser", "..bad"); check("signup username error"); pg.fill("#wyUser", "grace.k"); pg.click('[data-act="wy:su:next:username"]')
         check("signup age"); pass_age(pg); check("signup legal name")
@@ -331,7 +336,9 @@ class AccountLayout(DarkPass, unittest.TestCase):
             pg.click(f'[data-act="wy:su:next:{stp}"]'); check(f"signup after {stp}")
         pg.click('[data-act="wy:su:next:passkey"]'); check("signup recovery codes")
         pg.click('[data-act="wy:su:next:recovery"]'); check("signup done")
-        pg.click('#stateButtons button[data-state="signin"]'); check("signin choices"); choose_and_type_who(pg); check("signin username"); pg.click('[data-act="wy:si:who"]'); check("signin ways")
+        pg.click('#stateButtons button[data-state="signin"]'); check("signin choices")
+        pg.click('[data-act="wy:si:out:apple"]'); pg.click('[data-act="wy:out:pick:0"]'); check("signin outside not linked")
+        pg.click('#stateButtons button[data-state="signin"]'); choose_and_type_who(pg); check("signin username"); pg.click('[data-act="wy:si:who"]'); check("signin ways")
         pg.click('[data-act="wy:si:way:qr_code"]'); check("signin qr")
         for problem in ("lost_phone", "someone_else"):
             pg.click('#stateButtons button[data-state="recover"]'); check("recover problems")
@@ -341,7 +348,7 @@ class AccountLayout(DarkPass, unittest.TestCase):
         pg.click('[data-act="wy:rc:start:email_and_phone"]'); check("recover waiting")
         pg.click('[data-act="wy:rc:cancel"]'); check("recover stopped")
         pg.click('#stateButtons button[data-state="security"]')
-        for a in ("sec:fix:recovery_contacts", "sec:codes", "sec:authsetup"):
+        for a in ("sec:out:apple", "sec:fix:recovery_contacts", "sec:codes", "sec:authsetup"):
             pg.click(f'[data-act="wy:{a}"]'); check(a)
         for answer, fix in (("partial", "check_spelling"), ("no_match", "id_document")):   # the phone owner check (section 4C point 4)
             pg.check('[data-in="wy:poconsent"]'); pg.click('[data-act="wy:po:check"]'); check("phone owner sent")

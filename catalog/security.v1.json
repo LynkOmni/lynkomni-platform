@@ -1574,6 +1574,66 @@
    "test": "tests/test_free_first.py::test_lynkomni_never_texts_and_reports_when_nobody_was_reached",
    "build_section": "4C",
    "status": "built"
+  },
+  {
+   "id": "outside-sign-in-pkce-state-nonce",
+   "asset": "accounts",
+   "threat": "A stolen or replayed provider answer signs someone in (code interception, cross-site request, replay)",
+   "enforced_in": [
+    "identity/outside.py",
+    "core/ways_in.py"
+   ],
+   "test": "tests/test_outside_sign_in.py::test_state_is_used_once_expires_and_the_nonce_must_match",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "id": "outside-sign-in-no-email-joining",
+   "asset": "accounts",
+   "threat": "An outside account with the same email takes over a LynkOmni account",
+   "enforced_in": [
+    "identity/outside.py",
+    "core/ways_in.py"
+   ],
+   "test": "tests/test_outside_sign_in.py::test_never_found_or_joined_by_email",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "id": "outside-sign-in-phone-always",
+   "asset": "accounts",
+   "threat": "A provider account alone creates or recovers a LynkOmni account without LynkOmni's own phone code",
+   "enforced_in": [
+    "identity/outside.py",
+    "core/ways_in.py"
+   ],
+   "test": "tests/test_outside_sign_in.py::test_the_phone_and_its_code_are_always_required",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "id": "outside-sign-in-fresh-check",
+   "asset": "accounts",
+   "threat": "Someone with a borrowed session links their own outside account or removes the owner's",
+   "enforced_in": [
+    "identity/outside.py",
+    "core/ways_in.py"
+   ],
+   "test": "tests/test_outside_sign_in.py::test_link_and_unlink_need_a_fresh_check_and_keep_a_way_in",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "id": "outside-sign-in-nothing-kept",
+   "asset": "accounts",
+   "threat": "Provider numbers, emails, names or tokens leak from events or tables",
+   "enforced_in": [
+    "identity/outside.py",
+    "core/ways_in.py"
+   ],
+   "test": "tests/test_outside_sign_in.py::test_no_event_or_table_carries_a_name_email_number_or_token",
+   "build_section": 5,
+   "status": "built"
   }
  ]
 }
