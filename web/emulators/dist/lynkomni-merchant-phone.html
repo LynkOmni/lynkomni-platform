@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-9UkHWlG4fGul1KCi5GEQZnfOcLpgq8wLiwDV3BbvDzg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-y/31mEJtlhMb6Hj93IcP3i7HEFcXETwg4B6fhX7rf4o='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -14672,7 +14672,7 @@ class DataGrid {
         }).join("");
         return `<div class="dg-wrap acl-wrap acl-wide"><table class="of-table of-stack dg"><thead><tr>${this.cols.map((c) => `<th>${esc(t(c.label))}</th>`).join("")}<th><span class="sr-only">${esc(t("of_col_action"))}</span></th></tr></thead><tbody>${rows}</tbody></table></div>
       <div class="acl-acts"><button class="secondary" data-act="${prefix}:${this.id}:add">${esc(t("of_grid_add"))}</button></div>
-      <details class="dg-paste"><summary>${esc(t("of_grid_paste"))}</summary><label class="of-field" for="dg-${this.id}-paste"><span>${esc(t("of_grid_paste_how"))}</span><textarea id="dg-${this.id}-paste" rows="3" data-in="${prefix}:${this.id}:paste" placeholder="${esc(t("of_grid_paste_hint"))}"></textarea></label>
+      <details class="dg-paste"><summary>${esc(t("of_grid_paste"))}</summary><label class="of-field" for="dg-${this.id}-paste"><span>${esc(t("of_grid_paste_how"))}</span><textarea id="dg-${this.id}-paste" rows="3" data-draft data-in="${prefix}:${this.id}:paste" placeholder="${esc(t("of_grid_paste_hint"))}"></textarea></label>
       <div class="acl-acts"><button class="secondary" data-act="${prefix}:${this.id}:fill">${esc(t("of_grid_fill"))}</button></div></details>`;
     }
     pasted = "";

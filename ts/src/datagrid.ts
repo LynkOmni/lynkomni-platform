@@ -50,7 +50,7 @@ export class DataGrid {
     }).join("");
     return `<div class="dg-wrap acl-wrap acl-wide"><table class="of-table of-stack dg"><thead><tr>${this.cols.map((c) => `<th>${esc(t(c.label))}</th>`).join("")}<th><span class="sr-only">${esc(t("of_col_action"))}</span></th></tr></thead><tbody>${rows}</tbody></table></div>
       <div class="acl-acts"><button class="secondary" data-act="${prefix}:${this.id}:add">${esc(t("of_grid_add"))}</button></div>
-      <details class="dg-paste"><summary>${esc(t("of_grid_paste"))}</summary><label class="of-field" for="dg-${this.id}-paste"><span>${esc(t("of_grid_paste_how"))}</span><textarea id="dg-${this.id}-paste" rows="3" data-in="${prefix}:${this.id}:paste" placeholder="${esc(t("of_grid_paste_hint"))}"></textarea></label>
+      <details class="dg-paste"><summary>${esc(t("of_grid_paste"))}</summary><label class="of-field" for="dg-${this.id}-paste"><span>${esc(t("of_grid_paste_how"))}</span><textarea id="dg-${this.id}-paste" rows="3" data-draft data-in="${prefix}:${this.id}:paste" placeholder="${esc(t("of_grid_paste_hint"))}"></textarea></label>
       <div class="acl-acts"><button class="secondary" data-act="${prefix}:${this.id}:fill">${esc(t("of_grid_fill"))}</button></div></details>`;
   }
   private pasted = "";
