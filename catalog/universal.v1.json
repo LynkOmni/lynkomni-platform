@@ -309,6 +309,11 @@
    "id": "real_use",
    "what": "Every service is built for real use across its whole sector and by everyone it serves (a person, a small business, a large company, an institution, a public body): it takes in real data (typed, from other LynkOmni services by themselves, from checked files, from outside apps through the API, from business documents), processes it by the real rules of its field and delivers real results (reports, statements, exports, automations); where data is typed, editable tables take rows typed in or pasted from a spreadsheet, each row checked by the service's rules (ts/src/datagrid.ts); every finished result can be printed, saved as PDF and downloaded as a Word document, an Excel workbook or a CSV file built from the real figures (ts/src/outputs.ts), and sent by email or in a chat through the message system; no screen shows a figure that did not come from data entered or received (owner, 2026-12-02)",
    "enforced_by": "tests/test_real_use.py, ts/test/acclive.test.ts, ts/test/officeview.test.ts, ts/test/datagrid.test.ts, ts/test/outputs.test.ts"
+  },
+  {
+   "id": "work_faster",
+   "what": "Every service offers the applicable ways to work faster (several at once, paste, file import, data that arrives by itself, remembered choices, copying, templates and repeats, many at once, quick create, keys, scanning, LynkAssist drafts, sending results), listed in catalog/work-faster.v1.json; a way is left out only with a written reason",
+   "enforced_by": "tests/test_work_faster.py"
   }
  ],
  "not_applicable": {

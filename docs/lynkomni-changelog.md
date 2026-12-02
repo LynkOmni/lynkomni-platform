@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.154.0 (2026-12-02)
+- Ways to work faster in every service (owner rule). One register, catalog/work-faster.v1.json, lists thirteen ways (adding several at once, paste from a spreadsheet, file import with column matching, data that arrives by itself from other services, remembered choices, copying an earlier record, templates and repeats, acting on many at once, quick create, keys, scanning, LynkAssist drafts, sending results) and, for every service, which ways it has today and when the rest arrive. A way is left out only with a written reason (for example a ballot is never copied). tests/test_work_faster.py checks every claim against the code, and it is now one of the rules for every service.
+
 ## v0.153.0 (2026-12-02)
 - Add several accounts at once (owner question). LynkAcc's "A new account" is now a table: type one account per row, add rows, or paste a list from a spreadsheet, then one Save adds them all; a row with a problem (for example a name already there) stays in the table with its reason and the rest are added. Your own accounts are listed below with the account each goes under. Fixes found on the way: a choice in any editable table always holds the value it shows; the paste box stays open while it holds text so its button can be pressed; tables, notes and lists in a LynkAcc form take the full width (the journal and opening balance tables too). New words in 38 languages.
 
