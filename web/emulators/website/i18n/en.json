@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "4d7e6049755111530d071e005e3bc29fbe75e9e589522ad3e56769c45baa45a7",
+ "source_sha256": "d9818888d6ca47d7bf09cef250eef26c444ee9aa6d20cdc6989358e3b59d3bf1",
  "texts": {
   "seo_desc_www-home": "LynkOmni is the operating system for business and life: POS, payments, accounting, invoicing, inventory, payroll, bookings and customers in one app. Online or offline.",
   "seo_desc_www-legal-cookies": "Everything LynkOmni keeps on your device and why, with no tracking.",
@@ -29,6 +29,7 @@
   "ws_calc_title": "{suite} or each service on its own",
   "ws_choose": "Choose {tier}",
   "ws_ck_app_files": "Keeps the app's own files so it opens fast and works offline",
+  "ws_ck_books": "Your business's books, kept on this device until the cloud has them",
   "ws_ck_choices": "Your choices",
   "ws_ck_choices_about": "There is nothing to switch on or off, because LynkOmni keeps nothing optional. You can clear your own choices on this device at any time.",
   "ws_ck_clear": "Clear my settings",

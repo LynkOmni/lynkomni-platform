@@ -37,8 +37,8 @@ button, input, select { font: inherit; color: inherit; }
 .display .overlay.end > * { width: min(100%, 360px); max-height: none; border-radius: 0; }
 .display .overlay.bottom { align-items: flex-end; padding: 16px; }
 .display .overlay.bottom > * { width: min(100%, 420px); }
-.display .toasts { position: absolute; inset-inline: 16px; inset-block-end: 72px; display: grid; gap: 8px; justify-items: center; pointer-events: none; }
-.display .toasts > * { pointer-events: auto; }
+.display .toasts { position: absolute; inset-inline: 16px; inset-block-end: 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; justify-items: center; pointer-events: none; }
+.display .toasts > * { pointer-events: auto; max-width: 100%; min-width: 0; }
 
 /* ---- sample page content, built from the shell's cards ---- */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px; align-items: start; grid-auto-flow: row dense; }   /* cards keep their own height: none is stretched with a blank area */

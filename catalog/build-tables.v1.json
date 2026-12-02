@@ -2962,7 +2962,7 @@
      ],
      "part": "The password and step-up rules (catalog/ways-in.v1.json password and step_up, catalog/common-passwords.v1.json, core/ways_in.py, ts/src/waysin.ts, contract vectors): NIST SP 800-63B-4 lengths, common, compromised and personal checks, the strength meter, waits after wrong tries; Argon2id keeping (core/secrethash.py); the breach-list interface with its stand-in (identity/breached.py); the account side (identity/ways_in.py set, check, change, step-up for one action; identity/account.py password at sign-up, passkey optional; identity/recover.py reset after a recovery way); the password step, sign-in with a password, the change form and the step-up card with password, passkey and 2FA (ts/src/waysview.ts) in the account site and the Business app, in all 38 languages",
      "done": {
-      "5": "v0.156.0"
+      "5": "v0.158.0"
      }
     },
     {

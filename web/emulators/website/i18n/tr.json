@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "4d7e6049755111530d071e005e3bc29fbe75e9e589522ad3e56769c45baa45a7",
+ "source_sha256": "d9818888d6ca47d7bf09cef250eef26c444ee9aa6d20cdc6989358e3b59d3bf1",
  "texts": {
   "seo_desc_www-home": "LynkOmni, iş ve yaşam için işletim sistemidir: POS, ödemeler, muhasebe, faturalama, stok, bordro, rezervasyonlar ve müşteriler tek uygulamada. Çevrimiçi ya da çevrimdışı.",
   "seo_desc_www-legal-cookies": "LynkOmni'nin cihazınızda sakladığı her şey ve nedeni, hiçbir izleme olmadan.",
@@ -29,6 +29,7 @@
   "ws_calc_title": "{suite} ya da her hizmet kendi başına",
   "ws_choose": "{tier} seçin",
   "ws_ck_app_files": "Uygulamanın dosyalarını saklar, böylece hızlı açılır ve çevrimdışı çalışır",
+  "ws_ck_books": "İşletmenizin defterleri, bulut alana kadar bu cihazda tutulur",
   "ws_ck_choices": "Seçimleriniz",
   "ws_ck_choices_about": "Açılıp kapatılacak bir şey yok, çünkü LynkOmni isteğe bağlı hiçbir şey saklamaz. Bu cihazdaki kendi seçimlerinizi istediğiniz zaman temizleyebilirsiniz.",
   "ws_ck_clear": "Ayarlarımı temizle",

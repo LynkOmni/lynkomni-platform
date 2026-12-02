@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "4d7e6049755111530d071e005e3bc29fbe75e9e589522ad3e56769c45baa45a7",
+ "source_sha256": "d9818888d6ca47d7bf09cef250eef26c444ee9aa6d20cdc6989358e3b59d3bf1",
  "texts": {
   "seo_desc_www-home": "LynkOmni adalah sistem operasi untuk bisnis dan kehidupan: POS, pembayaran, akuntansi, faktur, stok, penggajian, pemesanan, dan pelanggan dalam satu aplikasi. Online atau offline.",
   "seo_desc_www-legal-cookies": "Semua yang disimpan LynkOmni di perangkat Anda dan alasannya, tanpa pelacakan.",
@@ -29,6 +29,7 @@
   "ws_calc_title": "{suite} atau setiap layanan terpisah",
   "ws_choose": "Pilih {tier}",
   "ws_ck_app_files": "Menyimpan berkas aplikasi agar cepat terbuka dan jalan tanpa internet",
+  "ws_ck_books": "Pembukuan usaha Anda, disimpan di perangkat ini sampai cloud menerimanya",
   "ws_ck_choices": "Pilihan Anda",
   "ws_ck_choices_about": "Tidak ada yang perlu dinyalakan atau dimatikan, karena LynkOmni tidak menyimpan apa pun yang opsional. Anda bisa menghapus pilihan sendiri di perangkat ini kapan saja.",
   "ws_ck_clear": "Hapus pengaturan saya",

@@ -19,6 +19,7 @@ import type { InvoicesRegister } from "./invoices.js";
 import { CRM } from "./crm.generated.js";
 import { duplicates, fieldValueOk, forecast, kindsFor, maySee, merge, stageMove, visibleFields } from "./crm.js";
 import { ENTERPRISE } from "./enterprise.generated.js";
+import { keepValue, keptValue } from "./storage.js";
 import { moveInCheck, flowSteps, parseAmount, roleProblems, splitCharges } from "./enterprise.js";
 import type { EnterpriseRegister } from "./enterprise.js";
 import type { CrmRegister } from "./crm.js";
@@ -37,8 +38,8 @@ export interface OfficeCtx {
 }
 /** Each service's pages in the register's slots (overview, list, reports, automations, settings); records open from a list. */
 export const OFFICE_PAGES: Record<OfficeService, readonly { id: string; slot: string }[]> = {
-  lynkacc: [{ id: "acc_overview", slot: "overview" }, { id: "acc_record", slot: "list" }, { id: "acc_bills", slot: "list" }, { id: "acc_claims", slot: "list" }, { id: "acc_bank", slot: "list" }, { id: "acc_journal", slot: "list" }, { id: "acc_adjust", slot: "list" }, { id: "acc_assets", slot: "list" }, { id: "acc_reconcile", slot: "reports" }, { id: "acc_reports", slot: "reports" },
-    { id: "acc_close", slot: "reports" }, { id: "acc_tax", slot: "reports" }, { id: "acc_currency", slot: "reports" }, { id: "acc_stock", slot: "reports" }, { id: "acc_groups", slot: "reports" },
+  lynkacc: [{ id: "acc_overview", slot: "overview" }, { id: "acc_record", slot: "list" }, { id: "acc_receivables", slot: "list" }, { id: "acc_bills", slot: "list" }, { id: "acc_claims", slot: "list" }, { id: "acc_bank", slot: "list" }, { id: "acc_journal", slot: "list" }, { id: "acc_adjust", slot: "list" }, { id: "acc_assets", slot: "list" }, { id: "acc_reconcile", slot: "reports" }, { id: "acc_reports", slot: "reports" },
+    { id: "acc_close", slot: "reports" }, { id: "acc_group", slot: "reports" }, { id: "acc_tax", slot: "reports" }, { id: "acc_currency", slot: "reports" }, { id: "acc_stock", slot: "reports" }, { id: "acc_groups", slot: "reports" },
     { id: "acc_entity", slot: "settings" }, { id: "ent_flows", slot: "settings" }, { id: "ent_roles", slot: "settings" }, { id: "ent_entities", slot: "settings" }, { id: "ent_movein", slot: "settings" }],
   lynkinv: [{ id: "inv_overview", slot: "overview" }, { id: "inv_list", slot: "list" }, { id: "inv_new", slot: "list" }, { id: "inv_documents", slot: "list" }, { id: "inv_credit", slot: "reports" }, { id: "inv_ways", slot: "settings" }, { id: "inv_einvoice", slot: "settings" }],
   lynkcrm: [{ id: "crm_list", slot: "overview" }, { id: "crm_orgs", slot: "list" }, { id: "crm_cases", slot: "list" }, { id: "crm_duplicates", slot: "list" }, { id: "crm_pipeline", slot: "reports" }, { id: "crm_fields", slot: "settings" }, { id: "crm_teams", slot: "settings" }],
@@ -75,7 +76,7 @@ export class OfficeView {
   issuedNote = ""; cash = ""; cashNote = ""; crediting = false; credit = { amount: "", reason: "" }; creditNote = "";
   /** LynkAcc's working books and screens (ts/src/accview.ts): every LynkAcc figure comes from entries made there. */
   acc: AccView;
-  constructor(private c: OfficeCtx) { this.acc = new AccView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, taxBp: c.taxBp, ...(c.online ? { online: c.online } : {}) }); }
+  constructor(private c: OfficeCtx) { this.acc = new AccView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, taxBp: c.taxBp, keep: { get: keptValue, set: keepValue }, ...(c.online ? { online: c.online } : {}) }); }
   /** A page the office asks the host to open next (read once). */
   takeJump(): string | null { return this.acc.takeJump(); }
 
