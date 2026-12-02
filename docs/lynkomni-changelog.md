@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.152.1 (2026-12-02)
+- Fix: the Word, Excel and CSV buttons now also save inside the review viewer the owner opens (the page hands the file to the viewer, which asks the person to confirm); in any other browser it is the browser's own download, as before.
+
 ## v0.152.0 (2026-12-02)
 - Send finished results. Any LynkAcc result (statements, the journal, the bank reconciliation, the asset register) can now be sent by email to anyone: the email carries a secure link to the file that ends after a while, and the file is kept in LynkFiles. From the reconcile page a statement can also go as a statement card in the LynkChat conversation with a customer who owes. Offline it waits as queued and goes as soon as the device is online; it shows accepted only when LynkOmni's servers take it. One shared part (ts/src/sendout.ts) so every other service sends the same way. All new words are in 38 languages.
 
