@@ -1291,7 +1291,7 @@ html { font-size: 100%; }
 /* The office pages inside the Business app on a phone: notes are quiet help text and the pages' own buttons look like the
    app's buttons (the phone's .note is its error line, and its button classes are named differently). */
 .of-phone p.note { min-height: 0; font-size: 13px; font-weight: 400; color: var(--text-secondary); }
-.of-phone button.primary, .of-phone button.secondary, .of-phone a.button { flex: none; min-height: 48px; padding: 4px 16px; border-radius: var(--radius-control); font-weight: 700; cursor: pointer; }
+.of-phone button.primary, .of-phone button.secondary, .of-phone a.button { flex: 0 1 auto; min-inline-size: 0; max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; min-height: 48px; padding: 4px 16px; border-radius: var(--radius-control); font-weight: 700; cursor: pointer; }
 .of-phone button.primary { border: 0; background: var(--brand-primary); color: var(--on-brand); }
 .of-phone button.primary:disabled, .of-phone button.secondary:disabled { background: var(--bg-subtle); color: var(--text-muted); cursor: not-allowed; }
 .of-phone button.secondary, .of-phone a.button { border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); display: inline-flex; align-items: center; text-decoration: none; }
@@ -1318,7 +1318,8 @@ html { font-size: 100%; }
 .acl-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; align-items: end; }
 .acl-form .of-field { max-inline-size: none; }
 .acl-jl { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: end; grid-column: 1 / -1; }
-.acl-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.acl-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-inline-size: 0; }
+.acl-acts > button, .acl-acts > a, .of-sample > button { max-inline-size: 100%; min-inline-size: 0; white-space: normal; overflow-wrap: anywhere; text-align: center; height: auto; }
 .acl-who { max-inline-size: 320px; }
 .acl-trail li { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .of-check { display: flex; gap: 8px; align-items: center; min-block-size: 44px; }
