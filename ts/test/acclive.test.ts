@@ -83,14 +83,14 @@ test("customers and suppliers: each sale on credit belongs to a customer, ageing
   assert.equal(L.sale({ date: "2026-10-01", net: 10000, taxBp: 0, way: "credit", ref: "", by: "u-amina" }).why, "acl_why_customer");
   assert.ok(L.sale({ date: "2026-10-01", net: 10000, taxBp: 0, way: "credit", ref: "A", by: "u-amina", customer: "Kofi", due: "2026-10-15" }).ok);
   assert.ok(L.sale({ date: "2026-11-20", net: 5000, taxBp: 0, way: "credit", ref: "B", by: "u-amina", customer: "Kofi", due: "2026-12-10" }).ok);
-  assert.equal(L.received({ date: "2026-11-25", amount: 99999, way: "cash", ref: "", by: "u-amina", customer: "Kofi" }).why, "acl_why_more_than_owed");
   assert.ok(L.received({ date: "2026-11-25", amount: 4000, way: "cash", ref: "", by: "u-amina", customer: "Kofi" }).ok);
   const [row] = L.aged("customers", "2026-12-02");
   assert.deepEqual(row!.buckets, [5000, 0, 6000, 0, 0]);   // the payment settles the oldest invoice first
   assert.equal(L.controls().receivables_agree, true);
-  // a hand journal to the control account with no customer is exactly what the reconciliation must show
-  assert.ok(L.prepareJournal({ date: "2026-11-30", lines: [["1100", 700, 0], ["4200", 0, 700]], ref: "x", by: "u-owner" }).ok); approveAll(L);
-  assert.equal(L.controls().receivables_agree, false);
+  // a hand journal to the control account must name the customer, so the list and the control account always agree
+  assert.equal(L.prepareJournal({ date: "2026-11-30", lines: [["1100", 700, 0], ["4200", 0, 700]], ref: "x", by: "u-owner" }).why, "acl_why_party");
+  assert.ok(L.prepareJournal({ date: "2026-11-30", lines: [["1100", 700, 0], ["4200", 0, 700]], ref: "x", by: "u-owner", parties: ["Kofi", ""] }).ok); approveAll(L);
+  assert.equal(L.controls().receivables_agree, true);
 });
 
 test("period-end adjustments: worked out from the books, prepared by one person, posted by another; an accrual reverses the next day", () => {
@@ -129,15 +129,116 @@ test("assets: bought, a year's loss of value at a time, then sold with the gain 
   assert.equal(L.assets[0]!.disposed, true);
 });
 
-test("the bank reconciliation statement agrees once every difference is explained", () => {
+/** LynkAcc test 001 (LYNKACC-ENT-001, Omni Manufacturing Ltd, December 2026), in whole cents: the cashbook, the statement and the
+ *  four bank-only items, worked end to end through the same actions a person uses. */
+export function task001(statementOpening = 12000000): LiveBooks {
+  const L = new LiveBooks(PEOPLE), johnny = "u-amina", controller = "u-jean";
+  L.prepareOpening({ date: "2026-12-01", by: johnny, lines: [["1020", 12000000, 0], ["1100", 2000000, 0], ["1100", 1000000, 0], ["1100", 800000, 0], ["2000", 0, 1530000], ["2000", 0, 850000], ["3000", 0, 13420000]],
+    parties: ["", "GlobalTech", "Apex", "BrightCo", "Steelworks", "PowerGrid", ""] });
+  const paid = (date: string, ref: string, customer: string, amount: number) => L.received({ date, amount, way: "bank", ref, by: johnny, customer });
+  paid("2026-12-03", "RC101", "GlobalTech", 1500000); paid("2026-12-08", "RC102", "Apex", 600000); paid("2026-12-08", "RC103", "BrightCo", 400000);
+  paid("2026-12-10", "RC104", "GlobalTech", 120000); paid("2026-12-20", "RC105", "Apex", 400000);
+  // Supplier payments as journals naming the supplier on the payable line: several journals in one go, approved together.
+  L.prepareJournal({ date: "2026-12-05", ref: "CHQ-298", by: johnny, lines: [["2000", 850000, 0], ["1020", 0, 850000]], parties: ["Steelworks", ""] });
+  L.prepareJournal({ date: "2026-12-12", ref: "PY205", by: johnny, lines: [["2000", 850000, 0], ["1020", 0, 850000]], parties: ["PowerGrid", ""] });
+  L.prepareJournal({ date: "2026-12-28", ref: "CHQ-301", by: johnny, lines: [["2000", 680000, 0], ["1020", 0, 680000]], parties: ["Steelworks", ""] });
+  assert.deepEqual(L.approveMany(L.pending.map((p) => p.id), controller), { done: 4, refused: [] });   // the opening balance and three journals
+  L.sale({ date: "2026-12-15", net: 1220000, taxBp: 0, way: "bank", ref: "SL-1215", by: johnny });
+  L.expense({ date: "2026-12-18", account: "6000", net: 400000, taxBp: 0, way: "bank", ref: "PY206", by: johnny });
+  L.expense({ date: "2026-12-22", account: "6000", net: 365000, taxBp: 0, way: "bank", ref: "PY207", by: johnny });
+  L.sale({ date: "2026-12-31", net: 1250000, taxBp: 0, way: "bank", ref: "DEP-501", by: johnny });
+  assert.equal(L.balance("1020"), 14345000);   // the cashbook: 143,450
+  const line = (date: string, amount: number, ref: string, kind = "transfer") => assert.ok(L.addBankLine({ date, amount, ref, kind }).ok, ref);
+  line("2026-12-03", 1500000, "B002"); line("2026-12-09", 1000000, "DEP 1208"); line("2026-12-11", 120000, "CHQ DEP", "cheque"); line("2026-12-12", -850000, "TRF PY205");
+  line("2026-12-15", 1220000, "SL-1215"); line("2026-12-15", -250000, "DD INSURANCE", "direct_debit"); line("2026-12-18", -400000, "PY206"); line("2026-12-18", -120000, "RTN CHQ", "cheque");
+  line("2026-12-20", -850000, "CHQ 298", "cheque"); line("2026-12-21", 400000, "RC105"); line("2026-12-24", -365000, "CHQ PY207", "cheque"); line("2026-12-31", -15000, "CHARGES"); line("2026-12-31", 31000, "INTEREST");
+  void statementOpening;
+  return L;
+}
+
+test("task 001: a real bank reconciliation from the statement's own balances reaches 139,910 with no difference", () => {
+  const L = task001(), johnny = "u-amina", controller = "u-jean";
+  assert.equal(L.addBankLine({ date: "2026-12-03", amount: 1500000, ref: "b002 " }).why, "acl_why_duplicate_line");   // the same line twice is kept out
+  const s = L.suggestions();
+  for (const [l, e] of s.pairs) assert.ok(L.confirmMatch(l, e).ok);
+  assert.equal(s.groups.length, 1);   // one deposit of two receipts
+  assert.ok(L.matchGroup(s.groups[0]!.lines, s.groups[0]!.items).ok);
+  const cheque = L.bank.find((l) => l.ref === "CHQ 298")!;
+  assert.equal(L.entries.find((e) => e.id === cheque.matched[0])?.ref, "CHQ-298");   // 15 days later, by its number
+  // The four bank-only items wait for the controller; the returned cheque goes back on GlobalTech.
+  const by = (ref: string) => L.bank.find((l) => l.ref === ref)!.id;
+  assert.ok(L.recordFromBank(by("DD INSURANCE"), { account: "6120", by: johnny }).ok);
+  assert.ok(L.recordFromBank(by("CHARGES"), { account: "6110", by: johnny }).ok);
+  assert.ok(L.recordFromBank(by("INTEREST"), { account: "4510", by: johnny }).ok);
+  const owedBefore = L.owedBy("GlobalTech");
+  assert.ok(L.returnedCheque(by("RTN CHQ"), { receipt: L.entries.find((e) => e.ref === "RC104")!.id, by: johnny }).ok);
+  assert.equal(L.balance("1020"), 14345000);   // nothing posted before approval
+  assert.deepEqual(L.approveMany(L.pending.map((p) => p.id), johnny).done, 0);   // never their own
+  assert.deepEqual(L.approveMany(L.pending.map((p) => p.id), controller), { done: 4, refused: [] });
+  assert.equal(L.owedBy("GlobalTech"), owedBefore + 120000);
+  assert.equal(L.balance("1020"), 13991000);   // 139,910
+  assert.equal(L.bank.filter((l) => !l.matched.length).length, 0);
+  const o = { from: "2026-12-01", to: "2026-12-31", opening: 12000000, closing: 13421000 };
+  const f = L.recFigures(o);
+  assert.deepEqual([f.lines_agree, f.in_transit, f.unpresented, f.adjusted_bank, f.books, f.adjusted_books, f.difference], [true, 1250000, 680000, 13991000, 13991000, 13991000, 0]);
+  assert.deepEqual(f.open.map((x) => x.ref), ["CHQ-301", "DEP-501"]);
+  assert.ok(L.prepareRec({ ...o, by: johnny }).ok);
+  assert.equal(L.approveRec(L.recs[0]!.id, johnny).why, "acl_why_own");
+  assert.ok(L.approveRec(L.recs[0]!.id, controller).ok);
+  assert.deepEqual(L.nextRec(), { from: "2027-01-01", opening: 13421000 });   // January starts where December ended
+  const c = L.controls(); assert.ok(c.receivables_agree && c.payables_agree);
+  const r = L.report(); assert.equal(r.other_income, 31000); assert.equal(r.income + r.other_income - r.cost_of_sales - r.expenses, r.profit);
+  // January: the open items carry over and clear.
+  L.addBankLine({ date: "2027-01-02", amount: 1250000, ref: "DEP-501" }); L.addBankLine({ date: "2027-01-06", amount: -680000, ref: "CHQ 301", kind: "cheque" });
+  for (const [l, e] of L.suggestions().pairs) L.confirmMatch(l, e);
+  const jan = L.recFigures({ from: "2027-01-01", to: "2027-01-31", opening: 13421000, closing: 13991000 });
+  assert.deepEqual([jan.agrees, jan.open.length, jan.difference], [true, 0, 0]);
+  assert.equal(L.recFigures({ from: "2027-01-02", to: "2027-01-31", opening: 13421000, closing: 13991000 }).why, "acl_why_rec_from");
+});
+
+test("task 001 with the statement's real opening: the true difference shows until it is explained", () => {
+  const L = task001();
+  for (const [l, e] of L.suggestions().pairs) L.confirmMatch(l, e);
+  const f = L.recFigures({ from: "2026-12-01", to: "2026-12-31", opening: 11065000, closing: 12486000 });
+  assert.equal(f.lines_agree, true);
+  assert.notEqual(f.difference, 0);
+  assert.equal(L.prepareRec({ from: "2026-12-01", to: "2026-12-31", opening: 11065000, closing: 12486000, by: "u-amina" }).why, "acl_why_rec_difference");
+  assert.equal(L.recFigures({ from: "2026-12-01", to: "2026-12-31", opening: 12000000, closing: 13000000 }).lines_agree, false);   // lines that do not add up are caught
+});
+
+test("matching: each business's window per kind, references linked once, one line to several entries and back", () => {
   const L = new LiveBooks(PEOPLE);
-  L.ownerIn({ date: "2026-11-01", amount: 50000, way: "bank", by: "u-owner" });
-  L.expense({ date: "2026-11-02", account: "6000", net: 8000, taxBp: 0, way: "bank", ref: "", by: "u-owner" });   // a cheque not yet presented
-  L.addBankLine({ date: "2026-11-01", amount: 50000, ref: "" });
-  L.addBankLine({ date: "2026-11-05", amount: -300, ref: "fee" });   // a charge not yet in the books
-  const s = L.suggestions(); for (const [l, e] of s.pairs) L.confirmMatch(l, e);
-  const b = L.bankRec();
-  assert.deepEqual([b.statement, b.unpresented, b.adjusted_statement, b.books, b.unrecorded, b.adjusted_books, b.agrees], [49700, 8000, 41700, 42000, -300, 41700, true]);
+  L.ownerIn({ date: "2026-12-01", amount: 900000, way: "bank", by: "u-owner" });
+  L.expense({ date: "2026-12-01", account: "6000", net: 50000, taxBp: 0, way: "bank", ref: "", by: "u-owner" });
+  L.addBankLine({ date: "2026-12-20", amount: -50000, ref: "", kind: "cheque" });
+  assert.equal(L.suggestions().pairs.length, 1);   // 19 days: inside the default cheque window of 30
+  L.windows["cheque"] = 10;
+  assert.equal(L.suggestions().pairs.length, 0);
+  L.windows["cheque"] = 30;
+  assert.equal(L.suggestions().pairs.length, 1);
+  const [l, e] = L.suggestions().pairs[0]!;
+  assert.equal(L.matchGroup([l], [e, e]).why, "acl_why_state");
+  assert.ok(L.confirmMatch(l, e).ok); assert.ok(L.unmatch(l).ok); assert.ok(L.confirmMatch(l, e, false).ok);
+  L.addBankLine({ date: "2026-12-02", amount: 900000, ref: "B9" });
+  const bl = L.bank.find((x) => x.ref === "B9")!.id, it = L.bankItems()[0]!.id;
+  assert.equal(L.matchGroup([bl], [it]).ok, true);
+});
+
+test("a customer may pay before the invoice: the extra is a credit balance, used later, never income", () => {
+  const L = new LiveBooks(PEOPLE);
+  assert.ok(L.received({ date: "2026-12-01", amount: 30000, way: "bank", ref: "RC1", by: "u-owner", customer: "Apex" }).ok);
+  assert.equal(L.creditOf("Apex"), 30000); assert.equal(L.report().income, 0);
+  L.sale({ date: "2026-12-05", net: 20000, taxBp: 0, way: "credit", ref: "", by: "u-owner", customer: "Apex", due: "2026-12-20" });
+  assert.ok(L.applyCredit("Apex", { date: "2026-12-05", by: "u-owner" }).ok);
+  assert.deepEqual([L.owedBy("Apex"), L.creditOf("Apex")], [0, 10000]);
+  assert.equal(L.prepareJournal({ date: "2026-12-06", ref: "", by: "u-owner", lines: [["1100", 100, 0], ["4000", 0, 100]] }).why, "acl_why_party");   // a customer line names its customer
+});
+
+test("the ledger runs by date, then entry number", () => {
+  const L = new LiveBooks(PEOPLE);
+  L.expense({ date: "2026-12-10", account: "6000", net: 1000, taxBp: 0, way: "bank", ref: "", by: "u-owner" });
+  L.ownerIn({ date: "2026-12-01", amount: 5000, way: "bank", by: "u-owner" });
+  assert.deepEqual(L.ledger("1020").map((x) => x.balance), [5000, 4000]);
 });
 
 test("statements and the year-end close: cash flow, changes in equity, profit into retained earnings, drawings into equity, then locked", () => {

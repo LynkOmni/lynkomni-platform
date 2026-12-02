@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { rateBp, roundDiv, split, allocate, taxLine, billMove, approvers, mayApprove, match3, earlyDiscount, mileage, cardMatch, depreciation, loanSchedule, loanLines,
-  disposal, repeatDates, reversalDate, mayPost, twoPerson, closeMissing, bankMatch, trialBalance, statements, yearEndLines, cashFlow, equityChanges, revalue,
+  disposal, refsMatch, bankGroups, reconcile, isDuplicateLine, repeatDates, reversalDate, mayPost, twoPerson, closeMissing, bankMatch, trialBalance, statements, yearEndLines, cashFlow, equityChanges, revalue,
   stockCost, consolidate, mirror, budgetVsActual, fundSpendOk, dimsOk, entityTools, type Line } from "../src/books.js";
 import { BOOKS, CHART } from "../src/books.generated.js";
 
@@ -39,6 +39,10 @@ test("dates, closing, two people and the bank", () => {
   for (const c of V.two_person) assert.deepEqual(twoPerson(BOOKS, c.k, c.p, c.a), c.expect);
   for (const c of V.close) assert.deepEqual(closeMissing(BOOKS, c.done), c.expect);
   assert.deepEqual(bankMatch(BOOKS, V.bank.lines, V.bank.items), V.bank.expect);
+  for (const c of V.bank_more) { assert.deepEqual(bankMatch(BOOKS, c.lines, c.items, undefined, c.windows ?? undefined, c.links), c.expect); assert.deepEqual(bankGroups(BOOKS, c.lines, c.items, c.windows ?? undefined), c.groups); }
+  for (const c of V.refs) assert.equal(refsMatch(c.a, c.b, c.links), c.expect, JSON.stringify(c));
+  for (const c of V.reconcile) assert.deepEqual(reconcile(c.o, c.c, c.l, c.b, c.open, c.nib), c.expect);
+  for (const c of V.duplicates) assert.equal(isDuplicateLine(c.line, c.existing), c.expect);
 });
 test("statements, revaluation, stock value and group books", () => {
   const ents = V.entries.map((e: { lines: unknown[] }) => ({ lines: lines(e.lines) }));

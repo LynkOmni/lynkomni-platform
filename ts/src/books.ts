@@ -9,7 +9,7 @@ export interface BooksRegister {
   expenses: { card_match_days: number };
   closing: { checklist: string[]; year_end_account: string };
   two_person: { kinds: string[] };
-  bank: { match_days: number };
+  bank: { match_days: number; windows: Record<string, number>; group_max: number; window_max_days: number };
   statements: { cash_flow_groups: Record<string, string[]> };
   group: { intercompany_accounts: string[] };
   dimensions: { kinds: string[] };
@@ -107,7 +107,8 @@ export const earlyDiscount = (amount: number, rateBp: number, withinDays: number
 // ---- staff spending ----------------------------------------------------------------------------------------------------------
 export const mileage = (kmThousandths: number, rate: number): number => mulDiv(kmThousandths, rate, 1000);
 export const allowance = (days: number, rate: number): number => days * rate;
-export interface Dated { id: string; amount: number; day: number; ref?: string }
+export interface Dated { id: string; amount: number; day: number; ref?: string; kind?: string }
+export interface RefLink { bank: string; book: string }
 export function cardMatch(B: BooksRegister, spends: readonly Dated[], receipts: readonly Dated[], days?: number) {
   const lim = days ?? B.expenses.card_match_days;
   const used = new Set<number>(), matched: [string, string][] = [], missing: string[] = [];
@@ -215,16 +216,37 @@ export function yearEndLines(B: BooksRegister, chart: Record<string, Account>, t
 }
 
 // ---- banks -------------------------------------------------------------------------------------------------------------------
-export function bankMatch(B: BooksRegister, lines: readonly Dated[], items: readonly Dated[], days?: number) {
-  const lim = days ?? B.bank.match_days;
+/** The parts of a reference that identify it: runs of letters and digits holding at least one digit (CHQ-301 gives 301). */
+function refTokens(text: string): Set<string> {
+  const out = new Set<string>(); let cur = "";
+  for (const ch of `${text.toUpperCase()} `) {
+    if (/^[\p{L}\p{N}]$/u.test(ch)) cur += ch;
+    else { if (/\p{N}/u.test(cur)) out.add(cur); cur = ""; }
+  }
+  return out;
+}
+/** A bank reference and a book reference name the same payment: the same number appears in both, or the person linked them. */
+export function refsMatch(lineRef: string | undefined, itemRef: string | undefined, links: readonly RefLink[] = []): boolean {
+  const a = (lineRef ?? "").trim().toUpperCase(), b = (itemRef ?? "").trim().toUpperCase();
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const tb = refTokens(b);
+  for (const x of refTokens(a)) if (tb.has(x)) return true;
+  return links.some((l) => l.bank.trim().toUpperCase() === a && l.book.trim().toUpperCase() === b);
+}
+export function windowFor(B: BooksRegister, kind: string | undefined, windows?: Record<string, number>): number {
+  const w = windows ?? B.bank.windows;
+  return Math.trunc(w[kind || "other"] ?? w["other"] ?? B.bank.match_days);
+}
+export function bankMatch(B: BooksRegister, lines: readonly Dated[], items: readonly Dated[], days?: number, windows?: Record<string, number>, links: readonly RefLink[] = []) {
   const used = new Set<number>(), matched: [string, string][] = [], unmatched: string[] = [];
   for (const ln of lines) {
+    const lim = days ?? windowFor(B, ln.kind, windows);
     let best: [number, number, number] | null = null;
     items.forEach((it, i) => {
       if (used.has(i) || it.amount !== ln.amount) return;
-      const gap = Math.abs(it.day - ln.day);
-      if (gap > lim) return;
-      const ref = !!it.ref && (ln.ref ?? "").includes(it.ref);
+      const gap = Math.abs(it.day - ln.day), ref = refsMatch(ln.ref, it.ref, links);
+      if (!ref && gap > lim) return;
       const key: [number, number, number] = [ref ? 0 : 1, gap, i];
       if (best === null || key[0] < best[0] || (key[0] === best[0] && (key[1] < best[1] || (key[1] === best[1] && key[2] < best[2])))) best = key;
     });
@@ -232,6 +254,47 @@ export function bankMatch(B: BooksRegister, lines: readonly Dated[], items: read
     else { const i = (best as [number, number, number])[2]; used.add(i); matched.push([ln.id, items[i]!.id]); }
   }
   return { matched, unmatched };
+}
+/** The first set of 2 to most candidates (fewest first, then in order) whose amounts add up exactly to target. */
+function bankSubset(target: number, cands: readonly Dated[], most: number): string[] | null {
+  const pick = (n: number, from: number, acc: number[]): number[] | null => {
+    if (acc.length === n) return acc.reduce((s, i) => s + cands[i]!.amount, 0) === target ? acc : null;
+    for (let i = from; i < cands.length; i++) { const got = pick(n, i + 1, [...acc, i]); if (got) return got; }
+    return null;
+  };
+  for (let n = 2; n <= most; n++) { const got = pick(n, 0, []); if (got) return got.map((i) => cands[i]!.id); }
+  return null;
+}
+const byGap = (day: number) => (x: Dated, y: Dated): number => (Math.abs(x.day - day) - Math.abs(y.day - day)) || (x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
+/** Suggested matches of one line to several book items, or several lines to one item, where the amounts add up exactly. */
+export function bankGroups(B: BooksRegister, lines: readonly Dated[], items: readonly Dated[], windows?: Record<string, number>, most?: number): { lines: string[]; items: string[] }[] {
+  const max = most ?? B.bank.group_max, groups: { lines: string[]; items: string[] }[] = [], usedL = new Set<string>(), usedI = new Set<string>();
+  for (const ln of lines) {
+    const lim = windowFor(B, ln.kind, windows);
+    const cands = items.filter((it) => !usedI.has(it.id) && (it.amount > 0) === (ln.amount > 0) && Math.abs(it.day - ln.day) <= lim).sort(byGap(ln.day)).slice(0, 12);
+    const got = bankSubset(ln.amount, cands, max);
+    if (got) { groups.push({ lines: [ln.id], items: got }); usedL.add(ln.id); got.forEach((g) => usedI.add(g)); }
+  }
+  for (const it of items) {
+    if (usedI.has(it.id)) continue;
+    const cands = lines.filter((ln) => !usedL.has(ln.id) && (ln.amount > 0) === (it.amount > 0) && Math.abs(it.day - ln.day) <= windowFor(B, ln.kind, windows)).sort(byGap(it.day)).slice(0, 12);
+    const got = bankSubset(it.amount, cands, max);
+    if (got) { groups.push({ lines: got, items: [it.id] }); usedI.add(it.id); got.forEach((g) => usedL.add(g)); }
+  }
+  return groups;
+}
+/** One bank reconciliation from the statement's own balances (see core/books.py reconcile). */
+export function reconcile(opening: number, closing: number, lines: readonly number[], bookBalance: number, openItems: readonly number[], notInBooks: readonly number[]) {
+  const lines_total = lines.reduce((s, x) => s + x, 0), in_transit = openItems.filter((a) => a > 0).reduce((s, a) => s + a, 0);
+  const unpresented = openItems.filter((a) => a < 0).reduce((s, a) => s - a, 0), unrecorded = notInBooks.reduce((s, a) => s + a, 0);
+  const adjusted_bank = closing + in_transit - unpresented, adjusted_books = bookBalance + unrecorded;
+  return { lines_total, lines_agree: opening + lines_total === closing, lines_off: closing - opening - lines_total, in_transit, unpresented, adjusted_bank, books: bookBalance,
+    unrecorded, adjusted_books, difference: adjusted_bank - adjusted_books, agrees: opening + lines_total === closing && adjusted_bank === adjusted_books };
+}
+/** A statement line with the same date, amount and reference as one already in. */
+export function isDuplicateLine(line: { date: string; amount: number; ref?: string }, existing: readonly { date: string; amount: number; ref?: string }[]): boolean {
+  const norm = (r?: string): string => (r ?? "").toUpperCase().split(/\s+/).filter(Boolean).join(" ");
+  return existing.some((x) => x.date === line.date && x.amount === line.amount && norm(x.ref) === norm(line.ref));
 }
 
 // ---- statements --------------------------------------------------------------------------------------------------------------

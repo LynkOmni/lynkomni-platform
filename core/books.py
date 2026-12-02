@@ -299,20 +299,49 @@ def year_end_lines(tb):
 
 
 # ---- banks -------------------------------------------------------------------------------------------------------------------
-def bank_match(lines, items, days=None):
-    """Statement lines matched to book items of the same amount within the days: a matching reference first, then the
-    nearest date, then the order. lines and items: [{"id", "amount", "day", "ref"}]."""
-    days = BOOKS["bank"]["match_days"] if days is None else days
+def _ref_tokens(text):
+    """The parts of a reference that identify it: runs of letters and digits that hold at least one digit (CHQ-301 gives 301)."""
+    out, cur = set(), ""
+    for ch in (text or "").upper() + " ":
+        if ch.isalnum():
+            cur += ch
+        else:
+            if any(c.isdigit() for c in cur):
+                out.add(cur)
+            cur = ""
+    return out
+
+
+def refs_match(line_ref, item_ref, links=()):
+    """A bank reference and a book reference name the same payment: the same number appears in both, or the person linked them."""
+    a, b = (line_ref or "").strip().upper(), (item_ref or "").strip().upper()
+    if not a or not b:
+        return False
+    if a == b or _ref_tokens(a) & _ref_tokens(b):
+        return True
+    return any((l.get("bank") or "").strip().upper() == a and (l.get("book") or "").strip().upper() == b for l in links)
+
+
+def window_for(kind, windows=None):
+    w = BOOKS["bank"]["windows"] if windows is None else windows
+    return int(w.get(kind or "other", w.get("other", BOOKS["bank"]["match_days"])))
+
+
+def bank_match(lines, items, days=None, windows=None, links=()):
+    """Statement lines matched to book items of the same amount: a matching reference first (however late it clears), then the
+    nearest date within the line's window, then the order. lines: [{"id", "amount", "day", "ref", "kind"?}]; items: [{"id",
+    "amount", "day", "ref"}]. days (one window for every kind) is kept for older callers."""
     used, matched, unmatched = set(), [], []
     for ln in lines:
+        lim = days if days is not None else window_for(ln.get("kind"), windows)
         best = None
         for i, it in enumerate(items):
             if i in used or it["amount"] != ln["amount"]:
                 continue
             gap = abs(it["day"] - ln["day"])
-            if gap > days:
+            ref = refs_match(ln.get("ref"), it.get("ref"), links)
+            if not ref and gap > lim:
                 continue
-            ref = bool(it.get("ref")) and it["ref"] in (ln.get("ref") or "")
             key = (0 if ref else 1, gap, i)
             if best is None or key < best:
                 best = key
@@ -321,6 +350,62 @@ def bank_match(lines, items, days=None):
         else:
             used.add(best[2]); matched.append([ln["id"], items[best[2]]["id"]])
     return {"matched": matched, "unmatched": unmatched}
+
+
+def _subset(target, cands, most):
+    """The first set of 2 to most candidates (fewest first, then in order) whose amounts add up exactly to target."""
+    from itertools import combinations
+    for n in range(2, most + 1):
+        for combo in combinations(range(len(cands)), n):
+            if sum(cands[i]["amount"] for i in combo) == target:
+                return [cands[i]["id"] for i in combo]
+    return None
+
+
+def bank_groups(lines, items, windows=None, most=None):
+    """Suggested matches of one line to several book items, or several lines to one item, where the amounts add up exactly.
+    Candidates have the same sign, are within the window of the line's kind and are the 12 nearest by date. Each line and item
+    is used once; lines are tried first (one deposit for several receipts), then items (one payment shown as several lines)."""
+    most = BOOKS["bank"]["group_max"] if most is None else most
+    groups, used_l, used_i = [], set(), set()
+    for ln in lines:
+        lim = window_for(ln.get("kind"), windows)
+        cands = sorted([it for it in items if it["id"] not in used_i and (it["amount"] > 0) == (ln["amount"] > 0) and abs(it["day"] - ln["day"]) <= lim],
+                       key=lambda it: (abs(it["day"] - ln["day"]), it["id"]))[:12]
+        got = _subset(ln["amount"], cands, most)
+        if got:
+            groups.append({"lines": [ln["id"]], "items": got}); used_l.add(ln["id"]); used_i.update(got)
+    for it in items:
+        if it["id"] in used_i:
+            continue
+        cands = sorted([ln for ln in lines if ln["id"] not in used_l and (ln["amount"] > 0) == (it["amount"] > 0) and abs(it["day"] - ln["day"]) <= window_for(ln.get("kind"), windows)],
+                       key=lambda ln: (abs(it["day"] - ln["day"]), ln["id"]))[:12]
+        got = _subset(it["amount"], cands, most)
+        if got:
+            groups.append({"lines": got, "items": [it["id"]]}); used_i.add(it["id"]); used_l.update(got)
+    return groups
+
+
+def reconcile(opening, closing, lines, book_balance, open_items, not_in_books):
+    """One bank reconciliation from the statement's own balances. lines: the period's statement amounts; open_items: book amounts
+    not yet on the statement (money paid in positive, payments negative); not_in_books: statement amounts not yet in the books.
+    The difference is what is still unexplained (0 when the two agree)."""
+    lines_total = sum(lines)
+    in_transit = sum(a for a in open_items if a > 0)
+    unpresented = -sum(a for a in open_items if a < 0)
+    unrecorded = sum(not_in_books)
+    adjusted_bank = closing + in_transit - unpresented
+    adjusted_books = book_balance + unrecorded
+    return {"lines_total": lines_total, "lines_agree": opening + lines_total == closing, "lines_off": closing - opening - lines_total,
+            "in_transit": in_transit, "unpresented": unpresented, "adjusted_bank": adjusted_bank, "books": book_balance,
+            "unrecorded": unrecorded, "adjusted_books": adjusted_books, "difference": adjusted_bank - adjusted_books,
+            "agrees": opening + lines_total == closing and adjusted_bank == adjusted_books}
+
+
+def is_duplicate_line(line, existing):
+    """A statement line with the same date, amount and reference as one already in."""
+    norm = lambda r: " ".join((r or "").upper().split())
+    return any(x["date"] == line["date"] and x["amount"] == line["amount"] and norm(x.get("ref")) == norm(line.get("ref")) for x in existing)
 
 
 # ---- statements --------------------------------------------------------------------------------------------------------------

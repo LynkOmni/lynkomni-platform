@@ -152,7 +152,8 @@
    "opening_balance",
    "lock_date_change",
    "bank_details_change",
-   "payroll"
+   "payroll",
+   "bank_reconciliation"
   ],
   "rule": "A sensitive entry is prepared by one person and approved by another; the preparer can never approve their own; every change keeps its history."
  },
@@ -167,7 +168,29 @@
  },
  "bank": {
   "match_days": 3,
-  "rule": "A statement line matches one book item of the same amount within 3 days, a matching reference first; matching rules may name the account for lines that repeat; every bank and mobile-money balance is on one screen; cheques wait in their own account until they clear."
+  "rule": "A statement line matches one book item of the same amount within its window: each business sets the window for each kind of payment (cheques clear later than transfers); a matching reference (a cheque, transfer or invoice number that appears in both, or a link the person saved between a bank reference and a book reference) matches however late the line clears, and the nearest date wins among equal amounts. One line may match several book items, or several lines one item, only when the amounts add up exactly. A match is a suggestion until a person confirms it. A line with the same date, amount and reference as one already in is kept out unless the person confirms it is a second line. Matching rules may name the account for lines that repeat; every bank and mobile-money balance is on one screen; cheques wait in their own account until they clear.",
+  "windows": {
+   "transfer": 3,
+   "card": 3,
+   "mobile": 3,
+   "cash": 3,
+   "direct_debit": 7,
+   "cheque": 30,
+   "other": 3
+  },
+  "window_max_days": 180,
+  "group_max": 4,
+  "reconcile": {
+   "rule": "A reconciliation covers a period of one statement: the statement's opening and closing balances are typed from the statement, the lines must add up from one to the other, and the books are reconciled to the real closing balance: closing balance plus money paid in not yet on the statement, less payments not yet presented, must equal the balance in the books plus the statement lines not yet in the books. The difference is shown until it is explained. A period starts the day after the last approved reconciliation and opens at its closing balance; items still open carry into the next month. It is prepared by one person and approved by another; before the first reconciliation, book items dated before its start are the agreed starting point.",
+   "states": [
+    "prepared",
+    "approved"
+   ]
+  },
+  "record_as": {
+   "default": "approve",
+   "rule": "A bank line recorded straight into the books (a fee, interest, a returned cheque) is prepared and waits for a second person like any journal, unless the owner allows these to post at once."
+  }
  },
  "tax": {
   "kinds": [
