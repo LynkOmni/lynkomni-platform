@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.152.2 (2026-12-02)
+- Fix (owner report): the From date on LynkAcc's reports took no typing, because each key redraws the page and the box was drawn again from the wrong place. It now keeps what is typed and the reports follow the date. A new browser check (tests/test_typing_stays.py, CI layout part 5) types into every box on every screen of every page and fails if anything typed is lost.
+
 ## v0.152.1 (2026-12-02)
 - Fix: the Word, Excel and CSV buttons now also save inside the review viewer the owner opens (the page hands the file to the viewer, which asks the person to confirm); in any other browser it is the browser's own download, as before.
 
