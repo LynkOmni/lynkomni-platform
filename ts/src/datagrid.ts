@@ -40,7 +40,8 @@ export class DataGrid {
   html(t: Tf, esc: (s: string) => string, prefix: string, problems: readonly (string | null)[] = []): string {
     const box = (c: GridCol, r: number): string => {
       const id = `dg-${this.id}-${r}-${c.key}`, v = this.rows[r]![c.key] ?? "", label = `${t(c.label)} · ${t("of_grid_row", { n: r + 1 })}`;
-      if (c.kind === "choice") return `<select id="${id}" aria-label="${esc(label)}" data-in="${prefix}:${this.id}:${r}:${c.key}">${(c.options ?? []).map(([val, lab]) => `<option value="${esc(val)}"${val === v ? " selected" : ""}>${esc(lab)}</option>`).join("")}</select>`;
+      if (c.kind === "choice" && !(c.options ?? []).some(([val]) => val === v) && (c.options ?? []).length) { this.rows[r]![c.key] = (c.options ?? []).some(([val]) => val === this.fill[c.key]) ? this.fill[c.key]! : c.options![0]![0]; }   // what shows is what is saved
+      if (c.kind === "choice") return `<select id="${id}" aria-label="${esc(label)}" data-in="${prefix}:${this.id}:${r}:${c.key}">${(c.options ?? []).map(([val, lab]) => `<option value="${esc(val)}"${val === this.rows[r]![c.key] ? " selected" : ""}>${esc(lab)}</option>`).join("")}</select>`;
       const mode = c.kind === "amount" ? "decimal" : c.kind === "date" ? "numeric" : "text";
       return `<input id="${id}" aria-label="${esc(label)}" data-in="${prefix}:${this.id}:${r}:${c.key}" inputmode="${mode}" autocomplete="off" value="${esc(v)}"${c.hint ? ` placeholder="${esc(t(c.hint))}"` : ""}>`;
     };
@@ -50,7 +51,7 @@ export class DataGrid {
     }).join("");
     return `<div class="dg-wrap"><table class="of-table dg"><thead><tr>${this.cols.map((c) => `<th>${esc(t(c.label))}</th>`).join("")}<th><span class="sr-only">${esc(t("of_col_action"))}</span></th></tr></thead><tbody>${rows}</tbody></table></div>
       <div class="acl-acts"><button class="secondary" data-act="${prefix}:${this.id}:add">${esc(t("of_grid_add"))}</button></div>
-      <details class="dg-paste"><summary>${esc(t("of_grid_paste"))}</summary><label class="of-field" for="dg-${this.id}-paste"><span>${esc(t("of_grid_paste_how"))}</span><textarea id="dg-${this.id}-paste" rows="3" data-draft data-in="${prefix}:${this.id}:paste" placeholder="${esc(t("of_grid_paste_hint"))}"></textarea></label>
+      <details class="dg-paste"${this.pasted ? " open" : ""}><summary>${esc(t("of_grid_paste"))}</summary><label class="of-field" for="dg-${this.id}-paste"><span>${esc(t("of_grid_paste_how"))}</span><textarea id="dg-${this.id}-paste" rows="3" data-draft data-in="${prefix}:${this.id}:paste" placeholder="${esc(t("of_grid_paste_hint"))}"></textarea></label>
       <div class="acl-acts"><button class="secondary" data-act="${prefix}:${this.id}:fill">${esc(t("of_grid_fill"))}</button></div></details>`;
   }
   private pasted = "";
