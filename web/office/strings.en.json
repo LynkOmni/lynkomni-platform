@@ -896,5 +896,7 @@
  "of_sample_business": "Sample business",
  "acl_dup_how": "Add them only if the statement truly shows them twice.",
  "of_acct_4050": "Sales returns and allowances",
- "of_acct_6810": "Impairment loss on trade receivables"
+ "of_acct_6810": "Impairment loss on trade receivables",
+ "of_acct_1520": "Impairment so far",
+ "of_acct_6910": "Impairment loss on assets"
 }
