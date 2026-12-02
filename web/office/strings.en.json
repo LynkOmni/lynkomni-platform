@@ -898,5 +898,12 @@
  "of_acct_4050": "Sales returns and allowances",
  "of_acct_6810": "Impairment loss on trade receivables",
  "of_acct_1520": "Impairment so far",
- "of_acct_6910": "Impairment loss on assets"
+ "of_acct_6910": "Impairment loss on assets",
+ "of_acct_1050": "Cash in transit",
+ "of_acct_1550": "Investments in subsidiaries",
+ "of_acct_1560": "Goodwill",
+ "of_acct_3400": "Non-controlling interest",
+ "of_acct_3900": "Opening balances to clear",
+ "of_acct_4060": "Sales to group entities",
+ "of_acct_5050": "Purchases from group entities"
 }
