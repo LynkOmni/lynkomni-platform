@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-yLrcNxsd010kPeeqBSGOpVYk+XXjgcbd4iTOJIBGQbc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-vpaa3VszKr6o0ZBAzDUhybtyGKuWCHOcMIhAPmf6dYA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -14745,7 +14745,7 @@ class GlView {
         return `<label class="of-field" for="${id}"><span>${glEsc(this.t(label))}</span><select id="${id}" data-in="of:gl:f:${key}">${opts.map(([a, b]) => `<option value="${glEsc(a)}"${a === v ? " selected" : ""}>${glEsc(b)}</option>`).join("")}</select></label>`;
     }
     table(head, rows) {
-        return `<div class="dg-wrap"><table class="of-table"><thead><tr>${head.map((h) => `<th>${glEsc(this.t(h))}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td data-label="${glEsc(this.t(head[i]))}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+        return `<div class="dg-wrap"><table class="of-table of-stack"><thead><tr>${head.map((h) => `<th>${glEsc(this.t(h))}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td data-label="${glEsc(this.t(head[i]))}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     }
     grid(id, cols, fill = {}, start = 1) {
         const old = this[id], g = new DataGrid(id, cols, 0, fill);

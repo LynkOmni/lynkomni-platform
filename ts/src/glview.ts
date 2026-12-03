@@ -70,7 +70,7 @@ export class GlView {
     return `<label class="of-field" for="${id}"><span>${glEsc(this.t(label))}</span><select id="${id}" data-in="of:gl:f:${key}">${opts.map(([a, b]) => `<option value="${glEsc(a)}"${a === v ? " selected" : ""}>${glEsc(b)}</option>`).join("")}</select></label>`;
   }
   private table(head: string[], rows: string[][]): string {
-    return `<div class="dg-wrap"><table class="of-table"><thead><tr>${head.map((h) => `<th>${glEsc(this.t(h))}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td data-label="${glEsc(this.t(head[i]!))}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    return `<div class="dg-wrap"><table class="of-table of-stack"><thead><tr>${head.map((h) => `<th>${glEsc(this.t(h))}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td data-label="${glEsc(this.t(head[i]!))}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
   private grid(id: "dg" | "ar" | "gm" | "mr" | "jg" | "cg" | "tl" | "at" | "rl", cols: GridCol[], fill: Record<string, string> = {}, start = 1): DataGrid {
     const old = this[id], g = new DataGrid(id, cols, 0, fill);
