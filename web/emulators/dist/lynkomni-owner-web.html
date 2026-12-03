@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-gvbkL1TEpDlj5VYvRK9/YduRWDMaUTiqlpKy1Qu1Xis='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-C+1EFGkuS2Vp9ic7BYDu09DaNQhHPVFOJygEHIoQdnE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -13439,7 +13439,7 @@ class SalesView {
     }
     sampleLine() { return this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${soEsc(this.t("so_sample_on"))}</span></p>` : ""; }
     top(page) { return `<h1>${soEsc(this.t(`of_page_${page}`))}</h1>${this.sampleLine()}${this.people()}${this.noteHtml()}`; }
-    btn(act, word, cls = "secondary") { return `<button class="${cls}" data-act="of:so:${act}">${soEsc(this.t(word))}</button>`; }
+    btn(act, word, cls = "secondary") { return `<button class="${cls}" data-act="of:so:${soEsc(act)}">${soEsc(this.t(word))}</button>`; }
     said(r, okWord, vars = {}) { this.note = r.ok ? { ok: true, text: this.t(okWord, vars) } : { ok: false, text: this.t(r.why ?? "so_why_state") }; }
     table(head, rows) {
         return `<div class="dg-wrap"><table class="of-table"><thead><tr>${head.map((h) => `<th>${soEsc(this.t(h))}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td data-label="${soEsc(this.t(head[i]))}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -13684,6 +13684,8 @@ class SalesView {
             this.said(r, S.so(r.id ?? "")?.state === "credit_hold" ? "so_ok_order_held" : "so_ok_order", { no: r.id ?? "" });
         }
         else if (k === "releaseopen") {
+            if (!S.so(v))
+                return true;
             this.open = `release:${v}`;
             this.releaseWhy = "";
         }
@@ -13704,6 +13706,8 @@ class SalesView {
         else if (k === "cancel")
             this.said(S.cancel(v), "so_ok_cancelled", { no: v });
         else if (k === "retopen") {
+            if (!S.inv(v))
+                return true;
             this.open = `return:${v}`;
             this.ret = { line: "0", qty: "1", condition: "good", reason: "not_needed" };
         }
@@ -13714,8 +13718,10 @@ class SalesView {
             if (r.ok)
                 this.open = "";
         }
-        else if (k === "trail")
-            this.open = `trail:${v}`;
+        else if (k === "trail") {
+            if (S.trail.some((x) => x.no === v))
+                this.open = `trail:${v}`;
+        }
         else if (k === "close")
             this.open = "";
         else if (k === "hold") {

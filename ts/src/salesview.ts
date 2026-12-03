@@ -44,7 +44,7 @@ export class SalesView {
   }
   private sampleLine(): string { return this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${soEsc(this.t("so_sample_on"))}</span></p>` : ""; }
   private top(page: string): string { return `<h1>${soEsc(this.t(`of_page_${page}`))}</h1>${this.sampleLine()}${this.people()}${this.noteHtml()}`; }
-  private btn(act: string, word: string, cls = "secondary"): string { return `<button class="${cls}" data-act="of:so:${act}">${soEsc(this.t(word))}</button>`; }
+  private btn(act: string, word: string, cls = "secondary"): string { return `<button class="${cls}" data-act="of:so:${soEsc(act)}">${soEsc(this.t(word))}</button>`; }
   private said(r: { ok: boolean; why?: string }, okWord: string, vars: Record<string, string | number> = {}): void { this.note = r.ok ? { ok: true, text: this.t(okWord, vars) } : { ok: false, text: this.t(r.why ?? "so_why_state") }; }
   private table(head: string[], rows: string[][]): string {
     return `<div class="dg-wrap"><table class="of-table"><thead><tr>${head.map((h) => `<th>${soEsc(this.t(h))}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td data-label="${soEsc(this.t(head[i]!))}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -234,18 +234,18 @@ export class SalesView {
     else if (k === "accept") this.said(S.respond(v, "accepted"), "so_ok_accepted", { no: v });
     else if (k === "reject") this.said(S.respond(v, "rejected"), "so_ok_rejected", { no: v });
     else if (k === "convert") { const r = S.convert(v, who); this.said(r, S.so(r.id ?? "")?.state === "credit_hold" ? "so_ok_order_held" : "so_ok_order", { no: r.id ?? "" }); }
-    else if (k === "releaseopen") { this.open = `release:${v}`; this.releaseWhy = ""; }
+    else if (k === "releaseopen") { if (!S.so(v)) return true; this.open = `release:${v}`; this.releaseWhy = ""; }
     else if (k === "release") { const r = S.releaseHold(v, who, this.releaseWhy); this.said(r, "so_ok_released", { no: v }); if (r.ok) this.open = ""; }
     else if (k === "deliver") { const r = S.deliver(v, who); this.said(r, "so_ok_delivered", { no: r.id ?? "" }); }
     else if (k === "invoice") { const r = S.invoice(v, who); this.said(r, "so_ok_invoiced", { no: r.id ?? "" }); }
     else if (k === "cancel") this.said(S.cancel(v), "so_ok_cancelled", { no: v });
-    else if (k === "retopen") { this.open = `return:${v}`; this.ret = { line: "0", qty: "1", condition: "good", reason: "not_needed" }; }
+    else if (k === "retopen") { if (!S.inv(v)) return true; this.open = `return:${v}`; this.ret = { line: "0", qty: "1", condition: "good", reason: "not_needed" }; }
     else if (k === "return") {
       const qty = parseAmount(this.ret.qty, 3) ?? -1;
       const r = S.returnGoods(v, [{ line: Number(this.ret.line), qty, condition: this.ret.condition === "damaged" ? "damaged" : "good", reason: this.ret.reason }], who);
       this.said(r, "so_ok_credit", { no: r.id ?? "" }); if (r.ok) this.open = "";
     }
-    else if (k === "trail") this.open = `trail:${v}`;
+    else if (k === "trail") { if (S.trail.some((x) => x.no === v)) this.open = `trail:${v}`; }
     else if (k === "close") this.open = "";
     else if (k === "hold") { const p = S.profile(v); if (p) { S.setProfile({ name: p.name, hold: !p.hold }); this.note = { ok: true, text: this.t(p.hold ? "so_ok_hold_on" : "so_ok_hold_off", { name: p.name }) }; } }
     else if (k === "out") { const kind = w as OutputKind; if ((OUTPUT_KINDS as readonly string[]).includes(kind)) deliverOutput(this.docFor(), kind); }
