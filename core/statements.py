@@ -258,8 +258,33 @@ def from_mt940(text):
     return {"format": "mt940", "header": HEADER, "rows": rows, "opening": opening, "closing": closing, "missing": []}
 
 
+def from_qif(text):
+    """A QIF statement (Quicken Interchange Format): records of D (date), T or U (amount), N (number), P (payee) and M (memo) lines,
+    each record ending with ^. Dates are M/D/Y (the usual order) unless the file itself shows a first number above 12, which means
+    day first. An apostrophe before a two-digit year means 20YY."""
+    firsts = [(int(a), int(b)) for a, b in re.findall(r"^D\s*(\d{1,2})[/.-](\d{1,2})", text, re.M)]
+    month_first = not any(a > 12 for a, _ in firsts) or any(b > 12 for _, b in firsts)
+    rows = []
+    for rec in re.split(r"\n\^\s*(?:\n|$)", text.replace("\r", "")):
+        f = {}
+        for ln in rec.split("\n"):
+            k, v = ln[:1], ln[1:].strip()
+            if k and not ln.startswith("!") and k not in f:
+                f[k] = v
+        if "D" not in f or ("T" not in f and "U" not in f):
+            continue
+        raw = re.sub(r"\s+", "", re.sub(r"'\s*", "/20", f["D"], count=1))
+        amt = f.get("T", f.get("U", ""))
+        date, ref = read_date(raw, month_first), f.get("N", "")
+        desc = " ".join(x for x in (f.get("P"), f.get("M")) if x)
+        rows.append([date or raw, read_amount(amt) or amt, ref, desc, "cheque" if re.fullmatch(r"\d+", ref) else _kind_from(ref, desc)])
+    return {"format": "qif", "header": list(HEADER), "rows": rows, "opening": None, "closing": None, "missing": []}
+
+
 def detect(text):
     t = str(text).lstrip()
+    if re.match(r"!Type:", t, re.I):
+        return "qif"
     if "<Document" in t and ("camt.053" in t or "<BkToCstmrStmt>" in t):
         return "camt.053"
     if "OFXHEADER" in t[:200] or "<OFX>" in t:
@@ -272,6 +297,8 @@ def detect(text):
 def read(text, month_first=False, year=None):
     """Any statement text: the format is found from its content."""
     f = detect(text)
+    if f == "qif":
+        return from_qif(text)
     if f == "camt.053":
         return from_camt(text)
     if f == "ofx":

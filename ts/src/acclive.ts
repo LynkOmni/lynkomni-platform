@@ -14,6 +14,8 @@ import { GlCore, fxLines, glDayOk, isCurrency, mayMove, GL_RATE_SOURCES } from "
 import type { GlState, Rate } from "./glcore.js";
 import { GL } from "./gl.generated.js";
 const GL_ESCALATE = GL.approval_matrix.escalate_days;
+import { GlReports } from "./glreport.js";
+import { GlBank, GL_BANK_PARENT, GL_DIFFERENCE_ACCOUNT, GL_REOPEN_ROLES, GL_TOLERANCE_MAX } from "./glbank.js";
 import { GlControl, monthOf, shareOut, driverShares, spread, splitLines, addMonth, dayIn } from "./glclose.js";
 
 const ACL_B = BOOKS as unknown as BooksRegister;
@@ -42,7 +44,7 @@ export interface Posted { id: string; no: number; date: string; kind: string; re
 export interface PostEnv { ledgers?: string[]; cur?: { code: string; rate: Rate; tx: [number, number][] }; docDate?: string; src?: string; key?: string; dims?: Record<string, string>[]; reason?: string; authority?: string; corrects?: string; hist?: { state: GlState; by: string; at: string }[] }
 /** A journal written but not yet posted: draft, then submitted (waiting in pending), approved and posted. */
 export interface Draft { id: string; state: GlState; date: string; lines: Line[]; ref: string; by: string; parties: string[]; env: PostEnv; pending: string | null; entry: string | null; hist: { state: GlState; by: string; at: string }[] }
-export interface Pending { id: string; kind: "manual_journal" | "reversal" | "lock_date_change" | "opening_balance" | "correction" | "write_off" | "asset_in" | "asset_review" | "impairment"; date: string; lines: Line[]; ref: string; by: string; lock?: string; adj?: Adj; party?: string; asset?: string; lp?: string[]; bankLine?: string; src?: "bank" | "returned"; returnOf?: string;
+export interface Pending { id: string; kind: "manual_journal" | "reversal" | "lock_date_change" | "opening_balance" | "correction" | "write_off" | "asset_in" | "asset_review" | "impairment"; date: string; lines: Line[]; ref: string; by: string; lock?: string; adj?: Adj; party?: string; asset?: string; lp?: string[]; bankLine?: string; src?: "bank" | "returned"; returnOf?: string; alsoMatch?: string[]; evidence?: boolean;
   inv?: (InvInfo | null)[]; am?: AssetMove[]; assetsIn?: Asset[]; review?: { years: number; residual: number; reason: string }; env?: PostEnv; draft?: string; correction?: Line[]; risk?: string; since?: string; steps?: { role: string; by: string; at: string }[]; up?: Record<string, string>; upto?: string; working?: { key: string; vars: Record<string, string | number> }[]; gain?: number }
 /** Period-end adjustments of the accounting cycle (ACCA): each is prepared by one person and posted only when another approves. */
 export const ACC_ADJ = ["accrual", "prepayment", "accrued_income", "deferred_income", "provision", "allowance", "bad_debt", "closing_stock", "depreciation", "year_end"] as const;
@@ -76,11 +78,13 @@ export interface ReceivedLine { number: string; order: string; item: string; qty
 export interface PayRun { id: string; dueBy: string; bills: { id: string; amount: number }[]; total: number; by: string; approvedBy: string | null; state: "prepared" | "approved" | "paid" }
 export interface Claim { id: string; account: string; amount: number; date: string; what: string; state: "submitted" | "approved" | "repaid"; by: string; entry: string | null }
 /** A statement line: kind is the kind of payment (its matching window), matched the book entries it is matched to (none yet: []). */
-export interface BankLine { id: string; date: string; amount: number; ref: string; desc: string; kind: string; matched: string[] }
+export interface BankLine { id: string; date: string; amount: number; ref: string; desc: string; kind: string; matched: string[];
+  /** The bank account (a ledger account under 1020); absent means 1020. */ acct?: string; /** The statement file it came in. */ batch?: string;
+  /** A line the bank itself reversed with another line: the two cancel out and need nothing in the books. */ reversedWith?: string; /** Pays part of one entry. */ partial?: boolean }
 /** The kinds of payment a statement line can be, each with the business's own matching window (catalog/books.v1.json bank.windows). */
 export const ACC_BANK_KINDS: readonly string[] = Object.keys((BOOKS as unknown as { bank: { windows: Record<string, number> } }).bank.windows);
 /** A bank reconciliation: one statement period, prepared by one person and approved by another. */
-export interface Rec { id: string; from: string; to: string; opening: number; closing: number; lines: string[]; by: string; approvedBy: string | null }
+export interface Rec { id: string; from: string; to: string; opening: number; closing: number; lines: string[]; by: string; approvedBy: string | null; acct?: string }
 /** Accounts that are lists of people: every movement on them names the customer or supplier it belongs to. */
 export const ACC_PARTY_ACCOUNTS: readonly string[] = ["1100", "2000", "2510"];
 export interface OwnAccount { code: string; name: string; parent: string }
@@ -121,7 +125,13 @@ export class LiveBooks {
   gl = new GlCore(); drafts: Draft[] = [];
   /** Months and their close, templates, recurring journals, schedules, approval rules and documents (ts/src/glclose.ts). */
   ctl = new GlControl();
-  constructor(readonly people: readonly Person[]) { this.gl.now = () => this.now(); this.ctl.now = () => this.now(); }
+  /** The bank accounts, saved matching rules, statement files and reconciliation reopenings (enterprise step 2c). */
+  banks = new GlBank();
+  /** Report runs, budgets, saved views, bulk actions and imports (enterprise step 2c). */
+  reps = new GlReports();
+  /** The bank account being worked on: lines, matches and reconciliations below belong to it. */
+  bankCode = GL_BANK_PARENT;
+  constructor(readonly people: readonly Person[]) { this.gl.now = () => this.now(); this.ctl.now = () => this.now(); this.banks.now = () => this.now(); this.reps.now = () => this.now(); }
 
   // ---- accounts ------------------------------------------------------------------------------------------------------------
   /** The chart plus the business's own accounts; an own account always sits under a chart account and adds up into it. */
@@ -570,6 +580,7 @@ export class LiveBooks {
     const p = this.pending.find((x) => x.id === id);
     if (!p) return aclNo("acl_why_state");
     if (!twoPerson(ACL_B, p.kind, p.by, who).ok) return this.fail("acl_t_approved", "acl_why_own");
+    if (p.evidence && !(p.bankLine && this.docs[p.bankLine]?.length)) return this.fail("acl_t_approved", "gl_why_evidence");
     const gate = this.stepGate(p, who);
     if (gate) return gate;
     let r: Result;
@@ -582,7 +593,7 @@ export class LiveBooks {
       r = this.post(kind, p.date, p.kind === "reversal" ? "" : p.ref, p.lines, p.by, who, p.kind === "reversal" ? p.ref : null, p.party ?? "", "", p.lp ?? [], { ...(p.inv ? { inv: p.inv } : {}), ...(p.am ? { am: p.am } : {}), env: this.approvedEnv(p, who) });
       if (r.ok && p.assetsIn) for (const a of p.assetsIn) this.assets.push(a);
       if (r.ok && p.kind === "impairment") this.applyImpairment(p);
-      if (r.ok && p.bankLine) { const l = this.bank.find((x) => x.id === p.bankLine); if (l) l.matched = [r.id!]; }
+      if (r.ok && p.bankLine) { const l = this.bank.find((x) => x.id === p.bankLine); if (l) l.matched = [...(p.alsoMatch ?? []), r.id!]; }
       if (r.ok && p.returnOf) { const e = this.entries.find((x) => x.id === p.returnOf); if (e) e.returned = p.bankLine ?? r.id!; }
       if (r.ok && p.kind === "reversal") { const e = this.entries.find((x) => x.id === p.ref); if (e) { e.reversedBy = r.id; e.state = "reversed"; (e.hist ??= []).push({ state: "reversed", by: who, at: this.now() }); } }
       if (r.ok && p.draft) { const d = this.drafts.find((x) => x.id === p.draft); if (d) { d.state = "posted"; d.entry = r.id; d.pending = null; d.hist.push({ state: "approved", by: who, at: this.now() }, { state: "posted", by: who, at: this.now() }); } }
@@ -1190,30 +1201,50 @@ export class LiveBooks {
   // ---- the bank ---------------------------------------------------------------------------------------------------------------
   /** A line from the bank statement (typed, pasted or read from the bank's file); amounts in, out as negative. A line with the same
    *  date, amount and reference as one already in is kept out unless the person says it is a second line (again). */
-  addBankLine(o: { date: string; amount: number; ref: string; desc?: string; kind?: string; again?: boolean }): Result {
+  addBankLine(o: { date: string; amount: number; ref: string; desc?: string; kind?: string; again?: boolean; batch?: string }): Result {
     if (!aclDateOk(o.date)) return aclNo("acl_why_date");
     if (!aclWhole(o.amount) || o.amount === 0) return aclNo("acl_why_amount");
-    const ref = o.ref.trim(), kind = o.kind && o.kind in this.windows ? o.kind : "other";
-    if (!o.again && isDuplicateLine({ date: o.date, amount: o.amount, ref }, this.bank)) return aclNo("acl_why_duplicate_line");
+    const ref = o.ref.trim(), kind = o.kind && o.kind in this.windows ? o.kind : "other", last = this.lastRec();
+    if (last && o.date <= last.to) return aclNo("gl_why_rec_locked");
+    if (!o.again && isDuplicateLine({ date: o.date, amount: o.amount, ref }, this.bank.filter(this.onBank))) return aclNo("acl_why_duplicate_line");
     const id = this.id("l");
-    this.bank.push({ id, date: o.date, amount: o.amount, ref, desc: (o.desc ?? "").trim(), kind, matched: [] });
+    this.bank.push({ id, date: o.date, amount: o.amount, ref, desc: (o.desc ?? "").trim(), kind, matched: [], ...(this.bankCode !== GL_BANK_PARENT ? { acct: this.bankCode } : {}), ...(o.batch ? { batch: o.batch } : {}) });
     this.step("acl_t_bank_line", { amount: o.amount }, true, null);
     return aclYes(id);
   }
   /** A bank line not yet matched and not waiting for an approver. */
-  lineOpen = (l: BankLine): boolean => !l.matched.length && !this.pending.some((p) => p.bankLine === l.id);
-  /** Every book entry already matched to a statement line. */
-  private usedEntries(): Set<string> { return new Set(this.bank.flatMap((l) => l.matched)); }
-  /** One entry's movement on the bank account. */
-  bankMove = (e: Posted): number => e.lines.filter(([a]) => a === "1020").reduce((s, [, d, c]) => s + d - c, 0);
-  /** Book movements of the bank account not yet matched, as the matcher reads them (opening balances are never on a statement). */
+  lineOpen = (l: BankLine): boolean => !l.matched.length && !l.reversedWith && !this.pending.some((p) => p.bankLine === l.id);
+  /** The bank account a statement line belongs to. */
+  acctOf = (l: BankLine): string => l.acct ?? GL_BANK_PARENT;
+  /** Whether a line belongs to the bank account being worked on. */
+  onBank = (l: BankLine): boolean => this.acctOf(l) === this.bankCode;
+  /** The bank account being worked on, by its ledger account (1020 or one of its sub-accounts). */
+  useBank(code: string): Result { if (!this.banks.codes().includes(code)) return aclNo("acl_why_account"); this.bankCode = code; return aclYes(code); }
+  /** The currency of a bank account (the company's own unless the account says otherwise). */
+  bankCurrency = (code = this.bankCode): string => this.banks.account(code, this.gl.entity.currency).currency || this.gl.entity.currency;
+  /** Entries fully matched to a statement line, and how much of each entry partial lines have paid so far. */
+  private coverage(upTo = "9999-12-31"): { full: Set<string>; part: Map<string, number> } {
+    const full = new Set<string>(), part = new Map<string, number>();
+    for (const l of this.bank) if (l.date <= upTo && this.acctOf(l) === this.bankCode) for (const e of l.matched) {
+      if (l.partial) part.set(e, (part.get(e) ?? 0) + l.amount); else full.add(e);
+    }
+    return { full, part };
+  }
+  /** One entry's movement on the bank account being worked on: in the account's own currency when the entry was written in it. */
+  bankMove = (e: Posted): number => {
+    const code = this.bankCode, cur = this.bankCurrency(code), foreign = cur !== this.gl.entity.currency;
+    if (foreign) return e.cur?.code === cur ? e.lines.reduce((s, [a], i) => a === code ? s + (e.cur!.tx[i]?.[0] ?? 0) - (e.cur!.tx[i]?.[1] ?? 0) : s, 0) : 0;
+    return e.lines.filter(([a]) => a === code).reduce((s, [, d, c]) => s + d - c, 0);
+  };
+  /** Book movements of the bank account not yet matched, as the matcher reads them (opening balances are never on a statement). A
+   *  partly paid entry shows what is still open. */
   bankItems(): { id: string; amount: number; day: number; ref: string }[] {
-    const used = this.usedEntries();
-    return this.entries.filter((e) => !used.has(e.id) && e.kind !== "opening").flatMap((e) => { const n = this.bankMove(e); return n ? [{ id: e.id, amount: n, day: aclDay(e.date), ref: e.ref }] : []; });
+    const { full, part } = this.coverage();
+    return this.entries.filter((e) => !full.has(e.id) && e.kind !== "opening").flatMap((e) => { const n = this.bankMove(e) - (part.get(e.id) ?? 0); return n ? [{ id: e.id, amount: n, day: aclDay(e.date), ref: e.ref }] : []; });
   }
   /** Suggested matches (never applied until a person confirms): one to one, and groups whose amounts add up exactly. */
   suggestions(): { pairs: [string, string][]; groups: { lines: string[]; items: string[] }[]; unmatched: string[] } {
-    const lines = this.bank.filter(this.lineOpen).map((l) => ({ id: l.id, amount: l.amount, day: aclDay(l.date), ref: `${l.ref} ${l.desc}`.trim(), kind: l.kind }));
+    const lines = this.bank.filter((l) => this.onBank(l) && this.lineOpen(l)).map((l) => ({ id: l.id, amount: l.amount, day: aclDay(l.date), ref: `${l.ref} ${l.desc}`.trim(), kind: l.kind }));
     const items = this.bankItems(), m = bankMatch(ACL_B, lines, items, undefined, this.windows, this.links);
     const pairs = m.matched as [string, string][], takenI = new Set(pairs.map(([, e]) => e));
     const restL = lines.filter((l) => (m.unmatched as string[]).includes(l.id)), restI = items.filter((i) => !takenI.has(i.id));
@@ -1227,7 +1258,7 @@ export class LiveBooks {
   /** Matches one line to several entries, or several lines to one entry, only when the amounts add up exactly. */
   matchGroup(lineIds: readonly string[], entryIds: readonly string[], remember = false): Result {
     const ls = lineIds.map((id) => this.bank.find((x) => x.id === id)), items = this.bankItems(), es = entryIds.map((id) => items.find((i) => i.id === id));
-    if (!ls.length || !es.length || (ls.length > 1 && es.length > 1) || ls.some((l) => !l || !this.lineOpen(l)) || es.some((e) => !e) || new Set(lineIds).size !== lineIds.length || new Set(entryIds).size !== entryIds.length) return aclNo("acl_why_state");
+    if (!ls.length || !es.length || (ls.length > 1 && es.length > 1) || ls.some((l) => !l || !this.lineOpen(l) || !this.onBank(l)) || es.some((e) => !e) || new Set(lineIds).size !== lineIds.length || new Set(entryIds).size !== entryIds.length) return aclNo("acl_why_state");
     const lt = ls.reduce((s, l) => s + l!.amount, 0), et = es.reduce((s, e) => s + e!.amount, 0);
     if (lt !== et) return aclNo("acl_why_not_add_up");
     for (const l of ls) l!.matched = [...entryIds];
@@ -1239,22 +1270,173 @@ export class LiveBooks {
   unmatch(lineId: string): Result {
     const l = this.bank.find((x) => x.id === lineId);
     if (!l || !l.matched.length || this.recs.some((r) => r.approvedBy && r.lines.includes(lineId)) || l.matched.some((e) => this.entries.find((x) => x.id === e)?.kind === "bank" || this.entries.find((x) => x.id === e)?.kind === "returned")) return aclNo("acl_why_state");
-    l.matched = [];
+    l.matched = []; delete l.partial;
     this.step("acl_t_unmatched", { amount: l.amount }, true, null);
     return aclYes(lineId);
   }
+  /** The tolerance this business allows between a line and its entry, in whole minor units (never above the register's maximum). */
+  bankTolerance = 0;
+  setTolerance(n: number): Result { if (!aclWhole(n) || n < 0 || n > GL_TOLERANCE_MAX) return aclNo("gl_why_tolerance"); this.bankTolerance = n; return aclYes(String(n)); }
+  /** A line that pays part of one entry (BNK-003 partial): same direction and smaller than what is still open; the rest stays open. */
+  matchPartial(lineId: string, entryId: string): Result {
+    const l = this.bank.find((x) => x.id === lineId), e = this.bankItems().find((i) => i.id === entryId);
+    if (!l || !e || !this.lineOpen(l) || !this.onBank(l)) return aclNo("acl_why_state");
+    if (Math.sign(l.amount) !== Math.sign(e.amount) || Math.abs(l.amount) >= Math.abs(e.amount)) return aclNo("gl_why_partial");
+    l.matched = [entryId]; l.partial = true;
+    this.step("gl_t_partial", { amount: l.amount }, true, entryId);
+    return aclYes(lineId);
+  }
+  /** A line that differs from its entry by no more than the tolerance (BNK-003 tolerance): the difference is posted to the bank
+   *  charges account with the match, waiting for a second person, who approves it only once the line carries its evidence. */
+  matchWithTolerance(lineId: string, entryId: string, by: string): Result {
+    const l = this.bank.find((x) => x.id === lineId), e = this.bankItems().find((i) => i.id === entryId);
+    if (!l || !e || !this.lineOpen(l) || !this.onBank(l)) return aclNo("acl_why_state");
+    if (this.bankCurrency() !== this.gl.entity.currency) return aclNo("gl_why_bank_foreign");
+    const diff = l.amount - e.amount;
+    if (!diff || Math.sign(l.amount) !== Math.sign(e.amount) || Math.abs(diff) > this.bankTolerance) return aclNo("gl_why_tolerance_over");
+    if (!mayPost(l.date, this.lock)) return this.fail("gl_t_tolerance", "acl_why_locked");
+    const n = Math.abs(diff), code = this.bankCode, lines: Line[] = diff > 0 ? [[code, n, 0], [GL_DIFFERENCE_ACCOUNT, 0, n]] : [[GL_DIFFERENCE_ACCOUNT, n, 0], [code, 0, n]];
+    const id = this.id("p");
+    this.pending.push({ id, kind: "manual_journal", date: l.date, lines, ref: l.ref || l.desc, by, bankLine: l.id, src: "bank", alsoMatch: [entryId], evidence: true });
+    this.step("gl_t_tolerance", { amount: diff }, true, null);
+    return aclYes(id);
+  }
+  /** Two open lines of one account that the bank itself reversed (same amount, opposite signs): they cancel and need no entry. */
+  reverseLines(a: string, b: string): Result {
+    const x = this.bank.find((l) => l.id === a), y = this.bank.find((l) => l.id === b);
+    if (!x || !y || a === b || !this.lineOpen(x) || !this.lineOpen(y) || !this.onBank(x) || !this.onBank(y) || x.amount !== -y.amount) return aclNo("gl_why_reversal");
+    x.reversedWith = b; y.reversedWith = a;
+    this.step("gl_t_reversal", { amount: Math.abs(x.amount) }, true, null);
+    return aclYes(a);
+  }
+  /** Undoes a pair of reversed lines while their month is not reconciled. */
+  unreverse(a: string): Result {
+    const x = this.bank.find((l) => l.id === a), y = x?.reversedWith ? this.bank.find((l) => l.id === x.reversedWith) : undefined;
+    if (!x || !y || this.recs.some((r) => r.approvedBy && (r.lines.includes(x.id) || r.lines.includes(y.id)))) return aclNo("acl_why_state");
+    delete x.reversedWith; delete y.reversedWith;
+    this.step("gl_t_unreversed", { amount: Math.abs(x.amount) }, true, null);
+    return aclYes(a);
+  }
+  /** Rules a person saved that fit open lines: line id and the account each suggests (a person still records it). */
+  ruleSuggestions(): { line: string; rule: string; account: string }[] {
+    return this.bank.filter((l) => this.onBank(l) && this.lineOpen(l)).flatMap((l) => { const r = this.banks.ruleFor(this.bankCode, l); return r ? [{ line: l.id, rule: r.id, account: r.account }] : []; });
+  }
+  /** Adds a bank account: a new ledger account under the bank account in the chart, with its bank's name and its currency. */
+  addBankAccount(o: { name: string; bank: string; currency: string; by: string; currencies: readonly string[] }): Result {
+    if (!o.name.trim() || !o.bank.trim()) return aclNo("gl_why_bank_account");
+    if (!o.currencies.includes(o.currency)) return aclNo("gl_why_currency");
+    const a = this.addAccount(o.name, GL_BANK_PARENT);
+    if (!a.ok) return a;
+    const r = this.banks.describe({ code: a.id!, name: o.name, bank: o.bank, currency: o.currency, by: o.by, currencies: o.currencies });
+    if (!r.ok) { this.own = this.own.filter((x) => x.code !== a.id); return aclNo(r.why!); }
+    this.step("gl_t_bank_account", { name: o.name.trim() }, true, null);
+    return aclYes(a.id!);
+  }
+  /** Reads a statement's rows for the bank account being worked on without saving anything (the dry run): rows that would join,
+   *  rows already in (kept out unless the person says they are second lines), and rows with a problem, each with its reason. */
+  statementDryRun(rows: readonly { date: string; amount: number | null; ref: string; desc?: string; kind?: string }[]) {
+    const mine = this.bank.filter(this.onBank), last = this.lastRec(), seen: { date: string; amount: number; ref: string }[] = [];
+    const good: number[] = [], already: number[] = [], errors: { row: number; why: string }[] = [];
+    rows.forEach((r, i) => {
+      const why = !aclDateOk(r.date) ? "acl_why_date" : r.amount === null || !aclWhole(r.amount) || r.amount === 0 ? "acl_why_amount" : last && r.date <= last.to ? "gl_why_rec_locked" : null;
+      if (why) { errors.push({ row: i + 1, why }); return; }
+      const line = { date: r.date, amount: r.amount!, ref: r.ref.trim() };
+      if (isDuplicateLine(line, mine) || isDuplicateLine(line, seen)) already.push(i + 1); else good.push(i + 1);
+      seen.push(line);
+    });
+    return { good, already, errors };
+  }
+  /** Imports a whole statement file for the bank account being worked on, once: nothing joins while a row has a problem, a file
+   *  already imported is refused by its fingerprint, rows already in are kept out, and the file becomes one batch to undo. */
+  importStatement(o: { name: string; format: string; hash: string; rows: readonly { date: string; amount: number | null; ref: string; desc?: string; kind?: string }[]; by: string }): Result & { added?: number; kept?: number } {
+    if (this.banks.seen(this.bankCode, o.hash)) return this.fail("gl_t_statement", "gl_why_same_file");
+    const dry = this.statementDryRun(o.rows);
+    if (dry.errors.length) return this.fail("gl_t_statement", "gl_why_rows");
+    const batch = this.banks.record({ acct: this.bankCode, name: o.name, format: o.format, hash: o.hash, lines: [], by: o.by });
+    if (!batch.ok) return aclNo(batch.why!);
+    const ids: string[] = [];
+    for (const i of dry.good) { const r = o.rows[i - 1]!; const a = this.addBankLine({ date: r.date, amount: r.amount!, ref: r.ref, ...(r.desc ? { desc: r.desc } : {}), ...(r.kind ? { kind: r.kind } : {}), batch: batch.id! }); if (a.ok) ids.push(a.id!); }
+    const b = this.banks.batches.find((x) => x.id === batch.id); if (b) b.lines = ids;
+    this.step("gl_t_statement", { n: ids.length, name: o.name.trim() }, true, null);
+    return { ...aclYes(batch.id!), added: ids.length, kept: dry.already.length };
+  }
+  /** Undoes a whole statement file while none of its lines is matched, reversed, waiting for approval or reconciled. */
+  undoStatement(batchId: string, by: string, today: string): Result {
+    const used = (id: string): boolean => { const l = this.bank.find((x) => x.id === id); return !l || !!l.matched.length || !!l.reversedWith || this.pending.some((p) => p.bankLine === id) || this.recs.some((r) => r.lines.includes(id)); };
+    const why = this.banks.mayUndo(batchId, today, used);
+    if (why) return this.fail("gl_t_statement_undone", why);
+    const b = this.banks.batches.find((x) => x.id === batchId)!;
+    this.bank = this.bank.filter((l) => !b.lines.includes(l.id));
+    this.banks.markUndone(batchId, by);
+    this.step("gl_t_statement_undone", { n: b.lines.length, name: b.name }, true, null);
+    return aclYes(batchId);
+  }
+  // ---- bulk actions and imports (UX-001, MDM-004) -------------------------------------------------------------------------------
+  /** Confirms many suggested one-to-one matches at once after the person saw them all (the preview is suggestions().pairs). It runs
+   *  once; every pair that no longer fits is left out and said; the whole action can be undone as one step. */
+  bulkMatch(pairs: readonly [string, string][], by: string): Result & { done?: number; skipped?: number } {
+    const done: string[] = []; let skipped = 0;
+    for (const [l, e] of pairs) { const r = this.matchGroup([l], [e]); if (r.ok) done.push(l); else skipped++; }
+    if (!done.length) return this.fail("gl_t_bulk", "gl_why_bulk_empty");
+    const log = this.reps.logBulk("bank_match", done, by);
+    if (!log.ok) { for (const l of done) this.unmatch(l); return aclNo(log.why!); }
+    this.step("gl_t_bulk", { n: done.length }, true, null);
+    return { ...aclYes(log.id!), done: done.length, skipped };
+  }
+  /** Undoes a bulk action as one step: every record goes back, or none does (a reconciled line stops it). */
+  undoBulk(id: string, by: string, today: string): Result {
+    const why = this.reps.mayUndoBulk(id, today); if (why) return this.fail("gl_t_bulk_undone", why);
+    const b = this.reps.bulk.find((x) => x.id === id)!;
+    if (b.items.some((l) => this.recs.some((r) => r.approvedBy && r.lines.includes(l)) || !this.bank.find((x) => x.id === l)?.matched.length)) return this.fail("gl_t_bulk_undone", "gl_why_undo_used");
+    for (const l of b.items) this.unmatch(l);
+    this.reps.markBulkUndone(id, by);
+    this.step("gl_t_bulk_undone", { n: b.items.length }, true, null);
+    return aclYes(id);
+  }
+  /** Checks a list of new accounts without saving anything (the dry run): each row's problem, or none. */
+  accountsDryRun(rows: readonly { name: string; parent: string }[]): { row: number; why: string }[] {
+    const errors: { row: number; why: string }[] = [], seen = new Set<string>(), base = CHART as Record<string, Account>;
+    rows.forEach((r, i) => {
+      const n = r.name.trim(), k = `${r.parent}:${n.toLowerCase()}`;
+      const why = !n ? "acl_why_name" : !(r.parent in base) ? "acl_why_account" : this.own.some((a) => a.parent === r.parent && a.name.toLowerCase() === n.toLowerCase()) || seen.has(k) ? "acl_why_duplicate" : null;
+      if (why) errors.push({ row: i + 1, why }); seen.add(k);
+    });
+    return errors;
+  }
+  /** Imports a list of new accounts once: nothing joins while a row has a problem, the same rows never join twice, undone as one. */
+  importAccounts(rows: readonly { name: string; parent: string }[], by: string): Result & { errors?: { row: number; why: string }[] } {
+    const key = GlReports.key("accounts", rows.map((r) => [r.name.trim(), r.parent]));
+    if (this.reps.seenImport(key)) return aclNo("gl_why_same_rows");
+    const errors = this.accountsDryRun(rows); if (errors.length) return { ...aclNo("gl_why_rows"), errors };
+    const ids: string[] = []; for (const r of rows) { const a = this.addAccount(r.name, r.parent); if (a.ok) ids.push(a.id!); }
+    const log = this.reps.logImport("accounts", key, ids, by);
+    return log.ok ? aclYes(log.id!) : aclNo(log.why!);
+  }
+  /** Undoes an import of accounts while none of them has been used in an entry, a draft, a bill or a rule. */
+  undoImport(id: string, by: string, today: string): Result {
+    const imp = this.reps.imports.find((x) => x.id === id);
+    if (!imp || imp.kind !== "accounts") return aclNo("acl_why_state");
+    const used = (code: string): boolean => this.entries.some((e) => e.lines.some(([a]) => a === code)) || this.drafts.some((d) => d.lines.some(([a]) => a === code)) || this.pending.some((p) => p.lines.some(([a]) => a === code)) || this.bills.some((b) => b.account === code) || this.banks.rules.some((r) => r.account === code) || this.banks.accounts.some((a) => a.code === code);
+    const why = this.reps.mayUndoImport(id, today, used); if (why) return this.fail("gl_t_import_undone", why);
+    this.own = this.own.filter((a) => !imp.ids.includes(a.code));
+    this.reps.markImportUndone(id, by);
+    this.step("gl_t_import_undone", { n: imp.ids.length }, true, null);
+    return aclYes(id);
+  }
   /** A bank line with nothing in the books (a fee, interest, a deposit): recorded from the line itself, then matched. It waits for a
    *  second person unless the owner lets lines from the bank post at once. */
-  recordFromBank(lineId: string, o: { account: string; by: string; party?: string }): Result {
+  recordFromBank(lineId: string, o: { account: string; by: string; party?: string; evidence?: boolean }): Result {
     const l = this.bank.find((x) => x.id === lineId);
     if (!l || !this.lineOpen(l)) return aclNo("acl_why_state");
-    if (!this.isAccount(o.account) || o.account === "1020") return aclNo("acl_why_account");
-    const n = Math.abs(l.amount), lines: Line[] = l.amount > 0 ? [["1020", n, 0], [o.account, 0, n]] : [[o.account, n, 0], ["1020", 0, n]];
+    const code = this.acctOf(l);
+    if (!this.isAccount(o.account) || o.account === code || this.banks.codes().includes(o.account)) return aclNo("acl_why_account");
+    if (this.bankCurrency(code) !== this.gl.entity.currency) return aclNo("gl_why_bank_foreign");
+    const n = Math.abs(l.amount), lines: Line[] = l.amount > 0 ? [[code, n, 0], [o.account, 0, n]] : [[o.account, n, 0], [code, 0, n]];
     const party = (o.party ?? "").trim(), bad = this.partyProblem(lines, [], party) ?? (mayPost(l.date, this.lock) ? null : "acl_why_locked");
     if (bad) return this.fail("acl_t_from_bank", bad);
-    if (!this.recordDirect) {
+    if (!this.recordDirect || o.evidence) {
       const id = this.id("p");
-      this.pending.push({ id, kind: "manual_journal", date: l.date, lines, ref: l.ref || l.desc, by: o.by, bankLine: l.id, src: "bank", ...(party ? { party } : {}) });
+      this.pending.push({ id, kind: "manual_journal", date: l.date, lines, ref: l.ref || l.desc, by: o.by, bankLine: l.id, src: "bank", ...(party ? { party } : {}), ...(o.evidence ? { evidence: true } : {}) });
       this.step("acl_t_from_bank_waits", { amount: l.amount }, true, null);
       return aclYes(id);
     }
@@ -1276,7 +1458,7 @@ export class LiveBooks {
     const l = this.bank.find((x) => x.id === lineId), e = this.returnable(lineId).find((x) => x.id === o.receipt);
     if (!l || !this.lineOpen(l) || !e) return aclNo("acl_why_state");
     const back = this.bankMove(e), fee = -l.amount - back;
-    const lines: Line[] = [["1100", back, 0], ...(fee ? [["6110", fee, 0] as Line] : []), ["1020", 0, -l.amount]], lp = [e.party];
+    const lines: Line[] = [["1100", back, 0], ...(fee ? [["6110", fee, 0] as Line] : []), [this.acctOf(l), 0, -l.amount]], lp = [e.party];
     if (!mayPost(l.date, this.lock)) return this.fail("acl_t_returned", "acl_why_locked");
     if (!this.recordDirect) {
       const id = this.id("p");
@@ -1292,37 +1474,46 @@ export class LiveBooks {
 
   // ---- bank reconciliation: from the statement's own balances, prepared by one person, approved by another -------------------
   /** The last approved reconciliation. */
-  lastRec(): Rec | null { return [...this.recs].filter((r) => r.approvedBy).sort((a, b) => a.to.localeCompare(b.to)).pop() ?? null; }
+  /** The reconciliations of the bank account being worked on. */
+  recsHere(): Rec[] { return this.recs.filter((r) => (r.acct ?? GL_BANK_PARENT) === this.bankCode); }
+  lastRec(): Rec | null { return [...this.recsHere()].filter((r) => r.approvedBy).sort((a, b) => a.to.localeCompare(b.to)).pop() ?? null; }
   /** The day after a date. */
   static nextDay(d: string): string { return new Date(Date.parse(`${d}T00:00:00Z`) + 86400000).toISOString().slice(0, 10); }
   /** Where the next reconciliation starts: the day after the last approved one, at its closing balance. */
   nextRec(): { from: string; opening: number } | null { const r = this.lastRec(); return r ? { from: LiveBooks.nextDay(r.to), opening: r.closing } : null; }
   /** The bank reconciliation for one statement period, worked out from the statement's own opening and closing balances. */
   recFigures(o: { from: string; to: string; opening: number; closing: number }) {
-    const prev = this.lastRec(), start = this.recs[0]?.from ?? o.from;
+    const prev = this.lastRec(), start = this.recsHere()[0]?.from ?? o.from;
     const why = !aclDateOk(o.from) || !aclDateOk(o.to) || o.to < o.from ? "acl_why_date" : !aclWhole(o.opening) || !aclWhole(o.closing) ? "acl_why_amount"
       : prev && o.from !== LiveBooks.nextDay(prev.to) ? "acl_why_rec_from" : prev && o.opening !== prev.closing ? "acl_why_rec_opening" : null;
-    const lines = this.bank.filter((l) => l.date >= o.from && l.date <= o.to).sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+    const lines = this.bank.filter((l) => this.onBank(l) && l.date >= o.from && l.date <= o.to).sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
     const dateOf = (id: string): string => this.entries.find((e) => e.id === id)?.date ?? "9999-12-31";
-    const clearedBy = new Set(this.bank.filter((l) => l.date <= o.to).flatMap((l) => l.matched));
-    const open = this.entries.filter((e) => e.date >= start && e.date <= o.to && e.kind !== "opening" && this.bankMove(e) && !clearedBy.has(e.id))
-      .sort((a, b) => a.date.localeCompare(b.date) || a.no - b.no).map((e) => ({ id: e.id, no: e.no, date: e.date, ref: e.ref, amount: this.bankMove(e) }));
-    const notInBooks = lines.filter((l) => !l.matched.length || l.matched.every((id) => dateOf(id) > o.to));
+    const { full, part } = this.coverage(o.to);
+    const open = this.entries.filter((e) => e.date >= start && e.date <= o.to && e.kind !== "opening" && this.bankMove(e) && !full.has(e.id) && this.bankMove(e) !== (part.get(e.id) ?? 0))
+      .sort((a, b) => a.date.localeCompare(b.date) || a.no - b.no).map((e) => ({ id: e.id, no: e.no, date: e.date, ref: e.ref, amount: this.bankMove(e) - (part.get(e.id) ?? 0) }));
+    const notInBooks = lines.filter((l) => !l.reversedWith && (!l.matched.length || l.matched.every((id) => dateOf(id) > o.to)));
     const books = this.entries.filter((e) => e.date <= o.to).reduce((s, e) => s + this.bankMove(e), 0);
+    void part;
     const f = reconcile(o.opening, o.closing, lines.map((l) => l.amount), books, open.map((x) => x.amount), notInBooks.map((l) => l.amount));
     return { ...f, why, lines, open, notInBooks, from: o.from, to: o.to, opening: o.opening, closing: o.closing };
   }
   /** Saves this period's reconciliation for a second person's approval: only when the lines add up and nothing is unexplained. */
   prepareRec(o: { from: string; to: string; opening: number; closing: number; by: string }): Result {
     const f = this.recFigures(o);
-    const why = f.why ?? (this.recs.some((r) => !r.approvedBy) ? "acl_why_waiting_already" : !f.lines_agree ? "acl_why_rec_lines" : f.difference ? "acl_why_rec_difference" : null);
+    const why = f.why ?? (this.recsHere().some((r) => !r.approvedBy) ? "acl_why_waiting_already" : !f.lines_agree ? "acl_why_rec_lines" : f.difference ? "acl_why_rec_difference" : null);
     if (why) return this.fail("acl_t_rec", why);
     const id = this.id("r");
-    this.recs.push({ id, from: o.from, to: o.to, opening: o.opening, closing: o.closing, lines: f.lines.map((l) => l.id), by: o.by, approvedBy: null });
+    this.recs.push({ id, from: o.from, to: o.to, opening: o.opening, closing: o.closing, lines: f.lines.map((l) => l.id), by: o.by, approvedBy: null, ...(this.bankCode !== GL_BANK_PARENT ? { acct: this.bankCode } : {}) });
     this.step("acl_t_rec", { date: o.to }, true, null);
     return aclYes(id);
   }
+  /** Runs a step on a given bank account, then goes back to the one being worked on. */
+  private onAcct<T>(code: string, fn: () => T): T { const here = this.bankCode; this.bankCode = code; try { return fn(); } finally { this.bankCode = here; } }
   approveRec(id: string, who: string): Result {
+    const r0 = this.recs.find((x) => x.id === id);
+    return r0 ? this.onAcct(r0.acct ?? GL_BANK_PARENT, () => this.approveRecHere(id, who)) : aclNo("acl_why_state");
+  }
+  private approveRecHere(id: string, who: string): Result {
     const r = this.recs.find((x) => x.id === id);
     if (!r || r.approvedBy) return aclNo("acl_why_state");
     if (!twoPerson(ACL_B, "bank_reconciliation", r.by, who).ok) return this.fail("acl_t_rec_approved", "acl_why_own");
@@ -1330,6 +1521,20 @@ export class LiveBooks {
     if (!f.agrees) return this.fail("acl_t_rec_approved", "acl_why_rec_changed");
     r.approvedBy = who;
     this.step("acl_t_rec_approved", { date: r.to }, true, null);
+    return aclYes(id);
+  }
+  /** Reopens the latest approved reconciliation of a bank account (BNK-005): a reason, and a manager or the owner who did not prepare
+   *  it. It waits for approval again; who, when and why are kept. */
+  reopenRec(id: string, who: string, reason: string): Result {
+    const r = this.recs.find((x) => x.id === id);
+    if (!r || !r.approvedBy) return aclNo("acl_why_state");
+    const last = this.onAcct(r.acct ?? GL_BANK_PARENT, () => this.lastRec());
+    if (!last || last.id !== id) return this.fail("gl_t_rec_reopened", "gl_why_rec_not_last");
+    if (!reason.trim()) return this.fail("gl_t_rec_reopened", "gl_why_reopen_reason");
+    if (!GL_REOPEN_ROLES.includes(this.role(who)) || who === r.by) return this.fail("gl_t_rec_reopened", "gl_why_reopen_role");
+    r.approvedBy = null;
+    this.banks.reopens.push({ rec: id, by: who, at: this.now(), reason: reason.trim() });
+    this.step("gl_t_rec_reopened", { date: r.to }, true, null);
     return aclYes(id);
   }
   rejectRec(id: string, who: string): Result {
@@ -1385,7 +1590,7 @@ export class LiveBooks {
   /** Everything these books hold, as plain data (amounts stay whole minor units). */
   snapshot(): string {
     const { entries, pending, bills, claims, bank, own, assets, trail, lock, seq, windows, links, recordDirect, recs, docs, work, suppliers, orders, goodsIn, runs, toleranceBp, standardTerms, disputes, risks, eclAdj, eclRatesBp, drafts } = this as unknown as Record<string, unknown>;
-    return JSON.stringify({ v: 1, gl: this.gl.toJSON(), ctl: this.ctl.toJSON(), drafts, entries, pending, bills, claims, bank, own, assets, trail, lock, seq, windows, links, recordDirect, recs, docs, work, suppliers, orders, goodsIn, runs, toleranceBp, standardTerms, disputes, risks, eclAdj, eclRatesBp });
+    return JSON.stringify({ v: 1, gl: this.gl.toJSON(), ctl: this.ctl.toJSON(), banks: this.banks.toJSON(), reps: this.reps.toJSON(), drafts, entries, pending, bills, claims, bank, own, assets, trail, lock, seq, windows, links, recordDirect, recs, docs, work, suppliers, orders, goodsIn, runs, toleranceBp, standardTerms, disputes, risks, eclAdj, eclRatesBp });
   }
   /** Books restored from a snapshot; anything that is not one gives empty books (never half of one). */
   static restore(people: readonly Person[], text: string | null): LiveBooks {
@@ -1396,6 +1601,8 @@ export class LiveBooks {
       for (const k of ["entries", "pending", "bills", "claims", "bank", "own", "assets", "trail", "recs", "links", "work", "suppliers", "orders", "goodsIn", "runs", "disputes", "eclAdj", "drafts"]) if (Array.isArray(d[k])) (L as unknown as Record<string, unknown>)[k] = d[k];
       if (d["gl"] && typeof d["gl"] === "object") L.gl.load(d["gl"] as Record<string, unknown>);
       if (d["ctl"] && typeof d["ctl"] === "object") L.ctl.load(d["ctl"] as Record<string, unknown>);
+      if (d["banks"] && typeof d["banks"] === "object") L.banks.load(d["banks"] as Record<string, unknown>);
+      if (d["reps"] && typeof d["reps"] === "object") L.reps.load(d["reps"] as Record<string, unknown>);
       if (d["risks"] && typeof d["risks"] === "object") L.risks = d["risks"] as Record<string, Risk>;
       if (Array.isArray(d["eclRatesBp"]) && (d["eclRatesBp"] as unknown[]).length === L.eclRatesBp.length && (d["eclRatesBp"] as unknown[]).every(aclWhole)) L.eclRatesBp = d["eclRatesBp"] as number[];
       // assets kept before the register had IDs and schedules get them now, from what they hold
@@ -1465,11 +1672,11 @@ export class LiveBooks {
   /** The figures a person asks first: money in each place, owed both ways, tax due, and what is waiting for someone. */
   summary() {
     return {
-      cash: this.balance("1000"), bank: this.balance("1020"), mobile: this.balance("1030"), waiting_provider: this.balance("1010"),
+      cash: this.balance("1000"), bank: this.banks.codes().reduce((x, c) => x + this.balance(c), 0), mobile: this.balance("1030"), waiting_provider: this.balance("1010"),
       owed_by_customers: this.balance("1100"), owed_to_suppliers: this.balance("2000"), owed_to_staff: this.balance("2800"),
       tax_due: this.balance("2100") - this.balance("1400"),
       to_approve: this.bills.filter((b) => b.state === "awaiting_approval").length + this.claims.filter((c) => c.state === "submitted").length + this.pending.length,
-      bank_unmatched: this.bank.filter((l) => !l.matched.length).length, suspense: this.balance("1900"),
+      bank_unmatched: this.bank.filter((l) => !l.matched.length && !l.reversedWith).length, suspense: this.balance("1900"),
     };
   }
   /** Bills still owed, oldest due first, with the days past due on a given day. */

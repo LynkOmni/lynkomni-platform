@@ -52,6 +52,19 @@ class GlRegister(unittest.TestCase):
             self.assertIn(f"gl_sk_{k}", EN)
         for k in REG["approval_matrix"]["risks"]:
             self.assertIn(f"gl_risk_{k}", EN)
+        for k in REG["reports"]["kinds"]:
+            self.assertIn(f"gl_rk_{k}", EN)
+        for k in REG["reports"]["comparisons"]:
+            self.assertIn(f"gl_cmp_{k}", EN)
+        for tiles in REG["views"]["dashboards"].values():
+            for k in tiles:
+                self.assertIn(f"gl_tile_{k}", EN)
+
+    def test_statements_formats_and_reopening_roles(self):
+        self.assertEqual(set(REG["bank_formats"]["formats"]), {"csv", "xlsx", "ofx", "qif", "mt940", "camt.053"})
+        self.assertTrue(set(REG["reconciliation"]["reopen_roles"]) <= {"manager", "owner"})
+        self.assertTrue(set(REG["imports"]["kinds"]) >= {"accounts", "statement_lines"})
+        self.assertGreater(REG["matching"]["tolerance_max_minor"], 0)
 
     def test_a_hard_closed_month_never_goes_back_to_soft_and_reopening_has_a_second_person(self):
         moves = REG["periods"]["moves"]

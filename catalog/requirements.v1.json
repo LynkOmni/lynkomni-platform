@@ -181,8 +181,8 @@
    "text": "Bulk import with a dry run, row-level errors, idempotency and undo",
    "status": "partial",
    "evidence": {
-    "file": "ts/src/enterprise.ts",
-    "marker": "export function moveInCheck"
+    "file": "ts/src/acclive.ts",
+    "marker": "importAccounts(rows"
    }
   },
   {
@@ -413,7 +413,11 @@
    "doors": [],
    "step": 2,
    "text": "Drill-through from report to account, journal, source document, approval and audit",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/glreport.ts",
+    "marker": "export function journalTrail"
+   }
   },
   {
    "id": "GL-016",
@@ -425,7 +429,11 @@
    ],
    "step": 2,
    "text": "Trial balance, ledger, journals, statements, comparatives, budget against actual; report parameters kept so any report can be reproduced",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/glreport.ts",
+    "marker": "export function reportFigures"
+   }
   },
   {
    "id": "AP-001",
@@ -612,7 +620,11 @@
    "doors": [],
    "step": 2,
    "text": "Many banks, accounts, currencies; statements in CSV, XLSX, OFX, QIF, MT940 and CAMT.053",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/acclive.ts",
+    "marker": "addBankAccount(o"
+   }
   },
   {
    "id": "BNK-002",
@@ -632,7 +644,11 @@
    "doors": [],
    "step": 2,
    "text": "One-to-one, one-to-many, many-to-one, partial and tolerance matching with rules",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/acclive.ts",
+    "marker": "matchWithTolerance(lineId"
+   }
   },
   {
    "id": "BNK-004",
@@ -642,7 +658,11 @@
    "doors": [],
    "step": 2,
    "text": "Duplicate statements, reversals, import errors and unmatched items handled",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/acclive.ts",
+    "marker": "importStatement(o"
+   }
   },
   {
    "id": "BNK-005",
@@ -652,7 +672,11 @@
    "doors": [],
    "step": 2,
    "text": "Reconciliation locked, reopened with authority, adjustments with evidence",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/acclive.ts",
+    "marker": "reopenRec(id: string"
+   }
   },
   {
    "id": "BNK-006",
@@ -1465,7 +1489,11 @@
    ],
    "step": 2,
    "text": "Role dashboards, saved views, bulk actions with preview and undo, clear offline status",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/glreport.ts",
+    "marker": "export function dashboard"
+   }
   },
   {
    "id": "MIG-001",

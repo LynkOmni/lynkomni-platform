@@ -6,6 +6,7 @@
 import { LiveBooks, ACC_ADJ, ACC_ASSET_METHODS, ACC_ASSET_CONDITIONS, ACC_BANK_KINDS, ACC_IMPAIR_BASES, ACC_PARTY_ACCOUNTS, ACC_PAY_WAYS, ACC_RISKS, ACC_STAGES, sampleBooks } from "./acclive.js";
 import type { Adj, BankLine, InvInfo, Person, Result, Way } from "./acclive.js";
 import { GL } from "./gl.generated.js";
+import { fileHash, rowsHash } from "./glbank.js";
 import { BOOKS, CHART } from "./books.generated.js";
 import { closeMissing, consolidateGroup, dueAfter, tbSides } from "./books.js";
 import type { Account, BooksRegister, GroupAcq, GroupException, GroupJournal, Line } from "./books.js";
@@ -68,7 +69,7 @@ const ACL_CH = CHART as Record<string, Account>;
 export class AccView {
   books: LiveBooks; sampleOn = false; trailFind = ""; docFor_ = ""; workF: Record<string, string> = {}; closed: string[] = []; who = "u-owner"; kind: Kind = "sale"; note: { ok: boolean; text: string; warn?: boolean; how?: string } | null = null; ledgerOf = "1020";
   /** A file brought in (a bank statement or a cashbook) and its check report: nothing joins while the report has an error. */
-  file: { for: "stmt" | "jl"; name: string; format: string; header: string[]; rows: string[][]; opening: string | null; closing: string | null; errors: { row: number; column: string; issue: string }[] } | null = null; monthFirst = false;
+  file: { for: "stmt" | "jl"; name: string; format: string; hash?: string; header: string[]; rows: string[][]; opening: string | null; closing: string | null; errors: { row: number; column: string; issue: string }[] } | null = null; monthFirst = false;
   adj: Adj = "accrual"; from = ""; to = ""; f: Record<string, string> = {}; chosen = new Set<string>(); pickL = new Set<string>(); pickE = new Set<string>(); remember = false; keptAgain: Record<string, string>[] = []; jl = new DataGrid("jl", [], 0); bl = new DataGrid("bl", [], 0); na = new DataGrid("na", [], 0); naWhy: (string | null)[] = []; jlWhy: (string | null)[] = []; blWhy: (string | null)[] = []; sends = new SendOut(); sendFor = ""; sendWay: SendWay = "email";
   /** The people of this business (the host's, or the sample team). */
   readonly team: readonly AccPerson[];
@@ -357,8 +358,8 @@ export class AccView {
       if (page === "acc_bank") {
         const line = (l: BankLine) => [l.date, this.t(`acl_bk_${l.kind}`), [l.ref, l.desc].filter(Boolean).join(" · "), m(l.amount), l.matched.map((e) => L.noOf(e)).join(", ")];
         const head = [t("of_col_date"), t("acl_f_bank_kind"), t("of_col_what"), t("of_col_amount"), t("of_col_record")];
-        sections.push({ heading: t("acl_matched_lines"), table: { head, num: [3], rows: L.bank.filter((l) => l.matched.length).map(line) } },
-          { heading: t("acl_exceptions"), table: { head, num: [3], rows: L.bank.filter((l) => !l.matched.length).map(line) } });
+        sections.push({ heading: t("acl_matched_lines"), table: { head, num: [3], rows: L.bank.filter((l) => L.onBank(l) && l.matched.length).map(line) } },
+          { heading: t("acl_exceptions"), table: { head, num: [3], rows: L.bank.filter((l) => L.onBank(l) && !l.matched.length && !l.reversedWith).map(line) } });
       } else {
         const heads = ["acl_age_current", "acl_age_1_30", "acl_age_31_60", "acl_age_61_90", "acl_age_over_90", "acl_col_total"].map((k) => t(k));
         for (const side of ["customers", "suppliers"] as const) sections.push({ heading: t(side === "customers" ? "acl_customers_owe" : "acl_we_owe_suppliers"), table: { head: [t(side === "customers" ? "acl_f_customer" : "acl_f_supplier"), ...heads], num: [1, 2, 3, 4, 5, 6], rows: L.aged(side, this.asOf()).map((r) => [r.party, ...r.buckets.map(m), m(r.total)]) } });
@@ -487,6 +488,11 @@ export class AccView {
   }
   /** A file chosen in a file box: its type from its bytes (programs refused), read, then checked by the Move in rules. */
   async fileIn(key: string, name: string, bytes: Uint8Array): Promise<boolean> {
+    if (key.startsWith("of:gl:ev:")) {   // evidence for a bank adjustment (catalog/gl.v1.json reconciliation): kept with its line
+      this.books.actor = this.who;
+      this.said(this.books.attach(key.slice(9), { name, type: sniffType(bytes), size: bytes.length }, this.who), "acl_ok_doc");
+      this.persist(); return true;
+    }
     if (key.startsWith("of:gl:doc:")) {   // the document store (ts/src/glclose.ts): fingerprint, version, who opens it, kept for the register's years
       const record = key.slice(10), keep = `${String(Number(this.c.today.slice(0, 4)) + Number(GL.documents.keep_years)).padStart(4, "0")}${this.c.today.slice(4)}`;
       const r = record && this.books.entries.some((e) => e.id === record) ? this.books.ctl.store(record, { name, type: sniffType(bytes), bytes }, { roles: ["accountant", "manager"], keepUntil: keep, by: this.who }) : { ok: false, why: "gl_why_document", id: null };
@@ -508,7 +514,7 @@ export class AccView {
     if (kind === "stmt") {
       const r = table ? { ...fromTable(table, this.monthFirst, year), format: "xlsx" } : readStatement(text!, this.monthFirst, year);
       const rep = r.missing.length ? { errors: r.missing.map((c) => ({ row: 0, column: c, issue: "missing_column" })) } : moveInCheck(E, "bank_statement", r.header, r.rows, this.c.decimals ?? 2, "iso");
-      this.file = { for: "stmt", name, format: r.format, header: r.header, rows: r.rows, opening: r.opening, closing: r.closing, errors: rep.errors };
+      this.file = { for: "stmt", name, format: r.format, hash: fileHash(bytes), header: r.header, rows: r.rows, opening: r.opening, closing: r.closing, errors: rep.errors };
     } else {
       const rows = table ?? splitCsv(text!), head = (rows[0] ?? []).map((h) => h.toUpperCase().replace(/[^0-9A-Z]/g, ""));
       const names: Record<string, string[]> = { journal: ["JOURNAL", "JNO", "ENTRY", "ENTRYNO", "VOUCHER", "NO"], date: ["DATE"], reference: ["REFERENCE", "REF"], account: ["ACCOUNT", "ACCOUNTCODE", "CODE", "GL"], party: ["PARTY", "CUSTOMER", "SUPPLIER", "CUSTOMERORSUPPLIER", "NAME"], debit: ["DEBIT", "DR"], credit: ["CREDIT", "CR"] };
@@ -529,8 +535,14 @@ export class AccView {
     const f = this.file; if (!f || f.errors.length) return;
     const col = (r: string[], k: string): string => r[f.header.indexOf(k)] ?? "";
     if (f.for === "stmt") {
-      let saved = 0; this.keptAgain = [];
-      for (const r of f.rows) { const row = { date: col(r, "date"), amount: col(r, "amount"), ref: col(r, "reference"), desc: col(r, "description"), kind: col(r, "kind") || "other" }; const res = this.lineFromRow(row); if (res.ok) saved++; else if (res.why === "acl_why_duplicate_line") this.keptAgain.push(row); }
+      this.keptAgain = [];
+      // the whole file is one batch (catalog/gl.v1.json statement_imports): refused if already in, undone as one on the Bank accounts page
+      const raw = f.rows.map((r) => ({ date: col(r, "date"), amount: col(r, "amount"), ref: col(r, "reference"), desc: col(r, "description"), kind: col(r, "kind") || "other" }));
+      const rows = raw.map((r) => ({ date: readStatementDate(r.date, this.c.today) ?? r.date, amount: readStatementAmount(r.amount), ref: r.ref, desc: r.desc, kind: r.kind }));
+      const dry = this.books.statementDryRun(rows);
+      const res = this.books.importStatement({ name: f.name, format: f.format, hash: f.hash ?? rowsHash(f.rows), rows, by: this.who });
+      if (!res.ok) { this.note = { ok: false, text: this.t(res.why ?? "acl_why_state") }; this.persist(); return; }
+      const saved = res.added ?? 0; this.keptAgain = dry.already.map((i) => raw[i - 1]!);
       if (f.opening !== null) { const o = parseAmount(f.opening, 2); if (o !== null) this.f["recopen"] = String(o / 100); }
       if (f.closing !== null) { const c = parseAmount(f.closing, 2); if (c !== null) this.f["recclose"] = String(c / 100); }
       const dates = f.rows.map((r) => col(r, "date")).filter(Boolean).sort();
@@ -564,7 +576,7 @@ export class AccView {
         ${needsParty ? this.field(`aclBp${id}`, `bp_${id}`, "acl_f_party", "text", "of_hint_customer") : ""}<button class="secondary" data-act="of:acc:frombank:${id}">${aclEsc(this.t(L.recordDirect ? "acl_save" : "acl_prepare"))}</button>${ret}</li>`;
     }).join("");
     // Matching by hand: tick lines and entries; Match is offered only when they add up exactly.
-    const openLines = L.bank.filter(L.lineOpen), items = L.bankItems();
+    const openLines = L.bank.filter((l) => L.onBank(l) && L.lineOpen(l)), items = L.bankItems();
     const lt = openLines.filter((l) => this.pickL.has(l.id)).reduce((x, l) => x + l.amount, 0), et = items.filter((i) => this.pickE.has(i.id)).reduce((x, i) => x + i.amount, 0);
     const tick = (kind: "pickl" | "picke", id: string, on: boolean, text: string) => `<li><label class="of-check"><input type="checkbox" data-act="of:acc:${kind}:${id}"${on ? " checked" : ""}><span>${aclEsc(text)}</span></label></li>`;
     const many = this.pickL.size > 1 && this.pickE.size > 1, canMatch = this.pickL.size > 0 && this.pickE.size > 0 && lt === et && !many;
@@ -573,7 +585,7 @@ export class AccView {
       <div><h3>${aclEsc(this.t("acl_book_entries"))}</h3><ul class="rows">${items.map((i) => tick("picke", i.id, this.pickE.has(i.id), this.entryText(i.id))).join("")}</ul></div></div>
       ${this.table([["acl_chosen_lines", lt], ["acl_chosen_entries", et], ["acl_rec_difference", lt - et, true]])}
       <div class="acl-acts"><button class="primary" data-act="of:acc:matchpicked"${canMatch ? "" : ` disabled data-why="${many ? "acl_why_many_many" : "acl_why_not_add_up"}"`}>${aclEsc(this.t("acl_match_chosen"))}</button></div></details>` : "";
-    const done = L.bank.filter((l) => l.matched.length);
+    const done = L.bank.filter((l) => L.onBank(l) && l.matched.length);
     const matchedList = done.length ? `<details><summary>${aclEsc(this.t("acl_matched_count", { n: done.length }))}</summary><ul class="rows">${done.map((l) => `<li><span>${aclEsc(this.lineText(l))}</span><span>${l.matched.map((e) => aclEsc(this.entryText(e))).join("<br>")}</span><button class="link" data-act="of:acc:unmatch:${l.id}">${aclEsc(this.t("acl_unmatch"))}</button></li>`).join("")}</ul></details>` : "";
     const waits = L.pending.filter((p) => p.bankLine).length;
     const again = this.keptAgain.length ? `<div class="acl-acts"><button class="secondary" data-act="of:acc:bankagain">${aclEsc(this.t("acl_add_again", { n: this.keptAgain.length }))}</button></div>` : "";

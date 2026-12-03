@@ -132,3 +132,9 @@
 .acl-bill-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 16px; row-gap: 4px; }
 .acl-bill-head .of-num { margin-inline-start: auto; }
 .acl-bill { padding-block: 12px; border-block-end: 1px solid var(--border-subtle); list-style: none; }
+/* LynkAcc dashboard tiles and the online line (enterprise step 2c, UX-001) */
+.gl-status { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--text-secondary); }
+.gl-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 1fr)); gap: 8px; }
+.gl-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-block-size: 76px; padding: 12px; text-align: start; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-primary); font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+.gl-tile strong { font: 700 20px/1.2 var(--font-heading); }
+.gl-tile:focus-visible { outline: 2px solid var(--brand-ink); outline-offset: 2px; }
