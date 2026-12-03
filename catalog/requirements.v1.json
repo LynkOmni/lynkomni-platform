@@ -77,7 +77,11 @@
    ],
    "step": 2,
    "text": "Group, legal entities, branches and departments, each entity with jurisdiction, functional currency, fiscal calendar and accounting framework",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/glcore.ts",
+    "marker": "  setEntity(e: Partial<Entity>, by: string): GlResult {"
+   }
   },
   {
    "id": "ORG-002",
@@ -89,7 +93,11 @@
    ],
    "step": 2,
    "text": "Books per entity with a switch, entity-specific chart mapped to a group chart",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/glcore.ts",
+    "marker": "  mapToGroup(account: string, groupAccount: string, by: string): GlResult {"
+   }
   },
   {
    "id": "ORG-003",
@@ -151,7 +159,11 @@
    ],
    "step": 2,
    "text": "Effective dating, version history, source and data-quality score on master records",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/glcore.ts",
+    "marker": "  masterOn(kind: string, code: string, day: string): MasterVersion | null {"
+   }
   },
   {
    "id": "MDM-004",
@@ -187,7 +199,11 @@
    ],
    "step": 2,
    "text": "No hard delete of a record that posted, contractual or audit evidence refers to",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/glcore.ts",
+    "marker": "  deleteMaster(kind: string, code: string, referenced: boolean, by: string): GlResult {"
+   }
   },
   {
    "id": "GL-001",
@@ -197,7 +213,11 @@
    "doors": [],
    "step": 2,
    "text": "Several ledgers per entity for parallel accounting principles",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/glcore.ts",
+    "marker": "  addLedger(principle: string, by: string): GlResult {"
+   }
   },
   {
    "id": "GL-002",
@@ -207,7 +227,11 @@
    "doors": [],
    "step": 2,
    "text": "Transaction, functional and presentation currency with original amounts and rate source kept",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/glcore.ts",
+    "marker": "export function convert(tx: number, from: string, to: string, rate: Rate): number | null {"
+   }
   },
   {
    "id": "GL-003",
@@ -217,7 +241,11 @@
    "doors": [],
    "step": 2,
    "text": "Account, ledger, entity, period, currency, source, posting date, document date and dimensions on every posting",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/acclive.ts",
+    "marker": "  private envProblem(lines: readonly Line[], env: PostEnv, date: string): string | null {"
+   }
   },
   {
    "id": "GL-004",
@@ -227,7 +255,11 @@
    "doors": [],
    "step": 2,
    "text": "Journal lifecycle: draft, submitted, approved, posted, reversed or corrected, archived",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/acclive.ts",
+    "marker": "  submitDraft(id: string, by: string): Result {"
+   }
   },
   {
    "id": "GL-005",
@@ -251,7 +283,11 @@
    "doors": [],
    "step": 2,
    "text": "Posting is atomic, idempotent by key and source event, and safe under concurrency",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/acclive.ts",
+    "marker": "// the same source posts once (GL-006)"
+   }
   },
   {
    "id": "GL-007",
@@ -275,7 +311,11 @@
    "doors": [],
    "step": 2,
    "text": "Reversals reference the original with reason and authority; nothing posted is silently changed",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/acclive.ts",
+    "marker": "  correctJournal(entryId: string, o: { date: string; lines: Line[]; reason: string; authority: string; by: string }): Result {"
+   }
   },
   {
    "id": "GL-009",
@@ -285,7 +325,11 @@
    "doors": [],
    "step": 2,
    "text": "Zero-value, statistical and memorandum journals only through their own journal classes",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/glcore.ts",
+    "marker": "  recordMemo(o: {"
+   }
   },
   {
    "id": "GL-010",
@@ -295,7 +339,11 @@
    "doors": [],
    "step": 2,
    "text": "Rounding follows documented rules and is never hidden by forced balancing",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/glcore.ts",
+    "marker": "export function fxLines("
+   }
   },
   {
    "id": "GL-011",
@@ -329,7 +377,11 @@
    ],
    "step": 2,
    "text": "Dimensions: department, cost and profit centre, project, location, branch, business unit, product line, segment, contract, fund and own dimensions",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/glcore.ts",
+    "marker": "  dimsProblem(account: string, dims: Record<string, string> | undefined, date: string): string | null {"
+   }
   },
   {
    "id": "GL-014",
@@ -518,7 +570,11 @@
    ],
    "step": 3,
    "text": "Ageing, days sales outstanding, exposure and AR-to-GL reconciliation",
-   "status": "accepted"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/acclive.ts",
+    "marker": "  dso(from: string, to: string): number | null {"
+   }
   },
   {
    "id": "AR-006",
@@ -530,7 +586,11 @@
    ],
    "step": 3,
    "text": "Expected credit loss with documented assumptions, provision matrices and forward-looking overlays",
-   "status": "accepted"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/acclive.ts",
+    "marker": "  ecl(asOf: string) {"
+   }
   },
   {
    "id": "BNK-001",
@@ -651,7 +711,11 @@
    ],
    "step": 3,
    "text": "Effective-dated tax rates and determination: inclusive, exclusive, compound, exempt, reverse charge, place of supply",
-   "status": "accepted"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/taxlive.ts",
+    "marker": "  boxes("
+   }
   },
   {
    "id": "TAX-002",
@@ -928,7 +992,11 @@
    ],
    "step": 3,
    "text": "Customer hierarchy, ship-to, bill-to and payer, credit status and terms",
-   "status": "accepted"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/saleslive.ts",
+    "marker": "  setProfile(p: Partial<Profile> & { name: string }): Res {"
+   }
   },
   {
    "id": "SD-002",
@@ -957,7 +1025,11 @@
    ],
    "step": 3,
    "text": "Availability check, allocation, backorders, delivery and returns without duplicate posting",
-   "status": "accepted"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/saleslive.ts",
+    "marker": "  deliver(no: string, by: string, pick?: { line: number; qty: number }[]): Res {"
+   }
   },
   {
    "id": "SD-004",
@@ -1298,8 +1370,8 @@
    "text": "Server-side, tamper-evident audit of every sensitive action",
    "status": "partial",
    "evidence": {
-    "file": "core/events.py",
-    "marker": "def verify(self):"
+    "file": "ts/src/glcore.ts",
+    "marker": "export function verifyAudit(chain: readonly AuditLink[]): number {"
    }
   },
   {
@@ -1349,7 +1421,11 @@
    ],
    "step": 2,
    "text": "Exact money and quantities, source amount with rate and rounding, UTC with business time zone",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/glcore.ts",
+    "marker": "  businessDate(utc: string): string {"
+   }
   },
   {
    "id": "UX-001",
@@ -1395,7 +1471,7 @@
     "lynkhr",
     "lynkproject"
    ],
-   "step": 1,
+   "step": 2,
    "text": "Every critical figure has an independent expected result and an automated test",
    "status": "due"
   },
@@ -2000,7 +2076,11 @@
     "UX-001",
     "MDM-003",
     "MDM-005",
-    "TST-001"
+    "TST-001",
+    "MDM-004",
+    "GL-016",
+    "AUT-001",
+    "DOC-001"
    ],
    "status": "due",
    "report": null
@@ -2053,8 +2133,8 @@
     "TAX-001",
     "TAX-002"
    ],
-   "status": "passed",
-   "report": "ts/test/johnny_erp03.test.ts; project doc claude/lynkomni-erp03-test.md"
+   "status": "due",
+   "report": null
   },
   {
    "id": "ERP-04",

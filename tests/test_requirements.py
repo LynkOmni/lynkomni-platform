@@ -54,6 +54,34 @@ class Requirements(unittest.TestCase):
                 if t["status"] != "due":
                     self.assertTrue(t["report"], "a run is written up like tests 001 to 005")
 
+    def test_every_requirement_is_proved_in_its_own_step_or_earlier(self):
+        # a step can only close if the tasks that prove its requirements run in that step, never in a later one
+        for r in REG["requirements"]:
+            with self.subTest(r=r["id"]):
+                steps = [t["step"] for t in REG["tasks"] if r["id"] in t["proves"]]
+                self.assertLessEqual(min(steps), r["step"], f"{r['id']} (step {r['step']}) is proved only in a later step")
+
+    def test_steps_close_in_order(self):
+        # owner, 2026-12-03: nothing in a later step passes while an earlier step still has a task due or failed
+        open_steps = {t["step"] for t in REG["tasks"] if t["status"] != "passed"}
+        first_open = min(open_steps) if open_steps else max(STEPS) + 1
+        for t in REG["tasks"]:
+            with self.subTest(t=t["id"]):
+                if t["status"] == "passed":
+                    self.assertLessEqual(t["step"], first_open, f"{t['id']} passed in step {t['step']} while step {first_open} is still open")
+        for r in REG["requirements"]:
+            with self.subTest(r=r["id"]):
+                if r["status"] == "accepted":
+                    self.assertLessEqual(r["step"], first_open, f"{r['id']} accepted in step {r['step']} while step {first_open} is still open")
+
+    def test_a_closed_step_has_nothing_left(self):
+        # a step counts as closed only when every task of it passed and every requirement of it is accepted or not applicable
+        for n in STEPS:
+            tasks = [t for t in REG["tasks"] if t["step"] == n]
+            if tasks and all(t["status"] == "passed" for t in tasks):
+                left = [r["id"] for r in REG["requirements"] if r["step"] == n and r["status"] not in ("accepted", "not_applicable")]
+                self.assertEqual(left, [], f"step {n}: every task passed but these are not accepted")
+
     def test_partial_names_its_code_and_accepted_needs_a_passed_task(self):
         for r in REG["requirements"]:
             with self.subTest(r=r["id"]):
