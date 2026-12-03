@@ -10,10 +10,14 @@
 import { BOOKS, CHART } from "./books.generated.js";
 import { approvers, bankGroups, bankMatch, billDuplicate, cashFlow, dueAfter, expectedLoss, isDuplicateLine, matchLines, reconcile, depMonths, depreciationTo, addMonths, mayPost, reversalDate, statements, trialBalance, twoPerson, yearEndLines } from "./books.js";
 import type { Account, AssetAnchor, BooksRegister, Line, RefLink } from "./books.js";
-import { GlCore, fxLines, glDayOk, isCurrency, mayMove, GL_RATE_SOURCES } from "./glcore.js";
+import { GlCore, convert, fxLines, glDayOk, glDecimals, isCurrency, mayMove, GL_RATE_SOURCES } from "./glcore.js";
 import type { GlState, Rate } from "./glcore.js";
 import { GL } from "./gl.generated.js";
 const GL_ESCALATE = GL.approval_matrix.escalate_days;
+/** The accounts a currency revaluation reaches, with their own sub-accounts (catalog/gl.v1.json currency.revaluation). */
+/** An amount in another currency's minor units, written with that currency's own decimals, exactly (for a working line). */
+const aclFx = (n: number, code: string): string => { const d = glDecimals(code) ?? 2, per = 10 ** d, w = Math.trunc(Math.abs(n) / per), f = Math.abs(n) % per; return `${n < 0 ? "-" : ""}${code} ${w}${d ? `.${String(f).padStart(d, "0")}` : ""}`; };
+const GL_REVAL = GL.currency.revaluation as unknown as { accounts: readonly string[]; gain: string; loss: string };
 import { GlReports } from "./glreport.js";
 import { GlBank, GL_BANK_PARENT, GL_DIFFERENCE_ACCOUNT, GL_REOPEN_ROLES, GL_TOLERANCE_MAX } from "./glbank.js";
 import { GlControl, monthOf, shareOut, driverShares, spread, splitLines, addMonth, dayIn } from "./glclose.js";
@@ -39,13 +43,15 @@ export interface Posted { id: string; no: number; date: string; kind: string; re
   ledgers?: string[]; cur?: { code: string; rate: Rate; tx: [number, number][] }; docDate?: string; src?: string; key?: string; dims?: Record<string, string>[];
   state?: GlState; reason?: string; authority?: string; corrects?: string; hist?: { state: GlState; by: string; at: string }[];
   /** Where a posting meant for a closed month landed: the day it was meant for, and for an approved correction the month it belongs to. */
-  movedFrom?: string; priorPeriod?: string }
+  movedFrom?: string; priorPeriod?: string;
+  /** A currency revaluation: the currency and the month-end rate it was worked out at (catalog/gl.v1.json currency.revaluation). */
+  reval?: { code: string; rate: Rate } }
 /** What a posting carries beyond its lines (catalog/gl.v1.json). */
 export interface PostEnv { ledgers?: string[]; cur?: { code: string; rate: Rate; tx: [number, number][] }; docDate?: string; src?: string; key?: string; dims?: Record<string, string>[]; reason?: string; authority?: string; corrects?: string; hist?: { state: GlState; by: string; at: string }[] }
 /** A journal written but not yet posted: draft, then submitted (waiting in pending), approved and posted. */
 export interface Draft { id: string; state: GlState; date: string; lines: Line[]; ref: string; by: string; parties: string[]; env: PostEnv; pending: string | null; entry: string | null; hist: { state: GlState; by: string; at: string }[] }
 export interface Pending { id: string; kind: "manual_journal" | "reversal" | "lock_date_change" | "opening_balance" | "correction" | "write_off" | "asset_in" | "asset_review" | "impairment"; date: string; lines: Line[]; ref: string; by: string; lock?: string; adj?: Adj; party?: string; asset?: string; lp?: string[]; bankLine?: string; src?: "bank" | "returned"; returnOf?: string; alsoMatch?: string[]; evidence?: boolean;
-  inv?: (InvInfo | null)[]; am?: AssetMove[]; assetsIn?: Asset[]; review?: { years: number; residual: number; reason: string }; env?: PostEnv; draft?: string; correction?: Line[]; risk?: string; since?: string; steps?: { role: string; by: string; at: string }[]; up?: Record<string, string>; upto?: string; working?: { key: string; vars: Record<string, string | number> }[]; gain?: number }
+  inv?: (InvInfo | null)[]; am?: AssetMove[]; assetsIn?: Asset[]; review?: { years: number; residual: number; reason: string }; env?: PostEnv; draft?: string; correction?: Line[]; risk?: string; since?: string; steps?: { role: string; by: string; at: string }[]; up?: Record<string, string>; upto?: string; working?: { key: string; vars: Record<string, string | number> }[]; gain?: number; reval?: { code: string; rate: Rate } }
 /** Period-end adjustments of the accounting cycle (ACCA): each is prepared by one person and posted only when another approves. */
 export const ACC_ADJ = ["accrual", "prepayment", "accrued_income", "deferred_income", "provision", "allowance", "bad_debt", "closing_stock", "depreciation", "year_end"] as const;
 export type Adj = typeof ACC_ADJ[number];
@@ -100,7 +106,8 @@ export interface Result { ok: boolean; why: string | null; id: string | null }
 const aclNo = (why: string): Result => ({ ok: false, why, id: null });
 const aclYes = (id: string): Result => ({ ok: true, why: null, id });
 const aclWhole = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n);
-const aclDateOk = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(`${d}T00:00:00Z`));
+/** A real calendar day (31 November is not one: the day must come back the same, never roll over into the next month). */
+const aclDateOk = (d: string): boolean => glDayOk(d);
 /** The tax inside a net amount at a rate in basis points, rounded half up to a aclWhole minor unit. */
 export const taxOf = (net: number, rateBp: number): number => Math.floor((net * rateBp + 5000) / 10000);
 const aclDay = (d: string): number => Math.round(Date.parse(`${d}T00:00:00Z`) / 86400000);
@@ -159,7 +166,7 @@ export class LiveBooks {
   private id = (p: string): string => `${p}${++this.seq}`;
   /** The journal number a person sees for an entry, or "". */
   noOf = (entryId: string | null): string => { const e = entryId ? this.entries.find((x) => x.id === entryId) : null; return e ? String(e.no) : ""; };
-  private step(key: string, vars: Record<string, string | number>, ok: boolean, entry: string | null): void { this.trail.unshift({ n: this.trail.length + 1, key, vars, ok, entry, by: this.actor, at: this.now() }); if (ok) this.gl.link(key, entry ?? String(vars["ref"] ?? ""), this.actor); }
+  private step(key: string, vars: Record<string, string | number>, ok: boolean, entry: string | null, by = this.actor): void { this.trail.unshift({ n: this.trail.length + 1, key, vars, ok, entry, by, at: this.now() }); if (ok) this.gl.link(key, entry ?? String(vars["ref"] ?? ""), by); }
   /** Why a set of lines cannot post, or null: aclWhole positive amounts, real accounts, one side per line, debits equal credits. */
   linesProblem(lines: readonly Line[]): string | null {
     if (lines.length < 2) return "acl_why_two_lines";
@@ -171,7 +178,7 @@ export class LiveBooks {
     }
     return dr === cr ? null : "acl_why_balance";
   }
-  private post(kind: string, date: string, ref: string, lines: Line[], by: string, approvedBy: string | null = null, reverses: string | null = null, party = "", due = "", lp: string[] = [], extra: { inv?: (InvInfo | null)[]; alloc?: Alloc[]; am?: AssetMove[]; env?: PostEnv } = {}): Result {
+  private post(kind: string, date: string, ref: string, lines: Line[], by: string, approvedBy: string | null = null, reverses: string | null = null, party = "", due = "", lp: string[] = [], extra: { inv?: (InvInfo | null)[]; alloc?: Alloc[]; am?: AssetMove[]; env?: PostEnv; reval?: { code: string; rate: Rate } } = {}): Result {
     const env = extra.env ?? {};
     const again = this.gl.posted(env.key);
     if (again) return aclYes(again);                                                       // the same source posts once (GL-006)
@@ -185,7 +192,7 @@ export class LiveBooks {
     const keep = lines.map((l, i) => [l, lp[i] ?? "", extra.inv?.[i] ?? null, i] as const).filter(([[, d, c]]) => d || c);
     this.entries.push({ id, no: this.entries.length + 1, date, kind, ref, lines: keep.map(([l]) => l), by, approvedBy, reverses, reversedBy: null, party, due: due || date,
       ...(keep.some(([, q]) => q) ? { lp: keep.map(([, q]) => q) } : {}), ...(keep.some(([, , v]) => v) ? { inv: keep.map(([, , v]) => v) } : {}),
-      ...(extra.alloc?.length ? { alloc: extra.alloc.filter((x) => x.amount > 0) } : {}), ...(extra.am?.length ? { am: extra.am } : {}),
+      ...(extra.alloc?.length ? { alloc: extra.alloc.filter((x) => x.amount > 0) } : {}), ...(extra.am?.length ? { am: extra.am } : {}), ...(extra.reval ? { reval: extra.reval } : {}),
       ...(env.ledgers?.length ? { ledgers: [...env.ledgers] } : {}), ...(env.cur ? { cur: env.cur } : {}), ...(env.docDate ? { docDate: env.docDate } : {}), ...(env.src ? { src: env.src } : {}), ...(env.key ? { key: env.key } : {}),
       ...(env.dims?.some((d) => Object.keys(d).length) ? { dims: keep.map(([, , , i]) => env.dims?.[i] ?? {}) } : {}), state: "posted", ...(env.reason ? { reason: env.reason } : {}), ...(env.authority ? { authority: env.authority } : {}), ...(env.corrects ? { corrects: env.corrects } : {}),
       hist: [...(env.hist ?? []), { state: "posted", by: approvedBy ?? by, at: this.now() }], ...(land.movedFrom ? { movedFrom: land.movedFrom } : {}), ...(land.priorPeriod ? { priorPeriod: land.priorPeriod } : {}) });
@@ -201,7 +208,9 @@ export class LiveBooks {
     if (env.cur) {
       const c = env.cur;
       if (!isCurrency(c.code) || !GL_RATE_SOURCES.includes(c.rate.source) || !glDayOk(c.rate.date)) return "gl_why_rate";
-      const fx = fxLines(c.tx.map((t, i) => [lines[i]?.[0] ?? "", t[0], t[1]] as [string, number, number]), c.code, this.gl.entity.currency, c.rate);
+      // the rounding line has no transaction amount of its own: it is worked out again from the other lines, never taken as given
+      const last = c.tx.length - 1, rounding = last > 0 && c.tx[last]![0] === 0 && c.tx[last]![1] === 0 && ["4400", "6700"].includes(lines[last]?.[0] ?? "");
+      const fx = fxLines((rounding ? c.tx.slice(0, last) : c.tx).map((t, i) => [lines[i]?.[0] ?? "", t[0], t[1]] as [string, number, number]), c.code, this.gl.entity.currency, c.rate);
       if (!fx || fx.lines.length !== lines.length || fx.lines.some((l, i) => l[0] !== lines[i]![0] || l[1] !== lines[i]![1] || l[2] !== lines[i]![2])) return "gl_why_rate";
     }
     return null;
@@ -587,10 +596,10 @@ export class LiveBooks {
     if (p.kind === "lock_date_change") { this.lock = p.lock ?? null; r = aclYes(p.id); }
     else {
       if (p.kind === "asset_review") { r = this.applyReview(p, who); if (r.ok) this.pending = this.pending.filter((x) => x.id !== id); this.step(r.ok ? "acl_t_approved" : "acl_t_refused", { ref: p.ref || this.adjWord(p), why: r.why ?? "" }, r.ok, null); return r; }
-      const kind = p.kind === "reversal" ? "reversal" : p.kind === "opening_balance" ? "opening" : p.kind === "asset_in" ? "asset_in" : p.kind === "impairment" ? "impairment" : p.adj ? `adj_${p.adj}` : p.asset ? "disposal" : p.src === "returned" ? "returned" : p.src === "bank" ? "bank" : "journal";
+      const kind = p.kind === "reversal" ? "reversal" : p.kind === "opening_balance" ? "opening" : p.kind === "asset_in" ? "asset_in" : p.kind === "impairment" ? "impairment" : p.adj ? `adj_${p.adj}` : p.reval ? "revaluation" : p.asset ? "disposal" : p.src === "returned" ? "returned" : p.src === "bank" ? "bank" : "journal";
       if (p.kind === "correction") return this.approveCorrection(p, who);
       if (p.adj === "depreciation" && p.am?.some((m) => { const a = this.assets.find((x) => x.id === m.id); return !a || a.disposed; })) return this.fail("acl_t_approved", "acl_why_state");
-      r = this.post(kind, p.date, p.kind === "reversal" ? "" : p.ref, p.lines, p.by, who, p.kind === "reversal" ? p.ref : null, p.party ?? "", "", p.lp ?? [], { ...(p.inv ? { inv: p.inv } : {}), ...(p.am ? { am: p.am } : {}), env: this.approvedEnv(p, who) });
+      r = this.post(kind, p.date, p.kind === "reversal" ? "" : p.ref, p.lines, p.by, who, p.kind === "reversal" ? p.ref : null, p.party ?? "", "", p.lp ?? [], { ...(p.inv ? { inv: p.inv } : {}), ...(p.am ? { am: p.am } : {}), ...(p.reval ? { reval: p.reval } : {}), env: this.approvedEnv(p, who) });
       if (r.ok && p.assetsIn) for (const a of p.assetsIn) this.assets.push(a);
       if (r.ok && p.kind === "impairment") this.applyImpairment(p);
       if (r.ok && p.bankLine) { const l = this.bank.find((x) => x.id === p.bankLine); if (l) l.matched = [...(p.alsoMatch ?? []), r.id!]; }
@@ -666,11 +675,11 @@ export class LiveBooks {
     const c = this.controls() as unknown as Record<string, unknown>, agree = Object.entries(c).filter(([k]) => k.endsWith("_agree")).every(([, v]) => v === true);
     const r = this.ctl.close(month, to, by, { suspense: this.balance("1900"), controlsAgree: agree });
     if (!r.ok) return this.fail("acl_t_period", r.why ?? "acl_why_state");
-    this.step(to === "hard_closed" ? "acl_t_hard_closed" : "acl_t_soft_closed", { ref: month }, true, null);
+    this.step(to === "hard_closed" ? "acl_t_hard_closed" : "acl_t_soft_closed", { ref: month }, true, null, by);
     return aclYes(month);
   }
-  askReopen(month: string, reason: string, by: string): Result { const r = this.ctl.askReopen(month, reason, by); if (!r.ok) return this.fail("acl_t_period", r.why ?? "acl_why_state"); this.step("acl_t_reopen_asked", { ref: month }, true, null); return aclYes(r.id!); }
-  approveReopen(id: string, who: string): Result { const r = this.ctl.approveReopen(id, who); if (!r.ok) return this.fail("acl_t_period", r.why ?? "acl_why_state"); this.step("acl_t_reopened", { ref: r.id! }, true, null); return aclYes(r.id!); }
+  askReopen(month: string, reason: string, by: string): Result { const r = this.ctl.askReopen(month, reason, by); if (!r.ok) return this.fail("acl_t_period", r.why ?? "acl_why_state"); this.step("acl_t_reopen_asked", { ref: month }, true, null, by); return aclYes(r.id!); }
+  approveReopen(id: string, who: string): Result { const r = this.ctl.approveReopen(id, who); if (!r.ok) return this.fail("acl_t_period", r.why ?? "acl_why_state"); this.step("acl_t_reopened", { ref: r.id! }, true, null, who); return aclYes(r.id!); }
   /** What sits on the suspense account (each line with its day), which must be empty before a hard close. */
   suspenseItems(): { entry: string; date: string; amount: number }[] { return this.entries.flatMap((e) => e.lines.filter(([a]) => a === "1900").map(([, d, c]) => ({ entry: e.id, date: e.date, amount: d - c }))).filter((x) => x.amount !== 0); }
 
@@ -710,23 +719,27 @@ export class LiveBooks {
     const lines: Line[] = [...o.targets.map((t, i) => [t.account, parts[i]!, 0] as Line), [o.from, 0, o.amount]];
     return this.sendKeyed({ date: o.date, lines, ref: o.ref, by: o.by, dims: [...o.targets.map((t) => t.dims ?? {}), {}], src: "allocation" });
   }
-  /** A charge to another group company: both sides written with one reference, each approved in its own books (GL-014). */
-  chargeGroup(other: LiveBooks, o: { date: string; amount: number; income: string; cost: string; ref: string; by: string }): Result {
+  /** A charge to another group company: both sides written with one reference, each approved in its own books (GL-014). The
+   *  charge is in this company's currency; a company keeping its books in another currency writes it as a journal in this one,
+   *  at the rate given (one unit of this company's currency in its own), so both sides owe the same amount. */
+  chargeGroup(other: LiveBooks, o: { date: string; amount: number; income: string; cost: string; ref: string; by: string; rate?: Rate }): Result {
     if (!aclWhole(o.amount) || o.amount <= 0) return this.fail("acl_t_draft", "acl_why_amount");
+    const cur = this.gl.entity.currency, apart = cur !== other.gl.entity.currency;
+    if (apart && !o.rate) return this.fail("acl_t_draft", "gl_why_rate");
     const key = `ic:${this.gl.entity.id}:${other.gl.entity.id}:${o.ref}`;
     for (const [here, there] of [[this, other], [other, this]] as const) if (!here.gl.dims["intercompany_partner"]?.some((v) => v.code === there.gl.entity.id)) here.gl.addDimValue("intercompany_partner", there.gl.entity.id, there.gl.entity.name || there.gl.entity.id, o.by);
     const a = this.sendKeyed({ date: o.date, lines: [["1600", o.amount, 0], [o.income, 0, o.amount]], ref: o.ref, by: o.by, key: `${key}:a`, src: "intercompany", dims: [{ intercompany_partner: other.gl.entity.id }, {}] });
     if (!a.ok) return a;
-    const b = other.sendKeyed({ date: o.date, lines: [[o.cost, o.amount, 0], ["2700", 0, o.amount]], ref: o.ref, by: o.by, key: `${key}:b`, src: "intercompany", dims: [{}, { intercompany_partner: this.gl.entity.id }] });
+    const b = other.sendKeyed({ date: o.date, lines: [[o.cost, o.amount, 0], ["2700", 0, o.amount]], ref: o.ref, by: o.by, key: `${key}:b`, src: "intercompany", dims: [{}, { intercompany_partner: this.gl.entity.id }], ...(apart ? { currency: cur, rate: o.rate! } : {}) });
     if (!b.ok) { this.pending = this.pending.filter((p) => p.id !== a.id); this.drafts = this.drafts.filter((d) => d.pending !== a.id); return b; }   // both or neither are written
     return a;
   }
   /** Writes a keyed draft and submits it; with a segment dimension set, every segment is balanced on the clearing account first. */
-  sendKeyed(o: { date: string; lines: Line[]; ref: string; by: string; key?: string; src?: string; dims?: Record<string, string>[] }): Result {
+  sendKeyed(o: { date: string; lines: Line[]; ref: string; by: string; key?: string; src?: string; dims?: Record<string, string>[]; currency?: string; rate?: Rate }): Result {
     if (o.key && (this.gl.posted(o.key) || this.drafts.some((d) => d.env.key === o.key))) return aclNo("gl_why_twice");
     let lines = o.lines, dims = o.dims;
     if (this.ctl.splitBy && dims) { const s = splitLines(lines, dims, this.ctl.splitBy); lines = s.lines; dims = s.dims; }
-    const d = this.draftJournal({ date: o.date, lines, ref: o.ref, by: o.by, ...(o.key ? { key: o.key } : {}), ...(o.src ? { src: o.src } : {}), ...(dims ? { dims } : {}) });
+    const d = this.draftJournal({ date: o.date, lines, ref: o.ref, by: o.by, ...(o.key ? { key: o.key } : {}), ...(o.src ? { src: o.src } : {}), ...(dims ? { dims } : {}), ...(o.currency && o.rate ? { currency: o.currency, rate: o.rate } : {}) });
     if (!d.ok) { this.drafts = this.drafts.filter((x) => x.id !== d.id); return d; }
     const s = this.submitDraft(d.id!, o.by);
     if (!s.ok) { this.drafts = this.drafts.filter((x) => x.id !== d.id); return s; }
@@ -763,7 +776,7 @@ export class LiveBooks {
     return aclYes(id);
   }
   /** A word key naming what a waiting item is, for screens and the trail. */
-  adjWord(p: Pending): string { return p.adj ? `acl_adj_${p.adj}` : p.kind === "opening_balance" ? "acl_pk_opening_balance" : p.kind === "asset_in" || p.kind === "asset_review" || p.kind === "impairment" ? `acl_pk_${p.kind}` : p.asset ? "acl_pk_write_off" : ""; }
+  adjWord(p: Pending): string { return p.adj ? `acl_adj_${p.adj}` : p.reval ? "acl_e_revaluation" : p.kind === "opening_balance" ? "acl_pk_opening_balance" : p.kind === "asset_in" || p.kind === "asset_review" || p.kind === "impairment" ? `acl_pk_${p.kind}` : p.asset ? "acl_pk_write_off" : ""; }
   /** The lines one adjustment posts, worked out from what the person typed and the books as they are; or the reason it cannot be made. */
   adjustmentLines(adj: Adj, o: { date: string; amount: number; account?: string; customer?: string }): { lines: Line[]; why: string | null } {
     const no = (why: string) => ({ lines: [] as Line[], why }), a = o.account ?? "", n = o.amount, ty = this.typeOf(a);
@@ -820,6 +833,55 @@ export class LiveBooks {
   }
   /** The doubtful-debts allowance now (a positive amount set against what customers owe). */
   allowanceNow(): number { return -this.balance("1105"); }
+
+  // ---- currency revaluation at the month end (GL-002, ERP-01; catalog/gl.v1.json currency.revaluation) --------------------------
+  /** Money in another currency on a day: for each account the revaluation reaches (and each customer or supplier on a party
+   *  account), the amount in that currency and what it is booked at in this entity's currency, earlier revaluations included. */
+  foreignOpen(currency: string, asOf: string): { account: string; party: string; foreign: number; booked: number }[] {
+    const parentOf = (a: string): string => this.own.find((o) => o.code === a)?.parent ?? a, rows = new Map<string, { account: string; party: string; foreign: number; booked: number }>();
+    for (const e of this.entries) {
+      const tagged = e.cur?.code === currency, again = e.reval?.code === currency;
+      if (e.date > asOf || (!tagged && !again) || !this.inLedger(e)) continue;
+      e.lines.forEach(([a, d, c], i) => {
+        if (!GL_REVAL.accounts.includes(parentOf(a))) return;
+        const party = ACC_PARTY_ACCOUNTS.includes(parentOf(a)) ? (e.lp?.[i] || e.party || "").trim() : "", k = `${a}|${party}`;
+        const r = rows.get(k) ?? { account: a, party, foreign: 0, booked: 0 };
+        r.booked += d - c;
+        if (tagged) r.foreign += (e.cur!.tx[i]?.[0] ?? 0) - (e.cur!.tx[i]?.[1] ?? 0);
+        rows.set(k, r);
+      });
+    }
+    return [...rows.values()].filter((r) => r.foreign !== 0 || r.booked !== 0).sort((a, b) => a.account.localeCompare(b.account) || a.party.localeCompare(b.party));
+  }
+  /** The revaluation of one currency at a month-end rate: each row's new value and difference, and the balanced lines (the net
+   *  difference is one exchange gain or loss); or the reason it cannot be made. */
+  revaluation(currency: string, rate: Rate, date: string): { rows: { account: string; party: string; foreign: number; booked: number; value: number; diff: number }[]; lines: Line[]; lp: string[]; gain: number; why: string | null } {
+    const none = (why: string) => ({ rows: [], lines: [] as Line[], lp: [] as string[], gain: 0, why });
+    const home = this.gl.entity.currency;
+    if (!aclDateOk(date)) return none("acl_why_date");
+    if (!isCurrency(currency) || currency === home) return none("gl_why_currency");
+    if (!GL_RATE_SOURCES.includes(rate.source) || !glDayOk(rate.date) || rate.date > date || convert(1, currency, home, rate) === null) return none("gl_why_rate");
+    const rows = this.foreignOpen(currency, date).map((r) => { const value = convert(r.foreign, currency, home, rate)!; return { ...r, value, diff: value - r.booked }; });
+    const moved = rows.filter((r) => r.diff !== 0);
+    if (!moved.length) return none("gl_why_reval_nothing");
+    const lines: Line[] = moved.map((r) => [r.account, r.diff > 0 ? r.diff : 0, r.diff < 0 ? -r.diff : 0]), lp = moved.map((r) => r.party);
+    const gain = moved.reduce((s, r) => s + r.diff, 0);
+    if (gain > 0) { lines.push([GL_REVAL.gain, 0, gain]); lp.push(""); } else if (gain < 0) { lines.push([GL_REVAL.loss, -gain, 0]); lp.push(""); }
+    return { rows, lines, lp, gain, why: null };
+  }
+  /** Prepares one currency's revaluation for a second person's approval: once per currency and day, its working kept with it. */
+  prepareRevaluation(o: { date: string; currency: string; rate: Rate; by: string }): Result {
+    const key = `reval:${o.currency}:${o.date}`;
+    if (this.gl.posted(key) || this.pending.some((p) => p.reval?.code === o.currency && p.date === o.date)) return this.fail("acl_t_adjustment", "acl_why_waiting_already");
+    if (aclDateOk(o.date) && !mayPost(o.date, this.lock)) return this.fail("acl_t_adjustment", "acl_why_locked");
+    const r = this.revaluation(o.currency, o.rate, o.date);
+    if (r.why) return this.fail("acl_t_adjustment", r.why);
+    const id = this.id("p"), money = (n: number): string => aclFx(n, o.currency);
+    this.pending.push({ id, kind: "manual_journal", date: o.date, lines: r.lines, ref: `${o.currency} ${o.rate.num}/${o.rate.den}`, by: o.by, lp: r.lp, reval: { code: o.currency, rate: { ...o.rate } }, env: { key, src: "revaluation" },
+      working: r.rows.filter((x) => x.diff).map((x) => ({ key: "gl_reval_working", vars: { account: x.party ? `${x.account} · ${x.party}` : x.account, foreign: money(x.foreign), booked: x.booked, value: x.value, diff: x.diff } })) });
+    this.step("acl_t_adjustment", { what: "acl_e_revaluation" }, true, null);
+    return aclYes(id);
+  }
 
   // ---- assets: the register drives every posting (bought, brought in, losing value each period, impaired, reviewed, sold) ----
   private assetProblem(o: { code: string; name: string; cost: number; residual: number; years: number; method: string; rateBp: number; date: string; useFrom?: string }, except = ""): string | null {

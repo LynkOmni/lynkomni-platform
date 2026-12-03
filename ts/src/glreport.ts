@@ -58,7 +58,8 @@ export function reportFigures(B: LiveBooks, p: ReportParams, budgets: Record<str
     const moves = (from: string, to: string): Record<string, number> => { const a = B.rawTb(to), b = B.rawTb(before(from)), out: Record<string, number> = {}; for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { const v = (a[k] ?? 0) - (b[k] ?? 0); if (v) out[k] = v; } return out; };
     const bal = (to: string): Record<string, number> => B.rawTb(to);
     const pick = (from: string, to: string): Record<string, number> => {
-      if (p.report === "trial_balance") return bal(to);
+      // a trial balance shows each account as debit (plus) or credit (minus), so its total is the difference between them: nothing
+      if (p.report === "trial_balance") { const t = bal(to), out: Record<string, number> = {}; for (const [k, v] of Object.entries(t)) out[k] = (["asset", "expense"].includes(type(k)) !== !!chart[k]?.contra) ? v : -v; return out; }
       if (p.report === "balance_sheet") { const t = bal(to), out: Record<string, number> = {}; for (const [k, v] of Object.entries(t)) if (["asset", "liability", "equity"].includes(type(k))) out[k] = v; const m = moves(`${to.slice(0, 4)}-01-01`, to); out["profit"] = Object.entries(m).reduce((s, [k, v]) => s + (type(k) === "income" ? v : type(k) === "expense" ? -v : 0), 0); return out; }
       if (p.report === "profit_and_loss") { const m = moves(from, to), out: Record<string, number> = {}; for (const [k, v] of Object.entries(m)) if (type(k) === "income" || type(k) === "expense") out[k] = v; return out; }
       if (p.report === "ledger") { const out: Record<string, number> = {}; for (const l of B.ledger(p.account)) if (l.date >= from && l.date <= to) out[l.id] = (out[l.id] ?? 0) + l.amount; return out; }

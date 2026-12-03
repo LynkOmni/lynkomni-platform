@@ -77,11 +77,7 @@
    ],
    "step": 2,
    "text": "Group, legal entities, branches and departments, each entity with jurisdiction, functional currency, fiscal calendar and accounting framework",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/glcore.ts",
-    "marker": "  setEntity(e: Partial<Entity>, by: string): GlResult {"
-   }
+   "status": "accepted"
   },
   {
    "id": "ORG-002",
@@ -93,11 +89,7 @@
    ],
    "step": 2,
    "text": "Books per entity with a switch, entity-specific chart mapped to a group chart",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/glcore.ts",
-    "marker": "  mapToGroup(account: string, groupAccount: string, by: string): GlResult {"
-   }
+   "status": "accepted"
   },
   {
    "id": "ORG-003",
@@ -159,11 +151,7 @@
    ],
    "step": 2,
    "text": "Effective dating, version history, source and data-quality score on master records",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/glcore.ts",
-    "marker": "  masterOn(kind: string, code: string, day: string): MasterVersion | null {"
-   }
+   "status": "accepted"
   },
   {
    "id": "MDM-004",
@@ -179,11 +167,7 @@
    ],
    "step": 2,
    "text": "Bulk import with a dry run, row-level errors, idempotency and undo",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/acclive.ts",
-    "marker": "importAccounts(rows"
-   }
+   "status": "accepted"
   },
   {
    "id": "MDM-005",
@@ -199,11 +183,7 @@
    ],
    "step": 2,
    "text": "No hard delete of a record that posted, contractual or audit evidence refers to",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/glcore.ts",
-    "marker": "  deleteMaster(kind: string, code: string, referenced: boolean, by: string): GlResult {"
-   }
+   "status": "accepted"
   },
   {
    "id": "GL-001",
@@ -213,11 +193,7 @@
    "doors": [],
    "step": 2,
    "text": "Several ledgers per entity for parallel accounting principles",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/glcore.ts",
-    "marker": "  addLedger(principle: string, by: string): GlResult {"
-   }
+   "status": "accepted"
   },
   {
    "id": "GL-002",
@@ -227,11 +203,7 @@
    "doors": [],
    "step": 2,
    "text": "Transaction, functional and presentation currency with original amounts and rate source kept",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/glcore.ts",
-    "marker": "export function convert(tx: number, from: string, to: string, rate: Rate): number | null {"
-   }
+   "status": "accepted"
   },
   {
    "id": "GL-003",
@@ -241,11 +213,7 @@
    "doors": [],
    "step": 2,
    "text": "Account, ledger, entity, period, currency, source, posting date, document date and dimensions on every posting",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/acclive.ts",
-    "marker": "  private envProblem(lines: readonly Line[], env: PostEnv, date: string): string | null {"
-   }
+   "status": "accepted"
   },
   {
    "id": "GL-004",
@@ -255,11 +223,7 @@
    "doors": [],
    "step": 2,
    "text": "Journal lifecycle: draft, submitted, approved, posted, reversed or corrected, archived",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/acclive.ts",
-    "marker": "  submitDraft(id: string, by: string): Result {"
-   }
+   "status": "accepted"
   },
   {
    "id": "GL-005",
@@ -269,11 +233,7 @@
    "doors": [],
    "step": 2,
    "text": "Debits equal credits; valid accounts and dimensions; at least two lines",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/acclive.ts",
-    "marker": "return dr === cr ? null : \"acl_why_balance\""
-   }
+   "status": "accepted"
   },
   {
    "id": "GL-006",
@@ -283,11 +243,7 @@
    "doors": [],
    "step": 2,
    "text": "Posting is atomic, idempotent by key and source event, and safe under concurrency",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/acclive.ts",
-    "marker": "// the same source posts once (GL-006)"
-   }
+   "status": "accepted"
   },
   {
    "id": "GL-007",
@@ -297,11 +253,7 @@
    "doors": [],
    "step": 2,
    "text": "Closed or locked periods refuse ordinary postings; authorised adjustments follow policy",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/glclose.ts",
-    "marker": "landing(day: string"
-   }
+   "status": "accepted"
   },
   {
    "id": "GL-008",
@@ -311,11 +263,7 @@
    "doors": [],
    "step": 2,
    "text": "Reversals reference the original with reason and authority; nothing posted is silently changed",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/acclive.ts",
-    "marker": "  correctJournal(entryId: string, o: { date: string; lines: Line[]; reason: string; authority: string; by: string }): Result {"
-   }
+   "status": "accepted"
   },
   {
    "id": "GL-009",
@@ -325,11 +273,7 @@
    "doors": [],
    "step": 2,
    "text": "Zero-value, statistical and memorandum journals only through their own journal classes",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/glcore.ts",
-    "marker": "  recordMemo(o: {"
-   }
+   "status": "accepted"
   },
   {
    "id": "GL-010",
@@ -339,11 +283,7 @@
    "doors": [],
    "step": 2,
    "text": "Rounding follows documented rules and is never hidden by forced balancing",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/glcore.ts",
-    "marker": "export function fxLines("
-   }
+   "status": "accepted"
   },
   {
    "id": "GL-011",
@@ -353,11 +293,7 @@
    "doors": [],
    "step": 2,
    "text": "All journal types; recurring journals, templates, allocations, accrual and prepayment schedules",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/acclive.ts",
-    "marker": "runRecurring(upTo: string"
-   }
+   "status": "accepted"
   },
   {
    "id": "GL-012",
@@ -367,11 +303,7 @@
    "doors": [],
    "step": 2,
    "text": "Soft close, hard close, lock, reopen with approval, prior-period adjustment, close calendar",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/glclose.ts",
-    "marker": "approveReopen("
-   }
+   "status": "accepted"
   },
   {
    "id": "GL-013",
@@ -385,11 +317,7 @@
    ],
    "step": 2,
    "text": "Dimensions: department, cost and profit centre, project, location, branch, business unit, product line, segment, contract, fund and own dimensions",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/glcore.ts",
-    "marker": "  dimsProblem(account: string, dims: Record<string, string> | undefined, date: string): string | null {"
-   }
+   "status": "accepted"
   },
   {
    "id": "GL-014",
@@ -399,11 +327,7 @@
    "doors": [],
    "step": 2,
    "text": "Document splitting, intercompany balancing, suspense controls and subledger reconciliation",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/acclive.ts",
-    "marker": "chargeGroup("
-   }
+   "status": "accepted"
   },
   {
    "id": "GL-015",
@@ -413,11 +337,7 @@
    "doors": [],
    "step": 2,
    "text": "Drill-through from report to account, journal, source document, approval and audit",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/glreport.ts",
-    "marker": "export function journalTrail"
-   }
+   "status": "accepted"
   },
   {
    "id": "GL-016",
@@ -429,11 +349,7 @@
    ],
    "step": 2,
    "text": "Trial balance, ledger, journals, statements, comparatives, budget against actual; report parameters kept so any report can be reproduced",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/glreport.ts",
-    "marker": "export function reportFigures"
-   }
+   "status": "accepted"
   },
   {
    "id": "AP-001",
@@ -620,11 +536,7 @@
    "doors": [],
    "step": 2,
    "text": "Many banks, accounts, currencies; statements in CSV, XLSX, OFX, QIF, MT940 and CAMT.053",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/acclive.ts",
-    "marker": "addBankAccount(o"
-   }
+   "status": "accepted"
   },
   {
    "id": "BNK-002",
@@ -644,11 +556,7 @@
    "doors": [],
    "step": 2,
    "text": "One-to-one, one-to-many, many-to-one, partial and tolerance matching with rules",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/acclive.ts",
-    "marker": "matchWithTolerance(lineId"
-   }
+   "status": "accepted"
   },
   {
    "id": "BNK-004",
@@ -658,11 +566,7 @@
    "doors": [],
    "step": 2,
    "text": "Duplicate statements, reversals, import errors and unmatched items handled",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/acclive.ts",
-    "marker": "importStatement(o"
-   }
+   "status": "accepted"
   },
   {
    "id": "BNK-005",
@@ -672,11 +576,7 @@
    "doors": [],
    "step": 2,
    "text": "Reconciliation locked, reopened with authority, adjustments with evidence",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/acclive.ts",
-    "marker": "reopenRec(id: string"
-   }
+   "status": "accepted"
   },
   {
    "id": "BNK-006",
@@ -1355,11 +1255,7 @@
    ],
    "step": 2,
    "text": "Automations simulated, versioned, idempotent, loop-guarded and never past permissions or accounting rules",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/acclive.ts",
-    "marker": "runRecurring(upTo: string"
-   }
+   "status": "accepted"
   },
   {
    "id": "DOC-001",
@@ -1376,11 +1272,7 @@
    ],
    "step": 2,
    "text": "One document store with hash, version, access and retention, linked to records",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/glclose.ts",
-    "marker": "store(record: string"
-   }
+   "status": "accepted"
   },
   {
    "id": "SOD-001",
@@ -1396,11 +1288,7 @@
    ],
    "step": 2,
    "text": "Multi-level approval by entity, amount, risk and type; delegation and escalation; separation-of-duties rules and report",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/acclive.ts",
-    "marker": "private stepGate("
-   }
+   "status": "accepted"
   },
   {
    "id": "AUD-001",
@@ -1416,11 +1304,7 @@
    ],
    "step": 2,
    "text": "Server-side, tamper-evident audit of every sensitive action",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/glcore.ts",
-    "marker": "export function verifyAudit(chain: readonly AuditLink[]): number {"
-   }
+   "status": "accepted"
   },
   {
    "id": "SEC-001",
@@ -1469,11 +1353,7 @@
    ],
    "step": 2,
    "text": "Exact money and quantities, source amount with rate and rounding, UTC with business time zone",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/glcore.ts",
-    "marker": "  businessDate(utc: string): string {"
-   }
+   "status": "accepted"
   },
   {
    "id": "UX-001",
@@ -1489,11 +1369,7 @@
    ],
    "step": 2,
    "text": "Role dashboards, saved views, bulk actions with preview and undo, clear offline status",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/glreport.ts",
-    "marker": "export function dashboard"
-   }
+   "status": "accepted"
   },
   {
    "id": "MIG-001",
@@ -1525,7 +1401,7 @@
    ],
    "step": 2,
    "text": "Every critical figure has an independent expected result and an automated test",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "NFR-001",
@@ -1601,7 +1477,7 @@
     "lynkacc",
     "lynkinv"
    ],
-   "step": 2,
+   "step": 8,
    "text": "Customer 360 from sales, marketing, service, success, billing summary and usage, with source and freshness",
    "status": "partial",
    "evidence": {
@@ -2134,8 +2010,8 @@
     "AUT-001",
     "DOC-001"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_erp01.test.ts; project doc claude/lynkomni-lynkacc-test-erp01-erp11.md"
   },
   {
    "id": "ERP-02",
@@ -2447,7 +2323,8 @@
     "MKT-004",
     "CDP-001",
     "CDP-002",
-    "PRV-001"
+    "PRV-001",
+    "C360-003"
    ],
    "status": "due",
    "report": null
@@ -2697,19 +2574,47 @@
   {
    "id": "ERP-11",
    "title": "Bank reconciliation at scale",
-   "does": "Six bank accounts in four currencies: MT940, CAMT.053, OFX and CSV statements with a duplicate file, a reversal, many-to-one and partial matches, a locked month reopened with authority, a cash forecast",
+   "does": "Six bank accounts in four currencies: MT940, CAMT.053, OFX, QIF, XLSX and CSV statements with a duplicate file, a file with a bad row, a reversal, many-to-one, one-to-many, partial and tolerance matches, a locked month reopened with authority",
    "products": [
     "lynkacc"
    ],
-   "passes": "Duplicates refused, every difference explained or held, reconciliation locks and reopens only with a second person, forecast traceable",
+   "passes": "Duplicates refused, every difference explained or held, reconciliation locks and reopens only with a second person",
    "step": 2,
    "proves": [
     "BNK-001",
-    "BNK-002",
     "BNK-003",
     "BNK-004",
-    "BNK-005",
+    "BNK-005"
+   ],
+   "status": "passed",
+   "report": "ts/test/johnny_erp11.test.ts; project doc claude/lynkomni-lynkacc-test-erp01-erp11.md"
+  },
+  {
+   "id": "ERP-11B",
+   "title": "Cash forecast from the reconciled banks",
+   "does": "From the six reconciled bank accounts of ERP-11: the cash position by account and currency, a 13-week cash forecast from open invoices, bills, payroll and recurring journals, and two liquidity scenarios",
+   "products": [
+    "lynkacc"
+   ],
+   "passes": "Every forecast figure traces to a bank line, an open item or a recurring journal; scenarios never change the books",
+   "step": 9,
+   "proves": [
     "BNK-006"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "ERP-11C",
+   "title": "Bank feeds",
+   "does": "The same six accounts fed through an authorised provider in the sandbox: consent given, renewed, revoked and expired; a feed line that also arrives in a statement file",
+   "products": [
+    "lynkacc"
+   ],
+   "passes": "No feed without live consent; every line joins once, whether it came by feed or by file",
+   "step": 11,
+   "proves": [
+    "BNK-002"
    ],
    "status": "due",
    "report": null

@@ -90,11 +90,14 @@ function stKindFrom(ref: string, desc: string): string {
 /** Rows with a header (CSV or a sheet): the columns are found by their names. */
 export function fromTable(rows: readonly (readonly string[])[], monthFirst = false, year: number | null = null): StatementRead {
   if (!rows.length) return { format: "csv", header: [...ST_HEADER], rows: [], opening: null, closing: null, missing: ["date", "amount"] };
-  const head = rows[0]!.map(stKey), col: Record<string, number> = {};
-  for (const [name, words] of Object.entries(ST_NAMES)) head.forEach((h, i) => { if (words.includes(h) && !(name in col)) col[name] = i; });
+  const columns = (row: readonly string[]): Record<string, number> => { const head = row.map(stKey), found: Record<string, number> = {}; for (const [name, words] of Object.entries(ST_NAMES)) head.forEach((h, i) => { if (words.includes(h) && !(name in found)) found[name] = i; }); return found; };
+  // a bank's export often starts with a title and the account before its header row: the header is the first of the first ten rows
+  // that names a date and an amount (or money in and out); without one, the first row
+  const found = rows.slice(0, 10).findIndex((r) => { const c = columns(r); return "date" in c && ("amount" in c || "in" in c || "out" in c); }), start = found < 0 ? 0 : found;
+  const col = columns(rows[start]!);
   const missing = [...("date" in col ? [] : ["date"]), ...("amount" in col || "in" in col || "out" in col ? [] : ["amount"])];
   const out: string[][] = []; let closing: string | null = null;
-  for (const r of rows.slice(1)) {
+  for (const r of rows.slice(start + 1)) {
     const g = (c: string): string => (c in col && col[c]! < r.length ? (r[col[c]!] ?? "").trim() : "");
     if (!r.some((x) => x.trim())) continue;
     let amount: string | null, raw: string;
