@@ -1232,6 +1232,8 @@ input::placeholder, textarea::placeholder { font-style: italic; }
   .dg td[data-label]::before { content: attr(data-label); display: block; margin-block-end: 2px; color: var(--text-secondary); font: 600 13px var(--font-body); }
 }
 .dg input, .dg select { inline-size: 100%; min-inline-size: 7em; padding-inline: 12px; }
+/* A choice in a table never widens its column to its longest option (long account names in some languages): it takes the column's width. */
+.dg select, .dg .lo-sel { contain: inline-size; }
 .dg-bad td { background: var(--status-danger-bg); }
 .dg-why td { color: var(--status-danger-text); font-size: 13px; padding-block-start: 0; }
 .dg-act { inline-size: 1%; white-space: nowrap; }
