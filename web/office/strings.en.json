@@ -2126,5 +2126,18 @@
  "gl_why_view_name": "Give the view a name.",
  "of_page_acc_banks": "Bank accounts",
  "of_page_acc_dashboard": "My dashboard",
- "of_page_acc_runs": "Report runs"
+ "of_page_acc_runs": "Report runs",
+ "acl_e_revaluation": "Currency revaluation",
+ "gl_task_revaluation": "Revalue other currencies",
+ "gl_reval": "Month-end currency revaluation",
+ "gl_reval_rule": "Money held or owed in another currency is shown again at the month-end rate. A second person approves the journal.",
+ "gl_reval_none": "Nothing is held or owed in another currency.",
+ "gl_reval_how": "Check the rate and its date, or choose another currency.",
+ "gl_reval_prepare": "Prepare the revaluation",
+ "gl_why_reval_nothing": "Nothing in this currency changes at this rate.",
+ "gl_col_foreign": "In its currency",
+ "gl_col_booked": "Booked at",
+ "gl_col_at_rate": "At this rate",
+ "gl_col_diff": "Difference",
+ "gl_reval_working": "{account}: {foreign} booked at {booked}, now {value}, difference {diff}"
 }

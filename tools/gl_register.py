@@ -36,6 +36,11 @@ def problems(r):
         out.append("a posted journal is never edited")
     if not r["classes"]["standard"]["balances"]:
         out.append("a standard journal always balances")
+    rv = r["currency"].get("revaluation", {})
+    if (rv.get("gain"), rv.get("loss")) != ("4400", "6700") or not rv.get("accounts"):
+        out.append("a revaluation names its accounts and books its difference to exchange gains (4400) or losses (6700)")
+    if "revaluation" not in [t["id"] for t in r["close_calendar"]["default_tasks"]]:
+        out.append("the month's close includes the currency revaluation")
     if r["currency"]["rounding"] != "half_up":
         out.append("rounding is half up")
     if len(r["master_data"]["quality_checks"]) == 0 or 100 % len(r["master_data"]["quality_checks"]):

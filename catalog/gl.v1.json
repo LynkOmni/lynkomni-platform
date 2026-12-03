@@ -37,7 +37,23 @@
    "manual"
   ],
   "rounding": "half_up",
-  "rule": "A journal in a currency other than the entity's keeps each line's transaction amount, the rate as a whole fraction (numerator over denominator), its source and its date. Each functional amount is the transaction amount times the rate, converted between the two currencies' minor units and rounded half up. If rounding leaves the functional debits and credits apart, the difference is posted as its own visible line to exchange gains (4400) or losses (6700) marked rounding, never folded into another line. A presentation amount is worked out the same way at report time and never stored over the functional one."
+  "rule": "A journal in a currency other than the entity's keeps each line's transaction amount, the rate as a whole fraction (numerator over denominator), its source and its date. Each functional amount is the transaction amount times the rate, converted between the two currencies' minor units and rounded half up. If rounding leaves the functional debits and credits apart, the difference is posted as its own visible line to exchange gains (4400) or losses (6700) marked rounding, never folded into another line. A presentation amount is worked out the same way at report time and never stored over the functional one.",
+  "revaluation": {
+   "accounts": [
+    "1000",
+    "1010",
+    "1020",
+    "1030",
+    "1100",
+    "1600",
+    "2000",
+    "2510",
+    "2700"
+   ],
+   "gain": "4400",
+   "loss": "6700",
+   "rule": "At a month end, money held, owed to or owed by this entity in another currency (cash and bank, customers, suppliers, credit balances and group balances, with their own sub-accounts) is shown again at the month-end rate. For each account, and for each customer or supplier on a party account, the amount in that currency is converted at the rate (a whole fraction with its source and date) and compared with what it is booked at, earlier revaluations included; the net difference is one gain (4400) or loss (6700). It is prepared by one person, posted only when a second person approves, once per currency and day, and its working is kept on the journal."
+  }
  },
  "line_fields": [
   "account",
@@ -197,6 +213,10 @@
    },
    {
     "id": "depreciation",
+    "day": 4
+   },
+   {
+    "id": "revaluation",
     "day": 4
    },
    {

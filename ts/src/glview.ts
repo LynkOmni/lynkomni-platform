@@ -43,6 +43,8 @@ export function readRate(text: string): { num: number; den: number } | null {
   const [w, f = ""] = t.split("."), den = 10 ** f.length, num = Number(w) * den + (f ? Number(f) : 0);
   return num > 0 && Number.isSafeInteger(num) ? { num, den } : null;
 }
+/** The last day of a month (YYYY-MM). */
+const dayEnd = (m: string): string => { const [y, mo] = m.split("-").map(Number) as [number, number]; return `${m}-${String(new Date(Date.UTC(y, mo, 0)).getUTCDate()).padStart(2, "0")}`; };
 /** Minor units of a currency shown with its own number of decimals, exactly. */
 export function glAmount(n: number, code: string): string {
   const d = glDecimals(code) ?? 2, per = 10 ** d, w = Math.trunc(Math.abs(n) / per), f = Math.abs(n) % per;
@@ -243,7 +245,36 @@ export class GlView {
       <section class="of-form"><h2>${glEsc(this.t("gl_checks"))}</h2>
         ${noticeHtml(this.t, sus.length ? { level: "warning", text: this.t("gl_suspense_open", { n: sus.length, amount: this.c.money(sus.reduce((x, y) => x + y.amount, 0)) }), how: this.t("gl_suspense_how") } : { level: "success", text: this.t("gl_suspense_empty") })}
         ${noticeHtml(this.t, agree ? { level: "success", text: this.t("gl_controls_agree") } : { level: "warning", text: this.t("gl_controls_differ"), how: this.t("gl_controls_how") })}</section>
+      ${this.revalHtml()}
       ${moved.length ? `<h2>${glEsc(this.t("gl_moved"))}</h2>${this.table(["of_col_record", "gl_col_meant", "gl_col_posted", "of_col_what"], moved)}` : ""}`;
+  }
+  /** The rate a charge to a group company that keeps its books in another currency is written at, or nothing when both use one. */
+  private icRateHtml(other: string): string {
+    const there = this.c.group?.open(other)?.gl.entity.currency, here = this.L.gl.entity.currency;
+    if (!there || there === here) return "";
+    return `${this.field("glIRate", "i_rate", "gl_f_rate", "gl_hint_rate", "decimal")}${this.select("glISrc", "i_source", "gl_f_rate_source", GL_RATE_SOURCES.map((x) => [x, this.t(`gl_rs_${x}`)] as [string, string]), this.f["i_source"] ?? "central_bank")}<p class="note">${glEsc(this.t("gl_rate_rule", { from: here, to: there }))}</p>`;
+  }
+  /** The currencies other than the entity's that the books hold: those written in journals and those of bank accounts. */
+  private otherCurrencies(): string[] {
+    const L = this.L, home = L.gl.entity.currency;
+    return [...new Set([...L.entries.flatMap((e) => (e.cur ? [e.cur.code] : [])), ...L.banks.codes().map((c) => L.bankCurrency(c))])].filter((c) => c !== home).sort();
+  }
+  /** The month-end revaluation of one other currency (GL-002, close task "revaluation"): the rate with its source and date, a
+   *  preview of every account it moves worked out from the books, and Prepare, which a second person approves. */
+  private revalHtml(): string {
+    const L = this.L, list = this.otherCurrencies(), home = L.gl.entity.currency;
+    if (!list.length) return `<section class="of-form"><h2>${glEsc(this.t("gl_reval"))}</h2><p class="note">${glEsc(this.t("gl_reval_none"))}</p></section>`;
+    const cur = list.includes(this.f["v_currency"] ?? "") ? this.f["v_currency"]! : list[0]!, day = (this.f["v_date"] ?? "").trim() || dayEnd(this.month);
+    const fr = readRate(this.f["v_rate"] ?? ""), rate: Rate | null = fr ? { ...fr, source: this.f["v_source"] || "central_bank", date: (this.f["v_rate_date"] ?? "").trim() || day } : null;
+    const pre = rate ? L.revaluation(cur, rate, day) : null;
+    const rows = pre && !pre.why ? pre.rows.map((r) => [glEsc(`${r.account}${r.party ? ` · ${r.party}` : ""}`), glEsc(glAmount(r.foreign, cur)), glEsc(this.c.money(r.booked)), glEsc(this.c.money(r.value)), glEsc(this.c.money(r.diff))]) : [];
+    return `<section class="of-form"><h2>${glEsc(this.t("gl_reval"))}</h2><p class="note">${glEsc(this.t("gl_reval_rule"))}</p>
+      ${this.select("glVCur", "v_currency", "gl_f_currency", list.map((c) => [c, c] as [string, string]), cur)}${this.field("glVDate", "v_date", "acl_f_date", "of_hint_date", "numeric")}
+      ${this.field("glVRate", "v_rate", "gl_f_rate", "gl_hint_rate", "decimal")}${this.select("glVSrc", "v_source", "gl_f_rate_source", GL_RATE_SOURCES.map((x) => [x, this.t(`gl_rs_${x}`)] as [string, string]), this.f["v_source"] ?? "central_bank")}${this.field("glVRDate", "v_rate_date", "gl_f_rate_date", "of_hint_date", "numeric")}
+      <p class="note">${glEsc(this.t("gl_rate_rule", { from: cur, to: home }))}</p>
+      ${pre?.why ? noticeHtml(this.t, { level: "warning", text: this.t(pre.why), how: this.t("gl_reval_how") }) : ""}
+      ${rows.length ? this.table(["acl_f_account", "gl_col_foreign", "gl_col_booked", "gl_col_at_rate", "gl_col_diff"], rows) : ""}
+      <div class="acl-acts">${this.btn("reval", "gl_reval_prepare", "primary")}</div></section>`;
   }
 
   // ---- Recurring journals, schedules, allocations and group charges (GL-011, AUT-001, GL-014) --------------------------------
@@ -267,7 +298,7 @@ export class GlView {
       ${this.grid("at", this.atCols(), { account: "6000" }, 2).html(this.t, glEsc, "of:gl:grid")}<div class="acl-acts">${this.btn("allocate", "gl_allocate", "primary")}</div></section>`;
     const others = this.c.group?.list() ?? [];
     const ic = `<section class="of-form"><h2>${glEsc(this.t("gl_group_charge"))}</h2><p class="note">${glEsc(this.t("gl_group_charge_rule"))}</p>
-      ${others.length ? `${this.select("glICo", "i_other", "gl_f_other_company", others.map((o) => [o.id, o.name] as [string, string]), this.f["i_other"] ?? others[0]!.id)}${this.field("glIDate", "i_date", "acl_f_date", "of_hint_date", "numeric")}${this.field("glIAmt", "i_amount", "acl_f_amount_plain", "of_hint_price", "decimal")}${this.field("glIRef", "i_ref", "acl_f_ref", "gl_hint_ic")}<div class="acl-acts">${this.btn("charge", "gl_charge", "primary")}</div>` : `<p class="note">${glEsc(this.t("gl_no_group"))}</p>`}</section>`;
+      ${others.length ? `${this.select("glICo", "i_other", "gl_f_other_company", others.map((o) => [o.id, o.name] as [string, string]), this.f["i_other"] ?? others[0]!.id)}${this.field("glIDate", "i_date", "acl_f_date", "of_hint_date", "numeric")}${this.field("glIAmt", "i_amount", "acl_f_amount_plain", "of_hint_price", "decimal")}${this.field("glIRef", "i_ref", "acl_f_ref", "gl_hint_ic")}${this.icRateHtml(this.f["i_other"] ?? others[0]!.id)}<div class="acl-acts">${this.btn("charge", "gl_charge", "primary")}</div>` : `<p class="note">${glEsc(this.t("gl_no_group"))}</p>`}</section>`;
     const seg = `<section class="of-form"><h2>${glEsc(this.t("gl_splitting"))}</h2><p class="note">${glEsc(this.t("gl_splitting_rule"))}</p>${this.select("glSeg", "seg", "gl_f_segment", [["", this.t("gl_none")], ...GL_SEGMENTS.map((d) => [d, this.t(`gl_dim_${d}`)] as [string, string])], c.splitBy ?? "")}<div class="acl-acts">${this.btn("segment", "acl_save")}</div></section>`;
     return `${this.top("acc_recurring")}${tpl}${rec}${sch}${alloc}${ic}${seg}`;
   }
@@ -462,6 +493,11 @@ export class GlView {
     else if (k === "askreopen") { const r = L.askReopen(v, this.f["r_reason"] ?? "", who); this.said(r, "gl_ok_reopen_asked"); if (r.ok) this.open = ""; }
     else if (k === "reopen") this.said(L.approveReopen(v, who), "gl_ok_reopened");
     else if (k === "done") this.said(L.ctl.markDone(this.month, v, who), "gl_ok_task");
+    else if (k === "reval") {
+      const list = this.otherCurrencies(), cur = list.includes(this.f["v_currency"] ?? "") ? this.f["v_currency"]! : list[0] ?? "", day = (this.f["v_date"] ?? "").trim() || dayEnd(this.month), fr = readRate(this.f["v_rate"] ?? "");
+      const r = fr ? L.prepareRevaluation({ date: day, currency: cur, rate: { ...fr, source: this.f["v_source"] || "central_bank", date: (this.f["v_rate_date"] ?? "").trim() || day }, by: who }) : { ok: false, why: "gl_why_rate", id: null };
+      this.said(r, "acl_ok_waits"); if (r.ok) delete this.f["v_rate"];
+    }
     else if (k === "savetemplate") {
       const got = this.linesFrom(this.gridOf("tl")!, glDecimals(g.entity.currency) ?? 2);
       const r = got ? L.ctl.saveTemplate(this.f["t_name"] ?? "", got.lines, who) : { ok: false, why: "acl_why_amount", id: null };
@@ -484,7 +520,12 @@ export class GlView {
     else if (k === "charge") {
       const grp = this.c.group, other = this.f["i_other"] ?? grp?.list()[0]?.id ?? "", amount = parseAmount(this.f["i_amount"] ?? "", glDecimals(g.entity.currency) ?? 2);
       if (!grp || !other || amount === null) this.note = { ok: false, text: this.t("acl_why_amount") };
-      else { const ob = grp.open(other), r = L.chargeGroup(ob, { date: (this.f["i_date"] ?? this.c.today).trim() || this.c.today, amount, income: "4060", cost: "5050", ref: (this.f["i_ref"] ?? "").trim() || `IC-${L.entries.length + 1}`, by: who }); if (r.ok) grp.keep(other, ob); this.said(r, "gl_ok_charge"); }
+      else {
+        const ob = grp.open(other), day = (this.f["i_date"] ?? this.c.today).trim() || this.c.today, fr = readRate(this.f["i_rate"] ?? "");
+        const rate = ob.gl.entity.currency !== g.entity.currency && fr ? { rate: { ...fr, source: this.f["i_source"] || "central_bank", date: day } } : {};
+        const r = L.chargeGroup(ob, { date: day, amount, income: "4060", cost: "5050", ref: (this.f["i_ref"] ?? "").trim() || `IC-${L.entries.length + 1}`, by: who, ...rate });
+        if (r.ok) { grp.keep(other, ob); delete this.f["i_rate"]; } this.said(r, "gl_ok_charge");
+      }
     }
     else if (k === "segment") { L.ctl.splitBy = (this.f["seg"] ?? "") || null; this.note = { ok: true, text: this.t("gl_ok_company") }; }
     else if (k === "saverules2") this.saveRows("rl", (r) => { const from = parseAmount(r["from"] || "0", 2), to = (r["to"] ?? "").trim() ? parseAmount(r["to"], 2) : null; return from === null || (to === null && (r["to"] ?? "").trim()) ? { ok: false, why: "gl_why_rule", id: null } : L.ctl.addRule({ kind: r["kind"] ?? "", from, to, risk: r["risk"] ?? "normal", roles: [r["r1"] ?? "", r["r2"] ?? ""].filter(Boolean) }); });

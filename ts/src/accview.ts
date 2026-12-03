@@ -7,6 +7,7 @@ import { LiveBooks, ACC_ADJ, ACC_ASSET_METHODS, ACC_ASSET_CONDITIONS, ACC_BANK_K
 import type { Adj, BankLine, InvInfo, Person, Result, Way } from "./acclive.js";
 import { GL } from "./gl.generated.js";
 import { fileHash, rowsHash } from "./glbank.js";
+import { glDecimals } from "./glcore.js";
 import { BOOKS, CHART } from "./books.generated.js";
 import { closeMissing, consolidateGroup, dueAfter, tbSides } from "./books.js";
 import type { Account, BooksRegister, GroupAcq, GroupException, GroupJournal, Line } from "./books.js";
@@ -53,14 +54,24 @@ export function readStatementDate(text: string, today: string): string | null {
   return i < 0 ? null : parseDate(`${year}-${String(i + 1).padStart(2, "0")}-${day.padStart(2, "0")}`, "iso");
 }
 /** A statement amount: a currency sign and thousands commas are dropped; (8,500) or a trailing minus means money out. */
-export function readStatementAmount(text: string): number | null {
+export function readStatementAmount(text: string, decimals = 2): number | null {
   let t = text.trim().replace(/[\s\u00a0]/g, "").replace(/^[^\d(+-]+/, "").replace(/[^\d)\-.,]+$/, "");
   let neg = false;
   if (/^\(.*\)$/.test(t)) { neg = true; t = t.slice(1, -1).replace(/^[^\d]+/, ""); }
   if (t.endsWith("-")) { neg = true; t = t.slice(0, -1); }
-  const n = parseAmount(t, 2);
+  const n = parseAmount(t, decimals);
   return n === null || n === 0 ? null : neg ? -Math.abs(n) : n;
 }
+/** A statement file's rows as statement lines for a bank account whose currency has these decimals (a yen account has none):
+ *  dates and amounts read in the common bank layouts, exactly. The Bank page and every test read files through this. */
+export function statementRows(header: readonly string[], rows: readonly (readonly string[])[], decimals: number, today: string): { date: string; amount: number | null; ref: string; desc: string; kind: string }[] {
+  const col = (r: readonly string[], k: string): string => r[header.indexOf(k)] ?? "";
+  return rows.map((r) => ({ date: readStatementDate(col(r, "date"), today) ?? col(r, "date"), amount: readStatementAmount(col(r, "amount"), decimals), ref: col(r, "reference"), desc: col(r, "description"), kind: col(r, "kind") || "other" }));
+}
+/** Minor units written back as a plain amount with a currency's decimals, exactly (for a field to edit). */
+const aclMajorD = (n: number, d: number): string => { const per = 10 ** d, w = Math.trunc(Math.abs(n) / per), f = Math.abs(n) % per; return `${n < 0 ? "-" : ""}${w}${d ? `.${String(f).padStart(d, "0")}` : ""}`; };
+/** An amount in a currency's own minor units, shown with its code and decimals, exactly. */
+const aclFxText = (n: number, code: string): string => { const d = glDecimals(code) ?? 2, per = 10 ** d, w = Math.trunc(Math.abs(n) / per), f = Math.abs(n) % per; return `${n < 0 ? "-" : ""}${code} ${w.toLocaleString("en")}${d ? `.${String(f).padStart(d, "0")}` : ""}`; };
 /** Whole minor units written back as a plain amount with two decimals, exactly (never through a float). */
 const aclMajor = (n: number): string => `${Math.trunc(n / 100)}.${String(n % 100).padStart(2, "0")}`;
 const aclEsc = (s: unknown): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -107,8 +118,15 @@ export class AccView {
   }
   private said(r: Result, okKey: string): void { this.note = r.ok ? { ok: true, text: this.t(okKey) } : { ok: false, text: this.t(r.why ?? "acl_why_state") }; }
   private table(rows: [string, number, boolean?][]): string {
-    return `<table class="of-table"><tbody>${rows.map(([k, v, strong]) => `<tr${strong ? ' class="of-total"' : ""}><td>${aclEsc(this.t(k))}</td><td class="of-num">${aclEsc(this.c.money(v))}</td></tr>`).join("")}</tbody></table>`;
+    const money = this.fmt ?? this.c.money;
+    return `<table class="of-table"><tbody>${rows.map(([k, v, strong]) => `<tr${strong ? ' class="of-total"' : ""}><td>${aclEsc(this.t(k))}</td><td class="of-num">${aclEsc(money(v))}</td></tr>`).join("")}</tbody></table>`;
   }
+  /** While a bank page is drawn, its amounts are in the bank account's own currency (a euro or yen account shows euros or yen). */
+  private fmt: ((n: number) => string) | null = null;
+  private bankDec = (): number => glDecimals(this.books.bankCurrency()) ?? 2;
+  private bm = (n: number): string => this.books.bankCurrency() === this.books.gl.entity.currency ? this.c.money(n) : aclFxText(n, this.books.bankCurrency());
+  private bankMinor = (s: string | undefined): number | null => parseAmount(s ?? "", this.bankDec());
+  private inBankMoney<T>(fn: () => T): T { const was = this.fmt; this.fmt = this.bm; try { return fn(); } finally { this.fmt = was; } }
   private empty(): string {
     return `<div class="of-empty"><p>${aclEsc(this.t("acl_empty"))}</p><div class="acl-acts"><button class="primary" data-act="of:go:acc_record">${aclEsc(this.t("acl_first"))}</button><button class="secondary" data-act="of:acc:sample">${aclEsc(this.t("acl_load_sample"))}</button></div></div>`;
   }
@@ -538,13 +556,13 @@ export class AccView {
       this.keptAgain = [];
       // the whole file is one batch (catalog/gl.v1.json statement_imports): refused if already in, undone as one on the Bank accounts page
       const raw = f.rows.map((r) => ({ date: col(r, "date"), amount: col(r, "amount"), ref: col(r, "reference"), desc: col(r, "description"), kind: col(r, "kind") || "other" }));
-      const rows = raw.map((r) => ({ date: readStatementDate(r.date, this.c.today) ?? r.date, amount: readStatementAmount(r.amount), ref: r.ref, desc: r.desc, kind: r.kind }));
+      const dec = this.bankDec(), rows = statementRows(f.header, f.rows, dec, this.c.today);
       const dry = this.books.statementDryRun(rows);
       const res = this.books.importStatement({ name: f.name, format: f.format, hash: f.hash ?? rowsHash(f.rows), rows, by: this.who });
       if (!res.ok) { this.note = { ok: false, text: this.t(res.why ?? "acl_why_state") }; this.persist(); return; }
       const saved = res.added ?? 0; this.keptAgain = dry.already.map((i) => raw[i - 1]!);
-      if (f.opening !== null) { const o = parseAmount(f.opening, 2); if (o !== null) this.f["recopen"] = String(o / 100); }
-      if (f.closing !== null) { const c = parseAmount(f.closing, 2); if (c !== null) this.f["recclose"] = String(c / 100); }
+      if (f.opening !== null) { const o = readStatementAmount(f.opening, dec) ?? (parseAmount(f.opening, dec) === 0 ? 0 : null); if (o !== null) this.f["recopen"] = aclMajorD(o, dec); }
+      if (f.closing !== null) { const c = readStatementAmount(f.closing, dec) ?? (parseAmount(f.closing, dec) === 0 ? 0 : null); if (c !== null) this.f["recclose"] = aclMajorD(c, dec); }
       const dates = f.rows.map((r) => col(r, "date")).filter(Boolean).sort();
       if (dates.length && !this.books.nextRec()) { this.f["recfrom"] = `${dates[0]!.slice(0, 8)}01`; }
       if (dates.length) this.f["recto"] = dates[dates.length - 1]!;
@@ -559,12 +577,13 @@ export class AccView {
     this.file = null;
   }
   /** One bank line as people read it: date, amount, kind, reference and description. */
-  private lineText(l: BankLine): string { return [l.date, this.c.money(l.amount), this.t(`acl_bk_${l.kind}`), l.ref, l.desc].filter(Boolean).join(" · "); }
+  private lineText(l: BankLine): string { return [l.date, this.bm(l.amount), this.t(`acl_bk_${l.kind}`), l.ref, l.desc].filter(Boolean).join(" · "); }
   private entryText(id: string): string {
     const e = this.books.entries.find((x) => x.id === id);
-    return e ? [this.t("acl_entry_no", { n: e.no }), e.date, this.c.money(this.books.bankMove(e)), this.kindWord(e.kind), e.ref, e.party].filter(Boolean).join(" · ") : "";
+    return e ? [this.t("acl_entry_no", { n: e.no }), e.date, this.bm(this.books.bankMove(e)), this.kindWord(e.kind), e.ref, e.party].filter(Boolean).join(" · ") : "";
   }
-  private bank(): string {
+  private bank(): string { return this.inBankMoney(() => this.bankBody()); }
+  private bankBody(): string {
     const L = this.books, s = L.suggestions(), byId = (id: string) => L.bank.find((l) => l.id === id)!, owner = this.team.find((p) => p.id === this.who)?.role === "owner";
     const pairs = s.pairs.map(([l, e]) => `<li><span>${aclEsc(this.lineText(byId(l)))}</span><span class="of-tag">${aclEsc(this.t("of_suggestion"))}</span><span>${aclEsc(this.entryText(e))}</span><span class="acl-acts"><button class="primary" data-act="of:acc:match:${l}:${e}">${aclEsc(this.t("of_confirm_match"))}</button>${byId(l).ref && L.entries.find((x) => x.id === e)?.ref && byId(l).ref !== L.entries.find((x) => x.id === e)?.ref ? `<button class="secondary" data-act="of:acc:matchkeep:${l}:${e}">${aclEsc(this.t("acl_match_remember"))}</button>` : ""}</span></li>`).join("");
     const groups = s.groups.map((g, i) => `<li><span>${g.lines.map((l) => aclEsc(this.lineText(byId(l)))).join("<br>")}</span><span class="of-tag">${aclEsc(this.t("acl_group_suggestion", { n: Math.max(g.lines.length, g.items.length) }))}</span><span>${g.items.map((e) => aclEsc(this.entryText(e))).join("<br>")}</span><button class="primary" data-act="of:acc:group:${i}">${aclEsc(this.t("of_confirm_match"))}</button></li>`).join("");
@@ -736,15 +755,16 @@ export class AccView {
   /** The statement period and balances being reconciled: the next period after the last approved one, or what the person typed. */
   recInput(): { from: string; to: string; opening: number; closing: number; typed: boolean } {
     const n = this.books.nextRec(), f = this.f, from = f["recfrom"] || n?.from || `${this.c.today.slice(0, 8)}01`, to = f["recto"] || this.c.today;
-    const opening = f["recopen"] ? this.minor(f["recopen"]) : n ? n.opening : null, closing = f["recclose"] ? this.minor(f["recclose"]) : null;
+    const opening = f["recopen"] ? this.bankMinor(f["recopen"]) : n ? n.opening : null, closing = f["recclose"] ? this.bankMinor(f["recclose"]) : null;
     return { from, to, opening: opening ?? 0, closing: closing ?? 0, typed: opening !== null && closing !== null };
   }
   /** The bank reconciliation section: the statement's own balances, the open items on each side and the true difference. */
-  private bankRecHtml(): string {
-    const L = this.books, o = this.recInput(), f = L.recFigures(o), m = (n: number) => aclEsc(this.c.money(n));
+  private bankRecHtml(): string { return this.inBankMoney(() => this.bankRecBody()); }
+  private bankRecBody(): string {
+    const L = this.books, o = this.recInput(), f = L.recFigures(o), m = (n: number) => aclEsc(this.bm(n));
     const inputs = `<div class="acl-form">${this.field("aclRecFrom", "recfrom", "acl_f_from", "numeric", "of_hint_date")}${this.field("aclRecTo", "recto", "acl_f_to", "numeric", "of_hint_date")}
       ${this.field("aclRecOpen", "recopen", "acl_f_statement_opening", "decimal", "of_hint_price")}${this.field("aclRecClose", "recclose", "acl_f_statement_closing", "decimal", "of_hint_price")}</div>`;
-    const n = L.nextRec(), hint = n ? `<p class="note">${aclEsc(this.t("acl_rec_next", { date: n.from, amount: this.c.money(n.opening) }))}</p>` : `<p class="note">${aclEsc(this.t("acl_rec_first"))}</p>`;
+    const n = L.nextRec(), hint = n ? `<p class="note">${aclEsc(this.t("acl_rec_next", { date: n.from, amount: this.bm(n.opening) }))}</p>` : `<p class="note">${aclEsc(this.t("acl_rec_first"))}</p>`;
     if (!o.typed) return `${hint}${inputs}<p class="note">${aclEsc(this.t("acl_rec_type_balances"))}</p>`;
     const list = (head: string, rows: string[][]) => rows.length ? `<h3>${aclEsc(this.t(head))}</h3>${this.grid(["of_col_date", "of_col_record", "of_col_what", "of_col_amount"], rows, [3])}` : "";
     const figs = this.table([["acl_rec_opening", o.opening], ["acl_rec_lines", f.lines_total], ["acl_rec_statement", o.closing, true]]) + this.agree(f.lines_agree, "acl_rec_lines_agree", "acl_rec_lines_off");
@@ -752,11 +772,11 @@ export class AccView {
       ["acl_rec_books", f.books], ["acl_rec_unrecorded", f.unrecorded], ["acl_rec_adjusted_books", f.adjusted_books, true], ["acl_rec_difference", f.difference, true]]);
     const open = (sign: 1 | -1) => f.open.filter((x) => sign * x.amount > 0).map((x) => [aclEsc(x.date), aclEsc(String(x.no)), aclEsc(x.ref), m(x.amount)]);
     const nib = f.notInBooks.map((l) => [aclEsc(l.date), "", aclEsc([l.ref, l.desc].filter(Boolean).join(" · ")), m(l.amount)]);
-    const why = f.why ?? (!f.lines_agree ? "acl_why_rec_lines" : f.difference ? "acl_why_rec_difference" : L.recs.some((r) => !r.approvedBy) ? "acl_why_waiting_already" : null);
-    const waiting = L.recs.filter((r) => !r.approvedBy).map((r) => `<li><span>${aclEsc(this.t("acl_rec_period", { from: r.from, to: r.to }))}</span><span>${aclEsc(this.t("acl_prepared_by", { who: this.nameOf(r.by) }))}</span>${r.by === this.who ? `<span class="of-why">${aclEsc(this.t("acl_why_own"))}</span>` : `<button class="primary" data-act="of:acc:recok:${r.id}">${aclEsc(this.t("of_do_approve"))}</button><button class="secondary" data-act="of:acc:recno:${r.id}">${aclEsc(this.t("acl_reject"))}</button>`}</li>`).join("");
-    const done = L.recs.filter((r) => r.approvedBy).map((r) => `<li>${this.c.chip("confirmed")}<span>${aclEsc(this.t("acl_rec_period", { from: r.from, to: r.to }))}</span><span class="of-num">${m(r.closing)}</span><span>${aclEsc(this.t("acl_approved_by", { who: this.nameOf(r.approvedBy!) }))}</span></li>`).join("");
+    const why = f.why ?? (!f.lines_agree ? "acl_why_rec_lines" : f.difference ? "acl_why_rec_difference" : L.recsHere().some((r) => !r.approvedBy) ? "acl_why_waiting_already" : null);
+    const waiting = L.recsHere().filter((r) => !r.approvedBy).map((r) => `<li><span>${aclEsc(this.t("acl_rec_period", { from: r.from, to: r.to }))}</span><span>${aclEsc(this.t("acl_prepared_by", { who: this.nameOf(r.by) }))}</span>${r.by === this.who ? `<span class="of-why">${aclEsc(this.t("acl_why_own"))}</span>` : `<button class="primary" data-act="of:acc:recok:${r.id}">${aclEsc(this.t("of_do_approve"))}</button><button class="secondary" data-act="of:acc:recno:${r.id}">${aclEsc(this.t("acl_reject"))}</button>`}</li>`).join("");
+    const done = L.recsHere().filter((r) => r.approvedBy).map((r) => `<li>${this.c.chip("confirmed")}<span>${aclEsc(this.t("acl_rec_period", { from: r.from, to: r.to }))}</span><span class="of-num">${m(r.closing)}</span><span>${aclEsc(this.t("acl_approved_by", { who: this.nameOf(r.approvedBy!) }))}</span></li>`).join("");
     return `${hint}${inputs}${f.why ? noticeHtml(this.t, { level: "error", text: this.t(f.why), how: this.t("acl_fix_and_save") }) : ""}${figs}${recTable}
-      <p class="note">${this.c.chip(f.agrees ? "confirmed" : "failed")} ${aclEsc(f.agrees ? this.t("acl_rec_agrees") : this.t("acl_rec_differs_by", { amount: this.c.money(f.difference) }))}</p>
+      <p class="note">${this.c.chip(f.agrees ? "confirmed" : "failed")} ${aclEsc(f.agrees ? this.t("acl_rec_agrees") : this.t("acl_rec_differs_by", { amount: this.bm(f.difference) }))}</p>
       ${list("acl_rec_in_transit", open(1))}${list("acl_rec_unpresented_list", open(-1))}${list("acl_rec_not_in_books", nib)}
       <div class="acl-acts"><button class="primary" data-act="of:acc:recsave"${why ? ` disabled data-why="${why}"` : ""}>${aclEsc(this.t("acl_rec_prepare"))}</button></div>
       ${waiting ? `<h3>${aclEsc(this.t("acl_pending"))}</h3><ul class="rows">${waiting}</ul>` : ""}${done ? `<h3>${aclEsc(this.t("acl_recs_done"))}</h3><ul class="rows">${done}</ul>` : ""}`;
@@ -1182,10 +1202,10 @@ export class AccView {
       this.note = res.refused.length ? { ok: false, text: `${this.t("acl_approved_n", { n: res.done })} ${this.t("acl_refused_n", { n: res.refused.length })} ${this.t(res.refused[0]!.why)}` } : { ok: true, text: this.t("acl_approved_n", { n: res.done }) };
     }
     else if (k === "recsave") { const o = this.recInput(); this.said(L.prepareRec({ from: o.from, to: o.to, opening: o.opening, closing: o.closing, by: who }), "acl_ok_rec_waits"); }
-    else if (k === "recok") { this.said(L.approveRec(v, who), "acl_ok_approved"); if (this.note?.ok) { for (const x of ["recto", "recopen", "recclose"]) this.f[x] = ""; const nx = L.nextRec(); this.f["recfrom"] = nx?.from ?? ""; this.f["recopen"] = nx ? aclMajor(nx.opening) : ""; } }   // the next period starts where the approved one ended
+    else if (k === "recok") { this.said(L.approveRec(v, who), "acl_ok_approved"); if (this.note?.ok) { for (const x of ["recto", "recopen", "recclose"]) this.f[x] = ""; const nx = L.nextRec(); this.f["recfrom"] = nx?.from ?? ""; this.f["recopen"] = nx ? aclMajorD(nx.opening, this.bankDec()) : ""; } }   // the next period starts where the approved one ended
     else if (k === "recno") this.said(L.rejectRec(v, who), "acl_ok_rejected");
     else if (k === "usecredit") this.said(L.applyCredit(decodeURIComponent(v), { date: today, by: who }), "acl_ok_saved");
-    else if (k === "bankline") { const n = parseAmount(this.f["bamount"] ?? "", 2); this.said(n === null ? { ok: false, why: "acl_why_amount", id: null } : L.addBankLine({ date: this.f["bdate"] || today, amount: n, ref: this.f["bref"] ?? "" }), "acl_ok_saved"); if (this.note?.ok) { this.f["bamount"] = ""; this.f["bref"] = ""; } }
+    else if (k === "bankline") { const n = this.bankMinor(this.f["bamount"]); this.said(n === null ? { ok: false, why: "acl_why_amount", id: null } : L.addBankLine({ date: this.f["bdate"] || today, amount: n, ref: this.f["bref"] ?? "" }), "acl_ok_saved"); if (this.note?.ok) { this.f["bamount"] = ""; this.f["bref"] = ""; } }
     else if (k === "adj") { this.adj = (ACC_ADJ as readonly string[]).includes(v) ? v as Adj : "accrual"; this.note = null; }
     else if (k === "adjnow") this.said(L.prepareAdjustment(v as Adj, { date: today, amount: 0, by: who }), "acl_ok_waits");
     else if (k === "prepareadj") { const n = this.adj === "depreciation" ? 0 : this.minor(this.f["amount"]); this.said(n === null ? { ok: false, why: "acl_why_amount", id: null } : L.prepareAdjustment(this.adj, { date: this.f["date"] || today, amount: n, account: this.f["account"], customer: this.f["customer"], by: who }), "acl_ok_waits"); if (this.note?.ok) this.f["amount"] = ""; }
@@ -1206,7 +1226,7 @@ export class AccView {
   /** One statement line from a table row; dates and amounts are read in the common bank layouts (Dec 03 2026, 03/12/2026,
    *  $15,000, (8,500) for money out). */
   private lineFromRow(r: Record<string, string>, again = false): Result {
-    const date = readStatementDate(r["date"] ?? "", this.c.today), n = readStatementAmount(r["amount"] ?? "");
+    const date = readStatementDate(r["date"] ?? "", this.c.today), n = readStatementAmount(r["amount"] ?? "", this.bankDec());
     if (!date) return { ok: false, why: "acl_why_date", id: null };
     if (n === null) return { ok: false, why: "acl_why_amount", id: null };
     return this.books.addBankLine({ date, amount: n, ref: r["ref"] ?? "", desc: r["desc"] ?? "", kind: r["kind"] ?? "other", again });

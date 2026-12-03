@@ -139,15 +139,20 @@ def from_table(rows, month_first=False, year=None):
     """Rows with a header (CSV or a sheet) into statement rows: the columns are found by their names."""
     if not rows:
         return {"format": "csv", "header": HEADER, "rows": [], "opening": None, "closing": None, "missing": ["date", "amount"]}
-    head = [_key(h) for h in rows[0]]
-    col = {}
-    for name, words in NAMES.items():
-        for i, h in enumerate(head):
-            if h in words and name not in col:
-                col[name] = i
+    def columns(row):
+        head, found = [_key(h) for h in row], {}
+        for name, words in NAMES.items():
+            for i, h in enumerate(head):
+                if h in words and name not in found:
+                    found[name] = i
+        return found
+    # a bank's export often starts with a title and the account before its header row: the header is the first of the first
+    # ten rows that names a date and an amount (or money in and out); without one, the first row
+    start = next((i for i, r in enumerate(rows[:10]) if "date" in columns(r) and any(c in columns(r) for c in ("amount", "in", "out"))), 0)
+    col = columns(rows[start])
     missing = [c for c in ("date",) if c not in col] + ([] if "amount" in col or ("in" in col or "out" in col) else ["amount"])
     out, closing = [], None
-    for r in rows[1:]:
+    for r in rows[start + 1:]:
         g = lambda c: r[col[c]].strip() if c in col and col[c] < len(r) else ""
         if not any(x.strip() for x in r):
             continue
