@@ -37,6 +37,7 @@ ol.wy-list[dir="ltr"] { font-family: var(--font-mono, monospace); }
 .wy-rows { list-style: none; margin: 0; padding: 0; }
 .wy-rows li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-block: 10px; border-block-end: 1px solid var(--border-subtle); }
 .wy-main { display: flex; flex-direction: column; gap: 2px; flex: 1 1 200px; min-width: 0; }
+.wy-rows li > :is(button, a) { flex: none; max-inline-size: 100%; }
 .wy-nm { font-weight: 600; overflow-wrap: anywhere; }
 .wy-card { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); }
 .wy-sec { max-inline-size: none; margin-block-end: 16px; }

@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.160.1 (2026-12-03)
+- Three fixes from the owner's screenshots, checked everywhere. The app rail no longer leaves a big empty gap: its second group (Emulators, Automations, Settings, Help) now follows the first, set apart by a thin line. Buttons in a row never break a word letter by letter: the Choose buttons on the Google, Microsoft and Apple account step keep their word whole and move under the name when there is no room, the survey On/Off switches, the rating buttons (Very bad to Very good, wrapping in every language) and the counter tablet's staff button were fixed the same way, and the fit guard's new WORDS check fails any button with a word broken inside it on every screen. The device keyboard on a phone now fits its screen: a phone's 44 px tap rule was making each key too wide, so the keys ran past the edge when typing the username after Continue with Google, Microsoft or Apple; tests/test_keyboard.py types the username in all three ways at phone size.
+
 ## v0.160.0 (2026-12-03)
 - Order to cash works with real records (enterprise step 3a, task ERP-03). Quotes keep every version; a discount up to 10% needs no approval, up to 20% one approver and more than that two different approvers, and the person who asks never approves. An accepted quote becomes one sales order, once.
 - Every order is checked against the customer's credit: over the limit, something more than 30 days late, or held by hand puts it on credit hold. Only an owner or a manager who did not enter the order lifts it, with a reason kept on the order. Stock is held for each order, missing stock waits as a backorder and is filled first come first served when goods arrive.

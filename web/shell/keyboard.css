@@ -11,3 +11,5 @@
 .lkb-space { flex: 4 1 0; max-inline-size: none; font-size: 14px; }
 .lkb-done { flex: 1.6 1 0; max-inline-size: 96px; background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); font-size: 14px; }
 .lkb-note { margin: 0 6px; color: var(--text-secondary); font-size: 12px; overflow-wrap: anywhere; }
+/* ten keys fit across the screen */
+.lkb .lkb-k { min-width: 0 !important; min-inline-size: 0 !important; }
