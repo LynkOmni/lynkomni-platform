@@ -263,5 +263,110 @@
  "documents": {
   "rule": "Documents are kept with the record they belong to. Each keeps its fingerprint (SHA-256), its version (a new file with the same name is the next version, the old one kept), who may open it (roles) and the day until which it must be kept. A document cannot be deleted before that day, and never while its record exists.",
   "keep_years": 10
+ },
+ "reports": {
+  "rule": "Every report run keeps its parameters (report, company, ledger, from, to, comparison, dimensions, budget) and a fingerprint of its figures, so any report can be run again with the same parameters and shows whether the figures are unchanged. A comparison period sits beside the figures with the difference. Budget against actual shows each account's budget, actual, difference and share used. Every figure opens its account, every account line opens its journal, and every journal opens its source document, its approval steps and its audit links (drill-through).",
+  "kinds": [
+   "trial_balance",
+   "ledger",
+   "journals",
+   "profit_and_loss",
+   "balance_sheet",
+   "budget_vs_actual"
+  ],
+  "comparisons": [
+   "none",
+   "previous_period",
+   "same_period_last_year"
+  ],
+  "drill": [
+   "account",
+   "journal",
+   "document",
+   "approval",
+   "audit"
+  ],
+  "keep_runs": 200
+ },
+ "bank_accounts": {
+  "rule": "A company keeps many bank accounts, each with its own bank name, currency and ledger account (a sub-account of the bank account in the chart). Statements, matching and reconciliations belong to one bank account; amounts stay whole minor units of that account's currency.",
+  "parent": "1020",
+  "max": 50
+ },
+ "bank_formats": {
+  "rule": "Statements are read from CSV, Excel (XLSX), OFX, QIF, MT940 and CAMT.053; the format comes from the file's bytes and text, never from its name.",
+  "formats": [
+   "csv",
+   "xlsx",
+   "ofx",
+   "qif",
+   "mt940",
+   "camt.053"
+  ]
+ },
+ "matching": {
+  "rule": "Matches are suggestions until a person confirms them. Kinds: one line to one entry, one line to several entries, several lines to one entry (amounts add up exactly), partial (a line pays part of an entry; the rest stays open), and within the tolerance the business sets (the difference is posted to the bank charges account with the match, after a second person approves). Rules a person saves (text in the reference or description, an amount range, the account to post to) suggest matches and lines to record; a rule never confirms by itself.",
+  "kinds": [
+   "one_to_one",
+   "one_to_many",
+   "many_to_one",
+   "partial",
+   "tolerance"
+  ],
+  "tolerance_max_minor": 500,
+  "difference_account": "6110"
+ },
+ "statement_imports": {
+  "rule": "Each statement file is a batch with the fingerprint of its bytes. The same file is never imported twice; a line already in is kept out unless a person says it is a second line; each import shows its row errors before anything joins (dry run), and a whole import can be undone while none of its lines is matched or reconciled.",
+  "undo_days": 30
+ },
+ "reconciliation": {
+  "rule": "An approved reconciliation is locked: its lines cannot be unmatched and no line inside it can be added or removed. Reopening needs a reason and a manager or owner who did not prepare it; it is recorded with who, when and why. An adjustment made during a reconciliation needs evidence (a document) before it can be approved.",
+  "reopen_roles": [
+   "manager",
+   "owner"
+  ]
+ },
+ "imports": {
+  "rule": "Every bulk import (accounts, journal lines, master records, opening balances, statement lines) is first a dry run with row-level errors; nothing joins while an error remains. Each import has a key from the fingerprint of its rows, so the same rows never join twice. An import can be undone within the undo days, unless anything that joined has since been used (matched, approved, posted on or reversed).",
+  "kinds": [
+   "accounts",
+   "journal_lines",
+   "master_records",
+   "opening_balances",
+   "statement_lines"
+  ],
+  "undo_days": 30
+ },
+ "views": {
+  "rule": "Each role opens its own dashboard (the figures and waiting work that role acts on). A person saves a view (page, filters, sort, columns) under a name and opens it again; saved views are kept per person. A bulk action always shows a preview of every record it changes first, then runs once, and can be undone as one step within the undo days. Every screen says plainly whether it is online or offline and how many changes are waiting to be sent.",
+  "dashboards": {
+   "owner": [
+    "cash",
+    "owed_by_customers",
+    "owed_to_suppliers",
+    "profit",
+    "waiting_approvals"
+   ],
+   "manager": [
+    "waiting_approvals",
+    "close_tasks",
+    "unmatched_lines",
+    "overdue_bills"
+   ],
+   "accountant": [
+    "drafts",
+    "unmatched_lines",
+    "suspense",
+    "close_tasks"
+   ],
+   "staff": [
+    "my_drafts",
+    "my_tasks"
+   ]
+  },
+  "max_saved_views": 50,
+  "bulk_max": 500,
+  "undo_days": 30
  }
 }

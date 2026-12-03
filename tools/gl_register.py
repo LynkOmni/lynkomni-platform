@@ -17,6 +17,14 @@ TS = os.path.join(ROOT, "ts", "src", "gl.generated.ts")
 
 def problems(r):
     out = []
+    if set(r["bank_formats"]["formats"]) != {"csv", "xlsx", "ofx", "qif", "mt940", "camt.053"}:
+        out.append("statements are read from CSV, XLSX, OFX, QIF, MT940 and CAMT.053")
+    if not set(r["reconciliation"]["reopen_roles"]) <= {"manager", "owner"}:
+        out.append("only a manager or the owner reopens a reconciliation")
+    if not isinstance(r["matching"]["tolerance_max_minor"], int) or r["matching"]["tolerance_max_minor"] <= 0:
+        out.append("the tolerance maximum is a whole number of minor units")
+    if any(k not in r["reports"]["kinds"] for k in ("trial_balance", "profit_and_loss", "balance_sheet", "budget_vs_actual")):
+        out.append("the reports include the trial balance, profit and loss, balance sheet and budget against actual")
     lc = r["lifecycle"]
     if set(lc["moves"]) != set(lc["states"]):
         out.append("every lifecycle state needs its moves")

@@ -13,6 +13,11 @@ import { GL_DIMENSIONS, GL_ENTITY_KINDS, GL_MASTER_KINDS, GL_PRINCIPLES, GL_RATE
 import type { GlState, Rate } from "./glcore.js";
 import { noticeHtml } from "./errorbox.js";
 import { uploadHtml } from "./placeholder.js";
+import { GL_COMPARISONS, GL_REPORT_KINDS, dashboard, journalTrail } from "./glreport.js";
+import type { ReportFigures, ReportParams } from "./glreport.js";
+import { GL_BANK_PARENT, GL_TOLERANCE_MAX } from "./glbank.js";
+import { OUTPUT_KINDS, deliverOutput, outputsHtml } from "./outputs.js";
+import type { OutDoc, OutputKind } from "./outputs.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 import { parseAmount } from "./enterprise.js";
@@ -20,8 +25,12 @@ import { parseAmount } from "./enterprise.js";
 type Tf = (key: string, vars?: Record<string, string | number>) => string;
 export interface GlCtx { t: Tf; money: (minor: number) => string; icon: (id: string) => string; today: string; books: () => LiveBooks; country?: () => string; lang?: () => string;
   /** The other companies of the group and their books, for a charge between group companies. */
-  group?: { list: () => { id: string; name: string }[]; open: (id: string) => LiveBooks; keep: (id: string, b: LiveBooks) => void } }
-export const GL_PAGES = ["acc_setup", "acc_drafts", "acc_periods", "acc_recurring", "acc_approvals"] as const;
+  group?: { list: () => { id: string; name: string }[]; open: (id: string) => LiveBooks; keep: (id: string, b: LiveBooks) => void };
+  /** Whether the device is online now, and how many changes wait to be sent. */
+  online?: () => boolean; waiting?: () => number;
+  /** Opens another LynkAcc page (a dashboard figure or a saved view). */
+  go?: (page: string, filters: Record<string, string>) => void }
+export const GL_PAGES = ["acc_setup", "acc_drafts", "acc_periods", "acc_recurring", "acc_approvals", "acc_dashboard", "acc_banks", "acc_runs"] as const;
 const glEsc = (s: unknown): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const CURRENCIES = Object.keys(GL.decimals).sort();
 const COUNTRY_CODES: readonly string[] = GL.countries;
@@ -45,6 +54,7 @@ const glMajor = (n: number, d: number): string => { const per = 10 ** d, w = Mat
 
 export class GlView {
   who = "u-owner"; note: { ok: boolean; text: string } | null = null; open = ""; f: Record<string, string> = {};
+  br = new DataGrid("br", [], 0); bg = new DataGrid("bg", [], 0); figures: ReportFigures | null = null; trailOf = ""; againNote: { id: string; same: boolean } | null = null; bulkPreview = false;
   tl = new DataGrid("tl", [], 0); at = new DataGrid("at", [], 0); rl = new DataGrid("rl", [], 0); month = ""; runNote: { day: string; template: string; version: number; made: boolean; why: string | null }[] = [];
   dg = new DataGrid("dg", [], 0); ar = new DataGrid("ar", [], 0); gm = new DataGrid("gm", [], 0); mr = new DataGrid("mr", [], 0); jg = new DataGrid("jg", [], 0); cg = new DataGrid("cg", [], 0);
   checked: number | null = null;
@@ -72,7 +82,7 @@ export class GlView {
   private table(head: string[], rows: string[][]): string {
     return `<div class="dg-wrap"><table class="of-table of-stack"><thead><tr>${head.map((h) => `<th>${glEsc(this.t(h))}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td data-label="${glEsc(this.t(head[i]!))}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
-  private grid(id: "dg" | "ar" | "gm" | "mr" | "jg" | "cg" | "tl" | "at" | "rl", cols: GridCol[], fill: Record<string, string> = {}, start = 1): DataGrid {
+  private grid(id: "dg" | "ar" | "gm" | "mr" | "jg" | "cg" | "tl" | "at" | "rl" | "br" | "bg", cols: GridCol[], fill: Record<string, string> = {}, start = 1): DataGrid {
     const old = this[id], g = new DataGrid(id, cols, 0, fill);
     g.rows = old.rows.length ? old.rows : Array.from({ length: start }, () => Object.fromEntries(cols.map((c) => [c.key, fill[c.key] ?? (c.kind === "choice" ? c.options?.[0]?.[0] ?? "" : "")])));
     this[id] = g;
@@ -88,6 +98,9 @@ export class GlView {
     if (page === "acc_periods") return this.periodsPage();
     if (page === "acc_recurring") return this.recurringPage();
     if (page === "acc_approvals") return this.approvalsPage();
+    if (page === "acc_dashboard") return this.dashboardPage();
+    if (page === "acc_banks") return this.banksPage();
+    if (page === "acc_runs") return this.runsPage();
     return "";
   }
 
@@ -283,14 +296,122 @@ export class GlView {
         ${docs.length ? this.table(["gl_f_name", "gl_col_version", "gl_col_fingerprint", "gl_col_keep_until", "gl_col_who_opens"], docs) : `<p class="note">${glEsc(this.t("gl_no_documents"))}</p>`}</section>`;
   }
 
+
+  // ---- Dashboard and saved views (UX-001) ------------------------------------------------------------------------------------
+  /** The plain line every LynkAcc page shows: online or offline, and how many changes wait to be sent. */
+  statusLine(): string {
+    const on = this.c.online?.() ?? true, n = this.c.waiting?.() ?? 0;
+    return `<p class="gl-status" role="status" data-online="${on}">${this.c.icon(on ? "ui-sync" : "ui-offline")}<span>${glEsc(this.t(on ? (n ? "gl_online_waiting" : "gl_online") : "gl_offline_waiting", { n }))}</span></p>`;
+  }
+  private dashboardPage(): string {
+    const L = this.L, person = ACC_PEOPLE.find((p) => p.id === this.who), role = person?.role ?? "owner";
+    const tiles = dashboard(L, role, this.who, this.c.today).map((d) => `<button class="of-card gl-tile" data-act="of:gl:open:${glEsc(d.page)}"><span class="note">${glEsc(this.t(`gl_tile_${d.id}`))}</span><strong>${glEsc(d.money ? this.c.money(d.value) : String(d.value))}</strong></button>`).join("");
+    const views = L.reps.viewsOf(this.who);
+    const pageOpts: [string, string][] = ["acc_bank", "acc_reconcile", "acc_reports", "acc_runs", "acc_drafts", "acc_banks", "acc_periods"].map((p) => [p, this.t(`of_page_${p}`)]);
+    return `${this.top("acc_dashboard")}${this.statusLine()}<p class="note">${glEsc(this.t("gl_dashboard_rule", { role: this.t(`of_role_${role}`) }))}</p><div class="gl-tiles">${tiles}</div>
+      <section class="of-form"><h2>${glEsc(this.t("gl_saved_views"))}</h2><p class="note">${glEsc(this.t("gl_views_rule"))}</p>
+        ${this.field("glVName", "v_name", "gl_f_name", "gl_hint_view")}${this.select("glVPage", "v_page", "gl_f_page", pageOpts, this.f["v_page"] ?? "acc_reconcile")}${this.field("glVFrom", "v_from", "acl_f_from", "of_hint_date", "numeric")}${this.field("glVTo", "v_to", "acl_f_to", "of_hint_date", "numeric")}
+        <div class="acl-acts">${this.btn("saveview", "gl_save_view", "primary")}</div>
+        ${views.length ? this.table(["gl_f_name", "gl_f_page", "of_col_action"], views.map((v) => [glEsc(v.name), glEsc(this.t(`of_page_${v.page}`)), `${this.btn(`openview:${v.id}`, "gl_open_view", "link")} ${this.btn(`dropview:${v.id}`, "gl_remove", "link")}`])) : `<p class="note">${glEsc(this.t("gl_no_views"))}</p>`}</section>`;
+  }
+
+  // ---- Bank accounts, statement files, matching and reconciliations (BNK-001, BNK-003, BNK-004, BNK-005) ---------------------
+  private brCols(): GridCol[] { return [{ key: "text", label: "gl_f_rule_text", kind: "text", hint: "gl_hint_rule_text" }, { key: "min", label: "gl_f_from_amount", kind: "amount", hint: "of_hint_price" }, { key: "max", label: "gl_f_to_amount", kind: "amount", hint: "of_hint_price" }, { key: "account", label: "acl_f_account", kind: "choice", options: this.accounts().filter(([c]) => !this.L.banks.codes().includes(c)) }]; }
+  private bankName(code: string): string { const a = this.L.banks.account(code, this.L.gl.entity.currency); return code === GL_BANK_PARENT && !a.name ? `${code} ${this.t("of_acct_1020")}` : `${code} ${a.name} · ${a.bank} · ${a.currency}`; }
+  private banksPage(): string {
+    const L = this.L, B = L.banks, code = L.bankCode, dec = glDecimals(L.bankCurrency()) ?? 2, amt = (n: number): string => glAmount(n, L.bankCurrency());
+    const chooser = this.select("glBank", "bank", "gl_f_bank_account", B.codes().map((c) => [c, this.bankName(c)] as [string, string]), code);
+    const add = `<section class="of-form"><h2>${glEsc(this.t("gl_add_bank"))}</h2><p class="note">${glEsc(this.t("gl_banks_rule"))}</p>${this.field("glBName", "b_name", "gl_f_name", "gl_hint_bank_account")}${this.field("glBBank", "b_bank", "gl_f_bank", "gl_hint_bank")}${this.select("glBCur", "b_currency", "gl_f_currency", CURRENCIES.map((c) => [c, c] as [string, string]), this.f["b_currency"] ?? L.gl.entity.currency)}<div class="acl-acts">${this.btn("addbank", "gl_add_bank", "primary")}</div></section>`;
+    const files = B.batches.filter((b) => b.acct === code).slice().reverse().map((b) => [uploadHtml(b.name, 100, "queued", this.t), glEsc(b.format.toUpperCase()), glEsc(this.t("gl_lines_n", { n: b.lines.length })), glEsc(b.at.slice(0, 10)), b.undone ? `<span class="of-tag">${glEsc(this.t("gl_undone"))}</span>` : this.btn(`undofile:${b.id}`, "gl_undo", "link")]);
+    const items = L.bankItems(), open = L.bank.filter((l) => L.onBank(l) && L.lineOpen(l)), rules = L.ruleSuggestions();
+    const itemOpts = items.map((i) => [i.id, `${L.entries.find((e) => e.id === i.id)?.no ?? ""} · ${i.ref || "-"} · ${amt(i.amount)}`] as [string, string]);
+    const lineRows = open.map((l) => {
+      const pick = this.f[`pick_${l.id}`] ?? itemOpts[0]?.[0] ?? "", opp = open.filter((o) => o.amount === -l.amount && o.id !== l.id), rule = rules.find((r) => r.line === l.id);
+      const choose = itemOpts.length ? `<select data-in="of:gl:f:pick_${glEsc(l.id)}" aria-label="${glEsc(this.t("gl_f_entry"))}">${itemOpts.map(([v, w]) => `<option value="${glEsc(v)}"${v === pick ? " selected" : ""}>${glEsc(w)}</option>`).join("")}</select>` : "";
+      const acts = [itemOpts.length ? `${this.btn(`partial:${l.id}`, "gl_match_partial", "link")} ${this.btn(`tolerance:${l.id}`, "gl_match_tolerance", "link")}` : "", opp.length ? this.btn(`reverse:${l.id}:${opp[0]!.id}`, "gl_reverse_pair", "link") : "",
+        rule ? this.btn(`userule:${l.id}:${rule.account}`, "gl_record_rule", "link") : ""].filter(Boolean).join(" ");
+      const what = [l.ref, l.desc].filter(Boolean).join(" · ");
+      return [`${glEsc(l.date)}${what ? `<br><span class="note">${glEsc(what)}</span>` : ""}`, glEsc(amt(l.amount)), `${choose}${rule ? `<span class="note">${glEsc(this.t("gl_rule_says", { account: `${rule.account} ${this.t(`of_acct_${rule.account.split(".")[0]}`)}` }))}</span>` : ""}`, acts];
+    });
+    const waitingEvidence = L.pending.filter((p) => p.evidence && p.bankLine && L.bank.find((x) => x.id === p.bankLine && L.onBank(x))).map((p) => [glEsc(p.ref), glEsc(this.c.money(p.lines.reduce((x, [, d]) => x + d, 0))),
+      L.docs[p.bankLine!]?.length ? `<span class="of-tag">${glEsc(this.t("gl_evidence_in"))}</span>` : `<label class="of-field" for="glEv${glEsc(p.id)}"><span>${glEsc(this.t("gl_f_evidence"))}</span><input id="glEv${glEsc(p.id)}" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.csv,.txt" data-file="of:gl:ev:${glEsc(p.bankLine!)}"></label>`]);
+    const sug = L.suggestions().pairs, bulkLog = L.reps.bulk.filter((b) => b.kind === "bank_match").slice().reverse().slice(0, 10);
+    const preview = this.bulkPreview && sug.length ? `${this.table(["gl_col_line", "gl_col_entry", "of_col_amount"], sug.map(([l, e]) => { const ln = L.bank.find((x) => x.id === l)!, en = L.entries.find((x) => x.id === e); return [glEsc(`${ln.date} ${ln.ref}`), glEsc(`${en?.no ?? ""} ${en?.ref ?? ""}`), glEsc(amt(ln.amount))]; }))}<div class="acl-acts">${this.btn("bulkmatch", "gl_bulk_confirm", "primary")}${this.btn("bulkcancel", "crl_cancel")}</div>` : "";
+    const bulk = `<section class="of-form"><h2>${glEsc(this.t("gl_bulk"))}</h2><p class="note">${glEsc(this.t("gl_bulk_rule"))}</p>${sug.length ? (this.bulkPreview ? "" : `<div class="acl-acts">${this.btn("bulkpreview", "gl_bulk_preview")}</div>`) : `<p class="note">${glEsc(this.t("gl_bulk_none"))}</p>`}${preview}
+      ${bulkLog.length ? this.table(["gl_col_when", "gl_col_made", "of_col_action"], bulkLog.map((b) => [glEsc(b.at.slice(0, 16)), glEsc(this.t("gl_matched_n", { n: b.items.length })), b.undone ? `<span class="of-tag">${glEsc(this.t("gl_undone"))}</span>` : this.btn(`undobulk:${b.id}`, "gl_undo", "link")])) : ""}</section>`;
+    const recs = L.recsHere().filter((r) => r.approvedBy).slice().reverse().map((r, i) => [glEsc(`${r.from} – ${r.to}`), glEsc(this.t(ACC_PEOPLE.find((p) => p.id === r.approvedBy)?.name ?? "of_role_owner")), i === 0 ? this.btn(`reopenrec:${r.id}`, "gl_reopen_rec", "link") : `<span class="of-tag">${glEsc(this.t("gl_locked"))}</span>`]);
+    const reopenForm = this.open.startsWith("rec:") ? `<section class="of-form"><h2>${glEsc(this.t("gl_reopen_rec"))}</h2><p class="note">${glEsc(this.t("gl_reopen_rec_rule"))}</p>${this.field("glRRWhy", "rr_reason", "acl_f_reason", "of_hint_reason")}<div class="acl-acts">${this.btn(`dorecreopen:${this.open.slice(4)}`, "gl_reopen_rec", "primary")}${this.btn("close", "crl_cancel")}</div></section>` : "";
+    const reopens = B.reopens.filter((r) => L.recs.find((x) => x.id === r.rec && (x.acct ?? GL_BANK_PARENT) === code)).map((r) => [glEsc(r.at.slice(0, 16)), glEsc(this.t(ACC_PEOPLE.find((p) => p.id === r.by)?.name ?? "of_role_owner")), glEsc(r.reason)]);
+    this.f["tol"] ??= glMajor(L.bankTolerance, dec);
+    return `${this.top("acc_banks")}${this.statusLine()}${chooser}${add}
+      <section class="of-form"><h2>${glEsc(this.t("gl_statement_files"))}</h2><p class="note">${glEsc(this.t("gl_files_rule", { formats: "CSV, XLSX, OFX, QIF, MT940, CAMT.053" }))}</p>${files.length ? this.table(["gl_f_name", "gl_col_format", "gl_col_lines", "gl_col_when", "of_col_action"], files) : `<p class="note">${glEsc(this.t("gl_no_files"))}</p>`}</section>
+      <section class="of-form"><h2>${glEsc(this.t("gl_matching"))}</h2><p class="note">${glEsc(this.t("gl_matching_rule"))}</p>
+        ${this.field("glTol", "tol", "gl_f_tolerance", "gl_hint_tolerance", "decimal")}<div class="acl-acts">${this.btn("settol", "acl_save")}</div>
+        ${lineRows.length ? this.table(["acl_f_date", "of_col_amount", "gl_f_entry", "of_col_action"], lineRows) : `<p class="note">${glEsc(this.t("gl_no_open_lines"))}</p>`}
+        ${waitingEvidence.length ? `<h3>${glEsc(this.t("gl_waiting_evidence"))}</h3>${this.table(["acl_f_ref", "of_col_amount", "gl_f_evidence"], waitingEvidence)}` : ""}</section>
+      ${bulk}
+      <section class="of-form"><h2>${glEsc(this.t("gl_bank_rules"))}</h2><p class="note">${glEsc(this.t("gl_bank_rules_rule"))}</p>${this.grid("br", this.brCols(), { account: "6110" }).html(this.t, glEsc, "of:gl:grid")}<div class="acl-acts">${this.btn("saverules3", "crl_check_add", "primary")}</div>
+        ${B.rules.filter((r) => r.acct === code).length ? this.table(["gl_f_rule_text", "of_col_amount", "acl_f_account", "of_col_action"], B.rules.filter((r) => r.acct === code).map((r) => [glEsc(r.text || "-"), glEsc(`${r.min === null ? "" : amt(r.min)} – ${r.max === null ? "" : amt(r.max)}`), glEsc(r.account), this.btn(`droprule:${r.id}`, "gl_remove", "link")])) : ""}</section>
+      <section class="of-form"><h2>${glEsc(this.t("gl_reconciliations"))}</h2><p class="note">${glEsc(this.t("gl_recs_rule"))}</p>${recs.length ? this.table(["gl_col_period", "gl_col_approved_by", "of_col_action"], recs) : `<p class="note">${glEsc(this.t("gl_no_recs"))}</p>`}
+        ${reopens.length ? `<h3>${glEsc(this.t("gl_reopenings"))}</h3>${this.table(["gl_col_when", "gl_col_person", "acl_f_reason"], reopens)}` : ""}</section>${reopenForm}`;
+  }
+
+  // ---- Report runs, comparison, budget and drill-through (GL-015, GL-016) ---------------------------------------------------
+  private params(): ReportParams {
+    const y = this.c.today.slice(0, 4);
+    return { report: this.f["r_kind"] ?? "profit_and_loss", from: (this.f["r_from"] ?? "").trim() || `${y}-01-01`, to: (this.f["r_to"] ?? "").trim() || this.c.today, compare: this.f["r_compare"] ?? "none", ledger: this.f["r_ledger"] ?? "", account: this.f["r_account"] ?? "6000" };
+  }
+  private rowLabel(key: string, kind: string): string {
+    if (key === "profit") return this.t("of_profit");
+    if (kind === "ledger" || kind === "journals") { const e = this.L.entries.find((x) => x.id === key); return e ? `${e.no} · ${e.date} · ${e.ref || this.t(`acl_e_${e.kind}`)}` : key; }
+    return `${key} ${this.t(`of_acct_${key.split(".")[0]}`)}`;
+  }
+  runDoc(): OutDoc | null {
+    const f = this.figures; if (!f) return null;
+    const p = this.params(), cell = (n: number) => ({ text: this.c.money(n), minor: n, decimals: glDecimals(this.L.gl.entity.currency) ?? 2 });
+    const head = [this.t("of_col_what"), this.t("of_col_amount"), ...(f.compareTotal !== null ? [this.t(p.report === "budget_vs_actual" ? "gl_col_budget" : "gl_col_compare"), this.t("gl_col_difference")] : [])];
+    const rows = f.rows.map((r) => [this.rowLabel(r.key, p.report), cell(r.amount), ...(r.compare !== null ? [cell(r.compare), cell(r.amount - r.compare)] : [])]);
+    const root = typeof document !== "undefined" ? document.documentElement : null;
+    return { title: this.t(`gl_rk_${p.report}`), about: [this.t("acl_period", { from: f.from, to: f.to }), ...(f.cFrom ? [this.t("gl_compared_with", { from: f.cFrom, to: f.cTo ?? "" })] : [])], sections: [{ heading: this.t(`gl_rk_${p.report}`), table: { head, rows, num: head.map((_, i) => i).slice(1) } }], lang: root?.lang || "en", dir: root?.dir === "rtl" ? "rtl" : "ltr", file: `${this.t(`gl_rk_${p.report}`)} ${f.to}` };
+  }
+  private bgCols(): GridCol[] { return [{ key: "account", label: "acl_f_account", kind: "choice", options: this.accounts().filter(([c]) => ["income", "expense"].includes(this.L.chart()[c]?.type ?? "")) }, { key: "amount", label: "gl_col_budget", kind: "amount", hint: "of_hint_price" }]; }
+  private runsPage(): string {
+    const L = this.L, p = this.params(), f = this.figures, ledgers: [string, string][] = [["", this.t("gl_all_ledgers")], ...L.gl.ledgers.map((l) => [l.id, `${l.id} ${this.t(`gl_pr_${l.principle}`)}`] as [string, string])];
+    const form = `<section class="of-form"><h2>${glEsc(this.t("gl_run_report"))}</h2><p class="note">${glEsc(this.t("gl_runs_rule"))}</p>
+      ${this.select("glRK", "r_kind", "gl_f_report", GL_REPORT_KINDS.map((k) => [k, this.t(`gl_rk_${k}`)] as [string, string]), p.report)}${this.field("glRF", "r_from", "acl_f_from", "of_hint_date", "numeric")}${this.field("glRT2", "r_to", "acl_f_to", "of_hint_date", "numeric")}
+      ${p.report === "budget_vs_actual" ? "" : this.select("glRC", "r_compare", "gl_f_compare", GL_COMPARISONS.map((k) => [k, this.t(`gl_cmp_${k}`)] as [string, string]), p.compare)}${this.select("glRL", "r_ledger", "gl_f_ledger", ledgers, p.ledger)}
+      ${p.report === "ledger" ? this.select("glRA", "r_account", "acl_f_account", this.accounts(), p.account) : ""}<div class="acl-acts">${this.btn("runreport", "gl_run", "primary")}</div></section>`;
+    const drillable = (k: string): boolean => k !== "profit" && (p.report === "trial_balance" || p.report === "balance_sheet" || p.report === "profit_and_loss" || p.report === "budget_vs_actual");
+    const rows = f ? f.rows.map((r) => [p.report === "ledger" || p.report === "journals" ? `<button class="link" data-act="of:gl:trail:${glEsc(r.key)}">${glEsc(this.rowLabel(r.key, p.report))}</button>` : drillable(r.key) ? `<button class="link" data-act="of:gl:drill:${glEsc(r.key)}">${glEsc(this.rowLabel(r.key, p.report))}</button>` : glEsc(this.rowLabel(r.key, p.report)),
+      glEsc(this.c.money(r.amount)), ...(f.compareTotal !== null ? [glEsc(this.c.money(r.compare ?? 0)), glEsc(this.c.money(r.amount - (r.compare ?? 0)))] : [])]) : [];
+    const head = ["of_col_what", "of_col_amount", ...(f && f.compareTotal !== null ? [p.report === "budget_vs_actual" ? "gl_col_budget" : "gl_col_compare", "gl_col_difference"] : [])];
+    const result = f ? `<section class="of-form"><h2>${glEsc(this.t(`gl_rk_${p.report}`))}</h2><p class="note">${glEsc(this.t("acl_period", { from: f.from, to: f.to }))}${f.cFrom ? ` · ${glEsc(this.t("gl_compared_with", { from: f.cFrom, to: f.cTo ?? "" }))}` : ""}</p>
+      ${rows.length ? this.table(head, [...rows, [`<strong>${glEsc(this.t("acl_col_total"))}</strong>`, `<strong>${glEsc(this.c.money(f.total))}</strong>`, ...(f.compareTotal !== null ? [glEsc(this.c.money(f.compareTotal)), glEsc(this.c.money(f.total - f.compareTotal))] : [])]]) : `<p class="note">${glEsc(this.t("gl_no_figures"))}</p>`}
+      ${rows.length ? outputsHtml((k) => this.t(k), glEsc, "of:gl:out") : ""}</section>` : "";
+    const tr = this.trailOf ? journalTrail(L, this.trailOf) : null;
+    const trail = tr ? `<section class="of-form"><h2>${glEsc(this.t("gl_trail_title", { n: tr.entry.no }))}</h2><p class="note">${glEsc(`${tr.entry.date} · ${tr.entry.ref || this.t(`acl_e_${tr.entry.kind}`)}`)}</p>
+      ${this.table(["acl_f_account", "acl_f_debit", "acl_f_credit"], tr.entry.lines.map(([a, d, c]) => [glEsc(`${a} ${this.t(`of_acct_${a.split(".")[0]}`)}`), d ? glEsc(this.c.money(d)) : "", c ? glEsc(this.c.money(c)) : ""]))}
+      <h3>${glEsc(this.t("gl_documents"))}</h3>${tr.attached.length || tr.stored.length ? `<ul class="rows">${[...tr.attached.map((d) => d.name), ...tr.stored.map((d) => `${d.name} · ${this.t("gl_version_n", { n: d.version })}`)].map((n) => `<li>${uploadHtml(n, 100, "queued", this.t)}</li>`).join("")}</ul>` : `<p class="note">${glEsc(this.t("gl_no_documents"))}</p>`}
+      <h3>${glEsc(this.t("gl_approval_steps"))}</h3>${tr.history.length ? this.table(["of_col_state", "gl_col_person", "gl_col_when"], tr.history.map((h) => [glEsc(this.t(`gl_st_${h.state}`)), glEsc(this.t(ACC_PEOPLE.find((x) => x.id === h.by)?.name ?? "of_role_owner")), glEsc(h.at)])) : `<p class="note">${glEsc(this.t("gl_posted_direct"))}</p>`}
+      <h3>${glEsc(this.t("gl_audit"))}</h3>${tr.audit.length ? this.table(["gl_col_link", "gl_col_person", "gl_col_when", "gl_col_fingerprint"], tr.audit.map((a) => [glEsc(String(a.n)), glEsc(this.t(ACC_PEOPLE.find((x) => x.id === a.by)?.name ?? "of_role_owner")), glEsc(a.at), `<code>${glEsc(a.hash.slice(0, 12))}</code>`])) : ""}
+      <div class="acl-acts">${this.btn("closetrail", "crl_cancel")}</div></section>` : "";
+    const runs = L.reps.runs.slice().reverse().slice(0, 20).map((r) => [glEsc(r.at.slice(0, 16)), glEsc(this.t(`gl_rk_${r.params.report}`)), glEsc(`${r.params.from} – ${r.params.to}`), this.againNote?.id === r.id ? `<span class="of-tag">${glEsc(this.t(this.againNote.same ? "gl_same_figures" : "gl_figures_changed"))}</span>` : this.btn(`again:${r.id}`, "gl_run_again", "link")]);
+    const year = (this.f["b_year"] ?? "").trim() || this.c.today.slice(0, 4), budget = Object.entries(L.reps.budgets[year] ?? {});
+    return `${this.top("acc_runs")}${this.statusLine()}${form}${result}${trail}
+      <section class="of-form"><h2>${glEsc(this.t("gl_kept_runs"))}</h2>${runs.length ? this.table(["gl_col_when", "gl_f_report", "gl_col_period", "of_col_action"], runs) : `<p class="note">${glEsc(this.t("gl_no_runs"))}</p>`}</section>
+      <section class="of-form"><h2>${glEsc(this.t("gl_budget"))}</h2><p class="note">${glEsc(this.t("gl_budget_rule"))}</p>${this.field("glBY", "b_year", "gl_f_year", "gl_hint_year", "numeric")}${this.grid("bg", this.bgCols()).html(this.t, glEsc, "of:gl:grid")}<div class="acl-acts">${this.btn("savebudget", "crl_check_add", "primary")}</div>
+        ${budget.length ? this.table(["acl_f_account", "gl_col_budget"], budget.map(([a, n]) => [glEsc(`${a} ${this.t(`of_acct_${a.split(".")[0]}`)}`), glEsc(this.c.money(n))])) : ""}</section>`;
+  }
+
   // ---- acting -----------------------------------------------------------------------------------------------------------------
   private gridOf(id: string): DataGrid | null {
     return id === "dg" ? this.grid("dg", this.dgCols()) : id === "ar" ? this.grid("ar", this.arCols()) : id === "gm" ? this.grid("gm", this.gmCols()) : id === "mr" ? this.grid("mr", this.mrCols(), { from: this.c.today, kind: "supplier" })
       : id === "tl" ? this.grid("tl", this.tlCols(), { account: "6000" }, 2) : id === "at" ? this.grid("at", this.atCols(), { account: "6000" }, 2) : id === "rl" ? this.grid("rl", this.rlCols(), { kind: "manual_journal", risk: "normal", r1: "manager" })
-      : id === "jg" ? this.grid("jg", this.jgCols(), { account: "6000" }, 2) : id === "cg" ? this.grid("cg", this.jgCols().slice(0, 4), {}, 0) : null;
+      : id === "jg" ? this.grid("jg", this.jgCols(), { account: "6000" }, 2) : id === "cg" ? this.grid("cg", this.jgCols().slice(0, 4), {}, 0)
+      : id === "br" ? this.grid("br", this.brCols(), { account: "6110" }) : id === "bg" ? this.grid("bg", this.bgCols()) : null;
   }
   /** Saves every good row of a table at once; a row with a problem stays with its reason (shared table rule). */
-  private saveRows(id: "dg" | "ar" | "gm" | "mr" | "rl", one: (r: Record<string, string>) => { ok: boolean; why: string | null }): void {
+  private saveRows(id: "dg" | "ar" | "gm" | "mr" | "rl" | "br" | "bg", one: (r: Record<string, string>) => { ok: boolean; why: string | null }): void {
     const g = this.gridOf(id)!, keep: Record<string, string>[] = []; let n = 0, why = "";
     for (const r of g.filled()) { const res = one(r); if (res.ok) n++; else { keep.push(r); why ||= res.why ?? ""; } }
     g.rows = keep; if (!keep.length) g.reset(1);
@@ -369,6 +490,32 @@ export class GlView {
     else if (k === "saverules2") this.saveRows("rl", (r) => { const from = parseAmount(r["from"] || "0", 2), to = (r["to"] ?? "").trim() ? parseAmount(r["to"], 2) : null; return from === null || (to === null && (r["to"] ?? "").trim()) ? { ok: false, why: "gl_why_rule", id: null } : L.ctl.addRule({ kind: r["kind"] ?? "", from, to, risk: r["risk"] ?? "normal", roles: [r["r1"] ?? "", r["r2"] ?? ""].filter(Boolean) }); });
     else if (k === "escalate") this.note = { ok: true, text: this.t("gl_ok_escalated", { n: L.escalate(this.c.today) }) };
     else if (k === "delegate") this.said(L.ctl.delegate({ from: this.f["d_from"] ?? "", to: this.f["d_to"] ?? "", start: (this.f["d_start"] ?? "").trim(), end: (this.f["d_end"] ?? "").trim() }), "gl_ok_delegated");
+    else if (k === "open") this.c.go?.(v, {});
+    else if (k === "saveview") { const r = L.reps.saveView({ owner: who, name: this.f["v_name"] ?? "", page: this.f["v_page"] ?? "acc_reconcile", filters: Object.fromEntries([["from", (this.f["v_from"] ?? "").trim()], ["to", (this.f["v_to"] ?? "").trim()]].filter(([, x]) => x)) }); this.said(r, "gl_ok_view"); if (r.ok) this.f["v_name"] = ""; }
+    else if (k === "openview") { const sv = L.reps.views.find((x) => x.id === v && x.owner === who); if (sv) this.c.go?.(sv.page, sv.filters); }
+    else if (k === "dropview") this.said(L.reps.removeView(v, who), "gl_ok_removed");
+    else if (k === "addbank") { const r = L.addBankAccount({ name: this.f["b_name"] ?? "", bank: this.f["b_bank"] ?? "", currency: this.f["b_currency"] ?? g.entity.currency, by: who, currencies: CURRENCIES }); this.said(r, "gl_ok_bank"); if (r.ok) { L.useBank(r.id!); this.f["b_name"] = ""; this.f["b_bank"] = ""; this.f["tol"] = glMajor(L.bankTolerance, glDecimals(L.bankCurrency()) ?? 2); } }
+    else if (k === "tolerance") this.said(L.matchWithTolerance(v, this.f[`pick_${v}`] ?? L.bankItems()[0]?.id ?? "", who), "gl_ok_tolerance");
+    else if (k === "settol") { const n = parseAmount(this.f["tol"] ?? "", glDecimals(L.bankCurrency()) ?? 2); this.said(n === null ? { ok: false, why: "gl_why_tolerance" } : L.setTolerance(n), "gl_ok_company"); }
+    else if (k === "partial") this.said(L.matchPartial(v, this.f[`pick_${v}`] ?? L.bankItems()[0]?.id ?? ""), "gl_ok_partial");
+    else if (k === "reverse") this.said(L.reverseLines(v, w), "gl_ok_reversal");
+    else if (k === "userule") this.said(L.recordFromBank(v, { account: w, by: who }), "gl_ok_sent");
+    else if (k === "undofile") this.said(L.undoStatement(v, who, this.c.today), "gl_ok_undone");
+    else if (k === "bulkpreview") this.bulkPreview = true;
+    else if (k === "bulkcancel") this.bulkPreview = false;
+    else if (k === "bulkmatch") { const r = L.bulkMatch(L.suggestions().pairs, who); this.bulkPreview = false; this.note = r.ok ? { ok: true, text: this.t("gl_ok_bulk", { n: r.done ?? 0, skipped: r.skipped ?? 0 }) } : { ok: false, text: this.t(r.why ?? "acl_why_state") }; }
+    else if (k === "undobulk") this.said(L.undoBulk(v, who, this.c.today), "gl_ok_undone");
+    else if (k === "saverules3") this.saveRows("br", (r) => { const d = glDecimals(L.bankCurrency()) ?? 2, mn = (r["min"] ?? "").trim() ? parseAmount(r["min"], d) : null, mx = (r["max"] ?? "").trim() ? parseAmount(r["max"], d) : null; return ((r["min"] ?? "").trim() && mn === null) || ((r["max"] ?? "").trim() && mx === null) ? { ok: false, why: "acl_why_amount", id: null } : L.banks.addRule({ acct: L.bankCode, text: r["text"] ?? "", min: mn, max: mx, account: r["account"] ?? "", by: who }); });
+    else if (k === "droprule") this.said(L.banks.removeRule(v), "gl_ok_removed");
+    else if (k === "reopenrec") { this.open = `rec:${v}`; this.f["rr_reason"] = ""; }
+    else if (k === "dorecreopen") { const r = L.reopenRec(v, who, this.f["rr_reason"] ?? ""); this.said(r, "gl_ok_rec_reopened"); if (r.ok) this.open = ""; }
+    else if (k === "runreport") { const r = L.reps.run(L, this.params(), who); this.figures = r?.figures ?? null; this.trailOf = ""; this.againNote = null; if (!r) this.note = { ok: false, text: this.t("acl_why_date") }; }
+    else if (k === "drill") { this.f["r_kind"] = "ledger"; this.f["r_account"] = v; this.f["r_compare"] = "none"; const r = L.reps.run(L, this.params(), who); this.figures = r?.figures ?? null; this.trailOf = ""; }
+    else if (k === "trail") this.trailOf = v;
+    else if (k === "closetrail") this.trailOf = "";
+    else if (k === "again") { const r = L.reps.again(L, v); if (r) { this.againNote = { id: v, same: r.same }; this.figures = r.figures; for (const [a, b] of Object.entries({ r_kind: r.run.params.report, r_from: r.run.params.from, r_to: r.run.params.to, r_compare: r.run.params.compare, r_ledger: r.run.params.ledger, r_account: r.run.params.account })) this.f[a] = b; } }
+    else if (k === "out") { const doc = this.runDoc(), kind = v as OutputKind; if (doc && (OUTPUT_KINDS as readonly string[]).includes(kind)) { deliverOutput(doc, kind); this.note = kind === "pdf" ? { ok: true, text: this.t("of_out_pdf_how") } : null; } }
+    else if (k === "savebudget") { const yr = (this.f["b_year"] ?? "").trim() || this.c.today.slice(0, 4); this.saveRows("bg", (r) => { const n = parseAmount(r["amount"] ?? "", glDecimals(g.entity.currency) ?? 2); return n === null ? { ok: false, why: "acl_why_amount", id: null } : L.reps.setBudget(yr, r["account"] ?? "", n); }); }
     else if (k === "verify") this.checked = g.verify();
     else if (k === "grid") { const grid = this.gridOf(v); if (grid) { const n = grid.act(a.split(":").slice(3).join(":")); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; } }
     void x;
@@ -378,6 +525,7 @@ export class GlView {
     if (!key.startsWith("of:gl:")) return false;
     const rest = key.slice(6);
     if (rest === "who") { if (ACC_PEOPLE.some((p) => p.id === value)) this.who = value; }
+    else if (rest === "f:bank") { if (this.L.useBank(value).ok) { this.f["bank"] = value; this.f["tol"] = glMajor(this.L.bankTolerance, glDecimals(this.L.bankCurrency()) ?? 2); } }
     else if (rest.startsWith("owner:")) this.L.ctl.setOwner(this.month, rest.slice(6), value);
     else if (rest.startsWith("f:")) this.f[rest.slice(2)] = value;
     else if (rest.startsWith("grid:")) { const id = rest.split(":")[1] ?? "", g = this.gridOf(id); g?.input(rest.slice(5), value); }
