@@ -43,7 +43,7 @@ export interface OfficeCtx {
 }
 /** Each service's pages in the register's slots (overview, list, reports, automations, settings); records open from a list. */
 export const OFFICE_PAGES: Record<OfficeService, readonly { id: string; slot: string }[]> = {
-  lynkacc: [{ id: "acc_overview", slot: "overview" }, { id: "acc_record", slot: "list" }, { id: "acc_receivables", slot: "list" }, { id: "acc_bills", slot: "list" }, { id: "acc_claims", slot: "list" }, { id: "acc_bank", slot: "list" }, { id: "acc_journal", slot: "list" }, { id: "acc_drafts", slot: "list" }, { id: "acc_adjust", slot: "list" }, { id: "acc_assets", slot: "list" }, { id: "acc_reconcile", slot: "reports" }, { id: "acc_reports", slot: "reports" },
+  lynkacc: [{ id: "acc_overview", slot: "overview" }, { id: "acc_record", slot: "list" }, { id: "acc_receivables", slot: "list" }, { id: "acc_bills", slot: "list" }, { id: "acc_claims", slot: "list" }, { id: "acc_bank", slot: "list" }, { id: "acc_journal", slot: "list" }, { id: "acc_drafts", slot: "list" }, { id: "acc_periods", slot: "reports" }, { id: "acc_recurring", slot: "list" }, { id: "acc_approvals", slot: "settings" }, { id: "acc_adjust", slot: "list" }, { id: "acc_assets", slot: "list" }, { id: "acc_reconcile", slot: "reports" }, { id: "acc_reports", slot: "reports" },
     { id: "acc_close", slot: "reports" }, { id: "acc_group", slot: "reports" }, { id: "acc_tax", slot: "reports" }, { id: "acc_currency", slot: "reports" }, { id: "acc_stock", slot: "reports" }, { id: "acc_groups", slot: "reports" },
     { id: "acc_taxcodes", slot: "settings" }, { id: "acc_setup", slot: "settings" }, { id: "acc_entity", slot: "settings" }, { id: "ent_flows", slot: "settings" }, { id: "ent_roles", slot: "settings" }, { id: "ent_entities", slot: "settings" }, { id: "ent_movein", slot: "settings" }],
   lynkinv: [{ id: "inv_overview", slot: "overview" }, { id: "inv_list", slot: "list" }, { id: "inv_new", slot: "list" }, { id: "so_orders", slot: "list" }, { id: "inv_documents", slot: "list" }, { id: "inv_credit", slot: "reports" }, { id: "so_credit", slot: "settings" }, { id: "inv_ways", slot: "settings" }, { id: "inv_einvoice", slot: "settings" }],
@@ -88,7 +88,7 @@ export class OfficeView {
   gl: GlView;
   constructor(private c: OfficeCtx) {
     this.acc = new AccView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, taxBp: c.taxBp, keep: { get: keptValue, set: keepValue }, ...(c.online ? { online: c.online } : {}) });
-    this.gl = new GlView({ t: c.t, money: c.money, icon: c.icon, today: c.today, books: () => this.acc.books, ...(c.country ? { country: c.country } : {}) });
+    this.gl = new GlView({ t: c.t, money: c.money, icon: c.icon, today: c.today, books: () => this.acc.books, group: { list: () => this.acc.otherCompanies(), open: (id) => this.acc.companyBooks(id), keep: (id, b) => this.acc.keepCompany(id, b) }, ...(c.country ? { country: c.country } : {}) });
     this.sales = new SalesView({ t: c.t, money: c.money, icon: c.icon, today: c.today, books: () => this.acc.books, ...(c.country ? { country: c.country } : {}) });
     this.crm = new CrmView({ t: c.t, money: c.money, icon: c.icon, today: c.today, owedBy: (name) => this.acc.books.owedBy(name), ...(c.country ? { country: c.country } : {}) });
   }

@@ -11,7 +11,8 @@ import { ACC_KEEP } from "../src/accview.js";
 const root = new URL("../../..", import.meta.url).pathname;
 const EN: Record<string, string> = JSON.parse(readFileSync(`${root}/web/office/strings.en.json`, "utf8"));
 const NV: Record<string, string> = JSON.parse(readFileSync(`${root}/web/navigation/strings.en.json`, "utf8"));
-const t = (k: string, v: Record<string, string | number> = {}): string => (EN[k] ?? NV[k] ?? `MISSING:${k}`).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m));
+const FD: Record<string, string> = JSON.parse(readFileSync(`${root}/web/fields/strings.en.json`, "utf8"));   // the notice part's level words
+const t = (k: string, v: Record<string, string | number> = {}): string => (EN[k] ?? NV[k] ?? FD[k] ?? `MISSING:${k}`).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m));
 const view = (role = "owner", user = "u-owner") => { keepValue(ACC_KEEP, null); keepValue(`${ACC_KEEP}.sample`, null); keepValue(`${ACC_KEEP}.group`, null); return fresh(role, user); };   // each test starts with empty books
 const fresh = (role: string, user: string) => new OfficeView({ t, money: (n) => `$${(n / 100).toFixed(2)}`, icon: () => "", chip: (s) => `[${s}]`, nav: NAV, role, user, today: "2026-11-20", taxBp: () => 1800 });
 
@@ -65,6 +66,60 @@ test("Journal approvals: a journal written on the page waits as submitted, someo
   assert.ok(v.draw("lynkacc", "acc_drafts").includes(EN["gl_st_posted"]!));
   v.act("of:gl:verify");
   assert.ok(v.draw("lynkacc", "acc_drafts").includes(EN["gl_chain_whole"]!.split("{n}")[0]!));
+});
+test("Periods and close: a soft close moves a posting on, a hard close waits for its tasks, and reopening needs someone else", () => {
+  const v = view(), B = v.acc.books;
+  assert.ok(v.draw("lynkacc", "acc_periods").includes(EN["gl_periods_rule"]!.slice(0, 30)));
+  v.act("of:gl:soft:2026-10");
+  assert.equal(B.ctl.stateOf("2026-10"), "soft_closed");
+  v.act("of:gl:hard:2026-10");
+  assert.equal(B.ctl.stateOf("2026-10"), "soft_closed", "open close tasks stop a hard close");
+  v.act("of:gl:month:2026-10");
+  for (const task of B.ctl.calendar("2026-10")) v.act(`of:gl:done:${task.id}`);
+  v.act("of:gl:hard:2026-10");
+  assert.equal(B.ctl.stateOf("2026-10"), "hard_closed");
+  v.act("of:gl:reopenopen:2026-10"); v.input("of:gl:f:r_reason", "Late supplier bill"); v.act("of:gl:askreopen:2026-10");
+  const ask = B.ctl.reopens[0]!;
+  v.act(`of:gl:reopen:${ask.id}`);
+  assert.equal(B.ctl.stateOf("2026-10"), "hard_closed", "the asker cannot approve their own reopening");
+  v.input("of:gl:who", "u-jean"); v.act(`of:gl:reopen:${ask.id}`);
+  assert.notEqual(B.ctl.stateOf("2026-10"), "hard_closed");
+});
+test("Recurring, approvals and documents: a template runs once per date, a rule needs two different approvers, a document keeps its fingerprint", async () => {
+  const v = view(), B = v.acc.books;
+  v.draw("lynkacc", "acc_recurring");
+  v.input("of:gl:f:t_name", "Office rent"); v.input("of:gl:grid:tl:0:account", "6000"); v.input("of:gl:grid:tl:0:debit", "1200"); v.input("of:gl:grid:tl:1:account", "2010"); v.input("of:gl:grid:tl:1:credit", "1200");
+  v.act("of:gl:savetemplate");
+  assert.equal(B.ctl.templates.length, 1);
+  v.draw("lynkacc", "acc_recurring");
+  v.input("of:gl:f:c_day", "1"); v.input("of:gl:f:c_from", "2026-09-01"); v.act("of:gl:addrec");
+  assert.equal(B.ctl.recurrences.length, 1);
+  v.act("of:gl:tryrun");
+  assert.equal(B.drafts.length, 0, "a try writes nothing");
+  v.act("of:gl:run"); const made = B.drafts.length;
+  assert.ok(made >= 2);
+  v.act("of:gl:run");
+  assert.equal(B.drafts.length, made, "each date is made once");
+  v.draw("lynkacc", "acc_approvals");
+  v.input("of:gl:grid:rl:0:kind", "*"); v.input("of:gl:grid:rl:0:from", "0"); v.input("of:gl:grid:rl:0:risk", "normal"); v.input("of:gl:grid:rl:0:r1", "manager"); v.input("of:gl:grid:rl:0:r2", "owner");
+  v.act("of:gl:saverules2");
+  assert.equal(B.ctl.rules.length, 1);
+  const p0 = B.drafts[0]!.pending!;
+  v.act(`of:gl:approve:${p0}`);
+  assert.equal(B.entries.length, 0, "the preparer never approves");
+  v.input("of:gl:who", "u-amina"); v.act(`of:gl:approve:${p0}`);
+  assert.equal(B.pending.find((x) => x.id === p0)!.steps, undefined, "the first step needs a manager");
+  v.input("of:gl:f:d_from", "u-owner"); v.input("of:gl:f:d_to", "u-amina"); v.input("of:gl:f:d_start", "2026-01-01"); v.input("of:gl:f:d_end", "2027-12-31"); v.act("of:gl:delegate");
+  assert.equal(B.ctl.delegations.length, 1);
+  v.input("of:gl:who", "u-jean"); v.act(`of:gl:approve:${p0}`);
+  v.act(`of:gl:approve:${p0}`);
+  assert.equal(B.entries.length, 0, "the second step is a different person");
+  v.input("of:gl:who", "u-amina"); v.act(`of:gl:approve:${p0}`);
+  assert.equal(B.entries.length, 1, "the delegate approves the owner's step and it posts");
+  assert.ok(v.draw("lynkacc", "acc_approvals").includes(EN["gl_documents"]!));
+  await v.acc.fileIn(`of:gl:doc:${B.entries[0]!.id}`, "lease.pdf", new TextEncoder().encode("%PDF-1.4 sample"));
+  assert.equal(B.ctl.docs.length, 1);
+  assert.equal(B.ctl.docs[0]!.hash.length, 64);
 });
 test("LynkCRM adds several accounts at once; a problem row stays with its reason", () => {
   const v = view();

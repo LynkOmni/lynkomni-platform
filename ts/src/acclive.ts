@@ -12,6 +12,9 @@ import { approvers, bankGroups, bankMatch, billDuplicate, cashFlow, dueAfter, ex
 import type { Account, AssetAnchor, BooksRegister, Line, RefLink } from "./books.js";
 import { GlCore, fxLines, glDayOk, isCurrency, mayMove, GL_RATE_SOURCES } from "./glcore.js";
 import type { GlState, Rate } from "./glcore.js";
+import { GL } from "./gl.generated.js";
+const GL_ESCALATE = GL.approval_matrix.escalate_days;
+import { GlControl, monthOf, shareOut, driverShares, spread, splitLines, addMonth, dayIn } from "./glclose.js";
 
 const ACL_B = BOOKS as unknown as BooksRegister;
 /** The ways an asset may lose value (catalog/books.v1.json assets.methods). */
@@ -32,13 +35,15 @@ export interface Posted { id: string; no: number; date: string; kind: string; re
    *  transaction amounts, the document date, the source and its idempotency key, each line's dimensions, the lifecycle state, and for
    *  a reversal or correction its reason and authority. */
   ledgers?: string[]; cur?: { code: string; rate: Rate; tx: [number, number][] }; docDate?: string; src?: string; key?: string; dims?: Record<string, string>[];
-  state?: GlState; reason?: string; authority?: string; corrects?: string; hist?: { state: GlState; by: string; at: string }[] }
+  state?: GlState; reason?: string; authority?: string; corrects?: string; hist?: { state: GlState; by: string; at: string }[];
+  /** Where a posting meant for a closed month landed: the day it was meant for, and for an approved correction the month it belongs to. */
+  movedFrom?: string; priorPeriod?: string }
 /** What a posting carries beyond its lines (catalog/gl.v1.json). */
 export interface PostEnv { ledgers?: string[]; cur?: { code: string; rate: Rate; tx: [number, number][] }; docDate?: string; src?: string; key?: string; dims?: Record<string, string>[]; reason?: string; authority?: string; corrects?: string; hist?: { state: GlState; by: string; at: string }[] }
 /** A journal written but not yet posted: draft, then submitted (waiting in pending), approved and posted. */
 export interface Draft { id: string; state: GlState; date: string; lines: Line[]; ref: string; by: string; parties: string[]; env: PostEnv; pending: string | null; entry: string | null; hist: { state: GlState; by: string; at: string }[] }
 export interface Pending { id: string; kind: "manual_journal" | "reversal" | "lock_date_change" | "opening_balance" | "correction" | "write_off" | "asset_in" | "asset_review" | "impairment"; date: string; lines: Line[]; ref: string; by: string; lock?: string; adj?: Adj; party?: string; asset?: string; lp?: string[]; bankLine?: string; src?: "bank" | "returned"; returnOf?: string;
-  inv?: (InvInfo | null)[]; am?: AssetMove[]; assetsIn?: Asset[]; review?: { years: number; residual: number; reason: string }; env?: PostEnv; draft?: string; correction?: Line[]; upto?: string; working?: { key: string; vars: Record<string, string | number> }[]; gain?: number }
+  inv?: (InvInfo | null)[]; am?: AssetMove[]; assetsIn?: Asset[]; review?: { years: number; residual: number; reason: string }; env?: PostEnv; draft?: string; correction?: Line[]; risk?: string; since?: string; steps?: { role: string; by: string; at: string }[]; up?: Record<string, string>; upto?: string; working?: { key: string; vars: Record<string, string | number> }[]; gain?: number }
 /** Period-end adjustments of the accounting cycle (ACCA): each is prepared by one person and posted only when another approves. */
 export const ACC_ADJ = ["accrual", "prepayment", "accrued_income", "deferred_income", "provision", "allowance", "bad_debt", "closing_stock", "depreciation", "year_end"] as const;
 export type Adj = typeof ACC_ADJ[number];
@@ -114,7 +119,9 @@ export class LiveBooks {
   suppliers: Supplier[] = []; orders: OrderLine[] = []; goodsIn: ReceivedLine[] = []; runs: PayRun[] = []; toleranceBp = 0; standardTerms = (ACL_B as unknown as { bills: { terms: { standard_days: number } } }).bills.terms.standard_days;
   /** The enterprise settings and records of this legal entity (ts/src/glcore.ts). */
   gl = new GlCore(); drafts: Draft[] = [];
-  constructor(readonly people: readonly Person[]) { this.gl.now = () => this.now(); }
+  /** Months and their close, templates, recurring journals, schedules, approval rules and documents (ts/src/glclose.ts). */
+  ctl = new GlControl();
+  constructor(readonly people: readonly Person[]) { this.gl.now = () => this.now(); this.ctl.now = () => this.now(); }
 
   // ---- accounts ------------------------------------------------------------------------------------------------------------
   /** The chart plus the business's own accounts; an own account always sits under a chart account and adds up into it. */
@@ -159,6 +166,8 @@ export class LiveBooks {
     const again = this.gl.posted(env.key);
     if (again) return aclYes(again);                                                       // the same source posts once (GL-006)
     if (!aclDateOk(date)) return aclNo("acl_why_date");
+    const land = this.ctl.landing(date, !!approvedBy);                                    // a closed month never refuses: it moves (GL-007, GL-012)
+    date = land.day;
     if (!mayPost(date, this.lock)) return aclNo("acl_why_locked");
     const bad = this.linesProblem(lines) ?? this.envProblem(lines, env, date);
     if (bad) return aclNo(bad);
@@ -169,7 +178,7 @@ export class LiveBooks {
       ...(extra.alloc?.length ? { alloc: extra.alloc.filter((x) => x.amount > 0) } : {}), ...(extra.am?.length ? { am: extra.am } : {}),
       ...(env.ledgers?.length ? { ledgers: [...env.ledgers] } : {}), ...(env.cur ? { cur: env.cur } : {}), ...(env.docDate ? { docDate: env.docDate } : {}), ...(env.src ? { src: env.src } : {}), ...(env.key ? { key: env.key } : {}),
       ...(env.dims?.some((d) => Object.keys(d).length) ? { dims: keep.map(([, , , i]) => env.dims?.[i] ?? {}) } : {}), state: "posted", ...(env.reason ? { reason: env.reason } : {}), ...(env.authority ? { authority: env.authority } : {}), ...(env.corrects ? { corrects: env.corrects } : {}),
-      hist: [...(env.hist ?? []), { state: "posted", by: approvedBy ?? by, at: this.now() }] });
+      hist: [...(env.hist ?? []), { state: "posted", by: approvedBy ?? by, at: this.now() }], ...(land.movedFrom ? { movedFrom: land.movedFrom } : {}), ...(land.priorPeriod ? { priorPeriod: land.priorPeriod } : {}) });
     this.gl.remember(env.key, id);
     return aclYes(id);
   }
@@ -561,6 +570,8 @@ export class LiveBooks {
     const p = this.pending.find((x) => x.id === id);
     if (!p) return aclNo("acl_why_state");
     if (!twoPerson(ACL_B, p.kind, p.by, who).ok) return this.fail("acl_t_approved", "acl_why_own");
+    const gate = this.stepGate(p, who);
+    if (gate) return gate;
     let r: Result;
     if (p.kind === "lock_date_change") { this.lock = p.lock ?? null; r = aclYes(p.id); }
     else {
@@ -605,6 +616,112 @@ export class LiveBooks {
     this.pending = this.pending.filter((x) => x.id !== p.id);
     this.step("acl_t_approved", { ref: String(e.no) }, true, r2.id);
     return r2;
+  }
+  /** The approval rules (SOD-001): when a rule names roles for this kind, amount and risk, each role approves in turn, each a
+   *  different person who is not the preparer, in their own role or one delegated to them; the item posts after the last step. */
+  private stepGate(p: Pending, who: string): Result | null {
+    const amount = p.lines.reduce((s, [, d]) => s + d, 0), need = this.ctl.steps(p.kind, amount, p.risk ?? "normal");
+    if (!need.length) return null;
+    const done = p.steps ?? [], role = p.up?.[String(done.length)] ?? need[done.length];
+    if (!role) return null;
+    if (who === p.by || done.some((d) => d.by === who)) return this.fail("acl_t_approved", "acl_why_own");
+    const roles = this.ctl.rolesOf(who, this.role(who), this.now().slice(0, 10), (x) => this.role(x));
+    if (!roles.includes(role) && !roles.includes("owner")) return this.fail("acl_t_approved", "gl_why_step_role");
+    (p.steps ??= []).push({ role, by: who, at: this.now() });
+    if (p.steps.length < need.length) { this.step("acl_t_step", { ref: p.ref || this.adjWord(p), n: p.steps.length, of: need.length }, true, null); return aclYes(p.id); }
+    return null;
+  }
+  /** Moves a step that has waited longer than the escalation days to the next role up (manager, then owner). */
+  escalate(today: string): number {
+    const days = (GL_ESCALATE as number), up: Record<string, string> = { staff: "accountant", accountant: "manager", manager: "owner" }; let n = 0;
+    for (const p of this.pending) {
+      const since = p.since ?? today, waited = Math.floor((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${since.slice(0, 10)}T00:00:00Z`)) / 86400000);
+      const amount = p.lines.reduce((s, [, d]) => s + d, 0), need = this.ctl.steps(p.kind, amount, p.risk ?? "normal"), i = (p.steps ?? []).length, role = need[i];
+      const cur = p.up?.[String(i)] ?? role;
+      if (cur && waited > days && up[cur]) { (p.up ??= {})[String(i)] = up[cur]!; p.since = `${today} 00:00`; n++; }
+    }
+    return n;
+  }
+  /** People whose duties conflict: they entered bills and also paid them, or entered receipts and also matched the bank. */
+  conflicts(): { person: string; what: string }[] {
+    const out: { person: string; what: string }[] = [], by = (kind: string): Set<string> => new Set(this.entries.filter((e) => e.kind === kind).map((e) => e.by));
+    for (const x of by("bill")) if (by("bill_paid").has(x)) out.push({ person: x, what: "gl_sod_bills" });
+    for (const x of by("receipt")) if (this.trail.some((t) => t.key === "acl_t_matched" && t.by === x)) out.push({ person: x, what: "gl_sod_bank" });
+    return out;
+  }
+
+  // ---- months and their close (GL-007, GL-012) ------------------------------------------------------------------------------
+  closePeriod(month: string, to: "soft_closed" | "hard_closed", by: string): Result {
+    const c = this.controls() as unknown as Record<string, unknown>, agree = Object.entries(c).filter(([k]) => k.endsWith("_agree")).every(([, v]) => v === true);
+    const r = this.ctl.close(month, to, by, { suspense: this.balance("1900"), controlsAgree: agree });
+    if (!r.ok) return this.fail("acl_t_period", r.why ?? "acl_why_state");
+    this.step(to === "hard_closed" ? "acl_t_hard_closed" : "acl_t_soft_closed", { ref: month }, true, null);
+    return aclYes(month);
+  }
+  askReopen(month: string, reason: string, by: string): Result { const r = this.ctl.askReopen(month, reason, by); if (!r.ok) return this.fail("acl_t_period", r.why ?? "acl_why_state"); this.step("acl_t_reopen_asked", { ref: month }, true, null); return aclYes(r.id!); }
+  approveReopen(id: string, who: string): Result { const r = this.ctl.approveReopen(id, who); if (!r.ok) return this.fail("acl_t_period", r.why ?? "acl_why_state"); this.step("acl_t_reopened", { ref: r.id! }, true, null); return aclYes(r.id!); }
+  /** What sits on the suspense account (each line with its day), which must be empty before a hard close. */
+  suspenseItems(): { entry: string; date: string; amount: number }[] { return this.entries.flatMap((e) => e.lines.filter(([a]) => a === "1900").map(([, d, c]) => ({ entry: e.id, date: e.date, amount: d - c }))).filter((x) => x.amount !== 0); }
+
+  // ---- recurring journals, schedules and allocations (GL-011, AUT-001) -----------------------------------------------------
+  /** Runs (or with tryOnly, shows without writing) every recurring journal due up to a day: each date once, as a draft submitted
+   *  for approval in its owner's name, never more than the register's cap in one run. */
+  runRecurring(upTo: string, tryOnly = false): { day: string; template: string; version: number; made: boolean; why: string | null }[] {
+    const out: { day: string; template: string; version: number; made: boolean; why: string | null }[] = [];
+    for (const { rec, template, day } of this.ctl.plan(upTo)) {
+      const key = `rec:${rec.id}:${day}`;
+      if (tryOnly) { out.push({ day, template: template.name, version: template.version, made: false, why: null }); continue; }
+      const r = this.sendKeyed({ date: day, lines: template.lines, ref: `${template.name} v${template.version}`, by: rec.owner, key, src: "recurring" });
+      if (r.ok) rec.made.push(day);
+      out.push({ day, template: template.name, version: template.version, made: r.ok, why: r.why });
+    }
+    return out;
+  }
+  /** Makes each schedule's journal for every month up to a day that has not been made, once each. */
+  runSchedules(upTo: string): number {
+    let n = 0;
+    for (const s of this.ctl.schedules) {
+      const parts = spread(s.total, s.months) ?? [];
+      parts.forEach((amount, i) => {
+        const m = addMonth(s.start, i), day = dayIn(m, s.day);
+        if (day > upTo || s.made.includes(m)) return;
+        const r = this.sendKeyed({ date: day, lines: this.ctl.scheduleLines(s, amount), ref: `${s.ref} ${i + 1}/${s.months}`, by: s.owner, key: `sch:${s.id}:${m}`, src: "schedule" });
+        if (r.ok) { s.made.push(m); n++; }
+      });
+    }
+    return n;
+  }
+  /** Shares an amount from one account to targets, by basis points or by a statistical driver, exactly; drafted for approval. */
+  allocateCost(o: { date: string; amount: number; from: string; targets: { account: string; dims?: Record<string, string>; bp?: number; qty?: number }[]; ref: string; by: string }): Result {
+    const bps = o.targets.every((t) => t.bp !== undefined) ? o.targets.map((t) => t.bp!) : driverShares(o.targets.map((t) => t.qty ?? -1));
+    const parts = bps ? shareOut(o.amount, bps) : null;
+    if (!parts || !o.amount) return this.fail("acl_t_draft", "gl_why_allocation");
+    const lines: Line[] = [...o.targets.map((t, i) => [t.account, parts[i]!, 0] as Line), [o.from, 0, o.amount]];
+    return this.sendKeyed({ date: o.date, lines, ref: o.ref, by: o.by, dims: [...o.targets.map((t) => t.dims ?? {}), {}], src: "allocation" });
+  }
+  /** A charge to another group company: both sides written with one reference, each approved in its own books (GL-014). */
+  chargeGroup(other: LiveBooks, o: { date: string; amount: number; income: string; cost: string; ref: string; by: string }): Result {
+    if (!aclWhole(o.amount) || o.amount <= 0) return this.fail("acl_t_draft", "acl_why_amount");
+    const key = `ic:${this.gl.entity.id}:${other.gl.entity.id}:${o.ref}`;
+    for (const [here, there] of [[this, other], [other, this]] as const) if (!here.gl.dims["intercompany_partner"]?.some((v) => v.code === there.gl.entity.id)) here.gl.addDimValue("intercompany_partner", there.gl.entity.id, there.gl.entity.name || there.gl.entity.id, o.by);
+    const a = this.sendKeyed({ date: o.date, lines: [["1600", o.amount, 0], [o.income, 0, o.amount]], ref: o.ref, by: o.by, key: `${key}:a`, src: "intercompany", dims: [{ intercompany_partner: other.gl.entity.id }, {}] });
+    if (!a.ok) return a;
+    const b = other.sendKeyed({ date: o.date, lines: [[o.cost, o.amount, 0], ["2700", 0, o.amount]], ref: o.ref, by: o.by, key: `${key}:b`, src: "intercompany", dims: [{}, { intercompany_partner: this.gl.entity.id }] });
+    if (!b.ok) { this.pending = this.pending.filter((p) => p.id !== a.id); this.drafts = this.drafts.filter((d) => d.pending !== a.id); return b; }   // both or neither are written
+    return a;
+  }
+  /** Writes a keyed draft and submits it; with a segment dimension set, every segment is balanced on the clearing account first. */
+  sendKeyed(o: { date: string; lines: Line[]; ref: string; by: string; key?: string; src?: string; dims?: Record<string, string>[] }): Result {
+    if (o.key && (this.gl.posted(o.key) || this.drafts.some((d) => d.env.key === o.key))) return aclNo("gl_why_twice");
+    let lines = o.lines, dims = o.dims;
+    if (this.ctl.splitBy && dims) { const s = splitLines(lines, dims, this.ctl.splitBy); lines = s.lines; dims = s.dims; }
+    const d = this.draftJournal({ date: o.date, lines, ref: o.ref, by: o.by, ...(o.key ? { key: o.key } : {}), ...(o.src ? { src: o.src } : {}), ...(dims ? { dims } : {}) });
+    if (!d.ok) { this.drafts = this.drafts.filter((x) => x.id !== d.id); return d; }
+    const s = this.submitDraft(d.id!, o.by);
+    if (!s.ok) { this.drafts = this.drafts.filter((x) => x.id !== d.id); return s; }
+    const p = this.pending.find((x) => x.id === this.drafts.find((x2) => x2.id === d.id)!.pending)!;
+    p.since = this.now();
+    return aclYes(p.id);
   }
   /** Approves several waiting items at once: each is still checked on its own and never by the person who prepared it. */
   approveMany(ids: readonly string[], who: string): { done: number; refused: { id: string; why: string }[] } {
@@ -1268,7 +1385,7 @@ export class LiveBooks {
   /** Everything these books hold, as plain data (amounts stay whole minor units). */
   snapshot(): string {
     const { entries, pending, bills, claims, bank, own, assets, trail, lock, seq, windows, links, recordDirect, recs, docs, work, suppliers, orders, goodsIn, runs, toleranceBp, standardTerms, disputes, risks, eclAdj, eclRatesBp, drafts } = this as unknown as Record<string, unknown>;
-    return JSON.stringify({ v: 1, gl: this.gl.toJSON(), drafts, entries, pending, bills, claims, bank, own, assets, trail, lock, seq, windows, links, recordDirect, recs, docs, work, suppliers, orders, goodsIn, runs, toleranceBp, standardTerms, disputes, risks, eclAdj, eclRatesBp });
+    return JSON.stringify({ v: 1, gl: this.gl.toJSON(), ctl: this.ctl.toJSON(), drafts, entries, pending, bills, claims, bank, own, assets, trail, lock, seq, windows, links, recordDirect, recs, docs, work, suppliers, orders, goodsIn, runs, toleranceBp, standardTerms, disputes, risks, eclAdj, eclRatesBp });
   }
   /** Books restored from a snapshot; anything that is not one gives empty books (never half of one). */
   static restore(people: readonly Person[], text: string | null): LiveBooks {
@@ -1278,6 +1395,7 @@ export class LiveBooks {
       if (!d || d["v"] !== 1 || !Array.isArray(d["entries"])) return L;
       for (const k of ["entries", "pending", "bills", "claims", "bank", "own", "assets", "trail", "recs", "links", "work", "suppliers", "orders", "goodsIn", "runs", "disputes", "eclAdj", "drafts"]) if (Array.isArray(d[k])) (L as unknown as Record<string, unknown>)[k] = d[k];
       if (d["gl"] && typeof d["gl"] === "object") L.gl.load(d["gl"] as Record<string, unknown>);
+      if (d["ctl"] && typeof d["ctl"] === "object") L.ctl.load(d["ctl"] as Record<string, unknown>);
       if (d["risks"] && typeof d["risks"] === "object") L.risks = d["risks"] as Record<string, Risk>;
       if (Array.isArray(d["eclRatesBp"]) && (d["eclRatesBp"] as unknown[]).length === L.eclRatesBp.length && (d["eclRatesBp"] as unknown[]).every(aclWhole)) L.eclRatesBp = d["eclRatesBp"] as number[];
       // assets kept before the register had IDs and schedules get them now, from what they hold

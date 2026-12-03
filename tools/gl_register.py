@@ -32,6 +32,13 @@ def problems(r):
         out.append("rounding is half up")
     if len(r["master_data"]["quality_checks"]) == 0 or 100 % len(r["master_data"]["quality_checks"]):
         out.append("each quality check is an equal whole share of 100")
+    pm = r["periods"]["moves"]
+    if set(pm) != set(r["periods"]["states"]):
+        out.append("every period state needs its moves")
+    if "soft_closed" in pm["hard_closed"]:
+        out.append("a hard-closed month only reopens with approval")
+    if r["recurring"]["max_per_run"] <= 0:
+        out.append("a recurring run has a cap")
     return out
 
 
