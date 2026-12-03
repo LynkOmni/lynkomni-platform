@@ -1261,7 +1261,7 @@ export class AccView {
         }
         let made = 0; const keep = new Set<number>(), why: (string | null)[] = this.jl.rows.map(() => null); let first: string | null = null;
         for (const [no, g] of groups) {
-          const one = L.prepareJournal({ date: g.date || (f["date"] ?? ""), lines: g.lines, ref: [f["ref"] ?? "", groups.size > 1 ? no : ""].filter(Boolean).join(" "), by, parties: g.parties });
+          const one = L.sendJournal({ date: g.date || (f["date"] ?? ""), lines: g.lines, ref: [f["ref"] ?? "", groups.size > 1 ? no : ""].filter(Boolean).join(" "), by, parties: g.parties });
           if (one.ok) made++; else { first = first ?? one.why; g.rows.forEach((i) => { keep.add(i); why[i] = one.why; }); }
         }
         const rows = this.jl.rows.filter((_, i) => keep.has(i));

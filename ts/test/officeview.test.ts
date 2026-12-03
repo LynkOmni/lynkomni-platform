@@ -50,6 +50,22 @@ test("Order to cash starts empty, and a loaded sample runs quote to invoice thro
   assert.ok(v.acc.books.controls().receivables_agree, "the receivables control agrees with the customer list");
   assert.equal(v.acc.books.balance("1200"), v.sales.stock.totalValue(), "stock in the books agrees with LynkStock");
 });
+test("Journal approvals: a journal written on the page waits as submitted, someone else approves it, and it posts with its history", () => {
+  const v = view();
+  assert.ok(v.draw("lynkacc", "acc_setup").includes(EN["gl_company"]!));
+  v.draw("lynkacc", "acc_drafts");
+  v.input("of:gl:f:j_ref", "Accrued audit fee"); v.input("of:gl:grid:jg:0:account", "6000"); v.input("of:gl:grid:jg:0:debit", "500"); v.input("of:gl:grid:jg:1:account", "2010"); v.input("of:gl:grid:jg:1:credit", "500");
+  v.act("of:gl:send");
+  const d = v.acc.books.drafts[0]!;
+  assert.equal(d.state, "submitted");
+  v.act(`of:gl:approve:${d.pending}`);
+  assert.equal(v.acc.books.entries.length, 0, "the preparer cannot approve their own journal");
+  v.input("of:gl:who", "u-jean"); v.act(`of:gl:approve:${d.pending}`);
+  assert.equal(v.acc.books.entries.length, 1);
+  assert.ok(v.draw("lynkacc", "acc_drafts").includes(EN["gl_st_posted"]!));
+  v.act("of:gl:verify");
+  assert.ok(v.draw("lynkacc", "acc_drafts").includes(EN["gl_chain_whole"]!.split("{n}")[0]!));
+});
 test("LynkCRM adds several accounts at once; a problem row stays with its reason", () => {
   const v = view();
   v.draw("lynkcrm", "crm_orgs");

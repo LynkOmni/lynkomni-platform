@@ -10,6 +10,8 @@
 import { BOOKS, CHART } from "./books.generated.js";
 import { approvers, bankGroups, bankMatch, billDuplicate, cashFlow, dueAfter, expectedLoss, isDuplicateLine, matchLines, reconcile, depMonths, depreciationTo, addMonths, mayPost, reversalDate, statements, trialBalance, twoPerson, yearEndLines } from "./books.js";
 import type { Account, AssetAnchor, BooksRegister, Line, RefLink } from "./books.js";
+import { GlCore, fxLines, glDayOk, isCurrency, mayMove, GL_RATE_SOURCES } from "./glcore.js";
+import type { GlState, Rate } from "./glcore.js";
 
 const ACL_B = BOOKS as unknown as BooksRegister;
 /** The ways an asset may lose value (catalog/books.v1.json assets.methods). */
@@ -25,9 +27,18 @@ export interface InvInfo { no: string; date: string; due: string }
 export interface Alloc { item: string; amount: number }
 /** How an asset's cost, loss of value so far and impairment moved in one entry (the register's history, read by the movement schedule). */
 export interface AssetMove { id: string; cost?: number; dep?: number; imp?: number }
-export interface Posted { id: string; no: number; date: string; kind: string; ref: string; lines: Line[]; by: string; approvedBy: string | null; reverses: string | null; reversedBy: string | null; party: string; due: string; lp?: string[]; returned?: string; inv?: (InvInfo | null)[]; alloc?: Alloc[]; am?: AssetMove[] }
-export interface Pending { id: string; kind: "manual_journal" | "reversal" | "lock_date_change" | "opening_balance" | "write_off" | "asset_in" | "asset_review" | "impairment"; date: string; lines: Line[]; ref: string; by: string; lock?: string; adj?: Adj; party?: string; asset?: string; lp?: string[]; bankLine?: string; src?: "bank" | "returned"; returnOf?: string;
-  inv?: (InvInfo | null)[]; am?: AssetMove[]; assetsIn?: Asset[]; review?: { years: number; residual: number; reason: string }; upto?: string; working?: { key: string; vars: Record<string, string | number> }[]; gain?: number }
+export interface Posted { id: string; no: number; date: string; kind: string; ref: string; lines: Line[]; by: string; approvedBy: string | null; reverses: string | null; reversedBy: string | null; party: string; due: string; lp?: string[]; returned?: string; inv?: (InvInfo | null)[]; alloc?: Alloc[]; am?: AssetMove[];
+  /** Enterprise details (catalog/gl.v1.json): ledgers reached (all when absent), the transaction currency with its rate and each line's
+   *  transaction amounts, the document date, the source and its idempotency key, each line's dimensions, the lifecycle state, and for
+   *  a reversal or correction its reason and authority. */
+  ledgers?: string[]; cur?: { code: string; rate: Rate; tx: [number, number][] }; docDate?: string; src?: string; key?: string; dims?: Record<string, string>[];
+  state?: GlState; reason?: string; authority?: string; corrects?: string; hist?: { state: GlState; by: string; at: string }[] }
+/** What a posting carries beyond its lines (catalog/gl.v1.json). */
+export interface PostEnv { ledgers?: string[]; cur?: { code: string; rate: Rate; tx: [number, number][] }; docDate?: string; src?: string; key?: string; dims?: Record<string, string>[]; reason?: string; authority?: string; corrects?: string; hist?: { state: GlState; by: string; at: string }[] }
+/** A journal written but not yet posted: draft, then submitted (waiting in pending), approved and posted. */
+export interface Draft { id: string; state: GlState; date: string; lines: Line[]; ref: string; by: string; parties: string[]; env: PostEnv; pending: string | null; entry: string | null; hist: { state: GlState; by: string; at: string }[] }
+export interface Pending { id: string; kind: "manual_journal" | "reversal" | "lock_date_change" | "opening_balance" | "correction" | "write_off" | "asset_in" | "asset_review" | "impairment"; date: string; lines: Line[]; ref: string; by: string; lock?: string; adj?: Adj; party?: string; asset?: string; lp?: string[]; bankLine?: string; src?: "bank" | "returned"; returnOf?: string;
+  inv?: (InvInfo | null)[]; am?: AssetMove[]; assetsIn?: Asset[]; review?: { years: number; residual: number; reason: string }; env?: PostEnv; draft?: string; correction?: Line[]; upto?: string; working?: { key: string; vars: Record<string, string | number> }[]; gain?: number }
 /** Period-end adjustments of the accounting cycle (ACCA): each is prepared by one person and posted only when another approves. */
 export const ACC_ADJ = ["accrual", "prepayment", "accrued_income", "deferred_income", "provision", "allowance", "bad_debt", "closing_stock", "depreciation", "year_end"] as const;
 export type Adj = typeof ACC_ADJ[number];
@@ -101,7 +112,9 @@ export class LiveBooks {
   docs: Record<string, Doc[]> = {}; work: Work[] = [];
   disputes: Dispute[] = []; risks: Record<string, Risk> = {}; eclAdj: EclAdj[] = []; eclRatesBp: number[] = [...ACL_RECV.ecl.rates_bp];
   suppliers: Supplier[] = []; orders: OrderLine[] = []; goodsIn: ReceivedLine[] = []; runs: PayRun[] = []; toleranceBp = 0; standardTerms = (ACL_B as unknown as { bills: { terms: { standard_days: number } } }).bills.terms.standard_days;
-  constructor(readonly people: readonly Person[]) {}
+  /** The enterprise settings and records of this legal entity (ts/src/glcore.ts). */
+  gl = new GlCore(); drafts: Draft[] = [];
+  constructor(readonly people: readonly Person[]) { this.gl.now = () => this.now(); }
 
   // ---- accounts ------------------------------------------------------------------------------------------------------------
   /** The chart plus the business's own accounts; an own account always sits under a chart account and adds up into it. */
@@ -129,7 +142,7 @@ export class LiveBooks {
   private id = (p: string): string => `${p}${++this.seq}`;
   /** The journal number a person sees for an entry, or "". */
   noOf = (entryId: string | null): string => { const e = entryId ? this.entries.find((x) => x.id === entryId) : null; return e ? String(e.no) : ""; };
-  private step(key: string, vars: Record<string, string | number>, ok: boolean, entry: string | null): void { this.trail.unshift({ n: this.trail.length + 1, key, vars, ok, entry, by: this.actor, at: this.now() }); }
+  private step(key: string, vars: Record<string, string | number>, ok: boolean, entry: string | null): void { this.trail.unshift({ n: this.trail.length + 1, key, vars, ok, entry, by: this.actor, at: this.now() }); if (ok) this.gl.link(key, entry ?? String(vars["ref"] ?? ""), this.actor); }
   /** Why a set of lines cannot post, or null: aclWhole positive amounts, real accounts, one side per line, debits equal credits. */
   linesProblem(lines: readonly Line[]): string | null {
     if (lines.length < 2) return "acl_why_two_lines";
@@ -141,17 +154,115 @@ export class LiveBooks {
     }
     return dr === cr ? null : "acl_why_balance";
   }
-  private post(kind: string, date: string, ref: string, lines: Line[], by: string, approvedBy: string | null = null, reverses: string | null = null, party = "", due = "", lp: string[] = [], extra: { inv?: (InvInfo | null)[]; alloc?: Alloc[]; am?: AssetMove[] } = {}): Result {
+  private post(kind: string, date: string, ref: string, lines: Line[], by: string, approvedBy: string | null = null, reverses: string | null = null, party = "", due = "", lp: string[] = [], extra: { inv?: (InvInfo | null)[]; alloc?: Alloc[]; am?: AssetMove[]; env?: PostEnv } = {}): Result {
+    const env = extra.env ?? {};
+    const again = this.gl.posted(env.key);
+    if (again) return aclYes(again);                                                       // the same source posts once (GL-006)
     if (!aclDateOk(date)) return aclNo("acl_why_date");
     if (!mayPost(date, this.lock)) return aclNo("acl_why_locked");
-    const bad = this.linesProblem(lines);
+    const bad = this.linesProblem(lines) ?? this.envProblem(lines, env, date);
     if (bad) return aclNo(bad);
     const id = this.id("e");
-    const keep = lines.map((l, i) => [l, lp[i] ?? "", extra.inv?.[i] ?? null] as const).filter(([[, d, c]]) => d || c);
+    const keep = lines.map((l, i) => [l, lp[i] ?? "", extra.inv?.[i] ?? null, i] as const).filter(([[, d, c]]) => d || c);
     this.entries.push({ id, no: this.entries.length + 1, date, kind, ref, lines: keep.map(([l]) => l), by, approvedBy, reverses, reversedBy: null, party, due: due || date,
       ...(keep.some(([, q]) => q) ? { lp: keep.map(([, q]) => q) } : {}), ...(keep.some(([, , v]) => v) ? { inv: keep.map(([, , v]) => v) } : {}),
-      ...(extra.alloc?.length ? { alloc: extra.alloc.filter((x) => x.amount > 0) } : {}), ...(extra.am?.length ? { am: extra.am } : {}) });
+      ...(extra.alloc?.length ? { alloc: extra.alloc.filter((x) => x.amount > 0) } : {}), ...(extra.am?.length ? { am: extra.am } : {}),
+      ...(env.ledgers?.length ? { ledgers: [...env.ledgers] } : {}), ...(env.cur ? { cur: env.cur } : {}), ...(env.docDate ? { docDate: env.docDate } : {}), ...(env.src ? { src: env.src } : {}), ...(env.key ? { key: env.key } : {}),
+      ...(env.dims?.some((d) => Object.keys(d).length) ? { dims: keep.map(([, , , i]) => env.dims?.[i] ?? {}) } : {}), state: "posted", ...(env.reason ? { reason: env.reason } : {}), ...(env.authority ? { authority: env.authority } : {}), ...(env.corrects ? { corrects: env.corrects } : {}),
+      hist: [...(env.hist ?? []), { state: "posted", by: approvedBy ?? by, at: this.now() }] });
+    this.gl.remember(env.key, id);
     return aclYes(id);
+  }
+  /** Why a posting's enterprise details cannot go through, or null: the ledgers exist, every line's dimensions are allowed on the day,
+   *  and a foreign-currency journal's functional lines are exactly its transaction amounts at its rate (rounding on its own line). */
+  private envProblem(lines: readonly Line[], env: PostEnv, date: string): string | null {
+    if (env.ledgers?.length && !this.gl.ledgersFor(env.ledgers)) return "gl_why_ledger";
+    if (env.docDate && !glDayOk(env.docDate)) return "acl_why_date";
+    for (let i = 0; i < lines.length; i++) { const b = this.gl.dimsProblem(lines[i]![0], env.dims?.[i], date); if (b) return b; }
+    if (env.cur) {
+      const c = env.cur;
+      if (!isCurrency(c.code) || !GL_RATE_SOURCES.includes(c.rate.source) || !glDayOk(c.rate.date)) return "gl_why_rate";
+      const fx = fxLines(c.tx.map((t, i) => [lines[i]?.[0] ?? "", t[0], t[1]] as [string, number, number]), c.code, this.gl.entity.currency, c.rate);
+      if (!fx || fx.lines.length !== lines.length || fx.lines.some((l, i) => l[0] !== lines[i]![0] || l[1] !== lines[i]![1] || l[2] !== lines[i]![2])) return "gl_why_rate";
+    }
+    return null;
+  }
+
+  // ---- the journal lifecycle: draft, submitted, approved, posted, reversed or corrected, archived (GL-004, GL-008) ------------
+  /** Writes a journal as a draft. A journal in another currency gives each line's transaction amounts and the rate; its functional
+   *  lines are worked out exactly, with any rounding difference on its own visible line. */
+  draftJournal(o: { date: string; docDate?: string; lines: Line[]; ref: string; by: string; parties?: string[]; ledgers?: string[]; dims?: Record<string, string>[]; currency?: string; rate?: Rate; key?: string; src?: string }): Result {
+    if (!aclDateOk(o.date) || (o.docDate && !glDayOk(o.docDate))) return this.fail("acl_t_draft", "acl_why_date");
+    let lines = o.lines.map((l) => [...l] as Line), env: PostEnv = { ...(o.ledgers?.length ? { ledgers: o.ledgers } : {}), ...(o.docDate ? { docDate: o.docDate } : {}), ...(o.key ? { key: o.key } : {}), src: o.src ?? "manual", ...(o.dims ? { dims: o.dims } : {}) };
+    if (o.currency && o.currency !== this.gl.entity.currency) {
+      if (!o.rate) return this.fail("acl_t_draft", "gl_why_rate");
+      const fx = fxLines(o.lines.map(([a, d, c]) => [a, d, c]), o.currency, this.gl.entity.currency, o.rate);
+      if (!fx) return this.fail("acl_t_draft", "gl_why_rate");
+      lines = fx.lines; env = { ...env, cur: { code: o.currency, rate: o.rate, tx: [...o.lines.map(([, d, c]) => [d, c] as [number, number]), ...(fx.rounding ? [[0, 0] as [number, number]] : [])] }, ...(o.dims ? { dims: [...o.dims, ...(fx.rounding ? [{}] : [])] } : {}) };
+    }
+    const bad = this.linesProblem(lines) ?? this.envProblem(lines, env, o.date);
+    if (bad) return this.fail("acl_t_draft", bad);
+    const id = this.id("d");
+    this.drafts.push({ id, state: "draft", date: o.date, lines, ref: o.ref, by: o.by, parties: (o.parties ?? []).map((x) => x.trim()), env, pending: null, entry: null, hist: [{ state: "draft", by: o.by, at: this.now() }] });
+    this.step("acl_t_draft", { ref: o.ref }, true, null);
+    return aclYes(id);
+  }
+  /** Submits a draft for approval: it waits with the other journals; whoever approves must be someone else. */
+  submitDraft(id: string, by: string): Result {
+    const d = this.drafts.find((x) => x.id === id);
+    if (!d || !mayMove(d.state, "submitted")) return aclNo("acl_why_state");
+    const r = this.prepareJournal({ date: d.date, lines: d.lines, ref: d.ref, by: d.by, parties: d.parties });
+    if (!r.ok) return r;
+    const p = this.pending.find((x) => x.id === r.id)!;
+    p.env = { ...d.env }; p.draft = d.id;
+    d.state = "submitted"; d.pending = r.id; d.hist.push({ state: "submitted", by, at: this.now() });
+    return aclYes(d.id);
+  }
+  /** Writes a journal and submits it at once (the Record page's journal): it is a draft, then waits for someone else's approval. */
+  sendJournal(o: { date: string; lines: Line[]; ref: string; by: string; parties?: string[] }): Result {
+    const d = this.draftJournal(o);
+    if (!d.ok) { this.drafts = this.drafts.filter((x) => x.id !== d.id); return d; }
+    const s = this.submitDraft(d.id!, o.by);
+    if (!s.ok) { this.drafts = this.drafts.filter((x) => x.id !== d.id); return s; }
+    return aclYes(this.drafts.find((x) => x.id === d.id)!.pending!);
+  }
+  /** Sends a submitted draft back to draft (it leaves the approval list). */
+  returnDraft(id: string, who: string): Result {
+    const d = this.drafts.find((x) => x.id === id);
+    if (!d || d.state !== "submitted" || !d.pending) return aclNo("acl_why_state");
+    this.pending = this.pending.filter((x) => x.id !== d.pending);
+    d.state = "draft"; d.pending = null; d.hist.push({ state: "draft", by: who, at: this.now() });
+    this.step("acl_t_returned", { ref: d.ref }, true, null);
+    return aclYes(id);
+  }
+  /** The lifecycle state of a posted journal: posted, reversed, corrected or archived. */
+  stateOf = (entryId: string): GlState | null => { const e = this.entries.find((x) => x.id === entryId); return e ? (e.state ?? (e.reversedBy ? "reversed" : "posted")) : null; };
+  /** Prepares a reversal that names the original, the reason and who authorised it (GL-008). */
+  reverseJournal(entryId: string, o: { date: string; reason: string; authority: string; by: string }): Result {
+    if (!o.reason.trim() || !o.authority.trim()) return this.fail("acl_t_reversal", "gl_why_reason");
+    const r = this.prepareReversal(entryId, { date: o.date, by: o.by });
+    if (r.ok) { const p = this.pending.find((x) => x.id === r.id)!; p.env = { reason: o.reason.trim(), authority: o.authority.trim(), src: "reversal" }; }
+    return r;
+  }
+  /** Prepares a correction: the original is reversed and the right journal posted, both at once on approval. */
+  correctJournal(entryId: string, o: { date: string; lines: Line[]; reason: string; authority: string; by: string }): Result {
+    const e = this.entries.find((x) => x.id === entryId);
+    if (!e || e.reversedBy || e.reverses || (e.state && e.state !== "posted")) return aclNo("acl_why_state");
+    if (!o.reason.trim() || !o.authority.trim()) return this.fail("acl_t_correction", "gl_why_reason");
+    const bad = (aclDateOk(o.date) ? null : "acl_why_date") ?? this.linesProblem(o.lines) ?? (mayPost(o.date, this.lock) ? null : "acl_why_locked");
+    if (bad) return this.fail("acl_t_correction", bad);
+    const id = this.id("p");
+    this.pending.push({ id, kind: "correction", date: o.date, lines: e.lines.map(([a, d, c]) => [a, c, d]), correction: o.lines.map((l) => [...l] as Line), ref: e.id, by: o.by, party: e.party, env: { reason: o.reason.trim(), authority: o.authority.trim(), src: "correction", corrects: e.id } });
+    this.step("acl_t_correction", { ref: String(e.no) }, true, null);
+    return aclYes(id);
+  }
+  /** Archives a journal that is finished with; it stays in every report and can still be opened. */
+  archiveJournal(entryId: string, by: string): Result {
+    const e = this.entries.find((x) => x.id === entryId), st = this.stateOf(entryId);
+    if (!e || !st || !mayMove(st, "archived")) return aclNo("acl_why_state");
+    e.state = "archived"; (e.hist ??= []).push({ state: "archived", by, at: this.now() });
+    this.step("acl_t_archived", { ref: String(e.no) }, true, e.id);
+    return aclYes(e.id);
   }
   private amountProblem(n: number): string | null { return !aclWhole(n) || n <= 0 ? "acl_why_amount" : null; }
   /** Why lines on a customer or supplier account cannot post without naming whose they are, or null. */
@@ -455,13 +566,15 @@ export class LiveBooks {
     else {
       if (p.kind === "asset_review") { r = this.applyReview(p, who); if (r.ok) this.pending = this.pending.filter((x) => x.id !== id); this.step(r.ok ? "acl_t_approved" : "acl_t_refused", { ref: p.ref || this.adjWord(p), why: r.why ?? "" }, r.ok, null); return r; }
       const kind = p.kind === "reversal" ? "reversal" : p.kind === "opening_balance" ? "opening" : p.kind === "asset_in" ? "asset_in" : p.kind === "impairment" ? "impairment" : p.adj ? `adj_${p.adj}` : p.asset ? "disposal" : p.src === "returned" ? "returned" : p.src === "bank" ? "bank" : "journal";
+      if (p.kind === "correction") return this.approveCorrection(p, who);
       if (p.adj === "depreciation" && p.am?.some((m) => { const a = this.assets.find((x) => x.id === m.id); return !a || a.disposed; })) return this.fail("acl_t_approved", "acl_why_state");
-      r = this.post(kind, p.date, p.kind === "reversal" ? "" : p.ref, p.lines, p.by, who, p.kind === "reversal" ? p.ref : null, p.party ?? "", "", p.lp ?? [], { ...(p.inv ? { inv: p.inv } : {}), ...(p.am ? { am: p.am } : {}) });
+      r = this.post(kind, p.date, p.kind === "reversal" ? "" : p.ref, p.lines, p.by, who, p.kind === "reversal" ? p.ref : null, p.party ?? "", "", p.lp ?? [], { ...(p.inv ? { inv: p.inv } : {}), ...(p.am ? { am: p.am } : {}), env: this.approvedEnv(p, who) });
       if (r.ok && p.assetsIn) for (const a of p.assetsIn) this.assets.push(a);
       if (r.ok && p.kind === "impairment") this.applyImpairment(p);
       if (r.ok && p.bankLine) { const l = this.bank.find((x) => x.id === p.bankLine); if (l) l.matched = [r.id!]; }
       if (r.ok && p.returnOf) { const e = this.entries.find((x) => x.id === p.returnOf); if (e) e.returned = p.bankLine ?? r.id!; }
-      if (r.ok && p.kind === "reversal") { const e = this.entries.find((x) => x.id === p.ref); if (e) e.reversedBy = r.id; }
+      if (r.ok && p.kind === "reversal") { const e = this.entries.find((x) => x.id === p.ref); if (e) { e.reversedBy = r.id; e.state = "reversed"; (e.hist ??= []).push({ state: "reversed", by: who, at: this.now() }); } }
+      if (r.ok && p.draft) { const d = this.drafts.find((x) => x.id === p.draft); if (d) { d.state = "posted"; d.entry = r.id; d.pending = null; d.hist.push({ state: "approved", by: who, at: this.now() }, { state: "posted", by: who, at: this.now() }); } }
       if (r.ok && p.adj === "accrual") this.post("adj_accrual_back", reversalDate(p.date), p.ref, p.lines.map(([a, d, c]) => [a, c, d] as Line), p.by, who);
       if (r.ok && p.adj === "depreciation") for (const m of p.am ?? []) { const a = this.assets.find((x) => x.id === m.id); if (a) { a.so_far += m.dep ?? 0; a.anchor.done += m.dep ?? 0; if (p.upto && p.upto > a.depTo) a.depTo = p.upto; } }
       if (r.ok && p.asset && p.kind === "write_off") { const a = this.assets.find((x) => x.id === p.asset); if (a) { a.so_far = 0; a.imp = 0; a.disposed = true; a.disposedOn = p.date; } }
@@ -470,6 +583,28 @@ export class LiveBooks {
     if (r.ok) this.pending = this.pending.filter((x) => x.id !== id);
     this.step(r.ok ? "acl_t_approved" : "acl_t_refused", { ref: p.kind === "reversal" ? this.noOf(p.ref) : p.ref || this.adjWord(p), why: r.why ?? "" }, r.ok, r.ok && p.kind !== "lock_date_change" ? r.id : null);
     return r;
+  }
+  /** The enterprise details a waiting item posts with: its own, plus the draft's history and the approval. */
+  private approvedEnv(p: Pending, who: string): PostEnv {
+    const d = p.draft ? this.drafts.find((x) => x.id === p.draft) : undefined;
+    return { ...(p.env ?? {}), hist: [...(d?.hist ?? [{ state: "submitted" as GlState, by: p.by, at: this.now() }]), { state: "approved", by: who, at: this.now() }] };
+  }
+  /** A correction posts the reversal and the right journal together, or neither. */
+  private approveCorrection(p: Pending, who: string): Result {
+    const e = this.entries.find((x) => x.id === p.ref);
+    if (!e || e.reversedBy || (e.state && e.state !== "posted")) return this.fail("acl_t_approved", "acl_why_state");
+    const fix = p.correction ?? [];
+    const bad = this.linesProblem(fix) ?? (mayPost(p.date, this.lock) ? null : "acl_why_locked");
+    if (bad) return this.fail("acl_t_approved", bad);
+    const env = this.approvedEnv(p, who);
+    const r1 = this.post("reversal", p.date, "", p.lines, p.by, who, e.id, e.party, "", e.lp ? e.lp.map((x) => x) : [], { env: { ...env, src: "reversal" } });
+    if (!r1.ok) return this.fail("acl_t_approved", r1.why ?? "acl_why_state");
+    const r2 = this.post("correction", p.date, e.ref, fix, p.by, who, null, e.party, "", [], { env });
+    if (!r2.ok) { this.entries = this.entries.filter((x) => x.id !== r1.id); return this.fail("acl_t_approved", r2.why ?? "acl_why_state"); }   // all or nothing
+    e.reversedBy = r1.id; e.state = "corrected"; (e.hist ??= []).push({ state: "corrected", by: who, at: this.now() });
+    this.pending = this.pending.filter((x) => x.id !== p.id);
+    this.step("acl_t_approved", { ref: String(e.no) }, true, r2.id);
+    return r2;
   }
   /** Approves several waiting items at once: each is still checked on its own and never by the person who prepared it. */
   approveMany(ids: readonly string[], who: string): { done: number; refused: { id: string; why: string }[] } {
@@ -1132,8 +1267,8 @@ export class LiveBooks {
   // ---- kept for good: the books as one versioned record --------------------------------------------------------------------
   /** Everything these books hold, as plain data (amounts stay whole minor units). */
   snapshot(): string {
-    const { entries, pending, bills, claims, bank, own, assets, trail, lock, seq, windows, links, recordDirect, recs, docs, work, suppliers, orders, goodsIn, runs, toleranceBp, standardTerms, disputes, risks, eclAdj, eclRatesBp } = this as unknown as Record<string, unknown>;
-    return JSON.stringify({ v: 1, entries, pending, bills, claims, bank, own, assets, trail, lock, seq, windows, links, recordDirect, recs, docs, work, suppliers, orders, goodsIn, runs, toleranceBp, standardTerms, disputes, risks, eclAdj, eclRatesBp });
+    const { entries, pending, bills, claims, bank, own, assets, trail, lock, seq, windows, links, recordDirect, recs, docs, work, suppliers, orders, goodsIn, runs, toleranceBp, standardTerms, disputes, risks, eclAdj, eclRatesBp, drafts } = this as unknown as Record<string, unknown>;
+    return JSON.stringify({ v: 1, gl: this.gl.toJSON(), drafts, entries, pending, bills, claims, bank, own, assets, trail, lock, seq, windows, links, recordDirect, recs, docs, work, suppliers, orders, goodsIn, runs, toleranceBp, standardTerms, disputes, risks, eclAdj, eclRatesBp });
   }
   /** Books restored from a snapshot; anything that is not one gives empty books (never half of one). */
   static restore(people: readonly Person[], text: string | null): LiveBooks {
@@ -1141,7 +1276,8 @@ export class LiveBooks {
     try {
       const d = text ? JSON.parse(text) as Record<string, unknown> : null;
       if (!d || d["v"] !== 1 || !Array.isArray(d["entries"])) return L;
-      for (const k of ["entries", "pending", "bills", "claims", "bank", "own", "assets", "trail", "recs", "links", "work", "suppliers", "orders", "goodsIn", "runs", "disputes", "eclAdj"]) if (Array.isArray(d[k])) (L as unknown as Record<string, unknown>)[k] = d[k];
+      for (const k of ["entries", "pending", "bills", "claims", "bank", "own", "assets", "trail", "recs", "links", "work", "suppliers", "orders", "goodsIn", "runs", "disputes", "eclAdj", "drafts"]) if (Array.isArray(d[k])) (L as unknown as Record<string, unknown>)[k] = d[k];
+      if (d["gl"] && typeof d["gl"] === "object") L.gl.load(d["gl"] as Record<string, unknown>);
       if (d["risks"] && typeof d["risks"] === "object") L.risks = d["risks"] as Record<string, Risk>;
       if (Array.isArray(d["eclRatesBp"]) && (d["eclRatesBp"] as unknown[]).length === L.eclRatesBp.length && (d["eclRatesBp"] as unknown[]).every(aclWhole)) L.eclRatesBp = d["eclRatesBp"] as number[];
       // assets kept before the register had IDs and schedules get them now, from what they hold
@@ -1158,22 +1294,25 @@ export class LiveBooks {
   }
 
   // ---- results ------------------------------------------------------------------------------------------------------------
+  /** The ledger reports read (GL-001): null is the leading view, where a journal for another principle only is left out. */
+  readLedger: string | null = null;
+  inLedger = (e: Posted): boolean => { const l = this.readLedger ?? this.gl.ledgers.find((x) => x.leading)?.id ?? "L1"; return !e.ledgers?.length || e.ledgers.includes(l); };
   private typeOf(code: string): string { return this.chart()[code]?.type ?? ""; }
   /** Balance of an account as the reader expects it: assets and costs debit side, the rest credit side. */
   balance(code: string): number {
     const t = this.typeOf(code), debitSide = t === "asset" || t === "expense";
-    return this.entries.reduce((s, e) => s + e.lines.filter(([a]) => a === code).reduce((x, [, d, c]) => x + (debitSide ? d - c : c - d), 0), 0);
+    return this.entries.filter(this.inLedger).reduce((s, e) => s + e.lines.filter(([a]) => a === code).reduce((x, [, d, c]) => x + (debitSide ? d - c : c - d), 0), 0);
   }
   /** Trial balance of the chart's accounts (own accounts add into their parent). */
   tb(upTo?: string): Record<string, number> {
     const parentOf = (a: string): string => this.own.find((o) => o.code === a)?.parent ?? a;
-    const es = this.entries.filter((e) => !upTo || e.date <= upTo).map((e) => ({ lines: e.lines.map(([a, d, c]) => [parentOf(a), d, c] as Line) }));
+    const es = this.entries.filter((e) => (!upTo || e.date <= upTo) && this.inLedger(e)).map((e) => ({ lines: e.lines.map(([a, d, c]) => [parentOf(a), d, c] as Line) }));
     return trialBalance(CHART as Record<string, Account>, es);
   }
   report(upTo?: string) { return statements(CHART as Record<string, Account>, this.tb(upTo)); }
   /** Trial balance of every account as entered (own accounts kept apart), optionally only some entries. */
   rawTb(upTo?: string, keep: (e: Posted) => boolean = () => true): Record<string, number> {
-    return trialBalance(this.chart(), this.entries.filter((e) => (!upTo || e.date <= upTo) && keep(e)));
+    return trialBalance(this.chart(), this.entries.filter((e) => (!upTo || e.date <= upTo) && keep(e) && this.inLedger(e)));
   }
   /** The extended trial balance: each account before the period-end adjustments, the adjustments, and the final balance. */
   etb(upTo?: string): { code: string; before: number; adjust: number; final: number }[] {
