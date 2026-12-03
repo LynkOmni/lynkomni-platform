@@ -409,6 +409,8 @@ html { font-size: 100%; }
 .lkb-space { flex: 4 1 0; max-inline-size: none; font-size: 14px; }
 .lkb-done { flex: 1.6 1 0; max-inline-size: 96px; background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); font-size: 14px; }
 .lkb-note { margin: 0 6px; color: var(--text-secondary); font-size: 12px; overflow-wrap: anywhere; }
+/* ten keys fit across the screen */
+.lkb .lkb-k { min-width: 0 !important; min-inline-size: 0 !important; }
 
 /* The LynkOmni footer (blueprint section 26): the main footer on websites and web apps, the one-line short footer inside
    apps. Design tokens only; logical properties so right-to-left mirrors; text wraps in every language. */
@@ -782,8 +784,9 @@ html { font-size: 100%; }
 .idcn select { min-block-size: var(--touch-target); inline-size: 100%; } .plabel { font-weight: 600; margin: 0; }
 .sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .rating, .scale { border: 1px solid var(--border-subtle); border-radius: var(--radius-control); padding: 10px; min-inline-size: 0; margin: 0; }
-.rates { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 6px; }
-.rate { display: grid; justify-items: center; gap: 2px; min-block-size: var(--touch-target); padding: 6px 4px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); overflow-wrap: anywhere; min-inline-size: 0; }
+.rates { display: flex; flex-wrap: wrap; gap: 6px; }
+.rates > .rate { flex: 1 1 80px; min-inline-size: min(min-content, 100%); max-inline-size: 100%; } .rate > span { min-inline-size: 0; max-inline-size: 100%; }
+.rate { display: grid; justify-items: center; gap: 2px; min-block-size: var(--touch-target); padding: 6px 4px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); overflow-wrap: break-word; hyphens: auto; min-inline-size: 0; }
 .rate .face { display: grid; place-items: center; inline-size: 1.75rem; block-size: 1.75rem; border-radius: 50%; border: 2px solid var(--border-strong); font-weight: 700; font-variant-numeric: var(--font-feature-tabular); } .rate.on, .score.on { border: 2px solid var(--brand-primary); background: var(--brand-subtle); } .rate.on .face { border-color: var(--brand-primary); }
 .scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 4px; }
 .score { min-block-size: var(--touch-target); border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font-variant-numeric: var(--font-feature-tabular); }
@@ -799,8 +802,9 @@ html { font-size: 100%; }
 .ph-choice:disabled { opacity: .55; cursor: not-allowed; }
 .ph-toggle { display: flex; gap: 8px; align-items: center; justify-content: space-between; inline-size: 100%; min-block-size: var(--touch-target); padding: 8px 10px; margin: 6px 0; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; text-align: start; overflow-wrap: anywhere; cursor: pointer; }
 .ph-toggle[aria-pressed="true"] { border-color: var(--brand-primary); background: var(--brand-subtle); }
+.ph-toggle > span { flex: 1 1 auto; min-inline-size: 0; text-align: start; } .ph-toggle > strong { flex: none; }
 .ph-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; min-inline-size: 0; }
-.ph-row > button { flex: 1 1 auto; min-block-size: var(--touch-target); min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; white-space: normal; }
+.ph-row > button { flex: 1 1 auto; min-block-size: var(--touch-target); min-inline-size: 0; max-inline-size: 100%; overflow-wrap: break-word; white-space: normal; }
 .ph-code { background: var(--bg-subtle); border-radius: var(--radius-small); padding: 8px 10px; margin: 8px 0; overflow-wrap: anywhere; }
 .ph-code strong { font-family: var(--font-heading); font-size: var(--text-20); letter-spacing: .08em; font-variant-numeric: var(--font-feature-tabular); }
 .ph-door { display: grid; gap: 10px; justify-items: center; text-align: center; padding: 12px 8px; min-inline-size: 0; }
@@ -933,7 +937,7 @@ html { font-size: 100%; }
 .dk-whorow > span { display: inline-flex; align-items: center; gap: 6px; min-inline-size: 0; overflow-wrap: anywhere; }
 /* Whose PIN the lock asks for: one button on one line that picks another person (ts/src/devicekit.ts lockWhoButton). */
 .dk-whobtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; max-inline-size: 100%; min-block-size: var(--touch-target); padding-inline: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
-.dk-whobtn > span { min-inline-size: 0; overflow-wrap: anywhere; text-align: center; }
+.dk-whobtn > span { min-inline-size: 0; overflow-wrap: break-word; text-align: center; }
 .dk-whobtn .ic { inline-size: 16px; block-size: 16px; display: inline-flex; flex: none; }
 .dk-whobtn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .dk-who .ic, .dk-whorow .ic, .dk-link .ic { inline-size: 16px; block-size: 16px; display: inline-flex; flex: none; }

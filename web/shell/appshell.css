@@ -3,8 +3,9 @@
 .ash-bottom[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ash-plus .ic { width: 22px; height: 22px; }
 /* the two-level side bar on a computer: a slim first column, then the open service's menu */
-.ash-first { flex: none; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; width: 92px; padding: 10px 6px; border-inline-end: 1px solid var(--border-subtle); background: var(--bg-surface); overflow-y: auto; }
+.ash-first { flex: none; display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; width: 92px; padding: 10px 6px; border-inline-end: 1px solid var(--border-subtle); background: var(--bg-surface); overflow-y: auto; }
 .ash-first .ash-top, .ash-first .ash-bottomgroup { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ash-first .ash-bottomgroup { padding-block-start: 8px; border-block-start: 1px solid var(--border-subtle); }
 .ash-first button { min-height: 44px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--text-secondary); font: 600 11px/1.25 var(--font-body); cursor: pointer; min-width: 0; max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
 .ash-first button > span:not(.ic) { max-width: 100%; overflow-wrap: anywhere; }   /* a long word in a narrow column breaks inside it, never past its edge */
 .ash-first button[aria-current="page"] { color: var(--brand-ink); background: var(--bg-subtle); }

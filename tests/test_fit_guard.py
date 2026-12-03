@@ -331,6 +331,26 @@ CUT = r"""() => {
   return [...out];
 }"""
 
+# A button never breaks inside a word (owner report 2026-12-02: "Choose" stood one letter per line beside a long row).
+WORDS = r"""() => {
+  const out = new Set();
+  const roots = [...document.querySelectorAll('#screen, #display, #cscreen, #till, #screenA, #screenB, .lscreen')].filter((r) => r.getClientRects().length);
+  for (const root of roots) for (const b of root.querySelectorAll('button, a.button, [role="button"]')) {
+    if (!b.getClientRects().length || b.closest('.ash-first, [aria-hidden="true"]')) continue;
+    const walk = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      const re = /\S+/g; let m;
+      while ((m = re.exec(n.data))) {
+        if (m[0].length < 2) continue;
+        const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+        const tops = new Set([...r.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top)));
+        if (tops.size > 1) out.add('word broken inside a button: ' + m[0].slice(0, 20));
+      }
+    }
+  }
+  return [...out];
+}"""
+
 # Every icon has a size (same report: an unsized icon filled the PIN key and the staff list). An icon in a button, row or line
 # is never taller than twice the text beside it (at least 40 px); pictures of empty states and illustrations are not icons.
 ICONS = r"""() => {
@@ -424,10 +444,10 @@ class FitGuard(unittest.TestCase):
     def check(self, pg, where, found):
         pg.mouse.move(0, 0)            # a hovered item is not part of the layout
         pg.evaluate(SETTLE)
-        bad = list(pg.evaluate(MENUS)) + list(pg.evaluate(DIALOGS)) + list(pg.evaluate(INPUT)) + list(pg.evaluate(CROWD)) + list(pg.evaluate(SPACE)) + list(pg.evaluate(AREAS)) + list(pg.evaluate(CLIP)) + list(pg.evaluate(CUT)) + list(pg.evaluate(ICONS))
+        bad = list(pg.evaluate(MENUS)) + list(pg.evaluate(DIALOGS)) + list(pg.evaluate(INPUT)) + list(pg.evaluate(CROWD)) + list(pg.evaluate(SPACE)) + list(pg.evaluate(AREAS)) + list(pg.evaluate(CLIP)) + list(pg.evaluate(CUT)) + list(pg.evaluate(ICONS)) + list(pg.evaluate(WORDS))
         if bad:                               # look again after a moment: only what stays on screen counts
             pg.wait_for_timeout(400); pg.evaluate(SETTLE)
-            bad = list(pg.evaluate(MENUS)) + list(pg.evaluate(DIALOGS)) + list(pg.evaluate(INPUT)) + list(pg.evaluate(CROWD)) + list(pg.evaluate(SPACE)) + list(pg.evaluate(AREAS)) + list(pg.evaluate(CLIP)) + list(pg.evaluate(CUT)) + list(pg.evaluate(ICONS))
+            bad = list(pg.evaluate(MENUS)) + list(pg.evaluate(DIALOGS)) + list(pg.evaluate(INPUT)) + list(pg.evaluate(CROWD)) + list(pg.evaluate(SPACE)) + list(pg.evaluate(AREAS)) + list(pg.evaluate(CLIP)) + list(pg.evaluate(CUT)) + list(pg.evaluate(ICONS)) + list(pg.evaluate(WORDS))
         if bad:
             found[where] = bad
 
@@ -558,10 +578,10 @@ class FitGuard(unittest.TestCase):
                     pg.mouse.move(0, 0)
                     pg.evaluate("scrollTo(0, 0)")   # the device screen as a person sees it, not scrolled off by a long review panel (v0.150.0)
                     pg.evaluate(SETTLE)
-                    bad = pg.evaluate(RAW) + pg.evaluate(NAMES) + pg.evaluate(CROWD) + pg.evaluate(AREAS) + pg.evaluate(EDGE) + pg.evaluate(CLIP) + pg.evaluate(CUT) + pg.evaluate(ICONS)
+                    bad = pg.evaluate(RAW) + pg.evaluate(NAMES) + pg.evaluate(CROWD) + pg.evaluate(AREAS) + pg.evaluate(EDGE) + pg.evaluate(CLIP) + pg.evaluate(CUT) + pg.evaluate(ICONS) + pg.evaluate(WORDS)
                     if bad:                   # look again after a moment: only what stays on screen counts
                         pg.wait_for_timeout(400); pg.evaluate(SETTLE)
-                        bad = pg.evaluate(RAW) + pg.evaluate(NAMES) + pg.evaluate(CROWD) + pg.evaluate(AREAS) + pg.evaluate(EDGE) + pg.evaluate(CLIP) + pg.evaluate(CUT) + pg.evaluate(ICONS)
+                        bad = pg.evaluate(RAW) + pg.evaluate(NAMES) + pg.evaluate(CROWD) + pg.evaluate(AREAS) + pg.evaluate(EDGE) + pg.evaluate(CLIP) + pg.evaluate(CUT) + pg.evaluate(ICONS) + pg.evaluate(WORDS)
                     if bad:
                         found.setdefault(emu, {})[where] = bad
                 look("start")
