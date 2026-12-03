@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "530abc0965ca639324696100ae07f68efe21e279d7db718b84e6b09f5f640ea4",
+ "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
  "texts": {
   "wy_activity_title": "Aktywność zabezpieczeń",
   "wy_add_contact": "Dodaj osobę",
@@ -214,7 +214,7 @@
   "wy_pw_wait": "Zbyt wiele błędnych prób. Odczekaj {n} minut, a potem spróbuj ponownie.",
   "wy_pw_wrong": "To hasło jest nieprawidłowe.",
   "wy_qr_note": "Otwórz LynkOmni na zalogowanym telefonie i zeskanuj ten kod. Działa raz i wygasa po 2 minutach.",
-  "wy_recover_lead": "LynkOmni nie ma haseł. Powiedz, co się stało, a pokażemy Twoje sposoby powrotu.",
+  "wy_recover_lead": "Powiedz, co się stało, a pokażemy Twoje sposoby powrotu.",
   "wy_recover_title": "Nie możesz się zalogować?",
   "wy_recovered": "Odzyskano dostęp.",
   "wy_recovery_code": "Kod odzyskiwania",

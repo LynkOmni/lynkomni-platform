@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "530abc0965ca639324696100ae07f68efe21e279d7db718b84e6b09f5f640ea4",
+ "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
  "texts": {
   "wy_activity_title": "보안 활동",
   "wy_add_contact": "사람 추가",
@@ -214,7 +214,7 @@
   "wy_pw_wait": "잘못된 시도가 너무 많습니다. {n}분 기다린 뒤 다시 시도하세요.",
   "wy_pw_wrong": "비밀번호가 올바르지 않습니다.",
   "wy_qr_note": "로그인된 휴대폰에서 LynkOmni를 열고 이 코드를 스캔하세요. 한 번만 쓸 수 있고 2분 뒤 만료됩니다.",
-  "wy_recover_lead": "LynkOmni에는 비밀번호가 없습니다. 무슨 일인지 알려 주시면 쓸 수 있는 복귀 방법을 보여 드립니다.",
+  "wy_recover_lead": "무슨 일인지 알려 주시면 쓸 수 있는 복귀 방법을 보여 드립니다.",
   "wy_recover_title": "로그인할 수 없나요?",
   "wy_recovered": "다시 들어왔습니다.",
   "wy_recovery_code": "복구 코드",

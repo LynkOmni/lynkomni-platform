@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "530abc0965ca639324696100ae07f68efe21e279d7db718b84e6b09f5f640ea4",
+ "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
  "texts": {
   "wy_activity_title": "Ayyukan tsaro",
   "wy_add_contact": "Ƙara mutum",
@@ -214,7 +214,7 @@
   "wy_pw_wait": "Ƙoƙarin kuskure ya yi yawa. Jira mintuna {n}, sannan ka sake gwadawa.",
   "wy_pw_wrong": "Wannan kalmar sirri ba daidai ba ce.",
   "wy_qr_note": "Buɗe LynkOmni a wayarka da ka riga ka shiga ka duba wannan lambar. Tana aiki sau ɗaya kuma tana ƙarewa bayan minti 2.",
-  "wy_recover_lead": "LynkOmni ba ta da kalmomin sirri. Faɗa mana matsalar za mu nuna maka hanyoyin dawowa da kake da su.",
+  "wy_recover_lead": "Faɗa mana matsalar za mu nuna maka hanyoyin dawowa da kake da su.",
   "wy_recover_title": "Ba za ka iya shiga ba?",
   "wy_recovered": "Ka dawo cikin asusu.",
   "wy_recovery_code": "Lambar dawo da asusu",

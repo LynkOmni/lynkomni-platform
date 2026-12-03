@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "530abc0965ca639324696100ae07f68efe21e279d7db718b84e6b09f5f640ea4",
+ "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
  "texts": {
   "wy_activity_title": "Hoạt động bảo mật",
   "wy_add_contact": "Thêm người",
@@ -214,7 +214,7 @@
   "wy_pw_wait": "Quá nhiều lần thử sai. Hãy đợi {n} phút rồi thử lại.",
   "wy_pw_wrong": "Mật khẩu đó không đúng.",
   "wy_qr_note": "Mở LynkOmni trên điện thoại đã đăng nhập và quét mã này. Mã dùng được một lần và hết hạn sau 2 phút.",
-  "wy_recover_lead": "LynkOmni không dùng mật khẩu. Hãy cho chúng tôi biết vấn đề và chúng tôi sẽ cho bạn thấy các cách quay lại mà bạn có.",
+  "wy_recover_lead": "Hãy cho chúng tôi biết vấn đề và chúng tôi sẽ cho bạn thấy các cách quay lại mà bạn có.",
   "wy_recover_title": "Không đăng nhập được?",
   "wy_recovered": "Bạn đã vào lại được.",
   "wy_recovery_code": "Mã khôi phục",

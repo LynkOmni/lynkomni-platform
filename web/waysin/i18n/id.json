@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "530abc0965ca639324696100ae07f68efe21e279d7db718b84e6b09f5f640ea4",
+ "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
  "texts": {
   "wy_activity_title": "Aktivitas keamanan",
   "wy_add_contact": "Tambahkan orang",
@@ -214,7 +214,7 @@
   "wy_pw_wait": "Terlalu banyak percobaan salah. Tunggu {n} menit, lalu coba lagi.",
   "wy_pw_wrong": "Kata sandi itu salah.",
   "wy_qr_note": "Buka LynkOmni di ponsel Anda yang sudah masuk dan pindai kode ini. Kode berfungsi sekali dan habis dalam 2 menit.",
-  "wy_recover_lead": "LynkOmni tidak memakai kata sandi. Beri tahu kami masalahnya dan kami tunjukkan cara kembali yang Anda punya.",
+  "wy_recover_lead": "Beri tahu kami masalahnya dan kami tunjukkan cara kembali yang Anda punya.",
   "wy_recover_title": "Tidak bisa masuk?",
   "wy_recovered": "Anda sudah bisa masuk lagi.",
   "wy_recovery_code": "Kode pemulihan",

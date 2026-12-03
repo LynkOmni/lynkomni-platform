@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "530abc0965ca639324696100ae07f68efe21e279d7db718b84e6b09f5f640ea4",
+ "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
  "texts": {
   "wy_activity_title": "የደህንነት እንቅስቃሴ",
   "wy_add_contact": "ሰው ያክሉ",
@@ -214,7 +214,7 @@
   "wy_pw_wait": "በጣም ብዙ የተሳሳቱ ሙከራዎች። {n} ደቂቃ ይጠብቁ፣ ከዚያ እንደገና ይሞክሩ።",
   "wy_pw_wrong": "ያ የይለፍ ቃል ትክክል አይደለም።",
   "wy_qr_note": "በገቡበት ስልክ LynkOmni ን ይክፈቱ እና ይህን ኮድ ይቃኙ። አንድ ጊዜ ይሠራል እና በ 2 ደቂቃ ውስጥ ጊዜው ያልፋል።",
-  "wy_recover_lead": "LynkOmni የይለፍ ቃል የለውም። ችግሩን ይንገሩን እና ያሉዎትን የመመለሻ መንገዶች እናሳይዎታለን።",
+  "wy_recover_lead": "ችግሩን ይንገሩን እና ያሉዎትን የመመለሻ መንገዶች እናሳይዎታለን።",
   "wy_recover_title": "መግባት አልቻሉም?",
   "wy_recovered": "ተመልሰው ገብተዋል።",
   "wy_recovery_code": "የመመለሻ ኮድ",

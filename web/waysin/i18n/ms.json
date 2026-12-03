@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "530abc0965ca639324696100ae07f68efe21e279d7db718b84e6b09f5f640ea4",
+ "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
  "texts": {
   "wy_activity_title": "Aktiviti keselamatan",
   "wy_add_contact": "Tambah orang",
@@ -214,7 +214,7 @@
   "wy_pw_wait": "Terlalu banyak cubaan salah. Tunggu {n} minit, kemudian cuba lagi.",
   "wy_pw_wrong": "Kata laluan itu salah.",
   "wy_qr_note": "Buka LynkOmni pada telefon anda yang sudah log masuk dan imbas kod ini. Kod berfungsi sekali dan tamat dalam 2 minit.",
-  "wy_recover_lead": "LynkOmni tidak menggunakan kata laluan. Beritahu kami masalahnya dan kami tunjukkan cara kembali yang anda ada.",
+  "wy_recover_lead": "Beritahu kami masalahnya dan kami tunjukkan cara kembali yang anda ada.",
   "wy_recover_title": "Tidak dapat log masuk?",
   "wy_recovered": "Anda sudah boleh masuk semula.",
   "wy_recovery_code": "Kod pemulihan",

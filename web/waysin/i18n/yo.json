@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "530abc0965ca639324696100ae07f68efe21e279d7db718b84e6b09f5f640ea4",
+ "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
  "texts": {
   "wy_activity_title": "Ìṣẹ̀lẹ̀ ààbò",
   "wy_add_contact": "Fi ènìyàn kún un",
@@ -214,7 +214,7 @@
   "wy_pw_wait": "Ìgbìyànjú àṣìṣe ti pọ̀ jù. Dúró fún ìṣẹ́jú {n}, lẹ́yìn náà gbìyànjú lẹ́ẹ̀kan sí i.",
   "wy_pw_wrong": "Ọ̀rọ̀ aṣínà yẹn kò tọ́.",
   "wy_qr_note": "Ṣí LynkOmni lórí fóònù rẹ tí o ti wọlé kí o sì ya kóòdù yìí. Ó ń ṣiṣẹ́ lẹ́ẹ̀kan, ó sì máa parí lẹ́yìn ìṣẹ́jú 2.",
-  "wy_recover_lead": "LynkOmni kò ní ọ̀rọ̀ aṣínà. Sọ ìṣòro náà fún wa a ó sì fi àwọn ọ̀nà ìpadàbọ̀ tí o ní hàn ọ́.",
+  "wy_recover_lead": "Sọ ìṣòro náà fún wa a ó sì fi àwọn ọ̀nà ìpadàbọ̀ tí o ní hàn ọ́.",
   "wy_recover_title": "O kò lè wọlé?",
   "wy_recovered": "O ti padà wọlé.",
   "wy_recovery_code": "Kóòdù ìmúpadà",

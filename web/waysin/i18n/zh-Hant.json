@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "530abc0965ca639324696100ae07f68efe21e279d7db718b84e6b09f5f640ea4",
+ "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
  "texts": {
   "wy_activity_title": "安全動態",
   "wy_add_contact": "新增聯絡人",
@@ -214,7 +214,7 @@
   "wy_pw_wait": "錯誤嘗試次數過多。請等待 {n} 分鐘後再試。",
   "wy_pw_wrong": "密碼不正確。",
   "wy_qr_note": "在已登入的手機上開啟 LynkOmni 並掃描此碼。它只能使用一次，2 分鐘後失效。",
-  "wy_recover_lead": "LynkOmni 沒有密碼。告訴我們發生什麼事，我們會顯示你可用的找回方式。",
+  "wy_recover_lead": "告訴我們發生什麼事，我們會顯示你可用的找回方式。",
   "wy_recover_title": "無法登入？",
   "wy_recovered": "你已重新進入帳戶。",
   "wy_recovery_code": "復原碼",

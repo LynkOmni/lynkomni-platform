@@ -207,7 +207,7 @@
  "wy_pw_wait": "Too many wrong tries. Wait {n} minutes, then try again.",
  "wy_pw_wrong": "That password isn't right.",
  "wy_qr_note": "Open LynkOmni on your signed-in phone and scan this code. It works once and ends in 2 minutes.",
- "wy_recover_lead": "LynkOmni has no passwords. Tell us what's wrong and we show the ways back in that you have.",
+ "wy_recover_lead": "Tell us what's wrong and we show the ways back in that you have.",
  "wy_recover_title": "Can't sign in?",
  "wy_recovered": "You are back in.",
  "wy_recovery_code": "Recovery code",

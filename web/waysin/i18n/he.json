@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "530abc0965ca639324696100ae07f68efe21e279d7db718b84e6b09f5f640ea4",
+ "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
  "texts": {
   "wy_activity_title": "פעילות אבטחה",
   "wy_add_contact": "הוספת אדם",
@@ -214,7 +214,7 @@
   "wy_pw_wait": "יותר מדי ניסיונות שגויים. המתינו {n} דקות ונסו שוב.",
   "wy_pw_wrong": "הסיסמה הזו שגויה.",
   "wy_qr_note": "פתחו את LynkOmni בטלפון שכבר מחובר וסרקו את הקוד. הוא פועל פעם אחת ופג אחרי 2 דקות.",
-  "wy_recover_lead": "ב LynkOmni אין סיסמאות. ספרו לנו מה קרה ונראה לכם את הדרכים שלכם לחזור.",
+  "wy_recover_lead": "ספרו לנו מה קרה ונראה לכם את הדרכים שלכם לחזור.",
   "wy_recover_title": "לא מצליחים להיכנס?",
   "wy_recovered": "חזרתם לחשבון.",
   "wy_recovery_code": "קוד שחזור",

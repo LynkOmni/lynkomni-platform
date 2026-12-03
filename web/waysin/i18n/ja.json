@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "530abc0965ca639324696100ae07f68efe21e279d7db718b84e6b09f5f640ea4",
+ "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
  "texts": {
   "wy_activity_title": "セキュリティの記録",
   "wy_add_contact": "人を追加",
@@ -214,7 +214,7 @@
   "wy_pw_wait": "間違いが多すぎます。{n} 分待ってから、もう一度お試しください。",
   "wy_pw_wrong": "パスワードが正しくありません。",
   "wy_qr_note": "サインイン済みの携帯電話で LynkOmni を開き、このコードを読み取ってください。一度だけ使え、2 分で期限が切れます。",
-  "wy_recover_lead": "LynkOmni にパスワードはありません。何が起きたか教えてください。あなたが使える戻り方を表示します。",
+  "wy_recover_lead": "何が起きたか教えてください、あなたが使える戻り方を表示します。",
   "wy_recover_title": "サインインできませんか？",
   "wy_recovered": "アカウントに戻れました。",
   "wy_recovery_code": "回復コード",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "530abc0965ca639324696100ae07f68efe21e279d7db718b84e6b09f5f640ea4",
+ "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
  "texts": {
   "wy_activity_title": "Sicherheitsaktivität",
   "wy_add_contact": "Person hinzufügen",
@@ -214,7 +214,7 @@
   "wy_pw_wait": "Zu viele falsche Versuche. Warten Sie {n} Minuten und versuchen Sie es dann erneut.",
   "wy_pw_wrong": "Dieses Passwort ist nicht richtig.",
   "wy_qr_note": "Öffnen Sie LynkOmni auf Ihrem angemeldeten Telefon und scannen Sie diesen Code. Er funktioniert einmal und läuft nach 2 Minuten ab.",
-  "wy_recover_lead": "LynkOmni hat keine Passwörter. Sagen Sie uns, was los ist, und wir zeigen Ihnen Ihre Wege zurück.",
+  "wy_recover_lead": "Sagen Sie uns, was los ist, und wir zeigen Ihnen Ihre Wege zurück.",
   "wy_recover_title": "Anmeldung klappt nicht?",
   "wy_recovered": "Sie haben wieder Zugang.",
   "wy_recovery_code": "Wiederherstellungscode",

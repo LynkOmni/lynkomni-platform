@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "530abc0965ca639324696100ae07f68efe21e279d7db718b84e6b09f5f640ea4",
+ "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
  "texts": {
   "wy_activity_title": "Beveiligingsactiviteit",
   "wy_add_contact": "Persoon toevoegen",
@@ -214,7 +214,7 @@
   "wy_pw_wait": "Te veel verkeerde pogingen. Wacht {n} minuten en probeer het dan opnieuw.",
   "wy_pw_wrong": "Dat wachtwoord klopt niet.",
   "wy_qr_note": "Open LynkOmni op je ingelogde telefoon en scan deze code. Hij werkt één keer en verloopt na 2 minuten.",
-  "wy_recover_lead": "LynkOmni heeft geen wachtwoorden. Vertel ons wat er mis is en we tonen de manieren om terug te komen die jij hebt.",
+  "wy_recover_lead": "Vertel ons wat er mis is en we tonen de manieren om terug te komen die jij hebt.",
   "wy_recover_title": "Lukt inloggen niet?",
   "wy_recovered": "Je hebt weer toegang.",
   "wy_recovery_code": "Herstelcode",

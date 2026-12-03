@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "530abc0965ca639324696100ae07f68efe21e279d7db718b84e6b09f5f640ea4",
+ "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
  "texts": {
   "wy_activity_title": "Shughuli za usalama",
   "wy_add_contact": "Ongeza mtu",
@@ -214,7 +214,7 @@
   "wy_pw_wait": "Majaribio mengi mno yasiyo sahihi. Subiri dakika {n}, kisha ujaribu tena.",
   "wy_pw_wrong": "Nenosiri hilo si sahihi.",
   "wy_qr_note": "Fungua LynkOmni kwenye simu yako iliyoingia na uchanganue msimbo huu. Unafanya kazi mara moja na unaisha baada ya dakika 2.",
-  "wy_recover_lead": "LynkOmni haina manenosiri. Tuambie tatizo na tutakuonyesha njia za kurudi ulizonazo.",
+  "wy_recover_lead": "Tuambie tatizo na tutakuonyesha njia za kurudi ulizonazo.",
   "wy_recover_title": "Huwezi kuingia?",
   "wy_recovered": "Umerudi ndani.",
   "wy_recovery_code": "Msimbo wa kurejesha",
