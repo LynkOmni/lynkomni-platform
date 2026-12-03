@@ -829,6 +829,54 @@ export class LiveBooks {
     this.step(r.ok ? "acl_t_credit_note" : "acl_t_refused", { amount: total, no: it!.no, why: r.why ?? o.reason }, r.ok, r.id);
     return r;
   }
+  // ---- documents from LynkInv and LynkStock (order to cash, enterprise step 3) ---------------------------------------------------
+  /** An invoice made by LynkInv from delivered goods: several sales lines and several taxes, owed by the payer as one open item
+   *  numbered by the invoice. An invoice number posts once. */
+  invoiceFromSales(o: { date: string; customer: string; due: string; no: string; income: readonly [string, number][]; taxes: readonly [string, number][]; by: string }): Result {
+    const customer = o.customer.trim(), net = o.income.reduce((s, [, n]) => s + n, 0), tax = o.taxes.reduce((s, [, n]) => s + n, 0);
+    const bad = (customer ? null : "acl_why_customer") ?? (o.no.trim() ? null : "acl_why_ref") ?? this.amountProblem(net + tax)
+      ?? (o.income.concat(o.taxes).some(([a, n]) => !this.isAccount(a) || !aclWhole(n) || n < 0) ? "acl_why_account" : null)
+      ?? (this.entries.some((e) => e.kind === "sales_invoice" && e.ref === o.no.trim()) ? "acl_why_twice" : null)
+      ?? (!aclDateOk(o.due) || o.due < o.date ? "acl_why_date" : null);
+    if (bad) return this.fail("acl_t_sale", bad);
+    const lines: Line[] = [["1100", net + tax, 0], ...o.income.filter(([, n]) => n).map(([a, n]) => [a, 0, n] as Line), ...o.taxes.filter(([, n]) => n).map(([a, n]) => [a, 0, n] as Line)];
+    const r = this.post("sales_invoice", o.date, o.no.trim(), lines, o.by, null, null, customer, o.due);
+    this.step(r.ok ? "acl_t_sale" : "acl_t_refused", { amount: net + tax, way: "credit", why: r.why ?? "" }, r.ok, r.id);
+    return r;
+  }
+  /** Cost of goods leaving at a delivery (positive) or coming back with a good return (negative), from LynkStock; one posting per
+   *  delivery or return number. */
+  stockCost(o: { date: string; ref: string; amount: number; by: string }): Result {
+    if (!aclWhole(o.amount) || !o.amount) return aclNo("acl_why_amount");
+    if (!o.ref.trim() || this.entries.some((e) => e.kind === "stock_cost" && e.ref === o.ref.trim())) return aclNo("acl_why_twice");
+    const n = Math.abs(o.amount), lines: Line[] = o.amount > 0 ? [["5000", n, 0], ["1200", 0, n]] : [["1200", n, 0], ["5000", 0, n]];
+    return this.post("stock_cost", o.date, o.ref.trim(), lines, o.by);
+  }
+  /** Stock bought for cash or on account, from LynkStock's receipt (stock on hand against cash or what the supplier is owed). */
+  stockIn(o: { date: string; ref: string; amount: number; way: Way; supplier?: string; by: string }): Result {
+    const bad = this.amountProblem(o.amount) ?? (o.way === "credit" && !(o.supplier ?? "").trim() ? "acl_why_supplier" : null);
+    if (bad) return aclNo(bad);
+    const credit: Line = o.way === "credit" ? ["2000", 0, o.amount] : [ACC_WAY_ACCOUNT[o.way], 0, o.amount];
+    return this.post("stock_in", o.date, o.ref.trim(), [["1200", o.amount, 0], credit], o.by, null, null, o.way === "credit" ? (o.supplier ?? "").trim() : "");
+  }
+  /** A credit note from LynkInv for returned goods: the same sales and tax accounts as the invoice line, never more than is open. */
+  creditNoteFromSales(o: { date: string; customer: string; invoice: string; income: readonly [string, number][]; taxes: readonly [string, number][]; reason: string; ref: string; by: string }): Result {
+    const customer = o.customer.trim(), it = customer ? this.findItem("1100", customer, o.invoice) : null;
+    const net = o.income.reduce((s, [, n]) => s + n, 0), total = net + o.taxes.reduce((s, [, n]) => s + n, 0);
+    const bad = this.amountProblem(total) ?? (it ? null : "acl_why_no_invoice") ?? (o.reason.trim() ? null : "acl_why_reason") ?? (it && total > it.open ? "acl_why_more_than_open" : null);
+    if (bad) return this.fail("acl_t_credit_note", bad);
+    const lines: Line[] = [...o.income.filter(([, n]) => n).map(([, n]) => ["4050", n, 0] as Line), ...o.taxes.filter(([, n]) => n).map(([a, n]) => [a, n, 0] as Line), ["1100", 0, total]];
+    const r = this.post("credit_note", o.date, o.ref.trim() || it!.no, lines, o.by, null, null, customer, "", [], { alloc: [{ item: it!.item, amount: total }] });
+    this.step(r.ok ? "acl_t_credit_note" : "acl_t_refused", { amount: total, no: it!.no, why: r.why ?? o.reason }, r.ok, r.id);
+    return r;
+  }
+  /** Days sales outstanding for a period: receivables at its end times its days, over its credit sales (whole days, rounded). */
+  dso(from: string, to: string): number | null {
+    const sales = this.entries.filter((e) => e.date >= from && e.date <= to && !e.reversedBy).reduce((s, e) => s + e.lines.filter(([a]) => this.base(a) === "1100").reduce((t, [, d]) => t + d, 0), 0);
+    if (!sales) return null;
+    const days = aclDay(to) - aclDay(from) + 1, owed = this.openItems("customers", to).items.reduce((s, it) => s + it.open, 0);
+    return Math.round((owed * days) / sales);
+  }
   /** A disputed amount on a customer's invoice: kept in the gross balance, shown on its own and left out of reminders and of the
    *  provision matrix (it is assessed on its own), until it is resolved. */
   dispute(o: { customer: string; invoice: string; amount: number; reason: string; note: string; by: string }): Result {

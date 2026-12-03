@@ -458,7 +458,11 @@
    ],
    "step": 3,
    "text": "Customer credit profiles, limits, terms, billing schedules and disputes",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/saleslive.ts",
+    "marker": "  setProfile(p: Partial<Profile> & { name: string }): Res {"
+   }
   },
   {
    "id": "AR-002",
@@ -484,7 +488,11 @@
    ],
    "step": 3,
    "text": "Receipts, allocation, unapplied cash, refunds, write-offs, credit notes and payment plans",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/acclive.ts",
+    "marker": "  creditNoteFromSales(o: {"
+   }
   },
   {
    "id": "AR-004",
@@ -510,7 +518,7 @@
    ],
    "step": 3,
    "text": "Ageing, days sales outstanding, exposure and AR-to-GL reconciliation",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "AR-006",
@@ -522,7 +530,7 @@
    ],
    "step": 3,
    "text": "Expected credit loss with documented assumptions, provision matrices and forward-looking overlays",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "BNK-001",
@@ -643,7 +651,7 @@
    ],
    "step": 3,
    "text": "Effective-dated tax rates and determination: inclusive, exclusive, compound, exempt, reverse charge, place of supply",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "TAX-002",
@@ -655,7 +663,11 @@
    ],
    "step": 3,
    "text": "Tax codes mapped to accounts and return boxes; rounding and currency rules documented",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/taxlive.ts",
+    "marker": "  boxes("
+   }
   },
   {
    "id": "TAX-003",
@@ -916,7 +928,7 @@
    ],
    "step": 3,
    "text": "Customer hierarchy, ship-to, bill-to and payer, credit status and terms",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "SD-002",
@@ -928,7 +940,11 @@
    ],
    "step": 3,
    "text": "Quotes, sales orders, price lists, discounts, promotions and approvals with version history",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/saleslive.ts",
+    "marker": "  setPrice(p: PriceItem): Res {"
+   }
   },
   {
    "id": "SD-003",
@@ -941,7 +957,7 @@
    ],
    "step": 3,
    "text": "Availability check, allocation, backorders, delivery and returns without duplicate posting",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "SD-004",
@@ -2037,8 +2053,8 @@
     "TAX-001",
     "TAX-002"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_erp03.test.ts; project doc claude/lynkomni-erp03-test.md"
   },
   {
    "id": "ERP-04",
