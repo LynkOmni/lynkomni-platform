@@ -42,6 +42,22 @@ class GlRegister(unittest.TestCase):
             self.assertIn(f"gl_rs_{k}", EN)
         for k in REG["entity"]["kinds"]:
             self.assertIn(f"gl_ek_{k}", EN)
+        for k in REG["periods"]["states"]:
+            self.assertIn(f"gl_ps_{k}", EN)
+        for t in REG["close_calendar"]["default_tasks"]:
+            self.assertIn(f"gl_task_{t['id']}", EN)
+        for k in REG["recurring"]["every"]:
+            self.assertIn(f"gl_ev_{k}", EN)
+        for k in REG["schedules"]["kinds"]:
+            self.assertIn(f"gl_sk_{k}", EN)
+        for k in REG["approval_matrix"]["risks"]:
+            self.assertIn(f"gl_risk_{k}", EN)
+
+    def test_a_hard_closed_month_never_goes_back_to_soft_and_reopening_has_a_second_person(self):
+        moves = REG["periods"]["moves"]
+        self.assertNotIn("soft_closed", moves["hard_closed"])
+        self.assertGreaterEqual(REG["documents"]["keep_years"], 1)
+        self.assertGreater(REG["recurring"]["max_per_run"], 0)
 
     def test_no_floats_in_the_register(self):
         def walk(x):

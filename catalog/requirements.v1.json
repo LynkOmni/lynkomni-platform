@@ -299,8 +299,8 @@
    "text": "Closed or locked periods refuse ordinary postings; authorised adjustments follow policy",
    "status": "partial",
    "evidence": {
-    "file": "ts/src/acclive.ts",
-    "marker": "kind: \"lock_date_change\""
+    "file": "ts/src/glclose.ts",
+    "marker": "landing(day: string"
    }
   },
   {
@@ -353,7 +353,11 @@
    "doors": [],
    "step": 2,
    "text": "All journal types; recurring journals, templates, allocations, accrual and prepayment schedules",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/acclive.ts",
+    "marker": "runRecurring(upTo: string"
+   }
   },
   {
    "id": "GL-012",
@@ -363,7 +367,11 @@
    "doors": [],
    "step": 2,
    "text": "Soft close, hard close, lock, reopen with approval, prior-period adjustment, close calendar",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/glclose.ts",
+    "marker": "approveReopen("
+   }
   },
   {
    "id": "GL-013",
@@ -391,7 +399,11 @@
    "doors": [],
    "step": 2,
    "text": "Document splitting, intercompany balancing, suspense controls and subledger reconciliation",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/acclive.ts",
+    "marker": "chargeGroup("
+   }
   },
   {
    "id": "GL-015",
@@ -1319,7 +1331,11 @@
    ],
    "step": 2,
    "text": "Automations simulated, versioned, idempotent, loop-guarded and never past permissions or accounting rules",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/acclive.ts",
+    "marker": "runRecurring(upTo: string"
+   }
   },
   {
    "id": "DOC-001",
@@ -1336,7 +1352,11 @@
    ],
    "step": 2,
    "text": "One document store with hash, version, access and retention, linked to records",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/glclose.ts",
+    "marker": "store(record: string"
+   }
   },
   {
    "id": "SOD-001",
@@ -1352,7 +1372,11 @@
    ],
    "step": 2,
    "text": "Multi-level approval by entity, amount, risk and type; delegation and escalation; separation-of-duties rules and report",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/acclive.ts",
+    "marker": "private stepGate("
+   }
   },
   {
    "id": "AUD-001",

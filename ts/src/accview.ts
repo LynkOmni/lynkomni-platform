@@ -5,6 +5,7 @@
  *  floats. Pages return HTML strings; the host binds data-act (of:acc:...) and data-in (of:acc:...). */
 import { LiveBooks, ACC_ADJ, ACC_ASSET_METHODS, ACC_ASSET_CONDITIONS, ACC_BANK_KINDS, ACC_IMPAIR_BASES, ACC_PARTY_ACCOUNTS, ACC_PAY_WAYS, ACC_RISKS, ACC_STAGES, sampleBooks } from "./acclive.js";
 import type { Adj, BankLine, InvInfo, Person, Result, Way } from "./acclive.js";
+import { GL } from "./gl.generated.js";
 import { BOOKS, CHART } from "./books.generated.js";
 import { closeMissing, consolidateGroup, dueAfter, tbSides } from "./books.js";
 import type { Account, BooksRegister, GroupAcq, GroupException, GroupJournal, Line } from "./books.js";
@@ -486,6 +487,11 @@ export class AccView {
   }
   /** A file chosen in a file box: its type from its bytes (programs refused), read, then checked by the Move in rules. */
   async fileIn(key: string, name: string, bytes: Uint8Array): Promise<boolean> {
+    if (key.startsWith("of:gl:doc:")) {   // the document store (ts/src/glclose.ts): fingerprint, version, who opens it, kept for the register's years
+      const record = key.slice(10), keep = `${String(Number(this.c.today.slice(0, 4)) + Number(GL.documents.keep_years)).padStart(4, "0")}${this.c.today.slice(4)}`;
+      const r = record && this.books.entries.some((e) => e.id === record) ? this.books.ctl.store(record, { name, type: sniffType(bytes), bytes }, { roles: ["accountant", "manager"], keepUntil: keep, by: this.who }) : { ok: false, why: "gl_why_document", id: null };
+      this.said(r, "gl_ok_document"); this.persist(); return true;
+    }
     if (key === "of:acc:doc") {   // a supporting document on the chosen entry: its type from its bytes; kept by LynkFiles
       const target = this.docFor_ || this.books.entries[this.books.entries.length - 1]?.id || "";
       this.books.actor = this.who;
@@ -919,6 +925,11 @@ export class AccView {
   }
   private grpSave(): void { this.c.keep?.set(`${ACC_KEEP}.group`, this.grp.cos.length > 1 || this.grp.trade.length || Object.keys(this.grp.tbs).length ? JSON.stringify(this.grp) : null); }
   private booksOf(id: string): LiveBooks { return id === this.cur ? this.books : LiveBooks.restore(this.team, this.c.keep?.get(id === "main" ? ACC_KEEP : `${ACC_KEEP}.e.${id}`) ?? null); }
+  /** The other companies of the group, for a charge between group companies (ts/src/glview.ts). */
+  otherCompanies(): { id: string; name: string }[] { return this.grp.cos.filter((c) => c.id !== this.cur).map((c) => ({ id: c.id, name: c.name })); }
+  /** Another company's books, and keeping them after a change written there. */
+  companyBooks(id: string): LiveBooks { return this.booksOf(id); }
+  keepCompany(id: string, b: LiveBooks): void { if (id === this.cur) return; this.c.keep?.set(id === "main" ? ACC_KEEP : `${ACC_KEEP}.e.${id}`, b.snapshot()); }
   /** Moves to another company's books: these are kept first, then the other company's open. */
   switchTo(id: string): void {
     if (id === this.cur || !this.grp.cos.some((c) => c.id === id)) return;
