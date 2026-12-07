@@ -1618,8 +1618,8 @@
      "file": "web/og-1200x630.png",
      "w": 1200,
      "h": 630,
-     "sha256": "f3647b975b8acca17603d803a48055a283a7c33005c48c4edb160c716e3c1b8c",
-     "bytes": 59516
+     "sha256": "7f0acd568544075cb52f92766645f7162a2f31e85ac68a5be11f4afd3d7ceb24",
+     "bytes": 42072
     }
    ]
   },
@@ -1643,8 +1643,8 @@
      "file": "store/play-feature-1024x500.png",
      "w": 1024,
      "h": 500,
-     "sha256": "45d647e28d535a169d04d45e71b7098acf483e77b01c38f5f3b9ae6b0be07fcf",
-     "bytes": 50866
+     "sha256": "7587c319a2bca88f397dd0a7397ec79f5a50bf1b7cf206cf306a15a3b46ac219",
+     "bytes": 38026
     }
    ]
   },
@@ -1662,16 +1662,16 @@
      "file": "store/app-icon-1024-light.png",
      "w": 1024,
      "h": 1024,
-     "sha256": "29ee34fca48d4f037c7a2718232546e97befc829f601d1e694c21ecbc77d89c4",
-     "bytes": 39234
+     "sha256": "4ddc04e9afae7e34c190e6297f6b243d347c2ec56489f06872fca54a85e5b6ac",
+     "bytes": 20859
     },
     {
      "theme": "dark",
      "file": "store/app-icon-1024-dark.png",
      "w": 1024,
      "h": 1024,
-     "sha256": "5e2b308a7981b5bf3f51e4cb3a6e5d23a4ce84a70245a51bca9f7f842ce93763",
-     "bytes": 40327
+     "sha256": "ece8bc5b417a7393de6257bfb4f278c59d197bab1d8bde3a73099e200e2ac6c6",
+     "bytes": 21714
     }
    ]
   },
@@ -1689,32 +1689,32 @@
      "file": "web/pwa-192.png",
      "w": 192,
      "h": 192,
-     "sha256": "5611f40ee0c0332991b1356551df8955497c3277f749dc226032f1d5dc6469ca",
-     "bytes": 4685
+     "sha256": "ffb1df9b6973e93d0217002fcab7e8c9996f4ca6fcfbe500d764a1b326c65255",
+     "bytes": 3637
     },
     {
      "theme": "light",
      "file": "web/pwa-512.png",
      "w": 512,
      "h": 512,
-     "sha256": "fab7f27aaed66ce41b9f452ceddce3390ede6e6b616ffdd32da59da447f97adf",
-     "bytes": 15098
+     "sha256": "a5586c4533671b1cafa880a60f2576bfa8af6434a163b69fc0adf14546201610",
+     "bytes": 9758
     },
     {
      "theme": "light",
      "file": "web/pwa-maskable-512.png",
      "w": 512,
      "h": 512,
-     "sha256": "2605df81169ba3c9e02c967382dfe501638e6af345aeafdbe8f4b284cea585c9",
-     "bytes": 13069
+     "sha256": "472a0cdb7a48c19da9176f6e26c65df71ef4633c63f5ace7341b072e0ebf3c59",
+     "bytes": 7997
     },
     {
      "theme": "light",
      "file": "web/apple-touch-icon-180.png",
      "w": 180,
      "h": 180,
-     "sha256": "be7066ecbe874b7fb54242608c433c185a69e648c33afee1dec9deedb84c0024",
-     "bytes": 4343
+     "sha256": "507188dd8e4ae21a3f5ad0c6e4e677460c5a48b04948e436a9c70d18ec283a14",
+     "bytes": 3412
     },
     {
      "theme": "light",
@@ -1727,8 +1727,8 @@
      "file": "web/favicon-32.png",
      "w": 32,
      "h": 32,
-     "sha256": "d9949894b65b0591f9e78fca5655b4a42ee234697bd4569338eb578a137b9b8c",
-     "bytes": 747
+     "sha256": "c5dda89dc9c7e3f6502891e46ee3f813e0e95e2c9d29f5a85f542cefdcc5e03f",
+     "bytes": 673
     },
     {
      "theme": "light",
@@ -1739,8 +1739,8 @@
     {
      "theme": "light",
      "file": "web/favicon.ico",
-     "sha256": "70161f9e2fec7f545369ac5fe500020183e8b41969140863dfdcaa14df829314",
-     "bytes": 3067
+     "sha256": "04371a8b1bbf37f473f055d4ccb3a55a28ee7eea41c225bd8b435de4ba3faedd",
+     "bytes": 2663
     },
     {
      "theme": "light",
