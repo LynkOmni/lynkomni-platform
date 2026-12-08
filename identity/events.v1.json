@@ -52,8 +52,11 @@
   "StepUpPassed": {
    "payload": [
     "lynkid",
-    "scope"
-   ]
+    "scope",
+    "action",
+    "option"
+   ],
+   "note": "PASSWORD UPDATE 107 (owner 2026-12-02): the person proved it was them for one crucial action, with password, passkey or 2FA; never the proof itself"
   },
   "RecoveryStarted": {
    "payload": [
@@ -773,6 +776,27 @@
     "provider"
    ],
    "note": "OUTSIDE SIGN-IN UPDATE (blueprint 101), cloud only: the link was removed after a fresh check, or when the account was deleted (the link is cancelled at the provider too)"
+  },
+  "PasswordSet": {
+   "payload": [
+    "lynkid",
+    "how"
+   ],
+   "note": "PASSWORD UPDATE 107: a password was set (sign-up or first time); kept only as Argon2id, never in an event"
+  },
+  "PasswordChanged": {
+   "payload": [
+    "lynkid",
+    "how"
+   ],
+   "note": "PASSWORD UPDATE 107: the password was changed after a step-up, or reset through Can't sign in?; every old contact and device is told"
+  },
+  "PasswordChangeNeeded": {
+   "payload": [
+    "lynkid",
+    "why"
+   ],
+   "note": "PASSWORD UPDATE 107: the password was found in a breach (or there is credible evidence); the next sign-in asks for a new one"
   }
  }
 }

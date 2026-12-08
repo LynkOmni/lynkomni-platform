@@ -12,6 +12,7 @@ from services.outside_partners import SandboxOutsideProvider, challenge_of, pkce
 from services.platform import Platform
 from tests._signup import confirm_contacts
 
+PW = "river stones under moonlight"   # PASSWORD UPDATE 107: every account has a password
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T0 = 1_800_000_000
 
@@ -95,7 +96,7 @@ class Flow(unittest.TestCase):
         s = self.a.begin_sign_up(username, "en", T0, adult_confirmed=True)
         p = s["person"]
         confirm_contacts(self.a, p, T0)
-        self.a.finish_sign_up(p, "pk-1", "Phone", "pii_1", "pii_2", backup_contact="bk-1", now=T0)
+        self.a.finish_sign_up(p, "pk-1", "Phone", "pii_1", "pii_2", backup_contact="bk-1", password=PW, now=T0)
         self.o.link_after_sign_up(p, ticket, now=T0)
         return p
 

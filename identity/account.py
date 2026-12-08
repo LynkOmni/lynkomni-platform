@@ -288,9 +288,11 @@ class Account:
         if both and both[0]: s.db.execute("update acct_people set contact_ok=1 where person=?", (person,))
         s.db.commit()
         return {"next": "phone" if kind == "email" else "passkey"}
-    def finish_sign_up(s, person, passkey_public_key, device_name, phone_ref, email_ref, backup_contact=None, now=None):
-        """Needs the legal name, a confirmed email and a confirmed phone number, and a passkey. Returns the recovery code and the
-        ten backup codes ONCE: the recovery code goes on paper, never on the phone."""
+    def finish_sign_up(s, person, passkey_public_key, device_name, phone_ref, email_ref, backup_contact=None, now=None, password=None, confirm=None):
+        """Needs the legal name, a confirmed email and a confirmed phone number, and a password (PASSWORD UPDATE, owner 2026-12-02:
+        email, phone number and password are the standard); a passkey is offered and added when the device made one
+        (passkey_public_key), never required. Returns the recovery code and the ten backup codes ONCE: the recovery code goes on
+        paper, never on the phone."""
         row = s.db.execute("select contact_ok,lynkid,username,lang from acct_people where person=?", (person,)).fetchone()
         su = s.db.execute("select legal_ref from acct_signup where person=?", (person,)).fetchone()
         if not row or not row[0]: raise PermissionError("confirm the email and the phone number first, each with its own code")
@@ -302,12 +304,20 @@ class Account:
         for col, ref in (("phone", phone_ref), ("email", email_ref)):
             if ref and s.auth.db.execute(f"select 1 from identities where {col}=? and person<>?", (ref, person)).fetchone():
                 raise PermissionError("this contact already belongs to another account: sign in to it or use Can't sign in?")
-        locrd = s.enroll_passkey(person, passkey_public_key, device_name, now, quiet=True)
+        if not password:
+            raise PermissionError("choose a password first: at least 15 characters, or 8 once 2FA is on")
+        personal = [row[2], *(n for n in (s.db.execute("select name from acct_display_names where person=?", (person,)).fetchone() or ()))]
+        r = s.ways.password_check(person, password, password if confirm is None else confirm, personal)
+        if not r["ok"]:
+            raise ValueError("password refused: " + ", ".join(r["problems"]))
+        locrd = s.enroll_passkey(person, passkey_public_key, device_name, now, quiet=True) if passkey_public_key else None
         s.auth.register(person, phone_ref, email_ref, row[3])                      # vault references only, never the numbers
         code = s.auth.add_merchant_role(person, f"personal:{person}", backup_contact)
         s.db.execute("update acct_people set status='active' where person=?", (person,)); s.db.commit()
         s.emit(person, "AccountCreated", {"lynkid": row[1], "username": row[2], "lang": row[3]}, now)
-        s.emit(person, "PasskeyEnrolled", {"lynkid": row[1], "locrd": locrd, "device_name": device_name}, now)
+        s.ways.set_password(person, password, password if confirm is None else confirm, personal, "sign_up", now=now)
+        if locrd:
+            s.emit(person, "PasskeyEnrolled", {"lynkid": row[1], "locrd": locrd, "device_name": device_name}, now)
         from identity.protection import TERMS
         s.protect.accept_terms(person, TERMS["terms"], TERMS["privacy"], now)      # the sign-up screen shows both; the versions are recorded
         backup = s.ways.make_backup_codes(person, now, quiet=True)

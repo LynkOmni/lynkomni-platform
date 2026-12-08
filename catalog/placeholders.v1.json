@@ -84,8 +84,7 @@
   "web/emulators/account-site/app.ts": [
    "code",
    "rc",
-   "sms",
-   "suCode"
+   "sms"
   ],
   "web/emulators/rider-phone/app.ts": [
    "code"

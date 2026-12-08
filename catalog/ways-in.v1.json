@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Sign-up, sign-in, the ways to prove it's you, the protections around an account, the Can't sign in? hub and every reset (section 4C points 3 and 5, master blueprint section 87). Read only through core/ways_in.py and ts/src/waysin.ts; shared cases in contract/vectors/ways-in.v1.json (python3 tools/waysin_vectors.py after a change). LynkOmni has no passwords and no outside company proves who someone is: Continue with Google, Microsoft and Apple (outside_sign_in) only bring a name and an email, and the phone and its code are always LynkOmni's own.",
+  "description": "Sign-up, sign-in, the ways to prove it's you, the protections around an account, the Can't sign in? hub and every reset (section 4C points 3 and 5, master blueprint section 87). Read only through core/ways_in.py and ts/src/waysin.ts; shared cases in contract/vectors/ways-in.v1.json (python3 tools/waysin_vectors.py after a change). Email, phone number and password are the standard way in, with passkeys, 2FA, recovery codes and the outside sign-ins added (PASSWORD UPDATE, owner 2026-12-02, master blueprint section 107); no outside company proves who someone is: Continue with Google, Microsoft and Apple (outside_sign_in) only bring a name and an email, and the phone and its code are always LynkOmni's own.",
   "sign_up": {
     "online_only": true,
     "steps": [
@@ -13,12 +13,14 @@
       "email_code",
       "phone",
       "phone_code",
+      "password",
       "passkey",
       "recovery"
     ],
     "needs": [
       "email",
-      "phone"
+      "phone",
+      "password"
     ],
     "age": {
       "asks": "birth_date",
@@ -81,7 +83,8 @@
       "email",
       "phone"
     ],
-    "starts_note": "Sign-up opens with Continue with email and Continue with phone, then \"or\" and the outside sign-ins (OUTSIDE SIGN-IN UPDATE 101). Both email and phone are always needed, each with its own code; starting with phone only asks the phone first."
+    "starts_note": "Sign-up opens with Continue with email and Continue with phone, then \"or\" and the outside sign-ins (OUTSIDE SIGN-IN UPDATE 101). Both email and phone are always needed, each with its own code; starting with phone only asks the phone first.",
+    "passkey_optional": true
   },
   "display_name": {
     "rule": "Everyone else sees the display name, always with the @username (a business: its trading name). It is kept exactly as typed, in any script, and never translated.",
@@ -230,7 +233,145 @@
       "lifetime_s": 300,
       "only_asking_device": true,
       "never_a_link": true
-    }
+    },
+    "after_password": "two_factor_when_on"
+  },
+  "password": {
+    "agreed": "PASSWORD UPDATE (owner 2026-12-02, master blueprint section 107): email, phone number and password are the standard for sign-up and sign-in, with passkeys, 2FA, recovery codes and the outside sign-ins (outside_sign_in) added. The rules follow NIST SP 800-63B-4 (2025).",
+    "min_alone": 15,
+    "min_with_two_factor": 8,
+    "max": 128,
+    "counts": "characters after Unicode NFC, any script",
+    "spaces_allowed": true,
+    "mix_required": false,
+    "confirm": true,
+    "paste_allowed": true,
+    "autofill_allowed": true,
+    "show_button": true,
+    "refused": [
+      "too_short",
+      "too_long",
+      "common",
+      "compromised",
+      "mismatch"
+    ],
+    "flagged": [
+      "personal"
+    ],
+    "meter": [
+      "weak",
+      "fair",
+      "strong",
+      "very_strong"
+    ],
+    "very_strong_from": 20,
+    "very_strong_distinct": 8,
+    "common_list": "catalog/common-passwords.v1.json",
+    "compromised_check": {
+      "how": "k_anonymity_range",
+      "prefix_hex": 5,
+      "hash": "sha1_upper_hex",
+      "only_prefix_leaves": true,
+      "where": "cloud"
+    },
+    "stored_as": "argon2id",
+    "argon2id": {
+      "memory_kib": 19456,
+      "iterations": 2,
+      "parallelism": 1
+    },
+    "never": [
+      "plain_text",
+      "in_event",
+      "in_log",
+      "in_export",
+      "by_email",
+      "by_text",
+      "asked_in_chat",
+      "seen_by_support",
+      "seen_by_assist",
+      "forced_routine_change",
+      "hint_or_question"
+    ],
+    "change_needed_when": [
+      "compromised_found",
+      "credible_evidence"
+    ],
+    "wrong_tries": {
+      "wait_after": 5,
+      "wait_s": 300,
+      "long_wait_after": 10,
+      "long_wait_s": 3600,
+      "per": [
+        "account",
+        "device",
+        "network"
+      ],
+      "never": "wipe_or_lock_forever"
+    },
+    "two_factor_off_needs": "min_alone",
+    "reset": {
+      "way": "cant_sign_in",
+      "never_alone": [
+        "email",
+        "text"
+      ],
+      "needs_one_of": [
+        "other_device",
+        "backup_code",
+        "recovery_code",
+        "passkey",
+        "security_key",
+        "email_and_phone"
+      ],
+      "tells": "every_old_contact_and_device",
+      "signs_out_others": "offered"
+    },
+    "outside_sign_in": "optional"
+  },
+  "step_up": {
+    "agreed": "Owner 2026-12-02: crucial, risky actions ask the person to prove it is them again even while signed in. All three options are always shown, password, passkey and 2FA, and any one of them is enough; an option not set up yet still shows, with how to add it.",
+    "options": [
+      "password",
+      "passkey",
+      "two_factor"
+    ],
+    "two_factor_ways": [
+      "authenticator",
+      "security_key"
+    ],
+    "any_one": true,
+    "always_show_all": true,
+    "valid_s": 300,
+    "per_action": true,
+    "wrong_tries": "password.wrong_tries",
+    "actions": [
+      "password_change",
+      "contact_change",
+      "payout_change",
+      "turn_off_two_factor",
+      "remove_passkey",
+      "remove_security_key",
+      "new_backup_codes",
+      "new_recovery_code",
+      "recovery_contacts_change",
+      "anti_phishing_word_change",
+      "country_lock_change",
+      "strongest_mode_off",
+      "link_outside_sign_in",
+      "unlink_outside_sign_in",
+      "data_download",
+      "close_account",
+      "sign_out_everywhere",
+      "large_payment",
+      "ownership_transfer",
+      "owner_role_change",
+      "developer_key_new",
+      "unlock_everything",
+      "advanced_protection_change",
+      "account_merge",
+      "assist_sensitive_action"
+    ]
   },
   "offline_sign_in": {
     "only_known_device": true,
@@ -296,6 +437,13 @@
       "id": "backup_code",
       "kind": "extra",
       "strength": 60,
+      "phishing_resistant": false,
+      "offline": false
+    },
+    {
+      "id": "password",
+      "kind": "sign_in",
+      "strength": 50,
       "phishing_resistant": false,
       "offline": false
     },
@@ -406,6 +554,7 @@
       "items": [
         "reachable",
         "second_way",
+        "password_strong",
         "backup_codes",
         "recovery_contacts",
         "anti_phishing_word",
@@ -471,6 +620,7 @@
     "hub": "account.lynkomni.com/recover",
     "link_words": "cant_sign_in",
     "problems": [
+      "forgot_password",
       "lost_phone",
       "passkey_broken",
       "no_codes",
@@ -509,7 +659,6 @@
       }
     ],
     "never": [
-      "password",
       "security_questions",
       "text_alone",
       "email_alone",
@@ -545,6 +694,16 @@
     ]
   },
   "resets": [
+    {
+      "what": "password",
+      "who": [
+        "self"
+      ],
+      "needs": "another_way_in",
+      "where": "online",
+      "old_contact_told": true,
+      "signs_out_others": "offered"
+    },
     {
       "what": "passkey",
       "who": [
@@ -786,6 +945,7 @@
   "free_first": {
     "rule": "LynkOmni uses the free ways the big platforms use: passkeys and security keys, approving on a signed-in device, QR sign-in, authenticator apps, backup and recovery codes, and codes by email. A text is used only where it is truly needed (owner, 2026-11-26).",
     "free_ways": [
+      "password",
       "passkey",
       "security_key",
       "other_device",
@@ -865,6 +1025,7 @@
       "email_code",
       "phone",
       "phone_code",
+      "password",
       "passkey",
       "recovery"
     ],

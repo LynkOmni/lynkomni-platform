@@ -244,3 +244,78 @@ export function wasCalled(history: readonly [string, number][], now: number): st
 }
 /** The registered use of the legal name, or null: anything not listed is refused by the gate. */
 export const legalNameUse = (use: string): { id: string; receiver: string; reason: string; section: string } | null => WI_USES.find((u) => u.id === use) ?? null;
+
+// ---- PASSWORD UPDATE (owner 2026-12-02, master blueprint section 107; NIST SP 800-63B-4) ------------------------------------
+// Length makes a password strong: no forced mix, spaces and every script allowed, paste and password managers welcome. Common and
+// compromised passwords are refused; the person's own details are flagged. The same cases as core/ways_in.py (vectors).
+const WI_PW = WAYS_IN.password, WI_STEP = WAYS_IN.step_up;
+const WI_COMMON = new Set<string>(WAYS_IN.common.words);
+const WI_RUNS: readonly string[] = ["abcdefghijklmnopqrstuvwxyz", "0123456789", ...WAYS_IN.common.keyboard_rows];
+const WI_TAIL = /^[0-9!@#$%^&*.?_-]+|[0-9!@#$%^&*.?_-]+$/g;
+const wiRev = (s: string): string => [...s].reverse().join("");
+export const passwordNorm = (pw: string): string => (pw ?? "").normalize("NFC").toLowerCase().split(/\s+/u).join("");
+export const passwordLength = (pw: string): number => [...(pw ?? "").normalize("NFC")].length;
+export const passwordMin = (twoFactor = false): number => (twoFactor ? WI_PW.min_with_two_factor : WI_PW.min_alone);
+export function passwordCommon(pw: string): boolean {
+  const n = passwordNorm(pw);
+  if (!n) return true;
+  if (WI_COMMON.has(n) || WI_COMMON.has(n.replace(WI_TAIL, ""))) return true;
+  if (/^([\s\S]{1,4})\1+$/u.test(n)) return true;
+  return WI_RUNS.some((run) => run.includes(n) || wiRev(run).includes(n));
+}
+const wiDigits = (s: string): string => [...s].filter((c) => /\p{Nd}/u.test(c)).join("");
+export function passwordPersonal(pw: string, personal: readonly string[] = []): boolean {
+  const n = passwordNorm(pw);
+  for (const part of personal) {
+    let p = passwordNorm(part);
+    if (!p) continue;
+    if (p.includes("@")) p = p.split("@")[0] ?? "";
+    const digits = wiDigits(p);
+    if (digits && digits.length >= 6 && digits.length >= [...p].length - 1) {
+      if (wiDigits(n).includes(digits.slice(-6))) return true;
+      continue;
+    }
+    if ([...p].length >= 3 && n.includes(p)) return true;
+  }
+  return false;
+}
+export type PasswordLevel = "weak" | "fair" | "strong" | "very_strong";
+export function passwordMeter(pw: string, problems: readonly string[] = [], personal = false): PasswordLevel {
+  if (problems.length) return "weak";
+  const n = passwordNorm(pw), length = passwordLength(pw), distinct = new Set([...n]).size;
+  let level: PasswordLevel = length >= WI_PW.very_strong_from && distinct >= WI_PW.very_strong_distinct ? "very_strong"
+    : length >= WI_PW.min_alone ? "strong" : length >= WI_PW.min_with_two_factor ? "fair" : "weak";
+  if ((personal || distinct < 4) && (level === "strong" || level === "very_strong")) level = "fair";
+  return level;
+}
+export interface PasswordResult { ok: boolean; problems: string[]; flags: string[]; min: number; max: number; meter: PasswordLevel; meets_alone: boolean }
+export function passwordCheck(pw: string, confirm: string | null = null, personal: readonly string[] = [], twoFactor = false, compromised = false): PasswordResult {
+  const length = passwordLength(pw), problems: string[] = [];
+  if (length < passwordMin(twoFactor)) problems.push("too_short");
+  if (length > WI_PW.max) problems.push("too_long");
+  if (passwordCommon(pw)) problems.push("common");
+  if (compromised) problems.push("compromised");
+  if (confirm !== null && confirm.normalize("NFC") !== (pw ?? "").normalize("NFC")) problems.push("mismatch");
+  const flags = passwordPersonal(pw, personal) ? ["personal"] : [];
+  const strength = problems.filter((p) => p !== "mismatch");
+  return { ok: !problems.length, problems, flags, min: passwordMin(twoFactor), max: WI_PW.max, meter: passwordMeter(pw, strength, flags.length > 0),
+    meets_alone: !strength.length && length >= WI_PW.min_alone };
+}
+export function passwordWait(tries: number): number {
+  const w = WI_PW.wrong_tries;
+  return tries >= w.long_wait_after ? w.long_wait_s : tries >= w.wait_after ? w.wait_s : 0;
+}
+export const twoFactorOffAllowed = (meetsAlone: boolean): boolean => !!meetsAlone;
+
+// ---- step-up: crucial actions ask again, even when signed in; all three options always shown, any one is enough ----------
+export interface StepUpOption { option: string; ready: boolean; via: string[] }
+export const stepUpNeeded = (action: string): boolean => inList(WI_STEP.actions, action);
+export function stepUpOptions(has: readonly string[]): StepUpOption[] {
+  const tf = WI_STEP.two_factor_ways.filter((w) => has.includes(w));
+  const ready: Record<string, boolean> = { password: has.includes("password"), passkey: has.includes("passkey"), two_factor: tf.length > 0 };
+  return WI_STEP.options.map((o) => ({ option: o, ready: ready[o] ?? false, via: o === "two_factor" ? [...tf] : [o] }));
+}
+export function stepUpValid(passedAt: number | null, passedFor: string | null, action: string, now: number): boolean {
+  if (passedAt === null || now - passedAt > WI_STEP.valid_s || now < passedAt) return false;
+  return passedFor === action || !WI_STEP.per_action;
+}

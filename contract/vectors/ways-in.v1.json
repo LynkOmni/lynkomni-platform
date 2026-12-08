@@ -361,6 +361,7 @@
    "expect": [
     "reachable",
     "second_way",
+    "password_strong",
     "backup_codes",
     "recovery_contacts",
     "anti_phishing_word",
@@ -375,6 +376,7 @@
    },
    "expect": [
     "reachable",
+    "password_strong",
     "recovery_contacts",
     "anti_phishing_word",
     "old_devices",
@@ -387,6 +389,7 @@
     "backup_codes": true,
     "number_confirmed": true,
     "old_devices": true,
+    "password_strong": true,
     "reachable": true,
     "recovery_contacts": true,
     "second_way": true
@@ -1082,6 +1085,7 @@
     "qr_code",
     "authenticator",
     "backup_code",
+    "password",
     "recovery_code",
     "recovery_contacts",
     "email_code",
@@ -1226,6 +1230,366 @@
   }
  ],
  "may_reset": [
+  {
+   "a": [
+    "password",
+    "self",
+    false,
+    true
+   ],
+   "expect": [
+    true,
+    null
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "self",
+    true,
+    true
+   ],
+   "expect": [
+    true,
+    null
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "self",
+    false,
+    false
+   ],
+   "expect": [
+    false,
+    "go_online"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "owner",
+    false,
+    true
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "owner",
+    true,
+    true
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "owner",
+    false,
+    false
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "manager",
+    false,
+    true
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "manager",
+    true,
+    true
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "manager",
+    false,
+    false
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "shop",
+    false,
+    true
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "shop",
+    true,
+    true
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "shop",
+    false,
+    false
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "card_issuer",
+    false,
+    true
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "card_issuer",
+    true,
+    true
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "card_issuer",
+    false,
+    false
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "key_owner",
+    false,
+    true
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "key_owner",
+    true,
+    true
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "key_owner",
+    false,
+    false
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "another_admin",
+    false,
+    true
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "another_admin",
+    true,
+    true
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "another_admin",
+    false,
+    false
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "successor",
+    false,
+    true
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "successor",
+    true,
+    true
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "successor",
+    false,
+    false
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "election_rules",
+    false,
+    true
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "election_rules",
+    true,
+    true
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "election_rules",
+    false,
+    false
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "cashier",
+    false,
+    true
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "cashier",
+    true,
+    true
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "cashier",
+    false,
+    false
+   ],
+   "expect": [
+    false,
+    "not_allowed"
+   ]
+  },
   {
    "a": [
     "passkey",
@@ -8990,7 +9354,7 @@
  "never": [
   {
    "a": "password",
-   "expect": true
+   "expect": false
   },
   {
    "a": "security_questions",
@@ -9794,6 +10158,1493 @@
    "expect": true
   }
  ],
+ "password_check": [
+  {
+   "a": [
+    "",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 15,
+    "ok": false,
+    "problems": [
+     "too_short",
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 8,
+    "ok": false,
+    "problems": [
+     "too_short",
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "   ",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 15,
+    "ok": false,
+    "problems": [
+     "too_short",
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "   ",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 8,
+    "ok": false,
+    "problems": [
+     "too_short",
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "password123",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 15,
+    "ok": false,
+    "problems": [
+     "too_short",
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "password123",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 8,
+    "ok": false,
+    "problems": [
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "Password123!",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 15,
+    "ok": false,
+    "problems": [
+     "too_short",
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "Password123!",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 8,
+    "ok": false,
+    "problems": [
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "correct horse battery staple",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 15,
+    "ok": false,
+    "problems": [
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "correct horse battery staple",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 8,
+    "ok": false,
+    "problems": [
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "aaaaaaaaaaaaaaaa",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 15,
+    "ok": false,
+    "problems": [
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "aaaaaaaaaaaaaaaa",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 8,
+    "ok": false,
+    "problems": [
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "abcabcabcabcabcabc",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 15,
+    "ok": false,
+    "problems": [
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "abcabcabcabcabcabc",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 8,
+    "ok": false,
+    "problems": [
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "qwertyuiopasdfgh",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 15,
+    "ok": false,
+    "problems": [
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "qwertyuiopasdfgh",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 8,
+    "ok": false,
+    "problems": [
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "zyxwvutsrqponmlkji",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 15,
+    "ok": false,
+    "problems": [
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "zyxwvutsrqponmlkji",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 8,
+    "ok": false,
+    "problems": [
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "0987654321",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 15,
+    "ok": false,
+    "problems": [
+     "too_short",
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "0987654321",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 8,
+    "ok": false,
+    "problems": [
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "short2fa",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 15,
+    "ok": false,
+    "problems": [
+     "too_short"
+    ]
+   }
+  },
+  {
+   "a": [
+    "short2fa",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "fair",
+    "min": 8,
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "a": [
+    "short2f",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 15,
+    "ok": false,
+    "problems": [
+     "too_short"
+    ]
+   }
+  },
+  {
+   "a": [
+    "short2f",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 8,
+    "ok": false,
+    "problems": [
+     "too_short"
+    ]
+   }
+  },
+  {
+   "a": [
+    "kigali sunrise 77",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": true,
+    "meter": "strong",
+    "min": 15,
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "a": [
+    "kigali sunrise 77",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": true,
+    "meter": "strong",
+    "min": 8,
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "a": [
+    "Mukwege1984Johnny",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [
+     "personal"
+    ],
+    "max": 128,
+    "meets_alone": true,
+    "meter": "fair",
+    "min": 15,
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "a": [
+    "Mukwege1984Johnny",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [
+     "personal"
+    ],
+    "max": 128,
+    "meets_alone": true,
+    "meter": "fair",
+    "min": 8,
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "a": [
+    "mon petit café du matin",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": true,
+    "meter": "very_strong",
+    "min": 15,
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "a": [
+    "mon petit café du matin",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": true,
+    "meter": "very_strong",
+    "min": 8,
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "a": [
+    "مرحبا بالعالم الجميل",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": true,
+    "meter": "very_strong",
+    "min": 15,
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "a": [
+    "مرحبا بالعالم الجميل",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": true,
+    "meter": "very_strong",
+    "min": 8,
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "a": [
+    "今天天气很好我们去公园散步吧",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 15,
+    "ok": false,
+    "problems": [
+     "too_short"
+    ]
+   }
+  },
+  {
+   "a": [
+    "今天天气很好我们去公园散步吧",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "fair",
+    "min": 8,
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "a": [
+    "café au lait chaque matin",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": true,
+    "meter": "very_strong",
+    "min": 15,
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "a": [
+    "café au lait chaque matin",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": true,
+    "meter": "very_strong",
+    "min": 8,
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "a": [
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 15,
+    "ok": false,
+    "problems": [
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 8,
+    "ok": false,
+    "problems": [
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 15,
+    "ok": false,
+    "problems": [
+     "too_long",
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 8,
+    "ok": false,
+    "problems": [
+     "too_long",
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "Tr3e frogs 0n a l0g at d4wn",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": true,
+    "meter": "very_strong",
+    "min": 15,
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "a": [
+    "Tr3e frogs 0n a l0g at d4wn",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": true,
+    "meter": "very_strong",
+    "min": 8,
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "a": [
+    "my phone 0788123456 ok!",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [
+     "personal"
+    ],
+    "max": 128,
+    "meets_alone": true,
+    "meter": "fair",
+    "min": 15,
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "a": [
+    "my phone 0788123456 ok!",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [
+     "personal"
+    ],
+    "max": 128,
+    "meets_alone": true,
+    "meter": "fair",
+    "min": 8,
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "a": [
+    "grace.uwase walks daily",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [
+     "personal"
+    ],
+    "max": 128,
+    "meets_alone": true,
+    "meter": "fair",
+    "min": 15,
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "a": [
+    "grace.uwase walks daily",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [
+     "personal"
+    ],
+    "max": 128,
+    "meets_alone": true,
+    "meter": "fair",
+    "min": 8,
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "a": [
+    "lynkomni2026!!",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 15,
+    "ok": false,
+    "problems": [
+     "too_short",
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "lynkomni2026!!",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 8,
+    "ok": false,
+    "problems": [
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "!!password!!",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 15,
+    "ok": false,
+    "problems": [
+     "too_short",
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "!!password!!",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 8,
+    "ok": false,
+    "problems": [
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "1234567890123456",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [
+     "personal"
+    ],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 15,
+    "ok": false,
+    "problems": [
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "1234567890123456",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [
+     "personal"
+    ],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 8,
+    "ok": false,
+    "problems": [
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "aB3$aB3$aB3$aB3$",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 15,
+    "ok": false,
+    "problems": [
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "aB3$aB3$aB3$aB3$",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    true,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 8,
+    "ok": false,
+    "problems": [
+     "common"
+    ]
+   }
+  },
+  {
+   "a": [
+    "kigali sunrise 77",
+    "kigali sunrise 78",
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": true,
+    "meter": "strong",
+    "min": 15,
+    "ok": false,
+    "problems": [
+     "mismatch"
+    ]
+   }
+  },
+  {
+   "a": [
+    "kigali sunrise 77",
+    "kigali sunrise 77",
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": true,
+    "meter": "strong",
+    "min": 15,
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "a": [
+    "café au lait chaque matin",
+    "café au lait chaque matin",
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    false
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": true,
+    "meter": "very_strong",
+    "min": 15,
+    "ok": true,
+    "problems": []
+   }
+  },
+  {
+   "a": [
+    "kigali sunrise 77",
+    null,
+    [
+     "johnny",
+     "grace.uwase@example.com",
+     "+250 788 123 456",
+     "Grace Uwase"
+    ],
+    false,
+    true
+   ],
+   "expect": {
+    "flags": [],
+    "max": 128,
+    "meets_alone": false,
+    "meter": "weak",
+    "min": 15,
+    "ok": false,
+    "problems": [
+     "compromised"
+    ]
+   }
+  }
+ ],
+ "password_length": [
+  {
+   "a": "",
+   "expect": 0
+  },
+  {
+   "a": "abc",
+   "expect": 3
+  },
+  {
+   "a": "café",
+   "expect": 4
+  },
+  {
+   "a": "😀😀",
+   "expect": 2
+  },
+  {
+   "a": "a b",
+   "expect": 3
+  }
+ ],
+ "password_wait": [
+  {
+   "a": 0,
+   "expect": 0
+  },
+  {
+   "a": 4,
+   "expect": 0
+  },
+  {
+   "a": 5,
+   "expect": 300
+  },
+  {
+   "a": 9,
+   "expect": 300
+  },
+  {
+   "a": 10,
+   "expect": 3600
+  },
+  {
+   "a": 30,
+   "expect": 3600
+  }
+ ],
  "provider_name": [
   {
    "a": [
@@ -9982,6 +11833,7 @@
     "qr_code",
     "authenticator",
     "backup_code",
+    "password",
     "recovery_code",
     "recovery_contacts",
     "email_code",
@@ -10279,6 +12131,7 @@
      "qr_code",
      "authenticator",
      "backup_code",
+     "password",
      "recovery_code",
      "recovery_contacts",
      "email_code",
@@ -10295,6 +12148,7 @@
     "security_key",
     "other_device",
     "qr_code",
+    "password",
     "email_code"
    ]
   },
@@ -10307,6 +12161,7 @@
      "qr_code",
      "authenticator",
      "backup_code",
+     "password",
      "recovery_code",
      "recovery_contacts",
      "email_code",
@@ -10479,6 +12334,21 @@
     "phone",
     "phone_code"
    ],
+   "expect": "password"
+  },
+  {
+   "done": [
+    "country",
+    "username",
+    "age",
+    "legal_name",
+    "display_name",
+    "email",
+    "email_code",
+    "phone",
+    "phone_code",
+    "password"
+   ],
    "expect": "passkey"
   },
   {
@@ -10492,6 +12362,7 @@
     "email_code",
     "phone",
     "phone_code",
+    "password",
     "passkey"
    ],
    "expect": "recovery"
@@ -10507,6 +12378,7 @@
     "email_code",
     "phone",
     "phone_code",
+    "password",
     "passkey",
     "recovery"
    ],
@@ -10569,6 +12441,7 @@
     "email_code",
     "phone",
     "phone_code",
+    "password",
     "passkey",
     "recovery"
    ]
@@ -10585,6 +12458,7 @@
     "email_code",
     "phone",
     "phone_code",
+    "password",
     "passkey",
     "recovery"
    ]
@@ -10601,6 +12475,7 @@
     "phone_code",
     "email",
     "email_code",
+    "password",
     "passkey",
     "recovery"
    ]
@@ -10615,6 +12490,7 @@
     "email_code",
     "phone",
     "phone_code",
+    "password",
     "passkey",
     "recovery"
    ]
@@ -10629,6 +12505,7 @@
     "email_code",
     "phone",
     "phone_code",
+    "password",
     "passkey",
     "recovery"
    ]
@@ -10643,6 +12520,7 @@
     "email_code",
     "phone",
     "phone_code",
+    "password",
     "passkey",
     "recovery"
    ]
@@ -10659,9 +12537,241 @@
     "email_code",
     "phone",
     "phone_code",
+    "password",
     "passkey",
     "recovery"
    ]
+  }
+ ],
+ "step_up_needed": [
+  {
+   "a": "payout_change",
+   "expect": true
+  },
+  {
+   "a": "close_account",
+   "expect": true
+  },
+  {
+   "a": "data_download",
+   "expect": true
+  },
+  {
+   "a": "view_balance",
+   "expect": false
+  },
+  {
+   "a": "sign_in",
+   "expect": false
+  }
+ ],
+ "step_up_options": [
+  {
+   "a": [],
+   "expect": [
+    {
+     "option": "password",
+     "ready": false,
+     "via": [
+      "password"
+     ]
+    },
+    {
+     "option": "passkey",
+     "ready": false,
+     "via": [
+      "passkey"
+     ]
+    },
+    {
+     "option": "two_factor",
+     "ready": false,
+     "via": []
+    }
+   ]
+  },
+  {
+   "a": [
+    "password"
+   ],
+   "expect": [
+    {
+     "option": "password",
+     "ready": true,
+     "via": [
+      "password"
+     ]
+    },
+    {
+     "option": "passkey",
+     "ready": false,
+     "via": [
+      "passkey"
+     ]
+    },
+    {
+     "option": "two_factor",
+     "ready": false,
+     "via": []
+    }
+   ]
+  },
+  {
+   "a": [
+    "passkey"
+   ],
+   "expect": [
+    {
+     "option": "password",
+     "ready": false,
+     "via": [
+      "password"
+     ]
+    },
+    {
+     "option": "passkey",
+     "ready": true,
+     "via": [
+      "passkey"
+     ]
+    },
+    {
+     "option": "two_factor",
+     "ready": false,
+     "via": []
+    }
+   ]
+  },
+  {
+   "a": [
+    "security_key"
+   ],
+   "expect": [
+    {
+     "option": "password",
+     "ready": false,
+     "via": [
+      "password"
+     ]
+    },
+    {
+     "option": "passkey",
+     "ready": false,
+     "via": [
+      "passkey"
+     ]
+    },
+    {
+     "option": "two_factor",
+     "ready": true,
+     "via": [
+      "security_key"
+     ]
+    }
+   ]
+  },
+  {
+   "a": [
+    "password",
+    "passkey",
+    "authenticator"
+   ],
+   "expect": [
+    {
+     "option": "password",
+     "ready": true,
+     "via": [
+      "password"
+     ]
+    },
+    {
+     "option": "passkey",
+     "ready": true,
+     "via": [
+      "passkey"
+     ]
+    },
+    {
+     "option": "two_factor",
+     "ready": true,
+     "via": [
+      "authenticator"
+     ]
+    }
+   ]
+  },
+  {
+   "a": [
+    "email_code"
+   ],
+   "expect": [
+    {
+     "option": "password",
+     "ready": false,
+     "via": [
+      "password"
+     ]
+    },
+    {
+     "option": "passkey",
+     "ready": false,
+     "via": [
+      "passkey"
+     ]
+    },
+    {
+     "option": "two_factor",
+     "ready": false,
+     "via": []
+    }
+   ]
+  }
+ ],
+ "step_up_valid": [
+  {
+   "a": [
+    null,
+    null,
+    "payout_change",
+    0
+   ],
+   "expect": false
+  },
+  {
+   "a": [
+    100,
+    "payout_change",
+    "payout_change",
+    400
+   ],
+   "expect": true
+  },
+  {
+   "a": [
+    100,
+    "payout_change",
+    "payout_change",
+    401
+   ],
+   "expect": false
+  },
+  {
+   "a": [
+    100,
+    "close_account",
+    "payout_change",
+    200
+   ],
+   "expect": false
+  },
+  {
+   "a": [
+    500,
+    "payout_change",
+    "payout_change",
+    400
+   ],
+   "expect": false
   }
  ],
  "to_strongest": [
@@ -10676,6 +12786,16 @@
   {
    "a": 5,
    "expect": true
+  }
+ ],
+ "two_factor_off": [
+  {
+   "a": true,
+   "expect": true
+  },
+  {
+   "a": false,
+   "expect": false
   }
  ],
  "unusual": [

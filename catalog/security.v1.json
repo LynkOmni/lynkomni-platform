@@ -1634,6 +1634,44 @@
    "test": "tests/test_outside_sign_in.py::test_no_event_or_table_carries_a_name_email_number_or_token",
    "build_section": 5,
    "status": "built"
+  },
+  {
+   "id": "password-argon2id",
+   "asset": "accounts",
+   "threat": "A copied table gives passwords back, or a password leaks into an event, log or message",
+   "enforced_in": [
+    "core/secrethash.py",
+    "identity/ways_in.py"
+   ],
+   "test": "tests/test_passwords.py::test_kept_only_as_argon2id",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "id": "password-rules-nist",
+   "asset": "accounts",
+   "threat": "Short, common or breached passwords are accepted, or guessing is unlimited",
+   "enforced_in": [
+    "core/ways_in.py",
+    "identity/ways_in.py",
+    "identity/breached.py"
+   ],
+   "test": "tests/test_passwords.py::test_wrong_passwords_wait_and_a_breached_one_asks_for_a_change",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "id": "step-up-crucial-actions",
+   "asset": "accounts",
+   "threat": "Someone using a signed-in device changes the password, contacts or payouts, or closes the account",
+   "enforced_in": [
+    "identity/ways_in.py",
+    "core/ways_in.py",
+    "ts/src/waysview.ts"
+   ],
+   "test": "tests/test_passwords.py::test_a_change_needs_a_step_up_and_the_step_up_counts_for_one_action",
+   "build_section": 5,
+   "status": "built"
   }
  ]
 }

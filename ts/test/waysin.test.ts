@@ -60,3 +60,15 @@ test("display names and the legal name's uses agree with the Python reference (R
   for (const c of V2.was_called) assert.equal(W.wasCalled(c.a[0], c.a[1]), c.expect, JSON.stringify(c.a));
   for (const c of V2.legal_uses) assert.deepEqual(W.legalNameUse(c.a), c.expect, c.a);
 });
+
+test("passwords and the step-up agree with the Python reference (PASSWORD UPDATE 107)", async () => {
+  const W = await import("../src/waysin.js");
+  const V3 = JSON.parse(readFileSync(new URL("../../../contract/vectors/ways-in.v1.json", import.meta.url).pathname, "utf8"));
+  for (const c of V3.password_check) assert.deepEqual(W.passwordCheck(c.a[0], c.a[1], c.a[2], c.a[3], c.a[4]), c.expect, JSON.stringify(c.a));
+  for (const c of V3.password_length) assert.equal(W.passwordLength(c.a), c.expect, c.a);
+  for (const c of V3.password_wait) assert.equal(W.passwordWait(c.a), c.expect, String(c.a));
+  for (const c of V3.step_up_needed) assert.equal(W.stepUpNeeded(c.a), c.expect, c.a);
+  for (const c of V3.step_up_options) assert.deepEqual(W.stepUpOptions(c.a), c.expect, JSON.stringify(c.a));
+  for (const c of V3.step_up_valid) assert.equal(W.stepUpValid(c.a[0], c.a[1], c.a[2], c.a[3]), c.expect, JSON.stringify(c.a));
+  for (const c of V3.two_factor_off) assert.equal(W.twoFactorOffAllowed(c.a), c.expect, String(c.a));
+});

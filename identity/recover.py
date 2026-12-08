@@ -1,8 +1,9 @@
-"""The Can't sign in? hub (account.lynkomni.com/recover; section 4C point 5, master blueprint section 87). LynkOmni has no
-passwords: wherever people expect "Forgot password?", the link says Can't sign in? and opens this hub. Rules only from
+"""The Can't sign in? hub (account.lynkomni.com/recover; section 4C point 5, master blueprint section 87). The link is always
+Can't sign in? and it opens this hub, including for I forgot my password (PASSWORD UPDATE, owner 2026-12-02, master blueprint
+section 107): a new password is set only after a recovery way below has finished, never by an email or a text alone. Rules only from
 core/ways_in.py (catalog/ways-in.v1.json): the person picks what's wrong, the hub offers only the ways back in that person
 actually has, strongest first, with their waits; every old contact and device is told at once with one Cancel button; after a
-recovery come 24 hours of restricted time and then the security checkup. Never a password, security questions, a text alone,
+recovery come 24 hours of restricted time and then the security checkup. Never security questions, a text alone,
 an email alone, a call alone, or a support agent finishing it in chat. Events carry references only (identity/events.v1.json)."""
 import json, secrets, time
 
@@ -25,7 +26,8 @@ class RecoveryHub:
                                                  approvals text, confirms text, cancelled_by text, done_at real);
         create table if not exists rh_failed(person text, at real);
         create table if not exists rh_strongest(person text primary key, until real);
-        create table if not exists rh_watch(person text primary key, since real);""")
+        create table if not exists rh_watch(person text primary key, since real);
+        create table if not exists rh_pw_resets(rid text primary key, at real);""")
 
     def _lid(self, person):
         return self.a._lynkid(person)
@@ -160,6 +162,23 @@ class RecoveryHub:
         until = t + WI.RECOVERY["restricted_h"] * HOUR
         self.a.emit(r["person"], "RecoveryCompleted", {"lynkid": self._lid(r["person"]), "recovery_id": rid, "restricted_until": until}, now)
         return {"recovery_id": rid, "state": "done", "restricted_until": until, "next": WI.RECOVERY["after"]}
+
+    RESET_WINDOW_S = HOUR                 # a new password is set within an hour of the recovery finishing, on that device
+
+    def reset_password(self, rid, password, confirm, now=None):
+        """I forgot my password: after a recovery way has finished (never an email or a text alone), the person sets a new
+        password once. Every old contact and device is told; the 24 hours of restricted time still apply."""
+        r = self._row(rid)
+        if not r or r["state"] != "done" or r["way"] == "account_pin":
+            raise PermissionError("prove it's you first through Can't sign in?")
+        if _now(now) - (r["done_at"] or 0) > self.RESET_WINDOW_S:
+            raise PermissionError("that recovery has expired: start again from Can't sign in?")
+        if self.db.execute("select 1 from rh_pw_resets where rid=?", (rid,)).fetchone():
+            raise PermissionError("a new password was already set after this recovery")
+        out = self.a.ways.set_password(r["person"], password, confirm, (), "reset", now=now)
+        self.db.execute("insert into rh_pw_resets values(?,?)", (rid, _now(now))); self.db.commit()
+        self.a.contact_notices.append({"kind": "every", "person": r["person"], "message": "password_changed"})
+        return out
 
     # ---- after and during ---------------------------------------------------------------------------------------------
     def _recovered_at(self, person):
