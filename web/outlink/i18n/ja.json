@@ -1,0 +1,20 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ja",
+ "native": "日本語",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "続ける",
+  "ol_going": "移動先",
+  "ol_leaving": "LynkOmni から移動します",
+  "ol_lookalike": "このアドレスは LynkOmni ではありません。パスワード、PIN、コードを入力しないでください。",
+  "ol_lookalike_title": "このサイトは LynkOmni に似ているだけです",
+  "ol_new_tab": "(新しいタブで開きます)",
+  "ol_not_ours": "LynkOmni はこのサイトや、サイトがあなたに求める内容に責任を負いません。",
+  "ol_on_phone": "ご自分のスマートフォンで開いてください：コードを読み取るか、アドレスを入力します。",
+  "ol_qr_label": "{site} の QR コード",
+  "ol_stay": "とどまる"
+ }
+}

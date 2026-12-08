@@ -1,0 +1,20 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nl",
+ "native": "Nederlands",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "Doorgaan",
+  "ol_going": "Je gaat naar",
+  "ol_leaving": "Je verlaat LynkOmni",
+  "ol_lookalike": "Dit adres is niet LynkOmni. Typ daar nooit je wachtwoord, pincode of codes.",
+  "ol_lookalike_title": "Deze site lijkt alleen op LynkOmni",
+  "ol_new_tab": "(opent in een nieuw tabblad)",
+  "ol_not_ours": "LynkOmni is niet verantwoordelijk voor deze site of wat die van je vraagt.",
+  "ol_on_phone": "Open dit op je eigen telefoon: scan de code of typ het adres.",
+  "ol_qr_label": "QR-code voor {site}",
+  "ol_stay": "Blijven"
+ }
+}

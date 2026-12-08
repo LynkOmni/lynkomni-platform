@@ -1,0 +1,20 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "th",
+ "native": "ไทย",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "ไปต่อ",
+  "ol_going": "คุณกำลังไปที่",
+  "ol_leaving": "คุณกำลังออกจาก LynkOmni",
+  "ol_lookalike": "ที่อยู่นี้ไม่ใช่ LynkOmni อย่าพิมพ์รหัสผ่าน PIN หรือรหัสใดๆ ของคุณที่นั่นเด็ดขาด",
+  "ol_lookalike_title": "เว็บไซต์นี้แค่ดูเหมือน LynkOmni",
+  "ol_new_tab": "(เปิดในแท็บใหม่)",
+  "ol_not_ours": "LynkOmni ไม่รับผิดชอบต่อเว็บไซต์นี้หรือสิ่งที่เว็บไซต์ขอจากคุณ",
+  "ol_on_phone": "เปิดสิ่งนี้บนโทรศัพท์ของคุณเอง: สแกนรหัสหรือพิมพ์ที่อยู่",
+  "ol_qr_label": "รหัส QR สำหรับ {site}",
+  "ol_stay": "อยู่ต่อ"
+ }
+}

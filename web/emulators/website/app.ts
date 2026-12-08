@@ -14,6 +14,7 @@ import { clearMySettings } from "../../../ts/src/storage.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 import { buildFooter, mainFooterHtml, newsArt, FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
+import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
 import { markFor } from "../../../ts/src/brand.js";
 import { SITE_ORIGIN, addressIn, pageFacts, productDemoHtml, shapeOf, siteHeaderHtml, sitePageHtml, titleOf } from "../../../ts/src/site.js";
 import type { DemoDevice, SiteData, SiteLook } from "../../../ts/src/site.js";
@@ -52,7 +53,7 @@ function footer(): string {
   if (FOOT.key === key) return FOOT.html;
   FOOT.key = key;
   return (FOOT.html = mainFooterHtml(buildFooter({ now: new Date(), lang: S.lang, words: (k) => t(k), pack: { code: p.code, name: p.name, currency: p.currency, tz: p.tz, languages: [], providers: p.providers, card_networks: p.card_networks, wallets: p.wallets } }),
-    esc, (id) => DATA.icons[id] ?? "", { light: markFor(DATA.brand.places, "web-footer", false, 160).svg, dark: markFor(DATA.brand.places, "web-footer", true, 160).svg },
+    esc, (id) => DATA.icons[id] ?? "", (href, label) => outLinkHtml({ href, label, newTab: t("ol_new_tab") }), { light: markFor(DATA.brand.places, "web-footer", false, 160).svg, dark: markFor(DATA.brand.places, "web-footer", true, 160).svg },
     (label) => emailFieldHtml({ t }, { id: FOOTER_EMAIL_ID, label, text: NEWS.text }), newsArt(DATA)));
 }
 function facts(): void {
@@ -83,6 +84,7 @@ function draw(): void {
       const box = el.querySelector("[data-demo] > .ws-dev"); if (box) box.outerHTML = productDemoHtml(DATA.site, look(), S.path);
     } });
   wireEmails(el, { t, onEmail: (_id, v) => { NEWS.text = v.text; } });
+  wireOutLinks(el, { t: () => t, icon: (id) => DATA.icons[id] ?? "" });   // every link that leaves LynkOmni asks first (EXTERNAL LINKS)
   const win = $("#win"); win.dataset["device"] = S.shown; win.setAttribute("data-turn", S.shown === "phone" ? (S.turn ?? "upright") : "upright");
   applyLayout(el, layoutFor(DEVICES, SITE_VIEW ? { interface: S.shown === "phone" ? "phone.touch" : "computer.pointer", width: window.innerWidth, height: window.innerHeight }
     : S.shown === "phone" ? turnedShape(S.turn ?? "upright", { interface: "phone.touch", width: 390, height: 844 }) : { interface: "computer.pointer", width: 1280, height: 800 }));

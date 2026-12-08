@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "de91024724b152b2fa1dae1c5cd8763ebb2801d3b8dc7a0f6c53a5270747720a",
+ "source_sha256": "a8332a6ad2d85618dcb2709e2e8df5f11f532030db1b7707dc979a4bf02d9f21",
  "texts": {
   "ft_about": "关于我们",
   "ft_accessibility": "无障碍",
@@ -51,6 +51,7 @@
   "ft_people": "人员与服务",
   "ft_pm_bank_transfer": "银行转账",
   "ft_pm_crypto": "加密资产",
+  "ft_pm_mobile_money": "移动钱包",
   "ft_pm_qr": "QR 码支付",
   "ft_pricing": "价格",
   "ft_privacy": "隐私",

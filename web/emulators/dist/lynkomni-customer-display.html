@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-J8W3PTCyodjOn724t99xPtqt9N1ICYEOuj+v0iDfA54='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-yHJMPSAbzJ/XqSTgGG0C08itYEoXb8Y9wSU92rWDVKQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS Customer Screen</title>
 <meta name="description" content="Interactive emulator of the standalone customer-facing display some shops mount apart from the till: welcome, the basket line by line, the total with an estimate in a second currency, scan to pay and thank you. It shows only what the till sends.">
@@ -1777,20 +1777,22 @@ const KIND_ICON = {
 };
 const PAYMENT_METHODS = Object.fromEntries([
     ["visa", "Visa", "card"], ["mastercard", "Mastercard", "card"],
-    ["momo_mtn", "MTN MoMo", "mobile_money"], ["airtel_money", "Airtel Money", "mobile_money"], ["mpesa", "M-Pesa", "mobile_money"],
+    ["mobile_money", "Mobile Money", "mobile_money"], ["momo_mtn", "MTN MoMo", "mobile_money"], ["airtel_money", "Airtel Money", "mobile_money"], ["mpesa", "M-Pesa", "mobile_money"],
     ["upi", "UPI", "instant"], ["bank_transfer", "Bank transfer", "bank"], ["qr", "QR payment", "qr"],
     ["apple_pay", "Apple Pay", "wallet"], ["google_pay", "Google Pay", "wallet"],
     ["crypto", "Crypto", "crypto"],
 ].map(([id, label, kind]) => [id, { label, kind, icon: KIND_ICON[kind] }]));
 const GLOBAL_CARD_NETWORKS = ["visa", "mastercard"];
-function paymentOptions(pack) {
+function paymentOptions(pack, global = false) {
     const ids = [];
     const add = (id) => { if (PAYMENT_METHODS[id] && !ids.includes(id))
         ids.push(id); };
     (pack?.card_networks ?? GLOBAL_CARD_NETWORKS).forEach(add);
+    if (global || (pack?.providers ?? []).some((p) => PAYMENT_METHODS[p]?.kind === "mobile_money"))
+        add("mobile_money");
     (pack?.wallets ?? []).forEach(add);
     for (const p of pack?.providers ?? ["bank_transfer"])
-        if (p !== "card" && p !== "crypto")
+        if (p !== "card" && p !== "crypto" && PAYMENT_METHODS[p]?.kind !== "mobile_money")
             add(p);
     if (pack?.providers?.includes("crypto"))
         add("crypto");
@@ -2641,7 +2643,7 @@ const T = {
         people: "People & Service",
         work: "Work & Records",
         nlText: "Product updates, merchant tips and LynkOmni news.", nlEmail: "Email address", nlConsent: "I agree to receive LynkOmni emails and understand I can unsubscribe at any time.",
-        pm_bank_transfer: "Bank transfer", pm_qr: "QR payment", pm_crypto: "Crypto", follow: "Follow LynkOmni", nlTopics: "Topics", footerLabel: "LynkOmni site links", nlButton: "Subscribe", nlNote: "We will send a confirmation email first. You are not subscribed until you confirm.", tProduct: "Product updates", tMerchant: "Merchant tips", tDev: "Developer updates", tCompany: "Company news" },
+        pm_mobile_money: "Mobile Money", pm_bank_transfer: "Bank transfer", pm_qr: "QR payment", pm_crypto: "Crypto", follow: "Follow LynkOmni", nlTopics: "Topics", footerLabel: "LynkOmni site links", nlButton: "Subscribe", nlNote: "We will send a confirmation email first. You are not subscribed until you confirm.", tProduct: "Product updates", tMerchant: "Merchant tips", tDev: "Developer updates", tCompany: "Company news" },
     fr: { products: "Produits", solutions: "Solutions", developers: "Développeurs", enterprise: "Entreprises et partenaires", company: "Entreprise", resources: "Ressources", support: "Assistance",
         social: "Suivez-nous", download: "Télécharger", payments: "Moyens de paiement", pricing: "Tarifs", merchants: "Commerçants et distribution", suppliers: "Fournisseurs et marketplace",
         currency: "Devises et crypto", cards: "Cartes et dépenses pro", entItem: "Entreprise", integrations: "Intégrations sur mesure", partners: "Programme partenaires", agents: "Devenir agent",
@@ -2662,7 +2664,9 @@ const T = {
 const footerText = (lang, key) => T[lang]?.[key] ?? T["en"][key] ?? key; // per-string fallback to English
 const say = (lang, words, key) => words?.(`ft_${key}`) ?? footerText(lang, key);
 const FOOTER_KEYS = Object.keys(T["en"]);
-const GENERIC_METHODS = ["bank_transfer", "qr", "crypto"];
+const SAMPLE_PACK = "XX";
+const LITE_NAME = "LynkOmni Lite";
+const GENERIC_METHODS = ["mobile_money", "bank_transfer", "qr", "crypto"];
 const copyright = (year) => `© ${year} CruxOmni Group. All rights reserved. LynkOmni is a product of CruxOmni Group.`;
 function currentYear(now, tz) {
     try {
@@ -2712,7 +2716,7 @@ const SOCIAL_LINKS = {
     instagram: "https://www.instagram.com/lynkomni", youtube: "https://www.youtube.com/@LynkOmni", tiktok: "https://www.tiktok.com/@lynkomni",
 };
 function paymentMarks(pack) {
-    return paymentOptions(pack).map((o) => o.id);
+    return paymentOptions(pack, !pack || pack.code === SAMPLE_PACK).map((o) => o.id);
 }
 function buildFooter(o) {
     const tz = o.pack?.tz ?? "UTC", lang = o.words || T[o.lang] ? o.lang : "en";
@@ -2721,8 +2725,8 @@ function buildFooter(o) {
         lang, region: o.pack ? { code: o.pack.code, name: o.pack.name, currency: o.pack.currency } : null, tagline: t(lang, "tagline"),
         newsletter: { name: "LynkLetter", plain: plainOf("LynkLetter", (k) => o.words?.(k) ?? k), title: t(lang, "nlTitle"), text: t(lang, "nlText"), email: t(lang, "nlEmail"), consent: t(lang, "nlConsent"), button: t(lang, "nlButton"), note: t(lang, "nlNote"), preticked: false, doubleOptIn: true,
             topics: [t(lang, "tProduct"), t(lang, "tMerchant"), t(lang, "tDev"), t(lang, "tCompany")] },
-        columns: columns(lang, o.words), social: [...SOCIAL], socialLinks: SOCIAL.map((id) => ({ id, href: SOCIAL_LINKS[id] })), download: [{ id: "appstore", label: t(lang, "appstore") }, { id: "gplay", label: t(lang, "gplay") }, { id: "pwa", label: t(lang, "pwa") }],
-        payments: { title: t(lang, "payments"), marks: paymentMarks(o.pack), options: paymentOptions(o.pack).map((x) => ({ ...x, label: GENERIC_METHODS.includes(x.id) ? t(lang, `pm_${x.id}`) : x.label })) },
+        columns: columns(lang, o.words), social: [...SOCIAL], socialLinks: SOCIAL.map((id) => ({ id, href: SOCIAL_LINKS[id] })), download: [{ id: "appstore", label: t(lang, "appstore") }, { id: "gplay", label: t(lang, "gplay") }, { id: "pwa", label: t(lang, "pwa") }, { id: "lite", label: LITE_NAME }],
+        payments: { title: t(lang, "payments"), marks: paymentMarks(o.pack), options: paymentOptions(o.pack, !o.pack || o.pack.code === SAMPLE_PACK).map((x) => ({ ...x, label: GENERIC_METHODS.includes(x.id) ? t(lang, `pm_${x.id}`) : x.label })) },
         labels: { language: t(lang, "language"), region: t(lang, "region"), social: t(lang, "social"), download: t(lang, "download"), topics: t(lang, "nlTopics"), footer: t(lang, "footerLabel"), home: t(lang, "logoHome") },
         legal: { copyright: copyright(currentYear(o.now, tz)), links: [txt(lang, "terms", "terms", "/legal/terms"), txt(lang, "privacy", "privacy", "/legal/privacy"), txt(lang, "cookies", "cookies", "/legal/cookies"), txt(lang, "privacy_choices", "privacy_choices", "/legal/cookies#choices"),
                 txt(lang, "compliance", "compliance", "/legal/compliance"), txt(lang, "accessibility", "accessibility", "/legal/accessibility")] },
@@ -2731,12 +2735,12 @@ function buildFooter(o) {
 const newsArt = (data) => (data.pictures?.newsLight && data.pictures.newsDark ? { light: decorative(data.pictures.newsLight), dark: decorative(data.pictures.newsDark) } : undefined);
 const decorative = (svg) => svg.replace(/<title[^>]*>[\s\S]*?<\/title>/g, "").replace(/\s(?:id|aria-labelledby|aria-describedby)="[^"]*"/g, "").replace(/\srole="img"/g, "");
 const FOOTER_EMAIL_ID = "fnewsEmail";
-function mainFooterHtml(f, esc, icon, logo, emailBox, art) {
+function mainFooterHtml(f, esc, icon, out, logo, emailBox, art) {
     const link = (i) => `<li><a href="${esc(i.href)}">${i.plain ? `<span class="fname">${esc(i.label)}</span> <span class="fplain">(${esc(i.plain)})</span>` : esc(i.label)}</a></li>`;
     const cols = f.columns.map((c) => `<section class="fcol" data-span="${c.span}" style="--span:${c.span}"><h3>${esc(c.title)}</h3><ul>${c.items.map(link).join("")}</ul></section>`).join("");
     const mark = logo ? `<a class="flogo" href="/" aria-label="${esc(f.labels.home)}"><span class="on-light">${logo.light}</span><span class="on-dark">${logo.dark}</span></a>` : "";
     const SOCIAL_NAMES = { linkedin: "LinkedIn", x: "X", facebook: "Facebook", instagram: "Instagram", youtube: "YouTube", tiktok: "TikTok" };
-    const social = f.socialLinks.map((s) => `<li><a href="${esc(s.href)}" target="_blank" rel="noopener">${esc(SOCIAL_NAMES[s.id] ?? s.id)}</a></li>`).join("");
+    const social = f.socialLinks.map((s) => `<li>${out(s.href, SOCIAL_NAMES[s.id] ?? s.id)}</li>`).join("");
     const pay = f.payments.options.map((o) => `<li class="fpay"><span class="ic" aria-hidden="true">${icon(o.icon)}</span>${esc(o.label)}</li>`).join("");
     const n = f.newsletter;
     const topics = n.topics.map((x, i) => `<label class="ftopic"><input type="checkbox" name="topic${i}"> ${esc(x)}</label>`).join("");
@@ -3426,10 +3430,10 @@ function stateButtons(el, states, go) {
         go(pick(states, b.dataset["state"] ?? "", states[0] ?? ""));
     });
 }
-function appMainFooter(words, country, data, emailBox) {
+function appMainFooter(words, country, data, out, emailBox) {
     const p = country.pack();
     return mainFooterHtml(buildFooter({ now: new Date(), lang: words.htmlLang(), words: (k) => (words.has(k) ? words.t(k) : undefined),
-        pack: { code: p.code, name: p.name, currency: p.currency, tz: p.tz, languages: [], providers: p.providers, card_networks: p.card_networks, wallets: p.wallets } }), esc, (id) => data.icons[id] ?? "", data.brand.places["web-footer"] ? { light: markFor(data.brand.places, "web-footer", false, 180).svg, dark: markFor(data.brand.places, "web-footer", true, 180).svg } : undefined, emailBox, newsArt(data));
+        pack: { code: p.code, name: p.name, currency: p.currency, tz: p.tz, languages: [], providers: p.providers, card_networks: p.card_networks, wallets: p.wallets } }), esc, (id) => data.icons[id] ?? "", out, data.brand.places["web-footer"] ? { light: markFor(data.brand.places, "web-footer", false, 180).svg, dark: markFor(data.brand.places, "web-footer", true, 180).svg } : undefined, emailBox, newsArt(data));
 }
 const appShortFooter = (country) => shortFooterHtml(new Date(), country.pack().tz);
 function pageWaiting(w, st, screen, t, redraw, area) {

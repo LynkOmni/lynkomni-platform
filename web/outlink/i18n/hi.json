@@ -1,0 +1,20 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hi",
+ "native": "हिन्दी",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "जारी रखें",
+  "ol_going": "आप यहाँ जा रहे हैं",
+  "ol_leaving": "आप LynkOmni छोड़ रहे हैं",
+  "ol_lookalike": "यह पता LynkOmni का नहीं है। वहाँ कभी अपना पासवर्ड, PIN या कोड न लिखें।",
+  "ol_lookalike_title": "यह साइट सिर्फ़ LynkOmni जैसी दिखती है",
+  "ol_new_tab": "(नए टैब में खुलता है)",
+  "ol_not_ours": "LynkOmni इस साइट या इसके द्वारा आपसे माँगी गई चीज़ों के लिए ज़िम्मेदार नहीं है।",
+  "ol_on_phone": "इसे अपने फ़ोन पर खोलें: कोड स्कैन करें या पता लिखें।",
+  "ol_qr_label": "{site} का QR कोड",
+  "ol_stay": "रुकें"
+ }
+}

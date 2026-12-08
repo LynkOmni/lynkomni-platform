@@ -1,0 +1,20 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "tr",
+ "native": "Türkçe",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "Devam",
+  "ol_going": "Gittiğiniz yer",
+  "ol_leaving": "LynkOmni'den ayrılıyorsunuz",
+  "ol_lookalike": "Bu adres LynkOmni değil. Oraya asla şifrenizi, PIN'inizi veya kodlarınızı yazmayın.",
+  "ol_lookalike_title": "Bu site yalnızca LynkOmni'ye benziyor",
+  "ol_new_tab": "(yeni sekmede açılır)",
+  "ol_not_ours": "LynkOmni bu siteden ve sizden istediklerinden sorumlu değildir.",
+  "ol_on_phone": "Bunu kendi telefonunuzda açın: kodu tarayın ya da adresi yazın.",
+  "ol_qr_label": "{site} için QR kodu",
+  "ol_stay": "Kal"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "am",
+ "native": "አማርኛ",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "ቀጥል",
+  "ol_going": "የሚሄዱት ወደ",
+  "ol_leaving": "LynkOmniን እየለቀቁ ነው",
+  "ol_lookalike": "ይህ አድራሻ LynkOmni አይደለም። የይለፍ ቃልዎን፣ ፒንዎን ወይም ኮዶችዎን እዚያ በጭራሽ አይጻፉ።",
+  "ol_lookalike_title": "ይህ ጣቢያ LynkOmniን ብቻ ይመስላል",
+  "ol_new_tab": "(በአዲስ ትር ይከፈታል)",
+  "ol_not_ours": "LynkOmni ለዚህ ጣቢያ ወይም ከእርስዎ ለሚጠይቀው ነገር ኃላፊነት የለበትም።",
+  "ol_on_phone": "ይህን በራስዎ ስልክ ይክፈቱ፦ ኮዱን ይቃኙ ወይም አድራሻውን ይጻፉ።",
+  "ol_qr_label": "የ{site} የQR ኮድ",
+  "ol_stay": "ቆይ"
+ }
+}

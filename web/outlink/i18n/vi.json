@@ -1,0 +1,20 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "vi",
+ "native": "Tiếng Việt",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "Tiếp tục",
+  "ol_going": "Bạn sắp đến",
+  "ol_leaving": "Bạn đang rời LynkOmni",
+  "ol_lookalike": "Địa chỉ này không phải LynkOmni. Đừng bao giờ nhập mật khẩu, mã PIN hay mã xác nhận ở đó.",
+  "ol_lookalike_title": "Trang này chỉ trông giống LynkOmni",
+  "ol_new_tab": "(mở trong thẻ mới)",
+  "ol_not_ours": "LynkOmni không chịu trách nhiệm về trang này hay những gì trang yêu cầu bạn.",
+  "ol_on_phone": "Mở trên điện thoại của bạn: quét mã hoặc nhập địa chỉ.",
+  "ol_qr_label": "Mã QR cho {site}",
+  "ol_stay": "Ở lại"
+ }
+}

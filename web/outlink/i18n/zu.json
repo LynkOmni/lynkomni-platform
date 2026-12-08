@@ -1,0 +1,20 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zu",
+ "native": "isiZulu",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "Qhubeka",
+  "ol_going": "Uzoya kule sayithi",
+  "ol_leaving": "Uyaphuma ku-LynkOmni",
+  "ol_lookalike": "Leli kheli akulona elika-LynkOmni. Ungalokothi uthayiphe iphasiwedi yakho, i-PIN noma amakhodi lapho.",
+  "ol_lookalike_title": "Le sayithi ifana ne-LynkOmni kuphela",
+  "ol_new_tab": "(ivuleka kuthebhu entsha)",
+  "ol_not_ours": "I-LynkOmni ayinacala ngale sayithi noma ngalokho ekucela kuwe.",
+  "ol_on_phone": "Vula lokhu kufoni yakho: skena ikhodi noma uthayiphe ikheli.",
+  "ol_qr_label": "Ikhodi ye-QR ye-{site}",
+  "ol_stay": "Hlala"
+ }
+}

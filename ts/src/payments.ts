@@ -15,7 +15,7 @@ export const KIND_ICON: Record<PaymentKind, string> = {
 /** Every payment method LynkOmni knows. Labels are the providers' own names, written as plain text. */
 export const PAYMENT_METHODS: Record<string, PaymentMethod> = Object.fromEntries(([
   ["visa", "Visa", "card"], ["mastercard", "Mastercard", "card"],
-  ["momo_mtn", "MTN MoMo", "mobile_money"], ["airtel_money", "Airtel Money", "mobile_money"], ["mpesa", "M-Pesa", "mobile_money"],
+  ["mobile_money", "Mobile Money", "mobile_money"], ["momo_mtn", "MTN MoMo", "mobile_money"], ["airtel_money", "Airtel Money", "mobile_money"], ["mpesa", "M-Pesa", "mobile_money"],
   ["upi", "UPI", "instant"], ["bank_transfer", "Bank transfer", "bank"], ["qr", "QR payment", "qr"],
   ["apple_pay", "Apple Pay", "wallet"], ["google_pay", "Google Pay", "wallet"],
   ["crypto", "Crypto", "crypto"],
@@ -29,12 +29,16 @@ interface PackLike { card_networks?: readonly string[]; wallets?: readonly strin
 
 /** The options to show for one country, in a stable order: card networks, phone wallets, local methods, crypto last.
  *  "card" (the generic acquirer) is represented by the networks, so it is not shown twice. Unknown ids are skipped. */
-export function paymentOptions(pack: PackLike | null): PaymentOption[] {
+/** Mobile money (owner, 8 December 2026): the footer names the method once, "Mobile Money", wherever the country's pack lists a
+ *  mobile money provider (the providers' own names belong to the payment step), and in the global view with no country (the
+ *  generic sample pack) beside the card networks, bank transfer and QR, since LynkOmni takes it through its partners. */
+export function paymentOptions(pack: PackLike | null, global = false): PaymentOption[] {
   const ids: string[] = [];
   const add = (id: string): void => { if (PAYMENT_METHODS[id] && !ids.includes(id)) ids.push(id); };
   (pack?.card_networks ?? GLOBAL_CARD_NETWORKS).forEach(add);
+  if (global || (pack?.providers ?? []).some((p) => PAYMENT_METHODS[p]?.kind === "mobile_money")) add("mobile_money");
   (pack?.wallets ?? []).forEach(add);
-  for (const p of pack?.providers ?? ["bank_transfer"]) if (p !== "card" && p !== "crypto") add(p);
+  for (const p of pack?.providers ?? ["bank_transfer"]) if (p !== "card" && p !== "crypto" && PAYMENT_METHODS[p]?.kind !== "mobile_money") add(p);
   if (pack?.providers?.includes("crypto")) add("crypto");
   return ids.map((id) => ({ id, ...PAYMENT_METHODS[id]!, official: false as const }));
 }

@@ -42,6 +42,6 @@
  "fd_add_item": "Add an item to the basket first.",
  "fd_country_find": "Find a country",
  "fd_country_none": "No country matches. Try its dialling code, like 237.",
-  "fd_find": "Find",
-  "fd_find_none": "Nothing matches. Try fewer letters."
+ "fd_find": "Find",
+ "fd_find_none": "Nothing matches. Try fewer letters."
 }

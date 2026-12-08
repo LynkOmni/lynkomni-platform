@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "de91024724b152b2fa1dae1c5cd8763ebb2801d3b8dc7a0f6c53a5270747720a",
+ "source_sha256": "a8332a6ad2d85618dcb2709e2e8df5f11f532030db1b7707dc979a4bf02d9f21",
  "texts": {
   "ft_about": "Nípa wa",
   "ft_accessibility": "Ìráyèsí",
@@ -51,6 +51,7 @@
   "ft_people": "Àwọn ènìyàn àti iṣẹ́",
   "ft_pm_bank_transfer": "Ìfiránṣẹ́ owó báńkì",
   "ft_pm_crypto": "Kírípítò",
+  "ft_pm_mobile_money": "Owó lórí fóònù",
   "ft_pm_qr": "Ìsanwó QR",
   "ft_pricing": "Iye owó",
   "ft_privacy": "Àṣírí",

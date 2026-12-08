@@ -23,7 +23,7 @@ const T: Record<string, Record<string, string>> = {
     people: "People & Service",
     work: "Work & Records",
     nlText: "Product updates, merchant tips and LynkOmni news.", nlEmail: "Email address", nlConsent: "I agree to receive LynkOmni emails and understand I can unsubscribe at any time.",
-    pm_bank_transfer: "Bank transfer", pm_qr: "QR payment", pm_crypto: "Crypto", follow: "Follow LynkOmni", nlTopics: "Topics", footerLabel: "LynkOmni site links", nlButton: "Subscribe", nlNote: "We will send a confirmation email first. You are not subscribed until you confirm.", tProduct: "Product updates", tMerchant: "Merchant tips", tDev: "Developer updates", tCompany: "Company news" },
+    pm_mobile_money: "Mobile Money", pm_bank_transfer: "Bank transfer", pm_qr: "QR payment", pm_crypto: "Crypto", follow: "Follow LynkOmni", nlTopics: "Topics", footerLabel: "LynkOmni site links", nlButton: "Subscribe", nlNote: "We will send a confirmation email first. You are not subscribed until you confirm.", tProduct: "Product updates", tMerchant: "Merchant tips", tDev: "Developer updates", tCompany: "Company news" },
   fr: { products: "Produits", solutions: "Solutions", developers: "Développeurs", enterprise: "Entreprises et partenaires", company: "Entreprise", resources: "Ressources", support: "Assistance",
     social: "Suivez-nous", download: "Télécharger", payments: "Moyens de paiement", pricing: "Tarifs", merchants: "Commerçants et distribution", suppliers: "Fournisseurs et marketplace",
     currency: "Devises et crypto", cards: "Cartes et dépenses pro", entItem: "Entreprise", integrations: "Intégrations sur mesure", partners: "Programme partenaires", agents: "Devenir agent",
@@ -48,7 +48,11 @@ const say = (lang: string, words: Words | undefined, key: string): string => wor
 /** Every key the footer shows, in one list: web/footer/strings.en.json holds exactly these (tests/test_footer_words). */
 export const FOOTER_KEYS = Object.keys(T["en"]!);
 /** Methods named by a common word (translated); every other method is a provider's own name, written as text. */
-const GENERIC_METHODS: readonly string[] = ["bank_transfer", "qr", "crypto"];
+/** The generic sample pack: the global view with no country chosen (tools/country_packs.py). */
+const SAMPLE_PACK = "XX";
+/** LynkOmni Lite (LITE UPDATE, owner 8 December 2026: under Download): the light delivery of the same app; a name, never translated. */
+export const LITE_NAME = "LynkOmni Lite";
+const GENERIC_METHODS: readonly string[] = ["mobile_money", "bank_transfer", "qr", "crypto"];
 
 /** Fixed text. Never translated, reworded or shortened. */
 export const copyright = (year: number): string => `© ${year} CruxOmni Group. All rights reserved. LynkOmni is a product of CruxOmni Group.`;
@@ -102,7 +106,7 @@ export const SOCIAL_LINKS: Record<(typeof SOCIAL)[number], string> = {
 /** Only methods this country's transactions really use, from the country pack (ts/src/payments.ts). Each is shown as a
  *  LynkOmni method icon plus the provider's name as text; never a copied logo. */
 export function paymentMarks(pack: Pack | null): string[] {
-  return paymentOptions(pack).map((o) => o.id);
+  return paymentOptions(pack, !pack || pack.code === SAMPLE_PACK).map((o) => o.id);
 }
 export function buildFooter(o: { now: Date; pack: Pack | null; lang: string; words?: Words }) {
   const tz = o.pack?.tz ?? "UTC", lang = o.words || T[o.lang] ? o.lang : "en";
@@ -111,8 +115,8 @@ export function buildFooter(o: { now: Date; pack: Pack | null; lang: string; wor
     lang, region: o.pack ? { code: o.pack.code, name: o.pack.name, currency: o.pack.currency } : null, tagline: t(lang, "tagline"),
     newsletter: { name: "LynkLetter", plain: plainOf("LynkLetter", (k) => o.words?.(k) ?? k), title: t(lang, "nlTitle"), text: t(lang, "nlText"), email: t(lang, "nlEmail"), consent: t(lang, "nlConsent"), button: t(lang, "nlButton"), note: t(lang, "nlNote"), preticked: false, doubleOptIn: true,
       topics: [t(lang, "tProduct"), t(lang, "tMerchant"), t(lang, "tDev"), t(lang, "tCompany")] },
-    columns: columns(lang, o.words), social: [...SOCIAL], socialLinks: SOCIAL.map((id) => ({ id, href: SOCIAL_LINKS[id] })), download: [{ id: "appstore", label: t(lang, "appstore") }, { id: "gplay", label: t(lang, "gplay") }, { id: "pwa", label: t(lang, "pwa") }],
-    payments: { title: t(lang, "payments"), marks: paymentMarks(o.pack), options: paymentOptions(o.pack).map((x) => ({ ...x, label: GENERIC_METHODS.includes(x.id) ? t(lang, `pm_${x.id}`) : x.label })) },
+    columns: columns(lang, o.words), social: [...SOCIAL], socialLinks: SOCIAL.map((id) => ({ id, href: SOCIAL_LINKS[id] })), download: [{ id: "appstore", label: t(lang, "appstore") }, { id: "gplay", label: t(lang, "gplay") }, { id: "pwa", label: t(lang, "pwa") }, { id: "lite", label: LITE_NAME }],
+    payments: { title: t(lang, "payments"), marks: paymentMarks(o.pack), options: paymentOptions(o.pack, !o.pack || o.pack.code === SAMPLE_PACK).map((x) => ({ ...x, label: GENERIC_METHODS.includes(x.id) ? t(lang, `pm_${x.id}`) : x.label })) },
     labels: { language: t(lang, "language"), region: t(lang, "region"), social: t(lang, "social"), download: t(lang, "download"), topics: t(lang, "nlTopics"), footer: t(lang, "footerLabel"), home: t(lang, "logoHome") },
     legal: { copyright: copyright(currentYear(o.now, tz)), links: [txt(lang, "terms", "terms", "/legal/terms"), txt(lang, "privacy", "privacy", "/legal/privacy"), txt(lang, "cookies", "cookies", "/legal/cookies"), txt(lang, "privacy_choices", "privacy_choices", "/legal/cookies#choices"),
       txt(lang, "compliance", "compliance", "/legal/compliance"), txt(lang, "accessibility", "accessibility", "/legal/accessibility")] },
@@ -135,12 +139,14 @@ const decorative = (svg: string): string => svg.replace(/<title[^>]*>[\s\S]*?<\/
 export const FOOTER_EMAIL_ID = "fnewsEmail";
 /** art: the LynkLetter picture (visuals spot-newsletter, both themes); it fills the newsletter box beside the sign-up form, so the
  *  box has no empty space (owner, 29 November 2026). */
-export function mainFooterHtml(f: ReturnType<typeof buildFooter>, esc: (s: string) => string, icon: (id: string) => string, logo?: { light: string; dark: string }, emailBox?: (label: string) => string, art?: { light: string; dark: string }): string {
+/** out draws each link that leaves LynkOmni (the social channels): the page passes ts/src/outlink.ts outLinkHtml, so they open
+ *  in a new tab only after the leaving notice (EXTERNAL LINKS, owner 2026-12-08); the footer never draws its own outside link. */
+export function mainFooterHtml(f: ReturnType<typeof buildFooter>, esc: (s: string) => string, icon: (id: string) => string, out: (href: string, label: string) => string, logo?: { light: string; dark: string }, emailBox?: (label: string) => string, art?: { light: string; dark: string }): string {
   const link = (i: Item): string => `<li><a href="${esc(i.href)}">${i.plain ? `<span class="fname">${esc(i.label)}</span> <span class="fplain">(${esc(i.plain)})</span>` : esc(i.label)}</a></li>`;
   const cols = f.columns.map((c) => `<section class="fcol" data-span="${c.span}" style="--span:${c.span}"><h3>${esc(c.title)}</h3><ul>${c.items.map(link).join("")}</ul></section>`).join("");
   const mark = logo ? `<a class="flogo" href="/" aria-label="${esc(f.labels.home)}"><span class="on-light">${logo.light}</span><span class="on-dark">${logo.dark}</span></a>` : "";
   const SOCIAL_NAMES: Record<string, string> = { linkedin: "LinkedIn", x: "X", facebook: "Facebook", instagram: "Instagram", youtube: "YouTube", tiktok: "TikTok" };
-  const social = f.socialLinks.map((s) => `<li><a href="${esc(s.href)}" target="_blank" rel="noopener">${esc(SOCIAL_NAMES[s.id] ?? s.id)}</a></li>`).join("");
+  const social = f.socialLinks.map((s) => `<li>${out(s.href, SOCIAL_NAMES[s.id] ?? s.id)}</li>`).join("");
   const pay = f.payments.options.map((o) => `<li class="fpay"><span class="ic" aria-hidden="true">${icon(o.icon)}</span>${esc(o.label)}</li>`).join("");
   const n = f.newsletter;
   const topics = n.topics.map((x, i) => `<label class="ftopic"><input type="checkbox" name="topic${i}"> ${esc(x)}</label>`).join("");

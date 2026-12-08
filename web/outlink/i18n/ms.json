@@ -1,0 +1,20 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ms",
+ "native": "Bahasa Melayu",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "Teruskan",
+  "ol_going": "Anda menuju ke",
+  "ol_leaving": "Anda akan meninggalkan LynkOmni",
+  "ol_lookalike": "Alamat ini bukan LynkOmni. Jangan sekali-kali menaip kata laluan, PIN atau kod anda di situ.",
+  "ol_lookalike_title": "Laman ini hanya kelihatan seperti LynkOmni",
+  "ol_new_tab": "(dibuka dalam tab baharu)",
+  "ol_not_ours": "LynkOmni tidak bertanggungjawab atas laman ini atau apa yang dimintanya daripada anda.",
+  "ol_on_phone": "Buka ini pada telefon anda sendiri: imbas kod atau taip alamatnya.",
+  "ol_qr_label": "Kod QR untuk {site}",
+  "ol_stay": "Kekal di sini"
+ }
+}
