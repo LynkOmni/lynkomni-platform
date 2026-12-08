@@ -188,12 +188,17 @@
    "needed_from_provider": [
     "licensed bank or payment institution partner per country",
     "virtual account or payout API",
-    "reconciliation file format"
+    "reconciliation file format",
+    "ISO 20022 credit transfer (pain.001) intake and payment status reports for supplier payment runs"
    ],
    "placeholders": [
     {
      "file": "core/providers.py",
      "token": "Simulator"
+    },
+    {
+     "file": "ts/src/aplive.ts",
+     "token": "SandboxBankRail"
     }
    ],
    "when_off": {

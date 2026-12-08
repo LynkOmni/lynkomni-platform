@@ -1,0 +1,163 @@
+{
+ "version": 1,
+ "agreed": "Owner, 8 December 2026: enterprise build step 4a (procure to pay), LynkAcc ERP specification 2.0 (catalog/requirements.v1.json PRC-004, AP-001 to AP-007, MDM-002; Johnny's task ERP-02).",
+ "rule": "One trail from request to payment. A purchase request is checked against its budget and approved before it becomes a purchase order; nothing is bought around the budget or the approval. Goods and services received are recorded against the order and owed until the bill arrives; the bill is matched against the order and what was received, and only the matched part is approved. Suppliers are checked before anyone pays them, and a change to how a supplier is paid needs a second person. Payments leave only in an approved run, through the licensed payment partner, and count only when the partner confirms. Money is whole minor units, quantities whole thousandths, percentages basis points; nothing is a float.",
+ "homes": {
+  "requests_orders_receipts": "lynkstock",
+  "suppliers_bills_payments": "lynkacc"
+ },
+ "requisition": {
+  "states": [
+   "draft",
+   "submitted",
+   "approved",
+   "rejected",
+   "ordered",
+   "cancelled"
+  ],
+  "levels": [
+   {
+    "up_to_minor": 100000,
+    "approvals": 1,
+    "roles": [
+     "manager",
+     "owner"
+    ]
+   },
+   {
+    "up_to_minor": 1000000,
+    "approvals": 1,
+    "roles": [
+     "owner"
+    ]
+   },
+   {
+    "up_to_minor": null,
+    "approvals": 2,
+    "roles": [
+     "manager",
+     "owner"
+    ]
+   }
+  ],
+  "budget": {
+   "rule": "A request is checked against the budget of its account for its year: what was already spent, plus what is already ordered and not yet billed, plus this request. Over the budget it cannot be approved until an owner who did not ask raises the budget or approves going over with a reason, which is kept."
+  },
+  "rule": "The person who asks never approves. Each approval is a different person, of a role the level names. An approved request becomes one purchase order, once."
+ },
+ "order": {
+  "states": [
+   "draft",
+   "sent",
+   "confirmed",
+   "part_received",
+   "received",
+   "closed",
+   "cancelled"
+  ],
+  "kinds": [
+   "goods",
+   "service"
+  ],
+  "rule": "A purchase order comes only from an approved request and never for more than was approved. The supplier confirms it (or proposes another date, which a person accepts). Goods come in, in parts, to stock at the order's price, owed until the bill (account 2010); a service is accepted by a service entry, owed the same way, never stock. Nothing is received beyond the order without a new request. Goods sent back to the supplier leave stock at the cost they came in at and wait for the supplier's credit note."
+ },
+ "suppliers": {
+  "states": [
+   "pending",
+   "approved",
+   "blocked"
+  ],
+  "fields": [
+   "legal_name",
+   "tax_id",
+   "country",
+   "bank",
+   "terms",
+   "currency"
+  ],
+  "sensitive": [
+   "legal_name",
+   "tax_id",
+   "bank",
+   "terms"
+  ],
+  "checks": {
+   "iban": "An IBAN is checked by its form (two letters, two check digits, then 11 to 30 letters or digits) and its check digits (ISO 13616 mod 97); its country's own length comes from the country pack.",
+   "account": "Other bank accounts are 4 to 34 letters or digits with their bank code; the payment partner checks the account itself before the first payment (later item supplier_bank_check).",
+   "tax_id": "A tax number is 4 to 30 letters and digits; the country's own check comes from its pack, unconfirmed until its accountant checks."
+  },
+  "risk_flags": [
+   "bank_changed_recently",
+   "new_supplier",
+   "tax_id_unchecked",
+   "duplicate_bank"
+  ],
+  "recent_days": 30,
+  "rule": "A new supplier is checked and approved by someone other than the person who added it before anything is ordered from it or paid to it. A change to its legal name, tax number, bank details or payment terms waits for a second person, never the one who asked; until then the old details stay in force and nothing is paid to new bank details. A bank change in the last recent_days days is flagged on every payment. Two suppliers with the same bank account are flagged."
+ },
+ "duplicates": {
+  "window_days": 7,
+  "rule": "A bill is a duplicate when the same supplier sent the same invoice number (compared without spaces, dashes, dots and leading zeros, in any letter case), or the same file. It is a likely duplicate, held for a person, when the same supplier has a bill with the same currency and amount within window_days days, or the same number and amount from another supplier with the same bank account."
+ },
+ "notes": {
+  "kinds": [
+   "credit",
+   "debit"
+  ],
+  "rule": "A supplier's credit note lowers what is owed on the bill it names, never below nothing; a debit note adds to it. Both are approved like bills."
+ },
+ "prepayment": {
+  "account": "1320",
+  "rule": "Money paid to a supplier before their bill waits in 1320 and is used up by the bill it was paid for, oldest first; anything left stays owed back by the supplier."
+ },
+ "retention": {
+  "account": "2020",
+  "max_bp": 2000,
+  "rule": "Part of a bill held back (in basis points of the bill, at most max_bp) waits in 2020 until the work is accepted, then a person releases it for payment."
+ },
+ "recurring": {
+  "every": [
+   "month",
+   "quarter",
+   "year"
+  ],
+  "rule": "A repeating bill makes each date's bill once, as a draft for approval like any other bill."
+ },
+ "payment_run": {
+  "states": [
+   "prepared",
+   "approved",
+   "sent",
+   "accepted",
+   "confirmed",
+   "failed"
+  ],
+  "file": "pain.001",
+  "rule": "A run takes every approved bill due by its date from approved suppliers, leaves out held, disputed, likely duplicate and blocked bills and suppliers whose bank change waits, and is approved by someone other than the person who prepared it. Its bank file goes only through the licensed payment partner (provider ledger bank_transfer); the partner says sent, accepted, confirmed or failed for each payment, and a bill is paid only when its payment is confirmed. A failed payment goes back to approved with its reason. Each supplier paid gets a remittance advice naming the bills and notes the payment settles."
+ },
+ "cash_needs": {
+  "weeks": 13,
+  "rule": "What approved bills will need, week by week, by their due dates, with held bills shown apart."
+ },
+ "ownership": {
+  "lynkstock": [
+   "requisitions",
+   "purchase_orders",
+   "goods_receipts",
+   "service_entries",
+   "supplier_returns"
+  ],
+  "lynkacc": [
+   "suppliers",
+   "supplier_changes",
+   "bills",
+   "supplier_notes",
+   "prepayments",
+   "retentions",
+   "recurring_bills",
+   "payment_runs",
+   "remittances"
+  ],
+  "rule": "LynkStock owns what is asked for, ordered and received; LynkAcc owns suppliers, bills and payments. Each reads the other only through its engine."
+ }
+}

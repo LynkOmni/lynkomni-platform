@@ -11,6 +11,7 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "ts", "src")
 O2C = json.load(open(os.path.join(ROOT, "catalog", "o2c.v1.json"), encoding="utf-8"))
+P2P = json.load(open(os.path.join(ROOT, "catalog", "p2p.v1.json"), encoding="utf-8"))
 
 
 def imports(name):
@@ -54,6 +55,18 @@ class FieldOwnership(unittest.TestCase):
         text = open(os.path.join(SRC, "saleslive.ts"), encoding="utf-8").read()
         body = text[text.index("statusFor("):text.index("// ---- the one trail")]
         self.assertIn("Object.freeze", body)
+
+    def test_buying_and_paying_have_one_owner_each(self):
+        """Procure to pay (ERP-02, catalog/p2p.v1.json ownership): LynkStock owns requests, orders and receipts, LynkAcc owns
+        suppliers, bills and payments; neither side, nor LynkCRM, ever writes the other's records except through its engine."""
+        kinds = [k for owner, v in P2P["ownership"].items() if isinstance(v, list) for k in v]
+        self.assertEqual(len(kinds), len(set(kinds)))
+        o2c = {k for v in O2C["ownership"].values() if isinstance(v, list) for k in v}
+        self.assertEqual(set(kinds) & o2c, set(), "a record kind belongs to one register only")
+        for f in ("suplive.ts", "p2plive.ts", "aplive.ts", "buyview.ts"):
+            self.assertNotIn("crmlive", imports(f), f"{f} never writes LynkCRM's records")
+        self.assertNotIn("p2plive", imports("aplive.ts"), "paying suppliers never changes an order or a receipt")
+        self.assertNotIn("aplive", imports("p2plive.ts"), "buying never pays a bill")
 
 
 if __name__ == "__main__":
