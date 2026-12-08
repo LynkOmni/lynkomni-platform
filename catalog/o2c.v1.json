@@ -33,6 +33,7 @@
   ],
   "rule": "A line discount and an order discount add up to the deepest discount on any line; that sets how many different people must approve. The person who asks never approves, and the same person never counts twice. A business may only make the levels stricter."
  },
+ "promotions": {"home": "lynkinv", "doors": ["lynkcrm"], "max": 200, "set_by": ["owner", "manager"], "rule": "A promotion is a percentage off one item, or every item, from a minimum quantity, between a first and a last day, named and set by an owner or a manager. A quote or order line takes the best promotion in force on its day, written on the line with its name, so a later version keeps what the line was given. It is approved when it is set, so it never counts towards the discount approvals; the line's own discount and the order discount still do. A promotion is taken off first, then the line discount, then the order discount, each in whole minor units. An ended promotion stops at once and is kept for the trail."},
  "order": {
   "states": ["confirmed", "credit_hold", "released", "partly_delivered", "delivered", "partly_invoiced", "invoiced", "cancelled"],
   "rule": "Confirming an order checks credit and holds stock. A held order delivers nothing until an owner or manager who did not enter it releases it with a reason. Stock short at confirming is a backorder, filled first-come when stock arrives. Cancelling gives back every unit still held."
@@ -60,6 +61,7 @@
   "price_modes": ["exclusive", "inclusive"],
   "rounding": "per line, half away from zero, in minor units; a document's tax is the sum of its lines",
   "compound": "a compound code is worked out on the line's net plus the codes before it",
+  "currency": "tax is worked out in the document's own currency, line by line; for a document in another currency its amount in the home currency uses the document's rate, a fraction of whole numbers with its source and date, and the part that closes the document takes what is left, so its parts in the home currency add up exactly to its total (LynkInv; INV-01)",
   "place_of_supply": [
    {"when": "buyer in the seller's country", "kind": "the item's code"},
    {"when": "goods leaving the seller's country", "kind": "zero"},

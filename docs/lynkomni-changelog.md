@@ -2,6 +2,15 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.174.0 (2026-12-08)
+- Johnny's ERP-03 (order to cash) passes again, this time with every expected figure worked out by hand beside the test. Enterprise step 3 (order to cash) is closed: ERP-03, CRM-02, CRM-03, CRM-04, INV-01 and FIL-01 have all passed.
+- New: promotions (SD-002). An owner or a manager sets a percentage off one item or every item, from a minimum quantity, between a first and a last day. A quote or order line takes the best promotion in force on its day and keeps it, by name, in later versions. A promotion is approved when it is set, so it never counts towards discount approvals. Ending one stops it at once. Promotions are on the Price books and bundles page, added several at once in the shared table.
+- New: an order's invoice and its return's credit note are now in LynkInv's invoice list too, so LynkInv chases them, puts them on payment plans, takes disputes and takes payments on them like any other invoice. Nothing posts twice. A dispute marked in LynkInv is held in LynkAcc too, out of the credit loss matrix.
+- New: a forward-looking overlay on the expected credit loss (AR-006): a percentage on the matrix for what is expected ahead, with its reason and its source, every change kept, shown on the Receivables page and in the allowance working.
+- The tax register now says how tax works in another currency (TAX-002).
+- Requirements: SD-001, SD-002, SD-003, AR-001, AR-005, AR-006, TAX-001 and TAX-002 accepted. SD-004 (the customer portal) moves to step 7 with its own task ERP-03B, because the portal is built with the customer account frame.
+- 28 new words in all 38 languages.
+
 ## v0.173.0 (2026-12-08)
 - Permissions on every device (owner: "Where is that of other devices like phones, laptops, tablets, browsers").
 - Every staff and customer device now has "This device's access" in its own settings, beside Tones, Hardware and Send. That covers LynkPOS, the counter tablet, the betting counter, the kitchen screen, the stock scanner, the rider phone, the signing tablet, the kiosk and the customer and display screens. The owner or a manager switches each access on once, and staff are never asked. On a device with a staff PIN, only an owner or a manager signed in with their own PIN can change it; anyone else sees "Only the owner or a manager changes this."

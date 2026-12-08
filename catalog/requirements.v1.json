@@ -446,11 +446,7 @@
    ],
    "step": 3,
    "text": "Customer credit profiles, limits, terms, billing schedules and disputes",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/saleslive.ts",
-    "marker": "  setProfile(p: Partial<Profile> & { name: string }): Res {"
-   }
+   "status": "accepted"
   },
   {
    "id": "AR-002",
@@ -502,11 +498,7 @@
    ],
    "step": 3,
    "text": "Ageing, days sales outstanding, exposure and AR-to-GL reconciliation",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/acclive.ts",
-    "marker": "  dso(from: string, to: string): number | null {"
-   }
+   "status": "accepted"
   },
   {
    "id": "AR-006",
@@ -518,11 +510,7 @@
    ],
    "step": 3,
    "text": "Expected credit loss with documented assumptions, provision matrices and forward-looking overlays",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/acclive.ts",
-    "marker": "  ecl(asOf: string) {"
-   }
+   "status": "accepted"
   },
   {
    "id": "BNK-001",
@@ -643,11 +631,7 @@
    ],
    "step": 3,
    "text": "Effective-dated tax rates and determination: inclusive, exclusive, compound, exempt, reverse charge, place of supply",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/taxlive.ts",
-    "marker": "  boxes("
-   }
+   "status": "accepted"
   },
   {
    "id": "TAX-002",
@@ -659,11 +643,7 @@
    ],
    "step": 3,
    "text": "Tax codes mapped to accounts and return boxes; rounding and currency rules documented",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/taxlive.ts",
-    "marker": "  boxes("
-   }
+   "status": "accepted"
   },
   {
    "id": "TAX-003",
@@ -924,11 +904,7 @@
    ],
    "step": 3,
    "text": "Customer hierarchy, ship-to, bill-to and payer, credit status and terms",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/saleslive.ts",
-    "marker": "  setProfile(p: Partial<Profile> & { name: string }): Res {"
-   }
+   "status": "accepted"
   },
   {
    "id": "SD-002",
@@ -940,11 +916,7 @@
    ],
    "step": 3,
    "text": "Quotes, sales orders, price lists, discounts, promotions and approvals with version history",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/saleslive.ts",
-    "marker": "  setPrice(p: PriceItem): Res {"
-   }
+   "status": "accepted"
   },
   {
    "id": "SD-003",
@@ -957,11 +929,7 @@
    ],
    "step": 3,
    "text": "Availability check, allocation, backorders, delivery and returns without duplicate posting",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/saleslive.ts",
-    "marker": "  deliver(no: string, by: string, pick?: { line: number; qty: number }[]): Res {"
-   }
+   "status": "accepted"
   },
   {
    "id": "SD-004",
@@ -971,7 +939,7 @@
    "doors": [
     "lynkcrm"
    ],
-   "step": 3,
+   "step": 7,
    "text": "Customer portal for orders, documents and invoices",
    "status": "due"
   },
@@ -2053,9 +2021,24 @@
     "AR-006",
     "AR-001",
     "SD-001",
-    "SD-004",
     "TAX-001",
     "TAX-002"
+   ],
+   "status": "passed",
+   "report": "ts/test/johnny_erp03.test.ts; project doc claude/lynkomni-erp03-test.md"
+  },
+  {
+   "id": "ERP-03B",
+   "title": "Customer portal",
+   "does": "Northwind's buyer signs in to the customer portal and sees their own quotes, orders, deliveries, invoices, credit notes and statements, downloads documents, accepts a quote and pays an invoice through the payment engine; nobody else's records are ever shown",
+   "products": [
+    "lynkinv",
+    "lynkcrm"
+   ],
+   "passes": "Every figure the buyer sees is the same as LynkInv's and LynkAcc's; the buyer sees only their own company's records; a payment counts only when the provider confirms it",
+   "step": 7,
+   "proves": [
+    "SD-004"
    ],
    "status": "due",
    "report": null
