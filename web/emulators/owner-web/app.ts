@@ -7,7 +7,7 @@ import { PageWait } from "../../../ts/src/placeholder.js";
 import type { UserState } from "../../../ts/src/pos.js";
 import { homeCards, webRule } from "../../../ts/src/business.js";
 import { matchStatement } from "../../../ts/src/agent.js";
-import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, panelChange, panelHtml, stateButtons, appMainFooter, pageWaiting } from "../../../ts/src/emulator.js";
+import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, panelChange, panelHtml, stateButtons, appMainFooter, pageWaiting, randomBelow } from "../../../ts/src/emulator.js";
 import { hardwareNoneHtml, turnFixedHtml } from "../../../ts/src/devicenote.js";
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
@@ -121,7 +121,7 @@ function pmChange(k: string, value: string): void {
   draw();
 }
 function wyAct(a: string): void {
-  const r = waysAct(WY, a, (k) => Math.floor(Math.random() * k));
+  const r = waysAct(WY, a, randomBelow);   // codes come from the crypto source (code scanning rule)
   if (r.go === "pmrole" && PM.pending) {
     const p = PM.pending, me = pmPeople()[0]!, who = pmPeople().find((x) => x.id === p.id);
     PM.pending = null;
