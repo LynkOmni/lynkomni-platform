@@ -697,6 +697,8 @@ html { font-size: 100%; }
 /* A marked name in a sentence or a button: a quiet dotted line says it explains itself on hover, focus or long press. */
 .lname-x:not(.lname-shown):not(.lname-said) { text-decoration: underline dotted; text-decoration-color: var(--border-strong); text-underline-offset: 2px; }
 .lname-shown .lpl { color: var(--text-secondary); }
+/* On a coloured notice (a Sample line, a message) the plain word keeps the notice's own text colour, so it keeps its contrast. */
+.of-sample .lname-shown .lpl, .lf-msg .lname-shown .lpl { color: inherit; }
 /* The note a long press opens: inside the screen, never covering it for long, never animated. */
 .ltip { position: fixed; z-index: 60; max-inline-size: min(280px, calc(100vw - 16px)); padding: 8px 12px; border: 1px solid var(--border-strong);
   border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-primary); font: 14px/1.4 var(--font-body); display: grid; gap: 4px; }
