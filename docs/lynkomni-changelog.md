@@ -11,6 +11,7 @@ What changed in each version, in plain words, newest first. Version numbers: `0.
 - LynkInv's pages in the browser and the Business app: Overview, Invoices (each invoice on its own page), New invoice (customer form and an editable table of lines), Payments and credit, Credit control and Subscriptions and usage, in every language.
 - Johnny's INV-01 passes with hand-worked figures (10,000 invoices in 12 currencies, then the Fabrikam and Contoso run alone and linked); AR-002, AR-003 and AR-004 are accepted. E-invoicing (TAX-004) moves to a new step 11 task, INV-01B, e-invoices in the sandbox.
 - Fixed on the way: the journal kinds of sales invoices, credit notes, stock, receipts, assets, impairments and refunds now have their words in LynkAcc's journal list.
+- The layout check now treats LynkAcc's wide registers like tabs: a table inside its own sideways-scrolling box (.acl-scroll, itself still checked) is reached by scrolling. The receivables ageing table showed this once LynkInv's sample invoices reached LynkAcc's books.
 - Size budgets: the Business app file to 6,450 KB and the owner's computer view to 4,300 KB, for LynkInv's engine and its 173 words in 38 languages (a real app downloads one language at a time). First-screen and tap budgets are unchanged.
 
 ## v0.169.0 (2026-12-08)
