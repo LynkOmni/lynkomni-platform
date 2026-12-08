@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "53d93c19d8b4fc76fcf4883b7ab03fed7973e7e8547efb4bd66ca2256837ffd4",
+ "source_sha256": "a484916f0fc112dddd344621c4c992c11aab74d705ff249430720fd337fb1e3d",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -2403,7 +2403,6 @@
   "pl_hint_review": "Wọ́n yàn wá nítorí ìrànlọ́wọ́",
   "pl_hint_rule": "Japan",
   "pl_hint_step": "Àyẹ̀wò ààbò",
-  "pl_lead_n": "Ẹni tó lè di oníbàárà {n}",
   "pl_leads": "Àwọn tó lè di oníbàárà rẹ",
   "pl_leads_empty": "Kò sí ẹni tó lè di oníbàárà síbẹ̀.",
   "pl_leads_how": "Ẹnì kọ̀ọ̀kan ń pa ibi tó ti wá mọ́ àti ohun tí ó gbà. Ẹnì kọ̀ọ̀kan ń lọ sọ́dọ̀ ènìyàn kan gẹ́gẹ́ bí òfin rẹ, ìdáhùn tó pẹ́ sì ń lọ sọ́dọ̀ alábòójútó òfin náà.",

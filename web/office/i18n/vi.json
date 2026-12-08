@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "53d93c19d8b4fc76fcf4883b7ab03fed7973e7e8547efb4bd66ca2256837ffd4",
+ "source_sha256": "a484916f0fc112dddd344621c4c992c11aab74d705ff249430720fd337fb1e3d",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -2403,7 +2403,6 @@
   "pl_hint_review": "Họ chọn chúng ta vì dịch vụ hỗ trợ",
   "pl_hint_rule": "Nhật Bản",
   "pl_hint_step": "Xem xét bảo mật",
-  "pl_lead_n": "Khách tiềm năng {n}",
   "pl_leads": "Khách tiềm năng của bạn",
   "pl_leads_empty": "Chưa có khách tiềm năng.",
   "pl_leads_how": "Mỗi khách tiềm năng giữ nguồn gốc và điều người đó đã đồng ý. Mỗi người được giao cho một người theo quy tắc của bạn, và câu trả lời trễ chuyển cho quản lý của quy tắc.",

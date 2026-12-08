@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "53d93c19d8b4fc76fcf4883b7ab03fed7973e7e8547efb4bd66ca2256837ffd4",
+ "source_sha256": "a484916f0fc112dddd344621c4c992c11aab74d705ff249430720fd337fb1e3d",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -2403,7 +2403,6 @@
   "pl_hint_review": "They chose us for the support",
   "pl_hint_rule": "Japan",
   "pl_hint_step": "Security review",
-  "pl_lead_n": "Lead {n}",
   "pl_leads": "Your leads",
   "pl_leads_empty": "No leads yet.",
   "pl_leads_how": "Every lead keeps where it came from and what the person agreed to. Each goes to one person by your rules, and a late answer goes to the rule's manager.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "53d93c19d8b4fc76fcf4883b7ab03fed7973e7e8547efb4bd66ca2256837ffd4",
+ "source_sha256": "a484916f0fc112dddd344621c4c992c11aab74d705ff249430720fd337fb1e3d",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -2403,7 +2403,6 @@
   "pl_hint_review": "他們因為支援服務選擇了我們",
   "pl_hint_rule": "日本",
   "pl_hint_step": "安全審查",
-  "pl_lead_n": "潛在客戶 {n}",
   "pl_leads": "您的潛在客戶",
   "pl_leads_empty": "還沒有潛在客戶。",
   "pl_leads_how": "每位潛在客戶都會保留來源以及對方同意的內容。每位依您的規則交給一個人，逾期的回覆會轉給該規則的經理。",

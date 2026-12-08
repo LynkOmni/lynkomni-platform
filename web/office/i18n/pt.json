@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "53d93c19d8b4fc76fcf4883b7ab03fed7973e7e8547efb4bd66ca2256837ffd4",
+ "source_sha256": "a484916f0fc112dddd344621c4c992c11aab74d705ff249430720fd337fb1e3d",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -2403,7 +2403,6 @@
   "pl_hint_review": "Escolheram a gente pelo suporte",
   "pl_hint_rule": "Japão",
   "pl_hint_step": "Revisão de segurança",
-  "pl_lead_n": "Contato {n}",
   "pl_leads": "Seus contatos potenciais",
   "pl_leads_empty": "Ainda não há contatos potenciais.",
   "pl_leads_how": "Cada contato guarda a origem e o que a pessoa aceitou. Cada um vai para uma pessoa pelas suas regras, e uma resposta atrasada passa ao gestor da regra.",

@@ -95,6 +95,12 @@
    "purpose": "Coupon"
   },
   {
+   "code": "DEAL",
+   "prefix": "LODEAL-",
+   "name": "Deal",
+   "purpose": "One deal in a LynkCRM pipeline, opened by its own address (owner 2026-12-08, enterprise step 3)"
+  },
+  {
    "code": "DEV",
    "prefix": "LODEV-",
    "name": "Device",
@@ -135,6 +141,12 @@
    "prefix": "LOINV-",
    "name": "Invoice",
    "purpose": "Invoice"
+  },
+  {
+   "code": "LEAD",
+   "prefix": "LOLEAD-",
+   "name": "Lead",
+   "purpose": "One lead in LynkCRM, captured from any channel and opened by its own address until it is converted or set aside (owner 2026-12-08, enterprise step 3)"
   },
   {
    "code": "LST",

@@ -2,6 +2,10 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.169.0 (2026-12-08)
+- Leads and deals get their own public ids (owner: do what the architecture needs). Every LynkCRM lead now carries a LOLEAD- id and every deal a LODEAL- id from the identifier registry (random, with the check digit, never given twice), shown on the lists, in the deal room and in the files made from them, and a deal opens by its id. Their addresses join the address map: app.lynkomni.com/crm/leads, /crm/leads/(LOLEAD), /crm/deals and /crm/deals/(LODEAL), workspace side only. The registry now has 55 types in every language's checks (Python, TypeScript, Rust, Kotlin, Swift).
+- LEAD-001's LynkGrow door is written into Johnny's step 8 task CRM-07: leads from LynkGrow's forms and campaigns will go into LynkCRM's own lead engine with their source, campaign and consent.
+
 ## v0.168.0 (2026-12-08)
 - Contracts in LynkFiles (enterprise step 3d, Johnny's task FIL-01). A contract is built from the business's own clause library and kept in versions, each with the fingerprint of its whole text. It is signed only through LynkFiles' signing engine: the signer signs the exact version they saw, a change while it is out makes a new version and cancels the request, and a signed contract never changes again (an amendment, signed the same way, changes what is in force).
 - Obligations repeat on their own dates (31 March plus 3 months is 30 June), late ones show with Mark done; renewal alerts come 90, 60 and 30 days before the last day to give notice; an automatic renewal runs the term on unless notice was given in time. A legal hold, set and lifted only by an owner or manager with a reason, freezes the contract, its versions, amendments, obligations and files; a held contract is not even renewed until the hold is lifted.

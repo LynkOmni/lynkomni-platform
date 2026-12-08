@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "53d93c19d8b4fc76fcf4883b7ab03fed7973e7e8547efb4bd66ca2256837ffd4",
+ "source_sha256": "a484916f0fc112dddd344621c4c992c11aab74d705ff249430720fd337fb1e3d",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añade todas las cuentas que necesites: escribe una por fila, añade filas o pégalas desde una hoja de cálculo.",
@@ -2403,7 +2403,6 @@
   "pl_hint_review": "Nos eligieron por el soporte",
   "pl_hint_rule": "Japón",
   "pl_hint_step": "Revisión de seguridad",
-  "pl_lead_n": "Contacto {n}",
   "pl_leads": "Sus contactos potenciales",
   "pl_leads_empty": "Aún no hay contactos potenciales.",
   "pl_leads_how": "Cada contacto guarda su origen y lo que la persona aceptó. Cada uno va a una persona según sus reglas, y una respuesta tardía pasa al responsable de la regla.",

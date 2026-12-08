@@ -2324,7 +2324,7 @@
   {
    "id": "CRM-07",
    "title": "Campaign journey",
-   "does": "Launch journey by email, text and in-app to 20,000 with consent suppression, a cap, a branch and an unsubscribe mid-journey",
+   "does": "Launch journey by email, text and in-app to 20,000 with consent suppression, a cap, a branch and an unsubscribe mid-journey; LEAD-001's LynkGrow door: leads from LynkGrow's forms and campaigns go into LynkCRM's own lead engine (ts/src/leadlive.ts, one engine, many doors), with their source, campaign and consent",
    "products": [
     "lynkgrow",
     "lynkcrm"

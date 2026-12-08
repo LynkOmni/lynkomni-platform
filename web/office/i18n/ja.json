@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "53d93c19d8b4fc76fcf4883b7ab03fed7973e7e8547efb4bd66ca2256837ffd4",
+ "source_sha256": "a484916f0fc112dddd344621c4c992c11aab74d705ff249430720fd337fb1e3d",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -2403,7 +2403,6 @@
   "pl_hint_review": "サポートを評価して選んでくれた",
   "pl_hint_rule": "日本",
   "pl_hint_step": "セキュリティ確認",
-  "pl_lead_n": "見込み客 {n}",
   "pl_leads": "あなたの見込み客",
   "pl_leads_empty": "まだ見込み客はいません。",
   "pl_leads_how": "各見込み客は出どころと、本人が同意した内容を保持します。それぞれルールに従って一人に届き、返信が遅れるとルールのマネージャーに回ります。",

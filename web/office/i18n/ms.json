@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "53d93c19d8b4fc76fcf4883b7ab03fed7973e7e8547efb4bd66ca2256837ffd4",
+ "source_sha256": "a484916f0fc112dddd344621c4c992c11aab74d705ff249430720fd337fb1e3d",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -2403,7 +2403,6 @@
   "pl_hint_review": "Mereka memilih kami kerana sokongannya",
   "pl_hint_rule": "Jepun",
   "pl_hint_step": "Semakan keselamatan",
-  "pl_lead_n": "Prospek {n}",
   "pl_leads": "Prospek anda",
   "pl_leads_empty": "Belum ada prospek.",
   "pl_leads_how": "Setiap prospek menyimpan asalnya dan apa yang dipersetujui orangnya. Setiap prospek pergi kepada seorang mengikut peraturan anda, dan jawapan lewat berpindah kepada pengurus peraturan.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "53d93c19d8b4fc76fcf4883b7ab03fed7973e7e8547efb4bd66ca2256837ffd4",
+ "source_sha256": "a484916f0fc112dddd344621c4c992c11aab74d705ff249430720fd337fb1e3d",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -2403,7 +2403,6 @@
   "pl_hint_review": "Pinili nila kami dahil sa suporta",
   "pl_hint_rule": "Japan",
   "pl_hint_step": "Pagsusuri sa seguridad",
-  "pl_lead_n": "Lead {n}",
   "pl_leads": "Mga lead mo",
   "pl_leads_empty": "Wala pang lead.",
   "pl_leads_how": "Itinatago ng bawat lead ang pinagmulan nito at ang pinayagan ng tao. Bawat isa ay napupunta sa isang tao ayon sa mga patakaran mo, at ang huling sagot ay napupunta sa tagapamahala ng patakaran.",

@@ -133,7 +133,7 @@ export class PipeView {
     const rules = this.leads.rules.length, all = this.leads.leads;
     if (!rules && !all.length) return `${this.top("crm_leads")}${this.emptyFirst("pl_leads_empty")}`;
     const rows = all.slice().reverse().map((l) => [
-      `<strong>${plEsc(l.name || l.company)}</strong><br><span class="note">${plEsc([this.t("pl_lead_n", { n: l.n }), l.name ? l.company : ""].filter(Boolean).join(" · "))}</span>`,
+      `<strong>${plEsc(l.name || l.company)}</strong><br><span class="note">${plEsc([l.id, l.name ? l.company : ""].filter(Boolean).join(" · "))}</span>`,
       `${plEsc(l.touches.map((t) => [this.t(`ld_src_${t.source}`), t.campaign || t.partner].filter(Boolean).join(" · ")).join(" + "))}<br><span class="note">${plEsc(`${l.country} · ${l.language}`)}</span>`,
       `${plEsc(l.owner ? this.name(l.owner) : "")}<br><span class="note">${plEsc(l.rule ? this.leads.rules.find((r) => r.id === l.rule)?.name ?? "" : this.t("pl_fallback"))}</span><br>${this.dueHtml(l)}`,
       `<div class="pl-score">${this.scoreHtml(l)}</div>${this.leadActs(l)}`]);
@@ -198,7 +198,7 @@ export class PipeView {
   // ---- deals -------------------------------------------------------------------------------------------------------------------
   private dealRow(d: Deal): string[] {
     const slipped = d.slips.reduce((s, x) => s + x.days, 0);
-    return [`<button class="link" data-act="of:pl:deal:${d.n}">${plEsc(d.name)}</button><br><span class="note">${plEsc(this.crm().account(d.account)?.name ?? "")}</span>`, plEsc(this.t(`of_stage_${d.stage}`)),
+    return [`<button class="link" data-act="of:pl:deal:${d.id}">${plEsc(d.name)}</button><br><span class="note">${plEsc(`${d.id} · ${this.crm().account(d.account)?.name ?? ""}`)}</span>`, plEsc(this.t(`of_stage_${d.stage}`)),
       `<span class="of-nowrap">${plEsc(majorText(d.amount, d.currency))}</span>`, `<span class="of-nowrap">${plEsc(d.close)}</span>${slipped ? `<br><span class="note">${plEsc(this.t("dl_slipped_days", { n: slipped }))}</span>` : ""}`];
   }
   private dealsPage(): string {
@@ -227,7 +227,7 @@ export class PipeView {
   private board(): string {
     const seen = this.deals.visible(this.who), f = this.deals.forecast(this.who);
     if (!seen.length) return `${this.top("crm_pipeline")}<div class="of-empty"><p>${plEsc(this.t("pl_deals_empty"))}</p><div class="acl-acts"><button class="secondary" data-act="of:pl:go:crm_deals">${plEsc(this.t("pl_new_deal"))}</button></div></div>`;
-    const cols = STAGES.map((st) => `<section class="of-col"><h2>${plEsc(this.t(`of_stage_${st}`))}</h2>${seen.filter((d) => d.stage === st).map((d) => `<div class="card"><button class="link" data-act="of:pl:deal:${d.n}">${plEsc(d.name)}</button><span class="note">${plEsc(this.crm().account(d.account)?.name ?? "")}</span><strong class="of-nowrap">${plEsc(majorText(d.amount, d.currency))}</strong></div>`).join("")}</section>`).join("");
+    const cols = STAGES.map((st) => `<section class="of-col"><h2>${plEsc(this.t(`of_stage_${st}`))}</h2>${seen.filter((d) => d.stage === st).map((d) => `<div class="card"><button class="link" data-act="of:pl:deal:${d.id}">${plEsc(d.name)}</button><span class="note">${plEsc(this.crm().account(d.account)?.name ?? "")}</span><strong class="of-nowrap">${plEsc(majorText(d.amount, d.currency))}</strong></div>`).join("")}</section>`).join("");
     const byCur = new Map<string, number>();
     for (const row of f.deals) { const d = this.deals.deal(Number(row.id))!; byCur.set(d.currency, (byCur.get(d.currency) ?? 0) + row.weighted); }
     const likely = [...byCur.entries()].map(([cur, v]) => majorText(v, cur)).join(" + ") || majorText(0, seen[0]!.currency);
@@ -260,7 +260,7 @@ export class PipeView {
       s.done ? plEsc(this.t("dl_done_on", { date: s.done })) : `${late.has(s.n) ? `<strong>${plEsc(this.t("dl_overdue"))}</strong> ` : ""}<button class="secondary" data-act="of:pl:stepdone:${s.n}">${plEsc(this.t("pl_mark_done"))}</button>`])) : `<p class="note">${plEsc(this.t("pl_plan_none"))}</p>`;
     const team = `<ul class="rows">${d.team.map((m) => `<li class="crl-row"><span>${plEsc(this.name(m.who))}</span><span class="note">${plEsc(this.t(`dl_tr_${m.role}`))}</span></li>`).join("")}</ul>
       <div class="acl-acts">${this.select("plTW", "t_who", "pl_f_person", this.personOpts().filter(([id]) => !d.team.some((m) => m.who === id)))}${this.select("plTR", "t_role", "of_col_role", this.words("dl_tr_", DEAL_RULES.team_roles.filter((r) => r !== "owner")))}<button class="secondary" data-act="of:pl:member">${plEsc(this.t("pl_add_member"))}</button></div>`;
-    return `<p><button class="link" data-act="of:pl:back">${plEsc(this.t("of_back_to_list"))}</button></p><h1>${plEsc(d.name)}</h1>${this.sampleLine()}${this.people()}${this.noteHtml()}
+    return `<p><button class="link" data-act="of:pl:back">${plEsc(this.t("of_back_to_list"))}</button></p><h1>${plEsc(d.name)}</h1><p class="note">${plEsc(d.id)}</p>${this.sampleLine()}${this.people()}${this.noteHtml()}
       <table class="of-table"><tbody>${facts.map(([k, v]) => `<tr><th scope="row">${plEsc(this.t(k))}</th><td>${plEsc(v)}</td></tr>`).join("")}</tbody></table>
       ${d.stage === "won" || d.stage === "lost" ? "" : `<h2>${plEsc(this.t("pl_next"))}</h2>${g.steps.length ? `<ul class="rows">${g.steps.map((s) => `<li>${plEsc(s)}</li>`).join("")}</ul>` : `<p class="note">${plEsc(this.t("pl_no_playbook"))}</p>`}`}
       <h2>${plEsc(this.t("pl_gate"))}</h2><p class="note">${plEsc(this.t("pl_gate_how"))}</p>${exits.length ? this.table(["of_col_stage", "pl_col_question", "of_col_state"], exits) : `<p class="note">${plEsc(this.t("pl_no_questions"))}</p>`}
@@ -317,9 +317,9 @@ export class PipeView {
     const root = typeof document !== "undefined" ? document.documentElement : null;
     const sections = page === "crm_leads"
       ? [{ heading: this.t("pl_leads"), table: { head: [this.t("pl_col_lead"), this.t("crl_f_name"), this.t("crl_f_account"), this.t("crl_f_country"), this.t("gl_f_owner"), this.t("of_col_state")],
-          rows: this.leads.leads.map((l) => [String(l.n), l.name, l.company, l.country, l.owner ? this.name(l.owner) : "", this.t(`ld_st_${l.state}`)]) } }]
+          rows: this.leads.leads.map((l) => [l.id, l.name, l.company, l.country, l.owner ? this.name(l.owner) : "", this.t(`ld_st_${l.state}`)]) } }]
       : [{ heading: this.t("pl_deals"), table: { head: [this.t("pl_f_deal"), this.t("crl_f_account"), this.t("of_col_stage"), this.t("acl_f_amount_plain"), this.t("pl_f_close")],
-          rows: this.deals.visible(this.who).map((d) => [d.name, this.crm().account(d.account)?.name ?? "", this.t(`of_stage_${d.stage}`), majorText(d.amount, d.currency), d.close]) } }];
+          rows: this.deals.visible(this.who).map((d) => [`${d.name} (${d.id})`, this.crm().account(d.account)?.name ?? "", this.t(`of_stage_${d.stage}`), majorText(d.amount, d.currency), d.close]) } }];
     return { title: this.t(`of_page_${page}`), about: [this.t("of_out_made", { date: this.c.today })], sections, lang: root?.lang || "en", dir: root?.dir === "rtl" ? "rtl" : "ltr", file: `${this.t(`of_page_${page}`)} ${this.c.today}` };
   }
 
@@ -376,7 +376,7 @@ export class PipeView {
     else if (k === "convert") this.why(this.leads.convert(Number(v), who), "pl_converted");
     else if (k === "dq") this.why(this.leads.disqualify(Number(v), this.pick("dq", [[LEAD_DQ[0]!, ""]]), who), "acl_ok_kept");
     else if (k === "score") this.leads.score(Number(v));
-    else if (k === "deal") this.dealOpen = Number(v);
+    else if (k === "deal") this.dealOpen = this.deals.byId(v)?.n ?? 0;   // a deal opens by its address (LODEAL-)
     else if (k === "back") this.dealOpen = 0;
     else if (k === "opendeal") this.openDeal();
     else if (k === "savepipe") this.savePipe();

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "53d93c19d8b4fc76fcf4883b7ab03fed7973e7e8547efb4bd66ca2256837ffd4",
+ "source_sha256": "a484916f0fc112dddd344621c4c992c11aab74d705ff249430720fd337fb1e3d",
  "texts": {
   "acl_accounts_added": "계정 {n}개를 추가했습니다.",
   "acl_accounts_how": "필요한 만큼 계정을 추가하세요: 한 행에 하나씩 입력하거나, 행을 추가하거나, 스프레드시트에서 붙여 넣으세요.",
@@ -2403,7 +2403,6 @@
   "pl_hint_review": "지원 때문에 우리를 선택함",
   "pl_hint_rule": "일본",
   "pl_hint_step": "보안 검토",
-  "pl_lead_n": "잠재 고객 {n}",
   "pl_leads": "내 잠재 고객",
   "pl_leads_empty": "아직 잠재 고객이 없습니다.",
   "pl_leads_how": "각 잠재 고객은 유입 경로와 본인이 동의한 내용을 간직합니다. 각각 규칙에 따라 한 사람에게 가고, 늦은 답변은 규칙 관리자에게 넘어갑니다.",

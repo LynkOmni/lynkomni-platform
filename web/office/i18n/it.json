@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "53d93c19d8b4fc76fcf4883b7ab03fed7973e7e8547efb4bd66ca2256837ffd4",
+ "source_sha256": "a484916f0fc112dddd344621c4c992c11aab74d705ff249430720fd337fb1e3d",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiungi tutti i conti che ti servono: scrivine uno per riga, aggiungi righe o incollali da un foglio di calcolo.",
@@ -2403,7 +2403,6 @@
   "pl_hint_review": "Ci hanno scelti per l’assistenza",
   "pl_hint_rule": "Giappone",
   "pl_hint_step": "Verifica di sicurezza",
-  "pl_lead_n": "Contatto {n}",
   "pl_leads": "I tuoi contatti potenziali",
   "pl_leads_empty": "Ancora nessun contatto potenziale.",
   "pl_leads_how": "Ogni contatto conserva la provenienza e ciò che la persona ha accettato. Ognuno va a una persona secondo le tue regole, e una risposta in ritardo passa al responsabile della regola.",
