@@ -319,6 +319,11 @@
    "id": "enterprise_requirements",
    "what": "LynkAcc and LynkCRM are the enterprise hubs and serve each other; their parts branch to LynkInv, LynkProj, LynkHR, LynkStock and the other related products, raised to the same level; every product fully handles what is assigned to it on its own (one engine, many doors); every requirement in catalog/requirements.v1.json is proved by a Johnny task before it is accepted",
    "enforced_by": "tests/test_requirements.py"
+  },
+  {
+   "id": "outside_links",
+   "what": "Every link that leaves LynkOmni, anywhere in the ecosystem, goes only through ts/src/outlink.ts: it opens in a new tab with no opener and no referrer, only after the notice that the person is leaving LynkOmni (every time, a stronger warning on a look-alike address, never on a payment, PIN, cash count, void, refund, signature or fiscal screen); inside LynkOmni means only the hosts of catalog/addresses.v1.json; a device with no browser shows the address and its QR instead; a licensed partner's secure page inside a LynkOmni step is not a leave",
+   "enforced_by": "tests/test_outlinks.py"
   }
  ],
  "not_applicable": {

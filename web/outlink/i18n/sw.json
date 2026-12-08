@@ -1,0 +1,20 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sw",
+ "native": "Kiswahili",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "Endelea",
+  "ol_going": "Unaenda",
+  "ol_leaving": "Unaondoka LynkOmni",
+  "ol_lookalike": "Anwani hii si LynkOmni. Usiandike kamwe nenosiri, PIN au misimbo yako huko.",
+  "ol_lookalike_title": "Tovuti hii inafanana tu na LynkOmni",
+  "ol_new_tab": "(inafunguka kwenye kichupo kipya)",
+  "ol_not_ours": "LynkOmni haiwajibiki kwa tovuti hii wala kwa inachokuomba.",
+  "ol_on_phone": "Fungua hii kwenye simu yako mwenyewe: changanua msimbo au andika anwani.",
+  "ol_qr_label": "Msimbo wa QR wa {site}",
+  "ol_stay": "Baki"
+ }
+}

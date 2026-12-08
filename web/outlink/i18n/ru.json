@@ -1,0 +1,20 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ru",
+ "native": "Русский",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "Продолжить",
+  "ol_going": "Вы переходите на",
+  "ol_leaving": "Вы покидаете LynkOmni",
+  "ol_lookalike": "Этот адрес не LynkOmni. Никогда не вводите там пароль, PIN-код или коды.",
+  "ol_lookalike_title": "Этот сайт только похож на LynkOmni",
+  "ol_new_tab": "(откроется в новой вкладке)",
+  "ol_not_ours": "LynkOmni не отвечает за этот сайт и за то, что он у вас просит.",
+  "ol_on_phone": "Откройте это на своём телефоне: отсканируйте код или введите адрес.",
+  "ol_qr_label": "QR-код для {site}",
+  "ol_stay": "Остаться"
+ }
+}

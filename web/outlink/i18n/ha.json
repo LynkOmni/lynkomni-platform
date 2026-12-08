@@ -1,0 +1,20 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ha",
+ "native": "Hausa",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "Ci gaba",
+  "ol_going": "Za ka je",
+  "ol_leaving": "Kana barin LynkOmni",
+  "ol_lookalike": "Wannan adireshin ba LynkOmni ba ne. Kada ka taɓa rubuta kalmar sirrinka, PIN ko lambobin sirri a can.",
+  "ol_lookalike_title": "Wannan shafi kamar LynkOmni kawai yake",
+  "ol_new_tab": "(zai buɗe a sabon shafi)",
+  "ol_not_ours": "LynkOmni ba ta da alhakin wannan shafi ko abin da yake nema daga gare ka.",
+  "ol_on_phone": "Buɗe wannan a wayarka: duba lambar ko rubuta adireshin.",
+  "ol_qr_label": "Lambar QR ta {site}",
+  "ol_stay": "Zauna"
+ }
+}

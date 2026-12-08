@@ -1,0 +1,20 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "rw",
+ "native": "Ikinyarwanda",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "Komeza",
+  "ol_going": "Ugiye kuri",
+  "ol_leaving": "Urimo kuva kuri LynkOmni",
+  "ol_lookalike": "Iyi aderesi si iya LynkOmni. Ntuzigere wandikaho ijambo ry’ibanga, PIN cyangwa kode zawe.",
+  "ol_lookalike_title": "Uru rubuga rusa na LynkOmni gusa",
+  "ol_new_tab": "(irafunguka mu idirishya rishya)",
+  "ol_not_ours": "LynkOmni ntiyiryozwa uru rubuga cyangwa ibyo rugusaba.",
+  "ol_on_phone": "Fungura ibi kuri telefoni yawe: soma kode cyangwa wandike aderesi.",
+  "ol_qr_label": "Kode ya QR ya {site}",
+  "ol_stay": "Guma hano"
+ }
+}

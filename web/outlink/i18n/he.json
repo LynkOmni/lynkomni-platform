@@ -1,0 +1,20 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "he",
+ "native": "עברית",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "להמשיך",
+  "ol_going": "היעד",
+  "ol_leaving": "יציאה מ-LynkOmni",
+  "ol_lookalike": "הכתובת הזאת אינה LynkOmni. לעולם אין להקליד שם סיסמה, PIN או קודים.",
+  "ol_lookalike_title": "האתר הזה רק נראה כמו LynkOmni",
+  "ol_new_tab": "(נפתח בכרטיסייה חדשה)",
+  "ol_not_ours": "LynkOmni אינה אחראית לאתר הזה או למה שהוא מבקש ממך.",
+  "ol_on_phone": "אפשר לפתוח את זה בטלפון שלך: לסרוק את הקוד או להקליד את הכתובת.",
+  "ol_qr_label": "קוד QR עבור {site}",
+  "ol_stay": "להישאר"
+ }
+}

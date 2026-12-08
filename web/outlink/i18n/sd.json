@@ -1,0 +1,20 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sd",
+ "native": "سنڌي",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "جاري رکو",
+  "ol_going": "توهان وڃي رهيا آهيو",
+  "ol_leaving": "توهان LynkOmni ڇڏي رهيا آهيو",
+  "ol_lookalike": "هي پتو LynkOmni جو ناهي. اتي ڪڏهن به پنهنجو پاسورڊ، PIN يا ڪوڊ نه لکو.",
+  "ol_lookalike_title": "هي سائيٽ رڳو LynkOmni جهڙي لڳي ٿي",
+  "ol_new_tab": "(نئين ٽيب ۾ کلندو)",
+  "ol_not_ours": "LynkOmni هن سائيٽ يا ان جي توهان کان گهرجندڙ شين جي ذميوار ناهي.",
+  "ol_on_phone": "هي پنهنجي فون تي کوليو: ڪوڊ اسڪين ڪريو يا پتو لکو.",
+  "ol_qr_label": "{site} جو QR ڪوڊ",
+  "ol_stay": "رهو"
+ }
+}

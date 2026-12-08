@@ -1,0 +1,20 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "yo",
+ "native": "Yorùbá",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "Tẹ̀síwájú",
+  "ol_going": "O ń lọ sí",
+  "ol_leaving": "O ń kúrò ní LynkOmni",
+  "ol_lookalike": "Àdírẹ́sì yìí kì í ṣe LynkOmni. Má ṣe tẹ ọ̀rọ̀ aṣínà, PIN tàbí kóòdù rẹ síbẹ̀ láé.",
+  "ol_lookalike_title": "Ojú òpó yìí kàn jọ LynkOmni ni",
+  "ol_new_tab": "(yóò ṣí ní táàbù tuntun)",
+  "ol_not_ours": "LynkOmni kò ní ẹ̀bi fún ojú òpó yìí tàbí ohun tí ó bá béèrè lọ́wọ́ rẹ.",
+  "ol_on_phone": "Ṣí èyí lórí fóònù tìrẹ: ṣàyẹ̀wò kóòdù náà tàbí tẹ àdírẹ́sì náà.",
+  "ol_qr_label": "Kóòdù QR fún {site}",
+  "ol_stay": "Dúró"
+ }
+}

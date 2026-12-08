@@ -186,10 +186,11 @@ export function stateButtons(el: HTMLElement, states: readonly string[], go: (s:
  *  fixed text with the year in the country's time zone. */
 /** emailBox: the newsletter's email field from ts/src/emailfield.ts emailFieldHtml (id FOOTER_EMAIL_ID); the page that shows the
  *  main footer imports that part and calls wireEmails after every draw. */
-export function appMainFooter(words: Words, country: Country, data: Build, emailBox?: (label: string) => string): string {
+/** out: the page's outside-link drawer (ts/src/outlink.ts outLinkHtml), for the social channels (EXTERNAL LINKS). */
+export function appMainFooter(words: Words, country: Country, data: Build, out: (href: string, label: string) => string, emailBox?: (label: string) => string): string {
   const p = country.pack();
   return mainFooterHtml(buildFooter({ now: new Date(), lang: words.htmlLang(), words: (k) => (words.has(k) ? words.t(k) : undefined),
-    pack: { code: p.code, name: p.name, currency: p.currency, tz: p.tz, languages: [], providers: p.providers, card_networks: p.card_networks, wallets: p.wallets } }), esc, (id) => data.icons[id] ?? "",
+    pack: { code: p.code, name: p.name, currency: p.currency, tz: p.tz, languages: [], providers: p.providers, card_networks: p.card_networks, wallets: p.wallets } }), esc, (id) => data.icons[id] ?? "", out,
     data.brand.places["web-footer"] ? { light: markFor(data.brand.places, "web-footer", false, 180).svg, dark: markFor(data.brand.places, "web-footer", true, 180).svg } : undefined, emailBox, newsArt(data));
 }
 export const appShortFooter = (country: Country): string => shortFooterHtml(new Date(), country.pack().tz);

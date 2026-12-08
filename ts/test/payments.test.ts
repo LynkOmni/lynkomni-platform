@@ -7,13 +7,14 @@ const pack = (c: string) => JSON.parse(readFileSync(`../contract/country-packs/$
 const vendored = JSON.parse(readFileSync("../brand/vendor/brand.json", "utf8"));
 const iconIds = new Set<string>(Object.keys(vendored.icons ?? {}));
 
-test("Rwanda shows Visa, Mastercard, MTN MoMo, Airtel Money, bank transfer and QR, and no crypto", () => {
-  assert.deepEqual(paymentOptions(pack("RW")).map((o) => o.label), ["Visa", "Mastercard", "MTN MoMo", "Airtel Money", "Bank transfer", "QR payment"]);
+test("Rwanda shows Visa, Mastercard, Mobile Money (its MTN MoMo and Airtel Money, named once), bank transfer and QR, and no crypto", () => {
+  assert.deepEqual(paymentOptions(pack("RW")).map((o) => o.label), ["Visa", "Mastercard", "Mobile Money", "Bank transfer", "QR payment"]);
 });
 
 test("each country shows only its own methods", () => {
-  assert.ok(paymentOptions(pack("KE")).some((o) => o.id === "mpesa"));
-  assert.ok(!paymentOptions(pack("KE")).some((o) => o.id === "momo_mtn"));
+  assert.ok(paymentOptions(pack("KE")).some((o) => o.id === "mobile_money"));      // M-Pesa, shown as Mobile Money (owner, 8 December 2026)
+  assert.ok(!paymentOptions(pack("US")).some((o) => o.id === "mobile_money"));      // only where the country's pack has it
+  assert.ok(paymentOptions(null, true).some((o) => o.id === "mobile_money"));       // and in the global view
   assert.ok(paymentOptions(pack("IN")).some((o) => o.id === "upi" && o.kind === "instant"));
   for (const c of ["AE", "GH", "IN", "KE", "NG", "RW", "TZ", "UG", "US", "XX"]) {
     const ids = paymentOptions(pack(c)).map((o) => o.id);

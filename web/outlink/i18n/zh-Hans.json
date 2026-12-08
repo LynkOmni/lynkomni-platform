@@ -1,0 +1,20 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hans",
+ "native": "简体中文",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "继续",
+  "ol_going": "你将前往",
+  "ol_leaving": "你即将离开 LynkOmni",
+  "ol_lookalike": "此地址不是 LynkOmni。切勿在那里输入你的密码、PIN 或验证码。",
+  "ol_lookalike_title": "此网站只是看起来像 LynkOmni",
+  "ol_new_tab": "（在新标签页中打开）",
+  "ol_not_ours": "LynkOmni 不对此网站及其向你索取的内容负责。",
+  "ol_on_phone": "请在你自己的手机上打开：扫描 QR 码或输入地址。",
+  "ol_qr_label": "{site} 的 QR 码",
+  "ol_stay": "留下"
+ }
+}

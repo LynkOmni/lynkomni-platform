@@ -1,0 +1,20 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fil",
+ "native": "Filipino",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "Ituloy",
+  "ol_going": "Pupunta ka sa",
+  "ol_leaving": "Aalis ka na sa LynkOmni",
+  "ol_lookalike": "Hindi LynkOmni ang address na ito. Huwag kailanman i-type doon ang iyong password, PIN o mga code.",
+  "ol_lookalike_title": "Kamukha lang ng LynkOmni ang site na ito",
+  "ol_new_tab": "(magbubukas sa bagong tab)",
+  "ol_not_ours": "Walang pananagutan ang LynkOmni sa site na ito o sa hinihingi nito sa iyo.",
+  "ol_on_phone": "Buksan ito sa sarili mong telepono: i-scan ang code o i-type ang address.",
+  "ol_qr_label": "QR code para sa {site}",
+  "ol_stay": "Manatili"
+ }
+}

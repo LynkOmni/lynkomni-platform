@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "de91024724b152b2fa1dae1c5cd8763ebb2801d3b8dc7a0f6c53a5270747720a",
+ "source_sha256": "a8332a6ad2d85618dcb2709e2e8df5f11f532030db1b7707dc979a4bf02d9f21",
  "texts": {
   "ft_about": "회사 소개",
   "ft_accessibility": "접근성",
@@ -51,6 +51,7 @@
   "ft_people": "사람과 서비스",
   "ft_pm_bank_transfer": "계좌 이체",
   "ft_pm_crypto": "암호화폐",
+  "ft_pm_mobile_money": "모바일 머니",
   "ft_pm_qr": "QR 결제",
   "ft_pricing": "요금",
   "ft_privacy": "개인정보",

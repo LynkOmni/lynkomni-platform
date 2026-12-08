@@ -1,0 +1,31 @@
+/* Outside links (EXTERNAL LINKS, owner 2026-12-08): the notice drawn by ts/src/outlink.ts before a new tab opens. It sits inside
+   the screen, slides up from the bottom on a phone and is centred on anything wider, like every pop-up (fit guard). */
+.ol-ask { position: absolute; inset: 0; z-index: 70; display: flex; align-items: flex-end; justify-content: center; background: color-mix(in srgb, var(--text-primary) 40%, transparent); }
+.ol-box { inline-size: 100%; max-inline-size: 440px; max-block-size: 100%; overflow: auto; padding: 20px; background: var(--bg-surface); color: var(--text-primary); border-radius: var(--radius-card) var(--radius-card) 0 0; box-shadow: 0 -12px 32px -16px color-mix(in srgb, var(--text-primary) 45%, transparent); }
+.ol-box h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 1.1em; }
+.ol-mark { display: inline-flex; inline-size: 1.25em; block-size: 1.25em; flex: none; color: var(--brand-ink); }
+.ol-look .ol-mark { color: var(--status-danger-text); }
+.ol-mark svg { inline-size: 100%; block-size: 100%; }
+.ol-box p { margin: 0 0 12px; color: var(--text-secondary); overflow-wrap: anywhere; }
+.ol-box .ol-going { margin-block-end: 2px; }
+.ol-box .ol-site { margin-block-end: 4px; color: var(--text-primary); font-weight: 700; font-size: 1.05em; }
+.ol-box .ol-raw { font-size: .9em; }
+.ol-look .ol-box { border-block-start: 4px solid var(--status-danger-border); }
+.ol-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-block-start: 16px; }
+.ol-ask[data-wide] { align-items: center; padding: 24px; }
+.ol-ask[data-wide] .ol-box { border-radius: var(--radius-card); }
+/* Its own buttons, the same on every page that shows it (a page's own button classes differ) */
+.ol-row button { min-block-size: 44px; padding: 4px 18px; border-radius: var(--radius-control); font: inherit; font-weight: 700; cursor: pointer; }
+.ol-row .primary { border: 0; background: var(--brand-primary); color: var(--on-brand); }
+.ol-row .secondary { border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); }
+.ol-row button:focus-visible { outline: 2px solid var(--focus-ring, var(--brand-ink)); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { .ol-box { animation: ol-up .18s ease-out; } }
+@keyframes ol-up { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+/* A device with no browser: the address and its QR for the person's own phone. */
+.ol-device { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.ol-device .ol-title { margin: 0; font-weight: 700; }
+.ol-qr { display: block; inline-size: min(220px, 70%); padding: 8px; background: var(--bg-surface); color: var(--text-primary); border-radius: var(--radius-small); }
+.ol-qr .qr-code { display: block; inline-size: 100%; block-size: auto; }
+.ol-qr .qr-bg { fill: var(--bg-surface); }
+.ol-device .ol-address { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.ol-device .ol-on-phone, .ol-device .ol-warn { margin: 0; color: var(--text-secondary); }

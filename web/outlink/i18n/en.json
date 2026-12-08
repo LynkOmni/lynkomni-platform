@@ -1,0 +1,20 @@
+{
+ "dir": "ltr",
+ "engine": "source",
+ "kept_in_english": [],
+ "lang": "en",
+ "native": "English",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "Continue",
+  "ol_going": "You're going to",
+  "ol_leaving": "You're leaving LynkOmni",
+  "ol_lookalike": "This address isn't LynkOmni. Never type your password, PIN or codes there.",
+  "ol_lookalike_title": "This site only looks like LynkOmni",
+  "ol_new_tab": "(opens in a new tab)",
+  "ol_not_ours": "LynkOmni isn't responsible for this site or what it asks you for.",
+  "ol_on_phone": "Open this on your own phone: scan the code or type the address.",
+  "ol_qr_label": "QR code for {site}",
+  "ol_stay": "Stay"
+ }
+}
