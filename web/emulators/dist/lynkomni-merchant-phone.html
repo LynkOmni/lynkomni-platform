@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-8M84fPiapZzlQS1sN6ejMO4zQaEAkXlJm1OTJRd8woU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-JCX3kba661F3akgnTW7/zdjFfZ20GrXtuvsfp5cQwos='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -1684,6 +1684,8 @@ ol.wy-list[dir="ltr"] { font-family: var(--font-mono, monospace); }
 .pm-why { color: var(--text-secondary); font-size: .92em; }
 .pm-rights { display: grid; gap: 8px; }
 .pm-rights h3 { margin: 8px 0 0; }
+/* A computer: this device's access and the team side by side where there is room, one above the other where there is not */
+.pm-two { display: grid; gap: 24px; margin-block-start: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: start; }
 
 /* LynkOmni merchant app on a phone. Every colour is a design token (CSS variable from design/generated/tokens.css).
    The phone body is an original LynkOmni design: no maker's shape, logo or camera layout is copied. */
@@ -11592,7 +11594,197 @@ class DeviceKeyboard {
     }
 }
 
+// ---- ts/src/permissions.generated.js
+const PERMISSIONS = { "version": 1, "agreed": "owner, 8 December 2026 (PERMISSIONS UPDATE, master blueprint section 109): device and browser access, and staff roles, across all devices, browsers and everywhere else applicable", "rule": "LynkOmni asks a phone, computer or browser for access only at the moment a feature needs it, and first shows its own short card in the person's language saying why; the system's own question comes after. Saying no never stops the work: the feature offers another way. Nothing is asked when an app opens, and nothing on a protected screen. One page lists every access with its state and how to change it. Shared staff devices never ask staff: the owner or a manager decides the device's access once. Button phones have no access to ask for. Only ts/src/permissions.ts touches the browser's or phone's access questions (core/permissions.py is the reference).", "kinds": { "camera": { "query": "camera", "used_by": ["scan_codes", "take_photos", "pictures", "receipts_by_photo"], "instead": "type_code_or_choose_file", "where": ["browser", "android", "ios", "desktop"] }, "microphone": { "query": "microphone", "used_by": ["voice_messages", "calls", "voice_search"], "instead": "type_instead", "where": ["browser", "android", "ios", "desktop"] }, "location": { "query": "geolocation", "used_by": ["nearby", "deliveries", "arrive_safe", "attendance_at_place"], "instead": "choose_place", "where": ["browser", "android", "ios", "desktop"] }, "notifications": { "query": "notifications", "used_by": ["alerts", "orders", "messages"], "instead": "bell_inside", "where": ["browser", "android", "ios", "desktop"] }, "bluetooth": { "query": null, "used_by": ["printers", "card_readers", "scales", "scanners"], "instead": "cable_or_network", "where": ["browser", "android", "ios", "desktop"] }, "contacts": { "query": null, "used_by": ["pick_a_contact"], "instead": "type_contact", "where": ["browser", "android", "ios"] }, "files": { "query": null, "used_by": ["documents", "pictures", "imports"], "instead": "none_needed", "where": ["android", "ios"] }, "nfc": { "query": "nfc", "used_by": ["tap_to_pay", "tap_cards"], "instead": "scan_or_type", "where": ["browser", "android", "ios"] }, "motion": { "query": null, "used_by": ["turning", "shake_to_report"], "instead": "buttons_instead", "where": ["ios"] }, "clipboard": { "query": "clipboard-read", "used_by": ["paste_codes"], "instead": "type_code", "where": ["browser", "desktop"] } }, "states": ["ask", "allowed", "blocked", "not_on_device"], "never_on": ["payment", "pin", "cash_count", "void", "refund", "signature", "fiscal", "ballot"], "devices": { "own": "A person's own phone, computer or browser: the person decides, after LynkOmni's card.", "shared": "A shared staff device (catalog/emulators.v1.json user needed or optional): the owner or a manager decides each access once for the device; staff are never asked, and a blocked access shows its other way.", "customer": "A customer screen, kiosk or display: only what the owner or manager switched on for it; a customer is never asked.", "button_phone": "A button phone has no access to ask for: it shows what it can do with its menus." }, "roles": { "rule": "The five base roles and each service's rights live in catalog/enterprise.v1.json (an organisation's own role only does less; catalog/shared.v1.json maps every service role to a base role). Only the owner or a manager changes a person's role, never their own; only the owner changes or removes the owner role; every change asks for the step-up card first (catalog/ways-in.v1.json step_up staff_role_change), is kept in the audit log and is told to the person.", "change_by": ["owner", "manager"], "owner_role_by": ["owner"], "step_up": "staff_role_change", "rights_words": ["view", "prepare", "approve", "post", "export", "admin"] } };
+const ROLE_RIGHTS = { "owner": { "acc": ["view", "prepare", "approve", "post", "export", "admin"], "inv": ["view", "prepare", "approve", "post", "export", "admin"], "crm": ["view", "prepare", "approve", "export", "admin"], "stat": ["view", "export", "admin"], "pos": ["view", "prepare", "approve", "post", "export", "admin"], "stock": ["view", "prepare", "approve", "post", "export", "admin"], "rewards": ["view", "prepare", "approve", "post", "export", "admin"], "grow": ["view", "prepare", "approve", "post", "export", "admin"], "chat": ["view", "prepare", "approve", "post", "export", "admin"], "mpay": ["view", "prepare", "approve", "post", "export", "admin"], "recover": ["view", "prepare", "approve", "post", "export", "admin"], "checkout": ["view", "prepare", "approve", "post", "export", "admin"], "assist": ["view", "prepare", "approve", "post", "export", "admin"], "vcard": ["view", "prepare", "approve", "post", "export", "admin"], "dev": ["view", "prepare", "approve", "post", "export", "admin"], "booking": ["view", "prepare", "approve", "post", "export", "admin"], "essential": ["view", "prepare", "approve", "post", "export", "admin"], "motion": ["view", "prepare", "approve", "post", "export", "admin"], "guard": ["view", "prepare", "approve", "post", "export", "admin"], "attend": ["view", "prepare", "approve", "post", "export", "admin"], "queue": ["view", "prepare", "approve", "post", "export", "admin"], "survey": ["view", "prepare", "approve", "post", "export", "admin"], "exchange": ["view", "prepare", "approve", "post", "export", "admin"], "vote": ["view", "prepare", "approve", "post", "export", "admin"], "hr": ["view", "prepare", "approve", "post", "export", "admin"], "project": ["view", "prepare", "approve", "post", "export", "admin"], "school": ["view", "prepare", "approve", "post", "export", "admin"], "academy": ["view", "prepare", "approve", "post", "export", "admin"], "property": ["view", "prepare", "approve", "post", "export", "admin"], "files": ["view", "prepare", "approve", "post", "export", "admin"], "jobs": ["view", "prepare", "approve", "post", "export", "admin"], "ops": ["view", "prepare", "approve", "post", "export", "admin"], "suite": ["view", "prepare", "approve", "post", "export", "admin"] }, "manager": { "acc": ["view", "prepare", "approve"], "inv": ["view", "prepare", "approve", "post"], "crm": ["view", "prepare", "approve"], "stat": ["view"], "pos": ["view", "prepare", "approve"], "stock": ["view", "prepare", "approve"], "rewards": ["view", "prepare", "approve"], "grow": ["view", "prepare", "approve"], "chat": ["view", "prepare", "approve"], "mpay": ["view", "prepare", "approve"], "recover": ["view", "prepare", "approve"], "checkout": ["view", "prepare", "approve"], "assist": ["view", "prepare", "approve"], "vcard": ["view", "prepare", "approve"], "dev": ["view", "prepare", "approve"], "booking": ["view", "prepare", "approve"], "essential": ["view", "prepare", "approve"], "motion": ["view", "prepare", "approve"], "guard": ["view", "prepare", "approve"], "attend": ["view", "prepare", "approve"], "queue": ["view", "prepare", "approve"], "survey": ["view", "prepare", "approve"], "exchange": ["view", "prepare", "approve"], "vote": ["view", "prepare", "approve"], "hr": ["view", "prepare", "approve"], "project": ["view", "prepare", "approve"], "school": ["view", "prepare", "approve"], "academy": ["view", "prepare", "approve"], "property": ["view", "prepare", "approve"], "files": ["view", "prepare", "approve"], "jobs": ["view", "prepare", "approve"], "ops": ["view", "prepare", "approve"], "suite": ["view", "prepare", "approve"] }, "accountant": { "acc": ["view", "prepare", "post", "export"], "inv": ["view", "prepare"], "crm": [], "stat": ["view", "export"] }, "auditor": { "acc": ["view", "export"], "inv": ["view", "export"], "crm": [], "stat": ["view"] }, "staff": { "acc": [], "inv": ["view", "prepare"], "crm": ["view", "prepare"], "stat": [] } };
+const AREA_NAME = { "acc": "LynkAcc", "inv": "LynkInv", "crm": "LynkCRM", "stat": "LynkStat", "pos": "LynkPOS", "stock": "LynkStock", "rewards": "LynkRewards", "grow": "LynkGrow", "chat": "LynkChat", "mpay": "LynkMPay", "recover": "LynkRecover", "checkout": "LynkCheckout", "assist": "LynkAssist", "vcard": "LynkVCard", "dev": "LynkDev", "booking": "LynkBooking", "essential": "LynkEssential", "motion": "LynkMotion", "guard": "LynkGuard", "attend": "LynkAttend", "queue": "LynkQueue", "survey": "LynkSurvey", "exchange": "LynkExchange", "vote": "LynkVote", "hr": "LynkHR", "project": "LynkProj", "school": "LynkSchool", "academy": "LynkAcademy", "property": "LynkProperty", "files": "LynkFiles", "jobs": "LynkJobs", "ops": "LynkOps", "suite": "LynkSuite" };
+
+// ---- ts/src/permissions.js
+
+const ACCESS_KINDS = Object.keys(PERMISSIONS.kinds);
+const BASE_ROLES = Object.keys(ROLE_RIGHTS);
+function pmDecide(kind, device, screen, state, where = "browser") {
+    const k = PERMISSIONS.kinds[kind];
+    if (!k)
+        throw new Error(`${String(kind)} is not an access in catalog/permissions.v1.json`);
+    if (screen && PERMISSIONS.never_on.includes(screen))
+        return "later";
+    if (device === "button_phone" || !k.where.includes(where) || state === "not_on_device")
+        return "instead";
+    if (state === "allowed")
+        return "use";
+    if (state === "blocked")
+        return "instead";
+    if (device === "shared" || device === "customer")
+        return "manager";
+    return "card";
+}
+const pmRights = (role, area) => ROLE_RIGHTS[role]?.[area] ?? [];
+function pmRoleChange(actorId, actorRole, targetId, targetRole, newRole) {
+    const rr = PERMISSIONS.roles;
+    if (!BASE_ROLES.includes(newRole) || !BASE_ROLES.includes(targetRole))
+        return "unknown_role";
+    if (actorId === targetId)
+        return "own_role";
+    if (!rr.change_by.includes(actorRole))
+        return "not_allowed";
+    if ((targetRole === "owner" || newRole === "owner") && !rr.owner_role_by.includes(actorRole))
+        return "owner_only";
+    if (targetRole === newRole)
+        return "same_role";
+    return null;
+}
+const pEsc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+const hasApi = (kind) => {
+    if (typeof navigator === "undefined")
+        return false;
+    const n = navigator, w = globalThis;
+    switch (kind) {
+        case "camera":
+        case "microphone": return !!n.mediaDevices?.getUserMedia;
+        case "location": return !!n.geolocation;
+        case "notifications": return typeof w["Notification"] !== "undefined";
+        case "bluetooth": return !!n.bluetooth;
+        case "contacts": return !!n.contacts;
+        case "files": return false; // a browser's file picker needs no access
+        case "nfc": return typeof w["NDEFReader"] !== "undefined";
+        case "motion": return typeof w["DeviceMotionEvent"]?.requestPermission === "function";
+        case "clipboard": return !!n.clipboard?.readText;
+    }
+    return false;
+};
+async function accessState(kind) {
+    if (!hasApi(kind))
+        return "not_on_device";
+    const q = PERMISSIONS.kinds[kind].query, n = navigator;
+    if (!q || !n.permissions?.query)
+        return "ask";
+    try {
+        const s = (await n.permissions.query({ name: q })).state;
+        return s === "granted" ? "allowed" : s === "denied" ? "blocked" : "ask";
+    }
+    catch {
+        return "ask";
+    }
+}
+async function askDevice(kind) {
+    const n = navigator, w = globalThis;
+    try {
+        switch (kind) {
+            case "camera":
+            case "microphone": {
+                const s = await n.mediaDevices.getUserMedia(kind === "camera" ? { video: true } : { audio: true });
+                s.getTracks().forEach((tr) => tr.stop());
+                return true;
+            }
+            case "location": return await new Promise((done) => n.geolocation.getCurrentPosition(() => done(true), () => done(false), { maximumAge: 600000, timeout: 15000 }));
+            case "notifications": return (await w["Notification"].requestPermission()) === "granted";
+            case "bluetooth":
+                await n.bluetooth.requestDevice({ acceptAllDevices: true });
+                return true;
+            case "contacts":
+                await n.contacts.select(["name"], { multiple: false });
+                return true;
+            case "nfc": {
+                const R = w["NDEFReader"];
+                await new R().scan();
+                return true;
+            }
+            case "motion": return (await w["DeviceMotionEvent"].requestPermission()) === "granted";
+            case "clipboard":
+                await n.clipboard.readText();
+                return true;
+            case "files": return true;
+        }
+    }
+    catch {
+        return false;
+    }
+    return false;
+}
+function accessCardHtml(t, kind, icon) {
+    const mark = icon ? `<span class="pm-mark" aria-hidden="true">${icon("ui-lock")}</span>` : "";
+    return `<div class="pm-ask" role="alertdialog" aria-modal="true" aria-labelledby="pmAskT" aria-describedby="pmAskD"><div class="pm-box">
+    <h2 id="pmAskT">${mark}${pEsc(t(`pm_k_${kind}`))}</h2><p id="pmAskD">${pEsc(t(`pm_why_${kind}`))}</p>
+    <p class="pm-next">${pEsc(t("pm_card_next"))}</p>
+    <div class="pm-row"><button type="button" class="secondary" data-pm="not_now">${pEsc(t("pm_not_now"))}</button><button type="button" class="primary" data-pm="continue">${pEsc(t("pm_continue"))}</button></div></div></div>`;
+}
+const otherWayHtml = (t, kind) => `<p class="pm-instead" role="status"><strong>${pEsc(t("pm_instead_title"))}</strong> ${pEsc(t(`pm_in_${PERMISSIONS.kinds[kind].instead}`))}</p>`;
+function permissionsPageHtml(t, states) {
+    const how = (s) => (s === "blocked" ? t("pm_change_blocked") : s === "allowed" ? t("pm_change_allowed") : s === "not_on_device" ? t(`pm_st_not_on_device`) : t("pm_change_ask"));
+    const rows = ACCESS_KINDS.map((k) => {
+        const s = states[k] ?? "ask";
+        const act = s === "ask" ? `<button type="button" class="secondary" data-pm="ask:${k}">${pEsc(t("pm_ask_now"))}</button>` : "";
+        return `<li class="pm-item" data-access="${k}" data-state="${s}"><div class="pm-what"><strong>${pEsc(t(`pm_k_${k}`))}</strong><span class="pm-for">${pEsc(t(`pm_why_${k}`))}</span></div>
+      <div class="pm-now"><span class="pm-state">${pEsc(t(`pm_st_${s}`))}</span><span class="pm-how">${pEsc(how(s))}</span>${act}</div></li>`;
+    }).join("");
+    return `<section class="pm-page" aria-labelledby="pmPageT"><h2 id="pmPageT">${pEsc(t("pm_page"))}</h2><p class="pm-intro">${pEsc(t("pm_page_intro"))}</p>
+    <ul class="pm-list">${rows}</ul><p class="pm-note">${pEsc(t("pm_never_asked"))}</p></section>`;
+}
+function deviceAccessHtml(t, on, canChange, kinds = ACCESS_KINDS) {
+    const rows = kinds.map((k) => `<li class="pm-item"><label class="pm-switch"><span><strong>${pEsc(t(`pm_k_${k}`))}</strong><span class="pm-for">${pEsc(t(`pm_why_${k}`))}</span></span>
+    <input type="checkbox" data-pm-in="device:${k}"${on[k] ? " checked" : ""}${canChange ? "" : ' disabled data-why="pm_why_not_allowed"'}><span class="pm-state">${pEsc(t(on[k] ? "pm_on" : "pm_off"))}</span></label></li>`).join("");
+    return `<section class="pm-page" aria-labelledby="pmDevT"><h2 id="pmDevT">${pEsc(t("pm_device_title"))}</h2><p class="pm-intro">${pEsc(t("pm_device_intro"))}</p>${canChange ? "" : `<p class="pm-why" role="note">${pEsc(t("pm_why_not_allowed"))}</p>`}<ul class="pm-list">${rows}</ul></section>`;
+}
+function teamRolesHtml(t, people, me, open, areas) {
+    const roleWord = (r) => t(`pm_role_${r}`);
+    const rows = people.map((p) => {
+        const options = BASE_ROLES.filter((r) => !pmRoleChange(me.id, me.role, p.id, p.role, r) || r === p.role);
+        const can = options.some((r) => r !== p.role);
+        const why = pmRoleChange(me.id, me.role, p.id, p.role, p.role === "staff" ? "manager" : "staff");
+        const pick = can ? `<select data-pm-in="role:${pEsc(p.id)}" aria-label="${pEsc(t("pm_change_role"))}">${options.map((r) => `<option value="${r}"${r === p.role ? " selected" : ""}>${pEsc(roleWord(r))}</option>`).join("")}</select>`
+            : `<span class="pm-why">${pEsc(t(`pm_why_${why ?? "not_allowed"}`))}</span>`;
+        const cell = (label, body, cls = "") => `<td data-label="${pEsc(t(label))}"${cls ? ` class="${cls}"` : ""}>${body}</td>`;
+        return `<tr>${cell("pm_col_person", `<strong>${pEsc(p.name)}</strong>`, "pm-name")}${cell("pm_col_role", pEsc(roleWord(p.role)))}${cell("pm_change_role", pick)}${cell("pm_col_rights", `<button type="button" class="pm-link" data-pm="rights:${pEsc(p.id)}" aria-expanded="${open === p.id}">${pEsc(t("pm_col_rights"))}</button>`, "pm-name")}</tr>`;
+    }).join("");
+    const who = people.find((p) => p.id === open);
+    const detail = who ? `<div class="pm-rights" aria-label="${pEsc(t("pm_col_rights"))}"><h3>${pEsc(who.name)} · ${pEsc(roleWord(who.role))}</h3><ul class="pm-list">${areas.map((a) => {
+        const r = pmRights(who.role, a);
+        return `<li class="pm-item"><strong>${pEsc(AREA_NAME[a] ?? a)}</strong><span class="pm-for">${r.length ? r.map((x) => pEsc(t(`pm_right_${x}`))).join(", ") : pEsc(t("pm_right_none"))}</span></li>`;
+    }).join("")}</ul></div>` : "";
+    return `<section class="pm-page" aria-labelledby="pmRolesT"><h2 id="pmRolesT">${pEsc(t("pm_roles_title"))}</h2><p class="pm-intro">${pEsc(t("pm_roles_intro"))}</p>
+    <div class="pm-scroll"><table class="pm-table"><thead><tr><th>${pEsc(t("pm_col_person"))}</th><th>${pEsc(t("pm_col_role"))}</th><th>${pEsc(t("pm_change_role"))}</th><th>${pEsc(t("pm_col_rights"))}</th></tr></thead><tbody>${rows}</tbody></table></div>${detail}</section>`;
+}
+class AccessGate {
+    o;
+    constructor(o) {
+        this.o = o;
+    }
+    async need(kind) {
+        let state = await (this.o.state ?? accessState)(kind);
+        if ((this.o.device === "shared" || this.o.device === "customer") && state !== "not_on_device")
+            state = this.o.deviceOn?.()[kind] ? (state === "blocked" ? "blocked" : "allowed") : "ask"; // not switched on: the manager decides
+        const d = pmDecide(kind, this.o.device, this.o.screen?.() ?? null, state, this.o.where ?? "browser");
+        if (d !== "card")
+            return d;
+        const r = this.o.root();
+        if (!r)
+            return "instead";
+        r.querySelector(".pm-ask")?.remove();
+        if (getComputedStyle(r).position === "static")
+            r.style.position = "relative";
+        r.insertAdjacentHTML("beforeend", accessCardHtml(this.o.t(), kind, this.o.icon));
+        const box = r.querySelector(".pm-ask");
+        if (r.clientWidth >= 600)
+            box.dataset["wide"] = "";
+        box.querySelector('[data-pm="continue"]')?.focus({ preventScroll: true });
+        const go = await new Promise((done) => {
+            box.addEventListener("click", (ev) => { const b = ev.target.closest("[data-pm]"); ev.stopPropagation(); if (b)
+                done(b.dataset["pm"] === "continue"); });
+            box.addEventListener("keydown", (ev) => { if (ev.key === "Escape") {
+                ev.stopPropagation();
+                done(false);
+            } });
+        });
+        box.remove();
+        if (!go)
+            return "instead";
+        return (await (this.o.ask ?? askDevice)(kind)) ? "use" : "instead";
+    }
+}
+
 // ---- ts/src/emkit.js
+
 
 
 
@@ -11617,6 +11809,18 @@ class EmKit extends PageWait {
     silent = false;
     quietHours = false;
     sheet = "";
+    access = {};
+    role = null;
+    mayChangeAccess() { if (!this.role)
+        return true; const r = this.role(); return r === "owner" || r === "manager"; }
+    setAccess(kind, on) {
+        const k = ACCESS_KINDS.find((x) => x === kind);
+        if (!k || !this.mayChangeAccess())
+            return false;
+        this.access[k] = on;
+        this.press(on ? "confirm" : "key");
+        return true;
+    }
     hwKind = "";
     hw;
     lastWay = "";
@@ -11711,7 +11915,7 @@ class EmKit extends PageWait {
                 this.press("confirm");
                 break;
             case "sheet":
-                this.sheet = ["settings", "hardware", "delivery", ""].includes(v) ? v : "";
+                this.sheet = ["settings", "access", "hardware", "delivery", ""].includes(v) ? v : "";
                 this.press("key");
                 break;
             case "tones":
@@ -11789,7 +11993,7 @@ class EmKit extends PageWait {
             return "";
         const t = L.t, s = this.now(), may = !this.o.customerFacing && this.manager.user_may_change !== false;
         const onOff = (key, on, label) => `<button type="button" class="emk-toggle" data-act="emk:${key}:${on ? "off" : "on"}" aria-pressed="${on}" ${may ? "" : "disabled"}><span>${esc(label)}</span><strong>${esc(t(on ? "emk_on" : "emk_off"))}</strong></button>`;
-        const head = `<div class="emk-tabs" role="group" aria-label="${esc(t("emk_device_settings"))}">${["settings", "hardware", "delivery"].map((k) => `<button type="button" class="emk-btn" data-act="emk:sheet:${k}" aria-pressed="${this.sheet === k}">${esc(t(`emk_tab_${k}`))}</button>`).join("")}<button type="button" class="emk-btn" data-act="emk:sheet:">${esc(t("emk_close"))}</button></div>`;
+        const head = `<div class="emk-tabs" role="group" aria-label="${esc(t("emk_device_settings"))}">${["settings", "access", "hardware", "delivery"].map((k) => `<button type="button" class="emk-btn" data-act="emk:sheet:${k}" aria-pressed="${this.sheet === k}">${esc(t(k === "access" ? "pm_device_title" : `emk_tab_${k}`))}</button>`).join("")}<button type="button" class="emk-btn" data-act="emk:sheet:">${esc(t("emk_close"))}</button></div>`;
         let body = "";
         if (this.sheet === "settings") {
             body = `<h2>${esc(this.o.deviceName)}</h2>${onOff("tones", s.tones, t("emk_key_tones"))}${onOff("vibration", s.vibration, t("emk_vibration"))}
@@ -11797,6 +12001,9 @@ class EmKit extends PageWait {
         <p class="emk-note">${esc(t(may ? "emk_tones_note" : this.o.customerFacing ? "emk_tones_manager_kiosk" : "emk_tones_manager"))}</p>
         ${this.vibrates ? "" : `<p class="emk-note">${esc(t("emk_no_vibration"))}</p>`}${this.silent || this.quietHours ? `<p class="emk-note">${esc(t("emk_quiet"))}</p>` : ""}
         <p class="emk-note">${esc(t(s.pin_tones === "same" ? "emk_pin_same" : "emk_pin_per_key"))}</p>`;
+        }
+        else if (this.sheet === "access") {
+            body = deviceAccessHtml(t, this.access, this.mayChangeAccess()); // the shared part: the same everywhere (ts/src/permissions.ts)
         }
         else if (this.sheet === "hardware") {
             const adv = this.hwKind ? hardwareAdvice(this.reg, this.hwKind, this.o.os) : { ways: [], fallback: null };
@@ -11888,6 +12095,13 @@ function wireKit(k, o) {
         wireBusy(document, o.t);
         document.addEventListener("change", (e) => {
             const el = e.target;
+            const pm = el?.dataset?.["pmIn"] ?? "";
+            if (pm.startsWith("device:") && el.closest(".emk-sheet")) {
+                e.stopImmediatePropagation();
+                k.setAccess(pm.slice(7), el.checked);
+                o.redraw();
+                return;
+            }
             if (!el?.dataset?.["kit"])
                 return;
             e.stopImmediatePropagation();
@@ -29841,195 +30055,6 @@ function brandColourFrom(rgba) {
 const brandCoverBox = (st) => st.cover ? cropBox("cover", st.cover.w, st.cover.h, st.zoom, st.x, st.y, BRANDING.pictures.kinds.cover.crops[st.crop] ?? null) : null;
 const brandSafeArea = safeArea;
 
-// ---- ts/src/permissions.generated.js
-const PERMISSIONS = { "version": 1, "agreed": "owner, 8 December 2026 (PERMISSIONS UPDATE, master blueprint section 109): device and browser access, and staff roles, across all devices, browsers and everywhere else applicable", "rule": "LynkOmni asks a phone, computer or browser for access only at the moment a feature needs it, and first shows its own short card in the person's language saying why; the system's own question comes after. Saying no never stops the work: the feature offers another way. Nothing is asked when an app opens, and nothing on a protected screen. One page lists every access with its state and how to change it. Shared staff devices never ask staff: the owner or a manager decides the device's access once. Button phones have no access to ask for. Only ts/src/permissions.ts touches the browser's or phone's access questions (core/permissions.py is the reference).", "kinds": { "camera": { "query": "camera", "used_by": ["scan_codes", "take_photos", "pictures", "receipts_by_photo"], "instead": "type_code_or_choose_file", "where": ["browser", "android", "ios", "desktop"] }, "microphone": { "query": "microphone", "used_by": ["voice_messages", "calls", "voice_search"], "instead": "type_instead", "where": ["browser", "android", "ios", "desktop"] }, "location": { "query": "geolocation", "used_by": ["nearby", "deliveries", "arrive_safe", "attendance_at_place"], "instead": "choose_place", "where": ["browser", "android", "ios", "desktop"] }, "notifications": { "query": "notifications", "used_by": ["alerts", "orders", "messages"], "instead": "bell_inside", "where": ["browser", "android", "ios", "desktop"] }, "bluetooth": { "query": null, "used_by": ["printers", "card_readers", "scales", "scanners"], "instead": "cable_or_network", "where": ["browser", "android", "ios", "desktop"] }, "contacts": { "query": null, "used_by": ["pick_a_contact"], "instead": "type_contact", "where": ["browser", "android", "ios"] }, "files": { "query": null, "used_by": ["documents", "pictures", "imports"], "instead": "none_needed", "where": ["android", "ios"] }, "nfc": { "query": "nfc", "used_by": ["tap_to_pay", "tap_cards"], "instead": "scan_or_type", "where": ["browser", "android", "ios"] }, "motion": { "query": null, "used_by": ["turning", "shake_to_report"], "instead": "buttons_instead", "where": ["ios"] }, "clipboard": { "query": "clipboard-read", "used_by": ["paste_codes"], "instead": "type_code", "where": ["browser", "desktop"] } }, "states": ["ask", "allowed", "blocked", "not_on_device"], "never_on": ["payment", "pin", "cash_count", "void", "refund", "signature", "fiscal", "ballot"], "devices": { "own": "A person's own phone, computer or browser: the person decides, after LynkOmni's card.", "shared": "A shared staff device (catalog/emulators.v1.json user needed or optional): the owner or a manager decides each access once for the device; staff are never asked, and a blocked access shows its other way.", "customer": "A customer screen, kiosk or display: only what the owner or manager switched on for it; a customer is never asked.", "button_phone": "A button phone has no access to ask for: it shows what it can do with its menus." }, "roles": { "rule": "The five base roles and each service's rights live in catalog/enterprise.v1.json (an organisation's own role only does less; catalog/shared.v1.json maps every service role to a base role). Only the owner or a manager changes a person's role, never their own; only the owner changes or removes the owner role; every change asks for the step-up card first (catalog/ways-in.v1.json step_up staff_role_change), is kept in the audit log and is told to the person.", "change_by": ["owner", "manager"], "owner_role_by": ["owner"], "step_up": "staff_role_change", "rights_words": ["view", "prepare", "approve", "post", "export", "admin"] } };
-const ROLE_RIGHTS = { "owner": { "acc": ["view", "prepare", "approve", "post", "export", "admin"], "inv": ["view", "prepare", "approve", "post", "export", "admin"], "crm": ["view", "prepare", "approve", "export", "admin"], "stat": ["view", "export", "admin"], "pos": ["view", "prepare", "approve", "post", "export", "admin"], "stock": ["view", "prepare", "approve", "post", "export", "admin"], "rewards": ["view", "prepare", "approve", "post", "export", "admin"], "grow": ["view", "prepare", "approve", "post", "export", "admin"], "chat": ["view", "prepare", "approve", "post", "export", "admin"], "mpay": ["view", "prepare", "approve", "post", "export", "admin"], "recover": ["view", "prepare", "approve", "post", "export", "admin"], "checkout": ["view", "prepare", "approve", "post", "export", "admin"], "assist": ["view", "prepare", "approve", "post", "export", "admin"], "vcard": ["view", "prepare", "approve", "post", "export", "admin"], "dev": ["view", "prepare", "approve", "post", "export", "admin"], "booking": ["view", "prepare", "approve", "post", "export", "admin"], "essential": ["view", "prepare", "approve", "post", "export", "admin"], "motion": ["view", "prepare", "approve", "post", "export", "admin"], "guard": ["view", "prepare", "approve", "post", "export", "admin"], "attend": ["view", "prepare", "approve", "post", "export", "admin"], "queue": ["view", "prepare", "approve", "post", "export", "admin"], "survey": ["view", "prepare", "approve", "post", "export", "admin"], "exchange": ["view", "prepare", "approve", "post", "export", "admin"], "vote": ["view", "prepare", "approve", "post", "export", "admin"], "hr": ["view", "prepare", "approve", "post", "export", "admin"], "project": ["view", "prepare", "approve", "post", "export", "admin"], "school": ["view", "prepare", "approve", "post", "export", "admin"], "academy": ["view", "prepare", "approve", "post", "export", "admin"], "property": ["view", "prepare", "approve", "post", "export", "admin"], "files": ["view", "prepare", "approve", "post", "export", "admin"], "jobs": ["view", "prepare", "approve", "post", "export", "admin"], "ops": ["view", "prepare", "approve", "post", "export", "admin"], "suite": ["view", "prepare", "approve", "post", "export", "admin"] }, "manager": { "acc": ["view", "prepare", "approve"], "inv": ["view", "prepare", "approve", "post"], "crm": ["view", "prepare", "approve"], "stat": ["view"], "pos": ["view", "prepare", "approve"], "stock": ["view", "prepare", "approve"], "rewards": ["view", "prepare", "approve"], "grow": ["view", "prepare", "approve"], "chat": ["view", "prepare", "approve"], "mpay": ["view", "prepare", "approve"], "recover": ["view", "prepare", "approve"], "checkout": ["view", "prepare", "approve"], "assist": ["view", "prepare", "approve"], "vcard": ["view", "prepare", "approve"], "dev": ["view", "prepare", "approve"], "booking": ["view", "prepare", "approve"], "essential": ["view", "prepare", "approve"], "motion": ["view", "prepare", "approve"], "guard": ["view", "prepare", "approve"], "attend": ["view", "prepare", "approve"], "queue": ["view", "prepare", "approve"], "survey": ["view", "prepare", "approve"], "exchange": ["view", "prepare", "approve"], "vote": ["view", "prepare", "approve"], "hr": ["view", "prepare", "approve"], "project": ["view", "prepare", "approve"], "school": ["view", "prepare", "approve"], "academy": ["view", "prepare", "approve"], "property": ["view", "prepare", "approve"], "files": ["view", "prepare", "approve"], "jobs": ["view", "prepare", "approve"], "ops": ["view", "prepare", "approve"], "suite": ["view", "prepare", "approve"] }, "accountant": { "acc": ["view", "prepare", "post", "export"], "inv": ["view", "prepare"], "crm": [], "stat": ["view", "export"] }, "auditor": { "acc": ["view", "export"], "inv": ["view", "export"], "crm": [], "stat": ["view"] }, "staff": { "acc": [], "inv": ["view", "prepare"], "crm": ["view", "prepare"], "stat": [] } };
-const AREA_NAME = { "acc": "LynkAcc", "inv": "LynkInv", "crm": "LynkCRM", "stat": "LynkStat", "pos": "LynkPOS", "stock": "LynkStock", "rewards": "LynkRewards", "grow": "LynkGrow", "chat": "LynkChat", "mpay": "LynkMPay", "recover": "LynkRecover", "checkout": "LynkCheckout", "assist": "LynkAssist", "vcard": "LynkVCard", "dev": "LynkDev", "booking": "LynkBooking", "essential": "LynkEssential", "motion": "LynkMotion", "guard": "LynkGuard", "attend": "LynkAttend", "queue": "LynkQueue", "survey": "LynkSurvey", "exchange": "LynkExchange", "vote": "LynkVote", "hr": "LynkHR", "project": "LynkProj", "school": "LynkSchool", "academy": "LynkAcademy", "property": "LynkProperty", "files": "LynkFiles", "jobs": "LynkJobs", "ops": "LynkOps", "suite": "LynkSuite" };
-
-// ---- ts/src/permissions.js
-
-const ACCESS_KINDS = Object.keys(PERMISSIONS.kinds);
-const BASE_ROLES = Object.keys(ROLE_RIGHTS);
-function pmDecide(kind, device, screen, state, where = "browser") {
-    const k = PERMISSIONS.kinds[kind];
-    if (!k)
-        throw new Error(`${String(kind)} is not an access in catalog/permissions.v1.json`);
-    if (screen && PERMISSIONS.never_on.includes(screen))
-        return "later";
-    if (device === "button_phone" || !k.where.includes(where) || state === "not_on_device")
-        return "instead";
-    if (state === "allowed")
-        return "use";
-    if (state === "blocked")
-        return "instead";
-    if (device === "shared" || device === "customer")
-        return "manager";
-    return "card";
-}
-const pmRights = (role, area) => ROLE_RIGHTS[role]?.[area] ?? [];
-function pmRoleChange(actorId, actorRole, targetId, targetRole, newRole) {
-    const rr = PERMISSIONS.roles;
-    if (!BASE_ROLES.includes(newRole) || !BASE_ROLES.includes(targetRole))
-        return "unknown_role";
-    if (actorId === targetId)
-        return "own_role";
-    if (!rr.change_by.includes(actorRole))
-        return "not_allowed";
-    if ((targetRole === "owner" || newRole === "owner") && !rr.owner_role_by.includes(actorRole))
-        return "owner_only";
-    if (targetRole === newRole)
-        return "same_role";
-    return null;
-}
-const pEsc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
-const hasApi = (kind) => {
-    if (typeof navigator === "undefined")
-        return false;
-    const n = navigator, w = globalThis;
-    switch (kind) {
-        case "camera":
-        case "microphone": return !!n.mediaDevices?.getUserMedia;
-        case "location": return !!n.geolocation;
-        case "notifications": return typeof w["Notification"] !== "undefined";
-        case "bluetooth": return !!n.bluetooth;
-        case "contacts": return !!n.contacts;
-        case "files": return false; // a browser's file picker needs no access
-        case "nfc": return typeof w["NDEFReader"] !== "undefined";
-        case "motion": return typeof w["DeviceMotionEvent"]?.requestPermission === "function";
-        case "clipboard": return !!n.clipboard?.readText;
-    }
-    return false;
-};
-async function accessState(kind) {
-    if (!hasApi(kind))
-        return "not_on_device";
-    const q = PERMISSIONS.kinds[kind].query, n = navigator;
-    if (!q || !n.permissions?.query)
-        return "ask";
-    try {
-        const s = (await n.permissions.query({ name: q })).state;
-        return s === "granted" ? "allowed" : s === "denied" ? "blocked" : "ask";
-    }
-    catch {
-        return "ask";
-    }
-}
-async function askDevice(kind) {
-    const n = navigator, w = globalThis;
-    try {
-        switch (kind) {
-            case "camera":
-            case "microphone": {
-                const s = await n.mediaDevices.getUserMedia(kind === "camera" ? { video: true } : { audio: true });
-                s.getTracks().forEach((tr) => tr.stop());
-                return true;
-            }
-            case "location": return await new Promise((done) => n.geolocation.getCurrentPosition(() => done(true), () => done(false), { maximumAge: 600000, timeout: 15000 }));
-            case "notifications": return (await w["Notification"].requestPermission()) === "granted";
-            case "bluetooth":
-                await n.bluetooth.requestDevice({ acceptAllDevices: true });
-                return true;
-            case "contacts":
-                await n.contacts.select(["name"], { multiple: false });
-                return true;
-            case "nfc": {
-                const R = w["NDEFReader"];
-                await new R().scan();
-                return true;
-            }
-            case "motion": return (await w["DeviceMotionEvent"].requestPermission()) === "granted";
-            case "clipboard":
-                await n.clipboard.readText();
-                return true;
-            case "files": return true;
-        }
-    }
-    catch {
-        return false;
-    }
-    return false;
-}
-function accessCardHtml(t, kind, icon) {
-    const mark = icon ? `<span class="pm-mark" aria-hidden="true">${icon("ui-lock")}</span>` : "";
-    return `<div class="pm-ask" role="alertdialog" aria-modal="true" aria-labelledby="pmAskT" aria-describedby="pmAskD"><div class="pm-box">
-    <h2 id="pmAskT">${mark}${pEsc(t(`pm_k_${kind}`))}</h2><p id="pmAskD">${pEsc(t(`pm_why_${kind}`))}</p>
-    <p class="pm-next">${pEsc(t("pm_card_next"))}</p>
-    <div class="pm-row"><button type="button" class="secondary" data-pm="not_now">${pEsc(t("pm_not_now"))}</button><button type="button" class="primary" data-pm="continue">${pEsc(t("pm_continue"))}</button></div></div></div>`;
-}
-const otherWayHtml = (t, kind) => `<p class="pm-instead" role="status"><strong>${pEsc(t("pm_instead_title"))}</strong> ${pEsc(t(`pm_in_${PERMISSIONS.kinds[kind].instead}`))}</p>`;
-function permissionsPageHtml(t, states) {
-    const how = (s) => (s === "blocked" ? t("pm_change_blocked") : s === "allowed" ? t("pm_change_allowed") : s === "not_on_device" ? t(`pm_st_not_on_device`) : t("pm_change_ask"));
-    const rows = ACCESS_KINDS.map((k) => {
-        const s = states[k] ?? "ask";
-        const act = s === "ask" ? `<button type="button" class="secondary" data-pm="ask:${k}">${pEsc(t("pm_ask_now"))}</button>` : "";
-        return `<li class="pm-item" data-access="${k}" data-state="${s}"><div class="pm-what"><strong>${pEsc(t(`pm_k_${k}`))}</strong><span class="pm-for">${pEsc(t(`pm_why_${k}`))}</span></div>
-      <div class="pm-now"><span class="pm-state">${pEsc(t(`pm_st_${s}`))}</span><span class="pm-how">${pEsc(how(s))}</span>${act}</div></li>`;
-    }).join("");
-    return `<section class="pm-page" aria-labelledby="pmPageT"><h2 id="pmPageT">${pEsc(t("pm_page"))}</h2><p class="pm-intro">${pEsc(t("pm_page_intro"))}</p>
-    <ul class="pm-list">${rows}</ul><p class="pm-note">${pEsc(t("pm_never_asked"))}</p></section>`;
-}
-function deviceAccessHtml(t, on, canChange, kinds = ACCESS_KINDS) {
-    const rows = kinds.map((k) => `<li class="pm-item"><label class="pm-switch"><span><strong>${pEsc(t(`pm_k_${k}`))}</strong><span class="pm-for">${pEsc(t(`pm_why_${k}`))}</span></span>
-    <input type="checkbox" data-pm-in="device:${k}"${on[k] ? " checked" : ""}${canChange ? "" : ' disabled data-why="pm_why_not_allowed"'}><span class="pm-state">${pEsc(t(on[k] ? "pm_on" : "pm_off"))}</span></label></li>`).join("");
-    return `<section class="pm-page" aria-labelledby="pmDevT"><h2 id="pmDevT">${pEsc(t("pm_device_title"))}</h2><p class="pm-intro">${pEsc(t("pm_device_intro"))}</p><ul class="pm-list">${rows}</ul></section>`;
-}
-function teamRolesHtml(t, people, me, open, areas) {
-    const roleWord = (r) => t(`pm_role_${r}`);
-    const rows = people.map((p) => {
-        const options = BASE_ROLES.filter((r) => !pmRoleChange(me.id, me.role, p.id, p.role, r) || r === p.role);
-        const can = options.some((r) => r !== p.role);
-        const why = pmRoleChange(me.id, me.role, p.id, p.role, p.role === "staff" ? "manager" : "staff");
-        const pick = can ? `<select data-pm-in="role:${pEsc(p.id)}" aria-label="${pEsc(t("pm_change_role"))}">${options.map((r) => `<option value="${r}"${r === p.role ? " selected" : ""}>${pEsc(roleWord(r))}</option>`).join("")}</select>`
-            : `<span class="pm-why">${pEsc(t(`pm_why_${why ?? "not_allowed"}`))}</span>`;
-        const cell = (label, body, cls = "") => `<td data-label="${pEsc(t(label))}"${cls ? ` class="${cls}"` : ""}>${body}</td>`;
-        return `<tr>${cell("pm_col_person", `<strong>${pEsc(p.name)}</strong>`, "pm-name")}${cell("pm_col_role", pEsc(roleWord(p.role)))}${cell("pm_change_role", pick)}${cell("pm_col_rights", `<button type="button" class="pm-link" data-pm="rights:${pEsc(p.id)}" aria-expanded="${open === p.id}">${pEsc(t("pm_col_rights"))}</button>`, "pm-name")}</tr>`;
-    }).join("");
-    const who = people.find((p) => p.id === open);
-    const detail = who ? `<div class="pm-rights" aria-label="${pEsc(t("pm_col_rights"))}"><h3>${pEsc(who.name)} · ${pEsc(roleWord(who.role))}</h3><ul class="pm-list">${areas.map((a) => {
-        const r = pmRights(who.role, a);
-        return `<li class="pm-item"><strong>${pEsc(AREA_NAME[a] ?? a)}</strong><span class="pm-for">${r.length ? r.map((x) => pEsc(t(`pm_right_${x}`))).join(", ") : pEsc(t("pm_right_none"))}</span></li>`;
-    }).join("")}</ul></div>` : "";
-    return `<section class="pm-page" aria-labelledby="pmRolesT"><h2 id="pmRolesT">${pEsc(t("pm_roles_title"))}</h2><p class="pm-intro">${pEsc(t("pm_roles_intro"))}</p>
-    <div class="pm-scroll"><table class="pm-table"><thead><tr><th>${pEsc(t("pm_col_person"))}</th><th>${pEsc(t("pm_col_role"))}</th><th>${pEsc(t("pm_change_role"))}</th><th>${pEsc(t("pm_col_rights"))}</th></tr></thead><tbody>${rows}</tbody></table></div>${detail}</section>`;
-}
-class AccessGate {
-    o;
-    constructor(o) {
-        this.o = o;
-    }
-    async need(kind) {
-        let state = await (this.o.state ?? accessState)(kind);
-        if ((this.o.device === "shared" || this.o.device === "customer") && state !== "not_on_device")
-            state = this.o.deviceOn?.()[kind] ? (state === "blocked" ? "blocked" : "allowed") : "ask"; // not switched on: the manager decides
-        const d = pmDecide(kind, this.o.device, this.o.screen?.() ?? null, state, this.o.where ?? "browser");
-        if (d !== "card")
-            return d;
-        const r = this.o.root();
-        if (!r)
-            return "instead";
-        r.querySelector(".pm-ask")?.remove();
-        if (getComputedStyle(r).position === "static")
-            r.style.position = "relative";
-        r.insertAdjacentHTML("beforeend", accessCardHtml(this.o.t(), kind, this.o.icon));
-        const box = r.querySelector(".pm-ask");
-        if (r.clientWidth >= 600)
-            box.dataset["wide"] = "";
-        box.querySelector('[data-pm="continue"]')?.focus({ preventScroll: true });
-        const go = await new Promise((done) => {
-            box.addEventListener("click", (ev) => { const b = ev.target.closest("[data-pm]"); ev.stopPropagation(); if (b)
-                done(b.dataset["pm"] === "continue"); });
-            box.addEventListener("keydown", (ev) => { if (ev.key === "Escape") {
-                ev.stopPropagation();
-                done(false);
-            } });
-        });
-        box.remove();
-        if (!go)
-            return "instead";
-        return (await (this.o.ask ?? askDevice)(kind)) ? "use" : "instead";
-    }
-}
-
 // ---- web/emulators/merchant-phone/app.js
 
 
@@ -32302,19 +32327,35 @@ const wyLook = () => ({ lang: S.lang, outside: outsideShown(S.toggles.has("staff
     emailField: (id, label) => emailFieldHtml({ t }, { id, label, text: WY_TYPED[id] ?? "" }),
     codeField: (id, label) => codeFieldHtml(fieldCtx(), { id, label, value: WY_TYPED[id] ?? "" }) });
 const wySync = () => { WY.now = Math.floor(Date.now() / 1000); WY.online = online(); return WY; };
-const PM = { device: { camera: true, notifications: true, bluetooth: true }, open: null, roles: {}, pending: null };
+const PM = { open: null, roles: {}, pending: null };
 const PM_AREAS = ["acc", "inv", "crm", "stat"];
 const pmBase = (r) => (BASE_ROLES.includes(r) ? r : "staff");
 const pmPeople = () => S.staff.map((x) => ({ id: x.id, name: x.name, role: PM.roles[x.id] ?? pmBase(x.role) }));
 const pmMe = () => pmPeople().find((p) => p.role === pmBase(S.role)) ?? { id: "me", name: "", role: pmBase(S.role) };
 function pmTeam() {
     const step = PM.pending && WY.step?.action === "staff_role_change" ? stepUpHtml(wyLook(), wySync()) : "";
-    return `${deviceAccessHtml(t, PM.device, S.role === "owner" || S.role === "manager")}${teamRolesHtml(t, pmPeople(), pmMe(), PM.open, PM_AREAS)}${step}`;
+    const access = staffTill() ? deviceAccessHtml(t, KIT.access, KIT.mayChangeAccess()) : permissionsPageHtml(t, PM_STATES);
+    if (!staffTill())
+        pmLoad();
+    return `${access}${teamRolesHtml(t, pmPeople(), pmMe(), PM.open, PM_AREAS)}${step}`;
+}
+const PM_STATES = {};
+let pmLoaded = false;
+function pmLoad() {
+    if (pmLoaded)
+        return;
+    pmLoaded = true;
+    void Promise.all(ACCESS_KINDS.map(async (k) => { PM_STATES[k] = await accessState(k); })).then(() => draw());
+}
+const PM_GATE = new AccessGate({ root: () => document.querySelector("#display"), t: () => t, device: "own", where: "android", icon: (id) => icon(id) });
+async function pmAsk(kind) {
+    const d = await PM_GATE.need(kind);
+    PM_STATES[kind] = d === "use" ? "allowed" : await accessState(kind);
+    draw();
 }
 function pmChange(k, el) {
     if (k.startsWith("device:")) {
-        if (S.role === "owner" || S.role === "manager")
-            PM.device[k.slice(7)] = el.checked;
+        KIT.setAccess(k.slice(7), el.checked);
         draw();
         return;
     }
@@ -32529,6 +32570,7 @@ function view() {
 }
 const DM = new DeviceMode(DEVICES, "smartphone");
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "pos.merchant_phone", "Phone", { short_side: 390, touch: true, camera: true, speaker: true, device_print: true }, "android"), (type, payload, origin) => { emit(type, payload, origin); });
+KIT.role = () => staffTill() ? (GATE.role() || null) : S.role; // PERMISSIONS UPDATE: only the owner or a manager changes this device's access
 const KW = wireKit(KIT, { t, icon: (id, cls) => icon(id, cls), online: () => online(), redraw: () => draw() });
 function draw() { const dv = document.getElementById("cDevice"); if (dv)
     dv.innerHTML = deviceChoiceHtml(DM, t); /* how this device is used (owner, 2026-11-26) */ /* how this device is used (owner, 2026-11-26) */ drawScreen(); KW.after($("#app")); wireFields($("#app"), fieldCtx()); wireNotices($("#app")); TRAIL?.seen(); }
@@ -33939,6 +33981,12 @@ function go(id) {
 function wire() {
     document.addEventListener("click", (ev) => {
         const target = ev.target;
+        const pmAskB = target.closest('[data-pm^="ask:"]');
+        const pmK = ACCESS_KINDS.find((x) => `ask:${x}` === pmAskB?.dataset["pm"]);
+        if (pmK) {
+            void pmAsk(pmK);
+            return;
+        }
         const pmB = target.closest('[data-pm^="rights:"]');
         if (pmB) {
             const id = (pmB.dataset["pm"] ?? "").slice(7);

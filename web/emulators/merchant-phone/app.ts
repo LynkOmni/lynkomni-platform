@@ -13,8 +13,8 @@ import { logoInitialsHtml } from "../../../ts/src/placeholder.js";
 import { phoneFieldHtml, wireFields, countryNamer, phoneValue, phoneDisplay, type FieldCtx } from "../../../ts/src/fields.js";
 import { codeFieldHtml, resendWait, asciiDigits } from "../../../ts/src/codefield.js";
 import { signUpHtml, signInHtml, recoverHtml, lostPhoneHtml, waysStart, waysAct, waysInput, waysTyped, stepUpHtml, stepUpOpen } from "../../../ts/src/waysview.js";
-import { BASE_ROLES, deviceAccessHtml, pmRoleChange, teamRolesHtml } from "../../../ts/src/permissions.js";
-import type { Access, PmPerson } from "../../../ts/src/permissions.js";
+import { ACCESS_KINDS, AccessGate, BASE_ROLES, accessState, deviceAccessHtml, permissionsPageHtml, pmRoleChange, teamRolesHtml } from "../../../ts/src/permissions.js";
+import type { Access, AccessState, PmPerson } from "../../../ts/src/permissions.js";
 import type { WaysLook } from "../../../ts/src/waysview.js";
 import { outsideShown } from "../../../ts/src/waysin.js";
 import { avatarHtml, setBrandPlaceholders, brandSettingsHtml, brandStart, brandAct, brandInput, brandPicture, brandColourFrom, fitBox, trimBox, smallerSize } from "../../../ts/src/brandview.js";
@@ -1846,17 +1846,34 @@ const wySync = (): typeof WY => { WY.now = Math.floor(Date.now() / 1000); WY.onl
 // ---- PERMISSIONS UPDATE (section 109): this shared device's access and the team's roles --------------------------------------
 /** A shared staff device's access is decided once by the owner or a manager; staff are never asked. Roles use the one base role
  *  system (catalog/enterprise.v1.json); a change needs the step-up card (staff_role_change), is audit-logged and the person is told. */
-const PM = { device: { camera: true, notifications: true, bluetooth: true } as Partial<Record<Access, boolean>>, open: null as string | null, roles: {} as Record<string, string>, pending: null as { id: string; role: string } | null };
+const PM = { open: null as string | null, roles: {} as Record<string, string>, pending: null as { id: string; role: string } | null };
 const PM_AREAS = ["acc", "inv", "crm", "stat"] as const;
 const pmBase = (r: string): string => (BASE_ROLES.includes(r) ? r : "staff");
 const pmPeople = (): PmPerson[] => S.staff.map((x) => ({ id: x.id, name: x.name, role: PM.roles[x.id] ?? pmBase(x.role) }));
 const pmMe = (): PmPerson => pmPeople().find((p) => p.role === pmBase(S.role)) ?? { id: "me", name: "", role: pmBase(S.role) };
 function pmTeam(): string {
   const step = PM.pending && WY.step?.action === "staff_role_change" ? stepUpHtml(wyLook(), wySync()) : "";
-  return `${deviceAccessHtml(t, PM.device, S.role === "owner" || S.role === "manager")}${teamRolesHtml(t, pmPeople(), pmMe(), PM.open, PM_AREAS)}${step}`;
+  // a shared till: the owner or a manager decides this device's access once (the same setting as the device's own settings sheet);
+  // the owner's own phone: what this phone lets LynkOmni use, with Ask now through LynkOmni's card
+  const access = staffTill() ? deviceAccessHtml(t, KIT.access, KIT.mayChangeAccess()) : permissionsPageHtml(t, PM_STATES);
+  if (!staffTill()) pmLoad();
+  return `${access}${teamRolesHtml(t, pmPeople(), pmMe(), PM.open, PM_AREAS)}${step}`;
+}
+const PM_STATES: Partial<Record<Access, AccessState>> = {};
+let pmLoaded = false;
+function pmLoad(): void {
+  if (pmLoaded) return;
+  pmLoaded = true;
+  void Promise.all(ACCESS_KINDS.map(async (k) => { PM_STATES[k] = await accessState(k); })).then(() => draw());
+}
+const PM_GATE = new AccessGate({ root: () => document.querySelector<HTMLElement>("#display"), t: () => t, device: "own", where: "android", icon: (id) => icon(id) });
+async function pmAsk(kind: Access): Promise<void> {
+  const d = await PM_GATE.need(kind);
+  PM_STATES[kind] = d === "use" ? "allowed" : await accessState(kind);
+  draw();
 }
 function pmChange(k: string, el: HTMLInputElement & HTMLSelectElement): void {
-  if (k.startsWith("device:")) { if (S.role === "owner" || S.role === "manager") PM.device[k.slice(7) as Access] = el.checked; draw(); return; }
+  if (k.startsWith("device:")) { KIT.setAccess(k.slice(7), el.checked); draw(); return; }
   if (!k.startsWith("role:")) return;
   const who = pmPeople().find((p) => p.id === k.slice(5)), me = pmMe();
   if (!who || pmRoleChange(me.id, me.role, who.id, who.role, el.value)) { draw(); return; }
@@ -2004,6 +2021,7 @@ const DM = new DeviceMode(DEVICES, "smartphone");
 /** The device side of the Emulator Panel (ts/src/emkit.ts, build section 3A): the connect request, the disconnected and locked screens,
  *  practice mode, key tones and vibration, the hardware helper and the delivery menu. */
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "pos.merchant_phone", "Phone", { short_side: 390, touch: true, camera: true, speaker: true, device_print: true }, "android"), (type, payload, origin) => { emit(type, payload, origin); });
+KIT.role = () => staffTill() ? (GATE.role() || null) : S.role;   // PERMISSIONS UPDATE: only the owner or a manager changes this device's access
 const KW = wireKit(KIT, { t, icon: (id, cls) => icon(id, cls), online: () => online(), redraw: () => draw() });
 function draw(): void { const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ drawScreen(); KW.after($("#app")); wireFields($("#app"), fieldCtx()); wireNotices($("#app")); TRAIL?.seen(); }
 /** Back and Forward (NAVIGATION UPDATE 102): every place of the app has its address from the screen register; the shared
@@ -2418,6 +2436,9 @@ function go(id: string): void {
 function wire(): void {
   document.addEventListener("click", (ev) => {
     const target = ev.target as HTMLElement;
+    const pmAskB = target.closest<HTMLElement>('[data-pm^="ask:"]');
+    const pmK = ACCESS_KINDS.find((x) => `ask:${x}` === pmAskB?.dataset["pm"]);
+    if (pmK) { void pmAsk(pmK); return; }
     const pmB = target.closest<HTMLElement>('[data-pm^="rights:"]');
     if (pmB) { const id = (pmB.dataset["pm"] ?? "").slice(7); PM.open = PM.open === id ? null : id; draw(); return; }
     const el = target.closest<HTMLElement>("[data-act]");

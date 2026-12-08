@@ -598,6 +598,7 @@ const LIMITED_OK: Screen[] = ["lock", "sell", "cart", "pay", "cash", "done", "me
 /** The device side of the Emulator Panel (ts/src/emkit.ts, build section 3A): the connect request, the disconnected and locked screens,
  *  practice mode, key tones and vibration, the hardware helper and the delivery menu. */
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "pos.terminal", "Counter 1", { short_side: 480, touch: true, keys: true, camera: true, speaker: true, device_print: true, hardware: ["receipt_printer", "cash_drawer"] }, "android"), (type, payload, origin) => { emit(type, payload, origin); });
+KIT.role = () => S.role;   // PERMISSIONS UPDATE: only the owner or a manager changes this device's access
 const KW = wireKit(KIT, { t, icon: (id, cls) => icon(id, cls), online: () => S.online, redraw: () => draw() });
 function draw(): void { drawScreen(); KW.after(document.querySelector("#display .app") as HTMLElement); wireFields($("#display"), fieldCtx()); wireNotices($("#display")); if (S.screen === "lock") TRAIL?.clear("staff_lock"); else TRAIL?.seen(); }   // a Lock leaves nothing behind to go back to
 function drawScreen(): void {

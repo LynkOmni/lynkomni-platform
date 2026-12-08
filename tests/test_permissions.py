@@ -66,6 +66,19 @@ class PermissionRules(unittest.TestCase):
         self.assertIn("permissions", [r["id"] for r in uni["everywhere"]])
         self.assertIn("/permissions", json.load(open(os.path.join(ROOT, "catalog", "addresses.v1.json")))["account_paths"])
 
+    def test_every_device_has_its_access(self):
+        """Every device emulator carries the device kit's "This device's access" (owner or manager only on staff devices with a
+        PIN); the owner's computer and own phone show their own Permissions page beside the team's roles."""
+        kit = open(os.path.join(ROOT, "ts", "src", "emkit.ts"), encoding="utf-8").read()
+        self.assertIn('"access"', kit); self.assertIn("deviceAccessHtml(t, this.access, this.mayChangeAccess())", kit)
+        for e in glob.glob(os.path.join(ROOT, "web", "emulators", "*", "app.ts")):
+            src = open(e, encoding="utf-8").read()
+            if "new EmKit(" in src and ("new StaffLock(" in src):
+                self.assertIn("KIT.role = ", src, f"{e}: a staff device tells the kit who is signed in")
+        for e in ("owner-web", "merchant-phone", "account-site"):
+            src = open(os.path.join(ROOT, "web", "emulators", e, "app.ts"), encoding="utf-8").read()
+            self.assertIn("permissionsPageHtml", src, e)
+
     def test_role_change_in_the_cloud(self):
         from services.platform import Platform
         p = Platform()

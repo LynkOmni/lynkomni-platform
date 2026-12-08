@@ -89,6 +89,7 @@ function screen(): string {
 /** The device side of the Emulator Panel (ts/src/emkit.ts, build section 3A): the connect request, the disconnected and locked screens,
  *  practice mode, key tones and vibration, the hardware helper and the delivery menu. */
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "stock.scanner", "Scanner", { short_side: 360, touch: true, keys: true, camera: true, speaker: true, hardware: ["scanner"] }, "android"), (type, payload, origin) => { LOG.emit(type, payload, origin); });
+KIT.role = () => GATE.role() || null;   // PERMISSIONS UPDATE: only the owner or a manager changes this device's access
 const KW = wireKit(KIT, { t, icon: (id) => icon(id), online: () => S.online, redraw: () => draw() });
 function draw(): void { drawScreen(); KW.after($("#screen")); if (!GATE.open) TRAIL?.clear("staff_lock"); else TRAIL?.seen(); }
 /** Back and Forward (NAVIGATION UPDATE 102): counting, receiving and removing are the scanner's places; Lock clears them. */

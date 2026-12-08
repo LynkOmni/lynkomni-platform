@@ -3069,9 +3069,9 @@
      "sections": [
       "5"
      ],
-     "part": "The permission rule (catalog/permissions.v1.json, core/permissions.py, ts/src/permissions.ts with ts/src/permissions.generated.ts and contract vectors): ten accesses with what each is for and the other way; LynkOmni's card before the system's question; nothing asked on protected screens; shared and customer devices decided by the owner or a manager; the account site's Permissions page; the Business app's Team screen with this device's access and the team's roles (step-up card staff_role_change, audit line, the person told); services/shared.py change_role; words in all 38 languages; tests/test_permissions.py",
+     "part": "The permission rule (catalog/permissions.v1.json, core/permissions.py, ts/src/permissions.ts with ts/src/permissions.generated.ts and contract vectors): ten accesses with what each is for and the other way; LynkOmni's card before the system's question; nothing asked on protected screens; shared and customer devices decided by the owner or a manager; the account site's Permissions page; the Business app's Team screen (the owner's own phone shows its own Permissions page) and the owner's computer view's Team page with this device's access and the team's roles (step-up card staff_role_change, audit line, the person told); services/shared.py change_role; words in all 38 languages; tests/test_permissions.py; every device emulator's own settings with This device's access (owner or manager only)",
      "done": {
-      "5": "v0.172.0"
+      "5": "v0.173.0"
      }
     },
     {
@@ -3099,7 +3099,7 @@
      "sections": [
       "9"
      ],
-     "part": "Shared staff devices, kiosks, agent points and customer displays: each device's access set once in its settings by the owner or a manager; scanners, printers, card readers and NFC through the gate and LynkDriver",
+     "part": "Shared staff devices, kiosks, agent points and customer displays in full: the device's access set once in its real settings when the devices are built for real (the emulators already show This device's access in the device kit, v0.173.0); scanners, printers, card readers and NFC through the gate and LynkDriver",
      "done": {}
     },
     {
