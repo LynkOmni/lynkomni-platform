@@ -167,7 +167,8 @@
    "bought_before": 25,
    "no_answer_30_days": -30
   },
-  "rule": "A lead score from 0 to 100 is LynkAssist's suggestion, labelled as one, worked out from the signals; it never hides, blocks or ranks a person out of service."
+  "rule": "A lead score from 0 to 100 is LynkAssist's suggestion, labelled as one, worked out from the signals; it never hides, blocks or ranks a person out of service. Every score keeps the model version it was worked out with and its working (each signal and its points); a change of signals or points is a new version and never rewrites a score already given. Routing never reads the score.",
+  "version": 1
  },
  "forms": {
   "rule": "A form on a website or QR code creates a lead; consent to messages is its own unticked box; nothing is sent without it."
@@ -266,5 +267,92 @@
  },
  "payees": {
   "rule": "A payee is someone a person or organisation sends money to through LynkExchange (EXCHANGE UPDATE 65, payees in LynkCRM). Their name, contact and bank details live only in the PII vault; the record keeps vault references; no event or export carries them."
+ },
+ "leads": {
+  "sources": [
+   "form",
+   "event_list",
+   "partner",
+   "import",
+   "chat",
+   "phone",
+   "email",
+   "referral"
+  ],
+  "states": [
+   "new",
+   "assigned",
+   "working",
+   "converted",
+   "disqualified"
+  ],
+  "disqualify_reasons": [
+   "not_a_fit",
+   "no_budget",
+   "no_contact",
+   "duplicate",
+   "spam",
+   "other"
+  ],
+  "sla_minutes": {
+   "hot": 60,
+   "normal": 240,
+   "low": 1440
+  },
+  "rule": "A lead keeps where it came from (source, campaign, partner), the person's language and country, what they asked about and a consent for each channel, unticked unless they ticked it. A lead whose email or phone is already a lead or a contact is joined to it, never kept twice. Its first answer is due within the time for its priority; a late lead goes to the rule's manager and the lateness is kept. Converting makes or joins one account and one contact (never a duplicate) and carries the source, campaign, consent and every activity across."
+ },
+ "routing": {
+  "match": [
+   "country",
+   "territory",
+   "product",
+   "language",
+   "segment"
+  ],
+  "methods": [
+   "round_robin",
+   "least_loaded"
+  ],
+  "rule": "Rules are tried in their order; the first whose conditions all hold takes the lead. Within a rule only people who speak the lead's language and know its product are chosen, and never someone at their capacity; round robin takes the next in turn, least loaded the one with fewest open leads. When nobody in the rule can take it, the lead goes to the fallback queue and its manager is told; nothing is left without an owner. A simulation shows which rule and person would take a lead without assigning it, and every assignment is kept in the lead's history."
+ },
+ "deals": {
+  "stakeholder_roles": [
+   "decision_maker",
+   "economic_buyer",
+   "champion",
+   "influencer",
+   "technical_buyer",
+   "user",
+   "legal",
+   "procurement",
+   "blocker"
+  ],
+  "sentiment": [
+   "supporter",
+   "neutral",
+   "against"
+  ],
+  "team_roles": [
+   "owner",
+   "sales_engineer",
+   "manager",
+   "legal",
+   "finance",
+   "partner"
+  ],
+  "plan_sides": [
+   "buyer",
+   "seller"
+  ],
+  "slip_reasons": [
+   "buyer_delay",
+   "legal_review",
+   "budget",
+   "scope_change",
+   "competitor",
+   "our_delay",
+   "other"
+  ],
+  "rule": "A deal moves to a later stage only when every exit question of its current stage is answered (the stage gate); the playbook shows the next steps for the stage. Only its team, a manager and the owner see a deal. A buying committee names each person's role, influence and stance and who they report to; the mutual action plan has steps for both sides with dates. A close date moved later is a slip, kept with its reason; a won or lost deal gets a review with its reason and competitor, and competitors keep their record of wins and losses. A deal's mutual action plan is shown in LynkProj as a read-only copy from this engine; a document is attached only as a LynkFiles reference."
  }
 }

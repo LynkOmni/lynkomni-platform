@@ -71,6 +71,7 @@
 .acl-form > :not(.of-field) { grid-column: 1 / -1; }   /* notes, tables, lists and the paste box take the whole width; only single fields sit side by side */
 .acl-jl { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: end; grid-column: 1 / -1; }
 .acl-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-inline-size: 0; }
+.pl-score + .pl-acts { margin-block-start: 8px; }
 .acl-acts > button, .acl-acts > a, .of-sample > button { max-inline-size: 100%; min-inline-size: 0; white-space: normal; overflow-wrap: anywhere; text-align: center; height: auto; }
 .acl-who { max-inline-size: 320px; }
 .acl-trail li { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }

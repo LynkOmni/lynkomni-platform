@@ -50,6 +50,8 @@ const twoLetters = /^[A-Z]{2}$/;
 const emailLike = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const digits = (s: string): string => s.replace(/\D/g, "");
 const pairKey = (a: string, b: string): string => (a < b ? `${a}|${b}` : `${b}|${a}`);
+/** An organisation's name as compared for duplicates: one case, no punctuation, no company endings. */
+export const orgKey = (name: string): string => normalise(name).replace(/[^\p{L}\p{N} ]/gu, "").replace(/\b(ltd|limited|inc|llc|plc|sa|gmbh|co)\b/gu, "").replace(/\s+/g, " ").trim();
 const daysBetween = (a: string, b: string): number => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 
 export class LiveCRM {
@@ -70,6 +72,15 @@ export class LiveCRM {
   private mayMerge(who: string): boolean { const r = this.role(who); return r === "owner" || r === "manager"; }
   private note(who: string, kind: string, rec: string, extra: Partial<CrmEvent> = {}): void {
     this.eventN++; this.log.push({ n: this.eventN, at: this.today(), who, kind, rec, ...extra });
+  }
+  /** A line on the trail from another LynkCRM engine (leads, deals): same numbering, who and when. */
+  record(who: string, kind: string, rec: string, extra: Partial<CrmEvent> = {}): void { this.note(who, kind, rec, extra); }
+  /** The live account kept under this name in this country (punctuation and company endings such as Ltd or Inc ignored). */
+  accountNamed(name: string, country: string): Account | undefined { const k = orgKey(name); return this.liveAccounts().find((a) => orgKey(a.name) === k && a.country === country); }
+  /** The live contact with this email (any case) or these phone digits. */
+  contactFor(email: string, phone: string): Contact | undefined {
+    const e = normalise(email), p = digits(phone);
+    return this.liveContacts().find((c) => (e && normalise(c.email) === e) || (p.length >= 6 && digits(c.phone) === p));
   }
   account = (id: string): Account | undefined => this.accounts.find((a) => a.id === id && !a.gone);
   contact = (id: string): Contact | undefined => this.contacts.find((c) => c.id === id && !c.gone);
@@ -184,7 +195,7 @@ export class LiveCRM {
   private accountGroups(): string[][] {
     const by = new Map<string, string[]>();
     for (const a of this.liveAccounts()) {
-      const k = normalise(a.name).replace(/[^\p{L}\p{N} ]/gu, "").replace(/\b(ltd|limited|inc|llc|plc|sa|gmbh|co)\b/gu, "").replace(/\s+/g, " ").trim() + "|" + a.country;
+      const k = orgKey(a.name) + "|" + a.country;
       by.set(k, [...(by.get(k) ?? []), a.id]);
     }
     return [...by.values()].filter((g) => g.length > 1);

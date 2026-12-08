@@ -267,5 +267,12 @@
  "wk_worker_seasonal": "Seasonal",
  "wk_worker_volunteer": "Volunteer",
  "wk_workload": "Workload this week",
- "wk_works_everywhere": "Works in any signed-in browser and in the Business app, online and offline."
+ "wk_works_everywhere": "Works in any signed-in browser and in the Business app, online and offline.",
+ "wk_col_deal": "Deal",
+ "wk_col_side": "Whose step",
+ "wk_deal_plans_none": "No deal has a plan with its buyer yet.",
+ "wk_deal_plans_rule": "Plans agreed with buyers on LynkCRM deals. They are shown here as they are; change them in the deal.",
+ "wk_page_pj_deals": "Plans with buyers",
+ "wk_side_buyer": "Buyer",
+ "wk_side_seller": "Our side"
 }

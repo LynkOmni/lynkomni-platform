@@ -27,12 +27,19 @@ class FieldOwnership(unittest.TestCase):
         self.assertIn("accounts", O2C["ownership"]["lynkcrm"])
 
     def test_crm_never_brings_in_a_money_engine(self):
-        for f in ("crmlive.ts", "crmview.ts"):
+        for f in ("crmlive.ts", "crmview.ts", "leadlive.ts", "deallive.ts", "pipeview.ts"):
             self.assertFalse(imports(f) & {"saleslive", "acclive", "stocklive", "taxlive", "glcore"}, f"{f} reads money only through copies")
 
     def test_money_engines_never_bring_in_the_crm_engine(self):
         for f in ("saleslive.ts", "acclive.ts", "stocklive.ts", "taxlive.ts", "cpqlive.ts", "signlive.ts", "salesview.ts"):
             self.assertNotIn("crmlive", imports(f), f"{f} never writes LynkCRM's records")
+
+    def test_project_shows_deal_plans_as_copies(self):
+        """LynkProj shows a deal's plan with its buyer only as LynkCRM's frozen copies (OPP-002, one engine, many doors)."""
+        self.assertNotIn("deallive", imports("workview.ts"), "workview.ts reads deal plans only through the copies it is handed")
+        text = open(os.path.join(SRC, "deallive.ts"), encoding="utf-8").read()
+        self.assertIn("Object.freeze", text[text.index("  plans(who"):])
+        self.assertTrue({"leads", "deals", "competitors"} <= set(O2C["ownership"]["lynkcrm"]))
 
     def test_crm_shows_sales_as_copies(self):
         text = open(os.path.join(SRC, "saleslive.ts"), encoding="utf-8").read()
