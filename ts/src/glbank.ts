@@ -3,7 +3,7 @@
  *  file as a batch with its fingerprint (never imported twice, undone as one), and the reopenings of approved reconciliations.
  *  LiveBooks (ts/src/acclive.ts) holds one GlBank as books.banks; the statement lines, matches and postings stay in the books. */
 import { GL } from "./gl.generated.js";
-import { shaHex, shaUtf8 } from "./sha256.js";
+import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
 export const GL_BANK_PARENT: string = GL.bank_accounts.parent;
 export const GL_BANK_FORMATS: readonly string[] = GL.bank_formats.formats;
@@ -29,9 +29,9 @@ export interface StatementBatch { id: string; acct: string; name: string; format
 export interface RecReopen { rec: string; by: string; at: string; reason: string }
 
 /** The fingerprint of a statement file's bytes (the same file is never imported twice). */
-export const fileHash = (bytes: Uint8Array): string => shaHex(bytes);
+export const fileHash = (bytes: Uint8Array): string => shaHex(sha256(bytes));
 /** The fingerprint of rows typed or pasted (the same rows are never imported twice). */
-export const rowsHash = (rows: readonly (readonly string[])[]): string => shaHex(shaUtf8(JSON.stringify(rows)));
+export const rowsHash = (rows: readonly (readonly string[])[]): string => shaHex(sha256(shaUtf8(JSON.stringify(rows))));
 const bkDayNo = (d: string): number => Math.floor(Date.parse(`${d.slice(0, 10)}T00:00:00Z`) / 86400000);
 
 export class GlBank {

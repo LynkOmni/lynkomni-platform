@@ -146,8 +146,10 @@ test("ERP-03: tax by date, place of supply, prices with tax, tax on tax, and ret
   // a support plan sold to a business abroad is invoiced with no tax and the reverse charge
   const so = sales.order({ customer: "Contoso Retail GmbH", lines: [{ sku: "SUPPORT", qty: 1_000, price: 50_000, discBp: 0 }], by: "johnny" });
   assert.ok(so.ok);
-  // services are not stock: nothing to hold, so nothing to deliver; the engine says so
-  assert.equal(sales.deliver(so.id!, "johnny").why, "so_why_nothing_held");
+  // services are not stock: nothing is held, and the plan is delivered when it is performed, with no stock cost (fixed in 3b)
+  const svc = sales.deliver(so.id!, "johnny"); assert.ok(svc.ok);
+  assert.equal(sales.so(so.id!)!.state, "delivered");
+  assert.equal(sales.deliver(so.id!, "johnny").why, "so_why_nothing_held", "performed once");
   // return boxes add each document's lines by box
   const lines = [{ day: "2026-12-01", parts: inc.parts, sign: 1 as const }, { day: "2026-12-02", parts: rc.parts, sign: 1 as const }];
   const boxes = tax.boxes(lines, "2026-12-01", "2026-12-31");

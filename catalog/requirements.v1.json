@@ -1591,7 +1591,7 @@
    ],
    "step": 3,
    "text": "Bundles, options, compatibility, price books, discounts and approvals in the selling flow",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "CPQ-002",
@@ -1603,7 +1603,7 @@
    ],
    "step": 3,
    "text": "Quote documents: draft, review, approved, issued, viewed, accepted, rejected, expired, revised, converted, with kept versions",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "CPQ-003",
@@ -1616,7 +1616,11 @@
    ],
    "step": 3,
    "text": "Contract repository, clauses, obligations, renewals and signatures through the provider",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/signlive.ts",
+    "marker": "export class LiveSign"
+   }
   },
   {
    "id": "COM-001",
@@ -1943,7 +1947,7 @@
    ],
    "step": 3,
    "text": "Field ownership between hubs: LynkCRM never writes money records; LynkAcc and LynkInv never overwrite engagement data",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "PRV-001",
@@ -2268,8 +2272,8 @@
     "CPQ-003",
     "INT-001"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_crm04.test.ts; project doc claude/lynkomni-lynkcrm-test-crm04.md"
   },
   {
    "id": "CRM-05",

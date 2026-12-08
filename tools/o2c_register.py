@@ -31,6 +31,17 @@ def problems(r):
     for k in ("standard", "zero", "exempt", "reverse_charge"):
         if k not in r["tax"]["kinds"]:
             out.append(f"tax kind {k} missing")
+    cpq = r.get("cpq", {})
+    if cpq.get("home") != "lynkcrm" or sorted(cpq.get("compatibility", [])) != ["excludes", "requires"]:
+        out.append("CPQ lives in LynkCRM with the rules requires and excludes")
+    if r.get("signature", {}).get("home") != "lynkfiles" or not set(r["signature"]["levels"]) <= {"simple", "identity_checked", "qualified"}:
+        out.append("quotes are signed through LynkFiles at one of its levels")
+    own = r.get("ownership", {})
+    seen = [x for v in own.values() if isinstance(v, list) for x in v]
+    if len(seen) != len(set(seen)):
+        out.append("every record kind has exactly one owner")
+    if "quotes" not in own.get("lynkinv", []) or "accounts" not in own.get("lynkcrm", []):
+        out.append("LynkInv owns quotes and LynkCRM owns accounts")
     return out
 
 
