@@ -1597,7 +1597,7 @@ function officeHub(id: string, svc: OfficeService): string {
 }
 // ---- LynkHR, LynkProj and LynkFiles in the Business app (build section 4B step 4): the same pages as the browser, drawn by ts/src/workview.ts ----
 const WK_HUB: Record<string, WorkService> = { people: "lynkhr", projects: "lynkproject", documents: "lynkfiles" };
-const WV = new WorkView({ t, money, icon, chip, nav: NAV, today: "2026-11-25", dealPlans: () => OV.pipe.deals.plans(OV.pipe.who) });
+const WV = new WorkView({ t, money, icon, chip, nav: NAV, today: "2026-11-25", dealPlans: () => OV.pipe.deals.plans(OV.pipe.who), contracts: () => OV.ct.draw("fl_contracts") });
 let WKP = "";                                       // the page open inside its hub
 const WK_IDS = new Set(Object.values(WORK_PAGES).flatMap((ps) => ps.map((p) => p.id)));
 const wkCurrent = (svc: WorkService): string => (WORK_PAGES[svc].some((p) => p.id === WKP) ? WKP : WORK_PAGES[svc][0]!.id);

@@ -5,6 +5,7 @@ import { OfficeView, OFFICE_PAGES, OFFICE_SERVICES } from "../src/officeview.js"
 import { CRM_PAGES } from "../src/crmview.js";
 import { SALES_PAGES } from "../src/salesview.js";
 import { PIPE_PAGES } from "../src/pipeview.js";
+import { CONTRACT_PAGES } from "../src/contractview.js";
 import { NAV } from "../src/navigation.generated.js";
 import { keepValue } from "../src/storage.js";
 import { ACC_KEEP } from "../src/accview.js";
@@ -23,7 +24,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("LynkCRM starts empty with a first step, and a loaded sample group is labelled Sample on every page", () => {
@@ -228,4 +229,27 @@ test("task 005: group consolidation keeps every source exception and eliminates 
   assert.equal(A.groupResult("2026-12-31").approved, true);
   assert.equal(A.groupResult("2026-12-31").provisional, true);   // approved, and still provisional while the source exceptions are open
   assert.ok(v.draw("lynkacc", "acc_group").includes(EN["acl_group_statements"]!));
+});
+
+test("Contracts start empty with a first step; a loaded sample is labelled Sample and runs send, sign, hold through the same actions", () => {
+  const v = view();
+  const empty = v.draw("lynkcrm", "fl_contracts");
+  assert.ok(empty.includes(EN["ct_none"]!) && empty.includes(EN["ct_first"]!) && !empty.includes("MISSING:"));
+  v.act("of:ct:sample");
+  for (const s of ["lynkinv", "lynkcrm"] as const) assert.ok(v.draw(s, "fl_contracts").includes(EN["ct_sample_on"]!), `${s} shows the same contracts`);
+  assert.equal(v.ct.k.contract(1)!.state, "active");
+  v.act("of:ct:open:2");                                        // the sample amendment, a draft
+  let room = v.draw("lynkcrm", "fl_contracts");
+  assert.ok(room.includes(EN["ct_sample_on"]!) && room.includes(EN["sg_send"]!) && !room.includes("MISSING:"));
+  v.input("of:ct:f:signer", "buyer@fabrikam.example"); v.act("of:ct:send");
+  assert.equal(v.ct.k.contract(2)!.state, "out_for_signature");
+  v.act("of:ct:see"); v.act("of:ct:sign");
+  assert.equal(v.ct.k.contract(2)!.state, "active");
+  assert.equal(v.ct.k.inForce(1)!.value, 150_000_000);
+  v.act("of:ct:back"); v.act("of:ct:open:1");
+  v.input("of:ct:who", "u-amina"); v.input("of:ct:f:h_reason", "Dispute"); v.act("of:ct:hold");
+  assert.equal(v.ct.k.contract(1)!.hold, null, "staff cannot set a hold");
+  v.input("of:ct:who", "u-jean"); v.act("of:ct:hold");
+  room = v.draw("lynkcrm", "fl_contracts");
+  assert.ok(v.ct.k.held(v.ct.k.contract(1)!) && room.includes(EN["ct_held_note"]!) && !room.includes("MISSING:"));
 });

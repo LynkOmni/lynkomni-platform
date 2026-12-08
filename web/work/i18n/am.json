@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "ca2a88373305e242c0cda0cc917e0a192ab767eeada57c0c618fa0068220fb36",
+ "source_sha256": "76c5c5add4b29797f57163290e63312119caa522312eefc7061463398f78de4e",
  "texts": {
   "wk_accept": "ተቀበል",
   "wk_answers": "{n} መልሶች",
@@ -151,6 +151,7 @@
   "wk_over_balance": "ከቀሪው በላይ የሆነ ጥያቄ መላክ አይቻልም።",
   "wk_over_shown": "ከበጀት በላይ የሆነ ፕሮጀክት ይታያል፣ ፈጽሞ አይታገድም።",
   "wk_page_fl_approvals": "ማጽደቂያዎች",
+  "wk_page_fl_contracts": "ውሎች",
   "wk_page_fl_files": "ፋይሎች",
   "wk_page_fl_requests": "የሰነድ ጥያቄዎች",
   "wk_page_fl_sharing": "ማጋራት",

@@ -1616,11 +1616,7 @@
    ],
    "step": 3,
    "text": "Contract repository, clauses, obligations, renewals and signatures through the provider",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/signlive.ts",
-    "marker": "export class LiveSign"
-   }
+   "status": "accepted"
   },
   {
    "id": "COM-001",
@@ -2539,8 +2535,8 @@
     "CPQ-003",
     "DOC-001"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_fil01.test.ts; project doc claude/lynkomni-lynkfiles-test-fil01.md"
   },
   {
    "id": "STA-01",

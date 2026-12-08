@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "ca2a88373305e242c0cda0cc917e0a192ab767eeada57c0c618fa0068220fb36",
+ "source_sha256": "76c5c5add4b29797f57163290e63312119caa522312eefc7061463398f78de4e",
  "texts": {
   "wk_accept": "אָננעמען",
   "wk_answers": "{n} ענטפֿערס",
@@ -151,6 +151,7 @@
   "wk_over_balance": "מע קען נישט שיקן אַ בקשה העכער פֿון דעם רעשט.",
   "wk_over_shown": "אַ פּראָיעקט איבערן בודזשעט ווערט געוויזן, קיינמאָל נישט פֿאַרשפּאַרט.",
   "wk_page_fl_approvals": "באַשטעטיקונגען",
+  "wk_page_fl_contracts": "קאָנטראַקטן",
   "wk_page_fl_files": "טעקעס",
   "wk_page_fl_requests": "בקשות פֿאַר דאָקומענטן",
   "wk_page_fl_sharing": "טיילן",

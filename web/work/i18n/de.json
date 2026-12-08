@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "ca2a88373305e242c0cda0cc917e0a192ab767eeada57c0c618fa0068220fb36",
+ "source_sha256": "76c5c5add4b29797f57163290e63312119caa522312eefc7061463398f78de4e",
  "texts": {
   "wk_accept": "Annehmen",
   "wk_answers": "{n} Antworten",
@@ -151,6 +151,7 @@
   "wk_over_balance": "Ein Antrag über dem Guthaben kann nicht gesendet werden.",
   "wk_over_shown": "Ein Projekt über dem Budget wird angezeigt, nie blockiert.",
   "wk_page_fl_approvals": "Freigaben",
+  "wk_page_fl_contracts": "Verträge",
   "wk_page_fl_files": "Dateien",
   "wk_page_fl_requests": "Dokumentanfragen",
   "wk_page_fl_sharing": "Teilen",

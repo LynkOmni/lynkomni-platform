@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "ca2a88373305e242c0cda0cc917e0a192ab767eeada57c0c618fa0068220fb36",
+ "source_sha256": "76c5c5add4b29797f57163290e63312119caa522312eefc7061463398f78de4e",
  "texts": {
   "wk_accept": "ஏற்கவும்",
   "wk_answers": "{n} பதில்கள்",
@@ -151,6 +151,7 @@
   "wk_over_balance": "மீதத்தை விட அதிகமான கோரிக்கையை அனுப்ப முடியாது.",
   "wk_over_shown": "வரவுசெலவுக்கு மேல் சென்ற திட்டம் காட்டப்படும், ஒருபோதும் தடுக்கப்படாது.",
   "wk_page_fl_approvals": "ஒப்புதல்கள்",
+  "wk_page_fl_contracts": "ஒப்பந்தங்கள்",
   "wk_page_fl_files": "கோப்புகள்",
   "wk_page_fl_requests": "ஆவணக் கோரிக்கைகள்",
   "wk_page_fl_sharing": "பகிர்வு",

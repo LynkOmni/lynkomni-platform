@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "ca2a88373305e242c0cda0cc917e0a192ab767eeada57c0c618fa0068220fb36",
+ "source_sha256": "76c5c5add4b29797f57163290e63312119caa522312eefc7061463398f78de4e",
  "texts": {
   "wk_accept": "Yamukela",
   "wk_answers": "Izimpendulo ezingu-{n}",
@@ -151,6 +151,7 @@
   "wk_over_balance": "Isicelo esedlula insalela asikwazi ukuthunyelwa.",
   "wk_over_shown": "Iphrojekthi eyeqe isabelomali iyakhonjiswa, ayikaze ivinjwe.",
   "wk_page_fl_approvals": "Izimvume",
+  "wk_page_fl_contracts": "Izinkontileka",
   "wk_page_fl_files": "Amafayela",
   "wk_page_fl_requests": "Izicelo zamadokhumenti",
   "wk_page_fl_sharing": "Ukwabelana",

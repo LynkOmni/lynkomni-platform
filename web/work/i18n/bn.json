@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "ca2a88373305e242c0cda0cc917e0a192ab767eeada57c0c618fa0068220fb36",
+ "source_sha256": "76c5c5add4b29797f57163290e63312119caa522312eefc7061463398f78de4e",
  "texts": {
   "wk_accept": "গ্রহণ করুন",
   "wk_answers": "{n}টি উত্তর",
@@ -151,6 +151,7 @@
   "wk_over_balance": "বাকির বেশি অনুরোধ পাঠানো যায় না।",
   "wk_over_shown": "বাজেটের বেশি প্রকল্প দেখানো হয়, কখনও আটকানো হয় না।",
   "wk_page_fl_approvals": "অনুমোদন",
+  "wk_page_fl_contracts": "চুক্তি",
   "wk_page_fl_files": "ফাইল",
   "wk_page_fl_requests": "নথির অনুরোধ",
   "wk_page_fl_sharing": "ভাগ করা",

@@ -274,5 +274,6 @@
  "wk_deal_plans_rule": "Plans agreed with buyers on LynkCRM deals. They are shown here as they are; change them in the deal.",
  "wk_page_pj_deals": "Plans with buyers",
  "wk_side_buyer": "Buyer",
- "wk_side_seller": "Our side"
+ "wk_side_seller": "Our side",
+ "wk_page_fl_contracts": "Contracts"
 }

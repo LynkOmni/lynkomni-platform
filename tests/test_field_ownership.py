@@ -41,6 +41,15 @@ class FieldOwnership(unittest.TestCase):
         self.assertIn("Object.freeze", text[text.index("  plans(who"):])
         self.assertTrue({"leads", "deals", "competitors"} <= set(O2C["ownership"]["lynkcrm"]))
 
+    def test_contracts_are_shown_only_as_copies(self):
+        """LynkFiles owns contracts (FIL-01, CPQ-003); LynkCRM and LynkInv show them only as its frozen copies, and the contract
+        engine never brings in LynkCRM's or a money engine."""
+        for f in ("contractlive.ts", "contractview.ts"):
+            self.assertFalse(imports(f) & {"crmlive", "saleslive", "acclive", "stocklive", "taxlive", "glcore"}, f)
+        text = open(os.path.join(SRC, "contractlive.ts"), encoding="utf-8").read()
+        self.assertIn("Object.freeze", text[text.index("  statusFor(account"):])
+        self.assertTrue({"contracts", "clauses", "obligations", "legal_holds"} <= set(O2C["ownership"]["lynkfiles"]))
+
     def test_crm_shows_sales_as_copies(self):
         text = open(os.path.join(SRC, "saleslive.ts"), encoding="utf-8").read()
         body = text[text.index("statusFor("):text.index("// ---- the one trail")]
