@@ -1281,7 +1281,7 @@ ol.wy-list[dir="ltr"] { font-family: var(--font-mono, monospace); }
 .pm-item { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-small); background: var(--bg-surface); }
 .pm-what { display: grid; gap: 2px; flex: 1 1 16em; min-inline-size: 0; }
 .pm-for { color: var(--text-secondary); overflow-wrap: anywhere; }
-.pm-now { display: grid; gap: 4px; justify-items: end; flex: 1 1 12em; min-inline-size: 0; text-align: end; }
+.pm-now { display: grid; gap: 8px; justify-items: end; flex: 1 1 12em; min-inline-size: 0; text-align: end; }
 .pm-state { font-weight: 700; }
 .pm-how { color: var(--text-secondary); font-size: .92em; }
 .pm-item[data-state="blocked"] .pm-state { color: var(--status-danger-text); }
@@ -1293,14 +1293,14 @@ ol.wy-list[dir="ltr"] { font-family: var(--font-mono, monospace); }
 .pm-scroll { max-inline-size: 100%; overflow-x: auto; }
 .pm-table { inline-size: 100%; border-collapse: collapse; }
 .pm-table th, .pm-table td { text-align: start; padding: 8px; border-block-end: 1px solid var(--border-subtle); vertical-align: middle; }
-.pm-table select { min-block-size: 44px; min-inline-size: 9em; border-radius: var(--radius-control); }
+.pm-table td > select, .pm-table td > .lo-sel { max-inline-size: 100%; }
 .pm-table td { overflow-wrap: normal; word-break: normal; }
 .pm-link { min-block-size: 44px; padding: 0; border: 0; background: none; color: var(--brand-ink); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: start; }
 .pm-link:focus-visible { outline: 2px solid var(--focus-ring, var(--brand-ink)); outline-offset: 2px; border-radius: var(--radius-small); }
 /* A narrow space: each person becomes a card, each line with its own label (the words never split inside themselves) */
 @container (max-width: 520px) {
-  .pm-table thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
-  .pm-table, .pm-table tbody, .pm-table tr, .pm-table td { display: block; inline-size: 100%; }
+  .pm-table thead { display: none; }   /* each line carries its own label instead */
+  .pm-table, .pm-table tbody, .pm-table tr, .pm-table td { display: block; box-sizing: border-box; inline-size: auto; }   /* blocks fill the width; padding never pushes them wider */
   .pm-table tr { padding: 4px 12px; margin-block-end: 8px; border: 1px solid var(--border-subtle); border-radius: var(--radius-small); background: var(--bg-surface); }
   .pm-table td { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: 6px 0; border: 0; }
   .pm-table td + td { border-block-start: 1px solid var(--border-subtle); }
