@@ -13,6 +13,8 @@ import { brandMark, markFor } from "../../../ts/src/brand.js";
 import { buildFooter, mainFooterHtml, newsArt, FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
+import { AccessGate, ACCESS_KINDS, accessState, permissionsPageHtml } from "../../../ts/src/permissions.js";
+import type { Access, AccessState } from "../../../ts/src/permissions.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { signUpHtml, signInHtml, recoverHtml, lostPhoneHtml, securityHtml, waysStart, waysAct, waysInput, waysTyped, stepUpHtml, stepUpOpen } from "../../../ts/src/waysview.js";
 import type { WaysLook } from "../../../ts/src/waysview.js";
@@ -342,7 +344,7 @@ const navItems = (): NavItem[] => {
   if (S.size === "phone") return phone;
   return PAGES.map((p) => ({ id: p, label: t(`page_${p}`), icon: PAGE_ICON[p], href: pagePath(p), current: S.screen === p }));
 };
-const PAGE_ICON: Record<Page, string> = { overview: "ui-home", profile: "ui-user", security: "ui-lock", businesses: "ui-grid", orders: "ui-cart", transactions: "ui-receipt", wallet: "ui-pay-wallet", billing: "ui-pay-card", memberships: "ui-check", privacy: "ui-doc", notifications: "ui-bell", support: "ui-info", payslips: "ui-doc", payments: "ui-pay-instant", start: "ui-bolt", storefront: "ui-cart", trips: "ui-globe", collect: "ui-qr", messages: "product-chat", assist: "product-assist",
+const PAGE_ICON: Record<Page, string> = { overview: "ui-home", profile: "ui-user", security: "ui-lock", businesses: "ui-grid", orders: "ui-cart", transactions: "ui-receipt", wallet: "ui-pay-wallet", billing: "ui-pay-card", memberships: "ui-check", privacy: "ui-doc", permissions: "ui-lock", notifications: "ui-bell", support: "ui-info", payslips: "ui-doc", payments: "ui-pay-instant", start: "ui-bolt", storefront: "ui-cart", trips: "ui-globe", collect: "ui-qr", messages: "product-chat", assist: "product-assist",
   attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey" };
 const screenPath = (): string => (S.screen === "signin" ? "/sign-in" : S.screen === "signup" ? "/sign-up" : S.screen === "recover" ? "/recover" : pagePath(S.screen));
 const sync = (): SyncInfo => ({ link: S.link, pending: S.pending, lastSync: S.lastSync, dataSaver: false, forcedOffline: false });
@@ -420,6 +422,7 @@ function page(): string {
       <div class="card"><h2>${esc(t("download_records"))}</h2><p class="muted">${esc(t("download_hint"))}</p>${heldNote(S.held)}${S.dataRequest ? wait(t("download_requested", { when: dateOf(S.dataRequest.due) })) + tracker("data_request", "data-1") : `<div class="actions"><button class="primary" data-act="data:request" data-wait>${icon("ui-doc")}<span>${esc(t("download_records"))}</span></button></div>`}</div>
       <div class="card"><h2>${esc(t("marketing_choices"))}</h2>${rows([`<label class="switch"><input type="checkbox" data-act="toggle:mkemail" ${S.marketing.email ? "checked" : ""}><span>${esc(t("marketing_email"))}</span></label>`, `<label class="switch"><input type="checkbox" data-act="toggle:mkpush" ${S.marketing.push ? "checked" : ""}><span>${esc(t("marketing_push"))}</span></label>`])}</div>
       <div class="card"><h2>${esc(t("close_account"))}</h2><p class="muted">${esc(t("close_hint"))}</p>${S.closing ? `${wait(t("close_requested", { when: dateOf(S.closing) }))}<div class="actions"><button class="primary" data-act="close:cancel">${esc(t("keep_account"))}</button></div>` : `<div class="actions"><button class="secondary" data-act="stepup:close">${esc(t("close_account"))}</button></div>`}</div></div>`;
+    case "permissions": pmLoad(); return `<div class="card wide">${permissionsPageHtml(t, PM_STATES)}</div>`;   // PERMISSIONS UPDATE: what this browser lets LynkOmni use
     case "notifications": return notificationSettings();
     case "messages": return `${pageTitle("messages")}<div class="card">${messagesList([...S.sent].sort((x, y) => y.at - x.at).map((m) => ({ ...m, title: t(m.title) })), t, icon, (ms) => whenOf(ms / 1000))}</div>`;
     case "assist": return assistPage();
@@ -574,6 +577,21 @@ function draw(): void { const dv = document.getElementById("cDevice"); if (dv) d
   newsWire(d); wireFields(d, wyFieldCtx()); wireCodes(d, { t, lang: locale() }); wireNotices(d);
   WAIT.apply(d, { t, online: () => S.link !== "offline", redraw: draw, retryAct: PAGE_RETRY, retryClass: "ph-retry" });
   TRAIL?.seen(); BAR?.();
+}
+// ---- PERMISSIONS UPDATE (section 109): this browser's access, read from the browser itself; Ask now goes through the one gate ----
+const PM_STATES: Partial<Record<Access, AccessState>> = {};
+let pmLoaded = false;
+function pmLoad(): void {
+  if (pmLoaded) return;
+  pmLoaded = true;
+  void Promise.all(ACCESS_KINDS.map(async (k) => { PM_STATES[k] = await accessState(k); })).then(() => { if (S.screen === "permissions") draw(); });
+}
+const PM_GATE = new AccessGate({ root: () => document.getElementById("device"),   // the whole device, so the card stays in view however far the page is scrolled
+  t: () => t, device: "own", screen: () => null, icon: (id) => DATA.icons[id] ?? "" });
+async function pmAsk(kind: Access): Promise<void> {
+  const d = await PM_GATE.need(kind);
+  PM_STATES[kind] = d === "use" ? "allowed" : await accessState(kind);
+  draw();
 }
 function drawLog(): void {
   const box = $("#log");
@@ -834,6 +852,11 @@ function init(): void {
   sel.addEventListener("change", (e) => { S.lang = pick(Object.keys(PACKS).concat(["xx", "xx-rtl"]), (e.target as HTMLSelectElement).value, S.lang); draw(); });
   $("#stateButtons").innerHTML = SCREENS.map((k) => `<button type="button" data-state="${k}">${esc(k === "signin" ? "Sign in" : k === "signup" ? "Sign up" : k === "recover" ? "Recover" : k)}</button>`).join("");
   $("#stateButtons").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("button[data-state]"); if (b) { const picked = SCREENS.find((k) => k === b.dataset["state"]); if (picked) { S.screen = picked; S.overlay = null; if (picked === "recover") { S.recover = { otherDevice: null, hasCode: null, started: null }; Object.assign(WY.rc, waysStart(T_NOW(), wySample).rc); } if (picked === "signup") { S.signUp = {}; S.username = ""; S.cloud = null; WY.su.done = []; WY.su.start = null; WY.out.provider = null; WY.out.cancelled = null; WY.su.ageOk = false; WY.su.ageConfirm = false; WY.su.birth = { d: "", m: "", y: "" }; } if (picked === "signin") { WY.si.step = "who"; WY.si.via = null; WY.out.provider = null; WY.out.cancelled = null; } draw(); } } });
+  $("#display").addEventListener("click", (e) => {   // Ask now on the Permissions page (the gate shows LynkOmni's card first)
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-pm^="ask:"]');
+    const k = ACCESS_KINDS.find((x) => `ask:${x}` === b?.dataset["pm"]);
+    if (k) { e.stopPropagation(); void pmAsk(k); }
+  });
   $("#display").addEventListener("click", (e) => {
     const el = (e.target as HTMLElement).closest<HTMLElement>("[data-act]");
     if (!el) return;

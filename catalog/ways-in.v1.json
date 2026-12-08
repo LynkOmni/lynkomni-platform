@@ -366,6 +366,7 @@
       "large_payment",
       "ownership_transfer",
       "owner_role_change",
+      "staff_role_change",
       "developer_key_new",
       "unlock_everything",
       "advanced_protection_change",

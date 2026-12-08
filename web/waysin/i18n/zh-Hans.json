@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
+ "source_sha256": "c4eebd276d095fcbe833b352ce286996dfc0b9e184445b2a95163863e391a8fd",
  "texts": {
   "wy_activity_title": "安全动态",
   "wy_add_contact": "添加联系人",
@@ -272,6 +272,7 @@
   "wy_su_act_remove_passkey": "移除通行密钥",
   "wy_su_act_remove_security_key": "移除安全密钥",
   "wy_su_act_sign_out_everywhere": "锁定一切并在所有地方退出登录",
+  "wy_su_act_staff_role_change": "更改团队成员的角色",
   "wy_su_act_strongest_mode_off": "关闭最强保护",
   "wy_su_act_turn_off_two_factor": "关闭 2FA",
   "wy_su_act_unlink_outside_sign_in": "取消关联外部登录",

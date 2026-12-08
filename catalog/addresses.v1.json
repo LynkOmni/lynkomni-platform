@@ -517,6 +517,7 @@
   "/tickets",
   "/answers",
   "/panel",
+  "/permissions",
   "/votes",
   "/documents",
   "/work",

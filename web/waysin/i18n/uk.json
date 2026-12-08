@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
+ "source_sha256": "c4eebd276d095fcbe833b352ce286996dfc0b9e184445b2a95163863e391a8fd",
  "texts": {
   "wy_activity_title": "Дії з безпеки",
   "wy_add_contact": "Додати людину",
@@ -272,6 +272,7 @@
   "wy_su_act_remove_passkey": "видалити ключ доступу",
   "wy_su_act_remove_security_key": "видалити ключ безпеки",
   "wy_su_act_sign_out_everywhere": "заблокувати все й вийти всюди",
+  "wy_su_act_staff_role_change": "змінити роль члена команди",
   "wy_su_act_strongest_mode_off": "вимкнути найсильніший захист",
   "wy_su_act_turn_off_two_factor": "вимкнути 2FA",
   "wy_su_act_unlink_outside_sign_in": "відв'язати зовнішній вхід",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
+ "source_sha256": "c4eebd276d095fcbe833b352ce286996dfc0b9e184445b2a95163863e391a8fd",
  "texts": {
   "wy_activity_title": "امنیتي فعالیت",
   "wy_add_contact": "یو کس ورزیات کړئ",
@@ -272,6 +272,7 @@
   "wy_su_act_remove_passkey": "یوه پاسکي لرې کړئ",
   "wy_su_act_remove_security_key": "یوه امنیتي کیلي لرې کړئ",
   "wy_su_act_sign_out_everywhere": "هر څه قلف کړئ او له هر ځایه ووځئ",
+  "wy_su_act_staff_role_change": "د ټیم د یوه غړي رول بدلول",
   "wy_su_act_strongest_mode_off": "تر ټولو پیاوړې ساتنه بنده کړئ",
   "wy_su_act_turn_off_two_factor": "2FA بند کړئ",
   "wy_su_act_unlink_outside_sign_in": "یو بهرنی ننوتل جلا کړئ",

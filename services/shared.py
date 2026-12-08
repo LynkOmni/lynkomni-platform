@@ -27,6 +27,23 @@ class Shared:
         s.p.c.store.append(m, "server", "role.set", {"person": person, "role": role, "by": by})
         return role
 
+    def change_role(s, m, actor, target, new_role, stepup_token, now=None):
+        """A team member's role changed by someone else (PERMISSIONS UPDATE, section 109): core/permissions.py role_change decides,
+        the actor has just passed the step-up card for staff_role_change, it is audit-logged as role.set with who did it, and the
+        person is told on their bell (message kind staff_role_changed). Returns the new role, or raises with the reason."""
+        from core import permissions as PM
+        actor_role, target_role = s.role(m, actor), s.role(m, target)
+        why = PM.role_change(actor, actor_role, target, target_role, new_role)
+        if why: raise PermissionError(why)
+        if not s.p.account.ways.step_up_valid(stepup_token, "staff_role_change", now=now):
+            raise PermissionError("step_up")
+        s.set_role(m, target, new_role, actor)
+        msgs = getattr(s.p, "messages", None) or getattr(s.p, "notifier", None)
+        if msgs is not None and hasattr(msgs, "notify"):
+            try: msgs.notify("staff_role_changed", target, f"role|{m}|{target}|{int(s.now())}", s.now(), business=m)
+            except Exception: pass   # telling is best-effort; the change and its audit line already stand
+        return new_role
+
     def role(s, m, person):
         r = s.roles.get(f"{m}|{person}")
         return r["role"] if r else None

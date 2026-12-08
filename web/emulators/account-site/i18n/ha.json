@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "28305732430f0b38e7a113cdeb57540a766d92fac836d7c91224f8883030d811",
+ "source_sha256": "eba9196287811d28ecae340c67ded0d466ec3e7ca4036782112cea1b3e97711c",
  "texts": {
   "active_sessions": "Zaman da ke aiki",
   "add_passkey": "Ƙara maɓallin shiga",
@@ -197,6 +197,7 @@
   "page_panel": "Ƙungiyar LynkSurvey",
   "page_payments": "Biyan da aka tsara",
   "page_payslips": "Takardun albashi",
+  "page_permissions": "Izini",
   "page_privacy": "Sirri da bayanai",
   "page_profile": "Bayanan martaba",
   "page_security": "Cibiyar Tsaro",

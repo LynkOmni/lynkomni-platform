@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "28305732430f0b38e7a113cdeb57540a766d92fac836d7c91224f8883030d811",
+ "source_sha256": "eba9196287811d28ecae340c67ded0d466ec3e7ca4036782112cea1b3e97711c",
  "texts": {
   "active_sessions": "使用中的工作階段",
   "add_passkey": "新增密碼金鑰",
@@ -197,6 +197,7 @@
   "page_panel": "LynkSurvey 樣本庫",
   "page_payments": "定額委託付款",
   "page_payslips": "薪資單",
+  "page_permissions": "權限",
   "page_privacy": "隱私與資料",
   "page_profile": "個人資料",
   "page_security": "安全中心",

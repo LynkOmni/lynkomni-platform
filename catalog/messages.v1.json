@@ -1312,6 +1312,26 @@
    "note": "a staff PIN was reset on a device by a manager"
   },
   {
+   "id": "staff_role_changed",
+   "area": "security",
+   "trigger": "role.set",
+   "audience": "person",
+   "basis": "security",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "no-reply@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 5,
+   "note": "an owner or manager changed this person's role in a business (PERMISSIONS UPDATE, section 109)"
+  },
+  {
    "group": "none",
    "can_turn_off": false,
    "lock_screen": "neutral",

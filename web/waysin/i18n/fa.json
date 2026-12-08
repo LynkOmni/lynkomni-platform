@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
+ "source_sha256": "c4eebd276d095fcbe833b352ce286996dfc0b9e184445b2a95163863e391a8fd",
  "texts": {
   "wy_activity_title": "فعالیت امنیتی",
   "wy_add_contact": "افزودن یک نفر",
@@ -272,6 +272,7 @@
   "wy_su_act_remove_passkey": "یک کلید عبور را بردارید",
   "wy_su_act_remove_security_key": "یک کلید امنیتی را بردارید",
   "wy_su_act_sign_out_everywhere": "همه‌چیز را قفل کنید و از همه‌جا خارج شوید",
+  "wy_su_act_staff_role_change": "تغییر نقش یکی از اعضای تیم",
   "wy_su_act_strongest_mode_off": "قوی‌ترین محافظت را خاموش کنید",
   "wy_su_act_turn_off_two_factor": "2FA را خاموش کنید",
   "wy_su_act_unlink_outside_sign_in": "پیوند یک ورود بیرونی را بردارید",

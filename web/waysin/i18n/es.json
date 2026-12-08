@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
+ "source_sha256": "c4eebd276d095fcbe833b352ce286996dfc0b9e184445b2a95163863e391a8fd",
  "texts": {
   "wy_activity_title": "Actividad de seguridad",
   "wy_add_contact": "Añadir una persona",
@@ -272,6 +272,7 @@
   "wy_su_act_remove_passkey": "quitar una llave de acceso",
   "wy_su_act_remove_security_key": "quitar una llave de seguridad",
   "wy_su_act_sign_out_everywhere": "bloquearlo todo y cerrar sesión en todas partes",
+  "wy_su_act_staff_role_change": "cambiar el rol de alguien del equipo",
   "wy_su_act_strongest_mode_off": "desactivar la protección máxima",
   "wy_su_act_turn_off_two_factor": "desactivar la 2FA",
   "wy_su_act_unlink_outside_sign_in": "desvincular un inicio de sesión externo",

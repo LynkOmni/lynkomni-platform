@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
+ "source_sha256": "c4eebd276d095fcbe833b352ce286996dfc0b9e184445b2a95163863e391a8fd",
  "texts": {
   "wy_activity_title": "নিরাপত্তা কার্যকলাপ",
   "wy_add_contact": "একজন যোগ করুন",
@@ -272,6 +272,7 @@
   "wy_su_act_remove_passkey": "একটি পাসকি সরানোর",
   "wy_su_act_remove_security_key": "একটি সিকিউরিটি কি সরানোর",
   "wy_su_act_sign_out_everywhere": "সবকিছু লক করে সব জায়গা থেকে সাইন আউট করার",
+  "wy_su_act_staff_role_change": "দলের কোনো সদস্যের ভূমিকা বদলানো",
   "wy_su_act_strongest_mode_off": "সবচেয়ে শক্তিশালী সুরক্ষা বন্ধ করার",
   "wy_su_act_turn_off_two_factor": "2FA বন্ধ করার",
   "wy_su_act_unlink_outside_sign_in": "বাইরের সাইন-ইন বিচ্ছিন্ন করার",
