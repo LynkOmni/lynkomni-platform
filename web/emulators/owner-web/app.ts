@@ -207,7 +207,7 @@ const adSlot = (): string => !mayShow("dashboard_card", { screen: "dashboard", c
   : slotHtml("dashboard_card", { id: "sample-ad", text: t("ad_sample_text"), sample: true }, { t, esc, icon }) + (AD.why ? whyHtml({ t, esc, icon }) : "") + (AD.reported ? `<p class="ad-why" role="status">${esc(t("ad_reported"))}</p>` : "");
 const OV = new OfficeView({ t, money: (n) => C.money(n), icon, chip, nav: NAV, role: "owner", user: "u-owner", today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, country: () => S.country, ad: adSlot, online: () => S.online });
 // ---- LynkHR, LynkProj and LynkFiles in the browser (build section 4B step 4): ts/src/workview.ts on the real rules of hr.ts, project.ts and files.ts
-const WV = new WorkView({ t, money: (n) => C.money(n), icon, chip, nav: NAV, today: "2026-11-25", dealPlans: () => OV.pipe.deals.plans(OV.pipe.who) });
+const WV = new WorkView({ t, money: (n) => C.money(n), icon, chip, nav: NAV, today: "2026-11-25", dealPlans: () => OV.pipe.deals.plans(OV.pipe.who), contracts: () => OV.ct.draw("fl_contracts") });
 const work = (): WorkService | null => (WORK_SERVICES as readonly string[]).includes(S.place) ? (S.place as WorkService) : null;
 const office = (): OfficeService | null => (OFFICE_SERVICES as readonly string[]).includes(S.place) ? (S.place as OfficeService) : null;
 function page(): string { const o = office(); if (o) return `<div class="of-room">${OV.draw(o, S.office || OV.pages(o)[0]!.id)}</div>`; const w = work(); if (w) return `<div class="of-room">${WV.draw(w, S.office || WV.pages(w)[0]!.id)}</div>`; return S.place ? placePage() : (SHARED_PAGES as readonly string[]).includes(S.page) ? sharedOwner(S.page as SharedPage) : S.page === "plans" ? plansOwner() : ({ today, sales, devices, staff, commissions, automations, sharing, tracking } as Record<string, () => string>)[S.page]!(); }
@@ -290,7 +290,7 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   const OFFICE_STATES = OFFICE_SERVICES.flatMap((svc) => OV.pages(svc).map((p) => p.id));
   const WORK_STATES = WORK_SERVICES.flatMap((svc) => WV.pages(svc).map((p) => p.id));        // every LynkHR, LynkProj and LynkFiles page too        // every office page, so every check visits it
-  stateButtons($("#stateButtons"), [...PAGES, "why", "new-sale", ...OFFICE_STATES, ...WORK_STATES, "inv_record", "crm_record", "crm_lead", "crm_deal", "acc_send"], (k) => {
+  stateButtons($("#stateButtons"), [...PAGES, "why", "new-sale", ...OFFICE_STATES, ...WORK_STATES, "inv_record", "crm_record", "crm_lead", "crm_deal", "fl_contract", "acc_send"], (k) => {
     OV.reset();
     const svc = OFFICE_SERVICES.find((x) => OV.pages(x).some((p) => p.id === k));
     if (svc) { S.place = svc; S.office = k; draw(); return; }
@@ -299,6 +299,7 @@ function panel(): void {
     if (k === "inv_record") { S.place = "lynkinv"; S.office = "inv_list"; OV.act("of:inv:LOINV-1002"); OV.act("of:creditnote"); draw(); return; }
     if (k === "acc_send") { S.place = "lynkacc"; S.office = "acc_reconcile"; OV.act("of:acc:sendopen:acc_reconcile"); OV.act("of:acc:sendway:chat"); draw(); return; }   // the send panel open, so every check visits it
     if (k === "crm_lead" || k === "crm_deal") { S.place = "lynkcrm"; S.office = k === "crm_lead" ? "crm_leads" : "crm_deals"; OV.act("of:pl:sample"); OV.takeJump(); if (k === "crm_deal") OV.act("of:pl:deal:1"); draw(); return; }   // sample leads and the deal room, so every check visits them
+    if (k === "fl_contract") { S.place = "lynkfiles"; S.office = "fl_contracts"; OV.act("of:ct:sample"); OV.act("of:ct:open:1"); draw(); return; }   // the sample contract's room, so every check visits it
     if (k === "crm_record") { S.place = "lynkcrm"; S.office = "crm_list"; OV.act("of:crm:sample"); OV.takeJump(); const top = OV.crm.crm.tree()[0]; if (top) OV.act(`of:crm:open:${top.a.id}`); draw(); return; }
     S.place = ""; S.office = "";
     if (k === "why") { S.page = "automations"; S.why = "cash-difference-flag"; } else if (k === "new-sale") { S.page = "today"; S.notice = t("needs_registered_device"); } else { S.page = k as Page; S.why = ""; S.notice = ""; } draw(); });

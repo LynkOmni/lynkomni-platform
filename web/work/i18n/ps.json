@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "ca2a88373305e242c0cda0cc917e0a192ab767eeada57c0c618fa0068220fb36",
+ "source_sha256": "76c5c5add4b29797f57163290e63312119caa522312eefc7061463398f78de4e",
  "texts": {
   "wk_accept": "منل",
   "wk_answers": "{n} ځوابونه",
@@ -151,6 +151,7 @@
   "wk_over_balance": "له پاتې څخه زیاته غوښتنه نه شي لېږل کېدای.",
   "wk_over_shown": "له بودجې زیاته پروژه ښودل کېږي، هېڅکله نه بندېږي.",
   "wk_page_fl_approvals": "تاییدونه",
+  "wk_page_fl_contracts": "تړونونه",
   "wk_page_fl_files": "فایلونه",
   "wk_page_fl_requests": "د سندونو غوښتنې",
   "wk_page_fl_sharing": "شریکول",

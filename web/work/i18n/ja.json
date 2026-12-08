@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "ca2a88373305e242c0cda0cc917e0a192ab767eeada57c0c618fa0068220fb36",
+ "source_sha256": "76c5c5add4b29797f57163290e63312119caa522312eefc7061463398f78de4e",
  "texts": {
   "wk_accept": "承諾",
   "wk_answers": "{n} 件の回答",
@@ -151,6 +151,7 @@
   "wk_over_balance": "残りを超える依頼は送れません。",
   "wk_over_shown": "予算を超えたプロジェクトは表示しますが、止めません。",
   "wk_page_fl_approvals": "承認",
+  "wk_page_fl_contracts": "契約",
   "wk_page_fl_files": "ファイル",
   "wk_page_fl_requests": "書類の依頼",
   "wk_page_fl_sharing": "共有",

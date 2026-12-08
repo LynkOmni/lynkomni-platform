@@ -31,6 +31,8 @@ export interface WorkCtx {
   nav: NavRegister; today: string;
   /** Plans agreed with buyers on LynkCRM deals, as frozen copies (one engine, many doors: LynkProj shows them, never changes them). */
   dealPlans?: () => readonly DealPlanCopy[];
+  /** The contracts page, drawn by LynkFiles' contract engine (ts/src/contractview.ts, held by the office view). */
+  contracts?: () => string;
 }
 /** Each service's pages in the register's slots (overview, list, reports, settings). */
 export const WORK_PAGES: Record<WorkService, readonly { id: string; slot: string }[]> = {
@@ -38,7 +40,7 @@ export const WORK_PAGES: Record<WorkService, readonly { id: string; slot: string
     { id: "hr_reviews", slot: "list" }, { id: "hr_pay", slot: "reports" }, { id: "hr_cases", slot: "list" }, { id: "hr_expiry", slot: "reports" }],
   lynkproject: [{ id: "pj_projects", slot: "overview" }, { id: "pj_board", slot: "list" }, { id: "pj_mywork", slot: "list" }, { id: "pj_timeline", slot: "reports" },
     { id: "pj_time", slot: "list" }, { id: "pj_changes", slot: "list" }, { id: "pj_deals", slot: "list" }, { id: "pj_guests", slot: "settings" }],
-  lynkfiles: [{ id: "fl_files", slot: "overview" }, { id: "fl_signing", slot: "list" }, { id: "fl_approvals", slot: "list" }, { id: "fl_requests", slot: "list" }, { id: "fl_sharing", slot: "settings" }],
+  lynkfiles: [{ id: "fl_files", slot: "overview" }, { id: "fl_signing", slot: "list" }, { id: "fl_contracts", slot: "list" }, { id: "fl_approvals", slot: "list" }, { id: "fl_requests", slot: "list" }, { id: "fl_sharing", slot: "settings" }],
 };
 const WKH = HR as unknown as HrRegister, PJ = PROJECT as unknown as ProjectRegister, FL = FILES as unknown as FilesRegister;
 export const wkEsc = (s: unknown): string => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
@@ -106,6 +108,7 @@ export class WorkView {
       case "pj_guests": return this.pjGuests();
       case "pj_deals": return this.pjDeals();
       case "fl_files": return this.flFiles();
+      case "fl_contracts": return this.c.contracts?.() ?? "";
       case "fl_signing": return this.flSigning();
       case "fl_approvals": return this.flApprovals();
       case "fl_requests": return this.flRequests();

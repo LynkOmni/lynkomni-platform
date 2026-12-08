@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "ca2a88373305e242c0cda0cc917e0a192ab767eeada57c0c618fa0068220fb36",
+ "source_sha256": "76c5c5add4b29797f57163290e63312119caa522312eefc7061463398f78de4e",
  "texts": {
   "wk_accept": "قبول ڪريو",
   "wk_answers": "{n} جواب",
@@ -151,6 +151,7 @@
   "wk_over_balance": "باقي کان وڌيڪ جي درخواست نٿي موڪلي سگهجي.",
   "wk_over_shown": "بجيٽ کان مٿي منصوبو ڏيکاريو وڃي ٿو، ڪڏهن به بند نٿو ڪيو وڃي.",
   "wk_page_fl_approvals": "منظوريون",
+  "wk_page_fl_contracts": "معاهدا",
   "wk_page_fl_files": "فائلون",
   "wk_page_fl_requests": "دستاويزن جون درخواستون",
   "wk_page_fl_sharing": "شيئر ڪرڻ",

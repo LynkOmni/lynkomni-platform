@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "ca2a88373305e242c0cda0cc917e0a192ab767eeada57c0c618fa0068220fb36",
+ "source_sha256": "76c5c5add4b29797f57163290e63312119caa522312eefc7061463398f78de4e",
  "texts": {
   "wk_accept": "Karɓa",
   "wk_answers": "Amsoshi {n}",
@@ -151,6 +151,7 @@
   "wk_over_balance": "Ba za a iya aika bukata da ta wuce sauran ba.",
   "wk_over_shown": "Ana nuna aikin da ya wuce kasafin kudi, ba a taba hana shi ba.",
   "wk_page_fl_approvals": "Amincewa",
+  "wk_page_fl_contracts": "Kwangiloli",
   "wk_page_fl_files": "Fayiloli",
   "wk_page_fl_requests": "Bukatun takardu",
   "wk_page_fl_sharing": "Rabawa",

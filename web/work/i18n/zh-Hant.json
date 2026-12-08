@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "ca2a88373305e242c0cda0cc917e0a192ab767eeada57c0c618fa0068220fb36",
+ "source_sha256": "76c5c5add4b29797f57163290e63312119caa522312eefc7061463398f78de4e",
  "texts": {
   "wk_accept": "接受",
   "wk_answers": "{n} 則回答",
@@ -151,6 +151,7 @@
   "wk_over_balance": "超過餘額的請求無法提交。",
   "wk_over_shown": "超出預算的專案會顯示出來，絕不阻止。",
   "wk_page_fl_approvals": "核准",
+  "wk_page_fl_contracts": "合約",
   "wk_page_fl_files": "檔案",
   "wk_page_fl_requests": "文件請求",
   "wk_page_fl_sharing": "共享",

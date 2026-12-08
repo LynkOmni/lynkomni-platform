@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "ca2a88373305e242c0cda0cc917e0a192ab767eeada57c0c618fa0068220fb36",
+ "source_sha256": "76c5c5add4b29797f57163290e63312119caa522312eefc7061463398f78de4e",
  "texts": {
   "wk_accept": "Terima",
   "wk_answers": "{n} jawapan",
@@ -151,6 +151,7 @@
   "wk_over_balance": "Permintaan melebihi baki tidak boleh dihantar.",
   "wk_over_shown": "Projek melebihi bajet ditunjukkan, tidak pernah disekat.",
   "wk_page_fl_approvals": "Kelulusan",
+  "wk_page_fl_contracts": "Kontrak",
   "wk_page_fl_files": "Fail",
   "wk_page_fl_requests": "Permintaan dokumen",
   "wk_page_fl_sharing": "Perkongsian",

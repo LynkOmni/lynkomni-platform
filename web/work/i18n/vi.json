@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "ca2a88373305e242c0cda0cc917e0a192ab767eeada57c0c618fa0068220fb36",
+ "source_sha256": "76c5c5add4b29797f57163290e63312119caa522312eefc7061463398f78de4e",
  "texts": {
   "wk_accept": "Chấp nhận",
   "wk_answers": "{n} câu trả lời",
@@ -151,6 +151,7 @@
   "wk_over_balance": "Không thể gửi yêu cầu vượt quá số dư.",
   "wk_over_shown": "Dự án vượt ngân sách được hiển thị, không bao giờ bị chặn.",
   "wk_page_fl_approvals": "Phê duyệt",
+  "wk_page_fl_contracts": "Hợp đồng",
   "wk_page_fl_files": "Tệp",
   "wk_page_fl_requests": "Yêu cầu tài liệu",
   "wk_page_fl_sharing": "Chia sẻ",

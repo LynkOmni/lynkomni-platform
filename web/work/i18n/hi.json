@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "ca2a88373305e242c0cda0cc917e0a192ab767eeada57c0c618fa0068220fb36",
+ "source_sha256": "76c5c5add4b29797f57163290e63312119caa522312eefc7061463398f78de4e",
  "texts": {
   "wk_accept": "स्वीकार करें",
   "wk_answers": "{n} जवाब",
@@ -151,6 +151,7 @@
   "wk_over_balance": "शेष से ज़्यादा का अनुरोध नहीं भेजा जा सकता।",
   "wk_over_shown": "बजट से ज़्यादा परियोजना दिखाई जाती है, कभी रोकी नहीं जाती।",
   "wk_page_fl_approvals": "मंज़ूरियाँ",
+  "wk_page_fl_contracts": "अनुबंध",
   "wk_page_fl_files": "फ़ाइलें",
   "wk_page_fl_requests": "दस्तावेज़ अनुरोध",
   "wk_page_fl_sharing": "साझा करना",

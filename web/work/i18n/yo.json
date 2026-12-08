@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "ca2a88373305e242c0cda0cc917e0a192ab767eeada57c0c618fa0068220fb36",
+ "source_sha256": "76c5c5add4b29797f57163290e63312119caa522312eefc7061463398f78de4e",
  "texts": {
   "wk_accept": "Gbà",
   "wk_answers": "Ìdáhùn {n}",
@@ -151,6 +151,7 @@
   "wk_over_balance": "A kò lè fi ìbéèrè tó ju iyókù lọ ránṣẹ́.",
   "wk_over_shown": "A máa ń fi iṣẹ́ àkànṣe tó kọjá ìnáwó hàn, a kì í dínà rẹ̀ láé.",
   "wk_page_fl_approvals": "Ìfọwọ́sí",
+  "wk_page_fl_contracts": "Àwọn àdéhùn",
   "wk_page_fl_files": "Àwọn fáìlì",
   "wk_page_fl_requests": "Ìbéèrè ìwé",
   "wk_page_fl_sharing": "Pínpín",

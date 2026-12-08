@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "ca2a88373305e242c0cda0cc917e0a192ab767eeada57c0c618fa0068220fb36",
+ "source_sha256": "76c5c5add4b29797f57163290e63312119caa522312eefc7061463398f78de4e",
  "texts": {
   "wk_accept": "אישור",
   "wk_answers": "{n} תשובות",
@@ -151,6 +151,7 @@
   "wk_over_balance": "אי אפשר לשלוח בקשה מעבר ליתרה.",
   "wk_over_shown": "פרויקט מעבר לתקציב מוצג, לעולם לא נחסם.",
   "wk_page_fl_approvals": "אישורים",
+  "wk_page_fl_contracts": "חוזים",
   "wk_page_fl_files": "קבצים",
   "wk_page_fl_requests": "בקשות מסמכים",
   "wk_page_fl_sharing": "שיתוף",
