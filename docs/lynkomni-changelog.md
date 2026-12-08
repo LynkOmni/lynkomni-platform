@@ -4,6 +4,7 @@ What changed in each version, in plain words, newest first. Version numbers: `0.
 
 ## v0.169.0 (2026-12-08)
 - Leads and deals get their own public ids (owner: do what the architecture needs). Every LynkCRM lead now carries a LOLEAD- id and every deal a LODEAL- id from the identifier registry (random, with the check digit, never given twice), shown on the lists, in the deal room and in the files made from them, and a deal opens by its id. Their addresses join the address map: app.lynkomni.com/crm/leads, /crm/leads/(LOLEAD), /crm/deals and /crm/deals/(LODEAL), workspace side only. The registry now has 55 types in every language's checks (Python, TypeScript, Rust, Kotlin, Swift).
+- Faster first screen on every page: the words of the other 37 languages now come after the app in each page file, so the first screen is drawn before the browser has read them; a language is unpacked the first time it is chosen. The Business app's first screen on the four-times-slower test CPU went from about 1.65 s to about 1.35 s here (its budget is 1.95 s; CI had measured it just over budget after v0.168.0). The budgets were not changed.
 - LEAD-001's LynkGrow door is written into Johnny's step 8 task CRM-07: leads from LynkGrow's forms and campaigns will go into LynkCRM's own lead engine with their source, campaign and consent.
 
 ## v0.168.0 (2026-12-08)
