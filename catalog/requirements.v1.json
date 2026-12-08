@@ -464,7 +464,7 @@
    ],
    "step": 3,
    "text": "One-off, recurring, subscription, milestone, deposit, partial, contract and usage invoices",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "AR-003",
@@ -476,11 +476,7 @@
    ],
    "step": 3,
    "text": "Receipts, allocation, unapplied cash, refunds, write-offs, credit notes and payment plans",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/acclive.ts",
-    "marker": "  creditNoteFromSales(o: {"
-   }
+   "status": "accepted"
   },
   {
    "id": "AR-004",
@@ -493,7 +489,7 @@
    ],
    "step": 3,
    "text": "Dunning, reminders, statements, collection queues and communication history",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "AR-005",
@@ -2407,7 +2403,7 @@
   {
    "id": "INV-01",
    "title": "Invoicing at enterprise scale",
-   "does": "10,000 invoices in 12 currencies on its own (no LynkAcc): subscriptions, usage, milestones, credit notes, dunning, e-invoices in the sandbox",
+   "does": "10,000 invoices in 12 currencies on its own (no LynkAcc): subscriptions, usage, milestones, credit notes, payments, refunds, write-offs, payment plans and dunning",
    "products": [
     "lynkinv"
    ],
@@ -2416,7 +2412,21 @@
    "proves": [
     "AR-002",
     "AR-003",
-    "AR-004",
+    "AR-004"
+   ],
+   "status": "passed",
+   "report": "ts/test/johnny_inv01.test.ts; project doc claude/lynkomni-lynkinv-test-inv01.md"
+  },
+  {
+   "id": "INV-01B",
+   "title": "E-invoices in the sandbox",
+   "does": "The invoices of INV-01 sent to a government e-invoice network in the sandbox: a country pack that is validated and one that is not, the network's accepted, confirmed and failed answers, and a corrected invoice sent again",
+   "products": [
+    "lynkinv"
+   ],
+   "passes": "Only the network writes accepted, confirmed or failed; nothing is shown as compliant before the pack is validated; a repeated answer changes nothing",
+   "step": 11,
+   "proves": [
     "TAX-004"
    ],
    "status": "due",

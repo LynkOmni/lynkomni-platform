@@ -6,6 +6,7 @@ import { CRM_PAGES } from "../src/crmview.js";
 import { SALES_PAGES } from "../src/salesview.js";
 import { PIPE_PAGES } from "../src/pipeview.js";
 import { CONTRACT_PAGES } from "../src/contractview.js";
+import { INV_PAGES } from "../src/invview.js";
 import { NAV } from "../src/navigation.generated.js";
 import { keepValue } from "../src/storage.js";
 import { ACC_KEEP } from "../src/accview.js";
@@ -24,7 +25,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("LynkCRM starts empty with a first step, and a loaded sample group is labelled Sample on every page", () => {
@@ -158,17 +159,25 @@ test("the person who entered a bill never approves it, on the working screens", 
   assert.equal(bill.state, "approved");
   assert.equal(v.acc.books.summary().owed_to_suppliers, 30000);
 });
-test("a credit note never exceeds what is still owed and needs a reason", () => {
+test("LynkInv: a credit note never exceeds what is still owed, needs a reason, and every invoice posts to LynkAcc once", () => {
   const v = view();
-  v.act("of:inv:LOINV-1002"); v.act("of:creditnote");
-  v.input("of:credit:amount", "5000"); v.input("of:credit:reason", "Short delivery");
-  assert.ok(v.draw("lynkinv", "inv_list").includes(EN["of_credit_too_much"]!));
-  v.act("of:docredit");
-  assert.equal(v.invoices.find((x) => x.id === "LOINV-1002")!.credited ?? 0, 0);
-  v.input("of:credit:amount", "2200"); v.act("of:docredit");
-  const inv = v.invoices.find((x) => x.id === "LOINV-1002")!;
-  assert.equal(inv.credited, 220000);
-  assert.equal(inv.state, "paid", "fully settled by payment and credit");
+  assert.ok(v.draw("lynkinv", "inv_list").includes(EN["iv_none"]!));
+  v.act("of:iv:sample");
+  const first = v.inv.L.invoices[0]!;
+  assert.equal(first.no, "INV-1001");
+  v.act(`of:iv:open:${first.id}`);
+  let page = v.draw("lynkinv", "inv_list");
+  assert.ok(page.includes(EN["iv_sample_on"]!) && !page.includes("MISSING:"));
+  v.input("of:iv:f:cn_amount", "999999"); v.input("of:iv:f:cn_reason", "Short delivery"); v.act(`of:iv:cn:${first.id}`);
+  assert.equal(first.credited, 0, "more than is owed is refused");
+  v.input("of:iv:f:cn_amount", "10"); v.input("of:iv:f:cn_reason", ""); v.act(`of:iv:cn:${first.id}`);
+  assert.equal(first.credited, 0, "a reason is needed");
+  const owed = v.inv.L.open(first);
+  v.input("of:iv:f:cn_amount", "10"); v.input("of:iv:f:cn_reason", "Short delivery"); v.act(`of:iv:cn:${first.id}`);
+  assert.equal(first.credited, 1000); assert.equal(v.inv.L.open(first), owed - 1000);
+  assert.equal(v.acc.books.entries.filter((e) => e.kind === "sales_invoice").length, v.inv.L.numbers("INV").length);
+  assert.equal(v.acc.books.entries.filter((e) => e.kind === "credit_note").length, 1);
+  for (const p of ["inv_overview", "inv_new", "inv_paid", "inv_credit", "inv_recurring"]) { page = v.draw("lynkinv", p); assert.ok(page.includes(EN["iv_sample_on"]!) && !page.includes("MISSING:"), p); }
 });
 test("measures show nothing rather than a made-up number, and estimates are labelled", () => {
   const v = view();

@@ -44,7 +44,9 @@ export class LiveSales {
   cpq: LiveCPQ | null = null; signer: LiveSign | null = null;
   private series: Record<string, number> = { Q: 1000, SO: 1000, DN: 1000, INV: 1000, RMA: 1000, CN: 1000 };
   constructor(public people: readonly SalesPerson[], private books: LiveBooks, private stock: LiveStock, private tax: TaxBook, private today: () => string) {}
-  private next(s: string): string { this.series[s] = (this.series[s] ?? 1000) + 1; return `${s}-${this.series[s]}`; }
+  /** LynkInv's own numbering when it is there (one series for every invoice, whichever way it is made), else this engine's. */
+  numbers: { nextNumber(series: string): string; giveBack(series: string, no: string): void } | null = null;
+  private next(s: string): string { if (this.numbers && (s === "INV" || s === "CN")) return this.numbers.nextNumber(s); this.series[s] = (this.series[s] ?? 1000) + 1; return `${s}-${this.series[s]}`; }
   private role = (who: string): string => this.people.find((p) => p.id === who)?.role ?? "";
   private note(kind: TrailStep["kind"], no: string, from: string | null, who: string): void { this.trail.push({ kind, no, from, day: this.today(), who }); }
 
@@ -286,7 +288,7 @@ export class LiveSales {
     for (const l of lines) for (const p of l.parts) if (p.tax) taxes.set(p.account, (taxes.get(p.account) ?? 0) + p.tax);
     const tax = [...taxes.values()].reduce((s, n) => s + n, 0), due = dayAdd(day, c.terms);
     const r = this.books.invoiceFromSales({ date: day, customer: c.payer, due, no: inv, income: [["4000", net]], taxes: [...taxes.entries()], by });
-    if (!r.ok) { this.series["INV"]!--; return { ok: false, why: r.why ?? "so_why_state" }; }
+    if (!r.ok) { if (this.numbers) this.numbers.giveBack("INV", inv); else this.series["INV"]!--; return { ok: false, why: r.why ?? "so_why_state" }; }
     for (const l of lines) o.lines[l.line]!.invoiced += l.qty;
     this.invoices.push({ no: inv, order: no, customer: o.customer, day, due, lines, net, tax, total: net + tax, entry: r.id ?? "" });
     o.state = o.lines.every((l) => l.invoiced >= l.qty) ? "invoiced" : "partly_invoiced";
