@@ -126,16 +126,17 @@ export class PipeView {
   private leadActs(l: Lead): string {
     if (l.state === "converted" || l.state === "disqualified") return "";
     const mine = l.owner === this.who, boss = ["owner", "manager"].includes(PIPE_PEOPLE.find((p) => p.id === this.who)?.role ?? "");
-    return `<span class="acl-acts">${mine && !l.answered ? `<button class="secondary" data-act="of:pl:answer:${l.n}">${plEsc(this.t("pl_answer"))}</button>` : ""}${mine || boss ? `<button class="secondary" data-act="of:pl:convert:${l.n}">${plEsc(this.t("pl_convert"))}</button><button class="link" data-act="of:pl:dq:${l.n}">${plEsc(this.t("pl_set_aside"))}</button>` : ""}</span>`;
+    return `<span class="acl-acts pl-acts">${mine && !l.answered ? `<button class="secondary" data-act="of:pl:answer:${l.n}">${plEsc(this.t("pl_answer"))}</button>` : ""}${mine || boss ? `<button class="secondary" data-act="of:pl:convert:${l.n}">${plEsc(this.t("pl_convert"))}</button><button class="link" data-act="of:pl:dq:${l.n}">${plEsc(this.t("pl_set_aside"))}</button>` : ""}</span>`;
   }
   private leadsPage(): string {
     this.leads.tick();
     const rules = this.leads.rules.length, all = this.leads.leads;
     if (!rules && !all.length) return `${this.top("crm_leads")}${this.emptyFirst("pl_leads_empty")}`;
-    const rows = all.slice().reverse().map((l) => [`<span class="of-nowrap">${plEsc(this.t("pl_lead_n", { n: l.n }))}</span>`,
-      `<strong>${plEsc(l.name || l.company)}</strong>${l.company && l.name ? `<br><span class="note">${plEsc(l.company)}</span>` : ""}`,
-      plEsc([l.touches.map((t) => [this.t(`ld_src_${t.source}`), t.campaign || t.partner].filter(Boolean).join(" · ")).join(" + "), `${l.country} · ${l.language}`].join(" · ")),
-      plEsc(`${l.owner ? this.name(l.owner) : ""}${l.rule ? ` · ${this.leads.rules.find((r) => r.id === l.rule)?.name ?? ""}` : ` · ${this.t("pl_fallback")}`}`), this.dueHtml(l), this.scoreHtml(l), this.leadActs(l)]);
+    const rows = all.slice().reverse().map((l) => [
+      `<strong>${plEsc(l.name || l.company)}</strong><br><span class="note">${plEsc([this.t("pl_lead_n", { n: l.n }), l.name ? l.company : ""].filter(Boolean).join(" · "))}</span>`,
+      `${plEsc(l.touches.map((t) => [this.t(`ld_src_${t.source}`), t.campaign || t.partner].filter(Boolean).join(" · ")).join(" + "))}<br><span class="note">${plEsc(`${l.country} · ${l.language}`)}</span>`,
+      `${plEsc(l.owner ? this.name(l.owner) : "")}<br><span class="note">${plEsc(l.rule ? this.leads.rules.find((r) => r.id === l.rule)?.name ?? "" : this.t("pl_fallback"))}</span><br>${this.dueHtml(l)}`,
+      `${this.scoreHtml(l)}${this.leadActs(l)}`]);
     const dq = this.select("plDq", "dq", "pl_f_dq_reason", this.words("ld_dq_", LEAD_DQ));
     return `${this.top("crm_leads")}<p class="note">${plEsc(this.t("pl_leads_how"))}</p>
       ${rules ? "" : noticeHtml(this.t, { level: "info", text: this.t("pl_no_rules"), fix: { label: this.t("pl_set_routing"), act: "of:pl:go:crm_routing" } })}
@@ -144,7 +145,7 @@ export class PipeView {
       <section class="of-form" aria-label="${plEsc(this.t("pl_try"))}"><h2>${plEsc(this.t("pl_try"))}</h2><p class="note">${plEsc(this.t("pl_try_how"))}</p>
       ${this.field("plSimC", "sim_country", "crl_f_country", "pl_hint_country")}${this.field("plSimL", "sim_lang", "crl_f_lang", "pl_hint_language")}${this.field("plSimP", "sim_product", "gl_dim_product", "pl_hint_product")}
       <div class="acl-acts"><button class="secondary" data-act="of:pl:simulate">${plEsc(this.t("pl_try_go"))}</button></div>${this.sim ? `<p role="status">${plEsc(this.sim)}</p>` : ""}</section>
-      <h2>${plEsc(this.t("pl_leads"))}</h2>${all.length ? `${dq}${this.table(["pl_col_lead", "crl_f_name", "pl_col_from", "gl_f_owner", "pl_col_due", "pl_col_score", "of_col_action"], rows)}${this.out("crm_leads")}` : `<p class="note">${plEsc(this.t("pl_leads_none"))}</p>`}
+      <h2>${plEsc(this.t("pl_leads"))}</h2>${all.length ? `${dq}${this.table(["pl_col_lead", "pl_col_from", "gl_f_owner", "pl_col_score"], rows)}${this.out("crm_leads")}` : `<p class="note">${plEsc(this.t("pl_leads_none"))}</p>`}
       <p class="note">${plEsc(this.t("pl_score_rule"))}</p>`;
   }
 
@@ -196,8 +197,9 @@ export class PipeView {
 
   // ---- deals -------------------------------------------------------------------------------------------------------------------
   private dealRow(d: Deal): string[] {
-    return [`<button class="link" data-act="of:pl:deal:${d.n}">${plEsc(d.name)}</button>`, plEsc(this.crm().account(d.account)?.name ?? ""), plEsc(this.t(`of_stage_${d.stage}`)),
-      `<span class="of-nowrap">${plEsc(majorText(d.amount, d.currency))}</span>`, `<span class="of-nowrap">${plEsc(d.close)}</span>`, plEsc(d.slips.length ? this.t("dl_slipped_days", { n: d.slips.reduce((s, x) => s + x.days, 0) }) : "")];
+    const slipped = d.slips.reduce((s, x) => s + x.days, 0);
+    return [`<button class="link" data-act="of:pl:deal:${d.n}">${plEsc(d.name)}</button><br><span class="note">${plEsc(this.crm().account(d.account)?.name ?? "")}</span>`, plEsc(this.t(`of_stage_${d.stage}`)),
+      `<span class="of-nowrap">${plEsc(majorText(d.amount, d.currency))}</span>`, `<span class="of-nowrap">${plEsc(d.close)}</span>${slipped ? `<br><span class="note">${plEsc(this.t("dl_slipped_days", { n: slipped }))}</span>` : ""}`];
   }
   private dealsPage(): string {
     const seen = this.deals.visible(this.who), accounts = this.crm().liveAccounts();
@@ -212,7 +214,7 @@ export class PipeView {
       plEsc(OPEN_STAGES.map((s) => (p.exit[s] ?? []).length).reduce((a, b) => a + b, 0).toString())]);
     if (!seen.length && !this.deals.pipelines.length) return `${this.top("crm_deals")}<p class="note">${plEsc(this.t("pl_deals_how"))}</p>${this.pipeForm()}<div class="of-empty"><p>${plEsc(this.t("pl_deals_empty"))}</p><div class="acl-acts"><button class="secondary" data-act="of:pl:sample">${plEsc(this.t("pl_load_sample"))}</button></div></div>`;
     return `${this.top("crm_deals")}<p class="note">${plEsc(this.t("pl_deals_how"))}</p>
-      <h2>${plEsc(this.t("pl_deals"))}</h2>${seen.length ? this.table(["pl_f_deal", "crl_f_account", "of_col_stage", "acl_f_amount_plain", "pl_f_close", "pl_col_slips"], seen.map((d) => this.dealRow(d))) + this.out("crm_deals") : `<p class="note">${plEsc(this.t("pl_deals_none"))}</p>`}
+      <h2>${plEsc(this.t("pl_deals"))}</h2>${seen.length ? this.table(["pl_f_deal", "of_col_stage", "acl_f_amount_plain", "pl_f_close"], seen.map((d) => this.dealRow(d))) + this.out("crm_deals") : `<p class="note">${plEsc(this.t("pl_deals_none"))}</p>`}
       ${newDeal}
       <h2>${plEsc(this.t("pl_competitors"))}</h2>${comp.length ? this.table(["pl_col_competitor", "pl_col_open", "pl_col_won", "pl_col_lost"], comp.map((x) => [plEsc(x.name), String(x.open), String(x.won), String(x.lost)])) : `<p class="note">${plEsc(this.t("pl_competitors_none"))}</p>`}
       <h2>${plEsc(this.t("pl_pipelines"))}</h2>${pipeRows.length ? this.table(["pl_f_pipeline", "pl_col_chances", "pl_col_questions"], pipeRows) : ""}${this.pipeForm()}`;
