@@ -6084,6 +6084,64 @@
   },
   {
    "host": "app.lynkomni.com",
+   "path": "/crm/deals",
+   "trail": [
+    "/",
+    "/crm",
+    "/crm/deals"
+   ],
+   "up": "/crm",
+   "siblings": [
+    "/crm/leads",
+    "/crm/repairs",
+    "/crm/returns",
+    "/crm/reviews",
+    "/crm/warranties"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/crm/deals/{LODEAL}",
+   "trail": [
+    "/",
+    "/crm",
+    "/crm/deals",
+    "/crm/deals/{LODEAL}"
+   ],
+   "up": "/crm/deals",
+   "siblings": []
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/crm/leads",
+   "trail": [
+    "/",
+    "/crm",
+    "/crm/leads"
+   ],
+   "up": "/crm",
+   "siblings": [
+    "/crm/deals",
+    "/crm/repairs",
+    "/crm/returns",
+    "/crm/reviews",
+    "/crm/warranties"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/crm/leads/{LOLEAD}",
+   "trail": [
+    "/",
+    "/crm",
+    "/crm/leads",
+    "/crm/leads/{LOLEAD}"
+   ],
+   "up": "/crm/leads",
+   "siblings": []
+  },
+  {
+   "host": "app.lynkomni.com",
    "path": "/crm/repairs",
    "trail": [
     "/",
@@ -6092,6 +6150,8 @@
    ],
    "up": "/crm",
    "siblings": [
+    "/crm/deals",
+    "/crm/leads",
     "/crm/returns",
     "/crm/reviews",
     "/crm/warranties"
@@ -6107,6 +6167,8 @@
    ],
    "up": "/crm",
    "siblings": [
+    "/crm/deals",
+    "/crm/leads",
     "/crm/repairs",
     "/crm/reviews",
     "/crm/warranties"
@@ -6122,6 +6184,8 @@
    ],
    "up": "/crm",
    "siblings": [
+    "/crm/deals",
+    "/crm/leads",
     "/crm/repairs",
     "/crm/returns",
     "/crm/warranties"
@@ -6137,6 +6201,8 @@
    ],
    "up": "/crm",
    "siblings": [
+    "/crm/deals",
+    "/crm/leads",
     "/crm/repairs",
     "/crm/returns",
     "/crm/reviews"
