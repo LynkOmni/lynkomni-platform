@@ -4059,6 +4059,13 @@
    "status": "open"
   },
   {
+   "id": "github-billing",
+   "what": "Clear the billing issue on the LynkOmni GitHub account (github.com/organizations/LynkOmni/settings/billing): GitHub has locked the account, so no check runs and no pull request can be merged",
+   "why": "Working standards: a change is merged into main only when every check is green; with the account locked, GitHub starts no checks (pull request 298, 8 December 2026)",
+   "when": "now",
+   "status": "open"
+  },
+  {
    "id": "request-provider-keys",
    "what": "For each country you open, request access from the chosen providers: in the Partner Hub (staff.lynkomni.com/partner-hub/connect) choose the slot and country, open the first provider, follow its sign-up or sales link and send the ready request message. When the keys arrive, paste them on the same screen and press Test; then file the signed contract and approve with a second person",
    "why": "Master blueprint section 105: every provider is found and its connection built in; only you can open the accounts and sign the contracts",
