@@ -14,6 +14,7 @@ import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 import { parseAmount } from "./enterprise.js";
+import { dayNumber, fromDayNumber } from "./books.js";
 import { outputsHtml, deliverOutput, OUTPUT_KINDS } from "./outputs.js";
 import type { OutDoc, OutputKind } from "./outputs.js";
 import { LiveCPQ } from "./cpqlive.js";
@@ -33,7 +34,7 @@ export class SalesView {
   stock = new LiveStock(); tax = new TaxBook(); sales: LiveSales; who = "u-owner"; sampleOn = false;
   note: { ok: boolean; text: string } | null = null; open = ""; releaseWhy = ""; orderDisc = "";
   ql = new DataGrid("ql", [], 0); pg = new DataGrid("pg", [], 0); tg = new DataGrid("tg", [], 0);
-  bk = new DataGrid("bk", [], 0); bpart = new DataGrid("bpart", [], 0); brule = new DataGrid("brule", [], 0);
+  bk = new DataGrid("bk", [], 0); bpart = new DataGrid("bpart", [], 0); brule = new DataGrid("brule", [], 0); pr = new DataGrid("pr", [], 0);
   /** LynkCRM's configure, price and quote engine and LynkFiles' signing engine, which LynkInv's quotes use (one engine, many doors). */
   cpq: LiveCPQ; signer: LiveSign;
   book = { name: "", from: "", to: "" }; bund = { name: "", disc: "" }; giveTo = { customer: "", book: "" };
@@ -80,7 +81,7 @@ export class SalesView {
     const skus = this.sales.prices.map((p) => [p.sku, `${p.sku} ${this.stock.items.find((i) => i.sku === p.sku)?.name ?? ""}`] as [string, string]);
     return [{ key: "sku", label: "so_f_item", kind: "choice", options: skus }, { key: "qty", label: "so_f_qty", kind: "amount", hint: "of_hint_qty" }, { key: "disc", label: "so_f_disc", kind: "amount", hint: "of_hint_percent" }];
   }
-  private grid(id: "ql" | "pg" | "tg" | "bk" | "bpart" | "brule", cols: GridCol[], fill: Record<string, string> = {}): DataGrid {
+  private grid(id: "ql" | "pg" | "tg" | "bk" | "bpart" | "brule" | "pr", cols: GridCol[], fill: Record<string, string> = {}): DataGrid {
     const old = this[id], g = new DataGrid(id, cols, 0, fill);
     g.rows = old.rows.length ? old.rows : [Object.fromEntries(cols.map((c) => [c.key, fill[c.key] ?? (c.kind === "choice" ? c.options?.[0]?.[0] ?? "" : "")]))];
     (g as unknown as { pasted: string }).pasted = (old as unknown as { pasted: string }).pasted ?? "";
@@ -125,7 +126,7 @@ export class SalesView {
       ${this.grid("ql", this.qlCols()).html(this.c.t, soEsc, "of:so:grid")}
       <label class="of-field" for="soOrderDisc"><span>${soEsc(this.t("so_f_order_disc"))}</span><input id="soOrderDisc" data-in="of:so:orderdisc" inputmode="decimal" autocomplete="off" value="${soEsc(this.orderDisc)}" placeholder="${soEsc(this.t("of_grid_eg", { x: this.t("of_hint_percent") }))}"></label>
       <p class="note">${soEsc(this.t("so_disc_rule"))}</p><div class="acl-acts">${this.btn("savequote", "so_save_quote", "primary")}</div></section>`;
-    const quotes = S.quotes.slice().reverse().map((q) => [`<span class="of-nowrap">${soEsc(q.no)}</span>`, soEsc(q.customer), soEsc(this.money(S.quoteNet(q))), soEsc(soPct(S.deepest(q))), soEsc(this.t(`so_q_${q.state}`)) + (q.state === "in_review" ? ` · ${soEsc(this.t("so_approvals", { n: q.approvals.length, of: S.needs(q) }))}` : "") + (q.sign ? ` · ${soEsc(this.t(`sg_s_${S.signState(q)}`))}` : ""), this.quoteActs(q)]);
+    const quotes = S.quotes.slice().reverse().map((q) => [`<span class="of-nowrap">${soEsc(q.no)}</span>`, soEsc(q.customer), soEsc(this.money(S.quoteNet(q))), soEsc(soPct(S.deepest(q))) + this.promoNote(q.lines), soEsc(this.t(`so_q_${q.state}`)) + (q.state === "in_review" ? ` · ${soEsc(this.t("so_approvals", { n: q.approvals.length, of: S.needs(q) }))}` : "") + (q.sign ? ` · ${soEsc(this.t(`sg_s_${S.signState(q)}`))}` : ""), this.quoteActs(q)]);
     const orders = S.orders.slice().reverse().map((o) => [`<span class="of-nowrap">${soEsc(o.no)}</span>`, soEsc(o.customer), soEsc(this.t(`so_o_${o.state}`)) + (o.holdWhy.length && o.state === "credit_hold" ? ` · ${soEsc(o.holdWhy.map((h) => this.t(`so_hold_${h}`)).join(", "))}` : ""), soEsc(String(soQtyText(S.backorders(o)))), this.orderActs(o)]);
     const invoices = S.invoices.slice().reverse().map((iv) => { const it = this.c.books().findItem("1100", S.profile(iv.customer)?.payer ?? iv.customer, iv.no); return [`<span class="of-nowrap">${soEsc(iv.no)}</span>`, soEsc(iv.customer), soEsc(this.money(iv.total)), soEsc(iv.due), soEsc(this.money(it?.open ?? 0)), `<span class="acl-acts">${this.btn(`retopen:${iv.no}`, "so_return", "link")}${this.btn(`trail:${iv.no}`, "so_trail", "link")}</span>`]; });
     const release = this.open.startsWith("release:") ? `<section class="of-form"><h2>${soEsc(this.t("so_release_title", { no: this.open.slice(8) }))}</h2><label class="of-field" for="soRelWhy"><span>${soEsc(this.t("so_f_reason"))}</span><input id="soRelWhy" data-in="of:so:releasewhy" autocomplete="off" value="${soEsc(this.releaseWhy)}" placeholder="${soEsc(this.t("of_grid_eg", { x: this.t("so_hint_release") }))}"></label><p class="note">${soEsc(this.t("so_release_rule"))}</p><div class="acl-acts">${this.btn(`release:${this.open.slice(8)}`, "so_release", "primary")}${this.btn("close", "crl_cancel")}</div></section>` : "";
@@ -234,11 +235,42 @@ export class SalesView {
       <section class="of-form"><h2>${soEsc(this.t("cpq_new_book"))}</h2>${this.field("soBkName", "book:name", "crl_f_name", "cpq_hint_book", this.book.name)}${this.field("soBkFrom", "book:from", "acl_f_from", "of_hint_date", this.book.from, "numeric")}${this.field("soBkTo", "book:to", "cpq_f_to", "of_hint_date", this.book.to, "numeric")}
         ${this.grid("bk", this.bkCols()).html(this.c.t, soEsc, "of:so:grid")}<div class="acl-acts">${this.btn("savebook", "cpq_save_book", "primary")}</div></section>
       ${C.books.length && customers.length ? `<section class="of-form"><h2>${soEsc(this.t("cpq_give"))}</h2>${sel("soGiveCust", "give:customer", "so_f_customer", customers.map((n) => [n, n] as [string, string]), this.giveTo.customer)}${sel("soGiveBook", "give:book", "cpq_f_book", [["", this.t("cpq_list_prices")], ...C.books.map((b) => [b.id, b.name] as [string, string])], this.giveTo.book)}<div class="acl-acts">${this.btn("givebook", "cpq_give_btn")}</div></section>` : ""}
+      ${this.promotionsPart()}
       <h2>${soEsc(this.t("cpq_bundles"))}</h2>${bundles.length ? this.table(["crl_f_name", "cpq_f_parts", "so_f_disc", "cpq_f_rules"], bundles) : `<p class="note">${soEsc(this.t("so_none"))}</p>`}
       <section class="of-form"><h2>${soEsc(this.t("cpq_new_bundle"))}</h2>${this.field("soBdName", "bund:name", "crl_f_name", "cpq_hint_bundle", this.bund.name)}${this.field("soBdDisc", "bund:disc", "so_f_disc", "of_hint_percent", this.bund.disc, "decimal")}
         <h3>${soEsc(this.t("cpq_f_parts"))}</h3>${this.grid("bpart", this.bpCols(), { qty: "1", req: "yes" }).html(this.c.t, soEsc, "of:so:grid")}
         <h3>${soEsc(this.t("cpq_f_rules"))}</h3><p class="note">${soEsc(this.t("cpq_rules_note"))}</p>${this.grid("brule", this.brCols(), { kind: "requires", other: "" }).html(this.c.t, soEsc, "of:so:grid")}
         <div class="acl-acts">${this.btn("savebundle", "cpq_save_bundle", "primary")}</div></section>`;
+  }
+  // ---- Promotions (SD-002; catalog/o2c.v1.json promotions) ------------------------------------------------------------------
+  private promoNote(lines: readonly { promo?: { name: string; offBp: number } }[]): string {
+    const names = [...new Set(lines.filter((l) => l.promo).map((l) => `${l.promo!.name} ${soPct(l.promo!.offBp)}%`))];
+    return names.length ? `<br><span class="note">${soEsc(this.t("so_promo_given", { names: names.join(", ") }))}</span>` : "";
+  }
+  private prCols(): GridCol[] {
+    return [{ key: "name", label: "crl_f_name", kind: "text", hint: "so_hint_promo" }, { key: "sku", label: "so_f_item", kind: "choice", options: [["*", this.t("so_promo_every")], ...this.skuOpts()] },
+      { key: "min", label: "so_f_min_qty", kind: "amount", hint: "of_hint_qty" }, { key: "off", label: "so_f_off", kind: "amount", hint: "of_hint_percent" },
+      { key: "from", label: "so_f_promo_from", kind: "date", hint: "of_hint_date" }, { key: "to", label: "so_f_promo_to", kind: "date", hint: "of_hint_date" }];
+  }
+  private promotionsPart(): string {
+    const S = this.sales;
+    const rows = S.promotions.slice().reverse().map((p) => [soEsc(p.name), soEsc(p.sku === "*" ? this.t("so_promo_every") : this.itemName(p.sku)), soEsc(soQtyText(p.minQty)), soEsc(`${soPct(p.offBp)}%`),
+      soEsc(`${p.from} · ${p.to}`), soEsc(this.t(p.ended ? "so_promo_ended" : p.to < this.c.today ? "so_promo_over" : p.from > this.c.today ? "so_promo_soon" : "so_promo_on")),
+      p.ended ? "" : `<span class="acl-acts">${this.btn(`endpromo:${p.id}`, "so_promo_end", "link")}</span>`]);
+    return `<h2>${soEsc(this.t("so_promos"))}</h2><p class="note">${soEsc(this.t("so_promo_rule"))}</p>
+      ${rows.length ? this.table(["crl_f_name", "so_f_item", "so_f_min_qty", "so_f_off", "cpq_col_dates", "of_col_state", "of_col_action"], rows) : `<p class="note">${soEsc(this.t("so_none"))}</p>`}
+      <section class="of-form"><h2>${soEsc(this.t("so_promo_new"))}</h2>${this.grid("pr", this.prCols(), { sku: "*", min: "0" }).html(this.c.t, soEsc, "of:so:grid")}<div class="acl-acts">${this.btn("savepromos", "crl_check_add", "primary")}</div></section>`;
+  }
+  /** One Save adds every good row; a row with a problem stays with its reason (the shared table rule). */
+  private savePromos(): void {
+    const g = this.grid("pr", this.prCols(), { sku: "*", min: "0" }), keep: typeof g.rows = []; let n = 0; let why = "";
+    for (const r of g.filled()) {
+      const min = parseAmount((r["min"] ?? "").trim() || "0", 3), off = this.bp(r["off"]);
+      const res = min === null || off === null ? { ok: false, why: "so_why_discount" } : this.sales.setPromotion({ name: r["name"] ?? "", sku: r["sku"] ?? "*", minQty: min, offBp: off, from: (r["from"] ?? "").trim(), to: (r["to"] ?? "").trim() }, this.who);
+      if (res.ok) n++; else { keep.push(r); why ||= res.why ?? ""; }
+    }
+    g.rows = keep; if (!keep.length) g.reset(1);
+    this.note = why ? { ok: false, text: this.t(why) } : { ok: true, text: this.t("crl_added", { n }) };
   }
   private saveBook(): void {
     const g = this.grid("bk", this.bkCols()), entries = g.filled().map((r) => ({ sku: r["sku"] ?? "", price: parseAmount(r["price"] ?? "", 2) ?? -1 }));
@@ -300,6 +332,7 @@ export class SalesView {
     this.sales.setPrice({ sku: "DOCK-1", price: 18_000, taxCode: "STD", goods: true, wh: "MAIN" });
     this.sales.setProfile({ name: this.t("of_sample_customer_1"), limit: 5_000_000, terms: 30, country: home });
     this.sales.setProfile({ name: this.t("of_sample_customer_3"), limit: 0, terms: 14, country: home });
+    this.sales.setPromotion({ name: this.t("so_sample_promo"), sku: "DOCK-1", minQty: 5_000, offBp: 1000, from: day, to: fromDayNumber(dayNumber(day) + 30) }, "u-owner");   // a promotion the owner set
     const q = this.sales.quote({ customer: this.t("of_sample_customer_1"), lines: [{ sku: "LAP-15", qty: 20_000, discBp: 500 }, { sku: "DOCK-1", qty: 8_000 }], orderDiscBp: 300, by });
     this.sales.submit(q.id!); this.sales.respond(q.id!, "accepted"); this.sales.convert(q.id!, by);
     // a care plan (a service, never stock), a partner price book and a bundle with a rule, all through LynkCRM's engine
@@ -317,7 +350,7 @@ export class SalesView {
   }
 
   // ---- acting ----------------------------------------------------------------------------------------------------------------
-  private gridOf(id: string): DataGrid | null { return id === "bk" ? this.grid("bk", this.bkCols()) : id === "bpart" ? this.grid("bpart", this.bpCols(), { qty: "1", req: "yes" }) : id === "brule" ? this.grid("brule", this.brCols(), { kind: "requires", other: "" }) : id === "ql" ? this.grid("ql", this.qlCols()) : id === "pg" ? this.grid("pg", this.pgCols(), { terms: "30" }) : id === "tg" ? this.grid("tg", this.tgCols(), { kind: "standard", account: "2100" }) : null; }
+  private gridOf(id: string): DataGrid | null { return id === "pr" ? this.grid("pr", this.prCols(), { sku: "*", min: "0" }) : id === "bk" ? this.grid("bk", this.bkCols()) : id === "bpart" ? this.grid("bpart", this.bpCols(), { qty: "1", req: "yes" }) : id === "brule" ? this.grid("brule", this.brCols(), { kind: "requires", other: "" }) : id === "ql" ? this.grid("ql", this.qlCols()) : id === "pg" ? this.grid("pg", this.pgCols(), { terms: "30" }) : id === "tg" ? this.grid("tg", this.tgCols(), { kind: "standard", account: "2100" }) : null; }
   private bp(s: string | undefined): number | null { const n = parseAmount((s ?? "").trim() || "0", 2); return n === null || n < 0 || n > 10000 ? null : n; }
   private saveQuote(): void {
     const g = this.grid("ql", this.qlCols()), rows = g.filled(), od = this.bp(this.orderDisc);
@@ -359,6 +392,8 @@ export class SalesView {
     else if (k === "saveprofiles") this.saveProfiles();
     else if (k === "savetax") this.saveTax();
     else if (k === "savebook") this.saveBook();
+    else if (k === "savepromos") this.savePromos();
+    else if (k === "endpromo") this.said(S.endPromotion(v, who), "so_ok_promo_ended");
     else if (k === "savebundle") this.saveBundle();
     else if (k === "givebook") { const r = this.cpq.give(this.giveTo.customer, this.giveTo.book); this.said(r, "cpq_ok_given", { customer: this.giveTo.customer, book: this.cpq.book(this.giveTo.book)?.name ?? this.t("cpq_list_prices") }); }
     else if (k === "savebundlequote") this.saveBundleQuote();

@@ -17,7 +17,9 @@ export interface SalesPerson { id: string; role: string }
 export interface Res { ok: boolean; why?: string; id?: string }
 export interface Profile { name: string; limit: number; terms: number; billTo: string; shipTo: string; payer: string; hold: boolean; country: string; business: boolean; taxNumber: string }
 export interface PriceItem { sku: string; price: number; taxCode: string; goods: boolean; wh: string }
-export interface QLine { sku: string; qty: number; price: number; discBp: number; bundle?: string; book?: string }
+export interface QLine { sku: string; qty: number; price: number; discBp: number; bundle?: string; book?: string; /** The promotion the line was given on its day (SD-002): kept on the line with its name. */ promo?: { id: string; name: string; offBp: number } }
+/** A promotion (catalog/o2c.v1.json promotions): a percentage off one item or every item ("*") from a minimum quantity between two days. */
+export interface Promotion { id: string; name: string; sku: string; minQty: number; offBp: number; from: string; to: string; by: string; ended: string | null }
 export interface Quote { no: string; version: number; customer: string; lines: QLine[]; orderDiscBp: number; state: typeof O2C.quote.states[number]; by: string; approvals: string[]; prev: string | null; day: string; validUntil: string; order: string | null; sign?: string | null }
 export interface OLine extends QLine { holdId: string; delivered: number; invoiced: number }
 export interface Order { no: string; quote: string | null; customer: string; lines: OLine[]; orderDiscBp: number; state: typeof O2C.order.states[number]; by: string; day: string; holdWhy: string[]; release: { who: string; why: string } | null }
@@ -31,6 +33,7 @@ export interface TrailStep { kind: "quote" | "order" | "delivery" | "invoice" | 
 
 const dayAdd = (d: string, n: number): string => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
 const soWholeQty = (q: number): boolean => Number.isInteger(q) && q > 0;
+const soDayOk = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
 /** The combined effect of a line discount and an order discount, in basis points (1 - (1 - a)(1 - b)). */
 export const combinedBp = (a: number, b: number): number => a + b - mulDiv(a, b, 10000);
 /** How many different approvers a discount needs, by the register's levels. */
@@ -38,7 +41,7 @@ export function approvalsFor(discBp: number): number { for (const l of O2C.disco
 
 export class LiveSales {
   profiles: Profile[] = []; prices: PriceItem[] = []; quotes: Quote[] = []; orders: Order[] = []; deliveries: Delivery[] = [];
-  invoices: Invoice[] = []; returns: Return[] = []; trail: TrailStep[] = [];
+  invoices: Invoice[] = []; returns: Return[] = []; trail: TrailStep[] = []; promotions: Promotion[] = [];
   seller: Party = { country: "", business: true };
   /** LynkCRM's configure, price and quote engine and LynkFiles' signing engine, used through their own engines (one engine, many doors). */
   cpq: LiveCPQ | null = null; signer: LiveSign | null = null;
@@ -46,6 +49,10 @@ export class LiveSales {
   constructor(public people: readonly SalesPerson[], private books: LiveBooks, private stock: LiveStock, private tax: TaxBook, private today: () => string) {}
   /** LynkInv's own numbering when it is there (one series for every invoice, whichever way it is made), else this engine's. */
   numbers: { nextNumber(series: string): string; giveBack(series: string, no: string): void } | null = null;
+  /** LynkInv's invoice records when it is there: an order's invoice and its return's credit note are kept there too (already posted
+   *  here), so LynkInv chases, plans, disputes and takes payment on them like any other invoice. */
+  ledger: { adoptSales(o: { no: string; customer: string; day: string; due: string; order: string; lines: { text: string; qty: number; net: number; tax: number }[]; net: number; tax: number; total: number }, by: string): Res;
+    adoptCredit(o: { no: string; invoice: string; day: string; net: number; tax: number; reason: string }, by: string): Res } | null = null;
   private next(s: string): string { if (this.numbers && (s === "INV" || s === "CN")) return this.numbers.nextNumber(s); this.series[s] = (this.series[s] ?? 1000) + 1; return `${s}-${this.series[s]}`; }
   private role = (who: string): string => this.people.find((p) => p.id === who)?.role ?? "";
   private note(kind: TrailStep["kind"], no: string, from: string | null, who: string): void { this.trail.push({ kind, no, from, day: this.today(), who }); }
@@ -72,9 +79,48 @@ export class LiveSales {
   }
   price = (sku: string): PriceItem | undefined => this.prices.find((p) => p.sku === sku);
 
+  // ---- promotions (SD-002) ------------------------------------------------------------------------------------------------
+  /** Sets a promotion: named, an owner or a manager only, a whole percentage of basis points, real days in order. */
+  setPromotion(p: { name: string; sku: string; minQty: number; offBp: number; from: string; to: string }, by: string): Res {
+    if (!(O2C.promotions.set_by as readonly string[]).includes(this.role(by))) return { ok: false, why: "so_why_role" };
+    if (!p.name.trim()) return { ok: false, why: "so_why_name" };
+    if (p.sku !== "*" && !this.price(p.sku)) return { ok: false, why: "so_why_price" };
+    if (!Number.isInteger(p.minQty) || p.minQty < 0) return { ok: false, why: "so_why_qty" };
+    if (!Number.isInteger(p.offBp) || p.offBp <= 0 || p.offBp >= 10000) return { ok: false, why: "so_why_discount" };
+    if (!soDayOk(p.from) || !soDayOk(p.to) || p.to < p.from) return { ok: false, why: "so_why_dates" };
+    if (this.promotions.filter((x) => !x.ended).length >= O2C.promotions.max) return { ok: false, why: "so_why_too_many" };
+    const id = `PR-${this.promotions.length + 1}`;
+    this.promotions.push({ id, name: p.name.trim(), sku: p.sku, minQty: p.minQty, offBp: p.offBp, from: p.from, to: p.to, by, ended: null });
+    return { ok: true, id };
+  }
+  /** Ends a promotion at once; it stays on the lines that were given it and in the list for the trail. */
+  endPromotion(id: string, by: string): Res {
+    const p = this.promotions.find((x) => x.id === id && !x.ended);
+    if (!p) return { ok: false, why: "so_why_state" };
+    if (!(O2C.promotions.set_by as readonly string[]).includes(this.role(by))) return { ok: false, why: "so_why_role" };
+    p.ended = this.today();
+    return { ok: true, id };
+  }
+  /** The best promotion in force on a day for an item and quantity (the highest percentage; the first set wins a tie). */
+  promoFor(sku: string, qty: number, day: string): Promotion | null {
+    let best: Promotion | null = null;
+    for (const p of this.promotions) {
+      if (p.ended !== null && p.ended <= day) continue;
+      if ((p.sku !== "*" && p.sku !== sku) || qty < p.minQty || day < p.from || day > p.to) continue;
+      if (!best || p.offBp > best.offBp) best = p;
+    }
+    return best;
+  }
+  private withPromo(l: QLine, day: string): QLine {
+    const p = this.promoFor(l.sku, l.qty, day);
+    const { promo: _old, ...rest } = l;
+    return p ? { ...rest, promo: { id: p.id, name: p.name, offBp: p.offBp } } : rest;
+  }
+
   // ---- money on a line ------------------------------------------------------------------------------------------------------
+  /** A line's net: the promotion first, then the line discount, then the order discount, each in whole minor units. */
   lineNet(l: QLine, orderDiscBp: number): number {
-    const gross = mulDiv(l.qty, l.price, 1000), afterLine = gross - mulDiv(gross, l.discBp, 10000);
+    const list = mulDiv(l.qty, l.price, 1000), gross = list - mulDiv(list, l.promo?.offBp ?? 0, 10000), afterLine = gross - mulDiv(gross, l.discBp, 10000);
     return afterLine - mulDiv(afterLine, orderDiscBp, 10000);
   }
   deepest = (q: { lines: readonly QLine[]; orderDiscBp: number }): number => Math.max(0, ...q.lines.map((l) => combinedBp(l.discBp, q.orderDiscBp)));
@@ -92,7 +138,7 @@ export class LiveSales {
   // ---- quotes (SD-002) -------------------------------------------------------------------------------------------------------
   quote(o: { customer: string; lines: { sku: string; qty: number; price?: number; discBp?: number; bundle?: string }[]; orderDiscBp?: number; by: string }): Res {
     if (!this.profile(o.customer)) return { ok: false, why: "so_why_customer" };
-    const lines: QLine[] = o.lines.map((l) => { const from = this.cpq?.priceFor(o.customer, l.sku, this.today()); return { sku: l.sku, qty: l.qty, price: l.price ?? from?.price ?? this.price(l.sku)?.price ?? -1, discBp: l.discBp ?? 0, ...(l.bundle ? { bundle: l.bundle } : {}), ...(from?.book ? { book: from.book } : {}) }; });
+    const lines: QLine[] = o.lines.map((l) => { const from = this.cpq?.priceFor(o.customer, l.sku, this.today()); return this.withPromo({ sku: l.sku, qty: l.qty, price: l.price ?? from?.price ?? this.price(l.sku)?.price ?? -1, discBp: l.discBp ?? 0, ...(l.bundle ? { bundle: l.bundle } : {}), ...(from?.book ? { book: from.book } : {}) }, this.today()); });
     const why = this.linesProblem(lines, o.orderDiscBp ?? 0);
     if (why) return { ok: false, why };
     const no = this.next("Q"), day = this.today();
@@ -159,7 +205,7 @@ export class LiveSales {
     const lines = change.lines ?? q.lines, disc = change.orderDiscBp ?? q.orderDiscBp, why = this.linesProblem(lines, disc);
     if (why) { q.state = this.quotes.find((x) => x.prev === q.no) ? "revised" : "issued"; return { ok: false, why }; }
     if (q.sign && this.signer) this.signer.cancel(q.sign, by);
-    const nv: Quote = { ...q, sign: null, no: `${q.no.split("/")[0]}/${q.version + 1}`, version: q.version + 1, lines: lines.map((l) => ({ ...l })), orderDiscBp: disc, state: "draft", by, approvals: [], prev: q.no, day: this.today(), validUntil: dayAdd(this.today(), O2C.quote.valid_days) };
+    const nv: Quote = { ...q, sign: null, no: `${q.no.split("/")[0]}/${q.version + 1}`, version: q.version + 1, lines: lines.map((l) => (l.promo ? { ...l } : this.withPromo(l, this.today()))), orderDiscBp: disc, state: "draft", by, approvals: [], prev: q.no, day: this.today(), validUntil: dayAdd(this.today(), O2C.quote.valid_days) };
     this.quotes.push(nv); this.note("quote", nv.no, q.no, by);
     return { ok: true, id: nv.no };
   }
@@ -213,6 +259,7 @@ export class LiveSales {
     if (!this.profile(o.customer)) return { ok: false, why: "so_why_customer" };
     const why = this.linesProblem(o.lines, o.orderDiscBp ?? 0);
     if (why) return { ok: false, why };
+    if (!o.quote) o = { ...o, lines: o.lines.map((l) => this.withPromo(l, this.today())) };   // a direct order takes promotions on its day
     const no = this.next("SO"), disc = o.orderDiscBp ?? 0;
     const value = o.lines.reduce((s, l) => { const n = this.lineNet(l, disc); return s + n + this.taxOf(o.customer, l.sku, n); }, 0);
     const holdWhy = this.creditChecks(o.customer, value);
@@ -291,6 +338,7 @@ export class LiveSales {
     if (!r.ok) { if (this.numbers) this.numbers.giveBack("INV", inv); else this.series["INV"]!--; return { ok: false, why: r.why ?? "so_why_state" }; }
     for (const l of lines) o.lines[l.line]!.invoiced += l.qty;
     this.invoices.push({ no: inv, order: no, customer: o.customer, day, due, lines, net, tax, total: net + tax, entry: r.id ?? "" });
+    this.ledger?.adoptSales({ no: inv, customer: c.payer, day, due, order: no, lines: lines.map((l) => ({ text: l.sku, qty: l.qty, net: l.net, tax: l.parts.reduce((s2, p) => s2 + p.tax, 0) })), net, tax, total: net + tax }, by);
     o.state = o.lines.every((l) => l.invoiced >= l.qty) ? "invoiced" : "partly_invoiced";
     this.note("invoice", inv, no, by);
     return { ok: true, id: inv };
@@ -326,6 +374,7 @@ export class LiveSales {
     if (!r.ok) return { ok: false, why: r.why ?? "so_why_state" };
     if (cost) this.books.stockCost({ date: day, ref: rma, amount: -cost, by });
     this.returns.push({ no: rma, invoice: invNo, day, lines, credit: cn, net, tax });
+    this.ledger?.adoptCredit({ no: cn, invoice: invNo, day, net, tax, reason: lines[0]!.reason }, by);
     this.note("return", rma, invNo, by); this.note("credit_note", cn, rma, by);
     return { ok: true, id: cn };
   }

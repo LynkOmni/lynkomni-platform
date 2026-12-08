@@ -31,7 +31,7 @@ export const IV_SOURCES: readonly IvSource[] = ["one_off", "subscription", "usag
 export type IvWay = "cash" | "bank" | "card" | "mobile";
 export interface IvRes { ok: boolean; why?: string; id?: string }
 export interface IvPerson { id: string; role: string }
-export interface IvCustomer { id: string; name: string; currency: string; terms: string; limit: number | null; channels: string[]; lang: string; owner: string }
+export interface IvCustomer { id: string; name: string; currency: string; terms: string; limit: number | null; channels: string[]; lang: string; owner: string; /** The payer's name in LynkAcc's books when the customer came from a sales order (one party, whichever way it is invoiced). */ party?: string }
 export interface IvLine { text: string; qty: number; unit: number; tax_bp: number }
 export interface Rate { num: number; den: number; source: string }
 export interface Invoice {
@@ -80,7 +80,7 @@ export class LiveInvoices {
   open = (i: Invoice): number => i.total - i.paid - i.credited - i.writtenOff;
   private key = (customer: string, cur: string): string => `${customer}|${cur}`;
   creditOf = (customer: string, cur: string): number => this.credit.get(this.key(customer, cur)) ?? 0;
-  private party = (c: IvCustomer, cur: string): string => `${c.name} · ${cur}`;
+  private party = (c: IvCustomer, cur: string): string => (c.party && cur === c.currency ? c.party : `${c.name} · ${cur}`);
   private baseOf(i: Invoice, n: number): number { return i.rate ? toBase(n, i.rate.num, i.rate.den) : n; }
   /** The base amount of a part of an invoice being settled: at its rate, and exactly what is left in the base when it closes it,
    *  so the base amounts of the parts always add up to the invoice's base total. */
@@ -102,6 +102,38 @@ export class LiveInvoices {
     this.customers.push({ id, name: o.name.trim(), currency: o.currency, terms, limit: o.limit ?? null, channels: [...(o.channels ?? [])], lang: o.lang ?? "en", owner: o.owner ?? "" });
     return { ok: true, id };
   }
+
+  // ---- invoices that come from sales orders (ERP-03 rerun) -------------------------------------------------------------------
+  /** An invoice LynkInv's order engine (ts/src/saleslive.ts) has already issued and posted once to LynkAcc: kept here too, so it is
+   *  chased, planned, disputed, paid and credited like any other invoice. Nothing posts again; its number is the one already given. */
+  adoptSales(o: { no: string; customer: string; day: string; due: string; order: string; lines: { text: string; qty: number; net: number; tax: number }[]; net: number; tax: number; total: number }, by: string): IvRes {
+    if (this.byNo.has(o.no)) return { ok: false, why: "iv_why_twice" };
+    if (!ivDayOk(o.day) || !ivDayOk(o.due) || !ivWhole(o.total) || o.total !== o.net + o.tax) return { ok: false, why: "iv_why_lines" };
+    let c = this.customers.find((x) => x.party === o.customer && x.currency === this.base);
+    if (!c) { const r = this.addCustomer({ name: o.customer, currency: this.base }); if (!r.ok) return r; c = this.customer(r.id!)!; c.party = o.customer; }
+    const lines: IvLine[] = o.lines.map((l) => ({ text: l.text, qty: l.qty, unit: l.qty ? Math.round((l.net * 1000) / l.qty) : l.net, tax_bp: l.net ? Math.round((l.tax * 10000) / l.net) : 0 }));
+    const i: Invoice = { id: this.pid("INV"), no: o.no, kind: "invoice", customer: c.id, currency: this.base, rate: null, source: "one_off", ref: o.order, lines, net: o.net, tax: o.tax, total: o.total,
+      base: { net: o.net, tax: o.tax, total: o.total }, state: "issued", issued: o.day, due: o.due, term: c.terms, preparedBy: by, approvedBy: null,
+      paid: 0, credited: 0, writtenOff: 0, baseDone: 0, of: null, reason: "", reminders: [], promise: null, disputed: false, plan: null, created: o.day };
+    this.invoices.push(i); this.byId.set(i.id, i); this.byNo.set(o.no, i);
+    this.say(c, o.no, "issued");
+    return { ok: true, id: o.no };
+  }
+  /** A credit note the order engine has already posted (a return): it lowers what is open on its invoice here too. */
+  adoptCredit(o: { no: string; invoice: string; day: string; net: number; tax: number; reason: string }, by: string): IvRes {
+    const i = this.inv(o.invoice), amount = o.net + o.tax;
+    if (!i || !i.no || this.byNo.has(o.no)) return { ok: false, why: "iv_why_state" };
+    if (!ivWhole(amount) || amount <= 0 || amount > this.open(i)) return { ok: false, why: "of_credit_too_much" };
+    this.baseSettle(i, amount);
+    const note: Invoice = { ...i, id: this.pid("INV"), no: o.no, kind: "credit_note", lines: [{ text: o.reason, qty: -1000, unit: o.net, tax_bp: 0 }], net: -o.net, tax: -o.tax, total: -amount,
+      base: { net: -o.net, tax: -o.tax, total: -amount }, state: "issued", issued: o.day, due: o.day, paid: 0, credited: 0, writtenOff: 0, baseDone: 0, of: i.no, reason: o.reason, reminders: [], plan: null, created: o.day, preparedBy: by, approvedBy: null, promise: null, disputed: false };
+    this.invoices.push(note); this.byId.set(note.id, note); this.byNo.set(o.no, note);
+    i.credited += amount; this.settle(i, "credit");
+    this.say(this.customer(i.customer)!, o.no, "credit_note");
+    return { ok: true, id: o.no };
+  }
+  /** The customer kept for a payer of sales orders (whose books party is the payer's name). */
+  customerFor = (payer: string): IvCustomer | undefined => this.customers.find((x) => x.party === payer && x.currency === this.base);
 
   // ---- invoices ----------------------------------------------------------------------------------------------------------------
   private calc(lines: readonly IvLine[]): { net: number; tax: number; total: number } {
@@ -286,9 +318,16 @@ export class LiveInvoices {
     i.promise = day; this.say(this.customer(i.customer)!, invNo, "promise");
     return { ok: true, id: invNo };
   }
-  dispute(invNo: string, on: boolean): IvRes {
+  /** Marks an invoice disputed (reminders stop) or settled again. Linked to LynkAcc, the disputed amount is held there too, out of
+   *  the expected credit loss matrix and assessed on its own, so the dispute is recorded once and seen in both. */
+  dispute(invNo: string, on: boolean, reason = "", by = ""): IvRes {
     const i = this.inv(invNo);
     if (!i || !OPEN.includes(i.state)) return { ok: false, why: "iv_why_state" };
+    if (this.books && on !== i.disputed) {
+      const c = this.customer(i.customer)!, party = this.party(c, i.currency);
+      if (on) { const r = this.books.dispute({ customer: party, invoice: i.no!, amount: i.base.total - i.baseDone, reason: reason.trim() || "LynkInv", note: "", by }); if (!r.ok) return { ok: false, why: r.why ?? "iv_why_state" }; }
+      else { const d = this.books.disputes.find((x) => x.state === "open" && x.party === party && this.books!.findItem("1100", party, i.no!)?.item === x.item); if (d) this.books.resolveDispute(d.id, "resolved", by); }
+    }
     i.disputed = on;
     if (on) i.state = "disputed"; else if (i.state === "disputed") i.state = i.paid ? "part_paid" : "issued";
     return { ok: true, id: invNo };

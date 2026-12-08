@@ -127,6 +127,9 @@ export class LiveBooks {
   actor = ""; now: () => string = () => new Date().toISOString().slice(0, 16).replace("T", " ");
   docs: Record<string, Doc[]> = {}; work: Work[] = [];
   disputes: Dispute[] = []; risks: Record<string, Risk> = {}; eclAdj: EclAdj[] = []; eclRatesBp: number[] = [...ACL_RECV.ecl.rates_bp];
+  /** The forward-looking overlay (AR-006): a documented percentage on the matrix for what is expected ahead (an economic outlook),
+   *  with its reason, source and who set it; the history is kept. Basis points, from minus 50% to plus 100%. */
+  eclOverlay: { bp: number; reason: string; source: string; by: string; at: string } | null = null; eclOverlays: { bp: number; reason: string; source: string; by: string; at: string }[] = [];
   suppliers: Supplier[] = []; orders: OrderLine[] = []; goodsIn: ReceivedLine[] = []; runs: PayRun[] = []; toleranceBp = 0; standardTerms = (ACL_B as unknown as { bills: { terms: { standard_days: number } } }).bills.terms.standard_days;
   /** The enterprise settings and records of this legal entity (ts/src/glcore.ts). */
   gl = new GlCore(); drafts: Draft[] = [];
@@ -1249,19 +1252,30 @@ export class LiveBooks {
     this.step("acl_t_ecl_adj", { name: p, amount: o.amount }, true, null);
     return aclYes(p);
   }
+  /** Sets (or with 0 clears) the forward-looking overlay on the matrix: a reason and its source are needed; the old one is kept. */
+  setEclOverlay(o: { bp: number; reason: string; source: string; by: string }): Result {
+    if (!Number.isInteger(o.bp) || o.bp < -5000 || o.bp > 10000) return aclNo("acl_why_amount");
+    if (!o.reason.trim() || !o.source.trim()) return aclNo("acl_why_reason");
+    const x = { bp: o.bp, reason: o.reason.trim(), source: o.source.trim(), by: o.by, at: this.now() };
+    this.eclOverlays.push(x); this.eclOverlay = o.bp ? x : null;
+    this.step("acl_t_ecl_overlay", { name: `${o.bp / 100}%` }, true, null);
+    return aclYes(String(o.bp));
+  }
   /** The expected credit loss as at a day by the business's provision matrix: each ageing bucket (disputed amounts left out) times
-   *  its rate, plus the documented customer-specific adjustments. */
+   *  its rate, the forward-looking overlay on that, plus the documented customer-specific adjustments. */
   ecl(asOf: string) {
     const items = this.openItems("customers", asOf).items, buckets = [0, 0, 0, 0, 0];
     let disputed = 0;
     for (const it of items) { buckets[it.bucket]! += it.open - it.disputed; disputed += it.disputed; }
     const m = expectedLoss(ACL_B, buckets, this.eclRatesBp), adj = this.eclAdj.reduce((s2, x) => s2 + x.amount, 0);
-    return { buckets, rates: [...this.eclRatesBp], by_bucket: m.by_bucket, matrix: m.total, disputed, adjustments: adj, total: Math.max(0, m.total + adj), gross: items.reduce((s2, it) => s2 + it.open, 0) };
+    const overlayBp = this.eclOverlay?.bp ?? 0, overlay = Math.round((m.total * overlayBp) / 10000);   // whole minor units, half away from zero for positives
+    return { buckets, rates: [...this.eclRatesBp], by_bucket: m.by_bucket, matrix: m.total, overlay_bp: overlayBp, overlay, disputed, adjustments: adj, total: Math.max(0, m.total + overlay + adj), gross: items.reduce((s2, it) => s2 + it.open, 0) };
   }
   /** The working kept with the allowance adjustment, so the approver sees how it was worked out. */
   private eclWorkingLines(asOf: string): { key: string; vars: Record<string, string | number> }[] {
     const e = this.ecl(asOf);
     return [...e.buckets.map((b, i) => ({ key: "acl_ecl_line", vars: { bucket: `acl_age_${ACL_RECV.ecl.buckets[i]}`, amount: b, rate: e.rates[i]!, loss: e.by_bucket[i]! } })).filter((x) => x.vars.amount),
+      ...(e.overlay ? [{ key: "acl_ecl_overlay_line", vars: { rate: e.overlay_bp, amount: e.overlay, why: this.eclOverlay!.reason, source: this.eclOverlay!.source } }] : []),
       ...this.eclAdj.map((x) => ({ key: "acl_ecl_adj_line", vars: { name: x.party, amount: x.amount, why: x.reason } })), ...(e.disputed ? [{ key: "acl_ecl_disputed_line", vars: { amount: e.disputed } }] : [])];
   }
   /** Control account reconciliation: the customer and supplier lists must add up to the control accounts. */

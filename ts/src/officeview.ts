@@ -95,6 +95,7 @@ export class OfficeView {
     this.ct = new ContractView({ t: c.t, icon: c.icon, today: c.today, chip: c.chip });
     this.inv = new InvView({ t: c.t, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books });
     this.sales.sales.numbers = this.inv.L;                                   // one numbering for every invoice, whichever way it is made
+    this.sales.sales.ledger = this.inv.L;                                    // and one list: an order's invoice is chased, planned and paid in LynkInv
   }
   /** A page the office asks the host to open next (read once). */
   /** A page a LynkAcc dashboard figure or saved view asks to open. */
