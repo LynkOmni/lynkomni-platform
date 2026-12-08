@@ -334,6 +334,16 @@ export class LiveBooks {
     this.step(r.ok ? "acl_t_credit_used" : "acl_t_refused", { amount: n, why: r.why ?? "" }, r.ok, r.id);
     return r;
   }
+  /** A customer's credit balance given back through the provider (LynkInv records it only once the provider confirms): the credit
+   *  balance goes down and the money leaves by the same way. */
+  refundCredit(o: { date: string; customer: string; amount: number; way: Way; ref: string; by: string }): Result {
+    const customer = o.customer.trim();
+    const bad = this.amountProblem(o.amount) ?? (o.way === "credit" ? "acl_why_way" : null) ?? (customer ? null : "acl_why_customer") ?? (o.amount > this.creditOf(customer) ? "acl_why_more_than_owed" : null);
+    if (bad) return this.fail("acl_t_refund", bad);
+    const r = this.post("refund", o.date, o.ref, [["2510", o.amount, 0], [ACC_WAY_ACCOUNT[o.way], 0, o.amount]], o.by, null, null, customer);
+    this.step(r.ok ? "acl_t_refund" : "acl_t_refused", { amount: o.amount, way: o.way, why: r.why ?? "" }, r.ok, r.id);
+    return r;
+  }
   /** The owner puts money in (or takes it out with a negative amount is refused: use drawing). */
   ownerIn(o: { date: string; amount: number; way: Way; by: string }): Result {
     const bad = this.amountProblem(o.amount) ?? (o.way === "credit" ? "acl_why_way" : null); if (bad) return this.fail("acl_t_owner_in", bad);

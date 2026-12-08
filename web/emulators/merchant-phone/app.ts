@@ -86,6 +86,7 @@ import { watchNames, namesChoice, namesAct, nameById, nameOpened, welcomeCard, w
 import { NAME_INFO_KEYS } from "../../../ts/src/nameinfo.js";
 import { OFFICE_PAGES, OfficeView } from "../../../ts/src/officeview.js";
 import type { OfficeService } from "../../../ts/src/officeview.js";
+import type { InvView } from "../../../ts/src/invview.js";
 import { WORK_PAGES, WorkView } from "../../../ts/src/workview.js";
 import type { WorkService } from "../../../ts/src/workview.js";
 
@@ -1588,6 +1589,8 @@ function shvPlans(): string {
 // ---- LynkAcc, LynkInv, LynkCRM and LynkStat in the Business app (section 4 row 66.10): the same office pages as the browser, drawn by ts/src/officeview.ts ----
 const OF_HUB: Record<string, OfficeService> = { books: "lynkacc", invoicing: "lynkinv", customers: "lynkcrm", reports: "lynkstat" };
 const OV = new OfficeView({ t, money, icon, chip, nav: NAV, role: "owner", user: "u-owner", today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, country: () => S.country, online: () => online() });
+/** LynkInv's working invoices inside the Invoicing hub (ts/src/invview.ts on ts/src/invlive.ts, linked to the same books). */
+const IV: InvView = OV.inv; void IV;
 let OFP = "";                                       // the office page open inside its hub
 const ofCurrent = (svc: OfficeService): string => (OFFICE_PAGES[svc].some((p) => p.id === OFP) ? OFP : OFFICE_PAGES[svc][0]!.id);
 function officeHub(id: string, svc: OfficeService): string {

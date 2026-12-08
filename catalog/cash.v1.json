@@ -80,13 +80,13 @@
    "shown_in": [
     {
      "emulator": "owner-web",
-     "part": "ts/src/officeview.ts",
-     "marker": "act: \"of:docash\""
+     "part": "ts/src/invview.ts",
+     "marker": "data-act=\"of:iv:cash:"
     },
     {
      "emulator": "merchant-phone",
-     "part": "ts/src/officeview.ts",
-     "marker": "act: \"of:docash\""
+     "part": "ts/src/invview.ts",
+     "marker": "data-act=\"of:iv:cash:"
     }
    ]
   },

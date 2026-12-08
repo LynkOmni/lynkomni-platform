@@ -124,7 +124,7 @@ class BackAndForwardEverywhere(unittest.TestCase):
             for st in ("today", "inv_record"):   # LynkInv's record: the credit note's amount and reason are plain typing
                 jump(pg, "owner-web", st)
                 pg.wait_for_timeout(60)
-            fields = [f for f in ("ofCreditWhy", "ofCreditAmt") if pg.locator(f"#{f}").count()]
+            fields = [f for f in ("ivCnWhy", "ivCnAmt") if pg.locator(f"#{f}").count()]
             self.assertTrue(fields, "a page with a typing field to try")
             fid = fields[0]
             before = pg.evaluate(PROBE)

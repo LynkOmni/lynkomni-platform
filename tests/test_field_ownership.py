@@ -31,7 +31,7 @@ class FieldOwnership(unittest.TestCase):
             self.assertFalse(imports(f) & {"saleslive", "acclive", "stocklive", "taxlive", "glcore"}, f"{f} reads money only through copies")
 
     def test_money_engines_never_bring_in_the_crm_engine(self):
-        for f in ("saleslive.ts", "acclive.ts", "stocklive.ts", "taxlive.ts", "cpqlive.ts", "signlive.ts", "salesview.ts"):
+        for f in ("saleslive.ts", "acclive.ts", "stocklive.ts", "taxlive.ts", "cpqlive.ts", "signlive.ts", "salesview.ts", "invlive.ts", "invview.ts"):
             self.assertNotIn("crmlive", imports(f), f"{f} never writes LynkCRM's records")
 
     def test_project_shows_deal_plans_as_copies(self):

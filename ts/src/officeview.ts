@@ -29,6 +29,7 @@ import { CRM_PAGES, CrmView } from "./crmview.js";
 import { SALES_PAGES, SalesView } from "./salesview.js";
 import { PIPE_PAGES, PipeView } from "./pipeview.js";
 import { CONTRACT_PAGES, ContractView } from "./contractview.js";
+import { INV_PAGES, InvView } from "./invview.js";
 import { GL_PAGES, GlView } from "./glview.js";
 import { cohorts, evaluate, freshness, goal, publicTable, whatIf } from "./stats.js";
 
@@ -48,7 +49,7 @@ export const OFFICE_PAGES: Record<OfficeService, readonly { id: string; slot: st
   lynkacc: [{ id: "acc_overview", slot: "overview" }, { id: "acc_record", slot: "list" }, { id: "acc_receivables", slot: "list" }, { id: "acc_bills", slot: "list" }, { id: "acc_claims", slot: "list" }, { id: "acc_bank", slot: "list" }, { id: "acc_journal", slot: "list" }, { id: "acc_drafts", slot: "list" }, { id: "acc_periods", slot: "reports" }, { id: "acc_recurring", slot: "list" }, { id: "acc_approvals", slot: "settings" }, { id: "acc_dashboard", slot: "overview" }, { id: "acc_banks", slot: "settings" }, { id: "acc_runs", slot: "reports" }, { id: "acc_adjust", slot: "list" }, { id: "acc_assets", slot: "list" }, { id: "acc_reconcile", slot: "reports" }, { id: "acc_reports", slot: "reports" },
     { id: "acc_close", slot: "reports" }, { id: "acc_group", slot: "reports" }, { id: "acc_tax", slot: "reports" }, { id: "acc_currency", slot: "reports" }, { id: "acc_stock", slot: "reports" }, { id: "acc_groups", slot: "reports" },
     { id: "acc_taxcodes", slot: "settings" }, { id: "acc_setup", slot: "settings" }, { id: "acc_entity", slot: "settings" }, { id: "ent_flows", slot: "settings" }, { id: "ent_roles", slot: "settings" }, { id: "ent_entities", slot: "settings" }, { id: "ent_movein", slot: "settings" }],
-  lynkinv: [{ id: "inv_overview", slot: "overview" }, { id: "inv_list", slot: "list" }, { id: "inv_new", slot: "list" }, { id: "so_orders", slot: "list" }, { id: "inv_documents", slot: "list" }, { id: "inv_credit", slot: "reports" }, { id: "so_credit", slot: "settings" }, { id: "so_cpq", slot: "settings" }, { id: "fl_contracts", slot: "list" }, { id: "inv_ways", slot: "settings" }, { id: "inv_einvoice", slot: "settings" }],
+  lynkinv: [{ id: "inv_overview", slot: "overview" }, { id: "inv_list", slot: "list" }, { id: "inv_new", slot: "list" }, { id: "inv_paid", slot: "list" }, { id: "inv_recurring", slot: "list" }, { id: "so_orders", slot: "list" }, { id: "inv_documents", slot: "list" }, { id: "inv_credit", slot: "reports" }, { id: "so_credit", slot: "settings" }, { id: "so_cpq", slot: "settings" }, { id: "fl_contracts", slot: "list" }, { id: "inv_ways", slot: "settings" }, { id: "inv_einvoice", slot: "settings" }],
   lynkcrm: [{ id: "crm_list", slot: "overview" }, { id: "crm_orgs", slot: "list" }, { id: "crm_contacts", slot: "list" }, { id: "crm_leads", slot: "list" }, { id: "crm_deals", slot: "list" }, { id: "crm_cases", slot: "list" }, { id: "crm_duplicates", slot: "list" }, { id: "crm_history", slot: "reports" }, { id: "crm_pipeline", slot: "reports" }, { id: "crm_routing", slot: "settings" }, { id: "crm_fields", slot: "settings" }, { id: "crm_teams", slot: "settings" }, { id: "so_cpq", slot: "settings" }, { id: "fl_contracts", slot: "list" }],
   lynkstat: [{ id: "stat_overview", slot: "overview" }, { id: "stat_measures", slot: "list" }, { id: "stat_whatif", slot: "list" }, { id: "stat_cohorts", slot: "reports" }, { id: "stat_public", slot: "settings" }],
 };
@@ -57,27 +58,18 @@ const OF_B = BOOKS as unknown as BooksRegister, OF_I = INVOICES as unknown as In
 const ofEsc = (s: string): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // ---- the sample business (labelled Sample on every page) -------------------------------------------------------------------------
-interface Inv { id: string; number: number; customer: string; total: number; paid: number; credited?: number; cash?: number; state: string; issued: string; due: string; lines: { name: string; qty: number; unit: number }[] }
 interface Person { id: string; name: string; email?: string; phone?: string; created: string; owner: string; team: string; tags: string[]; consent: boolean }
 
 export class OfficeView {
-  invoices: Inv[] = [
-    { id: "LOINV-1001", number: 1, customer: "c1", total: 250000, paid: 250000, state: "paid", issued: "2026-09-01", due: "2026-09-15", lines: [{ name: "of_sample_item_1", qty: 5000, unit: 50000 }] },
-    { id: "LOINV-1002", number: 2, customer: "c2", total: 320000, paid: 100000, state: "part_paid", issued: "2026-10-02", due: "2026-10-16", lines: [{ name: "of_sample_item_2", qty: 2000, unit: 160000 }] },
-    { id: "LOINV-1003", number: 3, customer: "c1", total: 180000, paid: 0, state: "overdue", issued: "2026-08-10", due: "2026-08-24", lines: [{ name: "of_sample_item_1", qty: 3600, unit: 50000 }] },
-    { id: "LOINV-1004", number: 4, customer: "c3", total: 70000, paid: 0, state: "issued", issued: "2026-11-15", due: "2026-11-29", lines: [{ name: "of_sample_item_3", qty: 1000, unit: 70000 }] },
-  ];
   people: Person[] = [
     { id: "LOCST-1001", name: "of_sample_customer_1", email: "amina@example.com", created: "2025-03-02", owner: "u-amina", team: "north", tags: ["of_tag_regular"], consent: true },
     { id: "LOCST-1002", name: "of_sample_customer_2", phone: "0788000222", created: "2025-07-19", owner: "u-jean", team: "south", tags: [], consent: false },
     { id: "LOCST-1003", name: "of_sample_customer_3", email: "office@example.org", created: "2026-01-11", owner: "u-amina", team: "north", tags: ["of_tag_organisation"], consent: true },
     { id: "LOCST-1004", name: "of_sample_customer_1", email: "AMINA@example.com ", created: "2026-10-30", owner: "u-jean", team: "south", tags: [], consent: false },
   ];
-  invFilter = "all"; query = "";
+  query = "";
   record = ""; tab = "details";
-  draft = { customer: "c1", name: "", qty: "", price: "" };
   measure = "(sales - cost_of_sales) * 100 / sales"; whatif = { price: "10", cost: "0", staff: "0" };
-  issuedNote = ""; cash = ""; cashNote = ""; crediting = false; credit = { amount: "", reason: "" }; creditNote = "";
   /** LynkAcc's working books and screens (ts/src/accview.ts): every LynkAcc figure comes from entries made there. */
   acc: AccView;
   /** LynkCRM's working customer master and screens (ts/src/crmview.ts); a customer's balance comes from LynkAcc's books. */
@@ -86,6 +78,8 @@ export class OfficeView {
   pipe: PipeView;
   /** Contracts (ts/src/contractview.ts on LynkFiles' engine), shown in LynkFiles, LynkCRM and LynkInv. */
   ct: ContractView;
+  /** LynkInv's working invoices (ts/src/invview.ts on ts/src/invlive.ts), linked to LynkAcc's books. */
+  inv: InvView;
   /** Order to cash (ts/src/salesview.ts): quotes to credit notes in LynkInv, stock in LynkStock, posting to the same books. */
   sales: SalesView;
   /** LynkAcc's enterprise core (ts/src/glview.ts): company, ledgers, dimensions, group chart, master records, the journal lifecycle and the audit chain. */
@@ -99,11 +93,13 @@ export class OfficeView {
     this.crm = new CrmView({ t: c.t, money: c.money, icon: c.icon, today: c.today, owedBy: (name) => this.acc.books.owedBy(name), sales: (name) => this.sales.sales.statusFor(name), ...(c.country ? { country: c.country } : {}) });
     this.pipe = new PipeView({ t: c.t, icon: c.icon, today: c.today, crm: () => this.crm.crm });
     this.ct = new ContractView({ t: c.t, icon: c.icon, today: c.today, chip: c.chip });
+    this.inv = new InvView({ t: c.t, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books });
+    this.sales.sales.numbers = this.inv.L;                                   // one numbering for every invoice, whichever way it is made
   }
   /** A page the office asks the host to open next (read once). */
   /** A page a LynkAcc dashboard figure or saved view asks to open. */
   private glJump: string | null = null;
-  takeJump(): string | null { const g = this.glJump; this.glJump = null; return g ?? this.acc.takeJump() ?? this.crm.takeJump() ?? this.pipe.takeJump() ?? this.sales.takeJump(); }
+  takeJump(): string | null { const g = this.glJump; this.glJump = null; return g ?? this.acc.takeJump() ?? this.crm.takeJump() ?? this.pipe.takeJump() ?? this.inv.takeJump() ?? this.sales.takeJump(); }
 
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private sample(): string { return `<p class="of-sample">${this.c.icon("ui-info")}<span>${ofEsc(this.t("of_sample_note"))}</span></p>`; }
@@ -114,18 +110,14 @@ export class OfficeView {
   browserNote(): string { return `<p class="note" role="note">${this.c.icon("ui-info")} ${ofEsc(this.t("of_works_in_browser"))}</p>`; }
 
   draw(s: OfficeService, page: string): string {
-    const body = this.record && s === "lynkinv" ? this.invoiceRecord() : "";
-    if (body) return body;
     if ((ACC_PAGES as readonly string[]).includes(page)) return this.acc.draw(page);
     if ((CRM_PAGES as readonly string[]).includes(page)) return this.crm.draw(page);
     if ((PIPE_PAGES as readonly string[]).includes(page)) return this.pipe.draw(page);
     if ((CONTRACT_PAGES as readonly string[]).includes(page)) return this.ct.draw(page);
+    if ((INV_PAGES as readonly string[]).includes(page)) return this.inv.draw(page);
     if ((SALES_PAGES as readonly string[]).includes(page)) return this.sales.draw(page);
     if ((GL_PAGES as readonly string[]).includes(page)) return this.gl.draw(page);
     switch (page) {
-      case "inv_overview": return this.invOverview();
-      case "inv_list": return this.invList();
-      case "inv_new": return this.invNew();
       case "acc_tax": return this.accTax();
       case "acc_currency": return this.accCurrency();
       case "acc_stock": return this.accStock();
@@ -136,7 +128,6 @@ export class OfficeView {
       case "ent_entities": return this.entEntities();
       case "ent_movein": return this.entMoveIn();
       case "inv_documents": return this.invDocuments();
-      case "inv_credit": return this.invCredit();
       case "inv_ways": return this.invWays();
       case "inv_einvoice": return this.invEInvoice();
       case "crm_cases": return this.crmCases();
@@ -219,14 +210,7 @@ export class OfficeView {
     const rows = docs.map((d) => { const ok = docAllowed(OF_I, d, null); return [ofEsc(this.t(`of_doc_${d}`)), `${this.c.chip(ok ? "confirmed" : "queued")} ${ofEsc(this.t(ok ? "of_doc_ready" : "of_doc_country"))}`]; });
     return `${this.head("inv_documents")}${this.rows(rows, ["of_col_document", "of_col_state"])}<p class="note">${ofEsc(this.t("of_documents_rule"))}</p>`;
   }
-  private invCredit(): string {
-    const open = this.invoices.filter((i) => i.total > i.paid).map((i) => ({ id: i.id, due: i.due, outstanding: i.total - i.paid }));
-    const ag = ageing(OF_I, open, this.c.today);
-    const cc = creditCheck(500000, 320000, 250000) as { warn: boolean; over_by: number };
-    const rem = open.map((o) => [ofEsc(o.id), this.m(o.outstanding), ofEsc(this.t(`of_reminder_${String(reminderDue(OF_I, o.due, this.c.today) ?? "none")}`))]);
-    return `${this.head("inv_credit")}${this.rows(OF_I.ageing.buckets.map((b) => [ofEsc(this.t(`of_bucket_${b.id}`)), this.m(ag.totals[b.id] ?? 0)]), ["of_col_bucket", "of_col_amount"])}
-      ${this.rows(rem, ["of_col_record", "of_col_amount", "of_col_reminder"])}<p class="of-why">${ofEsc(this.t(cc.warn ? "of_credit_warn" : "of_credit_ok", { over: this.c.money(cc.over_by) }))}</p><p class="note">${ofEsc(this.t("of_credit_rule"))}</p>`;
-  }
+
   private invWays(): string {
     const ins = instalments(OF_I, 300000, 3, this.c.today) as { date: string; amount: number }[];
     const st = stages(900000, [3000, 4000, 3000]);
@@ -260,70 +244,16 @@ export class OfficeView {
 
   // ---- LynkAcc -------------------------------------------------------------------------------------------------------------
   // ---- LynkInv -------------------------------------------------------------------------------------------------------------
-  private owed(v: Inv): number { return v.total - v.paid - (v.credited ?? 0); }
   /** A typed amount in whole minor units, read exactly (enterprise parseAmount; never a float); 0 when it is not an amount. */
-  private minor(text: string): number { const n = parseAmount(text, 2); return n !== null && n > 0 ? n : 0; }
-  private open(): { id: string; outstanding: number; due: string }[] { return this.invoices.filter((v) => this.owed(v) > 0).map((v) => ({ id: v.id, outstanding: this.owed(v), due: v.due })); }
-  private invOverview(): string {
-    const a = ageing(OF_I, this.open(), this.c.today);
-    const owed = this.open().reduce((s, v) => s + v.outstanding, 0);
-    return `<h1>${ofEsc(this.title("inv_overview"))}</h1>${this.sample()}<div class="cards"><div class="card"><span>${ofEsc(this.t("of_owed_to_you"))}</span><strong>${ofEsc(this.c.money(owed))}</strong></div>
-      <div class="card"><span>${ofEsc(this.t("of_fig_invoices_open"))}</span><strong>${this.open().length}</strong></div></div>
-      <h2>${ofEsc(this.t("of_ageing"))}</h2><table class="of-table"><tbody>${OF_I.ageing.buckets.map((b) => `<tr><td>${ofEsc(this.t(`of_age_${b.id}`))}</td><td class="of-num">${ofEsc(this.c.money(a.totals[b.id] ?? 0))}</td></tr>`).join("")}</tbody></table>
-      <button class="primary" data-act="of:go:inv_new">${ofEsc(this.t("of_page_inv_new"))}</button>`;
-  }
-  private invList(): string {
-    const chips = ["all", "unpaid", "overdue", "paid"].map((id) => ({ id, label: this.t(id === "paid" || id === "overdue" ? `of_state_${id}` : `of_filter_${id}`), on: this.invFilter === id }));
-    const shown = this.invoices.filter((v) => this.invFilter === "all" || (this.invFilter === "paid" ? v.state === "paid" : this.invFilter === "overdue" ? v.state === "overdue" : this.owed(v) > 0))
-      .filter((v) => !this.query || `${v.number} ${this.custName(v.customer)}`.toLowerCase().includes(this.query.toLowerCase()));
-    const rows = shown.map((v) => `<li><button class="link" data-act="of:inv:${v.id}">${ofEsc(this.t("of_invoice_no", { n: v.number }))}</button><span>${ofEsc(this.custName(v.customer))}</span><span class="of-num">${ofEsc(this.c.money(v.total))}</span><span>${ofEsc(this.t(`of_state_${v.state}`))}</span></li>`).join("");
-    return `<h1>${ofEsc(this.title("inv_list"))}</h1>${this.sample()}${listToolbarHtml(this.t, { query: this.query, hint: this.t("of_hint_invoice"), chips, act: "of:invfilter", inputId: "ofSearch" })}
-      ${rows ? `<ul class="rows">${rows}</ul>` : this.empty("of_no_invoices", "of_page_inv_new", "of:go:inv_new")}${this.issuedNote ? `<p class="note" role="status">${ofEsc(this.issuedNote)}</p>` : ""}`;
-  }
-  private custName(id: string): string { return this.t(`of_sample_customer_${id.slice(1)}`); }
-  private invoiceRecord(): string {
-    const v = this.invoices.find((x) => x.id === this.record); if (!v) return "";
-    const head = recordHeaderHtml(this.c.nav, this.t, { title: this.t("of_invoice_no", { n: v.number }), state: `<span class="of-tag">${ofEsc(this.t(`of_state_${v.state}`))}</span>`,
-      main: this.owed(v) > 0 && !this.crediting ? { label: this.t("of_credit_note"), act: "of:creditnote" } : undefined, current: this.tab, act: "of:tab" });
-    let body = "";
-    if (this.tab === "details") body = `<table class="of-table"><tbody>${v.lines.map((l) => `<tr><td>${ofEsc(this.t(l.name))}</td><td class="of-num">${ofEsc(this.t("of_qty", { n: l.qty / 1000 }))}</td><td class="of-num">${ofEsc(this.c.money(l.unit))}</td></tr>`).join("")}
-      <tr class="of-total"><td>${ofEsc(this.t("of_total"))}</td><td></td><td class="of-num">${ofEsc(this.c.money(v.total))}</td></tr><tr><td>${ofEsc(this.t("of_state_paid"))}</td><td></td><td class="of-num">${ofEsc(this.c.money(v.paid))}</td></tr>${v.credited ? `<tr><td>${ofEsc(this.t("of_state_credited"))}</td><td></td><td class="of-num">${ofEsc(this.c.money(v.credited))}</td></tr>` : ""}<tr class="of-total"><td>${ofEsc(this.t("of_still_owed"))}</td><td></td><td class="of-num">${ofEsc(this.c.money(this.owed(v)))}</td></tr></tbody></table>
-      <p class="note">${ofEsc(this.t("of_never_changes"))}</p>${this.crediting ? this.creditForm(v) : ""}${this.creditNote ? `<p class="note" role="status">${ofEsc(this.creditNote)}</p>` : ""}${this.owed(v) > 0 && !this.crediting ? this.cashForm() : ""}${this.cashNote}`;
-    else if (this.tab === "activity") body = `<ul class="rows"><li><span>${ofEsc(this.t("of_act_issued", { date: v.issued }))}</span></li>${v.paid ? `<li><span>${ofEsc(this.t("of_act_paid", { amount: this.c.money(v.paid) }))}</span>${this.c.chip("confirmed")}</li>` : ""}${(v.cash ?? 0) > 0 ? `<li><span>${ofEsc(this.t("of_act_cash", { amount: this.c.money(v.cash ?? 0) }))}</span>${this.c.chip("queued")}</li>` : ""}</ul>`;
-    else if (this.tab === "files") body = this.empty("of_no_files", "of_back_to_list", "of:back");
-    else body = `<ul class="rows"><li><span>${ofEsc(this.custName(v.customer))}</span><button class="link" data-act="of:back">${ofEsc(this.t("of_back_to_list"))}</button></li></ul>`;
-    return `${head}${body}`;
-  }
+
+
+
   /** Cash everywhere it applies (catalog/cash.v1.json invoice_in_person): the business records cash paid in person against the invoice.
    *  It needs no provider and no network, is never blocked, and joins the till's expected cash as PaymentRecorded cash_received;
    *  more than is owed becomes the customer's credit balance (account 2510), never income. */
-  private cashForm(): string {
-    return `<div class="of-form"><h2>${ofEsc(this.t("of_cash_received"))}</h2><p class="note">${ofEsc(this.t("of_cash_rule"))}</p>
-      <label class="of-field" for="ofCashAmt"><span>${ofEsc(this.t("of_cash_amount"))}</span><input id="ofCashAmt" data-in="of:cash:amount" inputmode="decimal" autocomplete="off" value="${ofEsc(this.cash)}" placeholder="${ofEsc(this.t("of_grid_eg", { x: this.t("of_hint_price") }))}"></label>
-      ${saveBarHtml({ label: this.t("of_record_cash"), act: "of:docash", disabled: this.minor(this.cash) <= 0 })}</div>`;
-  }
-  private creditForm(v: Inv): string {
-    const amount = this.minor(this.credit.amount), too = amount > this.owed(v);
-    return `<div class="of-form"><h2>${ofEsc(this.t("of_credit_note"))}</h2>
-      <label class="of-field" for="ofCreditAmt"><span>${ofEsc(this.t("of_credit_amount"))}</span><input id="ofCreditAmt" data-in="of:credit:amount" inputmode="decimal" autocomplete="off" value="${ofEsc(this.credit.amount)}" placeholder="${ofEsc(this.t("of_grid_eg", { x: this.t("of_hint_price") }))}"></label>
-      <label class="of-field" for="ofCreditWhy"><span>${ofEsc(this.t("of_credit_reason"))}</span><input id="ofCreditWhy" data-in="of:credit:reason" autocomplete="off" value="${ofEsc(this.credit.reason)}" placeholder="${ofEsc(this.t("of_grid_eg", { x: this.t("of_hint_reason") }))}"></label>
-      ${too ? noticeHtml(this.t, { level: "error", text: this.t("of_credit_too_much"), field: "ofCreditAmt", fix: { label: this.t("fd_go_to", { field: this.t("of_credit_amount") }), focus: "ofCreditAmt" } }) : ""}
-      ${saveBarHtml({ label: this.t("of_issue_credit_note"), act: "of:docredit", disabled: amount <= 0 || too || !this.credit.reason.trim(), secondary: { label: this.t("of_cancel"), act: "of:creditcancel" } })}</div>`;
-  }
-  private invNew(): string {
-    const qty = Math.round(Number(this.draft.qty || "0") * 1000), unit = Math.round(Number(this.draft.price || "0") * 100);
-    const lines = qty > 0 && unit > 0 ? [{ qty, unit_minor: unit }] : [];
-    const tot = lines.length ? totals(lines, this.c.taxBp() ? [{ kind: "sales", rate_bp: this.c.taxBp() }] : []) : null;
-    const waits = tot ? needsApproval(OF_I, tot.total, 500000, this.c.user, []) : false;
-    const field = (id: string, label: string, hint: string, value: string, mode: string): string =>
-      `<label class="of-field" for="${id}"><span>${ofEsc(this.t(label))}</span><input id="${id}" data-in="of:draft:${id}" inputmode="${mode}" autocomplete="off" value="${ofEsc(value)}" placeholder="${ofEsc(this.t("of_grid_eg", { x: this.t(hint) }))}"></label>`;
-    return `<h1>${ofEsc(this.title("inv_new"))}</h1>${this.sample()}
-      <label class="of-field" for="ofCustomer"><span>${ofEsc(this.t("of_customer"))}</span><select id="ofCustomer" data-in="of:draft:customer">${["c1", "c2", "c3"].map((c) => `<option value="${c}"${c === this.draft.customer ? " selected" : ""}>${ofEsc(this.custName(c))}</option>`).join("")}</select></label>
-      ${field("ofItem", "of_item", "of_hint_item", this.draft.name, "text")}${field("ofQty", "of_quantity", "of_hint_qty", this.draft.qty, "decimal")}${field("ofPrice", "of_price", "of_hint_price", this.draft.price, "decimal")}
-      ${tot ? `<table class="of-table"><tbody><tr><td>${ofEsc(this.t("of_net"))}</td><td class="of-num">${ofEsc(this.c.money(tot.net))}</td></tr><tr><td>${ofEsc(this.t("of_tax"))}</td><td class="of-num">${ofEsc(this.c.money(tot.total - tot.net))}</td></tr><tr class="of-total"><td>${ofEsc(this.t("of_total"))}</td><td class="of-num">${ofEsc(this.c.money(tot.total))}</td></tr></tbody></table>` : `<p class="note">${ofEsc(this.t("of_add_a_line"))}</p>`}
-      ${waits ? noticeHtml(this.t, { level: "info", text: this.t("of_waits_for_approval") }) : ""}<p class="note">${ofEsc(this.t("of_pay_link_note"))}</p>
-      ${saveBarHtml({ label: this.t(waits ? "of_send_for_approval" : "of_issue"), act: "of:issue", disabled: !tot || !this.draft.name.trim(), secondary: { label: this.t("of_cancel"), act: "of:go:inv_list" } })}`;
-  }
+
+
+
 
   // ---- LynkCRM -------------------------------------------------------------------------------------------------------------
 
@@ -331,8 +261,8 @@ export class OfficeView {
   // ---- LynkStat ------------------------------------------------------------------------------------------------------------
   private figures(): Record<string, number> {
     const st = this.acc.books.report();                                   // LynkStat reads LynkAcc's own books
-    return { sales: st.income, cost_of_sales: st.cost_of_sales, expenses: st.expenses, refunds: 0, orders: this.invoices.length, customers: this.people.length,
-      invoices_paid: this.invoices.filter((v) => v.state === "paid").length, invoices_open: this.open().length };
+    return { sales: st.income, cost_of_sales: st.cost_of_sales, expenses: st.expenses, refunds: 0, orders: this.inv.L.invoices.filter((v) => v.kind === "invoice" && v.no).length, customers: this.people.length,
+      invoices_paid: this.inv.L.invoices.filter((v) => v.state === "paid").length, invoices_open: this.inv.L.invoices.filter((v) => v.kind === "invoice" && v.no && this.inv.L.open(v) > 0 && !["written_off", "void"].includes(v.state)).length };
   }
   private statOverview(): string {
     const f = this.figures(), fr = freshness(STATS, 600, 603, "live", ["till_1", "till_2", "web"], ["till_1", "web"]);
@@ -376,45 +306,20 @@ export class OfficeView {
   /** Handles "of:..." acts; returns false for anything else so the host can act on it. */
   act(a: string): boolean {
     if (!a.startsWith("of:")) return false;
-    if (this.acc.act(a) || this.crm.act(a) || this.pipe.act(a) || this.ct.act(a) || this.sales.act(a) || this.gl.act(a)) return true;
+    if (this.acc.act(a) || this.crm.act(a) || this.pipe.act(a) || this.ct.act(a) || this.inv.act(a) || this.sales.act(a) || this.gl.act(a)) return true;
     const [, k = "", v = "", w = ""] = a.split(":");
-    if (k === "invfilter") this.invFilter = v;
-    else if (k === "inv") { this.record = v; this.tab = "details"; this.crediting = false; this.creditNote = ""; this.cash = ""; this.cashNote = ""; }
-    else if (k === "tab") this.tab = v === "more" ? "details" : v;
-    else if (k === "back") this.record = "";
-    else if (k === "creditnote") { this.tab = "details"; this.crediting = true; this.creditNote = ""; }
-    else if (k === "docash") {
-      const v = this.invoices.find((x) => x.id === this.record), amount = this.minor(this.cash);
-      if (v && amount > 0) {                                                       // cash is never blocked; anything over what is owed is the customer's credit
-        const owed = this.owed(v), applied = Math.min(amount, owed), extra = amount - applied;
-        v.paid += applied; v.cash = (v.cash ?? 0) + amount; v.state = this.owed(v) === 0 ? "paid" : "part_paid";
-        this.cashNote = `<p class="note" role="status">${this.c.chip("queued")} ${ofEsc(this.t("of_cash_recorded", { amount: this.c.money(amount) }))}</p>${extra ? `<p class="note">${ofEsc(this.t("of_cash_extra", { amount: this.c.money(extra) }))}</p>` : ""}`;
-        this.cash = "";
-      }
-    }
-    else if (k === "creditcancel") { this.crediting = false; this.credit = { amount: "", reason: "" }; }
-    else if (k === "docredit") {
-      const v = this.invoices.find((x) => x.id === this.record), amount = this.minor(this.credit.amount);
-      if (v && amount > 0 && amount <= this.owed(v) && this.credit.reason.trim()) {        // never more than is still owed, always with a reason
-        v.credited = (v.credited ?? 0) + amount; if (this.owed(v) === 0) v.state = v.paid ? "paid" : "credited";
-        this.creditNote = this.t("of_credited_note", { amount: this.c.money(amount) }); this.crediting = false; this.credit = { amount: "", reason: "" };
-      }
-    }
-    else if (k === "issue") { this.issuedNote = this.t("of_issued_note"); this.draft = { customer: "c1", name: "", qty: "", price: "" }; this.record = ""; }
+    if (k === "tab") this.tab = v === "more" ? "details" : v;
     else if (k === "addfig" && (STATS.measures.figures as readonly string[]).includes(v)) this.measure = `${this.measure.trimEnd()} ${v}`.trim();   // a figure's code goes into the formula
     return true;
   }
   /** Typing in an office field; returns true when it was one. */
   input(key: string, value: string): boolean {
     if (!key.startsWith("of:")) return false;
-    if (this.acc.input(key, value) || this.crm.input(key, value) || this.pipe.input(key, value) || this.ct.input(key, value) || this.sales.input(key, value) || this.gl.input(key, value)) return true;
+    if (this.acc.input(key, value) || this.crm.input(key, value) || this.pipe.input(key, value) || this.ct.input(key, value) || this.inv.input(key, value) || this.sales.input(key, value) || this.gl.input(key, value)) return true;
     const [, k = "", f = ""] = key.split(":");
     if (k === "entity") { this.entityKind = value; return true; }
     if (k === "measure") this.measure = value;
     else if (k === "whatif") (this.whatif as Record<string, string>)[f] = value;
-    else if (k === "credit") (this.credit as Record<string, string>)[f] = value;
-    else if (k === "cash") this.cash = value;
-    else if (k === "draft") { const map: Record<string, keyof OfficeView["draft"]> = { ofItem: "name", ofQty: "qty", ofPrice: "price", customer: "customer" }; const m = map[f]; if (m) this.draft[m] = value; }
     return true;
   }
   search(q: string): void { this.query = q; this.crm.query = q; }

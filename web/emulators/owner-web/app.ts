@@ -23,6 +23,7 @@ import type { BarLook } from "../../../ts/src/appshell.js";
 import { NAV } from "../../../ts/src/navigation.generated.js";
 import { OFFICE_PATHS, OFFICE_SERVICES, OfficeView } from "../../../ts/src/officeview.js";
 import type { OfficeService } from "../../../ts/src/officeview.js";
+import type { InvView } from "../../../ts/src/invview.js";
 import { WORK_PATHS, WORK_SERVICES, WorkView } from "../../../ts/src/workview.js";
 import type { WorkService } from "../../../ts/src/workview.js";
 import { watchNames, namePair } from "../../../ts/src/names.js";
@@ -296,7 +297,7 @@ function panel(): void {
     if (svc) { S.place = svc; S.office = k; draw(); return; }
     const wsv = WORK_SERVICES.find((x) => WV.pages(x).some((p) => p.id === k));
     if (wsv) { S.place = wsv; S.office = k; draw(); return; }
-    if (k === "inv_record") { S.place = "lynkinv"; S.office = "inv_list"; OV.act("of:inv:LOINV-1002"); OV.act("of:creditnote"); draw(); return; }
+    if (k === "inv_record") { S.place = "lynkinv"; S.office = "inv_list"; OV.act("of:iv:sample"); OV.takeJump(); const IV: InvView = OV.inv, first = IV.L.invoices[0]; if (first) OV.act(`of:iv:open:${first.id}`); draw(); return; }   // the sample invoice's own page, so every check visits it
     if (k === "acc_send") { S.place = "lynkacc"; S.office = "acc_reconcile"; OV.act("of:acc:sendopen:acc_reconcile"); OV.act("of:acc:sendway:chat"); draw(); return; }   // the send panel open, so every check visits it
     if (k === "crm_lead" || k === "crm_deal") { S.place = "lynkcrm"; S.office = k === "crm_lead" ? "crm_leads" : "crm_deals"; OV.act("of:pl:sample"); OV.takeJump(); if (k === "crm_deal") OV.act(`of:pl:deal:${OV.pipe.deals.deal(1)!.id}`); draw(); return; }   // sample leads and the deal room, so every check visits them
     if (k === "fl_contract") { S.place = "lynkfiles"; S.office = "fl_contracts"; OV.act("of:ct:sample"); OV.act("of:ct:open:1"); draw(); return; }   // the sample contract's room, so every check visits it
