@@ -191,7 +191,7 @@ test("closing waits for every step and a second person; merging keeps the oldest
   assert.equal(v.crm.crm.account(v.crm.crm.merges[0]!.keep)!.created <= v.crm.crm.accounts.find((a) => a.id === v.crm.crm.merges[0]!.gone[0])!.created, true, "the oldest is kept");
   v.act(`of:crm:undo:${v.crm.crm.merges[0]!.n}`);
   assert.equal(v.crm.crm.merges[0]!.undone, true);
-  v.act("of:pl:sample"); v.act("of:pl:deal:1");
+  v.act("of:pl:sample"); v.act(`of:pl:deal:${v.pipe.deals.deal(1)!.id}`);
   for (const q of ["Pain confirmed", "Budget owner named", "Decision process mapped", "Technical win", "Legal review done"]) v.act(`of:pl:ask:${encodeURIComponent(q)}`);
   v.input("of:pl:f:c_outcome", "won"); v.input("of:pl:f:c_reason", "price"); v.act("of:pl:close");
   assert.equal(v.pipe.deals.deal(1)!.stage, "won");

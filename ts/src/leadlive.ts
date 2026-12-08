@@ -9,7 +9,7 @@
  *  LynkAssist's suggestions, worked out by a versioned model with their working, and routing never reads them. Converting makes or
  *  joins one account and one contact and carries source, campaign, consent and activities across. LynkGrow captures through the
  *  same engine (one engine, many doors). Leads have no public id: people see each lead's sequential number. */
-import { LiveCRM } from "./crmlive.js";
+import { LiveCRM, crmPublicId } from "./crmlive.js";
 import type { Result } from "./crmlive.js";
 import { normalise } from "./crm.js";
 import { CRM } from "./crm.generated.js";
@@ -30,6 +30,8 @@ export interface Touch { source: string; campaign: string; partner: string; at: 
 export interface Score { version: number; score: number; working: { signal: string; points: number }[]; suggestion: true; at: string }
 export interface LeadStep { at: string; who: string; kind: string; to?: string; rule?: string; why?: string }
 export interface Lead {
+  /** The public id (LOLEAD-), the lead's address; n is only its place in the list. */
+  id: string;
   n: number; name: string; company: string; email: string; phone: string; country: string; territory: string; language: string; product: string; segment: string;
   priority: string; touches: Touch[]; consents: { channel: string; given: boolean; at: string }[]; signals: string[]; activities: { at: string; who: string; text: string }[];
   state: string; owner: string | null; rule: string | null; at: string; due: string | null; answered: string | null; late?: { minutes: number; to: string; at: string };
@@ -55,6 +57,9 @@ export class LiveLeads {
     this.models = [{ version: 1, signals: { ...REG.lead_score.signals }, by: "", at: "" }];
   }
   lead = (n: number): Lead | undefined => this.leads.find((l) => l.n === n);
+  /** A lead opened by its address (its LOLEAD- public id). */
+  byId = (id: string): Lead | undefined => this.leads.find((l) => l.id === id);
+  private ids = new Set<string>();
   private open = (l: Lead): boolean => l.state === "new" || l.state === "assigned" || l.state === "working";
   /** Open leads a person holds (for capacity and fewest open). */
   load = (who: string): number => this.leads.filter((l) => this.open(l) && l.owner === who).length;
@@ -134,7 +139,7 @@ export class LiveLeads {
       return { ok: true, id: String(same.n), joined: true };
     }
     const s = this.shape(i), c = this.crm.contactFor(i.email ?? "", i.phone ?? "");
-    const l: Lead = { n: this.leads.length + 1, name: (i.name ?? "").trim(), company: (i.company ?? "").trim(), email: (i.email ?? "").trim(), phone: (i.phone ?? "").trim(), ...s,
+    const l: Lead = { id: crmPublicId("LEAD", this.ids), n: this.leads.length + 1, name: (i.name ?? "").trim(), company: (i.company ?? "").trim(), email: (i.email ?? "").trim(), phone: (i.phone ?? "").trim(), ...s,
       priority: i.priority ?? "normal", touches: [touch], consents, signals: [...(i.signals ?? [])], activities: i.note?.trim() ? [{ at, who, text: i.note.trim() }] : [],
       state: "new", owner: null, rule: null, at, due: null, answered: null, history: [], scores: [], contact: c?.id ?? null };
     this.leads.push(l);

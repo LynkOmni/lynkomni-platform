@@ -7,7 +7,7 @@
  *  and reason. A won or lost deal names its reason (and the competitor when it was lost to one) and keeps a review; competitors keep
  *  their record of wins and losses. The plan is shown in LynkProj only as frozen copies (plans()). Deals have no public id; people
  *  see each deal's sequential number and name. Amounts are whole minor units. */
-import { LiveCRM } from "./crmlive.js";
+import { LiveCRM, crmPublicId } from "./crmlive.js";
 import type { Result } from "./crmlive.js";
 import { forecast, normalise } from "./crm.js";
 import type { CrmRegister } from "./crm.js";
@@ -28,6 +28,8 @@ export interface PlanStep { n: number; side: string; text: string; due: string; 
 export interface Slip { from: string; to: string; days: number; reason: string; by: string; at: string }
 export interface Review { outcome: "won" | "lost"; reason: string; competitor: string; note: string; by: string; at: string }
 export interface Deal {
+  /** The public id (LODEAL-), the deal's address; n is only its place in the list. */
+  id: string;
   n: number; name: string; account: string; pipeline: string; stage: string; amount: number; currency: string; close: string; owner: string;
   team: { who: string; role: string }[]; committee: Stakeholder[]; plan: PlanStep[]; docs: string[]; answers: Record<string, { by: string; at: string }>;
   competitors: string[]; slips: Slip[]; reviews: Review[]; history: { at: string; who: string; kind: string; from?: string; to?: string }[]; source: string;
@@ -44,6 +46,9 @@ export class LiveDeals {
   constructor(public crm: LiveCRM, public people: readonly DealPerson[]) {}
   private today = (): string => this.crm.today();
   deal = (n: number): Deal | undefined => this.deals.find((d) => d.n === n);
+  /** A deal opened by its address (its LODEAL- public id). */
+  byId = (id: string): Deal | undefined => this.deals.find((d) => d.id === id);
+  private ids = new Set<string>();
   private person = (id: string): DealPerson | undefined => this.people.find((p) => p.id === id);
   private step(d: Deal, who: string, kind: string, extra: { from?: string; to?: string } = {}): void { d.history.push({ at: this.today(), who, kind, ...extra }); this.crm.record(who, `deal_${kind}`, d.account, { ...extra }); }
 
@@ -88,7 +93,7 @@ export class LiveDeals {
     if (!dlDayOk(o.close)) return { ok: false, why: "dl_why_date" };
     const owner = o.owner ?? who;
     if (!this.person(owner)) return { ok: false, why: "dl_why_person" };
-    const d: Deal = { n: this.deals.length + 1, name: o.name.trim(), account: o.account, pipeline: o.pipeline, stage: "new", amount: o.amount, currency: o.currency, close: o.close, owner,
+    const d: Deal = { id: crmPublicId("DEAL", this.ids), n: this.deals.length + 1, name: o.name.trim(), account: o.account, pipeline: o.pipeline, stage: "new", amount: o.amount, currency: o.currency, close: o.close, owner,
       team: [{ who: owner, role: "owner" }], committee: [], plan: [], docs: [], answers: {}, competitors: [], slips: [], reviews: [], history: [], source: o.source ?? "" };
     this.deals.push(d); this.step(d, who, "opened", { to: "new" });
     return { ok: true, id: String(d.n) };

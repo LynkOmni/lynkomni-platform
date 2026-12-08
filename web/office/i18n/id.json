@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "53d93c19d8b4fc76fcf4883b7ab03fed7973e7e8547efb4bd66ca2256837ffd4",
+ "source_sha256": "a484916f0fc112dddd344621c4c992c11aab74d705ff249430720fd337fb1e3d",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -2403,7 +2403,6 @@
   "pl_hint_review": "Mereka memilih kami karena dukungannya",
   "pl_hint_rule": "Jepang",
   "pl_hint_step": "Tinjauan keamanan",
-  "pl_lead_n": "Prospek {n}",
   "pl_leads": "Prospek Anda",
   "pl_leads_empty": "Belum ada prospek.",
   "pl_leads_how": "Setiap prospek menyimpan asalnya dan apa yang disetujui orangnya. Setiap prospek pergi ke satu orang menurut aturan Anda, dan jawaban yang terlambat pindah ke manajer aturan.",

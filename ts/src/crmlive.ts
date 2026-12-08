@@ -10,6 +10,15 @@ import { CRM } from "./crm.generated.js";
 import { format, luhnDigit } from "./idformat.js";
 import { randomBelow } from "./emulator.js";
 
+/** A random public id of a LynkCRM record type from the id registry (LOCST-, LOLEAD-, LODEAL-): random digits with the check
+ *  digit, never sequential and never reused; a clash with one already given is drawn again. */
+export function crmPublicId(code: "CST" | "LEAD" | "DEAL", used: Set<string>): string {
+  for (;;) {
+    const p11 = String(randomBelow(100000)).padStart(5, "0") + String(randomBelow(1000000)).padStart(6, "0");
+    const id = format(code, p11 + luhnDigit(p11));
+    if (!used.has(id)) { used.add(id); return id; }
+  }
+}
 export const UNDO_DAYS = (CRM as unknown as { duplicates: { undo_days: number } }).duplicates.undo_days;
 
 export type CrmRole = "owner" | "manager" | "staff";
@@ -61,13 +70,7 @@ export class LiveCRM {
 
   // ---- ids, people, the trail ----------------------------------------------------------------------------------------------
   /** A random LOCST- customer reference (the id standard: random, check digit, never reused); a clash is drawn again. */
-  private nextId(): string {
-    for (;;) {
-      const p11 = String(randomBelow(100000)).padStart(5, "0") + String(randomBelow(1000000)).padStart(6, "0");
-      const id = format("CST", p11 + luhnDigit(p11));
-      if (!this.used.has(id)) { this.used.add(id); return id; }
-    }
-  }
+  private nextId(): string { return crmPublicId("CST", this.used); }
   private role(who: string): string | null { return this.people.find((p) => p.id === who)?.role ?? null; }
   private mayMerge(who: string): boolean { const r = this.role(who); return r === "owner" || r === "manager"; }
   private note(who: string, kind: string, rec: string, extra: Partial<CrmEvent> = {}): void {

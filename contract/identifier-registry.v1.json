@@ -381,6 +381,20 @@
    "name": "Task",
    "purpose": "One task in a LynkProj project, opened by its own address (SIX SERVICES UPDATE 69.4; added in build section 4B)",
    "origin": "approved addition"
+  },
+  {
+   "code": "LEAD",
+   "prefix": "LOLEAD-",
+   "name": "Lead",
+   "purpose": "One lead in LynkCRM, captured from any channel and opened by its own address until it is converted or set aside (owner 2026-12-08, enterprise step 3)",
+   "origin": "approved addition"
+  },
+  {
+   "code": "DEAL",
+   "prefix": "LODEAL-",
+   "name": "Deal",
+   "purpose": "One deal in a LynkCRM pipeline, opened by its own address (owner 2026-12-08, enterprise step 3)",
+   "origin": "approved addition"
   }
  ]
 }

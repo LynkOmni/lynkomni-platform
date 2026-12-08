@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "53d93c19d8b4fc76fcf4883b7ab03fed7973e7e8547efb4bd66ca2256837ffd4",
+ "source_sha256": "a484916f0fc112dddd344621c4c992c11aab74d705ff249430720fd337fb1e3d",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -2403,7 +2403,6 @@
   "pl_hint_review": "Ils nous ont choisis pour le service",
   "pl_hint_rule": "Japon",
   "pl_hint_step": "Revue de sécurité",
-  "pl_lead_n": "Prospect {n}",
   "pl_leads": "Vos prospects",
   "pl_leads_empty": "Pas encore de prospects.",
   "pl_leads_how": "Chaque prospect garde sa provenance et ce que la personne a accepté. Chacun va à une personne selon vos règles, et une réponse tardive passe au responsable de la règle.",

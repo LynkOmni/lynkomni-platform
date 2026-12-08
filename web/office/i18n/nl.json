@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "53d93c19d8b4fc76fcf4883b7ab03fed7973e7e8547efb4bd66ca2256837ffd4",
+ "source_sha256": "a484916f0fc112dddd344621c4c992c11aab74d705ff249430720fd337fb1e3d",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als je nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -2403,7 +2403,6 @@
   "pl_hint_review": "Ze kozen ons om de service",
   "pl_hint_rule": "Japan",
   "pl_hint_step": "Veiligheidscontrole",
-  "pl_lead_n": "Lead {n}",
   "pl_leads": "Uw leads",
   "pl_leads_empty": "Nog geen leads.",
   "pl_leads_how": "Elke lead houdt zijn herkomst en wat de persoon toestond. Elke lead gaat volgens uw regels naar één persoon, en een laat antwoord gaat naar de leidinggevende van de regel.",

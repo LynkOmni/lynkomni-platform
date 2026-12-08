@@ -139,6 +139,22 @@
    "side": "internal"
   },
   {
+   "address": "/crm/deals",
+   "side": "internal"
+  },
+  {
+   "address": "/crm/deals/{LODEAL}",
+   "side": "internal"
+  },
+  {
+   "address": "/crm/leads",
+   "side": "internal"
+  },
+  {
+   "address": "/crm/leads/{LOLEAD}",
+   "side": "internal"
+  },
+  {
    "address": "/crm/repairs",
    "side": "internal"
   },
@@ -1355,6 +1371,22 @@
   {
    "path": "/crm",
    "kind": "mirrored"
+  },
+  {
+   "path": "/crm/deals",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/crm/deals/{LODEAL}",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/crm/leads",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/crm/leads/{LOLEAD}",
+   "kind": "workspace_only"
   },
   {
    "path": "/crm/repairs",
