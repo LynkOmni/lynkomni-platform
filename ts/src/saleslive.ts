@@ -9,19 +9,24 @@ import { mulDiv } from "./books.js";
 import type { LiveBooks } from "./acclive.js";
 import type { LiveStock } from "./stocklive.js";
 import type { TaxBook, TaxedLine, Party } from "./taxlive.js";
+import type { LiveCPQ } from "./cpqlive.js";
+import type { LiveSign, SignLevel } from "./signlive.js";
+import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
 export interface SalesPerson { id: string; role: string }
 export interface Res { ok: boolean; why?: string; id?: string }
 export interface Profile { name: string; limit: number; terms: number; billTo: string; shipTo: string; payer: string; hold: boolean; country: string; business: boolean; taxNumber: string }
 export interface PriceItem { sku: string; price: number; taxCode: string; goods: boolean; wh: string }
-export interface QLine { sku: string; qty: number; price: number; discBp: number }
-export interface Quote { no: string; version: number; customer: string; lines: QLine[]; orderDiscBp: number; state: typeof O2C.quote.states[number]; by: string; approvals: string[]; prev: string | null; day: string; validUntil: string; order: string | null }
+export interface QLine { sku: string; qty: number; price: number; discBp: number; bundle?: string; book?: string }
+export interface Quote { no: string; version: number; customer: string; lines: QLine[]; orderDiscBp: number; state: typeof O2C.quote.states[number]; by: string; approvals: string[]; prev: string | null; day: string; validUntil: string; order: string | null; sign?: string | null }
 export interface OLine extends QLine { holdId: string; delivered: number; invoiced: number }
 export interface Order { no: string; quote: string | null; customer: string; lines: OLine[]; orderDiscBp: number; state: typeof O2C.order.states[number]; by: string; day: string; holdWhy: string[]; release: { who: string; why: string } | null }
 export interface Delivery { no: string; order: string; day: string; lines: { line: number; qty: number; cost: number }[] }
 export interface InvLine { line: number; sku: string; qty: number; net: number; parts: TaxedLine[]; delivery: string }
 export interface Invoice { no: string; order: string; customer: string; day: string; due: string; lines: InvLine[]; net: number; tax: number; total: number; entry: string }
 export interface Return { no: string; invoice: string; day: string; lines: { line: number; qty: number; condition: "good" | "damaged"; reason: string }[]; credit: string; net: number; tax: number }
+/** What LynkCRM shows of a customer's sales: copies read through LynkInv and LynkAcc, never the records themselves (INT-001). */
+export interface SalesStatus { quotes: { no: string; state: string; net: number; signature: string }[]; orders: { no: string; state: string }[]; invoices: { no: string; total: number; open: number; due: string }[] }
 export interface TrailStep { kind: "quote" | "order" | "delivery" | "invoice" | "return" | "credit_note"; no: string; from: string | null; day: string; who: string }
 
 const dayAdd = (d: string, n: number): string => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
@@ -35,6 +40,8 @@ export class LiveSales {
   profiles: Profile[] = []; prices: PriceItem[] = []; quotes: Quote[] = []; orders: Order[] = []; deliveries: Delivery[] = [];
   invoices: Invoice[] = []; returns: Return[] = []; trail: TrailStep[] = [];
   seller: Party = { country: "", business: true };
+  /** LynkCRM's configure, price and quote engine and LynkFiles' signing engine, used through their own engines (one engine, many doors). */
+  cpq: LiveCPQ | null = null; signer: LiveSign | null = null;
   private series: Record<string, number> = { Q: 1000, SO: 1000, DN: 1000, INV: 1000, RMA: 1000, CN: 1000 };
   constructor(public people: readonly SalesPerson[], private books: LiveBooks, private stock: LiveStock, private tax: TaxBook, private today: () => string) {}
   private next(s: string): string { this.series[s] = (this.series[s] ?? 1000) + 1; return `${s}-${this.series[s]}`; }
@@ -81,9 +88,9 @@ export class LiveSales {
   }
 
   // ---- quotes (SD-002) -------------------------------------------------------------------------------------------------------
-  quote(o: { customer: string; lines: { sku: string; qty: number; price?: number; discBp?: number }[]; orderDiscBp?: number; by: string }): Res {
+  quote(o: { customer: string; lines: { sku: string; qty: number; price?: number; discBp?: number; bundle?: string }[]; orderDiscBp?: number; by: string }): Res {
     if (!this.profile(o.customer)) return { ok: false, why: "so_why_customer" };
-    const lines = o.lines.map((l) => ({ sku: l.sku, qty: l.qty, price: l.price ?? this.price(l.sku)?.price ?? -1, discBp: l.discBp ?? 0 }));
+    const lines: QLine[] = o.lines.map((l) => { const from = this.cpq?.priceFor(o.customer, l.sku, this.today()); return { sku: l.sku, qty: l.qty, price: l.price ?? from?.price ?? this.price(l.sku)?.price ?? -1, discBp: l.discBp ?? 0, ...(l.bundle ? { bundle: l.bundle } : {}), ...(from?.book ? { book: from.book } : {}) }; });
     const why = this.linesProblem(lines, o.orderDiscBp ?? 0);
     if (why) return { ok: false, why };
     const no = this.next("Q"), day = this.today();
@@ -117,13 +124,40 @@ export class LiveSales {
     if (!q || (q.state !== "approved" && !(q.state === "draft" && !this.needs(q)))) return { ok: false, why: q && q.state === "in_review" ? "so_why_not_approved" : "so_why_state" };
     return this.move(q, "issued") ? { ok: true, id: no } : { ok: false, why: "so_why_state" };
   }
+  /** A quote of one or more bundles configured in LynkCRM's engine (each with the optional parts chosen and how many), with any
+   *  other lines; a choice that breaks a bundle's rule is refused with that rule. */
+  quoteBundles(o: { customer: string; bundles: { id: string; chosen: string[]; count: number }[]; lines?: { sku: string; qty: number; discBp?: number }[]; orderDiscBp?: number; by: string }): Res & { rule?: unknown } {
+    if (!this.cpq) return { ok: false, why: "cpq_why_bundle" };
+    if (!this.profile(o.customer)) return { ok: false, why: "so_why_customer" };
+    const lines: { sku: string; qty: number; price: number; discBp: number; bundle: string }[] = [];
+    for (const b of o.bundles) {
+      const c = this.cpq.configure(b.id, b.chosen, b.count, o.customer, this.today());
+      if (c.why) return { ok: false, why: c.why, ...(c.rule ? { rule: c.rule } : {}) };
+      lines.push(...c.lines.map((l) => ({ sku: l.sku, qty: l.qty, price: l.price, discBp: l.discBp, bundle: l.bundle })));
+    }
+    return this.quote({ customer: o.customer, lines: [...lines, ...(o.lines ?? [])], ...(o.orderDiscBp !== undefined ? { orderDiscBp: o.orderDiscBp } : {}), by: o.by });
+  }
+  /** The fingerprint of exactly what a quote version says (what a signer signs). */
+  quoteHash(q: Quote): string { return shaHex(sha256(shaUtf8(JSON.stringify({ no: q.no, version: q.version, customer: q.customer, lines: q.lines.map((l) => [l.sku, l.qty, l.price, l.discBp]), orderDiscBp: q.orderDiscBp, validUntil: q.validUntil, net: this.quoteNet(q) })))); }
+  /** Sends an issued quote to be signed through LynkFiles; the quote is then accepted only when signed in full on this version. */
+  sendForSignature(no: string, signers: string[], level: SignLevel, by: string): Res {
+    const q = this.q(no);
+    if (!this.signer) return { ok: false, why: "sg_why_level" };
+    if (!q || !["issued", "viewed"].includes(q.state)) return { ok: false, why: q?.state === "in_review" ? "so_why_not_approved" : "so_why_state" };
+    if (q.sign && this.signer.req(q.sign) && !["cancelled", "declined", "expired"].includes(this.signer.state(this.signer.req(q.sign)!))) return { ok: false, why: "so_why_twice" };
+    const r = this.signer.request({ doc: q.no, version: q.version, hash: this.quoteHash(q), signers, level, by });
+    if (r.ok) q.sign = r.id!;
+    return r.ok ? { ok: true, id: r.id! } : { ok: false, why: r.why ?? "sg_why_signers" };
+  }
+  signState(q: Quote): string { const r = q.sign && this.signer ? this.signer.req(q.sign) : undefined; return r ? this.signer!.state(r) : ""; }
   /** A change makes a new version (approval starts again); the old one is kept, marked revised. */
   revise(no: string, change: { lines?: QLine[]; orderDiscBp?: number }, by: string): Res {
     const q = this.q(no);
     if (!q || !this.move(q, "revised")) return { ok: false, why: "so_why_state" };
     const lines = change.lines ?? q.lines, disc = change.orderDiscBp ?? q.orderDiscBp, why = this.linesProblem(lines, disc);
     if (why) { q.state = this.quotes.find((x) => x.prev === q.no) ? "revised" : "issued"; return { ok: false, why }; }
-    const nv: Quote = { ...q, no: `${q.no.split("/")[0]}/${q.version + 1}`, version: q.version + 1, lines: lines.map((l) => ({ ...l })), orderDiscBp: disc, state: "draft", by, approvals: [], prev: q.no, day: this.today(), validUntil: dayAdd(this.today(), O2C.quote.valid_days) };
+    if (q.sign && this.signer) this.signer.cancel(q.sign, by);
+    const nv: Quote = { ...q, sign: null, no: `${q.no.split("/")[0]}/${q.version + 1}`, version: q.version + 1, lines: lines.map((l) => ({ ...l })), orderDiscBp: disc, state: "draft", by, approvals: [], prev: q.no, day: this.today(), validUntil: dayAdd(this.today(), O2C.quote.valid_days) };
     this.quotes.push(nv); this.note("quote", nv.no, q.no, by);
     return { ok: true, id: nv.no };
   }
@@ -131,6 +165,7 @@ export class LiveSales {
     const q = this.q(no);
     if (!q) return { ok: false, why: "so_why_state" };
     if (answer === "accepted" && this.today() > q.validUntil) { this.move(q, "expired"); return { ok: false, why: "so_why_expired" }; }
+    if (answer === "accepted" && q.sign && !(this.signer?.complete(q.sign, this.quoteHash(q)))) return { ok: false, why: "so_why_unsigned" };
     return this.move(q, answer) ? { ok: true, id: no } : { ok: false, why: "so_why_state" };
   }
 
@@ -179,12 +214,16 @@ export class LiveSales {
     const no = this.next("SO"), disc = o.orderDiscBp ?? 0;
     const value = o.lines.reduce((s, l) => { const n = this.lineNet(l, disc); return s + n + this.taxOf(o.customer, l.sku, n); }, 0);
     const holdWhy = this.creditChecks(o.customer, value);
-    const lines: OLine[] = o.lines.map((l) => { const h = this.stock.hold({ ref: no, sku: l.sku, wh: this.price(l.sku)!.wh, qty: l.qty }); return { ...l, holdId: h.id ?? "", delivered: 0, invoiced: 0 }; });
+    // goods are held in LynkStock; a service is not stock: nothing is held, and it is delivered when it is performed
+    const lines: OLine[] = o.lines.map((l) => { const h = this.isGoods(l.sku) ? this.stock.hold({ ref: no, sku: l.sku, wh: this.price(l.sku)!.wh, qty: l.qty }) : { id: "" }; return { ...l, holdId: h.id ?? "", delivered: 0, invoiced: 0 }; });
     this.orders.push({ no, quote: o.quote ?? null, customer: o.customer.trim(), lines, orderDiscBp: disc, state: holdWhy.length ? "credit_hold" : "confirmed", by: o.by, day: this.today(), holdWhy, release: null });
     this.note("order", no, o.quote ?? null, o.by);
     return { ok: true, id: no };
   }
   so = (no: string): Order | undefined => this.orders.find((x) => x.no === no);
+  private isGoods = (sku: string): boolean => this.price(sku)?.goods !== false;
+  /** What a line can deliver now: held units for goods, what is left to perform for a service. */
+  ready(l: OLine): number { return l.holdId ? this.stock.holds.find((h) => h.id === l.holdId)?.held ?? 0 : Math.max(0, l.qty - l.delivered); }
   /** Releases a credit hold: an owner or manager who did not enter the order, with a reason. */
   releaseHold(no: string, who: string, why: string): Res {
     const o = this.so(no);
@@ -198,23 +237,24 @@ export class LiveSales {
   cancel(no: string): Res {
     const o = this.so(no);
     if (!o || o.lines.some((l) => l.delivered > 0)) return { ok: false, why: "so_why_state" };
-    for (const l of o.lines) this.stock.release(l.holdId);
+    for (const l of o.lines) if (l.holdId) this.stock.release(l.holdId);
     o.state = "cancelled"; return { ok: true, id: no };
   }
-  backorders = (o: Order): number => o.lines.reduce((s, l) => { const h = this.stock.holds.find((x) => x.id === l.holdId); return s + (h ? this.stock.backorder(h) : 0); }, 0);
+  backorders = (o: Order): number => o.lines.reduce((s, l) => { const h = l.holdId ? this.stock.holds.find((x) => x.id === l.holdId) : undefined; return s + (h ? this.stock.backorder(h) : 0); }, 0);
 
   // ---- delivery (SD-003) ----------------------------------------------------------------------------------------------------
   /** Delivers what is held on the named lines (all held units when qty is left out); posts the cost once. */
   deliver(no: string, by: string, pick?: { line: number; qty: number }[]): Res {
     const o = this.so(no);
     if (!o || !["confirmed", "released", "partly_delivered", "delivered", "partly_invoiced"].includes(o.state)) return { ok: false, why: o?.state === "credit_hold" ? "so_why_on_hold" : "so_why_state" };
-    const want = pick ?? o.lines.map((l, i) => ({ line: i, qty: this.stock.holds.find((h) => h.id === l.holdId)?.held ?? 0 })).filter((x) => x.qty > 0);
+    const want = pick ?? o.lines.map((l, i) => ({ line: i, qty: this.ready(l) })).filter((x) => x.qty > 0);
     if (!want.length) return { ok: false, why: "so_why_nothing_held" };
     const dn = this.next("DN"), lines: Delivery["lines"] = [];
     for (const w of want) {
       const l = o.lines[w.line];
       if (!l) return { ok: false, why: "so_why_line" };
-      const r = this.stock.deliver({ holdId: l.holdId, qty: w.qty, ref: dn, day: this.today() });
+      if (!l.holdId && (!soWholeQty(w.qty) || w.qty > this.ready(l))) return { ok: false, why: "so_why_qty" };
+      const r = l.holdId ? this.stock.deliver({ holdId: l.holdId, qty: w.qty, ref: dn, day: this.today() }) : { ok: true, cost: 0 };
       if (!r.ok) return { ok: false, why: r.why ?? "so_why_state" };
       l.delivered += w.qty; lines.push({ line: w.line, qty: w.qty, cost: r.cost ?? 0 });
     }
@@ -273,7 +313,9 @@ export class LiveSales {
       const il = iv.lines.find((l) => l.line === x.line)!, part = mulDiv(il.net, x.qty, il.qty);
       net += part;
       for (const p of il.parts) if (p.tax) taxes.set(p.account, (taxes.get(p.account) ?? 0) + mulDiv(p.tax, x.qty, il.qty));
-      const ol = o.lines[x.line]!, pr = this.price(ol.sku)!, unit = this.stock.deliveredUnitCost(il.delivery, ol.sku) ?? this.stock.avgCost(ol.sku, pr.wh);
+      const ol = o.lines[x.line]!, pr = this.price(ol.sku)!;
+      if (!ol.holdId) continue;   // a service gives nothing back to stock: the credit note alone
+      const unit = this.stock.deliveredUnitCost(il.delivery, ol.sku) ?? this.stock.avgCost(ol.sku, pr.wh);
       const back = this.stock.returnIn({ sku: ol.sku, wh: pr.wh, qty: x.qty, unitCost: unit, condition: x.condition, ref: `${rma}:${x.line}`, day });
       cost += back.cost ?? 0;
     }
@@ -284,6 +326,16 @@ export class LiveSales {
     this.returns.push({ no: rma, invoice: invNo, day, lines, credit: cn, net, tax });
     this.note("return", rma, invNo, by); this.note("credit_note", cn, rma, by);
     return { ok: true, id: cn };
+  }
+
+  // ---- what LynkCRM reads (INT-001) ----------------------------------------------------------------------------------------------
+  /** A customer's quotes, orders and invoices as frozen copies: LynkCRM shows them and can change none of them. */
+  statusFor(customer: string): SalesStatus {
+    const name = customer.trim(), payer = this.profile(name)?.payer ?? name;
+    const quotes = this.quotes.filter((q) => q.customer === name).map((q) => Object.freeze({ no: q.no, state: q.state as string, net: this.quoteNet(q), signature: this.signState(q) }));
+    const orders = this.orders.filter((o) => o.customer === name).map((o) => Object.freeze({ no: o.no, state: o.state as string }));
+    const invoices = this.invoices.filter((i) => i.customer === name).map((i) => Object.freeze({ no: i.no, total: i.total, open: this.books.findItem("1100", payer, i.no)?.open ?? 0, due: i.due }));
+    return Object.freeze({ quotes: Object.freeze(quotes) as SalesStatus["quotes"], orders: Object.freeze(orders) as SalesStatus["orders"], invoices: Object.freeze(invoices) as SalesStatus["invoices"] });
   }
 
   // ---- the one trail -------------------------------------------------------------------------------------------------------

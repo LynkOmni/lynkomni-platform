@@ -1,7 +1,8 @@
 /* The office pages (ts/src/officeview.ts; section 4 step D5). Tokens only; logical properties so right-to-left works. */
 .of-sample { display: flex; gap: 8px; align-items: flex-start; padding: 8px 12px; border-radius: var(--radius-control); background: var(--status-info-bg); color: var(--status-info-text); border: 1px solid var(--status-info-border); font-size: 13px; overflow-wrap: anywhere; }
 .of-table { border-collapse: collapse; inline-size: 100%; }
-.of-table th, .of-table td { text-align: start; padding: 8px; border-block-end: 1px solid var(--border-subtle); overflow-wrap: anywhere; }
+.of-table th, .of-table td { text-align: start; padding: 8px; border-block-end: 1px solid var(--border-subtle); overflow-wrap: break-word; }   /* a column keeps its longest word whole; only a word longer than the space breaks */
+.of-nowrap { white-space: nowrap; }   /* a document number is one unit and never splits */
 .of-table .of-num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .of-total td { font-weight: 700; color: var(--text-primary); }
 .of-num { font-variant-numeric: tabular-nums; }
@@ -25,6 +26,8 @@
 .of-phone { container-type: inline-size; display: flex; flex-direction: column; gap: 12px; }
 .of-phone h1 { margin: 0; font: 700 22px/1.25 var(--font-heading); overflow-wrap: anywhere; }
 .of-pages { margin-block-end: 4px; }
+/* The same pages in a browser: tables turn into cards the same way when the page itself is narrow (a small laptop window). */
+.of-room { container-type: inline-size; display: flex; flex-direction: column; gap: 12px; }
 @container (max-width: 520px) {
   .of-stack, .of-stack tbody, .of-stack tr, .of-stack td { display: block; inline-size: 100%; }
   .of-stack thead { display: none; }   /* each cell already names its column */

@@ -210,7 +210,7 @@ const OV = new OfficeView({ t, money: (n) => C.money(n), icon, chip, nav: NAV, r
 const WV = new WorkView({ t, money: (n) => C.money(n), icon, chip, nav: NAV, today: "2026-11-25" });
 const work = (): WorkService | null => (WORK_SERVICES as readonly string[]).includes(S.place) ? (S.place as WorkService) : null;
 const office = (): OfficeService | null => (OFFICE_SERVICES as readonly string[]).includes(S.place) ? (S.place as OfficeService) : null;
-function page(): string { const o = office(); if (o) return OV.draw(o, S.office || OV.pages(o)[0]!.id); const w = work(); if (w) return WV.draw(w, S.office || WV.pages(w)[0]!.id); return S.place ? placePage() : (SHARED_PAGES as readonly string[]).includes(S.page) ? sharedOwner(S.page as SharedPage) : S.page === "plans" ? plansOwner() : ({ today, sales, devices, staff, commissions, automations, sharing, tracking } as Record<string, () => string>)[S.page]!(); }
+function page(): string { const o = office(); if (o) return `<div class="of-room">${OV.draw(o, S.office || OV.pages(o)[0]!.id)}</div>`; const w = work(); if (w) return `<div class="of-room">${WV.draw(w, S.office || WV.pages(w)[0]!.id)}</div>`; return S.place ? placePage() : (SHARED_PAGES as readonly string[]).includes(S.page) ? sharedOwner(S.page as SharedPage) : S.page === "plans" ? plansOwner() : ({ today, sales, devices, staff, commissions, automations, sharing, tracking } as Record<string, () => string>)[S.page]!(); }
 
 // ---- the app shell on a computer: the two-level side bar (INTERFACE UPDATE 73.3, ts/src/appshell.ts) ---------------------------
 const look: BarLook = { t, icon: (id) => icon(id) };

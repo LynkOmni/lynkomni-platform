@@ -13,6 +13,7 @@ import type { GridCol } from "./datagrid.js";
 import { deliverOutput, outputsHtml, OUTPUT_KINDS } from "./outputs.js";
 import type { DocSection, OutDoc, OutputKind } from "./outputs.js";
 import { listToolbarHtml } from "./pagekit.js";
+import type { SalesStatus } from "./saleslive.js";
 
 type Tf = (key: string, vars?: Record<string, string | number>) => string;
 export interface CrmCtx {
@@ -21,6 +22,8 @@ export interface CrmCtx {
   country?: () => string;
   /** What a customer owes in LynkAcc's books, by the name they are kept under there; null when LynkAcc is not in use. */
   owedBy?: (name: string) => number | null;
+  /** A customer's quotes, orders and invoices as frozen copies from LynkInv (INT-001: shown here, never changed here). */
+  sales?: (name: string) => SalesStatus;
 }
 export const CRM_PAGES = ["crm_list", "crm_orgs", "crm_contacts", "crm_duplicates", "crm_history"] as const;
 const crlEsc = (s: unknown): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -129,8 +132,18 @@ export class CrmView {
       <table class="of-table"><tbody>${facts.filter(([, v]) => v).map(([k, v]) => `<tr><th scope="row">${crlEsc(this.t(k))}</th><td>${crlEsc(v)}</td></tr>`).join("")}</tbody></table>
       <h2>${crlEsc(this.t("crl_owed"))}</h2>${money}<div class="acl-acts"><button class="secondary" data-act="of:crm:toacc">${crlEsc(this.t("crl_open_acc"))}</button></div>
       <h2>${crlEsc(this.t("crl_contacts"))}</h2>${contacts.length ? `<ul class="rows">${contacts.map((c) => `<li class="crl-row"><span><strong>${crlEsc(c.name)}</strong>${c.title ? ` · ${crlEsc(c.title)}` : ""}${c.tz ? ` · ${crlEsc(c.tz)}` : ""}</span><span class="note">${crlEsc(this.t(this.crm.mayContact(c.id, "email") ? "crl_may_email" : "crl_no_consent"))}</span></li>`).join("")}</ul>` : `<p class="note">${crlEsc(this.t("crl_no_contacts"))}</p>`}
+      ${this.salesHtml(a.name)}
       ${subs.length ? `<h2>${crlEsc(this.t("crl_subs"))}</h2><ul class="rows">${subs.map((s) => this.accountRow(s)).join("")}</ul>` : ""}
       <h2>${crlEsc(this.t("crl_timeline"))}</h2>${this.trail(this.crm.timeline(a.id))}`;
+  }
+  /** Quotes, orders and invoices from LynkInv, read as copies with the day they were read; changing them happens in LynkInv. */
+  private salesHtml(name: string): string {
+    if (!this.c.sales) return "";
+    const st = this.c.sales(name), rows: string[] = [
+      ...st.quotes.map((q) => `<li class="crl-row"><span><strong>${crlEsc(q.no)}</strong> · ${crlEsc(this.t(`so_q_${q.state}`))}${q.signature ? ` · ${crlEsc(this.t(`sg_s_${q.signature}`))}` : ""}</span><span class="note">${crlEsc(this.c.money(q.net))}</span></li>`),
+      ...st.orders.map((o) => `<li class="crl-row"><span><strong>${crlEsc(o.no)}</strong> · ${crlEsc(this.t(`so_o_${o.state}`))}</span></li>`),
+      ...st.invoices.map((i) => `<li class="crl-row"><span><strong>${crlEsc(i.no)}</strong> · ${crlEsc(this.t("crl_inv_open", { amount: this.c.money(i.open), due: i.due }))}</span><span class="note">${crlEsc(this.c.money(i.total))}</span></li>`)];
+    return `<h2>${crlEsc(this.t("crl_sales"))}</h2>${rows.length ? `<ul class="rows">${rows.join("")}</ul><p class="note">${crlEsc(this.t("crl_sales_from", { date: this.c.today }))}</p><div class="acl-acts"><button class="secondary" data-act="of:crm:toinv">${crlEsc(this.t("crl_open_inv"))}</button></div>` : `<p class="note">${crlEsc(this.t("crl_sales_none"))}</p>`}`;
   }
   /** A stored value as people read it: kinds, stages and channels are codes with their own words; everything else is as typed. */
   private valueWord(field: string, v: string): string {
@@ -225,6 +238,7 @@ export class CrmView {
     else if (k === "open") { this.open = v; this.review = null; }
     else if (k === "back") this.open = "";
     else if (k === "toacc") this.jump = "acc_reconcile";
+    else if (k === "toinv") this.jump = "so_orders";
     else if (k === "grid") { const g = this.gridOf(v === "gc" ? "gc" : "ga"), n = g.act(a.split(":").slice(3).join(":")); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; }
     else if (k === "saveaccounts") this.saveGrid("ga");
     else if (k === "savecontacts") this.saveGrid("gc");
