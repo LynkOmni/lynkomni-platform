@@ -9,6 +9,8 @@
  *  them only when the cloud says so (here, the emulator's controls play the cloud). The five user states only. Every choice is a
  *  real button, so the kit works by touch and by arrows, OK and Back alike. */
 import { loadPrefs, savePrefs } from "./soundprefs.js";
+import { ACCESS_KINDS, deviceAccessHtml } from "./permissions.js";
+import type { Access } from "./permissions.js";
 import type { Volume } from "./soundprefs.js";
 import { esc } from "./shell.js";
 import type { Icon, T } from "./shell.js";
@@ -54,7 +56,19 @@ export class EmKit extends PageWait {
   user: ToneSetting = (({ tones, vibration, volume }) => ({ tones, vibration, volume }))(loadPrefs());
   silent = false;
   quietHours = false;
-  sheet: "" | "settings" | "hardware" | "delivery" = "";
+  sheet: "" | "settings" | "access" | "hardware" | "delivery" = "";
+  /** This device's access (PERMISSIONS UPDATE, section 109): decided once by the owner or a manager; staff are never asked. */
+  access: Partial<Record<Access, boolean>> = {};
+  /** The signed-in person's role where the device has a staff PIN; without one, the person at the settings is the manager. */
+  role: (() => string | null) | null = null;
+  /** Whether the person at the device may change its access: only the owner or a manager signed in with their own PIN. A device
+   *  without a staff PIN (a kiosk, a display) is set up by the manager at its settings. */
+  mayChangeAccess(): boolean { if (!this.role) return true; const r = this.role(); return r === "owner" || r === "manager"; }
+  setAccess(kind: string, on: boolean): boolean {
+    const k = ACCESS_KINDS.find((x) => x === kind);
+    if (!k || !this.mayChangeAccess()) return false;
+    this.access[k] = on; this.press(on ? "confirm" : "key"); return true;
+  }
   hwKind = "";
   /** The condition of each piece of this device's hardware, set by the tester's Hardware control (DRIVER UPDATE D13). */
   hw: HwSim;
@@ -116,7 +130,7 @@ export class EmKit extends PageWait {
       case "deny": this.answer(false, L.online); break;
       case "ask": this.ask(L.online); this.press("confirm"); break;
       case "home": this.homeAdded = true; this.press("confirm"); break;
-      case "sheet": this.sheet = (["settings", "hardware", "delivery", ""] as const).includes(v as never) ? (v as EmKit["sheet"]) : ""; this.press("key"); break;
+      case "sheet": this.sheet = (["settings", "access", "hardware", "delivery", ""] as const).includes(v as never) ? (v as EmKit["sheet"]) : ""; this.press("key"); break;
       case "tones": this.setTone("tones", v === "on"); break;
       case "vibration": this.setTone("vibration", v === "on"); break;
       case "volume": this.setTone("volume", v); break;
@@ -169,8 +183,8 @@ export class EmKit extends PageWait {
     const t = L.t, s = this.now(), may = !this.o.customerFacing && this.manager.user_may_change !== false;
     const onOff = (key: "tones" | "vibration", on: boolean, label: string): string =>
       `<button type="button" class="emk-toggle" data-act="emk:${key}:${on ? "off" : "on"}" aria-pressed="${on}" ${may ? "" : "disabled"}><span>${esc(label)}</span><strong>${esc(t(on ? "emk_on" : "emk_off"))}</strong></button>`;
-    const head = `<div class="emk-tabs" role="group" aria-label="${esc(t("emk_device_settings"))}">${(["settings", "hardware", "delivery"] as const).map((k) =>
-      `<button type="button" class="emk-btn" data-act="emk:sheet:${k}" aria-pressed="${this.sheet === k}">${esc(t(`emk_tab_${k}`))}</button>`).join("")}<button type="button" class="emk-btn" data-act="emk:sheet:">${esc(t("emk_close"))}</button></div>`;
+    const head = `<div class="emk-tabs" role="group" aria-label="${esc(t("emk_device_settings"))}">${(["settings", "access", "hardware", "delivery"] as const).map((k) =>
+      `<button type="button" class="emk-btn" data-act="emk:sheet:${k}" aria-pressed="${this.sheet === k}">${esc(t(k === "access" ? "pm_device_title" : `emk_tab_${k}`))}</button>`).join("")}<button type="button" class="emk-btn" data-act="emk:sheet:">${esc(t("emk_close"))}</button></div>`;
     let body = "";
     if (this.sheet === "settings") {
       body = `<h2>${esc(this.o.deviceName)}</h2>${onOff("tones", s.tones, t("emk_key_tones"))}${onOff("vibration", s.vibration, t("emk_vibration"))}
@@ -179,6 +193,8 @@ export class EmKit extends PageWait {
         <p class="emk-note">${esc(t(may ? "emk_tones_note" : this.o.customerFacing ? "emk_tones_manager_kiosk" : "emk_tones_manager"))}</p>
         ${this.vibrates ? "" : `<p class="emk-note">${esc(t("emk_no_vibration"))}</p>`}${this.silent || this.quietHours ? `<p class="emk-note">${esc(t("emk_quiet"))}</p>` : ""}
         <p class="emk-note">${esc(t(s.pin_tones === "same" ? "emk_pin_same" : "emk_pin_per_key"))}</p>`;
+    } else if (this.sheet === "access") {
+      body = deviceAccessHtml(t, this.access, this.mayChangeAccess());   // the shared part: the same everywhere (ts/src/permissions.ts)
     } else if (this.sheet === "hardware") {
       const adv = this.hwKind ? hardwareAdvice(this.reg, this.hwKind, this.o.os) : { ways: [], fallback: null };
       body = `<h2>${esc(t("emk_hw_title"))}</h2><div class="emk-choices">${this.o.hardware.map((h) => `<button type="button" class="emk-choice" data-act="emk:hw:${h}" aria-pressed="${this.hwKind === h}"><strong>${esc(t(`emk_hw_${h}`))}</strong></button>`).join("") || `<p class="emk-note">${esc(t("emk_hw_none"))}</p>`}</div>
@@ -263,6 +279,8 @@ export function wireKit(k: EmKit, o: { t: T; icon: Icon; online: () => boolean; 
     wireBusy(document, o.t);
     document.addEventListener("change", (e) => {
       const el = e.target as HTMLInputElement & HTMLSelectElement;
+      const pm = el?.dataset?.["pmIn"] ?? "";
+      if (pm.startsWith("device:") && el.closest(".emk-sheet")) { e.stopImmediatePropagation(); k.setAccess(pm.slice(7), el.checked); o.redraw(); return; }
       if (!el?.dataset?.["kit"]) return;
       e.stopImmediatePropagation();
       kitChange(k, el, "emk_sample_business", "emk_sent_by_owner"); o.redraw();

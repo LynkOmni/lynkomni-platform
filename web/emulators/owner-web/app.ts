@@ -37,6 +37,11 @@ import type { TowerLook } from "../../../ts/src/trackview.js";
 import { SHARED_PAGES, sampleShared, sharedPage, sharedAct, sharedInput, plansLimitsHtml } from "../../../ts/src/sharedview.js";
 import type { SharedLook, SharedPage, ConsentLink } from "../../../ts/src/sharedview.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
+import { ACCESS_KINDS, AccessGate, BASE_ROLES, accessState, permissionsPageHtml, pmRoleChange, teamRolesHtml } from "../../../ts/src/permissions.js";
+import type { Access, AccessState, PmPerson } from "../../../ts/src/permissions.js";
+import { stepUpHtml, stepUpOpen, waysAct, waysInput, waysStart, waysTyped } from "../../../ts/src/waysview.js";
+import type { WaysLook } from "../../../ts/src/waysview.js";
+import { codeFieldHtml, wireCodes } from "../../../ts/src/codefield.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 const SIDE_W = 200;   // px of room the 220 px sidebar gives its brand place (side-menu: logo from 140 px)
 
@@ -79,9 +84,59 @@ function devices(): string {
   return `<h1>${esc(t("devices"))}</h1><p class="note">${esc(t("needs_registered_device"))}</p><ul class="rows">${list.map(([k, active, h]) => `<li><span>${icon("ui-lock")}${esc(t(k))}</span><span>${esc(t("last_seen", { when: C.clock(now - h * H) }))}</span><span>${active ? chip("confirmed") : chip("failed")}</span>${active ? `<button class="secondary" data-act="revoke">${esc(t("revoke"))}</button>` : ""}</li>`).join("")}</ul>
     <p class="note">${esc(t("sell"))}: ${esc(webRule("sell", false) === "registered_device" ? t("needs_registered_device") : "")}</p>`;
 }
+// ---- PERMISSIONS UPDATE (section 109): this computer's access and the team's roles ------------------------------------------
+/** The owner's own computer: what this browser lets LynkOmni use, with Ask now through LynkOmni's card first. The team's roles use
+ *  the one base role system; a change passes the step-up card (staff_role_change), is kept as an audit line and the person is told. */
+const PM_STATES: Partial<Record<Access, AccessState>> = {};
+let pmLoaded = false;
+const PM = { done: "", open: null as string | null, roles: {} as Record<string, string>, pending: null as { id: string; role: string } | null };
+const PM_PEOPLE: PmPerson[] = [{ id: "o1", name: "Grace", role: "owner" }, { id: "m1", name: "Eric", role: "manager" }, { id: "c1", name: "Aline", role: "staff" }];
+const pmPeople = (): PmPerson[] => PM_PEOPLE.map((p) => ({ ...p, role: PM.roles[p.id] ?? p.role }));
+const PM_AREAS = ["acc", "inv", "crm", "stat"] as const;
+let WY_SEED = 7;
+const WY = waysStart(Math.floor(Date.now() / 1000), (k) => { WY_SEED = (WY_SEED * 1103515245 + 12345) % 2147483648; return Math.floor((WY_SEED / 2147483648) * k); });
+const WY_TYPED: Record<string, string> = {};
+const wyLook = (): WaysLook => ({ lang: S.lang, t, icon, when: (x) => C.clock(x * 1000), num: (n) => String(n), btn: { primary: "primary", secondary: "secondary" },
+  phoneField: () => "", emailField: () => "", codeField: (id, label) => codeFieldHtml({ t, lang: S.lang }, { id, label, value: WY_TYPED[id] ?? "" }) });
+function pmLoad(): void {
+  if (pmLoaded) return;
+  pmLoaded = true;
+  void Promise.all(ACCESS_KINDS.map(async (k) => { PM_STATES[k] = await accessState(k); })).then(() => { if (S.page === "staff") draw(); });
+}
+const PM_GATE = new AccessGate({ root: () => document.getElementById("screen"), t: () => t, device: "own", where: "desktop", icon });
+async function pmAsk(kind: Access): Promise<void> { const d = await PM_GATE.need(kind); PM_STATES[kind] = d === "use" ? "allowed" : await accessState(kind); draw(); }
+function pmTeam(): string {
+  pmLoad();
+  WY.now = Math.floor(Date.now() / 1000); WY.online = S.online;
+  const step = PM.pending && WY.step?.action === "staff_role_change" ? stepUpHtml(wyLook(), WY) : "";
+  return `<div class="pm-two">${permissionsPageHtml(t, PM_STATES)}<div>${PM.done ? noticeHtml(t, { level: "success", text: PM.done }) : ""}${teamRolesHtml(t, pmPeople(), pmPeople()[0]!, PM.open, PM_AREAS)}${step}</div></div>`;
+}
+function pmChange(k: string, value: string): void {
+  if (!k.startsWith("role:")) return;
+  const who = pmPeople().find((p) => p.id === k.slice(5)), me = pmPeople()[0]!;
+  if (!who || !BASE_ROLES.includes(value) || pmRoleChange(me.id, me.role, who.id, who.role, value)) { draw(); return; }
+  if (!S.online) { PM.done = ""; draw(); return; }                                  // offline the page already says to go online; a role change asks the cloud
+  PM.pending = { id: who.id, role: value }; PM.done = "";
+  stepUpOpen(WY, "staff_role_change", "go:pmrole");
+  draw();
+}
+function wyAct(a: string): void {
+  const r = waysAct(WY, a, (k) => Math.floor(Math.random() * k));
+  if (r.go === "pmrole" && PM.pending) {
+    const p = PM.pending, me = pmPeople()[0]!, who = pmPeople().find((x) => x.id === p.id);
+    PM.pending = null;
+    if (who && !pmRoleChange(me.id, me.role, who.id, who.role, p.role)) {
+      PM.roles[p.id] = p.role;
+      LOG.emit("role.set", { person: p.id, role: p.role, by: me.id }, "server");      // the audit line, written by the cloud
+      PM.done = t("pm_role_changed", { name: who.name, role: t(`pm_role_${p.role}`) });
+    }
+  }
+  if (!WY.step) PM.pending = null;
+  draw();
+}
 function staff(): string {
   return `<h1>${esc(t("staff_shifts"))}</h1><ul class="rows"><li><span>${esc(t("sample_staff_1"))}</span><span>${esc(t("day_end"))}</span><span>${esc(t("difference"))}: ${esc(C.money(-500))}</span><em>${esc(t("difference_flagged"))}</em></li>
-    <li><span>${esc(t("sample_staff_2"))}</span><span>${esc(t("handover"))}</span><span>${esc(t("no_difference"))}</span></li></ul>`;
+    <li><span>${esc(t("sample_staff_2"))}</span><span>${esc(t("handover"))}</span><span>${esc(t("no_difference"))}</span></li></ul>${pmTeam()}`;
 }
 function commissions(): string {
   const m = matchStatement(ours, reported);
@@ -262,6 +317,7 @@ function draw(): void {
   newsWire(el);
   wireOutLinks(el, { t: () => t, icon: (id) => DATA.icons[id] ?? "" });   // every link that leaves LynkOmni asks first (EXTERNAL LINKS)
   wireNotices(el);                                                     // section 4C point 2: the field each message is about
+  wireCodes(el, { t, lang: S.lang });
   pageWaiting(WAIT, { online: S.online, firstOpen: S.firstOpen }, el, t, draw);   // PLACEHOLDER UPDATE 83: a browser page is online
   TRAIL?.seen(); BAR?.();
 }
@@ -309,12 +365,20 @@ function panel(): void {
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? ""; panel(); draw(); startTrail();
-  document.addEventListener("click", (e) => { const tg = e.target as HTMLElement, b = tg.closest<HTMLElement>("[data-act]"); if (!b) return; const a = b.dataset["act"] ?? "";
+  document.addEventListener("click", (e) => { const tg = e.target as HTMLElement;
+    const pmB = tg.closest<HTMLElement>("[data-pm]"), pm = pmB?.dataset["pm"] ?? "";                        // PERMISSIONS UPDATE: Ask now and What they may do
+    const pmK = ACCESS_KINDS.find((x) => `ask:${x}` === pm);
+    if (pmK && !pmB?.closest(".pm-ask")) { void pmAsk(pmK); return; }
+    if (pm.startsWith("rights:")) { const id = pm.slice(7); PM.open = PM.open === id ? null : id; draw(); return; }
+    const b = tg.closest<HTMLElement>("[data-act]"); if (!b) return; const a = b.dataset["act"] ?? "";
+    if (a.startsWith("wy:")) { wyAct(a); return; }
     if (b.classList.contains("dsh-scrim") && tg.closest("[data-stop]")) return; if (!DSH.act(a)) act(a); });
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement;
+    if ((el.dataset["in"] ?? "").startsWith("wy:")) { WY_TYPED[el.id] = el.value; waysInput(WY, el.dataset["in"] ?? "", el.value, el.checked); waysTyped(document, WY, el.dataset["in"] ?? "", t); return; }
     if (el.id === "ofSearch") { OV.search(el.value); keepFocus(el.id); return; }
     const k = el.dataset["in"] ?? ""; if (k.startsWith("shv:")) { if (sharedInput(SHV, k, el.value)) draw(); return; } if (trkInput(k, el.value)) { keepFocus(el.id); return; } if (WV.input(k, el.value)) { keepFocus(el.id); return; } if (OV.input(k, el.value)) { keepFocus(el.id); return; } DSH.input(el); });
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement;
+    if (el.dataset["pmIn"]) { pmChange(el.dataset["pmIn"], el.value); return; }
     if ((el.dataset["file"] ?? "").startsWith("of:")) { const inp = el as unknown as HTMLInputElement, f = inp.files?.[0]; if (f) void f.arrayBuffer().then((b) => OV.acc.fileIn(inp.dataset["file"] ?? "", f.name, new Uint8Array(b))).then(() => draw()); return; }   // a statement or cashbook file for LynkAcc
     if (el.tagName === "SELECT" && (el.dataset["in"] ?? "").startsWith("shv:")) { if (sharedInput(SHV, el.dataset["in"] ?? "", el.value)) draw(); return; } if (el.closest("#screen") && el.tagName === "SELECT" && (trkInput(el.dataset["in"] ?? "", el.value) || WV.input(el.dataset["in"] ?? "", el.value) || OV.input(el.dataset["in"] ?? "", el.value))) draw(); });
   document.addEventListener("keydown", (e) => { DSH.key(e); });

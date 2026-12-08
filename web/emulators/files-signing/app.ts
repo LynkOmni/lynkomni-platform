@@ -41,6 +41,7 @@ const VERSION = 2, FP = "9f3c51e8";          // the sample document's version an
 const DM = new DeviceMode(DEVICES, "tablet");
 const DEV = wireDevice(DM, { t, icon: (id) => icon(id), screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => { back(); draw(); }, redraw: () => draw(), rtl: () => document.getElementById("screen")?.dir === "rtl" });
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "files.signing_tablet", "Counter tablet", { short_side: 768, keys: false, speaker: true }, "android"), (type, payload, origin) => { LOG.emit(type, payload, origin); });
+KIT.role = () => GATE.role() || null;   // PERMISSIONS UPDATE: only the owner or a manager changes this device's access
 const KW = wireKit(KIT, { t, icon: (id, cls) => icon(id, cls), online: () => S.online, redraw: () => draw() });
 const uuid = (): string => "0192f0c0-0000-7000-8000-" + String(randomBelow(1e6)).padStart(6, "0") + String(randomBelow(1e6)).padStart(6, "0");
 const REQ = uuid();

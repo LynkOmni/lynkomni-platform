@@ -122,7 +122,7 @@ export function permissionsPageHtml(t: PmT, states: Partial<Record<Access, Acces
 export function deviceAccessHtml(t: PmT, on: Partial<Record<Access, boolean>>, canChange: boolean, kinds: readonly Access[] = ACCESS_KINDS): string {
   const rows = kinds.map((k) => `<li class="pm-item"><label class="pm-switch"><span><strong>${pEsc(t(`pm_k_${k}`))}</strong><span class="pm-for">${pEsc(t(`pm_why_${k}`))}</span></span>
     <input type="checkbox" data-pm-in="device:${k}"${on[k] ? " checked" : ""}${canChange ? "" : ' disabled data-why="pm_why_not_allowed"'}><span class="pm-state">${pEsc(t(on[k] ? "pm_on" : "pm_off"))}</span></label></li>`).join("");
-  return `<section class="pm-page" aria-labelledby="pmDevT"><h2 id="pmDevT">${pEsc(t("pm_device_title"))}</h2><p class="pm-intro">${pEsc(t("pm_device_intro"))}</p><ul class="pm-list">${rows}</ul></section>`;
+  return `<section class="pm-page" aria-labelledby="pmDevT"><h2 id="pmDevT">${pEsc(t("pm_device_title"))}</h2><p class="pm-intro">${pEsc(t("pm_device_intro"))}</p>${canChange ? "" : `<p class="pm-why" role="note">${pEsc(t("pm_why_not_allowed"))}</p>`}<ul class="pm-list">${rows}</ul></section>`;
 }
 export interface PmPerson { id: string; name: string; role: string }
 /** The team: each person, their role, what that role may do in each service, and Change role where the viewer may. */

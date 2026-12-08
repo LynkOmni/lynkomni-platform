@@ -53,3 +53,5 @@
 .pm-why { color: var(--text-secondary); font-size: .92em; }
 .pm-rights { display: grid; gap: 8px; }
 .pm-rights h3 { margin: 8px 0 0; }
+/* A computer: this device's access and the team side by side where there is room, one above the other where there is not */
+.pm-two { display: grid; gap: 24px; margin-block-start: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: start; }

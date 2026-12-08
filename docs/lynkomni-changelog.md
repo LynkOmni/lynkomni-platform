@@ -2,6 +2,15 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.173.0 (2026-12-08)
+- Permissions on every device (owner: "Where is that of other devices like phones, laptops, tablets, browsers").
+- Every staff and customer device now has "This device's access" in its own settings, beside Tones, Hardware and Send. That covers LynkPOS, the counter tablet, the betting counter, the kitchen screen, the stock scanner, the rider phone, the signing tablet, the kiosk and the customer and display screens. The owner or a manager switches each access on once, and staff are never asked. On a device with a staff PIN, only an owner or a manager signed in with their own PIN can change it; anyone else sees "Only the owner or a manager changes this."
+- The owner's own phone (the Business app when it is not a shared till) shows its own Permissions page on the Team screen, with Ask now through LynkOmni's card; the card slides up from the bottom on a phone. A shared till shows the device's access instead (the same setting as its settings sheet).
+- The owner's computer (app.lynkomni.com/business/team) shows this computer's Permissions page and the team's roles side by side where there is room. A role change asks the same step-up card as on the phone, is kept as an audit line and tells the person.
+- A person's own phone, tablet or laptop in any browser keeps the account site's Permissions page (account.lynkomni.com/permissions). The installed phone and desktop apps get the same card before the system's question in section 6 (build table 109.6).
+- Fixed on the way: the customer display's own settings sheet (Tones, Hardware, Send) showed word names instead of words, because those words never travelled with that page; they do now.
+- Size budgets raised with reasons for the devices that carry the new settings and for the owner's computer view; first-screen and tap budgets are unchanged.
+
 ## v0.172.0 (2026-12-08)
 - Permissions (owner: PERMISSIONS UPDATE, master blueprint section 109), for device and browser access and for staff roles, everywhere.
 - Device and browser access: camera, microphone, location, notifications, Bluetooth, contacts, files, NFC, motion and clipboard are each listed with what they are for and the other way when they are refused or missing (catalog/permissions.v1.json). LynkOmni's own card always comes first (what and why, Continue or Not now), and the browser's or phone's own question only after Continue. Nothing is ever asked on a payment, PIN, cash count, void, refund, signature, fiscal or ballot screen. A button phone always gets the other way. On a shared staff device or a customer screen, the owner or a manager switches each access on once in the device's settings and staff are never asked. One shared part (ts/src/permissions.ts AccessGate) is the only code that asks; a test refuses any other.

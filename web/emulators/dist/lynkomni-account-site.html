@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Vpi0fF0jKXwGs7l7O6Bo8eJnXQk6gkZHadcWyKb+hOg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-s8JYMjZHn6bsz8K5Ic/paAfBsKYB+7QhcklSzbgn/xQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -1311,6 +1311,8 @@ ol.wy-list[dir="ltr"] { font-family: var(--font-mono, monospace); }
 .pm-why { color: var(--text-secondary); font-size: .92em; }
 .pm-rights { display: grid; gap: 8px; }
 .pm-rights h3 { margin: 8px 0 0; }
+/* A computer: this device's access and the team side by side where there is room, one above the other where there is not */
+.pm-two { display: grid; gap: 24px; margin-block-start: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: start; }
 
 /* LynkOmni Account in a browser window (and on a phone): original LynkOmni design, tokens only. The window and the controls panel
  * are the same as the browser-frame emulator; the page styles below are the account site's own, built from the shell's parts. */
@@ -8521,7 +8523,7 @@ function permissionsPageHtml(t, states) {
 function deviceAccessHtml(t, on, canChange, kinds = ACCESS_KINDS) {
     const rows = kinds.map((k) => `<li class="pm-item"><label class="pm-switch"><span><strong>${pEsc(t(`pm_k_${k}`))}</strong><span class="pm-for">${pEsc(t(`pm_why_${k}`))}</span></span>
     <input type="checkbox" data-pm-in="device:${k}"${on[k] ? " checked" : ""}${canChange ? "" : ' disabled data-why="pm_why_not_allowed"'}><span class="pm-state">${pEsc(t(on[k] ? "pm_on" : "pm_off"))}</span></label></li>`).join("");
-    return `<section class="pm-page" aria-labelledby="pmDevT"><h2 id="pmDevT">${pEsc(t("pm_device_title"))}</h2><p class="pm-intro">${pEsc(t("pm_device_intro"))}</p><ul class="pm-list">${rows}</ul></section>`;
+    return `<section class="pm-page" aria-labelledby="pmDevT"><h2 id="pmDevT">${pEsc(t("pm_device_title"))}</h2><p class="pm-intro">${pEsc(t("pm_device_intro"))}</p>${canChange ? "" : `<p class="pm-why" role="note">${pEsc(t("pm_why_not_allowed"))}</p>`}<ul class="pm-list">${rows}</ul></section>`;
 }
 function teamRolesHtml(t, people, me, open, areas) {
     const roleWord = (r) => t(`pm_role_${r}`);

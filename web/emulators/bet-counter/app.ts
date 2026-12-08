@@ -358,6 +358,7 @@ const DM = new DeviceMode(DEVICES, "smart-terminal");
 const DEV = wireDevice(DM, { t, icon: (id) => icon(id), screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => { if (TRAIL?.canBack()) TRAIL.back(); else act("go:home"); }, redraw: () => draw(), rtl: () => document.getElementById("screen")?.dir === "rtl" });
 /** The device side of the Emulator Panel (ts/src/emkit.ts): connect request, disconnected and locked screens, practice mode, key tones and vibration. */
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "bet.counter", "Betting counter", { short_side: 420, touch: true, speaker: true }, "android"), (type, payload, origin) => { LOG.emit(type, payload, origin); });
+KIT.role = () => STAFF.find(S.who)?.role ?? null;   // PERMISSIONS UPDATE: only the owner or a manager changes this device's access
 const KW = wireKit(KIT, { t, icon: (id) => icon(id), online: () => S.online, redraw: () => draw() });
 function draw(): void { drawScreen(); KW.after($("#screen")); if (S.view === "lock") TRAIL?.clear("staff_lock"); else TRAIL?.seen(); }
 /** Back and Forward (NAVIGATION UPDATE 102): every counter view is a step of the betting page (the Storefront page has its own
