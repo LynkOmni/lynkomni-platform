@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-DCNQdFVFGG/Nex1BhoHHB4Y40EmUnk8Z+3i8f7GWIhw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-5CB1QhOLiY+qHSnkvWnVPJTtAWayL58lAoiwFE44Fgc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -1215,6 +1215,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .acl-form > :not(.of-field) { grid-column: 1 / -1; }   /* notes, tables, lists and the paste box take the whole width; only single fields sit side by side */
 .acl-jl { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: end; grid-column: 1 / -1; }
 .acl-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-inline-size: 0; }
+.pl-score + .pl-acts { margin-block-start: 8px; }
 .acl-acts > button, .acl-acts > a, .of-sample > button { max-inline-size: 100%; min-inline-size: 0; white-space: normal; overflow-wrap: anywhere; text-align: center; height: auto; }
 .acl-who { max-inline-size: 320px; }
 .acl-trail li { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -15461,7 +15462,7 @@ class PipeView {
         if (l.state === "converted" || l.state === "disqualified")
             return "";
         const mine = l.owner === this.who, boss = ["owner", "manager"].includes(PIPE_PEOPLE.find((p) => p.id === this.who)?.role ?? "");
-        return `<span class="acl-acts pl-acts">${mine && !l.answered ? `<button class="secondary" data-act="of:pl:answer:${l.n}">${plEsc(this.t("pl_answer"))}</button>` : ""}${mine || boss ? `<button class="secondary" data-act="of:pl:convert:${l.n}">${plEsc(this.t("pl_convert"))}</button><button class="link" data-act="of:pl:dq:${l.n}">${plEsc(this.t("pl_set_aside"))}</button>` : ""}</span>`;
+        return `<div class="acl-acts pl-acts">${mine && !l.answered ? `<button class="secondary" data-act="of:pl:answer:${l.n}">${plEsc(this.t("pl_answer"))}</button>` : ""}${mine || boss ? `<button class="secondary" data-act="of:pl:convert:${l.n}">${plEsc(this.t("pl_convert"))}</button><button class="link" data-act="of:pl:dq:${l.n}">${plEsc(this.t("pl_set_aside"))}</button>` : ""}</div>`;
     }
     leadsPage() {
         this.leads.tick();
@@ -15472,7 +15473,7 @@ class PipeView {
             `<strong>${plEsc(l.name || l.company)}</strong><br><span class="note">${plEsc([this.t("pl_lead_n", { n: l.n }), l.name ? l.company : ""].filter(Boolean).join(" · "))}</span>`,
             `${plEsc(l.touches.map((t) => [this.t(`ld_src_${t.source}`), t.campaign || t.partner].filter(Boolean).join(" · ")).join(" + "))}<br><span class="note">${plEsc(`${l.country} · ${l.language}`)}</span>`,
             `${plEsc(l.owner ? this.name(l.owner) : "")}<br><span class="note">${plEsc(l.rule ? this.leads.rules.find((r) => r.id === l.rule)?.name ?? "" : this.t("pl_fallback"))}</span><br>${this.dueHtml(l)}`,
-            `${this.scoreHtml(l)}${this.leadActs(l)}`
+            `<div class="pl-score">${this.scoreHtml(l)}</div>${this.leadActs(l)}`
         ]);
         const dq = this.select("plDq", "dq", "pl_f_dq_reason", this.words("ld_dq_", LEAD_DQ));
         return `${this.top("crm_leads")}<p class="note">${plEsc(this.t("pl_leads_how"))}</p>

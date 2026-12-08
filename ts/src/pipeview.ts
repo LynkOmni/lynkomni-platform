@@ -126,7 +126,7 @@ export class PipeView {
   private leadActs(l: Lead): string {
     if (l.state === "converted" || l.state === "disqualified") return "";
     const mine = l.owner === this.who, boss = ["owner", "manager"].includes(PIPE_PEOPLE.find((p) => p.id === this.who)?.role ?? "");
-    return `<span class="acl-acts pl-acts">${mine && !l.answered ? `<button class="secondary" data-act="of:pl:answer:${l.n}">${plEsc(this.t("pl_answer"))}</button>` : ""}${mine || boss ? `<button class="secondary" data-act="of:pl:convert:${l.n}">${plEsc(this.t("pl_convert"))}</button><button class="link" data-act="of:pl:dq:${l.n}">${plEsc(this.t("pl_set_aside"))}</button>` : ""}</span>`;
+    return `<div class="acl-acts pl-acts">${mine && !l.answered ? `<button class="secondary" data-act="of:pl:answer:${l.n}">${plEsc(this.t("pl_answer"))}</button>` : ""}${mine || boss ? `<button class="secondary" data-act="of:pl:convert:${l.n}">${plEsc(this.t("pl_convert"))}</button><button class="link" data-act="of:pl:dq:${l.n}">${plEsc(this.t("pl_set_aside"))}</button>` : ""}</div>`;
   }
   private leadsPage(): string {
     this.leads.tick();
@@ -136,7 +136,7 @@ export class PipeView {
       `<strong>${plEsc(l.name || l.company)}</strong><br><span class="note">${plEsc([this.t("pl_lead_n", { n: l.n }), l.name ? l.company : ""].filter(Boolean).join(" · "))}</span>`,
       `${plEsc(l.touches.map((t) => [this.t(`ld_src_${t.source}`), t.campaign || t.partner].filter(Boolean).join(" · ")).join(" + "))}<br><span class="note">${plEsc(`${l.country} · ${l.language}`)}</span>`,
       `${plEsc(l.owner ? this.name(l.owner) : "")}<br><span class="note">${plEsc(l.rule ? this.leads.rules.find((r) => r.id === l.rule)?.name ?? "" : this.t("pl_fallback"))}</span><br>${this.dueHtml(l)}`,
-      `${this.scoreHtml(l)}${this.leadActs(l)}`]);
+      `<div class="pl-score">${this.scoreHtml(l)}</div>${this.leadActs(l)}`]);
     const dq = this.select("plDq", "dq", "pl_f_dq_reason", this.words("ld_dq_", LEAD_DQ));
     return `${this.top("crm_leads")}<p class="note">${plEsc(this.t("pl_leads_how"))}</p>
       ${rules ? "" : noticeHtml(this.t, { level: "info", text: this.t("pl_no_rules"), fix: { label: this.t("pl_set_routing"), act: "of:pl:go:crm_routing" } })}
