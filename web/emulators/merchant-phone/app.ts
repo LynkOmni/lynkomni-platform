@@ -12,7 +12,9 @@ import { hintFor } from "../../../ts/src/hints.js";
 import { logoInitialsHtml } from "../../../ts/src/placeholder.js";
 import { phoneFieldHtml, wireFields, countryNamer, phoneValue, phoneDisplay, type FieldCtx } from "../../../ts/src/fields.js";
 import { codeFieldHtml, resendWait, asciiDigits } from "../../../ts/src/codefield.js";
-import { signUpHtml, signInHtml, recoverHtml, lostPhoneHtml, waysStart, waysAct, waysInput, waysTyped } from "../../../ts/src/waysview.js";
+import { signUpHtml, signInHtml, recoverHtml, lostPhoneHtml, waysStart, waysAct, waysInput, waysTyped, stepUpHtml, stepUpOpen } from "../../../ts/src/waysview.js";
+import { BASE_ROLES, deviceAccessHtml, pmRoleChange, teamRolesHtml } from "../../../ts/src/permissions.js";
+import type { Access, PmPerson } from "../../../ts/src/permissions.js";
 import type { WaysLook } from "../../../ts/src/waysview.js";
 import { outsideShown } from "../../../ts/src/waysin.js";
 import { avatarHtml, setBrandPlaceholders, brandSettingsHtml, brandStart, brandAct, brandInput, brandPicture, brandColourFrom, fitBox, trimBox, smallerSize } from "../../../ts/src/brandview.js";
@@ -1637,7 +1639,7 @@ function hubBody(id: string): string {
     case "agent_earnings": extra = `<p class="sub">${esc(t("commission_partner_pays"))}</p>${(ent().outlets ?? 0) !== 0 ? `<ul class="list card">${S.outletList.map((o) => row(o, t("outlet_line"), `outlet:${o}`)).join("")}</ul>` : ""}`; break;
     case "team": extra = `<label class="switch"><span>${esc(t("staff_profit"))}</span><input type="checkbox" data-in="perm" ${S.perms.staffSeeProfit ? "checked" : ""} ${canChangeSettings(S.role) ? "" : 'disabled data-why="owner_only"'}></label>
       ${canChangeSettings(S.role) ? "" : `<p>${esc(t("owner_only"))}</p>`}<ul class="list card">${S.staff.map((x) => row(x.name, t("role_" + x.role))).join("")}</ul>
-      <button class="ghost inline" data-act="invite">${esc(t("invite_staff"))}</button><button class="ghost inline" data-act="clock">${esc(t(S.clockedIn ? "clock_out" : "clock_in"))}</button>`; break;
+      <button class="ghost inline" data-act="invite">${esc(t("invite_staff"))}</button><button class="ghost inline" data-act="clock">${esc(t(S.clockedIn ? "clock_out" : "clock_in"))}</button>${pmTeam()}`; break;
     case "branches_devices": extra = `<button class="rowbtn card" data-item="emulators_link" data-act="hub:emulators">${icon("ui-grid", "prod")}<span class="main"><span class="nm">${esc(t("emp_title"))}</span><span class="sub">${esc(t("emp_intro"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button><button class="rowbtn card" data-act="view:driver">${icon("ui-settings", "prod")}<span class="main"><span class="nm">LynkDriver</span><span class="sub">${esc(driverLine())}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`; extra += `<ul class="list card">${S.devices.map((d) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(d.name)}</span><span class="sub">${esc(t(d.revoked ? "revoked" : "active"))}</span></span>${d.revoked ? "" : `<button class="ghost small" data-act="revoke:${d.id}">${esc(t("it_revoke"))}</button>`}</div></li>`).join("")}</ul><p class="sub">${esc(t("wipe_help"))}</p>${m3Devices()}`; break;
     case "plans_billing": extra = shvPlans() + `<ul class="list card">${TIERS.map((k, i) => `<li><button class="rowbtn" data-act="tier:${k}" aria-pressed="${S.tier === k}"><span class="main"><span class="nm">LynkPOS ${esc(t("tier_" + k))}</span><span class="sub">${esc(t("per_month", { amount: formatMoney((DATA.plans[i] ?? 0) * 100, "USD", locale()) }))}</span></span>${S.tier === k ? icon("ui-check") : ""}</button></li>`).join("")}</ul><p class="sub">${esc(t("prices_usd_note"))}</p>
       <div class="card" data-item="storefront_plans"><h2>${esc(t("sf_plan"))}</h2><ul class="list">${(DATA.storefront?.tiers ?? []).filter((k) => k in (DATA.storefront?.prices_usd ?? {})).map((k) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(t("tier_" + k))}</span><span class="sub">${esc(t("per_month", { amount: formatMoney((DATA.storefront?.prices_usd[k] ?? 0) * 100, "USD", locale()) }))} · ${esc(new Intl.NumberFormat(locale(), { style: "percent", maximumFractionDigits: 2 }).format((DATA.storefront?.share_bps[k] ?? 0) / 10000))}</span></span></div></li>`).join("")}</ul></div>`; break;
@@ -1841,11 +1843,42 @@ const wyLook = (): WaysLook => ({ lang: S.lang, outside: outsideShown(S.toggles.
   emailField: (id, label) => emailFieldHtml({ t }, { id, label, text: WY_TYPED[id] ?? "" }),
   codeField: (id, label) => codeFieldHtml(fieldCtx(), { id, label, value: WY_TYPED[id] ?? "" }) });
 const wySync = (): typeof WY => { WY.now = Math.floor(Date.now() / 1000); WY.online = online(); return WY; };
+// ---- PERMISSIONS UPDATE (section 109): this shared device's access and the team's roles --------------------------------------
+/** A shared staff device's access is decided once by the owner or a manager; staff are never asked. Roles use the one base role
+ *  system (catalog/enterprise.v1.json); a change needs the step-up card (staff_role_change), is audit-logged and the person is told. */
+const PM = { device: { camera: true, notifications: true, bluetooth: true } as Partial<Record<Access, boolean>>, open: null as string | null, roles: {} as Record<string, string>, pending: null as { id: string; role: string } | null };
+const PM_AREAS = ["acc", "inv", "crm", "stat"] as const;
+const pmBase = (r: string): string => (BASE_ROLES.includes(r) ? r : "staff");
+const pmPeople = (): PmPerson[] => S.staff.map((x) => ({ id: x.id, name: x.name, role: PM.roles[x.id] ?? pmBase(x.role) }));
+const pmMe = (): PmPerson => pmPeople().find((p) => p.role === pmBase(S.role)) ?? { id: "me", name: "", role: pmBase(S.role) };
+function pmTeam(): string {
+  const step = PM.pending && WY.step?.action === "staff_role_change" ? stepUpHtml(wyLook(), wySync()) : "";
+  return `${deviceAccessHtml(t, PM.device, S.role === "owner" || S.role === "manager")}${teamRolesHtml(t, pmPeople(), pmMe(), PM.open, PM_AREAS)}${step}`;
+}
+function pmChange(k: string, el: HTMLInputElement & HTMLSelectElement): void {
+  if (k.startsWith("device:")) { if (S.role === "owner" || S.role === "manager") PM.device[k.slice(7) as Access] = el.checked; draw(); return; }
+  if (!k.startsWith("role:")) return;
+  const who = pmPeople().find((p) => p.id === k.slice(5)), me = pmMe();
+  if (!who || pmRoleChange(me.id, me.role, who.id, who.role, el.value)) { draw(); return; }
+  PM.pending = { id: who.id, role: el.value };
+  stepUpOpen(WY, "staff_role_change", "go:pmrole");
+  draw();
+}
+function pmRoleDone(): void {
+  const p = PM.pending; PM.pending = null;
+  if (!p) return;
+  const who = pmPeople().find((x) => x.id === p.id), me = pmMe();
+  if (!who || pmRoleChange(me.id, me.role, who.id, who.role, p.role)) return;
+  PM.roles[p.id] = p.role;
+  emit("role.set", { person: p.id, role: p.role, by: me.id }, "server");   // the audit line, written by the cloud
+  toast(t("pm_role_changed", { name: who.name, role: t(`pm_role_${p.role}`) }));
+}
 function wyAct(a: string): void {
   const r = waysAct(WY, a, wySample);
   for (const e of r.also ?? []) emit(e, {}, "server");
   if (r.go === "signup" || r.go === "recover") { S.screen = r.go; if (r.go === "signup") { WY.su.done = []; if (!WY.out.provider) WY.su.start = null; } }
   if (r.go === "signin") S.screen = "phone";
+  if (r.go === "pmrole") pmRoleDone();   // the step-up card passed for staff_role_change
   // account events are written by the cloud only (identity/events.v1.json), so the log shows them as the cloud's
   if (r.event === "SessionStarted" || r.event === "AccountCreated") { emit(r.event, { site: "merchant" }, "server"); S.screen = "choose"; }
   else if (r.event) emit(r.event, {}, "server");
@@ -2310,6 +2343,7 @@ function m3Change(k: string, el: HTMLInputElement & HTMLSelectElement): void {
 }
 function onChange(el: HTMLInputElement & HTMLSelectElement): void {
   const k = el.dataset["in"] ?? "";
+  if (el.dataset["pmIn"]) { pmChange(el.dataset["pmIn"], el); return; }   // PERMISSIONS UPDATE: this device's access, a team member's role
   if ((el.dataset["act"] ?? "") === "ppl:checker") { PH.pickChecker(el.value); draw(); return; }
   if (k === "la:brief") { AX.brief = (el as HTMLInputElement).checked; draw(); return; }
   if (k.startsWith("wy:")) { waysInput(WY, k, el.value, (el as HTMLInputElement).checked); if ((el as HTMLInputElement).type === "checkbox" || el.tagName === "SELECT") draw(); return; }   // typing already updated in place
@@ -2384,6 +2418,8 @@ function go(id: string): void {
 function wire(): void {
   document.addEventListener("click", (ev) => {
     const target = ev.target as HTMLElement;
+    const pmB = target.closest<HTMLElement>('[data-pm^="rights:"]');
+    if (pmB) { const id = (pmB.dataset["pm"] ?? "").slice(7); PM.open = PM.open === id ? null : id; draw(); return; }
     const el = target.closest<HTMLElement>("[data-act]");
     if (!el || (el as HTMLButtonElement).disabled) return;
     if (el.dataset["act"] === "closesheet" && el.classList.contains("scrim") && target.closest("[data-stop]")) return;   // taps inside the sheet

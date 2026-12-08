@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "28305732430f0b38e7a113cdeb57540a766d92fac836d7c91224f8883030d811",
+ "source_sha256": "eba9196287811d28ecae340c67ded0d466ec3e7ca4036782112cea1b3e97711c",
  "texts": {
   "active_sessions": "有効なセッション",
   "add_passkey": "パスキーを追加",
@@ -197,6 +197,7 @@
   "page_panel": "LynkSurvey パネル",
   "page_payments": "定額自動払い",
   "page_payslips": "給与明細",
+  "page_permissions": "アクセス許可",
   "page_privacy": "プライバシーとデータ",
   "page_profile": "プロフィール",
   "page_security": "セキュリティセンター",

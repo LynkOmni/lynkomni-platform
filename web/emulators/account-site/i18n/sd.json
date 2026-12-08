@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "28305732430f0b38e7a113cdeb57540a766d92fac836d7c91224f8883030d811",
+ "source_sha256": "eba9196287811d28ecae340c67ded0d466ec3e7ca4036782112cea1b3e97711c",
  "texts": {
   "active_sessions": "فعال سيشن",
   "add_passkey": "پاس ڪي شامل ڪريو",
@@ -197,6 +197,7 @@
   "page_panel": "LynkSurvey پينل",
   "page_payments": "مستقل ادائگيون",
   "page_payslips": "پگهار جون پرچيون",
+  "page_permissions": "اجازتون",
   "page_privacy": "رازداري ۽ ڊيٽا",
   "page_profile": "پروفائل",
   "page_security": "سلامتي مرڪز",

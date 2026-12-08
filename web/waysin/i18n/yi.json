@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
+ "source_sha256": "c4eebd276d095fcbe833b352ce286996dfc0b9e184445b2a95163863e391a8fd",
  "texts": {
   "wy_activity_title": "זיכערהייט אַקטיוויטעט",
   "wy_add_contact": "צולייגן אַ מענטש",
@@ -272,6 +272,7 @@
   "wy_su_act_remove_passkey": "אַוועקנעמען אַ דורכשליסל",
   "wy_su_act_remove_security_key": "אַוועקנעמען אַ זיכערהייט־שליסל",
   "wy_su_act_sign_out_everywhere": "פֿאַרשליסן אַלץ און אַרויסגיין אומעטום",
+  "wy_su_act_staff_role_change": "ענדערן די ראָלע פֿון אַ מיטגליד",
   "wy_su_act_strongest_mode_off": "אויסלעשן די שטאַרקסטע באַשיצונג",
   "wy_su_act_turn_off_two_factor": "אויסלעשן 2FA",
   "wy_su_act_unlink_outside_sign_in": "אָפּבינדן אַ דרויסנדיקן אַרײַנגאַנג",

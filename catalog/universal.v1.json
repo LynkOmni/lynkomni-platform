@@ -324,6 +324,11 @@
    "id": "outside_links",
    "what": "Every link that leaves LynkOmni, anywhere in the ecosystem, goes only through ts/src/outlink.ts: it opens in a new tab with no opener and no referrer, only after the notice that the person is leaving LynkOmni (every time, a stronger warning on a look-alike address, never on a payment, PIN, cash count, void, refund, signature or fiscal screen); inside LynkOmni means only the hosts of catalog/addresses.v1.json; a device with no browser shows the address and its QR instead; a licensed partner's secure page inside a LynkOmni step is not a leave",
    "enforced_by": "tests/test_outlinks.py"
+  },
+  {
+   "id": "permissions",
+   "what": "Every use of a device or browser access (camera, microphone, location, notifications, Bluetooth, contacts, files, NFC, motion, clipboard) goes only through ts/src/permissions.ts AccessGate: LynkOmni's own card first (what and why), the system's question only after Continue, never on a payment, PIN, cash count, void, refund, signature, fiscal or ballot screen, always another way when refused or missing; a shared staff or customer device's access is decided once by the owner or a manager and staff are never asked; a person's own Permissions page shows every access, why and how to change it. Staff roles come only from the one base role system: nobody changes their own role, only the owner or a manager changes one, only the owner touches the owner role, every change passes the step-up card (staff_role_change), is audit-logged and the person is told",
+   "enforced_by": "tests/test_permissions.py"
   }
  ],
  "not_applicable": {

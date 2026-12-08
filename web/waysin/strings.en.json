@@ -258,6 +258,7 @@
  "wy_su_act_new_backup_codes": "make new backup codes",
  "wy_su_act_new_recovery_code": "make a new recovery code",
  "wy_su_act_owner_role_change": "change the owner role",
+ "wy_su_act_staff_role_change": "change a team member's role",
  "wy_su_act_ownership_transfer": "hand over ownership",
  "wy_su_act_password_change": "change your password",
  "wy_su_act_payout_change": "change where your payouts go",

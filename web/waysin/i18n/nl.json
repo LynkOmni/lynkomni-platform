@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
+ "source_sha256": "c4eebd276d095fcbe833b352ce286996dfc0b9e184445b2a95163863e391a8fd",
  "texts": {
   "wy_activity_title": "Beveiligingsactiviteit",
   "wy_add_contact": "Persoon toevoegen",
@@ -272,6 +272,7 @@
   "wy_su_act_remove_passkey": "een toegangssleutel te verwijderen",
   "wy_su_act_remove_security_key": "een beveiligingssleutel te verwijderen",
   "wy_su_act_sign_out_everywhere": "alles te vergrendelen en overal af te melden",
+  "wy_su_act_staff_role_change": "de rol van een teamlid wijzigen",
   "wy_su_act_strongest_mode_off": "de sterkste beveiliging uit te zetten",
   "wy_su_act_turn_off_two_factor": "2FA uit te zetten",
   "wy_su_act_unlink_outside_sign_in": "een externe aanmelding te ontkoppelen",

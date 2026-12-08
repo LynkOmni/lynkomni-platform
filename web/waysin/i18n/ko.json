@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
+ "source_sha256": "c4eebd276d095fcbe833b352ce286996dfc0b9e184445b2a95163863e391a8fd",
  "texts": {
   "wy_activity_title": "보안 활동",
   "wy_add_contact": "사람 추가",
@@ -272,6 +272,7 @@
   "wy_su_act_remove_passkey": "패스키를 삭제",
   "wy_su_act_remove_security_key": "보안 키를 삭제",
   "wy_su_act_sign_out_everywhere": "모든 것을 잠그고 모든 곳에서 로그아웃",
+  "wy_su_act_staff_role_change": "팀원의 역할 변경",
   "wy_su_act_strongest_mode_off": "최강 보호를 끄기",
   "wy_su_act_turn_off_two_factor": "2FA를 끄기",
   "wy_su_act_unlink_outside_sign_in": "외부 로그인 연결을 해제",

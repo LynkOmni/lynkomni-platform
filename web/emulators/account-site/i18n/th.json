@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "28305732430f0b38e7a113cdeb57540a766d92fac836d7c91224f8883030d811",
+ "source_sha256": "eba9196287811d28ecae340c67ded0d466ec3e7ca4036782112cea1b3e97711c",
  "texts": {
   "active_sessions": "เซสชันที่ใช้งานอยู่",
   "add_passkey": "เพิ่มพาสคีย์",
@@ -197,6 +197,7 @@
   "page_panel": "กลุ่มผู้ตอบ LynkSurvey",
   "page_payments": "การชำระเงินประจำ",
   "page_payslips": "สลิปเงินเดือน",
+  "page_permissions": "สิทธิ์การเข้าถึง",
   "page_privacy": "ความเป็นส่วนตัวและข้อมูล",
   "page_profile": "โปรไฟล์",
   "page_security": "ศูนย์ความปลอดภัย",

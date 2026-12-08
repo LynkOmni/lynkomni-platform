@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "28305732430f0b38e7a113cdeb57540a766d92fac836d7c91224f8883030d811",
+ "source_sha256": "eba9196287811d28ecae340c67ded0d466ec3e7ca4036782112cea1b3e97711c",
  "texts": {
   "active_sessions": "Active sessions",
   "add_passkey": "Add a passkey",
@@ -197,6 +197,7 @@
   "page_panel": "LynkSurvey Panel",
   "page_payments": "Standing payments",
   "page_payslips": "Payslips",
+  "page_permissions": "Permissions",
   "page_privacy": "Privacy and data",
   "page_profile": "Profile",
   "page_security": "Security Center",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "28305732430f0b38e7a113cdeb57540a766d92fac836d7c91224f8883030d811",
+ "source_sha256": "eba9196287811d28ecae340c67ded0d466ec3e7ca4036782112cea1b3e97711c",
  "texts": {
   "active_sessions": "सक्रिय सत्र",
   "add_passkey": "पासकी जोड़ें",
@@ -197,6 +197,7 @@
   "page_panel": "LynkSurvey पैनल",
   "page_payments": "स्थायी भुगतान",
   "page_payslips": "वेतन पर्चियाँ",
+  "page_permissions": "अनुमतियाँ",
   "page_privacy": "गोपनीयता और डेटा",
   "page_profile": "प्रोफ़ाइल",
   "page_security": "सुरक्षा केंद्र",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "28305732430f0b38e7a113cdeb57540a766d92fac836d7c91224f8883030d811",
+ "source_sha256": "eba9196287811d28ecae340c67ded0d466ec3e7ca4036782112cea1b3e97711c",
  "texts": {
   "active_sessions": "활성 세션",
   "add_passkey": "패스키 추가",
@@ -197,6 +197,7 @@
   "page_panel": "LynkSurvey 패널",
   "page_payments": "정기 자동 결제",
   "page_payslips": "급여 명세서",
+  "page_permissions": "권한",
   "page_privacy": "개인정보 및 데이터",
   "page_profile": "프로필",
   "page_security": "보안 센터",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "28305732430f0b38e7a113cdeb57540a766d92fac836d7c91224f8883030d811",
+ "source_sha256": "eba9196287811d28ecae340c67ded0d466ec3e7ca4036782112cea1b3e97711c",
  "texts": {
   "active_sessions": "Aktywne sesje",
   "add_passkey": "Dodaj klucz dostępu",
@@ -197,6 +197,7 @@
   "page_panel": "Panel LynkSurvey",
   "page_payments": "Płatności stałe",
   "page_payslips": "Odcinki wypłat",
+  "page_permissions": "Uprawnienia",
   "page_privacy": "Prywatność i dane",
   "page_profile": "Profil",
   "page_security": "Centrum bezpieczeństwa",

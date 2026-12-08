@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
+ "source_sha256": "c4eebd276d095fcbe833b352ce286996dfc0b9e184445b2a95163863e391a8fd",
  "texts": {
   "wy_activity_title": "Okwenzeka kwezokuphepha",
   "wy_add_contact": "Engeza umuntu",
@@ -272,6 +272,7 @@
   "wy_su_act_remove_passkey": "ususe ukhiye wokungena",
   "wy_su_act_remove_security_key": "ususe ukhiye wokuphepha",
   "wy_su_act_sign_out_everywhere": "ukhiye konke uphume yonke indawo",
+  "wy_su_act_staff_role_change": "ukushintsha indima yelungu lethimba",
   "wy_su_act_strongest_mode_off": "uvale ukuvikela okuqine kakhulu",
   "wy_su_act_turn_off_two_factor": "uvale i-2FA",
   "wy_su_act_unlink_outside_sign_in": "unqamule ukungena kwangaphandle",

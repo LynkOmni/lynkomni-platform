@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "4050623b9f84e35a5550916ca1990ac29a953dbd672660f970d9eef47b6fd83c",
+ "source_sha256": "c4eebd276d095fcbe833b352ce286996dfc0b9e184445b2a95163863e391a8fd",
  "texts": {
   "wy_activity_title": "सुरक्षा गतिविधि",
   "wy_add_contact": "व्यक्ति जोड़ें",
@@ -272,6 +272,7 @@
   "wy_su_act_remove_passkey": "पासकी हटाने",
   "wy_su_act_remove_security_key": "सिक्योरिटी की हटाने",
   "wy_su_act_sign_out_everywhere": "सब कुछ लॉक करने और हर जगह से साइन आउट करने",
+  "wy_su_act_staff_role_change": "टीम के किसी सदस्य की भूमिका बदलना",
   "wy_su_act_strongest_mode_off": "सबसे मज़बूत सुरक्षा बंद करने",
   "wy_su_act_turn_off_two_factor": "2FA बंद करने",
   "wy_su_act_unlink_outside_sign_in": "बाहरी साइन-इन अलग करने",
