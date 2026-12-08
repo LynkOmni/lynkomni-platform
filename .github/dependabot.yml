@@ -24,6 +24,11 @@ updates:
     schedule: {interval: weekly, day: monday, time: "06:00", timezone: Etc/UTC}
     labels: [dependencies, automation-draft]
     commit-message: {prefix: "deps(android)"}
+    # The code scan (.github/workflows/codeql.yml) builds Kotlin and supports only versions below 2.4.30 (8 December 2026,
+    # PR #286 with Kotlin 2.5.0 could not be scanned). Remove this when CodeQL supports the newer Kotlin.
+    ignore:
+      - dependency-name: "org.jetbrains.kotlin*"
+        versions: [">= 2.4.30"]
   - package-ecosystem: swift
     directory: /ios
     schedule: {interval: weekly, day: monday, time: "06:00", timezone: Etc/UTC}
