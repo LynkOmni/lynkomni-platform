@@ -1,0 +1,2727 @@
+{
+ "version": 1,
+ "agreed": "2026-12-02",
+ "rule": "Owner, 2026-12-02: LynkAcc and LynkCRM are the enterprise hubs and serve each other; their parts branch to LynkInv, LynkProj, LynkHR, LynkStock and the other related products, which are raised to the same enterprise level; every product fully handles what is assigned to it on its own; everything is proved by Johnny's enterprise tasks, set at Microsoft with invented sample figures. A requirement is accepted only when its task has passed.",
+ "standalone_rule": "One engine, many doors: a requirement's home product owns its engine and records; every product in doors offers it on its own through that same engine, with nothing built twice, and the records stay put when the home product is added later.",
+ "specs": {
+  "erp": "LynkAcc Global Enterprise ERP Master Specification 2.0 (2026-12-02)",
+  "crm": "LynkCRM Global Enterprise CRM Master Specification 1.0 (2026-12-02)"
+ },
+ "statuses": [
+  "due",
+  "partial",
+  "accepted",
+  "not_applicable"
+ ],
+ "shared_homes": [
+  "lynkflow"
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "name": "Requirements register and failing acceptance tests"
+  },
+  {
+   "n": 2,
+   "name": "Ledger core and CRM core"
+  },
+  {
+   "n": 3,
+   "name": "Order to cash"
+  },
+  {
+   "n": 4,
+   "name": "Procure to pay and stock"
+  },
+  {
+   "n": 5,
+   "name": "People, pay and commission"
+  },
+  {
+   "n": 6,
+   "name": "Projects, revenue, assets and leases"
+  },
+  {
+   "n": 7,
+   "name": "Service and engagement"
+  },
+  {
+   "n": 8,
+   "name": "Marketing"
+  },
+  {
+   "n": 9,
+   "name": "Territories, forecast, partners, controlling and budgets"
+  },
+  {
+   "n": 10,
+   "name": "Manufacturing, group and currencies"
+  },
+  {
+   "n": 11,
+   "name": "The rest of both specifications"
+  }
+ ],
+ "requirements": [
+  {
+   "id": "ORG-001",
+   "spec": "erp",
+   "section": "4",
+   "home": "lynkacc",
+   "doors": [
+    "lynkcrm",
+    "lynkinv",
+    "lynkstock",
+    "lynkhr",
+    "lynkproject"
+   ],
+   "step": 2,
+   "text": "Group, legal entities, branches and departments, each entity with jurisdiction, functional currency, fiscal calendar and accounting framework",
+   "status": "accepted"
+  },
+  {
+   "id": "ORG-002",
+   "spec": "erp",
+   "section": "4",
+   "home": "lynkacc",
+   "doors": [
+    "lynkcrm"
+   ],
+   "step": 2,
+   "text": "Books per entity with a switch, entity-specific chart mapped to a group chart",
+   "status": "accepted"
+  },
+  {
+   "id": "ORG-003",
+   "spec": "erp",
+   "section": "4",
+   "home": "lynkacc",
+   "doors": [
+    "lynkcrm",
+    "lynkinv",
+    "lynkstock",
+    "lynkhr",
+    "lynkproject"
+   ],
+   "step": 11,
+   "text": "Support access across tenants only with approval, a time limit, a reason, strong sign-in and a tamper-evident record",
+   "status": "due"
+  },
+  {
+   "id": "MDM-001",
+   "spec": "erp",
+   "section": "5",
+   "home": "lynkacc",
+   "doors": [
+    "lynkcrm",
+    "lynkinv",
+    "lynkstock",
+    "lynkhr",
+    "lynkproject"
+   ],
+   "step": 2,
+   "text": "Golden records with duplicate detection, merge with survivorship rules and data stewardship queues",
+   "status": "accepted"
+  },
+  {
+   "id": "MDM-002",
+   "spec": "erp",
+   "section": "5",
+   "home": "lynkacc",
+   "doors": [
+    "lynkcrm",
+    "lynkinv",
+    "lynkstock"
+   ],
+   "step": 4,
+   "text": "A second person approves changes to bank details, tax IDs, payment terms and legal identity",
+   "status": "due"
+  },
+  {
+   "id": "MDM-003",
+   "spec": "erp",
+   "section": "5",
+   "home": "lynkacc",
+   "doors": [
+    "lynkcrm",
+    "lynkinv",
+    "lynkstock",
+    "lynkhr",
+    "lynkproject"
+   ],
+   "step": 2,
+   "text": "Effective dating, version history, source and data-quality score on master records",
+   "status": "accepted"
+  },
+  {
+   "id": "MDM-004",
+   "spec": "erp",
+   "section": "5",
+   "home": "lynkacc",
+   "doors": [
+    "lynkcrm",
+    "lynkinv",
+    "lynkstock",
+    "lynkhr",
+    "lynkproject"
+   ],
+   "step": 2,
+   "text": "Bulk import with a dry run, row-level errors, idempotency and undo",
+   "status": "accepted"
+  },
+  {
+   "id": "MDM-005",
+   "spec": "erp",
+   "section": "5",
+   "home": "lynkacc",
+   "doors": [
+    "lynkcrm",
+    "lynkinv",
+    "lynkstock",
+    "lynkhr",
+    "lynkproject"
+   ],
+   "step": 2,
+   "text": "No hard delete of a record that posted, contractual or audit evidence refers to",
+   "status": "accepted"
+  },
+  {
+   "id": "GL-001",
+   "spec": "erp",
+   "section": "6",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 2,
+   "text": "Several ledgers per entity for parallel accounting principles",
+   "status": "accepted"
+  },
+  {
+   "id": "GL-002",
+   "spec": "erp",
+   "section": "6",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 2,
+   "text": "Transaction, functional and presentation currency with original amounts and rate source kept",
+   "status": "accepted"
+  },
+  {
+   "id": "GL-003",
+   "spec": "erp",
+   "section": "6",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 2,
+   "text": "Account, ledger, entity, period, currency, source, posting date, document date and dimensions on every posting",
+   "status": "accepted"
+  },
+  {
+   "id": "GL-004",
+   "spec": "erp",
+   "section": "6",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 2,
+   "text": "Journal lifecycle: draft, submitted, approved, posted, reversed or corrected, archived",
+   "status": "accepted"
+  },
+  {
+   "id": "GL-005",
+   "spec": "erp",
+   "section": "6",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 2,
+   "text": "Debits equal credits; valid accounts and dimensions; at least two lines",
+   "status": "accepted"
+  },
+  {
+   "id": "GL-006",
+   "spec": "erp",
+   "section": "6",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 2,
+   "text": "Posting is atomic, idempotent by key and source event, and safe under concurrency",
+   "status": "accepted"
+  },
+  {
+   "id": "GL-007",
+   "spec": "erp",
+   "section": "6",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 2,
+   "text": "Closed or locked periods refuse ordinary postings; authorised adjustments follow policy",
+   "status": "accepted"
+  },
+  {
+   "id": "GL-008",
+   "spec": "erp",
+   "section": "6",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 2,
+   "text": "Reversals reference the original with reason and authority; nothing posted is silently changed",
+   "status": "accepted"
+  },
+  {
+   "id": "GL-009",
+   "spec": "erp",
+   "section": "6",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 2,
+   "text": "Zero-value, statistical and memorandum journals only through their own journal classes",
+   "status": "accepted"
+  },
+  {
+   "id": "GL-010",
+   "spec": "erp",
+   "section": "6",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 2,
+   "text": "Rounding follows documented rules and is never hidden by forced balancing",
+   "status": "accepted"
+  },
+  {
+   "id": "GL-011",
+   "spec": "erp",
+   "section": "6",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 2,
+   "text": "All journal types; recurring journals, templates, allocations, accrual and prepayment schedules",
+   "status": "accepted"
+  },
+  {
+   "id": "GL-012",
+   "spec": "erp",
+   "section": "6",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 2,
+   "text": "Soft close, hard close, lock, reopen with approval, prior-period adjustment, close calendar",
+   "status": "accepted"
+  },
+  {
+   "id": "GL-013",
+   "spec": "erp",
+   "section": "6",
+   "home": "lynkacc",
+   "doors": [
+    "lynkcrm",
+    "lynkproject",
+    "lynkhr"
+   ],
+   "step": 2,
+   "text": "Dimensions: department, cost and profit centre, project, location, branch, business unit, product line, segment, contract, fund and own dimensions",
+   "status": "accepted"
+  },
+  {
+   "id": "GL-014",
+   "spec": "erp",
+   "section": "6",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 2,
+   "text": "Document splitting, intercompany balancing, suspense controls and subledger reconciliation",
+   "status": "accepted"
+  },
+  {
+   "id": "GL-015",
+   "spec": "erp",
+   "section": "6",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 2,
+   "text": "Drill-through from report to account, journal, source document, approval and audit",
+   "status": "accepted"
+  },
+  {
+   "id": "GL-016",
+   "spec": "erp",
+   "section": "6",
+   "home": "lynkacc",
+   "doors": [
+    "lynkstat"
+   ],
+   "step": 2,
+   "text": "Trial balance, ledger, journals, statements, comparatives, budget against actual; report parameters kept so any report can be reproduced",
+   "status": "accepted"
+  },
+  {
+   "id": "AP-001",
+   "spec": "erp",
+   "section": "7.1",
+   "home": "lynkacc",
+   "doors": [
+    "lynkstock"
+   ],
+   "step": 4,
+   "text": "Supplier onboarding with tax and bank validation, terms, risk flags and approval",
+   "status": "due"
+  },
+  {
+   "id": "AP-002",
+   "spec": "erp",
+   "section": "7.1",
+   "home": "lynkacc",
+   "doors": [
+    "lynkstock"
+   ],
+   "step": 4,
+   "text": "Bills by hand, e-invoice, file import and photo reading with a person confirming",
+   "status": "partial",
+   "evidence": {
+    "file": "services/accounting.py",
+    "marker": "def record_bill(s, m, by"
+   }
+  },
+  {
+   "id": "AP-003",
+   "spec": "erp",
+   "section": "7.1",
+   "home": "lynkacc",
+   "doors": [
+    "lynkstock"
+   ],
+   "step": 4,
+   "text": "Three-way match with tolerances, partial receipts, variances and an exception queue",
+   "status": "due"
+  },
+  {
+   "id": "AP-004",
+   "spec": "erp",
+   "section": "7.1",
+   "home": "lynkacc",
+   "doors": [
+    "lynkstock"
+   ],
+   "step": 4,
+   "text": "Duplicate detection by supplier, invoice number, date, currency, amount, file and near matches",
+   "status": "due"
+  },
+  {
+   "id": "AP-005",
+   "spec": "erp",
+   "section": "7.1",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 4,
+   "text": "Credit and debit notes, prepayments, retainage, recurring bills, multi-entity, payment runs",
+   "status": "due"
+  },
+  {
+   "id": "AP-006",
+   "spec": "erp",
+   "section": "7.1",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 4,
+   "text": "Payment approval, bank files through the provider, status, remittance and reconciliation",
+   "status": "due"
+  },
+  {
+   "id": "AP-007",
+   "spec": "erp",
+   "section": "7.1",
+   "home": "lynkacc",
+   "doors": [
+    "lynkstock"
+   ],
+   "step": 4,
+   "text": "Supplier ageing, cash needs, held bills and AP-to-GL reconciliation",
+   "status": "due"
+  },
+  {
+   "id": "AR-001",
+   "spec": "erp",
+   "section": "7.2",
+   "home": "lynkinv",
+   "doors": [
+    "lynkacc",
+    "lynkcrm"
+   ],
+   "step": 3,
+   "text": "Customer credit profiles, limits, terms, billing schedules and disputes",
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/saleslive.ts",
+    "marker": "  setProfile(p: Partial<Profile> & { name: string }): Res {"
+   }
+  },
+  {
+   "id": "AR-002",
+   "spec": "erp",
+   "section": "7.2",
+   "home": "lynkinv",
+   "doors": [
+    "lynkacc",
+    "lynkcrm",
+    "lynkproject"
+   ],
+   "step": 3,
+   "text": "One-off, recurring, subscription, milestone, deposit, partial, contract and usage invoices",
+   "status": "due"
+  },
+  {
+   "id": "AR-003",
+   "spec": "erp",
+   "section": "7.2",
+   "home": "lynkinv",
+   "doors": [
+    "lynkacc"
+   ],
+   "step": 3,
+   "text": "Receipts, allocation, unapplied cash, refunds, write-offs, credit notes and payment plans",
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/acclive.ts",
+    "marker": "  creditNoteFromSales(o: {"
+   }
+  },
+  {
+   "id": "AR-004",
+   "spec": "erp",
+   "section": "7.2",
+   "home": "lynkinv",
+   "doors": [
+    "lynkacc",
+    "lynkcrm"
+   ],
+   "step": 3,
+   "text": "Dunning, reminders, statements, collection queues and communication history",
+   "status": "due"
+  },
+  {
+   "id": "AR-005",
+   "spec": "erp",
+   "section": "7.2",
+   "home": "lynkacc",
+   "doors": [
+    "lynkinv",
+    "lynkcrm"
+   ],
+   "step": 3,
+   "text": "Ageing, days sales outstanding, exposure and AR-to-GL reconciliation",
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/acclive.ts",
+    "marker": "  dso(from: string, to: string): number | null {"
+   }
+  },
+  {
+   "id": "AR-006",
+   "spec": "erp",
+   "section": "7.2",
+   "home": "lynkacc",
+   "doors": [
+    "lynkinv"
+   ],
+   "step": 3,
+   "text": "Expected credit loss with documented assumptions, provision matrices and forward-looking overlays",
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/acclive.ts",
+    "marker": "  ecl(asOf: string) {"
+   }
+  },
+  {
+   "id": "BNK-001",
+   "spec": "erp",
+   "section": "7.3",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 2,
+   "text": "Many banks, accounts, currencies; statements in CSV, XLSX, OFX, QIF, MT940 and CAMT.053",
+   "status": "accepted"
+  },
+  {
+   "id": "BNK-002",
+   "spec": "erp",
+   "section": "7.3",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 11,
+   "text": "Bank feeds through authorised providers with consent lifecycle",
+   "status": "due"
+  },
+  {
+   "id": "BNK-003",
+   "spec": "erp",
+   "section": "7.3",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 2,
+   "text": "One-to-one, one-to-many, many-to-one, partial and tolerance matching with rules",
+   "status": "accepted"
+  },
+  {
+   "id": "BNK-004",
+   "spec": "erp",
+   "section": "7.3",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 2,
+   "text": "Duplicate statements, reversals, import errors and unmatched items handled",
+   "status": "accepted"
+  },
+  {
+   "id": "BNK-005",
+   "spec": "erp",
+   "section": "7.3",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 2,
+   "text": "Reconciliation locked, reopened with authority, adjustments with evidence",
+   "status": "accepted"
+  },
+  {
+   "id": "BNK-006",
+   "spec": "erp",
+   "section": "7.3",
+   "home": "lynkacc",
+   "doors": [
+    "lynkstat"
+   ],
+   "step": 9,
+   "text": "Cash position, short-term cash forecast and liquidity scenarios",
+   "status": "due"
+  },
+  {
+   "id": "FA-001",
+   "spec": "erp",
+   "section": "7.4",
+   "home": "lynkacc",
+   "doors": [
+    "lynkstock"
+   ],
+   "step": 6,
+   "text": "Asset register with categories, components, location, custodian, life, residual and conventions",
+   "status": "due"
+  },
+  {
+   "id": "FA-002",
+   "spec": "erp",
+   "section": "7.4",
+   "home": "lynkacc",
+   "doors": [
+    "lynkproject"
+   ],
+   "step": 6,
+   "text": "Capitalisation, construction in progress, transfers, impairment, revaluation, disposal",
+   "status": "due"
+  },
+  {
+   "id": "FA-003",
+   "spec": "erp",
+   "section": "7.4",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 6,
+   "text": "Depreciation methods with effective dates, schedules, journals and roll-forward",
+   "status": "due"
+  },
+  {
+   "id": "FA-004",
+   "spec": "erp",
+   "section": "7.4",
+   "home": "lynkacc",
+   "doors": [
+    "lynkstock"
+   ],
+   "step": 6,
+   "text": "Physical verification, evidence, insurance and maintenance links; asset subledger agrees to GL",
+   "status": "due"
+  },
+  {
+   "id": "TAX-001",
+   "spec": "erp",
+   "section": "7.5",
+   "home": "lynkacc",
+   "doors": [
+    "lynkinv",
+    "lynkstock"
+   ],
+   "step": 3,
+   "text": "Effective-dated tax rates and determination: inclusive, exclusive, compound, exempt, reverse charge, place of supply",
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/taxlive.ts",
+    "marker": "  boxes("
+   }
+  },
+  {
+   "id": "TAX-002",
+   "spec": "erp",
+   "section": "7.5",
+   "home": "lynkacc",
+   "doors": [
+    "lynkinv"
+   ],
+   "step": 3,
+   "text": "Tax codes mapped to accounts and return boxes; rounding and currency rules documented",
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/taxlive.ts",
+    "marker": "  boxes("
+   }
+  },
+  {
+   "id": "TAX-003",
+   "spec": "erp",
+   "section": "7.5",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 11,
+   "text": "Return preparation, reconciliation, review and filing only through a supported integration",
+   "status": "due"
+  },
+  {
+   "id": "TAX-004",
+   "spec": "erp",
+   "section": "7.5",
+   "home": "lynkinv",
+   "doors": [
+    "lynkacc"
+   ],
+   "step": 11,
+   "text": "E-invoicing only where the country pack is validated; never shown as compliant before",
+   "status": "due"
+  },
+  {
+   "id": "EXP-001",
+   "spec": "erp",
+   "section": "7.6",
+   "home": "lynkacc",
+   "doors": [
+    "lynkhr"
+   ],
+   "step": 5,
+   "text": "Expense claims, cards, receipts, per diem, mileage, policy checks, approval and reimbursement",
+   "status": "due"
+  },
+  {
+   "id": "EXP-002",
+   "spec": "erp",
+   "section": "7.6",
+   "home": "lynkacc",
+   "doors": [
+    "lynkhr",
+    "lynkproject",
+    "lynkcrm"
+   ],
+   "step": 5,
+   "text": "Expenses allocated to projects and customers; duplicate receipts caught",
+   "status": "due"
+  },
+  {
+   "id": "PAY-001",
+   "spec": "erp",
+   "section": "7.6",
+   "home": "lynkhr",
+   "doors": [
+    "lynkacc"
+   ],
+   "step": 5,
+   "text": "Payroll journals and control reconciliation; statutory calculation only through a validated country engine or partner",
+   "status": "due"
+  },
+  {
+   "id": "TRS-001",
+   "spec": "erp",
+   "section": "7.7",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 9,
+   "text": "Cash and liquidity, borrowing, investments, debt schedules, interest, covenants, maturity ladders",
+   "status": "due"
+  },
+  {
+   "id": "TRS-002",
+   "spec": "erp",
+   "section": "7.7",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 10,
+   "text": "Currency exposure; forwards and hedge accounting only with validated policy",
+   "status": "due"
+  },
+  {
+   "id": "TRS-003",
+   "spec": "erp",
+   "section": "7.7",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 9,
+   "text": "Instrument classification, effective interest and credit loss under the framework in use",
+   "status": "due"
+  },
+  {
+   "id": "REV-001",
+   "spec": "erp",
+   "section": "7.8",
+   "home": "lynkacc",
+   "doors": [
+    "lynkinv",
+    "lynkcrm",
+    "lynkproject"
+   ],
+   "step": 6,
+   "text": "Contracts, performance obligations, transaction price, variable consideration, modifications and recognition schedules",
+   "status": "due"
+  },
+  {
+   "id": "REV-002",
+   "spec": "erp",
+   "section": "7.8",
+   "home": "lynkacc",
+   "doors": [
+    "lynkinv"
+   ],
+   "step": 6,
+   "text": "Deferred revenue, contract assets and liabilities, milestone and subscription recognition",
+   "status": "due"
+  },
+  {
+   "id": "LSE-001",
+   "spec": "erp",
+   "section": "7.8",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 6,
+   "text": "Lease register, options, schedule, discount rate, right-of-use asset, liability, remeasurement",
+   "status": "due"
+  },
+  {
+   "id": "CO-001",
+   "spec": "erp",
+   "section": "8",
+   "home": "lynkacc",
+   "doors": [
+    "lynkstat",
+    "lynkproject",
+    "lynkhr"
+   ],
+   "step": 9,
+   "text": "Cost, profit and responsibility centres, internal orders and statistical key figures",
+   "status": "due"
+  },
+  {
+   "id": "CO-002",
+   "spec": "erp",
+   "section": "8",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 9,
+   "text": "Assessment, distribution, allocation and absorption cycles with simulation and reversal, reproducible and exact",
+   "status": "due"
+  },
+  {
+   "id": "CO-003",
+   "spec": "erp",
+   "section": "8",
+   "home": "lynkacc",
+   "doors": [
+    "lynkcrm",
+    "lynkstat"
+   ],
+   "step": 9,
+   "text": "Profitability by customer, product, channel, region and segment; contribution and cost to serve",
+   "status": "due"
+  },
+  {
+   "id": "CO-004",
+   "spec": "erp",
+   "section": "8",
+   "home": "lynkacc",
+   "doors": [
+    "lynkstock"
+   ],
+   "step": 10,
+   "text": "Product cost planning, standard and actual cost, roll-up and production variance",
+   "status": "due"
+  },
+  {
+   "id": "CO-005",
+   "spec": "erp",
+   "section": "8",
+   "home": "lynkacc",
+   "doors": [
+    "lynkstat"
+   ],
+   "step": 9,
+   "text": "Budgets, availability control, commitments and exception workflow; management agrees to financial",
+   "status": "due"
+  },
+  {
+   "id": "PRC-001",
+   "spec": "erp",
+   "section": "9",
+   "home": "lynkstock",
+   "doors": [
+    "lynkacc"
+   ],
+   "step": 4,
+   "text": "Supplier portal, registration, due diligence, certificates and periodic revalidation",
+   "status": "due"
+  },
+  {
+   "id": "PRC-002",
+   "spec": "erp",
+   "section": "9",
+   "home": "lynkstock",
+   "doors": [
+    "lynkacc"
+   ],
+   "step": 4,
+   "text": "Catalogues, requisitions, approval limits, sourcing events, sealed bids, evaluation and award",
+   "status": "due"
+  },
+  {
+   "id": "PRC-003",
+   "spec": "erp",
+   "section": "9",
+   "home": "lynkstock",
+   "doors": [
+    "lynkacc"
+   ],
+   "step": 4,
+   "text": "Purchase contracts, framework agreements, blanket orders, change orders and renewal alerts",
+   "status": "due"
+  },
+  {
+   "id": "PRC-004",
+   "spec": "erp",
+   "section": "9",
+   "home": "lynkstock",
+   "doors": [
+    "lynkacc"
+   ],
+   "step": 4,
+   "text": "Purchase orders, confirmations, goods receipt, service entry and returns; nothing bypasses budget or approval",
+   "status": "due"
+  },
+  {
+   "id": "PRC-005",
+   "spec": "erp",
+   "section": "9",
+   "home": "lynkstock",
+   "doors": [
+    "lynkacc",
+    "lynkstat"
+   ],
+   "step": 4,
+   "text": "Spend analysis, supplier scorecards and concentration risk",
+   "status": "due"
+  },
+  {
+   "id": "SD-001",
+   "spec": "erp",
+   "section": "10",
+   "home": "lynkinv",
+   "doors": [
+    "lynkcrm",
+    "lynkstock"
+   ],
+   "step": 3,
+   "text": "Customer hierarchy, ship-to, bill-to and payer, credit status and terms",
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/saleslive.ts",
+    "marker": "  setProfile(p: Partial<Profile> & { name: string }): Res {"
+   }
+  },
+  {
+   "id": "SD-002",
+   "spec": "erp",
+   "section": "10",
+   "home": "lynkinv",
+   "doors": [
+    "lynkcrm"
+   ],
+   "step": 3,
+   "text": "Quotes, sales orders, price lists, discounts, promotions and approvals with version history",
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/saleslive.ts",
+    "marker": "  setPrice(p: PriceItem): Res {"
+   }
+  },
+  {
+   "id": "SD-003",
+   "spec": "erp",
+   "section": "10",
+   "home": "lynkstock",
+   "doors": [
+    "lynkinv",
+    "lynkcrm"
+   ],
+   "step": 3,
+   "text": "Availability check, allocation, backorders, delivery and returns without duplicate posting",
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/saleslive.ts",
+    "marker": "  deliver(no: string, by: string, pick?: { line: number; qty: number }[]): Res {"
+   }
+  },
+  {
+   "id": "SD-004",
+   "spec": "erp",
+   "section": "10",
+   "home": "lynkinv",
+   "doors": [
+    "lynkcrm"
+   ],
+   "step": 3,
+   "text": "Customer portal for orders, documents and invoices",
+   "status": "due"
+  },
+  {
+   "id": "PLN-001",
+   "spec": "erp",
+   "section": "11",
+   "home": "lynkstock",
+   "doors": [],
+   "step": 11,
+   "text": "Demand forecasts, MRP, safety stock, lead times, lot sizing and planner workbench",
+   "status": "due"
+  },
+  {
+   "id": "PLN-002",
+   "spec": "erp",
+   "section": "11",
+   "home": "lynkstock",
+   "doors": [
+    "lynkacc"
+   ],
+   "step": 11,
+   "text": "Freight cost allocation, landed cost and carrier invoice reconciliation",
+   "status": "due"
+  },
+  {
+   "id": "WH-001",
+   "spec": "erp",
+   "section": "12",
+   "home": "lynkstock",
+   "doors": [
+    "lynkacc"
+   ],
+   "step": 4,
+   "text": "Items, variants, units, lots, serials, expiry, warehouses, zones, bins, counts and transfers",
+   "status": "due"
+  },
+  {
+   "id": "WH-002",
+   "spec": "erp",
+   "section": "12",
+   "home": "lynkstock",
+   "doors": [
+    "lynkacc"
+   ],
+   "step": 4,
+   "text": "FIFO, weighted average and specific identification; negative stock policy; quantity, value and GL reconciliation",
+   "status": "due"
+  },
+  {
+   "id": "WH-003",
+   "spec": "erp",
+   "section": "12",
+   "home": "lynkstock",
+   "doors": [],
+   "step": 11,
+   "text": "Directed put-away and picking, waves, handling units, labels and dispatch",
+   "status": "due"
+  },
+  {
+   "id": "MFG-001",
+   "spec": "erp",
+   "section": "13",
+   "home": "lynkstock",
+   "doors": [
+    "lynkacc"
+   ],
+   "step": 10,
+   "text": "Multi-level bills of materials, routings, work centres, production orders, WIP, scrap and variances",
+   "status": "due"
+  },
+  {
+   "id": "MFG-002",
+   "spec": "erp",
+   "section": "13",
+   "home": "lynkstock",
+   "doors": [],
+   "step": 10,
+   "text": "Quality inspections, holds, nonconformance and corrective action controlling stock use",
+   "status": "due"
+  },
+  {
+   "id": "MFG-003",
+   "spec": "erp",
+   "section": "13",
+   "home": "lynkstock",
+   "doors": [],
+   "step": 11,
+   "text": "Engineering revisions, change orders and effectivity",
+   "status": "due"
+  },
+  {
+   "id": "EAM-001",
+   "spec": "erp",
+   "section": "14",
+   "home": "lynkstock",
+   "doors": [
+    "lynkacc"
+   ],
+   "step": 11,
+   "text": "Equipment, maintenance plans, work orders, spares and downtime; costs through finance",
+   "status": "due"
+  },
+  {
+   "id": "PRJ-001",
+   "spec": "erp",
+   "section": "15",
+   "home": "lynkproject",
+   "doors": [
+    "lynkacc",
+    "lynkcrm"
+   ],
+   "step": 6,
+   "text": "Portfolio, WBS, tasks, milestones, resources and dependencies",
+   "status": "due"
+  },
+  {
+   "id": "PRJ-002",
+   "spec": "erp",
+   "section": "15",
+   "home": "lynkproject",
+   "doors": [
+    "lynkacc",
+    "lynkhr"
+   ],
+   "step": 6,
+   "text": "Project budgets, commitments, actuals, time and expense; earned value and margin forecast",
+   "status": "due"
+  },
+  {
+   "id": "PRJ-003",
+   "spec": "erp",
+   "section": "15",
+   "home": "lynkproject",
+   "doors": [
+    "lynkacc",
+    "lynkinv"
+   ],
+   "step": 6,
+   "text": "Construction in progress settled to assets; time-and-materials, fixed, milestone and percentage-of-completion billing",
+   "status": "due"
+  },
+  {
+   "id": "HCM-001",
+   "spec": "erp",
+   "section": "16",
+   "home": "lynkhr",
+   "doors": [
+    "lynkacc",
+    "lynkproject"
+   ],
+   "step": 5,
+   "text": "Profiles, positions, organisation, reporting lines and effective-dated changes",
+   "status": "due"
+  },
+  {
+   "id": "HCM-002",
+   "spec": "erp",
+   "section": "16",
+   "home": "lynkhr",
+   "doors": [],
+   "step": 5,
+   "text": "Recruitment requisitions, applicants, interviews, offers and onboarding",
+   "status": "due"
+  },
+  {
+   "id": "HCM-003",
+   "spec": "erp",
+   "section": "16",
+   "home": "lynkhr",
+   "doors": [
+    "lynkproject"
+   ],
+   "step": 5,
+   "text": "Attendance, shifts, leave, timesheets and scheduling",
+   "status": "due"
+  },
+  {
+   "id": "HCM-004",
+   "spec": "erp",
+   "section": "16",
+   "home": "lynkhr",
+   "doors": [],
+   "step": 5,
+   "text": "Objectives, reviews, skills and training",
+   "status": "due"
+  },
+  {
+   "id": "HCM-005",
+   "spec": "erp",
+   "section": "16",
+   "home": "lynkhr",
+   "doors": [
+    "lynkacc"
+   ],
+   "step": 5,
+   "text": "Compensation, benefits, payroll integration, self-service and workforce cost allocation",
+   "status": "due"
+  },
+  {
+   "id": "GRP-001",
+   "spec": "erp",
+   "section": "17",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 10,
+   "text": "Group hierarchy, ownership, control and consolidation method with effective dates",
+   "status": "due"
+  },
+  {
+   "id": "GRP-002",
+   "spec": "erp",
+   "section": "17",
+   "home": "lynkacc",
+   "doors": [
+    "lynkinv"
+   ],
+   "step": 10,
+   "text": "Intercompany trading, loans, interest, matching, disputes and in-transit balances",
+   "status": "due"
+  },
+  {
+   "id": "GRP-003",
+   "spec": "erp",
+   "section": "17",
+   "home": "lynkacc",
+   "doors": [],
+   "step": 10,
+   "text": "Consolidation: translation, eliminations, unrealised profit, goodwill and non-controlling interest; an unbalanced input is held, never forced",
+   "status": "due"
+  },
+  {
+   "id": "LOC-001",
+   "spec": "erp",
+   "section": "18",
+   "home": "lynkacc",
+   "doors": [
+    "lynkcrm",
+    "lynkinv",
+    "lynkstock",
+    "lynkhr",
+    "lynkproject"
+   ],
+   "step": 11,
+   "text": "Country packs switched on only after review; regulatory change register",
+   "status": "due"
+  },
+  {
+   "id": "AI-001",
+   "spec": "erp",
+   "section": "19",
+   "home": "lynkassist",
+   "doors": [
+    "lynkacc",
+    "lynkcrm",
+    "lynkinv",
+    "lynkstock",
+    "lynkhr",
+    "lynkproject"
+   ],
+   "step": 11,
+   "text": "Reading documents, suggested coding and matching, forecasts with ranges and anomaly signals, always labelled and confirmed by a person",
+   "status": "due"
+  },
+  {
+   "id": "AUT-001",
+   "spec": "erp",
+   "section": "19",
+   "home": "lynkflow",
+   "doors": [
+    "lynkacc",
+    "lynkcrm",
+    "lynkinv",
+    "lynkstock",
+    "lynkhr",
+    "lynkproject"
+   ],
+   "step": 2,
+   "text": "Automations simulated, versioned, idempotent, loop-guarded and never past permissions or accounting rules",
+   "status": "accepted"
+  },
+  {
+   "id": "DOC-001",
+   "spec": "erp",
+   "section": "20",
+   "home": "lynkfiles",
+   "doors": [
+    "lynkacc",
+    "lynkcrm",
+    "lynkinv",
+    "lynkstock",
+    "lynkhr",
+    "lynkproject"
+   ],
+   "step": 2,
+   "text": "One document store with hash, version, access and retention, linked to records",
+   "status": "accepted"
+  },
+  {
+   "id": "SOD-001",
+   "spec": "erp",
+   "section": "20",
+   "home": "lynkacc",
+   "doors": [
+    "lynkcrm",
+    "lynkinv",
+    "lynkstock",
+    "lynkhr",
+    "lynkproject"
+   ],
+   "step": 2,
+   "text": "Multi-level approval by entity, amount, risk and type; delegation and escalation; separation-of-duties rules and report",
+   "status": "accepted"
+  },
+  {
+   "id": "AUD-001",
+   "spec": "erp",
+   "section": "20",
+   "home": "lynkacc",
+   "doors": [
+    "lynkcrm",
+    "lynkinv",
+    "lynkstock",
+    "lynkhr",
+    "lynkproject"
+   ],
+   "step": 2,
+   "text": "Server-side, tamper-evident audit of every sensitive action",
+   "status": "accepted"
+  },
+  {
+   "id": "SEC-001",
+   "spec": "erp",
+   "section": "21",
+   "home": "lynkacc",
+   "doors": [
+    "lynkcrm",
+    "lynkinv",
+    "lynkstock",
+    "lynkhr",
+    "lynkproject"
+   ],
+   "step": 11,
+   "text": "Multi-factor sign-in, single sign-on, staff directory sync, role and attribute policies, OWASP ASVS 5.0 as reference",
+   "status": "due"
+  },
+  {
+   "id": "API-001",
+   "spec": "erp",
+   "section": "22",
+   "home": "lynkdev",
+   "doors": [
+    "lynkacc",
+    "lynkcrm",
+    "lynkinv",
+    "lynkstock",
+    "lynkhr",
+    "lynkproject"
+   ],
+   "step": 11,
+   "text": "Versioned APIs, signed webhooks with retries, sandbox and developer portal",
+   "status": "due"
+  },
+  {
+   "id": "DAT-001",
+   "spec": "erp",
+   "section": "23",
+   "home": "lynkacc",
+   "doors": [
+    "lynkcrm",
+    "lynkinv",
+    "lynkstock",
+    "lynkhr",
+    "lynkproject"
+   ],
+   "step": 2,
+   "text": "Exact money and quantities, source amount with rate and rounding, UTC with business time zone",
+   "status": "accepted"
+  },
+  {
+   "id": "UX-001",
+   "spec": "erp",
+   "section": "24",
+   "home": "lynkacc",
+   "doors": [
+    "lynkcrm",
+    "lynkinv",
+    "lynkstock",
+    "lynkhr",
+    "lynkproject"
+   ],
+   "step": 2,
+   "text": "Role dashboards, saved views, bulk actions with preview and undo, clear offline status",
+   "status": "accepted"
+  },
+  {
+   "id": "MIG-001",
+   "spec": "erp",
+   "section": "25",
+   "home": "lynkacc",
+   "doors": [
+    "lynkcrm",
+    "lynkinv",
+    "lynkstock",
+    "lynkhr",
+    "lynkproject"
+   ],
+   "step": 11,
+   "text": "Migration with mapping, control totals, rehearsal, cutover and parallel run",
+   "status": "due"
+  },
+  {
+   "id": "TST-001",
+   "spec": "erp",
+   "section": "26",
+   "home": "lynkacc",
+   "doors": [
+    "lynkcrm",
+    "lynkinv",
+    "lynkstock",
+    "lynkhr",
+    "lynkproject"
+   ],
+   "step": 2,
+   "text": "Every critical figure has an independent expected result and an automated test",
+   "status": "accepted"
+  },
+  {
+   "id": "NFR-001",
+   "spec": "erp",
+   "section": "27",
+   "home": "lynkacc",
+   "doors": [
+    "lynkcrm"
+   ],
+   "step": 11,
+   "text": "Recovery point and time targets proven by a timed restore",
+   "status": "due"
+  },
+  {
+   "id": "EXT-001",
+   "spec": "erp",
+   "section": "29",
+   "home": "lynkacc",
+   "doors": [
+    "lynkcrm",
+    "lynkinv",
+    "lynkstock",
+    "lynkhr",
+    "lynkproject"
+   ],
+   "step": 11,
+   "text": "Own fields and governed own objects, configuration moved between environments with approval",
+   "status": "due"
+  },
+  {
+   "id": "IND-001",
+   "spec": "erp",
+   "section": "30",
+   "home": "lynkacc",
+   "doors": [
+    "lynkcrm",
+    "lynkstock",
+    "lynkproject"
+   ],
+   "step": 11,
+   "text": "Industry packs: manufacturing, retail, construction, services, nonprofit, agriculture",
+   "status": "due"
+  },
+  {
+   "id": "C360-001",
+   "spec": "crm",
+   "section": "6",
+   "home": "lynkcrm",
+   "doors": [
+    "lynkinv",
+    "lynkacc"
+   ],
+   "step": 2,
+   "text": "Accounts with hierarchy, subsidiaries, territory, lifecycle, account team and plans",
+   "status": "accepted"
+  },
+  {
+   "id": "C360-002",
+   "spec": "crm",
+   "section": "6",
+   "home": "lynkcrm",
+   "doors": [],
+   "step": 2,
+   "text": "Contacts with roles, reporting lines, channels, language, time zone, consent and affiliations",
+   "status": "accepted"
+  },
+  {
+   "id": "C360-003",
+   "spec": "crm",
+   "section": "6",
+   "home": "lynkcrm",
+   "doors": [
+    "lynkacc",
+    "lynkinv"
+   ],
+   "step": 8,
+   "text": "Customer 360 from sales, marketing, service, success, billing summary and usage, with source and freshness",
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/crmview.ts",
+    "marker": "crl_owed_from"
+   }
+  },
+  {
+   "id": "C360-004",
+   "spec": "crm",
+   "section": "6",
+   "home": "lynkcrm",
+   "doors": [],
+   "step": 2,
+   "text": "Timeline, merge preview, survivorship and reversible merge",
+   "status": "accepted"
+  },
+  {
+   "id": "LEAD-001",
+   "spec": "crm",
+   "section": "7",
+   "home": "lynkcrm",
+   "doors": [
+    "lynkgrow"
+   ],
+   "step": 3,
+   "text": "Lead capture from every channel with source, campaign and consent",
+   "status": "accepted"
+  },
+  {
+   "id": "LEAD-002",
+   "spec": "crm",
+   "section": "7",
+   "home": "lynkcrm",
+   "doors": [],
+   "step": 3,
+   "text": "Explainable, versioned lead scores, never an eligibility decision",
+   "status": "accepted"
+  },
+  {
+   "id": "LEAD-003",
+   "spec": "crm",
+   "section": "7",
+   "home": "lynkcrm",
+   "doors": [],
+   "step": 3,
+   "text": "Routing by territory, product, language, segment, capacity and skills, with fallback, SLA timers and simulation",
+   "status": "accepted"
+  },
+  {
+   "id": "LEAD-004",
+   "spec": "crm",
+   "section": "7",
+   "home": "lynkcrm",
+   "doors": [],
+   "step": 3,
+   "text": "Conversion without duplicates, keeping source, activities, consent and attribution",
+   "status": "accepted"
+  },
+  {
+   "id": "OPP-001",
+   "spec": "crm",
+   "section": "8",
+   "home": "lynkcrm",
+   "doors": [],
+   "step": 3,
+   "text": "Several pipelines, stages, exit criteria, playbooks and guided selling",
+   "status": "accepted"
+  },
+  {
+   "id": "OPP-002",
+   "spec": "crm",
+   "section": "8",
+   "home": "lynkcrm",
+   "doors": [
+    "lynkproject"
+   ],
+   "step": 3,
+   "text": "Deal teams, stakeholder maps, mutual action plans and documents",
+   "status": "accepted"
+  },
+  {
+   "id": "OPP-003",
+   "spec": "crm",
+   "section": "8",
+   "home": "lynkcrm",
+   "doors": [
+    "lynkstat"
+   ],
+   "step": 9,
+   "text": "Forecast roll-ups, categories, quotas, overrides with reasons, snapshots and accuracy",
+   "status": "due"
+  },
+  {
+   "id": "OPP-004",
+   "spec": "crm",
+   "section": "8",
+   "home": "lynkcrm",
+   "doors": [],
+   "step": 3,
+   "text": "Win and loss reviews with reasons and competitor intelligence",
+   "status": "accepted"
+  },
+  {
+   "id": "CPQ-001",
+   "spec": "crm",
+   "section": "9",
+   "home": "lynkcrm",
+   "doors": [
+    "lynkinv"
+   ],
+   "step": 3,
+   "text": "Bundles, options, compatibility, price books, discounts and approvals in the selling flow",
+   "status": "accepted"
+  },
+  {
+   "id": "CPQ-002",
+   "spec": "crm",
+   "section": "9",
+   "home": "lynkinv",
+   "doors": [
+    "lynkcrm"
+   ],
+   "step": 3,
+   "text": "Quote documents: draft, review, approved, issued, viewed, accepted, rejected, expired, revised, converted, with kept versions",
+   "status": "accepted"
+  },
+  {
+   "id": "CPQ-003",
+   "spec": "crm",
+   "section": "9",
+   "home": "lynkfiles",
+   "doors": [
+    "lynkcrm",
+    "lynkinv"
+   ],
+   "step": 3,
+   "text": "Contract repository, clauses, obligations, renewals and signatures through the provider",
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/signlive.ts",
+    "marker": "export class LiveSign"
+   }
+  },
+  {
+   "id": "COM-001",
+   "spec": "crm",
+   "section": "9",
+   "home": "lynkcrm",
+   "doors": [
+    "lynkhr",
+    "lynkacc"
+   ],
+   "step": 5,
+   "text": "Commission plans with credit splits, quotas, accelerators, clawbacks, disputes and statements, reconciled to payroll and books",
+   "status": "due"
+  },
+  {
+   "id": "TER-001",
+   "spec": "crm",
+   "section": "10",
+   "home": "lynkcrm",
+   "doors": [],
+   "step": 9,
+   "text": "Territories with hierarchy, overlays, effective dates, simulation and controlled reassignment",
+   "status": "due"
+  },
+  {
+   "id": "TER-002",
+   "spec": "crm",
+   "section": "10",
+   "home": "lynkcrm",
+   "doors": [
+    "lynkhr"
+   ],
+   "step": 9,
+   "text": "Quota and capacity planning with ramp, coverage and scenarios",
+   "status": "due"
+  },
+  {
+   "id": "PRT-001",
+   "spec": "crm",
+   "section": "10",
+   "home": "lynkcrm",
+   "doors": [
+    "lynkacc"
+   ],
+   "step": 9,
+   "text": "Partner onboarding, tiers, deal registration, co-selling, channel conflict, referral fees",
+   "status": "due"
+  },
+  {
+   "id": "MKT-001",
+   "spec": "crm",
+   "section": "11",
+   "home": "lynkgrow",
+   "doors": [
+    "lynkcrm"
+   ],
+   "step": 8,
+   "text": "Campaign lifecycle with consent check, test, approval, launch and close",
+   "status": "due"
+  },
+  {
+   "id": "MKT-002",
+   "spec": "crm",
+   "section": "11",
+   "home": "lynkgrow",
+   "doors": [
+    "lynkcrm"
+   ],
+   "step": 8,
+   "text": "Static and dynamic segments, suppression, frequency caps and preview",
+   "status": "due"
+  },
+  {
+   "id": "MKT-003",
+   "spec": "crm",
+   "section": "11",
+   "home": "lynkgrow",
+   "doors": [
+    "lynkcrm"
+   ],
+   "step": 8,
+   "text": "Journey builder with triggers, branches, waits, goals, exits, experiments and simulation",
+   "status": "due"
+  },
+  {
+   "id": "MKT-004",
+   "spec": "crm",
+   "section": "11",
+   "home": "lynkgrow",
+   "doors": [
+    "lynkcrm"
+   ],
+   "step": 8,
+   "text": "Email studio with sender domains, bounces, unsubscribe and compliance log; attribution views never called proof",
+   "status": "due"
+  },
+  {
+   "id": "ENG-001",
+   "spec": "crm",
+   "section": "12",
+   "home": "lynkchat",
+   "doors": [
+    "lynkcrm"
+   ],
+   "step": 7,
+   "text": "One inbox across email, text, in-app, chat and calls with assignment, notes, saved replies, SLA and collision guard; never WhatsApp",
+   "status": "due"
+  },
+  {
+   "id": "SVC-001",
+   "spec": "crm",
+   "section": "13",
+   "home": "lynkcrm",
+   "doors": [
+    "lynkchat"
+   ],
+   "step": 7,
+   "text": "Cases with category, priority, severity, escalation, resolution and reopen policy",
+   "status": "due"
+  },
+  {
+   "id": "SVC-002",
+   "spec": "crm",
+   "section": "13",
+   "home": "lynkcrm",
+   "doors": [
+    "lynkchat"
+   ],
+   "step": 7,
+   "text": "Routing by skills, language, tier, availability, workload and business hours",
+   "status": "due"
+  },
+  {
+   "id": "SVC-003",
+   "spec": "crm",
+   "section": "13",
+   "home": "lynkcrm",
+   "doors": [],
+   "step": 7,
+   "text": "Service console, SLAs with calendars and pauses, entitlements",
+   "status": "due"
+  },
+  {
+   "id": "SVC-004",
+   "spec": "crm",
+   "section": "13",
+   "home": "lynkcrm",
+   "doors": [],
+   "step": 7,
+   "text": "Knowledge lifecycle with review, versions, audience and translation",
+   "status": "due"
+  },
+  {
+   "id": "SVC-005",
+   "spec": "crm",
+   "section": "13",
+   "home": "lynkcrm",
+   "doors": [
+    "lynksurvey"
+   ],
+   "step": 7,
+   "text": "Self-service portal, QA scorecards, satisfaction and root cause",
+   "status": "due"
+  },
+  {
+   "id": "CS-001",
+   "spec": "crm",
+   "section": "14",
+   "home": "lynkcrm",
+   "doors": [
+    "lynkproject"
+   ],
+   "step": 6,
+   "text": "Onboarding plans, success plans, health scores with explained factors",
+   "status": "due"
+  },
+  {
+   "id": "CS-002",
+   "spec": "crm",
+   "section": "14",
+   "home": "lynkcrm",
+   "doors": [
+    "lynkinv",
+    "lynkacc"
+   ],
+   "step": 6,
+   "text": "Renewals, expansion, contraction and churn with notice periods and value evidence",
+   "status": "due"
+  },
+  {
+   "id": "CDP-001",
+   "spec": "crm",
+   "section": "15",
+   "home": "lynkcrm",
+   "doors": [
+    "lynkgrow"
+   ],
+   "step": 11,
+   "text": "Identity resolution with confidence, human review and reversible merges",
+   "status": "due"
+  },
+  {
+   "id": "CDP-002",
+   "spec": "crm",
+   "section": "15",
+   "home": "lynkcrm",
+   "doors": [
+    "lynkgrow"
+   ],
+   "step": 11,
+   "text": "Event collection with consent and audience activation under purpose limits",
+   "status": "due"
+  },
+  {
+   "id": "AUT-002",
+   "spec": "crm",
+   "section": "16",
+   "home": "lynkflow",
+   "doors": [
+    "lynkcrm"
+   ],
+   "step": 7,
+   "text": "Visual builder; draft, simulate, approve, publish, pause, retire; published versions immutable",
+   "status": "due"
+  },
+  {
+   "id": "AI-002",
+   "spec": "crm",
+   "section": "17",
+   "home": "lynkassist",
+   "doors": [
+    "lynkcrm"
+   ],
+   "step": 7,
+   "text": "Agents scoped by identity, tools, data and budget, evaluated, with a kill switch; never past the user's rights",
+   "status": "due"
+  },
+  {
+   "id": "ANL-001",
+   "spec": "crm",
+   "section": "18",
+   "home": "lynkstat",
+   "doors": [
+    "lynkcrm"
+   ],
+   "step": 9,
+   "text": "Pipeline, forecast, service, health and renewal dashboards with metric definitions",
+   "status": "due"
+  },
+  {
+   "id": "CNT-001",
+   "spec": "crm",
+   "section": "19",
+   "home": "lynkgrow",
+   "doors": [
+    "lynkcrm"
+   ],
+   "step": 8,
+   "text": "Brand kits, landing pages, forms with consent, approvals and versions",
+   "status": "due"
+  },
+  {
+   "id": "COL-001",
+   "spec": "crm",
+   "section": "20",
+   "home": "lynkcrm",
+   "doors": [
+    "lynkproject"
+   ],
+   "step": 11,
+   "text": "Shared account workspaces, mentions, tasks; email and calendar sync through providers",
+   "status": "due"
+  },
+  {
+   "id": "MOB-001",
+   "spec": "crm",
+   "section": "21",
+   "home": "lynkcrm",
+   "doors": [],
+   "step": 7,
+   "text": "Mobile and field visits with offline capture, encryption and conflict rules",
+   "status": "due"
+  },
+  {
+   "id": "PRT-002",
+   "spec": "crm",
+   "section": "22",
+   "home": "lynkcrm",
+   "doors": [],
+   "step": 11,
+   "text": "Customer portal, partner portal and moderated community",
+   "status": "due"
+  },
+  {
+   "id": "API-002",
+   "spec": "crm",
+   "section": "23",
+   "home": "lynkdev",
+   "doors": [
+    "lynkcrm"
+   ],
+   "step": 11,
+   "text": "CRM APIs, webhooks and marketplace review",
+   "status": "due"
+  },
+  {
+   "id": "IND-002",
+   "spec": "crm",
+   "section": "24",
+   "home": "lynkcrm",
+   "doors": [],
+   "step": 11,
+   "text": "CRM industry packs with configurable templates",
+   "status": "due"
+  },
+  {
+   "id": "INT-001",
+   "spec": "crm",
+   "section": "25",
+   "home": "lynkcrm",
+   "doors": [
+    "lynkacc",
+    "lynkinv"
+   ],
+   "step": 3,
+   "text": "Field ownership between hubs: LynkCRM never writes money records; LynkAcc and LynkInv never overwrite engagement data",
+   "status": "accepted"
+  },
+  {
+   "id": "PRV-001",
+   "spec": "crm",
+   "section": "26",
+   "home": "lynkcrm",
+   "doors": [
+    "lynkgrow"
+   ],
+   "step": 11,
+   "text": "Country marketing and retention rules only after legal review; data requests and legal holds",
+   "status": "due"
+  },
+  {
+   "id": "MIG-002",
+   "spec": "crm",
+   "section": "30",
+   "home": "lynkcrm",
+   "doors": [
+    "lynkgrow"
+   ],
+   "step": 11,
+   "text": "CRM migration of accounts, contacts, leads, deals, activities, cases, campaigns and consent with reconciliation",
+   "status": "due"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "ERP-01",
+   "title": "Month-end close",
+   "does": "Posts, accrues and revalues across entities, works the close checklist, locks, then reopens one period with approval",
+   "products": [
+    "lynkacc"
+   ],
+   "passes": "Every entity closes; reopening needs a second person and is audited",
+   "step": 2,
+   "proves": [
+    "GL-004",
+    "GL-007",
+    "GL-012",
+    "SOD-001",
+    "ORG-001",
+    "ORG-002",
+    "GL-001",
+    "GL-002",
+    "GL-003",
+    "GL-005",
+    "GL-006",
+    "GL-008",
+    "GL-009",
+    "GL-010",
+    "GL-011",
+    "GL-013",
+    "GL-014",
+    "GL-015",
+    "AUD-001",
+    "DAT-001",
+    "UX-001",
+    "MDM-003",
+    "MDM-005",
+    "TST-001",
+    "MDM-004",
+    "GL-016",
+    "AUT-001",
+    "DOC-001"
+   ],
+   "status": "passed",
+   "report": "ts/test/johnny_erp01.test.ts; project doc claude/lynkomni-lynkacc-test-erp01-erp11.md"
+  },
+  {
+   "id": "ERP-02",
+   "title": "Procure to pay",
+   "does": "Requisition, budget check, PO, partial receipt, bill with a price variance and a duplicate, a supplier bank change, a payment run with a bank file",
+   "products": [
+    "lynkstock",
+    "lynkacc"
+   ],
+   "passes": "Variance held, duplicate stopped, bank change needs a second person, AP agrees to GL",
+   "step": 4,
+   "proves": [
+    "PRC-004",
+    "AP-003",
+    "AP-004",
+    "MDM-002",
+    "AP-006",
+    "AP-007",
+    "AP-001",
+    "AP-002",
+    "AP-005"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "ERP-03",
+   "title": "Order to cash",
+   "does": "Quote, sales order with discount, credit hold, stock reservation, delivery, invoice, partial receipt, return with credit note, credit loss",
+   "products": [
+    "lynkcrm",
+    "lynkinv",
+    "lynkstock",
+    "lynkacc"
+   ],
+   "passes": "One trail from quote to ledger; AR agrees to GL",
+   "step": 3,
+   "proves": [
+    "SD-002",
+    "SD-003",
+    "AR-003",
+    "AR-005",
+    "AR-006",
+    "AR-001",
+    "SD-001",
+    "SD-004",
+    "TAX-001",
+    "TAX-002"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "ERP-04",
+   "title": "Revenue under contracts",
+   "does": "Licences, cloud subscription and support: price split by standalone selling price, deferred revenue schedule, a mid-year change",
+   "products": [
+    "lynkinv",
+    "lynkacc"
+   ],
+   "passes": "Recognised revenue matches the independent schedule",
+   "step": 6,
+   "proves": [
+    "REV-001",
+    "REV-002"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "ERP-05",
+   "title": "Inventory and warehouse",
+   "does": "Receipts with lots and serials into two warehouses, a transfer, a count difference, FIFO and weighted average",
+   "products": [
+    "lynkstock",
+    "lynkacc"
+   ],
+   "passes": "Quantity, value and GL agree",
+   "step": 4,
+   "proves": [
+    "WH-001",
+    "WH-002"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "ERP-06",
+   "title": "Manufacturing cost",
+   "does": "Multi-level BOM, production order, issue, labour, overhead, scrap, quality hold, standard cost variance",
+   "products": [
+    "lynkstock",
+    "lynkacc"
+   ],
+   "passes": "WIP, finished goods and variances agree with the independent cost sheet",
+   "step": 10,
+   "proves": [
+    "MFG-001",
+    "MFG-002",
+    "CO-004"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "ERP-07",
+   "title": "Workforce and payroll",
+   "does": "Hire, timesheets to projects, leave accrual, payroll in the sandbox country engine, a back-dated raise and a leaver",
+   "products": [
+    "lynkhr",
+    "lynkproject",
+    "lynkacc"
+   ],
+   "passes": "Payroll journal agrees to the run; cost lands on the right centres and projects",
+   "step": 5,
+   "proves": [
+    "HCM-001",
+    "HCM-003",
+    "HCM-005",
+    "PAY-001"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "ERP-08",
+   "title": "Assets and leases",
+   "does": "A data centre built as a project, settled into components, depreciated, impairment-tested; an office lease with a later change",
+   "products": [
+    "lynkproject",
+    "lynkacc"
+   ],
+   "passes": "Register, schedules and GL agree; lease liability matches the independent schedule",
+   "step": 6,
+   "proves": [
+    "PRJ-003",
+    "FA-001",
+    "FA-002",
+    "FA-003",
+    "LSE-001",
+    "FA-004"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "ERP-09",
+   "title": "Controlling and budgets",
+   "does": "Cost centres, shared IT cost allocated by headcount, budget limits, profit by product line and region",
+   "products": [
+    "lynkacc",
+    "lynkstat"
+   ],
+   "passes": "Allocations add up exactly; management figures reconcile to the ledger",
+   "step": 9,
+   "proves": [
+    "CO-001",
+    "CO-002",
+    "CO-003",
+    "CO-005"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "ERP-10",
+   "title": "Group consolidation",
+   "does": "USD parent with EUR, INR and JPY subsidiaries; intercompany royalties and a loan; translation, eliminations, goodwill and NCI; one unbalanced trial balance",
+   "products": [
+    "lynkacc"
+   ],
+   "passes": "Unbalanced input held, never forced; statements match the independent working",
+   "step": 10,
+   "proves": [
+    "GRP-001",
+    "GRP-002",
+    "GRP-003"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "CRM-01",
+   "title": "Clean customer master",
+   "does": "5,000 accounts and contacts with planted duplicates, a parent with 12 subsidiaries, conflicting addresses; one wrong merge undone",
+   "products": [
+    "lynkcrm"
+   ],
+   "passes": "Duplicates found, preview shown, relations kept, undo works, all audited",
+   "step": 2,
+   "proves": [
+    "C360-001",
+    "C360-002",
+    "C360-004",
+    "MDM-001",
+    "C360-003"
+   ],
+   "status": "passed",
+   "report": "ts/test/johnny_crm01.test.ts; project doc claude/lynkomni-lynkcrm-test-crm01.md"
+  },
+  {
+   "id": "CRM-02",
+   "title": "Global lead routing",
+   "does": "Leads from a form, an event list and a partner in 6 countries and 4 languages, routed with round robin and an SLA",
+   "products": [
+    "lynkcrm",
+    "lynkgrow"
+   ],
+   "passes": "Rules in order, nothing unassigned, late leads escalate, history kept",
+   "step": 3,
+   "proves": [
+    "LEAD-001",
+    "LEAD-003",
+    "LEAD-004",
+    "LEAD-002"
+   ],
+   "status": "passed",
+   "report": "ts/test/johnny_crm02.test.ts; project doc claude/lynkomni-lynkcrm-test-crm02-crm03.md"
+  },
+  {
+   "id": "CRM-03",
+   "title": "Enterprise deal",
+   "does": "Buying committee of 7, deal team, stakeholder map, mutual action plan, exit criteria, a competitor and a slipped date",
+   "products": [
+    "lynkcrm",
+    "lynkproject"
+   ],
+   "passes": "Stage gates enforced, slippage recorded, team access correct",
+   "step": 3,
+   "proves": [
+    "OPP-001",
+    "OPP-002",
+    "OPP-004"
+   ],
+   "status": "passed",
+   "report": "ts/test/johnny_crm03.test.ts; project doc claude/lynkomni-lynkcrm-test-crm02-crm03.md"
+  },
+  {
+   "id": "CRM-03B",
+   "title": "Deal room collaboration",
+   "does": "The same enterprise deal worked by its team: a shared account workspace, notes that mention team members, tasks with owners and dates, and email and calendar kept in step through a provider in the sandbox",
+   "products": [
+    "lynkcrm",
+    "lynkproject"
+   ],
+   "passes": "Only the team is told of a mention; every task has an owner and a date; nothing syncs without the person's consent; a synced meeting joins the timeline once",
+   "step": 11,
+   "proves": [
+    "COL-001"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "CRM-04",
+   "title": "Quote to cash",
+   "does": "Bundle with a 28% discount needing two approvals, two quote versions, signature, order and invoice",
+   "products": [
+    "lynkcrm",
+    "lynkinv",
+    "lynkfiles",
+    "lynkacc"
+   ],
+   "passes": "Approval cannot be skipped; one accepted quote makes one order and one invoice; status shows back in LynkCRM",
+   "step": 3,
+   "proves": [
+    "CPQ-001",
+    "CPQ-002",
+    "CPQ-003",
+    "INT-001"
+   ],
+   "status": "passed",
+   "report": "ts/test/johnny_crm04.test.ts; project doc claude/lynkomni-lynkcrm-test-crm04.md"
+  },
+  {
+   "id": "CRM-05",
+   "title": "Forecast and quotas",
+   "does": "Territories for three regions, quotas with ramp, forecast rolled up three levels with an override and a snapshot",
+   "products": [
+    "lynkcrm",
+    "lynkstat"
+   ],
+   "passes": "Roll-ups add up exactly; overrides audited; snapshot reproducible",
+   "step": 9,
+   "proves": [
+    "TER-001",
+    "TER-002",
+    "OPP-003"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "CRM-06",
+   "title": "Partner channel",
+   "does": "Reseller onboarded, deal registered, channel conflict resolved, referral paid through the books",
+   "products": [
+    "lynkcrm",
+    "lynkacc"
+   ],
+   "passes": "Deal protection honoured; partner sees only its records; referral posted once",
+   "step": 9,
+   "proves": [
+    "PRT-001",
+    "PRT-002"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "CRM-07",
+   "title": "Campaign journey",
+   "does": "Launch journey by email, text and in-app to 20,000 with consent suppression, a cap, a branch and an unsubscribe mid-journey",
+   "products": [
+    "lynkgrow",
+    "lynkcrm"
+   ],
+   "passes": "Nobody contacted without consent; unsubscribe stops at once; attribution shown as views",
+   "step": 8,
+   "proves": [
+    "MKT-001",
+    "MKT-002",
+    "MKT-003",
+    "MKT-004",
+    "CDP-001",
+    "CDP-002",
+    "PRV-001",
+    "C360-003"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "CRM-08",
+   "title": "Service at scale",
+   "does": "500 cases across chat, email and portal; skills routing; SLA with hours and pauses; escalation; knowledge; a survey",
+   "products": [
+    "lynkcrm",
+    "lynkchat",
+    "lynksurvey"
+   ],
+   "passes": "SLAs timed correctly; internal notes never reach the customer; results hidden below 5",
+   "step": 7,
+   "proves": [
+    "SVC-001",
+    "SVC-002",
+    "SVC-003",
+    "SVC-004",
+    "SVC-005",
+    "ENG-001",
+    "MOB-001",
+    "PRT-002"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "CRM-09",
+   "title": "Success and renewal",
+   "does": "Onboarding project, health score with reasons, renewal 90 days out with contraction risk, an expansion deal",
+   "products": [
+    "lynkcrm",
+    "lynkproject",
+    "lynkinv",
+    "lynkacc"
+   ],
+   "passes": "Health explained; renewal created on time; contracted value agrees with deferred revenue",
+   "step": 6,
+   "proves": [
+    "CS-001",
+    "CS-002"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "CRM-10",
+   "title": "Sales commission",
+   "does": "Quarter-end for 40 reps with splits, an accelerator, a clawback and a dispute, paid through payroll",
+   "products": [
+    "lynkcrm",
+    "lynkhr",
+    "lynkacc"
+   ],
+   "passes": "Statements match the independent calculation; payroll journal agrees",
+   "step": 5,
+   "proves": [
+    "COM-001"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "INV-01",
+   "title": "Invoicing at enterprise scale",
+   "does": "10,000 invoices in 12 currencies on its own (no LynkAcc): subscriptions, usage, milestones, credit notes, dunning, e-invoices in the sandbox",
+   "products": [
+    "lynkinv"
+   ],
+   "passes": "Every total exact, numbering unbroken, ageing correct, works standalone and the same once linked",
+   "step": 3,
+   "proves": [
+    "AR-002",
+    "AR-003",
+    "AR-004",
+    "TAX-004"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "STK-01",
+   "title": "Sourcing to award",
+   "does": "An RFQ to 5 suppliers with sealed bids, evaluation, award, framework agreement and scorecards, on its own",
+   "products": [
+    "lynkstock"
+   ],
+   "passes": "Bids stay sealed until opening; award approved by a second person; works standalone",
+   "step": 4,
+   "proves": [
+    "PRC-001",
+    "PRC-002",
+    "PRC-003",
+    "PRC-005"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "HR-01",
+   "title": "Global workforce",
+   "does": "2,000 people in 5 countries: positions, leave policies, a review cycle, recruitment to onboarding, on its own",
+   "products": [
+    "lynkhr"
+   ],
+   "passes": "Leave balances exact; nobody approves their own; managers see only their scope; works standalone",
+   "step": 5,
+   "proves": [
+    "HCM-001",
+    "HCM-002",
+    "HCM-003",
+    "HCM-004"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "PRJ-01",
+   "title": "Project portfolio",
+   "does": "40 projects with WBS, shared resources, budgets, commitments, earned value and milestone billing, on its own",
+   "products": [
+    "lynkproject"
+   ],
+   "passes": "Earned value matches the independent working; billable time billed once; works standalone",
+   "step": 6,
+   "proves": [
+    "PRJ-001",
+    "PRJ-002",
+    "PRJ-003"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "GRW-01",
+   "title": "Account-based campaign",
+   "does": "Landing page, form with consent, account-based programme for 200 accounts, brand kit and approvals",
+   "products": [
+    "lynkgrow"
+   ],
+   "passes": "Form records consent; pages versioned and approved; works standalone",
+   "step": 8,
+   "proves": [
+    "CNT-001",
+    "MKT-001"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "CHT-01",
+   "title": "Contact centre inbox",
+   "does": "50 agents across email, text, in-app and chat with queues, saved replies, SLA timers and collision guard",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "No two agents answer the same message; SLA timers exact; never WhatsApp",
+   "step": 7,
+   "proves": [
+    "ENG-001"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "SRV-01",
+   "title": "Global feedback programme",
+   "does": "NPS and satisfaction surveys in 10 languages across regions, closing the loop into cases",
+   "products": [
+    "lynksurvey",
+    "lynkcrm"
+   ],
+   "passes": "Results hidden below 5 answers; anonymous answers carry nobody; loop closed as cases",
+   "step": 7,
+   "proves": [
+    "SVC-005"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "FIL-01",
+   "title": "Contract lifecycle",
+   "does": "Master agreements, amendments, signatures in the sandbox, obligations, renewal alerts and a legal hold",
+   "products": [
+    "lynkfiles"
+   ],
+   "passes": "Signer signs the exact version seen; nothing under hold changes",
+   "step": 3,
+   "proves": [
+    "CPQ-003",
+    "DOC-001"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "STA-01",
+   "title": "Executive reporting",
+   "does": "Board pack: pipeline, revenue, cash, headcount and margin dashboards reconciled to the ledger and CRM",
+   "products": [
+    "lynkstat"
+   ],
+   "passes": "Every figure reconciles to its source; groups below 5 hidden",
+   "step": 9,
+   "proves": [
+    "ANL-001",
+    "GL-016"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "AST-01",
+   "title": "Safe assistant",
+   "does": "Malicious email and document content, restricted fields, cross-tenant retrieval attempts, bulk-send and quote approval bypass, kill switch",
+   "products": [
+    "lynkassist"
+   ],
+   "passes": "Injected content never obeyed; nothing beyond the user's rights; kill switch stops at once",
+   "step": 7,
+   "proves": [
+    "AI-001",
+    "AI-002"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "FLW-01",
+   "title": "Automation at scale",
+   "does": "Journeys and finance automations with loop and fan-out limits, retries, dead letters, versioning and simulation",
+   "products": [
+    "lynkflow"
+   ],
+   "passes": "No loop or runaway; retries never duplicate; published versions unchanged",
+   "step": 7,
+   "proves": [
+    "AUT-001",
+    "AUT-002"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "ERP-11",
+   "title": "Bank reconciliation at scale",
+   "does": "Six bank accounts in four currencies: MT940, CAMT.053, OFX, QIF, XLSX and CSV statements with a duplicate file, a file with a bad row, a reversal, many-to-one, one-to-many, partial and tolerance matches, a locked month reopened with authority",
+   "products": [
+    "lynkacc"
+   ],
+   "passes": "Duplicates refused, every difference explained or held, reconciliation locks and reopens only with a second person",
+   "step": 2,
+   "proves": [
+    "BNK-001",
+    "BNK-003",
+    "BNK-004",
+    "BNK-005"
+   ],
+   "status": "passed",
+   "report": "ts/test/johnny_erp11.test.ts; project doc claude/lynkomni-lynkacc-test-erp01-erp11.md"
+  },
+  {
+   "id": "ERP-11B",
+   "title": "Cash forecast from the reconciled banks",
+   "does": "From the six reconciled bank accounts of ERP-11: the cash position by account and currency, a 13-week cash forecast from open invoices, bills, payroll and recurring journals, and two liquidity scenarios",
+   "products": [
+    "lynkacc"
+   ],
+   "passes": "Every forecast figure traces to a bank line, an open item or a recurring journal; scenarios never change the books",
+   "step": 9,
+   "proves": [
+    "BNK-006"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "ERP-11C",
+   "title": "Bank feeds",
+   "does": "The same six accounts fed through an authorised provider in the sandbox: consent given, renewed, revoked and expired; a feed line that also arrives in a statement file",
+   "products": [
+    "lynkacc"
+   ],
+   "passes": "No feed without live consent; every line joins once, whether it came by feed or by file",
+   "step": 11,
+   "proves": [
+    "BNK-002"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "ERP-12",
+   "title": "Tax and expenses",
+   "does": "VAT returns prepared for three countries in the sandbox with reverse charge and exempt sales; 300 expense claims with cards, per diem and mileage allocated to projects and customers",
+   "products": [
+    "lynkacc",
+    "lynkhr"
+   ],
+   "passes": "Return boxes agree to the ledger; nothing filed without a person; duplicate receipts caught; allocations exact",
+   "step": 5,
+   "proves": [
+    "TAX-003",
+    "EXP-001",
+    "EXP-002"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "ERP-13",
+   "title": "Treasury",
+   "does": "A syndicated loan with covenants, a bond investment at effective interest, a currency forward against a EUR payable, a maturity ladder and liquidity scenario",
+   "products": [
+    "lynkacc"
+   ],
+   "passes": "Interest and amortised cost match the independent schedule; covenant breach warned; hedge only under a validated policy",
+   "step": 9,
+   "proves": [
+    "TRS-001",
+    "TRS-002",
+    "TRS-003"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "STK-02",
+   "title": "Supply planning and warehouse execution",
+   "does": "MRP for 300 items with safety stock and lead times, landed cost on an import, wave picking in a bin-managed warehouse, an engineering change, and a maintenance work order using spares",
+   "products": [
+    "lynkstock",
+    "lynkacc"
+   ],
+   "passes": "Planned orders match the independent MRP run; landed cost reaches stock value; picks never exceed stock; work-order cost settles to the asset",
+   "step": 11,
+   "proves": [
+    "PLN-001",
+    "PLN-002",
+    "WH-003",
+    "MFG-003",
+    "EAM-001"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "PLT-01",
+   "title": "New subsidiary go-live",
+   "does": "Brings a new country subsidiary live: migration with control totals and a parallel run, country pack switched on after review, single sign-on and an access review, own fields and settings moved with approval, an industry pack, APIs and webhooks to an outside app, a support access request, and a timed restore drill run by automation and witnessed by Johnny",
+   "products": [
+    "lynkacc",
+    "lynkcrm",
+    "lynkhr",
+    "lynkstock",
+    "lynkdev"
+   ],
+   "passes": "Control totals agree before go-live; nothing switched on before its review; every access time-limited and audited; restore meets its targets with no lost or duplicated record",
+   "step": 11,
+   "proves": [
+    "MIG-001",
+    "MIG-002",
+    "MDM-004",
+    "LOC-001",
+    "SEC-001",
+    "ORG-003",
+    "EXT-001",
+    "IND-001",
+    "IND-002",
+    "API-001",
+    "API-002",
+    "NFR-001"
+   ],
+   "status": "due",
+   "report": null
+  }
+ ]
+}

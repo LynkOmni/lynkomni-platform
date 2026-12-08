@@ -50,7 +50,7 @@
 .dk-whorow > span { display: inline-flex; align-items: center; gap: 6px; min-inline-size: 0; overflow-wrap: anywhere; }
 /* Whose PIN the lock asks for: one button on one line that picks another person (ts/src/devicekit.ts lockWhoButton). */
 .dk-whobtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; max-inline-size: 100%; min-block-size: var(--touch-target); padding-inline: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
-.dk-whobtn > span { min-inline-size: 0; overflow-wrap: anywhere; text-align: center; }
+.dk-whobtn > span { min-inline-size: 0; overflow-wrap: break-word; text-align: center; }
 .dk-whobtn .ic { inline-size: 16px; block-size: 16px; display: inline-flex; flex: none; }
 .dk-whobtn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .dk-who .ic, .dk-whorow .ic, .dk-link .ic { inline-size: 16px; block-size: 16px; display: inline-flex; flex: none; }

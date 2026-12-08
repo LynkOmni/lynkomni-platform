@@ -90,11 +90,14 @@ function stKindFrom(ref: string, desc: string): string {
 /** Rows with a header (CSV or a sheet): the columns are found by their names. */
 export function fromTable(rows: readonly (readonly string[])[], monthFirst = false, year: number | null = null): StatementRead {
   if (!rows.length) return { format: "csv", header: [...ST_HEADER], rows: [], opening: null, closing: null, missing: ["date", "amount"] };
-  const head = rows[0]!.map(stKey), col: Record<string, number> = {};
-  for (const [name, words] of Object.entries(ST_NAMES)) head.forEach((h, i) => { if (words.includes(h) && !(name in col)) col[name] = i; });
+  const columns = (row: readonly string[]): Record<string, number> => { const head = row.map(stKey), found: Record<string, number> = {}; for (const [name, words] of Object.entries(ST_NAMES)) head.forEach((h, i) => { if (words.includes(h) && !(name in found)) found[name] = i; }); return found; };
+  // a bank's export often starts with a title and the account before its header row: the header is the first of the first ten rows
+  // that names a date and an amount (or money in and out); without one, the first row
+  const found = rows.slice(0, 10).findIndex((r) => { const c = columns(r); return "date" in c && ("amount" in c || "in" in c || "out" in c); }), start = found < 0 ? 0 : found;
+  const col = columns(rows[start]!);
   const missing = [...("date" in col ? [] : ["date"]), ...("amount" in col || "in" in col || "out" in col ? [] : ["amount"])];
   const out: string[][] = []; let closing: string | null = null;
-  for (const r of rows.slice(1)) {
+  for (const r of rows.slice(start + 1)) {
     const g = (c: string): string => (c in col && col[c]! < r.length ? (r[col[c]!] ?? "").trim() : "");
     if (!r.some((x) => x.trim())) continue;
     let amount: string | null, raw: string;
@@ -167,8 +170,25 @@ export function fromMt940(text: string): StatementRead {
   }
   return { format: "mt940", header: [...ST_HEADER], rows, opening, closing, missing: [] };
 }
+/** A QIF statement (Quicken Interchange Format): records of D (date), T or U (amount), N (number), P (payee) and M (memo)
+ *  lines, each record ending with ^. Dates may be M/D/Y (the usual order) or D/M/Y, found from the file itself: a first number above
+ *  12 means day first. An apostrophe before a two-digit year means 20YY. */
+export function fromQif(text: string): StatementRead {
+  const rows: string[][] = [], firsts = [...text.matchAll(/^D\s*(\d{1,2})[/.-](\d{1,2})/gm)].map((m) => [+m[1]!, +m[2]!] as const);
+  const monthFirst = !firsts.some(([a]) => a > 12) || firsts.some(([, b]) => b > 12);
+  for (const rec of text.replace(/\r/g, "").split(/\n\^\s*(?:\n|$)/)) {
+    const f: Record<string, string> = {};
+    for (const ln of rec.split("\n")) { const k = ln.charAt(0), v = ln.slice(1).trim(); if (k && !ln.startsWith("!") && !(k in f)) f[k] = v; }
+    if (!("D" in f) || !(("T" in f) || ("U" in f))) continue;
+    const rawDate = (f["D"] ?? "").replace(/'\s*/, "/20").replace(/\s+/g, ""), amt = f["T"] ?? f["U"] ?? "";
+    const date = readDate(rawDate, monthFirst), ref = f["N"] ?? "", desc = [f["P"], f["M"]].filter(Boolean).join(" ");
+    rows.push([date ?? rawDate, readAmount(amt) ?? amt, ref, desc, /^\d+$/.test(ref) ? "cheque" : stKindFrom(ref, desc)]);
+  }
+  return { format: "qif", header: [...ST_HEADER], rows, opening: null, closing: null, missing: [] };
+}
 export function detectFormat(text: string): string {
   const t = String(text).replace(/^\s+/, "");
+  if (/^!Type:/i.test(t)) return "qif";
   if (t.includes("<Document") && (t.includes("camt.053") || t.includes("<BkToCstmrStmt>"))) return "camt.053";
   if (t.slice(0, 200).includes("OFXHEADER") || t.includes("<OFX>")) return "ofx";
   if (/(^|\n):20:/.test(t) && t.includes(":61:")) return "mt940";
@@ -177,7 +197,7 @@ export function detectFormat(text: string): string {
 /** Any statement text: the format is found from its content. */
 export function readStatement(text: string, monthFirst = false, year: number | null = null): StatementRead {
   const f = detectFormat(text);
-  return f === "camt.053" ? fromCamt(text) : f === "ofx" ? fromOfx(text) : f === "mt940" ? fromMt940(text) : fromTable(splitCsv(text), monthFirst, year);
+  return f === "qif" ? fromQif(text) : f === "camt.053" ? fromCamt(text) : f === "ofx" ? fromOfx(text) : f === "mt940" ? fromMt940(text) : fromTable(splitCsv(text), monthFirst, year);
 }
 
 /** The first sheet of an Excel (.xlsx) file as rows of text, read in the browser with its own unzip (no outside library). Dates

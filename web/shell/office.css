@@ -1,7 +1,8 @@
 /* The office pages (ts/src/officeview.ts; section 4 step D5). Tokens only; logical properties so right-to-left works. */
 .of-sample { display: flex; gap: 8px; align-items: flex-start; padding: 8px 12px; border-radius: var(--radius-control); background: var(--status-info-bg); color: var(--status-info-text); border: 1px solid var(--status-info-border); font-size: 13px; overflow-wrap: anywhere; }
 .of-table { border-collapse: collapse; inline-size: 100%; }
-.of-table th, .of-table td { text-align: start; padding: 8px; border-block-end: 1px solid var(--border-subtle); overflow-wrap: anywhere; }
+.of-table th, .of-table td { text-align: start; padding: 8px; border-block-end: 1px solid var(--border-subtle); overflow-wrap: break-word; }   /* a column keeps its longest word whole; only a word longer than the space breaks */
+.of-nowrap { white-space: nowrap; }   /* a document number is one unit and never splits */
 .of-table .of-num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .of-total td { font-weight: 700; color: var(--text-primary); }
 .of-num { font-variant-numeric: tabular-nums; }
@@ -25,6 +26,8 @@
 .of-phone { container-type: inline-size; display: flex; flex-direction: column; gap: 12px; }
 .of-phone h1 { margin: 0; font: 700 22px/1.25 var(--font-heading); overflow-wrap: anywhere; }
 .of-pages { margin-block-end: 4px; }
+/* The same pages in a browser: tables turn into cards the same way when the page itself is narrow (a small laptop window). */
+.of-room { container-type: inline-size; display: flex; flex-direction: column; gap: 12px; }
 @container (max-width: 520px) {
   .of-stack, .of-stack tbody, .of-stack tr, .of-stack td { display: block; inline-size: 100%; }
   .of-stack thead { display: none; }   /* each cell already names its column */
@@ -68,6 +71,7 @@
 .acl-form > :not(.of-field) { grid-column: 1 / -1; }   /* notes, tables, lists and the paste box take the whole width; only single fields sit side by side */
 .acl-jl { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: end; grid-column: 1 / -1; }
 .acl-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-inline-size: 0; }
+.pl-score + .pl-acts { margin-block-start: 8px; }
 .acl-acts > button, .acl-acts > a, .of-sample > button { max-inline-size: 100%; min-inline-size: 0; white-space: normal; overflow-wrap: anywhere; text-align: center; height: auto; }
 .acl-who { max-inline-size: 320px; }
 .acl-trail li { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -88,6 +92,8 @@
   .dg td[data-label]::before { content: attr(data-label); display: block; margin-block-end: 2px; color: var(--text-secondary); font: 600 13px var(--font-body); }
 }
 .dg input, .dg select { inline-size: 100%; min-inline-size: 7em; padding-inline: 12px; }
+/* A choice in a table never widens its column to its longest option (long account names in some languages): it takes the column's width. */
+.dg select, .dg .lo-sel { contain: inline-size; }
 .dg-bad td { background: var(--status-danger-bg); }
 .dg-why td { color: var(--status-danger-text); font-size: 13px; padding-block-start: 0; }
 .dg-act { inline-size: 1%; white-space: nowrap; }
@@ -130,3 +136,9 @@
 .acl-bill-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 16px; row-gap: 4px; }
 .acl-bill-head .of-num { margin-inline-start: auto; }
 .acl-bill { padding-block: 12px; border-block-end: 1px solid var(--border-subtle); list-style: none; }
+/* LynkAcc dashboard tiles and the online line (enterprise step 2c, UX-001) */
+.gl-status { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--text-secondary); }
+.gl-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 1fr)); gap: 8px; }
+.gl-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-block-size: 76px; padding: 12px; text-align: start; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-primary); font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+.gl-tile strong { font: 700 20px/1.2 var(--font-heading); }
+.gl-tile:focus-visible { outline: 2px solid var(--brand-ink); outline-offset: 2px; }

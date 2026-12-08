@@ -2,6 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { OfficeView, OFFICE_PAGES, OFFICE_SERVICES } from "../src/officeview.js";
+import { CRM_PAGES } from "../src/crmview.js";
+import { SALES_PAGES } from "../src/salesview.js";
+import { PIPE_PAGES } from "../src/pipeview.js";
 import { NAV } from "../src/navigation.generated.js";
 import { keepValue } from "../src/storage.js";
 import { ACC_KEEP } from "../src/accview.js";
@@ -9,7 +12,8 @@ import { ACC_KEEP } from "../src/accview.js";
 const root = new URL("../../..", import.meta.url).pathname;
 const EN: Record<string, string> = JSON.parse(readFileSync(`${root}/web/office/strings.en.json`, "utf8"));
 const NV: Record<string, string> = JSON.parse(readFileSync(`${root}/web/navigation/strings.en.json`, "utf8"));
-const t = (k: string, v: Record<string, string | number> = {}): string => (EN[k] ?? NV[k] ?? `MISSING:${k}`).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m));
+const FD: Record<string, string> = JSON.parse(readFileSync(`${root}/web/fields/strings.en.json`, "utf8"));   // the notice part's level words
+const t = (k: string, v: Record<string, string | number> = {}): string => (EN[k] ?? NV[k] ?? FD[k] ?? `MISSING:${k}`).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m));
 const view = (role = "owner", user = "u-owner") => { keepValue(ACC_KEEP, null); keepValue(`${ACC_KEEP}.sample`, null); keepValue(`${ACC_KEEP}.group`, null); return fresh(role, user); };   // each test starts with empty books
 const fresh = (role: string, user: string) => new OfficeView({ t, money: (n) => `$${(n / 100).toFixed(2)}`, icon: () => "", chip: (s) => `[${s}]`, nav: NAV, role, user, today: "2026-11-20", taxBp: () => 1800 });
 
@@ -19,8 +23,115 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc") assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
+});
+test("LynkCRM starts empty with a first step, and a loaded sample group is labelled Sample on every page", () => {
+  const v = view();
+  assert.ok(v.draw("lynkcrm", "crm_list").includes(EN["crl_empty"]!));
+  v.act("of:crm:sample");
+  for (const p of CRM_PAGES) assert.ok(v.draw("lynkcrm", p).includes(EN["crl_sample_on"]!), `${p} is labelled Sample`);
+  const top = v.crm.crm.tree()[0]!.a;
+  v.act(`of:crm:open:${top.id}`);
+  const html = v.draw("lynkcrm", "crm_list");
+  assert.ok(html.includes(top.name) && html.includes(EN["crl_owed"]!) && html.includes(EN["crl_owed_none"]!), "the customer page shows LynkAcc's balance");
+  v.act("of:acc:kind:sale"); v.draw("lynkacc", "acc_record");
+  v.input("of:acc:grid:sl:0:customer", top.name); v.input("of:acc:grid:sl:0:net", "1,000"); v.input("of:acc:grid:sl:0:tax", "0"); v.input("of:acc:grid:sl:0:due", "2026-12-31"); v.input("of:acc:grid:sl:0:way", "credit"); v.act("of:acc:save");
+  assert.equal(v.acc.books.owedBy(top.name), 100000);
+  assert.ok(v.draw("lynkcrm", "crm_list").includes("$1000.00"), "a credit sale in LynkAcc shows on the customer page in LynkCRM");
+});
+test("Order to cash starts empty, and a loaded sample runs quote to invoice through LynkAcc, labelled Sample", () => {
+  const v = view();
+  assert.ok(v.draw("lynkinv", "so_orders").includes(EN["so_empty"]!), "starts empty with a first step");
+  v.act("of:so:sample");
+  for (const p of SALES_PAGES) { const svc = p === "acc_taxcodes" ? "lynkacc" : "lynkinv"; const html = v.draw(svc, p); assert.ok(html.includes(EN["so_sample_on"]!), `${p} is labelled Sample`); assert.ok(!html.includes("MISSING:"), p); }
+  const order = v.sales.sales.orders[0]!;
+  assert.equal(order.state, "confirmed");
+  v.act(`of:so:deliver:${order.no}`); v.act(`of:so:invoice:${order.no}`);
+  assert.ok(v.acc.books.owedBy(EN["of_sample_customer_1"]!) > 0, "the invoice is owed in LynkAcc");
+  assert.ok(v.acc.books.controls().receivables_agree, "the receivables control agrees with the customer list");
+  assert.equal(v.acc.books.balance("1200"), v.sales.stock.totalValue(), "stock in the books agrees with LynkStock");
+});
+test("Journal approvals: a journal written on the page waits as submitted, someone else approves it, and it posts with its history", () => {
+  const v = view();
+  assert.ok(v.draw("lynkacc", "acc_setup").includes(EN["gl_company"]!));
+  v.draw("lynkacc", "acc_drafts");
+  v.input("of:gl:f:j_ref", "Accrued audit fee"); v.input("of:gl:grid:jg:0:account", "6000"); v.input("of:gl:grid:jg:0:debit", "500"); v.input("of:gl:grid:jg:1:account", "2010"); v.input("of:gl:grid:jg:1:credit", "500");
+  v.act("of:gl:send");
+  const d = v.acc.books.drafts[0]!;
+  assert.equal(d.state, "submitted");
+  v.act(`of:gl:approve:${d.pending}`);
+  assert.equal(v.acc.books.entries.length, 0, "the preparer cannot approve their own journal");
+  v.input("of:gl:who", "u-jean"); v.act(`of:gl:approve:${d.pending}`);
+  assert.equal(v.acc.books.entries.length, 1);
+  assert.ok(v.draw("lynkacc", "acc_drafts").includes(EN["gl_st_posted"]!));
+  v.act("of:gl:verify");
+  assert.ok(v.draw("lynkacc", "acc_drafts").includes(EN["gl_chain_whole"]!.split("{n}")[0]!));
+});
+test("Periods and close: a soft close moves a posting on, a hard close waits for its tasks, and reopening needs someone else", () => {
+  const v = view(), B = v.acc.books;
+  assert.ok(v.draw("lynkacc", "acc_periods").includes(EN["gl_periods_rule"]!.slice(0, 30)));
+  v.act("of:gl:soft:2026-10");
+  assert.equal(B.ctl.stateOf("2026-10"), "soft_closed");
+  v.act("of:gl:hard:2026-10");
+  assert.equal(B.ctl.stateOf("2026-10"), "soft_closed", "open close tasks stop a hard close");
+  v.act("of:gl:month:2026-10");
+  for (const task of B.ctl.calendar("2026-10")) v.act(`of:gl:done:${task.id}`);
+  v.act("of:gl:hard:2026-10");
+  assert.equal(B.ctl.stateOf("2026-10"), "hard_closed");
+  v.act("of:gl:reopenopen:2026-10"); v.input("of:gl:f:r_reason", "Late supplier bill"); v.act("of:gl:askreopen:2026-10");
+  const ask = B.ctl.reopens[0]!;
+  v.act(`of:gl:reopen:${ask.id}`);
+  assert.equal(B.ctl.stateOf("2026-10"), "hard_closed", "the asker cannot approve their own reopening");
+  v.input("of:gl:who", "u-jean"); v.act(`of:gl:reopen:${ask.id}`);
+  assert.notEqual(B.ctl.stateOf("2026-10"), "hard_closed");
+});
+test("Recurring, approvals and documents: a template runs once per date, a rule needs two different approvers, a document keeps its fingerprint", async () => {
+  const v = view(), B = v.acc.books;
+  v.draw("lynkacc", "acc_recurring");
+  v.input("of:gl:f:t_name", "Office rent"); v.input("of:gl:grid:tl:0:account", "6000"); v.input("of:gl:grid:tl:0:debit", "1200"); v.input("of:gl:grid:tl:1:account", "2010"); v.input("of:gl:grid:tl:1:credit", "1200");
+  v.act("of:gl:savetemplate");
+  assert.equal(B.ctl.templates.length, 1);
+  v.draw("lynkacc", "acc_recurring");
+  v.input("of:gl:f:c_day", "1"); v.input("of:gl:f:c_from", "2026-09-01"); v.act("of:gl:addrec");
+  assert.equal(B.ctl.recurrences.length, 1);
+  v.act("of:gl:tryrun");
+  assert.equal(B.drafts.length, 0, "a try writes nothing");
+  v.act("of:gl:run"); const made = B.drafts.length;
+  assert.ok(made >= 2);
+  v.act("of:gl:run");
+  assert.equal(B.drafts.length, made, "each date is made once");
+  v.draw("lynkacc", "acc_approvals");
+  v.input("of:gl:grid:rl:0:kind", "*"); v.input("of:gl:grid:rl:0:from", "0"); v.input("of:gl:grid:rl:0:risk", "normal"); v.input("of:gl:grid:rl:0:r1", "manager"); v.input("of:gl:grid:rl:0:r2", "owner");
+  v.act("of:gl:saverules2");
+  assert.equal(B.ctl.rules.length, 1);
+  const p0 = B.drafts[0]!.pending!;
+  v.act(`of:gl:approve:${p0}`);
+  assert.equal(B.entries.length, 0, "the preparer never approves");
+  v.input("of:gl:who", "u-amina"); v.act(`of:gl:approve:${p0}`);
+  assert.equal(B.pending.find((x) => x.id === p0)!.steps, undefined, "the first step needs a manager");
+  v.input("of:gl:f:d_from", "u-owner"); v.input("of:gl:f:d_to", "u-amina"); v.input("of:gl:f:d_start", "2026-01-01"); v.input("of:gl:f:d_end", "2027-12-31"); v.act("of:gl:delegate");
+  assert.equal(B.ctl.delegations.length, 1);
+  v.input("of:gl:who", "u-jean"); v.act(`of:gl:approve:${p0}`);
+  v.act(`of:gl:approve:${p0}`);
+  assert.equal(B.entries.length, 0, "the second step is a different person");
+  v.input("of:gl:who", "u-amina"); v.act(`of:gl:approve:${p0}`);
+  assert.equal(B.entries.length, 1, "the delegate approves the owner's step and it posts");
+  assert.ok(v.draw("lynkacc", "acc_approvals").includes(EN["gl_documents"]!));
+  await v.acc.fileIn(`of:gl:doc:${B.entries[0]!.id}`, "lease.pdf", new TextEncoder().encode("%PDF-1.4 sample"));
+  assert.equal(B.ctl.docs.length, 1);
+  assert.equal(B.ctl.docs[0]!.hash.length, 64);
+});
+test("LynkCRM adds several accounts at once; a problem row stays with its reason", () => {
+  const v = view();
+  v.draw("lynkcrm", "crm_orgs");
+  v.input("of:crm:grid:ga:0:name", "North Star Holdings"); v.input("of:crm:grid:ga:0:country", "KE");
+  v.input("of:crm:grid:ga:1:name", "North Star Logistics"); v.input("of:crm:grid:ga:1:parent", "North Star Holdings");
+  v.act("of:crm:grid:ga:add"); v.input("of:crm:grid:ga:2:name", "Lost Ltd"); v.input("of:crm:grid:ga:2:parent", "Nobody");
+  v.act("of:crm:saveaccounts");
+  assert.equal(v.crm.crm.liveAccounts().length, 2);
+  assert.equal(v.crm.ga.rows.length, 1);
+  assert.ok(v.draw("lynkcrm", "crm_orgs").includes(EN["crl_why_parent"]!));
 });
 test("LynkAcc starts with empty books and every figure comes from entries made through its forms", () => {
   const v = view();
@@ -70,12 +181,20 @@ test("measures show nothing rather than a made-up number, and estimates are labe
 test("closing waits for every step and a second person; merging keeps the oldest and can be undone", () => {
   const v = view();
   assert.ok(/disabled/.test(v.draw("lynkacc", "acc_close")));
-  v.act("of:merge:LOCST-1001+LOCST-1004");
-  assert.equal(v.merged?.kept, "LOCST-1001");
-  v.act("of:unmerge");
-  assert.equal(v.merged, null);
-  v.act("of:deal:d1:won"); assert.equal(v.deals.find((d) => d.id === "d1")!.stage, "won");
-  v.act("of:deal:d1:new"); assert.equal(v.deals.find((d) => d.id === "d1")!.stage, "won", "a won deal does not move back");
+  v.act("of:crm:sample");
+  const g = v.crm.crm.queue().find((x) => x.kind === "account")!;
+  v.act(`of:crm:review:account:${g.ids.join("+")}`);
+  assert.ok(v.draw("lynkcrm", "crm_duplicates").includes(EN["crl_merge"]!), "a merge is previewed first");
+  v.act("of:crm:merge");
+  assert.equal(v.crm.crm.merges.length, 1);
+  assert.equal(v.crm.crm.account(v.crm.crm.merges[0]!.keep)!.created <= v.crm.crm.accounts.find((a) => a.id === v.crm.crm.merges[0]!.gone[0])!.created, true, "the oldest is kept");
+  v.act(`of:crm:undo:${v.crm.crm.merges[0]!.n}`);
+  assert.equal(v.crm.crm.merges[0]!.undone, true);
+  v.act("of:pl:sample"); v.act("of:pl:deal:1");
+  for (const q of ["Pain confirmed", "Budget owner named", "Decision process mapped", "Technical win", "Legal review done"]) v.act(`of:pl:ask:${encodeURIComponent(q)}`);
+  v.input("of:pl:f:c_outcome", "won"); v.input("of:pl:f:c_reason", "price"); v.act("of:pl:close");
+  assert.equal(v.pipe.deals.deal(1)!.stage, "won");
+  v.act("of:pl:move:new"); assert.equal(v.pipe.deals.deal(1)!.stage, "won", "a won deal does not move back");
 });
 
 /** LynkAcc test 005 (LYNKACC-ENT-005): CruxOmni Holdings and three subsidiaries. Each trial balance comes in with its exact

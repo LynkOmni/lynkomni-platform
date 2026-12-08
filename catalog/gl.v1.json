@@ -1,0 +1,392 @@
+{
+ "version": 1,
+ "agreed": "Owner, 2 and 3 December 2026: LynkAcc Global Enterprise ERP Master Specification 2.0, enterprise step 2 (the ledger core), part 2a. Read only through tools/gl_register.py into ts/src/gl.generated.ts. Part 2b (close and control) added 3 December 2026.",
+ "rule": "The enterprise posting core of LynkAcc. Every journal belongs to one entity and one or more ledgers, keeps its transaction amount, rate and rate source next to the functional amount, carries its document date, posting date, source and dimensions on every line, moves only by the lifecycle below, posts once per idempotency key, and is linked into a tamper-evident chain. Nothing posted changes: a reversal or correction is a new journal that names the original, its reason and its authority. Money is whole minor units, quantities whole thousandths, rates whole fractions; no floats.",
+ "entity": {
+  "kinds": [
+   "group",
+   "legal_entity",
+   "branch",
+   "department"
+  ],
+  "required": [
+   "id",
+   "name",
+   "kind",
+   "jurisdiction",
+   "currency",
+   "fiscal_start",
+   "time_zone"
+  ],
+  "rule": "A group holds legal entities; a legal entity has its own jurisdiction (two-letter country code), functional currency (from contract/currencies.v1.json), fiscal year start (MM-DD) and business time zone; branches and departments sit under a legal entity and share its books. Each legal entity keeps its own books and its own chart, mapped account by account to the group chart."
+ },
+ "ledgers": {
+  "principles": [
+   "ifrs",
+   "local_gaap",
+   "tax",
+   "management"
+  ],
+  "rule": "Each entity has one leading ledger and may add parallel ledgers for other accounting principles. A journal posts to every ledger unless it names the ledgers it is for (an adjustment that only one principle needs). Reports read one ledger at a time."
+ },
+ "currency": {
+  "rate_sources": [
+   "central_bank",
+   "provider",
+   "contract",
+   "manual"
+  ],
+  "rounding": "half_up",
+  "rule": "A journal in a currency other than the entity's keeps each line's transaction amount, the rate as a whole fraction (numerator over denominator), its source and its date. Each functional amount is the transaction amount times the rate, converted between the two currencies' minor units and rounded half up. If rounding leaves the functional debits and credits apart, the difference is posted as its own visible line to exchange gains (4400) or losses (6700) marked rounding, never folded into another line. A presentation amount is worked out the same way at report time and never stored over the functional one.",
+  "revaluation": {
+   "accounts": [
+    "1000",
+    "1010",
+    "1020",
+    "1030",
+    "1100",
+    "1600",
+    "2000",
+    "2510",
+    "2700"
+   ],
+   "gain": "4400",
+   "loss": "6700",
+   "rule": "At a month end, money held, owed to or owed by this entity in another currency (cash and bank, customers, suppliers, credit balances and group balances, with their own sub-accounts) is shown again at the month-end rate. For each account, and for each customer or supplier on a party account, the amount in that currency is converted at the rate (a whole fraction with its source and date) and compared with what it is booked at, earlier revaluations included; the net difference is one gain (4400) or loss (6700). It is prepared by one person, posted only when a second person approves, once per currency and day, and its working is kept on the journal."
+  }
+ },
+ "line_fields": [
+  "account",
+  "debit",
+  "credit",
+  "entity",
+  "ledger",
+  "period",
+  "currency",
+  "tx_amount",
+  "rate",
+  "source",
+  "posting_date",
+  "document_date",
+  "dimensions"
+ ],
+ "dimensions": {
+  "kinds": [
+   "department",
+   "cost_centre",
+   "profit_centre",
+   "project",
+   "location",
+   "branch",
+   "business_unit",
+   "product",
+   "customer",
+   "supplier",
+   "employee",
+   "fund",
+   "grant",
+   "contract",
+   "intercompany_partner"
+  ],
+  "rule": "Dimensions are set up per entity with their values. An account may require dimensions; a line on that account without them does not post. A value can be closed for new postings and keeps its history."
+ },
+ "lifecycle": {
+  "states": [
+   "draft",
+   "submitted",
+   "approved",
+   "posted",
+   "reversed",
+   "corrected",
+   "archived"
+  ],
+  "moves": {
+   "draft": [
+    "submitted"
+   ],
+   "submitted": [
+    "approved",
+    "draft"
+   ],
+   "approved": [
+    "posted",
+    "draft"
+   ],
+   "posted": [
+    "reversed",
+    "corrected",
+    "archived"
+   ],
+   "reversed": [
+    "archived"
+   ],
+   "corrected": [
+    "archived"
+   ],
+   "archived": []
+  },
+  "rule": "A journal is written as a draft, submitted, approved by someone other than its preparer, and then posted. Only a posted journal reaches the ledger. A posted journal is never edited: it is reversed (a new journal with every line swapped) or corrected (a reversal plus a new journal), each naming the original, a reason and who authorised it."
+ },
+ "classes": {
+  "standard": {
+   "balances": true,
+   "money": true
+  },
+  "statistical": {
+   "balances": false,
+   "money": false
+  },
+  "memorandum": {
+   "balances": false,
+   "money": true,
+   "off_books": true
+  },
+  "rule": "Only a statistical journal may carry quantities with no money (head count, floor space, units made); only a memorandum journal may record money outside the books (commitments, guarantees given). Neither ever reaches the trial balance. A standard journal always balances and never has a zero-value line."
+ },
+ "posting": {
+  "rule": "Posting is all or nothing: every line is checked first and nothing is written if one fails. A journal carries an idempotency key (its source and the source's own id); the same key posts once and a repeat returns the journal already posted. Posting numbers are taken one at a time so two postings at once never share a number."
+ },
+ "audit": {
+  "rule": "Every sensitive action (posting, approving, reversing, closing, reopening, changing a master record) is a link in a hash chain: each link's hash covers what was done, by whom, when and the previous link's hash. Changing or removing any past link breaks every later hash, and the check names the first broken link."
+ },
+ "master_data": {
+  "kinds": [
+   "account",
+   "entity",
+   "dimension_value",
+   "supplier",
+   "customer",
+   "bank_account",
+   "tax_code"
+  ],
+  "quality_checks": [
+   "has_name",
+   "has_code",
+   "has_owner",
+   "has_effective_from",
+   "no_duplicate_name"
+  ],
+  "rule": "A master record keeps every version with the date it takes effect from, where it came from (typed, file, API, another service) and a data-quality score from the checks (each check is an equal share of 100). A record that a posting, contract or audit evidence refers to is never deleted; it can only be closed from a date."
+ },
+ "data": {
+  "rule": "Money and quantities are exact whole numbers in minor units and thousandths. Every time is kept in UTC with the entity's business time zone beside it; a posting date is the business date in that time zone."
+ },
+ "periods": {
+  "states": [
+   "open",
+   "soft_closed",
+   "hard_closed"
+  ],
+  "moves": {
+   "open": [
+    "soft_closed",
+    "hard_closed"
+   ],
+   "soft_closed": [
+    "open",
+    "hard_closed"
+   ],
+   "hard_closed": [
+    "open"
+   ]
+  },
+  "reopen_needs_second_person": true,
+  "rule": "A month is open, soft closed or hard closed. A soft-closed month takes only journals approved by a second person (adjustments); anything else is posted on the first day of the next open month instead and keeps the date it was meant for. A hard-closed month takes nothing: an approved correction for it becomes a prior-period adjustment on the first open day and names the month it belongs to. Hard closing needs every close task done, the suspense account empty and the customer and supplier lists agreeing with their control accounts. Reopening is asked by one person and approved by another, with a reason. Nothing is ever refused for a closed month."
+ },
+ "close_calendar": {
+  "default_tasks": [
+   {
+    "id": "bank",
+    "day": 3
+   },
+   {
+    "id": "receivables",
+    "day": 3
+   },
+   {
+    "id": "payables",
+    "day": 3
+   },
+   {
+    "id": "accruals",
+    "day": 4
+   },
+   {
+    "id": "depreciation",
+    "day": 4
+   },
+   {
+    "id": "revaluation",
+    "day": 4
+   },
+   {
+    "id": "intercompany",
+    "day": 5
+   },
+   {
+    "id": "suspense",
+    "day": 5
+   },
+   {
+    "id": "review",
+    "day": 6
+   }
+  ],
+  "rule": "Each month has its close tasks, each with an owner and a working day it is due; a task is done only by a person, and the month's hard close waits until every task is done."
+ },
+ "recurring": {
+  "every": [
+   "month",
+   "quarter",
+   "year"
+  ],
+  "max_per_run": 120,
+  "rule": "A template holds a journal's lines and is versioned: every change makes a new version and each run records the version it used. A recurring journal runs a template on a day each month, quarter or year. A run can be tried first with nothing written. A run makes each due journal once (its key is the recurrence and the date), never more than the cap in one run, as a draft submitted for approval in the name of the person who owns the recurrence, so it never goes past that person's permissions or the rules of the books."
+ },
+ "allocation": {
+  "rule": "An amount is shared from one account to targets by whole basis points that add up to 10000, or by the quantities of a statistical journal (head count, floor space). Every share is exact; the remainder goes to the last target. The journal is drafted and approved like any other."
+ },
+ "schedules": {
+  "kinds": [
+   "prepayment",
+   "accrual",
+   "deferred_income"
+  ],
+  "rule": "A schedule spreads an amount over months exactly (the remainder in the last month) from a balance-sheet account to its cost or income account. Each month's journal is made once, on its day, as a draft for approval."
+ },
+ "splitting": {
+  "segment_dimensions": [
+   "business_unit",
+   "profit_centre",
+   "branch"
+  ],
+  "clearing_account": "1900",
+  "rule": "Where a company reports a balance sheet by segment, every journal must balance within each segment: lines for each segment that do not balance get a balancing line on the clearing account in that segment, and the clearing lines of a journal add up to nothing."
+ },
+ "intercompany": {
+  "receivable": "1600",
+  "payable": "2700",
+  "rule": "A charge between two group companies is written in both sets of books with one shared reference: what one company is owed (1600) and what the other owes (2700), each tagged with the other company. Each side is approved in its own books, and the group lists any pair where only one side has posted, so nothing is consolidated while a pair is incomplete."
+ },
+ "suspense": {
+  "account": "1900",
+  "rule": "Anything on the suspense account is listed with its age; a month cannot be hard closed while the suspense account holds anything."
+ },
+ "approval_matrix": {
+  "risks": [
+   "normal",
+   "high"
+  ],
+  "rule": "Approval rules by company, kind of journal, amount and risk: each rule names the roles that approve in order (one step per role). Each step is a different person and never the preparer. A person may delegate their approvals to another for a time, never to the preparer and never past the delegate's own role. A step waiting longer than the escalation days moves to the next role up. A person whose duties conflict (enters and approves the same kind, or enters bills and pays them) is listed for the owner.",
+  "escalate_days": 3
+ },
+ "documents": {
+  "rule": "Documents are kept with the record they belong to. Each keeps its fingerprint (SHA-256), its version (a new file with the same name is the next version, the old one kept), who may open it (roles) and the day until which it must be kept. A document cannot be deleted before that day, and never while its record exists.",
+  "keep_years": 10
+ },
+ "reports": {
+  "rule": "Every report run keeps its parameters (report, company, ledger, from, to, comparison, dimensions, budget) and a fingerprint of its figures, so any report can be run again with the same parameters and shows whether the figures are unchanged. A comparison period sits beside the figures with the difference. Budget against actual shows each account's budget, actual, difference and share used. Every figure opens its account, every account line opens its journal, and every journal opens its source document, its approval steps and its audit links (drill-through).",
+  "kinds": [
+   "trial_balance",
+   "ledger",
+   "journals",
+   "profit_and_loss",
+   "balance_sheet",
+   "budget_vs_actual"
+  ],
+  "comparisons": [
+   "none",
+   "previous_period",
+   "same_period_last_year"
+  ],
+  "drill": [
+   "account",
+   "journal",
+   "document",
+   "approval",
+   "audit"
+  ],
+  "keep_runs": 200
+ },
+ "bank_accounts": {
+  "rule": "A company keeps many bank accounts, each with its own bank name, currency and ledger account (a sub-account of the bank account in the chart). Statements, matching and reconciliations belong to one bank account; amounts stay whole minor units of that account's currency.",
+  "parent": "1020",
+  "max": 50
+ },
+ "bank_formats": {
+  "rule": "Statements are read from CSV, Excel (XLSX), OFX, QIF, MT940 and CAMT.053; the format comes from the file's bytes and text, never from its name.",
+  "formats": [
+   "csv",
+   "xlsx",
+   "ofx",
+   "qif",
+   "mt940",
+   "camt.053"
+  ]
+ },
+ "matching": {
+  "rule": "Matches are suggestions until a person confirms them. Kinds: one line to one entry, one line to several entries, several lines to one entry (amounts add up exactly), partial (a line pays part of an entry; the rest stays open), and within the tolerance the business sets (the difference is posted to the bank charges account with the match, after a second person approves). Rules a person saves (text in the reference or description, an amount range, the account to post to) suggest matches and lines to record; a rule never confirms by itself.",
+  "kinds": [
+   "one_to_one",
+   "one_to_many",
+   "many_to_one",
+   "partial",
+   "tolerance"
+  ],
+  "tolerance_max_minor": 500,
+  "difference_account": "6110"
+ },
+ "statement_imports": {
+  "rule": "Each statement file is a batch with the fingerprint of its bytes. The same file is never imported twice; a line already in is kept out unless a person says it is a second line; each import shows its row errors before anything joins (dry run), and a whole import can be undone while none of its lines is matched or reconciled.",
+  "undo_days": 30
+ },
+ "reconciliation": {
+  "rule": "An approved reconciliation is locked: its lines cannot be unmatched and no line inside it can be added or removed. Reopening needs a reason and a manager or owner who did not prepare it; it is recorded with who, when and why. An adjustment made during a reconciliation needs evidence (a document) before it can be approved.",
+  "reopen_roles": [
+   "manager",
+   "owner"
+  ]
+ },
+ "imports": {
+  "rule": "Every bulk import (accounts, journal lines, master records, opening balances, statement lines) is first a dry run with row-level errors; nothing joins while an error remains. Each import has a key from the fingerprint of its rows, so the same rows never join twice. An import can be undone within the undo days, unless anything that joined has since been used (matched, approved, posted on or reversed).",
+  "kinds": [
+   "accounts",
+   "journal_lines",
+   "master_records",
+   "opening_balances",
+   "statement_lines"
+  ],
+  "undo_days": 30
+ },
+ "views": {
+  "rule": "Each role opens its own dashboard (the figures and waiting work that role acts on). A person saves a view (page, filters, sort, columns) under a name and opens it again; saved views are kept per person. A bulk action always shows a preview of every record it changes first, then runs once, and can be undone as one step within the undo days. Every screen says plainly whether it is online or offline and how many changes are waiting to be sent.",
+  "dashboards": {
+   "owner": [
+    "cash",
+    "owed_by_customers",
+    "owed_to_suppliers",
+    "profit",
+    "waiting_approvals"
+   ],
+   "manager": [
+    "waiting_approvals",
+    "close_tasks",
+    "unmatched_lines",
+    "overdue_bills"
+   ],
+   "accountant": [
+    "drafts",
+    "unmatched_lines",
+    "suspense",
+    "close_tasks"
+   ],
+   "staff": [
+    "my_drafts",
+    "my_tasks"
+   ]
+  },
+  "max_saved_views": 50,
+  "bulk_max": 500,
+  "undo_days": 30
+ }
+}

@@ -10,7 +10,7 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # service -> (engine, view, the pages the view draws)
-WORKING = {"lynkacc": ("ts/src/acclive.ts", "ts/src/accview.ts", "ACC_PAGES")}
+WORKING = {"lynkacc": ("ts/src/acclive.ts", "ts/src/accview.ts", "ACC_PAGES"), "lynkcrm": ("ts/src/crmlive.ts", "ts/src/crmview.ts", "CRM_PAGES")}
 
 
 def read(rel):
@@ -40,7 +40,7 @@ class RealUse(unittest.TestCase):
             for page in ids:
                 self.assertIn(f'case "{page}"', src, f"{svc}: {page} is listed but not drawn by {view}")
                 self.assertIn(f'id: "{page}"', office, f"{svc}: {page} is not reachable from the office pages")
-            self.assertIn("class LiveBooks" if svc == "lynkacc" else "class ", read(engine))
+            self.assertIn({"lynkacc": "class LiveBooks", "lynkcrm": "class LiveCRM"}.get(svc, "class "), read(engine))
 
 
 if __name__ == "__main__":

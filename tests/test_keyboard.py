@@ -95,6 +95,30 @@ class Keyboard(unittest.TestCase):
             self.assertEqual(errors, [])
             b.close()
 
+    def test_outside_sign_up_types_with_keys_that_fit_a_phone(self):
+        """Owner report 2026-12-02: from the username step of Continue with Google, Microsoft and Apple the keyboard seemed
+        not to come up on a phone; its keys ran past the screen's edge. On a phone-sized page the keyboard opens on every
+        typing step and its ten keys fit across the screen."""
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            for who in ("google", "microsoft", "apple"):
+                with self.subTest(who=who):
+                    pg = b.new_page(viewport={"width": 412, "height": 760}, has_touch=True, is_mobile=True)
+                    errors = []; pg.on("pageerror", lambda e: errors.append(str(e)))
+                    pg.goto("file://" + os.path.join(DIST, "lynkomni-merchant-phone.html")); pg.wait_for_timeout(800)
+                    for act in ("wy:go:signup", f"wy:su:out:{who}", "wy:out:pick:0", "wy:su:next:country"):
+                        pg.locator(f'#display [data-act="{act}"]').first.tap(); pg.wait_for_timeout(250)
+                    pg.locator("#display #wyUser").tap(); pg.wait_for_timeout(300)
+                    self.assertEqual(pg.locator(".lkb").count(), 1, "the keyboard comes up on the username box")
+                    fit = pg.evaluate("() => { const k = document.querySelector('.lkb'), s = document.querySelector('#display').getBoundingClientRect(); return k.scrollWidth <= k.clientWidth + 1 && [...k.querySelectorAll('.lkb-k')].every((x) => { const r = x.getBoundingClientRect(); return r.left >= s.left - 1 && r.right <= s.right + 1; }); }")
+                    self.assertTrue(fit, "every key fits across the phone screen")
+                    for ch in "grace":
+                        pg.locator(f'.lkb [data-kb="{ch}"]').tap()
+                    self.assertEqual(pg.locator("#display #wyUser").input_value(), "grace")
+                    self.assertEqual(errors, [])
+                    pg.close()
+            b.close()
+
     def test_each_language_gets_its_own_letters(self):
         with sync_playwright() as p:
             b = p.chromium.launch()

@@ -25,13 +25,18 @@ CAMT = ('<?xml version="1.0"?><Document xmlns="urn:iso:std:iso:20022:tech:xsd:ca
         '</Stmt></BkToCstmrStmt></Document>')
 
 
+QIF = "!Type:Bank\nD03/15'26\nT-1,250.00\nN1042\nPOffice Supplies Ltd\nMPaper\n^\nD3/20/2026\nT5000.00\nPCustomer A\n^\n"
+TITLED = "Contoso Bank (sample) statement,,\nAccount Payroll,,\nDate,Amount,Reference\n2026-11-28,-12500.00,PAY-NOV\n"
+QIF_DAY_FIRST = "!Type:Bank\nD25/03/2026\nT-10.50\nPBank charges\n^\n"
+
+
 def build():
     return {"version": 1, "description": "Bank statement files (LynkAcc test 001 fix 4). core/statements.py is the reference; ts/src/statements.ts must agree.",
             "amounts": {a: S.read_amount(a) for a in ("$15,000", "($8,500)", "8,500-", "1.234,56", "8500,00", "-150", "310 CR", "45 DR", "abc", "€ 12.50", "0.00", "+20", "")},
             "dates": [{"t": t, "mf": mf, "y": y, "expect": S.read_date(t, mf, y)} for t, mf, y in (("Dec 03", False, 2026), ("Dec 03", False, None), ("2026-12-03", False, None), ("03/12/2026", False, None),
                       ("12/03/2026", True, None), ("12/31/2026", False, None), ("20261203", False, None), ("03 Dec 2026", False, None), ("3-Dec-26", False, None), ("31.12.26", False, None), ("Feb 30 2026", False, None))],
             "csv": [{"text": t, "expect": S.split_csv(t)} for t in (CSV, SEMI, 'a\tb\n"x ""y"""\t2\n')],
-            "files": [{"text": t, "mf": mf, "y": y, "expect": S.read(t, mf, y)} for t, mf, y in ((CSV, False, 2026), (SEMI, False, None), (US, True, None), (MT940, False, None), (OFX, False, None), (CAMT, False, None), ("", False, None))]}
+            "files": [{"text": t, "mf": mf, "y": y, "expect": S.read(t, mf, y)} for t, mf, y in ((CSV, False, 2026), (SEMI, False, None), (US, True, None), (MT940, False, None), (OFX, False, None), (CAMT, False, None), (QIF, False, None), (QIF_DAY_FIRST, False, None), (TITLED, False, None), ("", False, None))]}
 
 
 if __name__ == "__main__":

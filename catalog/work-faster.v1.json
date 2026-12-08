@@ -137,9 +137,29 @@
      "way": "quick_create",
      "file": "catalog/navigation.v1.json",
      "marker": "\"id\": \"new_customer\""
+    },
+    {
+     "way": "several_at_once",
+     "file": "ts/src/crmview.ts",
+     "marker": "new DataGrid(id, cols, 0)"
+    },
+    {
+     "way": "paste",
+     "file": "ts/src/datagrid.ts",
+     "marker": "paste(text: string): number"
+    },
+    {
+     "way": "arrives_by_itself",
+     "file": "ts/src/officeview.ts",
+     "marker": "owedBy: (name) => this.acc.books.owedBy(name)"
+    },
+    {
+     "way": "send_and_export",
+     "file": "ts/src/crmview.ts",
+     "marker": "outputsHtml("
     }
    ],
-   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+   "rest_with": "LynkCRM's next steps (catalog/requirements.v1.json step 3 onward): file import with column matching, copy, templates, many at once, keys and LynkAssist drafts"
   },
   "lynkdev": {
    "built": [],
@@ -182,9 +202,29 @@
      "way": "quick_create",
      "file": "catalog/navigation.v1.json",
      "marker": "\"id\": \"new_invoice\""
+    },
+    {
+     "way": "several_at_once",
+     "file": "ts/src/salesview.ts",
+     "marker": "const old = this[id], g = new DataGrid(id, cols, 0, fill);"
+    },
+    {
+     "way": "paste",
+     "file": "ts/src/datagrid.ts",
+     "marker": "paste(text: string): number"
+    },
+    {
+     "way": "arrives_by_itself",
+     "file": "ts/src/saleslive.ts",
+     "marker": "/** Invoices every unit delivered and not yet invoiced on an order. */"
+    },
+    {
+     "way": "send_and_export",
+     "file": "ts/src/salesview.ts",
+     "marker": "outputsHtml((k) => this.t(k), soEsc, \"of:so:out:so_orders\")"
     }
    ],
-   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+   "rest_with": "LynkInv's next steps (catalog/requirements.v1.json steps 3b and 3d): file import with column matching, copy, templates and repeats, many at once, keys and LynkAssist drafts"
   },
   "lynkjobs": {
    "built": [],

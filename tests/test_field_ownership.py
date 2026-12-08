@@ -1,0 +1,51 @@
+"""Field ownership between the hubs (catalog/requirements.v1.json INT-001; catalog/o2c.v1.json ownership).
+
+Each record kind has one owner. LynkCRM's engine and pages never bring in LynkInv's or LynkAcc's writing engines, so they can only
+show the frozen copies those services hand them (LiveSales.statusFor, LynkAcc's owedBy); LynkInv's, LynkAcc's and the configure,
+price and quote engines never bring in LynkCRM's engine, so they cannot overwrite a name, a contact, consent or an activity."""
+import json
+import os
+import re
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, "ts", "src")
+O2C = json.load(open(os.path.join(ROOT, "catalog", "o2c.v1.json"), encoding="utf-8"))
+
+
+def imports(name):
+    """The modules a source file brings in for use at run time (type-only imports carry no code)."""
+    text = open(os.path.join(SRC, name), encoding="utf-8").read()
+    return {m.group(2) for m in re.finditer(r'^import (type )?[^;]*? from "\./([a-z0-9.]+)\.js";', text, re.M) if not m.group(1)}
+
+
+class FieldOwnership(unittest.TestCase):
+    def test_every_kind_has_one_owner(self):
+        kinds = [k for owner, v in O2C["ownership"].items() if isinstance(v, list) for k in v]
+        self.assertEqual(len(kinds), len(set(kinds)))
+        self.assertIn("quotes", O2C["ownership"]["lynkinv"])
+        self.assertIn("accounts", O2C["ownership"]["lynkcrm"])
+
+    def test_crm_never_brings_in_a_money_engine(self):
+        for f in ("crmlive.ts", "crmview.ts", "leadlive.ts", "deallive.ts", "pipeview.ts"):
+            self.assertFalse(imports(f) & {"saleslive", "acclive", "stocklive", "taxlive", "glcore"}, f"{f} reads money only through copies")
+
+    def test_money_engines_never_bring_in_the_crm_engine(self):
+        for f in ("saleslive.ts", "acclive.ts", "stocklive.ts", "taxlive.ts", "cpqlive.ts", "signlive.ts", "salesview.ts"):
+            self.assertNotIn("crmlive", imports(f), f"{f} never writes LynkCRM's records")
+
+    def test_project_shows_deal_plans_as_copies(self):
+        """LynkProj shows a deal's plan with its buyer only as LynkCRM's frozen copies (OPP-002, one engine, many doors)."""
+        self.assertNotIn("deallive", imports("workview.ts"), "workview.ts reads deal plans only through the copies it is handed")
+        text = open(os.path.join(SRC, "deallive.ts"), encoding="utf-8").read()
+        self.assertIn("Object.freeze", text[text.index("  plans(who"):])
+        self.assertTrue({"leads", "deals", "competitors"} <= set(O2C["ownership"]["lynkcrm"]))
+
+    def test_crm_shows_sales_as_copies(self):
+        text = open(os.path.join(SRC, "saleslive.ts"), encoding="utf-8").read()
+        body = text[text.index("statusFor("):text.index("// ---- the one trail")]
+        self.assertIn("Object.freeze", body)
+
+
+if __name__ == "__main__":
+    unittest.main()

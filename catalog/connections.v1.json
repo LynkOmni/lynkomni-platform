@@ -301,6 +301,19 @@
    "build_section": "4B"
   },
   {
+   "id": "inv-files",
+   "from": "lynkinv",
+   "to": "lynkfiles",
+   "what": "A quote is signed through LynkFiles on the exact version sent; the quote is accepted only once it is signed in full",
+   "events": [
+    "SignatureRequested",
+    "SignatureCompleted"
+   ],
+   "planned_events": [],
+   "consent": "person",
+   "build_section": "4B"
+  },
+  {
    "id": "files-crm",
    "from": "lynkfiles",
    "to": "lynkcrm",

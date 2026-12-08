@@ -314,6 +314,11 @@
    "id": "work_faster",
    "what": "Every service offers the applicable ways to work faster (several at once, paste, file import, data that arrives by itself, remembered choices, copying, templates and repeats, many at once, quick create, keys, scanning, LynkAssist drafts, sending results), listed in catalog/work-faster.v1.json; a way is left out only with a written reason",
    "enforced_by": "tests/test_work_faster.py"
+  },
+  {
+   "id": "enterprise_requirements",
+   "what": "LynkAcc and LynkCRM are the enterprise hubs and serve each other; their parts branch to LynkInv, LynkProj, LynkHR, LynkStock and the other related products, raised to the same level; every product fully handles what is assigned to it on its own (one engine, many doors); every requirement in catalog/requirements.v1.json is proved by a Johnny task before it is accepted",
+   "enforced_by": "tests/test_requirements.py"
   }
  ],
  "not_applicable": {
