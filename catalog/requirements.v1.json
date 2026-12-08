@@ -1505,7 +1505,7 @@
    ],
    "step": 3,
    "text": "Lead capture from every channel with source, campaign and consent",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "LEAD-002",
@@ -1515,7 +1515,7 @@
    "doors": [],
    "step": 3,
    "text": "Explainable, versioned lead scores, never an eligibility decision",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "LEAD-003",
@@ -1525,7 +1525,7 @@
    "doors": [],
    "step": 3,
    "text": "Routing by territory, product, language, segment, capacity and skills, with fallback, SLA timers and simulation",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "LEAD-004",
@@ -1535,7 +1535,7 @@
    "doors": [],
    "step": 3,
    "text": "Conversion without duplicates, keeping source, activities, consent and attribution",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "OPP-001",
@@ -1545,7 +1545,7 @@
    "doors": [],
    "step": 3,
    "text": "Several pipelines, stages, exit criteria, playbooks and guided selling",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "OPP-002",
@@ -1557,7 +1557,7 @@
    ],
    "step": 3,
    "text": "Deal teams, stakeholder maps, mutual action plans and documents",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "OPP-003",
@@ -1579,7 +1579,7 @@
    "doors": [],
    "step": 3,
    "text": "Win and loss reviews with reasons and competitor intelligence",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "CPQ-001",
@@ -2232,8 +2232,8 @@
     "LEAD-004",
     "LEAD-002"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_crm02.test.ts; project doc claude/lynkomni-lynkcrm-test-crm02-crm03.md"
   },
   {
    "id": "CRM-03",
@@ -2248,7 +2248,22 @@
    "proves": [
     "OPP-001",
     "OPP-002",
-    "OPP-004",
+    "OPP-004"
+   ],
+   "status": "passed",
+   "report": "ts/test/johnny_crm03.test.ts; project doc claude/lynkomni-lynkcrm-test-crm02-crm03.md"
+  },
+  {
+   "id": "CRM-03B",
+   "title": "Deal room collaboration",
+   "does": "The same enterprise deal worked by its team: a shared account workspace, notes that mention team members, tasks with owners and dates, and email and calendar kept in step through a provider in the sandbox",
+   "products": [
+    "lynkcrm",
+    "lynkproject"
+   ],
+   "passes": "Only the team is told of a mention; every task has an owner and a date; nothing syncs without the person's consent; a synced meeting joins the timeline once",
+   "step": 11,
+   "proves": [
     "COL-001"
    ],
    "status": "due",

@@ -8,6 +8,7 @@
  *  peer and upward answers show only from 3; cases are seen only by HR and the named investigator; a task is done only when what it
  *  waits on is done; a guest never sees money; billable time is billed once; a signer signs the version they saw; a share link
  *  always ends; each approval step is answered by its named approver, in order. */
+import type { DealPlanCopy } from "./deallive.js";
 import type { NavRegister } from "./navigation.js";
 import { listToolbarHtml, saveBarHtml } from "./pagekit.js";
 import { noticeHtml } from "./errorbox.js";
@@ -28,13 +29,15 @@ export const WORK_PATHS: Record<WorkService, string> = { lynkhr: "/hr", lynkproj
 export interface WorkCtx {
   t: Tf; money: (minor: number) => string; icon: (id: string) => string; chip: (state: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string;
   nav: NavRegister; today: string;
+  /** Plans agreed with buyers on LynkCRM deals, as frozen copies (one engine, many doors: LynkProj shows them, never changes them). */
+  dealPlans?: () => readonly DealPlanCopy[];
 }
 /** Each service's pages in the register's slots (overview, list, reports, settings). */
 export const WORK_PAGES: Record<WorkService, readonly { id: string; slot: string }[]> = {
   lynkhr: [{ id: "hr_people", slot: "overview" }, { id: "hr_record", slot: "list" }, { id: "hr_leave", slot: "list" }, { id: "hr_joining", slot: "list" },
     { id: "hr_reviews", slot: "list" }, { id: "hr_pay", slot: "reports" }, { id: "hr_cases", slot: "list" }, { id: "hr_expiry", slot: "reports" }],
   lynkproject: [{ id: "pj_projects", slot: "overview" }, { id: "pj_board", slot: "list" }, { id: "pj_mywork", slot: "list" }, { id: "pj_timeline", slot: "reports" },
-    { id: "pj_time", slot: "list" }, { id: "pj_changes", slot: "list" }, { id: "pj_guests", slot: "settings" }],
+    { id: "pj_time", slot: "list" }, { id: "pj_changes", slot: "list" }, { id: "pj_deals", slot: "list" }, { id: "pj_guests", slot: "settings" }],
   lynkfiles: [{ id: "fl_files", slot: "overview" }, { id: "fl_signing", slot: "list" }, { id: "fl_approvals", slot: "list" }, { id: "fl_requests", slot: "list" }, { id: "fl_sharing", slot: "settings" }],
 };
 const WKH = HR as unknown as HrRegister, PJ = PROJECT as unknown as ProjectRegister, FL = FILES as unknown as FilesRegister;
@@ -101,6 +104,7 @@ export class WorkView {
       case "pj_time": return this.pjTime();
       case "pj_changes": return this.pjChanges();
       case "pj_guests": return this.pjGuests();
+      case "pj_deals": return this.pjDeals();
       case "fl_files": return this.flFiles();
       case "fl_signing": return this.flSigning();
       case "fl_approvals": return this.flApprovals();
@@ -215,6 +219,13 @@ export class WorkView {
     return `${this.head("pj_changes", "wk_changes_rule")}${this.rows(this.changes.map((c) => [wkEsc(this.t("wk_change_cost", { amount: this.c.money(c.cost) })), wkEsc(this.t("wk_change_days", { n: c.days })),
       c.state === "raised" ? this.btn("wk_accept", `wk:change:${c.id}:accepted`, true) + this.btn("wk_refuse", `wk:change:${c.id}:refused`) : `${this.c.chip(c.state === "accepted" ? "confirmed" : "failed")} ${wkEsc(this.t(`wk_state_${c.state}`))}`]),
       ["wk_col_cost", "wk_col_days", "wk_col_state"])}`;
+  }
+  /** The plans agreed with buyers on LynkCRM deals the person may see: read from LynkCRM's engine as they are, never a copy kept here. */
+  private pjDeals(): string {
+    const plans = this.c.dealPlans?.() ?? [], today = this.c.today;
+    const rows = plans.flatMap((p) => p.steps.map((st, i) => [i ? "" : `<strong>${wkEsc(p.deal)}</strong><br><span class="note">${wkEsc(p.account)}</span>`, wkEsc(this.t(`wk_side_${st.side}`)), wkEsc(st.text),
+      `<span class="of-nowrap">${wkEsc(st.due)}</span>`, wkEsc(st.done ? this.t("wk_task_done") : st.due < today ? this.t("wk_bucket_overdue") : "")]));
+    return `<h1>${wkEsc(this.title("pj_deals"))}</h1><p class="note">${wkEsc(this.t("wk_deal_plans_rule"))}</p>${rows.length ? this.rows(rows, ["wk_col_deal", "wk_col_side", "wk_col_step", "wk_col_due", "wk_col_state"]) : `<div class="of-empty"><p>${wkEsc(this.t("wk_deal_plans_none"))}</p></div>`}`;
   }
   private pjGuests(): string {
     const parts = ["tasks", "files", "comments", "milestones", "budget", "costs", "time_rates", "other_projects"];

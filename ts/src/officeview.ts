@@ -17,7 +17,7 @@ import { INVOICES } from "./invoices.generated.js";
 import { ageing, creditCheck, docAllowed, instalments, needsApproval, reminderDue, stages, totals, usage } from "./invoices.js";
 import type { InvoicesRegister } from "./invoices.js";
 import { CRM } from "./crm.generated.js";
-import { fieldValueOk, forecast, kindsFor, maySee, stageMove } from "./crm.js";
+import { fieldValueOk, kindsFor, maySee } from "./crm.js";
 import { ENTERPRISE } from "./enterprise.generated.js";
 import { keepValue, keptValue } from "./storage.js";
 import { moveInCheck, flowSteps, parseAmount, roleProblems, splitCharges } from "./enterprise.js";
@@ -27,6 +27,7 @@ import { STATS } from "./stats.generated.js";
 import { ACC_PAGES, AccView } from "./accview.js";
 import { CRM_PAGES, CrmView } from "./crmview.js";
 import { SALES_PAGES, SalesView } from "./salesview.js";
+import { PIPE_PAGES, PipeView } from "./pipeview.js";
 import { GL_PAGES, GlView } from "./glview.js";
 import { cohorts, evaluate, freshness, goal, publicTable, whatIf } from "./stats.js";
 
@@ -47,7 +48,7 @@ export const OFFICE_PAGES: Record<OfficeService, readonly { id: string; slot: st
     { id: "acc_close", slot: "reports" }, { id: "acc_group", slot: "reports" }, { id: "acc_tax", slot: "reports" }, { id: "acc_currency", slot: "reports" }, { id: "acc_stock", slot: "reports" }, { id: "acc_groups", slot: "reports" },
     { id: "acc_taxcodes", slot: "settings" }, { id: "acc_setup", slot: "settings" }, { id: "acc_entity", slot: "settings" }, { id: "ent_flows", slot: "settings" }, { id: "ent_roles", slot: "settings" }, { id: "ent_entities", slot: "settings" }, { id: "ent_movein", slot: "settings" }],
   lynkinv: [{ id: "inv_overview", slot: "overview" }, { id: "inv_list", slot: "list" }, { id: "inv_new", slot: "list" }, { id: "so_orders", slot: "list" }, { id: "inv_documents", slot: "list" }, { id: "inv_credit", slot: "reports" }, { id: "so_credit", slot: "settings" }, { id: "so_cpq", slot: "settings" }, { id: "inv_ways", slot: "settings" }, { id: "inv_einvoice", slot: "settings" }],
-  lynkcrm: [{ id: "crm_list", slot: "overview" }, { id: "crm_orgs", slot: "list" }, { id: "crm_contacts", slot: "list" }, { id: "crm_cases", slot: "list" }, { id: "crm_duplicates", slot: "list" }, { id: "crm_history", slot: "reports" }, { id: "crm_pipeline", slot: "reports" }, { id: "crm_fields", slot: "settings" }, { id: "crm_teams", slot: "settings" }, { id: "so_cpq", slot: "settings" }],
+  lynkcrm: [{ id: "crm_list", slot: "overview" }, { id: "crm_orgs", slot: "list" }, { id: "crm_contacts", slot: "list" }, { id: "crm_leads", slot: "list" }, { id: "crm_deals", slot: "list" }, { id: "crm_cases", slot: "list" }, { id: "crm_duplicates", slot: "list" }, { id: "crm_history", slot: "reports" }, { id: "crm_pipeline", slot: "reports" }, { id: "crm_routing", slot: "settings" }, { id: "crm_fields", slot: "settings" }, { id: "crm_teams", slot: "settings" }, { id: "so_cpq", slot: "settings" }],
   lynkstat: [{ id: "stat_overview", slot: "overview" }, { id: "stat_measures", slot: "list" }, { id: "stat_whatif", slot: "list" }, { id: "stat_cohorts", slot: "reports" }, { id: "stat_public", slot: "settings" }],
 };
 export const OFFICE_PATHS: Record<OfficeService, string> = { lynkacc: "/accounting", lynkinv: "/invoicing", lynkcrm: "/crm", lynkstat: "/analytics" };
@@ -57,7 +58,6 @@ const ofEsc = (s: string): string => String(s).replace(/&/g, "&amp;").replace(/<
 // ---- the sample business (labelled Sample on every page) -------------------------------------------------------------------------
 interface Inv { id: string; number: number; customer: string; total: number; paid: number; credited?: number; cash?: number; state: string; issued: string; due: string; lines: { name: string; qty: number; unit: number }[] }
 interface Person { id: string; name: string; email?: string; phone?: string; created: string; owner: string; team: string; tags: string[]; consent: boolean }
-interface Deal { id: string; customer: string; amount: number; stage: string }
 
 export class OfficeView {
   invoices: Inv[] = [
@@ -72,7 +72,6 @@ export class OfficeView {
     { id: "LOCST-1003", name: "of_sample_customer_3", email: "office@example.org", created: "2026-01-11", owner: "u-amina", team: "north", tags: ["of_tag_organisation"], consent: true },
     { id: "LOCST-1004", name: "of_sample_customer_1", email: "AMINA@example.com ", created: "2026-10-30", owner: "u-jean", team: "south", tags: [], consent: false },
   ];
-  deals: Deal[] = [{ id: "d1", customer: "LOCST-1001", amount: 400000, stage: "new" }, { id: "d2", customer: "LOCST-1003", amount: 900000, stage: "proposal" }, { id: "d3", customer: "LOCST-1002", amount: 150000, stage: "qualified" }];
   invFilter = "all"; query = "";
   record = ""; tab = "details";
   draft = { customer: "c1", name: "", qty: "", price: "" };
@@ -82,6 +81,8 @@ export class OfficeView {
   acc: AccView;
   /** LynkCRM's working customer master and screens (ts/src/crmview.ts); a customer's balance comes from LynkAcc's books. */
   crm: CrmView;
+  /** Leads, routing, deals and the pipeline board (ts/src/pipeview.ts) on LynkCRM's own records. */
+  pipe: PipeView;
   /** Order to cash (ts/src/salesview.ts): quotes to credit notes in LynkInv, stock in LynkStock, posting to the same books. */
   sales: SalesView;
   /** LynkAcc's enterprise core (ts/src/glview.ts): company, ledgers, dimensions, group chart, master records, the journal lifecycle and the audit chain. */
@@ -93,11 +94,12 @@ export class OfficeView {
       go: (page, f) => { if (f["from"]) this.acc.from = f["from"]; if (f["to"]) this.acc.to = f["to"]; this.glJump = page; } });
     this.sales = new SalesView({ t: c.t, money: c.money, icon: c.icon, today: c.today, books: () => this.acc.books, ...(c.country ? { country: c.country } : {}) });
     this.crm = new CrmView({ t: c.t, money: c.money, icon: c.icon, today: c.today, owedBy: (name) => this.acc.books.owedBy(name), sales: (name) => this.sales.sales.statusFor(name), ...(c.country ? { country: c.country } : {}) });
+    this.pipe = new PipeView({ t: c.t, icon: c.icon, today: c.today, crm: () => this.crm.crm });
   }
   /** A page the office asks the host to open next (read once). */
   /** A page a LynkAcc dashboard figure or saved view asks to open. */
   private glJump: string | null = null;
-  takeJump(): string | null { const g = this.glJump; this.glJump = null; return g ?? this.acc.takeJump() ?? this.crm.takeJump() ?? this.sales.takeJump(); }
+  takeJump(): string | null { const g = this.glJump; this.glJump = null; return g ?? this.acc.takeJump() ?? this.crm.takeJump() ?? this.pipe.takeJump() ?? this.sales.takeJump(); }
 
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private sample(): string { return `<p class="of-sample">${this.c.icon("ui-info")}<span>${ofEsc(this.t("of_sample_note"))}</span></p>`; }
@@ -112,13 +114,13 @@ export class OfficeView {
     if (body) return body;
     if ((ACC_PAGES as readonly string[]).includes(page)) return this.acc.draw(page);
     if ((CRM_PAGES as readonly string[]).includes(page)) return this.crm.draw(page);
+    if ((PIPE_PAGES as readonly string[]).includes(page)) return this.pipe.draw(page);
     if ((SALES_PAGES as readonly string[]).includes(page)) return this.sales.draw(page);
     if ((GL_PAGES as readonly string[]).includes(page)) return this.gl.draw(page);
     switch (page) {
       case "inv_overview": return this.invOverview();
       case "inv_list": return this.invList();
       case "inv_new": return this.invNew();
-      case "crm_pipeline": return this.crmPipeline();
       case "acc_tax": return this.accTax();
       case "acc_currency": return this.accCurrency();
       case "acc_stock": return this.accStock();
@@ -319,14 +321,7 @@ export class OfficeView {
   }
 
   // ---- LynkCRM -------------------------------------------------------------------------------------------------------------
-  private crmPipeline(): string {
-    const f = forecast(OF_C, this.deals);
-    const stages = (CRM as unknown as { pipelines: { stages: string[] } }).pipelines.stages;
-    const cols = stages.map((st) => `<section class="of-col"><h2>${ofEsc(this.t(`of_stage_${st}`))}</h2>${this.deals.filter((d) => d.stage === st).map((d) => {
-      const nexts = stages.filter((to) => to !== "lost" && stageMove(OF_C, d.stage, to));
-      return `<div class="card"><span>${ofEsc(this.t(this.people.find((p) => p.id === d.customer)?.name ?? ""))}</span><strong>${ofEsc(this.c.money(d.amount))}</strong>${nexts.map((to) => `<button class="secondary" data-act="of:deal:${d.id}:${to}">${ofEsc(this.t("of_move_to", { stage: this.t(`of_stage_${to}`) }))}</button>`).join("")}</div>`; }).join("")}</section>`).join("");
-    return `<h1>${ofEsc(this.title("crm_pipeline"))}</h1>${this.sample()}<p class="note">${ofEsc(this.t("of_forecast", { amount: this.c.money(f.total) }))} · ${ofEsc(this.t("of_estimate"))}</p><div class="of-board">${cols}</div>`;
-  }
+
 
   // ---- LynkStat ------------------------------------------------------------------------------------------------------------
   private figures(): Record<string, number> {
@@ -376,7 +371,7 @@ export class OfficeView {
   /** Handles "of:..." acts; returns false for anything else so the host can act on it. */
   act(a: string): boolean {
     if (!a.startsWith("of:")) return false;
-    if (this.acc.act(a) || this.crm.act(a) || this.sales.act(a) || this.gl.act(a)) return true;
+    if (this.acc.act(a) || this.crm.act(a) || this.pipe.act(a) || this.sales.act(a) || this.gl.act(a)) return true;
     const [, k = "", v = "", w = ""] = a.split(":");
     if (k === "invfilter") this.invFilter = v;
     else if (k === "inv") { this.record = v; this.tab = "details"; this.crediting = false; this.creditNote = ""; this.cash = ""; this.cashNote = ""; }
@@ -402,13 +397,12 @@ export class OfficeView {
     }
     else if (k === "issue") { this.issuedNote = this.t("of_issued_note"); this.draft = { customer: "c1", name: "", qty: "", price: "" }; this.record = ""; }
     else if (k === "addfig" && (STATS.measures.figures as readonly string[]).includes(v)) this.measure = `${this.measure.trimEnd()} ${v}`.trim();   // a figure's code goes into the formula
-    else if (k === "deal") { const d = this.deals.find((x) => x.id === v); if (d && stageMove(OF_C, d.stage, w)) d.stage = w; }
     return true;
   }
   /** Typing in an office field; returns true when it was one. */
   input(key: string, value: string): boolean {
     if (!key.startsWith("of:")) return false;
-    if (this.acc.input(key, value) || this.crm.input(key, value) || this.sales.input(key, value) || this.gl.input(key, value)) return true;
+    if (this.acc.input(key, value) || this.crm.input(key, value) || this.pipe.input(key, value) || this.sales.input(key, value) || this.gl.input(key, value)) return true;
     const [, k = "", f = ""] = key.split(":");
     if (k === "entity") { this.entityKind = value; return true; }
     if (k === "measure") this.measure = value;

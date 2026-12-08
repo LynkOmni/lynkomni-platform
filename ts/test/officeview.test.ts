@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { OfficeView, OFFICE_PAGES, OFFICE_SERVICES } from "../src/officeview.js";
 import { CRM_PAGES } from "../src/crmview.js";
 import { SALES_PAGES } from "../src/salesview.js";
+import { PIPE_PAGES } from "../src/pipeview.js";
 import { NAV } from "../src/navigation.generated.js";
 import { keepValue } from "../src/storage.js";
 import { ACC_KEEP } from "../src/accview.js";
@@ -22,7 +23,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("LynkCRM starts empty with a first step, and a loaded sample group is labelled Sample on every page", () => {
@@ -189,8 +190,11 @@ test("closing waits for every step and a second person; merging keeps the oldest
   assert.equal(v.crm.crm.account(v.crm.crm.merges[0]!.keep)!.created <= v.crm.crm.accounts.find((a) => a.id === v.crm.crm.merges[0]!.gone[0])!.created, true, "the oldest is kept");
   v.act(`of:crm:undo:${v.crm.crm.merges[0]!.n}`);
   assert.equal(v.crm.crm.merges[0]!.undone, true);
-  v.act("of:deal:d1:won"); assert.equal(v.deals.find((d) => d.id === "d1")!.stage, "won");
-  v.act("of:deal:d1:new"); assert.equal(v.deals.find((d) => d.id === "d1")!.stage, "won", "a won deal does not move back");
+  v.act("of:pl:sample"); v.act("of:pl:deal:1");
+  for (const q of ["Pain confirmed", "Budget owner named", "Decision process mapped", "Technical win", "Legal review done"]) v.act(`of:pl:ask:${encodeURIComponent(q)}`);
+  v.input("of:pl:f:c_outcome", "won"); v.input("of:pl:f:c_reason", "price"); v.act("of:pl:close");
+  assert.equal(v.pipe.deals.deal(1)!.stage, "won");
+  v.act("of:pl:move:new"); assert.equal(v.pipe.deals.deal(1)!.stage, "won", "a won deal does not move back");
 });
 
 /** LynkAcc test 005 (LYNKACC-ENT-005): CruxOmni Holdings and three subsidiaries. Each trial balance comes in with its exact
