@@ -40,8 +40,9 @@
   .of-stack td > button { max-inline-size: 100%; white-space: normal; }
 }
 /* The office pages inside the Business app on a phone: notes are quiet help text and the pages' own buttons look like the
-   app's buttons (the phone's .note is its error line, and its button classes are named differently). */
-.of-phone p.note { min-height: 0; font-size: 13px; font-weight: 400; color: var(--text-secondary); }
+   app's buttons (the phone's .note is its error line, and its button classes are named differently). Every .note, in a
+   paragraph or in a table cell, is quiet help text here. */
+.of-phone .note { min-height: 0; font-size: 13px; font-weight: 400; color: var(--text-secondary); }
 .of-phone button.primary, .of-phone button.secondary, .of-phone a.button { flex: 0 1 auto; min-inline-size: 0; max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; min-height: 48px; padding: 4px 16px; border-radius: var(--radius-control); font-weight: 700; cursor: pointer; }
 .of-phone button.primary { border: 0; background: var(--brand-primary); color: var(--on-brand); }
 .of-phone button.primary:disabled, .of-phone button.secondary:disabled { background: var(--bg-subtle); color: var(--text-muted); cursor: not-allowed; }

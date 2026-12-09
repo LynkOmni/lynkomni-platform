@@ -10,6 +10,7 @@ What changed in each version, in plain words, newest first. Version numbers: `0.
 - New: the run is approved by someone other than its preparer and goes to LynkAcc as one journal that a second person approves there: wages, employer contributions and benefits on each person's cost centre and project, and net pay, tax, social contributions and benefits owed on their own accounts (chart of accounts version 7 adds 2410, 2420, 2430, 6310 and 6320). The wages file goes to the payment partner, and wages count as paid only on its confirmation.
 - New: payslips (seen only by the person, HR and the owner, never a manager), the control check (what LynkAcc's payroll accounts hold against what the runs still owe) and the cost on each project, which LynkProj sees as frozen copies.
 - Pages: Pay and benefits, Shifts and timesheets, and Payroll runs, in the browser and in the Business app's People hub, with 131 words in all 38 languages.
+- Fix: on the Business app phone, a small note inside an office table (such as a run's month) showed in red like an error; every note there is now quiet grey help text.
 - Fix: two record names in LynkHR's register are now exact (org_units and job_requisitions), so they are never mixed up with units of measure and purchase requisitions.
 
 ## v0.178.0 (2026-12-09)
