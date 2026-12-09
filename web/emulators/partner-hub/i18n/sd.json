@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "0bc9767c2fec0472974a21e61beff6335844f8192320036f99fbc17745354e08",
+ "source_sha256": "163140eda5072ef91d6aacd018b5b2cc10e23c50bc9e988ba40609cee88f39cd",
  "texts": {
   "hub_act_add_keys": "چاٻيون شامل ٿيون",
   "hub_act_approve": "منظور ٿيو",
@@ -150,6 +150,7 @@
   "hub_slot_monitoring_centre": "نگراني مرڪز، ڏينهن ۽ رات",
   "hub_slot_mpesa": "M-Pesa وارو بٽوو",
   "hub_slot_outside_sign_in": "ٻاهرين اڪائونٽس سان سائن ان",
+  "hub_slot_payroll_engine": "ملڪ جو پگهار انجڻ",
   "hub_slot_people_messaging": "LynkAttend، LynkQueue ۽ LynkSurvey لاءِ SMS",
   "hub_slot_phone_owner_networks": "نمبر جي مالڪ جي جاچ لاءِ موبائل نيٽ ورڪ",
   "hub_slot_pos_terminal_drivers": "ٽرمينل ڊرائيور",

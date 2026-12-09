@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "0bc9767c2fec0472974a21e61beff6335844f8192320036f99fbc17745354e08",
+ "source_sha256": "163140eda5072ef91d6aacd018b5b2cc10e23c50bc9e988ba40609cee88f39cd",
  "texts": {
   "hub_act_add_keys": "Ключи добавлены",
   "hub_act_approve": "Одобрено",
@@ -150,6 +150,7 @@
   "hub_slot_monitoring_centre": "Центр мониторинга, днём и ночью",
   "hub_slot_mpesa": "Кошелёк M-Pesa",
   "hub_slot_outside_sign_in": "Вход через внешние аккаунты",
+  "hub_slot_payroll_engine": "Модуль расчёта зарплаты страны",
   "hub_slot_people_messaging": "SMS для LynkAttend, LynkQueue и LynkSurvey",
   "hub_slot_phone_owner_networks": "Мобильные сети для проверки владельца номера",
   "hub_slot_pos_terminal_drivers": "Драйверы терминалов",

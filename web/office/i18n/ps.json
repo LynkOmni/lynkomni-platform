@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "5f17f5c55c2343c86f48bf2a0967c4dc0d3fa277957c59f765ee8de538c527fc",
+ "source_sha256": "8f2d4bf51ae143c886999a25947eeddedcbb3d4254995d6be4d443be30bbaa38",
  "texts": {
   "acl_accounts_added": "{n} حسابونه ورزیات شول.",
   "acl_accounts_how": "څومره حسابونه چې اړتیا لرئ ورزیات کړئ: هر یو په یوه کرښه کې ولیکئ، کرښې ورزیاتې کړئ، یا یې له سپریډشیټ څخه پېست کړئ.",
@@ -256,6 +256,7 @@
   "acl_e_supplier_credit": "د عرضه کوونکي کریډټ یادښت",
   "acl_e_supplier_debit": "د عرضه کوونکي ډیبټ یادښت",
   "acl_e_supplier_prepaid": "عرضه کوونکي ته مخکې ورکړل شوي",
+  "acl_e_wages_paid": "معاشونه ورکړل شول",
   "acl_ecl": "د پور تمه شوی زیان",
   "acl_ecl_adj_line": "{name}: {amount} ({why})",
   "acl_ecl_adjustments": "د ځانګړو پېرودونکو لپاره سمونونه",

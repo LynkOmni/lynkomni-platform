@@ -1,7 +1,7 @@
 /** LynkAcc's working books (owner rule 2026-12-02: every service takes in real data, processes it by its rules and delivers real
  *  results). One business's books as they are kept in the browser and on devices: every number on a LynkAcc screen comes from the
  *  entries made here, never from typed figures. Each action checks its input, applies the rules of catalog/books.v1.json through
- *  books.ts, posts a balanced journal on the chart of contract/chart-of-accounts.v6.json and writes a line in the trail (what came
+ *  books.ts, posts a balanced journal on the chart of contract/chart-of-accounts.v7.json and writes a line in the trail (what came
  *  in, which rule acted, what was posted). The cloud service services/accounting.py applies the same rules to the same events.
  *  Rules kept: money is aclWhole minor units; a journal must balance and name real accounts; nothing posts on or before the lock
  *  date; the person who enters a bill, claim, journal or lock date never approves it and the approver's role must be allowed for
@@ -1299,6 +1299,19 @@ export class LiveBooks {
     if (!o.ref.trim() || this.entries.some((e) => e.kind === "stock_count" && e.ref === o.ref.trim())) return aclNo("acl_why_twice");
     const acct = o.transit ? "1210" : "1200", n = Math.abs(o.amount), lines: Line[] = o.amount > 0 ? [[acct, n, 0], ["5010", 0, n]] : [["5010", n, 0], [acct, 0, n]];
     return this.post("stock_count", o.date, o.ref.trim(), lines, o.by);
+  }
+  /** Net wages paid from the bank, on the payment partner's confirmation of LynkHR's wages file (what the run owed, now paid). */
+  wagesPaid(o: { date: string; ref: string; amount: number; by: string }): Result {
+    const bad = this.amountProblem(o.amount) ?? (o.ref.trim() ? null : "acl_why_what");
+    if (bad) return aclNo(bad);
+    if (this.entries.some((e) => e.kind === "wages_paid" && e.ref === o.ref.trim())) return aclNo("acl_why_twice");
+    return this.post("wages_paid", o.date, o.ref.trim(), [["2400", o.amount, 0], [ACC_WAY_ACCOUNT.bank, 0, o.amount]], o.by);
+  }
+  /** What an account holds for each value of a dimension (lines without the dimension under ""), from posted journals. */
+  byDimension(account: string, kind: string): Record<string, number> {
+    const t = this.typeOf(account), debitSide = t === "asset" || t === "expense", out: Record<string, number> = {};
+    for (const e of this.entries.filter(this.inLedger)) e.lines.forEach(([a, d, c], i) => { if (a !== account) return; const v = (e as unknown as { dims?: Record<string, string>[] }).dims?.[i]?.[kind] ?? ""; out[v] = (out[v] ?? 0) + (debitSide ? d - c : c - d); });
+    return out;
   }
   /** Stock bought for cash or on account, from LynkStock's receipt (stock on hand against cash or what the supplier is owed). */
   stockIn(o: { date: string; ref: string; amount: number; way: Way; supplier?: string; by: string }): Result {

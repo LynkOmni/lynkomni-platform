@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "5f17f5c55c2343c86f48bf2a0967c4dc0d3fa277957c59f765ee8de538c527fc",
+ "source_sha256": "8f2d4bf51ae143c886999a25947eeddedcbb3d4254995d6be4d443be30bbaa38",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -256,6 +256,7 @@
   "acl_e_supplier_credit": "仕入先の貸方票",
   "acl_e_supplier_debit": "仕入先の借方票",
   "acl_e_supplier_prepaid": "仕入先への前払い",
+  "acl_e_wages_paid": "給与支払済み",
   "acl_ecl": "予想信用損失",
   "acl_ecl_adj_line": "{name}：{amount}（{why}）",
   "acl_ecl_adjustments": "個別の得意先に対する調整",

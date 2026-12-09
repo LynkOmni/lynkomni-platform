@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "5f17f5c55c2343c86f48bf2a0967c4dc0d3fa277957c59f765ee8de538c527fc",
+ "source_sha256": "8f2d4bf51ae143c886999a25947eeddedcbb3d4254995d6be4d443be30bbaa38",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -256,6 +256,7 @@
   "acl_e_supplier_credit": "Nota de crédito do fornecedor",
   "acl_e_supplier_debit": "Nota de débito do fornecedor",
   "acl_e_supplier_prepaid": "Pago adiantado a um fornecedor",
+  "acl_e_wages_paid": "Salários pagos",
   "acl_ecl": "Perda de crédito esperada",
   "acl_ecl_adj_line": "{name}: {amount} ({why})",
   "acl_ecl_adjustments": "Ajustes para clientes específicos",

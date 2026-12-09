@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "0bc9767c2fec0472974a21e61beff6335844f8192320036f99fbc17745354e08",
+ "source_sha256": "163140eda5072ef91d6aacd018b5b2cc10e23c50bc9e988ba40609cee88f39cd",
  "texts": {
   "hub_act_add_keys": "চাবি যোগ হয়েছে",
   "hub_act_approve": "অনুমোদিত",
@@ -150,6 +150,7 @@
   "hub_slot_monitoring_centre": "নজরদারি কেন্দ্র, দিনরাত",
   "hub_slot_mpesa": "M-Pesa ওয়ালেট",
   "hub_slot_outside_sign_in": "বাইরের অ্যাকাউন্ট দিয়ে সাইন ইন",
+  "hub_slot_payroll_engine": "দেশের বেতন ইঞ্জিন",
   "hub_slot_people_messaging": "LynkAttend, LynkQueue ও LynkSurvey এর জন্য SMS",
   "hub_slot_phone_owner_networks": "নম্বরের মালিক যাচাইয়ের মোবাইল নেটওয়ার্ক",
   "hub_slot_pos_terminal_drivers": "টার্মিনাল ড্রাইভার",

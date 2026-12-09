@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "5f17f5c55c2343c86f48bf2a0967c4dc0d3fa277957c59f765ee8de538c527fc",
+ "source_sha256": "8f2d4bf51ae143c886999a25947eeddedcbb3d4254995d6be4d443be30bbaa38",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -256,6 +256,7 @@
   "acl_e_supplier_credit": "Gutschrift des Lieferanten",
   "acl_e_supplier_debit": "Belastungsanzeige des Lieferanten",
   "acl_e_supplier_prepaid": "An einen Lieferanten vorausbezahlt",
+  "acl_e_wages_paid": "Löhne bezahlt",
   "acl_ecl": "Erwarteter Kreditverlust",
   "acl_ecl_adj_line": "{name}: {amount} ({why})",
   "acl_ecl_adjustments": "Anpassungen für einzelne Kunden",

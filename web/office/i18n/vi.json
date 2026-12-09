@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "5f17f5c55c2343c86f48bf2a0967c4dc0d3fa277957c59f765ee8de538c527fc",
+ "source_sha256": "8f2d4bf51ae143c886999a25947eeddedcbb3d4254995d6be4d443be30bbaa38",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -256,6 +256,7 @@
   "acl_e_supplier_credit": "Phiếu ghi có của nhà cung cấp",
   "acl_e_supplier_debit": "Phiếu ghi nợ của nhà cung cấp",
   "acl_e_supplier_prepaid": "Đã trả trước cho nhà cung cấp",
+  "acl_e_wages_paid": "Đã trả lương",
   "acl_ecl": "Tổn thất tín dụng dự kiến",
   "acl_ecl_adj_line": "{name}: {amount} ({why})",
   "acl_ecl_adjustments": "Điều chỉnh cho từng khách hàng",

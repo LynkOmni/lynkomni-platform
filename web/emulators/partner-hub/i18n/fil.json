@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "0bc9767c2fec0472974a21e61beff6335844f8192320036f99fbc17745354e08",
+ "source_sha256": "163140eda5072ef91d6aacd018b5b2cc10e23c50bc9e988ba40609cee88f39cd",
  "texts": {
   "hub_act_add_keys": "Naidagdag ang mga key",
   "hub_act_approve": "Naaprubahan",
@@ -150,6 +150,7 @@
   "hub_slot_monitoring_centre": "Sentro ng pagbabantay, araw at gabi",
   "hub_slot_mpesa": "Wallet ng M-Pesa",
   "hub_slot_outside_sign_in": "Pag-sign in gamit ang ibang account",
+  "hub_slot_payroll_engine": "Payroll engine ng bansa",
   "hub_slot_people_messaging": "Mga text para sa LynkAttend, LynkQueue at LynkSurvey",
   "hub_slot_phone_owner_networks": "Mga mobile network para sa pagsusuri ng may-ari ng numero",
   "hub_slot_pos_terminal_drivers": "Mga driver ng terminal",

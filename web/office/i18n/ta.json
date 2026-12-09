@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "5f17f5c55c2343c86f48bf2a0967c4dc0d3fa277957c59f765ee8de538c527fc",
+ "source_sha256": "8f2d4bf51ae143c886999a25947eeddedcbb3d4254995d6be4d443be30bbaa38",
  "texts": {
   "acl_accounts_added": "{n} கணக்குகள் சேர்க்கப்பட்டன.",
   "acl_accounts_how": "தேவையான அளவு கணக்குகளைச் சேர்க்கவும்: ஒவ்வொன்றையும் ஒரு வரிசையில் உள்ளிடவும், வரிசைகளைச் சேர்க்கவும் அல்லது விரிதாளிலிருந்து ஒட்டவும்.",
@@ -256,6 +256,7 @@
   "acl_e_supplier_credit": "வழங்குநரின் வரவுக் குறிப்பு",
   "acl_e_supplier_debit": "வழங்குநரின் பற்றுக் குறிப்பு",
   "acl_e_supplier_prepaid": "வழங்குநருக்கு முன்பணம் செலுத்தப்பட்டது",
+  "acl_e_wages_paid": "ஊதியம் செலுத்தப்பட்டது",
   "acl_ecl": "எதிர்பார்க்கப்படும் கடன் இழப்பு",
   "acl_ecl_adj_line": "{name}: {amount} ({why})",
   "acl_ecl_adjustments": "குறிப்பிட்ட வாடிக்கையாளர்களுக்கான சரிசெய்தல்கள்",

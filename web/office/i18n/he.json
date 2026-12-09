@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "5f17f5c55c2343c86f48bf2a0967c4dc0d3fa277957c59f765ee8de538c527fc",
+ "source_sha256": "8f2d4bf51ae143c886999a25947eeddedcbb3d4254995d6be4d443be30bbaa38",
  "texts": {
   "acl_accounts_added": "נוספו {n} חשבונות.",
   "acl_accounts_how": "הוסיפו כמה חשבונות שצריך: הקלידו אחד בכל שורה, הוסיפו שורות או הדביקו אותם מגיליון אלקטרוני.",
@@ -256,6 +256,7 @@
   "acl_e_supplier_credit": "הודעת זיכוי מספק",
   "acl_e_supplier_debit": "הודעת חיוב מספק",
   "acl_e_supplier_prepaid": "שולם מראש לספק",
+  "acl_e_wages_paid": "השכר שולם",
   "acl_ecl": "הפסד אשראי צפוי",
   "acl_ecl_adj_line": "{name}: {amount} ({why})",
   "acl_ecl_adjustments": "התאמות ללקוחות מסוימים",

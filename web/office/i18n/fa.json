@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "5f17f5c55c2343c86f48bf2a0967c4dc0d3fa277957c59f765ee8de538c527fc",
+ "source_sha256": "8f2d4bf51ae143c886999a25947eeddedcbb3d4254995d6be4d443be30bbaa38",
  "texts": {
   "acl_accounts_added": "{n} حساب اضافه شد.",
   "acl_accounts_how": "هر تعداد حساب که لازم دارید اضافه کنید: هر کدام را در یک ردیف بنویسید، ردیف اضافه کنید یا از صفحه‌گسترده بچسبانید.",
@@ -256,6 +256,7 @@
   "acl_e_supplier_credit": "یادداشت بستانکار تأمین‌کننده",
   "acl_e_supplier_debit": "یادداشت بدهکار تأمین‌کننده",
   "acl_e_supplier_prepaid": "پیش‌پرداخت به تأمین‌کننده",
+  "acl_e_wages_paid": "حقوق پرداخت شد",
   "acl_ecl": "زیان اعتباری مورد انتظار",
   "acl_ecl_adj_line": "{name}: {amount} ({why})",
   "acl_ecl_adjustments": "تعدیل‌ها برای مشتریان خاص",

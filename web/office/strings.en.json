@@ -3531,5 +3531,6 @@
  "sr_why_due": "Choose a due day from today on.",
  "sr_why_not_agreed": "That item is not on this agreement.",
  "sr_why_over_cap": "This would go over the agreement's cap.",
- "sr_why_more_in": "That is more than this release order asked for."
+ "sr_why_more_in": "That is more than this release order asked for.",
+ "acl_e_wages_paid": "Wages paid"
 }

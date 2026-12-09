@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "5f17f5c55c2343c86f48bf2a0967c4dc0d3fa277957c59f765ee8de538c527fc",
+ "source_sha256": "8f2d4bf51ae143c886999a25947eeddedcbb3d4254995d6be4d443be30bbaa38",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -256,6 +256,7 @@
   "acl_e_supplier_credit": "Supplier credit note",
   "acl_e_supplier_debit": "Supplier debit note",
   "acl_e_supplier_prepaid": "Paid to a supplier in advance",
+  "acl_e_wages_paid": "Wages paid",
   "acl_ecl": "Expected credit loss",
   "acl_ecl_adj_line": "{name}: {amount} ({why})",
   "acl_ecl_adjustments": "Adjustments for single customers",

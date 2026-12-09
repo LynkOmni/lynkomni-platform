@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "0bc9767c2fec0472974a21e61beff6335844f8192320036f99fbc17745354e08",
+ "source_sha256": "163140eda5072ef91d6aacd018b5b2cc10e23c50bc9e988ba40609cee88f39cd",
  "texts": {
   "hub_act_add_keys": "Funguo zimeongezwa",
   "hub_act_approve": "Imeidhinishwa",
@@ -150,6 +150,7 @@
   "hub_slot_monitoring_centre": "Kituo cha ufuatiliaji, mchana na usiku",
   "hub_slot_mpesa": "Pochi ya M-Pesa",
   "hub_slot_outside_sign_in": "Kuingia kwa akaunti za nje",
+  "hub_slot_payroll_engine": "Injini ya mishahara ya nchi",
   "hub_slot_people_messaging": "SMS kwa LynkAttend, LynkQueue na LynkSurvey",
   "hub_slot_phone_owner_networks": "Mitandao ya simu kwa ukaguzi wa mmiliki wa namba",
   "hub_slot_pos_terminal_drivers": "Viendeshi vya vituo",

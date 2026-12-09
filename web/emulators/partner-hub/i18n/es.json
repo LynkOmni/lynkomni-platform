@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "0bc9767c2fec0472974a21e61beff6335844f8192320036f99fbc17745354e08",
+ "source_sha256": "163140eda5072ef91d6aacd018b5b2cc10e23c50bc9e988ba40609cee88f39cd",
  "texts": {
   "hub_act_add_keys": "Claves añadidas",
   "hub_act_approve": "Aprobado",
@@ -150,6 +150,7 @@
   "hub_slot_monitoring_centre": "Centro de vigilancia, día y noche",
   "hub_slot_mpesa": "Monedero M-Pesa",
   "hub_slot_outside_sign_in": "Inicio de sesión con cuentas externas",
+  "hub_slot_payroll_engine": "Motor de nómina del país",
   "hub_slot_people_messaging": "SMS para LynkAttend, LynkQueue y LynkSurvey",
   "hub_slot_phone_owner_networks": "Redes móviles para comprobar al titular",
   "hub_slot_pos_terminal_drivers": "Controladores de terminales",

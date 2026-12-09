@@ -123,13 +123,13 @@
  },
  "ownership": {
   "lynkhr": [
-   "units",
+   "org_units",
    "positions",
    "staff",
    "changes",
    "leave_policies",
    "leave_requests",
-   "requisitions",
+   "job_requisitions",
    "applicants",
    "offers",
    "review_cycles",

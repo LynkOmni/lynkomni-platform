@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "5f17f5c55c2343c86f48bf2a0967c4dc0d3fa277957c59f765ee8de538c527fc",
+ "source_sha256": "8f2d4bf51ae143c886999a25947eeddedcbb3d4254995d6be4d443be30bbaa38",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -256,6 +256,7 @@
   "acl_e_supplier_credit": "Credit note ng supplier",
   "acl_e_supplier_debit": "Debit note ng supplier",
   "acl_e_supplier_prepaid": "Paunang bayad sa supplier",
+  "acl_e_wages_paid": "Nabayaran ang sahod",
   "acl_ecl": "Inaasahang credit loss",
   "acl_ecl_adj_line": "{name}: {amount} ({why})",
   "acl_ecl_adjustments": "Mga pagsasaayos para sa iisang customer",

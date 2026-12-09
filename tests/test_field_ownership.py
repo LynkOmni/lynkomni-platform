@@ -14,6 +14,8 @@ O2C = json.load(open(os.path.join(ROOT, "catalog", "o2c.v1.json"), encoding="utf
 P2P = json.load(open(os.path.join(ROOT, "catalog", "p2p.v1.json"), encoding="utf-8"))
 STOCK = json.load(open(os.path.join(ROOT, "catalog", "stock.v1.json"), encoding="utf-8"))
 SOURCING = json.load(open(os.path.join(ROOT, "catalog", "sourcing.v1.json"), encoding="utf-8"))
+WORKFORCE = json.load(open(os.path.join(ROOT, "catalog", "workforce.v1.json"), encoding="utf-8"))
+PAYROLL = json.load(open(os.path.join(ROOT, "catalog", "payroll.v1.json"), encoding="utf-8"))
 
 
 def imports(name):
@@ -92,6 +94,17 @@ class FieldOwnership(unittest.TestCase):
         self.assertEqual(set(kinds) & others, set(), "a record kind belongs to one register only")
         self.assertFalse(imports("sourcelive.ts") & {"acclive", "crmlive", "p2plive", "aplive", "saleslive", "stocklive", "glcore"})
         self.assertNotIn("crmlive", imports("sourceview.ts"))
+
+    def test_people_and_pay_have_one_owner(self):
+        """LynkHR (HR-01 and ERP-07, catalog/workforce.v1.json and catalog/payroll.v1.json ownership): LynkHR owns its people
+        records and its pay, time and runs. Pay reaches LynkAcc only as the run's journal through the LiveBooks it is handed, so
+        neither engine brings in LynkAcc's engine as running code."""
+        kinds = WORKFORCE["ownership"]["lynkhr"] + PAYROLL["ownership"]["lynkhr"]
+        others = {k for reg in (O2C, P2P, STOCK, SOURCING) for v in reg["ownership"].values() if isinstance(v, list) for k in v}
+        self.assertEqual(len(kinds), len(set(kinds)))
+        self.assertEqual(set(kinds) & others, set(), "a record kind belongs to one register only")
+        for f in ("workforcelive.ts", "paylive.ts"):
+            self.assertFalse(imports(f) & {"acclive", "crmlive", "p2plive", "aplive", "saleslive", "stocklive", "glcore", "project"}, f)
 
 
 if __name__ == "__main__":
