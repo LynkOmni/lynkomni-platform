@@ -7,6 +7,7 @@ import { SALES_PAGES } from "../src/salesview.js";
 import { PIPE_PAGES } from "../src/pipeview.js";
 import { CONTRACT_PAGES } from "../src/contractview.js";
 import { INV_PAGES } from "../src/invview.js";
+import { EXP_PAGES } from "../src/expview.js";
 import { NAV } from "../src/navigation.generated.js";
 import { keepValue } from "../src/storage.js";
 import { ACC_KEEP } from "../src/accview.js";
@@ -15,7 +16,8 @@ const root = new URL("../../..", import.meta.url).pathname;
 const EN: Record<string, string> = JSON.parse(readFileSync(`${root}/web/office/strings.en.json`, "utf8"));
 const NV: Record<string, string> = JSON.parse(readFileSync(`${root}/web/navigation/strings.en.json`, "utf8"));
 const FD: Record<string, string> = JSON.parse(readFileSync(`${root}/web/fields/strings.en.json`, "utf8"));   // the notice part's level words
-const t = (k: string, v: Record<string, string | number> = {}): string => (EN[k] ?? NV[k] ?? FD[k] ?? `MISSING:${k}`).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m));
+const WK: Record<string, string> = JSON.parse(readFileSync(`${root}/web/work/strings.en.json`, "utf8"));     // the expenses pages share LynkHR's people and sample words
+const t = (k: string, v: Record<string, string | number> = {}): string => (EN[k] ?? NV[k] ?? FD[k] ?? WK[k] ?? `MISSING:${k}`).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m));
 const view = (role = "owner", user = "u-owner") => { keepValue(ACC_KEEP, null); keepValue(`${ACC_KEEP}.sample`, null); keepValue(`${ACC_KEEP}.group`, null); return fresh(role, user); };   // each test starts with empty books
 const fresh = (role: string, user: string) => new OfficeView({ t, money: (n) => `$${(n / 100).toFixed(2)}`, icon: () => "", chip: (s) => `[${s}]`, nav: NAV, role, user, today: "2026-11-20", taxBp: () => 1800 });
 
@@ -25,7 +27,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("LynkCRM starts empty with a first step, and a loaded sample group is labelled Sample on every page", () => {
@@ -261,4 +263,10 @@ test("Contracts start empty with a first step; a loaded sample is labelled Sampl
   v.input("of:ct:who", "u-jean"); v.act("of:ct:hold");
   room = v.draw("lynkcrm", "fl_contracts");
   assert.ok(v.ct.k.held(v.ct.k.contract(1)!) && room.includes(EN["ct_held_note"]!) && !room.includes("MISSING:"));
+});
+test("the expenses pages start with a first step, and a loaded sample is labelled Sample on every page", () => {
+  const v = view();
+  assert.ok(v.exp.draw("exp_claims").includes(EN["ex_first"]!));
+  v.act("of:ex:sample");
+  for (const p of EXP_PAGES) { const html = v.exp.draw(p); assert.ok(html.includes(EN["ex_sample_on"]!), `${p} is labelled Sample`); assert.ok(!html.includes("MISSING:"), `${p}: ${html.match(/MISSING:\w+/)?.[0]}`); }
 });
