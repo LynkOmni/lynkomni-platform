@@ -16,6 +16,7 @@ STOCK = json.load(open(os.path.join(ROOT, "catalog", "stock.v1.json"), encoding=
 SOURCING = json.load(open(os.path.join(ROOT, "catalog", "sourcing.v1.json"), encoding="utf-8"))
 WORKFORCE = json.load(open(os.path.join(ROOT, "catalog", "workforce.v1.json"), encoding="utf-8"))
 PAYROLL = json.load(open(os.path.join(ROOT, "catalog", "payroll.v1.json"), encoding="utf-8"))
+EXPENSES = json.load(open(os.path.join(ROOT, "catalog", "expenses.v1.json"), encoding="utf-8"))
 
 
 def imports(name):
@@ -105,6 +106,16 @@ class FieldOwnership(unittest.TestCase):
         self.assertEqual(set(kinds) & others, set(), "a record kind belongs to one register only")
         for f in ("workforcelive.ts", "paylive.ts"):
             self.assertFalse(imports(f) & {"acclive", "crmlive", "p2plive", "aplive", "saleslive", "stocklive", "glcore", "project"}, f)
+
+    def test_expenses_have_one_owner(self):
+        """LynkAcc's expenses (ERP-12, catalog/expenses.v1.json ownership): LynkAcc owns claims, their lines, policies, card lines
+        and receipts. LynkHR is only the claimant's door and LynkProj, LynkCRM and LynkInv see frozen copies, so the expenses
+        engine brings in no other service's engine as running code (LynkAcc and LynkHR reach it only as handed types)."""
+        kinds = EXPENSES["ownership"]["lynkacc"]
+        others = {k for reg in (O2C, P2P, STOCK, SOURCING, WORKFORCE, PAYROLL) for v in reg["ownership"].values() if isinstance(v, list) for k in v}
+        self.assertEqual(len(kinds), len(set(kinds)))
+        self.assertEqual(set(kinds) & others, set(), "a record kind belongs to one register only")
+        self.assertFalse(imports("explive.ts") & {"acclive", "crmlive", "p2plive", "aplive", "saleslive", "stocklive", "glcore", "project", "workforcelive", "paylive", "invlive"})
 
 
 if __name__ == "__main__":

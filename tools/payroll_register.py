@@ -16,8 +16,9 @@ def problems(r):
     import json as _j, os as _o
     out = []
     pay = r["pay"]
-    if not set(pay["taxable"]) | set(pay["employer_only"]) == set(pay["kinds"]) or set(pay["taxable"]) & set(pay["employer_only"]):
-        out.append("every pay kind is either taxable pay or employer-only cost")
+    parts = [set(pay["taxable"]), set(pay["employer_only"]), set(pay["untaxed"])]
+    if set().union(*parts) != set(pay["kinds"]) or sum(len(p) for p in parts) != len(pay["kinds"]):
+        out.append("every pay kind is exactly one of taxable pay, employer-only cost or untaxed repayment")
     if pay["hours_a_year"] <= 0 or pay["periods"] != ["month"]:
         out.append("a positive number of hours a year and monthly runs")
     t = r["time"]

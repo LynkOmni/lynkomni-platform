@@ -726,5 +726,9 @@
  "py_st_calculated": "Worked out",
  "py_st_approved": "Approved",
  "py_st_posted": "In LynkAcc",
- "py_st_paid": "Paid"
+ "py_st_paid": "Paid",
+ "wk_page_hr_expenses": "My expenses",
+ "wk_page_pj_expenses": "Project expenses",
+ "wk_expenses_in_acc": "Expenses are kept in LynkAcc. Open LynkAcc to claim and approve them.",
+ "py_k_reimbursement": "Expenses repaid"
 }

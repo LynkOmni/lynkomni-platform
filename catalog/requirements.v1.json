@@ -681,7 +681,7 @@
    ],
    "step": 5,
    "text": "Expense claims, cards, receipts, per diem, mileage, policy checks, approval and reimbursement",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "EXP-002",
@@ -695,7 +695,7 @@
    ],
    "step": 5,
    "text": "Expenses allocated to projects and customers; duplicate receipts caught",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "PAY-001",
@@ -2675,18 +2675,34 @@
   },
   {
    "id": "ERP-12",
-   "title": "Tax and expenses",
-   "does": "VAT returns prepared for three countries in the sandbox with reverse charge and exempt sales; 300 expense claims with cards, per diem and mileage allocated to projects and customers",
+   "title": "Expenses",
+   "does": "300 expense claims at Microsoft with receipts, company cards, per diem and mileage, approved by manager and finance, allocated to projects and customers, posted to LynkAcc and paid back by payout and with wages",
    "products": [
     "lynkacc",
-    "lynkhr"
+    "lynkhr",
+    "lynkproject",
+    "lynkcrm"
    ],
-   "passes": "Return boxes agree to the ledger; nothing filed without a person; duplicate receipts caught; allocations exact",
+   "passes": "Duplicate receipts caught; nobody approves their own claim; allocations exact to the cent; every claim posts once and is paid only on confirmation; the staff and card accounts clear to zero",
    "step": 5,
    "proves": [
-    "TAX-003",
     "EXP-001",
     "EXP-002"
+   ],
+   "status": "passed",
+   "report": "ts/test/johnny_erp12.test.ts; project doc claude/lynkomni-erp12-test.md"
+  },
+  {
+   "id": "ERP-12B",
+   "title": "Tax returns through a supported integration",
+   "does": "VAT returns prepared for three countries in the sandbox with reverse charge and exempt sales, reconciled to the ledger and reviewed by a person, then filed only through the country's supported tax integration",
+   "products": [
+    "lynkacc"
+   ],
+   "passes": "Return boxes agree to the ledger; nothing filed without a person; filing only through the integration",
+   "step": 11,
+   "proves": [
+    "TAX-003"
    ],
    "status": "due",
    "report": null

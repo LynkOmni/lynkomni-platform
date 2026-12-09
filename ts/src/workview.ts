@@ -38,14 +38,16 @@ export interface WorkCtx {
   books?: () => LiveBooks;
   /** The contracts page, drawn by LynkFiles' contract engine (ts/src/contractview.ts, held by the office view). */
   contracts?: () => string;
+  /** LynkAcc's expense pages as doors (hr_expenses, pj_expenses), drawn by ts/src/expview.ts on the same expense engine. */
+  expenses?: (page: string) => string;
 }
 /** Each service's pages in the register's slots (overview, list, reports, settings). */
 export const WORK_PAGES: Record<WorkService, readonly { id: string; slot: string }[]> = {
   lynkhr: [{ id: "hr_people", slot: "overview" }, { id: "hr_org", slot: "list" }, { id: "hr_changes", slot: "list" }, { id: "hr_record", slot: "list" }, { id: "hr_balances", slot: "list" },
     { id: "hr_leave", slot: "list" }, { id: "hr_hiring", slot: "list" }, { id: "hr_joining", slot: "list" }, { id: "hr_cycles", slot: "list" }, { id: "hr_reviews", slot: "list" },
-    { id: "hr_skills", slot: "reports" }, { id: "hr_comp", slot: "list" }, { id: "hr_time", slot: "list" }, { id: "hr_payroll", slot: "reports" }, { id: "hr_pay", slot: "reports" }, { id: "hr_cases", slot: "list" }, { id: "hr_expiry", slot: "reports" }],
+    { id: "hr_skills", slot: "reports" }, { id: "hr_comp", slot: "list" }, { id: "hr_time", slot: "list" }, { id: "hr_payroll", slot: "reports" }, { id: "hr_expenses", slot: "list" }, { id: "hr_pay", slot: "reports" }, { id: "hr_cases", slot: "list" }, { id: "hr_expiry", slot: "reports" }],
   lynkproject: [{ id: "pj_projects", slot: "overview" }, { id: "pj_board", slot: "list" }, { id: "pj_mywork", slot: "list" }, { id: "pj_timeline", slot: "reports" },
-    { id: "pj_time", slot: "list" }, { id: "pj_changes", slot: "list" }, { id: "pj_deals", slot: "list" }, { id: "pj_guests", slot: "settings" }],
+    { id: "pj_time", slot: "list" }, { id: "pj_changes", slot: "list" }, { id: "pj_deals", slot: "list" }, { id: "pj_expenses", slot: "reports" }, { id: "pj_guests", slot: "settings" }],
   lynkfiles: [{ id: "fl_files", slot: "overview" }, { id: "fl_signing", slot: "list" }, { id: "fl_contracts", slot: "list" }, { id: "fl_approvals", slot: "list" }, { id: "fl_requests", slot: "list" }, { id: "fl_sharing", slot: "settings" }],
 };
 const WKH = HR as unknown as HrRegister, PJ = PROJECT as unknown as ProjectRegister, FL = FILES as unknown as FilesRegister;
@@ -105,6 +107,7 @@ export class WorkView {
     void s;
     if ((WORKFORCE_PAGES as readonly string[]).includes(page)) return this.wf.draw(page);
     if ((PAY_PAGES as readonly string[]).includes(page)) return this.pay.draw(page);
+    if (page === "hr_expenses" || page === "pj_expenses") return this.c.expenses ? this.c.expenses(page) : `<h1>${wkEsc(this.title(page))}</h1><p class="note">${wkEsc(this.t("wk_expenses_in_acc"))}</p>`;
     switch (page) {
       case "hr_people": return this.hrPeople();
       case "hr_record": return this.hrRecord();

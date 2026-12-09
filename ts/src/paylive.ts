@@ -25,10 +25,12 @@ export interface TimeLine { day: string; minutes: number; project: string }
 export interface Timesheet { id: string; person: string; week: string; lines: TimeLine[]; state: (typeof PYR.time.timesheet_states)[number]; by: string; decidedBy: string | null; why: string }
 export interface PayLine { kind: PayKind; amount: number; note: string }
 export interface CostLine { cc: string; project: string; wages: number; employer: number }
-export interface Payslip { person: string; name: string; lines: PayLine[]; gross: number; employeeTax: number; employeeSocial: number; employerSocial: number; benefits: number; net: number; costs: CostLine[]; cc: string }
+export interface Payslip { person: string; name: string; lines: PayLine[]; gross: number; employeeTax: number; employeeSocial: number; employerSocial: number; benefits: number; reimbursed: number; net: number; costs: CostLine[]; cc: string }
+/** Expenses repaid with wages (LynkAcc's expense engine hands them over): untaxed, added to net pay, clearing what LynkAcc owes the person. */
+export interface Reimbursement { person: string; period: string; amount: number; ref: string; by: string }
 export interface PayRun {
   id: string; period: string; state: (typeof PYR.runs.states)[number]; by: string; approvedBy: string | null; engine: { name: string; version: string; sample: boolean } | null;
-  slips: Payslip[]; held: string[]; journal: string | null; payRef: string | null; total: { gross: number; net: number; tax: number; social: number; employer: number; benefits: number };
+  slips: Payslip[]; held: string[]; journal: string | null; payRef: string | null; total: { gross: number; net: number; tax: number; social: number; employer: number; benefits: number; reimbursed: number };
 }
 /** The country payroll engine's door (providers/registry.v1.json payroll_engine; the Python reference is services/payroll_partners.py).
  *  Only its answer counts for tax and social contributions; LynkHR never invents a statutory rate. */
@@ -63,7 +65,7 @@ export function paySplit(total: number, weights: readonly number[]): number[] {
 }
 
 export class LivePay {
-  records: PayRecord[] = []; extras: Allowance[] = []; shifts: Shift[] = []; sheets: Timesheet[] = []; runs: PayRun[] = []; projects: { code: string; name: string }[] = [];
+  records: PayRecord[] = []; extras: Allowance[] = []; shifts: Shift[] = []; sheets: Timesheet[] = []; runs: PayRun[] = []; reimbursements: Reimbursement[] = []; projects: { code: string; name: string }[] = [];
   leaving: Record<string, string[]> = {};
   engine: PayrollEngine = new SandboxPayrollEngine();
   rail: WageRail = new SandboxWageRail();
@@ -224,18 +226,22 @@ export class LivePay {
           if (bal) lines.push({ kind: "leave_payout", amount: mulDiv(recNow.yearly * place.fte, bal, (PYR.pay.hours_a_year / 8) * 2 * 10000), note: String(bal) });
         }
       }
+      for (const x of this.reimbursements.filter((q) => q.person === e.id && q.period === period)) lines.push({ kind: "reimbursement", amount: x.amount, note: x.ref });
       if (!lines.length) continue;
       const gross = lines.filter((l) => (PYR.pay.taxable as readonly string[]).includes(l.kind)).reduce((a, l) => a + l.amount, 0);
       const benefits = lines.filter((l) => (PYR.pay.employer_only as readonly string[]).includes(l.kind)).reduce((a, l) => a + l.amount, 0);
-      slips.push({ person: e.id, name: e.name, lines, gross, employeeTax: 0, employeeSocial: 0, employerSocial: 0, benefits, net: 0, costs: [], cc: this.costCentre(place.unit) });
+      const reimbursed = lines.filter((l) => (PYR.pay.untaxed as readonly string[]).includes(l.kind)).reduce((a, l) => a + l.amount, 0);
+      slips.push({ person: e.id, name: e.name, lines, gross, employeeTax: 0, employeeSocial: 0, employerSocial: 0, benefits, reimbursed, net: reimbursed, costs: [], cc: this.costCentre(place.unit) });
     }
     // tax and social contributions only from the country engine, one call per country
     const byCountry = new Map<string, Payslip[]>();
     for (const s of slips) { const c = this.lastPlace(s.person, period)!.country; byCountry.set(c, [...(byCountry.get(c) ?? []), s]); }
     for (const [country, list] of byCountry) {
-      const r = this.engine.calculate(country, period, list.map((s) => ({ person: s.person, taxable: s.gross })));
+      const taxed = list.filter((s) => s.gross);
+      if (!taxed.length) continue;
+      const r = this.engine.calculate(country, period, taxed.map((s) => ({ person: s.person, taxable: s.gross })));
       if (!r.ok || !r.results) return { ok: false, why: r.why ?? "pay_why_engine" };
-      for (const s of list) { const x = r.results.find((y) => y.person === s.person); if (!x) return { ok: false, why: "pay_why_engine" }; s.employeeTax = x.employeeTax; s.employeeSocial = x.employeeSocial; s.employerSocial = x.employerSocial; s.net = s.gross - x.employeeTax - x.employeeSocial; }
+      for (const s of taxed) { const x = r.results.find((y) => y.person === s.person); if (!x) return { ok: false, why: "pay_why_engine" }; s.employeeTax = x.employeeTax; s.employeeSocial = x.employeeSocial; s.employerSocial = x.employerSocial; s.net = s.gross - x.employeeTax - x.employeeSocial + s.reimbursed; }
     }
     // cost on the cost centre, and on projects by the share of approved hours booked to each
     for (const s of slips) {
@@ -245,13 +251,23 @@ export class LivePay {
       s.costs = [...keys.map((k, i) => ({ cc: s.cc, project: k, wages: wages[i]!, employer: er[i]! })), { cc: s.cc, project: "", wages: wages[wages.length - 1]!, employer: er[er.length - 1]! }].filter((c) => c.wages || c.employer);
     }
     const sum = (f: (s: Payslip) => number): number => slips.reduce((a, s) => a + f(s), 0);
-    const total = { gross: sum((s) => s.gross), net: sum((s) => s.net), tax: sum((s) => s.employeeTax), social: sum((s) => s.employeeSocial + s.employerSocial), employer: sum((s) => s.employerSocial), benefits: sum((s) => s.benefits) };
+    const total = { gross: sum((s) => s.gross), net: sum((s) => s.net), tax: sum((s) => s.employeeTax), social: sum((s) => s.employeeSocial + s.employerSocial), employer: sum((s) => s.employerSocial), benefits: sum((s) => s.benefits), reimbursed: sum((s) => s.reimbursed) };
     const engine = { name: this.engine.name, version: this.engine.version, sample: this.engine.sample };
     if (run) Object.assign(run, { slips, held, total, engine, state: "calculated", by });
     else { run = { id: this.next("RUN"), period, state: "calculated", by, approvedBy: null, engine, slips, held, journal: null, payRef: null, total }; this.runs.push(run); }
     return { ok: true, id: run.id, value: slips.length };
   }
   run(id: string): PayRun | undefined { return this.runs.find((r) => r.id === id); }
+  /** Expenses LynkAcc owes a person, repaid with the wages of a month that has not been posted yet; each claim joins one run only. */
+  addReimbursement(o: { person: string; period: string; amount: number; ref: string }, by: string): PayRes {
+    if (!this.boss(by)) return { ok: false, why: "wf_why_role" };
+    if (!Number.isSafeInteger(o.amount) || o.amount <= 0) return { ok: false, why: "pay_why_amount" };
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(o.period) || !this.w.person(o.person)) return { ok: false, why: "wf_why_person" };
+    const run = this.runs.find((r) => r.period === o.period);
+    if (run && run.state !== "draft" && run.state !== "calculated") return { ok: false, why: "wf_why_state" };
+    if (this.reimbursements.some((x) => x.ref === o.ref)) return { ok: false, why: "wf_why_twice" };
+    this.reimbursements.push({ ...o, by }); return { ok: true };
+  }
   approveRun(id: string, by: string): PayRes {
     const r = this.run(id); if (!r || r.state !== "calculated") return { ok: false, why: "wf_why_state" };
     if (r.by === by) return { ok: false, why: "wf_why_own" };
@@ -268,6 +284,7 @@ export class LivePay {
       const [account, cc, project] = k.split("|") as [string, string, string];
       lines.push(n > 0 ? [account, n, 0] : [account, 0, -n]); dims.push({ ...(cc ? { cost_centre: cc } : {}), ...(project ? { project } : {}) });
     }
+    if (r.total.reimbursed) { lines.push([acc.staff_claims, r.total.reimbursed, 0]); dims.push({}); }
     for (const [account, n] of [[acc.net_payable, r.total.net], [acc.tax_withheld, r.total.tax], [acc.social_payable, r.total.social], [acc.benefits_payable, r.total.benefits]] as const) if (n) { lines.push([account, 0, n]); dims.push({}); }
     return { lines, dims };
   }
