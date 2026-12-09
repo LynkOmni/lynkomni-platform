@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
+ "source_sha256": "0bc9767c2fec0472974a21e61beff6335844f8192320036f99fbc17745354e08",
  "texts": {
   "hub_act_add_keys": "চাবি যোগ হয়েছে",
   "hub_act_approve": "অনুমোদিত",
@@ -171,6 +171,7 @@
   "hub_slot_sms_otp": "SMS, ইমেল ও বিজ্ঞপ্তি পাঠানো",
   "hub_slot_split_provider": "LynkSplit এর জন্য ভাগ করা অর্থ প্রদান",
   "hub_slot_staff_directory": "কর্মী তালিকা সংযোগকারী",
+  "hub_slot_supplier_screening": "সরবরাহকারী স্ক্রিনিং",
   "hub_slot_survey_reward_payouts": "জরিপ পুরস্কার প্রদান",
   "hub_slot_survey_voice_calls": "LynkSurvey এর জন্য ভয়েস কল",
   "hub_slot_svc_call_partner": "কল অংশীদার",

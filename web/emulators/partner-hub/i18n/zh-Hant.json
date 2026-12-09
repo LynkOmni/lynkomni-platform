@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
+ "source_sha256": "0bc9767c2fec0472974a21e61beff6335844f8192320036f99fbc17745354e08",
  "texts": {
   "hub_act_add_keys": "已新增金鑰",
   "hub_act_approve": "已核准",
@@ -171,6 +171,7 @@
   "hub_slot_sms_otp": "簡訊、電子郵件和推播發送",
   "hub_slot_split_provider": "LynkSplit 的分帳付款",
   "hub_slot_staff_directory": "員工名錄連接器",
+  "hub_slot_supplier_screening": "供應商篩查",
   "hub_slot_survey_reward_payouts": "問卷獎勵發放",
   "hub_slot_survey_voice_calls": "LynkSurvey 的語音電話",
   "hub_slot_svc_call_partner": "通話合作夥伴",

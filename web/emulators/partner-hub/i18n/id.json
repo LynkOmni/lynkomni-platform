@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
+ "source_sha256": "0bc9767c2fec0472974a21e61beff6335844f8192320036f99fbc17745354e08",
  "texts": {
   "hub_act_add_keys": "Kunci ditambahkan",
   "hub_act_approve": "Disetujui",
@@ -171,6 +171,7 @@
   "hub_slot_sms_otp": "Pengiriman SMS, email, dan notifikasi",
   "hub_slot_split_provider": "Pembayaran terbagi untuk LynkSplit",
   "hub_slot_staff_directory": "Penghubung direktori staf",
+  "hub_slot_supplier_screening": "Penyaringan pemasok",
   "hub_slot_survey_reward_payouts": "Pembayaran hadiah survei",
   "hub_slot_survey_voice_calls": "Panggilan suara untuk LynkSurvey",
   "hub_slot_svc_call_partner": "Mitra panggilan",

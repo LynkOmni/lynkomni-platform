@@ -844,7 +844,7 @@
    "doors": [
     "lynkacc"
    ],
-   "step": 4,
+   "step": 7,
    "text": "Supplier portal, registration, due diligence, certificates and periodic revalidation",
    "status": "due"
   },
@@ -858,7 +858,7 @@
    ],
    "step": 4,
    "text": "Catalogues, requisitions, approval limits, sourcing events, sealed bids, evaluation and award",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "PRC-003",
@@ -870,7 +870,7 @@
    ],
    "step": 4,
    "text": "Purchase contracts, framework agreements, blanket orders, change orders and renewal alerts",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "PRC-004",
@@ -895,7 +895,7 @@
    ],
    "step": 4,
    "text": "Spend analysis, supplier scorecards and concentration risk",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "SD-001",
@@ -2457,10 +2457,24 @@
    "passes": "Bids stay sealed until opening; award approved by a second person; works standalone",
    "step": 4,
    "proves": [
-    "PRC-001",
     "PRC-002",
     "PRC-003",
     "PRC-005"
+   ],
+   "status": "passed",
+   "report": "ts/test/johnny_stk01.test.ts; project doc claude/lynkomni-stk01-test.md"
+  },
+  {
+   "id": "STK-01B",
+   "title": "Supplier portal",
+   "does": "A supplier signs in to the supplier portal, registers itself with its documents and certificates, renews a certificate, answers an invitation with a sealed bid and replaces it before the closing day, and sees its own release orders and scorecard; nobody else's bids or records are ever shown",
+   "products": [
+    "lynkstock"
+   ],
+   "passes": "What the supplier sends joins LynkStock's sourcing engine through the same checks; a bid stays sealed until two people open it; the supplier sees only its own records",
+   "step": 7,
+   "proves": [
+    "PRC-001"
    ],
    "status": "due",
    "report": null

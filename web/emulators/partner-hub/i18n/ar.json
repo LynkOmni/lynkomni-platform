@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
+ "source_sha256": "0bc9767c2fec0472974a21e61beff6335844f8192320036f99fbc17745354e08",
  "texts": {
   "hub_act_add_keys": "أُضيفت المفاتيح",
   "hub_act_approve": "تمت الموافقة",
@@ -171,6 +171,7 @@
   "hub_slot_sms_otp": "إرسال الرسائل النصية والبريد والإشعارات",
   "hub_slot_split_provider": "المدفوعات المقسّمة لـ LynkSplit",
   "hub_slot_staff_directory": "موصل دليل الموظفين",
+  "hub_slot_supplier_screening": "فحص الموردين",
   "hub_slot_survey_reward_payouts": "صرف مكافآت الاستبيانات",
   "hub_slot_survey_voice_calls": "مكالمات صوتية لـ LynkSurvey",
   "hub_slot_svc_call_partner": "شريك المكالمات",

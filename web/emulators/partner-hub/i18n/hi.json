@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
+ "source_sha256": "0bc9767c2fec0472974a21e61beff6335844f8192320036f99fbc17745354e08",
  "texts": {
   "hub_act_add_keys": "चाबियाँ जोड़ी गईं",
   "hub_act_approve": "स्वीकृत",
@@ -171,6 +171,7 @@
   "hub_slot_sms_otp": "SMS, ईमेल और सूचना भेजना",
   "hub_slot_split_provider": "LynkSplit के लिए बँटे हुए भुगतान",
   "hub_slot_staff_directory": "कर्मचारी निर्देशिका कनेक्टर",
+  "hub_slot_supplier_screening": "आपूर्तिकर्ता स्क्रीनिंग",
   "hub_slot_survey_reward_payouts": "सर्वे इनाम का भुगतान",
   "hub_slot_survey_voice_calls": "LynkSurvey के लिए वॉइस कॉल",
   "hub_slot_svc_call_partner": "कॉल साझेदार",

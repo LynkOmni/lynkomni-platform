@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
+ "source_sha256": "0bc9767c2fec0472974a21e61beff6335844f8192320036f99fbc17745354e08",
  "texts": {
   "hub_act_add_keys": "Claves añadidas",
   "hub_act_approve": "Aprobado",
@@ -171,6 +171,7 @@
   "hub_slot_sms_otp": "Envío de SMS, correos y avisos",
   "hub_slot_split_provider": "Pagos divididos para LynkSplit",
   "hub_slot_staff_directory": "Conector del directorio de personal",
+  "hub_slot_supplier_screening": "Verificación de proveedores",
   "hub_slot_survey_reward_payouts": "Pago de recompensas de encuestas",
   "hub_slot_survey_voice_calls": "Llamadas de voz para LynkSurvey",
   "hub_slot_svc_call_partner": "Socio de llamadas",

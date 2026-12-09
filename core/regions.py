@@ -13,7 +13,10 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
             "chat_channels", "chat_calls", "pay_in_parts", "listing_sync", "outside_warehouses", "shop_plugins", "transport_bills", "government_fees",
             "betting", "phone_owner_match", "age_id_check", "outside_sign_in",
             "travel_flights", "travel_stays", "travel_cars", "travel_activities", "travel_rail", "travel_esim", "travel_cover",
-            "travel_partner_pay"]
+            "travel_partner_pay", "supplier_screening"]
+# SOURCING (enterprise step 4c, 2026-12-09): "supplier_screening" (the partner that checks a registering supplier against sanctions
+# and watch lists; the business that asks pays its fee, shown first) is off until a partner is signed in the country
+# (services/sourcing_partners.py); meanwhile an owner records the check by hand with a reason.
 # PROFILE AND BRAND UPDATE (owner 2026-12-01): pictures are LynkOmni's own work (its own storage and its own safety scan in
 # services/images.py), never a partner, so they are on in every country and are not a service here.
 # TRAVEL BOOKING (owner 2026-12-01, master blueprint 64.12): flights, stays, cars, activities, rail and bus, travel eSIMs and travel

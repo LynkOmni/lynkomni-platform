@@ -3171,6 +3171,46 @@
     "Set status to contract_signed, then switch the country on after the lawyer's check (later travel_country_rules)"
    ],
    "who_pays": "user"
+  },
+  {
+   "id": "supplier_screening",
+   "name": "Supplier screening partner",
+   "kind": "checks",
+   "used_by": [
+    "supplier_screening"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.sourcing_partners:SupplierScreening",
+   "sandbox": "services.sourcing_partners:SandboxSupplierScreening",
+   "needed_from_provider": [
+    "sanctions and watch list screening of businesses (and their owners where the law asks) per country",
+    "an answer of clear or possible match with the lists it came from, never a decision",
+    "the fee per check, shown to the business before it asks",
+    "sandbox and live API keys and signed answer notices"
+   ],
+   "placeholders": [
+    {
+     "file": "services/sourcing_partners.py",
+     "token": "SandboxSupplierScreening"
+    },
+    {
+     "file": "ts/src/sourcelive.ts",
+     "token": "SandboxScreening"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "Enterprise step 4c (STK-01, PRC-001): a possible match waits for an owner's review with a reason and is never an accusation. Until a partner is signed, registrations can still be checked by hand by an owner with a reason.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
   }
  ],
  "later": [
@@ -4063,6 +4103,13 @@
    "what": "Clear the billing issue on the LynkOmni GitHub account (github.com/organizations/LynkOmni/settings/billing): GitHub has locked the account, so no check runs and no pull request can be merged",
    "why": "Working standards: a change is merged into main only when every check is green; with the account locked, GitHub starts no checks (pull request 298, 8 December 2026)",
    "when": "now",
+   "status": "open"
+  },
+  {
+   "id": "github-version-tags",
+   "what": "Add the version tags v0.175.0 and v0.176.0 on GitHub (github.com/LynkOmni/lynkomni-platform/releases/new: choose the tag name, pick the merge commit of pull request 298 or 299 as the target, then Publish release), or ask Claude to push them from a session that may push tags",
+   "why": "Working standards: every finished piece gets a Git tag; this session's connection to GitHub refuses tag pushes (9 December 2026), so the two tags exist only on Claude's machine",
+   "when": "when convenient, before the next release notes",
    "status": "open"
   },
   {

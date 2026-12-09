@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
+ "source_sha256": "0bc9767c2fec0472974a21e61beff6335844f8192320036f99fbc17745354e08",
  "texts": {
   "hub_act_add_keys": "Đã thêm khóa",
   "hub_act_approve": "Đã duyệt",
@@ -171,6 +171,7 @@
   "hub_slot_sms_otp": "Gửi SMS, email và thông báo",
   "hub_slot_split_provider": "Chi trả chia tách cho LynkSplit",
   "hub_slot_staff_directory": "Kết nối danh bạ nhân viên",
+  "hub_slot_supplier_screening": "Sàng lọc nhà cung cấp",
   "hub_slot_survey_reward_payouts": "Chi trả phần thưởng khảo sát",
   "hub_slot_survey_voice_calls": "Cuộc gọi thoại cho LynkSurvey",
   "hub_slot_svc_call_partner": "Đối tác cuộc gọi",

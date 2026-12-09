@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
+ "source_sha256": "0bc9767c2fec0472974a21e61beff6335844f8192320036f99fbc17745354e08",
  "texts": {
   "hub_act_add_keys": "Okhiye bangeziwe",
   "hub_act_approve": "Kuvunyiwe",
@@ -171,6 +171,7 @@
   "hub_slot_sms_otp": "Ukuthunyelwa kwe-SMS, i-imeyili nezaziso",
   "hub_slot_split_provider": "Izinkokhelo ezihlukanisiwe ze-LynkSplit",
   "hub_slot_staff_directory": "Isixhumi sohlu lwabasebenzi",
+  "hub_slot_supplier_screening": "Ukuhlungwa kwabahlinzeki",
   "hub_slot_survey_reward_payouts": "Ukukhokhwa kwemiklomelo yocwaningo",
   "hub_slot_survey_voice_calls": "Amakholi ezwi e-LynkSurvey",
   "hub_slot_svc_call_partner": "Uzakwethu wamakholi",
