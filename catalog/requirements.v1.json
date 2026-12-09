@@ -979,7 +979,7 @@
    ],
    "step": 4,
    "text": "Items, variants, units, lots, serials, expiry, warehouses, zones, bins, counts and transfers",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "WH-002",
@@ -991,7 +991,7 @@
    ],
    "step": 4,
    "text": "FIFO, weighted average and specific identification; negative stock policy; quantity, value and GL reconciliation",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "WH-003",
@@ -2106,8 +2106,8 @@
     "WH-001",
     "WH-002"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_erp05.test.ts; project doc claude/lynkomni-erp05-test.md"
   },
   {
    "id": "ERP-06",

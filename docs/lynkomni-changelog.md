@@ -2,6 +2,17 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.176.0 (2026-12-09)
+- Johnny's ERP-05 (inventory and warehouse) passes, with every expected figure worked out by hand beside the test. This is the second part of enterprise step 4 (4b).
+- New: items (WH-001). Each item has one base unit and other units (a box of 10) that turn into the base unit exactly; variants (size, colour) are their own items under a parent that holds no stock; items are tracked by nothing, by lot (with an expiry date where it has one) or by serial number, and any lot or serial can be traced through every move.
+- New: warehouses, zones and bins. Moving between bins changes no value. Lots leave by the nearest expiry date; an expired lot is never sold or moved and waits to be written off.
+- New: transfers between warehouses. Stock leaves at its cost into stock in transit and arrives, in parts, at the same cost; what never arrives is closed by a second person into count differences.
+- New: counts and write-offs. A count (blind or open) lists what the books expect; only the counter types what is there; an owner or a manager who is not the counter approves, and only then each difference moves stock and posts. A write-off names its reason and waits for an owner or a manager who did not ask.
+- New: costing (WH-002). Moving average, first in first out, or specific identification per item, changed only when none of it is in stock or on the way. A counter sale below nothing is never stopped: it is flagged and costed at the last cost, and the next receipt settles the difference. Other issues follow the business's choice (refuse by default). The stock value page checks quantity, value and the books item by item and warehouse by warehouse.
+- Purchase requests name their warehouse; receiving takes lots, expiry dates, serial numbers and bins.
+- New accounts: 1210 Stock in transit and 5010 Stock count differences and write-offs (chart of accounts version 6).
+- Requirements: WH-001 and WH-002 accepted.
+
 ## v0.175.0 (2026-12-08)
 - Johnny's ERP-02 (procure to pay) passes, with every expected figure worked out by hand beside the test. Enterprise step 4 has started: this is its first part (4a).
 - New: the supplier list (AP-001, MDM-002). A new supplier waits until a second person approves it; nothing is ordered from or paid to a supplier before that. Bank details are checked as they are typed (an IBAN by its check digits), tax numbers and terms too. A change to bank details, terms, tax number or legal name waits for a second person, and the supplier cannot be paid while it waits. Suppliers whose bank details changed recently, new suppliers and two suppliers sharing one bank account are marked to look again. A supplier can be blocked with a reason.

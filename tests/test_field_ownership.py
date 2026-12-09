@@ -12,6 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "ts", "src")
 O2C = json.load(open(os.path.join(ROOT, "catalog", "o2c.v1.json"), encoding="utf-8"))
 P2P = json.load(open(os.path.join(ROOT, "catalog", "p2p.v1.json"), encoding="utf-8"))
+STOCK = json.load(open(os.path.join(ROOT, "catalog", "stock.v1.json"), encoding="utf-8"))
 
 
 def imports(name):
@@ -67,6 +68,17 @@ class FieldOwnership(unittest.TestCase):
             self.assertNotIn("crmlive", imports(f), f"{f} never writes LynkCRM's records")
         self.assertNotIn("p2plive", imports("aplive.ts"), "paying suppliers never changes an order or a receipt")
         self.assertNotIn("aplive", imports("p2plive.ts"), "buying never pays a bill")
+
+
+    def test_stock_has_one_owner(self):
+        """Items and warehouses (ERP-05, catalog/stock.v1.json ownership): LynkStock owns items, places and moves; LynkAcc only
+        posts the cost it is handed. The stock engine never brings in the books, LynkCRM or the buying and paying engines."""
+        kinds = STOCK["ownership"]["lynkstock"]
+        others = {k for reg in (O2C, P2P) for v in reg["ownership"].values() if isinstance(v, list) for k in v}
+        self.assertEqual(len(kinds), len(set(kinds)))
+        self.assertEqual(set(kinds) & others, set(), "a record kind belongs to one register only")
+        self.assertFalse(imports("stocklive.ts") & {"acclive", "crmlive", "p2plive", "aplive", "saleslive"})
+        self.assertNotIn("crmlive", imports("stockview.ts"))
 
 
 if __name__ == "__main__":
