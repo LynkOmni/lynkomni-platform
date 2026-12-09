@@ -19,6 +19,8 @@ def problems(r):
     parts = [set(pay["taxable"]), set(pay["employer_only"]), set(pay["untaxed"])]
     if set().union(*parts) != set(pay["kinds"]) or sum(len(p) for p in parts) != len(pay["kinds"]):
         out.append("every pay kind is exactly one of taxable pay, employer-only cost or untaxed repayment")
+    if not set(pay.get("accrued", [])) <= set(pay["taxable"]) or (pay.get("accrued") and "commission_payable" not in r["accounts"]):
+        out.append("accrued pay is taxable pay that clears its accrual account")
     if pay["hours_a_year"] <= 0 or pay["periods"] != ["month"]:
         out.append("a positive number of hours a year and monthly runs")
     t = r["time"]
@@ -26,7 +28,7 @@ def problems(r):
         out.append("rest and shift lengths are within a day")
     if r["runs"]["states"][0] != "draft" or r["runs"]["states"][-1] != "paid":
         out.append("runs go from draft to paid")
-    chart = _j.load(open(_o.path.join(ROOT, "contract", "chart-of-accounts.v7.json"), encoding="utf-8"))["accounts"]
+    chart = _j.load(open(_o.path.join(ROOT, "contract", "chart-of-accounts.v9.json"), encoding="utf-8"))["accounts"]
     for k, code in r["accounts"].items():
         if k != "rule" and code not in chart:
             out.append(f"account {code} ({k}) is in the chart")

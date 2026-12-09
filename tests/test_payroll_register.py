@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import payroll_register  # noqa: E402
 
 REG = json.load(open(os.path.join(ROOT, "catalog", "payroll.v1.json"), encoding="utf-8"))
-CHART = json.load(open(os.path.join(ROOT, "contract", "chart-of-accounts.v7.json"), encoding="utf-8"))
+CHART = json.load(open(os.path.join(ROOT, "contract", "chart-of-accounts.v9.json"), encoding="utf-8"))
 LEDGER = json.load(open(os.path.join(ROOT, "providers", "registry.v1.json"), encoding="utf-8"))
 EN = json.load(open(os.path.join(ROOT, "web", "work", "strings.en.json"), encoding="utf-8"))
 SRC = os.path.join(ROOT, "ts", "src")

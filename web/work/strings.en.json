@@ -730,5 +730,8 @@
  "wk_page_hr_expenses": "My expenses",
  "wk_page_pj_expenses": "Project expenses",
  "wk_expenses_in_acc": "Expenses are kept in LynkAcc. Open LynkAcc to claim and approve them.",
- "py_k_reimbursement": "Expenses repaid"
+ "py_k_reimbursement": "Expenses repaid",
+ "wk_page_hr_commission": "Commission",
+ "wk_commission_in_crm": "Commission is kept in LynkCRM. Open LynkCRM to see statements and runs.",
+ "py_k_commission": "Sales commission"
 }
