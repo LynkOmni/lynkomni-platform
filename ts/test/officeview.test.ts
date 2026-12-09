@@ -8,6 +8,7 @@ import { PIPE_PAGES } from "../src/pipeview.js";
 import { CONTRACT_PAGES } from "../src/contractview.js";
 import { INV_PAGES } from "../src/invview.js";
 import { EXP_PAGES } from "../src/expview.js";
+import { COM_PAGES } from "../src/comview.js";
 import { NAV } from "../src/navigation.generated.js";
 import { keepValue } from "../src/storage.js";
 import { ACC_KEEP } from "../src/accview.js";
@@ -27,7 +28,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("LynkCRM starts empty with a first step, and a loaded sample group is labelled Sample on every page", () => {
@@ -269,4 +270,16 @@ test("the expenses pages start with a first step, and a loaded sample is labelle
   assert.ok(v.exp.draw("exp_claims").includes(EN["ex_first"]!));
   v.act("of:ex:sample");
   for (const p of EXP_PAGES) { const html = v.exp.draw(p); assert.ok(html.includes(EN["ex_sample_on"]!), `${p} is labelled Sample`); assert.ok(!html.includes("MISSING:"), `${p}: ${html.match(/MISSING:\w+/)?.[0]}`); }
+});
+test("the commission pages start with a first step, and a loaded sample is labelled Sample on every page", () => {
+  const v = view();
+  assert.ok(v.com.draw("crm_commission").includes(EN["cm_first"]!));
+  v.act("of:cm:sample");
+  for (const p of COM_PAGES) { const html = v.com.draw(p); assert.ok(html.includes(EN["cm_sample_on"]!), `${p} is labelled Sample`); assert.ok(!html.includes("MISSING:"), `${p}: ${html.match(/MISSING:\w+/)?.[0]}`); }
+  //    the sample's last quarter was approved and sent to LynkAcc.
+  const run = v.com.X.runs[0]!;
+  assert.equal(run.state, "posted");
+  //    Eric: 6,000,000 + 1,000,000 = 7,000,000 of 5,000,000 (140%): 500,000 + 2,000,000 × 15% = 800,000; Aline 3,000,000 → 300,000;
+  //    Patrick 2,000,000 → 200,000; total 1,300,000.
+  assert.equal(run.total, 1_300_000);
 });

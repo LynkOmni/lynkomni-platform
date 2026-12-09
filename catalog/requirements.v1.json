@@ -1597,7 +1597,7 @@
    ],
    "step": 5,
    "text": "Commission plans with credit splits, quotas, accelerators, clawbacks, disputes and statements, reconciled to payroll and books",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "TER-001",
@@ -2401,7 +2401,7 @@
   {
    "id": "CRM-10",
    "title": "Sales commission",
-   "does": "Quarter-end for 40 reps with splits, an accelerator, a clawback and a dispute, paid through payroll",
+   "does": "Quarter end for 40 reps at Microsoft with splits, overlays, accelerators, a clawback, a cancellation after the window and two disputes, approved by finance, accrued in LynkAcc and paid through April's payroll, with the clawback carried forward over the next two quarters",
    "products": [
     "lynkcrm",
     "lynkhr",
@@ -2412,8 +2412,8 @@
    "proves": [
     "COM-001"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_crm10.test.ts; project doc claude/lynkomni-crm10-test.md"
   },
   {
    "id": "INV-01",

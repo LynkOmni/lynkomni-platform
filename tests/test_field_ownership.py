@@ -17,6 +17,7 @@ SOURCING = json.load(open(os.path.join(ROOT, "catalog", "sourcing.v1.json"), enc
 WORKFORCE = json.load(open(os.path.join(ROOT, "catalog", "workforce.v1.json"), encoding="utf-8"))
 PAYROLL = json.load(open(os.path.join(ROOT, "catalog", "payroll.v1.json"), encoding="utf-8"))
 EXPENSES = json.load(open(os.path.join(ROOT, "catalog", "expenses.v1.json"), encoding="utf-8"))
+COMMISSION = json.load(open(os.path.join(ROOT, "catalog", "commission.v1.json"), encoding="utf-8"))
 
 
 def imports(name):
@@ -116,6 +117,15 @@ class FieldOwnership(unittest.TestCase):
         self.assertEqual(len(kinds), len(set(kinds)))
         self.assertEqual(set(kinds) & others, set(), "a record kind belongs to one register only")
         self.assertFalse(imports("explive.ts") & {"acclive", "crmlive", "p2plive", "aplive", "saleslive", "stocklive", "glcore", "project", "workforcelive", "paylive", "invlive"})
+
+    def test_commission_has_one_owner(self):
+        """LynkCRM's commission (CRM-10, catalog/commission.v1.json ownership): plans, quotas, credits, runs, statements and
+        disputes belong to LynkCRM alone; LynkAcc and LynkHR are handed the run, so the engine brings in no money engine."""
+        kinds = COMMISSION["ownership"]["lynkcrm"]
+        others = {k for reg in (O2C, P2P, STOCK, SOURCING, WORKFORCE, PAYROLL, EXPENSES) for v in reg["ownership"].values() if isinstance(v, list) for k in v}
+        self.assertEqual(len(kinds), len(set(kinds)))
+        self.assertEqual(set(kinds) & others, set(), "a record kind belongs to one register only")
+        self.assertFalse(imports("comlive.ts") & {"acclive", "paylive", "workforcelive", "invlive", "saleslive", "explive", "aplive", "glcore"})
 
 
 if __name__ == "__main__":

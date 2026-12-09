@@ -4193,6 +4193,13 @@
    "why": "Working standards: every finished piece gets a Git tag; this session's connection to GitHub refuses tag pushes (9 December 2026)",
    "when": "after the pull request for v0.180.0 is merged",
    "status": "open"
+  },
+  {
+   "id": "github-version-tag-v0-181-0",
+   "what": "Add the version tag v0.181.0 on GitHub the same way (Releases, Draft a new release, tag v0.181.0, target the merge commit of the sales commission pull request, tick Set as the latest release, Publish release)",
+   "why": "Working standards: every finished piece gets a Git tag; this session's connection to GitHub refuses tag pushes (9 December 2026)",
+   "when": "after the pull request for v0.181.0 is merged",
+   "status": "open"
   }
  ],
  "reminder": {

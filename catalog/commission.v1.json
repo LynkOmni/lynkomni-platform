@@ -1,0 +1,56 @@
+{
+ "$id": "lynkomni/commission.v1",
+ "description": "LynkCRM's sales commission (enterprise step 5d, Johnny's CRM-10, requirement COM-001; owner Go of 2026-12-09). Plans with quotas and tiers, credit from won deals with splits and overlays, statements by quarter, clawbacks, disputes, approval, the accrual in LynkAcc and payment through LynkHR's payroll. Read through ts/src/commission.generated.ts (python3 tools/commission_register.py).",
+ "periods": ["quarter"],
+ "roles": {
+  "rep": "earns commission on the plan assigned to them; sees only their own statements and disputes",
+  "manager": "sees the statements of the people below them and settles their disputes",
+  "sales_ops": "keeps plans, quotas and credits and prepares the runs",
+  "finance": "approves runs and hands them to LynkAcc and payroll",
+  "owner": "may do everything except approve a run they prepared"
+ },
+ "plans": {
+  "rate_kinds": ["tiered"],
+  "tiers_rule": "Each tier starts at an attainment in basis points of quota (the first at 0) and pays its rate in basis points only on the credit between its start and the next tier's start (marginal). Tiers rise in start; an accelerator is a later tier with a higher rate. A plan may set a cap in minor units for one statement.",
+  "quota_rule": "A quota is set per person and quarter in minor units of the organisation's currency; a person without a quota for the quarter has attainment 0 and every credit falls in the first tier.",
+  "max_tiers": 6
+ },
+ "credit": {
+  "source": "won deals of LynkCRM, as frozen copies: deal id, the closing day and its value in the organisation's currency",
+  "splits_rule": "Revenue credit splits are whole basis points that add up to exactly 10,000; each part is rounded half away from zero and the last part takes what is left, so the parts always add up to the deal's value.",
+  "overlay_rule": "Overlay credit (for example a solutions engineer) is given on top of the revenue splits, at most 10,000 basis points to each person, and never reduces anyone else's credit.",
+  "whole_bp": 10000,
+  "once": "A deal gives credit once; a changed split is a correction with a reason and is never edited in a finished statement."
+ },
+ "clawback": {
+  "window_days": 90,
+  "rule": "A deal cancelled or refunded within window_days of its closing day takes back the commission paid on it in the quarter of the cancellation: its credit times the earned commission of the statement that paid it divided by that statement's credit, rounded half away from zero. A cancellation after the window takes nothing back.",
+  "carry_rule": "A statement never pays below nothing: a negative total is carried to the next statement of the same person and is never taken from salary or any other pay."
+ },
+ "disputes": {
+  "who_raises": ["rep"],
+  "who_settles": ["manager", "sales_ops", "owner"],
+  "outcomes": ["accepted", "rejected"],
+  "rule": "A person raises a dispute only on their own statement, with a reason. Someone else settles it with a reason: accepted adds an adjustment in minor units (more or less), rejected changes nothing. A run cannot be approved while one of its statements has an open dispute."
+ },
+ "states": ["draft", "calculated", "approved", "posted", "paid"],
+ "approval": {
+  "prepare": ["sales_ops", "owner"],
+  "approve": ["finance", "owner"],
+  "rule": "A run is prepared by sales operations or the owner and approved by finance or the owner who did not prepare it; nobody approves a run with their own statement in it."
+ },
+ "accounts": {
+  "expense": "6360",
+  "payable": "2450",
+  "rule": "Accounts of contract/chart-of-accounts.v9.json. An approved run goes to LynkAcc as one journal (key com:<run>) that a second person approves there: the payable statements debit sales commission on each person's cost centre and credit sales commission payable. A negative carried total is never booked. The payroll run that pays the commission debits sales commission payable instead of wages, so the cost is counted once."
+ },
+ "pay": {
+  "through": "payroll",
+  "kind": "commission",
+  "rule": "Payable commission joins LynkHR's payroll as the taxable pay kind commission for the month the run names; it is paid only with that payroll on the payment partner's confirmation. Tax and social contributions come only from the country payroll engine."
+ },
+ "ownership": {
+  "lynkcrm": ["commission_plans", "quotas", "commission_credits", "commission_runs", "commission_statements", "commission_disputes"]
+ },
+ "rule": "Commission follows the organisation's own plans; LynkCRM never invents a rate. Credits come only from won deals; splits are whole basis points and add up exactly. Nobody approves a run with their own statement in it or a run they prepared, and nobody settles their own dispute. Money is whole minor units of the organisation's currency; no decimals. A statement never pays below nothing and a clawback is never taken from salary. Commission reaches LynkAcc once, as an accrual, and is paid only through payroll on the partner's confirmation."
+}

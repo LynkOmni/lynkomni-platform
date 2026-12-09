@@ -15,7 +15,8 @@
    "arrears",
    "leave_payout",
    "unpaid_leave",
-   "reimbursement"
+   "reimbursement",
+   "commission"
   ],
   "taxable": [
    "salary",
@@ -23,7 +24,8 @@
    "overtime",
    "arrears",
    "leave_payout",
-   "unpaid_leave"
+   "unpaid_leave",
+   "commission"
   ],
   "employer_only": [
    "benefit"
@@ -31,8 +33,11 @@
   "untaxed": [
    "reimbursement"
   ],
-  "rule": "Salary is the yearly pay of each day's record divided by 12 for the month, then by the month's calendar days for each day on staff, times the full-time share. Allowances are monthly, prorated the same way. A benefit is paid by the employer to a provider and is cost, never pay. Unpaid leave takes off one working day's pay for each two half days. Overtime is the approved minutes above the weekly threshold of LynkHR's rules at its multiplier, on an hourly rate of the yearly pay divided by the hours a year (2,080). Every split rounds half away from zero and the parts always add up to the whole. Expenses repaid with wages (catalog/expenses.v1.json repay) are untaxed: they are never part of gross pay, add to net pay and clear what LynkAcc owes the person.",
-  "hours_a_year": 2080
+  "rule": "Salary is the yearly pay of each day's record divided by 12 for the month, then by the month's calendar days for each day on staff, times the full-time share. Allowances are monthly, prorated the same way. A benefit is paid by the employer to a provider and is cost, never pay. Unpaid leave takes off one working day's pay for each two half days. Overtime is the approved minutes above the weekly threshold of LynkHR's rules at its multiplier, on an hourly rate of the yearly pay divided by the hours a year (2,080). Every split rounds half away from zero and the parts always add up to the whole. Expenses repaid with wages (catalog/expenses.v1.json repay) are untaxed: they are never part of gross pay, add to net pay and clear what LynkAcc owes the person. Sales commission (catalog/commission.v1.json) is taxable pay whose cost LynkCRM's commission run already accrued in LynkAcc: it is part of gross pay, and the payroll journal debits sales commission payable (2450) for it instead of wages, so the cost is counted once.",
+  "hours_a_year": 2080,
+  "accrued": [
+   "commission"
+  ]
  },
  "time": {
   "rest_minutes_between_shifts": 660,
@@ -64,7 +69,8 @@
   "social_payable": "2420",
   "benefits_payable": "2430",
   "staff_claims": "2800",
-  "rule": "Accounts of contract/chart-of-accounts.v7.json. Cost lines carry the cost centre and, where hours were booked, the project; the payable lines carry none. Expenses repaid with wages clear 2800 (staff expense claims to repay) without dimensions."
+  "rule": "Accounts of contract/chart-of-accounts.v9.json. Cost lines carry the cost centre and, where hours were booked, the project; the payable lines carry none. Expenses repaid with wages clear 2800 (staff expense claims to repay) without dimensions. Commission paid with wages clears 2450 (sales commission payable) without dimensions.",
+  "commission_payable": "2450"
  },
  "engine": {
   "partner": "payroll_engine",
