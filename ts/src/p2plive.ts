@@ -117,14 +117,14 @@ export class LiveProcure {
   }
   confirm(po: string): PrRes { const o = this.po(po); if (!o || o.state !== "sent") return { ok: false, why: "acl_why_state" }; o.state = "confirmed"; o.confirmed = this.today(); return { ok: true, id: po }; }
   /** Goods in (to stock at the order's price) or a service accepted (on its cost account), owed until the bill; never beyond the order. */
-  receive(po: string, lines: { line: number; qty: number }[], by: string): PrRes {
+  receive(po: string, lines: { line: number; qty: number; lot?: string; expiry?: string; serials?: string[]; bin?: string }[], by: string): PrRes {
     const o = this.po(po);
     if (!o || !["sent", "confirmed", "part_received"].includes(o.state)) return { ok: false, why: "acl_why_state" };
     for (const x of lines) { const l = o.lines[x.line]; if (!l || !Number.isInteger(x.qty) || x.qty <= 0 || x.qty > l.qty - (l.received - l.returned)) return { ok: false, why: "pr_why_more_than_ordered" }; }
     const service = lines.every((x) => o.lines[x.line]!.kind === "service"), no = this.next(service ? "SES" : "GRN"), day = this.today(), done: Receipt["lines"] = [];
     for (const x of lines) {
       const l = o.lines[x.line]!;
-      if (l.kind === "goods") { const s = this.stock.receive({ sku: l.sku, wh: l.wh, qty: x.qty, unitCost: l.price, ref: no, day }); if (!s.ok) return { ok: false, why: s.why ?? "acl_why_state" }; }
+      if (l.kind === "goods") { const s = this.stock.receive({ sku: l.sku, wh: l.wh, qty: x.qty, unitCost: l.price, ref: no, day, ...(x.lot ? { lot: x.lot } : {}), ...(x.expiry ? { expiry: x.expiry } : {}), ...(x.serials?.length ? { serials: x.serials } : {}), ...(x.bin ? { bin: x.bin } : {}) }); if (!s.ok) return { ok: false, why: s.why ?? "acl_why_state" }; }
       const b = this.books.addReceipt({ number: no, order: po, item: l.item, qty: x.qty, date: day, by, ...(l.kind === "service" ? { account: l.account } : {}) });
       if (!b.ok) return { ok: false, why: b.why ?? "acl_why_state" };
       l.received += x.qty; done.push({ line: x.line, qty: x.qty, value: mulDiv(x.qty, l.price, 1000) });

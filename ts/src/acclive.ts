@@ -1,7 +1,7 @@
 /** LynkAcc's working books (owner rule 2026-12-02: every service takes in real data, processes it by its rules and delivers real
  *  results). One business's books as they are kept in the browser and on devices: every number on a LynkAcc screen comes from the
  *  entries made here, never from typed figures. Each action checks its input, applies the rules of catalog/books.v1.json through
- *  books.ts, posts a balanced journal on the chart of contract/chart-of-accounts.v5.json and writes a line in the trail (what came
+ *  books.ts, posts a balanced journal on the chart of contract/chart-of-accounts.v6.json and writes a line in the trail (what came
  *  in, which rule acted, what was posted). The cloud service services/accounting.py applies the same rules to the same events.
  *  Rules kept: money is aclWhole minor units; a journal must balance and name real accounts; nothing posts on or before the lock
  *  date; the person who enters a bill, claim, journal or lock date never approves it and the approver's role must be allowed for
@@ -1281,6 +1281,24 @@ export class LiveBooks {
     if (!o.ref.trim() || this.entries.some((e) => e.kind === "stock_cost" && e.ref === o.ref.trim())) return aclNo("acl_why_twice");
     const n = Math.abs(o.amount), lines: Line[] = o.amount > 0 ? [["5000", n, 0], ["1200", 0, n]] : [["1200", n, 0], ["5000", 0, n]];
     return this.post("stock_cost", o.date, o.ref.trim(), lines, o.by);
+  }
+  /** A transfer between warehouses from LynkStock (catalog/stock.v1.json transfers): shipped, stock goes into transit (1210); received,
+   *  it comes back to stock at the same cost. Once per shipment or receipt number (a receipt is TRF-n/k). */
+  stockTransfer(o: { date: string; ref: string; amount: number; dir: "out" | "in"; by: string }): Result {
+    if (!aclWhole(o.amount) || o.amount <= 0) return aclNo("acl_why_amount");
+    const ref = `${o.ref.trim()}:${o.dir}`;
+    if (!o.ref.trim() || this.entries.some((e) => e.kind === "stock_transfer" && e.ref === ref)) return aclNo("acl_why_twice");
+    const lines: Line[] = o.dir === "out" ? [["1210", o.amount, 0], ["1200", 0, o.amount]] : [["1200", o.amount, 0], ["1210", 0, o.amount]];
+    return this.post("stock_transfer", o.date, ref, lines, o.by);
+  }
+  /** A count difference or write-off from LynkStock, approved by a second person (catalog/stock.v1.json counts and write_offs):
+   *  a surplus (positive) adds to stock against 5010, a shortage or write-off (negative) leaves stock to 5010. Once per number. */
+  stockDifference(o: { date: string; ref: string; amount: number; by: string; approvedBy: string; transit?: boolean }): Result {
+    if (!aclWhole(o.amount) || !o.amount) return aclNo("acl_why_amount");
+    if (o.by === o.approvedBy) return aclNo("acl_why_own");
+    if (!o.ref.trim() || this.entries.some((e) => e.kind === "stock_count" && e.ref === o.ref.trim())) return aclNo("acl_why_twice");
+    const acct = o.transit ? "1210" : "1200", n = Math.abs(o.amount), lines: Line[] = o.amount > 0 ? [[acct, n, 0], ["5010", 0, n]] : [["5010", n, 0], [acct, 0, n]];
+    return this.post("stock_count", o.date, o.ref.trim(), lines, o.by);
   }
   /** Stock bought for cash or on account, from LynkStock's receipt (stock on hand against cash or what the supplier is owed). */
   stockIn(o: { date: string; ref: string; amount: number; way: Way; supplier?: string; by: string }): Result {

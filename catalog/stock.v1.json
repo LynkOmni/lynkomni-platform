@@ -1,0 +1,55 @@
+{
+ "version": 1,
+ "agreed": "2026-12-09",
+ "rule": "LynkStock's items and warehouses (enterprise step 4b, Johnny's ERP-05; WH-001 and WH-002). Quantities are whole thousandths of the item's base unit; money is whole minor units. One engine (ts/src/stocklive.ts LiveStock) keeps every item, unit, variant, lot, serial, warehouse, zone, bin, transfer and count; LynkAcc posts what it is handed, once, by the record's own number.",
+ "units": {
+  "base": ["each", "kg", "g", "l", "ml", "m", "cm", "m2", "m3", "hour", "box", "pack", "pair"],
+  "rule": "Every item has one base unit. Another unit (a box, a pack) holds a whole number of base units, fixed when it is added; a quantity typed in another unit becomes base thousandths exactly, and its total cost stays the total typed."
+ },
+ "variants": {
+  "max_attributes": 3,
+  "rule": "A variant (size, colour, strength) is its own item with its own code, stock and cost under its parent; the parent itself holds no stock."
+ },
+ "tracking": {
+  "kinds": ["none", "lot", "serial"],
+  "rule": "A lot item names its lot on every receipt (and its expiry date where the item has one). A serial item takes whole units, one serial number each, never the same number twice in stock. Every move keeps the lots and serials it carried, so any lot or serial can be traced from receipt to where it went."
+ },
+ "expiry": {
+  "rule": "Lots leave first expiry first; an expired lot is never issued, moved or sold. It waits to be written off, which a second person approves."
+ },
+ "costing": {
+  "methods": ["average", "fifo", "specific"],
+  "default": "average",
+  "rule": "Each item keeps one method: moving average, first in first out (by receipt), or specific identification (the named lot or serial carries its own cost). The method is chosen while nothing is on hand and changes only when nothing is on hand, so a valuation never jumps."
+ },
+ "negative": {
+  "policies": ["refuse", "allow_flag"],
+  "default": "refuse",
+  "rule": "A counter sale is never blocked: below nothing it is kept and flagged for a person (StockConflictFlagged). Other issues follow the business's policy: refused below nothing, or kept and flagged. When stock arrives for a negative balance, the difference between the cost charged and the cost that arrived is handed to LynkAcc as cost of goods, once."
+ },
+ "warehouses": {
+  "kinds": ["warehouse", "store", "van", "consignment"],
+  "rule": "A warehouse has a code, a name and its zones and bins. A bin is optional; where a warehouse has bins, putaway and moves between bins change no value."
+ },
+ "transfers": {
+  "states": ["shipped", "part_received", "received", "closed"],
+  "account": "1210",
+  "rule": "A transfer ships at cost from one warehouse (stock to stock in transit, 1210) and is received, in parts, at the other (back to stock). The same cost arrives that left. What never arrives stays in transit until a count or a write-off approved by a second person settles it."
+ },
+ "counts": {
+  "states": ["counting", "submitted", "approved", "rejected"],
+  "account": "5010",
+  "rule": "A count lists what the books expect at its start (hidden on a blind count). The counter types what is there; a person other than the counter approves. Only then each difference moves stock and posts to stock count differences (5010) at cost: shortages at the cost they would leave at, surpluses at the item's current cost."
+ },
+ "write_offs": {
+  "reasons": ["expired", "damaged", "lost", "other"],
+  "rule": "A write-off names its reason and waits for a second person (an owner or a manager, never the asker); then it leaves at cost to 5010."
+ },
+ "reconciliation": {
+  "rule": "Quantity, value and the books agree: the stock value of every item in every warehouse adds up to stock on hand (1200), and what is in transit to stock in transit (1210)."
+ },
+ "ownership": {
+  "lynkstock": ["items", "units", "variants", "lots", "serials", "warehouses", "bins", "stock_moves", "transfers", "counts", "stock_write_offs"],
+  "rule": "LynkStock owns items, places and moves; LynkAcc only posts the cost it is handed and shows the reconciliation."
+ }
+}
