@@ -10958,6 +10958,59 @@
     "commercial data licence for screening"
    ],
    "cost": "paid"
+  },
+  {
+   "id": "adp_global_payroll",
+   "name": "ADP Global Payroll",
+   "slots": [
+    "payroll_engine"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "except_": [
+    "@SANCTIONED"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "oauth2_client_credentials",
+   "sandbox": "on_request",
+   "route": "sales",
+   "signup": "https://www.adp.com/",
+   "docs": "https://developers.adp.com/",
+   "ask_for": [
+    "API client credentials and certificate",
+    "the countries covered under the agreement"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "papaya_global",
+   "name": "Papaya Global",
+   "slots": [
+    "payroll_engine"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "except_": [
+    "@SANCTIONED"
+   ],
+   "how": [
+    "rest_api",
+    "webhooks"
+   ],
+   "auth": "oauth2_client_credentials",
+   "sandbox": "on_request",
+   "route": "sales",
+   "signup": "https://www.papayaglobal.com/",
+   "docs": "https://www.papayaglobal.com/",
+   "ask_for": [
+    "API credentials",
+    "webhook signing secret"
+   ],
+   "cost": "paid"
   }
  ],
  "authorities": {

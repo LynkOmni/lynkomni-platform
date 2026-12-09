@@ -207,5 +207,6 @@
  "role_security_reviewer": "Security reviewer",
  "role_support": "Support",
  "hub_slot_outside_sign_in": "Sign-in with outside accounts",
- "hub_slot_supplier_screening": "Supplier screening"
+ "hub_slot_supplier_screening": "Supplier screening",
+ "hub_slot_payroll_engine": "Country payroll engine"
 }

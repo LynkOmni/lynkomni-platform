@@ -13,7 +13,10 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
             "chat_channels", "chat_calls", "pay_in_parts", "listing_sync", "outside_warehouses", "shop_plugins", "transport_bills", "government_fees",
             "betting", "phone_owner_match", "age_id_check", "outside_sign_in",
             "travel_flights", "travel_stays", "travel_cars", "travel_activities", "travel_rail", "travel_esim", "travel_cover",
-            "travel_partner_pay", "supplier_screening"]
+            "travel_partner_pay", "supplier_screening", "payroll_engine"]
+# PAYROLL (enterprise step 5b, 2026-12-09): "payroll_engine" (the validated country payroll engine or licensed payroll partner that
+# gives tax and social contributions; the business pays its fee, shown first or inside its plan) is off until one is signed in the
+# country (services/payroll_partners.py); meanwhile the sandbox engine shows the steps with made-up rates, labelled Sample.
 # SOURCING (enterprise step 4c, 2026-12-09): "supplier_screening" (the partner that checks a registering supplier against sanctions
 # and watch lists; the business that asks pays its fee, shown first) is off until a partner is signed in the country
 # (services/sourcing_partners.py); meanwhile an owner records the check by hand with a reason.

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "0bc9767c2fec0472974a21e61beff6335844f8192320036f99fbc17745354e08",
+ "source_sha256": "163140eda5072ef91d6aacd018b5b2cc10e23c50bc9e988ba40609cee88f39cd",
  "texts": {
   "hub_act_add_keys": "Keys added",
   "hub_act_approve": "Approved",
@@ -150,6 +150,7 @@
   "hub_slot_monitoring_centre": "Monitoring centre, day and night",
   "hub_slot_mpesa": "M-Pesa wallet",
   "hub_slot_outside_sign_in": "Sign-in with outside accounts",
+  "hub_slot_payroll_engine": "Country payroll engine",
   "hub_slot_people_messaging": "Texts for LynkAttend, LynkQueue and LynkSurvey",
   "hub_slot_phone_owner_networks": "Mobile networks for the phone owner check",
   "hub_slot_pos_terminal_drivers": "Terminal drivers",

@@ -199,6 +199,10 @@
     {
      "file": "ts/src/aplive.ts",
      "token": "SandboxBankRail"
+    },
+    {
+     "file": "ts/src/paylive.ts",
+     "token": "SandboxWageRail"
     }
    ],
    "when_off": {
@@ -3211,6 +3215,46 @@
     "Set status to contract_signed, then the country switches on by itself"
    ],
    "who_pays": "user"
+  },
+  {
+   "id": "payroll_engine",
+   "name": "Country payroll engine",
+   "kind": "employment",
+   "used_by": [
+    "payroll_engine"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.payroll_partners:PayrollEngine",
+   "sandbox": "services.payroll_partners:SandboxPayrollEngine",
+   "needed_from_provider": [
+    "a validated calculation of employee tax and social contributions (employee and employer) for each country and month",
+    "whole minor units per person, with the engine's name and version",
+    "the fee per payslip or per run, shown to the business first or inside its plan",
+    "sandbox and live API keys"
+   ],
+   "placeholders": [
+    {
+     "file": "services/payroll_partners.py",
+     "token": "SandboxPayrollEngine"
+    },
+    {
+     "file": "ts/src/paylive.ts",
+     "token": "SandboxPayrollEngine"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "Enterprise step 5b (ERP-07, PAY-001): LynkHR works out pay itself; tax and social contributions come only from this engine. Until one is signed, the sandbox engine shows the steps with made-up flat rates and every run it calculates is labelled Sample.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
   }
  ],
  "later": [
@@ -4126,6 +4170,13 @@
    "what": "For each country you open, request access from the chosen providers: in the Partner Hub (staff.lynkomni.com/partner-hub/connect) choose the slot and country, open the first provider, follow its sign-up or sales link and send the ready request message. When the keys arrive, paste them on the same screen and press Test; then file the signed contract and approve with a second person",
    "why": "Master blueprint section 105: every provider is found and its connection built in; only you can open the accounts and sign the contracts",
    "when": "when each country is prepared to go live (the screen is built in section 5)",
+   "status": "open"
+  },
+  {
+   "id": "github-version-tag-v0-179-0",
+   "what": "Add the version tag v0.179.0 on GitHub the same way (Releases, Draft a new release, tag v0.179.0, target the merge commit of the workforce and payroll pull request, tick Set as the latest release, Publish release)",
+   "why": "Working standards: every finished piece gets a Git tag; this session's connection to GitHub refuses tag pushes (9 December 2026)",
+   "when": "after the pull request for v0.179.0 is merged",
    "status": "open"
   }
  ],
