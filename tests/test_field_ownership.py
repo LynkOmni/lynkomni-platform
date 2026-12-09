@@ -13,6 +13,7 @@ SRC = os.path.join(ROOT, "ts", "src")
 O2C = json.load(open(os.path.join(ROOT, "catalog", "o2c.v1.json"), encoding="utf-8"))
 P2P = json.load(open(os.path.join(ROOT, "catalog", "p2p.v1.json"), encoding="utf-8"))
 STOCK = json.load(open(os.path.join(ROOT, "catalog", "stock.v1.json"), encoding="utf-8"))
+SOURCING = json.load(open(os.path.join(ROOT, "catalog", "sourcing.v1.json"), encoding="utf-8"))
 
 
 def imports(name):
@@ -79,6 +80,18 @@ class FieldOwnership(unittest.TestCase):
         self.assertEqual(set(kinds) & others, set(), "a record kind belongs to one register only")
         self.assertFalse(imports("stocklive.ts") & {"acclive", "crmlive", "p2plive", "aplive", "saleslive"})
         self.assertNotIn("crmlive", imports("stockview.ts"))
+
+
+    def test_sourcing_has_one_owner_and_works_on_its_own(self):
+        """Sourcing (STK-01, catalog/sourcing.v1.json ownership): LynkStock owns registrations, events, bids, awards and agreements.
+        The sourcing engine needs no books (it never brings in LynkAcc's, LynkCRM's or a money engine) and joins LynkAcc's
+        supplier list only through LiveSuppliers."""
+        kinds = SOURCING["ownership"]["lynkstock"]
+        others = {k for reg in (O2C, P2P, STOCK) for v in reg["ownership"].values() if isinstance(v, list) for k in v}
+        self.assertEqual(len(kinds), len(set(kinds)))
+        self.assertEqual(set(kinds) & others, set(), "a record kind belongs to one register only")
+        self.assertFalse(imports("sourcelive.ts") & {"acclive", "crmlive", "p2plive", "aplive", "saleslive", "stocklive", "glcore"})
+        self.assertNotIn("crmlive", imports("sourceview.ts"))
 
 
 if __name__ == "__main__":

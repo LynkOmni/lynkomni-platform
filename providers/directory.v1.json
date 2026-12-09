@@ -10905,6 +10905,59 @@
     "client ID and secret (utilities audience)"
    ],
    "cost": "paid"
+  },
+  {
+   "id": "complyadvantage",
+   "name": "ComplyAdvantage",
+   "slots": [
+    "supplier_screening"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "except_": [
+    "@SANCTIONED"
+   ],
+   "how": [
+    "rest_api",
+    "webhooks"
+   ],
+   "auth": "bearer_from_login",
+   "sandbox": "on_request",
+   "route": "sales",
+   "signup": "https://complyadvantage.com/",
+   "docs": "https://docs.complyadvantage.com/",
+   "ask_for": [
+    "API credentials for the regional endpoint (EU, US or APAC)",
+    "webhook signing secret"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "opensanctions",
+   "name": "OpenSanctions",
+   "slots": [
+    "supplier_screening"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "except_": [
+    "@SANCTIONED"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "api_key_header",
+   "sandbox": "self_serve",
+   "route": "self_serve",
+   "signup": "https://www.opensanctions.org/api",
+   "docs": "https://www.opensanctions.org/docs/api/",
+   "ask_for": [
+    "API key (business sign-up)",
+    "commercial data licence for screening"
+   ],
+   "cost": "paid"
   }
  ],
  "authorities": {
