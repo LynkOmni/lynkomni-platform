@@ -6,11 +6,18 @@
   "app.lynkomni.com",
   "account.lynkomni.com",
   "pay.lynkomni.com",
+  "booking.lynkomni.com",
+  "essential.lynkomni.com",
+  "exchange.lynkomni.com",
+  "hub.lynkomni.com",
+  "doc.lynkomni.com",
   "api.lynkomni.com",
+  "sdk.lynkomni.com",
   "staff.lynkomni.com",
   "partners.lynkomni.com",
   "mail.lynkomni.com",
-  "news.lynkomni.com"
+  "news.lynkomni.com",
+  "job.lynkomni.com"
  ],
  "change_notices": {
   "indexnow": [
@@ -182,22 +189,6 @@
    "status": "planned"
   },
   {
-   "url": "https://lynkomni.com/ai",
-   "kind": "product",
-   "title_key": "seo_title_www-ai",
-   "description_key": "seo_desc_www-ai",
-   "breadcrumb": [
-    "/",
-    "/ai"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "built",
-   "name": "LynkAssist",
-   "plain_key": "nm_assist",
-   "old_names": []
-  },
-  {
    "url": "https://lynkomni.com/analytics",
    "kind": "product",
    "title_key": "seo_title_www-analytics",
@@ -216,6 +207,22 @@
    ]
   },
   {
+   "url": "https://lynkomni.com/assistant",
+   "kind": "product",
+   "title_key": "seo_title_www-assistant",
+   "description_key": "seo_desc_www-assistant",
+   "breadcrumb": [
+    "/",
+    "/assistant"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built",
+   "name": "LynkAssist",
+   "plain_key": "nm_assist",
+   "old_names": []
+  },
+  {
    "url": "https://lynkomni.com/attendance",
    "kind": "product",
    "title_key": "seo_title_www-attendance",
@@ -232,13 +239,13 @@
    "old_names": []
   },
   {
-   "url": "https://lynkomni.com/bet",
+   "url": "https://lynkomni.com/betting",
    "kind": "product",
-   "title_key": "seo_title_www-bet",
-   "description_key": "seo_desc_www-bet",
+   "title_key": "seo_title_www-betting",
+   "description_key": "seo_desc_www-betting",
    "breadcrumb": [
     "/",
-    "/bet"
+    "/betting"
    ],
    "langs": "all",
    "build_section": 5,
@@ -261,6 +268,22 @@
    "status": "planned"
   },
   {
+   "url": "https://lynkomni.com/booking",
+   "kind": "product",
+   "title_key": "seo_title_www-booking",
+   "description_key": "seo_desc_www-booking",
+   "breadcrumb": [
+    "/",
+    "/booking"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built",
+   "name": "LynkBooking",
+   "plain_key": "nm_booking",
+   "old_names": []
+  },
+  {
    "url": "https://lynkomni.com/brand",
    "kind": "company",
    "title_key": "seo_title_www-brand",
@@ -272,6 +295,22 @@
    "langs": "all",
    "build_section": 5,
    "status": "planned"
+  },
+  {
+   "url": "https://lynkomni.com/cards",
+   "kind": "product",
+   "title_key": "seo_title_www-cards",
+   "description_key": "seo_desc_www-cards",
+   "breadcrumb": [
+    "/",
+    "/cards"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built",
+   "name": "LynkVCard",
+   "plain_key": "nm_vcard",
+   "old_names": []
   },
   {
    "url": "https://lynkomni.com/careers",
@@ -364,6 +403,48 @@
    "old_names": []
   },
   {
+   "url": "https://lynkomni.com/developers/api",
+   "kind": "developers",
+   "title_key": "seo_title_www-developers-api",
+   "description_key": "seo_desc_www-developers-api",
+   "breadcrumb": [
+    "/",
+    "/developers",
+    "/developers/api"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "planned"
+  },
+  {
+   "url": "https://lynkomni.com/developers/docs",
+   "kind": "developers",
+   "title_key": "seo_title_www-developers-docs",
+   "description_key": "seo_desc_www-developers-docs",
+   "breadcrumb": [
+    "/",
+    "/developers",
+    "/developers/docs"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "planned"
+  },
+  {
+   "url": "https://lynkomni.com/developers/sdks",
+   "kind": "developers",
+   "title_key": "seo_title_www-developers-sdks",
+   "description_key": "seo_desc_www-developers-sdks",
+   "breadcrumb": [
+    "/",
+    "/developers",
+    "/developers/sdks"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "planned"
+  },
+  {
    "url": "https://lynkomni.com/download",
    "kind": "page",
    "title_key": "seo_title_www-download",
@@ -416,6 +497,38 @@
    "langs": "all",
    "build_section": 5,
    "status": "planned"
+  },
+  {
+   "url": "https://lynkomni.com/essential",
+   "kind": "product",
+   "title_key": "seo_title_www-essential",
+   "description_key": "seo_desc_www-essential",
+   "breadcrumb": [
+    "/",
+    "/essential"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built",
+   "name": "LynkEssential",
+   "plain_key": "nm_essential",
+   "old_names": []
+  },
+  {
+   "url": "https://lynkomni.com/exchange",
+   "kind": "product",
+   "title_key": "seo_title_www-exchange",
+   "description_key": "seo_desc_www-exchange",
+   "breadcrumb": [
+    "/",
+    "/exchange"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built",
+   "name": "LynkExchange",
+   "plain_key": "nm_exchange",
+   "old_names": []
   },
   {
    "url": "https://lynkomni.com/faq",
@@ -473,22 +586,6 @@
    "status": "built",
    "name": "LynkGate",
    "plain_key": "nm_gate",
-   "old_names": []
-  },
-  {
-   "url": "https://lynkomni.com/grow",
-   "kind": "product",
-   "title_key": "seo_title_www-grow",
-   "description_key": "seo_desc_www-grow",
-   "breadcrumb": [
-    "/",
-    "/grow"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "built",
-   "name": "LynkGrow",
-   "plain_key": "nm_grow",
    "old_names": []
   },
   {
@@ -593,6 +690,22 @@
    "old_names": []
   },
   {
+   "url": "https://lynkomni.com/jobs",
+   "kind": "product",
+   "title_key": "seo_title_www-jobs",
+   "description_key": "seo_desc_www-jobs",
+   "breadcrumb": [
+    "/",
+    "/jobs"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built",
+   "name": "LynkJobs",
+   "plain_key": "nm_jobs",
+   "old_names": []
+  },
+  {
    "url": "https://lynkomni.com/legal/accessibility",
    "kind": "legal",
    "title_key": "seo_title_www-legal-accessibility",
@@ -682,6 +795,38 @@
    "langs": "all",
    "build_section": 5,
    "status": "planned"
+  },
+  {
+   "url": "https://lynkomni.com/loyalty",
+   "kind": "product",
+   "title_key": "seo_title_www-loyalty",
+   "description_key": "seo_desc_www-loyalty",
+   "breadcrumb": [
+    "/",
+    "/loyalty"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built",
+   "name": "LynkRewards",
+   "plain_key": "nm_rewards",
+   "old_names": []
+  },
+  {
+   "url": "https://lynkomni.com/marketing",
+   "kind": "product",
+   "title_key": "seo_title_www-marketing",
+   "description_key": "seo_desc_www-marketing",
+   "breadcrumb": [
+    "/",
+    "/marketing"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built",
+   "name": "LynkGrow",
+   "plain_key": "nm_grow",
+   "old_names": []
   },
   {
    "url": "https://lynkomni.com/motion",
@@ -922,22 +1067,6 @@
    "status": "built",
    "name": "LynkQueue",
    "plain_key": "nm_queue",
-   "old_names": []
-  },
-  {
-   "url": "https://lynkomni.com/rewards",
-   "kind": "product",
-   "title_key": "seo_title_www-rewards",
-   "description_key": "seo_desc_www-rewards",
-   "breadcrumb": [
-    "/",
-    "/rewards"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "built",
-   "name": "LynkRewards",
-   "plain_key": "nm_rewards",
    "old_names": []
   },
   {
@@ -1210,22 +1339,6 @@
    "status": "planned"
   },
   {
-   "url": "https://lynkomni.com/vcard",
-   "kind": "product",
-   "title_key": "seo_title_www-vcard",
-   "description_key": "seo_desc_www-vcard",
-   "breadcrumb": [
-    "/",
-    "/vcard"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "built",
-   "name": "LynkVCard",
-   "plain_key": "nm_vcard",
-   "old_names": []
-  },
-  {
    "url": "https://lynkomni.com/voting",
    "kind": "product",
    "title_key": "seo_title_www-voting",
@@ -1319,78 +1432,6 @@
    "status": "planned"
   },
   {
-   "url": "https://booking.lynkomni.com/",
-   "kind": "site",
-   "title_key": "seo_title_booking-home",
-   "description_key": "seo_desc_booking-home",
-   "breadcrumb": [
-    "/"
-   ],
-   "langs": "all",
-   "build_section": 8,
-   "status": "planned"
-  },
-  {
-   "url": "https://essential.lynkomni.com/",
-   "kind": "site",
-   "title_key": "seo_title_essential-home",
-   "description_key": "seo_desc_essential-home",
-   "breadcrumb": [
-    "/"
-   ],
-   "langs": "all",
-   "build_section": 9,
-   "status": "planned"
-  },
-  {
-   "url": "https://exchange.lynkomni.com/",
-   "kind": "site",
-   "title_key": "seo_title_exchange-home",
-   "description_key": "seo_desc_exchange-home",
-   "breadcrumb": [
-    "/"
-   ],
-   "langs": "all",
-   "build_section": 10,
-   "status": "planned"
-  },
-  {
-   "url": "https://hub.lynkomni.com/",
-   "kind": "site",
-   "title_key": "seo_title_hub-home",
-   "description_key": "seo_desc_hub-home",
-   "breadcrumb": [
-    "/"
-   ],
-   "langs": "all",
-   "build_section": 11,
-   "status": "planned"
-  },
-  {
-   "url": "https://doc.lynkomni.com/",
-   "kind": "site",
-   "title_key": "seo_title_doc-home",
-   "description_key": "seo_desc_doc-home",
-   "breadcrumb": [
-    "/"
-   ],
-   "langs": "all",
-   "build_section": 11,
-   "status": "planned"
-  },
-  {
-   "url": "https://sdk.lynkomni.com/",
-   "kind": "site",
-   "title_key": "seo_title_sdk-home",
-   "description_key": "seo_desc_sdk-home",
-   "breadcrumb": [
-    "/"
-   ],
-   "langs": "all",
-   "build_section": 11,
-   "status": "planned"
-  },
-  {
    "url": "https://status.lynkomni.com/",
    "kind": "site",
    "title_key": "seo_title_status-home",
@@ -1412,18 +1453,6 @@
    ],
    "langs": "all",
    "build_section": 14,
-   "status": "planned"
-  },
-  {
-   "url": "https://job.lynkomni.com/",
-   "kind": "site",
-   "title_key": "seo_title_job-home",
-   "description_key": "seo_desc_job-home",
-   "breadcrumb": [
-    "/"
-   ],
-   "langs": "all",
-   "build_section": "8B",
    "status": "planned"
   }
  ]

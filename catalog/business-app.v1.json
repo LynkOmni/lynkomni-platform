@@ -111,7 +111,7 @@
     "voice",
     "basket"
    ],
-   "path": "/sell"
+   "path": "/pos"
   },
   {
    "id": "basket",
@@ -122,7 +122,7 @@
     "note",
     "attach_customer"
    ],
-   "path": "/sell/basket"
+   "path": "/pos/basket"
   },
   {
    "id": "pay",
@@ -140,7 +140,7 @@
     "second_currency",
     "proof_warning"
    ],
-   "path": "/sell/payment"
+   "path": "/pos/payment"
   },
   {
    "id": "receipt",
@@ -153,7 +153,7 @@
     "verify_qr",
     "not_tax_receipt"
    ],
-   "path": "/sell/receipt"
+   "path": "/pos/receipt"
   },
   {
    "id": "sales_today",
@@ -163,7 +163,7 @@
     "void_reason",
     "return_refund"
    ],
-   "path": "/sell/sales?view=today"
+   "path": "/pos/sales?view=today"
   },
   {
    "id": "shift",
@@ -174,7 +174,7 @@
     "close_discrepancy",
     "handover"
    ],
-   "path": "/sell/shifts"
+   "path": "/pos/shifts"
   },
   {
    "id": "practice",
@@ -183,7 +183,7 @@
     "marked_copy",
     "practice_float"
    ],
-   "path": "/sell/practice"
+   "path": "/pos/practice"
   },
   {
    "id": "stock",
@@ -315,7 +315,7 @@
     "filter_all",
     "support_pinned"
    ],
-   "path": "/chats"
+   "path": "/chat"
   },
   {
    "id": "thread",
@@ -332,7 +332,7 @@
     "assign_staff",
     "translated_note"
    ],
-   "path": "/chats/{LOCNV}"
+   "path": "/chat/{LOCNV}"
   },
   {
    "id": "business",
@@ -450,7 +450,7 @@
     "campaigns",
     "brand_offers"
    ],
-   "path": "/business/loyalty"
+   "path": "/loyalty"
   },
   {
    "id": "books",
@@ -476,7 +476,7 @@
     "protection",
     "business_passport"
    ],
-   "path": "/business/growth"
+   "path": "/marketing"
   },
   {
    "id": "assistant",
@@ -491,7 +491,7 @@
     "warning_pace",
     "memory"
    ],
-   "path": "/business/assistant"
+   "path": "/assistant"
   },
   {
    "id": "cards",
@@ -502,7 +502,7 @@
     "approvals",
     "issuer_display"
    ],
-   "path": "/business/cards"
+   "path": "/cards"
   },
   {
    "id": "online_shop",
@@ -890,7 +890,7 @@
    "items": [
     "lessons"
    ],
-   "path": "/business/academy"
+   "path": "/academy"
   },
   {
    "id": "automations",
@@ -958,7 +958,7 @@
   },
   {
    "id": "storefront_listings",
-   "path": "/external/sell/listings",
+   "path": "/external/pos/listings",
    "items": [
     "listings",
     "new_listing",
@@ -968,7 +968,7 @@
   },
   {
    "id": "storefront_new_listing",
-   "path": "/external/sell/listings/new",
+   "path": "/external/pos/listings/new",
    "items": [
     "product",
     "price",
@@ -988,7 +988,7 @@
   },
   {
    "id": "storefront_chats",
-   "path": "/external/chats",
+   "path": "/external/chat",
    "items": [
     "buyer_chats",
     "filter_orders"
@@ -1136,7 +1136,7 @@
     "emp_live",
     "emp_history"
    ],
-   "path": "/sell/emulators"
+   "path": "/pos/emulators"
   },
   {
    "id": "stock_emulators",

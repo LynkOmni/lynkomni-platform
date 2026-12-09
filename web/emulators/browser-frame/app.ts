@@ -189,7 +189,7 @@ const d0 = (): HTMLElement => $("#display");
 /** The breadcrumb trail of the current address, from the address map (core/breadcrumbs.py rules); labels from the menu words. */
 function crumbs(): string {
   const path = screenPath() === "/" ? "/business" : screenPath();
-  const label: Record<string, string> = { "/": t("tab_home"), "/business": t("tab_business"), "/sell": t("tab_sell"), "/external": t("side_storefront"), "/external/business": t("tab_business"), "/external/sell": t("tab_sell"), "/business/settings": t("nav_settings"), "/analytics": t("nav_reports") };
+  const label: Record<string, string> = { "/": t("tab_home"), "/business": t("tab_business"), "/pos": t("tab_sell"), "/external": t("side_storefront"), "/external/business": t("tab_business"), "/external/pos": t("tab_sell"), "/business/settings": t("nav_settings"), "/analytics": t("nav_reports") };
   let steps: string[];
   try { steps = trail("app.lynkomni.com", path); } catch { return ""; }
   const sibs = siblings("app.lynkomni.com", path).filter((p) => label[p]).map((p) => ({ path: p, label: label[p]! }));
@@ -200,15 +200,15 @@ function crumbs(): string {
 const navItems = (): NavItem[] => {
   const base: NavItem[] = [
     { id: "home", label: t("tab_home"), icon: "ui-home", href: "/", current: S.screen === "home" },
-    { id: "sell", label: t("tab_sell"), icon: "ui-cart", href: "/sell", current: S.screen === "payment" },
+    { id: "sell", label: t("tab_sell"), icon: "ui-cart", href: "/pos", current: S.screen === "payment" },
     { id: "stock", label: t("tab_stock"), icon: "product-stock", href: "/stock" },
-    { id: "chats", label: t("tab_chats"), icon: "product-chat", href: "/chats", badge: 1 },
+    { id: "chats", label: t("tab_chats"), icon: "product-chat", href: "/chat", badge: 1 },
     { id: "business", label: t("tab_business"), icon: "product-dash", href: "/business", current: S.screen.startsWith("state:") },
   ];
   return S.size === "computer" ? [...base, { id: "reports", label: t("nav_reports"), icon: "ui-chart", href: "/analytics" }, { id: "settings", label: t("nav_settings"), icon: "ui-settings", href: "/business/settings" }] : base;
 };
 const screenPath = (): string => {
-  const p = S.screen === "home" ? "/business" : S.screen === "payment" ? "/sell" : S.screen === "state:not_found" ? "/nowhere" : "/business";
+  const p = S.screen === "home" ? "/business" : S.screen === "payment" ? "/pos" : S.screen === "state:not_found" ? "/nowhere" : "/business";
   return S.side === "external" && p !== "/nowhere" ? `/external${p}` : S.screen === "home" ? "/" : p;    // the Storefront is /external + the workspace path
 };
 const sync = (): SyncInfo => ({ link: S.link, pending: S.pending, lastSync: S.lastSync, dataSaver: S.dataSaver, forcedOffline: S.forced });
@@ -233,7 +233,7 @@ function main(): string {
     return `${crumbs()}<div class="pagetitle"><h1>${esc(t("states_card"))}</h1>${connectionChip(sync(), t, icon)}</div><div class="card">${body}${fix}</div><p class="note">${esc(t("states_hint"))}</p>`;
   }
   if (S.screen === "payment") {
-    return `${crumbs()}<div class="pagetitle"><h1>${esc(t("tab_sell"))}</h1>${connectionChip(sync(), t, icon)}</div><div class="card"><div class="protected-note">${icon("ui-lock")}<span>${esc(t("protected_zone"))}</span></div><p class="muted" style="margin-top:8px">${esc(t("deep_link"))}: <span class="deeplink">https://app.lynkomni.com/sell</span></p><div class="actions"><button class="primary" data-act="go:home">${esc(t("action_home"))}</button></div></div>`;
+    return `${crumbs()}<div class="pagetitle"><h1>${esc(t("tab_sell"))}</h1>${connectionChip(sync(), t, icon)}</div><div class="card"><div class="protected-note">${icon("ui-lock")}<span>${esc(t("protected_zone"))}</span></div><p class="muted" style="margin-top:8px">${esc(t("deep_link"))}: <span class="deeplink">https://app.lynkomni.com/pos</span></p><div class="actions"><button class="primary" data-act="go:home">${esc(t("action_home"))}</button></div></div>`;
   }
   const chartHtml = chart({ title: t("chart_title"), labels: DAYS.map((d) => t(d)), series: [{ name: t("today_sales"), values: SAMPLE_WEEK }], kind: "bar", format: money }, S.chartView, t, "week");
   // The demo customer always writes in a language other than the reader's, so the two-language chat is always two languages.
@@ -514,7 +514,7 @@ const PLACE_KEYS = ["screen", "side"] as const;
 type Place = { [K in (typeof PLACE_KEYS)[number]]: (typeof S)[K] };
 let TRAIL: ScreenTrail<Place> | null = null;
 let BAR: (() => void) | null = null;
-const FLOWS: Record<string, string> = { "/sell": "payment" };
+const FLOWS: Record<string, string> = { "/pos": "payment" };
 function startTrail(): void {
   TRAIL = new ScreenTrail<Place>(HISTORY_RULES, {
     address: () => screenPath(),

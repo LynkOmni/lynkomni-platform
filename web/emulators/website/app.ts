@@ -23,7 +23,7 @@ import { BrowserTrail, HashWindow, MemoryWindow } from "../../../ts/src/history.
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 
 declare const DATA: Build & { site: SiteData };
-const PAGES = ["/", "/pricing", "/payments", "/pos", "/accounting", "/vcard", "/motion", "/motion/land", "/about"] as const;
+const PAGES = ["/", "/pricing", "/payments", "/pos", "/accounting", "/cards", "/motion", "/motion/land", "/about"] as const;
 const S: PanelState & { path: string; shown: "computer" | "phone"; menu: boolean; notified: string[]; device: DemoDevice; offline: boolean; trying: boolean; calc: number; group: string; yearly: boolean; cleared: number | null } =
   { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", path: "/", shown: "computer", menu: false, notified: [], device: "phone", offline: false, trying: false, calc: 2, group: "", yearly: false, cleared: null };
 const DEVICES_ORDER: DemoDevice[] = ["phone", "tablet", "computer"];

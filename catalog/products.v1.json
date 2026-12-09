@@ -5,26 +5,26 @@
   {
    "family": "lynkpos",
    "page": "/pos",
-   "app": "app.lynkomni.com/sell",
+   "app": "app.lynkomni.com/pos",
    "menu": "Sell and Get Paid",
    "illustration": "product-pos",
    "footer_id": "pos",
    "sides": {
-    "internal": "app.lynkomni.com/sell",
-    "external": "app.lynkomni.com/external/sell",
+    "internal": "app.lynkomni.com/pos",
+    "external": "app.lynkomni.com/external/pos",
     "external_section": 3
    }
   },
   {
    "family": "lynkvcard",
-   "page": "/vcard",
-   "app": "app.lynkomni.com/business/cards",
+   "page": "/cards",
+   "app": "app.lynkomni.com/cards",
    "menu": "Sell and Get Paid",
    "illustration": "product-vcard",
    "footer_id": "vcard",
    "sides": {
-    "internal": "app.lynkomni.com/business/cards",
-    "external": "app.lynkomni.com/external/business/cards",
+    "internal": "app.lynkomni.com/cards",
+    "external": "app.lynkomni.com/external/cards",
     "external_section": 3
    }
   },
@@ -108,53 +108,53 @@
   },
   {
    "family": "lynkrewards",
-   "page": "/rewards",
-   "app": "app.lynkomni.com/business/loyalty",
+   "page": "/loyalty",
+   "app": "app.lynkomni.com/loyalty",
    "menu": "Keep and Grow Customers",
    "illustration": "product-rewards",
    "footer_id": "rewards",
    "sides": {
-    "internal": "app.lynkomni.com/business/loyalty",
-    "external": "app.lynkomni.com/external/business/loyalty",
+    "internal": "app.lynkomni.com/loyalty",
+    "external": "app.lynkomni.com/external/loyalty",
     "external_section": 3
    }
   },
   {
    "family": "lynkchat",
    "page": "/chat",
-   "app": "app.lynkomni.com/chats",
+   "app": "app.lynkomni.com/chat",
    "menu": "Keep and Grow Customers",
    "illustration": "product-chat",
    "footer_id": "chat",
    "sides": {
-    "internal": "app.lynkomni.com/chats",
-    "external": "app.lynkomni.com/external/chats",
+    "internal": "app.lynkomni.com/chat",
+    "external": "app.lynkomni.com/external/chat",
     "external_section": 3
    }
   },
   {
    "family": "lynkgrow",
-   "page": "/grow",
-   "app": "app.lynkomni.com/business/growth",
+   "page": "/marketing",
+   "app": "app.lynkomni.com/marketing",
    "menu": "Keep and Grow Customers",
    "illustration": "product-grow",
    "footer_id": "grow",
    "sides": {
-    "internal": "app.lynkomni.com/business/growth",
-    "external": "app.lynkomni.com/external/business/growth",
+    "internal": "app.lynkomni.com/marketing",
+    "external": "app.lynkomni.com/external/marketing",
     "external_section": 3
    }
   },
   {
    "family": "lynkassist",
-   "page": "/ai",
-   "app": "app.lynkomni.com/business/assistant",
+   "page": "/assistant",
+   "app": "app.lynkomni.com/assistant",
    "menu": "Keep and Grow Customers",
    "illustration": "product-assist",
    "footer_id": "assist",
    "sides": {
-    "internal": "app.lynkomni.com/business/assistant",
-    "external": "app.lynkomni.com/external/business/assistant",
+    "internal": "app.lynkomni.com/assistant",
+    "external": "app.lynkomni.com/external/assistant",
     "external_section": 3
    }
   },
@@ -278,39 +278,39 @@
   {
    "family": "lynkdev",
    "page": "/developers",
-   "app": "https://hub.lynkomni.com",
+   "app": "app.lynkomni.com/developers",
    "menu": "Developers",
    "illustration": "product-dev",
    "footer_id": "dev",
    "sides": {
-    "internal": "https://hub.lynkomni.com",
-    "external": "https://hub.lynkomni.com",
+    "internal": "app.lynkomni.com/developers",
+    "external": "app.lynkomni.com/external/developers",
     "external_section": 11,
-    "external_reason": "Developers sell apps from hub.lynkomni.com with the same /external rule, built in section 11."
+    "external_reason": "Developers sell apps from app.lynkomni.com/external/developers with the same /external rule, built in section 11."
    }
   },
   {
    "family": "lynkbooking",
-   "page": "https://booking.lynkomni.com",
-   "app": "https://booking.lynkomni.com",
+   "page": "/booking",
+   "app": "app.lynkomni.com/booking",
    "menu": "For Customers",
    "illustration": "product-booking",
    "footer_id": "booking",
    "sides": {
-    "internal": "https://booking.lynkomni.com",
+    "internal": "app.lynkomni.com/booking",
     "external": "app.lynkomni.com/external/services",
     "external_section": 8
    }
   },
   {
    "family": "lynkessential",
-   "page": "https://essential.lynkomni.com",
-   "app": "https://essential.lynkomni.com",
+   "page": "/essential",
+   "app": "app.lynkomni.com/essential",
    "menu": "For Customers",
    "illustration": "product-essential",
    "footer_id": "essential",
    "sides": {
-    "internal": "https://essential.lynkomni.com",
+    "internal": "app.lynkomni.com/essential",
     "external": null,
     "external_section": 9,
     "external_reason": "Selling airtime, data and bills to others is the agent point in LynkPOS, paid by the licensed partner (not Storefront plans); buying them for oneself, a household, staff or members is the workspace side."
@@ -357,7 +357,7 @@
   },
   {
    "family": "lynkexchange",
-   "page": "https://exchange.lynkomni.com",
+   "page": "/exchange",
    "app": "app.lynkomni.com/exchange",
    "menu": "Sell and Get Paid",
    "illustration": "product-exchange",
@@ -370,7 +370,7 @@
   },
   {
    "family": "lynkbet",
-   "page": "/bet",
+   "page": "/betting",
    "app": "app.lynkomni.com/betting",
    "menu": "Sell and Get Paid",
    "illustration": "product-bet",
@@ -436,13 +436,13 @@
   {
    "family": "lynkacademy",
    "page": "/academy",
-   "app": "app.lynkomni.com/business/academy",
+   "app": "app.lynkomni.com/academy",
    "menu": "People and Service",
    "illustration": "product-academy",
    "footer_id": "academy",
    "sides": {
-    "internal": "app.lynkomni.com/business/academy",
-    "external": "app.lynkomni.com/external/business/academy",
+    "internal": "app.lynkomni.com/academy",
+    "external": "app.lynkomni.com/external/academy",
     "external_section": 7
    }
   },
@@ -474,14 +474,14 @@
   },
   {
    "family": "lynkjobs",
-   "page": "https://job.lynkomni.com",
-   "app": "app.lynkomni.com/job",
+   "page": "/jobs",
+   "app": "app.lynkomni.com/jobs",
    "menu": "People and Service",
    "illustration": "product-jobs",
    "footer_id": "jobs",
    "sides": {
-    "internal": "app.lynkomni.com/job",
-    "external": "app.lynkomni.com/external/job",
+    "internal": "app.lynkomni.com/jobs",
+    "external": "app.lynkomni.com/external/jobs",
     "external_section": "8B"
    }
   }

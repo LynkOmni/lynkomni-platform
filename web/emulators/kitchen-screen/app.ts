@@ -68,10 +68,10 @@ const DSH = panelShell({
   st: S, t, icon: (id) => icon(id), clock: (ms) => C.clock(ms),
   native: () => (DATA.i18n[S.lang]?.native ?? S.lang), region: () => (C.pack().sample ? t("sample_country") : C.pack().name), currency: () => C.pack().currency,
   pending: () => LOG.pending().count, lastSync: () => LOG.events.find((e) => e.sync === "accepted")?.at ?? null,
-  screen: () => ({ id: kitchenOutput(lim()) === "screen" ? "kitchen" : "kitchen_printed", title: shellTitle(), path: "/sell/kitchen" }), entries: (): Entry[] => [...open().map((tk): Entry => ({ id: tk.id, kind: "order", title: t("table", { label: tk.table }), subtitle: tk.lines.map((x) => t(x.name)).join(", "), act: `focus:${tk.id}` })), { id: "ready", kind: "action", title: t("ready"), act: "bump:ready" }],
+  screen: () => ({ id: kitchenOutput(lim()) === "screen" ? "kitchen" : "kitchen_printed", title: shellTitle(), path: "/pos/kitchen" }), entries: (): Entry[] => [...open().map((tk): Entry => ({ id: tk.id, kind: "order", title: t("table", { label: tk.table }), subtitle: tk.lines.map((x) => t(x.name)).join(", "), act: `focus:${tk.id}` })), { id: "ready", kind: "action", title: t("ready"), act: "bump:ready" }],
   account: () => sampleAccount(t, "cashier", ["cashier", "manager", "owner"], t("sample_shop"), S.dark ? "dark" : "light", DATA.i18n[S.lang]?.native ?? S.lang, C.pack().sample ? t("sample_country") : C.pack().name),
   run: (a) => { if (a.startsWith("ntf:")) { const nid = a.split(":")[2]; LINES.forEach((l) => { if (l.nid === nid || a === "ntf:allread") { l.read = true; l.acknowledged = true; } }); return; } act(a); }, redraw: () => draw(), firstRun: true,
-  lines: () => LINES, knowledge: () => knowledgeFor(DATA.i18n, S.lang), crumbLabel: (p) => t(p === "/" ? "sample_shop" : p === "/sell" ? "sell" : "kitchen_queue"),
+  lines: () => LINES, knowledge: () => knowledgeFor(DATA.i18n, S.lang), crumbLabel: (p) => t(p === "/" ? "sample_shop" : p === "/pos" ? "sell" : "kitchen_queue"),
 });
 const shellTitle = (): string => document.querySelector("#screen h1, #screen h2")?.textContent?.trim() || t("sample_shop");
 const mins = (ms: number): string => String(Math.max(0, Math.floor((Date.now() - ms) / 60000)));
@@ -97,10 +97,10 @@ let REFIT: (() => void) | undefined;
 /** Turning (owner, 2026-11-26): Upright or Sideways from the panel; the body takes its turned shape and the screen its layout. */
 const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: $("#wall"), screens: [$("#screen")], turn: S.turn, width: 1000, sidewaysWidth: 600, shape: { width: 1280, height: 720, device: "kitchen-screen" } }, REFIT);
 function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); if (!GATE.open) TRAIL?.clear("staff_lock"); else TRAIL?.seen(); }
-/** Back and Forward (NAVIGATION UPDATE 102): the kitchen screen is one place (/sell/kitchen); Lock clears the trail. */
+/** Back and Forward (NAVIGATION UPDATE 102): the kitchen screen is one place (/pos/kitchen); Lock clears the trail. */
 let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
 function startTrail(): void {
-  TRAIL = deviceTrail(HISTORY_RULES, { where: () => (GATE.open ? { id: "kitchen", path: "/sell/kitchen" } : null), state: S, keys: [], draw: () => draw(), device: "tablet" });
+  TRAIL = deviceTrail(HISTORY_RULES, { where: () => (GATE.open ? { id: "kitchen", path: "/pos/kitchen" } : null), state: S, keys: [], draw: () => draw(), device: "tablet" });
 }
 function drawScreen(): void { const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); el.classList.toggle("lowlit", DSH.pictures); applyRoot(el, W); el.innerHTML = screen() + DSH.overlay(); const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address(); }
 function panel(): void {

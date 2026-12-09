@@ -19,7 +19,7 @@
   },
   {
    "host": "shop.lynkomni.com",
-   "purpose": "Shop pages",
+   "purpose": "Every Storefront, listing and LynkMarket: external and public",
    "indexed": true
   },
   {
@@ -29,28 +29,38 @@
   },
   {
    "host": "booking.lynkomni.com",
-   "purpose": "LynkOmni Bookings",
-   "indexed": true
+   "purpose": "LynkOmni Bookings (retired 9 December 2026, ADDRESS SYSTEM: redirects forever)",
+   "indexed": false,
+   "retired": true,
+   "forward": "https://lynkomni.com/booking"
   },
   {
    "host": "essential.lynkomni.com",
-   "purpose": "LynkOmni Essentials",
-   "indexed": true
+   "purpose": "LynkOmni Essentials (retired 9 December 2026, ADDRESS SYSTEM: redirects forever)",
+   "indexed": false,
+   "retired": true,
+   "forward": "https://lynkomni.com/essential"
   },
   {
    "host": "exchange.lynkomni.com",
-   "purpose": "LynkOmni Exchange",
-   "indexed": true
+   "purpose": "LynkOmni Exchange (retired 9 December 2026, ADDRESS SYSTEM: redirects forever)",
+   "indexed": false,
+   "retired": true,
+   "forward": "https://lynkomni.com/exchange"
   },
   {
    "host": "hub.lynkomni.com",
-   "purpose": "LynkHub developer console",
-   "indexed": true
+   "purpose": "LynkHub developer console (retired 9 December 2026, ADDRESS SYSTEM: redirects forever)",
+   "indexed": false,
+   "retired": true,
+   "forward": "https://app.lynkomni.com/developers"
   },
   {
    "host": "doc.lynkomni.com",
-   "purpose": "LynkDoc developer docs",
-   "indexed": true
+   "purpose": "LynkDoc developer docs (retired 9 December 2026, ADDRESS SYSTEM: redirects forever)",
+   "indexed": false,
+   "retired": true,
+   "forward": "https://lynkomni.com/developers/docs"
   },
   {
    "host": "api.lynkomni.com",
@@ -59,8 +69,10 @@
   },
   {
    "host": "sdk.lynkomni.com",
-   "purpose": "LynkSDK downloads",
-   "indexed": true
+   "purpose": "LynkSDK downloads (retired 9 December 2026, ADDRESS SYSTEM: redirects forever)",
+   "indexed": false,
+   "retired": true,
+   "forward": "https://lynkomni.com/developers/sdks"
   },
   {
    "host": "status.lynkomni.com",
@@ -94,8 +106,10 @@
   },
   {
    "host": "job.lynkomni.com",
-   "purpose": "LynkOmni Jobs: jobs for everyone (jobs.lynkomni.com redirects here)",
-   "indexed": true
+   "purpose": "LynkOmni Jobs: jobs for everyone (jobs.lynkomni.com redirects here) (retired 9 December 2026, ADDRESS SYSTEM: redirects forever)",
+   "indexed": false,
+   "retired": true,
+   "forward": "https://lynkomni.com/jobs"
   }
  ],
  "website_paths": [
@@ -106,27 +120,33 @@
   "/accounting",
   "/ads",
   "/agents",
-  "/ai",
   "/analytics",
+  "/assistant",
   "/attendance",
-  "/bet",
+  "/betting",
   "/blog",
+  "/booking",
   "/brand",
+  "/cards",
   "/careers",
   "/cctv",
   "/chat",
   "/contact",
   "/crm",
   "/developers",
+  "/developers/api",
+  "/developers/docs",
+  "/developers/sdks",
   "/download",
   "/download/driver",
   "/enterprise",
   "/enterprise/integrations",
+  "/essential",
+  "/exchange",
   "/faq",
   "/feedback",
   "/files",
   "/gate",
-  "/grow",
   "/guard",
   "/hardware",
   "/hardware/lease",
@@ -134,6 +154,7 @@
   "/hr",
   "/investors",
   "/invoicing",
+  "/jobs",
   "/legal/accessibility",
   "/legal/compliance",
   "/legal/cookies",
@@ -141,6 +162,8 @@
   "/legal/law-enforcement",
   "/legal/privacy",
   "/legal/terms",
+  "/loyalty",
+  "/marketing",
   "/motion",
   "/motion/air",
   "/motion/land",
@@ -157,7 +180,6 @@
   "/property",
   "/protection",
   "/queue",
-  "/rewards",
   "/roadmap",
   "/safety",
   "/school",
@@ -177,7 +199,6 @@
   "/trust",
   "/trust/disclosure",
   "/trust/security",
-  "/vcard",
   "/voting"
  ],
  "app_paths": [
@@ -189,18 +210,18 @@
   "/analytics/shared",
   "/betting",
   "/business",
-  "/business/academy",
+  "/academy",
   "/business/agent-earnings",
   "/business/pickup-point",
-  "/business/assistant",
+  "/assistant",
   "/business/automations",
   "/business/automations/history",
-  "/business/cards",
+  "/cards",
   "/business/daily-close",
   "/business/devices",
-  "/business/growth",
-  "/business/growth/promotions",
-  "/business/loyalty",
+  "/marketing",
+  "/marketing/promotions",
+  "/loyalty",
   "/business/money",
   "/business/online-shop",
   "/business/pay-links",
@@ -211,8 +232,8 @@
   "/business/settings/tips",
   "/business/settings/brand",
   "/business/team",
-  "/chats",
-  "/chats/{LOCNV}",
+  "/chat",
+  "/chat/{LOCNV}",
   "/clients",
   "/crm",
   "/crm/deals",
@@ -230,16 +251,16 @@
   "/invoicing/get-paid-early",
   "/invoicing/recurring",
   "/notifications",
-  "/sell",
-  "/sell/basket",
-  "/sell/betting",
-  "/sell/kitchen",
-  "/sell/payment",
-  "/sell/practice",
-  "/sell/receipt",
-  "/sell/sales",
-  "/sell/shifts",
-  "/sell/tables",
+  "/pos",
+  "/pos/basket",
+  "/pos/betting",
+  "/pos/kitchen",
+  "/pos/payment",
+  "/pos/practice",
+  "/pos/receipt",
+  "/pos/sales",
+  "/pos/shifts",
+  "/pos/tables",
   "/services",
   "/stock",
   "/stock/arrivals/new",
@@ -256,9 +277,9 @@
   "/stock/suppliers",
   "/business/devices/driver",
   "/external/business",
-  "/external/business/academy",
-  "/external/sell",
-  "/external/sell/sales",
+  "/external/academy",
+  "/external/pos",
+  "/external/pos/sales",
   "/external/services",
   "/external/stock/marketplace",
   "/external/stock/purchase-orders",
@@ -277,30 +298,30 @@
   "/external/clients",
   "/external/analytics",
   "/external/analytics/sell-through",
-  "/external/chats",
-  "/external/chats/{LOCNV}",
+  "/external/chat",
+  "/external/chat/{LOCNV}",
   "/external/deliveries",
   "/external/deliveries/{LODLV}",
   "/external/business/money",
   "/external/business/pay-links",
   "/external/business/recovery",
-  "/external/business/cards",
-  "/external/business/growth",
-  "/external/business/growth/promotions",
-  "/external/business/loyalty",
-  "/external/business/assistant",
+  "/external/cards",
+  "/external/marketing",
+  "/external/marketing/promotions",
+  "/external/loyalty",
+  "/external/assistant",
   "/external/business/automations",
   "/external/business/automations/history",
   "/external/business/plans",
   "/external/business/team",
   "/external/business/settings",
   "/external/business/settings/data-sharing",
-  "/external/business/academy/listings",
-  "/external/business/academy/listings/new",
-  "/external/business/academy/listings/{LOLST}",
-  "/external/sell/listings",
-  "/external/sell/listings/new",
-  "/external/sell/listings/{LOLST}",
+  "/external/academy/listings",
+  "/external/academy/listings/new",
+  "/external/academy/listings/{LOLST}",
+  "/external/pos/listings",
+  "/external/pos/listings/new",
+  "/external/pos/listings/{LOLST}",
   "/external/services/listings",
   "/external/services/listings/new",
   "/external/services/listings/{LOLST}",
@@ -417,13 +438,13 @@
   "/external/survey/panel",
   "/external/queue/public-page",
   "/business/emulators",
-  "/sell/emulators",
+  "/pos/emulators",
   "/stock/emulators",
   "/attendance/emulators",
   "/queue/emulators",
   "/survey/emulators",
   "/external/business/emulators",
-  "/external/sell/emulators",
+  "/external/pos/emulators",
   "/exchange",
   "/external/exchange",
   "/external/betting",
@@ -439,8 +460,8 @@
   "/external/property",
   "/files",
   "/external/files",
-  "/job",
-  "/external/job",
+  "/jobs",
+  "/external/jobs",
   "/booking",
   "/external/booking",
   "/business/calendar",
@@ -468,7 +489,10 @@
   "/cctv",
   "/gate",
   "/external/cctv",
-  "/external/gate"
+  "/external/gate",
+  "/essential",
+  "/developers",
+  "/external/developers"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -483,7 +507,12 @@
   "/stat": "/analytics",
   "/mpay": "/payments",
   "/checkout": "/payments",
-  "/recover": "/payments"
+  "/recover": "/payments",
+  "/vcard": "/cards",
+  "/rewards": "/loyalty",
+  "/grow": "/marketing",
+  "/ai": "/assistant",
+  "/bet": "/betting"
  },
  "receipt_check": "https://pay.lynkomni.com/r/{LORCP}",
  "account_paths": [
@@ -582,9 +611,9 @@
   "rule": "Two sides, one address map. The workspace (internal side: a person, company or organisation using a service for its own affairs) keeps every path it has. The Storefront (external side: offering to others and earning) is the same path with the one side prefix /external in front. The side is read from the address alone: /external and the public Storefront pages are external, everything else is internal. Shared paths serve both sides with one copy (physical stock, devices, notifications labelled by side); workspace-only paths are the in-person till and partner work. Addresses stay lowercase English, the same in every language.",
   "mirrors": [
    "/business",
-   "/business/academy",
-   "/sell",
-   "/sell/sales",
+   "/academy",
+   "/pos",
+   "/pos/sales",
    "/services",
    "/stock/marketplace",
    "/stock/purchase-orders",
@@ -603,18 +632,18 @@
    "/clients",
    "/analytics",
    "/analytics/sell-through",
-   "/chats",
-   "/chats/{LOCNV}",
+   "/chat",
+   "/chat/{LOCNV}",
    "/deliveries",
    "/deliveries/{LODLV}",
    "/business/money",
    "/business/pay-links",
    "/business/recovery",
-   "/business/cards",
-   "/business/growth",
-   "/business/growth/promotions",
-   "/business/loyalty",
-   "/business/assistant",
+   "/cards",
+   "/marketing",
+   "/marketing/promotions",
+   "/loyalty",
+   "/assistant",
    "/business/automations",
    "/business/automations/history",
    "/business/plans",
@@ -657,7 +686,7 @@
    "/survey/results/{LOSRV}",
    "/survey/reports",
    "/business/emulators",
-   "/sell/emulators",
+   "/pos/emulators",
    "/exchange",
    "/voting",
    "/hr",
@@ -665,7 +694,7 @@
    "/school",
    "/property",
    "/files",
-   "/job",
+   "/jobs",
    "/booking",
    "/betting",
    "/business/calendar",
@@ -680,15 +709,16 @@
    "/business/settings/forward-by-email",
    "/business/settings/message-wording",
    "/cctv",
-   "/gate"
+   "/gate",
+   "/developers"
   ],
   "storefront_only": [
-   "/external/business/academy/listings",
-   "/external/business/academy/listings/new",
-   "/external/business/academy/listings/{LOLST}",
-   "/external/sell/listings",
-   "/external/sell/listings/new",
-   "/external/sell/listings/{LOLST}",
+   "/external/academy/listings",
+   "/external/academy/listings/new",
+   "/external/academy/listings/{LOLST}",
+   "/external/pos/listings",
+   "/external/pos/listings/new",
+   "/external/pos/listings/{LOLST}",
    "/external/services/listings",
    "/external/services/listings/new",
    "/external/services/listings/{LOLST}",
@@ -729,14 +759,14 @@
    "/business/settings/brand"
   ],
   "workspace_only": [
-   "/sell/basket",
-   "/sell/payment",
-   "/sell/receipt",
-   "/sell/betting",
-   "/sell/kitchen",
-   "/sell/tables",
-   "/sell/shifts",
-   "/sell/practice",
+   "/pos/basket",
+   "/pos/payment",
+   "/pos/receipt",
+   "/pos/betting",
+   "/pos/kitchen",
+   "/pos/tables",
+   "/pos/shifts",
+   "/pos/practice",
    "/float",
    "/business/agent-earnings",
    "/business/daily-close",
@@ -774,7 +804,8 @@
    "/queue/screen",
    "/survey/tasks",
    "/survey/panel",
-   "/survey/kiosk"
+   "/survey/kiosk",
+   "/essential"
   ],
   "public": {
    "lists": [
@@ -799,5 +830,177 @@
    ]
   }
  },
- "outside_links": {"agreed": "owner, 8 December 2026 (EXTERNAL LINKS)", "rule": "Every link that leaves LynkOmni opens in a new tab and first shows a notice that the person is leaving LynkOmni. An address is inside LynkOmni only when its host is one of the hosts above; every other http or https address is outside. Every outside link goes only through ts/src/outlink.ts (outLinkHtml, wireOutLinks; core/outlinks.py is the reference); no screen draws its own link to an outside address, opens a window or changes the location to one.", "new_tab": {"target": "_blank", "rel": "noopener noreferrer", "referrer_policy": "no-referrer"}, "ask": "every_time", "brand_skeleton": "lynkomni", "look_alike": "An outside address whose host, with look-alike letters and separators folded away (the username skeleton), contains the brand, or that carries a name before an @, gets the stronger warning.", "never_on": ["payment", "pin", "cash_count", "void", "refund", "signature", "fiscal"], "browser_pages": ["website", "account-site", "browser-frame", "owner-web", "track-page", "queue-page", "survey-page"], "no_browser": "Every device in catalog/emulators.v1.json (shared staff devices, kiosks, customer displays, stands and boards), the button phone, the mesh relay and the virtual card never open an outside site: they show the address as text and its QR for the person's own phone (outAddressHtml), with the same words.", "chat": "Links typed in a chat are never opened by themselves and always go through the notice.", "in_flow_partners": "A licensed partner's secure page that is part of a LynkOmni step (the card issuer's secure display, a payment check) is not a leave: it stays inside the step so the person comes back, and it never goes through the notice.", "schemes": ["http", "https"]}
+ "outside_links": {
+  "agreed": "owner, 8 December 2026 (EXTERNAL LINKS)",
+  "rule": "Every link that leaves LynkOmni opens in a new tab and first shows a notice that the person is leaving LynkOmni. An address is inside LynkOmni only when its host is one of the hosts above; every other http or https address is outside. Every outside link goes only through ts/src/outlink.ts (outLinkHtml, wireOutLinks; core/outlinks.py is the reference); no screen draws its own link to an outside address, opens a window or changes the location to one.",
+  "new_tab": {
+   "target": "_blank",
+   "rel": "noopener noreferrer",
+   "referrer_policy": "no-referrer"
+  },
+  "ask": "every_time",
+  "brand_skeleton": "lynkomni",
+  "look_alike": "An outside address whose host, with look-alike letters and separators folded away (the username skeleton), contains the brand, or that carries a name before an @, gets the stronger warning.",
+  "never_on": [
+   "payment",
+   "pin",
+   "cash_count",
+   "void",
+   "refund",
+   "signature",
+   "fiscal"
+  ],
+  "browser_pages": [
+   "website",
+   "account-site",
+   "browser-frame",
+   "owner-web",
+   "track-page",
+   "queue-page",
+   "survey-page"
+  ],
+  "no_browser": "Every device in catalog/emulators.v1.json (shared staff devices, kiosks, customer displays, stands and boards), the button phone, the mesh relay and the virtual card never open an outside site: they show the address as text and its QR for the person's own phone (outAddressHtml), with the same words.",
+  "chat": "Links typed in a chat are never opened by themselves and always go through the notice.",
+  "in_flow_partners": "A licensed partner's secure page that is part of a LynkOmni step (the card issuer's secure display, a payment check) is not a leave: it stays inside the step so the person comes back, and it never goes through the notice.",
+  "schemes": [
+   "http",
+   "https"
+  ]
+ },
+ "app_redirects": {
+  "/sell": "/pos",
+  "/business/cards": "/cards",
+  "/business/loyalty": "/loyalty",
+  "/chats": "/chat",
+  "/business/growth": "/marketing",
+  "/business/assistant": "/assistant",
+  "/business/academy": "/academy",
+  "/job": "/jobs"
+ },
+ "system": {
+  "agreed": "2026-12-09 (ADDRESS SYSTEM, owner \"I approve full system\", master blueprint section 110)",
+  "rule": "One address per page and one page per search intent; an address never dies (a permanent redirect in one step, or gone for a removed page). Lowercase English words joined by hyphens, the same in every language; no capitals, underscores, file endings, dates or trailing slash, and at most 4 levels below the side. Products use their plain word, the same on the website and in the app, on both sides. Nothing private is ever in an address (no email, phone number, legal name, code, token, password or position); usernames are public by choice. No country is ever in an address. Public ids are read in any case and shown in capitals on screens; printed QR codes use capitals.",
+  "max_depth": 4,
+  "private_words": [
+   "email",
+   "phone",
+   "password",
+   "passcode",
+   "token",
+   "secret",
+   "pin",
+   "otp",
+   "legal-name",
+   "latitude",
+   "longitude",
+   "position",
+   "card-number"
+  ],
+  "allowed_files": [
+   "/robots.txt",
+   "/sitemap.xml",
+   "/llms.txt",
+   "/feed.xml",
+   "/{username}/feed.xml"
+  ],
+  "hosts_rule": "One host per kind of site: lynkomni.com (LynkOmni's public site, in search), shop.lynkomni.com (every Storefront, listing and LynkMarket, in search), app.lynkomni.com (the Business app, both sides, never in search), account.lynkomni.com (a person's own account), pay.lynkomni.com (pay links, receipts, quotes and short QR addresses), vote.lynkomni.com (voting, kept apart; published results only in search), api.lynkomni.com (the API under /v1), status.lynkomni.com, the staff and partner doors, and mail and news for sending only. A retired host redirects forever to its forward address.",
+  "word_fixes": [
+   {
+    "family": "lynkpos",
+    "website_was": "/pos",
+    "app_was": "/sell",
+    "now": "/pos"
+   },
+   {
+    "family": "lynkvcard",
+    "website_was": "/vcard",
+    "app_was": "/business/cards",
+    "now": "/cards"
+   },
+   {
+    "family": "lynkrewards",
+    "website_was": "/rewards",
+    "app_was": "/business/loyalty",
+    "now": "/loyalty"
+   },
+   {
+    "family": "lynkchat",
+    "website_was": "/chat",
+    "app_was": "/chats",
+    "now": "/chat"
+   },
+   {
+    "family": "lynkgrow",
+    "website_was": "/grow",
+    "app_was": "/business/growth",
+    "now": "/marketing"
+   },
+   {
+    "family": "lynkassist",
+    "website_was": "/ai",
+    "app_was": "/business/assistant",
+    "now": "/assistant"
+   },
+   {
+    "family": "lynkbet",
+    "website_was": "/bet",
+    "app_was": "/betting",
+    "now": "/betting"
+   },
+   {
+    "family": "lynkacademy",
+    "website_was": "/academy",
+    "app_was": "/business/academy",
+    "now": "/academy"
+   },
+   {
+    "family": "lynkjobs",
+    "website_was": "https://job.lynkomni.com",
+    "app_was": "/job",
+    "now": "/jobs"
+   },
+   {
+    "family": "lynkbooking",
+    "website_was": "https://booking.lynkomni.com",
+    "app_was": "https://booking.lynkomni.com",
+    "now": "/booking"
+   },
+   {
+    "family": "lynkexchange",
+    "website_was": "https://exchange.lynkomni.com",
+    "app_was": "/exchange",
+    "now": "/exchange"
+   },
+   {
+    "family": "lynkessential",
+    "website_was": "https://essential.lynkomni.com",
+    "app_was": "https://essential.lynkomni.com",
+    "now": "/essential"
+   }
+  ],
+  "plans_not_words": {
+   "families": [
+    "lynkops",
+    "lynksuite"
+   ],
+   "reason": "A bundle is a tier, never a service of its own: its website page is its plain word and in the app it opens the business's plans."
+  },
+  "languages": {
+   "default": "en",
+   "rule": "English at the root of lynkomni.com; every other language in a folder of its lowercase standard code (/fr/pricing, /pt-br/accounting), every page listing all its language versions with English as the default. Never an automatic redirect by place or browser; a bar offers the person's language. A seller's Storefront has a language folder only for pages the seller has translated. App, account, pay and shop addresses never change by language."
+  },
+  "items": {
+   "rule": "One item on a public page: /(username)/(list)/(readable-name)-(id) on shop.lynkomni.com. The id decides; a wrong or old name redirects to the right one. A readable name in any script is turned into plain Latin letters and cut at a whole word, at most 60 characters; when nothing is left, the address is the id alone.",
+   "max_name": 60
+  },
+  "handles": "The Business app chooses the business in the address (app.lynkomni.com/(business-handle)/...), so shared and bookmarked links open the right business; service words stay reserved usernames. A changed handle redirects forever for that owner and is never given to anyone else.",
+  "search": {
+   "rule": "Every public page names its one main address and lists its language versions; sitemaps per host, language and kind with real last-changed dates, sent to search engines at once (IndexNow); hosts and pages out of search blocked by a header as well as robots.txt; a designed not-found page that answers not found; gone for removed pages; lists use ?page=2 and only chosen filters can be in search; structured data only from the registers; a sharing card for every public page in its language; breadcrumbs follow the address; Coming to your country soon. pages answer as normal pages; public pages of lynkomni.com may be read by AI search assistants (a seller can switch this off), private hosts never; /llms.txt lists the main pages from the registers; Storefront product feeds only when the seller switches them on."
+  },
+  "safety": "Pages send only the site, never the full address, to other sites; no tracking extras are kept (marketing tags are read once and dropped); pages about learners and anything about a minor are never in search; a deleted account or Storefront answers gone and is removed from search quickly; LynkOmni addresses never redirect to an outside site on request (no open redirects); link text says where it goes and every page sets its language.",
+  "apps": "The same address opens the LynkOmni app when it is installed (Android App Links, Apple Universal Links) and the browser otherwise; QR codes, receipts, emails and texts use these addresses, short ones on pay.lynkomni.com (/r receipt, /i invoice, /l pay link, /q quote, /s standing payment).",
+  "changes": "LynkAssist may only draft an address change; a person approves (LynkReach rule). Every move gets its permanent redirect in the same change; old hosts stay alive forever as redirects; the change is told to search engines.",
+  "build": "Section 5 (v0.182.0): this register block, core/addresses.py, tests/test_address_system.py and the 12 word fixes with their redirects. The rest is in build table 110.9.",
+  "private_words_rule": "A private value never fills a place in an address: no placeholder is named after any of these words, no segment holds an @ or a run of seven or more digits. A page about such a thing (forward-by-email, security) is fine; its value is never in the address."
+ }
 }

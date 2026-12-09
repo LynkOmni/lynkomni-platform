@@ -278,6 +278,7 @@
    "id": "lynkdev",
    "kind": "product",
    "places": [
+    "app_nav",
     "footer",
     "help",
     "launcher",
@@ -294,6 +295,7 @@
    "id": "lynkbooking",
    "kind": "product",
    "places": [
+    "app_nav",
     "footer",
     "help",
     "launcher",
@@ -310,6 +312,7 @@
    "id": "lynkessential",
    "kind": "product",
    "places": [
+    "app_nav",
     "footer",
     "help",
     "launcher",

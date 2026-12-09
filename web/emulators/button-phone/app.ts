@@ -84,7 +84,7 @@ const LOG = new EventLog(() => { const el = document.getElementById("log"); if (
 const PRODUCTS = ([["p_rice", 1500], ["p_sugar", 1400], ["p_bread", 1000], ["p_soap", 500], ["p_water", 700]] as const).map(([name, price]) => ({ id: newId(), name, price, category: "food", level: 20_000 }));
 const cart = new Cart();
 const MENU: [Screen, string][] = [["sell", "sell"], ["today", "today_sales"], ["stock", "stock"], ["agent", "agent"], ["help", "help"], ["locale", "language_region"], ["sync", "sync"], ["account", "account_menu"]];
-const PATH: Record<Screen, string> = { menu: "/", sell: "/sell", qty: "/sell", basket: "/sell/basket", done: "/sell/receipt", today: "/sell/sales", stock: "/stock", agent: "/services", help: "/", locale: "/", sync: "/", account: "account.lynkomni.com" };
+const PATH: Record<Screen, string> = { menu: "/", sell: "/pos", qty: "/pos", basket: "/pos/basket", done: "/pos/receipt", today: "/pos/sales", stock: "/stock", agent: "/services", help: "/", locale: "/", sync: "/", account: "account.lynkomni.com" };
 /** Picture mode (S4): the picture for each menu line, the word always beside it. */
 const PIC: Partial<Record<Screen, string>> = { sell: "lit-sell", today: "lit-reports", stock: "product-stock", agent: "lit-agent", help: "ui-info", locale: "ui-globe", sync: "ui-sync", account: "ui-user" };
 const HELP = ["ask_assist_short", "chat_with_person", "open_case"];
