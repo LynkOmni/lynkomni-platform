@@ -1097,7 +1097,11 @@
    ],
    "step": 5,
    "text": "Profiles, positions, organisation, reporting lines and effective-dated changes",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/workforcelive.ts",
+    "marker": "placedOn(day: string): Map<string, Placed>"
+   }
   },
   {
    "id": "HCM-002",
@@ -1107,7 +1111,7 @@
    "doors": [],
    "step": 5,
    "text": "Recruitment requisitions, applicants, interviews, offers and onboarding",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "HCM-003",
@@ -1119,7 +1123,11 @@
    ],
    "step": 5,
    "text": "Attendance, shifts, leave, timesheets and scheduling",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/workforcelive.ts",
+    "marker": "requestLeave(q: {"
+   }
   },
   {
    "id": "HCM-004",
@@ -1129,7 +1137,7 @@
    "doors": [],
    "step": 5,
    "text": "Objectives, reviews, skills and training",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "HCM-005",
@@ -2494,8 +2502,8 @@
     "HCM-003",
     "HCM-004"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_hr01.test.ts; project doc claude/lynkomni-hr01-test.md"
   },
   {
    "id": "PRJ-01",
