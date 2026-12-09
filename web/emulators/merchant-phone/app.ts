@@ -1957,7 +1957,7 @@ function setup(): string {
 }
 
 // ---- the router: which register screen is shown, and its address (41 B deep links) --------------------------------------
-const TAB_PATHS: Record<string, string> = { services: "/services", float: "/float", tables: "/sell/tables", kitchen: "/sell/kitchen" };
+const TAB_PATHS: Record<string, string> = { services: "/services", float: "/float", tables: "/pos/tables", kitchen: "/pos/kitchen" };
 const VIEW_SCREEN: Record<string, string> = { basket: "basket", pay: "pay", cash: "pay", momo: "pay", split: "pay", credit: "pay", waiting: "pay", off: "pay", receipt: "receipt", done: "receipt",
   sales: "sales_today", sale: "sales_today", shift: "shift", practice: "practice", item: "product", add: "add_product", received: "stock_received", count: "stock_count", remove: "stock_remove",
   move: "stock_move", suppliers: "suppliers", reorder: "reorder", marketplace: "marketplace", labels: "labels", import: "import_export", thread: "thread", notifications: "notifications",
@@ -2038,7 +2038,7 @@ function placeAddress(): string {
   const path = screenPath(screenId());
   return path.replace(/\/\{([A-Za-z_]+)\}/g, (_, k: string) => (fill[k] ? `/${fill[k]}` : ""));
 }
-const FLOWS: Record<string, string> = { "/sell/basket": "payment", "/sell/payment": "payment", "/sign-up": "sign_up", "/sign-in": "sign_in", "/recover": "recovery" };
+const FLOWS: Record<string, string> = { "/pos/basket": "payment", "/pos/payment": "payment", "/sign-up": "sign_up", "/sign-in": "sign_in", "/recover": "recovery" };
 function startTrail(): void {
   TRAIL = new ScreenTrail<Place>(HISTORY_RULES, {
     address: placeAddress,

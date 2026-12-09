@@ -43,8 +43,8 @@ class Addresses(unittest.TestCase):
 
 class Reading(unittest.TestCase):
     def test_side_from_the_address(self):
-        self.assertEqual(S.side_of("/sell"), "internal")
-        self.assertEqual(S.side_of("/external/sell"), "external")
+        self.assertEqual(S.side_of("/pos"), "internal")
+        self.assertEqual(S.side_of("/external/pos"), "external")
         self.assertEqual(S.side_of("/externality"), "internal")
         self.assertEqual(S.side_of("shop.lynkomni.com/grace/courses/LOLST-6837-8950-1932"), "external")
         self.assertEqual(S.side_of("shop.lynkomni.com/grace/tables/4"), "internal")
@@ -55,7 +55,7 @@ class Reading(unittest.TestCase):
     def test_twins_round_trip(self):
         for m in R["mirrors"]:
             self.assertEqual(S.workspace_path(S.storefront_path(m)), m)
-        with self.assertRaises(ValueError): S.storefront_path("/sell/basket")
+        with self.assertRaises(ValueError): S.storefront_path("/pos/basket")
         with self.assertRaises(ValueError): S.workspace_path("/external/support")
 
     def test_vectors_current(self):

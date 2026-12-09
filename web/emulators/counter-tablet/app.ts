@@ -76,15 +76,15 @@ const CATALOG: Item[] = ([["p_rice", 1500, 1150, "food", 24, "6001"], ["p_sugar"
 S.levels = Object.fromEntries(CATALOG.map((p) => [p.id, p.level]));
 const COSTS = Object.fromEntries(CATALOG.map((p) => [p.id, p.cost]));
 /** The app address of each place (catalog/addresses.v1.json app_paths), shown in the address line and used by search and help. */
-const TAB_PATH: Record<Tab, string> = { home: "/", sell: "/sell", stock: "/stock", chats: "/chats", business: "/business", tables: "/sell/tables", kitchen: "/sell/kitchen", invoices: "/invoicing", customers: "/crm", services: "/services", float: "/float" };
-const VIEW_PATH: Partial<Record<View, string>> = { pay: "/sell/payment", cash: "/sell/payment", waiting: "/sell/payment", done: "/sell/receipt", shift: "/sell/shifts", table: "/sell/tables", dayclose: "/business/daily-close", staff: "/business/team", deliver: "/deliveries", group: "/stock/marketplace/buy-together", setup: "/business/settings", credit: "/crm", voice: "/sell" };
+const TAB_PATH: Record<Tab, string> = { home: "/", sell: "/pos", stock: "/stock", chats: "/chat", business: "/business", tables: "/pos/tables", kitchen: "/pos/kitchen", invoices: "/invoicing", customers: "/crm", services: "/services", float: "/float" };
+const VIEW_PATH: Partial<Record<View, string>> = { pay: "/pos/payment", cash: "/pos/payment", waiting: "/pos/payment", done: "/pos/receipt", shift: "/pos/shifts", table: "/pos/tables", dayclose: "/business/daily-close", staff: "/business/team", deliver: "/deliveries", group: "/stock/marketplace/buy-together", setup: "/business/settings", credit: "/crm", voice: "/pos" };
 /** Back and Forward (NAVIGATION UPDATE 102): the cash and waiting steps, a table and talking to the till are steps of one address. */
 const VIEW_STEP: Partial<Record<View, true>> = { cash: true, waiting: true, table: true, voice: true, credit: true };
 let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
 function startTrail(): void {
   TRAIL = deviceTrail(HISTORY_RULES, {
     where: () => (!S.unlocked ? null : S.view !== "main" ? { id: S.view, path: VIEW_PATH[S.view] ?? "/", step: VIEW_STEP[S.view] ? S.view : undefined } : { id: S.tab, path: TAB_PATH[S.tab] }),
-    state: S, keys: ["tab", "view", "table"], draw: () => draw(), flows: { "/sell/payment": "payment" }, hold: () => S.view === "waiting",
+    state: S, keys: ["tab", "view", "table"], draw: () => draw(), flows: { "/pos/payment": "payment" }, hold: () => S.view === "waiting",
     scroll: () => $("#screen").querySelector<HTMLElement>(".body"), device: "tablet",
   });
   wireSystemBack($("#screen"), () => goBack());
@@ -173,7 +173,7 @@ const DSH = panelShell({
   run: (a) => { if (a === "role:cashier" || a.startsWith("role:") || a.startsWith("business:")) return; if (a.startsWith("ntf:")) { const nid = a.split(":")[2]; LINES.forEach((l) => { if (l.nid === nid || a === "ntf:allread") { l.read = true; l.acknowledged = true; } }); return; } act(a); }, redraw: () => { syncPanel(); draw(); }, firstRun: true,
   lines: () => LINES, knowledge: () => knowledgeFor(DATA.i18n, S.lang), crumbLabel: (p) => t(CRUMB[p] ?? "sample_shop"),
 });
-const CRUMB: Record<string, string> = { "/": "sample_shop", "/sell": "sell", "/stock": "stock", "/business": "business", "/sell/payment": "pay", "/sell/receipt": "receipt", "/sell/shifts": "count_cash", "/sell/tables": "tables", "/sell/kitchen": "kitchen", "/business/team": "staff", "/business/daily-close": "day_close", "/crm": "customers" };
+const CRUMB: Record<string, string> = { "/": "sample_shop", "/pos": "sell", "/stock": "stock", "/business": "business", "/pos/payment": "pay", "/pos/receipt": "receipt", "/pos/shifts": "count_cash", "/pos/tables": "tables", "/pos/kitchen": "kitchen", "/business/team": "staff", "/business/daily-close": "day_close", "/crm": "customers" };
 function syncPanel(): void { ($("#cLang") as HTMLSelectElement).value = S.lang; ($("#cDark") as HTMLInputElement).checked = S.dark; ($("#cOnline") as HTMLInputElement).checked = S.online; }
 /** The counter tablet is a tablet on its side, fixed at the counter (catalog/devices.v1.json shapes). */
 let TURN: "upright" | "sideways" = "sideways";      // TURN UPDATE 76.8: on its side at the counter by default, tried upright too

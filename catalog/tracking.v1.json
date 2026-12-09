@@ -137,7 +137,7 @@
    "family": "lynkpos",
    "ui_section": 3,
    "viewers": {
-    "merchant": "app.lynkomni.com/sell/kitchen",
+    "merchant": "app.lynkomni.com/pos/kitchen",
     "customer": "shop.lynkomni.com/track/{LOORD}",
     "person": "account.lynkomni.com/orders/{LOORD}"
    },
@@ -241,7 +241,7 @@
    "family": "lynkmpay",
    "ui_section": 3,
    "viewers": {
-    "merchant": "app.lynkomni.com/sell/sales",
+    "merchant": "app.lynkomni.com/pos/sales",
     "customer": "pay.lynkomni.com/r/{LORCP}"
    },
    "steps": [
@@ -1977,7 +1977,7 @@
    "family": "lynkbet",
    "ui_section": 9,
    "viewers": {
-    "merchant": "app.lynkomni.com/sell/betting"
+    "merchant": "app.lynkomni.com/pos/betting"
    },
    "note": "A bet asked of the licensed operator (contract version 17). Online it is sent at once; offline it is a queued slip, never a ticket, only where the operator allows it. Only the operator's answers move it; a refused slip is refunded in full.",
    "steps": [
@@ -2034,7 +2034,7 @@
    "family": "lynkbet",
    "ui_section": 9,
    "viewers": {
-    "merchant": "app.lynkomni.com/sell/betting"
+    "merchant": "app.lynkomni.com/pos/betting"
    },
    "note": "A big win referred to the operator's head office: referred, checking, approved, paid. Only the operator's answers move it; the winner sees the steps on their e-ticket.",
    "steps": [

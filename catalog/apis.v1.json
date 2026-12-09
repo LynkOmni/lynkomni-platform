@@ -4,8 +4,8 @@
  "rule": "Every LynkOmni service has an API through LynkDev. A business's own apps reach its own data at Pro (read and webhooks) and Max (read, write and webhooks) with no LynkDev plan, up to the plan's limits. Apps built by others need a LynkDev plan and the merchant's consent for each scope; every call is metered and audited. Usage prices (services/billing.py API_PRICES) apply only where a service has a real running cost; money services carry only their existing tier fees and LynkOmni never holds funds. Each API is built in its service's build section; the APIs of services whose sections are already locked are built with the developer platform in section 11.",
  "hosts": {
   "api": "api.lynkomni.com",
-  "docs": "doc.lynkomni.com",
-  "sdks": "sdk.lynkomni.com"
+  "docs": "lynkomni.com",
+  "sdks": "lynkomni.com"
  },
  "usage_kinds": {
   "none": "no usage fee",
@@ -795,5 +795,10 @@
    ],
    "own_account": true
   }
- ]
+ ],
+ "paths": {
+  "docs": "/developers/docs",
+  "sdks": "/developers/sdks",
+  "api_pages": "/developers/api"
+ }
 }

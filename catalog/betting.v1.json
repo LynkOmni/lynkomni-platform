@@ -119,7 +119,7 @@
   "bad_internet": "The counter uses very little data, moves to offline mode by itself and sends everything as soon as the link is back."
  },
  "sides": {
-  "internal": "The shop's workspace: app.lynkomni.com/betting (overview, operators, settlements, head office) and app.lynkomni.com/sell/betting (the counter); cash, float, shifts, staff and their limits, books and reports. Staff only.",
+  "internal": "The shop's workspace: app.lynkomni.com/betting (overview, operators, settlements, head office) and app.lynkomni.com/pos/betting (the counter); cash, float, shifts, staff and their limits, books and reports. Staff only.",
   "external": "The shop's Storefront, only where the country's law allows: shop.lynkomni.com/(username)/betting with the shop's details, the licensed operators it serves, Check my ticket and Send a booking code ahead, and the shop's help desk; managed at app.lynkomni.com/external/betting. Information only: no odds, offers or promotions, and nothing about betting for anyone under age. A customer's e-tickets, results and safer betting tools are in their own account at account.lynkomni.com/bets.",
   "operator": "The operator's side lives in the Partner Hub (operator console)."
  },

@@ -13,5 +13,5 @@ test("every address is on the same side in TypeScript as in the Python reference
 test("every app path has the same kind and every mirror the same Storefront twin", () => {
   for (const c of V.kinds) assert.equal(pathKind(SIDE_RULE, c.path), c.kind, c.path);
   for (const c of V.twins) assert.equal(storefrontPath(SIDE_RULE, c.workspace), c.storefront);
-  assert.throws(() => storefrontPath(SIDE_RULE, "/sell/basket"));
+  assert.throws(() => storefrontPath(SIDE_RULE, "/pos/basket"));
 });

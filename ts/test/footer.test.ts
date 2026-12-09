@@ -29,7 +29,8 @@ test("menus use the ecosystem names and the cleaned structure", () => {
   const hrefs = cols.flatMap((c) => c.items.map((i) => i.href));
   const hosts = new Set(hrefs.filter((h) => h.startsWith("https://")).map((h) => new URL(h).hostname));   // compare whole host names, never a piece of an address
   for (const bad of ["support.lynkomni.com", "docs.lynkomni.com", "bookings.lynkomni.com", "essentials.lynkomni.com", "flow.lynkomni.com"]) assert.ok(!hosts.has(bad), bad);
-  for (const good of ["doc.lynkomni.com", "booking.lynkomni.com", "essential.lynkomni.com"]) assert.ok(hosts.has(good), good);
+  for (const retired of ["doc.lynkomni.com", "hub.lynkomni.com", "sdk.lynkomni.com", "booking.lynkomni.com", "essential.lynkomni.com", "exchange.lynkomni.com", "job.lynkomni.com"]) assert.ok(!hosts.has(retired), retired);   // ADDRESS SYSTEM: retired hosts forward forever and are never linked
+  for (const good of ["/booking", "/essential", "/exchange", "/jobs", "/cards", "/loyalty", "/marketing", "/assistant", "/betting", "/developers/docs", "/developers/sdks"]) assert.ok(hrefs.includes(good), good);
   assert.ok(hrefs.includes("/support"));
   assert.deepEqual([...SOCIAL], ["linkedin", "x", "facebook", "instagram", "youtube", "tiktok"]);
   for (const id of SOCIAL) assert.ok(SOCIAL_LINKS[id].startsWith("https://"), id);

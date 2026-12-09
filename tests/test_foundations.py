@@ -74,7 +74,7 @@ class TestPrivacyAndNames(unittest.TestCase):
         with self.assertRaises(ValueError): check_claim("business_chat", "Your messages are end-to-end encrypted")
         self.assertIn("encrypted", check_claim("business_chat", "Messages are encrypted in transit and at rest"))
     def test_names_corrected_everywhere(self):
-        self.assertEqual(naming.SERVICES["doc"][2], "doc.lynkomni.com"); self.assertEqual(naming.SERVICES["support"][2], "lynkomni.com/support")
+        self.assertEqual(naming.SERVICES["doc"][2], "lynkomni.com/developers/docs"); self.assertEqual(naming.SERVICES["support"][2], "lynkomni.com/support")
         self.assertEqual(naming.SERVICES["ai"][1], "LynkAssist"); self.assertIsNone(naming.SERVICES["flow"][2])
         self.assertEqual(naming.ALIASES["LynkOmni Assistant"], naming.ALIASES["LynkOmni AI"])
         bad = []

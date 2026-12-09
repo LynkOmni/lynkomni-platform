@@ -35,7 +35,7 @@
    "side": "internal"
   },
   {
-   "address": "/business/academy",
+   "address": "/academy",
    "side": "internal"
   },
   {
@@ -47,7 +47,7 @@
    "side": "internal"
   },
   {
-   "address": "/business/assistant",
+   "address": "/assistant",
    "side": "internal"
   },
   {
@@ -59,7 +59,7 @@
    "side": "internal"
   },
   {
-   "address": "/business/cards",
+   "address": "/cards",
    "side": "internal"
   },
   {
@@ -71,15 +71,15 @@
    "side": "internal"
   },
   {
-   "address": "/business/growth",
+   "address": "/marketing",
    "side": "internal"
   },
   {
-   "address": "/business/growth/promotions",
+   "address": "/marketing/promotions",
    "side": "internal"
   },
   {
-   "address": "/business/loyalty",
+   "address": "/loyalty",
    "side": "internal"
   },
   {
@@ -123,11 +123,11 @@
    "side": "internal"
   },
   {
-   "address": "/chats",
+   "address": "/chat",
    "side": "internal"
   },
   {
-   "address": "/chats/{LOCNV}",
+   "address": "/chat/{LOCNV}",
    "side": "internal"
   },
   {
@@ -199,43 +199,43 @@
    "side": "internal"
   },
   {
-   "address": "/sell",
+   "address": "/pos",
    "side": "internal"
   },
   {
-   "address": "/sell/basket",
+   "address": "/pos/basket",
    "side": "internal"
   },
   {
-   "address": "/sell/betting",
+   "address": "/pos/betting",
    "side": "internal"
   },
   {
-   "address": "/sell/kitchen",
+   "address": "/pos/kitchen",
    "side": "internal"
   },
   {
-   "address": "/sell/payment",
+   "address": "/pos/payment",
    "side": "internal"
   },
   {
-   "address": "/sell/practice",
+   "address": "/pos/practice",
    "side": "internal"
   },
   {
-   "address": "/sell/receipt",
+   "address": "/pos/receipt",
    "side": "internal"
   },
   {
-   "address": "/sell/sales",
+   "address": "/pos/sales",
    "side": "internal"
   },
   {
-   "address": "/sell/shifts",
+   "address": "/pos/shifts",
    "side": "internal"
   },
   {
-   "address": "/sell/tables",
+   "address": "/pos/tables",
    "side": "internal"
   },
   {
@@ -303,15 +303,15 @@
    "side": "external"
   },
   {
-   "address": "/external/business/academy",
+   "address": "/external/academy",
    "side": "external"
   },
   {
-   "address": "/external/sell",
+   "address": "/external/pos",
    "side": "external"
   },
   {
-   "address": "/external/sell/sales",
+   "address": "/external/pos/sales",
    "side": "external"
   },
   {
@@ -387,11 +387,11 @@
    "side": "external"
   },
   {
-   "address": "/external/chats",
+   "address": "/external/chat",
    "side": "external"
   },
   {
-   "address": "/external/chats/{LOCNV}",
+   "address": "/external/chat/{LOCNV}",
    "side": "external"
   },
   {
@@ -415,23 +415,23 @@
    "side": "external"
   },
   {
-   "address": "/external/business/cards",
+   "address": "/external/cards",
    "side": "external"
   },
   {
-   "address": "/external/business/growth",
+   "address": "/external/marketing",
    "side": "external"
   },
   {
-   "address": "/external/business/growth/promotions",
+   "address": "/external/marketing/promotions",
    "side": "external"
   },
   {
-   "address": "/external/business/loyalty",
+   "address": "/external/loyalty",
    "side": "external"
   },
   {
-   "address": "/external/business/assistant",
+   "address": "/external/assistant",
    "side": "external"
   },
   {
@@ -459,27 +459,27 @@
    "side": "external"
   },
   {
-   "address": "/external/business/academy/listings",
+   "address": "/external/academy/listings",
    "side": "external"
   },
   {
-   "address": "/external/business/academy/listings/new",
+   "address": "/external/academy/listings/new",
    "side": "external"
   },
   {
-   "address": "/external/business/academy/listings/{LOLST}",
+   "address": "/external/academy/listings/{LOLST}",
    "side": "external"
   },
   {
-   "address": "/external/sell/listings",
+   "address": "/external/pos/listings",
    "side": "external"
   },
   {
-   "address": "/external/sell/listings/new",
+   "address": "/external/pos/listings/new",
    "side": "external"
   },
   {
-   "address": "/external/sell/listings/{LOLST}",
+   "address": "/external/pos/listings/{LOLST}",
    "side": "external"
   },
   {
@@ -947,7 +947,7 @@
    "side": "internal"
   },
   {
-   "address": "/sell/emulators",
+   "address": "/pos/emulators",
    "side": "internal"
   },
   {
@@ -971,7 +971,7 @@
    "side": "external"
   },
   {
-   "address": "/external/sell/emulators",
+   "address": "/external/pos/emulators",
    "side": "external"
   },
   {
@@ -1035,11 +1035,11 @@
    "side": "external"
   },
   {
-   "address": "/job",
+   "address": "/jobs",
    "side": "internal"
   },
   {
-   "address": "/external/job",
+   "address": "/external/jobs",
    "side": "external"
   },
   {
@@ -1155,6 +1155,18 @@
    "side": "external"
   },
   {
+   "address": "/essential",
+   "side": "internal"
+  },
+  {
+   "address": "/developers",
+   "side": "internal"
+  },
+  {
+   "address": "/external/developers",
+   "side": "external"
+  },
+  {
    "address": "/",
    "side": "internal"
   },
@@ -1167,11 +1179,11 @@
    "side": "internal"
   },
   {
-   "address": "/external/sell?view=all",
+   "address": "/external/pos?view=all",
    "side": "external"
   },
   {
-   "address": "/sell#top",
+   "address": "/pos#top",
    "side": "internal"
   },
   {
@@ -1269,7 +1281,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/business/academy",
+   "path": "/academy",
    "kind": "mirrored"
   },
   {
@@ -1281,7 +1293,7 @@
    "kind": "shared"
   },
   {
-   "path": "/business/assistant",
+   "path": "/assistant",
    "kind": "mirrored"
   },
   {
@@ -1293,7 +1305,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/business/cards",
+   "path": "/cards",
    "kind": "mirrored"
   },
   {
@@ -1305,15 +1317,15 @@
    "kind": "shared"
   },
   {
-   "path": "/business/growth",
+   "path": "/marketing",
    "kind": "mirrored"
   },
   {
-   "path": "/business/growth/promotions",
+   "path": "/marketing/promotions",
    "kind": "mirrored"
   },
   {
-   "path": "/business/loyalty",
+   "path": "/loyalty",
    "kind": "mirrored"
   },
   {
@@ -1357,11 +1369,11 @@
    "kind": "mirrored"
   },
   {
-   "path": "/chats",
+   "path": "/chat",
    "kind": "mirrored"
   },
   {
-   "path": "/chats/{LOCNV}",
+   "path": "/chat/{LOCNV}",
    "kind": "mirrored"
   },
   {
@@ -1433,43 +1445,43 @@
    "kind": "shared"
   },
   {
-   "path": "/sell",
+   "path": "/pos",
    "kind": "mirrored"
   },
   {
-   "path": "/sell/basket",
+   "path": "/pos/basket",
    "kind": "workspace_only"
   },
   {
-   "path": "/sell/betting",
+   "path": "/pos/betting",
    "kind": "workspace_only"
   },
   {
-   "path": "/sell/kitchen",
+   "path": "/pos/kitchen",
    "kind": "workspace_only"
   },
   {
-   "path": "/sell/payment",
+   "path": "/pos/payment",
    "kind": "workspace_only"
   },
   {
-   "path": "/sell/practice",
+   "path": "/pos/practice",
    "kind": "workspace_only"
   },
   {
-   "path": "/sell/receipt",
+   "path": "/pos/receipt",
    "kind": "workspace_only"
   },
   {
-   "path": "/sell/sales",
+   "path": "/pos/sales",
    "kind": "mirrored"
   },
   {
-   "path": "/sell/shifts",
+   "path": "/pos/shifts",
    "kind": "workspace_only"
   },
   {
-   "path": "/sell/tables",
+   "path": "/pos/tables",
    "kind": "workspace_only"
   },
   {
@@ -1537,15 +1549,15 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/academy",
+   "path": "/external/academy",
    "kind": "mirrored"
   },
   {
-   "path": "/external/sell",
+   "path": "/external/pos",
    "kind": "mirrored"
   },
   {
-   "path": "/external/sell/sales",
+   "path": "/external/pos/sales",
    "kind": "mirrored"
   },
   {
@@ -1621,11 +1633,11 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/chats",
+   "path": "/external/chat",
    "kind": "mirrored"
   },
   {
-   "path": "/external/chats/{LOCNV}",
+   "path": "/external/chat/{LOCNV}",
    "kind": "mirrored"
   },
   {
@@ -1649,23 +1661,23 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/cards",
+   "path": "/external/cards",
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/growth",
+   "path": "/external/marketing",
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/growth/promotions",
+   "path": "/external/marketing/promotions",
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/loyalty",
+   "path": "/external/loyalty",
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/assistant",
+   "path": "/external/assistant",
    "kind": "mirrored"
   },
   {
@@ -1693,27 +1705,27 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/business/academy/listings",
+   "path": "/external/academy/listings",
    "kind": "storefront_only"
   },
   {
-   "path": "/external/business/academy/listings/new",
+   "path": "/external/academy/listings/new",
    "kind": "storefront_only"
   },
   {
-   "path": "/external/business/academy/listings/{LOLST}",
+   "path": "/external/academy/listings/{LOLST}",
    "kind": "storefront_only"
   },
   {
-   "path": "/external/sell/listings",
+   "path": "/external/pos/listings",
    "kind": "storefront_only"
   },
   {
-   "path": "/external/sell/listings/new",
+   "path": "/external/pos/listings/new",
    "kind": "storefront_only"
   },
   {
-   "path": "/external/sell/listings/{LOLST}",
+   "path": "/external/pos/listings/{LOLST}",
    "kind": "storefront_only"
   },
   {
@@ -2181,7 +2193,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/sell/emulators",
+   "path": "/pos/emulators",
    "kind": "mirrored"
   },
   {
@@ -2205,7 +2217,7 @@
    "kind": "mirrored"
   },
   {
-   "path": "/external/sell/emulators",
+   "path": "/external/pos/emulators",
    "kind": "mirrored"
   },
   {
@@ -2269,11 +2281,11 @@
    "kind": "mirrored"
   },
   {
-   "path": "/job",
+   "path": "/jobs",
    "kind": "mirrored"
   },
   {
-   "path": "/external/job",
+   "path": "/external/jobs",
    "kind": "mirrored"
   },
   {
@@ -2387,6 +2399,18 @@
   {
    "path": "/external/gate",
    "kind": "mirrored"
+  },
+  {
+   "path": "/essential",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/developers",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/developers",
+   "kind": "mirrored"
   }
  ],
  "twins": [
@@ -2395,16 +2419,16 @@
    "storefront": "/external/business"
   },
   {
-   "workspace": "/business/academy",
-   "storefront": "/external/business/academy"
+   "workspace": "/academy",
+   "storefront": "/external/academy"
   },
   {
-   "workspace": "/sell",
-   "storefront": "/external/sell"
+   "workspace": "/pos",
+   "storefront": "/external/pos"
   },
   {
-   "workspace": "/sell/sales",
-   "storefront": "/external/sell/sales"
+   "workspace": "/pos/sales",
+   "storefront": "/external/pos/sales"
   },
   {
    "workspace": "/services",
@@ -2479,12 +2503,12 @@
    "storefront": "/external/analytics/sell-through"
   },
   {
-   "workspace": "/chats",
-   "storefront": "/external/chats"
+   "workspace": "/chat",
+   "storefront": "/external/chat"
   },
   {
-   "workspace": "/chats/{LOCNV}",
-   "storefront": "/external/chats/{LOCNV}"
+   "workspace": "/chat/{LOCNV}",
+   "storefront": "/external/chat/{LOCNV}"
   },
   {
    "workspace": "/deliveries",
@@ -2507,24 +2531,24 @@
    "storefront": "/external/business/recovery"
   },
   {
-   "workspace": "/business/cards",
-   "storefront": "/external/business/cards"
+   "workspace": "/cards",
+   "storefront": "/external/cards"
   },
   {
-   "workspace": "/business/growth",
-   "storefront": "/external/business/growth"
+   "workspace": "/marketing",
+   "storefront": "/external/marketing"
   },
   {
-   "workspace": "/business/growth/promotions",
-   "storefront": "/external/business/growth/promotions"
+   "workspace": "/marketing/promotions",
+   "storefront": "/external/marketing/promotions"
   },
   {
-   "workspace": "/business/loyalty",
-   "storefront": "/external/business/loyalty"
+   "workspace": "/loyalty",
+   "storefront": "/external/loyalty"
   },
   {
-   "workspace": "/business/assistant",
-   "storefront": "/external/business/assistant"
+   "workspace": "/assistant",
+   "storefront": "/external/assistant"
   },
   {
    "workspace": "/business/automations",
@@ -2695,8 +2719,8 @@
    "storefront": "/external/business/emulators"
   },
   {
-   "workspace": "/sell/emulators",
-   "storefront": "/external/sell/emulators"
+   "workspace": "/pos/emulators",
+   "storefront": "/external/pos/emulators"
   },
   {
    "workspace": "/exchange",
@@ -2727,8 +2751,8 @@
    "storefront": "/external/files"
   },
   {
-   "workspace": "/job",
-   "storefront": "/external/job"
+   "workspace": "/jobs",
+   "storefront": "/external/jobs"
   },
   {
    "workspace": "/booking",
@@ -2789,6 +2813,10 @@
   {
    "workspace": "/gate",
    "storefront": "/external/gate"
+  },
+  {
+   "workspace": "/developers",
+   "storefront": "/external/developers"
   }
  ]
 }

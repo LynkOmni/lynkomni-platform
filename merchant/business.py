@@ -128,7 +128,7 @@ class Business:
     def sharing(s, lynkoid): return [r[0] for r in s.db.execute("select supplier from biz_share where lynkoid=? and withdrawn is null", (lynkoid,))]
     # ---- academy: a course opens beside the screen it teaches
     @staticmethod
-    def academy_path(course=None): return "app.lynkomni.com/business/academy" + (f"/{course}" if course else "")
+    def academy_path(course=None): return "app.lynkomni.com/academy" + (f"/{course}" if course else "")
     # ---- LynkStat home cards (the merchant home, section 5)
     @staticmethod
     def home_cards(role, staff_see_profit, pending_sync, low_stock, negative_stock, unread_chats):

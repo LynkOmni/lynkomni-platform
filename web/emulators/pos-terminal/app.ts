@@ -358,8 +358,8 @@ function redeem(): void {
 
 
 // ---- the shell parts on the terminal (41 B): search, help, account menu, first-run language card, every screen's address ---------
-const SCREEN_PATH: Record<Screen, string> = { lock: "/", home: "/", sell: "/sell", cart: "/sell/basket", pay: "/sell/payment", cash: "/sell/payment", momo: "/sell/payment",
-  card: "/sell/payment", waiting: "/sell/payment", off: "/sell/payment", done: "/sell/receipt", menu: "/business", sales: "/sell/sales", sale: "/sell/sales", count: "/sell/shifts",
+const SCREEN_PATH: Record<Screen, string> = { lock: "/", home: "/", sell: "/pos", cart: "/pos/basket", pay: "/pos/payment", cash: "/pos/payment", momo: "/pos/payment",
+  card: "/pos/payment", waiting: "/pos/payment", off: "/pos/payment", done: "/pos/receipt", menu: "/business", sales: "/pos/sales", sale: "/pos/sales", count: "/pos/shifts",
   shopqr: "/business/online-shop", pick: "/services", agent: "/services", agentdone: "/services", code: "/services", credit: "/crm", staff: "/business/team", door: "/attendance/door", reception: "/queue/reception", counter: "/queue/counter" };
 /** Back and Forward (NAVIGATION UPDATE 102): the payment's ways, a sale and the agent steps are steps of one address. */
 const STEP_OF: Partial<Record<Screen, true>> = { cash: true, momo: true, card: true, waiting: true, off: true, sale: true, agent: true, agentdone: true, code: true };
@@ -368,7 +368,7 @@ function startTrail(): void {
   TRAIL = deviceTrail(HISTORY_RULES, {
     where: () => (S.screen === "lock" ? null : { id: S.screen, path: SCREEN_PATH[S.screen], step: STEP_OF[S.screen] ? S.screen : undefined }),
     state: S, keys: ["screen", "selected", "tileGroup", "service"], draw: () => draw(),
-    flows: { "/sell/basket": "payment", "/sell/payment": "payment" }, hold: () => S.screen === "waiting" && activePayment()?.status !== "failed", scroll: () => document.querySelector<HTMLElement>("#display .app"), device: "phone",
+    flows: { "/pos/basket": "payment", "/pos/payment": "payment" }, hold: () => S.screen === "waiting" && activePayment()?.status !== "failed", scroll: () => document.querySelector<HTMLElement>("#display .app"), device: "phone",
   });
 }
 const screenNow = (): DsScreen => ({ id: S.screen, title: document.querySelector("#display .app h1")?.textContent?.trim() || t("sample_shop"), path: SCREEN_PATH[S.screen] });
@@ -412,7 +412,7 @@ const DSH = new DeviceShell({
   knowledge: () => KP(),
   crumbLabel: (p) => t(CRUMB[p] ?? "sample_shop"),
 });
-const CRUMB: Record<string, string> = { "/": "sample_shop", "/sell": "sell", "/sell/basket": "basket", "/sell/payment": "pay", "/sell/receipt": "receipt", "/sell/sales": "sales", "/sell/shifts": "count", "/business": "menu", "/business/team": "staff_title", "/business/online-shop": "shop_qr", "/services": "menu", "/crm": "menu", "/attendance/door": "ppl_door_title", "/queue/reception": "ppl_reception_title", "/queue/counter": "ppl_counter_title" };
+const CRUMB: Record<string, string> = { "/": "sample_shop", "/pos": "sell", "/pos/basket": "basket", "/pos/payment": "pay", "/pos/receipt": "receipt", "/pos/sales": "sales", "/pos/shifts": "count", "/business": "menu", "/business/team": "staff_title", "/business/online-shop": "shop_qr", "/services": "menu", "/crm": "menu", "/attendance/door": "ppl_door_title", "/queue/reception": "ppl_reception_title", "/queue/counter": "ppl_counter_title" };
 
 // ---- screens ------------------------------------------------------------------------------------------------------
 function top(title: string, backable = true): string {

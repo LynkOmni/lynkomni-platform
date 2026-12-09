@@ -58,16 +58,16 @@ test("on the browser's history: Back and Forward restore the view, a filter adds
 });
 
 test("a finished payment takes its steps out; after sign-out Back never shows a private page", () => {
-  const w = fakeWindow("/sell");
+  const w = fakeWindow("/pos");
   const shown: string[] = [];
   const b = new BrowserTrail(R, w, { show: (a) => shown.push(a) });
-  b.go("step", "/sell/basket", {}, "payment");
-  b.go("step", "/sell/pay", {}, "payment");
-  b.complete("payment", "/sell/receipt");
-  assert.equal(w.list[w.at()]!.u, "/sell/receipt");
+  b.go("step", "/pos/basket", {}, "payment");
+  b.go("step", "/pos/pay", {}, "payment");
+  b.complete("payment", "/pos/receipt");
+  assert.equal(w.list[w.at()]!.u, "/pos/receipt");
   assert.equal(w.at(), 1, "the receipt sits where the basket was");
   b.back();
-  assert.equal(shown.at(-1), "/sell");
+  assert.equal(shown.at(-1), "/pos");
   b.forward();
   b.go("page", "/payroll");
   b.clear("sign_out", "/sign-in");
@@ -132,7 +132,7 @@ test("a link inside an open phone menu takes the menu's step, so Back is never w
 test("ScreenTrail: a screen-based app gets Back, finished sign-in and sales leave no step, a Lock clears the trail", async () => {
   const { ScreenTrail } = await import("../src/history.js");
   const S = { screen: "/sign-in", sheet: false };
-  const flows: Record<string, string> = { "/sign-in": "sign_in", "/sell/basket": "payment", "/sell/payment": "payment" };
+  const flows: Record<string, string> = { "/sign-in": "sign_in", "/pos/basket": "payment", "/pos/payment": "payment" };
   let trail: InstanceType<typeof ScreenTrail<typeof S>>;
   const draw = () => trail?.seen();
   trail = new ScreenTrail(R, { address: () => S.screen, snapshot: () => ({ ...S }), restore: (c) => { Object.assign(S, c); draw(); },
@@ -140,34 +140,34 @@ test("ScreenTrail: a screen-based app gets Back, finished sign-in and sales leav
   const to = (a: string) => { S.screen = a; draw(); };
   const tick = () => new Promise((r) => setTimeout(r, 0));
   to("/"); assert.deepEqual(trail.nav.trail.entries.map((e) => e.address), ["/"], "sign-in left history once signed in");
-  to("/sell"); to("/sell/basket"); to("/sell/payment"); to("/sell/receipt");
-  assert.deepEqual(trail.nav.trail.entries.map((e) => e.address), ["/", "/sell", "/sell/receipt"]);
+  to("/pos"); to("/pos/basket"); to("/pos/payment"); to("/pos/receipt");
+  assert.deepEqual(trail.nav.trail.entries.map((e) => e.address), ["/", "/pos", "/pos/receipt"]);
   S.sheet = true; draw(); trail.back(); await tick();
-  assert.equal(S.sheet, false, "Back closed the sheet first"); assert.equal(S.screen, "/sell/receipt");
-  trail.back(); await tick(); assert.equal(S.screen, "/sell");
+  assert.equal(S.sheet, false, "Back closed the sheet first"); assert.equal(S.screen, "/pos/receipt");
+  trail.back(); await tick(); assert.equal(S.screen, "/pos");
   trail.clear("staff_lock"); assert.equal(trail.canBack(), false);
 });
 
 test("deviceTrail: a device's places come from its panel place, a lock is never behind, payments collapse and Back holds while a payment waits", async () => {
   const { deviceTrail } = await import("../src/history.js");
   const S = { screen: "lock", locked: true };
-  const PATH: Record<string, string> = { home: "/", sell: "/sell", cart: "/sell/basket", pay: "/sell/payment", cash: "/sell/payment", waiting: "/sell/payment", done: "/sell/receipt" };
+  const PATH: Record<string, string> = { home: "/", sell: "/pos", cart: "/pos/basket", pay: "/pos/payment", cash: "/pos/payment", waiting: "/pos/payment", done: "/pos/receipt" };
   let trail: ReturnType<typeof deviceTrail<typeof S>> | null = null;
   const draw = () => { if (S.locked) trail?.clear("staff_lock"); else trail?.seen(); };
   trail = deviceTrail(R, { where: () => (S.locked ? null : { id: S.screen, path: PATH[S.screen]!, step: ["cash", "waiting"].includes(S.screen) ? S.screen : undefined }),
-    state: S, keys: ["screen"], draw, flows: { "/sell/basket": "payment", "/sell/payment": "payment" }, hold: () => S.screen === "waiting" });
+    state: S, keys: ["screen"], draw, flows: { "/pos/basket": "payment", "/pos/payment": "payment" }, hold: () => S.screen === "waiting" });
   const to = (s: string) => { S.screen = s; draw(); };
   const tick = () => new Promise((r) => setTimeout(r, 0));
   const addrs = () => trail!.nav.trail.entries.map((e) => e.address);
   S.locked = false; to("home"); assert.deepEqual(addrs(), ["/"], "the first place after the PIN starts the trail; the lock is never behind it");
   to("sell"); to("cart"); to("pay"); to("cash");
-  assert.deepEqual(addrs(), ["/", "/sell", "/sell/basket", "/sell/payment", "/sell/payment?step=cash"]);
+  assert.deepEqual(addrs(), ["/", "/pos", "/pos/basket", "/pos/payment", "/pos/payment?step=cash"]);
   trail.back(); await tick(); assert.equal(S.screen, "pay", "Back from a payment way goes to the choice of ways");
   to("waiting"); trail.back(); await tick(); assert.equal(S.screen, "waiting", "Back never leaves a payment waiting for the provider");
-  to("done"); assert.deepEqual(addrs(), ["/", "/sell", "/sell/receipt"], "a finished sale leaves no step to go back into");
+  to("done"); assert.deepEqual(addrs(), ["/", "/pos", "/pos/receipt"], "a finished sale leaves no step to go back into");
   trail.back(); await tick(); assert.equal(S.screen, "sell");
   S.locked = true; to("lock"); assert.equal(trail.canBack(), false, "a Lock clears the trail");
-  S.locked = false; to("sell"); assert.deepEqual(addrs(), ["/sell"], "the next person starts fresh");
+  S.locked = false; to("sell"); assert.deepEqual(addrs(), ["/pos"], "the next person starts fresh");
 });
 
 test("private pages are never cached and typing counts as unsaved only where it should (NAVIGATION UPDATE 102.5)", async () => {

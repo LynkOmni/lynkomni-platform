@@ -77,7 +77,7 @@ test("message parts: text length by encoding, and email buttons only to lynkomni
   assert.equal(textParts("مرحبا".repeat(15)).encoding, "unicode");
   assert.equal(textParts("€".repeat(80)).parts, 1, "€ takes two places in GSM-7: 80 of them fill one part");
   assert.equal(textParts("€".repeat(81)).parts, 2);
-  const good = mailPart({ title: "x", lines: [], button: { label: "Open", href: "https://app.lynkomni.com/sell" }, reason: "r", optIn: false, lang: "en", dir: "ltr" }, "", t);
+  const good = mailPart({ title: "x", lines: [], button: { label: "Open", href: "https://app.lynkomni.com/pos" }, reason: "r", optIn: false, lang: "en", dir: "ltr" }, "", t);
   const bad = mailPart({ title: "x", lines: [], button: { label: "Open", href: "https://lynkomni.com.evil.example/x" }, reason: "r", optIn: true, lang: "en", dir: "ltr" }, "", t);
   assert.ok(/mbtn/.test(good)); assert.ok(!bad.includes("mbtn")); assert.ok(/msg:stop/.test(bad));
 });
@@ -88,7 +88,7 @@ test("the page head: canonical, one alternate per language and x-default, noinde
   const h = pageHead({ url: "https://lynkomni.com/pricing", kind: "page", title_key: "help", description_key: "help", breadcrumb: ["/", "/pricing"], langs: "all" }, "fr", t, (p) => p);
   assert.equal((h.match(/hreflang=/g) ?? []).length, 39);
   assert.ok(/index, follow/.test(h));
-  assert.ok(/noindex/.test(pageHead({ url: "https://app.lynkomni.com/sell", kind: "app", title_key: "help", description_key: "help", breadcrumb: ["/"], langs: ["en"] }, "en", t, (p) => p)));
+  assert.ok(/noindex/.test(pageHead({ url: "https://app.lynkomni.com/pos", kind: "app", title_key: "help", description_key: "help", breadcrumb: ["/"], langs: ["en"] }, "en", t, (p) => p)));
 });
 
 import { cardPlanName, contactWaitSeconds, coolOffSeconds, mayNow } from "../src/protection.js";

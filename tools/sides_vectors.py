@@ -12,7 +12,7 @@ from core import sides as S  # noqa: E402
 OUT = os.path.join(ROOT, "contract", "vectors", "sides.v1.json")
 TS = os.path.join(ROOT, "ts", "src", "sides.generated.ts")
 ADDR = json.load(open(os.path.join(ROOT, "catalog", "addresses.v1.json"), encoding="utf-8"))
-EXTRA = ["/", "/external", "/externality", "/external/sell?view=all", "/sell#top",
+EXTRA = ["/", "/external", "/externality", "/external/pos?view=all", "/pos#top",
          "shop.lynkomni.com/grace", "shop.lynkomni.com/grace/courses/LOLST-6837-8950-1932", "shop.lynkomni.com/grace/products/LOLST-6837-8950-1932?view=wholesale",
          "shop.lynkomni.com/grace/tables/4", "shop.lynkomni.com/grace/reviews", "shop.lynkomni.com/explore/courses", "shop.lynkomni.com/explore/anything",
          "shop.lynkomni.com/track/LOORD-5499-1341-4781", "shop.lynkomni.com/", "pay.lynkomni.com/listings/LOLST-6837-8950-1932",

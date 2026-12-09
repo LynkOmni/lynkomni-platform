@@ -54,7 +54,7 @@
      "sections": [
       "8"
      ],
-     "part": "LynkBooking in full: booking.lynkomni.com with the 16 services and one search; the business side at /booking (setup, calendar, front desk, Check ticket, waiting list, the booking keeper and offline working); every rule in 64.5; basic phone, LynkChat, Call to book and agent-point booking; online visits; the links to LynkQueue, LynkAttend and LynkSurvey; every emulator in 64.8",
+     "part": "LynkBooking in full: lynkomni.com/booking and the Storefronts on shop.lynkomni.com with the 16 services and one search; the business side at /booking (setup, calendar, front desk, Check ticket, waiting list, the booking keeper and offline working); every rule in 64.5; basic phone, LynkChat, Call to book and agent-point booking; online visits; the links to LynkQueue, LynkAttend and LynkSurvey; every emulator in 64.8",
      "done": {}
     },
     {
@@ -119,7 +119,7 @@
      "sections": [
       "8"
      ],
-     "part": "Phase 1, core and flights: the travel booking core in LynkBooking (search, hold, order, ticket, change, cancel, refund) with a new contract version for its events (searched, held, ordered, ticket issued, refund due, refund received, refund paid; devices never write the supplier's or provider's answers) and an order id added only through core/ids.py (trips use LOTRP-); the flight supplier's real adapter beside the sandbox; fare badges from the fare rules (refundable, change fee, bags) and full prices from the first screen; checkout with the service fee through the payment engine; the ticketing watchdog and idempotent answers; daily reconciliation in LynkAcc; the trips page with the refund tracker; the fraud partner; the travel compliance register per country; booking.lynkomni.com/flight screens and the LynkBooking emulator in 38 languages on the shared history part (blueprint 102)",
+     "part": "Phase 1, core and flights: the travel booking core in LynkBooking (search, hold, order, ticket, change, cancel, refund) with a new contract version for its events (searched, held, ordered, ticket issued, refund due, refund received, refund paid; devices never write the supplier's or provider's answers) and an order id added only through core/ids.py (trips use LOTRP-); the flight supplier's real adapter beside the sandbox; fare badges from the fare rules (refundable, change fee, bags) and full prices from the first screen; checkout with the service fee through the payment engine; the ticketing watchdog and idempotent answers; daily reconciliation in LynkAcc; the trips page with the refund tracker; the fraud partner; the travel compliance register per country; lynkomni.com/booking flight screens (the traveller's own at account.lynkomni.com) and the LynkBooking emulator in 38 languages on the shared history part (blueprint 102)",
      "done": {}
     },
     {
@@ -638,7 +638,7 @@
      "sections": [
       "8B"
      ],
-     "part": "job.lynkomni.com with every kind of work, the seeker and employer sides, freelance and shift work, verification, safety, every emulator",
+     "part": "lynkomni.com/jobs and the job posts on shop.lynkomni.com with every kind of work, the seeker and employer sides, freelance and shift work, verification, safety, every emulator",
      "done": {}
     },
     {
@@ -1743,7 +1743,7 @@
      "sections": [
       "11"
      ],
-     "part": "The welcome of hub.lynkomni.com and doc.lynkomni.com",
+     "part": "The welcome of app.lynkomni.com/developers and lynkomni.com/developers/docs",
      "done": {}
     },
     {
@@ -3128,6 +3128,75 @@
       "14"
      ],
      "part": "The store listings: each access with its reason, read from catalog/permissions.v1.json, in all 38 languages",
+     "done": {}
+    }
+   ]
+  },
+  {
+   "id": "110.9",
+   "update": "ADDRESS SYSTEM UPDATE",
+   "blueprint_section": 110,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "The address register (catalog/addresses.v1.json system with every host, path, side, redirect, retired host and search status), core/addresses.py and tests/test_address_system.py; the 12 word fixes on the website and in the app on both sides (/pos, /cards, /loyalty, /chat, /marketing, /assistant, /betting, /academy, /jobs, /booking, /exchange, /essential) with their one-step permanent redirects; booking, essential, exchange, job, hub, doc and sdk retired as hosts that forward forever. Then the website's address parts: language folders (/fr/pricing, English at the root) with every page listing its language versions and its one main address; /pricing/compare, /{product}/pricing and /{product}/features/{feature}; /industries and /solutions; /templates and /tools; /glossary; /legal/{page} with dated past versions; /availability; the developer pages /developers/docs, /developers/api and /developers/sdks; sitemaps per host, language and kind with real dates and IndexNow; the no-index header on every host out of search; the designed not-found and gone pages; /llms.txt and the feeds of the blog, news and developer changelog; the broken-link check in every build",
+     "done": {},
+     "progress": {
+      "5": [
+       "v0.182.0: the register, core/addresses.py, tests/test_address_system.py, the 12 word fixes with their redirects and the seven retired hosts"
+      ]
+     }
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "shop.lynkomni.com: LynkMarket at /, /explore with categories and local pages in search only from 5 live listings, one item as /(username)/(list)/(readable-name)-(id) with names in any script turned into plain Latin letters (at most 60 characters, the id decides), the seller's language folders only for translated pages, the seller's own domain as the main address, the product feed the seller switches on, AI readers switchable per Storefront, a deleted Storefront answering gone; the account site's own areas. The app shell: the business in the address (app.lynkomni.com/(business-handle)/...) with service words reserved as usernames, a changed handle redirecting forever for its owner, and the external mirror /(handle)/external/... for every mirrored path",
+     "done": {}
+    },
+    {
+     "sections": [
+      "6"
+     ],
+     "part": "Phone apps open the same addresses (Android App Links, Apple Universal Links), the browser otherwise",
+     "done": {}
+    },
+    {
+     "sections": [
+      "8",
+      "8B"
+     ],
+     "part": "LynkBooking's and LynkJobs' public pages under each business (/(username)/book, /(username)/jobs/(name)-(id)) with their structured data",
+     "done": {}
+    },
+    {
+     "sections": [
+      "9"
+     ],
+     "part": "pay.lynkomni.com short addresses for paper and QR (/r receipt, /i invoice, /l pay link, /q quote, /s standing payment), printed QR codes in capitals; LynkEssential at /essential",
+     "done": {}
+    },
+    {
+     "sections": [
+      "11"
+     ],
+     "part": "The API's resource names the same words as the app's lists (api.lynkomni.com/v1/(resources)/(id)); /apps/(app) for approved developer apps; help articles keeping one id across languages",
+     "done": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "Staff: not-found counts by address (totals only) so every one gets its redirect; LynkAssist drafts address changes and a person approves (LynkReach)",
+     "done": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "vote.lynkomni.com results pages (/(election-name)-(id)/results) in search; ballot checks never",
      "done": {}
     }
    ]
