@@ -46,9 +46,12 @@ class SourcingRegister(unittest.TestCase):
         item = next(i for i in LEDGER["items"] if i["id"] == REG["screening"]["partner"])
         self.assertEqual(item["who_pays"], "user")
         self.assertIn(item["status"], ("sandbox", "planned"))
+        from unittest import mock
         from core import regions
         self.assertIn("supplier_screening", regions.SERVICES)
-        self.assertFalse(regions.enabled("GB", "supplier_screening"), "off until a screening partner is signed there")
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("LYNK_MODE", None)                                     # outside the developer sandbox
+            self.assertFalse(regions.enabled("GB", "supplier_screening"), "off until a screening partner is signed there")
 
     def test_every_word_exists(self):
         for k in REG["registration"]["checks"]:

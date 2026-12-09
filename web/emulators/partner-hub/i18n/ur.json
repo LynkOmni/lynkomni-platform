@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
+ "source_sha256": "0bc9767c2fec0472974a21e61beff6335844f8192320036f99fbc17745354e08",
  "texts": {
   "hub_act_add_keys": "چابیاں شامل ہوئیں",
   "hub_act_approve": "منظور ہوا",
@@ -171,6 +171,7 @@
   "hub_slot_sms_otp": "SMS، ای میل اور اطلاعات کی ترسیل",
   "hub_slot_split_provider": "LynkSplit کے لیے تقسیم شدہ ادائیگیاں",
   "hub_slot_staff_directory": "عملے کی ڈائریکٹری کا کنیکٹر",
+  "hub_slot_supplier_screening": "سپلائر اسکریننگ",
   "hub_slot_survey_reward_payouts": "سروے انعامات کی ادائیگی",
   "hub_slot_survey_voice_calls": "LynkSurvey کے لیے صوتی کالیں",
   "hub_slot_svc_call_partner": "کال شراکت دار",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
+ "source_sha256": "0bc9767c2fec0472974a21e61beff6335844f8192320036f99fbc17745354e08",
  "texts": {
   "hub_act_add_keys": "சாவிகள் சேர்க்கப்பட்டன",
   "hub_act_approve": "ஒப்புதல் அளிக்கப்பட்டது",
@@ -171,6 +171,7 @@
   "hub_slot_sms_otp": "SMS, மின்னஞ்சல், அறிவிப்பு அனுப்புதல்",
   "hub_slot_split_provider": "LynkSplit க்கான பகிர்ந்த செலுத்தல்கள்",
   "hub_slot_staff_directory": "பணியாளர் கோப்பக இணைப்பி",
+  "hub_slot_supplier_screening": "வழங்குநர் சோதனை",
   "hub_slot_survey_reward_payouts": "கணக்கெடுப்பு வெகுமதி செலுத்தல்",
   "hub_slot_survey_voice_calls": "LynkSurvey க்கான குரல் அழைப்புகள்",
   "hub_slot_svc_call_partner": "அழைப்புக் கூட்டாளர்",

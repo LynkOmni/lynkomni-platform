@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
+ "source_sha256": "0bc9767c2fec0472974a21e61beff6335844f8192320036f99fbc17745354e08",
  "texts": {
   "hub_act_add_keys": "鍵を追加",
   "hub_act_approve": "承認済み",
@@ -171,6 +171,7 @@
   "hub_slot_sms_otp": "SMS・メール・プッシュ通知の配信",
   "hub_slot_split_provider": "LynkSplit の分割支払い",
   "hub_slot_staff_directory": "社員名簿コネクタ",
+  "hub_slot_supplier_screening": "仕入先の審査",
   "hub_slot_survey_reward_payouts": "アンケート謝礼の支払い",
   "hub_slot_survey_voice_calls": "LynkSurvey の音声通話",
   "hub_slot_svc_call_partner": "通話パートナー",

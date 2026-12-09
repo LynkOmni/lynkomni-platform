@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
+ "source_sha256": "0bc9767c2fec0472974a21e61beff6335844f8192320036f99fbc17745354e08",
  "texts": {
   "hub_act_add_keys": "เพิ่มกุญแจแล้ว",
   "hub_act_approve": "อนุมัติแล้ว",
@@ -171,6 +171,7 @@
   "hub_slot_sms_otp": "การส่ง SMS อีเมล และการแจ้งเตือน",
   "hub_slot_split_provider": "การจ่ายเงินแบบแบ่งสำหรับ LynkSplit",
   "hub_slot_staff_directory": "ตัวเชื่อมรายชื่อพนักงาน",
+  "hub_slot_supplier_screening": "การคัดกรองผู้ขาย",
   "hub_slot_survey_reward_payouts": "การจ่ายรางวัลแบบสำรวจ",
   "hub_slot_survey_voice_calls": "การโทรด้วยเสียงสำหรับ LynkSurvey",
   "hub_slot_svc_call_partner": "พันธมิตรการโทร",

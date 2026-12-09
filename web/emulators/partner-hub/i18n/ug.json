@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
+ "source_sha256": "0bc9767c2fec0472974a21e61beff6335844f8192320036f99fbc17745354e08",
  "texts": {
   "hub_act_add_keys": "ئاچقۇچلار قوشۇلدى",
   "hub_act_approve": "تەستىقلاندى",
@@ -171,6 +171,7 @@
   "hub_slot_sms_otp": "SMS، ئېلخەت ۋە ئۇقتۇرۇش يوللاش",
   "hub_slot_split_provider": "LynkSplit ئۈچۈن بۆلۈنگەن تۆلىمە",
   "hub_slot_staff_directory": "خىزمەتچىلەر تىزىملىكى ئۇلىغۇچى",
+  "hub_slot_supplier_screening": "تەمىنلىگۈچى سۈزۈش",
   "hub_slot_survey_reward_payouts": "راي سىناش مۇكاپاتى تۆلىمىسى",
   "hub_slot_survey_voice_calls": "LynkSurvey ئۈچۈن ئاۋازلىق تېلېفون",
   "hub_slot_svc_call_partner": "تېلېفون ھەمراھى",

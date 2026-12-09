@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
+ "source_sha256": "0bc9767c2fec0472974a21e61beff6335844f8192320036f99fbc17745354e08",
  "texts": {
   "hub_act_add_keys": "已添加密钥",
   "hub_act_approve": "已批准",
@@ -171,6 +171,7 @@
   "hub_slot_sms_otp": "短信、电子邮件和推送发送",
   "hub_slot_split_provider": "LynkSplit 的分账付款",
   "hub_slot_staff_directory": "员工名录连接器",
+  "hub_slot_supplier_screening": "供应商筛查",
   "hub_slot_survey_reward_payouts": "调查奖励发放",
   "hub_slot_survey_voice_calls": "LynkSurvey 的语音电话",
   "hub_slot_svc_call_partner": "通话合作方",

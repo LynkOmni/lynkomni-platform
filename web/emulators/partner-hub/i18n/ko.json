@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
+ "source_sha256": "0bc9767c2fec0472974a21e61beff6335844f8192320036f99fbc17745354e08",
  "texts": {
   "hub_act_add_keys": "키 추가됨",
   "hub_act_approve": "승인됨",
@@ -171,6 +171,7 @@
   "hub_slot_sms_otp": "문자, 이메일, 푸시 발송",
   "hub_slot_split_provider": "LynkSplit의 분할 지급",
   "hub_slot_staff_directory": "직원 명부 연결",
+  "hub_slot_supplier_screening": "공급업체 심사",
   "hub_slot_survey_reward_payouts": "설문 보상 지급",
   "hub_slot_survey_voice_calls": "LynkSurvey용 음성 통화",
   "hub_slot_svc_call_partner": "통화 파트너",

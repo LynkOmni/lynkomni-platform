@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
+ "source_sha256": "0bc9767c2fec0472974a21e61beff6335844f8192320036f99fbc17745354e08",
  "texts": {
   "hub_act_add_keys": "Ключи добавлены",
   "hub_act_approve": "Одобрено",
@@ -171,6 +171,7 @@
   "hub_slot_sms_otp": "Доставка SMS, писем и уведомлений",
   "hub_slot_split_provider": "Разделённые выплаты для LynkSplit",
   "hub_slot_staff_directory": "Подключение к справочнику сотрудников",
+  "hub_slot_supplier_screening": "Проверка поставщиков",
   "hub_slot_survey_reward_payouts": "Выплата наград за опросы",
   "hub_slot_survey_voice_calls": "Голосовые звонки для LynkSurvey",
   "hub_slot_svc_call_partner": "Партнёр по звонкам",

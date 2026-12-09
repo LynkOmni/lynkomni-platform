@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "1f767be673a523c200d59b8d33149175cf36c7d5f6681f501aa6d3a6e212b16d",
+ "source_sha256": "0bc9767c2fec0472974a21e61beff6335844f8192320036f99fbc17745354e08",
  "texts": {
   "hub_act_add_keys": "Naidagdag ang mga key",
   "hub_act_approve": "Naaprubahan",
@@ -171,6 +171,7 @@
   "hub_slot_sms_otp": "Pagpapadala ng SMS, email at abiso",
   "hub_slot_split_provider": "Hinating payout para sa LynkSplit",
   "hub_slot_staff_directory": "Konektor ng direktoryo ng staff",
+  "hub_slot_supplier_screening": "Screening ng supplier",
   "hub_slot_survey_reward_payouts": "Pagbabayad ng gantimpala sa survey",
   "hub_slot_survey_voice_calls": "Mga voice call para sa LynkSurvey",
   "hub_slot_svc_call_partner": "Partner sa tawag",
