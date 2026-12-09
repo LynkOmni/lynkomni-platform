@@ -203,6 +203,10 @@
     {
      "file": "ts/src/paylive.ts",
      "token": "SandboxWageRail"
+    },
+    {
+     "file": "ts/src/explive.ts",
+     "token": "SandboxPayoutRail"
     }
    ],
    "when_off": {
@@ -4163,7 +4167,9 @@
    "what": "Add the version tag v0.178.0 on GitHub the same way (Releases, Draft a new release, tag v0.178.0, target the merge commit of the LynkHR working records pull request, tick Set as the latest release, Publish release)",
    "why": "Working standards: every finished piece gets a Git tag; this session's connection to GitHub refuses tag pushes (9 December 2026)",
    "when": "after the pull request for v0.178.0 is merged",
-   "status": "open"
+   "status": "done",
+   "done_on": "2026-12-09",
+   "done_note": "Owner published the release on 9 December 2026."
   },
   {
    "id": "request-provider-keys",
@@ -4177,6 +4183,15 @@
    "what": "Add the version tag v0.179.0 on GitHub the same way (Releases, Draft a new release, tag v0.179.0, target the merge commit of the workforce and payroll pull request, tick Set as the latest release, Publish release)",
    "why": "Working standards: every finished piece gets a Git tag; this session's connection to GitHub refuses tag pushes (9 December 2026)",
    "when": "after the pull request for v0.179.0 is merged",
+   "status": "done",
+   "done_on": "2026-12-09",
+   "done_note": "Owner published the release on 9 December 2026."
+  },
+  {
+   "id": "github-version-tag-v0-180-0",
+   "what": "Add the version tag v0.180.0 on GitHub the same way (Releases, Draft a new release, tag v0.180.0, target the merge commit of the staff expenses pull request, tick Set as the latest release, Publish release)",
+   "why": "Working standards: every finished piece gets a Git tag; this session's connection to GitHub refuses tag pushes (9 December 2026)",
+   "when": "after the pull request for v0.180.0 is merged",
    "status": "open"
   }
  ],

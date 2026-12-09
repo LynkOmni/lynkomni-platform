@@ -68,7 +68,7 @@ test("ERP-07: workforce and payroll, the journal agrees to the run, cost on the 
   assert.equal(pay.calculate("2027-01", ava).why, "wf_why_role");
   const jan = pay.calculate("2027-01", "johnny"); assert.ok(jan.ok); assert.equal(jan.value, 4, "the contractor is never on payroll");
   const J = pay.run(jan.id!)!;
-  assert.deepEqual(J.total, { gross: 2_145_000, net: 1_823_250, tax: 214_500, social: 278_850, employer: 171_600, benefits: 15_000 });
+  assert.deepEqual(J.total, { gross: 2_145_000, net: 1_823_250, tax: 214_500, social: 278_850, employer: 171_600, benefits: 15_000, reimbursed: 0 });
   assert.deepEqual(J.engine, { name: "sandbox", version: "1", sample: true }, "a sandbox run is labelled Sample");
   //    Cost on projects by the share of approved hours: Ben 520,000 × 1,800 / 2,400 = 390,000 to P-AZURE, 130,000 to CC-ENG; his
   //    employer social 41,600 × 1,800 / 2,400 = 31,200 and 10,400. Cara's 300,000 and 24,000 all to P-TEAMS.
@@ -119,7 +119,7 @@ test("ERP-07: workforce and payroll, the journal agrees to the run, cost on the 
   //    net 2,166,635 − 216,664 − 108,332 = 1,841,639; employer 80,000 + 43,331 + 24,000 + 26,000 = 173,331.
   const feb = pay.calculate("2027-02", "johnny"); const F = pay.run(feb.id!)!;
   assert.equal(F.slips.find((s) => s.person === ben)!.lines.find((l) => l.kind === "overtime")!.amount, 21_635);
-  assert.deepEqual(F.total, { gross: 2_166_635, net: 1_841_639, tax: 216_664, social: 108_332 + 173_331, employer: 173_331, benefits: 15_000 });
+  assert.deepEqual(F.total, { gross: 2_166_635, net: 1_841_639, tax: 216_664, social: 108_332 + 173_331, employer: 173_331, benefits: 15_000, reimbursed: 0 });
   assert.ok(pay.approveRun(feb.id!, "owner").ok); const pf = pay.post(feb.id!, books, "johnny"); assert.ok(books.approvePending(pf.id!, "acc").ok);
 
   // 6. March (31 days, today 20 March). A back-dated raise for Ben to 72,000.00 from 1 February needs a reason and a second person;
@@ -154,7 +154,7 @@ test("ERP-07: workforce and payroll, the journal agrees to the run, cost on the 
   //    Gross 1,000,000 + 720,000 + 272,308 + 187,258 + 283,871 = 2,463,437.
   //    Tax 100,000 + 72,000 + 27,231 + 18,726 + 28,387 = 246,344; employee social 50,000 + 36,000 + 13,615 + 9,363 + 14,194 = 123,172;
   //    employer 80,000 + 57,600 + 21,785 + 14,981 + 22,710 = 197,076; net 2,463,437 − 246,344 − 123,172 = 2,093,921.
-  assert.deepEqual(M.total, { gross: 2_463_437, net: 2_093_921, tax: 246_344, social: 123_172 + 197_076, employer: 197_076, benefits: 15_000 });
+  assert.deepEqual(M.total, { gross: 2_463_437, net: 2_093_921, tax: 246_344, social: 123_172 + 197_076, employer: 197_076, benefits: 15_000, reimbursed: 0 });
   assert.ok(pay.approveRun(mar.id!, "owner").ok); const pm = pay.post(mar.id!, books, "johnny"); assert.ok(books.approvePending(pm.id!, "acc").ok);
   assert.equal(pay.calculate("2027-03", "johnny").why, "wf_why_state", "a posted run is never changed");
 

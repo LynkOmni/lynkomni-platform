@@ -1,0 +1,67 @@
+{
+ "version": 1,
+ "agreed": "Owner, 2 December 2026: enterprise hubs and requirements (catalog/requirements.v1.json EXP-001 and EXP-002; Johnny's ERP-12). Owner said Go for step 5c on 9 December 2026. Built in enterprise step 5c as LynkAcc's own expense engine; LynkHR, LynkProj and LynkCRM are its doors. The VAT returns of ERP-12 need a supported filing integration (TAX-003, step 11) and moved to task ERP-12B.",
+ "rule": "Staff expenses, read only through ts/src/explive.ts (python3 tools/expenses_register.py after a change). Money is whole minor units in the organisation's currency, distance whole metres, rates and splits whole basis points or whole minor units; no floats. Every money figure of a policy (limits, the receipt threshold, the per-diem table, mileage rates, the amount above which finance approves) is the organisation's own policy; LynkAcc never invents a statutory rate or allowance. A claim is approved first by the person's manager on the day of the claim (or someone above them) and then, where the rules say so, by finance; nobody ever approves their own claim or one they prepared for someone else. An approved claim posts to LynkAcc once, keyed by the claim, with every cost line on the claimant's cost centre and on the project and customer it was allocated to; the parts of every split add up exactly. Money owed to the claimant is paid only through the payment partner or with the next wages, and counts as paid only on confirmation.",
+ "kinds": ["receipt", "card", "mileage", "per_diem"],
+ "categories": {
+  "travel": "6330",
+  "lodging": "6330",
+  "taxi": "6330",
+  "per_diem": "6330",
+  "meals": "6340",
+  "entertainment": "6340",
+  "mileage": "6350",
+  "fuel": "6350",
+  "supplies": "6000",
+  "phone": "6000",
+  "other": "6000"
+ },
+ "kind_categories": {
+  "mileage": ["mileage"],
+  "per_diem": ["per_diem"],
+  "receipt": ["travel", "lodging", "taxi", "meals", "entertainment", "fuel", "supplies", "phone", "other"],
+  "card": ["travel", "lodging", "taxi", "meals", "entertainment", "fuel", "supplies", "phone", "other"]
+ },
+ "vehicles": ["car", "motorbike", "bicycle"],
+ "meals": ["breakfast", "lunch", "dinner"],
+ "policy": {
+  "fields": ["currency", "receipt_over", "limits", "mileage", "per_diem", "travel_day_bp", "meal_bp", "finance_over", "late_days"],
+  "rule": "The organisation's own policy, set by the owner or finance and kept with the day it starts; a claim line is checked against the policy in force on the line's day. A line over its category's limit, a missing receipt above the threshold (a lost-receipt note with a reason instead) and a line older than the late days are flagged, never refused, and send the claim to finance. Mileage is metres times the vehicle's rate per kilometre over 1,000; a per-diem day is the destination's daily rate, the first and last travel days at the travel-day share, less the share of each meal provided."
+ },
+ "approvals": {
+  "steps": ["manager", "finance"],
+  "finance_roles": ["owner", "finance"],
+  "finance_when": ["over_amount", "over_limit", "lost_receipt", "late", "card_personal"],
+  "rule": "The manager step is the claimant's manager on the claim's last day or anyone above them; the finance step is the owner or someone with the finance role, needed when the claim's total is over the policy's finance amount or any line is flagged. The same person never takes both steps, and nobody approves a claim they made or prepared. A returned claim goes back to the claimant with a reason and starts again when sent."
+ },
+ "duplicates": {
+  "near_days": 1,
+  "rule": "A receipt is a duplicate when its file fingerprint or the merchant's receipt number has already been claimed in the organisation, by anyone: it is refused. A receipt with the same merchant, amount and currency within the near days of another is held as a possible duplicate until finance releases it with a reason; it is never called fraud and the claim waits only for that line."
+ },
+ "cards": {
+  "match_days": 3,
+  "rule": "A company card line comes from the card's issuer or a card statement file and belongs to its cardholder. It is matched to a claim line of the same amount within the match days; card lines never become money owed to the cardholder. A line marked personal is owed back by the cardholder: it is taken off their next repayment or paid back by them. A card line unexplained after the late days is flagged to the cardholder and their manager."
+ },
+ "allocation": {
+  "to": ["project", "customer"],
+  "whole_bp": 10000,
+  "rule": "Each line may be split across projects and customers in basis points that add up to 10,000; the amount of each part is rounded half away from zero and the last part takes what is left, so the parts always equal the line. A part for a customer may be marked to recharge; recharges are offered to LynkInv as frozen copies and never billed twice."
+ },
+ "states": ["draft", "submitted", "returned", "approved", "posted", "paid"],
+ "repay": {
+  "ways": ["payout", "wages"],
+  "rule": "A payout goes to the claimant through the payment partner as one file per run and counts as paid only on its confirmation; with wages, the amount joins the claimant's next payroll run untaxed and is paid with their net pay."
+ },
+ "accounts": {
+  "tax_reclaim": "1400",
+  "owed_to_staff": "2800",
+  "cards": "2440",
+  "owed_by_staff": "1330",
+  "bank": "1020",
+  "rule": "Accounts of contract/chart-of-accounts.v8.json. Cost lines carry the cost centre and, where allocated, the project and customer; the other lines carry none. Tax is reclaimed only on a receipt that shows it in the organisation's own currency."
+ },
+ "ownership": {
+  "lynkacc": ["expense_claims", "expense_lines", "expense_policies", "card_lines", "expense_receipts"],
+  "rule": "LynkAcc owns these records. LynkHR is the claimant's door, LynkProj and LynkCRM see allocated cost only as frozen copies, and LynkInv receives recharges only as frozen copies."
+ }
+}
