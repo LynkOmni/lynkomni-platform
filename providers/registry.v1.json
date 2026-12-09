@@ -4107,9 +4107,18 @@
   },
   {
    "id": "github-version-tags",
-   "what": "Add the version tags v0.175.0 and v0.176.0 on GitHub (github.com/LynkOmni/lynkomni-platform/releases/new: choose the tag name, pick the merge commit of pull request 298 or 299 as the target, then Publish release), or ask Claude to push them from a session that may push tags",
+   "what": "Add the version tags v0.175.0, v0.176.0 and v0.177.0 on GitHub (github.com/LynkOmni/lynkomni-platform/releases/new: choose the tag name, pick the merge commit of pull request 298, 299 or 300 as the target, then Publish release)",
    "why": "Working standards: every finished piece gets a Git tag; this session's connection to GitHub refuses tag pushes (9 December 2026), so the two tags exist only on Claude's machine",
    "when": "when convenient, before the next release notes",
+   "status": "done",
+   "done_on": "2026-12-09",
+   "done_note": "Owner published the three releases on 9 December 2026; Claude checked that each tag points to its merge commit (bfde82a, f1c3c0f, 1692167) and that v0.177.0 is the latest release."
+  },
+  {
+   "id": "github-version-tag-v0-178-0",
+   "what": "Add the version tag v0.178.0 on GitHub the same way (Releases, Draft a new release, tag v0.178.0, target the merge commit of the LynkHR working records pull request, tick Set as the latest release, Publish release)",
+   "why": "Working standards: every finished piece gets a Git tag; this session's connection to GitHub refuses tag pushes (9 December 2026)",
+   "when": "after the pull request for v0.178.0 is merged",
    "status": "open"
   },
   {

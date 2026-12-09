@@ -19,6 +19,7 @@ import { PROJECT } from "./project.generated.js";
 import { taskMoveOk, taskDoneOk, projectSchedule, lateTasks, atRiskTasks, myWork, workloadFor, timeApproveOk, billableTime, projectMoney, guestSees, sprintStats } from "./project.js";
 import type { ProjectRegister, Task } from "./project.js";
 import { FILES } from "./files.generated.js";
+import { WorkforceView, WORKFORCE_PAGES } from "./workforceview.js";
 import { nextSigners, signRequestState, shareOpen } from "./files.js";
 import type { FilesRegister } from "./files.js";
 
@@ -36,8 +37,9 @@ export interface WorkCtx {
 }
 /** Each service's pages in the register's slots (overview, list, reports, settings). */
 export const WORK_PAGES: Record<WorkService, readonly { id: string; slot: string }[]> = {
-  lynkhr: [{ id: "hr_people", slot: "overview" }, { id: "hr_record", slot: "list" }, { id: "hr_leave", slot: "list" }, { id: "hr_joining", slot: "list" },
-    { id: "hr_reviews", slot: "list" }, { id: "hr_pay", slot: "reports" }, { id: "hr_cases", slot: "list" }, { id: "hr_expiry", slot: "reports" }],
+  lynkhr: [{ id: "hr_people", slot: "overview" }, { id: "hr_org", slot: "list" }, { id: "hr_changes", slot: "list" }, { id: "hr_record", slot: "list" }, { id: "hr_balances", slot: "list" },
+    { id: "hr_leave", slot: "list" }, { id: "hr_hiring", slot: "list" }, { id: "hr_joining", slot: "list" }, { id: "hr_cycles", slot: "list" }, { id: "hr_reviews", slot: "list" },
+    { id: "hr_skills", slot: "reports" }, { id: "hr_pay", slot: "reports" }, { id: "hr_cases", slot: "list" }, { id: "hr_expiry", slot: "reports" }],
   lynkproject: [{ id: "pj_projects", slot: "overview" }, { id: "pj_board", slot: "list" }, { id: "pj_mywork", slot: "list" }, { id: "pj_timeline", slot: "reports" },
     { id: "pj_time", slot: "list" }, { id: "pj_changes", slot: "list" }, { id: "pj_deals", slot: "list" }, { id: "pj_guests", slot: "settings" }],
   lynkfiles: [{ id: "fl_files", slot: "overview" }, { id: "fl_signing", slot: "list" }, { id: "fl_contracts", slot: "list" }, { id: "fl_approvals", slot: "list" }, { id: "fl_requests", slot: "list" }, { id: "fl_sharing", slot: "settings" }],
@@ -71,7 +73,9 @@ export class WorkView {
   sheetState = "open"; billedNote = ""; changes = [{ id: "c1", by: "u2", cost: 50000, days: 3, state: "raised" }];
   signers = ["wk_signer_1", "wk_signer_2"]; signed: string[] = ["wk_signer_1"]; routeStep = 1; routeState = "waiting"; requestStateNow = "asked";
   linkStopped = false;
-  constructor(private c: WorkCtx) {}
+  /** LynkHR's working records (enterprise step 5a): organisation, changes, leave, recruiting, review cycles, skills. */
+  readonly wf: WorkforceView;
+  constructor(private c: WorkCtx) { this.wf = new WorkforceView({ t: c.t, money: c.money, icon: c.icon, today: c.today }); }
 
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private sample(): string { return `<p class="of-sample">${this.c.icon("ui-info")}<span>${wkEsc(this.t("wk_sample_note"))}</span></p>`; }
@@ -90,6 +94,7 @@ export class WorkView {
 
   draw(s: WorkService, page: string): string {
     void s;
+    if ((WORKFORCE_PAGES as readonly string[]).includes(page)) return this.wf.draw(page);
     switch (page) {
       case "hr_people": return this.hrPeople();
       case "hr_record": return this.hrRecord();
@@ -267,6 +272,7 @@ export class WorkView {
 
   /** A button on a work page; returns true when it was one. */
   act(a: string): boolean {
+    if (this.wf.act(a)) return true;
     if (!a.startsWith("wk:")) return false;
     const [, k = "", v = "", w = ""] = a.split(":");
     if (k === "leave") { const q = this.leave.find((x) => x.id === v); if (q && q.state === "asked" && hrMayApprove(q.staff, "LOSTF-1001")) { q.state = w; this.leaveNote = this.t(`wk_leave_${w}_note`); } }
@@ -283,6 +289,7 @@ export class WorkView {
     return true;
   }
   input(key: string, value: string): boolean {
+    if (this.wf.input(key, value)) return true;
     if (key === "wk:viewas") { this.viewAs = value; return true; }
     return key.startsWith("wk:");
   }
