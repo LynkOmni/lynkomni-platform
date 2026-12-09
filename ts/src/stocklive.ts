@@ -85,6 +85,15 @@ export class LiveStock {
     const m = this.moves.find((x) => x.kind === "deliver" && x.ref === ref && x.sku === sku);
     return m ? mulDiv(m.cost, 1000, m.qty) : null;
   }
+  /** Goods sent back to the supplier leave stock at the cost they came in at (the order's price), so the books and the stock agree. */
+  sendBack(o: { sku: string; wh: string; qty: number; unitCost: number; ref: string; day: string }): Res & { cost?: number } {
+    if (this.moves.some((m) => m.kind === "adjust" && m.ref === o.ref && m.sku === o.sku)) return { ok: false, why: "st_why_twice" };
+    if (!stWholeQty(o.qty) || o.qty > this.available(o.sku, o.wh)) return { ok: false, why: "st_why_qty" };
+    const l = this.lvl(o.sku, o.wh), cost = mulDiv(o.qty, o.unitCost, 1000);
+    l.onHand -= o.qty; l.value -= cost;
+    this.moves.push({ id: this.nextId("m"), kind: "adjust", sku: o.sku, wh: o.wh, qty: -o.qty, cost: -cost, ref: o.ref, day: o.day });
+    return { ok: true, cost };
+  }
   /** Goods come back. Good condition goes on hand at the cost it left at (returned to post back); damaged stays off hand. */
   returnIn(o: { sku: string; wh: string; qty: number; unitCost: number; condition: "good" | "damaged"; ref: string; day: string }): Res & { cost?: number } {
     if (this.moves.some((m) => m.kind.startsWith("return") && m.ref === o.ref && m.sku === o.sku)) return { ok: false, why: "st_why_twice" };

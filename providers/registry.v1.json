@@ -188,12 +188,17 @@
    "needed_from_provider": [
     "licensed bank or payment institution partner per country",
     "virtual account or payout API",
-    "reconciliation file format"
+    "reconciliation file format",
+    "ISO 20022 credit transfer (pain.001) intake and payment status reports for supplier payment runs"
    ],
    "placeholders": [
     {
      "file": "core/providers.py",
      "token": "Simulator"
+    },
+    {
+     "file": "ts/src/aplive.ts",
+     "token": "SandboxBankRail"
     }
    ],
    "when_off": {
@@ -4051,6 +4056,13 @@
    "what": "Choose and sign, per country, the identity and business-check partners that verify delivery riders and companies (ID with a live face match, company register, record checks where the law allows). Claude prepares the partner list and the agreement points",
    "why": "Master blueprint 104.8: nobody receives a delivery order until fully verified through a licensed partner; only the owner can sign partners",
    "when": "before build section 7B goes live in a country",
+   "status": "open"
+  },
+  {
+   "id": "github-billing",
+   "what": "Clear the billing issue on the LynkOmni GitHub account (github.com/organizations/LynkOmni/settings/billing): GitHub has locked the account, so no check runs and no pull request can be merged",
+   "why": "Working standards: a change is merged into main only when every check is green; with the account locked, GitHub starts no checks (pull request 298, 8 December 2026)",
+   "when": "now",
    "status": "open"
   },
   {

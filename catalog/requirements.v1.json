@@ -135,7 +135,7 @@
    ],
    "step": 4,
    "text": "A second person approves changes to bank details, tax IDs, payment terms and legal identity",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "MDM-003",
@@ -361,7 +361,7 @@
    ],
    "step": 4,
    "text": "Supplier onboarding with tax and bank validation, terms, risk flags and approval",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "AP-002",
@@ -371,7 +371,7 @@
    "doors": [
     "lynkstock"
    ],
-   "step": 4,
+   "step": 11,
    "text": "Bills by hand, e-invoice, file import and photo reading with a person confirming",
    "status": "partial",
    "evidence": {
@@ -389,7 +389,7 @@
    ],
    "step": 4,
    "text": "Three-way match with tolerances, partial receipts, variances and an exception queue",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "AP-004",
@@ -401,7 +401,7 @@
    ],
    "step": 4,
    "text": "Duplicate detection by supplier, invoice number, date, currency, amount, file and near matches",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "AP-005",
@@ -409,9 +409,13 @@
    "section": "7.1",
    "home": "lynkacc",
    "doors": [],
-   "step": 4,
+   "step": 10,
    "text": "Credit and debit notes, prepayments, retainage, recurring bills, multi-entity, payment runs",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/aplive.ts",
+    "marker": "prepay(o: { supplier: string; amount: number; ref: string }, by: string)"
+   }
   },
   {
    "id": "AP-006",
@@ -421,7 +425,7 @@
    "doors": [],
    "step": 4,
    "text": "Payment approval, bank files through the provider, status, remittance and reconciliation",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "AP-007",
@@ -433,7 +437,7 @@
    ],
    "step": 4,
    "text": "Supplier ageing, cash needs, held bills and AP-to-GL reconciliation",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "AR-001",
@@ -878,7 +882,7 @@
    ],
    "step": 4,
    "text": "Purchase orders, confirmations, goods receipt, service entry and returns; nothing bypasses budget or approval",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "PRC-005",
@@ -1994,8 +1998,36 @@
     "MDM-002",
     "AP-006",
     "AP-007",
-    "AP-001",
-    "AP-002",
+    "AP-001"
+   ],
+   "status": "passed",
+   "report": "ts/test/johnny_erp02.test.ts; project doc claude/lynkomni-erp02-test.md"
+  },
+  {
+   "id": "ERP-02B",
+   "title": "Supplier e-invoices and photographed bills",
+   "does": "Contoso's bill arrives as an e-invoice through the e-invoice network and another as a photo of paper; each is read into a draft bill that a person checks and confirms before it goes through the duplicate check and the three-way match",
+   "products": [
+    "lynkacc"
+   ],
+   "passes": "Nothing posts before a person confirms; a duplicate e-invoice is refused; the read figures equal the document's",
+   "step": 11,
+   "proves": [
+    "AP-002"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "ERP-02C",
+   "title": "Payment runs across several companies",
+   "does": "One payment run pays approved bills of two companies in the group, each from its own bank account and its own books, with one bank file per company",
+   "products": [
+    "lynkacc"
+   ],
+   "passes": "Each company's payables agree with its own books; no bill is paid from another company's account",
+   "step": 10,
+   "proves": [
     "AP-005"
    ],
    "status": "due",

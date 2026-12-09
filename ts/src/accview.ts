@@ -5,6 +5,7 @@
  *  floats. Pages return HTML strings; the host binds data-act (of:acc:...) and data-in (of:acc:...). */
 import { LiveBooks, ACC_ADJ, ACC_ASSET_METHODS, ACC_ASSET_CONDITIONS, ACC_BANK_KINDS, ACC_IMPAIR_BASES, ACC_PARTY_ACCOUNTS, ACC_PAY_WAYS, ACC_RISKS, ACC_STAGES, sampleBooks } from "./acclive.js";
 import type { Adj, BankLine, InvInfo, Person, Result, Way } from "./acclive.js";
+import type { LiveAP } from "./aplive.js";
 import { GL } from "./gl.generated.js";
 import { fileHash, rowsHash } from "./glbank.js";
 import { glDecimals } from "./glcore.js";
@@ -230,10 +231,11 @@ export class AccView {
     else if (k === "expense") body = date + acct(["expense"]) + amount() + tax + this.select("aclWay", "way", "acl_f_way", this.ways(false)) + ref;
     else if (k === "bill") {
       const sup = (this.f["supplier"] ?? "").trim(), terms = this.f["terms"] || String(this.books.supplierTerms(sup)), d = this.f["date"] ?? "", due = /^\d{4}-\d{2}-\d{2}$/.test(d) && /^\d+$/.test(terms) ? dueAfter(d, Number(terms)) : "";
-      const list = `<datalist id="aclSuppliers">${this.books.suppliers.map((x) => `<option value="${aclEsc(x.name)}"></option>`).join("")}</datalist>`;
+      const A = this.ap(), names = A ? A.sups.suppliers.filter((x) => x.state === "approved").map((x) => x.name) : this.books.suppliers.map((x) => x.name);
+      const list = `<datalist id="aclSuppliers">${names.map((x) => `<option value="${aclEsc(x)}"></option>`).join("")}</datalist>`;
       body = this.field("aclSupplier", "supplier", "acl_f_supplier", "text", "of_hint_supplier").replace('autocomplete="off"', 'autocomplete="off" list="aclSuppliers"') + list + this.field("aclNumber", "number", "acl_f_invoice_no", "text", "of_hint_invoice") + date
         + this.field("aclTerms", "terms", "acl_f_terms", "numeric", "of_hint_qty") + `<p class="note">${aclEsc(due ? this.t("acl_due_from_terms", { date: due, n: terms }) : this.t("acl_due_how"))}${sup && terms !== String(this.books.supplierTerms(sup)) ? ` ${aclEsc(this.t("acl_flag_terms", { n: this.books.supplierTerms(sup) }))}` : ""}</p>`
-        + acct(["expense", "asset"]) + amount("acl_f_amount_or_lines") + tax + `<h3>${aclEsc(this.t("acl_bill_lines"))}</h3><p class="note">${aclEsc(this.t("acl_bill_lines_how"))}</p>${this.billGrid().html(this.c.t, aclEsc, "of:acc:grid")}`;
+        + acct(["expense", "asset"]) + amount("acl_f_amount_or_lines") + tax + (A ? this.field("aclRetention", "retention", "bu_retention", "decimal", "of_hint_percent") : "") + `<h3>${aclEsc(this.t("acl_bill_lines"))}</h3><p class="note">${aclEsc(this.t("acl_bill_lines_how"))}</p>${this.billGrid().html(this.c.t, aclEsc, "of:acc:grid")}`;
     }
     else if (k === "claim") body = date + acct(["expense"]) + amount("acl_f_amount_plain") + this.field("aclWhat", "what", "acl_f_what", "text", "of_hint_reason");
     else if (k === "owner_in" || k === "drawings") body = date + amount("acl_f_amount_plain") + this.select("aclWay", "way", "acl_f_way", this.ways(false));
@@ -436,7 +438,7 @@ export class AccView {
       const acts: string[] = [];
       if (a && a.ok && (b.state !== "part_approved" || b.hold) && b.state !== "held") acts.push(why ? `<span class="of-why">${aclEsc(this.t(why))}</span>` : `<button class="primary" data-act="of:acc:approvebill:${b.id}">${aclEsc(this.t(a.held ? "acl_approve_part" : "of_do_approve", { amount: this.c.money(a.ok) }))}</button>`);
       if (b.hold && boss && b.by !== this.who && ["held", "part_approved"].includes(b.state)) acts.push(`<button class="secondary" data-act="of:acc:releasebill:${b.id}">${aclEsc(this.t("acl_release"))}</button>`);
-      if (["approved", "part_approved"].includes(b.state) && L.billOwed(b) > 0) acts.push(`<button class="secondary" data-act="of:acc:paybill:${b.id}">${aclEsc(this.t("acl_pay_from_bank"))}</button>`);
+      if (["approved", "part_approved"].includes(b.state) && L.billOwed(b) > 0) acts.push(this.ap()?.metaOf(b.id) ? `<button class="secondary" data-act="of:acc:go:ap_paying">${aclEsc(this.t("of_page_ap_paying"))}</button>` : `<button class="secondary" data-act="of:acc:paybill:${b.id}">${aclEsc(this.t("acl_pay_from_bank"))}</button>`);
       if (!["paid", "void", "rejected", "scheduled"].includes(b.state)) acts.push(`<button class="link" data-act="of:acc:holdopen:${b.id}">${aclEsc(this.t("acl_hold_dispute"))}</button>`);
       const holdForm = this.holdFor === b.id ? `<div class="acl-form">${this.select("aclHoldReason", "holdreason", "acl_f_reason", reasons.map((r) => [r, this.t(`acl_hold_${r}`)] as [string, string]))}${this.field("aclHoldNote", "holdnote", "acl_f_note", "text", "of_hint_reason")}</div>
         <div class="acl-acts"><button class="secondary" data-act="of:acc:holdbill:${b.id}:hold">${aclEsc(this.t("acl_hold"))}</button><button class="secondary" data-act="of:acc:holdbill:${b.id}:reject">${aclEsc(this.t("acl_reject"))}</button><button class="secondary" data-act="of:acc:holdbill:${b.id}:void">${aclEsc(this.t("acl_void"))}</button></div>` : "";
@@ -448,11 +450,11 @@ export class AccView {
     const run = L.runs.filter((r) => r.state !== "paid").map((r) => `<li>${this.c.chip(r.state === "approved" ? "accepted" : "queued")}<span>${aclEsc(this.t("acl_run_line", { n: r.bills.length, date: r.dueBy }))}</span><span class="of-num">${m(r.total)}</span><span>${aclEsc(this.t("acl_prepared_by", { who: this.nameOf(r.by) }))}</span>
       ${r.state === "prepared" ? (r.by === this.who ? `<span class="of-why">${aclEsc(this.t("acl_why_own"))}</span>` : `<button class="primary" data-act="of:acc:runok:${r.id}">${aclEsc(this.t("of_do_approve"))}</button>`) : `<button class="secondary" data-act="of:acc:runpaid:${r.id}">${aclEsc(this.t("acl_run_bank_confirmed"))}</button>`}</li>`).join("");
     const due = this.f["rundue"] || this.c.today, cand = bs.filter((b) => ["approved", "part_approved"].includes(b.state) && b.due <= due && L.billOwed(b) > 0);
-    const runHtml = `<h2>${aclEsc(this.t("acl_run"))}</h2><p class="note">${aclEsc(this.t("acl_run_how"))}</p><div class="acl-form">${this.field("aclRunDue", "rundue", "acl_f_due_by", "numeric", "of_hint_date")}</div>
+    const runHtml = this.ap() ? `<h2>${aclEsc(this.t("acl_run"))}</h2><p class="note">${aclEsc(this.t("bu_run_rule"))}</p><div class="acl-acts"><button class="secondary" data-act="of:acc:go:ap_paying">${aclEsc(this.t("of_page_ap_paying"))}</button></div>` : `<h2>${aclEsc(this.t("acl_run"))}</h2><p class="note">${aclEsc(this.t("acl_run_how"))}</p><div class="acl-form">${this.field("aclRunDue", "rundue", "acl_f_due_by", "numeric", "of_hint_date")}</div>
       <p class="note">${aclEsc(this.t("acl_run_would", { n: cand.length, amount: this.c.money(cand.reduce((s, b) => s + L.billOwed(b), 0)) }))}</p><div class="acl-acts"><button class="secondary" data-act="of:acc:runpropose"${cand.length ? "" : ' disabled data-why="acl_why_nothing_due"'}>${aclEsc(this.t("acl_run_propose"))}</button></div>${run ? `<ul class="rows">${run}</ul>` : ""}`;
     const heldTotal = bs.filter((b) => b.hold && !["void", "rejected"].includes(b.state)).reduce((s, b) => s + b.hold!.amount, 0);
     const sum = this.table([["acl_bills_owed", L.balance("2000")], ["acl_bills_held", heldTotal], ["acl_bills_grni", L.balance("2010")]]);
-    const sup = `<details><summary>${aclEsc(this.t("acl_suppliers"))}</summary><p class="note">${aclEsc(this.t("acl_suppliers_how", { n: L.standardTerms }))}</p>${L.suppliers.length ? `<ul class="rows">${L.suppliers.map((x) => `<li><span>${aclEsc(x.name)}</span><span>${aclEsc(this.t("acl_terms_days", { n: x.terms }))}</span></li>`).join("")}</ul>` : ""}
+    const sup = this.ap() ? `<div class="acl-acts"><button class="link" data-act="of:acc:go:ap_suppliers">${aclEsc(this.t("of_page_ap_suppliers"))}</button><button class="link" data-act="of:acc:go:st_buying">${aclEsc(this.t("of_page_st_buying"))}</button></div>` : `<details><summary>${aclEsc(this.t("acl_suppliers"))}</summary><p class="note">${aclEsc(this.t("acl_suppliers_how", { n: L.standardTerms }))}</p>${L.suppliers.length ? `<ul class="rows">${L.suppliers.map((x) => `<li><span>${aclEsc(x.name)}</span><span>${aclEsc(this.t("acl_terms_days", { n: x.terms }))}</span></li>`).join("")}</ul>` : ""}
       <div class="acl-form">${this.field("aclSupName", "supname", "acl_f_supplier", "text", "of_hint_supplier")}${this.field("aclSupTerms", "supterms", "acl_f_terms", "numeric", "of_hint_qty")}</div><div class="acl-acts"><button class="secondary" data-act="of:acc:addsupplier">${aclEsc(this.t("acl_save"))}</button></div>
       <div class="acl-form">${this.field("aclTol", "tolerance", "acl_f_tolerance", "decimal", "of_hint_percent")}</div><div class="acl-acts"><button class="secondary" data-act="of:acc:tolerance"${owner ? "" : ' disabled data-why="acl_why_owner_only"'}>${aclEsc(this.t("acl_save"))}</button></div></details>`;
     const po = this.gridX("po", [{ key: "number", label: "acl_f_po", kind: "text", hint: "acl_hint_po" }, { key: "supplier", label: "acl_f_supplier", kind: "text", hint: "of_hint_supplier" }, { key: "item", label: "acl_f_item", kind: "text", hint: "of_hint_item" }, { key: "qty", label: "acl_f_qty", kind: "amount", hint: "of_hint_qty" }, { key: "price", label: "acl_f_unit_price", kind: "amount", hint: "of_hint_price" }], {});
@@ -466,6 +468,9 @@ export class AccView {
       <div class="acl-acts"><button class="secondary" data-act="of:acc:new:bill">${aclEsc(this.t("acl_k_bill"))}</button></div><p class="note">${aclEsc(this.t("acl_bill_rule"))}</p>${runHtml}${orders}${sup}${bs.length ? this.outRow("acc_bills") : ""}`;
   }
   billView: "open" | "held" | "all" = "open"; holdFor = "";
+  /** Paying suppliers (ts/src/aplive.ts) once the business keeps a supplier list: bills then go in through its checks (approved supplier,
+   *  duplicates, retention) and are paid only in payment runs through the payment partner (page ap_paying). */
+  ap: () => LiveAP | null = () => null;
   /** Saves the typed or pasted purchase order lines or goods received; a row with a problem stays with its reason. */
   private saveStock(orders: boolean): void {
     const g = this.grids[orders ? "po" : "grn"]; if (!g) return;
@@ -1129,6 +1134,7 @@ export class AccView {
     if (k === "sample") { this.books = sampleBooks(this.team, this.c.taxBp()); this.sampleOn = true; this.note = null; }
     else if (k === "fresh") { this.books = new LiveBooks(this.team); this.sampleOn = false; this.note = null; }
     else if (k === "kind") { this.kind = (ACC_KINDS as readonly string[]).includes(v) ? v as Kind : "sale"; this.note = null; }
+    else if (k === "go") this.jump = v;
     else if (k === "new") { this.kind = (ACC_KINDS as readonly string[]).includes(v) ? v as Kind : "sale"; this.note = null; this.jump = "acc_record"; }
     else if (k === "grid") { const g = this.grids[v] ?? (v === "bl" ? this.gridOf("bl") : v === "na" ? this.gridOf("na") : this.gridOf("jl")), n = g.act(a.split(":").slice(3).join(":")); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; }
     else if (k === "out") { const kind = w as OutputKind; if ((OUTPUT_KINDS as readonly string[]).includes(kind)) { deliverOutput(this.docFor(v), kind); this.note = kind === "pdf" ? { ok: true, text: this.t("of_out_pdf_how") } : null; } }
@@ -1168,7 +1174,7 @@ export class AccView {
     else if (k === "fileuse") this.useFile();
     else if (k === "filedrop") { this.file = null; this.note = null; }
     else if (k === "monthfirst") this.monthFirst = !this.monthFirst;
-    else if (k === "approvebill") this.said(L.approveBill(v, who), "acl_ok_approved");
+    else if (k === "approvebill") { const A = this.ap(); this.said(A?.metaOf(v) ? A.approveBill(v, who) as Result : L.approveBill(v, who), "acl_ok_approved"); }
     else if (k === "releasebill") this.said(L.releaseBill(v, who), "acl_ok_released");
     else if (k === "holdopen") { this.holdFor = this.holdFor === v ? "" : v; this.note = null; }
     else if (k === "holdbill") { const r = L.holdBill(v, w as "hold" | "reject" | "void", this.f["holdreason"] || "other", this.f["holdnote"] ?? "", who); this.said(r, "acl_ok_held"); if (r.ok) { this.holdFor = ""; this.f["holdnote"] = ""; } }
@@ -1281,6 +1287,7 @@ export class AccView {
         const rows = this.billGrid().filled(), lines = rows.map((x) => ({ item: x["item"] ?? "", po: x["po"] ?? "", qty: this.qty(x["qty"]) ?? -1, price: this.minor(x["price"]) ?? -1, account: x["account"] ?? f["account"] ?? "6000" }));
         const terms = (f["terms"] ?? "").trim() ? Number.parseInt(f["terms"]!, 10) : undefined;
         r = (!rows.length && !money(n)) || bp < 0 || (terms !== undefined && Number.isNaN(terms)) ? { ok: false, why: "acl_why_amount", id: null }
+          : this.ap() ? this.ap()!.enterBill({ date: f["date"] ?? "", ...(f["due"] ? { due: f["due"] } : {}), supplier: f["supplier"] ?? "", number: f["number"] ?? "", account: f["account"] ?? "", ...(money(n) ? { net: n } : {}), taxBp: bp, ...(rows.length ? { lines } : {}), retentionBp: (f["retention"] ?? "").trim() ? parseAmount(f["retention"]!, 2) ?? -1 : 0 }, by) as Result
           : L.enterBill({ date: f["date"] ?? "", ...(f["due"] ? { due: f["due"] } : {}), supplier: f["supplier"] ?? "", number: f["number"] ?? "", account: f["account"] ?? "", ...(money(n) ? { net: n } : {}), taxBp: bp, by, lines, ...(terms !== undefined ? { terms } : {}) });
         if (r.ok) this.billGrid().reset(1);
         break;

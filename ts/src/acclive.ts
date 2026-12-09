@@ -1,7 +1,7 @@
 /** LynkAcc's working books (owner rule 2026-12-02: every service takes in real data, processes it by its rules and delivers real
  *  results). One business's books as they are kept in the browser and on devices: every number on a LynkAcc screen comes from the
  *  entries made here, never from typed figures. Each action checks its input, applies the rules of catalog/books.v1.json through
- *  books.ts, posts a balanced journal on the chart of contract/chart-of-accounts.v4.json and writes a line in the trail (what came
+ *  books.ts, posts a balanced journal on the chart of contract/chart-of-accounts.v5.json and writes a line in the trail (what came
  *  in, which rule acted, what was posted). The cloud service services/accounting.py applies the same rules to the same events.
  *  Rules kept: money is aclWhole minor units; a journal must balance and name real accounts; nothing posts on or before the lock
  *  date; the person who enters a bill, claim, journal or lock date never approves it and the approver's role must be allowed for
@@ -532,18 +532,110 @@ export class LiveBooks {
     return aclYes(o.number);
   }
   /** Goods received against an order: stock comes in at the order's price and is owed until the bill arrives (2010). */
-  addReceipt(o: { number: string; order: string; item: string; qty: number; date: string; by: string }): Result {
+  addReceipt(o: { number: string; order: string; item: string; qty: number; date: string; by: string; account?: string }): Result {
     const ol = this.orders.find((x) => x.number === o.order.trim() && x.item === o.item.trim());
     if (!o.number.trim() || !ol) return aclNo("acl_why_not_ordered");
     if (!aclWhole(o.qty) || o.qty <= 0) return aclNo("acl_why_amount");
     if (!aclDateOk(o.date)) return aclNo("acl_why_date");
     if (this.goodsIn.some((x) => x.number === o.number.trim() && x.item === o.item.trim())) return aclNo("acl_why_duplicate");
     const value = Math.round(o.qty * ol.price / 1000);
-    const r = value ? this.post("received", o.date, o.number.trim(), [["1200", value, 0], ["2010", 0, value]], o.by) : aclYes("");
+    const acct = o.account ?? "1200";                                                 // goods to stock; a service entry to its own cost account
+    if (!this.isAccount(acct)) return aclNo("acl_why_account");
+    const r = value ? this.post("received", o.date, o.number.trim(), [[acct, value, 0], ["2010", 0, value]], o.by) : aclYes("");
     this.goodsIn.push({ number: o.number.trim(), order: ol.number, item: ol.item, qty: o.qty, date: o.date, entry: r.ok ? r.id : null });
     this.step("acl_t_received_goods", { number: o.number.trim(), amount: value }, true, r.ok ? r.id : null);
     return r.ok ? aclYes(o.number) : r;
   }
+  /** Goods sent back to the supplier before their bill: what was owed for them (2010) goes, at the order's price, and they leave stock
+   *  (or the cost account a service entry used). Never more than came in on that order line less what went back before. */
+  returnReceipt(o: { number: string; order: string; item: string; qty: number; date: string; by: string; account?: string }): Result {
+    const ol = this.orders.find((x) => x.number === o.order.trim() && x.item === o.item.trim());
+    if (!o.number.trim() || !ol) return aclNo("acl_why_not_ordered");
+    if (!aclWhole(o.qty) || o.qty <= 0) return aclNo("acl_why_amount");
+    if (!aclDateOk(o.date)) return aclNo("acl_why_date");
+    const inNow = this.goodsIn.filter((x) => x.order === ol.number && x.item === ol.item).reduce((s2, x) => s2 + x.qty, 0);
+    if (o.qty > inNow) return aclNo("pr_why_more_than_received");
+    if (this.goodsIn.some((x) => x.number === o.number.trim() && x.item === o.item.trim())) return aclNo("acl_why_duplicate");
+    const value = Math.round(o.qty * ol.price / 1000), acct = o.account ?? "1200";
+    const r = value ? this.post("goods_returned", o.date, o.number.trim(), [["2010", value, 0], [acct, 0, value]], o.by) : aclYes("");
+    if (!r.ok) return r;
+    this.goodsIn.push({ number: o.number.trim(), order: ol.number, item: ol.item, qty: -o.qty, date: o.date, entry: r.id });
+    this.step("acl_t_goods_returned", { number: o.number.trim(), amount: value }, true, r.id);
+    return aclYes(o.number);
+  }
+
+  // ---- what the supplier engine posts (enterprise step 4a; ts/src/aplive.ts LiveAP, catalog/p2p.v1.json) -------------------------
+  /** A supplier's credit note (lowers what is owed on the bill it names) or debit note (owed like a bill), approved by someone else. */
+  supplierNote(o: { kind: "credit" | "debit"; supplier: string; number: string; bill: string; account: string; net: number; taxBp: number; date: string; by: string; approvedBy: string }): Result {
+    const bad = this.amountProblem(o.net) ?? (o.supplier.trim() ? null : "acl_why_supplier") ?? (o.number.trim() ? null : "acl_why_invoice_no") ?? (this.isAccount(o.account) ? null : "acl_why_account");
+    if (bad) return this.fail("acl_t_supplier_note", bad);
+    if (o.by === o.approvedBy) return this.fail("acl_t_supplier_note", "acl_why_own");
+    const tax = taxOf(o.net, o.taxBp), total = o.net + tax, sup = o.supplier.trim();
+    let r: Result;
+    if (o.kind === "credit") {
+      const it = this.findItem("2000", sup, o.bill);
+      if (!it) return this.fail("acl_t_supplier_note", "acl_why_no_invoice");
+      if (total > it.open) return this.fail("acl_t_supplier_note", "acl_why_more_than_open");
+      r = this.post("supplier_credit", o.date, `${sup} ${o.number.trim()}`, [["2000", total, 0], [o.account, 0, o.net], ...(tax ? [["1400", 0, tax] as Line] : [])], o.by, o.approvedBy, null, sup, "", [], { alloc: [{ item: it.item, amount: total }] });
+    } else {
+      const due = dueAfter(o.date, this.supplierTerms(sup)), lines: Line[] = [[o.account, o.net, 0], ...(tax ? [["1400", tax, 0] as Line] : []), ["2000", 0, total]];
+      r = this.post("supplier_debit", o.date, `${sup} ${o.number.trim()}`, lines, o.by, o.approvedBy, null, sup, due, [], { inv: lines.map(([a]) => a === "2000" ? { no: o.number.trim(), date: o.date, due } : null) });
+    }
+    this.step(r.ok ? "acl_t_supplier_note" : "acl_t_refused", { supplier: sup, number: o.number.trim(), amount: total, why: r.why ?? "" }, r.ok, r.ok ? r.id : null);
+    return r;
+  }
+  /** Money paid to a supplier before their bill (only when the payment partner confirms it): it waits in 1320. */
+  prepaySupplier(o: { supplier: string; amount: number; date: string; ref: string; by: string; approvedBy: string }): Result {
+    const bad = this.amountProblem(o.amount) ?? (o.supplier.trim() ? null : "acl_why_supplier");
+    if (bad) return this.fail("acl_t_prepaid", bad);
+    const r = this.post("supplier_prepaid", o.date, o.ref, [["1320", o.amount, 0], ["1020", 0, o.amount]], o.by, o.approvedBy, null, o.supplier.trim());
+    this.step(r.ok ? "acl_t_prepaid" : "acl_t_refused", { supplier: o.supplier.trim(), amount: o.amount, why: r.why ?? "" }, r.ok, r.ok ? r.id : null);
+    return r;
+  }
+  /** What a supplier was paid in advance, still waiting to be used by their bills. */
+  prepaidTo = (supplier: string): number => this.entries.filter((e) => !e.reversedBy && e.party === supplier.trim()).reduce((s2, e) => s2 + e.lines.filter(([a]) => a === "1320").reduce((t, [, d, c]) => t + d - c, 0), 0);
+  /** Uses money paid in advance against a bill it was paid for. */
+  usePrepayment(o: { supplier: string; bill: string; amount: number; date: string; by: string }): Result {
+    const sup = o.supplier.trim(), it = this.findItem("2000", sup, o.bill);
+    if (!it) return this.fail("acl_t_prepay_used", "acl_why_no_invoice");
+    if (!aclWhole(o.amount) || o.amount <= 0 || o.amount > it.open || o.amount > this.prepaidTo(sup)) return this.fail("acl_t_prepay_used", "acl_why_more_than_open");
+    const r = this.post("prepay_used", o.date, `${sup} ${o.bill}`, [["2000", o.amount, 0], ["1320", 0, o.amount]], o.by, null, null, sup, "", [], { alloc: [{ item: it.item, amount: o.amount }] });
+    this.step(r.ok ? "acl_t_prepay_used" : "acl_t_refused", { supplier: sup, number: o.bill, amount: o.amount, why: r.why ?? "" }, r.ok, r.ok ? r.id : null);
+    return r;
+  }
+  /** Holds back part of an approved bill (retention) in 2020 until the work is accepted. */
+  holdRetention(o: { supplier: string; bill: string; amount: number; date: string; by: string }): Result {
+    const sup = o.supplier.trim(), it = this.findItem("2000", sup, o.bill);
+    if (!it) return this.fail("acl_t_retention_held", "acl_why_no_invoice");
+    if (!aclWhole(o.amount) || o.amount <= 0 || o.amount > it.open) return this.fail("acl_t_retention_held", "acl_why_more_than_open");
+    const r = this.post("retention_held", o.date, `${sup} ${o.bill}`, [["2000", o.amount, 0], ["2020", 0, o.amount]], o.by, null, null, sup, "", [], { alloc: [{ item: it.item, amount: o.amount }] });
+    this.step(r.ok ? "acl_t_retention_held" : "acl_t_refused", { supplier: sup, number: o.bill, amount: o.amount, why: r.why ?? "" }, r.ok, r.ok ? r.id : null);
+    return r;
+  }
+  /** Releases held-back money for payment once the work is accepted (a person other than the one who held it back). */
+  releaseRetention(o: { supplier: string; bill: string; amount: number; date: string; by: string; approvedBy: string }): Result {
+    const sup = o.supplier.trim();
+    if (o.by === o.approvedBy) return this.fail("acl_t_retention_released", "acl_why_own");
+    const held = this.entries.filter((e) => !e.reversedBy && e.party === sup && e.ref === `${sup} ${o.bill}`).reduce((s2, e) => s2 + e.lines.filter(([a]) => a === "2020").reduce((t, [, d, c]) => t + c - d, 0), 0);
+    if (!aclWhole(o.amount) || o.amount <= 0 || o.amount > held) return this.fail("acl_t_retention_released", "acl_why_more_than_open");
+    const no = `${o.bill}/R`, lines: Line[] = [["2020", o.amount, 0], ["2000", 0, o.amount]];
+    const r = this.post("retention_released", o.date, `${sup} ${o.bill}`, lines, o.by, o.approvedBy, null, sup, o.date, [], { inv: lines.map(([a]) => a === "2000" ? { no, date: o.date, due: o.date } : null) });
+    this.step(r.ok ? "acl_t_retention_released" : "acl_t_refused", { supplier: sup, number: o.bill, amount: o.amount, why: r.why ?? "" }, r.ok, r.ok ? r.id : null);
+    return r;
+  }
+  /** A payment the payment partner has confirmed: it settles the named bills (then the oldest) on the supplier's account. */
+  paySupplier(o: { supplier: string; amount: number; date: string; ref: string; by: string; approvedBy: string; bills: string[] }): Result {
+    const sup = o.supplier.trim(), bad = this.amountProblem(o.amount);
+    if (bad) return this.fail("acl_t_supplier_paid", bad);
+    const r = this.post("bill_paid", o.date, o.ref, [["2000", o.amount, 0], ["1020", 0, o.amount]], o.by, o.approvedBy, null, sup, "", [], { alloc: this.allocate("2000", sup, o.amount, o.bills, o.date) });
+    if (r.ok) {
+      let left = o.amount;
+      for (const no of o.bills) { const b = this.bills.find((x) => x.supplier.toLowerCase() === sup.toLowerCase() && x.number === no); if (!b || left <= 0) continue; const n = Math.min(left, this.billOwed(b)); b.paid += n; left -= n; if (b.paid >= b.approved + taxOf(b.approved, b.taxBp) && b.state !== "part_approved") b.state = "paid"; }
+    }
+    this.step(r.ok ? "acl_t_supplier_paid" : "acl_t_refused", { supplier: sup, amount: o.amount, why: r.why ?? "" }, r.ok, r.ok ? r.id : null);
+    return r;
+  }
+
   /** A staff member's expense claim: approved by someone else, owed to them, then repaid. */
   claim(o: { date: string; account: string; amount: number; what: string; by: string }): Result {
     const bad = this.amountProblem(o.amount) ?? (o.what.trim() ? null : "acl_why_what") ?? (this.isAccount(o.account) && this.typeOf(o.account) === "expense" ? null : "acl_why_account");
