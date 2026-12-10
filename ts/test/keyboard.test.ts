@@ -19,7 +19,7 @@ test("an Amharic consonant takes the vowel form of the key after it", () => {
 test("each typing field gets its own keyboard: letters, email, number or phone", () => {
   for (const c of V.kind) assert.equal(kbKindOf(c.type, c.mode), c.kind, `${c.type} ${c.mode}`);
 });
-test("every one of the 38 languages has its keyboard", () => {
+test("every one of the 51 language packs (50 languages, Serbian in two scripts) has its keyboard", () => {
   for (const lang of Object.keys(KEYBOARDS.languages)) assert.ok(kbLayout(lang).length >= 3, lang);
-  assert.equal(Object.keys(KEYBOARDS.languages).length, 38);
+  assert.equal(Object.keys(KEYBOARDS.languages).length, 51);
 });

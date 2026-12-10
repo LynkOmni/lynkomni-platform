@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ro",
+ "native": "Română",
+ "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "texts": {
+  "k_answer": "Spune-ți părerea",
+  "k_answer_sub": "Sondaj",
+  "k_attend": "Intrare sau ieșire",
+  "k_attend_sub": "Prezență",
+  "k_camera": "Camera funcționează",
+  "k_choose": "Alege ce îți trebuie.",
+  "k_home": "Ia-o de la capăt",
+  "k_place": "Loc exemplu",
+  "k_reader": "Cititor de amprente conectat",
+  "k_ticket": "Ia un bon",
+  "k_ticket_sub": "Coadă",
+  "k_welcome": "Bun venit",
+  "title": "LynkKiosk"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "be",
+ "native": "Беларуская",
+ "source_sha256": "b11bcb54aa7cb09028a9c6a049ade3e385c02bde19f853c37cfc40987b1bef87",
+ "texts": {
+  "qp_offline": "Няма інтэрнэту. Ваша месца ў чарзе захоўваецца; старонка абновіцца, калі інтэрнэт вернецца.",
+  "qp_place": "Прыкладнае месца",
+  "qp_tab_public": "Чарга зараз",
+  "qp_tab_ticket": "Мой талон",
+  "title": "LynkQueue на вашым тэлефоне"
+ }
+}

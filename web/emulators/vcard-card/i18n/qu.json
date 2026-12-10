@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "141138e429e2b5cb9211d87050704603937403679870373b5268b0d257b1b751",
+ "texts": {
+  "title": "LynkVCard cheqaq tarjeta hina",
+  "vc_failed": "Yanapaq mana chaskirqanchu. Mana imapas cobrakurqanchu.",
+  "vc_my_card": "Tarjetay",
+  "vc_sample_note": "Rikuchina tarjeta: yupay, suti, p'unchawkunapas mana hayk'aqpas llamk'anqachu.",
+  "vc_twelve": "Chunka iskayniyuq tarjetakuna"
+ }
+}

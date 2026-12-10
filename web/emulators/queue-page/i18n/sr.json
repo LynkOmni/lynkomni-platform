@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sr",
+ "native": "Српски",
+ "source_sha256": "b11bcb54aa7cb09028a9c6a049ade3e385c02bde19f853c37cfc40987b1bef87",
+ "texts": {
+  "qp_offline": "Нема интернета. Ваше место у реду остаје; страница се освежи кад се интернет врати.",
+  "qp_place": "Пример места",
+  "qp_tab_public": "Ред сада",
+  "qp_tab_ticket": "Мој листић",
+  "title": "LynkQueue на вашем телефону"
+ }
+}

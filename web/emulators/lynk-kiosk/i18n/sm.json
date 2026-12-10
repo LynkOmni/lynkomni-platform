@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "texts": {
+  "k_answer": "Faʻaali lou manatu",
+  "k_answer_sub": "Suʻesuʻega",
+  "k_attend": "Ulufale pe alu ese",
+  "k_attend_sub": "Auai",
+  "k_camera": "O loʻo galue le meapueata",
+  "k_choose": "Filifili le mea e te manaʻomia.",
+  "k_home": "Toe amata",
+  "k_place": "Nofoaga faʻataʻitaʻi",
+  "k_reader": "Ua fesoʻotaʻi le masini faitau tamatamailima",
+  "k_ticket": "Ave se pepa",
+  "k_ticket_sub": "Laina",
+  "k_welcome": "Afio mai",
+  "title": "LynkKiosk"
+ }
+}

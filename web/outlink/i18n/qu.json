@@ -1,0 +1,20 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "Qatiy",
+  "ol_going": "Kayman richkanki",
+  "ol_leaving": "LynkOmni nisqamanta lluqsichkanki",
+  "ol_lookalike": "Kay tiyanaqa mana LynkOmnichu. Ama hayk'aqpas chaypi pakasqa simiykita, PIN nisqaykita, codigoykikunatapas qillqaychu.",
+  "ol_lookalike_title": "Kay web kitiqa LynkOmni hinalla rikch'akun",
+  "ol_new_tab": "(musuq pestañapi kicharikun)",
+  "ol_not_ours": "LynkOmniqa mana kay web kitimanta nitaq mañasqanmantapas cuentata qunchu.",
+  "ol_on_phone": "Kayta kikiyki telefonoykipi kichay: codigota qhawarichiy utaq tiyanata qillqay.",
+  "ol_qr_label": "{site} nisqapaq QR codigo",
+  "ol_stay": "Qhipakuy"
+ }
+}

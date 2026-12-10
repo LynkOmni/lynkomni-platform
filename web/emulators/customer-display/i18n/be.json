@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "be",
+ "native": "Беларуская",
+ "source_sha256": "179dce659afa94c830a64d5faa580f37276aab4a52c951d0a1bdbbfb581944f0",
+ "texts": {
+  "ppl_after_payment": "Ацэнка пасля аплаты",
+  "ppl_off": "Выкл.",
+  "ppl_on": "Укл.",
+  "ppl_rate_1": "Вельмі дрэнна",
+  "ppl_rate_2": "Дрэнна",
+  "ppl_rate_3": "Нармальна",
+  "ppl_rate_4": "Добра",
+  "ppl_rate_5": "Вельмі добра",
+  "ppl_rate_title": "Як прайшоў ваш візіт сёння?",
+  "ppl_rate_us": "Ацаніце нас",
+  "ppl_scan_to_answer": "Скануйце, каб адказаць на тэлефоне.",
+  "ppl_thanks": "Дзякуй за адказ.",
+  "title": "LynkPOS дысплей для кліентаў"
+ }
+}

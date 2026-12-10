@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "179dce659afa94c830a64d5faa580f37276aab4a52c951d0a1bdbbfb581944f0",
+ "texts": {
+  "ppl_after_payment": "Értékelés fizetés után",
+  "ppl_off": "Ki",
+  "ppl_on": "Be",
+  "ppl_rate_1": "Nagyon rossz",
+  "ppl_rate_2": "Rossz",
+  "ppl_rate_3": "Elfogadható",
+  "ppl_rate_4": "Jó",
+  "ppl_rate_5": "Nagyon jó",
+  "ppl_rate_title": "Milyen volt ma a látogatásod?",
+  "ppl_rate_us": "Értékelj minket",
+  "ppl_scan_to_answer": "Olvasd be, és válaszolj a telefonodon.",
+  "ppl_thanks": "Köszönjük a válaszod.",
+  "title": "LynkPOS vásárlói kijelző"
+ }
+}

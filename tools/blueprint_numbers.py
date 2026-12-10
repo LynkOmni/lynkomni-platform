@@ -19,7 +19,8 @@ def numbers():
         "provider_items": len(reg["items"]), "later_items": len(reg["later"]), "user_actions": len(reg["user_actions"]),
         "pictures": len(needs),
         "automations": len(json.loads((ROOT / "catalog" / "automations.v1.json").read_text())["automations"]),
-        "languages": len(langs.get("languages", langs)),
+        "languages": len([v for v in langs["languages"].values() if not v.get("form_of")]),   # a second written form (Serbian Latin) is not another language
+        "language_packs": len(langs["languages"]),
         "ecosystem_revenue": rm.ecosystem_totals(),
         "stage_names": rm.STAGE_NAMES,                  # the stages are sizes (proving ground, regional scale, global scale), never countries
         "contract_version": 22, "event_types": len(json.loads((ROOT / "contract" / "event-payloads.v22.json").read_text())["events"]),

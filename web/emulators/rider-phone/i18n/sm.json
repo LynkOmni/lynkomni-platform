@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "5de558789482aad8999a805acf9d80c334889d1850df81370e8ec96465eba06a",
+ "texts": {
+  "battery_10": "Ua matua maualalo le maa. Ua faʻafou seasea nei le mataʻituina e sefe ai le malosi.",
+  "battery_20": "Ua maualalo le maa. Faʻatumu vave: o loʻo mataʻituina lau tilivaina.",
+  "car_next": "Sosoo ai: {step}",
+  "car_stop": "Taofi le taavale e faʻaaoga ai le lau.",
+  "car_voice_only": "Taʻavale: leo na o. Fai mai \"isi tilivaina\" pe \"ua piki\".",
+  "last_report": "Ua lafo le feʻau mulimuli: ua iloa e le faleoloa o le a tape lau telefoni, ma le mafuaʻaga.",
+  "rk_battery": "Maa",
+  "rk_car": "Lau o le taavale",
+  "rk_device": "Masini (suʻega)",
+  "rk_moving": "O loʻo gaoioi le taavale",
+  "rk_phone": "Telefoni",
+  "rk_watch": "Uati",
+  "sealed": "Ua faʻamaufaʻailogaina le tuʻuina atu i le Proof Chain: {seal}",
+  "shift_off": "Malolo",
+  "shift_off_note": "Malolo: e leai se mea e faʻasoa pe mataʻituina.",
+  "shift_on": "I le galuega",
+  "sos": "SOS",
+  "sos_cancel": "Faʻaleaogaina",
+  "sos_confirm": "Lafo le SOS i lau faleoloa ma au fesoʻotaʻiga faʻatuatuaina?",
+  "sos_send": "Lafo le SOS",
+  "sos_sent": "Ua lafo le SOS. Ua logo lau faleoloa ma au fesoʻotaʻiga faʻatuatuaina. Afai o e i se tulaga lamatia, valaau le numera faʻafuaseʻi o lou atunuʻu.",
+  "title": "Telefoni a le aveʻoloa mo tilivaina a le aufaigaluega",
+  "watch_more": "Isi mea i le telefoni"
+ }
+}

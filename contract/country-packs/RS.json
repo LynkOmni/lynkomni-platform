@@ -6,9 +6,10 @@
  "currencies": [
   "RSD"
  ],
- "locale": "en-RS",
+ "locale": "sr-RS",
  "languages": [
-  "sr"
+  "sr",
+  "sr-Latn"
  ],
  "regional_languages": [
   "hu",
@@ -17,7 +18,7 @@
   "sk",
   "uk"
  ],
- "ui_language": "en",
+ "ui_language": "sr",
  "tz": "Europe/Belgrade",
  "time_zones": [
   "Europe/Belgrade"

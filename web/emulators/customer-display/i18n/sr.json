@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sr",
+ "native": "Српски",
+ "source_sha256": "179dce659afa94c830a64d5faa580f37276aab4a52c951d0a1bdbbfb581944f0",
+ "texts": {
+  "ppl_after_payment": "Оцена после плаћања",
+  "ppl_off": "Искључено",
+  "ppl_on": "Укључено",
+  "ppl_rate_1": "Веома лоше",
+  "ppl_rate_2": "Лоше",
+  "ppl_rate_3": "У реду",
+  "ppl_rate_4": "Добро",
+  "ppl_rate_5": "Веома добро",
+  "ppl_rate_title": "Каква је била ваша посета данас?",
+  "ppl_rate_us": "Оцените нас",
+  "ppl_scan_to_answer": "Скенирајте и одговорите на телефону.",
+  "ppl_thanks": "Хвала на одговору.",
+  "title": "LynkPOS екран за купце"
+ }
+}

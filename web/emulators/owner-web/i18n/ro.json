@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ro",
+ "native": "Română",
+ "source_sha256": "cfb73932105fcdbb082848517f7d3dbb959422f5723a3b046738b50bd99b2827",
+ "texts": {
+  "au_approve": "Aprobă",
+  "au_approve_all": "Aprobă tot",
+  "au_digest": "Adună într-un rezumat zilnic",
+  "au_escalate": "Neaprobat în {hours} ore? Trece la următoarea persoană.",
+  "au_limit": "Cel mult {n} pe zi",
+  "au_owner": "Răspunsuri pentru el: {name}",
+  "au_paused": "Pus pe pauză: {name} a rulat azi mult mai des decât de obicei. Rămâne oprit până îl repornești.",
+  "au_resume": "Repornește",
+  "au_role_manager": "Manager",
+  "au_role_owner": "Proprietar",
+  "au_sample": "Exemplu",
+  "au_settings": "Setări",
+  "au_step": "Pasul {n} din {total}: {role}",
+  "au_try": "Încearcă pe ultimele {days} zile",
+  "au_waiting": "Așteaptă aprobarea",
+  "au_would": "S-ar fi pornit de {n} ori. Nu s-a schimbat nimic.",
+  "title": "Vizualizarea web a proprietarului pe un laptop"
+ }
+}

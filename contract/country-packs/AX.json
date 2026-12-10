@@ -6,12 +6,12 @@
  "currencies": [
   "EUR"
  ],
- "locale": "en-AX",
+ "locale": "sv-AX",
  "languages": [
   "sv"
  ],
  "regional_languages": [],
- "ui_language": "en",
+ "ui_language": "sv",
  "tz": "Europe/Mariehamn",
  "time_zones": [
   "Europe/Mariehamn"

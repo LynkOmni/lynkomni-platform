@@ -3302,7 +3302,7 @@
   {
    "id": "help_new_parts",
    "kind": "feature",
-   "what": "Help articles and LynkAssist answers for every new part of sections 64 to 67, in all 38 languages",
+   "what": "Help articles and LynkAssist answers for every new part of sections 64 to 67, in every interface language",
    "places": [
     "help",
     "search",

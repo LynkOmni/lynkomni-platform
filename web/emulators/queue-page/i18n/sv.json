@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sv",
+ "native": "Svenska",
+ "source_sha256": "b11bcb54aa7cb09028a9c6a049ade3e385c02bde19f853c37cfc40987b1bef87",
+ "texts": {
+  "qp_offline": "Inget internet. Din plats i kön sparas; sidan uppdateras när internet är tillbaka.",
+  "qp_place": "Exempelplats",
+  "qp_tab_public": "Kön nu",
+  "qp_tab_ticket": "Min kölapp",
+  "title": "LynkQueue i din telefon"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "texts": {
+  "k_answer": "Mondd el a véleményed",
+  "k_answer_sub": "Felmérés",
+  "k_attend": "Belépés vagy kilépés",
+  "k_attend_sub": "Jelenlét",
+  "k_camera": "A kamera működik",
+  "k_choose": "Válaszd ki, mire van szükséged.",
+  "k_home": "Kezdd újra",
+  "k_place": "Mintahely",
+  "k_reader": "Ujjlenyomat-olvasó csatlakoztatva",
+  "k_ticket": "Kérj sorszámot",
+  "k_ticket_sub": "Sor",
+  "k_welcome": "Üdvözlünk",
+  "title": "LynkKiosk"
+ }
+}

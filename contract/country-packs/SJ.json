@@ -6,12 +6,12 @@
  "currencies": [
   "NOK"
  ],
- "locale": "en-SJ",
+ "locale": "nb-SJ",
  "languages": [
   "nb"
  ],
  "regional_languages": [],
- "ui_language": "en",
+ "ui_language": "nb",
  "tz": "Arctic/Longyearbyen",
  "time_zones": [
   "Arctic/Longyearbyen"

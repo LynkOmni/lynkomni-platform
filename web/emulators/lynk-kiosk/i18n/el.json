@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "el",
+ "native": "Ελληνικά",
+ "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "texts": {
+  "k_answer": "Πείτε τη γνώμη σας",
+  "k_answer_sub": "Έρευνα",
+  "k_attend": "Είσοδος ή έξοδος",
+  "k_attend_sub": "Παρουσίες",
+  "k_camera": "Η κάμερα λειτουργεί",
+  "k_choose": "Επιλέξτε τι χρειάζεστε.",
+  "k_home": "Ξεκινήστε από την αρχή",
+  "k_place": "Δείγμα χώρου",
+  "k_reader": "Ο αναγνώστης δακτυλικών αποτυπωμάτων συνδέθηκε",
+  "k_ticket": "Πάρτε αριθμό",
+  "k_ticket_sub": "Ουρά",
+  "k_welcome": "Καλώς ήρθατε",
+  "title": "LynkKiosk"
+ }
+}

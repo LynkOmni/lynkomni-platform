@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sr-Latn",
+ "native": "Srpski (latinica)",
+ "source_sha256": "5de558789482aad8999a805acf9d80c334889d1850df81370e8ec96465eba06a",
+ "texts": {
+  "battery_10": "Baterija je veoma slaba. Praćenje se sada ređe osvežava radi uštede energije.",
+  "battery_20": "Baterija je slaba. Uskoro napunite: vaša dostava se prati.",
+  "car_next": "Sledeće: {step}",
+  "car_stop": "Zaustavite vozilo da biste koristili ekran.",
+  "car_voice_only": "Vožnja: samo glas. Recite \"sledeća dostava\" ili \"preuzeto\".",
+  "last_report": "Poslednja poruka poslata: prodavnica zna da će se vaš telefon uskoro ugasiti i zašto.",
+  "rk_battery": "Baterija",
+  "rk_car": "Ekran u automobilu",
+  "rk_device": "Uređaj (testiranje)",
+  "rk_moving": "Vozilo se kreće",
+  "rk_phone": "Telefon",
+  "rk_watch": "Sat",
+  "sealed": "Primopredaja zapečaćena u Proof Chain: {seal}",
+  "shift_off": "Van smene",
+  "shift_off_note": "Van smene: ništa se ne deli niti prati.",
+  "shift_on": "U smeni",
+  "sos": "Poziv u pomoć",
+  "sos_cancel": "Otkaži",
+  "sos_confirm": "Poslati SOS svojoj prodavnici i pouzdanim kontaktima?",
+  "sos_send": "Pošalji SOS",
+  "sos_sent": "SOS je poslat. Vaša prodavnica i pouzdani kontakti su obavešteni. Ako ste u opasnosti, pozovite lokalni broj za hitne slučajeve.",
+  "title": "Telefon dostavljača za dostave sopstvenog osoblja",
+  "watch_more": "Više na telefonu"
+ }
+}

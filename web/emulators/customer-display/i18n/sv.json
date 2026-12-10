@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sv",
+ "native": "Svenska",
+ "source_sha256": "179dce659afa94c830a64d5faa580f37276aab4a52c951d0a1bdbbfb581944f0",
+ "texts": {
+  "ppl_after_payment": "Betyg efter betalning",
+  "ppl_off": "Av",
+  "ppl_on": "På",
+  "ppl_rate_1": "Mycket dåligt",
+  "ppl_rate_2": "Dåligt",
+  "ppl_rate_3": "Okej",
+  "ppl_rate_4": "Bra",
+  "ppl_rate_5": "Mycket bra",
+  "ppl_rate_title": "Hur var ditt besök i dag?",
+  "ppl_rate_us": "Betygsätt oss",
+  "ppl_scan_to_answer": "Skanna för att svara i din telefon.",
+  "ppl_thanks": "Tack för ditt svar.",
+  "title": "LynkPOS kundskärm"
+ }
+}

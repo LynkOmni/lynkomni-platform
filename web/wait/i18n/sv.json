@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sv",
+ "native": "Svenska",
+ "source_sha256": "5a07b25367504973634ecb58df3a3e7452b533631c7e8cf8c3c731c377dfd1e2",
+ "texts": {
+  "action_retry": "Försök igen",
+  "emk_first_open": "Första öppningen på enheten (inget sparat än)",
+  "loading": "Laddar",
+  "ph_all_loaded": "Det var allt",
+  "ph_draft_kept": "Ditt utkast sparades på enheten.",
+  "ph_logo_checking": "Din logotyp väntar på sin kontroll. Dina initialer visas tills dess.",
+  "ph_plans_where": "Ägaren ändrar planen i Företagsinställningar, under Planer.",
+  "ph_recent": "Senaste",
+  "ph_slow": "Det här tar längre tid än vanligt.",
+  "ph_suggested": "Förslag",
+  "ph_updating": "Uppdaterar",
+  "ph_upgrade": "Uppgradera",
+  "ph_what": "Vad den gör:",
+  "ph_working": "Arbetar"
+ }
+}

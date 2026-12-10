@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "be",
+ "native": "Беларуская",
+ "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "texts": {
+  "k_answer": "Выкажыце меркаванне",
+  "k_answer_sub": "Апытанне",
+  "k_attend": "Прыйсці або пайсці",
+  "k_attend_sub": "Наведванне",
+  "k_camera": "Камера працуе",
+  "k_choose": "Выберыце, што вам трэба.",
+  "k_home": "Пачаць нанова",
+  "k_place": "Прыкладнае месца",
+  "k_reader": "Сканер адбіткаў пальцаў падключаны",
+  "k_ticket": "Узяць талон",
+  "k_ticket_sub": "Чарга",
+  "k_welcome": "Сардэчна запрашаем",
+  "title": "LynkKiosk"
+ }
+}

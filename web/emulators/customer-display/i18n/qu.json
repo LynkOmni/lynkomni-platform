@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "179dce659afa94c830a64d5faa580f37276aab4a52c951d0a1bdbbfb581944f0",
+ "texts": {
+  "ppl_after_payment": "Qullqi qusqa qhipa chaninchay",
+  "ppl_off": "Wañuchisqa",
+  "ppl_on": "Hap'ichisqa",
+  "ppl_rate_1": "Ancha mana allin",
+  "ppl_rate_2": "Mana allin",
+  "ppl_rate_3": "Chaylla",
+  "ppl_rate_4": "Allin",
+  "ppl_rate_5": "Ancha allin",
+  "ppl_rate_title": "¿Imaynataq kunan p'unchaw watukusqayki karqa?",
+  "ppl_rate_us": "Chaninchawayku",
+  "ppl_scan_to_answer": "Qhawarichiy telefonoykipi kutichinaykipaq.",
+  "ppl_thanks": "Kutichisqaykimanta añay.",
+  "title": "LynkPOS rantiqkunapaq qhawana"
+ }
+}

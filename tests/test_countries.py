@@ -64,14 +64,22 @@ class EveryCountry(unittest.TestCase):
             self.assertEqual(providers.availability("pos", code)["state"], "available", code)      # never waits on a partner
             self.assertEqual(providers.availability("payments", code)["state"], "coming_soon" if code not in ("RW", "KE", "NG", "GH", "UG", "TZ", "IN", "US", "AE") else providers.availability("payments", code)["state"], code)
     def test_language_waves_cover_every_official_language_not_yet_supported(self):
-        """Wave 2 is exactly blueprint 43 G (minus what is already supported); every other official language is listed as planned."""
+        """Wave 2 is exactly blueprint 43 G (minus what is already supported); waves 3 to 14 are the owner's list of 9 December 2026,
+        one per build section from 5 to 13 (none in 14), with their done state true to the register; anything else is planned."""
         waves = read(os.path.join(ROOT, "design", "fonts", "language_waves.v1.json"))
         ui = set(waves["supported"])
         wave2 = [l["code"] for w in waves["waves"] if w["wave"] == 2 for l in w["languages"]]
         self.assertEqual(wave2, [l for l in ("bn", "ta", "th", "am", "ha", "yo", "zu", "fil", "pl", "nl", "uk", "ms") if l not in ui])
-        planned = wave2 + [l["code"] for l in waves["planned"]]
+        later = [w for w in waves["waves"] if w["wave"] >= 3]
+        self.assertEqual([w["section"] for w in later], ["5", "6", "7", "7B", "8", "8B", "9", "9B", "10", "11", "12", "13"])
+        self.assertEqual(sum(len(w["languages"]) for w in later), 83)       # 84 planned less Norwegian no, served by the nb pack
+        self.assertEqual(waves["aliases"], {"no": "nb"})
+        for w in later:
+            self.assertEqual(w["done"], all(l["code"] in ui for l in w["languages"]), w["wave"])
+        placed = [l["code"] for w in later for l in w["languages"]]
+        planned = wave2 + placed + [l["code"] for l in waves["planned"]]
         self.assertEqual(len(planned), len(set(planned)))                 # a language is listed once
-        self.assertFalse(set(planned) & ui)                                # and never when already supported
+        self.assertFalse((set(wave2) | {l["code"] for l in waves["planned"]}) & ui)   # and never as still to do when already supported
         for c in self.countries.values():
             for l in c["languages"]: self.assertTrue(l in ui or l in planned, l)
         self.assertTrue(all(l["name"] != l["code"] for w in waves["waves"] for l in w["languages"]), "every listed language has its English name")

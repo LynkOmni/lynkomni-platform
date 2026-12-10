@@ -1,0 +1,20 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sv",
+ "native": "Svenska",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "Fortsätt",
+  "ol_going": "Du går till",
+  "ol_leaving": "Du lämnar LynkOmni",
+  "ol_lookalike": "Den här adressen är inte LynkOmni. Skriv aldrig ditt lösenord, din PIN eller dina koder där.",
+  "ol_lookalike_title": "Den här webbplatsen ser bara ut som LynkOmni",
+  "ol_new_tab": "(öppnas i en ny flik)",
+  "ol_not_ours": "LynkOmni ansvarar inte för den här webbplatsen eller vad den ber dig om.",
+  "ol_on_phone": "Öppna detta i din egen telefon: skanna koden eller skriv adressen.",
+  "ol_qr_label": "QR-kod för {site}",
+  "ol_stay": "Stanna"
+ }
+}

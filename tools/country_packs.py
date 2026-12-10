@@ -44,7 +44,10 @@ def build():
     zones = _zone_tab()
     tender, langs_by_terr, fractions = get_global("territory_currencies"), get_global("territory_languages"), get_global("currency_fractions")
     reg = _registry(); ui = sorted(reg["languages"])
-    names = {lang: Locale.parse(lang.replace("-", "_")) for lang in ui}
+    names = {}
+    for lang in ui:   # CLDR has no locale for a few languages (Samoan): their country names fall back to English until CLDR adds them
+        try: names[lang] = Locale.parse(lang.replace("-", "_"))
+        except Exception: names[lang] = None
     countries, packs, currencies, unsupported = {}, {}, {}, defaultdict(float)
     for code in sorted(zones):
         cur = [c for c, start, end, is_tender in tender.get(code, []) if end is None and is_tender]
@@ -56,11 +59,14 @@ def build():
         regional = [x for x in dict.fromkeys(_ui_code(l) for l in regional if l != "und") if x not in {_ui_code(o) for o in official}]
         if not official: official = sorted(spoken, key=lambda l: -spoken[l].get("population_percent", 0))[:1] or [FALLBACK_UI]
         official = list(dict.fromkeys(_ui_code(l) for l in official if l != "und")) or [FALLBACK_UI]   # "und" is CLDR for undetermined; Antarctica has no official language
+        for base, form in OFFERED_FORMS.items():   # a second written form of a language is offered right after its default form
+            if base in official and form in reg["languages"]:
+                official.insert(official.index(base) + 1, form)
         supported = [l for l in official if l in reg["languages"]]
         for l in official:
             if l not in reg["languages"]: unsupported[l] += 1 + sum(v.get("population_percent", 0) for k, v in spoken.items() if _ui_code(k) == l) / 100
         ui_first = supported[0] if supported else FALLBACK_UI
-        countries[code] = {"code": code, "name": names["en"].territories.get(code, code), "names": {lang: loc.territories.get(code, names["en"].territories.get(code, code)) for lang, loc in names.items()},
+        countries[code] = {"code": code, "name": names["en"].territories.get(code, code), "names": {lang: (loc or names["en"]).territories.get(code, names["en"].territories.get(code, code)) for lang, loc in names.items()},
                            "currency": currency, "currencies": cur, "tz": zones[code], "languages": official, "regional_languages": regional, "ui_language": ui_first}
         path = os.path.join(PACKS, f"{code}.json")
         old = json.load(open(path, encoding="utf-8")) if os.path.isfile(path) else {}
@@ -93,6 +99,8 @@ def _ui_code(lang):
     bs_Cyrl) fold into the base language, since one interface translation serves the language."""
     if lang == "zh": return "zh-Hans"
     if lang == "zh_Hant": return "zh-Hant"
+    if lang == "no": return "nb"          # Norwegian "no" is the same written language as Bokmål: one nb pack serves both (owner, 9 December 2026)
+    if lang == "sr_Latn": return "sr"     # Serbian is one language: Cyrillic by default, the Latin form is offered beside it (FORMS)
     return lang.split("_")[0]
 
 
@@ -102,18 +110,48 @@ def _ui_code(lang):
 WAVE_2 = ("bn", "ta", "th", "am", "ha", "yo", "zu", "fil", "pl", "nl", "uk", "ms")
 
 
+# The later waves (owner, 9 December 2026, project doc claude/lynkomni-language-waves.md): every planned official language placed in
+# a wave and a build section, in the register's order, most speakers first. Wave 3 is the catch-up done in section 5; a section
+# is not locked while its wave is not done (build table 111.3). Section 14 has no wave.
+WAVES = [
+    (3, "5", ("sr", "sv", "sm", "el", "qu", "ro", "nb", "hr", "bs", "be", "bg", "hu")),
+    (4, "6", ("is", "mt", "sq", "tg", "uz", "az", "cs")),
+    (5, "7", ("dv", "hy", "st", "fo", "to", "fi", "da")),
+    (6, "7B", ("mn", "bi", "mg", "sk", "km", "sl", "ka")),
+    (7, "8", ("lt", "tvl", "kl", "ht", "sn", "gn", "so")),
+    (8, "8B", ("pau", "mh", "et", "tpi", "na", "tk", "lo")),
+    (9, "9", ("tkl", "si", "lb", "mk", "kk", "my", "ny")),
+    (10, "9B", ("rn", "tn", "lv", "pap", "gil", "tet", "ss")),
+    (11, "10", ("nan", "niu", "ca", "sg", "ky", "dz", "ne")),
+    (12, "11", ("hif", "fj", "zdj", "wni", "ty", "nn")),
+    (13, "12", ("ch", "ga", "ay", "nd", "hak")),
+    (14, "13", ("tzm", "mi", "ho", "gv")),
+]
+# Written forms come from the country packs and the owner's choice, never guessed (9 December 2026).
+FORMS = {"sr": "Cyrillic, with Latin offered (sr-Latn)", "uz": "Latin", "az": "Latin", "tk": "Latin", "mn": "Cyrillic",
+         "nan": "Traditional Chinese characters", "hak": "Traditional Chinese characters", "tzm": "Tifinagh, with Latin offered",
+         "hif": "Latin"}
+OFFERED_FORMS = {"sr": "sr-Latn"}   # default form first, the offered one selectable beside it (Tamazight's Latin joins in wave 14)
+NEW_SCRIPTS = {"hy": "armenian", "ka": "georgian", "dv": "thaana", "km": "khmer", "lo": "lao", "si": "sinhala", "my": "myanmar",
+               "dz": "tibetan", "tzm": "tifinagh"}
+
+
 def _waves(unsupported, reg):
-    """Wave 2 is the blueprint's list (43 G), minus any language already supported. Every other national official language not
-    yet an interface language follows as planned, ordered by how many countries list it, then by share of speakers (CLDR
-    gives shares per country, not head counts, so this is an order of work, not a census)."""
+    """Wave 2 is the blueprint's list (43 G), minus any language already supported. Waves 3 to 14 are the owner's list of
+    9 December 2026; a language leaves its wave's list once it is supported, and anything still unplaced stays planned."""
     supported = set(reg["languages"])
     wave2 = [l for l in WAVE_2 if l not in supported]
-    rest = sorted((l for l in unsupported if l not in WAVE_2), key=lambda l: (-unsupported[l], l))
+    placed = {l for _, _, ls in WAVES for l in ls}
+    rest = sorted((l for l in unsupported if l not in WAVE_2 and l not in placed), key=lambda l: (-unsupported[l], l))
     out = []
     if wave2:
         out.append({"wave": 2, "source": "blueprint 43 G", "languages": [{"code": l, "name": _lang_name(l)} for l in wave2]})
-    return {"version": 1, "description": "Interface languages still to add (design/fonts/scripts.v1.json holds the ones done). Wave 2 is the list in blueprint 43 G. 'planned' lists every other official language of a country pack, generated by tools/country_packs.py, so no country is left out; the blueprint has not placed them in a wave yet. Each language added: its script and fonts in scripts.v1.json, every emulator translated, the layout test passed. A country opens in its best supported language until its own arrives.",
-            "supported": sorted(supported), "waves": out, "planned": [{"code": l, "name": _lang_name(l), "weight": round(unsupported[l], 3)} for l in rest]}
+    for n, section, langs in WAVES:
+        out.append({"wave": n, "section": section, "source": "owner 2026-12-09 (blueprint 111)",
+                    "languages": [{"code": l, "name": _lang_name(l), **({"form": FORMS[l]} if l in FORMS else {}), **({"new_script": NEW_SCRIPTS[l]} if l in NEW_SCRIPTS else {})} for l in langs],
+                    "done": all(l in supported for l in langs)})
+    return {"version": 1, "description": "Interface languages and their waves (design/fonts/scripts.v1.json holds the ones done). Wave 2 is the list in blueprint 43 G; waves 3 to 14 are the owner's list of 9 December 2026 (blueprint 111, build table 111.3), one wave per build section from 5 to 13 and none in 14; a section is not locked while its wave is not done. Norwegian no is served by the nb pack. 'planned' lists any other official language of a country pack not yet in a wave, generated by tools/country_packs.py, so no country is left out. Each language added: its script and fonts in scripts.v1.json, every word pack translated, its plain words, keyboard and LynkAssist pack, the layout test passed. A country opens in its best supported language until its own arrives.",
+            "supported": sorted(supported), "aliases": {"no": "nb"}, "waves": out, "planned": [{"code": l, "name": _lang_name(l), "weight": round(unsupported[l], 3)} for l in rest]}
 
 
 # English names CLDR does not carry (ISO 639-3 reference names).

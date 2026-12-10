@@ -230,6 +230,84 @@ export const LANGUAGES: Record<string, { name: string; native: string; script: s
   "native": "Bahasa Melayu",
   "script": "latin",
   "dir": "ltr"
+ },
+ "sr": {
+  "name": "Serbian",
+  "native": "Српски",
+  "script": "cyrillic",
+  "dir": "ltr"
+ },
+ "sr-Latn": {
+  "name": "Serbian (Latin)",
+  "native": "Srpski (latinica)",
+  "script": "latin",
+  "dir": "ltr"
+ },
+ "sv": {
+  "name": "Swedish",
+  "native": "Svenska",
+  "script": "latin",
+  "dir": "ltr"
+ },
+ "sm": {
+  "name": "Samoan",
+  "native": "Gagana Sāmoa",
+  "script": "latin",
+  "dir": "ltr"
+ },
+ "el": {
+  "name": "Greek",
+  "native": "Ελληνικά",
+  "script": "greek",
+  "dir": "ltr"
+ },
+ "qu": {
+  "name": "Quechua",
+  "native": "Runasimi",
+  "script": "latin",
+  "dir": "ltr"
+ },
+ "ro": {
+  "name": "Romanian",
+  "native": "Română",
+  "script": "latin",
+  "dir": "ltr"
+ },
+ "nb": {
+  "name": "Norwegian Bokmål",
+  "native": "Norsk bokmål",
+  "script": "latin",
+  "dir": "ltr"
+ },
+ "hr": {
+  "name": "Croatian",
+  "native": "Hrvatski",
+  "script": "latin",
+  "dir": "ltr"
+ },
+ "bs": {
+  "name": "Bosnian",
+  "native": "Bosanski",
+  "script": "latin",
+  "dir": "ltr"
+ },
+ "be": {
+  "name": "Belarusian",
+  "native": "Беларуская",
+  "script": "cyrillic",
+  "dir": "ltr"
+ },
+ "bg": {
+  "name": "Bulgarian",
+  "native": "Български",
+  "script": "cyrillic",
+  "dir": "ltr"
+ },
+ "hu": {
+  "name": "Hungarian",
+  "native": "Magyar",
+  "script": "latin",
+  "dir": "ltr"
  }
 };
 export const SCRIPT_FILES: Record<string, string[]> = {

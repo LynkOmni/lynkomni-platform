@@ -1,0 +1,20 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ro",
+ "native": "Română",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "Continuă",
+  "ol_going": "Mergi la",
+  "ol_leaving": "Părăsești LynkOmni",
+  "ol_lookalike": "Această adresă nu este LynkOmni. Nu scrie niciodată acolo parola, PIN-ul sau codurile tale.",
+  "ol_lookalike_title": "Acest site doar seamănă cu LynkOmni",
+  "ol_new_tab": "(se deschide într-o filă nouă)",
+  "ol_not_ours": "LynkOmni nu răspunde pentru acest site sau pentru ce îți cere.",
+  "ol_on_phone": "Deschide pe propriul telefon: scanează codul sau scrie adresa.",
+  "ol_qr_label": "Cod QR pentru {site}",
+  "ol_stay": "Rămâi"
+ }
+}

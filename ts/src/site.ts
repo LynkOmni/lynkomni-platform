@@ -30,7 +30,7 @@ export interface SiteProduct { family: string; name: string; page: string; group
   placeholder?: boolean }
 export interface SiteGroup { id: string; label: string; families: string[] }
 export interface SiteData { products: SiteProduct[]; groups: SiteGroup[]; pages: SearchPageLite[]; open: Record<string, string[]>;
-  counts: { products: number; languages: number; countries: number }; recommended: string; yearlyMonths: number; suite: { members: string[]; family: string };
+  counts: { products: number; languages: number; packs: number; countries: number }; recommended: string; yearlyMonths: number; suite: { members: string[]; family: string };
   chart: Record<"light" | "dark", { svg: string; alt: string }>;
   /** What the Cookies page lists (catalog/storage.v1.json): every item kept on a device, the three kinds and what LynkOmni never does. */
   storage: { kinds: string[]; never: string[]; items: { id: string; place: string; kind: string; keep: string; synced: boolean }[] } }
@@ -329,5 +329,5 @@ export function pageData(d: SiteData, path: string, t: T): Record<string, unknow
  *  page data. The served page writes them as head tags with ts/src/pagehead.ts pageHead (title and description from here). */
 export function pageFacts(d: SiteData, path: string, lang: string, t: T): { title: string; description: string; canonical: string; langs: number; data: Record<string, unknown> | null } {
   const pg = pageAt(d, path) ?? { url: `${SITE_ORIGIN}${path}`, kind: "page", title_key: "", description_key: "", breadcrumb: ["/"], langs: "all" as const };
-  return { title: titleOf(d, path, t), description: descriptionOf(d, path, t), canonical: addressIn(pg.url, lang), langs: pg.langs === "all" ? 38 : pg.langs.length, data: pageData(d, path, t) };
+  return { title: titleOf(d, path, t), description: descriptionOf(d, path, t), canonical: addressIn(pg.url, lang), langs: pg.langs === "all" ? d.counts.packs : pg.langs.length, data: pageData(d, path, t) };
 }

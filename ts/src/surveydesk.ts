@@ -52,7 +52,7 @@ export const SV_OPEN_PLAN: SvPlan = { price_usd: 0, creators_included: 5, extra_
   field_and_paper: true, voice_call: true, write_it_for_me: true, logic: "full", repeating: true, automatic: ["all", "api"], staff_journey: true, experience_dashboards: true, library_and_brand_kit: true, approval: true,
   call_back: true, rewards: true, panel: true, own_hardware: true, company_login: true, own_logo: true, api: "full", research: ["margins", "sample_size", "research_record", "compare_groups", "before_after", "themes",
   "real_difference", "groups_to_fill", "balancing", "what_matters_most", "trade_off"], downloads: ["spreadsheet", "csv", "spss", "stata", "r"], reports: "custom", history_months: null, several_countries: true };
-export const SV_LANGUAGES = 38;                     // every language of design/fonts/scripts.v1.json
+export const SV_LANGUAGES = 50;                     // every language of design/fonts/scripts.v1.json (Serbian Latin is a written form, not another language)
 
 export interface SvQ { id: string; type: SvQType; key: string | null; text: string; choices: { key: string | null; text: string }[] }
 export interface SvSurvey { id: string; kind: SvKind; rule: (typeof RULES)[number]; anonymous: boolean; version: number; state: "draft" | "waiting_for_approval" | "sent_back" | "approved" | "open" | "paused" | "closed" | "test";

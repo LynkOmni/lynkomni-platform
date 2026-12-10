@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nb",
+ "native": "Norsk bokmål",
+ "source_sha256": "179dce659afa94c830a64d5faa580f37276aab4a52c951d0a1bdbbfb581944f0",
+ "texts": {
+  "ppl_after_payment": "Vurdering etter betaling",
+  "ppl_off": "Av",
+  "ppl_on": "På",
+  "ppl_rate_1": "Svært dårlig",
+  "ppl_rate_2": "Dårlig",
+  "ppl_rate_3": "Greit",
+  "ppl_rate_4": "Bra",
+  "ppl_rate_5": "Svært bra",
+  "ppl_rate_title": "Hvordan var besøket ditt i dag?",
+  "ppl_rate_us": "Gi oss en vurdering",
+  "ppl_scan_to_answer": "Skann for å svare på telefonen din.",
+  "ppl_thanks": "Takk for svaret.",
+  "title": "LynkPOS kundeskjerm"
+ }
+}

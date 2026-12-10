@@ -1,0 +1,13 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "be",
+ "native": "Беларуская",
+ "source_sha256": "9a0c2eee3eda8b0d65f458c6c4214e3577dce0bb443a39adcad2df6c190b5810",
+ "texts": {
+  "s_low": "Мала запасу: {name}",
+  "s_negative": "Запас ніжэй за нуль: {name}",
+  "title": "LynkStock ручны сканер"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sv",
+ "native": "Svenska",
+ "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "texts": {
+  "k_answer": "Säg din mening",
+  "k_answer_sub": "Enkät",
+  "k_attend": "Checka in eller ut",
+  "k_attend_sub": "Närvaro",
+  "k_camera": "Kameran fungerar",
+  "k_choose": "Välj vad du behöver.",
+  "k_home": "Börja om",
+  "k_place": "Exempelplats",
+  "k_reader": "Fingeravtrycksläsare ansluten",
+  "k_ticket": "Ta en kölapp",
+  "k_ticket_sub": "Kö",
+  "k_welcome": "Välkommen",
+  "title": "LynkKiosk"
+ }
+}

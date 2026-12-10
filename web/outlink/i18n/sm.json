@@ -1,0 +1,20 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "Faʻaauau",
+  "ol_going": "O loʻo e alu i",
+  "ol_leaving": "O loʻo e tuua le LynkOmni",
+  "ol_lookalike": "O lenei tuatusi e le o le LynkOmni. Aua neʻi e tusia lau upu faʻalilolilo, PIN poʻo au koti iina.",
+  "ol_lookalike_title": "O lenei upega tafaʻilagi e foliga mai e pei o le LynkOmni",
+  "ol_new_tab": "(e tatala i se laupepa fou)",
+  "ol_not_ours": "E le nafa le LynkOmni mo lenei upega tafaʻilagi poʻo mea e talosagaina mai ai ia te oe.",
+  "ol_on_phone": "Tatala lenei i lau lava telefoni: suʻe le koti pe tusi le tuatusi.",
+  "ol_qr_label": "Koti QR mo {site}",
+  "ol_stay": "Nofo"
+ }
+}

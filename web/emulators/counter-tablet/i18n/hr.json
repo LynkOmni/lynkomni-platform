@@ -1,0 +1,11 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hr",
+ "native": "Hrvatski",
+ "source_sha256": "9408375b0e58702fff2c4a17313ce67d54bf886d89fb11e01919a470502cc0fd",
+ "texts": {
+  "ct_title": "LynkPOS na LynkTabu"
+ }
+}

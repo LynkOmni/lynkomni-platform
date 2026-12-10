@@ -6,12 +6,12 @@
  "currencies": [
   "BGN"
  ],
- "locale": "en-BG",
+ "locale": "bg-BG",
  "languages": [
   "bg"
  ],
  "regional_languages": [],
- "ui_language": "en",
+ "ui_language": "bg",
  "tz": "Europe/Sofia",
  "time_zones": [
   "Europe/Sofia"

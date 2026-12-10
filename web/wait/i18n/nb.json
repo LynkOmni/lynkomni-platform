@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nb",
+ "native": "Norsk bokmål",
+ "source_sha256": "5a07b25367504973634ecb58df3a3e7452b533631c7e8cf8c3c731c377dfd1e2",
+ "texts": {
+  "action_retry": "Prøv igjen",
+  "emk_first_open": "Første åpning på enheten (ingenting lagret ennå)",
+  "loading": "Laster",
+  "ph_all_loaded": "Det var alt",
+  "ph_draft_kept": "Utkastet ditt ble lagret på enheten.",
+  "ph_logo_checking": "Logoen din venter på kontroll. Initialene dine vises til da.",
+  "ph_plans_where": "Eieren endrer planen i Bedriftsinnstillinger, under Planer.",
+  "ph_recent": "Nylige",
+  "ph_slow": "Dette tar lengre tid enn vanlig.",
+  "ph_suggested": "Forslag",
+  "ph_updating": "Oppdaterer",
+  "ph_upgrade": "Oppgrader",
+  "ph_what": "Hva den gjør:",
+  "ph_working": "Arbeider"
+ }
+}

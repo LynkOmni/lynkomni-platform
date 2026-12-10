@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sv",
+ "native": "Svenska",
+ "source_sha256": "cfb73932105fcdbb082848517f7d3dbb959422f5723a3b046738b50bd99b2827",
+ "texts": {
+  "au_approve": "Godkänn",
+  "au_approve_all": "Godkänn alla",
+  "au_digest": "Samla i en daglig sammanfattning",
+  "au_escalate": "Inte godkänt inom {hours} timmar? Det går vidare till nästa person.",
+  "au_limit": "Högst {n} per dag",
+  "au_owner": "Svar för den: {name}",
+  "au_paused": "Pausad: {name} kördes mycket oftare än vanligt i dag. Den förblir av tills du slår på den igen.",
+  "au_resume": "Slå på igen",
+  "au_role_manager": "Chef",
+  "au_role_owner": "Ägare",
+  "au_sample": "Exempel",
+  "au_settings": "Inställningar",
+  "au_step": "Steg {n} av {total}: {role}",
+  "au_try": "Prova på de senaste {days} dagarna",
+  "au_waiting": "Väntar på godkännande",
+  "au_would": "Skulle ha startat {n} gånger. Inget ändrades.",
+  "title": "Ägarens webbvy på en bärbar dator"
+ }
+}

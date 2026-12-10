@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "5a07b25367504973634ecb58df3a3e7452b533631c7e8cf8c3c731c377dfd1e2",
+ "texts": {
+  "action_retry": "Toe taumafai",
+  "emk_first_open": "Matala muamua i lenei masini (e leai se mea ua teu)",
+  "loading": "O loʻo uta",
+  "ph_all_loaded": "O mea uma na",
+  "ph_draft_kept": "Na teu lau ata faʻataʻitaʻi i lenei masini.",
+  "ph_logo_checking": "O lau faʻailoga o loʻo faʻatali mo lona siaki. E faʻaali ou mataʻitusi muamua seʻia oʻo i lena taimi.",
+  "ph_plans_where": "E suia e le pule le fuafuaga i Faʻatulagaga o le pisinisi, i lalo o Fuafuaga.",
+  "ph_recent": "Talu ai nei",
+  "ph_slow": "O loʻo umi atu nei nai lo le masani.",
+  "ph_suggested": "Fautuaina",
+  "ph_updating": "O loʻo faʻafou",
+  "ph_upgrade": "Siitia",
+  "ph_what": "Mea e fai:",
+  "ph_working": "O loʻo galue"
+ }
+}

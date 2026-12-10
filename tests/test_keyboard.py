@@ -44,7 +44,7 @@ def to_name_box(pg):
 class Rules(unittest.TestCase):
     def test_register_and_vectors(self):
         self.assertEqual(KB.validate(), [])
-        self.assertEqual(len(KB.REGISTER["languages"]), 38)
+        self.assertEqual(len(KB.REGISTER["languages"]), 51)
         r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "keyboards_vectors.py"), "--check"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 

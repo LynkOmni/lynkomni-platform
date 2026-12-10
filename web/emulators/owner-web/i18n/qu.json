@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "cfb73932105fcdbb082848517f7d3dbb959422f5723a3b046738b50bd99b2827",
+ "texts": {
+  "au_approve": "Chaskiy",
+  "au_approve_all": "Llapanta chaskiy",
+  "au_digest": "Sapa p'unchaw huk pisichasqapi huñuy",
+  "au_escalate": "¿Manachu {hours} horas ukhupi chaskisqa? Qatiq runaman rin.",
+  "au_limit": "Aswanqa {n} sapa p'unchaw",
+  "au_owner": "Paypaq kutichiykuna: {name}",
+  "au_paused": "Sayachisqa: {name} kunan p'unchaw sapa kutimanta aswan achkhata purirqa. Wañuchisqa qhipakun hukmanta hap'ichinaykikama.",
+  "au_resume": "Hukmanta hap'ichiy",
+  "au_role_manager": "Kamachiq",
+  "au_role_owner": "Dueño",
+  "au_sample": "Rikuchina",
+  "au_settings": "Churapakuykuna",
+  "au_step": "Purina {n} {total} nisqamanta: {role}",
+  "au_try": "Qhipa {days} p'unchawkunapi pruebay",
+  "au_waiting": "Chaskiyta suyachkan",
+  "au_would": "{n} kutita qallarinman karqa. Mana imapas tikrakurqanchu.",
+  "title": "Dueñopa web qhawanan laptoppi"
+ }
+}

@@ -6,14 +6,15 @@
  "currencies": [
   "BAM"
  ],
- "locale": "en-BA",
+ "locale": "bs-BA",
  "languages": [
   "bs",
   "hr",
-  "sr"
+  "sr",
+  "sr-Latn"
  ],
  "regional_languages": [],
- "ui_language": "en",
+ "ui_language": "bs",
  "tz": "Europe/Sarajevo",
  "time_zones": [
   "Europe/Sarajevo"

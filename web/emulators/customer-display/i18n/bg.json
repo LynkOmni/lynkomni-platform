@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "bg",
+ "native": "Български",
+ "source_sha256": "179dce659afa94c830a64d5faa580f37276aab4a52c951d0a1bdbbfb581944f0",
+ "texts": {
+  "ppl_after_payment": "Оценка след плащане",
+  "ppl_off": "Изкл.",
+  "ppl_on": "Вкл.",
+  "ppl_rate_1": "Много зле",
+  "ppl_rate_2": "Зле",
+  "ppl_rate_3": "Добре",
+  "ppl_rate_4": "Хубаво",
+  "ppl_rate_5": "Много хубаво",
+  "ppl_rate_title": "Как мина посещението ви днес?",
+  "ppl_rate_us": "Оценете ни",
+  "ppl_scan_to_answer": "Сканирайте, за да отговорите от телефона си.",
+  "ppl_thanks": "Благодарим за отговора.",
+  "title": "LynkPOS дисплей за клиенти"
+ }
+}

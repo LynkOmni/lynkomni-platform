@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ro",
+ "native": "Română",
+ "source_sha256": "5a07b25367504973634ecb58df3a3e7452b533631c7e8cf8c3c731c377dfd1e2",
+ "texts": {
+  "action_retry": "Încearcă din nou",
+  "emk_first_open": "Prima deschidere pe acest dispozitiv (nimic salvat încă)",
+  "loading": "Se încarcă",
+  "ph_all_loaded": "Asta e tot",
+  "ph_draft_kept": "Ciorna ta a fost păstrată pe acest dispozitiv.",
+  "ph_logo_checking": "Sigla ta își așteaptă verificarea. Până atunci se văd inițialele tale.",
+  "ph_plans_where": "Proprietarul schimbă planul în Setările afacerii, la Planuri.",
+  "ph_recent": "Recente",
+  "ph_slow": "Durează mai mult decât de obicei.",
+  "ph_suggested": "Sugerate",
+  "ph_updating": "Se actualizează",
+  "ph_upgrade": "Treci la un plan superior",
+  "ph_what": "Ce face:",
+  "ph_working": "Se lucrează"
+ }
+}
