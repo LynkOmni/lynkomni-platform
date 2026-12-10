@@ -329,6 +329,11 @@
    "id": "permissions",
    "what": "Every use of a device or browser access (camera, microphone, location, notifications, Bluetooth, contacts, files, NFC, motion, clipboard) goes only through ts/src/permissions.ts AccessGate: LynkOmni's own card first (what and why), the system's question only after Continue, never on a payment, PIN, cash count, void, refund, signature, fiscal or ballot screen, always another way when refused or missing; a shared staff or customer device's access is decided once by the owner or a manager and staff are never asked; a person's own Permissions page shows every access, why and how to change it. Staff roles come only from the one base role system: nobody changes their own role, only the owner or a manager changes one, only the owner touches the owner role, every change passes the step-up card (staff_role_change), is audit-logged and the person is told",
    "enforced_by": "tests/test_permissions.py"
+  },
+  {
+   "id": "translation_quality",
+   "what": "Every interface language, now and in every later wave, is translated by the system and passes the full translation testing of catalog/translation-quality.v1.json before its build section locks, again before go-live in any country that uses it, and after every change to English text: complete, untouched names and placeholders, meaning by back-translation, two independent passes, one glossary, its own alphabet and spelling, counts in its plural forms, one voice, crucial texts checked twice, on screen at every size, and recorded with the fingerprint of the texts checked. No native-speaker review (owner 2026-12-10). A country goes live only in fully tested languages.",
+   "enforced_by": "tests/test_translation_quality.py"
   }
  ],
  "not_applicable": {

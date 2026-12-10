@@ -1,7 +1,7 @@
 import { paymentOptions } from "./payments.js";
 import { plainOf } from "./names.js";
 /** LynkOmni footer: one model for every site and app. Menus use ecosystem names, copyright is fixed text, the year follows the viewer's
- *  time zone, language and payment methods follow the country pack. Translations are DRAFTS pending native-speaker review. */
+ *  time zone, language and payment methods follow the country pack. Translations are by the system and pass the full translation testing (catalog/translation-quality.v1.json). */
 export interface Pack { code: string; name: string; currency: string; tz: string; languages: string[]; providers: string[]; card_networks: string[]; wallets: string[] }
 export interface Item { id: string; label: string; href: string; brand?: boolean; plain?: string }
 /** `span` marks a list longer than PER_COLUMN links: it may continue into the next column, while a short list always stays

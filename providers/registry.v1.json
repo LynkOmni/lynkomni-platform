@@ -3927,23 +3927,13 @@
    "blocks_note": "passkey step-ups for real users"
   },
   {
-   "id": "native_speaker_review",
-   "name": "Native-speaker review of the screen words",
-   "blocks": [],
-   "status": "pending",
-   "why_not_now": "Translations are by Claude under the owner's 7 November rule (no native-speaker review). A paid review is a running cost of the company that the owner approves; nothing to review is live for real users yet.",
-   "placeholders": [],
-   "done_when": "Before go-live in a country, native speakers review that country's language packs, the languages with the least written text first (Samoan and Quechua from wave 3, then the small languages of every later wave as it is added: Tuvalu, Tokelau, Niuean, Nauru, Palauan, Marshallese, Gilbertese, Chamorro, Tahitian, Hiri Motu, Manx and the rest); every correction goes through tools/translation/claude_packs.py and its checks, and the review is recorded per language.",
-   "blocks_note": "confidence in the wording of the smaller languages"
-  },
-  {
    "id": "translation_feedback",
    "name": "Suggest a better wording",
    "blocks": [],
    "status": "pending",
    "why_not_now": "It needs the help pages (build section 6) for people to send a suggestion and the staff tools (build section 12) for LynkOmni staff to approve it; neither is built yet, and nothing is built ahead of the build order.",
    "placeholders": [],
-   "done_when": "Beside the language choice, a person can suggest a better wording for any screen text (opt-in, never required, no personal data kept with it); suggestions are grouped by text and language, and only a LynkOmni staff member approves one, which then goes through tools/translation/claude_packs.py and its checks like every other translation.",
+   "done_when": "Beside the language choice, a person can suggest a better wording for any screen text (opt-in, never required, no personal data kept with it); suggestions are grouped by text and language, and only a LynkOmni staff member approves one, which then goes through tools/translation/claude_packs.py and the full translation testing (catalog/translation-quality.v1.json) and its checks like every other translation.",
    "blocks_note": "wording fixes from the people who use each language"
   }
  ],
@@ -4019,7 +4009,7 @@
    "why": "Fonts and right-to-left layout are in place, but translations written by Claude must be checked by people who speak the language before real users see them.",
    "when": "before launching in a country that uses the language",
    "status": "dropped",
-   "done_note": "Owner decision 2026-11-06: no native-speaker review; machine translation (Google MADLAD-400; Meta NLLB-200 was replaced for licence reasons) with automatic protection and layout checks instead."
+   "done_note": "Owner decision 2026-11-06: no native-speaker review; machine translation (Google MADLAD-400; Meta NLLB-200 was replaced for licence reasons) with automatic protection and layout checks instead. Confirmed again 2026-12-10 for every interface language now and later, for LynkOmni and Yuhshi: no native-speaker review; every language is translated by the system and passes the full translation testing (catalog/translation-quality.v1.json)."
   },
   {
    "id": "social-accounts",

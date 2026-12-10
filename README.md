@@ -36,7 +36,7 @@ Add one entry to `COUNTRIES` (`core/regions.py`) and a currency (`core/money.py`
 - FX rates, commission rates and prices are placeholders. Geo lookup uses crude boxes; the merchant's choice wins.
 - No authentication yet. Do not expose the API publicly. The Control Center is library-only for that reason.
 - Verified Receipts use a server-side HMAC. Offline verification by customers needs public-key signatures (add the `cryptography` package).
-- Translations are drafts needing native-speaker review. Kinyarwanda is pending and falls back to English.
+- Translations are by the system, with no native-speaker review (owner 2026-12-10); every language passes the full translation testing of catalog/translation-quality.v1.json (tools/translation/quality.py report shows what is still due).
 - Rwanda fiscal receipts stay `pending_fiscal`: not valid tax invoices until the RRA workflow is confirmed.
 - No app screens yet. Devices keep the same event log locally and call `/v1/sync`.
 - Anything that moves money or lends needs a qualified security review and licensed partners before real use.

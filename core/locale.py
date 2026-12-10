@@ -6,7 +6,7 @@ from decimal import Decimal
 from core.money import CURRENCIES
 from core.regions import country
 
-# DRAFT translations: every pack needs native-speaker review. Kinyarwanda is pending and falls back to English.
+# Translations are by the system and pass the full translation testing (catalog/translation-quality.v1.json; no native-speaker review, owner 2026-12-10).
 PACKS = {
  "en": {"welcome": "Welcome to LynkOmni", "new_sale": "New sale", "online": "Online", "offline_ok": "Offline: working normally",
         "queued": "Saved on this phone", "pending": "Waiting to send", "pending_n": "{n} waiting to send", "sent": "Sent", "delivered": "Delivered", "read": "Read",
