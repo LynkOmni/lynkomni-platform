@@ -1,7 +1,7 @@
 /** LynkAcc's working books (owner rule 2026-12-02: every service takes in real data, processes it by its rules and delivers real
  *  results). One business's books as they are kept in the browser and on devices: every number on a LynkAcc screen comes from the
  *  entries made here, never from typed figures. Each action checks its input, applies the rules of catalog/books.v1.json through
- *  books.ts, posts a balanced journal on the chart of contract/chart-of-accounts.v10.json and writes a line in the trail (what came
+ *  books.ts, posts a balanced journal on the chart of contract/chart-of-accounts.v11.json and writes a line in the trail (what came
  *  in, which rule acted, what was posted). The cloud service services/accounting.py applies the same rules to the same events.
  *  Rules kept: money is aclWhole minor units; a journal must balance and name real accounts; nothing posts on or before the lock
  *  date; the person who enters a bill, claim, journal or lock date never approves it and the approver's role must be allowed for
@@ -50,8 +50,8 @@ export interface Posted { id: string; no: number; date: string; kind: string; re
 export interface PostEnv { ledgers?: string[]; cur?: { code: string; rate: Rate; tx: [number, number][] }; docDate?: string; src?: string; key?: string; dims?: Record<string, string>[]; reason?: string; authority?: string; corrects?: string; hist?: { state: GlState; by: string; at: string }[] }
 /** A journal written but not yet posted: draft, then submitted (waiting in pending), approved and posted. */
 export interface Draft { id: string; state: GlState; date: string; lines: Line[]; ref: string; by: string; parties: string[]; env: PostEnv; pending: string | null; entry: string | null; hist: { state: GlState; by: string; at: string }[] }
-export interface Pending { id: string; kind: "manual_journal" | "reversal" | "lock_date_change" | "opening_balance" | "correction" | "write_off" | "asset_in" | "asset_review" | "impairment"; date: string; lines: Line[]; ref: string; by: string; lock?: string; adj?: Adj; party?: string; asset?: string; lp?: string[]; bankLine?: string; src?: "bank" | "returned"; returnOf?: string; alsoMatch?: string[]; evidence?: boolean;
-  inv?: (InvInfo | null)[]; am?: AssetMove[]; assetsIn?: Asset[]; review?: { years: number; residual: number; reason: string }; env?: PostEnv; draft?: string; correction?: Line[]; risk?: string; since?: string; steps?: { role: string; by: string; at: string }[]; up?: Record<string, string>; upto?: string; working?: { key: string; vars: Record<string, string | number> }[]; gain?: number; reval?: { code: string; rate: Rate } }
+export interface Pending { id: string; kind: "manual_journal" | "reversal" | "lock_date_change" | "opening_balance" | "correction" | "write_off" | "asset_in" | "asset_review" | "impairment" | "asset_reval"; date: string; lines: Line[]; ref: string; by: string; lock?: string; adj?: Adj; party?: string; asset?: string; lp?: string[]; bankLine?: string; src?: "bank" | "returned" | "settle"; returnOf?: string; alsoMatch?: string[]; evidence?: boolean;
+  inv?: (InvInfo | null)[]; am?: AssetMove[]; assetsIn?: Asset[]; review?: { years: number; residual: number; reason: string; method?: string; rateBp?: number }; revalue?: { fair: number; surplus: number; loss: number; basis: string; note: string }; env?: PostEnv; draft?: string; correction?: Line[]; risk?: string; since?: string; steps?: { role: string; by: string; at: string }[]; up?: Record<string, string>; upto?: string; working?: { key: string; vars: Record<string, string | number> }[]; gain?: number; reval?: { code: string; rate: Rate } }
 /** Period-end adjustments of the accounting cycle (ACCA): each is prepared by one person and posted only when another approves. */
 export const ACC_ADJ = ["accrual", "prepayment", "accrued_income", "deferred_income", "provision", "allowance", "bad_debt", "closing_stock", "depreciation", "year_end"] as const;
 export type Adj = typeof ACC_ADJ[number];
@@ -60,7 +60,10 @@ export type Adj = typeof ACC_ADJ[number];
  *  months; done is what has been charged since the anchor). Every depreciation, impairment and disposal is posted from here. */
 export interface Asset { id: string; code: string; name: string; category: string; supplier: string; invoice: string; location: string; condition: string; notes: string;
   cost: number; residual: number; years: number; method: string; rateBp: number; date: string; useFrom: string; so_far: number; imp: number; disposed: boolean; disposedOn?: string;
-  anchor: AssetAnchor & { done: number }; depTo: string; tests: { date: string; carrying: number; recoverable: number; basis: string; note: string; loss: number; by: string }[]; reviews: { date: string; years: number; residual: number; reason: string; by: string }[] }
+  anchor: AssetAnchor & { done: number }; depTo: string; tests: { date: string; carrying: number; recoverable: number; basis: string; note: string; loss: number; by: string }[]; reviews: { date: string; years: number; residual: number; reason: string; by: string; method?: string }[];
+  /** Enterprise step 6b (catalog/fixed.v1.json): the asset or group it is a component of, who looks after it, its cost centre,
+   *  the surplus a revaluation keeps in equity for it, the revaluation loss charged for it so far, and its revaluations. */
+  parent?: string; custodian?: string; costCentre?: string; surplus?: number; revLoss?: number; revals?: { date: string; fair: number; carrying: number; basis: string; note: string; by: string }[] }
 /** An open invoice or bill: what it was, whose it is, when it falls due and what is still open on a given day. */
 export interface OpenItem { item: string; party: string; no: string; date: string; due: string; amount: number; open: number; late: number; bucket: number; disputed: number }
 /** A disputed invoice: the amount in dispute, the reason, who raised it and whether it is still open. */
@@ -700,13 +703,16 @@ export class LiveBooks {
     let r: Result;
     if (p.kind === "lock_date_change") { this.lock = p.lock ?? null; r = aclYes(p.id); }
     else {
+      // the register's postings always wait for a second person (catalog/books.v1.json assets.rule and impairment.rule)
+      if ((p.kind === "asset_reval" || p.kind === "asset_in" || p.kind === "impairment") && p.by === who) return this.fail("acl_t_approved", "acl_why_own");
       if (p.kind === "asset_review") { r = this.applyReview(p, who); if (r.ok) this.pending = this.pending.filter((x) => x.id !== id); this.step(r.ok ? "acl_t_approved" : "acl_t_refused", { ref: p.ref || this.adjWord(p), why: r.why ?? "" }, r.ok, null); return r; }
-      const kind = p.kind === "reversal" ? "reversal" : p.kind === "opening_balance" ? "opening" : p.kind === "asset_in" ? "asset_in" : p.kind === "impairment" ? "impairment" : p.adj ? `adj_${p.adj}` : p.reval ? "revaluation" : p.asset ? "disposal" : p.src === "returned" ? "returned" : p.src === "bank" ? "bank" : "journal";
+      const kind = p.kind === "reversal" ? "reversal" : p.kind === "opening_balance" ? "opening" : p.kind === "asset_in" ? (p.src === "settle" ? "asset_settle" : "asset_in") : p.kind === "impairment" ? "impairment" : p.kind === "asset_reval" ? "asset_reval" : p.adj ? `adj_${p.adj}` : p.reval ? "revaluation" : p.asset ? "disposal" : p.src === "returned" ? "returned" : p.src === "bank" ? "bank" : "journal";
       if (p.kind === "correction") return this.approveCorrection(p, who);
       if (p.adj === "depreciation" && p.am?.some((m) => { const a = this.assets.find((x) => x.id === m.id); return !a || a.disposed; })) return this.fail("acl_t_approved", "acl_why_state");
       r = this.post(kind, p.date, p.kind === "reversal" ? "" : p.ref, p.lines, p.by, who, p.kind === "reversal" ? p.ref : null, p.party ?? "", "", p.lp ?? [], { ...(p.inv ? { inv: p.inv } : {}), ...(p.am ? { am: p.am } : {}), ...(p.reval ? { reval: p.reval } : {}), env: this.approvedEnv(p, who) });
       if (r.ok && p.assetsIn) for (const a of p.assetsIn) this.assets.push(a);
       if (r.ok && p.kind === "impairment") this.applyImpairment(p);
+      if (r.ok && p.kind === "asset_reval") this.applyRevaluation(p, who);
       if (r.ok && p.bankLine) { const l = this.bank.find((x) => x.id === p.bankLine); if (l) l.matched = [...(p.alsoMatch ?? []), r.id!]; }
       if (r.ok && p.returnOf) { const e = this.entries.find((x) => x.id === p.returnOf); if (e) e.returned = p.bankLine ?? r.id!; }
       if (r.ok && p.kind === "reversal") { const e = this.entries.find((x) => x.id === p.ref); if (e) { e.reversedBy = r.id; e.state = "reversed"; (e.hist ??= []).push({ state: "reversed", by: who, at: this.now() }); } }
@@ -1111,15 +1117,17 @@ export class LiveBooks {
     if (date > a.depTo) a.depTo = date;
   }
   /** A change of useful life or residual value (a change of estimate): applied from then on, with a reason, after a second person. */
-  prepareReview(id: string, o: { date: string; years: number; residual: number; reason: string; by: string }): Result {
+  prepareReview(id: string, o: { date: string; years: number; residual: number; reason: string; by: string; method?: string; rateBp?: number }): Result {
     const a = this.assets.find((x) => x.id === id);
     if (!a || a.disposed || this.pending.some((p) => p.asset === id)) return aclNo("acl_why_state");
     const bad = (aclDateOk(o.date) ? null : "acl_why_date") ?? (o.reason.trim() ? null : "acl_why_reason") ?? (Number.isInteger(o.years) && o.years >= 1 && o.years <= 100 ? null : "acl_why_years")
       ?? (depMonths(ACL_B, a.useFrom, o.date) >= o.years * 12 ? "acl_why_life_used" : null) ?? (aclWhole(o.residual) && o.residual >= 0 && o.residual <= this.carrying(a) ? null : "acl_why_residual")
-      ?? (o.years === a.years && o.residual === a.residual ? "acl_why_no_change" : null) ?? (depreciationTo(ACL_B, a.anchor, o.date) > a.anchor.done ? "acl_why_dep_first" : depreciationTo(ACL_B, a.anchor, o.date) < a.anchor.done ? "acl_why_charged_past" : null);
+      ?? (o.method !== undefined && !ACC_ASSET_METHODS.includes(o.method) ? "acl_why_method" : null)
+      ?? (o.method === "reducing_balance" && !(aclWhole(o.rateBp ?? 0) && (o.rateBp ?? 0) > 0 && (o.rateBp ?? 0) <= 10000) ? "acl_why_rate" : null)
+      ?? (o.years === a.years && o.residual === a.residual && (o.method === undefined || (o.method === a.method && (o.rateBp ?? 0) === a.rateBp)) ? "acl_why_no_change" : null) ?? (depreciationTo(ACL_B, a.anchor, o.date) > a.anchor.done ? "acl_why_dep_first" : depreciationTo(ACL_B, a.anchor, o.date) < a.anchor.done ? "acl_why_charged_past" : null);
     if (bad) return this.fail("acl_t_review", bad);
     const pid = this.id("p");
-    this.pending.push({ id: pid, kind: "asset_review", date: o.date, lines: [], ref: `${a.code} ${a.name}`, by: o.by, asset: id, review: { years: o.years, residual: o.residual, reason: o.reason.trim() } });
+    this.pending.push({ id: pid, kind: "asset_review", date: o.date, lines: [], ref: `${a.code} ${a.name}`, by: o.by, asset: id, review: { years: o.years, residual: o.residual, reason: o.reason.trim(), ...(o.method !== undefined && (o.method !== a.method || (o.rateBp ?? 0) !== a.rateBp) ? { method: o.method, rateBp: o.rateBp ?? 0 } : {}) } });
     this.step("acl_t_review", { name: `${a.code} ${a.name}` }, true, null);
     return aclYes(pid);
   }
@@ -1127,9 +1135,70 @@ export class LiveBooks {
     const a = this.assets.find((x) => x.id === p.asset);
     if (!a || !p.review || a.disposed) return aclNo("acl_why_state");
     if (!twoPerson(ACL_B, "manual_journal", p.by, who).ok) return aclNo("acl_why_own");
-    a.reviews.push({ date: p.date, years: p.review.years, residual: p.review.residual, reason: p.review.reason, by: p.by });
+    a.reviews.push({ date: p.date, years: p.review.years, residual: p.review.residual, reason: p.review.reason, by: p.by, ...(p.review.method ? { method: p.review.method } : {}) });
+    if (p.review.method) { a.method = p.review.method; a.rateBp = p.review.rateBp ?? 0; }
     this.rebase(a, p.date, p.review.years, p.review.residual);
     return aclYes(a.id);
+  }
+  /** Settles construction in progress (1530) into the register: each row becomes an asset (a component when it names its parent),
+   *  with its own life and method, ready for use from its own date. The settled cost leaves 1530 and waits for a second person;
+   *  the caller has checked that it is no more than what the project holds (catalog/fixed.v1.json cip). */
+  prepareSettlement(rows: readonly { code: string; name: string; category?: string; location?: string; useFrom: string; cost: number; residual: number; years: number; method: string; rateBp: number; parent?: string; custodian?: string; costCentre?: string }[], o: { date: string; by: string; ref: string }): { id: string | null; why: (string | null)[] } {
+    const why: (string | null)[] = [], taken = new Set<string>(), add: Asset[] = [];
+    for (const r of rows) {
+      const k = r.code.trim().toLowerCase();
+      const w = this.assetProblem({ ...r, date: o.date }) ?? (taken.has(k) ? "acl_why_asset_code_taken" : null);
+      why.push(w); taken.add(k);
+      if (!w) add.push({ ...this.newAsset({ ...r, date: o.date }), ...(r.parent?.trim() ? { parent: r.parent.trim() } : {}), ...(r.custodian?.trim() ? { custodian: r.custodian.trim() } : {}), ...(r.costCentre?.trim() ? { costCentre: r.costCentre.trim() } : {}) });
+    }
+    if (why.some(Boolean) || !add.length) { this.fail("acl_t_settle", why.find(Boolean) ?? "acl_why_nothing"); return { id: null, why }; }
+    if (!aclDateOk(o.date) || !mayPost(o.date, this.lock)) { this.fail("acl_t_settle", aclDateOk(o.date) ? "acl_why_locked" : "acl_why_date"); return { id: null, why: rows.map(() => null) }; }
+    const cost = add.reduce((x, a) => x + a.cost, 0), id = this.id("p");
+    this.pending.push({ id, kind: "asset_in", src: "settle", date: o.date, lines: [["1500", cost, 0], ["1530", 0, cost]], ref: o.ref, by: o.by, assetsIn: add, am: add.map((x) => ({ id: x.id, cost: x.cost })) });
+    this.step("acl_t_settle", { n: add.length, amount: cost }, true, null);
+    return { id, why };
+  }
+  /** A revaluation to fair value (the revaluation model): depreciation must be up to date first. The loss of value and impairment
+   *  so far are set against cost, cost becomes the fair value, an increase first reverses this asset's earlier revaluation loss
+   *  (6920) and the rest goes to the revaluation surplus (3500); a decrease first uses this asset's surplus and the rest is a loss
+   *  (6920). It waits for a second person; the schedule then starts again on the fair value over the life left. */
+  prepareAssetRevaluation(id: string, o: { date: string; fair: number; basis: string; note: string; by: string }): Result {
+    const a = this.assets.find((x) => x.id === id);
+    if (!a || a.disposed || this.pending.some((p) => p.asset === id)) return aclNo("acl_why_state");
+    const bad = (aclDateOk(o.date) ? null : "acl_why_date") ?? (aclWhole(o.fair) && o.fair >= 0 ? null : "acl_why_amount") ?? (ACC_IMPAIR_BASES.includes(o.basis) ? null : "acl_why_basis")
+      ?? (o.note.trim() ? null : "acl_why_reason")
+      ?? (depreciationTo(ACL_B, a.anchor, o.date) > a.anchor.done ? "acl_why_dep_first" : depreciationTo(ACL_B, a.anchor, o.date) < a.anchor.done ? "acl_why_charged_past" : null)
+      ?? (mayPost(o.date, this.lock) ? null : "acl_why_locked");
+    if (bad) return this.fail("acl_t_revalue", bad);
+    const carrying = this.carrying(a), diff = o.fair - carrying, held = a.surplus ?? 0, lost = a.revLoss ?? 0;
+    const back = diff > 0 ? Math.min(diff, lost) : 0, surplus = diff > 0 ? diff - back : -Math.min(-diff, held), loss = diff < 0 ? -diff - Math.min(-diff, held) : -back;
+    const lines: Line[] = [...(a.so_far ? [["1510", a.so_far, 0] as Line] : []), ...(a.imp ? [["1520", a.imp, 0] as Line] : []),
+      ...(o.fair > a.cost ? [["1500", o.fair - a.cost, 0] as Line] : o.fair < a.cost ? [["1500", 0, a.cost - o.fair] as Line] : []),
+      ...(surplus > 0 ? [["3500", 0, surplus] as Line] : surplus < 0 ? [["3500", -surplus, 0] as Line] : []),
+      ...(loss > 0 ? [["6920", loss, 0] as Line] : loss < 0 ? [["6920", 0, -loss] as Line] : [])];
+    const pid = this.id("p");
+    this.pending.push({ id: pid, kind: "asset_reval", date: o.date, lines, ref: `${a.code} ${a.name}`, by: o.by, asset: id, am: [{ id, cost: o.fair - a.cost, dep: -a.so_far, imp: -a.imp }],
+      revalue: { fair: o.fair, surplus, loss, basis: o.basis, note: o.note.trim() } });
+    this.step("acl_t_revalue", { name: `${a.code} ${a.name}`, amount: o.fair }, true, null);
+    return aclYes(pid);
+  }
+  private applyRevaluation(p: Pending, who: string): void {
+    const a = this.assets.find((x) => x.id === p.asset), v = p.revalue;
+    if (!a || !v) return;
+    (a.revals ??= []).push({ date: p.date, fair: v.fair, carrying: this.carrying(a), basis: v.basis, note: v.note, by: `${p.by}/${who}` });
+    a.surplus = (a.surplus ?? 0) + v.surplus; a.revLoss = (a.revLoss ?? 0) + v.loss;
+    a.cost = v.fair; a.so_far = 0; a.imp = 0;
+    this.rebase(a, p.date);
+  }
+  /** Moves an asset to another location, custodian or cost centre from a day on; the history is kept in the trail. */
+  moveAsset(id: string, o: { location?: string; custodian?: string; costCentre?: string }): Result {
+    const a = this.assets.find((x) => x.id === id);
+    if (!a || a.disposed) return aclNo("acl_why_state");
+    if (o.location !== undefined) a.location = o.location.trim();
+    if (o.custodian !== undefined) a.custodian = o.custodian.trim();
+    if (o.costCentre !== undefined) a.costCentre = o.costCentre.trim();
+    this.step("acl_t_moved", { name: `${a.code} ${a.name}` }, true, null);
+    return aclYes(id);
   }
   /** An asset's condition and notes (in use, idle, obsolete, broken down, under repair): kept with who and when in the trail. */
   setCondition(id: string, condition: string, notes: string): Result {
@@ -1147,23 +1216,24 @@ export class LiveBooks {
    *  checked against accounts 1500, 1510 and 1520 at the end of the period. */
   assetMovements(from: string, to: string) {
     const rows = this.assets.map((a) => {
-      const r = { asset: a, cost_open: 0, cost_add: 0, cost_out: 0, dep_open: 0, dep_charge: 0, dep_out: 0, imp_open: 0, imp_charge: 0, imp_out: 0, cost_close: 0, dep_close: 0, imp_close: 0, value: 0 };
+      const r = { asset: a, cost_open: 0, cost_add: 0, cost_out: 0, cost_rev: 0, dep_open: 0, dep_charge: 0, dep_out: 0, dep_rev: 0, imp_open: 0, imp_charge: 0, imp_out: 0, imp_rev: 0, cost_close: 0, dep_close: 0, imp_close: 0, value: 0 };
       for (const e of this.entries) for (const m of e.am ?? []) {
         if (m.id !== a.id || e.date > to) continue;
         const c = m.cost ?? 0, d = m.dep ?? 0, i = m.imp ?? 0;
         // what was there before the period, and a register brought in, is the opening position
         if (e.date < from || e.kind === "asset_in") { r.cost_open += c; r.dep_open += d; r.imp_open += i; continue; }
+        if (e.kind === "asset_reval") { r.cost_rev += c; r.dep_rev += d; r.imp_rev += i; continue; }
         if (c > 0) r.cost_add += c; else r.cost_out -= c;
         if (d > 0) r.dep_charge += d; else r.dep_out -= d;
         if (i > 0) r.imp_charge += i; else r.imp_out -= i;
       }
-      r.cost_close = r.cost_open + r.cost_add - r.cost_out; r.dep_close = r.dep_open + r.dep_charge - r.dep_out; r.imp_close = r.imp_open + r.imp_charge - r.imp_out; r.value = r.cost_close - r.dep_close - r.imp_close;
+      r.cost_close = r.cost_open + r.cost_add - r.cost_out + r.cost_rev; r.dep_close = r.dep_open + r.dep_charge - r.dep_out + r.dep_rev; r.imp_close = r.imp_open + r.imp_charge - r.imp_out + r.imp_rev; r.value = r.cost_close - r.dep_close - r.imp_close;
       return r;
     });
     const sum = (k: keyof typeof rows[number]) => rows.reduce((s, r) => s + (typeof r[k] === "number" ? r[k] as number : 0), 0);
     const tb = this.tb(to), ledger = { cost: tb["1500"] ?? 0, dep: tb["1510"] ?? 0, imp: tb["1520"] ?? 0 };
     const total = { cost_close: sum("cost_close"), dep_close: sum("dep_close"), imp_close: sum("imp_close") };
-    return { rows, totals: Object.fromEntries((["cost_open", "cost_add", "cost_out", "cost_close", "dep_open", "dep_charge", "dep_out", "dep_close", "imp_open", "imp_charge", "imp_out", "imp_close", "value"] as const).map((k) => [k, sum(k)])) as Record<string, number>,
+    return { rows, totals: Object.fromEntries((["cost_open", "cost_add", "cost_out", "cost_rev", "cost_close", "dep_open", "dep_charge", "dep_out", "dep_rev", "dep_close", "imp_open", "imp_charge", "imp_out", "imp_rev", "imp_close", "value"] as const).map((k) => [k, sum(k)])) as Record<string, number>,
       ledger, agrees: total.cost_close === ledger.cost && total.dep_close === ledger.dep && total.imp_close === ledger.imp };
   }
 

@@ -10,6 +10,7 @@ import { INV_PAGES } from "../src/invview.js";
 import { EXP_PAGES } from "../src/expview.js";
 import { COM_PAGES } from "../src/comview.js";
 import { RV_PAGES } from "../src/revview.js";
+import { FA_PAGES } from "../src/fixview.js";
 import { NAV } from "../src/navigation.generated.js";
 import { keepValue } from "../src/storage.js";
 import { ACC_KEEP } from "../src/accview.js";
@@ -29,7 +30,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("LynkCRM starts empty with a first step, and a loaded sample group is labelled Sample on every page", () => {
@@ -297,4 +298,18 @@ test("the contract revenue pages start with a first step, and a loaded sample is
   assert.deepEqual(X.balances(), { liability: v.acc.books.balance("2520"), asset: v.acc.books.balance("1160") });
   //    C-1001's 22,500.00 bill went through LynkInv to the contract: nothing of it is revenue by itself.
   assert.ok(v.inv.L.invoices.some((i) => i.source === "contract" && i.no));
+});
+test("the assets and leases pages start with a first step, and a loaded sample is labelled Sample on every page and agrees with the books", () => {
+  const v = view();
+  assert.ok(v.fa.draw("acc_leases").includes(EN["fa_first"]!));
+  v.act("of:fa:sample");
+  for (const p of FA_PAGES) { const html = v.fa.draw(p); assert.ok(html.includes(EN["fa_sample_on"]!), `${p} is labelled Sample`); assert.ok(!html.includes("MISSING:"), `${p}: ${html.match(/MISSING:\w+/)?.[0]}`); }
+  const X = v.fa.X;
+  //    The sample: the office lease approved and run month by month; a build settled into four components; a count with a missing asset.
+  assert.equal(X.leases.filter((l) => l.state !== "waiting").length, 2);
+  assert.ok(X.runs.length >= 1);
+  assert.equal(X.cipState(X.cips[0]!), "settled");
+  assert.equal(X.group("DC-1").parts.length, 4);
+  assert.equal(X.missing().length, 1);
+  for (const c of X.ledgerCheck("2099-12-31")) assert.equal(c.register, c.ledger, c.key);
 });

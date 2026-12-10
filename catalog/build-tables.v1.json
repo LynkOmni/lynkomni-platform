@@ -3314,7 +3314,7 @@
      "done": {},
      "progress": {
       "5": [
-       "v0.185.0: the full translation testing built (register, checks, records, report, test); the later item native_speaker_review removed; every one of the 50 current languages passes every automatic check. Still to do in section 5: the recorded checks of all 50 languages."
+       "v0.186.0: the full translation testing built (register, checks, records, report, test); the later item native_speaker_review removed; every one of the 50 current languages passes every automatic check. Still to do in section 5: the recorded checks of all 50 languages."
       ]
      }
     },

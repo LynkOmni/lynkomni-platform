@@ -1,5 +1,5 @@
 """LynkAcc in the cloud (OFFICE UPDATE, master blueprint 66.2; section 4 step D2b), on the rules of core/books.py and the chart of
-contract/chart-of-accounts.v10.json.
+contract/chart-of-accounts.v11.json.
 
 Bills to pay (entered, approved step by step, matched with the order and the goods received, paid only when the provider
 confirms), expense claims (receipts, mileage, allowances; approved by someone else; repaid), assets and their loss of value,
