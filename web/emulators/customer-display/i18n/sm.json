@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "179dce659afa94c830a64d5faa580f37276aab4a52c951d0a1bdbbfb581944f0",
+ "texts": {
+  "ppl_after_payment": "Faʻatulagaga pe a uma le totogi",
+  "ppl_off": "Tape",
+  "ppl_on": "Ola",
+  "ppl_rate_1": "Leaga tele",
+  "ppl_rate_2": "Leaga",
+  "ppl_rate_3": "Lelei pea",
+  "ppl_rate_4": "Lelei",
+  "ppl_rate_5": "Lelei tele",
+  "ppl_rate_title": "Na faʻapefea lau asiasiga i le aso?",
+  "ppl_rate_us": "Faʻatulaga mai i matou",
+  "ppl_scan_to_answer": "Suʻe le koti e tali ai i lau telefoni.",
+  "ppl_thanks": "Faʻafetai mo lau tali.",
+  "title": "LynkPOS lau mo tagata faʻatau"
+ }
+}

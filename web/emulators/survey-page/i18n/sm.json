@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "52d919fbd32da55a9fdd239bb1a9ce4b1d9e200a132aab7cb4f9c385dcc2c45b",
+ "texts": {
+  "sp_offline": "Leai se initaneti. O au tali e teu i lenei telefoni ma lafo pe a toe foʻi mai le initaneti.",
+  "sp_place": "Nofoaga faʻataʻitaʻi",
+  "sp_side": "Mea e vaʻai i ai le faʻalapotopotoga",
+  "sp_side_note": "E faʻaali iʻuga mai le 5 tali. O se tali e le faʻaalia le igoa e le faʻaalia lava po o ai na tuʻuina mai.",
+  "title": "LynkSurvey i lau telefoni"
+ }
+}

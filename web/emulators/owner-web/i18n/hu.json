@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "cfb73932105fcdbb082848517f7d3dbb959422f5723a3b046738b50bd99b2827",
+ "texts": {
+  "au_approve": "Jóváhagyás",
+  "au_approve_all": "Mind jóváhagyása",
+  "au_digest": "Gyűjtés egy napi összefoglalóba",
+  "au_escalate": "Nincs jóváhagyva {hours} órán belül? A következő személyhez kerül.",
+  "au_limit": "Legfeljebb {n} naponta",
+  "au_owner": "Válaszok hozzá: {name}",
+  "au_paused": "Szüneteltetve: {name} ma a szokásosnál jóval többször futott. Kikapcsolva marad, amíg vissza nem kapcsolod.",
+  "au_resume": "Visszakapcsolás",
+  "au_role_manager": "Vezető",
+  "au_role_owner": "Tulajdonos",
+  "au_sample": "Minta",
+  "au_settings": "Beállítások",
+  "au_step": "{n}. lépés / {total}: {role}",
+  "au_try": "Kipróbálás az elmúlt {days} napon",
+  "au_waiting": "Jóváhagyásra vár",
+  "au_would": "{n} alkalommal indult volna el. Semmi sem változott.",
+  "title": "A tulajdonos webes nézete laptopon"
+ }
+}

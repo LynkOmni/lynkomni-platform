@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "texts": {
+  "k_answer": "Yuyaykuyniykita qun",
+  "k_answer_sub": "Tapukuy",
+  "k_attend": "Yaykuy utaq lluqsiy",
+  "k_attend_sub": "Kachkay",
+  "k_camera": "Kamara llamk'achkan",
+  "k_choose": "Imatachus munanki chayta akllay.",
+  "k_home": "Musuqmanta qallariy",
+  "k_place": "Rikuchina kiti",
+  "k_reader": "Ruk'ana unancha ñawinchaq tinkisqa",
+  "k_ticket": "Huk papelta hap'iy",
+  "k_ticket_sub": "Suyay siq'i",
+  "k_welcome": "Allinlla chayamuy",
+  "title": "LynkKiosk"
+ }
+}

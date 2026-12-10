@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ro",
+ "native": "Română",
+ "source_sha256": "5de558789482aad8999a805acf9d80c334889d1850df81370e8ec96465eba06a",
+ "texts": {
+  "battery_10": "Baterie foarte scăzută. Urmărirea se actualizează acum mai rar ca să economisească energie.",
+  "battery_20": "Baterie scăzută. Încarcă în curând: livrarea ta este urmărită.",
+  "car_next": "Următorul: {step}",
+  "car_stop": "Oprește vehiculul ca să folosești ecranul.",
+  "car_voice_only": "La volan: doar voce. Spune \"următoarea livrare\" sau \"ridicat\".",
+  "last_report": "Ultimul mesaj trimis: magazinul știe că telefonul tău urmează să se oprească și de ce.",
+  "rk_battery": "Baterie",
+  "rk_car": "Ecran auto",
+  "rk_device": "Dispozitiv (testare)",
+  "rk_moving": "Vehiculul este în mișcare",
+  "rk_phone": "Telefon",
+  "rk_watch": "Ceas",
+  "sealed": "Predarea sigilată în Proof Chain: {seal}",
+  "shift_off": "În afara turei",
+  "shift_off_note": "În afara turei: nimic nu este partajat sau urmărit.",
+  "shift_on": "În tură",
+  "sos": "SOS",
+  "sos_cancel": "Anulează",
+  "sos_confirm": "Trimiți SOS magazinului tău și contactelor de încredere?",
+  "sos_send": "Trimite SOS",
+  "sos_sent": "SOS trimis. Magazinul tău și contactele de încredere au fost anunțați. Dacă ești în pericol, sună la numărul local de urgență.",
+  "title": "Telefon de curier pentru livrări cu personal propriu",
+  "watch_more": "Mai mult pe telefon"
+ }
+}

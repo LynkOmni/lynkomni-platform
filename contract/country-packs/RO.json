@@ -6,12 +6,12 @@
  "currencies": [
   "RON"
  ],
- "locale": "en-RO",
+ "locale": "ro-RO",
  "languages": [
   "ro"
  ],
  "regional_languages": [],
- "ui_language": "en",
+ "ui_language": "ro",
  "tz": "Europe/Bucharest",
  "time_zones": [
   "Europe/Bucharest"

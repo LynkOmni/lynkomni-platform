@@ -1,0 +1,20 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "bs",
+ "native": "Bosanski",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "Nastavi",
+  "ol_going": "Idete na",
+  "ol_leaving": "Napuštate LynkOmni",
+  "ol_lookalike": "Ova adresa nije LynkOmni. Nikad tamo ne upisujte lozinku, PIN ili kodove.",
+  "ol_lookalike_title": "Ova stranica samo izgleda kao LynkOmni",
+  "ol_new_tab": "(otvara se u novoj kartici)",
+  "ol_not_ours": "LynkOmni ne odgovara za ovu stranicu niti za ono što od vas traži.",
+  "ol_on_phone": "Otvorite ovo na svom telefonu: skenirajte kod ili upišite adresu.",
+  "ol_qr_label": "QR kod za {site}",
+  "ol_stay": "Ostani"
+ }
+}

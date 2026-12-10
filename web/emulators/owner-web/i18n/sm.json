@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "cfb73932105fcdbb082848517f7d3dbb959422f5723a3b046738b50bd99b2827",
+ "texts": {
+  "au_approve": "Faʻamaonia",
+  "au_approve_all": "Faʻamaonia uma",
+  "au_digest": "Faʻapotopoto i se aotelega i aso taitasi",
+  "au_escalate": "E leʻi faʻamaonia i totonu o itula e {hours}? E alu atu i le isi tagata.",
+  "au_limit": "E le sili atu i le {n} i le aso",
+  "au_owner": "Tali mo lea mea: {name}",
+  "au_paused": "Ua taofi: o le {name} na tele naua ona taʻavale i le aso nai lo le masani. E tumau ona tape seʻia e toe faʻaolaina.",
+  "au_resume": "Toe faʻaola",
+  "au_role_manager": "Pule faʻatonu",
+  "au_role_owner": "Pule",
+  "au_sample": "Faʻataʻitaʻiga",
+  "au_settings": "Faʻatulagaga",
+  "au_step": "Laasaga {n} o le {total}: {role}",
+  "au_try": "Taumafai i aso mulimuli e {days}",
+  "au_waiting": "O loʻo faʻatali mo le faʻamaoniga",
+  "au_would": "Semanu e amata faʻa {n}. E leai se mea na suia.",
+  "title": "Vaaiga upega a le pule i se komepiuta feaveaʻi"
+ }
+}

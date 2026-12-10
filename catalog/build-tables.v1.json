@@ -3200,6 +3200,106 @@
      "done": {}
     }
    ]
+  },
+  {
+   "id": "111.3",
+   "update": "LANGUAGE WAVES UPDATE",
+   "blueprint_section": 111,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "Wave 3 (the catch-up of the wave missed in sections 4, 4B and 4C): Serbian (Cyrillic, with Latin offered as sr-Latn), Swedish, Samoan, Greek, Quechua, Romanian, Norwegian Bokmål (also serves Norwegian no), Croatian, Bosnian, Belarusian, Bulgarian, Hungarian. Each wave covers everything for each language: its script and self-hosted fonts in design/fonts/scripts.v1.json, every word pack through tools/translation/claude_packs.py with no English left, plain words for every Lynk name, a keyboard layout, the offline LynkAssist pack, the country packs pointed at it, search pages, the sitemap and the website; and passes the translation, words, names, letter case, keyboard and font checks, layout at every size and both turnings, the fit guard, typing stays, panels, the Back and Forward walk and the speed budgets (file-size budgets may rise with a written reason, first-screen and tap budgets never). A section is not locked while its wave is not done.",
+     "done": {
+      "5": "v0.183.0"
+     }
+    },
+    {
+     "sections": [
+      "6"
+     ],
+     "part": "Wave 4: Icelandic, Maltese, Albanian, Tajik, Uzbek (Latin), Azerbaijani (Latin, with its dotted and dotless i), Czech. Each wave covers everything for each language: its script and self-hosted fonts in design/fonts/scripts.v1.json, every word pack through tools/translation/claude_packs.py with no English left, plain words for every Lynk name, a keyboard layout, the offline LynkAssist pack, the country packs pointed at it, search pages, the sitemap and the website; and passes the translation, words, names, letter case, keyboard and font checks, layout at every size and both turnings, the fit guard, typing stays, panels, the Back and Forward walk and the speed budgets (file-size budgets may rise with a written reason, first-screen and tap budgets never). A section is not locked while its wave is not done.",
+     "done": {}
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "Wave 5: Divehi (Thaana, right to left, Noto Sans Thaana), Armenian (Noto Sans Armenian), Southern Sotho, Faroese, Tongan, Finnish, Danish. Each wave covers everything for each language: its script and self-hosted fonts in design/fonts/scripts.v1.json, every word pack through tools/translation/claude_packs.py with no English left, plain words for every Lynk name, a keyboard layout, the offline LynkAssist pack, the country packs pointed at it, search pages, the sitemap and the website; and passes the translation, words, names, letter case, keyboard and font checks, layout at every size and both turnings, the fit guard, typing stays, panels, the Back and Forward walk and the speed budgets (file-size budgets may rise with a written reason, first-screen and tap budgets never). A section is not locked while its wave is not done.",
+     "done": {}
+    },
+    {
+     "sections": [
+      "7B"
+     ],
+     "part": "Wave 6: Mongolian (Cyrillic), Bislama, Malagasy, Slovak, Khmer (Noto Sans Khmer), Slovenian, Georgian (Noto Sans Georgian). Each wave covers everything for each language: its script and self-hosted fonts in design/fonts/scripts.v1.json, every word pack through tools/translation/claude_packs.py with no English left, plain words for every Lynk name, a keyboard layout, the offline LynkAssist pack, the country packs pointed at it, search pages, the sitemap and the website; and passes the translation, words, names, letter case, keyboard and font checks, layout at every size and both turnings, the fit guard, typing stays, panels, the Back and Forward walk and the speed budgets (file-size budgets may rise with a written reason, first-screen and tap budgets never). A section is not locked while its wave is not done.",
+     "done": {}
+    },
+    {
+     "sections": [
+      "8"
+     ],
+     "part": "Wave 7: Lithuanian, Tuvalu, Kalaallisut, Haitian Creole, Shona, Guarani, Somali. Each wave covers everything for each language: its script and self-hosted fonts in design/fonts/scripts.v1.json, every word pack through tools/translation/claude_packs.py with no English left, plain words for every Lynk name, a keyboard layout, the offline LynkAssist pack, the country packs pointed at it, search pages, the sitemap and the website; and passes the translation, words, names, letter case, keyboard and font checks, layout at every size and both turnings, the fit guard, typing stays, panels, the Back and Forward walk and the speed budgets (file-size budgets may rise with a written reason, first-screen and tap budgets never). A section is not locked while its wave is not done.",
+     "done": {}
+    },
+    {
+     "sections": [
+      "8B"
+     ],
+     "part": "Wave 8: Palauan, Marshallese, Estonian, Tok Pisin, Nauru, Turkmen (Latin), Lao (Noto Sans Lao). Each wave covers everything for each language: its script and self-hosted fonts in design/fonts/scripts.v1.json, every word pack through tools/translation/claude_packs.py with no English left, plain words for every Lynk name, a keyboard layout, the offline LynkAssist pack, the country packs pointed at it, search pages, the sitemap and the website; and passes the translation, words, names, letter case, keyboard and font checks, layout at every size and both turnings, the fit guard, typing stays, panels, the Back and Forward walk and the speed budgets (file-size budgets may rise with a written reason, first-screen and tap budgets never). A section is not locked while its wave is not done.",
+     "done": {}
+    },
+    {
+     "sections": [
+      "9"
+     ],
+     "part": "Wave 9: Tokelau, Sinhala (Noto Sans Sinhala), Luxembourgish, Macedonian, Kazakh, Burmese (Noto Sans Myanmar), Nyanja. Each wave covers everything for each language: its script and self-hosted fonts in design/fonts/scripts.v1.json, every word pack through tools/translation/claude_packs.py with no English left, plain words for every Lynk name, a keyboard layout, the offline LynkAssist pack, the country packs pointed at it, search pages, the sitemap and the website; and passes the translation, words, names, letter case, keyboard and font checks, layout at every size and both turnings, the fit guard, typing stays, panels, the Back and Forward walk and the speed budgets (file-size budgets may rise with a written reason, first-screen and tap budgets never). A section is not locked while its wave is not done.",
+     "done": {}
+    },
+    {
+     "sections": [
+      "9B"
+     ],
+     "part": "Wave 10: Rundi, Tswana, Latvian, Papiamento, Gilbertese, Tetum, Swati. Each wave covers everything for each language: its script and self-hosted fonts in design/fonts/scripts.v1.json, every word pack through tools/translation/claude_packs.py with no English left, plain words for every Lynk name, a keyboard layout, the offline LynkAssist pack, the country packs pointed at it, search pages, the sitemap and the website; and passes the translation, words, names, letter case, keyboard and font checks, layout at every size and both turnings, the fit guard, typing stays, panels, the Back and Forward walk and the speed budgets (file-size budgets may rise with a written reason, first-screen and tap budgets never). A section is not locked while its wave is not done.",
+     "done": {}
+    },
+    {
+     "sections": [
+      "10"
+     ],
+     "part": "Wave 11: Min Nan Chinese (Traditional characters), Niuean, Catalan, Sango, Kyrgyz, Dzongkha (Noto Serif Tibetan), Nepali (Devanagari already in place). Each wave covers everything for each language: its script and self-hosted fonts in design/fonts/scripts.v1.json, every word pack through tools/translation/claude_packs.py with no English left, plain words for every Lynk name, a keyboard layout, the offline LynkAssist pack, the country packs pointed at it, search pages, the sitemap and the website; and passes the translation, words, names, letter case, keyboard and font checks, layout at every size and both turnings, the fit guard, typing stays, panels, the Back and Forward walk and the speed budgets (file-size budgets may rise with a written reason, first-screen and tap budgets never). A section is not locked while its wave is not done.",
+     "done": {}
+    },
+    {
+     "sections": [
+      "11"
+     ],
+     "part": "Wave 12: Fiji Hindi (Latin), Fijian, Ngazidja Comorian, Ndzwani Comorian, Tahitian, Norwegian Nynorsk. Each wave covers everything for each language: its script and self-hosted fonts in design/fonts/scripts.v1.json, every word pack through tools/translation/claude_packs.py with no English left, plain words for every Lynk name, a keyboard layout, the offline LynkAssist pack, the country packs pointed at it, search pages, the sitemap and the website; and passes the translation, words, names, letter case, keyboard and font checks, layout at every size and both turnings, the fit guard, typing stays, panels, the Back and Forward walk and the speed budgets (file-size budgets may rise with a written reason, first-screen and tap budgets never). A section is not locked while its wave is not done.",
+     "done": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "Wave 13: Chamorro, Irish, Aymara, North Ndebele, Hakka Chinese (Traditional characters). Each wave covers everything for each language: its script and self-hosted fonts in design/fonts/scripts.v1.json, every word pack through tools/translation/claude_packs.py with no English left, plain words for every Lynk name, a keyboard layout, the offline LynkAssist pack, the country packs pointed at it, search pages, the sitemap and the website; and passes the translation, words, names, letter case, keyboard and font checks, layout at every size and both turnings, the fit guard, typing stays, panels, the Back and Forward walk and the speed budgets (file-size budgets may rise with a written reason, first-screen and tap budgets never). A section is not locked while its wave is not done.",
+     "done": {}
+    },
+    {
+     "sections": [
+      "13"
+     ],
+     "part": "Wave 14: Central Atlas Tamazight (Tifinagh, Noto Sans Tifinagh, with Latin offered), Māori, Hiri Motu, Manx. Each wave covers everything for each language: its script and self-hosted fonts in design/fonts/scripts.v1.json, every word pack through tools/translation/claude_packs.py with no English left, plain words for every Lynk name, a keyboard layout, the offline LynkAssist pack, the country packs pointed at it, search pages, the sitemap and the website; and passes the translation, words, names, letter case, keyboard and font checks, layout at every size and both turnings, the fit guard, typing stays, panels, the Back and Forward walk and the speed budgets (file-size budgets may rise with a written reason, first-screen and tap budgets never). A section is not locked while its wave is not done.",
+     "done": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "No language wave: the store apps carry the languages already built.",
+     "nothing": true
+    }
+   ]
   }
  ]
 }

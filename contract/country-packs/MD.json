@@ -6,12 +6,12 @@
  "currencies": [
   "MDL"
  ],
- "locale": "en-MD",
+ "locale": "ro-MD",
  "languages": [
   "ro"
  ],
  "regional_languages": [],
- "ui_language": "en",
+ "ui_language": "ro",
  "tz": "Europe/Chisinau",
  "time_zones": [
   "Europe/Chisinau"

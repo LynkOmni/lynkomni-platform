@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Writes the screen-text language packs that Claude translated (owner decision 2026-11-07).
 
-    python tools/translation/claude_packs.py <emulator> <folder with <lang>.json files of {key: translation}>
+    python tools/translation/claude_packs.py <emulator> <folder with <lang>.json files of {key: translation}> [<lang>,<lang>...]
+
+With a list of languages (a new language wave), only those languages' files are read and only their packs are written; every
+other language's pack stays exactly as it is.
 
 Each input file must have exactly the keys of web/emulators/<emulator>/strings.en.json (or web/shell/strings.en.json when
 the emulator is "shell": the shared shell's own words, merged into every emulator that uses the shell). Every translation passes the
@@ -17,13 +20,14 @@ sys.path.insert(0, ROOT)
 from services import translation as t  # noqa: E402
 
 
-def main(emulator, folder):
+def main(emulator, folder, only=None):
     SHARED = {"shell": os.path.join(ROOT, "web", "shell"), "pos": os.path.join(ROOT, "web", "pos"), "footer": os.path.join(ROOT, "web", "footer"), "tracking": os.path.join(ROOT, "web", "tracking"), "navigation": os.path.join(ROOT, "web", "navigation"), "chat": os.path.join(ROOT, "web", "chat"), "assist": os.path.join(ROOT, "web", "assist"), "office": os.path.join(ROOT, "web", "office"), "names": os.path.join(ROOT, "web", "names"), "nameinfo": os.path.join(ROOT, "web", "nameinfo"), "wait": os.path.join(ROOT, "web", "wait"), "shared": os.path.join(ROOT, "web", "shared"), "work": os.path.join(ROOT, "web", "work"), "fields": os.path.join(ROOT, "web", "fields"), "plans": os.path.join(ROOT, "web", "plans"), "waysin": os.path.join(ROOT, "web", "waysin"), "outlink": os.path.join(ROOT, "web", "outlink"), "permissions": os.path.join(ROOT, "web", "permissions")}   # shared word packs: the shell's, the POS devices' and the footer's words
     base = SHARED.get(emulator) or os.path.join(ROOT, "web", "emulators", emulator)
     catalog = json.load(open(os.path.join(base, "strings.en.json"), encoding="utf-8"))
     table, errors = {}, []
+    wanted = [x for x in only.split(",") if x] if only else None
     for lang in t.languages():
-        if lang == "en":
+        if lang == "en" or (wanted and lang not in wanted):
             continue
         path = os.path.join(folder, f"{lang}.json")
         if not os.path.isfile(path):
@@ -46,6 +50,8 @@ def main(emulator, folder):
     engine = t.TableTranslator(table)
     os.makedirs(os.path.join(base, "i18n"), exist_ok=True)
     for lang in t.languages():
+        if wanted and lang not in wanted:
+            continue
         why = {}
         pack = t.build_pack(catalog, lang, engine, reasons=why)
         if why:
@@ -54,11 +60,11 @@ def main(emulator, folder):
         with open(os.path.join(base, "i18n", f"{lang}.json"), "w", encoding="utf-8") as f:
             json.dump(pack, f, indent=1, ensure_ascii=False, sort_keys=True)
             f.write("\n")
-    print(f"wrote {len(t.languages())} packs for {emulator}")
+    print(f"wrote {len(wanted) if wanted else len(t.languages())} packs for {emulator}")
     return 0
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4):
         sys.exit(__doc__)
     sys.exit(main(*sys.argv[1:]))

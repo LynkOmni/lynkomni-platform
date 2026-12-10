@@ -6,12 +6,12 @@
  "currencies": [
   "HUF"
  ],
- "locale": "en-HU",
+ "locale": "hu-HU",
  "languages": [
   "hu"
  ],
  "regional_languages": [],
- "ui_language": "en",
+ "ui_language": "hu",
  "tz": "Europe/Budapest",
  "time_zones": [
   "Europe/Budapest"

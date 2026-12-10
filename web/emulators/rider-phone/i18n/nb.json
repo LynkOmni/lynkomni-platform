@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nb",
+ "native": "Norsk bokmål",
+ "source_sha256": "5de558789482aad8999a805acf9d80c334889d1850df81370e8ec96465eba06a",
+ "texts": {
+  "battery_10": "Svært lavt batteri. Sporingen oppdateres nå sjeldnere for å spare strøm.",
+  "battery_20": "Lavt batteri. Lad snart: leveringen din spores.",
+  "car_next": "Neste: {step}",
+  "car_stop": "Stopp kjøretøyet for å bruke skjermen.",
+  "car_voice_only": "Kjøring: bare tale. Si \"neste levering\" eller \"hentet\".",
+  "last_report": "Siste melding sendt: butikken vet at telefonen din snart slås av, og hvorfor.",
+  "rk_battery": "Batteri",
+  "rk_car": "Bilskjerm",
+  "rk_device": "Enhet (testing)",
+  "rk_moving": "Kjøretøyet er i bevegelse",
+  "rk_phone": "Telefon",
+  "rk_watch": "Klokke",
+  "sealed": "Overleveringen forseglet i Proof Chain: {seal}",
+  "shift_off": "Fri",
+  "shift_off_note": "Fri: ingenting deles eller spores.",
+  "shift_on": "På vakt",
+  "sos": "SOS",
+  "sos_cancel": "Avbryt",
+  "sos_confirm": "Sende SOS til butikken din og de betrodde kontaktene dine?",
+  "sos_send": "Send SOS",
+  "sos_sent": "SOS sendt. Butikken din og de betrodde kontaktene dine er varslet. Hvis du er i fare, ring det lokale nødnummeret.",
+  "title": "Budtelefon for leveringer med egne ansatte",
+  "watch_more": "Mer på telefonen"
+ }
+}

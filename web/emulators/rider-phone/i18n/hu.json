@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "5de558789482aad8999a805acf9d80c334889d1850df81370e8ec96465eba06a",
+ "texts": {
+  "battery_10": "Nagyon alacsony töltöttség. A követés most ritkábban frissül, hogy kíméljük az akkumulátort.",
+  "battery_20": "Alacsony töltöttség. Töltsd fel hamarosan: a szállításodat követjük.",
+  "car_next": "Következő: {step}",
+  "car_stop": "Állítsd meg a járművet a képernyő használatához.",
+  "car_voice_only": "Vezetés: csak hang. Mondd: \"következő szállítás\" vagy \"felvéve\".",
+  "last_report": "Utolsó üzenet elküldve: az üzlet tudja, hogy a telefonod hamarosan kikapcsol, és miért.",
+  "rk_battery": "Akkumulátor",
+  "rk_car": "Autós képernyő",
+  "rk_device": "Eszköz (tesztelés)",
+  "rk_moving": "A jármű mozog",
+  "rk_phone": "Telefon",
+  "rk_watch": "Óra",
+  "sealed": "Az átadás lepecsételve a Proof Chain láncban: {seal}",
+  "shift_off": "Műszakon kívül",
+  "shift_off_note": "Műszakon kívül: semmit nem osztunk meg és nem követünk.",
+  "shift_on": "Műszakban",
+  "sos": "SOS",
+  "sos_cancel": "Mégse",
+  "sos_confirm": "Küldesz SOS-t az üzletednek és a megbízható kapcsolataidnak?",
+  "sos_send": "SOS küldése",
+  "sos_sent": "SOS elküldve. Az üzleted és a megbízható kapcsolataid értesítést kaptak. Ha veszélyben vagy, hívd a helyi segélyhívó számot.",
+  "title": "Futártelefon a saját munkatársak szállításaihoz",
+  "watch_more": "Továbbiak a telefonon"
+ }
+}

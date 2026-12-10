@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "bs",
+ "native": "Bosanski",
+ "source_sha256": "5a07b25367504973634ecb58df3a3e7452b533631c7e8cf8c3c731c377dfd1e2",
+ "texts": {
+  "action_retry": "Pokušajte ponovo",
+  "emk_first_open": "Prvo otvaranje na ovom uređaju (još ništa nije sačuvano)",
+  "loading": "Učitavanje",
+  "ph_all_loaded": "To je sve",
+  "ph_draft_kept": "Vaš nacrt je sačuvan na ovom uređaju.",
+  "ph_logo_checking": "Vaš logo čeka provjeru. Do tada se prikazuju vaši inicijali.",
+  "ph_plans_where": "Vlasnik mijenja plan u Postavkama poslovanja, pod Planovi.",
+  "ph_recent": "Nedavno",
+  "ph_slow": "Ovo traje duže nego inače.",
+  "ph_suggested": "Predloženo",
+  "ph_updating": "Ažuriranje",
+  "ph_upgrade": "Nadogradnja",
+  "ph_what": "Šta radi:",
+  "ph_working": "Radi se"
+ }
+}

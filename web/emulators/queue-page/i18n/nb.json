@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nb",
+ "native": "Norsk bokmål",
+ "source_sha256": "b11bcb54aa7cb09028a9c6a049ade3e385c02bde19f853c37cfc40987b1bef87",
+ "texts": {
+  "qp_offline": "Ingen internett. Plassen din i køen beholdes; siden oppdateres når internett er tilbake.",
+  "qp_place": "Eksempelsted",
+  "qp_tab_public": "Køen nå",
+  "qp_tab_ticket": "Kølappen min",
+  "title": "LynkQueue på telefonen din"
+ }
+}

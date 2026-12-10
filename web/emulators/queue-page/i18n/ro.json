@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ro",
+ "native": "Română",
+ "source_sha256": "b11bcb54aa7cb09028a9c6a049ade3e385c02bde19f853c37cfc40987b1bef87",
+ "texts": {
+  "qp_offline": "Fără internet. Locul tău în coadă se păstrează; pagina se actualizează când revine internetul.",
+  "qp_place": "Loc exemplu",
+  "qp_tab_public": "Coada acum",
+  "qp_tab_ticket": "Bonul meu",
+  "title": "LynkQueue pe telefonul tău"
+ }
+}

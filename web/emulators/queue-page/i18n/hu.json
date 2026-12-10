@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "b11bcb54aa7cb09028a9c6a049ade3e385c02bde19f853c37cfc40987b1bef87",
+ "texts": {
+  "qp_offline": "Nincs internet. A helyed a sorban megmarad; az oldal frissül, amikor visszajön az internet.",
+  "qp_place": "Mintahely",
+  "qp_tab_public": "A sor most",
+  "qp_tab_ticket": "A sorszámom",
+  "title": "LynkQueue a telefonodon"
+ }
+}

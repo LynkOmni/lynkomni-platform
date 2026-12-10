@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "b11bcb54aa7cb09028a9c6a049ade3e385c02bde19f853c37cfc40987b1bef87",
+ "texts": {
+  "qp_offline": "Mana internet kanchu. Suyay siq'ipi kitiyki waqaychasqa; internet kutimuptin kay p'anqa musuqyachikun.",
+  "qp_place": "Rikuchina kiti",
+  "qp_tab_public": "Kunan suyay siq'i",
+  "qp_tab_ticket": "Papelniy",
+  "title": "LynkQueue telefonoykipi"
+ }
+}

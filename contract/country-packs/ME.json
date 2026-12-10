@@ -6,12 +6,13 @@
  "currencies": [
   "EUR"
  ],
- "locale": "en-ME",
+ "locale": "sr-ME",
  "languages": [
-  "sr"
+  "sr",
+  "sr-Latn"
  ],
  "regional_languages": [],
- "ui_language": "en",
+ "ui_language": "sr",
  "tz": "Europe/Podgorica",
  "time_zones": [
   "Europe/Podgorica"

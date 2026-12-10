@@ -6,12 +6,12 @@
  "currencies": [
   "EUR"
  ],
- "locale": "en-GR",
+ "locale": "el-GR",
  "languages": [
   "el"
  ],
  "regional_languages": [],
- "ui_language": "en",
+ "ui_language": "el",
  "tz": "Europe/Athens",
  "time_zones": [
   "Europe/Athens"

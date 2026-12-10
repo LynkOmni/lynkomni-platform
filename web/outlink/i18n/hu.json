@@ -1,0 +1,20 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "89cb170869a069dd6104487016798a60bc9af7e33867a95d4d79a82c6351ad12",
+ "texts": {
+  "ol_continue": "Tovább",
+  "ol_going": "Ide mész:",
+  "ol_leaving": "Elhagyod a LynkOmni oldalt",
+  "ol_lookalike": "Ez a cím nem a LynkOmni. Soha ne írd be ott a jelszavad, a PIN-kódod vagy a kódjaidat.",
+  "ol_lookalike_title": "Ez az oldal csak hasonlít a LynkOmni oldalra",
+  "ol_new_tab": "(új lapon nyílik meg)",
+  "ol_not_ours": "A LynkOmni nem felel ezért az oldalért, sem azért, amit kér tőled.",
+  "ol_on_phone": "Nyisd meg a saját telefonodon: olvasd be a kódot, vagy írd be a címet.",
+  "ol_qr_label": "QR-kód ehhez: {site}",
+  "ol_stay": "Maradok"
+ }
+}

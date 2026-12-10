@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sv",
+ "native": "Svenska",
+ "source_sha256": "141138e429e2b5cb9211d87050704603937403679870373b5268b0d257b1b751",
+ "texts": {
+  "title": "LynkVCard som ett riktigt kort",
+  "vc_failed": "Partnern godkände det inte. Inget drogs.",
+  "vc_my_card": "Mitt kort",
+  "vc_sample_note": "Ett exempelkort: numret, namnet och datumen är platshållare som aldrig kan fungera.",
+  "vc_twelve": "De tolv korten"
+ }
+}

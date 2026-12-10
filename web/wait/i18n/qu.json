@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "5a07b25367504973634ecb58df3a3e7452b533631c7e8cf8c3c731c377dfd1e2",
+ "texts": {
+  "action_retry": "Hukmanta ruway",
+  "emk_first_open": "Kay aparatupi ñawpaq kicharina (manaraq imapas waqaychasqa)",
+  "loading": "Apamuchkan",
+  "ph_all_loaded": "Chaylla",
+  "ph_draft_kept": "Qillqasqaykiqa kay aparatupi waqaychasqa karqa.",
+  "ph_logo_checking": "Unanchayki qhawarisqa kananpaq suyachkan. Chaykama sutiykipa ñawpaq qillqankuna rikhurinqa.",
+  "ph_plans_where": "Dueñoqa planta Negocio churapakuykunapi, Plankuna nisqapi tikran.",
+  "ph_recent": "Qayninlla",
+  "ph_slow": "Kayqa sapa kutimanta aswan unaytam ruwakuchkan.",
+  "ph_suggested": "Yuyaychasqa",
+  "ph_updating": "Musuqyachichkan",
+  "ph_upgrade": "Aswan hatun planman",
+  "ph_what": "Ima ruwasqan:",
+  "ph_working": "Llamk'achkan"
+ }
+}

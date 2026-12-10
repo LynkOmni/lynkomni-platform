@@ -1,0 +1,12 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sv",
+ "native": "Svenska",
+ "source_sha256": "e2860b4c2e65de13e4d1309ea0eed0c55c13e8950db3c00fd31e1ce13ebebf9a",
+ "texts": {
+  "k_waiting": "Klara biljetter väntar på att skickas",
+  "title": "LynkPOS köksskärm"
+ }
+}

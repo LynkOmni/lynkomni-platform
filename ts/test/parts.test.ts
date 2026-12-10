@@ -86,7 +86,7 @@ test("the page head: canonical, one alternate per language and x-default, noinde
   assert.equal(langUrl("https://lynkomni.com/pricing", "fr"), "https://lynkomni.com/fr/pricing");
   assert.equal(langUrl("https://lynkomni.com/", "en"), "https://lynkomni.com/");
   const h = pageHead({ url: "https://lynkomni.com/pricing", kind: "page", title_key: "help", description_key: "help", breadcrumb: ["/", "/pricing"], langs: "all" }, "fr", t, (p) => p);
-  assert.equal((h.match(/hreflang=/g) ?? []).length, 39);
+  assert.equal((h.match(/hreflang=/g) ?? []).length, 52);   // 51 language packs (Serbian in two scripts) and x-default
   assert.ok(/index, follow/.test(h));
   assert.ok(/noindex/.test(pageHead({ url: "https://app.lynkomni.com/pos", kind: "app", title_key: "help", description_key: "help", breadcrumb: ["/"], langs: ["en"] }, "en", t, (p) => p)));
 });

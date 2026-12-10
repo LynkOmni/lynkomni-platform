@@ -762,6 +762,111 @@
    "sample": "Terima kasih",
    "letters": "abcdefghijklmnopqrstuvwxyz",
    "mt": "ms"
+  },
+  "sr": {
+   "name": "Serbian",
+   "native": "Српски",
+   "script": "cyrillic",
+   "sample": "Хвала",
+   "letters": "ђјљњћџ",
+   "mt": "sr"
+  },
+  "sr-Latn": {
+   "name": "Serbian (Latin)",
+   "native": "Srpski (latinica)",
+   "script": "latin",
+   "sample": "Hvala",
+   "letters": "čćđšž",
+   "mt": "sr",
+   "form_of": "sr"
+  },
+  "sv": {
+   "name": "Swedish",
+   "native": "Svenska",
+   "script": "latin",
+   "sample": "Tack",
+   "letters": "åäö",
+   "mt": "sv"
+  },
+  "sm": {
+   "name": "Samoan",
+   "native": "Gagana Sāmoa",
+   "script": "latin",
+   "sample": "Faʻafetai",
+   "letters": "āēīōūʻ",
+   "mt": "sm"
+  },
+  "el": {
+   "name": "Greek",
+   "native": "Ελληνικά",
+   "script": "greek",
+   "sample": "Ευχαριστώ",
+   "letters": "αβγδεζηθλμξπσςφψω",
+   "mt": "el"
+  },
+  "qu": {
+   "name": "Quechua",
+   "native": "Runasimi",
+   "script": "latin",
+   "sample": "Sulpayki",
+   "letters": "ñchʼ",
+   "mt": "qu"
+  },
+  "ro": {
+   "name": "Romanian",
+   "native": "Română",
+   "script": "latin",
+   "sample": "Mulțumesc",
+   "letters": "ăâîșț",
+   "mt": "ro"
+  },
+  "nb": {
+   "name": "Norwegian Bokmål",
+   "native": "Norsk bokmål",
+   "script": "latin",
+   "sample": "Takk",
+   "letters": "æøå",
+   "mt": "no"
+  },
+  "hr": {
+   "name": "Croatian",
+   "native": "Hrvatski",
+   "script": "latin",
+   "sample": "Hvala",
+   "letters": "čćđšž",
+   "mt": "hr"
+  },
+  "bs": {
+   "name": "Bosnian",
+   "native": "Bosanski",
+   "script": "latin",
+   "sample": "Hvala",
+   "letters": "čćđšž",
+   "mt": "bs"
+  },
+  "be": {
+   "name": "Belarusian",
+   "native": "Беларуская",
+   "script": "cyrillic",
+   "sample": "Дзякуй",
+   "letters": "ўіё",
+   "mt": "be"
+  },
+  "bg": {
+   "name": "Bulgarian",
+   "native": "Български",
+   "script": "cyrillic",
+   "sample": "Благодаря",
+   "letters": "щъьюя",
+   "mt": "bg"
+  },
+  "hu": {
+   "name": "Hungarian",
+   "native": "Magyar",
+   "script": "latin",
+   "sample": "Köszönöm",
+   "letters": "áéíóöőúüű",
+   "mt": "hu"
   }
  },
  "budgets_kb": {

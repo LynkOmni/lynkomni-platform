@@ -6,7 +6,7 @@
  "currencies": [
   "EUR"
  ],
- "locale": "en-HR",
+ "locale": "hr-HR",
  "languages": [
   "hr"
  ],
@@ -14,7 +14,7 @@
   "it",
   "vec"
  ],
- "ui_language": "en",
+ "ui_language": "hr",
  "tz": "Europe/Zagreb",
  "time_zones": [
   "Europe/Zagreb"

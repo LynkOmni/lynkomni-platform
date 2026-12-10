@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "el",
+ "native": "Ελληνικά",
+ "source_sha256": "179dce659afa94c830a64d5faa580f37276aab4a52c951d0a1bdbbfb581944f0",
+ "texts": {
+  "ppl_after_payment": "Βαθμολογία μετά την πληρωμή",
+  "ppl_off": "Ανενεργό",
+  "ppl_on": "Ενεργό",
+  "ppl_rate_1": "Πολύ κακή",
+  "ppl_rate_2": "Κακή",
+  "ppl_rate_3": "Μέτρια",
+  "ppl_rate_4": "Καλή",
+  "ppl_rate_5": "Πολύ καλή",
+  "ppl_rate_title": "Πώς ήταν η επίσκεψή σας σήμερα;",
+  "ppl_rate_us": "Βαθμολογήστε μας",
+  "ppl_scan_to_answer": "Σαρώστε για να απαντήσετε στο τηλέφωνό σας.",
+  "ppl_thanks": "Ευχαριστούμε για την απάντηση.",
+  "title": "Οθόνη πελατών LynkPOS"
+ }
+}

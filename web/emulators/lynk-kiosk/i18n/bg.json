@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "bg",
+ "native": "Български",
+ "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "texts": {
+  "k_answer": "Кажете мнението си",
+  "k_answer_sub": "Анкета",
+  "k_attend": "Влизане или излизане",
+  "k_attend_sub": "Присъствие",
+  "k_camera": "Камерата работи",
+  "k_choose": "Изберете какво ви трябва.",
+  "k_home": "Започнете отначало",
+  "k_place": "Примерно място",
+  "k_reader": "Четецът на пръстови отпечатъци е свързан",
+  "k_ticket": "Вземете билет",
+  "k_ticket_sub": "Опашка",
+  "k_welcome": "Добре дошли",
+  "title": "LynkKiosk"
+ }
+}

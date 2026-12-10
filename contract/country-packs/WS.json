@@ -6,13 +6,13 @@
  "currencies": [
   "WST"
  ],
- "locale": "en-WS",
+ "locale": "sm-WS",
  "languages": [
   "sm",
   "en"
  ],
  "regional_languages": [],
- "ui_language": "en",
+ "ui_language": "sm",
  "tz": "Pacific/Apia",
  "time_zones": [
   "Pacific/Apia"

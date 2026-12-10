@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nb",
+ "native": "Norsk bokmål",
+ "source_sha256": "cfb73932105fcdbb082848517f7d3dbb959422f5723a3b046738b50bd99b2827",
+ "texts": {
+  "au_approve": "Godkjenn",
+  "au_approve_all": "Godkjenn alle",
+  "au_digest": "Samle i ett daglig sammendrag",
+  "au_escalate": "Ikke godkjent innen {hours} timer? Det går videre til neste person.",
+  "au_limit": "Høyst {n} om dagen",
+  "au_owner": "Svar for den: {name}",
+  "au_paused": "Satt på pause: {name} kjørte langt oftere enn vanlig i dag. Den forblir av til du slår den på igjen.",
+  "au_resume": "Slå på igjen",
+  "au_role_manager": "Leder",
+  "au_role_owner": "Eier",
+  "au_sample": "Eksempel",
+  "au_settings": "Innstillinger",
+  "au_step": "Trinn {n} av {total}: {role}",
+  "au_try": "Prøv på de siste {days} dagene",
+  "au_waiting": "Venter på godkjenning",
+  "au_would": "Ville ha startet {n} ganger. Ingenting ble endret.",
+  "title": "Eierens nettvisning på en bærbar PC"
+ }
+}

@@ -45,7 +45,7 @@ class Site(unittest.TestCase):
         self.assertTrue(any(p["url"] == "https://lynkomni.com/pricing" for p in built))
         self.assertTrue(all(urlparse(p["url"]).hostname == "lynkomni.com" for p in built))   # whole host name, never a prefix
         packs = {f[:-5]: json.load(open(os.path.join(WORDS, "i18n", f), encoding="utf-8"))["texts"] for f in os.listdir(os.path.join(WORDS, "i18n"))}
-        self.assertEqual(len(packs), 38)
+        self.assertEqual(len(packs), 51)   # 50 languages, Serbian in Cyrillic and Latin
         for p in built:
             if p["kind"] == "product":
                 self.assertIn("plain_key", p)                       # the title is the Lynk name and its plain word (names register)
@@ -57,7 +57,7 @@ class Site(unittest.TestCase):
         text = open(os.path.join(ROOT, "web", "site", "sitemap.xml"), encoding="utf-8").read()
         locs = re.findall(r"<loc>([^<]+)</loc>", text)
         built = [p for p in SEARCH["pages"] if p["status"] == "built"]
-        self.assertEqual(len(locs), len(built) * 38)
+        self.assertEqual(len(locs), len(built) * 51)
         self.assertNotIn("https://lynkomni.com/about</loc>", text)
         robots = open(os.path.join(ROOT, "web", "site", "robots.txt"), encoding="utf-8").read()
         self.assertIn("Sitemap: https://lynkomni.com/sitemap.xml", robots)

@@ -6,16 +6,15 @@
  "currencies": [
   "NOK"
  ],
- "locale": "en-NO",
+ "locale": "nb-NO",
  "languages": [
   "nb",
-  "no",
   "nn"
  ],
  "regional_languages": [
   "se"
  ],
- "ui_language": "en",
+ "ui_language": "nb",
  "tz": "Europe/Oslo",
  "time_zones": [
   "Europe/Oslo"

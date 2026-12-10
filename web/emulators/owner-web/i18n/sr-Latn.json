@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sr-Latn",
+ "native": "Srpski (latinica)",
+ "source_sha256": "cfb73932105fcdbb082848517f7d3dbb959422f5723a3b046738b50bd99b2827",
+ "texts": {
+  "au_approve": "Odobri",
+  "au_approve_all": "Odobri sve",
+  "au_digest": "Skupi u jedan dnevni pregled",
+  "au_escalate": "Nije odobreno u roku od {hours} sati? Ide sledećoj osobi.",
+  "au_limit": "Najviše {n} dnevno",
+  "au_owner": "Odgovori za to: {name}",
+  "au_paused": "Pauzirano: {name} se danas pokrenulo mnogo češće nego obično. Ostaje isključeno dok ga ponovo ne uključite.",
+  "au_resume": "Ponovo uključi",
+  "au_role_manager": "Menadžer",
+  "au_role_owner": "Vlasnik",
+  "au_sample": "Primer",
+  "au_settings": "Podešavanja",
+  "au_step": "Korak {n} od {total}: {role}",
+  "au_try": "Isprobaj na poslednjih {days} dana",
+  "au_waiting": "Čeka odobrenje",
+  "au_would": "Pokrenulo bi se {n} puta. Ništa nije promenjeno.",
+  "title": "Vlasnikov veb prikaz na laptopu"
+ }
+}

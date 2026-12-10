@@ -6,13 +6,13 @@
  "currencies": [
   "BYN"
  ],
- "locale": "ru-BY",
+ "locale": "be-BY",
  "languages": [
   "be",
   "ru"
  ],
  "regional_languages": [],
- "ui_language": "ru",
+ "ui_language": "be",
  "tz": "Europe/Minsk",
  "time_zones": [
   "Europe/Minsk"

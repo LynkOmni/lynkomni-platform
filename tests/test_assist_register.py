@@ -111,7 +111,7 @@ class TestKnowledgePack(unittest.TestCase):
 
     def test_one_pack_per_language_with_no_english_left(self):
         en = kp.build("2026-11-10", "en")
-        self.assertEqual(len(kp.LANGS), 38)
+        self.assertEqual(len(kp.LANGS), 51)
         for lang in kp.LANGS:
             p = kp.build("2026-11-10", lang)
             self.assertEqual(len(p["entries"]), len(en["entries"]), lang)

@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hr",
+ "native": "Hrvatski",
+ "source_sha256": "cfb73932105fcdbb082848517f7d3dbb959422f5723a3b046738b50bd99b2827",
+ "texts": {
+  "au_approve": "Odobri",
+  "au_approve_all": "Odobri sve",
+  "au_digest": "Skupi u jedan dnevni sažetak",
+  "au_escalate": "Nije odobreno unutar {hours} sati? Ide sljedećoj osobi.",
+  "au_limit": "Najviše {n} dnevno",
+  "au_owner": "Odgovori za to: {name}",
+  "au_paused": "Pauzirano: {name} se danas pokrenulo mnogo češće nego inače. Ostaje isključeno dok ga ponovno ne uključite.",
+  "au_resume": "Ponovno uključi",
+  "au_role_manager": "Voditelj",
+  "au_role_owner": "Vlasnik",
+  "au_sample": "Ogledni primjer",
+  "au_settings": "Postavke",
+  "au_step": "Korak {n} od {total}: {role}",
+  "au_try": "Isprobaj na zadnjih {days} dana",
+  "au_waiting": "Čeka odobrenje",
+  "au_would": "Pokrenulo bi se {n} puta. Ništa nije promijenjeno.",
+  "title": "Vlasnikov web prikaz na prijenosnom računalu"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nb",
+ "native": "Norsk bokmål",
+ "source_sha256": "141138e429e2b5cb9211d87050704603937403679870373b5268b0d257b1b751",
+ "texts": {
+  "title": "LynkVCard som et ekte kort",
+  "vc_failed": "Partneren godkjente det ikke. Ingenting ble trukket.",
+  "vc_my_card": "Kortet mitt",
+  "vc_sample_note": "Et eksempelkort: nummeret, navnet og datoene er plassholdere som aldri kan virke.",
+  "vc_twelve": "De tolv kortene"
+ }
+}

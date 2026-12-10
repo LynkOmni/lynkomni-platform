@@ -413,8 +413,9 @@ def site():
     chart = {th: {"svg": svg(visuals.get("chart-pricing-ladder", th).path), "alt": visuals.get("chart-pricing-ladder", th).alt} for th in ("light", "dark")}
     packs_dir = os.path.join(ROOT, "contract", "country-packs")
     with open(os.path.join(ROOT, "design", "fonts", "scripts.v1.json"), encoding="utf-8") as f:
-        langs = len(json.load(f)["languages"])
-    counts = {"products": len(out), "languages": langs, "countries": len([x for x in os.listdir(packs_dir) if x.endswith(".json") and x != "XX.json"])}
+        reg_langs = json.load(f)["languages"]
+    langs = len([v for v in reg_langs.values() if not v.get("form_of")])   # Serbian Latin is a written form of Serbian, not another language
+    counts = {"products": len(out), "languages": langs, "packs": len(reg_langs), "countries": len([x for x in os.listdir(packs_dir) if x.endswith(".json") and x != "XX.json"])}
     suite = {"members": list(billing.SUITE_MEMBERS), "family": "lynksuite"}
     return {"site": {"open": open_, "counts": counts, "recommended": reg["recommended_tier"]["tier"], "yearlyMonths": billing.YEARLY_MONTHS, "suite": suite, "chart": chart, "products": out, "groups": [{"id": g["id"], "label": g["label_key"], "families": g["families"]} for g in groups],
                      "pages": [{k: v for k, v in p.items() if k in ("url", "kind", "title_key", "description_key", "breadcrumb", "langs")} for p in pages if p["breadcrumb"][-1] in built],

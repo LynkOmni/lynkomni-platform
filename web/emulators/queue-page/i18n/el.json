@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "el",
+ "native": "Ελληνικά",
+ "source_sha256": "b11bcb54aa7cb09028a9c6a049ade3e385c02bde19f853c37cfc40987b1bef87",
+ "texts": {
+  "qp_offline": "Χωρίς internet. Η θέση σας στην ουρά κρατιέται· η σελίδα ενημερώνεται όταν επιστρέψει το internet.",
+  "qp_place": "Δείγμα χώρου",
+  "qp_tab_public": "Η ουρά τώρα",
+  "qp_tab_ticket": "Ο αριθμός μου",
+  "title": "LynkQueue στο τηλέφωνό σας"
+ }
+}

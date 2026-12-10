@@ -1,0 +1,23 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "bs",
+ "native": "Bosanski",
+ "source_sha256": "ff556803738b7c1ffdf5ba2f8ab72afb0a8b1a2b76b88b2e0f95cd963939cfff",
+ "texts": {
+  "k_answer": "Recite svoje mišljenje",
+  "k_answer_sub": "Anketa",
+  "k_attend": "Prijava ili odjava",
+  "k_attend_sub": "Prisustvo",
+  "k_camera": "Kamera radi",
+  "k_choose": "Izaberite šta vam treba.",
+  "k_home": "Počnite ispočetka",
+  "k_place": "Primjer mjesta",
+  "k_reader": "Čitač otisaka prstiju povezan",
+  "k_ticket": "Uzmite listić",
+  "k_ticket_sub": "Red",
+  "k_welcome": "Dobro došli",
+  "title": "LynkKiosk"
+ }
+}

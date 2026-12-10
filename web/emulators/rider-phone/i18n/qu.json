@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "5de558789482aad8999a805acf9d80c334889d1850df81370e8ec96465eba06a",
+ "texts": {
+  "battery_10": "Bateria ancha pisi. Qatipayqa kunan pisi kutillata musuqyachikun kallpata waqaychanapaq.",
+  "battery_20": "Bateria pisiyachkan. Usqhayta cargay: apachiyniykita qatipachkanku.",
+  "car_next": "Qatiqnin: {step}",
+  "car_stop": "Carrota sayachiy qhawanata llamk'achinaykipaq.",
+  "car_voice_only": "Manejaspa: kunkallawan. Niy \"qatiq apachiy\" utaq \"hap'isqa\".",
+  "last_report": "Qhipa willakuy kachasqa: tiendaqa yachan telefonoyki wañunqaña, imaraykuchus chaytapas.",
+  "rk_battery": "Bateria",
+  "rk_car": "Carropa qhawanan",
+  "rk_device": "Aparato (pruebay)",
+  "rk_moving": "Carroqa kuyuchkan",
+  "rk_phone": "Telefono",
+  "rk_watch": "Reloj",
+  "sealed": "Qusqaqa Proof Chain nisqapi sellasqa: {seal}",
+  "shift_off": "Mana llamk'aypichu",
+  "shift_off_note": "Mana llamk'aypichu: mana imapas rak'inakunchu nitaq qatipakunchu.",
+  "shift_on": "Llamk'aypi",
+  "sos": "SOS",
+  "sos_cancel": "Saqiy",
+  "sos_confirm": "¿SOS nisqata tiendaykiman confiasqa runaykikunamanpas kachankichu?",
+  "sos_send": "SOS kachay",
+  "sos_sent": "SOS kachasqa. Tiendayki confiasqa runaykikunapas willasqa kanku. Peligropi kaspaqa, suyuykipa emergencia yupayninman waqyay.",
+  "title": "Kikin llamk'aqkunawan apachinapaq apamuq telefono",
+  "watch_more": "Telefonopi aswan"
+ }
+}

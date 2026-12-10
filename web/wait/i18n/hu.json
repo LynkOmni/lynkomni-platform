@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "5a07b25367504973634ecb58df3a3e7452b533631c7e8cf8c3c731c377dfd1e2",
+ "texts": {
+  "action_retry": "Próbáld újra",
+  "emk_first_open": "Első megnyitás ezen az eszközön (még nincs mentve semmi)",
+  "loading": "Betöltés",
+  "ph_all_loaded": "Ennyi volt",
+  "ph_draft_kept": "A piszkozatod megmaradt ezen az eszközön.",
+  "ph_logo_checking": "A logód ellenőrzésre vár. Addig a monogramod látszik.",
+  "ph_plans_where": "A tulajdonos a Vállalkozás beállításaiban, a Csomagoknál módosítja a csomagot.",
+  "ph_recent": "Legutóbbiak",
+  "ph_slow": "Ez a szokásosnál tovább tart.",
+  "ph_suggested": "Javasolt",
+  "ph_updating": "Frissítés",
+  "ph_upgrade": "Magasabb csomag",
+  "ph_what": "Mit csinál:",
+  "ph_working": "Folyamatban"
+ }
+}

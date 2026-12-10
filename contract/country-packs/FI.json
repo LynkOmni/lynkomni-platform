@@ -6,7 +6,7 @@
  "currencies": [
   "EUR"
  ],
- "locale": "en-FI",
+ "locale": "sv-FI",
  "languages": [
   "fi",
   "sv"
@@ -14,7 +14,7 @@
  "regional_languages": [
   "sms"
  ],
- "ui_language": "en",
+ "ui_language": "sv",
  "tz": "Europe/Helsinki",
  "time_zones": [
   "Europe/Helsinki"

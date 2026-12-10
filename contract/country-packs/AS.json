@@ -6,14 +6,14 @@
  "currencies": [
   "USD"
  ],
- "locale": "en-AS",
+ "locale": "sm-AS",
  "languages": [
   "sm"
  ],
  "regional_languages": [
   "en"
  ],
- "ui_language": "en",
+ "ui_language": "sm",
  "tz": "Pacific/Pago_Pago",
  "time_zones": [
   "Pacific/Pago_Pago"

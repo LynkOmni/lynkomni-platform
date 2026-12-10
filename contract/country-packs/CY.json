@@ -6,13 +6,13 @@
  "currencies": [
   "EUR"
  ],
- "locale": "tr-CY",
+ "locale": "el-CY",
  "languages": [
   "el",
   "tr"
  ],
  "regional_languages": [],
- "ui_language": "tr",
+ "ui_language": "el",
  "tz": "Asia/Nicosia",
  "time_zones": [
   "Asia/Nicosia",

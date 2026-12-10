@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "b11bcb54aa7cb09028a9c6a049ade3e385c02bde19f853c37cfc40987b1bef87",
+ "texts": {
+  "qp_offline": "Leai se initaneti. O lou nofoaga i le laina e teu; e faʻafou lenei itulau pe a toe foʻi mai le initaneti.",
+  "qp_place": "Nofoaga faʻataʻitaʻi",
+  "qp_tab_public": "Le laina nei",
+  "qp_tab_ticket": "Laʻu pepa",
+  "title": "LynkQueue i lau telefoni"
+ }
+}

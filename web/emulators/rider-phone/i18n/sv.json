@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sv",
+ "native": "Svenska",
+ "source_sha256": "5de558789482aad8999a805acf9d80c334889d1850df81370e8ec96465eba06a",
+ "texts": {
+  "battery_10": "Mycket lågt batteri. Spårningen uppdateras nu mer sällan för att spara ström.",
+  "battery_20": "Lågt batteri. Ladda snart: din leverans spåras.",
+  "car_next": "Nästa: {step}",
+  "car_stop": "Stanna fordonet för att använda skärmen.",
+  "car_voice_only": "Körning: bara röst. Säg \"nästa leverans\" eller \"upphämtad\".",
+  "last_report": "Sista meddelandet skickat: butiken vet att din telefon snart stängs av, och varför.",
+  "rk_battery": "Batteri",
+  "rk_car": "Bilskärm",
+  "rk_device": "Enhet (test)",
+  "rk_moving": "Fordonet rör sig",
+  "rk_phone": "Telefon",
+  "rk_watch": "Klocka",
+  "sealed": "Överlämningen förseglad i Proof Chain: {seal}",
+  "shift_off": "Ledig",
+  "shift_off_note": "Ledig: inget delas eller spåras.",
+  "shift_on": "I tjänst",
+  "sos": "SOS",
+  "sos_cancel": "Avbryt",
+  "sos_confirm": "Skicka SOS till din butik och dina betrodda kontakter?",
+  "sos_send": "Skicka SOS",
+  "sos_sent": "SOS skickat. Din butik och dina betrodda kontakter har meddelats. Om du är i fara, ring ditt lokala nödnummer.",
+  "title": "Budtelefon för leveranser med egen personal",
+  "watch_more": "Mer i telefonen"
+ }
+}
