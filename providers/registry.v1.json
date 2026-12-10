@@ -3462,13 +3462,13 @@
    "done_when": "Rules, rewards and safe-harbour text are published and reports reach the security queue."
   },
   {
-   "id": "language_waves",
+   "id": "language_waves_1_2",
    "name": "Screen languages in two waves (review L2): wave 1 Chinese (Simplified, Traditional), Japanese, Korean, German, Italian, Russian, Turkish, Indonesian, Vietnamese; wave 2 Bengali, Tamil, Thai, Amharic, Hausa, Yoruba, Zulu, Filipino, Polish, Dutch, Ukrainian, Malay",
    "blocks": [],
-   "status": "pending",
-   "why_not_now": "Each wave adds fonts (Chinese, Japanese and Korean split into subsets within a size budget) and Claude-translated packs; Portuguese was added in Step 0 (16th language, v0.20.0) and the waves follow in build section 1 with the shared shell.",
+   "status": "done",
+   "why_not_now": "Done: waves 1 and 2 were built in build section 1 (38 languages, v0.20.0 onward); the later waves are the item language_waves.",
    "placeholders": [],
-   "done_when": "Every wave language is in design/fonts/scripts.v1.json with packs for every emulator and the layout check passes."
+   "done_when": "Done: every wave 1 and 2 language is in design/fonts/scripts.v1.json with packs for every emulator and the layout check passes."
   },
   {
    "id": "dmarc_quarantine",
@@ -3530,7 +3530,7 @@
    "name": "Interface language waves (design/fonts/language_waves.v1.json)",
    "blocks": [],
    "status": "pending",
-   "why_not_now": "94 national official languages are not yet interface languages; one wave of ten is added per build section from section 3 on, with fonts, translations and the layout test.",
+   "why_not_now": "83 official languages are not yet interface languages (50 are, with 51 packs, after wave 3 in section 5, v0.183.0). Waves 4 to 14 add them, one wave per build section from section 6 to section 13, as written in design/fonts/language_waves.v1.json (blueprint section 111); a section does not lock until its wave is done.",
    "placeholders": [],
    "done_when": "Every national official language of every country is an interface language.",
    "blocks_note": "a country opens in its best supported language meanwhile"
@@ -4202,21 +4202,24 @@
    "what": "Add the version tag v0.180.0 on GitHub the same way (Releases, Draft a new release, tag v0.180.0, target the merge commit of the staff expenses pull request, tick Set as the latest release, Publish release)",
    "why": "Working standards: every finished piece gets a Git tag; this session's connection to GitHub refuses tag pushes (9 December 2026)",
    "when": "after the pull request for v0.180.0 is merged",
-   "status": "open"
+   "status": "done",
+   "done_on": "2026-12-10"
   },
   {
    "id": "github-version-tag-v0-181-0",
    "what": "Add the version tag v0.181.0 on GitHub the same way (Releases, Draft a new release, tag v0.181.0, target the merge commit of the sales commission pull request, tick Set as the latest release, Publish release)",
    "why": "Working standards: every finished piece gets a Git tag; this session's connection to GitHub refuses tag pushes (9 December 2026)",
    "when": "after the pull request for v0.181.0 is merged",
-   "status": "open"
+   "status": "done",
+   "done_on": "2026-12-10"
   },
   {
    "id": "github-version-tag-v0-182-0",
    "what": "Add the version tag v0.182.0 on GitHub the same way (Releases, Draft a new release, tag v0.182.0, target the merge commit of the address system pull request, tick Set as the latest release, Publish release)",
    "why": "Working standards: every finished piece gets a Git tag; this session's connection to GitHub refuses tag pushes (9 December 2026)",
    "when": "after the pull request for v0.182.0 is merged",
-   "status": "open"
+   "status": "done",
+   "done_on": "2026-12-10"
   }
  ],
  "reminder": {
