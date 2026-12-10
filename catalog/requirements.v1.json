@@ -751,7 +751,7 @@
    ],
    "step": 6,
    "text": "Contracts, performance obligations, transaction price, variable consideration, modifications and recognition schedules",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "REV-002",
@@ -763,7 +763,7 @@
    ],
    "step": 6,
    "text": "Deferred revenue, contract assets and liabilities, milestone and subscription recognition",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "LSE-001",
@@ -2089,8 +2089,8 @@
     "REV-001",
     "REV-002"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_erp04.test.ts; project doc claude/lynkomni-erp04-test.md"
   },
   {
    "id": "ERP-05",

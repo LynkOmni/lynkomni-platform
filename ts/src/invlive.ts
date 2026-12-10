@@ -65,6 +65,9 @@ export class LiveInvoices {
   approvalOver = IR.approval.default_over_minor; base = "USD";
   private series: Record<string, number> = {}; private used = new Set<string>(); private byId = new Map<string, Invoice>(); private byNo = new Map<string, Invoice>();
   private credit = new Map<string, number>(); private books: LiveBooks | null = null;
+  /** LynkAcc's revenue engine as a door (ts/src/revlive.ts): an invoice with source "contract" and its contract id as ref credits
+   *  the contract asset first and the contract liability for the rest, never revenue (catalog/revenue.v1.json accounts). */
+  contracts: { billingLines(id: string, net: number): [string, number][] | string; billed(id: string, no: string, day: string, net: number): void } | null = null;
   constructor(public people: readonly IvPerson[], public today: () => string) {}
   private role = (who: string): string => this.people.find((p) => p.id === who)?.role ?? "";
   private pid(code: "INV" | "RCP"): string {
@@ -182,11 +185,15 @@ export class LiveInvoices {
     return this.doIssue(i, by);
   }
   private doIssue(i: Invoice, by: string): IvRes {
-    const day = this.today(), c = this.customer(i.customer)!, no = this.nextNumber("INV");
+    const day = this.today(), c = this.customer(i.customer)!;
+    const income = i.source === "contract" && this.contracts ? this.contracts.billingLines(i.ref, i.base.net) : [["4000", i.base.net] as [string, number]];
+    if (typeof income === "string") return { ok: false, why: income };
+    const no = this.nextNumber("INV");
     if (this.books) {
-      const r = this.books.invoiceFromSales({ date: day, customer: this.party(c, i.currency), due: dueDate(IR, day, i.term), no, income: [["4000", i.base.net]], taxes: i.base.tax ? [["2100", i.base.tax]] : [], by });
+      const r = this.books.invoiceFromSales({ date: day, customer: this.party(c, i.currency), due: dueDate(IR, day, i.term), no, income, taxes: i.base.tax ? [["2100", i.base.tax]] : [], by });
       if (!r.ok) { this.giveBack("INV", no); return { ok: false, why: r.why ?? "iv_why_state" }; }
     }
+    if (i.source === "contract" && this.contracts) this.contracts.billed(i.ref, no, day, i.base.net);
     i.no = no; i.issued = day; i.due = dueDate(IR, day, i.term); i.state = "issued"; this.byNo.set(no, i);
     this.say(c, no, "issued");
     this.useCredit(c, i.currency, day, by);                                          // a credit balance in that currency is used at once
