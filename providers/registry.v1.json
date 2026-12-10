@@ -4161,7 +4161,8 @@
    "what": "Clear the billing issue on the LynkOmni GitHub account (github.com/organizations/LynkOmni/settings/billing): GitHub has locked the account, so no check runs and no pull request can be merged",
    "why": "Working standards: a change is merged into main only when every check is green; with the account locked, GitHub starts no checks (pull request 298, 8 December 2026)",
    "when": "now",
-   "status": "open"
+   "status": "open",
+   "then": "Claude, the moment the payment clears (decision 2026-12-09): (1) run every workflow on main again (ci with its Kotlin and postgres-schema jobs, codeql in all six languages, ios-macos for Swift, translation, brand-sync, cd and version-tag, which can then add the missing tags itself) and fix whatever they find in versions v0.175.0 onward first; (2) clear every annotation and warning in those runs (for example a deprecated Node.js version) by moving to the action's current major version; (3) re-run the checks of any open pull request and merge the waiting Dependabot updates once green; (4) end the local-checks exception: from then on a pull request merges only on GitHub's own green checks, and the decision diary says so."
   },
   {
    "id": "github-version-tags",
