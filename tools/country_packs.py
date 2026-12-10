@@ -33,6 +33,19 @@ def _zone_tab():
     return dict(out)
 
 
+OWN_NAMES = os.path.join(ROOT, "contract", "country-names")
+
+
+def _own_names(lang):
+    """Country names for a language CLDR does not carry yet (contract/country-names/<lang>.json); only names with an established
+    form are listed, every other country keeps its English name. CLDR replaces the file once it has the language."""
+    path = os.path.join(OWN_NAMES, f"{lang}.json")
+    if not os.path.isfile(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)["names"]
+
+
 def _registry():
     with open(os.path.join(ROOT, "design", "fonts", "scripts.v1.json"), encoding="utf-8") as f:
         return json.load(f)
@@ -44,10 +57,12 @@ def build():
     zones = _zone_tab()
     tender, langs_by_terr, fractions = get_global("territory_currencies"), get_global("territory_languages"), get_global("currency_fractions")
     reg = _registry(); ui = sorted(reg["languages"])
-    names = {}
-    for lang in ui:   # CLDR has no locale for a few languages (Samoan): their country names fall back to English until CLDR adds them
+    names, own = {}, {}
+    for lang in ui:   # CLDR has no locale for a few languages (Samoan): their own names file is used, English for the rest, until CLDR adds them
         try: names[lang] = Locale.parse(lang.replace("-", "_"))
-        except Exception: names[lang] = None
+        except Exception:
+            names[lang] = None
+            own[lang] = _own_names(lang)
     countries, packs, currencies, unsupported = {}, {}, {}, defaultdict(float)
     for code in sorted(zones):
         cur = [c for c, start, end, is_tender in tender.get(code, []) if end is None and is_tender]
@@ -66,7 +81,7 @@ def build():
         for l in official:
             if l not in reg["languages"]: unsupported[l] += 1 + sum(v.get("population_percent", 0) for k, v in spoken.items() if _ui_code(k) == l) / 100
         ui_first = supported[0] if supported else FALLBACK_UI
-        countries[code] = {"code": code, "name": names["en"].territories.get(code, code), "names": {lang: (loc or names["en"]).territories.get(code, names["en"].territories.get(code, code)) for lang, loc in names.items()},
+        countries[code] = {"code": code, "name": names["en"].territories.get(code, code), "names": {lang: (loc.territories.get(code, names["en"].territories.get(code, code)) if loc else own[lang].get(code, names["en"].territories.get(code, code))) for lang, loc in names.items()},
                            "currency": currency, "currencies": cur, "tz": zones[code], "languages": official, "regional_languages": regional, "ui_language": ui_first}
         path = os.path.join(PACKS, f"{code}.json")
         old = json.load(open(path, encoding="utf-8")) if os.path.isfile(path) else {}
@@ -130,7 +145,10 @@ WAVES = [
 # Written forms come from the country packs and the owner's choice, never guessed (9 December 2026).
 FORMS = {"sr": "Cyrillic, with Latin offered (sr-Latn)", "uz": "Latin", "az": "Latin", "tk": "Latin", "mn": "Cyrillic",
          "nan": "Traditional Chinese characters", "hak": "Traditional Chinese characters", "tzm": "Tifinagh, with Latin offered",
-         "hif": "Latin"}
+         "hif": "Latin", "to": "Tongan with the fakauʻa (ʻ) and macrons", "mi": "Māori with macrons (the Māori Language Commission's standard)",
+         "ty": "Tahitian with the ʻeta (ʻ) and macrons (Académie tahitienne)", "gn": "Paraguayan Guarani in the official alphabet",
+         "ay": "Aymara in the unified three-vowel alphabet", "ht": "Haitian Creole in the official spelling", "kl": "Kalaallisut in the 1973 spelling",
+         "fj": "Standard Fijian", "qu": "Southern Quechua in the unified three-vowel alphabet (a, i, u), shared by Peru and Bolivia; Spanish loanwords for technical terms"}
 OFFERED_FORMS = {"sr": "sr-Latn"}   # default form first, the offered one selectable beside it (Tamazight's Latin joins in wave 14)
 NEW_SCRIPTS = {"hy": "armenian", "ka": "georgian", "dv": "thaana", "km": "khmer", "lo": "lao", "si": "sinhala", "my": "myanmar",
                "dz": "tibetan", "tzm": "tifinagh"}
