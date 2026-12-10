@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "agreed": "owner 2026-12-10: no native-speaker review, for LynkOmni as for Yuhshi; LynkOmni's language list is the master copy for both; every language is translated by the system and fully tested to be correct (project doc claude/lynkomni-language-waves.md, section Full translation testing; master blueprint section 111.4)",
+ "rule": "Every interface language, now and in every later wave, passes all eleven checks before its build section locks, again before go-live in any country that uses it, and after every change to English text. One failing text fails the language. Automatic checks run on every pack in every build. Recorded checks are done when a language is translated or changed, and each pack's record carries the fingerprint of the exact texts it checked, so any later change to a text makes the record stale and the language untested again. A country goes live only in languages that are fully tested; until then it opens in its best fully tested official language.",
+ "replaces": "the later item native_speaker_review, removed 2026-12-10",
+ "records_dir": "contract/translation-checks",
+ "checks": [
+  {"id": "complete", "how": "automatic", "name": "Complete", "what": "Every key of every word pack is translated from the current English; nothing is missing, stale, extra or left in English (product, brand and provider names excepted)."},
+  {"id": "untouched", "how": "automatic", "name": "Untouched parts", "what": "Product, brand and provider names, {placeholders}, numbers, codes and addresses come back exactly as in English."},
+  {"id": "meaning", "how": "recorded", "name": "Meaning by back-translation", "what": "Every text is translated back to English independently and compared with the original; a text whose meaning moved is translated again until it passes."},
+  {"id": "two_passes", "how": "recorded", "name": "Two independent passes", "what": "Every text is translated twice independently and the two are compared; any difference in meaning is resolved before the text is kept."},
+  {"id": "glossary", "how": "recorded", "name": "One term, one word", "what": "The language's glossary fixes each recurring term once (the terms listed under glossary_terms) and every text uses it."},
+  {"id": "alphabet", "how": "automatic", "name": "Own alphabet and spelling", "what": "Only the letters of the language's script and its official spelling (tools/country_packs.py FORMS), with its special letters; never a plain apostrophe in place of a letter."},
+  {"id": "counts", "how": "recorded", "name": "Counts", "what": "Every text with a count (the placeholders under count_placeholders) reads correctly in the language's plural forms (CLDR plural rules) with 0, 1, 2, 5, 11 and 100; where the language cannot say it with one form, it is worded so one form fits all."},
+  {"id": "voice", "how": "recorded", "name": "Same voice", "what": "One form of address throughout each language (formal or familiar, as written under voice), never mixed."},
+  {"id": "crucial", "how": "recorded", "name": "Crucial texts checked twice", "what": "Texts about payments, refunds, PINs, passwords, consent, privacy, legal terms, safety and errors (found by crucial_words) get a second back-translation; a wrong meaning in any of them blocks the whole wave."},
+  {"id": "on_screen", "how": "automatic", "name": "On screen", "what": "Every screen in every language at every size and both turnings, long text and right to left: nothing cut, overlapping or left in English (tests/test_layout_i18n.py, the fit guard, the words guard, letter case and typing checks)."},
+  {"id": "recorded", "how": "automatic", "name": "Recorded", "what": "Each pack of each language has a record of the recorded checks with the fingerprint of the texts it checked, the number of texts checked and the number translated again; a missing or stale record means the language is not fully tested."}
+ ],
+ "glossary_terms": ["sale", "invoice", "receipt", "refund", "payment", "balance", "account", "cash", "customer", "supplier", "order", "stock", "price", "discount", "tax", "queue", "ticket", "booking", "sign in", "sign up", "password", "PIN", "settings", "staff", "business"],
+ "count_placeholders": ["n", "count", "days", "number", "m", "h", "w", "day", "month", "used", "total", "items", "people", "places", "minutes", "hours", "weeks", "months", "years"],
+ "crucial_words": ["pay", "paid", "payment", "refund", "PIN", "password", "passkey", "consent", "privacy", "terms", "legal", "safety", "safe", "fraud", "delete", "card", "money", "cash", "charge", "duress", "recovery", "error", "failed", "wrong"],
+ "voice": {"default": "the polite form where the language has one (for example vous, usted, Sie, вы), the plain form where it has only one", "note": "Set once per language when it is translated and kept for every later text."},
+ "apostrophe_letters": {"sm": "ʻ", "to": "ʻ", "ty": "ʻ", "haw": "ʻ"},
+ "due_rule": "A language not yet fully tested is due in the build section of its wave (design/fonts/language_waves.v1.json); the languages built before wave 4 (waves 1 to 3) are due in section 5.",
+ "go_live": "Section 14 (going live) checks that every language a live country uses is fully tested."
+}
