@@ -82,7 +82,8 @@
     },
     {
      "code": "qu",
-     "name": "Quechua"
+     "name": "Quechua",
+     "form": "Southern Quechua in the unified three-vowel alphabet (a, i, u), shared by Peru and Bolivia; Spanish loanwords for technical terms"
     },
     {
      "code": "ro",
@@ -178,7 +179,8 @@
     },
     {
      "code": "to",
-     "name": "Tongan"
+     "name": "Tongan",
+     "form": "Tongan with the fakauʻa (ʻ) and macrons"
     },
     {
      "code": "fi",
@@ -245,11 +247,13 @@
     },
     {
      "code": "kl",
-     "name": "Kalaallisut"
+     "name": "Kalaallisut",
+     "form": "Kalaallisut in the 1973 spelling"
     },
     {
      "code": "ht",
-     "name": "Haitian Creole"
+     "name": "Haitian Creole",
+     "form": "Haitian Creole in the official spelling"
     },
     {
      "code": "sn",
@@ -257,7 +261,8 @@
     },
     {
      "code": "gn",
-     "name": "Guarani"
+     "name": "Guarani",
+     "form": "Paraguayan Guarani in the official alphabet"
     },
     {
      "code": "so",
@@ -428,7 +433,8 @@
     },
     {
      "code": "fj",
-     "name": "Fijian"
+     "name": "Fijian",
+     "form": "Standard Fijian"
     },
     {
      "code": "zdj",
@@ -440,7 +446,8 @@
     },
     {
      "code": "ty",
-     "name": "Tahitian"
+     "name": "Tahitian",
+     "form": "Tahitian with the ʻeta (ʻ) and macrons (Académie tahitienne)"
     },
     {
      "code": "nn",
@@ -464,7 +471,8 @@
     },
     {
      "code": "ay",
-     "name": "Aymara"
+     "name": "Aymara",
+     "form": "Aymara in the unified three-vowel alphabet"
     },
     {
      "code": "nd",
@@ -491,7 +499,8 @@
     },
     {
      "code": "mi",
-     "name": "Māori"
+     "name": "Māori",
+     "form": "Māori with macrons (the Māori Language Commission's standard)"
     },
     {
      "code": "ho",

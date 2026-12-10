@@ -2,6 +2,13 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.183.1 (2026-12-10)
+- Fixed: country names in Samoan. CLDR has no Samoan locale yet, so the build now reads contract/country-names/sm.json for a language CLDR does not carry: 47 countries with an established Samoan name (Amerika, Niu Sila, Ausetalia, Peretania, Farani, Siamani, Saina, Iapani, Fiti, Toga and the rest); every other country keeps its English name, as Samoan readers use. When CLDR adds Samoan, its names take over. Later small languages use the same file kind.
+- Fixed: Samoan now writes the glottal stop with the ʻokina letter everywhere (333 texts used a plain apostrophe).
+- Changed: Quechua follows Southern Quechua in the unified three-vowel alphabet shared by Peru and Bolivia, with Spanish loanwords for technical terms; 37 texts brought to that spelling (chiqaq, qhipan).
+- New, for later: native-speaker review of the language packs before go-live in each country (smallest languages first, Samoan and Quechua from wave 3) and "Suggest a better wording" beside the language choice (help pages in section 6, staff approval in section 12), both in the later list of the provider ledger.
+- New, standing rule for every later wave (owner, 10 December 2026): a language CLDR does not carry ships its own country-names file in its wave (a new test fails without it); each language uses its official spelling and special letters, decided in advance where known (Tongan, Māori, Tahitian, Guarani, Aymara, Haitian Creole, Kalaallisut, Fijian); a language with varieties has its variety decided from the country packs before translating; and every new language joins the native-speaker review and "Suggest a better wording" items.
+
 ## v0.183.0 (2026-12-10)
 - New: language wave 3 (LANGUAGE WAVES UPDATE, owner 9 December 2026, master blueprint section 111). LynkOmni now speaks 50 languages: Serbian, Swedish, Samoan, Greek, Quechua, Romanian, Norwegian Bokmål, Croatian, Bosnian, Belarusian, Bulgarian and Hungarian joined. Every word pack (41 of them, 8,709 different texts) is translated through claude_packs.py with no English left, and every Lynk name has its plain word in each.
 - New: Serbian is offered in both scripts. Cyrillic is the default; Serbian (Latin) is an exact letter-for-letter form of the same pack, so there are 51 language packs. Norwegian "no" is served by the Bokmål pack and is never translated twice.

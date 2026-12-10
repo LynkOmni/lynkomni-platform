@@ -63,6 +63,35 @@ class EveryCountry(unittest.TestCase):
         for code in list(self.countries)[::7]:                       # a sample across the alphabet keeps the test quick
             self.assertEqual(providers.availability("pos", code)["state"], "available", code)      # never waits on a partner
             self.assertEqual(providers.availability("payments", code)["state"], "coming_soon" if code not in ("RW", "KE", "NG", "GH", "UG", "TZ", "IN", "US", "AE") else providers.availability("payments", code)["state"], code)
+    def test_own_country_names_fill_in_only_where_cldr_has_no_language(self):
+        """contract/country-names/<lang>.json is used only for a language CLDR does not carry (Samoan now); its codes are real
+        countries, its names are used, and every other country keeps its English name."""
+        from babel import Locale
+        folder = os.path.join(ROOT, "contract", "country-names")
+        for f in sorted(os.listdir(folder)):
+            lang = f[:-5]
+            own = read(os.path.join(folder, f))
+            self.assertEqual(own["language"], lang)
+            with self.assertRaises(Exception):
+                Locale.parse(lang.replace("-", "_"))            # once CLDR has the language, its names replace the file
+            for code, name in own["names"].items():
+                self.assertIn(code, self.countries, f"{lang}: {code}")
+                self.assertEqual(self.countries[code]["names"][lang], name)
+            for code, c in self.countries.items():
+                if code not in own["names"]:
+                    self.assertEqual(c["names"][lang], c["name"], f"{lang}: {code} keeps its English name")
+
+    def test_every_language_cldr_does_not_carry_has_its_own_country_names(self):
+        """Standing rule (owner, 10 December 2026): a language CLDR does not carry ships with contract/country-names/<lang>.json in
+        the wave that adds it (established names only, English for the rest), so no wave is left with English-only country names."""
+        from babel import Locale
+        ui = read(os.path.join(ROOT, "design", "fonts", "scripts.v1.json"))["languages"]
+        for lang in ui:
+            try:
+                Locale.parse(lang.replace("-", "_"))
+            except Exception:
+                self.assertTrue(os.path.isfile(os.path.join(ROOT, "contract", "country-names", f"{lang}.json")), f"{lang}: add contract/country-names/{lang}.json")
+
     def test_language_waves_cover_every_official_language_not_yet_supported(self):
         """Wave 2 is exactly blueprint 43 G (minus what is already supported); waves 3 to 14 are the owner's list of 9 December 2026,
         one per build section from 5 to 13 (none in 14), with their done state true to the register; anything else is planned."""
