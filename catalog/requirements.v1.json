@@ -588,7 +588,7 @@
    ],
    "step": 6,
    "text": "Asset register with categories, components, location, custodian, life, residual and conventions",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "FA-002",
@@ -600,7 +600,7 @@
    ],
    "step": 6,
    "text": "Capitalisation, construction in progress, transfers, impairment, revaluation, disposal",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "FA-003",
@@ -610,7 +610,7 @@
    "doors": [],
    "step": 6,
    "text": "Depreciation methods with effective dates, schedules, journals and roll-forward",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "FA-004",
@@ -622,7 +622,7 @@
    ],
    "step": 6,
    "text": "Physical verification, evidence, insurance and maintenance links; asset subledger agrees to GL",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "TAX-001",
@@ -773,7 +773,7 @@
    "doors": [],
    "step": 6,
    "text": "Lease register, options, schedule, discount rate, right-of-use asset, liability, remeasurement",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "CO-001",
@@ -1084,7 +1084,11 @@
    ],
    "step": 6,
    "text": "Construction in progress settled to assets; time-and-materials, fixed, milestone and percentage-of-completion billing",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/fixlive.ts",
+    "marker": "settle(cipId: string, rows:"
+   }
   },
   {
    "id": "HCM-001",
@@ -2165,8 +2169,8 @@
     "LSE-001",
     "FA-004"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_erp08.test.ts; project doc claude/lynkomni-erp08-test.md"
   },
   {
    "id": "ERP-09",

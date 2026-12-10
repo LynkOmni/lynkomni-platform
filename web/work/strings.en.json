@@ -735,5 +735,7 @@
  "wk_commission_in_crm": "Commission is kept in LynkCRM. Open LynkCRM to see statements and runs.",
  "py_k_commission": "Sales commission",
  "wk_revenue_in_acc": "Contract milestones are kept in LynkAcc.",
- "wk_page_pj_revenue": "Contract milestones"
+ "wk_page_pj_revenue": "Contract milestones",
+ "wk_capital_in_acc": "Assets being built are kept in LynkAcc.",
+ "wk_page_pj_capital": "Assets being built"
 }
