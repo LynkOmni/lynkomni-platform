@@ -733,5 +733,7 @@
  "py_k_reimbursement": "Expenses repaid",
  "wk_page_hr_commission": "Commission",
  "wk_commission_in_crm": "Commission is kept in LynkCRM. Open LynkCRM to see statements and runs.",
- "py_k_commission": "Sales commission"
+ "py_k_commission": "Sales commission",
+ "wk_revenue_in_acc": "Contract milestones are kept in LynkAcc.",
+ "wk_page_pj_revenue": "Contract milestones"
 }

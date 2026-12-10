@@ -9,6 +9,7 @@ import { CONTRACT_PAGES } from "../src/contractview.js";
 import { INV_PAGES } from "../src/invview.js";
 import { EXP_PAGES } from "../src/expview.js";
 import { COM_PAGES } from "../src/comview.js";
+import { RV_PAGES } from "../src/revview.js";
 import { NAV } from "../src/navigation.generated.js";
 import { keepValue } from "../src/storage.js";
 import { ACC_KEEP } from "../src/accview.js";
@@ -28,7 +29,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("LynkCRM starts empty with a first step, and a loaded sample group is labelled Sample on every page", () => {
@@ -282,4 +283,18 @@ test("the commission pages start with a first step, and a loaded sample is label
   //    Eric: 6,000,000 + 1,000,000 = 7,000,000 of 5,000,000 (140%): 500,000 + 2,000,000 × 15% = 800,000; Aline 3,000,000 → 300,000;
   //    Patrick 2,000,000 → 200,000; total 1,300,000.
   assert.equal(run.total, 1_300_000);
+});
+test("the contract revenue pages start with a first step, and a loaded sample is labelled Sample on every page", () => {
+  const v = view();
+  assert.ok(v.rev.draw("acc_revenue").includes(EN["rv_first"]!));
+  v.act("of:rv:sample");
+  for (const p of RV_PAGES) { const html = v.rev.draw(p); assert.ok(html.includes(EN["rv_sample_on"]!), `${p} is labelled Sample`); assert.ok(!html.includes("MISSING:"), `${p}: ${html.match(/MISSING:\w+/)?.[0]}`); }
+  //    The sample: three contracts approved; last month recognised and approved in LynkAcc, so the contracts and the books agree.
+  const X = v.rev.X;
+  assert.equal(X.contracts.filter((c) => c.state === "active").length, 3);
+  assert.equal(X.runs.length, 1);
+  assert.ok(v.acc.books.gl.posted(`rev:${X.runs[0]!.month}`));
+  assert.deepEqual(X.balances(), { liability: v.acc.books.balance("2520"), asset: v.acc.books.balance("1160") });
+  //    C-1001's 22,500.00 bill went through LynkInv to the contract: nothing of it is revenue by itself.
+  assert.ok(v.inv.L.invoices.some((i) => i.source === "contract" && i.no));
 });
