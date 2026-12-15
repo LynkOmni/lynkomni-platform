@@ -26,6 +26,7 @@ import { OFFICE_PATHS, OFFICE_SERVICES, OfficeView } from "../../../ts/src/offic
 import type { OfficeService } from "../../../ts/src/officeview.js";
 import type { InvView } from "../../../ts/src/invview.js";
 import { WORK_PATHS, WORK_SERVICES, WorkView } from "../../../ts/src/workview.js";
+import { pfInvoicerFor } from "../../../ts/src/portlive.js";
 import type { WorkService } from "../../../ts/src/workview.js";
 import { watchNames, namePair } from "../../../ts/src/names.js";
 import { mayShow, slotHtml, whyHtml } from "../../../ts/src/ads.js";
@@ -262,9 +263,9 @@ const DSH = panelShell({
 const AD = { on: false, why: false, reported: false };
 const adSlot = (): string => !mayShow("dashboard_card", { screen: "dashboard", country_on: AD.on, ad_free: S.tier !== "free" }) ? ""
   : slotHtml("dashboard_card", { id: "sample-ad", text: t("ad_sample_text"), sample: true }, { t, esc, icon }) + (AD.why ? whyHtml({ t, esc, icon }) : "") + (AD.reported ? `<p class="ad-why" role="status">${esc(t("ad_reported"))}</p>` : "");
-const OV = new OfficeView({ t, money: (n) => C.money(n), icon, chip, nav: NAV, role: "owner", user: "u-owner", today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, country: () => S.country, ad: adSlot, online: () => S.online });
+const OV = new OfficeView({ projects: (page, title) => WV.port.door(page, title), portfolio: () => WV.port.P, t, money: (n) => C.money(n), icon, chip, nav: NAV, role: "owner", user: "u-owner", today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, country: () => S.country, ad: adSlot, online: () => S.online });
 // ---- LynkHR, LynkProj and LynkFiles in the browser (build section 4B step 4): ts/src/workview.ts on the real rules of hr.ts, project.ts and files.ts
-const WV = new WorkView({ t, money: (n) => C.money(n), icon, chip, nav: NAV, today: "2026-11-25", dealPlans: () => OV.pipe.deals.plans(OV.pipe.who), contracts: () => OV.ct.draw("fl_contracts"), books: () => OV.acc.books, expenses: (page) => OV.exp.draw(page), commission: (page) => OV.com.draw(page), revenue: (page) => OV.rev.draw(page), capital: (page) => OV.fa.draw(page) });
+const WV = new WorkView({ invoicer: () => pfInvoicerFor(OV.inv.L), t, money: (n) => C.money(n), icon, chip, nav: NAV, today: "2026-11-25", dealPlans: () => OV.pipe.deals.plans(OV.pipe.who), contracts: () => OV.ct.draw("fl_contracts"), books: () => OV.acc.books, expenses: (page) => OV.exp.draw(page), commission: (page) => OV.com.draw(page), success: (page) => OV.cs.draw(page), revenue: (page) => OV.rev.draw(page), capital: (page) => OV.fa.draw(page) });
 const work = (): WorkService | null => (WORK_SERVICES as readonly string[]).includes(S.place) ? (S.place as WorkService) : null;
 const office = (): OfficeService | null => (OFFICE_SERVICES as readonly string[]).includes(S.place) ? (S.place as OfficeService) : null;
 function page(): string { const o = office(); if (o) return `<div class="of-room">${OV.draw(o, S.office || OV.pages(o)[0]!.id)}</div>`; const w = work(); if (w) return `<div class="of-room">${WV.draw(w, S.office || WV.pages(w)[0]!.id)}</div>`; return S.place ? placePage() : (SHARED_PAGES as readonly string[]).includes(S.page) ? sharedOwner(S.page as SharedPage) : S.page === "plans" ? plansOwner() : ({ today, sales, devices, staff, commissions, automations, sharing, tracking } as Record<string, () => string>)[S.page]!(); }
@@ -349,12 +350,14 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   const OFFICE_STATES = OFFICE_SERVICES.flatMap((svc) => OV.pages(svc).map((p) => p.id));
   const WORK_STATES = WORK_SERVICES.flatMap((svc) => WV.pages(svc).map((p) => p.id));        // every LynkHR, LynkProj and LynkFiles page too        // every office page, so every check visits it
-  stateButtons($("#stateButtons"), [...PAGES, "why", "new-sale", ...OFFICE_STATES, ...WORK_STATES, "inv_record", "crm_record", "crm_lead", "crm_deal", "fl_contract", "acc_send"], (k) => {
+  stateButtons($("#stateButtons"), [...PAGES, "why", "new-sale", ...OFFICE_STATES, ...WORK_STATES, ...["pj_portfolio", "pj_plan", "pj_resources", "pj_money", "pj_billing", "acc_projects", "crm_projects", "iv_projects", "hr_projects"].map((x) => `po:${x}`), ...["crm_success", "crm_renewals", "iv_subscriptions", "acc_subscriptions", "pj_onboarding"].map((x) => `cs:${x}`), "inv_record", "crm_record", "crm_lead", "crm_deal", "fl_contract", "acc_send"], (k) => {
     OV.reset();
     const svc = OFFICE_SERVICES.find((x) => OV.pages(x).some((p) => p.id === k));
     if (svc) { S.place = svc; S.office = k; draw(); return; }
     const wsv = WORK_SERVICES.find((x) => WV.pages(x).some((p) => p.id === k));
     if (wsv) { S.place = wsv; S.office = k; draw(); return; }
+    if (k.startsWith("cs:")) { const pg = k.slice(3), svc = pg.startsWith("pj_") ? "lynkproject" : pg.startsWith("acc_") ? "lynkacc" : pg.startsWith("crm_") ? "lynkcrm" : "lynkinv"; if (!OV.cs.sampleOn) OV.act("of:cs:sample"); S.place = svc; S.office = pg; draw(); return; }   // the success sample loaded, so every check visits each page with data
+    if (k.startsWith("po:")) { const pg = k.slice(3), svc = pg.startsWith("pj_") ? "lynkproject" : pg.startsWith("acc_") ? "lynkacc" : pg.startsWith("crm_") ? "lynkcrm" : pg.startsWith("iv_") ? "lynkinv" : "lynkhr"; if (!WV.port.sampleOn) WV.act("wk:po:sample"); S.place = svc; S.office = pg; draw(); return; }   // the portfolio sample loaded, so every check visits each page with data
     if (k === "inv_record") { S.place = "lynkinv"; S.office = "inv_list"; OV.act("of:iv:sample"); OV.takeJump(); const IV: InvView = OV.inv, first = IV.L.invoices[0]; if (first) OV.act(`of:iv:open:${first.id}`); draw(); return; }   // the sample invoice's own page, so every check visits it
     if (k === "acc_send") { S.place = "lynkacc"; S.office = "acc_reconcile"; OV.act("of:acc:sendopen:acc_reconcile"); OV.act("of:acc:sendway:chat"); draw(); return; }   // the send panel open, so every check visits it
     if (k === "crm_lead" || k === "crm_deal") { S.place = "lynkcrm"; S.office = k === "crm_lead" ? "crm_leads" : "crm_deals"; OV.act("of:pl:sample"); OV.takeJump(); if (k === "crm_deal") OV.act(`of:pl:deal:${OV.pipe.deals.deal(1)!.id}`); draw(); return; }   // sample leads and the deal room, so every check visits them
