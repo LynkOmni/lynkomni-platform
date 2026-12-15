@@ -4525,7 +4525,7 @@
  "cs_first": "Add a subscription, or load the sample to see how it works.",
  "cs_none": "Nothing here yet.",
  "cs_accounts": "Customers",
- "cs_open": "Open",
+ "cs_open": "Details",
  "cs_col_account": "Customer",
  "cs_col_health": "Health",
  "cs_col_reasons": "Why",
