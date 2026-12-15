@@ -1,0 +1,216 @@
+{
+ "name": "Kosovo",
+ "code": "XK",
+ "source": "standards",
+ "currency": "EUR",
+ "currencies": [
+  "EUR"
+ ],
+ "locale": "sr-XK",
+ "languages": [
+  "sq",
+  "sr",
+  "sr-Latn"
+ ],
+ "regional_languages": [],
+ "ui_language": "sr",
+ "tz": "Europe/Belgrade",
+ "time_zones": [
+  "Europe/Belgrade"
+ ],
+ "tax_rate": "0",
+ "tax_confirmed": false,
+ "fiscal": null,
+ "fiscal_confirmed": false,
+ "providers": [
+  "card",
+  "bank_transfer",
+  "qr"
+ ],
+ "flags": {},
+ "price_index": 1.0,
+ "price_index_source": "default until finance sets it from purchasing power",
+ "bbox": null,
+ "payment_methods_note": "payment methods are the providers list: every product reads the same list",
+ "card_networks": [],
+ "wallets": [],
+ "vcard": {
+  "enabled": false,
+  "issuer": null,
+  "bin_sponsor": null,
+  "blocked_mcc": [
+   "7995",
+   "7801",
+   "7802",
+   "6051",
+   "4829",
+   "6211"
+  ],
+  "monthly_cap_usd_max": 100000,
+  "note": "A pack alone never turns cards on. Needs a signed issuer agreement, legal sign-off and the activation checklist."
+ },
+ "vcard_card_networks_note": "set from the issuer contract, never assumed",
+ "note": "Generated from ISO 3166, ISO 4217, IANA tz and CLDR by tools/country_packs.py. Tax, fiscal workflow, partners and price index stay unconfirmed until a person confirms them; then copy the facts in and set source to curated.",
+ "holidays": {
+  "source": null,
+  "confirmed": false,
+  "years": {
+   "2026": {},
+   "2027": {}
+  },
+  "note": "Not covered by the source yet; add when a person confirms the country's holidays."
+ },
+ "invoice_numbering": {
+  "series_per": "merchant",
+  "sequential": true,
+  "format": "{series}-{number}",
+  "offline_blocks": true,
+  "unused_numbers": "voided_with_reason",
+  "reuse": false,
+  "confirmed": false,
+  "note": "services/invoicing.py rules; a country's tax authority may require more (for example a registered series). Set confirmed when a person checks the country."
+ },
+ "legal_text": {
+  "invoice": null,
+  "receipt": null,
+  "confirmed": false,
+  "note": "Set by the country's lawyer (ledger item country_legal_text). Until then nothing is printed as legal wording."
+ },
+ "storefront": {
+  "seller_income_reporting": {
+   "required": null,
+   "to": null,
+   "confirmed": false
+  },
+  "data_location": {
+   "in_country": null,
+   "confirmed": false
+  },
+  "age_of_majority": null,
+  "note": "Set per country after the lawyer review (ledger item storefront_legal_review); unknown until then."
+ },
+ "people": {
+  "attendance": {
+   "face_allowed": null,
+   "finger_allowed": null,
+   "id_documents": null,
+   "hours_records_years": null,
+   "confirmed": false
+  },
+  "survey": {
+   "consent_age": null,
+   "answers_in_country": null,
+   "confirmed": false
+  },
+  "note": "Set per country after the lawyer review (ledger item people_services_legal); unknown until then."
+ },
+ "office": {
+  "late_fees": {
+   "allowed": null,
+   "max_rate_bp_year": null,
+   "fixed_fee_minor": null
+  },
+  "e_invoice": {
+   "required": null,
+   "format": null
+  },
+  "keep_years": null,
+  "mileage_rate_minor": null,
+  "daily_allowance_minor": null,
+  "stock_methods": null,
+  "depreciation_methods": null,
+  "buyer_issued_invoices": null,
+  "reverse_charge": null,
+  "crm": {
+   "request_days": null,
+   "data_region": null,
+   "keep_years": null,
+   "sensitive_allowed": {
+    "health": null,
+    "children": null,
+    "citizens": null
+   }
+  },
+  "confirmed": false,
+  "note": "Set per country after the lawyer and accountant review (ledger item office_country_rules); unknown until then, and the safe default applies."
+ },
+ "booking": {
+  "commission_fixed_minor": {
+   "cap": null,
+   "ticket": null,
+   "guest": null
+  },
+  "tourist_tax": null,
+  "travel_seller_licence": null,
+  "deposit_max_bp": null,
+  "cancel_notice_hours_min": null,
+  "confirmed": false,
+  "note": "Set per country after the lawyer and accountant review (ledger item booking_country_rules); unknown until then."
+ },
+ "phone": {
+  "code": "383",
+  "prefix": "0",
+  "main": true,
+  "mobile": {
+   "lengths": [
+    8
+   ],
+   "groups": {
+    "8": [
+     2,
+     3,
+     3
+    ]
+   },
+   "sample": "43201234"
+  },
+  "any": {
+   "lengths": [
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "groups": {
+    "8": [
+     2,
+     3,
+     3
+    ],
+    "9": [
+     3,
+     3,
+     3
+    ],
+    "10": [
+     3,
+     3,
+     4
+    ],
+    "11": [
+     3,
+     3,
+     3,
+     2
+    ],
+    "12": [
+     3,
+     3,
+     3,
+     3
+    ]
+   },
+   "sample": "43201234"
+  },
+  "source": "worldwide numbering data (phonenumbers 9.0.44, Apache 2.0)"
+ },
+ "storage": {
+  "notice_wording": null,
+  "consent_needed_for": null,
+  "ask_again_months": null,
+  "regulator": null,
+  "confirmed": false,
+  "note": "Set per country after the lawyer's check (REMINDER item 9); unknown until then, and the strict default of catalog/storage.v1.json applies."
+ }
+}

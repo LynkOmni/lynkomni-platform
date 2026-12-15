@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.187.0 (2026-12-15)
+- Kosovo joins LynkOmni as country XK (owner decision): the code the EU, the World Bank and the shared world names database (CLDR) use, since the time-zone list the country list comes from has no entry of its own for Kosovo. tools/country_packs.py keeps it in EXTRA_TERRITORIES with its time zone (Europe/Belgrade), and everything else comes from the standards like every other country: names in every language, the euro, Albanian and Serbian as official languages, phone numbers +383, and the storefront, people, office, booking and storage settings. LynkOmni now has 248 country packs (counted by tools/blueprint_numbers.py). Holidays stay empty until a person confirms them, as for every country the holiday source does not cover yet. Until Albanian is built (wave 4, section 6), Kosovo opens in its other official language, Serbian, by the existing rule; a person's own and device languages still come first.
+
 ## v0.186.1 (2026-12-10)
 - Clean-up of leftovers from every session (owner: "Do everything on your side"): the provider ledger's owner steps for the version tags v0.180.0, v0.181.0 and v0.182.0 are marked done (the tags are on GitHub); the two "language waves" items of the later list are now one finished item (waves 1 and 2, 38 languages) and one current item (waves 4 to 14, 83 languages, one wave per section from 6 to 13).
 - The company profile's language count (38, from before wave 3) now reads 50 in the profile doc and the assembled company profile; public pages take the number from the build, never typed.
