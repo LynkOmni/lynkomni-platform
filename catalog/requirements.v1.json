@@ -1759,7 +1759,7 @@
    ],
    "step": 6,
    "text": "Onboarding plans, success plans, health scores with explained factors",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "CS-002",
@@ -1772,7 +1772,7 @@
    ],
    "step": 6,
    "text": "Renewals, expansion, contraction and churn with notice periods and value evidence",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "CDP-001",
@@ -2395,8 +2395,8 @@
     "CS-001",
     "CS-002"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_crm09.test.ts; project doc claude/lynkomni-crm09-test.md"
   },
   {
    "id": "CRM-10",

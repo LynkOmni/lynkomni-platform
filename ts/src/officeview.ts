@@ -35,6 +35,8 @@ import { BUY_PAGES, BuyView } from "./buyview.js";
 import { EXP_PAGES, ExpView } from "./expview.js";
 import { COM_PAGES, ComView } from "./comview.js";
 import { RV_PAGES, RevView } from "./revview.js";
+import { CS_PAGES, CsView } from "./successview.js";
+import type { LivePortfolio } from "./portlive.js";
 import { FA_PAGES, FixView } from "./fixview.js";
 import { STOCK_PAGES, StockView } from "./stockview.js";
 import { SOURCE_PAGES, SourceView } from "./sourceview.js";
@@ -52,14 +54,16 @@ export interface OfficeCtx {
   ad?: () => string;
   /** LynkProj's portfolio as a door (acc_projects, crm_projects, iv_projects), drawn read-only by ts/src/portview.ts on the same engine. */
   projects?: (page: string, title: string) => string;
+  /** LynkProj's portfolio engine, handed in so customer success opens onboarding projects in it (ts/src/successview.ts). */
+  portfolio?: () => LivePortfolio | null;
 }
 /** Each service's pages in the register's slots (overview, list, reports, automations, settings); records open from a list. */
 export const OFFICE_PAGES: Record<OfficeService, readonly { id: string; slot: string }[]> = {
-  lynkacc: [{ id: "acc_overview", slot: "overview" }, { id: "acc_record", slot: "list" }, { id: "acc_receivables", slot: "list" }, { id: "acc_bills", slot: "list" }, { id: "ap_suppliers", slot: "list" }, { id: "st_buying", slot: "list" }, { id: "ap_paying", slot: "list" }, { id: "st_items", slot: "list" }, { id: "st_warehouses", slot: "list" }, { id: "st_transfers", slot: "list" }, { id: "st_counts", slot: "list" }, { id: "st_value", slot: "reports" }, { id: "st_assets", slot: "reports" }, { id: "st_registration", slot: "list" }, { id: "st_sourcing", slot: "list" }, { id: "st_agreements", slot: "list" }, { id: "st_spend", slot: "reports" }, { id: "acc_claims", slot: "list" }, { id: "exp_claims", slot: "list" }, { id: "exp_approvals", slot: "list" }, { id: "exp_cards", slot: "list" }, { id: "exp_spend", slot: "reports" }, { id: "exp_policy", slot: "settings" }, { id: "fa_cip", slot: "list" }, { id: "fa_register", slot: "list" }, { id: "fa_care", slot: "list" }, { id: "acc_leases", slot: "list" }, { id: "acc_revenue", slot: "list" }, { id: "acc_rev_schedule", slot: "reports" }, { id: "acc_projects", slot: "reports" }, { id: "acc_commission", slot: "reports" }, { id: "acc_bank", slot: "list" }, { id: "acc_journal", slot: "list" }, { id: "acc_drafts", slot: "list" }, { id: "acc_periods", slot: "reports" }, { id: "acc_recurring", slot: "list" }, { id: "acc_approvals", slot: "settings" }, { id: "acc_dashboard", slot: "overview" }, { id: "acc_banks", slot: "settings" }, { id: "acc_runs", slot: "reports" }, { id: "acc_adjust", slot: "list" }, { id: "acc_assets", slot: "list" }, { id: "acc_reconcile", slot: "reports" }, { id: "acc_reports", slot: "reports" },
+  lynkacc: [{ id: "acc_overview", slot: "overview" }, { id: "acc_record", slot: "list" }, { id: "acc_receivables", slot: "list" }, { id: "acc_bills", slot: "list" }, { id: "ap_suppliers", slot: "list" }, { id: "st_buying", slot: "list" }, { id: "ap_paying", slot: "list" }, { id: "st_items", slot: "list" }, { id: "st_warehouses", slot: "list" }, { id: "st_transfers", slot: "list" }, { id: "st_counts", slot: "list" }, { id: "st_value", slot: "reports" }, { id: "st_assets", slot: "reports" }, { id: "st_registration", slot: "list" }, { id: "st_sourcing", slot: "list" }, { id: "st_agreements", slot: "list" }, { id: "st_spend", slot: "reports" }, { id: "acc_claims", slot: "list" }, { id: "exp_claims", slot: "list" }, { id: "exp_approvals", slot: "list" }, { id: "exp_cards", slot: "list" }, { id: "exp_spend", slot: "reports" }, { id: "exp_policy", slot: "settings" }, { id: "fa_cip", slot: "list" }, { id: "fa_register", slot: "list" }, { id: "fa_care", slot: "list" }, { id: "acc_leases", slot: "list" }, { id: "acc_revenue", slot: "list" }, { id: "acc_rev_schedule", slot: "reports" }, { id: "acc_subscriptions", slot: "reports" }, { id: "acc_projects", slot: "reports" }, { id: "acc_commission", slot: "reports" }, { id: "acc_bank", slot: "list" }, { id: "acc_journal", slot: "list" }, { id: "acc_drafts", slot: "list" }, { id: "acc_periods", slot: "reports" }, { id: "acc_recurring", slot: "list" }, { id: "acc_approvals", slot: "settings" }, { id: "acc_dashboard", slot: "overview" }, { id: "acc_banks", slot: "settings" }, { id: "acc_runs", slot: "reports" }, { id: "acc_adjust", slot: "list" }, { id: "acc_assets", slot: "list" }, { id: "acc_reconcile", slot: "reports" }, { id: "acc_reports", slot: "reports" },
     { id: "acc_close", slot: "reports" }, { id: "acc_group", slot: "reports" }, { id: "acc_tax", slot: "reports" }, { id: "acc_currency", slot: "reports" }, { id: "acc_stock", slot: "reports" }, { id: "acc_groups", slot: "reports" },
     { id: "acc_taxcodes", slot: "settings" }, { id: "acc_setup", slot: "settings" }, { id: "acc_entity", slot: "settings" }, { id: "ent_flows", slot: "settings" }, { id: "ent_roles", slot: "settings" }, { id: "ent_entities", slot: "settings" }, { id: "ent_movein", slot: "settings" }],
-  lynkinv: [{ id: "inv_overview", slot: "overview" }, { id: "inv_list", slot: "list" }, { id: "inv_new", slot: "list" }, { id: "iv_contracts", slot: "list" }, { id: "iv_projects", slot: "list" }, { id: "inv_paid", slot: "list" }, { id: "inv_recurring", slot: "list" }, { id: "so_orders", slot: "list" }, { id: "inv_documents", slot: "list" }, { id: "inv_credit", slot: "reports" }, { id: "so_credit", slot: "settings" }, { id: "so_cpq", slot: "settings" }, { id: "fl_contracts", slot: "list" }, { id: "inv_ways", slot: "settings" }, { id: "inv_einvoice", slot: "settings" }],
-  lynkcrm: [{ id: "crm_list", slot: "overview" }, { id: "crm_orgs", slot: "list" }, { id: "crm_contacts", slot: "list" }, { id: "crm_leads", slot: "list" }, { id: "crm_deals", slot: "list" }, { id: "crm_projects", slot: "list" }, { id: "crm_cases", slot: "list" }, { id: "crm_duplicates", slot: "list" }, { id: "crm_history", slot: "reports" }, { id: "crm_expenses", slot: "reports" }, { id: "crm_commission", slot: "list" }, { id: "crm_revenue", slot: "reports" }, { id: "crm_comp_credits", slot: "list" }, { id: "crm_comp_plans", slot: "settings" }, { id: "crm_pipeline", slot: "reports" }, { id: "crm_routing", slot: "settings" }, { id: "crm_fields", slot: "settings" }, { id: "crm_teams", slot: "settings" }, { id: "so_cpq", slot: "settings" }, { id: "fl_contracts", slot: "list" }],
+  lynkinv: [{ id: "inv_overview", slot: "overview" }, { id: "inv_list", slot: "list" }, { id: "inv_new", slot: "list" }, { id: "iv_contracts", slot: "list" }, { id: "iv_subscriptions", slot: "list" }, { id: "iv_projects", slot: "list" }, { id: "inv_paid", slot: "list" }, { id: "inv_recurring", slot: "list" }, { id: "so_orders", slot: "list" }, { id: "inv_documents", slot: "list" }, { id: "inv_credit", slot: "reports" }, { id: "so_credit", slot: "settings" }, { id: "so_cpq", slot: "settings" }, { id: "fl_contracts", slot: "list" }, { id: "inv_ways", slot: "settings" }, { id: "inv_einvoice", slot: "settings" }],
+  lynkcrm: [{ id: "crm_list", slot: "overview" }, { id: "crm_orgs", slot: "list" }, { id: "crm_contacts", slot: "list" }, { id: "crm_leads", slot: "list" }, { id: "crm_deals", slot: "list" }, { id: "crm_success", slot: "list" }, { id: "crm_renewals", slot: "list" }, { id: "crm_projects", slot: "list" }, { id: "crm_cases", slot: "list" }, { id: "crm_duplicates", slot: "list" }, { id: "crm_history", slot: "reports" }, { id: "crm_expenses", slot: "reports" }, { id: "crm_commission", slot: "list" }, { id: "crm_revenue", slot: "reports" }, { id: "crm_comp_credits", slot: "list" }, { id: "crm_comp_plans", slot: "settings" }, { id: "crm_pipeline", slot: "reports" }, { id: "crm_routing", slot: "settings" }, { id: "crm_fields", slot: "settings" }, { id: "crm_teams", slot: "settings" }, { id: "so_cpq", slot: "settings" }, { id: "fl_contracts", slot: "list" }],
   lynkstat: [{ id: "stat_overview", slot: "overview" }, { id: "stat_measures", slot: "list" }, { id: "stat_whatif", slot: "list" }, { id: "stat_cohorts", slot: "reports" }, { id: "stat_public", slot: "settings" }],
 };
 export const OFFICE_PATHS: Record<OfficeService, string> = { lynkacc: "/accounting", lynkinv: "/invoicing", lynkcrm: "/crm", lynkstat: "/analytics" };
@@ -104,6 +108,8 @@ export class OfficeView {
   com: ComView;
   /** Revenue under contracts (ts/src/revview.ts on LynkAcc's revenue engine): contracts, recognition and the doors. */
   rev: RevView;
+  /** Customer success (ts/src/successview.ts on LynkCRM's success engine): health, onboarding, renewals, expansions and the doors. */
+  cs: CsView;
   fa: FixView;
   constructor(private c: OfficeCtx) {
     this.acc = new AccView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, taxBp: c.taxBp, keep: { get: keptValue, set: keepValue }, ...(c.online ? { online: c.online } : {}) });
@@ -123,13 +129,14 @@ export class OfficeView {
     this.exp = new ExpView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books });
     this.com = new ComView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books });
     this.rev = new RevView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books, inv: () => this.inv.L });
+    this.cs = new CsView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books, revenue: () => this.rev.X, inv: () => this.inv.L, ...(c.portfolio ? { portfolio: c.portfolio } : {}) });
     this.fa = new FixView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books });
     this.acc.ap = () => (this.buy.sups.suppliers.length ? this.buy.ap : null);   // the supplier list switches on the supplier checks and payment runs
   }
   /** A page the office asks the host to open next (read once). */
   /** A page a LynkAcc dashboard figure or saved view asks to open. */
   private glJump: string | null = null;
-  takeJump(): string | null { const g = this.glJump; this.glJump = null; return g ?? this.acc.takeJump() ?? this.crm.takeJump() ?? this.pipe.takeJump() ?? this.inv.takeJump() ?? this.sales.takeJump() ?? this.buy.takeJump() ?? this.wh.takeJump() ?? this.sc.takeJump() ?? this.exp.takeJump() ?? this.com.takeJump() ?? this.rev.takeJump() ?? this.fa.takeJump(); }
+  takeJump(): string | null { const g = this.glJump; this.glJump = null; return g ?? this.acc.takeJump() ?? this.crm.takeJump() ?? this.pipe.takeJump() ?? this.inv.takeJump() ?? this.sales.takeJump() ?? this.buy.takeJump() ?? this.wh.takeJump() ?? this.sc.takeJump() ?? this.exp.takeJump() ?? this.com.takeJump() ?? this.rev.takeJump() ?? this.cs.takeJump() ?? this.fa.takeJump(); }
 
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private sample(): string { return `<p class="of-sample">${this.c.icon("ui-info")}<span>${ofEsc(this.t("of_sample_note"))}</span></p>`; }
@@ -145,6 +152,7 @@ export class OfficeView {
     if ((COM_PAGES as readonly string[]).includes(page)) return this.com.draw(page);
     if (page === "acc_projects" || page === "crm_projects" || page === "iv_projects") return this.c.projects ? this.c.projects(page, this.t(`of_page_${page}`)) : `<h1>${ofEsc(this.t(`of_page_${page}`))}</h1><div class="of-empty"><p class="note">${this.c.icon("ui-info")} ${ofEsc(this.t("of_projects_in_proj"))}</p></div>`;
     if ((RV_PAGES as readonly string[]).includes(page)) return this.rev.draw(page);
+    if ((CS_PAGES as readonly string[]).includes(page)) return this.cs.draw(page);
     if ((FA_PAGES as readonly string[]).includes(page)) return this.fa.draw(page);
     if ((ACC_PAGES as readonly string[]).includes(page)) return this.acc.draw(page);
     if ((CRM_PAGES as readonly string[]).includes(page)) return this.crm.draw(page);
@@ -345,7 +353,7 @@ export class OfficeView {
   /** Handles "of:..." acts; returns false for anything else so the host can act on it. */
   act(a: string): boolean {
     if (!a.startsWith("of:")) return false;
-    if (this.acc.act(a) || this.crm.act(a) || this.pipe.act(a) || this.ct.act(a) || this.inv.act(a) || this.sales.act(a) || this.gl.act(a) || this.buy.act(a) || this.wh.act(a) || this.sc.act(a) || this.exp.act(a) || this.com.act(a) || this.rev.act(a) || this.fa.act(a)) return true;
+    if (this.acc.act(a) || this.crm.act(a) || this.pipe.act(a) || this.ct.act(a) || this.inv.act(a) || this.sales.act(a) || this.gl.act(a) || this.buy.act(a) || this.wh.act(a) || this.sc.act(a) || this.exp.act(a) || this.com.act(a) || this.rev.act(a) || this.cs.act(a) || this.fa.act(a)) return true;
     const [, k = "", v = "", w = ""] = a.split(":");
     if (k === "tab") this.tab = v === "more" ? "details" : v;
     else if (k === "addfig" && (STATS.measures.figures as readonly string[]).includes(v)) this.measure = `${this.measure.trimEnd()} ${v}`.trim();   // a figure's code goes into the formula
@@ -354,7 +362,7 @@ export class OfficeView {
   /** Typing in an office field; returns true when it was one. */
   input(key: string, value: string): boolean {
     if (!key.startsWith("of:")) return false;
-    if (this.acc.input(key, value) || this.crm.input(key, value) || this.pipe.input(key, value) || this.ct.input(key, value) || this.inv.input(key, value) || this.sales.input(key, value) || this.gl.input(key, value) || this.buy.input(key, value) || this.wh.input(key, value) || this.sc.input(key, value) || this.exp.input(key, value) || this.com.input(key, value) || this.rev.input(key, value) || this.fa.input(key, value)) return true;
+    if (this.acc.input(key, value) || this.crm.input(key, value) || this.pipe.input(key, value) || this.ct.input(key, value) || this.inv.input(key, value) || this.sales.input(key, value) || this.gl.input(key, value) || this.buy.input(key, value) || this.wh.input(key, value) || this.sc.input(key, value) || this.exp.input(key, value) || this.com.input(key, value) || this.rev.input(key, value) || this.cs.input(key, value) || this.fa.input(key, value)) return true;
     const [, k = "", f = ""] = key.split(":");
     if (k === "entity") { this.entityKind = value; return true; }
     if (k === "measure") this.measure = value;

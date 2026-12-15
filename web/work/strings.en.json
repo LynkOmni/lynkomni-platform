@@ -1051,5 +1051,7 @@
  "po_col_billed_out": "Billed to customers",
  "po_acc_rule": "Each project's budget, actual cost, money still committed and forecast, from LynkProj. A capital project shows its cost, which is settled into assets in LynkAcc.",
  "po_col_where": "Where",
- "po_col_over_days": "Days with too much work"
+ "po_col_over_days": "Days with too much work",
+ "wk_page_pj_onboarding": "Customer onboarding",
+ "wk_success_in_crm": "Customer onboarding is kept in LynkCRM's customer success."
 }
