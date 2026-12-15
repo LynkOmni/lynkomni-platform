@@ -21,6 +21,7 @@ COMMISSION = json.load(open(os.path.join(ROOT, "catalog", "commission.v1.json"),
 REVENUE = json.load(open(os.path.join(ROOT, "catalog", "revenue.v1.json"), encoding="utf-8"))
 FIXED = json.load(open(os.path.join(ROOT, "catalog", "fixed.v1.json"), encoding="utf-8"))
 PORTFOLIO = json.load(open(os.path.join(ROOT, "catalog", "portfolio.v1.json"), encoding="utf-8"))
+SUCCESS = json.load(open(os.path.join(ROOT, "catalog", "success.v1.json"), encoding="utf-8"))
 
 
 def imports(name):
@@ -159,6 +160,16 @@ class FieldOwnership(unittest.TestCase):
         self.assertEqual(len(kinds), len(set(kinds)))
         self.assertEqual(set(kinds) & others, set(), "a record kind belongs to one register only")
         self.assertFalse(imports("portlive.ts") & {"acclive", "invlive", "crmlive", "saleslive", "comlive", "explive", "aplive", "glcore", "revlive", "stocklive", "fixlive", "workforcelive", "paylive"})
+
+    def test_success_has_one_owner(self):
+        """LynkCRM's customer success (CRM-09, catalog/success.v1.json ownership): subscriptions, onboarding and success plans, health
+        inputs and scores, renewals and expansions belong to LynkCRM alone; LynkAcc's revenue engine, LynkInv and LynkProj are handed
+        in as doors, so the engine brings in no other service's engine as running code."""
+        kinds = SUCCESS["ownership"]["lynkcrm"]
+        others = {k for reg in (O2C, P2P, STOCK, SOURCING, WORKFORCE, PAYROLL, EXPENSES, COMMISSION, REVENUE, FIXED, PORTFOLIO) for v in reg["ownership"].values() if isinstance(v, list) for k in v}
+        self.assertEqual(len(kinds), len(set(kinds)))
+        self.assertEqual(set(kinds) & others, set(), "a record kind belongs to one register only")
+        self.assertFalse(imports("successlive.ts") & {"acclive", "invlive", "crmlive", "saleslive", "comlive", "explive", "aplive", "glcore", "revlive", "stocklive", "fixlive", "workforcelive", "paylive", "portlive"})
 
 
 if __name__ == "__main__":
