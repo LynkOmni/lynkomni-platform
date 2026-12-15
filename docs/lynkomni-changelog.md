@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.188.4 (2026-12-16)
+- The code scan's last open alert is fixed: the address test now checks a retired host's forward by its whole host name (lynkomni.com or a name ending in .lynkomni.com), never by how the text ends.
+
 ## v0.188.3 (2026-12-15)
 - Releases publish themselves: after tagging, the version-tag workflow publishes a GitHub release for each of the newest 10 change-log versions that has its tag but no release, with that version's change-log lines as the notes, the newest marked latest. Nobody publishes releases by hand any more.
 

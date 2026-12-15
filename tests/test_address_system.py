@@ -4,6 +4,7 @@ forever, every product has the same word on the website and in the app on both s
 import os
 import sys
 import unittest
+from urllib.parse import urlsplit
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -40,7 +41,8 @@ class AddressSystem(unittest.TestCase):
     def test_no_redirect_leaves_lynkomni(self):
         for h in A.ADDR["hosts"]:
             if h.get("retired"):
-                self.assertTrue(h["forward"].split("/")[2].endswith("lynkomni.com"), h["host"])
+                host = urlsplit(h["forward"]).hostname or ""
+                self.assertTrue(host == "lynkomni.com" or host.endswith(".lynkomni.com"), h["host"])
 
     def test_vote_stays_its_own_host(self):
         vote = next(h for h in A.ADDR["hosts"] if h["host"] == "vote.lynkomni.com")
