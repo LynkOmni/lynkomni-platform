@@ -3,7 +3,8 @@ FROM node:22-slim AS build
 WORKDIR /app
 COPY ts/ ts/
 COPY contract/ contract/
-RUN cd ts && npm install && rm -f types/node-shims.d.ts && npm run build
+# the same build as CI (tsconfig.ci.json: Node's own types; the shims in ts/types are for the build sandbox only)
+RUN cd ts && npm install && npx tsc -p tsconfig.ci.json
 FROM node:22-slim
 WORKDIR /app
 COPY --from=build /app/ts/dist ts/dist

@@ -2,6 +2,11 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.188.1 (2026-12-15)
+- GitHub's own checks run again now that the billing is paid. The local stand-in for them (tools/ci/local_ci.sh) is removed, and pull requests are merged only on GitHub's green checks once more.
+- A fix found by GitHub's first full run: with customer success data, LynkAcc's revenue schedule table spilled out of a narrow screen in the long-text test language. Revenue and customer success tables with four columns or more now turn into cards when the screen is narrow.
+- The service image (infra/Dockerfile.api, the cd workflow) now builds TypeScript the same way as CI, with Node's own types; it had failed since the ts/types shims stopped carrying them.
+
 ## v0.188.0 (2026-12-15)
 - Johnny's CRM-09 (success and renewal) passes. Contoso (sample) buys 100 seats for a year at 360.00 a seat; LynkAcc holds the term as a contract approved by a second person and LynkInv bills it a year ahead. Onboarding opens a project in LynkProj with one task per step; the health score explains every point it lost; on 1 July sales adds 20 seats for the rest of the year (362,958.90 rounded to 362,959) and LynkAcc takes them as a separate contract at their selling price; the renewal opens exactly 90 days before the end and never a day earlier, with its contraction risk; and after nine months the contracted value (3,962,959) agrees with LynkAcc, which holds 1,088,876 as deferred revenue, the same figure as the engine. Every figure is worked by hand beside the test.
 - New in LynkCRM: customer success. Subscriptions with their term (12, 24 or 36 months), seats, price per seat, notice period and automatic renewal. Health scores of 0 to 100 from five factors with their weights (seats in use 30%, urgent support cases 20%, days overdue 20%, days since the last meeting or call 15%, onboarding steps late 15%): healthy from 70, needs attention from 50, at risk below, always shown with every factor that lost points, how many and why, never a colour alone.
