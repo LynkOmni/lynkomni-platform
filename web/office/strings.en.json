@@ -4493,5 +4493,9 @@
  "fa_col_source": "Source",
  "fa_a_month": "{amount} a month",
  "fa_within_year": "{amount} due within a year",
- "fa_after_year": "{amount} due later"
+ "fa_after_year": "{amount} due later",
+ "of_page_acc_projects": "Project money",
+ "of_page_crm_projects": "Customer projects",
+ "of_page_iv_projects": "Project bills",
+ "of_projects_in_proj": "Projects are kept in LynkProj."
 }

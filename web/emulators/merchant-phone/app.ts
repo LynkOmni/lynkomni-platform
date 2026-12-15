@@ -90,6 +90,7 @@ import { OFFICE_PAGES, OfficeView } from "../../../ts/src/officeview.js";
 import type { OfficeService } from "../../../ts/src/officeview.js";
 import type { InvView } from "../../../ts/src/invview.js";
 import { WORK_PAGES, WorkView } from "../../../ts/src/workview.js";
+import { pfInvoicerFor } from "../../../ts/src/portlive.js";
 import type { WorkService } from "../../../ts/src/workview.js";
 
 interface BuildData {
@@ -1590,7 +1591,7 @@ function shvPlans(): string {
 }
 // ---- LynkAcc, LynkInv, LynkCRM and LynkStat in the Business app (section 4 row 66.10): the same office pages as the browser, drawn by ts/src/officeview.ts ----
 const OF_HUB: Record<string, OfficeService> = { books: "lynkacc", invoicing: "lynkinv", customers: "lynkcrm", reports: "lynkstat" };
-const OV = new OfficeView({ t, money, icon, chip, nav: NAV, role: "owner", user: "u-owner", today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, country: () => S.country, online: () => online() });
+const OV = new OfficeView({ projects: (page, title) => WV.port.door(page, title), t, money, icon, chip, nav: NAV, role: "owner", user: "u-owner", today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, country: () => S.country, online: () => online() });
 /** LynkInv's working invoices inside the Invoicing hub (ts/src/invview.ts on ts/src/invlive.ts, linked to the same books). */
 const IV: InvView = OV.inv; void IV;
 let OFP = "";                                       // the office page open inside its hub
@@ -1602,7 +1603,7 @@ function officeHub(id: string, svc: OfficeService): string {
 }
 // ---- LynkHR, LynkProj and LynkFiles in the Business app (build section 4B step 4): the same pages as the browser, drawn by ts/src/workview.ts ----
 const WK_HUB: Record<string, WorkService> = { people: "lynkhr", projects: "lynkproject", documents: "lynkfiles" };
-const WV = new WorkView({ t, money, icon, chip, nav: NAV, today: "2026-11-25", dealPlans: () => OV.pipe.deals.plans(OV.pipe.who), contracts: () => OV.ct.draw("fl_contracts"), books: () => OV.acc.books, expenses: (page) => OV.exp.draw(page), commission: (page) => OV.com.draw(page), revenue: (page) => OV.rev.draw(page), capital: (page) => OV.fa.draw(page) });
+const WV = new WorkView({ invoicer: () => pfInvoicerFor(OV.inv.L), t, money, icon, chip, nav: NAV, today: "2026-11-25", dealPlans: () => OV.pipe.deals.plans(OV.pipe.who), contracts: () => OV.ct.draw("fl_contracts"), books: () => OV.acc.books, expenses: (page) => OV.exp.draw(page), commission: (page) => OV.com.draw(page), revenue: (page) => OV.rev.draw(page), capital: (page) => OV.fa.draw(page) });
 let WKP = "";                                       // the page open inside its hub
 const WK_IDS = new Set(Object.values(WORK_PAGES).flatMap((ps) => ps.map((p) => p.id)));
 const wkCurrent = (svc: WorkService): string => (WORK_PAGES[svc].some((p) => p.id === WKP) ? WKP : WORK_PAGES[svc][0]!.id);

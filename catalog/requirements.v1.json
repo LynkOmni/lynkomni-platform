@@ -1058,7 +1058,7 @@
    ],
    "step": 6,
    "text": "Portfolio, WBS, tasks, milestones, resources and dependencies",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "PRJ-002",
@@ -1071,7 +1071,7 @@
    ],
    "step": 6,
    "text": "Project budgets, commitments, actuals, time and expense; earned value and margin forecast",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "PRJ-003",
@@ -1084,11 +1084,7 @@
    ],
    "step": 6,
    "text": "Construction in progress settled to assets; time-and-materials, fixed, milestone and percentage-of-completion billing",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/fixlive.ts",
-    "marker": "settle(cipId: string, rows:"
-   }
+   "status": "accepted"
   },
   {
    "id": "HCM-001",
@@ -2515,8 +2511,8 @@
     "PRJ-002",
     "PRJ-003"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_prj01.test.ts; project doc claude/lynkomni-prj01-test.md"
   },
   {
    "id": "GRW-01",
