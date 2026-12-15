@@ -21,6 +21,8 @@ import type { ProjectRegister, Task } from "./project.js";
 import { FILES } from "./files.generated.js";
 import { WorkforceView, WORKFORCE_PAGES } from "./workforceview.js";
 import { PayView, PAY_PAGES } from "./payview.js";
+import { PortView, PORT_PAGES, PORT_DOORS } from "./portview.js";
+import type { PfInvoicer } from "./portlive.js";
 import type { LiveBooks } from "./acclive.js";
 import { nextSigners, signRequestState, shareOpen } from "./files.js";
 import type { FilesRegister } from "./files.js";
@@ -42,18 +44,22 @@ export interface WorkCtx {
   expenses?: (page: string) => string;
   /** LynkCRM's commission page as LynkHR's door (hr_commission), drawn by ts/src/comview.ts on the same commission engine. */
   commission?: (page: string) => string;
+  /** LynkCRM's onboarding plans as LynkProj's door (pj_onboarding), drawn by ts/src/successview.ts on the same success engine. */
+  success?: (page: string) => string;
   /** LynkAcc's contract milestones as LynkProj's door (pj_revenue), drawn by ts/src/revview.ts on the same revenue engine. */
   revenue?: (page: string) => string;
   /** LynkAcc's construction in progress as LynkProj's door (pj_capital), drawn by ts/src/fixview.ts on the same assets engine. */
   capital?: (page: string) => string;
+  /** LynkInv as LynkProj's billing door: an approved project bill becomes a LynkInv draft when its customer is kept there. */
+  invoicer?: () => PfInvoicer | null;
 }
 /** Each service's pages in the register's slots (overview, list, reports, settings). */
 export const WORK_PAGES: Record<WorkService, readonly { id: string; slot: string }[]> = {
   lynkhr: [{ id: "hr_people", slot: "overview" }, { id: "hr_org", slot: "list" }, { id: "hr_changes", slot: "list" }, { id: "hr_record", slot: "list" }, { id: "hr_balances", slot: "list" },
     { id: "hr_leave", slot: "list" }, { id: "hr_hiring", slot: "list" }, { id: "hr_joining", slot: "list" }, { id: "hr_cycles", slot: "list" }, { id: "hr_reviews", slot: "list" },
-    { id: "hr_skills", slot: "reports" }, { id: "hr_comp", slot: "list" }, { id: "hr_time", slot: "list" }, { id: "hr_payroll", slot: "reports" }, { id: "hr_expenses", slot: "list" }, { id: "hr_commission", slot: "list" }, { id: "hr_pay", slot: "reports" }, { id: "hr_cases", slot: "list" }, { id: "hr_expiry", slot: "reports" }],
-  lynkproject: [{ id: "pj_projects", slot: "overview" }, { id: "pj_board", slot: "list" }, { id: "pj_mywork", slot: "list" }, { id: "pj_timeline", slot: "reports" },
-    { id: "pj_time", slot: "list" }, { id: "pj_changes", slot: "list" }, { id: "pj_deals", slot: "list" }, { id: "pj_expenses", slot: "reports" }, { id: "pj_revenue", slot: "reports" }, { id: "pj_capital", slot: "reports" }, { id: "pj_guests", slot: "settings" }],
+    { id: "hr_skills", slot: "reports" }, { id: "hr_comp", slot: "list" }, { id: "hr_time", slot: "list" }, { id: "hr_payroll", slot: "reports" }, { id: "hr_expenses", slot: "list" }, { id: "hr_commission", slot: "list" }, { id: "hr_projects", slot: "reports" }, { id: "hr_pay", slot: "reports" }, { id: "hr_cases", slot: "list" }, { id: "hr_expiry", slot: "reports" }],
+  lynkproject: [{ id: "pj_projects", slot: "overview" }, { id: "pj_portfolio", slot: "list" }, { id: "pj_plan", slot: "list" }, { id: "pj_resources", slot: "list" }, { id: "pj_money", slot: "reports" }, { id: "pj_billing", slot: "list" }, { id: "pj_board", slot: "list" }, { id: "pj_mywork", slot: "list" }, { id: "pj_timeline", slot: "reports" },
+    { id: "pj_time", slot: "list" }, { id: "pj_changes", slot: "list" }, { id: "pj_deals", slot: "list" }, { id: "pj_onboarding", slot: "list" }, { id: "pj_expenses", slot: "reports" }, { id: "pj_revenue", slot: "reports" }, { id: "pj_capital", slot: "reports" }, { id: "pj_guests", slot: "settings" }],
   lynkfiles: [{ id: "fl_files", slot: "overview" }, { id: "fl_signing", slot: "list" }, { id: "fl_contracts", slot: "list" }, { id: "fl_approvals", slot: "list" }, { id: "fl_requests", slot: "list" }, { id: "fl_sharing", slot: "settings" }],
 };
 const WKH = HR as unknown as HrRegister, PJ = PROJECT as unknown as ProjectRegister, FL = FILES as unknown as FilesRegister;
@@ -89,9 +95,12 @@ export class WorkView {
   readonly wf: WorkforceView;
   /** LynkHR's time and pay (enterprise step 5b): pay and benefits, shifts and timesheets, payroll runs. */
   readonly pay: PayView;
+  /** LynkProj's project portfolio (enterprise step 6c): portfolio, plan, shared people, money and billing. */
+  readonly port: PortView;
   constructor(private c: WorkCtx) {
     this.wf = new WorkforceView({ t: c.t, money: c.money, icon: c.icon, today: c.today });
     this.pay = new PayView({ t: c.t, money: c.money, icon: c.icon, today: c.today, wf: this.wf, ...(c.books ? { books: c.books } : {}) });
+    this.port = new PortView({ t: c.t, money: c.money, icon: c.icon, today: c.today, ...(c.invoicer ? { invoicer: c.invoicer } : {}) });
   }
 
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
@@ -113,8 +122,11 @@ export class WorkView {
     void s;
     if ((WORKFORCE_PAGES as readonly string[]).includes(page)) return this.wf.draw(page);
     if ((PAY_PAGES as readonly string[]).includes(page)) return this.pay.draw(page);
+    if ((PORT_PAGES as readonly string[]).includes(page)) return this.port.draw(page);
+    if ((PORT_DOORS as readonly string[]).includes(page)) return this.port.door(page, this.title(page));
     if (page === "pj_capital") return this.c.capital ? this.c.capital(page) : `<h1>${wkEsc(this.title(page))}</h1><p class="note">${wkEsc(this.t("wk_capital_in_acc"))}</p>`;
     if (page === "pj_revenue") return this.c.revenue ? this.c.revenue(page) : `<h1>${wkEsc(this.title(page))}</h1><p class="note">${wkEsc(this.t("wk_revenue_in_acc"))}</p>`;
+    if (page === "pj_onboarding") return this.c.success ? this.c.success(page) : `<h1>${wkEsc(this.title(page))}</h1><p class="note">${wkEsc(this.t("wk_success_in_crm"))}</p>`;
     if (page === "hr_commission") return this.c.commission ? this.c.commission(page) : `<h1>${wkEsc(this.title(page))}</h1><p class="note">${wkEsc(this.t("wk_commission_in_crm"))}</p>`;
     if (page === "hr_expenses" || page === "pj_expenses") return this.c.expenses ? this.c.expenses(page) : `<h1>${wkEsc(this.title(page))}</h1><p class="note">${wkEsc(this.t("wk_expenses_in_acc"))}</p>`;
     switch (page) {
@@ -294,7 +306,7 @@ export class WorkView {
 
   /** A button on a work page; returns true when it was one. */
   act(a: string): boolean {
-    if (this.wf.act(a) || this.pay.act(a)) return true;
+    if (this.wf.act(a) || this.pay.act(a) || this.port.act(a)) return true;
     if (!a.startsWith("wk:")) return false;
     const [, k = "", v = "", w = ""] = a.split(":");
     if (k === "leave") { const q = this.leave.find((x) => x.id === v); if (q && q.state === "asked" && hrMayApprove(q.staff, "LOSTF-1001")) { q.state = w; this.leaveNote = this.t(`wk_leave_${w}_note`); } }
@@ -311,7 +323,7 @@ export class WorkView {
     return true;
   }
   input(key: string, value: string): boolean {
-    if (this.wf.input(key, value) || this.pay.input(key, value)) return true;
+    if (this.wf.input(key, value) || this.pay.input(key, value) || this.port.input(key, value)) return true;
     if (key === "wk:viewas") { this.viewAs = value; return true; }
     return key.startsWith("wk:");
   }
