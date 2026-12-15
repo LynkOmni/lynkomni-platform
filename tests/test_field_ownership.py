@@ -20,6 +20,7 @@ EXPENSES = json.load(open(os.path.join(ROOT, "catalog", "expenses.v1.json"), enc
 COMMISSION = json.load(open(os.path.join(ROOT, "catalog", "commission.v1.json"), encoding="utf-8"))
 REVENUE = json.load(open(os.path.join(ROOT, "catalog", "revenue.v1.json"), encoding="utf-8"))
 FIXED = json.load(open(os.path.join(ROOT, "catalog", "fixed.v1.json"), encoding="utf-8"))
+PORTFOLIO = json.load(open(os.path.join(ROOT, "catalog", "portfolio.v1.json"), encoding="utf-8"))
 
 
 def imports(name):
@@ -148,6 +149,16 @@ class FieldOwnership(unittest.TestCase):
         self.assertEqual(len(kinds), len(set(kinds)))
         self.assertEqual(set(kinds) & others, set(), "a record kind belongs to one register only")
         self.assertFalse(imports("fixlive.ts") & {"acclive", "invlive", "crmlive", "saleslive", "comlive", "explive", "aplive", "glcore", "revlive", "stocklive"})
+
+    def test_portfolio_has_one_owner(self):
+        """LynkProj's portfolio (PRJ-01, catalog/portfolio.v1.json ownership): portfolios, programmes, projects, the work breakdown,
+        tasks, links, shared resources, budgets, commitments, actuals, progress and project billing belong to LynkProj alone;
+        LynkHR and LynkInv are handed in as doors, so the engine brings in no other service's engine as running code."""
+        kinds = PORTFOLIO["ownership"]["lynkproject"]
+        others = {k for reg in (O2C, P2P, STOCK, SOURCING, WORKFORCE, PAYROLL, EXPENSES, COMMISSION, REVENUE, FIXED) for v in reg["ownership"].values() if isinstance(v, list) for k in v}
+        self.assertEqual(len(kinds), len(set(kinds)))
+        self.assertEqual(set(kinds) & others, set(), "a record kind belongs to one register only")
+        self.assertFalse(imports("portlive.ts") & {"acclive", "invlive", "crmlive", "saleslive", "comlive", "explive", "aplive", "glcore", "revlive", "stocklive", "fixlive", "workforcelive", "paylive"})
 
 
 if __name__ == "__main__":
