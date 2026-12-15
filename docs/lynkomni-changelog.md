@@ -4,6 +4,7 @@ What changed in each version, in plain words, newest first. Version numbers: `0.
 
 ## v0.188.2 (2026-12-15)
 - Kosovo joins LynkOmni as country XK (owner decision): the code the EU, the World Bank and the shared world names database (CLDR) use, since the time-zone list the country list comes from has no entry of its own for Kosovo. tools/country_packs.py keeps it in EXTRA_TERRITORIES with its time zone (Europe/Belgrade), and everything else comes from the standards like every other country: names in every language, the euro, Albanian and Serbian as official languages, phone numbers +383, and the storefront, people, office, booking and storage settings. LynkOmni now has 248 country packs (counted by tools/blueprint_numbers.py). Holidays stay empty until a person confirms them, as for every country the holiday source does not cover yet. Until Albanian is built (wave 4, section 6), Kosovo opens in its other official language, Serbian, by the existing rule; a person's own and device languages still come first.
+- The code scan's Kotlin build keeps the same Gradle cache as CI's Kotlin job, so it no longer fails when Maven Central answers 429 Too Many Requests.
 
 ## v0.188.1 (2026-12-15)
 - GitHub's own checks run again now that the billing is paid. The local stand-in for them (tools/ci/local_ci.sh) is removed, and pull requests are merged only on GitHub's green checks once more.

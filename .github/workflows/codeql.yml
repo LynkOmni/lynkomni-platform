@@ -34,6 +34,10 @@ jobs:
       - if: matrix.language == 'java-kotlin'
         uses: actions/setup-java@v6
         with: {distribution: temurin, java-version: "21"}
+      - if: matrix.language == 'java-kotlin'
+        # the same Gradle cache as the ci workflow's Kotlin job: Maven Central answers 429 Too Many Requests to busy runners
+        uses: actions/cache@v6
+        with: {path: ~/.gradle/caches, key: "gradle-${{ hashFiles('android/**/*.gradle.kts') }}"}
       - uses: github/codeql-action/init@v4
         with: {languages: "${{ matrix.language }}", build-mode: "${{ matrix.build-mode }}"}
       - if: matrix.language == 'java-kotlin'
