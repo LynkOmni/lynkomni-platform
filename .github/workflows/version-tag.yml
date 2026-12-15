@@ -41,3 +41,19 @@ jobs:
             git push origin "$v"
             echo "tagged $v"
           done
+      - name: publish a GitHub release for every recent tagged version that has none
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          # the newest 10 change-log versions: each one that has its tag but no release yet gets one, with its change-log lines
+          # as the notes, so nobody publishes releases by hand; the newest version is marked latest, the others never
+          git fetch -q --tags origin
+          recent=$(grep -oE '^## v[0-9]+\.[0-9]+\.[0-9]+' docs/lynkomni-changelog.md | cut -c4- | head -n 10)
+          newest=$(echo "$recent" | head -n 1)
+          for v in $(echo "$recent" | tac); do
+            git rev-parse -q --verify "refs/tags/$v" >/dev/null || { echo "$v has no tag yet"; continue; }
+            if gh release view "$v" >/dev/null 2>&1; then echo "$v already released"; continue; fi
+            awk -v h="## $v " 'index($0,h)==1{f=1;next} /^## /{f=0} f' docs/lynkomni-changelog.md > notes.md
+            latest=false; [ "$v" = "$newest" ] && latest=true
+            gh release create "$v" --verify-tag --title "$v" --notes-file notes.md --latest=$latest
+            echo "released $v"
+          done
