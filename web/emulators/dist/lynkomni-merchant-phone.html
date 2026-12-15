@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-NG43WBeC3FAYUr3aUnBoSbvSBjkzn9UFfLo21BtfGLs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-6vGyzwXRmkSanOqRG2pLamYeCNiQt2Khsk6nLcHkJeE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -37006,6 +37006,7 @@ class PortView {
     who = "po-own";
     pick = "";
     status;
+    statusTyped = null;
     P;
     wg = new DataGrid("pow", [], 0);
     tg = new DataGrid("pot", [], 0);
@@ -37029,7 +37030,7 @@ class PortView {
         return `<h1>${poEsc(this.t(`wk_page_${page}`))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${poEsc(this.t("po_sample_on"))}</span></p>` : ""}
       <p class="note">${poEsc(this.t(`po_rule_${page}`))}</p>
       <div class="acl-form">${this.choose("poWho", "who", "wf_working_as", who, this.who)}${page !== "pj_portfolio" && page !== "pj_resources" && projs.length ? this.choose("poPick", "pick", "po_f_project", projs, this.proj?.id ?? "") : ""}
-      ${page === "pj_portfolio" || page === "pj_money" ? `<label class="of-field" for="poStatus"><span>${poEsc(this.t("po_f_status"))}</span><input id="poStatus" data-in="wk:po:status" inputmode="numeric" autocomplete="off" value="${poEsc(this.status)}" placeholder="${poEsc(this.t("of_grid_eg", { x: this.t("of_hint_date") }))}"></label>` : ""}</div>${n}`;
+      ${page === "pj_portfolio" || page === "pj_money" ? `<label class="of-field" for="poStatus"><span>${poEsc(this.t("po_f_status"))}</span><input id="poStatus" data-in="wk:po:status" inputmode="numeric" autocomplete="off" value="${poEsc(this.statusTyped ?? this.status)}" placeholder="${poEsc(this.t("of_grid_eg", { x: this.t("of_hint_date") }))}"></label>` : ""}</div>${n}`;
     }
     choose(id, key, label, opts, v) {
         return `<label class="of-field" for="${id}"><span>${poEsc(this.t(label))}</span><select id="${id}" data-in="wk:po:${key}">${opts.map(([a, b]) => `<option value="${poEsc(a)}"${a === v ? " selected" : ""}>${poEsc(b)}</option>`).join("")}</select></label>`;
@@ -37487,6 +37488,7 @@ class PortView {
             this.bg.reset(0);
         }
         else if (rest === "status") {
+            this.statusTyped = value;
             if (/^\d{4}-\d{2}-\d{2}$/.test(value.trim()))
                 this.status = value.trim();
         }

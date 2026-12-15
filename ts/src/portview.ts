@@ -28,7 +28,7 @@ const PO_PEOPLE: [string, string, PfRole][] = [["po-own", "Satya", "owner"], ["p
   ["po-fin", "Femi", "finance"], ["po-res", "Rosa", "resource_manager"], ["po-ana", "Ana", "team_member"], ["po-ben", "Ben", "team_member"]];
 
 export class PortView {
-  note: { ok: boolean; text: string } | null = null; f: Record<string, string> = {}; sampleOn = false; who = "po-own"; pick = ""; status: string;
+  note: { ok: boolean; text: string } | null = null; f: Record<string, string> = {}; sampleOn = false; who = "po-own"; pick = ""; status: string; statusTyped: string | null = null;
   P: LivePortfolio;
   wg = new DataGrid("pow", [], 0); tg = new DataGrid("pot", [], 0); bg = new DataGrid("pob", [], 0); mg = new DataGrid("pom", [], 0);
   constructor(private c: PortCtx) { this.status = c.today; this.P = this.fresh(c.today); }
@@ -47,7 +47,7 @@ export class PortView {
     return `<h1>${poEsc(this.t(`wk_page_${page}`))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${poEsc(this.t("po_sample_on"))}</span></p>` : ""}
       <p class="note">${poEsc(this.t(`po_rule_${page}`))}</p>
       <div class="acl-form">${this.choose("poWho", "who", "wf_working_as", who, this.who)}${page !== "pj_portfolio" && page !== "pj_resources" && projs.length ? this.choose("poPick", "pick", "po_f_project", projs, this.proj?.id ?? "") : ""}
-      ${page === "pj_portfolio" || page === "pj_money" ? `<label class="of-field" for="poStatus"><span>${poEsc(this.t("po_f_status"))}</span><input id="poStatus" data-in="wk:po:status" inputmode="numeric" autocomplete="off" value="${poEsc(this.status)}" placeholder="${poEsc(this.t("of_grid_eg", { x: this.t("of_hint_date") }))}"></label>` : ""}</div>${n}`;
+      ${page === "pj_portfolio" || page === "pj_money" ? `<label class="of-field" for="poStatus"><span>${poEsc(this.t("po_f_status"))}</span><input id="poStatus" data-in="wk:po:status" inputmode="numeric" autocomplete="off" value="${poEsc(this.statusTyped ?? this.status)}" placeholder="${poEsc(this.t("of_grid_eg", { x: this.t("of_hint_date") }))}"></label>` : ""}</div>${n}`;
   }
   private choose(id: string, key: string, label: string, opts: readonly [string, string][], v: string): string {
     return `<label class="of-field" for="${id}"><span>${poEsc(this.t(label))}</span><select id="${id}" data-in="wk:po:${key}">${opts.map(([a, b]) => `<option value="${poEsc(a)}"${a === v ? " selected" : ""}>${poEsc(b)}</option>`).join("")}</select></label>`;
@@ -383,7 +383,7 @@ export class PortView {
     if (rest.startsWith("f:")) this.f[rest.slice(2)] = value;
     else if (rest === "who") this.who = value;
     else if (rest === "pick") { this.pick = value; this.wg.reset(0); this.tg.reset(0); this.bg.reset(0); }
-    else if (rest === "status") { if (/^\d{4}-\d{2}-\d{2}$/.test(value.trim())) this.status = value.trim(); }
+    else if (rest === "status") { this.statusTyped = value; if (/^\d{4}-\d{2}-\d{2}$/.test(value.trim())) this.status = value.trim(); }
     else if (rest.startsWith("grid:")) { const id = rest.slice(5).split(":")[0]; const g = [this.wg, this.tg, this.bg, this.mg].find((y) => y.id === id); g?.input(rest.slice(5), value); }
     return true;
   }
