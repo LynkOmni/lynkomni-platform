@@ -143,7 +143,7 @@ export class OfficeView {
     if (page === "acc_claims" && this.exp.X.policies.length) return this.exp.draw("exp_claims");   // once a business sets its expense policy, claims go through the expense engine
     if ((EXP_PAGES as readonly string[]).includes(page)) return this.exp.draw(page);
     if ((COM_PAGES as readonly string[]).includes(page)) return this.com.draw(page);
-    if (page === "acc_projects" || page === "crm_projects" || page === "iv_projects") return this.c.projects ? this.c.projects(page, this.t(`of_page_${page}`)) : `<h1>${ofEsc(this.t(`of_page_${page}`))}</h1><p class="note">${ofEsc(this.t("of_projects_in_proj"))}</p>`;
+    if (page === "acc_projects" || page === "crm_projects" || page === "iv_projects") return this.c.projects ? this.c.projects(page, this.t(`of_page_${page}`)) : `<h1>${ofEsc(this.t(`of_page_${page}`))}</h1><div class="of-empty"><p class="note">${this.c.icon("ui-info")} ${ofEsc(this.t("of_projects_in_proj"))}</p></div>`;
     if ((RV_PAGES as readonly string[]).includes(page)) return this.rev.draw(page);
     if ((FA_PAGES as readonly string[]).includes(page)) return this.fa.draw(page);
     if ((ACC_PAGES as readonly string[]).includes(page)) return this.acc.draw(page);
