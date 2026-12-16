@@ -1691,7 +1691,7 @@
    ],
    "step": 7,
    "text": "One inbox across email, text, in-app, chat and calls with assignment, notes, saved replies, SLA and collision guard; never WhatsApp",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "SVC-001",
@@ -1703,7 +1703,7 @@
    ],
    "step": 7,
    "text": "Cases with category, priority, severity, escalation, resolution and reopen policy",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "SVC-002",
@@ -1715,7 +1715,7 @@
    ],
    "step": 7,
    "text": "Routing by skills, language, tier, availability, workload and business hours",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "SVC-003",
@@ -1725,7 +1725,7 @@
    "doors": [],
    "step": 7,
    "text": "Service console, SLAs with calendars and pauses, entitlements",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "SVC-004",
@@ -1735,7 +1735,7 @@
    "doors": [],
    "step": 7,
    "text": "Knowledge lifecycle with review, versions, audience and translation",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "SVC-005",
@@ -1747,7 +1747,7 @@
    ],
    "step": 7,
    "text": "Self-service portal, QA scorecards, satisfaction and root cause",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "CS-001",
@@ -1866,7 +1866,7 @@
    "doors": [],
    "step": 7,
    "text": "Mobile and field visits with offline capture, encryption and conflict rules",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "PRT-002",
@@ -1876,7 +1876,11 @@
    "doors": [],
    "step": 11,
    "text": "Customer portal, partner portal and moderated community",
-   "status": "due"
+   "status": "partial",
+   "evidence": {
+    "file": "ts/src/servicelive.ts",
+    "marker": "portalCases("
+   }
   },
   {
    "id": "API-002",
@@ -2376,8 +2380,8 @@
     "MOB-001",
     "PRT-002"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_crm08.test.ts; project doc claude/lynkomni-crm08-test.md"
   },
   {
    "id": "CRM-09",
