@@ -22,7 +22,11 @@ def _products():
 
 
 PRODUCTS = _products()
-LINKS = [l for l in _CONN["links"] if l["from"] in PRODUCTS and l["to"] in PRODUCTS and l["from"] != l["to"]]
+NEVER = set(REG.get("never_suggest", {}))
+LINKS = [l for l in _CONN["links"] if l["from"] in PRODUCTS and l["to"] in PRODUCTS and l["from"] != l["to"] and not ({l["from"], l["to"]} & NEVER)]
+_WS = json.load(open(os.path.join(ROOT, "catalog", "workspaces.v1.json"), encoding="utf-8"))["entities"]
+KIND_SUGGESTED = {k: list(e["suggested"]) for e in _WS.values() for k in e["kinds"]}
+ONLY_FOR = REG.get("only_for", {})
 JOURNEY_LINKS = {}
 for _j in _CONN["journeys"]:
     for _lid in _j["links"]:
@@ -40,15 +44,23 @@ def links_for(service):
     return out
 
 
-def candidates(service, on, counts, in_plan=(), moment="after_save"):
+def fits(other, kind):
+    """Whether a product is suggested to this kind of workspace (improvement 5); no kind means no limit."""
+    return not kind or other not in ONLY_FOR or kind in ONLY_FOR[other]
+
+
+def candidates(service, on, counts, in_plan=(), moment="after_save", kind=None):
     """Connected products not yet switched on, ranked: in the plan first, then the gain in the person's own
-    numbers, then links that belong to a journey, then by link id. Outside first_open a link needs min_pattern."""
+    numbers, then links that belong to a journey, then by link id. Outside first_open a link needs min_pattern; on a first
+    open a product shows only when the person's work already points to it or their kind of workspace is pointed to it."""
     seen = {}
     for link, other in links_for(service):
-        if other in on:
+        if other in on or not fits(other, kind):
             continue
         value = int(counts.get(link["id"], 0))
         if moment != "first_open" and value < CAPS["min_pattern"]:
+            continue
+        if moment == "first_open" and kind and value <= 0 and other not in KIND_SUGGESTED.get(kind, ()):
             continue
         card = {"link": link["id"], "from": service, "to": other, "value": value,
                 "in_plan": other in in_plan, "journey": JOURNEY_LINKS.get(link["id"])}
@@ -92,7 +104,7 @@ def pick(service, ctx, on, counts, in_plan=(), state=None):
     if service in state.get("off_services", ()):
         return None, "off"
     today = int(ctx.get("today", 0))
-    for c in candidates(service, on, counts, in_plan, ctx.get("moment")):
+    for c in candidates(service, on, counts, in_plan, ctx.get("moment"), ctx.get("kind")):
         other = c["to"]
         if other in state.get("never", ()) or other in state.get("off_services", ()):
             continue
@@ -125,6 +137,14 @@ def choose(state, other, choice, today=0, days=None):
         s["tried"] = sorted(set(s["tried"]) | {other})
         s["declined"].pop(other, None)
     return s
+
+
+def advise(service, other, on, counts):
+    """LynkAssist's honest answer to "should I connect this?": already on, worth it from the person's own numbers, or not yet."""
+    if other in on:
+        return "on"
+    best = max([int(counts.get(l["id"], 0)) for l, o in links_for(service) if o == other] or [0])
+    return "yes" if best >= CAPS["min_pattern"] else "not_yet"
 
 
 def report(rows):

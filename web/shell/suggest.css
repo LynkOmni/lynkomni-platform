@@ -1,0 +1,29 @@
+/* Suggested connections (owner, locked 2026-12-16): the quiet card drawn by ts/src/suggestview.ts. It sits in the page's flow, never
+   over it, takes no focus, and every button is the same size: "Try it" is only coloured, No is as large as Yes. */
+.sg-card { display: grid; gap: 8px; margin-block: 16px; padding: 16px; border: 1px solid var(--border-subtle); border-inline-start: 4px solid var(--brand-ink); border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-primary); }
+.sg-card p { margin: 0; }
+.sg-head { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.sg-ic { display: inline-flex; inline-size: 1.2em; block-size: 1.2em; color: var(--brand-ink); flex: none; }
+.sg-ic svg { inline-size: 100%; block-size: 100%; }
+.sg-gain, .sg-why, .sg-ask, .sg-note { color: var(--text-secondary); overflow-wrap: anywhere; }
+.sg-note { color: var(--text-primary); }
+.sg-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.sg-chip { padding: 2px 10px; border-radius: var(--radius-pill); background: var(--brand-subtle); color: var(--text-primary); font-size: .9em; }
+.sg-row, .sg-more { display: flex; flex-wrap: wrap; gap: 8px; }
+.sg-b { min-block-size: 44px; min-inline-size: 44px; padding: 4px 16px; border-radius: var(--radius-control); font: inherit; font-weight: 600; cursor: pointer; overflow-wrap: anywhere; }
+.sg-b.primary { border: 1px solid var(--brand-primary); background: var(--brand-primary); color: var(--on-brand); }
+.sg-b.secondary { border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); }
+.sg-b.link { border: 1px solid transparent; background: transparent; color: var(--brand-ink); text-decoration: underline; }
+.sg-b:focus-visible, .sg-switch:focus-visible { outline: 2px solid var(--focus-ring, var(--brand-ink)); outline-offset: 2px; }
+.sg-lite { border-inline-start-width: 1px; }
+.sg-panel h2 { margin: 16px 0 8px; font-size: 1.05em; }
+.sg-list, .sg-switches { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.sg-list li { display: grid; grid-template-columns: minmax(8em, max-content) minmax(7em, max-content) 1fr; gap: 4px 16px; align-items: baseline; padding: 8px 0; border-block-end: 1px solid var(--border-subtle); }
+.sg-name { font-weight: 600; }
+.sg-state { color: var(--text-secondary); }
+.sg-adv { color: var(--text-secondary); overflow-wrap: anywhere; }
+@container (max-width: 520px) { .sg-list li { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .sg-list li { grid-template-columns: 1fr; } }
+.sg-switches li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; border-block-end: 1px solid var(--border-subtle); }
+.sg-switch { min-block-size: 44px; min-inline-size: 64px; padding: 4px 14px; border-radius: var(--radius-pill); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer; }
+.sg-switch.on { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); }

@@ -32,7 +32,7 @@ def uses_shell(emulator):
 
 # Word folders a page carries when it uses the module anywhere, even through another shared part (the footer and the
 # shell use ts/src/names.ts): every Lynk name a page shows must carry its plain word (catalog/names.v1.json).
-DEEP_WORDS = (("errorbox", os.path.join("web", "fields")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")), ("outlink", os.path.join("web", "outlink")), ("permissions", os.path.join("web", "permissions")), ("portalbuyer", os.path.join("web", "portal")), ("supplierpage", os.path.join("web", "portal")))
+DEEP_WORDS = (("errorbox", os.path.join("web", "fields")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")), ("outlink", os.path.join("web", "outlink")), ("permissions", os.path.join("web", "permissions")), ("portalbuyer", os.path.join("web", "portal")), ("supplierpage", os.path.join("web", "portal")), ("suggestview", os.path.join("web", "suggest")))
 
 
 def imported_modules(emulator):
@@ -518,6 +518,8 @@ def main(emulator):
         **({"agentPicture": {th: svg(visuals.get("agent-point", th).path) for th in ("light", "dark")}} if emulator == "merchant-phone" else {}),
         # the launcher of the app shell (INTERFACE UPDATE 73.5): every product's short name and app address, from the catalog and billing
         **({"launcher": launcher()} if imports_part(emulator, "appshell.ts") else {}),
+        # suggested connections (catalog/suggest.v1.json): each product's Lynk name and its lowest paid monthly price in whole US cents, from billing
+        **({"sgFamilies": {f: {"name": v[1], "from_cents": billing._price_cents(f, "plus")} for f, v in billing.FAMILIES.items()}} if imports_part(emulator, "suggestview.ts") else {}),
         "statePictures": state_pics,
         "addresses": {k: addresses[k] for k in ("hosts", "website_paths", "app_paths", "account_paths", "pay_paths", "shop_paths", "staff_paths", "redirects")},
         "i18n": language_packs(emulator),

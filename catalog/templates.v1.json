@@ -447,6 +447,9 @@
   },
   "feedback_programme": {
    "template": "list"
+  },
+  "suggestions": {
+   "template": "settings"
   }
  },
  "places": {

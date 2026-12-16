@@ -25,6 +25,10 @@ class Suggest(unittest.TestCase):
             self.assertNotIn(l["to"], billing.ENGINES, "the payment engines are internal and never suggested")
         self.assertGreater(len(S.LINKS), 50)
 
+    def test_betting_is_never_suggested(self):
+        for l in S.LINKS:
+            self.assertNotIn("lynkbet", (l["from"], l["to"]))
+
     def test_every_product_with_a_link_can_be_reached(self):
         reached = {l["from"] for l in S.LINKS} | {l["to"] for l in S.LINKS}
         self.assertGreaterEqual(len(reached & set(billing.FAMILIES)), 25)
@@ -61,6 +65,13 @@ class Suggest(unittest.TestCase):
         card, _ = S.pick("lynkinv", dict(ctx, moment="asked"), set(), {"inv-acc": 9}, state=st)
         self.assertEqual(card["to"], "lynkacc")
 
+    def test_fits_the_kind_of_workspace(self):
+        self.assertFalse(S.fits("lynkschool", "business"))
+        self.assertTrue(S.fits("lynkschool", "school"))
+        first = [c["to"] for c in S.candidates("lynkinv", set(), {}, moment="first_open", kind="business")]
+        self.assertNotIn("lynkschool", first)
+        self.assertTrue(set(first) <= set(S.KIND_SUGGESTED["business"]))
+
     def test_reports_hide_small_groups(self):
         rows = [{"link": "inv-acc", "choice": "try"}] * 4 + [{"link": "crm-inv", "choice": "try"}] * 5
         self.assertEqual(S.report(rows), {"crm-inv:try": 5})
@@ -72,7 +83,7 @@ class Suggest(unittest.TestCase):
 
     def test_vectors_are_current(self):
         for c in VEC["candidates"]:
-            self.assertEqual(S.candidates(c["service"], set(c["on"]), c["counts"], set(c["in_plan"]), c["moment"]), c["out"])
+            self.assertEqual(S.candidates(c["service"], set(c["on"]), c["counts"], set(c["in_plan"]), c["moment"], c["kind"]), c["out"])
         for c in VEC["gates"]:
             self.assertEqual(S.may_show(c["ctx"]), c["out"])
         self.assertIn(json.dumps(S.REG, ensure_ascii=False), GEN, "run python3 tools/suggest_vectors.py")
