@@ -66,7 +66,8 @@ export class SdView {
   }
   private table(head: string[], rows: string[][], num: number[] = []): string {
     const h = head.map((x) => this.t(x));
-    return `<div class="dg-wrap${h.length >= 4 ? " acl-wrap acl-wide" : ""}"><table class="of-table${h.length >= 4 ? " of-stack" : ""}"><thead><tr>${h.map((x, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${sdEsc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${sdEsc(h[i] ?? "")}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    // three columns or more turn into cards on a narrow screen: the support levels' words are long in some languages
+    return `<div class="dg-wrap${h.length >= 3 ? " acl-wrap acl-wide" : ""}"><table class="of-table${h.length >= 3 ? " of-stack" : ""}"><thead><tr>${h.map((x, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${sdEsc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${sdEsc(h[i] ?? "")}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
   private section(title: string, body: string, rule?: string): string { return `<section class="of-form"><h2>${sdEsc(this.t(title))}</h2>${rule ? `<p class="note">${sdEsc(this.t(rule))}</p>` : ""}${body}</section>`; }
   private none(): string { return `<p class="note">${sdEsc(this.t("sd_none"))}</p>`; }
