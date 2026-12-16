@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "3212921da3c3995721e1581d799153179ea9aa60d052741c707980fac1119e05",
+ "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
  "texts": {
   "account": "Cont",
   "active": "Activ",
@@ -248,6 +248,7 @@
   "it_commissions": "Comisioane",
   "it_confirmed": "Confirmat",
   "it_connected_apps": "Aplicații conectate",
+  "it_contact_centre": "Centru de contact",
   "it_coupons": "Cupoane",
   "it_credit_notes": "Note de credit",
   "it_customers": "Clienți",

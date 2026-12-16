@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "3212921da3c3995721e1581d799153179ea9aa60d052741c707980fac1119e05",
+ "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
  "texts": {
   "account": "Account",
   "active": "Attivo",
@@ -248,6 +248,7 @@
   "it_commissions": "Commissioni",
   "it_confirmed": "Confermato",
   "it_connected_apps": "App collegate",
+  "it_contact_centre": "Centro contatti",
   "it_coupons": "Coupon",
   "it_credit_notes": "Note di credito",
   "it_customers": "Clienti",

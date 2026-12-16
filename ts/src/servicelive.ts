@@ -9,6 +9,8 @@ import { SERVICE } from "./service.generated.js";
 import type { LiveInbox, InChannel } from "./inboxlive.js";
 import { format, luhnDigit } from "./idformat.js";
 import { randomBelow } from "./emulator.js";
+import { bizAdd, bizMinutes } from "./bizcal.js";
+import type { BizCalendar } from "./bizcal.js";
 
 const SV = SERVICE;
 export type SvRole = keyof typeof SV.roles;
@@ -21,7 +23,7 @@ export type SvCause = (typeof SV.root_cause.causes)[number];
 export type SvAudience = (typeof SV.knowledge.audiences)[number];
 export interface SvRes { ok: boolean; why?: string; id?: string; value?: number; held?: boolean }
 
-export interface SvCalendar { id: string; offset: number; days: readonly number[]; open: number; close: number; holidays: readonly string[] }
+export type SvCalendar = BizCalendar;
 export interface SvCategory { id: string; skills: string[]; rootCause: boolean }
 export interface SvAgent { id: string; name: string; role: SvRole; skills: string[]; langs: string[]; entitlements: SvEntitlement[]; online: boolean; calendar: string; team: string; last: number }
 export interface SvCustomer { id: string; org: string; entitlement: SvEntitlement; calendar: string }
@@ -44,35 +46,11 @@ export interface SvClash { id: string; visit: string; field: string; device: str
 export interface SvSurvey { ask(caseId: string, channel: InChannel, lang: string): string }
 
 const SVC_MIN_DAY = 1440;
-const isoDay = (d: number): string => new Date(d * 86_400_000).toISOString().slice(0, 10);
-const weekday = (d: number): number => ((d + 3) % 7) + 1;              // 1970-01-01 was a Thursday; 1 is Monday
 const halfUp = (num: number, den: number): number => Math.floor((2 * num + den) / (2 * den));
-
-/** Business minutes of a calendar in [a, b): only open hours of working days that are not holidays, in the calendar's own clock. */
-export function businessMinutes(cal: SvCalendar, a: number, b: number): number {
-  if (b <= a) return 0;
-  const la = a + cal.offset, lb = b + cal.offset;
-  let sum = 0;
-  for (let d = Math.floor(la / SVC_MIN_DAY); d <= Math.floor((lb - 1) / SVC_MIN_DAY); d++) {
-    if (!cal.days.includes(weekday(d)) || cal.holidays.includes(isoDay(d))) continue;
-    const s = Math.max(la, d * SVC_MIN_DAY + cal.open), e = Math.min(lb, d * SVC_MIN_DAY + cal.close);
-    if (e > s) sum += e - s;
-  }
-  return sum;
-}
-/** The moment (UTC minutes) when `minutes` business minutes have passed after `from`. */
-export function addBusiness(cal: SvCalendar, from: number, minutes: number): number {
-  let left = minutes, l = from + cal.offset;
-  if (left <= 0) return from;
-  for (let d = Math.floor(l / SVC_MIN_DAY), guard = 0; guard < 4000; d++, guard++) {
-    if (!cal.days.includes(weekday(d)) || cal.holidays.includes(isoDay(d))) continue;
-    const s = Math.max(l, d * SVC_MIN_DAY + cal.open), e = d * SVC_MIN_DAY + cal.close;
-    if (e <= s) continue;
-    if (e - s >= left) return s + left - cal.offset;
-    left -= e - s;
-  }
-  throw new Error("calendar has no open hours");
-}
+/** Business minutes of a calendar in [a, b) (the shared calendar, ts/src/bizcal.ts). */
+export function businessMinutes(cal: SvCalendar, a: number, b: number): number { return bizMinutes(cal, a, b); }
+/** The moment (UTC minutes) when `minutes` business minutes have passed after `from` (ts/src/bizcal.ts). */
+export function addBusiness(cal: SvCalendar, from: number, minutes: number): number { return bizAdd(cal, from, minutes); }
 export function sampleCalendar(): SvCalendar { const c = SV.calendars.sample; return { id: c.id, offset: c.offset_minutes, days: [...c.days], open: c.open, close: c.close, holidays: [...c.holidays] }; }
 
 export class LiveService {

@@ -39,6 +39,7 @@ import { COM_PAGES, ComView } from "./comview.js";
 import { RV_PAGES, RevView } from "./revview.js";
 import { CS_PAGES, CsView } from "./successview.js";
 import { SD_PAGES, SdView } from "./serviceview.js";
+import { CC_PAGES, CcView } from "./ccview.js";
 import type { LivePortfolio } from "./portlive.js";
 import { FA_PAGES, FixView } from "./fixview.js";
 import { STOCK_PAGES, StockView } from "./stockview.js";
@@ -102,6 +103,8 @@ export class OfficeView {
   /** Customer success (ts/src/successview.ts on LynkCRM's success engine): health, onboarding, renewals, expansions and the doors. */
   cs: CsView;
   sd: SdView;
+  /** LynkChat's contact centre (ts/src/ccview.ts on LynkChat's engine): the live board, the team inbox, people, queues and service levels. */
+  cc: CcView;
   fa: FixView;
   constructor(private c: OfficeCtx) {
     this.acc = new AccView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, taxBp: c.taxBp, keep: { get: keptValue, set: keepValue }, ...(c.online ? { online: c.online } : {}) });
@@ -123,6 +126,7 @@ export class OfficeView {
     this.rev = new RevView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books, inv: () => this.inv.L });
     this.cs = new CsView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books, revenue: () => this.rev.X, inv: () => this.inv.L, ...(c.portfolio ? { portfolio: c.portfolio } : {}) });
     this.sd = new SdView({ t: c.t, icon: c.icon, today: c.today });
+    this.cc = new CcView({ t: c.t, icon: c.icon, today: c.today });
     this.fa = new FixView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books });
     this.acc.ap = () => (this.buy.sups.suppliers.length ? this.buy.ap : null);   // the supplier list switches on the supplier checks and payment runs
   }
@@ -147,6 +151,7 @@ export class OfficeView {
     if ((RV_PAGES as readonly string[]).includes(page)) return this.rev.draw(page);
     if ((CS_PAGES as readonly string[]).includes(page)) return this.cs.draw(page);
     if ((SD_PAGES as readonly string[]).includes(page)) return this.sd.draw(page);
+    if ((CC_PAGES as readonly string[]).includes(page)) return this.cc.draw(page);
     if ((FA_PAGES as readonly string[]).includes(page)) return this.fa.draw(page);
     if ((ACC_PAGES as readonly string[]).includes(page)) return this.acc.draw(page);
     if ((CRM_PAGES as readonly string[]).includes(page)) return this.crm.draw(page);
@@ -347,7 +352,7 @@ export class OfficeView {
   /** Handles "of:..." acts; returns false for anything else so the host can act on it. */
   act(a: string): boolean {
     if (!a.startsWith("of:")) return false;
-    if (this.acc.act(a) || this.crm.act(a) || this.pipe.act(a) || this.ct.act(a) || this.inv.act(a) || this.sales.act(a) || this.gl.act(a) || this.buy.act(a) || this.wh.act(a) || this.sc.act(a) || this.exp.act(a) || this.com.act(a) || this.rev.act(a) || this.cs.act(a) || this.sd.act(a) || this.fa.act(a)) return true;
+    if (this.acc.act(a) || this.crm.act(a) || this.pipe.act(a) || this.ct.act(a) || this.inv.act(a) || this.sales.act(a) || this.gl.act(a) || this.buy.act(a) || this.wh.act(a) || this.sc.act(a) || this.exp.act(a) || this.com.act(a) || this.rev.act(a) || this.cs.act(a) || this.sd.act(a) || this.cc.act(a) || this.fa.act(a)) return true;
     const [, k = "", v = "", w = ""] = a.split(":");
     if (k === "tab") this.tab = v === "more" ? "details" : v;
     else if (k === "addfig" && (STATS.measures.figures as readonly string[]).includes(v)) this.measure = `${this.measure.trimEnd()} ${v}`.trim();   // a figure's code goes into the formula
@@ -356,7 +361,7 @@ export class OfficeView {
   /** Typing in an office field; returns true when it was one. */
   input(key: string, value: string): boolean {
     if (!key.startsWith("of:")) return false;
-    if (this.acc.input(key, value) || this.crm.input(key, value) || this.pipe.input(key, value) || this.ct.input(key, value) || this.inv.input(key, value) || this.sales.input(key, value) || this.gl.input(key, value) || this.buy.input(key, value) || this.wh.input(key, value) || this.sc.input(key, value) || this.exp.input(key, value) || this.com.input(key, value) || this.rev.input(key, value) || this.cs.input(key, value) || this.sd.input(key, value) || this.fa.input(key, value)) return true;
+    if (this.acc.input(key, value) || this.crm.input(key, value) || this.pipe.input(key, value) || this.ct.input(key, value) || this.inv.input(key, value) || this.sales.input(key, value) || this.gl.input(key, value) || this.buy.input(key, value) || this.wh.input(key, value) || this.sc.input(key, value) || this.exp.input(key, value) || this.com.input(key, value) || this.rev.input(key, value) || this.cs.input(key, value) || this.sd.input(key, value) || this.cc.input(key, value) || this.fa.input(key, value)) return true;
     const [, k = "", f = ""] = key.split(":");
     if (k === "entity") { this.entityKind = value; return true; }
     if (k === "measure") this.measure = value;
@@ -364,5 +369,5 @@ export class OfficeView {
     return true;
   }
   search(q: string): void { this.query = q; this.crm.query = q; }
-  reset(): void { this.record = ""; this.tab = "details"; this.query = ""; this.crm.query = ""; this.crm.open = ""; this.ct.open = 0; this.sd.reset(); }
+  reset(): void { this.record = ""; this.tab = "details"; this.query = ""; this.crm.query = ""; this.crm.open = ""; this.ct.open = 0; this.sd.reset(); this.cc.reset(); }
 }

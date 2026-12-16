@@ -189,15 +189,152 @@
    "name": "LynkChat",
    "kind": "product",
    "home_section": "14",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Zendesk Suite: the Agent Workspace with messaging, omnichannel routing and SLA policies (a Leader in the 2025 Gartner Magic Quadrant for the CRM Customer Engagement Center)",
+   "sources": [
+    "https://www.zendesk.com/newsroom/press-releases/zendesk-named-a-leader-in-the-2025-gartner-magic-quadrant-for-the-crm-customer-engagement-center",
+    "https://support.zendesk.com/hc/en-us/articles/4409149119514-About-omnichannel-routing",
+    "https://support.zendesk.com/hc/en-us/articles/4408829459866-Defining-SLA-policies",
+    "https://support.zendesk.com/hc/en-us/articles/4408825745690-Can-I-pause-the-SLA-timer-or-reset-it-under-certain-conditions",
+    "https://support.zendesk.com/hc/en-us/articles/9186264597146-Avoiding-agent-collision",
+    "https://support.zendesk.com/hc/en-us/articles/4408830838170-Side-conversation-resources"
+   ],
+   "gaps": [
+    {
+     "id": "unified_status",
+     "leader": "One status across email, voice and messaging; custom statuses (5 to 100 by plan); idle and disconnect set away",
+     "lynkomni": "One status across every channel; up to 100 custom statuses on every plan; idle_minutes sets away; going away gives back live conversations, email and text stay",
+     "built": true,
+     "where": "ts/src/inboxlive.ts setStatus, tick (v0.190.0)"
+    },
+    {
+     "id": "capacity",
+     "leader": "Capacity per channel, a guide rather than a limit; inactive messaging may not count",
+     "lynkomni": "Capacity per channel enforced by routing; offered conversations count; quiet live conversations stop counting after inactive_minutes",
+     "built": true,
+     "where": "inboxlive.ts load, spare"
+    },
+    {
+     "id": "assignment",
+     "leader": "Highest spare capacity (ties to the longest without a ticket on that channel) or round robin",
+     "lynkomni": "The same two ways per queue, chosen by the team lead",
+     "built": true,
+     "where": "inboxlive.ts route"
+    },
+    {
+     "id": "queues",
+     "leader": "Standard queue; custom queues by conditions with primary and fallback groups; ordering by SLA breach or priority on higher plans",
+     "lynkomni": "Queues by channel, language, tag and priority with primary and fallback groups on every plan; always ordered by the soonest reply due, then priority, then the longest wait",
+     "built": true,
+     "where": "inboxlive.ts queueOf, waiting"
+    },
+    {
+     "id": "skills",
+     "leader": "Required skills, high-priority skills and a skills timeout",
+     "lynkomni": "Required and optional skills with skills_timeout_minutes; language is always required",
+     "built": true,
+     "where": "inboxlive.ts eligible"
+    },
+    {
+     "id": "offers",
+     "leader": "Unaccepted messaging moves to another agent after 30 seconds when switched on",
+     "lynkomni": "Every live conversation (chat, in-app, phone) is offered and passes on after offer_minutes; the person who let it go is not offered it again",
+     "built": true,
+     "where": "inboxlive.ts route, accept, decline"
+    },
+    {
+     "id": "sla_metrics",
+     "leader": "First reply, next reply, periodic and pausable update, requester wait, agent work and total resolution, in business hours",
+     "lynkomni": "First reply, next reply, periodic update and resolution in business minutes of a calendar with holidays; waiting on the customer and solved stop every clock; a reopen continues the clock; every clock that ran is reported",
+     "built": true,
+     "where": "inboxlive.ts sla, slaAll, report; ts/src/bizcal.ts shared with LynkCRM"
+    },
+    {
+     "id": "collision",
+     "leader": "Shows who is viewing a ticket (an eye icon and details); it does not stop a second reply",
+     "lynkomni": "Holds a second public answer while someone else is on it, when it is assigned to someone else or when an answer arrived since the writer looked; each customer message is answered by exactly one answer of one person",
+     "built": true,
+     "where": "inboxlive.ts write, answeredSince, unanswered"
+    },
+    {
+     "id": "macros",
+     "leader": "Macros with text and actions, personal and shared",
+     "lynkomni": "Saved replies with placeholders that must be filled, a variant per language picked by the conversation's language, a state and tags applied after sending, personal and shared, counted",
+     "built": true,
+     "where": "inboxlive.ts addSaved, savedFor, useSaved"
+    },
+    {
+     "id": "transfers",
+     "leader": "Group transfers through triggers",
+     "lynkomni": "Hand over to a group with a required note; it goes back to routing",
+     "built": true,
+     "where": "inboxlive.ts transfer"
+    },
+    {
+     "id": "live_board",
+     "leader": "Real-time monitoring dashboards",
+     "lynkomni": "The live board: each queue's waiting, offered, longest wait, at risk and missed, and everyone's status and load",
+     "built": true,
+     "where": "inboxlive.ts board; ts/src/ccview.ts cht_board"
+    },
+    {
+     "id": "channels",
+     "leader": "Email, messaging (web, mobile, social), voice",
+     "lynkomni": "Chat, email, portal, phone, text and in-app; never WhatsApp; a new channel joins only through a messaging partner",
+     "built": true,
+     "where": "catalog/service.v1.json channels"
+    },
+    {
+     "id": "side_conversations",
+     "leader": "Side conversations and child tickets to other teams, Slack and Teams",
+     "lynkomni": "Not yet: a side thread to another team or a supplier from inside a conversation",
+     "built": false,
+     "where": "section 14 (LynkChat's home section)"
+    },
+    {
+     "id": "presence",
+     "leader": "End-user presence detection for messaging",
+     "lynkomni": "Not yet: whether the customer is still on the page or the app",
+     "built": false,
+     "where": "section 14"
+    },
+    {
+     "id": "voice_console",
+     "leader": "Call console, priority lines, voicemail outside business hours",
+     "lynkomni": "Not yet: the phone channel is carried, the call console and voicemail come with a voice partner",
+     "built": false,
+     "where": "section 14 with the provider ledger"
+    },
+    {
+     "id": "ai_agents",
+     "leader": "AI agents that answer before escalating, and agent copilot",
+     "lynkomni": "Not yet: LynkAssist drafts and suggestions in the inbox (requirement AI-002)",
+     "built": false,
+     "where": "enterprise step 7, AI-002"
+    },
+    {
+     "id": "api_and_automation",
+     "leader": "APIs and triggers on queues, statuses and SLAs",
+     "lynkomni": "Not yet: the contact centre's own API endpoints and automations (SLA at risk alerts, idle reminders) in catalog/apis.v1.json and catalog/automations.v1.json",
+     "built": false,
+     "where": "section 14"
+    },
+    {
+     "id": "offline",
+     "leader": "Not offered by the leader",
+     "lynkomni": "Not yet: answering offline with the answer queued and the one-answer rule settled when it reaches the cloud",
+     "built": false,
+     "where": "section 14"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [
     "CHT-01",
     "CRM-08"
    ],
-   "status": "to_find"
+   "status": "building",
+   "compared": "2026-12-16",
+   "standalone": "ts/test/johnny_cht01.test.ts: the first four tests use LynkChat alone (ts/src/inboxlive.ts, no other LynkOmni product)",
+   "joined": "ts/test/johnny_cht01.test.ts: the fifth test joins LynkCRM's cases on the same inbox"
   },
   {
    "id": "lynkassist",

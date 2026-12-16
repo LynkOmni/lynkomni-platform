@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "3212921da3c3995721e1581d799153179ea9aa60d052741c707980fac1119e05",
+ "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
  "texts": {
   "account": "অ্যাকাউন্ট",
   "active": "সক্রিয়",
@@ -248,6 +248,7 @@
   "it_commissions": "কমিশন",
   "it_confirmed": "নিশ্চিত",
   "it_connected_apps": "সংযুক্ত অ্যাপ",
+  "it_contact_centre": "যোগাযোগ কেন্দ্র",
   "it_coupons": "কুপন",
   "it_credit_notes": "ক্রেডিট নোট",
   "it_customers": "গ্রাহক",

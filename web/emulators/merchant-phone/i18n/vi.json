@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "3212921da3c3995721e1581d799153179ea9aa60d052741c707980fac1119e05",
+ "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
  "texts": {
   "account": "Tài khoản",
   "active": "Đang hoạt động",
@@ -248,6 +248,7 @@
   "it_commissions": "Hoa hồng",
   "it_confirmed": "Đã xác nhận",
   "it_connected_apps": "Ứng dụng đã kết nối",
+  "it_contact_centre": "Trung tâm liên hệ",
   "it_coupons": "Phiếu giảm giá",
   "it_credit_notes": "Phiếu ghi có",
   "it_customers": "Khách hàng",

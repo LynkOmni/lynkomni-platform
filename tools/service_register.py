@@ -52,6 +52,16 @@ def problems(r):
     if r["inbox"]["message_kinds"] != ["public", "note"]:
         out.append("message kinds public and note")
 
+    cc = r["contact_centre"]
+    if set(cc["capacity"]) != set(r["channels"]) or not set(cc["live_channels"]) <= set(r["channels"]):
+        out.append("contact centre: a capacity for every channel, live channels among them")
+    if set(cc["targets"]) != set(cc["priorities"]) or any(set(t) != set(cc["metrics"]) or min(t.values()) <= 0 for t in cc["targets"].values()):
+        out.append("contact centre: every priority has a target for every metric")
+    if any(not set(s) <= set(cc["conversation_states"]) or "pending" in s or "solved" in s for s in cc["metrics"].values()):
+        out.append("contact centre: clocks count only in states that are not waiting or solved")
+    if "no two people ever answer the same message" not in cc["rule"] or "never a customer's value" not in cc["rule"]:
+        out.append("contact centre: one answer per message; routing never reads a customer's value")
+
     def floats(x):
         return isinstance(x, float) or (isinstance(x, dict) and any(floats(v) for v in x.values())) or (isinstance(x, list) and any(floats(v) for v in x))
     if floats(r):
