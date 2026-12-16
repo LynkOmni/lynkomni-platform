@@ -334,6 +334,11 @@
    "id": "translation_quality",
    "what": "Every interface language, now and in every later wave, is translated by the system and passes the full translation testing of catalog/translation-quality.v1.json before its build section locks, again before go-live in any country that uses it, and after every change to English text: complete, untouched names and placeholders, meaning by back-translation, two independent passes, one glossary, its own alphabet and spelling, counts in its plural forms, one voice, crucial texts checked twice, on screen at every size, and recorded with the fingerprint of the texts checked. No native-speaker review (owner 2026-12-10). A country goes live only in fully tested languages.",
    "enforced_by": "tests/test_translation_quality.py"
+  },
+  {
+   "id": "beat_the_leader",
+   "what": "Every product, engine, bundle and platform service surpasses the global leader in its field: leader and gaps recorded with sources, every gap built with interconnectivity, automation, both sides, online and offline, and 20 difficult real-life tasks passed by Johnny with reports (catalog/leaders.v1.json)",
+   "enforced_by": "tests/test_leaders.py"
   }
  ],
  "not_applicable": {

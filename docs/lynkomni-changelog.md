@@ -7,6 +7,9 @@ What changed in each version, in plain words, newest first. Version numbers: `0.
 - An old version can be tagged by hand: GitHub refuses the workflow's own key a tag on an old commit whose workflow files differ from today's (by a push and by a release alike, tried 16 December), so the workflow then uses the owner's key TAG_TOKEN (this repository only, Contents and Workflows) when it is there. The five early versions v0.9.6 to v0.10.0 are tagged with it.
 - Owner rule: nothing is left unattended unless the owner decides so; before a piece is called done, every claim in its change-log lines is checked against what actually landed.
 
+## v0.189.2 (2026-12-16)
+- Beat the leader, the owner's hard rule: every one of LynkOmni's 55 services (37 product families with the two bundles, 3 payment engines and 15 platform services) must surpass the global leader in its field, proved by 20 difficult real-life tasks Johnny completes. catalog/leaders.v1.json lists each with its leader, sources, gaps, tasks and state (all start as to find, with the 81 Johnny task links already made); tests/test_leaders.py keeps every new service in it and lets an entry pass only on 20 passed tasks with reports, and the rule joins the rules for all services.
+
 ## v0.189.1 (2026-12-16)
 - Leftover scan after enterprise step 7a: the provider ledger now marks the owner's GitHub billing action done, with every follow-up step it listed (the change log of v0.188.5 said so, but the ledger line itself had not landed). The showcase page is republished at v0.189.0.
 - Five early versions, v0.9.6 to v0.10.0, came before tags were made automatically and still have none; their commits are known (209872b0, f5d5ffe4, fe286cda, 5b8633a5 and 020b6181), but GitHub refuses to let the tag workflow tag them because those commits hold older workflow files, so they wait for the owner, as v0.187.0 did.
