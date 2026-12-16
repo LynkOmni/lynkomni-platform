@@ -4,7 +4,7 @@ What changed in each version, in plain words, newest first. Version numbers: `0.
 
 ## v0.189.2 (2026-12-16)
 - Version tags never go missing unseen: after every change to the change log, the version-tag workflow checks that every version in it has its tag, and fails by name if one has none.
-- An old version can always be tagged by hand: when GitHub refuses to push a tag onto an old commit whose workflow files differ from today's, the workflow has GitHub make the tag from a release on that commit, with the version's change-log lines as notes. The five early versions v0.9.6 to v0.10.0 are tagged this way.
+- An old version can be tagged by hand: GitHub refuses the workflow's own key a tag on an old commit whose workflow files differ from today's (by a push and by a release alike, tried 16 December), so the workflow then uses the owner's key TAG_TOKEN (this repository only, Contents and Workflows) when it is there. The five early versions v0.9.6 to v0.10.0 are tagged with it.
 - Owner rule: nothing is left unattended unless the owner decides so; before a piece is called done, every claim in its change-log lines is checked against what actually landed.
 
 ## v0.189.1 (2026-12-16)

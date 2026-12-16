@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v7
         with: {fetch-depth: 0}
       - name: create the tags for every change-log version this change added
-        env: {GH_TOKEN: "${{ github.token }}"}
+        env: {TAG_TOKEN: "${{ secrets.TAG_TOKEN }}"}
         run: |
           # every version heading in the change log now that has no tag yet and was not in the change log before this push
           # (a merge that finishes two pieces tags both on its commit; older untagged versions are never tagged here by guess)
@@ -28,12 +28,11 @@ jobs:
             c="${c:-$GITHUB_SHA}"
             git tag "$v" "$c"
             if git push origin "$v"; then echo "tagged $v"; exit 0; fi
-            # GitHub refuses a token's push of a tag onto an old commit whose workflow files differ from today's; then GitHub
-            # makes the tag itself from a release on that commit, with the version's change-log lines as notes (never latest)
-            git tag -d "$v"
-            awk -v h="## $v " 'index($0,h)==1{f=1;next} /^## /{f=0} f' docs/lynkomni-changelog.md > notes.md
-            gh release create "$v" --target "$c" --title "$v" --notes-file notes.md --latest=false
-            echo "tagged $v through its release"; exit 0
+            # GitHub refuses the workflow's own key a tag on an old commit whose workflow files differ from today's, by any
+            # route; the owner's key TAG_TOKEN (this repository only: Contents and Workflows, read and write) is used then
+            test -n "$TAG_TOKEN" || { echo "::error::GitHub refused tag $v on an old commit; add the TAG_TOKEN secret (provider ledger user action tag-token) and run this again"; exit 1; }
+            git -c http.https://github.com/.extraheader= push "https://x-access-token:${TAG_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$v"
+            echo "tagged $v with the owner's key"; exit 0
           fi
           before="${{ github.event.before }}"
           now=$(grep -oE '^## v[0-9]+\.[0-9]+\.[0-9]+' docs/lynkomni-changelog.md | cut -c4-)
