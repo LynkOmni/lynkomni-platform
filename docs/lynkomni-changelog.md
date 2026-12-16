@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.194.2 (2026-12-16)
+- The PostgreSQL schema check now runs on the PostgreSQL 16 that GitHub's Ubuntu runners already carry, so no container image is pulled at all: the public mirror of v0.194.1 also rate-limited a pull once ("Rate exceeded"), which left a warning on main.
+
 ## v0.194.1 (2026-12-16)
 - The PostgreSQL schema check now pulls the official PostgreSQL 16 image from Amazon's public mirror of Docker's official images: Docker Hub was refusing pulls from GitHub's shared runner addresses ("too many failed login attempts"), which failed the check on main after v0.194.0 for a reason outside the code.
 
