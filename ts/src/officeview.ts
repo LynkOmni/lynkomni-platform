@@ -7,6 +7,8 @@
  *  invoice never changes (credit note instead); an electronic payment counts only when the provider confirms; a bank match and
  *  a lead score are suggestions; an estimate is always labelled; a measure that divides by zero shows nothing; a branch role
  *  sees only its branch; groups below the minimum are hidden. */
+import { OFFICE_PAGES } from "./officepages.js";
+import type { OfficeService } from "./officepages.js";
 import type { NavRegister } from "./navigation.js";
 import { listToolbarHtml, recordHeaderHtml, saveBarHtml } from "./pagekit.js";
 import { noticeHtml } from "./errorbox.js";
@@ -43,8 +45,6 @@ import { SOURCE_PAGES, SourceView } from "./sourceview.js";
 import { cohorts, evaluate, freshness, goal, publicTable, whatIf } from "./stats.js";
 
 type Tf = (key: string, vars?: Record<string, string | number>) => string;
-export type OfficeService = "lynkacc" | "lynkinv" | "lynkcrm" | "lynkstat";
-export const OFFICE_SERVICES: readonly OfficeService[] = ["lynkacc", "lynkinv", "lynkcrm", "lynkstat"];
 export interface OfficeCtx {
   t: Tf; money: (minor: number) => string; icon: (id: string) => string; chip: (state: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string;
   nav: NavRegister; role: string; user: string; today: string; taxBp: () => number; online?: () => boolean;
@@ -57,16 +57,6 @@ export interface OfficeCtx {
   /** LynkProj's portfolio engine, handed in so customer success opens onboarding projects in it (ts/src/successview.ts). */
   portfolio?: () => LivePortfolio | null;
 }
-/** Each service's pages in the register's slots (overview, list, reports, automations, settings); records open from a list. */
-export const OFFICE_PAGES: Record<OfficeService, readonly { id: string; slot: string }[]> = {
-  lynkacc: [{ id: "acc_overview", slot: "overview" }, { id: "acc_record", slot: "list" }, { id: "acc_receivables", slot: "list" }, { id: "acc_bills", slot: "list" }, { id: "ap_suppliers", slot: "list" }, { id: "st_buying", slot: "list" }, { id: "ap_paying", slot: "list" }, { id: "st_items", slot: "list" }, { id: "st_warehouses", slot: "list" }, { id: "st_transfers", slot: "list" }, { id: "st_counts", slot: "list" }, { id: "st_value", slot: "reports" }, { id: "st_assets", slot: "reports" }, { id: "st_registration", slot: "list" }, { id: "st_sourcing", slot: "list" }, { id: "st_agreements", slot: "list" }, { id: "st_spend", slot: "reports" }, { id: "acc_claims", slot: "list" }, { id: "exp_claims", slot: "list" }, { id: "exp_approvals", slot: "list" }, { id: "exp_cards", slot: "list" }, { id: "exp_spend", slot: "reports" }, { id: "exp_policy", slot: "settings" }, { id: "fa_cip", slot: "list" }, { id: "fa_register", slot: "list" }, { id: "fa_care", slot: "list" }, { id: "acc_leases", slot: "list" }, { id: "acc_revenue", slot: "list" }, { id: "acc_rev_schedule", slot: "reports" }, { id: "acc_subscriptions", slot: "reports" }, { id: "acc_projects", slot: "reports" }, { id: "acc_commission", slot: "reports" }, { id: "acc_bank", slot: "list" }, { id: "acc_journal", slot: "list" }, { id: "acc_drafts", slot: "list" }, { id: "acc_periods", slot: "reports" }, { id: "acc_recurring", slot: "list" }, { id: "acc_approvals", slot: "settings" }, { id: "acc_dashboard", slot: "overview" }, { id: "acc_banks", slot: "settings" }, { id: "acc_runs", slot: "reports" }, { id: "acc_adjust", slot: "list" }, { id: "acc_assets", slot: "list" }, { id: "acc_reconcile", slot: "reports" }, { id: "acc_reports", slot: "reports" },
-    { id: "acc_close", slot: "reports" }, { id: "acc_group", slot: "reports" }, { id: "acc_tax", slot: "reports" }, { id: "acc_currency", slot: "reports" }, { id: "acc_stock", slot: "reports" }, { id: "acc_groups", slot: "reports" },
-    { id: "acc_taxcodes", slot: "settings" }, { id: "acc_setup", slot: "settings" }, { id: "acc_entity", slot: "settings" }, { id: "ent_flows", slot: "settings" }, { id: "ent_roles", slot: "settings" }, { id: "ent_entities", slot: "settings" }, { id: "ent_movein", slot: "settings" }],
-  lynkinv: [{ id: "inv_overview", slot: "overview" }, { id: "inv_list", slot: "list" }, { id: "inv_new", slot: "list" }, { id: "iv_contracts", slot: "list" }, { id: "iv_subscriptions", slot: "list" }, { id: "iv_projects", slot: "list" }, { id: "inv_paid", slot: "list" }, { id: "inv_recurring", slot: "list" }, { id: "so_orders", slot: "list" }, { id: "inv_documents", slot: "list" }, { id: "inv_credit", slot: "reports" }, { id: "so_credit", slot: "settings" }, { id: "so_cpq", slot: "settings" }, { id: "fl_contracts", slot: "list" }, { id: "inv_ways", slot: "settings" }, { id: "inv_einvoice", slot: "settings" }],
-  lynkcrm: [{ id: "crm_list", slot: "overview" }, { id: "crm_orgs", slot: "list" }, { id: "crm_contacts", slot: "list" }, { id: "crm_leads", slot: "list" }, { id: "crm_deals", slot: "list" }, { id: "crm_success", slot: "list" }, { id: "crm_renewals", slot: "list" }, { id: "crm_projects", slot: "list" }, { id: "crm_cases", slot: "list" }, { id: "crm_duplicates", slot: "list" }, { id: "crm_history", slot: "reports" }, { id: "crm_expenses", slot: "reports" }, { id: "crm_commission", slot: "list" }, { id: "crm_revenue", slot: "reports" }, { id: "crm_comp_credits", slot: "list" }, { id: "crm_comp_plans", slot: "settings" }, { id: "crm_pipeline", slot: "reports" }, { id: "crm_routing", slot: "settings" }, { id: "crm_fields", slot: "settings" }, { id: "crm_teams", slot: "settings" }, { id: "so_cpq", slot: "settings" }, { id: "fl_contracts", slot: "list" }],
-  lynkstat: [{ id: "stat_overview", slot: "overview" }, { id: "stat_measures", slot: "list" }, { id: "stat_whatif", slot: "list" }, { id: "stat_cohorts", slot: "reports" }, { id: "stat_public", slot: "settings" }],
-};
-export const OFFICE_PATHS: Record<OfficeService, string> = { lynkacc: "/accounting", lynkinv: "/invoicing", lynkcrm: "/crm", lynkstat: "/analytics" };
 const OF_B = BOOKS as unknown as BooksRegister, OF_I = INVOICES as unknown as InvoicesRegister, OF_C = CRM as unknown as CrmRegister, OF_E = ENTERPRISE as unknown as EnterpriseRegister;
 const ofEsc = (s: string): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 

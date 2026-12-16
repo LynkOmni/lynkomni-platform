@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.188.6 (2026-12-16)
+- The Business app and the owner's computer view open faster: the office and work views and their engines (LynkAcc, LynkInv, LynkCRM, LynkStat, LynkHR, LynkProj and LynkFiles) are now each page's later part, joined into a second script after the other languages and run once the first screen is drawn (LITE UPDATE: other services load when needed). The first screen came about 25 to 30% sooner on the slowed processor here. The page lists stay in the first part (ts/src/officepages.ts), an office page opened before the later part arrives shows its waiting skeleton for that moment, and the apps reach the views only through ts/src/later.ts. tests/test_later_parts.py keeps it so.
+
 ## v0.188.5 (2026-12-16)
 - Leftovers before enterprise step 7: the owner's GitHub billing action is marked done in the provider ledger, the showcase lists what section 5 has built up to v0.188.4, and every emulator page, the website and the showcase are republished from the current build.
 

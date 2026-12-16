@@ -177,9 +177,9 @@ class TranslationLayout(DarkPass, unittest.TestCase):
             self.assertEqual(len({sizes[(width, l)] for l in LANGS}), 1, f"size changed at {width}px: {sizes}")
 
 
-# The office pages of ts/src/officeview.ts OFFICE_PAGES (LynkAcc, LynkInv, LynkCRM, LynkStat), opened by id on the phone.
-OFFICE_PAGE_IDS = re.findall(r'\{ id: "([a-z_]+)", slot:', open(os.path.join(ROOT, "ts", "src", "officeview.ts"), encoding="utf-8").read())
-WORK_PAGE_IDS = re.findall(r'\{ id: "([a-z_]+)", slot:', open(os.path.join(ROOT, "ts", "src", "workview.ts"), encoding="utf-8").read())   # build section 4B
+# The office pages of ts/src/officepages.ts OFFICE_PAGES (LynkAcc, LynkInv, LynkCRM, LynkStat), opened by id on the phone.
+OFFICE_PAGE_IDS = re.findall(r'\{ id: "([a-z_]+)", slot:', open(os.path.join(ROOT, "ts", "src", "officepages.ts"), encoding="utf-8").read().split("export type WorkService")[0])
+WORK_PAGE_IDS = re.findall(r'\{ id: "([a-z_]+)", slot:', open(os.path.join(ROOT, "ts", "src", "officepages.ts"), encoding="utf-8").read().split("export type WorkService")[1])   # build section 4B
 
 @unittest.skipUnless(sync_playwright and os.path.isfile(PHONE), "Playwright with Chromium is needed")
 class PhoneLayout(DarkPass, unittest.TestCase):

@@ -9,7 +9,7 @@
 import { SHARED_PAGES, sampleShared, sharedPage, sharedTitle, sharedAct, sharedInput, plansLimitsHtml } from "../../../ts/src/sharedview.js";
 import type { SharedLook, SharedPage, ConsentLink } from "../../../ts/src/sharedview.js";
 import { hintFor } from "../../../ts/src/hints.js";
-import { logoInitialsHtml } from "../../../ts/src/placeholder.js";
+import { logoInitialsHtml, skeletonHtml } from "../../../ts/src/placeholder.js";
 import { phoneFieldHtml, wireFields, countryNamer, phoneValue, phoneDisplay, type FieldCtx } from "../../../ts/src/fields.js";
 import { codeFieldHtml, resendWait, asciiDigits } from "../../../ts/src/codefield.js";
 import { signUpHtml, signInHtml, recoverHtml, lostPhoneHtml, waysStart, waysAct, waysInput, waysTyped, stepUpHtml, stepUpOpen } from "../../../ts/src/waysview.js";
@@ -86,12 +86,12 @@ import { sharedMay, sharedBaseRole } from "../../../ts/src/shared.js";
 import type { LaLook } from "../../../ts/src/assistview.js";
 import { watchNames, namesChoice, namesAct, nameById, nameOpened, welcomeCard, welcomeAct, forFamily } from "../../../ts/src/names.js";
 import { NAME_INFO_KEYS } from "../../../ts/src/nameinfo.js";
-import { OFFICE_PAGES, OfficeView } from "../../../ts/src/officeview.js";
-import type { OfficeService } from "../../../ts/src/officeview.js";
-import type { InvView } from "../../../ts/src/invview.js";
-import { WORK_PAGES, WorkView } from "../../../ts/src/workview.js";
-import { pfInvoicerFor } from "../../../ts/src/portlive.js";
-import type { WorkService } from "../../../ts/src/workview.js";
+import { OFFICE_PAGES, WORK_PAGES } from "../../../ts/src/officepages.js";
+import type { OfficeService, WorkService } from "../../../ts/src/officepages.js";
+import type { OfficeView } from "../../../ts/src/officeview.js";
+import type { WorkView } from "../../../ts/src/workview.js";
+import type { pfInvoicerFor } from "../../../ts/src/portlive.js";
+import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
 
 interface BuildData {
   people: { attend: Record<AtTier, AtPlan>; queue: Record<AtTier, QuPlan>; survey: Record<AtTier, SvPlan> };
@@ -1591,26 +1591,27 @@ function shvPlans(): string {
 }
 // ---- LynkAcc, LynkInv, LynkCRM and LynkStat in the Business app (section 4 row 66.10): the same office pages as the browser, drawn by ts/src/officeview.ts ----
 const OF_HUB: Record<string, OfficeService> = { books: "lynkacc", invoicing: "lynkinv", customers: "lynkcrm", reports: "lynkstat" };
-const OV = new OfficeView({ projects: (page, title) => WV.port.door(page, title), portfolio: () => WV.port.P, t, money, icon, chip, nav: NAV, role: "owner", user: "u-owner", today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, country: () => S.country, online: () => online() });
-/** LynkInv's working invoices inside the Invoicing hub (ts/src/invview.ts on ts/src/invlive.ts, linked to the same books). */
-const IV: InvView = OV.inv; void IV;
+// the office views are made from the later part the first time they are used (ts/src/later.ts): the first screen never waits for them
+const OV: OfficeView = madeLater<OfficeView>((): OfficeView => new (late<typeof OfficeView>("OfficeView"))({ projects: (page, title) => WV.port.door(page, title), portfolio: () => WV.port.P, t, money, icon, chip, nav: NAV, role: "owner", user: "u-owner", today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, country: () => S.country, online: () => online() }));
 let OFP = "";                                       // the office page open inside its hub
 const ofCurrent = (svc: OfficeService): string => (OFFICE_PAGES[svc].some((p) => p.id === OFP) ? OFP : OFFICE_PAGES[svc][0]!.id);
 function officeHub(id: string, svc: OfficeService): string {
   const cur = ofCurrent(svc);
-  const menu = `<div class="pk-chips of-pages" role="group" aria-label="${esc(t("it_" + id))}">${OFFICE_PAGES[svc].map((p) => `<button class="pk-chip" data-act="page:${esc(p.id)}" aria-pressed="${p.id === cur}">${esc(OV.title(p.id))}</button>`).join("")}</div>`;
+  const menu = `<div class="pk-chips of-pages" role="group" aria-label="${esc(t("it_" + id))}">${OFFICE_PAGES[svc].map((p) => `<button class="pk-chip" data-act="page:${esc(p.id)}" aria-pressed="${p.id === cur}">${esc(t(`of_page_${p.id}`))}</button>`).join("")}</div>`;
+  if (!lateReady()) { whenLate(() => draw()); return `${menu}<div class="of-phone">${skeletonHtml("list", t("loading"))}</div>`; }   // the later part is still arriving
   return `${menu}<div class="of-phone">${OV.draw(svc, cur)}</div>`;
 }
 // ---- LynkHR, LynkProj and LynkFiles in the Business app (build section 4B step 4): the same pages as the browser, drawn by ts/src/workview.ts ----
 const WK_HUB: Record<string, WorkService> = { people: "lynkhr", projects: "lynkproject", documents: "lynkfiles" };
-const WV = new WorkView({ invoicer: () => pfInvoicerFor(OV.inv.L), t, money, icon, chip, nav: NAV, today: "2026-11-25", dealPlans: () => OV.pipe.deals.plans(OV.pipe.who), contracts: () => OV.ct.draw("fl_contracts"), books: () => OV.acc.books, expenses: (page) => OV.exp.draw(page), commission: (page) => OV.com.draw(page), success: (page) => OV.cs.draw(page), revenue: (page) => OV.rev.draw(page), capital: (page) => OV.fa.draw(page) });
+const WV: WorkView = madeLater<WorkView>((): WorkView => new (late<typeof WorkView>("WorkView"))({ invoicer: () => late<typeof pfInvoicerFor>("pfInvoicerFor")(OV.inv.L), t, money, icon, chip, nav: NAV, today: "2026-11-25", dealPlans: () => OV.pipe.deals.plans(OV.pipe.who), contracts: () => OV.ct.draw("fl_contracts"), books: () => OV.acc.books, expenses: (page) => OV.exp.draw(page), commission: (page) => OV.com.draw(page), success: (page) => OV.cs.draw(page), revenue: (page) => OV.rev.draw(page), capital: (page) => OV.fa.draw(page) }));
 let WKP = "";                                       // the page open inside its hub
 const WK_IDS = new Set(Object.values(WORK_PAGES).flatMap((ps) => ps.map((p) => p.id)));
 const wkCurrent = (svc: WorkService): string => (WORK_PAGES[svc].some((p) => p.id === WKP) ? WKP : WORK_PAGES[svc][0]!.id);
-const itemLabel = (i: string): string => WK_IDS.has(i) ? WV.title(i) : t(PEOPLE_ITEM[i] ?? "it_" + i);
+const itemLabel = (i: string): string => WK_IDS.has(i) ? t(`wk_page_${i}`) : t(PEOPLE_ITEM[i] ?? "it_" + i);
 function workHub(id: string, svc: WorkService): string {
   const cur = wkCurrent(svc);
-  const menu = `<div class="pk-chips of-pages" role="group" aria-label="${esc(t("it_" + id))}">${WORK_PAGES[svc].map((p) => `<button class="pk-chip" data-act="page:${esc(p.id)}" aria-pressed="${p.id === cur}">${esc(WV.title(p.id))}</button>`).join("")}</div>`;
+  const menu = `<div class="pk-chips of-pages" role="group" aria-label="${esc(t("it_" + id))}">${WORK_PAGES[svc].map((p) => `<button class="pk-chip" data-act="page:${esc(p.id)}" aria-pressed="${p.id === cur}">${esc(t(`wk_page_${p.id}`))}</button>`).join("")}</div>`;
+  if (!lateReady()) { whenLate(() => draw()); return `${menu}<div class="of-phone">${skeletonHtml("list", t("loading"))}</div>`; }
   return `${menu}<div class="of-phone">${WV.draw(svc, cur)}</div>`;
 }
 function hubBody(id: string): string {
@@ -2131,10 +2132,10 @@ function act(a: string): void {
   const [k, v = ""] = a.split(/:(.*)/s);
   if (S.screen === "app" && staffTill() && GATE.limited && duressBlocks(k ?? "", v)) return;   // the quiet duress view only sells for cash
   if (sharedAct(SHV, a)) { draw(); return; }                      // the shared pages (CONNECT UPDATE 71.3)
-  if (k === "page" && S.view === "hub" && WK_HUB[S.hub]) { WKP = v; WV.reset(); draw(); return; }   // a LynkHR, LynkProj or LynkFiles page inside its hub
-  if (k === "wk" && WV.act(a)) { draw(); return; }
-  if (k === "page" && S.view === "hub" && OF_HUB[S.hub]) { OFP = v; OV.reset(); draw(); return; }   // an office page inside its hub
-  if (k === "of" && OV.act(a)) { if (a.startsWith("of:go:")) { OFP = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) OFP = j; draw(); return; }
+  if (k === "page" && S.view === "hub" && WK_HUB[S.hub]) { WKP = v; if (lateReady()) WV.reset(); draw(); return; }   // a LynkHR, LynkProj or LynkFiles page inside its hub
+  if (k === "wk" && lateReady() && WV.act(a)) { draw(); return; }
+  if (k === "page" && S.view === "hub" && OF_HUB[S.hub]) { OFP = v; if (lateReady()) OV.reset(); draw(); return; }   // an office page inside its hub
+  if (k === "of" && lateReady() && OV.act(a)) { if (a.startsWith("of:go:")) { OFP = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) OFP = j; draw(); return; }
   if (namesAct(a, "nmc", "device")) { draw(); return; }   // the owner's choice of how names show on this device
   if (welcomeAct(a, "nmw")) { draw(); return; }           // the first-time welcome card closed: never again on this device
   if (k === "wy") { wyAct(a); return; }
@@ -2325,8 +2326,8 @@ function onInput(el: HTMLInputElement): void {
   if (k === "la:remember") { LA.draft = el.value.slice(0, 200); return; }
   if (k.startsWith("wy:")) { waysInput(WY, k, el.value, el.checked); if (el.type === "checkbox") draw(); else waysTyped(document, WY, k, t); return; }
   if (k.startsWith("bd:")) { brandInput(BS, k, el.value); if (el.type === "color") draw(); return; }
-  if (el.id === "ofSearch") { OV.search(el.value); draw(); keepOf(el.id); return; }
-  if (k.startsWith("of:")) { if (el.tagName !== "SELECT" && OV.input(k, el.value)) { draw(); keepOf(el.id); } return; }
+  if (el.id === "ofSearch" && lateReady()) { OV.search(el.value); draw(); keepOf(el.id); return; }
+  if (k.startsWith("of:")) { if (el.tagName !== "SELECT" && lateReady() && OV.input(k, el.value)) { draw(); keepOf(el.id); } return; }
   if (k.startsWith("shv:")) { if (el.tagName !== "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }   // the message pages (CONNECT UPDATE 71.7)
   if (k.startsWith("at:")) { if (el.tagName !== "SELECT" && PH.att.input(k, el.value)) draw(); return; }
   if (k.startsWith("qu:")) { if (el.tagName !== "SELECT" && PH.q.input(k, el.value)) draw(); return; }
@@ -2370,8 +2371,8 @@ function onChange(el: HTMLInputElement & HTMLSelectElement): void {
   if ((el.dataset["file"] ?? "").startsWith("of:")) { const inp = el as HTMLInputElement, f = inp.files?.[0]; if (f) void f.arrayBuffer().then((b) => OV.acc.fileIn(inp.dataset["file"] ?? "", f.name, new Uint8Array(b))).then(() => draw()); return; }   // a statement or cashbook file for LynkAcc
   if (k.startsWith("bd:")) { brandInput(BS, k, el.value); draw(); return; }   // a colour typed in full, or the zoom let go
   if (k.startsWith("shv:")) { if (el.tagName === "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }
-  if (k.startsWith("of:")) { if (el.tagName === "SELECT" && OV.input(k, el.value)) draw(); return; }
-  if (k.startsWith("wk:")) { if (el.tagName === "SELECT" && WV.input(k, el.value)) draw(); return; }
+  if (k.startsWith("of:")) { if (el.tagName === "SELECT" && lateReady() && OV.input(k, el.value)) draw(); return; }
+  if (k.startsWith("wk:")) { if (el.tagName === "SELECT" && lateReady() && WV.input(k, el.value)) draw(); return; }
   if (k.startsWith("la:")) { if (k !== "la:remember") laChange(k, el); return; }
   if (k.startsWith("at:")) { if (el.tagName === "SELECT") { PH.att.input(k, el.value); draw(); } return; }
   if (k.startsWith("qu:")) { if (el.tagName === "SELECT") { PH.q.input(k, el.value); draw(); } return; }
@@ -2416,11 +2417,11 @@ function go(id: string): void {
   } else if (id in stockV) { S.btype = "shop"; S.tab = "stock"; S.view = stockV[id] as View; if (id === "product") S.product = CATALOG[0]?.id ?? ""; }
   else if (Object.values(OFFICE_PAGES).some((ps) => ps.some((p) => p.id === id))) {   // an office page opens inside its hub
     const svc = (Object.keys(OFFICE_PAGES) as OfficeService[]).find((x) => OFFICE_PAGES[x].some((p) => p.id === id))!;
-    S.tab = "business"; S.view = "hub"; S.hub = Object.keys(OF_HUB).find((h) => OF_HUB[h] === svc)!; OFP = id; OV.reset();
+    S.tab = "business"; S.view = "hub"; S.hub = Object.keys(OF_HUB).find((h) => OF_HUB[h] === svc)!; OFP = id; if (lateReady()) OV.reset();
   }
   else if (WK_IDS.has(id)) {   // a LynkHR, LynkProj or LynkFiles page opens inside its hub
     const svc = (Object.keys(WORK_PAGES) as WorkService[]).find((x) => WORK_PAGES[x].some((p) => p.id === id))!;
-    S.tab = "business"; S.view = "hub"; S.hub = Object.keys(WK_HUB).find((h) => WK_HUB[h] === svc)!; WKP = id; WV.reset();
+    S.tab = "business"; S.view = "hub"; S.hub = Object.keys(WK_HUB).find((h) => WK_HUB[h] === svc)!; WKP = id; if (lateReady()) WV.reset();
   }
   else if (id === "home") { S.tab = "home"; S.view = "main"; }
   else if (id === "chats") { S.tab = "chats"; S.view = "main"; }

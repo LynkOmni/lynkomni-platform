@@ -32,7 +32,7 @@ class RealUse(unittest.TestCase):
             self.assertEqual(typed, [], f"{svc}: {view} passes a typed number to money(); every figure must come from the books")
 
     def test_every_page_of_a_working_service_is_drawn_by_its_view(self):
-        office = read("ts/src/officeview.ts")
+        office = read("ts/src/officepages.ts")
         for svc, (engine, view, pages) in WORKING.items():
             src = read(view)
             listed = re.search(pages + r"\s*=\s*\[([^\]]*)\]", src)
