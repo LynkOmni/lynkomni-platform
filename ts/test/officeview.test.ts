@@ -13,6 +13,7 @@ import { EXP_PAGES } from "../src/expview.js";
 import { COM_PAGES } from "../src/comview.js";
 import { RV_PAGES } from "../src/revview.js";
 import { CS_PAGES } from "../src/successview.js";
+import { SD_PAGES } from "../src/serviceview.js";
 import { FA_PAGES } from "../src/fixview.js";
 import { NAV } from "../src/navigation.generated.js";
 import { keepValue } from "../src/storage.js";
@@ -33,8 +34,14 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
+});
+test("the service desk starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
+  const v = view();
+  for (const p of SD_PAGES) assert.ok(!v.draw("lynkcrm", p).includes(EN["sd_sample_on"]!), `${p} shows no sample before it is loaded`);
+  v.act("of:sd:sample");
+  for (const p of SD_PAGES) assert.ok(v.draw("lynkcrm", p).includes(EN["sd_sample_on"]!), `${p} is labelled Sample`);
 });
 test("LynkCRM starts empty with a first step, and a loaded sample group is labelled Sample on every page", () => {
   const v = view();
