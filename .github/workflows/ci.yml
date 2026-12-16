@@ -25,9 +25,8 @@ jobs:
     steps: [{uses: actions/checkout@v7}, {run: swift --version && cd ios && swift test}]
   postgres-schema:             # the PostgreSQL schema has never run in the build sandbox, so CI must prove it
     runs-on: ubuntu-24.04
-    # the official image from the public mirror of Docker's official images: Docker Hub refuses pulls from shared runner addresses when it rate-limits them (v0.194.1)
-    services: {postgres: {image: "public.ecr.aws/docker/library/postgres:16", env: {POSTGRES_PASSWORD: ci}, ports: ["5432:5432"], options: --health-cmd pg_isready}}
-    steps: [{uses: actions/checkout@v7}, {run: PGPASSWORD=ci psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f sql/schema.postgres.sql}]
+    # the runner's own PostgreSQL 16 (preinstalled on ubuntu-24.04): no container image is pulled, so no registry rate limit can fail it (v0.194.2)
+    steps: [{uses: actions/checkout@v7}, {run: "sudo systemctl start postgresql.service && pg_isready -t 30 && sudo -u postgres psql --version && sudo -u postgres psql -v ON_ERROR_STOP=1 < sql/schema.postgres.sql"}]
   names-and-secrets:
     runs-on: ubuntu-24.04
     steps: [{uses: actions/checkout@v7}, {run: "! grep -rInF --exclude-dir=.git --exclude=naming.py --exclude=test_foundations.py --exclude=ci.yml --exclude=footer.test.ts -e LynkAI -e LynkDocs -e support.lynkomni.com -e docs.lynkomni.com ."}, {name: secrets scan (security register), run: python3 tools/security/scan_secrets.py}]
