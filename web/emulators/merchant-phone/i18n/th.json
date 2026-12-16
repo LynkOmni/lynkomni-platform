@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
+ "source_sha256": "f003f2c907578721cb75002d6f085665a6ce7438d44b6f63932f050c915ed326",
  "texts": {
   "account": "บัญชี",
   "active": "ใช้งานอยู่",
@@ -264,6 +264,7 @@
   "it_expenses": "ค่าใช้จ่าย",
   "it_export": "ส่งออก",
   "it_failed": "ล้มเหลว",
+  "it_feedback_programme": "โครงการความคิดเห็นลูกค้า",
   "it_fees": "ค่าธรรมเนียม",
   "it_figures_visible": "ทุกตัวเลขแสดงที่มา",
   "it_financing": "สินเชื่อ",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
+ "source_sha256": "f003f2c907578721cb75002d6f085665a6ce7438d44b6f63932f050c915ed326",
  "texts": {
   "account": "계정",
   "active": "활성",
@@ -264,6 +264,7 @@
   "it_expenses": "지출",
   "it_export": "내보내기",
   "it_failed": "실패",
+  "it_feedback_programme": "고객 피드백 프로그램",
   "it_fees": "수수료",
   "it_figures_visible": "모든 숫자에 출처 표시",
   "it_financing": "자금 조달",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
+ "source_sha256": "f003f2c907578721cb75002d6f085665a6ce7438d44b6f63932f050c915ed326",
  "texts": {
   "account": "Cuenta",
   "active": "Kawsachkan",
@@ -264,6 +264,7 @@
   "it_expenses": "Qullqi tukusqakuna",
   "it_export": "Hawaman apay",
   "it_failed": "Mana atikurqanchu",
+  "it_feedback_programme": "Rantiqkunap yuyaynin willakuy llamk'ay",
   "it_fees": "Pagakuna",
   "it_figures_visible": "Sapa yupay maymanta hamusqanta rikuchin",
   "it_financing": "Qullqi quy",

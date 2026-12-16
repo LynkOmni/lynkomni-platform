@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
+ "source_sha256": "f003f2c907578721cb75002d6f085665a6ce7438d44b6f63932f050c915ed326",
  "texts": {
   "account": "Račun",
   "active": "Aktivno",
@@ -264,6 +264,7 @@
   "it_expenses": "Troškovi",
   "it_export": "Izvoz",
   "it_failed": "Neuspjelo",
+  "it_feedback_programme": "Program povratnih informacija kupaca",
   "it_fees": "Naknade",
   "it_figures_visible": "Svaka brojka pokazuje odakle dolazi",
   "it_financing": "Financiranje",

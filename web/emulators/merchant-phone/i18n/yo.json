@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
+ "source_sha256": "f003f2c907578721cb75002d6f085665a6ce7438d44b6f63932f050c915ed326",
  "texts": {
   "account": "Àkọọ́lẹ̀",
   "active": "Ó ń ṣiṣẹ́",
@@ -264,6 +264,7 @@
   "it_expenses": "Ìnáwó",
   "it_export": "Gbígbé jáde",
   "it_failed": "Kò ṣeéṣe",
+  "it_feedback_programme": "Ètò èsì àwọn oníbàárà",
   "it_fees": "Owó iṣẹ́ ìsìn",
   "it_figures_visible": "Nọ́mbà kọ̀ọ̀kan ń fi ibi tí ó ti wá hàn",
   "it_financing": "Ìrànlọ́wọ́ owó",

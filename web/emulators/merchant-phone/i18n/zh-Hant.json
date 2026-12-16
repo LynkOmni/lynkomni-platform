@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
+ "source_sha256": "f003f2c907578721cb75002d6f085665a6ce7438d44b6f63932f050c915ed326",
  "texts": {
   "account": "帳戶",
   "active": "使用中",
@@ -264,6 +264,7 @@
   "it_expenses": "支出",
   "it_export": "匯出",
   "it_failed": "失敗",
+  "it_feedback_programme": "客戶回饋計畫",
   "it_fees": "費用",
   "it_figures_visible": "每個數字都標明來源",
   "it_financing": "融資",

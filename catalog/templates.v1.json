@@ -444,6 +444,9 @@
   },
   "contact_centre": {
    "template": "list"
+  },
+  "feedback_programme": {
+   "template": "list"
   }
  },
  "places": {
