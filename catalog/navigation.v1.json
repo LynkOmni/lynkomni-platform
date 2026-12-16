@@ -606,6 +606,10 @@
     "via": "tap"
    },
    {
+    "screen": "suggestions",
+    "via": "tap"
+   },
+   {
     "screen": "recycle_bin",
     "via": "tap"
    },

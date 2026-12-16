@@ -1,14 +1,14 @@
 // Suggested connections (owner, locked 2026-12-16; catalog/suggest.v1.json, master blueprint section 113).
 // The port of core/suggest.py; contract/vectors/suggest.v1.json proves they agree (tools/suggest_vectors.py).
 // A card is shown only from a real product link, at a calm moment, from counts of the person's own work.
-import { SUGGEST, SUGGEST_LINKS } from "./suggest.generated.js";
+import { SUGGEST, SUGGEST_KIND, SUGGEST_LINKS } from "./suggest.generated.js";
 
 export type SgMoment = (typeof SUGGEST.moments)[number] | string;
 export type SgChoice = (typeof SUGGEST.choices)[number];
 export interface SgCard { link: string; from: string; to: string; value: number; in_plan: boolean; journey: string | null; lite?: boolean }
 export interface SgCtx {
   moment?: string; screen?: string | null; audience?: string | null; role?: string; person_off?: boolean; owner_off?: boolean;
-  off_roles?: readonly string[]; shown_today?: number; shown_week?: number; today?: number; lite?: boolean;
+  off_roles?: readonly string[]; shown_today?: number; shown_week?: number; today?: number; lite?: boolean; kind?: string | null;
 }
 export interface SgState {
   declined?: Record<string, number>; never?: readonly string[]; remind_until?: Record<string, number>;
@@ -27,7 +27,7 @@ export function sgLinksFor(service: string): { id: string; journey: string | nul
   return out;
 }
 
-function cmp(a: SgCard, b: SgCard): number {
+function sgCmp(a: SgCard, b: SgCard): number {
   const ka = [a.in_plan ? 0 : 1, -a.value, a.journey ? 0 : 1];
   const kb = [b.in_plan ? 0 : 1, -b.value, b.journey ? 0 : 1];
   for (let i = 0; i < 3; i++) {
@@ -37,17 +37,22 @@ function cmp(a: SgCard, b: SgCard): number {
   return a.link < b.link ? -1 : a.link > b.link ? 1 : 0;
 }
 
-export function sgCandidates(service: string, on: readonly string[], counts: Record<string, number>, inPlan: readonly string[] = [], moment = "after_save"): SgCard[] {
+const ONLY_FOR: Record<string, readonly string[]> = (SUGGEST as unknown as { only_for?: Record<string, readonly string[]> }).only_for ?? {};
+/** Whether a product is suggested to this kind of workspace (improvement 5); no kind means no limit. */
+export const sgFits = (other: string, kind?: string | null): boolean => !kind || !(other in ONLY_FOR) || (ONLY_FOR[other] ?? []).includes(kind);
+
+export function sgCandidates(service: string, on: readonly string[], counts: Record<string, number>, inPlan: readonly string[] = [], moment = "after_save", kind: string | null = null): SgCard[] {
   const best = new Map<string, SgCard>();
   for (const l of sgLinksFor(service)) {
-    if (on.includes(l.other)) continue;
+    if (on.includes(l.other) || !sgFits(l.other, kind)) continue;
     const value = Math.trunc(counts[l.id] ?? 0);
     if (moment !== "first_open" && value < CAPS.min_pattern) continue;
+    if (moment === "first_open" && kind && value <= 0 && !(SUGGEST_KIND[kind] ?? []).includes(l.other)) continue;
     const card: SgCard = { link: l.id, from: service, to: l.other, value, in_plan: inPlan.includes(l.other), journey: l.journey };
     const was = best.get(l.other);
-    if (!was || cmp(card, was) < 0) best.set(l.other, card);
+    if (!was || sgCmp(card, was) < 0) best.set(l.other, card);
   }
-  return [...best.values()].sort(cmp);
+  return [...best.values()].sort(sgCmp);
 }
 
 export function sgMayShow(ctx: SgCtx): string {
@@ -66,7 +71,7 @@ export function sgPick(service: string, ctx: SgCtx, on: readonly string[], count
   if (why !== "yes") return { card: null, why };
   if (has(state.off_services, service)) return { card: null, why: "off" };
   const today = Math.trunc(ctx.today ?? 0);
-  for (const c of sgCandidates(service, on, counts, inPlan, ctx.moment)) {
+  for (const c of sgCandidates(service, on, counts, inPlan, ctx.moment, ctx.kind ?? null)) {
     const o = c.to;
     if (has(state.never, o) || has(state.off_services, o)) continue;
     if ((state.declined?.[o] ?? 0) >= CAPS.decline_limit && ctx.moment !== "asked") continue;
@@ -90,4 +95,12 @@ export function sgChoose(state: SgState, other: string, choice: SgChoice, today 
   else if (choice === "remind_later") s.remind_until[other] = Math.trunc(today) + Math.max(1, Math.min(Math.trunc(days || 1), CAPS.remind_days_max));
   else if (choice === "try") { s.tried = sorted([...s.tried, other]); delete s.declined[other]; }
   return s;
+}
+
+/** LynkAssist's honest answer to "should I connect this?": "on", "yes" from the person's own numbers, or "not_yet". */
+export function sgAdvise(service: string, other: string, on: readonly string[], counts: Record<string, number>): "on" | "yes" | "not_yet" {
+  if (on.includes(other)) return "on";
+  let best = 0;
+  for (const l of sgLinksFor(service)) if (l.other === other) best = Math.max(best, Math.trunc(counts[l.id] ?? 0));
+  return best >= CAPS.min_pattern ? "yes" : "not_yet";
 }

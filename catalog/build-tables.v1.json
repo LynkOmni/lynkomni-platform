@@ -3336,11 +3336,14 @@
      "sections": [
       "5"
      ],
-     "part": "Suggested connections for every service already built: the rules (catalog/suggest.v1.json with all 32 improvements, core/suggest.py, ts/src/suggest.ts, the vectors and tests), then the quiet card, the What else works with this? panel, the Works well with step on first open, Remind me later, Send to the owner, the owner control centre and the year in review (ts/src/suggestview.ts, words sg_ in every language), wired into every built service screen and emulator at its calm moments, with LynkAssist's honest answer and the Lite text-only form.",
-     "done": {},
+     "part": "Suggested connections for every service already built: the rules (catalog/suggest.v1.json with all 32 improvements, core/suggest.py, ts/src/suggest.ts, the vectors and tests), then the quiet card, the What else works with this? panel, the Works well with step on first open, Remind me later, Send to the owner, the owner control centre and the year in review (ts/src/suggestview.ts, words cx_ in every language), wired into every built service screen and emulator at its calm moments, with LynkAssist's honest answer and the Lite text-only form.",
+     "done": {
+      "5": "v0.195.0"
+     },
      "progress": {
       "5": [
-       "v0.193.0: the rules, the TypeScript port, the shared vectors and the tests (tests/test_suggest.py, ts/test/suggest.test.ts); the rule suggest_connected joins the rules for all services"
+       "v0.193.0: the rules, the TypeScript port, the shared vectors and the tests (tests/test_suggest.py, ts/test/suggest.test.ts); the rule suggest_connected joins the rules for all services",
+       "v0.195.0: the shared part ts/src/suggestview.ts (card, panel, first-open step, control centre, year in review) with words cx_ in all 51 languages, on the Business app on a phone and the owner's computer (Home, every office and work page after a save, Settings > Suggestions); every other built emulator is a customer, selling or single-purpose staff screen, where cards never show"
       ]
      }
     },

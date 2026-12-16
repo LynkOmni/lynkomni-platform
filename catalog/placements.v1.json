@@ -3399,6 +3399,17 @@
    "section": 4
   },
   {
+   "id": "sh_suggestions",
+   "kind": "feature",
+   "what": "Suggested connections: the connected service that makes a task easier, offered quietly at a calm moment from the person's own work, with the owner's switches",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 5
+  },
+  {
    "id": "sh_plans_limits",
    "kind": "feature",
    "what": "Plans and limits: each plan with its numbered limits and how much is used",

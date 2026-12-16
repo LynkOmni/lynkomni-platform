@@ -2,6 +2,10 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.195.0 (2026-12-16)
+- Suggested connections on screen: the shared part ts/src/suggestview.ts draws the quiet card (the gain in the person's own numbers, Try, Preview, Practice copy, Not now, Remind me in a week, Never, Why am I seeing this? and Ask LynkAssist, every button the same size), the What else works with this? panel, the Works well with step on a service's first open and the owner's control centre at app.lynkomni.com/business/settings/suggestions (show suggestions, managers see them too, the year in review, by service and history). Staff only ever see Send to the owner. It is on the Business app on a phone (Home and Settings) and on the owner's computer (Home, after a save on every office and work page, and Settings).
+- 47 words (cx_) in all 51 languages. LynkBet is never suggested (no betting promotion), and only products that fit the kind of workspace are (a shop is never offered LynkSchool or LynkProperty). LynkAssist explains a connection (explain_connection, class A). 1,879 shared cases agree between Python and TypeScript.
+
 ## v0.194.2 (2026-12-16)
 - The PostgreSQL schema check now runs on the PostgreSQL 16 that GitHub's Ubuntu runners already carry, so no container image is pulled at all: the public mirror of v0.194.1 also rate-limited a pull once ("Rate exceeded"), which left a warning on main.
 

@@ -1099,6 +1099,14 @@
    "side": "external"
   },
   {
+   "address": "/business/settings/suggestions",
+   "side": "internal"
+  },
+  {
+   "address": "/external/business/settings/suggestions",
+   "side": "external"
+  },
+  {
    "address": "/business/team-inbox",
    "side": "internal"
   },
@@ -2345,6 +2353,14 @@
    "kind": "mirrored"
   },
   {
+   "path": "/business/settings/suggestions",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/business/settings/suggestions",
+   "kind": "mirrored"
+  },
+  {
    "path": "/business/team-inbox",
    "kind": "mirrored"
   },
@@ -2785,6 +2801,10 @@
   {
    "workspace": "/business/settings/test-copy",
    "storefront": "/external/business/settings/test-copy"
+  },
+  {
+   "workspace": "/business/settings/suggestions",
+   "storefront": "/external/business/settings/suggestions"
   },
   {
    "workspace": "/business/team-inbox",

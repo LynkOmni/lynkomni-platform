@@ -1265,6 +1265,18 @@
    "path": "/business/settings/test-copy"
   },
   {
+   "id": "suggestions",
+   "blueprint": "113",
+   "items": [
+    "show",
+    "managers",
+    "services",
+    "history",
+    "review"
+   ],
+   "path": "/business/settings/suggestions"
+  },
+  {
    "id": "role_inbox",
    "blueprint": "71.7",
    "items": [

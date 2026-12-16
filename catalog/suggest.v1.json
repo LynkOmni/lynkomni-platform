@@ -36,26 +36,137 @@
   "31 Year in review, opt-in",
   "32 Partner-built connections only with the business's consent, through the Partner Hub, labelled as by a partner"
  ],
- "caps": {"per_day": 1, "per_week": 3, "decline_limit": 2, "min_pattern": 3, "remind_days_max": 90, "report_min_group": 5},
- "moments": ["after_save", "home", "weekly_review", "first_open", "asked"],
- "never_moments": ["typing", "working"],
- "protected_screens": ["payment", "refund", "void", "cash_count", "pin", "sign_in", "signature", "ballot", "fiscal", "recovery", "security", "private_chat"],
- "who_sees": ["owner", "manager"],
- "who_sends_to_owner": ["staff", "cashier", "accountant", "stock_staff", "rider", "kitchen_staff"],
- "never_audience": ["child", "pupil", "customer_screen", "kiosk_customer"],
- "choices": ["try", "preview", "practice", "learn", "not_now", "remind_later", "never", "why", "send_to_owner"],
- "rank": ["in_plan", "value", "journey"],
+ "caps": {
+  "per_day": 1,
+  "per_week": 3,
+  "decline_limit": 2,
+  "min_pattern": 3,
+  "remind_days_max": 90,
+  "report_min_group": 5
+ },
+ "moments": [
+  "after_save",
+  "home",
+  "weekly_review",
+  "first_open",
+  "asked"
+ ],
+ "never_moments": [
+  "typing",
+  "working"
+ ],
+ "protected_screens": [
+  "payment",
+  "refund",
+  "void",
+  "cash_count",
+  "pin",
+  "sign_in",
+  "signature",
+  "ballot",
+  "fiscal",
+  "recovery",
+  "security",
+  "private_chat"
+ ],
+ "who_sees": [
+  "owner",
+  "manager"
+ ],
+ "who_sends_to_owner": [
+  "staff",
+  "cashier",
+  "accountant",
+  "stock_staff",
+  "rider",
+  "kitchen_staff"
+ ],
+ "never_audience": [
+  "child",
+  "pupil",
+  "customer_screen",
+  "kiosk_customer"
+ ],
+ "choices": [
+  "try",
+  "preview",
+  "practice",
+  "learn",
+  "not_now",
+  "remind_later",
+  "never",
+  "why",
+  "send_to_owner"
+ ],
+ "rank": [
+  "in_plan",
+  "value",
+  "journey"
+ ],
  "card": {
-  "says": ["what the other service adds", "the gain in the person's own numbers", "in your plan, or the real price from billing", "bundle saving from billing when real", "trial and end date when the plan allows"],
+  "says": [
+   "what the other service adds",
+   "the gain in the person's own numbers",
+   "in your plan, or the real price from billing",
+   "bundle saving from billing when real",
+   "trial and end date when the plan allows"
+  ],
   "no_equal_to_yes": true,
   "lite": "text only",
   "focus": "never stolen"
  },
  "not_adverts": "Suggestions are LynkOmni's own help between its services; catalog/ads.v1.json does not apply and an advert never uses this part.",
  "parts": {
-  "rules": ["core/suggest.py", "ts/src/suggest.ts", "ts/src/suggest.generated.ts", "contract/vectors/suggest.v1.json"],
+  "rules": [
+   "core/suggest.py",
+   "ts/src/suggest.ts",
+   "ts/src/suggest.generated.ts",
+   "contract/vectors/suggest.v1.json"
+  ],
   "tool": "tools/suggest_vectors.py",
-  "tests": ["tests/test_suggest.py", "ts/test/suggest.test.ts"],
-  "view_due": "ts/src/suggestview.ts with words sg_ in every language, wired into every built service screen and emulator (build table 113.4, section 5)"
- }
+  "tests": [
+   "tests/test_suggest.py",
+   "ts/test/suggest.test.ts"
+  ],
+  "view": "ts/src/suggestview.ts with words cx_ (web/suggest) in every language and styles web/shell/suggest.css; on the Business app on a phone and the owner's computer (v0.195.0); later services join through build table 113.4"
+ },
+ "never_suggest": {
+  "lynkbet": "LynkOmni never advertises or promotes betting (betting rule); a shop that wants LynkBet finds it itself."
+ },
+ "only_for": {
+  "lynkschool": [
+   "school"
+  ],
+  "lynkacademy": [
+   "school",
+   "business",
+   "nonprofit",
+   "association",
+   "cooperative",
+   "public_body",
+   "freelancer"
+  ],
+  "lynkproperty": [
+   "business",
+   "household",
+   "freelancer",
+   "cooperative",
+   "association",
+   "nonprofit",
+   "public_body"
+  ],
+  "lynkexchange": [
+   "business"
+  ],
+  "lynkvote": [
+   "business",
+   "nonprofit",
+   "school",
+   "faith",
+   "association",
+   "cooperative",
+   "public_body"
+  ]
+ },
+ "fit_note": "Improvement 5: a product named in only_for is suggested only to the workspace kinds listed (catalog/workspaces.v1.json kinds); on a first open, only products the person's own work already points to (a count above 0) or that their kind of workspace is pointed to (workspaces suggested) are shown. Every product stays open to everyone; this only decides what is suggested."
 }

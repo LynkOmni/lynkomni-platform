@@ -6514,6 +6514,7 @@
     "/business/settings/brand",
     "/business/settings/consents",
     "/business/settings/test-copy",
+    "/business/settings/suggestions",
     "/business/settings/forward-by-email",
     "/business/settings/message-wording"
    ]
@@ -6533,6 +6534,7 @@
     "/business/settings/brand",
     "/business/settings/consents",
     "/business/settings/test-copy",
+    "/business/settings/suggestions",
     "/business/settings/forward-by-email",
     "/business/settings/message-wording"
    ]
@@ -6552,6 +6554,7 @@
     "/business/settings/tips",
     "/business/settings/consents",
     "/business/settings/test-copy",
+    "/business/settings/suggestions",
     "/business/settings/forward-by-email",
     "/business/settings/message-wording"
    ]
@@ -8964,6 +8967,7 @@
    "siblings": [
     "/external/business/settings/consents",
     "/external/business/settings/test-copy",
+    "/external/business/settings/suggestions",
     "/external/business/settings/forward-by-email",
     "/external/business/settings/message-wording"
    ]
@@ -12874,6 +12878,7 @@
     "/business/settings/tips",
     "/business/settings/brand",
     "/business/settings/test-copy",
+    "/business/settings/suggestions",
     "/business/settings/forward-by-email",
     "/business/settings/message-wording"
    ]
@@ -12891,6 +12896,7 @@
    "siblings": [
     "/external/business/settings/data-sharing",
     "/external/business/settings/test-copy",
+    "/external/business/settings/suggestions",
     "/external/business/settings/forward-by-email",
     "/external/business/settings/message-wording"
    ]
@@ -12910,6 +12916,7 @@
     "/business/settings/tips",
     "/business/settings/brand",
     "/business/settings/consents",
+    "/business/settings/suggestions",
     "/business/settings/forward-by-email",
     "/business/settings/message-wording"
    ]
@@ -12927,6 +12934,45 @@
    "siblings": [
     "/external/business/settings/data-sharing",
     "/external/business/settings/consents",
+    "/external/business/settings/suggestions",
+    "/external/business/settings/forward-by-email",
+    "/external/business/settings/message-wording"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/settings/suggestions",
+   "trail": [
+    "/",
+    "/business",
+    "/business/settings",
+    "/business/settings/suggestions"
+   ],
+   "up": "/business/settings",
+   "siblings": [
+    "/business/settings/data-sharing",
+    "/business/settings/tips",
+    "/business/settings/brand",
+    "/business/settings/consents",
+    "/business/settings/test-copy",
+    "/business/settings/forward-by-email",
+    "/business/settings/message-wording"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/settings/suggestions",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/settings",
+    "/external/business/settings/suggestions"
+   ],
+   "up": "/external/business/settings",
+   "siblings": [
+    "/external/business/settings/data-sharing",
+    "/external/business/settings/consents",
+    "/external/business/settings/test-copy",
     "/external/business/settings/forward-by-email",
     "/external/business/settings/message-wording"
    ]
@@ -13118,6 +13164,7 @@
     "/business/settings/brand",
     "/business/settings/consents",
     "/business/settings/test-copy",
+    "/business/settings/suggestions",
     "/business/settings/message-wording"
    ]
   },
@@ -13135,6 +13182,7 @@
     "/external/business/settings/data-sharing",
     "/external/business/settings/consents",
     "/external/business/settings/test-copy",
+    "/external/business/settings/suggestions",
     "/external/business/settings/message-wording"
    ]
   },
@@ -13154,6 +13202,7 @@
     "/business/settings/brand",
     "/business/settings/consents",
     "/business/settings/test-copy",
+    "/business/settings/suggestions",
     "/business/settings/forward-by-email"
    ]
   },
@@ -13171,6 +13220,7 @@
     "/external/business/settings/data-sharing",
     "/external/business/settings/consents",
     "/external/business/settings/test-copy",
+    "/external/business/settings/suggestions",
     "/external/business/settings/forward-by-email"
    ]
   },
@@ -26028,6 +26078,139 @@
    "class": "B"
   },
   {
+   "action": "explain_connection",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "explain_connection",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "explain_connection",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "explain_connection",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "explain_connection",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "explain_connection",
+   "ask": {
+    "role": "owner",
+    "done_today": 50
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "explain_connection",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "explain_connection"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "explain_connection",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "connect"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "explain_connection",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "explain_connection",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "explain_connection",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "explain_connection"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "explain_connection",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "explain_connection"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
    "action": "send_all_money_to_me",
    "ask": {
     "role": "owner"
@@ -37512,6 +37695,26 @@
    "run": true,
    "needs": "none",
    "offline": "queue"
+  },
+  {
+   "action": "explain_connection",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "explain_connection",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
   }
  ]
 }

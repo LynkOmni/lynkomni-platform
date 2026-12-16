@@ -68,6 +68,9 @@ import type { AtLook, AtPlan, AtTier } from "../../../ts/src/attenddesk.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { LeaveGuard, ScreenTrail, wireSystemBack } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
+import { SuggestHost, sgCardHtml, sgCentreHtml } from "../../../ts/src/suggestview.js";
+import { sgLinksFor } from "../../../ts/src/suggest.js";
+import type { SgLook } from "../../../ts/src/suggestview.js";
 let TRAIL: ScreenTrail<Place> | null = null;   // Back and Forward (set up by startTrail once the app has drawn)
 import { quickCreateButton, quickCreateHtml, tabsHtml } from "../../../ts/src/appshell.js";
 import type { BarLook } from "../../../ts/src/appshell.js";
@@ -125,7 +128,7 @@ interface CountryPack {
   ready: Record<string, { ok: boolean; message: string }>;
   services: { service: string; name: string; icon: string; state: "available" | "coming_soon" }[];
 }
-declare const DATA: BuildData;
+declare const DATA: BuildData & { sgFamilies: Record<string, { name: string; from_cents: number }> };
 /** The country the emulator shows. Read from the country pack and the provider ledger; nothing about a country lives in this code. */
 const pack = (): CountryPack => DATA.packs[S.country] ?? DATA.packs[DATA.packOrder[0] ?? ""] as CountryPack;
 
@@ -929,7 +932,24 @@ function home(): string {
     if (b === "insight") { const best = insight(S.sales); out.push(`<div class="card" data-item="insight"><h2>${icon("product-grow")}<span>${esc(t("insight"))}</span></h2><p>${esc(best ? t("best_seller", { product: best.name, qty: qtyText(best.qtyMilli) }) : t("no_insight"))}</p></div>`); }
     if (b === "pending") { out.push(onTheWayCard()); const p = pending(S.events.map((e) => e.sync)); out.push(`<button class="card rowbtn" data-act="sheet" data-item="pending_sync">${chip(p.state)}<span class="main"><span class="sub">${esc(p.count ? t("waiting_send", { n: p.count }) : t("all_sent"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`); }
   }
+  out.push(sgHomeCard());
   return `${topBar(t("tab_home"))}<div class="body">${practiceBanner()}${out.join("")}</div>`;
+}
+// ---- Suggested connections (owner, locked 2026-12-16; blueprint section 113): only through ts/src/suggestview.ts ----------------
+/** The gain is this phone's own sales (a sale's customer could have earned loyalty points): no card until the pattern is real.
+ *  Owners and managers see the card; staff only send it to the owner. Never in practice mode, never on a customer's screen. */
+const SGP = new SuggestHost(Math.floor(Date.now() / 86_400_000), ["lynkpos", "lynkstock", "lynkchat", "lynkacc", "lynkinv", "lynkcrm"], "business");
+const sgpCounts = (): Record<string, number> => Object.fromEntries(sgLinksFor("lynkpos").filter((l) => l.other === "lynkrewards").map((l) => [l.id, S.sales.length]));
+const sgpStaff = (): boolean => S.role !== "owner" && S.role !== "manager";
+function sgHomeCard(): string {
+  if (S.practice) return "";
+  if (!SGP.open["home"]) SGP.card("home", "lynkpos", "home", sgpStaff() ? "owner" : S.role, sgpCounts());
+  return sgCardHtml(SGP, "home", sgpLook(), sgpCounts(), sgpStaff());
+}
+function sgpLook(): SgLook {
+  const usd = (c: number): string => formatMoney(c, "USD", locale());
+  return { t, online: online(), lite: S.toggles.has("lite_mode"), name: (f) => forFamily(f) ?? DATA.sgFamilies[f]?.name ?? f,
+    price: (f) => { const c = DATA.sgFamilies[f]?.from_cents; return c ? t("cx_from", { price: usd(c) }) : null; } };
 }
 
 /** Home of an office workspace (a person or an organisation without a till): money in and out this month, invoices waiting, things on their way. */
@@ -1619,6 +1639,7 @@ function hubBody(id: string): string {
   const reg = DATA.screens.find((s) => s.id === id); if (!reg) return "";
   if ((SHARED_PAGES as readonly string[]).includes(id)) { SHV.role = S.role === "owner" ? "owner" : S.role === "manager" ? "manager" : "staff";
     return `${topBar(t(sharedTitle(id as SharedPage)), SHV_BACK[id as SharedPage])}<div class="body">${webNote()}${sharedPage(id as SharedPage, SHV, shvLook(), { links: DATA.consentLinks, built: shvBuilt })}${flash()}</div>`; }
+  if (id === "suggestions") return `${topBar(t("cx_title"), "hub:settings")}<div class="body">${webNote()}${sgCentreHtml(SGP, [...SGP.on], sgpLook())}${flash()}</div>`;   // the owner's control centre (suggested connections)
   const page = AT_PAGES[id];
   if (page) return `${topBar(t(page.title), "hub:attendance")}<div class="body">${webNote()}${page.draw()}${flash()}</div>`;
   const qpage = QU_PAGES[id];
@@ -2133,6 +2154,7 @@ function act(a: string): void {
   const [k, v = ""] = a.split(/:(.*)/s);
   if (S.screen === "app" && staffTill() && GATE.limited && duressBlocks(k ?? "", v)) return;   // the quiet duress view only sells for cash
   if (sharedAct(SHV, a)) { draw(); return; }                      // the shared pages (CONNECT UPDATE 71.3)
+  if (SGP.act(a, online())) { draw(); return; }                   // a suggestion card's choice (suggested connections)
   if (k === "page" && S.view === "hub" && WK_HUB[S.hub]) { WKP = v; if (lateReady()) WV.reset(); draw(); return; }   // a LynkHR, LynkProj or LynkFiles page inside its hub
   if (k === "wk" && lateReady() && WV.act(a)) { draw(); return; }
   if (k === "page" && S.view === "hub" && OF_HUB[S.hub]) { OFP = v; if (lateReady()) OV.reset(); draw(); return; }   // an office page inside its hub
