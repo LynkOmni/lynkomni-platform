@@ -1,0 +1,47 @@
+"""LITE UPDATE 96: the office and work views (LynkAcc, LynkInv, LynkCRM, LynkStat, LynkHR, LynkProj, LynkFiles) and their engines
+are a page's later part. web/build.mjs joins them into a second script after the other languages, so the first screen never
+waits for them, and the first part reaches them only through ts/src/later.ts (v0.188.6)."""
+import os
+import re
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DIST = os.path.join(ROOT, "web", "emulators", "dist")
+APPS = ("merchant-phone", "owner-web")
+LATER = ("officeview", "workview", "portlive")
+
+
+def read(*p):
+    return open(os.path.join(ROOT, *p), encoding="utf-8").read()
+
+
+class LaterParts(unittest.TestCase):
+    def test_apps_never_import_the_later_part_as_running_code(self):
+        for app in APPS:
+            src = read("web", "emulators", app, "app.ts")
+            for m in LATER:
+                running = re.findall(r'^import (?!type )[^;]*from "[^"]*/' + m + r'\.js";', src, re.M)
+                self.assertEqual(running, [], f"{app} imports {m} as running code: reach it through ts/src/later.ts (late, madeLater)")
+            self.assertIn('from "../../../ts/src/later.js"', src, f"{app} reaches the office and work views through ts/src/later.ts")
+
+    def test_the_built_pages_run_the_later_part_after_the_first_screen(self):
+        for app in APPS:
+            html = read("web", "emulators", "dist", f"lynkomni-{app}.html")
+            scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+            first = next(s for s in scripts if s.startswith("const DATA"))
+            later = next((s for s in scripts if "globalThis.__lynkLateRun = " in s), None)
+            self.assertIsNotNone(later, f"{app}: no later part")
+            self.assertNotIn("class OfficeView", first, f"{app}: the office views are in the first part")
+            self.assertIn("class OfficeView", later)
+            self.assertIn("globalThis.__lynkLate = {", later)
+            self.assertLess(html.index('id="lynk-langs"'), html.index("globalThis.__lynkLateRun = "), f"{app}: the later part comes after the other languages")
+            self.assertLess(len(first), len(html) // 4, f"{app}: the first part should stay small")
+
+    def test_pages_without_office_views_have_no_later_part(self):
+        for f in os.listdir(DIST):
+            if f.endswith(".html") and not any(a in f for a in APPS):
+                self.assertNotIn("__lynkLateRun", read("web", "emulators", "dist", f), f)
+
+
+if __name__ == "__main__":
+    unittest.main()

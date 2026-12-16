@@ -34,8 +34,10 @@ class TestCashEverywhere(unittest.TestCase):
             self.assertTrue(p.get("shown_in"), p["id"])
             for s in p["shown_in"]:
                 src = open(os.path.join(ROOT, "web", "emulators", s["emulator"], "app.ts"), encoding="utf-8").read()
-                if s.get("part"):     # a shared part draws the cash choice: the emulator must import it (section 4 row 66.10)
-                    self.assertIn(os.path.basename(s["part"]).replace(".ts", ".js"), src, f"{p['id']}: {s['emulator']} does not use {s['part']}")
+                if s.get("part"):     # a shared part draws the cash choice: the emulator must carry it (section 4 row 66.10), in its first or later part (v0.188.6)
+                    built = open(os.path.join(ROOT, "web", "emulators", "dist", f"lynkomni-{s['emulator']}.html"), encoding="utf-8").read()
+                    joined = "// ---- " + s["part"].replace(".ts", ".js") in built
+                    self.assertTrue(os.path.basename(s["part"]).replace(".ts", ".js") in src or joined, f"{p['id']}: {s['emulator']} does not use {s['part']}")
                     src = open(os.path.join(ROOT, s["part"]), encoding="utf-8").read()
                 self.assertIn(s["marker"], src, f"{p['id']}: no cash choice in {s['emulator']}")
 

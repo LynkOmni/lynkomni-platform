@@ -8,6 +8,8 @@
  *  peer and upward answers show only from 3; cases are seen only by HR and the named investigator; a task is done only when what it
  *  waits on is done; a guest never sees money; billable time is billed once; a signer signs the version they saw; a share link
  *  always ends; each approval step is answered by its named approver, in order. */
+import { WORK_PAGES } from "./officepages.js";
+import type { WorkService } from "./officepages.js";
 import type { DealPlanCopy } from "./deallive.js";
 import type { NavRegister } from "./navigation.js";
 import { listToolbarHtml, saveBarHtml } from "./pagekit.js";
@@ -28,9 +30,6 @@ import { nextSigners, signRequestState, shareOpen } from "./files.js";
 import type { FilesRegister } from "./files.js";
 
 type Tf = (key: string, vars?: Record<string, string | number>) => string;
-export type WorkService = "lynkhr" | "lynkproject" | "lynkfiles";
-export const WORK_SERVICES: readonly WorkService[] = ["lynkhr", "lynkproject", "lynkfiles"];
-export const WORK_PATHS: Record<WorkService, string> = { lynkhr: "/hr", lynkproject: "/project", lynkfiles: "/files" };
 export interface WorkCtx {
   t: Tf; money: (minor: number) => string; icon: (id: string) => string; chip: (state: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string;
   nav: NavRegister; today: string;
@@ -53,15 +52,6 @@ export interface WorkCtx {
   /** LynkInv as LynkProj's billing door: an approved project bill becomes a LynkInv draft when its customer is kept there. */
   invoicer?: () => PfInvoicer | null;
 }
-/** Each service's pages in the register's slots (overview, list, reports, settings). */
-export const WORK_PAGES: Record<WorkService, readonly { id: string; slot: string }[]> = {
-  lynkhr: [{ id: "hr_people", slot: "overview" }, { id: "hr_org", slot: "list" }, { id: "hr_changes", slot: "list" }, { id: "hr_record", slot: "list" }, { id: "hr_balances", slot: "list" },
-    { id: "hr_leave", slot: "list" }, { id: "hr_hiring", slot: "list" }, { id: "hr_joining", slot: "list" }, { id: "hr_cycles", slot: "list" }, { id: "hr_reviews", slot: "list" },
-    { id: "hr_skills", slot: "reports" }, { id: "hr_comp", slot: "list" }, { id: "hr_time", slot: "list" }, { id: "hr_payroll", slot: "reports" }, { id: "hr_expenses", slot: "list" }, { id: "hr_commission", slot: "list" }, { id: "hr_projects", slot: "reports" }, { id: "hr_pay", slot: "reports" }, { id: "hr_cases", slot: "list" }, { id: "hr_expiry", slot: "reports" }],
-  lynkproject: [{ id: "pj_projects", slot: "overview" }, { id: "pj_portfolio", slot: "list" }, { id: "pj_plan", slot: "list" }, { id: "pj_resources", slot: "list" }, { id: "pj_money", slot: "reports" }, { id: "pj_billing", slot: "list" }, { id: "pj_board", slot: "list" }, { id: "pj_mywork", slot: "list" }, { id: "pj_timeline", slot: "reports" },
-    { id: "pj_time", slot: "list" }, { id: "pj_changes", slot: "list" }, { id: "pj_deals", slot: "list" }, { id: "pj_onboarding", slot: "list" }, { id: "pj_expenses", slot: "reports" }, { id: "pj_revenue", slot: "reports" }, { id: "pj_capital", slot: "reports" }, { id: "pj_guests", slot: "settings" }],
-  lynkfiles: [{ id: "fl_files", slot: "overview" }, { id: "fl_signing", slot: "list" }, { id: "fl_contracts", slot: "list" }, { id: "fl_approvals", slot: "list" }, { id: "fl_requests", slot: "list" }, { id: "fl_sharing", slot: "settings" }],
-};
 const WKH = HR as unknown as HrRegister, PJ = PROJECT as unknown as ProjectRegister, FL = FILES as unknown as FilesRegister;
 export const wkEsc = (s: unknown): string => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 const WK_DAY = 20417;                    // the sample's "today" as a day number (tasks count days from here)
