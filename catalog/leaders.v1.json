@@ -247,9 +247,115 @@
    "name": "LynkStock",
    "kind": "product",
    "home_section": "14",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "SAP S/4HANA with SAP Ariba (Supplier Lifecycle and Performance, Sourcing, Contracts) and the SAP Business Network supplier account (a Leader in the Gartner Magic Quadrant for Source-to-Pay Suites, 2025 and 2026)",
+   "sources": [
+    "https://news.sap.com/2026/01/sap-leader-gartner-magic-quadrant-source-to-pay-suites/",
+    "https://news.sap.com/2025/03/sap-a-leader-gartner-magic-quadrant-source-to-pay-suites/",
+    "https://www.sap.com/products/business-network/suppliers/features.html",
+    "https://www.sap.com/products/business-network/suppliers/support.html",
+    "https://www.sap.com/bulgaria/products/business-network/suppliers/overview.html",
+    "https://www.sap.com/spain/about/agreements/sap-supplier-portal/ariba.html"
+   ],
+   "gaps": [
+    {
+     "id": "walk_up_registration",
+     "leader": "Walk-up supplier registration and registration from a sourcing invitation",
+     "lynkomni": "A supplier signs in and registers its company itself, through the same checks as one the business registers; it waits for the business's due diligence and an approval by someone who did not register it",
+     "built": true,
+     "where": "ts/src/supportal.ts signUp (v0.192.0)"
+    },
+    {
+     "id": "supplier_documents",
+     "leader": "Questionnaires and documents a supplier fills in, reviewed by the buyer",
+     "lynkomni": "Evidence for each due diligence check with its LynkFiles reference, accepted into the sourcing engine only by an owner or a manager, or turned down with a reason the supplier sees; screening is never sent by a supplier",
+     "built": true,
+     "where": "supportal.ts sendEvidence, decide"
+    },
+    {
+     "id": "certificates",
+     "leader": "Certificates uploaded to the supplier profile, expiry alerts",
+     "lynkomni": "Certificates new or renewed, shown valid, expiring (30 days) or expired; an expired one holds the supplier out of invitations, awards and release orders until a renewal is accepted",
+     "built": true,
+     "where": "supportal.ts sendCertificate, view"
+    },
+    {
+     "id": "sourcing_response",
+     "leader": "Respond to sourcing events (RFI, RFP, auctions) from the supplier account",
+     "lynkomni": "Invitations to RFQs, RFPs and tenders with a sealed bid per line, replaced until the closing day, a receipt fingerprint and the supplier's own copy; never a draft, never who else was invited",
+     "built": true,
+     "where": "supportal.ts bid, view"
+    },
+    {
+     "id": "sealed_outcome",
+     "leader": "Supplier sees its own event status and award",
+     "lynkomni": "Only the supplier's own outcome (open, closed, being evaluated, won, not won, cancelled), never another supplier's name or price",
+     "built": true,
+     "where": "supportal.ts view"
+    },
+    {
+     "id": "order_confirmation",
+     "leader": "Order confirmations and changes from the supplier account",
+     "lynkomni": "Release orders confirmed with a ship day; a day after the due day is shown to the business as late, never refused; late confirmations come first for the business",
+     "built": true,
+     "where": "supportal.ts confirmRelease, confirmations"
+    },
+    {
+     "id": "performance",
+     "leader": "Supplier performance and scorecards shared with the supplier",
+     "lynkomni": "The supplier's own scorecard (on time, quality, response, overall) from the same engine",
+     "built": true,
+     "where": "supportal.ts view (scorecard)"
+    },
+    {
+     "id": "supplier_users",
+     "leader": "Supplier account users and roles",
+     "lynkomni": "Supplier admin, bidder and view only; invitations that end after 7 days; nobody changes their own role; every look and action logged, refusals included",
+     "built": true,
+     "where": "supportal.ts invite, join, setRole, log"
+    },
+    {
+     "id": "profile_discovery",
+     "leader": "Searchable public supplier profile, leads from buyers on the network",
+     "lynkomni": "Not built; the supplier marketplace of LynkMarket comes later",
+     "built": false,
+     "where": "LynkMarket, section 7 and 9"
+    },
+    {
+     "id": "catalog_upload",
+     "leader": "Suppliers upload and maintain catalogues; punch-out",
+     "lynkomni": "Not built; the business keeps the catalogue from agreements",
+     "built": false,
+     "where": "step 8 with LynkStock purchasing"
+    },
+    {
+     "id": "invoice_flip",
+     "leader": "Invoices and ship notices from purchase orders in the supplier account; e-invoicing formats",
+     "lynkomni": "Not built; supplier bills arrive in LynkAcc's bills; e-invoices are task INV-01B",
+     "built": false,
+     "where": "step 11"
+    },
+    {
+     "id": "bank_details_self",
+     "leader": "Suppliers keep their own bank and company details",
+     "lynkomni": "Not built; changes still go through LynkAcc's supplier list with a second person",
+     "built": false,
+     "where": "section 7"
+    },
+    {
+     "id": "sustainability",
+     "leader": "Sustainability ratings and standard questionnaires (human rights) on the profile",
+     "lynkomni": "Not built",
+     "built": false,
+     "where": "section 9"
+    },
+    {
+     "id": "auctions",
+     "leader": "Reverse auctions",
+     "lynkomni": "Not built; sealed RFQ, RFP and tender only",
+     "built": false,
+     "where": "step 9"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [
     "ERP-02",
@@ -261,7 +367,10 @@
     "STK-01B",
     "STK-02"
    ],
-   "status": "to_find"
+   "status": "building",
+   "compared": "2026-12-16",
+   "standalone": "ts/test/johnny_stk01b.test.ts: the first three tests use LynkStock's sourcing engine alone (no books, no supplier list)",
+   "joined": "ts/test/johnny_stk01b.test.ts: the fourth test joins LynkAcc's supplier list"
   },
   {
    "id": "lynkrewards",

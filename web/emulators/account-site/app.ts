@@ -42,6 +42,9 @@ import { loadPrefs, savePrefs } from "../../../ts/src/soundprefs.js";
 import type { SoundPrefs, Volume } from "../../../ts/src/soundprefs.js";
 import { ptBuyerHtml } from "../../../ts/src/portalbuyer.js";
 import { PT_SAMPLE } from "../../../ts/src/portalsample.generated.js";
+import { suSupplierHtml } from "../../../ts/src/supplierpage.js";
+import { SU_SAMPLE } from "../../../ts/src/supsample.generated.js";
+import type { SuView } from "../../../ts/src/supportal.js";
 import type { PtView } from "../../../ts/src/portallive.js";
 import { TERMS_IN_FORCE, cardPlanName, contactWaitSeconds, coolOffSeconds, mayNow } from "../../../ts/src/protection.js";
 import { watchNames, namePair, nameEntries, namesChoice, namesAct, namesSheet, namesFocusOf, focusName, renameNotices, renameAct } from "../../../ts/src/names.js";
@@ -107,7 +110,7 @@ const S = {
   shares: [] as { id: string; scope: "live" | "trips" | "zones"; until: number }[], plan: null as null | { due: number; checked: boolean }, trusted: "none" as "none" | "invited" | "accepted", passWindow: 0,
   // NEW UPDATE 4 section 2: My details (LynkAttend), My tickets (LynkQueue), My answers and the Panel (LynkSurvey)
   att: "closed" as "closed" | "code_sent" | "open", attShow: "" as "" | "pin" | "idcn", attRequest: null as null | { kind: "delete_my_details" | "dispute"; at: number }, wasThisYou: true,
-  tkLate: false, tkLeft: false, answers: ["sv1", "sv2"] as string[], optOut: [] as string[], panel: false, ptCompany: "", ptF: {} as Record<string, string>, ptNote: "",
+  tkLate: false, tkLeft: false, answers: ["sv1", "sv2"] as string[], optOut: [] as string[], panel: false, ptCompany: "", ptF: {} as Record<string, string>, ptNote: "", suF: {} as Record<string, string>, suNote: "",
   // MASTER UPDATE section 2: protections (identity/protection.py decides; the page shows), the bell and Messages, LynkAssist
   coolOffUntil: 0, locked: false, advanced: false, secondWay: true, held: "" as "" | "locked" | "cool_off",
   contactChange: null as null | { until: number }, signupWay: "phone" as "phone" | "email",
@@ -348,7 +351,7 @@ const navItems = (): NavItem[] => {
   return PAGES.map((p) => ({ id: p, label: t(`page_${p}`), icon: PAGE_ICON[p], href: pagePath(p), current: S.screen === p }));
 };
 const PAGE_ICON: Record<Page, string> = { overview: "ui-home", profile: "ui-user", security: "ui-lock", businesses: "ui-grid", orders: "ui-cart", transactions: "ui-receipt", wallet: "ui-pay-wallet", billing: "ui-pay-card", memberships: "ui-check", privacy: "ui-doc", permissions: "ui-lock", notifications: "ui-bell", support: "ui-info", payslips: "ui-doc", payments: "ui-pay-instant", start: "ui-bolt", storefront: "ui-cart", trips: "ui-globe", collect: "ui-qr", messages: "product-chat", assist: "product-assist",
-  attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey", invoices: "product-inv" };
+  attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey", invoices: "product-inv", buyers: "product-stock" };
 const screenPath = (): string => (S.screen === "signin" ? "/sign-in" : S.screen === "signup" ? "/sign-up" : S.screen === "recover" ? "/recover" : pagePath(S.screen));
 const sync = (): SyncInfo => ({ link: S.link, pending: S.pending, lastSync: S.lastSync, dataSaver: false, forcedOffline: false });
 const statePic = (kind: StateKind): Pic | null => {
@@ -504,6 +507,11 @@ function page(): string {
       const note = S.ptNote ? noticeHtml(t, { level: "info", text: t(S.ptNote) }) : "";
       return `${pageTitle("invoices")}<div class="card"><p class="muted">${esc(t("pt_sample_on"))}</p>${note}${ptBuyerHtml(PT_SAMPLE.views as unknown as PtView[], S.ptCompany, { t, money: cash, icon, prefix: "pt:", role: PT_SAMPLE.role }, { ...S.ptF, today: PT_SAMPLE.today })}</div>`;
     }
+    case "buyers": {   // LynkStock's supplier portal: the businesses you supply (catalog/sourcing.v1.json portal; ts/src/supplierpage.ts)
+      const cash = (minor: number, cur: string): string => { try { return new Intl.NumberFormat(locale(), { style: "currency", currency: cur }).format(minor / 100); } catch { return `${cur} ${(minor / 100).toFixed(2)}`; } };
+      const note = S.suNote ? noticeHtml(t, { level: "info", text: t(S.suNote) }) : "";
+      return `${pageTitle("buyers")}<div class="card"><p class="muted">${esc(t("su_sample_on"))}</p>${note}${suSupplierHtml(SU_SAMPLE.view as unknown as SuView, { t, money: cash, icon, prefix: "su:", role: SU_SAMPLE.role }, S.suF)}</div>`;
+    }
     case "payslips": return `${pageTitle("payslips")}<div class="card">${rows([kv(esc(t("payslip_line", { period: "2026-10", employer: t("client_pharmacy") })), "LODOC-9001-0044-2814", `<button class="secondary" data-act="open:payslip">${esc(t("switch_to"))}</button>`)])}<p class="muted">${esc(t("payslips_empty"))}</p></div>`;
     case "payments": {
       if (!ready("paylinks")) return `${pageTitle("payments")}<div class="card">${comingSoon("LynkCheckout", t, statePic("coming_soon"), S.notified.has("paylinks"))}</div>`;
@@ -629,6 +637,9 @@ function act(a: string): void {
       if (what === "company") { S.ptCompany = ref; S.ptNote = ""; }
       else S.ptNote = what === "download" ? "pt_ok_downloaded_sample" : what === "pay" || what === "payall" ? "pt_ok_sent" : what === "dispute" ? "pt_ok_disputed" : what === "promise" ? "pt_ok_promised" : what === "plan" ? "pt_ok_plan_asked" : what === "accept" ? "pt_ok_accepted" : "pt_ok_turned_down";
       draw(); return;
+    }
+    case "su": {   // the supplier portal sample: every action is a request the business answers; it shows here once accepted
+      S.suNote = "su_ok_sample"; draw(); return;
     }
     case "wy": {
       const r = waysAct(WY, plain(a), wySample);
@@ -885,6 +896,7 @@ function init(): void {
     if (el.id === "cmdIn") { S.query = plain(el.value); const list = $("#cmdList"); const index = overlay(); const m = /<ul id="cmdList"[^>]*>([\s\S]*?)<\/ul>/.exec(index); if (list && m) list.innerHTML = m[1]!; }
     if (el.dataset["in"]?.startsWith("wy:")) { waysInput(WY, el.dataset["in"], el.value, el.checked); if (el.type === "checkbox") draw(); else waysTyped(document, WY, el.dataset["in"], t); return; }
     if (el.dataset["in"]?.startsWith("pt:f:")) { S.ptF[el.dataset["in"].slice(5)] = el.value; return; }
+    if (el.dataset["in"]?.startsWith("su:f:")) { S.suF[el.dataset["in"].slice(5)] = el.value; return; }
     if (el.id === "usernameIn") { act(`username:${el.value}`); const inp = $<HTMLInputElement>("#usernameIn"); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
   });
   $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["act"]?.startsWith("toggle:")) act(el.dataset["act"]); });

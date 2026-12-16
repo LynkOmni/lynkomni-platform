@@ -42,7 +42,19 @@
   "rule": "Spend is the release orders by supplier and by item. A supplier above concentration_bps of spend is flagged, and so is an item with only one supplier agreed at any time in the period. A scorecard weighs deliveries on time, goods accepted and bids answered by the weights given, each out of 10,000."
  },
  "ownership": {
-  "lynkstock": ["supplier_registrations", "due_diligence", "certificates", "catalogues", "sourcing_events", "bids", "evaluations", "awards", "purchase_agreements", "release_orders", "change_orders", "scorecards"],
+  "lynkstock": ["supplier_registrations", "due_diligence", "certificates", "catalogues", "sourcing_events", "bids", "evaluations", "awards", "purchase_agreements", "release_orders", "change_orders", "scorecards", "portal_people", "portal_submissions", "release_confirmations", "portal_log"],
   "rule": "LynkStock owns sourcing; an approved registration joins LynkAcc's supplier list through LiveSuppliers when the business keeps one, and the sourcing engine never writes LynkAcc's records any other way."
+ },
+ "portal": {
+  "roles": {
+   "supplier_admin": ["view", "register", "documents", "bid", "confirm", "people"],
+   "bidder": ["view", "documents", "bid", "confirm"],
+   "viewer": ["view"]
+  },
+  "staff_roles": ["owner", "manager"],
+  "invite_days": 7,
+  "submissions": ["evidence", "certificate"],
+  "sees": ["registration", "certificates", "submissions", "invitations", "own_bids", "agreements", "release_orders", "scorecard"],
+  "rule": "LynkStock's supplier portal (enterprise step 7, Johnny's STK-01B; PRC-001). A supplier's people sign in with their own LynkOmni account: they register their company themselves (walk-up) or are invited by the business, and see only their own registration and nothing of any other supplier. Evidence for a due diligence check and a certificate (new or renewed) are sent with their LynkFiles reference and join the sourcing engine only when an owner or a manager accepts them, through the same checks; turning one down needs a reason, which the supplier sees. Screening is never sent by the supplier. A supplier sees the sourcing events it was invited to (never a draft, never who else was invited), bids and replaces its bid until the closing day through the engine's sealed bids, keeps its own copy of what it sent, and learns only its own outcome (won, not won), never another supplier's name or price. It sees its own purchase agreements, release orders and scorecard, and confirms a release order with the day it will ship; a ship day after the due day is shown as late, never refused. Every view and action is logged with who, which supplier and when, refusals included; nobody changes their own role."
  }
 }

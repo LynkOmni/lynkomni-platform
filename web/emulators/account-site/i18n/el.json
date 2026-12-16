@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "48ad12e35d7675d65f0449147ca6afb013b79042e5e872f430254d43d9a95973",
+ "source_sha256": "7d85b711a8789fe19d8a844ed3e9617829b560f40760498ce27c9018f674d9e5",
  "texts": {
   "active_sessions": "Ενεργές συνεδρίες",
   "add_passkey": "Προσθήκη κλειδιού πρόσβασης",
@@ -188,6 +188,7 @@
   "page_attendance": "Τα στοιχεία μου (παρουσία)",
   "page_billing": "Συνδρομές και χρεώσεις",
   "page_businesses": "Επιχειρήσεις και οργανισμοί",
+  "page_buyers": "Εταιρείες που προμηθεύετε",
   "page_collect": "Κωδικός παραλαβής",
   "page_invoices": "Από τους προμηθευτές σας",
   "page_memberships": "Συνδρομές μέλους",

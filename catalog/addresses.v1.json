@@ -519,6 +519,7 @@
   "/",
   "/billing",
   "/businesses",
+  "/buyers",
   "/invoices",
   "/memberships",
   "/notifications",

@@ -32,6 +32,21 @@ def problems(r):
         out.append("screening answers are clear or possible_match")
     if not set(r["agreements"]["kinds"]) >= {"contract", "framework"}:
         out.append("agreements include contracts and frameworks")
+    po = r.get("portal", {})
+    roles = po.get("roles", {})
+    if set(roles) != {"supplier_admin", "bidder", "viewer"} or roles.get("viewer") != ["view"]:
+        out.append("the supplier portal's roles are supplier_admin, bidder and viewer, and a viewer only views")
+    if any(x in roles.get(k, []) for k in ("bidder", "viewer") for x in ("people", "register")) or "people" not in roles.get("supplier_admin", []):
+        out.append("only a supplier admin registers the company and manages its people")
+    if not set(po.get("staff_roles", [])) <= {"owner", "manager"} or not po.get("staff_roles"):
+        out.append("only an owner or a manager accepts what a supplier sends")
+    if po.get("submissions") != ["evidence", "certificate"]:
+        out.append("a supplier sends evidence and certificates, nothing else")
+    if not 1 <= po.get("invite_days", 0) <= 30:
+        out.append("a supplier invitation lasts 1 to 30 days")
+    for words in ("nothing of any other supplier", "never another supplier's name or price", "refusals included", "Screening is never sent by the supplier"):
+        if words not in po.get("rule", ""):
+            out.append(f"the supplier portal's rule says: {words}")
     def floats(x):
         return isinstance(x, float) or (isinstance(x, dict) and any(floats(v) for v in x.values())) or (isinstance(x, list) and any(floats(v) for v in x))
     if floats(r):

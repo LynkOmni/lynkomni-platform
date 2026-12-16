@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "48ad12e35d7675d65f0449147ca6afb013b79042e5e872f430254d43d9a95973",
+ "source_sha256": "7d85b711a8789fe19d8a844ed3e9617829b560f40760498ce27c9018f674d9e5",
  "texts": {
   "active_sessions": "เซสชันที่ใช้งานอยู่",
   "add_passkey": "เพิ่มพาสคีย์",
@@ -188,6 +188,7 @@
   "page_attendance": "ข้อมูลของฉัน (การลงเวลา)",
   "page_billing": "การสมัครสมาชิกและการเรียกเก็บเงิน",
   "page_businesses": "ธุรกิจและองค์กร",
+  "page_buyers": "บริษัทที่คุณส่งสินค้าให้",
   "page_collect": "รหัสรับพัสดุ",
   "page_invoices": "จากซัพพลายเออร์ของคุณ",
   "page_memberships": "สมาชิกภาพ",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "48ad12e35d7675d65f0449147ca6afb013b79042e5e872f430254d43d9a95973",
+ "source_sha256": "7d85b711a8789fe19d8a844ed3e9617829b560f40760498ce27c9018f674d9e5",
  "texts": {
   "active_sessions": "Sesiuni active",
   "add_passkey": "Adaugă o cheie de acces",
@@ -188,6 +188,7 @@
   "page_attendance": "Datele mele (prezență)",
   "page_billing": "Abonamente și facturare",
   "page_businesses": "Afaceri și organizații",
+  "page_buyers": "Firme pe care le aprovizionați",
   "page_collect": "Cod de ridicare",
   "page_invoices": "De la furnizorii dvs.",
   "page_memberships": "Abonamente de membru",

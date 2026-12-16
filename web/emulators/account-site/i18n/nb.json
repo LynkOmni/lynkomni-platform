@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "48ad12e35d7675d65f0449147ca6afb013b79042e5e872f430254d43d9a95973",
+ "source_sha256": "7d85b711a8789fe19d8a844ed3e9617829b560f40760498ce27c9018f674d9e5",
  "texts": {
   "active_sessions": "Aktive økter",
   "add_passkey": "Legg til en passnøkkel",
@@ -188,6 +188,7 @@
   "page_attendance": "Opplysningene mine (fremmøte)",
   "page_billing": "Abonnementer og fakturering",
   "page_businesses": "Bedrifter og organisasjoner",
+  "page_buyers": "Bedrifter du leverer til",
   "page_collect": "Hentekode",
   "page_invoices": "Fra leverandørene dine",
   "page_memberships": "Medlemskap",
