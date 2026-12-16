@@ -90,7 +90,7 @@ function MINE_ON(): string[] { return ["lynkpos", "lynkstock", "lynkchat", "lynk
  *  and its team of three could check in with LynkAttend. Every other link counts nothing here, so it is never suggested. */
 const sgCounts = (): Record<string, number> => Object.fromEntries(sgLinksFor("lynkpos").filter((l) => l.other === "lynkrewards").map((l) => [l.id, SALES.length] as [string, number])
   .concat(sgLinksFor("lynkhr").filter((l) => l.other === "lynkattend").map((l) => [l.id, PM_PEOPLE.length] as [string, number])));
-const usd = (cents: number): string => new Intl.NumberFormat(S.lang, { style: "currency", currency: "USD", maximumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100);
+const usd = (cents: number): string => C.money(cents, "USD");
 const sgLook = (): SgLook => ({ t, icon, online: S.online, sample: true, name: (f) => DATA.sgFamilies[f]?.name ?? f,
   price: (f) => { const c = DATA.sgFamilies[f]?.from_cents; return c ? t("cx_from", { price: usd(c) }) : null; } });
 function sgHome(): string {

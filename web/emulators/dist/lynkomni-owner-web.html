@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-kVJEM45ezB96oU2WCELchBTtzRWBXwBEyETkE95oW7Y=' 'sha256-IQB5sD4dn9EWRUvv3IFc/2ZxWGx91LP4dMyRbWAVLMo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-eh61o8U+/0SUsQGDHUWqB2Sgtur7G2x34xhfE4MquQg=' 'sha256-IQB5sD4dn9EWRUvv3IFc/2ZxWGx91LP4dMyRbWAVLMo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -10056,7 +10056,7 @@ const SG = new SuggestHost(Math.floor(now / 86_400_000), MINE_ON(), "business");
 function MINE_ON() { return ["lynkpos", "lynkstock", "lynkchat", "lynkacc", "lynkinv", "lynkcrm", "lynkstat", "lynkhr", "lynkproject", "lynkfiles", "lynksurvey"]; }
 const sgCounts = () => Object.fromEntries(sgLinksFor("lynkpos").filter((l) => l.other === "lynkrewards").map((l) => [l.id, SALES.length])
     .concat(sgLinksFor("lynkhr").filter((l) => l.other === "lynkattend").map((l) => [l.id, PM_PEOPLE.length])));
-const usd = (cents) => new Intl.NumberFormat(S.lang, { style: "currency", currency: "USD", maximumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100);
+const usd = (cents) => C.money(cents, "USD");
 const sgLook = () => ({ t, icon, online: S.online, sample: true, name: (f) => DATA.sgFamilies[f]?.name ?? f,
     price: (f) => { const c = DATA.sgFamilies[f]?.from_cents; return c ? t("cx_from", { price: usd(c) }) : null; } });
 function sgHome() {
