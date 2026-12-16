@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "48ad12e35d7675d65f0449147ca6afb013b79042e5e872f430254d43d9a95973",
+ "source_sha256": "7d85b711a8789fe19d8a844ed3e9617829b560f40760498ce27c9018f674d9e5",
  "texts": {
   "active_sessions": "செயலில் உள்ள அமர்வுகள்",
   "add_passkey": "கடவுச்சாவியைச் சேர்க்கவும்",
@@ -188,6 +188,7 @@
   "page_attendance": "என் விவரங்கள் (வருகை)",
   "page_billing": "சந்தாக்களும் கட்டணமும்",
   "page_businesses": "வணிகங்களும் அமைப்புகளும்",
+  "page_buyers": "நீங்கள் பொருள் வழங்கும் நிறுவனங்கள்",
   "page_collect": "பெறும் குறியீடு",
   "page_invoices": "உங்கள் விநியோகஸ்தர்களிடமிருந்து",
   "page_memberships": "உறுப்பினர் சேர்க்கைகள்",

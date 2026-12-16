@@ -157,12 +157,18 @@ _SCRIPT_WORD = {"arabic": "ARABIC", "hebrew": "HEBREW", "devanagari": "DEVANAGAR
                 "han-simplified": "CJK UNIFIED", "han-traditional": "CJK UNIFIED", "japanese": ("CJK UNIFIED", "HIRAGANA", "KATAKANA"), "korean": "HANGUL"}
 
 
+_OTHER_THAN_LATIN = ("CYRILLIC", "GREEK", "ARABIC", "HEBREW", "CJK", "HIRAGANA", "KATAKANA", "HANGUL", "DEVANAGARI", "BENGALI", "TAMIL", "THAI", "ETHIOPIC")
+
+
 def in_own_script(text, lang):
-    """True when a text is written in its language's script (always true for Latin-script languages)."""
+    """True when a text is written in its language's script (a Latin-script text has no letters of another script)."""
     import unicodedata
     with open(os.path.join(ROOT, "design", "fonts", "scripts.v1.json"), encoding="utf-8") as f:
-        word = _SCRIPT_WORD.get(json.load(f)["languages"][lang]["script"])
+        script = json.load(f)["languages"][lang]["script"]
+    word = _SCRIPT_WORD.get(script)
     rest, _ = protect(text)                                                              # a text of only names, placeholders and numbers has nothing to write in any script
+    if script in ("latin", "vietnamese"):   # a Latin-script language never carries letters of another script (a half-converted Serbian Latin word, v0.192.0)
+        return not any(c.isalpha() and unicodedata.name(c, "").startswith(_OTHER_THAN_LATIN) for c in rest)
     if not word or not any(c.isalpha() for c in re.sub(r"⟦\d+⟧", "", rest)):
         return True
     return any(unicodedata.name(c, "").startswith(word) for c in text)   # str.startswith accepts a tuple of words

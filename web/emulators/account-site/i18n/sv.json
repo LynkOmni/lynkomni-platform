@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "48ad12e35d7675d65f0449147ca6afb013b79042e5e872f430254d43d9a95973",
+ "source_sha256": "7d85b711a8789fe19d8a844ed3e9617829b560f40760498ce27c9018f674d9e5",
  "texts": {
   "active_sessions": "Aktiva sessioner",
   "add_passkey": "Lägg till en passnyckel",
@@ -188,6 +188,7 @@
   "page_attendance": "Mina uppgifter (närvaro)",
   "page_billing": "Abonnemang och fakturering",
   "page_businesses": "Företag och organisationer",
+  "page_buyers": "Företag du levererar till",
   "page_collect": "Upphämtningskod",
   "page_invoices": "Från dina leverantörer",
   "page_memberships": "Medlemskap",

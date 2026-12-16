@@ -846,7 +846,7 @@
    ],
    "step": 7,
    "text": "Supplier portal, registration, due diligence, certificates and periodic revalidation",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "PRC-002",
@@ -2480,8 +2480,8 @@
    "proves": [
     "PRC-001"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_stk01b.test.ts; project doc claude/lynkomni-stk01b-test.md"
   },
   {
    "id": "HR-01",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "48ad12e35d7675d65f0449147ca6afb013b79042e5e872f430254d43d9a95973",
+ "source_sha256": "7d85b711a8789fe19d8a844ed3e9617829b560f40760498ce27c9018f674d9e5",
  "texts": {
   "active_sessions": "אַקטיווע סעסיעס",
   "add_passkey": "צולייגן אַ פּאַסשליסל",
@@ -188,6 +188,7 @@
   "page_attendance": "מײַנע פּרטים (אַנוועזנהייט)",
   "page_billing": "אַבאָנעמענטן און רעכענונגען",
   "page_businesses": "געשעפֿטן און אָרגאַניזאַציעס",
+  "page_buyers": "פֿירמעס וואָס איר באַליפֿערט",
   "page_collect": "אָפּנעם־קאָד",
   "page_invoices": "פֿון אײַערע סאַפּלײַערס",
   "page_memberships": "מיטגלידערשאַפֿטן",

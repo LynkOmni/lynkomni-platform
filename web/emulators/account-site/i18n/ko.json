@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "48ad12e35d7675d65f0449147ca6afb013b79042e5e872f430254d43d9a95973",
+ "source_sha256": "7d85b711a8789fe19d8a844ed3e9617829b560f40760498ce27c9018f674d9e5",
  "texts": {
   "active_sessions": "활성 세션",
   "add_passkey": "패스키 추가",
@@ -188,6 +188,7 @@
   "page_attendance": "내 정보(출석)",
   "page_billing": "구독 및 결제",
   "page_businesses": "비즈니스 및 조직",
+  "page_buyers": "납품하는 회사",
   "page_collect": "수령 코드",
   "page_invoices": "공급업체에서",
   "page_memberships": "멤버십",

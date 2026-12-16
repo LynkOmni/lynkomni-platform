@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "48ad12e35d7675d65f0449147ca6afb013b79042e5e872f430254d43d9a95973",
+ "source_sha256": "7d85b711a8789fe19d8a844ed3e9617829b560f40760498ce27c9018f674d9e5",
  "texts": {
   "active_sessions": "使用中的工作階段",
   "add_passkey": "新增密碼金鑰",
@@ -188,6 +188,7 @@
   "page_attendance": "我的資料（考勤）",
   "page_billing": "訂閱與帳單",
   "page_businesses": "企業與組織",
+  "page_buyers": "您供貨的公司",
   "page_collect": "取件碼",
   "page_invoices": "來自您的供應商",
   "page_memberships": "會員資格",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "48ad12e35d7675d65f0449147ca6afb013b79042e5e872f430254d43d9a95973",
+ "source_sha256": "7d85b711a8789fe19d8a844ed3e9617829b560f40760498ce27c9018f674d9e5",
  "texts": {
   "active_sessions": "Aktive Sitzungen",
   "add_passkey": "Passkey hinzufügen",
@@ -188,6 +188,7 @@
   "page_attendance": "Meine Angaben (Anwesenheit)",
   "page_billing": "Abonnements und Abrechnung",
   "page_businesses": "Unternehmen und Organisationen",
+  "page_buyers": "Unternehmen, die Sie beliefern",
   "page_collect": "Collect Pass",
   "page_invoices": "Von Ihren Lieferanten",
   "page_memberships": "Mitgliedschaften",

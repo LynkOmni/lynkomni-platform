@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "48ad12e35d7675d65f0449147ca6afb013b79042e5e872f430254d43d9a95973",
+ "source_sha256": "7d85b711a8789fe19d8a844ed3e9617829b560f40760498ce27c9018f674d9e5",
  "texts": {
   "active_sessions": "Активни сесии",
   "add_passkey": "Добавяне на ключ за достъп",
@@ -188,6 +188,7 @@
   "page_attendance": "Моите данни (присъствие)",
   "page_billing": "Абонаменти и плащания",
   "page_businesses": "Бизнеси и организации",
+  "page_buyers": "Фирми, на които доставяте",
   "page_collect": "Код за получаване",
   "page_invoices": "От вашите доставчици",
   "page_memberships": "Членства",

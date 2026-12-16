@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "48ad12e35d7675d65f0449147ca6afb013b79042e5e872f430254d43d9a95973",
+ "source_sha256": "7d85b711a8789fe19d8a844ed3e9617829b560f40760498ce27c9018f674d9e5",
  "texts": {
   "active_sessions": "Активные сеансы",
   "add_passkey": "Добавить ключ доступа",
@@ -188,6 +188,7 @@
   "page_attendance": "Мои данные (посещаемость)",
   "page_billing": "Подписки и оплата",
   "page_businesses": "Бизнесы и организации",
+  "page_buyers": "Компании, которым вы поставляете",
   "page_collect": "Код получения",
   "page_invoices": "От ваших поставщиков",
   "page_memberships": "Членства",

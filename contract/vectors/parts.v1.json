@@ -13539,6 +13539,7 @@
    "up": "/",
    "siblings": [
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -13583,6 +13584,52 @@
    "up": "/",
    "siblings": [
     "/billing",
+    "/buyers",
+    "/invoices",
+    "/memberships",
+    "/notifications",
+    "/orders",
+    "/payments",
+    "/payslips",
+    "/privacy",
+    "/profile",
+    "/recover",
+    "/security",
+    "/sign-in",
+    "/sign-up",
+    "/start",
+    "/storefront",
+    "/support",
+    "/transactions",
+    "/wallet",
+    "/trips",
+    "/collect",
+    "/messages",
+    "/assist",
+    "/attendance",
+    "/tickets",
+    "/answers",
+    "/panel",
+    "/permissions",
+    "/votes",
+    "/documents",
+    "/work",
+    "/school",
+    "/home",
+    "/bets"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/buyers",
+   "trail": [
+    "/",
+    "/buyers"
+   ],
+   "up": "/",
+   "siblings": [
+    "/billing",
+    "/businesses",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -13628,6 +13675,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/memberships",
     "/notifications",
     "/orders",
@@ -13672,6 +13720,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/notifications",
     "/orders",
@@ -13716,6 +13765,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/orders",
@@ -13760,6 +13810,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -13815,6 +13866,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -13859,6 +13911,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -13903,6 +13956,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -13947,6 +14001,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -13991,6 +14046,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -14035,6 +14091,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -14079,6 +14136,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -14123,6 +14181,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -14167,6 +14226,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -14222,6 +14282,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -14266,6 +14327,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -14310,6 +14372,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -14354,6 +14417,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -14398,6 +14462,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -14442,6 +14507,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -14486,6 +14552,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -14530,6 +14597,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -14574,6 +14642,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -14618,6 +14687,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -14662,6 +14732,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -14706,6 +14777,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -14750,6 +14822,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -14794,6 +14867,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -14838,6 +14912,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -14882,6 +14957,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -14926,6 +15002,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -14970,6 +15047,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",
@@ -15014,6 +15092,7 @@
    "siblings": [
     "/billing",
     "/businesses",
+    "/buyers",
     "/invoices",
     "/memberships",
     "/notifications",

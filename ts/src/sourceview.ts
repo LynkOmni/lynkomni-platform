@@ -31,6 +31,8 @@ export class SourceView {
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private m = (n: number): string => scEsc(this.c.money(n));
   private get E(): LiveSourcing { this.S.sups = this.c.sups(); return this.S; }
+  /** The engine with LynkAcc's supplier list joined, for the supplier portal (ts/src/supplierview.ts). */
+  get engine(): LiveSourcing { return this.E; }
   takeJump(): string | null { const j = this.jump; this.jump = null; return j; }
 
   // ---- parts -----------------------------------------------------------------------------------------------------------------

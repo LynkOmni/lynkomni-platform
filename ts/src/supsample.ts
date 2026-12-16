@@ -1,0 +1,31 @@
+/** The sample a person's own account shows on its supplier portal page (account.lynkomni.com/buyers) until the cloud sends theirs:
+ *  made by the real supplier portal engine (ts/src/supportal.ts) over LynkStock's real sourcing engine, never typed by hand.
+ *  `node tools/supplier_sample.mjs` writes ts/src/supsample.generated.ts from it after the TypeScript build, and
+ *  ts/test/supsample.test.ts fails while the two differ. Sample companies and figures, labelled Sample on the page. */
+import { LiveSourcing, SandboxScreening } from "./sourcelive.js";
+import { LiveSupplierPortal } from "./supportal.js";
+import type { SuView } from "./supportal.js";
+
+export function suSample(): { today: string; role: "supplier_admin"; view: SuView } {
+  const clock = { day: "2026-11-02" }, today = (): string => clock.day;
+  const S = new LiveSourcing(today); S.people = [{ id: "u-owner", role: "owner" }, { id: "u-buyer", role: "manager" }, { id: "u-staff", role: "staff" }]; S.screening = new SandboxScreening();
+  const IBAN = "GB33 BUKB 2020 1555 5555 55", co = (name: string, tax: string) => ({ name, legal_name: `${name} Ltd`, tax_id: tax, country: "GB", currency: "USD", terms: 30, bank: { iban: IBAN, holder: `${name} Ltd` }, categories: ["packaging"] });
+  const P = new LiveSupplierPortal(S);
+  const me = P.signUp("acct-sample", co("Lakeside Packaging", "GB1000071")).id!, reg = P.supplierOf(me)!;
+  for (const id of [P.sendEvidence(me, reg, "tax_registration", "LODOC-2001-0001-1002").id!, P.sendEvidence(me, reg, "bank_letter", "LODOC-2001-0001-2000").id!,
+    P.sendCertificate(me, reg, { kind: "quality", number: "ISO-9001-2041", expires: "2026-12-20" }, "LODOC-2001-0001-3008").id!]) P.decide("u-buyer", id, true);
+  P.sendEvidence(me, reg, "insurance", "LODOC-2001-0001-4006");
+  S.register(co("Northgate Supplies", "GB1000081"), "u-staff"); S.tick("Northgate Supplies", "tax_registration", "LODOC-3001", "u-staff"); S.tick("Northgate Supplies", "bank_letter", "LODOC-3002", "u-staff");
+  for (const r of [reg, "Northgate Supplies"]) { S.screen(r); S.screeningAnswer(S.reg(r)!.screeningTicket!, "clear"); }
+  S.approve(reg, "u-owner"); S.approve("Northgate Supplies", "u-buyer");
+  // An RFQ won earlier, with its agreement and a release order to confirm; an RFQ open now with the sample's sealed bid.
+  const e1 = S.createEvent({ title: "Boxes 2027", kind: "rfq", lines: [{ sku: "BOX-40", qty: 2_000_000, unit: "each" }], closes: "2026-11-10", priceWeight: 10000, criteria: [] }, "u-staff").id!;
+  S.invite(e1, reg); S.invite(e1, "Northgate Supplies"); S.publish(e1, "u-staff"); P.bid(me, reg, e1, [85]); S.bid(e1, "Northgate Supplies", [{ price: 90 }]);
+  clock.day = "2026-11-11"; S.open(e1, "u-staff", "u-buyer"); S.recommend(e1, reg, "u-staff"); S.award(e1, "u-buyer", { kind: "framework", from: "2026-11-12", to: "2027-11-11", cap: 500_000 });
+  clock.day = "2026-11-15"; const ag = S.events[0]!.agreement!; const r1 = S.release(ag, [{ sku: "BOX-40", qty: 1_000_000 }], "2026-11-25", "u-staff").id!;
+  P.confirmRelease(me, reg, r1, "2026-11-24"); S.receiveRelease(r1, "2026-11-24", 990_000, 10_000);
+  clock.day = "2026-12-01"; S.release(ag, [{ sku: "BOX-40", qty: 500_000 }], "2026-12-10", "u-staff");
+  const e2 = S.createEvent({ title: "Tape 2027", kind: "rfq", lines: [{ sku: "TAPE-50", qty: 300_000, unit: "roll" }, { sku: "WRAP-1", qty: 50_000, unit: "roll" }], closes: "2026-12-12", priceWeight: 7000, criteria: [{ key: "delivery", weight: 3000 }] }, "u-staff").id!;
+  S.invite(e2, reg); S.invite(e2, "Northgate Supplies"); S.publish(e2, "u-staff"); P.bid(me, reg, e2, [210, 1_450], "Delivery in 5 days");
+  return { today: clock.day, role: "supplier_admin", view: P.view(me, reg) as SuView };
+}
