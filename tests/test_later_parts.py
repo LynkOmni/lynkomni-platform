@@ -27,7 +27,7 @@ class LaterParts(unittest.TestCase):
     def test_the_built_pages_run_the_later_part_after_the_first_screen(self):
         for app in APPS:
             html = read("web", "emulators", "dist", f"lynkomni-{app}.html")
-            scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+            scripts = re.findall(r"<script\b[^>]*>(.*?)</script\b[^>]*>", html, re.S | re.I)   # tags in any case, any attributes
             first = next(s for s in scripts if s.startswith("const DATA"))
             later = next((s for s in scripts if "globalThis.__lynkLateRun = " in s), None)
             self.assertIsNotNone(later, f"{app}: no later part")
