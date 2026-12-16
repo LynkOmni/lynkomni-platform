@@ -1590,7 +1590,7 @@ function shvPlans(): string {
   return plansLimitsHtml(rows, shvLook());
 }
 // ---- LynkAcc, LynkInv, LynkCRM and LynkStat in the Business app (section 4 row 66.10): the same office pages as the browser, drawn by ts/src/officeview.ts ----
-const OF_HUB: Record<string, OfficeService> = { books: "lynkacc", invoicing: "lynkinv", customers: "lynkcrm", reports: "lynkstat" };
+const OF_HUB: Record<string, OfficeService> = { books: "lynkacc", invoicing: "lynkinv", customers: "lynkcrm", reports: "lynkstat", contact_centre: "lynkchat" };
 // the office views are made from the later part the first time they are used (ts/src/later.ts): the first screen never waits for them
 const OV: OfficeView = madeLater<OfficeView>((): OfficeView => new (late<typeof OfficeView>("OfficeView"))({ projects: (page, title) => WV.port.door(page, title), portfolio: () => WV.port.P, t, money, icon, chip, nav: NAV, role: "owner", user: "u-owner", today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, country: () => S.country, online: () => online() }));
 let OFP = "";                                       // the office page open inside its hub
@@ -1607,7 +1607,8 @@ const WV: WorkView = madeLater<WorkView>((): WorkView => new (late<typeof WorkVi
 let WKP = "";                                       // the page open inside its hub
 const WK_IDS = new Set(Object.values(WORK_PAGES).flatMap((ps) => ps.map((p) => p.id)));
 const wkCurrent = (svc: WorkService): string => (WORK_PAGES[svc].some((p) => p.id === WKP) ? WKP : WORK_PAGES[svc][0]!.id);
-const itemLabel = (i: string): string => WK_IDS.has(i) ? t(`wk_page_${i}`) : t(PEOPLE_ITEM[i] ?? "it_" + i);
+const OF_IDS = new Set(Object.values(OFFICE_PAGES).flatMap((ps) => ps.map((p) => p.id)));
+const itemLabel = (i: string): string => WK_IDS.has(i) ? t(`wk_page_${i}`) : OF_IDS.has(i) ? t(`of_page_${i}`) : t(PEOPLE_ITEM[i] ?? "it_" + i);
 function workHub(id: string, svc: WorkService): string {
   const cur = wkCurrent(svc);
   const menu = `<div class="pk-chips of-pages" role="group" aria-label="${esc(t("it_" + id))}">${WORK_PAGES[svc].map((p) => `<button class="pk-chip" data-act="page:${esc(p.id)}" aria-pressed="${p.id === cur}">${esc(t(`wk_page_${p.id}`))}</button>`).join("")}</div>`;
@@ -1630,7 +1631,7 @@ function hubBody(id: string): string {
   let extra = "";
   switch (id) {
     case "daily_close": extra = `<p class="sub">${esc(t("daily_close_help"))}</p><button class="primary inline" data-act="closeday">${esc(t("close_day"))}</button>`; break;
-    case "reports": case "invoicing": case "customers": case "books": extra = officeHub(id, OF_HUB[id]!); break;
+    case "reports": case "invoicing": case "customers": case "books": case "contact_centre": extra = officeHub(id, OF_HUB[id]!); break;
     case "people": case "projects": case "documents": extra = workHub(id, WK_HUB[id]!); break;
     case "assistant": extra = `<label class="field"><span>${esc(t("it_ask"))}</span><input id="askIn" data-in="ask" value="${esc(S.ask)}" autocomplete="off" placeholder="${esc(t("hint_ask"))}" aria-label="${esc(t("it_ask"))}"></label><button class="ghost inline" data-act="ask">${esc(t("send"))}</button>
       ${S.answer ? laSalesAnswer() : ""}<p class="sub">${esc(t("assist_never"))}</p>${laPreview()}${m3Assistant()}${laControls()}`; break;
@@ -1658,7 +1659,7 @@ function hubBody(id: string): string {
   if (id === "settings") extra += m3Settings();
   if (id === "settings") extra += `<button class="rowbtn card" data-item="brand_link" data-act="view:brand">${avatarHtml({ name: shop(), src: BS.logo?.src ?? null, size: "s", shape: "square", label: t("bd_title") })}<span class="main"><span class="nm">${esc(t("bd_title"))}</span><span class="sub">${esc(t("bd_link_sub"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`;
   if (id === "settings") extra += `<button class="rowbtn card" data-item="driver_link" data-act="view:driver">${icon("ui-settings", "prod")}<span class="main"><span class="nm">LynkDriver</span><span class="sub">${esc(driverLine())}</span></span>${icon("ui-chevron-right", "ic fwd")}</button><button class="rowbtn card" data-item="storefront_plans_link" data-act="hub:plans_billing">${icon("ui-cart", "prod")}<span class="main"><span class="nm">${esc(t("sf_plan"))}</span><span class="sub">${esc(sfPlanLine())}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`;
-  const act = (i: string): string => AT_HOME[i] ? `hub:${AT_HOME[i]}` : QU_HOME[i] ? `hub:${QU_HOME[i]}` : SV_HOME[i] ? `hub:${SV_HOME[i]}` : id === "settings" ? `setting:${i}` : WK_IDS.has(i) ? `page:${i}` : i === "statement_match" ? "matchstatement" : i === "wipe" ? "" : "";
+  const act = (i: string): string => AT_HOME[i] ? `hub:${AT_HOME[i]}` : QU_HOME[i] ? `hub:${QU_HOME[i]}` : SV_HOME[i] ? `hub:${SV_HOME[i]}` : id === "settings" ? `setting:${i}` : WK_IDS.has(i) || OF_IDS.has(i) ? `page:${i}` : i === "statement_match" ? "matchstatement" : i === "wipe" ? "" : "";
   return `${topBar(t("it_" + id), back)}<div class="body">${webNote()}${rows(reg.items, act)}${extra}${flash()}</div>`;
 }
 function usernameNote(): string {

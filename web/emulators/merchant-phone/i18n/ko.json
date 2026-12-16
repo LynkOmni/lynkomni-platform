@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "3212921da3c3995721e1581d799153179ea9aa60d052741c707980fac1119e05",
+ "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
  "texts": {
   "account": "계정",
   "active": "활성",
@@ -248,6 +248,7 @@
   "it_commissions": "수수료",
   "it_confirmed": "확인됨",
   "it_connected_apps": "연결된 앱",
+  "it_contact_centre": "고객 센터",
   "it_coupons": "쿠폰",
   "it_credit_notes": "대변표",
   "it_customers": "고객",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "3212921da3c3995721e1581d799153179ea9aa60d052741c707980fac1119e05",
+ "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
  "texts": {
   "account": "Konto",
   "active": "Aktywne",
@@ -248,6 +248,7 @@
   "it_commissions": "Prowizje",
   "it_confirmed": "Potwierdzone",
   "it_connected_apps": "Połączone aplikacje",
+  "it_contact_centre": "Centrum kontaktu",
   "it_coupons": "Kupony",
   "it_credit_notes": "Faktury korygujące",
   "it_customers": "Klienci",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "3212921da3c3995721e1581d799153179ea9aa60d052741c707980fac1119e05",
+ "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
  "texts": {
   "account": "Akaunti",
   "active": "Inatumika",
@@ -248,6 +248,7 @@
   "it_commissions": "Kamisheni",
   "it_confirmed": "Imethibitishwa",
   "it_connected_apps": "Programu zilizounganishwa",
+  "it_contact_centre": "Kituo cha mawasiliano",
   "it_coupons": "Kuponi",
   "it_credit_notes": "Hati za mkopo",
   "it_customers": "Wateja",

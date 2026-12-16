@@ -355,7 +355,9 @@
    "service": "chats",
    "family": "lynkchat",
    "overview": "chats",
-   "lists": [],
+   "lists": [
+    "contact_centre"
+   ],
    "reports": null,
    "automations": "automations",
    "emulators": null,

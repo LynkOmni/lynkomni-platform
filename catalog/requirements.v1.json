@@ -2546,8 +2546,8 @@
    "proves": [
     "ENG-001"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_cht01.test.ts; project doc claude/lynkomni-cht01-test.md"
   },
   {
    "id": "SRV-01",

@@ -2,6 +2,11 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.190.0 (2026-12-16)
+- LynkChat's contact centre (enterprise step 7a, Johnny's CHT-01), proven first on its own and then with LynkCRM: one status for every channel with your team's own statuses and going away by itself after 10 quiet minutes; how many conversations each person carries per channel; queues by channel, language, tag and priority with a fallback group, shared out to whoever has most free room or by taking turns, soonest reply due first; required and optional skills that relax after 5 minutes; live chats offered and passed on when not accepted in a minute; handing over with a note; saved replies in the customer's language that also set the state; and the live board. No two people ever answer the same customer message: a second answer waits while someone else is on it, when it is someone else's conversation, or when an answer came since the writer looked. Service levels for the first reply, the next reply, regular updates and solving, counted in business minutes with holidays, stopped while waiting on the customer, carried on after a reopen. Five new LynkChat pages (Live board, Team inbox, People and status, Queues, Service levels) at app.lynkomni.com/chat and in the Business app's Contact centre, 122 words in all 51 languages.
+- Beat the leader: LynkChat's leader and every gap are recorded with sources (catalog/leaders.v1.json, status building): 12 gaps built here, 6 still to build in LynkChat's home section (side threads, customer presence, the call console, LynkAssist in the inbox, the contact centre's API and automations, answering offline).
+- Business calendars are one shared part (ts/src/bizcal.ts): LynkChat's and LynkCRM's clocks agree to the minute.
+
 ## v0.189.4 (2026-12-16)
 - Beat the leader now says it in so many words: every service is compared and proven as a standalone service, used on its own with no other LynkOmni product, and again joined with the others. Standalone comes first in what every gap must cover (catalog/leaders.v1.json), and tests/test_leaders.py keeps it first.
 

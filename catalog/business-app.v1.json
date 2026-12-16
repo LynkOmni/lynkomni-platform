@@ -844,6 +844,18 @@
    "path": "/files"
   },
   {
+   "id": "contact_centre",
+   "blueprint": "74",
+   "service_section": 7,
+   "items": [
+    "cht_inbox",
+    "cht_people",
+    "cht_queues",
+    "cht_levels"
+   ],
+   "path": "/chat"
+  },
+  {
    "id": "branches_devices",
    "blueprint": "41 E, 44 C",
    "items": [

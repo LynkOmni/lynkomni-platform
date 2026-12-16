@@ -52,15 +52,34 @@ class ServiceRegister(unittest.TestCase):
     def test_every_word_exists(self):
         for p in PAGES:
             self.assertIn(f"of_page_{p}", OFFICE)
-        for f in ("serviceview.ts",):
+        for f in ("serviceview.ts", "ccview.ts"):
             text = open(os.path.join(SRC, f), encoding="utf-8").read()
-            for k in set(re.findall(r'"(sd_[a-z0-9_]+)"', text)):
+            for k in set(re.findall(r'"((?:sd|cc)_[a-z0-9_]+)"', text)):
                 self.assertIn(k, OFFICE, k)
+        for p in ("cht_board", "cht_inbox", "cht_people", "cht_queues", "cht_levels"):
+            self.assertIn(f"of_page_{p}", OFFICE)
+        for fam, items in (("cc_state_", REG["contact_centre"]["conversation_states"]), ("cc_status_", REG["contact_centre"]["statuses"]), ("cc_role_", ["agent", "lead", "observer"]),
+                           ("cc_metric_", REG["contact_centre"]["metrics"]), ("cc_mode_", REG["contact_centre"]["assignment"])):
+            for i in items:
+                self.assertIn(fam + i, OFFICE, fam + i)
 
     def test_engines_stand_alone(self):
         money = {"acclive", "invlive", "revlive", "portlive", "saleslive", "aplive", "paylive", "comlive", "successlive", "crmlive"}
         self.assertFalse(imports("servicelive.ts") & (money | {"inboxlive"}), "the inbox is handed in, never brought in")
         self.assertFalse(imports("inboxlive.ts") & (money | {"servicelive"}))
+        # LynkChat works on its own (Beat the leader, standalone first): its engine brings in only its register and the shared calendar
+        self.assertEqual(imports("inboxlive.ts", True), {"service.generated", "bizcal"})
+        self.assertEqual(imports("ccview.ts"), {"inboxlive", "service.generated", "errorbox"})
+
+    def test_contact_centre_rules(self):
+        cc = REG["contact_centre"]
+        self.assertIn("no two people ever answer the same message", cc["rule"])
+        self.assertIn("never a customer's value", cc["rule"])
+        self.assertEqual(set(cc["capacity"]), set(REG["channels"]))
+        for m, states in cc["metrics"].items():
+            self.assertNotIn("pending", states, m)
+            self.assertNotIn("solved", states, m)
+        self.assertIn("conversation_service_levels", REG["ownership"]["lynkchat"])
 
 
 if __name__ == "__main__":

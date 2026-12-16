@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "3212921da3c3995721e1581d799153179ea9aa60d052741c707980fac1119e05",
+ "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
  "texts": {
   "account": "Konti",
   "active": "Irakora",
@@ -248,6 +248,7 @@
   "it_commissions": "Komisiyo",
   "it_confirmed": "Byemejwe",
   "it_connected_apps": "Porogaramu zihujwe",
+  "it_contact_centre": "Ikigo cy'itumanaho",
   "it_coupons": "Kupo",
   "it_credit_notes": "Inyandiko z'inguzanyo",
   "it_customers": "Abakiriya",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "3212921da3c3995721e1581d799153179ea9aa60d052741c707980fac1119e05",
+ "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
  "texts": {
   "account": "Account",
   "active": "Aktibo",
@@ -248,6 +248,7 @@
   "it_commissions": "Mga komisyon",
   "it_confirmed": "Kumpirmado",
   "it_connected_apps": "Mga konektadong app",
+  "it_contact_centre": "Contact center",
   "it_coupons": "Mga kupon",
   "it_credit_notes": "Mga credit note",
   "it_customers": "Mga customer",

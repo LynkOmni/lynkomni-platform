@@ -441,6 +441,9 @@
   },
   "brand_settings": {
    "template": "settings"
+  },
+  "contact_centre": {
+   "template": "list"
   }
  },
  "places": {

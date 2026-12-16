@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "3212921da3c3995721e1581d799153179ea9aa60d052741c707980fac1119e05",
+ "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
  "texts": {
   "account": "حساب",
   "active": "فعال",
@@ -248,6 +248,7 @@
   "it_commissions": "کمیسیون‌ها",
   "it_confirmed": "تأیید شد",
   "it_connected_apps": "برنامه‌های متصل",
+  "it_contact_centre": "مرکز تماس",
   "it_coupons": "کوپن‌ها",
   "it_credit_notes": "یادداشت‌های بستانکاری",
   "it_customers": "مشتریان",
