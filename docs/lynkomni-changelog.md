@@ -2,6 +2,11 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.189.3 (2026-12-16)
+- Version tags never go missing unseen: after every change to the change log, the version-tag workflow checks that every version in it has its tag, and fails by name if one has none.
+- An old version can be tagged by hand: GitHub refuses the workflow's own key a tag on an old commit whose workflow files differ from today's (by a push and by a release alike, tried 16 December), so the workflow then uses the owner's key TAG_TOKEN (this repository only, Contents and Workflows) when it is there. The five early versions v0.9.6 to v0.10.0 are tagged with it.
+- Owner rule: nothing is left unattended unless the owner decides so; before a piece is called done, every claim in its change-log lines is checked against what actually landed.
+
 ## v0.189.2 (2026-12-16)
 - Beat the leader, the owner's hard rule: every one of LynkOmni's 55 services (37 product families with the two bundles, 3 payment engines and 15 platform services) must surpass the global leader in its field, proved by 20 difficult real-life tasks Johnny completes. catalog/leaders.v1.json lists each with its leader, sources, gaps, tasks and state (all start as to find, with the 81 Johnny task links already made); tests/test_leaders.py keeps every new service in it and lets an entry pass only on 20 passed tasks with reports, and the rule joins the rules for all services.
 

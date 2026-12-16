@@ -17,6 +17,7 @@ jobs:
       - uses: actions/checkout@v7
         with: {fetch-depth: 0}
       - name: create the tags for every change-log version this change added
+        env: {TAG_TOKEN: "${{ secrets.TAG_TOKEN }}"}
         run: |
           # every version heading in the change log now that has no tag yet and was not in the change log before this push
           # (a merge that finishes two pieces tags both on its commit; older untagged versions are never tagged here by guess)
@@ -24,7 +25,14 @@ jobs:
             v="${{ inputs.version }}"; c="${{ inputs.commit }}"
             grep -q "^## $v " docs/lynkomni-changelog.md || { echo "$v is not in the change log"; exit 1; }
             git rev-parse -q --verify "refs/tags/$v" >/dev/null && { echo "$v already tagged"; exit 0; }
-            git tag "$v" "${c:-$GITHUB_SHA}"; git push origin "$v"; echo "tagged $v"; exit 0
+            c="${c:-$GITHUB_SHA}"
+            git tag "$v" "$c"
+            if git push origin "$v"; then echo "tagged $v"; exit 0; fi
+            # GitHub refuses the workflow's own key a tag on an old commit whose workflow files differ from today's, by any
+            # route; the owner's key TAG_TOKEN (this repository only: Contents and Workflows, read and write) is used then
+            test -n "$TAG_TOKEN" || { echo "::error::GitHub refused tag $v on an old commit; add the TAG_TOKEN secret (provider ledger user action tag-token) and run this again"; exit 1; }
+            git -c http.https://github.com/.extraheader= push "https://x-access-token:${TAG_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$v"
+            echo "tagged $v with the owner's key"; exit 0
           fi
           before="${{ github.event.before }}"
           now=$(grep -oE '^## v[0-9]+\.[0-9]+\.[0-9]+' docs/lynkomni-changelog.md | cut -c4-)
@@ -41,6 +49,21 @@ jobs:
             git push origin "$v"
             echo "tagged $v"
           done
+      - name: every version in the change log has its tag
+        if: ${{ inputs.version == '' }}
+        run: |
+          # nothing is left untagged without anyone seeing it: a version in the change log with no tag fails this run by name,
+          # with how to tag it (run this workflow by hand with the version and its commit)
+          git fetch -q --tags origin
+          missing=""
+          for v in $(grep -oE '^## v[0-9]+\.[0-9]+\.[0-9]+' docs/lynkomni-changelog.md | cut -c4-); do
+            git rev-parse -q --verify "refs/tags/$v" >/dev/null || missing="$missing $v"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::versions in the change log with no tag:$missing. Run this workflow by hand with each version and its commit."
+            exit 1
+          fi
+          echo "every change-log version has its tag"
       - name: publish a GitHub release for every recent tagged version that has none
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |

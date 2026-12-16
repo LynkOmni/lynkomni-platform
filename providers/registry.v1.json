@@ -4222,6 +4222,15 @@
    "when": "after the pull request for v0.182.0 is merged",
    "status": "done",
    "done_on": "2026-12-10"
+  },
+  {
+   "id": "tag-token",
+   "what": "Make one GitHub key for the tag workflow and store it as a secret. 1) github.com, your picture, Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token. Name: LynkOmni tags. Expiration: 90 days. Resource owner: LynkOmni. Repository access: Only select repositories, lynkomni-platform. Permissions, Repository: Contents Read and write, Workflows Read and write. Generate, then copy the key (it shows once). 2) github.com/LynkOmni/lynkomni-platform, Settings, Secrets and variables, Actions, New repository secret. Name: TAG_TOKEN. Secret: paste the key. Add secret. Then tell Claude.",
+   "why": "GitHub refuses the workflow's own key any tag on an old commit whose workflow files differ from today's (a push and a release both refused, 16 December 2026); only a key with the Workflows right can tag v0.9.6 to v0.10.0 and any later old version that needs it.",
+   "when": "now",
+   "status": "done",
+   "then": "Claude runs the version-tag workflow for v0.9.6, v0.9.7, v0.9.8, v0.9.9 and v0.10.0, checks every change-log version has its tag, merges pull request lynkomni-old-tags, and marks this done. The key expires by itself; a new one is needed only if an old version must be tagged again.",
+   "done_note": "The owner made the key and stored TAG_TOKEN on 16 December 2026 (this repository only; Contents and Workflows read and write; expires 16 March 2027). The version-tag workflow then tagged v0.9.6, v0.9.7, v0.9.8, v0.9.9 and v0.10.0 on their commits; every change-log version now has its tag."
   }
  ],
  "reminder": {
