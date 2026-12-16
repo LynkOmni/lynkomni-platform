@@ -1,8 +1,9 @@
 {
  "version": 1,
  "agreed": "2026-12-16",
- "rule": "Owner, 2026-12-16 (hard rule): every LynkOmni product, engine, bundle and platform service surpasses the world's leading product in its field. For each one: find today's global leader and record its public features with sources; compare LynkOmni feature by feature; build every gap; set 20 difficult, real-life, enterprise-level tasks across industries and sizes; Johnny runs them and the entry passes only when all 20 succeed, each with a written report and every expected figure worked by hand beside it. All possible improvements found along the way are built in the same change where needed.",
+ "rule": "Owner, 2026-12-16 (hard rule): every LynkOmni product, engine, bundle and platform service surpasses the world's leading product in its field. For each one: find today's global leader and record its public features with sources; compare LynkOmni feature by feature; build every gap; set 20 difficult, real-life, enterprise-level tasks across industries and sizes; Johnny runs them and the entry passes only when all 20 succeed, each with a written report and every expected figure worked by hand beside it. All possible improvements found along the way are built in the same change where needed. Each service is compared and proven as a standalone service, used on its own, and again joined with the others.",
  "must_cover": [
+  "standalone: the service works fully on its own, with no other LynkOmni product needed, and joins the others through the one engine, many doors rule when they are there",
   "interconnectivity: links and journeys in catalog/connections.v1.json",
   "automation: catalog/automations.v1.json and LynkAssist through its registers",
   "internal side (workspace) and external side (Storefront)",
