@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "eba9196287811d28ecae340c67ded0d466ec3e7ca4036782112cea1b3e97711c",
+ "source_sha256": "48ad12e35d7675d65f0449147ca6afb013b79042e5e872f430254d43d9a95973",
  "texts": {
   "active_sessions": "Aktywne sesje",
   "add_passkey": "Dodaj klucz dostępu",
@@ -189,6 +189,7 @@
   "page_billing": "Subskrypcje i płatności",
   "page_businesses": "Firmy i organizacje",
   "page_collect": "Collect Pass",
+  "page_invoices": "Od Twoich dostawców",
   "page_memberships": "Członkostwa",
   "page_messages": "Wiadomości",
   "page_notifications": "Powiadomienia",

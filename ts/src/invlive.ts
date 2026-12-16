@@ -57,6 +57,8 @@ export function ivNextMonth(d: string): string {
 }
 const ivWhole = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n);
 const OPEN = ["issued", "viewed", "part_paid", "overdue", "disputed"];
+/** The states in which an invoice is still open (the customer portal reads them). */
+export const IV_OPEN: readonly string[] = OPEN;
 
 export class LiveInvoices {
   customers: IvCustomer[] = []; invoices: Invoice[] = []; receipts: Receipt[] = []; refunds: Refund[] = []; writeOffs: WriteOff[] = [];
@@ -451,6 +453,11 @@ export class LiveInvoices {
   /** Ageing of what is open, in one currency, on a day (register buckets). */
   ageing(cur: string, day = this.today()): Record<string, number> {
     const items = this.invoices.filter((i) => i.kind === "invoice" && i.currency === cur && OPEN.includes(i.state) && this.open(i) > 0).map((i) => ({ id: i.no!, outstanding: this.open(i), due: this.dueFor(i) }));
+    return ageing(IR, items, day).totals;
+  }
+  /** The same buckets for one customer only (the customer portal and the customer's record). */
+  ageingFor(customer: string, cur: string, day = this.today()): Record<string, number> {
+    const items = this.invoices.filter((i) => i.kind === "invoice" && i.customer === customer && i.currency === cur && OPEN.includes(i.state) && this.open(i) > 0).map((i) => ({ id: i.no!, outstanding: this.open(i), due: this.dueFor(i) }));
     return ageing(IR, items, day).totals;
   }
   /** A statement of account: every invoice, credit note, confirmed payment and refund in one currency, with the running balance. */

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "eba9196287811d28ecae340c67ded0d466ec3e7ca4036782112cea1b3e97711c",
+ "source_sha256": "48ad12e35d7675d65f0449147ca6afb013b79042e5e872f430254d43d9a95973",
  "texts": {
   "active_sessions": "সক্রিয় সেশন",
   "add_passkey": "পাসকি যোগ করুন",
@@ -189,6 +189,7 @@
   "page_billing": "সাবস্ক্রিপশন ও বিল",
   "page_businesses": "ব্যবসা ও প্রতিষ্ঠান",
   "page_collect": "সংগ্রহ কোড",
+  "page_invoices": "আপনার সরবরাহকারীদের থেকে",
   "page_memberships": "সদস্যপদ",
   "page_messages": "বার্তা",
   "page_notifications": "বিজ্ঞপ্তি",
