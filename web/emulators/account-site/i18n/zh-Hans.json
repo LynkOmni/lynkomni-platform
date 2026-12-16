@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "eba9196287811d28ecae340c67ded0d466ec3e7ca4036782112cea1b3e97711c",
+ "source_sha256": "48ad12e35d7675d65f0449147ca6afb013b79042e5e872f430254d43d9a95973",
  "texts": {
   "active_sessions": "活动会话",
   "add_passkey": "添加通行密钥",
@@ -189,6 +189,7 @@
   "page_billing": "订阅与账单",
   "page_businesses": "企业与组织",
   "page_collect": "取件码",
+  "page_invoices": "来自您的供应商",
   "page_memberships": "会员资格",
   "page_messages": "消息",
   "page_notifications": "通知",

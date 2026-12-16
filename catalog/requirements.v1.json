@@ -945,7 +945,7 @@
    ],
    "step": 7,
    "text": "Customer portal for orders, documents and invoices",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "PLN-001",
@@ -2076,8 +2076,8 @@
    "proves": [
     "SD-004"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_erp03b.test.ts; project doc claude/lynkomni-erp03b-test.md"
   },
   {
    "id": "ERP-04",

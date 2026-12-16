@@ -75,9 +75,129 @@
    "name": "LynkInv",
    "kind": "product",
    "home_section": "4",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "HighRadius Order-to-Cash with EIPP Cloud and its Self-Serve Buyer Portal (a Leader in the Gartner Magic Quadrant for Invoice-to-Cash Applications three years in a row, 2022 to 2024)",
+   "sources": [
+    "https://www.businesswire.com/news/home/20240510668572/en/5648118/HighRadius-Named-2024-Gartner%C2%AE-Magic-Quadrant%E2%84%A2-Leader-for-the-Third-Time-in-a-Row",
+    "https://www.highradius.com/software/order-to-cash/eipp/self-serve-buyer-portal/",
+    "https://highradius.com/?p=160176",
+    "https://www.highradius.com/demo-experience-eipp-cloud/",
+    "https://cloud5.highradius.com/RRDMSProject/help/global/Content/Best Practices/Electronic Invoicing.htm",
+    "https://highradius.com/?p=202137"
+   ],
+   "gaps": [
+    {
+     "id": "view_download",
+     "leader": "View, email and download invoices and statements on demand",
+     "lynkomni": "Invoices, credit notes and a running statement, each downloadable; every view and download logged",
+     "built": true,
+     "where": "ts/src/portallive.ts view, statement, download (v0.191.0)"
+    },
+    {
+     "id": "pay_methods",
+     "leader": "Several electronic payment methods, reconciled in the ERP",
+     "lynkomni": "Card, bank transfer and mobile money; counted only on the provider's confirmation and posted once to LynkAcc through LynkInv",
+     "built": true,
+     "where": "portallive.ts pay; invlive.ts receive, confirmReceipt"
+    },
+    {
+     "id": "partial_bulk",
+     "leader": "On-account, invoice-level, partial and bulk payments; partial payments need a reason",
+     "lynkomni": "Several invoices in full at once or one invoice in part, never more than is open; the payment names its invoices, so remittance is never lost",
+     "built": true,
+     "where": "portallive.ts pay"
+    },
+    {
+     "id": "disputes",
+     "leader": "Raise disputes with reasons and attachments; supplier accepts or rejects",
+     "lynkomni": "Six reasons and a note; reminders stop; staff settle with a credit note or turn down with a reason; the amount is held in LynkAcc meanwhile",
+     "built": true,
+     "where": "portallive.ts dispute, settle; invlive.ts dispute"
+    },
+    {
+     "id": "installments",
+     "leader": "Pay in instalments, scheduled payments",
+     "lynkomni": "Ask for a plan of 2 to 12 parts, which starts only once the business approves it; a promise to pay by a date",
+     "built": true,
+     "where": "portallive.ts askPlan, decidePlan, promise"
+    },
+    {
+     "id": "hierarchy",
+     "leader": "Parent and child buyers with selective access",
+     "lynkomni": "One person may see several companies, each by its own invitation and role, never any other",
+     "built": true,
+     "where": "portallive.ts invite, companies, may"
+    },
+    {
+     "id": "roles_onboarding",
+     "leader": "Onboarding by email invites, self-registration or single sign-on with two-step authentication",
+     "lynkomni": "Invitations that end after 7 days, accepted only by the same LynkOmni account (with its own protections); buyer admins invite within their companies; three roles; nobody changes their own",
+     "built": true,
+     "where": "portallive.ts invite, join, setRole"
+    },
+    {
+     "id": "audit",
+     "leader": "Not documented",
+     "lynkomni": "Every check is logged, refusals included, and shown to the business",
+     "built": true,
+     "where": "portallive.ts may, log"
+    },
+    {
+     "id": "orders_quotes",
+     "leader": "Not in the buyer portal (invoices, statements and payments only)",
+     "lynkomni": "Quotes (accept or turn down, drafts never shown), sales orders and deliveries in the same portal, frozen from LynkInv and LiveSales",
+     "built": true,
+     "where": "portallive.ts view, answerQuote"
+    },
+    {
+     "id": "self_registration_sso",
+     "leader": "Self-registration and company single sign-on",
+     "lynkomni": "Invitation only for now",
+     "built": false,
+     "where": "ERP-03B follow-up: section 7"
+    },
+    {
+     "id": "autopay",
+     "leader": "Auto-pay at a scheduled frequency",
+     "lynkomni": "Not built; a customer's capped standing instruction held by the licensed provider (automation rule) is the way",
+     "built": false,
+     "where": "step 9 with the payment engine"
+    },
+    {
+     "id": "guest_pay_links",
+     "leader": "Custom-branded guest payment pages and pay links in reminder emails",
+     "lynkomni": "LynkCheckout pay links exist; they are not yet joined to the portal and its branding",
+     "built": false,
+     "where": "step 9 with the payment engine"
+    },
+    {
+     "id": "remittance_upload",
+     "leader": "Upload remittances, claims and tax exemption certificates; AI email remittance capture",
+     "lynkomni": "Not built",
+     "built": false,
+     "where": "step 11 with LynkFiles intake"
+    },
+    {
+     "id": "ap_portal_invoicing",
+     "leader": "Invoice delivery into 100+ customer AP and government portals",
+     "lynkomni": "Not built; e-invoices are task INV-01B",
+     "built": false,
+     "where": "step 11 (INV-01B)"
+    },
+    {
+     "id": "branding",
+     "leader": "Merchant-branded portal",
+     "lynkomni": "The business look of catalog/branding.v1.json is not yet applied to the portal",
+     "built": false,
+     "where": "section 7"
+    },
+    {
+     "id": "surcharge",
+     "leader": "Surcharges and level III card data",
+     "lynkomni": "Not built; needs the payment partner and each country's law",
+     "built": false,
+     "where": "step 9 with the payment engine"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [
     "CRM-04",
@@ -88,7 +208,10 @@
     "INV-01",
     "INV-01B"
    ],
-   "status": "to_find"
+   "status": "building",
+   "compared": "2026-12-16",
+   "standalone": "ts/test/johnny_erp03b.test.ts: the first three tests use LynkInv alone (ts/src/portallive.ts on ts/src/invlive.ts, no other LynkOmni product)",
+   "joined": "ts/test/johnny_erp03b.test.ts: the fourth test joins LiveSales quotes and orders and LynkAcc's books"
   },
   {
    "id": "lynkcrm",

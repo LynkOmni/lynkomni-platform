@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "eba9196287811d28ecae340c67ded0d466ec3e7ca4036782112cea1b3e97711c",
+ "source_sha256": "48ad12e35d7675d65f0449147ca6afb013b79042e5e872f430254d43d9a95973",
  "texts": {
   "active_sessions": "Izikhathi ezisebenzayo",
   "add_passkey": "Engeza ukhiye wokungena",
@@ -189,6 +189,7 @@
   "page_billing": "Okubhaliselwe nokukhokha",
   "page_businesses": "Amabhizinisi nezinhlangano",
   "page_collect": "Collect Pass",
+  "page_invoices": "Kusuka kubahlinzeki bakho",
   "page_memberships": "Ubulungu",
   "page_messages": "Imilayezo",
   "page_notifications": "Izaziso",

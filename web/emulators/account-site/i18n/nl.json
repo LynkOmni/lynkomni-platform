@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "eba9196287811d28ecae340c67ded0d466ec3e7ca4036782112cea1b3e97711c",
+ "source_sha256": "48ad12e35d7675d65f0449147ca6afb013b79042e5e872f430254d43d9a95973",
  "texts": {
   "active_sessions": "Actieve sessies",
   "add_passkey": "Toegangssleutel toevoegen",
@@ -189,6 +189,7 @@
   "page_billing": "Abonnementen en facturering",
   "page_businesses": "Bedrijven en organisaties",
   "page_collect": "Collect Pass",
+  "page_invoices": "Van uw leveranciers",
   "page_memberships": "Lidmaatschappen",
   "page_messages": "Berichten",
   "page_notifications": "Meldingen",

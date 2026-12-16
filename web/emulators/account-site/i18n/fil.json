@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "eba9196287811d28ecae340c67ded0d466ec3e7ca4036782112cea1b3e97711c",
+ "source_sha256": "48ad12e35d7675d65f0449147ca6afb013b79042e5e872f430254d43d9a95973",
  "texts": {
   "active_sessions": "Mga aktibong session",
   "add_passkey": "Magdagdag ng passkey",
@@ -189,6 +189,7 @@
   "page_billing": "Mga subscription at singil",
   "page_businesses": "Mga negosyo at organisasyon",
   "page_collect": "Collect Pass",
+  "page_invoices": "Mula sa iyong mga supplier",
   "page_memberships": "Mga membership",
   "page_messages": "Mga mensahe",
   "page_notifications": "Mga abiso",
