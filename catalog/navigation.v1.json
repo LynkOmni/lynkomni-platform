@@ -447,7 +447,8 @@
     "survey_surveys",
     "survey_tasks",
     "survey_panel",
-    "survey_devices"
+    "survey_devices",
+    "feedback_programme"
    ],
    "reports": "survey_results",
    "automations": "automations",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
+ "source_sha256": "f003f2c907578721cb75002d6f085665a6ce7438d44b6f63932f050c915ed326",
  "texts": {
   "account": "অ্যাকাউন্ট",
   "active": "সক্রিয়",
@@ -264,6 +264,7 @@
   "it_expenses": "খরচ",
   "it_export": "রপ্তানি",
   "it_failed": "ব্যর্থ",
+  "it_feedback_programme": "গ্রাহক মতামত কর্মসূচি",
   "it_fees": "ফি",
   "it_figures_visible": "প্রতিটি সংখ্যা দেখায় তা কোথা থেকে এসেছে",
   "it_financing": "অর্থায়ন",

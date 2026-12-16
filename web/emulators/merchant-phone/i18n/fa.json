@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
+ "source_sha256": "f003f2c907578721cb75002d6f085665a6ce7438d44b6f63932f050c915ed326",
  "texts": {
   "account": "حساب",
   "active": "فعال",
@@ -264,6 +264,7 @@
   "it_expenses": "هزینه‌ها",
   "it_export": "خروجی",
   "it_failed": "ناموفق",
+  "it_feedback_programme": "برنامه بازخورد مشتریان",
   "it_fees": "هزینه‌ها",
   "it_figures_visible": "هر عدد نشان می‌دهد از کجا آمده",
   "it_financing": "تأمین مالی",

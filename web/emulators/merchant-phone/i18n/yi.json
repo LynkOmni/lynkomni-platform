@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
+ "source_sha256": "f003f2c907578721cb75002d6f085665a6ce7438d44b6f63932f050c915ed326",
  "texts": {
   "account": "חשבון",
   "active": "אַקטיוו",
@@ -264,6 +264,7 @@
   "it_expenses": "הוצאות",
   "it_export": "עקספּאָרטירן",
   "it_failed": "דורכגעפֿאַלן",
+  "it_feedback_programme": "קונים־מיינונגען פּראָגראַם",
   "it_fees": "אָפּצאָלן",
   "it_figures_visible": "יעדער צאָל ווײַזט פֿון וואַנען ער קומט",
   "it_financing": "פֿינאַנצירונג",

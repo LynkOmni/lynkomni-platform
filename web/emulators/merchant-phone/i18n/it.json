@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
+ "source_sha256": "f003f2c907578721cb75002d6f085665a6ce7438d44b6f63932f050c915ed326",
  "texts": {
   "account": "Account",
   "active": "Attivo",
@@ -264,6 +264,7 @@
   "it_expenses": "Spese",
   "it_export": "Esporta",
   "it_failed": "Non riuscito",
+  "it_feedback_programme": "Programma di feedback dei clienti",
   "it_fees": "Tariffe",
   "it_figures_visible": "Ogni cifra mostra da dove viene",
   "it_financing": "Finanziamento",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
+ "source_sha256": "f003f2c907578721cb75002d6f085665a6ce7438d44b6f63932f050c915ed326",
  "texts": {
   "account": "アカウント",
   "active": "有効",
@@ -264,6 +264,7 @@
   "it_expenses": "経費",
   "it_export": "エクスポート",
   "it_failed": "失敗",
+  "it_feedback_programme": "顧客フィードバックプログラム",
   "it_fees": "手数料",
   "it_figures_visible": "すべての数字に出どころを表示",
   "it_financing": "資金調達",

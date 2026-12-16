@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
+ "source_sha256": "f003f2c907578721cb75002d6f085665a6ce7438d44b6f63932f050c915ed326",
  "texts": {
   "account": "Обліковий запис",
   "active": "Активний",
@@ -264,6 +264,7 @@
   "it_expenses": "Витрати",
   "it_export": "Експорт",
   "it_failed": "Не вдалося",
+  "it_feedback_programme": "Програма відгуків клієнтів",
   "it_fees": "Збори",
   "it_figures_visible": "Кожна цифра показує, звідки вона",
   "it_financing": "Фінансування",

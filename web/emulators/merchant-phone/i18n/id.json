@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
+ "source_sha256": "f003f2c907578721cb75002d6f085665a6ce7438d44b6f63932f050c915ed326",
  "texts": {
   "account": "Akun",
   "active": "Aktif",
@@ -264,6 +264,7 @@
   "it_expenses": "Pengeluaran",
   "it_export": "Ekspor",
   "it_failed": "Gagal",
+  "it_feedback_programme": "Program masukan pelanggan",
   "it_fees": "Biaya",
   "it_figures_visible": "Setiap angka menunjukkan asalnya",
   "it_financing": "Pembiayaan",

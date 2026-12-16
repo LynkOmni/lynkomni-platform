@@ -2562,8 +2562,8 @@
    "proves": [
     "SVC-005"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_srv01.test.ts; project doc claude/lynkomni-srv01-test.md"
   },
   {
    "id": "FIL-01",

@@ -757,15 +757,117 @@
    "name": "LynkSurvey",
    "kind": "product",
    "home_section": "4",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Qualtrics XM for Customer Experience (a Leader in the Gartner Magic Quadrant for Voice of the Customer Platforms 2025, placed highest for Ability to Execute and furthest for Completeness of Vision; Medallia is also a Leader)",
+   "sources": [
+    "https://www.qualtrics.com/articles/news/qualtrics-named-a-leader-in-2025-gartner-magic-quadrant-for-voice-of-the-customer-platforms-for-the-fourth-consecutive-time/",
+    "https://www.cxtoday.com/voice-of-the-customer/gartner-magic-quadrant-for-voice-of-the-customer-voc-platforms-2025-the-rundown/",
+    "https://www.medallia.com/press-release/medallia-named-a-leader-in-the-2025-gartner-magic-quadrant-for-voice-of-the-customer-platforms-report/",
+    "https://www.qualtrics.com/au/customer-experience/closed-loop-followup/",
+    "https://www.qualtrics.com/support/vocalize/common-use-cases-voc/closing-the-loop/?parent=p001220",
+    "https://www.qualtrics.com/en-gb/experience-management/customer/closed-loop-cx/"
+   ],
+   "gaps": [
+    {
+     "id": "languages",
+     "leader": "Surveys translated into many languages",
+     "lynkomni": "Every question written by the business in every language it offers; launch refused while any text is missing or a {placeholder} differs from the first language; the customer gets their own language or the survey's first",
+     "built": true,
+     "where": "ts/src/feedlive.ts write, missing, submit, langFor (v0.194.0)"
+    },
+    {
+     "id": "approval",
+     "leader": "Survey review before publishing",
+     "lynkomni": "A survey goes live only when someone other than its builder approves it; a live survey's words never change",
+     "built": true,
+     "where": "feedlive.ts approve, sendBack"
+    },
+    {
+     "id": "contact_rules",
+     "leader": "Contact frequency rules in the directory",
+     "lynkomni": "Across the whole programme: at most max_in_window asks in window_days, never within rest_days, and Don't ask me again at once; every skipped customer counted by reason",
+     "built": true,
+     "where": "feedlive.ts mayAsk, invite, optOut"
+    },
+    {
+     "id": "hierarchy",
+     "leader": "Organisational hierarchies with role-based dashboards",
+     "lynkomni": "Results add up from branch to the whole organisation; each viewer sees only their own part; every look is logged, refusals included",
+     "built": true,
+     "where": "feedlive.ts below, scopeOf, results, log"
+    },
+    {
+     "id": "thresholds",
+     "leader": "Minimum response thresholds on dashboards",
+     "lynkomni": "Below 5 answers hidden at every level and by language, and a second part hidden so the hidden one cannot be worked out by subtraction; comments only from 5 answers up",
+     "built": true,
+     "where": "feedlive.ts fbSuppress, results"
+    },
+    {
+     "id": "statistics",
+     "leader": "Statistical significance on change",
+     "lynkomni": "Every result with its margin at 95% confidence, worked in whole numbers up to one square root; a change is called real only when it is bigger than its margin",
+     "built": true,
+     "where": "feedlive.ts fbMargin, compare"
+    },
+    {
+     "id": "closed_loop",
+     "leader": "Closed-loop ticketing with owners, escalation and CRM integration",
+     "lynkomni": "Every unhappy answer from a customer who agreed gets a follow-up with an owner and due day, passed up when overdue, closed only with an outcome once the customer was told; with LynkCRM it becomes a case on the service desk and closes only after the case is solved; without it LynkSurvey keeps it",
+     "built": true,
+     "where": "feedlive.ts openFollow, tick, closeFollow, fbCasesFor"
+    },
+    {
+     "id": "anonymous",
+     "leader": "Anonymous surveys",
+     "lynkomni": "An anonymous answer carries nobody and its survey never asks to contact; the unhappy answers nobody can be called about are counted by reason, from 5 up",
+     "built": true,
+     "where": "feedlive.ts answer, loop"
+    },
+    {
+     "id": "text_analytics",
+     "leader": "Text iQ topics and sentiment on comments",
+     "lynkomni": "Not built; comments are shown from 5 up without names",
+     "built": false,
+     "where": "LynkSurvey home section with LynkAssist"
+    },
+    {
+     "id": "drivers",
+     "leader": "Driver iQ key driver analysis and predicted churn",
+     "lynkomni": "Not built",
+     "built": false,
+     "where": "LynkSurvey home section with LynkStat"
+    },
+    {
+     "id": "intercepts",
+     "leader": "Website and app intercepts, SMS distribution",
+     "lynkomni": "Not built here; LynkSurvey's own ways (kiosk, POS, basic phone, LynkChat) exist; programme invitations by message come with the message register",
+     "built": false,
+     "where": "LynkSurvey home section"
+    },
+    {
+     "id": "benchmarks",
+     "leader": "Industry benchmarks",
+     "lynkomni": "Not built; waiting for real data from many businesses (groups below 5 hidden)",
+     "built": false,
+     "where": "later, real data"
+    },
+    {
+     "id": "action_plans",
+     "leader": "Action planning for units",
+     "lynkomni": "Not built; follow-ups are per customer",
+     "built": false,
+     "where": "LynkSurvey home section with LynkProj"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [
     "CRM-08",
     "SRV-01"
    ],
-   "status": "to_find"
+   "status": "building",
+   "compared": "2026-12-16",
+   "standalone": "ts/test/johnny_srv01.test.ts: the first three tests use LynkSurvey's feedback engine alone (no LynkCRM)",
+   "joined": "ts/test/johnny_srv01.test.ts: the fourth test joins LynkCRM's service desk and LynkChat's inbox"
   },
   {
    "id": "lynkexchange",

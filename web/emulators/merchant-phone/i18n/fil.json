@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
+ "source_sha256": "f003f2c907578721cb75002d6f085665a6ce7438d44b6f63932f050c915ed326",
  "texts": {
   "account": "Account",
   "active": "Aktibo",
@@ -264,6 +264,7 @@
   "it_expenses": "Mga gastos",
   "it_export": "Export",
   "it_failed": "Nabigo",
+  "it_feedback_programme": "Programa ng puna ng mga customer",
   "it_fees": "Bayarin",
   "it_figures_visible": "Ipinapakita ng bawat numero kung saan ito galing",
   "it_financing": "Pagpopondo",

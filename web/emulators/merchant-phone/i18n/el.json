@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "50a8f50864d46664709165c8e5088804cc28bf774a25e4994066acfd00f2e444",
+ "source_sha256": "f003f2c907578721cb75002d6f085665a6ce7438d44b6f63932f050c915ed326",
  "texts": {
   "account": "Λογαριασμός",
   "active": "Ενεργό",
@@ -264,6 +264,7 @@
   "it_expenses": "Έξοδα",
   "it_export": "Εξαγωγή",
   "it_failed": "Απέτυχε",
+  "it_feedback_programme": "Πρόγραμμα σχολίων πελατών",
   "it_fees": "Τέλη",
   "it_figures_visible": "Κάθε αριθμός δείχνει από πού προέρχεται",
   "it_financing": "Χρηματοδότηση",

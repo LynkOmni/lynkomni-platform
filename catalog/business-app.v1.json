@@ -844,6 +844,17 @@
    "path": "/files"
   },
   {
+   "id": "feedback_programme",
+   "blueprint": "63, 112 (enterprise step 7, SRV-01)",
+   "service_section": 7,
+   "items": [
+    "fb_surveys",
+    "fb_loop",
+    "fb_results"
+   ],
+   "path": "/survey"
+  },
+  {
    "id": "contact_centre",
    "blueprint": "74",
    "service_section": 7,
