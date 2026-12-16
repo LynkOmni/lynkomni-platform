@@ -20,13 +20,17 @@ class Leaders(unittest.TestCase):
         want = set(billing.SERVICES) | {n["id"] for n in NAMES if n.get("kind") == "service"}
         self.assertEqual(set(ids), want, "a new product, engine or platform service joins catalog/leaders.v1.json in the same change")
 
+    def test_standalone_first(self):
+        self.assertTrue(REG["must_cover"][0].startswith("standalone"))
+        self.assertIn("standalone", REG["rule"])
+
     def test_twenty_tasks_each(self):
         for e in REG["entries"]:
             self.assertEqual(e["tasks_target"], 20, e["id"])
 
     def test_must_cover(self):
         text = " ".join(REG["must_cover"])
-        for word in ("connections", "automations", "internal", "external", "online", "offline", "API"):
+        for word in ("standalone", "connections", "automations", "internal", "external", "online", "offline", "API"):
             self.assertIn(word, text)
 
     def test_states_follow_the_evidence(self):
