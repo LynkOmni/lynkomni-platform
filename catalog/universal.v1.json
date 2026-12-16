@@ -339,6 +339,11 @@
    "id": "beat_the_leader",
    "what": "Every product, engine, bundle and platform service surpasses the global leader in its field: leader and gaps recorded with sources, every gap built with interconnectivity, automation, both sides, online and offline, and 20 difficult real-life tasks passed by Johnny with reports (catalog/leaders.v1.json)",
    "enforced_by": "tests/test_leaders.py"
+  },
+  {
+   "id": "suggest_connected",
+   "what": "While a person uses any service, connected services that make the same task easier are suggested only through catalog/suggest.v1.json: real links, a calm moment, the person's own figures, never on protected or customer screens, capped, with Not now, Never and Why am I seeing this?; standalone use is never limited",
+   "enforced_by": "tests/test_suggest.py"
   }
  ],
  "not_applicable": {

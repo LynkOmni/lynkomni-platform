@@ -3326,6 +3326,44 @@
      "done": {}
     }
    ]
+  },
+  {
+   "id": "113.4",
+   "update": "SUGGESTED CONNECTIONS UPDATE",
+   "blueprint_section": 113,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "Suggested connections for every service already built: the rules (catalog/suggest.v1.json with all 32 improvements, core/suggest.py, ts/src/suggest.ts, the vectors and tests), then the quiet card, the What else works with this? panel, the Works well with step on first open, Remind me later, Send to the owner, the owner control centre and the year in review (ts/src/suggestview.ts, words sg_ in every language), wired into every built service screen and emulator at its calm moments, with LynkAssist's honest answer and the Lite text-only form.",
+     "done": {},
+     "progress": {
+      "5": [
+       "v0.193.0: the rules, the TypeScript port, the shared vectors and the tests (tests/test_suggest.py, ts/test/suggest.test.ts); the rule suggest_connected joins the rules for all services"
+      ]
+     }
+    },
+    {
+     "sections": [
+      "6",
+      "7",
+      "7B",
+      "8",
+      "8B",
+      "9",
+      "9B",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14"
+     ],
+     "part": "Every service built in the section shows its suggested connections through the shared part, from its links in catalog/connections.v1.json, at its calm moments, on every device it runs on.",
+     "done": {},
+     "progress": {}
+    }
+   ]
   }
  ]
 }
