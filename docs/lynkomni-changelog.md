@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.188.5 (2026-12-16)
+- Leftovers before enterprise step 7: the owner's GitHub billing action is marked done in the provider ledger, the showcase lists what section 5 has built up to v0.188.4, and every emulator page, the website and the showcase are republished from the current build.
+
 ## v0.188.4 (2026-12-16)
 - The code scan's last open alert is fixed: the address test now checks a retired host's forward by its whole host name (lynkomni.com or a name ending in .lynkomni.com), never by how the text ends.
 
