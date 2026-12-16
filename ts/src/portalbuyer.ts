@@ -51,10 +51,10 @@ export function ptBuyerHtml(views: readonly PtView[], current: string, L: PtLook
   const orders = v.orders.map((o) => [`<strong>${ptEsc(o.no)}</strong>`, ptEsc(o.day), ptEsc(t(`pt_o_${o.state}`)), ptEsc(v.deliveries.filter((d) => d.order === o.no).map((d) => `${d.no} (${d.day})`).join(", ") || t("pt_not_yet"))]);
   const pays = v.payments.map((x) => [ptEsc(x.day), m(x.amount), ptEsc(t(`pt_way_${x.way}`)), `<strong>${ptEsc(t(`st_${PT_STATE[x.state] ?? "sent"}`))}</strong>`, ptEsc(x.covers.join(", "))]);
   const reqs = v.requests.map((r) => [ptEsc(r.inv), ptEsc(t(`pt_req_${r.kind}`)), ptEsc(r.kind === "dispute" ? t(`pt_reason_${r.reason}`) : t("pt_parts", { n: r.count })), `<strong>${ptEsc(t(`pt_rq_${r.state}`))}</strong>${r.answer ? `<br><span class="note">${ptEsc(r.answer)}</span>` : ""}`]);
-  return `<h2>${ptEsc(v.name)}</h2>${chooser}${sum}
+  return `<div class="of-col"><h2>${ptEsc(v.name)}</h2>${chooser}${sum}
     ${section("pt_invoices", (invRows.length ? table(["pt_col_no", "pt_col_total", "pt_col_open", "pt_col_state", "pt_col_action"], invRows, [1, 2]) : none) + payAll + payForm + disputeForm, "pt_invoices_rule")}
     ${v.quotes.length ? section("pt_quotes", table(["pt_col_no", "pt_col_net", "pt_col_state", "pt_col_action"], quotes, [1])) : ""}
     ${v.orders.length ? section("pt_orders", table(["pt_col_no", "pt_col_day", "pt_col_state", "pt_col_deliveries"], orders)) : ""}
     ${section("pt_payments", pays.length ? table(["pt_col_day", "pt_col_amount", "pt_col_way", "pt_col_state", "pt_col_covers"], pays, [1]) : none, "pt_payments_rule")}
-    ${v.requests.length ? section("pt_requests", table(["pt_col_no", "pt_col_kind", "pt_col_what", "pt_col_state"], reqs)) : ""}`;
+    ${v.requests.length ? section("pt_requests", table(["pt_col_no", "pt_col_kind", "pt_col_what", "pt_col_state"], reqs)) : ""}</div>`;
 }
