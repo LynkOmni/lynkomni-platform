@@ -2,6 +2,11 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.189.2 (2026-12-16)
+- Version tags never go missing unseen: after every change to the change log, the version-tag workflow checks that every version in it has its tag, and fails by name if one has none.
+- An old version can always be tagged by hand: when GitHub refuses to push a tag onto an old commit whose workflow files differ from today's, the workflow has GitHub make the tag from a release on that commit, with the version's change-log lines as notes. The five early versions v0.9.6 to v0.10.0 are tagged this way.
+- Owner rule: nothing is left unattended unless the owner decides so; before a piece is called done, every claim in its change-log lines is checked against what actually landed.
+
 ## v0.189.1 (2026-12-16)
 - Leftover scan after enterprise step 7a: the provider ledger now marks the owner's GitHub billing action done, with every follow-up step it listed (the change log of v0.188.5 said so, but the ledger line itself had not landed). The showcase page is republished at v0.189.0.
 - Five early versions, v0.9.6 to v0.10.0, came before tags were made automatically and still have none; their commits are known (209872b0, f5d5ffe4, fe286cda, 5b8633a5 and 020b6181), but GitHub refuses to let the tag workflow tag them because those commits hold older workflow files, so they wait for the owner, as v0.187.0 did.
