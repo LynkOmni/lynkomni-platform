@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "f003f2c907578721cb75002d6f085665a6ce7438d44b6f63932f050c915ed326",
+ "source_sha256": "ca17c783fb0f5fb745df5411c1a571082e0597232b891cfa5aed8df31bb3fa73",
  "texts": {
   "account": "Account",
   "active": "Actief",
@@ -228,6 +228,7 @@
   "it_accountant_access": "Toegang voor de boekhouder",
   "it_ad_categories": "Advertentiecategorieën",
   "it_agent_earnings": "Agentinkomsten",
+  "it_agents": "AI-agenten",
   "it_approvals": "Goedkeuringen",
   "it_ask": "Stel een vraag",
   "it_assistant": "Assistent",

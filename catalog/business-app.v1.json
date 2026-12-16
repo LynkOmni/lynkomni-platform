@@ -855,6 +855,17 @@
    "path": "/survey"
   },
   {
+   "id": "agents",
+   "blueprint": "75, 112 (enterprise step 7, AST-01)",
+   "service_section": 7,
+   "items": [
+    "ag_runs",
+    "ag_evals",
+    "ag_audit"
+   ],
+   "path": "/assistant"
+  },
+  {
    "id": "contact_centre",
    "blueprint": "74",
    "service_section": 7,

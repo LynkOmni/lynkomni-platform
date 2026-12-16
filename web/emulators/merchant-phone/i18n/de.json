@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "f003f2c907578721cb75002d6f085665a6ce7438d44b6f63932f050c915ed326",
+ "source_sha256": "ca17c783fb0f5fb745df5411c1a571082e0597232b891cfa5aed8df31bb3fa73",
  "texts": {
   "account": "Konto",
   "active": "Aktiv",
@@ -228,6 +228,7 @@
   "it_accountant_access": "Zugang für Buchhaltung",
   "it_ad_categories": "Werbekategorien",
   "it_agent_earnings": "Agenteneinnahmen",
+  "it_agents": "KI-Agenten",
   "it_approvals": "Freigaben",
   "it_ask": "Frage stellen",
   "it_assistant": "Assistent",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "f003f2c907578721cb75002d6f085665a6ce7438d44b6f63932f050c915ed326",
+ "source_sha256": "ca17c783fb0f5fb745df5411c1a571082e0597232b891cfa5aed8df31bb3fa73",
  "texts": {
   "account": "Налог",
   "active": "Активно",
@@ -228,6 +228,7 @@
   "it_accountant_access": "Приступ за рачуновођу",
   "it_ad_categories": "Категорије огласа",
   "it_agent_earnings": "Зарада агента",
+  "it_agents": "ВИ агенти",
   "it_approvals": "Одобрења",
   "it_ask": "Поставите питање",
   "it_assistant": "Асистент",
