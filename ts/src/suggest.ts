@@ -30,7 +30,10 @@ export function sgLinksFor(service: string): { id: string; journey: string | nul
 function cmp(a: SgCard, b: SgCard): number {
   const ka = [a.in_plan ? 0 : 1, -a.value, a.journey ? 0 : 1];
   const kb = [b.in_plan ? 0 : 1, -b.value, b.journey ? 0 : 1];
-  for (let i = 0; i < 3; i++) if (ka[i] !== kb[i]) return ka[i] - kb[i];
+  for (let i = 0; i < 3; i++) {
+    const x = ka[i] ?? 0, y = kb[i] ?? 0;
+    if (x !== y) return x - y;
+  }
   return a.link < b.link ? -1 : a.link > b.link ? 1 : 0;
 }
 
