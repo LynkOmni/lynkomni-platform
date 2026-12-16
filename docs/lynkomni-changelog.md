@@ -2,7 +2,7 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
-## v0.189.2 (2026-12-16)
+## v0.189.3 (2026-12-16)
 - Version tags never go missing unseen: after every change to the change log, the version-tag workflow checks that every version in it has its tag, and fails by name if one has none.
 - An old version can be tagged by hand: GitHub refuses the workflow's own key a tag on an old commit whose workflow files differ from today's (by a push and by a release alike, tried 16 December), so the workflow then uses the owner's key TAG_TOKEN (this repository only, Contents and Workflows) when it is there. The five early versions v0.9.6 to v0.10.0 are tagged with it.
 - Owner rule: nothing is left unattended unless the owner decides so; before a piece is called done, every claim in its change-log lines is checked against what actually landed.
