@@ -63,15 +63,22 @@ function measureTokens(expr: string): MeasureTok[] {
   }
   return out;
 }
-export function measureNames(S: StatsRegister, expr: string): string[] {
+export function measureNames(S: StatsRegister, expr: string): string[] { return formulaNames(S.measures.figures, S.measures.max_terms, expr); }
+/** The figures a formula uses, checked against the figures allowed (a measure of LynkStat's figures, or of a board pack's). */
+export function formulaNames(allowed: readonly string[], maxTerms: number, expr: string): string[] {
   const toks = measureTokens(expr);
   const terms = toks.filter((t) => t[0] === "n" || t[0] === "f").length;
-  if (terms === 0 || terms > S.measures.max_terms) throw new Error("a measure has between 1 and the most terms allowed");
+  if (terms === 0 || terms > maxTerms) throw new Error("a measure has between 1 and the most terms allowed");
   const names = [...new Set(toks.filter((t) => t[0] === "f").map((t) => t[1] as string))].sort();
-  const unknown = names.filter((n) => !S.measures.figures.includes(n));
+  const unknown = names.filter((n) => !allowed.includes(n));
   if (unknown.length) throw new Error("unknown figures: " + unknown.join(", "));
   measureRun(toks, {});
   return names;
+}
+/** A formula's value on given figures by the same rules as an own measure: nothing (null) on division by zero or a result too large. */
+export function formulaValue(allowed: readonly string[], maxTerms: number, expr: string, figures: Record<string, number>): number | null {
+  formulaNames(allowed, maxTerms, expr);
+  return measureRun(measureTokens(expr), figures);
 }
 const MEASURE_SAFE = BigInt(Number.MAX_SAFE_INTEGER); // a result beyond it shows nothing
 function measureRun(toks: MeasureTok[], figures: Record<string, number>): number | null {

@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { reportFigures } from "../src/glreport.js";
 import { LiveBooks, sampleBooks, taxOf } from "../src/acclive.js";
 import type { Line } from "../src/books.js";
 
@@ -262,6 +263,12 @@ test("statements and the year-end close: cash flow, changes in equity, profit in
   assert.equal(L.balance("4000"), 0); assert.equal(L.balance("6000"), 0); assert.equal(L.balance("3100"), 50000);
   assert.equal(L.balance("3050"), 0); assert.equal(L.balance("3000"), 95000);
   assert.equal(L.lock, "2026-12-31");
+  // LynkAcc's own reports leave the year-end close out of the year's profit (it only moves the result into equity): sales 60,000 less
+  // expenses 10,000 = 50,000 for the year, while the balance sheet shows it in retained earnings and no profit on top.
+  const year = { from: "2026-01-01", to: "2026-12-31", compare: "none", ledger: "", account: "" };
+  assert.equal(reportFigures(L, { ...year, report: "profit_and_loss" })!.total, 50000);
+  const bs = reportFigures(L, { ...year, report: "balance_sheet" })!;
+  assert.deepEqual([bs.rows.find((r) => r.key === "profit")?.amount ?? 0, bs.rows.find((r) => r.key === "3100")?.amount], [0, 50000]);
   assert.equal(L.sale({ date: "2026-12-30", net: 1, taxBp: 0, way: "cash", ref: "", by: "u-amina" }).why, "acl_why_locked");
   assert.equal(L.report().balanced, true);
 });

@@ -631,7 +631,8 @@
    "sources": [
     "https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/forward/ba-p/5174132",
     "https://www.gartner.com/en/documents/6576602",
-    "https://cxtoday.com/customer-analytics-intelligence/gartner-magic-quadrant-for-analytics-and-business-intelligence-abi-platforms-2025-the-rundown/"
+    "https://cxtoday.com/customer-analytics-intelligence/gartner-magic-quadrant-for-analytics-and-business-intelligence-abi-platforms-2025-the-rundown/",
+    "https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboards"
    ],
    "gaps": [
     {
@@ -651,16 +652,16 @@
     {
      "id": "self_service_models",
      "leader": "Self-service semantic models and visuals",
-     "lynkomni": "Own measures and what-if exist (catalog/stats.v1.json); a model across every service is not built yet",
-     "built": false,
-     "where": "STA-01, step 9"
+     "lynkomni": "One model of 17 figures across LynkAcc, LynkCRM, LynkHR, the service desk and customer success, each with its definition and source; own measures are formulas of those figures (never code) and travel with each pack",
+     "built": true,
+     "where": "ts/src/boardlive.ts addMeasure and measureValue, ts/src/boardview.ts stat_model (v0.203.0)"
     },
     {
      "id": "natural_language",
      "leader": "Copilot answers questions about reports",
-     "lynkomni": "LynkAssist answers across services (services/assist_connect.py); answering over LynkStat reports is not built yet",
-     "built": false,
-     "where": "STA-01, step 9"
+     "lynkomni": "Questions in the reader's own words are answered only from a pack's figures and measures, with the comparison, the change, the source and whether it was typed or an estimate; a question the pack cannot answer says what the pack holds",
+     "built": true,
+     "where": "ts/src/boardlive.ts ask, ts/src/boardview.ts stat_ask (v0.203.0)"
     },
     {
      "id": "forecast_quota_report",
@@ -668,6 +669,55 @@
      "lynkomni": "Quota, won, attainment, counted commit and pipeline by territory, read from LynkCRM's forecast engine as frozen copies and limited to the territories the reader may see",
      "built": true,
      "where": "ts/src/forecastview.ts stat_forecast, forecastlive.ts statRows (v0.201.0)"
+    },
+    {
+     "id": "source_reconciliation",
+     "leader": "A report shows what its data model holds; whether each figure agrees to the ledger or the CRM is left to the report author",
+     "lynkomni": "Every figure is read from the records and again through the owning service's own report (LynkAcc's profit and loss and balance sheet, LynkCRM's forecast, LynkHR's scope, the service desk's report), shown side by side with any difference, and its parts must add up to it",
+     "built": true,
+     "where": "ts/src/boardlive.ts bdBooksDoor, bdCrmDoor, bdHrDoor, bdServiceDoor, bdSuccessDoor (v0.203.0)"
+    },
+    {
+     "id": "issued_reproducible",
+     "leader": "Published reports refresh in place; a board pack shown last month cannot be shown again as it was",
+     "lynkomni": "A pack is prepared, approved by someone else and issued; an issued pack is frozen with its parameters and the fingerprint of its figures, and running it again shows exactly which figures moved since",
+     "built": true,
+     "where": "ts/src/boardlive.ts issue, reproduce, bdHash (v0.203.0)"
+    },
+    {
+     "id": "small_groups",
+     "leader": "Row-level security limits who sees a report; small groups of people in a breakdown stay visible",
+     "lynkomni": "Any breakdown of people hides every group below 5, and the next smallest too when only one is hidden, so a total never gives a hidden group away",
+     "built": true,
+     "where": "ts/src/boardlive.ts bdHideSmall (v0.203.0)"
+    },
+    {
+     "id": "typed_with_evidence",
+     "leader": "Figures from outside the model are typed into spreadsheets with no trail",
+     "lynkomni": "Where no service is joined, an owner or manager types the figure with its evidence; the pack marks it typed with who and the evidence, and a newer figure keeps the older",
+     "built": true,
+     "where": "ts/src/boardlive.ts typeFigure, ts/src/boardview.ts stat_model (v0.203.0)"
+    },
+    {
+     "id": "board_portal",
+     "leader": "Board members open a shared workspace",
+     "lynkomni": "Board members read issued packs only, never a draft; staff never see a pack; every look is logged, refusals included; the pack goes out as print, PDF, Word, Excel or CSV from the same figures",
+     "built": true,
+     "where": "ts/src/boardlive.ts view, ts/src/boardview.ts docFor (v0.203.0)"
+    },
+    {
+     "id": "scheduled_delivery",
+     "leader": "Subscriptions email reports on a schedule",
+     "lynkomni": "Sending an issued pack to the board on a schedule through the message register is not built yet",
+     "built": false,
+     "where": "LynkStat beat-the-leader work, step 10"
+    },
+    {
+     "id": "visual_authoring",
+     "leader": "Drag-and-drop visuals and custom report layouts",
+     "lynkomni": "Charts of each section's figures over the months of issued packs are not built yet",
+     "built": false,
+     "where": "LynkStat beat-the-leader work, step 10"
     }
    ],
    "tasks_target": 20,
@@ -678,8 +728,8 @@
    ],
    "status": "building",
    "compared": "2026-12-17",
-   "standalone": "ts/test/johnny_erp09.test.ts: the profit and budget figures LynkStat shows come from the controlling engine on LynkAcc's books",
-   "joined": "ts/src/coview.ts stat_controlling reads the same engine LynkAcc uses (one engine, many doors)"
+   "standalone": "ts/test/johnny_erp09.test.ts: the profit and budget figures LynkStat shows come from the controlling engine on LynkAcc's books; ts/test/johnny_sta01.test.ts: a board pack of typed figures with evidence, approval by another person, measures, questions and running it again, with no other LynkOmni service",
+   "joined": "ts/src/coview.ts stat_controlling reads the same engine LynkAcc uses (one engine, many doors); ts/src/boardview.ts reads LynkAcc, LynkCRM's deals, service desk and customer success and LynkHR as doors at the moment of reading (johnny_sta01 tests 2 and 3)"
   },
   {
    "id": "lynkgrow",
