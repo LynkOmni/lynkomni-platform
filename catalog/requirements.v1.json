@@ -14,7 +14,8 @@
   "not_applicable"
  ],
  "shared_homes": [
-  "lynkflow"
+  "lynkflow",
+  "lynkblog"
  ],
  "steps": [
   {
@@ -2824,6 +2825,19 @@
    ],
    "status": "due",
    "report": null
+  },
+  {
+   "id": "BLG-01",
+   "title": "Run LynkOmni's blog for a product launch",
+   "does": "LynkOmni's own staff write a release-notes post in parts with a live price fact and product card, pass every check (typed prices, absolute claims, competitor and retired names and broken links refused), get the editor's and the claims reviewer's approval, schedule it to go out by itself, send it by LynkLetter only to subscribers who chose it and in the weekly digest, take LynkAssist's labelled drafts and answer a reader from the post, correct it with a second editor, archive it with a permanent forward and read the figures with groups under 5 hidden, on LynkBlog alone",
+   "products": [
+    "lynkblog"
+   ],
+   "passes": "Nobody approves their own post; nothing publishes without every approval; prices are live, never typed; LynkLetter reaches only those who chose it and never sends an empty digest; every correction is dated and approved by a second editor; figures under 5 stay hidden; works standalone",
+   "step": 8,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_blg01.test.ts; project doc claude/lynkomni-blg01-test.md"
   }
  ]
 }

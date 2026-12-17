@@ -10,6 +10,7 @@ SHOW = json.load(open(os.path.join(ROOT, "web", "showcase", "showcase.v1.json"),
 LOCKED = {s["n"] for s in SHOW["sections"] if s.get("status") == "locked"}
 EVENTS = set(json.load(open(os.path.join(ROOT, "identity", "events.v1.json"), encoding="utf-8"))["events"])
 EVENTS |= set(json.load(open(os.path.join(ROOT, "merchant", "events.v1.json"), encoding="utf-8"))["events"])
+EVENTS |= set(json.load(open(os.path.join(ROOT, "catalog", "blog.v1.json"), encoding="utf-8"))["events"])   # LynkBlog's own events (staff desk and website)
 from contract.upcast import CURRENT
 _c = json.load(open(os.path.join(ROOT, "contract", f"event-payloads.v{CURRENT}.json"), encoding="utf-8"))   # the current contract version
 EVENTS |= set(_c.get("events") or _c)

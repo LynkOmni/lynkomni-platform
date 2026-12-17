@@ -460,6 +460,19 @@ def _newsletter(p):
     return wrap(p, b, 2)
 
 
+@scene("blog")
+def _blog(p):
+    """LynkBlog: an open page with a heading bar, lines of text and a picture block, a pen writing the last line, and a small
+    globe for every language; no words, faces or people."""
+    page = (rr(86, 40, 148, 160, 10, p.surface) + rr(100, 54, 96, 14, 5, p.accent) + path("M100 82h120M100 94h104M100 106h112", stroke=p.ink2, stroke_width=2.5) +
+            rr(100, 118, 54, 40, 6, p.accent_soft) + path("M104 152l14-14 10 8 12-12 10 18", stroke=p.accent_ink, stroke_width=2.5) +
+            path("M164 124h56M164 136h48M164 148h52M100 172h84", stroke=p.ink2, stroke_width=2.5))
+    pen = path("M236 150l26-26 10 10-26 26-14 4z", p.accent) + line(256, 130, 266, 140, stroke=p.on_accent, stroke_width=2)
+    globe = circ(258, 70, 18, p.surface) + el("ellipse", cx="258", cy="70", rx="7", ry="18", fill="none") + line(240, 70, 276, 70, stroke_width=2)
+    b = page + pen + globe + sparkle(70, 70, 8, p.accent) + sparkle(62, 170, 6, p.accent)
+    return wrap(p, b, 3)
+
+
 @scene("success")
 def _success(p):
     conf = (rr(80, 62, 10, 10, 2, p.accent, stroke="none", transform="rotate(20 85 67)") + circ(246, 70, 5, p.warn_bg, stroke=p.warn, stroke_width=2) +

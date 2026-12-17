@@ -57,6 +57,8 @@ export class Words {
   htmlLang(): string { return this.isTest() ? "en" : this.lang(); }
   /** Whether the app carries this word (the footer's words travel only in apps that show a footer). */
   has = (k: string): boolean => k in this.en;
+  /** A word in English whatever the reader's language (LynkBlog keeps its source text in English and shows the original on request). */
+  english = (k: string): string => this.en[k] ?? k;
   t = (k: string, vars: Record<string, string | number> = {}): string => {
     const en = this.en[k] ?? k, raw = this.isTest() ? pseudo(en) : this.packs[this.lang()]?.texts[k] ?? en;
     return raw.replace(/\{(\w+)\}/g, (m, v: string) => (v in vars ? String(vars[v]) : m));

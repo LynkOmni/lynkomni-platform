@@ -265,6 +265,49 @@
    ],
    "langs": "all",
    "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/blog/{post}",
+   "kind": "company",
+   "title_key": "seo_title_www-blog-post",
+   "description_key": "seo_desc_www-blog-post",
+   "breadcrumb": [
+    "/",
+    "/blog",
+    "/blog/{post}"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "planned"
+  },
+  {
+   "url": "https://lynkomni.com/blog/topics",
+   "kind": "company",
+   "title_key": "seo_title_www-blog-topics",
+   "description_key": "seo_desc_www-blog-topics",
+   "breadcrumb": [
+    "/",
+    "/blog",
+    "/blog/topics"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "planned"
+  },
+  {
+   "url": "https://lynkomni.com/blog/topics/{topic}",
+   "kind": "company",
+   "title_key": "seo_title_www-blog-topics-topic",
+   "description_key": "seo_desc_www-blog-topics-topic",
+   "breadcrumb": [
+    "/",
+    "/blog",
+    "/blog/topics",
+    "/blog/topics/{topic}"
+   ],
+   "langs": "all",
+   "build_section": 5,
    "status": "planned"
   },
   {

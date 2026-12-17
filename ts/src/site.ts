@@ -84,12 +84,12 @@ function periodHtml(L: SiteLook): string {
   const t = L.t, free = 12 - (L.yearlyMonths ?? 10);
   return `<div class="ws-period" role="group" aria-label="${esc(t("ws_billing"))}"><button type="button" class="ws-periodbtn" data-act="site:period:month" aria-pressed="${!L.yearly}">${esc(t("ws_monthly"))}</button><button type="button" class="ws-periodbtn" data-act="site:period:year" aria-pressed="${!!L.yearly}">${esc(t("ws_yearly"))} <span class="ws-saveflag">${esc(t("ws_months_free", { n: free }))}</span></button></div>`;
 }
-const link = (path: string, inner: string, cls = "", label = ""): string => `<a href="${esc(path)}" data-go="${esc(path)}"${cls ? ` class="${cls}"` : ""}${label ? ` aria-label="${esc(label)}"` : ""}>${inner}</a>`;
+export const link = (path: string, inner: string, cls = "", label = ""): string => `<a href="${esc(path)}" data-go="${esc(path)}"${cls ? ` class="${cls}"` : ""}${label ? ` aria-label="${esc(label)}"` : ""}>${inner}</a>`;
 /** A product's own mark from the brand module (the names register says which), never a product name drawn in a picture. */
 const mark = (L: SiteLook, p: SiteProduct, cls = "ws-mark"): string => { const id = iconOf(nameOf(p)); return id ? `<span class="${cls}" aria-hidden="true">${L.icon(id)}</span>` : ""; };
 const plainLine = (L: SiteLook, p: SiteProduct): string => `<span class="ws-plain">${esc(plainOf(nameOf(p), L.t))}</span>`;
 const nameBlock = (L: SiteLook, p: SiteProduct): string => `${mark(L, p)}<span class="ws-nb"><strong>${esc(p.name)}</strong>${plainLine(L, p)}</span>`;
-const reveal = (inner: string, cls = ""): string => `<section class="ws-sec ws-reveal${cls ? ` ${cls}` : ""}"><div class="ws-wrap">${inner}</div></section>`;
+export const reveal = (inner: string, cls = ""): string => `<section class="ws-sec ws-reveal${cls ? ` ${cls}` : ""}"><div class="ws-wrap">${inner}</div></section>`;
 const showSec = (inner: string, cls = ""): string => `<section class="ws-sec ws-show ws-reveal${cls ? ` ${cls}` : ""}"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap">${inner}</div></section>`;
 const notifyOrStart = (L: SiteLook, open: boolean, key: string): string => open ? `${link("/start", esc(L.t("ws_start")), "ws-primary ws-big")}`
   : `<span class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(L.t("ws_coming"))}</span></span>${L.notified.includes(key) ? `<span class="ws-note" role="status">${esc(L.t("ws_notify_done"))}</span>` : `<button type="button" class="ws-ghost ws-big" data-act="site:notify:${esc(key)}">${esc(L.t("ws_notify"))}</button>`}`;
@@ -110,8 +110,8 @@ export function siteHeaderHtml(d: SiteData, L: SiteLook): string {
 /** The label that opens every hero: a soft violet pill with a mark (the LynkOmni emblem, or the product's own mark) and a few
  *  words that say something the headline does not (the meaning of the name, the product's group, a locked company line). Big
  *  enough to read at a glance, never louder than the headline (owner, 29 November 2026). */
-const eyebrow = (art: string, words: string): string => `<p class="ws-eyebrow"><span class="ws-ebmark" aria-hidden="true">${art}</span><span>${esc(words)}</span></p>`;
-function crumbs(L: SiteLook, trail: [string, string][]): string {
+export const eyebrow = (art: string, words: string): string => `<p class="ws-eyebrow"><span class="ws-ebmark" aria-hidden="true">${art}</span><span>${esc(words)}</span></p>`;
+export function crumbs(L: SiteLook, trail: [string, string][]): string {
   return `<nav class="ws-crumbs" aria-label="${esc(L.t("ws_crumbs"))}"><ol>${trail.map(([path, label], i) => `<li>${i === trail.length - 1 ? `<span aria-current="page">${esc(label)}</span>` : link(path, esc(label))}</li>`).join("")}</ol></nav>`;
 }
 

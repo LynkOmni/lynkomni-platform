@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ta",
+ "native": "தமிழ்",
+ "source_sha256": "b9df7e7194faef9be5fd16e0b7dbb4cedf791539928fe372634fd0dcb35b9e5c",
+ "texts": {
+  "role_claims_reviewer": "கூற்றுச் சரிபார்ப்பாளர்",
+  "role_editor": "ஆசிரியர்",
+  "role_publisher": "வெளியீட்டாளர்",
+  "role_support": "உதவி",
+  "role_writer": "எழுத்தாளர்"
+ }
+}

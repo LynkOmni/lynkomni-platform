@@ -1,0 +1,15 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ug",
+ "native": "ئۇيغۇرچە",
+ "source_sha256": "b9df7e7194faef9be5fd16e0b7dbb4cedf791539928fe372634fd0dcb35b9e5c",
+ "texts": {
+  "role_claims_reviewer": "دەۋا تەكشۈرگۈچى",
+  "role_editor": "مۇھەررىر",
+  "role_publisher": "نەشر قىلغۇچى",
+  "role_support": "قوللاش",
+  "role_writer": "ئاپتور"
+ }
+}

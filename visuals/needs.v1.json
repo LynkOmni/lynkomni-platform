@@ -1844,6 +1844,25 @@
     "footer"
    ],
    "budget_kb": 12
+  },
+  {
+   "id": "spot-blog",
+   "kind": "illustration",
+   "scene": "blog",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark",
+    "contrast-light",
+    "contrast-dark"
+   ],
+   "alt": "An open page with a heading, lines of text and a picture, a pen writing and a small globe",
+   "purpose": "LynkBlog: the cover of a post without a product picture, the picture inside a post and the empty and no-results states of the blog",
+   "used_in": [
+    "website",
+    "blog-desk"
+   ],
+   "budget_kb": 12
   }
  ]
 }

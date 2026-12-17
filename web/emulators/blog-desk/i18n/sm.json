@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "b9df7e7194faef9be5fd16e0b7dbb4cedf791539928fe372634fd0dcb35b9e5c",
+ "texts": {
+  "role_claims_reviewer": "Siaki faʻamatalaga",
+  "role_editor": "Faatonu",
+  "role_publisher": "Lomitusi",
+  "role_support": "Fesoasoani",
+  "role_writer": "Tusitala"
+ }
+}

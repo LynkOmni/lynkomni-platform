@@ -1793,13 +1793,91 @@
    "id": "blog",
    "name": "LynkBlog",
    "kind": "platform_service",
-   "home_section": null,
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "home_section": "5",
+   "leader": "WordPress (the most used system for websites and blogs, with WordPress VIP for enterprise editorial teams)",
+   "sources": [
+    "https://w3techs.com/technologies/overview/content_management",
+    "https://wpvip.com/capabilities/",
+    "https://wpvip.com/blog/what-is-wordpress-vip/",
+    "https://seahawkmedia.com/guides/enterprise/content-management-for-enterprise-publishing/"
+   ],
+   "gaps": [
+    {
+     "id": "workflow",
+     "leader": "Draft, pending and published, with more editorial states and approvals through plugins or VIP governance",
+     "lynkomni": "Draft, in review, changes asked, approved, scheduled, published and archived built in; the writer never approves; the editor and the claims reviewer are different people",
+     "built": true,
+     "where": "ts/src/bloglive.ts submit, review (v0.205.0)"
+    },
+    {
+     "id": "live_facts",
+     "leader": "Prices and figures typed into the post",
+     "lynkomni": "Prices, counts and product cards are live blocks read from billing and the registers at reading time; a typed price or figure is refused",
+     "built": true,
+     "where": "bloglive.ts blFactValue, blChecks typed_figures"
+    },
+    {
+     "id": "claims",
+     "leader": "Editorial review by people",
+     "lynkomni": "Absolute claims, competitor names, retired names and broken inside links are refused before review",
+     "built": true,
+     "where": "bloglive.ts blChecks"
+    },
+    {
+     "id": "corrections",
+     "leader": "Revisions history",
+     "lynkomni": "A published post changes only by a dated correction note a second editor approves; readers see every correction",
+     "built": true,
+     "where": "bloglive.ts correct, approveCorrection; blogview.ts corrections"
+    },
+    {
+     "id": "languages",
+     "leader": "Multilingual through plugins and a translation system",
+     "lynkomni": "Every interface language built in, labelled Translated from English with the original one tap away; a language whose checks fail keeps English",
+     "built": true,
+     "where": "bloglive.ts translate; blogview.ts tx"
+    },
+    {
+     "id": "newsletter",
+     "leader": "Email to followers through plugins",
+     "lynkomni": "LynkLetter at once or weekly, by topic, only with consent and a double opt-in, never an empty digest",
+     "built": true,
+     "where": "bloglive.ts letterFor, digest; catalog/automations.v1.json blog-letter-*"
+    },
+    {
+     "id": "assistant",
+     "leader": "AI writing features through plugins and VIP",
+     "lynkomni": "LynkAssist drafts titles, description, summary, outline and social text, labelled and accepted by a person, and answers readers only from the post",
+     "built": true,
+     "where": "bloglive.ts suggest, accept, ask"
+    },
+    {
+     "id": "seo",
+     "leader": "SEO through plugins",
+     "lynkomni": "BlogPosting data, canonical address, sitemap with real dates, RSS, Atom and JSON Feed and IndexNow on publish, from the post itself",
+     "built": true,
+     "where": "bloglive.ts data, sitemap, feeds, indexed"
+    },
+    {
+     "id": "privacy",
+     "leader": "Comments, share buttons and third-party scripts are common",
+     "lynkomni": "No third-party scripts, trackers, share buttons or comments; Copy link, Was this helpful? and Ask about this post instead; figures hide groups under 5",
+     "built": true,
+     "where": "blogview.ts; bloglive.ts figures"
+    },
+    {
+     "id": "offline_app",
+     "leader": "Reading needs the internet",
+     "lynkomni": "Saved posts open offline in the LynkOmni app",
+     "built": false,
+     "where": "build table 114.3, section 7"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "BLG-01"
+   ],
+   "status": "building"
   },
   {
    "id": "market",

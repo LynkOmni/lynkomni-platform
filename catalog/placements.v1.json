@@ -678,6 +678,17 @@
    "section": 4
   },
   {
+   "id": "blog_desk",
+   "kind": "service",
+   "what": "The LynkBlog desk (staff.lynkomni.com/blog): LynkOmni staff write, check, approve and publish LynkBlog posts",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 5
+  },
+  {
    "id": "partner_hub",
    "kind": "service",
    "what": "The Partner Hub (staff.lynkomni.com/partner-hub, partner door partners.lynkomni.com)",

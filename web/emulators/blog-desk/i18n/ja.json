@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ja",
+ "native": "日本語",
+ "source_sha256": "b9df7e7194faef9be5fd16e0b7dbb4cedf791539928fe372634fd0dcb35b9e5c",
+ "texts": {
+  "role_claims_reviewer": "表現チェック担当",
+  "role_editor": "編集者",
+  "role_publisher": "公開担当",
+  "role_support": "サポート",
+  "role_writer": "執筆者"
+ }
+}

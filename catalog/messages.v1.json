@@ -3267,6 +3267,90 @@
    "actions": [
     "this_was_not_me"
    ]
+  },
+  {
+   "id": "blog_new_post",
+   "area": "blog",
+   "trigger": "BlogPostPublished",
+   "audience": "person",
+   "basis": "opt_in",
+   "priority": "low",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "updates@news.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "read_post"
+   ],
+   "build_section": 5,
+   "note": "LynkLetter: a new LynkBlog post, only to subscribers who chose every new post or its topic; one-tap stop"
+  },
+  {
+   "id": "blog_weekly_digest",
+   "area": "blog",
+   "trigger": "BlogDigestReady",
+   "audience": "person",
+   "basis": "opt_in",
+   "priority": "low",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "updates@news.lynkomni.com",
+   "group": "summary",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "read_post"
+   ],
+   "build_section": 5,
+   "note": "LynkLetter: the week's LynkBlog posts, only to those who chose weekly, never sent empty"
+  },
+  {
+   "id": "blog_review_due",
+   "area": "blog",
+   "trigger": "BlogReviewDue",
+   "audience": "staff",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "daily",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [
+    "open_post"
+   ],
+   "build_section": 5,
+   "note": "LynkBlog desk: a post to confirm or correct"
+  },
+  {
+   "id": "blog_check_flagged",
+   "area": "blog",
+   "trigger": "BlogCheckFlagged",
+   "audience": "staff",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "daily",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [
+    "open_post"
+   ],
+   "build_section": 5,
+   "note": "LynkBlog desk: a link, name or fact in a published post needs a person"
   }
  ],
  "system": {

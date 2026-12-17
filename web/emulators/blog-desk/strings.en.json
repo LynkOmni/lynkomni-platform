@@ -1,0 +1,7 @@
+{
+ "role_writer": "Writer",
+ "role_editor": "Editor",
+ "role_claims_reviewer": "Claims reviewer",
+ "role_publisher": "Publisher",
+ "role_support": "Support"
+}

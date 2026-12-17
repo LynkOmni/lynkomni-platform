@@ -1,0 +1,15 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ar",
+ "native": "العربية",
+ "source_sha256": "b9df7e7194faef9be5fd16e0b7dbb4cedf791539928fe372634fd0dcb35b9e5c",
+ "texts": {
+  "role_claims_reviewer": "مراجع الادعاءات",
+  "role_editor": "محرر",
+  "role_publisher": "ناشر",
+  "role_support": "الدعم",
+  "role_writer": "كاتب"
+ }
+}
