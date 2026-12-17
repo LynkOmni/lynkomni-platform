@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "th",
+ "native": "ไทย",
+ "source_sha256": "b9df7e7194faef9be5fd16e0b7dbb4cedf791539928fe372634fd0dcb35b9e5c",
+ "texts": {
+  "role_claims_reviewer": "ผู้ตรวจข้อกล่าวอ้าง",
+  "role_editor": "บรรณาธิการ",
+  "role_publisher": "ผู้เผยแพร่",
+  "role_support": "ฝ่ายสนับสนุน",
+  "role_writer": "ผู้เขียน"
+ }
+}

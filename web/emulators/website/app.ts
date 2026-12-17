@@ -21,9 +21,11 @@ import type { DemoDevice, SiteData, SiteLook } from "../../../ts/src/site.js";
 import { wireSiteMotion } from "../../../ts/src/sitemotion.js";
 import { BrowserTrail, HashWindow, MemoryWindow } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
+import { blogAct, blogFacts, blogFactsFrom, blogInput, blogPageHtml, sampleBlog } from "../../../ts/src/blogview.js";
+import type { BlogPage } from "../../../ts/src/blogview.js";
 
-declare const DATA: Build & { site: SiteData };
-const PAGES = ["/", "/pricing", "/payments", "/pos", "/accounting", "/cards", "/motion", "/motion/land", "/about"] as const;
+declare const DATA: Build & { site: SiteData; blogArt: { light: string; dark: string } };
+const PAGES = ["/", "/pricing", "/payments", "/pos", "/accounting", "/cards", "/motion", "/motion/land", "/blog", "/blog/lynkpos-sells-at-the-counter-and-online-in-one-place", "/blog/topics/run-the-office", "/about"] as const;
 const S: PanelState & { path: string; shown: "computer" | "phone"; menu: boolean; notified: string[]; device: DemoDevice; offline: boolean; trying: boolean; calc: number; group: string; yearly: boolean; cleared: number | null } =
   { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", path: "/", shown: "computer", menu: false, notified: [], device: "phone", offline: false, trying: false, calc: 2, group: "", yearly: false, cleared: null };
 const DEVICES_ORDER: DemoDevice[] = ["phone", "tablet", "computer"];
@@ -44,6 +46,12 @@ const NEWS = { text: "" };
 const look = (): SiteLook => ({ t, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
   logo: brandMark(DATA.brand.places, "web-header", S.dark, "ws-brand", 120), emblem: markFor(DATA.brand.places, "web-showcase", S.dark, 96).svg,
   demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, yearly: S.yearly, yearlyMonths: DATA.site.yearlyMonths, cleared: S.cleared });
+/** LynkBlog (catalog/blog.v1.json): the blog with its two sample posts, published through the engine from the English words, and the
+ *  reader's own choices on its pages. */
+const EN = (k: string): string => W.english(k);
+const BLOGS = sampleBlog(blogFactsFrom(DATA.site), EN);
+const BP: Omit<BlogPage, "L" | "art"> = { site: DATA.site, blog: BLOGS, en: EN, original: false, q: "", asked: null, voted: {}, copied: "", sub: { choice: "weekly", topics: [], done: false, email: "", valid: false, consent: false, tried: false } };
+const blogPage = (): BlogPage => Object.assign(BP, { L: look(), art: S.dark ? DATA.blogArt.dark : DATA.blogArt.light }) as BlogPage;
 /** The address the visitor sees: the main website carries the language as its first step (/fr/pricing); English has none. */
 const address = (): string => addressIn(`${SITE_ORIGIN}${S.path}`, W.htmlLang() === "en" || S.lang.startsWith("xx") ? "en" : S.lang);
 /** The footer changes only with the language, theme and country, so it is drawn once for each and kept (tap budget). */
@@ -57,7 +65,7 @@ function footer(): string {
     (label) => emailFieldHtml({ t }, { id: FOOTER_EMAIL_ID, label, text: NEWS.text }), newsArt(DATA)));
 }
 function facts(): void {
-  const f = pageFacts(DATA.site, S.path, S.lang, t);
+  const f = S.path.startsWith("/blog") ? { ...pageFacts(DATA.site, S.path, S.lang, t), ...blogFacts(blogPage(), S.path) } : pageFacts(DATA.site, S.path, S.lang, t);
   const here = DATA.site.products.find((p) => p.page === S.path);
   $("#facts").innerHTML = `${here?.placeholder ? `<p class="note">${esc(t("ws_placeholder_prices"))}</p>` : ""}<dl><dt>${esc(t("ws_f_title"))}</dt><dd>${esc(f.title)}</dd><dt>${esc(t("ws_f_desc"))}</dt><dd>${esc(f.description)}</dd>
     <dt>${esc(t("ws_f_address"))}</dt><dd><code>${esc(f.canonical)}</code></dd><dt>${esc(t("ws_f_langs"))}</dt><dd>${f.langs}</dd>
@@ -67,7 +75,7 @@ function facts(): void {
 function draw(): void {
   const el = $("#screen"); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   STOP?.();                                                         // the content waits; the header stays
-  const top = `${siteHeaderHtml(DATA.site, look())}<main id="main" class="ws-main" tabindex="-1" data-wait-area data-shape="${shapeOf(S.path)}">${sitePageHtml(DATA.site, look(), S.path)}</main>`;
+  const top = `${siteHeaderHtml(DATA.site, look())}<main id="main" class="ws-main" tabindex="-1" data-wait-area data-shape="${shapeOf(S.path)}">${(S.path.startsWith("/blog") ? blogPageHtml(blogPage(), S.path) : null) ?? sitePageHtml(DATA.site, look(), S.path)}</main>`;
   // The footer stays where it is while only the header and the page change (speed budget: a tap never lays the footer out again);
   // a new language, theme or country draws everything.
   const page = el.querySelector<HTMLElement>(":scope > .ws-page"), live = page?.querySelector<HTMLElement>(":scope > footer.mainfoot"), liveKey = `${S.lang}|${S.dark}|${C.pack().code}`;
@@ -83,7 +91,7 @@ function draw(): void {
       S.device = DEVICES_ORDER[(DEVICES_ORDER.indexOf(S.device) + 1) % DEVICES_ORDER.length] ?? "phone";
       const box = el.querySelector("[data-demo] > .ws-dev"); if (box) box.outerHTML = productDemoHtml(DATA.site, look(), S.path);
     } });
-  wireEmails(el, { t, onEmail: (_id, v) => { NEWS.text = v.text; } });
+  wireEmails(el, { t, onEmail: (id, v) => { if (id === "blEmail") { BP.sub.email = v.text; BP.sub.valid = v.valid; } else NEWS.text = v.text; } });
   wireOutLinks(el, { t: () => t, icon: (id) => DATA.icons[id] ?? "" });   // every link that leaves LynkOmni asks first (EXTERNAL LINKS)
   const win = $("#win"); win.dataset["device"] = S.shown; win.setAttribute("data-turn", S.shown === "phone" ? (S.turn ?? "upright") : "upright");
   applyLayout(el, layoutFor(DEVICES, SITE_VIEW ? { interface: S.shown === "phone" ? "phone.touch" : "computer.pointer", width: window.innerWidth, height: window.innerHeight }
@@ -124,6 +132,7 @@ function bar(): void {
 }
 function act(a: string): void {
   const [k = "", v = "", x = ""] = a.split(":");
+  if (k === "bl") { if (blogAct(blogPage(), S.path, a)) { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
   if (k !== "site") return;
   if (v === "menu") { S.menu = !S.menu; if (S.menu) NAV.openPopup("menu"); else NAV.closedPopup(); }
   else if (v === "try") S.trying = true;
@@ -170,6 +179,8 @@ function main(): void {
     if (h && !h.disabled) { const w = h.dataset["hist"]; if (w === "back") NAV.back(); else if (w === "forward") NAV.forward(); else { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
     const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? "");
   });
+  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement, k = el.dataset["in"] ?? ""; if (k.startsWith("bl:")) blogInput(blogPage(), S.path, k, el.value); });   // typing on the blog is kept without drawing again
+  document.addEventListener("keydown", (e) => { const el = e.target as HTMLInputElement; if (e.key === "Enter" && (el.dataset?.["in"] === "bl:q" || el.dataset?.["in"] === "bl:ask")) { e.preventDefault(); act(el.dataset["in"] === "bl:q" ? "bl:search" : "bl:ask"); return; } });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && S.menu) { e.preventDefault(); act("site:menu"); document.querySelector<HTMLElement>(".ws-menubtn")?.focus(); } });   // Escape closes the menu (102.6)
   $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); fit(); });
   $("#cShown").addEventListener("change", (e) => { S.shown = (e.target as HTMLSelectElement).value === "phone" ? "phone" : "computer"; if (S.menu) NAV.closedPopup(); NAV.trail.device = S.shown; S.menu = false; draw(); fit(); });

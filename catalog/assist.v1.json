@@ -1803,6 +1803,60 @@
    "status": "built",
    "note": "answers 'should I connect this?' honestly from the person's own counts (core/suggest.py advise): already connected, worth trying, or you don't need it yet; never switches anything on",
    "offline": "device"
+  },
+  {
+   "id": "blog_draft",
+   "area": "blog",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "staff"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 5,
+   "status": "built",
+   "note": "LynkBlog desk: drafts the outline, titles, description, summary, alt text, social text and digest introduction from the post (bloglive suggest); labelled Suggested by LynkAssist, written only when a person accepts it",
+   "offline": "device"
+  },
+  {
+   "id": "blog_ask",
+   "area": "blog",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 50
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 5,
+   "status": "built",
+   "note": "Ask about this post: answers a reader only from the post's own words (bloglive ask) and says when the post does not cover it, with the help centre",
+   "offline": "device"
+  },
+  {
+   "id": "blog_explain_check",
+   "area": "blog",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "staff"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 5,
+   "status": "built",
+   "note": "LynkBlog desk: explains why a check refused the post and how to fix it (bloglive checks); never changes the post",
+   "offline": "device"
   }
  ],
  "offline_rule": "Offline layer 2 (MASTER UPDATE 1.11; build section 3): every action says what it does without a network. device: changes only this device, done at once and recorded, synced later. queue: the person confirms now, it is sealed on the device and shown as queued, carried out when the network returns, then verified and told; never shown as done before that, and it expires if the device stays offline too long. cloud_check: needs the cloud's fresh identity check, so it waits. never: needs a provider, a partner or a person, so it is not offered offline (LynkAssist prepares the case to send later; the one exception, a card freeze, is queued and shown frozen only when the issuer confirms).",

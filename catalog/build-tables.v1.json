@@ -3367,6 +3367,39 @@
      "progress": {}
     }
    ]
+  },
+  {
+   "id": "114.3",
+   "update": "LYNKBLOG UPDATE",
+   "blueprint_section": 114,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "LynkBlog in full: the register (catalog/blog.v1.json with its 32 improvements), the engine ts/src/bloglive.ts (posts in parts, three-person approval, live facts, checks, scheduling, corrections, archive, LynkLetter at once and weekly, LynkAssist drafts and answers, translation, feeds, sitemap, BlogPosting, figures with groups under 5 hidden), the public pages on lynkomni.com/blog and the staff desk at staff.lynkomni.com/blog (ts/src/blogview.ts, web/emulators/blog-desk), words lb_ in every language, its automations, messages and LynkAssist actions, Johnny's BLG-01.",
+     "done": {
+      "5": "v0.204.0"
+     },
+     "progress": {}
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "Saved LynkBlog posts open offline in the LynkOmni app, and the app's Home shows a new post only to people who chose it.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "The LynkBlog desk on LynkOmni's real staff accounts and staff tools, with the machine translation engine and IndexNow switched on for the live site.",
+     "done": {},
+     "progress": {}
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "vi",
+ "native": "Tiếng Việt",
+ "source_sha256": "b9df7e7194faef9be5fd16e0b7dbb4cedf791539928fe372634fd0dcb35b9e5c",
+ "texts": {
+  "role_claims_reviewer": "Người kiểm tra khẳng định",
+  "role_editor": "Biên tập viên",
+  "role_publisher": "Người đăng bài",
+  "role_support": "Hỗ trợ",
+  "role_writer": "Người viết"
+ }
+}

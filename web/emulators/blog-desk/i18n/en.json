@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "source",
+ "kept_in_english": [],
+ "lang": "en",
+ "native": "English",
+ "source_sha256": "b9df7e7194faef9be5fd16e0b7dbb4cedf791539928fe372634fd0dcb35b9e5c",
+ "texts": {
+  "role_claims_reviewer": "Claims reviewer",
+  "role_editor": "Editor",
+  "role_publisher": "Publisher",
+  "role_support": "Support",
+  "role_writer": "Writer"
+ }
+}

@@ -125,6 +125,9 @@
   "/attendance",
   "/betting",
   "/blog",
+  "/blog/{post}",
+  "/blog/topics",
+  "/blog/topics/{topic}",
   "/booking",
   "/brand",
   "/cards",
@@ -607,7 +610,9 @@
   "/control-center",
   "/support",
   "/safety",
-  "/ads-review"
+  "/ads-review",
+  "/blog",
+  "/blog/{post}"
  ],
  "storefront": {
   "agreed": "2026-11-09 (BIZZ & DEVICE)",
@@ -908,7 +913,10 @@
    "/sitemap.xml",
    "/llms.txt",
    "/feed.xml",
-   "/{username}/feed.xml"
+   "/{username}/feed.xml",
+   "/blog/feed.xml",
+   "/blog/atom.xml",
+   "/blog/feed.json"
   ],
   "hosts_rule": "One host per kind of site: lynkomni.com (LynkOmni's public site, in search), shop.lynkomni.com (every Storefront, listing and LynkMarket, in search), app.lynkomni.com (the Business app, both sides, never in search), account.lynkomni.com (a person's own account), pay.lynkomni.com (pay links, receipts, quotes and short QR addresses), vote.lynkomni.com (voting, kept apart; published results only in search), api.lynkomni.com (the API under /v1), status.lynkomni.com, the staff and partner doors, and mail and news for sending only. A retired host redirects forever to its forward address.",
   "word_fixes": [

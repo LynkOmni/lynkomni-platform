@@ -2913,6 +2913,42 @@
      "bytes": 1773
     }
    ]
+  },
+  "spot-blog": {
+   "kind": "illustration",
+   "alt": "An open page with a heading, lines of text and a picture, a pen writing and a small globe",
+   "purpose": "LynkBlog: the cover of a post without a product picture, the picture inside a post and the empty and no-results states of the blog",
+   "used_in": [
+    "website",
+    "blog-desk"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "illustrations/spot-blog.light.svg",
+     "sha256": "ca9726a9e14eac15037295184e73ac8b9625453bd63fb8f8b40206360aedc825",
+     "bytes": 1759
+    },
+    {
+     "theme": "dark",
+     "file": "illustrations/spot-blog.dark.svg",
+     "sha256": "2e25ea5689e44e0e221eb1df029c1ed3e3890baa296eaa13a6175e2259f93da0",
+     "bytes": 1759
+    },
+    {
+     "theme": "contrast-light",
+     "file": "illustrations/spot-blog.contrast-light.svg",
+     "sha256": "1be8b3efe71d0636620f344547404b37336a80d40c381fadfb7d7ccb9245edcb",
+     "bytes": 1759
+    },
+    {
+     "theme": "contrast-dark",
+     "file": "illustrations/spot-blog.contrast-dark.svg",
+     "sha256": "58b954f499e9fdb51a225cf9a86e67a8c891c4c6c34daba421d074df4c1dd403",
+     "bytes": 1759
+    }
+   ]
   }
  }
 }

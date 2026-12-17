@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hi",
+ "native": "हिन्दी",
+ "source_sha256": "b9df7e7194faef9be5fd16e0b7dbb4cedf791539928fe372634fd0dcb35b9e5c",
+ "texts": {
+  "role_claims_reviewer": "दावा जाँचकर्ता",
+  "role_editor": "संपादक",
+  "role_publisher": "प्रकाशक",
+  "role_support": "सहायता",
+  "role_writer": "लेखक"
+ }
+}

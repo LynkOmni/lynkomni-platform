@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "es",
+ "native": "Español",
+ "source_sha256": "b9df7e7194faef9be5fd16e0b7dbb4cedf791539928fe372634fd0dcb35b9e5c",
+ "texts": {
+  "role_claims_reviewer": "Revisor de afirmaciones",
+  "role_editor": "Editor",
+  "role_publisher": "Responsable de publicación",
+  "role_support": "Soporte",
+  "role_writer": "Redactor"
+ }
+}
