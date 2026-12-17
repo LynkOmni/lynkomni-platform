@@ -24,6 +24,7 @@ import { CO_PAGES } from "../src/coview.js";
 import { FC_PAGES } from "../src/forecastview.js";
 import { PT_PAGES } from "../src/partnerview.js";
 import { BD_PAGES } from "../src/boardview.js";
+import { CF_PAGES } from "../src/cashview.js";
 import { PA_PAGES } from "../src/portalview.js";
 import { FA_PAGES } from "../src/fixview.js";
 import { NAV } from "../src/navigation.generated.js";
@@ -45,7 +46,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("the service desk starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
@@ -263,6 +264,33 @@ test("The board pack starts empty, then the sample shows an issued pack and one 
   assert.deepEqual(doc.sections[1]!.table!.rows[0]![1], { text: "$450000.00", minor: 45_000_000, decimals: 2 });
   assert.ok(doc.about.some((a) => a.includes(X.packs[1]!.hash!)), "the fingerprint travels with the file");
   for (const p of BD_PAGES) assert.ok(!/MISSING:/.test(v.bd.draw(p)), p);
+});
+test("The cash forecast starts empty, then the sample shows accounts, 13 weeks, scenarios that never touch the books and a kept forecast", () => {
+  const v = view();
+  for (const p of CF_PAGES) assert.ok(v.cf.draw(p).includes(EN["cf_no_banks"]!), `${p} starts empty`);
+  v.act("of:cf:sample");
+  for (const p of CF_PAGES) { const h = v.cf.draw(p); assert.ok(h.includes(EN["cf_sample_on"]!), `${p} is labelled Sample`); assert.ok(!/MISSING:/.test(h), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); }
+  const X = v.cf.X, B = v.acc.books, before = JSON.stringify([B.entries, B.pending]);
+  assert.equal(X.position("2026-11-20").length, 2, "the main account and the euro account");
+  assert.equal(X.forecast("2026-11-20")!.currencies[0]!.weeks.length, 13);
+  assert.equal(X.scenarios.length, 2);
+  //    Showing a scenario and keeping a forecast never write to the books.
+  v.input("of:cf:f:scen", X.scenarios[0]!.id); v.cf.draw("acc_cash_forecast");
+  v.act("of:cf:keep"); assert.equal(X.snapshots.length, 1); assert.match(X.snapshots[0]!.hash, /^[0-9a-f]{64}$/);
+  assert.equal(JSON.stringify([B.entries, B.pending]), before, "the books are untouched");
+  //    Two typed lines from the table at once; one without a reason stays with its reason.
+  v.act("of:cf:grid:cfg_manual:add");
+  v.input("of:cf:grid:cfg_manual:0:week", "3"); v.input("of:cf:grid:cfg_manual:0:amount", "250.00"); v.input("of:cf:grid:cfg_manual:0:reason", "Deposit back");
+  v.input("of:cf:grid:cfg_manual:1:week", "4"); v.input("of:cf:grid:cfg_manual:1:amount", "-10.00");
+  v.act("of:cf:manual");
+  assert.equal(X.manual.length, 2, "the sample's grant and one good row");
+  //    Staff never see the forecast, and the refusal is logged.
+  v.input("of:cf:who", "u-staff");
+  assert.ok(v.cf.draw("acc_cash_forecast").includes(EN["cf_staff_never"]!));
+  assert.ok(X.log.some((l) => l.who === "u-staff" && !l.ok));
+  const doc = v.cf.docFor("forecast");
+  assert.ok(doc.sections.length >= 2, "a section per currency and every line");
+  for (const p of CF_PAGES) assert.ok(!/MISSING:/.test(v.cf.draw(p)), p);
 });
 test("LynkCRM starts empty with a first step, and a loaded sample group is labelled Sample on every page", () => {
   const v = view();

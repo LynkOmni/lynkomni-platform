@@ -156,3 +156,10 @@
 .gw-page > p { margin: 0 0 8px; }
 .gw-checks { margin: 0; padding-inline-start: 20px; min-inline-size: 0; max-inline-size: 100%; }
 .gw-checks li { overflow-wrap: anywhere; min-inline-size: 0; padding-block: 4px; }
+/* LynkAcc's cash forecast week by week: two columns that fit a phone (the week with its dates, money in and out; the closing balance); a week below the minimum is tinted, with its shortfall in words. */
+.cf-weeks th, .cf-weeks td { padding: 6px 4px; font-size: .875rem; }
+.cf-weeks .of-num { white-space: normal; inline-size: 40%; }
+.cf-weeks .cf-below td { background: var(--status-warning-bg); }
+.cf-weeks .cf-below .note { color: var(--status-warning-text); }
+.cf-weeks svg { inline-size: 1em; block-size: 1em; vertical-align: -0.125em; }
+.cf-weeks bdi { white-space: nowrap; }   /* a day never breaks inside itself */
