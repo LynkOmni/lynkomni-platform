@@ -5,7 +5,7 @@ What changed in each version, in plain words, newest first. Version numbers: `0.
 ## v0.201.1 (2026-12-17)
 The blog is now called LynkBlog, with Blog as its plain word, across the whole LynkOmni ecosystem (owner).
 - LynkBlog is in the names register with its plain word and one-line description in all 51 languages; the footer's Resources column shows "LynkBlog (Blog)".
-- Search, help and the sitemap list it; "lynkblog" is a reserved username.
+- Search, help and the sitemap list it; "lynkblog" is a reserved username; it joins the beat-the-leader register (leader still to find).
 - The address stays lynkomni.com/blog; code names stay the same.
 
 ## v0.201.0 (2026-12-17)

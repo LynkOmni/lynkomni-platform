@@ -1637,6 +1637,18 @@
    "status": "to_find"
   },
   {
+   "id": "blog",
+   "name": "LynkBlog",
+   "kind": "platform_service",
+   "home_section": null,
+   "leader": null,
+   "sources": [],
+   "gaps": [],
+   "tasks_target": 20,
+   "johnny_tasks": [],
+   "status": "to_find"
+  },
+  {
    "id": "market",
    "name": "LynkMarket",
    "kind": "platform_service",
