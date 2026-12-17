@@ -787,7 +787,7 @@
    ],
    "step": 9,
    "text": "Cost, profit and responsibility centres, internal orders and statistical key figures",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "CO-002",
@@ -797,7 +797,7 @@
    "doors": [],
    "step": 9,
    "text": "Assessment, distribution, allocation and absorption cycles with simulation and reversal, reproducible and exact",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "CO-003",
@@ -810,7 +810,7 @@
    ],
    "step": 9,
    "text": "Profitability by customer, product, channel, region and segment; contribution and cost to serve",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "CO-004",
@@ -834,7 +834,7 @@
    ],
    "step": 9,
    "text": "Budgets, availability control, commitments and exception workflow; management agrees to financial",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "PRC-001",
@@ -2184,8 +2184,8 @@
     "CO-003",
     "CO-005"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_erp09.test.ts; project doc claude/lynkomni-erp09-test.md"
   },
   {
    "id": "ERP-10",

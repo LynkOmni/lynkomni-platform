@@ -13,7 +13,7 @@ import type { LiveSuppliers } from "./suplive.js";
 
 export interface PrRes { ok: boolean; why?: string; id?: string }
 export interface PrPerson { id: string; role: string }
-export interface ReqLine { sku: string; text: string; kind: "goods" | "service"; account: string; qty: number; price: number; wh: string }
+export interface ReqLine { sku: string; text: string; kind: "goods" | "service"; account: string; qty: number; price: number; wh: string; centre?: string }
 export interface Requisition { no: string; by: string; day: string; supplier: string; lines: ReqLine[]; state: typeof P2P.requisition.states[number]; approvals: string[]; over: { who: string; reason: string } | null; po: string | null; rejected: string }
 export interface PoLine extends ReqLine { item: string; received: number; returned: number }
 export interface PurchaseOrder { no: string; req: string; supplier: string; lines: PoLine[]; state: typeof P2P.order.states[number]; by: string; day: string; confirmed: string | null }
@@ -25,6 +25,8 @@ const prDayOk = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d) && new Dat
 export class LiveProcure {
   reqs: Requisition[] = []; orders: PurchaseOrder[] = []; receipts: Receipt[] = [];
   private series: Record<string, number> = { PR: 1000, PO: 1000, GRN: 1000, SES: 1000, RTS: 1000 };
+  /** LynkAcc's controlling gate (ts/src/colive.ts coProcureGate): a request over its cost centre's budget waits for an allowed exception. */
+  gate: ((r: Requisition) => string | null) | null = null;
   constructor(public people: readonly PrPerson[], private books: LiveBooks, private stock: LiveStock, private sups: LiveSuppliers, private today: () => string) {}
   private next(s: string): string { this.series[s] = (this.series[s] ?? 1000) + 1; return `${s}-${this.series[s]}`; }
   private role = (who: string): string => this.people.find((p) => p.id === who)?.role ?? "";
@@ -34,7 +36,7 @@ export class LiveProcure {
   total = (r: { lines: readonly { qty: number; price: number }[] }): number => r.lines.reduce((s, l) => s + this.lineValue(l), 0);
 
   // ---- requests -------------------------------------------------------------------------------------------------------------
-  request(o: { supplier: string; lines: { sku?: string; text: string; kind?: "goods" | "service"; account: string; qty: number; price: number; wh?: string }[] }, by: string): PrRes {
+  request(o: { supplier: string; lines: { sku?: string; text: string; kind?: "goods" | "service"; account: string; qty: number; price: number; wh?: string; centre?: string }[] }, by: string): PrRes {
     if (!o.supplier.trim()) return { ok: false, why: "pr_why_supplier" };
     if (!o.lines.length) return { ok: false, why: "so_why_lines" };
     const lines: ReqLine[] = [];
@@ -43,7 +45,7 @@ export class LiveProcure {
       if (!Number.isInteger(l.qty) || l.qty <= 0 || !Number.isInteger(l.price) || l.price < 0) return { ok: false, why: "so_why_qty" };
       if (!l.text.trim() || !this.books.isAccount(l.account)) return { ok: false, why: "acl_why_account" };
       if (kind === "goods" && !this.stock.items.some((i) => i.sku === sku)) return { ok: false, why: "st_why_sku" };
-      lines.push({ sku, text: l.text.trim(), kind, account: l.account, qty: l.qty, price: l.price, wh: kind === "goods" ? (l.wh ?? "MAIN") : "" });
+      lines.push({ sku, text: l.text.trim(), kind, account: l.account, qty: l.qty, price: l.price, wh: kind === "goods" ? (l.wh ?? "MAIN") : "", ...(l.centre?.trim() ? { centre: l.centre.trim() } : {}) });
     }
     const no = this.next("PR");
     this.reqs.push({ no, by, day: this.today(), supplier: o.supplier.trim(), lines, state: "draft", approvals: [], over: null, po: null, rejected: "" });
@@ -88,6 +90,8 @@ export class LiveProcure {
     const lv = this.level(no);
     if (!lv.roles.includes(this.role(who))) return { ok: false, why: "pr_why_role" };
     if (this.budget(no).some((b) => b.over) && !r.over) return { ok: false, why: "pr_why_over_budget" };
+    const held = this.gate?.(r) ?? null;
+    if (held) return { ok: false, why: held };
     r.approvals.push(who);
     if (r.approvals.length >= lv.approvals) r.state = "approved";
     return { ok: true, id: no };

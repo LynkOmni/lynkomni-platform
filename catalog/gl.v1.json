@@ -86,7 +86,11 @@
    "fund",
    "grant",
    "contract",
-   "intercompany_partner"
+   "intercompany_partner",
+   "channel",
+   "region",
+   "segment",
+   "internal_order"
   ],
   "rule": "Dimensions are set up per entity with their values. An account may require dimensions; a line on that account without them does not post. A value can be closed for new postings and keeps its history."
  },
