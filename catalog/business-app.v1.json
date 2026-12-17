@@ -879,13 +879,17 @@
   },
   {
    "id": "campaigns",
-   "blueprint": "45, 112 (enterprise step 8, CRM-07)",
+   "blueprint": "45, 112 (enterprise step 8, CRM-07 and GRW-01)",
    "service_section": 8,
    "items": [
     "gr_journey",
     "gr_audience",
     "gr_email",
-    "gr_results"
+    "gr_results",
+    "gr_pages",
+    "gr_forms",
+    "gr_abm",
+    "gr_brand"
    ],
    "path": "/marketing/campaigns"
   },

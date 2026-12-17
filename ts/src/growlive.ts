@@ -532,6 +532,21 @@ export class LiveGrow {
     return this.suppress(key, "unsubscribed", channel, "system");
   }
 
+  /** A visitor's own form on the business's landing page (ts/src/growthlive.ts through gwGrowDoor): the person joins the audience with
+   *  only the consents they ticked (and, for email, confirmed), basis asked. It needs no staff rights because the person sent it. */
+  takeForm(row: { email: string; phone: string; name: string; country: string; language?: string }, consents: readonly string[]): string {
+    const e = row.email.toLowerCase(), found = [...this.contacts.values()].find((c) => (e && c.email.toLowerCase() === e) || (!e && row.phone && c.phone === row.phone));
+    const key = found?.key ?? this.id("F");
+    const old = found, list: Record<string, GrConsent[]> = old ? old.consents : {};
+    for (const ch of consents) (list[ch] ??= []).push({ given: true, basis: GR.consent_basis, at: this.now() });
+    this.contacts.set(key, { key, name: row.name || old?.name || "", email: row.email || old?.email || "", phone: row.phone || old?.phone || "", app: old?.app ?? false,
+      country: row.country || old?.country || "", language: row.language || old?.language || "", lifecycle: old?.lifecycle || "lead", industry: old?.industry ?? "", source: old?.source || "form",
+      score: old?.score ?? 0, consents: list, events: old?.events ?? [] });
+    return key;
+  }
+  /** The key of the audience contact with this email, if any. */
+  keyFor(email: string): string | null { const e = email.toLowerCase(); return [...this.contacts.values()].find((c) => c.email.toLowerCase() === e)?.key ?? null; }
+
   // ---- reading -------------------------------------------------------------------------------------------------------------------
   count(id: string, state: GrEntry["state"]): number { return (this.byCampaign.get(id) ?? []).filter((e) => e.state === state).length; }
   sentBy(id: string, ch?: GrChannel): number { return this.sends.filter((s) => s.campaign === id && !s.test && (!ch || s.channel === ch)).length; }

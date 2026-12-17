@@ -495,9 +495,30 @@
     {
      "id": "landing_forms_abm",
      "leader": "Landing pages, forms and account-based programmes",
-     "lynkomni": "Built next in GRW-01",
-     "built": false,
-     "where": null
+     "lynkomni": "Brand kits, landing pages and forms kept as versions, each approved by someone other than its maker, with older approved versions put back; account programmes for target accounts in tiers with buying-group roles",
+     "built": true,
+     "where": "ts/src/growthlive.ts (v0.199.0)"
+    },
+    {
+     "id": "consent_proof",
+     "leader": "Form fills and opt-ins recorded in activity logs",
+     "lynkomni": "Each consent keeps the exact wording's fingerprint, the form and page versions and the time; boxes never start ticked, consent is never a condition of sending, and email counts only after the person confirms within 72 hours",
+     "built": true,
+     "where": "growthlive.ts send, confirm"
+    },
+    {
+     "id": "brand_contrast",
+     "leader": "Brand templates and design studio",
+     "lynkomni": "A brand kit is refused before review when its text falls below 4.5 to 1 contrast or uses an unregistered font, and pages are checked for banned claims and the kit's own words to avoid",
+     "built": true,
+     "where": "growthlive.ts kitProblem, pageProblem"
+    },
+    {
+     "id": "account_scoring",
+     "leader": "Account scoring and engagement in account-based marketing",
+     "lynkomni": "Account scores from visits, forms, meetings and campaign signals with a daily cap per person and a 90-day window; qualified needs both the score and two engaged buying-group roles; an opportunity needs a real LynkCRM deal; a launch only hands tiers to campaigns and contacts nobody",
+     "built": true,
+     "where": "growthlive.ts board, markOpportunity, launchProgramme"
     },
     {
      "id": "send_time",
@@ -536,8 +557,8 @@
    ],
    "status": "building",
    "compared": "2026-12-17",
-   "standalone": "ts/test/johnny_crm07.test.ts: the first three tests use LynkGrow's engine alone (20,000 contacts in memory)",
-   "joined": "ts/test/johnny_crm07.test.ts: the fourth test joins LynkCRM's consent, lead engine and the Customer 360 doors"
+   "standalone": "ts/test/johnny_crm07.test.ts and ts/test/johnny_grw01.test.ts: the first three tests of each use LynkGrow's engines alone (20,000 contacts; 200 accounts)",
+   "joined": "ts/test/johnny_crm07.test.ts and ts/test/johnny_grw01.test.ts: the fourth test of each joins LynkCRM's consent, leads and deals and the Customer 360 doors"
   },
   {
    "id": "lynkchat",
