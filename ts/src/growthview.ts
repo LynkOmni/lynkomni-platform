@@ -126,7 +126,7 @@ export class GwView {
       return `<li>${gwEsc(this.t(ok ? "gw_contrast_ok" : "gw_contrast_low", { a: this.t(`gw_colour_${a}`), b: this.t(`gw_colour_${b}`), r: this.ratio(r), need: this.ratio(GWV.brand.min_contrast_x100) }))}</li>`;
     }).join("");
     const edit = `<div class="acl-form">${this.field("gwKitName", "k_name", "gw_col_name", "gw_hint_kit")}${cols}${this.select("gwHead", "k_heading", "gw_heading_font", fonts)}${this.select("gwBody", "k_body", "gw_body_font", fonts)}${this.field("gwAvoid", "k_avoid", "gw_avoid", "gw_hint_avoid")}</div>
-      <ul class="rows">${checks}</ul><div class="acl-acts">${this.btn("make:kit", "gw_make_new", "primary")}${x ? this.btn("save:kit", "gw_save_version") : ""}</div>`;
+      <ul class="rows rows-wide gw-checks">${checks}</ul><div class="acl-acts">${this.btn("make:kit", "gw_make_new", "primary")}${x ? this.btn("save:kit", "gw_save_version") : ""}</div>`;
     return `${this.top("gr_brand")}${this.section("gw_kits", this.things("kit"))}${this.section(x ? "gw_edit_kit" : "gw_new_kit", edit, "gw_kit_rule")}${x ? this.versions("kit", x as GwThing<GwBody>) : ""}`;
   }
   private formsPage(): string {
