@@ -24,6 +24,7 @@ PORTFOLIO = json.load(open(os.path.join(ROOT, "catalog", "portfolio.v1.json"), e
 SUCCESS = json.load(open(os.path.join(ROOT, "catalog", "success.v1.json"), encoding="utf-8"))
 CONTROLLING = json.load(open(os.path.join(ROOT, "catalog", "controlling.v1.json"), encoding="utf-8"))
 FORECAST = json.load(open(os.path.join(ROOT, "catalog", "forecast.v1.json"), encoding="utf-8"))
+PARTNERS = json.load(open(os.path.join(ROOT, "catalog", "partners.v1.json"), encoding="utf-8"))
 
 
 def imports(name):
@@ -193,6 +194,16 @@ class FieldOwnership(unittest.TestCase):
         self.assertEqual(len(kinds), len(set(kinds)))
         self.assertEqual(set(kinds) & others, set(), "a record kind belongs to one register only")
         self.assertFalse(imports("forecastlive.ts") & {"acclive", "invlive", "crmlive", "deallive", "saleslive", "comlive", "workforcelive", "paylive", "portlive", "successlive", "colive"}, "LynkCRM's records, LynkHR and the commission engine are handed in, never brought in as running code")
+
+    def test_partners_have_one_owner(self):
+        """LynkCRM's partner channel (CRM-06, catalog/partners.v1.json ownership): partners, their people, tiers, registrations,
+        conflicts, fee statements and the portal log belong to LynkCRM's partner engine alone; LynkCRM's accounts and deals and
+        LynkAcc's books are handed in."""
+        kinds = PARTNERS["ownership"]["lynkcrm"]
+        others = {k for reg in (O2C, P2P, STOCK, SOURCING, WORKFORCE, PAYROLL, EXPENSES, COMMISSION, REVENUE, FIXED, PORTFOLIO, SUCCESS, CONTROLLING, FORECAST) for v in reg["ownership"].values() if isinstance(v, list) for k in v}
+        self.assertEqual(len(kinds), len(set(kinds)))
+        self.assertEqual(set(kinds) & others, set(), "a record kind belongs to one register only")
+        self.assertFalse(imports("partnerlive.ts") & {"acclive", "invlive", "crmlive", "deallive", "saleslive", "comlive", "workforcelive", "paylive", "explive", "forecastlive"}, "LynkCRM's records, LynkAcc and the payment partner are handed in, never brought in as running code")
 
 
 if __name__ == "__main__":

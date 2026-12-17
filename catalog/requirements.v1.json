@@ -1627,7 +1627,7 @@
    ],
    "step": 9,
    "text": "Partner onboarding, tiers, deal registration, co-selling, channel conflict, referral fees",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "MKT-001",
@@ -2329,8 +2329,8 @@
     "PRT-001",
     "PRT-002"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_crm06.test.ts; project doc claude/lynkomni-crm06-test.md"
   },
   {
    "id": "CRM-07",
@@ -2640,6 +2640,22 @@
     "CDP-001",
     "CDP-002",
     "PRV-001"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "CRM-08B",
+   "title": "Moderated community",
+   "does": "Customers and partners ask and answer in a community; posts are moderated before or after they show, reported posts are reviewed by a person, and the best answers become knowledge articles",
+   "products": [
+    "lynkcrm",
+    "lynkchat"
+   ],
+   "passes": "Nothing unmoderated shows where moderation comes first; every report is reviewed by a person; private data is never shown",
+   "step": 11,
+   "proves": [
+    "PRT-002"
    ],
    "status": "due",
    "report": null
