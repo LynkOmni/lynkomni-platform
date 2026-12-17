@@ -79,6 +79,10 @@
    "side": "internal"
   },
   {
+   "address": "/marketing/campaigns",
+   "side": "internal"
+  },
+  {
    "address": "/loyalty",
    "side": "internal"
   },
@@ -424,6 +428,10 @@
   },
   {
    "address": "/external/marketing/promotions",
+   "side": "external"
+  },
+  {
+   "address": "/external/marketing/campaigns",
    "side": "external"
   },
   {
@@ -1333,6 +1341,10 @@
    "kind": "mirrored"
   },
   {
+   "path": "/marketing/campaigns",
+   "kind": "mirrored"
+  },
+  {
    "path": "/loyalty",
    "kind": "mirrored"
   },
@@ -1678,6 +1690,10 @@
   },
   {
    "path": "/external/marketing/promotions",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/marketing/campaigns",
    "kind": "mirrored"
   },
   {
@@ -2557,6 +2573,10 @@
   {
    "workspace": "/marketing/promotions",
    "storefront": "/external/marketing/promotions"
+  },
+  {
+   "workspace": "/marketing/campaigns",
+   "storefront": "/external/marketing/campaigns"
   },
   {
    "workspace": "/loyalty",
