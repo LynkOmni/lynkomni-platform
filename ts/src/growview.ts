@@ -140,7 +140,7 @@ export class GrView {
     const counts = new Map<string, number>();
     for (const m of X.suppressed.values()) for (const set of m.values()) for (const r of set) counts.set(r, (counts.get(r) ?? 0) + 1);
     const sup = this.table(["gr_col_reason", "gr_col_people"], (GRV.suppressions as readonly string[]).map((r) => [grEsc(this.t(`gr_skip_${r}`)), String(counts.get(r) ?? 0)]), [1]);
-    const caps = this.table(["gr_col_channel", "gr_col_cap"], (Object.keys(GRV.channels) as GrChannel[]).map((k) => [grEsc(this.t(`gr_ch_${k}`)), grEsc(this.t("gr_cap_is", { n: X.caps.per[k], days: GRV.caps.days }))]), [1]);
+    const caps = this.table(["gr_col_channel", "gr_col_cap"], (Object.keys(GRV.channels) as GrChannel[]).map((k) => [grEsc(this.t(`gr_ch_${k}`)), grEsc(this.t("gr_cap_is", { n: X.caps.per[k], days: GRV.caps.days }))]));
     const lower = `${this.select("grCapCh", "capch", "gr_col_channel", (Object.keys(GRV.channels) as GrChannel[]).map((k) => [k, this.t(`gr_ch_${k}`)]))}${this.field("grCapN", "capn", "gr_col_cap", "gr_hint_cap")}<div class="acl-acts">${this.btn("cap", "gr_lower")}</div>`;
     const chPick = this.select("grCh", "channel", "gr_col_channel", (Object.keys(GRV.channels) as GrChannel[]).map((k) => [k, this.t(`gr_ch_${k}`)]));
     return `${this.top("gr_audience")}<p class="note">${grEsc(this.t("gr_people", { n: X.contacts.size }))}</p>${this.section("gr_segments", `<div class="acl-form">${chPick}</div>` + (segs.length ? this.table(["gr_segment", "gr_col_kind", "gr_col_matched", "gr_col_eligible", "gr_col_skipped"], segs, [2, 3]) : this.none()), "gr_segments_rule")}${this.section("gr_suppressions", sup, "gr_suppressions_rule")}${this.section("gr_caps", caps + lower, "gr_caps_rule")}`;

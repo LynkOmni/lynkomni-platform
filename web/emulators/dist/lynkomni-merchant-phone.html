@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-XHGPjByK5FwwlVVTadk+sRsPWVZ8z7Hwd4++Jj/k1I4=' 'sha256-yIzt1KBKS4MYleiw8NV3qVp4/fEdrLCDBIrD+0Ee56U='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-XHGPjByK5FwwlVVTadk+sRsPWVZ8z7Hwd4++Jj/k1I4=' 'sha256-1p3KwGEWryWWgEeV1WA8N7O+7M2ya4PV4/jbwcaBwHY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -50774,7 +50774,7 @@ class GrView {
                 for (const r of set)
                     counts.set(r, (counts.get(r) ?? 0) + 1);
         const sup = this.table(["gr_col_reason", "gr_col_people"], GRV.suppressions.map((r) => [grEsc(this.t(`gr_skip_${r}`)), String(counts.get(r) ?? 0)]), [1]);
-        const caps = this.table(["gr_col_channel", "gr_col_cap"], Object.keys(GRV.channels).map((k) => [grEsc(this.t(`gr_ch_${k}`)), grEsc(this.t("gr_cap_is", { n: X.caps.per[k], days: GRV.caps.days }))]), [1]);
+        const caps = this.table(["gr_col_channel", "gr_col_cap"], Object.keys(GRV.channels).map((k) => [grEsc(this.t(`gr_ch_${k}`)), grEsc(this.t("gr_cap_is", { n: X.caps.per[k], days: GRV.caps.days }))]));
         const lower = `${this.select("grCapCh", "capch", "gr_col_channel", Object.keys(GRV.channels).map((k) => [k, this.t(`gr_ch_${k}`)]))}${this.field("grCapN", "capn", "gr_col_cap", "gr_hint_cap")}<div class="acl-acts">${this.btn("cap", "gr_lower")}</div>`;
         const chPick = this.select("grCh", "channel", "gr_col_channel", Object.keys(GRV.channels).map((k) => [k, this.t(`gr_ch_${k}`)]));
         return `${this.top("gr_audience")}<p class="note">${grEsc(this.t("gr_people", { n: X.contacts.size }))}</p>${this.section("gr_segments", `<div class="acl-form">${chPick}</div>` + (segs.length ? this.table(["gr_segment", "gr_col_kind", "gr_col_matched", "gr_col_eligible", "gr_col_skipped"], segs, [2, 3]) : this.none()), "gr_segments_rule")}${this.section("gr_suppressions", sup, "gr_suppressions_rule")}${this.section("gr_caps", caps + lower, "gr_caps_rule")}`;
