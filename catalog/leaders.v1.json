@@ -293,9 +293,95 @@
    "name": "LynkCRM",
    "kind": "product",
    "home_section": "4",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Salesforce Sales Cloud (with Enterprise Territory Management, Collaborative Forecasts and Sales Planning; a Leader in the 2025 Gartner Magic Quadrant for Sales Force Automation Platforms, with Oracle Sales and Microsoft Dynamics 365 Sales compared too)",
+   "sources": [
+    "https://www.salesforce.com/sales/resources/gartner-mq-leader-sfa-2025/",
+    "https://www.oracle.com/cx/sales/sales-force-automation/gartner-mq/",
+    "https://www.salesforceben.com/territory-management-in-salesforce-10-things-you-need-to-know/",
+    "https://resources.docs.salesforce.com/210/latest/en-us/sfdc/pdf/salesforce_implementing_territory_mgmt2_guide.pdf",
+    "https://trailhead.salesforce.com/content/learn/modules/territory-design-and-management-quick-look/design-and-manage-territories",
+    "https://trailhead.salesforce.com/content/learn/modules/revenue-intelligence-setup/review-your-collaborative-forecasts-setup",
+    "https://learn.microsoft.com/en-gb/dynamics365/sales/adjust-values-in-forecast"
+   ],
+   "gaps": [
+    {
+     "id": "territory_history",
+     "leader": "Only one territory model is active at a time; archiving a model blanks its territory references",
+     "lynkomni": "Each model keeps the days it was live, so the territory of any account on any past day is still answered; a new model copies the live one with every approved move carried in",
+     "built": true,
+     "where": "ts/src/forecastlive.ts modelOn, territoryOf, newModel (v0.201.0)"
+    },
+    {
+     "id": "territory_simulation",
+     "leader": "A model is previewed in planning and activated by an administrator",
+     "lynkomni": "A model goes live from a day only on its current simulation's fingerprint (every account that would move and its open pipeline), approved by someone who did not prepare it",
+     "built": true,
+     "where": "forecastlive.ts simulate, activate"
+    },
+    {
+     "id": "controlled_reassignment",
+     "leader": "Accounts are reassigned by rules or by hand",
+     "lynkomni": "A move has a reason and a start day and waits for an owner or manager who did not ask; history keeps both sides of the move",
+     "built": true,
+     "where": "forecastlive.ts askMove, decideMove"
+    },
+    {
+     "id": "overlays",
+     "leader": "Overlay territories and overlay forecasts",
+     "lynkomni": "Overlays follow the same accounts by industry or list and are shown apart, never counted twice in the geography roll-up",
+     "built": true,
+     "where": "forecastlive.ts overlaysOf, overlayFigures"
+    },
+    {
+     "id": "quota_planning",
+     "leader": "Quota ramp, capacity and scenarios come with the separately bought Sales Planning",
+     "lynkomni": "Quota plans in LynkCRM itself: ramp by month of tenure from LynkHR's join dates, capacity, target gap, pipeline coverage and scenarios side by side, approved by someone who did not prepare them and handed once to the commission quotas",
+     "built": true,
+     "where": "forecastlive.ts rampShares, ramped, planView, compare, approvePlan, fcQuotaDoor"
+    },
+    {
+     "id": "forecast_adjustments",
+     "leader": "Manager and owner adjustments in Collaborative Forecasts",
+     "lynkomni": "Categories chosen by the rep, calls by the territory owner, overrides only from above with a reason, keeping the figure they replaced; every figure adds up exactly through three levels",
+     "built": true,
+     "where": "forecastlive.ts setCategory, submit, override, fcRollup"
+    },
+    {
+     "id": "snapshots_accuracy",
+     "leader": "Forecast history and accuracy need Revenue Intelligence",
+     "lynkomni": "Snapshots freeze every deal line with a fingerprint and work out again to the same figures; accuracy compares a snapshot's call with what was won",
+     "built": true,
+     "where": "forecastlive.ts snapshot, recheck, accuracy"
+    },
+    {
+     "id": "currency",
+     "leader": "Forecasts convert currencies with the organisation's rates",
+     "lynkomni": "Deals in another currency are listed apart and never converted by guess; converting with dated rates comes with the group currencies",
+     "built": false,
+     "where": "step 10 (ERP-10)"
+    },
+    {
+     "id": "predictive",
+     "leader": "Predictive forecasting from history",
+     "lynkomni": "Not built yet; waits for real history, labelled an estimate when it comes",
+     "built": false,
+     "where": "STA-01 and step 11 (AST-01B)"
+    },
+    {
+     "id": "map_design",
+     "leader": "Territory design on an interactive map",
+     "lynkomni": "Territories are designed as a tree with rules; a map view is not built yet",
+     "built": false,
+     "where": "section 7B with the location core"
+    },
+    {
+     "id": "partner_forecast",
+     "leader": "Partner deals in the forecast",
+     "lynkomni": "Partner channel forecasting comes with the partner channel",
+     "built": false,
+     "where": "CRM-06, step 9"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [
     "CRM-01",
@@ -315,7 +401,10 @@
     "PLT-01",
     "SRV-01"
    ],
-   "status": "to_find"
+   "status": "building",
+   "compared": "2026-12-17",
+   "standalone": "ts/test/johnny_crm05.test.ts: the first test uses LynkCRM alone (territories, quotas from a typed list of people and the forecast on LynkCRM's accounts and deals)",
+   "joined": "ts/test/johnny_crm05.test.ts: the second test joins LynkHR's join dates, LynkCRM's commission quotas and LynkStat's frozen roll-up"
   },
   {
    "id": "lynkstock",
@@ -498,6 +587,13 @@
      "lynkomni": "LynkAssist answers across services (services/assist_connect.py); answering over LynkStat reports is not built yet",
      "built": false,
      "where": "STA-01, step 9"
+    },
+    {
+     "id": "forecast_quota_report",
+     "leader": "Forecast against quota dashboards built from the CRM's data model",
+     "lynkomni": "Quota, won, attainment, counted commit and pipeline by territory, read from LynkCRM's forecast engine as frozen copies and limited to the territories the reader may see",
+     "built": true,
+     "where": "ts/src/forecastview.ts stat_forecast, forecastlive.ts statRows (v0.201.0)"
     }
    ],
    "tasks_target": 20,

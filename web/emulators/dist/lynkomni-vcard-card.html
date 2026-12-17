@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-cB4B/OAjMq65fuJicuDNBfw3PY5oFZvrPFGjPX/JftY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-8JsuJRZmyRGnzx9SSmyHcvcDnwCpkV569dJSMcKNeT0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkVCard Card</title>
 <meta name="description" content="Interactive emulator of the LynkVCard: the four tier faces as a real card that flips to its back, freeze (shown as frozen only when the issuer confirms) and card details shown only after a fresh check inside the licensed issuer's secure display, hidden again after a short time and never offline. No card number ever reaches this screen.">
@@ -2778,10 +2778,9 @@ function paymentState(status, online) {
 function formatMoney(minor, currency, locale) {
     const nf = new Intl.NumberFormat(locale, { style: "currency", currency });
     const d = nf.resolvedOptions().maximumFractionDigits ?? 0;
-    if (d === 0)
-        return nf.format(BigInt(minor));
-    const s = String(minor).padStart(d + 1, "0");
-    return nf.format(`${s.slice(0, -d)}.${s.slice(-d)}`); // a decimal string keeps it exact
+    const s = String(Math.abs(minor)).padStart(d + 1, "0"), sign = minor < 0 ? "-" : ""; // the sign apart, so -5 cents is "-0.05"
+    const out = d === 0 ? nf.format(BigInt(minor)) : nf.format(`${sign}${s.slice(0, -d)}.${s.slice(-d)}`); // a decimal string keeps it exact
+    return out.startsWith("\u200f\u200e") ? `${out}\u200e` : out;
 }
 const qtyText = (qtyMilli) => (qtyMilli % 1000 === 0 ? String(qtyMilli / 1000) : (qtyMilli / 1000).toFixed(3));
 function receiptLines(o) {

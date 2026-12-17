@@ -54,6 +54,16 @@ test("ids are UUIDv7", () => { for (let i = 0; i < 50; i++) assert.ok(UUID7.test
 test("money shows in the currency's own way without floats", () => {
   assert.ok(formatMoney(3500, "RWF", "en").includes("3,500"));
   assert.ok(formatMoney(123456, "USD", "en").includes("1,234.56"));
+  //    Negatives keep their sign whatever their size: -5 cents is never "NaN".
+  assert.equal(formatMoney(-5, "USD", "en"), "-$0.05");
+  assert.equal(formatMoney(-50, "USD", "en"), "-$0.50");
+  assert.equal(formatMoney(-12_500_000, "USD", "en"), "-$125,000.00");
+  //    An Arabic negative closes with a left-to-right mark, so the "$" stays with "US" on a right-to-left line; positives are untouched.
+  const ar = new Intl.NumberFormat("ar", { style: "currency", currency: "USD" }).format(-125000);
+  assert.ok(ar.startsWith("\u200f\u200e") && ar.endsWith("$"), "the pattern this guards against");
+  assert.equal(formatMoney(-12_500_000, "USD", "ar"), `${ar}\u200e`);
+  assert.equal(formatMoney(15_000_000, "USD", "ar"), new Intl.NumberFormat("ar", { style: "currency", currency: "USD" }).format(150000));
+  assert.ok(!formatMoney(-5, "USD", "fa").endsWith("\u200e"), "Persian already keeps its sign together");
 });
 
 test("the receipt fits 58 mm paper and says it is not a tax receipt", () => {

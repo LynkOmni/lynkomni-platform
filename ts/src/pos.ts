@@ -95,9 +95,11 @@ export function paymentState(status: PaymentStatus, online: boolean): UserState 
 export function formatMoney(minor: number, currency: string, locale: string): string {
   const nf = new Intl.NumberFormat(locale, { style: "currency", currency });
   const d = nf.resolvedOptions().maximumFractionDigits ?? 0;
-  if (d === 0) return nf.format(BigInt(minor));
-  const s = String(minor).padStart(d + 1, "0");
-  return nf.format(`${s.slice(0, -d)}.${s.slice(-d)}` as unknown as number);   // a decimal string keeps it exact
+  const s = String(Math.abs(minor)).padStart(d + 1, "0"), sign = minor < 0 ? "-" : "";   // the sign apart, so -5 cents is "-0.05"
+  const out = d === 0 ? nf.format(BigInt(minor)) : nf.format(`${sign}${s.slice(0, -d)}.${s.slice(-d)}` as unknown as number);   // a decimal string keeps it exact
+  // Arabic negatives come as RLM, LRM, "-125,000.00 US$": the last "$" belongs to no run, so a right-to-left line pulls it to
+  // the far side ("$-125,000.00 US"). A closing left-to-right mark keeps the sign with its letters; nothing else changes.
+  return out.startsWith("\u200f\u200e") ? `${out}\u200e` : out;
 }
 
 export const qtyText = (qtyMilli: number): string => (qtyMilli % 1000 === 0 ? String(qtyMilli / 1000) : (qtyMilli / 1000).toFixed(3));

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-GouADyB0+D3Dg8jUug8kjQYXFUqU05kD55kLqShvGr4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-44Dk00q0E8Jmue7ZcyoLndDY/c85cS2Qfv5IK/rZnAo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkSurvey on Your Phone</title>
 <meta name="description" content="Interactive emulator of the LynkSurvey page a person opens on their own phone, with no app and no account: who is asking and why, the code for one answer per phone, one question a page, and thank you with Don't ask me again.">
@@ -1639,7 +1639,7 @@ function uploadHtml(name, percent, state, t) {
 
 // ---- ts/src/hints.js
 const hEsc = (v) => v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const FORMAT_HINTS = { amount: "0", count: "0", email: "name@example.com", username: "@username", phone: "123 456 789", code_short: "A1", colour: "#0A7D3B", domain: "example.com", shares: "A1 60, B2 40" };
+const FORMAT_HINTS = { amount: "0", count: "0", email: "name@example.com", username: "@username", phone: "123 456 789", code_short: "A1", colour: "#0A7D3B", domain: "example.com", shares: "A1 60, B2 40", quarter: "2027-Q1" };
 const SENSITIVE = ["pin", "password", "card", "otp", "one-time-code", "recovery", "cvv"];
 function readerDigits(text, lang) {
     if (!lang)
@@ -3313,10 +3313,9 @@ function paymentState(status, online) {
 function formatMoney(minor, currency, locale) {
     const nf = new Intl.NumberFormat(locale, { style: "currency", currency });
     const d = nf.resolvedOptions().maximumFractionDigits ?? 0;
-    if (d === 0)
-        return nf.format(BigInt(minor));
-    const s = String(minor).padStart(d + 1, "0");
-    return nf.format(`${s.slice(0, -d)}.${s.slice(-d)}`); // a decimal string keeps it exact
+    const s = String(Math.abs(minor)).padStart(d + 1, "0"), sign = minor < 0 ? "-" : ""; // the sign apart, so -5 cents is "-0.05"
+    const out = d === 0 ? nf.format(BigInt(minor)) : nf.format(`${sign}${s.slice(0, -d)}.${s.slice(-d)}`); // a decimal string keeps it exact
+    return out.startsWith("\u200f\u200e") ? `${out}\u200e` : out;
 }
 const qtyText = (qtyMilli) => (qtyMilli % 1000 === 0 ? String(qtyMilli / 1000) : (qtyMilli / 1000).toFixed(3));
 function receiptLines(o) {

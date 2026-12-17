@@ -23,6 +23,7 @@ FIXED = json.load(open(os.path.join(ROOT, "catalog", "fixed.v1.json"), encoding=
 PORTFOLIO = json.load(open(os.path.join(ROOT, "catalog", "portfolio.v1.json"), encoding="utf-8"))
 SUCCESS = json.load(open(os.path.join(ROOT, "catalog", "success.v1.json"), encoding="utf-8"))
 CONTROLLING = json.load(open(os.path.join(ROOT, "catalog", "controlling.v1.json"), encoding="utf-8"))
+FORECAST = json.load(open(os.path.join(ROOT, "catalog", "forecast.v1.json"), encoding="utf-8"))
 
 
 def imports(name):
@@ -182,6 +183,16 @@ class FieldOwnership(unittest.TestCase):
         self.assertEqual(set(kinds) & others, set(), "a record kind belongs to one register only")
         self.assertFalse(imports("colive.ts") & {"acclive", "invlive", "crmlive", "saleslive", "comlive", "explive", "aplive", "glcore", "revlive", "stocklive", "fixlive", "workforcelive", "paylive", "portlive", "p2plive", "successlive"})
         self.assertNotIn("colive", imports("p2plive.ts"), "LynkStock is handed the purchase gate, never brings controlling in")
+
+    def test_forecast_has_one_owner(self):
+        """LynkCRM's territories, quota plans and forecast (CRM-05, catalog/forecast.v1.json ownership): territory models, moves, quota
+        plans, categories, calls, overrides and snapshots belong to LynkCRM's forecast engine alone; the commission quotas stay the
+        commission engine's own records and only receive approved quotas through the door; LynkHR is handed in."""
+        kinds = FORECAST["ownership"]["lynkcrm"]
+        others = {k for reg in (O2C, P2P, STOCK, SOURCING, WORKFORCE, PAYROLL, EXPENSES, COMMISSION, REVENUE, FIXED, PORTFOLIO, SUCCESS, CONTROLLING) for v in reg["ownership"].values() if isinstance(v, list) for k in v}
+        self.assertEqual(len(kinds), len(set(kinds)))
+        self.assertEqual(set(kinds) & others, set(), "a record kind belongs to one register only")
+        self.assertFalse(imports("forecastlive.ts") & {"acclive", "invlive", "crmlive", "deallive", "saleslive", "comlive", "workforcelive", "paylive", "portlive", "successlive", "colive"}, "LynkCRM's records, LynkHR and the commission engine are handed in, never brought in as running code")
 
 
 if __name__ == "__main__":
