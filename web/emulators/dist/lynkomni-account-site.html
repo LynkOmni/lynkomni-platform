@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-oIxG74tddQFbQDXehcuCbI6YqzM36mQmk6YqQsLZo0A='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-CxfKVZ2nSmKIAtW90tTaoGyUq7Ad60a/t/cttV2AIQI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -1262,6 +1262,12 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .fw-chain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .fw-chain .fw-arrow { text-align: center; color: var(--text-secondary); line-height: 1; }
 .fw-card p { margin: 0; }
+/* LynkGrow's landing page preview (ts/src/growthview.ts): consent boxes, each on its own line, never ticked to start */
+.gw-ticks { display: flex; flex-direction: column; gap: 4px; margin-block: 8px; }
+.gw-tick { display: flex; align-items: flex-start; gap: 8px; min-block-size: 44px; padding-block: 10px; cursor: pointer; }
+.gw-tick input { inline-size: 20px; block-size: 20px; margin: 2px 0 0; flex: none; accent-color: var(--brand-ink); }
+.gw-page h3 { margin: 0 0 4px; font: 700 20px/1.25 var(--font-heading); }
+.gw-page > p { margin: 0 0 8px; }
 
 /* Sign-up, sign-in, Can't sign in? and the security page (ts/src/waysview.ts, section 4C points 3 and 5). Design tokens only;
    logical properties so right-to-left mirrors; text wraps in every language; corners from the token shapes. */
@@ -2131,7 +2137,7 @@ function uploadHtml(name, percent, state, t) {
 
 // ---- ts/src/hints.js
 const hEsc = (v) => v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const FORMAT_HINTS = { amount: "0", count: "0", email: "name@example.com", username: "@username", phone: "123 456 789", code_short: "A1", colour: "#0A7D3B" };
+const FORMAT_HINTS = { amount: "0", count: "0", email: "name@example.com", username: "@username", phone: "123 456 789", code_short: "A1", colour: "#0A7D3B", domain: "example.com" };
 const SENSITIVE = ["pin", "password", "card", "otp", "one-time-code", "recovery", "cvv"];
 function readerDigits(text, lang) {
     if (!lang)
@@ -2150,7 +2156,7 @@ function hintFor(kind, t, lang, example) {
         return example ?? "";
     const f = FORMAT_HINTS[kind];
     if (f !== undefined)
-        return kind === "email" || kind === "username" || kind === "colour" ? f : readerDigits(f, lang); // a colour code is written the same everywhere
+        return kind === "email" || kind === "username" || kind === "colour" || kind === "domain" ? f : readerDigits(f, lang); // a colour code is written the same everywhere
     return t(`hint_${kind}`); // screens write word hints as literal keys (t("hint_name")) so a page carries only the words it uses
 }
 function hintAttr(kind, t, lang, example) {

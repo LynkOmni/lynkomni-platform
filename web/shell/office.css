@@ -148,3 +148,9 @@
 .fw-chain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .fw-chain .fw-arrow { text-align: center; color: var(--text-secondary); line-height: 1; }
 .fw-card p { margin: 0; }
+/* LynkGrow's landing page preview (ts/src/growthview.ts): consent boxes, each on its own line, never ticked to start */
+.gw-ticks { display: flex; flex-direction: column; gap: 4px; margin-block: 8px; }
+.gw-tick { display: flex; align-items: flex-start; gap: 8px; min-block-size: 44px; padding-block: 10px; cursor: pointer; }
+.gw-tick input { inline-size: 20px; block-size: 20px; margin: 2px 0 0; flex: none; accent-color: var(--brand-ink); }
+.gw-page h3 { margin: 0 0 4px; font: 700 20px/1.25 var(--font-heading); }
+.gw-page > p { margin: 0 0 8px; }

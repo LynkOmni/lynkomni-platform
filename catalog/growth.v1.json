@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "service": "lynkgrow",
+ "rule": "Brand kits, landing pages, forms and account-based programmes are made as versions; each version is approved by someone other than the person who made it, and an approved version never changes (a change is a new version, and an older approved version can be put back). A page uses only an approved brand kit and an approved form, never a banned claim, and a page with a form always links to its privacy notice. A form never pre-ticks a consent box and never makes consent a condition of sending it; each consent is recorded with the exact wording, the form and page versions and the time, and email consent counts only once the person confirms it. Nothing in a programme contacts anyone by itself: it only reads signals, scores accounts and hands a tier's contacts to a campaign that is checked and approved as usual.",
+ "makers": ["owner", "manager"],
+ "approvers": ["owner", "manager"],
+ "states": ["draft", "in_review", "approved", "retired"],
+ "moves": {"draft": ["in_review"], "in_review": ["draft", "approved"], "approved": ["retired"], "retired": []},
+ "brand": {
+  "colour_roles": ["primary", "text", "background", "accent"],
+  "contrast_pairs": [["text", "background"], ["background", "primary"]],
+  "min_contrast_x100": 450,
+  "fonts": ["Montserrat", "Inter"],
+  "max_avoid_words": 20
+ },
+ "pages": {
+  "blocks": ["heading", "text", "image", "form", "button"],
+  "max_blocks": 30,
+  "slug_max": 60,
+  "banned_claims": ["guaranteed", "100%", "risk-free", "number one", "best in the world", "no risk"],
+  "max_versions": 100
+ },
+ "forms": {
+  "fields": ["name", "email", "phone", "company", "job_title", "country", "message"],
+  "needs_one_of": ["email", "phone"],
+  "consent_channels": ["email", "sms", "push"],
+  "consent_basis": "asked",
+  "pre_ticked": false,
+  "consent_required": false,
+  "double_opt_in": ["email"],
+  "confirm_hours": 72,
+  "same_person_minutes": 10,
+  "max_fields": 12
+ },
+ "abm": {
+  "max_accounts": 5000,
+  "tiers": [1, 2, 3],
+  "roles": ["decision_maker", "champion", "influencer", "user", "blocker"],
+  "stages": ["target", "aware", "engaged", "qualified", "opportunity"],
+  "weights": {"opened": 1, "page_view": 2, "clicked": 3, "replied": 10, "form_sent": 20, "meeting": 25},
+  "daily_cap_per_contact": 30,
+  "window_days": 90,
+  "aware_at": 1,
+  "engaged_at": 30,
+  "qualified_at": 80,
+  "qualified_roles": 2,
+  "free_mail": ["gmail.com", "outlook.com", "hotmail.com", "yahoo.com", "icloud.com", "proton.me", "mail.com"],
+  "programme_states": ["draft", "in_review", "approved", "live", "closed"],
+  "programme_moves": {"draft": ["in_review"], "in_review": ["draft", "approved"], "approved": ["live", "draft"], "live": ["closed"], "closed": []}
+ },
+ "log": ["made", "sent_for_review", "approved", "sent_back", "retired", "put_back", "submitted", "confirmed", "bot", "merged", "consent", "viewed", "accounts", "role", "meeting", "opportunity", "launched", "closed"]
+}

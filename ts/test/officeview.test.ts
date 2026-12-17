@@ -19,6 +19,7 @@ import { FB_PAGES } from "../src/feedview.js";
 import { AG_PAGES } from "../src/agentview.js";
 import { FW_PAGES } from "../src/flowview.js";
 import { GR_PAGES } from "../src/growview.js";
+import { GW_PAGES } from "../src/growthview.js";
 import { PA_PAGES } from "../src/portalview.js";
 import { FA_PAGES } from "../src/fixview.js";
 import { NAV } from "../src/navigation.generated.js";
@@ -40,7 +41,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("the service desk starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
@@ -117,6 +118,36 @@ test("LynkGrow's campaigns start empty with a first step, and a loaded sample is
   const page = v.draw("lynkcrm", "crm_orgs");
   assert.ok(page.includes(EN["c3_title"]!) && page.includes(EN["c3_area_marketing"]!) && page.includes(EN["c3_src_lynkgrow"]!), "Customer 360 with its source");
   for (const p of GR_PAGES) assert.ok(!/MISSING:/.test(v.draw(svc(p), p)), p);
+});
+test("LynkGrow's pages, forms and account programmes start empty, then the sample shows versions, consent and the account board", () => {
+  const v = view();
+  const svc = (p: string) => (p === "crm_abm" ? "lynkcrm" : "lynkgrow");
+  for (const p of GW_PAGES) assert.ok(!v.draw(svc(p), p).includes(EN["gw_sample_on"]!), `${p} shows no sample before it is loaded`);
+  v.act("of:gw:sample");
+  for (const p of GW_PAGES) { const h = v.draw(svc(p), p); assert.ok(h.includes(EN["gw_sample_on"]!), `${p} is labelled Sample`); assert.ok(!/MISSING:/.test(h), p); }
+  // Version 2 of the page waits for someone other than Ana; Grace approves it, then puts version 1 back.
+  const pg = v.gw.X.pages[0]!.id;
+  v.act(`of:gw:approve:page:${pg}`);
+  assert.ok(v.draw("lynkgrow", "gr_pages").includes(EN["gw_why_own"]!));
+  v.input("of:gw:who", "grace"); v.act(`of:gw:approve:page:${pg}`);
+  assert.equal(v.gw.X.pages[0]!.live, 2);
+  v.act(`of:gw:putback:page:${pg}:1`);
+  assert.equal(v.gw.X.pages[0]!.live, 1);
+  // A visitor sends the live form with one consent ticked: joined, LynkGrow's audience gets them with text consent only.
+  for (const [k, val] of [["name", "Lee (sample)"], ["email", "lee@acct2.example"], ["country", "RW"]] as const) v.input(`of:gw:v:${k}`, val);
+  v.act("of:gw:tick:sms");
+  v.act("of:gw:send");
+  assert.ok(v.draw("lynkgrow", "gr_pages").includes(EN["gw_ok_sent"]!));
+  const k = v.gr.X.keyFor("lee@acct2.example")!;
+  assert.deepEqual(Object.keys(v.gr.X.contacts.get(k)!.consents), ["sms"]);
+  assert.ok(v.draw("lynkgrow", "gr_forms").includes(EN["gw_cs_given"]!));
+  // Typed accounts: one good row joins, a free-mail row stays with its reason.
+  v.input("of:gw:grid:ga:0:name", "Tailspin (sample)"); v.input("of:gw:grid:ga:0:domain", "tailspin.example");
+  v.input("of:gw:grid:ga:1:name", "Free (sample)"); v.input("of:gw:grid:ga:1:domain", "gmail.com");
+  v.act("of:gw:saveaccounts");
+  assert.ok(v.gw.X.accounts.has("tailspin.example"));
+  assert.ok(v.draw("lynkgrow", "gr_abm").includes(EN["gw_why_account_free_mail"]!));
+  for (const p of GW_PAGES) assert.ok(!/MISSING:/.test(v.draw(svc(p), p)), p);
 });
 test("LynkCRM starts empty with a first step, and a loaded sample group is labelled Sample on every page", () => {
   const v = view();

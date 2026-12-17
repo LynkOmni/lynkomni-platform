@@ -1840,7 +1840,7 @@
    ],
    "step": 8,
    "text": "Brand kits, landing pages, forms with consent, approvals and versions",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "COL-001",
@@ -2524,8 +2524,8 @@
     "CNT-001",
     "MKT-001"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_grw01.test.ts; project doc claude/lynkomni-grw01-test.md"
   },
   {
    "id": "CHT-01",
