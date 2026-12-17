@@ -26,6 +26,7 @@ CONTROLLING = json.load(open(os.path.join(ROOT, "catalog", "controlling.v1.json"
 FORECAST = json.load(open(os.path.join(ROOT, "catalog", "forecast.v1.json"), encoding="utf-8"))
 PARTNERS = json.load(open(os.path.join(ROOT, "catalog", "partners.v1.json"), encoding="utf-8"))
 BOARD = json.load(open(os.path.join(ROOT, "catalog", "board.v1.json"), encoding="utf-8"))
+TREASURY = json.load(open(os.path.join(ROOT, "catalog", "treasury.v1.json"), encoding="utf-8"))
 
 
 def imports(name):
@@ -214,6 +215,17 @@ class FieldOwnership(unittest.TestCase):
         self.assertEqual(len(kinds), len(set(kinds)))
         self.assertEqual(set(kinds) & others, set(), "a record kind belongs to one register only")
         self.assertFalse(imports("boardlive.ts") & {"acclive", "glreport", "crmlive", "deallive", "workforcelive", "servicelive", "successlive", "inboxlive", "forecastlive"}, "every service is a door handed in")
+
+
+    def test_cash_forecast_has_one_owner(self):
+        """LynkAcc's cash forecast (ERP-11B, catalog/treasury.v1.json ownership): forecasts, typed lines, scenarios, minimums,
+        snapshots and the log of looks belong to LynkAcc's cash engine alone; it reads the books handed in and takes LynkHR's
+        payroll only through its door, never bringing in another engine as running code."""
+        kinds = TREASURY["ownership"]["lynkacc"]
+        others = {k for reg in (O2C, P2P, STOCK, SOURCING, WORKFORCE, PAYROLL, EXPENSES, COMMISSION, REVENUE, FIXED, PORTFOLIO, SUCCESS, CONTROLLING, FORECAST, PARTNERS, BOARD) for v in reg["ownership"].values() if isinstance(v, list) for k in v}
+        self.assertEqual(len(kinds), len(set(kinds)))
+        self.assertEqual(set(kinds) & others, set(), "a record kind belongs to one register only")
+        self.assertFalse(imports("cashlive.ts") & {"acclive", "glreport", "glbank", "paylive", "workforcelive", "invlive", "aplive"}, "the books are handed in and payroll is a door")
 
 
 if __name__ == "__main__":

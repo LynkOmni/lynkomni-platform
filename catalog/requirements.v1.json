@@ -577,7 +577,7 @@
    ],
    "step": 9,
    "text": "Cash position, short-term cash forecast and liquidity scenarios",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "FA-001",
@@ -2707,8 +2707,8 @@
    "proves": [
     "BNK-006"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_erp11b.test.ts; project doc claude/lynkomni-erp11b-test.md"
   },
   {
    "id": "ERP-11C",

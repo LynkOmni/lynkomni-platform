@@ -2,7 +2,7 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
-## v0.204.0 (2026-12-17)
+## v0.205.0 (2026-12-17)
 LynkBlog in full: LynkOmni's own blog at lynkomni.com/blog, written, checked, approved and sent out from a staff desk, with LynkLetter and LynkAssist automated where they help (owner).
 - The blog: a home with search, topic chips, a featured post and the latest posts; a page per topic and a page of all topics; post pages with reading time, a table of contents, live facts (prices, product counts, languages, countries) read from the registers at reading time, product cards with their plain words, related posts, Copy link, "Was this helpful?" and "Ask about this post" (LynkAssist answers only from the post's own words).
 - The desk (staff.lynkomni.com/blog, emulator blog-desk on LynkPC, each person on their own PIN): posts are written in parts and pass 17 checks (length, address, heading order, alternative text, inside links, banned absolute promises, typed prices, other companies' names, retired product names). A writer, an editor and a claims reviewer are three different people and nobody approves their own post; posts are scheduled or published, a published post changes only by a correction with a dated note approved by a second editor, and an archived post's address forwards forever.
@@ -12,6 +12,13 @@ LynkBlog in full: LynkOmni's own blog at lynkomni.com/blog, written, checked, ap
 - Rules in catalog/blog.v1.json (tools/blog_register.py), engine ts/src/bloglive.ts, pages ts/src/blogview.ts, styles web/shell/blog.css; 241 words in all 51 languages (prefix lb_) and the desk's 5 role words.
 - Beat the leader: LynkBlog is compared with WordPress (WordPress VIP for enterprise); 9 gaps built, saved posts offline in the app waits for section 7. Johnny's BLG-01 passes. Build table 114.3.
 - The website file grew to carry the blog in every language (budget raised to 2200 KB with its reason; first screen and first tap unchanged).
+
+## v0.204.0 (2026-12-17)
+- LynkAcc's cash position and 13-week cash forecast (enterprise step 9, Johnny's ERP-11B, requirement BNK-006), proven first on LynkAcc alone and then joined with LynkHR. The cash position shows every bank account in its own currency: the balance in the books, its value in the base currency only at the rates it was booked at, the last approved reconciliation (marked when older than seven days) and the bank lines not yet in the books.
+- The forecast runs 13 weeks from the day chosen in every currency held. It opens on the book balances and adds the bank lines not yet in the books, customers' open invoices and suppliers' approved bills on their due days (overdue ones in week 1, disputed amounts held out and listed), payroll (LynkHR's unpaid runs when LynkHR is used, otherwise the salary journals), the other recurring journals and lines typed with a reason. Every line names where it comes from; a recurring journal kept in the base currency for an account in another currency is listed, never converted by guess.
+- Scenarios (customers later or paying only part, suppliers paid later or partly, extra amounts with a reason) change only their own copy and never write to the books. The owner or a manager sets a minimum per currency and every week below it shows its shortfall. A forecast can be kept with its fingerprint and later compared week by week with what the bank accounts actually did. Only an owner, manager or accountant reads it, and every look is logged, refusals included.
+- Rules in catalog/treasury.v1.json (tools/treasury_register.py), engine ts/src/cashlive.ts, pages ts/src/cashview.ts: Cash position and Cash forecast in LynkAcc, Cash outlook in LynkStat; 116 words in all 51 languages (18 more reused).
+- Beat the leader: LynkAcc is compared with SAP's cash management: 4 more gaps built (cash position, 13-week forecast with traced lines, scenarios that never touch the books, forecast accuracy).
 
 ## v0.203.0 (2026-12-17)
 - LynkStat's board pack (enterprise step 9, Johnny's STA-01, requirement ANL-001 and LynkStat's door to GL-016), proven first on LynkStat alone and then joined with LynkAcc, LynkCRM, LynkHR, the service desk and customer success. A pack for a month holds pipeline, revenue, margin, cash, headcount, service, customer health and renewals: 17 figures, each with its definition, read from the service that owns it at the moment the pack is prepared, never a copy.

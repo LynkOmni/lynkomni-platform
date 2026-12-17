@@ -46,7 +46,8 @@
     "https://userapps.support.sap.com/sap/support/knowledge/en/3699769",
     "https://learning.sap.com/courses/configuring-cost-center-accounting/implementing-budget-availability-control-and-commitment-management-on-cost-centers_af709022-eb3f-4e22-856d-84eb527001cc",
     "https://userapps.support.sap.com/sap/support/knowledge/en/3773461",
-    "https://userapps.support.sap.com/sap/support/knowledge/en/3469971"
+    "https://userapps.support.sap.com/sap/support/knowledge/en/3469971",
+    "https://www.sap.com/products/financial-management/cash-management.html"
    ],
    "gaps": [
     {
@@ -83,6 +84,34 @@
      "lynkomni": "Profit by customer, product, channel, region, segment, profit or cost centre with three margins and the cost to serve; every view shows what is not assigned and checks itself against the ledger's own profit for the same days",
      "built": true,
      "where": "colive.ts profit, costToServe"
+    },
+    {
+     "id": "cash_position",
+     "leader": "SAP S/4HANA Cloud for cash management: current cash position from bank connectivity, by currency, company, bank and account",
+     "lynkomni": "Every bank account in its own currency with its book balance, its base value only at booked rates, its last approved reconciliation, a stale mark after seven days and the bank lines not yet in the books, read only by an owner, manager or accountant with every look logged",
+     "built": true,
+     "where": "ts/src/cashlive.ts position, ownBalance, view (v0.204.0)"
+    },
+    {
+     "id": "cash_forecast",
+     "leader": "Short-term cash forecasts and medium-term liquidity trends with navigation to the original document",
+     "lynkomni": "A 13-week forecast in every currency held from bank lines not yet in the books, customers' open invoices (disputed amounts held out and listed), suppliers' approved bills, LynkHR's unpaid payroll runs or salary journals, other recurring journals and typed lines; every line names its source, a recurring journal kept in the base currency for a foreign account is listed, never converted by guess",
+     "built": true,
+     "where": "cashlive.ts lines, forecast, cfPayrollFrom"
+    },
+    {
+     "id": "liquidity_scenarios",
+     "leader": "Simulate future cash flows and build a liquidity plan",
+     "lynkomni": "Up to six scenarios (receipts later or partly, payments later or partly, extra amounts with a reason) that change only their own copy and never write to the books, each with its lowest balance and the weeks below a minimum the owner or a manager sets per currency",
+     "built": true,
+     "where": "cashlive.ts addScenario, setMinimum, forecast(day, scenario)"
+    },
+    {
+     "id": "forecast_accuracy",
+     "leader": "Comparison and analysis of historical and projected cash flows",
+     "lynkomni": "A forecast kept as a frozen snapshot with its fingerprint and compared week by week with what the bank accounts actually did",
+     "built": true,
+     "where": "cashlive.ts keep, accuracy, cfHash"
     },
     {
      "id": "reciprocal",
@@ -142,8 +171,8 @@
    ],
    "status": "building",
    "compared": "2026-12-17",
-   "standalone": "ts/test/johnny_erp09.test.ts: centres, cycles, profitability and budgets run on LynkAcc's books alone (ts/src/colive.ts on LiveBooks, no other LynkOmni product)",
-   "joined": "ts/test/johnny_erp09.test.ts: LynkHR's head count through coTakeHeadcount and LynkStock's purchase requests through coCommitmentsFrom and coProcureGate"
+   "standalone": "ts/test/johnny_erp09.test.ts: centres, cycles, profitability and budgets run on LynkAcc's books alone (ts/src/colive.ts on LiveBooks, no other LynkOmni product); ts/test/johnny_erp11b.test.ts: the cash position and 13-week forecast on LynkAcc's books alone (ts/src/cashlive.ts)",
+   "joined": "ts/test/johnny_erp09.test.ts: LynkHR's head count through coTakeHeadcount and LynkStock's purchase requests through coCommitmentsFrom and coProcureGate; ts/test/johnny_erp11b.test.ts: LynkHR's payroll runs through cfPayrollFrom"
   },
   {
    "id": "lynkinv",
@@ -1778,7 +1807,7 @@
      "leader": "Draft, pending and published, with more editorial states and approvals through plugins or VIP governance",
      "lynkomni": "Draft, in review, changes asked, approved, scheduled, published and archived built in; the writer never approves; the editor and the claims reviewer are different people",
      "built": true,
-     "where": "ts/src/bloglive.ts submit, review (v0.204.0)"
+     "where": "ts/src/bloglive.ts submit, review (v0.205.0)"
     },
     {
      "id": "live_facts",
