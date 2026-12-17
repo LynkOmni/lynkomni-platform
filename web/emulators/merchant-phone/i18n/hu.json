@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "ca17c783fb0f5fb745df5411c1a571082e0597232b891cfa5aed8df31bb3fa73",
+ "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
  "texts": {
   "account": "Fiók",
   "active": "Aktív",
@@ -270,6 +270,7 @@
   "it_figures_visible": "Minden szám mutatja, honnan származik",
   "it_financing": "Finanszírozás",
   "it_float": "Váltópénz",
+  "it_flows": "Automatizálás-szerkesztő",
   "it_follow_ups": "Utókövetések",
   "it_groups": "Csoportok",
   "it_growth": "Növekedés",

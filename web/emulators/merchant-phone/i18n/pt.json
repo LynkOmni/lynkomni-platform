@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "ca17c783fb0f5fb745df5411c1a571082e0597232b891cfa5aed8df31bb3fa73",
+ "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
  "texts": {
   "account": "Conta",
   "active": "Ativo",
@@ -270,6 +270,7 @@
   "it_figures_visible": "Cada número mostra de onde vem",
   "it_financing": "Financiamento",
   "it_float": "Saldo de operação",
+  "it_flows": "Criador de automações",
   "it_follow_ups": "Acompanhamentos",
   "it_groups": "Grupos",
   "it_growth": "Crescimento",

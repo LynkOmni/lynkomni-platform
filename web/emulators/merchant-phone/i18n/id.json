@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "ca17c783fb0f5fb745df5411c1a571082e0597232b891cfa5aed8df31bb3fa73",
+ "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
  "texts": {
   "account": "Akun",
   "active": "Aktif",
@@ -270,6 +270,7 @@
   "it_figures_visible": "Setiap angka menunjukkan asalnya",
   "it_financing": "Pembiayaan",
   "it_float": "Saldo kerja",
+  "it_flows": "Pembuat otomasi",
   "it_follow_ups": "Tindak lanjut",
   "it_groups": "Grup",
   "it_growth": "Pertumbuhan",

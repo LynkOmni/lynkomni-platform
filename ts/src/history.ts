@@ -80,6 +80,8 @@ export interface Start { address: string; device?: Device; shared?: boolean; out
 export class Trail {
   entries: Entry[];
   index = 0;
+  /** How many entries have left the start of the trail at max_entries: a browser mark keeps its place as dropped + index. */
+  dropped = 0;
   popups: string[] = [];
   private recentList: string[] = [];
   device: Device; readonly shared: boolean;
@@ -121,7 +123,7 @@ export class Trail {
       this.entries.push(entry);
       this.index += 1;
       const over = this.entries.length - this.R.max_entries;
-      if (over > 0) { this.entries.splice(0, over); this.index -= over; }
+      if (over > 0) { this.entries.splice(0, over); this.index -= over; this.dropped += over; }
       this.popups = [];
     }
     this.seen(address, entry.kind);
@@ -267,7 +269,7 @@ export class BrowserTrail {
     return { here: t.here.address, shown: t.here.address, index: t.index, entries: t.entries.map((e) => e.address), canBack: t.canBack(), canForward: t.canForward() };
   }
 
-  private mark(popup?: string): Mark { return popup ? { lo: this.trail.index, gen: this.gen, popup } : { lo: this.trail.index, gen: this.gen }; }
+  private mark(popup?: string): Mark { const lo = this.trail.dropped + this.trail.index; return popup ? { lo, gen: this.gen, popup } : { lo, gen: this.gen }; }
   private keepView(): void { if (this.host.view) this.trail.saveState(this.host.view()); }
 
   /** Go somewhere inside the app. Refuses an address that would hold a secret. */
@@ -324,6 +326,7 @@ export class BrowserTrail {
       return;
     }
     const t = this.trail;
+    m = { ...m, lo: Math.max(0, m.lo - t.dropped) };   // the mark's place in the trail as it is kept now (older entries left at max_entries)
     if (t.popups.length && m.lo === t.index && !m.popup) {   // Back closed the top pop-up
       const r = t.closePopup(); this.host.closePopup?.(r.popup as string); return;
     }

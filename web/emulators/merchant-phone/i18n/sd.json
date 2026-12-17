@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "ca17c783fb0f5fb745df5411c1a571082e0597232b891cfa5aed8df31bb3fa73",
+ "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
  "texts": {
   "account": "اڪائونٽ",
   "active": "فعال",
@@ -270,6 +270,7 @@
   "it_figures_visible": "هر انگ ٻڌائي ٿو ته ڪٿان آيو",
   "it_financing": "مالي مدد",
   "it_float": "ڪم جو بيلنس",
+  "it_flows": "خودڪار ڪم ٺاهيندڙ",
   "it_follow_ups": "فالو اپ",
   "it_groups": "گروپ",
   "it_growth": "واڌ",

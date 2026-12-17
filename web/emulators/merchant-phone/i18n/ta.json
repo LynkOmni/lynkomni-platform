@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "ca17c783fb0f5fb745df5411c1a571082e0597232b891cfa5aed8df31bb3fa73",
+ "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
  "texts": {
   "account": "கணக்கு",
   "active": "செயலில்",
@@ -270,6 +270,7 @@
   "it_figures_visible": "ஒவ்வொரு எண்ணும் அது எங்கிருந்து வருகிறது எனக் காட்டும்",
   "it_financing": "நிதியுதவி",
   "it_float": "இருப்பு நிதி",
+  "it_flows": "தானியக்க உருவாக்கி",
   "it_follow_ups": "பின்தொடர்தல்கள்",
   "it_groups": "குழுக்கள்",
   "it_growth": "வளர்ச்சி",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "ca17c783fb0f5fb745df5411c1a571082e0597232b891cfa5aed8df31bb3fa73",
+ "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
  "texts": {
   "account": "Teugatupe",
   "active": "Ola",
@@ -270,6 +270,7 @@
   "it_figures_visible": "E faaali e numera taitasi le mea na sau ai",
   "it_financing": "Faatupeina",
   "it_float": "Tupe suiga",
+  "it_flows": "Fausia o galuega otometi",
   "it_follow_ups": "Mulimuli atu",
   "it_groups": "Vaega",
   "it_growth": "Tuputupu aʻe",

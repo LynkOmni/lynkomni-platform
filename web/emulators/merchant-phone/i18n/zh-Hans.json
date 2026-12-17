@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "ca17c783fb0f5fb745df5411c1a571082e0597232b891cfa5aed8df31bb3fa73",
+ "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
  "texts": {
   "account": "账户",
   "active": "使用中",
@@ -270,6 +270,7 @@
   "it_figures_visible": "每个数字都标明来源",
   "it_financing": "融资",
   "it_float": "营运余额",
+  "it_flows": "自动化构建器",
   "it_follow_ups": "跟进",
   "it_groups": "分组",
   "it_growth": "增长",

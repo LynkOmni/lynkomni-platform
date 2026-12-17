@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-6fslIKVl4XSq1/p5yTSMcOqEhxtoXLXwNfyBhtzFU0E='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-HTrc82HR2F8TbdVpcQbf2A/IHkBzOlRhhTn9FC1VXGU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Partner Hub Connect on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own staff screen at staff.lynkomni.com/partner-hub/connect: find who can provide a service in a country, request access, add keys to the secret store, test in the sandbox, record the contract, two approvals, go live and unplug.">
@@ -5426,6 +5426,7 @@ class Trail {
     R;
     entries;
     index = 0;
+    dropped = 0;
     popups = [];
     recentList = [];
     device;
@@ -5475,6 +5476,7 @@ class Trail {
             if (over > 0) {
                 this.entries.splice(0, over);
                 this.index -= over;
+                this.dropped += over;
             }
             this.popups = [];
         }
@@ -5625,7 +5627,7 @@ class BrowserTrail {
         const t = this.trail;
         return { here: t.here.address, shown: t.here.address, index: t.index, entries: t.entries.map((e) => e.address), canBack: t.canBack(), canForward: t.canForward() };
     }
-    mark(popup) { return popup ? { lo: this.trail.index, gen: this.gen, popup } : { lo: this.trail.index, gen: this.gen }; }
+    mark(popup) { const lo = this.trail.dropped + this.trail.index; return popup ? { lo, gen: this.gen, popup } : { lo, gen: this.gen }; }
     keepView() { if (this.host.view)
         this.trail.saveState(this.host.view()); }
     go(kind, address, state, flow) {
@@ -5697,6 +5699,7 @@ class BrowserTrail {
             return;
         }
         const t = this.trail;
+        m = { ...m, lo: Math.max(0, m.lo - t.dropped) }; // the mark's place in the trail as it is kept now (older entries left at max_entries)
         if (t.popups.length && m.lo === t.index && !m.popup) { // Back closed the top pop-up
             const r = t.closePopup();
             this.host.closePopup?.(r.popup);

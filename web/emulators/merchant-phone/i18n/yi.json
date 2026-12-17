@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "ca17c783fb0f5fb745df5411c1a571082e0597232b891cfa5aed8df31bb3fa73",
+ "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
  "texts": {
   "account": "חשבון",
   "active": "אַקטיוו",
@@ -270,6 +270,7 @@
   "it_figures_visible": "יעדער צאָל ווײַזט פֿון וואַנען ער קומט",
   "it_financing": "פֿינאַנצירונג",
   "it_float": "אַרבעט באַלאַנס",
+  "it_flows": "אויטאָמאַציע־בויער",
   "it_follow_ups": "נאָכגיין",
   "it_groups": "גרופּעס",
   "it_growth": "וווּקס",
