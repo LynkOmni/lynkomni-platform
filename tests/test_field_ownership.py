@@ -25,6 +25,7 @@ SUCCESS = json.load(open(os.path.join(ROOT, "catalog", "success.v1.json"), encod
 CONTROLLING = json.load(open(os.path.join(ROOT, "catalog", "controlling.v1.json"), encoding="utf-8"))
 FORECAST = json.load(open(os.path.join(ROOT, "catalog", "forecast.v1.json"), encoding="utf-8"))
 PARTNERS = json.load(open(os.path.join(ROOT, "catalog", "partners.v1.json"), encoding="utf-8"))
+BOARD = json.load(open(os.path.join(ROOT, "catalog", "board.v1.json"), encoding="utf-8"))
 
 
 def imports(name):
@@ -204,6 +205,15 @@ class FieldOwnership(unittest.TestCase):
         self.assertEqual(len(kinds), len(set(kinds)))
         self.assertEqual(set(kinds) & others, set(), "a record kind belongs to one register only")
         self.assertFalse(imports("partnerlive.ts") & {"acclive", "invlive", "crmlive", "deallive", "saleslive", "comlive", "workforcelive", "paylive", "explive", "forecastlive"}, "LynkCRM's records, LynkAcc and the payment partner are handed in, never brought in as running code")
+
+    def test_board_packs_have_one_owner(self):
+        """LynkStat's board pack (STA-01, catalog/board.v1.json ownership): packs, typed figures, own measures and the log of looks
+        belong to LynkStat's board engine alone; every service it reads is a door handed in, never brought in as running code."""
+        kinds = BOARD["ownership"]["lynkstat"]
+        others = {k for reg in (O2C, P2P, STOCK, SOURCING, WORKFORCE, PAYROLL, EXPENSES, COMMISSION, REVENUE, FIXED, PORTFOLIO, SUCCESS, CONTROLLING, FORECAST, PARTNERS) for v in reg["ownership"].values() if isinstance(v, list) for k in v}
+        self.assertEqual(len(kinds), len(set(kinds)))
+        self.assertEqual(set(kinds) & others, set(), "a record kind belongs to one register only")
+        self.assertFalse(imports("boardlive.ts") & {"acclive", "glreport", "crmlive", "deallive", "workforcelive", "servicelive", "successlive", "inboxlive", "forecastlive"}, "every service is a door handed in")
 
 
 if __name__ == "__main__":

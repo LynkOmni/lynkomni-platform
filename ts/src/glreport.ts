@@ -5,7 +5,7 @@
  *  run with row errors first, keyed so the same rows never join twice, and undone as one (MDM-004). Figures come only from the
  *  books (ts/src/acclive.ts); this module keeps the runs, budgets, views and logs. LiveBooks holds one GlReports as books.reps. */
 import { GL } from "./gl.generated.js";
-import { shaHex, shaUtf8 } from "./sha256.js";
+import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 import { budgetVsActual } from "./books.js";
 import type { LiveBooks } from "./acclive.js";
 
@@ -55,12 +55,14 @@ export function reportFigures(B: LiveBooks, p: ReportParams, budgets: Record<str
   try {
     const chart = B.chart(), type = (c: string): string => chart[c]?.type ?? "";
     const before = (d: string): string => rpDayOf(rpDayNo(d) - 1);
-    const moves = (from: string, to: string): Record<string, number> => { const a = B.rawTb(to), b = B.rawTb(before(from)), out: Record<string, number> = {}; for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { const v = (a[k] ?? 0) - (b[k] ?? 0); if (v) out[k] = v; } return out; };
+    // a period's movements never count the year-end close (it only moves the year's result into equity), as in LynkAcc's statements
+    const notClose = (e: { kind: string }): boolean => e.kind !== "adj_year_end";
+    const moves = (from: string, to: string, close = false): Record<string, number> => { const a = B.rawTb(to, close ? undefined : notClose), b = B.rawTb(before(from), close ? undefined : notClose), out: Record<string, number> = {}; for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { const v = (a[k] ?? 0) - (b[k] ?? 0); if (v) out[k] = v; } return out; };
     const bal = (to: string): Record<string, number> => B.rawTb(to);
     const pick = (from: string, to: string): Record<string, number> => {
       // a trial balance shows each account as debit (plus) or credit (minus), so its total is the difference between them: nothing
       if (p.report === "trial_balance") { const t = bal(to), out: Record<string, number> = {}; for (const [k, v] of Object.entries(t)) out[k] = (["asset", "expense"].includes(type(k)) !== !!chart[k]?.contra) ? v : -v; return out; }
-      if (p.report === "balance_sheet") { const t = bal(to), out: Record<string, number> = {}; for (const [k, v] of Object.entries(t)) if (["asset", "liability", "equity"].includes(type(k))) out[k] = v; const m = moves(`${to.slice(0, 4)}-01-01`, to); out["profit"] = Object.entries(m).reduce((s, [k, v]) => s + (type(k) === "income" ? v : type(k) === "expense" ? -v : 0), 0); return out; }
+      if (p.report === "balance_sheet") { const t = bal(to), out: Record<string, number> = {}; for (const [k, v] of Object.entries(t)) if (["asset", "liability", "equity"].includes(type(k))) out[k] = v; const m = moves(`${to.slice(0, 4)}-01-01`, to, true); out["profit"] = Object.entries(m).reduce((s, [k, v]) => s + (type(k) === "income" ? (chart[k]?.contra ? -v : v) : type(k) === "expense" ? (chart[k]?.contra ? v : -v) : 0), 0); return out; }
       if (p.report === "profit_and_loss") { const m = moves(from, to), out: Record<string, number> = {}; for (const [k, v] of Object.entries(m)) if (type(k) === "income" || type(k) === "expense") out[k] = v; return out; }
       if (p.report === "ledger") { const out: Record<string, number> = {}; for (const l of B.ledger(p.account)) if (l.date >= from && l.date <= to) out[l.id] = (out[l.id] ?? 0) + l.amount; return out; }
       if (p.report === "journals") { const out: Record<string, number> = {}; for (const e of B.entries) if (e.date >= from && e.date <= to && B.inLedger(e)) out[e.id] = e.lines.reduce((s, [, d]) => s + d, 0); return out; }
@@ -73,14 +75,15 @@ export function reportFigures(B: LiveBooks, p: ReportParams, budgets: Record<str
     if (p.report === "ledger" || p.report === "journals") keys.sort((a, b) => { const x = B.entries.find((e) => e.id === a), y = B.entries.find((e) => e.id === b); return (x?.date ?? "").localeCompare(y?.date ?? "") || (x?.no ?? 0) - (y?.no ?? 0); });
     else keys.sort((a, b) => a === "profit" ? 1 : b === "profit" ? -1 : a.localeCompare(b));
     const rows = keys.map((k) => ({ key: k, amount: now[k] ?? 0, compare: p.report === "budget_vs_actual" ? budgets[k] ?? 0 : then ? then[k] ?? 0 : null })).filter((r) => r.amount || r.compare);
-    const signed = (r: ReportRow, v: number): number => p.report === "profit_and_loss" ? (type(r.key) === "income" ? v : -v) : v;
+    // a contra account (sales returns, for example) grows against its type, so it is taken off rather than added
+    const signed = (r: ReportRow, v: number): number => p.report === "profit_and_loss" ? ((type(r.key) === "income") !== !!chart[r.key]?.contra ? v : -v) : v;
     const total = p.report === "trial_balance" || p.report === "ledger" || p.report === "journals" ? rows.reduce((s, r) => s + r.amount, 0) : rows.reduce((s, r) => s + signed(r, r.amount), 0);
     const compareTotal = rows.some((r) => r.compare !== null) ? rows.reduce((s, r) => s + signed(r, r.compare ?? 0), 0) : null;
     return { rows, total, compareTotal, from: p.from, to: p.to, cFrom: cp?.[0] ?? null, cTo: cp?.[1] ?? null };
   } finally { B.readLedger = keep; }
 }
 /** The fingerprint of a report's figures: the same parameters on unchanged books give the same fingerprint. */
-export const figuresHash = (f: ReportFigures): string => shaHex(shaUtf8(JSON.stringify(f)));
+export const figuresHash = (f: ReportFigures): string => shaHex(sha256(shaUtf8(JSON.stringify(f))));
 
 /** Drill-through (GL-015): one journal with the source documents kept with it, its approval steps and its audit links. */
 export function journalTrail(B: LiveBooks, entryId: string) {
@@ -148,7 +151,7 @@ export class GlReports {
 
   // ---- imports (MDM-004) --------------------------------------------------------------------------------------------------------
   /** The key of an import: its kind and the fingerprint of its rows. */
-  static key(kind: string, rows: readonly (readonly string[])[]): string { return `${kind}:${shaHex(shaUtf8(JSON.stringify(rows)))}`; }
+  static key(kind: string, rows: readonly (readonly string[])[]): string { return `${kind}:${shaHex(sha256(shaUtf8(JSON.stringify(rows))))}`; }
   seenImport(key: string): ImportLog | null { return this.imports.find((i) => i.key === key && !i.undone) ?? null; }
   logImport(kind: string, key: string, ids: readonly string[], by: string): RepResult {
     if (!GL_IMPORT_KINDS.includes(kind)) return rNo("acl_why_state");
