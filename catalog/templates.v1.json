@@ -451,6 +451,9 @@
   "agents": {
    "template": "list"
   },
+  "flows": {
+   "template": "list"
+  },
   "suggestions": {
    "template": "settings"
   }

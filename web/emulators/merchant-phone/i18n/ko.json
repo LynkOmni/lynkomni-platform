@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "ca17c783fb0f5fb745df5411c1a571082e0597232b891cfa5aed8df31bb3fa73",
+ "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
  "texts": {
   "account": "계정",
   "active": "활성",
@@ -270,6 +270,7 @@
   "it_figures_visible": "모든 숫자에 출처 표시",
   "it_financing": "자금 조달",
   "it_float": "운영 잔액",
+  "it_flows": "자동화 빌더",
   "it_follow_ups": "후속 연락",
   "it_groups": "그룹",
   "it_growth": "성장",

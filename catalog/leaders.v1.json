@@ -1313,13 +1313,117 @@
    "id": "flow",
    "name": "LynkFlow",
    "kind": "platform_service",
-   "home_section": null,
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "home_section": "4",
+   "leader": "Salesforce Flow (Flow Builder with flow versions, the Debug panel and the new Test Mode, fault paths, record-triggered and scheduled flows, running as another user)",
+   "sources": [
+    "https://admin.salesforce.com/blog/2026/flow-test-mode-beta-the-future-of-flow-testing",
+    "https://www.salesforceben.com/salesforce-flow-testing-just-got-easier-with-new-test-mode/",
+    "https://www.salesforceben.com/your-guide-to-debugging-salesforce-flows/",
+    "https://www.positioniseverything.net/how-to-test-salesforce-flows-before-deploying-them/",
+    "https://trailhead.salesforce.com/content/learn/modules/flow-implementation-2/handle-flow-errors-with-fault-paths",
+    "https://trailhead.salesforce.com/content/learn/modules/flow-testing-and-distribution/make-sure-your-flow-works"
+   ],
+   "gaps": [
+    {
+     "id": "simulation",
+     "leader": "Debug runs a flow step by step, but closing or restarting a running flow does not roll back actions, callouts or database changes already made",
+     "lynkomni": "A simulation runs the version on past events and reports runs, skipped runs, actions, refusals, holds, loops and waits while writing and sending nothing; a version can only be sent for approval once its current fingerprint is simulated",
+     "built": true,
+     "where": "ts/src/flowlive.ts simulate, submit (v0.197.0)"
+    },
+    {
+     "id": "approval",
+     "leader": "Anyone with the right permission activates a flow version",
+     "lynkomni": "Approval by someone other than the builder, and for any step that touches money a second approval by an accountant or the owner who is a different person again",
+     "built": true,
+     "where": "flowlive.ts approve; catalog/flows.v1.json approvers, money_approvers"
+    },
+    {
+     "id": "immutable",
+     "leader": "Flow versions; an active version can be replaced by activating another",
+     "lynkomni": "A published version is frozen and keeps its fingerprint, checked on demand; an edit makes a new draft while the old version keeps running, and runs already waiting finish on the version they started",
+     "built": true,
+     "where": "flowlive.ts publish, verify, newVersion, fwPrint"
+    },
+    {
+     "id": "once",
+     "leader": "Record-triggered flows can run again on re-saves; avoiding duplicates is the builder's job",
+     "lynkomni": "One run per event and version, one action per step and target key, so a repeated event or a retry never does anything twice",
+     "built": true,
+     "where": "flowlive.ts emit, execOnce (doneKeys)"
+    },
+    {
+     "id": "loops",
+     "leader": "Recursion limits and governor limits end a transaction with an error",
+     "lynkomni": "A chain of automations stops cleanly at max_depth or when it comes back to itself, shown as stopped with its reason; a simulation reports a loop before publishing",
+     "built": true,
+     "where": "flowlive.ts advance, wouldLoop; catalog/flows.v1.json limits"
+    },
+    {
+     "id": "fan_out",
+     "leader": "Bulk updates run inside batch limits with no human checkpoint",
+     "lynkomni": "A step over many records waits for an owner or manager to let it continue, above fan_out_max",
+     "built": true,
+     "where": "flowlive.ts advance (held), release"
+    },
+    {
+     "id": "faults",
+     "leader": "Fault paths are drawn by hand for each element; unhandled faults stop the flow with a generic error",
+     "lynkomni": "Passing failures retry on fixed growing waits with the same key, then go to dead letters; lasting failures (rights, accounting, consent, missing) go there at once; a person retries or discards with a reason",
+     "built": true,
+     "where": "flowlive.ts attempt, retryDead, discardDead; catalog/flows.v1.json retry, lasting"
+    },
+    {
+     "id": "acts_as",
+     "leader": "Flows run in system context or as the user, chosen per flow",
+     "lynkomni": "Every run acts as the person it runs for, through that person's base role rights in every area; only the owner names another person; messages only to customers who consented; money steps only write drafts in LynkAcc",
+     "built": true,
+     "where": "flowlive.ts actionProblem, create; fwCrmDoor, fwBooksDoor"
+    },
+    {
+     "id": "branches",
+     "leader": "Decision elements with several outcomes and their own paths",
+     "lynkomni": "Conditions gate a run today; several outcomes with their own paths are to build",
+     "built": false,
+     "where": null
+    },
+    {
+     "id": "schedules",
+     "leader": "Scheduled flows and scheduled paths",
+     "lynkomni": "Waits run on the clock today; flows started by a schedule are to build",
+     "built": false,
+     "where": null
+    },
+    {
+     "id": "subflows",
+     "leader": "Subflows called from other flows",
+     "lynkomni": "Automations call each other by signal today; reusable sub-automations with inputs are to build",
+     "built": false,
+     "where": null
+    },
+    {
+     "id": "saved_tests",
+     "leader": "Test Mode saves debug runs as repeatable tests with expected results and coverage",
+     "lynkomni": "Simulation on past events today; saved scenarios with expected results and coverage are to build",
+     "built": false,
+     "where": null
+    },
+    {
+     "id": "any_record",
+     "leader": "Triggers on any object's create, update or delete",
+     "lynkomni": "Six business triggers today; a trigger on any registered record change is to build",
+     "built": false,
+     "where": null
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "FLW-01"
+   ],
+   "status": "building",
+   "compared": "2026-12-17",
+   "standalone": "ts/test/johnny_flw01.test.ts: the first three tests use LynkFlow's engine alone (records in memory)",
+   "joined": "ts/test/johnny_flw01.test.ts: the fourth test joins LynkCRM's records and LynkAcc's books"
   },
   {
    "id": "mesh",

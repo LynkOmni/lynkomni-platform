@@ -1808,7 +1808,7 @@
    ],
    "step": 7,
    "text": "Visual builder; draft, simulate, approve, publish, pause, retire; published versions immutable",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "AI-002",
@@ -2646,8 +2646,8 @@
     "AUT-001",
     "AUT-002"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_flw01.test.ts; project doc claude/lynkomni-flw01-test.md"
   },
   {
    "id": "ERP-11",

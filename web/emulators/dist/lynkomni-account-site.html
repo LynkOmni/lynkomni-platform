@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-RG4zfx8Q0d42eX04eqzuuG79gPJ+Ft1LQLnHgx7h3Cs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-WRqoJLyNCUbUDekl+d4Fa5vMAl4FXBwWn5b+ud6pJ/A='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -1258,6 +1258,10 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .gl-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-block-size: 76px; padding: 12px; text-align: start; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-primary); font: inherit; cursor: pointer; overflow-wrap: anywhere; }
 .gl-tile strong { font: 700 20px/1.2 var(--font-heading); }
 .gl-tile:focus-visible { outline: 2px solid var(--brand-ink); outline-offset: 2px; }
+/* LynkFlow's visual builder (ts/src/flowview.ts): the trigger and each step as a card, joined by arrows */
+.fw-chain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.fw-chain .fw-arrow { text-align: center; color: var(--text-secondary); line-height: 1; }
+.fw-card p { margin: 0; }
 
 /* Sign-up, sign-in, Can't sign in? and the security page (ts/src/waysview.ts, section 4C points 3 and 5). Design tokens only;
    logical properties so right-to-left mirrors; text wraps in every language; corners from the token shapes. */
@@ -7895,6 +7899,7 @@ class Trail {
     R;
     entries;
     index = 0;
+    dropped = 0;
     popups = [];
     recentList = [];
     device;
@@ -7944,6 +7949,7 @@ class Trail {
             if (over > 0) {
                 this.entries.splice(0, over);
                 this.index -= over;
+                this.dropped += over;
             }
             this.popups = [];
         }
@@ -8094,7 +8100,7 @@ class BrowserTrail {
         const t = this.trail;
         return { here: t.here.address, shown: t.here.address, index: t.index, entries: t.entries.map((e) => e.address), canBack: t.canBack(), canForward: t.canForward() };
     }
-    mark(popup) { return popup ? { lo: this.trail.index, gen: this.gen, popup } : { lo: this.trail.index, gen: this.gen }; }
+    mark(popup) { const lo = this.trail.dropped + this.trail.index; return popup ? { lo, gen: this.gen, popup } : { lo, gen: this.gen }; }
     keepView() { if (this.host.view)
         this.trail.saveState(this.host.view()); }
     go(kind, address, state, flow) {
@@ -8166,6 +8172,7 @@ class BrowserTrail {
             return;
         }
         const t = this.trail;
+        m = { ...m, lo: Math.max(0, m.lo - t.dropped) }; // the mark's place in the trail as it is kept now (older entries left at max_entries)
         if (t.popups.length && m.lo === t.index && !m.popup) { // Back closed the top pop-up
             const r = t.closePopup();
             this.host.closePopup?.(r.popup);

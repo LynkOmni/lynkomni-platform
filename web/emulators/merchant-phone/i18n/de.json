@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "ca17c783fb0f5fb745df5411c1a571082e0597232b891cfa5aed8df31bb3fa73",
+ "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
  "texts": {
   "account": "Konto",
   "active": "Aktiv",
@@ -270,6 +270,7 @@
   "it_figures_visible": "Jede Zahl zeigt, woher sie kommt",
   "it_financing": "Finanzierung",
   "it_float": "Betriebsguthaben",
+  "it_flows": "Automatisierungs-Baukasten",
   "it_follow_ups": "Nachfassen",
   "it_groups": "Gruppen",
   "it_growth": "Wachstum",

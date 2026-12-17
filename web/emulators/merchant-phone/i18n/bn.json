@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "ca17c783fb0f5fb745df5411c1a571082e0597232b891cfa5aed8df31bb3fa73",
+ "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
  "texts": {
   "account": "অ্যাকাউন্ট",
   "active": "সক্রিয়",
@@ -270,6 +270,7 @@
   "it_figures_visible": "প্রতিটি সংখ্যা দেখায় তা কোথা থেকে এসেছে",
   "it_financing": "অর্থায়ন",
   "it_float": "ফ্লোট",
+  "it_flows": "অটোমেশন নির্মাতা",
   "it_follow_ups": "পরবর্তী পদক্ষেপ",
   "it_groups": "দল",
   "it_growth": "প্রবৃদ্ধি",

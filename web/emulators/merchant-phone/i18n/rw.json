@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "ca17c783fb0f5fb745df5411c1a571082e0597232b891cfa5aed8df31bb3fa73",
+ "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
  "texts": {
   "account": "Konti",
   "active": "Irakora",
@@ -270,6 +270,7 @@
   "it_figures_visible": "Buri mubare werekana aho uturuka",
   "it_financing": "Inguzanyo y'ishoramari",
   "it_float": "Amafaranga y'akazi",
+  "it_flows": "Umwubatsi w'ibikorwa byikora",
   "it_follow_ups": "Gukurikirana",
   "it_groups": "Amatsinda",
   "it_growth": "Iterambere",

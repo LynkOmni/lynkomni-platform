@@ -144,3 +144,7 @@
 .gl-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-block-size: 76px; padding: 12px; text-align: start; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-primary); font: inherit; cursor: pointer; overflow-wrap: anywhere; }
 .gl-tile strong { font: 700 20px/1.2 var(--font-heading); }
 .gl-tile:focus-visible { outline: 2px solid var(--brand-ink); outline-offset: 2px; }
+/* LynkFlow's visual builder (ts/src/flowview.ts): the trigger and each step as a card, joined by arrows */
+.fw-chain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.fw-chain .fw-arrow { text-align: center; color: var(--text-secondary); line-height: 1; }
+.fw-card p { margin: 0; }

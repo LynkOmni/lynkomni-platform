@@ -77,6 +77,24 @@ test("a finished payment takes its steps out; after sign-out Back never shows a 
   assert.deepEqual(b.trail.recent(), []);
 });
 
+test("past max_entries Back still moves one place at a time and lands on the right page", () => {
+  const w = fakeWindow("/home");
+  const shown: string[] = [];
+  const b = new BrowserTrail(R, w, { show: (a) => shown.push(a) });
+  const n = R.max_entries + 10;                                  // 60 pages: the first 11 entries leave the kept trail
+  for (let i = 1; i <= n; i++) b.go("page", `/p${i}`);
+  assert.equal(b.trail.entries.length, R.max_entries);
+  assert.equal(b.trail.dropped, n + 1 - R.max_entries);
+  for (let i = n - 1; i >= n + 1 - R.max_entries; i--) {          // back through every kept page, one at a time
+    const before = b.trail.index;
+    b.back();
+    assert.equal(b.trail.index, before - 1);
+    assert.equal(shown.at(-1), `/p${i}`);
+  }
+  b.forward();
+  assert.equal(shown.at(-1), `/p${n + 2 - R.max_entries}`);
+});
+
 test("on a phone Back closes the pop-up first; unsaved work asks before leaving; from outside Back goes up", async () => {
   const w = fakeWindow("/stock");
   const closed: string[] = []; const shown: string[] = [];

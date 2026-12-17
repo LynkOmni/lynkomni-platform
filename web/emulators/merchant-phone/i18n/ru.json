@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "ca17c783fb0f5fb745df5411c1a571082e0597232b891cfa5aed8df31bb3fa73",
+ "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
  "texts": {
   "account": "Аккаунт",
   "active": "Активно",
@@ -270,6 +270,7 @@
   "it_figures_visible": "Каждая цифра показывает, откуда она",
   "it_financing": "Финансирование",
   "it_float": "Оборотный остаток",
+  "it_flows": "Конструктор автоматизаций",
   "it_follow_ups": "Напоминания о контакте",
   "it_groups": "Группы",
   "it_growth": "Рост",

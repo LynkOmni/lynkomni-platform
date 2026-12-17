@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-xi8/uOhUHbrFaRTaAoqxZDz1dItkX3agL2M/aPEqIbQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-0ELodMGzEoJYM7MiUS21+vCiVKj/zEeQu1kedKsecug='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBet Betting Counter</title>
 <meta name="description" content="Interactive emulator of the LynkBet Betting Counter on LynkPOS: take a bet for a licensed operator, print its ticket, scan a ticket to check it, pay a small win from the drawer and refer a big win to head office.">
@@ -7085,6 +7085,7 @@ class Trail {
     R;
     entries;
     index = 0;
+    dropped = 0;
     popups = [];
     recentList = [];
     device;
@@ -7134,6 +7135,7 @@ class Trail {
             if (over > 0) {
                 this.entries.splice(0, over);
                 this.index -= over;
+                this.dropped += over;
             }
             this.popups = [];
         }
@@ -7284,7 +7286,7 @@ class BrowserTrail {
         const t = this.trail;
         return { here: t.here.address, shown: t.here.address, index: t.index, entries: t.entries.map((e) => e.address), canBack: t.canBack(), canForward: t.canForward() };
     }
-    mark(popup) { return popup ? { lo: this.trail.index, gen: this.gen, popup } : { lo: this.trail.index, gen: this.gen }; }
+    mark(popup) { const lo = this.trail.dropped + this.trail.index; return popup ? { lo, gen: this.gen, popup } : { lo, gen: this.gen }; }
     keepView() { if (this.host.view)
         this.trail.saveState(this.host.view()); }
     go(kind, address, state, flow) {
@@ -7356,6 +7358,7 @@ class BrowserTrail {
             return;
         }
         const t = this.trail;
+        m = { ...m, lo: Math.max(0, m.lo - t.dropped) }; // the mark's place in the trail as it is kept now (older entries left at max_entries)
         if (t.popups.length && m.lo === t.index && !m.popup) { // Back closed the top pop-up
             const r = t.closePopup();
             this.host.closePopup?.(r.popup);

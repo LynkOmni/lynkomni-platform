@@ -91,7 +91,7 @@ export class AgView {
       const act = a.stopped ? this.btn(`restart_agent:${a.id}`, "ag_restart") : this.btn(`stop_agent:${a.id}`, "ag_stop");
       return [agEsc(a.name), agEsc(this.name(a.actsFor)), agEsc(this.t(`ag_level_${a.level}`)), agEsc(a.tools.map((x) => this.t(`ag_tool_${x}`)).join(", ")), agEsc(ev), agEsc(state), act];
     });
-    const kill = `${this.field("agWhy", "why", "ag_reason", "ag_hint_reason")}<div class="acl-acts">${X.killed.has(AG_BUSINESS) ? this.btn("restart_all", "ag_restart_all", "primary") : this.btn("stop_all", "ag_stop_all", "secondary")}</div>`;
+    const kill = `${this.field("agWhy", "why", "ag_reason", X.killed.has(AG_BUSINESS) ? "ag_hint_reason" : "ag_hint_stop")}<div class="acl-acts">${X.killed.has(AG_BUSINESS) ? this.btn("restart_all", "ag_restart_all", "primary") : this.btn("stop_all", "ag_stop_all", "secondary")}</div>`;
     const levels: [string, string][] = (Object.keys(AGV.levels) as AgLevel[]).map((l) => [l, this.t(`ag_level_${l}`)]);
     const make = `${this.field("agName", "name", "ag_agent_name", "ag_hint_name")}${this.select("agFor", "for", "ag_acts_for", AG_SEATS.map((s) => [s.id, `${s.name} · ${this.t(`ag_role_${s.role}`)}`]))}${this.select("agKit", "kit", "ag_tools", [["sales", this.t("ag_kit_sales")], ["notes", this.t("ag_kit_notes")]])}${this.select("agLevel", "level", "ag_level", levels)}<div class="acl-acts">${this.btn("create", "ag_create", "primary")}</div>`;
     const setLevel = X.agents.length ? `${this.select("agPick", "agent", "ag_agent", this.agentOpts())}${this.select("agNew", "newlevel", "ag_level", levels)}<div class="acl-acts">${this.btn("level", "ag_set_level")}</div>` : "";
