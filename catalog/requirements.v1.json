@@ -1829,7 +1829,7 @@
    ],
    "step": 9,
    "text": "Pipeline, forecast, service, health and renewal dashboards with metric definitions",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "CNT-001",
@@ -2588,8 +2588,8 @@
     "ANL-001",
     "GL-016"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_sta01.test.ts; project doc claude/lynkomni-sta01-test.md"
   },
   {
    "id": "AST-01",
