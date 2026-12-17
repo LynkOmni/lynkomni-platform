@@ -3351,6 +3351,48 @@
    ],
    "build_section": 5,
    "note": "LynkBlog desk: a link, name or fact in a published post needs a person"
+  },
+  {
+   "id": "idea_status_changed",
+   "area": "feedback",
+   "trigger": "SuggestionStatusChanged",
+   "audience": "person",
+   "basis": "opt_in",
+   "priority": "low",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "daily",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "open_idea"
+   ],
+   "build_section": 5,
+   "note": "LynkFeedback: an idea the person suggested, voted for or follows changed status (under review, planned, in progress, done with its version, not planned with its reason), in their language, respecting their settings"
+  },
+  {
+   "id": "idea_shipped_thanks",
+   "area": "feedback",
+   "trigger": "SuggestionStatusChanged",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "low",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "open_idea"
+   ],
+   "build_section": 5,
+   "note": "LynkFeedback: thanks to the person whose idea shipped, with its version and the plan credit (never cash)"
   }
  ],
  "system": {

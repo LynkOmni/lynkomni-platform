@@ -3400,6 +3400,63 @@
      "progress": {}
     }
    ]
+  },
+  {
+   "id": "115.2",
+   "update": "FEEDBACK UPDATE",
+   "blueprint_section": 115,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "FEEDBACK UPDATE (LynkFeedback): The shared part, this register and the universal rule, the website page and the ideas board, Suggest an improvement and Rate this service in every service's menu, fair voting, accessibility.",
+     "done": {
+      "5": "v0.206.0"
+     },
+     "progress": {}
+    },
+    {
+     "sections": [
+      "6"
+     ],
+     "part": "FEEDBACK UPDATE (LynkFeedback): The tracker, help and Was this helpful?, LynkAssist, the message register entries, the small questions, What's new notes.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "FEEDBACK UPDATE (LynkFeedback): The person's own suggestions and ratings in the account, the leaving question, early access opt-in.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "FEEDBACK UPDATE (LynkFeedback): The staff feedback desk, ratings, support case ratings, the yearly recommend score, many-reports alerts, leader tags, the owner's weekly summary in the Control Center.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "13"
+     ],
+     "part": "FEEDBACK UPDATE (LynkFeedback): QR codes on kiosks, customer screens and shared devices; the button phone menu line.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "FEEDBACK UPDATE (LynkFeedback): The apps on every device and emulator.",
+     "done": {},
+     "progress": {}
+    }
+   ]
   }
  ]
 }

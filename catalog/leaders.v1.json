@@ -1769,13 +1769,91 @@
    "id": "feedback",
    "name": "LynkFeedback",
    "kind": "platform_service",
-   "home_section": null,
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "home_section": "5",
+   "leader": "Canny (feedback boards, feature voting, duplicate detection, public roadmap and changelog)",
+   "sources": [
+    "https://www.g2.com/products/canny",
+    "https://www.capterra.com/p/161103/Canny/",
+    "https://www.producthunt.com/p/canny/canny-changelog",
+    "https://www.getapp.com/customer-service-support-software/a/canny/"
+   ],
+   "gaps": [
+    {
+     "id": "every_service",
+     "leader": "A feedback portal or widget a company adds where it chooses",
+     "lynkomni": "Suggest an improvement and Rate this service in every service by one universal rule; a new service fails the tests until it has them",
+     "built": true,
+     "where": "catalog/universal.v1.json feedback; ts/src/ideasview.ts (v0.206.0)"
+    },
+    {
+     "id": "duplicates",
+     "leader": "Detects and merges duplicate requests",
+     "lynkomni": "Similar ideas shown while typing in any script by shared words, with merge keeping votes and followers",
+     "built": true,
+     "where": "ts/src/ideaslive.ts similar, merge"
+    },
+    {
+     "id": "faults_apart",
+     "leader": "Bugs and ideas share the board unless the team separates them",
+     "lynkomni": "Something is wrong opens a support case and a safety matter the safety report; faults never get lost on the board",
+     "built": true,
+     "where": "ideaslive.ts idRoute"
+    },
+    {
+     "id": "ratings_private",
+     "leader": "Ratings and scores beside requests, often visible to the team and customers",
+     "lynkomni": "A 1 to 5 rating per service with words, seen only by LynkOmni staff, groups under 5 hidden, every look audit-logged",
+     "built": true,
+     "where": "ideaslive.ts rate, ratingSummary, trend"
+    },
+    {
+     "id": "statuses_with_reasons",
+     "leader": "Statuses and a public roadmap",
+     "lynkomni": "Each status move carries a dated note; Done needs its version and Not planned its reason; Coming next view",
+     "built": true,
+     "where": "ideaslive.ts setStatus, comingNext"
+    },
+    {
+     "id": "closing_the_loop",
+     "leader": "Changelog and notifications to voters",
+     "lynkomni": "Author, voters and followers told in their language through the message register; plan credit for an idea that ships (never cash)",
+     "built": true,
+     "where": "ideaslive.ts setStatus told and credits; catalog/messages.v1.json idea_status_changed"
+    },
+    {
+     "id": "fair_voting",
+     "leader": "Votes, sometimes weighted by customer revenue",
+     "lynkomni": "One vote per account, equal for every plan, signed-in only, hourly limits; votes and priority are never bought",
+     "built": true,
+     "where": "ideaslive.ts vote, within"
+    },
+    {
+     "id": "polite_questions",
+     "leader": "In-app surveys a company sets up",
+     "lynkomni": "At most one small question a month, never in the first days, never on protected, customer or shared screens, Don't ask me again everywhere",
+     "built": true,
+     "where": "ideaslive.ts mayAsk, askAnswered"
+    },
+    {
+     "id": "every_language",
+     "leader": "Interface in a few languages",
+     "lynkomni": "Every word in all 51 language packs; ideas matched across languages",
+     "built": true,
+     "where": "web/ideas (fk_)"
+    },
+    {
+     "id": "staff_desk",
+     "leader": "Team dashboard with prioritisation and CRM revenue",
+     "lynkomni": "Staff feedback desk, rating trends, many-reports alert, leader tags and the owner's weekly summary in the Control Center",
+     "built": false,
+     "where": "build table 115.2 section 12"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "FBK-01"
+   ],
+   "status": "building"
   },
   {
    "id": "letter",

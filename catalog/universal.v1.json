@@ -344,6 +344,11 @@
    "id": "suggest_connected",
    "what": "While a person uses any service, connected services that make the same task easier are suggested only through catalog/suggest.v1.json: real links, a calm moment, the person's own figures, never on protected or customer screens, capped, with Not now, Never and Why am I seeing this?; standalone use is never limited",
    "enforced_by": "tests/test_suggest.py"
+  },
+  {
+   "id": "feedback",
+   "what": "Every service, sub-service and feature has Suggest an improvement and Rate this service, drawn only by the shared part ts/src/ideasview.ts from catalog/ideas.v1.json; always skippable, never asked twice in a row; ratings are seen only by LynkOmni staff (Control Center), never shown to the business, partners, advertisers, other users or the public",
+   "enforced_by": "tests/test_ideas.py"
   }
  ],
  "not_applicable": {

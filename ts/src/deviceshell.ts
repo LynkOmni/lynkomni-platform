@@ -10,8 +10,9 @@ import { askBox, lookup } from "./assist.js";
 import type { Entry as KEntry } from "./assist.js";
 import { deviceCrumbs } from "./devicekit.js";
 import { nameEntries } from "./names.js";
+import { IdeasHost, ideasLinksHtml, ideasService, ideasSheetHtml, ideasTyped } from "./ideasview.js";
 
-export type DsPanel = "" | "search" | "help" | "account" | "sync" | "locale" | "bell" | "why";
+export type DsPanel = "" | "search" | "help" | "account" | "sync" | "locale" | "bell" | "why" | "ideas";
 /** The screen in view: its register id, its title and its address on app.lynkomni.com (catalog/addresses.v1.json). */
 export interface DsScreen { id: string; title: string; path: string }
 export interface DsLocale { language: string; region: string; currency: string; english: boolean }
@@ -32,6 +33,9 @@ export interface DsHost {
   knowledge?(): KEntry[];
   /** A word for a breadcrumb step's address. */
   crumbLabel?(path: string): string;
+  /** FEEDBACK UPDATE: the service a suggestion or rating from this screen is about, with its name; null where none is offered (a
+   *  customer's screen or a protected step). Without it, the first part of the screen's address is the service. */
+  ideas?(): { service: string; name: string } | null;
 }
 
 export const APP_HOST = "app.lynkomni.com";
@@ -45,13 +49,23 @@ export class DeviceShell {
   pictures = false;
   /** The bell's filter, when it was last opened, and the line "Why am I seeing this?" is about. */
   filter = "all"; lastOpened = 0; whyNid = ""; ask = "";
+  /** LynkFeedback's Suggest an improvement and Rate this service, the same in every device app (the shared part ideasview.ts). */
+  ideas: IdeasHost;
   constructor(private h: DsHost, opts: { firstRun?: boolean } = {}) {
     this.firstRun = opts.firstRun ?? true;
+    this.ideas = new IdeasHost("you", () => ({ service: this.ideasFor()?.service ?? "", language: this.h.locale().language }));
     (globalThis as unknown as { __dsh?: DeviceShell }).__dsh = this;   // lets the layout test open each panel in every language
   }
   /** Opens a panel (or the first-run card) from outside: the layout and accessibility tests walk every shell part. */
   show(p: DsPanel | "first"): void { if (p === "first") { this.firstRun = true; this.panel = ""; } else { this.firstRun = false; this.panel = p; this.q = p === "search" ? "a" : ""; } this.note = ""; this.h.redraw(); }
 
+  /** The service this screen's suggestions and ratings are about, or null where none is offered. */
+  ideasFor(): { service: string; name: string } | null {
+    if (this.h.ideas) return this.h.ideas();
+    const sc = this.h.screen(), parts = sc.path.split("/").filter(Boolean);
+    return ideasService(parts[0] === "external" ? (parts[1] ?? "") : (parts[0] ?? sc.id));
+  }
+  private ideasLinks(): string { const f = this.ideasFor(); return f ? ideasLinksHtml(this.h.t, this.h.icon, f.service) : ""; }
   /** The address of the screen in view: every screen has its own (41 B deep links). */
   address(): string { const p = this.h.screen().path; return p.startsWith("/") ? `${APP_HOST}${p}` : p; }   // a path on the app, else a whole address
 
@@ -78,10 +92,11 @@ export class DeviceShell {
       body = `<div class="dsh-locale" role="dialog" aria-modal="true" aria-labelledby="dshLocaleT"><h2 id="dshLocaleT">${SH.esc(t("locale_title"))}</h2><dl><dt>${SH.esc(t("language"))}</dt><dd>${SH.esc(l.language)}</dd><dt>${SH.esc(t("region"))}</dt><dd>${SH.esc(l.region)}</dd><dt>${SH.esc(t("currency"))}</dt><dd>${SH.esc(l.currency)}</dd></dl>
         <button class="dsh-primary" data-act="dsh:localeok">${SH.esc(t("looks_right"))}</button>${l.english ? "" : `<button class="dsh-secondary" data-act="dsh:english" lang="en" dir="ltr">English</button>`}<button class="dsh-link" data-act="dsh:localechange">${SH.esc(t("change"))}</button><p class="dsh-note">${SH.esc(t("presentation_only"))}</p></div>`;
     } else if (p === "search") body = SH.commandBar(this.q, SH.search([...this.h.entries(), { id: "pictures", kind: "setting", title: t("low_literacy"), act: "dsh:pictures" }, ...nameEntries(t, undefined, "dsh:close")], this.q), t, icon);
-    else if (p === "help") body = SH.helpPanel(this.h.screen().title, this.h.articles(this.h.screen().id), t, icon, this.h.knowledge ? this.askPart() : "");
+    else if (p === "help") body = SH.helpPanel(this.h.screen().title, this.h.articles(this.h.screen().id), t, icon, (this.h.knowledge ? this.askPart() : "") + this.ideasLinks());
     else if (p === "bell" && this.h.lines) body = bell(this.h.lines(), { filter: this.filter, lastOpened: this.lastOpened, areas: [] }, t, icon, this.h.clock);
     else if (p === "why" && this.h.lines) { const l = this.h.lines().find((x) => x.nid === this.whyNid); body = l ? whySheet(l, t, icon) : ""; }
-    else if (p === "account") { const a = this.h.account(); body = a ? SH.accountMenu(a, t, icon) + this.picturesToggle() : ""; }
+    else if (p === "account") { const a = this.h.account(); body = a ? SH.accountMenu(a, t, icon) + this.picturesToggle() + this.ideasLinks() : ""; }
+    else if (p === "ideas") { body = ideasSheetHtml(this.ideas, t, icon, (s) => ideasService(s).name); }
     else if (p === "sync") body = SH.syncSheet(this.h.sync(), t, icon, this.h.clock);
     const note = this.note ? `<p class="dsh-note" role="status">${SH.esc(this.note)}</p>` : "";
     const close = p === "locale" ? "" : `<button class="dsh-x" data-act="dsh:close" aria-label="${SH.esc(t("close"))}">${icon("ui-close")}</button>`;
@@ -107,6 +122,7 @@ export class DeviceShell {
   /** Handles a tap. Returns true when the shell used it (the device then does nothing more with it). */
   act(a: string, fromStop = false): boolean {
     const [k = "", v = ""] = a.split(/:(.*)/s);
+    if (k === "fk") { this.ideas.act(a, Date.now()); this.panel = this.ideas.mode ? "ideas" : ""; this.note = ""; this.h.redraw(); return true; }
     const open = (p: DsPanel): true => { this.panel = p; this.note = ""; if (p === "search") this.q = ""; this.h.redraw();
       if (p === "search") document.getElementById("cmdIn")?.focus();   // ready to type at once (keyboard, "/" or Ctrl+K)
       return true; };
@@ -144,6 +160,8 @@ export class DeviceShell {
   }
   /** Typing in the search box: results follow every letter, focus stays in the box. */
   input(el: HTMLInputElement): boolean {
+    const fk = el.dataset["in"] ?? "";
+    if (fk.startsWith("fk:")) { const ok = this.ideas.input(fk, el.value); ideasTyped(el.closest(".dsh-panel, [role=dialog]") ?? document, this.ideas, fk, this.h.t, this.h.icon, (s) => ideasService(s).name); return ok; }
     if (el.id === "asIn") { this.ask = el.value.slice(0, 120); this.h.redraw(); const n = document.getElementById("asIn") as HTMLInputElement | null; if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } return true; }
     if (el.id !== "cmdIn") return false;
     const at = el.selectionStart;

@@ -23,9 +23,11 @@ import { BrowserTrail, HashWindow, MemoryWindow } from "../../../ts/src/history.
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { blogAct, blogFacts, blogFactsFrom, blogInput, blogPageHtml, sampleBlog } from "../../../ts/src/blogview.js";
 import type { BlogPage } from "../../../ts/src/blogview.js";
+import { IdeasHost, ideasBoardHtml, ideasBoardTyped, ideasLinksHtml, ideasSheetHtml, ideasTyped } from "../../../ts/src/ideasview.js";
+import type { BoardFilters } from "../../../ts/src/ideasview.js";
 
 declare const DATA: Build & { site: SiteData; blogArt: { light: string; dark: string } };
-const PAGES = ["/", "/pricing", "/payments", "/pos", "/accounting", "/cards", "/motion", "/motion/land", "/blog", "/blog/lynkpos-sells-at-the-counter-and-online-in-one-place", "/blog/topics/run-the-office", "/about"] as const;
+const PAGES = ["/", "/pricing", "/payments", "/pos", "/accounting", "/cards", "/motion", "/motion/land", "/blog", "/blog/lynkpos-sells-at-the-counter-and-online-in-one-place", "/blog/topics/run-the-office", "/feedback", "/about"] as const;
 const S: PanelState & { path: string; shown: "computer" | "phone"; menu: boolean; notified: string[]; device: DemoDevice; offline: boolean; trying: boolean; calc: number; group: string; yearly: boolean; cleared: number | null } =
   { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", path: "/", shown: "computer", menu: false, notified: [], device: "phone", offline: false, trying: false, calc: 2, group: "", yearly: false, cleared: null };
 const DEVICES_ORDER: DemoDevice[] = ["phone", "tablet", "computer"];
@@ -52,6 +54,18 @@ const EN = (k: string): string => W.english(k);
 const BLOGS = sampleBlog(blogFactsFrom(DATA.site), EN);
 const BP: Omit<BlogPage, "L" | "art"> = { site: DATA.site, blog: BLOGS, en: EN, original: false, q: "", asked: null, voted: {}, copied: "", sub: { choice: "weekly", topics: [], done: false, email: "", valid: false, consent: false, tried: false } };
 const blogPage = (): BlogPage => Object.assign(BP, { L: look(), art: S.dark ? DATA.blogArt.dark : DATA.blogArt.light }) as BlogPage;
+/** LynkFeedback (FEEDBACK UPDATE, catalog/ideas.v1.json): Suggest an improvement and Rate this service on every product page and the
+ *  public ideas board on /feedback, through the one shared part; the visitor is a signed-in sample person. */
+const IH = new IdeasHost("visitor", () => ({ service: IH.service, language: S.lang, country: C.pack().code }), EN, Date.now());
+const FB: BoardFilters = { service: "", status: "", sort: "most_voted", q: "" };
+const services = (): { id: string; name: string }[] => DATA.site.products.map((p) => ({ id: p.family, name: p.name }));
+const serviceName = (f: string): string => DATA.site.products.find((p) => p.family === f)?.name ?? f;
+function feedbackPageHtml(): string {
+  const sheet = IH.mode ? `<section class="ws-sec fk-open"><div class="ws-wrap"><div class="fk-sheetwrap">${ideasSheetHtml(IH, t, icon, serviceName)}</div></div></section>` : "";
+  return `<section class="ws-hero fk-hero"><div class="ws-wrap"><div class="ws-herotext"><h1 class="ws-display">${esc(t("fk_board"))}</h1><p class="ws-lead">${esc(t("fk_lead"))}</p><div class="ws-ctas"><button type="button" class="ws-primary" data-act="fk:suggest:${esc(FB.service)}">${esc(t("fk_suggest"))}</button><button type="button" class="ws-ghost" data-act="fk:rate:${esc(FB.service)}">${esc(t("fk_rate"))}</button></div></div></div></section>${sheet}<section class="ws-sec"><div class="ws-wrap">${ideasBoardHtml(IH, FB, t, icon, services(), false)}</div></section>`;
+}
+/** A product page ends with its own Suggest an improvement and Rate this service. */
+function productIdeas(): string { const here = DATA.site.products.find((p) => p.page === S.path); return here ? `<section class="ws-sec ws-ideas"><div class="ws-wrap">${ideasLinksHtml(t, icon, here.family)}</div></section>` : ""; }
 /** The address the visitor sees: the main website carries the language as its first step (/fr/pricing); English has none. */
 const address = (): string => addressIn(`${SITE_ORIGIN}${S.path}`, W.htmlLang() === "en" || S.lang.startsWith("xx") ? "en" : S.lang);
 /** The footer changes only with the language, theme and country, so it is drawn once for each and kept (tap budget). */
@@ -75,7 +89,7 @@ function facts(): void {
 function draw(): void {
   const el = $("#screen"); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   STOP?.();                                                         // the content waits; the header stays
-  const top = `${siteHeaderHtml(DATA.site, look())}<main id="main" class="ws-main" tabindex="-1" data-wait-area data-shape="${shapeOf(S.path)}">${(S.path.startsWith("/blog") ? blogPageHtml(blogPage(), S.path) : null) ?? sitePageHtml(DATA.site, look(), S.path)}</main>`;
+  const top = `${siteHeaderHtml(DATA.site, look())}<main id="main" class="ws-main" tabindex="-1" data-wait-area data-shape="${shapeOf(S.path)}">${S.path === "/feedback" ? feedbackPageHtml() : ((S.path.startsWith("/blog") ? blogPageHtml(blogPage(), S.path) : null) ?? sitePageHtml(DATA.site, look(), S.path) + productIdeas())}</main>`;
   // The footer stays where it is while only the header and the page change (speed budget: a tap never lays the footer out again);
   // a new language, theme or country draws everything.
   const page = el.querySelector<HTMLElement>(":scope > .ws-page"), live = page?.querySelector<HTMLElement>(":scope > footer.mainfoot"), liveKey = `${S.lang}|${S.dark}|${C.pack().code}`;
@@ -133,6 +147,8 @@ function bar(): void {
 function act(a: string): void {
   const [k = "", v = "", x = ""] = a.split(":");
   if (k === "bl") { if (blogAct(blogPage(), S.path, a)) { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
+  if (k === "fk") { IH.act(a, Date.now()); if ((v === "suggest" || v === "rate") && x) FB.service = x; if (S.path !== "/feedback" && IH.mode) { go("/feedback"); return; } const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; return; }
+  if (k === "support") { IH.close(); go("/support"); return; }
   if (k !== "site") return;
   if (v === "menu") { S.menu = !S.menu; if (S.menu) NAV.openPopup("menu"); else NAV.closedPopup(); }
   else if (v === "try") S.trying = true;
@@ -179,7 +195,8 @@ function main(): void {
     if (h && !h.disabled) { const w = h.dataset["hist"]; if (w === "back") NAV.back(); else if (w === "forward") NAV.forward(); else { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
     const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? "");
   });
-  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement, k = el.dataset["in"] ?? ""; if (k.startsWith("bl:")) blogInput(blogPage(), S.path, k, el.value); });   // typing on the blog is kept without drawing again
+  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement, k = el.dataset["in"] ?? ""; if (k.startsWith("bl:")) blogInput(blogPage(), S.path, k, el.value); else if (k === "fk:q") { FB.q = el.value; ideasBoardTyped(document, IH, FB, t, icon, services()); } else if (k.startsWith("fk:")) { IH.input(k, el.value); ideasTyped(document, IH, k, t, icon, serviceName); } });
+  document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, k = el.dataset?.["in"] ?? ""; if (k === "fk:svc" || k === "fk:st" || k === "fk:sort") { if (k === "fk:svc") FB.service = el.value; else if (k === "fk:st") FB.status = el.value; else FB.sort = el.value as BoardFilters["sort"]; const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } });   // typing on the blog is kept without drawing again
   document.addEventListener("keydown", (e) => { const el = e.target as HTMLInputElement; if (e.key === "Enter" && (el.dataset?.["in"] === "bl:q" || el.dataset?.["in"] === "bl:ask")) { e.preventDefault(); act(el.dataset["in"] === "bl:q" ? "bl:search" : "bl:ask"); return; } });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && S.menu) { e.preventDefault(); act("site:menu"); document.querySelector<HTMLElement>(".ws-menubtn")?.focus(); } });   // Escape closes the menu (102.6)
   $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); fit(); });

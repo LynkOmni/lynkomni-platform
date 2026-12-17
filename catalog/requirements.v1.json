@@ -15,7 +15,8 @@
  ],
  "shared_homes": [
   "lynkflow",
-  "lynkblog"
+  "lynkblog",
+  "lynkfeedback"
  ],
  "steps": [
   {
@@ -2838,6 +2839,19 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_blg01.test.ts; project doc claude/lynkomni-blg01-test.md"
+  },
+  {
+   "id": "FBK-01",
+   "title": "Hear every user about every LynkOmni service",
+   "does": "People suggest improvements to LynkOmni services (a fault goes to a support case instead), find a similar idea while typing and vote for it, staff moderate, merge copies and move ideas through Under review, Planned, In progress and Done with a dated note, its version or its reason, everyone who suggested, voted or follows is told and the author thanked with plan credit; people rate a service 1 to 5 with words, change it, and only LynkOmni staff see the averages with groups under 5 hidden and every look logged; the small question is asked at most once a month and never on protected screens, on LynkFeedback alone",
+   "products": [
+    "lynkfeedback"
+   ],
+   "passes": "Faults never land on the board; one vote per account and hourly limits; no status move without its note, Done without its version or Not planned without its reason; ratings never on the board and never shown to anyone but staff; groups under 5 hidden; no text in an event; works standalone",
+   "step": 8,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fbk01.test.ts; project doc claude/lynkomni-fbk01-test.md"
   }
  ]
 }
