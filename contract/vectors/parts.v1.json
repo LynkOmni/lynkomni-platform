@@ -886,6 +886,40 @@
   },
   {
    "host": "lynkomni.com",
+   "path": "/blog/{post}",
+   "trail": [
+    "/",
+    "/blog",
+    "/blog/{post}"
+   ],
+   "up": "/blog",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/blog/topics",
+   "trail": [
+    "/",
+    "/blog",
+    "/blog/topics"
+   ],
+   "up": "/blog",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/blog/topics/{topic}",
+   "trail": [
+    "/",
+    "/blog",
+    "/blog/topics",
+    "/blog/topics/{topic}"
+   ],
+   "up": "/blog/topics",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
    "path": "/booking",
    "trail": [
     "/",
@@ -15419,7 +15453,8 @@
     "/control-center",
     "/support",
     "/safety",
-    "/ads-review"
+    "/ads-review",
+    "/blog"
    ]
   },
   {
@@ -15446,7 +15481,8 @@
     "/control-center",
     "/support",
     "/safety",
-    "/ads-review"
+    "/ads-review",
+    "/blog"
    ]
   },
   {
@@ -15462,7 +15498,8 @@
     "/automations",
     "/support",
     "/safety",
-    "/ads-review"
+    "/ads-review",
+    "/blog"
    ]
   },
   {
@@ -15478,7 +15515,8 @@
     "/automations",
     "/control-center",
     "/safety",
-    "/ads-review"
+    "/ads-review",
+    "/blog"
    ]
   },
   {
@@ -15494,7 +15532,8 @@
     "/automations",
     "/control-center",
     "/support",
-    "/ads-review"
+    "/ads-review",
+    "/blog"
    ]
   },
   {
@@ -15510,8 +15549,37 @@
     "/automations",
     "/control-center",
     "/support",
-    "/safety"
+    "/safety",
+    "/blog"
    ]
+  },
+  {
+   "host": "staff.lynkomni.com",
+   "path": "/blog",
+   "trail": [
+    "/",
+    "/blog"
+   ],
+   "up": "/",
+   "siblings": [
+    "/partner-hub",
+    "/automations",
+    "/control-center",
+    "/support",
+    "/safety",
+    "/ads-review"
+   ]
+  },
+  {
+   "host": "staff.lynkomni.com",
+   "path": "/blog/{post}",
+   "trail": [
+    "/",
+    "/blog",
+    "/blog/{post}"
+   ],
+   "up": "/blog",
+   "siblings": []
   }
  ],
  "wording": [
@@ -26234,6 +26302,405 @@
     "role": "owner",
     "standing": [
      "explain_connection"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "blog_draft",
+   "ask": {
+    "role": "staff"
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "blog_draft",
+   "ask": {
+    "role": "staff",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "blog_draft",
+   "ask": {
+    "role": "staff",
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "blog_draft",
+   "ask": {
+    "role": "staff",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "blog_draft",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "blog_draft",
+   "ask": {
+    "role": "staff",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "fresh_check",
+   "class": "C"
+  },
+  {
+   "action": "blog_draft",
+   "ask": {
+    "role": "staff",
+    "switched_off": [
+     "blog_draft"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "blog_draft",
+   "ask": {
+    "role": "staff",
+    "switched_off": [
+     "blog"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "blog_draft",
+   "ask": {
+    "role": "staff",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "blog_draft",
+   "ask": {
+    "role": "staff",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "blog_draft",
+   "ask": {
+    "role": "staff",
+    "ask_owner_first": [
+     "blog_draft"
+    ]
+   },
+   "run": false,
+   "needs": "ask_owner",
+   "class": "B"
+  },
+  {
+   "action": "blog_draft",
+   "ask": {
+    "role": "staff",
+    "standing": [
+     "blog_draft"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "blog_ask",
+   "ask": {
+    "role": "person"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "blog_ask",
+   "ask": {
+    "role": "person",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "blog_ask",
+   "ask": {
+    "role": "person",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "blog_ask",
+   "ask": {
+    "role": "person",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "blog_ask",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "blog_ask",
+   "ask": {
+    "role": "person",
+    "done_today": 50
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "blog_ask",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "blog_ask"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "blog_ask",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "blog"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "blog_ask",
+   "ask": {
+    "role": "person",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "blog_ask",
+   "ask": {
+    "role": "person",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "blog_ask",
+   "ask": {
+    "role": "person",
+    "ask_owner_first": [
+     "blog_ask"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "blog_ask",
+   "ask": {
+    "role": "person",
+    "standing": [
+     "blog_ask"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "blog_explain_check",
+   "ask": {
+    "role": "staff"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "blog_explain_check",
+   "ask": {
+    "role": "staff",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "blog_explain_check",
+   "ask": {
+    "role": "staff",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "blog_explain_check",
+   "ask": {
+    "role": "staff",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "blog_explain_check",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "blog_explain_check",
+   "ask": {
+    "role": "staff",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "blog_explain_check",
+   "ask": {
+    "role": "staff",
+    "switched_off": [
+     "blog_explain_check"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "blog_explain_check",
+   "ask": {
+    "role": "staff",
+    "switched_off": [
+     "blog"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "blog_explain_check",
+   "ask": {
+    "role": "staff",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "blog_explain_check",
+   "ask": {
+    "role": "staff",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "blog_explain_check",
+   "ask": {
+    "role": "staff",
+    "ask_owner_first": [
+     "blog_explain_check"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "blog_explain_check",
+   "ask": {
+    "role": "staff",
+    "standing": [
+     "blog_explain_check"
     ]
    },
    "run": true,
@@ -37788,6 +38255,66 @@
    "action": "explain_connection",
    "ask": {
     "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "blog_draft",
+   "ask": {
+    "role": "staff"
+   },
+   "run": false,
+   "needs": "confirm",
+   "offline": "device"
+  },
+  {
+   "action": "blog_draft",
+   "ask": {
+    "role": "staff",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "blog_ask",
+   "ask": {
+    "role": "person"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "blog_ask",
+   "ask": {
+    "role": "person",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "blog_explain_check",
+   "ask": {
+    "role": "staff"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "blog_explain_check",
+   "ask": {
+    "role": "staff",
     "confirmed": true,
     "fresh_check": true
    },
