@@ -6262,7 +6262,22 @@
     "/marketing/promotions"
    ],
    "up": "/marketing",
-   "siblings": []
+   "siblings": [
+    "/marketing/campaigns"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/marketing/campaigns",
+   "trail": [
+    "/",
+    "/marketing",
+    "/marketing/campaigns"
+   ],
+   "up": "/marketing",
+   "siblings": [
+    "/marketing/promotions"
+   ]
   },
   {
    "host": "app.lynkomni.com",
@@ -8736,7 +8751,22 @@
     "/external/marketing/promotions"
    ],
    "up": "/external/marketing",
-   "siblings": []
+   "siblings": [
+    "/external/marketing/campaigns"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/marketing/campaigns",
+   "trail": [
+    "/external",
+    "/external/marketing",
+    "/external/marketing/campaigns"
+   ],
+   "up": "/external/marketing",
+   "siblings": [
+    "/external/marketing/promotions"
+   ]
   },
   {
    "host": "app.lynkomni.com",

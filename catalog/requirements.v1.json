@@ -1447,11 +1447,7 @@
    ],
    "step": 8,
    "text": "Customer 360 from sales, marketing, service, success, billing summary and usage, with source and freshness",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/crmview.ts",
-    "marker": "crl_owed_from"
-   }
+   "status": "accepted"
   },
   {
    "id": "C360-004",
@@ -1643,7 +1639,7 @@
    ],
    "step": 8,
    "text": "Campaign lifecycle with consent check, test, approval, launch and close",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "MKT-002",
@@ -1655,7 +1651,7 @@
    ],
    "step": 8,
    "text": "Static and dynamic segments, suppression, frequency caps and preview",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "MKT-003",
@@ -1667,7 +1663,7 @@
    ],
    "step": 8,
    "text": "Journey builder with triggers, branches, waits, goals, exits, experiments and simulation",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "MKT-004",
@@ -1679,7 +1675,7 @@
    ],
    "step": 8,
    "text": "Email studio with sender domains, bounces, unsubscribe and compliance log; attribution views never called proof",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "ENG-001",
@@ -2351,13 +2347,10 @@
     "MKT-002",
     "MKT-003",
     "MKT-004",
-    "CDP-001",
-    "CDP-002",
-    "PRV-001",
     "C360-003"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_crm07.test.ts; project doc claude/lynkomni-crm07-test.md"
   },
   {
    "id": "CRM-08",
@@ -2629,6 +2622,24 @@
    "step": 11,
    "proves": [
     "AI-001"
+   ],
+   "status": "due",
+   "report": null
+  },
+  {
+   "id": "CRM-07B",
+   "title": "Customer data under purpose limits",
+   "does": "Resolve identities across LynkGrow, LynkCRM and forms with confidence, a person's review and reversible merges; collect events with consent and activate audiences only for their purpose; apply each country's marketing and keeping rules once its legal review is done, with data requests and legal holds",
+   "products": [
+    "lynkcrm",
+    "lynkgrow"
+   ],
+   "passes": "Merges reversible and reviewed; nothing activated outside its purpose; country rules only after legal review",
+   "step": 11,
+   "proves": [
+    "CDP-001",
+    "CDP-002",
+    "PRV-001"
    ],
    "status": "due",
    "report": null

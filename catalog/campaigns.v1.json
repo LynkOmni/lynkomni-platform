@@ -1,0 +1,47 @@
+{
+ "version": 1,
+ "service": "lynkgrow",
+ "rule": "A campaign is built as a draft, tested only on the business's own test list, approved by someone other than its builder, then launched and closed. Nobody is ever contacted without their consent for that channel with the basis asked, and a suppression (unsubscribed, bounced, complained, do not contact) always wins over a segment. Unsubscribing stops every message at once, in every running journey, and is never undone by a later import. A frequency cap is only ever lowered by the business. A simulation writes and sends nothing. Every send, skip, bounce, complaint and unsubscribe is in the compliance log. Attribution is a view of touches, never proof of what caused a sale.",
+ "roles": ["owner", "manager", "accountant", "auditor", "staff"],
+ "builders": ["owner", "manager"],
+ "approvers": ["owner", "manager"],
+ "channels": {
+  "email": {"consent": "email", "needs_domain": true},
+  "text": {"consent": "sms", "needs_domain": false},
+  "in_app": {"consent": "push", "needs_domain": false}
+ },
+ "consent_basis": "asked",
+ "states": ["draft", "testing", "in_review", "approved", "live", "paused", "closed"],
+ "moves": {
+  "draft": ["testing"],
+  "testing": ["draft", "in_review"],
+  "in_review": ["draft", "approved"],
+  "approved": ["live", "draft"],
+  "live": ["paused", "closed"],
+  "paused": ["live", "closed"],
+  "closed": []
+ },
+ "suppressions": ["unsubscribed", "hard_bounce", "soft_bounces", "complaint", "do_not_contact"],
+ "skip_reasons": ["no_consent", "unsubscribed", "hard_bounce", "soft_bounces", "complaint", "do_not_contact", "cap", "no_address", "goal_met", "exited"],
+ "bounces": {"soft_limit": 3, "soft_days": 30},
+ "caps": {"days": 7, "per_channel": {"email": 3, "text": 2, "in_app": 5}, "all_channels": 6},
+ "test": {"max_recipients": 10},
+ "segment": {
+  "kinds": ["static", "dynamic"],
+  "fields": ["country", "language", "lifecycle", "industry", "source", "score", "opened", "clicked"],
+  "operators": ["eq", "ne", "gt", "gte", "lt", "lte", "in"]
+ },
+ "journey": {
+  "steps": ["send", "wait", "split", "experiment", "goal_check"],
+  "events": ["opened", "clicked", "purchased", "replied", "form_sent"],
+  "max_steps": 40,
+  "max_wait_days": 90,
+  "max_paths": 20,
+  "exit_always": ["unsubscribed", "hard_bounce", "complaint", "do_not_contact"]
+ },
+ "experiment": {"min_share_bp": 500, "holdout_max_bp": 5000},
+ "domains": {"states": ["pending", "verified", "failed"], "records": ["spf", "dkim", "dmarc"]},
+ "attribution": {"models": ["first_touch", "last_touch", "linear"], "window_days": 30, "label": "view"},
+ "log": ["built", "tested", "sent_for_review", "approved", "sent_back", "launched", "paused", "resumed", "closed", "sent", "skipped", "opened", "clicked", "bounced", "complained", "unsubscribed", "goal", "exited", "lead", "domain"],
+ "limits": {"max_audience": 1000000}
+}

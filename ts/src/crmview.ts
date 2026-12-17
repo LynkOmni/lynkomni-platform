@@ -4,6 +4,7 @@
  *  owes from LynkAcc's books (the two hubs serve each other), with where the figure comes from. The master starts empty with a
  *  designed first step; "Load a sample group" enters invented companies through the same actions, labelled Sample. Words live in
  *  web/office (prefixes crl_ and of_). Pages return HTML; the host binds data-act (of:crm:...) and data-in (of:crm:...). */
+import type { C360Facet } from "./c360.js";
 import { LiveCRM, CRM_KINDS, CRM_LIFECYCLES, UNDO_DAYS } from "./crmlive.js";
 import type { Account, Contact, CrmEvent, Preview } from "./crmlive.js";
 import { ACC_PEOPLE } from "./accview.js";
@@ -24,6 +25,8 @@ export interface CrmCtx {
   owedBy?: (name: string) => number | null;
   /** A customer's quotes, orders and invoices as frozen copies from LynkInv (INT-001: shown here, never changed here). */
   sales?: (name: string) => SalesStatus;
+  /** Customer 360 (C360-003): each part a frozen copy from the service that owns it, with where it came from and when. */
+  facets?: (customer: { name: string; emails: readonly string[] }) => C360Facet[];
 }
 export const CRM_PAGES = ["crm_list", "crm_orgs", "crm_contacts", "crm_duplicates", "crm_history"] as const;
 const crlEsc = (s: unknown): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -133,8 +136,19 @@ export class CrmView {
       <h2>${crlEsc(this.t("crl_owed"))}</h2>${money}<div class="acl-acts"><button class="secondary" data-act="of:crm:toacc">${crlEsc(this.t("crl_open_acc"))}</button></div>
       <h2>${crlEsc(this.t("crl_contacts"))}</h2>${contacts.length ? `<ul class="rows">${contacts.map((c) => `<li class="crl-row"><span><strong>${crlEsc(c.name)}</strong>${c.title ? ` · ${crlEsc(c.title)}` : ""}${c.tz ? ` · ${crlEsc(c.tz)}` : ""}</span><span class="note">${crlEsc(this.t(this.crm.mayContact(c.id, "email") ? "crl_may_email" : "crl_no_consent"))}</span></li>`).join("")}</ul>` : `<p class="note">${crlEsc(this.t("crl_no_contacts"))}</p>`}
       ${this.salesHtml(a.name)}
+      ${this.facetsHtml(a.name, contacts.map((c) => c.email).filter(Boolean))}
       ${subs.length ? `<h2>${crlEsc(this.t("crl_subs"))}</h2><ul class="rows">${subs.map((s) => this.accountRow(s)).join("")}</ul>` : ""}
       <h2>${crlEsc(this.t("crl_timeline"))}</h2>${this.trail(this.crm.timeline(a.id))}`;
+  }
+  /** The whole picture: each part with the service it came from and when it was read; shown here, changed only there. */
+  private facetsHtml(name: string, emails: string[]): string {
+    if (!this.c.facets) return "";
+    const f = this.c.facets({ name, emails });
+    if (!f.length) return `<h2>${crlEsc(this.t("c3_title"))}</h2><p class="note">${crlEsc(this.t("c3_how"))}</p><p class="note">${crlEsc(this.t("c3_none"))}</p>`;
+    const card = (x: C360Facet): string => `<section class="of-card c3-card"><h3>${crlEsc(this.t(`c3_area_${x.area}`))}</h3>
+      <table class="of-table"><tbody>${x.lines.map((l) => `<tr><th scope="row">${crlEsc(this.t(l.label))}</th><td>${crlEsc(l.words ? (l.words.map((w) => this.t(w)).join(", ") || this.t("c3_none")) : l.value === "" ? this.t("c3_none") : String(l.value))}</td></tr>`).join("")}</tbody></table>
+      <p class="note">${crlEsc(this.t("c3_from", { from: this.t(`c3_src_${x.from}`), at: x.at }))}</p></section>`;
+    return `<h2>${crlEsc(this.t("c3_title"))}</h2><p class="note">${crlEsc(this.t("c3_how"))}</p><div class="c3-grid">${f.map(card).join("")}</div>`;
   }
   /** Quotes, orders and invoices from LynkInv, read as copies with the day they were read; changing them happens in LynkInv. */
   private salesHtml(name: string): string {

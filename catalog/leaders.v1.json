@@ -405,16 +405,139 @@
    "name": "LynkGrow",
    "kind": "product",
    "home_section": "14",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Adobe Marketo Engage with Adobe Journey Optimizer (a Leader in the 2025 Gartner Magic Quadrant for B2B Marketing Automation Platforms, with Oracle Eloqua, HubSpot Marketing Hub and Salesforce Marketing Cloud as the other large suites compared)",
+   "sources": [
+    "https://business.adobe.com/blog/perspectives/are-you-a-cmo-o",
+    "https://www.gartner.com/en/documents/6970466",
+    "https://experienceleague.adobe.com/en/docs/journey-optimizer/using/get-started/guardrails",
+    "https://experienceleague.adobe.com/en/docs/journey-optimizer/using/orchestrate-journeys/journey-use-cases/entry-exit-criteria-guide",
+    "https://trailhead.salesforce.com/content/learn/modules/journey-builder-campaigns/build-a-journey-campaign",
+    "https://trailhead.salesforce.com/de/trailblazer-community/feed/0D5KX00000jAUVj0AO"
+   ],
+   "gaps": [
+    {
+     "id": "consent_every_send",
+     "leader": "Consent and subscription lists are kept per channel and checked by the channel's sending setup",
+     "lynkomni": "Every send checks consent asked for that channel at that moment, and LynkCRM's own consent wins at once for contacts kept there",
+     "built": true,
+     "where": "ts/src/growlive.ts why, grCrmDoor (v0.198.0)"
+    },
+    {
+     "id": "unsubscribe_exits",
+     "leader": "Leaving a journey on unsubscribe is an exit rule each journey sets up (one community answer notes the journey cannot read the subscriber list directly)",
+     "lynkomni": "Unsubscribing, a complaint, a hard bounce or do not contact takes the person out of every running journey at once, with no rule to set; the unsubscribe is written to LynkCRM too",
+     "built": true,
+     "where": "growlive.ts suppress, unsubscribe, exitAll"
+    },
+    {
+     "id": "suppression_wins",
+     "leader": "Suppression lists and filters per send",
+     "lynkomni": "A suppression always wins over a segment and a later import never takes it off",
+     "built": true,
+     "where": "growlive.ts addContacts, why"
+    },
+    {
+     "id": "caps",
+     "leader": "Frequency caps set in global settings and bypassable per journey by editors",
+     "lynkomni": "Caps per channel and across channels that the business can only lower; every capped send is logged with its reason",
+     "built": true,
+     "where": "growlive.ts setCap, why"
+    },
+    {
+     "id": "simulation",
+     "leader": "Journey testing runs chosen test profiles through a journey",
+     "lynkomni": "A simulation runs the whole journey on the real audience to its end, step by step with every skip reason, writing and sending nothing; a campaign is tested and launched only on the version simulated",
+     "built": true,
+     "where": "growlive.ts simulate, test, launch"
+    },
+    {
+     "id": "approval",
+     "leader": "Publishing rights by role",
+     "lynkomni": "Approval by someone other than the builder; tests only to the business's own test list, never a customer",
+     "built": true,
+     "where": "growlive.ts approve, setSeeds"
+    },
+    {
+     "id": "domains",
+     "leader": "Sending domains set up by an administrator",
+     "lynkomni": "No email leaves before the email partner has found SPF, DKIM and DMARC for the sending domain",
+     "built": true,
+     "where": "growlive.ts verifyDomain, domainOk"
+    },
+    {
+     "id": "compliance_log",
+     "leader": "Delivery and activity logs",
+     "lynkomni": "One compliance log of every send, skip with its reason, bounce, complaint, unsubscribe and lead",
+     "built": true,
+     "where": "growlive.ts note, logCount"
+    },
+    {
+     "id": "attribution_view",
+     "leader": "Attribution models and revenue reports",
+     "lynkomni": "First touch, last touch and shared evenly shown as views of touches, never proof, with untouched sales kept apart",
+     "built": true,
+     "where": "growlive.ts attribution"
+    },
+    {
+     "id": "leads_to_crm",
+     "leader": "Lead sync to the CRM",
+     "lynkomni": "Forms and replies become leads in LynkCRM's own lead engine with source, campaign and consent, once per person and campaign",
+     "built": true,
+     "where": "growlive.ts event, grLeadsDoor"
+    },
+    {
+     "id": "customer_360",
+     "leader": "A unified profile in the customer data platform",
+     "lynkomni": "LynkCRM's customer page shows sales, marketing, service, success, billing and usage as frozen copies with their source and when they were read",
+     "built": true,
+     "where": "ts/src/c360.ts, ts/src/crmview.ts facetsHtml"
+    },
+    {
+     "id": "landing_forms_abm",
+     "leader": "Landing pages, forms and account-based programmes",
+     "lynkomni": "Built next in GRW-01",
+     "built": false,
+     "where": null
+    },
+    {
+     "id": "send_time",
+     "leader": "Send-time and frequency optimisation by AI",
+     "lynkomni": "To build with LynkAssist, always labelled a suggestion",
+     "built": false,
+     "where": null
+    },
+    {
+     "id": "identity",
+     "leader": "Identity resolution and audience activation in a customer data platform",
+     "lynkomni": "Step 11 (task CRM-07B: CDP-001, CDP-002)",
+     "built": false,
+     "where": null
+    },
+    {
+     "id": "live_channels",
+     "leader": "Live email, SMS and push providers",
+     "lynkomni": "Sandbox outbox today; live through signed messaging partners in the provider ledger",
+     "built": false,
+     "where": null
+    },
+    {
+     "id": "country_rules",
+     "leader": "Country marketing rules",
+     "lynkomni": "Step 11 after legal review (task CRM-07B: PRV-001)",
+     "built": false,
+     "where": null
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [
     "CRM-02",
     "CRM-07",
     "GRW-01"
    ],
-   "status": "to_find"
+   "status": "building",
+   "compared": "2026-12-17",
+   "standalone": "ts/test/johnny_crm07.test.ts: the first three tests use LynkGrow's engine alone (20,000 contacts in memory)",
+   "joined": "ts/test/johnny_crm07.test.ts: the fourth test joins LynkCRM's consent, lead engine and the Customer 360 doors"
   },
   {
    "id": "lynkchat",

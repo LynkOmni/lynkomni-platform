@@ -454,6 +454,9 @@
   "flows": {
    "template": "list"
   },
+  "campaigns": {
+   "template": "list"
+  },
   "suggestions": {
    "template": "settings"
   }

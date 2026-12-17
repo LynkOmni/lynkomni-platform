@@ -878,6 +878,18 @@
    "path": "/business/automations"
   },
   {
+   "id": "campaigns",
+   "blueprint": "45, 112 (enterprise step 8, CRM-07)",
+   "service_section": 8,
+   "items": [
+    "gr_journey",
+    "gr_audience",
+    "gr_email",
+    "gr_results"
+   ],
+   "path": "/marketing/campaigns"
+  },
+  {
    "id": "contact_centre",
    "blueprint": "74",
    "service_section": 7,
