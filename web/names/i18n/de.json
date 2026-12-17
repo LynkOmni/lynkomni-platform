@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "98bb13aa786d05c2e91e3402d3711d2561454b3993e9c23f485da9c0ef7fe095",
+ "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
  "texts": {
   "nm_academy": "Kurse & Schulungen",
   "nm_acc": "Buchhaltung",
@@ -15,6 +15,7 @@
   "nm_az_note": "Jeder LynkOmni-Name und was er tut.",
   "nm_az_title": "Namen von A bis Z",
   "nm_bet": "Wetten",
+  "nm_blog": "Blog",
   "nm_booking": "Reisen und Tickets",
   "nm_cctv": "Überwachungskameras",
   "nm_cdisplay": "Kleiner Bildschirm über dem Schalter",

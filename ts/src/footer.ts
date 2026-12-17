@@ -91,7 +91,7 @@ export function columns(lang: string, words?: Words): Column[] {
     { id: "company", title: tt("company"), items: [txt(lang, "about", "about", "/about"), txt(lang, "leadership", "leadership", "/about/leadership"), txt(lang, "careers", "careers", "/careers"),
       txt(lang, "newsroom", "newsroom", "/newsroom"), txt(lang, "investors", "investors", "/investors"), txt(lang, "contact", "contact", "/contact")] },
     { id: "resources", title: tt("resources"), items: [txt(lang, "how", "how", "/how-it-works"), txt(lang, "trust", "trust", "/trust"), txt(lang, "roadmap", "roadmap", "/roadmap"),
-      txt(lang, "blog", "blog", "/blog"), txt(lang, "brand", "brand", "/brand")] },
+      brand("blog", "LynkBlog", "/blog"), txt(lang, "brand", "brand", "/brand")] },
     { id: "support", title: tt("support"), items: [txt(lang, "help", "help", "/support"), brand("faq", "LynkFAQ", "/faq"), brand("ai", "LynkAssist", "/assistant"), brand("status", "LynkStatus", "https://status.lynkomni.com"),
       brand("feedback", "LynkFeedback", "/feedback"), brand("safety", "LynkSafety", "/safety"), txt(lang, "vuln", "vuln", "/trust/disclosure")] },
   ];

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "98bb13aa786d05c2e91e3402d3711d2561454b3993e9c23f485da9c0ef7fe095",
+ "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
  "texts": {
   "nm_academy": "コースと研修",
   "nm_acc": "会計",
@@ -15,6 +15,7 @@
   "nm_az_note": "LynkOmni のすべての名前と、その役割。",
   "nm_az_title": "名前一覧（A〜Z）",
   "nm_bet": "ベッティング",
+  "nm_blog": "ブログ",
   "nm_booking": "旅行とチケット",
   "nm_cctv": "防犯カメラ",
   "nm_cdisplay": "カウンター上の小さな画面",

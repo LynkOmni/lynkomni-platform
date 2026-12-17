@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "98bb13aa786d05c2e91e3402d3711d2561454b3993e9c23f485da9c0ef7fe095",
+ "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
  "texts": {
   "nm_academy": "Kurser och utbildning",
   "nm_acc": "Bokföring",
@@ -15,6 +15,7 @@
   "nm_az_note": "Varje LynkOmni-namn och vad det gör.",
   "nm_az_title": "Namn A till Ö",
   "nm_bet": "Vadslagning",
+  "nm_blog": "Blogg",
   "nm_booking": "Resor och biljetter",
   "nm_cctv": "Övervakningskameror",
   "nm_cdisplay": "Liten skärm ovanför en kassa",

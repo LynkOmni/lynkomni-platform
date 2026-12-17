@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "f64ab65f358502614774b3577914e4887396a4a3902831d5676a882995721f3f",
+ "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
  "texts": {
   "nma_academy": "Gumawa at kumuha ng kurso, may aralin at sertipiko.",
   "nma_acc": "Panatilihing maayos ang iyong libro, gastos at ulat.",
@@ -13,6 +13,7 @@
   "nma_attend": "Itala kung sino ang dumarating at umaalis: staff, estudyante at bisita.",
   "nma_audit": "Buong talaan kung sino ang nagbago ng ano sa iyong libro.",
   "nma_bet": "Tumanggap ng taya, mag-print ng tiket at magbayad ng panalo para sa lisensyadong operator.",
+  "nma_blog": "Mga artikulo, kuwento ng produkto at gabay mula sa LynkOmni.",
   "nma_booking": "Mag-book ng biyahe, tiket at appointment sa iisang lugar.",
   "nma_cctv": "Panoorin, i-record at hanapin ang bawat kamera sa bawat lugar sa iisang lugar.",
   "nma_chat": "Makipag-chat sa iyong customer at team sa iisang inbox.",

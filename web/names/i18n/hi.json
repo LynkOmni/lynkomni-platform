@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "98bb13aa786d05c2e91e3402d3711d2561454b3993e9c23f485da9c0ef7fe095",
+ "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
  "texts": {
   "nm_academy": "पाठ्यक्रम और प्रशिक्षण",
   "nm_acc": "लेखा",
@@ -15,6 +15,7 @@
   "nm_az_note": "LynkOmni का हर नाम और वह क्या करता है।",
   "nm_az_title": "नाम अ से ज्ञ तक",
   "nm_bet": "सट्टेबाज़ी",
+  "nm_blog": "ब्लॉग",
   "nm_booking": "यात्रा और टिकट",
   "nm_cctv": "सुरक्षा कैमरे",
   "nm_cdisplay": "काउंटर के ऊपर छोटी स्क्रीन",

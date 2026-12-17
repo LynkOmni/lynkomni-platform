@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "f64ab65f358502614774b3577914e4887396a4a3902831d5676a882995721f3f",
+ "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
  "texts": {
   "nma_academy": "Yachachiykunata ruway, chaykunapi yachakuytaq, yachachikuykunawan certificadokunawanpas.",
   "nma_acc": "Libroykikunata, gastoykikunata, willakuy qillqaykikunatapas allinpi waqaychay.",
@@ -13,6 +13,7 @@
   "nma_attend": "Pikunachus hamunku ripunkupas qillqay: llamk'aqkuna, yachakuqkuna, watukuqkunapas.",
   "nma_audit": "Librokunapi pichus imata tikrasqanpa hunt'asqa qillqan.",
   "nma_bet": "Licenciayuq operadorpaq apuestakunata chaskiy, boletokunata imprimiy, ganasqakunata qullqichaypas.",
+  "nma_blog": "LynkOmnimanta qillqakuna, ruranakunamanta willakuykuna hinallataq pusaqkuna.",
   "nma_booking": "Puriykunata, boletokunata, citakunatapas huk kitillapi waqaychay.",
   "nma_cctv": "Sapa kitipi sapa kamarata huk kitillapi qhaway, grabay, maskaypas.",
   "nma_chat": "Rantiqniykikunawan equipoykiwanpas huk chaskina wasillapi rimanakuy.",

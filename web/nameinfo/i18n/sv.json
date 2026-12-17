@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "f64ab65f358502614774b3577914e4887396a4a3902831d5676a882995721f3f",
+ "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
  "texts": {
   "nma_academy": "Skapa och gå kurser med lektioner och intyg.",
   "nma_acc": "Håll ordning på bokföring, utgifter och rapporter.",
@@ -13,6 +13,7 @@
   "nma_attend": "Registrera vem som kommer och går: personal, elever och besökare.",
   "nma_audit": "En fullständig logg över vem som ändrade vad i bokföringen.",
   "nma_bet": "Ta emot spel, skriv ut kuponger och betala ut vinster för en licensierad operatör.",
+  "nma_blog": "Artiklar, produktberättelser och guider från LynkOmni.",
   "nma_booking": "Boka resor, biljetter och tider på ett ställe.",
   "nma_cctv": "Se, spela in och sök i varje kamera på varje plats på ett ställe.",
   "nma_chat": "Chatta med dina kunder och ditt team i en inkorg.",

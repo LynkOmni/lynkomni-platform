@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "98bb13aa786d05c2e91e3402d3711d2561454b3993e9c23f485da9c0ef7fe095",
+ "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
  "texts": {
   "nm_academy": "কোর্স ও প্রশিক্ষণ",
   "nm_acc": "হিসাব",
@@ -15,6 +15,7 @@
   "nm_az_note": "LynkOmni-এর প্রতিটি নাম এবং সেটি কী করে।",
   "nm_az_title": "নাম ক থেকে হ",
   "nm_bet": "বাজি",
+  "nm_blog": "ব্লগ",
   "nm_booking": "ভ্রমণ ও টিকিট",
   "nm_cctv": "নিরাপত্তা ক্যামেরা",
   "nm_cdisplay": "কাউন্টারের উপরে ছোট স্ক্রিন",

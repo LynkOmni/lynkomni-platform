@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "98bb13aa786d05c2e91e3402d3711d2561454b3993e9c23f485da9c0ef7fe095",
+ "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
  "texts": {
   "nm_academy": "Курсеви и обука",
   "nm_acc": "Рачуноводство",
@@ -15,6 +15,7 @@
   "nm_az_note": "Свако име LynkOmni и шта ради.",
   "nm_az_title": "Имена од А до Ш",
   "nm_bet": "Клађење",
+  "nm_blog": "Блог",
   "nm_booking": "Путовања и карте",
   "nm_cctv": "Безбедносне камере",
   "nm_cdisplay": "Мали екран изнад касе",

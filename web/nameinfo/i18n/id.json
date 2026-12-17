@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "f64ab65f358502614774b3577914e4887396a4a3902831d5676a882995721f3f",
+ "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
  "texts": {
   "nma_academy": "Buat dan ikuti kursus, dengan pelajaran dan sertifikat.",
   "nma_acc": "Jaga pembukuan, pengeluaran dan laporan Anda tetap rapi.",
@@ -13,6 +13,7 @@
   "nma_attend": "Catat siapa yang datang dan pergi: staf, siswa dan tamu.",
   "nma_audit": "Catatan lengkap tentang siapa mengubah apa di pembukuan Anda.",
   "nma_bet": "Terima taruhan, cetak tiket, dan bayar kemenangan untuk operator berizin.",
+  "nma_blog": "Artikel, kisah produk, dan panduan dari LynkOmni.",
   "nma_booking": "Pesan perjalanan, tiket dan janji temu di satu tempat.",
   "nma_cctv": "Lihat, rekam, dan cari setiap kamera di setiap lokasi dari satu tempat.",
   "nma_chat": "Mengobrol dengan pelanggan dan tim dalam satu kotak masuk.",

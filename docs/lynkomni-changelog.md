@@ -2,6 +2,12 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.202.1 (2026-12-17)
+The blog is now called LynkBlog, with Blog as its plain word, across the whole LynkOmni ecosystem (owner).
+- LynkBlog is in the names register with its plain word and one-line description in all 51 languages; the footer's Resources column shows "LynkBlog (Blog)".
+- Search, help and the sitemap list it; "lynkblog" is a reserved username; it joins the beat-the-leader register (leader still to find).
+- The address stays lynkomni.com/blog; code names stay the same.
+
 ## v0.202.0 (2026-12-17)
 - LynkCRM's partner channel (enterprise step 9, Johnny's CRM-06, requirement PRT-001 and the partner portal of PRT-002), proven first on LynkCRM alone and then joined with LynkAcc. Partners apply from the portal or are invited, are onboarded step by step (agreement, details checked, training, each with its reference) and become active only when an owner or manager who did not invite them approves; they then join LynkCRM's accounts with the partner lifecycle. Tiers are the business's own (minimum won in 12 months, protection days, referral fee, resale discount); the tier review only proposes and a person decides, with a reason when it differs.
 - Deal registrations are matched to the customer by its LynkCRM account, else by name and country (company endings ignored). Another partner's protected registration or an open deal of the business's own makes a registration a conflict, never approved by itself; nobody decides their own registration; another partner's protection can only lead to a rejection. An approved registration is protected for its tier's days, extended at most once with a reason, and opens as a LynkCRM deal. The business's own deal on a protected customer is found as a channel conflict and settled for the partner, as co-selling with the partner's share, or for the business, always with a reason; a protected deal won before it is settled still earns the partner's fee.

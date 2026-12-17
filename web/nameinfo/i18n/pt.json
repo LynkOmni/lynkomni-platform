@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "f64ab65f358502614774b3577914e4887396a4a3902831d5676a882995721f3f",
+ "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
  "texts": {
   "nma_academy": "Crie e faça cursos, com aulas e certificados.",
   "nma_acc": "Mantenha suas contas, despesas e relatórios em ordem.",
@@ -13,6 +13,7 @@
   "nma_attend": "Registre quem entra e sai: equipe, alunos e visitantes.",
   "nma_audit": "Um registro completo de quem mudou o quê nas suas contas.",
   "nma_bet": "Aceite apostas, imprima bilhetes e pague prémios para um operador licenciado.",
+  "nma_blog": "Artigos, histórias de produtos e guias da LynkOmni.",
   "nma_booking": "Reserve viagens, ingressos e horários em um só lugar.",
   "nma_cctv": "Veja, grave e pesquise todas as câmeras de todos os locais num só lugar.",
   "nma_chat": "Converse com seus clientes e sua equipe em uma só caixa de entrada.",

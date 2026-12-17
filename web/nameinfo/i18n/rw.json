@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "f64ab65f358502614774b3577914e4887396a4a3902831d5676a882995721f3f",
+ "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
  "texts": {
   "nma_academy": "Kora kandi wige amasomo, afite amasomo arambuye n'impamyabumenyi.",
   "nma_acc": "Gumana ibitabo, amafaranga wakoresheje na raporo bifite gahunda.",
@@ -13,6 +13,7 @@
   "nma_attend": "Andika abaza n'abagenda: abakozi, abanyeshuri n'abashyitsi.",
   "nma_audit": "Inyandiko yuzuye y'uwahinduye iki mu bitabo byawe.",
   "nma_bet": "Akira ibitego, sohora amatike kandi wishyure abatsinze ku mukoresha ufite uruhushya.",
+  "nma_blog": "Inyandiko, inkuru z'ibicuruzwa n'amabwiriza bya LynkOmni.",
   "nma_booking": "Fata umwanya w'ingendo, amatike n'amasaha yo guhura ahantu hamwe.",
   "nma_cctv": "Reba, fata amashusho kandi ushakishe muri kamera zose z'ahantu hose ahantu hamwe.",
   "nma_chat": "Ganira n'abakiriya n'itsinda ryawe ahantu hamwe.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "f64ab65f358502614774b3577914e4887396a4a3902831d5676a882995721f3f",
+ "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
  "texts": {
   "nma_academy": "Tạo và học khóa học, với bài học và chứng chỉ.",
   "nma_acc": "Giữ sổ sách, chi phí và báo cáo luôn ngăn nắp.",
@@ -13,6 +13,7 @@
   "nma_attend": "Ghi lại ai đến và đi: nhân viên, học sinh và khách.",
   "nma_audit": "Bản ghi đầy đủ ai đã thay đổi gì trong sổ sách.",
   "nma_bet": "Nhận cược, in vé và trả thưởng cho một nhà điều hành được cấp phép.",
+  "nma_blog": "Bài viết, câu chuyện sản phẩm và hướng dẫn từ LynkOmni.",
   "nma_booking": "Đặt chuyến đi, vé và lịch hẹn ở một nơi.",
   "nma_cctv": "Xem, ghi hình và tìm kiếm mọi camera ở mọi địa điểm tại một nơi.",
   "nma_chat": "Trò chuyện với khách hàng và đội ngũ trong một hộp thư.",
