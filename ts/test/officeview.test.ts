@@ -22,6 +22,7 @@ import { GR_PAGES } from "../src/growview.js";
 import { GW_PAGES } from "../src/growthview.js";
 import { CO_PAGES } from "../src/coview.js";
 import { FC_PAGES } from "../src/forecastview.js";
+import { PT_PAGES } from "../src/partnerview.js";
 import { PA_PAGES } from "../src/portalview.js";
 import { FA_PAGES } from "../src/fixview.js";
 import { NAV } from "../src/navigation.generated.js";
@@ -43,7 +44,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("the service desk starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
@@ -210,6 +211,30 @@ test("Territories, quotas and the forecast start empty, then the sample shows a 
   assert.ok(v.fc.draw("crm_forecast").includes(EN["fc_ok_called"]!));
   assert.ok(!v.fc.draw("crm_forecast").includes(EN["fc_override"]!), "staff are not offered changes from above");
   for (const p of FC_PAGES) assert.ok(!/MISSING:/.test(v.fc.draw(p)), p);
+});
+test("The partner channel starts empty, then the sample shows partners, a conflict, a protected customer, fees earned and the portal", () => {
+  const v = view();
+  for (const p of PT_PAGES.filter((x) => x !== "crm_partners")) assert.ok(v.pt.draw(p).includes(EN["pt_no_programme"]!), `${p} starts empty`);
+  v.act("of:pt:sample");
+  for (const p of PT_PAGES) { const h = v.pt.draw(p); assert.ok(h.includes(EN["pt_sample_on"]!), `${p} is labelled Sample`); assert.ok(!/MISSING:/.test(h), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); }
+  const X = v.pt.X;
+  assert.deepEqual(X.partners.map((p) => p.state), ["active", "active", "applied"]);
+  assert.ok(X.regs.some((r) => r.state === "conflict"), "the reseller's registration meets our own deal");
+  assert.equal(X.conflicts.filter((c) => c.state === "open").length, 1, "our own deal on a protected customer waits for a person");
+  assert.ok(v.pt.draw("crm_partner_fees").includes(EN["pt_earning"]!));
+  //    Amina (staff) registered the conflict; she cannot decide; Jean (manager) settles it as co-selling with a reason.
+  const conflict = X.regs.find((r) => r.state === "conflict")!;
+  assert.equal(v.pt.reg, conflict.id, "the sample opens the conflict");
+  v.input("of:pt:who", "u-amina");
+  assert.ok(!v.pt.draw("crm_registrations").includes(`data-act="of:pt:decide"`), "staff are not offered decisions");
+  v.input("of:pt:who", "u-jean"); v.input("of:pt:f:out", "co_sell"); v.input("of:pt:f:rwhy", "Both teams worked it"); v.input("of:pt:f:share", "30");
+  v.act("of:pt:decide");
+  assert.equal(v.pt.note?.text, EN["pt_ok_decided"]);
+  assert.equal(X.reg(conflict.id)!.share_bp, 3000);
+  //    The portal shows one partner's own records only.
+  const portal = v.pt.draw("crm_partner_portal");
+  assert.ok(!portal.includes(X.partner(conflict.partner)!.name), "nothing of another partner");
+  for (const p of PT_PAGES) assert.ok(!/MISSING:/.test(v.pt.draw(p)), p);
 });
 test("LynkCRM starts empty with a first step, and a loaded sample group is labelled Sample on every page", () => {
   const v = view();

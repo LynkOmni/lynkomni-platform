@@ -1,7 +1,7 @@
 /** LynkAcc's working books (owner rule 2026-12-02: every service takes in real data, processes it by its rules and delivers real
  *  results). One business's books as they are kept in the browser and on devices: every number on a LynkAcc screen comes from the
  *  entries made here, never from typed figures. Each action checks its input, applies the rules of catalog/books.v1.json through
- *  books.ts, posts a balanced journal on the chart of contract/chart-of-accounts.v12.json and writes a line in the trail (what came
+ *  books.ts, posts a balanced journal on the chart of contract/chart-of-accounts.v13.json and writes a line in the trail (what came
  *  in, which rule acted, what was posted). The cloud service services/accounting.py applies the same rules to the same events.
  *  Rules kept: money is aclWhole minor units; a journal must balance and name real accounts; nothing posts on or before the lock
  *  date; the person who enters a bill, claim, journal or lock date never approves it and the approver's role must be allowed for
@@ -1384,6 +1384,13 @@ export class LiveBooks {
     if (this.entries.some((e) => e.kind === "staff_repaid" && e.ref === o.ref.trim())) return aclNo("acl_why_twice");
     const paid = o.owed - o.netted;
     return this.post("staff_repaid", o.date, o.ref.trim(), [["2800", o.owed, 0], ...(o.netted ? [["1330", 0, o.netted] as Line] : []), ...(paid ? [[ACC_WAY_ACCOUNT.bank, 0, paid] as Line] : [])], o.by);
+  }
+  /** A partner fee statement paid by the payment partner (CRM-06): partner fees payable cleared from the bank, once per payment. */
+  partnerFeesPaid(o: { date: string; ref: string; amount: number; by: string }): Result {
+    const bad = this.amountProblem(o.amount) ?? (o.ref.trim() ? null : "acl_why_what");
+    if (bad) return aclNo(bad);
+    if (this.entries.some((e) => e.kind === "partner_fees_paid" && e.ref === o.ref.trim())) return aclNo("acl_why_twice");
+    return this.post("partner_fees_paid", o.date, o.ref.trim(), [["2460", o.amount, 0], [ACC_WAY_ACCOUNT.bank, 0, o.amount]], o.by);
   }
   /** The company card issuer's statement paid from the bank. */
   cardSettled(o: { date: string; ref: string; amount: number; by: string }): Result {

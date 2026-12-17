@@ -293,7 +293,7 @@
    "name": "LynkCRM",
    "kind": "product",
    "home_section": "4",
-   "leader": "Salesforce Sales Cloud (with Enterprise Territory Management, Collaborative Forecasts and Sales Planning; a Leader in the 2025 Gartner Magic Quadrant for Sales Force Automation Platforms, with Oracle Sales and Microsoft Dynamics 365 Sales compared too)",
+   "leader": "Salesforce Sales Cloud (with Enterprise Territory Management, Collaborative Forecasts and Sales Planning and Partner Relationship Management on Experience Cloud; a Leader in the 2025 Gartner Magic Quadrant for Sales Force Automation Platforms, with Oracle Sales and Microsoft Dynamics 365 Sales compared too); for the partner channel, Impartner is compared too, a Leader in The Forrester Wave: Partner Relationship Management, Q3 2023",
    "sources": [
     "https://www.salesforce.com/sales/resources/gartner-mq-leader-sfa-2025/",
     "https://www.oracle.com/cx/sales/sales-force-automation/gartner-mq/",
@@ -301,7 +301,11 @@
     "https://resources.docs.salesforce.com/210/latest/en-us/sfdc/pdf/salesforce_implementing_territory_mgmt2_guide.pdf",
     "https://trailhead.salesforce.com/content/learn/modules/territory-design-and-management-quick-look/design-and-manage-territories",
     "https://trailhead.salesforce.com/content/learn/modules/revenue-intelligence-setup/review-your-collaborative-forecasts-setup",
-    "https://learn.microsoft.com/en-gb/dynamics365/sales/adjust-values-in-forecast"
+    "https://learn.microsoft.com/en-gb/dynamics365/sales/adjust-values-in-forecast",
+    "https://www.salesforce.com/products/partner-relationship-management/overview/",
+    "https://trailhead.salesforce.com/content/learn/modules/channel-management-and-partner-portal-strategy/manage-and-grow-your-channel",
+    "https://impartner.com/resources/research-reports/forrester-wave-2023",
+    "https://www.forrester.com/report/the-partner-relationship-management-platforms-landscape-q4-2025/RES188537"
    ],
    "gaps": [
     {
@@ -380,6 +384,76 @@
      "lynkomni": "Partner channel forecasting comes with the partner channel",
      "built": false,
      "where": "CRM-06, step 9"
+    },
+    {
+     "id": "partner_onboarding",
+     "leader": "Partner onboarding with guided setup and approval processes an administrator builds",
+     "lynkomni": "Every onboarding step is recorded with its reference, the partner is approved only by someone who did not invite it, and it joins LynkCRM's accounts with the partner lifecycle",
+     "built": true,
+     "where": "ts/src/partnerlive.ts apply, recordStep, decidePartner (v0.202.0)"
+    },
+    {
+     "id": "deal_registration",
+     "leader": "Deal registration with an approval process; duplicate checks are configured by an administrator",
+     "lynkomni": "A registration is matched to the customer by account, else by name and country; another partner's protection or the business's own open deal makes it a conflict that is never approved by itself, and nobody decides their own registration",
+     "built": true,
+     "where": "partnerlive.ts register, decide"
+    },
+    {
+     "id": "deal_protection",
+     "leader": "An exclusivity period kept by custom rules",
+     "lynkomni": "An approved registration is protected for its tier's days and extended at most once; the business's own deal on a protected customer becomes a channel conflict, and a protected deal won before it is settled still earns the partner's fee",
+     "built": true,
+     "where": "partnerlive.ts protects, extend, sweep, settle, earned"
+    },
+    {
+     "id": "partner_tiers",
+     "leader": "Tiers and benefits kept on the partner record",
+     "lynkomni": "Tiers are the business's own; the review proposes a tier from what each partner won in the window and a person decides, with a reason when it differs; fees keep the tier of the day they were approved",
+     "built": true,
+     "where": "partnerlive.ts setProgramme, tierReview, setTier"
+    },
+    {
+     "id": "partner_fees_books",
+     "leader": "Incentives tracked in the PRM; payouts handled in a separate finance system",
+     "lynkomni": "Fees rounded once and earned once per registration, only in the programme's currency; monthly statements approved by a second person, posted once to LynkAcc and paid only on the payment partner's confirmation, with the engine and the books agreeing",
+     "built": true,
+     "where": "partnerlive.ts prepareStatement, post, pay, paidConfirmed; acclive.ts partnerFeesPaid"
+    },
+    {
+     "id": "partner_portal_scope",
+     "leader": "A partner portal on sharing rules an administrator maintains",
+     "lynkomni": "A partner's people see frozen copies of their own partner's records only; every look and action is logged, refusals included, and nobody changes their own role",
+     "built": true,
+     "where": "partnerlive.ts portal, mayPortal, setRole"
+    },
+    {
+     "id": "partner_leads",
+     "leader": "Lead distribution to partners with response times",
+     "lynkomni": "Not built yet: leads offered to partners with a time to answer, through LynkFlow",
+     "built": false,
+     "where": "step 11"
+    },
+    {
+     "id": "partner_funds",
+     "leader": "Market development funds and co-op claims",
+     "lynkomni": "Not built yet: funds budgeted in LynkAcc and claimed with proof",
+     "built": false,
+     "where": "step 11 with LynkAcc's budgets"
+    },
+    {
+     "id": "partner_community",
+     "leader": "A partner community",
+     "lynkomni": "Not built yet: the moderated community of PRT-002",
+     "built": false,
+     "where": "CRM-08B, step 11"
+    },
+    {
+     "id": "partner_other_crm",
+     "leader": "Co-selling with partners who use their own CRM",
+     "lynkomni": "Not built yet: registrations and updates exchanged through LynkOmni's open API",
+     "built": false,
+     "where": "step 11 (PLT-01)"
     }
    ],
    "tasks_target": 20,
@@ -403,8 +477,8 @@
    ],
    "status": "building",
    "compared": "2026-12-17",
-   "standalone": "ts/test/johnny_crm05.test.ts: the first test uses LynkCRM alone (territories, quotas from a typed list of people and the forecast on LynkCRM's accounts and deals)",
-   "joined": "ts/test/johnny_crm05.test.ts: the second test joins LynkHR's join dates, LynkCRM's commission quotas and LynkStat's frozen roll-up"
+   "standalone": "ts/test/johnny_crm05.test.ts: the first test uses LynkCRM alone (territories, quotas from a typed list of people and the forecast on LynkCRM's accounts and deals); ts/test/johnny_crm06.test.ts: the first test runs the partner channel on LynkCRM alone, paid through the payment partner without books",
+   "joined": "ts/test/johnny_crm05.test.ts: the second test joins LynkHR's join dates, LynkCRM's commission quotas and LynkStat's frozen roll-up; ts/test/johnny_crm06.test.ts: the second test joins LynkAcc (posted once, paid only once approved, cleared on confirmation)"
   },
   {
    "id": "lynkstock",

@@ -1,0 +1,55 @@
+{
+ "$id": "catalog/partners.v1.json",
+ "description": "LynkCRM's partner channel (enterprise step 9, Johnny's CRM-06; requirement PRT-001 and the partner portal of PRT-002). Read through ts/src/partners.generated.ts by ts/src/partnerlive.ts and drawn by ts/src/partnerview.ts.",
+ "kinds": ["reseller", "referral", "distributor", "services"],
+ "fee_kinds": ["referral", "services"],
+ "states": ["applied", "active", "suspended", "ended", "declined"],
+ "moves": {"applied": ["active", "declined"], "active": ["suspended", "ended"], "suspended": ["active", "ended"], "ended": [], "declined": []},
+ "onboarding": {
+  "steps": ["agreement", "details_checked", "training"],
+  "record": ["owner", "manager"],
+  "approve": ["owner", "manager"]
+ },
+ "tiers": {
+  "order": ["registered", "silver", "gold", "platinum"],
+  "window_months": 12,
+  "set": ["owner", "manager"],
+  "benefits": ["min_won", "protection_days", "fee_bp", "discount_bp"],
+  "protection_days_max": 365
+ },
+ "registration": {
+  "states": ["submitted", "conflict", "approved", "rejected", "expired", "converted"],
+  "moves": {"submitted": ["approved", "rejected"], "conflict": ["approved", "rejected"], "approved": ["converted", "expired", "rejected"], "rejected": [], "expired": [], "converted": []},
+  "decide": ["owner", "manager"],
+  "match": ["account", "name_and_country"],
+  "reject_reasons": ["existing_deal", "existing_registration", "not_qualified", "outside_programme", "incomplete", "other"],
+  "outcomes": ["partner", "co_sell", "direct", "rejected"],
+  "extend_days": 30,
+  "extend_max": 1
+ },
+ "fees": {
+  "basis": "won_amount",
+  "period": "month",
+  "states": ["draft", "approved", "posted", "sent", "paid"],
+  "prepare": ["owner", "manager"],
+  "approve": ["owner", "manager"],
+  "accounts": {"expense": "6370", "payable": "2460"}
+ },
+ "portal": {
+  "roles": {
+   "partner_admin": ["see", "register", "statements", "invite"],
+   "partner_sales": ["see", "register"],
+   "view_only": ["see"]
+  },
+  "first_role": "partner_admin"
+ },
+ "roles": {
+  "owner": ["see_all", "run", "decide", "fees"],
+  "manager": ["see_all", "run", "decide", "fees"],
+  "staff": ["see_own", "register_for"]
+ },
+ "ownership": {
+  "lynkcrm": ["partners", "partner_people", "partner_tiers", "deal_registrations", "channel_conflicts", "partner_fee_statements", "partner_portal_log"]
+ },
+ "rule": "A partner applies or is invited, is onboarded step by step (agreement, details checked, training) and becomes active only when every step is recorded and an owner or manager who did not ask approves it; a partner is a LynkCRM account with the partner lifecycle. Tiers are the business's own: each tier's minimum won amount, protection days, referral fee and resale discount are set by an owner or manager, never invented by LynkOmni, and a tier review only proposes; a person decides, with a reason when the tier differs from the proposal. A deal registration is matched to a customer by its account, else by its name and country; a registration that meets another partner's protected registration or an open deal of the business's own is a conflict, never approved by itself, and nobody decides a registration they made or asked for. An approved registration is protected for its tier's days from the day of approval, extended at most once with a reason; while it is protected, the business's own deal on the same customer is a channel conflict that a person settles for the partner, as co-selling with the partner's share in whole basis points, or for the business, always with a reason, and the deal protection is honoured: a protected deal won before the conflict is settled earns the partner's fee. A fee is the won amount times the tier's fee at approval times the partner's share, rounded once, earned once per registration, and only in the programme's currency: another currency is listed apart and never converted by guess. A monthly statement is prepared by one person and approved by an owner or manager who did not prepare it; it reaches LynkAcc once (key prt:<statement>) as one journal a second person approves, and is paid only through the payment partner, counting as paid only on its confirmation. A partner's people see only their own partner's records; every look and every action is logged, refusals included, and nobody changes their own role."
+}
