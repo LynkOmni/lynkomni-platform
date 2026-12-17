@@ -284,7 +284,7 @@
    "title": "LynkOmni Website",
    "section": 5,
    "what": "The public website on a phone and in a computer's browser: the home page with the moving network of every product and sample screens on three devices, a page with a walkthrough for every product, pricing with the LynkSuite comparison, and Getting paid, in 50 languages, light or dark, with what search engines see for each page.",
-   "try": "Scroll the home page; open a product and press Try it yourself, then Without internet; on Pricing choose Plus, Pro or Max to compare LynkSuite; open Getting paid to see Coming to your country soon with Notify me; turn on Dark screen and change the language.",
+   "try": "Scroll the home page; open a product and press Try it yourself, then Without internet; on Pricing choose Plus, Pro or Max to compare LynkSuite; open Getting paid to see Coming to your country soon with Notify me; turn on Dark screen and change the language; open LynkBlog from the footer, search the blog, open a post, ask a question about it and sign up for LynkLetter.",
    "url": "https://claude.ai/artifact/6hMkFuCh1oNLT44g7CxXdv"
   },
   {
@@ -294,6 +294,14 @@
    "what": "LynkOmni's own staff screen for connecting providers: sign in with your own staff PIN, find who can provide a service in a country (widest coverage first, else the country's authority, else the reason for the gap), copy the ready request, add the keys to the secret store (never shown again), test in the provider's sandbox, record the signed contract, two different people approve going live, and unplug. Every step is in the audit log without a key; the Coverage tab shows every service and country pair.",
    "try": "Type Ana's PIN 2468, press Connect on MTN MoMo Open API, paste any test key and save it, press Test in the sandbox, add a document reference, add and test a live key, approve, then Lock and sign in as Ben (1357) to give the second approval. Cleo (8024) may look but never act.",
    "url": "https://claude.ai/artifact/MVyNp3gNDsEAEDyTDCu5Yx"
+  },
+  {
+   "id": "blog-desk",
+   "title": "LynkBlog Desk on a Staff Computer (LynkPC)",
+   "section": 5,
+   "what": "LynkOmni's own blog desk: write a post in parts with live facts, pass every check, ask LynkAssist for title ideas, a description or a summary, get the editor's and the claims reviewer's approval, schedule or publish, correct a published post with a dated note, and see the LynkLetter subscribers, the weekly digest, the reading figures and every step in the log.",
+   "try": "Type Johnny's PIN 2468, open the draft, fix the checks it shows and send it for review; Lock and sign in as Ana (1357) to approve it, and as Ben (3691) when it needs the claims reviewer, then open Email to see who gets it and the next weekly digest.",
+   "url": "https://claude.ai/artifact/1YQkFwJrdp7SToAUyAMuhV"
   }
  ]
 }

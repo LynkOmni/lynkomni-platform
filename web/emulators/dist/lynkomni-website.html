@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-rh/MbrvLlyreH1ZOju2oEcRlGA1bXfc/vPMlWdb/2NM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ggtu0gaIElqANbx1QfE44Pqx+vyFBxI8m5v+go7mMkc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Website</title>
 <meta name="description" content="Interactive emulator of the website lynkomni.com on a phone and in a computer's browser: the showcase home page, a page with a walkthrough for every product, pricing and Getting paid, in 38 languages, built only from the registers.">
@@ -8802,7 +8802,7 @@ function actionsHtml(D, p) {
     if (st === "in_review" && (R.approves || R.claims))
         out.push(`<label class="field" for="blReason"><span>${esc(t("lb_reason"))}</span><input type="text" id="blReason" data-in="bd:reason" value="${esc(D.reason)}" placeholder="${esc(t("lb_hint_reason"))}"></label>`, b("bd:back", "lb_send_back", true));
     if (st === "approved" && R.publishes)
-        out.push(`<label class="field" for="blWhen"><span>${esc(t("lb_when"))}</span><input type="datetime-local" id="blWhen" data-in="bd:when" value="${esc(D.when)}"${hintAttr("when", t, D.locale)}></label>`, b("bd:schedule", "lb_schedule", true), b("bd:publish", "lb_publish"));
+        out.push(`<label class="field" for="blWhen"><span>${esc(t("lb_when"))}</span><input type="datetime-local" id="blWhen" data-in="bd:when" value="${esc(D.when)}" placeholder="${esc(hintFor("when", t, D.locale))}"></label>`, b("bd:schedule", "lb_schedule", true), b("bd:publish", "lb_publish"));
     if (st === "scheduled" && R.publishes)
         out.push(b("bd:unschedule", "lb_unschedule", true), b("bd:publish", "lb_publish"));
     if (st === "published" && R.edits && !p.pending)

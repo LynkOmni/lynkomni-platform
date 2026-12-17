@@ -15,7 +15,7 @@ import type { SiteData, SiteLook } from "./site.js";
 import { forFamily, plainOf, iconOf } from "./names.js";
 import { emailFieldHtml } from "./emailfield.js";
 import { noticeHtml } from "./errorbox.js";
-import { hintAttr } from "./hints.js";
+import { hintFor } from "./hints.js";
 
 type T = (k: string, vars?: Record<string, string | number>) => string;
 const BV = BLOG;
@@ -264,7 +264,7 @@ function actionsHtml(D: Desk, p: BlPost): string {
   if (st === "in_review" && R.approves) out.push(b("bd:approve", "lb_approve"));
   if (st === "in_review" && R.claims && blNeedsClaims(p)) out.push(b("bd:claims", "lb_approve_claims"));
   if (st === "in_review" && (R.approves || R.claims)) out.push(`<label class="field" for="blReason"><span>${esc(t("lb_reason"))}</span><input type="text" id="blReason" data-in="bd:reason" value="${esc(D.reason)}" placeholder="${esc(t("lb_hint_reason"))}"></label>`, b("bd:back", "lb_send_back", true));
-  if (st === "approved" && R.publishes) out.push(`<label class="field" for="blWhen"><span>${esc(t("lb_when"))}</span><input type="datetime-local" id="blWhen" data-in="bd:when" value="${esc(D.when)}"${hintAttr("when", t, D.locale)}></label>`, b("bd:schedule", "lb_schedule", true), b("bd:publish", "lb_publish"));
+  if (st === "approved" && R.publishes) out.push(`<label class="field" for="blWhen"><span>${esc(t("lb_when"))}</span><input type="datetime-local" id="blWhen" data-in="bd:when" value="${esc(D.when)}" placeholder="${esc(hintFor("when", t, D.locale))}"></label>`, b("bd:schedule", "lb_schedule", true), b("bd:publish", "lb_publish"));
   if (st === "scheduled" && R.publishes) out.push(b("bd:unschedule", "lb_unschedule", true), b("bd:publish", "lb_publish"));
   if (st === "published" && R.edits && !p.pending) out.push(`<label class="field" for="blNote"><span>${esc(t("lb_note"))}</span><input type="text" id="blNote" data-in="bd:note" value="${esc(D.note)}" placeholder="${esc(t("lb_hint_note"))}"></label>`, b("bd:correct", "lb_correct", true));
   if (st === "published" && p.pending && R.approves) out.push(b("bd:approvefix", "lb_approve_correction"));
