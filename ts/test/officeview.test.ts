@@ -20,6 +20,7 @@ import { AG_PAGES } from "../src/agentview.js";
 import { FW_PAGES } from "../src/flowview.js";
 import { GR_PAGES } from "../src/growview.js";
 import { GW_PAGES } from "../src/growthview.js";
+import { CO_PAGES } from "../src/coview.js";
 import { PA_PAGES } from "../src/portalview.js";
 import { FA_PAGES } from "../src/fixview.js";
 import { NAV } from "../src/navigation.generated.js";
@@ -41,7 +42,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("the service desk starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
@@ -148,6 +149,35 @@ test("LynkGrow's pages, forms and account programmes start empty, then the sampl
   assert.ok(v.gw.X.accounts.has("tailspin.example"));
   assert.ok(v.draw("lynkgrow", "gr_abm").includes(EN["gw_why_account_free_mail"]!));
   for (const p of GW_PAGES) assert.ok(!/MISSING:/.test(v.draw(svc(p), p)), p);
+});
+test("Controlling starts empty, then the sample shows centres, a run in the books, budgets and profit that agrees to the ledger", () => {
+  const v = view();
+  const svc = (p: string) => (p.startsWith("stat_") ? "lynkstat" : p.startsWith("crm_") ? "lynkcrm" : "lynkacc");
+  for (const p of CO_PAGES.filter((x) => !x.startsWith("pj_") && !x.startsWith("hr_"))) assert.ok(v.draw(svc(p), p).includes(EN["co_no_centres"]!), `${p} starts empty`);
+  v.act("of:co:sample");
+  for (const p of CO_PAGES) { const h = v.co.draw(p); assert.ok(h.includes(EN["co_sample_on"]!), `${p} is labelled Sample`); assert.ok(!/MISSING:/.test(h), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); }
+  // The first cycle ran and is in the books; profit by profit centre agrees to the ledger.
+  assert.ok(v.co.X.runs.length === 1 && v.co.X.runState(v.co.X.runs[0]!) === "posted");
+  assert.ok(v.draw("lynkacc", "acc_profit").includes(EN["co_agrees"]!.split("{")[0]!));
+  // The second cycle waits for someone other than its preparer.
+  const c2 = v.co.X.cycles[1]!.id;
+  v.act(`of:co:approve:${c2}`);
+  assert.equal(v.co.X.cycle(c2)!.state, "draft");
+  v.input("of:co:who", "u-jean"); v.act(`of:co:approve:${c2}`);
+  assert.equal(v.co.X.cycle(c2)!.state, "approved");
+  // The exception asked by staff is answered by a manager who did not ask, with an answer.
+  v.input("of:co:who", "u-mgr"); v.act("of:co:eok");
+  assert.ok(v.draw("lynkacc", "acc_budgets").includes(EN["so_why_reason"]!));
+  v.input("of:co:f:eanswer", "Agreed for the busy season (sample)"); v.act("of:co:eok");
+  assert.equal(v.co.X.exceptions[0]!.state, "allowed");
+  // Two centres typed at once: the good one joins, the bad one keeps its reason.
+  v.input("of:co:who", "u-amina"); v.draw("lynkacc", "acc_centres");
+  v.input("of:co:grid:cog_c:0:code", "CC-NEW"); v.input("of:co:grid:cog_c:0:name", "New team (sample)"); v.input("of:co:grid:cog_c:0:parent", "OPS"); v.input("of:co:grid:cog_c:0:owner", "Amina");
+  v.input("of:co:grid:cog_c:1:code", "cc it"); v.input("of:co:grid:cog_c:1:name", "Bad code"); v.input("of:co:grid:cog_c:1:owner", "Amina");
+  v.act("of:co:centres");
+  assert.ok(v.co.X.centre("CC-NEW"));
+  assert.ok(v.draw("lynkacc", "acc_centres").includes(EN["co_why_code"]!));
+  for (const p of CO_PAGES) assert.ok(!/MISSING:/.test(v.co.draw(p)), p);
 });
 test("LynkCRM starts empty with a first step, and a loaded sample group is labelled Sample on every page", () => {
   const v = view();

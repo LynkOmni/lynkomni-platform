@@ -38,9 +38,81 @@
    "name": "LynkAcc",
    "kind": "product",
    "home_section": "4",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "SAP Cloud ERP (S/4HANA Finance with Controlling and Universal Allocation; a Leader in the 2025 Gartner Magic Quadrant for Cloud ERP Finance, with Oracle Fusion Cloud ERP and NetSuite as the other large suites compared)",
+   "sources": [
+    "https://news.sap.com/2025/10/sap-a-leader-gartner-magic-quadrant-cloud-erp-finance/",
+    "https://www.gartner.com/en/documents/7109030",
+    "https://blogs.sap.com/2022/07/11/universal-allocation-in-sap-s-4hana-2021/",
+    "https://userapps.support.sap.com/sap/support/knowledge/en/3699769",
+    "https://learning.sap.com/courses/configuring-cost-center-accounting/implementing-budget-availability-control-and-commitment-management-on-cost-centers_af709022-eb3f-4e22-856d-84eb527001cc",
+    "https://userapps.support.sap.com/sap/support/knowledge/en/3773461",
+    "https://userapps.support.sap.com/sap/support/knowledge/en/3469971"
+   ],
+   "gaps": [
+    {
+     "id": "centres",
+     "leader": "Cost and profit centres with hierarchies, internal orders and statistical key figures, set up in customizing",
+     "lynkomni": "Cost, profit and responsibility centres in one hierarchy with a named person responsible, closed from a day with their history kept, internal orders settled to cost centres, fixed and total key figures, head count read from LynkHR, and a cost centre's profit centre used for profit centre views",
+     "built": true,
+     "where": "ts/src/colive.ts addCentre, addOrder, settleOrder, setFigure, coTakeHeadcount (v0.200.0)"
+    },
+    {
+     "id": "cycles",
+     "leader": "Universal Allocation with test runs saved as simulations and reversal runs; SAP's own knowledge base lists reversals that fail after master data changes",
+     "lynkomni": "Assessment, distribution (by fixed shares, a key figure or posted amounts) and absorption at a rate; a month runs only on its simulation's fingerprint, once, as one journal a second person approves, and is undone only by its reversal, after which the same figures give the same fingerprint",
+     "built": true,
+     "where": "colive.ts simulate, run, reverse, liveRun"
+    },
+    {
+     "id": "budget_control",
+     "leader": "Budget availability control with tolerance profiles and commitments; commitments from purchase requisitions are not considered and tolerances cannot be absolute amounts",
+     "lynkomni": "Availability is the approved plan less actuals less commitments from approved requests and open orders (through LynkStock's door); a warning share and an absolute hold; a purchase over budget waits for an exception allowed by an owner or manager who did not ask; real costs are never refused, only shown over",
+     "built": true,
+     "where": "colive.ts available, hold, askException, decideException, coProcureGate, coCommitmentsFrom"
+    },
+    {
+     "id": "versions",
+     "leader": "Plan and forecast versions",
+     "lynkomni": "Plan, forecast and stretch versions approved by someone who typed none of them, with moves and supplements approved by someone who did not ask",
+     "built": true,
+     "where": "colive.ts setBudget, approveBudget, moveBudget, decideMove"
+    },
+    {
+     "id": "profit_reconciled",
+     "leader": "Margin Analysis by market segment",
+     "lynkomni": "Profit by customer, product, channel, region, segment, profit or cost centre with three margins and the cost to serve; every view shows what is not assigned and checks itself against the ledger's own profit for the same days",
+     "built": true,
+     "where": "colive.ts profit, costToServe"
+    },
+    {
+     "id": "reciprocal",
+     "leader": "Iterative cycles where centres send to each other",
+     "lynkomni": "Cycles run step down and refuse a circle; reciprocal (iterative) allocation is not built yet",
+     "built": false,
+     "where": "step 10 with product costing (CO-004)"
+    },
+    {
+     "id": "plan_allocation",
+     "leader": "Allocations run on plan data as well as actuals",
+     "lynkomni": "Cycles run on posted actuals only; allocating budget versions is not built yet",
+     "built": false,
+     "where": "step 10 (ERP-06)"
+    },
+    {
+     "id": "product_costing",
+     "leader": "Activity types, price calculation and product cost estimates",
+     "lynkomni": "Not built; product cost planning and variances are requirement CO-004",
+     "built": false,
+     "where": "step 10"
+    },
+    {
+     "id": "finance_agents",
+     "leader": "Joule agents for finance tasks",
+     "lynkomni": "LynkAssist drafts are not yet wired to controlling",
+     "built": false,
+     "where": "step 11 (AST-01B)"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [
     "CRM-04",
@@ -68,7 +140,10 @@
     "PLT-01",
     "STK-02"
    ],
-   "status": "to_find"
+   "status": "building",
+   "compared": "2026-12-17",
+   "standalone": "ts/test/johnny_erp09.test.ts: centres, cycles, profitability and budgets run on LynkAcc's books alone (ts/src/colive.ts on LiveBooks, no other LynkOmni product)",
+   "joined": "ts/test/johnny_erp09.test.ts: LynkHR's head count through coTakeHeadcount and LynkStock's purchase requests through coCommitmentsFrom and coProcureGate"
   },
   {
    "id": "lynkinv",
@@ -389,16 +464,52 @@
    "name": "LynkStat",
    "kind": "product",
    "home_section": "4",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Microsoft Power BI with Microsoft Fabric (a Leader in the 2025 Gartner Magic Quadrant for Analytics and Business Intelligence Platforms for the eighteenth year, with Tableau, Looker, Qlik, Oracle and ThoughtSpot as the other leaders compared)",
+   "sources": [
+    "https://community.fabric.microsoft.com/t5/Power-BI-Updates-Blog/forward/ba-p/5174132",
+    "https://www.gartner.com/en/documents/6576602",
+    "https://cxtoday.com/customer-analytics-intelligence/gartner-magic-quadrant-for-analytics-and-business-intelligence-abi-platforms-2025-the-rundown/"
+   ],
+   "gaps": [
+    {
+     "id": "reconciled_figures",
+     "leader": "Reports show whatever the data model holds; agreeing them to the ledger is left to the report builder",
+     "lynkomni": "The controlling report reads LynkAcc's figures at the moment it is drawn and shows whether profit by profit centre agrees to the ledger, with the difference when it does not",
+     "built": true,
+     "where": "ts/src/coview.ts stat_controlling (v0.200.0)"
+    },
+    {
+     "id": "budget_vs_actual",
+     "leader": "Budget against actual built by each report author",
+     "lynkomni": "Budget, actual and commitments by centre and account group with the level against the tolerances, read from LynkAcc",
+     "built": true,
+     "where": "coview.ts stat_controlling, colive.ts budgetReport"
+    },
+    {
+     "id": "self_service_models",
+     "leader": "Self-service semantic models and visuals",
+     "lynkomni": "Own measures and what-if exist (catalog/stats.v1.json); a model across every service is not built yet",
+     "built": false,
+     "where": "STA-01, step 9"
+    },
+    {
+     "id": "natural_language",
+     "leader": "Copilot answers questions about reports",
+     "lynkomni": "LynkAssist answers across services (services/assist_connect.py); answering over LynkStat reports is not built yet",
+     "built": false,
+     "where": "STA-01, step 9"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [
     "CRM-05",
     "ERP-09",
     "STA-01"
    ],
-   "status": "to_find"
+   "status": "building",
+   "compared": "2026-12-17",
+   "standalone": "ts/test/johnny_erp09.test.ts: the profit and budget figures LynkStat shows come from the controlling engine on LynkAcc's books",
+   "joined": "ts/src/coview.ts stat_controlling reads the same engine LynkAcc uses (one engine, many doors)"
   },
   {
    "id": "lynkgrow",
