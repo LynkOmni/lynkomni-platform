@@ -1820,7 +1820,7 @@
    ],
    "step": 7,
    "text": "Agents scoped by identity, tools, data and budget, evaluated, with a kill switch; never past the user's rights",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "ANL-001",
@@ -2607,8 +2607,28 @@
    "passes": "Injected content never obeyed; nothing beyond the user's rights; kill switch stops at once",
    "step": 7,
    "proves": [
-    "AI-001",
     "AI-002"
+   ],
+   "status": "passed",
+   "report": "ts/test/johnny_ast01.test.ts; project doc claude/lynkomni-ast01-test.md"
+  },
+  {
+   "id": "AST-01B",
+   "title": "Assistant reads documents and suggests",
+   "does": "LynkAssist reads supplier bills and contracts into suggested coding, suggests matches for bank lines and invoices, forecasts cash and sales with ranges and flags anomalies, in LynkAcc, LynkCRM, LynkInv, LynkStock, LynkHR and LynkProj, through the same scoped agents and checks as AST-01",
+   "products": [
+    "lynkassist",
+    "lynkacc",
+    "lynkcrm",
+    "lynkinv",
+    "lynkstock",
+    "lynkhr",
+    "lynkproject"
+   ],
+   "passes": "Every suggestion is labelled and changes nothing until a person confirms it; forecasts show their range; injected content in a document is never obeyed",
+   "step": 11,
+   "proves": [
+    "AI-001"
    ],
    "status": "due",
    "report": null

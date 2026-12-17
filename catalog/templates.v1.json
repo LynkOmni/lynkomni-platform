@@ -448,6 +448,9 @@
   "feedback_programme": {
    "template": "list"
   },
+  "agents": {
+   "template": "list"
+  },
   "suggestions": {
    "template": "settings"
   }

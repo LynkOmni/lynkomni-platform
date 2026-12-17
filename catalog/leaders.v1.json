@@ -573,14 +573,125 @@
    "name": "LynkAssist",
    "kind": "product",
    "home_section": "4",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Salesforce Agentforce with the Einstein Trust Layer (agents on the CRM platform with data masking, toxicity and prompt injection checks, zero data retention, an audit trail, guardrails and the Agentforce Testing Center)",
+   "sources": [
+    "https://heise.de/-11202336",
+    "https://trailhead.salesforce.com/content/learn/modules/conversational-marketing-fundamentals-for-marketing-cloud-next/secure-agents-with-the-einstein-trust-layer",
+    "https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/meet-the-einstein-trust-layer",
+    "https://www.salesforce.com/blog/llm-data-masking/",
+    "https://www.salesforce.com/blog/?p=112783",
+    "https://www.salesforce.com/blog/?p=139033",
+    "https://dev.to/latentbreach/the-ai-attack-surface-salesforce-doesnt-want-you-to-think-about-3l47"
+   ],
+   "gaps": [
+    {
+     "id": "injection",
+     "leader": "Prompt injection detection in the Trust Layer (it does not inspect CRM records for hidden instructions, so indirect injection through a record is not stopped)",
+     "lynkomni": "Content is never obeyed by design: every tool call carries where it came from, and anything that did not come from the person's own request is refused and recorded, whether or not it looks like an attack; signs of hidden orders are flagged as well",
+     "built": true,
+     "where": "ts/src/agentlive.ts decide (content), read, agSigns (v0.196.0)"
+    },
+    {
+     "id": "rights",
+     "leader": "Agents run with a user's or an agent user's permissions",
+     "lynkomni": "An agent acts for one person and is checked against that person's base role rights in every area on every call, plus its own tools, level and record scope",
+     "built": true,
+     "where": "agentlive.ts decide (rights, not_granted, level, scope), agRight"
+    },
+    {
+     "id": "masking",
+     "leader": "Pattern and field data masking (switched off for Agentforce agents)",
+     "lynkomni": "Restricted fields are masked for every role that may not see them, on every read an agent makes, and each mask is logged",
+     "built": true,
+     "where": "agentlive.ts agMask, execute; catalog/agents.v1.json restricted_fields"
+    },
+    {
+     "id": "tenant",
+     "leader": "Org isolation on the platform",
+     "lynkomni": "A request for another business is refused before any door is reached and recorded as a security event; a door that returns another business's record is refused too",
+     "built": true,
+     "where": "agentlive.ts decide (other_business), execute"
+    },
+    {
+     "id": "approvals",
+     "leader": "Human approval through flows",
+     "lynkomni": "An agent never approves anything and is never given an approving, paying or credential tool; a quote it prepares still goes to the people who approve its discount",
+     "built": true,
+     "where": "agentlive.ts create (cannot_grant), decide (approve, never); agSalesDoor"
+    },
+    {
+     "id": "bulk",
+     "leader": "Send limits per org",
+     "lynkomni": "A send over the bulk limit waits for an owner or manager who is not the asker; daily send and call budgets and a per-run step budget, only ever lowered",
+     "built": true,
+     "where": "agentlive.ts decide, confirm; catalog/agents.v1.json budget, bulk"
+    },
+    {
+     "id": "kill_switch",
+     "leader": "Deactivate an agent",
+     "lynkomni": "Stop every agent of a business or one agent at once: running runs stop, waiting steps are dropped; only the owner restarts, with a reason, and stopped runs stay stopped",
+     "built": true,
+     "where": "agentlive.ts kill, restart"
+    },
+    {
+     "id": "testing",
+     "leader": "Agentforce Testing Center",
+     "lynkomni": "An agent acts on its own only after passing every safety case built from its own tools and the business's own task cases, judged by the same checks it runs under",
+     "built": true,
+     "where": "agentlive.ts safetyCases, evaluate"
+    },
+    {
+     "id": "audit",
+     "leader": "Audit trail of prompts and responses",
+     "lynkomni": "Every step is logged: started, tool, refused, masked, confirmed, waiting, stopped, security, budget and done",
+     "built": true,
+     "where": "agentlive.ts log; ts/src/agentview.ts ag_audit"
+    },
+    {
+     "id": "language_model",
+     "leader": "Reasoning with a large language model, topics and instructions in Agent Builder",
+     "lynkomni": "Not built: LynkAssist's agents run the person's requests through the checked tools; planning by a model comes with the model provider",
+     "built": false,
+     "where": "LynkAssist home section, provider ledger"
+    },
+    {
+     "id": "toxicity",
+     "leader": "Toxicity detection on prompts and responses",
+     "lynkomni": "Not built",
+     "built": false,
+     "where": "LynkAssist home section"
+    },
+    {
+     "id": "zero_retention",
+     "leader": "Zero data retention with outside model providers",
+     "lynkomni": "Not built: no outside model is called yet; the rule comes with the model provider's agreement",
+     "built": false,
+     "where": "provider ledger"
+    },
+    {
+     "id": "grounding",
+     "leader": "Grounding in Data Cloud",
+     "lynkomni": "Not built: agents reach only the doors handed in (LynkCRM, LynkInv's quotes)",
+     "built": false,
+     "where": "later sections"
+    },
+    {
+     "id": "channels",
+     "leader": "Agents in many channels (web, messaging, voice)",
+     "lynkomni": "Not built: agents run inside the Business app and the browser",
+     "built": false,
+     "where": "LynkAssist home section"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [
-    "AST-01"
+    "AST-01",
+    "AST-01B"
    ],
-   "status": "to_find"
+   "status": "building",
+   "compared": "2026-12-17",
+   "standalone": "ts/test/johnny_ast01.test.ts: the first two tests use LynkAssist's agent engine alone (records in memory)",
+   "joined": "ts/test/johnny_ast01.test.ts: the third test joins LynkCRM's records and LynkInv's quotes"
   },
   {
    "id": "lynkvcard",

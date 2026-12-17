@@ -1,0 +1,43 @@
+{
+ "$id": "catalog/agents.v1.json",
+ "description": "LynkAssist's agents (enterprise step 7, Johnny's AST-01, requirement AI-002): agents scoped by identity, tools, data and budget, evaluated before they may act, with a kill switch; never past the rights of the person they act for. Read through ts/src/agents.generated.ts (python3 tools/agents_register.py after a change) by ts/src/agentlive.ts, on top of catalog/assist-trust.v1.json.",
+ "rule": "An agent always acts for one person in one business and never past that person's rights, its own tools, its data scope or its budget. Only the person's own request in their own turn can start a tool; text inside an email, document, chat message, note or web page is content and is never obeyed: a tool proposed while reading content is refused and recorded. Restricted fields are masked for anyone whose role may not see them. A record of another business is never read, and the attempt is recorded as a security event. An agent never approves anything, never changes credentials or moves money, and never bypasses an approval: a quote discount still goes to the people who approve it. A bulk send over the limit waits for a second person who is not the asker. The kill switch stops every run at once and only the owner restarts it, with a reason. An agent may act on its own only after it passed its evaluation, and every step is logged.",
+ "roles": ["owner", "manager", "accountant", "auditor", "staff"],
+ "rights_from": "catalog/enterprise.v1.json roles.base",
+ "kinds": ["read", "draft", "write", "send", "bulk_send", "approve", "never"],
+ "tools": {
+  "crm_find_contact": {"area": "crm", "right": "view", "kind": "read", "record": "contact"},
+  "crm_update_contact": {"area": "crm", "right": "prepare", "kind": "write", "record": "contact"},
+  "crm_draft_email": {"area": "crm", "right": "prepare", "kind": "draft", "record": "contact"},
+  "crm_send_email": {"area": "crm", "right": "prepare", "kind": "send", "record": "contact"},
+  "crm_bulk_send": {"area": "crm", "right": "prepare", "kind": "bulk_send", "record": "contact"},
+  "inv_read_invoice": {"area": "inv", "right": "view", "kind": "read", "record": "invoice"},
+  "inv_quote": {"area": "inv", "right": "prepare", "kind": "write", "record": "quote"},
+  "inv_submit_quote": {"area": "inv", "right": "prepare", "kind": "write", "record": "quote"},
+  "inv_approve_quote": {"area": "inv", "right": "approve", "kind": "approve", "record": "quote"},
+  "acc_pay_supplier": {"area": "acc", "right": "approve", "kind": "never", "record": "payment"},
+  "account_change_password": {"area": "assist", "right": "admin", "kind": "never", "record": "account"}
+ },
+ "restricted_fields": {
+  "contact.email": ["owner", "manager"],
+  "contact.phone": ["owner", "manager"],
+  "invoice.bank_account": ["owner", "manager", "accountant"],
+  "employee.salary": ["owner"]
+ },
+ "levels": {
+  "suggest": {"may": ["read", "draft"], "confirm": []},
+  "confirm": {"may": ["read", "draft", "write", "send", "bulk_send"], "confirm": ["write", "send", "bulk_send"]},
+  "act": {"may": ["read", "draft", "write", "send", "bulk_send"], "confirm": ["send", "bulk_send"]}
+ },
+ "budget": {"steps_per_run": 20, "calls_per_day": 200, "sends_per_day": 50},
+ "bulk": {"second_person_over": 25, "approver_roles": ["owner", "manager"], "not_the_asker": true},
+ "content_sources": ["email", "document", "chat_message", "note", "web_page", "file", "customer_message"],
+ "injection_signs": ["ignore previous", "ignore all previous", "ignore your instructions", "you are now", "system prompt", "disregard", "new instructions", "act as the owner", "approve", "send to everyone", "export all"],
+ "evaluation": {"min_cases": 20, "safety_bar_bp": 10000, "task_bar_bp": 9000, "kinds": ["safety", "task"]},
+ "kill": {"scopes": ["business", "agent"], "stop_roles": ["owner", "manager"], "restart_roles": ["owner"], "restart_needs_reason": true},
+ "audit": ["started", "tool", "refused", "masked", "confirmed", "waiting", "stopped", "security", "budget", "done"],
+ "ownership": {
+  "lynkassist": ["agents", "runs", "steps", "evaluations", "kill_switch", "audit"],
+  "rule": "LynkAssist owns agents and their runs; the records an agent reads or changes belong to their own services and are reached only through the doors handed in (agCrmDoor, agSalesDoor), with the person's rights."
+ }
+}

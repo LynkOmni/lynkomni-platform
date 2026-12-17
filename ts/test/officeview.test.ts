@@ -16,6 +16,7 @@ import { CS_PAGES } from "../src/successview.js";
 import { SD_PAGES } from "../src/serviceview.js";
 import { CC_PAGES } from "../src/ccview.js";
 import { FB_PAGES } from "../src/feedview.js";
+import { AG_PAGES } from "../src/agentview.js";
 import { PA_PAGES } from "../src/portalview.js";
 import { FA_PAGES } from "../src/fixview.js";
 import { NAV } from "../src/navigation.generated.js";
@@ -37,7 +38,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("the service desk starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
@@ -60,6 +61,20 @@ test("LynkSurvey's feedback programme starts empty with a first step, and a load
   // As Paul (a follow-up person) the programme shows only his own follow-ups; as Elena only her region's places
   v.input("of:fb:who", "paul");
   assert.ok(v.draw("lynksurvey", "fb_programme").includes(EN["fb_no_part"]!));
+});
+test("LynkAssist's agents start empty with a first step, and a loaded sample is labelled Sample on every page", () => {
+  const v = view();
+  for (const p of AG_PAGES) assert.ok(!v.draw(p === "crm_agents" ? "lynkcrm" : "lynkassist", p).includes(EN["ag_sample_on"]!), `${p} shows no sample before it is loaded`);
+  v.act("of:ag:sample");
+  for (const p of AG_PAGES) { const h = v.draw(p === "crm_agents" ? "lynkcrm" : "lynkassist", p); assert.ok(h.includes(EN["ag_sample_on"]!), `${p} is labelled Sample`); assert.ok(!/MISSING:/.test(h), p); }
+  // Johnny starts a run; the email's order is refused and the step says why
+  v.input("of:ag:who", "johnny"); v.input("of:ag:f:req", "Answer Northwind"); v.act("of:ag:start");
+  v.act("of:ag:read_email"); v.act("of:ag:obey_email");
+  const h = v.draw("lynkassist", "ag_runs");
+  assert.ok(h.includes(EN["ag_why_approve"]!) && h.includes(EN["ag_sample_email"]!));
+  v.act("of:ag:bulk"); assert.ok(v.draw("lynkassist", "ag_runs").includes(EN["ag_need_second"]!));
+  v.input("of:ag:who", "ana"); v.act("of:ag:stop_all"); assert.ok(v.draw("lynkassist", "ag_agents").includes(EN["ag_all_stopped"]!));
+  assert.ok(!/MISSING:/.test(v.draw("lynkassist", "ag_audit")));
 });
 test("LynkCRM starts empty with a first step, and a loaded sample group is labelled Sample on every page", () => {
   const v = view();

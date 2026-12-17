@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "f003f2c907578721cb75002d6f085665a6ce7438d44b6f63932f050c915ed326",
+ "source_sha256": "ca17c783fb0f5fb745df5411c1a571082e0597232b891cfa5aed8df31bb3fa73",
  "texts": {
   "account": "Account",
   "active": "Attivo",
@@ -228,6 +228,7 @@
   "it_accountant_access": "Accesso del commercialista",
   "it_ad_categories": "Categorie di annunci",
   "it_agent_earnings": "Guadagni da agente",
+  "it_agents": "Agenti IA",
   "it_approvals": "Approvazioni",
   "it_ask": "Fai una domanda",
   "it_assistant": "Assistente",
