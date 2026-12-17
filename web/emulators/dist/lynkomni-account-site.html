@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-1spb6X/mACsYcwQr0cn454eLf4izJasTrbSKlduEciE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ZyK4n6erczlBvWUIpCRNgttsIv8bVLlEQ1NNNY/AUd8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -2139,7 +2139,7 @@ function uploadHtml(name, percent, state, t) {
 
 // ---- ts/src/hints.js
 const hEsc = (v) => v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const FORMAT_HINTS = { amount: "0", count: "0", email: "name@example.com", username: "@username", phone: "123 456 789", code_short: "A1", colour: "#0A7D3B", domain: "example.com", shares: "A1 60, B2 40" };
+const FORMAT_HINTS = { amount: "0", count: "0", email: "name@example.com", username: "@username", phone: "123 456 789", code_short: "A1", colour: "#0A7D3B", domain: "example.com", shares: "A1 60, B2 40", quarter: "2027-Q1" };
 const SENSITIVE = ["pin", "password", "card", "otp", "one-time-code", "recovery", "cvv"];
 function readerDigits(text, lang) {
     if (!lang)

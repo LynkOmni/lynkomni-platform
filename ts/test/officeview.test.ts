@@ -21,6 +21,7 @@ import { FW_PAGES } from "../src/flowview.js";
 import { GR_PAGES } from "../src/growview.js";
 import { GW_PAGES } from "../src/growthview.js";
 import { CO_PAGES } from "../src/coview.js";
+import { FC_PAGES } from "../src/forecastview.js";
 import { PA_PAGES } from "../src/portalview.js";
 import { FA_PAGES } from "../src/fixview.js";
 import { NAV } from "../src/navigation.generated.js";
@@ -42,7 +43,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("the service desk starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
@@ -178,6 +179,37 @@ test("Controlling starts empty, then the sample shows centres, a run in the book
   assert.ok(v.co.X.centre("CC-NEW"));
   assert.ok(v.draw("lynkacc", "acc_centres").includes(EN["co_why_code"]!));
   for (const p of CO_PAGES) assert.ok(!/MISSING:/.test(v.co.draw(p)), p);
+});
+test("Territories, quotas and the forecast start empty, then the sample shows a live model, an approved plan, calls, a change from above and a snapshot", () => {
+  const v = view();
+  for (const p of FC_PAGES.filter((x) => x !== "crm_territories")) assert.ok(v.fc.draw(p).includes(EN["fc_no_model"]!), `${p} starts empty`);
+  v.act("of:fc:sample");
+  for (const p of FC_PAGES) { const h = v.fc.draw(p); assert.ok(h.includes(EN["fc_sample_on"]!), `${p} is labelled Sample`); assert.ok(!/MISSING:/.test(h), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); }
+  const X = v.fc.X, q = X.plans[0]!.period;
+  assert.equal(X.models[0]!.state, "active");
+  assert.equal(X.plans[0]!.state, "approved");
+  assert.ok(X.recheck(X.snapshots[0]!.id).same, "the sample's snapshot works out again");
+  //    Every figure adds up exactly: GLOBAL's commit is its regions' counted commits.
+  const rows = X.rollup(q), top = rows.find((r) => r.parent === null)!;
+  assert.equal(top.computed.commit, top.own.commit + rows.filter((r) => r.parent === top.territory).reduce((a, r) => a + r.effective.commit, 0));
+  //    A manager who sees only part of the tree still sees every territory they may see in the table, each with its row.
+  v.input("of:fc:who", "u-jean");
+  const mgr = v.fc.draw("crm_forecast"), tbody = mgr.slice(mgr.indexOf("<tbody>"), mgr.indexOf("</tbody>"));
+  for (const code of X.visible("u-jean")) assert.ok(tbody.includes(code), `the manager's table lists ${code}`);
+  assert.ok(!tbody.includes(">GLOBAL<"), "and nothing above them");
+  v.input("of:fc:who", "u-owner"); v.input("of:fc:who", "u-jean");
+  //    The waiting move was asked by Jean; she cannot decide it, the owner can.
+  v.act("of:fc:mok");
+  assert.equal(X.moves[0]!.state, "waiting");
+  v.input("of:fc:who", "u-owner"); v.act("of:fc:mok");
+  assert.equal(X.moves[0]!.state, "approved");
+  //    Amina (staff) makes the call for her territory but cannot change one above her.
+  v.input("of:fc:who", "u-amina"); v.input("of:fc:f:cterr", "CONT"); v.input("of:fc:f:ccommit", "100"); v.input("of:fc:f:cbest", "50"); v.act("of:fc:submit");
+  assert.ok(v.fc.draw("crm_forecast").includes(EN["fc_why_best_below"]!));
+  v.input("of:fc:f:cbest", "200"); v.act("of:fc:submit");
+  assert.ok(v.fc.draw("crm_forecast").includes(EN["fc_ok_called"]!));
+  assert.ok(!v.fc.draw("crm_forecast").includes(EN["fc_override"]!), "staff are not offered changes from above");
+  for (const p of FC_PAGES) assert.ok(!/MISSING:/.test(v.fc.draw(p)), p);
 });
 test("LynkCRM starts empty with a first step, and a loaded sample group is labelled Sample on every page", () => {
   const v = view();

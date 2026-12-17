@@ -1056,5 +1056,7 @@
  "wk_success_in_crm": "Customer onboarding is kept in LynkCRM's customer success.",
  "wk_page_pj_orders": "Internal orders",
  "wk_page_hr_centres": "Head count by cost centre",
- "wk_controlling_in_acc": "Internal orders and cost centres are kept in LynkAcc."
+ "wk_controlling_in_acc": "Internal orders and cost centres are kept in LynkAcc.",
+ "wk_page_hr_quotas": "Sales quotas",
+ "wk_quotas_in_crm": "Sales quotas are kept in LynkCRM."
 }

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-YiTI765yFxemrGKjxXpEbC9a4DRog5CIbr/AK4yFs2k='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-KMLraQOtDin97sWbxZiJvaEx9cjYpOiNu3E3SKCseFM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Partner Hub Connect on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own staff screen at staff.lynkomni.com/partner-hub/connect: find who can provide a service in a country, request access, add keys to the secret store, test in the sandbox, record the contract, two approvals, go live and unplug.">
@@ -2820,10 +2820,9 @@ function paymentState(status, online) {
 function formatMoney(minor, currency, locale) {
     const nf = new Intl.NumberFormat(locale, { style: "currency", currency });
     const d = nf.resolvedOptions().maximumFractionDigits ?? 0;
-    if (d === 0)
-        return nf.format(BigInt(minor));
-    const s = String(minor).padStart(d + 1, "0");
-    return nf.format(`${s.slice(0, -d)}.${s.slice(-d)}`); // a decimal string keeps it exact
+    const s = String(Math.abs(minor)).padStart(d + 1, "0"), sign = minor < 0 ? "-" : ""; // the sign apart, so -5 cents is "-0.05"
+    const out = d === 0 ? nf.format(BigInt(minor)) : nf.format(`${sign}${s.slice(0, -d)}.${s.slice(-d)}`); // a decimal string keeps it exact
+    return out.startsWith("\u200f\u200e") ? `${out}\u200e` : out;
 }
 const qtyText = (qtyMilli) => (qtyMilli % 1000 === 0 ? String(qtyMilli / 1000) : (qtyMilli / 1000).toFixed(3));
 function receiptLines(o) {

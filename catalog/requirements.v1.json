@@ -1533,7 +1533,7 @@
    ],
    "step": 9,
    "text": "Forecast roll-ups, categories, quotas, overrides with reasons, snapshots and accuracy",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "OPP-004",
@@ -1603,7 +1603,7 @@
    "doors": [],
    "step": 9,
    "text": "Territories with hierarchy, overlays, effective dates, simulation and controlled reassignment",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "TER-002",
@@ -1615,7 +1615,7 @@
    ],
    "step": 9,
    "text": "Quota and capacity planning with ramp, coverage and scenarios",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "PRT-001",
@@ -2312,8 +2312,8 @@
     "TER-002",
     "OPP-003"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_crm05.test.ts; project doc claude/lynkomni-crm05-test.md"
   },
   {
    "id": "CRM-06",

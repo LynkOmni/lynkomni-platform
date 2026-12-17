@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-/dCC5GRbcDgo6VY3NpYaOsYya3ctDyxcXqFOkxXtOQE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-kn2lGQ74htb44fx7bglHkSi83eSWK/xDtCO/nqkb74M='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBet Betting Counter</title>
 <meta name="description" content="Interactive emulator of the LynkBet Betting Counter on LynkPOS: take a bet for a licensed operator, print its ticket, scan a ticket to check it, pay a small win from the drawer and refer a big win to head office.">
@@ -2982,10 +2982,9 @@ function paymentState(status, online) {
 function formatMoney(minor, currency, locale) {
     const nf = new Intl.NumberFormat(locale, { style: "currency", currency });
     const d = nf.resolvedOptions().maximumFractionDigits ?? 0;
-    if (d === 0)
-        return nf.format(BigInt(minor));
-    const s = String(minor).padStart(d + 1, "0");
-    return nf.format(`${s.slice(0, -d)}.${s.slice(-d)}`); // a decimal string keeps it exact
+    const s = String(Math.abs(minor)).padStart(d + 1, "0"), sign = minor < 0 ? "-" : ""; // the sign apart, so -5 cents is "-0.05"
+    const out = d === 0 ? nf.format(BigInt(minor)) : nf.format(`${sign}${s.slice(0, -d)}.${s.slice(-d)}`); // a decimal string keeps it exact
+    return out.startsWith("\u200f\u200e") ? `${out}\u200e` : out;
 }
 const qtyText = (qtyMilli) => (qtyMilli % 1000 === 0 ? String(qtyMilli / 1000) : (qtyMilli / 1000).toFixed(3));
 function receiptLines(o) {
