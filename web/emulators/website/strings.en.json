@@ -156,5 +156,7 @@
  "ws_ck_cleared": "Settings cleared on this device: {n}.",
  "seo_title_www-legal-cookies": "LynkOmni: Cookies",
  "seo_desc_www-legal-cookies": "Everything LynkOmni keeps on your device and why, with no tracking.",
+ "seo_title_www-blog": "LynkBlog: News, guides and stories",
+ "seo_desc_www-blog": "Product news, guides and stories from LynkOmni, in your language.",
  "ws_ck_books": "Your business's books, kept on this device until the cloud has them"
 }
