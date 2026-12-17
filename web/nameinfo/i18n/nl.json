@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "f64ab65f358502614774b3577914e4887396a4a3902831d5676a882995721f3f",
+ "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
  "texts": {
   "nma_academy": "Maak en volg cursussen, met lessen en certificaten.",
   "nma_acc": "Houd je boekhouding, uitgaven en rapporten op orde.",
@@ -13,6 +13,7 @@
   "nma_attend": "Leg vast wie komt en gaat: personeel, leerlingen en bezoekers.",
   "nma_audit": "Een volledig overzicht van wie wat in je boeken heeft gewijzigd.",
   "nma_bet": "Neem weddenschappen aan, druk tickets af en betaal winsten uit voor een erkende aanbieder.",
+  "nma_blog": "Artikelen, productverhalen en handleidingen van LynkOmni.",
   "nma_booking": "Boek reizen, tickets en afspraken op één plek.",
   "nma_cctv": "Bekijk, neem op en doorzoek elke camera op elke locatie op één plek.",
   "nma_chat": "Chat met je klanten en je team in één inbox.",

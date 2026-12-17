@@ -2,6 +2,12 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.201.1 (2026-12-17)
+The blog is now called LynkBlog, with Blog as its plain word, across the whole LynkOmni ecosystem (owner).
+- LynkBlog is in the names register with its plain word and one-line description in all 51 languages; the footer's Resources column shows "LynkBlog (Blog)".
+- Search, help and the sitemap list it; "lynkblog" is a reserved username.
+- The address stays lynkomni.com/blog; code names stay the same.
+
 ## v0.201.0 (2026-12-17)
 - LynkCRM's territories, quotas and forecast (enterprise step 9, Johnny's CRM-05, requirements TER-001, TER-002 and OPP-003), proven first on LynkCRM alone and then joined with LynkHR, LynkCRM's commission and LynkStat. Territories form one tree in a model (geography, named customers, industry and overlays); a customer belongs to the deepest territory that takes it by its own list, then country, then industry. A model is prepared in planning, simulated for the day it should start, and goes live only on that simulation's fingerprint, approved by someone who did not prepare it; the model it replaces keeps its dates, so a customer's territory on any past day is still answered. A customer moves only with a reason and a start day, approved by an owner or manager who did not ask, and a new model carries every approved move.
 - Quota plans: targets by territory and quotas by person, ramped by month of tenure (25 %, 50 %, 75 %, then full) from LynkHR's join dates or a typed list, worked exactly and rounded once; capacity, the target gap and pipeline coverage per territory; base, stretch and cautious scenarios side by side. A plan is approved by someone who did not prepare it, replaces the quarter's earlier plan, and hands each ramped quota to LynkCRM's commission quotas once, keeping any refusal with its reason.

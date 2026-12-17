@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "f64ab65f358502614774b3577914e4887396a4a3902831d5676a882995721f3f",
+ "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
  "texts": {
   "nma_academy": "Ṣẹ̀dá kí o sì kọ́ ẹ̀kọ́, pẹ̀lú àwọn ìdánilẹ́kọ̀ọ́ àti ìwé ẹ̀rí.",
   "nma_acc": "Jẹ́ kí ìwé owó, ìnáwó àti ìjábọ̀ rẹ wà létòlétò.",
@@ -13,6 +13,7 @@
   "nma_attend": "Kọ ẹni tó wọlé àti ẹni tó jáde sílẹ̀: òṣìṣẹ́, akẹ́kọ̀ọ́ àti àlejò.",
   "nma_audit": "Àkọsílẹ̀ kíkún nípa ẹni tó yí kí ni padà nínú ìwé owó rẹ.",
   "nma_bet": "Gba tẹ́tẹ́, tẹ tíkẹ́ẹ̀tì jáde kí o sì san owó ẹ̀bùn fún olùṣiṣẹ́ tó ní ìwé àṣẹ.",
+  "nma_blog": "Àwọn àpilẹ̀kọ, ìtàn ọjà àti ìtọ́sọ́nà láti ọ̀dọ̀ LynkOmni.",
   "nma_booking": "Ṣe ìforúkọsílẹ̀ ìrìn-àjò, tíkẹ́ẹ̀tì àti ìpàdé ní ibì kan.",
   "nma_cctv": "Wo, gba sílẹ̀ kí o sì wá inú gbogbo kámẹ́rà ní gbogbo ibi ní ibì kan.",
   "nma_chat": "Bá àwọn oníbàárà àti ẹgbẹ́ rẹ sọ̀rọ̀ nínú àpótí kan.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "f64ab65f358502614774b3577914e4887396a4a3902831d5676a882995721f3f",
+ "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
  "texts": {
   "nma_academy": "Create and take courses, with lessons and certificates.",
   "nma_acc": "Keep your books, expenses and reports in order.",
@@ -13,6 +13,7 @@
   "nma_attend": "Record who comes and goes: staff, students and visitors.",
   "nma_audit": "A full record of who changed what in your books.",
   "nma_bet": "Take bets, print tickets and pay winnings for a licensed operator.",
+  "nma_blog": "Articles, product stories and guides from LynkOmni.",
   "nma_booking": "Book travel, tickets and appointments in one place.",
   "nma_cctv": "Watch, record and search every camera on every site in one place.",
   "nma_chat": "Chat with your customers and your team in one inbox.",

@@ -28870,6 +28870,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-blog",
+    "topic": "how_to",
+    "q": "What is LynkBlog?",
+    "a": "LynkBlog (Blog): Articles, product stories and guides from LynkOmni.",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "what-market",
     "topic": "how_to",
     "q": "What is LynkMarket?",
@@ -29954,6 +29961,13 @@
     "topic": "how_to",
     "q": "ما هو LynkLetter؟",
     "a": "LynkLetter (النشرة الإخبارية): تحديثات المنتجات ونصائح وأخبار LynkOmni عبر البريد الإلكتروني، فقط عندما تطلبها.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-blog",
+    "topic": "how_to",
+    "q": "ما هو LynkBlog؟",
+    "a": "LynkBlog (المدونة): مقالات وقصص عن المنتجات وأدلة من LynkOmni.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -31044,6 +31058,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-blog",
+    "topic": "how_to",
+    "q": "LynkBlogとは何ですか？",
+    "a": "LynkBlog（ブログ）：LynkOmniの記事、製品ストーリー、ガイド。",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "what-market",
     "topic": "how_to",
     "q": "LynkMarketとは何ですか？",
@@ -32128,6 +32149,13 @@
     "topic": "how_to",
     "q": "Qu'est-ce que LynkLetter ?",
     "a": "LynkLetter (Lettre d'information) : Nouveautés produits, conseils et actualités de LynkOmni par e-mail, seulement si vous le demandez.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-blog",
+    "topic": "how_to",
+    "q": "Qu'est-ce que LynkBlog ?",
+    "a": "LynkBlog (Blog) : Articles, histoires de produits et guides de LynkOmni.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -33218,6 +33246,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-blog",
+    "topic": "how_to",
+    "q": "LynkBlog ni nini?",
+    "a": "LynkBlog (Blogu): Makala, hadithi za bidhaa na miongozo kutoka LynkOmni.",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "what-market",
     "topic": "how_to",
     "q": "LynkMarket ni nini?",
@@ -34305,6 +34340,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-blog",
+    "topic": "how_to",
+    "q": "LynkBlog是什么？",
+    "a": "LynkBlog（博客）：来自 LynkOmni 的文章、产品故事和指南。",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "what-market",
     "topic": "how_to",
     "q": "LynkMarket是什么？",
@@ -35389,6 +35431,13 @@
     "topic": "how_to",
     "q": "LynkLetter क्या है?",
     "a": "LynkLetter (न्यूज़लेटर): उत्पाद अपडेट, सुझाव और LynkOmni की ख़बरें ईमेल पर, केवल जब आप चाहें।",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-blog",
+    "topic": "how_to",
+    "q": "LynkBlog क्या है?",
+    "a": "LynkBlog (ब्लॉग): LynkOmni के लेख, उत्पाद कहानियाँ और गाइड।",
     "source": "catalog/names.v1.json"
    },
    {

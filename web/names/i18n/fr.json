@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "98bb13aa786d05c2e91e3402d3711d2561454b3993e9c23f485da9c0ef7fe095",
+ "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
  "texts": {
   "nm_academy": "Cours et formation",
   "nm_acc": "Comptabilité",
@@ -15,6 +15,7 @@
   "nm_az_note": "Chaque nom LynkOmni et ce qu'il fait.",
   "nm_az_title": "Les noms de A à Z",
   "nm_bet": "Paris sportifs",
+  "nm_blog": "Blog",
   "nm_booking": "Voyages et billetterie",
   "nm_cctv": "Caméras de sécurité",
   "nm_cdisplay": "Petit écran au-dessus du guichet",

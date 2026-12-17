@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "f64ab65f358502614774b3577914e4887396a4a3902831d5676a882995721f3f",
+ "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
  "texts": {
   "nma_academy": "Dersler ve sertifikalarla kurs oluşturun ve alın.",
   "nma_acc": "Defterlerinizi, giderlerinizi ve raporlarınızı düzenli tutun.",
@@ -13,6 +13,7 @@
   "nma_attend": "Kimin gelip gittiğini kaydedin: çalışanlar, öğrenciler ve ziyaretçiler.",
   "nma_audit": "Defterlerinizde kimin neyi değiştirdiğinin tam kaydı.",
   "nma_bet": "Lisanslı bir operatör için bahis alın, bilet basın ve kazançları ödeyin.",
+  "nma_blog": "LynkOmni'den makaleler, ürün hikâyeleri ve rehberler.",
   "nma_booking": "Seyahat, bilet ve randevuları tek yerden ayırtın.",
   "nma_cctv": "Her yerdeki her kamerayı tek yerden izleyin, kaydedin ve arayın.",
   "nma_chat": "Müşterileriniz ve ekibinizle tek gelen kutusunda yazışın.",

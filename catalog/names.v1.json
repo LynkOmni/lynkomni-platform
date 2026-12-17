@@ -416,6 +416,13 @@
    "spoken": "Link Letter"
   },
   {
+   "id": "blog",
+   "name": "LynkBlog",
+   "kind": "service",
+   "icon": null,
+   "spoken": "Link Blog"
+  },
+  {
    "id": "market",
    "name": "LynkMarket",
    "kind": "service",

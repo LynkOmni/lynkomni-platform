@@ -651,6 +651,15 @@
    "similar": []
   },
   {
+   "name": "LynkBlog",
+   "brand_first": "LynkBlog (Blog)",
+   "plain_first": "Blog (LynkBlog)",
+   "part_of": null,
+   "icon": null,
+   "spoken": "Link Blog",
+   "similar": []
+  },
+  {
    "name": "LynkMarket",
    "brand_first": "LynkMarket (Marketplace)",
    "plain_first": "Marketplace (LynkMarket)",

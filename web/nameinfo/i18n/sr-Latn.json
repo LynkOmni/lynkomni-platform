@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "f64ab65f358502614774b3577914e4887396a4a3902831d5676a882995721f3f",
+ "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
  "texts": {
   "nma_academy": "Napravite i pohađajte kurseve sa lekcijama i sertifikatima.",
   "nma_acc": "Držite knjige, troškove i izveštaje u redu.",
@@ -13,6 +13,7 @@
   "nma_attend": "Beležite ko dolazi i odlazi: osoblje, učenici i posetioci.",
   "nma_audit": "Potpun zapis o tome ko je šta promenio u knjigama.",
   "nma_bet": "Primajte opklade, štampajte listiće i isplaćujte dobitke za licenciranog priređivača.",
+  "nma_blog": "Članci, priče o proizvodima i vodiči kompanije LynkOmni.",
   "nma_booking": "Rezervišite putovanja, karte i termine na jednom mestu.",
   "nma_cctv": "Gledajte, snimajte i pretražujte svaku kameru na svakoj lokaciji na jednom mestu.",
   "nma_chat": "Razgovarajte sa kupcima i timom u jednom sandučetu.",

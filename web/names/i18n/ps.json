@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "98bb13aa786d05c2e91e3402d3711d2561454b3993e9c23f485da9c0ef7fe095",
+ "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
  "texts": {
   "nm_academy": "کورسونه او روزنه",
   "nm_acc": "محاسبه",
@@ -15,6 +15,7 @@
   "nm_az_note": "د LynkOmni هر نوم او هغه څه چې کوي یې.",
   "nm_az_title": "نومونه له الف تر ي",
   "nm_bet": "شرط",
+  "nm_blog": "بلاګ",
   "nm_booking": "سفر او ټکټونه",
   "nm_cctv": "امنیتي کامرې",
   "nm_cdisplay": "د کاونټر پورته کوچنۍ پرده",

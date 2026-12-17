@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "f64ab65f358502614774b3577914e4887396a4a3902831d5676a882995721f3f",
+ "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
  "texts": {
   "nma_academy": "Hozz létre és végezz el tanfolyamokat leckékkel és tanúsítványokkal.",
   "nma_acc": "Tartsd rendben a könyvelést, a kiadásokat és a jelentéseket.",
@@ -13,6 +13,7 @@
   "nma_attend": "Rögzítsd, ki jön és megy: munkatársak, diákok és látogatók.",
   "nma_audit": "Teljes nyilvántartás arról, ki mit módosított a könyvekben.",
   "nma_bet": "Fogadások felvétele, szelvények nyomtatása és nyeremények kifizetése egy engedélyes szolgáltató nevében.",
+  "nma_blog": "Cikkek, termékhírek és útmutatók a LynkOmnitól.",
   "nma_booking": "Utazás, jegyek és időpontok foglalása egy helyen.",
   "nma_cctv": "Minden helyszín minden kamerájának nézése, rögzítése és keresése egy helyen.",
   "nma_chat": "Csevegj az ügyfeleiddel és a csapatoddal egy beérkező mappában.",

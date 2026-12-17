@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "f64ab65f358502614774b3577914e4887396a4a3902831d5676a882995721f3f",
+ "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
  "texts": {
   "nma_academy": "Creează și urmează cursuri, cu lecții și certificate.",
   "nma_acc": "Ține în ordine contabilitatea, cheltuielile și rapoartele.",
@@ -13,6 +13,7 @@
   "nma_attend": "Înregistrează cine vine și pleacă: personal, elevi și vizitatori.",
   "nma_audit": "O evidență completă a cine ce a schimbat în contabilitate.",
   "nma_bet": "Primește pariuri, tipărește bilete și plătește câștiguri pentru un operator autorizat.",
+  "nma_blog": "Articole, povești despre produse și ghiduri de la LynkOmni.",
   "nma_booking": "Rezervă călătorii, bilete și programări într-un singur loc.",
   "nma_cctv": "Urmărește, înregistrează și caută în fiecare cameră de pe fiecare locație, într-un singur loc.",
   "nma_chat": "Discută cu clienții și cu echipa ta într-o singură căsuță.",

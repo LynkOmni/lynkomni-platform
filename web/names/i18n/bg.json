@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "98bb13aa786d05c2e91e3402d3711d2561454b3993e9c23f485da9c0ef7fe095",
+ "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
  "texts": {
   "nm_academy": "Курсове и обучение",
   "nm_acc": "Счетоводство",
@@ -15,6 +15,7 @@
   "nm_az_note": "Всяко име на LynkOmni и какво прави.",
   "nm_az_title": "Имена от А до Я",
   "nm_bet": "Залагания",
+  "nm_blog": "Блог",
   "nm_booking": "Пътувания и билети",
   "nm_cctv": "Охранителни камери",
   "nm_cdisplay": "Малък екран над каса",

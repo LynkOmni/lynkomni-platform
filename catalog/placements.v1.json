@@ -593,6 +593,21 @@
    "section": 6
   },
   {
+   "id": "lynkblog",
+   "kind": "service",
+   "what": "LynkBlog, LynkOmni's blog (articles, product stories and guides); shown by name in the footer's Resources column",
+   "places": [
+    "footer",
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 6,
+   "footer_ids": [
+    "blog"
+   ]
+  },
+  {
    "id": "lynkfeedback",
    "kind": "service",
    "what": "LynkFeedback, product feedback (LOFBK-)",

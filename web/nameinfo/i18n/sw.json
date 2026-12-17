@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "f64ab65f358502614774b3577914e4887396a4a3902831d5676a882995721f3f",
+ "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
  "texts": {
   "nma_academy": "Unda na soma kozi, zenye masomo na vyeti.",
   "nma_acc": "Weka hesabu, matumizi na ripoti zako katika mpangilio.",
@@ -13,6 +13,7 @@
   "nma_attend": "Rekodi anayekuja na kuondoka: wafanyakazi, wanafunzi na wageni.",
   "nma_audit": "Kumbukumbu kamili ya nani alibadilisha nini kwenye hesabu zako.",
   "nma_bet": "Pokea ubashiri, chapisha tiketi na lipa ushindi kwa mwendeshaji mwenye leseni.",
+  "nma_blog": "Makala, hadithi za bidhaa na miongozo kutoka LynkOmni.",
   "nma_booking": "Weka nafasi za safari, tiketi na miadi mahali pamoja.",
   "nma_cctv": "Tazama, rekodi na utafute kila kamera ya kila eneo mahali pamoja.",
   "nma_chat": "Zungumza na wateja na timu yako katika kikasha kimoja.",
