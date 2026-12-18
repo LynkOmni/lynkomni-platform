@@ -13,6 +13,7 @@ MENU ORDER (owner rule 18 December 2026, approved in full and locked): every men
 - Finds that returned nothing are counted only as totals by word and language, shown from 5 up, never who searched (services/menu_finds.py).
 - tests/test_menu_order.py and the everywhere rule menu_order keep it so; 29 new words in all 51 languages (prefix mo_), 3 for arranging quick create and the phone's More line. Build table 116.3: pins following the person through the account and the switch for Recent come with the account in section 7, the staff view of finds in section 12.
 - Every page grew by the alphabets and the long-list part (budgets raised with their reason; first screen and first tap unchanged).
+- The A to Z strip shows only where a list has room beside it (a narrow side bar keeps its width and uses Find); its letter keys are full 44 px touch targets. The website's Products menu stays first in the header as its anchor. Footer and product-panel lists stay A to Z without a Find box. The CI layout job now runs in 10 parts instead of 8, as every page does a little more work per screen.
 
 ## v0.206.0 (2026-12-17)
 FEEDBACK UPDATE, section 5 part (owner locked 17 December 2026: "Approve all. Lock"): every LynkOmni service can be improved by the people who use it.
