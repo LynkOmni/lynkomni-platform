@@ -227,6 +227,15 @@ class FieldOwnership(unittest.TestCase):
         self.assertEqual(set(kinds) & others, set(), "a record kind belongs to one register only")
         self.assertFalse(imports("cashlive.ts") & {"acclive", "glreport", "glbank", "paylive", "workforcelive", "invlive", "aplive"}, "the books are handed in and payroll is a door")
 
+    def test_treasury_instruments_have_one_owner(self):
+        """LynkAcc's treasury (ERP-13, catalog/treasury.v1.json ownership): borrowings, covenant tests, debt investments and their
+        credit loss estimates, forwards, hedge policies and relationships and currency exposures belong to LynkAcc's treasury engine
+        alone; it reads the books handed in and never brings in another engine as running code."""
+        kinds = TREASURY["ownership"]["lynkacc"]
+        for k in ("borrowing", "covenant_test", "debt_investment", "credit_loss_estimate", "fx_forward", "hedge_policy", "hedge_relationship", "currency_exposure"):
+            self.assertIn(k, kinds)
+        self.assertFalse(imports("trslive.ts") & {"acclive", "glreport", "glbank", "paylive", "invlive", "aplive", "cashlive"}, "the books are handed in")
+
 
 if __name__ == "__main__":
     unittest.main()

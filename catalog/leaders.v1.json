@@ -114,6 +114,55 @@
      "where": "cashlive.ts keep, accuracy, cfHash"
     },
     {
+     "id": "borrowings_covenants",
+     "leader": "Debt management with facility and tranche handling, interest schedules and covenant monitoring",
+     "lynkomni": "Syndicated and term loans with each lender's share adding up exactly, fees taken into the effective rate, a schedule worked with whole numbers whose last period takes what is left, drawdowns and every period posted once for a second person, and covenants (net debt to EBITDA, interest cover, minimum liquidity) tested from the books with the trailing twelve months, warned near the limit and shown on breach, never hidden",
+     "built": true,
+     "where": "ts/src/trslive.ts addBorrowing, schedule, draw, postBorrowingPeriod, ebitda, testCovenants (v0.208.0)"
+    },
+    {
+     "id": "effective_interest",
+     "leader": "Amortised cost and effective interest for financial instruments",
+     "lynkomni": "The effective rate of each loan or bond found exactly from its own cash flows (integer bisection), interest rounded once per period and the carrying amount ending exactly at the face value or at nothing",
+     "built": true,
+     "where": "trslive.ts tsEffectiveRate, tsSchedule, invSchedule"
+    },
+    {
+     "id": "classification_ecl",
+     "leader": "Classification and expected credit loss under IFRS 9 and US GAAP",
+     "lynkomni": "Bonds classified by business model and cash flow test (IFRS 9) or recorded intent (US GAAP); expected credit loss from probabilities and loss rates recorded with their source, 12 months in stage 1, lifetime in stages 2 and 3 and from day one under US GAAP, only the change posted, stage 3 interest on the net amount",
+     "built": true,
+     "where": "trslive.ts tsClassify, setRisk, expectedLoss, postCreditLoss"
+    },
+    {
+     "id": "hedge_accounting",
+     "leader": "Hedge management and hedge accounting with effectiveness testing",
+     "lynkomni": "FX forwards approved by an owner or manager, designated only under a policy validated by someone who did not write it, measured from typed forward rates with their source, tested by dollar offset in the 80 to 125 per cent band, the effective part kept in the hedge reserve and reclassified when the hedged payable is paid, a hedge ended from the day it fails",
+     "built": true,
+     "where": "trslive.ts addPolicy, validatePolicy, designate, mark, settle, paid"
+    },
+    {
+     "id": "currency_exposure",
+     "leader": "Exposure management across currencies",
+     "lynkomni": "Net exposure per currency from bank balances, open payables and receivables and unsettled forwards, each in its own currency and never converted by guess",
+     "built": true,
+     "where": "trslive.ts exposure"
+    },
+    {
+     "id": "maturity_ladder",
+     "leader": "Liquidity and maturity analysis with stress",
+     "lynkomni": "A ladder of undiscounted contractual flows per currency with cash held today and the running total, and a stress view that calls loans in breach at once and sells investments at a haircut without writing to the books; treasury flows also join the 13-week cash forecast",
+     "built": true,
+     "where": "trslive.ts flows, ladder, tsForecastFrom; cashlive.ts treasury door"
+    },
+    {
+     "id": "fair_value_investments",
+     "leader": "Fair value measurement of debt investments through other comprehensive income or profit and loss",
+     "lynkomni": "Investments classified at fair value are recorded and shown with their classification, but are not yet carried or remeasured in the books",
+     "built": false,
+     "where": "a later step with market data feeds (fair value measurement)"
+    },
+    {
      "id": "reciprocal",
      "leader": "Iterative cycles where centres send to each other",
      "lynkomni": "Cycles run step down and refuse a circle; reciprocal (iterative) allocation is not built yet",
@@ -171,8 +220,8 @@
    ],
    "status": "building",
    "compared": "2026-12-17",
-   "standalone": "ts/test/johnny_erp09.test.ts: centres, cycles, profitability and budgets run on LynkAcc's books alone (ts/src/colive.ts on LiveBooks, no other LynkOmni product); ts/test/johnny_erp11b.test.ts: the cash position and 13-week forecast on LynkAcc's books alone (ts/src/cashlive.ts)",
-   "joined": "ts/test/johnny_erp09.test.ts: LynkHR's head count through coTakeHeadcount and LynkStock's purchase requests through coCommitmentsFrom and coProcureGate; ts/test/johnny_erp11b.test.ts: LynkHR's payroll runs through cfPayrollFrom"
+   "standalone": "ts/test/johnny_erp09.test.ts: centres, cycles, profitability and budgets run on LynkAcc's books alone (ts/src/colive.ts on LiveBooks, no other LynkOmni product); ts/test/johnny_erp11b.test.ts: the cash position and 13-week forecast on LynkAcc's books alone (ts/src/cashlive.ts); ts/test/johnny_erp13.test.ts: loans with covenants, a bond with its credit loss, a hedged forward and the maturity ladder on LynkAcc's books alone (ts/src/trslive.ts)",
+   "joined": "ts/test/johnny_erp09.test.ts: LynkHR's head count through coTakeHeadcount and LynkStock's purchase requests through coCommitmentsFrom and coProcureGate; ts/test/johnny_erp11b.test.ts: LynkHR's payroll runs through cfPayrollFrom; ts/test/johnny_erp13.test.ts: treasury flows join the 13-week cash forecast through tsForecastFrom"
   },
   {
    "id": "lynkinv",
