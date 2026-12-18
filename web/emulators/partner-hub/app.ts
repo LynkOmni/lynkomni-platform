@@ -154,7 +154,7 @@ function coverageHtml(): string {
 }
 function screen(): string {
   const head = `<header class="hub-head">${brandMark(DATA.brand.places, "web-header", S.dark, "hub-logo", 110)}<strong>${esc(t("hub_title"))}</strong>
-    <nav class="hub-tabs" aria-label="${esc(t("hub_title"))}">${(["connect", "coverage"] as const).map((x) => `<button type="button" class="tab${S.tab === x ? " on" : ""}" aria-current="${S.tab === x ? "page" : "false"}" data-act="tab:${x}">${esc(t(`hub_${x}`))}</button>`).join("")}</nav></header>`;
+    <nav class="hub-tabs" aria-label="${esc(t("hub_title"))}" data-order="alpha" data-menu="hub">${(["connect", "coverage"] as const).map((x) => `<button type="button" class="tab${S.tab === x ? " on" : ""}" aria-current="${S.tab === x ? "page" : "false"}" data-act="tab:${x}">${esc(t(`hub_${x}`))}</button>`).join("")}</nav></header>`;
   if (!GATE.open) return `${head}<main class="hub-main">${GATE.view("dk-gate dk-scroll")}</main>`;
   const allowed = HUB_RULES.roles.includes(GATE.role());
   const msg = S.msg ? `<div class="hub-msgbox">${noticeHtml(t, S.msg)}</div>` : "";   // stays in view while the page scrolls

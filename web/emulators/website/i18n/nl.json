@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "ea784cbaec7a7a00a4ce17b75ea0e35029eeae4c6dfe6d6734fb10f9824d379c",
+ "source_sha256": "13c4f4098dc7f149c383376953dcec7079b8f350b38e6b81e5649e9312092247",
  "texts": {
   "seo_desc_www-blog": "Productnieuws, handleidingen en verhalen van LynkOmni, in jouw taal.",
   "seo_desc_www-feedback": "Vertel ons wat LynkOmni mist of hoe het beter kan. Elk idee wordt gelezen en u ziet wat ermee gebeurt.",
@@ -57,6 +57,8 @@
   "ws_ck_kind_your_choice": "Je eigen keuzes",
   "ws_ck_kind_your_choice_about": "Ze onthouden keuzes die je hebt gemaakt, zodat je ze op dit apparaat niet opnieuw maakt. Mijn instellingen wissen haalt ze weg.",
   "ws_ck_lead": "LynkOmni volgt niemand, dus er is geen cookiemelding. Hier staat alles wat LynkOmni op je apparaat bewaart, en waarom.",
+  "ws_ck_menu_pins": "Welke items u in lange menu’s hebt vastgezet",
+  "ws_ck_menu_seen": "Of u de melding over menu’s van A tot Z en de stippen hebt gesloten",
   "ws_ck_names_brackets": "Of gewone woorden naast productnamen blijven",
   "ws_ck_names_device": "Dezelfde keuze, door de eigenaar ingesteld voor een apparaat van de zaak",
   "ws_ck_names_first": "Of productnamen of gewone woorden eerst staan",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "ea784cbaec7a7a00a4ce17b75ea0e35029eeae4c6dfe6d6734fb10f9824d379c",
+ "source_sha256": "13c4f4098dc7f149c383376953dcec7079b8f350b38e6b81e5649e9312092247",
  "texts": {
   "seo_desc_www-blog": "Tala fou o oloa, taʻiala ma tala mai LynkOmni, i lau gagana.",
   "seo_desc_www-feedback": "Taʻu mai mea e misi i le LynkOmni pe faʻafefea ona sili atu. E faitau manatu uma, ma o le a e vaʻai i le mea e tupu ai.",
@@ -57,6 +57,8 @@
   "ws_ck_kind_your_choice": "Au lava filifiliga",
   "ws_ck_kind_your_choice_about": "E manatua ai filifiliga na e faia, ina ia le toe faia i lenei masini. O le Soloia aʻu tulaga e aveese ai.",
   "ws_ck_lead": "E le mataʻituina e LynkOmni se tasi, o lea e leai se faʻailoga kuki. O mea uma ia e teuina e LynkOmni i lau masini, ma le mafuaʻaga.",
+  "ws_ck_menu_pins": "O mea na e faʻapipiʻi i lisi uumi",
+  "ws_ck_menu_seen": "Pe na e tapunia le faʻasilasilaga e uiga i lisi mai le A i le Z ma ona togi",
   "ws_ck_names_brackets": "Pe tumau upu faigofie i tafatafa o igoa o oloa",
   "ws_ck_names_device": "O le filifiliga lava lea, na seti e le pule mo se masini a le pisinisi",
   "ws_ck_names_first": "Pe muamua faʻaali igoa o oloa poʻo upu faigofie",

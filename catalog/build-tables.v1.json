@@ -3457,6 +3457,56 @@
      "progress": {}
     }
    ]
+  },
+  {
+   "id": "116.3",
+   "update": "MENU ORDER UPDATE",
+   "blueprint_section": 116,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "MENU ORDER: The shared sorter (menuOrder, the alphabet of every interface language, vectors), the register's fixed list with reasons and the everywhere rule; every menu already built re-ordered; type to jump, Find, letter headings and the A to Z strip, Pinned and Recent on the device, own country and languages first, Back to A to Z, mixed scripts, screen readers, right-to-left, the one-time notice with moved dots, LynkAssist Where is…?, basic-phone 9 More and spoken names, the finds-nothing totals service, the tests.",
+     "done": {
+      "5": "v0.209.0"
+     },
+     "progress": {}
+    },
+    {
+     "sections": [
+      "6",
+      "7B",
+      "8",
+      "8B",
+      "9",
+      "9B",
+      "10",
+      "11",
+      "13",
+      "14"
+     ],
+     "part": "MENU ORDER: Every new screen of the section is drawn through the shared sorter and the long-list part from its first change (the everywhere rule menu_order).",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "MENU ORDER: Pins follow the person on every device through the account (account settings), the switch that turns Recent off in the person's own settings, and every new screen of the section drawn through the shared sorter.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "MENU ORDER: The staff view of finds that returned nothing (totals by word and language from 5 up, never who searched) in the Control Center, and every new screen of the section drawn through the shared sorter.",
+     "done": {},
+     "progress": {}
+    }
+   ]
   }
  ]
 }

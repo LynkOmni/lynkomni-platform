@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
+ "source_sha256": "00d6034ae59f0a6baa3f55cd4a9f3885e4c754c9a849c254a4d2cdf44afe35a0",
  "texts": {
   "academy": "اکیڈمی",
   "academy_hint": "ایک مختصر سبق اسی اسکرین کے ساتھ کھلتا ہے جو وہ سکھاتا ہے۔",
@@ -95,6 +95,7 @@
   "ch_menu_sell": "{n}. فروخت",
   "ch_menu_stock": "{n}. اسٹاک",
   "ch_menu_today": "{n}. آج کی فروخت",
+  "ch_more": "{n}۔ مزید",
   "ch_pick_product": "ایک چیز چنیں:",
   "ch_pin": "{qty} {name} بیچیں۔ تصدیق کے لیے اپنا خفیہ نمبر درج کریں:",
   "ch_product_line": "{n}. {name} {price}",

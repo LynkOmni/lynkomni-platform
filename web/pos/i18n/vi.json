@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
+ "source_sha256": "00d6034ae59f0a6baa3f55cd4a9f3885e4c754c9a849c254a4d2cdf44afe35a0",
  "texts": {
   "academy": "Học viện",
   "academy_hint": "Một khóa học ngắn mở ra bên cạnh màn hình mà nó hướng dẫn.",
@@ -95,6 +95,7 @@
   "ch_menu_sell": "{n}. Bán",
   "ch_menu_stock": "{n}. Tồn kho",
   "ch_menu_today": "{n}. Doanh số hôm nay",
+  "ch_more": "{n}. Thêm",
   "ch_pick_product": "Chọn sản phẩm:",
   "ch_pin": "Bán {qty} {name}. Nhập mã PIN để xác nhận:",
   "ch_product_line": "{n}. {name} {price}",

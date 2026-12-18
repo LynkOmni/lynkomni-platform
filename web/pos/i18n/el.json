@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
+ "source_sha256": "00d6034ae59f0a6baa3f55cd4a9f3885e4c754c9a849c254a4d2cdf44afe35a0",
  "texts": {
   "academy": "Ακαδημία",
   "academy_hint": "Ένα σύντομο μάθημα ανοίγει δίπλα στην οθόνη που εξηγεί.",
@@ -95,6 +95,7 @@
   "ch_menu_sell": "{n}. Πώληση",
   "ch_menu_stock": "{n}. Απόθεμα",
   "ch_menu_today": "{n}. Πωλήσεις σήμερα",
+  "ch_more": "{n}. Περισσότερα",
   "ch_pick_product": "Επιλέξτε προϊόν:",
   "ch_pin": "Πώληση {qty} {name}. Εισαγάγετε το PIN σας για επιβεβαίωση:",
   "ch_product_line": "{n}. {name} {price}",

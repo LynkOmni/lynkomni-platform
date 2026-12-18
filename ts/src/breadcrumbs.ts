@@ -56,10 +56,10 @@ export const isUpKey = (e: { key: string; altKey: boolean; ctrlKey?: boolean; me
 export function breadcrumbBar(steps: { path: string; label: string }[], compact: boolean, t: T, more?: { siblings?: { path: string; label: string }[]; link?: string }): string {
   if (steps.length < 2) return "";
   const parentAt = steps.length - 2;
-  if (compact) { const up = steps[parentAt]!; return `<nav class="crumbs compact" aria-label="${esc(t("crumbs"))}"><a href="${esc(up.path)}" data-act="go:${esc(up.path)}" data-up aria-keyshortcuts="${UP_KEY}">‹ ${esc(up.label)}</a></nav>`; }
+  if (compact) { const up = steps[parentAt]!; return `<nav class="crumbs compact" aria-label="${esc(t("crumbs"))}" data-order="fixed" data-why="steps"><a href="${esc(up.path)}" data-act="go:${esc(up.path)}" data-up aria-keyshortcuts="${UP_KEY}">‹ ${esc(up.label)}</a></nav>`; }
   const sibs = more?.siblings ?? [];
   const menu = sibs.length || more?.link ? `<span class="crumb-more"><button type="button" class="crumb-toggle" aria-expanded="false" data-crumb-more>${esc(t("crumbs_more"))}</button><div class="crumb-menu" hidden>${sibs.length ? `<p class="crumb-head">${esc(t("crumbs_siblings"))}</p><ul>${sibs.map((x) => `<li><a href="${esc(x.path)}" data-act="go:${esc(x.path)}">${esc(x.label)}</a></li>`).join("")}</ul>` : ""}${more?.link ? `<button type="button" class="crumb-copy" data-crumb-copy="${esc(more.link)}" data-copied="${esc(t("crumbs_copied"))}">${esc(t("crumbs_copy"))}</button>` : ""}</div></span>` : "";
-  return `<nav class="crumbs" aria-label="${esc(t("crumbs"))}"><ol>${steps.map((s, i) => i === steps.length - 1 ? `<li><span aria-current="page">${esc(s.label)}</span>${menu}</li>` : `<li><a href="${esc(s.path)}" data-act="go:${esc(s.path)}"${i === parentAt ? ` data-up aria-keyshortcuts="${UP_KEY}"` : ""}>${esc(s.label)}</a></li>`).join("")}</ol></nav>`;
+  return `<nav class="crumbs" aria-label="${esc(t("crumbs"))}"><ol data-order="fixed" data-why="steps">${steps.map((s, i) => i === steps.length - 1 ? `<li><span aria-current="page">${esc(s.label)}</span>${menu}</li>` : `<li><a href="${esc(s.path)}" data-act="go:${esc(s.path)}"${i === parentAt ? ` data-up aria-keyshortcuts="${UP_KEY}"` : ""}>${esc(s.label)}</a></li>`).join("")}</ol></nav>`;
 }
 
 /** Once per page: the up key follows the trail's parent step, More opens and closes its menu (Escape closes it), and Copy

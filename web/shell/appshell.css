@@ -4,7 +4,7 @@
 .ash-plus .ic { width: 22px; height: 22px; }
 /* the two-level side bar on a computer: a slim first column, then the open service's menu */
 .ash-first { flex: none; display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; width: 92px; padding: 10px 6px; border-inline-end: 1px solid var(--border-subtle); background: var(--bg-surface); overflow-y: auto; }
-.ash-first .ash-top, .ash-first .ash-bottomgroup { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ash-first .ash-top, .ash-first .ash-bottomgroup, .ash-first .ash-col { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .ash-first .ash-bottomgroup { padding-block-start: 8px; border-block-start: 1px solid var(--border-subtle); }
 .ash-first button { min-height: 44px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--text-secondary); font: 600 11px/1.25 var(--font-body); cursor: pointer; min-width: 0; max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
 .ash-first button > span:not(.ic) { max-width: 100%; overflow-wrap: anywhere; }   /* a long word in a narrow column breaks inside it, never past its edge */
@@ -22,3 +22,8 @@
 .ash-group .lplace .nm { font: 600 12px/1.25 var(--font-body); text-align: center; }
 .ash-group .lplace .pl { font: 400 11px/1.25 var(--font-body); color: var(--text-secondary); text-align: center; }
 @media (prefers-reduced-motion: reduce) { .ash-first button, .ash-menu button { transition: none; } }
+.ash-menu .ash-items { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ash-qc .ash-up .flip, .ash-qc .ash-up svg { transform: rotate(180deg); }
+.ash-qc li { display: flex; align-items: center; gap: 4px; }
+.ash-qc li > .rowbtn { flex: 1 1 auto; min-width: 0; }
+.ash-qcorder { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 8px; }

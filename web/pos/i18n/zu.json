@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
+ "source_sha256": "00d6034ae59f0a6baa3f55cd4a9f3885e4c754c9a849c254a4d2cdf44afe35a0",
  "texts": {
   "academy": "Isikhungo sokufunda",
   "academy_hint": "Isifundo esifushane sivuleka eduze kwesikrini esisifundisayo.",
@@ -95,6 +95,7 @@
   "ch_menu_sell": "{n}. Thengisa",
   "ch_menu_stock": "{n}. Isitoko",
   "ch_menu_today": "{n}. Okuthengiswe namuhla",
+  "ch_more": "{n}. Okuningi",
   "ch_pick_product": "Khetha umkhiqizo:",
   "ch_pin": "Thengisa {qty} {name}. Faka i-PIN yakho ukuze uqinisekise:",
   "ch_product_line": "{n}. {name} {price}",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
+ "source_sha256": "00d6034ae59f0a6baa3f55cd4a9f3885e4c754c9a849c254a4d2cdf44afe35a0",
  "texts": {
   "academy": "Akademija",
   "academy_hint": "Kratki tečaj otvara se pokraj zaslona koji objašnjava.",
@@ -95,6 +95,7 @@
   "ch_menu_sell": "{n}. Prodaj",
   "ch_menu_stock": "{n}. Zalihe",
   "ch_menu_today": "{n}. Današnja prodaja",
+  "ch_more": "{n}. Više",
   "ch_pick_product": "Odaberite proizvod:",
   "ch_pin": "Prodaj {qty} {name}. Upišite PIN za potvrdu:",
   "ch_product_line": "{n}. {name} {price}",

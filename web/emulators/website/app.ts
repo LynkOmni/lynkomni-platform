@@ -119,7 +119,7 @@ function draw(): void {
 /** Back and Forward (NAVIGATION UPDATE 102): every page has its own address and every move goes through the one shared
  *  history part. The full-screen copy runs on the real browser's history (the address after the #); the framed emulator on
  *  its own in-memory history with the browser bar's Back, Forward and Reload, Alt with the arrows and the mouse's buttons. */
-let NAV: BrowserTrail;
+let TRAIL: BrowserTrail;
 function open(path: string, scroll: number): void {
   S.path = path; S.menu = false; S.trying = false; S.offline = false; S.device = "phone"; S.cleared = null; draw();
   $("#main")?.focus({ preventScroll: true });
@@ -135,14 +135,14 @@ function restoreScroll(to: number): void {
 }
 function go(path: string): void {
   if (path === S.path && !S.menu) { $("#screen").scrollTop = 0; return; }
-  if (NAV.go("page", path).did === "refused") return;
+  if (TRAIL.go("page", path).did === "refused") return;
   open(path, 0);
 }
 /** The browser bar's buttons follow what Back and Forward can do; their names are in the visitor's language. */
 function bar(): void {
-  if (!NAV) return;
+  if (!TRAIL) return;
   const set = (id: string, word: string, on: boolean) => { const b = document.getElementById(id) as HTMLButtonElement | null; if (b) { b.disabled = !on; b.setAttribute("aria-label", t(word)); b.title = t(word); } };
-  set("hBack", "ws_back", NAV.trail.canBack()); set("hFwd", "ws_forward", NAV.trail.canForward()); set("hReload", "ws_reload", true);
+  set("hBack", "ws_back", TRAIL.trail.canBack()); set("hFwd", "ws_forward", TRAIL.trail.canForward()); set("hReload", "ws_reload", true);
 }
 function act(a: string): void {
   const [k = "", v = "", x = ""] = a.split(":");
@@ -150,7 +150,7 @@ function act(a: string): void {
   if (k === "fk") { IH.act(a, Date.now()); if ((v === "suggest" || v === "rate") && x) FB.service = x; if (S.path !== "/feedback" && IH.mode) { go("/feedback"); return; } const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; return; }
   if (k === "support") { IH.close(); go("/support"); return; }
   if (k !== "site") return;
-  if (v === "menu") { S.menu = !S.menu; if (S.menu) NAV.openPopup("menu"); else NAV.closedPopup(); }
+  if (v === "menu") { S.menu = !S.menu; if (S.menu) TRAIL.openPopup("menu"); else TRAIL.closedPopup(); }
   else if (v === "try") S.trying = true;
   else if (v === "device" && (x === "phone" || x === "tablet" || x === "computer")) { S.device = x; S.trying = true; }
   else if (v === "offline") S.offline = !S.offline;
@@ -177,14 +177,14 @@ function main(): void {
   if (SITE_VIEW) {
     S.shown = siteShape();
     try { S.dark = matchMedia("(prefers-color-scheme: dark)").matches; } catch { /* the light theme */ }
-    addEventListener("resize", () => { const was = S.shown; S.shown = siteShape(); if (NAV) NAV.trail.device = S.shown === "phone" ? "phone" : "computer"; if (was !== S.shown && S.menu) NAV.closedPopup(); if (was !== S.shown) S.menu = false; draw(); });
+    addEventListener("resize", () => { const was = S.shown; S.shown = siteShape(); if (TRAIL) TRAIL.trail.device = S.shown === "phone" ? "phone" : "computer"; if (was !== S.shown && S.menu) TRAIL.closedPopup(); if (was !== S.shown) S.menu = false; draw(); });
   }
-  NAV = new BrowserTrail(HISTORY_RULES, SITE_VIEW ? new HashWindow(window) : new MemoryWindow("/"), {
+  TRAIL = new BrowserTrail(HISTORY_RULES, SITE_VIEW ? new HashWindow(window) : new MemoryWindow("/"), {
     show: (path, state) => open(path, typeof state["scroll"] === "number" ? state["scroll"] : 0),
     view: () => ({ scroll: $("#screen").scrollTop }),
     closePopup: () => { S.menu = false; const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; },
   }, { device: S.shown === "phone" ? "phone" : "computer", keys: !SITE_VIEW });
-  S.path = NAV.trail.here.address;
+  S.path = TRAIL.trail.here.address;
   panel(); draw(); fit();
   document.addEventListener("click", (e) => {
     const g = (e.target as HTMLElement).closest<HTMLElement>("[data-go]");
@@ -192,7 +192,7 @@ function main(): void {
     const f = (e.target as HTMLElement).closest<HTMLAnchorElement>("footer.mainfoot a[href^='/']");   // the footer's own pages open on the website
     if (f) { e.preventDefault(); const [path = "/", part] = (f.getAttribute("href") ?? "/").split("#"); go(path); if (part) document.getElementById(part)?.scrollIntoView({ block: "start" }); return; }
     const h = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-hist]");
-    if (h && !h.disabled) { const w = h.dataset["hist"]; if (w === "back") NAV.back(); else if (w === "forward") NAV.forward(); else { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
+    if (h && !h.disabled) { const w = h.dataset["hist"]; if (w === "back") TRAIL.back(); else if (w === "forward") TRAIL.forward(); else { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
     const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? "");
   });
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement, k = el.dataset["in"] ?? ""; if (k.startsWith("bl:")) blogInput(blogPage(), S.path, k, el.value); else if (k === "fk:q") { FB.q = el.value; ideasBoardTyped(document, IH, FB, t, icon, services()); } else if (k.startsWith("fk:")) { IH.input(k, el.value); ideasTyped(document, IH, k, t, icon, serviceName); } });
@@ -200,7 +200,7 @@ function main(): void {
   document.addEventListener("keydown", (e) => { const el = e.target as HTMLInputElement; if (e.key === "Enter" && (el.dataset?.["in"] === "bl:q" || el.dataset?.["in"] === "bl:ask")) { e.preventDefault(); act(el.dataset["in"] === "bl:q" ? "bl:search" : "bl:ask"); return; } });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && S.menu) { e.preventDefault(); act("site:menu"); document.querySelector<HTMLElement>(".ws-menubtn")?.focus(); } });   // Escape closes the menu (102.6)
   $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); fit(); });
-  $("#cShown").addEventListener("change", (e) => { S.shown = (e.target as HTMLSelectElement).value === "phone" ? "phone" : "computer"; if (S.menu) NAV.closedPopup(); NAV.trail.device = S.shown; S.menu = false; draw(); fit(); });
+  $("#cShown").addEventListener("change", (e) => { S.shown = (e.target as HTMLSelectElement).value === "phone" ? "phone" : "computer"; if (S.menu) TRAIL.closedPopup(); TRAIL.trail.device = S.shown; S.menu = false; draw(); fit(); });
 }
 main();
 /** Every Lynk name on the website carries its plain word (catalog/names.v1.json, ts/src/names.ts). */

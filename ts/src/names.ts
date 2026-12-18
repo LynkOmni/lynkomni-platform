@@ -7,6 +7,7 @@
  *  - watchNames runs explainNames whenever a screen redraws, so no screen has to remember to.
  *  Names are the same in every language; plain words (web/names, nm_<id>) and descriptions (web/nameinfo, nma_<id>) are
  *  translated. A person may choose plain words first; the owner may switch it on for the business's devices. */
+import { wireMenus } from "./menuorder.js";
 import { keptValue, keepValue } from "./storage.js";
 import { watchChoosers } from "./chooser.js";
 import { NAMES_EN, NAMES_REG } from "./names.generated.js";
@@ -213,6 +214,29 @@ export function watchNames(root: Element, say: () => Say | undefined, mode: () =
   explainNames(root, say(), mode());
   nmWireTips(root, say);
   watchChoosers(root, say, (el) => { explainNames(el, say(), mode()); });   // every page runs this watcher, so every choice on every page becomes LynkOmni's own drop-down
+  // MENU ORDER (owner 2026-12-18): every marked menu is put in the reader's alphabet as soon as it is drawn, in the same task
+  // (a mutation observer runs before the screen is painted), so a list never shows in another order first and never jumps.
+  wireMenus(root, say());
+  if (Obs) {
+    let sorting = false;
+    const mo = new Obs((records) => {
+      if (sorting) return;
+      sorting = true;
+      try {
+        const boxes = new Set<Element>();
+        for (const r of records) for (const n of Array.from(r.addedNodes)) {
+          if (n.nodeType !== 1) continue;
+          const el = n as Element;
+          if (el.closest(".mo-part, .mo-strip, .mo-letter, .mo-dot, .mo-pinbtn")) continue;
+          boxes.add(el);
+          const up = el.parentElement?.closest('[data-order="alpha"]');
+          if (up) boxes.add(up.parentElement ?? up);
+        }
+        for (const b of boxes) if (b.isConnected) wireMenus(b, say());
+      } finally { mo.takeRecords(); sorting = false; }
+    });
+    mo.observe(root, { childList: true, subtree: true });
+  }
   if (!Obs) return () => undefined;
   // New text is marked just after the screen is shown, not while it is being drawn: checking whether a line has room for the
   // plain word needs the page's styles, and reading them in the middle of a redraw made the browser work the whole screen out
@@ -302,7 +326,7 @@ export function namesChoice(say: Say, o: { scope: "person" | "device"; act: stri
   const current = o.scope === "device" ? (deviceMode() ?? "brand_first") : personMode();
   const one = (m: NamesMode, key: string): string => `<li><button class="choice${m === current ? " current" : ""}" data-act="${nmEsc(o.act)}:${m}" aria-pressed="${m === current}"${o.canChange ? "" : " disabled"}>${nmEsc(say(key))}<span class="names-eg" aria-hidden="true">${nmEsc(labelText("LynkStat", say, m))}</span></button></li>`;
   const keep = o.scope === "person" ? `<label class="switch"><span>${nmEsc(say("nm_familiar"))}</span><input type="checkbox" data-act="${nmEsc(o.act)}:${keepBrackets() ? "fade" : "keep"}" ${keepBrackets() ? "checked" : ""}></label><p class="sub">${nmEsc(say("nm_familiar_note"))}</p>` : "";
-  return `<section class="names-choice" data-names="off"><h3>${nmEsc(say("nm_pref_title"))}</h3><ul class="choices">${one("brand_first", "nm_pref_brand")}${one("plain_first", "nm_pref_plain")}</ul><p class="sub">${nmEsc(say("nm_pref_note"))}</p>${o.scope === "device" && !o.canChange ? `<p class="sub">${nmEsc(say("nm_pref_device"))}</p>` : ""}${keep}</section>`;
+  return `<section class="names-choice" data-names="off"><h3>${nmEsc(say("nm_pref_title"))}</h3><ul class="choices" data-order="alpha" data-menu="names-mode">${one("brand_first", "nm_pref_brand")}${one("plain_first", "nm_pref_plain")}</ul><p class="sub">${nmEsc(say("nm_pref_note"))}</p>${o.scope === "device" && !o.canChange ? `<p class="sub">${nmEsc(say("nm_pref_device"))}</p>` : ""}${keep}</section>`;
 }
 /** Apply a namesChoice act ("<act>:<mode>"); returns true when it was one. */
 export function namesAct(a: string, prefix: string, scope: "person" | "device"): boolean {
@@ -424,7 +448,7 @@ export function welcomeAct(a: string, prefix: string): boolean {
 /** Every name with its plain word, what it does and the names it could be confused with, A to Z. */
 export function namesIndexHtml(say?: Say, icon?: (id: string) => string): string {
   const all = [...NM_REG.names].sort((a, b) => a.name.localeCompare(b.name, "en"));
-  return `<section class="lindex" data-names="off"><h2>${nmEsc(nmSaid(say, "nm_az_title") ?? "Names A to Z")}</h2><p class="sub">${nmEsc(nmSaid(say, "nm_az_note") ?? "")}</p><ul class="list card">${all.map((n) => `<li id="name-${n.id}"><div class="rowbtn static"><span class="main"><span class="nm">${nameLabel(n.name, say, "label", namesMode(), icon)}</span>${aboutOf(n.name, say) ? `<span class="sub">${nmEsc(aboutOf(n.name, say))}</span>` : ""}</span></div></li>`).join("")}</ul></section>`;
+  return `<section class="lindex" data-names="off"><h2>${nmEsc(nmSaid(say, "nm_az_title") ?? "Names A to Z")}</h2><p class="sub">${nmEsc(nmSaid(say, "nm_az_note") ?? "")}</p><ul class="list card" data-order="alpha" data-menu="names">${all.map((n) => `<li id="name-${n.id}" data-label="${nmEsc(namesMode() === "plain_first" ? plainOf(n.name, say) || n.name : n.name)}" data-plain="${nmEsc(plainOf(n.name, say))}" data-about="${nmEsc(aboutOf(n.name, say))}"><div class="rowbtn static"><span class="main"><span class="nm">${nameLabel(n.name, say, "label", namesMode(), icon)}</span>${aboutOf(n.name, say) ? `<span class="sub">${nmEsc(aboutOf(n.name, say))}</span>` : ""}</span></div></li>`).join("")}</ul></section>`;
 }
 
 // ---- "now called": a one-time notice for people whose account is older than a name change

@@ -349,6 +349,11 @@
    "id": "feedback",
    "what": "Every service, sub-service and feature has Suggest an improvement and Rate this service, drawn only by the shared part ts/src/ideasview.ts from catalog/ideas.v1.json; always skippable, never asked twice in a row; ratings are seen only by LynkOmni staff (Control Center), never shown to the business, partners, advertisers, other users or the public",
    "enforced_by": "tests/test_ideas.py"
+  },
+  {
+   "id": "menu_order",
+   "what": "Every menu, drop-down and list of links is alphabetical in the reader's language (ts/src/navigation.ts menuOrder from catalog/collation.v1.json), internal and external, online and offline; only the reasons of catalog/navigation.v1.json menu_order keep a fixed order, each marked data-order=\"fixed\" with its data-why; long lists get Find, letter headings, the A to Z strip, Pinned and Recent through ts/src/menuorder.ts",
+   "enforced_by": "tests/test_menu_order.py"
   }
  ],
  "not_applicable": {

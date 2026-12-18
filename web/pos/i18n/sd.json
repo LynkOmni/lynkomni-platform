@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
+ "source_sha256": "00d6034ae59f0a6baa3f55cd4a9f3885e4c754c9a849c254a4d2cdf44afe35a0",
  "texts": {
   "academy": "اڪيڊمي",
   "academy_hint": "مختصر سبق ان اسڪرين جي ڀرسان کلي ٿو جيڪا اهو سيکاري ٿو.",
@@ -95,6 +95,7 @@
   "ch_menu_sell": "{n}. وڪرو",
   "ch_menu_stock": "{n}. اسٽاڪ",
   "ch_menu_today": "{n}. اڄ جو وڪرو",
+  "ch_more": "{n}. وڌيڪ",
   "ch_pick_product": "هڪ شيءِ چونڊيو:",
   "ch_pin": "{qty} {name} وڪڻو. تصديق لاءِ پنهنجو ڳجهو نمبر لکو:",
   "ch_product_line": "{n}. {name} {price}",

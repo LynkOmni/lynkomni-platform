@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
+ "source_sha256": "00d6034ae59f0a6baa3f55cd4a9f3885e4c754c9a849c254a4d2cdf44afe35a0",
  "texts": {
   "academy": "Akademi",
   "academy_hint": "Kısa bir ders, anlattığı ekranın yanında açılır.",
@@ -95,6 +95,7 @@
   "ch_menu_sell": "{n}. Sat",
   "ch_menu_stock": "{n}. Stok",
   "ch_menu_today": "{n}. Bugünün satışları",
+  "ch_more": "{n}. Daha fazla",
   "ch_pick_product": "Bir ürün seçin:",
   "ch_pin": "{qty} {name} sat. Onaylamak için PIN girin:",
   "ch_product_line": "{n}. {name} {price}",

@@ -101,8 +101,8 @@ const cards = (P: BlogPage, ps: BlPost[]): string => (ps.length ? `<ul class="bl
 function topicsNav(P: BlogPage, on: string): string {
   const n = (t: BlTopic): number => P.blog.inTopic(t).length;
   const shown = on === "*" ? BL_TOPICS : BL_TOPICS.filter((t) => n(t) > 0 || t === on);       // the topics with posts; the Topics page lists them all
-  return `<nav class="bl-topics" aria-label="${esc(P.L.t("lb_topics"))}"><ul>${[["", P.L.t("lb_all"), P.blog.published().length] as const, ...shown.map((t) => [t, topicWord(P.L.t, t), n(t)] as const)]
-    .map(([id, w, c]) => `<li>${link(id ? `/blog/topics/${id.replace(/_/g, "-")}` : "/blog", `<span>${esc(w)}</span><span class="bl-n">${c}</span>`, `bl-chip${on === id ? " on" : ""}`)}</li>`).join("")}</ul></nav>`;
+  return `<nav class="bl-topics" aria-label="${esc(P.L.t("lb_topics"))}"><ul data-order="alpha" data-menu="blog:topics">${[["", P.L.t("lb_all"), P.blog.published().length] as const, ...shown.map((t) => [t, topicWord(P.L.t, t), n(t)] as const)]
+    .map(([id, w, c]) => `<li data-label="${esc(w)}"${id ? "" : ' data-place="first"'}>${link(id ? `/blog/topics/${id.replace(/_/g, "-")}` : "/blog", `<span>${esc(w)}</span><span class="bl-n">${c}</span>`, `bl-chip${on === id ? " on" : ""}`)}</li>`).join("")}</ul></nav>`;
 }
 function searchBox(P: BlogPage): string {
   return `<form class="bl-search" role="search" data-act-form="bl:search"><label class="field" for="blQ"><span>${esc(P.L.t("lb_search"))}</span><input type="search" id="blQ" data-in="bl:q" data-recents value="${esc(P.q)}" placeholder="${esc(P.L.t("lb_search_hint"))}" autocomplete="off"></label><button type="button" class="ws-primary" data-act="bl:search">${esc(P.L.t("lb_search_btn"))}</button></form>`;
@@ -170,7 +170,7 @@ export function blogPostHtml(P: BlogPage, slug: string): string {
   const head = `<section class="ws-hero bl-hero bl-posthero"><div class="ws-wrap"><div class="ws-herotext">${crumbs(P.L, [["/", t("ws_home")], ["/blog", "LynkBlog"], [`/blog/topics/${p.topic.replace(/_/g, "-")}`, topicWord(t, p.topic)]])}
     ${eyebrow(P.L.emblem, `${topicWord(t, p.topic)} · ${t(`lb_kind_${p.kind}`)}`)}<h1 class="ws-display" ${P.original ? 'lang="en" dir="ltr"' : ""}>${esc(tx(P, p.title))}</h1><p class="ws-lead">${esc(tx(P, p.description))}</p>
     <p class="bl-meta"><span>${esc(t("lb_by", { name: author(P, p) }))}</span><span>${esc(t("lb_published", { date: dateOf(P, p.publishedAt ?? 0) }))}</span>${last ? `<span>${esc(t("lb_updated", { date: dateOf(P, last.at) }))}</span>` : ""}<span>${esc(t("lb_min_read", { n: blReadingMinutes(p.blocks) }))}</span><span class="chip">${esc(t("lb_sample"))}</span></p>${note}</div></div></section>`;
-  const contents = toc.length >= 2 ? `<nav class="bl-toc" aria-label="${esc(t("lb_contents"))}"><h2>${esc(t("lb_contents"))}</h2><ol>${toc.map((x) => `<li><a href="#${esc(x.anchor)}" data-toc="${esc(x.anchor)}">${esc(tx(P, x.text))}</a></li>`).join("")}</ol></nav>` : "";
+  const contents = toc.length >= 2 ? `<nav class="bl-toc" aria-label="${esc(t("lb_contents"))}"><h2>${esc(t("lb_contents"))}</h2><ol data-order="fixed" data-why="steps">${toc.map((x) => `<li><a href="#${esc(x.anchor)}" data-toc="${esc(x.anchor)}">${esc(tx(P, x.text))}</a></li>`).join("")}</ol></nav>` : "";
   const body = `<article class="bl-body"${P.original ? ' lang="en" dir="ltr"' : ""}>${p.blocks.map((b) => blockHtml(P, b)).join("")}</article>`;
   const fixes = p.corrections.length ? `<section class="bl-fixes"><h2>${esc(t("lb_corrections"))}</h2><ul>${p.corrections.map((c) => `<li><strong>${esc(dateOf(P, c.at))}</strong> ${esc(c.note)}</li>`).join("")}</ul></section>` : "";
   const v = P.voted[p.slug];
@@ -313,7 +313,7 @@ function logHtml(D: Desk): string {
 }
 export function deskHtml(D: Desk): string {
   const t = D.t, posts = D.blog.posts;
-  const tabs = `<nav class="hub-tabs bl-tabs" aria-label="${esc(t("lb_desk"))}">${(["posts", "review", "letter", "figures", "log"] as const).map((x) => `<button type="button" class="tab${D.tab === x ? " on" : ""}" aria-current="${D.tab === x ? "page" : "false"}" data-act="bd:tab:${x}">${esc(t(`lb_tab_${x}`))}</button>`).join("")}</nav>`;
+  const tabs = `<nav class="hub-tabs bl-tabs" aria-label="${esc(t("lb_desk"))}" data-order="alpha" data-menu="blog:desk">${(["posts", "review", "letter", "figures", "log"] as const).map((x) => `<button type="button" class="tab${D.tab === x ? " on" : ""}" aria-current="${D.tab === x ? "page" : "false"}" data-act="bd:tab:${x}">${esc(t(`lb_tab_${x}`))}</button>`).join("")}</nav>`;
   const msg = D.msg ? `<p class="bl-msg ${D.msg.level}" role="status">${D.icon(D.msg.level === "error" ? "ui-warning" : D.msg.level === "success" ? "ui-check" : "ui-info")}<span>${esc(D.msg.text)}</span></p>` : "";
   const p = D.open ? D.blog.get(D.open) : null;
   let body = "";

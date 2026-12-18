@@ -17,11 +17,11 @@
 .ws-logo { display: inline-flex; align-items: center; min-block-size: 44px; }
 .ws-brand { display: inline-flex; inline-size: 128px; } .ws-brand svg { inline-size: 100%; block-size: auto; display: block; }
 .ws-nav { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; flex: 1; min-inline-size: 0; }
-.ws-nav > a, .ws-products > summary { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0 12px; border-radius: var(--radius-control); color: var(--text-primary); text-decoration: none; font-weight: 600; font-size: 15px; cursor: pointer; }
+.ws-nav > a, .ws-navitems > a, .ws-products > summary { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0 12px; border-radius: var(--radius-control); color: var(--text-primary); text-decoration: none; font-weight: 600; font-size: 15px; cursor: pointer; }
 .ws-products > summary { list-style: none; } .ws-products > summary::-webkit-details-marker { display: none; }
 .ws-products > summary::after { content: ""; inline-size: 7px; block-size: 7px; margin-inline-start: 8px; border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ws-nav > a:hover, .ws-products > summary:hover { background: var(--bg-subtle); }
-.ws-products { position: relative; }
+.ws-nav > a:hover, .ws-navitems > a:hover, .ws-products > summary:hover { background: var(--bg-subtle); }
+.ws-products { position: relative; }   /* MENU ORDER: Products is the header's anchor (data-place first), so its panel opens from the start of the menu */
 .ws-mega { position: absolute; inset-inline-start: 0; inset-block-start: calc(100% + 8px); inline-size: min(980px, 92cqi); max-block-size: 72vh; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; padding: 20px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); box-shadow: 0 30px 70px -30px color-mix(in srgb, var(--text-primary) 45%, transparent); }
 /* A group or category heading is never mistaken for an item in it (owner, 29 November 2026): the accessible violet, heavier, and a violet bar at its start. */
 .ws-mgroup h3 { margin: 0 0 8px; padding-inline-start: 8px; border-inline-start: 3px solid var(--brand-primary); font: 700 14px/1.3 var(--font-heading); color: var(--brand-ink); }
@@ -321,3 +321,5 @@
 .ws-ck-none, .ws-ck-note { margin: 0; color: var(--text-secondary); overflow-wrap: anywhere; }
 .ws-cktable th[scope="row"] { font-weight: 600; }
 .ws-cktable td { font-weight: 400; font-variant-numeric: normal; }
+
+.ws-navitems { display: contents; }   /* MENU ORDER: the header's links sorted as one list, laid out as before */

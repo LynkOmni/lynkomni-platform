@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
+ "source_sha256": "00d6034ae59f0a6baa3f55cd4a9f3885e4c754c9a849c254a4d2cdf44afe35a0",
  "texts": {
   "academy": "Академія",
   "academy_hint": "Короткий курс відкривається поруч з екраном, якого він навчає.",
@@ -95,6 +95,7 @@
   "ch_menu_sell": "{n}. Продати",
   "ch_menu_stock": "{n}. Залишки",
   "ch_menu_today": "{n}. Продажі за сьогодні",
+  "ch_more": "{n}. Ще",
   "ch_pick_product": "Виберіть товар:",
   "ch_pin": "Продати {qty} {name}. Введіть PIN-код для підтвердження:",
   "ch_product_line": "{n}. {name} {price}",

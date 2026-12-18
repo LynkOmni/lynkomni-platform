@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
+ "source_sha256": "00d6034ae59f0a6baa3f55cd4a9f3885e4c754c9a849c254a4d2cdf44afe35a0",
  "texts": {
   "academy": "學院",
   "academy_hint": "簡短課程會在它所講解的畫面旁邊開啟。",
@@ -95,6 +95,7 @@
   "ch_menu_sell": "{n}. 銷售",
   "ch_menu_stock": "{n}. 庫存",
   "ch_menu_today": "{n}. 今日銷售",
+  "ch_more": "{n}. 更多",
   "ch_pick_product": "請選擇商品：",
   "ch_pin": "銷售 {qty} 件{name}。請輸入密碼確認：",
   "ch_product_line": "{n}. {name} {price}",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
+ "source_sha256": "00d6034ae59f0a6baa3f55cd4a9f3885e4c754c9a849c254a4d2cdf44afe35a0",
  "texts": {
   "academy": "கல்விக்கூடம்",
   "academy_hint": "கற்பிக்கும் திரைக்கு அருகில் ஒரு சிறு பாடம் திறக்கும்.",
@@ -95,6 +95,7 @@
   "ch_menu_sell": "{n}. விற்பனை",
   "ch_menu_stock": "{n}. இருப்பு",
   "ch_menu_today": "{n}. இன்றைய விற்பனை",
+  "ch_more": "{n}. மேலும்",
   "ch_pick_product": "ஒரு பொருளைத் தேர்ந்தெடுக்கவும்:",
   "ch_pin": "{qty} {name} விற்கவும். உறுதிசெய்ய உங்கள் பின்னை உள்ளிடவும்:",
   "ch_product_line": "{n}. {name} {price}",

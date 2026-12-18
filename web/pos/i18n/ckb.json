@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
+ "source_sha256": "00d6034ae59f0a6baa3f55cd4a9f3885e4c754c9a849c254a4d2cdf44afe35a0",
  "texts": {
   "academy": "ئەکادیمیا",
   "academy_hint": "وانەیەکی کورت لە تەنیشت ئەو شاشەیەی کە فێری دەکات دەکرێتەوە.",
@@ -95,6 +95,7 @@
   "ch_menu_sell": "{n}. فرۆشتن",
   "ch_menu_stock": "{n}. کۆگا",
   "ch_menu_today": "{n}. فرۆشتنی ئەمڕۆ",
+  "ch_more": "{n}. زیاتر",
   "ch_pick_product": "بەرهەمێک هەڵبژێرە:",
   "ch_pin": "فرۆشتنی {qty} {name}. ژمارەی نهێنیت بنووسە بۆ پشتڕاستکردنەوە:",
   "ch_product_line": "{n}. {name} {price}",

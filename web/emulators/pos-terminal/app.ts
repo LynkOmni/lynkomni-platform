@@ -471,7 +471,7 @@ function view(): string {
     case "sell": {
       const cats = ["all", "food", "drinks", "home"];
       const items = CATALOG.filter((p) => S.category === "all" || p.category === S.category);
-      return `${top("LynkPOS", false)}<div class="tabs" role="tablist">${cats.map((k) => `<button role="tab" aria-selected="${S.category === k}" data-act="cat:${k}">${esc(t(k))}</button>`).join("")}</div>
+      return `${top("LynkPOS", false)}<div class="tabs" role="tablist" data-order="fixed" data-why="most_used">${cats.map((k) => `<button role="tab" aria-selected="${S.category === k}" data-act="cat:${k}">${esc(t(k))}</button>`).join("")}</div>
         <div class="grid">${items.map((p) => { const q = S.cart.lines().find((l) => l.product.id === p.id); return `<button class="tile" data-act="add:${p.id}"><span class="nm">${esc(p.name)}</span><span class="pr">${esc(money(p.price))}</span>${q ? `<span class="qty" aria-label="in basket">${q.qtyMilli / 1000}</span>` : ""}</button>`; }).join("")}</div>
         ${S.flash ? `<div class="toast" role="status">${icon("ui-check")}${esc(S.flash)}</div>` : ""}${totalBar(t("cart"), "go:cart", S.cart.lines().length > 0)}`;
     }

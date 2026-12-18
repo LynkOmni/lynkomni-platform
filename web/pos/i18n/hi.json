@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
+ "source_sha256": "00d6034ae59f0a6baa3f55cd4a9f3885e4c754c9a849c254a4d2cdf44afe35a0",
  "texts": {
   "academy": "अकादमी",
   "academy_hint": "छोटा पाठ उसी स्क्रीन के बगल में खुलता है जिसे वह सिखाता है।",
@@ -95,6 +95,7 @@
   "ch_menu_sell": "{n}. बेचें",
   "ch_menu_stock": "{n}. स्टॉक",
   "ch_menu_today": "{n}. आज की बिक्री",
+  "ch_more": "{n}. और",
   "ch_pick_product": "एक उत्पाद चुनें:",
   "ch_pin": "{qty} {name} बेचें। पुष्टि के लिए अपना पिन डालें:",
   "ch_product_line": "{n}. {name} {price}",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "ea784cbaec7a7a00a4ce17b75ea0e35029eeae4c6dfe6d6734fb10f9824d379c",
+ "source_sha256": "13c4f4098dc7f149c383376953dcec7079b8f350b38e6b81e5649e9312092247",
  "texts": {
   "seo_desc_www-blog": "Novità sui prodotti, guide e storie di LynkOmni, nella tua lingua.",
   "seo_desc_www-feedback": "Dicci cosa manca a LynkOmni o come può migliorare. Ogni idea viene letta e vedrai cosa ne succede.",
@@ -57,6 +57,8 @@
   "ws_ck_kind_your_choice": "Le tue scelte",
   "ws_ck_kind_your_choice_about": "Ricordano le scelte che hai fatto, così non le rifai su questo dispositivo. Cancella le mie impostazioni le rimuove.",
   "ws_ck_lead": "LynkOmni non traccia nessuno, quindi non c'è un avviso sui cookie. Ecco tutto ciò che LynkOmni tiene sul tuo dispositivo, e perché.",
+  "ws_ck_menu_pins": "Gli elementi che hai fissato nei menu lunghi",
+  "ws_ck_menu_seen": "Se hai chiuso l’avviso sui menu dalla A alla Z e i suoi punti",
   "ws_ck_names_brackets": "Se le parole semplici restano accanto ai nomi dei prodotti",
   "ws_ck_names_device": "La stessa scelta, impostata dal titolare per un dispositivo dell'attività",
   "ws_ck_names_first": "Se compaiono prima i nomi dei prodotti o le parole semplici",

@@ -142,7 +142,9 @@ export interface PanelState { online: boolean; fail: boolean; type: string; tier
 export function panelHtml(controls: readonly Control[], st: PanelState, words: Words, country: Country, extra: { types?: readonly string[]; tiers?: readonly string[]; help?: string } = {}): string {
   const t = words.t, row = (inner: string, center = false): string => `<label${center ? ' class="center"' : ""}>${inner}</label>`;
   const box = (id: string, on: boolean, label: string, help?: string): string => row(`<input type="checkbox" data-ctl="${id}" ${on ? "checked" : ""}> <span>${esc(label)}${help ? `<br><span class="help">${esc(help)}</span>` : ""}</span>`);
-  const sel = (id: string, label: string, options: string): string => row(`<span>${esc(label)}</span> <select data-ctl="${id}">${options}</select>`, true);
+  // MENU ORDER: country and language put the person's own first (data-own-from); plans keep their tier order
+  const how: Record<string, string> = { country: ' data-own-from="country" data-own-word="mo_your_country"', lang: ' data-own-from="languages" data-own-word="mo_your_languages"', plan: ' data-order="fixed" data-why="time_size"' };
+  const sel = (id: string, label: string, options: string): string => row(`<span>${esc(label)}</span> <select data-ctl="${id}"${how[id] ?? ""}>${options}</select>`, true);
   const parts: string[] = [`<h2>${esc(t("try_it"))}</h2><p class="help">${esc(extra.help ?? t("sandbox_note"))}</p><h3>${esc(t("conditions"))}</h3>`];
   for (const c of controls) {
     if (c === "online") parts.push(box("online", st.online, t("internet"), t("internet_help")));
