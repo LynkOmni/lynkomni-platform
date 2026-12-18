@@ -50,10 +50,6 @@ class Leaders(unittest.TestCase):
         self.assertIn("beat_the_leader", {r["id"] for r in uni["everywhere"]})
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class NothingLeftOut(unittest.TestCase):
     """Owner, 18 December 2026 ("Ensure nothing gets left out"): every comparison and every feature still to build has a firm,
     open place in the build order, and nothing can be locked or closed while one of them is still waiting there."""
@@ -94,4 +90,27 @@ class NothingLeftOut(unittest.TestCase):
                     bad.append(f"{e['id']}.{g['id']}: no build section or open enterprise step ({b or 'none'})")
         self.assertEqual(bad, [], "a feature still to build names an open build section or an open enterprise step; a section "
                                  "or step cannot close while a feature it was promised is still waiting")
+
+    def test_every_service_s_twenty_tasks_have_an_open_place(self):
+        """The 20 real-life enterprise tasks Johnny must pass for each service are run in its home section, or where tasks_in
+        says when the home is already locked; that place cannot lock or close while the service has fewer than 20 passed."""
+        bad = []
+        for e in REG["entries"]:
+            passed = [t for t in e["johnny_tasks"] if TASKS[t].get("status") == "passed" and TASKS[t].get("report")]
+            if len(passed) >= e["tasks_target"]:
+                continue
+            place = str(e.get("tasks_in") or e.get("home_section"))
+            if place in self.order:
+                if place in self.locked:
+                    bad.append(f"{e['id']}: {len(passed)} of {e['tasks_target']} tasks, but section {place} is locked (set tasks_in)")
+            elif place in self.all_steps:
+                if place not in self.open_steps:
+                    bad.append(f"{e['id']}: {len(passed)} of {e['tasks_target']} tasks, but {place} is closed")
+            else:
+                bad.append(f"{e['id']}: its remaining tasks have no build section or open step ({place})")
+        self.assertEqual(bad, [], "every service's remaining Johnny tasks have an open place that cannot close before they pass")
+
+
+if __name__ == "__main__":
+    unittest.main()
 

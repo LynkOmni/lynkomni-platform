@@ -226,7 +226,8 @@
    "status": "building",
    "compared": "2026-12-17",
    "standalone": "ts/test/johnny_erp09.test.ts: centres, cycles, profitability and budgets run on LynkAcc's books alone (ts/src/colive.ts on LiveBooks, no other LynkOmni product); ts/test/johnny_erp11b.test.ts: the cash position and 13-week forecast on LynkAcc's books alone (ts/src/cashlive.ts); ts/test/johnny_erp13.test.ts: loans with covenants, a bond with its credit loss, a hedged forward and the maturity ladder on LynkAcc's books alone (ts/src/trslive.ts)",
-   "joined": "ts/test/johnny_erp09.test.ts: LynkHR's head count through coTakeHeadcount and LynkStock's purchase requests through coCommitmentsFrom and coProcureGate; ts/test/johnny_erp11b.test.ts: LynkHR's payroll runs through cfPayrollFrom; ts/test/johnny_erp13.test.ts: treasury flows join the 13-week cash forecast through tsForecastFrom"
+   "joined": "ts/test/johnny_erp09.test.ts: LynkHR's head count through coTakeHeadcount and LynkStock's purchase requests through coCommitmentsFrom and coProcureGate; ts/test/johnny_erp11b.test.ts: LynkHR's payroll runs through cfPayrollFrom; ts/test/johnny_erp13.test.ts: treasury flows join the 13-week cash forecast through tsForecastFrom",
+   "tasks_in": "step 11"
   },
   {
    "id": "lynkinv",
@@ -376,7 +377,8 @@
    "status": "building",
    "compared": "2026-12-16",
    "standalone": "ts/test/johnny_erp03b.test.ts: the first three tests use LynkInv alone (ts/src/portallive.ts on ts/src/invlive.ts, no other LynkOmni product)",
-   "joined": "ts/test/johnny_erp03b.test.ts: the fourth test joins LiveSales quotes and orders and LynkAcc's books"
+   "joined": "ts/test/johnny_erp03b.test.ts: the fourth test joins LiveSales quotes and orders and LynkAcc's books",
+   "tasks_in": "step 11"
   },
   {
    "id": "lynkcrm",
@@ -576,7 +578,8 @@
    "status": "building",
    "compared": "2026-12-17",
    "standalone": "ts/test/johnny_crm05.test.ts: the first test uses LynkCRM alone (territories, quotas from a typed list of people and the forecast on LynkCRM's accounts and deals); ts/test/johnny_crm06.test.ts: the first test runs the partner channel on LynkCRM alone, paid through the payment partner without books",
-   "joined": "ts/test/johnny_crm05.test.ts: the second test joins LynkHR's join dates, LynkCRM's commission quotas and LynkStat's frozen roll-up; ts/test/johnny_crm06.test.ts: the second test joins LynkAcc (posted once, paid only once approved, cleared on confirmation)"
+   "joined": "ts/test/johnny_crm05.test.ts: the second test joins LynkHR's join dates, LynkCRM's commission quotas and LynkStat's frozen roll-up; ts/test/johnny_crm06.test.ts: the second test joins LynkAcc (posted once, paid only once approved, cleared on confirmation)",
+   "tasks_in": "step 11"
   },
   {
    "id": "lynkstock",
@@ -835,7 +838,8 @@
    "status": "building",
    "compared": "2026-12-17",
    "standalone": "ts/test/johnny_erp09.test.ts: the profit and budget figures LynkStat shows come from the controlling engine on LynkAcc's books; ts/test/johnny_sta01.test.ts: a board pack of typed figures with evidence, approval by another person, measures, questions and running it again, with no other LynkOmni service",
-   "joined": "ts/src/coview.ts stat_controlling reads the same engine LynkAcc uses (one engine, many doors); ts/src/boardview.ts reads LynkAcc, LynkCRM's deals, service desk and customer success and LynkHR as doors at the moment of reading (johnny_sta01 tests 2 and 3)"
+   "joined": "ts/src/coview.ts stat_controlling reads the same engine LynkAcc uses (one engine, many doors); ts/src/boardview.ts reads LynkAcc, LynkCRM's deals, service desk and customer success and LynkHR as doors at the moment of reading (johnny_sta01 tests 2 and 3)",
+   "tasks_in": "step 10"
   },
   {
    "id": "lynkgrow",
@@ -1287,7 +1291,8 @@
    "status": "building",
    "compared": "2026-12-17",
    "standalone": "ts/test/johnny_ast01.test.ts: the first two tests use LynkAssist's agent engine alone (records in memory)",
-   "joined": "ts/test/johnny_ast01.test.ts: the third test joins LynkCRM's records and LynkInv's quotes"
+   "joined": "ts/test/johnny_ast01.test.ts: the third test joins LynkCRM's records and LynkInv's quotes",
+   "tasks_in": "step 11"
   },
   {
    "id": "lynkvcard",
@@ -1523,7 +1528,8 @@
    "tasks_target": 20,
    "johnny_tasks": [],
    "status": "compared",
-   "compared": "2026-12-18"
+   "compared": "2026-12-18",
+   "tasks_in": "6"
   },
   {
    "id": "lynkqueue",
@@ -1612,7 +1618,8 @@
    "tasks_target": 20,
    "johnny_tasks": [],
    "status": "compared",
-   "compared": "2026-12-18"
+   "compared": "2026-12-18",
+   "tasks_in": "6"
   },
   {
    "id": "lynksurvey",
@@ -1734,7 +1741,8 @@
    "status": "building",
    "compared": "2026-12-16",
    "standalone": "ts/test/johnny_srv01.test.ts: the first three tests use LynkSurvey's feedback engine alone (no LynkCRM)",
-   "joined": "ts/test/johnny_srv01.test.ts: the fourth test joins LynkCRM's service desk and LynkChat's inbox"
+   "joined": "ts/test/johnny_srv01.test.ts: the fourth test joins LynkCRM's service desk and LynkChat's inbox",
+   "tasks_in": "step 11"
   },
   {
    "id": "lynkexchange",
@@ -2726,7 +2734,8 @@
    "status": "building",
    "compared": "2026-12-17",
    "standalone": "ts/test/johnny_flw01.test.ts: the first three tests use LynkFlow's engine alone (records in memory)",
-   "joined": "ts/test/johnny_flw01.test.ts: the fourth test joins LynkCRM's records and LynkAcc's books"
+   "joined": "ts/test/johnny_flw01.test.ts: the fourth test joins LynkCRM's records and LynkAcc's books",
+   "tasks_in": "step 11"
   },
   {
    "id": "mesh",
