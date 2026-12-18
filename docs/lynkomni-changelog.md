@@ -2,6 +2,15 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.212.0 (2026-12-18)
+LynkSurvey catches up with its leader (catch-up 4 of 9): text analysis, key drivers and action plans are built, and Johnny passed 20 of 20 tasks.
+- Attributes: a survey can ask up to 12 extra ratings (for example speed, staff, price) from 1 to 5 beside its main score. Their questions are written in every language before the survey goes live, and they are never required.
+- Key drivers (new page Key drivers): for each attribute, the result of customers who rated it high compared with those who rated it low, both groups from 5 answers up. Each one is placed as fix first, keep, watch or less urgent, and always labelled a view, not proof.
+- Topics in comments (new page Topics): the business's own topics with their words, found in comments in any language, including languages written without spaces. Each topic shows its mentions, its result and how customers felt, read only from their scores, never guessed from their words. Topics below 5 mentions are hidden. Words in at least 5 comments that no topic covers are suggested for a person to add.
+- Customers who may leave: shown on the follow-up page by the business's own rules (a big fall in score, or a bad answer whose follow-up is still open), only for customers who agreed to be contacted, and never as an accusation.
+- Action plans (new page Action plans): a plan for a unit focused on a driver, a topic or a reason, with a target and actions added several at once in the shared table, each with an owner and a due day. Someone other than the maker approves it, its starting result is kept, late actions show, and it closes only when every action is done or dropped with a reason. Its change counts as real only when it is bigger than its margin.
+- Johnny's SRV-02 to SRV-19 (ts/test/johnny_srv_more.test.ts) pass with every figure worked by hand; SRV-19 joins LynkCRM's service desk. LynkSurvey has its 20 tasks; intercepts (section 7) and benchmarks (section 14, real data) are still to come, so its leader entry stays building.
+
 ## v0.211.0 (2026-12-18)
 LynkFlow catches up with its leader (catch-up 3 of 9): all five missing features are built and Johnny passed 20 of 20 tasks.
 - Decisions: a step that sends each run down the first of up to ten named paths, or the otherwise path. Paths only jump forward, so a version can never loop inside itself. The builder shows each path and where it goes, and the simulation counts how many runs took each path.

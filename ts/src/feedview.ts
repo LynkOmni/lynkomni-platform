@@ -3,11 +3,13 @@
  *  their languages still to write, approval by someone other than the builder and sending within the contact rules, the results
  *  by place and language with the margin and the change against the 30 days before, and the follow-ups that close the loop. The
  *  same follow-ups show in LynkCRM (crm_feedback) when they became cases there. Pages are drawn only here, from LynkSurvey's
- *  engine (ts/src/feedlive.ts), which works on its own. Words live in web/office (prefix fb_). The host binds data-act (of:fb:...)
+ *  engine (ts/src/feedlive.ts), which works on its own. Catch-up 4 adds the key drivers (fb_drivers, always a view, never proof),
+ *  topics in comments with suggestions (fb_topics), action plans (fb_plans) and customers who may leave on the follow-up page.
+ *  Words live in web/office (prefix fb_). The host binds data-act (of:fb:...)
  *  and data-in (of:fb:...). */
 import { FEEDBACK } from "./feedback.generated.js";
 import { LiveFeedback } from "./feedlive.js";
-import type { FbFigure, FbFollow, FbKey, FbMetric, FbOutcome, FbReason, FbRole } from "./feedlive.js";
+import type { FbFigure, FbFollow, FbMetric, FbOutcome, FbReason, FbRole, FbSurvey, FbTextKey, FbPlan } from "./feedlive.js";
 import { dayNumber, fromDayNumber } from "./books.js";
 import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
@@ -15,7 +17,7 @@ import type { GridCol } from "./datagrid.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export interface FbCtx { t: Tf; icon: (id: string) => string; today: string }
-export const FB_PAGES = ["fb_programme", "fb_surveys", "fb_results", "fb_loop", "crm_feedback"] as const;
+export const FB_PAGES = ["fb_programme", "fb_surveys", "fb_results", "fb_drivers", "fb_topics", "fb_plans", "fb_loop", "crm_feedback"] as const;
 const FDV = FEEDBACK;
 const fbEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** The sample's people: id, role, place and name (sample names, never translated). */
@@ -39,7 +41,17 @@ const FB_NOW: [string, number, FbReason | null, string, boolean][] = [
 ];
 /** The wave before, at the first branch only. */
 const FB_BEFORE = [8, 9, 6, 10, 5, 7, 9, 4];
-const FB_WHY = new Set(["translations", "own", "role", "attempts", "told", "case_open", "note", "anonymous", "name", "languages", "text", "state"]);
+const FB_WHY = new Set(["translations", "own", "role", "attempts", "told", "case_open", "note", "anonymous", "name", "languages", "text", "state",
+  "attribute", "attributes_limit", "words", "topics_limit", "focus", "target", "owner", "due", "actions", "actions_limit", "actions_open", "reason", "survey"]);
+/** The sample's attributes, its visit answers ([score, speed, staff, price, comment key]) and its topics (words for every language). */
+const FB_ATTRS = ["speed", "staff", "price"];
+const FB_VISIT: [number, number, number, number, string][] = [
+  [5, 5, 5, 5, "fb_sc_friendly"], [5, 5, 5, 5, "fb_sc_friendly"], [5, 5, 5, 5, "fb_sc_team"], [5, 5, 5, 5, "fb_sc_price_good"], [5, 5, 5, 5, ""], [5, 5, 5, 5, ""],
+  [2, 5, 5, 5, "fb_sc_wait"], [4, 1, 5, 5, "fb_sc_slow"], [2, 1, 5, 5, "fb_sc_wait"], [2, 1, 1, 5, "fb_sc_queue_rude"], [1, 1, 1, 1, "fb_sc_wait_dear"], [3, 1, 0, 1, "fb_sc_slow"],
+  [5, 3, 5, 1, "fb_sc_price_fair"], [4, 3, 5, 1, "fb_sc_price_fair"], [3, 3, 0, 0, "fb_sc_dear"],
+];
+/** The sample's topics: each lists the sample comments that belong to it as phrases, so they match in every language. */
+const FB_TOPIC_WORDS: [string, string[]][] = [["fb_topic_waiting", ["fb_sc_wait", "fb_sc_slow", "fb_sc_queue_rude", "fb_sc_wait_dear"]], ["fb_topic_staff", ["fb_sc_friendly", "fb_sc_team", "fb_sc_queue_rude"]], ["fb_topic_price", ["fb_sc_price_good", "fb_sc_wait_dear", "fb_sc_price_fair", "fb_sc_dear"]]];
 
 export class FbView {
   who = "amara"; note: { ok: boolean; text: string } | null = null; sampleOn = false;
@@ -88,12 +100,15 @@ export class FbView {
     this.note = r.ok ? { ok: true, text: this.t(okWord, vars) } : { ok: false, text: this.t(this.whyWord(why)) }; return r.ok;
   }
   private whyWord(why: string): string { return FB_WHY.has(why) ? `fb_why_${why}` : "sd_why_state"; }
+  /** A question's name: a fixed question in the reader's words, an attribute by its own question in the survey's first language. */
+  private keyWord(s: FbSurvey | undefined, k: FbTextKey): string { return k.startsWith("attr:") ? this.attrName(s, k.slice(5)) : this.t(`fb_key_${k}`); }
+  private attrName(s: FbSurvey | undefined, a: string): string { return (s && s.texts[s.languages[0]!]?.[`attr:${a}`]) || a; }
   /** A survey's wording is written several rows at once (language, part, words) in the shared editable table, typed or pasted from
    *  a spreadsheet of translations; each row is checked by the programme's own rules and a row with a problem stays with its reason. */
   private wr = new DataGrid("wr", [], 0); wrWhy: (string | null)[] = [];
-  private wrGrid(s: { languages: readonly string[] } & Parameters<LiveFeedback["keysOf"]>[0]): DataGrid {
+  private wrGrid(s: FbSurvey): DataGrid {
     const cols: GridCol[] = [{ key: "lang", label: "fb_f_lang", kind: "choice", options: s.languages.map((l) => [l, l] as [string, string]) },
-      { key: "key", label: "fb_f_key", kind: "choice", options: this.X.keysOf(s).map((k) => [k, this.t(`fb_key_${k}`)] as [string, string]) },
+      { key: "key", label: "fb_f_key", kind: "choice", options: this.X.textKeys(s).map((k) => [k, this.keyWord(s, k)] as [string, string]) },
       { key: "text", label: "fb_f_text", kind: "text", hint: "fb_hint_text" }];
     const g = new DataGrid("wr", cols, 0);
     g.rows = this.wr.rows.length ? this.wr.rows : [{ lang: "", key: "", text: "" }, { lang: "", key: "", text: "" }];
@@ -107,7 +122,7 @@ export class FbView {
     if (!rows.length) { this.said({ ok: false, why: "empty" }, ""); return; }
     let good = 0;
     for (const r of rows) {
-      const res = X.write(this.who, s.id, r["lang"] || s.languages[0]!, (r["key"] || X.keysOf(s)[0]) as FbKey, r["text"] ?? "");
+      const res = X.write(this.who, s.id, r["lang"] || s.languages[0]!, (r["key"] || X.keysOf(s)[0]) as FbTextKey, r["text"] ?? "");
       if (res.ok) good++; else { keep.push(r); why.push(this.whyWord(res.why ?? "")); }
     }
     g.rows = keep; if (!keep.length) g.reset(2); this.wrWhy = why;
@@ -134,6 +149,9 @@ export class FbView {
       case "fb_programme": return this.programmePage();
       case "fb_surveys": return this.surveysPage();
       case "fb_results": return this.resultsPage();
+      case "fb_drivers": return this.driversPage();
+      case "fb_topics": return this.topicsPage();
+      case "fb_plans": return this.plansPage();
       case "fb_loop": case "crm_feedback": return this.loopPage(page);
       default: return "";
     }
@@ -156,9 +174,9 @@ export class FbView {
         fbEsc(s.languages.join(", ")), fbEsc(String(m.length)), fbEsc(this.t(`fb_state_${s.state}`)), `<span class="acl-acts">${acts}</span>`];
     });
     const draft = X.surveys.filter((s) => s.state === "draft");
-    const todo = draft.flatMap((s) => X.missing(s.id).map((m) => [fbEsc(s.name), fbEsc(m.lang), fbEsc(this.t(`fb_key_${m.key}`)), fbEsc(this.t(`fb_todo_${m.why}`))]));
+    const todo = draft.flatMap((s) => X.missing(s.id).map((m) => [fbEsc(s.name), fbEsc(m.lang), fbEsc(this.keyWord(s, m.key)), fbEsc(this.t(`fb_todo_${m.why}`))]));
     const metricOpts = (["nps", "csat", "ces"] as FbMetric[]).map((m) => [m, this.t(`fb_metric_${m}`)] as [string, string]);
-    const build = `<div class="acl-form">${this.field("fbName", "name", "fb_f_name", "fb_hint_name")}${this.select("fbKind", "kind", "fb_f_kind", FDV.kinds.map((k) => [k, this.t(`fb_kindsv_${k}`)] as [string, string]))}${this.select("fbMetric", "metric", "fb_f_metric", metricOpts)}${this.field("fbLangs", "langs", "fb_f_languages", '"en, fr, sw"')}${this.select("fbAnon", "anon", "fb_f_anonymous", [["no", this.t("fb_no")], ["yes", this.t("fb_yes")]])}</div><div class="acl-acts">${this.btn("build", "fb_create", "primary")}</div>`;
+    const build = `<div class="acl-form">${this.field("fbName", "name", "fb_f_name", "fb_hint_name")}${this.select("fbKind", "kind", "fb_f_kind", FDV.kinds.map((k) => [k, this.t(`fb_kindsv_${k}`)] as [string, string]))}${this.select("fbMetric", "metric", "fb_f_metric", metricOpts)}${this.field("fbLangs", "langs", "fb_f_languages", '"en, fr, sw"')}${this.select("fbAnon", "anon", "fb_f_anonymous", [["no", this.t("fb_no")], ["yes", this.t("fb_yes")]])}${this.field("fbAttrs", "attrs", "fb_f_attrs", '"speed, staff, price"')}</div><p class="note">${fbEsc(this.t("fb_attrs_rule"))}</p><div class="acl-acts">${this.btn("build", "fb_create", "primary")}</div>`;
     const cur = draft.find((s) => s.id === this.f["wsurvey"]) ?? draft[0];
     const write = cur ? `<div class="acl-form">${this.select("fbWs", "wsurvey", "fb_f_survey", draft.map((s) => [s.id, s.name] as [string, string]))}</div>${this.wrGrid(cur).html(this.c.t, fbEsc, "of:fb:grid", this.wrWhy)}<div class="acl-acts">${this.btn("write", "fb_save_text", "primary")}</div>` : "";   // every language's wording at once, typed or pasted
     return `${this.top("fb_surveys")}${rows.length ? this.section("of_page_fb_surveys", this.table(["fb_col_survey", "fb_col_measure", "fb_col_languages", "fb_col_to_write", "of_col_state", "of_col_action"], rows, [3])) : `<div class="of-empty"><p>${fbEsc(this.t("fb_empty"))}</p><p class="note">${fbEsc(this.t("fb_first"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`}
@@ -191,8 +209,119 @@ export class FbView {
     const l = scope ? X.loop(this.who, scope, this.day) : null;
     const summary = l ? `<p>${fbEsc(this.t("fb_loop_summary", { open: l.open, in_case: l.inCase, overdue: l.overdue, closed: l.closed, on_time: l.onTime }))}</p><p class="note">${fbEsc(l.unreachable === null ? this.t("fb_unreachable_hidden") : this.t("fb_unreachable", { n: l.unreachable }))}${l.byReason.length ? ` · ${fbEsc(l.byReason.map((x) => `${this.t(`fb_reason_${x.reason}`)} ${x.n}`).join(", "))}` : ""}</p>` : "";
     const close = `<div class="acl-form">${this.field("fbNote", "note", "fb_f_note", "fb_hint_note")}${this.select("fbOut", "outcome", "fb_f_outcome", FDV.loop.outcomes.map((o) => [o, this.t(`fb_outcome_${o}`)] as [string, string]))}${this.select("fbTold", "told", "fb_f_told", [["yes", this.t("fb_yes")], ["no", this.t("fb_no")]])}</div>`;
-    return `${this.top(page)}${summary}${rows.length ? this.table(["fb_col_place", "of_col_priority", "fb_col_due", "fb_col_owner", "fb_col_tries", "of_col_state", "of_col_action"], rows, [4]) : `<p class="note">${fbEsc(this.t("fb_no_follow"))}</p>`}
+    const risk = scope ? X.atRisk(this.who, scope, this.day) : null;
+    const riskRows = (risk ?? []).map((r, i) => [fbEsc(this.t("fb_customer_n", { n: i + 1 })),   // numbered as listed: the stored reference is never shown
+       fbEsc(this.place(r.unit)), fbEsc(r.day), fbEsc(r.previous === null ? String(r.score) : this.t("fb_from_to", { a: r.previous, b: r.score })), fbEsc(this.t(`fb_risk_${r.why}`))]);
+    const riskPart = risk && page === "fb_loop" ? this.section("fb_risk", riskRows.length ? this.table(["fb_col_customer", "fb_col_place", "of_col_date", "fb_col_score", "fb_col_why"], riskRows) : this.none(), "fb_risk_rule") : "";
+    return `${this.top(page)}${summary}${rows.length ? this.table(["fb_col_place", "of_col_priority", "fb_col_due", "fb_col_owner", "fb_col_tries", "of_col_state", "of_col_action"], rows, [4]) : `<p class="note">${fbEsc(this.t("fb_no_follow"))}</p>`}${riskPart}
       ${rows.length ? this.section("fb_close_how", close) : ""}<div class="acl-acts">${this.btn("tick", "fb_day_later")}</div>`;
+  }
+
+  /** The survey and place chosen on the drivers, topics and plans pages (only surveys with answers, only places the viewer sees). */
+  private pickSU(sk: string, uk: string, withAttrs = false, comments = false): { s: FbSurvey; unit: string; html: string } | null {
+    const X = this.X, units = this.unitOpts(), list = X.surveys.filter((s) => s.state !== "draft" && (!withAttrs || s.attrs.length));
+    if (!units.length || !list.length) return null;
+    // Until a survey is chosen, the topics page opens on the survey with the most comments, so it opens on something to read.
+    const said = (x: FbSurvey): number => X.answers.filter((a) => a.survey === x.id && a.comment).length;
+    const first = comments ? list.reduce((m, x) => (said(x) > said(m) ? x : m), list[0]!) : list[0]!;
+    const s = list.find((x) => x.id === this.f[sk]) ?? first, unit = units.some(([u]) => u === this.f[uk]) ? this.f[uk]! : units[0]![0];
+    this.f[sk] = s.id; this.f[uk] = unit;
+    return { s, unit, html: `<div class="acl-form">${this.select(`fbS${sk}`, sk, "fb_f_survey", list.map((x) => [x.id, x.name] as [string, string]))}${this.select(`fbU${uk}`, uk, "fb_f_unit", units)}</div>` };
+  }
+  /** A difference in the result's tenths: signed points. */
+  private pts(v: number): string { return `${v > 0 ? "+" : v < 0 ? "−" : ""}${(Math.abs(v) / 10).toFixed(1)}`; }
+  private driversPage(): string {
+    const pk = this.pickSU("dsurvey", "dunit", true);
+    if (!pk) return `${this.top("fb_drivers")}<p class="note">${fbEsc(this.t("fb_no_attrs"))}</p>`;
+    const d = this.X.drivers(this.who, { surveys: [pk.s.id], unit: pk.unit }, this.day);
+    if (!d) return `${this.top("fb_drivers")}${pk.html}<p class="note">${fbEsc(this.t("fb_no_part"))}</p>`;
+    const rows = d.rows.map((r) => [fbEsc(this.attrName(pk.s, r.attr)), fbEsc(r.impact === null ? this.t("fb_hidden_few") : this.pts(r.impact)), fbEsc(r.performance === null ? this.t("fb_hidden_few") : `${(r.performance / 10).toFixed(1)}%`),
+      fbEsc(r.rated === null ? this.t("fb_hidden_few") : String(r.rated)), `<strong>${fbEsc(this.t(r.quadrant ? `fb_q_${r.quadrant}` : "fb_q_none"))}</strong>`]);
+    return `${this.top("fb_drivers")}${pk.html}${this.section("fb_drivers_title", `${this.table(["fb_col_attribute", "fb_col_impact", "fb_col_rated_high", "fb_col_rated", "fb_col_where"], rows, [1, 2, 3])}<p class="note">${fbEsc(this.t("fb_view_not_proof"))}</p>`, "fb_drivers_how")}`;
+  }
+  /** The topics table: several topics at once, each its name and its words (any language, a * for words that start the same). */
+  private tg = new DataGrid("tg", [], 0); tgWhy: (string | null)[] = [];
+  private topicGrid(): DataGrid {
+    const g = new DataGrid("tg", [{ key: "name", label: "fb_f_topic", kind: "text", hint: "fb_hint_topic" }, { key: "words", label: "fb_f_words", kind: "text", hint: "fb_hint_words" }], 0);
+    g.rows = this.tg.rows.length ? this.tg.rows : [{ name: "", words: "" }, { name: "", words: "" }];
+    (g as unknown as { pasted: string }).pasted = (this.tg as unknown as { pasted: string }).pasted ?? "";
+    this.tg = g; return g;
+  }
+  private saveTopics(): void {
+    const g = this.topicGrid(), rows = g.filled(), keep: Record<string, string>[] = [], why: string[] = [];
+    if (!rows.length) { this.said({ ok: false, why: "words" }, ""); return; }
+    let good = 0;
+    for (const r of rows) {
+      const res = this.X.addTopic(this.who, { name: r["name"] ?? "", words: { "*": (r["words"] ?? "").split(",").map((w) => w.trim()) } }, this.day);
+      if (res.ok) good++; else { keep.push(r); why.push(this.whyWord(res.why ?? "")); }
+    }
+    g.rows = keep; if (!keep.length) g.reset(2); this.tgWhy = why;
+    this.note = why.length ? { ok: false, text: `${good ? `${this.t("acl_rows_saved", { n: good })} ` : ""}${this.t("crl_rows_to_fix", { n: why.length })}` } : { ok: true, text: this.t("acl_rows_saved", { n: good }) };
+  }
+  private topicsPage(): string {
+    const pk = this.pickSU("tsurvey", "tunit", false, true);
+    if (!pk) return `${this.top("fb_topics")}<p class="note">${fbEsc(this.t("fb_no_part"))}</p>`;
+    const X = this.X, r = X.topicResults(this.who, { surveys: [pk.s.id], unit: pk.unit }, this.day);
+    if (!r) return `${this.top("fb_topics")}${pk.html}<p class="note">${fbEsc(this.t("fb_no_part"))}</p>`;
+    const rows = r.rows.map((x) => [`<strong>${fbEsc(x.name)}</strong>${x.comments.length ? `<details><summary>${fbEsc(this.t("fb_comments_n", { n: x.comments.length }))}</summary><ul class="rows">${x.comments.map((c) => `<li>${fbEsc(c)}</li>`).join("")}</ul></details>` : ""}`,
+      fbEsc(x.n === null ? this.t("fb_hidden_few") : String(x.n)), x.value === null ? fbEsc(x.n === 0 ? "—" : this.t("fb_hidden_few")) : `<strong>${fbEsc(this.num(r.metric, x.value))}</strong>`,
+      fbEsc(x.sentiment ? this.t("fb_feelings", { p: x.sentiment.positive, m: x.sentiment.neutral, n: x.sentiment.negative }) : "—"), this.btn(`untopic:${x.topic}`, "fb_remove", "link")]);
+    const sug = X.suggestTopics(this.who, { surveys: [pk.s.id], unit: pk.unit }, this.day) ?? [];
+    const sugHtml = sug.length ? `<ul class="rows">${sug.map((x) => `<li>${fbEsc(this.t("fb_suggest_line", { word: x.word, n: x.n }))} ${this.btn(`addword:${x.word}`, "fb_add_topic", "link")}</li>`).join("")}</ul>` : this.none();
+    const counts = `<p class="note">${fbEsc(r.comments === null ? this.t("fb_hidden_few") : this.t("fb_comments_count", { n: r.comments, none: r.none === null ? this.t("fb_hidden_few") : r.none }))}</p>`;
+    return `${this.top("fb_topics")}${pk.html}${this.section("fb_topics_title", `${counts}${rows.length ? this.table(["fb_col_topic", "fb_col_mentions", "fb_col_result", "fb_col_feelings", "of_col_action"], rows, [1]) : this.none()}`, "fb_feelings_rule")}
+      ${this.section("fb_suggested", sugHtml, "fb_suggested_rule")}${this.section("fb_add_topics", `${this.topicGrid().html(this.c.t, fbEsc, "of:fb:tgrid", this.tgWhy)}<div class="acl-acts">${this.btn("topics", "fb_save_topics", "primary")}</div>`, "fb_topics_rule")}`;
+  }
+  private focusWord(pl: FbPlan): string {
+    const s = this.X.survey(pl.surveys[0]!);
+    return pl.focus.kind === "driver" ? this.attrName(s, pl.focus.id) : pl.focus.kind === "topic" ? this.X.topics.find((t) => t.id === pl.focus.id)?.name ?? "—" : this.t(`fb_reason_${pl.focus.id}`);
+  }
+  /** Actions added several at once to the plan chosen: what, who and by when. */
+  private ag = new DataGrid("ag", [], 0); agWhy: (string | null)[] = [];
+  private actionGrid(): DataGrid {
+    const g = new DataGrid("ag", [{ key: "text", label: "fb_f_action", kind: "text", hint: "fb_hint_action" }, { key: "owner", label: "fb_col_owner", kind: "choice", options: FB_SEATS.map((p) => [p.id, p.name] as [string, string]) }, { key: "due", label: "fb_col_due", kind: "date", format: "when" }], 0);
+    g.rows = this.ag.rows.length ? this.ag.rows : [{ text: "", owner: "", due: "" }, { text: "", owner: "", due: "" }];
+    (g as unknown as { pasted: string }).pasted = (this.ag as unknown as { pasted: string }).pasted ?? "";
+    this.ag = g; return g;
+  }
+  private saveActions(): void {
+    const id = this.f["plan"] ?? "", g = this.actionGrid(), rows = g.filled(), keep: Record<string, string>[] = [], why: string[] = [];
+    if (!rows.length) { this.said({ ok: false, why: "actions" }, ""); return; }
+    let good = 0;
+    for (const r of rows) { const res = this.X.addAction(this.who, id, { text: r["text"] ?? "", owner: r["owner"] || FB_SEATS[0]!.id, due: (r["due"] ?? "").trim() }); if (res.ok) good++; else { keep.push(r); why.push(this.whyWord(res.why ?? "")); } }
+    g.rows = keep; if (!keep.length) g.reset(2); this.agWhy = why;
+    this.note = why.length ? { ok: false, text: `${good ? `${this.t("acl_rows_saved", { n: good })} ` : ""}${this.t("crl_rows_to_fix", { n: why.length })}` } : { ok: true, text: this.t("acl_rows_saved", { n: good }) };
+  }
+  private plansPage(): string {
+    const X = this.X, plans = X.plansFor(this.who), late = new Set(X.lateActions(this.who, this.day).map((x) => x.action));
+    const res = (pl: FbPlan): string => {
+      const m = X.survey(pl.surveys[0]!)!.metric, b = pl.baseline, a = pl.after;
+      const base = b ? (b.value === null ? this.t("fb_hidden_few") : this.num(m, b.value)) : "—";
+      const after = a ? (a.diff === null ? this.t("fb_change_few") : this.t(a.real ? "fb_change_real" : "fb_change_chance", { diff: this.pts(a.diff), m: (a.changeMargin! / 10).toFixed(1) })) : "";
+      return `${fbEsc(this.t("fb_plan_from_to", { a: base, b: this.num(m, pl.target) }))}${after ? `<br><span class="note">${fbEsc(after)}</span>` : ""}`;
+    };
+    const acts = (pl: FbPlan): string => {
+      const x: string[] = [];
+      if (pl.state === "draft") x.push(this.btn(`psubmit:${pl.id}`, "fb_submit", "link"));
+      if (pl.state === "waiting") { x.push(this.btn(`papprove:${pl.id}`, "fb_approve", "link")); x.push(this.btn(`pback:${pl.id}`, "fb_send_back", "link")); }
+      if (pl.state === "active") x.push(this.btn(`pclose:${pl.id}`, "fb_plan_done", "link"));
+      if (["draft", "waiting", "active"].includes(pl.state)) x.push(this.btn(`pdrop:${pl.id}`, "fb_plan_drop", "link"));
+      return `<span class="acl-acts">${x.join("")}</span>`;
+    };
+    const rows = plans.map((pl) => [`<strong>${fbEsc(pl.title)}</strong><br><span class="note">${fbEsc(this.t(`fb_focus_${pl.focus.kind}`))}: ${fbEsc(this.focusWord(pl))}</span>`, fbEsc(this.place(pl.unit)), res(pl),
+      fbEsc(this.t("fb_actions_done", { done: pl.actions.filter((a) => a.state !== "open").length, all: pl.actions.length })), fbEsc(this.t(`fb_pstate_${pl.state}`)), acts(pl)]);
+    const cur = plans.find((p) => p.id === this.f["plan"]) ?? plans.find((p) => ["draft", "active"].includes(p.state));
+    if (cur) this.f["plan"] = cur.id;
+    const actRows = cur ? cur.actions.map((a) => [fbEsc(a.text), fbEsc(this.name(a.owner)), fbEsc(a.due), `${fbEsc(this.t(`fb_astate_${a.state}`))}${late.has(a.id) ? ` · <strong>${fbEsc(this.t("fb_late"))}</strong>` : ""}${a.reason ? `<br><span class="note">${fbEsc(a.reason)}</span>` : ""}`,
+      a.state === "open" && cur.state === "active" ? `<span class="acl-acts">${this.btn(`adone:${cur.id}:${a.id}`, "fb_action_done", "link")}${this.btn(`adrop:${cur.id}:${a.id}`, "fb_action_drop", "link")}</span>` : ""]) : [];
+    const planPick = plans.length ? `<div class="acl-form">${this.select("fbPlan", "plan", "fb_f_plan", plans.map((p) => [p.id, p.title] as [string, string]))}</div>` : "";
+    const actions = cur ? this.section("fb_plan_actions", `${planPick}${actRows.length ? this.table(["fb_f_action", "fb_col_owner", "fb_col_due", "of_col_state", "of_col_action"], actRows) : this.none()}${["draft", "active"].includes(cur.state) ? `${this.actionGrid().html(this.c.t, fbEsc, "of:fb:agrid", this.agWhy)}<div class="acl-acts">${this.btn("actions", "fb_save_actions", "primary")}</div>` : ""}`, "fb_actions_rule") : "";
+    const pk = this.pickSU("psurvey", "punit");
+    const focus: [string, string][] = pk ? [...pk.s.attrs.map((a) => [`driver:${a}`, `${this.t("fb_focus_driver")}: ${this.attrName(pk.s, a)}`] as [string, string]), ...X.topics.map((t) => [`topic:${t.id}`, `${this.t("fb_focus_topic")}: ${t.name}`] as [string, string]), ...FDV.survey.reasons.map((r) => [`reason:${r}`, `${this.t("fb_focus_reason")}: ${this.t(`fb_reason_${r}`)}`] as [string, string])] : [];
+    const make = pk ? `${pk.html}<div class="acl-form">${this.select("fbFocus", "focus", "fb_f_focus", focus)}${this.field("fbPTitle", "ptitle", "fb_f_plan_title", "fb_hint_plan")}${this.field("fbTarget", "target", "fb_f_target", "fb_hint_target")}</div><div class="acl-acts">${this.btn("plan", "fb_make_plan", "primary")}</div>` : "";
+    const why = plans.length ? `<div class="acl-form">${this.field("fbPWhy", "note", "fb_f_reason", "fb_hint_drop")}</div>` : "";
+    return `${this.top("fb_plans")}${this.section("of_page_fb_plans", rows.length ? this.table(["fb_col_plan", "fb_col_place", "fb_col_result", "fb_col_actions", "of_col_state", "of_col_action"], rows) + why : this.none())}
+      ${actions}${make ? this.section("fb_new_plan", make, "fb_plan_rule") : ""}`;
   }
 
   // ---- the sample --------------------------------------------------------------------------------------------------------------
@@ -202,7 +331,7 @@ export class FbView {
     const X = this.X, d = dayNumber(this.day), day = (n: number): string => fromDayNumber(d - n);
     if (X.surveys.length) { this.sampleOn = true; return; }
     const s = X.build("amara", { name: this.t("fb_sample_survey"), kind: "relationship", metric: "nps", languages: FB_LANGS, anonymous: false, day: day(60) }).id!;
-    for (const l of FB_LANGS) for (const k of FDV.survey.keys) X.write("amara", s, l, k as FbKey, `${this.t(`fb_key_${k}`)} (${l})`);
+    for (const l of FB_LANGS) for (const k of FDV.survey.keys) X.write("amara", s, l, k as FbTextKey, `${this.t(`fb_key_${k}`)} (${l})`);
     X.submit("amara", s); X.approve("ben", s);
     let n = 0;
     const wave = (rows: [string, number, FbReason | null, string, boolean][], sent: number, answered: number): void => {
@@ -213,9 +342,21 @@ export class FbView {
     wave(FB_BEFORE.map((x) => ["b1", x, null, "fr", false] as [string, number, FbReason | null, string, boolean]), 55, 52);
     wave(FB_NOW, 23, 20);
     const a = X.build("amara", { name: this.t("fb_sample_visit"), kind: "transaction", metric: "csat", languages: ["fr", "en"], anonymous: true, day: day(30) }).id!;
-    for (const l of ["fr", "en"]) for (const k of FDV.survey.anonymous_keys) X.write("amara", a, l, k as FbKey, `${this.t(`fb_key_${k}`)} (${l})`);
+    for (const at of FB_ATTRS) X.addAttribute("amara", a, at);
+    for (const l of ["fr", "en"]) { for (const k of FDV.survey.anonymous_keys) X.write("amara", a, l, k as FbTextKey, `${this.t(`fb_key_${k}`)} (${l})`); for (const at of FB_ATTRS) X.write("amara", a, l, `attr:${at}`, this.t(`fb_attr_${at}`)); }
     X.submit("amara", a); X.approve("owner", a);
     ([[5, null], [4, null], [4, null], [2, "service"], [1, "service"], [1, "quality"], [3, null]] as [number, FbReason | null][]).forEach(([x, r]) => X.answer({ survey: a, unit: "b1", lang: "fr" }, { score: x, reason: r }, day(19)));
+    // the visit survey's ratings and comments: speed is the driver to fix first; waiting, staff and price are the topics
+    for (const [score, sp, st, pr, c] of FB_VISIT) {
+      const ratings: Record<string, number> = {}; if (sp) ratings["speed"] = sp; if (st) ratings["staff"] = st; if (pr) ratings["price"] = pr;
+      X.answer({ survey: a, unit: "b1", lang: "fr" }, { score, comment: c ? this.t(c) : "", ratings }, day(12));
+    }
+    for (const [n, w] of FB_TOPIC_WORDS) X.addTopic("amara", { name: this.t(n), words: { "*": w.map((k) => this.t(k)) } }, day(11));
+    const pl = X.makePlan("elena", { unit: "b1", surveys: [a], focus: { kind: "driver", id: "speed" }, title: this.t("fb_sample_plan"), target: 750 }, day(10)).id!;
+    X.addAction("elena", pl, { text: this.t("fb_sample_action1"), owner: "ana", due: day(3) });
+    X.addAction("elena", pl, { text: this.t("fb_sample_action2"), owner: "elena", due: day(-20) });
+    X.submitPlan("elena", pl); X.approvePlan("amara", pl, day(9));
+    this.f["plan"] = pl;
     const fs = X.follows;
     X.attempt("paul", fs[0]!.id, this.t("fb_sample_try1"), day(19)); X.attempt("paul", fs[0]!.id, this.t("fb_sample_try2"), day(18));
     X.closeFollow("paul", fs[0]!.id, { outcome: "could_not_reach", note: this.t("fb_sample_try2"), told: false }, day(18));
@@ -227,12 +368,13 @@ export class FbView {
   act(a: string): boolean {
     if (!a.startsWith("of:fb:")) return false;
     const parts = a.split(":"), k = parts[2] ?? "", v = parts[3] ?? "", X = this.X, f = this.f;
-    this.note = null;
+    if (!["grid", "tgrid", "agrid"].includes(k)) this.note = null;
     if (k === "sample") this.loadSample();
     else if (k === "build") {
       const langs = (f["langs"] ?? "").split(/[\s,]+/).map((x) => x.trim()).filter(Boolean);
       const r = X.build(this.who, { name: f["name"] ?? "", kind: (f["kind"] || "relationship") as never, metric: (f["metric"] || "nps") as FbMetric, languages: langs, anonymous: f["anon"] === "yes", day: this.day });
-      if (this.said(r, "fb_ok_created")) { f["name"] = ""; f["langs"] = ""; f["wsurvey"] = r.id!; }
+      if (r.ok) for (const at of (f["attrs"] ?? "").split(/[\s,]+/).map((x) => x.trim()).filter(Boolean)) { const a2 = X.addAttribute(this.who, r.id!, at); if (!a2.ok) { this.said(a2, ""); f["wsurvey"] = r.id!; return true; } }
+      if (this.said(r, "fb_ok_created")) { f["name"] = ""; f["langs"] = ""; f["attrs"] = ""; f["wsurvey"] = r.id!; }
     } else if (k === "write") this.writeRows();
     else if (k === "grid") { const s = X.survey(f["wsurvey"] ?? "") ?? X.surveys.find((x) => x.state === "draft"); const added = s ? this.wrGrid(s).act(parts.slice(3).join(":")) : -1; if (added > 0) this.note = { ok: true, text: this.t("of_grid_added", { n: added }) }; }
     else if (k === "submit") this.said(X.submit(this.who, v), "fb_ok_submitted");
@@ -245,6 +387,25 @@ export class FbView {
     } else if (k === "try") { if (this.said(X.attempt(this.who, v, f["note"] ?? "", this.day), "fb_ok_try")) f["note"] = ""; }
     else if (k === "done") { if (this.said(X.closeFollow(this.who, v, { outcome: (f["outcome"] || FDV.loop.outcomes[0]) as FbOutcome, note: f["note"] ?? "", told: (f["told"] || "yes") === "yes" }, this.day), "fb_ok_followed")) f["note"] = ""; }
     else if (k === "tick") { this.day = fromDayNumber(dayNumber(this.day) + 1); const r = X.tick(this.day); this.note = { ok: true, text: this.t("fb_ok_tick", { n: r.overdue }) }; }
+    else if (k === "tgrid") { const added = this.topicGrid().act(parts.slice(3).join(":")); if (added > 0) this.note = { ok: true, text: this.t("of_grid_added", { n: added }) }; }
+    else if (k === "topics") this.saveTopics();
+    else if (k === "untopic") this.said(X.removeTopic(this.who, v), "fb_ok_removed");
+    else if (k === "addword") this.said(X.addTopic(this.who, { name: v, words: { "*": [v] } }, this.day), "fb_ok_topic");
+    else if (k === "plan") {
+      const [kind, id] = (f["focus"] || "").split(":"), pct = (f["target"] ?? "").replace(",", ".").trim();
+      const target = /^-?\d+(\.\d)?$/.test(pct) ? Math.round(Number(pct) * 10) : Number.NaN;   // tenths typed with at most one decimal
+      const r = X.makePlan(this.who, { unit: f["punit"] ?? "", surveys: [f["psurvey"] ?? ""], focus: { kind: (kind || "reason") as FbPlan["focus"]["kind"], id: id ?? "" }, title: f["ptitle"] ?? "", target }, this.day);
+      if (this.said(r, "fb_ok_plan")) { f["plan"] = r.id!; f["ptitle"] = ""; f["target"] = ""; }
+    }
+    else if (k === "agrid") { const added = this.actionGrid().act(parts.slice(3).join(":")); if (added > 0) this.note = { ok: true, text: this.t("of_grid_added", { n: added }) }; }
+    else if (k === "actions") this.saveActions();
+    else if (k === "psubmit") this.said(X.submitPlan(this.who, v), "fb_ok_submitted");
+    else if (k === "papprove") this.said(X.approvePlan(this.who, v, this.day), "fb_ok_plan_on");
+    else if (k === "pback") this.said(X.sendBackPlan(this.who, v), "fb_ok_back");
+    else if (k === "pclose") this.said(X.closePlan(this.who, v, this.day), "fb_ok_plan_done");
+    else if (k === "pdrop") { if (this.said(X.dropPlan(this.who, v, f["note"] ?? "", this.day), "fb_ok_plan_dropped")) f["note"] = ""; }
+    else if (k === "adone") this.said(X.doneAction(this.who, v, parts[4] ?? "", this.day), "fb_ok_action");
+    else if (k === "adrop") { if (this.said(X.dropAction(this.who, v, parts[4] ?? "", f["note"] ?? ""), "fb_ok_action")) f["note"] = ""; }
     else return false;
     return true;
   }
@@ -253,7 +414,9 @@ export class FbView {
     const k = key.slice(6);
     if (k === "who") { this.who = value; this.note = null; return true; }
     if (k.startsWith("grid:")) { this.wr.input(k.slice(5), value); return false; }
-    if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return ["f:kind", "f:metric", "f:anon", "f:wsurvey", "f:wlang", "f:wkey", "f:rsurvey", "f:runit", "f:outcome", "f:told"].includes(k); }
+    if (k.startsWith("tgrid:")) { this.tg.input(k.slice(6), value); return false; }
+    if (k.startsWith("agrid:")) { this.ag.input(k.slice(6), value); return false; }
+    if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return ["f:kind", "f:metric", "f:anon", "f:wsurvey", "f:wlang", "f:wkey", "f:rsurvey", "f:runit", "f:outcome", "f:told", "f:dsurvey", "f:dunit", "f:tsurvey", "f:tunit", "f:psurvey", "f:punit", "f:focus", "f:plan"].includes(k); }
     return false;
   }
 }
