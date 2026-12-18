@@ -17,6 +17,7 @@ OFFICE = json.load(open(os.path.join(ROOT, "web", "office", "strings.en.json"), 
 WORK = json.load(open(os.path.join(ROOT, "web", "work", "strings.en.json"), encoding="utf-8"))
 SRC = os.path.join(ROOT, "ts", "src")
 PAGES = ("acc_cash_position", "acc_cash_forecast", "stat_cash")
+TS_PAGES = ("acc_debt", "acc_investments", "acc_hedging", "acc_ladder")
 
 
 def imports(name):
@@ -39,6 +40,34 @@ class TreasuryRegister(unittest.TestCase):
         found = treasury_register.problems(bad)
         for w in ("the forecast runs 13 weeks", "staff never read", "only the owner or a manager sets the minimum", "the rule says: Scenarios never change the books"):
             self.assertIn(w, found)
+
+    def test_the_treasury_instrument_problems_are_caught(self):
+        """ERP-13: instruments are approved by an owner or manager, hedges need a validated policy in the 80 to 125 per cent band,
+        credit loss inputs are never invented, covenant breaches never hidden, and every posting account exists in the chart."""
+        bad = json.loads(json.dumps(REG))
+        i = bad["instruments"]
+        i["approve"].append("staff"); i["derivatives"]["effective_band_bp"] = [7000, 13000]
+        i["derivatives"]["rule"] = "A hedge exists."; i["investment"]["rule"] = "Probabilities may be estimated."
+        i["accounts"]["hedge_reserve"] = "9999"
+        found = treasury_register.problems(bad)
+        for w in ("an owner or manager approves treasury instruments; staff never set them up", "effectiveness is tested in the 80 to 125 per cent band",
+                  "a hedge needs a validated policy", "credit loss inputs are never invented and breaches are never hidden", "account hedge_reserve 9999 is in the chart"):
+            self.assertIn(w, found)
+
+    def test_every_word_of_the_treasury_pages_exists(self):
+        words = {**OFFICE, **WORK}
+        view = open(os.path.join(SRC, "trsview.ts"), encoding="utf-8").read()
+        same = dict(re.findall(r'^\s+(ts_[a-z0-9_]+): "([a-z0-9_]+)",$', view, re.M))
+        used = set(re.findall(r'"(ts_[a-z0-9_]+)"', view + open(os.path.join(SRC, "trslive.ts"), encoding="utf-8").read()))
+        used |= {f"ts_rule_{p}" for p in TS_PAGES}
+        for k in sorted(used):
+            self.assertIn(same.get(k, k), words, k)
+        for p in TS_PAGES:
+            self.assertIn(f"of_page_{p}", words)
+
+    def test_the_treasury_engine_brings_in_no_other_engine(self):
+        self.assertFalse(imports("trslive.ts") & {"acclive", "glreport", "glbank", "paylive", "workforcelive", "invlive", "aplive", "colive", "cashlive"})
+        self.assertIn("treasury.generated", imports("trslive.ts"))
 
     def test_every_word_of_the_pages_exists(self):
         words = {**OFFICE, **WORK}

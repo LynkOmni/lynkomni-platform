@@ -25,6 +25,7 @@ import { FC_PAGES } from "../src/forecastview.js";
 import { PT_PAGES } from "../src/partnerview.js";
 import { BD_PAGES } from "../src/boardview.js";
 import { CF_PAGES } from "../src/cashview.js";
+import { TS_PAGES } from "../src/trsview.js";
 import { PA_PAGES } from "../src/portalview.js";
 import { FA_PAGES } from "../src/fixview.js";
 import { NAV } from "../src/navigation.generated.js";
@@ -291,6 +292,30 @@ test("The cash forecast starts empty, then the sample shows accounts, 13 weeks, 
   const doc = v.cf.docFor("forecast");
   assert.ok(doc.sections.length >= 2, "a section per currency and every line");
   for (const p of CF_PAGES) assert.ok(!/MISSING:/.test(v.cf.draw(p)), p);
+});
+test("The treasury starts empty, then the sample shows loans with covenants, a bond with its credit loss, a hedged forward and the ladder", () => {
+  const v = view();
+  for (const p of TS_PAGES) { const h = v.ts.draw(p); assert.ok(!h.includes(EN["ts_sample_on"]!) && ["ts_no_instruments", "ts_no_borrowings", "ts_no_investments", "ts_no_forwards"].some((k) => h.includes(EN[k]!)), `${p} starts empty`); }
+  v.act("of:ts:sample");
+  for (const p of TS_PAGES) { const h = v.ts.draw(p); assert.ok(h.includes(EN["ts_sample_on"]!), `${p} is labelled Sample`); assert.ok(!/MISSING:/.test(h), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); }
+  const X = v.ts.X;
+  assert.equal(X.borrowings.length, 1); assert.equal(X.investments.length, 1); assert.equal(X.forwards.length, 1);
+  assert.ok(X.forwards[0]!.hedge, "the forward hedges the euro payable under the validated policy");
+  assert.ok(X.lastTest(X.borrowings[0]!.id), "the covenants were tested");
+  //    The stress view writes nothing to the books.
+  const B = v.acc.books, before = JSON.stringify([B.entries, B.pending]);
+  v.act("of:ts:stress"); assert.ok(v.ts.draw("acc_ladder").includes(EN["ts_stress_note"]!));
+  assert.equal(JSON.stringify([B.entries, B.pending]), before, "the books are untouched");
+  //    The hedged payable cannot be marked paid while its forward is open.
+  const pay = X.exposures.find((e) => e.kind === "payable")!;
+  v.act(`of:ts:paid:${pay.id}`); assert.ok(!pay.settled, "the payable stays open until its forward is settled");
+  //    Staff never see the treasury.
+  v.input("of:ts:who", "u-staff");
+  assert.ok(v.ts.draw("acc_debt").includes(EN["ts_staff_never"]!));
+  assert.ok(X.log.some((l) => l.who === "u-staff" && !l.ok), "the refusal is logged");
+  v.input("of:ts:who", "u-amina");
+  for (const k of ["debt", "investments", "ladder"]) assert.ok(v.ts.docFor(k).sections.length >= 1, k);
+  for (const p of TS_PAGES) assert.ok(!/MISSING:/.test(v.ts.draw(p)), p);
 });
 test("LynkCRM starts empty with a first step, and a loaded sample group is labelled Sample on every page", () => {
   const v = view();

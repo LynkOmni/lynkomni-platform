@@ -7,7 +7,9 @@ import json
 import os
 import sys
 
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CHART = os.path.join(ROOT, "contract", "chart-of-accounts.v14.json")
 SRC = os.path.join(ROOT, "catalog", "treasury.v1.json")
 TS = os.path.join(ROOT, "ts", "src", "treasury.generated.ts")
 
@@ -19,7 +21,7 @@ def problems(r):
         out.append("the forecast runs 13 weeks")
     if f["kinds"][0] != "opening" or "manual" not in f["kinds"]:
         out.append("the forecast opens on the bank balances and allows manual lines")
-    if set(f["traces"]) != {"account", "bank_line", "open_item", "journal_template", "payroll_run", "manual"}:
+    if set(f["traces"]) != {"account", "bank_line", "open_item", "journal_template", "payroll_run", "instrument", "manual"}:
         out.append("every forecast line traces to a bank account, a bank line, an open item, a journal template, a payroll run or a manual line")
     if not 1 <= f["payroll"]["tax_day"] <= 28:
         out.append("the payroll tax day is a day every month has")
@@ -31,7 +33,7 @@ def problems(r):
             out.append(f"staff never {k}")
     if "accountant" in r["minimum"]["set"]:
         out.append("only the owner or a manager sets the minimum")
-    for w in ("every look logged, refusals included", "staff never see them", "traces to a bank account, a bank line, an open item, a journal template, a payroll run or a manual line",
+    for w in ("every look logged, refusals included", "staff never see them", "traces to a bank account, a bank line, an open item, a journal template, a payroll run, a treasury instrument or a manual line",
               "nothing is made up", "never converted by guess", "Scenarios never change the books", "never changes"):
         if w not in r["rule"]:
             out.append(f"the rule says: {w}")
@@ -40,6 +42,21 @@ def problems(r):
 
     def floats(x):
         return isinstance(x, float) or (isinstance(x, dict) and any(floats(v) for v in x.values())) or (isinstance(x, list) and any(floats(v) for v in x))
+    i = r["instruments"]
+    if "staff" in i["set_up"] + i["approve"] or "accountant" in i["approve"]:
+        out.append("an owner or manager approves treasury instruments; staff never set them up")
+    if i["derivatives"]["effective_band_bp"] != [8000, 12500]:
+        out.append("effectiveness is tested in the 80 to 125 per cent band")
+    if "validated by an owner or manager who did not write it" not in i["derivatives"]["rule"]:
+        out.append("a hedge needs a validated policy")
+    if "never invented" not in i["investment"]["rule"] or "never hiding" in i["covenants"]["rule"] or "never hidden" not in i["covenants"]["rule"]:
+        out.append("credit loss inputs are never invented and breaches are never hidden")
+    if sorted(i["investment"]["classes"]) != sorted(i["frameworks"]):
+        out.append("every framework has its classes")
+    codes = set(json.load(open(CHART, encoding="utf-8"))["accounts"])
+    for k, v in i["accounts"].items():
+        if v not in codes:
+            out.append(f"account {k} {v} is in the chart")
     if floats(r):
         out.append("no decimals in the register")
     return out
