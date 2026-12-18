@@ -2,6 +2,10 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.210.2 (2026-12-18)
+- Fixed: a page that draws itself again on its own (a timer, an answer arriving, such as the betting counter while its events go out) showed each Lynk name without its plain word for one frame before marking it, seen as a flicker and caught once by the fit guard on main. New names now get a plain mark at once, before the screen is painted, with no style read; the full marking still follows a frame later. Redraws in the quarter second after a tap or key are left as they were, so taps stay as fast (ts/src/names.ts watchNames).
+- Process (owner): a version is finished only when main's own run after the merge is green and the previews are updated. Main's runs after v0.209.4 and v0.210.0 had failed after green pull requests (the speed check fixed in v0.210.1 and this flicker); both causes are now fixed.
+
 ## v0.210.1 (2026-12-18)
 - Catch-up 2 of 9 finished: Johnny's STA-03 to STA-18 pass (ts/test/johnny_sta_more.test.ts): retention cohorts, price what-ifs labelled estimates, own measures, branch scope, freshness, export calendars, goals, a public report with small groups hidden, a year-on-year board pack, a late sale shown by running an issued pack again (joined with LynkAcc), board questions, people breakdowns, a figure that disagrees with its source, roles and the log, corrected typed figures and a measure across months, every figure worked by hand. LynkStat has all 20 tasks and every gap built: its beat-the-leader entry is passed.
 - Fixed: every first tap on a screen-based page did a second, forced layout of the whole new screen, because the shared Back and Forward part read the scroll position after drawing (and so also kept the new screen's scroll against the old place). It now keeps the scroll as the person scrolls (ts/src/history.ts ScreenTrail). The account site's first tap, which kept failing its 120 ms check, no longer lays the page out twice; the budget itself is unchanged.
