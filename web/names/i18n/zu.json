@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
+ "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
  "texts": {
   "nm_academy": "Izifundo nokuqeqeshwa",
   "nm_acc": "Ukubalwa kwezimali",
@@ -82,7 +82,7 @@
   "nm_status": "Isimo sesevisi",
   "nm_stock": "Isitoko",
   "nm_suite": "Konke kokukodwa",
-  "nm_support": "Usizo nokusekelwa",
+  "nm_support": "Usizo",
   "nm_survey": "Ucwaningo",
   "nm_tab": "Ithebhulethi",
   "nm_trace": "Ukulandelela ama-oda nokulethwa",

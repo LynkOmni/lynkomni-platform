@@ -486,3 +486,4 @@ Every decision the owner made, newest first. Lines are never deleted: a changed 
 - 2026-12-18: LynkStat's charts read issued board packs only (the latest issued pack of each month), and scheduled sending carries only a link to last month's issued pack, once per month and person, never the figures and never a draft (catch-up 2, v0.210.0).
 - 2026-12-18: A version is finished only when main's own run after the merge is green and both previews are updated; a failure there is fixed at once, never left for a later run (owner: "Ensure that this bypasses do not occur", v0.210.2).
 - 2026-12-18: LynkOmni Support's short name is LynkSupport, used everywhere a person sees it across the whole LynkOmni ecosystem (owner, v0.210.3); the long form stays only as the long name and a reserved name.
+- 2026-12-18: LynkSupport's plain word is Help (owner, v0.210.4).

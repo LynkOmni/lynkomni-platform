@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
+ "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
  "texts": {
   "nm_academy": "Курси та навчання",
   "nm_acc": "Бухгалтерія",
@@ -82,7 +82,7 @@
   "nm_status": "Стан сервісу",
   "nm_stock": "Склад",
   "nm_suite": "Усе в одному",
-  "nm_support": "Допомога й підтримка",
+  "nm_support": "Допомога",
   "nm_survey": "Опитування",
   "nm_tab": "Планшет",
   "nm_trace": "Відстеження замовлень і доставок",

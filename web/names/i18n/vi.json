@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
+ "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
  "texts": {
   "nm_academy": "Khóa học & đào tạo",
   "nm_acc": "Kế toán",
@@ -82,7 +82,7 @@
   "nm_status": "Trạng thái dịch vụ",
   "nm_stock": "Kho hàng",
   "nm_suite": "Tất cả trong một",
-  "nm_support": "Trợ giúp và hỗ trợ",
+  "nm_support": "Trợ giúp",
   "nm_survey": "Khảo sát",
   "nm_tab": "Máy tính bảng",
   "nm_trace": "Theo dõi đơn hàng và giao hàng",

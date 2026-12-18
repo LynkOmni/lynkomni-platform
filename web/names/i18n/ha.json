@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
+ "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
  "texts": {
   "nm_academy": "Darussa da horo",
   "nm_acc": "Lissafi",
@@ -82,7 +82,7 @@
   "nm_status": "Matsayin sabis",
   "nm_stock": "Kaya",
   "nm_suite": "Duk a ɗaya",
-  "nm_support": "Taimako da tallafi",
+  "nm_support": "Taimako",
   "nm_survey": "Binciken ra'ayi",
   "nm_tab": "Kwamfutar hannu",
   "nm_trace": "Bin diddigin oda da isarwa",

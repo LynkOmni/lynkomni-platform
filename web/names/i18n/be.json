@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
+ "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
  "texts": {
   "nm_academy": "Курсы і навучанне",
   "nm_acc": "Бухгалтарыя",
@@ -82,7 +82,7 @@
   "nm_status": "Стан сэрвісаў",
   "nm_stock": "Складскія запасы",
   "nm_suite": "Усё ў адным",
-  "nm_support": "Даведка і падтрымка",
+  "nm_support": "Дапамога",
   "nm_survey": "Апытанні",
   "nm_tab": "Планшэт",
   "nm_trace": "Адсочванне заказаў і дастаўкі",

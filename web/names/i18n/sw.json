@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
+ "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
  "texts": {
   "nm_academy": "Kozi na mafunzo",
   "nm_acc": "Uhasibu",
@@ -82,7 +82,7 @@
   "nm_status": "Hali ya huduma",
   "nm_stock": "Stoo",
   "nm_suite": "Yote kwa moja",
-  "nm_support": "Msaada na usaidizi",
+  "nm_support": "Msaada",
   "nm_survey": "Tafiti",
   "nm_tab": "Kompyuta kibao",
   "nm_trace": "Ufuatiliaji wa oda na usafirishaji",

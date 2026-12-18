@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
+ "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
  "texts": {
   "nm_academy": "קורסים והדרכה",
   "nm_acc": "הנהלת חשבונות",
@@ -82,7 +82,7 @@
   "nm_status": "מצב השירות",
   "nm_stock": "מלאי",
   "nm_suite": "הכול באחד",
-  "nm_support": "עזרה ותמיכה",
+  "nm_support": "עזרה",
   "nm_survey": "סקרים",
   "nm_tab": "טאבלט",
   "nm_trace": "מעקב הזמנות ומשלוחים",

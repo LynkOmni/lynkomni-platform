@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
+ "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
  "texts": {
   "nm_academy": "কোর্স ও প্রশিক্ষণ",
   "nm_acc": "হিসাব",
@@ -82,7 +82,7 @@
   "nm_status": "সেবার অবস্থা",
   "nm_stock": "স্টক",
   "nm_suite": "সব এক জায়গায়",
-  "nm_support": "সহায়তা ও সাপোর্ট",
+  "nm_support": "সাহায্য",
   "nm_survey": "জরিপ",
   "nm_tab": "ট্যাবলেট",
   "nm_trace": "অর্ডার ও ডেলিভারি ট্র্যাকিং",

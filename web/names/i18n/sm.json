@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
+ "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
  "texts": {
   "nm_academy": "Vasega ma aʻoaʻoga",
   "nm_acc": "Tausitusi",
@@ -82,7 +82,7 @@
   "nm_status": "Tulaga o auaunaga",
   "nm_stock": "Oloa o loʻo teu",
   "nm_suite": "Mea uma i le tasi",
-  "nm_support": "Fesoasoani ma lagolago",
+  "nm_support": "Fesoasoani",
   "nm_survey": "Suʻesuʻega o manatu",
   "nm_tab": "Tapeleti",
   "nm_trace": "Mataʻituina o oka ma tilivaina",

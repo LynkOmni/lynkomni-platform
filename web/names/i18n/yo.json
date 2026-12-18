@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
+ "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
  "texts": {
   "nm_academy": "Àwọn ẹ̀kọ́ àti ìdánilẹ́kọ̀ọ́",
   "nm_acc": "Ìṣirò owó",
@@ -82,7 +82,7 @@
   "nm_status": "Ipò iṣẹ́",
   "nm_stock": "Àkójọ ọjà",
   "nm_suite": "Gbogbo rẹ̀ nínú ọ̀kan",
-  "nm_support": "Ìrànlọ́wọ́ àti àtìlẹ́yìn",
+  "nm_support": "Ìrànlọ́wọ́",
   "nm_survey": "Ìwádìí èrò",
   "nm_tab": "Tábúlẹ́ẹ̀tì",
   "nm_trace": "Títọpa àṣẹ àti ìfijíṣẹ́",

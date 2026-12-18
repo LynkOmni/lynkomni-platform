@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
+ "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
  "texts": {
   "nm_academy": "Cursuri și formare",
   "nm_acc": "Contabilitate",
@@ -82,7 +82,7 @@
   "nm_status": "Starea serviciilor",
   "nm_stock": "Inventar",
   "nm_suite": "Totul într-unul",
-  "nm_support": "Ajutor și asistență",
+  "nm_support": "Ajutor",
   "nm_survey": "Sondaje",
   "nm_tab": "Tabletă",
   "nm_trace": "Urmărirea comenzilor și livrărilor",

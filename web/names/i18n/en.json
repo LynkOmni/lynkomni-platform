@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
+ "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
  "texts": {
   "nm_academy": "Courses & training",
   "nm_acc": "Accounting",
@@ -82,7 +82,7 @@
   "nm_status": "Service status",
   "nm_stock": "Inventory",
   "nm_suite": "All-in-one",
-  "nm_support": "Help & support",
+  "nm_support": "Help",
   "nm_survey": "Surveys",
   "nm_tab": "Tablet",
   "nm_trace": "Order & delivery tracking",
