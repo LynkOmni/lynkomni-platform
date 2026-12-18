@@ -15,6 +15,7 @@ import type { GridCol } from "./datagrid.js";
 import { parseAmount } from "./enterprise.js";
 import { deliverOutput, outputsHtml, OUTPUT_KINDS } from "./outputs.js";
 import type { OutDoc, OutputKind } from "./outputs.js";
+import { sampleOther, sampleQuote } from "./samplefx.js";
 
 type Tf = (key: string, vars?: Record<string, string | number>) => string;
 export interface InvCtx { t: Tf; icon: (id: string) => string; chip: (s: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string; today: string; books: () => LiveBooks }
@@ -267,13 +268,16 @@ export class InvView {
 
   /** Invented customers and invoices for trying the pages, entered through the same actions and labelled Sample. */
   loadSample(): void {
-    const L = this.L, by = "u-amina", eur: Rate = { num: 108, den: 100, source: this.t("iv_sample_rate") };
+    // The second customer buys in the sample's other currency at a rate from the placeholder table (samplefx.ts); where that
+    // table knows no rate between the two currencies, the customer buys in the books' own currency instead, never at a guess.
+    const L = this.L, other = sampleOther(L.base), q = sampleQuote(other, L.base);
+    const by = "u-amina", eur: Rate | null = q === null ? null : { num: q, den: 10000, source: this.t("iv_sample_rate") };
     if (!L.customers.length) {
       L.addCustomer({ name: this.t("of_sample_customer_1"), currency: L.base, terms: "net_14", channels: ["email"], owner: "u-amina" });
-      L.addCustomer({ name: this.t("of_sample_customer_2"), currency: L.base === "EUR" ? "USD" : "EUR", terms: "net_30", channels: ["email"], owner: "u-jean" });
+      L.addCustomer({ name: this.t("of_sample_customer_2"), currency: eur ? other : L.base, terms: "net_30", channels: ["email"], owner: "u-jean" });
     }
     if (!L.invoices.length) {
-      const [a, b] = L.customers as [IvCustomer, IvCustomer], fx = b.currency === L.base ? undefined : eur;
+      const [a, b] = L.customers as [IvCustomer, IvCustomer], fx = b.currency === L.base || !eur ? undefined : eur;
       L.issue(L.draft({ customer: a.id, lines: [{ text: this.t("of_sample_item_1"), qty: 5000, unit: 5000, tax_bp: 1800 }] }, by).id!, by);
       L.issue(L.draft({ customer: b.id, lines: [{ text: this.t("of_sample_item_2"), qty: 2000, unit: 160_000, tax_bp: 0 }], ...(fx ? { rate: fx } : {}) }, by).id!, by);
       L.addSubscription({ customer: a.id, text: this.t("of_sample_item_3"), price: 20_000, tax_bp: 1800, start: this.c.today });

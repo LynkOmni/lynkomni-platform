@@ -105,6 +105,18 @@ class CountryDefaults(unittest.TestCase):
         self.assertGreaterEqual(acc.count("startIn(this.c.country?.()"), 2)
         self.assertIn("this.books.startIn(c.country?.()", acc)
 
+    def test_sample_rates_come_from_the_one_placeholder_table(self):
+        """Samples never type a rate such as 1.10 or 1.08: they read ts/src/samplefx.ts, which reads the table written from
+        core/money.py USD_RATES (tools/fx_sample.py), and leave a part out where no rate is known (v0.209.4)."""
+        import subprocess, sys, re
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "fx_sample.py"), "--check"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        for name in ("trsview.ts", "cashview.ts", "invview.ts"):
+            src = open(os.path.join(ROOT, "ts", "src", name), encoding="utf-8").read()
+            self.assertIn("sampleQuote(", src, name)
+            self.assertIsNone(re.search(r"rate: \{ num: \d[\d_]*, den: \d", src), f"{name} types a sample rate")
+            self.assertNotIn('"raw:1.1', src, name)
+
 
 if __name__ == "__main__":
     unittest.main()

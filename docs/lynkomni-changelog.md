@@ -2,6 +2,9 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.209.4 (2026-12-18)
+- Catch-up 1 of 9 (owner: bring everything that was passed). Sample exchange rates now fit the books' own currency. The treasury sample's forward, the cash forecast sample's euro receipt and LynkInv's foreign sample customer take their rate only from the one placeholder table (core/money.py USD_RATES, written for TypeScript by tools/fx_sample.py into ts/src/fxsample.generated.ts and read through ts/src/samplefx.ts), worked exactly with whole numbers and rounded once. Books in Rwandan francs now see a forward of 1,576.0870 francs per euro instead of 1.10; where the table knows no rate (XAF today), the sample leaves the forward and the foreign receipt out instead of using a made-up rate, and the typing hints follow the same quote.
+
 ## v0.209.3 (2026-12-18)
 - Nothing left out (owner): every one of the 55 features still to build that the beat-the-leader comparisons found now names a firm, open place (a build section or an open enterprise step). Eleven had been promised to a step or section that has since closed (LynkInv's autopay, guest pay links and surcharges, LynkCRM's partner forecasts, LynkStock's supplier catalogue upload and auctions, LynkChat's AI agents, and LynkAssist's and LynkSurvey's features promised to their locked home section), so they would have been missed; they are now in section 7, enterprise step 10 or 11, or section 14.
 - New checks (tests/test_leaders.py NothingLeftOut): every service has a real home section; no section can be locked while a service whose home it is has no leader recorded; and no section or enterprise step can be locked or closed while a feature promised to it is still waiting.
