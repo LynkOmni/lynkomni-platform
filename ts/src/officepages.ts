@@ -13,7 +13,7 @@ export const OFFICE_PAGES: Record<OfficeService, readonly { id: string; slot: st
   // LynkChat's contact centre (enterprise step 7a, Johnny's CHT-01): works on its own; LynkCRM's team inbox is its door
   lynkchat: [{ id: "cht_board", slot: "overview" }, { id: "cht_inbox", slot: "list" }, { id: "cht_people", slot: "list" }, { id: "cht_queues", slot: "settings" }, { id: "cht_levels", slot: "reports" }],
   // LynkSurvey's global feedback programme (enterprise step 7, Johnny's SRV-01): works on its own; LynkCRM's Customer feedback is its door
-  lynksurvey: [{ id: "fb_programme", slot: "overview" }, { id: "fb_surveys", slot: "list" }, { id: "fb_loop", slot: "list" }, { id: "fb_results", slot: "reports" }],
+  lynksurvey: [{ id: "fb_programme", slot: "overview" }, { id: "fb_surveys", slot: "list" }, { id: "fb_loop", slot: "list" }, { id: "fb_results", slot: "reports" }, { id: "fb_drivers", slot: "reports" }, { id: "fb_topics", slot: "reports" }, { id: "fb_plans", slot: "list" }],
   // LynkAssist's agents (enterprise step 7, Johnny's AST-01): works on its own; LynkCRM's AI agents page is its door
   lynkassist: [{ id: "ag_agents", slot: "overview" }, { id: "ag_runs", slot: "list" }, { id: "ag_evals", slot: "settings" }, { id: "ag_audit", slot: "reports" }],
   // LynkFlow's builder (enterprise step 7, Johnny's FLW-01): works on its own; LynkCRM's Automations on customers is its door

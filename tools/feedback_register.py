@@ -43,6 +43,24 @@ def problems(r):
             out.append(f"the rule says: {phrase}")
     if r["units"]["kinds"][-1] != "branch":
         out.append("branches are the last level")
+    a = r["attributes"]
+    if not (a["min"] <= a["low_max"] < a["high_min"] <= a["max"]) or a["max_per_survey"] < 1:
+        out.append("attributes: min <= low_max < high_min <= max")
+    if r["drivers"]["quadrants"] != ["fix_first", "keep", "watch", "less_urgent"] or not 0 < r["drivers"]["good_performance"] <= 1000:
+        out.append("drivers")
+    if r["topics"]["sentiment"] != ["positive", "neutral", "negative"] or r["topics"]["max_topics"] < 1:
+        out.append("topics")
+    if set(r["risk"]["drop_min"]) != {k for k in r["metrics"] if k != "rule"}:
+        out.append("risk: a drop for every measure")
+    pl = r["plans"]
+    states = set(pl["states"])
+    if any(s not in states or not set(t) <= states for s, t in pl["moves"].items()) or pl["moves"]["done"] or pl["moves"]["dropped"]:
+        out.append("plans: moves")
+    if not set(pl["makers"]) <= set(r["roles"]):
+        out.append("plans: makers are roles")
+    for phrase in ("only from the score given with it", "never proof", "never as an accusation", "someone else who may approve", "bigger than its margin"):
+        if phrase not in r["rule"]:
+            out.append(f"the rule says: {phrase}")
 
     def floats(x):
         return isinstance(x, float) or (isinstance(x, dict) and any(floats(v) for v in x.values())) or (isinstance(x, list) and any(floats(v) for v in x))
