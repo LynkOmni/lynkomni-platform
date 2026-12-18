@@ -875,6 +875,7 @@
    "items": [
     "fw_builder",
     "fw_runs",
+    "fw_tests",
     "fw_dead",
     "fw_log"
    ],
