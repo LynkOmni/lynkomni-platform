@@ -2,6 +2,19 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.211.0 (2026-12-18)
+LynkFlow catches up with its leader (catch-up 3 of 9): all five missing features are built and Johnny passed 20 of 20 tasks.
+- Decisions: a step that sends each run down the first of up to ten named paths, or the otherwise path. Paths only jump forward, so a version can never loop inside itself. The builder shows each path and where it goes, and the simulation counts how many runs took each path.
+- Schedules: automations that start every day, on a weekday or on a day of the month, at a time, in the business's own time. Each time runs once, only after publishing, and a time missed while paused is never made up. The time is part of the published version, so changing it is a new version.
+- Sub-automations: reusable automations with named inputs, called from other automations. A sub-automation acts as the person of the automation that calls it, never past their rights. The caller waits through its waits and retries and stops if it stops. Circles and calls to unpublished sub-automations are refused before approval.
+- Saved tests (new page Saved tests): one event and the result it should give, added several at once in the shared table. Tests write and send nothing and show the steps and decision paths they reach. While a version has saved tests, it is sent for approval only when every test passes on it.
+- Any record: a trigger on any record kind of the data dictionary when it is created, changed or deleted, or only when named fields changed.
+- Johnny's FLW-02 to FLW-20 (ts/test/johnny_flw_more.test.ts) pass with every figure worked by hand; FLW-19 joins LynkCRM and LynkAcc. LynkFlow's leader entry is passed.
+- Fixed: on LynkStat's board pack, when some typed figures were saved and others kept back, the problem messages no longer sit beside the wrong rows.
+- Fixed: a table column's own example (a real amount or count) was ignored by the shared hint part; it now shows in the reader's own digits (the cash forecast's amount example too).
+- The automation chooser on the builder and Saved tests pages always shows the automation drawn below it, and amounts in decisions show as money.
+- All new words are in all 51 languages; Samoan uses the ʻokina.
+
 ## v0.210.4 (2026-12-18)
 - LynkSupport's plain word is now Help (owner; it was "Help & support"), in all 51 languages, wherever the plain word shows beside the name (menus, the footer, search, help and the names list).
 - Faster taps: the footer and the side bar are now drawn already in A to Z order, so a page no longer moves them again after every draw (MENU ORDER had slowed the owner view's first tap past its 120 ms limit).

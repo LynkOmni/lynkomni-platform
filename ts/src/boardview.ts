@@ -383,7 +383,7 @@ export class BdView {
       probs.push(why); if (!why) good.push({ metric: m, period: (r["month"] ?? "").trim(), value, evidence: r["evidence"] ?? "" });
     }
     let n = 0; for (const x of good) if (this.X.typeFigure(x, this.who).ok) n++;
-    if (probs.some(Boolean)) { this.probs["bdg_typed"] = probs; g.rows = rows.filter((_, i) => probs[i]); this.note = { ok: false, text: this.t("bd_some_left", { n }) }; return; }
+    if (probs.some(Boolean)) { this.probs["bdg_typed"] = probs.filter(Boolean); g.rows = rows.filter((_, i) => probs[i]); this.note = { ok: false, text: this.t("bd_some_left", { n }) }; return; }
     this.probs["bdg_typed"] = []; delete this.grids["bdg_typed"];
     if (!rows.length) { this.note = { ok: false, text: this.t("bd_why_value") }; return; }
     this.note = { ok: true, text: this.t("bd_ok_typed", { n }) };

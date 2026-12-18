@@ -1,4 +1,5 @@
-/** LynkFlow's builder (enterprise step 7, Johnny's FLW-01, requirement AUT-002; rules in catalog/flows.v1.json, read through
+/** LynkFlow's builder (enterprise step 7, Johnny's FLW-01, requirement AUT-002; decisions with several paths, schedules,
+ *  sub-automations, saved tests and any registered record change in catch-up 3, Johnny's FLW-02 to FLW-20; rules in catalog/flows.v1.json, read through
  *  ts/src/flows.generated.ts, on the rights of catalog/enterprise.v1.json). A business builds its own automations and journeys from
  *  a trigger and steps; each version is a draft, simulated on past events (nothing written), approved by someone other than its
  *  builder (money steps also by an accountant or the owner who is a different person again), published and then never changed:
@@ -19,15 +20,28 @@ export type FwTrigger = keyof typeof FW.triggers;
 export type FwStepKind = keyof typeof FW.steps;
 export type FwOp = (typeof FW.operators)[number];
 export type FwOutcome = (typeof FW.outcomes)[number];
+/** One path of a decision: its name, its test, and the step it jumps forward to (the number of steps means the end). */
+export interface FwPath { name: string; field: string; op: FwOp; value: string | number | boolean; to: number }
 export interface FwStep {
   kind: FwStepKind; field?: string; op?: FwOp; value?: string | number | boolean; days?: number; query?: string;
   template?: string; title?: string; text?: string; lines?: [string, number, number][]; supplier?: string; account?: string; net?: number; emit?: string;
+  /** A decision's paths and where the run goes when none matches. */ paths?: FwPath[]; otherwise?: number;
+  /** A call: the sub-automation and its inputs (a value starting with $ is read from the record or event). */ flow?: string; inputs?: Record<string, string | number | boolean>;
 }
+export type FwEvery = (typeof FW.schedule.every)[number];
+export type FwChange = (typeof FW.record_changes.changes)[number];
+/** A trigger's settings: a schedule, a sub-automation's inputs, or the record kind and change it listens for. */
+export interface FwOn { every?: FwEvery; at?: number; day?: number; inputs?: string[]; code?: string; change?: FwChange; fields?: string[] }
+export type FwEnd = (typeof FW.tests.ends)[number];
+export interface FwExpect { end: FwEnd; paths: string[]; actions: Record<string, number> }
+export interface FwTest { id: string; flow: string; name: string; by: string; at: number; record: string; data: Record<string, unknown>; expect: FwExpect; last: { fp: string; pass: boolean; got: FwExpect } | null }
+export interface FwTestReport { tests: number; passed: number; failed: number; steps_covered: number; steps_total: number; paths_covered: number; paths_total: number }
+interface FwTrace { end: FwEnd; paths: string[]; actions: Record<string, number>; refused: Record<string, number>; loops: number; waits: number; calls: number; touched: Set<string>; visited: Set<number>; seen: Set<string> }
 export interface FwRes { ok: boolean; why?: string; id?: string; value?: number }
 export interface FwPerson { id: string; name: string; role: FwRole; business: string }
 export interface FwVersion {
   n: number; trigger: FwTrigger; steps: readonly FwStep[]; state: FwState; by: string; at: number;
-  simulated: string | null; approvals: { who: string; as: "approver" | "money" }[]; fp: string | null; why?: string;
+  simulated: string | null; approvals: { who: string; as: "approver" | "money" }[]; fp: string | null; why?: string; on?: FwOn;
 }
 export interface FwFlow { id: string; business: string; name: string; runAs: string; limit: number; versions: FwVersion[] }
 export interface FwEvent { id: string; kind: FwTrigger; business: string; record: string; data?: Record<string, unknown>; depth?: number; chain?: string[] }
@@ -35,12 +49,16 @@ export interface FwStepLog { n: number; pc: number; step: FwStepKind; item: stri
 export interface FwRun {
   id: string; key: string; flow: string; version: number; business: string; event: FwEvent; state: "running" | "waiting" | "held" | "retrying" | "done" | "stopped" | "dead";
   pc: number; until: number; items: string[] | null; next: number; released: boolean; retry: { pc: number; item: number; attempt: number; at: number } | null; why: string; log: FwStepLog[];
+  /** The person the run acts as (a sub-automation acts as its caller's person), the sub-automation it waits for, and its caller. */
+  as: string; child: string | null; parent: string | null;
 }
 export interface FwDead { id: string; run: string; pc: number; item: string; key: string; why: string; at: number; state: "open" | "retried" | "discarded"; reason: string }
 export interface FwLog { at: number; who: string; what: (typeof FW.audit)[number]; flow: string; version: number; detail: string }
 export interface FwSimReport {
   events: number; runs: number; skipped: number; actions: Record<string, number>; refused: Record<string, number>; held: number; loops: number; waits: number; records: number;
 }
+/** What a simulation adds about decisions and sub-automations: how many runs took each path, and how many calls were made. */
+export interface FwSimDetail { paths: Record<string, number>; calls: number; stopped: number }
 /** A service door: lists records for a for-each, reads a record's fields and carries out an action as the person, once per key. */
 export interface FwDoor {
   business: string;
@@ -54,13 +72,34 @@ export function fwRight(role: string, area: string, right: string): boolean {
   const base = ENTERPRISE.roles.base as unknown as Record<string, Record<string, readonly string[]>>;
   return (base[role]?.[area] ?? []).includes(right);
 }
-/** The fingerprint of a version as published: its trigger and steps. */
-export function fwPrint(trigger: string, steps: readonly FwStep[]): string { return shaHex(sha256(shaUtf8(JSON.stringify({ trigger, steps })))); }
+/** The fingerprint of a version as published: its trigger, its steps and the trigger's settings (when it has any). */
+export function fwPrint(trigger: string, steps: readonly FwStep[], on?: FwOn): string { return shaHex(sha256(shaUtf8(JSON.stringify(on ? { trigger, steps, on } : { trigger, steps })))); }
 const fwDeep = <T>(x: T): T => { if (x && typeof x === "object") { Object.freeze(x); for (const v of Object.values(x as object)) fwDeep(v); } return x; };
 const fwCmp = (a: unknown, op: FwOp, b: unknown): boolean => {
   if (op === "eq") return a === b; if (op === "ne") return a !== b;
   if (typeof a !== "number" || typeof b !== "number") return false;
   return op === "gt" ? a > b : op === "gte" ? a >= b : op === "lt" ? a < b : a <= b;
+};
+/** The first path of a decision whose test the record meets, or null for the otherwise path. */
+export function fwChoose(s: FwStep, rec: Record<string, unknown>): FwPath | null { return (s.paths ?? []).find((p) => fwCmp(rec[p.field], p.op, p.value)) ?? null; }
+/** The minute the engine's clock starts: midnight at the start of the register's epoch day (a Monday), in the business's own time. */
+const FW_EPOCH = Date.parse(`${FW.schedule.epoch}T00:00:00Z`);
+/** The due times of a schedule (minutes on the engine's clock) from minute `from` to minute `to`, both included. */
+export function fwSlots(on: FwOn, from: number, to: number): number[] {
+  const out: number[] = [];
+  if (to < from || on.at === undefined) return out;
+  const first = Math.max(Math.floor(from / 1440), Math.floor(to / 1440) - 3660);
+  for (let d = first; d <= Math.floor(to / 1440); d++) {
+    const slot = d * 1440 + on.at;
+    if (slot < from || slot > to) continue;
+    const ok = on.every === "day" ? true : on.every === "week" ? (d % 7) + 1 === on.day : new Date(FW_EPOCH + d * 86_400_000).getUTCDate() === on.day;
+    if (ok) out.push(slot);
+  }
+  return out;
+}
+const fwSame = (a: FwExpect, b: FwExpect): boolean => {
+  const k = (x: Record<string, number>): string => JSON.stringify(Object.keys(x).sort().map((y) => [y, x[y]]));
+  return a.end === b.end && JSON.stringify(a.paths) === JSON.stringify(b.paths) && k(a.actions) === k(b.actions);
 };
 /** A journal's lines in whole minor units balance and carry no negative amounts. */
 export function fwBalanced(lines: readonly [string, number, number][]): boolean {
@@ -77,6 +116,9 @@ export class LiveFlow {
   dead: FwDead[] = [];
   log: FwLog[] = [];
   doors: FwDoor[] = [];
+  tests: FwTest[] = [];
+  /** For each scheduled version (flow@n), the first minute whose due time has not been handled yet. */
+  slotMark = new Map<string, number>();
   /** Keys of steps already carried out: a retry or a repeated event never does a step twice. */
   doneKeys = new Set<string>();
   now: () => number = () => 0;
@@ -91,18 +133,36 @@ export class LiveFlow {
   private note(who: string, what: FwLog["what"], flow: string, version: number, detail = ""): void { this.log.push({ at: this.now(), who, what, flow, version, detail }); }
   latest(f: FwFlow): FwVersion { return f.versions[f.versions.length - 1]!; }
   live(f: FwFlow): FwVersion | undefined { return f.versions.find((v) => v.state === "published"); }
+  /** Whether a version's trigger takes this event: the same kind, and for a record change the same record kind, change and fields. */
+  matches(v: FwVersion, e: FwEvent): boolean {
+    if (e.kind !== v.trigger) return false;
+    if (v.trigger !== "record_changed") return true;
+    const d = e.data ?? {}, on = v.on ?? {};
+    if (d["code"] !== on.code || d["change"] !== on.change) return false;
+    if (!on.fields?.length) return true;
+    const ch = Array.isArray(d["changed"]) ? (d["changed"] as unknown[]) : [];
+    return on.fields.some((x) => ch.includes(x));
+  }
   private may(from: FwState, to: FwState): boolean { return ((FW.moves as Record<string, readonly string[]>)[from] ?? []).includes(to); }
   private role(who: string, list: readonly string[], business: string): boolean { const p = this.person(who); return !!p && p.business === business && list.includes(p.role); }
   hasMoney = (steps: readonly FwStep[]): boolean => steps.some((s) => FW.steps[s.kind]?.money);
 
   // ---- building ------------------------------------------------------------------------------------------------------------------
   /** Checks a version's steps before it is saved: known kinds, complete conditions, waits within the limit, balanced journals. */
-  stepsProblem(trigger: string, steps: readonly FwStep[]): string | null {
+  stepsProblem(trigger: string, steps: readonly FwStep[], on?: FwOn): string | null {
     if (!(trigger in FW.triggers)) return "trigger";
+    const bad = this.onProblem(trigger, on); if (bad) return bad;
     if (!steps.length || steps.length > FW.limits.max_steps) return "steps";
     let each = 0;
-    for (const s of steps) {
+    for (const [i, s] of steps.entries()) {
       if (!(s.kind in FW.steps)) return "step";
+      if (s.kind === "branch") {
+        const ps = s.paths ?? [], names = new Set(ps.map((p) => p.name.trim()));
+        const fwd = (n: unknown): boolean => Number.isInteger(n) && (n as number) > i && (n as number) <= steps.length;
+        if (!ps.length || ps.length > FW.limits.max_paths || names.size !== ps.length || names.has("") || names.has("otherwise") || !fwd(s.otherwise)) return "branch";
+        if (ps.some((p) => !p.field || !(FW.operators as readonly string[]).includes(p.op) || p.value === undefined || !fwd(p.to))) return "branch";
+      }
+      if (s.kind === "call" && (!s.flow || !s.inputs || typeof s.inputs !== "object" || Object.keys(s.inputs).length > FW.limits.max_inputs)) return "call";
       if (s.kind === "condition" && (!s.field || !s.op || !(FW.operators as readonly string[]).includes(s.op) || s.value === undefined)) return "condition";
       if (s.kind === "wait" && (!Number.isInteger(s.days) || s.days! < 1 || s.days! > FW.limits.max_wait_days)) return "wait";
       if (s.kind === "for_each" && (!s.query || ++each > 1)) return "for_each";
@@ -114,29 +174,84 @@ export class LiveFlow {
     }
     return null;
   }
+  /** A trigger's settings: a schedule needs its time, a sub-automation names its inputs, a record change names a registered kind. */
+  private onProblem(trigger: string, on?: FwOn): string | null {
+    if (trigger === "schedule") {
+      if (!on || !(FW.schedule.every as readonly string[]).includes(on.every ?? "") || !Number.isInteger(on.at) || on.at! < 0 || on.at! > 1439) return "schedule";
+      if (on.every === "day" && on.day !== undefined) return "schedule";
+      if (on.every === "week" && (!Number.isInteger(on.day) || on.day! < 1 || on.day! > 7)) return "schedule";
+      if (on.every === "month" && (!Number.isInteger(on.day) || on.day! < 1 || on.day! > FW.schedule.month_days_max)) return "schedule";
+      return null;
+    }
+    if (trigger === "subflow") {
+      const ins = on?.inputs ?? [];
+      if (!on || ins.length > FW.limits.max_inputs || new Set(ins).size !== ins.length || ins.some((x) => !/^[a-z][a-z0-9_]*$/.test(x))) return "inputs";
+      return null;
+    }
+    if (trigger === "record_changed") {
+      if (!on || !(FW.record_codes as readonly string[]).includes(on.code ?? "") || !(FW.record_changes.changes as readonly string[]).includes(on.change ?? "")) return "record";
+      if (on.fields && (on.change !== "updated" || on.fields.some((x) => !x))) return "record";
+      return null;
+    }
+    return on === undefined ? null : "trigger";
+  }
+  /** Each call names a sub-automation of the same business with every input it asks for, and never leads back to the caller. */
+  private callProblem(business: string, self: string | null, steps: readonly FwStep[]): string | null {
+    for (const s of steps) {
+      if (s.kind !== "call") continue;
+      const c = this.flow(s.flow!);
+      if (!c || c.business !== business || c.id === self) return c?.id === self ? "loop" : "call";
+      const cv = this.live(c) ?? this.latest(c);
+      if (cv.trigger !== "subflow") return "call";
+      const want = [...(cv.on?.inputs ?? [])].sort(), got = Object.keys(s.inputs ?? {}).sort();
+      if (JSON.stringify(want) !== JSON.stringify(got)) return "inputs";
+      if (self && this.callsBack(c, self, new Set())) return "loop";
+    }
+    return null;
+  }
+  /** Whether a flow, through the calls of any of its versions not retired, reaches the target flow. */
+  private callsBack(from: FwFlow, target: string, seen: Set<string>): boolean {
+    if (seen.has(from.id)) return false;
+    seen.add(from.id);
+    for (const v of from.versions) {
+      if (v.state === "retired") continue;
+      for (const s of v.steps) {
+        if (s.kind !== "call") continue;
+        if (s.flow === target) return true;
+        const n = this.flow(s.flow!); if (n && this.callsBack(n, target, seen)) return true;
+      }
+    }
+    return false;
+  }
+  private copyOn(on?: FwOn): FwOn | undefined { return on ? { ...on, ...(on.inputs ? { inputs: [...on.inputs] } : {}), ...(on.fields ? { fields: [...on.fields] } : {}) } : undefined; }
+  private copySteps(steps: readonly FwStep[]): FwStep[] {
+    return steps.map((s) => ({ ...s, ...(s.lines ? { lines: s.lines.map((l) => [...l] as [string, number, number]) } : {}), ...(s.paths ? { paths: s.paths.map((p) => ({ ...p })) } : {}), ...(s.inputs ? { inputs: { ...s.inputs } } : {}) }));
+  }
   /** An owner or manager builds a flow; it runs as its builder unless the owner names another person of the business. */
-  create(by: string, o: { name: string; trigger: FwTrigger; steps: FwStep[]; runAs?: string; limit?: number }): FwRes {
+  create(by: string, o: { name: string; trigger: FwTrigger; steps: FwStep[]; runAs?: string; limit?: number; on?: FwOn }): FwRes {
     const p = this.person(by);
     if (!p || !(FW.builders as readonly string[]).includes(p.role)) return { ok: false, why: "role" };
     if (!o.name.trim()) return { ok: false, why: "name" };
     const runAs = o.runAs ?? by, ra = this.person(runAs);
     if (!ra || ra.business !== p.business) return { ok: false, why: "person" };
     if (runAs !== by && p.role !== "owner") return { ok: false, why: "role" };
-    const bad = this.stepsProblem(o.trigger, o.steps); if (bad) return { ok: false, why: bad };
+    const bad = this.stepsProblem(o.trigger, o.steps, o.on) ?? this.callProblem(p.business, null, o.steps); if (bad) return { ok: false, why: bad };
     const id = this.id("flow");
     this.flows.push({ id, business: p.business, name: o.name.trim(), runAs, limit: Math.min(o.limit ?? FW.limits.max_runs_per_day, FW.limits.max_runs_per_day),
-      versions: [{ n: 1, trigger: o.trigger, steps: o.steps.map((s) => ({ ...s })), state: "draft", by, at: this.now(), simulated: null, approvals: [], fp: null }] });
+      versions: [{ n: 1, trigger: o.trigger, steps: this.copySteps(o.steps), state: "draft", by, at: this.now(), simulated: null, approvals: [], fp: null, ...(o.on ? { on: this.copyOn(o.on)! } : {}) }] });
     this.note(by, "created", id, 1);
     return { ok: true, id };
   }
-  /** Only a draft changes; a published version never does. */
-  edit(by: string, flowId: string, steps: FwStep[]): FwRes {
+  /** Only a draft changes; a published version never does. The trigger's settings change only when given. */
+  edit(by: string, flowId: string, steps: FwStep[], on?: FwOn): FwRes {
     const f = this.flow(flowId); if (!f) return { ok: false, why: "flow" };
     if (!this.role(by, FW.builders, f.business)) return { ok: false, why: "role" };
     const v = this.latest(f);
     if (v.state !== "draft") return { ok: false, why: "published" };
-    const bad = this.stepsProblem(v.trigger, steps); if (bad) return { ok: false, why: bad };
-    v.steps = steps.map((s) => ({ ...s })); v.simulated = null; v.approvals = []; v.by = by;
+    const nextOn = on ?? v.on;
+    const bad = this.stepsProblem(v.trigger, steps, nextOn) ?? this.callProblem(f.business, f.id, steps); if (bad) return { ok: false, why: bad };
+    v.steps = this.copySteps(steps); v.simulated = null; v.approvals = []; v.by = by;
+    if (nextOn) v.on = this.copyOn(nextOn)!; else delete v.on;
     this.note(by, "edited", f.id, v.n);
     return { ok: true };
   }
@@ -148,44 +263,129 @@ export class LiveFlow {
     if (["draft", "in_review", "approved"].includes(last.state)) return { ok: false, why: "draft_open" };
     if (last.state === "retired" && !f.versions.some((v) => v.state !== "retired")) return { ok: false, why: "retired" };
     const n = last.n + 1;
-    f.versions.push({ n, trigger: last.trigger, steps: last.steps.map((s) => ({ ...s, ...(s.lines ? { lines: s.lines.map((l) => [...l] as [string, number, number]) } : {}) })), state: "draft", by, at: this.now(), simulated: null, approvals: [], fp: null });
+    f.versions.push({ n, trigger: last.trigger, steps: this.copySteps(last.steps), state: "draft", by, at: this.now(), simulated: null, approvals: [], fp: null, ...(last.on ? { on: this.copyOn(last.on)! } : {}) });
     this.note(by, "edited", f.id, n, "new version");
     return { ok: true, value: n };
   }
 
   // ---- simulation (nothing written) ------------------------------------------------------------------------------------------
   /** Runs the latest version on past events with the same checks, writing and sending nothing. */
-  simulate(by: string, flowId: string, events: readonly FwEvent[]): FwRes & { report?: FwSimReport } {
+  simulate(by: string, flowId: string, events: readonly FwEvent[]): FwRes & { report?: FwSimReport; detail?: FwSimDetail } {
     const f = this.flow(flowId); if (!f) return { ok: false, why: "flow" };
     if (!this.role(by, [...FW.builders, "accountant", "auditor"], f.business)) return { ok: false, why: "role" };
-    const v = this.latest(f), door = this.door(f.business), as = this.person(f.runAs)!;
+    const v = this.latest(f), as = this.person(f.runAs)!;
     const r: FwSimReport = { events: 0, runs: 0, skipped: 0, actions: {}, refused: {}, held: 0, loops: 0, waits: 0, records: 0 };
+    const d: FwSimDetail = { paths: {}, calls: 0, stopped: 0 };
     const touched = new Set<string>();
     for (const e of events) {
-      if (e.business !== f.business || e.kind !== v.trigger) continue;
+      if (e.business !== f.business || !this.matches(v, e)) continue;
       r.events += 1; r.runs += 1;
-      let items: string[] | null = null;
-      for (const s of v.steps) {
-        const meta = FW.steps[s.kind];
-        if (s.kind === "condition") {
-          const rec = { ...(door?.read(e.record) ?? {}), ...(e.data ?? {}) };
-          if (!fwCmp(rec[s.field!], s.op!, s.value)) { r.skipped += 1; break; }
-          continue;
-        }
-        if (s.kind === "wait") { r.waits += 1; continue; }
-        if (s.kind === "for_each") { items = door?.list(s.query!, e.record) ?? []; if (items.length > FW.limits.fan_out_max) { r.held += 1; break; } continue; }
-        for (const t of items ?? [e.record]) {
-          const why = this.actionProblem(s, as, t, door);
-          if (why) { r.refused[why] = (r.refused[why] ?? 0) + 1; continue; }
-          if (s.kind === "emit_event" && this.wouldLoop(f, s.emit!)) { r.loops += 1; continue; }
-          r.actions[s.kind] = (r.actions[s.kind] ?? 0) + 1; if (meta.kind === "action") touched.add(t);
-        }
-      }
+      const t = this.dry(f, v, e, as, e.depth ?? 0, e.chain ?? []);
+      if (t.end === "skipped") r.skipped += 1;
+      if (t.end === "held") r.held += 1;
+      if (t.end === "stopped") d.stopped += 1;
+      for (const [k, n] of Object.entries(t.actions)) r.actions[k] = (r.actions[k] ?? 0) + n;
+      for (const [k, n] of Object.entries(t.refused)) r.refused[k] = (r.refused[k] ?? 0) + n;
+      for (const x of t.paths) d.paths[x] = (d.paths[x] ?? 0) + 1;
+      r.loops += t.loops; r.waits += t.waits; d.calls += t.calls;
+      for (const x of t.touched) touched.add(x);
     }
     r.records = touched.size;
-    v.simulated = fwPrint(v.trigger, v.steps);
+    v.simulated = fwPrint(v.trigger, v.steps, v.on);
     this.note(by, "simulated", f.id, v.n, `${r.runs} runs`);
-    return { ok: true, report: r };
+    return { ok: true, report: r, detail: d };
+  }
+  /** One event through one version with every check a run makes, writing and sending nothing: the steps reached, the paths taken,
+   *  the actions it would carry out and those refused, and how it ends. A call goes through the sub-automation's published version. */
+  private dry(f: FwFlow, v: FwVersion, e: FwEvent, as: FwPerson, depth: number, chain: readonly string[]): FwTrace {
+    const door = this.door(f.business);
+    const t: FwTrace = { end: "done", paths: [], actions: {}, refused: {}, loops: 0, waits: 0, calls: 0, touched: new Set(), visited: new Set(), seen: new Set() };
+    const rec = (): Record<string, unknown> => ({ ...(door?.read(e.record) ?? {}), ...(e.data ?? {}) });
+    let items: string[] | null = null, pc = 0;
+    while (pc < v.steps.length) {
+      const s = v.steps[pc]!, meta = FW.steps[s.kind];
+      t.visited.add(pc);
+      if (s.kind === "condition") { if (!fwCmp(rec()[s.field!], s.op!, s.value)) { t.end = "skipped"; return t; } pc += 1; continue; }
+      if (s.kind === "branch") { const o = fwChoose(s, rec()), name = o ? o.name : "otherwise"; t.paths.push(name); t.seen.add(`${pc}:${name}`); pc = o ? o.to : s.otherwise!; continue; }
+      if (s.kind === "end") return t;
+      if (s.kind === "wait") { t.waits += 1; pc += 1; continue; }
+      if (s.kind === "for_each") { items = door?.list(s.query!, e.record) ?? []; if (items.length > FW.limits.fan_out_max) { t.end = "held"; return t; } pc += 1; continue; }
+      if (s.kind === "call") {
+        const c = this.flow(s.flow!), cv = c ? this.live(c) : undefined;
+        if (!c || !cv) { t.refused["subflow"] = (t.refused["subflow"] ?? 0) + 1; t.end = "stopped"; return t; }
+        if (c.id === f.id || chain.includes(c.id) || depth + 1 > FW.limits.max_depth) { t.loops += 1; t.end = "stopped"; return t; }
+        t.calls += 1;
+        const sub = this.dry(c, cv, { ...e, kind: "subflow", data: this.inputsOf(s, rec()) }, as, depth + 1, [...chain, f.id]);
+        for (const [k, n] of Object.entries(sub.actions)) t.actions[k] = (t.actions[k] ?? 0) + n;
+        for (const [k, n] of Object.entries(sub.refused)) t.refused[k] = (t.refused[k] ?? 0) + n;
+        t.loops += sub.loops; t.waits += sub.waits; t.calls += sub.calls;
+        for (const x of sub.touched) t.touched.add(x);
+        if (sub.end === "stopped" || sub.end === "held") { t.end = sub.end; return t; }
+        pc += 1; continue;
+      }
+      for (const x of items ?? [e.record]) {
+        const why = this.actionProblem(s, as, x, door);
+        if (why) { t.refused[why] = (t.refused[why] ?? 0) + 1; continue; }
+        if (s.kind === "emit_event" && this.wouldLoop(f, s.emit!)) { t.loops += 1; continue; }
+        t.actions[s.kind] = (t.actions[s.kind] ?? 0) + 1; if (meta.kind === "action") t.touched.add(x);
+      }
+      pc += 1;
+    }
+    return t;
+  }
+  /** A call's inputs: a value starting with $ is read from the record or the event, any other value is given as it is. */
+  private inputsOf(s: FwStep, rec: Record<string, unknown>): Record<string, unknown> {
+    const out: Record<string, unknown> = {};
+    for (const [k, val] of Object.entries(s.inputs ?? {})) out[k] = typeof val === "string" && val.startsWith("$") ? rec[val.slice(1)] : val;
+    return out;
+  }
+
+  // ---- saved tests (nothing written) -------------------------------------------------------------------------------------------
+  /** Saves one event with its expected result; without an expected result, the version's result as it stands is saved. */
+  saveTest(by: string, flowId: string, o: { name: string; record: string; data?: Record<string, unknown>; expect?: FwExpect }): FwRes {
+    const f = this.flow(flowId); if (!f) return { ok: false, why: "flow" };
+    if (!this.role(by, [...FW.builders, "accountant"], f.business)) return { ok: false, why: "role" };
+    const name = o.name.trim(), mine = this.tests.filter((x) => x.flow === f.id);
+    if (!name || mine.some((x) => x.name === name)) return { ok: false, why: "name" };
+    if (mine.length >= FW.limits.max_tests) return { ok: false, why: "limit" };
+    if (o.expect && (!(FW.tests.ends as readonly string[]).includes(o.expect.end) || Object.values(o.expect.actions).some((n) => !Number.isInteger(n) || n < 0))) return { ok: false, why: "expect" };
+    const data = { ...(o.data ?? {}) };
+    const expect = o.expect ? { end: o.expect.end, paths: [...o.expect.paths], actions: { ...o.expect.actions } } : this.result(f, this.latest(f), o.record, data).got;
+    const id = this.id("test");
+    this.tests.push({ id, flow: f.id, name, by, at: this.now(), record: o.record, data, expect, last: null });
+    this.note(by, "test_saved", f.id, this.latest(f).n, name);
+    return { ok: true, id };
+  }
+  removeTest(by: string, testId: string): FwRes {
+    const x = this.tests.find((y) => y.id === testId); if (!x) return { ok: false, why: "missing" };
+    const f = this.flow(x.flow)!;
+    if (!this.role(by, [...FW.builders, "accountant"], f.business)) return { ok: false, why: "role" };
+    this.tests = this.tests.filter((y) => y !== x);
+    this.note(by, "test_removed", f.id, this.latest(f).n, x.name);
+    return { ok: true };
+  }
+  private result(f: FwFlow, v: FwVersion, record: string, data: Record<string, unknown>): { got: FwExpect; trace: FwTrace } {
+    const trace = this.dry(f, v, { id: "test", kind: v.trigger, business: f.business, record, data }, this.person(f.runAs)!, 0, []);
+    return { got: { end: trace.end, paths: trace.paths, actions: trace.actions }, trace };
+  }
+  /** Runs every saved test of a flow on its latest version and counts the steps and decision paths they reach. */
+  runTests(by: string, flowId: string): FwRes & { report?: FwTestReport } {
+    const f = this.flow(flowId); if (!f) return { ok: false, why: "flow" };
+    if (!this.role(by, [...FW.builders, "accountant", "auditor"], f.business)) return { ok: false, why: "role" };
+    const v = this.latest(f), fp = fwPrint(v.trigger, v.steps, v.on), mine = this.tests.filter((x) => x.flow === f.id);
+    if (!mine.length) return { ok: false, why: "missing" };
+    const steps = new Set<number>(), paths = new Set<string>();
+    let passed = 0;
+    for (const x of mine) {
+      const { got, trace } = this.result(f, v, x.record, x.data);
+      const pass = fwSame(got, x.expect);
+      x.last = { fp, pass, got }; if (pass) passed += 1;
+      for (const n of trace.visited) steps.add(n);
+      for (const n of trace.seen) paths.add(n);
+    }
+    const total = v.steps.reduce((n, s) => n + (s.kind === "branch" ? (s.paths?.length ?? 0) + 1 : 0), 0);
+    this.note(by, "tests_run", f.id, v.n, `${passed}/${mine.length}`);
+    return { ok: true, report: { tests: mine.length, passed, failed: mine.length - passed, steps_covered: steps.size, steps_total: v.steps.length, paths_covered: paths.size, paths_total: total } };
   }
   /** Whether an emitted event would come back to this flow, directly or through other published flows, within the depth limit. */
   private wouldLoop(f: FwFlow, kind: string): boolean {
@@ -224,7 +424,10 @@ export class LiveFlow {
     if (!this.role(by, FW.builders, f.business)) return { ok: false, why: "role" };
     const v = this.latest(f);
     if (!this.may(v.state, "in_review")) return { ok: false, why: "state" };
-    if (v.simulated !== fwPrint(v.trigger, v.steps)) return { ok: false, why: "simulate" };
+    const fp = fwPrint(v.trigger, v.steps, v.on);
+    if (v.simulated !== fp) return { ok: false, why: "simulate" };
+    if (this.tests.some((x) => x.flow === f.id && (!x.last || x.last.fp !== fp || !x.last.pass))) return { ok: false, why: "tests" };
+    for (const s of v.steps) if (s.kind === "call") { const c = this.flow(s.flow!); if (!c || !this.live(c)) return { ok: false, why: "subflow" }; }
     v.state = "in_review"; v.approvals = [];
     this.note(by, "submitted", f.id, v.n);
     return { ok: true };
@@ -263,14 +466,15 @@ export class LiveFlow {
     const v = this.latest(f);
     if (v.state !== "approved") return { ok: false, why: "state" };
     for (const o of f.versions) if (o !== v && (o.state === "published" || o.state === "paused")) { o.state = "superseded"; this.note(by, "superseded", f.id, o.n); }
-    v.fp = fwPrint(v.trigger, v.steps); fwDeep(v.steps); v.state = "published"; v.at = this.now();
+    v.fp = fwPrint(v.trigger, v.steps, v.on); fwDeep(v.steps); if (v.on) fwDeep(v.on); v.state = "published"; v.at = this.now();
+    if (v.trigger === "schedule") this.slotMark.set(`${f.id}@${v.n}`, this.now());
     this.note(by, "published", f.id, v.n);
     return { ok: true };
   }
   /** Every published, paused or superseded version still matches the fingerprint it was published with. */
   verify(flowId: string): boolean {
     const f = this.flow(flowId); if (!f) return false;
-    return f.versions.every((v) => !v.fp || v.fp === fwPrint(v.trigger, v.steps));
+    return f.versions.every((v) => !v.fp || v.fp === fwPrint(v.trigger, v.steps, v.on));
   }
   pause(by: string, flowId: string): FwRes {
     const f = this.flow(flowId); if (!f) return { ok: false, why: "flow" };
@@ -283,7 +487,9 @@ export class LiveFlow {
     if (!this.role(by, FW.builders, f.business)) return { ok: false, why: "role" };
     const v = f.versions.find((x) => x.state === "paused"); if (!v) return { ok: false, why: "state" };
     v.state = "published"; this.note(by, "resumed", f.id, v.n);
+    if (v.trigger === "schedule") this.slotMark.set(`${f.id}@${v.n}`, this.now());
     for (const r of this.runs) if (r.flow === f.id && r.version === v.n && r.state === "waiting" && r.until <= this.now()) this.advance(r);
+    this.wakeParents();
     return { ok: true };
   }
   /** Retiring needs a reason; runs still waiting stop; nothing in the history is deleted. */
@@ -302,21 +508,29 @@ export class LiveFlow {
   // ---- running -------------------------------------------------------------------------------------------------------------------
   /** An event from a service: every published flow of the business on that trigger runs once per event and version. */
   emit(e: FwEvent): FwRes & { runs?: string[] } {
-    const out: string[] = [], depth = e.depth ?? 0, chain = e.chain ?? [];
+    const out: string[] = [];
+    if (e.kind === "schedule" || e.kind === "subflow") return { ok: true, runs: out };
     for (const f of this.flows) {
       if (f.business !== e.business) continue;
-      const v = f.versions.find((x) => x.state === "published" && x.trigger === e.kind);
+      const v = f.versions.find((x) => x.state === "published" && this.matches(x, e));
       if (!v) continue;
-      const key = `${f.id}@${v.n}:${e.id}`;
-      if (this.runs.some((r) => r.key === key)) continue;
-      const r: FwRun = { id: this.id("run"), key, flow: f.id, version: v.n, business: f.business, event: { ...e, depth, chain }, state: "running", pc: 0, until: 0, items: null, next: 0, released: false, retry: null, why: "", log: [] };
-      this.runs.push(r); out.push(r.id);
-      const day = Math.floor(this.now() / 1440);
-      if (this.runs.filter((x) => x.flow === f.id && x.state !== "stopped" && Math.floor(this.at(x) / 1440) === day).length > f.limit) { this.stop(r, "limit"); continue; }
-      this.note(f.runAs, "run", f.id, v.n, e.kind);
-      this.advance(r);
+      const r = this.start(f, v, e, f.runAs, null);
+      if (r) out.push(r.id);
     }
     return { ok: true, runs: out };
+  }
+  /** Starts one run of a version for an event, once per event and version, within the flow's runs a day. */
+  private start(f: FwFlow, v: FwVersion, e: FwEvent, as: string, parent: string | null): FwRun | null {
+    const key = `${f.id}@${v.n}:${e.id}`;
+    const had = this.runs.find((r) => r.key === key);
+    if (had) return parent ? had : null;
+    const r: FwRun = { id: this.id("run"), key, flow: f.id, version: v.n, business: f.business, event: { ...e, depth: e.depth ?? 0, chain: e.chain ?? [] }, state: "running", pc: 0, until: 0, items: null, next: 0, released: false, retry: null, why: "", log: [], as, child: null, parent };
+    this.runs.push(r);
+    const day = Math.floor(this.now() / 1440);
+    if (this.runs.filter((x) => x.flow === f.id && x.state !== "stopped" && Math.floor(this.at(x) / 1440) === day).length > f.limit) { this.stop(r, "limit"); return r; }
+    this.note(as, e.kind === "schedule" ? "scheduled" : "run", f.id, v.n, e.kind);
+    this.advance(r);
+    return r;
   }
   private at(r: FwRun): number { return r.log[0]?.at ?? this.now(); }
   private stop(r: FwRun, why: string): void { r.state = "stopped"; r.why = why; this.note("", "stopped", r.flow, r.version, why); }
@@ -326,16 +540,32 @@ export class LiveFlow {
   }
   /** Moves a run on until it waits, is held, retries, ends or stops. */
   private advance(r: FwRun): void {
-    const f = this.flow(r.flow)!, v = this.version(r), door = this.door(f.business), as = this.person(f.runAs)!;
+    const f = this.flow(r.flow)!, v = this.version(r), door = this.door(f.business), as = this.person(r.as)!;
     r.state = "running";
+    const rec = (): Record<string, unknown> => ({ ...(door?.read(r.event.record) ?? {}), ...(r.event.data ?? {}) });
     while (r.pc < v.steps.length) {
       if (v.state === "paused") { r.state = "waiting"; return; }
       if (v.state === "retired") { this.stop(r, "retired"); return; }
       const s = v.steps[r.pc]!;
       if (s.kind === "condition") {
-        const rec = { ...(door?.read(r.event.record) ?? {}), ...(r.event.data ?? {}) };
-        if (!fwCmp(rec[s.field!], s.op!, s.value)) { this.push(r, s, "", "skipped", "condition"); r.state = "done"; return; }
+        if (!fwCmp(rec()[s.field!], s.op!, s.value)) { this.push(r, s, "", "skipped", "condition"); r.state = "done"; return; }
         this.push(r, s, "", "done"); r.pc += 1; continue;
+      }
+      if (s.kind === "branch") { const o = fwChoose(s, rec()); this.push(r, s, o ? o.name : "otherwise", "done"); r.pc = o ? o.to : s.otherwise!; continue; }
+      if (s.kind === "end") { this.push(r, s, "", "done"); r.state = "done"; return; }
+      if (s.kind === "call") {
+        if (!r.child) {
+          const c = this.flow(s.flow!), cv = c ? this.live(c) : undefined;
+          if (c && (c.id === r.flow || (r.event.chain ?? []).includes(c.id))) { this.stop(r, "loop"); return; }
+          if ((r.event.depth ?? 0) + 1 > FW.limits.max_depth) { this.stop(r, "depth"); return; }
+          if (!c || !cv) { this.push(r, s, s.flow ?? "", "stopped", "subflow"); this.stop(r, "subflow"); return; }
+          const child = this.start(c, cv, { id: `${r.key}#${r.pc}`, kind: "subflow", business: r.business, record: r.event.record, data: this.inputsOf(s, rec()), depth: (r.event.depth ?? 0) + 1, chain: [...(r.event.chain ?? []), r.flow] }, r.as, r.id)!;
+          r.child = child.id;
+        }
+        const ch = this.run(r.child)!;
+        if (ch.state === "done") { this.push(r, s, ch.flow, "done"); r.child = null; r.pc += 1; continue; }
+        if (ch.state === "stopped" || (ch.state === "dead" && !this.dead.some((d) => d.run === ch.id && d.state === "open"))) { this.push(r, s, ch.flow, "stopped", "subflow"); r.child = null; this.stop(r, "subflow"); return; }
+        r.state = "waiting"; return;
       }
       if (s.kind === "wait") {
         if (r.until === 0) { r.until = this.now() + s.days! * 1440; r.state = "waiting"; this.push(r, s, "", "waiting"); return; }
@@ -398,25 +628,60 @@ export class LiveFlow {
   tick(): number {
     let moved = 0;
     for (const r of [...this.runs]) {
-      if (r.state === "waiting" && r.until <= this.now() && this.version(r).state !== "paused") { moved += 1; this.advance(r); }
+      if (r.state === "waiting" && !r.child && r.until <= this.now() && this.version(r).state !== "paused") { moved += 1; this.advance(r); }
       else if (r.state === "retrying" && r.retry && r.retry.at <= this.now()) {
         moved += 1;
         const f = this.flow(r.flow)!, v = this.version(r), s = v.steps[r.retry.pc]!, targets = r.items ?? [r.event.record], t = targets[r.retry.item]!, key = `${r.key}#${r.retry.pc}#${t}`;
         if (v.state === "retired") { this.stop(r, "retired"); continue; }
         const tries = r.retry.attempt; r.retry = null; r.state = "running";
-        const res = this.attempt(r, s, t, key, this.person(f.runAs)!, this.door(f.business), tries);
+        const res = this.attempt(r, s, t, key, this.person(r.as)!, this.door(f.business), tries);
         if (res === "retrying") continue;
         if (res === "dead" && !r.items) { r.state = "dead"; continue; }
         r.next += 1; this.advance(r);
       }
     }
+    moved += this.runSchedules();
+    moved += this.wakeParents();
     return moved;
+  }
+  /** Starts every scheduled automation once for each due time since it was last handled; a paused one skips its times. */
+  private runSchedules(): number {
+    let n = 0;
+    for (const f of this.flows) {
+      for (const v of f.versions) {
+        if (v.trigger !== "schedule" || !v.on) continue;
+        const k = `${f.id}@${v.n}`;
+        if (v.state === "paused") { this.slotMark.set(k, this.now() + 1); continue; }
+        if (v.state !== "published") continue;
+        const from = this.slotMark.get(k) ?? this.now();
+        for (const slot of fwSlots(v.on, from, this.now())) {
+          this.start(f, v, { id: `slot-${slot}`, kind: "schedule", business: f.business, record: "", data: { slot } }, f.runAs, null);
+          n += 1;
+        }
+        this.slotMark.set(k, this.now() + 1);
+      }
+    }
+    return n;
+  }
+  /** Callers waiting on a sub-automation go on once it has finished, or stop once it has stopped. */
+  private wakeParents(): number {
+    let n = 0, moved = true;
+    while (moved) {
+      moved = false;
+      for (const r of this.runs) {
+        if (r.state !== "waiting" || !r.child) continue;
+        const ch = this.run(r.child)!;
+        const over = ch.state === "done" || ch.state === "stopped" || (ch.state === "dead" && !this.dead.some((d) => d.run === ch.id && d.state === "open"));
+        if (over) { this.advance(r); n += 1; moved = true; }
+      }
+    }
+    return n;
   }
   /** A person lets a run over many records go on. */
   release(by: string, runId: string): FwRes {
     const r = this.run(runId); if (!r || r.state !== "held") return { ok: false, why: "state" };
     if (!this.role(by, FW.approvers, r.business)) return { ok: false, why: "role" };
-    r.released = true; this.note(by, "released", r.flow, r.version); this.advance(r);
+    r.released = true; this.note(by, "released", r.flow, r.version); this.advance(r); this.wakeParents();
     return { ok: true };
   }
   /** A person tries a dead step again with its own key (never done twice), or discards it with a reason. */
@@ -427,13 +692,14 @@ export class LiveFlow {
     if (v.state === "retired") return { ok: false, why: "retired" };
     const s = v.steps[d.pc]!;
     if (!this.doneKeys.has(d.key)) {
-      const got = this.execOnce(r, s, d.item, d.key, this.person(f.runAs)!, this.door(f.business));
+      const got = this.execOnce(r, s, d.item, d.key, this.person(r.as)!, this.door(f.business));
       if (!got.ok) { d.why = got.transient ? "retries" : got.why!; return { ok: false, why: d.why }; }
       this.doneKeys.add(d.key);
     }
     r.log.push({ n: r.log.length + 1, pc: d.pc, step: s.kind, item: d.item, outcome: "done", why: "", key: d.key, at: this.now(), attempts: 1 });
     d.state = "retried"; this.note(by, "dead_retried", f.id, r.version);
     if (r.state === "dead") { r.pc = d.pc + 1; r.next = 0; this.advance(r); }
+    this.wakeParents();
     return { ok: true };
   }
   discardDead(by: string, deadId: string, reason: string): FwRes {
@@ -442,6 +708,7 @@ export class LiveFlow {
     if (!this.role(by, FW.builders, f.business)) return { ok: false, why: "role" };
     if (!reason.trim()) return { ok: false, why: "reason" };
     d.state = "discarded"; d.reason = reason.trim(); this.note(by, "dead_discarded", f.id, r.version, reason.trim());
+    this.wakeParents();
     return { ok: true };
   }
 }

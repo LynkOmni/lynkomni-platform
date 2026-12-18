@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-hIKpKJfu1GiyUwSK6jFfUYPmh5+h6dMmTgaBRk7BALc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-G7PGAJH4AEuaUrPRY/3NzOuRCXoRXuYbsDYYCGcwZJE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni LynkBlog Desk on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own LynkBlog desk at staff.lynkomni.com/blog: write a post in parts with live facts, pass every check, get the editor's and the claims reviewer's approval, schedule or publish, correct with a dated note, and see the email subscribers, figures and automations.">
@@ -8880,8 +8880,10 @@ function hintFor(kind, t, lang, example) {
     if (kind === "country")
         return example ?? "";
     const f = FORMAT_HINTS[kind];
-    if (f !== undefined)
-        return kind === "email" || kind === "username" || kind === "colour" || kind === "domain" ? f : readerDigits(f, lang); // a colour code is written the same everywhere
+    if (f !== undefined) {
+        const v = example || f;
+        return kind === "email" || kind === "username" || kind === "colour" || kind === "domain" ? v : readerDigits(v, lang);
+    } // a colour code is written the same everywhere
     return t(`hint_${kind}`); // screens write word hints as literal keys (t("hint_name")) so a page carries only the words it uses
 }
 function hintAttr(kind, t, lang, example) {
