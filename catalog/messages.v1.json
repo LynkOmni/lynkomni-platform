@@ -3393,6 +3393,47 @@
    ],
    "build_section": 5,
    "note": "LynkFeedback: thanks to the person whose idea shipped, with its version and the plan credit (never cash)"
+  },
+  {
+   "id": "board_pack_ready",
+   "area": "office",
+   "trigger": "BoardPackScheduled",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "low",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "open_pack"
+   ],
+   "build_section": 5,
+   "note": "LynkStat: a schedule the owner or a manager set sends each board member a link to last month's issued pack on its day, never the figures and never a draft; every open is logged"
+  },
+  {
+   "id": "board_pack_waiting",
+   "area": "office",
+   "trigger": "BoardPackScheduled",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [
+    "open_pack"
+   ],
+   "build_section": 5,
+   "note": "LynkStat: a scheduled day came and last month's pack is not issued, so nothing was sent; told once to the person who set the schedule"
   }
  ],
  "system": {

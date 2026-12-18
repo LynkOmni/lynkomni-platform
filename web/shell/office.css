@@ -163,3 +163,12 @@
 .cf-weeks .cf-below .note { color: var(--status-warning-text); }
 .cf-weeks svg { inline-size: 1em; block-size: 1em; vertical-align: -0.125em; }
 .cf-weeks bdi { white-space: nowrap; }   /* a day never breaks inside itself */
+/* LynkStat charts over the months (ts/src/boardview.ts stat_trends): one row a month, the bar's length is the value against the largest in the
+   row and the value is always written beside it, so the chart never speaks by length or colour alone; a loss shows its own tint and sign. */
+.bd-bars { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; min-inline-size: 0; }
+.bd-bar { display: grid; grid-template-columns: minmax(64px, auto) minmax(60px, 1fr) auto; gap: 8px; align-items: center; min-inline-size: 0; }
+.bd-bar .bd-l, .bd-bar .bd-v { font-feature-settings: var(--font-feature-tabular); font-size: var(--text-14); white-space: nowrap; }
+.bd-track { display: block; block-size: 12px; border-radius: var(--radius-pill); background: var(--bg-subtle); border: 1px solid var(--border-subtle); overflow: hidden; }
+.bd-fill { display: block; block-size: 100%; background: var(--brand-primary); }
+.bd-bar.neg .bd-fill { background: var(--status-danger-border); }
+@media (max-width: 420px) { .bd-bar { grid-template-columns: minmax(0, 1fr) auto; } .bd-bar .bd-track { grid-column: 1 / -1; grid-row: 2; } }

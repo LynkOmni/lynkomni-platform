@@ -232,8 +232,56 @@
    "board_pack",
    "typed_figure",
    "board_measure",
-   "board_look"
+   "board_look",
+   "board_layout",
+   "board_schedule",
+   "board_delivery"
   ]
  },
- "rule": "LynkStat's board pack: pipeline, revenue, margin, cash, headcount, service, health and renewals, each figure with its definition, read from the service that owns it at the moment the pack is prepared, never a copy. Every figure reconciles to its source: it is read from the records and again through the source's own report, the two are shown side by side and a difference is shown, never hidden; the parts of a breakdown add up to its total, hidden groups included. A figure with no joined service is typed by an owner or manager with its evidence and marked typed. Money is whole minor units in the pack's currency; a source in another currency is never converted by guess. Any breakdown of people hides every group below 5 and, when only one group is hidden, the next smallest too, so a total never gives a hidden group away. An estimate is always labelled. A pack is prepared by an owner or manager, approved by an owner or manager who did not prepare it, and issued; an issued pack never changes and keeps its parameters and the fingerprint of its figures, so running it again shows whether anything changed since, with the difference. Staff never see a pack; the board reads issued packs only; every look is logged, refusals included. Own measures are formulas of the pack's figures and whole numbers, never code. Questions are answered only from the pack's figures, with the definition and the source, and a question the pack cannot answer says so and names what it holds; LynkAssist never makes a figure up."
+ "rule": "LynkStat's board pack: pipeline, revenue, margin, cash, headcount, service, health and renewals, each figure with its definition, read from the service that owns it at the moment the pack is prepared, never a copy. Every figure reconciles to its source: it is read from the records and again through the source's own report, the two are shown side by side and a difference is shown, never hidden; the parts of a breakdown add up to its total, hidden groups included. A figure with no joined service is typed by an owner or manager with its evidence and marked typed. Money is whole minor units in the pack's currency; a source in another currency is never converted by guess. Any breakdown of people hides every group below 5 and, when only one group is hidden, the next smallest too, so a total never gives a hidden group away. An estimate is always labelled. A pack is prepared by an owner or manager, approved by an owner or manager who did not prepare it, and issued; an issued pack never changes and keeps its parameters and the fingerprint of its figures, so running it again shows whether anything changed since, with the difference. Staff never see a pack; the board reads issued packs only; every look is logged, refusals included. Own measures are formulas of the pack's figures and whole numbers, never code. Questions are answered only from the pack's figures, with the definition and the source, and a question the pack cannot answer says so and names what it holds; LynkAssist never makes a figure up. Charts show each figure over the months of issued packs only, one per month, never a draft, with typed figures marked and estimates labelled; a person saves layouts of figures as bars or a table. A schedule sends the board a link to last month's issued pack on its day through the message register, never the figures themselves and never a draft; it is sent once per month and person, and when no pack is issued nothing is sent and the person who set it is told once.",
+ "charts": {
+  "kinds": [
+   "bars",
+   "table"
+  ],
+  "months": 12,
+  "max_items": 12,
+  "layouts_max": 20,
+  "set": [
+   "owner",
+   "manager"
+  ],
+  "from": "issued packs only, one per month (the latest issued), in the pack's currency; a typed figure is marked typed and an estimate labelled"
+ },
+ "schedule": {
+  "set": [
+   "owner",
+   "manager"
+  ],
+  "to_roles": [
+   "owner",
+   "manager",
+   "board"
+  ],
+  "day_min": 1,
+  "day_max": 28,
+  "message": "board_pack_ready",
+  "states": [
+   "queued",
+   "sent",
+   "accepted",
+   "confirmed",
+   "failed"
+  ],
+  "device_writes": [
+   "queued"
+  ],
+  "cloud_writes": [
+   "sent",
+   "accepted",
+   "confirmed",
+   "failed"
+  ],
+  "waiting": "no issued pack for last month: nothing is sent, the owner or manager who set the schedule is told once"
+ }
 }

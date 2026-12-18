@@ -2593,6 +2593,19 @@
    "report": "ts/test/johnny_sta01.test.ts; project doc claude/lynkomni-sta01-test.md"
   },
   {
+   "id": "STA-02",
+   "title": "Monthly board reporting on its own",
+   "does": "The finance team issues a board pack each month (one month corrected and issued twice, one left a draft); the board sees each figure over the months as bars or a table in a saved layout; on the 5th each board member and the manager get a link to last month's issued pack once, never a draft and never the figures; a month without an issued pack sends nothing and tells the setter once; only LynkOmni's servers record whether a message arrived; joined with LynkAcc the chart reads the books",
+   "products": [
+    "lynkstat"
+   ],
+   "passes": "Every chart point is the latest issued pack of its month and drafts never appear; staff never see a chart; each send happens exactly once per month and person; nothing is sent without an issued pack; the device never writes a delivery's state; works standalone and joined with LynkAcc",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sta02.test.ts; project doc claude/lynkomni-lynkstat-tasks.md"
+  },
+  {
    "id": "AST-01",
    "title": "Safe assistant",
    "does": "Malicious email and document content, restricted fields, cross-tenant retrieval attempts, bulk-send and quote approval bypass, kill switch",

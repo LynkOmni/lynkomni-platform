@@ -56,6 +56,21 @@ def problems(r):
         if w not in r["rule"]:
             out.append(f"the rule says: {w}")
 
+    c, sc = r.get("charts", {}), r.get("schedule", {})
+    if set(c.get("kinds", [])) - {"bars", "table"} or not c.get("kinds"):
+        out.append("charts are bars or a table, drawn from the pack's own figures")
+    if "issued packs only" not in c.get("from", "") or "staff" in c.get("set", []):
+        out.append("charts read issued packs only and staff never set a layout")
+    if "staff" in sc.get("to_roles", []) or "staff" in sc.get("set", []) or set(sc.get("to_roles", [])) - set(p["read_issued"]):
+        out.append("a schedule sends only to people who may read issued packs, never staff")
+    if not (1 <= sc.get("day_min", 0) <= sc.get("day_max", 0) <= 28):
+        out.append("a schedule's day is 1 to 28, so every month has it")
+    if sc.get("device_writes") != ["queued"] or "queued" in sc.get("cloud_writes", []):
+        out.append("the device writes queued only; the cloud writes sent, accepted, confirmed and failed")
+    for w in ("issued packs only", "never a draft", "never the figures themselves", "once per month and person", "nothing is sent"):
+        if w not in r["rule"]:
+            out.append(f"the rule says: {w}")
+
     def floats(x):
         return isinstance(x, float) or (isinstance(x, dict) and any(floats(v) for v in x.values())) or (isinstance(x, list) and any(floats(v) for v in x))
     if floats(r):

@@ -3,8 +3,9 @@
  *  with small groups of people hidden, own measures, typed figures where no service is joined, questions answered from the pack, and
  *  LynkCRM's door to its pipeline, service, health and renewal dashboards. Pages are drawn only here from LynkStat's board engine
  *  (ts/src/boardlive.ts). Words live in web/office (prefix bd_). The host binds data-act (of:bd:...) and data-in (of:bd:...). */
+import { BOARD_PACK } from "./board.generated.js";
 import { LiveBoard, bdBooksDoor, bdCrmDoor, bdHrDoor, bdServiceDoor, bdSuccessDoor, bdMonthOk, BD_METRIC, BD_METRICS, BD_COMPARE } from "./boardlive.js";
-import type { BdFigure, BdMetric, BdPack, BdRow, BdSection, BdState, BdUnit } from "./boardlive.js";
+import type { BdChartKind, BdDelivery, BdFigure, BdMetric, BdPack, BdPoint, BdRow, BdSection, BdState, BdUnit } from "./boardlive.js";
 import { reportFigures } from "./glreport.js";
 import type { LiveBooks } from "./acclive.js";
 import type { LiveDeals } from "./deallive.js";
@@ -28,7 +29,7 @@ export interface BdCtx { t: Tf; money: (minor: number) => string; icon: (id: str
   /** Each service is joined when it is used and holds records; otherwise its figures are typed. */
   books?: () => LiveBooks | null; deals?: () => LiveDeals | null; workforce?: () => LiveWorkforce | null; service?: () => LiveService | null; success?: () => LiveSuccess | null }
 /** LynkStat's three pages and LynkCRM's door. */
-export const BD_PAGES = ["stat_board", "stat_model", "stat_ask", "crm_dashboards"] as const;
+export const BD_PAGES = ["stat_board", "stat_model", "stat_ask", "stat_trends", "stat_delivery", "crm_dashboards"] as const;
 /** The board member of the sample: reads issued packs only. */
 const BD_PEOPLE = [...ACC_PEOPLE.map((p) => ({ id: p.id, role: p.role, name: p.name })), { id: "u-board", role: "board", name: "bd_board_member" }];
 /** Words that already exist elsewhere in LynkOmni with the same meaning are reused, never written twice. */
@@ -39,7 +40,13 @@ const BD_SAME: Record<string, string> = {
   bd_col_by: "ct_col_by",
   bd_col_compare: "gl_f_compare",
   bd_col_currency: "gl_f_currency",
+  bd_active: "rv_st_active",
   bd_col_day: "sc_f_day",
+  bd_col_day_of_month: "gl_f_day",
+  bd_ds_accepted: "bu_run_accepted",
+  bd_ds_confirmed: "bu_run_confirmed",
+  bd_ds_failed: "bu_run_failed",
+  bd_ds_sent: "bu_run_sent",
   bd_col_diff: "of_col_difference",
   bd_col_evidence: "acl_f_evidence",
   bd_col_formula: "of_formula",
@@ -83,6 +90,8 @@ const BD_SAME: Record<string, string> = {
   bd_src_lynkacc: "c3_src_lynkacc",
   bd_src_typed: "gl_src_typed",
   bd_st_approved: "so_q_approved",
+  bd_stop: "ag_stop",
+  bd_stopped: "ag_state_stopped",
   bd_st_draft: "gl_st_draft",
   bd_st_in_review: "of_state_awaiting_approval",
   bd_submit: "of_send_for_approval",
@@ -96,8 +105,12 @@ const brdEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").re
 const bdIso = (x: string): string => `\u2066${x}\u2069`;
 const bdPct = (bp: number): string => `${(bp / 100).toFixed(bp % 100 ? 2 : 0)}%`;
 const BD_STATE_CHIP: Record<BdState, Chip> = { draft: "queued", in_review: "sent", approved: "accepted", issued: "confirmed" };
-/** The sample's typed figures for two months (invented): September issued, October waiting for approval. */
+/** The sample's typed figures for four months (invented): July to September issued, October waiting for approval. */
 const BD_SAMPLE: Record<string, Partial<Record<BdMetric, number>>> = {
+  "2026-07": { pipeline_open: 74_000_000, pipeline_weighted: 27_800_000, deals_open: 12, revenue: 37_200_000, cost_of_sales: 15_300_000, gross_margin: 21_900_000, gross_margin_bp: 5887,
+    operating_expenses: 11_900_000, net_profit: 10_000_000, cash: 88_400_000, cash_change: 2_600_000, headcount: 35, cases_open: 27, first_reply_met_bp: 8890, accounts_at_risk: 4, renewals_due: 15_500_000, renewals_at_risk: 2_900_000 },
+  "2026-08": { pipeline_open: 78_500_000, pipeline_weighted: 29_900_000, deals_open: 13, revenue: 38_600_000, cost_of_sales: 15_800_000, gross_margin: 22_800_000, gross_margin_bp: 5907,
+    operating_expenses: 12_100_000, net_profit: 10_700_000, cash: 91_900_000, cash_change: 3_500_000, headcount: 36, cases_open: 25, first_reply_met_bp: 9010, accounts_at_risk: 3, renewals_due: 16_800_000, renewals_at_risk: 2_600_000 },
   "2026-09": { pipeline_open: 82_000_000, pipeline_weighted: 31_500_000, deals_open: 14, revenue: 41_000_000, cost_of_sales: 16_400_000, gross_margin: 24_600_000, gross_margin_bp: 6000,
     operating_expenses: 12_300_000, net_profit: 12_300_000, cash: 96_000_000, cash_change: 4_100_000, headcount: 38, cases_open: 23, first_reply_met_bp: 9120, accounts_at_risk: 3, renewals_due: 18_000_000, renewals_at_risk: 2_400_000 },
   "2026-10": { pipeline_open: 91_500_000, pipeline_weighted: 35_200_000, deals_open: 16, revenue: 45_000_000, cost_of_sales: 17_100_000, gross_margin: 27_900_000, gross_margin_bp: 6200,
@@ -109,6 +122,8 @@ export class BdView {
   who = "u-jean"; note: { ok: boolean; text: string } | null = null; sampleOn = false;
   f: Record<string, string> = {}; probs: Record<string, (string | null)[]> = {}; open = ""; again: ReturnType<LiveBoard["reproduce"]> | null = null; answer: ReturnType<LiveBoard["ask"]> | null = null;
   private grids: Record<string, DataGrid> = {};
+  /** The people ticked for a new schedule. */
+  private to = new Set<string>();
   private E: LiveBoard | null = null;
   constructor(private c: BdCtx) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(BD_SAME[k] ?? k, v);
@@ -181,6 +196,14 @@ export class BdView {
     const old = this.grids["bdg_typed"]; if (old) fresh.rows = old.rows;
     this.grids["bdg_typed"] = fresh; return fresh;
   }
+  /** The layout being made: several figures at once, each as bars or a table, in the order typed. */
+  private layoutGrid(): DataGrid {
+    const fresh = new DataGrid("bdg_layout", [
+      { key: "metric", label: "bd_col_figure", kind: "choice", options: BD_METRICS.map((m) => [m, this.t(`bd_m_${m}`)] as [string, string]) },
+      { key: "kind", label: "bd_col_chart", kind: "choice", options: (BOARD_PACK.charts.kinds as readonly BdChartKind[]).map((k) => [k, this.t(`bd_kind_${k}`)] as [string, string]) }], 3);
+    const old = this.grids["bdg_layout"]; if (old) fresh.rows = old.rows;
+    this.grids["bdg_layout"] = fresh; return fresh;
+  }
   private empty(page: string): string {
     return `${this.top(page)}<div class="of-empty"><p>${brdEsc(this.t("bd_no_pack"))}</p><p class="note">${brdEsc(this.t("bd_first"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}${page !== "stat_board" && this.boss() ? this.btn("go:stat_board", "of_page_stat_board") : ""}</div></div>`;
   }
@@ -193,6 +216,8 @@ export class BdView {
       case "stat_board": return this.boardPage();
       case "stat_model": return this.modelPage();
       case "stat_ask": return this.askPage();
+      case "stat_trends": return this.trendsPage();
+      case "stat_delivery": return this.deliveryPage();
       case "crm_dashboards": return this.crmPage();
       default: return "";
     }
@@ -263,6 +288,45 @@ export class BdView {
     }
     return `${this.top("stat_ask")}${this.section("bd_ask_title", `<div class="acl-form">${pick}${this.field("bdQ", "q", "bd_col_question", "bd_hint_question")}</div><div class="acl-acts">${this.btn("ask", "bd_ask", "primary")}</div>${out}`, "bd_ask_rule")}`;
   }
+  /** Each figure of a layout (or every figure of the pack) over the months of issued packs: bars whose length is the size of the
+   *  value against the largest in the row, with the value written beside it, or a table with the change month to month. */
+  private trendsPage(): string {
+    const X = this.X, cur = this.currency();
+    if (this.role() === "staff") return `${this.top("stat_trends")}${this.none("bd_staff_never")}`;
+    const lay = X.layouts.find((l) => l.name === this.f["layout"]);
+    const items: { metric: BdMetric; kind: BdChartKind }[] = lay ? lay.items : BD_METRICS.map((m) => ({ metric: m, kind: "bars" as BdChartKind }));
+    const pick = `<div class="acl-form">${this.select("bdLayout", "layout", "bd_layout", [["", this.t("bd_every_figure")] as [string, string], ...X.layouts.map((l) => [l.name, l.name] as [string, string])], "")}${this.field("bdCurT", "cur", "bd_col_currency", "pl_hint_currency")}</div>`;
+    const charts = items.map((it) => { const pts = this.trendOf(it.metric, cur); return this.section(`bd_m_${it.metric}`, pts.length ? (it.kind === "table" ? this.trendTable(it.metric, pts) : this.trendBars(it.metric, pts)) : this.none("bd_no_trend")); }).join("");
+    const save = this.boss() ? this.section("bd_save_layout", `${this.layoutGrid().html(this.t, brdEsc, "of:bd:lgrid", this.probs["bdg_layout"] ?? [])}<div class="acl-form">${this.field("bdLName", "lname", "bd_col_name", "bd_hint_layout")}</div><div class="acl-acts">${this.btn("layout", "bd_save_layout", "primary")}${lay ? this.btn(`unlayout:${lay.name}`, "bd_remove") : ""}</div>`, "bd_layout_rule") : "";
+    const out = X.packs.some((p) => p.state === "issued") ? outputsHtml((k) => this.t(k), brdEsc, "of:bd:tout") : "";
+    const start = !X.packs.length ? `<div class="acl-acts">${this.btn("sample", "wf_load_sample")}</div>` : "";
+    return `${this.top("stat_trends")}${pick}${out}${start}${charts}${save}`;
+  }
+  private trendBars(metric: BdMetric, pts: readonly BdPoint[]): string {
+    const u = BD_METRIC[metric].unit, top = Math.max(1, ...pts.map((p) => Math.abs(p.value ?? 0)));
+    return `<ul class="bd-bars" role="list">${pts.map((p) => { const v = p.value ?? 0, w = p.value === null ? 0 : Math.max(1, Math.round(Math.abs(v) * 100 / top));
+      const marks = [p.typed ? this.t("bd_typed") : "", p.estimate ? this.t("bd_estimate") : ""].filter(Boolean).join(" · ");
+      return `<li class="bd-bar${v < 0 ? " neg" : ""}"><span class="bd-l"><bdi>${brdEsc(p.period)}</bdi></span><span class="bd-track" aria-hidden="true"><span class="bd-fill" style="inline-size:${w}%"></span></span><span class="bd-v">${this.val(p.value, u)}${marks ? `<span class="note"> · ${brdEsc(marks)}</span>` : ""}</span></li>`; }).join("")}</ul>`;
+  }
+  private trendTable(metric: BdMetric, pts: readonly BdPoint[]): string {
+    const u = BD_METRIC[metric].unit;
+    return this.table(["bd_col_month", "bd_col_value", "bd_col_diff", ""], pts.map((p, i) => { const prev = i ? pts[i - 1]!.value : null;
+      return [`<bdi>${brdEsc(p.period)}</bdi>`, this.val(p.value, u), p.value !== null && prev !== null ? this.signed(p.value - prev, u) : "—", brdEsc([p.typed ? this.t("bd_typed") : "", p.estimate ? this.t("bd_estimate") : ""].filter(Boolean).join(" · "))]; }), [1, 2]);
+  }
+  /** Schedules that send the board a link to last month's issued pack on their day, and what each sent. */
+  private deliveryPage(): string {
+    const X = this.X;
+    if (!this.boss()) return `${this.top("stat_delivery")}${this.none(this.role() === "staff" ? "bd_staff_never" : "bd_schedule_boss")}`;
+    const may = BD_PEOPLE.filter((p) => (BOARD_PACK.schedule.to_roles as readonly string[]).includes(p.role));
+    const ticks = `<ul class="rows">${may.map((p) => `<li><label class="of-check"><input type="checkbox" data-act="of:bd:to:${p.id}"${this.to.has(p.id) ? " checked" : ""}><span>${brdEsc(p.role === "owner" ? this.person(p.id) : `${this.person(p.id)} · ${this.t(p.role === "board" ? "bd_role_board" : `of_role_${p.role}`)}`)}</span></label></li>`).join("")}</ul>`;
+    const add = this.section("bd_add_schedule", `<div class="acl-form">${this.field("bdDay", "day", "bd_col_day_of_month", "bd_hint_day", "numeric")}${this.field("bdCurS", "cur", "bd_col_currency", "pl_hint_currency")}</div><p class="note">${brdEsc(this.t("bd_col_recipients"))}</p>${ticks}<div class="acl-acts">${this.btn("schedule", "bd_add_schedule", "primary")}</div>`, "bd_schedule_rule");
+    const list = X.schedules.length ? this.table(["bd_col_day_of_month", "bd_col_currency", "bd_col_recipients", "bd_col_by", "bd_col_state", ""], X.schedules.map((x) => [String(x.day), `<bdi>${brdEsc(x.currency)}</bdi>`, brdEsc(x.to.map((id) => this.person(id)).join(", ")), brdEsc(this.person(x.by)),
+      `${this.c.chip(x.active ? "confirmed" : "failed")} ${brdEsc(this.t(x.active ? "bd_active" : "bd_stopped"))}`, x.active ? this.acts([this.btn(`stop:${x.id}`, "bd_stop", "link")]) : ""])) : this.none("bd_no_schedules");
+    const sent = X.deliveries.length ? this.table(["bd_col_month", "bd_col_who", "bd_col_state", ""], X.deliveries.slice(-20).reverse().map((d: BdDelivery) => [`<bdi>${brdEsc(d.period)}</bdi>`, brdEsc(this.person(d.to)),
+      d.state === "waiting" ? `${this.c.chip("failed")} ${brdEsc(this.t("bd_waiting_note"))}` : `${this.c.chip(d.state)} ${brdEsc(this.t(`bd_ds_${d.state}`))}`,
+      d.pack ? this.acts([this.btn(`go:stat_board`, "bd_open", "link")]) : ""])) : this.none("bd_no_deliveries");
+    return `${this.top("stat_delivery")}${add}${this.section("bd_schedules", list)}${this.section("bd_deliveries", `${sent}<div class="acl-acts">${this.btn("run", "bd_run_schedules")}</div>`, "bd_deliveries_rule")}`;
+  }
   private crmPage(): string {
     const X = this.X, packs = X.visible(this.who).filter((p) => p.sections.some((s) => CRM_SECTIONS.includes(s)));
     const p = packs.filter((x) => x.state === "issued").at(-1) ?? packs.at(-1);
@@ -285,22 +349,25 @@ export class BdView {
   }
 
   // ---- the sample ------------------------------------------------------------------------------------------------------------------
-  /** Two months typed for every figure no service gives (invented), two measures, September issued, October waiting for approval. */
+  /** Four months typed for every figure no service gives (invented), two measures, July to September issued, October waiting for approval. */
   loadSample(): void {
     const X = this.X, J = "u-jean", O = "u-owner", ev = this.t("bd_s_evidence");
     for (const [month, figs] of Object.entries(BD_SAMPLE)) for (const [m, v] of Object.entries(figs)) if (!X.doors[BD_METRIC[m as BdMetric].source]) X.typeFigure({ metric: m, period: month, value: v, evidence: ev }, J);
     if (!X.measures.length) { X.addMeasure({ name: this.t("bd_s_per_head"), formula: "revenue / headcount", unit: "money" }, J); X.addMeasure({ name: this.t("bd_s_cover"), formula: "pipeline_weighted * 10000 / renewals_due", unit: "bp" }, J); }
     const cur = this.currency();
-    const sep = X.prepare({ period: "2026-09", compare: "previous_period", currency: cur }, J);
-    if (sep.id) { X.submit(sep.id, J); X.approve(sep.id, O); X.issue(sep.id, O); }
+    for (const month of ["2026-07", "2026-08", "2026-09"]) { const r = X.prepare({ period: month, compare: "previous_period", currency: cur }, J); if (r.id) { X.submit(r.id, J); X.approve(r.id, O); X.issue(r.id, O); } }
     const oct = X.prepare({ period: "2026-10", compare: "previous_period", currency: cur }, J);
     if (oct.id) { X.submit(oct.id, J); this.open = oct.id; }
+    if (!X.layouts.length) X.saveLayout({ name: this.t("bd_s_layout"), items: [{ metric: "revenue", kind: "bars" }, { metric: "net_profit", kind: "bars" }, { metric: "cash", kind: "table" }, { metric: "headcount", kind: "table" }] }, O);
+    if (!X.schedules.length) X.setSchedule({ day: 5, currency: cur, to: ["u-board"] }, O);
     this.who = O; this.sampleOn = true;
   }
 
   reset(): void { this.note = null; }
   /** Every look at a pack is logged once for each person and pack while the page is open (refusals included). */
   private seen = new Set<string>();
+  /** A figure's months; the look is logged once for each person, figure and currency while the page is open. */
+  private trendOf(m: BdMetric, cur: string): BdPoint[] { const k = `${this.who}|trend|${m}|${cur}`, first = !this.seen.has(k); this.seen.add(k); return this.X.trend(m, this.who, cur, undefined, first); }
   private looked(id: string): void { const k = `${this.who}|${id}`; if (!this.seen.has(k)) { this.seen.add(k); this.X.view(id, this.who); } }
 
   // ---- buttons and typing ---------------------------------------------------------------------------------------------------------------
@@ -321,14 +388,39 @@ export class BdView {
     if (!rows.length) { this.note = { ok: false, text: this.t("bd_why_value") }; return; }
     this.note = { ok: true, text: this.t("bd_ok_typed", { n }) };
   }
+  /** Saves the layout table: every row checked; the layout is saved only when every row is good, else each problem shows on its row. */
+  private saveLayoutRows(): void {
+    const g = this.layoutGrid(), rows = g.filled() as GridRow[], probs: (string | null)[] = [], seen = new Set<string>();
+    for (const r of rows) { const m = r["metric"] ?? "", why = !(BD_METRICS as string[]).includes(m) ? "bd_why_metric" : seen.has(m) ? "bd_why_layout_twice" : null; seen.add(m); probs.push(why); }
+    if (!rows.length || probs.some(Boolean)) { this.probs["bdg_layout"] = probs; this.note = { ok: false, text: this.t(rows.length ? "bd_why_layout_items" : "bd_why_layout_items") }; return; }
+    const r = this.X.saveLayout({ name: this.f["lname"] ?? "", items: rows.map((x) => ({ metric: x["metric"] ?? "", kind: x["kind"] || "bars" })) }, this.who);
+    if (this.said(r, "bd_ok_layout")) { this.probs["bdg_layout"] = []; delete this.grids["bdg_layout"]; this.f["layout"] = r.id!; this.f["lname"] = ""; }
+  }
+  /** The charts as a file: one table per figure, from the same points the page draws. */
+  trendsDoc(): OutDoc {
+    const root = typeof document !== "undefined" ? document.documentElement : null, X = this.X, cur = this.currency();
+    const lay = X.layouts.find((l) => l.name === this.f["layout"]), metrics = lay ? lay.items.map((i) => i.metric) : BD_METRICS;
+    const sections = metrics.map((m) => { const u = BD_METRIC[m].unit, pts = this.trendOf(m, cur);
+      return { heading: this.t(`bd_m_${m}`), table: { head: [this.t("bd_col_month"), this.t("bd_col_value"), ""], num: [1], rows: pts.map((p) => [p.period, p.value !== null && u === "money" ? { text: this.fmt(p.value, u), minor: p.value, decimals: 2 } as DocCell : this.fmt(p.value, u), [p.typed ? this.t("bd_typed") : "", p.estimate ? this.t("bd_estimate") : ""].filter(Boolean).join(" · ")]) } }; });
+    const title = this.t("of_page_stat_trends");
+    return { title, about: [lay ? lay.name : this.t("bd_every_figure"), cur, this.t("of_out_made", { date: this.c.today })], sections, lang: root?.lang || "en", dir: root?.dir === "rtl" ? "rtl" : "ltr", file: `${title} ${this.c.today}` };
+  }
   act(a: string): boolean {
     if (!a.startsWith("of:bd:")) return false;
     const parts = a.split(":"), k = parts[2] ?? "", v = parts.slice(3).join(":"), X = this.X, who = this.who, f = this.f;
-    if (k !== "grid") this.note = null;
+    if (k !== "grid" && k !== "lgrid" && k !== "to") this.note = null;
     if (k === "sample") this.loadSample();
     else if (k === "go") this.jump = v;
     else if (k === "grid") { const n = this.grid().act(v); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; }
     else if (k === "type") this.typeRows();
+    else if (k === "lgrid") { const n = this.layoutGrid().act(v); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; }
+    else if (k === "layout") this.saveLayoutRows();
+    else if (k === "unlayout") { if (this.said(X.removeLayout(v, who), "bd_ok_removed")) f["layout"] = ""; }
+    else if (k === "to") { if (this.to.has(v)) this.to.delete(v); else this.to.add(v); }
+    else if (k === "schedule") { const day = /^\d{1,2}$/.test((f["day"] ?? "").trim()) ? Number(f["day"]) : -1; if (this.said(X.setSchedule({ day, currency: this.currency(), to: [...this.to] }, who), "bd_ok_schedule")) { f["day"] = ""; this.to.clear(); } }
+    else if (k === "stop") this.said(X.stopSchedule(v, who), "bd_ok_stopped");
+    else if (k === "run") { const r = X.runSchedules(this.c.today), n = r.filter((d) => d.state === "queued").length; this.note = n || !r.length ? { ok: true, text: this.t("bd_ok_run", { n }) } : { ok: false, text: this.t("bd_waiting_note") }; }
+    else if (k === "tout") { const kind = v as OutputKind; if ((OUTPUT_KINDS as readonly string[]).includes(kind)) deliverOutput(this.trendsDoc(), kind); }
     else if (k === "prepare") {
       const r = X.prepare({ period: (f["month"] ?? "").trim() || this.lastMonth(), compare: f["cmp"] ?? BD_COMPARE[0]!, currency: this.currency() }, who);
       if (this.said(r, "bd_ok_prepared")) { this.open = r.id!; this.again = null; f["month"] = ""; }
@@ -352,6 +444,7 @@ export class BdView {
     if (rest === "who") { this.who = value; this.note = null; this.answer = null; this.again = null; if (this.open) this.looked(this.open); }
     else if (rest.startsWith("f:")) this.f[rest.slice(2)] = value;
     else if (rest.startsWith("grid:")) this.grid().input(rest.slice(5), value);
+    else if (rest.startsWith("lgrid:")) this.layoutGrid().input(rest.slice(6), value);
     return true;
   }
 }

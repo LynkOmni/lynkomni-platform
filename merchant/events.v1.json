@@ -597,6 +597,17 @@
     "stage"
    ],
    "note": "A staff document (work permit, licence, certificate, contract) reaches a reminder step before it ends, or has ended. LynkHR, SIX SERVICES UPDATE 69.3, build section 4B."
+  },
+  "BoardPackScheduled": {
+   "written_by": "cloud",
+   "payload": [
+    "schedule",
+    "period",
+    "pack",
+    "recipients",
+    "outcome"
+   ],
+   "note": "A board pack schedule came due: the issued pack's link was queued for each recipient (outcome sent), or no pack was issued (outcome waiting). Never the figures."
   }
  }
 }
