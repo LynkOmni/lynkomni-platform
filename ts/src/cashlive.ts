@@ -6,7 +6,7 @@
  *  the other recurring journals that move a bank account and manual lines typed with a reason. Every line traces to its source;
  *  nothing is made up. Scenarios change only their own copy and never write to the books. Snapshots are kept with a fingerprint and
  *  compared later with what the bank accounts actually did. LynkAcc's books are handed in and read only; LynkHR's payroll is a door
- *  (cfPayrollFrom). Money is whole minor units in each account's own currency; days are YYYY-MM-DD. */
+ *  (cfPayrollFrom) and the treasury another (tsForecastFrom). Money is whole minor units in each account's own currency; days are YYYY-MM-DD. */
 import { TREASURY } from "./treasury.generated.js";
 import { mulDiv, dayNumber, fromDayNumber } from "./books.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
@@ -61,6 +61,8 @@ export class LiveCash {
   manual: CfManual[] = []; scenarios: CfScenario[] = []; minimum: Record<string, number> = {}; snapshots: CfSnapshot[] = [];
   log: { n: number; at: string; who: string; what: string; ok: boolean }[] = [];
   payroll: CfPayrollDoor | null = null;
+  /** LynkAcc's treasury (ts/src/trslive.ts tsForecastFrom), handed in: interest, coupons, repayments and forward settlements. */
+  treasury: { due(from: string, to: string): { ref: string; day: string; currency: string; amount: number; label: string }[] } | null = null;
   private seq = 0;
   constructor(public books: LiveBooks, public people: readonly { id: string; role: string }[], public now: () => string = () => new Date().toISOString().slice(0, 19) + "Z") {}
   private role(who: string): string { return this.people.find((p) => p.id === who)?.role ?? ""; }
@@ -127,6 +129,7 @@ export class LiveCash {
         push({ kind: payroll ? "payroll" : "recurring", currency: this.base, day: d, amount: n, trace: { type: "journal_template", ref }, label: template.name });
       }
     }
+    if (this.treasury) for (const t of this.treasury.due(day, end)) push({ kind: "treasury", currency: t.currency, day: t.day, amount: t.amount, trace: { type: "instrument", ref: t.ref }, label: t.label });
     for (const m of this.manual) if (m.week >= 1 && m.week <= CF_WEEKS) push({ kind: "manual", currency: m.currency, day: plusDays(day, (m.week - 1) * 7), amount: m.amount, trace: { type: "manual", ref: m.id }, label: m.reason });
     return { lines: out, held, unpriced };
   }

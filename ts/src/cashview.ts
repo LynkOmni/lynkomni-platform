@@ -22,6 +22,8 @@ type Tf = (k: string, v?: Record<string, string | number>) => string;
 type Chip = "queued" | "sent" | "accepted" | "confirmed" | "failed";
 export interface CfCtx { t: Tf; money: (minor: number) => string; icon: (id: string) => string; today: string; chip: (s: Chip) => string;
   books: () => LiveBooks;
+  /** LynkAcc's treasury flows (ts/src/trslive.ts tsForecastFrom), when the treasury holds instruments. */
+  treasury?: () => LiveCash["treasury"];
   /** LynkHR's payroll runs, when LynkHR is used: the forecast takes payroll from them instead of recurring salary journals. */
   payroll?: () => { runs: readonly { id: string; period: string; state: string; total: { net: number; tax: number; social: number; benefits: number } }[] } | null }
 /** LynkAcc's two pages and LynkStat's door. */
@@ -98,6 +100,7 @@ export class CfView {
     if (!this.E || this.Eb !== b) { this.E = new LiveCash(b, CF_PEOPLE, () => `${this.c.today}T09:00:00Z`); this.Eb = b; }
     const pay = this.c.payroll?.();
     this.E.payroll = pay?.runs.length ? cfPayrollFrom(pay, b.gl.entity.currency) : null;
+    this.E.treasury = this.c.treasury?.() ?? null;
     return this.E;
   }
   private role(id = this.who): string { return CF_PEOPLE.find((p) => p.id === id)?.role ?? ""; }
