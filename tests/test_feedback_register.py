@@ -47,7 +47,7 @@ class FeedbackRegister(unittest.TestCase):
         words = {**OFFICE, **WORK}
         text = open(os.path.join(SRC, "feedview.ts"), encoding="utf-8").read()
         used = set(re.findall(r'"((?:fb|of|acl|sd|wf)_[a-z0-9_]+)"', text))
-        missing = sorted(k for k in used if k not in words and k not in ("fb_programme", "fb_surveys", "fb_results", "fb_loop"))   # page ids, not words
+        missing = sorted(k for k in used if k not in words and k not in ("fb_programme", "fb_surveys", "fb_results", "fb_loop", "fb_drivers", "fb_topics", "fb_plans"))   # page ids, not words
         self.assertEqual(missing, [])
         for prefix, values in (("fb_role_", REG["roles"]), ("fb_reason_", REG["survey"]["reasons"]), ("fb_outcome_", REG["loop"]["outcomes"]), ("fb_loop_", REG["loop"]["states"]),
                                ("fb_state_", REG["survey"]["states"]), ("fb_key_", REG["survey"]["keys"]), ("fb_kind_", REG["units"]["kinds"]), ("fb_kindsv_", REG["kinds"])):
@@ -55,6 +55,39 @@ class FeedbackRegister(unittest.TestCase):
                 self.assertIn(prefix + v, OFFICE)
         for m in ("nps", "csat", "ces"):
             self.assertIn("fb_metric_" + m, OFFICE)
-        for p in ("fb_programme", "fb_surveys", "fb_results", "fb_loop", "crm_feedback"):
+        for prefix, values in (("fb_pstate_", REG["plans"]["states"]), ("fb_astate_", REG["plans"]["action_states"]), ("fb_focus_", REG["plans"]["focus"]),
+                               ("fb_q_", REG["drivers"]["quadrants"])):
+            for v in values:
+                self.assertIn(prefix + v, OFFICE)
+        for p in ("fb_programme", "fb_surveys", "fb_results", "fb_loop", "fb_drivers", "fb_topics", "fb_plans", "crm_feedback"):
             self.assertIn("of_page_" + p, OFFICE)
             self.assertIn("fb_rule_" + p, OFFICE)
+
+
+class FeedbackCatchUp(unittest.TestCase):
+    """Catch-up 4 (v0.212.0, Johnny's SRV-02 to SRV-19): attributes, key drivers, topics in comments and action plans."""
+
+    def test_rules_are_written_down(self):
+        self.assertEqual((REG["attributes"]["min"], REG["attributes"]["max"]), (1, 5))
+        self.assertEqual(REG["drivers"]["quadrants"], ["fix_first", "keep", "watch", "less_urgent"])
+        self.assertEqual(REG["topics"]["max_topics"], 50)
+        self.assertIn("Han", REG["topics"]["no_space_scripts"])
+        self.assertIn("owner", REG["plans"]["makers"])
+        for words in ("never guessed from", "someone other than", "a view, never proof"):
+            self.assertIn(words, REG["rule"])
+
+    def test_pages_are_registered(self):
+        pages = open(os.path.join(SRC, "officepages.ts"), encoding="utf-8").read()
+        app = json.load(open(os.path.join(ROOT, "catalog", "business-app.v1.json"), encoding="utf-8"))
+        text = json.dumps(app)
+        for p in ("fb_drivers", "fb_topics", "fb_plans"):
+            self.assertIn('"' + p + '"', pages)
+            self.assertIn(p, text)
+
+    def test_johnny_tasks_are_recorded(self):
+        req = json.load(open(os.path.join(ROOT, "catalog", "requirements.v1.json"), encoding="utf-8"))
+        tasks = {t["id"]: t for t in req["tasks"]}
+        for n in range(2, 20):
+            t = tasks["SRV-%02d" % n]
+            self.assertEqual(t["status"], "passed")
+            self.assertIn("johnny_srv_more", t["report"])

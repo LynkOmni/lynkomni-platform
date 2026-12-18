@@ -5,7 +5,9 @@
  *  first could be worked out by subtraction). Every unhappy answer from a customer who agreed to be contacted gets a follow-up
  *  with an owner and a due day; LynkCRM's service desk is a door handed in (fbCasesFor), never brought in as running code, and
  *  without it LynkSurvey keeps the follow-up itself. Scores are whole numbers; results are fbTenths, rounded once, half away from
- *  zero; days are ISO dates. */
+ *  zero; days are ISO dates. Catch-up 4 (Johnny's SRV-02 to SRV-19) adds attributes rated beside the score and their key drivers,
+ *  topics found in comments by the business's own words (a comment's feeling only from its score), customers who may leave (an
+ *  estimate on the business's own rules, never an accusation) and action plans for units, approved by someone else. */
 import { FEEDBACK } from "./feedback.generated.js";
 import { dayNumber, fromDayNumber } from "./books.js";
 import type { LiveService } from "./servicelive.js";
@@ -25,13 +27,29 @@ export interface FbUnit { id: string; name: string; parent: string | null; kind:
 export interface FbPerson { id: string; name: string; role: FbRole; unit: string }
 /** A customer the programme may ask: only a reference (the person's details stay in LynkCRM or the vault), their branch and language. */
 export interface FbContact { id: string; unit: string; lang: string; optOut: boolean; asked: string[] }
+/** A question's key: one of the survey's fixed questions, or an attribute the customer rates (attr:<id>). */
+export type FbTextKey = FbKey | `attr:${string}`;
 export interface FbSurvey {
-  id: string; name: string; kind: FbKind; metric: FbMetric; languages: string[]; texts: Record<string, Partial<Record<FbKey, string>>>; anonymous: boolean;
-  state: (typeof FDB.survey.states)[number]; builtBy: string; approvedBy: string | null; created: string;
+  id: string; name: string; kind: FbKind; metric: FbMetric; languages: string[]; texts: Record<string, Partial<Record<FbTextKey, string>>>; anonymous: boolean;
+  state: (typeof FDB.survey.states)[number]; builtBy: string; approvedBy: string | null; created: string; attrs: string[];
 }
 export interface FbInvite { id: string; survey: string; contact: string; lang: string; day: string; answered: boolean }
 /** An answer. contact is null on an anonymous survey: the answer carries nobody. */
-export interface FbAnswer { id: string; survey: string; unit: string; lang: string; score: number; reason: FbReason | null; comment: string; day: string; contact: string | null; contactOk: boolean }
+export interface FbAnswer { id: string; survey: string; unit: string; lang: string; score: number; reason: FbReason | null; comment: string; day: string; contact: string | null; contactOk: boolean; ratings: Record<string, number> }
+export type FbSentiment = (typeof FDB.topics.sentiment)[number];
+export type FbQuadrant = (typeof FDB.drivers.quadrants)[number];
+/** A topic: its name and its words in each language (the key "*" holds words for every language, such as names). */
+export interface FbTopic { id: string; name: string; words: Record<string, string[]>; by: string; day: string }
+export interface FbTopicRow { topic: string; name: string; n: number | null; value: number | null; margin: number | null; hidden: boolean; sentiment: Record<FbSentiment, number> | null; comments: string[] }
+export interface FbDriver { attr: string; rated: number | null; nHigh: number | null; nLow: number | null; impact: number | null; performance: number | null; quadrant: FbQuadrant | null }
+export interface FbRisk { contact: string; unit: string; day: string; score: number; previous: number | null; why: "drop" | "open_follow_up" }
+export type FbPlanState = (typeof FDB.plans.states)[number];
+export interface FbAction { id: string; text: string; owner: string; due: string; state: (typeof FDB.plans.action_states)[number]; doneDay: string | null; reason: string }
+export interface FbPlan {
+  id: string; unit: string; surveys: string[]; focus: { kind: (typeof FDB.plans.focus)[number]; id: string }; title: string; target: number; state: FbPlanState; by: string; approvedBy: string | null;
+  start: string | null; baseline: { n: number; value: number | null; margin: number | null } | null; actions: FbAction[]; reason: string; closedDay: string | null;
+  after: { n: number; value: number | null; margin: number | null; diff: number | null; changeMargin: number | null; real: boolean } | null;
+}
 export interface FbFollow {
   id: string; answer: string; survey: string; unit: string; contact: string; owner: string; opened: string; due: string; state: FbLoopState; priority: "high" | "normal";
   caseId: string | null; caseRef: string; caseWhy: string | null; attempts: { day: string; by: string; note: string }[]; outcome: FbOutcome | null; note: string; told: boolean;
@@ -69,6 +87,22 @@ export function fbCasesFor(service: LiveService, o: { category: Partial<Record<F
 }
 
 const FB_MIN = FDB.anonymity.min_group;
+/** Text as compared for topics: the same letters however they were typed, in one case. */
+const fbNorm = (x: string): string => x.normalize("NFKC").toLowerCase();
+/** Scripts written without spaces between words: a word in them is found anywhere in a comment. */
+const FB_NO_SPACE = new RegExp(`[${FDB.topics.no_space_scripts.map((x) => `\\p{Script=${x}}`).join("")}]`, "u");
+/** Whether a comment mentions any of the words: a word in a script written without spaces (or a phrase) anywhere in it, any other
+ *  word as a whole word (a word ending in * matches any word that starts with it). */
+export function fbMentions(comment: string, words: readonly string[]): boolean {
+  const text = fbNorm(comment);
+  const tokens: string[] = text.match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
+  return words.some((w0) => {
+    const w = fbNorm(w0.trim()); if (!w) return false;
+    const stem = w.endsWith("*") ? w.slice(0, -1) : null;
+    if (FB_NO_SPACE.test(w) || /\s/.test(w)) return text.includes(stem ?? w);
+    return stem !== null ? tokens.some((t) => t.startsWith(stem)) : tokens.includes(w);
+  });
+}
 /** Whole-number division rounded half away from zero (the one rounding of every result). */
 export function fbHalfAway(num: number, den: number): number { const s = num < 0 ? -1 : 1; return s * Math.floor((2 * Math.abs(num) + den) / (2 * den)); }
 const fbZ = FDB.confidence.z_thousandths;   // 1960: z = 1.96
@@ -105,6 +139,8 @@ export class LiveFeedback {
   answers: FbAnswer[] = [];
   follows: FbFollow[] = [];
   log: FbLog[] = [];
+  topics: FbTopic[] = [];
+  plans: FbPlan[] = [];
   private n = 0;
   constructor(public cases: FbCases | null = null) {}
   private id(p: string): string { this.n += 1; return `${p}-${this.n}`; }
@@ -152,26 +188,37 @@ export class LiveFeedback {
     const langs = [...new Set(o.languages)];
     if (!langs.length || langs.length > FDB.survey.max_languages) return { ok: false, why: "languages" };
     const id = this.id("svy");
-    this.surveys.push({ id, name: o.name.trim(), kind: o.kind, metric: o.metric, languages: langs, texts: Object.fromEntries(langs.map((l) => [l, {}])), anonymous: o.anonymous, state: "draft", builtBy: by, approvedBy: null, created: o.day });
+    this.surveys.push({ id, name: o.name.trim(), kind: o.kind, metric: o.metric, languages: langs, texts: Object.fromEntries(langs.map((l) => [l, {}])), anonymous: o.anonymous, state: "draft", builtBy: by, approvedBy: null, created: o.day, attrs: [] });
     return { ok: true, id };
   }
+  /** An attribute the customer rates from 1 to 5 beside the score; its question is written in every language like the others. */
+  addAttribute(by: string, survey: string, attr: string): FbRes {
+    const s = this.survey(survey); if (!s) return { ok: false, why: "survey" };
+    const p = this.person(by); if (!p || !FDB.roles[p.role].builds) return { ok: false, why: "role" };
+    if (s.state !== "draft") return { ok: false, why: "state" };
+    if (!/^[a-z][a-z0-9_]*$/.test(attr) || s.attrs.includes(attr)) return { ok: false, why: "attribute" };
+    if (s.attrs.length >= FDB.attributes.max_per_survey) return { ok: false, why: "attributes_limit" };
+    s.attrs.push(attr); return { ok: true };
+  }
   keysOf(s: FbSurvey): readonly FbKey[] { return s.anonymous ? FDB.survey.anonymous_keys : FDB.survey.keys; }
-  write(by: string, survey: string, lang: string, key: FbKey, text: string): FbRes {
+  /** Every question the survey asks: its fixed questions and one for each attribute. */
+  textKeys(s: FbSurvey): FbTextKey[] { return [...this.keysOf(s), ...s.attrs.map((a) => `attr:${a}` as FbTextKey)]; }
+  write(by: string, survey: string, lang: string, key: FbTextKey, text: string): FbRes {
     const s = this.survey(survey); if (!s) return { ok: false, why: "survey" };
     const p = this.person(by); if (!p || !FDB.roles[p.role].builds) return { ok: false, why: "role" };
     if (s.state !== "draft") return { ok: false, why: "state" };
     if (!s.languages.includes(lang)) return { ok: false, why: "language" };
-    if (!this.keysOf(s).includes(key)) return { ok: false, why: s.anonymous && key === "contact_ok" ? "anonymous" : "key" };
+    if (!this.textKeys(s).includes(key)) return { ok: false, why: s.anonymous && key === "contact_ok" ? "anonymous" : "key" };
     if (!text.trim()) return { ok: false, why: "text" };
     s.texts[lang]![key] = text.trim(); return { ok: true };
   }
   /** What is still to write before launch: each missing text, and each text whose {placeholders} differ from the first language's. */
-  missing(survey: string): { lang: string; key: FbKey; why: "missing" | "placeholders" }[] {
+  missing(survey: string): { lang: string; key: FbTextKey; why: "missing" | "placeholders" }[] {
     const s = this.survey(survey); if (!s) return [];
     const marks = (x: string | undefined): string => (x ?? "").match(/\{[a-z_]+\}/g)?.sort().join(",") ?? "";
     const first = s.texts[s.languages[0]!]!;
-    const out: { lang: string; key: FbKey; why: "missing" | "placeholders" }[] = [];
-    for (const l of s.languages) for (const k of this.keysOf(s)) {
+    const out: { lang: string; key: FbTextKey; why: "missing" | "placeholders" }[] = [];
+    for (const l of s.languages) for (const k of this.textKeys(s)) {
       const t = s.texts[l]?.[k];
       if (!t) out.push({ lang: l, key: k, why: "missing" });
       else if (first[k] && marks(t) !== marks(first[k])) out.push({ lang: l, key: k, why: "placeholders" });
@@ -232,14 +279,14 @@ export class LiveFeedback {
     return { ok: true, sent, skipped };
   }
   /** The questions as the customer sees them, in their language; an anonymous survey never asks to contact them. */
-  questions(invite: string): Partial<Record<FbKey, string>> | null {
+  questions(invite: string): Partial<Record<FbTextKey, string>> | null {
     const v = this.invites.find((i) => i.id === invite); const s = v && this.survey(v.survey);
     return v && s ? { ...s.texts[v.lang] } : null;
   }
 
   // ---- answers ------------------------------------------------------------------------------------------------------------------
   /** An answer from an invitation, or from an open link at a branch. On an anonymous survey it carries nobody. */
-  answer(from: { invite: string } | { survey: string; unit: string; lang: string }, a: { score: number; reason?: FbReason | null; comment?: string; contactOk?: boolean }, day: string): FbRes {
+  answer(from: { invite: string } | { survey: string; unit: string; lang: string }, a: { score: number; reason?: FbReason | null; comment?: string; contactOk?: boolean; ratings?: Record<string, number> }, day: string): FbRes {
     const inv = "invite" in from ? this.invites.find((i) => i.id === from.invite) : undefined;
     if ("invite" in from && !inv) return { ok: false, why: "invite" };
     if (inv?.answered) return { ok: false, why: "answered" };
@@ -251,12 +298,14 @@ export class LiveFeedback {
     const m = FDB.metrics[s.metric];
     if (!Number.isInteger(a.score) || a.score < m.min || a.score > m.max) return { ok: false, why: "score" };
     if (a.reason && !(FDB.survey.reasons as readonly string[]).includes(a.reason)) return { ok: false, why: "reason" };
+    const AT = FDB.attributes;
+    if (Object.entries(a.ratings ?? {}).some(([k, v]) => !s.attrs.includes(k) || !Number.isInteger(v) || v < AT.min || v > AT.max)) return { ok: false, why: "rating" };
     if (s.anonymous && a.contactOk) return { ok: false, why: "anonymous" };
     if (!inv && a.contactOk) return { ok: false, why: "no_contact" };
     const lang = inv ? inv.lang : this.langFor(s, (from as { lang: string }).lang);
     if (inv) inv.answered = true;
     const id = this.id("ans");
-    const ans: FbAnswer = { id, survey: s.id, unit, lang, score: a.score, reason: a.reason ?? null, comment: (a.comment ?? "").trim(), day, contact: s.anonymous ? null : contact?.id ?? null, contactOk: !s.anonymous && !!a.contactOk };
+    const ans: FbAnswer = { id, survey: s.id, unit, lang, score: a.score, reason: a.reason ?? null, comment: (a.comment ?? "").trim(), day, contact: s.anonymous ? null : contact?.id ?? null, contactOk: !s.anonymous && !!a.contactOk, ratings: { ...(a.ratings ?? {}) } };
     this.answers.push(ans);
     if (ans.contact && ans.contactOk && ans.score <= m.bad_max) this.openFollow(ans, m.high_priority_max >= ans.score ? "high" : "normal");
     return { ok: true, id };
@@ -388,4 +437,211 @@ export class LiveFeedback {
       byReason: shown ? (FDB.survey.reasons as readonly string[]).map((r) => ({ reason: r, n: silent.filter((a) => a.reason === r).length })).filter((x) => x.n > 0) : [],
     };
   }
+  // ---- key drivers (catch-up 4) ------------------------------------------------------------------------------------------------------
+  private sameMetric(surveys: string[]): FbMetric | null {
+    const ss = surveys.map((x) => this.survey(x)); const m = ss[0]?.metric;
+    return m && ss.every((x) => x && x.metric === m) ? m : null;
+  }
+  /** Which attributes move the result: for each, the result among high ratings less the result among low ratings (both groups from
+   *  min_group), the share rated high, and where it sits. A view, never proof; every look is logged. */
+  drivers(by: string, o: { surveys: string[]; unit: string; from?: string; to?: string }, day: string): { metric: FbMetric; n: number; rows: FbDriver[] } | null {
+    const metric = this.sameMetric(o.surveys), ok = !!metric && this.sees(by, o.unit);
+    this.note(by, "drivers", o.unit, ok, day);
+    if (!ok || !metric) return null;
+    const all = this.pick(o.surveys, this.below(o.unit), o.from, o.to), AT = FDB.attributes, DR = FDB.drivers;
+    const attrs = [...new Set(o.surveys.flatMap((x) => this.survey(x)!.attrs))];
+    const rows: FbDriver[] = attrs.map((attr) => {
+      const rated = all.filter((a) => a.ratings[attr] !== undefined);
+      const hi = rated.filter((a) => a.ratings[attr]! >= AT.high_min), lo = rated.filter((a) => a.ratings[attr]! <= AT.low_max);
+      const shownR = rated.length >= FB_MIN;
+      const performance = shownR ? fbHalfAway(hi.length * 1000, rated.length) : null;
+      const impact = hi.length >= FB_MIN && lo.length >= FB_MIN ? this.figure(metric, hi).value! - this.figure(metric, lo).value! : null;
+      const quadrant: FbQuadrant | null = impact === null || performance === null ? null
+        : impact >= DR.fix_first_impact ? (performance < DR.good_performance ? "fix_first" : "keep") : performance < DR.good_performance ? "watch" : "less_urgent";
+      return { attr, rated: shownR ? rated.length : null, nHigh: hi.length >= FB_MIN ? hi.length : null, nLow: lo.length >= FB_MIN ? lo.length : null, impact, performance, quadrant };
+    });
+    rows.sort((a, b) => (b.impact ?? -1e9) - (a.impact ?? -1e9) || (a.attr < b.attr ? -1 : 1));
+    return { metric, n: all.length, rows };
+  }
+
+  // ---- topics in comments (catch-up 4) ----------------------------------------------------------------------------------------------
+  /** A topic and its words in each language, written by someone who builds surveys. */
+  addTopic(by: string, o: { name: string; words: Record<string, string[]> }, day: string): FbRes {
+    const p = this.person(by); if (!p || !FDB.roles[p.role].builds) return { ok: false, why: "role" };
+    const name = o.name.trim();
+    if (!name || this.topics.some((t) => t.name === name)) return { ok: false, why: "name" };
+    if (this.topics.length >= FDB.topics.max_topics) return { ok: false, why: "topics_limit" };
+    const words: Record<string, string[]> = {};
+    for (const [l, ws] of Object.entries(o.words)) { const kept = ws.map((w) => w.trim()).filter(Boolean); if (kept.length) words[l] = kept; }
+    const count = Object.values(words).reduce((n, ws) => n + ws.length, 0);
+    if (!count || count > FDB.topics.max_words) return { ok: false, why: "words" };
+    const id = this.id("top");
+    this.topics.push({ id, name, words, by, day });
+    return { ok: true, id };
+  }
+  removeTopic(by: string, id: string): FbRes {
+    const p = this.person(by); if (!p || !FDB.roles[p.role].builds) return { ok: false, why: "role" };
+    if (!this.topics.some((t) => t.id === id)) return { ok: false, why: "topic" };
+    this.topics = this.topics.filter((t) => t.id !== id); return { ok: true };
+  }
+  /** Every word of a topic, in every language: a comment may mix languages, and a survey's language is not always the comment's. */
+  private wordsOf(t: FbTopic): string[] { return Object.values(t.words).flat(); }
+  private feeling(metric: FbMetric, score: number): FbSentiment {
+    const m = FDB.metrics[metric]; return score >= m.good_min ? "positive" : score <= m.bad_max ? "negative" : "neutral";
+  }
+  /** Each topic in the comments of a unit: how many mention it, their result, how they felt (from their scores) and the comments,
+   *  all shown only from min_group mentions and never with a name; and how many comments no topic covers. Every look is logged. */
+  topicResults(by: string, o: { surveys: string[]; unit: string; from?: string; to?: string }, day: string): { metric: FbMetric; comments: number | null; none: number | null; rows: FbTopicRow[] } | null {
+    const metric = this.sameMetric(o.surveys), ok = !!metric && this.sees(by, o.unit);
+    this.note(by, "topics", o.unit, ok, day);
+    if (!ok || !metric) return null;
+    const said = this.pick(o.surveys, this.below(o.unit), o.from, o.to).filter((a) => a.comment);
+    const rows: FbTopicRow[] = this.topics.map((t) => {
+      const m = said.filter((a) => fbMentions(a.comment, this.wordsOf(t)));
+      if (m.length < FB_MIN) return { topic: t.id, name: t.name, n: m.length ? null : 0, value: null, margin: null, hidden: m.length > 0, sentiment: null, comments: [] };
+      const f = this.figure(metric, m), sentiment = { positive: 0, neutral: 0, negative: 0 } as Record<FbSentiment, number>;
+      for (const a of m) sentiment[this.feeling(metric, a.score)] += 1;
+      return { topic: t.id, name: t.name, n: m.length, value: f.value, margin: f.margin, hidden: false, sentiment, comments: m.map((a) => a.comment) };
+    });
+    rows.sort((a, b) => (b.n ?? -1) - (a.n ?? -1) || a.name.localeCompare(b.name));
+    const none = said.filter((a) => !this.topics.some((t) => fbMentions(a.comment, this.wordsOf(t)))).length;
+    return { metric, comments: said.length >= FB_MIN ? said.length : null, none: said.length >= FB_MIN && (none === 0 || none >= FB_MIN) ? none : null, rows };
+  }
+  /** Suggested topics: words (in languages written with spaces) found in at least min_group comments that no topic covers, at least
+   *  suggest_min_letters letters long, most found first. Suggestions only: a person decides whether to add them. */
+  suggestTopics(by: string, o: { surveys: string[]; unit: string; from?: string; to?: string }, day: string): { word: string; n: number }[] | null {
+    const metric = this.sameMetric(o.surveys), ok = !!metric && this.sees(by, o.unit);
+    this.note(by, "suggest_topics", o.unit, ok, day);
+    if (!ok) return null;
+    const said = this.pick(o.surveys, this.below(o.unit), o.from, o.to).filter((a) => a.comment);
+    const count = new Map<string, number>();
+    for (const a of said) {
+      // only words of scripts written with spaces can be told apart; nothing is guessed in the others
+      const seen = new Set((fbNorm(a.comment).match(/[\p{L}\p{M}]+/gu) ?? []).filter((w) => !FB_NO_SPACE.test(w) && [...w].filter((c) => /\p{L}/u.test(c)).length >= FDB.topics.suggest_min_letters));
+      for (const w of seen) if (!this.topics.some((t) => fbMentions(w, this.wordsOf(t)))) count.set(w, (count.get(w) ?? 0) + 1);
+    }
+    return [...count].filter(([, n]) => n >= FB_MIN).sort((x, y) => y[1] - x[1] || (x[0] < y[0] ? -1 : 1)).slice(0, FDB.topics.suggest_max).map(([word, n]) => ({ word, n }));
+  }
+
+  // ---- customers who may leave (catch-up 4) ---------------------------------------------------------------------------------------
+  /** Customers who agreed to be contacted whose latest answer is bad and either fell by drop_min or more, or whose follow-up is not
+   *  closed. An estimate to act on, never an accusation; only for people who follow up for that part; every look is logged. */
+  atRisk(by: string, unit: string, day: string): FbRisk[] | null {
+    const p = this.person(by), ok = !!p && FDB.roles[p.role].follows_up && this.sees(by, unit);
+    this.note(by, "at_risk", unit, ok, day);
+    if (!ok) return null;
+    const units = this.below(unit), out: FbRisk[] = [];
+    const byContact = new Map<string, FbAnswer[]>();
+    for (const a of this.answers) if (a.contact && units.has(a.unit)) byContact.set(a.contact, [...(byContact.get(a.contact) ?? []), a]);
+    for (const [contact, list] of byContact) {
+      const latest = list[list.length - 1]!, metric = this.survey(latest.survey)!.metric, m = FDB.metrics[metric];
+      if (!latest.contactOk || latest.score > m.bad_max) continue;
+      const prev = [...list.slice(0, -1)].reverse().find((a) => this.survey(a.survey)!.metric === metric);
+      const drop = !!prev && prev.score - latest.score >= FDB.risk.drop_min[metric];
+      const open = this.follows.some((f) => f.answer === latest.id && f.state !== "closed");
+      if (drop || open) out.push({ contact, unit: latest.unit, day: latest.day, score: latest.score, previous: prev?.score ?? null, why: drop ? "drop" : "open_follow_up" });
+    }
+    return out.sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : a.contact < b.contact ? -1 : 1));
+  }
+
+  // ---- action plans (catch-up 4) ---------------------------------------------------------------------------------------------------
+  plan(id: string): FbPlan | undefined { return this.plans.find((x) => x.id === id); }
+  private mayMake(by: string, unit: string): boolean { const p = this.person(by); return !!p && (FDB.plans.makers as readonly string[]).includes(p.role) && this.sees(by, unit); }
+  /** A plan for a unit on one driver, topic or reason, with a target result (in the result's tenths). */
+  makePlan(by: string, o: { unit: string; surveys: string[]; focus: { kind: FbPlan["focus"]["kind"]; id: string }; title: string; target: number }, day: string): FbRes {
+    if (!this.mayMake(by, o.unit)) return { ok: false, why: "role" };
+    const metric = this.sameMetric(o.surveys); if (!metric) return { ok: false, why: "survey" };
+    const f = o.focus;
+    const known = f.kind === "driver" ? o.surveys.some((x) => this.survey(x)!.attrs.includes(f.id)) : f.kind === "topic" ? this.topics.some((t) => t.id === f.id) : f.kind === "reason" && (FDB.survey.reasons as readonly string[]).includes(f.id);
+    if (!(FDB.plans.focus as readonly string[]).includes(f.kind) || !known) return { ok: false, why: "focus" };
+    if (!o.title.trim()) return { ok: false, why: "name" };
+    const lo = FDB.metrics[metric].result === "net" ? -1000 : 0;
+    if (!Number.isInteger(o.target) || o.target < lo || o.target > 1000) return { ok: false, why: "target" };
+    const id = this.id("plan");
+    this.plans.push({ id, unit: o.unit, surveys: [...o.surveys], focus: { ...f }, title: o.title.trim(), target: o.target, state: "draft", by, approvedBy: null, start: null, baseline: null, actions: [], reason: "", closedDay: null, after: null });
+    this.note(by, "plan_made", o.unit, true, day);
+    return { ok: true, id };
+  }
+  /** An action with its owner (someone who sees the unit) and its due day, on a plan not yet done. */
+  addAction(by: string, planId: string, o: { text: string; owner: string; due: string }): FbRes {
+    const pl = this.plan(planId); if (!pl) return { ok: false, why: "plan" };
+    if (!this.mayMake(by, pl.unit)) return { ok: false, why: "role" };
+    if (!["draft", "active"].includes(pl.state)) return { ok: false, why: "state" };
+    if (pl.actions.length >= FDB.plans.max_actions) return { ok: false, why: "actions_limit" };
+    if (!o.text.trim()) return { ok: false, why: "note" };
+    if (!this.person(o.owner) || !this.sees(o.owner, pl.unit)) return { ok: false, why: "owner" };
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(o.due)) return { ok: false, why: "due" };
+    const id = this.id("act");
+    pl.actions.push({ id, text: o.text.trim(), owner: o.owner, due: o.due, state: "open", doneDay: null, reason: "" });
+    return { ok: true, id };
+  }
+  private movePlan(pl: FbPlan, to: FbPlanState): boolean { return ((FDB.plans.moves as Record<string, readonly string[]>)[pl.state] ?? []).includes(to); }
+  submitPlan(by: string, planId: string): FbRes {
+    const pl = this.plan(planId); if (!pl) return { ok: false, why: "plan" };
+    if (!this.mayMake(by, pl.unit)) return { ok: false, why: "role" };
+    if (!this.movePlan(pl, "waiting")) return { ok: false, why: "state" };
+    if (!pl.actions.length) return { ok: false, why: "actions" };
+    pl.state = "waiting"; return { ok: true };
+  }
+  /** Someone else who may approve and sees the unit starts the plan; the starting result is the baseline_days before today. */
+  approvePlan(by: string, planId: string, day: string): FbRes {
+    const pl = this.plan(planId); if (!pl) return { ok: false, why: "plan" };
+    if (by === pl.by) return { ok: false, why: "own" };
+    const p = this.person(by); if (!p || !FDB.roles[p.role].approves || !this.sees(by, pl.unit)) return { ok: false, why: "role" };
+    if (!this.movePlan(pl, "active")) return { ok: false, why: "state" };
+    const metric = this.sameMetric(pl.surveys)!, d = dayNumber(day);
+    const f = this.figure(metric, this.pick(pl.surveys, this.below(pl.unit), fromDayNumber(d - FDB.plans.baseline_days), fromDayNumber(d - 1)));
+    Object.assign(pl, { state: "active", approvedBy: by, start: day, baseline: f.n >= FB_MIN ? { n: f.n, value: f.value, margin: f.margin } : { n: f.n, value: null, margin: null } });
+    this.note(by, "plan_approved", pl.unit, true, day);
+    return { ok: true };
+  }
+  sendBackPlan(by: string, planId: string): FbRes {
+    const pl = this.plan(planId); if (!pl) return { ok: false, why: "plan" };
+    const p = this.person(by); if (!p || !FDB.roles[p.role].approves || !this.sees(by, pl.unit) || by === pl.by) return { ok: false, why: "role" };
+    if (pl.state !== "waiting") return { ok: false, why: "state" };
+    pl.state = "draft"; return { ok: true };
+  }
+  /** The action's owner or the plan's maker marks it done; dropping one needs a reason. */
+  doneAction(by: string, planId: string, actionId: string, day: string): FbRes {
+    const pl = this.plan(planId), a = pl?.actions.find((x) => x.id === actionId); if (!pl || !a) return { ok: false, why: "plan" };
+    if (by !== a.owner && by !== pl.by) return { ok: false, why: "role" };
+    if (pl.state !== "active" || a.state !== "open") return { ok: false, why: "state" };
+    a.state = "done"; a.doneDay = day; return { ok: true };
+  }
+  dropAction(by: string, planId: string, actionId: string, reason: string): FbRes {
+    const pl = this.plan(planId), a = pl?.actions.find((x) => x.id === actionId); if (!pl || !a) return { ok: false, why: "plan" };
+    if (!this.mayMake(by, pl.unit)) return { ok: false, why: "role" };
+    if (pl.state !== "active" || a.state !== "open") return { ok: false, why: "state" };
+    if (!reason.trim()) return { ok: false, why: "reason" };
+    a.state = "dropped"; a.reason = reason.trim(); return { ok: true };
+  }
+  /** Open actions past their due day, for the plans a person may see. */
+  lateActions(by: string, day: string): { plan: string; action: string; owner: string; due: string }[] {
+    return this.plans.filter((pl) => pl.state === "active" && this.sees(by, pl.unit)).flatMap((pl) => pl.actions.filter((a) => a.state === "open" && a.due < day).map((a) => ({ plan: pl.id, action: a.id, owner: a.owner, due: a.due })));
+  }
+  /** Done only when every action is done or dropped; the result since the start is compared with the baseline and its margin. */
+  closePlan(by: string, planId: string, day: string): FbRes {
+    const pl = this.plan(planId); if (!pl) return { ok: false, why: "plan" };
+    if (!this.mayMake(by, pl.unit)) return { ok: false, why: "role" };
+    if (!this.movePlan(pl, "done")) return { ok: false, why: "state" };
+    if (pl.actions.some((a) => a.state === "open")) return { ok: false, why: "actions_open" };
+    const metric = this.sameMetric(pl.surveys)!;
+    const B = this.figure(metric, this.pick(pl.surveys, this.below(pl.unit), fromDayNumber(dayNumber(pl.start!) - FDB.plans.baseline_days), fromDayNumber(dayNumber(pl.start!) - 1)));
+    const A = this.figure(metric, this.pick(pl.surveys, this.below(pl.unit), pl.start!, day));
+    const shown = A.n >= FB_MIN, both = shown && B.n >= FB_MIN;
+    const changeMargin = both ? fbTenths(fbZ * fbZ * (fbVarNum(metric, B.good, B.bad, B.n) / B.n ** 3 + fbVarNum(metric, A.good, A.bad, A.n) / A.n ** 3)) : null;
+    const diff = both ? A.value! - B.value! : null;
+    Object.assign(pl, { state: "done", closedDay: day, after: { n: A.n, value: shown ? A.value : null, margin: shown ? A.margin : null, diff, changeMargin, real: diff !== null && changeMargin !== null && Math.abs(diff) > changeMargin } });
+    this.note(by, "plan_done", pl.unit, true, day);
+    return { ok: true };
+  }
+  dropPlan(by: string, planId: string, reason: string, day: string): FbRes {
+    const pl = this.plan(planId); if (!pl) return { ok: false, why: "plan" };
+    if (!this.mayMake(by, pl.unit)) return { ok: false, why: "role" };
+    if (!this.movePlan(pl, "dropped")) return { ok: false, why: "state" };
+    if (!reason.trim()) return { ok: false, why: "reason" };
+    Object.assign(pl, { state: "dropped", reason: reason.trim(), closedDay: day }); return { ok: true };
+  }
+  /** The plans a person may see. */
+  plansFor(by: string): FbPlan[] { return this.plans.filter((pl) => this.sees(by, pl.unit)); }
 }

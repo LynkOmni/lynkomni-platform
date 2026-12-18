@@ -1710,18 +1710,16 @@
     {
      "id": "text_analytics",
      "leader": "Text iQ topics and sentiment on comments",
-     "lynkomni": "Not built; comments are shown from 5 up without names",
-     "built": false,
-     "where": "LynkSurvey home section with LynkAssist",
-     "build_in": "step 11"
+     "lynkomni": "Topics found in comments by the business's own words in any language (words without spaces read by script), each with its mentions, result and how customers felt by their own scores, never guessed from words; hidden below 5; words in at least 5 comments that no topic covers are suggested for a person to add",
+     "built": true,
+     "where": "ts/src/feedlive.ts addTopic, topicResults, suggestTopics; feedview fb_topics (v0.212.0)"
     },
     {
      "id": "drivers",
      "leader": "Driver iQ key driver analysis and predicted churn",
-     "lynkomni": "Not built",
-     "built": false,
-     "where": "LynkSurvey home section with LynkStat",
-     "build_in": "step 11"
+     "lynkomni": "Attributes rated 1 to 5 beside the score; each attribute's impact (result of high raters minus low raters, both groups from 5 up) and performance placed as fix first, keep, watch or less urgent, always labelled a view, never proof; customers who may leave marked only by the business's own rules and only when they agreed to be contacted",
+     "built": true,
+     "where": "feedlive.ts drivers, atRisk; feedview fb_drivers, fb_loop (v0.212.0)"
     },
     {
      "id": "intercepts",
@@ -1742,21 +1740,38 @@
     {
      "id": "action_plans",
      "leader": "Action planning for units",
-     "lynkomni": "Not built; follow-ups are per customer",
-     "built": false,
-     "where": "LynkSurvey home section with LynkProj",
-     "build_in": "step 11"
+     "lynkomni": "Action plans for a unit focused on a driver, topic or reason, with a target, actions with owners and due days, approval by someone other than the maker, a kept baseline, late actions shown, closed only when every action is done or dropped with a reason, and the change counted real only beyond its margin",
+     "built": true,
+     "where": "feedlive.ts makePlan, approvePlan, lateActions, closePlan; feedview fb_plans (v0.212.0)"
     }
    ],
    "tasks_target": 20,
    "johnny_tasks": [
     "CRM-08",
-    "SRV-01"
+    "SRV-01",
+    "SRV-02",
+    "SRV-03",
+    "SRV-04",
+    "SRV-05",
+    "SRV-06",
+    "SRV-07",
+    "SRV-08",
+    "SRV-09",
+    "SRV-10",
+    "SRV-11",
+    "SRV-12",
+    "SRV-13",
+    "SRV-14",
+    "SRV-15",
+    "SRV-16",
+    "SRV-17",
+    "SRV-18",
+    "SRV-19"
    ],
    "status": "building",
    "compared": "2026-12-16",
-   "standalone": "ts/test/johnny_srv01.test.ts: the first three tests use LynkSurvey's feedback engine alone (no LynkCRM)",
-   "joined": "ts/test/johnny_srv01.test.ts: the fourth test joins LynkCRM's service desk and LynkChat's inbox",
+   "standalone": "ts/test/johnny_srv01.test.ts (first three tests) and ts/test/johnny_srv_more.test.ts SRV-02 to SRV-18 use LynkSurvey's feedback engine alone",
+   "joined": "ts/test/johnny_srv01.test.ts fourth test and johnny_srv_more.test.ts SRV-19 join LynkCRM's service desk",
    "tasks_in": "step 11"
   },
   {

@@ -2561,6 +2561,241 @@
    "report": "ts/test/johnny_srv01.test.ts; project doc claude/lynkomni-srv01-test.md"
   },
   {
+   "id": "SRV-02",
+   "title": "Attribute questions in every language",
+   "does": "Speed, staff and price questions are written in every language the survey offers before it can go live",
+   "products": [
+    "lynksurvey"
+   ],
+   "passes": "A survey with a missing attribute text is refused with the count of texts still missing",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_srv_more.test.ts; project doc claude/lynkomni-lynksurvey-tasks.md"
+  },
+  {
+   "id": "SRV-03",
+   "title": "Ratings are checked",
+   "does": "Only the survey's own attributes, whole numbers from 1 to 5, and never required",
+   "products": [
+    "lynksurvey"
+   ],
+   "passes": "A rating for an unknown attribute or outside 1 to 5 is refused; an answer without ratings is accepted",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_srv_more.test.ts; project doc claude/lynkomni-lynksurvey-tasks.md"
+  },
+  {
+   "id": "SRV-04",
+   "title": "Key drivers",
+   "does": "Speed comes out as the one to fix first, price as a strength, staff as too few low ratings to judge",
+   "products": [
+    "lynksurvey"
+   ],
+   "passes": "Each driver's impact and performance match the hand-worked figures; groups below 5 are never placed",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_srv_more.test.ts; project doc claude/lynkomni-lynksurvey-tasks.md"
+  },
+  {
+   "id": "SRV-05",
+   "title": "Drivers by part of the organisation",
+   "does": "A branch manager sees only their branch's drivers, a regional lead their region's",
+   "products": [
+    "lynksurvey"
+   ],
+   "passes": "Every look is logged, refusals included; nobody sees another branch's drivers",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_srv_more.test.ts; project doc claude/lynkomni-lynksurvey-tasks.md"
+  },
+  {
+   "id": "SRV-06",
+   "title": "Topics in comments",
+   "does": "Waiting, Price and Staff are found in comments with each topic's result and how customers felt by their scores",
+   "products": [
+    "lynksurvey"
+   ],
+   "passes": "Mentions, results and feelings match the hand-worked figures; feelings come only from scores",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_srv_more.test.ts; project doc claude/lynkomni-lynksurvey-tasks.md"
+  },
+  {
+   "id": "SRV-07",
+   "title": "Topics hidden below 5",
+   "does": "A topic mentioned fewer than 5 times is hidden and no comment carries a name",
+   "products": [
+    "lynksurvey"
+   ],
+   "passes": "Hidden topics show no figure; no customer is ever named beside a comment",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_srv_more.test.ts; project doc claude/lynkomni-lynksurvey-tasks.md"
+  },
+  {
+   "id": "SRV-08",
+   "title": "Suggested topics",
+   "does": "Words found in at least 5 comments that no topic covers are suggested for a person to add",
+   "products": [
+    "lynksurvey"
+   ],
+   "passes": "Only those words, in order of how often they appear; nothing is added by itself",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_srv_more.test.ts; project doc claude/lynkomni-lynksurvey-tasks.md"
+  },
+  {
+   "id": "SRV-09",
+   "title": "Topics are the business's own",
+   "does": "Topic names, words and limits are checked",
+   "products": [
+    "lynksurvey"
+   ],
+   "passes": "A duplicate, an empty word list, more than 30 words or more than 50 topics is refused with its reason",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_srv_more.test.ts; project doc claude/lynkomni-lynksurvey-tasks.md"
+  },
+  {
+   "id": "SRV-10",
+   "title": "Customers who may leave",
+   "does": "A big fall in score, or a bad answer whose follow-up is still open, marks a consenting customer as maybe leaving",
+   "products": [
+    "lynksurvey"
+   ],
+   "passes": "Only customers who agreed to be contacted; never labelled an accusation; the reasons are shown",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_srv_more.test.ts; project doc claude/lynkomni-lynksurvey-tasks.md"
+  },
+  {
+   "id": "SRV-11",
+   "title": "Anonymous answers in drivers and topics",
+   "does": "Anonymous answers count in drivers and topics",
+   "products": [
+    "lynksurvey"
+   ],
+   "passes": "An anonymous answer never makes anyone a customer who may leave",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_srv_more.test.ts; project doc claude/lynkomni-lynksurvey-tasks.md"
+  },
+  {
+   "id": "SRV-12",
+   "title": "An action plan for a region",
+   "does": "Made by the region's lead, approved by someone else, its baseline kept, closed only when its actions are",
+   "products": [
+    "lynksurvey"
+   ],
+   "passes": "The maker cannot approve; the baseline matches the result on approval; closing with an open action is refused",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_srv_more.test.ts; project doc claude/lynkomni-lynksurvey-tasks.md"
+  },
+  {
+   "id": "SRV-13",
+   "title": "Plans are checked",
+   "does": "Who makes them, what they focus on, the target, each action's owner and due day",
+   "products": [
+    "lynksurvey"
+   ],
+   "passes": "Each wrong field is refused with its reason",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_srv_more.test.ts; project doc claude/lynkomni-lynksurvey-tasks.md"
+  },
+  {
+   "id": "SRV-14",
+   "title": "Late actions",
+   "does": "Late actions show for the people who see the plan until they are done or dropped with a reason",
+   "products": [
+    "lynksurvey"
+   ],
+   "passes": "Dropping without a reason is refused; a done or dropped action is no longer late",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_srv_more.test.ts; project doc claude/lynkomni-lynksurvey-tasks.md"
+  },
+  {
+   "id": "SRV-15",
+   "title": "Real change",
+   "does": "A plan's change counts as real only when it is bigger than its margin",
+   "products": [
+    "lynksurvey"
+   ],
+   "passes": "The margin and the verdict match the hand-worked figures",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_srv_more.test.ts; project doc claude/lynkomni-lynksurvey-tasks.md"
+  },
+  {
+   "id": "SRV-16",
+   "title": "Drivers on an NPS survey",
+   "does": "Impact is shown in points of NPS",
+   "products": [
+    "lynksurvey"
+   ],
+   "passes": "The NPS impact matches the hand-worked figure",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_srv_more.test.ts; project doc claude/lynkomni-lynksurvey-tasks.md"
+  },
+  {
+   "id": "SRV-17",
+   "title": "Attribute questions keep their placeholders",
+   "does": "Every language keeps each {placeholder} and the customer reads the attribute in their own language",
+   "products": [
+    "lynksurvey"
+   ],
+   "passes": "A translation with a changed placeholder is refused; the customer's language is used",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_srv_more.test.ts; project doc claude/lynkomni-lynksurvey-tasks.md"
+  },
+  {
+   "id": "SRV-18",
+   "title": "Several surveys together",
+   "does": "Drivers and topics read several surveys of one measure together",
+   "products": [
+    "lynksurvey"
+   ],
+   "passes": "Two measures are never mixed; the joined figures match the hand-worked ones",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_srv_more.test.ts; project doc claude/lynkomni-lynksurvey-tasks.md"
+  },
+  {
+   "id": "SRV-19",
+   "title": "Joined with LynkCRM",
+   "does": "A customer may be leaving because their case on LynkCRM's service desk is still open",
+   "products": [
+    "lynksurvey",
+    "lynkcrm"
+   ],
+   "passes": "The mark ends once the desk solves the case",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_srv_more.test.ts; project doc claude/lynkomni-lynksurvey-tasks.md"
+  },
+  {
    "id": "FIL-01",
    "title": "Contract lifecycle",
    "does": "Master agreements, amendments, signatures in the sandbox, obligations, renewal alerts and a legal hold",
