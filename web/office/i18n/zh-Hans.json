@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "79d71b20aa2d81d1fd7b8c3bf73a583d30a316cbde937a9260a65bb120f721be",
+ "source_sha256": "e9ee8578b7f63ecf86f0fc41ec9263ced27dd741bb1ca0b7c6c2e1e553b01668",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -6268,7 +6268,6 @@
   "pt_s_post_tip": "我们首次通话的最佳开场问题（示例）",
   "pt_s_product_2": "支付终端",
   "pt_s_product_3": "支持计划",
-  "pt_s_proof": "示例发票",
   "pt_s_ref_agreement": "已签署协议（示例）",
   "pt_s_ref_details_checked": "已核实登记摘录（示例）",
   "pt_s_ref_training": "已通过销售课程（示例）",

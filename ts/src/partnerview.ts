@@ -313,7 +313,7 @@ export class PtView {
   private leadsPage(): string {
     const X = this.X; X.sweepLeads();
     const active = this.partnerOpts(), days = Array.from({ length: X.programme ? 7 : 0 }, (_, i) => [String(i + 1), this.t("pt_n_days", { n: i + 1 })] as [string, string]);
-    const offer = this.boss() && active.length ? `<div class="acl-form">${this.select("ptLp", "lp", "pt_col_partner", active)}${this.field("ptLc", "lcust", "pt_col_customer", "rv_hint_customer")}${this.field("ptLco", "lcountry", "pt_col_country", "pl_hint_country")}${this.field("ptLpr", "lprod", "pt_col_product", "pl_hint_product")}${this.field("ptLa", "lamount", "pt_col_amount", "fmt:amount", "decimal")}${this.field("ptLcl", "lclose", "pt_col_close", "fmt:when")}${this.select("ptLd", "ldays", "pt_col_answer_in", days, "2")}</div><div class="acl-acts">${this.btn("offer", "pt_offer", "primary")}</div>` : "";
+    const offer = this.boss() && active.length ? `<div class="acl-form">${this.select("ptLp", "lp", "pt_col_partner", active)}${this.field("ptLc", "lcust", "pt_col_customer", "rv_hint_customer")}${this.field("ptLco", "lcountry", "pt_col_country", "pl_hint_country")}${this.field("ptLpr", "lprod", "pt_col_product", "pl_hint_product")}${this.field("ptLa", "lamount", "pt_col_amount", "fmt:amount", "decimal")}${this.field("ptLcl", "lclose", "pt_col_close", "of_hint_date")}${this.select("ptLd", "ldays", "pt_col_answer_in", days, "2")}</div><div class="acl-acts">${this.btn("offer", "pt_offer", "primary")}</div>` : "";
     const rows = X.offers.slice().reverse().map((o) => [`${prtEsc(o.customer.name)}<br><span class="note"><bdi>${prtEsc(o.customer.country)}</bdi> · ${prtEsc(o.product)}</span>`, prtEsc(this.partnerName(o.partner)), this.m(o.amount),
       `<bdi>${prtEsc(o.offered)}</bdi>`, `<bdi>${prtEsc(o.due)}</bdi>`, `${this.state(PT_LEAD_CHIP[o.state], `pt_ls_${o.state}`)}${o.reason ? `<br><span class="note">${prtEsc(this.t(`pt_dr_${o.reason}`))}</span>` : ""}${o.reg ? `<br><span class="note"><bdi>${prtEsc(o.reg)}</bdi></span>` : ""}`]);
     const times = X.responseTimes().map((r) => [prtEsc(this.partnerName(r.partner)), prtEsc(String(r.offered)), prtEsc(String(r.accepted)), prtEsc(String(r.declined)), prtEsc(String(r.expired)), prtEsc(r.avgTenths === null ? "—" : this.t("pt_days_avg", { d: (r.avgTenths / 10).toFixed(1) }))]);
@@ -345,7 +345,7 @@ export class PtView {
       this.section("pt_claims", `${rows.length ? this.table(["pt_col_claim", "pt_col_activity", "pt_col_amount", "pt_col_proof", "pt_col_state", "of_col_action"], rows, [2]) : this.none("pt_no_claims")}${reject}${claim}`, "pt_claims_rule")}`;
   }
   private claimForm(partners: [string, string][] | null): string {
-    return `<div class="acl-form">${partners ? this.select("ptCp", "cp", "pt_col_partner", partners) : ""}${this.field("ptCa", "cact", "pt_col_activity", "pt_hint_activity")}${this.field("ptCd", "cday", "pt_col_day", "fmt:when")}${this.field("ptCm", "camount", "pt_col_amount", "fmt:amount", "decimal")}${
+    return `<div class="acl-form">${partners ? this.select("ptCp", "cp", "pt_col_partner", partners) : ""}${this.field("ptCa", "cact", "pt_col_activity", "pt_hint_activity")}${this.field("ptCd", "cday", "pt_col_day", "of_hint_date")}${this.field("ptCm", "camount", "pt_col_amount", "fmt:amount", "decimal")}${
       this.select("ptCk", "ckind", "pt_col_proof_kind", this.choices(`pt_pk_`, PT_PROOF_KINDS))}${this.field("ptCf", "cref", "pt_col_proof", "pt_hint_proof")}</div><div class="acl-acts">${this.btn(partners ? "claim" : "pclaim", "pt_send_claim", "primary")}</div>`;
   }
   private postRow(x: PtPost, actions: boolean, reporter = ""): string[] {
@@ -408,7 +408,9 @@ export class PtView {
     if (res.id) X.decidePartner(res.id, true, O);
     if (!D.pipeline("PT")) D.savePipeline({ id: "PT", name: this.t("pt_s_pipeline"), chances: {}, exit: {}, playbook: {} }, O);
     const accs = crm.liveAccounts().filter((a) => a.lifecycle !== "partner");
-    const close = new Date(Date.parse(`${this.c.today}T00:00:00Z`) + 45 * 864e5).toISOString().slice(0, 10);
+    // the sample deals close on the last day of this quarter, so they show in this quarter's forecast beside the direct deals
+    const ty = Number(this.c.today.slice(0, 4)), qm = Math.floor((Number(this.c.today.slice(5, 7)) - 1) / 3) * 3 + 3;
+    const close = new Date(Date.UTC(ty, qm, 0)).toISOString().slice(0, 10);
     const grace = X.people.find((p) => p.partner === ref.id)?.id ?? "";
     const a0 = accs[0], a1 = accs[1], a2 = accs[2];
     if (ref.id && a0) { const r = X.register(ref.id, { customer: { name: a0.name, country: a0.country, industry: a0.industry }, product: this.t("pt_s_product_1"), amount: usd(48_000), currency: cur, close }, grace); if (r.id) X.decide(r.id, "partner", J); }
@@ -427,7 +429,7 @@ export class PtView {
     const q = this.quarter(), a3 = accs[3], seller = res.id ? X.invite(J, "lena.okafor", res.id, "partner_admin").id : undefined;
     if (seller) X.join(seller);
     if (ref.id && a3) X.offerLead({ lead: `${a3.name}|${a3.country}`, customer: { name: a3.name, country: a3.country, industry: a3.industry }, product: this.t("pt_s_product_2"), amount: usd(22_000), currency: cur, close }, ref.id, 3, J);
-    if (ref.id) { X.setFund(ref.id, q, usd(15_000), J); X.claim(ref.id, { quarter: q, activity: this.t("pt_s_activity"), day: this.c.today, amount: usd(4_500), proofs: [{ kind: "invoice", ref: this.t("pt_s_proof") }] }, grace); }
+    if (ref.id) { X.setFund(ref.id, q, usd(15_000), J); X.claim(ref.id, { quarter: q, activity: this.t("pt_s_activity"), day: this.c.today, amount: usd(4_500), proofs: [{ kind: "invoice", ref: "2026-118" }] }, grace); }
     if (res.id) X.setFund(res.id, q, usd(10_000), J);
     const tip = X.writePost(grace, { kind: "tip", text: this.t("pt_s_post_tip"), audience: "all" });
     if (tip.id) X.moderate(tip.id, true, O);

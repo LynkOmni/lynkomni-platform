@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "79d71b20aa2d81d1fd7b8c3bf73a583d30a316cbde937a9260a65bb120f721be",
+ "source_sha256": "e9ee8578b7f63ecf86f0fc41ec9263ced27dd741bb1ca0b7c6c2e1e553b01668",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als je nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -6268,7 +6268,6 @@
   "pt_s_post_tip": "Onze beste openingsvraag voor een eerste gesprek (voorbeeld)",
   "pt_s_product_2": "Betaalterminals",
   "pt_s_product_3": "Ondersteuningsplan",
-  "pt_s_proof": "Voorbeeldfactuur",
   "pt_s_ref_agreement": "Overeenkomst getekend (voorbeeld)",
   "pt_s_ref_details_checked": "Uittreksel handelsregister gecontroleerd (voorbeeld)",
   "pt_s_ref_training": "Verkoopcursus gehaald (voorbeeld)",

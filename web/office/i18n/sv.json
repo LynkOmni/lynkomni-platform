@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "79d71b20aa2d81d1fd7b8c3bf73a583d30a316cbde937a9260a65bb120f721be",
+ "source_sha256": "e9ee8578b7f63ecf86f0fc41ec9263ced27dd741bb1ca0b7c6c2e1e553b01668",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -6268,7 +6268,6 @@
   "pt_s_post_tip": "Vår bästa inledande fråga i ett första samtal (exempel)",
   "pt_s_product_2": "Betalterminaler",
   "pt_s_product_3": "Supportplan",
-  "pt_s_proof": "Exempelfaktura",
   "pt_s_ref_agreement": "Avtal undertecknat (exempel)",
   "pt_s_ref_details_checked": "Registerutdrag kontrollerat (exempel)",
   "pt_s_ref_training": "Säljkurs godkänd (exempel)",

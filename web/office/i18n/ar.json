@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "79d71b20aa2d81d1fd7b8c3bf73a583d30a316cbde937a9260a65bb120f721be",
+ "source_sha256": "e9ee8578b7f63ecf86f0fc41ec9263ced27dd741bb1ca0b7c6c2e1e553b01668",
  "texts": {
   "acl_accounts_added": "أُضيف {n} من الحسابات.",
   "acl_accounts_how": "أضف ما تحتاجه من حسابات: اكتب كل حساب في صف، أو أضف صفوفًا، أو الصقها من جدول بيانات.",
@@ -6268,7 +6268,6 @@
   "pt_s_post_tip": "أفضل سؤال افتتاحي لدينا في أول مكالمة (نموذج)",
   "pt_s_product_2": "أجهزة الدفع",
   "pt_s_product_3": "خطة الدعم",
-  "pt_s_proof": "فاتورة نموذجية",
   "pt_s_ref_agreement": "اتفاقية موقعة (تجربة)",
   "pt_s_ref_details_checked": "فُحص مستخرج السجل (تجربة)",
   "pt_s_ref_training": "اجتياز دورة المبيعات (تجربة)",

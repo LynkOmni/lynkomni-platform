@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "79d71b20aa2d81d1fd7b8c3bf73a583d30a316cbde937a9260a65bb120f721be",
+ "source_sha256": "e9ee8578b7f63ecf86f0fc41ec9263ced27dd741bb1ca0b7c6c2e1e553b01668",
  "texts": {
   "acl_accounts_added": "Ua faaopoopo teugatupe e {n}.",
   "acl_accounts_how": "Faaopoopo teugatupe e tele e te manaʻomia: tusi taitasi i se laina, faaopoopo laina, pe faapipii mai se laupepa fuainumera.",
@@ -6268,7 +6268,6 @@
   "pt_s_post_tip": "Lo matou fesili amata sili mo se telefoni muamua (faʻataʻitaʻiga)",
   "pt_s_product_2": "Masini totogi",
   "pt_s_product_3": "Fuafuaga o le lagolago",
-  "pt_s_proof": "Pili faʻataʻitaʻiga",
   "pt_s_ref_agreement": "Feagaiga ua sainia (faʻataʻitaʻiga)",
   "pt_s_ref_details_checked": "Ua siaki le kopi o le resitala (faʻataʻitaʻiga)",
   "pt_s_ref_training": "Ua pasi le aʻoaʻoga faʻatau (faʻataʻitaʻiga)",

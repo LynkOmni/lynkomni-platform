@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "79d71b20aa2d81d1fd7b8c3bf73a583d30a316cbde937a9260a65bb120f721be",
+ "source_sha256": "e9ee8578b7f63ecf86f0fc41ec9263ced27dd741bb1ca0b7c6c2e1e553b01668",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -6268,7 +6268,6 @@
   "pt_s_post_tip": "Notre meilleure question d'ouverture pour un premier appel (exemple)",
   "pt_s_product_2": "Terminaux de paiement",
   "pt_s_product_3": "Plan d'assistance",
-  "pt_s_proof": "Facture d'exemple",
   "pt_s_ref_agreement": "Accord signé (exemple)",
   "pt_s_ref_details_checked": "Extrait du registre vérifié (exemple)",
   "pt_s_ref_training": "Formation commerciale réussie (exemple)",

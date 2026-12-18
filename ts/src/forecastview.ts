@@ -172,8 +172,8 @@ export class FcView {
         { key: "territory", label: "fc_col_territory", kind: "choice", options: geo() },
         { key: "target", label: "fc_col_target", kind: "amount", format: "amount" }], 2);
       if (id === "fcg_r") return new DataGrid(id, [
-        { key: "currency", label: "fc_col_currency", kind: "text", hint: "pl_hint_currency" },
-        { key: "from", label: "fc_col_from", kind: "date", format: "when" },
+        { key: "currency", label: "fc_col_currency", kind: "text", format: "code_short", example: "EUR" },
+        { key: "from", label: "fc_col_from", kind: "date", hint: "of_hint_date" },
         { key: "rate", label: "fc_col_rate", kind: "text", format: "count", example: "1.08" },
         { key: "source", label: "fc_col_source", kind: "choice", options: (FCV.rates.sources as readonly string[]).map((x) => [x, this.t(`fc_src_${x}`)] as [string, string]) }], 2, { source: FCV.rates.sources[0]! });
       return new DataGrid(id, [
@@ -331,6 +331,7 @@ export class FcView {
     const pt = this.c.partners?.() ?? null; if (!pt || !pt.partners.length) return "";
     this.X.partnerDoor = fcPartnersFrom(pt);
     const pf = this.X.partnerFigures(period);
+    if (!pf.rows.some((r) => r.partner !== FCV.partners.direct)) return "";   // nothing to split until a partner deal is in this period
     const rows = pf.rows.map((r) => [fcEsc(r.partner === FCV.partners.direct ? this.t("fc_direct") : r.name), this.m(r.figures.closed), this.m(r.figures.commit), this.m(r.figures.best_case), this.m(r.figures.pipeline)]);
     rows.push([`<strong>${fcEsc(this.t("of_total"))}</strong>`, this.m(pf.total.closed), this.m(pf.total.commit), this.m(pf.total.best_case), this.m(pf.total.pipeline)]);
     return this.section("fc_partner_deals", this.table(["fc_col_partner", "fc_cat_closed", "fc_cat_commit", "fc_cat_best_case", "fc_cat_pipeline"], rows, [1, 2, 3, 4]), "fc_partner_deals_rule");

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "79d71b20aa2d81d1fd7b8c3bf73a583d30a316cbde937a9260a65bb120f721be",
+ "source_sha256": "e9ee8578b7f63ecf86f0fc41ec9263ced27dd741bb1ca0b7c6c2e1e553b01668",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -6268,7 +6268,6 @@
   "pt_s_post_tip": "Ìbéèrè ìbẹ̀rẹ̀ wa tó dára jù fún ìpè àkọ́kọ́ (àpẹẹrẹ)",
   "pt_s_product_2": "Ẹ̀rọ ìsanwó",
   "pt_s_product_3": "Ètò ìrànlọ́wọ́",
-  "pt_s_proof": "Ìwé owó àpẹẹrẹ",
   "pt_s_ref_agreement": "Àdéhùn tí a fọwọ́ sí (àpẹẹrẹ)",
   "pt_s_ref_details_checked": "A ṣàyẹ̀wò ìwé ìforúkọsílẹ̀ ilé iṣẹ́ (àpẹẹrẹ)",
   "pt_s_ref_training": "A yege nínú ẹ̀kọ́ títà (àpẹẹrẹ)",

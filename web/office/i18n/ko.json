@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "79d71b20aa2d81d1fd7b8c3bf73a583d30a316cbde937a9260a65bb120f721be",
+ "source_sha256": "e9ee8578b7f63ecf86f0fc41ec9263ced27dd741bb1ca0b7c6c2e1e553b01668",
  "texts": {
   "acl_accounts_added": "계정 {n}개를 추가했습니다.",
   "acl_accounts_how": "필요한 만큼 계정을 추가하세요: 한 행에 하나씩 입력하거나, 행을 추가하거나, 스프레드시트에서 붙여 넣으세요.",
@@ -6268,7 +6268,6 @@
   "pt_s_post_tip": "첫 통화에서 쓰는 최고의 첫 질문 (샘플)",
   "pt_s_product_2": "결제 단말기",
   "pt_s_product_3": "지원 플랜",
-  "pt_s_proof": "샘플 청구서",
   "pt_s_ref_agreement": "서명된 계약 (샘플)",
   "pt_s_ref_details_checked": "등기부 발췌 확인 (샘플)",
   "pt_s_ref_training": "영업 교육 합격 (샘플)",

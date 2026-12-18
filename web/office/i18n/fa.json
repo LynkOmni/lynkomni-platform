@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "79d71b20aa2d81d1fd7b8c3bf73a583d30a316cbde937a9260a65bb120f721be",
+ "source_sha256": "e9ee8578b7f63ecf86f0fc41ec9263ced27dd741bb1ca0b7c6c2e1e553b01668",
  "texts": {
   "acl_accounts_added": "{n} حساب اضافه شد.",
   "acl_accounts_how": "هر تعداد حساب که لازم دارید اضافه کنید: هر کدام را در یک ردیف بنویسید، ردیف اضافه کنید یا از صفحه‌گسترده بچسبانید.",
@@ -6268,7 +6268,6 @@
   "pt_s_post_tip": "بهترین پرسش آغازین ما در تماس اول (نمونه)",
   "pt_s_product_2": "دستگاه‌های پرداخت",
   "pt_s_product_3": "طرح پشتیبانی",
-  "pt_s_proof": "صورت‌حساب نمونه",
   "pt_s_ref_agreement": "قرارداد امضاشده (نمونه)",
   "pt_s_ref_details_checked": "گواهی ثبت بررسی شد (نمونه)",
   "pt_s_ref_training": "دوره فروش گذرانده شد (نمونه)",

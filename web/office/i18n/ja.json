@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "79d71b20aa2d81d1fd7b8c3bf73a583d30a316cbde937a9260a65bb120f721be",
+ "source_sha256": "e9ee8578b7f63ecf86f0fc41ec9263ced27dd741bb1ca0b7c6c2e1e553b01668",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -6268,7 +6268,6 @@
   "pt_s_post_tip": "初回の電話で使う一番の切り出し質問（サンプル）",
   "pt_s_product_2": "決済端末",
   "pt_s_product_3": "サポートプラン",
-  "pt_s_proof": "サンプル請求書",
   "pt_s_ref_agreement": "署名済み契約（サンプル）",
   "pt_s_ref_details_checked": "登記事項を確認済み（サンプル）",
   "pt_s_ref_training": "営業研修に合格（サンプル）",

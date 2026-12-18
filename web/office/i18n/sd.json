@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "79d71b20aa2d81d1fd7b8c3bf73a583d30a316cbde937a9260a65bb120f721be",
+ "source_sha256": "e9ee8578b7f63ecf86f0fc41ec9263ced27dd741bb1ca0b7c6c2e1e553b01668",
  "texts": {
   "acl_accounts_added": "{n} کاتا شامل ٿيا.",
   "acl_accounts_how": "جيترا کاتا گهرجن شامل ڪريو: هر هڪ کي هڪ قطار ۾ لکو، قطارون شامل ڪريو، يا اسپريڊشيٽ مان پيسٽ ڪريو.",
@@ -6268,7 +6268,6 @@
   "pt_s_post_tip": "پهرين ڪال لاءِ اسان جو بهترين شروعاتي سوال (نمونو)",
   "pt_s_product_2": "ادائگي جون مشينون",
   "pt_s_product_3": "مدد جو منصوبو",
-  "pt_s_proof": "نمونو انوائس",
   "pt_s_ref_agreement": "صحيح ٿيل معاهدو (نمونو)",
   "pt_s_ref_details_checked": "رجسٽري جو اقتباس جانچيو ويو (نمونو)",
   "pt_s_ref_training": "وڪري جو ڪورس پاس (نمونو)",
