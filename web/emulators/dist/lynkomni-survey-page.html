@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-jB+vWRW0Hu/KPBeppvwawSbzhSuymPG+ukGnoYeFZA8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-YwkRtNCpDECBba7FFtqSV9kKSKpaAHRLt3+6LDtlRyU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkSurvey on Your Phone</title>
 <meta name="description" content="Interactive emulator of the LynkSurvey page a person opens on their own phone, with no app and no account: who is asking and why, the code for one answer per phone, one question a page, and thank you with Don't ask me again.">
@@ -9328,7 +9328,7 @@ class ScreenTrail {
         this.copies.set(start, host.snapshot());
         this.nav = new BrowserTrail(R, opts.win ?? new MemoryWindow(start), {
             show: (address, state, how) => this.show(address, state, how),
-            view: () => host.view?.() ?? {},
+            view: () => this.lastView,
             leaving: host.leaving ? () => host.leaving() : undefined,
             ask: host.ask ? (q) => host.ask(q) : undefined,
             closePopup: () => { this.restoring = true; try {
@@ -9339,9 +9339,15 @@ class ScreenTrail {
             } this.lastPopup = null; },
         }, { device: opts.device ?? "phone", keys: opts.keys ?? true });
         this.nav.trail.here.flow = host.flowOf?.(start) ?? null;
+        const doc = globalThis.document;
+        if (host.view && doc?.addEventListener)
+            doc.addEventListener("scroll", () => { if (!this.restoring)
+                this.lastView = host.view(); }, { capture: true, passive: true });
         globalThis.__lynkTrail = this; // a first screen inside a flow (sign-in) leaves history when it is done
     }
+    lastView = {};
     show(address, state, how) {
+        this.lastView = state;
         const copy = this.copies.get(address);
         if (copy === undefined)
             return;
@@ -9392,10 +9398,12 @@ class ScreenTrail {
         if (flowHere && flowNew !== flowHere && this.R.done_replaces.includes(flowHere) && t.flowStart(flowHere) <= t.index && this.isEnd(address)) {
             this.copies.set(address, this.host.snapshot());
             this.nav.complete(flowHere, address);
+            this.lastView = {};
             return;
         }
         this.copies.set(address, this.host.snapshot());
         this.nav.go(flowNew ? "step" : "page", address, {}, flowNew ?? undefined);
+        this.lastView = {};
     }
     isEnd(address) { return !this.nav.trail.entries.slice(0, this.nav.trail.index).some((e) => e.address === address); }
     back() { this.nav.back(); }
