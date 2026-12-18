@@ -160,35 +160,40 @@
      "leader": "Fair value measurement of debt investments through other comprehensive income or profit and loss",
      "lynkomni": "Investments classified at fair value are recorded and shown with their classification, but are not yet carried or remeasured in the books",
      "built": false,
-     "where": "a later step with market data feeds (fair value measurement)"
+     "where": "a later step with market data feeds (fair value measurement)",
+     "build_in": "step 11"
     },
     {
      "id": "reciprocal",
      "leader": "Iterative cycles where centres send to each other",
      "lynkomni": "Cycles run step down and refuse a circle; reciprocal (iterative) allocation is not built yet",
      "built": false,
-     "where": "step 10 with product costing (CO-004)"
+     "where": "step 10 with product costing (CO-004)",
+     "build_in": "step 10"
     },
     {
      "id": "plan_allocation",
      "leader": "Allocations run on plan data as well as actuals",
      "lynkomni": "Cycles run on posted actuals only; allocating budget versions is not built yet",
      "built": false,
-     "where": "step 10 (ERP-06)"
+     "where": "step 10 (ERP-06)",
+     "build_in": "step 10"
     },
     {
      "id": "product_costing",
      "leader": "Activity types, price calculation and product cost estimates",
      "lynkomni": "Not built; product cost planning and variances are requirement CO-004",
      "built": false,
-     "where": "step 10"
+     "where": "step 10",
+     "build_in": "step 10"
     },
     {
      "id": "finance_agents",
      "leader": "Joule agents for finance tasks",
      "lynkomni": "LynkAssist drafts are not yet wired to controlling",
      "built": false,
-     "where": "step 11 (AST-01B)"
+     "where": "step 11 (AST-01B)",
+     "build_in": "step 11"
     }
    ],
    "tasks_target": 20,
@@ -221,7 +226,8 @@
    "status": "building",
    "compared": "2026-12-17",
    "standalone": "ts/test/johnny_erp09.test.ts: centres, cycles, profitability and budgets run on LynkAcc's books alone (ts/src/colive.ts on LiveBooks, no other LynkOmni product); ts/test/johnny_erp11b.test.ts: the cash position and 13-week forecast on LynkAcc's books alone (ts/src/cashlive.ts); ts/test/johnny_erp13.test.ts: loans with covenants, a bond with its credit loss, a hedged forward and the maturity ladder on LynkAcc's books alone (ts/src/trslive.ts)",
-   "joined": "ts/test/johnny_erp09.test.ts: LynkHR's head count through coTakeHeadcount and LynkStock's purchase requests through coCommitmentsFrom and coProcureGate; ts/test/johnny_erp11b.test.ts: LynkHR's payroll runs through cfPayrollFrom; ts/test/johnny_erp13.test.ts: treasury flows join the 13-week cash forecast through tsForecastFrom"
+   "joined": "ts/test/johnny_erp09.test.ts: LynkHR's head count through coTakeHeadcount and LynkStock's purchase requests through coCommitmentsFrom and coProcureGate; ts/test/johnny_erp11b.test.ts: LynkHR's payroll runs through cfPayrollFrom; ts/test/johnny_erp13.test.ts: treasury flows join the 13-week cash forecast through tsForecastFrom",
+   "tasks_in": "step 11"
   },
   {
    "id": "lynkinv",
@@ -306,49 +312,56 @@
      "leader": "Self-registration and company single sign-on",
      "lynkomni": "Invitation only for now",
      "built": false,
-     "where": "ERP-03B follow-up: section 7"
+     "where": "ERP-03B follow-up: section 7",
+     "build_in": "7"
     },
     {
      "id": "autopay",
      "leader": "Auto-pay at a scheduled frequency",
      "lynkomni": "Not built; a customer's capped standing instruction held by the licensed provider (automation rule) is the way",
      "built": false,
-     "where": "step 9 with the payment engine"
+     "where": "step 9 with the payment engine",
+     "build_in": "7"
     },
     {
      "id": "guest_pay_links",
      "leader": "Custom-branded guest payment pages and pay links in reminder emails",
      "lynkomni": "LynkCheckout pay links exist; they are not yet joined to the portal and its branding",
      "built": false,
-     "where": "step 9 with the payment engine"
+     "where": "step 9 with the payment engine",
+     "build_in": "7"
     },
     {
      "id": "remittance_upload",
      "leader": "Upload remittances, claims and tax exemption certificates; AI email remittance capture",
      "lynkomni": "Not built",
      "built": false,
-     "where": "step 11 with LynkFiles intake"
+     "where": "step 11 with LynkFiles intake",
+     "build_in": "step 11"
     },
     {
      "id": "ap_portal_invoicing",
      "leader": "Invoice delivery into 100+ customer AP and government portals",
      "lynkomni": "Not built; e-invoices are task INV-01B",
      "built": false,
-     "where": "step 11 (INV-01B)"
+     "where": "step 11 (INV-01B)",
+     "build_in": "step 11"
     },
     {
      "id": "branding",
      "leader": "Merchant-branded portal",
      "lynkomni": "The business look of catalog/branding.v1.json is not yet applied to the portal",
      "built": false,
-     "where": "section 7"
+     "where": "section 7",
+     "build_in": "7"
     },
     {
      "id": "surcharge",
      "leader": "Surcharges and level III card data",
      "lynkomni": "Not built; needs the payment partner and each country's law",
      "built": false,
-     "where": "step 9 with the payment engine"
+     "where": "step 9 with the payment engine",
+     "build_in": "7"
     }
    ],
    "tasks_target": 20,
@@ -364,7 +377,8 @@
    "status": "building",
    "compared": "2026-12-16",
    "standalone": "ts/test/johnny_erp03b.test.ts: the first three tests use LynkInv alone (ts/src/portallive.ts on ts/src/invlive.ts, no other LynkOmni product)",
-   "joined": "ts/test/johnny_erp03b.test.ts: the fourth test joins LiveSales quotes and orders and LynkAcc's books"
+   "joined": "ts/test/johnny_erp03b.test.ts: the fourth test joins LiveSales quotes and orders and LynkAcc's books",
+   "tasks_in": "step 11"
   },
   {
    "id": "lynkcrm",
@@ -440,28 +454,32 @@
      "leader": "Forecasts convert currencies with the organisation's rates",
      "lynkomni": "Deals in another currency are listed apart and never converted by guess; converting with dated rates comes with the group currencies",
      "built": false,
-     "where": "step 10 (ERP-10)"
+     "where": "step 10 (ERP-10)",
+     "build_in": "step 10"
     },
     {
      "id": "predictive",
      "leader": "Predictive forecasting from history",
      "lynkomni": "Not built yet; waits for real history, labelled an estimate when it comes",
      "built": false,
-     "where": "STA-01 and step 11 (AST-01B)"
+     "where": "STA-01 and step 11 (AST-01B)",
+     "build_in": "step 11"
     },
     {
      "id": "map_design",
      "leader": "Territory design on an interactive map",
      "lynkomni": "Territories are designed as a tree with rules; a map view is not built yet",
      "built": false,
-     "where": "section 7B with the location core"
+     "where": "section 7B with the location core",
+     "build_in": "7B"
     },
     {
      "id": "partner_forecast",
      "leader": "Partner deals in the forecast",
      "lynkomni": "Partner channel forecasting comes with the partner channel",
      "built": false,
-     "where": "CRM-06, step 9"
+     "where": "CRM-06, step 9",
+     "build_in": "step 11"
     },
     {
      "id": "partner_onboarding",
@@ -510,28 +528,32 @@
      "leader": "Lead distribution to partners with response times",
      "lynkomni": "Not built yet: leads offered to partners with a time to answer, through LynkFlow",
      "built": false,
-     "where": "step 11"
+     "where": "step 11",
+     "build_in": "step 11"
     },
     {
      "id": "partner_funds",
      "leader": "Market development funds and co-op claims",
      "lynkomni": "Not built yet: funds budgeted in LynkAcc and claimed with proof",
      "built": false,
-     "where": "step 11 with LynkAcc's budgets"
+     "where": "step 11 with LynkAcc's budgets",
+     "build_in": "step 11"
     },
     {
      "id": "partner_community",
      "leader": "A partner community",
      "lynkomni": "Not built yet: the moderated community of PRT-002",
      "built": false,
-     "where": "CRM-08B, step 11"
+     "where": "CRM-08B, step 11",
+     "build_in": "step 11"
     },
     {
      "id": "partner_other_crm",
      "leader": "Co-selling with partners who use their own CRM",
      "lynkomni": "Not built yet: registrations and updates exchanged through LynkOmni's open API",
      "built": false,
-     "where": "step 11 (PLT-01)"
+     "where": "step 11 (PLT-01)",
+     "build_in": "step 11"
     }
    ],
    "tasks_target": 20,
@@ -556,7 +578,8 @@
    "status": "building",
    "compared": "2026-12-17",
    "standalone": "ts/test/johnny_crm05.test.ts: the first test uses LynkCRM alone (territories, quotas from a typed list of people and the forecast on LynkCRM's accounts and deals); ts/test/johnny_crm06.test.ts: the first test runs the partner channel on LynkCRM alone, paid through the payment partner without books",
-   "joined": "ts/test/johnny_crm05.test.ts: the second test joins LynkHR's join dates, LynkCRM's commission quotas and LynkStat's frozen roll-up; ts/test/johnny_crm06.test.ts: the second test joins LynkAcc (posted once, paid only once approved, cleared on confirmation)"
+   "joined": "ts/test/johnny_crm05.test.ts: the second test joins LynkHR's join dates, LynkCRM's commission quotas and LynkStat's frozen roll-up; ts/test/johnny_crm06.test.ts: the second test joins LynkAcc (posted once, paid only once approved, cleared on confirmation)",
+   "tasks_in": "step 11"
   },
   {
    "id": "lynkstock",
@@ -634,42 +657,48 @@
      "leader": "Searchable public supplier profile, leads from buyers on the network",
      "lynkomni": "Not built; the supplier marketplace of LynkMarket comes later",
      "built": false,
-     "where": "LynkMarket, section 7 and 9"
+     "where": "LynkMarket, section 7 and 9",
+     "build_in": "7"
     },
     {
      "id": "catalog_upload",
      "leader": "Suppliers upload and maintain catalogues; punch-out",
      "lynkomni": "Not built; the business keeps the catalogue from agreements",
      "built": false,
-     "where": "step 8 with LynkStock purchasing"
+     "where": "step 8 with LynkStock purchasing",
+     "build_in": "step 11"
     },
     {
      "id": "invoice_flip",
      "leader": "Invoices and ship notices from purchase orders in the supplier account; e-invoicing formats",
      "lynkomni": "Not built; supplier bills arrive in LynkAcc's bills; e-invoices are task INV-01B",
      "built": false,
-     "where": "step 11"
+     "where": "step 11",
+     "build_in": "step 11"
     },
     {
      "id": "bank_details_self",
      "leader": "Suppliers keep their own bank and company details",
      "lynkomni": "Not built; changes still go through LynkAcc's supplier list with a second person",
      "built": false,
-     "where": "section 7"
+     "where": "section 7",
+     "build_in": "7"
     },
     {
      "id": "sustainability",
      "leader": "Sustainability ratings and standard questionnaires (human rights) on the profile",
      "lynkomni": "Not built",
      "built": false,
-     "where": "section 9"
+     "where": "section 9",
+     "build_in": "9"
     },
     {
      "id": "auctions",
      "leader": "Reverse auctions",
      "lynkomni": "Not built; sealed RFQ, RFP and tender only",
      "built": false,
-     "where": "step 9"
+     "where": "step 9",
+     "build_in": "step 11"
     }
    ],
    "tasks_target": 20,
@@ -788,14 +817,16 @@
      "leader": "Subscriptions email reports on a schedule",
      "lynkomni": "Sending an issued pack to the board on a schedule through the message register is not built yet",
      "built": false,
-     "where": "LynkStat beat-the-leader work, step 10"
+     "where": "LynkStat beat-the-leader work, step 10",
+     "build_in": "step 10"
     },
     {
      "id": "visual_authoring",
      "leader": "Drag-and-drop visuals and custom report layouts",
      "lynkomni": "Charts of each section's figures over the months of issued packs are not built yet",
      "built": false,
-     "where": "LynkStat beat-the-leader work, step 10"
+     "where": "LynkStat beat-the-leader work, step 10",
+     "build_in": "step 10"
     }
    ],
    "tasks_target": 20,
@@ -807,7 +838,8 @@
    "status": "building",
    "compared": "2026-12-17",
    "standalone": "ts/test/johnny_erp09.test.ts: the profit and budget figures LynkStat shows come from the controlling engine on LynkAcc's books; ts/test/johnny_sta01.test.ts: a board pack of typed figures with evidence, approval by another person, measures, questions and running it again, with no other LynkOmni service",
-   "joined": "ts/src/coview.ts stat_controlling reads the same engine LynkAcc uses (one engine, many doors); ts/src/boardview.ts reads LynkAcc, LynkCRM's deals, service desk and customer success and LynkHR as doors at the moment of reading (johnny_sta01 tests 2 and 3)"
+   "joined": "ts/src/coview.ts stat_controlling reads the same engine LynkAcc uses (one engine, many doors); ts/src/boardview.ts reads LynkAcc, LynkCRM's deals, service desk and customer success and LynkHR as doors at the moment of reading (johnny_sta01 tests 2 and 3)",
+   "tasks_in": "step 10"
   },
   {
    "id": "lynkgrow",
@@ -934,28 +966,32 @@
      "leader": "Send-time and frequency optimisation by AI",
      "lynkomni": "To build with LynkAssist, always labelled a suggestion",
      "built": false,
-     "where": null
+     "where": null,
+     "build_in": "step 11"
     },
     {
      "id": "identity",
      "leader": "Identity resolution and audience activation in a customer data platform",
      "lynkomni": "Step 11 (task CRM-07B: CDP-001, CDP-002)",
      "built": false,
-     "where": null
+     "where": null,
+     "build_in": "step 11"
     },
     {
      "id": "live_channels",
      "leader": "Live email, SMS and push providers",
      "lynkomni": "Sandbox outbox today; live through signed messaging partners in the provider ledger",
      "built": false,
-     "where": null
+     "where": null,
+     "build_in": "step 11"
     },
     {
      "id": "country_rules",
      "leader": "Country marketing rules",
      "lynkomni": "Step 11 after legal review (task CRM-07B: PRV-001)",
      "built": false,
-     "where": null
+     "where": null,
+     "build_in": "step 11"
     }
    ],
    "tasks_target": 20,
@@ -1073,42 +1109,48 @@
      "leader": "Side conversations and child tickets to other teams, Slack and Teams",
      "lynkomni": "Not yet: a side thread to another team or a supplier from inside a conversation",
      "built": false,
-     "where": "section 14 (LynkChat's home section)"
+     "where": "section 14 (LynkChat's home section)",
+     "build_in": "14"
     },
     {
      "id": "presence",
      "leader": "End-user presence detection for messaging",
      "lynkomni": "Not yet: whether the customer is still on the page or the app",
      "built": false,
-     "where": "section 14"
+     "where": "section 14",
+     "build_in": "14"
     },
     {
      "id": "voice_console",
      "leader": "Call console, priority lines, voicemail outside business hours",
      "lynkomni": "Not yet: the phone channel is carried, the call console and voicemail come with a voice partner",
      "built": false,
-     "where": "section 14 with the provider ledger"
+     "where": "section 14 with the provider ledger",
+     "build_in": "14"
     },
     {
      "id": "ai_agents",
      "leader": "AI agents that answer before escalating, and agent copilot",
      "lynkomni": "Not yet: LynkAssist drafts and suggestions in the inbox (requirement AI-002)",
      "built": false,
-     "where": "enterprise step 7, AI-002"
+     "where": "enterprise step 7, AI-002",
+     "build_in": "step 11"
     },
     {
      "id": "api_and_automation",
      "leader": "APIs and triggers on queues, statuses and SLAs",
      "lynkomni": "Not yet: the contact centre's own API endpoints and automations (SLA at risk alerts, idle reminders) in catalog/apis.v1.json and catalog/automations.v1.json",
      "built": false,
-     "where": "section 14"
+     "where": "section 14",
+     "build_in": "11"
     },
     {
      "id": "offline",
      "leader": "Not offered by the leader",
      "lynkomni": "Not yet: answering offline with the answer queued and the one-answer rule settled when it reaches the cloud",
      "built": false,
-     "where": "section 14"
+     "where": "section 14",
+     "build_in": "14"
     }
    ],
    "tasks_target": 20,
@@ -1205,35 +1247,40 @@
      "leader": "Reasoning with a large language model, topics and instructions in Agent Builder",
      "lynkomni": "Not built: LynkAssist's agents run the person's requests through the checked tools; planning by a model comes with the model provider",
      "built": false,
-     "where": "LynkAssist home section, provider ledger"
+     "where": "LynkAssist home section, provider ledger",
+     "build_in": "step 11"
     },
     {
      "id": "toxicity",
      "leader": "Toxicity detection on prompts and responses",
      "lynkomni": "Not built",
      "built": false,
-     "where": "LynkAssist home section"
+     "where": "LynkAssist home section",
+     "build_in": "step 11"
     },
     {
      "id": "zero_retention",
      "leader": "Zero data retention with outside model providers",
      "lynkomni": "Not built: no outside model is called yet; the rule comes with the model provider's agreement",
      "built": false,
-     "where": "provider ledger"
+     "where": "provider ledger",
+     "build_in": "step 11"
     },
     {
      "id": "grounding",
      "leader": "Grounding in Data Cloud",
      "lynkomni": "Not built: agents reach only the doors handed in (LynkCRM, LynkInv's quotes)",
      "built": false,
-     "where": "later sections"
+     "where": "later sections",
+     "build_in": "step 11"
     },
     {
      "id": "channels",
      "leader": "Agents in many channels (web, messaging, voice)",
      "lynkomni": "Not built: agents run inside the Business app and the browser",
      "built": false,
-     "where": "LynkAssist home section"
+     "where": "LynkAssist home section",
+     "build_in": "14"
     }
    ],
    "tasks_target": 20,
@@ -1244,7 +1291,8 @@
    "status": "building",
    "compared": "2026-12-17",
    "standalone": "ts/test/johnny_ast01.test.ts: the first two tests use LynkAssist's agent engine alone (records in memory)",
-   "joined": "ts/test/johnny_ast01.test.ts: the third test joins LynkCRM's records and LynkInv's quotes"
+   "joined": "ts/test/johnny_ast01.test.ts: the third test joins LynkCRM's records and LynkInv's quotes",
+   "tasks_in": "step 11"
   },
   {
    "id": "lynkvcard",
@@ -1480,7 +1528,8 @@
    "tasks_target": 20,
    "johnny_tasks": [],
    "status": "compared",
-   "compared": "2026-12-18"
+   "compared": "2026-12-18",
+   "tasks_in": "6"
   },
   {
    "id": "lynkqueue",
@@ -1569,7 +1618,8 @@
    "tasks_target": 20,
    "johnny_tasks": [],
    "status": "compared",
-   "compared": "2026-12-18"
+   "compared": "2026-12-18",
+   "tasks_in": "6"
   },
   {
    "id": "lynksurvey",
@@ -1647,35 +1697,40 @@
      "leader": "Text iQ topics and sentiment on comments",
      "lynkomni": "Not built; comments are shown from 5 up without names",
      "built": false,
-     "where": "LynkSurvey home section with LynkAssist"
+     "where": "LynkSurvey home section with LynkAssist",
+     "build_in": "step 11"
     },
     {
      "id": "drivers",
      "leader": "Driver iQ key driver analysis and predicted churn",
      "lynkomni": "Not built",
      "built": false,
-     "where": "LynkSurvey home section with LynkStat"
+     "where": "LynkSurvey home section with LynkStat",
+     "build_in": "step 11"
     },
     {
      "id": "intercepts",
      "leader": "Website and app intercepts, SMS distribution",
      "lynkomni": "Not built here; LynkSurvey's own ways (kiosk, POS, basic phone, LynkChat) exist; programme invitations by message come with the message register",
      "built": false,
-     "where": "LynkSurvey home section"
+     "where": "LynkSurvey home section",
+     "build_in": "7"
     },
     {
      "id": "benchmarks",
      "leader": "Industry benchmarks",
      "lynkomni": "Not built; waiting for real data from many businesses (groups below 5 hidden)",
      "built": false,
-     "where": "later, real data"
+     "where": "later, real data",
+     "build_in": "14"
     },
     {
      "id": "action_plans",
      "leader": "Action planning for units",
      "lynkomni": "Not built; follow-ups are per customer",
      "built": false,
-     "where": "LynkSurvey home section with LynkProj"
+     "where": "LynkSurvey home section with LynkProj",
+     "build_in": "step 11"
     }
    ],
    "tasks_target": 20,
@@ -1686,7 +1741,8 @@
    "status": "building",
    "compared": "2026-12-16",
    "standalone": "ts/test/johnny_srv01.test.ts: the first three tests use LynkSurvey's feedback engine alone (no LynkCRM)",
-   "joined": "ts/test/johnny_srv01.test.ts: the fourth test joins LynkCRM's service desk and LynkChat's inbox"
+   "joined": "ts/test/johnny_srv01.test.ts: the fourth test joins LynkCRM's service desk and LynkChat's inbox",
+   "tasks_in": "step 11"
   },
   {
    "id": "lynkexchange",
@@ -2422,7 +2478,8 @@
      "leader": "Team dashboard with prioritisation and CRM revenue",
      "lynkomni": "Staff feedback desk, rating trends, many-reports alert, leader tags and the owner's weekly summary in the Control Center",
      "built": false,
-     "where": "build table 115.2 section 12"
+     "where": "build table 115.2 section 12",
+     "build_in": "12"
     }
    ],
    "tasks_target": 20,
@@ -2524,7 +2581,8 @@
      "leader": "Reading needs the internet",
      "lynkomni": "Saved posts open offline in the LynkOmni app",
      "built": false,
-     "where": "build table 114.3, section 7"
+     "where": "build table 114.3, section 7",
+     "build_in": "7"
     }
    ],
    "tasks_target": 20,
@@ -2633,35 +2691,40 @@
      "leader": "Decision elements with several outcomes and their own paths",
      "lynkomni": "Conditions gate a run today; several outcomes with their own paths are to build",
      "built": false,
-     "where": null
+     "where": null,
+     "build_in": "step 11"
     },
     {
      "id": "schedules",
      "leader": "Scheduled flows and scheduled paths",
      "lynkomni": "Waits run on the clock today; flows started by a schedule are to build",
      "built": false,
-     "where": null
+     "where": null,
+     "build_in": "step 11"
     },
     {
      "id": "subflows",
      "leader": "Subflows called from other flows",
      "lynkomni": "Automations call each other by signal today; reusable sub-automations with inputs are to build",
      "built": false,
-     "where": null
+     "where": null,
+     "build_in": "step 11"
     },
     {
      "id": "saved_tests",
      "leader": "Test Mode saves debug runs as repeatable tests with expected results and coverage",
      "lynkomni": "Simulation on past events today; saved scenarios with expected results and coverage are to build",
      "built": false,
-     "where": null
+     "where": null,
+     "build_in": "step 11"
     },
     {
      "id": "any_record",
      "leader": "Triggers on any object's create, update or delete",
      "lynkomni": "Six business triggers today; a trigger on any registered record change is to build",
      "built": false,
-     "where": null
+     "where": null,
+     "build_in": "step 11"
     }
    ],
    "tasks_target": 20,
@@ -2671,7 +2734,8 @@
    "status": "building",
    "compared": "2026-12-17",
    "standalone": "ts/test/johnny_flw01.test.ts: the first three tests use LynkFlow's engine alone (records in memory)",
-   "joined": "ts/test/johnny_flw01.test.ts: the fourth test joins LynkCRM's records and LynkAcc's books"
+   "joined": "ts/test/johnny_flw01.test.ts: the fourth test joins LynkCRM's records and LynkAcc's books",
+   "tasks_in": "step 11"
   },
   {
    "id": "mesh",
