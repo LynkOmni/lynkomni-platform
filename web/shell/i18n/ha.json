@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "a1c4b3459962007439f04e3af057a4d5a25c76ab9878e95ad44f5db49186dbf1",
+ "source_sha256": "fff21d02ad6b55ebe825e88d2bb45cb03365d8e465ef8a455ad995d3c45a7da7",
  "texts": {
   "account_menu": "Asusu",
   "action_add": "Ƙara na farko",
@@ -1374,7 +1374,7 @@
   "state_sync_pending_title": "Ana jiran aikawa",
   "stay_offline": "Kasance ba tare da haɗi ba don adana data",
   "suggested_by_assist": "Shawarar LynkAssist",
-  "support_connecting": "Ana haɗa ku da wani a LynkOmni Support.",
+  "support_connecting": "Ana haɗa ku da wani a LynkSupport.",
   "switch_business": "Canza kasuwanci",
   "switch_role": "Canza matsayi",
   "switch_side": "Koma zuwa {side}",

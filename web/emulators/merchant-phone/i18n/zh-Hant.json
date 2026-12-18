@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
+ "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
  "texts": {
   "account": "帳戶",
   "active": "使用中",
@@ -691,7 +691,7 @@
   "stock_fine": "庫存正常。",
   "supplier": "供應商",
   "suppliers": "供應商列表",
-  "support_pinned": "LynkOmni 客服一律置頂。客服只有在你限時同意後才能查看你的資料。",
+  "support_pinned": "LynkSupport 一律置頂。客服只有在你限時同意後才能查看你的資料。",
   "support_welcome": "你好！關於 LynkOmni 的任何問題都可以問我們。",
   "sync": "同步",
   "ta_assign_staff": "指派",

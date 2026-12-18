@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
+ "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
  "texts": {
   "account": "கணக்கு",
   "active": "செயலில்",
@@ -691,7 +691,7 @@
   "stock_fine": "இருப்பு அளவுகள் சரியாக உள்ளன.",
   "supplier": "விநியோகஸ்தர்",
   "suppliers": "விநியோகஸ்தர்கள்",
-  "support_pinned": "LynkOmni Support எப்போதும் மேலே இருக்கும். உங்கள் கால வரம்புள்ள ஒப்புதலுடன் மட்டுமே உதவிக் குழு உங்கள் தரவைப் பார்க்கும்.",
+  "support_pinned": "LynkSupport எப்போதும் மேலே இருக்கும். உங்கள் கால வரம்புள்ள ஒப்புதலுடன் மட்டுமே உதவிக் குழு உங்கள் தரவைப் பார்க்கும்.",
   "support_welcome": "வணக்கம்! LynkOmni பற்றி எதையும் கேளுங்கள்.",
   "sync": "ஒத்திசைவு",
   "ta_assign_staff": "ஒதுக்கவும்",

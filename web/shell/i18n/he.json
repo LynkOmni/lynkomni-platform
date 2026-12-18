@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "a1c4b3459962007439f04e3af057a4d5a25c76ab9878e95ad44f5db49186dbf1",
+ "source_sha256": "fff21d02ad6b55ebe825e88d2bb45cb03365d8e465ef8a455ad995d3c45a7da7",
  "texts": {
   "account_menu": "חשבון",
   "action_add": "הוסיפו את הראשון",
@@ -1374,7 +1374,7 @@
   "state_sync_pending_title": "ממתין לשליחה",
   "stay_offline": "להישאר לא מחובר כדי לחסוך בנתונים",
   "suggested_by_assist": "הצעה של LynkAssist",
-  "support_connecting": "מחברים אותך לאדם ב־LynkOmni Support.",
+  "support_connecting": "מחברים אותך לאדם ב־LynkSupport.",
   "switch_business": "החלפת עסק",
   "switch_role": "החלפת תפקיד",
   "switch_side": "מעבר אל {side}",

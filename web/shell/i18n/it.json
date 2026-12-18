@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "a1c4b3459962007439f04e3af057a4d5a25c76ab9878e95ad44f5db49186dbf1",
+ "source_sha256": "fff21d02ad6b55ebe825e88d2bb45cb03365d8e465ef8a455ad995d3c45a7da7",
  "texts": {
   "account_menu": "Account",
   "action_add": "Aggiungi il primo",
@@ -1374,7 +1374,7 @@
   "state_sync_pending_title": "In attesa di invio",
   "stay_offline": "Resta offline per risparmiare dati",
   "suggested_by_assist": "Suggerito da LynkAssist",
-  "support_connecting": "Ti stiamo mettendo in contatto con una persona di LynkOmni Support.",
+  "support_connecting": "Ti stiamo mettendo in contatto con una persona di LynkSupport.",
   "switch_business": "Cambia attività",
   "switch_role": "Cambia ruolo",
   "switch_side": "Passa a {side}",

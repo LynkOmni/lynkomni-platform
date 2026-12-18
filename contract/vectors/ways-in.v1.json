@@ -811,6 +811,14 @@
   },
   {
    "a": [
+    "LynkSupport",
+    []
+   ],
+   "expect": "reserved",
+   "tidy": "LynkSupport"
+  },
+  {
+   "a": [
     "Lynk0mni",
     []
    ],

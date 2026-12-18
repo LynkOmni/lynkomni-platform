@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "a1c4b3459962007439f04e3af057a4d5a25c76ab9878e95ad44f5db49186dbf1",
+ "source_sha256": "fff21d02ad6b55ebe825e88d2bb45cb03365d8e465ef8a455ad995d3c45a7da7",
  "texts": {
   "account_menu": "اکاؤنٹ",
   "action_add": "پہلا شامل کریں",
@@ -1374,7 +1374,7 @@
   "state_sync_pending_title": "بھیجنے کا انتظار",
   "stay_offline": "ڈیٹا بچانے کے لیے آف لائن رہیں",
   "suggested_by_assist": "LynkAssist کی تجویز",
-  "support_connecting": "آپ کو LynkOmni Support کے ایک فرد سے ملایا جا رہا ہے۔",
+  "support_connecting": "آپ کو LynkSupport کے ایک فرد سے ملایا جا رہا ہے۔",
   "switch_business": "کاروبار بدلیں",
   "switch_role": "کردار بدلیں",
   "switch_side": "{side} پر جائیں",

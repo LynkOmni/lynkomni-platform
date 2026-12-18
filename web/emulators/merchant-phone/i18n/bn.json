@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
+ "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
  "texts": {
   "account": "অ্যাকাউন্ট",
   "active": "সক্রিয়",
@@ -691,7 +691,7 @@
   "stock_fine": "মজুদ ঠিক আছে।",
   "supplier": "সরবরাহকারী",
   "suppliers": "সরবরাহকারী",
-  "support_pinned": "LynkOmni Support সবসময় ওপরে থাকে। আপনার সময়-সীমিত সম্মতি থাকলে তবেই সহায়তা দল আপনার তথ্য দেখে।",
+  "support_pinned": "LynkSupport সবসময় ওপরে থাকে। আপনার সময়-সীমিত সম্মতি থাকলে তবেই সহায়তা দল আপনার তথ্য দেখে।",
   "support_welcome": "নমস্কার! LynkOmni নিয়ে যেকোনো কিছু জিজ্ঞাসা করুন।",
   "sync": "সিঙ্ক",
   "ta_assign_staff": "দায়িত্ব দিন",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
+ "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
  "texts": {
   "account": "Cuenta",
   "active": "Activo",
@@ -691,7 +691,7 @@
   "stock_fine": "Los niveles de inventario están bien.",
   "supplier": "Proveedor",
   "suppliers": "Proveedores",
-  "support_pinned": "El soporte de LynkOmni siempre está arriba. Soporte solo ve tus datos con tu consentimiento por tiempo limitado.",
+  "support_pinned": "LynkSupport siempre está arriba. Soporte solo ve tus datos con tu consentimiento por tiempo limitado.",
   "support_welcome": "¡Hola! Pregúntanos lo que quieras sobre LynkOmni.",
   "sync": "Sincronización",
   "ta_assign_staff": "Asignar",

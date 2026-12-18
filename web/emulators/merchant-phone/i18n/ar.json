@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
+ "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
  "texts": {
   "account": "الحساب",
   "active": "نشط",
@@ -691,7 +691,7 @@
   "stock_fine": "مستويات المخزون جيدة.",
   "supplier": "المورّد",
   "suppliers": "المورّدون",
-  "support_pinned": "دعم LynkOmni في الأعلى دائمًا. لا يرى الدعم بياناتك إلا بموافقتك المحدودة المدة.",
+  "support_pinned": "LynkSupport في الأعلى دائمًا. لا يرى الدعم بياناتك إلا بموافقتك المحدودة المدة.",
   "support_welcome": "مرحبًا! اسألنا أي شيء عن LynkOmni.",
   "sync": "المزامنة",
   "ta_assign_staff": "إسناد",

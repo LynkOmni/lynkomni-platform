@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "a1c4b3459962007439f04e3af057a4d5a25c76ab9878e95ad44f5db49186dbf1",
+ "source_sha256": "fff21d02ad6b55ebe825e88d2bb45cb03365d8e465ef8a455ad995d3c45a7da7",
  "texts": {
   "account_menu": "Akaun",
   "action_add": "Tambah yang pertama",
@@ -1374,7 +1374,7 @@
   "state_sync_pending_title": "Menunggu untuk dihantar",
   "stay_offline": "Kekal luar talian untuk menjimatkan data",
   "suggested_by_assist": "Dicadangkan oleh LynkAssist",
-  "support_connecting": "Menghubungkan anda dengan seseorang di LynkOmni Support.",
+  "support_connecting": "Menghubungkan anda dengan seseorang di LynkSupport.",
   "switch_business": "Tukar perniagaan",
   "switch_role": "Tukar peranan",
   "switch_side": "Tukar ke {side}",

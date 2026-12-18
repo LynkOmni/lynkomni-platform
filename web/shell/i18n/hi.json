@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "a1c4b3459962007439f04e3af057a4d5a25c76ab9878e95ad44f5db49186dbf1",
+ "source_sha256": "fff21d02ad6b55ebe825e88d2bb45cb03365d8e465ef8a455ad995d3c45a7da7",
  "texts": {
   "account_menu": "खाता",
   "action_add": "पहला जोड़ें",
@@ -1374,7 +1374,7 @@
   "state_sync_pending_title": "भेजने की प्रतीक्षा",
   "stay_offline": "डेटा बचाने के लिए ऑफ़लाइन रहें",
   "suggested_by_assist": "LynkAssist का सुझाव",
-  "support_connecting": "आपको LynkOmni Support के एक व्यक्ति से जोड़ा जा रहा है।",
+  "support_connecting": "आपको LynkSupport के एक व्यक्ति से जोड़ा जा रहा है।",
   "switch_business": "व्यवसाय बदलें",
   "switch_role": "भूमिका बदलें",
   "switch_side": "{side} पर जाएँ",

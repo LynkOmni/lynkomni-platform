@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
+ "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
  "texts": {
   "account": "Профил",
   "active": "Активно",
@@ -691,7 +691,7 @@
   "stock_fine": "Нивата на наличност са наред.",
   "supplier": "Доставчик",
   "suppliers": "Доставчици",
-  "support_pinned": "LynkOmni Support винаги е най-горе. Поддръжката вижда данните ви само с вашето ограничено във времето съгласие.",
+  "support_pinned": "LynkSupport винаги е най-горе. Поддръжката вижда данните ви само с вашето ограничено във времето съгласие.",
   "support_welcome": "Здравейте! Питайте ни каквото искате за LynkOmni.",
   "sync": "Синхронизиране",
   "ta_assign_staff": "Възлагане",

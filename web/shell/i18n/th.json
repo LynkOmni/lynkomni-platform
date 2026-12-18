@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "a1c4b3459962007439f04e3af057a4d5a25c76ab9878e95ad44f5db49186dbf1",
+ "source_sha256": "fff21d02ad6b55ebe825e88d2bb45cb03365d8e465ef8a455ad995d3c45a7da7",
  "texts": {
   "account_menu": "บัญชี",
   "action_add": "เพิ่มรายการแรก",
@@ -1374,7 +1374,7 @@
   "state_sync_pending_title": "รอส่ง",
   "stay_offline": "อยู่ออฟไลน์เพื่อประหยัดข้อมูล",
   "suggested_by_assist": "แนะนำโดย LynkAssist",
-  "support_connecting": "กำลังเชื่อมต่อคุณกับเจ้าหน้าที่ของ LynkOmni Support",
+  "support_connecting": "กำลังเชื่อมต่อคุณกับเจ้าหน้าที่ของ LynkSupport",
   "switch_business": "สลับธุรกิจ",
   "switch_role": "สลับบทบาท",
   "switch_side": "สลับไปที่ {side}",

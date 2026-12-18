@@ -28,6 +28,7 @@ class Register(unittest.TestCase):
             self.assertEqual(WI.display_name_problem(bad), "contact", bad)
         self.assertEqual(WI.display_name_problem("🙂🙂"), "emoji_only")
         self.assertEqual(WI.display_name_problem("LynkOmni Support"), "reserved")
+        self.assertEqual(WI.display_name_problem("LynkSupport"), "reserved")
         self.assertEqual(WI.display_name_problem("Grace", checked=["grace"]), "copies_checked")
 
     def test_the_box_starts_with_the_given_name(self):

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
+ "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
  "texts": {
   "account": "Asusu",
   "active": "Mai aiki",
@@ -691,7 +691,7 @@
   "stock_fine": "Matakan kaya suna lafiya.",
   "supplier": "Mai kawo kaya",
   "suppliers": "Masu kawo kaya",
-  "support_pinned": "LynkOmni Support yana sama kullum. Taimako yana ganin bayananku da izininku na ɗan lokaci kawai.",
+  "support_pinned": "LynkSupport yana sama kullum. Taimako yana ganin bayananku da izininku na ɗan lokaci kawai.",
   "support_welcome": "Sannu! Tambaye mu komai game da LynkOmni.",
   "sync": "Daidaitawa",
   "ta_assign_staff": "Ba da aiki",

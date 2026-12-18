@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "a1c4b3459962007439f04e3af057a4d5a25c76ab9878e95ad44f5db49186dbf1",
+ "source_sha256": "fff21d02ad6b55ebe825e88d2bb45cb03365d8e465ef8a455ad995d3c45a7da7",
  "texts": {
   "account_menu": "帳戶",
   "action_add": "新增第一個",
@@ -1374,7 +1374,7 @@
   "state_sync_pending_title": "等待傳送",
   "stay_offline": "保持離線以節省流量",
   "suggested_by_assist": "LynkAssist 建議",
-  "support_connecting": "正在為您接通 LynkOmni Support 的工作人員。",
+  "support_connecting": "正在為您接通 LynkSupport 的工作人員。",
   "switch_business": "切換商家",
   "switch_role": "切換角色",
   "switch_side": "切換到{side}",

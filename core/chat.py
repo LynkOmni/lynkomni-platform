@@ -31,7 +31,7 @@ def can_move(old, new, writer):
 
 def shown_state(state, reader, reader_shows_seen=True):
     """The state the writer sees. A person who turned 'seen' off is never shown as having seen: their messages stop at
-    accepted. A business's team, LynkOmni Support and LynkAssist always show seen."""
+    accepted. A business's team, LynkSupport and LynkAssist always show seen."""
     if state == "confirmed" and reader not in ALWAYS_SEEN and not reader_shows_seen:
         return "accepted"
     return state

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "a1c4b3459962007439f04e3af057a4d5a25c76ab9878e95ad44f5db49186dbf1",
+ "source_sha256": "fff21d02ad6b55ebe825e88d2bb45cb03365d8e465ef8a455ad995d3c45a7da7",
  "texts": {
   "account_menu": "Tài khoản",
   "action_add": "Thêm mục đầu tiên",
@@ -1374,7 +1374,7 @@
   "state_sync_pending_title": "Đang chờ gửi",
   "stay_offline": "Giữ ngoại tuyến để tiết kiệm dữ liệu",
   "suggested_by_assist": "LynkAssist gợi ý",
-  "support_connecting": "Đang kết nối bạn với nhân viên LynkOmni Support.",
+  "support_connecting": "Đang kết nối bạn với nhân viên LynkSupport.",
   "switch_business": "Đổi doanh nghiệp",
   "switch_role": "Đổi vai trò",
   "switch_side": "Chuyển sang {side}",

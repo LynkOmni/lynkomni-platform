@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
+ "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
  "texts": {
   "account": "حساب",
   "active": "فعال",
@@ -691,7 +691,7 @@
   "stock_fine": "سطح موجودی خوب است.",
   "supplier": "تأمین‌کننده",
   "suppliers": "تأمین‌کنندگان",
-  "support_pinned": "پشتیبانی LynkOmni همیشه بالاست. پشتیبانی فقط با رضایت زمان‌دار شما داده‌هایتان را می‌بیند.",
+  "support_pinned": "LynkSupport همیشه بالاست. پشتیبانی فقط با رضایت زمان‌دار شما داده‌هایتان را می‌بیند.",
   "support_welcome": "سلام! هر چه درباره LynkOmni می‌خواهید بپرسید.",
   "sync": "همگام‌سازی",
   "ta_assign_staff": "واگذاری",

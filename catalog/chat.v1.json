@@ -104,7 +104,7 @@
    "confirmed",
    "failed"
   ],
-  "seen_choice": "A person may turn off 'seen'; their reader's messages then stop at accepted. A business's team, LynkOmni Support and LynkAssist always show seen, so customers know they were read."
+  "seen_choice": "A person may turn off 'seen'; their reader's messages then stop at accepted. A business's team, LynkSupport and LynkAssist always show seen, so customers know they were read."
  },
  "edit": {
   "window_minutes": 15,

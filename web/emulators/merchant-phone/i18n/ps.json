@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
+ "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
  "texts": {
   "account": "حساب",
   "active": "فعال",
@@ -691,7 +691,7 @@
   "stock_fine": "د ذخیرې کچه سمه ده.",
   "supplier": "عرضه کوونکی",
   "suppliers": "عرضه کوونکي",
-  "support_pinned": "د LynkOmni ملاتړ تل پورته دی. ملاتړ ستاسو معلومات یوازې ستاسو د محدود وخت رضایت سره ګوري.",
+  "support_pinned": "LynkSupport تل پورته دی. ملاتړ ستاسو معلومات یوازې ستاسو د محدود وخت رضایت سره ګوري.",
   "support_welcome": "سلام! د LynkOmni په اړه هر څه وپوښتئ.",
   "sync": "همغږي",
   "ta_assign_staff": "سپارل",

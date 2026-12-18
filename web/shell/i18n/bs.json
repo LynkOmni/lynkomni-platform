@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "a1c4b3459962007439f04e3af057a4d5a25c76ab9878e95ad44f5db49186dbf1",
+ "source_sha256": "fff21d02ad6b55ebe825e88d2bb45cb03365d8e465ef8a455ad995d3c45a7da7",
  "texts": {
   "account_menu": "Račun",
   "action_add": "Dodaj prvi",
@@ -1374,7 +1374,7 @@
   "state_sync_pending_title": "Čeka slanje",
   "stay_offline": "Ostanite izvan mreže da uštedite podatke",
   "suggested_by_assist": "Predložio LynkAssist",
-  "support_connecting": "Povezujemo vas s osobom iz LynkOmni Support.",
+  "support_connecting": "Povezujemo vas s osobom iz LynkSupport.",
   "switch_business": "Promijeni kompaniju",
   "switch_role": "Promijeni ulogu",
   "switch_side": "Prebaci na {side}",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "a1c4b3459962007439f04e3af057a4d5a25c76ab9878e95ad44f5db49186dbf1",
+ "source_sha256": "fff21d02ad6b55ebe825e88d2bb45cb03365d8e465ef8a455ad995d3c45a7da7",
  "texts": {
   "account_menu": "অ্যাকাউন্ট",
   "action_add": "প্রথমটি যোগ করুন",
@@ -1374,7 +1374,7 @@
   "state_sync_pending_title": "পাঠানোর অপেক্ষায়",
   "stay_offline": "ডেটা বাঁচাতে অফলাইনে থাকুন",
   "suggested_by_assist": "LynkAssist-এর পরামর্শ",
-  "support_connecting": "আপনাকে LynkOmni Support-এর একজনের সঙ্গে যুক্ত করা হচ্ছে।",
+  "support_connecting": "আপনাকে LynkSupport-এর একজনের সঙ্গে যুক্ত করা হচ্ছে।",
   "switch_business": "ব্যবসা বদলান",
   "switch_role": "ভূমিকা বদলান",
   "switch_side": "{side}-এ যান",

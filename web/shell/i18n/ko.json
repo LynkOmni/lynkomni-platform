@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "a1c4b3459962007439f04e3af057a4d5a25c76ab9878e95ad44f5db49186dbf1",
+ "source_sha256": "fff21d02ad6b55ebe825e88d2bb45cb03365d8e465ef8a455ad995d3c45a7da7",
  "texts": {
   "account_menu": "계정",
   "action_add": "첫 항목 추가",
@@ -1374,7 +1374,7 @@
   "state_sync_pending_title": "전송 대기 중",
   "stay_offline": "데이터 절약을 위해 오프라인 유지",
   "suggested_by_assist": "LynkAssist 추천",
-  "support_connecting": "LynkOmni Support 담당자와 연결하고 있습니다.",
+  "support_connecting": "LynkSupport 담당자와 연결하고 있습니다.",
   "switch_business": "비즈니스 전환",
   "switch_role": "역할 전환",
   "switch_side": "{side}(으)로 전환",
