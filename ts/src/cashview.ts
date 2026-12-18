@@ -17,6 +17,7 @@ import { hintFor } from "./hints.js";
 import type { HintKind } from "./hints.js";
 import { deliverOutput, outputsHtml, OUTPUT_KINDS } from "./outputs.js";
 import type { DocCell, OutDoc, OutputKind } from "./outputs.js";
+import { sampleOther, sampleQuote } from "./samplefx.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 type Chip = "queued" | "sent" | "accepted" | "confirmed" | "failed";
@@ -278,9 +279,12 @@ export class CfView {
     const plus = (d: number): string => { const x = new Date(`${today}T00:00:00Z`); x.setUTCDate(x.getUTCDate() + d); return x.toISOString().slice(0, 10); };
     if (!b.entries.length) {
       const cap = b.ownerIn({ date: plus(-30), amount: 8_000_000, way: "bank", by: O });
-      const eurOk = b.addBankAccount({ name: this.t("cf_s_euro"), bank: this.t("cf_s_bank"), currency: base === "EUR" ? "GBP" : "EUR", by: O, currencies: [base, "EUR", "GBP"] });
-      if (eurOk.ok) {
-        const d = b.draftJournal({ date: plus(-25), lines: [[eurOk.id!, 1_200_000, 0], ["4000", 0, 1_200_000]], ref: "INV-EU-9", by: A, currency: base === "EUR" ? "GBP" : "EUR", rate: { num: 108, den: 100, source: "central_bank", date: plus(-25) } });
+      // The second account is in the sample's other currency; its first receipt is posted only when the placeholder table knows
+      // a rate between that currency and the books' own (samplefx.ts), never at a guessed one.
+      const other = sampleOther(base), q = sampleQuote(other, base);
+      const eurOk = b.addBankAccount({ name: this.t("cf_s_euro"), bank: this.t("cf_s_bank"), currency: other, by: O, currencies: [base, other] });
+      if (eurOk.ok && q !== null) {
+        const d = b.draftJournal({ date: plus(-25), lines: [[eurOk.id!, 1_200_000, 0], ["4000", 0, 1_200_000]], ref: "INV-EU-9", by: A, currency: other, rate: { num: q, den: 10000, source: "central_bank", date: plus(-25) } });
         if (d.ok && b.submitDraft(d.id!, A).ok) { const p = b.pending.at(-1); if (p) b.approvePending(p.id, J); }
       }
       if (cap.ok) {

@@ -14,6 +14,7 @@ import { hintFor } from "./hints.js";
 import type { HintKind } from "./hints.js";
 import { deliverOutput, outputsHtml, OUTPUT_KINDS } from "./outputs.js";
 import type { DocCell, OutDoc, OutputKind } from "./outputs.js";
+import { sampleOther, sampleQuote } from "./samplefx.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 type Chip = "queued" | "sent" | "accepted" | "confirmed" | "failed";
@@ -212,15 +213,15 @@ export class TsView {
     const X = this.X, day = this.c.today;
     const exp = X.exposures.length ? this.table(["ts_col_ref", "ts_col_kind", "ts_col_amount", "ts_col_due", ""], X.exposures.map((x) => [tsEsc(x.ref), tsEsc(this.t(`ts_exp_${x.kind}`)), tsEsc(this.money(x.amount, x.currency)), `<bdi>${tsEsc(x.due)}</bdi>`,
       x.settled ? `${this.c.chip("confirmed")} ${tsEsc(this.t("ts_paid_on", { d: tsIso(x.settled) }))}` : this.reader() ? this.acts([this.btn(`paid:${x.id}`, "ts_mark_paid", "link")]) : ""]), [2]) : this.none("ts_no_exposures");
-    const addExp = this.reader() ? `<div class="acl-form">${this.field("tsERef", "eref", "ts_col_ref", "ts_hint_ref")}${this.field("tsECur", "ecur", "ts_col_currency", "raw:EUR")}${this.field("tsEAmt", "eamt", "ts_col_amount", "raw:490000.00", "decimal")}${this.field("tsEDue", "edue", "ts_col_due", "of_hint_date", "numeric")}</div><div class="acl-acts">${this.btn("addexp", "ts_add_exposure")}</div>` : "";
+    const addExp = this.reader() ? `<div class="acl-form">${this.field("tsERef", "eref", "ts_col_ref", "ts_hint_ref")}${this.field("tsECur", "ecur", "ts_col_currency", `raw:${this.otherCur()}`)}${this.field("tsEAmt", "eamt", "ts_col_amount", "raw:490000.00", "decimal")}${this.field("tsEDue", "edue", "ts_col_due", "of_hint_date", "numeric")}</div><div class="acl-acts">${this.btn("addexp", "ts_add_exposure")}</div>` : "";
     const pol = X.policies.length ? this.table(["ts_col_objective", "ts_col_method", "ts_col_who", "ts_col_validated"], X.policies.map((p) => [tsEsc(p.objective), tsEsc(`${this.t(`ts_method_${p.method}`)} · ${tsBp(p.ratio_bp)}`), tsEsc(this.person(p.by)),
       p.validatedBy ? `${this.c.chip("confirmed")} ${tsEsc(this.person(p.validatedBy))}` : this.boss() && p.by !== this.who ? this.acts([this.btn(`validate:${p.id}`, "ts_validate", "primary")]) : `${this.c.chip("sent")} ${tsEsc(this.t("ts_waiting_validation"))}`])) : this.none("ts_no_policies");
-    const addPol = this.reader() ? `<div class="acl-form">${this.field("tsPObj", "pobj", "ts_col_objective", "ts_hint_objective")}${this.field("tsPStr", "pstr", "ts_f_strategy", "ts_hint_strategy")}${this.field("tsPRisk", "prisk", "ts_f_hedged_risk", "raw:EUR/USD")}</div><div class="acl-acts">${this.btn("addpol", "ts_add_policy")}</div>` : "";
+    const addPol = this.reader() ? `<div class="acl-form">${this.field("tsPObj", "pobj", "ts_col_objective", "ts_hint_objective")}${this.field("tsPStr", "pstr", "ts_f_strategy", "ts_hint_strategy")}${this.field("tsPRisk", "prisk", "ts_f_hedged_risk", `raw:${this.otherCur()}/${this.X.base}`)}</div><div class="acl-acts">${this.btn("addpol", "ts_add_policy")}</div>` : "";
     const fwd = X.forwards.length ? this.table(["ts_col_name", "ts_col_notional", "ts_col_rate", "ts_col_maturity", "ts_col_fair_value", ""], X.forwards.map((f) => [
       `<strong>${tsEsc(f.name)}</strong><br><span class="note">${tsEsc(this.hedgeWords(f))}</span>`, tsEsc(this.money(f.notional, f.buy)), tsEsc(`${(f.rate.num / f.rate.den).toFixed(4)}`), `<bdi>${tsEsc(f.maturity)}</bdi>`, tsEsc(this.money(f.marks.at(-1)?.fv ?? 0, f.sell)),
       this.acts([this.btn(`open:${f.id}`, this.open === f.id ? "ts_hide" : "ts_show", "link")])]), [1, 2, 4]) : this.none("ts_no_forwards");
     const f = X.forwards.find((x) => x.id === this.open);
-    const addFwd = this.reader() ? `<div class="acl-form">${this.field("tsFName", "fname", "ts_col_name", "ts_hint_forward")}${this.field("tsFCur", "fcur", "ts_f_buy_currency", "raw:EUR")}${this.field("tsFAmt", "famt", "ts_col_notional", "raw:500000.00", "decimal")}${this.field("tsFRate", "frate", "ts_col_rate", "raw:1.1000", "decimal")}${this.field("tsFSrc", "fsrc", "ts_col_source", "ts_hint_quote")}${this.field("tsFMat", "fmat", "ts_col_maturity", "of_hint_date", "numeric")}</div><div class="acl-acts">${this.btn("addfwd", "ts_add_forward")}</div>` : "";
+    const addFwd = this.reader() ? `<div class="acl-form">${this.field("tsFName", "fname", "ts_col_name", "ts_hint_forward")}${this.field("tsFCur", "fcur", "ts_f_buy_currency", `raw:${this.otherCur()}`)}${this.field("tsFAmt", "famt", "ts_col_notional", "raw:500000.00", "decimal")}${this.field("tsFRate", "frate", "ts_col_rate", this.quoteHint(110), "decimal")}${this.field("tsFSrc", "fsrc", "ts_col_source", "ts_hint_quote")}${this.field("tsFMat", "fmat", "ts_col_maturity", "of_hint_date", "numeric")}</div><div class="acl-acts">${this.btn("addfwd", "ts_add_forward")}</div>` : "";
     const ex = X.exposure(day);
     const expo = ex.length ? this.table(["ts_col_currency", "ts_col_bank", "ts_col_items", "ts_col_forwards", "ts_col_net"], ex.map((r) => [`<bdi>${tsEsc(r.currency)}</bdi>`, tsEsc(this.money(r.bank, r.currency)), tsEsc(this.money(r.items, r.currency)), tsEsc(this.money(r.forwards, r.currency)), `<strong>${tsEsc(this.money(r.net, r.currency))}</strong>`]), [1, 2, 3, 4]) : this.none();
     return `${this.top("acc_hedging")}${this.section("ts_exposure", expo, "ts_exposure_rule")}${this.section("ts_exposures", `${exp}${addExp}`)}${this.section("ts_policies", `${pol}${addPol}`, "ts_policies_rule")}${this.section("ts_forwards", fwd, "ts_forwards_rule")}${f ? this.forwardDetail(f) : ""}${addFwd ? this.section("ts_add_forward", addFwd) : ""}`;
@@ -236,7 +237,7 @@ export class TsView {
     const marks = f.marks.length ? this.table(["ts_col_when", "ts_col_rate", "ts_col_fair_value", "ts_col_offset", "ts_col_reserve"], f.marks.map((m) => [`<bdi>${tsEsc(m.date)}</bdi>`, `${tsEsc((m.rate.num / m.rate.den).toFixed(4))}<br><span class="note">${tsEsc(m.rate.source)}</span>`, tsEsc(this.money(m.fv, f.sell)), m.offsetBp === null ? "—" : tsEsc(tsBp(m.offsetBp)), tsEsc(this.money(m.reserve, f.sell))]), [2, 3, 4]) : this.none("ts_no_marks");
     const valid = X.policies.filter((p) => p.validatedBy), open = X.exposures.filter((x) => !x.settled && x.currency === f.buy && x.kind === "payable");
     const designate = f.approvedBy && !f.hedge && !f.settled && this.reader() ? (valid.length ? `<div class="acl-form">${this.select("tsDPol", "dpol", "ts_policies", valid.map((p) => [p.id, p.objective] as [string, string]))}${this.select("tsDExp", "dexp", "ts_exposures", open.map((x) => [x.id, x.ref] as [string, string]))}</div><div class="acl-acts">${this.btn(`designate:${f.id}`, "ts_designate", "primary")}</div>` : noticeHtml(this.t, { level: "info", text: this.t("ts_why_policy"), how: this.t("ts_policy_how") })) : "";
-    const mark = f.approvedBy && !f.settled && this.reader() ? `<div class="acl-form">${this.field("tsMDay", "mday", "ts_col_when", "of_hint_date", "numeric")}${this.field("tsMRate", "mrate", "ts_col_rate", "raw:1.1200", "decimal")}${this.field("tsMSrc", "msrc", "ts_col_source", "ts_hint_quote")}</div><div class="acl-acts">${this.btn(`mark:${f.id}`, "ts_measure", "primary")}</div>` : "";
+    const mark = f.approvedBy && !f.settled && this.reader() ? `<div class="acl-form">${this.field("tsMDay", "mday", "ts_col_when", "of_hint_date", "numeric")}${this.field("tsMRate", "mrate", "ts_col_rate", this.quoteHint(112), "decimal")}${this.field("tsMSrc", "msrc", "ts_col_source", "ts_hint_quote")}</div><div class="acl-acts">${this.btn(`mark:${f.id}`, "ts_measure", "primary")}</div>` : "";
     const settle = f.marks.at(-1)?.date === f.maturity && !f.settled && this.reader() ? `<div class="acl-form">${this.field("tsSRef", "sref", "ts_f_bank_ref", "raw:FX-778")}</div><div class="acl-acts">${this.btn(`settle:${f.id}`, "ts_settle", "primary")}</div>` : f.settled ? `<p>${this.c.chip("confirmed")} ${tsEsc(this.t("ts_settled_on", { d: tsIso(f.settled.date), r: f.settled.bankRef }))}</p>` : "";
     return `${this.section(f.name, `<p>${this.approvedCell(f)} · ${tsEsc(this.hedgeWords(f))}</p>${this.acts(acts)}${designate}`, undefined, true)}${this.section("ts_marks", `${marks}${mark}${settle}`, "ts_marks_rule")}`;
   }
@@ -279,16 +280,29 @@ export class TsView {
     if (V.ok) { X.approveInvestment(V.id!, J); ok(X.buy(V.id!, A)); X.setRisk(V.id!, { stage: 1, pd12Bp: 50, pdLifeBp: 300, lgdBp: 4500, source: this.t("ts_s_rating") }, A); ok(X.postCreditLoss(V.id!, start, A)); ok(X.postInvestmentPeriod(V.id!, 1, A)); }
     const due = addMonths(today, 2), trade = addMonths(today, -1);
     // The hedged payable is in a currency other than the books' own: euros, or US dollars when the books are in euros.
-    const fx = X.base === "EUR" ? "USD" : "EUR";
+    const fx = this.otherCur();
     const P = X.addExposure({ kind: "payable", currency: fx, amount: 4_900_000, due, ref: this.t("ts_s_payable") }, A);
     const pol = X.addPolicy({ objective: this.t("ts_s_objective"), strategy: this.t("ts_s_strategy"), hedged_risk: `${fx}/${X.base}`, instrument: "fx_forward", ratio_bp: 10000, method: "dollar_offset" }, A);
     if (pol.ok) X.validatePolicy(pol.id!, O);
-    const F = X.addForward({ name: this.t("ts_s_forward"), buy: fx, notional: 5_000_000, rate: { num: 11000, den: 10000, source: this.t("ts_s_quote") }, trade, maturity: due }, A);
-    if (F.ok && P.ok && pol.ok) { X.approveForward(F.id!, J); X.designate(F.id!, { policy: pol.id!, exposure: P.id!, from: trade }, A); ok(X.mark(F.id!, { date: today, rate: { num: 11200, den: 10000, source: this.t("ts_s_quote") } }, A)); }
+    // The quote comes from the placeholder rate table, so it fits the books' own currency; where either currency has no rate
+    // there, the sample has no forward to hedge with (never a guessed rate). The mark moves the quote by 112/110, as a sample.
+    const q = sampleQuote(fx, X.base);
+    const F = q === null ? null : X.addForward({ name: this.t("ts_s_forward"), buy: fx, notional: 5_000_000, rate: { num: q, den: 10000, source: this.t("ts_s_quote") }, trade, maturity: due }, A);
+    if (q !== null && F?.ok && P.ok && pol.ok) { X.approveForward(F.id!, J); X.designate(F.id!, { policy: pol.id!, exposure: P.id!, from: trade }, A); ok(X.mark(F.id!, { date: today, rate: { num: Math.round(q * 112 / 110), den: 10000, source: this.t("ts_s_quote") } }, A)); }
     this.who = A; this.sampleOn = true; this.open = L.id ?? "";
   }
 
   reset(): void { this.note = null; }
+
+  /** The other currency of the sample and the hints: euros, or US dollars when the books are in euros. */
+  private otherCur(): string { return sampleOther(this.X.base); }
+  /** A rate hint from the placeholder table (moved by per/110), or the plain number hint when no rate is known. */
+  private quoteHint(per: number): string {
+    const q = sampleQuote(this.otherCur(), this.X.base);
+    if (q === null) return "fmt:amount";
+    const n = Math.round(q * per / 110), whole = Math.floor(n / 10000), frac = String(n % 10000).padStart(4, "0");
+    return `raw:${whole}.${frac}`;
+  }
 
   // ---- buttons and typing ---------------------------------------------------------------------------------------------------------------
   private jump: string | null = null;
