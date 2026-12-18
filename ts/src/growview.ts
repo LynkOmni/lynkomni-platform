@@ -10,6 +10,8 @@ import { CAMPAIGNS } from "./campaigns.generated.js";
 import { LiveGrow, grDomainCheck, grOutbox } from "./growlive.js";
 import type { GrCampaign, GrChannel, GrPerson, GrRole, GrSimulation, GrStep, GrSkip, GrModel } from "./growlive.js";
 import { noticeHtml } from "./errorbox.js";
+import { DataGrid } from "./datagrid.js";
+import type { GridCol } from "./datagrid.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export interface GrCtx { t: Tf; icon: (id: string) => string; today: string; money?: (minor: number) => string }
@@ -145,12 +147,32 @@ export class GrView {
     const chPick = this.select("grCh", "channel", "gr_col_channel", (Object.keys(GRV.channels) as GrChannel[]).map((k) => [k, this.t(`gr_ch_${k}`)]));
     return `${this.top("gr_audience")}<p class="note">${grEsc(this.t("gr_people", { n: X.contacts.size }))}</p>${this.section("gr_segments", `<div class="acl-form">${chPick}</div>` + (segs.length ? this.table(["gr_segment", "gr_col_kind", "gr_col_matched", "gr_col_eligible", "gr_col_skipped"], segs, [2, 3]) : this.none()), "gr_segments_rule")}${this.section("gr_suppressions", sup, "gr_suppressions_rule")}${this.section("gr_caps", caps + lower, "gr_caps_rule")}`;
   }
+  /** The test list is typed or pasted as one table (name, email); Save checks every row and keeps the list only when all are good,
+   *  since the engine replaces the list as a whole (at most the register's number, never a customer). */
+  private tl = new DataGrid("tl", [], 0); tlWhy: (string | null)[] = [];
+  private tlGrid(): DataGrid {
+    const cols: GridCol[] = [{ key: "name", label: "crl_f_name", kind: "text", hint: "gw_hint_fld_name" }, { key: "email", label: "crl_f_email", kind: "text", format: "email" }];
+    const g = new DataGrid("tl", cols, 0);
+    g.rows = this.tl.rows.length ? this.tl.rows : [{ name: "", email: "" }, { name: "", email: "" }];
+    (g as unknown as { pasted: string }).pasted = (this.tl as unknown as { pasted: string }).pasted ?? "";
+    this.tl = g; return g;
+  }
+  private saveTestList(): void {
+    const g = this.tlGrid(), rows = g.filled();
+    const why = rows.map((r) => !(r["name"] ?? "").trim() ? "gr_why_name" : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((r["email"] ?? "").trim()) ? "gw_why_bad_email" : null);
+    this.tlWhy = why;
+    if (!rows.length) { this.said({ ok: false, why: "name" }, ""); return; }
+    if (why.some((x) => x)) { g.rows = rows; this.note = { ok: false, text: this.t("crl_rows_to_fix", { n: why.filter((x) => x).length }) }; return; }
+    const r = this.X.setSeeds(rows.map((x) => ({ name: (x["name"] ?? "").trim(), email: (x["email"] ?? "").trim() })), this.who);
+    if (this.said(r, "acl_rows_saved", { n: rows.length })) { g.reset(2); this.tlWhy = []; }
+  }
   private emailPage(): string {
     const X = this.X;
     const doms = [...X.domains.values()].map((d) => [grEsc(d.name), grEsc(this.t(`gr_dom_${d.state}`)), grEsc(GRV.domains.records.map((r) => `${r.toUpperCase()} ${this.t(d.records[r] ? "gr_found" : "gr_missing")}`).join(" · ")),
       d.state === "verified" ? "" : this.btn(`verify:${d.name}`, "gr_check")]);
     const add = `${this.field("grDom", "domain", "gr_domain", "=mail.yourshop.example")}<div class="acl-acts">${this.btn("domain", "gr_add_domain")}</div>`;
-    const seeds = X.seeds.length ? `<ul class="rows">${X.seeds.map((s) => `<li class="crl-row"><span>${grEsc(s.name)}</span><span class="note">${grEsc(s.email)}</span></li>`).join("")}</ul>` : this.none();
+    const seeds = `${X.seeds.length ? `<ul class="rows">${X.seeds.map((s) => `<li class="crl-row"><span>${grEsc(s.name)}</span><span class="note">${grEsc(s.email)}</span></li>`).join("")}</ul>` : this.none()}
+      ${this.tlGrid().html(this.c.t, grEsc, "of:gr:grid", this.tlWhy)}<div class="acl-acts">${this.btn("testlist", "acl_save", "primary")}</div>`;   // the whole test list at once, typed or pasted
     const log = X.log.slice(-30).reverse().map((l) => [grEsc(this.when(l.at)), grEsc(l.who === "system" ? this.t("fw_system") : this.name(l.who)), grEsc(this.t(`gr_log_${l.kind}`)), grEsc(X.campaign(l.campaign)?.name ?? ""), grEsc(l.channel ? (l.channel in GRV.channels ? this.t(`gr_ch_${l.channel}`) : l.channel) : ""), grEsc(this.whyWord(l.why) || "")]);
     return `${this.top("gr_email")}${this.section("gr_domains", (doms.length ? this.table(["gr_domain", "of_col_state", "gr_col_records", "of_col_action"], doms) : this.none()) + add, "gr_domains_rule")}${this.section("gr_test_list", seeds, "gr_test_rule")}${this.section("gr_log", log.length ? this.table(["of_col_date", "fw_col_by", "fw_col_what", "gr_col_campaign", "gr_col_channel", "fw_col_why"], log) : this.none(), "gr_log_rule")}`;
   }
@@ -237,6 +259,8 @@ export class GrView {
     else if (k === "pause") this.said(X.pause(v, this.who), "fw_ok_paused");
     else if (k === "resume") this.said(X.resume(v, this.who), "fw_ok_resumed");
     else if (k === "close") this.said(X.close(v, this.who), "gr_ok_closed");
+    else if (k === "testlist") this.saveTestList();
+    else if (k === "grid") { const added = this.tlGrid().act(parts.slice(3).join(":")); if (added > 0) this.note = { ok: true, text: this.t("of_grid_added", { n: added }) }; }
     else if (k === "cap") this.said(X.setCap((f["capch"] || "email") as GrChannel, Number(f["capn"] ?? ""), this.who), "fw_ok_saved");
     else if (k === "domain") { if (this.said(X.addDomain((f["domain"] ?? "").trim().toLowerCase(), this.who), "gr_ok_domain")) f["domain"] = ""; }
     else if (k === "verify") { this.added.add(v); this.said(X.verifyDomain(v, this.who), "gr_ok_verified"); }
@@ -256,6 +280,7 @@ export class GrView {
     const k = key.slice(6);
     if (k === "who") { this.who = value; this.note = null; return true; }
     if (k === "f:open") { this.open = value; this.sim = null; return true; }
+    if (k.startsWith("grid:")) { this.tl.input(k.slice(5), value); return false; }
     if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return ["f:kit", "f:kind", "f:segment", "f:channel", "f:capch"].includes(k); }
     return false;
   }

@@ -29,7 +29,7 @@ import type { PaymentMethod, PaymentPayload, PaymentStatus, Product, SalePayload
 import { adjust, afterSale, canChangeSettings, canSeeProfit, counted, daySummary, homeBlocks, insight, maySync, mode, pending, stockAlerts, stockState } from "../../../ts/src/merchant.js";
 import type { DaySale, Levels, Link, Role, StockItem } from "../../../ts/src/merchant.js";
 import { CHAT_FILTERS, COUNT_KINDS, FIRST_PRODUCT_WAYS, HUB, PAY_WAYS, REMOVE_REASONS, RETURN_REASONS, SETTINGS, SETUP_CHECKLIST, STOCK_FILTERS, TABS, THREAD_ACTIONS, VOID_REASONS,
-  creditNeedsCustomer, moveStock, nextChecklistStep, parseVoice, payWay, receiptOptions, returnLine, secondCurrency, splitCheck, stockFilter, webRule } from "../../../ts/src/business.js";
+  creditNeedsCustomer, moveStock, nextChecklistStep, parseVoice, payWay, receiptOptions, returnLine, secondCurrency, fxEstimate, splitCheck, stockFilter, webRule } from "../../../ts/src/business.js";
 import type { BusinessType, ChecklistStep, PosEntitlement, Entity, Workspaces } from "../../../ts/src/business.js";
 import { workspaceTabs, workspaceWord } from "../../../ts/src/business.js";
 import { Tracking } from "../../../ts/src/tracking.js";
@@ -109,7 +109,7 @@ interface BuildData {
   packOrder: string[];
   i18n: Record<string, { native: string; dir: "ltr" | "rtl"; texts: Record<string, string> }>;
   entitlements: Record<string, PosEntitlement>;
-  fx: Record<string, number>;
+  fx: Record<string, number>; fxDecimals: Record<string, number>;
   screens: { id: string; path: string; items: string[] }[];
   /** LynkPOS standard monthly prices in USD by tier, from services/billing.py FAMILIES (locked prices, version 3). */
   plans: number[];
@@ -977,7 +977,7 @@ function booksTab(): string {
 function sell(): string {
   const c = S.current, tot = total();
   const due = (n: number): string => {
-    const two = secondCurrency(n, pack().currency, pack().currency === "USD" ? "EUR" : "USD", (m, a, b) => Math.round(m * ((DATA.fx[b] ?? 1) / (DATA.fx[a] ?? 1))));
+    const two = secondCurrency(n, pack().currency, pack().currency === "USD" ? "EUR" : "USD", fxEstimate(DATA.fx, DATA.fxDecimals));
     return `<div class="due"><span>${esc(t("total"))}</span><strong>${esc(money(n))}</strong></div>${two ? `<p class="sub second" data-item="second_currency">${esc(t("second_currency", { amount: formatMoney(two.amount, two.currency, locale()), currency: pack().currency }))}</p>` : ""}`;
   };
   switch (S.view) {

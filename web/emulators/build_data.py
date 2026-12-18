@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 import brand, providers, visuals  # noqa: E402
 from services import billing, translation  # noqa: E402
-from core.money import USD_RATES  # noqa: E402
+from core.money import CURRENCIES, USD_RATES  # noqa: E402
 
 SAMPLE = "XX"                                     # the neutral sample pack: the emulator opens on it, never on a real country (Step 0, blueprint 42 A)
 METHOD_ITEMS = {"mobile_money": ["momo_mtn", "airtel_money"], "card": ["card_acquirer"]}
@@ -503,7 +503,7 @@ def main(emulator):
         "serviceCatalog": [{"service": sv, "id": nm.lower(), "name": nm, "icon": ic, "href": HREF.get(nm, f"/{sv}")} for sv, nm, ic in SERVICES], "methods": list(METHOD_ITEMS), "offMessage": off["message"],
         # what each LynkPOS plan allows (billing FEATURES merged up to the tier) and the PLACEHOLDER rates behind the second-currency estimate (core/money.py, ledger fx_rates)
         "entitlements": {tier: entitlement("lynkpos", tier) for tier in billing.FAMILIES["lynkpos"][2]}, "checkout": {tier: entitlement("lynkcheckout", tier) for tier in billing.SERVICES["lynkcheckout"]},
-        "fx": {k: float(v) for k, v in USD_RATES.items()},
+        "fx": {k: float(v) for k, v in USD_RATES.items()}, "fxDecimals": {k: CURRENCIES[k] for k in USD_RATES},
         **(cards() if emulator == "vcard-card" else {}),
         **(site() if emulator in ("website", "blog-desk") else {}),
         # LynkBlog's picture (visuals spot-blog) in both themes, on the pages that draw the blog

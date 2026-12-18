@@ -69,7 +69,8 @@ class ServiceRegister(unittest.TestCase):
         self.assertFalse(imports("inboxlive.ts") & (money | {"servicelive"}))
         # LynkChat works on its own (Beat the leader, standalone first): its engine brings in only its register and the shared calendar
         self.assertEqual(imports("inboxlive.ts", True), {"service.generated", "bizcal"})
-        self.assertEqual(imports("ccview.ts"), {"inboxlive", "service.generated", "errorbox"})
+        # the shared parts a view may use beside its own engine: the error box and the editable table (v0.209.2, work-faster basics)
+        self.assertEqual(imports("ccview.ts"), {"inboxlive", "service.generated", "errorbox", "datagrid"})
 
     def test_contact_centre_rules(self):
         cc = REG["contact_centre"]

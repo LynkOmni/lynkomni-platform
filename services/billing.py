@@ -6,6 +6,9 @@ a subscriber is counted once per paid subscription.
 Prices are standard USD and LOCKED (version 3, 2026-11-08; pinned by tests/test_price_lock.py). They are not market-tested, so
 adjust them later on purpose, together with the blueprint and finance/revenue_model.py. Regional price index comes from the country pack."""
 from core.money import to_minor
+
+# Every standard price in FAMILIES is in US dollars (the price list's own currency, never a guess about the customer).
+PRICE_CURRENCY = "USD"
 from core.regions import country
 from core import names
 from services.control import COMPANY
@@ -745,7 +748,11 @@ class Billing:
         return s.tier(account, ADS_PRODUCT.get(product, product)) == "free"   # a short product key or a billing family (catalog/ads.v1.json)
     def _money(s, account, family, usd):
         pr = s.c.profile(account); idx = 1 if FAMILIES[family][4] == "developer" else country(pr["country"]).get("price_index", 1.0)
-        return s.c.fx.convert(to_minor(usd * idx, "USD"), "USD", pr["currency"])
+        return s.c.fx.convert(to_minor(usd * idx, PRICE_CURRENCY), PRICE_CURRENCY, s.bill_currency(account))
+    def bill_currency(s, account):
+        """The account's own currency when a rate is known; otherwise the price list's US dollars, never a made-up rate."""
+        cur = s.c.profile(account)["currency"]
+        return cur if s.c.fx.has(cur) else PRICE_CURRENCY
     def bill(s, account):
         held, lines, credits = s._held(account), [], []
         st = held.get("lynksuite", "free")
@@ -766,8 +773,8 @@ class Billing:
         if sf not in ("free", "enterprise"):                                 # one Storefront line, never per service; Enterprise is by contract
             pr = s.c.profile(account)
             usd = STOREFRONT_PRICES[STOREFRONT_TIERS.index(sf)] * country(pr["country"]).get("price_index", 1.0)
-            lines.append({"family": "storefront", "tier": sf, "side": "external", "amount_minor": s.c.fx.convert(to_minor(usd, "USD"), "USD", pr["currency"])})
-        return {"currency": s.c.profile(account)["currency"], "lines": lines, "credited": credits, "total_minor": sum(l["amount_minor"] for l in lines)}
+            lines.append({"family": "storefront", "tier": sf, "side": "external", "amount_minor": s.c.fx.convert(to_minor(usd, PRICE_CURRENCY), PRICE_CURRENCY, s.bill_currency(account))})
+        return {"currency": s.bill_currency(account), "lines": lines, "credited": credits, "total_minor": sum(l["amount_minor"] for l in lines)}
     def invoice(s, account, period):
         """One invoice per account per period. Revenue is recorded once per paid line, by family."""
         if any(e["payload"]["period"] == period for e in s.c.store.of(account, "billing.invoiced")):

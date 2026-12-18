@@ -198,7 +198,7 @@ def _tz(biz, m):
     """The business's own time zone (its country pack), for quiet hours."""
     from core import regions
     r = biz.db.execute("select country from biz where lynkoid=?", (m,)).fetchone()
-    return regions.country(r[0] if r else None).get("tz") or "UTC"
+    return regions.country(r[0] if r else None).get("tz") or regions.GENERIC["tz"]   # the generic pack's own zone when a pack has none
 
 
 def _epoch(ts):

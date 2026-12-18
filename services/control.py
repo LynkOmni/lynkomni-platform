@@ -9,15 +9,18 @@ ROLE_VIEWS = {"founder": {"revenue", "profit", "acquisition", "reliability", "vo
               "country_lead": {"revenue", "profit", "acquisition"},   # role string "country_lead:RW"
               "support": {"reliability"}}
 
+# LynkOmni's own company reports are added up in US dollars; an amount with no known rate is kept apart in its own currency.
+REPORT_CURRENCY = "USD"
+
 class ControlCenter:
     MIN_GROUP = 3  # smaller country groups are hidden to protect merchant privacy
     def __init__(s, c): s.c = c
     def record_revenue(s, merchant, stream, amount_minor, currency, country_code, ts=None):
         s.c.store.append(COMPANY, "server", "revenue.earned", {"merchant": merchant, "stream": stream, "amount_minor": amount_minor,
-                         "currency": currency, "country": country_code, "usd_minor": s.c.fx.convert(amount_minor, currency, "USD")}, ts=ts)
+                         "currency": currency, "country": country_code, "usd_minor": s.c.fx.try_convert(amount_minor, currency, REPORT_CURRENCY)}, ts=ts)
     def record_cost(s, category, amount_minor, currency, country_code=None, channel=None, ts=None):
         s.c.store.append(COMPANY, "server", "cost.recorded", {"category": category, "amount_minor": amount_minor, "currency": currency,
-                         "country": country_code, "channel": channel, "usd_minor": s.c.fx.convert(amount_minor, currency, "USD")}, ts=ts)
+                         "country": country_code, "channel": channel, "usd_minor": s.c.fx.try_convert(amount_minor, currency, REPORT_CURRENCY)}, ts=ts)
     @staticmethod
     def _period(ts, period, code=None):
         d = local_dt(ts, code) if code else dt.datetime.strptime(ts, FMT)
@@ -28,12 +31,15 @@ class ControlCenter:
             p = e["payload"]
             if country and p["country"] != country:
                 continue
-            r = agg.setdefault((p[by], s._period(e["ts"], period, p["country"] if by == "country" else None)), {"usd": 0, "m": set()})
-            r["usd"] += p["usd_minor"]; r["m"].add(p["merchant"])
+            r = agg.setdefault((p[by], s._period(e["ts"], period, p["country"] if by == "country" else None)), {"usd": 0, "m": set(), "left": {}})
+            r["m"].add(p["merchant"])
+            if p["usd_minor"] is None: r["left"][p["currency"]] = r["left"].get(p["currency"], 0) + p["amount_minor"]   # no rate: kept apart
+            else: r["usd"] += p["usd_minor"]
         rows = []
         for (g, per), r in sorted(agg.items()):
             hidden = by == "country" and len(r["m"]) < s.MIN_GROUP
-            rows.append({"group": g, "period": per, "usd_minor": None if hidden else r["usd"], "merchants": len(r["m"]), "suppressed": hidden})
+            rows.append({"group": g, "period": per, "usd_minor": None if hidden else r["usd"], "merchants": len(r["m"]), "suppressed": hidden,
+                         "not_converted": {} if hidden else r["left"]})
         return rows
     def pnl(s, period="month", country=None):
         rev, cost = {}, {}
@@ -43,7 +49,7 @@ class ControlCenter:
                 if country and p.get("country") != country:
                     continue
                 k = s._period(e["ts"], period)
-                bucket[k] = bucket.get(k, 0) + p["usd_minor"]
+                bucket[k] = bucket.get(k, 0) + (p["usd_minor"] or 0)   # amounts with no known rate are left out, never guessed
         return [{"period": k, "revenue_usd_minor": rev.get(k, 0), "cost_usd_minor": cost.get(k, 0),
                  "profit_usd_minor": rev.get(k, 0) - cost.get(k, 0),
                  "margin_pct": round(100 * (rev.get(k, 0) - cost.get(k, 0)) / rev[k], 1) if rev.get(k) else None}
@@ -64,11 +70,11 @@ class ControlCenter:
         for e in s.c.store.of(COMPANY, "cost.recorded"):
             ch = e["payload"].get("channel")
             if ch:
-                cost[ch] = cost.get(ch, 0) + e["payload"]["usd_minor"]
+                cost[ch] = cost.get(ch, 0) + (e["payload"]["usd_minor"] or 0)
         return {ch: {"registered": n, "cost_usd_minor": cost.get(ch, 0), "cac_usd_minor": cost.get(ch, 0) // n} for ch, n in reg.items()}
     def volume_vs_revenue(s):
-        vol = sum(s.c.fx.convert(e["payload"]["amount_minor"], e["payload"]["currency"], "USD") for e in s.c.store.all_of("payment.settled"))
-        fees = sum(e["payload"]["usd_minor"] for e in s.c.store.of(COMPANY, "revenue.earned") if e["payload"]["stream"] == "payment_fee")
+        vol = sum(s.c.fx.try_convert(e["payload"]["amount_minor"], e["payload"]["currency"], REPORT_CURRENCY) or 0 for e in s.c.store.all_of("payment.settled"))
+        fees = sum(e["payload"]["usd_minor"] or 0 for e in s.c.store.of(COMPANY, "revenue.earned") if e["payload"]["stream"] == "payment_fee")
         return {"payment_volume_usd_minor": vol, "payment_fee_revenue_usd_minor": fees}  # volume is never revenue
     def reliability(s):
         at = [e["payload"]["ok"] for e in s.c.store.all_of("payment.attempt")]

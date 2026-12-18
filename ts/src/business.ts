@@ -61,10 +61,19 @@ export const within = (limit: number | null | undefined, have: number): boolean 
 
 /** A second currency beside the sale currency (S7, visitor prices): an estimate at the day's rate; the sale stays in local money. */
 export interface SecondCurrency { amount: number; currency: string; estimate: true; saleCurrency: string }
-export function secondCurrency(amountMinor: number, saleCurrency: string, shown: string, convert: (minor: number, from: string, to: string) => number): SecondCurrency | null {
+export function secondCurrency(amountMinor: number, saleCurrency: string, shown: string, convert: (minor: number, from: string, to: string) => number | null): SecondCurrency | null {
   if (shown === saleCurrency) return null;
-  return { amount: convert(amountMinor, saleCurrency, shown), currency: shown, estimate: true, saleCurrency };
+  const amount = convert(amountMinor, saleCurrency, shown);
+  return amount === null ? null : { amount, currency: shown, estimate: true, saleCurrency };   // no known rate: no estimate, never a guess
 }
+/** The estimate's conversion from the day's rates (units per US dollar) and each currency's decimals. A currency with no rate gives
+ *  null, so no estimate is shown rather than one worked out at a made-up rate. */
+export const fxEstimate = (rates: Readonly<Record<string, number>>, decimals: Readonly<Record<string, number>>) =>
+  (minor: number, from: string, to: string): number | null => {
+    const ra = rates[from], rb = rates[to], da = decimals[from], db = decimals[to];
+    if (ra === undefined || rb === undefined || da === undefined || db === undefined || ra <= 0) return null;
+    return Math.round((minor / 10 ** da / ra) * rb * 10 ** db);
+  };
 
 export const practiceLabel = (practice: boolean): string | null => (practice ? "PRACTICE" : null);
 /** Fake payment protection: only the provider confirms; a text message or screenshot is not proof. */

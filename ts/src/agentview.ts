@@ -8,6 +8,8 @@ import { AGENTS } from "./agents.generated.js";
 import { LiveAgents, agMemoryDoor } from "./agentlive.js";
 import type { AgAgent, AgCall, AgLevel, AgOrigin, AgRole, AgTool } from "./agentlive.js";
 import { noticeHtml } from "./errorbox.js";
+import { DataGrid } from "./datagrid.js";
+import type { GridCol } from "./datagrid.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export interface AgCtx { t: Tf; icon: (id: string) => string; today: string }
@@ -73,6 +75,31 @@ export class AgView {
   private section(title: string, body: string, rule?: string): string { return `<section class="of-form"><h2>${agEsc(this.t(title))}</h2>${rule ? `<p class="note">${agEsc(this.t(rule))}</p>` : ""}${body}</section>`; }
   private none(): string { return `<p class="note">${agEsc(this.t("sd_none"))}</p>`; }
   private whyWord(why: string): string { return why ? this.t(AG_WHY.has(why) ? `ag_why_${why}` : "sd_why_state") : ""; }
+  /** Agents are set up several at once in the shared editable table; each row is checked by the agents' own rules on Create and a
+   *  row with a problem stays with its reason. */
+  private mk = new DataGrid("mk", [], 0); mkWhy: (string | null)[] = [];
+  private mkGrid(levels: [string, string][]): DataGrid {
+    const cols: GridCol[] = [{ key: "name", label: "ag_agent_name", kind: "text", hint: "ag_hint_name" },
+      { key: "for", label: "ag_acts_for", kind: "choice", options: AG_SEATS.map((s) => [s.id, `${s.name} · ${this.t(`ag_role_${s.role}`)}`] as [string, string]) },
+      { key: "kit", label: "ag_tools", kind: "choice", options: [["sales", this.t("ag_kit_sales")], ["notes", this.t("ag_kit_notes")]] },
+      { key: "level", label: "ag_level", kind: "choice", options: levels }];
+    const g = new DataGrid("mk", cols, 0, { level: "suggest" });
+    g.rows = this.mk.rows.length ? this.mk.rows : [{ name: "", for: "", kit: "", level: "suggest" }, { name: "", for: "", kit: "", level: "suggest" }];
+    (g as unknown as { pasted: string }).pasted = (this.mk as unknown as { pasted: string }).pasted ?? "";
+    this.mk = g; return g;
+  }
+  private levelOpts(): [string, string][] { return (Object.keys(AGV.levels) as AgLevel[]).map((l) => [l, this.t(`ag_level_${l}`)]); }
+  private createRows(): void {
+    const g = this.mkGrid(this.levelOpts()), rows = g.filled(), keep: Record<string, string>[] = [], why: string[] = [];
+    if (!rows.length) { this.said({ ok: false, why: "name" }, ""); return; }
+    let good = 0;
+    for (const r of rows) {
+      const kit = AG_KITS[r["kit"] || "sales"]!, res = this.X.create(this.who, { name: r["name"] ?? "", actsFor: r["for"] || AG_SEATS[0]!.id, ...kit, level: (r["level"] || "suggest") as AgLevel }, this.c.today);
+      if (res.ok) good++; else { keep.push(r); why.push(AG_WHY.has(res.why ?? "") ? `ag_why_${res.why}` : "sd_why_state"); }
+    }
+    g.rows = keep; if (!keep.length) g.reset(2); this.mkWhy = why;
+    this.note = why.length ? { ok: false, text: `${good ? `${this.t("acl_rows_saved", { n: good })} ` : ""}${this.t("crl_rows_to_fix", { n: why.length })}` } : { ok: true, text: this.t("acl_rows_saved", { n: good }) };
+  }
   private said(r: { ok: boolean; why?: string }, okWord: string, vars: Record<string, string | number> = {}): boolean {
     this.note = r.ok ? { ok: true, text: this.t(okWord, vars) } : { ok: false, text: this.whyWord(r.why ?? "") }; return r.ok;
   }
@@ -93,7 +120,7 @@ export class AgView {
     });
     const kill = `${this.field("agWhy", "why", "ag_reason", X.killed.has(AG_BUSINESS) ? "ag_hint_reason" : "ag_hint_stop")}<div class="acl-acts">${X.killed.has(AG_BUSINESS) ? this.btn("restart_all", "ag_restart_all", "primary") : this.btn("stop_all", "ag_stop_all", "secondary")}</div>`;
     const levels: [string, string][] = (Object.keys(AGV.levels) as AgLevel[]).map((l) => [l, this.t(`ag_level_${l}`)]);
-    const make = `${this.field("agName", "name", "ag_agent_name", "ag_hint_name")}${this.select("agFor", "for", "ag_acts_for", AG_SEATS.map((s) => [s.id, `${s.name} · ${this.t(`ag_role_${s.role}`)}`]))}${this.select("agKit", "kit", "ag_tools", [["sales", this.t("ag_kit_sales")], ["notes", this.t("ag_kit_notes")]])}${this.select("agLevel", "level", "ag_level", levels)}<div class="acl-acts">${this.btn("create", "ag_create", "primary")}</div>`;
+    const make = `${this.mkGrid(levels).html(this.c.t, agEsc, "of:ag:grid", this.mkWhy)}<div class="acl-acts">${this.btn("create", "ag_create", "primary")}</div>`;   // several agents at once, typed or pasted
     const setLevel = X.agents.length ? `${this.select("agPick", "agent", "ag_agent", this.agentOpts())}${this.select("agNew", "newlevel", "ag_level", levels)}<div class="acl-acts">${this.btn("level", "ag_set_level")}</div>` : "";
     return `${this.top("ag_agents")}${this.section("ag_kill", kill, "ag_kill_rule")}${(rows.length ? this.section("of_page_ag_agents", this.table(["ag_col_agent", "ag_col_for", "ag_level", "ag_tools", "ag_col_eval", "of_col_state", "of_col_action"], rows)) : `<div class="of-empty"><p>${agEsc(this.t("ag_empty"))}</p><p class="note">${agEsc(this.t("ag_first"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`)}${this.section("ag_new_agent", make, "ag_new_rule")}${setLevel ? this.section("ag_change_level", setLevel, "ag_level_rule") : ""}`;
   }
@@ -170,7 +197,8 @@ export class AgView {
       this.note = r.ok && !r.why ? { ok: true, text: this.t("ag_ok_done") } : r.ok ? { ok: true, text: this.whyWord(r.why!) } : { ok: false, text: this.whyWord(r.why ?? "") };
     };
     if (k === "sample") this.loadSample();
-    else if (k === "create") { const kit = AG_KITS[f["kit"] || "sales"]!; if (this.said(X.create(this.who, { name: f["name"] ?? "", actsFor: f["for"] || AG_SEATS[0]!.id, ...kit, level: (f["level"] || "suggest") as AgLevel }, day), "ag_ok_created")) f["name"] = ""; }
+    else if (k === "create") this.createRows();
+    else if (k === "grid") { const added = this.mkGrid(this.levelOpts()).act(parts.slice(3).join(":")); if (added > 0) this.note = { ok: true, text: this.t("of_grid_added", { n: added }) }; }
     else if (k === "level") this.said(X.setLevel(this.who, this.current()?.id ?? "", (f["newlevel"] || "suggest") as AgLevel, day), "ag_ok_level");
     else if (k === "stop_all") this.said(X.kill(this.who, "business", AG_BUSINESS, f["why"] ?? "", day), "ag_ok_stopped");
     else if (k === "restart_all") { if (this.said(X.restart(this.who, "business", AG_BUSINESS, f["why"] ?? "", day), "ag_ok_restarted")) f["why"] = ""; }
@@ -194,6 +222,7 @@ export class AgView {
     if (!key.startsWith("of:ag:")) return false;
     const k = key.slice(6);
     if (k === "who") { this.who = value; this.note = null; return true; }
+    if (k.startsWith("grid:")) { this.mk.input(k.slice(5), value); return false; }
     if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return ["f:for", "f:kit", "f:level", "f:agent", "f:newlevel"].includes(k); }
     return false;
   }

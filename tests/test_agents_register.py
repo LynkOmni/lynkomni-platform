@@ -48,7 +48,8 @@ class AgentsRegister(unittest.TestCase):
 
     def test_engine_stands_alone(self):
         self.assertEqual(imports("agentlive.ts"), {"agents.generated", "enterprise.generated"})
-        self.assertEqual(imports("agentview.ts") - {"agents.generated", "agentlive", "errorbox"}, set())
+        # the shared parts a view may use beside its own engine: the error box and the editable table (v0.209.2, work-faster basics)
+        self.assertEqual(imports("agentview.ts") - {"agents.generated", "agentlive", "errorbox", "datagrid"}, set())
 
     def test_every_word_exists(self):
         words = {**OFFICE, **WORK}

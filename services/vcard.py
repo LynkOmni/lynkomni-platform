@@ -1,6 +1,8 @@
 """LynkVCard (LynkOmni Virtual Card) and LynkVCRBox, the risk box. Reference implementation of contract/vcard.v1.json.
 LynkOmni never holds customer funds and never sees a card number: a licensed issuer creates, funds and displays cards.
 The issuer here is a SANDBOX simulator. Real issuing needs a signed issuer agreement, legal sign-off and the activation checklist."""
+from core.money import NoRate
+from services.billing import PRICE_CURRENCY
 import hashlib, hmac, json, os, re, secrets, time, uuid
 import pathlib
 from core.locale import local_dt
@@ -121,10 +123,12 @@ class VCard:
     def _set(s, card, **kw):
         for k, v in kw.items(): s.db.execute(f"update vcards set {k}=? where card=?", (json.dumps(v) if k == "lock" else v, card))
         s.db.commit()
-    def _usd(s, account, minor): return s.p.c.fx.convert(minor, s.p.c.profile(account)["currency"], "USD")
+    # The plan's monthly cap is in US dollars. Without a known rate for the account's money it cannot be checked, so the request is
+    # refused with that reason (never a made-up rate); convert() raises NoRate and the caller turns it into a clear refusal.
+    def _usd(s, account, minor): return s.p.c.fx.convert(minor, s.p.c.profile(account)["currency"], PRICE_CURRENCY)
     def _month_spend_usd(s, account, now):
         rows = s.db.execute("select amount,currency from vtxns where account=? and state in ('authorized','settled') and created>?", (account, now - 30 * 86400)).fetchall()
-        return sum(s.p.c.fx.convert(a, c, "USD") for a, c in rows)
+        return sum(s.p.c.fx.convert(a, c, PRICE_CURRENCY) for a, c in rows)
     # identity: the issuer verifies the business. LynkOmni stores only the outcome.
     def attest_kyb(s, account, issuer, days=365, now=None):
         s.db.execute("insert or replace into vkyb values(?,?,?)", (account, issuer, (now or time.time()) + days * 86400)); s.db.commit()
@@ -147,10 +151,13 @@ class VCard:
             made = s.db.execute("select count(*) from vcards where account=? and created>?", (account, now - 30 * 86400)).fetchone()[0]
             fee = 0
             if ent["new_cards_per_month"] is not None and made >= ent["new_cards_per_month"]:
-                fee = s.p.c.fx.convert(25, "USD", s.p.c.profile(account)["currency"]); pr = s.p.c.profile(account)
-                s.p.control.record_revenue(account, "vcard_issuance", fee, pr["currency"], pr["country"])     # $0.25 per card beyond the plan allowance
+                pr = s.p.c.profile(account); fee, fee_cur = s.p.c.fx.into(25, PRICE_CURRENCY, pr["currency"])
+                s.p.control.record_revenue(account, "vcard_issuance", fee, fee_cur, pr["country"])     # $0.25 per card beyond the plan allowance
             cap = ent["monthly_cap_usd"]
-            if amount_base and cap is not None and s._month_spend_usd(account, now) + s._usd(account, amount_base) > cap * 100: raise PermissionError("monthly spend cap for this plan would be exceeded")
+            if amount_base and cap is not None:
+                try: over = s._month_spend_usd(account, now) + s._usd(account, amount_base) > cap * 100
+                except NoRate: raise PermissionError("the monthly spend cap cannot be checked: no exchange rate is known for this currency yet")
+                if over: raise PermissionError("monthly spend cap for this plan would be exceeded")
             res = s.issuer.create(key, {"type": type}); internal = _id(); card = s.p.ids.assign("VC", internal)
             if tier in SINGLE_USE_ONLY: expiry = now + ent["card_expiry_hours"] * 3600
             else: expiry = now + (expiry_days or 90) * 86400

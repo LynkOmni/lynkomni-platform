@@ -7,7 +7,7 @@ from core import books
 from core.events import EventStore
 from core.money import FX
 from core.providers import build_providers, fiscal_for
-from core.regions import SERVICES, country, enabled, resolve_country
+from core.regions import SERVICES, business_currency, country, enabled, resolve_country
 
 CLIENT_EVENTS = {"sale.recorded", "sale.voided", "stock.received", "expense.recorded", "refund.recorded",
                  "loyalty.earned", "loyalty.redeemed", "credit.sale", "credit.payment", "shift.opened",
@@ -21,7 +21,7 @@ class Ctx:
         self.store, self.fx, self.providers = store or EventStore(), fx or FX(), providers or {}
     def profile(self, m):
         e = self.store.of(m, "merchant.registered")
-        return e[-1]["payload"] if e else {"country": None, "currency": "USD"}
+        return e[-1]["payload"] if e else {"country": None, "currency": business_currency()}   # nothing known yet: the named fallback
     def gate(self, m, svc):
         if not enabled(self.profile(m)["country"], svc):
             raise ServiceOff(f"{svc} is not enabled for this country yet")
@@ -215,6 +215,7 @@ class Dashboard:  # 8
     def view(s, m, display=None):
         pr, a = s.c.profile(m), s.acct.summary(m)
         cur = display or pr["currency"]
+        if not s.c.fx.has(cur) or not s.c.fx.has(pr["currency"]): cur = pr["currency"]   # no rate: shown in its own money, never guessed
         cv = lambda x: s.c.fx.convert(x, pr["currency"], cur)
         bp = books.rate_bp(country(pr["country"])["tax_rate"])
         tax_in = lambda x: x - books.round_div(x * 10000, 10000 + bp)        # the tax inside an amount that includes it, exactly

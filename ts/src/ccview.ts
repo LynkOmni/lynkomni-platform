@@ -9,6 +9,8 @@ import { CC_METRICS, LiveInbox } from "./inboxlive.js";
 import type { CcPriority, CcState, CcTarget, Conversation, InChannel } from "./inboxlive.js";
 import { SERVICE } from "./service.generated.js";
 import { noticeHtml } from "./errorbox.js";
+import { DataGrid } from "./datagrid.js";
+import type { GridCol } from "./datagrid.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export interface CcCtx { t: Tf; icon: (id: string) => string; today: string }
@@ -73,8 +75,9 @@ export class CcView {
   private none(): string { return `<p class="note">${ccEsc(this.t("sd_none"))}</p>`; }
   private said(r: { ok: boolean; why?: string }, okWord: string, vars: Record<string, string | number> = {}): boolean {
     const why = r.why ?? "";
-    this.note = r.ok ? { ok: true, text: this.t(okWord, vars) } : { ok: false, text: this.t(SD_SAME.has(why) ? `sd_why_${why}` : CC_WHY.has(why) ? `cc_why_${why}` : "sd_why_state") }; return r.ok;
+    this.note = r.ok ? { ok: true, text: this.t(okWord, vars) } : { ok: false, text: this.t(this.whyWord(why)) }; return r.ok;
   }
+  private whyWord(why: string): string { return SD_SAME.has(why) ? `sd_why_${why}` : CC_WHY.has(why) ? `cc_why_${why}` : "sd_why_state"; }
   private empty(page: string): string {
     return `${this.top(page)}<div class="of-empty"><p>${ccEsc(this.t("cc_no_conversations"))}</p><p class="note">${ccEsc(this.t("cc_first"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`;
   }
@@ -117,8 +120,33 @@ export class CcView {
     const head = ["sd_col_channel", "of_col_priority", "cc_col_reply", "of_col_state", "of_col_action"];
     const open = X.convs.filter((c) => c.state !== "solved" && c.state !== "closed").map(row), done = X.convs.filter((c) => c.state === "solved" || c.state === "closed").map(row);
     const saved = X.savedFor(this.who).map((s) => [ccEsc(s.title), ccEsc(s.text), ccEsc(Object.keys(s.variants).join(", ")), ccEsc(String(s.uses))]);
-    const add = `<div class="acl-form">${this.field("ccSrT", "srtitle", "sd_f_saved_title", "sd_hint_saved_title")}${this.field("ccSrX", "srtext", "sd_f_saved_text", "sd_hint_saved_text")}${this.field("ccSrF", "srfr", "cc_f_saved_fr", "sd_hint_saved_text")}${this.select("ccSrS", "srstate", "cc_f_then", [["", this.t("cc_then_keep")], ["pending", this.t("cc_state_pending")], ["solved", this.t("cc_state_solved")]])}</div><div class="acl-acts">${this.btn("addsaved", "sd_add_saved", "primary")}</div>`;
+    const add = `${this.srGrid().html(this.c.t, ccEsc, "of:cc:grid", this.srWhy)}<div class="acl-acts">${this.btn("addsaved", "acl_save", "primary")}</div>`;   // several saved replies at once, typed or pasted
     return `${this.top("cht_inbox")}${this.open ? this.console(this.open) : ""}${this.section("cc_conversations", open.length ? this.table(head, open) : this.none())}${done.length ? this.section("cc_state_solved", this.table(head, done)) : ""}${this.section("sd_saved", (saved.length ? this.table(["sd_col_title", "sd_col_text", "cc_col_languages", "cc_col_uses"], saved, [3]) : this.none()) + add, "cc_saved_rule")}`;
+  }
+  /** Saved replies are added several at once in the shared editable table (typed or pasted from a spreadsheet); each row is
+   *  checked by the inbox's own rules on Save and a row with a problem stays with its reason. */
+  private sr = new DataGrid("sr", [], 0); srWhy: (string | null)[] = [];
+  private srCols(): GridCol[] {
+    return [{ key: "title", label: "sd_f_saved_title", kind: "text", hint: "sd_hint_saved_title" }, { key: "text", label: "sd_f_saved_text", kind: "text", hint: "sd_hint_saved_text" },
+      { key: "fr", label: "cc_f_saved_fr", kind: "text" },
+      { key: "then", label: "cc_f_then", kind: "choice", options: [["", this.t("cc_then_keep")], ["pending", this.t("cc_state_pending")], ["solved", this.t("cc_state_solved")]] }];
+  }
+  private srGrid(): DataGrid {
+    const g = new DataGrid("sr", this.srCols(), 0);
+    g.rows = this.sr.rows.length ? this.sr.rows : [{ title: "", text: "", fr: "", then: "" }, { title: "", text: "", fr: "", then: "" }];
+    (g as unknown as { pasted: string }).pasted = (this.sr as unknown as { pasted: string }).pasted ?? "";
+    this.sr = g; return g;
+  }
+  private saveSaved(): void {
+    const g = this.srGrid(), rows = g.filled(), keep: Record<string, string>[] = [], why: string[] = [];
+    if (!rows.length) { this.said({ ok: false, why: "empty" }, ""); return; }
+    let good = 0;
+    for (const r of rows) {
+      const fr = (r["fr"] ?? "").trim(), res = this.X.addSaved((r["title"] ?? "").trim(), (r["text"] ?? "").trim(), { state: (r["then"] || null) as CcState | null, variants: fr ? { fr } : {} });
+      if (res.ok) good++; else { keep.push(r); why.push(this.whyWord(res.why ?? "empty")); }
+    }
+    g.rows = keep; if (!keep.length) g.reset(2); this.srWhy = why;
+    this.note = why.length ? { ok: false, text: `${good ? `${this.t("acl_rows_saved", { n: good })} ` : ""}${this.t("crl_rows_to_fix", { n: why.length })}` } : { ok: true, text: this.t("acl_rows_saved", { n: good }) };
   }
   private console(id: string): string {
     const X = this.X, c = X.conv(id); if (!c) return "";
@@ -205,10 +233,9 @@ export class CcView {
     } else if (k === "addnote") { if (this.said(X.write(this.open, this.who, "note", (f["text"] ?? "").trim(), this.now), "sd_ok_note")) f["text"] = ""; }
     else if (k === "state") this.said(X.setState(this.open, v as CcState, this.who, this.now), "cc_ok_state");
     else if (k === "transfer") { if (this.said(X.transfer(this.open, f["to"] || CC_GROUPS[0], this.who, (f["why"] ?? "").trim(), this.now), "cc_ok_transferred")) { f["why"] = ""; this.open = ""; } }
-    else if (k === "addsaved") {
-      const fr = (f["srfr"] ?? "").trim();
-      if (this.said(X.addSaved((f["srtitle"] ?? "").trim(), (f["srtext"] ?? "").trim(), { state: (f["srstate"] || null) as CcState | null, variants: fr ? { fr } : {} }), "sd_ok_saved")) { f["srtitle"] = ""; f["srtext"] = ""; f["srfr"] = ""; }
-    } else if (k === "status") this.said(X.setStatus(this.who, v as never, this.now), "cc_ok_status");
+    else if (k === "addsaved") this.saveSaved();
+    else if (k === "grid") { const added = this.srGrid().act(parts.slice(3).join(":")); if (added > 0) this.note = { ok: true, text: this.t("of_grid_added", { n: added }) }; }
+    else if (k === "status") this.said(X.setStatus(this.who, v as never, this.now), "cc_ok_status");
     else if (k === "custom") this.said(X.setStatus(this.who, "away", this.now, X.customStatuses[Number(v)] ?? ""), "cc_ok_status");
     else if (k === "addcustom") { if (this.said(X.addCustomStatus(this.who, (f["custom"] ?? "").trim()), "cc_ok_custom")) f["custom"] = ""; }
     else if (k === "addqueue") {
@@ -221,6 +248,7 @@ export class CcView {
     if (!key.startsWith("of:cc:")) return false;
     const k = key.slice(6);
     if (k === "who") { this.who = value; this.note = null; this.held = false; return true; }
+    if (k.startsWith("grid:")) { this.srGrid().input(k.slice(5), value); return false; }
     if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return ["f:saved", "f:to", "f:srstate", "f:qgroup", "f:qch", "f:qlang", "f:qfall", "f:qmode"].includes(k); }
     return false;
   }

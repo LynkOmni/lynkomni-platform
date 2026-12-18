@@ -68,3 +68,11 @@ test("the samples of a business in Cameroon are in XAF too: commission, partners
   D.currency = () => "XAF";
   assert.equal(D.currency(), "XAF", "a cash reward is recorded in the place's own currency, handed in by the page");
 });
+
+test("the shop's second-currency estimate is shown only when both rates are known, never at a rate of 1", async () => {
+  const { secondCurrency, fxEstimate } = await import("../src/business.js");
+  const conv = fxEstimate({ USD: 1, RWF: 1450, EUR: 0.92 }, { USD: 2, RWF: 0, EUR: 2 });
+  assert.equal(secondCurrency(100_000, "XAF", "USD", conv), null, "no rate for XAF: no estimate");
+  assert.deepEqual(secondCurrency(14_500, "RWF", "USD", conv), { amount: 1000, currency: "USD", estimate: true, saleCurrency: "RWF" }, "14,500 RWF is 10.00 USD");
+  assert.equal(conv(1000, "USD", "EUR"), 920, "10.00 USD is 9.20 EUR");
+});

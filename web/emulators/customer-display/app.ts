@@ -4,7 +4,7 @@
  *  powered_by and never shows on the payment step. */
 import { Cart, qtyText } from "../../../ts/src/pos.js";
 import type { UserState } from "../../../ts/src/pos.js";
-import { secondCurrency } from "../../../ts/src/business.js";
+import { secondCurrency, fxEstimate } from "../../../ts/src/business.js";
 import { Country, EventLog, Words, applyRoot, esc, fitRig, newId, panelChange, panelHtml, reducedMotion, stateButtons } from "../../../ts/src/emulator.js";
 import { turnDevice } from "../../../ts/src/turn.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
@@ -16,7 +16,7 @@ import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
 import { watchNames } from "../../../ts/src/names.js";
 
-declare const DATA: Build & { fx: Record<string, number> };
+declare const DATA: Build & { fx: Record<string, number>; fxDecimals: Record<string, number> };
 const TIERS = ["free", "plus", "pro", "max"] as const;
 type Step = "welcome" | "basket" | "pay" | "thanks";
 const S: PanelState & { step: Step; payState: UserState; ticks: number; rated: number | null } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", step: "welcome", payState: "sent", ticks: 0, rated: null };
@@ -40,7 +40,7 @@ function display(): string {
   const pb = S.tier === "free" && S.step !== "pay" ? `<small class="pb">${esc(t("powered_by"))} LynkOmni</small>` : "";
   if (S.step === "welcome") return `<div class="cwel" data-wait-area data-shape="text">${brandMark(DATA.brand.places, "customer-welcome", S.dark, "cmark")}<h2>${esc(t("welcome"))}</h2><p>${esc(t("sample_shop"))}</p>${pb}</div>`;
   if (S.step === "thanks") return `<div class="cwel" data-wait-area data-shape="text"><span class="bigcheck">${icon("ui-check")}</span><h2>${esc(t("thank_you_visit"))}</h2><p>${esc(C.money(total))}</p>${afterPaymentRating(PH, DM.touch(), S.rated, tt, (id) => icon(id))}${pb}</div>`;
-  const second = total ? secondCurrency(total, cur, cur === "USD" ? "EUR" : "USD", (m, a, b) => Math.round(m * ((DATA.fx[b] ?? 1) / (DATA.fx[a] ?? 1)))) : null;
+  const second = total ? secondCurrency(total, cur, cur === "USD" ? "EUR" : "USD", fxEstimate(DATA.fx, DATA.fxDecimals)) : null;
   return `<div class="cbas"><ul>${cart.lines().map((l) => `<li><span>${esc(t(l.product.name))}</span><span>${qtyText(l.qtyMilli)} × ${esc(C.money(l.product.price))}</span><strong>${esc(C.money(l.product.price * l.qtyMilli / 1000))}</strong></li>`).join("")}</ul>
     <div class="ctot"><span>${esc(t("your_total"))}</span><strong>${esc(C.money(total))}</strong></div>${second ? `<p class="sec">${esc(t("second_currency", { amount: C.money(second.amount, second.currency), currency: cur }))}</p>` : ""}
     ${S.step === "pay" ? `<div class="cpay"><span class="qr">${icon("ui-qr")}</span><div><strong>${esc(t("pay_by_qr"))}</strong>${chip(S.payState)}<p>${esc(t("not_proof"))}</p></div></div>` : ""}${pb}</div>`;
