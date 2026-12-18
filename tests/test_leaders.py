@@ -52,3 +52,46 @@ class Leaders(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NothingLeftOut(unittest.TestCase):
+    """Owner, 18 December 2026 ("Ensure nothing gets left out"): every comparison and every feature still to build has a firm,
+    open place in the build order, and nothing can be locked or closed while one of them is still waiting there."""
+
+    @classmethod
+    def setUpClass(cls):
+        from core import build_sections as B
+        cls.order = [str(x) for x in B.ORDER]
+        cls.locked = {str(sec["n"]) for sec in B.SECTIONS if sec.get("status") == "locked"}
+        steps = {}
+        for t in REQ["tasks"]:
+            steps.setdefault(f"step {t['step']}", []).append(t.get("status") == "passed")
+        cls.open_steps = {k for k, v in steps.items() if not all(v)}
+        cls.all_steps = set(steps)
+
+    def test_every_entry_has_a_real_home(self):
+        bad = [e["id"] for e in REG["entries"] if str(e.get("home_section")) not in self.order]
+        self.assertEqual(bad, [], "every entry names a build section of the one build order as its home")
+
+    def test_no_locked_section_leaves_a_comparison_undone(self):
+        bad = [e["id"] for e in REG["entries"] if e["status"] == "to_find" and str(e.get("home_section")) in self.locked]
+        self.assertEqual(bad, [], "a section cannot be locked while a service whose home it is has no leader recorded")
+
+    def test_every_gap_still_to_build_has_an_open_place(self):
+        bad = []
+        for e in REG["entries"]:
+            for g in e.get("gaps", []):
+                if g.get("built"):
+                    continue
+                b = str(g.get("build_in") or "")
+                if b in self.order:
+                    if b in self.locked:
+                        bad.append(f"{e['id']}.{g['id']}: section {b} is locked")
+                elif b in self.all_steps:
+                    if b not in self.open_steps:
+                        bad.append(f"{e['id']}.{g['id']}: {b} is closed")
+                else:
+                    bad.append(f"{e['id']}.{g['id']}: no build section or open enterprise step ({b or 'none'})")
+        self.assertEqual(bad, [], "a feature still to build names an open build section or an open enterprise step; a section "
+                                 "or step cannot close while a feature it was promised is still waiting")
+

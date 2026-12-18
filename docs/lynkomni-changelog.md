@@ -2,6 +2,10 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.209.3 (2026-12-18)
+- Nothing left out (owner): every one of the 55 features still to build that the beat-the-leader comparisons found now names a firm, open place (a build section or an open enterprise step). Eleven had been promised to a step or section that has since closed (LynkInv's autopay, guest pay links and surcharges, LynkCRM's partner forecasts, LynkStock's supplier catalogue upload and auctions, LynkChat's AI agents, and LynkAssist's and LynkSurvey's features promised to their locked home section), so they would have been missed; they are now in section 7, enterprise step 10 or 11, or section 14.
+- New checks (tests/test_leaders.py NothingLeftOut): every service has a real home section; no section can be locked while a service whose home it is has no leader recorded; and no section or enterprise step can be locked or closed while a feature promised to it is still waiting.
+
 ## v0.209.2 (2026-12-18)
 - Leftovers from the deep scan, fixed (owner). Money with no known exchange rate is never guessed or a crash any more: the reference money core (core/money.py) gives NoRate, try_convert and into, so LynkOmni's own bill and fees stay in US dollars for a currency with no rate yet (Cameroon's XAF included), the offline card limit is 0 there (cash is never limited), company reports keep such amounts apart in their own currency, and the shop screens' second-currency estimate is shown only when both rates are known (it used to treat a missing rate as 1).
 - The Python reference follows the country-defaults rule too: a business's currency comes from core/regions.py business_currency, and the guard (tests/test_country_defaults.py) now also checks the Python code and the device pages.
