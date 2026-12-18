@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
+ "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
  "texts": {
   "nm_academy": "Kurslar ve eğitim",
   "nm_acc": "Muhasebe",
@@ -82,7 +82,7 @@
   "nm_status": "Hizmet durumu",
   "nm_stock": "Stok",
   "nm_suite": "Hepsi bir arada",
-  "nm_support": "Yardım ve destek",
+  "nm_support": "Yardım",
   "nm_survey": "Anketler",
   "nm_tab": "Tablet",
   "nm_trace": "Sipariş ve teslimat takibi",

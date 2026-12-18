@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
+ "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
  "texts": {
   "nm_academy": "کورسونه او روزنه",
   "nm_acc": "محاسبه",
@@ -82,7 +82,7 @@
   "nm_status": "د خدمت حالت",
   "nm_stock": "ذخیره",
   "nm_suite": "ټول په یوه کې",
-  "nm_support": "مرسته او ملاتړ",
+  "nm_support": "مرسته",
   "nm_survey": "سروې",
   "nm_tab": "ټابلېټ",
   "nm_trace": "د امر او سپارنې تعقیب",

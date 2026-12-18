@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
+ "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
  "texts": {
   "nm_academy": "コースと研修",
   "nm_acc": "会計",
@@ -82,7 +82,7 @@
   "nm_status": "サービス状況",
   "nm_stock": "在庫",
   "nm_suite": "オールインワン",
-  "nm_support": "ヘルプとサポート",
+  "nm_support": "ヘルプ",
   "nm_survey": "アンケート",
   "nm_tab": "タブレット",
   "nm_trace": "注文と配送の追跡",

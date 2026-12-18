@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
+ "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
  "texts": {
   "nm_academy": "Cours et formation",
   "nm_acc": "Comptabilité",
@@ -82,7 +82,7 @@
   "nm_status": "État du service",
   "nm_stock": "Stocks",
   "nm_suite": "Tout-en-un",
-  "nm_support": "Aide et assistance",
+  "nm_support": "Aide",
   "nm_survey": "Enquêtes",
   "nm_tab": "Tablette",
   "nm_trace": "Suivi des commandes et livraisons",

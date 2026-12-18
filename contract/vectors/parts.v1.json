@@ -29711,7 +29711,7 @@
     "id": "what-support",
     "topic": "how_to",
     "q": "What is LynkSupport?",
-    "a": "LynkSupport (Help & support): Get help from the LynkOmni support team.",
+    "a": "LynkSupport (Help): Get help from the LynkOmni support team.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -29907,7 +29907,7 @@
     "id": "compare-help",
     "topic": "how_to",
     "q": "Which one do I need? LynkFAQ, LynkSupport, LynkAssist",
-    "a": "LynkFAQ (Questions & answers): Answers to the questions people ask most. LynkSupport (Help & support): Get help from the LynkOmni support team. LynkAssist (AI assistant): Ask questions, get help and have drafts prepared for you.",
+    "a": "LynkFAQ (Questions & answers): Answers to the questions people ask most. LynkSupport (Help): Get help from the LynkOmni support team. LynkAssist (AI assistant): Ask questions, get help and have drafts prepared for you.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -30805,7 +30805,7 @@
     "id": "what-support",
     "topic": "how_to",
     "q": "ما هو LynkSupport؟",
-    "a": "LynkSupport (المساعدة والدعم): احصل على المساعدة من فريق دعم LynkOmni.",
+    "a": "LynkSupport (مساعدة): احصل على المساعدة من فريق دعم LynkOmni.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -31001,7 +31001,7 @@
     "id": "compare-help",
     "topic": "how_to",
     "q": "أيها أحتاج؟ LynkFAQ, LynkSupport, LynkAssist",
-    "a": "LynkFAQ (أسئلة وأجوبة): إجابات عن أكثر الأسئلة شيوعًا. LynkSupport (المساعدة والدعم): احصل على المساعدة من فريق دعم LynkOmni. LynkAssist (مساعد ذكاء اصطناعي): اطرح الأسئلة واحصل على المساعدة ومسودات جاهزة لك.",
+    "a": "LynkFAQ (أسئلة وأجوبة): إجابات عن أكثر الأسئلة شيوعًا. LynkSupport (مساعدة): احصل على المساعدة من فريق دعم LynkOmni. LynkAssist (مساعد ذكاء اصطناعي): اطرح الأسئلة واحصل على المساعدة ومسودات جاهزة لك.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -31899,7 +31899,7 @@
     "id": "what-support",
     "topic": "how_to",
     "q": "LynkSupportとは何ですか？",
-    "a": "LynkSupport（ヘルプとサポート）：LynkOmni サポートチームの助けを受けられます。",
+    "a": "LynkSupport（ヘルプ）：LynkOmni サポートチームの助けを受けられます。",
     "source": "catalog/names.v1.json"
    },
    {
@@ -32095,7 +32095,7 @@
     "id": "compare-help",
     "topic": "how_to",
     "q": "どれが必要ですか？ LynkFAQ, LynkSupport, LynkAssist",
-    "a": "LynkFAQ（よくある質問）：よくある質問への回答。 LynkSupport（ヘルプとサポート）：LynkOmni サポートチームの助けを受けられます。 LynkAssist（AI アシスタント）：質問して、助けを受け、下書きを用意してもらえます。",
+    "a": "LynkFAQ（よくある質問）：よくある質問への回答。 LynkSupport（ヘルプ）：LynkOmni サポートチームの助けを受けられます。 LynkAssist（AI アシスタント）：質問して、助けを受け、下書きを用意してもらえます。",
     "source": "catalog/names.v1.json"
    },
    {
@@ -32993,7 +32993,7 @@
     "id": "what-support",
     "topic": "how_to",
     "q": "Qu'est-ce que LynkSupport ?",
-    "a": "LynkSupport (Aide et assistance) : Obtenez l'aide de l'équipe d'assistance LynkOmni.",
+    "a": "LynkSupport (Aide) : Obtenez l'aide de l'équipe d'assistance LynkOmni.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -33189,7 +33189,7 @@
     "id": "compare-help",
     "topic": "how_to",
     "q": "Lequel me faut-il ? LynkFAQ, LynkSupport, LynkAssist",
-    "a": "LynkFAQ (Questions et réponses) : Les réponses aux questions les plus fréquentes. LynkSupport (Aide et assistance) : Obtenez l'aide de l'équipe d'assistance LynkOmni. LynkAssist (Assistant IA) : Posez vos questions, obtenez de l'aide et faites préparer des brouillons.",
+    "a": "LynkFAQ (Questions et réponses) : Les réponses aux questions les plus fréquentes. LynkSupport (Aide) : Obtenez l'aide de l'équipe d'assistance LynkOmni. LynkAssist (Assistant IA) : Posez vos questions, obtenez de l'aide et faites préparer des brouillons.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -34087,7 +34087,7 @@
     "id": "what-support",
     "topic": "how_to",
     "q": "LynkSupport ni nini?",
-    "a": "LynkSupport (Msaada na usaidizi): Pata msaada kutoka kwa timu ya usaidizi ya LynkOmni.",
+    "a": "LynkSupport (Msaada): Pata msaada kutoka kwa timu ya usaidizi ya LynkOmni.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -34283,7 +34283,7 @@
     "id": "compare-help",
     "topic": "how_to",
     "q": "Ninahitaji ipi? LynkFAQ, LynkSupport, LynkAssist",
-    "a": "LynkFAQ (Maswali na majibu): Majibu ya maswali yanayoulizwa zaidi. LynkSupport (Msaada na usaidizi): Pata msaada kutoka kwa timu ya usaidizi ya LynkOmni. LynkAssist (Msaidizi wa AI): Uliza maswali, pata msaada na uandaliwe rasimu.",
+    "a": "LynkFAQ (Maswali na majibu): Majibu ya maswali yanayoulizwa zaidi. LynkSupport (Msaada): Pata msaada kutoka kwa timu ya usaidizi ya LynkOmni. LynkAssist (Msaidizi wa AI): Uliza maswali, pata msaada na uandaliwe rasimu.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -35181,7 +35181,7 @@
     "id": "what-support",
     "topic": "how_to",
     "q": "LynkSupport是什么？",
-    "a": "LynkSupport（帮助和支持）：获得 LynkOmni 支持团队的帮助。",
+    "a": "LynkSupport（帮助）：获得 LynkOmni 支持团队的帮助。",
     "source": "catalog/names.v1.json"
    },
    {
@@ -35377,7 +35377,7 @@
     "id": "compare-help",
     "topic": "how_to",
     "q": "我需要哪一个？ LynkFAQ, LynkSupport, LynkAssist",
-    "a": "LynkFAQ（常见问题）：最常见问题的解答。 LynkSupport（帮助和支持）：获得 LynkOmni 支持团队的帮助。 LynkAssist（AI 助手）：提出问题、获得帮助，还能帮你准备草稿。",
+    "a": "LynkFAQ（常见问题）：最常见问题的解答。 LynkSupport（帮助）：获得 LynkOmni 支持团队的帮助。 LynkAssist（AI 助手）：提出问题、获得帮助，还能帮你准备草稿。",
     "source": "catalog/names.v1.json"
    },
    {
@@ -36275,7 +36275,7 @@
     "id": "what-support",
     "topic": "how_to",
     "q": "LynkSupport क्या है?",
-    "a": "LynkSupport (सहायता और सपोर्ट): LynkOmni की सहायता टीम से मदद लें।",
+    "a": "LynkSupport (सहायता): LynkOmni की सहायता टीम से मदद लें।",
     "source": "catalog/names.v1.json"
    },
    {
@@ -36471,7 +36471,7 @@
     "id": "compare-help",
     "topic": "how_to",
     "q": "मुझे कौन-सा चाहिए? LynkFAQ, LynkSupport, LynkAssist",
-    "a": "LynkFAQ (सवाल और जवाब): सबसे ज़्यादा पूछे जाने वाले सवालों के जवाब। LynkSupport (सहायता और सपोर्ट): LynkOmni की सहायता टीम से मदद लें। LynkAssist (AI सहायक): सवाल पूछें, मदद पाएँ और अपने लिए तैयार ड्राफ़्ट पाएँ।",
+    "a": "LynkFAQ (सवाल और जवाब): सबसे ज़्यादा पूछे जाने वाले सवालों के जवाब। LynkSupport (सहायता): LynkOmni की सहायता टीम से मदद लें। LynkAssist (AI सहायक): सवाल पूछें, मदद पाएँ और अपने लिए तैयार ड्राफ़्ट पाएँ।",
     "source": "catalog/names.v1.json"
    },
    {

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
+ "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
  "texts": {
   "nm_academy": "Kurse & Schulungen",
   "nm_acc": "Buchhaltung",
@@ -82,7 +82,7 @@
   "nm_status": "Dienststatus",
   "nm_stock": "Lager",
   "nm_suite": "Alles in einem",
-  "nm_support": "Hilfe und Support",
+  "nm_support": "Hilfe",
   "nm_survey": "Umfragen",
   "nm_tab": "Tablet",
   "nm_trace": "Bestell- und Lieferverfolgung",

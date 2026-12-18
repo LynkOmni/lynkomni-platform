@@ -2,6 +2,10 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.210.4 (2026-12-18)
+- LynkSupport's plain word is now Help (owner; it was "Help & support"), in all 51 languages, wherever the plain word shows beside the name (menus, the footer, search, help and the names list).
+- Faster taps: the footer and the side bar are now drawn already in A to Z order, so a page no longer moves them again after every draw (MENU ORDER had slowed the owner view's first tap past its 120 ms limit).
+
 ## v0.210.3 (2026-12-18)
 LynkOmni Support is now called by its short name LynkSupport across the whole LynkOmni ecosystem (owner).
 - The support chat pinned at the top of every inbox, the "Connecting you to a person" line and the pinned-chat note say LynkSupport in all 51 languages; in the 25 languages that had translated the name, the name is now kept as LynkSupport (names are never translated) and its plain word (Help & support) is shown beside it by the names part.

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
+ "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
  "texts": {
   "nm_academy": "課程與培訓",
   "nm_acc": "記帳",
@@ -82,7 +82,7 @@
   "nm_status": "服務狀態",
   "nm_stock": "庫存",
   "nm_suite": "一站式",
-  "nm_support": "說明和支援",
+  "nm_support": "協助",
   "nm_survey": "問卷調查",
   "nm_tab": "平板電腦",
   "nm_trace": "訂單和配送追蹤",

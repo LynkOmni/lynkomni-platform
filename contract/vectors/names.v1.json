@@ -611,8 +611,8 @@
   },
   {
    "name": "LynkSupport",
-   "brand_first": "LynkSupport (Help & support)",
-   "plain_first": "Help & support (LynkSupport)",
+   "brand_first": "LynkSupport (Help)",
+   "plain_first": "Help (LynkSupport)",
    "part_of": null,
    "icon": "product-support",
    "spoken": "Link Support",

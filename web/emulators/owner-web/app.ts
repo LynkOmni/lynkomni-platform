@@ -317,12 +317,12 @@ const appOf = (f: string): string => DATA.launcher.find((x) => x.family === f)?.
 /** The page's own address, as the browser bar shows it (from the address registers): the office or work page, the service, else the owner's page. */
 const pageUrl = (): string => office() ? `app.lynkomni.com${OFFICE_PATHS[office()!]}` : work() ? `app.lynkomni.com${WORK_PATHS[work()!]}` : S.place ? appOf(S.place) : `app.lynkomni.com${PATH[S.page]}`;
 function sideBar(): string {
-  const first = firstColumnHtml(NAV, look, { current: S.place ? "all_services" : RAIL_CURRENT[S.page] ?? "", hidden: [], act: "rail" });
+  const first = firstColumnHtml(NAV, look, { current: S.place ? "all_services" : RAIL_CURRENT[S.page] ?? "", hidden: [], act: "rail", lang: S.lang });
   const logo = `<div class="menu-logo">${brandMark(DATA.brand.places, "side-menu", S.dark, "logo", SIDE_W)}</div>`;
   const o = office();
-  const menu = o ? orderedMenuHtml(NAV, look, { items: OFFICE_PAGES[o].map((p) => ({ id: p.id, slot: p.slot, label: t(`of_page_${p.id}`) })), current: S.office || OFFICE_PAGES[o][0]!.id, act: "office", label: nameOf(o), top: logo })
-    : work() ? orderedMenuHtml(NAV, look, { items: WORK_PAGES[work()!].map((p) => ({ id: p.id, slot: p.slot, label: t(`wk_page_${p.id}`) })), current: S.office || WORK_PAGES[work()!][0]!.id, act: "office", label: nameOf(work()!), top: logo })
-    : orderedMenuHtml(NAV, look, { items: PAGES.map((p) => ({ id: p, slot: SLOT[p], label: t(LABEL[p]) })), current: S.place ? "" : S.page, act: "go", label: "LynkOmni", top: logo });
+  const menu = o ? orderedMenuHtml(NAV, look, { lang: S.lang, items: OFFICE_PAGES[o].map((p) => ({ id: p.id, slot: p.slot, label: t(`of_page_${p.id}`) })), current: S.office || OFFICE_PAGES[o][0]!.id, act: "office", label: nameOf(o), top: logo })
+    : work() ? orderedMenuHtml(NAV, look, { lang: S.lang, items: WORK_PAGES[work()!].map((p) => ({ id: p.id, slot: p.slot, label: t(`wk_page_${p.id}`) })), current: S.office || WORK_PAGES[work()!][0]!.id, act: "office", label: nameOf(work()!), top: logo })
+    : orderedMenuHtml(NAV, look, { lang: S.lang, items: PAGES.map((p) => ({ id: p, slot: SLOT[p], label: t(LABEL[p]) })), current: S.place ? "" : S.page, act: "go", label: "LynkOmni", top: logo });
   const svc = o ?? work() ?? (S.place || "");
   return first + menu.replace(/<\/nav>$/, `${ideasLinksHtml(t, (id) => icon(id), ideasService(svc).service)}</nav>`);   // FEEDBACK UPDATE: every service's menu ends with Suggest an improvement and Rate this service
 }

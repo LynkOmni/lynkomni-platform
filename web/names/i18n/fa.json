@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
+ "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
  "texts": {
   "nm_academy": "دوره‌ها و آموزش",
   "nm_acc": "حسابداری",
@@ -82,7 +82,7 @@
   "nm_status": "وضعیت سرویس",
   "nm_stock": "انبار",
   "nm_suite": "همه در یکی",
-  "nm_support": "راهنما و پشتیبانی",
+  "nm_support": "کمک",
   "nm_survey": "نظرسنجی‌ها",
   "nm_tab": "تبلت",
   "nm_trace": "پیگیری سفارش و ارسال",

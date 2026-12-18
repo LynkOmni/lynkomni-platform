@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
+ "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
  "texts": {
   "nm_academy": "강좌 및 교육",
   "nm_acc": "회계",
@@ -82,7 +82,7 @@
   "nm_status": "서비스 상태",
   "nm_stock": "재고",
   "nm_suite": "올인원",
-  "nm_support": "도움말 및 지원",
+  "nm_support": "도움",
   "nm_survey": "설문조사",
   "nm_tab": "태블릿",
   "nm_trace": "주문 및 배송 추적",

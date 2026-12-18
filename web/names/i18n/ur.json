@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "106dbda0e56be297320d43838a81517e6769f290db6d3e35f229cba9f2fc2e67",
+ "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
  "texts": {
   "nm_academy": "کورسز اور تربیت",
   "nm_acc": "اکاؤنٹنگ",
@@ -82,7 +82,7 @@
   "nm_status": "سروس کی حالت",
   "nm_stock": "اسٹاک",
   "nm_suite": "سب ایک میں",
-  "nm_support": "مدد اور سپورٹ",
+  "nm_support": "مدد",
   "nm_survey": "سروے",
   "nm_tab": "ٹیبلٹ",
   "nm_trace": "آرڈر اور ترسیل کی ٹریکنگ",
