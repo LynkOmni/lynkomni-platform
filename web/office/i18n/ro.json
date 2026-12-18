@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "052ec97715258a22f3bd59ca9c9e1b4cd4096f8d2477a4be7af839e2f4eb384e",
+ "source_sha256": "d4dca6e2e6cc25a79fb49c7c16a48ec091135561e79237a73cc5f002fefbdaf1",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -3293,6 +3293,7 @@
   "fb_comments_count": "Comentarii: {n}. Fără temă: {none}.",
   "fb_comments_n": "Comentarii: {n}",
   "fb_create": "Creați sondajul",
+  "fb_customer_n": "Clientul {n}",
   "fb_day_later": "O zi mai târziu",
   "fb_drivers_how": "Impact: rezultatul celor care au dat 4 sau 5, minus rezultatul celor care au dat 1 sau 2. Fiecare grup are nevoie de cel puțin 5 răspunsuri.",
   "fb_drivers_title": "Ce mișcă rezultatul",

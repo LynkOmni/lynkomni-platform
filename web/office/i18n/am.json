@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "052ec97715258a22f3bd59ca9c9e1b4cd4096f8d2477a4be7af839e2f4eb384e",
+ "source_sha256": "d4dca6e2e6cc25a79fb49c7c16a48ec091135561e79237a73cc5f002fefbdaf1",
  "texts": {
   "acl_accounts_added": "{n} ሂሳቦች ታክለዋል።",
   "acl_accounts_how": "የሚፈልጉትን ያህል ሂሳቦች ያክሉ፦ በእያንዳንዱ ረድፍ አንድ ይጻፉ፣ ረድፎችን ያክሉ ወይም ከተመን ሉህ ይለጥፏቸው።",
@@ -3293,6 +3293,7 @@
   "fb_comments_count": "አስተያየቶች: {n}። ርዕስ የሌላቸው: {none}።",
   "fb_comments_n": "አስተያየቶች: {n}",
   "fb_create": "የዳሰሳ ጥናቱን ይፍጠሩ",
+  "fb_customer_n": "ደንበኛ {n}",
   "fb_day_later": "ከአንድ ቀን በኋላ",
   "fb_drivers_how": "ተጽዕኖ: 4 ወይም 5 የሰጡት ውጤት ሲቀነስ 1 ወይም 2 የሰጡት ውጤት። እያንዳንዱ ቡድን ቢያንስ 5 መልሶች ያስፈልጉታል።",
   "fb_drivers_title": "ውጤቱን ምን ያንቀሳቅሰዋል",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "052ec97715258a22f3bd59ca9c9e1b4cd4096f8d2477a4be7af839e2f4eb384e",
+ "source_sha256": "d4dca6e2e6cc25a79fb49c7c16a48ec091135561e79237a73cc5f002fefbdaf1",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -3293,6 +3293,7 @@
   "fb_comments_count": "Komentarze: {n}. Bez tematu: {none}.",
   "fb_comments_n": "Komentarze: {n}",
   "fb_create": "Utwórz ankietę",
+  "fb_customer_n": "Klient {n}",
   "fb_day_later": "Dzień później",
   "fb_drivers_how": "Wpływ: wynik osób, które dały 4 lub 5, minus wynik osób, które dały 1 lub 2. Każda grupa potrzebuje co najmniej 5 odpowiedzi.",
   "fb_drivers_title": "Co wpływa na wynik",

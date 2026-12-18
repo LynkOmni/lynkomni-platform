@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "052ec97715258a22f3bd59ca9c9e1b4cd4096f8d2477a4be7af839e2f4eb384e",
+ "source_sha256": "d4dca6e2e6cc25a79fb49c7c16a48ec091135561e79237a73cc5f002fefbdaf1",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -3293,6 +3293,7 @@
   "fb_comments_count": "Comments: {n}. With no topic: {none}.",
   "fb_comments_n": "Comments: {n}",
   "fb_create": "Create the survey",
+  "fb_customer_n": "Customer {n}",
   "fb_day_later": "A day later",
   "fb_drivers_how": "Impact: the result of those who rated it 4 or 5 less the result of those who rated it 1 or 2. Each group needs at least 5 answers.",
   "fb_drivers_title": "What moves the result",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "052ec97715258a22f3bd59ca9c9e1b4cd4096f8d2477a4be7af839e2f4eb384e",
+ "source_sha256": "d4dca6e2e6cc25a79fb49c7c16a48ec091135561e79237a73cc5f002fefbdaf1",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -3293,6 +3293,7 @@
   "fb_comments_count": "Kommentare: {n}. Ohne Thema: {none}.",
   "fb_comments_n": "Kommentare: {n}",
   "fb_create": "Umfrage erstellen",
+  "fb_customer_n": "Kunde {n}",
   "fb_day_later": "Einen Tag später",
   "fb_drivers_how": "Wirkung: das Ergebnis derer, die mit 4 oder 5 bewertet haben, minus das Ergebnis derer mit 1 oder 2. Jede Gruppe braucht mindestens 5 Antworten.",
   "fb_drivers_title": "Was das Ergebnis bewegt",

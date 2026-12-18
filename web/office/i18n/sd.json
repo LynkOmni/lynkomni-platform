@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "052ec97715258a22f3bd59ca9c9e1b4cd4096f8d2477a4be7af839e2f4eb384e",
+ "source_sha256": "d4dca6e2e6cc25a79fb49c7c16a48ec091135561e79237a73cc5f002fefbdaf1",
  "texts": {
   "acl_accounts_added": "{n} کاتا شامل ٿيا.",
   "acl_accounts_how": "جيترا کاتا گهرجن شامل ڪريو: هر هڪ کي هڪ قطار ۾ لکو، قطارون شامل ڪريو، يا اسپريڊشيٽ مان پيسٽ ڪريو.",
@@ -3293,6 +3293,7 @@
   "fb_comments_count": "تبصرا: {n}. بنا موضوع: {none}.",
   "fb_comments_n": "تبصرا: {n}",
   "fb_create": "سروي ٺاهيو",
+  "fb_customer_n": "گراهڪ {n}",
   "fb_day_later": "هڪ ڏينهن پوءِ",
   "fb_drivers_how": "اثر: 4 يا 5 ڏيندڙن جو نتيجو گهٽائي 1 يا 2 ڏيندڙن جو نتيجو. هر ٽولي کي گهٽ ۾ گهٽ 5 جواب گهرجن.",
   "fb_drivers_title": "ڇا نتيجي کي هلائي ٿو",

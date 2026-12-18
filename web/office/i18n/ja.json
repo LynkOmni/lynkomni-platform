@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "052ec97715258a22f3bd59ca9c9e1b4cd4096f8d2477a4be7af839e2f4eb384e",
+ "source_sha256": "d4dca6e2e6cc25a79fb49c7c16a48ec091135561e79237a73cc5f002fefbdaf1",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -3293,6 +3293,7 @@
   "fb_comments_count": "コメント：{n}。トピックなし：{none}。",
   "fb_comments_n": "コメント：{n}",
   "fb_create": "アンケートを作成",
+  "fb_customer_n": "お客様 {n}",
   "fb_day_later": "1日後",
   "fb_drivers_how": "影響：4 か 5 を付けた人の結果から、1 か 2 を付けた人の結果を引いたもの。各グループに少なくとも 5 件の回答が必要です。",
   "fb_drivers_title": "何が結果を動かすか",

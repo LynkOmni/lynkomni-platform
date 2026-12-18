@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "052ec97715258a22f3bd59ca9c9e1b4cd4096f8d2477a4be7af839e2f4eb384e",
+ "source_sha256": "d4dca6e2e6cc25a79fb49c7c16a48ec091135561e79237a73cc5f002fefbdaf1",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -3293,6 +3293,7 @@
   "fb_comments_count": "Yorumlar: {n}. Konusuz: {none}.",
   "fb_comments_n": "Yorumlar: {n}",
   "fb_create": "Anketi oluştur",
+  "fb_customer_n": "Müşteri {n}",
   "fb_day_later": "Bir gün sonra",
   "fb_drivers_how": "Etki: 4 veya 5 verenlerin sonucu eksi 1 veya 2 verenlerin sonucu. Her grubun en az 5 yanıtı olmalı.",
   "fb_drivers_title": "Sonucu ne etkiliyor",

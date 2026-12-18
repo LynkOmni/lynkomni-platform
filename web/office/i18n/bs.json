@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "052ec97715258a22f3bd59ca9c9e1b4cd4096f8d2477a4be7af839e2f4eb384e",
+ "source_sha256": "d4dca6e2e6cc25a79fb49c7c16a48ec091135561e79237a73cc5f002fefbdaf1",
  "texts": {
   "acl_accounts_added": "Dodano konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta trebate: upišite svaki u red, dodajte redove ili ih zalijepite iz tabele.",
@@ -3293,6 +3293,7 @@
   "fb_comments_count": "Komentari: {n}. Bez teme: {none}.",
   "fb_comments_n": "Komentari: {n}",
   "fb_create": "Napravi anketu",
+  "fb_customer_n": "Kupac {n}",
   "fb_day_later": "Dan kasnije",
   "fb_drivers_how": "Uticaj: rezultat onih koji su dali 4 ili 5 umanjen za rezultat onih koji su dali 1 ili 2. Svaka grupa treba najmanje 5 odgovora.",
   "fb_drivers_title": "Šta pokreće rezultat",

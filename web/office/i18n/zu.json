@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "052ec97715258a22f3bd59ca9c9e1b4cd4096f8d2477a4be7af839e2f4eb384e",
+ "source_sha256": "d4dca6e2e6cc25a79fb49c7c16a48ec091135561e79237a73cc5f002fefbdaf1",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -3293,6 +3293,7 @@
   "fb_comments_count": "Amazwana: {n}. Angenasihloko: {none}.",
   "fb_comments_n": "Amazwana: {n}",
   "fb_create": "Dala inhlolovo",
+  "fb_customer_n": "Ikhasimende {n}",
   "fb_day_later": "Usuku olulodwa kamuva",
   "fb_drivers_how": "Umthelela: umphumela walabo abanikeze u-4 noma u-5 kususwe umphumela walabo abanikeze u-1 noma u-2. Iqembu ngalinye lidinga okungenani izimpendulo ezi-5.",
   "fb_drivers_title": "Okushukumisa umphumela",

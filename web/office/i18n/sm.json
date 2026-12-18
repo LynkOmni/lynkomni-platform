@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "052ec97715258a22f3bd59ca9c9e1b4cd4096f8d2477a4be7af839e2f4eb384e",
+ "source_sha256": "d4dca6e2e6cc25a79fb49c7c16a48ec091135561e79237a73cc5f002fefbdaf1",
  "texts": {
   "acl_accounts_added": "Ua faaopoopo teugatupe e {n}.",
   "acl_accounts_how": "Faaopoopo teugatupe e tele e te manaʻomia: tusi taitasi i se laina, faaopoopo laina, pe faapipii mai se laupepa fuainumera.",
@@ -3293,6 +3293,7 @@
   "fb_comments_count": "Faʻamatalaga: {n}. E leai se mataupu: {none}.",
   "fb_comments_n": "Faʻamatalaga: {n}",
   "fb_create": "Fai le suʻesuʻega",
+  "fb_customer_n": "Tagata faʻatau {n}",
   "fb_day_later": "Aso e tasi mulimuli ane",
   "fb_drivers_how": "Aafiaga: o le iʻuga o ē na tuʻu le 4 pe 5 toesea le iʻuga o ē na tuʻu le 1 pe 2. E manaʻomia e vaega taʻitasi a itiiti mai i tali e 5.",
   "fb_drivers_title": "O le ā e minoi ai le iʻuga",

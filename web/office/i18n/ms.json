@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "052ec97715258a22f3bd59ca9c9e1b4cd4096f8d2477a4be7af839e2f4eb384e",
+ "source_sha256": "d4dca6e2e6cc25a79fb49c7c16a48ec091135561e79237a73cc5f002fefbdaf1",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -3293,6 +3293,7 @@
   "fb_comments_count": "Ulasan: {n}. Tanpa topik: {none}.",
   "fb_comments_n": "Ulasan: {n}",
   "fb_create": "Cipta tinjauan",
+  "fb_customer_n": "Pelanggan {n}",
   "fb_day_later": "Sehari kemudian",
   "fb_drivers_how": "Kesan: keputusan mereka yang memberi 4 atau 5 tolak keputusan mereka yang memberi 1 atau 2. Setiap kumpulan perlukan sekurang-kurangnya 5 jawapan.",
   "fb_drivers_title": "Apa yang menggerakkan keputusan",

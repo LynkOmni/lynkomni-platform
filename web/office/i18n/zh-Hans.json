@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "052ec97715258a22f3bd59ca9c9e1b4cd4096f8d2477a4be7af839e2f4eb384e",
+ "source_sha256": "d4dca6e2e6cc25a79fb49c7c16a48ec091135561e79237a73cc5f002fefbdaf1",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -3293,6 +3293,7 @@
   "fb_comments_count": "评论：{n}。无主题：{none}。",
   "fb_comments_n": "评论：{n}",
   "fb_create": "创建调查",
+  "fb_customer_n": "客户 {n}",
   "fb_day_later": "一天后",
   "fb_drivers_how": "影响：打 4 或 5 分者的结果减去打 1 或 2 分者的结果。每组至少需要 5 个回答。",
   "fb_drivers_title": "是什么在推动结果",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "052ec97715258a22f3bd59ca9c9e1b4cd4096f8d2477a4be7af839e2f4eb384e",
+ "source_sha256": "d4dca6e2e6cc25a79fb49c7c16a48ec091135561e79237a73cc5f002fefbdaf1",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -3293,6 +3293,7 @@
   "fb_comments_count": "評論：{n}。無主題：{none}。",
   "fb_comments_n": "評論：{n}",
   "fb_create": "建立調查",
+  "fb_customer_n": "客戶 {n}",
   "fb_day_later": "一天後",
   "fb_drivers_how": "影響：打 4 或 5 分者的結果減去打 1 或 2 分者的結果。每組至少需要 5 個回答。",
   "fb_drivers_title": "是什麼在推動結果",

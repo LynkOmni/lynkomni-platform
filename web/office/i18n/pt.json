@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "052ec97715258a22f3bd59ca9c9e1b4cd4096f8d2477a4be7af839e2f4eb384e",
+ "source_sha256": "d4dca6e2e6cc25a79fb49c7c16a48ec091135561e79237a73cc5f002fefbdaf1",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -3293,6 +3293,7 @@
   "fb_comments_count": "Comentários: {n}. Sem tema: {none}.",
   "fb_comments_n": "Comentários: {n}",
   "fb_create": "Criar o inquérito",
+  "fb_customer_n": "Cliente {n}",
   "fb_day_later": "Um dia depois",
   "fb_drivers_how": "Impacto: o resultado de quem avaliou com 4 ou 5 menos o de quem avaliou com 1 ou 2. Cada grupo precisa de pelo menos 5 respostas.",
   "fb_drivers_title": "O que mexe no resultado",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "052ec97715258a22f3bd59ca9c9e1b4cd4096f8d2477a4be7af839e2f4eb384e",
+ "source_sha256": "d4dca6e2e6cc25a79fb49c7c16a48ec091135561e79237a73cc5f002fefbdaf1",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als je nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -3293,6 +3293,7 @@
   "fb_comments_count": "Opmerkingen: {n}. Zonder onderwerp: {none}.",
   "fb_comments_n": "Opmerkingen: {n}",
   "fb_create": "De enquête maken",
+  "fb_customer_n": "Klant {n}",
   "fb_day_later": "Een dag later",
   "fb_drivers_how": "Effect: het resultaat van wie 4 of 5 gaf, min het resultaat van wie 1 of 2 gaf. Elke groep heeft minstens 5 antwoorden nodig.",
   "fb_drivers_title": "Wat het resultaat beweegt",

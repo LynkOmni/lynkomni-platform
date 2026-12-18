@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "052ec97715258a22f3bd59ca9c9e1b4cd4096f8d2477a4be7af839e2f4eb384e",
+ "source_sha256": "d4dca6e2e6cc25a79fb49c7c16a48ec091135561e79237a73cc5f002fefbdaf1",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -3293,6 +3293,7 @@
   "fb_comments_count": "Megjegyzések: {n}. Téma nélkül: {none}.",
   "fb_comments_n": "Megjegyzések: {n}",
   "fb_create": "A felmérés létrehozása",
+  "fb_customer_n": "{n}. ügyfél",
   "fb_day_later": "Egy nappal később",
   "fb_drivers_how": "Hatás: a 4-et vagy 5-öt adók eredménye mínusz az 1-et vagy 2-t adók eredménye. Minden csoportnak legalább 5 válasz kell.",
   "fb_drivers_title": "Mi mozgatja az eredményt",

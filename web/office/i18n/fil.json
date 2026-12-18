@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "052ec97715258a22f3bd59ca9c9e1b4cd4096f8d2477a4be7af839e2f4eb384e",
+ "source_sha256": "d4dca6e2e6cc25a79fb49c7c16a48ec091135561e79237a73cc5f002fefbdaf1",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -3293,6 +3293,7 @@
   "fb_comments_count": "Mga komento: {n}. Walang paksa: {none}.",
   "fb_comments_n": "Mga komento: {n}",
   "fb_create": "Gawin ang survey",
+  "fb_customer_n": "Kustomer {n}",
   "fb_day_later": "Makalipas ang isang araw",
   "fb_drivers_how": "Epekto: ang resulta ng nagbigay ng 4 o 5 bawas ang resulta ng nagbigay ng 1 o 2. Bawat grupo ay kailangan ng hindi bababa sa 5 sagot.",
   "fb_drivers_title": "Ano ang nagpapagalaw sa resulta",

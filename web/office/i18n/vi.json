@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "052ec97715258a22f3bd59ca9c9e1b4cd4096f8d2477a4be7af839e2f4eb384e",
+ "source_sha256": "d4dca6e2e6cc25a79fb49c7c16a48ec091135561e79237a73cc5f002fefbdaf1",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -3293,6 +3293,7 @@
   "fb_comments_count": "Bình luận: {n}. Không có chủ đề: {none}.",
   "fb_comments_n": "Bình luận: {n}",
   "fb_create": "Tạo khảo sát",
+  "fb_customer_n": "Khách hàng {n}",
   "fb_day_later": "Một ngày sau",
   "fb_drivers_how": "Tác động: kết quả của người chấm 4 hoặc 5 trừ kết quả của người chấm 1 hoặc 2. Mỗi nhóm cần ít nhất 5 câu trả lời.",
   "fb_drivers_title": "Điều gì làm thay đổi kết quả",

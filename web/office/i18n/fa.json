@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "052ec97715258a22f3bd59ca9c9e1b4cd4096f8d2477a4be7af839e2f4eb384e",
+ "source_sha256": "d4dca6e2e6cc25a79fb49c7c16a48ec091135561e79237a73cc5f002fefbdaf1",
  "texts": {
   "acl_accounts_added": "{n} حساب اضافه شد.",
   "acl_accounts_how": "هر تعداد حساب که لازم دارید اضافه کنید: هر کدام را در یک ردیف بنویسید، ردیف اضافه کنید یا از صفحه‌گسترده بچسبانید.",
@@ -3293,6 +3293,7 @@
   "fb_comments_count": "نظرها: {n}. بی‌موضوع: {none}.",
   "fb_comments_n": "نظرها: {n}",
   "fb_create": "ساخت نظرسنجی",
+  "fb_customer_n": "مشتری {n}",
   "fb_day_later": "یک روز بعد",
   "fb_drivers_how": "اثر: نتیجهٔ کسانی که 4 یا 5 داده‌اند منهای نتیجهٔ کسانی که 1 یا 2 داده‌اند. هر گروه دست‌کم 5 پاسخ لازم دارد.",
   "fb_drivers_title": "چه چیزی نتیجه را جابه‌جا می‌کند",

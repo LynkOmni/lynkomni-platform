@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "052ec97715258a22f3bd59ca9c9e1b4cd4096f8d2477a4be7af839e2f4eb384e",
+ "source_sha256": "d4dca6e2e6cc25a79fb49c7c16a48ec091135561e79237a73cc5f002fefbdaf1",
  "texts": {
   "acl_accounts_added": "{n} खाते जोड़े गए।",
   "acl_accounts_how": "जितने खाते चाहिए जोड़ें: हर एक को एक पंक्ति में लिखें, पंक्तियाँ जोड़ें, या स्प्रेडशीट से चिपकाएँ।",
@@ -3293,6 +3293,7 @@
   "fb_comments_count": "टिप्पणियाँ: {n}। बिना विषय: {none}।",
   "fb_comments_n": "टिप्पणियाँ: {n}",
   "fb_create": "सर्वेक्षण बनाएँ",
+  "fb_customer_n": "ग्राहक {n}",
   "fb_day_later": "एक दिन बाद",
   "fb_drivers_how": "प्रभाव: 4 या 5 देने वालों का नतीजा घटाकर 1 या 2 देने वालों का नतीजा। हर समूह को कम से कम 5 जवाब चाहिए।",
   "fb_drivers_title": "नतीजे को क्या बदलता है",

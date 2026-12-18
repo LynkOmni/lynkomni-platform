@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "052ec97715258a22f3bd59ca9c9e1b4cd4096f8d2477a4be7af839e2f4eb384e",
+ "source_sha256": "d4dca6e2e6cc25a79fb49c7c16a48ec091135561e79237a73cc5f002fefbdaf1",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añade todas las cuentas que necesites: escribe una por fila, añade filas o pégalas desde una hoja de cálculo.",
@@ -3293,6 +3293,7 @@
   "fb_comments_count": "Comentarios: {n}. Sin tema: {none}.",
   "fb_comments_n": "Comentarios: {n}",
   "fb_create": "Crear la encuesta",
+  "fb_customer_n": "Cliente {n}",
   "fb_day_later": "Un día después",
   "fb_drivers_how": "Impacto: el resultado de quienes lo valoraron con 4 o 5 menos el de quienes lo valoraron con 1 o 2. Cada grupo necesita al menos 5 respuestas.",
   "fb_drivers_title": "Qué mueve el resultado",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "052ec97715258a22f3bd59ca9c9e1b4cd4096f8d2477a4be7af839e2f4eb384e",
+ "source_sha256": "d4dca6e2e6cc25a79fb49c7c16a48ec091135561e79237a73cc5f002fefbdaf1",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -3293,6 +3293,7 @@
   "fb_comments_count": "Àwọn àsọyé: {n}. Láìsí kókó: {none}.",
   "fb_comments_n": "Àwọn àsọyé: {n}",
   "fb_create": "Ṣẹ̀dá ìwádìí náà",
+  "fb_customer_n": "Oníbàárà {n}",
   "fb_day_later": "Ọjọ́ kan lẹ́yìn náà",
   "fb_drivers_how": "Ipa: àbájáde àwọn tó fún ní 4 tàbí 5 yọ àbájáde àwọn tó fún ní 1 tàbí 2 kúrò. Ẹgbẹ́ kọ̀ọ̀kan nílò ìdáhùn 5 ó kéré tán.",
   "fb_drivers_title": "Ohun tó ń yí àbájáde padà",
