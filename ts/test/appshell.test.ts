@@ -46,8 +46,8 @@ test("the launcher shows My services first, then the eight groups, each family o
   assert.equal((html.match(/data-act="place:lynkpos"/g) ?? []).length, 1);
 });
 
-test("a surface's own menu is put in the register's fixed order", () => {
+test("a surface's own menu: its start page first, Settings last, the rest A to Z (MENU ORDER)", () => {
   const html = orderedMenuHtml(NAV, look, { items: [{ id: "share", slot: "settings", label: "S" }, { id: "auto", slot: "automations", label: "A" }, { id: "sales", slot: "list", label: "L" }, { id: "home", slot: "overview", label: "O" }], current: "sales", act: "go" });
-  assert.deepEqual([...html.matchAll(/data-act="go:([a-z]+)"/g)].map((m) => m[1]), ["home", "sales", "auto", "share"]);
+  assert.deepEqual([...html.matchAll(/data-act="go:([a-z]+)"/g)].map((m) => m[1]), ["home", "auto", "sales", "share"]);
   assert.ok(/data-act="go:sales" data-slot="list" aria-current="page"/.test(html));
 });

@@ -79,30 +79,55 @@ function moSortBox(box: HTMLElement, say: Say | undefined): void {
   });
   box.dataset["moCount"] = String(total);
   if (box.dataset["menu"]) moMoved(box, before.map((b) => b.el), order.map((x) => x.el));
-  if (say && total > MO.find_over) moLong(box, order.map((x) => x.el), lang, say);
+  // A footer or other link directory laid out in balanced columns stays A to Z but takes no Find box or strip (data-find="off"):
+  // its columns are read at a glance and the page's own search covers it.
+  if (say && total > MO.find_over && box.dataset["find"] !== "off") moLong(box, order.map((x) => x.el), lang, say);
 }
 
 /** The Find box, Pinned, Recent, letter headings and the A to Z strip of a long list, drawn once beside it. */
+const moWrapOf = new WeakMap<HTMLElement, HTMLElement>();
+/** A heading at each first letter of a list longer than headings_over (old headings taken out first); returns the letters. */
+function moHeadings(box: HTMLElement, items: HTMLElement[], lang: string): string[] {
+  for (const old of Array.from(box.querySelectorAll(":scope > .mo-letter"))) old.remove();
+  if (items.length <= MO.headings_over) return [];
+  const doc = box.ownerDocument;
+  let last = "";
+  const letters: string[] = [];
+  for (const el of items) {
+    if (moPlace(el)) continue;
+    const L = menuLetter(moLabel(el), lang);
+    if (L !== last) {
+      last = L; letters.push(L);
+      const h = doc.createElement(box.tagName === "UL" || box.tagName === "OL" ? "li" : "div");
+      h.className = "mo-letter"; h.setAttribute("data-mo-extra", ""); h.setAttribute("role", "presentation"); h.dataset["letter"] = L; h.textContent = L;
+      box.insertBefore(h, el);
+    }
+  }
+  return letters;
+}
 function moLong(box: HTMLElement, items: HTMLElement[], lang: string, say: Say): void {
   const id = box.dataset["menu"] ?? "";
   const doc = box.ownerDocument;
-  const parent = box.parentElement;
-  if (!parent) return;
+  const outer = box.parentElement;
+  if (!outer) return;
+  // The parts live in a wrapper of their own that takes the list's place, so a screen that redraws its children by position
+  // or lays them out in a grid never meets an extra sibling. A list drawn again inside an old wrapper gets fresh parts.
+  let parent: HTMLElement;
+  if (outer.classList.contains("mo-wrap")) {
+    parent = outer;
+    if (moWrapOf.get(parent) === box) { moHeadings(box, items, lang); return; }   // the same list sorted again: fresh headings only
+    for (const old of Array.from(parent.querySelectorAll(":scope > .mo-part, :scope > .mo-strip"))) old.remove();
+  } else {
+    parent = doc.createElement("div");
+    parent.className = "mo-wrap";
+    outer.insertBefore(parent, box);
+    parent.appendChild(box);
+  }
+  moWrapOf.set(parent, box);
   // Letter headings and the strip for the longest lists.
-  if (items.length > MO.headings_over) {
-    let last = "";
-    const letters: string[] = [];
-    for (const el of items) {
-      if (moPlace(el)) continue;
-      const L = menuLetter(moLabel(el), lang);
-      if (L !== last) {
-        last = L; letters.push(L);
-        const h = doc.createElement(box.tagName === "UL" || box.tagName === "OL" ? "li" : "div");
-        h.className = "mo-letter"; h.setAttribute("data-mo-extra", ""); h.setAttribute("role", "presentation"); h.dataset["letter"] = L; h.textContent = L;
-        box.insertBefore(h, el);
-      }
-    }
-    if (!parent.querySelector(":scope > .mo-strip")) {
+  const letters = moHeadings(box, items, lang);
+  if (letters.length) {
+    {
       const strip = doc.createElement("nav");
       strip.className = "mo-strip"; strip.setAttribute("aria-label", say("mo_letters")); strip.dataset["order"] = "fixed"; strip.dataset["why"] = "anchors";
       strip.innerHTML = letters.map((L) => `<button type="button" class="mo-stripkey" data-mo-letter="${moEsc(L)}" aria-label="${moEsc(say("mo_jump", { letter: L }))}">${moEsc(L)}</button>`).join("");
@@ -117,7 +142,6 @@ function moLong(box: HTMLElement, items: HTMLElement[], lang: string, say: Say):
       parent.appendChild(strip);
     }
   }
-  if (parent.querySelector(":scope > .mo-tools")) return;
   const tools = doc.createElement("div");
   tools.className = "mo-tools mo-part";
   const fid = `mo-find-${Math.random().toString(36).slice(2, 8)}`;

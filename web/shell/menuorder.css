@@ -1,5 +1,7 @@
 /* MENU ORDER (owner rule 2026-12-18): the parts of a long list (ts/src/menuorder.ts) and the drop-down letter headings
    (ts/src/chooser.ts). Tokens only; logical sides so right-to-left runs from the start side and the strip sits on the end side. */
+.mo-wrap { display: flex; flex-direction: column; min-inline-size: 0; min-block-size: 0; }
+.mo-wrap > [data-order] { min-inline-size: 0; }
 .mo-tools { display: grid; gap: 4px; margin-block-end: 8px; min-width: 0; }
 .mo-findlabel { font-weight: 600; font-size: 0.9em; color: var(--text-primary); }
 .mo-find { min-block-size: 44px; inline-size: 100%; box-sizing: border-box; padding: 8px 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; }
@@ -12,13 +14,13 @@
 .mo-gitems { display: grid; gap: 2px; min-width: 0; }
 .mo-textbtn { min-block-size: 44px; padding: 4px 8px; border: 0; background: transparent; color: var(--brand-ink); font: inherit; font-size: 0.9em; text-decoration: underline; cursor: pointer; }
 .mo-pinmode { justify-self: start; }
-.mo-pinbtn { min-block-size: 32px; min-inline-size: 44px; margin-inline-start: auto; padding: 2px 8px; border: 1px solid var(--border-input); border-radius: var(--radius-pill); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-size: 0.8em; cursor: pointer; }
+.mo-pinbtn { min-block-size: 44px; min-inline-size: 44px; margin-inline-start: auto; padding: 2px 8px; border: 1px solid var(--border-input); border-radius: var(--radius-pill); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-size: 0.8em; cursor: pointer; }
 .mo-pinbtn[aria-pressed="true"] { border-color: var(--brand-primary); color: var(--brand-ink); }
 .mo-textbtn:focus-visible, .mo-pinbtn:focus-visible, .mo-stripkey:focus-visible, .mo-primary:focus-visible, .mo-secondary:focus-visible { outline: 2px solid var(--focus-ring, var(--brand-ink)); outline-offset: 2px; }
 .mo-letter { list-style: none; padding: 8px 10px 2px; font-weight: 700; font-size: 0.85em; color: var(--brand-ink); border-block-start: 1px solid var(--border-subtle); }
-.mo-hasstrip { position: relative; padding-inline-end: 36px; }
-.mo-strip { position: absolute; inset-block: 0; inset-inline-end: 0; inline-size: 32px; display: flex; flex-direction: column; align-items: center; gap: 0; overflow-y: auto; }
-.mo-stripkey { min-block-size: 24px; min-inline-size: 32px; padding: 0; border: 0; background: transparent; color: var(--brand-ink); font: inherit; font-size: 0.75em; font-weight: 700; cursor: pointer; }
+.mo-hasstrip { position: relative; padding-inline-end: 48px; }
+.mo-strip { position: absolute; inset-block: 0; inset-inline-end: 0; inline-size: 44px; display: flex; flex-direction: column; align-items: stretch; gap: 0; overflow-y: auto; overscroll-behavior: contain; }
+.mo-strip .mo-stripkey { flex: none; inline-size: 44px; block-size: 44px; min-inline-size: 44px; min-block-size: 44px; padding: 0; border: 0; background: transparent; color: var(--brand-ink); font: inherit; font-size: 0.75em; font-weight: 700; cursor: pointer; }
 .mo-dot { display: inline-block; inline-size: 8px; block-size: 8px; margin-inline-start: 6px; border-radius: var(--radius-pill); background: var(--brand-primary); vertical-align: middle; flex: none; }
 .mo-found { outline: 3px solid var(--brand-primary); outline-offset: 2px; border-radius: var(--radius-control); }
 .mo-notice { margin-block: 8px 12px; padding: 12px 16px; border: 1px solid var(--border-subtle); border-inline-start: 4px solid var(--brand-primary); border-radius: var(--radius-card); background: var(--bg-subtle); color: var(--text-primary); }

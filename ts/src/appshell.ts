@@ -125,9 +125,9 @@ export function launcherGroupsHtml(reg: NavRegister, look: BarLook, o: { mine: r
 
 /** A service menu a surface lists itself (a web view showing part of a service), put in the register's fixed order:
  *  Overview, its lists, Reports, Automations, Emulators, Settings. Each item names its slot. */
-export function orderedMenuHtml(reg: NavRegister, look: BarLook, o: { items: readonly { id: string; slot: string; label: string }[]; current: string; act: string; label?: string; top?: string }): string {
-  // MENU ORDER (owner 2026-12-18): the start page first, Settings last, everything between alphabetical in the reader's language
-  // (sorted on screen by ts/src/menuorder.ts wireMenus before it is painted).
-  const items = o.items;
+export function orderedMenuHtml(reg: NavRegister, look: BarLook, o: { items: readonly { id: string; slot: string; label: string }[]; current: string; act: string; label?: string; top?: string; lang?: string }): string {
+  // MENU ORDER (owner 2026-12-18): the start page first, Settings last, everything between alphabetical in the reader's language,
+  // already in order when drawn (ts/src/menuorder.ts wireMenus checks it again before it is painted).
+  const items = menuOrder(o.items.map((i) => ({ ...i, place: i.slot === "overview" ? "first" : i.slot === "settings" ? "last" : undefined })), o.lang ?? "en");
   return `<nav class="ash-menu" aria-label="${ashEsc(o.label ?? look.t("nv_overview"))}">${o.top ?? ""}<div class="ash-items" data-order="alpha" data-menu="menu:${ashEsc(o.label ?? "")}">${items.map((i) => `<button data-act="${ashEsc(o.act)}:${ashEsc(i.id)}" data-slot="${ashEsc(i.slot)}"${ashPlace(i.slot)}${i.id === o.current ? ' aria-current="page"' : ""}><span>${ashEsc(i.label)}</span></button>`).join("")}</div></nav>`;
 }

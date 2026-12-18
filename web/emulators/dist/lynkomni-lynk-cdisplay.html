@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-+2yfDCjFWOE7HUB6LRm5xl3zo9ejdGI2nszYjpBRWPQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-rQB6u7zBqY+VLyU+RYxTdaaprQK6769HjFXn3wE6u4I='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkCDisplay</title>
 <meta name="description" content="Interactive emulator of LynkCDisplay, the small LynkQueue screen above each counter: the ticket being served there, flashing when a new ticket is called, back soon and closed, with or without internet.">
@@ -398,6 +398,8 @@ html { font-size: 100%; }
 
 /* MENU ORDER (owner rule 2026-12-18): the parts of a long list (ts/src/menuorder.ts) and the drop-down letter headings
    (ts/src/chooser.ts). Tokens only; logical sides so right-to-left runs from the start side and the strip sits on the end side. */
+.mo-wrap { display: flex; flex-direction: column; min-inline-size: 0; min-block-size: 0; }
+.mo-wrap > [data-order] { min-inline-size: 0; }
 .mo-tools { display: grid; gap: 4px; margin-block-end: 8px; min-width: 0; }
 .mo-findlabel { font-weight: 600; font-size: 0.9em; color: var(--text-primary); }
 .mo-find { min-block-size: 44px; inline-size: 100%; box-sizing: border-box; padding: 8px 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; }
@@ -410,13 +412,13 @@ html { font-size: 100%; }
 .mo-gitems { display: grid; gap: 2px; min-width: 0; }
 .mo-textbtn { min-block-size: 44px; padding: 4px 8px; border: 0; background: transparent; color: var(--brand-ink); font: inherit; font-size: 0.9em; text-decoration: underline; cursor: pointer; }
 .mo-pinmode { justify-self: start; }
-.mo-pinbtn { min-block-size: 32px; min-inline-size: 44px; margin-inline-start: auto; padding: 2px 8px; border: 1px solid var(--border-input); border-radius: var(--radius-pill); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-size: 0.8em; cursor: pointer; }
+.mo-pinbtn { min-block-size: 44px; min-inline-size: 44px; margin-inline-start: auto; padding: 2px 8px; border: 1px solid var(--border-input); border-radius: var(--radius-pill); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-size: 0.8em; cursor: pointer; }
 .mo-pinbtn[aria-pressed="true"] { border-color: var(--brand-primary); color: var(--brand-ink); }
 .mo-textbtn:focus-visible, .mo-pinbtn:focus-visible, .mo-stripkey:focus-visible, .mo-primary:focus-visible, .mo-secondary:focus-visible { outline: 2px solid var(--focus-ring, var(--brand-ink)); outline-offset: 2px; }
 .mo-letter { list-style: none; padding: 8px 10px 2px; font-weight: 700; font-size: 0.85em; color: var(--brand-ink); border-block-start: 1px solid var(--border-subtle); }
-.mo-hasstrip { position: relative; padding-inline-end: 36px; }
-.mo-strip { position: absolute; inset-block: 0; inset-inline-end: 0; inline-size: 32px; display: flex; flex-direction: column; align-items: center; gap: 0; overflow-y: auto; }
-.mo-stripkey { min-block-size: 24px; min-inline-size: 32px; padding: 0; border: 0; background: transparent; color: var(--brand-ink); font: inherit; font-size: 0.75em; font-weight: 700; cursor: pointer; }
+.mo-hasstrip { position: relative; padding-inline-end: 48px; }
+.mo-strip { position: absolute; inset-block: 0; inset-inline-end: 0; inline-size: 44px; display: flex; flex-direction: column; align-items: stretch; gap: 0; overflow-y: auto; overscroll-behavior: contain; }
+.mo-strip .mo-stripkey { flex: none; inline-size: 44px; block-size: 44px; min-inline-size: 44px; min-block-size: 44px; padding: 0; border: 0; background: transparent; color: var(--brand-ink); font: inherit; font-size: 0.75em; font-weight: 700; cursor: pointer; }
 .mo-dot { display: inline-block; inline-size: 8px; block-size: 8px; margin-inline-start: 6px; border-radius: var(--radius-pill); background: var(--brand-primary); vertical-align: middle; flex: none; }
 .mo-found { outline: 3px solid var(--brand-primary); outline-offset: 2px; border-radius: var(--radius-control); }
 .mo-notice { margin-block: 8px 12px; padding: 12px 16px; border: 1px solid var(--border-subtle); border-inline-start: 4px solid var(--brand-primary); border-radius: var(--radius-card); background: var(--bg-subtle); color: var(--text-primary); }
@@ -2442,35 +2444,62 @@ function moSortBox(box, say) {
     box.dataset["moCount"] = String(total);
     if (box.dataset["menu"])
         moMoved(box, before.map((b) => b.el), order.map((x) => x.el));
-    if (say && total > MO.find_over)
+    if (say && total > MO.find_over && box.dataset["find"] !== "off")
         moLong(box, order.map((x) => x.el), lang, say);
+}
+const moWrapOf = new WeakMap();
+function moHeadings(box, items, lang) {
+    for (const old of Array.from(box.querySelectorAll(":scope > .mo-letter")))
+        old.remove();
+    if (items.length <= MO.headings_over)
+        return [];
+    const doc = box.ownerDocument;
+    let last = "";
+    const letters = [];
+    for (const el of items) {
+        if (moPlace(el))
+            continue;
+        const L = menuLetter(moLabel(el), lang);
+        if (L !== last) {
+            last = L;
+            letters.push(L);
+            const h = doc.createElement(box.tagName === "UL" || box.tagName === "OL" ? "li" : "div");
+            h.className = "mo-letter";
+            h.setAttribute("data-mo-extra", "");
+            h.setAttribute("role", "presentation");
+            h.dataset["letter"] = L;
+            h.textContent = L;
+            box.insertBefore(h, el);
+        }
+    }
+    return letters;
 }
 function moLong(box, items, lang, say) {
     const id = box.dataset["menu"] ?? "";
     const doc = box.ownerDocument;
-    const parent = box.parentElement;
-    if (!parent)
+    const outer = box.parentElement;
+    if (!outer)
         return;
-    if (items.length > MO.headings_over) {
-        let last = "";
-        const letters = [];
-        for (const el of items) {
-            if (moPlace(el))
-                continue;
-            const L = menuLetter(moLabel(el), lang);
-            if (L !== last) {
-                last = L;
-                letters.push(L);
-                const h = doc.createElement(box.tagName === "UL" || box.tagName === "OL" ? "li" : "div");
-                h.className = "mo-letter";
-                h.setAttribute("data-mo-extra", "");
-                h.setAttribute("role", "presentation");
-                h.dataset["letter"] = L;
-                h.textContent = L;
-                box.insertBefore(h, el);
-            }
-        }
-        if (!parent.querySelector(":scope > .mo-strip")) {
+    let parent;
+    if (outer.classList.contains("mo-wrap")) {
+        parent = outer;
+        if (moWrapOf.get(parent) === box) {
+            moHeadings(box, items, lang);
+            return;
+        } // the same list sorted again: fresh headings only
+        for (const old of Array.from(parent.querySelectorAll(":scope > .mo-part, :scope > .mo-strip")))
+            old.remove();
+    }
+    else {
+        parent = doc.createElement("div");
+        parent.className = "mo-wrap";
+        outer.insertBefore(parent, box);
+        parent.appendChild(box);
+    }
+    moWrapOf.set(parent, box);
+    const letters = moHeadings(box, items, lang);
+    if (letters.length) {
+        {
             const strip = doc.createElement("nav");
             strip.className = "mo-strip";
             strip.setAttribute("aria-label", say("mo_letters"));
@@ -2488,8 +2517,6 @@ function moLong(box, items, lang, say) {
             parent.appendChild(strip);
         }
     }
-    if (parent.querySelector(":scope > .mo-tools"))
-        return;
     const tools = doc.createElement("div");
     tools.className = "mo-tools mo-part";
     const fid = `mo-find-${Math.random().toString(36).slice(2, 8)}`;
@@ -3661,7 +3688,7 @@ const decorative = (svg) => svg.replace(/<title[^>]*>[\s\S]*?<\/title>/g, "").re
 const FOOTER_EMAIL_ID = "fnewsEmail";
 function mainFooterHtml(f, esc, icon, out, logo, emailBox, art) {
     const link = (i) => `<li><a href="${esc(i.href)}">${i.plain ? `<span class="fname">${esc(i.label)}</span> <span class="fplain">(${esc(i.plain)})</span>` : esc(i.label)}</a></li>`;
-    const cols = f.columns.map((c) => `<section class="fcol" data-span="${c.span}" style="--span:${c.span}" data-label="${esc(c.title)}"><h3>${esc(c.title)}</h3><ul data-order="alpha" data-menu="foot:${esc(c.title)}">${c.items.map(link).join("")}</ul></section>`).join("");
+    const cols = f.columns.map((c) => `<section class="fcol" data-span="${c.span}" style="--span:${c.span}" data-label="${esc(c.title)}"><h3>${esc(c.title)}</h3><ul data-order="alpha" data-find="off" data-menu="foot:${esc(c.title)}">${c.items.map(link).join("")}</ul></section>`).join("");
     const mark = logo ? `<a class="flogo" href="/" aria-label="${esc(f.labels.home)}"><span class="on-light">${logo.light}</span><span class="on-dark">${logo.dark}</span></a>` : "";
     const SOCIAL_NAMES = { linkedin: "LinkedIn", x: "X", facebook: "Facebook", instagram: "Instagram", youtube: "YouTube", tiktok: "TikTok" };
     const social = f.socialLinks.map((s) => `<li>${out(s.href, SOCIAL_NAMES[s.id] ?? s.id)}</li>`).join("");
@@ -3669,14 +3696,14 @@ function mainFooterHtml(f, esc, icon, out, logo, emailBox, art) {
     const n = f.newsletter;
     const topics = n.topics.map((x, i) => `<label class="ftopic"><input type="checkbox" name="topic${i}"> ${esc(x)}</label>`).join("");
     return `<footer class="mainfoot" role="contentinfo" aria-label="${esc(f.labels.footer)}">
-${mark}<p class="ftag">${esc(f.tagline)}</p><div class="fbody"><div class="fcols" data-order="alpha" data-menu="foot">${cols}
-<section class="fcol" data-span="1" data-label="${esc(f.payments.title)}"><h3>${esc(f.payments.title)}</h3><ul class="fpays" data-order="alpha" data-menu="foot:pay">${pay}</ul></section>
-<section class="fcol" data-span="1" data-label="${esc(f.labels.social)}"><h3>${esc(f.labels.social)}</h3><ul data-order="alpha" data-menu="foot:social">${social}</ul></section>
-<section class="fcol" data-span="1" data-label="${esc(f.labels.download)}"><h3>${esc(f.labels.download)}</h3><ul data-order="alpha" data-menu="foot:download">${f.download.map((d) => `<li><a href="/download#${esc(d.id)}">${esc(d.label)}</a></li>`).join("")}</ul></section></div>
+${mark}<p class="ftag">${esc(f.tagline)}</p><div class="fbody"><div class="fcols" data-order="alpha" data-find="off" data-menu="foot">${cols}
+<section class="fcol" data-span="1" data-label="${esc(f.payments.title)}"><h3>${esc(f.payments.title)}</h3><ul class="fpays" data-order="alpha" data-find="off" data-menu="foot:pay">${pay}</ul></section>
+<section class="fcol" data-span="1" data-label="${esc(f.labels.social)}"><h3>${esc(f.labels.social)}</h3><ul data-order="alpha" data-find="off" data-menu="foot:social">${social}</ul></section>
+<section class="fcol" data-span="1" data-label="${esc(f.labels.download)}"><h3>${esc(f.labels.download)}</h3><ul data-order="alpha" data-find="off" data-menu="foot:download">${f.download.map((d) => `<li><a href="/download#${esc(d.id)}">${esc(d.label)}</a></li>`).join("")}</ul></section></div>
 <div class="fnews" role="group" aria-labelledby="fnewsTitle"><div class="fnews-text"><h3 id="fnewsTitle"><span class="fname">${esc(n.name)}</span> <span class="fplain">(${esc(n.plain)})</span></h3><p class="fnews-title">${esc(n.title)}</p><p>${esc(n.text)}</p>${art ? `<span class="fart" aria-hidden="true"><span class="on-light">${art.light}</span><span class="on-dark">${art.dark}</span></span>` : ""}</div><div class="fnews-form">${emailBox ? emailBox(n.email) : ""}
-<fieldset><legend>${esc(f.labels.topics)}</legend><span class="ftopics" data-order="alpha" data-menu="foot:topics">${topics}</span></fieldset><label class="fconsent"><input type="checkbox" required> <span>${esc(n.consent)}</span></label>
+<fieldset><legend>${esc(f.labels.topics)}</legend><span class="ftopics" data-order="alpha" data-find="off" data-menu="foot:topics">${topics}</span></fieldset><label class="fconsent"><input type="checkbox" required> <span>${esc(n.consent)}</span></label>
 <button type="button" data-act="footer:news"${emailBox ? ` data-needs-email="${FOOTER_EMAIL_ID}" disabled` : ""}>${esc(n.button)}</button><p class="fnote">${esc(n.note)}</p></div></div></div>
-<div class="flegal"><p class="fcopy">${esc(f.legal.copyright)}</p><ul data-order="alpha" data-menu="foot:legal">${f.legal.links.map(link).join("")}</ul></div></footer>`;
+<div class="flegal"><p class="fcopy">${esc(f.legal.copyright)}</p><ul data-order="alpha" data-find="off" data-menu="foot:legal">${f.legal.links.map(link).join("")}</ul></div></footer>`;
 }
 const shortFooterHtml = (now, tz) => `<footer class="shortfoot" role="contentinfo"><p>${shortFooter(now, tz)}</p></footer>`;
 
