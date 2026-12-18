@@ -38,13 +38,17 @@ TERMS_REQUIRED = {"insurance_payments", "credit_services", "currency_exchange", 
 STEPUP_REQUIRED = {"currency_exchange", "crypto_exchange", "credit_services"}                  # extra verification for sensitive actions
 REFERRAL_ONLY = {"credit_services", "crypto_exchange"}  # a licensed partner provides these; LynkOmni only refers
 
+# The sandbox provider's sample price list is in US dollars (a stand-in until the real provider's own prices arrive).
+SAMPLE_PRICE_CURRENCY = "USD"
+
 class SandboxProvider:
     """Stands in for a real provider. Replace with an adapter that calls the real API."""
     def __init__(s, name="sandbox", fail_fulfil=False, commission_bps=150, cancel_hours=24):
         s.name, s.fail_fulfil, s.commission_bps, s.cancel_hours = name, fail_fulfil, commission_bps, cancel_hours  # bps are PLACEHOLDERS
     def quote(s, sub, currency, fx, params):
-        return {"quote_id": uuid.uuid4().hex, "sub": sub, "provider": s.name, "currency": currency,
-                "price_minor": fx.convert(500, "USD", currency), "commission_bps": s.commission_bps, "params": params}
+        price, cur = fx.into(500, SAMPLE_PRICE_CURRENCY, currency)       # the sandbox's sample price; no rate: kept in its own currency
+        return {"quote_id": uuid.uuid4().hex, "sub": sub, "provider": s.name, "currency": cur,
+                "price_minor": price, "commission_bps": s.commission_bps, "params": params}
     def fulfil(s, quote, order_id):
         return {"ok": False} if s.fail_fulfil else {"ok": True, "item": {"kind": quote["sub"], "code": f"{quote['sub'].upper()}-{order_id[:8]}"}}
 

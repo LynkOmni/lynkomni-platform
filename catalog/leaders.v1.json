@@ -1396,25 +1396,180 @@
    "id": "lynkattend",
    "name": "LynkAttend",
    "kind": "product",
-   "home_section": "4",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "home_section": "6",
+   "leader": "UKG Pro Workforce Management for time and attendance (a Leader in the inaugural 2026 Gartner Magic Quadrant for Workforce Management Technology and in IDC's EMEA workforce management MarketScape), with Envoy compared for visitors at the door",
+   "sources": [
+    "https://www.ukg.com/blog/workforce-management/what-are-most-important-features-workforce-management-software",
+    "https://www.ukg.com/learn/resources/analyst-report/ukg-named-leader-idc-workforce-management-and-compliance-vendor-assessment",
+    "https://www.ukg.com/company/newsroom/ukg-named-overall-workforce-management-leader",
+    "https://envoy.com/product/visitors",
+    "https://envoy.com/products"
+   ],
+   "gaps": [
+    {
+     "id": "one_door",
+     "leader": "Staff time clocks (UKG) and visitor sign-in (Envoy) are separate products",
+     "lynkomni": "One door for staff and visitors, with the fire list of everyone inside",
+     "built": true,
+     "where": "people/door.py fire_list, ts/src/attenddesk.ts"
+    },
+    {
+     "id": "offline_door",
+     "leader": "Clocking depends on the terminal and its connection",
+     "lynkomni": "The door keeps working offline; records are queued and the person is asked 'was this you?' for anything unusual",
+     "built": true,
+     "where": "people/attendance.py was_this_you, ts/src/attenddesk.ts"
+    },
+    {
+     "id": "own_language",
+     "leader": "The kiosk speaks its configured language",
+     "lynkomni": "Once the door knows the person, the whole screen is in their own language for that visit",
+     "built": true,
+     "where": "ts/src/attenddesk.ts atDoor"
+    },
+    {
+     "id": "shifts_rest",
+     "leader": "Scheduling with compliance rules",
+     "lynkomni": "Shifts never overlap, last at most 12 hours and short rest needs the person's agreement; timesheets approved by the manager",
+     "built": true,
+     "where": "ts/src/paylive.ts (catalog/payroll.v1.json)"
+    },
+    {
+     "id": "demand_scheduling",
+     "leader": "Demand-driven, AI-built schedules from forecasts",
+     "lynkomni": "Not yet: shifts are planned by a person",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "country_time_rules",
+     "leader": "Country rule packs for working time, breaks and overtime",
+     "lynkomni": "Not yet: overtime rules come from the organisation's own policy; country packs mark them unconfirmed",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "mobile_geofence",
+     "leader": "Mobile clocking inside a geofence",
+     "lynkomni": "Not yet: clocking happens at the door device",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "shift_swaps",
+     "leader": "Open shifts and swaps between employees",
+     "lynkomni": "Not yet",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "visitor_preregistration",
+     "leader": "Pre-registration with approvals, watchlists and NDAs signed at the kiosk",
+     "lynkomni": "Visitors sign in at the door; pre-registration with approval and an NDA signed through LynkFiles is not built yet",
+     "built": false,
+     "build_in": "13"
+    },
+    {
+     "id": "occupancy_analytics",
+     "leader": "Occupancy analytics from badges, Wi-Fi and sensors",
+     "lynkomni": "Not yet",
+     "built": false,
+     "build_in": "13"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-18"
   },
   {
    "id": "lynkqueue",
    "name": "LynkQueue",
    "kind": "product",
-   "home_section": "4",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "home_section": "6",
+   "leader": "Qmatic Orchestra (the long-standing global leader in queue management and customer journey management), with Qtrac compared",
+   "sources": [
+    "https://www.qmatic.com/products/orchestra/",
+    "https://www.qmatic.com/resources/faq",
+    "https://www.qmatic.com/q-store",
+    "https://www.g2.com/compare/qmatic-vs-qtrac-virtual-queuing-and-appointment-scheduling-platform"
+   ],
+   "gaps": [
+    {
+     "id": "keeper_offline",
+     "leader": "Orchestra runs on a server or in the cloud",
+     "lynkomni": "One queue keeper per building with its own block of ticket codes keeps tickets moving offline; another device takes over",
+     "built": true,
+     "where": "people/keeper.py, ts/src/queuedesk.ts"
+    },
+    {
+     "id": "basic_phone",
+     "leader": "Join by SMS through Mobile Ticket",
+     "lynkomni": "Join, check and be called on a basic phone by USSD, text or voice",
+     "built": true,
+     "where": "core/channels.py, ts/src/channels.ts"
+    },
+    {
+     "id": "fair_order",
+     "leader": "Staff call the next ticket",
+     "lynkomni": "Staff never choose who is next; flags are never an accusation",
+     "built": true,
+     "where": "people/queue.py"
+    },
+    {
+     "id": "running_late_forecast",
+     "leader": "Waiting time tracking",
+     "lynkomni": "Running late and a busy forecast for each section",
+     "built": true,
+     "where": "people/queue.py, ts/src/queuedesk.ts"
+    },
+    {
+     "id": "appointments",
+     "leader": "Appointments joined with walk-ins",
+     "lynkomni": "Appointments from LynkBooking join the same queue",
+     "built": true,
+     "where": "core/booking.py, ts/src/queuedesk.ts"
+    },
+    {
+     "id": "rating_after",
+     "leader": "Customer feedback",
+     "lynkomni": "A rating after service or payment, never required, never shown below 5 answers",
+     "built": true,
+     "where": "ts/src/afterpay.ts"
+    },
+    {
+     "id": "virtual_meetings",
+     "leader": "Virtual meetings inside the journey",
+     "lynkomni": "Not yet",
+     "built": false,
+     "build_in": "8"
+    },
+    {
+     "id": "journey_analytics",
+     "leader": "Journey business intelligence across branches",
+     "lynkomni": "Reports per place; journey analytics across branches not yet",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "digital_signage",
+     "leader": "Digital signage content between calls",
+     "lynkomni": "Not yet",
+     "built": false,
+     "build_in": "13"
+    },
+    {
+     "id": "ai_assistant",
+     "leader": "AI chat and voice assistant for the queue",
+     "lynkomni": "Not yet",
+     "built": false,
+     "build_in": "6"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-18"
   },
   {
    "id": "lynksurvey",
@@ -1561,39 +1716,203 @@
    "id": "lynkhr",
    "name": "LynkHR",
    "kind": "product",
-   "home_section": "4B",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "home_section": "6",
+   "leader": "Workday Human Capital Management (a Leader in the Gartner Magic Quadrant for Cloud HCM Suites for 1,000+ Employee Enterprises for the tenth year in 2025, again in 2026), with UKG Pro compared",
+   "sources": [
+    "https://newsroom.workday.com/2025-09-11-Workday-Named-a-Leader-in-2025-Gartner-R-Magic-Quadrant-TM-for-Cloud-HCM-Suites-for-1%2C000-Employee-Enterprises-for-Tenth-Consecutive-Year",
+    "https://blog.workday.com/en-ca/2026-gartner-magic-quadrant-hcm.html",
+    "https://www.ukg.com/about-us/newsroom/ukg-recognized-leader-2025-gartner-magic-quadrant-cloud-hcm-suites-1000-employee-enterprises"
+   ],
+   "gaps": [
+    {
+     "id": "effective_dated",
+     "leader": "Effective-dated changes",
+     "lynkomni": "Changes take effect from a day, are never edited (a correction instead) and transfers wait for a second person",
+     "built": true,
+     "where": "ts/src/workforcelive.ts (HR-01)"
+    },
+    {
+     "id": "scope",
+     "leader": "Security by role and organisation",
+     "lynkomni": "Everything shown starts from scope(): owner, HR by country, manager below them on that day, the person",
+     "built": true,
+     "where": "ts/src/workforcelive.ts scope"
+    },
+    {
+     "id": "leave",
+     "leader": "Absence plans",
+     "lynkomni": "Leave in half days from the organisation's own policy, approved never by the person",
+     "built": true,
+     "where": "ts/src/workforcelive.ts"
+    },
+    {
+     "id": "recruiting",
+     "leader": "Recruiting with interview feedback",
+     "lynkomni": "Sealed interview scores until every interviewer without a conflict has scored; offers over budget need the owner",
+     "built": true,
+     "where": "ts/src/workforcelive.ts"
+    },
+    {
+     "id": "payroll",
+     "leader": "Payroll through partners",
+     "lynkomni": "Pay records, runs from the country payroll engine, one journal to LynkAcc and payment only on the partner's confirmation",
+     "built": true,
+     "where": "ts/src/paylive.ts (ERP-07)"
+    },
+    {
+     "id": "expenses_commission",
+     "leader": "Expenses and variable pay",
+     "lynkomni": "Staff expenses and sales commission flow into payroll",
+     "built": true,
+     "where": "ts/src/explive.ts, ts/src/comlive.ts"
+    },
+    {
+     "id": "skills_mobility",
+     "leader": "Skills Cloud recommendations for internal mobility, gigs and mentors",
+     "lynkomni": "Skills and courses are recorded; recommendations and internal jobs are not built yet",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "succession",
+     "leader": "Succession and talent pools",
+     "lynkomni": "Not yet (a tier feature in billing)",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "workforce_planning",
+     "leader": "Strategic workforce planning",
+     "lynkomni": "Not yet (a tier feature in billing)",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "pay_equity",
+     "leader": "Pay equity analysis",
+     "lynkomni": "Not yet (a tier feature in billing)",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "handbook_ids",
+     "leader": "Employee handbook and ID cards",
+     "lynkomni": "Not yet (tier features in billing)",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "hr_agents",
+     "leader": "AI agents for HR tasks",
+     "lynkomni": "Not yet: LynkAssist never decides about a person; drafting help is still to build",
+     "built": false,
+     "build_in": "6"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [
-    "CRM-10",
-    "ERP-07",
-    "ERP-12",
     "HR-01",
-    "PLT-01"
+    "ERP-07"
    ],
-   "status": "to_find"
+   "status": "building",
+   "compared": "2026-12-18"
   },
   {
    "id": "lynkproject",
    "name": "LynkProj",
    "kind": "product",
-   "home_section": "4B",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "home_section": "6",
+   "leader": "Planview AdaptiveWork (a Leader in the 2025 Gartner Magic Quadrant for Adaptive Project Management and Reporting with the highest scores in all four use cases), with Smartsheet, monday.com and Wrike compared",
+   "sources": [
+    "https://www.businesswire.com/news/home/20250922108857/en/Planview-Recognized-by-Gartner-as-a-Leader-in-Adaptive-Project-Management-and-Reporting",
+    "https://www.gartner.com/en/documents/6965466",
+    "https://www.gartner.com/en/documents/8222461"
+   ],
+   "gaps": [
+    {
+     "id": "portfolio",
+     "leader": "Portfolios and programmes",
+     "lynkomni": "Portfolios, programmes and projects with each project's health and its reasons",
+     "built": true,
+     "where": "ts/src/portlive.ts (PRJ-01)"
+    },
+    {
+     "id": "plan",
+     "leader": "Work breakdown and schedule",
+     "lynkomni": "Work breakdown, links on a working-day calendar and the critical path",
+     "built": true,
+     "where": "ts/src/portlive.ts"
+    },
+    {
+     "id": "resources",
+     "leader": "Capacity and resource management",
+     "lynkomni": "Shared people with overloads shown, never blocked",
+     "built": true,
+     "where": "ts/src/portlive.ts"
+    },
+    {
+     "id": "money",
+     "leader": "Project financials",
+     "lynkomni": "Budgets with versions approved by a second person, commitments, actuals and earned value",
+     "built": true,
+     "where": "ts/src/portlive.ts"
+    },
+    {
+     "id": "billing",
+     "leader": "Project billing",
+     "lynkomni": "Time and materials, fixed price, milestone and percentage of completion, each billed once through LynkInv",
+     "built": true,
+     "where": "ts/src/portlive.ts pfInvoicerFor"
+    },
+    {
+     "id": "site_offline",
+     "leader": "Mobile apps",
+     "lynkomni": "The site phone inside the Business app on LynkMobile, LynkTab and LynkPC, working offline (emulator project.site_phone)",
+     "built": true,
+     "where": "catalog/emulators.v1.json project.site_phone (built in merchant-phone)"
+    },
+    {
+     "id": "demand_intake",
+     "leader": "Demand management with scoring",
+     "lynkomni": "Not yet",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "scenarios",
+     "leader": "Portfolio scenario planning",
+     "lynkomni": "Not yet",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "agile_boards",
+     "leader": "Agile boards and sprints in the same plan",
+     "lynkomni": "Board and sprint rules exist (core/project.py); hybrid plans with sprints in the portfolio are not built yet",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "ai_risk",
+     "leader": "AI risk prediction and status summaries",
+     "lynkomni": "Not yet",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "integrations",
+     "leader": "Connectors to other work tools",
+     "lynkomni": "Through the open API in section 11",
+     "built": false,
+     "build_in": "11"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [
-    "CRM-03",
-    "CRM-03B",
-    "CRM-09",
-    "ERP-07",
-    "ERP-08",
-    "ERP-12",
     "PRJ-01"
    ],
-   "status": "to_find"
+   "status": "building",
+   "compared": "2026-12-18"
   },
   {
    "id": "lynkschool",
@@ -1635,16 +1954,99 @@
    "id": "lynkfiles",
    "name": "LynkFiles",
    "kind": "product",
-   "home_section": "4B",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "home_section": "6",
+   "leader": "Docusign Intelligent Agreement Management (eSignature with Navigator, Maestro and the Iris AI engine), with Microsoft SharePoint and Box compared for files",
+   "sources": [
+    "https://www.docusign.com/blog/docusign-2025-release-1",
+    "https://www.docusign.com/releases/docusign-r1-2025",
+    "https://siliconangle.com/2025/04/16/docusign-embeds-ai-every-step-contract-management-process",
+    "https://www.docusign.com/company/news-center/docusigns-new-ai-translates-legalese-and-does-your-contract-busywork"
+   ],
+   "gaps": [
+    {
+     "id": "exact_version",
+     "leader": "Envelopes with a certificate of completion",
+     "lynkomni": "A signer signs the fingerprint of the exact version they saw; a change while out makes a new version and cancels the request",
+     "built": true,
+     "where": "ts/src/signlive.ts, ts/src/contractlive.ts (FIL-01)"
+    },
+    {
+     "id": "clause_library",
+     "leader": "Templates and clause libraries",
+     "lynkomni": "Clause library typed or pasted several at once, versions with fingerprints",
+     "built": true,
+     "where": "ts/src/contractview.ts, ts/src/contractlive.ts"
+    },
+    {
+     "id": "obligations_renewals",
+     "leader": "Obligation management in Navigator",
+     "lynkomni": "Repeating obligations, notice-by dates and renewal alerts",
+     "built": true,
+     "where": "ts/src/contractlive.ts"
+    },
+    {
+     "id": "legal_hold",
+     "leader": "Retention",
+     "lynkomni": "Legal hold set and lifted by an owner or manager with a reason; nothing under hold changes",
+     "built": true,
+     "where": "ts/src/contractlive.ts, services/files.py"
+    },
+    {
+     "id": "safe_files",
+     "leader": "Content security",
+     "lynkomni": "File type from bytes, programs refused, share links that always end with a salted password",
+     "built": true,
+     "where": "services/files.py, core/files.py"
+    },
+    {
+     "id": "signing_tablet",
+     "leader": "In-person signing",
+     "lynkomni": "A shared signing tablet with the staff PIN on the staff side",
+     "built": true,
+     "where": "web/emulators/files-signing"
+    },
+    {
+     "id": "ai_review",
+     "leader": "AI review, summaries and extraction of terms",
+     "lynkomni": "Not yet",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "semantic_search",
+     "leader": "Semantic search across agreements",
+     "lynkomni": "Not yet",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "doc_generation",
+     "leader": "Document generation from templates with data",
+     "lynkomni": "Not yet",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "bulk_send",
+     "leader": "Bulk send and web forms",
+     "lynkomni": "Not yet",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "qualified_signatures",
+     "leader": "Qualified signatures and notary",
+     "lynkomni": "Through trust-service partners (ledger), not signed yet",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [
-    "CRM-04",
     "FIL-01"
    ],
-   "status": "to_find"
+   "status": "building",
+   "compared": "2026-12-18"
   },
   {
    "id": "lynkjobs",
@@ -1674,25 +2076,150 @@
    "id": "lynkops",
    "name": "LynkOps",
    "kind": "bundle",
-   "home_section": "4",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "home_section": "11",
+   "leader": "Zoho One (an all-in-one suite of about 50 applications, over 75,000 customers), with Odoo compared",
+   "sources": [
+    "https://www.businesswire.com/news/home/20251118538194/en",
+    "https://www.zoho.com/one/features",
+    "https://customerthink.com/?p=1073894",
+    "https://odoo.com"
+   ],
+   "gaps": [
+    {
+     "id": "one_engine",
+     "leader": "Interoperable apps with data flowing between them",
+     "lynkomni": "One engine, many doors: LynkAcc, LynkInv, LynkCRM and LynkStat share engines and records instead of syncing copies",
+     "built": true,
+     "where": "catalog/requirements.v1.json shared_homes, ts/src/acclive.ts, ts/src/invlive.ts"
+    },
+    {
+     "id": "one_bill",
+     "leader": "One licence",
+     "lynkomni": "One tier that bundles the four, the highest tier wins and nothing is billed twice",
+     "built": true,
+     "where": "services/billing.py"
+    },
+    {
+     "id": "offline_languages",
+     "leader": "Web and mobile apps",
+     "lynkomni": "Works offline and in every interface language",
+     "built": true,
+     "where": "ts/src/officeview.ts, design/fonts/scripts.v1.json"
+    },
+    {
+     "id": "suggested_links",
+     "leader": "Integration panel",
+     "lynkomni": "Suggested connections at calm moments with the gain in the person's own numbers",
+     "built": true,
+     "where": "ts/src/suggest.ts"
+    },
+    {
+     "id": "spaces",
+     "leader": "Spaces that group apps per team",
+     "lynkomni": "Not yet",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "low_code",
+     "leader": "Low-code app builder (Zoho Creator, Odoo Studio)",
+     "lynkomni": "Not yet",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "marketplace_apps",
+     "leader": "Marketplace of third-party apps",
+     "lynkomni": "Through LynkDev in section 11",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "agent_server",
+     "leader": "An MCP server for agents across apps",
+     "lynkomni": "Not yet",
+     "built": false,
+     "build_in": "11"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-18"
   },
   {
    "id": "lynksuite",
    "name": "LynkSuite",
    "kind": "bundle",
-   "home_section": "4",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "home_section": "11",
+   "leader": "Odoo (all apps for one price, Community and Enterprise), with Zoho One compared",
+   "sources": [
+    "https://odoo.com",
+    "https://www.odoo.com/odoo-19-release-notes",
+    "https://www.businesswire.com/news/home/20251118538194/en"
+   ],
+   "gaps": [
+    {
+     "id": "one_price",
+     "leader": "All apps for one price",
+     "lynkomni": "One price for nine services and LynkOps, about 36% below buying them one by one",
+     "built": true,
+     "where": "services/billing.py SUITE_MEMBERS"
+    },
+    {
+     "id": "pos_offline",
+     "leader": "Point of sale",
+     "lynkomni": "LynkPOS never blocks an offline sale; cash always offered",
+     "built": true,
+     "where": "ts/src/pos.ts, catalog/cash.v1.json"
+    },
+    {
+     "id": "basic_phones",
+     "leader": "Devices",
+     "lynkomni": "Basic phones by USSD, text and voice beside every device",
+     "built": true,
+     "where": "core/channels.py"
+    },
+    {
+     "id": "any_hardware",
+     "leader": "IoT box",
+     "lynkomni": "Any applicable hardware through LynkDriver and open standards, with stand-ins",
+     "built": true,
+     "where": "catalog/drivers.v1.json"
+    },
+    {
+     "id": "studio",
+     "leader": "Studio for custom screens and automations",
+     "lynkomni": "LynkFlow automations exist; a custom screen builder does not",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "app_store",
+     "leader": "Tens of thousands of community apps",
+     "lynkomni": "Through LynkDev in section 11",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "ecommerce",
+     "leader": "eCommerce and website builder",
+     "lynkomni": "Storefront pages and LynkMarket in section 7",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "manufacturing",
+     "leader": "Manufacturing",
+     "lynkomni": "Enterprise step 10 (ERP-06)",
+     "built": false,
+     "build_in": "10"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-18"
   },
   {
    "id": "lynkmpay",
@@ -1734,7 +2261,7 @@
    "id": "hub",
    "name": "LynkHub",
    "kind": "platform_service",
-   "home_section": null,
+   "home_section": "11",
    "leader": null,
    "sources": [],
    "gaps": [],
@@ -1746,7 +2273,7 @@
    "id": "doc",
    "name": "LynkDoc",
    "kind": "platform_service",
-   "home_section": null,
+   "home_section": "11",
    "leader": null,
    "sources": [],
    "gaps": [],
@@ -1758,7 +2285,7 @@
    "id": "api",
    "name": "LynkAPI",
    "kind": "platform_service",
-   "home_section": null,
+   "home_section": "11",
    "leader": null,
    "sources": [],
    "gaps": [],
@@ -1770,7 +2297,7 @@
    "id": "sdk",
    "name": "LynkSDK",
    "kind": "platform_service",
-   "home_section": null,
+   "home_section": "11",
    "leader": null,
    "sources": [],
    "gaps": [],
@@ -1782,7 +2309,7 @@
    "id": "faq",
    "name": "LynkFAQ",
    "kind": "platform_service",
-   "home_section": null,
+   "home_section": "6",
    "leader": null,
    "sources": [],
    "gaps": [],
@@ -1794,7 +2321,7 @@
    "id": "support",
    "name": "LynkSupport",
    "kind": "platform_service",
-   "home_section": null,
+   "home_section": "6",
    "leader": null,
    "sources": [],
    "gaps": [],
@@ -1806,7 +2333,7 @@
    "id": "status",
    "name": "LynkStatus",
    "kind": "platform_service",
-   "home_section": null,
+   "home_section": "6",
    "leader": null,
    "sources": [],
    "gaps": [],
@@ -1908,7 +2435,7 @@
    "id": "letter",
    "name": "LynkLetter",
    "kind": "platform_service",
-   "home_section": null,
+   "home_section": "5",
    "leader": null,
    "sources": [],
    "gaps": [],
@@ -2010,7 +2537,7 @@
    "id": "market",
    "name": "LynkMarket",
    "kind": "platform_service",
-   "home_section": null,
+   "home_section": "7",
    "leader": null,
    "sources": [],
    "gaps": [],
@@ -2022,7 +2549,7 @@
    "id": "safety",
    "name": "LynkSafety",
    "kind": "platform_service",
-   "home_section": null,
+   "home_section": "6",
    "leader": null,
    "sources": [],
    "gaps": [],
@@ -2150,7 +2677,7 @@
    "id": "mesh",
    "name": "LynkMesh",
    "kind": "platform_service",
-   "home_section": null,
+   "home_section": "14",
    "leader": null,
    "sources": [],
    "gaps": [],
@@ -2162,7 +2689,7 @@
    "id": "driver",
    "name": "LynkDriver",
    "kind": "platform_service",
-   "home_section": null,
+   "home_section": "14",
    "leader": null,
    "sources": [],
    "gaps": [],
@@ -2174,7 +2701,7 @@
    "id": "id",
    "name": "LynkID",
    "kind": "platform_service",
-   "home_section": null,
+   "home_section": "7",
    "leader": null,
    "sources": [],
    "gaps": [],

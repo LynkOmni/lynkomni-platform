@@ -77,6 +77,16 @@ COUNTRIES = _PACKS
 def country(code):
     return COUNTRIES.get((code or "").upper(), GENERIC)
 
+def business_currency(book_currency=None, code=None):
+    """A business's currency: its books' own when kept, else its country's (the pack), else the one named fallback when neither is
+    known. The Python twin of ts/src/glcore.ts businessCurrency; never type a currency in its place (tests/test_country_defaults.py)."""
+    from core.money import CURRENCIES, FALLBACK_CURRENCY
+    if book_currency in CURRENCIES:
+        return book_currency
+    pack = COUNTRIES.get((code or "").upper())
+    return (pack or {}).get("currency") or FALLBACK_CURRENCY
+
+
 def resolve_country(lat=None, lon=None, hint=None):
     """Explicit choice (hint) always wins. Otherwise the smallest matching bounding box.
     Boxes are CRUDE and overlap at borders: replace with a real geo lookup (and keep the merchant's

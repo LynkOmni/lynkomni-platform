@@ -10,7 +10,7 @@ import { Cart, PosError, change, paymentPayload, paymentState, qtyText, quickCas
 import type { PaymentMethod, PaymentPayload, PaymentStatus, Product, SalePayload, UserState } from "../../../ts/src/pos.js";
 import { afterSale, daySummary, insight } from "../../../ts/src/merchant.js";
 import type { DaySale, Levels } from "../../../ts/src/merchant.js";
-import { BUSINESS_TYPES, HANDHELD_TILES, IDLE_LOCK_S, TABS, mayShowConfirmed, practiceLabel, receiptChannels, secondCurrency, webRule } from "../../../ts/src/business.js";
+import { BUSINESS_TYPES, HANDHELD_TILES, IDLE_LOCK_S, TABS, mayShowConfirmed, practiceLabel, receiptChannels, secondCurrency, fxEstimate, webRule } from "../../../ts/src/business.js";
 import type { BusinessType, PosEntitlement } from "../../../ts/src/business.js";
 import { chargedWhen, deliveryEntitlement, groupOutcome, kitchenOutput, mayAddRider, mayOpenGroup, mayOpenTable, mayRequestPartnerDelivery, pickQuotes, restaurantLimits, splitNeedsAtLeast } from "../../../ts/src/restaurant.js";
 import { SETUP_STEPS, nextSetupStep, parseVoice } from "../../../ts/src/business.js";
@@ -42,7 +42,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { mayShow, slotHtml, whyHtml } from "../../../ts/src/ads.js";
 import type { Ad, AdLook } from "../../../ts/src/ads.js";
 
-declare const DATA: Build & { entitlements: Record<string, PosEntitlement>; fx: Record<string, number> };
+declare const DATA: Build & { entitlements: Record<string, PosEntitlement>; fx: Record<string, number>; fxDecimals: Record<string, number> };
 type Tab = "home" | "sell" | "stock" | "chats" | "business" | "tables" | "kitchen" | "invoices" | "customers" | "services" | "float";
 type View = "main" | "pay" | "cash" | "waiting" | "done" | "shift" | "table" | "dayclose" | "locked" | "staff" | "deliver" | "group" | "setup" | "credit" | "voice";
 const SUBVIEWS: View[] = ["shift", "dayclose", "pay", "main", "staff", "deliver", "group", "setup", "credit", "voice"];
@@ -191,7 +191,7 @@ function top(title: string): string {
 function sellScreen(): string {
   const cats = ["all", "food", "drinks", "home"];
   const items = CATALOG.filter((p) => S.cat === "all" || p.category === S.cat);
-  const cur = C.pack().currency, second = total() === 0 ? null : secondCurrency(total(), cur, cur === "USD" ? "EUR" : "USD", (m, a, b) => Math.round(m * ((DATA.fx[b] ?? 1) / (DATA.fx[a] ?? 1))));
+  const cur = C.pack().currency, second = total() === 0 ? null : secondCurrency(total(), cur, cur === "USD" ? "EUR" : "USD", fxEstimate(DATA.fx, DATA.fxDecimals));
   return `<div class="sell"><div class="grid-side"><div class="cats">${cats.map((c) => `<button class="pill${S.cat === c ? " on" : ""}" data-act="cat:${c}">${esc(t(`cat_${c}`))}</button>`).join("")}</div>
     <div class="pgrid">${items.map((p) => `<button class="prod${(S.levels[p.id] ?? 0) <= 0 ? " out" : ""}" data-act="add:${p.id}"><span class="nm">${esc(t(p.name))}</span><span class="pr">${esc(money(p.price))}</span><span class="lv">${esc(t("in_stock", { n: qtyText(S.levels[p.id] ?? 0) }))}</span></button>`).join("")}</div></div>
     <div class="basket"><h2>${esc(t("basket"))}</h2><ul>${S.cart.lines().map((l) => `<li><span class="nm">${esc(t(l.product.name))}</span><span class="q"><button data-act="minus:${l.product.id}" aria-label="${esc(t("cancel"))}">${icon("ui-minus")}</button>${qtyText(l.qtyMilli)}<button data-act="add:${l.product.id}" aria-label="${esc(t("next"))}">${icon("ui-plus")}</button></span><span class="pr">${esc(money(l.product.price * l.qtyMilli / 1000))}</span></li>`).join("") || `<li class="empty">${esc(t("new_sale"))}</li>`}</ul>
@@ -341,7 +341,7 @@ function customerDisplay(): string {
   const cur = C.pack().currency;
   if (S.cdisplay === "welcome" || !S.unlocked || (S.cdisplay === "basket" && !S.cart.lines().length)) return `<div class="cwelcome">${brandMark(DATA.brand.places, "customer-welcome", S.dark, "cmark", 118)}<h2>${esc(t("welcome"))}</h2><p>${esc(t("sample_shop"))}</p></div>`;
   if (S.cdisplay === "thanks") return `<div class="cwelcome"><h2>${esc(t("thank_you_visit"))}</h2><p>${esc(money(S.current?.sale.total ?? 0))}</p></div>`;
-  const second = secondCurrency(total(), cur, cur === "USD" ? "EUR" : "USD", (m, a, b) => Math.round(m * ((DATA.fx[b] ?? 1) / (DATA.fx[a] ?? 1))));
+  const second = secondCurrency(total(), cur, cur === "USD" ? "EUR" : "USD", fxEstimate(DATA.fx, DATA.fxDecimals));
   return `<div class="cbasket"><ul>${S.cart.lines().map((l) => `<li><span>${esc(t(l.product.name))} × ${qtyText(l.qtyMilli)}</span><span>${esc(money(l.product.price * l.qtyMilli / 1000))}</span></li>`).join("")}</ul><div class="ctot"><span>${esc(t("your_total"))}</span><strong>${esc(money(total()))}</strong></div>${second ? `<small>${esc(t("second_currency", { amount: C.money(second.amount, second.currency), currency: cur }))}</small>` : ""}${S.cdisplay === "pay" && S.method !== "cash" ? `<p class="cpay">${icon("ui-qr")} ${esc(t("pay_by_qr"))}</p>` : ""}${S.tier === "free" && S.cdisplay !== "pay" ? `<small class="pb">${esc(t("powered_by"))} LynkOmni</small>` : ""}</div>`;   // never on the payment step (powered_by rule)
 }
 

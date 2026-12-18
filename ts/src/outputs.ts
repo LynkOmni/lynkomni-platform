@@ -159,3 +159,30 @@ export function deliverOutput(d: OutDoc, kind: OutputKind): void {
     save({ filename: file.name, data: blob }).catch(() => undefined);   // declined or not possible: nothing is saved and nothing else happens
   }, plain);
 }
+
+/** The outputs row for a page whose finished results are its tables: added only when the page shows a table (an editable grid
+ *  is typing, not a result). The act is "<act>:<kind>"; the host turns it into a file with screenDoc. */
+export function withOutputs(html: string, t: (k: string) => string, esc: (s: string) => string, act: string): string {
+  return /<table class="of-table(?! dg)/.test(html) ? `${html}${outputsHtml(t, esc, act)}` : html;
+}
+
+/** One OutDoc from the very figures on screen: every result table of the page the pressed button belongs to, each under the
+ *  heading above it, cells as shown (buttons and typing boxes left out). Amounts stay the text the page shows, never floats. */
+export function screenDoc(act: string, title: string, about: readonly string[]): OutDoc | null {
+  if (typeof document === "undefined") return null;
+  const btn = document.querySelector(`[data-act^="${act}:"]`);
+  let root: Element | null = btn?.parentElement ?? null;
+  while (root && !root.querySelector("table.of-table:not(.dg)")) root = root.parentElement;
+  if (!root) return null;
+  const text = (el: Element): string => { const c = el.cloneNode(true) as Element; c.querySelectorAll("button, input, select, textarea, .sr-only, .acl-acts").forEach((x) => x.remove()); return (c.textContent ?? "").replace(/\s+/g, " ").trim(); };
+  const sections: DocSection[] = [];
+  root.querySelectorAll("table.of-table:not(.dg)").forEach((tb) => {
+    let h: Element | null = tb.closest(".dg-wrap") ?? tb, heading = "";
+    while (h && !heading) { let p = h.previousElementSibling; while (p && !/^H[1-3]$/.test(p.tagName)) p = p.previousElementSibling; if (p) heading = text(p); h = h.parentElement; if (h === root.parentElement) break; }
+    const head = [...tb.querySelectorAll("thead th")].map(text), keep = head.map((x) => x !== "");
+    const rows = [...tb.querySelectorAll("tbody tr")].map((tr) => [...tr.children].map(text).filter((_, i) => keep[i] ?? true));
+    sections.push({ heading: heading || title, table: { head: head.filter((x) => x !== ""), rows } });
+  });
+  const root2 = document.documentElement;
+  return { title, about, sections, lang: root2.lang || "en", dir: root2.dir === "rtl" ? "rtl" : "ltr", file: `${title} ${about[0] ?? ""}`.trim() };
+}

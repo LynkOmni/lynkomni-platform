@@ -45,7 +45,8 @@ class CampaignsRegister(unittest.TestCase):
 
     def test_engine_stands_alone(self):
         self.assertEqual(imports("growlive.ts"), {"campaigns.generated", "enterprise.generated", "sha256"})
-        self.assertEqual(imports("growview.ts") - {"campaigns.generated", "growlive", "errorbox"}, set())
+        # the shared parts a view may use beside its own engine: the error box and the editable table (v0.209.2, work-faster basics)
+        self.assertEqual(imports("growview.ts") - {"campaigns.generated", "growlive", "errorbox", "datagrid"}, set())
         self.assertEqual(imports("c360.ts"), set(), "Customer 360 brings in no engine as running code")
 
     def test_every_word_exists(self):

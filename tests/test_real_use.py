@@ -1,8 +1,8 @@
 """Every service works in real life (owner rule 2026-12-02, catalog/universal.v1.json everywhere real_use).
 
 A working service's screens show only figures that came from data entered or received: its view never passes a typed number
-to the money formatter, and every page it draws comes from its working engine. LynkAcc is the first service moved onto a working
-engine (ts/src/acclive.ts and ts/src/accview.ts); each service joins WORKING in the change that makes it work end to end."""
+to the money formatter, and every page it draws comes from its working engine. Each service joins WORKING in the change that makes it
+work end to end (brought up to date on 18 December 2026, v0.209.2: every service whose working engine was built since)."""
 import json
 import os
 import re
@@ -10,8 +10,19 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # service -> (engine, view, the pages the view draws)
-WORKING = {"lynkacc": ("ts/src/acclive.ts", "ts/src/accview.ts", "ACC_PAGES"), "lynkcrm": ("ts/src/crmlive.ts", "ts/src/crmview.ts", "CRM_PAGES"),
-           "lynkinv": ("ts/src/invlive.ts", "ts/src/invview.ts", "INV_PAGES")}
+# service -> (engine, view, the pages the view draws, the engine's class)
+WORKING = {"lynkacc": ("ts/src/acclive.ts", "ts/src/accview.ts", "ACC_PAGES", "LiveBooks"),
+           "lynkcrm": ("ts/src/crmlive.ts", "ts/src/crmview.ts", "CRM_PAGES", "LiveCRM"),
+           "lynkinv": ("ts/src/invlive.ts", "ts/src/invview.ts", "INV_PAGES", "LiveInvoices"),
+           "lynkhr": ("ts/src/workforcelive.ts", "ts/src/workforceview.ts", "WORKFORCE_PAGES", "LiveWorkforce"),
+           "lynkproject": ("ts/src/portlive.ts", "ts/src/portview.ts", "PORT_PAGES", "LivePortfolio"),
+           "lynkfiles": ("ts/src/contractlive.ts", "ts/src/contractview.ts", "CONTRACT_PAGES", "LiveContracts"),
+           "lynkstock": ("ts/src/stocklive.ts", "ts/src/stockview.ts", "STOCK_PAGES", "LiveStock"),
+           "lynkchat": ("ts/src/inboxlive.ts", "ts/src/ccview.ts", "CC_PAGES", "LiveInbox"),
+           "lynkgrow": ("ts/src/growlive.ts", "ts/src/growview.ts", "GR_PAGES", "LiveGrow"),
+           "lynksurvey": ("ts/src/feedlive.ts", "ts/src/feedview.ts", "FB_PAGES", "LiveFeedback"),
+           "lynkassist": ("ts/src/agentlive.ts", "ts/src/agentview.ts", "AG_PAGES", "LiveAgents"),
+           "lynkstat": ("ts/src/boardlive.ts", "ts/src/boardview.ts", "BD_PAGES", "LiveBoard")}
 
 
 def read(rel):
@@ -26,22 +37,23 @@ class RealUse(unittest.TestCase):
         self.assertIn("real_use", ids)
 
     def test_working_views_never_show_a_typed_figure(self):
-        for svc, (_, view, _) in WORKING.items():
+        for svc, (_, view, _, _) in WORKING.items():
             src = read(view)
             typed = re.findall(r"money\(\s*-?\d", src)
             self.assertEqual(typed, [], f"{svc}: {view} passes a typed number to money(); every figure must come from the books")
 
     def test_every_page_of_a_working_service_is_drawn_by_its_view(self):
         office = read("ts/src/officepages.ts")
-        for svc, (engine, view, pages) in WORKING.items():
+        for svc, (engine, view, pages, cls) in WORKING.items():
             src = read(view)
             listed = re.search(pages + r"\s*=\s*\[([^\]]*)\]", src)
             self.assertIsNotNone(listed, f"{svc}: {view} must export {pages}")
             ids = re.findall(r'"([a-z_]+)"', listed.group(1))
             for page in ids:
-                self.assertIn(f'case "{page}"', src, f"{svc}: {page} is listed but not drawn by {view}")
+                if len(ids) > 1:            # a view of one page draws it whole; a view of several picks each by its id
+                    self.assertTrue(f'case "{page}"' in src or f'"{page}":' in src or f'=== "{page}"' in src, f"{svc}: {page} is listed but not drawn by {view}")
                 self.assertIn(f'id: "{page}"', office, f"{svc}: {page} is not reachable from the office pages")
-            self.assertIn({"lynkacc": "class LiveBooks", "lynkcrm": "class LiveCRM", "lynkinv": "class LiveInvoices"}.get(svc, "class "), read(engine))
+            self.assertIn(f"export class {cls} ", read(engine), f"{svc}: {engine} is its working engine")
 
 
 if __name__ == "__main__":

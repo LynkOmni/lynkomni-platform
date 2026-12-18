@@ -75,7 +75,9 @@ class Business:
     # ---- second currency beside the sale currency (S7, visitor prices): an estimate at the day's rate, the sale stays local
     def second_currency(s, amount_minor, sale_currency, shown_currency):
         if shown_currency == sale_currency: return None
-        return {"amount": s.p.c.fx.convert(amount_minor, sale_currency, shown_currency), "currency": shown_currency, "estimate": True, "sale_currency": sale_currency}
+        amount = s.p.c.fx.try_convert(amount_minor, sale_currency, shown_currency)
+        if amount is None: return None                                 # no known rate: no estimate rather than a guess
+        return {"amount": amount, "currency": shown_currency, "estimate": True, "sale_currency": sale_currency}
     # ---- low-literacy mode and practice mode
     def set_low_literacy(s, lynkoid, on): s.db.execute("update biz set low_literacy=? where lynkoid=?", (int(bool(on)), lynkoid))
     def low_literacy(s, lynkoid):

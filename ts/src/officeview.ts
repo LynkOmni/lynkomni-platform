@@ -7,6 +7,8 @@
  *  invoice never changes (credit note instead); an electronic payment counts only when the provider confirms; a bank match and
  *  a lead score are suggestions; an estimate is always labelled; a measure that divides by zero shows nothing; a branch role
  *  sees only its branch; groups below the minimum are hidden. */
+import { deliverOutput, OUTPUT_KINDS, screenDoc, withOutputs } from "./outputs.js";
+import type { OutputKind } from "./outputs.js";
 import { OFFICE_PAGES } from "./officepages.js";
 import type { OfficeService } from "./officepages.js";
 import type { NavRegister } from "./navigation.js";
@@ -196,6 +198,9 @@ export class OfficeView {
   /** The line under the address bar: the office services work fully in any signed-in browser. */
   browserNote(): string { return `<p class="note" role="note">${this.c.icon("ui-info")} ${ofEsc(this.t("of_works_in_browser"))}</p>`; }
 
+  /** The shared outputs row (print, PDF, Word, Excel, CSV) under a page's result tables, for the pages whose own view has none yet;
+   *  the file is built from the same figures on screen (outputs.ts screenDoc). */
+  private outRow(page: string, html: string): string { return withOutputs(html, (k) => this.t(k), ofEsc, `of:out:${page}`); }
   draw(s: OfficeService, page: string): string {
     if (page === "acc_claims" && this.exp.X.policies.length) return this.exp.draw("exp_claims");   // once a business sets its expense policy, claims go through the expense engine
     if ((EXP_PAGES as readonly string[]).includes(page)) return this.exp.draw(page);
@@ -204,11 +209,11 @@ export class OfficeView {
     if ((RV_PAGES as readonly string[]).includes(page)) return this.rev.draw(page);
     if ((CS_PAGES as readonly string[]).includes(page)) return this.cs.draw(page);
     if ((SD_PAGES as readonly string[]).includes(page)) return this.sd.draw(page);
-    if ((CC_PAGES as readonly string[]).includes(page)) return this.cc.draw(page);
-    if ((FB_PAGES as readonly string[]).includes(page)) return this.fb.draw(page);
-    if ((AG_PAGES as readonly string[]).includes(page)) return this.ag.draw(page);
+    if ((CC_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.cc.draw(page));
+    if ((FB_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.fb.draw(page));
+    if ((AG_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.ag.draw(page));
     if ((FW_PAGES as readonly string[]).includes(page)) return this.fw.draw(page);
-    if ((GR_PAGES as readonly string[]).includes(page)) return this.gr.draw(page);
+    if ((GR_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.gr.draw(page));
     if ((GW_PAGES as readonly string[]).includes(page)) return this.gw.draw(page);
     if ((CO_PAGES as readonly string[]).includes(page)) return this.co.draw(page);
     if ((FC_PAGES as readonly string[]).includes(page)) return this.fc.draw(page);
@@ -227,8 +232,8 @@ export class OfficeView {
     if ((SALES_PAGES as readonly string[]).includes(page)) return this.sales.draw(page);
     if ((GL_PAGES as readonly string[]).includes(page)) return this.gl.draw(page);
     if ((BUY_PAGES as readonly string[]).includes(page)) return this.buy.draw(page);
-    if ((STOCK_PAGES as readonly string[]).includes(page)) return this.wh.draw(page);
-    if ((SOURCE_PAGES as readonly string[]).includes(page)) return this.sc.draw(page);
+    if ((STOCK_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.wh.draw(page));
+    if ((SOURCE_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.sc.draw(page));
     switch (page) {
       case "acc_tax": return this.accTax();
       case "acc_currency": return this.accCurrency();
@@ -418,6 +423,12 @@ export class OfficeView {
   /** Handles "of:..." acts; returns false for anything else so the host can act on it. */
   act(a: string): boolean {
     if (!a.startsWith("of:")) return false;
+    if (a.startsWith("of:out:")) {                                   // of:out:<page>:<kind>
+      const [, , page = "", kind = ""] = a.split(":");
+      const d = screenDoc(`of:out:${page}`, this.t(`of_page_${page}`), [this.t("of_out_made", { date: this.c.today })]);
+      if (d && (OUTPUT_KINDS as readonly string[]).includes(kind)) deliverOutput(d, kind as OutputKind);
+      return true;
+    }
     if (this.acc.act(a) || this.crm.act(a) || this.pipe.act(a) || this.ct.act(a) || this.inv.act(a) || this.sales.act(a) || this.gl.act(a) || this.buy.act(a) || this.wh.act(a) || this.sc.act(a) || this.sa.act(a) || this.exp.act(a) || this.com.act(a) || this.rev.act(a) || this.cs.act(a) || this.sd.act(a) || this.cc.act(a) || this.fb.act(a) || this.ag.act(a) || this.fw.act(a) || this.gr.act(a) || this.gw.act(a) || this.pa.act(a) || this.fa.act(a) || this.co.act(a) || this.fc.act(a) || this.pt.act(a) || this.bd.act(a) || this.cf.act(a) || this.ts.act(a)) return true;
     const [, k = "", v = "", w = ""] = a.split(":");
     if (k === "tab") this.tab = v === "more" ? "details" : v;

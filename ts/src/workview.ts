@@ -8,6 +8,8 @@
  *  peer and upward answers show only from 3; cases are seen only by HR and the named investigator; a task is done only when what it
  *  waits on is done; a guest never sees money; billable time is billed once; a signer signs the version they saw; a share link
  *  always ends; each approval step is answered by its named approver, in order. */
+import { deliverOutput, OUTPUT_KINDS, screenDoc, withOutputs } from "./outputs.js";
+import type { OutputKind } from "./outputs.js";
 import { WORK_PAGES } from "./officepages.js";
 import type { WorkService } from "./officepages.js";
 import type { DealPlanCopy } from "./deallive.js";
@@ -115,11 +117,13 @@ export class WorkView {
   title(page: string): string { return this.t(`wk_page_${page}`); }
   note(): string { return `<p class="note" role="note">${this.c.icon("ui-info")} ${wkEsc(this.t("wk_works_everywhere"))}</p>`; }
 
+  /** The shared outputs row (print, PDF, Word, Excel, CSV) under a page's result tables; the file is built from the figures on screen. */
+  private outRow(page: string, html: string): string { return withOutputs(html, (k) => this.t(k), wkEsc, `wk:out:${page}`); }
   draw(s: WorkService, page: string): string {
     void s;
-    if ((WORKFORCE_PAGES as readonly string[]).includes(page)) return this.wf.draw(page);
-    if ((PAY_PAGES as readonly string[]).includes(page)) return this.pay.draw(page);
-    if ((PORT_PAGES as readonly string[]).includes(page)) return this.port.draw(page);
+    if ((WORKFORCE_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.wf.draw(page));
+    if ((PAY_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.pay.draw(page));
+    if ((PORT_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.port.draw(page));
     if ((PORT_DOORS as readonly string[]).includes(page)) return this.port.door(page, this.title(page));
     if (page === "pj_capital") return this.c.capital ? this.c.capital(page) : `<h1>${wkEsc(this.title(page))}</h1><p class="note">${wkEsc(this.t("wk_capital_in_acc"))}</p>`;
     if (page === "hr_quotas") return this.c.forecast ? this.c.forecast(page) : `<h1>${wkEsc(this.title(page))}</h1><p class="note">${wkEsc(this.t("wk_quotas_in_crm"))}</p>`;
@@ -305,6 +309,12 @@ export class WorkView {
 
   /** A button on a work page; returns true when it was one. */
   act(a: string): boolean {
+    if (a.startsWith("wk:out:")) {                                   // wk:out:<page>:<kind>
+      const [, , page = "", kind = ""] = a.split(":");
+      const d = screenDoc(`wk:out:${page}`, this.title(page), [this.t("of_out_made", { date: this.c.today })]);
+      if (d && (OUTPUT_KINDS as readonly string[]).includes(kind)) deliverOutput(d, kind as OutputKind);
+      return true;
+    }
     if (this.wf.act(a) || this.pay.act(a) || this.port.act(a)) return true;
     if (!a.startsWith("wk:")) return false;
     const [, k = "", v = "", w = ""] = a.split(":");

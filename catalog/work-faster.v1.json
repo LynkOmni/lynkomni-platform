@@ -100,8 +100,24 @@
    "rest_with": "LynkAcc's next steps: data from other services, file import with column matching, then copy, templates, many at once and keys"
   },
   "lynkassist": {
-   "built": [],
-   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+   "built": [
+    {
+     "way": "several_at_once",
+     "file": "ts/src/agentview.ts",
+     "marker": "new DataGrid(\"mk\""
+    },
+    {
+     "way": "paste",
+     "file": "ts/src/agentview.ts",
+     "marker": "new DataGrid(\"mk\""
+    },
+    {
+     "way": "send_and_export",
+     "file": "ts/src/officeview.ts",
+     "marker": "this.outRow(page, this.ag.draw(page))"
+    }
+   ],
+   "rest_with": "its remaining ways (file import with column matching, remembered choices, copy, templates, many at once, quick create, keys, scanning, LynkAssist drafts) arrive in its home build section's real-use change"
   },
   "lynkattend": {
    "built": [],
@@ -124,8 +140,24 @@
    "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
   },
   "lynkchat": {
-   "built": [],
-   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+   "built": [
+    {
+     "way": "several_at_once",
+     "file": "ts/src/ccview.ts",
+     "marker": "new DataGrid(\"sr\""
+    },
+    {
+     "way": "paste",
+     "file": "ts/src/ccview.ts",
+     "marker": "new DataGrid(\"sr\""
+    },
+    {
+     "way": "send_and_export",
+     "file": "ts/src/officeview.ts",
+     "marker": "this.outRow(page, this.cc.draw(page))"
+    }
+   ],
+   "rest_with": "its remaining ways (file import with column matching, remembered choices, copy, templates, many at once, quick create, keys, scanning, LynkAssist drafts) arrive in its home build section's real-use change"
   },
   "lynkcheckout": {
    "built": [],
@@ -177,24 +209,72 @@
    }
   },
   "lynkfiles": {
-   "built": [],
-   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+   "built": [
+    {
+     "way": "several_at_once",
+     "file": "ts/src/contractview.ts",
+     "marker": "new DataGrid(\"gc\""
+    },
+    {
+     "way": "paste",
+     "file": "ts/src/contractview.ts",
+     "marker": "new DataGrid(\"gc\""
+    },
+    {
+     "way": "send_and_export",
+     "file": "ts/src/contractview.ts",
+     "marker": "outputsHtml("
+    }
+   ],
+   "rest_with": "its remaining ways (file import with column matching, remembered choices, copy, templates, many at once, quick create, keys, scanning, LynkAssist drafts) arrive in its home build section's real-use change"
   },
   "lynkgate": {
    "built": [],
    "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
   },
   "lynkgrow": {
-   "built": [],
-   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+   "built": [
+    {
+     "way": "several_at_once",
+     "file": "ts/src/growview.ts",
+     "marker": "new DataGrid(\"tl\""
+    },
+    {
+     "way": "paste",
+     "file": "ts/src/growview.ts",
+     "marker": "new DataGrid(\"tl\""
+    },
+    {
+     "way": "send_and_export",
+     "file": "ts/src/officeview.ts",
+     "marker": "this.outRow(page, this.gr.draw(page))"
+    }
+   ],
+   "rest_with": "its remaining ways (file import with column matching, remembered choices, copy, templates, many at once, quick create, keys, scanning, LynkAssist drafts) arrive in its home build section's real-use change"
   },
   "lynkguard": {
    "built": [],
    "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
   },
   "lynkhr": {
-   "built": [],
-   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+   "built": [
+    {
+     "way": "several_at_once",
+     "file": "ts/src/workforceview.ts",
+     "marker": "new DataGrid("
+    },
+    {
+     "way": "paste",
+     "file": "ts/src/workforceview.ts",
+     "marker": "new DataGrid("
+    },
+    {
+     "way": "send_and_export",
+     "file": "ts/src/workview.ts",
+     "marker": "this.outRow(page, this.wf.draw(page))"
+    }
+   ],
+   "rest_with": "its remaining ways (file import with column matching, remembered choices, copy, templates, many at once, quick create, keys, scanning, LynkAssist drafts) arrive in its home build section's real-use change"
   },
   "lynkinv": {
    "built": [
@@ -260,8 +340,29 @@
    "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
   },
   "lynkproject": {
-   "built": [],
-   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+   "built": [
+    {
+     "way": "several_at_once",
+     "file": "ts/src/portview.ts",
+     "marker": "new DataGrid("
+    },
+    {
+     "way": "paste",
+     "file": "ts/src/portview.ts",
+     "marker": "new DataGrid("
+    },
+    {
+     "way": "send_and_export",
+     "file": "ts/src/workview.ts",
+     "marker": "this.outRow(page, this.port.draw(page))"
+    },
+    {
+     "way": "arrives_by_itself",
+     "file": "ts/src/portlive.ts",
+     "marker": "pfPeopleFromWorkforce"
+    }
+   ],
+   "rest_with": "its remaining ways (file import with column matching, remembered choices, copy, templates, many at once, quick create, keys, scanning, LynkAssist drafts) arrive in its home build section's real-use change"
   },
   "lynkproperty": {
    "built": [],
@@ -288,8 +389,29 @@
    "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
   },
   "lynkstat": {
-   "built": [],
-   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+   "built": [
+    {
+     "way": "several_at_once",
+     "file": "ts/src/boardview.ts",
+     "marker": "new DataGrid("
+    },
+    {
+     "way": "paste",
+     "file": "ts/src/boardview.ts",
+     "marker": "new DataGrid("
+    },
+    {
+     "way": "send_and_export",
+     "file": "ts/src/boardview.ts",
+     "marker": "outputsHtml("
+    },
+    {
+     "way": "arrives_by_itself",
+     "file": "ts/src/boardview.ts",
+     "marker": "bdBooksDoor"
+    }
+   ],
+   "rest_with": "its remaining ways (file import with column matching, remembered choices, copy, templates, many at once, quick create, keys, scanning, LynkAssist drafts) arrive in its home build section's real-use change"
   },
   "lynkstock": {
    "built": [
@@ -297,16 +419,47 @@
      "way": "quick_create",
      "file": "catalog/navigation.v1.json",
      "marker": "\"id\": \"new_product\""
+    },
+    {
+     "way": "several_at_once",
+     "file": "ts/src/stockview.ts",
+     "marker": "new DataGrid("
+    },
+    {
+     "way": "paste",
+     "file": "ts/src/stockview.ts",
+     "marker": "new DataGrid("
+    },
+    {
+     "way": "send_and_export",
+     "file": "ts/src/officeview.ts",
+     "marker": "this.outRow(page, this.wh.draw(page))"
     }
    ],
-   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+   "rest_with": "its remaining ways (file import with column matching, remembered choices, copy, templates, many at once, quick create, keys, scanning, LynkAssist drafts) arrive in its home build section's real-use change"
   },
   "lynksuite": {
    "bundle": "A bundle of other services: each service inside it brings its own ways"
   },
   "lynksurvey": {
-   "built": [],
-   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+   "built": [
+    {
+     "way": "several_at_once",
+     "file": "ts/src/feedview.ts",
+     "marker": "new DataGrid(\"wr\""
+    },
+    {
+     "way": "paste",
+     "file": "ts/src/feedview.ts",
+     "marker": "new DataGrid(\"wr\""
+    },
+    {
+     "way": "send_and_export",
+     "file": "ts/src/officeview.ts",
+     "marker": "this.outRow(page, this.fb.draw(page))"
+    }
+   ],
+   "rest_with": "its remaining ways (file import with column matching, remembered choices, copy, templates, many at once, quick create, keys, scanning, LynkAssist drafts) arrive in its home build section's real-use change"
   },
   "lynktrace": {
    "built": [],

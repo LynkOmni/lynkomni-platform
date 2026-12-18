@@ -19,6 +19,7 @@ import time
 
 from contract.tools.validate_contract import uuid7
 from core import exchange as X
+from core.regions import business_currency
 from services import billing as BL
 from services.exchange_partners import SandboxExchangePartner
 from services.improvements import Table
@@ -38,7 +39,8 @@ class ExchangeOffice:
         s.p.c.store.append(m, "server", type_, payload)
 
     def _book(s, m):
-        return s.p.c.profile(m).get("currency") or "USD"
+        pr = s.p.c.profile(m)
+        return business_currency(pr.get("currency"), pr.get("country"))
 
     def _tier_bps(s, m):
         return s.p.billing.entitlement(m, "lynkexchange")["lynkomni_part_bps"]

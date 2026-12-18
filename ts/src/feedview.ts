@@ -10,6 +10,8 @@ import { LiveFeedback } from "./feedlive.js";
 import type { FbFigure, FbFollow, FbKey, FbMetric, FbOutcome, FbReason, FbRole } from "./feedlive.js";
 import { dayNumber, fromDayNumber } from "./books.js";
 import { noticeHtml } from "./errorbox.js";
+import { DataGrid } from "./datagrid.js";
+import type { GridCol } from "./datagrid.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export interface FbCtx { t: Tf; icon: (id: string) => string; today: string }
@@ -83,7 +85,33 @@ export class FbView {
   private none(): string { return `<p class="note">${fbEsc(this.t("sd_none"))}</p>`; }
   private said(r: { ok: boolean; why?: string }, okWord: string, vars: Record<string, string | number> = {}): boolean {
     const why = r.why ?? "";
-    this.note = r.ok ? { ok: true, text: this.t(okWord, vars) } : { ok: false, text: this.t(FB_WHY.has(why) ? `fb_why_${why}` : "sd_why_state") }; return r.ok;
+    this.note = r.ok ? { ok: true, text: this.t(okWord, vars) } : { ok: false, text: this.t(this.whyWord(why)) }; return r.ok;
+  }
+  private whyWord(why: string): string { return FB_WHY.has(why) ? `fb_why_${why}` : "sd_why_state"; }
+  /** A survey's wording is written several rows at once (language, part, words) in the shared editable table, typed or pasted from
+   *  a spreadsheet of translations; each row is checked by the programme's own rules and a row with a problem stays with its reason. */
+  private wr = new DataGrid("wr", [], 0); wrWhy: (string | null)[] = [];
+  private wrGrid(s: { languages: readonly string[] } & Parameters<LiveFeedback["keysOf"]>[0]): DataGrid {
+    const cols: GridCol[] = [{ key: "lang", label: "fb_f_lang", kind: "choice", options: s.languages.map((l) => [l, l] as [string, string]) },
+      { key: "key", label: "fb_f_key", kind: "choice", options: this.X.keysOf(s).map((k) => [k, this.t(`fb_key_${k}`)] as [string, string]) },
+      { key: "text", label: "fb_f_text", kind: "text", hint: "fb_hint_text" }];
+    const g = new DataGrid("wr", cols, 0);
+    g.rows = this.wr.rows.length ? this.wr.rows : [{ lang: "", key: "", text: "" }, { lang: "", key: "", text: "" }];
+    (g as unknown as { pasted: string }).pasted = (this.wr as unknown as { pasted: string }).pasted ?? "";
+    this.wr = g; return g;
+  }
+  private writeRows(): void {
+    const X = this.X, s = X.survey(this.f["wsurvey"] ?? "") ?? X.surveys.find((x) => x.state === "draft");
+    if (!s) { this.said({ ok: false, why: "state" }, ""); return; }
+    const g = this.wrGrid(s), rows = g.filled(), keep: Record<string, string>[] = [], why: string[] = [];
+    if (!rows.length) { this.said({ ok: false, why: "empty" }, ""); return; }
+    let good = 0;
+    for (const r of rows) {
+      const res = X.write(this.who, s.id, r["lang"] || s.languages[0]!, (r["key"] || X.keysOf(s)[0]) as FbKey, r["text"] ?? "");
+      if (res.ok) good++; else { keep.push(r); why.push(this.whyWord(res.why ?? "")); }
+    }
+    g.rows = keep; if (!keep.length) g.reset(2); this.wrWhy = why;
+    this.note = why.length ? { ok: false, text: `${good ? `${this.t("acl_rows_saved", { n: good })} ` : ""}${this.t("crl_rows_to_fix", { n: why.length })}` } : { ok: true, text: this.t("acl_rows_saved", { n: good }) };
   }
   private empty(page: string): string {
     return `${this.top(page)}<div class="of-empty"><p>${fbEsc(this.t("fb_empty"))}</p><p class="note">${fbEsc(this.t("fb_first"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`;
@@ -132,7 +160,7 @@ export class FbView {
     const metricOpts = (["nps", "csat", "ces"] as FbMetric[]).map((m) => [m, this.t(`fb_metric_${m}`)] as [string, string]);
     const build = `<div class="acl-form">${this.field("fbName", "name", "fb_f_name", "fb_hint_name")}${this.select("fbKind", "kind", "fb_f_kind", FDV.kinds.map((k) => [k, this.t(`fb_kindsv_${k}`)] as [string, string]))}${this.select("fbMetric", "metric", "fb_f_metric", metricOpts)}${this.field("fbLangs", "langs", "fb_f_languages", '"en, fr, sw"')}${this.select("fbAnon", "anon", "fb_f_anonymous", [["no", this.t("fb_no")], ["yes", this.t("fb_yes")]])}</div><div class="acl-acts">${this.btn("build", "fb_create", "primary")}</div>`;
     const cur = draft.find((s) => s.id === this.f["wsurvey"]) ?? draft[0];
-    const write = cur ? `<div class="acl-form">${this.select("fbWs", "wsurvey", "fb_f_survey", draft.map((s) => [s.id, s.name] as [string, string]))}${this.select("fbWl", "wlang", "fb_f_lang", cur.languages.map((l) => [l, l] as [string, string]))}${this.select("fbWk", "wkey", "fb_f_key", X.keysOf(cur).map((k) => [k, this.t(`fb_key_${k}`)] as [string, string]))}${this.field("fbWt", "wtext", "fb_f_text", "fb_hint_text")}</div><div class="acl-acts">${this.btn("write", "fb_save_text", "primary")}</div>` : "";
+    const write = cur ? `<div class="acl-form">${this.select("fbWs", "wsurvey", "fb_f_survey", draft.map((s) => [s.id, s.name] as [string, string]))}</div>${this.wrGrid(cur).html(this.c.t, fbEsc, "of:fb:grid", this.wrWhy)}<div class="acl-acts">${this.btn("write", "fb_save_text", "primary")}</div>` : "";   // every language's wording at once, typed or pasted
     return `${this.top("fb_surveys")}${rows.length ? this.section("of_page_fb_surveys", this.table(["fb_col_survey", "fb_col_measure", "fb_col_languages", "fb_col_to_write", "of_col_state", "of_col_action"], rows, [3])) : `<div class="of-empty"><p>${fbEsc(this.t("fb_empty"))}</p><p class="note">${fbEsc(this.t("fb_first"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`}
       ${todo.length ? this.section("fb_to_write", this.table(["fb_col_survey", "fb_col_language", "fb_col_question", "fb_col_why"], todo)) : ""}${cur ? this.section("fb_write", write) : ""}${this.section("fb_build", build)}`;
   }
@@ -205,11 +233,9 @@ export class FbView {
       const langs = (f["langs"] ?? "").split(/[\s,]+/).map((x) => x.trim()).filter(Boolean);
       const r = X.build(this.who, { name: f["name"] ?? "", kind: (f["kind"] || "relationship") as never, metric: (f["metric"] || "nps") as FbMetric, languages: langs, anonymous: f["anon"] === "yes", day: this.day });
       if (this.said(r, "fb_ok_created")) { f["name"] = ""; f["langs"] = ""; f["wsurvey"] = r.id!; }
-    } else if (k === "write") {
-      const s = X.survey(f["wsurvey"] ?? "") ?? X.surveys.find((x) => x.state === "draft");
-      if (!s) { this.said({ ok: false, why: "state" }, ""); return true; }
-      if (this.said(X.write(this.who, s.id, f["wlang"] || s.languages[0]!, (f["wkey"] || X.keysOf(s)[0]) as FbKey, f["wtext"] ?? ""), "fb_ok_saved")) f["wtext"] = "";
-    } else if (k === "submit") this.said(X.submit(this.who, v), "fb_ok_submitted");
+    } else if (k === "write") this.writeRows();
+    else if (k === "grid") { const s = X.survey(f["wsurvey"] ?? "") ?? X.surveys.find((x) => x.state === "draft"); const added = s ? this.wrGrid(s).act(parts.slice(3).join(":")) : -1; if (added > 0) this.note = { ok: true, text: this.t("of_grid_added", { n: added }) }; }
+    else if (k === "submit") this.said(X.submit(this.who, v), "fb_ok_submitted");
     else if (k === "approve") this.said(X.approve(this.who, v), "fb_ok_live");
     else if (k === "back") this.said(X.sendBack(this.who, v), "fb_ok_back");
     else if (k === "close") this.said(X.close(this.who, v), "fb_ok_closed");
@@ -226,6 +252,7 @@ export class FbView {
     if (!key.startsWith("of:fb:")) return false;
     const k = key.slice(6);
     if (k === "who") { this.who = value; this.note = null; return true; }
+    if (k.startsWith("grid:")) { this.wr.input(k.slice(5), value); return false; }
     if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return ["f:kind", "f:metric", "f:anon", "f:wsurvey", "f:wlang", "f:wkey", "f:rsurvey", "f:runit", "f:outcome", "f:told"].includes(k); }
     return false;
   }

@@ -9,12 +9,16 @@ Not built on purpose: LynkShield (replaced by OfflineRisk), and no LOSHLD-, LOSN
 import hashlib, json, sqlite3, time, uuid
 from decimal import Decimal as D
 from core.money import to_minor
+from services.billing import PRICE_CURRENCY
 from core.regions import country
 
 def _h(x): return hashlib.sha256(x if isinstance(x, bytes) else json.dumps(x, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-def _cur(p, m): return p.c.profile(m)["currency"]
+def _own(p, m): return p.c.profile(m)["currency"]
+def _cur(p, m):
+    """The currency a LynkOmni fee is charged in: the business's own when a rate is known, else the price list's US dollars."""
+    cur = _own(p, m); return cur if p.c.fx.has(cur) else PRICE_CURRENCY
 def _usd(p, m, usd):
-    cur = _cur(p, m); return cur, p.c.fx.convert(to_minor(D(str(usd)), "USD"), "USD", cur)
+    cur = _cur(p, m); return cur, p.c.fx.convert(to_minor(D(str(usd)), PRICE_CURRENCY), PRICE_CURRENCY, cur)
 
 
 class Rec(dict):
@@ -88,7 +92,10 @@ class OfflineRisk:
         s.caps.put(m, {"usd": usd})
     def cap_minor(s, m):
         c = s.caps.get(m); usd = c["usd"] if c else s.DEFAULT_USD
-        return s.p.c.fx.convert(to_minor(D(usd), "USD"), "USD", _cur(s.p, m))
+        # The cap is compared with sales in the business's own money; with no known rate it cannot be worked out, so it is 0 and
+        # non-cash payments wait for the provider's confirmation (cash is never limited).
+        got = s.p.c.fx.try_convert(to_minor(D(usd), PRICE_CURRENCY), PRICE_CURRENCY, _own(s.p, m))
+        return 0 if got is None else got
     def exposure(s, m, device): return sum((s.open.get(f"{m}|{device}") or {}).values())
     def authorise(s, m, device, sale_id, minor, method):
         base = {"status": "pending_confirmation", "guaranteed": False}
@@ -187,10 +194,17 @@ class Split:
         ent = s.p.billing.entitlement(m, "lynkmpay"); legs = len([k for k in legs_bp if k != "merchant"]); mx = ent.get("split_max_legs")
         if mx is not None and legs > mx: raise PermissionError(f"this plan allows {mx} split legs; upgrade LynkMPay")
         parts = s.divide(total_minor, legs_bp); assert sum(parts.values()) == total_minor
-        sid = s.p.ids.assign("SPLT", uuid.uuid4().hex); cur = _cur(s.p, m); fee = (s.p.c.fx.convert(10, "USD", cur) + total_minor // 1000) * (100 - ent.get("split_discount_pct", 0)) // 100
+        sid = s.p.ids.assign("SPLT", uuid.uuid4().hex); cur, off = _own(s.p, m), 100 - ent.get("split_discount_pct", 0)
+        fixed = s.p.c.fx.try_convert(10, PRICE_CURRENCY, cur)             # the fixed 10 cents, in the payment's money when a rate is known
+        fee = ((fixed or 0) + total_minor // 1000) * off // 100
         s.p.control.record_revenue(m, "split:fee", fee, cur, s.p.c.profile(m)["country"])
+        out = {"id": sid, "parts": parts, "held_by_lynkomni": 0, "fee_minor": fee}
+        if fixed is None:                                                 # no rate: the fixed part stays in US dollars, never guessed
+            fx_fee = 10 * off // 100
+            s.p.control.record_revenue(m, "split:fee", fx_fee, PRICE_CURRENCY, s.p.c.profile(m)["country"])
+            out["fee_fixed"] = {"amount_minor": fx_fee, "currency": PRICE_CURRENCY}
         s.splits.put(sid, {"merchant": m, "payment": payment_ref, "parts": parts, "held_by_lynkomni": 0, "executed_by": "provider"})
-        return {"id": sid, "parts": parts, "held_by_lynkomni": 0, "fee_minor": fee}
+        return out
 
 
 class Seats:
@@ -221,7 +235,7 @@ class Meter:
     def bill_day(s, m, day):
         n, k = s.overage_calls(m, day), f"{m}|{day}"
         if not n or s.p.billing.tier(m, "lynkdev") == "free" or k in s.billed: return 0
-        cur = _cur(s.p, m); amt = s.p.c.fx.convert(max(1, int(n * s.OVER_USD * 100)), "USD", cur)
+        cur = _cur(s.p, m); amt = s.p.c.fx.convert(max(1, int(n * s.OVER_USD * 100)), PRICE_CURRENCY, cur)
         s.p.control.record_revenue(m, "meter:api_overage", amt, cur, s.p.c.profile(m)["country"]); s.billed.put(k, {"amount_minor": amt}); return amt
 
 
