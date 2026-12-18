@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-KmdwxP+7rGGsWor7yC3Q2Coj+WYjM2o0F3a+QqVxrIQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-FIqoMddbiqvEBTY441wSa0OIEG9LERRYmaSEv1rpt4M='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkDScreen</title>
 <meta name="description" content="Interactive emulator of LynkDScreen, the main calling screen of LynkQueue: the tickets being called and their counters, the chime and the voice, back soon, how many are waiting and the QR code to join, with or without internet.">
@@ -584,6 +584,72 @@ body { margin: 0; min-height: 100vh; }
 .names-sheet .lcompare { margin-block-end: 16px; padding-block-end: 12px; border-block-end: 1px solid var(--border-subtle); }
 .lindex h2 { margin: 0 0 4px; font: 600 18px var(--font-heading); }
 .lindex .list { margin-block-start: 8px; }
+
+/* LynkFeedback (FEEDBACK UPDATE, owner 2026-12-17): the shared part ts/src/ideasview.ts. Suggest an improvement and Rate this
+   service sit in a sheet the host page already has; the ideas board lives on lynkomni.com/feedback. Tokens only; logical CSS. */
+.fk-links { display: grid; gap: 4px; margin-block: 12px 4px; padding-block-start: 8px; border-block-start: 1px solid var(--border-subtle); }
+.fk-link { display: flex; align-items: center; gap: 8px; min-block-size: 44px; padding: 6px 12px; border: 1px solid transparent; border-radius: var(--radius-control); background: transparent; color: var(--text-primary); font: inherit; text-align: start; cursor: pointer; overflow-wrap: anywhere; }
+.fk-link:hover { background: var(--bg-subtle); }
+.fk-link svg, .fk-textbtn svg, .fk-note svg, .fk-done h2 svg, .fk-vote svg { inline-size: 1.2em; block-size: 1.2em; flex: none; color: var(--brand-ink); }
+.fk-sheet { display: grid; gap: 12px; color: var(--text-primary); }
+.fk-sheet h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.15em; }
+.fk-sheet h3 { margin: 0; font-size: 1em; }
+.fk-for, .fk-ref, .fk-note, .fk-meta, .fk-chosen { margin: 0; color: var(--text-secondary); overflow-wrap: anywhere; }
+.fk-note { display: flex; align-items: center; gap: 6px; }
+.fk-kinds { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.fk-kinds legend { padding: 0; margin-block-end: 6px; font-weight: 600; }
+.fk-chip { min-block-size: 44px; padding: 4px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); background: var(--bg-surface); color: var(--text-primary); font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+.fk-chip[aria-pressed="true"] { border-color: var(--brand-primary); background: var(--brand-primary); color: var(--on-brand); }
+.fk-wrong { margin: 0; }
+.fk-textbtn { display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; padding: 4px 8px; border: 0; background: transparent; color: var(--brand-ink); font: inherit; text-decoration: underline; cursor: pointer; }
+.fk-field { display: grid; gap: 4px; }
+.fk-field > span { font-weight: 600; }
+.fk-field input, .fk-field textarea, .fk-field select { min-block-size: 48px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; inline-size: 100%; box-sizing: border-box; }
+.fk-field textarea { min-block-size: 96px; resize: vertical; }
+.fk-switches { display: grid; gap: 4px; }
+.fk-switch { display: flex; align-items: center; gap: 10px; min-block-size: 44px; padding: 4px 0; border: 0; background: transparent; color: var(--text-primary); font: inherit; text-align: start; cursor: pointer; overflow-wrap: anywhere; }
+.fk-sw { position: relative; flex: none; inline-size: 40px; block-size: 24px; border-radius: var(--radius-pill); background: var(--border-strong); }
+.fk-sw::after { content: ""; position: absolute; inset-block-start: 3px; inset-inline-start: 3px; inline-size: 18px; block-size: 18px; border-radius: var(--radius-pill); background: var(--bg-surface); }
+.fk-switch[aria-checked="true"] .fk-sw { background: var(--brand-primary); }
+.fk-switch[aria-checked="true"] .fk-sw::after { inset-inline-start: 19px; }
+.fk-stars { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5em, 1fr)); gap: 6px; }
+.fk-star { display: grid; justify-items: center; gap: 2px; min-block-size: 64px; padding: 6px 4px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+.fk-star strong { font-size: 1.3em; }
+.fk-star span { font-size: .85em; }
+.fk-star[aria-pressed="true"] { border-color: var(--brand-primary); background: var(--brand-subtle); }
+.fk-notice { margin: 0; }
+.fk-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.fk-primary, .fk-secondary { min-block-size: 44px; min-inline-size: 44px; padding: 6px 18px; border-radius: var(--radius-control); font: inherit; font-weight: 600; cursor: pointer; overflow-wrap: anywhere; }
+.fk-primary { border: 1px solid var(--brand-primary); background: var(--brand-primary); color: var(--on-brand); }
+.fk-secondary { border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); }
+.fk-link:focus-visible, .fk-chip:focus-visible, .fk-star:focus-visible, .fk-primary:focus-visible, .fk-secondary:focus-visible, .fk-switch:focus-visible, .fk-textbtn:focus-visible, .fk-vote:focus-visible, .fk-follow:focus-visible { outline: 2px solid var(--focus-ring, var(--brand-ink)); outline-offset: 2px; }
+.fk-similar { display: grid; gap: 6px; padding: 12px; border-radius: var(--radius-card); background: var(--bg-subtle); }
+.fk-similar ul, .fk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.fk-idea { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); }
+.fk-idea.small { grid-template-columns: auto 1fr; padding: 8px 10px; }
+.fk-similar .fk-idea.small, .fk-mine .fk-idea.small { grid-template-columns: auto 1fr; }
+.fk-mine .fk-idea.small { grid-template-columns: 1fr; }
+.fk-vote { display: grid; justify-items: center; min-block-size: 48px; min-inline-size: 48px; padding: 4px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; cursor: pointer; }
+.fk-vote[aria-pressed="true"] { border-color: var(--brand-primary); background: var(--brand-subtle); }
+.fk-ideabody { display: grid; gap: 4px; min-inline-size: 0; }
+.fk-ideat { overflow-wrap: anywhere; }
+.fk-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .9em; }
+.fk-status { padding: 0 8px; border-radius: var(--radius-pill); background: var(--bg-subtle); color: var(--text-primary); }
+.fk-status.st-done { background: var(--brand-subtle); }
+.fk-sample { color: var(--text-secondary); font-style: italic; }
+.fk-follow { min-block-size: 44px; padding: 4px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; cursor: pointer; }
+.fk-follow[aria-pressed="true"] { border-color: var(--brand-primary); }
+.fk-board { display: grid; gap: 16px; container-type: inline-size; }
+.fk-board h2 { margin: 0; }
+.fk-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(12em, 1fr)); gap: 12px; align-items: end; }
+.fk-cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(16em, 1fr); gap: 24px; align-items: start; }
+.fk-cols aside { display: grid; gap: 16px; }
+.fk-none { margin: 0; color: var(--text-secondary); }
+@container (max-width: 760px) { .fk-cols { grid-template-columns: 1fr; } }
+@container (max-width: 420px) { .fk-idea { grid-template-columns: auto 1fr; } .fk-idea .fk-follow { grid-column: 1 / -1; justify-self: start; } }
+.fk-none { display: grid; justify-items: center; gap: 12px; padding: 24px; text-align: center; color: var(--text-primary); }
+.fk-none p { margin: 0; }
+.fk-sheetwrap { max-inline-size: 44rem; margin-inline: auto; padding: 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); }
 
 /* The phone and email fields and the field message (ts/src/fields.ts, section 4C points 1 and 2). Design tokens only; logical
    properties so right-to-left mirrors; the number itself always runs left to right; every message has its word, never colour alone. */
@@ -4012,8 +4078,8 @@ return { esc, translator, viewport, CONTENT_MAX_PX, TOUCH_TARGET_PX, header, nav
 // ---- ts/src/parts.generated.js
 const PIN_RULE = { "min": 4, "max": 8, "delays": { "3": 30, "5": 300, "7": 3600 }, "hardLockAfter": 10 };
 const MESSAGE_SYSTEM = { "channels": ["bell", "push", "email", "text", "call"], "wording": { "max_chars": 320, "placeholders": ["{business}", "{record}", "{amount}", "{date}", "{time}", "{name}"], "required": ["{business}"] }, "wording_kinds": ["receipt", "order_step", "merchant_offer", "booking_confirmed", "document", "queue_your_turn", "queue_next_section", "queue_missed", "survey_invite", "survey_you_said", "pre_order_arrived", "hold_balance_due", "points_expiring", "reward_level_changed", "birthday_reward", "win_back", "basket_reminder", "collect_share_due", "digital_goods_ready", "donor_receipt", "fix_my_payment", "bet_result", "tracking_delay", "tracking_needs_you", "booking_reminder"], "broadcast": { "senders": ["owner", "manager"], "audiences": ["staff", "guardians", "tenants", "members"], "max_chars": 480, "per_day": 3 }, "email_in": { "bills": { "section": "4", "address": "{username}+bills@in.lynkomni.com" }, "files": { "section": "4", "address": "{username}+files@in.lynkomni.com" }, "cvs": { "section": "8B", "address": "{username}+cvs@in.lynkomni.com" } }, "min_shown": 5, "reply_text": { "yes": "YES", "stop": "STOP" }, "roles": ["owner", "manager", "front_desk", "cashier", "stock_staff", "kitchen_staff", "rider"], "corrections_per_message": 1 };
-const MESSAGES = { "priorities": { "critical": { "breaks_quiet_hours": true, "repeat_until_acknowledged": true, "capped": false, "raises_count": true }, "high": { "breaks_quiet_hours": false, "repeat_until_acknowledged": false, "capped": false, "raises_count": true }, "normal": { "breaks_quiet_hours": false, "repeat_until_acknowledged": false, "capped": true, "raises_count": true }, "low": { "breaks_quiet_hours": false, "repeat_until_acknowledged": false, "capped": true, "raises_count": false } }, "daily_cap": 20, "history_days": 90, "quiet_hours": { "start": 21, "end": 7 }, "kinds": { "new_sign_in": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "passkey_added": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "passkey_removed": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "outside_sign_in_linked": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "outside_sign_in_unlinked": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "recovery_started": { "area": "security", "priority": "critical", "group": "none", "can_turn_off": false, "actions": ["cancel_recovery"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "payout_change_requested": { "area": "security", "priority": "critical", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "device_hard_locked": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "device_copy_suspended": { "area": "security", "priority": "critical", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "offline_limit_reached": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "contact_change_requested": { "area": "security", "priority": "critical", "group": "none", "can_turn_off": false, "actions": ["cancel_change"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "cool_off_started": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "everything_locked": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "not_me_result": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "successor_requested": { "area": "security", "priority": "critical", "group": "none", "can_turn_off": false, "actions": ["i_am_here"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "account_created": { "area": "account", "priority": "normal", "group": "none", "can_turn_off": false, "actions": [], "basis": "legal", "sender": "notifications@mail.lynkomni.com" }, "data_export_ready": { "area": "account", "priority": "normal", "group": "none", "can_turn_off": false, "actions": [], "basis": "legal", "sender": "notifications@mail.lynkomni.com" }, "account_close_requested": { "area": "account", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["cancel_close"], "basis": "legal", "sender": "notifications@mail.lynkomni.com" }, "consent_ending": { "area": "account", "priority": "normal", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "location_share_started": { "area": "safety", "priority": "normal", "group": "none", "can_turn_off": false, "actions": [], "basis": "safety", "sender": "notifications@mail.lynkomni.com" }, "trip_plan_overdue": { "area": "safety", "priority": "critical", "group": "none", "can_turn_off": false, "actions": ["acknowledge"], "basis": "safety", "sender": "notifications@mail.lynkomni.com" }, "renewal_reminder": { "area": "billing", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "billing@mail.lynkomni.com" }, "sale_failed": { "area": "selling", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "cash_difference": { "area": "selling", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "day_close_ready": { "area": "selling", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "receipt": { "area": "proof", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "receipts@mail.lynkomni.com" }, "owner_summary": { "area": "selling", "priority": "low", "group": "summary", "can_turn_off": true, "actions": [], "basis": "opt_in", "sender": "notifications@mail.lynkomni.com" }, "stock_low": { "area": "stock", "priority": "normal", "group": "burst", "can_turn_off": true, "actions": ["draft_reorder"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "stock_negative": { "area": "stock", "priority": "high", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "stock_conflict": { "area": "stock", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "device_idle": { "area": "devices", "priority": "normal", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "device_health": { "area": "devices", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "driver_update": { "area": "devices", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "sync_retried": { "area": "devices", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "staff_request": { "area": "selling", "priority": "high", "group": "none", "can_turn_off": true, "actions": ["approve", "deny"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "agent_confirmed": { "area": "agent", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "agent_failed": { "area": "agent", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "commission_recorded": { "area": "agent", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "pickup_handed_over": { "area": "orders", "priority": "low", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "assist_fix_done": { "area": "assist", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["undo"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "assist_needs_confirm": { "area": "assist", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["confirm", "deny"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "invoice_paid": { "area": "office", "priority": "normal", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "invoices@mail.lynkomni.com" }, "invoice_overdue": { "area": "office", "priority": "normal", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "invoices@mail.lynkomni.com" }, "customer_credit_paid": { "area": "office", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "report_ready": { "area": "office", "priority": "low", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "incident_notice": { "area": "support", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "status@mail.lynkomni.com" }, "order_step": { "area": "orders", "priority": "normal", "group": "update", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "payout_confirmed": { "area": "money", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "payout_failed": { "area": "money", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "review_received": { "area": "storefront", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "merchant_offer": { "area": "marketing", "priority": "low", "group": "none", "can_turn_off": true, "actions": [], "basis": "opt_in", "sender": "updates@news.lynkomni.com" }, "zone_alert": { "area": "movement", "priority": "normal", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "protection_alert": { "area": "movement", "priority": "critical", "group": "none", "can_turn_off": false, "actions": ["acknowledge"], "basis": "safety", "sender": "notifications@mail.lynkomni.com" }, "last_report": { "area": "movement", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "safety", "sender": "notifications@mail.lynkomni.com" }, "booking_confirmed": { "area": "bookings", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "bookings@mail.lynkomni.com" }, "developer_key": { "area": "developers", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "developers@mail.lynkomni.com" }, "staff_case_handover": { "area": "staff", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "personal_reminder": { "area": "account", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["snooze", "done"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "document": { "area": "proof", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "receipts@mail.lynkomni.com" }, "large_void": { "area": "selling", "priority": "high", "group": "none", "can_turn_off": true, "actions": ["open"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "duress_alert": { "area": "safety", "priority": "critical", "group": "none", "can_turn_off": false, "actions": [], "basis": "safety", "sender": "no-reply@mail.lynkomni.com" }, "device_integrity": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["open"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "device_wiped": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "staff_pin_reset": { "area": "security", "priority": "normal", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "staff_role_changed": { "area": "security", "priority": "normal", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "attend_pin_sent": { "area": "people", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "attend_was_this_you": { "area": "people", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["not_me"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "attend_flag_for_manager": { "area": "people", "priority": "high", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "attend_pin_blocked": { "area": "people", "priority": "high", "group": "none", "can_turn_off": true, "actions": ["recreate_pin"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "attend_request_raised": { "area": "people", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "legal", "sender": "notifications@mail.lynkomni.com" }, "attend_details_deleted": { "area": "people", "priority": "normal", "group": "none", "can_turn_off": false, "actions": [], "basis": "legal", "sender": "notifications@mail.lynkomni.com" }, "attend_visitor_arrived": { "area": "people", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "attend_visitor_decision": { "area": "people", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "queue_your_turn": { "area": "people", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "queue_next_section": { "area": "people", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "queue_missed": { "area": "people", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "queue_device_health": { "area": "people", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "survey_invite": { "area": "people", "priority": "low", "group": "summary", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "survey_call_back": { "area": "people", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "survey_please_check": { "area": "people", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "survey_reward": { "area": "people", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "survey_alert": { "area": "people", "priority": "normal", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "survey_you_said": { "area": "people", "priority": "low", "group": "summary", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "emulator_connect_asked": { "area": "devices", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "emulator_device_alert": { "area": "devices", "priority": "normal", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "emulator_reapproval": { "area": "devices", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "emulator_screen_view": { "area": "devices", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "notifications@mail.lynkomni.com" }, "vote_invitation": { "area": "voting", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["open_vote"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "vote_reminder": { "area": "voting", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["open_vote"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "ballot_receipt": { "area": "voting", "priority": "normal", "group": "none", "can_turn_off": false, "actions": ["check_my_vote"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "vote_results": { "area": "voting", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["see_results"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "vote_credential_reissued": { "area": "voting", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "vote_rules_changed": { "area": "voting", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["see_change"], "basis": "legal", "sender": "notifications@mail.lynkomni.com" }, "vote_anomaly_flagged": { "area": "voting", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["look_at_flag"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "please_sign": { "area": "files", "priority": "normal", "group": "update", "can_turn_off": false, "actions": ["open_to_sign"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "signature_signed": { "area": "files", "priority": "low", "group": "update", "can_turn_off": true, "actions": ["see_document"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "signature_completed": { "area": "files", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_document"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "signature_declined": { "area": "files", "priority": "high", "group": "update", "can_turn_off": false, "actions": ["see_document"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "exchange_completed": { "area": "money", "priority": "normal", "group": "update", "can_turn_off": false, "actions": ["see_order", "get_proof"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "exchange_failed": { "area": "money", "priority": "high", "group": "update", "can_turn_off": false, "actions": ["see_order"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "exchange_refunded": { "area": "money", "priority": "normal", "group": "update", "can_turn_off": false, "actions": ["see_order"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "leave_request_answered": { "area": "work", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_request"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "payslip_ready": { "area": "work", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_payslip"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "task_assigned": { "area": "projects", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_task"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "learner_absent": { "area": "school", "priority": "high", "group": "update", "can_turn_off": false, "actions": ["reply_to_school"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "report_card_ready": { "area": "school", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_report"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "rent_due": { "area": "home", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["pay"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "repair_update": { "area": "home", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_repair"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "application_update": { "area": "jobs", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_application"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "job_alert": { "area": "jobs", "priority": "low", "group": "none", "can_turn_off": true, "actions": ["see_job"], "basis": "opt_in", "sender": "notifications@mail.lynkomni.com" }, "pre_order_arrived": { "area": "orders", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["see_order"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "hold_balance_due": { "area": "orders", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "points_expiring": { "area": "selling", "priority": "low", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "reward_level_changed": { "area": "selling", "priority": "low", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "birthday_reward": { "area": "marketing", "priority": "low", "group": "none", "can_turn_off": true, "actions": [], "basis": "opt_in", "sender": "updates@news.lynkomni.com" }, "win_back": { "area": "marketing", "priority": "low", "group": "none", "can_turn_off": true, "actions": [], "basis": "opt_in", "sender": "updates@news.lynkomni.com" }, "basket_reminder": { "area": "marketing", "priority": "low", "group": "none", "can_turn_off": true, "actions": [], "basis": "opt_in", "sender": "updates@news.lynkomni.com" }, "collect_share_due": { "area": "money", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["pay_share"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "digital_goods_ready": { "area": "orders", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["open_item"], "basis": "transaction", "sender": "receipts@mail.lynkomni.com" }, "donor_receipt": { "area": "money", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "receipts@mail.lynkomni.com" }, "fix_my_payment": { "area": "money", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["fix_payment"], "basis": "transaction", "sender": "billing@mail.lynkomni.com" }, "card_renewal_soon": { "area": "money", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "dispute_deadline": { "area": "money", "priority": "high", "group": "none", "can_turn_off": true, "actions": ["open_dispute"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "cold_goods_alert": { "area": "stock", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "usage_low": { "area": "home", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "split_bill_share": { "area": "home", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "api_end_of_life": { "area": "developers", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "developers@mail.lynkomni.com" }, "bet_refused": { "area": "betting", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "bet_referral_step": { "area": "betting", "priority": "normal", "group": "update", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "bet_flag": { "area": "betting", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "bet_settlement": { "area": "betting", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "bet_shop_status": { "area": "betting", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "legal", "sender": "notifications@mail.lynkomni.com" }, "bet_result": { "area": "betting", "priority": "low", "group": "update", "can_turn_off": true, "actions": [], "basis": "opt_in", "sender": "notifications@mail.lynkomni.com" }, "tracking_exception": { "area": "tracking", "priority": "normal", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "tracking_delay": { "area": "tracking", "priority": "normal", "group": "update", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "tracking_needs_you": { "area": "tracking", "priority": "normal", "group": "update", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "assist_morning_brief": { "area": "assist", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "opt_in", "sender": "notifications@mail.lynkomni.com" }, "assist_saved_answer": { "area": "assist", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "opt_in", "sender": "notifications@mail.lynkomni.com" }, "urgent_broadcast": { "area": "people", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["seen"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "message_correction": { "area": "support", "priority": "normal", "group": "none", "can_turn_off": false, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "email_in_arrived": { "area": "office", "priority": "normal", "group": "burst", "can_turn_off": true, "actions": ["open_draft"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "message_wording_test": { "area": "office", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["approve_wording"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "fair_use_warning": { "area": "account", "priority": "high", "group": "daily", "can_turn_off": false, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "booking_reminder": { "area": "bookings", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["confirm"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "leave_request_waiting": { "area": "work", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_request"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "review_cycle_opened": { "area": "work", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["open_item"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "staff_document_expiring": { "area": "work", "priority": "high", "group": "update", "can_turn_off": false, "actions": ["open_item"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "hr_case_step": { "area": "work", "priority": "high", "group": "update", "can_turn_off": false, "actions": ["open_item"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "time_sheet_answered": { "area": "projects", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_request"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "change_request_decided": { "area": "projects", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_change"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "approval_waiting": { "area": "files", "priority": "normal", "group": "update", "can_turn_off": false, "actions": ["approve", "see_document"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "approval_answered": { "area": "files", "priority": "low", "group": "update", "can_turn_off": true, "actions": ["see_document"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "document_requested": { "area": "files", "priority": "normal", "group": "update", "can_turn_off": false, "actions": ["open_item"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "document_request_answered": { "area": "files", "priority": "low", "group": "update", "can_turn_off": true, "actions": ["see_document"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "number_removed_reassigned": { "area": "security", "priority": "critical", "group": "none", "can_turn_off": false, "actions": ["add_number"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "confirm_your_number": { "area": "security", "priority": "normal", "group": "none", "can_turn_off": false, "actions": ["confirm_number", "change_number"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "recovery_cancelled": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "recovery_completed": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["open"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "recovery_attempts_blocked": { "area": "security", "priority": "critical", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "backup_code_used": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "blog_new_post": { "area": "blog", "priority": "low", "group": "none", "can_turn_off": true, "actions": ["read_post"], "basis": "opt_in", "sender": "updates@news.lynkomni.com" }, "blog_weekly_digest": { "area": "blog", "priority": "low", "group": "summary", "can_turn_off": true, "actions": ["read_post"], "basis": "opt_in", "sender": "updates@news.lynkomni.com" }, "blog_review_due": { "area": "blog", "priority": "normal", "group": "daily", "can_turn_off": false, "actions": ["open_post"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "blog_check_flagged": { "area": "blog", "priority": "normal", "group": "daily", "can_turn_off": false, "actions": ["open_post"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" } } };
-const ASSIST = { "only_hand_over": ["credentials", "recovery", "tax_filing", "payroll", "finance_request", "exchange", "money_movement"], "never_auto": ["credentials", "recovery", "tax_filing", "payroll", "finance_request", "exchange", "personal_data", "consent", "money_movement"], "actions": { "explain_charge": { "area": "billing", "class": "A", "roles": ["person", "owner"], "limits": { "per_day": 50 }, "touches": [], "undo": null, "offline": "queue" }, "resend_receipt": { "area": "selling", "class": "A", "roles": ["owner", "manager", "cashier"], "limits": { "per_day": 100 }, "touches": ["message"], "undo": null, "offline": "queue" }, "rerun_sync": { "area": "devices", "class": "A", "roles": ["owner", "manager", "cashier"], "limits": { "per_day": 50 }, "touches": ["device"], "undo": null, "offline": "device" }, "reconnect_device": { "area": "devices", "class": "A", "roles": ["owner", "manager", "cashier"], "limits": { "per_day": 50 }, "touches": ["device"], "undo": null, "offline": "device" }, "mute_notification_kind": { "area": "notifications", "class": "B", "roles": ["person", "owner", "manager", "cashier", "stock_staff", "agent", "accountant"], "limits": { "per_day": 50 }, "touches": ["settings"], "undo": "unmute", "offline": "device" }, "snooze_notification": { "area": "notifications", "class": "A", "roles": ["person", "owner", "manager", "cashier", "stock_staff", "agent", "accountant"], "limits": { "per_day": 50 }, "touches": ["settings"], "undo": "unsnooze", "offline": "device" }, "end_plan_at_period_end": { "area": "billing", "class": "B", "roles": ["person", "owner"], "limits": { "per_day": 5 }, "touches": ["plan"], "undo": "keep_plan", "offline": "queue" }, "change_language": { "area": "account", "class": "B", "roles": ["person"], "limits": { "per_day": 50 }, "touches": ["settings"], "undo": "restore_setting", "offline": "queue" }, "stop_location_share": { "area": "safety", "class": "B", "roles": ["person"], "limits": { "per_day": 50 }, "touches": ["consent"], "undo": null, "offline": "queue" }, "sign_out_other_device": { "area": "security", "class": "C", "roles": ["person"], "limits": { "per_day": 10 }, "touches": ["sessions"], "undo": null, "offline": "cloud_check" }, "export_my_data": { "area": "account", "class": "C", "roles": ["person"], "limits": { "per_day": 2 }, "touches": ["personal_data"], "undo": null, "offline": "cloud_check" }, "close_account": { "area": "account", "class": "C", "roles": ["person"], "limits": { "per_day": 1 }, "touches": ["personal_data"], "undo": "cancel_close", "offline": "cloud_check" }, "lock_everything": { "area": "security", "class": "C", "roles": ["person", "owner"], "limits": { "per_day": 5 }, "touches": ["sessions", "cards", "api_keys"], "undo": null, "offline": "cloud_check" }, "recover_account": { "area": "security", "class": "D", "roles": ["person"], "limits": { "per_day": 3 }, "touches": ["credentials", "recovery"], "undo": null, "offline": "never" }, "change_passkeys": { "area": "security", "class": "D", "roles": ["person"], "limits": { "per_day": 3 }, "touches": ["credentials"], "undo": null, "offline": "never" }, "void_sale_within_rules": { "area": "selling", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 20, "max_minor": 5000000 }, "touches": ["books"], "undo": "restore_sale", "offline": "queue" }, "correct_price": { "area": "stock", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 200 }, "touches": ["books"], "undo": "restore_price", "offline": "queue" }, "correct_stock_quantity": { "area": "stock", "class": "B", "roles": ["owner", "manager", "stock_staff"], "limits": { "per_day": 200 }, "touches": ["books"], "undo": "restore_quantity", "offline": "queue" }, "release_stale_hold": { "area": "stock", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 50 }, "touches": ["books"], "undo": null, "offline": "queue" }, "retire_device": { "area": "devices", "class": "B", "roles": ["owner"], "limits": { "per_day": 5 }, "touches": ["device"], "undo": "restore_device", "offline": "queue" }, "enrol_device": { "area": "devices", "class": "C", "roles": ["owner"], "limits": { "per_day": 5 }, "touches": ["device"], "undo": null, "offline": "cloud_check" }, "wipe_lost_device": { "area": "devices", "class": "C", "roles": ["owner"], "limits": { "per_day": 2 }, "touches": ["device"], "undo": null, "offline": "cloud_check" }, "refund_payment": { "area": "money", "class": "D", "roles": ["owner", "manager"], "limits": { "per_day": 20 }, "touches": ["money_movement"], "undo": null, "offline": "never" }, "agent_request": { "area": "agent", "class": "D", "roles": ["agent"], "limits": { "per_day": 50 }, "touches": ["money_movement", "finance_request"], "undo": null, "offline": "never" }, "issue_credit_note": { "area": "office", "class": "B", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 50 }, "touches": ["books"], "undo": null, "offline": "queue" }, "file_tax_return": { "area": "office", "class": "D", "roles": ["owner", "accountant"], "limits": { "per_day": 2 }, "touches": ["tax_filing"], "undo": null, "offline": "never" }, "run_payroll": { "area": "office", "class": "D", "roles": ["owner"], "limits": { "per_day": 2 }, "touches": ["payroll"], "undo": null, "offline": "never" }, "book_redelivery": { "area": "orders", "class": "B", "roles": ["person", "owner"], "limits": { "per_day": 10 }, "touches": ["purchase"], "undo": "cancel_redelivery", "offline": "queue" }, "freeze_card": { "area": "cards", "class": "B", "roles": ["person", "owner"], "limits": { "per_day": 10 }, "touches": ["cards"], "undo": "unfreeze_with_check", "offline": "queue" }, "request_credit": { "area": "cards", "class": "D", "roles": ["person", "owner"], "limits": { "per_day": 2 }, "touches": ["finance_request"], "undo": null, "offline": "never" }, "exchange_request": { "area": "exchange", "class": "D", "roles": ["person", "owner"], "limits": { "per_day": 5 }, "touches": ["exchange"], "undo": null, "offline": "never" }, "rotate_api_key": { "area": "developers", "class": "B", "roles": ["owner"], "limits": { "per_day": 10 }, "touches": ["api_keys"], "undo": null, "offline": "queue" }, "reprint_receipt": { "area": "selling", "class": "A", "roles": ["owner", "manager", "cashier"], "limits": { "per_day": 200 }, "touches": ["device"], "undo": null, "offline": "device" }, "recount_cash": { "area": "cash", "class": "A", "roles": ["owner", "manager", "cashier"], "limits": { "per_day": 20 }, "touches": ["device"], "undo": null, "offline": "device" }, "hand_over_shift": { "area": "shifts", "class": "B", "roles": ["owner", "manager", "cashier"], "limits": { "per_day": 10 }, "touches": ["books"], "undo": null, "offline": "queue" }, "queue_open_counter": { "area": "queue", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 20 }, "touches": ["settings"], "undo": "close_counter", "offline": "device" }, "survey_write_it_for_me": { "area": "survey", "class": "B", "roles": ["owner", "manager", "creator"], "limits": { "per_day": 50 }, "touches": ["message"], "undo": "discard_draft", "offline": "never" }, "attend_explain_flag": { "area": "attendance", "class": "D", "roles": ["owner", "manager"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "never" }, "people_pair_device": { "area": "devices", "class": "A", "roles": ["owner", "manager"], "limits": { "per_day": 20 }, "touches": ["device"], "undo": "remove_device", "offline": "cloud_check" }, "queue_put_back_ticket": { "area": "queue", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 50 }, "touches": [], "undo": null, "offline": "device" }, "attend_fix_check_out": { "area": "attendance", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 50 }, "touches": [], "undo": null, "offline": "queue" }, "survey_pause": { "area": "survey", "class": "B", "roles": ["owner", "manager", "creator"], "limits": { "per_day": 20 }, "touches": ["settings"], "undo": "reopen_survey", "offline": "queue" }, "survey_send_reminders": { "area": "survey", "class": "A", "roles": ["owner", "manager", "creator"], "limits": { "per_day": 10 }, "touches": ["message"], "undo": null, "offline": "queue" }, "panel_explain_device": { "area": "emulators", "class": "A", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 200 }, "touches": [], "undo": null, "offline": "device" }, "panel_connect_device": { "area": "emulators", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 30 }, "touches": ["devices"], "undo": "disconnect_again", "offline": "never" }, "panel_disconnect_device": { "area": "emulators", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 30 }, "touches": ["devices"], "undo": "connect_again", "offline": "never" }, "panel_mark_lost": { "area": "emulators", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 10 }, "touches": ["devices"], "undo": "mark_found", "offline": "never" }, "panel_practice_mode": { "area": "emulators", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 30 }, "touches": ["devices"], "undo": "end_practice", "offline": "never" }, "acc_suggest_category": { "area": "office", "class": "A", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "acc_suggest_match": { "area": "office", "class": "A", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "acc_explain_statement": { "area": "office", "class": "A", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "acc_month_end_checklist": { "area": "office", "class": "A", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "inv_draft_from_chat": { "area": "office", "class": "B", "roles": ["owner", "manager", "accountant", "sales"], "limits": { "per_day": 100 }, "touches": [], "undo": "discard_draft", "offline": "device" }, "inv_draft_from_photo": { "area": "office", "class": "B", "roles": ["owner", "manager", "accountant", "sales"], "limits": { "per_day": 100 }, "touches": [], "undo": "discard_draft", "offline": "never" }, "inv_late_payer_plan": { "area": "office", "class": "B", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 100 }, "touches": [], "undo": "discard_draft", "offline": "device" }, "crm_customer_summary": { "area": "office", "class": "A", "roles": ["owner", "manager", "sales"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "crm_next_contact": { "area": "office", "class": "A", "roles": ["owner", "manager", "sales"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "stat_why_changed": { "area": "office", "class": "A", "roles": ["owner", "manager", "accountant", "sales"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "bet_explain": { "area": "betting", "class": "A", "roles": ["owner", "manager", "cashier"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "bet_safer_tools": { "area": "betting", "class": "A", "roles": ["person", "owner", "manager", "cashier"], "limits": { "per_day": 50 }, "touches": [], "undo": null, "offline": "device" }, "bet_referral_hand_over": { "area": "betting", "class": "D", "roles": ["owner", "manager", "cashier"], "limits": { "per_day": 20 }, "touches": ["money_movement"], "undo": null, "offline": "never" }, "ask_across": { "area": "connect", "class": "A", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "cloud_check" }, "assist_plan": { "area": "connect", "class": "B", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 20 }, "touches": [], "undo": null, "offline": "cloud_check" }, "morning_brief": { "area": "connect", "class": "A", "roles": ["owner", "manager"], "limits": { "per_day": 5 }, "touches": [], "undo": null, "offline": "cloud_check" }, "save_question": { "area": "connect", "class": "A", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 20 }, "touches": [], "undo": null, "offline": "cloud_check" }, "assist_usage": { "area": "connect", "class": "A", "roles": ["owner", "manager", "accountant", "sales"], "limits": { "per_day": 200 }, "touches": [], "undo": null, "offline": "device" }, "hr_draft_letter": { "area": "work", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "queue" }, "hr_answer_from_handbook": { "area": "work", "class": "A", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "hr_explain_balance": { "area": "work", "class": "A", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "hr_expiring_documents": { "area": "work", "class": "A", "roles": ["owner", "manager"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "hr_summarise_review": { "area": "work", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "queue" }, "hr_suggest_training": { "area": "work", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "queue" }, "pj_status_report": { "area": "projects", "class": "A", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "pj_spot_risk": { "area": "projects", "class": "A", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "pj_suggest_date": { "area": "projects", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "queue" }, "pj_actions_from_minutes": { "area": "projects", "class": "B", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "queue" }, "files_summarise": { "area": "files", "class": "A", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "files_key_dates": { "area": "files", "class": "A", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "files_file_scan": { "area": "files", "class": "B", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "queue" }, "explain_connection": { "area": "connect", "class": "A", "roles": ["owner", "manager"], "limits": { "per_day": 50 }, "touches": [], "undo": null, "offline": "device" }, "blog_draft": { "area": "blog", "class": "B", "roles": ["staff"], "limits": { "per_day": 200 }, "touches": [], "undo": null, "offline": "device" }, "blog_ask": { "area": "blog", "class": "A", "roles": ["person"], "limits": { "per_day": 50 }, "touches": [], "undo": null, "offline": "device" }, "blog_explain_check": { "area": "blog", "class": "A", "roles": ["staff"], "limits": { "per_day": 200 }, "touches": [], "undo": null, "offline": "device" } }, "topics": { "price": { "class": 1 }, "plan_features": { "class": 1 }, "country_availability": { "class": 1 }, "how_to": { "class": 1 }, "status_word": { "class": 1 }, "my_next_charge": { "class": 2 }, "my_parcel": { "class": 2 }, "my_sale_state": { "class": 2 }, "my_plan": { "class": 2 }, "business_access_list": { "class": 3 }, "payout_last_digits": { "class": 3 }, "data_export": { "class": 3 }, "sign_in_history": { "class": 3 }, "profit": { "class": 4, "roles": ["owner", "manager"] }, "staff_figures": { "class": 4, "roles": ["owner"] }, "outlet_sales": { "class": 4, "roles": ["owner", "manager"] }, "customer_history": { "class": 4, "roles": ["owner", "manager", "cashier"] }, "password": { "class": 5 }, "codes_and_keys": { "class": 5 }, "full_card_number": { "class": 5 }, "other_person_data": { "class": 5 }, "customer_position": { "class": 5 }, "security_check_internals": { "class": 5 }, "device_today": { "class": 4, "roles": ["owner", "manager", "cashier"] }, "cash_expected": { "class": 4, "roles": ["owner", "manager", "cashier"] }, "queued_items": { "class": 2 }, "device_health": { "class": 2 }, "my_attendance": { "class": 2 }, "my_ticket": { "class": 2 }, "my_answers": { "class": 2 }, "queue_wait": { "class": 1 }, "attendance_how_to": { "class": 1 }, "survey_how_to": { "class": 1 } } };
+const MESSAGES = { "priorities": { "critical": { "breaks_quiet_hours": true, "repeat_until_acknowledged": true, "capped": false, "raises_count": true }, "high": { "breaks_quiet_hours": false, "repeat_until_acknowledged": false, "capped": false, "raises_count": true }, "normal": { "breaks_quiet_hours": false, "repeat_until_acknowledged": false, "capped": true, "raises_count": true }, "low": { "breaks_quiet_hours": false, "repeat_until_acknowledged": false, "capped": true, "raises_count": false } }, "daily_cap": 20, "history_days": 90, "quiet_hours": { "start": 21, "end": 7 }, "kinds": { "new_sign_in": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "passkey_added": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "passkey_removed": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "outside_sign_in_linked": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "outside_sign_in_unlinked": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "recovery_started": { "area": "security", "priority": "critical", "group": "none", "can_turn_off": false, "actions": ["cancel_recovery"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "payout_change_requested": { "area": "security", "priority": "critical", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "device_hard_locked": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "device_copy_suspended": { "area": "security", "priority": "critical", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "offline_limit_reached": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "contact_change_requested": { "area": "security", "priority": "critical", "group": "none", "can_turn_off": false, "actions": ["cancel_change"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "cool_off_started": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "everything_locked": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "not_me_result": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "successor_requested": { "area": "security", "priority": "critical", "group": "none", "can_turn_off": false, "actions": ["i_am_here"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "account_created": { "area": "account", "priority": "normal", "group": "none", "can_turn_off": false, "actions": [], "basis": "legal", "sender": "notifications@mail.lynkomni.com" }, "data_export_ready": { "area": "account", "priority": "normal", "group": "none", "can_turn_off": false, "actions": [], "basis": "legal", "sender": "notifications@mail.lynkomni.com" }, "account_close_requested": { "area": "account", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["cancel_close"], "basis": "legal", "sender": "notifications@mail.lynkomni.com" }, "consent_ending": { "area": "account", "priority": "normal", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "location_share_started": { "area": "safety", "priority": "normal", "group": "none", "can_turn_off": false, "actions": [], "basis": "safety", "sender": "notifications@mail.lynkomni.com" }, "trip_plan_overdue": { "area": "safety", "priority": "critical", "group": "none", "can_turn_off": false, "actions": ["acknowledge"], "basis": "safety", "sender": "notifications@mail.lynkomni.com" }, "renewal_reminder": { "area": "billing", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "billing@mail.lynkomni.com" }, "sale_failed": { "area": "selling", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "cash_difference": { "area": "selling", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "day_close_ready": { "area": "selling", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "receipt": { "area": "proof", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "receipts@mail.lynkomni.com" }, "owner_summary": { "area": "selling", "priority": "low", "group": "summary", "can_turn_off": true, "actions": [], "basis": "opt_in", "sender": "notifications@mail.lynkomni.com" }, "stock_low": { "area": "stock", "priority": "normal", "group": "burst", "can_turn_off": true, "actions": ["draft_reorder"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "stock_negative": { "area": "stock", "priority": "high", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "stock_conflict": { "area": "stock", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "device_idle": { "area": "devices", "priority": "normal", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "device_health": { "area": "devices", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "driver_update": { "area": "devices", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "sync_retried": { "area": "devices", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "staff_request": { "area": "selling", "priority": "high", "group": "none", "can_turn_off": true, "actions": ["approve", "deny"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "agent_confirmed": { "area": "agent", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "agent_failed": { "area": "agent", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "commission_recorded": { "area": "agent", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "pickup_handed_over": { "area": "orders", "priority": "low", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "assist_fix_done": { "area": "assist", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["undo"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "assist_needs_confirm": { "area": "assist", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["confirm", "deny"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "invoice_paid": { "area": "office", "priority": "normal", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "invoices@mail.lynkomni.com" }, "invoice_overdue": { "area": "office", "priority": "normal", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "invoices@mail.lynkomni.com" }, "customer_credit_paid": { "area": "office", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "report_ready": { "area": "office", "priority": "low", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "incident_notice": { "area": "support", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "status@mail.lynkomni.com" }, "order_step": { "area": "orders", "priority": "normal", "group": "update", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "payout_confirmed": { "area": "money", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "payout_failed": { "area": "money", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "review_received": { "area": "storefront", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "merchant_offer": { "area": "marketing", "priority": "low", "group": "none", "can_turn_off": true, "actions": [], "basis": "opt_in", "sender": "updates@news.lynkomni.com" }, "zone_alert": { "area": "movement", "priority": "normal", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "protection_alert": { "area": "movement", "priority": "critical", "group": "none", "can_turn_off": false, "actions": ["acknowledge"], "basis": "safety", "sender": "notifications@mail.lynkomni.com" }, "last_report": { "area": "movement", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "safety", "sender": "notifications@mail.lynkomni.com" }, "booking_confirmed": { "area": "bookings", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "bookings@mail.lynkomni.com" }, "developer_key": { "area": "developers", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "developers@mail.lynkomni.com" }, "staff_case_handover": { "area": "staff", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "personal_reminder": { "area": "account", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["snooze", "done"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "document": { "area": "proof", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "receipts@mail.lynkomni.com" }, "large_void": { "area": "selling", "priority": "high", "group": "none", "can_turn_off": true, "actions": ["open"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "duress_alert": { "area": "safety", "priority": "critical", "group": "none", "can_turn_off": false, "actions": [], "basis": "safety", "sender": "no-reply@mail.lynkomni.com" }, "device_integrity": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["open"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "device_wiped": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "staff_pin_reset": { "area": "security", "priority": "normal", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "staff_role_changed": { "area": "security", "priority": "normal", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "attend_pin_sent": { "area": "people", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "attend_was_this_you": { "area": "people", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["not_me"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "attend_flag_for_manager": { "area": "people", "priority": "high", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "attend_pin_blocked": { "area": "people", "priority": "high", "group": "none", "can_turn_off": true, "actions": ["recreate_pin"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "attend_request_raised": { "area": "people", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "legal", "sender": "notifications@mail.lynkomni.com" }, "attend_details_deleted": { "area": "people", "priority": "normal", "group": "none", "can_turn_off": false, "actions": [], "basis": "legal", "sender": "notifications@mail.lynkomni.com" }, "attend_visitor_arrived": { "area": "people", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "attend_visitor_decision": { "area": "people", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "queue_your_turn": { "area": "people", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "queue_next_section": { "area": "people", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "queue_missed": { "area": "people", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "queue_device_health": { "area": "people", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "survey_invite": { "area": "people", "priority": "low", "group": "summary", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "survey_call_back": { "area": "people", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "survey_please_check": { "area": "people", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "survey_reward": { "area": "people", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "survey_alert": { "area": "people", "priority": "normal", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "survey_you_said": { "area": "people", "priority": "low", "group": "summary", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "emulator_connect_asked": { "area": "devices", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "emulator_device_alert": { "area": "devices", "priority": "normal", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "emulator_reapproval": { "area": "devices", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "emulator_screen_view": { "area": "devices", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "notifications@mail.lynkomni.com" }, "vote_invitation": { "area": "voting", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["open_vote"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "vote_reminder": { "area": "voting", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["open_vote"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "ballot_receipt": { "area": "voting", "priority": "normal", "group": "none", "can_turn_off": false, "actions": ["check_my_vote"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "vote_results": { "area": "voting", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["see_results"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "vote_credential_reissued": { "area": "voting", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "vote_rules_changed": { "area": "voting", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["see_change"], "basis": "legal", "sender": "notifications@mail.lynkomni.com" }, "vote_anomaly_flagged": { "area": "voting", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["look_at_flag"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "please_sign": { "area": "files", "priority": "normal", "group": "update", "can_turn_off": false, "actions": ["open_to_sign"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "signature_signed": { "area": "files", "priority": "low", "group": "update", "can_turn_off": true, "actions": ["see_document"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "signature_completed": { "area": "files", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_document"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "signature_declined": { "area": "files", "priority": "high", "group": "update", "can_turn_off": false, "actions": ["see_document"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "exchange_completed": { "area": "money", "priority": "normal", "group": "update", "can_turn_off": false, "actions": ["see_order", "get_proof"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "exchange_failed": { "area": "money", "priority": "high", "group": "update", "can_turn_off": false, "actions": ["see_order"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "exchange_refunded": { "area": "money", "priority": "normal", "group": "update", "can_turn_off": false, "actions": ["see_order"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "leave_request_answered": { "area": "work", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_request"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "payslip_ready": { "area": "work", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_payslip"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "task_assigned": { "area": "projects", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_task"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "learner_absent": { "area": "school", "priority": "high", "group": "update", "can_turn_off": false, "actions": ["reply_to_school"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "report_card_ready": { "area": "school", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_report"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "rent_due": { "area": "home", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["pay"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "repair_update": { "area": "home", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_repair"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "application_update": { "area": "jobs", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_application"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "job_alert": { "area": "jobs", "priority": "low", "group": "none", "can_turn_off": true, "actions": ["see_job"], "basis": "opt_in", "sender": "notifications@mail.lynkomni.com" }, "pre_order_arrived": { "area": "orders", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["see_order"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "hold_balance_due": { "area": "orders", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "points_expiring": { "area": "selling", "priority": "low", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "reward_level_changed": { "area": "selling", "priority": "low", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "birthday_reward": { "area": "marketing", "priority": "low", "group": "none", "can_turn_off": true, "actions": [], "basis": "opt_in", "sender": "updates@news.lynkomni.com" }, "win_back": { "area": "marketing", "priority": "low", "group": "none", "can_turn_off": true, "actions": [], "basis": "opt_in", "sender": "updates@news.lynkomni.com" }, "basket_reminder": { "area": "marketing", "priority": "low", "group": "none", "can_turn_off": true, "actions": [], "basis": "opt_in", "sender": "updates@news.lynkomni.com" }, "collect_share_due": { "area": "money", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["pay_share"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "digital_goods_ready": { "area": "orders", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["open_item"], "basis": "transaction", "sender": "receipts@mail.lynkomni.com" }, "donor_receipt": { "area": "money", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "receipts@mail.lynkomni.com" }, "fix_my_payment": { "area": "money", "priority": "normal", "group": "none", "can_turn_off": true, "actions": ["fix_payment"], "basis": "transaction", "sender": "billing@mail.lynkomni.com" }, "card_renewal_soon": { "area": "money", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "dispute_deadline": { "area": "money", "priority": "high", "group": "none", "can_turn_off": true, "actions": ["open_dispute"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "cold_goods_alert": { "area": "stock", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "usage_low": { "area": "home", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "split_bill_share": { "area": "home", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "api_end_of_life": { "area": "developers", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "developers@mail.lynkomni.com" }, "bet_refused": { "area": "betting", "priority": "high", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "bet_referral_step": { "area": "betting", "priority": "normal", "group": "update", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "bet_flag": { "area": "betting", "priority": "normal", "group": "none", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "bet_settlement": { "area": "betting", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "bet_shop_status": { "area": "betting", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "legal", "sender": "notifications@mail.lynkomni.com" }, "bet_result": { "area": "betting", "priority": "low", "group": "update", "can_turn_off": true, "actions": [], "basis": "opt_in", "sender": "notifications@mail.lynkomni.com" }, "tracking_exception": { "area": "tracking", "priority": "normal", "group": "burst", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "tracking_delay": { "area": "tracking", "priority": "normal", "group": "update", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "tracking_needs_you": { "area": "tracking", "priority": "normal", "group": "update", "can_turn_off": true, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "assist_morning_brief": { "area": "assist", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "opt_in", "sender": "notifications@mail.lynkomni.com" }, "assist_saved_answer": { "area": "assist", "priority": "low", "group": "daily", "can_turn_off": true, "actions": [], "basis": "opt_in", "sender": "notifications@mail.lynkomni.com" }, "urgent_broadcast": { "area": "people", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["seen"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "message_correction": { "area": "support", "priority": "normal", "group": "none", "can_turn_off": false, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "email_in_arrived": { "area": "office", "priority": "normal", "group": "burst", "can_turn_off": true, "actions": ["open_draft"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "message_wording_test": { "area": "office", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["approve_wording"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "fair_use_warning": { "area": "account", "priority": "high", "group": "daily", "can_turn_off": false, "actions": [], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "booking_reminder": { "area": "bookings", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["confirm"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "leave_request_waiting": { "area": "work", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_request"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "review_cycle_opened": { "area": "work", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["open_item"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "staff_document_expiring": { "area": "work", "priority": "high", "group": "update", "can_turn_off": false, "actions": ["open_item"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "hr_case_step": { "area": "work", "priority": "high", "group": "update", "can_turn_off": false, "actions": ["open_item"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "time_sheet_answered": { "area": "projects", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_request"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "change_request_decided": { "area": "projects", "priority": "normal", "group": "update", "can_turn_off": true, "actions": ["see_change"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "approval_waiting": { "area": "files", "priority": "normal", "group": "update", "can_turn_off": false, "actions": ["approve", "see_document"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "approval_answered": { "area": "files", "priority": "low", "group": "update", "can_turn_off": true, "actions": ["see_document"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "document_requested": { "area": "files", "priority": "normal", "group": "update", "can_turn_off": false, "actions": ["open_item"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "document_request_answered": { "area": "files", "priority": "low", "group": "update", "can_turn_off": true, "actions": ["see_document"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "number_removed_reassigned": { "area": "security", "priority": "critical", "group": "none", "can_turn_off": false, "actions": ["add_number"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "confirm_your_number": { "area": "security", "priority": "normal", "group": "none", "can_turn_off": false, "actions": ["confirm_number", "change_number"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "recovery_cancelled": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "recovery_completed": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["open"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "recovery_attempts_blocked": { "area": "security", "priority": "critical", "group": "none", "can_turn_off": false, "actions": [], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "backup_code_used": { "area": "security", "priority": "high", "group": "none", "can_turn_off": false, "actions": ["this_was_not_me"], "basis": "security", "sender": "no-reply@mail.lynkomni.com" }, "blog_new_post": { "area": "blog", "priority": "low", "group": "none", "can_turn_off": true, "actions": ["read_post"], "basis": "opt_in", "sender": "updates@news.lynkomni.com" }, "blog_weekly_digest": { "area": "blog", "priority": "low", "group": "summary", "can_turn_off": true, "actions": ["read_post"], "basis": "opt_in", "sender": "updates@news.lynkomni.com" }, "blog_review_due": { "area": "blog", "priority": "normal", "group": "daily", "can_turn_off": false, "actions": ["open_post"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "blog_check_flagged": { "area": "blog", "priority": "normal", "group": "daily", "can_turn_off": false, "actions": ["open_post"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" }, "idea_status_changed": { "area": "feedback", "priority": "low", "group": "daily", "can_turn_off": true, "actions": ["open_idea"], "basis": "opt_in", "sender": "notifications@mail.lynkomni.com" }, "idea_shipped_thanks": { "area": "feedback", "priority": "low", "group": "none", "can_turn_off": true, "actions": ["open_idea"], "basis": "transaction", "sender": "notifications@mail.lynkomni.com" } } };
+const ASSIST = { "only_hand_over": ["credentials", "recovery", "tax_filing", "payroll", "finance_request", "exchange", "money_movement"], "never_auto": ["credentials", "recovery", "tax_filing", "payroll", "finance_request", "exchange", "personal_data", "consent", "money_movement"], "actions": { "explain_charge": { "area": "billing", "class": "A", "roles": ["person", "owner"], "limits": { "per_day": 50 }, "touches": [], "undo": null, "offline": "queue" }, "resend_receipt": { "area": "selling", "class": "A", "roles": ["owner", "manager", "cashier"], "limits": { "per_day": 100 }, "touches": ["message"], "undo": null, "offline": "queue" }, "rerun_sync": { "area": "devices", "class": "A", "roles": ["owner", "manager", "cashier"], "limits": { "per_day": 50 }, "touches": ["device"], "undo": null, "offline": "device" }, "reconnect_device": { "area": "devices", "class": "A", "roles": ["owner", "manager", "cashier"], "limits": { "per_day": 50 }, "touches": ["device"], "undo": null, "offline": "device" }, "mute_notification_kind": { "area": "notifications", "class": "B", "roles": ["person", "owner", "manager", "cashier", "stock_staff", "agent", "accountant"], "limits": { "per_day": 50 }, "touches": ["settings"], "undo": "unmute", "offline": "device" }, "snooze_notification": { "area": "notifications", "class": "A", "roles": ["person", "owner", "manager", "cashier", "stock_staff", "agent", "accountant"], "limits": { "per_day": 50 }, "touches": ["settings"], "undo": "unsnooze", "offline": "device" }, "end_plan_at_period_end": { "area": "billing", "class": "B", "roles": ["person", "owner"], "limits": { "per_day": 5 }, "touches": ["plan"], "undo": "keep_plan", "offline": "queue" }, "change_language": { "area": "account", "class": "B", "roles": ["person"], "limits": { "per_day": 50 }, "touches": ["settings"], "undo": "restore_setting", "offline": "queue" }, "stop_location_share": { "area": "safety", "class": "B", "roles": ["person"], "limits": { "per_day": 50 }, "touches": ["consent"], "undo": null, "offline": "queue" }, "sign_out_other_device": { "area": "security", "class": "C", "roles": ["person"], "limits": { "per_day": 10 }, "touches": ["sessions"], "undo": null, "offline": "cloud_check" }, "export_my_data": { "area": "account", "class": "C", "roles": ["person"], "limits": { "per_day": 2 }, "touches": ["personal_data"], "undo": null, "offline": "cloud_check" }, "close_account": { "area": "account", "class": "C", "roles": ["person"], "limits": { "per_day": 1 }, "touches": ["personal_data"], "undo": "cancel_close", "offline": "cloud_check" }, "lock_everything": { "area": "security", "class": "C", "roles": ["person", "owner"], "limits": { "per_day": 5 }, "touches": ["sessions", "cards", "api_keys"], "undo": null, "offline": "cloud_check" }, "recover_account": { "area": "security", "class": "D", "roles": ["person"], "limits": { "per_day": 3 }, "touches": ["credentials", "recovery"], "undo": null, "offline": "never" }, "change_passkeys": { "area": "security", "class": "D", "roles": ["person"], "limits": { "per_day": 3 }, "touches": ["credentials"], "undo": null, "offline": "never" }, "void_sale_within_rules": { "area": "selling", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 20, "max_minor": 5000000 }, "touches": ["books"], "undo": "restore_sale", "offline": "queue" }, "correct_price": { "area": "stock", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 200 }, "touches": ["books"], "undo": "restore_price", "offline": "queue" }, "correct_stock_quantity": { "area": "stock", "class": "B", "roles": ["owner", "manager", "stock_staff"], "limits": { "per_day": 200 }, "touches": ["books"], "undo": "restore_quantity", "offline": "queue" }, "release_stale_hold": { "area": "stock", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 50 }, "touches": ["books"], "undo": null, "offline": "queue" }, "retire_device": { "area": "devices", "class": "B", "roles": ["owner"], "limits": { "per_day": 5 }, "touches": ["device"], "undo": "restore_device", "offline": "queue" }, "enrol_device": { "area": "devices", "class": "C", "roles": ["owner"], "limits": { "per_day": 5 }, "touches": ["device"], "undo": null, "offline": "cloud_check" }, "wipe_lost_device": { "area": "devices", "class": "C", "roles": ["owner"], "limits": { "per_day": 2 }, "touches": ["device"], "undo": null, "offline": "cloud_check" }, "refund_payment": { "area": "money", "class": "D", "roles": ["owner", "manager"], "limits": { "per_day": 20 }, "touches": ["money_movement"], "undo": null, "offline": "never" }, "agent_request": { "area": "agent", "class": "D", "roles": ["agent"], "limits": { "per_day": 50 }, "touches": ["money_movement", "finance_request"], "undo": null, "offline": "never" }, "issue_credit_note": { "area": "office", "class": "B", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 50 }, "touches": ["books"], "undo": null, "offline": "queue" }, "file_tax_return": { "area": "office", "class": "D", "roles": ["owner", "accountant"], "limits": { "per_day": 2 }, "touches": ["tax_filing"], "undo": null, "offline": "never" }, "run_payroll": { "area": "office", "class": "D", "roles": ["owner"], "limits": { "per_day": 2 }, "touches": ["payroll"], "undo": null, "offline": "never" }, "book_redelivery": { "area": "orders", "class": "B", "roles": ["person", "owner"], "limits": { "per_day": 10 }, "touches": ["purchase"], "undo": "cancel_redelivery", "offline": "queue" }, "freeze_card": { "area": "cards", "class": "B", "roles": ["person", "owner"], "limits": { "per_day": 10 }, "touches": ["cards"], "undo": "unfreeze_with_check", "offline": "queue" }, "request_credit": { "area": "cards", "class": "D", "roles": ["person", "owner"], "limits": { "per_day": 2 }, "touches": ["finance_request"], "undo": null, "offline": "never" }, "exchange_request": { "area": "exchange", "class": "D", "roles": ["person", "owner"], "limits": { "per_day": 5 }, "touches": ["exchange"], "undo": null, "offline": "never" }, "rotate_api_key": { "area": "developers", "class": "B", "roles": ["owner"], "limits": { "per_day": 10 }, "touches": ["api_keys"], "undo": null, "offline": "queue" }, "reprint_receipt": { "area": "selling", "class": "A", "roles": ["owner", "manager", "cashier"], "limits": { "per_day": 200 }, "touches": ["device"], "undo": null, "offline": "device" }, "recount_cash": { "area": "cash", "class": "A", "roles": ["owner", "manager", "cashier"], "limits": { "per_day": 20 }, "touches": ["device"], "undo": null, "offline": "device" }, "hand_over_shift": { "area": "shifts", "class": "B", "roles": ["owner", "manager", "cashier"], "limits": { "per_day": 10 }, "touches": ["books"], "undo": null, "offline": "queue" }, "queue_open_counter": { "area": "queue", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 20 }, "touches": ["settings"], "undo": "close_counter", "offline": "device" }, "survey_write_it_for_me": { "area": "survey", "class": "B", "roles": ["owner", "manager", "creator"], "limits": { "per_day": 50 }, "touches": ["message"], "undo": "discard_draft", "offline": "never" }, "attend_explain_flag": { "area": "attendance", "class": "D", "roles": ["owner", "manager"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "never" }, "people_pair_device": { "area": "devices", "class": "A", "roles": ["owner", "manager"], "limits": { "per_day": 20 }, "touches": ["device"], "undo": "remove_device", "offline": "cloud_check" }, "queue_put_back_ticket": { "area": "queue", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 50 }, "touches": [], "undo": null, "offline": "device" }, "attend_fix_check_out": { "area": "attendance", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 50 }, "touches": [], "undo": null, "offline": "queue" }, "survey_pause": { "area": "survey", "class": "B", "roles": ["owner", "manager", "creator"], "limits": { "per_day": 20 }, "touches": ["settings"], "undo": "reopen_survey", "offline": "queue" }, "survey_send_reminders": { "area": "survey", "class": "A", "roles": ["owner", "manager", "creator"], "limits": { "per_day": 10 }, "touches": ["message"], "undo": null, "offline": "queue" }, "panel_explain_device": { "area": "emulators", "class": "A", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 200 }, "touches": [], "undo": null, "offline": "device" }, "panel_connect_device": { "area": "emulators", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 30 }, "touches": ["devices"], "undo": "disconnect_again", "offline": "never" }, "panel_disconnect_device": { "area": "emulators", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 30 }, "touches": ["devices"], "undo": "connect_again", "offline": "never" }, "panel_mark_lost": { "area": "emulators", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 10 }, "touches": ["devices"], "undo": "mark_found", "offline": "never" }, "panel_practice_mode": { "area": "emulators", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 30 }, "touches": ["devices"], "undo": "end_practice", "offline": "never" }, "acc_suggest_category": { "area": "office", "class": "A", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "acc_suggest_match": { "area": "office", "class": "A", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "acc_explain_statement": { "area": "office", "class": "A", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "acc_month_end_checklist": { "area": "office", "class": "A", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "inv_draft_from_chat": { "area": "office", "class": "B", "roles": ["owner", "manager", "accountant", "sales"], "limits": { "per_day": 100 }, "touches": [], "undo": "discard_draft", "offline": "device" }, "inv_draft_from_photo": { "area": "office", "class": "B", "roles": ["owner", "manager", "accountant", "sales"], "limits": { "per_day": 100 }, "touches": [], "undo": "discard_draft", "offline": "never" }, "inv_late_payer_plan": { "area": "office", "class": "B", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 100 }, "touches": [], "undo": "discard_draft", "offline": "device" }, "crm_customer_summary": { "area": "office", "class": "A", "roles": ["owner", "manager", "sales"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "crm_next_contact": { "area": "office", "class": "A", "roles": ["owner", "manager", "sales"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "stat_why_changed": { "area": "office", "class": "A", "roles": ["owner", "manager", "accountant", "sales"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "bet_explain": { "area": "betting", "class": "A", "roles": ["owner", "manager", "cashier"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "bet_safer_tools": { "area": "betting", "class": "A", "roles": ["person", "owner", "manager", "cashier"], "limits": { "per_day": 50 }, "touches": [], "undo": null, "offline": "device" }, "bet_referral_hand_over": { "area": "betting", "class": "D", "roles": ["owner", "manager", "cashier"], "limits": { "per_day": 20 }, "touches": ["money_movement"], "undo": null, "offline": "never" }, "ask_across": { "area": "connect", "class": "A", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "cloud_check" }, "assist_plan": { "area": "connect", "class": "B", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 20 }, "touches": [], "undo": null, "offline": "cloud_check" }, "morning_brief": { "area": "connect", "class": "A", "roles": ["owner", "manager"], "limits": { "per_day": 5 }, "touches": [], "undo": null, "offline": "cloud_check" }, "save_question": { "area": "connect", "class": "A", "roles": ["owner", "manager", "accountant"], "limits": { "per_day": 20 }, "touches": [], "undo": null, "offline": "cloud_check" }, "assist_usage": { "area": "connect", "class": "A", "roles": ["owner", "manager", "accountant", "sales"], "limits": { "per_day": 200 }, "touches": [], "undo": null, "offline": "device" }, "hr_draft_letter": { "area": "work", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "queue" }, "hr_answer_from_handbook": { "area": "work", "class": "A", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "hr_explain_balance": { "area": "work", "class": "A", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "hr_expiring_documents": { "area": "work", "class": "A", "roles": ["owner", "manager"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "hr_summarise_review": { "area": "work", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "queue" }, "hr_suggest_training": { "area": "work", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "queue" }, "pj_status_report": { "area": "projects", "class": "A", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "pj_spot_risk": { "area": "projects", "class": "A", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "pj_suggest_date": { "area": "projects", "class": "B", "roles": ["owner", "manager"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "queue" }, "pj_actions_from_minutes": { "area": "projects", "class": "B", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "queue" }, "files_summarise": { "area": "files", "class": "A", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "files_key_dates": { "area": "files", "class": "A", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "device" }, "files_file_scan": { "area": "files", "class": "B", "roles": ["owner", "manager", "staff"], "limits": { "per_day": 100 }, "touches": [], "undo": null, "offline": "queue" }, "explain_connection": { "area": "connect", "class": "A", "roles": ["owner", "manager"], "limits": { "per_day": 50 }, "touches": [], "undo": null, "offline": "device" }, "blog_draft": { "area": "blog", "class": "B", "roles": ["staff"], "limits": { "per_day": 200 }, "touches": [], "undo": null, "offline": "device" }, "blog_ask": { "area": "blog", "class": "A", "roles": ["person"], "limits": { "per_day": 50 }, "touches": [], "undo": null, "offline": "device" }, "blog_explain_check": { "area": "blog", "class": "A", "roles": ["staff"], "limits": { "per_day": 200 }, "touches": [], "undo": null, "offline": "device" }, "ideas_draft": { "area": "feedback", "class": "A", "roles": ["person"], "limits": { "per_day": 20 }, "touches": [], "undo": null, "offline": "device" }, "ideas_themes": { "area": "feedback", "class": "A", "roles": ["staff"], "limits": { "per_day": 50 }, "touches": [], "undo": null, "offline": "never" } }, "topics": { "price": { "class": 1 }, "plan_features": { "class": 1 }, "country_availability": { "class": 1 }, "how_to": { "class": 1 }, "status_word": { "class": 1 }, "my_next_charge": { "class": 2 }, "my_parcel": { "class": 2 }, "my_sale_state": { "class": 2 }, "my_plan": { "class": 2 }, "business_access_list": { "class": 3 }, "payout_last_digits": { "class": 3 }, "data_export": { "class": 3 }, "sign_in_history": { "class": 3 }, "profit": { "class": 4, "roles": ["owner", "manager"] }, "staff_figures": { "class": 4, "roles": ["owner"] }, "outlet_sales": { "class": 4, "roles": ["owner", "manager"] }, "customer_history": { "class": 4, "roles": ["owner", "manager", "cashier"] }, "password": { "class": 5 }, "codes_and_keys": { "class": 5 }, "full_card_number": { "class": 5 }, "other_person_data": { "class": 5 }, "customer_position": { "class": 5 }, "security_check_internals": { "class": 5 }, "device_today": { "class": 4, "roles": ["owner", "manager", "cashier"] }, "cash_expected": { "class": 4, "roles": ["owner", "manager", "cashier"] }, "queued_items": { "class": 2 }, "device_health": { "class": 2 }, "my_attendance": { "class": 2 }, "my_ticket": { "class": 2 }, "my_answers": { "class": 2 }, "queue_wait": { "class": 1 }, "attendance_how_to": { "class": 1 }, "survey_how_to": { "class": 1 } } };
 const ADDRESS_HOSTS = { "lynkomni.com": ["/", "/about", "/about/leadership", "/academy", "/accounting", "/ads", "/agents", "/analytics", "/assistant", "/attendance", "/betting", "/blog", "/blog/{post}", "/blog/topics", "/blog/topics/{topic}", "/booking", "/brand", "/cards", "/careers", "/cctv", "/chat", "/contact", "/crm", "/developers", "/developers/api", "/developers/docs", "/developers/sdks", "/download", "/download/driver", "/enterprise", "/enterprise/integrations", "/essential", "/exchange", "/faq", "/feedback", "/files", "/gate", "/guard", "/hardware", "/hardware/lease", "/how-it-works", "/hr", "/investors", "/invoicing", "/jobs", "/legal/accessibility", "/legal/compliance", "/legal/cookies", "/legal/copyright", "/legal/law-enforcement", "/legal/privacy", "/legal/terms", "/loyalty", "/marketing", "/motion", "/motion/air", "/motion/land", "/motion/sea", "/names", "/newsroom", "/ops", "/partners", "/partners/accountants", "/payments", "/pos", "/pricing", "/project", "/property", "/protection", "/queue", "/roadmap", "/safety", "/school", "/solutions", "/solutions/companies", "/solutions/individuals", "/solutions/merchants", "/solutions/organisations", "/solutions/suppliers", "/start", "/stock", "/suite", "/suppliers", "/support", "/survey", "/tracking", "/trust", "/trust/disclosure", "/trust/security", "/voting"], "app.lynkomni.com": ["/accounting", "/accounting/payroll", "/accounting/tax/returns", "/analytics", "/analytics/sell-through", "/analytics/shared", "/betting", "/business", "/academy", "/business/agent-earnings", "/business/pickup-point", "/assistant", "/business/automations", "/business/automations/history", "/cards", "/business/daily-close", "/business/devices", "/marketing", "/marketing/promotions", "/marketing/campaigns", "/loyalty", "/business/money", "/business/online-shop", "/business/pay-links", "/business/plans", "/business/recovery", "/business/settings", "/business/settings/data-sharing", "/business/settings/tips", "/business/settings/brand", "/business/team", "/chat", "/chat/{LOCNV}", "/clients", "/crm", "/crm/deals", "/crm/deals/{LODEAL}", "/crm/leads", "/crm/leads/{LOLEAD}", "/crm/repairs", "/crm/returns", "/crm/reviews", "/crm/warranties", "/deliveries", "/deliveries/{LODLV}", "/float", "/invoicing", "/invoicing/get-paid-early", "/invoicing/recurring", "/notifications", "/pos", "/pos/basket", "/pos/betting", "/pos/kitchen", "/pos/payment", "/pos/practice", "/pos/receipt", "/pos/sales", "/pos/shifts", "/pos/tables", "/services", "/stock", "/stock/arrivals/new", "/stock/counts/new", "/stock/import-export", "/stock/labels", "/stock/marketplace", "/stock/marketplace/buy-together", "/stock/moves/new", "/stock/products/new", "/stock/products/{product_id}", "/stock/purchase-orders", "/stock/removals/new", "/stock/suppliers", "/business/devices/driver", "/external/business", "/external/academy", "/external/pos", "/external/pos/sales", "/external/services", "/external/stock/marketplace", "/external/stock/purchase-orders", "/external/stock/products/new", "/external/stock/products/{product_id}", "/external/accounting", "/external/accounting/payroll", "/external/accounting/tax/returns", "/external/invoicing", "/external/invoicing/recurring", "/external/invoicing/get-paid-early", "/external/crm", "/external/crm/reviews", "/external/crm/returns", "/external/crm/warranties", "/external/clients", "/external/analytics", "/external/analytics/sell-through", "/external/chat", "/external/chat/{LOCNV}", "/external/deliveries", "/external/deliveries/{LODLV}", "/external/business/money", "/external/business/pay-links", "/external/business/recovery", "/external/cards", "/external/marketing", "/external/marketing/promotions", "/external/marketing/campaigns", "/external/loyalty", "/external/assistant", "/external/business/automations", "/external/business/automations/history", "/external/business/plans", "/external/business/team", "/external/business/settings", "/external/business/settings/data-sharing", "/external/academy/listings", "/external/academy/listings/new", "/external/academy/listings/{LOLST}", "/external/pos/listings", "/external/pos/listings/new", "/external/pos/listings/{LOLST}", "/external/services/listings", "/external/services/listings/new", "/external/services/listings/{LOLST}", "/external/stock/listings", "/external/stock/listings/new", "/external/stock/listings/{LOLST}", "/external/business/money/payouts", "/external/support", "/tracking", "/tracking/shipments", "/tracking/shipments/new", "/tracking/shipments/{LOSHP}", "/tracking/deliveries", "/tracking/returns", "/tracking/exceptions", "/tracking/pickup-points", "/motion", "/motion/land", "/motion/sea", "/motion/air", "/motion/map", "/motion/places", "/motion/routes", "/motion/drivers", "/motion/trips", "/motion/trips/{LOTRP}", "/motion/zones", "/protection", "/guard", "/guard/assets", "/guard/assets/new", "/guard/assets/{LOAST}", "/protection/alerts", "/protection/incidents", "/protection/incidents/{LOSNT}", "/guard/rentals", "/external/tracking", "/external/tracking/shipments", "/external/tracking/shipments/new", "/external/tracking/shipments/{LOSHP}", "/external/tracking/deliveries", "/external/tracking/returns", "/external/tracking/exceptions", "/external/tracking/pickup-points", "/external/motion", "/external/motion/land", "/external/motion/sea", "/external/motion/air", "/external/motion/map", "/external/motion/places", "/external/motion/routes", "/external/motion/drivers", "/external/motion/trips", "/external/motion/trips/{LOTRP}", "/external/motion/zones", "/external/protection", "/external/guard", "/external/guard/rentals", "/attendance", "/attendance/people", "/attendance/people/new", "/attendance/people/{LOMEM}", "/attendance/check-ins", "/attendance/check-ins/{LOATT}", "/attendance/visitors", "/attendance/visitors/new", "/attendance/visitors/{LOVIS}", "/attendance/checkers", "/attendance/shifts", "/attendance/leave", "/attendance/events", "/attendance/devices", "/attendance/reports", "/attendance/door", "/queue", "/queue/places", "/queue/places/new", "/queue/sections", "/queue/counters", "/queue/tickets", "/queue/tickets/{LOTKT}", "/queue/appointments", "/queue/devices", "/queue/reports", "/queue/reception", "/queue/counter", "/queue/kiosk", "/queue/screen", "/survey", "/survey/surveys", "/survey/surveys/new", "/survey/surveys/{LOSRV}", "/survey/library", "/survey/results", "/survey/results/{LOSRV}", "/survey/tasks", "/survey/panel", "/survey/devices", "/survey/reports", "/survey/kiosk", "/external/attendance", "/external/attendance/events", "/external/attendance/reports", "/external/queue", "/external/queue/appointments", "/external/queue/reports", "/external/survey", "/external/survey/surveys", "/external/survey/surveys/new", "/external/survey/surveys/{LOSRV}", "/external/survey/results", "/external/survey/results/{LOSRV}", "/external/survey/reports", "/external/survey/panel", "/external/queue/public-page", "/business/emulators", "/pos/emulators", "/stock/emulators", "/attendance/emulators", "/queue/emulators", "/survey/emulators", "/external/business/emulators", "/external/pos/emulators", "/exchange", "/external/exchange", "/external/betting", "/voting", "/external/voting", "/hr", "/external/hr", "/project", "/external/project", "/school", "/external/school", "/property", "/external/property", "/files", "/external/files", "/jobs", "/external/jobs", "/booking", "/external/booking", "/business/calendar", "/external/business/calendar", "/business/contacts", "/external/business/contacts", "/business/recycle-bin", "/external/business/recycle-bin", "/business/audit", "/external/business/audit", "/business/settings/consents", "/external/business/settings/consents", "/business/settings/test-copy", "/external/business/settings/test-copy", "/business/settings/suggestions", "/external/business/settings/suggestions", "/business/team-inbox", "/external/business/team-inbox", "/business/urgent-messages", "/external/business/urgent-messages", "/business/message-results", "/external/business/message-results", "/business/settings/forward-by-email", "/external/business/settings/forward-by-email", "/business/settings/message-wording", "/external/business/settings/message-wording", "/cctv", "/gate", "/external/cctv", "/external/gate", "/essential", "/developers", "/external/developers"], "account.lynkomni.com": ["/", "/billing", "/businesses", "/buyers", "/invoices", "/memberships", "/notifications", "/orders", "/orders/{LOORD}", "/payments", "/payslips", "/privacy", "/profile", "/recover", "/security", "/sign-in", "/sign-up", "/start", "/start/{LODOC}", "/storefront", "/support", "/transactions", "/wallet", "/trips", "/collect", "/messages", "/assist", "/attendance", "/tickets", "/answers", "/panel", "/permissions", "/votes", "/documents", "/work", "/school", "/home", "/bets"], "shop.lynkomni.com": ["/{username}", "/{username}/tables/{table}", "/{username}/reviews", "/track/{LODLV}", "/track/{LOORD}", "/explore/{list}", "/{username}/{list}/{LOLST}", "/track/{LOSHP}", "/track/{LOSHP}/custody", "/{username}/queue", "/track/{LOTKT}", "/{username}/surveys/{LOSRV}", "/{username}/surveys/{LOSRV}/verified", "/{username}/certificates/{LODOC}", "/{username}/betting"], "pay.lynkomni.com": ["/r/{LORCP}", "/quotes/{LOQUO}", "/standing/{LOSUB}", "/listings/{LOLST}"], "staff.lynkomni.com": ["/partner-hub", "/partner-hub/connect", "/automations", "/control-center", "/support", "/safety", "/ads-review", "/blog", "/blog/{post}"] };
 const STOREFRONT_PREFIX = "/external";
 const FAMILIES = [["lynkpos", "LynkPOS", ["free", "plus", "pro", "max"], [0, 15, 35, 89]], ["lynkacc", "LynkAcc", ["free", "plus", "pro", "max"], [0, 6, 19, 49]], ["lynkinv", "LynkInv", ["free", "plus", "pro", "max"], [0, 7, 19, 48]], ["lynkcrm", "LynkCRM", ["free", "plus", "pro", "max"], [0, 6, 19, 49]], ["lynkstock", "LynkStock", ["free", "plus", "pro", "max"], [0, 3, 9, 22]], ["lynkrewards", "LynkRewards", ["free", "plus", "pro", "max"], [0, 3, 9, 22]], ["lynkstat", "LynkStat", ["free", "plus", "pro", "max"], [0, 12, 29, 79]], ["lynkgrow", "LynkGrow", ["free", "plus", "pro", "max"], [0, 4, 12, 32]], ["lynkchat", "LynkChat", ["free", "plus", "pro", "max"], [0, 4, 11, 27]], ["lynkassist", "LynkAssist", ["free", "plus", "pro", "max"], [0, 6, 15, 35]], ["lynkvcard", "LynkVCard", ["free", "plus", "pro", "max"], [0, 4, 12, 30]], ["lynkdev", "LynkDev", ["free", "starter", "business", "enterprise"], [0, 500, 2500, 15000]], ["lynkbooking", "LynkBooking", ["free", "plus", "pro", "max"], [0, 1.99, 3.99, 7.99]], ["lynkessential", "LynkEssential", ["free", "plus", "pro", "max"], [0, 2.99, 5.99, 11.99]], ["lynkmotion_land", "LynkMotion Land", ["free", "plus", "pro", "max"], [0, 15, 49, 149]], ["lynkmotion_sea", "LynkMotion Sea", ["free", "plus", "pro", "max"], [0, 19, 69, 199]], ["lynkmotion_air", "LynkMotion Air", ["free", "plus", "pro", "max"], [0, 29, 99, 299]], ["lynktrace", "LynkTrace", ["free", "plus", "pro", "max"], [0, 9, 29, 79]], ["lynkguard", "LynkGuard", ["free", "plus", "pro", "max"], [0, 15, 49, 149]], ["lynksentry", "LynkSentry", ["free", "plus", "pro", "max"], [0, 9, 29, 79]], ["lynkcctv", "LynkCCTV", ["free", "plus", "pro", "max"], [0, 19, 59, 149]], ["lynkgate", "LynkGate", ["free", "plus", "pro", "max"], [0, 29, 89, 249]], ["lynkattend", "LynkAttend", ["free", "plus", "pro", "max"], [0, 49.5, 95, 179]], ["lynkqueue", "LynkQueue", ["free", "plus", "pro", "max"], [0, 55, 115, 249]], ["lynksurvey", "LynkSurvey", ["free", "plus", "pro", "max"], [0, 59, 155, 249]], ["lynkexchange", "LynkExchange", ["free", "plus", "pro", "max"], [0, 9, 29, 79]], ["lynkvote", "LynkVote", ["free", "plus", "pro", "max"], [0, 9, 29, 99]], ["lynkhr", "LynkHR", ["free", "plus", "pro", "max"], [0, 9, 29, 79]], ["lynkproject", "LynkProj", ["free", "plus", "pro", "max"], [0, 5, 15, 39]], ["lynkschool", "LynkSchool", ["free", "plus", "pro", "max"], [0, 19, 55, 139]], ["lynkacademy", "LynkAcademy", ["free", "plus", "pro", "max"], [0, 19, 49, 129]], ["lynkproperty", "LynkProperty", ["free", "plus", "pro", "max"], [0, 9, 29, 79]], ["lynkfiles", "LynkFiles", ["free", "plus", "pro", "max"], [0, 4, 11, 29]], ["lynkjobs", "LynkJobs", ["free", "plus", "pro", "max"], [0, 15, 45, 129]], ["lynkbet", "LynkBet", ["free", "plus", "pro", "max"], [0, 7, 19, 45]], ["lynkops", "LynkOps", ["free", "plus", "pro", "max"], [0, 21, 51, 133]], ["lynksuite", "LynkSuite", ["free", "plus", "pro", "max"], [0, 32, 81, 205]]];
@@ -4776,7 +4842,1127 @@ function knowledgeFor(i18n, lang) {
     return kcache.entries;
 }
 
+// ---- ts/src/idformat.js
+function luhnDigit(p11) {
+    let s = 0;
+    [...p11].reverse().forEach((ch, i) => { let d = Number(ch) * (i % 2 === 0 ? 2 : 1); if (d > 9)
+        d -= 9; s += d; });
+    return String((10 - (s % 10)) % 10);
+}
+function luhnOk(p12) {
+    let s = 0;
+    [...p12].reverse().forEach((ch, i) => { let d = Number(ch) * (i % 2 === 1 ? 2 : 1); if (d > 9)
+        d -= 9; s += d; });
+    return s % 10 === 0;
+}
+const format = (code, p12) => `LO${code}-${p12.slice(0, 4)}-${p12.slice(4, 8)}-${p12.slice(8)}`;
+
+// ---- ts/src/ideas.generated.js
+const IDEAS = {
+    "version": 1,
+    "agreed": "2026-12-17 (owner, FEEDBACK UPDATE, locked: \"Approve all. Lock.\"; project doc claude/lynkomni-feedback-update.md; master blueprint section 115)",
+    "rule": "Every service, sub-service and feature has Suggest an improvement and Rate this service, drawn only by the shared part ts/src/ideasview.ts from this register (engine ts/src/ideaslive.ts). Always optional: every question, rating and form can be skipped, nothing waits for it and nothing asks twice in a row. LynkFeedback is about LynkOmni's own services; a business collecting feedback from its own customers stays in LynkSurvey (catalog/feedback.v1.json).",
+    "id_code": "FBK",
+    "kinds": [
+        "idea",
+        "missing",
+        "hard_to_use",
+        "wording",
+        "accessibility",
+        "plan_price",
+        "my_country",
+        "praise"
+    ],
+    "not_feedback": {
+        "fault": {
+            "goes_to": "support_case",
+            "id_code": "CASE",
+            "why": "a fault opens a support case so it is never lost in the ideas board"
+        },
+        "safety": {
+            "goes_to": "safety_report",
+            "id_code": "RPT",
+            "why": "a safety or abuse matter goes to the safety report"
+        }
+    },
+    "kind_routes": {
+        "my_country": "waitlist",
+        "wording": "translation_feedback"
+    },
+    "places": [
+        "service_menu",
+        "help_card",
+        "account_menu",
+        "assist",
+        "website",
+        "product_page",
+        "qr",
+        "button_phone",
+        "email",
+        "offline"
+    ],
+    "qr_places": [
+        "kiosk",
+        "customer_screen",
+        "shared_staff_device"
+    ],
+    "email": "ideas@lynkomni.com",
+    "website_path": "/feedback",
+    "rating": {
+        "scale": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "words": {
+            "1": "very_poor",
+            "2": "poor",
+            "3": "okay",
+            "4": "good",
+            "5": "excellent"
+        },
+        "follow_up": "what_would_make_it_5",
+        "low": [
+            1,
+            2
+        ],
+        "low_offers": [
+            "talk_to_support",
+            "tell_us_what_went_wrong"
+        ],
+        "one_current_per_person_per_service": true,
+        "seen_by": "lynkomni_staff_only",
+        "staff_place": "staff.lynkomni.com/control-center",
+        "splits": [
+            "country",
+            "plan",
+            "device_kind",
+            "language",
+            "app_version"
+        ],
+        "never_shown_to": [
+            "the_person_s_business",
+            "partners",
+            "advertisers",
+            "other_users",
+            "the_public",
+            "the_website",
+            "marketing"
+        ],
+        "drop_alert_points_bp": 3000,
+        "keep_raw_days": 730
+    },
+    "context": {
+        "added_with_yes": [
+            "service",
+            "screen",
+            "device_kind",
+            "language",
+            "app_version",
+            "plan"
+        ],
+        "never": [
+            "name",
+            "email",
+            "phone",
+            "address",
+            "amounts",
+            "codes",
+            "payment_details"
+        ],
+        "screenshot": {
+            "optional": true,
+            "blur": [
+                "amounts",
+                "names",
+                "codes",
+                "contact_details"
+            ],
+            "never_on": [
+                "payment",
+                "pin",
+                "cash_count",
+                "void",
+                "refund",
+                "signature",
+                "fiscal",
+                "private_chat"
+            ]
+        }
+    },
+    "board": {
+        "statuses": [
+            "under_review",
+            "planned",
+            "in_progress",
+            "done",
+            "not_planned"
+        ],
+        "moves": {
+            "under_review": [
+                "planned",
+                "not_planned"
+            ],
+            "planned": [
+                "in_progress",
+                "not_planned"
+            ],
+            "in_progress": [
+                "done",
+                "planned"
+            ],
+            "done": [],
+            "not_planned": [
+                "under_review"
+            ]
+        },
+        "needs": {
+            "done": "version",
+            "not_planned": "reason"
+        },
+        "every_move_has": "dated_note",
+        "coming_next": [
+            "planned",
+            "in_progress"
+        ],
+        "sorts": [
+            "most_voted",
+            "newest",
+            "recently_done"
+        ],
+        "filters": [
+            "service",
+            "status",
+            "country"
+        ],
+        "public_only_with_yes": true,
+        "shown_as": [
+            "display_name_and_username",
+            "anonymous"
+        ],
+        "moderation_before_public": [
+            "personal_data",
+            "abuse",
+            "advertising"
+        ],
+        "ratings_on_board": false,
+        "similar_min_shared_words": 2,
+        "similar_max": 5
+    },
+    "votes": {
+        "one_per_account_per_idea": true,
+        "equal_for_every_plan": true,
+        "signed_in_only": true,
+        "per_hour_max": 30,
+        "suggestions_per_hour_max": 10,
+        "ratings_per_hour_max": 20,
+        "never_bought": true
+    },
+    "small_questions": {
+        "max_per_month": 1,
+        "first_days_quiet": 14,
+        "after_uses": 10,
+        "never_on": [
+            "payment",
+            "pin",
+            "cash_count",
+            "void",
+            "refund",
+            "signature",
+            "fiscal",
+            "customer_screen",
+            "shared_staff_device"
+        ],
+        "choices": [
+            "not_now",
+            "dont_ask_again"
+        ],
+        "dont_ask_again_everywhere": true,
+        "recommend_yearly": {
+            "scale_max": 10,
+            "counts_in_monthly_limit": true
+        }
+    },
+    "thanks": {
+        "shipped": "thank_you_note_and_plan_credit",
+        "never_cash": true
+    },
+    "organisations": {
+        "admin_sees": "staff_suggestions_only",
+        "admin_never_sees": "ratings",
+        "enterprise_private_ideas": true
+    },
+    "staff": {
+        "roles": [
+            "feedback_lead",
+            "feedback_staff",
+            "owner"
+        ],
+        "reply_target_hours": 72,
+        "min_group": 5,
+        "many_reports": {
+            "window_minutes": 30,
+            "count": 20
+        }
+    },
+    "keeping": {
+        "suggestions": "until_deleted_or_closed_plus_two_years",
+        "closed_keep_days": 730,
+        "ratings_raw_days": 730
+    },
+    "events": {
+        "device": [
+            "SuggestionSent",
+            "ServiceRated"
+        ],
+        "cloud": [
+            "SuggestionStatusChanged",
+            "SuggestionsMerged"
+        ],
+        "never_in_an_event": [
+            "text",
+            "name",
+            "contact",
+            "screenshot"
+        ]
+    },
+    "messages": [
+        "idea_status_changed",
+        "idea_shipped_thanks"
+    ],
+    "automations": [
+        "ideas-status-tell",
+        "ideas-thanks-credit",
+        "ideas-many-reports",
+        "ideas-rating-drop",
+        "ideas-owner-weekly"
+    ],
+    "assist_actions": [
+        "ideas_draft",
+        "ideas_themes"
+    ],
+    "build": {
+        "5": "the shared part, this register and the universal rule, the website page and the ideas board, Suggest an improvement and Rate this service in every service's menu, fair voting, accessibility",
+        "6": "the tracker, help and Was this helpful?, LynkAssist, the message register entries, the small questions, What's new notes",
+        "7": "the person's own suggestions and ratings in the account, the leaving question, early access opt-in",
+        "12": "the staff feedback desk, ratings, support case ratings, the yearly recommend score, many-reports alerts, leader tags, the owner's weekly summary in the Control Center",
+        "13": "QR codes on kiosks, customer screens and shared devices; the button phone menu line",
+        "14": "the apps on every device and emulator"
+    }
+};
+const IDEA_SERVICES = {
+    "academy": {
+        "family": "lynkacademy",
+        "name": "LynkAcademy"
+    },
+    "accounting": {
+        "family": "lynkacc",
+        "name": "LynkAcc"
+    },
+    "analytics": {
+        "family": "lynkstat",
+        "name": "LynkStat"
+    },
+    "assistant": {
+        "family": "lynkassist",
+        "name": "LynkAssist"
+    },
+    "attendance": {
+        "family": "lynkattend",
+        "name": "LynkAttend"
+    },
+    "betting": {
+        "family": "lynkbet",
+        "name": "LynkBet"
+    },
+    "booking": {
+        "family": "lynkbooking",
+        "name": "LynkBooking"
+    },
+    "cards": {
+        "family": "lynkvcard",
+        "name": "LynkVCard"
+    },
+    "cctv": {
+        "family": "lynkcctv",
+        "name": "LynkCCTV"
+    },
+    "chat": {
+        "family": "lynkchat",
+        "name": "LynkChat"
+    },
+    "crm": {
+        "family": "lynkcrm",
+        "name": "LynkCRM"
+    },
+    "developers": {
+        "family": "lynkdev",
+        "name": "LynkDev"
+    },
+    "essential": {
+        "family": "lynkessential",
+        "name": "LynkEssential"
+    },
+    "exchange": {
+        "family": "lynkexchange",
+        "name": "LynkExchange"
+    },
+    "files": {
+        "family": "lynkfiles",
+        "name": "LynkFiles"
+    },
+    "gate": {
+        "family": "lynkgate",
+        "name": "LynkGate"
+    },
+    "guard": {
+        "family": "lynkguard",
+        "name": "LynkGuard"
+    },
+    "hr": {
+        "family": "lynkhr",
+        "name": "LynkHR"
+    },
+    "invoicing": {
+        "family": "lynkinv",
+        "name": "LynkInv"
+    },
+    "jobs": {
+        "family": "lynkjobs",
+        "name": "LynkJobs"
+    },
+    "loyalty": {
+        "family": "lynkrewards",
+        "name": "LynkRewards"
+    },
+    "lynkacademy": {
+        "family": "lynkacademy",
+        "name": "LynkAcademy"
+    },
+    "lynkacc": {
+        "family": "lynkacc",
+        "name": "LynkAcc"
+    },
+    "lynkassist": {
+        "family": "lynkassist",
+        "name": "LynkAssist"
+    },
+    "lynkattend": {
+        "family": "lynkattend",
+        "name": "LynkAttend"
+    },
+    "lynkbet": {
+        "family": "lynkbet",
+        "name": "LynkBet"
+    },
+    "lynkbooking": {
+        "family": "lynkbooking",
+        "name": "LynkBooking"
+    },
+    "lynkcctv": {
+        "family": "lynkcctv",
+        "name": "LynkCCTV"
+    },
+    "lynkchat": {
+        "family": "lynkchat",
+        "name": "LynkChat"
+    },
+    "lynkcrm": {
+        "family": "lynkcrm",
+        "name": "LynkCRM"
+    },
+    "lynkdev": {
+        "family": "lynkdev",
+        "name": "LynkDev"
+    },
+    "lynkessential": {
+        "family": "lynkessential",
+        "name": "LynkEssential"
+    },
+    "lynkexchange": {
+        "family": "lynkexchange",
+        "name": "LynkExchange"
+    },
+    "lynkfiles": {
+        "family": "lynkfiles",
+        "name": "LynkFiles"
+    },
+    "lynkgate": {
+        "family": "lynkgate",
+        "name": "LynkGate"
+    },
+    "lynkgrow": {
+        "family": "lynkgrow",
+        "name": "LynkGrow"
+    },
+    "lynkguard": {
+        "family": "lynkguard",
+        "name": "LynkGuard"
+    },
+    "lynkhr": {
+        "family": "lynkhr",
+        "name": "LynkHR"
+    },
+    "lynkinv": {
+        "family": "lynkinv",
+        "name": "LynkInv"
+    },
+    "lynkjobs": {
+        "family": "lynkjobs",
+        "name": "LynkJobs"
+    },
+    "lynkops": {
+        "family": "lynkops",
+        "name": "LynkOps"
+    },
+    "lynkpos": {
+        "family": "lynkpos",
+        "name": "LynkPOS"
+    },
+    "lynkproject": {
+        "family": "lynkproject",
+        "name": "LynkProj"
+    },
+    "lynkproperty": {
+        "family": "lynkproperty",
+        "name": "LynkProperty"
+    },
+    "lynkqueue": {
+        "family": "lynkqueue",
+        "name": "LynkQueue"
+    },
+    "lynkrewards": {
+        "family": "lynkrewards",
+        "name": "LynkRewards"
+    },
+    "lynkschool": {
+        "family": "lynkschool",
+        "name": "LynkSchool"
+    },
+    "lynksentry": {
+        "family": "lynksentry",
+        "name": "LynkSentry"
+    },
+    "lynkstat": {
+        "family": "lynkstat",
+        "name": "LynkStat"
+    },
+    "lynkstock": {
+        "family": "lynkstock",
+        "name": "LynkStock"
+    },
+    "lynksuite": {
+        "family": "lynksuite",
+        "name": "LynkSuite"
+    },
+    "lynksurvey": {
+        "family": "lynksurvey",
+        "name": "LynkSurvey"
+    },
+    "lynktrace": {
+        "family": "lynktrace",
+        "name": "LynkTrace"
+    },
+    "lynkvcard": {
+        "family": "lynkvcard",
+        "name": "LynkVCard"
+    },
+    "lynkvote": {
+        "family": "lynkvote",
+        "name": "LynkVote"
+    },
+    "marketing": {
+        "family": "lynkgrow",
+        "name": "LynkGrow"
+    },
+    "pos": {
+        "family": "lynkpos",
+        "name": "LynkPOS"
+    },
+    "project": {
+        "family": "lynkproject",
+        "name": "LynkProj"
+    },
+    "property": {
+        "family": "lynkproperty",
+        "name": "LynkProperty"
+    },
+    "protection": {
+        "family": "lynksentry",
+        "name": "LynkSentry"
+    },
+    "queue": {
+        "family": "lynkqueue",
+        "name": "LynkQueue"
+    },
+    "school": {
+        "family": "lynkschool",
+        "name": "LynkSchool"
+    },
+    "stock": {
+        "family": "lynkstock",
+        "name": "LynkStock"
+    },
+    "survey": {
+        "family": "lynksurvey",
+        "name": "LynkSurvey"
+    },
+    "tracking": {
+        "family": "lynktrace",
+        "name": "LynkTrace"
+    },
+    "voting": {
+        "family": "lynkvote",
+        "name": "LynkVote"
+    }
+};
+
+// ---- ts/src/ideaslive.js
+
+
+const IDR = IDEAS;
+const idOk = (value) => ({ ok: true, value });
+const idNo = (error) => ({ ok: false, error });
+const ID_HOUR = 3600000, ID_DAY = 86400000;
+function idFingerprint(text) {
+    let a = 0x811c9dc5, b = 0x01000193 ^ text.length;
+    for (let i = 0; i < text.length; i++) {
+        const c = text.charCodeAt(i);
+        a = Math.imul(a ^ c, 0x01000193) >>> 0;
+        b = Math.imul(b ^ (c + i), 0x01000193) >>> 0;
+    }
+    return (a.toString(16).padStart(8, "0") + b.toString(16).padStart(8, "0"));
+}
+function idWords(text) {
+    return new Set(text.toLocaleLowerCase().normalize("NFC").split(/[^\p{L}\p{N}]+/u).filter((w) => [...w].length >= 3));
+}
+function idRoute(kind) {
+    if (kind === "fault" || kind === "safety")
+        return { goes_to: IDR.not_feedback[kind].goes_to };
+    const r = IDR.kind_routes[kind];
+    return { goes_to: r ? `idea+${r}` : "idea" };
+}
+const idStarWord = (stars) => IDR.rating.words[String(stars)] ?? "";
+const idQuietScreen = (screen) => IDR.small_questions.never_on.includes(screen);
+class LiveIdeas {
+    code;
+    ideas = [];
+    ratings = [];
+    events = [];
+    told = [];
+    credits = [];
+    views = [];
+    staff = new Map();
+    asked = new Map();
+    seq = 0;
+    acts = new Map();
+    constructor(code = "7300") {
+        this.code = code;
+    }
+    newId() {
+        this.seq += 1;
+        const p11 = (this.code + String(this.seq).padStart(7, "0")).slice(0, 11);
+        return format(IDR.id_code, p11 + luhnDigit(p11));
+    }
+    within(person, what, at) {
+        const max = what === "vote" ? IDR.votes.per_hour_max : what === "suggest" ? IDR.votes.suggestions_per_hour_max : IDR.votes.ratings_per_hour_max;
+        const key = `${what}:${person}`, xs = (this.acts.get(key) ?? []).filter((t) => at - t < ID_HOUR);
+        if (xs.length >= max) {
+            this.acts.set(key, xs);
+            return false;
+        }
+        xs.push(at);
+        this.acts.set(key, xs);
+        return true;
+    }
+    get(id) { return this.ideas.find((i) => i.id === id); }
+    live(id) { const i = this.get(id); return i && !i.mergedInto ? i : (i?.mergedInto ? this.get(i.mergedInto) : undefined); }
+    suggest(person, s, at) {
+        if (!person)
+            return idNo("signed_in_only");
+        if (s.kind === "fault" || s.kind === "safety")
+            return idOk(idRoute(s.kind));
+        if (!s.title.trim() && !s.text.trim())
+            return idNo("empty");
+        if (s.screenshotFrom && idQuietScreen(s.screenshotFrom))
+            return idNo("no_screenshot_here");
+        if (!this.within(person, "suggest", at))
+            return idNo("too_many");
+        const context = s.contextYes && s.context ? { ...s.context } : null;
+        const id = this.newId();
+        const idea = { id, kind: s.kind, service: s.service, title: s.title.trim(), text: s.text.trim(), lang: s.lang, author: person, country: s.country,
+            public: !!s.public && !s.private, anonymous: !!s.anonymous, moderated: s.public && !s.private ? "waiting" : "held", status: "under_review",
+            notes: [{ at, status: "under_review", note: "", by: "system" }], votes: new Set([person]), followers: new Set([person]), comments: [],
+            mergedInto: null, createdAt: at, context, org: s.org ?? null, private: !!s.private, screenshot: !!s.screenshotFrom };
+        this.ideas.push(idea);
+        this.events.push({ type: "SuggestionSent", at, ref: id, fingerprint: idFingerprint(idea.title + "\n" + idea.text), device: true });
+        return idOk({ id });
+    }
+    similar(text, service) {
+        const w = idWords(text);
+        return this.board({ service }).map((i) => ({ i, n: [...idWords(i.title + " " + i.text)].filter((x) => w.has(x)).length }))
+            .filter((x) => x.n >= IDR.board.similar_min_shared_words).sort((a, b) => b.n - a.n || b.i.votes.size - a.i.votes.size).slice(0, IDR.board.similar_max).map((x) => x.i);
+    }
+    vote(person, id, at) {
+        if (!person)
+            return idNo("signed_in_only");
+        const i = this.live(id);
+        if (!i || !this.visible(i))
+            return idNo("not_found");
+        if (!this.within(person, "vote", at))
+            return idNo("too_many");
+        const had = i.votes.has(person);
+        if (had)
+            i.votes.delete(person);
+        else {
+            i.votes.add(person);
+            i.followers.add(person);
+        }
+        return idOk({ votes: i.votes.size, voted: !had });
+    }
+    follow(person, id, on = true) {
+        const i = this.live(id);
+        if (!person || !i)
+            return idNo("not_found");
+        if (on)
+            i.followers.add(person);
+        else
+            i.followers.delete(person);
+        return idOk(on);
+    }
+    comment(person, id, text, at) {
+        const i = this.live(id);
+        if (!person)
+            return idNo("signed_in_only");
+        if (!i || !this.visible(i))
+            return idNo("not_found");
+        if (!text.trim())
+            return idNo("empty");
+        i.comments.push({ by: person, text: text.trim(), at });
+        return idOk(undefined);
+    }
+    edit(person, id, title, text) {
+        const i = this.get(id);
+        if (!i || i.author !== person)
+            return idNo("not_yours");
+        if (i.status !== "under_review")
+            return idNo("already_moving");
+        i.title = title.trim();
+        i.text = text.trim();
+        if (i.public)
+            i.moderated = "waiting";
+        return idOk(undefined);
+    }
+    remove(person, id) {
+        const i = this.get(id);
+        if (!i || i.author !== person)
+            return idNo("not_yours");
+        this.ideas = this.ideas.filter((x) => x !== i);
+        return idOk(undefined);
+    }
+    role(staff) { return this.staff.get(staff); }
+    moderate(staff, id, show, at) {
+        if (!this.role(staff))
+            return idNo("staff_only");
+        const i = this.get(id);
+        if (!i)
+            return idNo("not_found");
+        if (!i.public)
+            return idNo("not_public");
+        i.moderated = show ? "shown" : "held";
+        this.views.push({ by: staff, what: `moderate:${id}`, at, allowed: true });
+        return idOk(undefined);
+    }
+    setStatus(staff, id, to, w, at) {
+        if (!this.role(staff))
+            return idNo("staff_only");
+        const i = this.get(id);
+        if (!i || i.mergedInto)
+            return idNo("not_found");
+        if (!IDR.board.moves[i.status].includes(to))
+            return idNo("not_a_move");
+        if (!w.note.trim())
+            return idNo("needs_note");
+        const need = IDR.board.needs[to];
+        if (need === "version" && !w.version?.trim())
+            return idNo("needs_version");
+        if (need === "reason" && !w.reason?.trim())
+            return idNo("needs_reason");
+        const from = i.status;
+        i.status = to;
+        i.notes.push({ at, status: to, note: w.note.trim(), by: staff, version: w.version?.trim(), reason: w.reason?.trim() });
+        this.events.push({ type: "SuggestionStatusChanged", at, ref: id, from, to });
+        const people = new Set([i.author, ...i.votes, ...i.followers]);
+        const told = [...people].filter((p) => !this.staff.has(p)).map((p) => ({ person: p, message: "idea_status_changed", idea: id }));
+        if (to === "done") {
+            told.push({ person: i.author, message: "idea_shipped_thanks", idea: id });
+            this.credits.push({ person: i.author, idea: id });
+        }
+        this.told.push(...told);
+        return idOk(told);
+    }
+    merge(staff, from, into, at) {
+        if (!this.role(staff))
+            return idNo("staff_only");
+        const a = this.get(from), b = this.get(into);
+        if (!a || !b || a === b || a.mergedInto || b.mergedInto)
+            return idNo("not_found");
+        a.votes.forEach((v) => b.votes.add(v));
+        a.followers.forEach((f) => b.followers.add(f));
+        a.mergedInto = into;
+        this.events.push({ type: "SuggestionsMerged", at, ref: into });
+        return idOk({ votes: b.votes.size });
+    }
+    visible(i) { return i.public && !i.private && i.moderated === "shown" && !i.mergedInto; }
+    board(f = {}) {
+        let xs = this.ideas.filter((i) => this.visible(i) && (!f.service || i.service === f.service) && (!f.status || i.status === f.status) && (!f.country || i.country === f.country));
+        if (f.q?.trim()) {
+            const w = idWords(f.q);
+            xs = xs.filter((i) => [...idWords(i.title + " " + i.text)].some((x) => w.has(x)));
+        }
+        const doneAt = (i) => i.notes.filter((n) => n.status === "done").map((n) => n.at).pop() ?? 0;
+        const sort = f.sort ?? "most_voted";
+        return xs.sort((a, b) => sort === "newest" ? b.createdAt - a.createdAt : sort === "recently_done" ? doneAt(b) - doneAt(a) : b.votes.size - a.votes.size || b.createdAt - a.createdAt);
+    }
+    comingNext() { return this.board().filter((i) => IDR.board.coming_next.includes(i.status)); }
+    mine(person) { return { ideas: this.ideas.filter((i) => i.author === person), ratings: this.ratings.filter((r) => r.person === person) }; }
+    orgSuggestions(org) { return this.ideas.filter((i) => i.org === org); }
+    rate(person, service, stars, context, at, follow) {
+        if (!person)
+            return idNo("signed_in_only");
+        if (!Number.isInteger(stars) || !IDR.rating.scale.includes(stars))
+            return idNo("not_a_rating");
+        if (!this.within(person, "rate", at))
+            return idNo("too_many");
+        this.ratings = this.ratings.filter((r) => !(r.person === person && r.service === service));
+        this.ratings.push({ person, service, stars, at, context: { ...context, service } });
+        this.events.push({ type: "ServiceRated", at, ref: service, device: true });
+        let idea = null;
+        if (follow?.text.trim()) {
+            const r = this.suggest(person, { kind: "idea", service, title: follow.text, text: "", lang: follow.lang, country: follow.country }, at);
+            if (r.ok && "id" in r.value)
+                idea = r.value.id;
+        }
+        return idOk({ low: IDR.rating.low.includes(stars) ? IDR.rating.low_offers : [], idea });
+    }
+    ratingSummary(staff, service, at, split) {
+        const allowed = this.staff.has(staff);
+        this.views.push({ by: staff, what: `ratings:${service}${split ? ":" + split : ""}`, at, allowed });
+        if (!allowed)
+            return idNo("staff_only");
+        const rs = this.ratings.filter((r) => r.service === service), min = IDR.staff.min_group;
+        const avg = (xs) => xs.length < min ? null : Math.floor((xs.reduce((s, r) => s + r.stars, 0) * 100 * 2 + xs.length) / (2 * xs.length));
+        const spread = rs.length < min ? null : IDR.rating.scale.map((s) => rs.filter((r) => r.stars === s).length);
+        const groups = [];
+        if (split) {
+            const by = new Map();
+            for (const r of rs) {
+                const k = String(r.context[split] ?? "unknown");
+                by.set(k, [...(by.get(k) ?? []), r]);
+            }
+            for (const [key, xs] of [...by].sort((a, b) => a[0].localeCompare(b[0])))
+                groups.push({ key, count: xs.length < min ? 0 : xs.length, avg100: avg(xs) });
+        }
+        return idOk({ count: rs.length, avg100: avg(rs), spread, groups });
+    }
+    trend(staff, service, weeks, now) {
+        if (!this.staff.has(staff)) {
+            this.views.push({ by: staff, what: `trend:${service}`, at: now, allowed: false });
+            return idNo("staff_only");
+        }
+        this.views.push({ by: staff, what: `trend:${service}`, at: now, allowed: true });
+        const out = [];
+        for (let w = weeks - 1; w >= 0; w--) {
+            const xs = this.ratings.filter((r) => r.service === service && r.at <= now - w * 7 * ID_DAY && r.at > now - (w + 1) * 7 * ID_DAY);
+            out.push(xs.length < IDR.staff.min_group ? null : Math.floor((xs.reduce((s, r) => s + r.stars, 0) * 200 + xs.length) / (2 * xs.length)));
+        }
+        return idOk(out);
+    }
+    mayAsk(person, w) {
+        const q = IDR.small_questions, a = this.asked.get(person);
+        if (!person || a?.never || idQuietScreen(w.screen))
+            return false;
+        if (w.now - w.accountSince < q.first_days_quiet * ID_DAY || w.uses < q.after_uses)
+            return false;
+        return !a || w.now - a.last >= 30 * ID_DAY;
+    }
+    askAnswered(person, choice, at) {
+        const a = this.asked.get(person) ?? { last: 0, never: false, recommendYear: 0 };
+        a.last = at;
+        if (choice === "dont_ask_again")
+            a.never = true;
+        this.asked.set(person, a);
+    }
+    download(person) {
+        const m = this.mine(person);
+        return { suggestions: m.ideas.map((i) => ({ id: i.id, kind: i.kind, service: i.service, title: i.title, text: i.text, status: i.status })), ratings: m.ratings.map((r) => ({ service: r.service, stars: r.stars, at: r.at })) };
+    }
+    leave(person) { this.ratings = this.ratings.filter((r) => r.person !== person); this.ideas = this.ideas.filter((i) => i.author !== person); this.ideas.forEach((i) => { i.votes.delete(person); i.followers.delete(person); }); }
+    keep(now) {
+        const days = IDR.keeping.closed_keep_days * ID_DAY;
+        this.ideas = this.ideas.filter((i) => !((i.status === "done" || i.status === "not_planned") && now - (i.notes[i.notes.length - 1]?.at ?? i.createdAt) > days));
+        this.ratings = this.ratings.filter((r) => now - r.at <= IDR.keeping.ratings_raw_days * ID_DAY);
+    }
+    draftFrom(said, service) {
+        const t = said.trim(), first = t.split(/(?<=[.!?。！？])\s+/u)[0] ?? t;
+        const missing = /\b(missing|lack|need|can't|cannot|no way)\b/i.test(t);
+        return { kind: missing ? "missing" : "idea", service, title: [...first].slice(0, 80).join(""), text: t, suggested: true };
+    }
+}
+
+// ---- ts/src/ideasview.js
+
+
+
+const idEsc = (v) => v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const ID_ERR_WORDS = ["too_many", "signed_in_only", "empty", "no_screenshot_here", "not_found", "not_a_rating"];
+const idErrWord = (code) => (ID_ERR_WORDS.includes(code) ? `fk_${code}` : "fk_not_found");
+const ID_SAMPLES = [
+    { key: "fk_s1", service: "lynkpos", status: "in_progress", votes: 41, country: "RW", kind: "idea" },
+    { key: "fk_s2", service: "lynkinv", status: "planned", votes: 27, country: "KE", kind: "missing" },
+    { key: "fk_s3", service: "lynkchat", status: "done", votes: 63, country: "NG", kind: "hard_to_use" },
+    { key: "fk_s4", service: "lynkacc", status: "under_review", votes: 12, country: "GH", kind: "idea" },
+];
+class IdeasHost {
+    person;
+    context;
+    mode = "";
+    service = "";
+    kind = "idea";
+    title = "";
+    text = "";
+    follow = "";
+    pub = true;
+    anon = false;
+    ctxYes = false;
+    stars = 0;
+    error = "";
+    ref = "";
+    low = false;
+    L = new LiveIdeas();
+    samples = new Map();
+    constructor(person = "you", context = () => ({ service: "" }), en, at = 0) {
+        this.person = person;
+        this.context = context;
+        this.L.staff.set("lynkomni-staff", "feedback_lead");
+        if (en)
+            this.seed(en, at);
+    }
+    seed(en, at) {
+        if (this.L.ideas.length)
+            return;
+        const t = en;
+        ID_SAMPLES.forEach((s, i) => {
+            const r = this.L.suggest(`sample${i}`, { kind: s.kind, service: s.service, title: en(s.key), text: "", lang: "en", country: s.country, public: true }, at - (i + 1) * 86400000);
+            if (!r.ok || !("id" in r.value))
+                return;
+            const id = r.value.id;
+            this.samples.set(id, s.key);
+            this.L.moderate("lynkomni-staff", id, true, at);
+            for (let v = 1; v < s.votes; v++)
+                this.L.get(id).votes.add(`v${i}-${v}`);
+            const path = s.status === "done" ? ["planned", "in_progress", "done"] : s.status === "in_progress" ? ["planned", "in_progress"] : s.status === "planned" ? ["planned"] : [];
+            path.forEach((st, j) => this.L.setStatus("lynkomni-staff", id, st, { note: t("fk_note_sample"), version: st === "done" ? "0.200.0" : undefined }, at - (i + 1) * 86400000 + (j + 1) * 3600000));
+        });
+        this.L.told = [];
+        this.L.credits = [];
+    }
+    open(mode, service) { this.mode = mode; this.service = service; this.error = ""; this.stars = 0; this.low = false; }
+    close() { this.mode = ""; this.error = ""; this.title = ""; this.text = ""; this.follow = ""; this.stars = 0; this.kind = "idea"; }
+    act(a, at) {
+        if (!a.startsWith("fk:"))
+            return false;
+        const [, k = "", v = ""] = a.split(":");
+        switch (k) {
+            case "suggest":
+                this.open("suggest", v || this.context().service);
+                return true;
+            case "rate":
+                this.open("rate", v || this.context().service);
+                return true;
+            case "kind":
+                this.kind = IDEAS.kinds.includes(v) ? v : this.kind;
+                this.error = "";
+                return true;
+            case "wrong":
+                this.mode = "fault";
+                return true;
+            case "public":
+                this.pub = !this.pub;
+                return true;
+            case "anon":
+                this.anon = !this.anon;
+                return true;
+            case "ctx":
+                this.ctxYes = !this.ctxYes;
+                return true;
+            case "star":
+                this.stars = Number(v) || 0;
+                this.error = "";
+                return true;
+            case "skip":
+            case "close":
+            case "notnow":
+                this.close();
+                return true;
+            case "vote": {
+                const r = this.L.vote(this.person, v, at);
+                this.error = r.ok ? "" : idErrWord(r.error);
+                return true;
+            }
+            case "follow": {
+                const i = this.L.get(v);
+                if (i)
+                    this.L.follow(this.person, v, !i.followers.has(this.person));
+                return true;
+            }
+            case "send": {
+                if (!this.title.trim()) {
+                    this.error = "fk_need_title";
+                    return true;
+                }
+                const c = this.context();
+                const r = this.L.suggest(this.person, { kind: this.kind, service: this.service, title: this.title, text: this.text, lang: c.language ?? "en", country: c.country ?? "", public: this.pub, anonymous: this.anon, contextYes: this.ctxYes, context: { ...c, service: this.service } }, at);
+                if (!r.ok) {
+                    this.error = idErrWord(r.error);
+                    return true;
+                }
+                this.ref = "id" in r.value ? r.value.id : "";
+                this.mode = "sent";
+                this.title = "";
+                this.text = "";
+                this.error = "";
+                return true;
+            }
+            case "rated": {
+                if (!this.stars) {
+                    this.error = "fk_need_star";
+                    return true;
+                }
+                const c = this.context();
+                const r = this.L.rate(this.person, this.service, this.stars, { ...c, service: this.service }, at, this.follow.trim() ? { text: this.follow, lang: c.language ?? "en", country: c.country ?? "" } : undefined);
+                if (!r.ok) {
+                    this.error = idErrWord(r.error);
+                    return true;
+                }
+                this.low = r.value.low.length > 0;
+                this.mode = "rated";
+                this.follow = "";
+                this.error = "";
+                return true;
+            }
+        }
+        return true;
+    }
+    input(name, value) {
+        if (name === "fk:title") {
+            this.title = value.slice(0, 120);
+            return true;
+        }
+        if (name === "fk:text") {
+            this.text = value.slice(0, 2000);
+            return true;
+        }
+        if (name === "fk:follow") {
+            this.follow = value.slice(0, 200);
+            return true;
+        }
+        return false;
+    }
+}
+function ideasService(word) {
+    const s = IDEA_SERVICES[word];
+    return s ? { service: s.family, name: s.name } : { service: "lynkomni", name: "LynkOmni" };
+}
+function ideasLinksHtml(t, icon, service, cls = "fk-links") {
+    return `<div class="${cls}"><button type="button" class="fk-link" data-act="fk:suggest:${idEsc(service)}">${icon("ui-bolt")}<span>${idEsc(t("fk_suggest"))}</span></button><button type="button" class="fk-link" data-act="fk:rate:${idEsc(service)}">${icon("ui-chart")}<span>${idEsc(t("fk_rate"))}</span></button></div>`;
+}
+const idField = (id, name, label, hint, value, long = false) => long === "search"
+    ? `<label class="field fk-field" for="${id}"><span>${idEsc(label)}</span><input type="search" id="${id}" data-in="${name}" value="${idEsc(value)}" placeholder="${idEsc(hint)}" autocomplete="off" data-recents></label>`
+    : long
+        ? `<label class="field fk-field" for="${id}"><span>${idEsc(label)}</span><textarea id="${id}" data-in="${name}" rows="3" placeholder="${idEsc(hint)}" data-draft>${idEsc(value)}</textarea></label>`
+        : `<label class="field fk-field" for="${id}"><span>${idEsc(label)}</span><input type="text" id="${id}" data-in="${name}" value="${idEsc(value)}" placeholder="${idEsc(hint)}" autocomplete="off"></label>`;
+const idSwitch = (act, on, label) => `<button type="button" class="fk-switch" role="switch" aria-checked="${on}" data-act="${act}"><span class="fk-sw" aria-hidden="true"></span><span>${idEsc(label)}</span></button>`;
+const idErr = (t, key) => !key ? ""
+    : key === "fk_need_title" || key === "fk_empty" ? noticeHtml(t, { level: "error", text: t(key), field: "fkTitle", fix: { label: t("fk_title"), focus: "fkTitle" }, cls: "fk-notice" })
+        : noticeHtml(t, { level: "warning", text: t(key), cls: "fk-notice" });
+function ideasSheetHtml(H, t, icon, serviceName) {
+    const svc = serviceName(H.service);
+    if (H.mode === "suggest") {
+        const kinds = IDEAS.kinds.map((k) => `<button type="button" class="fk-chip" aria-pressed="${k === H.kind}" data-act="fk:kind:${k}">${idEsc(t(`fk_kind_${k}`))}</button>`).join("");
+        const simHtml = `<div id="fkSim" aria-live="polite">${ideasSimilarHtml(H, t, icon, serviceName)}</div>`;
+        return `<section class="fk-sheet" aria-labelledby="fkT"><h2 id="fkT">${idEsc(t("fk_suggest"))}</h2><p class="fk-for">${idEsc(svc)}</p>
+      <fieldset class="fk-kinds"><legend>${idEsc(t("fk_what"))}</legend>${kinds}</fieldset>
+      <p class="fk-wrong"><button type="button" class="fk-textbtn" data-act="fk:wrong">${icon("ui-warning")}<span>${idEsc(t("fk_wrong"))}</span></button></p>
+      ${idField("fkTitle", "fk:title", t("fk_title"), t("fk_title_hint"), H.title)}${idField("fkText", "fk:text", t("fk_text"), t("fk_text_hint"), H.text, true)}${simHtml}
+      <div class="fk-switches">${idSwitch("fk:public", H.pub, t("fk_public"))}${H.pub ? idSwitch("fk:anon", H.anon, t("fk_anon")) : ""}${idSwitch("fk:ctx", H.ctxYes, t("fk_ctx"))}</div>${idErr(t, H.error)}
+      <div class="fk-actions"><button type="button" class="fk-primary" data-act="fk:send">${idEsc(t("fk_send"))}</button><button type="button" class="fk-secondary" data-act="fk:notnow">${idEsc(t("fk_not_now"))}</button></div></section>`;
+    }
+    if (H.mode === "rate") {
+        const stars = IDEAS.rating.scale.map((s) => `<button type="button" class="fk-star" aria-pressed="${s <= H.stars && H.stars > 0}" data-act="fk:star:${s}" aria-label="${s}, ${idEsc(t(`fk_star_${idStarWord(s)}`))}"><strong aria-hidden="true">${s}</strong><span>${idEsc(t(`fk_star_${idStarWord(s)}`))}</span></button>`).join("");
+        return `<section class="fk-sheet" aria-labelledby="fkT"><h2 id="fkT">${idEsc(t("fk_rate"))}</h2><p class="fk-for">${idEsc(t("fk_rate_q", { service: svc }))}</p>
+      <div class="fk-stars" role="group" aria-label="${idEsc(t("fk_rate"))}">${stars}</div>${H.stars ? `<p class="fk-chosen">${idEsc(t(`fk_star_${idStarWord(H.stars)}`))}</p>` : ""}
+      ${idField("fkFollow", "fk:follow", t("fk_follow"), t("fk_follow_hint"), H.follow)}<p class="fk-note">${icon("ui-lock")}<span>${idEsc(t("fk_private_note"))}</span></p>${idErr(t, H.error)}
+      <div class="fk-actions"><button type="button" class="fk-primary" data-act="fk:rated">${idEsc(t("fk_send"))}</button><button type="button" class="fk-secondary" data-act="fk:skip">${idEsc(t("fk_skip"))}</button></div></section>`;
+    }
+    if (H.mode === "sent")
+        return `<section class="fk-sheet fk-done" aria-labelledby="fkT"><h2 id="fkT">${icon("ui-check")}<span>${idEsc(t("fk_sent"))}</span></h2><p class="fk-ref">${idEsc(t("fk_sent_ref", { ref: H.ref }))}</p><div class="fk-actions"><button type="button" class="fk-primary" data-act="fk:close">${idEsc(t("fk_done"))}</button></div></section>`;
+    if (H.mode === "rated")
+        return `<section class="fk-sheet fk-done" aria-labelledby="fkT"><h2 id="fkT">${icon("ui-check")}<span>${idEsc(t("fk_rated"))}</span></h2>${H.low ? `<p>${idEsc(t("fk_low"))}</p><div class="fk-actions"><button type="button" class="fk-secondary" data-act="support:chat">${idEsc(t("fk_talk"))}</button><button type="button" class="fk-secondary" data-act="fk:suggest:${idEsc(H.service)}">${idEsc(t("fk_tell"))}</button></div>` : ""}<div class="fk-actions"><button type="button" class="fk-primary" data-act="fk:close">${idEsc(t("fk_done"))}</button></div></section>`;
+    if (H.mode === "fault")
+        return `<section class="fk-sheet" aria-labelledby="fkT"><h2 id="fkT">${idEsc(t("fk_wrong"))}</h2><p>${idEsc(t("fk_wrong_note"))}</p><div class="fk-actions"><button type="button" class="fk-primary" data-act="support:case">${idEsc(t("fk_open_case"))}</button><button type="button" class="fk-secondary" data-act="fk:suggest:${idEsc(H.service)}">${idEsc(t("fk_back"))}</button></div></section>`;
+    return "";
+}
+function ideaRow(H, i, t, icon, serviceName, small = false) {
+    const voted = i.votes.has(H.person), following = i.followers.has(H.person), last = i.notes[i.notes.length - 1];
+    const sample = H.samples.has(i.id) ? `<span class="fk-sample">${idEsc(t("fk_sample"))}</span>` : "";
+    const extra = last?.status === "done" && last.version ? `<span>${idEsc(t("fk_note_done", { version: last.version }))}</span>` : last?.status === "not_planned" && last.reason ? `<span>${idEsc(t("fk_reason", { reason: last.reason }))}</span>` : "";
+    return `<li class="fk-idea${small ? " small" : ""}"><button type="button" class="fk-vote" aria-pressed="${voted}" data-act="fk:vote:${idEsc(i.id)}" aria-label="${idEsc(t(voted ? "fk_voted" : "fk_vote"))}, ${idEsc(t("fk_votes", { n: i.votes.size }))}">${icon("ui-plus")}<strong>${i.votes.size}</strong></button>
+    <div class="fk-ideabody"><strong class="fk-ideat">${idEsc(H.samples.has(i.id) ? t(H.samples.get(i.id)) : i.title)}</strong><span class="fk-meta"><span>${idEsc(serviceName(i.service))}</span><span class="fk-status st-${i.status}">${idEsc(t(`fk_status_${i.status}`))}</span>${extra}${sample}</span></div>
+    ${small ? "" : `<button type="button" class="fk-follow" aria-pressed="${following}" data-act="fk:follow:${idEsc(i.id)}">${idEsc(t(following ? "fk_following" : "fk_follow_btn"))}</button>`}</li>`;
+}
+function ideasSimilarHtml(H, t, icon, serviceName) {
+    const sim = H.title.trim().length >= 3 ? H.L.similar(H.title + " " + H.text) : [];
+    return sim.length ? `<section class="fk-similar" aria-labelledby="fkSimT"><h3 id="fkSimT">${idEsc(t("fk_similar"))}</h3><p class="fk-note">${idEsc(t("fk_similar_note"))}</p><ul>${sim.map((i) => ideaRow(H, i, t, icon, serviceName, true)).join("")}</ul></section>` : "";
+}
+function ideasTyped(root, H, name, t, icon, serviceName) {
+    if (name !== "fk:title" && name !== "fk:text")
+        return;
+    const box = root.querySelector("#fkSim");
+    if (box)
+        box.innerHTML = ideasSimilarHtml(H, t, icon, serviceName);
+}
+function ideasListHtml(H, f, t, icon, services) {
+    const name = (s) => services.find((x) => x.id === s)?.name ?? s;
+    const xs = H.L.board({ service: f.service || undefined, status: (f.status || undefined), sort: f.sort, q: f.q });
+    return xs.length ? `<ul class="fk-list">${xs.map((i) => ideaRow(H, i, t, icon, name)).join("")}</ul>`
+        : `<div class="fk-none"><p>${idEsc(t("fk_none"))}</p><button type="button" class="fk-primary" data-act="fk:suggest:${idEsc(f.service)}">${idEsc(t("fk_suggest"))}</button></div>`;
+}
+function ideasBoardTyped(root, H, f, t, icon, services) {
+    const box = root.querySelector("#fkList");
+    if (box)
+        box.innerHTML = ideasListHtml(H, f, t, icon, services);
+}
+function ideasBoardHtml(H, f, t, icon, services, heading = true) {
+    const name = (s) => services.find((x) => x.id === s)?.name ?? s;
+    const next = H.L.comingNext();
+    const opt = (v, label, cur) => `<option value="${idEsc(v)}"${v === cur ? " selected" : ""}>${idEsc(label)}</option>`;
+    const sel = (id, name, label, opts) => `<label class="field fk-field" for="${id}"><span>${idEsc(label)}</span><select id="${id}" data-in="${name}">${opts}</select></label>`;
+    const filters = `<div class="fk-filters">${idField("fkQ", "fk:q", t("fk_search"), t("fk_search_hint"), f.q, "search")}
+    ${sel("fkSvc", "fk:svc", t("fk_service"), opt("", t("fk_filter_all"), f.service) + services.map((s) => opt(s.id, s.name, f.service)).join(""))}
+    ${sel("fkSt", "fk:st", t("fk_status"), opt("", t("fk_filter_all"), f.status) + IDEAS.board.statuses.map((s) => opt(s, t(`fk_status_${s}`), f.status)).join(""))}
+    ${sel("fkSort", "fk:sort", t("fk_sort"), IDEAS.board.sorts.map((s) => opt(s, t(`fk_sort_${s}`), f.sort)).join(""))}</div>`;
+    const list = ideasListHtml(H, f, t, icon, services);
+    const coming = next.length ? `<section class="fk-coming" aria-labelledby="fkNext"><h3 id="fkNext">${idEsc(t("fk_coming"))}</h3><ul class="fk-list">${next.map((i) => ideaRow(H, i, t, icon, name, true)).join("")}</ul></section>` : "";
+    const mine = H.L.mine(H.person).ideas;
+    const mineHtml = mine.length ? `<section class="fk-mine" aria-labelledby="fkMine"><h3 id="fkMine">${idEsc(t("fk_mine"))}</h3><ul class="fk-list">${mine.map((i) => `<li class="fk-idea small"><div class="fk-ideabody"><strong class="fk-ideat">${idEsc(i.title)}</strong><span class="fk-meta"><span>${idEsc(name(i.service))}</span><span class="fk-status st-${i.status}">${idEsc(t(`fk_status_${i.status}`))}</span><code lang="en" dir="ltr">${idEsc(i.id)}</code></span></div></li>`).join("")}</ul></section>` : "";
+    return `<div class="fk-board">${heading ? `<h2>${idEsc(t("fk_board"))}</h2>` : ""}${filters}${idErr(t, H.error)}<div class="fk-cols"><div id="fkList" aria-live="polite">${list}</div><aside>${coming}${mineHtml}</aside></div></div>`;
+}
+
 // ---- ts/src/deviceshell.js
+
 
 
 
@@ -4794,9 +5980,11 @@ class DeviceShell {
     lastOpened = 0;
     whyNid = "";
     ask = "";
+    ideas;
     constructor(h, opts = {}) {
         this.h = h;
         this.firstRun = opts.firstRun ?? true;
+        this.ideas = new IdeasHost("you", () => ({ service: this.ideasFor()?.service ?? "", language: this.h.locale().language }));
         globalThis.__dsh = this; // lets the layout test open each panel in every language
     }
     show(p) { if (p === "first") {
@@ -4808,6 +5996,13 @@ class DeviceShell {
         this.panel = p;
         this.q = p === "search" ? "a" : "";
     } this.note = ""; this.h.redraw(); }
+    ideasFor() {
+        if (this.h.ideas)
+            return this.h.ideas();
+        const sc = this.h.screen(), parts = sc.path.split("/").filter(Boolean);
+        return ideasService(parts[0] === "external" ? (parts[1] ?? "") : (parts[0] ?? sc.id));
+    }
+    ideasLinks() { const f = this.ideasFor(); return f ? ideasLinksHtml(this.h.t, this.h.icon, f.service) : ""; }
     address() { const p = this.h.screen().path; return p.startsWith("/") ? `${APP_HOST}${p}` : p; } // a path on the app, else a whole address
     bar(opts = {}) {
         const { t, icon } = this.h, o = { search: true, help: true, account: true, chip: true, ...opts };
@@ -4832,7 +6027,7 @@ class DeviceShell {
         else if (p === "search")
             body = SH.commandBar(this.q, SH.search([...this.h.entries(), { id: "pictures", kind: "setting", title: t("low_literacy"), act: "dsh:pictures" }, ...nameEntries(t, undefined, "dsh:close")], this.q), t, icon);
         else if (p === "help")
-            body = SH.helpPanel(this.h.screen().title, this.h.articles(this.h.screen().id), t, icon, this.h.knowledge ? this.askPart() : "");
+            body = SH.helpPanel(this.h.screen().title, this.h.articles(this.h.screen().id), t, icon, (this.h.knowledge ? this.askPart() : "") + this.ideasLinks());
         else if (p === "bell" && this.h.lines)
             body = bell(this.h.lines(), { filter: this.filter, lastOpened: this.lastOpened, areas: [] }, t, icon, this.h.clock);
         else if (p === "why" && this.h.lines) {
@@ -4841,7 +6036,10 @@ class DeviceShell {
         }
         else if (p === "account") {
             const a = this.h.account();
-            body = a ? SH.accountMenu(a, t, icon) + this.picturesToggle() : "";
+            body = a ? SH.accountMenu(a, t, icon) + this.picturesToggle() + this.ideasLinks() : "";
+        }
+        else if (p === "ideas") {
+            body = ideasSheetHtml(this.ideas, t, icon, (s) => ideasService(s).name);
         }
         else if (p === "sync")
             body = SH.syncSheet(this.h.sync(), t, icon, this.h.clock);
@@ -4861,6 +6059,13 @@ class DeviceShell {
     rootClass() { return this.pictures ? "lowlit" : ""; }
     act(a, fromStop = false) {
         const [k = "", v = ""] = a.split(/:(.*)/s);
+        if (k === "fk") {
+            this.ideas.act(a, Date.now());
+            this.panel = this.ideas.mode ? "ideas" : "";
+            this.note = "";
+            this.h.redraw();
+            return true;
+        }
         const open = (p) => {
             this.panel = p;
             this.note = "";
@@ -4971,6 +6176,12 @@ class DeviceShell {
         return false;
     }
     input(el) {
+        const fk = el.dataset["in"] ?? "";
+        if (fk.startsWith("fk:")) {
+            const ok = this.ideas.input(fk, el.value);
+            ideasTyped(el.closest(".dsh-panel, [role=dialog]") ?? document, this.ideas, fk, this.h.t, this.h.icon, (s) => ideasService(s).name);
+            return ok;
+        }
         if (el.id === "asIn") {
             this.ask = el.value.slice(0, 120);
             this.h.redraw();

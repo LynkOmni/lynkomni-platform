@@ -187,6 +187,12 @@
    "shown_on": null,
    "lands_in": "admin, reports read automatically",
    "reply": "none"
+  },
+  {
+   "address": "ideas@lynkomni.com",
+   "shown_on": "/feedback",
+   "lands_in": "LynkFeedback suggestion (LOFBK-), the same place as Suggest an improvement",
+   "reply": "the suggestion's progress in the writer's language"
   }
  ],
  "senders": [

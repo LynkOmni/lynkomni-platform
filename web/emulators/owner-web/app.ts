@@ -20,6 +20,7 @@ import type { Entry } from "../../../ts/src/shell.js";
 import { DeviceMode, deviceChoiceHtml } from "../../../ts/src/devicemode.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { firstColumnHtml, launcherGroupsHtml, orderedMenuHtml } from "../../../ts/src/appshell.js";
+import { ideasLinksHtml, ideasService } from "../../../ts/src/ideasview.js";
 import type { BarLook } from "../../../ts/src/appshell.js";
 import { NAV } from "../../../ts/src/navigation.generated.js";
 import type { InvView } from "../../../ts/src/invview.js";
@@ -320,7 +321,8 @@ function sideBar(): string {
   const menu = o ? orderedMenuHtml(NAV, look, { items: OFFICE_PAGES[o].map((p) => ({ id: p.id, slot: p.slot, label: t(`of_page_${p.id}`) })), current: S.office || OFFICE_PAGES[o][0]!.id, act: "office", label: nameOf(o), top: logo })
     : work() ? orderedMenuHtml(NAV, look, { items: WORK_PAGES[work()!].map((p) => ({ id: p.id, slot: p.slot, label: t(`wk_page_${p.id}`) })), current: S.office || WORK_PAGES[work()!][0]!.id, act: "office", label: nameOf(work()!), top: logo })
     : orderedMenuHtml(NAV, look, { items: PAGES.map((p) => ({ id: p, slot: SLOT[p], label: t(LABEL[p]) })), current: S.place ? "" : S.page, act: "go", label: "LynkOmni", top: logo });
-  return first + menu;
+  const svc = o ?? work() ?? (S.place || "");
+  return first + menu.replace(/<\/nav>$/, `${ideasLinksHtml(t, (id) => icon(id), ideasService(svc).service)}</nav>`);   // FEEDBACK UPDATE: every service's menu ends with Suggest an improvement and Rate this service
 }
 /** A service opened from All services: its address and name; its screens on a computer come with its own build section. */
 function placePage(): string {

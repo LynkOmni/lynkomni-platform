@@ -1,0 +1,252 @@
+/** LynkFeedback's engine (FEEDBACK UPDATE, owner 2026-12-17; rules only in catalog/ideas.v1.json through ideas.generated.ts):
+ *  Suggest an improvement and Rate this service for every LynkOmni service, the public ideas board with its statuses and dated
+ *  notes, fair voting, closing the loop, the small polite questions and the staff-only ratings. Text is never in an event (a
+ *  fingerprint only); ratings are seen only by LynkOmni staff, never on the board; groups under the register's min_group are hidden. */
+import { IDEAS } from "./ideas.generated.js";
+import { format, luhnDigit } from "./idformat.js";
+
+const IDR = IDEAS;
+export type IdKind = (typeof IDEAS.kinds)[number];
+export type IdStatus = (typeof IDEAS.board.statuses)[number];
+export type IdStaffRole = (typeof IDEAS.staff.roles)[number];
+export type IdSplit = (typeof IDEAS.rating.splits)[number];
+/** What may come with a suggestion, only with the person's yes; personal data is never in it. */
+export interface IdContext { service: string; screen?: string; device_kind?: string; language?: string; app_version?: string; plan?: string; country?: string }
+export interface IdNote { at: number; status: IdStatus; note: string; by: string; version?: string; reason?: string }
+export interface Idea {
+  id: string; kind: IdKind; service: string; title: string; text: string; lang: string; author: string; country: string;
+  public: boolean; anonymous: boolean; moderated: "waiting" | "shown" | "held"; status: IdStatus; notes: IdNote[];
+  votes: Set<string>; followers: Set<string>; comments: { by: string; text: string; at: number }[];
+  mergedInto: string | null; createdAt: number; context: IdContext | null; org: string | null; private: boolean; screenshot: boolean;
+}
+export interface IdRating { person: string; service: string; stars: number; at: number; context: IdContext }
+export type IdResult<T = undefined> = { ok: true; value: T } | { ok: false; error: string };
+export interface IdEvent { type: string; at: number; ref: string; fingerprint?: string; from?: IdStatus; to?: IdStatus; device?: boolean }
+export interface IdTold { person: string; message: (typeof IDEAS.messages)[number]; idea: string }
+
+const idOk = <T>(value: T): IdResult<T> => ({ ok: true, value });
+const idNo = <T = never>(error: string): IdResult<T> => ({ ok: false, error });
+const ID_HOUR = 3600000, ID_DAY = 86400000;
+/** A small, stable fingerprint of text for the event log (FNV-1a 32 twice); the words themselves never enter an event. */
+export function idFingerprint(text: string): string {
+  let a = 0x811c9dc5, b = 0x01000193 ^ text.length;
+  for (let i = 0; i < text.length; i++) { const c = text.charCodeAt(i); a = Math.imul(a ^ c, 0x01000193) >>> 0; b = Math.imul(b ^ (c + i), 0x01000193) >>> 0; }
+  return (a.toString(16).padStart(8, "0") + b.toString(16).padStart(8, "0"));
+}
+/** The words of a text in any script, lower case, at least three letters: how similar ideas are found while typing. */
+export function idWords(text: string): Set<string> {
+  return new Set(text.toLocaleLowerCase().normalize("NFC").split(/[^\p{L}\p{N}]+/u).filter((w) => [...w].length >= 3));
+}
+/** Where something someone wants to send goes: a fault opens a support case and a safety matter the safety report; never the board. */
+export function idRoute(kind: IdKind | "fault" | "safety"): { goes_to: string } {
+  if (kind === "fault" || kind === "safety") return { goes_to: IDR.not_feedback[kind].goes_to };
+  const r = (IDR.kind_routes as Record<string, string>)[kind];
+  return { goes_to: r ? `idea+${r}` : "idea" };
+}
+/** The words key of a star rating ("very_poor" to "excellent"), never stars alone. */
+export const idStarWord = (stars: number): string => (IDR.rating.words as Record<string, string>)[String(stars)] ?? "";
+/** A screen where nothing is ever asked or captured (payments, PINs, counts and the rest). */
+export const idQuietScreen = (screen: string): boolean => (IDR.small_questions.never_on as readonly string[]).includes(screen);
+
+export class LiveIdeas {
+  ideas: Idea[] = [];
+  ratings: IdRating[] = [];
+  events: IdEvent[] = [];
+  told: IdTold[] = [];
+  credits: { person: string; idea: string }[] = [];
+  views: { by: string; what: string; at: number; allowed: boolean }[] = [];
+  staff = new Map<string, IdStaffRole>();
+  asked = new Map<string, { last: number; never: boolean; recommendYear: number }>();
+  private seq = 0;
+  private acts = new Map<string, number[]>();
+  constructor(readonly code = "7300") {}
+
+  private newId(): string {
+    this.seq += 1;
+    const p11 = (this.code + String(this.seq).padStart(7, "0")).slice(0, 11);
+    return format(IDR.id_code, p11 + luhnDigit(p11));
+  }
+  /** Fair use: limits per hour stop floods; a person over the limit waits, nothing is bought around it. */
+  private within(person: string, what: "vote" | "suggest" | "rate", at: number): boolean {
+    const max = what === "vote" ? IDR.votes.per_hour_max : what === "suggest" ? IDR.votes.suggestions_per_hour_max : IDR.votes.ratings_per_hour_max;
+    const key = `${what}:${person}`, xs = (this.acts.get(key) ?? []).filter((t) => at - t < ID_HOUR);
+    if (xs.length >= max) { this.acts.set(key, xs); return false; }
+    xs.push(at); this.acts.set(key, xs); return true;
+  }
+  get(id: string): Idea | undefined { return this.ideas.find((i) => i.id === id); }
+  private live(id: string): Idea | undefined { const i = this.get(id); return i && !i.mergedInto ? i : (i?.mergedInto ? this.get(i.mergedInto) : undefined); }
+
+  /** Suggest an improvement. Only a signed-in person; context only with their yes and never personal data; a screenshot never from a
+   *  protected screen. A fault or a safety matter is sent where it belongs instead. Public ideas wait for moderation. */
+  suggest(person: string, s: { kind: IdKind | "fault" | "safety"; service: string; title: string; text: string; lang: string; country: string; public?: boolean; anonymous?: boolean; contextYes?: boolean; context?: IdContext; screenshotFrom?: string; org?: string; private?: boolean }, at: number): IdResult<{ id: string } | { goes_to: string }> {
+    if (!person) return idNo("signed_in_only");
+    if (s.kind === "fault" || s.kind === "safety") return idOk(idRoute(s.kind));
+    if (!s.title.trim() && !s.text.trim()) return idNo("empty");
+    if (s.screenshotFrom && idQuietScreen(s.screenshotFrom)) return idNo("no_screenshot_here");
+    if (!this.within(person, "suggest", at)) return idNo("too_many");
+    const context = s.contextYes && s.context ? { ...s.context } : null;
+    const id = this.newId();
+    const idea: Idea = { id, kind: s.kind, service: s.service, title: s.title.trim(), text: s.text.trim(), lang: s.lang, author: person, country: s.country,
+      public: !!s.public && !s.private, anonymous: !!s.anonymous, moderated: s.public && !s.private ? "waiting" : "held", status: "under_review",
+      notes: [{ at, status: "under_review", note: "", by: "system" }], votes: new Set([person]), followers: new Set([person]), comments: [],
+      mergedInto: null, createdAt: at, context, org: s.org ?? null, private: !!s.private, screenshot: !!s.screenshotFrom };
+    this.ideas.push(idea);
+    this.events.push({ type: "SuggestionSent", at, ref: id, fingerprint: idFingerprint(idea.title + "\n" + idea.text), device: true });
+    return idOk({ id });
+  }
+  /** Ideas like the one being typed (shared words, in any language once translated), so a person can add their vote instead of a copy. */
+  similar(text: string, service?: string): Idea[] {
+    const w = idWords(text);
+    return this.board({ service }).map((i) => ({ i, n: [...idWords(i.title + " " + i.text)].filter((x) => w.has(x)).length }))
+      .filter((x) => x.n >= IDR.board.similar_min_shared_words).sort((a, b) => b.n - a.n || b.i.votes.size - a.i.votes.size).slice(0, IDR.board.similar_max).map((x) => x.i);
+  }
+  /** One vote per account for each idea, equal for every plan; voting again takes it back. */
+  vote(person: string, id: string, at: number): IdResult<{ votes: number; voted: boolean }> {
+    if (!person) return idNo("signed_in_only");
+    const i = this.live(id); if (!i || !this.visible(i)) return idNo("not_found");
+    if (!this.within(person, "vote", at)) return idNo("too_many");
+    const had = i.votes.has(person);
+    if (had) i.votes.delete(person); else { i.votes.add(person); i.followers.add(person); }
+    return idOk({ votes: i.votes.size, voted: !had });
+  }
+  follow(person: string, id: string, on = true): IdResult<boolean> {
+    const i = this.live(id); if (!person || !i) return idNo("not_found");
+    if (on) i.followers.add(person); else i.followers.delete(person);
+    return idOk(on);
+  }
+  comment(person: string, id: string, text: string, at: number): IdResult {
+    const i = this.live(id); if (!person) return idNo("signed_in_only"); if (!i || !this.visible(i)) return idNo("not_found");
+    if (!text.trim()) return idNo("empty");
+    i.comments.push({ by: person, text: text.trim(), at }); return idOk(undefined);
+  }
+  /** The author edits or deletes their own suggestion while it is under review; nobody else does. */
+  edit(person: string, id: string, title: string, text: string): IdResult {
+    const i = this.get(id); if (!i || i.author !== person) return idNo("not_yours");
+    if (i.status !== "under_review") return idNo("already_moving");
+    i.title = title.trim(); i.text = text.trim(); if (i.public) i.moderated = "waiting"; return idOk(undefined);
+  }
+  remove(person: string, id: string): IdResult {
+    const i = this.get(id); if (!i || i.author !== person) return idNo("not_yours");
+    this.ideas = this.ideas.filter((x) => x !== i); return idOk(undefined);
+  }
+  private role(staff: string): IdStaffRole | undefined { return this.staff.get(staff); }
+  /** Moderation before anything shows publicly: personal data, abuse and advertising are removed. */
+  moderate(staff: string, id: string, show: boolean, at: number): IdResult {
+    if (!this.role(staff)) return idNo("staff_only");
+    const i = this.get(id); if (!i) return idNo("not_found");
+    if (!i.public) return idNo("not_public");
+    i.moderated = show ? "shown" : "held"; this.views.push({ by: staff, what: `moderate:${id}`, at, allowed: true }); return idOk(undefined);
+  }
+  /** A status move with its dated note; Done needs its version and Not planned its reason. Everyone who suggested, voted or follows is told. */
+  setStatus(staff: string, id: string, to: IdStatus, w: { note: string; version?: string; reason?: string }, at: number): IdResult<IdTold[]> {
+    if (!this.role(staff)) return idNo("staff_only");
+    const i = this.get(id); if (!i || i.mergedInto) return idNo("not_found");
+    if (!(IDR.board.moves[i.status] as readonly string[]).includes(to)) return idNo("not_a_move");
+    if (!w.note.trim()) return idNo("needs_note");
+    const need = (IDR.board.needs as Record<string, string>)[to];
+    if (need === "version" && !w.version?.trim()) return idNo("needs_version");
+    if (need === "reason" && !w.reason?.trim()) return idNo("needs_reason");
+    const from = i.status; i.status = to;
+    i.notes.push({ at, status: to, note: w.note.trim(), by: staff, version: w.version?.trim(), reason: w.reason?.trim() });
+    this.events.push({ type: "SuggestionStatusChanged", at, ref: id, from, to });
+    const people = new Set([i.author, ...i.votes, ...i.followers]);
+    const told: IdTold[] = [...people].filter((p) => !this.staff.has(p)).map((p) => ({ person: p, message: "idea_status_changed" as const, idea: id }));
+    if (to === "done") { told.push({ person: i.author, message: "idea_shipped_thanks", idea: id }); this.credits.push({ person: i.author, idea: id }); }
+    this.told.push(...told); return idOk(told);
+  }
+  /** Copies are merged into one: votes and followers are kept, the copy points to the idea it joined. */
+  merge(staff: string, from: string, into: string, at: number): IdResult<{ votes: number }> {
+    if (!this.role(staff)) return idNo("staff_only");
+    const a = this.get(from), b = this.get(into);
+    if (!a || !b || a === b || a.mergedInto || b.mergedInto) return idNo("not_found");
+    a.votes.forEach((v) => b.votes.add(v)); a.followers.forEach((f) => b.followers.add(f)); a.mergedInto = into;
+    this.events.push({ type: "SuggestionsMerged", at, ref: into });
+    return idOk({ votes: b.votes.size });
+  }
+  private visible(i: Idea): boolean { return i.public && !i.private && i.moderated === "shown" && !i.mergedInto; }
+  /** The public ideas board: only public, moderated ideas; ratings are never on it. */
+  board(f: { service?: string; status?: IdStatus; country?: string; sort?: (typeof IDEAS.board.sorts)[number]; q?: string } = {}): Idea[] {
+    let xs = this.ideas.filter((i) => this.visible(i) && (!f.service || i.service === f.service) && (!f.status || i.status === f.status) && (!f.country || i.country === f.country));
+    if (f.q?.trim()) { const w = idWords(f.q); xs = xs.filter((i) => [...idWords(i.title + " " + i.text)].some((x) => w.has(x))); }
+    const doneAt = (i: Idea): number => i.notes.filter((n) => n.status === "done").map((n) => n.at).pop() ?? 0;
+    const sort = f.sort ?? "most_voted";
+    return xs.sort((a, b) => sort === "newest" ? b.createdAt - a.createdAt : sort === "recently_done" ? doneAt(b) - doneAt(a) : b.votes.size - a.votes.size || b.createdAt - a.createdAt);
+  }
+  comingNext(): Idea[] { return this.board().filter((i) => (IDR.board.coming_next as readonly string[]).includes(i.status)); }
+  /** A person's own suggestions with their progress, and their own ratings: what their account and data download show. */
+  mine(person: string): { ideas: Idea[]; ratings: IdRating[] } { return { ideas: this.ideas.filter((i) => i.author === person), ratings: this.ratings.filter((r) => r.person === person) }; }
+  /** An organisation's admin sees their own staff's suggestions and sends them on as one; never their ratings. */
+  orgSuggestions(org: string): Idea[] { return this.ideas.filter((i) => i.org === org); }
+
+  /** Rate this service: 1 to 5 with words; one current rating per person per service, changeable at any time. A low rating offers help, never pushes it. */
+  rate(person: string, service: string, stars: number, context: IdContext, at: number, follow?: { text: string; lang: string; country: string }): IdResult<{ low: readonly string[]; idea: string | null }> {
+    if (!person) return idNo("signed_in_only");
+    if (!Number.isInteger(stars) || !(IDR.rating.scale as readonly number[]).includes(stars)) return idNo("not_a_rating");
+    if (!this.within(person, "rate", at)) return idNo("too_many");
+    this.ratings = this.ratings.filter((r) => !(r.person === person && r.service === service));
+    this.ratings.push({ person, service, stars, at, context: { ...context, service } });
+    this.events.push({ type: "ServiceRated", at, ref: service, device: true });
+    let idea: string | null = null;
+    if (follow?.text.trim()) { const r = this.suggest(person, { kind: "idea", service, title: follow.text, text: "", lang: follow.lang, country: follow.country }, at); if (r.ok && "id" in r.value) idea = r.value.id; }
+    return idOk({ low: (IDR.rating.low as readonly number[]).includes(stars) ? IDR.rating.low_offers : [], idea });
+  }
+  /** The staff-only view of a service's ratings (Control Center): average in hundredths, how many, the spread of 1 to 5; any group
+   *  under min_group people hidden. Every look is audit-logged, refusals included. */
+  ratingSummary(staff: string, service: string, at: number, split?: IdSplit): IdResult<{ count: number; avg100: number | null; spread: number[] | null; groups: { key: string; count: number; avg100: number | null }[] }> {
+    const allowed = this.staff.has(staff);
+    this.views.push({ by: staff, what: `ratings:${service}${split ? ":" + split : ""}`, at, allowed });
+    if (!allowed) return idNo("staff_only");
+    const rs = this.ratings.filter((r) => r.service === service), min = IDR.staff.min_group;
+    const avg = (xs: IdRating[]): number | null => xs.length < min ? null : Math.floor((xs.reduce((s, r) => s + r.stars, 0) * 100 * 2 + xs.length) / (2 * xs.length));
+    const spread = rs.length < min ? null : IDR.rating.scale.map((s) => rs.filter((r) => r.stars === s).length);
+    const groups: { key: string; count: number; avg100: number | null }[] = [];
+    if (split) {
+      const by = new Map<string, IdRating[]>();
+      for (const r of rs) { const k = String((r.context as unknown as Record<string, string>)[split] ?? "unknown"); by.set(k, [...(by.get(k) ?? []), r]); }
+      for (const [key, xs] of [...by].sort((a, b) => a[0].localeCompare(b[0]))) groups.push({ key, count: xs.length < min ? 0 : xs.length, avg100: avg(xs) });
+    }
+    return idOk({ count: rs.length, avg100: avg(rs), spread, groups });
+  }
+  /** Week-by-week averages for staff, oldest first (hundredths; a week under min_group is null). */
+  trend(staff: string, service: string, weeks: number, now: number): IdResult<(number | null)[]> {
+    if (!this.staff.has(staff)) { this.views.push({ by: staff, what: `trend:${service}`, at: now, allowed: false }); return idNo("staff_only"); }
+    this.views.push({ by: staff, what: `trend:${service}`, at: now, allowed: true });
+    const out: (number | null)[] = [];
+    for (let w = weeks - 1; w >= 0; w--) {
+      const xs = this.ratings.filter((r) => r.service === service && r.at <= now - w * 7 * ID_DAY && r.at > now - (w + 1) * 7 * ID_DAY);
+      out.push(xs.length < IDR.staff.min_group ? null : Math.floor((xs.reduce((s, r) => s + r.stars, 0) * 200 + xs.length) / (2 * xs.length)));
+    }
+    return idOk(out);
+  }
+  /** May a small polite question be asked now? At most one a month across LynkOmni, never in an account's first days, never before
+   *  enough uses, never on a protected, customer or shared staff screen, never after Don't ask me again. */
+  mayAsk(person: string, w: { now: number; accountSince: number; uses: number; screen: string }): boolean {
+    const q = IDR.small_questions, a = this.asked.get(person);
+    if (!person || a?.never || idQuietScreen(w.screen)) return false;
+    if (w.now - w.accountSince < q.first_days_quiet * ID_DAY || w.uses < q.after_uses) return false;
+    return !a || w.now - a.last >= 30 * ID_DAY;
+  }
+  /** Asked once: the answer (or Not now) counts as this month's one question; Don't ask me again is remembered on every device. */
+  askAnswered(person: string, choice: "answered" | (typeof IDEAS.small_questions.choices)[number], at: number): void {
+    const a = this.asked.get(person) ?? { last: 0, never: false, recommendYear: 0 };
+    a.last = at; if (choice === "dont_ask_again") a.never = true; this.asked.set(person, a);
+  }
+  /** The person's data download carries their own suggestions and ratings; closing the account takes them away. */
+  download(person: string): { suggestions: { id: string; kind: IdKind; service: string; title: string; text: string; status: IdStatus }[]; ratings: { service: string; stars: number; at: number }[] } {
+    const m = this.mine(person);
+    return { suggestions: m.ideas.map((i) => ({ id: i.id, kind: i.kind, service: i.service, title: i.title, text: i.text, status: i.status })), ratings: m.ratings.map((r) => ({ service: r.service, stars: r.stars, at: r.at })) };
+  }
+  leave(person: string): void { this.ratings = this.ratings.filter((r) => r.person !== person); this.ideas = this.ideas.filter((i) => i.author !== person); this.ideas.forEach((i) => { i.votes.delete(person); i.followers.delete(person); }); }
+  /** Keeping: closed ideas leave two years after closing; ratings older than two years stay only in the totals already worked out. */
+  keep(now: number): void {
+    const days = IDR.keeping.closed_keep_days * ID_DAY;
+    this.ideas = this.ideas.filter((i) => !((i.status === "done" || i.status === "not_planned") && now - (i.notes[i.notes.length - 1]?.at ?? i.createdAt) > days));
+    this.ratings = this.ratings.filter((r) => now - r.at <= IDR.keeping.ratings_raw_days * ID_DAY);
+  }
+  /** LynkAssist fills in the form from what the person said (I have an idea, Something is missing); the person checks and sends it. */
+  draftFrom(said: string, service: string): { kind: IdKind; service: string; title: string; text: string; suggested: true } {
+    const t = said.trim(), first = t.split(/(?<=[.!?。！？])\s+/u)[0] ?? t;
+    const missing = /\b(missing|lack|need|can't|cannot|no way)\b/i.test(t);
+    return { kind: missing ? "missing" : "idea", service, title: [...first].slice(0, 80).join(""), text: t, suggested: true };
+  }
+}

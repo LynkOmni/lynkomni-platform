@@ -8,7 +8,8 @@
   "/motion",
   "/payments",
   "/legal/cookies",
-  "/blog"
+  "/blog",
+  "/feedback"
  ],
  "built_kinds": [
   "product"

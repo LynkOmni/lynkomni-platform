@@ -1,0 +1,65 @@
+/* LynkFeedback (FEEDBACK UPDATE, owner 2026-12-17): the shared part ts/src/ideasview.ts. Suggest an improvement and Rate this
+   service sit in a sheet the host page already has; the ideas board lives on lynkomni.com/feedback. Tokens only; logical CSS. */
+.fk-links { display: grid; gap: 4px; margin-block: 12px 4px; padding-block-start: 8px; border-block-start: 1px solid var(--border-subtle); }
+.fk-link { display: flex; align-items: center; gap: 8px; min-block-size: 44px; padding: 6px 12px; border: 1px solid transparent; border-radius: var(--radius-control); background: transparent; color: var(--text-primary); font: inherit; text-align: start; cursor: pointer; overflow-wrap: anywhere; }
+.fk-link:hover { background: var(--bg-subtle); }
+.fk-link svg, .fk-textbtn svg, .fk-note svg, .fk-done h2 svg, .fk-vote svg { inline-size: 1.2em; block-size: 1.2em; flex: none; color: var(--brand-ink); }
+.fk-sheet { display: grid; gap: 12px; color: var(--text-primary); }
+.fk-sheet h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.15em; }
+.fk-sheet h3 { margin: 0; font-size: 1em; }
+.fk-for, .fk-ref, .fk-note, .fk-meta, .fk-chosen { margin: 0; color: var(--text-secondary); overflow-wrap: anywhere; }
+.fk-note { display: flex; align-items: center; gap: 6px; }
+.fk-kinds { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.fk-kinds legend { padding: 0; margin-block-end: 6px; font-weight: 600; }
+.fk-chip { min-block-size: 44px; padding: 4px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); background: var(--bg-surface); color: var(--text-primary); font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+.fk-chip[aria-pressed="true"] { border-color: var(--brand-primary); background: var(--brand-primary); color: var(--on-brand); }
+.fk-wrong { margin: 0; }
+.fk-textbtn { display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; padding: 4px 8px; border: 0; background: transparent; color: var(--brand-ink); font: inherit; text-decoration: underline; cursor: pointer; }
+.fk-field { display: grid; gap: 4px; }
+.fk-field > span { font-weight: 600; }
+.fk-field input, .fk-field textarea, .fk-field select { min-block-size: 48px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; inline-size: 100%; box-sizing: border-box; }
+.fk-field textarea { min-block-size: 96px; resize: vertical; }
+.fk-switches { display: grid; gap: 4px; }
+.fk-switch { display: flex; align-items: center; gap: 10px; min-block-size: 44px; padding: 4px 0; border: 0; background: transparent; color: var(--text-primary); font: inherit; text-align: start; cursor: pointer; overflow-wrap: anywhere; }
+.fk-sw { position: relative; flex: none; inline-size: 40px; block-size: 24px; border-radius: var(--radius-pill); background: var(--border-strong); }
+.fk-sw::after { content: ""; position: absolute; inset-block-start: 3px; inset-inline-start: 3px; inline-size: 18px; block-size: 18px; border-radius: var(--radius-pill); background: var(--bg-surface); }
+.fk-switch[aria-checked="true"] .fk-sw { background: var(--brand-primary); }
+.fk-switch[aria-checked="true"] .fk-sw::after { inset-inline-start: 19px; }
+.fk-stars { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5em, 1fr)); gap: 6px; }
+.fk-star { display: grid; justify-items: center; gap: 2px; min-block-size: 64px; padding: 6px 4px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+.fk-star strong { font-size: 1.3em; }
+.fk-star span { font-size: .85em; }
+.fk-star[aria-pressed="true"] { border-color: var(--brand-primary); background: var(--brand-subtle); }
+.fk-notice { margin: 0; }
+.fk-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.fk-primary, .fk-secondary { min-block-size: 44px; min-inline-size: 44px; padding: 6px 18px; border-radius: var(--radius-control); font: inherit; font-weight: 600; cursor: pointer; overflow-wrap: anywhere; }
+.fk-primary { border: 1px solid var(--brand-primary); background: var(--brand-primary); color: var(--on-brand); }
+.fk-secondary { border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); }
+.fk-link:focus-visible, .fk-chip:focus-visible, .fk-star:focus-visible, .fk-primary:focus-visible, .fk-secondary:focus-visible, .fk-switch:focus-visible, .fk-textbtn:focus-visible, .fk-vote:focus-visible, .fk-follow:focus-visible { outline: 2px solid var(--focus-ring, var(--brand-ink)); outline-offset: 2px; }
+.fk-similar { display: grid; gap: 6px; padding: 12px; border-radius: var(--radius-card); background: var(--bg-subtle); }
+.fk-similar ul, .fk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.fk-idea { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); }
+.fk-idea.small { grid-template-columns: auto 1fr; padding: 8px 10px; }
+.fk-similar .fk-idea.small, .fk-mine .fk-idea.small { grid-template-columns: auto 1fr; }
+.fk-mine .fk-idea.small { grid-template-columns: 1fr; }
+.fk-vote { display: grid; justify-items: center; min-block-size: 48px; min-inline-size: 48px; padding: 4px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; cursor: pointer; }
+.fk-vote[aria-pressed="true"] { border-color: var(--brand-primary); background: var(--brand-subtle); }
+.fk-ideabody { display: grid; gap: 4px; min-inline-size: 0; }
+.fk-ideat { overflow-wrap: anywhere; }
+.fk-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .9em; }
+.fk-status { padding: 0 8px; border-radius: var(--radius-pill); background: var(--bg-subtle); color: var(--text-primary); }
+.fk-status.st-done { background: var(--brand-subtle); }
+.fk-sample { color: var(--text-secondary); font-style: italic; }
+.fk-follow { min-block-size: 44px; padding: 4px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; cursor: pointer; }
+.fk-follow[aria-pressed="true"] { border-color: var(--brand-primary); }
+.fk-board { display: grid; gap: 16px; container-type: inline-size; }
+.fk-board h2 { margin: 0; }
+.fk-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(12em, 1fr)); gap: 12px; align-items: end; }
+.fk-cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(16em, 1fr); gap: 24px; align-items: start; }
+.fk-cols aside { display: grid; gap: 16px; }
+.fk-none { margin: 0; color: var(--text-secondary); }
+@container (max-width: 760px) { .fk-cols { grid-template-columns: 1fr; } }
+@container (max-width: 420px) { .fk-idea { grid-template-columns: auto 1fr; } .fk-idea .fk-follow { grid-column: 1 / -1; justify-self: start; } }
+.fk-none { display: grid; justify-items: center; gap: 12px; padding: 24px; text-align: center; color: var(--text-primary); }
+.fk-none p { margin: 0; }
+.fk-sheetwrap { max-inline-size: 44rem; margin-inline: auto; padding: 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); }

@@ -1857,6 +1857,42 @@
    "status": "built",
    "note": "LynkBlog desk: explains why a check refused the post and how to fix it (bloglive checks); never changes the post",
    "offline": "device"
+  },
+  {
+   "id": "ideas_draft",
+   "area": "feedback",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 20
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 5,
+   "status": "built",
+   "note": "I have an idea or Something is missing: LynkAssist fills in the Suggest an improvement form for the person to check and send (ideaslive draftFrom); it never sends it by itself",
+   "offline": "device"
+  },
+  {
+   "id": "ideas_themes",
+   "area": "feedback",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "staff"
+   ],
+   "limits": {
+    "per_day": 50
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 12,
+   "status": "planned",
+   "note": "Feedback desk: groups ideas into themes and drafts summaries for staff (ideaslive themes); a person decides",
+   "offline": "never"
   }
  ],
  "offline_rule": "Offline layer 2 (MASTER UPDATE 1.11; build section 3): every action says what it does without a network. device: changes only this device, done at once and recorded, synced later. queue: the person confirms now, it is sealed on the device and shown as queued, carried out when the network returns, then verified and told; never shown as done before that, and it expires if the device stays offline too long. cloud_check: needs the cloud's fresh identity check, so it waits. never: needs a provider, a partner or a person, so it is not offered offline (LynkAssist prepares the case to send later; the one exception, a card freeze, is queued and shown frozen only when the issuer confirms).",

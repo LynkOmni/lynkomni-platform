@@ -3511,6 +3511,28 @@
    ],
    "section": 5,
    "what": "The public page about getting paid on LynkOmni (/payments): how payments work through licensed partners, shown as Coming to your country soon. until a partner is signed"
+  },
+  {
+   "id": "suggest_improvement",
+   "kind": "feature",
+   "what": "Suggest an improvement: an idea, something missing, hard to use, a better wording, accessibility, plans and prices, bring this to my country, or praise, for every LynkOmni service (LOFBK-)",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 5
+  },
+  {
+   "id": "rate_service",
+   "kind": "feature",
+   "what": "Rate this service: 1 to 5 with words, skippable, seen only by LynkOmni staff",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 5
   }
  ]
 }
