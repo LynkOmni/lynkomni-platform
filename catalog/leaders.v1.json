@@ -2704,52 +2704,66 @@
     {
      "id": "branches",
      "leader": "Decision elements with several outcomes and their own paths",
-     "lynkomni": "Conditions gate a run today; several outcomes with their own paths are to build",
-     "built": false,
-     "where": null,
-     "build_in": "step 11"
+     "lynkomni": "Decisions send a run down the first matching of up to ten named paths or the otherwise path; paths only jump forward, so a version never loops inside itself, and simulations and saved tests report each path taken",
+     "built": true,
+     "where": "ts/src/flowlive.ts branch, end, fwChoose; ts/src/flowview.ts pathsHtml (v0.211.0)"
     },
     {
      "id": "schedules",
      "leader": "Scheduled flows and scheduled paths",
-     "lynkomni": "Waits run on the clock today; flows started by a schedule are to build",
-     "built": false,
-     "where": null,
-     "build_in": "step 11"
+     "lynkomni": "Daily, weekly and monthly schedules start once per due time in the business's own time, only after publishing, never twice and never making up a time missed while paused; the time is part of the published, frozen version",
+     "built": true,
+     "where": "ts/src/flowlive.ts fwSlots, runSchedules; catalog/flows.v1.json schedule; ts/src/flowview.ts scheduleForm (v0.211.0)"
     },
     {
      "id": "subflows",
      "leader": "Subflows called from other flows",
-     "lynkomni": "Automations call each other by signal today; reusable sub-automations with inputs are to build",
-     "built": false,
-     "where": null,
-     "build_in": "step 11"
+     "lynkomni": "Reusable sub-automations declare their inputs; callers give every input, the sub-automation acts as the caller's person (never past their rights), the caller waits through its waits and retries and stops if it stops; circles and unpublished callees are refused before approval",
+     "built": true,
+     "where": "ts/src/flowlive.ts call, callProblem, callsBack, wakeParents; catalog/flows.v1.json triggers.subflow (v0.211.0)"
     },
     {
      "id": "saved_tests",
      "leader": "Test Mode saves debug runs as repeatable tests with expected results and coverage",
-     "lynkomni": "Simulation on past events today; saved scenarios with expected results and coverage are to build",
-     "built": false,
-     "where": null,
-     "build_in": "step 11"
+     "lynkomni": "Saved tests (one event and its expected end, paths and actions) run with nothing written, show what passed and the steps and decision paths reached; while tests exist a version is approved only when all pass on its current fingerprint",
+     "built": true,
+     "where": "ts/src/flowlive.ts saveTest, runTests, submit; ts/src/flowview.ts fw_tests (v0.211.0)"
     },
     {
      "id": "any_record",
      "leader": "Triggers on any object's create, update or delete",
-     "lynkomni": "Six business triggers today; a trigger on any registered record change is to build",
-     "built": false,
-     "where": null,
-     "build_in": "step 11"
+     "lynkomni": "A trigger on any record kind of the data dictionary for created, updated or deleted, optionally only when named fields changed; the owning service reports the change",
+     "built": true,
+     "where": "ts/src/flowlive.ts matches; catalog/flows.v1.json record_changes, record codes from catalog/data-dictionary.v1.json (v0.211.0)"
     }
    ],
    "tasks_target": 20,
    "johnny_tasks": [
-    "FLW-01"
+    "FLW-01",
+    "FLW-02",
+    "FLW-03",
+    "FLW-04",
+    "FLW-05",
+    "FLW-06",
+    "FLW-07",
+    "FLW-08",
+    "FLW-09",
+    "FLW-10",
+    "FLW-11",
+    "FLW-12",
+    "FLW-13",
+    "FLW-14",
+    "FLW-15",
+    "FLW-16",
+    "FLW-17",
+    "FLW-18",
+    "FLW-19",
+    "FLW-20"
    ],
-   "status": "building",
+   "status": "passed",
    "compared": "2026-12-17",
-   "standalone": "ts/test/johnny_flw01.test.ts: the first three tests use LynkFlow's engine alone (records in memory)",
-   "joined": "ts/test/johnny_flw01.test.ts: the fourth test joins LynkCRM's records and LynkAcc's books",
+   "standalone": "ts/test/johnny_flw01.test.ts and ts/test/johnny_flw_more.test.ts: FLW-02 to FLW-18 and FLW-20 use LynkFlow's engine alone (records in memory)",
+   "joined": "ts/test/johnny_flw01.test.ts (fourth test) and ts/test/johnny_flw_more.test.ts FLW-19 join LynkCRM's records and LynkAcc's books",
    "tasks_in": "step 11"
   },
   {

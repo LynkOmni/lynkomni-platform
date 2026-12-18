@@ -50,23 +50,39 @@ class FlowsRegister(unittest.TestCase):
 
     def test_engine_stands_alone(self):
         self.assertEqual(imports("flowlive.ts"), {"flows.generated", "enterprise.generated", "sha256"})
-        self.assertEqual(imports("flowview.ts") - {"flows.generated", "flowlive", "errorbox"}, set())
+        self.assertEqual(imports("flowview.ts") - {"flows.generated", "flowlive", "errorbox", "datagrid", "codefield"}, set())
 
     def test_every_word_exists(self):
         text = open(os.path.join(SRC, "flowview.ts"), encoding="utf-8").read()
         used = set(re.findall(r'"((?:fw|of|acl|sd)_[a-z0-9_]+)"', text))
-        pages = {"fw_flows", "fw_builder", "fw_runs", "fw_dead", "fw_log"}
+        pages = {"fw_flows", "fw_builder", "fw_runs", "fw_tests", "fw_dead", "fw_log"}
         self.assertEqual(sorted(k for k in used if k not in OFFICE and k not in pages), [])
         why = re.search(r"const FW_WHY = new Set\(\[([^\]]*)\]", text).group(1)
         for prefix, values in (("fw_role_", REG["roles"]), ("fw_state_", REG["states"]), ("fw_trigger_", REG["triggers"]), ("fw_step_", REG["steps"]),
                                ("fw_op_", REG["operators"]), ("fw_log_", REG["audit"]), ("fw_stop_", REG["stop_reasons"]), ("fw_out_", REG["outcomes"]),
                                ("fw_run_", ["running", "waiting", "held", "retrying", "done", "stopped", "dead"]), ("fw_dead_", ["open", "retried", "discarded"]),
-                               ("fw_why_", re.findall(r'"([a-z_]+)"', why))):
+                               ("fw_why_", re.findall(r'"([a-z_]+)"', why)), ("fw_often_", REG["schedule"]["every"]),
+                               ("fw_change_", REG["record_changes"]["changes"]), ("fw_end_", REG["tests"]["ends"]), ("fw_wd_", [str(d) for d in range(1, 8)])):
             for v in values:
                 self.assertIn(prefix + v, OFFICE)
         for p in (*sorted(pages), "crm_flows"):
             self.assertIn("of_page_" + p, OFFICE)
             self.assertIn("fw_rule_" + p, OFFICE)
+
+
+class FlowsCatchUp(unittest.TestCase):
+    """Catch-up 3 (FLW-02 to FLW-20): decisions, schedules, sub-automations, saved tests and record changes are written down."""
+    def test_new_parts_are_registered(self):
+        self.assertTrue({"schedule", "subflow", "record_changed"} <= set(REG["triggers"]))
+        self.assertTrue({"branch", "end", "call"} <= set(REG["steps"]))
+        self.assertEqual(REG["schedule"]["every"], ["day", "week", "month"])
+        self.assertLessEqual(REG["schedule"]["month_days_max"], 28)
+        for phrase in ("only ever jump forward", "never made up", "runs as the person of the automation that calls it", "every test passes"):
+            self.assertIn(phrase, REG["rule"])
+
+    def test_record_kinds_come_from_the_data_dictionary(self):
+        dd = json.load(open(os.path.join(ROOT, "catalog", "data-dictionary.v1.json"), encoding="utf-8"))
+        self.assertEqual(flows_register.record_codes(), sorted(x["code"] for x in dd["records"]))
 
 
 if __name__ == "__main__":

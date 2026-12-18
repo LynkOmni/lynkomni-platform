@@ -21,7 +21,8 @@ export function readerDigits(text: string, lang?: string): string {
 export function hintFor(kind: HintKind, t: (k: string) => string, lang?: string, example?: string): string {
   if (kind === "country") return example ?? "";
   const f = FORMAT_HINTS[kind];
-  if (f !== undefined) return kind === "email" || kind === "username" || kind === "colour" || kind === "domain" ? f : readerDigits(f, lang);   // a colour code is written the same everywhere
+  // a column or field may give its own example of the same format (a real amount, a real count); it is shown the same way
+  if (f !== undefined) { const v = example || f; return kind === "email" || kind === "username" || kind === "colour" || kind === "domain" ? v : readerDigits(v, lang); }   // a colour code is written the same everywhere
   return t(`hint_${kind}`);   // screens write word hints as literal keys (t("hint_name")) so a page carries only the words it uses
 }
 /** A hint attribute pair for a field; empty for sensitive fields. The visible label (or aria-label) is never replaced. */

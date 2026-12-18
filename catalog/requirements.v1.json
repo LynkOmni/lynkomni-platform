@@ -2900,6 +2900,253 @@
    "report": "ts/test/johnny_flw01.test.ts; project doc claude/lynkomni-flw01-test.md"
   },
   {
+   "id": "FLW-02",
+   "title": "Decisions that route won deals",
+   "does": "A won deal goes down exactly one of several paths (large, medium, otherwise) by its amount, the first matching path winning and the boundary included; the simulation reports how many deals took each path",
+   "products": [
+    "lynkflow"
+   ],
+   "passes": "Each deal takes one path only and never falls through into another; the simulation's path counts match the live runs",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_flw_more.test.ts; project doc claude/lynkomni-lynkflow-tasks.md"
+  },
+  {
+   "id": "FLW-03",
+   "title": "Decisions checked before saving",
+   "does": "Paths that jump backwards or past the end, two paths with one name, a path named otherwise, more than ten paths or a missing otherwise are refused; a path may jump to the end",
+   "products": [
+    "lynkflow"
+   ],
+   "passes": "No decision can make a run go round in a circle inside one version",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_flw_more.test.ts; project doc claude/lynkomni-lynkflow-tasks.md"
+  },
+  {
+   "id": "FLW-04",
+   "title": "A daily schedule",
+   "does": "A daily cash-position automation starts once at each 08:00 since it was published, never twice for one time, and cannot be started from outside",
+   "products": [
+    "lynkflow"
+   ],
+   "passes": "Exactly one run per due time",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_flw_more.test.ts; project doc claude/lynkomni-lynkflow-tasks.md"
+  },
+  {
+   "id": "FLW-05",
+   "title": "Weekly and monthly schedules",
+   "does": "A Friday pipeline review and a month-start checklist follow the calendar from the epoch Monday; days 29 to 31, day 0, a weekday 8 and an hourly schedule are refused",
+   "products": [
+    "lynkflow"
+   ],
+   "passes": "Due times match the calendar worked by hand",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_flw_more.test.ts; project doc claude/lynkomni-lynkflow-tasks.md"
+  },
+  {
+   "id": "FLW-06",
+   "title": "Times missed are never made up",
+   "does": "Times before publishing and while paused are skipped; after resuming, only later times run",
+   "products": [
+    "lynkflow"
+   ],
+   "passes": "No run for a time that fell before publishing or during a pause",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_flw_more.test.ts; project doc claude/lynkomni-lynkflow-tasks.md"
+  },
+  {
+   "id": "FLW-07",
+   "title": "A scheduled run over many records",
+   "does": "A monthly statement run over 150 customers waits for a manager, who releases it; 150 statements go once",
+   "products": [
+    "lynkflow"
+   ],
+   "passes": "Fan-out waits for an owner or manager; nothing is sent twice",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_flw_more.test.ts; project doc claude/lynkomni-lynkflow-tasks.md"
+  },
+  {
+   "id": "FLW-08",
+   "title": "A trigger on any record change",
+   "does": "An automation on invoices whose due date changed runs for those updates only, not for other fields, other changes or other record kinds",
+   "products": [
+    "lynkflow"
+   ],
+   "passes": "Only the named record kind, change and fields start a run",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_flw_more.test.ts; project doc claude/lynkomni-lynkflow-tasks.md"
+  },
+  {
+   "id": "FLW-09",
+   "title": "Record kinds from the data dictionary",
+   "does": "Unknown record kinds, fields named for a create and unknown changes are refused; created and deleted automations never cross; a repeated event runs once",
+   "products": [
+    "lynkflow"
+   ],
+   "passes": "Record kinds come only from the data dictionary",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_flw_more.test.ts; project doc claude/lynkomni-lynkflow-tasks.md"
+  },
+  {
+   "id": "FLW-10",
+   "title": "A sub-automation with inputs",
+   "does": "Two won deals call a finance sub-automation with the amount and a reason; it acts as the caller's person, and the caller goes on afterwards",
+   "products": [
+    "lynkflow"
+   ],
+   "passes": "The sub-automation acts as the caller's person, never as its own builder",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_flw_more.test.ts; project doc claude/lynkomni-lynkflow-tasks.md"
+  },
+  {
+   "id": "FLW-11",
+   "title": "Calls are checked",
+   "does": "Missing or extra inputs, calls to a plain automation or another business's, calls to itself or through another back to itself, and calls to a sub-automation never published are refused",
+   "products": [
+    "lynkflow"
+   ],
+   "passes": "No circle and no call to an unpublished sub-automation",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_flw_more.test.ts; project doc claude/lynkomni-lynkflow-tasks.md"
+  },
+  {
+   "id": "FLW-12",
+   "title": "Never past the caller's rights",
+   "does": "A sub-automation that drafts a journal, called by a flow running as a staff member, is refused for rights; when the dead letter is discarded the caller stops; called as a manager it writes one draft",
+   "products": [
+    "lynkflow"
+   ],
+   "passes": "A call never goes past the caller's rights; the caller stops when the sub-automation is given up",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_flw_more.test.ts; project doc claude/lynkomni-lynkflow-tasks.md"
+  },
+  {
+   "id": "FLW-13",
+   "title": "The caller waits",
+   "does": "A caller waits through its sub-automation's two-day wait and a passing failure retried after one minute, then does its own next step; every step is done once",
+   "products": [
+    "lynkflow"
+   ],
+   "passes": "The caller resumes only when the sub-automation finishes; three door calls, one message, one task",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_flw_more.test.ts; project doc claude/lynkomni-lynkflow-tasks.md"
+  },
+  {
+   "id": "FLW-14",
+   "title": "Saved tests gate approval",
+   "does": "Three tests are saved from the version as it stands; a changed threshold makes one fail; the version is not sent for approval until the tests run on it and all pass",
+   "products": [
+    "lynkflow"
+   ],
+   "passes": "A version with saved tests is approved only when every test passes on its current fingerprint",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_flw_more.test.ts; project doc claude/lynkomni-lynkflow-tasks.md"
+  },
+  {
+   "id": "FLW-15",
+   "title": "Tests write nothing",
+   "does": "Tests run with no records written and no messages sent; staff and auditors cannot save tests, an auditor can run them; a wrong expectation fails; at most 50 tests a flow",
+   "products": [
+    "lynkflow"
+   ],
+   "passes": "Tests write and send nothing; the limit holds",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_flw_more.test.ts; project doc claude/lynkomni-lynkflow-tasks.md"
+  },
+  {
+   "id": "FLW-16",
+   "title": "Coverage",
+   "does": "One test reaches 3 of 6 steps and 1 of 3 decision paths; a second reaches 4 of 6 and 2 of 3",
+   "products": [
+    "lynkflow"
+   ],
+   "passes": "Coverage counts the steps and paths the saved tests reach",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_flw_more.test.ts; project doc claude/lynkomni-lynkflow-tasks.md"
+  },
+  {
+   "id": "FLW-17",
+   "title": "A schedule's time is part of the version",
+   "does": "Changing the time makes a new version with a new fingerprint; the published time cannot be changed; the old version keeps its times until the new one is published",
+   "products": [
+    "lynkflow"
+   ],
+   "passes": "Published versions never change, their schedule included",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_flw_more.test.ts; project doc claude/lynkomni-lynkflow-tasks.md"
+  },
+  {
+   "id": "FLW-18",
+   "title": "Depth limit through sub-automations",
+   "does": "A chain of four calls stops at the depth limit; the deepest caller says depth and every caller above says its sub-automation stopped; the simulation shows 3 calls and 1 stop",
+   "products": [
+    "lynkflow"
+   ],
+   "passes": "A runaway chain is stopped and every run says why",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_flw_more.test.ts; project doc claude/lynkomni-lynkflow-tasks.md"
+  },
+  {
+   "id": "FLW-19",
+   "title": "Joined with LynkCRM and LynkAcc",
+   "does": "A customer's title change drives a decision and a welcome-pack sub-automation through LynkCRM with consent checked; a monthly accrual writes one LynkAcc draft per month for a person to approve",
+   "products": [
+    "lynkflow"
+   ],
+   "passes": "Messages only with consent; LynkCRM changes on the timeline as the person; one accrual draft per month",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_flw_more.test.ts; project doc claude/lynkomni-lynkflow-tasks.md"
+  },
+  {
+   "id": "FLW-20",
+   "title": "Pressure: retries and the daily limit",
+   "does": "A record-change automation retries a busy message service on the 1 and 5 minute waits and sends once; a repeated change starts nothing; the third run of the day is stopped by the limit",
+   "products": [
+    "lynkflow"
+   ],
+   "passes": "Nothing is done twice; the daily limit holds",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_flw_more.test.ts; project doc claude/lynkomni-lynkflow-tasks.md"
+  },
+  {
    "id": "ERP-11",
    "title": "Bank reconciliation at scale",
    "does": "Six bank accounts in four currencies: MT940, CAMT.053, OFX, QIF, XLSX and CSV statements with a duplicate file, a file with a bad row, a reversal, many-to-one, one-to-many, partial and tolerance matches, a locked month reopened with authority",

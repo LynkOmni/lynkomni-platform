@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-K5b/nGveiIiJSBaO/dWbhp1fiWB3YtiQOUi/GZi0vTk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-w7HtHeThpzGP9NWeu3s4sJjlg5J2/tysFfZMzb5S2R0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -1302,6 +1302,8 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .fw-chain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .fw-chain .fw-arrow { text-align: center; color: var(--text-secondary); line-height: 1; }
 .fw-card p { margin: 0; }
+.fw-paths { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; color: var(--text-secondary); font-size: 0.92em; }
+.fw-paths li { padding-inline-start: 12px; border-inline-start: 2px solid var(--border-subtle); }
 /* LynkGrow's landing page preview (ts/src/growthview.ts): consent boxes, each on its own line, never ticked to start */
 .gw-ticks { display: flex; flex-direction: column; gap: 4px; margin-block: 8px; }
 .gw-tick { display: flex; align-items: flex-start; gap: 8px; min-block-size: 44px; padding-block: 10px; cursor: pointer; }
@@ -2213,8 +2215,10 @@ function hintFor(kind, t, lang, example) {
     if (kind === "country")
         return example ?? "";
     const f = FORMAT_HINTS[kind];
-    if (f !== undefined)
-        return kind === "email" || kind === "username" || kind === "colour" || kind === "domain" ? f : readerDigits(f, lang); // a colour code is written the same everywhere
+    if (f !== undefined) {
+        const v = example || f;
+        return kind === "email" || kind === "username" || kind === "colour" || kind === "domain" ? v : readerDigits(v, lang);
+    } // a colour code is written the same everywhere
     return t(`hint_${kind}`); // screens write word hints as literal keys (t("hint_name")) so a page carries only the words it uses
 }
 function hintAttr(kind, t, lang, example) {

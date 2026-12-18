@@ -17,7 +17,7 @@ export const OFFICE_PAGES: Record<OfficeService, readonly { id: string; slot: st
   // LynkAssist's agents (enterprise step 7, Johnny's AST-01): works on its own; LynkCRM's AI agents page is its door
   lynkassist: [{ id: "ag_agents", slot: "overview" }, { id: "ag_runs", slot: "list" }, { id: "ag_evals", slot: "settings" }, { id: "ag_audit", slot: "reports" }],
   // LynkFlow's builder (enterprise step 7, Johnny's FLW-01): works on its own; LynkCRM's Automations on customers is its door
-  lynkflow: [{ id: "fw_flows", slot: "overview" }, { id: "fw_builder", slot: "list" }, { id: "fw_runs", slot: "list" }, { id: "fw_dead", slot: "list" }, { id: "fw_log", slot: "reports" }],
+  lynkflow: [{ id: "fw_flows", slot: "overview" }, { id: "fw_builder", slot: "list" }, { id: "fw_runs", slot: "list" }, { id: "fw_tests", slot: "list" }, { id: "fw_dead", slot: "list" }, { id: "fw_log", slot: "reports" }],
   lynkgrow: [{ id: "gr_campaigns", slot: "overview" }, { id: "gr_journey", slot: "list" }, { id: "gr_audience", slot: "list" }, { id: "gr_email", slot: "settings" }, { id: "gr_results", slot: "reports" }, { id: "gr_pages", slot: "list" }, { id: "gr_forms", slot: "list" }, { id: "gr_abm", slot: "list" }, { id: "gr_brand", slot: "settings" }],
 };
 export const OFFICE_PATHS: Record<OfficeService, string> = { lynkacc: "/accounting", lynkinv: "/invoicing", lynkcrm: "/crm", lynkstat: "/analytics", lynkchat: "/chat", lynksurvey: "/survey", lynkassist: "/assistant", lynkflow: "/business/automations", lynkgrow: "/marketing/campaigns" };

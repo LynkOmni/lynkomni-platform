@@ -1,51 +1,323 @@
 {
  "$id": "catalog/flows.v1.json",
- "description": "LynkFlow's builder (enterprise step 7, Johnny's FLW-01, requirement AUT-002): a business's own automations and journeys, built in the visual builder from a trigger and steps, simulated, approved, published, paused and retired, with immutable published versions, loop and fan-out limits, retries that never duplicate, and dead letters. Read through ts/src/flows.generated.ts (python3 tools/flows_register.py after a change) by ts/src/flowlive.ts, on top of the registered automations of catalog/automations.v1.json, whose system rules still apply.",
- "rule": "A business's own automation is built as a draft from a trigger and steps, simulated on past events (nothing is written), approved by someone other than its builder (and, when it touches money, also by an accountant or the owner who is a different person again), then published. A published version never changes: an edit makes a new draft version, and the old one keeps running until the new one is published, while runs already waiting finish on the version they started. A run acts as the person it runs for and never past their rights or the accounting rules: money steps only write drafts a person approves. Every run happens once per event and version, every step once per key, so a retry never does anything twice. A chain of automations stops at max_depth or when it comes back to itself, and a step over many records waits for a person above fan_out_max. A step that fails for a passing reason is retried on the fixed waits and then goes to dead letters, which a person retries or discards with a reason. Pausing stops new runs at once; retiring needs a reason and never deletes the history.",
- "roles": ["owner", "manager", "accountant", "auditor", "staff"],
- "states": ["draft", "in_review", "approved", "published", "paused", "superseded", "retired"],
+ "description": "LynkFlow's builder (enterprise step 7, Johnny's FLW-01, requirement AUT-002; decisions with several paths, schedules, sub-automations, saved tests and any registered record change added in catch-up 3, Johnny's FLW-02 to FLW-20): a business's own automations and journeys, built in the visual builder from a trigger and steps, simulated, approved, published, paused and retired, with immutable published versions, loop and fan-out limits, retries that never duplicate, and dead letters. Read through ts/src/flows.generated.ts (python3 tools/flows_register.py after a change) by ts/src/flowlive.ts, on top of the registered automations of catalog/automations.v1.json, whose system rules still apply.",
+ "rule": "A business's own automation is built as a draft from a trigger and steps, simulated on past events (nothing is written), approved by someone other than its builder (and, when it touches money, also by an accountant or the owner who is a different person again), then published. A published version never changes: an edit makes a new draft version, and the old one keeps running until the new one is published, while runs already waiting finish on the version they started. A run acts as the person it runs for and never past their rights or the accounting rules: money steps only write drafts a person approves. Every run happens once per event and version, every step once per key, so a retry never does anything twice. A chain of automations stops at max_depth or when it comes back to itself, and a step over many records waits for a person above fan_out_max. A step that fails for a passing reason is retried on the fixed waits and then goes to dead letters, which a person retries or discards with a reason. Pausing stops new runs at once; retiring needs a reason and never deletes the history. A decision sends a run down the first path whose test it meets, or the otherwise path, and paths only ever jump forward, so a run never goes round in a circle inside one version. A scheduled automation starts once for each due time while it is published, in the business's own time, and a time missed while it was paused is never made up afterwards. A sub-automation is called with every input it asks for and runs as the person of the automation that calls it, never past their rights; the caller waits for it and stops if it stops. A saved test is one event with its expected result: tests write and send nothing, and while a version has saved tests it is sent for approval only when every test passes on the version as it stands. A trigger on a record change names a record kind of the data dictionary and created, updated or deleted, and runs only for that change.",
+ "roles": [
+  "owner",
+  "manager",
+  "accountant",
+  "auditor",
+  "staff"
+ ],
+ "states": [
+  "draft",
+  "in_review",
+  "approved",
+  "published",
+  "paused",
+  "superseded",
+  "retired"
+ ],
  "moves": {
-  "draft": ["in_review", "retired"],
-  "in_review": ["draft", "approved"],
-  "approved": ["published", "draft"],
-  "published": ["paused", "superseded", "retired"],
-  "paused": ["published", "retired"],
-  "superseded": ["retired"],
+  "draft": [
+   "in_review",
+   "retired"
+  ],
+  "in_review": [
+   "draft",
+   "approved"
+  ],
+  "approved": [
+   "published",
+   "draft"
+  ],
+  "published": [
+   "paused",
+   "superseded",
+   "retired"
+  ],
+  "paused": [
+   "published",
+   "retired"
+  ],
+  "superseded": [
+   "retired"
+  ],
   "retired": []
  },
- "builders": ["owner", "manager"],
- "approvers": ["owner", "manager"],
- "money_approvers": ["owner", "accountant"],
+ "builders": [
+  "owner",
+  "manager"
+ ],
+ "approvers": [
+  "owner",
+  "manager"
+ ],
+ "money_approvers": [
+  "owner",
+  "accountant"
+ ],
  "triggers": {
-  "lead_created": {"record": "lead", "fields": ["source", "country", "replied"]},
-  "deal_won": {"record": "deal", "fields": ["amount_minor", "owner"]},
-  "invoice_overdue": {"record": "invoice", "fields": ["days_overdue", "amount_minor", "customer"]},
-  "case_opened": {"record": "case", "fields": ["priority", "category"]},
-  "stock_low": {"record": "item", "fields": ["qty", "reorder_level"]},
-  "flow_event": {"record": "any", "fields": ["kind"]}
+  "lead_created": {
+   "record": "lead",
+   "fields": [
+    "source",
+    "country",
+    "replied"
+   ]
+  },
+  "deal_won": {
+   "record": "deal",
+   "fields": [
+    "amount_minor",
+    "owner"
+   ]
+  },
+  "invoice_overdue": {
+   "record": "invoice",
+   "fields": [
+    "days_overdue",
+    "amount_minor",
+    "customer"
+   ]
+  },
+  "case_opened": {
+   "record": "case",
+   "fields": [
+    "priority",
+    "category"
+   ]
+  },
+  "stock_low": {
+   "record": "item",
+   "fields": [
+    "qty",
+    "reorder_level"
+   ]
+  },
+  "flow_event": {
+   "record": "any",
+   "fields": [
+    "kind"
+   ]
+  },
+  "schedule": {
+   "record": "none",
+   "fields": [
+    "slot"
+   ]
+  },
+  "subflow": {
+   "record": "any",
+   "fields": []
+  },
+  "record_changed": {
+   "record": "registered",
+   "fields": [
+    "code",
+    "change",
+    "changed"
+   ]
+  }
  },
  "steps": {
-  "condition": {"kind": "logic", "area": null, "right": null, "money": false},
-  "wait": {"kind": "logic", "area": null, "right": null, "money": false},
-  "for_each": {"kind": "logic", "area": null, "right": null, "money": false},
-  "send_message": {"kind": "action", "area": "crm", "right": "prepare", "money": false},
-  "update_field": {"kind": "action", "area": "crm", "right": "prepare", "money": false},
-  "create_task": {"kind": "action", "area": "crm", "right": "prepare", "money": false},
-  "notify_owner": {"kind": "action", "area": null, "right": null, "money": false},
-  "draft_journal": {"kind": "action", "area": "acc", "right": "prepare", "money": true},
-  "draft_bill": {"kind": "action", "area": "acc", "right": "prepare", "money": true},
-  "emit_event": {"kind": "action", "area": null, "right": null, "money": false}
+  "condition": {
+   "kind": "logic",
+   "area": null,
+   "right": null,
+   "money": false
+  },
+  "wait": {
+   "kind": "logic",
+   "area": null,
+   "right": null,
+   "money": false
+  },
+  "for_each": {
+   "kind": "logic",
+   "area": null,
+   "right": null,
+   "money": false
+  },
+  "send_message": {
+   "kind": "action",
+   "area": "crm",
+   "right": "prepare",
+   "money": false
+  },
+  "update_field": {
+   "kind": "action",
+   "area": "crm",
+   "right": "prepare",
+   "money": false
+  },
+  "create_task": {
+   "kind": "action",
+   "area": "crm",
+   "right": "prepare",
+   "money": false
+  },
+  "notify_owner": {
+   "kind": "action",
+   "area": null,
+   "right": null,
+   "money": false
+  },
+  "draft_journal": {
+   "kind": "action",
+   "area": "acc",
+   "right": "prepare",
+   "money": true
+  },
+  "draft_bill": {
+   "kind": "action",
+   "area": "acc",
+   "right": "prepare",
+   "money": true
+  },
+  "emit_event": {
+   "kind": "action",
+   "area": null,
+   "right": null,
+   "money": false
+  },
+  "branch": {
+   "kind": "logic",
+   "area": null,
+   "right": null,
+   "money": false
+  },
+  "end": {
+   "kind": "logic",
+   "area": null,
+   "right": null,
+   "money": false
+  },
+  "call": {
+   "kind": "logic",
+   "area": null,
+   "right": null,
+   "money": false
+  }
  },
- "operators": ["eq", "ne", "gt", "gte", "lt", "lte"],
- "limits": {"max_depth": 3, "max_steps": 30, "fan_out_max": 100, "max_wait_days": 90, "max_runs_per_day": 1000},
- "retry": {"waits_minutes": [1, 5, 30], "rule": "A step that fails for a passing reason is tried again after each wait, with the same key; after the last wait it goes to dead letters. A step refused for a lasting reason (rights, accounting rules, consent) goes to dead letters at once."},
- "outcomes": ["done", "skipped", "waiting", "held", "retrying", "dead", "stopped"],
- "stop_reasons": ["loop", "depth", "paused", "retired", "limit"],
- "lasting": ["rights", "accounting", "consent", "missing"],
- "simulation": {"rule": "Simulating runs the version on the business's own past events with every step judged by the same checks and nothing written or sent; the report shows runs, each step's outcome, records touched, fan-out holds, loops stopped and refusals. Approval needs a simulation of the version as it stands."},
- "audit": ["created", "edited", "simulated", "submitted", "approved", "sent_back", "published", "paused", "resumed", "superseded", "retired", "run", "step", "retry", "dead", "dead_retried", "dead_discarded", "held", "released", "stopped"],
+ "operators": [
+  "eq",
+  "ne",
+  "gt",
+  "gte",
+  "lt",
+  "lte"
+ ],
+ "limits": {
+  "max_depth": 3,
+  "max_steps": 30,
+  "fan_out_max": 100,
+  "max_wait_days": 90,
+  "max_runs_per_day": 1000,
+  "max_paths": 10,
+  "max_inputs": 10,
+  "max_tests": 50
+ },
+ "retry": {
+  "waits_minutes": [
+   1,
+   5,
+   30
+  ],
+  "rule": "A step that fails for a passing reason is tried again after each wait, with the same key; after the last wait it goes to dead letters. A step refused for a lasting reason (rights, accounting rules, consent) goes to dead letters at once."
+ },
+ "outcomes": [
+  "done",
+  "skipped",
+  "waiting",
+  "held",
+  "retrying",
+  "dead",
+  "stopped"
+ ],
+ "stop_reasons": [
+  "loop",
+  "depth",
+  "paused",
+  "retired",
+  "limit",
+  "subflow"
+ ],
+ "lasting": [
+  "rights",
+  "accounting",
+  "consent",
+  "missing"
+ ],
+ "simulation": {
+  "rule": "Simulating runs the version on the business's own past events with every step judged by the same checks and nothing written or sent; the report shows runs, each step's outcome, records touched, fan-out holds, loops stopped and refusals. Approval needs a simulation of the version as it stands."
+ },
+ "audit": [
+  "created",
+  "edited",
+  "simulated",
+  "submitted",
+  "approved",
+  "sent_back",
+  "published",
+  "paused",
+  "resumed",
+  "superseded",
+  "retired",
+  "run",
+  "step",
+  "retry",
+  "dead",
+  "dead_retried",
+  "dead_discarded",
+  "held",
+  "released",
+  "stopped",
+  "test_saved",
+  "test_removed",
+  "tests_run",
+  "scheduled"
+ ],
  "ownership": {
-  "lynkflow": ["flows", "versions", "runs", "steps", "dead_letters", "simulations", "audit"],
+  "lynkflow": [
+   "flows",
+   "versions",
+   "runs",
+   "steps",
+   "dead_letters",
+   "simulations",
+   "audit",
+   "tests",
+   "schedules"
+  ],
   "rule": "LynkFlow owns the business's automations and their runs; the records a step reads or changes belong to their own services and are reached only through the doors handed in (fwMemoryDoor, fwCrmDoor, fwBooksDoor), as the person the run acts for."
+ },
+ "schedule": {
+  "every": [
+   "day",
+   "week",
+   "month"
+  ],
+  "month_days_max": 28,
+  "epoch": "2026-01-05",
+  "rule": "A scheduled automation starts once for each due time (every day, a weekday from 1 Monday to 7 Sunday, or a day of the month from 1 to 28) at a minute of the day in the business's own time, counted from the engine's clock whose minute 0 is midnight at the start of the epoch day. Only times after publishing count; a time missed while paused or before publishing is skipped, never made up."
+ },
+ "record_changes": {
+  "changes": [
+   "created",
+   "updated",
+   "deleted"
+  ],
+  "source": "catalog/data-dictionary.v1.json records (code)",
+  "rule": "A record-change trigger names one record kind by its data-dictionary code and one change; for updated it may name the fields that must have changed. The service that owns the record reports the change; LynkFlow never reads another service's storage."
+ },
+ "tests": {
+  "rule": "A saved test is one event (record and fields) with its expected end (done, skipped, held or stopped), the decision paths taken and the number of each action. Running tests uses the simulation's checks and writes and sends nothing; coverage counts the steps and decision paths the saved tests reach. While a version has saved tests, it is sent for approval only when all of them pass on its current fingerprint.",
+  "ends": [
+   "done",
+   "skipped",
+   "held",
+   "stopped"
+  ]
  }
 }

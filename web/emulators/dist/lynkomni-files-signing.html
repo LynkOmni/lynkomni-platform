@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-zGq78CZ+HRr5MkP5dZRaZaSoze+zscYuwXnsZMxQeOw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-uneHzeki5OzR3AZ6tsQ2739CG5Botg5xiBr2CFIca64='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkFiles Signing Tablet</title>
 <meta name="description" content="Interactive emulator of the LynkFiles Signing Tablet: the person reads every page, signs exactly the version they saw with a finger, a stylus or their typed name, and gets the verification code, which never shows who signed.">
@@ -1873,8 +1873,10 @@ function hintFor(kind, t, lang, example) {
     if (kind === "country")
         return example ?? "";
     const f = FORMAT_HINTS[kind];
-    if (f !== undefined)
-        return kind === "email" || kind === "username" || kind === "colour" || kind === "domain" ? f : readerDigits(f, lang); // a colour code is written the same everywhere
+    if (f !== undefined) {
+        const v = example || f;
+        return kind === "email" || kind === "username" || kind === "colour" || kind === "domain" ? v : readerDigits(v, lang);
+    } // a colour code is written the same everywhere
     return t(`hint_${kind}`); // screens write word hints as literal keys (t("hint_name")) so a page carries only the words it uses
 }
 function hintAttr(kind, t, lang, example) {
