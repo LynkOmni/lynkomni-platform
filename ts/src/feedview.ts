@@ -210,17 +210,21 @@ export class FbView {
     const summary = l ? `<p>${fbEsc(this.t("fb_loop_summary", { open: l.open, in_case: l.inCase, overdue: l.overdue, closed: l.closed, on_time: l.onTime }))}</p><p class="note">${fbEsc(l.unreachable === null ? this.t("fb_unreachable_hidden") : this.t("fb_unreachable", { n: l.unreachable }))}${l.byReason.length ? ` · ${fbEsc(l.byReason.map((x) => `${this.t(`fb_reason_${x.reason}`)} ${x.n}`).join(", "))}` : ""}</p>` : "";
     const close = `<div class="acl-form">${this.field("fbNote", "note", "fb_f_note", "fb_hint_note")}${this.select("fbOut", "outcome", "fb_f_outcome", FDV.loop.outcomes.map((o) => [o, this.t(`fb_outcome_${o}`)] as [string, string]))}${this.select("fbTold", "told", "fb_f_told", [["yes", this.t("fb_yes")], ["no", this.t("fb_no")]])}</div>`;
     const risk = scope ? X.atRisk(this.who, scope, this.day) : null;
-    const riskRows = (risk ?? []).map((r) => [`<bdi>${fbEsc(r.contact)}</bdi>`, fbEsc(this.place(r.unit)), fbEsc(r.day), fbEsc(r.previous === null ? String(r.score) : this.t("fb_from_to", { a: r.previous, b: r.score })), fbEsc(this.t(`fb_risk_${r.why}`))]);
+    const riskRows = (risk ?? []).map((r, i) => [fbEsc(this.t("fb_customer_n", { n: i + 1 })),   // numbered as listed: the stored reference is never shown
+       fbEsc(this.place(r.unit)), fbEsc(r.day), fbEsc(r.previous === null ? String(r.score) : this.t("fb_from_to", { a: r.previous, b: r.score })), fbEsc(this.t(`fb_risk_${r.why}`))]);
     const riskPart = risk && page === "fb_loop" ? this.section("fb_risk", riskRows.length ? this.table(["fb_col_customer", "fb_col_place", "of_col_date", "fb_col_score", "fb_col_why"], riskRows) : this.none(), "fb_risk_rule") : "";
     return `${this.top(page)}${summary}${rows.length ? this.table(["fb_col_place", "of_col_priority", "fb_col_due", "fb_col_owner", "fb_col_tries", "of_col_state", "of_col_action"], rows, [4]) : `<p class="note">${fbEsc(this.t("fb_no_follow"))}</p>`}${riskPart}
       ${rows.length ? this.section("fb_close_how", close) : ""}<div class="acl-acts">${this.btn("tick", "fb_day_later")}</div>`;
   }
 
   /** The survey and place chosen on the drivers, topics and plans pages (only surveys with answers, only places the viewer sees). */
-  private pickSU(sk: string, uk: string, withAttrs = false): { s: FbSurvey; unit: string; html: string } | null {
+  private pickSU(sk: string, uk: string, withAttrs = false, comments = false): { s: FbSurvey; unit: string; html: string } | null {
     const X = this.X, units = this.unitOpts(), list = X.surveys.filter((s) => s.state !== "draft" && (!withAttrs || s.attrs.length));
     if (!units.length || !list.length) return null;
-    const s = list.find((x) => x.id === this.f[sk]) ?? list[0]!, unit = units.some(([u]) => u === this.f[uk]) ? this.f[uk]! : units[0]![0];
+    // Until a survey is chosen, the topics page opens on the survey with the most comments, so it opens on something to read.
+    const said = (x: FbSurvey): number => X.answers.filter((a) => a.survey === x.id && a.comment).length;
+    const first = comments ? list.reduce((m, x) => (said(x) > said(m) ? x : m), list[0]!) : list[0]!;
+    const s = list.find((x) => x.id === this.f[sk]) ?? first, unit = units.some(([u]) => u === this.f[uk]) ? this.f[uk]! : units[0]![0];
     this.f[sk] = s.id; this.f[uk] = unit;
     return { s, unit, html: `<div class="acl-form">${this.select(`fbS${sk}`, sk, "fb_f_survey", list.map((x) => [x.id, x.name] as [string, string]))}${this.select(`fbU${uk}`, uk, "fb_f_unit", units)}</div>` };
   }
@@ -255,7 +259,7 @@ export class FbView {
     this.note = why.length ? { ok: false, text: `${good ? `${this.t("acl_rows_saved", { n: good })} ` : ""}${this.t("crl_rows_to_fix", { n: why.length })}` } : { ok: true, text: this.t("acl_rows_saved", { n: good }) };
   }
   private topicsPage(): string {
-    const pk = this.pickSU("tsurvey", "tunit");
+    const pk = this.pickSU("tsurvey", "tunit", false, true);
     if (!pk) return `${this.top("fb_topics")}<p class="note">${fbEsc(this.t("fb_no_part"))}</p>`;
     const X = this.X, r = X.topicResults(this.who, { surveys: [pk.s.id], unit: pk.unit }, this.day);
     if (!r) return `${this.top("fb_topics")}${pk.html}<p class="note">${fbEsc(this.t("fb_no_part"))}</p>`;

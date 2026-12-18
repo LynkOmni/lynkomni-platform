@@ -7546,5 +7546,6 @@
  "fw_why_tests_limit": "An automation keeps 50 tests at most.",
  "fw_why_loop": "This would come back to itself through the automations it calls.",
  "fw_why_subflow": "Publish the sub-automation it calls first.",
- "fw_otherwise": "otherwise"
+ "fw_otherwise": "otherwise",
+ "fb_customer_n": "Customer {n}"
 }
