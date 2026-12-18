@@ -1,7 +1,8 @@
 /* MENU ORDER (owner rule 2026-12-18): the parts of a long list (ts/src/menuorder.ts) and the drop-down letter headings
    (ts/src/chooser.ts). Tokens only; logical sides so right-to-left runs from the start side and the strip sits on the end side. */
-.mo-wrap { display: flex; flex-direction: column; min-inline-size: 0; min-block-size: 0; container: mo-wrap / inline-size; }
-.mo-wrap > [data-order] { min-inline-size: 0; }
+.mo-wrap { display: flex; flex-direction: column; min-inline-size: 0; min-block-size: 0; }
+.mo-wrap > [data-order] { min-inline-size: 0; flex: 1 1 auto; min-block-size: 0; }
+.mo-wrap > .mo-tools, .mo-wrap > .mo-groups { padding-inline: 8px; }
 .mo-tools { display: grid; gap: 4px; margin-block-end: 8px; min-width: 0; }
 .mo-findlabel { font-weight: 600; font-size: 0.9em; color: var(--text-primary); }
 .mo-find { min-block-size: 44px; inline-size: 100%; box-sizing: border-box; padding: 8px 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; }
@@ -21,7 +22,7 @@
 .mo-hasstrip { position: relative; }
 /* The A to Z strip shows only where the list has room beside it (a narrow side bar keeps its full width and uses Find) */
 .mo-strip { display: none; }
-@container mo-wrap (min-width: 360px) { .mo-hasstrip > [data-order] { margin-inline-end: 48px; } .mo-hasstrip > .mo-strip { display: flex; } }
+.mo-roomy.mo-hasstrip > [data-order] { margin-inline-end: 48px; } .mo-roomy.mo-hasstrip > .mo-strip { display: flex; }
 .mo-strip { position: absolute; inset-block: 0; inset-inline-end: 0; inline-size: 44px; flex-direction: column; align-items: stretch; gap: 0; overflow-y: auto; overscroll-behavior: contain; }
 .mo-strip .mo-stripkey { flex: none; inline-size: 44px; block-size: 44px; min-inline-size: 44px; min-block-size: 44px; padding: 0; border: 0; background: transparent; color: var(--brand-ink); font: inherit; font-size: 0.75em; font-weight: 700; cursor: pointer; }
 .mo-dot { display: inline-block; inline-size: 8px; block-size: 8px; margin-inline-start: 6px; border-radius: var(--radius-pill); background: var(--brand-primary); vertical-align: middle; flex: none; }

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-/2n+ufTEt4MHaRjhxwKCFKyWIiGgQTRIv4pAPFWAqYc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-E8C+OcTWZj7pTcoA6gBfZK2rdWs5c6Nc8uhY/dPWxJM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkDScreen</title>
 <meta name="description" content="Interactive emulator of LynkDScreen, the main calling screen of LynkQueue: the tickets being called and their counters, the chime and the voice, back soon, how many are waiting and the QR code to join, with or without internet.">
@@ -398,8 +398,9 @@ html { font-size: 100%; }
 
 /* MENU ORDER (owner rule 2026-12-18): the parts of a long list (ts/src/menuorder.ts) and the drop-down letter headings
    (ts/src/chooser.ts). Tokens only; logical sides so right-to-left runs from the start side and the strip sits on the end side. */
-.mo-wrap { display: flex; flex-direction: column; min-inline-size: 0; min-block-size: 0; container: mo-wrap / inline-size; }
-.mo-wrap > [data-order] { min-inline-size: 0; }
+.mo-wrap { display: flex; flex-direction: column; min-inline-size: 0; min-block-size: 0; }
+.mo-wrap > [data-order] { min-inline-size: 0; flex: 1 1 auto; min-block-size: 0; }
+.mo-wrap > .mo-tools, .mo-wrap > .mo-groups { padding-inline: 8px; }
 .mo-tools { display: grid; gap: 4px; margin-block-end: 8px; min-width: 0; }
 .mo-findlabel { font-weight: 600; font-size: 0.9em; color: var(--text-primary); }
 .mo-find { min-block-size: 44px; inline-size: 100%; box-sizing: border-box; padding: 8px 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; }
@@ -419,7 +420,7 @@ html { font-size: 100%; }
 .mo-hasstrip { position: relative; }
 /* The A to Z strip shows only where the list has room beside it (a narrow side bar keeps its full width and uses Find) */
 .mo-strip { display: none; }
-@container mo-wrap (min-width: 360px) { .mo-hasstrip > [data-order] { margin-inline-end: 48px; } .mo-hasstrip > .mo-strip { display: flex; } }
+.mo-roomy.mo-hasstrip > [data-order] { margin-inline-end: 48px; } .mo-roomy.mo-hasstrip > .mo-strip { display: flex; }
 .mo-strip { position: absolute; inset-block: 0; inset-inline-end: 0; inline-size: 44px; flex-direction: column; align-items: stretch; gap: 0; overflow-y: auto; overscroll-behavior: contain; }
 .mo-strip .mo-stripkey { flex: none; inline-size: 44px; block-size: 44px; min-inline-size: 44px; min-block-size: 44px; padding: 0; border: 0; background: transparent; color: var(--brand-ink); font: inherit; font-size: 0.75em; font-weight: 700; cursor: pointer; }
 .mo-dot { display: inline-block; inline-size: 8px; block-size: 8px; margin-inline-start: 6px; border-radius: var(--radius-pill); background: var(--brand-primary); vertical-align: middle; flex: none; }
@@ -2461,7 +2462,7 @@ const moWrapOf = new WeakMap();
 function moHeadings(box, items, lang) {
     for (const old of Array.from(box.querySelectorAll(":scope > .mo-letter")))
         old.remove();
-    if (items.length <= MO.headings_over)
+    if (items.length <= MO.headings_over || (box.tagName !== "UL" && box.tagName !== "OL"))
         return [];
     const doc = box.ownerDocument;
     let last = "";
@@ -2473,7 +2474,7 @@ function moHeadings(box, items, lang) {
         if (L !== last) {
             last = L;
             letters.push(L);
-            const h = doc.createElement(box.tagName === "UL" || box.tagName === "OL" ? "li" : "div");
+            const h = doc.createElement("li");
             h.className = "mo-letter";
             h.setAttribute("data-mo-extra", "");
             h.setAttribute("role", "presentation");
@@ -2524,6 +2525,9 @@ function moLong(box, items, lang, say) {
                 (first?.matches("a,button,[tabindex]") ? first : first?.querySelector("a,button,[tabindex]"))?.focus({ preventScroll: true });
             });
             parent.classList.add("mo-hasstrip");
+            const wrap = parent, view = doc.defaultView;
+            view?.requestAnimationFrame(() => { if (wrap.isConnected)
+                wrap.classList.toggle("mo-roomy", wrap.clientWidth >= 360); });
             parent.appendChild(strip);
         }
     }

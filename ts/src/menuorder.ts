@@ -89,7 +89,9 @@ const moWrapOf = new WeakMap<HTMLElement, HTMLElement>();
 /** A heading at each first letter of a list longer than headings_over (old headings taken out first); returns the letters. */
 function moHeadings(box: HTMLElement, items: HTMLElement[], lang: string): string[] {
   for (const old of Array.from(box.querySelectorAll(":scope > .mo-letter"))) old.remove();
-  if (items.length <= MO.headings_over) return [];
+  // Headings and the strip belong to long lists of things (countries, contacts, items, Names A to Z: a ul or ol); a side bar or
+  // menu of links keeps its rows together and uses Find, Pinned and Recent.
+  if (items.length <= MO.headings_over || (box.tagName !== "UL" && box.tagName !== "OL")) return [];
   const doc = box.ownerDocument;
   let last = "";
   const letters: string[] = [];
@@ -98,7 +100,7 @@ function moHeadings(box: HTMLElement, items: HTMLElement[], lang: string): strin
     const L = menuLetter(moLabel(el), lang);
     if (L !== last) {
       last = L; letters.push(L);
-      const h = doc.createElement(box.tagName === "UL" || box.tagName === "OL" ? "li" : "div");
+      const h = doc.createElement("li");
       h.className = "mo-letter"; h.setAttribute("data-mo-extra", ""); h.setAttribute("role", "presentation"); h.dataset["letter"] = L; h.textContent = L;
       box.insertBefore(h, el);
     }
@@ -139,6 +141,10 @@ function moLong(box: HTMLElement, items: HTMLElement[], lang: string, say: Say):
         (first?.matches("a,button,[tabindex]") ? first : first?.querySelector<HTMLElement>("a,button,[tabindex]"))?.focus({ preventScroll: true });
       });
       parent.classList.add("mo-hasstrip");
+      // The strip shows only where the list has room beside it (at least 360 px); a narrow side bar keeps its width and uses
+      // Find. Measured once after the frame is drawn, when the size is already known, so drawing never waits for it.
+      const wrap = parent, view = doc.defaultView;
+      view?.requestAnimationFrame(() => { if (wrap.isConnected) wrap.classList.toggle("mo-roomy", wrap.clientWidth >= 360); });
       parent.appendChild(strip);
     }
   }
