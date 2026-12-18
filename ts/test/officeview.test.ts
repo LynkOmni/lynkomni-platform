@@ -239,18 +239,25 @@ test("The partner channel starts empty, then the sample shows partners, a confli
   assert.ok(!portal.includes(X.partner(conflict.partner)!.name), "nothing of another partner");
   for (const p of PT_PAGES) assert.ok(!/MISSING:/.test(v.pt.draw(p)), p);
 });
-test("The board pack starts empty, then the sample shows an issued pack and one waiting for approval, with questions and the log", () => {
+test("The board pack starts empty, then the sample shows three issued packs and one waiting for approval, with questions, charts, the schedule and the log", () => {
   const v = view();
   for (const p of ["stat_ask", "crm_dashboards"]) assert.ok(v.bd.draw(p).includes(EN["bd_no_pack"]!), `${p} starts empty`);
   v.act("of:bd:sample");
   for (const p of BD_PAGES) { const h = v.bd.draw(p); assert.ok(h.includes(EN["bd_sample_on"]!), `${p} is labelled Sample`); assert.ok(!/MISSING:/.test(h), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); }
   const X = v.bd.X;
-  assert.deepEqual(X.packs.map((p) => [p.period, p.state]), [["2026-09", "issued"], ["2026-10", "in_review"]]);
+  assert.deepEqual(X.packs.map((p) => [p.period, p.state]), [["2026-07", "issued"], ["2026-08", "issued"], ["2026-09", "issued"], ["2026-10", "in_review"]]);
+  //    The charts read July to September (October is a draft): revenue 372,000.00, 386,000.00 and 410,000.00.
+  assert.deepEqual(X.trend("revenue", "u-board", X.packs[0]!.currency).map((p) => p.value), [37_200_000, 38_600_000, 41_000_000]);
+  assert.ok(v.bd.draw("stat_trends").includes(EN["bd_s_layout"]!), "the sample's layout is offered");
+  //    The schedule's day (the 5th) has come on 20 November and October is not issued: nothing is sent and the setter is told.
+  v.act("of:bd:run"); assert.equal(v.bd.note?.text, EN["bd_waiting_note"]);
   //    Jean prepared October, so he is not offered Approve; the owner is, and approves and issues it.
   v.input("of:bd:who", "u-jean");
   assert.ok(!v.bd.draw("stat_board").includes(`data-act="of:bd:approve"`), "the preparer never approves");
   v.input("of:bd:who", "u-owner"); v.act("of:bd:approve"); v.act("of:bd:issue");
-  assert.equal(X.packs[1]!.state, "issued"); assert.match(X.packs[1]!.hash!, /^[0-9a-f]{64}$/);
+  assert.equal(X.packs[3]!.state, "issued"); assert.match(X.packs[3]!.hash!, /^[0-9a-f]{64}$/);
+  //    Now October is issued: the next run queues one link for the board member, once.
+  v.act("of:bd:run"); assert.equal(v.bd.note?.text, EN["bd_ok_run"]!.replace("{n}", "1")); v.act("of:bd:run"); assert.equal(v.bd.note?.text, EN["bd_ok_run"]!.replace("{n}", "0"));
   v.act("of:bd:again"); assert.ok(v.bd.draw("stat_board").includes(EN["bd_same"]!), "running it again finds nothing changed");
   //    October's revenue (450,000.00) against September's (410,000.00), asked in words.
   v.input("of:bd:f:q", "What was revenue?"); v.act("of:bd:ask");
@@ -260,10 +267,10 @@ test("The board pack starts empty, then the sample shows an issued pack and one 
   assert.ok(v.bd.draw("stat_board").includes(EN["bd_staff_never"]!));
   assert.ok(X.log.some((l) => l.who === "u-amina" && !l.ok), "the refusal is logged");
   //    The issued pack as a file: one section per part of the pack and the measures, amounts as whole minor units for spreadsheets.
-  const doc = v.bd.docFor(X.packs[1]!);
+  const doc = v.bd.docFor(X.packs[3]!);
   assert.equal(doc.sections.length, 9, "eight sections and the measures");
   assert.deepEqual(doc.sections[1]!.table!.rows[0]![1], { text: "$450000.00", minor: 45_000_000, decimals: 2 });
-  assert.ok(doc.about.some((a) => a.includes(X.packs[1]!.hash!)), "the fingerprint travels with the file");
+  assert.ok(doc.about.some((a) => a.includes(X.packs[3]!.hash!)), "the fingerprint travels with the file");
   for (const p of BD_PAGES) assert.ok(!/MISSING:/.test(v.bd.draw(p)), p);
 });
 test("The cash forecast starts empty, then the sample shows accounts, 13 weeks, scenarios that never touch the books and a kept forecast", () => {

@@ -815,25 +815,24 @@
     {
      "id": "scheduled_delivery",
      "leader": "Subscriptions email reports on a schedule",
-     "lynkomni": "Sending an issued pack to the board on a schedule through the message register is not built yet",
-     "built": false,
-     "where": "LynkStat beat-the-leader work, step 10",
-     "build_in": "step 10"
+     "lynkomni": "A schedule (day 1 to 28) sends each board member a link to last month's issued pack through the message register, once per month and person, never a draft and never the figures; with no issued pack nothing goes and the setter is told once; only the cloud records whether it arrived",
+     "built": true,
+     "where": "ts/src/boardlive.ts setSchedule, runSchedules, delivered; ts/src/boardview.ts stat_delivery (v0.210.0)"
     },
     {
      "id": "visual_authoring",
      "leader": "Drag-and-drop visuals and custom report layouts",
-     "lynkomni": "Charts of each section's figures over the months of issued packs are not built yet",
-     "built": false,
-     "where": "LynkStat beat-the-leader work, step 10",
-     "build_in": "step 10"
+     "lynkomni": "Every figure over the months of issued packs (the latest issued of each month, never a draft) as bars or a table with the change month to month, in layouts an owner or manager saves, typed figures and estimates marked, out as print, PDF, Word, Excel or CSV",
+     "built": true,
+     "where": "ts/src/boardlive.ts trend, saveLayout; ts/src/boardview.ts stat_trends (v0.210.0)"
     }
    ],
    "tasks_target": 20,
    "johnny_tasks": [
     "CRM-05",
     "ERP-09",
-    "STA-01"
+    "STA-01",
+    "STA-02"
    ],
    "status": "building",
    "compared": "2026-12-17",

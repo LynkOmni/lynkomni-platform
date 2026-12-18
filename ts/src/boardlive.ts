@@ -58,6 +58,12 @@ export interface BdPack {
   history: { state: BdState; by: string; at: string; reason?: string }[];
 }
 export interface BdLog { n: number; at: string; who: string; what: string; ref: string; ok: boolean }
+export type BdChartKind = typeof BD.charts.kinds[number];
+export interface BdLayout { name: string; items: { metric: BdMetric; kind: BdChartKind }[]; by: string; at: string }
+export interface BdPoint { period: string; value: number | null; pack: string; typed: boolean; estimate: boolean }
+export interface BdSchedule { id: string; day: number; currency: string; to: string[]; by: string; at: string; active: boolean }
+export type BdDeliveryState = typeof BD.schedule.states[number];
+export interface BdDelivery { id: string; schedule: string; period: string; pack: string | null; to: string; state: BdDeliveryState | "waiting"; at: string; message: string }
 export interface BdAnswer { ok: boolean; why?: string; metric?: string; period?: string; value?: number | null; compare?: number | null; change?: number | null; unit?: BdUnit; source?: BdSource; estimate?: boolean; typed?: boolean; holds?: string[] }
 
 // ---- days and months ---------------------------------------------------------------------------------------------------------------
@@ -93,7 +99,8 @@ function figureOf(metric: BdMetric, src: BdSource, r: BdReading | null, at: stri
 export class LiveBoard {
   doors: Partial<Record<Exclude<BdSource, "typed">, BdDoor>> = {};
   typed: BdTyped[] = []; measures: BdMeasure[] = []; packs: BdPack[] = []; log: BdLog[] = [];
-  private seq = 0;
+  layouts: BdLayout[] = []; schedules: BdSchedule[] = []; deliveries: BdDelivery[] = [];
+  private seq = 0; private sseq = 0; private dseq = 0;
   constructor(public people: readonly { id: string; role: string }[], public now: () => string = () => new Date().toISOString().slice(0, 19) + "Z") {}
   join(door: BdDoor): void { this.doors[door.source] = door; }
   private role(who: string): string { return this.people.find((p) => p.id === who)?.role ?? ""; }
@@ -205,6 +212,98 @@ export class LiveBoard {
     if (!this.may(by, BD.pack.approve)) return { ok: false, why: "bd_why_role" };
     p.hash = bdHash(p); p.issuedAt = this.now(); this.move(p, "issued", by); this.note(by, "issue", id, true);
     deepFreeze(p); return { ok: true };
+  }
+
+
+  // ---- charts over the months (LynkStat's own visuals) -------------------------------------------------------------------------
+  /** One figure over the months of issued packs the reader may see, in one currency: one point a month (the latest issued pack
+   *  of that month), oldest first, at most the register's months. A draft is never charted; a typed figure is marked typed. */
+  trend(metric: string, who: string, currency: string, months: number = BD.charts.months, log = true): BdPoint[] {
+    if (!(BD_METRICS as string[]).includes(metric)) return [];
+    const ok = this.may(who, BD.pack.read_issued);
+    if (log || !ok) this.note(who, "trend", metric, ok);
+    if (!ok) return [];
+    const byMonth = new Map<string, BdPack>();
+    for (const p of this.packs) if (p.state === "issued" && p.currency === currency) { const had = byMonth.get(p.period); if (!had || (had.issuedAt ?? "") <= (p.issuedAt ?? "")) byMonth.set(p.period, p); }
+    return [...byMonth.values()].sort((a, b) => (a.period < b.period ? -1 : 1)).slice(-Math.max(1, Math.min(months, BD.charts.months))).map((p) => {
+      const f = p.figures.find((x) => x.metric === metric);
+      return { period: p.period, value: f?.value ?? null, pack: p.id, typed: !!f?.typed, estimate: !!f?.estimate };
+    });
+  }
+  /** A saved layout: figures shown as bars or a table, in the order chosen; an owner or manager saves it, the same name replaces. */
+  saveLayout(o: { name: string; items: readonly { metric: string; kind: string }[] }, by: string): BdRes {
+    if (!this.may(by, BD.charts.set)) { this.note(by, "layout", o.name, false); return { ok: false, why: "bd_why_role" }; }
+    const name = o.name.normalize("NFC").trim();
+    if (!name || name.length > 60) return { ok: false, why: "bd_why_layout_name" };
+    if (!o.items.length || o.items.length > BD.charts.max_items) return { ok: false, why: "bd_why_layout_items" };
+    const items: BdLayout["items"] = [];
+    for (const it of o.items) {
+      if (!(BD_METRICS as string[]).includes(it.metric) || !(BD.charts.kinds as readonly string[]).includes(it.kind)) return { ok: false, why: "bd_why_layout_items" };
+      if (items.some((x) => x.metric === it.metric)) return { ok: false, why: "bd_why_layout_twice" };
+      items.push({ metric: it.metric as BdMetric, kind: it.kind as BdChartKind });
+    }
+    const old = this.layouts.findIndex((l) => l.name === name);
+    if (old < 0 && this.layouts.length >= BD.charts.layouts_max) return { ok: false, why: "bd_why_layout_items" };
+    const l: BdLayout = { name, items, by, at: this.now() };
+    if (old >= 0) this.layouts[old] = l; else this.layouts.push(l);
+    this.note(by, "layout", name, true); return { ok: true, id: name };
+  }
+  removeLayout(name: string, by: string): BdRes {
+    if (!this.may(by, BD.charts.set)) return { ok: false, why: "bd_why_role" };
+    const i = this.layouts.findIndex((l) => l.name === name); if (i < 0) return { ok: false, why: "bd_why_state" };
+    this.layouts.splice(i, 1); this.note(by, "unlayout", name, true); return { ok: true };
+  }
+
+  // ---- sending issued packs on a schedule ---------------------------------------------------------------------------------------
+  /** A schedule: on its day of each month (1 to 28) the board gets a link to last month's issued pack in this currency. Set by an
+   *  owner or manager, only to people who may read issued packs (never staff). */
+  setSchedule(o: { day: number; currency: string; to: readonly string[] }, by: string): BdRes {
+    const S = BD.schedule;
+    if (!this.may(by, S.set)) { this.note(by, "schedule", "", false); return { ok: false, why: "bd_why_role" }; }
+    if (!Number.isInteger(o.day) || o.day < S.day_min || o.day > S.day_max) return { ok: false, why: "bd_why_day" };
+    if (!/^[A-Z]{3}$/.test(o.currency)) return { ok: false, why: "bd_why_currency" };
+    const to = [...new Set(o.to)];
+    if (!to.length || to.some((id) => !(S.to_roles as readonly string[]).includes(this.role(id)))) return { ok: false, why: "bd_why_recipients" };
+    const id = `BS${++this.sseq}`;
+    this.schedules.push({ id, day: o.day, currency: o.currency, to, by, at: this.now(), active: true });
+    this.note(by, "schedule", id, true); return { ok: true, id };
+  }
+  stopSchedule(id: string, by: string): BdRes {
+    const s = this.schedules.find((x) => x.id === id); if (!s || !s.active) return { ok: false, why: "bd_why_state" };
+    if (!this.may(by, BD.schedule.set)) return { ok: false, why: "bd_why_role" };
+    s.active = false; this.note(by, "unschedule", id, true); return { ok: true };
+  }
+  /** Runs every schedule whose day has come this month (today is YYYY-MM-DD): each recipient gets one queued message with the link
+   *  to last month's latest issued pack, once per month and person; with no issued pack nothing is sent and the person who set the
+   *  schedule is told once. Never a draft, never the figures. Returns what was queued this run. */
+  runSchedules(today: string): BdDelivery[] {
+    const out: BdDelivery[] = [];
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) return out;
+    const day = Number(today.slice(8, 10)), d = new Date(`${today.slice(0, 7)}-01T00:00:00Z`); d.setUTCMonth(d.getUTCMonth() - 1);
+    const period = d.toISOString().slice(0, 7);
+    for (const s of this.schedules) {
+      if (!s.active || day < s.day) continue;
+      const pack = this.packs.filter((p) => p.state === "issued" && p.period === period && p.currency === s.currency).sort((a, b) => ((a.issuedAt ?? "") < (b.issuedAt ?? "") ? -1 : 1)).at(-1);
+      if (!pack) {
+        if (this.deliveries.some((x) => x.schedule === s.id && x.period === period && x.state === "waiting")) continue;
+        const w: BdDelivery = { id: `BD${++this.dseq}`, schedule: s.id, period, pack: null, to: s.by, state: "waiting", at: this.now(), message: "board_pack_waiting" };
+        this.deliveries.push(w); out.push(w); this.note(s.by, "waiting", s.id, true); continue;
+      }
+      for (const to of s.to) {
+        if (this.deliveries.some((x) => x.schedule === s.id && x.period === period && x.to === to && x.state !== "waiting")) continue;
+        const q: BdDelivery = { id: `BD${++this.dseq}`, schedule: s.id, period, pack: pack.id, to, state: "queued", at: this.now(), message: BD.schedule.message };
+        this.deliveries.push(q); out.push(q);
+      }
+      this.note(s.by, "send", pack.id, true);
+    }
+    return out;
+  }
+  /** The message engine's answer about one delivery (sent, accepted, confirmed or failed): written by the cloud alone. */
+  delivered(id: string, state: string, from: "cloud" | "device"): BdRes {
+    const x = this.deliveries.find((d) => d.id === id);
+    if (!x || x.state === "waiting") return { ok: false, why: "bd_why_state" };
+    if (from !== "cloud" || !(BD.schedule.cloud_writes as readonly string[]).includes(state)) return { ok: false, why: "bd_why_cloud" };
+    x.state = state as BdDeliveryState; return { ok: true };
   }
 
   // ---- reading a pack, running it again, asking ---------------------------------------------------------------------------------
