@@ -146,15 +146,15 @@ export class OfficeView {
   sa: SaView;
   fa: FixView;
   constructor(private c: OfficeCtx) {
-    this.acc = new AccView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, taxBp: c.taxBp, keep: { get: keptValue, set: keepValue }, ...(c.online ? { online: c.online } : {}) });
+    this.acc = new AccView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, taxBp: c.taxBp, keep: { get: keptValue, set: keepValue }, ...(c.online ? { online: c.online } : {}), ...(c.country ? { country: c.country } : {}) });
     this.gl = new GlView({ t: c.t, money: c.money, icon: c.icon, today: c.today, books: () => this.acc.books, group: { list: () => this.acc.otherCompanies(), open: (id) => this.acc.companyBooks(id), keep: (id, b) => this.acc.keepCompany(id, b) }, ...(c.country ? { country: c.country } : {}),
       ...(c.online ? { online: c.online } : {}), waiting: () => this.acc.sends.items.filter((i) => i.state === "queued").length,
       go: (page, f) => { if (f["from"]) this.acc.from = f["from"]; if (f["to"]) this.acc.to = f["to"]; this.glJump = page; } });
     this.sales = new SalesView({ t: c.t, money: c.money, icon: c.icon, today: c.today, books: () => this.acc.books, ...(c.country ? { country: c.country } : {}) });
     this.crm = new CrmView({ t: c.t, money: c.money, icon: c.icon, today: c.today, owedBy: (name) => this.acc.books.owedBy(name), sales: (name) => this.sales.sales.statusFor(name), ...(c.country ? { country: c.country } : {}),
       facets: (cu) => c360({ marketing: c360Marketing(this.gr.X, (m) => this.gr.stamp(m)), service: c360Service(this.sd.X, () => c.today), success: c360Success(this.cs.X, () => c.today), usage: c360Usage(this.cs.X, () => c.today) }, cu) });
-    this.pipe = new PipeView({ t: c.t, icon: c.icon, today: c.today, crm: () => this.crm.crm });
-    this.ct = new ContractView({ t: c.t, icon: c.icon, today: c.today, chip: c.chip });
+    this.pipe = new PipeView({ t: c.t, icon: c.icon, today: c.today, crm: () => this.crm.crm, currency: () => this.acc.books.gl.entity.currency });
+    this.ct = new ContractView({ t: c.t, icon: c.icon, today: c.today, chip: c.chip, currency: () => this.acc.books.gl.entity.currency });
     this.inv = new InvView({ t: c.t, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books });
     this.sales.sales.numbers = this.inv.L;                                   // one numbering for every invoice, whichever way it is made
     this.sales.sales.ledger = this.inv.L;
@@ -173,7 +173,7 @@ export class OfficeView {
     this.gr = new GrView({ t: c.t, icon: c.icon, today: c.today, money: c.money });
     this.gw = new GwView({ t: c.t, icon: c.icon, today: c.today, grow: () => this.gr.X });
     this.co = new CoView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books, procure: () => this.buy.proc, ...(c.workforce ? { workforce: c.workforce } : {}) });
-    this.fc = new FcView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, crm: () => this.crm.crm, deals: () => this.pipe.deals, commission: () => this.com.X, ...(c.workforce ? { workforce: c.workforce } : {}) });
+    this.fc = new FcView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, crm: () => this.crm.crm, deals: () => this.pipe.deals, base: () => this.acc.books.gl.entity.currency, ...(c.country ? { country: c.country } : {}), commission: () => this.com.X, ...(c.workforce ? { workforce: c.workforce } : {}) });
     this.bd = new BdView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books, deals: () => this.pipe.deals, service: () => this.sd.X, success: () => this.cs.X, ...(c.workforce ? { workforce: c.workforce } : {}) });
     this.ts = new TsView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books });
     this.cf = new CfView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books, treasury: () => (this.ts.X.borrowings.length || this.ts.X.forwards.length || this.ts.X.investments.length || this.ts.X.exposures.length ? tsForecastFrom(this.ts.X) : null), ...(c.payroll ? { payroll: c.payroll } : {}) });

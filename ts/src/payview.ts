@@ -174,7 +174,7 @@ export class PayView {
     if (P.records.length) return;
     const y = +this.day.slice(0, 4), id = (ref: string): string => E.person(ref)?.id ?? "";
     const pays: [string, number][] = [["E-DE-LEAD", 9_600_000], ["E-DE-M1", 7_200_000], ["E-DE-S1", 5_400_000], ["E-DE-S2", 5_000_000], ["E-IE-LEAD", 9_000_000], ["E-IE-M1", 6_600_000], ["E-IE-S1", 4_800_000], ["E-IE-S2", 4_500_000]];
-    for (const [ref, yearly] of pays) if (id(ref)) P.setPay({ person: id(ref), from: `${y}-01-01`, yearly, currency: "EUR", reason: this.t("wf_late_entry") }, "owner");
+    for (const [ref, yearly] of pays) if (id(ref)) P.setPay({ person: id(ref), from: `${y}-01-01`, yearly, currency: this.c.wf.currency(), reason: this.t("wf_late_entry") }, "owner");
     P.addExtra({ person: id("E-DE-S1"), kind: "allowance", name: this.t("py_sample_transport"), monthly: 15_000, from: `${y}-01-01` }, "owner");
     P.addExtra({ person: id("E-IE-M1"), kind: "benefit", name: this.t("py_sample_health"), monthly: 12_000, from: `${y}-01-01` }, "owner");
     P.addProject("P-1001", this.t("py_sample_project"), "owner");

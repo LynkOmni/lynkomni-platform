@@ -154,6 +154,8 @@ export class SurveyDesk {
   addKind: SvDevKind = "kiosk";
   /** The person entering answers on this device is a field worker (answers are marked "Entered by staff"). */
   field = false;
+  /** The place's own currency (its country pack), handed in by the page: a cash reward is recorded in it, never a typed one. */
+  currency: () => string = () => "";
   constructor(private emit: AtEmit, readonly plans: Record<AtTier, SvPlan>, private now: () => number = Date.now) {
     const main: SvSurvey = this.blank("satisfaction"); main.state = "open"; main.sample = true; main.st = "confirmed"; main.after = "lynkqueue";
     const research: SvSurvey = { ...this.blank("research"), questions: [...svTemplate("satisfaction").slice(0, 1), q("most", "best_worst", "ppl_sv_q_most", ["ppl_sv_c_speed", "ppl_sv_c_price", "ppl_sv_c_kindness"]), q("offer", "offer_pick", "ppl_sv_q_offer", ["ppl_sv_c_offer_a", "ppl_sv_c_offer_b"])], sample: true, st: "confirmed" };
@@ -339,7 +341,7 @@ export class SurveyDesk {
     if (this.rewards.some((r) => r.answer === answer)) { this.refused = "one_reward_per_person"; return; }
     const r: SvReward = { id: newId(), answer, kind, state: kind === "cash" ? "paid" : partner ? "coming_to_country" : "sent", amount: 500 };
     this.rewards.unshift(r);
-    if (kind === "cash") this.emit("SurveyCashRewardRecorded", { reward_id: r.id, answer_id: answer, amount: r.amount, currency: "XAF" });
+    if (kind === "cash") this.emit("SurveyCashRewardRecorded", { reward_id: r.id, answer_id: answer, amount: r.amount, currency: this.currency() });
   }
   partnerAnswer(id: string, result: "paid" | "failed"): void { const r = this.rewards.find((x) => x.id === id); if (r && r.state === "sent") r.state = result; }
   askPanel(): void { if (this.plan.panel) this.panel.reached = Math.min(this.panel.wanted, this.panelMembers); }

@@ -9,7 +9,7 @@ import type { SuView } from "./supportal.js";
 export function suSample(): { today: string; role: "supplier_admin"; view: SuView } {
   const clock = { day: "2026-11-02" }, today = (): string => clock.day;
   const S = new LiveSourcing(today); S.people = [{ id: "u-owner", role: "owner" }, { id: "u-buyer", role: "manager" }, { id: "u-staff", role: "staff" }]; S.screening = new SandboxScreening();
-  const IBAN = "GB33 BUKB 2020 1555 5555 55", co = (name: string, tax: string) => ({ name, legal_name: `${name} Ltd`, tax_id: tax, country: "GB", currency: "USD", terms: 30, bank: { iban: IBAN, holder: `${name} Ltd` }, categories: ["packaging"] });
+  const IBAN = "GB33 BUKB 2020 1555 5555 55", co = (name: string, tax: string) => ({ name, legal_name: `${name} Ltd`, tax_id: tax, country: "GB", currency: "GBP", terms: 30, bank: { iban: IBAN, holder: `${name} Ltd` }, categories: ["packaging"] });
   const P = new LiveSupplierPortal(S);
   const me = P.signUp("acct-sample", co("Lakeside Packaging", "GB1000071")).id!, reg = P.supplierOf(me)!;
   for (const id of [P.sendEvidence(me, reg, "tax_registration", "LODOC-2001-0001-1002").id!, P.sendEvidence(me, reg, "bank_letter", "LODOC-2001-0001-2000").id!,

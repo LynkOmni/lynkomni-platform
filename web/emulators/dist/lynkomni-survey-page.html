@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-7B14DPGPmBoBRVdC422nlDS90hIwSJ4aKvDatPR+0Fg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-1b47Qf+PoIn9esCW1YS57nNZRUUYx2KFG8xHDn0BbAc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkSurvey on Your Phone</title>
 <meta name="description" content="Interactive emulator of the LynkSurvey page a person opens on their own phone, with no app and no account: who is asking and why, the code for one answer per phone, one question a page, and thank you with Don't ask me again.">
@@ -7968,6 +7968,7 @@ class SurveyDesk {
     youSaid = "";
     addKind = "kiosk";
     field = false;
+    currency = () => "";
     constructor(emit, plans, now = Date.now) {
         this.emit = emit;
         this.plans = plans;
@@ -8257,7 +8258,7 @@ class SurveyDesk {
         const r = { id: newId(), answer, kind, state: kind === "cash" ? "paid" : partner ? "coming_to_country" : "sent", amount: 500 };
         this.rewards.unshift(r);
         if (kind === "cash")
-            this.emit("SurveyCashRewardRecorded", { reward_id: r.id, answer_id: answer, amount: r.amount, currency: "XAF" });
+            this.emit("SurveyCashRewardRecorded", { reward_id: r.id, answer_id: answer, amount: r.amount, currency: this.currency() });
     }
     partnerAnswer(id, result) { const r = this.rewards.find((x) => x.id === id); if (r && r.state === "sent")
         r.state = result; }
@@ -9609,6 +9610,7 @@ const chip = (s) => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${es
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el)
     el.innerHTML = LOG.html(esc, chip, t("no_events")); });
 const D = new SurveyDesk((type, payload, origin) => { LOG.emit(type, payload, origin); }, DATA.people.survey);
+D.currency = () => C.pack().currency;
 const clock = (ms) => new Intl.DateTimeFormat(`${W.htmlLang()}-${C.pack().code}`, { timeZone: C.pack().tz, hour: "2-digit", minute: "2-digit" }).format(ms);
 const look = () => ({ t, icon, clock, money: (c) => C.money(c, "USD"), online: S.online, partner: !S.realUser, mayManage: false, place: t("sp_place"), powered: `<small class="pb">${esc(t("ppl_qu_powered", { brand: "LynkOmni" }))}</small>` });
 const DM = new DeviceMode(DEVICES, "smartphone");

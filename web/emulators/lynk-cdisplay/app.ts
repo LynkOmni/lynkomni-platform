@@ -27,6 +27,7 @@ const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`statu
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); });
 const Q = new QueueDesk((type, payload, origin) => { LOG.emit(type, payload, origin); }, DATA.people.queue);
 const SV = new SurveyDesk(() => undefined, DATA.people.survey);
+SV.currency = () => C.pack().currency;
 const look = (): QuLook => ({ t, icon, clock: () => "", money: (c) => C.money(c, "USD"), online: S.online, partner: !S.realUser, mayManage: false, place: "", powered: "" });
 const DM = new DeviceMode(DEVICES, "counter-display");
 const DEV = wireDevice(DM, { t, icon: (id) => icon(id), screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => { S.setting = false; draw(); }, redraw: () => draw(), rtl: () => document.getElementById("screen")?.dir === "rtl" });

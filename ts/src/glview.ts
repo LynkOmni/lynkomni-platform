@@ -9,7 +9,7 @@ import type { Line } from "./books.js";
 import { ACC_PEOPLE } from "./accview.js";
 import { GL } from "./gl.generated.js";
 import { GL_EVERY, GL_RISKS, GL_SCHEDULE_KINDS, GL_SEGMENTS, addMonth, monthOf } from "./glclose.js";
-import { GL_DIMENSIONS, GL_ENTITY_KINDS, GL_MASTER_KINDS, GL_PRINCIPLES, GL_RATE_SOURCES, glDecimals, glDayOk } from "./glcore.js";
+import { GL_DIMENSIONS, GL_ENTITY_KINDS, GL_MASTER_KINDS, GL_PRINCIPLES, GL_RATE_SOURCES, glCountryDefaults, glDecimals, glDayOk } from "./glcore.js";
 import type { GlState, Rate } from "./glcore.js";
 import { noticeHtml } from "./errorbox.js";
 import { uploadHtml } from "./placeholder.js";
@@ -55,7 +55,7 @@ export function glAmount(n: number, code: string): string {
 const glMajor = (n: number, d: number): string => { const per = 10 ** d, w = Math.trunc(Math.abs(n) / per), f = Math.abs(n) % per; return `${n < 0 ? "-" : ""}${w}${d ? `.${String(f).padStart(d, "0")}` : ""}`; };
 
 export class GlView {
-  who = "u-owner"; note: { ok: boolean; text: string } | null = null; open = ""; f: Record<string, string> = {};
+  who = "u-owner"; note: { ok: boolean; text: string } | null = null; open = ""; f: Record<string, string> = {}; private picked = new Set<string>();
   br = new DataGrid("br", [], 0); bg = new DataGrid("bg", [], 0); figures: ReportFigures | null = null; trailOf = ""; againNote: { id: string; same: boolean } | null = null; bulkPreview = false;
   tl = new DataGrid("tl", [], 0); at = new DataGrid("at", [], 0); rl = new DataGrid("rl", [], 0); month = ""; runNote: { day: string; template: string; version: number; made: boolean; why: string | null }[] = [];
   dg = new DataGrid("dg", [], 0); ar = new DataGrid("ar", [], 0); gm = new DataGrid("gm", [], 0); mr = new DataGrid("mr", [], 0); jg = new DataGrid("jg", [], 0); cg = new DataGrid("cg", [], 0);
@@ -116,11 +116,13 @@ export class GlView {
   }
   private setup(): string {
     const g = this.L.gl, e = g.entity;
-    for (const [k, v] of Object.entries({ name: e.name, kind: e.kind, jurisdiction: e.jurisdiction || (this.c.country?.() ?? "").toUpperCase(), currency: e.currency, fiscal_start: e.fiscal_start, time_zone: e.time_zone })) this.f[`e_${k}`] ??= v;
+    const home = e.jurisdiction || (this.c.country?.() ?? "").toUpperCase(), d = e.jurisdiction ? null : glCountryDefaults(home);
+    for (const [k, v] of Object.entries({ name: e.name, kind: e.kind, jurisdiction: home, currency: d?.currency ?? e.currency, fiscal_start: e.fiscal_start, time_zone: d?.time_zone ?? e.time_zone })) this.f[`e_${k}`] ??= v;
+    if (g.startedOnly && !this.picked.has("e_jurisdiction")) for (const [k, v] of Object.entries({ jurisdiction: e.jurisdiction, currency: e.currency, time_zone: e.time_zone })) if (!this.picked.has(`e_${k}`)) this.f[`e_${k}`] = v;
     const company = `<section class="of-form"><h2>${glEsc(this.t("gl_company"))}</h2><p class="note">${glEsc(this.t("gl_company_rule"))}</p>
       ${this.field("glName", "e_name", "gl_f_name", "gl_hint_company")}${this.select("glKind", "e_kind", "gl_f_entity_kind", GL_ENTITY_KINDS.map((k) => [k, this.t(`gl_ek_${k}`)] as [string, string]), this.f["e_kind"] ?? "legal_entity")}
-      ${this.select("glJur", "e_jurisdiction", "gl_f_jurisdiction", [...(this.f["e_jurisdiction"] ? [] : [["", this.t("gl_none")] as [string, string]]), ...COUNTRY_CODES.map((c) => [c, this.countryName(c)] as [string, string])], this.f["e_jurisdiction"] ?? "")}${this.select("glCur", "e_currency", "gl_f_currency", CURRENCIES.map((c) => [c, c] as [string, string]), this.f["e_currency"] ?? "USD")}
-      ${this.field("glFiscal", "e_fiscal_start", "gl_f_fiscal_start", "gl_hint_fiscal")}${this.select("glTz", "e_time_zone", "gl_f_time_zone", zones(this.f["e_time_zone"] ?? "UTC").map((z) => [z, z] as [string, string]), this.f["e_time_zone"] ?? "UTC")}
+      ${this.select("glJur", "e_jurisdiction", "gl_f_jurisdiction", [...(this.f["e_jurisdiction"] ? [] : [["", this.t("gl_none")] as [string, string]]), ...COUNTRY_CODES.map((c) => [c, this.countryName(c)] as [string, string])], this.f["e_jurisdiction"] ?? "")}${this.select("glCur", "e_currency", "gl_f_currency", CURRENCIES.map((c) => [c, c] as [string, string]), this.f["e_currency"] ?? e.currency)}
+      ${this.field("glFiscal", "e_fiscal_start", "gl_f_fiscal_start", "gl_hint_fiscal")}${this.select("glTz", "e_time_zone", "gl_f_time_zone", zones(this.f["e_time_zone"] ?? e.time_zone).map((z) => [z, z] as [string, string]), this.f["e_time_zone"] ?? e.time_zone)}
       <div class="acl-acts">${this.btn("entity", "acl_save", "primary")}</div></section>`;
     const ledgers = this.table(["gl_col_ledger", "gl_col_principle", "gl_col_leading"], g.ledgers.map((l) => [glEsc(l.id), glEsc(this.t(`gl_pr_${l.principle}`)), glEsc(this.t(l.leading ? "gl_leading" : "gl_parallel"))]));
     const free = GL_PRINCIPLES.filter((p) => !g.ledgers.some((l) => l.principle === p));
@@ -568,7 +570,13 @@ export class GlView {
     if (rest === "who") { if (ACC_PEOPLE.some((p) => p.id === value)) this.who = value; }
     else if (rest === "f:bank") { if (this.L.useBank(value).ok) { this.f["bank"] = value; this.f["tol"] = glMajor(this.L.bankTolerance, glDecimals(this.L.bankCurrency()) ?? 2); } }
     else if (rest.startsWith("owner:")) this.L.ctl.setOwner(this.month, rest.slice(6), value);
-    else if (rest.startsWith("f:")) this.f[rest.slice(2)] = value;
+    else if (rest === "f:e_jurisdiction") {
+      // choosing the country also chooses its currency and time zone, unless the person already picked those themselves
+      this.f["e_jurisdiction"] = value; this.picked.add("e_jurisdiction"); const d = glCountryDefaults(value);
+      if (d && !this.picked.has("e_currency")) this.f["e_currency"] = d.currency;
+      if (d && !this.picked.has("e_time_zone")) this.f["e_time_zone"] = d.time_zone;
+    }
+    else if (rest.startsWith("f:")) { const k = rest.slice(2); this.f[k] = value; if (k === "e_currency" || k === "e_time_zone") this.picked.add(k); }
     else if (rest.startsWith("grid:")) { const id = rest.split(":")[1] ?? "", g = this.gridOf(id); g?.input(rest.slice(5), value); }
     return true;
   }

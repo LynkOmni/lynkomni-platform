@@ -18,7 +18,9 @@ import type { OutDoc, OutputKind } from "./outputs.js";
 import type { SignLevel } from "./signlive.js";
 
 type Tf = (key: string, vars?: Record<string, string | number>) => string;
-export interface CtCtx { t: Tf; icon: (id: string) => string; today: string; chip: (s: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string }
+export interface CtCtx { t: Tf; icon: (id: string) => string; today: string; chip: (s: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string;
+  /** The business's own currency (its books, else its country's): sample contracts are in it. */
+  currency: () => string }
 export const CONTRACT_PAGES = ["fl_contracts"] as const;
 const ctEsc = (s: unknown): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const ctDigits = (cur: string): number => { try { return new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 2; } catch { return 2; } };
@@ -108,7 +110,7 @@ export class ContractView {
       ${this.grid().html(this.c.t, ctEsc, "of:ct:grid", this.gcWhy)}<div class="acl-acts"><button class="primary" data-act="of:ct:saveclauses">${ctEsc(this.t("ct_save_clauses"))}</button></div>`;
   }
   private terms(): Terms | string {
-    const cur = (this.f["currency"] ?? "").trim().toUpperCase(), value = parseAmount(this.f["value"] ?? "", ctDigits(cur || "USD"));
+    const cur = (this.f["currency"] ?? "").trim().toUpperCase() || this.c.currency(), value = parseAmount(this.f["value"] ?? "", ctDigits(cur));
     const num = (k: string): number => { const s = (this.f[k] ?? "").trim(); return /^\d+$/.test(s) ? Number(s) : -1; };
     if (value === null) return "ct_why_value";
     return { start: (this.f["start"] ?? "").trim(), end: (this.f["end"] ?? "").trim(), value, currency: cur, renewal: this.pick("renewal", this.words("ct_ren_", CT.renewal_modes)) as Terms["renewal"], notice_days: num("notice"), term_months: num("term") };
@@ -195,7 +197,7 @@ export class ContractView {
       k.saveClause("c1", this.t("ct_s_scope"), this.t("ct_s_scope_text")); k.saveClause("c2", this.t("ct_hint_clause_title"), this.t("ct_hint_clause_text")); k.saveClause("c3", this.t("ct_s_law"), this.t("ct_s_law_text"));
     }
     if (!k.contracts.length) {
-      const terms: Terms = { start: `${y}-01-01`, end: `${y}-12-31`, value: 120_000_000, currency: "USD", renewal: "auto", notice_days: 60, term_months: 12 };
+      const terms: Terms = { start: `${y}-01-01`, end: `${y}-12-31`, value: 120_000_000, currency: this.c.currency(), renewal: "auto", notice_days: 60, term_months: 12 };
       const n = Number(k.draft({ kind: "master", title: this.t("ct_hint_title"), account: this.t("crl_hint_company"), clauses: ["c1", "c2", "c3"], terms }, "u-owner").id);
       k.send(n, ["buyer@fabrikam.example"], "simple", "u-owner");
       const r = k.contract(n)!.sign!, h = k.current(k.contract(n)!).hash;

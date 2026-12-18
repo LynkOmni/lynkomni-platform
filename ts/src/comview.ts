@@ -206,10 +206,10 @@ export class ComView {
     const W = this.W, q = qPrev(quarterOf(this.c.today)), now = quarterOf(this.c.today), y = Number(q.slice(0, 4)), start = `${y - 1}-12-01`;
     W.setPolicy({ id: "POL-S", country: "IE", week: ["mon", "tue", "wed", "thu", "fri"], holidays: [], kinds: { annual: { perYear: 40, accrual: "upfront", carryCap: 10, waitingMonths: 0 } } }, "u-owner");
     W.addUnit({ id: "SAL", name: this.t("cm_sample_team"), kind: "department", parent: null, costCentre: "CC-SAL" }, "u-owner");
-    W.addPosition({ id: "LEAD", title: this.t("cm_role_manager"), unit: "SAL", reportsTo: null, budget: 10_000_000, currency: "EUR" }, "u-owner");
+    W.addPosition({ id: "LEAD", title: this.t("cm_role_manager"), unit: "SAL", reportsTo: null, budget: 10_000_000, currency: this.c.books().gl.entity.currency }, "u-owner");
     W.hire({ ref: "grace", name: this.t("of_sample_staff_1"), kind: "permanent", day: start, position: "LEAD", country: "IE", reason: this.t("cm_sample_on") }, "u-hr");
     for (const [ref, name] of [["eric", "of_sample_staff_2"], ["aline", "wk_sample_staff_3"], ["patrick", "wk_sample_staff_4"]] as const) {
-      W.addPosition({ id: `P-${ref}`, title: this.t("cm_role_rep"), unit: "SAL", reportsTo: "LEAD", budget: 6_000_000, currency: "EUR" }, "u-owner");
+      W.addPosition({ id: `P-${ref}`, title: this.t("cm_role_rep"), unit: "SAL", reportsTo: "LEAD", budget: 6_000_000, currency: this.c.books().gl.entity.currency }, "u-owner");
       W.hire({ ref, name: this.t(name), kind: "permanent", day: start, position: `P-${ref}`, country: "IE", reason: this.t("cm_sample_on") }, "u-hr");
     }
     // LynkHR gives its people its own ids; the sample's seats follow them.

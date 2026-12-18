@@ -3,6 +3,7 @@
  *  ts/src/p2plive.ts) and paying suppliers (LynkAcc, ts/src/aplive.ts): payment runs with their bank file through the payment
  *  partner, remittances, money paid in advance, retention, supplier notes, repeating bills and cash needs. Pages are drawn only here
  *  from those engines; words live in web/office (prefix bu_). The host binds data-act (of:bu:...) and data-in (of:bu:...). */
+import { glCountryDefaults } from "./glcore.js";
 import { LiveSuppliers, bankKey } from "./suplive.js";
 import type { SupBank, SupField } from "./suplive.js";
 import { LiveProcure } from "./p2plive.js";
@@ -98,7 +99,7 @@ export class BuyView {
     const g = this.grid("sp", this.spCols(), { terms: "30" }), keep: typeof g.rows = []; let n = 0, why = "";
     for (const r of g.filled()) {
       const terms = Number.parseInt((r["terms"] ?? "").trim() || "30", 10);
-      const res = this.sups.add({ name: r["name"] ?? "", legal_name: r["legal"] ?? "", tax_id: r["tax"] ?? "", country: (r["country"] ?? "").trim().toUpperCase(), currency: (r["currency"] ?? "").trim().toUpperCase() || this.c.books().gl.entity.currency, terms: Number.isNaN(terms) ? -1 : terms, bank: this.bankFrom(r) }, this.who);
+      const res = this.sups.add({ name: r["name"] ?? "", legal_name: r["legal"] ?? "", tax_id: r["tax"] ?? "", country: (r["country"] ?? "").trim().toUpperCase(), currency: (r["currency"] ?? "").trim().toUpperCase() || glCountryDefaults((r["country"] ?? "").trim())?.currency || this.c.books().gl.entity.currency, terms: Number.isNaN(terms) ? -1 : terms, bank: this.bankFrom(r) }, this.who);
       if (res.ok) n++; else { keep.push(r); why ||= res.why ?? ""; }
     }
     g.rows = keep; if (!keep.length) g.reset(1);

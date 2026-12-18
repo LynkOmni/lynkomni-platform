@@ -5,6 +5,7 @@
  *  (ts/src/supplierpage.ts). Pages are drawn only here, on the supplier portal engine (ts/src/supportal.ts) over LynkStock's sourcing
  *  engine, handed in, so what a supplier sees is what LynkStock holds. Words live in web/office (prefix sa_) and web/portal (su_).
  *  The host binds data-act (of:sa:...) and data-in (of:sa:...). */
+import { glCountryDefaults } from "./glcore.js";
 import { LiveSupplierPortal } from "./supportal.js";
 import type { SuRole, SuView } from "./supportal.js";
 import type { CertKind, LiveSourcing, RegCheck } from "./sourcelive.js";
@@ -106,7 +107,7 @@ export class SaView {
     if (s1) { const carl = X.invite("u-owner", "acct-carl", s1.id, "supplier_admin").id; if (carl) X.join(carl, "acct-carl"); this.supplier = carl ?? ""; }
     if (s2) X.invite("u-owner", "acct-dana", s2.id, "bidder");
     // A supplier registers itself and sends its documents; they wait for the business.
-    const lena = X.signUp("acct-lena", { name: this.t("sa_sample_walkup"), legal_name: `${this.t("sa_sample_walkup")} Ltd`, tax_id: "GB1000071", country: "GB", currency: "USD", terms: 30, bank: { iban: "GB33 BUKB 2020 1555 5555 55", holder: `${this.t("sa_sample_walkup")} Ltd` }, categories: [] }).id;
+    const lena = X.signUp("acct-lena", { name: this.t("sa_sample_walkup"), legal_name: `${this.t("sa_sample_walkup")} Ltd`, tax_id: "GB1000071", country: "GB", currency: glCountryDefaults("GB")?.currency ?? "", terms: 30, bank: { iban: "GB33 BUKB 2020 1555 5555 55", holder: `${this.t("sa_sample_walkup")} Ltd` }, categories: [] }).id;
     const reg = lena ? X.supplierOf(lena) : null;
     if (lena && reg) {
       X.sendEvidence(lena, reg, "tax_registration", "LODOC-2001-0001-1002"); X.sendEvidence(lena, reg, "bank_letter", "LODOC-2001-0001-2000");

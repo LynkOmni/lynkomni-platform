@@ -95,9 +95,23 @@ export function verifyAudit(chain: readonly AuditLink[]): number {
   return -1;
 }
 
+/** A country's own currency and main time zone (contract/countries.v1.json through the register), or null when not known.
+ *  A business's books start here; nothing about a business is ever set to a currency or time zone chosen for it elsewhere. */
+export const glCountryDefaults = (code: string): { currency: string; time_zone: string } | null => {
+  const v = (GL.country_money as unknown as Record<string, readonly [string, string]>)[(code || "").toUpperCase()];
+  return v && isCurrency(v[0]) ? { currency: v[0], time_zone: v[1] && timeZoneOk(v[1]) ? v[1] : "UTC" } : null;
+};
+
+/** The business's own currency: its books' when it keeps books, else its country's, and only when neither is known the
+ *  register's fallback. Every service that needs "the business's currency" asks here, never types a currency of its own. */
+export const businessCurrency = (bookCurrency?: string | null, country?: string | null): string =>
+  (bookCurrency && isCurrency(bookCurrency) ? bookCurrency : null) ?? glCountryDefaults(country ?? "")?.currency ?? GL_FALLBACK_CURRENCY;
+/** Used only when neither the books nor the country is known (a page with no business yet). */
+export const GL_FALLBACK_CURRENCY = "USD";
+
 /** One legal entity's enterprise settings and records. */
 export class GlCore {
-  entity: Entity = { id: "E1", name: "", kind: "legal_entity", jurisdiction: "", currency: "USD", fiscal_start: "01-01", time_zone: "UTC", parent: null };
+  entity: Entity = { id: "E1", name: "", kind: "legal_entity", jurisdiction: "", currency: GL_FALLBACK_CURRENCY, fiscal_start: "01-01", time_zone: "UTC", parent: null };
   ledgers: Ledger[] = [{ id: "L1", principle: "ifrs", leading: true }];
   dims: Record<string, DimValue[]> = {};
   needs: Record<string, string[]> = {};
@@ -110,6 +124,17 @@ export class GlCore {
   now: () => string = () => new Date().toISOString().slice(0, 19) + "Z";
 
   // ---- the entity, its ledgers and the group chart (ORG-001, ORG-002, GL-001) ----------------------------------------------
+  /** Books not yet set up start in their country: its code, its own currency and its main time zone. Only while the profile
+   *  was never saved (no jurisdiction yet); the owner still confirms or changes them on the company profile. */
+  startIn(country: string): boolean {
+    const d = glCountryDefaults(country), code = (country || "").toUpperCase();
+    if (!d || (this.entity.jurisdiction && !this.started) || this.entity.jurisdiction === code) return false;
+    this.entity = { ...this.entity, jurisdiction: code, currency: d.currency, time_zone: d.time_zone }; this.started = true;
+    return true;
+  }
+  /** True while the profile only holds the country's starting values (never saved by a person). */
+  private started = false;
+  get startedOnly(): boolean { return this.started; }
   setEntity(e: Partial<Entity>, by: string): GlResult {
     const next: Entity = { ...this.entity, ...e };
     if (!next.name.trim()) return no("gl_why_name");
@@ -118,7 +143,7 @@ export class GlCore {
     if (!isCurrency(next.currency)) return no("gl_why_currency");
     if (!fiscalStartOk(next.fiscal_start)) return no("gl_why_fiscal");
     if (!timeZoneOk(next.time_zone)) return no("gl_why_time_zone");
-    this.entity = next;
+    this.entity = next; this.started = false;
     this.link("entity", next.id, by);
     return yes(next.id);
   }

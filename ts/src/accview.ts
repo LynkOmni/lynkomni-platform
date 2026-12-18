@@ -29,7 +29,7 @@ import { saveBarHtml } from "./pagekit.js";
 import { uploadHtml } from "./placeholder.js";
 
 type Tf = (key: string, vars?: Record<string, string | number>) => string;
-export interface AccCtx { people?: readonly AccPerson[]; keep?: { get: (k: string) => string | null; set: (k: string, v: string | null) => void }; business?: () => string; online?: () => boolean; decimals?: number; t: Tf; money: (minor: number) => string; icon: (id: string) => string; chip: (s: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string; today: string; taxBp: () => number }
+export interface AccCtx { people?: readonly AccPerson[]; /** The business's country: empty books start in its currency and time zone. */ country?: () => string; keep?: { get: (k: string) => string | null; set: (k: string, v: string | null) => void }; business?: () => string; online?: () => boolean; decimals?: number; t: Tf; money: (minor: number) => string; icon: (id: string) => string; chip: (s: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string; today: string; taxBp: () => number }
 export const ACC_PAGES = ["acc_overview", "acc_record", "acc_receivables", "acc_bills", "acc_claims", "acc_bank", "acc_journal", "acc_adjust", "acc_assets", "acc_reconcile", "acc_reports", "acc_close", "acc_group"] as const;
 export const ACC_KINDS = ["sale", "received", "expense", "bill", "claim", "owner_in", "drawings", "payout", "journal", "opening", "account"] as const;
 /** Adjustments a person chooses on the adjustments page (the year-end close has its own button on the close page). */
@@ -88,6 +88,7 @@ export class AccView {
   constructor(private c: AccCtx) {
     this.team = c.people?.length ? c.people : ACC_PEOPLE;
     this.books = LiveBooks.restore(this.team, c.keep?.get(ACC_KEEP) ?? null);
+    this.books.startIn(c.country?.() ?? "");
     this.sampleOn = this.books.entries.length > 0 && c.keep?.get(`${ACC_KEEP}.sample`) === "1";
     this.clearForm();
   }
@@ -188,6 +189,7 @@ export class AccView {
   /** The page last drawn: a message belongs to the page it was made on and is cleared when another page opens. */
   private shown = "";
   draw(page: string): string {
+    this.books.startIn(this.c.country?.() ?? "");   // empty books follow the business's country until a person saves the profile
     if (page !== this.shown) { if (this.shown) this.note = null; this.shown = page; }
     if (this.c.online?.() ?? true) this.sends.online();
     switch (page) {
@@ -976,6 +978,7 @@ export class AccView {
     if (id === this.cur || !this.grp.cos.some((c) => c.id === id)) return;
     this.persist(); this.cur = id;
     this.books = LiveBooks.restore(this.team, this.c.keep?.get(id === "main" ? ACC_KEEP : `${ACC_KEEP}.e.${id}`) ?? null); this.sampleOn = false; this.note = null;
+    if (id === "main") this.books.startIn(this.c.country?.() ?? "");
     this.tbRowsFor(id);
   }
   /** The trial balance table always shows the company that is open: its kept trial balance as rows, or empty rows to type. */
@@ -1132,7 +1135,7 @@ export class AccView {
   private actOn(k: string, v: string, w: string, a: string, L: LiveBooks, who: string, today: string): void {
     if (this.grpAct(k, v)) return;
     if (k === "sample") { this.books = sampleBooks(this.team, this.c.taxBp()); this.sampleOn = true; this.note = null; }
-    else if (k === "fresh") { this.books = new LiveBooks(this.team); this.sampleOn = false; this.note = null; }
+    else if (k === "fresh") { this.books = new LiveBooks(this.team); this.books.startIn(this.c.country?.() ?? ""); this.sampleOn = false; this.note = null; }
     else if (k === "kind") { this.kind = (ACC_KINDS as readonly string[]).includes(v) ? v as Kind : "sale"; this.note = null; }
     else if (k === "go") this.jump = v;
     else if (k === "new") { this.kind = (ACC_KINDS as readonly string[]).includes(v) ? v as Kind : "sale"; this.note = null; this.jump = "acc_record"; }

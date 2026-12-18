@@ -20,7 +20,9 @@ import type { OutDoc, OutputKind } from "./outputs.js";
 import { CRM } from "./crm.generated.js";
 
 type Tf = (key: string, vars?: Record<string, string | number>) => string;
-export interface PipeCtx { t: Tf; icon: (id: string) => string; today: string; crm: () => LiveCRM; now?: () => string }
+export interface PipeCtx { t: Tf; icon: (id: string) => string; today: string; crm: () => LiveCRM; now?: () => string;
+  /** The business's own currency (its books, else its country's): sample deals are in it. */
+  currency: () => string }
 export const PIPE_PAGES = ["crm_leads", "crm_routing", "crm_deals", "crm_pipeline"] as const;
 /** The people of the sample business, each in the one sales team (the owner sees everything). */
 export const PIPE_PEOPLE: readonly DealPerson[] = ACC_PEOPLE.map((p) => ({ id: p.id, role: p.role, team: p.role === "owner" ? "" : "sales" }));
@@ -302,7 +304,7 @@ export class PipeView {
     }
     if (!this.deals.deals.length) {
       const acc = crm.liveAccounts().find((a) => !a.parent)!, cs = crm.contactsAt(acc.id);
-      this.deals.open({ name: `${acc.name} rollout`, account: acc.id, pipeline: "P1", amount: 48000000, currency: "USD", close: this.c.today.slice(0, 4) + "-12-31", owner: "u-amina" }, owner);
+      this.deals.open({ name: `${acc.name} rollout`, account: acc.id, pipeline: "P1", amount: 48000000, currency: this.c.currency(), close: this.c.today.slice(0, 4) + "-12-31", owner: "u-amina" }, owner);
       this.deals.addMember(1, "u-jean", "manager", owner);
       if (cs[0]) this.deals.setStakeholder(1, { contact: cs[0].id, role: "economic_buyer", influence: 3, stance: "neutral", reports_to: null }, owner);
       this.deals.answer(1, "Pain confirmed", "u-amina");
@@ -338,7 +340,7 @@ export class PipeView {
     this.note = why.length ? { ok: false, text: `${good ? `${this.t("crl_added", { n: good })} ` : ""}${this.t("crl_rows_to_fix", { n: why.length })}` } : { ok: true, text: this.t("crl_added", { n: good }) };
   }
   private openDeal(): void {
-    const cur = (this.f["d_currency"] ?? "").trim().toUpperCase(), amount = parseAmount(this.f["d_amount"] ?? "", digitsOf(cur || "USD"));
+    const cur = (this.f["d_currency"] ?? "").trim().toUpperCase() || this.c.currency(), amount = parseAmount(this.f["d_amount"] ?? "", digitsOf(cur));
     const accounts = this.crm().liveAccounts(), pipes = this.deals.pipelines;
     const r = this.deals.open({ name: this.f["d_name"] ?? "", account: this.f["d_account"] ?? accounts[0]?.id ?? "", pipeline: this.f["d_pipeline"] ?? pipes[0]?.id ?? "", amount: amount ?? -1, currency: cur, close: (this.f["d_close"] ?? "").trim(), owner: this.who }, this.who);
     this.why(r, "pl_deal_opened");

@@ -266,7 +266,7 @@ export class TsView {
   }
 
   // ---- the sample ------------------------------------------------------------------------------------------------------------------
-  /** A syndicated loan with covenants, a bond at amortised cost, two euro payables, a validated policy and a hedged forward (invented). */
+  /** A syndicated loan with covenants, a bond at amortised cost, two foreign-currency payables, a validated policy and a hedged forward (invented). */
   loadSample(): void {
     const X = this.X, b = this.c.books(), A = "u-amina", J = "u-jean", O = "u-owner", today = this.c.today;
     if (X.borrowings.length) { this.sampleOn = true; return; }
@@ -278,10 +278,12 @@ export class TsView {
     const V = X.addInvestment({ name: this.t("ts_s_bond"), issuer: this.t("ts_s_issuer"), face: 10_000_000, price: 9_730_000, couponBp: 400, dayCount: "30_360", every: 12, start, maturity: mat, model: "hold_to_collect", sppi: true, framework: "ifrs9" }, A);
     if (V.ok) { X.approveInvestment(V.id!, J); ok(X.buy(V.id!, A)); X.setRisk(V.id!, { stage: 1, pd12Bp: 50, pdLifeBp: 300, lgdBp: 4500, source: this.t("ts_s_rating") }, A); ok(X.postCreditLoss(V.id!, start, A)); ok(X.postInvestmentPeriod(V.id!, 1, A)); }
     const due = addMonths(today, 2), trade = addMonths(today, -1);
-    const P = X.addExposure({ kind: "payable", currency: "EUR", amount: 4_900_000, due, ref: this.t("ts_s_payable") }, A);
-    const pol = X.addPolicy({ objective: this.t("ts_s_objective"), strategy: this.t("ts_s_strategy"), hedged_risk: "EUR/USD", instrument: "fx_forward", ratio_bp: 10000, method: "dollar_offset" }, A);
+    // The hedged payable is in a currency other than the books' own: euros, or US dollars when the books are in euros.
+    const fx = X.base === "EUR" ? "USD" : "EUR";
+    const P = X.addExposure({ kind: "payable", currency: fx, amount: 4_900_000, due, ref: this.t("ts_s_payable") }, A);
+    const pol = X.addPolicy({ objective: this.t("ts_s_objective"), strategy: this.t("ts_s_strategy"), hedged_risk: `${fx}/${X.base}`, instrument: "fx_forward", ratio_bp: 10000, method: "dollar_offset" }, A);
     if (pol.ok) X.validatePolicy(pol.id!, O);
-    const F = X.addForward({ name: this.t("ts_s_forward"), buy: "EUR", notional: 5_000_000, rate: { num: 11000, den: 10000, source: this.t("ts_s_quote") }, trade, maturity: due }, A);
+    const F = X.addForward({ name: this.t("ts_s_forward"), buy: fx, notional: 5_000_000, rate: { num: 11000, den: 10000, source: this.t("ts_s_quote") }, trade, maturity: due }, A);
     if (F.ok && P.ok && pol.ok) { X.approveForward(F.id!, J); X.designate(F.id!, { policy: pol.id!, exposure: P.id!, from: trade }, A); ok(X.mark(F.id!, { date: today, rate: { num: 11200, den: 10000, source: this.t("ts_s_quote") } }, A)); }
     this.who = A; this.sampleOn = true; this.open = L.id ?? "";
   }

@@ -198,6 +198,7 @@ function activePayment(): PaymentPayload | undefined { return S.current?.payment
 // ---- the printer --------------------------------------------------------------------------------------------------
 /** LynkAttend and LynkQueue on this terminal (ts/src/peoplehub.ts): the same engine as the Business app, writing to this log. */
 const PH = new PeopleHub((type, payload, origin) => emit(type, payload, origin), Date.now, DATA.people.attend, DATA.people.queue, DATA.people.survey);
+PH.currency = () => pack().currency;
 PH.q.ownPrinter = true;                                                 // the terminal prints tickets on its own receipt printer
 /** How the LynkAttend screens look on this terminal, and the door speaking the person's own language after the PIN. */
 const atLook = (): AtLook => ({ t, icon, clock: (ms) => clock(ms), money: (c) => formatMoney(c, "USD", locale()), online: S.online, partner: !S.realUser, mayManage: S.role === "owner" || S.role === "manager" });

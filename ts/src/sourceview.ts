@@ -3,6 +3,7 @@
  *  agreements with release orders, change orders, the catalogue and renewal alerts; spend, concentration and scorecards. Pages are
  *  drawn only here from LynkStock's sourcing engine (ts/src/sourcelive.ts), which joins LynkAcc's supplier list when the business
  *  keeps one. Words live in web/office (prefix sc_). The host binds data-act (of:sc:...) and data-in (of:sc:...). */
+import { glCountryDefaults } from "./glcore.js";
 import { LiveSourcing } from "./sourcelive.js";
 import type { AgreementKind, EventKind, CertKind, RegCheck, Registration, SourcingEvent } from "./sourcelive.js";
 import type { LiveSuppliers } from "./suplive.js";
@@ -241,13 +242,13 @@ export class SourceView {
     this.day = back(60);
     names.forEach((n, i) => {
       const name = this.t(n);
-      E.register({ name, legal_name: `${name} Ltd`, tax_id: `GB10000${i}1`, country: "GB", currency: "USD", terms: 30, bank: { iban: IBAN, holder: `${name} Ltd` }, categories: [this.t("sc_sample_category")] }, "u-amina");
+      E.register({ name, legal_name: `${name} Ltd`, tax_id: `GB10000${i}1`, country: "GB", currency: glCountryDefaults("GB")?.currency ?? "", terms: 30, bank: { iban: IBAN, holder: `${name} Ltd` }, categories: [this.t("sc_sample_category")] }, "u-amina");
       E.tick(name, "tax_registration", `LODOC-${1001 + i}`, "u-amina"); E.tick(name, "bank_letter", `LODOC-${1101 + i}`, "u-amina");
       const s = E.screen(name); if (s.ok) E.screeningAnswer(s.id!, "clear");
       E.addCertificate(name, { kind: "quality", number: `Q-${100 + i}`, expires: i === 2 ? ahead(20) : ahead(400) });
       E.approve(name, "u-jean");
     });
-    const late = this.t("sc_sample_s6"); E.register({ name: late, legal_name: `${late} Ltd`, tax_id: "GB1000061", country: "GB", currency: "USD", terms: 30, bank: null, categories: [] }, "u-amina");
+    const late = this.t("sc_sample_s6"); E.register({ name: late, legal_name: `${late} Ltd`, tax_id: "GB1000061", country: "GB", currency: glCountryDefaults("GB")?.currency ?? "", terms: 30, bank: null, categories: [] }, "u-amina");
     const sc = E.screen(late); if (sc.ok) E.screeningAnswer(sc.id!, "possible_match");
     const [s1, s2, s3, s4] = names.map((n) => E.reg(this.t(n))!.id);
     const ev = E.createEvent({ title: this.t("sc_sample_event"), kind: "rfq", lines: [{ sku: "DOCK-1", qty: 200_000, unit: "each" }], closes: back(50), priceWeight: 7000, criteria: [{ key: this.t("sc_sample_quality"), weight: 3000 }] }, "u-amina");
@@ -284,7 +285,7 @@ export class SourceView {
     else if (k === "grid") { const g = this.gridById(v); if (g) { const n = g.act(parts.slice(3).join(":")); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; } }
     else if (k === "register") {
       const iban = (this.f["iban"] ?? "").trim(), terms = Number.parseInt(this.f["terms"] ?? "", 10);
-      const r = E.register({ name: this.f["name"] ?? "", legal_name: this.f["legal"] ?? "", tax_id: this.f["tax"] ?? "", country: (this.f["country"] ?? "").trim().toUpperCase(), currency: (this.f["currency"] ?? "").trim().toUpperCase(), terms: Number.isNaN(terms) ? -1 : terms,
+      const r = E.register({ name: this.f["name"] ?? "", legal_name: this.f["legal"] ?? "", tax_id: this.f["tax"] ?? "", country: (this.f["country"] ?? "").trim().toUpperCase(), currency: (this.f["currency"] ?? "").trim().toUpperCase() || (glCountryDefaults((this.f["country"] ?? "").trim())?.currency ?? ""), terms: Number.isNaN(terms) ? -1 : terms,
         bank: iban ? { iban, holder: this.f["holder"] ?? "" } : null, categories: (this.f["cats"] ?? "").split(",") }, who);
       this.said(r, "sc_ok_registered", { no: r.id ?? "" }); if (r.ok) for (const x of ["name", "legal", "tax", "country", "currency", "terms", "iban", "holder", "cats"]) this.f[x] = "";
     }
