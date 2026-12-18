@@ -59,13 +59,15 @@ export function tabsHtml(reg: NavRegister, look: BarLook, o: { kind: string; lay
 
 /** The first column of the two-level side bar on a computer: Home, Inbox, Track, the person's pins and All services; at the
  *  bottom Emulators, Automations, Settings and Help (Settings and Help can never be hidden). */
-export function firstColumnHtml(reg: NavRegister, look: BarLook, o: { current: string; pins?: { id: string; label: string; icon: string }[]; hidden?: readonly string[]; act?: string }): string {
+export function firstColumnHtml(reg: NavRegister, look: BarLook, o: { current: string; pins?: { id: string; label: string; icon: string }[]; hidden?: readonly string[]; act?: string; lang?: string }): string {
   const hidden = new Set((o.hidden ?? []).filter((h) => !reg.rail.never_hidden.includes(h)));
   const act = o.act ?? "nav";
   // MENU ORDER (owner 2026-12-18): Home, Inbox and Track stay first (most used; catalog/navigation.v1.json menu_order fixed
   // rail.top), the person's pins follow, the middle (All services, Automations, Emulators) is alphabetical, Settings and Help last.
   const mostUsed = ["home", "inbox", "track"], anchors = ["settings", "help"];
-  const middle = [...reg.rail.top, ...reg.rail.bottom].filter((id) => !mostUsed.includes(id) && !anchors.includes(id) && id !== "pins");
+  // drawn already in the reader's alphabet, so the page never has to move it after drawing
+  const middle = menuOrder([...reg.rail.top, ...reg.rail.bottom].filter((id) => !mostUsed.includes(id) && !anchors.includes(id) && id !== "pins")
+    .map((id) => ({ id, label: ashWord(look, id) })), o.lang ?? "en").map((m) => m.id);
   const one = (id: string): string => hidden.has(id) ? "" : ashTab(look, id, o.current, act);
   const pins = (o.pins ?? []).map((p) => `<button data-act="${ashEsc(act)}:${ashEsc(p.id)}"${p.id === o.current ? ' aria-current="page"' : ""}>${look.icon(p.icon)}<span>${ashEsc(p.label)}</span></button>`).join("");
   return `<nav class="ash-first" aria-label="LynkOmni"><div class="ash-top"><div class="ash-col" data-order="fixed" data-why="most_used">${mostUsed.filter((id) => reg.rail.top.includes(id)).map(one).join("")}</div>`

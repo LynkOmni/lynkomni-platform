@@ -1,5 +1,6 @@
 import { paymentOptions } from "./payments.js";
 import { plainOf } from "./names.js";
+import { menuOrder } from "./navigation.js";
 /** LynkOmni footer: one model for every site and app. Menus use ecosystem names, copyright is fixed text, the year follows the viewer's
  *  time zone, language and payment methods follow the country pack. Translations are by the system and pass the full translation testing (catalog/translation-quality.v1.json). */
 export interface Pack { code: string; name: string; currency: string; tz: string; languages: string[]; providers: string[]; card_networks: string[]; wallets: string[] }
@@ -142,26 +143,29 @@ export const FOOTER_EMAIL_ID = "fnewsEmail";
 /** out draws each link that leaves LynkOmni (the social channels): the page passes ts/src/outlink.ts outLinkHtml, so they open
  *  in a new tab only after the leaving notice (EXTERNAL LINKS, owner 2026-12-08); the footer never draws its own outside link. */
 export function mainFooterHtml(f: ReturnType<typeof buildFooter>, esc: (s: string) => string, icon: (id: string) => string, out: (href: string, label: string) => string, logo?: { light: string; dark: string }, emailBox?: (label: string) => string, art?: { light: string; dark: string }): string {
+  // MENU ORDER: every list is drawn already in the reader's alphabet, so the page never moves it again after drawing (a moved
+  // list costs a second layout on every draw; ts/src/menuorder.ts only checks it).
+  const az = <T,>(xs: readonly T[], label: (x: T) => string): T[] => menuOrder(xs.map((x, n) => ({ id: String(n).padStart(5, "0"), label: label(x), x })), f.lang).map((m) => m.x);
   const link = (i: Item): string => `<li><a href="${esc(i.href)}">${i.plain ? `<span class="fname">${esc(i.label)}</span> <span class="fplain">(${esc(i.plain)})</span>` : esc(i.label)}</a></li>`;
-  const cols = f.columns.map((c) => `<section class="fcol" data-span="${c.span}" style="--span:${c.span}" data-label="${esc(c.title)}"><h3>${esc(c.title)}</h3><ul data-order="alpha" data-find="off" data-menu="foot:${esc(c.title)}">${c.items.map(link).join("")}</ul></section>`).join("");
+  const colsOf = f.columns.map((c) => ({ title: c.title, html: `<section class="fcol" data-span="${c.span}" style="--span:${c.span}" data-label="${esc(c.title)}"><h3>${esc(c.title)}</h3><ul data-order="alpha" data-find="off" data-menu="foot:${esc(c.title)}">${az(c.items, (i) => i.label).map(link).join("")}</ul></section>` }));
   const mark = logo ? `<a class="flogo" href="/" aria-label="${esc(f.labels.home)}"><span class="on-light">${logo.light}</span><span class="on-dark">${logo.dark}</span></a>` : "";
   const SOCIAL_NAMES: Record<string, string> = { linkedin: "LinkedIn", x: "X", facebook: "Facebook", instagram: "Instagram", youtube: "YouTube", tiktok: "TikTok" };
-  const social = f.socialLinks.map((s) => `<li>${out(s.href, SOCIAL_NAMES[s.id] ?? s.id)}</li>`).join("");
-  const pay = f.payments.options.map((o) => `<li class="fpay"><span class="ic" aria-hidden="true">${icon(o.icon)}</span>${esc(o.label)}</li>`).join("");
+  const social = az(f.socialLinks, (s) => SOCIAL_NAMES[s.id] ?? s.id).map((s) => `<li>${out(s.href, SOCIAL_NAMES[s.id] ?? s.id)}</li>`).join("");
+  const pay = az(f.payments.options, (o) => o.label).map((o) => `<li class="fpay"><span class="ic" aria-hidden="true">${icon(o.icon)}</span>${esc(o.label)}</li>`).join("");
   const n = f.newsletter;
   // the newsletter's topics follow the order of the eight groups' labels, sorted with the rest on screen (MENU ORDER)
-  const topics = n.topics.map((x, i) => `<label class="ftopic"><input type="checkbox" name="topic${i}"> ${esc(x)}</label>`).join("");
+  const topics = az(n.topics.map((x, i) => ({ x, i })), (o) => o.x).map(({ x, i }) => `<label class="ftopic"><input type="checkbox" name="topic${i}"> ${esc(x)}</label>`).join("");
   // Every list flows into balanced columns beside the newsletter, so the columns end level and nothing is left empty (owner,
   // 29 November 2026); on a narrow footer the newsletter goes below and the lists keep as many columns as fit.
   return `<footer class="mainfoot" role="contentinfo" aria-label="${esc(f.labels.footer)}">
-${mark}<p class="ftag">${esc(f.tagline)}</p><div class="fbody"><div class="fcols" data-order="alpha" data-find="off" data-menu="foot">${cols}
-<section class="fcol" data-span="1" data-label="${esc(f.payments.title)}"><h3>${esc(f.payments.title)}</h3><ul class="fpays" data-order="alpha" data-find="off" data-menu="foot:pay">${pay}</ul></section>
-<section class="fcol" data-span="1" data-label="${esc(f.labels.social)}"><h3>${esc(f.labels.social)}</h3><ul data-order="alpha" data-find="off" data-menu="foot:social">${social}</ul></section>
-<section class="fcol" data-span="1" data-label="${esc(f.labels.download)}"><h3>${esc(f.labels.download)}</h3><ul data-order="alpha" data-find="off" data-menu="foot:download">${f.download.map((d) => `<li><a href="/download#${esc(d.id)}">${esc(d.label)}</a></li>`).join("")}</ul></section></div>
+${mark}<p class="ftag">${esc(f.tagline)}</p><div class="fbody"><div class="fcols" data-order="alpha" data-find="off" data-menu="foot">${az([...colsOf,
+{ title: f.payments.title, html: `<section class="fcol" data-span="1" data-label="${esc(f.payments.title)}"><h3>${esc(f.payments.title)}</h3><ul class="fpays" data-order="alpha" data-find="off" data-menu="foot:pay">${pay}</ul></section>` },
+{ title: f.labels.social, html: `<section class="fcol" data-span="1" data-label="${esc(f.labels.social)}"><h3>${esc(f.labels.social)}</h3><ul data-order="alpha" data-find="off" data-menu="foot:social">${social}</ul></section>` },
+{ title: f.labels.download, html: `<section class="fcol" data-span="1" data-label="${esc(f.labels.download)}"><h3>${esc(f.labels.download)}</h3><ul data-order="alpha" data-find="off" data-menu="foot:download">${az(f.download, (d) => d.label).map((d) => `<li><a href="/download#${esc(d.id)}">${esc(d.label)}</a></li>`).join("")}</ul></section>` }], (c) => c.title).map((c) => c.html).join("\n")}</div>
 <div class="fnews" role="group" aria-labelledby="fnewsTitle"><div class="fnews-text"><h3 id="fnewsTitle"><span class="fname">${esc(n.name)}</span> <span class="fplain">(${esc(n.plain)})</span></h3><p class="fnews-title">${esc(n.title)}</p><p>${esc(n.text)}</p>${art ? `<span class="fart" aria-hidden="true"><span class="on-light">${art.light}</span><span class="on-dark">${art.dark}</span></span>` : ""}</div><div class="fnews-form">${emailBox ? emailBox(n.email) : ""}
 <fieldset><legend>${esc(f.labels.topics)}</legend><span class="ftopics" data-order="alpha" data-find="off" data-menu="foot:topics">${topics}</span></fieldset><label class="fconsent"><input type="checkbox" required> <span>${esc(n.consent)}</span></label>
 <button type="button" data-act="footer:news"${emailBox ? ` data-needs-email="${FOOTER_EMAIL_ID}" disabled` : ""}>${esc(n.button)}</button><p class="fnote">${esc(n.note)}</p></div></div></div>
-<div class="flegal"><p class="fcopy">${esc(f.legal.copyright)}</p><ul data-order="alpha" data-find="off" data-menu="foot:legal">${f.legal.links.map(link).join("")}</ul></div></footer>`;
+<div class="flegal"><p class="fcopy">${esc(f.legal.copyright)}</p><ul data-order="alpha" data-find="off" data-menu="foot:legal">${az(f.legal.links, (i) => i.label).map(link).join("")}</ul></div></footer>`;
 }
 /** The short footer inside apps (section 26 C): one line, the fixed copyright text with the year in the viewer's time zone. */
 export const shortFooterHtml = (now: Date, tz: string): string => `<footer class="shortfoot" role="contentinfo"><p>${shortFooter(now, tz)}</p></footer>`;

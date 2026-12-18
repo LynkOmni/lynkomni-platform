@@ -4,6 +4,7 @@ What changed in each version, in plain words, newest first. Version numbers: `0.
 
 ## v0.210.4 (2026-12-18)
 - LynkSupport's plain word is now Help (owner; it was "Help & support"), in all 51 languages, wherever the plain word shows beside the name (menus, the footer, search, help and the names list).
+- Faster taps: the footer and the side bar are now drawn already in A to Z order, so a page no longer moves them again after every draw (MENU ORDER had slowed the owner view's first tap past its 120 ms limit).
 
 ## v0.210.3 (2026-12-18)
 LynkOmni Support is now called by its short name LynkSupport across the whole LynkOmni ecosystem (owner).
