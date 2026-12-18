@@ -242,33 +242,77 @@ export function watchNames(root: Element, say: () => Say | undefined, mode: () =
   // plain word needs the page's styles, and reading them in the middle of a redraw made the browser work the whole screen out
   // twice (about 45 ms of a launcher tap on a slow phone). Marking waits for the next frame, when the styles are already known,
   // and a timer catches a page that is not drawing frames. The marks are the same; they appear one frame later.
-  let busy = false, due = false;
+  let busy = false, due = false, lastInput = -Infinity;
   const pending = new Set<Element>();
+  const doc = root.ownerDocument;
+  for (const k of ["pointerdown", "keydown", "click"]) doc?.addEventListener(k, () => { lastInput = view?.performance?.now() ?? 0; }, { capture: true, passive: true });
   const flush = (): void => {
     if (!due) return;
     due = false;
     const roots = [...pending].filter((e) => e.isConnected); pending.clear();
     busy = true;
     try {
-      for (const e of roots) if (!roots.some((o) => o !== e && o.contains(e))) explainNames(e, say(), mode());
+      for (const e of roots) if (!roots.some((o) => o !== e && o.contains(e))) { nmUnwrapEarly(e); explainNames(e, say(), mode()); }
     } finally { obs.takeRecords(); busy = false; }
   };
   const obs = new Obs((records) => {
     if (busy) return;
+    const fresh: Element[] = [];
     for (const r of records) {
       for (const n of Array.from(r.addedNodes)) {
-        if (n.nodeType === 1) pending.add(n as Element);
-        else if (n.nodeType === 3 && n.parentElement) pending.add(n.parentElement);
+        if (n.nodeType === 1) { pending.add(n as Element); fresh.push(n as Element); }
+        else if (n.nodeType === 3 && n.parentElement) { pending.add(n.parentElement); fresh.push(n.parentElement); }
       }
-      if (r.type === "characterData" && r.target.parentElement) pending.add(r.target.parentElement);
+      if (r.type === "characterData" && r.target.parentElement) { pending.add(r.target.parentElement); fresh.push(r.target.parentElement); }
     }
-    if (!pending.size || due) return;
+    if (!pending.size) return;
+    // Before the screen is painted, every new name gets a plain mark at once (its plain word on hover and for screen readers),
+    // with no style read, so a page that draws itself again never shows a name without its plain word for a frame (seen as a
+    // flicker on the betting counter, v0.210.2). The full marking, which may add the plain word in brackets, follows a frame later.
+    // Right after a tap or a key the screen is new anyway, and the tap must stay fast: the early marks are for a page that draws
+    // itself again on its own (a timer, an answer arriving), where an unmarked frame shows as a flicker.
+    const quiet = (view?.performance?.now() ?? 0) - lastInput > NM_AFTER_INPUT_MS;
+    if (quiet) busy = true;
+    if (quiet) try {
+      const live = [...new Set(fresh)].filter((e) => e.isConnected);
+      for (const e of live) if (!live.some((o) => o !== e && o.contains(e)) && (e.textContent ?? "").includes("Lynk")) nmMarkEarly(e, say(), mode());
+    } finally { obs.takeRecords(); busy = false; }
+    if (due) return;
     due = true;
     if (view?.requestAnimationFrame) view.requestAnimationFrame(() => view.requestAnimationFrame(flush));
     view?.setTimeout(flush, 250);
   });
   obs.observe(root, { childList: true, subtree: true, characterData: true });
   return () => obs.disconnect();
+}
+
+/** How long after a tap or key a redraw counts as part of it (no early marks then). */
+const NM_AFTER_INPUT_MS = 250;
+/** Plain marks at once, before a paint and without reading any style: each name in new text becomes a marked name with its plain
+ *  word on hover and for screen readers (class lname-early). explainNames' full pass, a frame later, takes them back first. */
+function nmMarkEarly(root: Element, say: Say | undefined, mode: NamesMode): void {
+  const doc = root.ownerDocument; if (!doc) return;
+  if (root.closest(NM_SKIP)) return;
+  // Only text that holds a name is visited: the filter runs inside the browser's own walk.
+  const walker = doc.createTreeWalker(root, 4 /* text */, { acceptNode: (n) => ((n as Text).data.includes("Lynk") ? 1 : 3) }), texts: Text[] = [];
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) { const t = n as Text; if (t.parentElement && !t.parentElement.closest(NM_SKIP)) texts.push(t); }
+  for (const t of texts) {
+    const found = findNames(t.data); if (!found.length) continue;
+    const frag = doc.createDocumentFragment(); let at = 0;
+    for (const h of found) {
+      if (h.start > at) frag.append(t.data.slice(at, h.start));
+      const span = nmMark(doc, h.name, say, mode, false, false, null); span.classList.add("lname-early"); frag.append(span);
+      at = h.end;
+    }
+    if (at < t.data.length) frag.append(t.data.slice(at));
+    t.replaceWith(frag);
+  }
+}
+/** Takes the early marks inside root back to plain text, so the full pass decides each mark as if it were new. */
+function nmUnwrapEarly(root: Element): void {
+  const parents = new Set<Node>();
+  for (const e of Array.from(root.querySelectorAll(".lname-early"))) { const p = e.parentNode; if (!p) continue; e.replaceWith(e.ownerDocument!.createTextNode(e.getAttribute("data-lname") ?? e.textContent ?? "")); parents.add(p); }
+  for (const p of parents) (p as Element).normalize?.();
 }
 
 /** A long press (or a tap outside a button or link) on a marked name shows its plain word and what it does, in a small
