@@ -168,3 +168,148 @@ def validate():
     for place in TEMPLATES["places"]:
         if not os.path.isdir(os.path.join(ROOT, "web", "emulators", place)): problems.append(f"place {place} is not an emulator")
     return problems
+
+
+# MENU ORDER (owner rule 2026-12-18, project doc claude/lynkomni-menu-order.md) ---------------------------------------------
+# Every menu, drop-down and list of links is alphabetical in the reader's own language, unless it is on the fixed-order list of
+# catalog/navigation.v1.json menu_order (each with its reason). The alphabet of each language comes from catalog/collation.v1.json
+# (tools/menu_order_tables.py), so this reference and ts/src/navigation.ts menuOrder sort exactly the same, offline too;
+# contract/vectors/menu-order.v1.json proves it (python3 tools/navigation_vectors.py).
+import unicodedata as _ud
+
+_COLL = _load("collation.v1.json")
+_SCRIPT_OF_LANG = {"vietnamese": ("latin",), "han-simplified": ("han",), "han-traditional": ("han",), "japanese": ("kana", "han"), "korean": ("hangul", "han")}
+_RANGES = (("latin", ((0x41, 0x5A), (0x61, 0x7A), (0xC0, 0x24F), (0x250, 0x2FF), (0x1E00, 0x1EFF), (0x2C60, 0x2C7F), (0xA720, 0xA7FF))),
+           ("greek", ((0x370, 0x3FF), (0x1F00, 0x1FFF))), ("cyrillic", ((0x400, 0x52F),)), ("hebrew", ((0x590, 0x5FF), (0xFB1D, 0xFB4F))),
+           ("arabic", ((0x600, 0x6FF), (0x750, 0x77F), (0x8A0, 0x8FF), (0xFB50, 0xFDFF), (0xFE70, 0xFEFF))), ("devanagari", ((0x900, 0x97F),)),
+           ("bengali", ((0x980, 0x9FF),)), ("tamil", ((0xB80, 0xBFF),)), ("thai", ((0xE00, 0xE7F),)), ("ethiopic", ((0x1200, 0x139F),)),
+           ("hangul", ((0x1100, 0x11FF), (0x3130, 0x318F), (0xAC00, 0xD7AF))), ("kana", ((0x3040, 0x30FF), (0x31F0, 0x31FF))),
+           ("han", ((0x3400, 0x4DBF), (0x4E00, 0x9FFF), (0xF900, 0xFAFF))))
+_DIGIT_ZEROS = (0x30, 0x660, 0x6F0, 0x966, 0x9E6, 0xBE6, 0xE50, 0xFF10)
+_TABLES = {}
+
+
+def _script(c):
+    cp = ord(c)
+    for name, ranges in _RANGES:
+        for a, b in ranges:
+            if a <= cp <= b:
+                return name
+    return "other"
+
+
+def _table(lang):
+    if lang not in _TABLES:
+        info = _COLL["languages"].get(lang) or _COLL["languages"]["en"]
+        rank, longest = {}, 1
+        for i, cls in enumerate(info["letters"]):
+            for m in cls.split(" "):
+                rank.setdefault(m, i)
+                longest = max(longest, len(m))
+        own = _SCRIPT_OF_LANG.get(info["script"], (info["script"],))
+        _TABLES[lang] = (rank, longest, own, len(info["letters"]))
+    return _TABLES[lang]
+
+
+def _digit(c):
+    cp = ord(c)
+    for z in _DIGIT_ZEROS:
+        if z <= cp <= z + 9:
+            return cp - z
+    return None
+
+
+def menu_key(label, lang):
+    """The sort key of one label in the reader's language: spaces, then punctuation and symbols, then numbers by their value, then
+    the reader's own letters in their alphabet (case and accents never split the order; a letter made of two counts as one), then
+    other scripts, each in its own order."""
+    rank, longest, own, size = _table(lang)
+    s = _ud.normalize("NFC", str(label))
+    if lang in ("tr", "az"):
+        s = s.replace("I", "ı").replace("İ", "i")
+    s = s.lower()
+    pre = _COLL["prevowels"].get(lang)
+    if pre:   # Thai and Lao write some vowels before the consonant they follow in sound: sort by the consonant first
+        out, i = [], 0
+        while i < len(s):
+            if s[i] in pre and i + 1 < len(s):
+                out += [s[i + 1], s[i]]
+                i += 2
+            else:
+                out.append(s[i])
+                i += 1
+        s = "".join(out)
+    key, i = [], 0
+    while i < len(s):
+        c = s[i]
+        d = _digit(c)
+        if d is not None:
+            j, digits = i, ""
+            while j < len(s) and _digit(s[j]) is not None:
+                digits += str(_digit(s[j]))
+                j += 1
+            digits = digits.lstrip("0") or "0"
+            key.append((0, 3, len(digits), int(digits)))
+            i = j
+            continue
+        if c.isspace():
+            if not key or key[-1] != (0, 0, 0, 0):
+                key.append((0, 0, 0, 0))
+            i += 1
+            continue
+        hit = None
+        for n in range(min(longest, len(s) - i), 0, -1):
+            if s[i:i + n] in rank:
+                hit = n
+                break
+        if hit:
+            sc = _script(c)
+            key.append((1 if sc in own or sc == "other" else 2 + _COLL["script_order"].index(sc), 0, rank[s[i:i + hit]], 0))
+            i += hit
+            continue
+        base = c if 0xAC00 <= ord(c) <= 0xD7A3 else _ud.normalize("NFD", c)   # a Hangul syllable keeps its whole sound
+        cat = _ud.category(c)
+        if cat.startswith("M"):
+            i += 1
+            continue
+        if base[0] in rank:
+            sc = _script(base[0])
+            key.append((1 if sc in own or sc == "other" else 2 + _COLL["script_order"].index(sc), 0, rank[base[0]], 0))
+        elif cat.startswith("L"):
+            sc = _script(c)
+            grp = 1 if sc in own else 2 + _COLL["script_order"].index(sc)
+            key.append((grp, 1, ord(base[0]), 0))
+        else:
+            key.append((0, 1, ord(c), 0))
+        i += 1
+    return key
+
+
+def menu_order(items, lang, fixed=None):
+    """A menu in the reader's alphabetical order. items: [{"id", "label", "place"?}] where place is "first" or "last" for the
+    anchors of part 3 (Home first; Settings, Help, Sign out and Lock last), which keep the order they are given in. Items that sort
+    the same keep the order of their ids, so the order never jumps between visits. fixed: True keeps the whole menu as given (a menu
+    on the fixed-order list, with its reason in the register)."""
+    items = list(items)
+    if fixed:
+        return [x["id"] for x in items]
+    first = [x for x in items if x.get("place") == "first"]
+    last = [x for x in items if x.get("place") == "last"]
+    mid = [x for x in items if x.get("place") not in ("first", "last")]
+    mid.sort(key=lambda x: (menu_key(x["label"], lang), x["id"]))
+    return [x["id"] for x in first + mid + last]
+
+
+def menu_letter(label, lang):
+    """The heading a long list shows above the items that start with this letter: the first letter of the reader's alphabet it
+    sorts under, a number sign for numbers and symbols, or the first letter itself for another script."""
+    k = menu_key(label, lang)
+    if not k or k[0][0] == 0:
+        return "#"
+    rank, longest, own, size = _table(lang)
+    if k[0][1] == 0:
+        info = _COLL["languages"].get(lang) or _COLL["languages"]["en"]
+        m = info["letters"][k[0][2]].split(" ")[0]
+        up = "\u0130" if m[0] == "i" and lang in ("tr", "az") else m[0].upper()
+        return up + m[1:]
+    return chr(k[0][2]).upper()

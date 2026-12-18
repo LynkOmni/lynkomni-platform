@@ -271,6 +271,36 @@
     "app.lynkomni.com"
    ],
    "status": "in_use"
+  },
+  {
+   "id": "menu_pins",
+   "place": "local_storage",
+   "key": "lynkomni.menu.pins.v1",
+   "kind": "your_choice",
+   "owner": "ts/src/menuorder.ts",
+   "keep": "until_cleared",
+   "max_bytes": 2048,
+   "cleared": "clear_my_settings",
+   "synced": true,
+   "hosts": [
+    "*"
+   ],
+   "status": "in_use"
+  },
+  {
+   "id": "menu_seen",
+   "place": "local_storage",
+   "key": "lynkomni.menu.seen.v1",
+   "kind": "your_choice",
+   "owner": "ts/src/menuorder.ts",
+   "keep": "until_cleared",
+   "max_bytes": 64,
+   "cleared": "clear_my_settings",
+   "synced": true,
+   "hosts": [
+    "*"
+   ],
+   "status": "in_use"
   }
  ],
  "keeps": {

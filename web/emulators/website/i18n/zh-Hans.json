@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "ea784cbaec7a7a00a4ce17b75ea0e35029eeae4c6dfe6d6734fb10f9824d379c",
+ "source_sha256": "13c4f4098dc7f149c383376953dcec7079b8f350b38e6b81e5649e9312092247",
  "texts": {
   "seo_desc_www-blog": "来自 LynkOmni 的产品动态、指南和故事，用你的语言呈现。",
   "seo_desc_www-feedback": "告诉我们 LynkOmni 缺少什么，或者怎样能做得更好。每个想法都会被阅读，你会看到它的进展。",
@@ -57,6 +57,8 @@
   "ws_ck_kind_your_choice": "你自己的选择",
   "ws_ck_kind_your_choice_about": "它们记住你做过的选择，让你在这台设备上不必重做。清除我的设置会删除它们。",
   "ws_ck_lead": "LynkOmni 不追踪任何人，所以没有 Cookie 横幅。以下是 LynkOmni 在你设备上保存的全部内容及原因。",
+  "ws_ck_menu_pins": "您在长菜单中固定的项目",
+  "ws_ck_menu_seen": "您是否已关闭菜单按字母顺序排列的通知及其圆点",
   "ws_ck_names_brackets": "简明说法是否一直显示在产品名称旁",
   "ws_ck_names_device": "同一选择，由店主为营业设备设定",
   "ws_ck_names_first": "先显示产品名称还是简明说法",

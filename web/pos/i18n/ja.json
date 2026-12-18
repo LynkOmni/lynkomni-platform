@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
+ "source_sha256": "00d6034ae59f0a6baa3f55cd4a9f3885e4c754c9a849c254a4d2cdf44afe35a0",
  "texts": {
   "academy": "アカデミー",
   "academy_hint": "短いレッスンが、その内容を説明する画面の横に開きます。",
@@ -95,6 +95,7 @@
   "ch_menu_sell": "{n}. 販売",
   "ch_menu_stock": "{n}. 在庫",
   "ch_menu_today": "{n}. 今日の売上",
+  "ch_more": "{n}. その他",
   "ch_pick_product": "商品を選んでください：",
   "ch_pin": "{name}を {qty} 個販売します。確認のため暗証番号を入力してください：",
   "ch_product_line": "{n}. {name} {price}",

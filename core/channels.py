@@ -17,16 +17,44 @@ SCREENS = ("menu", "product", "qty", "pin", "done", "today", "stock", "help", "b
 MAIN_MENU = "00"                                    # NAVIGATION UPDATE 102.3: 00 goes to the Main menu from every menu, 0 stays Back
 SUB_MENUS = ("product", "today", "stock", "help")   # the menus that have a Back line; typing screens (quantity, PIN) never take 00
 VOICE_BACK = "back"                                  # the voice gateway's word for back (its recogniser gives the meaning, not the language)
+# MENU ORDER (owner 2026-12-18, catalog/navigation.v1.json menu_order basic_phone): a numbered menu keeps its numbers in every
+# language; a long list shows PER_PAGE lines and "9 More" for the next page (0 goes back a page, then to the menu).
+PER_PAGE = 8
+MORE = "9"
 
 
-def heard(text):
-    """A spoken reply from the voice menu as the digits the menus take: the word back is 0, like the key."""
+def _fold(s):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", str(s).strip().lower()) if not unicodedata.category(c).startswith("M"))
+
+
+def heard(text, names=()):
+    """A spoken reply from the voice menu as the digits the menus take: the word back is 0, like the key; on a list, saying an
+    item's name (as shown on that page, case and accents ignored) is the same as pressing its number."""
     t = (text or "").strip()
-    return "0" if t.lower() == VOICE_BACK else t
+    if t.lower() == VOICE_BACK:
+        return "0"
+    if names and not t.isdigit():
+        for i, n in enumerate(names):
+            if _fold(n) == _fold(t):
+                return str(i + 1)
+    return t
 
 
 def start():
-    return {"screen": "menu", "prod": None, "qty": None}
+    return {"screen": "menu", "prod": None, "qty": None, "off": 0}
+
+
+def _window(state, items):
+    off = state.get("off", 0)
+    return items[off:off + PER_PAGE], off + PER_PAGE < len(items)
+
+
+def shown_names(state, ctx):
+    """The names on the page the person is on, in order, for heard()."""
+    if state["screen"] in ("product", "stock"):
+        return [p[0] for p in _window(state, ctx["products"])[0]]
+    return []
 
 
 def page(state, ctx):
@@ -35,7 +63,8 @@ def page(state, ctx):
     if s == "menu":
         return [("ch_title", {})] + [(f"ch_menu_{k}", {"n": i + 1}) for i, k in enumerate(MENU)] + [("ch_end", {"n": 0})]
     if s == "product":
-        return [("ch_pick_product", {})] + [("ch_product_line", {"n": i + 1, "name": p[0], "price": p[1]}) for i, p in enumerate(ctx["products"])] + [("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
+        shown, more = _window(state, ctx["products"])
+        return [("ch_pick_product", {})] + [("ch_product_line", {"n": i + 1, "name": p[0], "price": p[1]}) for i, p in enumerate(shown)] + ([("ch_more", {"n": MORE})] if more else []) + [("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
     if s == "qty":
         return [("ch_qty", {"name": ctx["products"][state["prod"]][0]})]
     if s == "pin":
@@ -45,7 +74,8 @@ def page(state, ctx):
     if s == "today":
         return [("ch_today", {"count": ctx["today"][0], "total": ctx["today"][1]}), ("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
     if s == "stock":
-        return [("ch_stock_line", {"name": p[0], "level": p[2]}) for p in ctx["products"]] + [("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
+        shown, more = _window(state, ctx["products"])
+        return [("ch_stock_line", {"name": p[0], "level": p[2]}) for p in shown] + ([("ch_more", {"n": MORE})] if more else []) + [("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
     if s == "help":
         return [("ch_help", {}), ("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
     return [("ch_bye", {})]
@@ -62,9 +92,16 @@ def step(state, text, ctx):
         if t.isdigit() and 1 <= int(t) <= len(MENU):
             s["screen"] = {"sell": "product", "today": "today", "stock": "stock", "help": "help"}[MENU[int(t) - 1]]
         return s, False, None
+    if scr in ("product", "stock") and t == MORE and _window(s, ctx["products"])[1]:
+        s["off"] = s.get("off", 0) + PER_PAGE
+        return s, False, None
+    if scr in ("product", "stock") and t == "0" and s.get("off", 0) > 0:
+        s["off"] = max(0, s["off"] - PER_PAGE)
+        return s, False, None
     if scr == "product":
         if t == "0": return start(), False, None
-        if t.isdigit() and 1 <= int(t) <= len(ctx["products"]): s["prod"] = int(t) - 1; s["screen"] = "qty"
+        shown = _window(s, ctx["products"])[0]
+        if t.isdigit() and 1 <= int(t) <= len(shown): s["prod"] = s.get("off", 0) + int(t) - 1; s["screen"] = "qty"
         return s, False, None
     if scr == "qty":
         if t.isdigit() and 1 <= int(t) <= 999: s["qty"] = int(t); s["screen"] = "pin"

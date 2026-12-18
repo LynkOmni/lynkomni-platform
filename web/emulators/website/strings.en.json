@@ -160,5 +160,7 @@
  "seo_desc_www-blog": "Product news, guides and stories from LynkOmni, in your language.",
  "seo_title_www-feedback": "LynkOmni: Ideas board",
  "seo_desc_www-feedback": "Tell us what LynkOmni is missing or how it can be better. Every idea is read, and you will see what happens to it.",
- "ws_ck_books": "Your business's books, kept on this device until the cloud has them"
+ "ws_ck_books": "Your business's books, kept on this device until the cloud has them",
+ "ws_ck_menu_pins": "Which items you pinned in long menus",
+ "ws_ck_menu_seen": "Whether you have closed the notice about menus in A to Z order and its dots"
 }

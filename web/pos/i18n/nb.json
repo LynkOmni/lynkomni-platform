@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
+ "source_sha256": "00d6034ae59f0a6baa3f55cd4a9f3885e4c754c9a849c254a4d2cdf44afe35a0",
  "texts": {
   "academy": "Akademi",
   "academy_hint": "Et kort kurs åpnes ved siden av skjermen det lærer bort.",
@@ -95,6 +95,7 @@
   "ch_menu_sell": "{n}. Selg",
   "ch_menu_stock": "{n}. Lager",
   "ch_menu_today": "{n}. Dagens salg",
+  "ch_more": "{n}. Mer",
   "ch_pick_product": "Velg et produkt:",
   "ch_pin": "Selg {qty} {name}. Skriv inn PIN-koden for å bekrefte:",
   "ch_product_line": "{n}. {name} {price}",

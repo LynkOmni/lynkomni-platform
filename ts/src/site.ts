@@ -58,10 +58,10 @@ export const pageAt = (d: SiteData, path: string): SearchPageLite | undefined =>
 export const nameOf = (p: SiteProduct): string => forFamily(p.family) ?? p.name;
 /** True when the product works in this country: every product without a gate, and a regulated one once its partner is signed. */
 export const isOpen = (d: SiteData, p: SiteProduct, country: string): boolean => !p.gate || (d.open[country] ?? []).includes(p.gate);
-const groupOf = (d: SiteData, id: string): SiteProduct[] => (d.groups.find((g) => g.id === id)?.families ?? []).map((f) => d.products.find((p) => p.family === f)).filter((p): p is SiteProduct => Boolean(p));
+const siteGroupOf = (d: SiteData, id: string): SiteProduct[] => (d.groups.find((g) => g.id === id)?.families ?? []).map((f) => d.products.find((p) => p.family === f)).filter((p): p is SiteProduct => Boolean(p));
 /** How tall a group card's heading and padding are, counted in product rows, when the groups are shared out over the columns. */
 const GROUP_HEAD = 1.76;
-const ordered = (d: SiteData): SiteProduct[] => d.groups.flatMap((g) => groupOf(d, g.id));
+const ordered = (d: SiteData): SiteProduct[] => d.groups.flatMap((g) => siteGroupOf(d, g.id));
 
 /** A price from whole cents, in the reader's own number format (US dollars: the person's own currency shows when they pay). */
 /** One number formatter per language and style, kept: building a formatter is slow, and a pricing page shows hundreds of prices. */
@@ -98,12 +98,14 @@ const notifyOrStart = (L: SiteLook, open: boolean, key: string): string => open 
  *  Solutions, Getting paid, Pricing, Developers, country and language, Open LynkOmni. On a phone the menu folds behind one button. */
 export function siteHeaderHtml(d: SiteData, L: SiteLook): string {
   const t = L.t;
-  const groups = d.groups.map((g) => `<section class="ws-mgroup"><h3>${esc(t(`ws_g_${g.id}`))}</h3><ul>${groupOf(d, g.id).map((p) => `<li>${link(pathOf(p) ?? p.page, nameBlock(L, p))}</li>`).join("")}</ul></section>`).join("");
+  // MENU ORDER (owner 2026-12-18): the groups, the products in each group and the header's links are alphabetical in the
+  // reader's language (ts/src/menuorder.ts sorts them before the page is painted); Open LynkOmni stays the call to action.
+  const groups = d.groups.map((g) => `<section class="ws-mgroup" data-label="${esc(t(`ws_g_${g.id}`))}"><h3>${esc(t(`ws_g_${g.id}`))}</h3><ul data-order="alpha" data-menu="web:${esc(g.id)}">${siteGroupOf(d, g.id).map((p) => `<li>${link(pathOf(p) ?? p.page, nameBlock(L, p))}</li>`).join("")}</ul></section>`).join("");
   return `<a class="ws-skip" href="#main">${esc(t("ws_skip"))}</a><header class="ws-head"><div class="ws-bar">${link("/", L.logo, "ws-logo", `LynkOmni: ${t("ws_home")}`)}
     <div class="ws-tools"><button type="button" class="ws-ghost ws-globe" data-act="site:globe" aria-label="${esc(t("ws_country_lang"))}">${L.icon("ui-globe")}<span>${esc(L.country)} · ${esc(L.lang)}</span></button>
     <button type="button" class="ws-primary ws-toolopen" data-act="site:app">${esc(t("ws_open"))}</button><button type="button" class="ws-menubtn" data-act="site:menu" aria-expanded="${L.menu}" aria-controls="wsMenu">${L.icon(L.menu ? "ui-close" : "ui-menu")}<span>${esc(t(L.menu ? "ws_close" : "ws_menu"))}</span></button></div>
-    <nav class="ws-nav${L.menu ? " open" : ""}" id="wsMenu" aria-label="${esc(t("ws_products"))}"><details class="ws-products"><summary>${esc(t("ws_products"))}</summary><div class="ws-mega">${groups}</div></details>
-    ${link("/solutions", esc(t("ws_solutions")))}${link("/payments", esc(t("ws_pay_nav")))}${link("/pricing", esc(t("ws_pricing")))}${link("/developers", esc(t("ws_developers")))}<button type="button" class="ws-primary ws-navopen" data-act="site:app">${esc(t("ws_open"))}</button></nav>
+    <nav class="ws-nav${L.menu ? " open" : ""}" id="wsMenu" aria-label="${esc(t("ws_products"))}"><span class="ws-navitems" data-order="alpha" data-menu="web:header"><details class="ws-products" data-label="${esc(t("ws_products"))}"><summary>${esc(t("ws_products"))}</summary><div class="ws-mega" data-order="alpha" data-menu="web:groups">${groups}</div></details>
+    ${link("/solutions", esc(t("ws_solutions")))}${link("/payments", esc(t("ws_pay_nav")))}${link("/pricing", esc(t("ws_pricing")))}${link("/developers", esc(t("ws_developers")))}</span><button type="button" class="ws-primary ws-navopen" data-act="site:app">${esc(t("ws_open"))}</button></nav>
 </div></header>`;
 }
 
@@ -112,7 +114,7 @@ export function siteHeaderHtml(d: SiteData, L: SiteLook): string {
  *  enough to read at a glance, never louder than the headline (owner, 29 November 2026). */
 export const eyebrow = (art: string, words: string): string => `<p class="ws-eyebrow"><span class="ws-ebmark" aria-hidden="true">${art}</span><span>${esc(words)}</span></p>`;
 export function crumbs(L: SiteLook, trail: [string, string][]): string {
-  return `<nav class="ws-crumbs" aria-label="${esc(L.t("ws_crumbs"))}"><ol>${trail.map(([path, label], i) => `<li>${i === trail.length - 1 ? `<span aria-current="page">${esc(label)}</span>` : link(path, esc(label))}</li>`).join("")}</ol></nav>`;
+  return `<nav class="ws-crumbs" aria-label="${esc(L.t("ws_crumbs"))}"><ol data-order="fixed" data-why="steps">${trail.map(([path, label], i) => `<li>${i === trail.length - 1 ? `<span aria-current="page">${esc(label)}</span>` : link(path, esc(label))}</li>`).join("")}</ol></nav>`;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -174,7 +176,7 @@ export function homeHtml(d: SiteData, L: SiteLook): string {
   [...d.groups].sort((x, y) => y.families.length - x.families.length).forEach((g) => { const c = cols.reduce((m, x) => (x.h < m.h ? x : m)); c.gs.push(g); c.h += g.families.length + GROUP_HEAD; });
   cols.forEach((c) => c.gs.sort((x, y) => d.groups.indexOf(x) - d.groups.indexOf(y)));
   const suite = d.products.find((p) => p.family === d.suite.family);
-  const groupCard = (g: SiteGroup): string => `<li class="ws-slide"><h3>${esc(t(`ws_g_${g.id}`))}</h3><ul>${groupOf(d, g.id).map((p) => `<li>${link(pathOf(p) ?? p.page, nameBlock(L, p))}</li>`).join("")}</ul></li>`;
+  const groupCard = (g: SiteGroup): string => `<li class="ws-slide"><h3>${esc(t(`ws_g_${g.id}`))}</h3><ul>${siteGroupOf(d, g.id).map((p) => `<li>${link(pathOf(p) ?? p.page, nameBlock(L, p))}</li>`).join("")}</ul></li>`;
   const pos = d.products.find((p) => p.family === "lynkpos");
   const pic = (p?: SiteProduct): string => (p ? `<span class="ws-pic" aria-hidden="true">${L.dark ? p.picture.dark : p.picture.light}</span>` : "");
   const tile = (art: string, head: string, text: string, path: string, label: string): string => `<li class="ws-slide ws-filltile">${art}<h3>${esc(head)}</h3><p>${esc(text)}</p>${link(path, esc(label), "ws-ghost")}</li>`;
@@ -222,7 +224,7 @@ export function productHtml(d: SiteData, L: SiteLook, p: SiteProduct): string {
   const t = L.t, nm = nameOf(p), open = isOpen(d, p, L.country);
   const parent = p.page.split("/").slice(0, -1).join("/");
   const trail: [string, string][] = [["/", t("ws_home")], ...(parent && pageAt(d, parent) ? [[parent, nm] as [string, string]] : []), [p.page, p.name]];
-  const more = groupOf(d, p.group).filter((x) => x.family !== p.family);
+  const more = siteGroupOf(d, p.group).filter((x) => x.family !== p.family);
   return `<section class="ws-hero ws-show ws-producthero"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext">${crumbs(L, trail)}
     ${eyebrow(L.icon(iconOf(nameOf(p)) ?? "ui-info"), t(`ws_g_${p.group}`))}<h1 class="ws-display">${nameLabel(nm === p.name ? nm : p.name, t, "header")}</h1>
     ${nm !== p.name ? `<p class="ws-plainline">${esc(plainOf(nm, t))}</p>` : ""}<p class="ws-lead">${esc(aboutOf(nm, t))}</p><p class="ws-ctas">${notifyOrStart(L, open, p.family)}${open ? link("/pricing", esc(t("ws_see_pricing")), "ws-ghost ws-big") : ""}</p></div>${demoHtml(L, p)}</div></section>
@@ -265,7 +267,7 @@ export function pricingHtml(d: SiteData, L: SiteLook): string {
   return `<section class="ws-hero ws-pricehero"><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/pricing", t("ws_pricing")]])}${eyebrow(L.emblem, t("ws_profile_grow_title"))}<h1 class="ws-display">${esc(t("ws_pricing"))}</h1>
     <p class="ws-lead">${esc(t("ws_pricing_lead"))}</p>${periodHtml(L)}</div></div></section>
     ${calc}
-    ${reveal(`${chips}${shown.map((g) => `<div class="ws-pgroup"><h2>${esc(t(`ws_g_${g.id}`))}</h2><table class="ws-ptable"><thead><tr><th scope="col">${esc(t("ws_product"))}</th>${cols.map((c) => `<th scope="col"${c === d.recommended ? ' class="best"' : ""}>${esc(t(`ws_tier_${c}`))}${c === d.recommended ? ` <span class="ws-best">${esc(t("ws_recommended"))}</span>` : ""}</th>`).join("")}</tr></thead><tbody>${groupOf(d, g.id).map(row).join("")}</tbody></table></div>`).join("")}`)}${reveal(`<figure class="ws-figure"><div class="ws-chartimg" role="img" aria-label="${esc(chart.alt)}">${chart.svg}</div></figure>`)}`;
+    ${reveal(`${chips}${shown.map((g) => `<div class="ws-pgroup"><h2>${esc(t(`ws_g_${g.id}`))}</h2><table class="ws-ptable"><thead><tr><th scope="col">${esc(t("ws_product"))}</th>${cols.map((c) => `<th scope="col"${c === d.recommended ? ' class="best"' : ""}>${esc(t(`ws_tier_${c}`))}${c === d.recommended ? ` <span class="ws-best">${esc(t("ws_recommended"))}</span>` : ""}</th>`).join("")}</tr></thead><tbody>${siteGroupOf(d, g.id).map(row).join("")}</tbody></table></div>`).join("")}`)}${reveal(`<figure class="ws-figure"><div class="ws-chartimg" role="img" aria-label="${esc(chart.alt)}">${chart.svg}</div></figure>`)}`;
 }
 /** The Cookies page (COOKIE UPDATE, blueprint 99), drawn from the storage register only: what LynkOmni never does, everything it keeps
  *  on a device by kind (what for, where, how long, whether it follows the account), and Your choices with Clear my settings. */

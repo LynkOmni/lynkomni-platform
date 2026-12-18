@@ -1,5 +1,7 @@
 {
  "clearable": [
+  "menu_pins",
+  "menu_seen",
   "names_brackets",
   "names_device",
   "names_first",

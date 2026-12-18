@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "ea784cbaec7a7a00a4ce17b75ea0e35029eeae4c6dfe6d6734fb10f9824d379c",
+ "source_sha256": "13c4f4098dc7f149c383376953dcec7079b8f350b38e6b81e5649e9312092247",
  "texts": {
   "seo_desc_www-blog": "ከLynkOmni የምርት ዜናዎች፣ መመሪያዎች እና ታሪኮች፣ በቋንቋዎ።",
   "seo_desc_www-feedback": "LynkOmni የጎደለውን ወይም እንዴት እንደሚሻሻል ይንገሩን። እያንዳንዱ ሐሳብ ይነበባል፣ ምን እንደደረሰበትም ያያሉ።",
@@ -57,6 +57,8 @@
   "ws_ck_kind_your_choice": "የራስዎ ምርጫዎች",
   "ws_ck_kind_your_choice_about": "ያደረጓቸውን ምርጫዎች ያስታውሳሉ፣ በዚህ መሣሪያ እንደገና እንዳይመርጡ። ቅንብሮቼን አጽዳ ያስወግዳቸዋል።",
   "ws_ck_lead": "LynkOmni ማንንም አይከታተልም፣ ስለዚህ የኩኪ ማሳሰቢያ የለም። LynkOmni በመሣሪያዎ ላይ የሚያስቀምጠው ሁሉና ምክንያቱ ይኸው።",
+  "ws_ck_menu_pins": "በረጅም ምናሌዎች ውስጥ የሰኩዋቸው ንጥሎች",
+  "ws_ck_menu_seen": "የፊደል ቅደም ተከተል ምናሌዎች ማሳወቂያውን እና ነጥቦቹን ዘግተው እንደሆነ",
   "ws_ck_names_brackets": "ቀላል ቃላት ከምርት ስሞች አጠገብ ይቆዩ እንደሆነ",
   "ws_ck_names_device": "ያው ምርጫ፣ ባለቤቱ ለንግድ መሣሪያ ያዘጋጀው",
   "ws_ck_names_first": "የምርት ስሞች ወይስ ቀላል ቃላት መጀመሪያ ይታዩ",

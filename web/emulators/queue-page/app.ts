@@ -39,7 +39,7 @@ function draw(): void {
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8
   applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
   Q.tier = S.tier as AtTier;
-  const tabs = `<div class="qp-tabs" role="tablist">${(["ticket", "public"] as const).map((k) => `<button type="button" role="tab" aria-selected="${S.tab === k}" data-act="tab:${k}">${esc(t(`qp_tab_${k}`))}</button>`).join("")}</div>`;
+  const tabs = `<div class="qp-tabs" role="tablist" data-order="alpha" data-menu="queue">${(["ticket", "public"] as const).map((k) => `<button type="button" role="tab" aria-selected="${S.tab === k}" data-act="tab:${k}">${esc(t(`qp_tab_${k}`))}</button>`).join("")}</div>`;
   el.innerHTML = `<p class="qp-addr" dir="ltr">shop.lynkomni.com/sample.place/queue</p>${tabs}<div class="qp-body" role="tabpanel">${S.tab === "ticket" ? quPhoneView(Q, look()) : quPublicView(Q, look())}${S.online ? "" : `<p class="notice" role="status">${esc(t("qp_offline"))}</p>`}</div>${Q.plan.own_logo ? "" : look().powered}`;
   const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = quDriver(Q, look());
   pageWaiting(WAIT, S, el, t, draw);                                  // PLACEHOLDER UPDATE 83

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
+ "source_sha256": "00d6034ae59f0a6baa3f55cd4a9f3885e4c754c9a849c254a4d2cdf44afe35a0",
  "texts": {
   "academy": "Akademi",
   "academy_hint": "Kursus ringkas dibuka di sebelah skrin yang diajarnya.",
@@ -95,6 +95,7 @@
   "ch_menu_sell": "{n}. Jual",
   "ch_menu_stock": "{n}. Stok",
   "ch_menu_today": "{n}. Jualan hari ini",
+  "ch_more": "{n}. Lagi",
   "ch_pick_product": "Pilih produk:",
   "ch_pin": "Jual {qty} {name}. Masukkan PIN untuk mengesahkan:",
   "ch_product_line": "{n}. {name} {price}",

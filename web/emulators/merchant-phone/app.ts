@@ -216,7 +216,7 @@ const S = {
   invoices: [] as Invoice[], tables: [] as Table[], devices: [] as { id: string; name: string; revoked: boolean }[], runs: [] as { auto: string; at: number }[], autoOff: new Set<string>(),
   toggles: new Set<string>(["n_sales", "n_stock", "n_chats", "pin_lock", "idle_lock", "receipt_qr", "ads_never_protected"]), username: "", userDraft: "", takenNames: new Set<string>(["sampleshop"]),
   ask: "", answer: "", clockedIn: false, clockId: "", staffPhone: "", supplier: "s1", lynkTail: "7715",
-  entity: "company" as Entity, kind: "business", deliveries: [] as Delivery[], delivery: "", qc: false,
+  entity: "company" as Entity, kind: "business", deliveries: [] as Delivery[], delivery: "", qc: false, qcOrder: null as string[] | null, qcArr: false,
 };
 /** Shared staff till (owner rule 2026-11-24): when a phone or tablet is a till that staff share (Business settings, Lock), it opens on
  *  the staff PIN lock: each person signs in with their own PIN, so every sale and cash count is tied to a person; it locks after two
@@ -2036,7 +2036,7 @@ function view(): string {
     default: body = agent ? agentHome() : home();
   }
   const noTabs = S.tab === "sell" && !["main", "done", "receipt", "sales", "shift", "practice"].includes(S.view) || S.view === "thread" || S.view === "svc";
-  const qc = S.qc ? quickCreateHtml(NAV, barLook(), { role: S.role, close: "qcclose" }) : "";
+  const qc = S.qc ? quickCreateHtml(NAV, barLook(), { role: S.role, close: "qcclose", order: S.qcOrder, arranging: S.qcArr, lang: isTest() ? "en" : S.lang }) : "";
   return `<div class="screen" data-screen="${esc(screenId())}">${staffTill() ? GATE.whoRow() : ""}${body}</div>${noTabs || (staffTill() && GATE.limited) ? "" : tabBar()}${S.sheet ? syncSheet() : ""}${qc}${DSH.overlay()}`;
 }
 
@@ -2165,6 +2165,16 @@ function act(a: string): void {
   if (k === "bd") { bdAct(a); return; }
   if (a === "qc") { S.qc = true; draw(); return; }
   if (a === "qcclose") { S.qc = false; draw(); return; }
+  // MENU ORDER part 6 point 8: the business arranges quick create in its own order (kept per business) or goes back to A to Z
+  if (a === "qc:arrange") { S.qcArr = !S.qcArr; draw(); return; }
+  if (a === "qc:az") { S.qcOrder = []; S.qcArr = false; draw(); return; }
+  if (a.startsWith("qc:up:")) {
+    const id = a.slice(6);
+    const now = [...document.querySelectorAll<HTMLElement>(".ash-qc [data-item]")].map((el) => el.dataset["item"] ?? "");
+    const i = now.indexOf(id);
+    if (i > 0) { [now[i - 1], now[i]] = [now[i]!, now[i - 1]!]; S.qcOrder = now; }
+    draw(); return;
+  }
   if (k === "qc") { openQuickCreate(v); return; }
   if (a.startsWith("at:")) {
     PH.att.act(a, { online: online(), partner: !S.realUser, typed: (document.getElementById("atFull") as HTMLInputElement | null)?.value ?? "" });

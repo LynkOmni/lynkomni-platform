@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { USSD_MAX, chPage as page, chQPage, chQStart, chQStep, chSPage, chSStart, chSStep, parseQueueSms, parseSms, chStart as start, chStep as step } from "../src/channels.js";
+import { USSD_MAX, chHeard as heardNames, chPage as page, chQPage, chQStart, chQStep, chSPage, chSStart, chSStep, parseQueueSms, parseSms, chStart as start, chStep as step } from "../src/channels.js";
 import type { ChQCtx, ChQState, ChSState } from "../src/channels.js";
 import type { ChState } from "../src/channels.js";
 
@@ -60,4 +60,19 @@ test("00 goes to the Main menu from every menu and the voice word back is 0 (NAV
   const { CH_MAIN_MENU, chHeard } = await import("../src/channels.js");
   assert.equal(CH_MAIN_MENU, V.main_menu);
   for (const c of V.heard) assert.equal(chHeard(c.text), c.digits, c.text);
+});
+
+test("MENU ORDER: a long numbered list keeps its numbers and continues on 9 More pages; a name said on a voice call is its number", () => {
+  const ctx = { ...V.long_ctx, pinOk: (t: string) => t === V.pin };
+  for (const steps of V.long_sessions) {
+    let s: ChState = start();
+    assert.deepEqual(page(s, V.long_ctx), steps[0].page);
+    for (const want of steps.slice(1)) {
+      const [n, ends, action] = step(s, want.input, ctx);
+      s = n;
+      assert.deepEqual(page(s, V.long_ctx), want.page, want.input);
+      assert.equal(ends, want.ends); assert.deepEqual(action, want.action);
+    }
+  }
+  for (const c of V.said) assert.equal(heardNames(c.text, c.names), c.digits, c.text);
 });

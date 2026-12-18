@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
+ "source_sha256": "00d6034ae59f0a6baa3f55cd4a9f3885e4c754c9a849c254a4d2cdf44afe35a0",
  "texts": {
   "academy": "Akademi",
   "academy_hint": "En kort kurs öppnas bredvid skärmen den lär ut.",
@@ -95,6 +95,7 @@
   "ch_menu_sell": "{n}. Sälj",
   "ch_menu_stock": "{n}. Lager",
   "ch_menu_today": "{n}. Dagens försäljning",
+  "ch_more": "{n}. Mer",
   "ch_pick_product": "Välj en produkt:",
   "ch_pin": "Sälj {qty} {name}. Ange din PIN för att bekräfta:",
   "ch_product_line": "{n}. {name} {price}",

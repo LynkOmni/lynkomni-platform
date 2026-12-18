@@ -47,10 +47,10 @@
     <label class="row"><input type="checkbox" id="cTill"> <span>Shared staff till: each person signs in with their own PIN (sample PINs 1234, 2580, 4719; duress 8642)</span></label>
     <label class="row"><span>Practice partner</span> <select id="cOutcome"><option value="confirm">Confirms</option><option value="fail">Fails</option><option value="silent">Stays silent</option></select></label>
     <p class="help">How the sandbox provider or agent partner answers. Silent: the request stays sent and no cash changes hands.</p>
-    <label class="row"><span>Country</span> <select id="cCountry"></select></label>
+    <label class="row"><span>Country</span> <select id="cCountry" data-own-from="country" data-own-word="mo_your_country"></select></label>
     <label><input type="checkbox" id="cReal"> <span>A country where partners are not signed yet<br><span class="help">Only what a signed licensed partner covers there works; the rest shows "Coming to your country soon". The sample country has no partners signed yet.</span></span></label>
     <label><input type="checkbox" id="cDark"> <span>Dark screen</span></label>
-    <label class="row"><span>Language</span> <select id="cLang"><option value="xx">Long text test</option><option value="xx-rtl">Right-to-left test</option></select></label>
+    <label class="row"><span>Language</span> <select id="cLang" data-own-from="languages" data-own-word="mo_your_languages"><option value="xx">Long text test</option><option value="xx-rtl">Right-to-left test</option></select></label>
     <div id="cDevice"></div>
     <h3>From the shop's devices (MASTER UPDATE section 3)</h3>
     <p><button type="button" id="cIntegrity">A till's app was altered</button> <button type="button" id="cDuress">A duress PIN was used on a till</button><br><span class="help">What reaches the owner: the till's uploads are held for review; the duress alert goes to the owner's trusted contacts (the owner is one here). As a cashier, void a sale above your limit to see Ask the owner.</span></p>

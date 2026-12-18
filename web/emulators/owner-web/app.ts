@@ -21,6 +21,8 @@ import { DeviceMode, deviceChoiceHtml } from "../../../ts/src/devicemode.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { firstColumnHtml, launcherGroupsHtml, orderedMenuHtml } from "../../../ts/src/appshell.js";
 import { ideasLinksHtml, ideasService } from "../../../ts/src/ideasview.js";
+import { menuNoticeAct, menuNoticeHtml, setMenuViewer } from "../../../ts/src/menuorder.js";
+setMenuViewer({ id: "owner", recent: true });   // MENU ORDER: the owner's own pins and recent items on their own computer
 import type { BarLook } from "../../../ts/src/appshell.js";
 import { NAV } from "../../../ts/src/navigation.generated.js";
 import type { InvView } from "../../../ts/src/invview.js";
@@ -344,7 +346,7 @@ const newsWire = (root: ParentNode): void => wireEmails(root, { t, onEmail: (_id
 function draw(): void {
   const el = $("#screen"); DM.apply(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); el.classList.toggle("lowlit", DSH.pictures); applyRoot(el, W);
   el.innerHTML = `<div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>${navButtons()}<span class="url">${icon("ui-lock")}${esc(pageUrl())}</span></div>
-    <div class="app">${sideBar()}<main class="main"><div class="mhead">${DSH.bar()}</div>${S.online ? "" : noticeHtml(t, { level: "warning", text: t("state_offline_title"), how: t("fd_go_online") })}${!lateReady() && (office() || work()) ? "" : office() ? OV.browserNote() : work() ? WV.note() : `<p class="viewonly" role="note">${icon("ui-info")}${esc(t("view_only_computer"))}</p>`}<div data-wait-area data-wrap>${page()}</div>${appMainFooter(W, C, DATA, (href, label) => outLinkHtml({ href, label, newTab: t("ol_new_tab") }), newsBox)}</main></div>${launcherOverlay()}${DSH.overlay()}`;
+    <div class="app">${sideBar()}<main class="main"><div class="mhead">${DSH.bar()}</div>${S.online ? "" : noticeHtml(t, { level: "warning", text: t("state_offline_title"), how: t("fd_go_online") })}${!lateReady() && (office() || work()) ? "" : office() ? OV.browserNote() : work() ? WV.note() : `<p class="viewonly" role="note">${icon("ui-info")}${esc(t("view_only_computer"))}</p>`}${S.page === "today" && !office() && !work() ? menuNoticeHtml(t, true) : ""}<div data-wait-area data-wrap>${page()}</div>${appMainFooter(W, C, DATA, (href, label) => outLinkHtml({ href, label, newTab: t("ol_new_tab") }), newsBox)}</main></div>${launcherOverlay()}${DSH.overlay()}`;
   const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
   newsWire(el);
   wireOutLinks(el, { t: () => t, icon: (id) => DATA.icons[id] ?? "" });   // every link that leaves LynkOmni asks first (EXTERNAL LINKS)
@@ -359,6 +361,7 @@ function act(a: string): void {
   if (a.startsWith("ad:why:")) { AD.why = !AD.why; draw(); return; }
   if (a.startsWith("ad:report:")) { AD.reported = true; draw(); return; }
   const [k = "", v = ""] = a.split(":");
+  if (menuNoticeAct(a)) { draw(); return; }                          // MENU ORDER: the one-time "Menus are now A to Z" notice
   if (SG.act(a, S.online)) { draw(); return; }                       // a suggestion card's choice, a first-open pick or the owner's switches
   if (trkAct(a) || auAct(a) || sharedAct(SHV, a)) { draw(); return; }
   if (k === "rail") { const to = RAIL[v]; if (to) { if (to.startsWith("dsh:")) { if (DSH.act(to)) return; } else act(to); } return; }

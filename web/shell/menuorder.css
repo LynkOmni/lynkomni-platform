@@ -1,0 +1,32 @@
+/* MENU ORDER (owner rule 2026-12-18): the parts of a long list (ts/src/menuorder.ts) and the drop-down letter headings
+   (ts/src/chooser.ts). Tokens only; logical sides so right-to-left runs from the start side and the strip sits on the end side. */
+.mo-tools { display: grid; gap: 4px; margin-block-end: 8px; min-width: 0; }
+.mo-findlabel { font-weight: 600; font-size: 0.9em; color: var(--text-primary); }
+.mo-find { min-block-size: 44px; inline-size: 100%; box-sizing: border-box; padding: 8px 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; }
+.mo-find:focus-visible { outline: 2px solid var(--focus-ring, var(--brand-ink)); outline-offset: 2px; }
+.mo-none { margin: 0; color: var(--text-primary); }
+.mo-groups { display: grid; gap: 8px; margin-block-end: 8px; min-width: 0; }
+.mo-groups:empty { display: none; }
+.mo-group { display: grid; gap: 4px; padding: 8px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-subtle); }
+.mo-ghead { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; font-size: 0.85em; color: var(--brand-ink); }
+.mo-gitems { display: grid; gap: 2px; min-width: 0; }
+.mo-textbtn { min-block-size: 44px; padding: 4px 8px; border: 0; background: transparent; color: var(--brand-ink); font: inherit; font-size: 0.9em; text-decoration: underline; cursor: pointer; }
+.mo-pinmode { justify-self: start; }
+.mo-pinbtn { min-block-size: 32px; min-inline-size: 44px; margin-inline-start: auto; padding: 2px 8px; border: 1px solid var(--border-input); border-radius: var(--radius-pill); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-size: 0.8em; cursor: pointer; }
+.mo-pinbtn[aria-pressed="true"] { border-color: var(--brand-primary); color: var(--brand-ink); }
+.mo-textbtn:focus-visible, .mo-pinbtn:focus-visible, .mo-stripkey:focus-visible, .mo-primary:focus-visible, .mo-secondary:focus-visible { outline: 2px solid var(--focus-ring, var(--brand-ink)); outline-offset: 2px; }
+.mo-letter { list-style: none; padding: 8px 10px 2px; font-weight: 700; font-size: 0.85em; color: var(--brand-ink); border-block-start: 1px solid var(--border-subtle); }
+.mo-hasstrip { position: relative; padding-inline-end: 36px; }
+.mo-strip { position: absolute; inset-block: 0; inset-inline-end: 0; inline-size: 32px; display: flex; flex-direction: column; align-items: center; gap: 0; overflow-y: auto; }
+.mo-stripkey { min-block-size: 24px; min-inline-size: 32px; padding: 0; border: 0; background: transparent; color: var(--brand-ink); font: inherit; font-size: 0.75em; font-weight: 700; cursor: pointer; }
+.mo-dot { display: inline-block; inline-size: 8px; block-size: 8px; margin-inline-start: 6px; border-radius: var(--radius-pill); background: var(--brand-primary); vertical-align: middle; flex: none; }
+.mo-found { outline: 3px solid var(--brand-primary); outline-offset: 2px; border-radius: var(--radius-control); }
+.mo-notice { margin-block: 8px 12px; padding: 12px 16px; border: 1px solid var(--border-subtle); border-inline-start: 4px solid var(--brand-primary); border-radius: var(--radius-card); background: var(--bg-subtle); color: var(--text-primary); }
+.mo-notice h2 { margin: 0 0 4px; font-size: 1em; }
+.mo-notice p { margin: 0 0 8px; }
+.mo-noticeacts { display: flex; flex-wrap: wrap; gap: 8px; }
+.mo-primary, .mo-secondary { min-block-size: 44px; padding: 6px 16px; border-radius: var(--radius-control); font: inherit; font-weight: 600; cursor: pointer; }
+.mo-primary { border: 1px solid var(--brand-primary); background: var(--brand-primary); color: var(--on-brand); }
+.mo-secondary { border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); }
+.lo-letter { padding: 6px 10px 2px; font-weight: 700; font-size: 0.8em; color: var(--brand-ink); list-style: none; }
+@media (prefers-reduced-motion: reduce) { .mo-found { transition: none; } }

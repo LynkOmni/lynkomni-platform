@@ -321,3 +321,5 @@
 .ws-ck-none, .ws-ck-note { margin: 0; color: var(--text-secondary); overflow-wrap: anywhere; }
 .ws-cktable th[scope="row"] { font-weight: 600; }
 .ws-cktable td { font-weight: 400; font-variant-numeric: normal; }
+
+.ws-navitems { display: contents; }   /* MENU ORDER: the header's links sorted as one list, laid out as before */

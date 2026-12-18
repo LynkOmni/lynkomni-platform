@@ -10,7 +10,7 @@ import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { APP_HOST } from "../../../ts/src/deviceshell.js";
 import { chooseInterface } from "../../../ts/src/interfaces.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
-import { chPage, chQPage, chQStart, chQStep, chRender, chSPage, chSStart, chSStep, chStart, chStep, chHeard, parseSms } from "../../../ts/src/channels.js";
+import { chPage, chQPage, chQStart, chQStep, chRender, chSPage, chSStart, chSStep, chStart, chStep, chHeard, chShownNames, parseSms } from "../../../ts/src/channels.js";
 import type { ChQCtx, ChQState, ChSCtx, ChSState, ChState } from "../../../ts/src/channels.js";
 import { nextCode, runningLate, ticketNumber, waitMinutes } from "../../../ts/src/queue.js";
 import { bpPage, bpStart, bpStep, textNotification } from "../../../ts/src/basicphone.js";
@@ -138,7 +138,7 @@ function channelAct(a: string): void {
       const c = parseSms(PH.sms);
       if (!c) PH.reply = t("ch_no_command");
       else if (c.command === "sell") { if (c.pin === PIN && PRODUCTS[c.product]) { sellFromChannel(c.product, c.qty_milli); PH.reply = chRender([["ch_sale_saved", { receipt: S.last }]], (k) => t(k)); } else PH.reply = t("ch_no_command"); }
-      else PH.reply = chRender(chPage({ screen: c.command, prod: null, qty: null }, chCtx()), (k) => t(k));
+      else PH.reply = chRender(chPage({ screen: c.command, prod: null, qty: null, off: 0 }, chCtx()), (k) => t(k));
       PH.sms = "";
     }
     draw(); return;
@@ -180,7 +180,7 @@ function channelAct(a: string): void {
   }
   if (n) PH.input = (PH.input + n[1]).slice(0, 4);
   else if (a === "call" || a === "soft:left") {
-    const [st, ends, action] = chStep(PH.st, PH.mode === "voice" ? chHeard(PH.input) : PH.input, chCtx());   // a voice call: the spoken word back is 0 PH.input = "";
+    const [st, ends, action] = chStep(PH.st, PH.mode === "voice" ? chHeard(PH.input, chShownNames(PH.st, chCtx())) : PH.input, chCtx());   // a voice call: the spoken word back is 0 PH.input = "";
     if (action) { sellFromChannel(action.sale, action.qty_milli); if (action.duress) LOG.emit("DuressSignalled", { device_id: "basic-phone", person: "seller", path: "text", at: Date.now() }, "server"); }
     PH.st = st; PH.ended = ends;
   }

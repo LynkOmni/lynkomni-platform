@@ -10,6 +10,7 @@ import { askBox, lookup } from "./assist.js";
 import type { Entry as KEntry } from "./assist.js";
 import { deviceCrumbs } from "./devicekit.js";
 import { nameEntries } from "./names.js";
+import { menuWhereIs } from "./menuorder.js";
 import { IdeasHost, ideasLinksHtml, ideasService, ideasSheetHtml, ideasTyped } from "./ideasview.js";
 
 export type DsPanel = "" | "search" | "help" | "account" | "sync" | "locale" | "bell" | "why" | "ideas";
@@ -91,7 +92,11 @@ export class DeviceShell {
       const l = this.h.locale();
       body = `<div class="dsh-locale" role="dialog" aria-modal="true" aria-labelledby="dshLocaleT"><h2 id="dshLocaleT">${SH.esc(t("locale_title"))}</h2><dl><dt>${SH.esc(t("language"))}</dt><dd>${SH.esc(l.language)}</dd><dt>${SH.esc(t("region"))}</dt><dd>${SH.esc(l.region)}</dd><dt>${SH.esc(t("currency"))}</dt><dd>${SH.esc(l.currency)}</dd></dl>
         <button class="dsh-primary" data-act="dsh:localeok">${SH.esc(t("looks_right"))}</button>${l.english ? "" : `<button class="dsh-secondary" data-act="dsh:english" lang="en" dir="ltr">English</button>`}<button class="dsh-link" data-act="dsh:localechange">${SH.esc(t("change"))}</button><p class="dsh-note">${SH.esc(t("presentation_only"))}</p></div>`;
-    } else if (p === "search") body = SH.commandBar(this.q, SH.search([...this.h.entries(), { id: "pictures", kind: "setting", title: t("low_literacy"), act: "dsh:pictures" }, ...nameEntries(t, undefined, "dsh:close")], this.q), t, icon);
+    } else if (p === "search") {
+      // MENU ORDER part 6 point 4: LynkAssist's "Where is …?" opens the menu at that item and highlights it once
+      const where = this.q.trim() ? [{ id: "where", kind: "action" as const, title: t("mo_where_is", { thing: this.q.trim() }), act: `dsh:where:${this.q.trim()}`, icon: "product-assist" }] : [];
+      body = SH.commandBar(this.q, [...where, ...SH.search([...this.h.entries(), { id: "pictures", kind: "setting", title: t("low_literacy"), act: "dsh:pictures" }, ...nameEntries(t, undefined, "dsh:close")], this.q)], t, icon);
+    }
     else if (p === "help") body = SH.helpPanel(this.h.screen().title, this.h.articles(this.h.screen().id), t, icon, (this.h.knowledge ? this.askPart() : "") + this.ideasLinks());
     else if (p === "bell" && this.h.lines) body = bell(this.h.lines(), { filter: this.filter, lastOpened: this.lastOpened, areas: [] }, t, icon, this.h.clock);
     else if (p === "why" && this.h.lines) { const l = this.h.lines().find((x) => x.nid === this.whyNid); body = l ? whySheet(l, t, icon) : ""; }
@@ -122,6 +127,13 @@ export class DeviceShell {
   /** Handles a tap. Returns true when the shell used it (the device then does nothing more with it). */
   act(a: string, fromStop = false): boolean {
     const [k = "", v = ""] = a.split(/:(.*)/s);
+    if (k === "dsh" && v.startsWith("where:")) {
+      const thing = v.slice(6);
+      this.panel = ""; this.h.redraw();
+      const found = menuWhereIs(document.body, thing);
+      if (!found) { this.panel = "search"; this.note = this.h.t("mo_not_found", { thing }); this.h.redraw(); }
+      return true;
+    }
     if (k === "fk") { this.ideas.act(a, Date.now()); this.panel = this.ideas.mode ? "ideas" : ""; this.note = ""; this.h.redraw(); return true; }
     const open = (p: DsPanel): true => { this.panel = p; this.note = ""; if (p === "search") this.q = ""; this.h.redraw();
       if (p === "search") document.getElementById("cmdIn")?.focus();   // ready to type at once (keyboard, "/" or Ctrl+K)

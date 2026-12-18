@@ -11,9 +11,32 @@
  */
 
 type Say = (k: string, v?: Record<string, string | number>) => string;
+import { menuLetter } from "./navigation.js";
+import { sortedOptions } from "./menuorder.js";
 
-const LO_LONG = 10;   // a list longer than this gets a Find box
+const LO_LONG = 10;   // a list longer than this gets a Find box (catalog/navigation.v1.json menu_order find_over)
+const LO_HEADINGS = 25;   // and longer than this a heading at each first letter (headings_over)
 let loSeq = 0;
+/** MENU ORDER: the person's own choices for a select. data-own lists values; data-own-from="languages" takes the languages the
+ *  device reports (matched to an option exactly or by its first part) and the one chosen; "country" and "currency" take the chosen one. */
+function loOwn(sel: HTMLSelectElement, opts: readonly HTMLOptionElement[]): string[] {
+  const listed = (sel.dataset["own"] ?? "").split(/\s+/).filter(Boolean);
+  const from = sel.dataset["ownFrom"];
+  if (!from) return listed;
+  const values = new Set(opts.map((o) => o.value).filter(Boolean));
+  const out = new Set(listed.filter((v) => values.has(v)));
+  if (from === "languages") {
+    const asked = [sel.value, ...(typeof navigator !== "undefined" ? navigator.languages ?? [] : [])];
+    for (const a of asked) {
+      if (!a) continue;
+      if (values.has(a)) { out.add(a); continue; }
+      const base = a.split("-")[0] ?? "";
+      const hit = [...values].find((v) => v === base || v.split("-")[0] === base);
+      if (hit) out.add(hit);
+    }
+  } else if (sel.value && values.has(sel.value)) out.add(sel.value);
+  return [...out].slice(0, 5);
+}
 /** Marks every Lynk name in a drop-down's button and list with its plain word, as everywhere else (ts/src/names.ts
  *  explainNames, handed over by watchNames). */
 let loMark: (el: Element) => void = () => undefined;
@@ -117,15 +140,36 @@ function loToggle(sel: HTMLSelectElement, say: () => Say | undefined): void {
   const opts = Array.from(sel.options);
   const long = opts.length > LO_LONG;
   const rows: string[] = [];
+  // MENU ORDER (owner 2026-12-18): the choices in the reader's alphabet unless the select keeps a fixed order (data-order="fixed"
+  // with its reason in data-why: steps, tiers, dates, numbers by law); the empty choice stays first; the person's own country,
+  // languages or currency (data-own, with data-own-word naming the heading) come first under their own heading and stay in their
+  // A to Z place too; a list longer than headings_over gets a heading at each first letter.
+  const lang = sel.closest("[lang]")?.getAttribute("lang") || doc.documentElement.lang || "en";
+  const fixed = sel.dataset["order"] === "fixed" || opts.some((o) => o.parentElement instanceof HTMLOptGroupElement);
+  const entries = opts.map((o, i) => ({ o, i, value: o.value, label: (o.textContent ?? "").trim() }));
+  const own = loOwn(sel, opts);
+  const { own: mine, rest } = fixed ? { own: [] as typeof entries, rest: entries } : sortedOptions(entries, lang, own);
+  const optRow = (e: (typeof entries)[number], dup = ""): string =>
+    `<li class="lo-opt" role="option" id="${listId}-${e.i}${dup}" data-v="${loEsc(e.value)}" data-find="${loEsc(e.label.toLowerCase())}"`
+    + ` aria-selected="${e.o.selected && !dup}"${e.o.disabled ? ' aria-disabled="true"' : ""}>${loEsc(e.label)}</li>`;
+  if (mine.length && t) {
+    rows.push(`<li class="lo-group" role="presentation">${loEsc(t(sel.dataset["ownWord"] ?? "mo_yours"))}</li>`);
+    for (const e of mine) rows.push(optRow(e, "-own"));
+    rows.push(`<li class="lo-group" role="presentation">${loEsc(t("mo_az"))}</li>`);
+  }
   let group: HTMLOptGroupElement | null = null;
-  opts.forEach((o, i) => {
-    const g = o.parentElement instanceof HTMLOptGroupElement ? o.parentElement : null;
+  let letter = "";
+  const heads = !fixed && rest.length > LO_HEADINGS;
+  for (const e of rest) {
+    const g = e.o.parentElement instanceof HTMLOptGroupElement ? e.o.parentElement : null;
     if (g && g !== group) rows.push(`<li class="lo-group" role="presentation">${loEsc(g.label)}</li>`);
     group = g;
-    const text = (o.textContent ?? "").trim();
-    rows.push(`<li class="lo-opt" role="option" id="${listId}-${i}" data-v="${loEsc(o.value)}" data-find="${loEsc(text.toLowerCase())}"`
-      + ` aria-selected="${o.selected}"${o.disabled ? ' aria-disabled="true"' : ""}>${loEsc(text)}</li>`);
-  });
+    if (heads && e.value !== "") {
+      const L = menuLetter(e.label, lang);
+      if (L !== letter) { letter = L; rows.push(`<li class="lo-letter" role="presentation">${loEsc(L)}</li>`); }
+    }
+    rows.push(optRow(e));
+  }
   pop.innerHTML = (long && t ? `<input class="lo-find" type="search" data-recents="choice" autocomplete="off" aria-label="${loEsc(t("fd_find"))}"`
       + ` placeholder="${loEsc((opts.find((o) => o.value !== "")?.textContent ?? "").trim())}" aria-controls="${listId}">` : "")
     + `<ul class="lo-list" role="listbox" id="${listId}" aria-labelledby="${btn.id}">${rows.join("")}</ul>`
@@ -151,6 +195,7 @@ function loToggle(sel: HTMLSelectElement, say: () => Say | undefined): void {
     const li = (e.target as HTMLElement).closest<HTMLElement>(".lo-opt");
     if (li && !li.hasAttribute("aria-disabled")) loChoose(sel, li.dataset["v"] ?? "");
   });
+  let typed = "", typedAt = 0;
   const keys = (e: KeyboardEvent): void => {
     const items = all();
     const i = active ? items.indexOf(active) : -1;
@@ -161,9 +206,12 @@ function loToggle(sel: HTMLSelectElement, say: () => Say | undefined): void {
     else if (e.key === "Enter" || (e.key === " " && !(e.target instanceof HTMLInputElement))) { e.preventDefault(); if (active) loChoose(sel, active.dataset["v"] ?? ""); }
     else if (e.key === "Escape" || e.key === "Tab") { if (e.key === "Escape") e.preventDefault(); loClose(wrap); if (e.key === "Escape") btn.focus(); }
     else if (e.key.length === 1 && !(e.target instanceof HTMLInputElement)) {
-      const k = e.key.toLowerCase();
-      const from = i + 1;
-      const hit = [...items.slice(from), ...items.slice(0, from)].find((li) => (li.dataset["find"] ?? "").startsWith(k));
+      // Type to jump: a second key within a second continues the word; after a pause it starts again.
+      const now = Date.now();
+      typed = now - typedAt < 1000 ? typed + e.key.toLowerCase() : e.key.toLowerCase();
+      typedAt = now;
+      const from = typed.length > 1 ? Math.max(0, i) : i + 1;
+      const hit = [...items.slice(from), ...items.slice(0, from)].find((li) => (li.dataset["find"] ?? "").startsWith(typed));
       if (hit) mark(hit);
     }
   };

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
+ "source_sha256": "00d6034ae59f0a6baa3f55cd4a9f3885e4c754c9a849c254a4d2cdf44afe35a0",
  "texts": {
   "academy": "Academy",
   "academy_hint": "A short course opens beside the screen it teaches.",
@@ -95,6 +95,7 @@
   "ch_menu_sell": "{n}. Sell",
   "ch_menu_stock": "{n}. Stock",
   "ch_menu_today": "{n}. Today's sales",
+  "ch_more": "{n}. More",
   "ch_pick_product": "Choose a product:",
   "ch_pin": "Sell {qty} {name}. Enter your PIN to confirm:",
   "ch_product_line": "{n}. {name} {price}",

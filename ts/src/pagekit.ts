@@ -16,7 +16,7 @@ export function recordHeaderHtml(reg: NavRegister, t: T, o: { title: string; sta
   const act = o.act ?? "rtab";
   const label = (id: string): string => (id === "more" ? t("nv_more") : o.tabLabel?.(id) ?? t(`nv_${id}`));
   return `<div class="pk-record"><div class="pk-bar"><h2>${pkEsc(o.title)}</h2>${o.state ?? ""}${o.main ? `<button class="primary pk-main" data-act="${pkEsc(o.main.act)}">${pkEsc(o.main.label)}</button>` : ""}</div>
-    <div class="pk-tabs" role="tablist">${tabs.map((id) => `<button role="tab" data-act="${pkEsc(act)}:${pkEsc(id)}" aria-selected="${id === (o.current ?? tabs[0])}">${pkEsc(label(id))}</button>`).join("")}</div></div>`;
+    <div class="pk-tabs" role="tablist" data-order="alpha" data-menu="record">${tabs.map((id, i) => `<button role="tab"${i === 0 ? ' data-place="first"' : ""} data-act="${pkEsc(act)}:${pkEsc(id)}" aria-selected="${id === (o.current ?? tabs[0])}">${pkEsc(label(id))}</button>`).join("")}</div></div>`;
 }
 
 /** The list toolbar: a search box with its visible label, an example as its hint (in the reader's language, given by the screen;

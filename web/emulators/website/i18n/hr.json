@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "ea784cbaec7a7a00a4ce17b75ea0e35029eeae4c6dfe6d6734fb10f9824d379c",
+ "source_sha256": "13c4f4098dc7f149c383376953dcec7079b8f350b38e6b81e5649e9312092247",
  "texts": {
   "seo_desc_www-blog": "Novosti o proizvodima, vodiči i priče iz LynkOmni, na vašem jeziku.",
   "seo_desc_www-feedback": "Recite nam što LynkOmniju nedostaje ili kako može biti bolji. Svaku ideju čitamo, a vidjet ćete što se s njom događa.",
@@ -57,6 +57,8 @@
   "ws_ck_kind_your_choice": "Vaši izbori",
   "ws_ck_kind_your_choice_about": "Oni pamte izbore koje ste napravili, da ih ne morate ponovo raditi na ovom uređaju. Očisti moje postavke ih uklanja.",
   "ws_ck_lead": "LynkOmni nikoga ne prati, pa nema trake s kolačićima. Ovdje je sve što LynkOmni čuva na vašem uređaju, i zašto.",
+  "ws_ck_menu_pins": "Koje ste stavke prikvačili u dugim izbornicima",
+  "ws_ck_menu_seen": "Jeste li zatvorili obavijest o izbornicima od A do Ž i njezine točke",
   "ws_ck_names_brackets": "Ostaju li obične riječi uz nazive proizvoda",
   "ws_ck_names_device": "Isti izbor, koji vlasnik postavlja za poslovni uređaj",
   "ws_ck_names_first": "Prikazuju li se prvo nazivi proizvoda ili obične riječi",

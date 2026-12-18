@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "ea784cbaec7a7a00a4ce17b75ea0e35029eeae4c6dfe6d6734fb10f9824d379c",
+ "source_sha256": "13c4f4098dc7f149c383376953dcec7079b8f350b38e6b81e5649e9312092247",
  "texts": {
   "seo_desc_www-blog": "Amakuru y'ibicuruzwa, amabwiriza n'inkuru biturutse kuri LynkOmni, mu rurimi rwawe.",
   "seo_desc_www-feedback": "Tubwire icyo LynkOmni ibura cyangwa uko yarushaho kuba nziza. Buri gitekerezo kirasomwa, kandi uzabona ibyakibayeho.",
@@ -57,6 +57,8 @@
   "ws_ck_kind_your_choice": "Amahitamo yawe bwite",
   "ws_ck_kind_your_choice_about": "Byibuka amahitamo wakoze, kugira ngo utongera kuyakora kuri iki gikoresho. Siba igenamiterere ryanjye birabikuraho.",
   "ws_ck_lead": "LynkOmni ntikurikirana umuntu n'umwe, bityo nta itangazo rya kuki rihari. Dore ibyo LynkOmni ibika byose ku gikoresho cyawe, n'impamvu.",
+  "ws_ck_menu_pins": "Ibintu wafashe muri menu ndende",
+  "ws_ck_menu_seen": "Niba warafunze itangazo rya menu kuva kuri A kugeza kuri Z n’udomo twaryo",
   "ws_ck_names_brackets": "Niba amagambo yoroshye aguma iruhande rw'amazina y'ibicuruzwa",
   "ws_ck_names_device": "Ihitamo rimwe, ryashyizweho na nyir'ubucuruzi ku gikoresho cy'ubucuruzi",
   "ws_ck_names_first": "Niba amazina y'ibicuruzwa cyangwa amagambo yoroshye ari byo bibanza",

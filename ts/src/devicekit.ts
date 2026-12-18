@@ -5,6 +5,7 @@
  *  The rules are identity/device_access.py's, services/assist_business.py's and services/card_groups.py's; the numbers come from
  *  parts.generated.ts and are checked by contract/vectors/parts.v1.json. The PINs here are a sample: a real device keeps only a
  *  slow salted hash in its encrypted database, never the PIN. */
+import { setMenuViewer } from "./menuorder.js";
 import { ASSIST, CAN_MANAGE, CARD_FORM, CARD_GROUP_NAMES, CARD_TIER_WORD, CARD_WORD, DURESS_VIEW, MESSAGES, OFFLINE_LIMITS } from "./parts.generated.js";
 import { afterWrong, pinPad, pinProblem } from "./signin.js";
 import { PIN_RULE } from "./parts.generated.js";
@@ -137,6 +138,7 @@ export class StaffGate {
   }
   /** Lock now (Lock, or two minutes without use). On an optional screen this signs the person out and the screen stays. */
   lockNow(idle = false): void {
+    setMenuViewer(null);   // MENU ORDER: Lock forgets what was used recently; pins stay with the staff member for their next PIN
     this.signed = false; this.limited = false; this.pin = ""; this.picking = false; this.idle = idle && !this.optional; this.open = this.optional; this.then = null;
     this.h.onLock?.();
   }
@@ -166,6 +168,7 @@ export class StaffGate {
     const r = this.lock.signIn(this.who, pin, Date.now());
     if (r.ok) {
       this.signed = true; this.open = true; this.idle = false; this.limited = r.view === "limited"; this.last = Date.now();
+      setMenuViewer(this.limited ? null : { id: `staff:${this.who}`, recent: true });   // each staff member's own pins and recent items
       const go = this.then; this.then = null; if (go && !this.limited) go();   // the screen chosen in the panel, never past a duress PIN
       const n = this.lock.pathsOut(this.h.online() ? ["internet"] : []);
       for (let i = 0; i < n; i++) this.h.emit("DuressSignalled", { device_id: this.h.device, person: this.who, path: "internet", at: Date.now() }, "server");

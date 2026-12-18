@@ -69,3 +69,4 @@
 .shortfoot { padding: 12px 8px; text-align: center; }
 .shortfoot p { margin: 0; color: var(--text-secondary); font-size: 11px; overflow-wrap: anywhere; }
 @container (max-width: 240px) { .fnews fieldset { grid-template-columns: minmax(0, 1fr); } }
+.fnews .ftopics { display: contents; }   /* MENU ORDER: the topics sorted as one list inside the grid */

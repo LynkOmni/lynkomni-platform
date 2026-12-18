@@ -68,5 +68,8 @@
  "nv_view_only": "View only on this computer",
  "nv_whats_new": "What's new",
  "nv_workspace": "Workspace",
- "nv_workspace_switcher": "Switch workspace"
+ "nv_workspace_switcher": "Switch workspace",
+ "nv_arrange": "Arrange",
+ "nv_done_arranging": "Done arranging",
+ "nv_move_up": "Move up"
 }

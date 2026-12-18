@@ -5,7 +5,7 @@
 export const USSD_MAX = 182;
 export const CH_MENU = ["sell", "today", "stock", "help"] as const;
 export type ChScreen = "menu" | "product" | "qty" | "pin" | "done" | "today" | "stock" | "help" | "bye";
-export interface ChState { screen: ChScreen; prod: number | null; qty: number | null }
+export interface ChState { screen: ChScreen; prod: number | null; qty: number | null; off?: number }
 export type ChLine = [string, Record<string, string | number>];
 export interface ChCtx { products: [string, string, string][]; today: [number, string]; receipt?: string; pinOk: (t: string) => boolean; pinDuress?: (t: string) => boolean }
 
@@ -13,20 +13,33 @@ export interface ChCtx { products: [string, string, string][]; today: [number, s
 export const CH_MAIN_MENU = "00";
 export const CH_SUB_MENUS: readonly ChScreen[] = ["product", "today", "stock", "help"];
 export const CH_VOICE_BACK = "back";
-export const chHeard = (text: string): string => { const t = (text ?? "").trim(); return t.toLowerCase() === CH_VOICE_BACK ? "0" : t; };
+// MENU ORDER (owner 2026-12-18): numbered menus keep their numbers in every language; a long list shows CH_PER_PAGE lines and
+// "9 More" for the next page (0 goes back a page, then to the menu); on a voice call an item may be said by its name.
+export const CH_PER_PAGE = 8;
+export const CH_MORE = "9";
+const chFold = (s: string): string => String(s).trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+export const chHeard = (text: string, names: readonly string[] = []): string => {
+  const t = (text ?? "").trim();
+  if (t.toLowerCase() === CH_VOICE_BACK) return "0";
+  if (names.length && !/^\d+$/.test(t)) { const i = names.findIndex((n) => chFold(n) === chFold(t)); if (i >= 0) return String(i + 1); }
+  return t;
+};
+const chWindow = <T>(s: ChState, items: readonly T[]): [T[], boolean] => { const off = s.off ?? 0; return [items.slice(off, off + CH_PER_PAGE), off + CH_PER_PAGE < items.length]; };
+/** The names on the page the person is on, in order, for chHeard. */
+export const chShownNames = (s: ChState, ctx: Pick<ChCtx, "products">): string[] => (s.screen === "product" || s.screen === "stock" ? chWindow(s, ctx.products)[0].map((p) => p[0]) : []);
 const MM: ChLine = ["ch_main_menu", { n: CH_MAIN_MENU }];
-export const chStart = (): ChState => ({ screen: "menu", prod: null, qty: null });
+export const chStart = (): ChState => ({ screen: "menu", prod: null, qty: null, off: 0 });
 
 export function chPage(s: ChState, ctx: Omit<ChCtx, "pinOk">): ChLine[] {
   const P = ctx.products;
   switch (s.screen) {
     case "menu": return [["ch_title", {}], ...CH_MENU.map((k, i): ChLine => [`ch_menu_${k}`, { n: i + 1 }]), ["ch_end", { n: 0 }]];
-    case "product": return [["ch_pick_product", {}], ...P.map((p, i): ChLine => ["ch_product_line", { n: i + 1, name: p[0], price: p[1] }]), ["ch_back", { n: 0 }], MM];
+    case "product": { const [shown, more] = chWindow(s, P); return [["ch_pick_product", {}], ...shown.map((p, i): ChLine => ["ch_product_line", { n: i + 1, name: p[0], price: p[1] }]), ...(more ? [["ch_more", { n: CH_MORE }] as ChLine] : []), ["ch_back", { n: 0 }], MM]; }
     case "qty": return [["ch_qty", { name: P[s.prod ?? 0]?.[0] ?? "" }]];
     case "pin": return [["ch_pin", { qty: s.qty ?? 0, name: P[s.prod ?? 0]?.[0] ?? "" }]];
     case "done": return [["ch_sale_saved", { receipt: ctx.receipt ?? "" }]];
     case "today": return [["ch_today", { count: ctx.today[0], total: ctx.today[1] }], ["ch_back", { n: 0 }], MM];
-    case "stock": return [...P.map((p): ChLine => ["ch_stock_line", { name: p[0], level: p[2] }]), ["ch_back", { n: 0 }], MM];
+    case "stock": { const [shown, more] = chWindow(s, P); return [...shown.map((p): ChLine => ["ch_stock_line", { name: p[0], level: p[2] }]), ...(more ? [["ch_more", { n: CH_MORE }] as ChLine] : []), ["ch_back", { n: 0 }], MM]; }
     case "help": return [["ch_help", {}], ["ch_back", { n: 0 }], MM];
     default: return [["ch_bye", {}]];
   }
@@ -36,6 +49,8 @@ const digit = (t: string): boolean => /^\d+$/.test(t);
 export function chStep(state: ChState, text: string, ctx: ChCtx): [ChState, boolean, { sale: number; qty_milli: number; duress?: true } | null] {
   const s: ChState = { ...state }, t = (text ?? "").trim();
   if (t === CH_MAIN_MENU && CH_SUB_MENUS.includes(s.screen)) return [chStart(), false, null];
+  if ((s.screen === "product" || s.screen === "stock") && t === CH_MORE && chWindow(s, ctx.products)[1]) { s.off = (s.off ?? 0) + CH_PER_PAGE; return [s, false, null]; }
+  if ((s.screen === "product" || s.screen === "stock") && t === "0" && (s.off ?? 0) > 0) { s.off = Math.max(0, (s.off ?? 0) - CH_PER_PAGE); return [s, false, null]; }
   switch (s.screen) {
     case "menu":
       if (t === "0") { s.screen = "bye"; return [s, true, null]; }
@@ -43,7 +58,7 @@ export function chStep(state: ChState, text: string, ctx: ChCtx): [ChState, bool
       return [s, false, null];
     case "product":
       if (t === "0") return [chStart(), false, null];
-      if (digit(t) && Number(t) >= 1 && Number(t) <= ctx.products.length) { s.prod = Number(t) - 1; s.screen = "qty"; }
+      if (digit(t) && Number(t) >= 1 && Number(t) <= chWindow(s, ctx.products)[0].length) { s.prod = (s.off ?? 0) + Number(t) - 1; s.screen = "qty"; }
       return [s, false, null];
     case "qty":
       if (digit(t) && Number(t) >= 1 && Number(t) <= 999) { s.qty = Number(t); s.screen = "pin"; }

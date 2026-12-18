@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "d3a4c9780782ad779731cd5e87feb45c5061ed3df305672ed51518dc7d3d984e",
+ "source_sha256": "00d6034ae59f0a6baa3f55cd4a9f3885e4c754c9a849c254a4d2cdf44afe35a0",
  "texts": {
   "academy": "学院",
   "academy_hint": "简短课程会在它所讲解的屏幕旁边打开。",
@@ -95,6 +95,7 @@
   "ch_menu_sell": "{n}. 销售",
   "ch_menu_stock": "{n}. 库存",
   "ch_menu_today": "{n}. 今日销售",
+  "ch_more": "{n}. 更多",
   "ch_pick_product": "请选择商品：",
   "ch_pin": "销售 {qty} 件{name}。请输入密码确认：",
   "ch_product_line": "{n}. {name} {price}",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "ea784cbaec7a7a00a4ce17b75ea0e35029eeae4c6dfe6d6734fb10f9824d379c",
+ "source_sha256": "13c4f4098dc7f149c383376953dcec7079b8f350b38e6b81e5649e9312092247",
  "texts": {
   "seo_desc_www-blog": "Noutăți despre produse, ghiduri și povești de la LynkOmni, în limba ta.",
   "seo_desc_www-feedback": "Spune-ne ce îi lipsește LynkOmni sau cum poate fi mai bun. Fiecare idee este citită și vei vedea ce se întâmplă cu ea.",
@@ -57,6 +57,8 @@
   "ws_ck_kind_your_choice": "Alegerile tale",
   "ws_ck_kind_your_choice_about": "Acestea țin minte alegerile pe care le-ai făcut, ca să nu le faci din nou pe acest dispozitiv. Șterge setările mele le elimină.",
   "ws_ck_lead": "LynkOmni nu urmărește pe nimeni, așa că nu există banner de cookie-uri. Iată tot ce păstrează LynkOmni pe dispozitivul tău și de ce.",
+  "ws_ck_menu_pins": "Elementele pe care le-ai fixat în meniurile lungi",
+  "ws_ck_menu_seen": "Dacă ai închis anunțul despre meniurile de la A la Z și punctele lui",
   "ws_ck_names_brackets": "Dacă cuvintele simple rămân lângă numele produselor",
   "ws_ck_names_device": "Aceeași alegere, stabilită de proprietar pentru un dispozitiv al afacerii",
   "ws_ck_names_first": "Dacă numele produselor sau cuvintele simple apar primele",
