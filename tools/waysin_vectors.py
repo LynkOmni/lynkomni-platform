@@ -38,7 +38,7 @@ def build():
             "legal_name": [{"a": x, "expect": WI.legal_name_problem(x)} for x in ("", "A", "Grace Uwase", "  Jean   Claude  Habimana ", "R2D2", "x" * 101, "Nguyễn Thị Lan", "محمد علي")],
             "display_name": [{"a": [x, c], "expect": WI.display_name_problem(x, c), "tidy": WI.display_name_tidy(x)} for x, c in (
                 ("Ama", []), ("", []), ("   ", []), ("x" * 50, []), ("x" * 51, []), ("Call 0788123456", []), ("ama@example.com", []), ("Ama shop.com", []),
-                ("www.ama", []), ("🙂🙂", []), ("🙂 Ama", []), ("LynkOmni Support", []), ("Lynk0mni", []), ("Joy Shop", []), ("Shop", []), ("MTN", []),
+                ("www.ama", []), ("🙂🙂", []), ("🙂 Ama", []), ("LynkOmni Support", []), ("LynkSupport", []), ("Lynk0mni", []), ("Joy Shop", []), ("Shop", []), ("MTN", []),
                 ("Grace LynkPOS", []), ("Mama's   Kitchen ", []), ("Jean-Paul", []), ("محمد", []), ("李华", []), ("हिन्दी", []), ("Grace", ["grace"]),
                 ("Grace U", ["Grace"]), ("Room 12", []), ("Ama 1234567", []), ("Ama 123 456 7", []))],
             "display_start": [{"a": x, "expect": WI.display_name_start(x)} for x in ("Ama Kofi Mensah", "", "  Jean  Claude ", "李华")],

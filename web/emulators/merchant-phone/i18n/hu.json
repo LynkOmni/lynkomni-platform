@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
+ "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
  "texts": {
   "account": "Fiók",
   "active": "Aktív",
@@ -691,7 +691,7 @@
   "stock_fine": "A készletszintek rendben vannak.",
   "supplier": "Beszállító",
   "suppliers": "Beszállítók",
-  "support_pinned": "A LynkOmni Support mindig legfelül van. Az ügyfélszolgálat csak az időben korlátozott hozzájárulásoddal látja az adataidat.",
+  "support_pinned": "A LynkSupport mindig legfelül van. Az ügyfélszolgálat csak az időben korlátozott hozzájárulásoddal látja az adataidat.",
   "support_welcome": "Szia! Kérdezz bármit a LynkOmniról.",
   "sync": "Szinkronizálás",
   "ta_assign_staff": "Hozzárendelés",

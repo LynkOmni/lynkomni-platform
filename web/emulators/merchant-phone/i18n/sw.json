@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
+ "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
  "texts": {
   "account": "Akaunti",
   "active": "Inatumika",
@@ -691,7 +691,7 @@
   "stock_fine": "Viwango vya bidhaa viko sawa.",
   "supplier": "Msambazaji",
   "suppliers": "Wasambazaji",
-  "support_pinned": "Usaidizi wa LynkOmni uko juu daima. Usaidizi huona data yako tu kwa idhini yako ya muda maalum.",
+  "support_pinned": "LynkSupport iko juu daima. Usaidizi huona data yako tu kwa idhini yako ya muda maalum.",
   "support_welcome": "Habari! Tuulize lolote kuhusu LynkOmni.",
   "sync": "Usawazishaji",
   "ta_assign_staff": "Kabidhi",

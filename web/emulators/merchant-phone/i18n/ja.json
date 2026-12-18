@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
+ "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
  "texts": {
   "account": "アカウント",
   "active": "有効",
@@ -691,7 +691,7 @@
   "stock_fine": "在庫は問題ありません。",
   "supplier": "仕入先",
   "suppliers": "仕入先一覧",
-  "support_pinned": "LynkOmni サポートはいつも一番上にあります。サポートは、期限付きの同意があるときだけデータを見られます。",
+  "support_pinned": "LynkSupport はいつも一番上にあります。サポートは、期限付きの同意があるときだけデータを見られます。",
   "support_welcome": "こんにちは！LynkOmni について何でも聞いてください。",
   "sync": "同期",
   "ta_assign_staff": "割り当て",

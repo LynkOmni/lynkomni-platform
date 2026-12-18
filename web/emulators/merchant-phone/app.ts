@@ -183,7 +183,7 @@ const CODE = "123456";
 const ago = (min: number): number => Date.now() - min * 60_000;
 const CUSTOMERS: Customer[] = [{ id: newId(), name: "Aline", owes: 0 }, { id: newId(), name: "Eric", owes: 4500 }, { id: newId(), name: "Grace", owes: 0 }];
 const THREADS: Thread[] = [
-  { id: publicId("CNV"), cid: newId(), name: "LynkOmni Support", unread: 0, order: false, assigned: "", lang: "en", support: true, reason: "assistant_first",
+  { id: publicId("CNV"), cid: newId(), name: "LynkSupport", unread: 0, order: false, assigned: "", lang: "en", support: true, reason: "assistant_first",
     msgs: [{ id: newId(), author: "assistant", out: false, text: "support_welcome", at: ago(600), state: "accepted", choices: ["ch_c_order", "ch_c_payment", "ch_c_person"] }] },
   { id: publicId("CNV"), cid: newId(), name: "Aline", unread: 1, order: false, assigned: "", lang: "fr", reason: "least_busy",
     msgs: [{ id: newId(), author: "customer", out: false, text: "Do you have cooking oil today?", at: ago(12), state: "accepted", lang: "fr", card: { kind: "product", label: "Cooking oil 1 L" } }] },
@@ -620,7 +620,7 @@ function toPerson(th: Thread): void {
   setTimeout(() => {
     th.sign = undefined;
     if (online()) emit("ConversationRouted", { conversation_id: th.cid, to: r.to, desk: "orders", ...(r.helper ? { helper_id: r.helper } : {}), reason: r.reason, translate: r.translate }, "server");
-    th.msgs.push({ id: newId(), author: "system", out: false, text: t("ch_sign_joined", { first_name: "Amina", team: "LynkOmni Support" }), at: Date.now(), state: "accepted" });
+    th.msgs.push({ id: newId(), author: "system", out: false, text: t("ch_sign_joined", { first_name: "Amina", team: "LynkSupport" }), at: Date.now(), state: "accepted" });
     chatSound("support_joined"); draw();
   }, 2000);
 }
@@ -1167,7 +1167,7 @@ function stock(): string {
       <button data-act="view:labels">${esc(t("labels"))}</button><button data-act="view:import">${esc(t("import_export"))}</button></div></div>`;
 }
 
-// ---- Chats (41 E, 44 E): customer-business and support only; LynkOmni Support pinned at the top ---------------------------
+// ---- Chats (41 E, 44 E): customer-business and support only; LynkSupport pinned at the top ---------------------------
 function chats(): string {
   const th = S.threads.find((x) => x.id === S.thread);
   if (S.view === "thread" && th) {

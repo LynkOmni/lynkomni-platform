@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
+ "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
  "texts": {
   "account": "Konto",
   "active": "Aktiv",
@@ -691,7 +691,7 @@
   "stock_fine": "Die Bestände sind in Ordnung.",
   "supplier": "Lieferant",
   "suppliers": "Lieferanten",
-  "support_pinned": "Der LynkOmni-Support steht immer oben. Der Support sieht Ihre Daten nur mit Ihrer zeitlich begrenzten Zustimmung.",
+  "support_pinned": "LynkSupport steht immer oben. Der Support sieht Ihre Daten nur mit Ihrer zeitlich begrenzten Zustimmung.",
   "support_welcome": "Hallo! Fragen Sie uns alles zu LynkOmni.",
   "sync": "Synchronisieren",
   "ta_assign_staff": "Zuweisen",

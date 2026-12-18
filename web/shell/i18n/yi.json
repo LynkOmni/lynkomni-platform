@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "a1c4b3459962007439f04e3af057a4d5a25c76ab9878e95ad44f5db49186dbf1",
+ "source_sha256": "fff21d02ad6b55ebe825e88d2bb45cb03365d8e465ef8a455ad995d3c45a7da7",
  "texts": {
   "account_menu": "חשבון",
   "action_add": "לייגט צו דעם ערשטן",
@@ -1374,7 +1374,7 @@
   "state_sync_pending_title": "וואַרט אויף שיקן",
   "stay_offline": "בלײַבט אָפֿלײַן צו שפּאָרן דאַטן",
   "suggested_by_assist": "פֿאָרגעלייגט פֿון LynkAssist",
-  "support_connecting": "מע פֿאַרבינדט אײַך מיט אַ מענטש בײַ LynkOmni Support.",
+  "support_connecting": "מע פֿאַרבינדט אײַך מיט אַ מענטש בײַ LynkSupport.",
   "switch_business": "בײַטן געשעפֿט",
   "switch_role": "בײַטן ראָלע",
   "switch_side": "גיין צו {side}",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "a1c4b3459962007439f04e3af057a4d5a25c76ab9878e95ad44f5db49186dbf1",
+ "source_sha256": "fff21d02ad6b55ebe825e88d2bb45cb03365d8e465ef8a455ad995d3c45a7da7",
  "texts": {
   "account_menu": "Account",
   "action_add": "Voeg de eerste toe",
@@ -1374,7 +1374,7 @@
   "state_sync_pending_title": "Wacht op verzending",
   "stay_offline": "Blijf offline om data te besparen",
   "suggested_by_assist": "Voorgesteld door LynkAssist",
-  "support_connecting": "We verbinden je met iemand van LynkOmni Support.",
+  "support_connecting": "We verbinden je met iemand van LynkSupport.",
   "switch_business": "Ander bedrijf",
   "switch_role": "Andere rol",
   "switch_side": "Overschakelen naar {side}",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
+ "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
  "texts": {
   "account": "Konto",
   "active": "Aktiv",
@@ -691,7 +691,7 @@
   "stock_fine": "Lagernivåerna är bra.",
   "supplier": "Leverantör",
   "suppliers": "Leverantörer",
-  "support_pinned": "LynkOmni Support står alltid överst. Supporten ser dina data bara med ditt tidsbegränsade samtycke.",
+  "support_pinned": "LynkSupport står alltid överst. Supporten ser dina data bara med ditt tidsbegränsade samtycke.",
   "support_welcome": "Hej! Fråga oss vad som helst om LynkOmni.",
   "sync": "Synkning",
   "ta_assign_staff": "Tilldela",

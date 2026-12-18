@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
+ "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
  "texts": {
   "account": "บัญชี",
   "active": "ใช้งานอยู่",
@@ -691,7 +691,7 @@
   "stock_fine": "ระดับสต็อกปกติ",
   "supplier": "ผู้จัดหาสินค้า",
   "suppliers": "ผู้จัดหาสินค้า",
-  "support_pinned": "LynkOmni Support อยู่บนสุดเสมอ ฝ่ายช่วยเหลือเห็นข้อมูลของคุณเฉพาะเมื่อได้รับความยินยอมแบบจำกัดเวลา",
+  "support_pinned": "LynkSupport อยู่บนสุดเสมอ ฝ่ายช่วยเหลือเห็นข้อมูลของคุณเฉพาะเมื่อได้รับความยินยอมแบบจำกัดเวลา",
   "support_welcome": "สวัสดี ถามเราได้ทุกเรื่องเกี่ยวกับ LynkOmni",
   "sync": "ซิงค์",
   "ta_assign_staff": "มอบหมาย",

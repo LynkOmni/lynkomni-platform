@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
+ "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
  "texts": {
   "account": "Teugatupe",
   "active": "Ola",
@@ -691,7 +691,7 @@
   "stock_fine": "E lelei tulaga o oloa.",
   "supplier": "Tagata tuʻuina oloa",
   "suppliers": "Kamupani sapalai",
-  "support_pinned": "O LynkOmni Support e i luga pea. E vaai le fesoasoani i au faamatalaga na o lau maliega ua tuu i ai se taimi.",
+  "support_pinned": "O LynkSupport e i luga pea. E vaai le fesoasoani i au faamatalaga na o lau maliega ua tuu i ai se taimi.",
   "support_welcome": "Talofa! Fesili mai i soo se mea e uiga i le LynkOmni.",
   "sync": "Faʻatasi",
   "ta_assign_staff": "Tuuina atu",

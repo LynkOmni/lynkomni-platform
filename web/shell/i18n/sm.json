@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "a1c4b3459962007439f04e3af057a4d5a25c76ab9878e95ad44f5db49186dbf1",
+ "source_sha256": "fff21d02ad6b55ebe825e88d2bb45cb03365d8e465ef8a455ad995d3c45a7da7",
  "texts": {
   "account_menu": "Teugatupe",
   "action_add": "Faaopoopo le muamua",
@@ -1374,7 +1374,7 @@
   "state_sync_pending_title": "O loʻo faʻatali e lafo",
   "stay_offline": "Nofo e aunoa ma le fesootaiga e faasaoina ai faamatalaga",
   "suggested_by_assist": "Fautuaga a LynkAssist",
-  "support_connecting": "O loo faafesootai oe i se tagata i le LynkOmni Support.",
+  "support_connecting": "O loo faafesootai oe i se tagata i le LynkSupport.",
   "switch_business": "Sui pisinisi",
   "switch_role": "Sui le matafaioi",
   "switch_side": "Sui i le {side}",

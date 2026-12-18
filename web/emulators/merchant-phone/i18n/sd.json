@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
+ "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
  "texts": {
   "account": "اڪائونٽ",
   "active": "فعال",
@@ -691,7 +691,7 @@
   "stock_fine": "اسٽاڪ جي سطح ٺيڪ آهي.",
   "supplier": "سپلائر",
   "suppliers": "سپلائرز",
-  "support_pinned": "LynkOmni سپورٽ هميشه مٿي آهي. سپورٽ توهان جو ڊيٽا رڳو توهان جي محدود وقت جي رضامندي سان ڏسي ٿي.",
+  "support_pinned": "LynkSupport هميشه مٿي آهي. سپورٽ توهان جو ڊيٽا رڳو توهان جي محدود وقت جي رضامندي سان ڏسي ٿي.",
   "support_welcome": "السلام عليڪم! LynkOmni بابت اسان کان ڪجهه به پڇو.",
   "sync": "هم آهنگي",
   "ta_assign_staff": "سونپيو",

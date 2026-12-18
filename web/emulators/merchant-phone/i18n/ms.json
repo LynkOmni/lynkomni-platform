@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
+ "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
  "texts": {
   "account": "Akaun",
   "active": "Aktif",
@@ -691,7 +691,7 @@
   "stock_fine": "Paras stok baik.",
   "supplier": "Pembekal",
   "suppliers": "Pembekal",
-  "support_pinned": "LynkOmni Support sentiasa di atas. Sokongan melihat data anda hanya dengan persetujuan berhad masa anda.",
+  "support_pinned": "LynkSupport sentiasa di atas. Sokongan melihat data anda hanya dengan persetujuan berhad masa anda.",
   "support_welcome": "Helo! Tanyakan kami apa sahaja tentang LynkOmni.",
   "sync": "Segerak",
   "ta_assign_staff": "Tugaskan",

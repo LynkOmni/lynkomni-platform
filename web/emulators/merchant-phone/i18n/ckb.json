@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
+ "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
  "texts": {
   "account": "هەژمار",
   "active": "چالاک",
@@ -691,7 +691,7 @@
   "stock_fine": "ئاستی کۆگا باشە.",
   "supplier": "دابینکەر",
   "suppliers": "دابینکەران",
-  "support_pinned": "پشتگیری LynkOmni هەمیشە لە سەرەوەیە. پشتگیری تەنها بە ڕەزامەندی کاتیی تۆ داتاکانت دەبینێت.",
+  "support_pinned": "LynkSupport هەمیشە لە سەرەوەیە. پشتگیری تەنها بە ڕەزامەندی کاتیی تۆ داتاکانت دەبینێت.",
   "support_welcome": "سڵاو! هەر پرسیارێکت دەربارەی LynkOmni هەیە لێمان بپرسە.",
   "sync": "هاوکاتکردن",
   "ta_assign_staff": "سپاردن",

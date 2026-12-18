@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "a1c4b3459962007439f04e3af057a4d5a25c76ab9878e95ad44f5db49186dbf1",
+ "source_sha256": "fff21d02ad6b55ebe825e88d2bb45cb03365d8e465ef8a455ad995d3c45a7da7",
  "texts": {
   "account_menu": "Hesap",
   "action_add": "İlkini ekle",
@@ -1374,7 +1374,7 @@
   "state_sync_pending_title": "Gönderilmeyi bekliyor",
   "stay_offline": "Veri tasarrufu için çevrimdışı kal",
   "suggested_by_assist": "LynkAssist önerisi",
-  "support_connecting": "LynkOmni Support'tan bir kişiye bağlanıyorsunuz.",
+  "support_connecting": "LynkSupport'tan bir kişiye bağlanıyorsunuz.",
   "switch_business": "İşletme değiştir",
   "switch_role": "Rol değiştir",
   "switch_side": "{side} bölümüne geç",

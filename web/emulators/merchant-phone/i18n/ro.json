@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
+ "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
  "texts": {
   "account": "Cont",
   "active": "Activ",
@@ -691,7 +691,7 @@
   "stock_fine": "Nivelurile de stoc sunt în regulă.",
   "supplier": "Furnizor",
   "suppliers": "Furnizori",
-  "support_pinned": "LynkOmni Support este mereu sus. Asistența vă vede datele doar cu acordul dumneavoastră limitat în timp.",
+  "support_pinned": "LynkSupport este mereu sus. Asistența vă vede datele doar cu acordul dumneavoastră limitat în timp.",
   "support_welcome": "Bună! Întrebați-ne orice despre LynkOmni.",
   "sync": "Sincronizare",
   "ta_assign_staff": "Atribuiți",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
+ "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
  "texts": {
   "account": "חשבון",
   "active": "פעיל",
@@ -691,7 +691,7 @@
   "stock_fine": "רמות המלאי תקינות.",
   "supplier": "ספק",
   "suppliers": "ספקים",
-  "support_pinned": "התמיכה של LynkOmni תמיד למעלה. התמיכה רואה את הנתונים שלכם רק בהסכמתכם המוגבלת בזמן.",
+  "support_pinned": "LynkSupport תמיד למעלה. התמיכה רואה את הנתונים שלכם רק בהסכמתכם המוגבלת בזמן.",
   "support_welcome": "שלום! שאלו אותנו כל דבר על LynkOmni.",
   "sync": "סנכרון",
   "ta_assign_staff": "שיוך",

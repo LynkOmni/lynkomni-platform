@@ -157,7 +157,7 @@ class ShellParts(unittest.TestCase):
                 self.assertIn(word, menu)
             pg.click('[data-act="d5"]')
             pg.click('[data-act="d2"]')
-            self.assertIn("LynkOmni Support", pg.inner_text("#screen"))
+            self.assertIn("LynkSupport", pg.inner_text("#screen"))
             self.assertEqual(errors, [])
             b.close()
 

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "c84d60b8d0e8ed2f084ac6ff67bafd93a12bb91e45108ffa208ef4e50950bec8",
+ "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
  "texts": {
   "account": "계정",
   "active": "활성",
@@ -691,7 +691,7 @@
   "stock_fine": "재고가 충분합니다.",
   "supplier": "공급업체",
   "suppliers": "공급업체 목록",
-  "support_pinned": "LynkOmni 고객 지원은 항상 맨 위에 있습니다. 지원팀은 기간이 정해진 동의가 있을 때만 데이터를 봅니다.",
+  "support_pinned": "LynkSupport는 항상 맨 위에 있습니다. 지원팀은 기간이 정해진 동의가 있을 때만 데이터를 봅니다.",
   "support_welcome": "안녕하세요! LynkOmni에 대해 무엇이든 물어보세요.",
   "sync": "동기화",
   "ta_assign_staff": "배정",

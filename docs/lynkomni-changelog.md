@@ -2,6 +2,12 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.210.3 (2026-12-18)
+LynkOmni Support is now called by its short name LynkSupport across the whole LynkOmni ecosystem (owner).
+- The support chat pinned at the top of every inbox, the "Connecting you to a person" line and the pinned-chat note say LynkSupport in all 51 languages; in the 25 languages that had translated the name, the name is now kept as LynkSupport (names are never translated) and its plain word (Help & support) is shown beside it by the names part.
+- "lynksupport" is a reserved username and display name, so nobody can pose as support; the chat register's "always shows seen" rule names LynkSupport.
+- The long form LynkOmni Support stays only as the long name in core/naming.py and stays reserved.
+
 ## v0.210.2 (2026-12-18)
 - Fixed: a page that draws itself again on its own (a timer, an answer arriving, such as the betting counter while its events go out) showed each Lynk name without its plain word for one frame before marking it, seen as a flicker and caught once by the fit guard on main. New names now get a plain mark at once, before the screen is painted, with no style read; the full marking still follows a frame later. Redraws in the quarter second after a tap or key are left as they were, so taps stay as fast (ts/src/names.ts watchNames).
 - Process (owner): a version is finished only when main's own run after the merge is green and the previews are updated. Main's runs after v0.209.4 and v0.210.0 had failed after green pull requests (the speed check fixed in v0.210.1 and this flicker); both causes are now fixed.
