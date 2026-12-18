@@ -3,13 +3,15 @@
  *  and the forecast with categories, calls, overrides from above, the three-level roll-up, overlays, snapshots and accuracy. Doors:
  *  LynkStat's forecast report and LynkHR's quotas and ramp. Pages are drawn only here from LynkCRM's forecast engine
  *  (ts/src/forecastlive.ts). Words live in web/office (prefix fc_). The host binds data-act (of:fc:...) and data-in (of:fc:...). */
-import { LiveForecast, FcStaffList, fcQuotaDoor, fcQuarterOf, fcQuarterStart, fcSubtree, FC_OPEN_CATEGORIES, FC_KINDS, FC_REASONS, FC_SCENARIOS } from "./forecastlive.js";
+import { LiveForecast, FcStaffList, fcQuotaDoor, fcPartnersFrom, fcQuarterOf, fcQuarterStart, fcSubtree, FC_OPEN_CATEGORIES, FC_KINDS, FC_REASONS, FC_SCENARIOS } from "./forecastlive.js";
 import type { FcStaff, FcRow, Territory } from "./forecastlive.js";
 import { SALES_PLAN } from "./forecast.generated.js";
 import type { LiveCRM } from "./crmlive.js";
 import type { LiveDeals } from "./deallive.js";
 import type { LiveWorkforce } from "./workforcelive.js";
 import type { LiveCommission } from "./comlive.js";
+import type { LivePartners } from "./partnerlive.js";
+import { sampleQuote } from "./samplefx.js";
 import { ACC_PEOPLE } from "./accview.js";
 import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
@@ -18,7 +20,7 @@ import { parseAmount } from "./enterprise.js";
 import { hintFor } from "./hints.js";
 import type { HintKind } from "./hints.js";
 import { normalise } from "./crm.js";
-import { businessCurrency } from "./glcore.js";
+import { businessCurrency, glDecimals } from "./glcore.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export interface FcCtx { t: Tf; money: (minor: number) => string; icon: (id: string) => string; today: string;
@@ -29,14 +31,14 @@ export interface FcCtx { t: Tf; money: (minor: number) => string; icon: (id: str
   /** LynkHR's people (join dates for the ramp), when it is there. */
   workforce?: () => LiveWorkforce | null;
   /** LynkCRM's commission engine (approved quotas are written there once), when it is used. */
-  commission?: () => LiveCommission | null }
+  commission?: () => LiveCommission | null;
+  /** LynkCRM's partner channel, when it is used: partner deals show by partner in the forecast. */
+  partners?: () => LivePartners | null }
 /** LynkCRM's three pages and the doors in LynkStat and LynkHR. */
 export const FC_PAGES = ["crm_territories", "crm_quotas", "crm_forecast", "stat_forecast", "hr_quotas"] as const;
 const FCV = SALES_PLAN;
 /** Words that already exist elsewhere in LynkOmni with the same meaning are reused, never written twice. */
 const FC_SAME: Record<string, string> = {
-  fc_hint_amount: "co_hint_amount",
-  fc_hint_day: "of_hint_date",
   fc_col_account: "of_customer",
   fc_col_accuracy: "sd_qa_accuracy",
   fc_col_after: "cs_col_after",
@@ -52,6 +54,7 @@ const FC_SAME: Record<string, string> = {
   fc_col_day: "sc_f_day",
   fc_col_deal: "pl_f_deal",
   fc_col_diff: "of_col_difference",
+  fc_col_estimate: "of_estimate",
   fc_col_fingerprint: "gl_col_fingerprint",
   fc_col_from: "acl_f_from",
   fc_col_kind: "acl_col_journal_kind",
@@ -59,22 +62,30 @@ const FC_SAME: Record<string, string> = {
   fc_col_members: "of_field_members",
   fc_col_name: "crl_f_name",
   fc_col_owner: "of_role_owner",
+  fc_col_partner: "dl_tr_partner",
   fc_col_person: "gl_col_person",
   fc_col_prepared: "iv_col_prepared",
   fc_col_quota: "cm_col_quota",
+  fc_col_rate: "of_col_rate",
   fc_col_reason: "of_credit_reason",
+  fc_col_source: "fa_col_source",
   fc_col_stage: "of_col_stage",
   fc_col_target: "cs_f_target",
   fc_col_territory: "crl_f_territory",
   fc_col_was: "bu_col_from",
-  fc_col_won: "of_stage_won",
+  fc_col_won: "cs_won",
+  fc_hint_amount: "co_hint_amount",
+  fc_hint_day: "of_hint_date",
   fc_ok_allowed: "ex_ok_approved",
   fc_overlays: "cm_overlays",
   fc_refuse: "wh_n_refuse",
   fc_s_deal_4: "pl_hint_deal",
   fc_s_pipeline: "of_fig_sales",
   fc_save_plan: "cm_save_plan",
+  fc_save_rates: "acl_save_rates",
   fc_show: "sc_show",
+  fc_src_bank: "gl_f_bank",
+  fc_src_central_bank: "gl_rs_central_bank",
   fc_why_day: "cm_why_day",
   fc_why_name: "crl_why_name",
   fc_why_reason: "acl_why_reason",
@@ -160,6 +171,11 @@ export class FcView {
       if (id === "fcg_q") return new DataGrid(id, [
         { key: "territory", label: "fc_col_territory", kind: "choice", options: geo() },
         { key: "target", label: "fc_col_target", kind: "amount", format: "amount" }], 2);
+      if (id === "fcg_r") return new DataGrid(id, [
+        { key: "currency", label: "fc_col_currency", kind: "text", hint: "pl_hint_currency" },
+        { key: "from", label: "fc_col_from", kind: "date", format: "when" },
+        { key: "rate", label: "fc_col_rate", kind: "text", format: "count", example: "1.08" },
+        { key: "source", label: "fc_col_source", kind: "choice", options: (FCV.rates.sources as readonly string[]).map((x) => [x, this.t(`fc_src_${x}`)] as [string, string]) }], 2, { source: FCV.rates.sources[0]! });
       return new DataGrid(id, [
         { key: "person", label: "fc_col_person", kind: "choice", options: people },
         { key: "territory", label: "fc_col_territory", kind: "choice", options: geo() },
@@ -168,6 +184,23 @@ export class FcView {
     const fresh = make(), old = this.grids[id];
     if (old) fresh.rows = old.rows;
     this.grids[id] = fresh; return fresh;
+  }
+  /** A whole fraction as a decimal, exactly to six places (no floats): 108/100 is 1.08. */
+  private rateText(num: number, den: number): string {
+    const scaled = BigInt(num) * 1_000_000n, q = (scaled * 2n + BigInt(den)) / (2n * BigInt(den)), i = q / 1_000_000n, d = (q % 1_000_000n).toString().padStart(6, "0").replace(/0+$/, "");
+    return d ? `${i}.${d}` : `${i}`;
+  }
+  /** An amount in its own currency's minor units, written with that currency's decimals and code. */
+  private inCur(minor: number, cur: string): string {
+    const dec = glDecimals(cur) ?? 2, a = Math.abs(minor), whole = Math.trunc(a / 10 ** dec), part = dec ? `.${String(a % 10 ** dec).padStart(dec, "0")}` : "";
+    return `${minor < 0 ? "−" : ""}${whole.toLocaleString("en")}${part} ${cur}`;
+  }
+  /** A typed rate ("1.08") as a whole fraction, reduced: 108/100 becomes 27/25. */
+  private rateOf(text: string): { num: number; den: number } | null {
+    const m = /^(\d{1,12})(?:\.(\d{1,8}))?$/.exec(text.trim()); if (!m) return null;
+    let num = BigInt(m[1]! + (m[2] ?? "")), den = 10n ** BigInt((m[2] ?? "").length);
+    const g = (a: bigint, b: bigint): bigint => (b === 0n ? a : g(b, a % b)), k = g(num, den); num /= k; den /= k;
+    return num > 0n && num <= BigInt(Number.MAX_SAFE_INTEGER) && den <= BigInt(Number.MAX_SAFE_INTEGER) ? { num: Number(num), den: Number(den) } : null;
   }
   private gridHtml(id: string): string { return this.grid(id).html(this.t, fcEsc, "of:fc:grid", this.probs[id] ?? []); }
   private listOf(text: string): string[] { return text.split(/[,;]+/).map((x) => x.trim()).filter(Boolean); }
@@ -256,7 +289,8 @@ export class FcView {
   private forecastPage(): string {
     const X = this.X, period = this.period(), ts = this.live(), seen = X.visible(this.who), rows = X.rollup(period).filter((r) => seen.includes(r.territory)), { lines, other } = X.lines(period);
     const mine = lines.filter((l) => { const d = this.c.deals().byId(l.deal); return d && (d.owner === this.who || d.team.some((m) => m.who === this.who)); });
-    const deals = mine.map((l) => [fcEsc(l.name), fcEsc(this.accName(l.account)), `<bdi>${fcEsc(l.territory)}</bdi>`, fcEsc(this.t(`of_stage_${l.stage}`)), this.m(l.amount),
+    const deals = mine.map((l) => [fcEsc(l.name), fcEsc(this.accName(l.account)), `<bdi>${fcEsc(l.territory)}</bdi>`, fcEsc(this.t(`of_stage_${l.stage}`)),
+      this.m(l.amount) + (l.orig ? `<br><span class="note"><bdi>${fcEsc(this.inCur(l.orig.amount, l.orig.currency))}</bdi> · ${fcEsc(this.t("fc_at_rate", { r: this.rateText(l.orig.num, l.orig.den), d: l.orig.from }))}</span>` : ""),
       l.stage === "won" || l.stage === "lost" ? fcEsc(this.t(`fc_cat_${l.category}`)) : `<select id="fcCat${l.n}" class="fc-cat" aria-label="${fcEsc(this.t("fc_col_category"))}" data-in="of:fc:cat:${l.n}">${FC_OPEN_CATEGORIES.map((c) => `<option value="${c}"${c === l.category ? " selected" : ""}>${fcEsc(this.t(`fc_cat_${c}`))}</option>`).join("")}</select>`]);
     const owned = ts.filter((t) => t.owner === this.who && t.kind !== "overlay");
     const submit = owned.length ? `<h3>${fcEsc(this.t("fc_submit"))}</h3><div class="acl-form">${this.select("fcCt", "cterr", "fc_col_territory", owned.map((t) => [t.code, `${t.code} · ${t.name}`] as [string, string]))}${this.field("fcCc", "ccommit", "fc_cat_commit", "fc_hint_amount", "decimal")}${this.field("fcCb", "cbest", "fc_cat_best_case", "fc_hint_amount", "decimal")}</div><div class="acl-acts">${this.btn("submit", "fc_submit", "primary")}</div>` : "";
@@ -274,8 +308,32 @@ export class FcView {
       ${this.section("fc_my_deals", `${deals.length ? this.table(["fc_col_deal", "fc_col_account", "fc_col_territory", "fc_col_stage", "fc_col_amount", "fc_col_category"], deals, [4]) : this.none("fc_no_deals")}${submit}`, "fc_categories_rule")}
       ${over || history.length ? this.section("fc_overrides", `${history.length ? this.table(["fc_col_territory", "fc_col_was", "fc_col_now", "fc_col_reason", "fc_col_by"], history) : this.none()}${over}`, "fc_override_rule") : ""}
       ${overlays.length ? this.section("fc_overlays", this.table(["fc_col_territory", "fc_cat_closed", "fc_cat_commit", "fc_cat_best_case", "fc_cat_pipeline"], overlays, [1, 2, 3, 4]), "fc_overlay_rule") : ""}
-      ${other.length ? this.section("fc_other", this.table(["fc_col_deal", "fc_col_currency", "fc_col_amount"], other.map((l) => [fcEsc(l.name), `<bdi>${fcEsc(l.currency)}</bdi>`, fcEsc(String(l.amount))]), [2]), "fc_other_rule") : ""}
+      ${other.length ? this.section("fc_other", this.table(["fc_col_deal", "fc_col_currency", "fc_col_amount"], other.map((l) => [fcEsc(l.name), `<bdi>${fcEsc(l.currency)}</bdi>`, `<bdi>${fcEsc(this.inCur(l.amount, l.currency))}</bdi>`]), [2]), "fc_other_rule") : ""}
+      ${this.ratesPart()}${this.estimatePart(period)}${this.partnersPart(period)}
       ${this.section("fc_snapshots", `${snaps.length ? this.table(["fc_col_day", "fc_col_snapshot", "fc_col_lines", "fc_col_fingerprint", "of_col_action"], snaps, [2]) : this.none("fc_no_snapshot")}${this.can("plan") ? `<div class="acl-acts">${this.btn("snapshot", "fc_take_snapshot", "primary")}</div>` : ""}${check}`, "fc_snapshot_rule")}`;
+  }
+  /** The organisation's own dated rates: the list, and several typed at once by an owner or manager. */
+  private ratesPart(): string {
+    const X = this.X, rows = X.rates.slice().sort((a, b) => (a.currency + a.from < b.currency + b.from ? -1 : 1)).map((r) => [`<bdi>${fcEsc(r.currency)}</bdi>`, `<bdi>${fcEsc(r.from)}</bdi>`,
+      `<bdi>${fcEsc(`1 ${r.currency} = ${this.rateText(r.num, r.den)} ${X.currency}`)}</bdi>`, fcEsc(this.t(`fc_src_${r.source}`)), fcEsc(this.person(r.by))]);
+    const add = this.can("rates") ? `${this.gridHtml("fcg_r")}<div class="acl-acts">${this.btn("rates", "fc_save_rates", "primary")}</div>` : "";
+    return this.section("fc_rates", `${rows.length ? this.table(["fc_col_currency", "fc_col_from", "fc_col_rate", "fc_col_source", "fc_col_by"], rows) : this.none("fc_no_rates")}${add}`, "fc_rates_rule");
+  }
+  /** The estimate from history: always labelled an estimate, never a call. */
+  private estimatePart(period: string): string {
+    const e = this.X.estimate(period), pct = (bp: number | null): string => (bp === null ? "—" : fcPct(bp));
+    const rows = e.rows.map((r) => [fcEsc(this.t(`of_stage_${r.stage}`)), this.m(r.open), fcEsc(String(r.reached)), fcEsc(String(r.won)), fcEsc(pct(r.rateBp)), r.estimate === null ? fcEsc(this.t("fc_too_few")) : this.m(r.estimate)]);
+    const sum = `<p class="note"><strong>${fcEsc(this.t("fc_estimate_total", { a: this.c.money(e.estimated) }))}</strong>${e.notEstimated ? ` · ${fcEsc(this.t("fc_not_estimated", { a: this.c.money(e.notEstimated) }))}` : ""} · ${fcEsc(this.t("fc_history_n", { n: e.history }))}</p>`;
+    return this.section("fc_estimate", `<p class="of-sample">${this.c.icon("ui-info")}<span>${fcEsc(this.t("fc_estimate_label"))}</span></p>${this.table(["fc_col_stage", "fc_col_open", "fc_col_reached", "fc_col_won", "fc_col_rate_won", "fc_col_estimate"], rows, [1, 2, 3, 4, 5])}${sum}`, "fc_estimate_rule");
+  }
+  /** Partner deals by partner beside the direct ones, when the partner channel is used. */
+  private partnersPart(period: string): string {
+    const pt = this.c.partners?.() ?? null; if (!pt || !pt.partners.length) return "";
+    this.X.partnerDoor = fcPartnersFrom(pt);
+    const pf = this.X.partnerFigures(period);
+    const rows = pf.rows.map((r) => [fcEsc(r.partner === FCV.partners.direct ? this.t("fc_direct") : r.name), this.m(r.figures.closed), this.m(r.figures.commit), this.m(r.figures.best_case), this.m(r.figures.pipeline)]);
+    rows.push([`<strong>${fcEsc(this.t("of_total"))}</strong>`, this.m(pf.total.closed), this.m(pf.total.commit), this.m(pf.total.best_case), this.m(pf.total.pipeline)]);
+    return this.section("fc_partner_deals", this.table(["fc_col_partner", "fc_cat_closed", "fc_cat_commit", "fc_cat_best_case", "fc_cat_pipeline"], rows, [1, 2, 3, 4]), "fc_partner_deals_rule");
   }
   private statPage(): string {
     const X = this.X, period = this.period(), ts = this.live(), rows = X.statRows(period, this.who);
@@ -317,6 +375,17 @@ export class FcView {
     deal("fc_s_deal_5", "Halden Cloud", 20_000_000, ["qualified", "proposal"]); deal("fc_s_deal_6", "Halden Labs", 5_000_000, ["qualified", "proposal", "won"]);
     deal("fc_s_deal_7", "Halden Services", 9_000_000, ["qualified"]);
     if (d1) X.setCategory(d1, "commit", A); if (d4) X.setCategory(d4, "commit", A);
+    // History for the estimate: deals closed in the months before this quarter (four won, three lost at different stages).
+    for (const [i, stages] of ([[1, ["qualified", "proposal", "won"]], [2, ["qualified", "proposal", "won"]], [3, ["qualified", "proposal", "won"]], [4, ["qualified", "won"]],
+      [5, ["qualified", "proposal", "lost"]], [6, ["qualified", "lost"]], [7, ["lost"]]] as const)) {
+      const r = D.open({ name: this.t("fc_s_past", { n: i }), account: by("Halden Retail"), pipeline: "FC", amount: 4_000_000, currency: X.currency, close: back(i), owner: A }, A);
+      if (r.ok) for (const st of stages) D.move(Number(r.id), st, A, st === "won" ? { reason: "price" } : st === "lost" ? { reason: "timing" } : undefined);
+    }
+    // A deal in another currency, joined at a sample rate typed with its source (the sample rates table, labelled Sample).
+    const fx = X.currency === "EUR" ? "USD" : "EUR", num = sampleQuote(fx, X.currency, 10000);
+    const fr = D.open({ name: this.t("fc_s_deal_fx"), account: by("Halden France"), pipeline: "FC", amount: 5_000_000, currency: fx, close, owner: A }, A);
+    if (fr.ok) D.move(Number(fr.id), "qualified", A);
+    if (num) X.setRate({ currency: fx, from: qs, num, den: 10000, source: "agreed" }, J);
     const p = X.newPlan(q, "base", J);
     if (p.ok) {
       for (const [c, n] of [["GLOBAL", 60_000_000], ["EMEA", 30_000_000], ["AMER", 25_000_000], ["APAC", 5_000_000], ["UK-I", 15_000_000], ["CONT", 15_000_000], ["NA", 25_000_000]] as const) X.setTarget(p.id!, c, n, J);
@@ -350,7 +419,7 @@ export class FcView {
     if (k !== "grid") this.note = null;
     if (k === "sample") this.loadSample();
     else if (k === "go") this.jump = v;
-    else if (k === "grid") { const rest = parts.slice(3).join(":"); for (const id of ["fcg_t", "fcg_q", "fcg_p"]) { const n = this.grid(id).act(rest); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; if (n >= 0) break; } }
+    else if (k === "grid") { const rest = parts.slice(3).join(":"); for (const id of ["fcg_t", "fcg_q", "fcg_p", "fcg_r"]) { const n = this.grid(id).act(rest); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; if (n >= 0) break; } }
     else if (k === "model") this.model = this.model === v ? "" : v;
     else if (k === "newmodel") { const r = X.newModel(f["mname"] ?? "", who); if (this.said(r, "fc_ok_model")) { this.model = r.id!; f["mname"] = ""; } }
     else if (k === "territories") {
@@ -371,6 +440,11 @@ export class FcView {
       const b = this.grid("fcg_p").filled().length ? this.rowsSave("fcg_p", (r) => X.setPerson(p.id, { person: r["person"] ?? "", territory: r["territory"] ?? "", full: parseAmount((r["full"] ?? "").trim(), 2) ?? -1 }, who)) : 0;
       if (a + b && this.note?.ok) this.note = { ok: true, text: this.t("fc_ok_saved", { n: a + b }) };
     }
+    else if (k === "rates") {
+      const n = this.rowsSave("fcg_r", (r) => { const q = this.rateOf(r["rate"] ?? ""); if (!q) return { ok: false, why: "fc_why_rate" };
+        return X.setRate({ currency: r["currency"] ?? "", from: (r["from"] ?? "").trim(), num: q.num, den: q.den, source: r["source"] ?? "" }, who); });
+      if (n && this.note?.ok !== false) this.note = { ok: true, text: this.t("fc_ok_rates", { n }) };
+    }
     else if (k === "approveplan") this.said(X.approvePlan(v, who), "fc_ok_plan_approved");
     else if (k === "submit") { if (this.said(X.submit(this.period(), f["cterr"] ?? X.modelOn(this.c.today)?.territories.find((t) => t.owner === who)?.code ?? "", { commit: this.amount("ccommit"), best_case: this.amount("cbest") }, who), "fc_ok_called")) { f["ccommit"] = ""; f["cbest"] = ""; } }
     else if (k === "override") { if (this.said(X.override(this.period(), f["oterr"] ?? "", { commit: this.amount("ocommit"), best_case: this.amount("obest") }, f["oreason"] ?? "", who), "fc_ok_overridden")) { f["ocommit"] = ""; f["obest"] = ""; f["oreason"] = ""; } }
@@ -384,7 +458,7 @@ export class FcView {
     if (rest === "who") { this.who = value; this.note = null; }
     else if (rest.startsWith("cat:")) this.said(this.X.setCategory(Number(rest.slice(4)), value, this.who), "fc_ok_category");
     else if (rest.startsWith("f:")) this.f[rest.slice(2)] = value;
-    else if (rest.startsWith("grid:")) { const more = rest.slice(5); for (const id of ["fcg_t", "fcg_q", "fcg_p"]) if (this.grid(id).input(more, value)) break; }
+    else if (rest.startsWith("grid:")) { const more = rest.slice(5); for (const id of ["fcg_t", "fcg_q", "fcg_p", "fcg_r"]) if (this.grid(id).input(more, value)) break; }
     return true;
   }
 }
