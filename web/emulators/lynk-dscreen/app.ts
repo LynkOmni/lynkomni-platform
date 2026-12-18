@@ -30,6 +30,7 @@ const LOG = new EventLog(() => { const el = document.getElementById("log"); if (
 const Q = new QueueDesk((type, payload, origin) => { LOG.emit(type, payload, origin); }, DATA.people.queue);
 /** LynkSurvey on the same wall: the live poll builds up as people answer (never below 5 answers) with the QR to answer. */
 const SV = new SurveyDesk((type, payload, origin) => { LOG.emit(type, payload, origin); }, DATA.people.survey);
+SV.currency = () => C.pack().currency;
 const clock = (ms: number): string => new Intl.DateTimeFormat(`${W.htmlLang()}-${C.pack().code}`, { timeZone: C.pack().tz, hour: "2-digit", minute: "2-digit" }).format(ms);
 const look = (): QuLook => ({ t, icon, clock, money: (c) => C.money(c, "USD"), online: S.online, partner: !S.realUser, mayManage: false, place: t("ds_place"), powered: `<small class="pb">${esc(t("ppl_qu_powered", { brand: "LynkOmni" }))}</small>` });
 /** The voice reads in the place's languages (only the words change; the number is read character by character in every one). */

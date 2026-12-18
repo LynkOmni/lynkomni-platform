@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-3mIvhrvxMl4yEwYtp93pGGrOOa/iE2syX0Nx+b4EqUE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-0OTbwh617S0+Sog8thUnKA0iLvZy3iHiJCHWkUcBbHs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkKiosk</title>
 <meta name="description" content="Interactive emulator of LynkKiosk, the self-service kiosk: check in or out with LynkAttend, take a ticket with LynkQueue and give an answer with LynkSurvey, by touch or by buttons only, with or without internet.">
@@ -9338,6 +9338,7 @@ class SurveyDesk {
     youSaid = "";
     addKind = "kiosk";
     field = false;
+    currency = () => "";
     constructor(emit, plans, now = Date.now) {
         this.emit = emit;
         this.plans = plans;
@@ -9627,7 +9628,7 @@ class SurveyDesk {
         const r = { id: newId(), answer, kind, state: kind === "cash" ? "paid" : partner ? "coming_to_country" : "sent", amount: 500 };
         this.rewards.unshift(r);
         if (kind === "cash")
-            this.emit("SurveyCashRewardRecorded", { reward_id: r.id, answer_id: answer, amount: r.amount, currency: "XAF" });
+            this.emit("SurveyCashRewardRecorded", { reward_id: r.id, answer_id: answer, amount: r.amount, currency: this.currency() });
     }
     partnerAnswer(id, result) { const r = this.rewards.find((x) => x.id === id); if (r && r.state === "sent")
         r.state = result; }
@@ -10226,7 +10227,11 @@ class PeopleHub {
     q;
     sDesk = null;
     svPlans;
-    get s() { return (this.sDesk ??= new SurveyDesk(this.emit, this.svPlans, this.now)); }
+    currency = () => "";
+    get s() { if (!this.sDesk) {
+        this.sDesk = new SurveyDesk(this.emit, this.svPlans, this.now);
+        this.sDesk.currency = () => this.currency();
+    } return this.sDesk; }
     afterPayment = true;
     ratings = [5, 4, 4, 5, 3, 4, 5, 2, 4, 5, 4, 4];
     constructor(emit, now = Date.now, plans = NO_PLANS, quPlans = QU_NO_PLANS, svPlans = { free: SV_OPEN_PLAN, plus: SV_OPEN_PLAN, pro: SV_OPEN_PLAN, max: SV_OPEN_PLAN }) {
@@ -12592,6 +12597,7 @@ const chip = (s) => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${es
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el)
     el.innerHTML = LOG.html(esc, chip, t("no_events")); });
 const PH = new PeopleHub((type, payload, origin) => { LOG.emit(type, payload, origin); }, Date.now, DATA.people.attend, DATA.people.queue, DATA.people.survey);
+PH.currency = () => C.pack().currency;
 PH.q.ownPrinter = true; // the kiosk prints tickets from its own slot
 const clock = (ms) => new Intl.DateTimeFormat(`${W.htmlLang()}-${C.pack().code}`, { timeZone: C.pack().tz, hour: "2-digit", minute: "2-digit" }).format(ms);
 const look = () => ({ t, icon, clock, money: (c) => C.money(c, "USD"), online: S.online, partner: !S.realUser, mayManage: false });

@@ -58,7 +58,9 @@ export class PeopleHub {
   private sDesk: SurveyDesk | null = null;
   private readonly svPlans: Record<AtTier, SvPlan>;
   /** Made the first time a survey screen asks for it, so a device's first screen does not wait for it. */
-  get s(): SurveyDesk { return (this.sDesk ??= new SurveyDesk(this.emit, this.svPlans, this.now)); }
+  /** The place's own currency (its country pack), handed in by the page and passed to the desks that record money. */
+  currency: () => string = () => "";
+  get s(): SurveyDesk { if (!this.sDesk) { this.sDesk = new SurveyDesk(this.emit, this.svPlans, this.now); this.sDesk.currency = () => this.currency(); } return this.sDesk; }
   afterPayment = true;
   /** Sandbox answers so the results can be shown (labelled "Sandbox" wherever they appear). */
   ratings: number[] = [5, 4, 4, 5, 3, 4, 5, 2, 4, 5, 4, 4];

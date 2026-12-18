@@ -12,6 +12,7 @@ import type { LiveWorkforce } from "./workforcelive.js";
 import type { LiveService } from "./servicelive.js";
 import type { LiveSuccess } from "./successlive.js";
 import { ACC_PEOPLE } from "./accview.js";
+import { businessCurrency } from "./glcore.js";
 import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridRow } from "./datagrid.js";
@@ -128,7 +129,7 @@ export class BdView {
   private person(id: string): string { const p = BD_PEOPLE.find((x) => x.id === id); return p ? this.t(p.name) : id; }
   title(page: string): string { return this.t(`of_page_${page}`); }
   private lastMonth(): string { const d = new Date(`${this.c.today.slice(0, 7)}-01T00:00:00Z`); d.setUTCMonth(d.getUTCMonth() - 1); return d.toISOString().slice(0, 7); }
-  private currency(): string { return (this.f["cur"] ?? "").trim().toUpperCase() || this.c.books?.()?.gl.entity.currency || "USD"; }
+  private currency(): string { return (this.f["cur"] ?? "").trim().toUpperCase() || businessCurrency(this.c.books?.()?.gl.entity.currency); }
   /** The reader's own word for each figure and measure: questions are matched against these. */
   private names(): Record<string, string> { const o: Record<string, string> = {}; for (const m of BD_METRICS) o[m] = this.t(`bd_m_${m}`); for (const m of this.E?.measures ?? []) o[m.name] = m.name; return o; }
 

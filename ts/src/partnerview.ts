@@ -14,6 +14,7 @@ import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridRow } from "./datagrid.js";
 import { parseAmount } from "./enterprise.js";
+import { businessCurrency, glDecimals } from "./glcore.js";
 import { hintFor } from "./hints.js";
 import type { HintKind } from "./hints.js";
 
@@ -282,8 +283,9 @@ export class PtView {
     const X = this.X; if (X.programme) { this.sampleOn = true; return; }
     const crm = this.c.crm(), D = this.c.deals(), J = "u-jean", O = "u-owner", A = "u-amina";
     if (!crm.liveAccounts().length) crm.loadSample(O);
-    const usd = (n: number): number => n * 100;
-    X.setProgramme({ currency: "USD", tiers: {
+    // Sample amounts are whole units of the business's own currency (its books, else its country's), never typed dollars.
+    const cur = businessCurrency(this.c.books?.()?.gl.entity.currency), usd = (n: number): number => n * 10 ** (glDecimals(cur) ?? 2);
+    X.setProgramme({ currency: cur, tiers: {
       registered: { min_won: 0, protection_days: 60, fee_bp: 500, discount_bp: 1000 }, silver: { min_won: usd(100_000), protection_days: 90, fee_bp: 800, discount_bp: 1500 },
       gold: { min_won: usd(500_000), protection_days: 90, fee_bp: 1000, discount_bp: 2000 }, platinum: { min_won: usd(1_000_000), protection_days: 120, fee_bp: 1200, discount_bp: 2500 } } }, J);
     const ref = X.apply({ name: this.t("pt_s_referral"), kind: "referral", country: "GB" }, "portal:grace.halden");
@@ -298,17 +300,17 @@ export class PtView {
     const close = new Date(Date.parse(`${this.c.today}T00:00:00Z`) + 45 * 864e5).toISOString().slice(0, 10);
     const grace = X.people.find((p) => p.partner === ref.id)?.id ?? "";
     const a0 = accs[0], a1 = accs[1], a2 = accs[2];
-    if (ref.id && a0) { const r = X.register(ref.id, { customer: { name: a0.name, country: a0.country, industry: a0.industry }, product: this.t("pt_s_product_1"), amount: usd(48_000), currency: "USD", close }, grace); if (r.id) X.decide(r.id, "partner", J); }
+    if (ref.id && a0) { const r = X.register(ref.id, { customer: { name: a0.name, country: a0.country, industry: a0.industry }, product: this.t("pt_s_product_1"), amount: usd(48_000), currency: cur, close }, grace); if (r.id) X.decide(r.id, "partner", J); }
     if (res.id && a1) {
-      const own = D.open({ name: this.t("pt_s_own_deal"), account: a1.id, pipeline: "PT", amount: usd(30_000), currency: "USD", close, owner: A }, A);
-      const r = X.register(res.id, { customer: { name: a1.name, country: a1.country, industry: a1.industry }, product: this.t("pt_s_product_2"), amount: usd(30_000), currency: "USD", close }, A);
+      const own = D.open({ name: this.t("pt_s_own_deal"), account: a1.id, pipeline: "PT", amount: usd(30_000), currency: cur, close, owner: A }, A);
+      const r = X.register(res.id, { customer: { name: a1.name, country: a1.country, industry: a1.industry }, product: this.t("pt_s_product_2"), amount: usd(30_000), currency: cur, close }, A);
       void own; if (r.id) this.reg = r.id;
     }
     if (ref.id && a2) {
-      const r = X.register(ref.id, { customer: { name: a2.name, country: a2.country, industry: a2.industry }, product: this.t("pt_s_product_3"), amount: usd(12_500), currency: "USD", close }, grace);
+      const r = X.register(ref.id, { customer: { name: a2.name, country: a2.country, industry: a2.industry }, product: this.t("pt_s_product_3"), amount: usd(12_500), currency: cur, close }, grace);
       if (r.id && X.decide(r.id, "partner", J).ok) { const d = X.convert(r.id, { pipeline: "PT", owner: A }, J); if (d.id) { const n = Number(d.id); for (const s of ["qualified", "proposal"]) D.move(n, s, A); D.move(n, "won", A, { reason: "price" }); } }
     }
-    if (a0) D.open({ name: this.t("pt_s_direct_deal"), account: a0.id, pipeline: "PT", amount: usd(9_000), currency: "USD", close, owner: A }, A);
+    if (a0) D.open({ name: this.t("pt_s_direct_deal"), account: a0.id, pipeline: "PT", amount: usd(9_000), currency: cur, close, owner: A }, A);
     X.sweep();
     this.who = J; this.open = ref.id ?? ""; this.portalAs = grace; this.sampleOn = true; delete this.grids["ptg_tiers"];
   }

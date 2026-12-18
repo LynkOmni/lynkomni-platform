@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-8m+v/Z0VAM8E54GN94wXLyH1MmMNPSnqjwg2C0LDPJM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-PWWG5+fFAreckiwx5Cknx5Gl7FaBTI7Q2kQ+DO8hH1k='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkCDisplay</title>
 <meta name="description" content="Interactive emulator of LynkCDisplay, the small LynkQueue screen above each counter: the ticket being served there, flashing when a new ticket is called, back soon and closed, with or without internet.">
@@ -8487,6 +8487,7 @@ class SurveyDesk {
     youSaid = "";
     addKind = "kiosk";
     field = false;
+    currency = () => "";
     constructor(emit, plans, now = Date.now) {
         this.emit = emit;
         this.plans = plans;
@@ -8776,7 +8777,7 @@ class SurveyDesk {
         const r = { id: newId(), answer, kind, state: kind === "cash" ? "paid" : partner ? "coming_to_country" : "sent", amount: 500 };
         this.rewards.unshift(r);
         if (kind === "cash")
-            this.emit("SurveyCashRewardRecorded", { reward_id: r.id, answer_id: answer, amount: r.amount, currency: "XAF" });
+            this.emit("SurveyCashRewardRecorded", { reward_id: r.id, answer_id: answer, amount: r.amount, currency: this.currency() });
     }
     partnerAnswer(id, result) { const r = this.rewards.find((x) => x.id === id); if (r && r.state === "sent")
         r.state = result; }
@@ -10887,6 +10888,7 @@ const LOG = new EventLog(() => { const el = document.getElementById("log"); if (
     el.innerHTML = LOG.html(esc, chip, t("no_events")); });
 const Q = new QueueDesk((type, payload, origin) => { LOG.emit(type, payload, origin); }, DATA.people.queue);
 const SV = new SurveyDesk(() => undefined, DATA.people.survey);
+SV.currency = () => C.pack().currency;
 const look = () => ({ t, icon, clock: () => "", money: (c) => C.money(c, "USD"), online: S.online, partner: !S.realUser, mayManage: false, place: "", powered: "" });
 const DM = new DeviceMode(DEVICES, "counter-display");
 const DEV = wireDevice(DM, { t, icon: (id) => icon(id), screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => { S.setting = false; draw(); }, redraw: () => draw(), rtl: () => document.getElementById("screen")?.dir === "rtl" });

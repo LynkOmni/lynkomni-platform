@@ -15,7 +15,9 @@ import type { GridCol } from "./datagrid.js";
 import { parseAmount } from "./enterprise.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface WorkforceCtx { t: Tf; money: (minor: number) => string; icon: (id: string) => string; today: string }
+export interface WorkforceCtx { t: Tf; money: (minor: number) => string; icon: (id: string) => string; today: string;
+  /** The business's own currency (LynkAcc's books, else its country's): sample and new positions are in it. */
+  currency: () => string }
 export const WORKFORCE_PAGES = ["hr_org", "hr_changes", "hr_balances", "hr_hiring", "hr_cycles", "hr_skills"] as const;
 const WFV = WORKFORCE, WFHK = HR as unknown as { workers: string[]; leave: { kinds: string[] }; checklists: Record<string, { id: string; must: boolean }[]> };
 const wfEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -91,6 +93,9 @@ export class WorkforceView {
       { key: "day", label: "wf_f_day", kind: "date", hint: "of_hint_date" }, { key: "position", label: "wf_f_position", kind: "choice", options: this.posOpts(true) },
       { key: "country", label: "wf_f_country", kind: "text", hint: "wf_hint_country" }];
   }
+
+  /** The business's own currency, for the pages that sit beside this one (pay). */
+  currency(): string { return this.c.currency(); }
 
   draw(page: string): string {
     if (!this.E.units.length && page !== "hr_org") return this.empty(page, `wf_rule_${page}`);
@@ -274,9 +279,9 @@ export class WorkforceView {
     for (const c of ["DE", "IE"]) {
       E.addUnit({ id: c, name: this.t("wf_sample_division", { c }), kind: "division", parent: "CO" }, "owner");
       E.addUnit({ id: `${c}-T1`, name: this.t("wf_sample_team", { c }), kind: "team", parent: c, costCentre: `CC-${c}-1` }, "owner");
-      E.addPosition({ id: `${c}-LEAD`, title: this.t("wf_sample_lead"), unit: c, reportsTo: null, budget: 15_000_000, currency: "USD" }, "owner");
-      E.addPosition({ id: `${c}-M1`, title: this.t("wf_sample_manager"), unit: `${c}-T1`, reportsTo: `${c}-LEAD`, budget: 9_000_000, currency: "USD", courses: ["SEC-101"] }, "owner");
-      for (let k = 1; k <= 3; k++) E.addPosition({ id: `${c}-S${k}`, title: this.t("wf_sample_engineer"), unit: `${c}-T1`, reportsTo: `${c}-M1`, budget: 6_500_000, currency: "USD" }, "owner");
+      E.addPosition({ id: `${c}-LEAD`, title: this.t("wf_sample_lead"), unit: c, reportsTo: null, budget: 15_000_000, currency: this.c.currency() }, "owner");
+      E.addPosition({ id: `${c}-M1`, title: this.t("wf_sample_manager"), unit: `${c}-T1`, reportsTo: `${c}-LEAD`, budget: 9_000_000, currency: this.c.currency(), courses: ["SEC-101"] }, "owner");
+      for (let k = 1; k <= 3; k++) E.addPosition({ id: `${c}-S${k}`, title: this.t("wf_sample_engineer"), unit: `${c}-T1`, reportsTo: `${c}-M1`, budget: 6_500_000, currency: this.c.currency() }, "owner");
     }
     const names: Record<string, string> = { "DE-LEAD": "Lena Fischer", "DE-M1": "Jonas Weber", "DE-S1": "Mia Schulz", "DE-S2": "Paul Wagner", "IE-LEAD": "Aoife Byrne", "IE-M1": "Cian Walsh", "IE-S1": "Niamh Kelly", "IE-S2": "Sean Murphy" };
     for (const [pos, name] of Object.entries(names)) E.hire({ ref: `E-${pos}`, name, kind: "permanent", day: `${y}-01-01`, position: pos, country: pos.slice(0, 2) }, "owner");
@@ -292,7 +297,7 @@ export class WorkforceView {
     this.day = keep;
     E.requestLeave({ person: id("E-IE-S1"), kind: "annual", from: this.plusDays(keep, 14), to: this.plusDays(keep, 15) }, id("E-IE-S1"));
     const rq = E.askRequisition("DE-S2", this.t("wf_sample_reason"), id("E-DE-M1")); if (rq.id) { E.decideRequisition(rq.id, true, "hr"); E.apply(rq.id, "Sample applicant A", this.t("wf_sample_source")); E.apply(rq.id, "Sample applicant B", this.t("wf_sample_source")); }
-    E.addPosition({ id: "IE-S3", title: this.t("wf_sample_engineer"), unit: "IE-T1", reportsTo: "IE-M1", budget: 6_500_000, currency: "USD" }, "owner");
+    E.addPosition({ id: "IE-S3", title: this.t("wf_sample_engineer"), unit: "IE-T1", reportsTo: "IE-M1", budget: 6_500_000, currency: this.c.currency() }, "owner");
     E.createCycle(this.t("wf_sample_cycle"), `${y}-01-01`, `${y}-12-31`, "hr");
     this.sampleOn = true;
   }
@@ -311,7 +316,7 @@ export class WorkforceView {
     else if (k === "savepos") {
       const g = this.grid("pg"), keep: typeof g.rows = []; let n = 0, why = "";
       for (const r of g.filled()) { const fte = (r["fte"] ?? "").trim() ? parseAmount((r["fte"] ?? "").trim(), 2) : WFV.org.fte_full_bp;
-        const res = E.addPosition({ id: (r["id"] ?? "").trim(), title: r["title"] ?? "", unit: r["unit"] || E.units[0]?.id || "", reportsTo: r["reports"] || null, fte: fte ?? -1, budget: parseAmount((r["budget"] ?? "").trim(), 2) ?? -1, currency: E.positions[0]?.currency ?? "USD" }, who);
+        const res = E.addPosition({ id: (r["id"] ?? "").trim(), title: r["title"] ?? "", unit: r["unit"] || E.units[0]?.id || "", reportsTo: r["reports"] || null, fte: fte ?? -1, budget: parseAmount((r["budget"] ?? "").trim(), 2) ?? -1, currency: E.positions[0]?.currency ?? this.c.currency() }, who);
         if (res.ok) n++; else { keep.push(r); why ||= res.why ?? "wf_why_state"; } }
       g.rows = keep; if (!keep.length) g.reset(1); this.note = why ? { ok: false, text: this.t(why) } : { ok: true, text: this.t("crl_added", { n }) };
     }

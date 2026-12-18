@@ -26,6 +26,7 @@ import { PayView, PAY_PAGES } from "./payview.js";
 import { PortView, PORT_PAGES, PORT_DOORS } from "./portview.js";
 import type { PfInvoicer } from "./portlive.js";
 import type { LiveBooks } from "./acclive.js";
+import { businessCurrency } from "./glcore.js";
 import { nextSigners, signRequestState, shareOpen } from "./files.js";
 import type { FilesRegister } from "./files.js";
 
@@ -33,6 +34,8 @@ type Tf = (key: string, vars?: Record<string, string | number>) => string;
 export interface WorkCtx {
   t: Tf; money: (minor: number) => string; icon: (id: string) => string; chip: (state: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string;
   nav: NavRegister; today: string;
+  /** The business's country (a new position's currency when no books are kept). */
+  country?: () => string;
   /** Plans agreed with buyers on LynkCRM deals, as frozen copies (one engine, many doors: LynkProj shows them, never changes them). */
   dealPlans?: () => readonly DealPlanCopy[];
   /** LynkAcc's books, where a payroll run's journal goes (held by the office view); without them a run waits to be sent. */
@@ -92,7 +95,7 @@ export class WorkView {
   /** LynkProj's project portfolio (enterprise step 6c): portfolio, plan, shared people, money and billing. */
   readonly port: PortView;
   constructor(private c: WorkCtx) {
-    this.wf = new WorkforceView({ t: c.t, money: c.money, icon: c.icon, today: c.today });
+    this.wf = new WorkforceView({ t: c.t, money: c.money, icon: c.icon, today: c.today, currency: () => businessCurrency(c.books?.()?.gl.entity.currency, c.country?.()) });
     this.pay = new PayView({ t: c.t, money: c.money, icon: c.icon, today: c.today, wf: this.wf, ...(c.books ? { books: c.books } : {}) });
     this.port = new PortView({ t: c.t, money: c.money, icon: c.icon, today: c.today, ...(c.invoicer ? { invoicer: c.invoicer } : {}) });
   }

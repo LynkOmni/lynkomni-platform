@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-yWWxd0yFaBAtG4C+7VRtGe2AKAzAS/YJ7H3+zwV7i98='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-3+qnfO1qIckMVevlD8u/RXJx5AXWlBOrpyjrxhvr11I='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS Terminal</title>
 <meta name="description" content="Interactive emulator of the LynkPOS handheld terminal: real sale rules, sandbox providers, sample products.">
@@ -10019,6 +10019,7 @@ class SurveyDesk {
     youSaid = "";
     addKind = "kiosk";
     field = false;
+    currency = () => "";
     constructor(emit, plans, now = Date.now) {
         this.emit = emit;
         this.plans = plans;
@@ -10308,7 +10309,7 @@ class SurveyDesk {
         const r = { id: newId(), answer, kind, state: kind === "cash" ? "paid" : partner ? "coming_to_country" : "sent", amount: 500 };
         this.rewards.unshift(r);
         if (kind === "cash")
-            this.emit("SurveyCashRewardRecorded", { reward_id: r.id, answer_id: answer, amount: r.amount, currency: "XAF" });
+            this.emit("SurveyCashRewardRecorded", { reward_id: r.id, answer_id: answer, amount: r.amount, currency: this.currency() });
     }
     partnerAnswer(id, result) { const r = this.rewards.find((x) => x.id === id); if (r && r.state === "sent")
         r.state = result; }
@@ -10907,7 +10908,11 @@ class PeopleHub {
     q;
     sDesk = null;
     svPlans;
-    get s() { return (this.sDesk ??= new SurveyDesk(this.emit, this.svPlans, this.now)); }
+    currency = () => "";
+    get s() { if (!this.sDesk) {
+        this.sDesk = new SurveyDesk(this.emit, this.svPlans, this.now);
+        this.sDesk.currency = () => this.currency();
+    } return this.sDesk; }
     afterPayment = true;
     ratings = [5, 4, 4, 5, 3, 4, 5, 2, 4, 5, 4, 4];
     constructor(emit, now = Date.now, plans = NO_PLANS, quPlans = QU_NO_PLANS, svPlans = { free: SV_OPEN_PLAN, plus: SV_OPEN_PLAN, pro: SV_OPEN_PLAN, max: SV_OPEN_PLAN }) {
@@ -13401,6 +13406,7 @@ const pinBox = () => S.pinNote ? noticeHtml(t, PIN_HARD ? { level: "error", text
 function newSale() { S.cart.clear(); S.current = null; S.input = ""; S.note = ""; S.sent = ""; S.sendTo = ""; S.screen = "sell"; draw(); }
 function activePayment() { return S.current?.payments[S.current.payments.length - 1]; }
 const PH = new PeopleHub((type, payload, origin) => emit(type, payload, origin), Date.now, DATA.people.attend, DATA.people.queue, DATA.people.survey);
+PH.currency = () => pack().currency;
 PH.q.ownPrinter = true; // the terminal prints tickets on its own receipt printer
 const atLook = () => ({ t, icon, clock: (ms) => clock(ms), money: (c) => formatMoney(c, "USD", locale()), online: S.online, partner: !S.realUser, mayManage: S.role === "owner" || S.role === "manager" });
 const SPEAK = { t: (lang) => (k, vars = {}) => (isTest() ? t(k, vars) : (PACKS[lang]?.texts[k] ?? EN[k] ?? k).replace(/\{(\w+)\}/g, (m, v) => (v in vars ? String(vars[v]) : m))),

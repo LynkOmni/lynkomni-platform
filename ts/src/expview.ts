@@ -265,7 +265,7 @@ export class ExpView {
   // ---- the sample (labelled Sample) ------------------------------------------------------------------------------------------
   private loadSample(): void {
     const X = this.X; if (X.policies.length) { this.sampleOn = true; return; }
-    const day = this.c.today, cur = this.c.books().gl.entity.currency || "EUR", back = (n: number): string => fromDayNumber(dayNumber(day) - n);
+    const day = this.c.today, cur = this.c.books().gl.entity.currency, back = (n: number): string => fromDayNumber(dayNumber(day) - n);
     X.setPolicy({ from: back(90), currency: cur, receiptOver: 2500, limits: { meals: 6000, lodging: 25_000, taxi: 8000, entertainment: 15_000 }, mileage: { car: 30, motorbike: 20 }, perDiem: { A: 5600, B: 6000 }, travelDayBp: 7500, mealBp: { breakfast: 2000, lunch: 3000, dinner: 4000 }, financeOver: 100_000, lateDays: 60 }, "u-jean");
     X.addProject("P-1001", this.t("py_sample_project"), "u-jean"); X.addCustomer("C-1001", this.t("of_sample_customer_1"), "u-jean");
     const card = X.addCard("u-amina", this.t("ex_sample_card"), "u-jean").id!;

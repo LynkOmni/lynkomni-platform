@@ -1894,6 +1894,12 @@ export class LiveBooks {
     return aclYes(id);
   }
 
+  /** Empty books start in the business's country (its currency and time zone); books that hold anything never change currency here. */
+  startIn(country: string): boolean {
+    if (!country || this.entries.length || this.pending.length || this.bills.length || this.bank.length) return false;
+    return this.gl.startIn(country);
+  }
+
   // ---- kept for good: the books as one versioned record --------------------------------------------------------------------
   /** Everything these books hold, as plain data (amounts stay whole minor units). */
   snapshot(): string {

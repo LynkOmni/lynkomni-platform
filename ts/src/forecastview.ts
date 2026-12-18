@@ -18,11 +18,14 @@ import { parseAmount } from "./enterprise.js";
 import { hintFor } from "./hints.js";
 import type { HintKind } from "./hints.js";
 import { normalise } from "./crm.js";
+import { businessCurrency } from "./glcore.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export interface FcCtx { t: Tf; money: (minor: number) => string; icon: (id: string) => string; today: string;
   chip: (s: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string;
   crm: () => LiveCRM; deals: () => LiveDeals;
+  /** The business's own currency (LynkAcc's books when kept) and its country; the forecast is kept in that currency. */
+  base?: () => string | null; country?: () => string;
   /** LynkHR's people (join dates for the ramp), when it is there. */
   workforce?: () => LiveWorkforce | null;
   /** LynkCRM's commission engine (approved quotas are written there once), when it is used. */
@@ -103,7 +106,7 @@ export class FcView {
   get X(): LiveForecast {
     const d = this.c.deals();
     if (d !== this.boundTo || !this.E) {
-      this.boundTo = d; this.E = new LiveForecast(this.c.crm(), d, new FcEither(() => this.c.workforce?.() ?? null, this.list), "USD");
+      this.boundTo = d; this.E = new LiveForecast(this.c.crm(), d, new FcEither(() => this.c.workforce?.() ?? null, this.list), businessCurrency(this.c.base?.(), this.c.country?.()));
       this.sampleOn = false; this.model = ""; this.plan = ""; this.snap = "";
     }
     const com = this.c.commission?.() ?? null;
@@ -306,7 +309,7 @@ export class FcView {
     const close = `${q.slice(0, 4)}-${String(Number(q.slice(6)) * 3).padStart(2, "0")}-${Number(q.slice(6)) === 1 || Number(q.slice(6)) === 4 ? "31" : "30"}`;
     const by = (name: string): string => crm.liveAccounts().find((a) => normalise(a.name) === normalise(name))?.id ?? "";
     const deal = (name: string, acc: string, amount: number, stages: string[]): number => {
-      const r = D.open({ name: this.t(name), account: by(acc), pipeline: "FC", amount, currency: "USD", close, owner: A }, A); if (!r.ok) return 0;
+      const r = D.open({ name: this.t(name), account: by(acc), pipeline: "FC", amount, currency: X.currency, close, owner: A }, A); if (!r.ok) return 0;
       const n = Number(r.id); for (const s of stages) D.move(n, s, A, s === "won" ? { reason: "price" } : undefined); return n;
     };
     const d1 = deal("fc_s_deal_1", "Halden Retail", 12_000_000, ["qualified", "proposal"]); deal("fc_s_deal_2", "Halden Devices", 3_000_000, ["qualified", "proposal", "won"]);
