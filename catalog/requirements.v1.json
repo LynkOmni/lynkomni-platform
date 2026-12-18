@@ -2606,6 +2606,214 @@
    "report": "ts/test/johnny_sta02.test.ts; project doc claude/lynkomni-lynkstat-tasks.md"
   },
   {
+   "id": "STA-03",
+   "title": "Retention cohorts of a subscription retailer",
+   "does": "Retention cohorts of a subscription retailer: worked on LynkStat's own engines with invented sample figures at Microsoft, every expected figure worked out by hand (ts/test/johnny_sta_more.test.ts, test STA-03)",
+   "products": [
+    "lynkstat"
+   ],
+   "passes": "Every figure equals its hand-worked value; estimates are labelled, small groups hidden, nothing converted or made up, and every role limit holds",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sta_more.test.ts; project doc claude/lynkomni-lynkstat-tasks.md"
+  },
+  {
+   "id": "STA-04",
+   "title": "A price rise priced out, labelled an estimate",
+   "does": "A price rise priced out, labelled an estimate: worked on LynkStat's own engines with invented sample figures at Microsoft, every expected figure worked out by hand (ts/test/johnny_sta_more.test.ts, test STA-04)",
+   "products": [
+    "lynkstat"
+   ],
+   "passes": "Every figure equals its hand-worked value; estimates are labelled, small groups hidden, nothing converted or made up, and every role limit holds",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sta_more.test.ts; project doc claude/lynkomni-lynkstat-tasks.md"
+  },
+  {
+   "id": "STA-05",
+   "title": "A finance team's own measures",
+   "does": "A finance team's own measures: worked on LynkStat's own engines with invented sample figures at Microsoft, every expected figure worked out by hand (ts/test/johnny_sta_more.test.ts, test STA-05)",
+   "products": [
+    "lynkstat"
+   ],
+   "passes": "Every figure equals its hand-worked value; estimates are labelled, small groups hidden, nothing converted or made up, and every role limit holds",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sta_more.test.ts; project doc claude/lynkomni-lynkstat-tasks.md"
+  },
+  {
+   "id": "STA-06",
+   "title": "A branch network seen by role",
+   "does": "A branch network seen by role: worked on LynkStat's own engines with invented sample figures at Microsoft, every expected figure worked out by hand (ts/test/johnny_sta_more.test.ts, test STA-06)",
+   "products": [
+    "lynkstat"
+   ],
+   "passes": "Every figure equals its hand-worked value; estimates are labelled, small groups hidden, nothing converted or made up, and every role limit holds",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sta_more.test.ts; project doc claude/lynkomni-lynkstat-tasks.md"
+  },
+  {
+   "id": "STA-07",
+   "title": "Figures that say how fresh they are",
+   "does": "Figures that say how fresh they are: worked on LynkStat's own engines with invented sample figures at Microsoft, every expected figure worked out by hand (ts/test/johnny_sta_more.test.ts, test STA-07)",
+   "products": [
+    "lynkstat"
+   ],
+   "passes": "Every figure equals its hand-worked value; estimates are labelled, small groups hidden, nothing converted or made up, and every role limit holds",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sta_more.test.ts; project doc claude/lynkomni-lynkstat-tasks.md"
+  },
+  {
+   "id": "STA-08",
+   "title": "Export calendars across month-ends, leap days and new years",
+   "does": "Export calendars across month-ends, leap days and new years: worked on LynkStat's own engines with invented sample figures at Microsoft, every expected figure worked out by hand (ts/test/johnny_sta_more.test.ts, test STA-08)",
+   "products": [
+    "lynkstat"
+   ],
+   "passes": "Every figure equals its hand-worked value; estimates are labelled, small groups hidden, nothing converted or made up, and every role limit holds",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sta_more.test.ts; project doc claude/lynkomni-lynkstat-tasks.md"
+  },
+  {
+   "id": "STA-09",
+   "title": "Quarterly branch goals on Home",
+   "does": "Quarterly branch goals on Home: worked on LynkStat's own engines with invented sample figures at Microsoft, every expected figure worked out by hand (ts/test/johnny_sta_more.test.ts, test STA-09)",
+   "products": [
+    "lynkstat"
+   ],
+   "passes": "Every figure equals its hand-worked value; estimates are labelled, small groups hidden, nothing converted or made up, and every role limit holds",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sta_more.test.ts; project doc claude/lynkomni-lynkstat-tasks.md"
+  },
+  {
+   "id": "STA-10",
+   "title": "A non-profit's public report",
+   "does": "A non-profit's public report: worked on LynkStat's own engines with invented sample figures at Microsoft, every expected figure worked out by hand (ts/test/johnny_sta_more.test.ts, test STA-10)",
+   "products": [
+    "lynkstat"
+   ],
+   "passes": "Every figure equals its hand-worked value; estimates are labelled, small groups hidden, nothing converted or made up, and every role limit holds",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sta_more.test.ts; project doc claude/lynkomni-lynkstat-tasks.md"
+  },
+  {
+   "id": "STA-11",
+   "title": "June against June a year before",
+   "does": "June against June a year before: worked on LynkStat's own engines with invented sample figures at Microsoft, every expected figure worked out by hand (ts/test/johnny_sta_more.test.ts, test STA-11)",
+   "products": [
+    "lynkstat"
+   ],
+   "passes": "Every figure equals its hand-worked value; estimates are labelled, small groups hidden, nothing converted or made up, and every role limit holds",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sta_more.test.ts; project doc claude/lynkomni-lynkstat-tasks.md"
+  },
+  {
+   "id": "STA-12",
+   "title": "A late sale after the pack was issued, joined with LynkAcc",
+   "does": "A late sale after the pack was issued, joined with LynkAcc: worked on LynkStat's own engines with invented sample figures at Microsoft, every expected figure worked out by hand (ts/test/johnny_sta_more.test.ts, test STA-12)",
+   "products": [
+    "lynkstat"
+   ],
+   "passes": "Every figure equals its hand-worked value; estimates are labelled, small groups hidden, nothing converted or made up, and every role limit holds",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sta_more.test.ts; project doc claude/lynkomni-lynkstat-tasks.md"
+  },
+  {
+   "id": "STA-13",
+   "title": "The board asks in its own words",
+   "does": "The board asks in its own words: worked on LynkStat's own engines with invented sample figures at Microsoft, every expected figure worked out by hand (ts/test/johnny_sta_more.test.ts, test STA-13)",
+   "products": [
+    "lynkstat"
+   ],
+   "passes": "Every figure equals its hand-worked value; estimates are labelled, small groups hidden, nothing converted or made up, and every role limit holds",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sta_more.test.ts; project doc claude/lynkomni-lynkstat-tasks.md"
+  },
+  {
+   "id": "STA-14",
+   "title": "Headcount by department without giving a small group away",
+   "does": "Headcount by department without giving a small group away: worked on LynkStat's own engines with invented sample figures at Microsoft, every expected figure worked out by hand (ts/test/johnny_sta_more.test.ts, test STA-14)",
+   "products": [
+    "lynkstat"
+   ],
+   "passes": "Every figure equals its hand-worked value; estimates are labelled, small groups hidden, nothing converted or made up, and every role limit holds",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sta_more.test.ts; project doc claude/lynkomni-lynkstat-tasks.md"
+  },
+  {
+   "id": "STA-15",
+   "title": "A figure that disagrees with its source's report",
+   "does": "A figure that disagrees with its source's report: worked on LynkStat's own engines with invented sample figures at Microsoft, every expected figure worked out by hand (ts/test/johnny_sta_more.test.ts, test STA-15)",
+   "products": [
+    "lynkstat"
+   ],
+   "passes": "Every figure equals its hand-worked value; estimates are labelled, small groups hidden, nothing converted or made up, and every role limit holds",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sta_more.test.ts; project doc claude/lynkomni-lynkstat-tasks.md"
+  },
+  {
+   "id": "STA-16",
+   "title": "Who may do what with a pack, every look logged",
+   "does": "Who may do what with a pack, every look logged: worked on LynkStat's own engines with invented sample figures at Microsoft, every expected figure worked out by hand (ts/test/johnny_sta_more.test.ts, test STA-16)",
+   "products": [
+    "lynkstat"
+   ],
+   "passes": "Every figure equals its hand-worked value; estimates are labelled, small groups hidden, nothing converted or made up, and every role limit holds",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sta_more.test.ts; project doc claude/lynkomni-lynkstat-tasks.md"
+  },
+  {
+   "id": "STA-17",
+   "title": "A corrected typed figure",
+   "does": "A corrected typed figure: worked on LynkStat's own engines with invented sample figures at Microsoft, every expected figure worked out by hand (ts/test/johnny_sta_more.test.ts, test STA-17)",
+   "products": [
+    "lynkstat"
+   ],
+   "passes": "Every figure equals its hand-worked value; estimates are labelled, small groups hidden, nothing converted or made up, and every role limit holds",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sta_more.test.ts; project doc claude/lynkomni-lynkstat-tasks.md"
+  },
+  {
+   "id": "STA-18",
+   "title": "A measure across the months",
+   "does": "A measure across the months: worked on LynkStat's own engines with invented sample figures at Microsoft, every expected figure worked out by hand (ts/test/johnny_sta_more.test.ts, test STA-18)",
+   "products": [
+    "lynkstat"
+   ],
+   "passes": "Every figure equals its hand-worked value; estimates are labelled, small groups hidden, nothing converted or made up, and every role limit holds",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sta_more.test.ts; project doc claude/lynkomni-lynkstat-tasks.md"
+  },
+  {
    "id": "AST-01",
    "title": "Safe assistant",
    "does": "Malicious email and document content, restricted fields, cross-tenant retrieval attempts, bulk-send and quote approval bypass, kill switch",

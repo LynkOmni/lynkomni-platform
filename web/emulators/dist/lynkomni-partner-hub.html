@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-rYSS44KIqmlHidfNgBAKqCk8Jt30Qz0pgRtwycEUAYU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-We8ikE4uO0nA+jQtT7Ec7PNEizP4TbFuBxoMqsKUdYk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Partner Hub Connect on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own staff screen at staff.lynkomni.com/partner-hub/connect: find who can provide a service in a country, request access, add keys to the secret store, test in the sandbox, record the contract, two approvals, go live and unplug.">
@@ -7777,7 +7777,7 @@ class ScreenTrail {
         this.copies.set(start, host.snapshot());
         this.nav = new BrowserTrail(R, opts.win ?? new MemoryWindow(start), {
             show: (address, state, how) => this.show(address, state, how),
-            view: () => host.view?.() ?? {},
+            view: () => this.lastView,
             leaving: host.leaving ? () => host.leaving() : undefined,
             ask: host.ask ? (q) => host.ask(q) : undefined,
             closePopup: () => { this.restoring = true; try {
@@ -7788,9 +7788,15 @@ class ScreenTrail {
             } this.lastPopup = null; },
         }, { device: opts.device ?? "phone", keys: opts.keys ?? true });
         this.nav.trail.here.flow = host.flowOf?.(start) ?? null;
+        const doc = globalThis.document;
+        if (host.view && doc?.addEventListener)
+            doc.addEventListener("scroll", () => { if (!this.restoring)
+                this.lastView = host.view(); }, { capture: true, passive: true });
         globalThis.__lynkTrail = this; // a first screen inside a flow (sign-in) leaves history when it is done
     }
+    lastView = {};
     show(address, state, how) {
+        this.lastView = state;
         const copy = this.copies.get(address);
         if (copy === undefined)
             return;
@@ -7841,10 +7847,12 @@ class ScreenTrail {
         if (flowHere && flowNew !== flowHere && this.R.done_replaces.includes(flowHere) && t.flowStart(flowHere) <= t.index && this.isEnd(address)) {
             this.copies.set(address, this.host.snapshot());
             this.nav.complete(flowHere, address);
+            this.lastView = {};
             return;
         }
         this.copies.set(address, this.host.snapshot());
         this.nav.go(flowNew ? "step" : "page", address, {}, flowNew ?? undefined);
+        this.lastView = {};
     }
     isEnd(address) { return !this.nav.trail.entries.slice(0, this.nav.trail.index).some((e) => e.address === address); }
     back() { this.nav.back(); }

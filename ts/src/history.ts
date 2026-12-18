@@ -450,16 +450,23 @@ export class ScreenTrail<T> {
     this.copies.set(start, host.snapshot());
     this.nav = new BrowserTrail(R, opts.win ?? new MemoryWindow(start), {
       show: (address, state, how) => this.show(address, state, how),
-      view: () => host.view?.() ?? {},
+      // The place's scroll as last seen while the person scrolled (kept by the scroll listener below), never read again after the
+      // next screen is drawn: that read would force a second layout on every move and keep the new screen's scroll (v0.210.2).
+      view: () => this.lastView,
       leaving: host.leaving ? () => host.leaving!() : undefined,
       ask: host.ask ? (q) => host.ask!(q) : undefined,
       closePopup: () => { this.restoring = true; try { host.closePopup?.(); } finally { this.restoring = false; } this.lastPopup = null; },
     }, { device: opts.device ?? "phone", keys: opts.keys ?? true });
     this.nav.trail.here.flow = host.flowOf?.(start) ?? null;
+    const doc = (globalThis as { document?: { addEventListener?: (k: string, f: () => void, o: unknown) => void } }).document;
+    if (host.view && doc?.addEventListener) doc.addEventListener("scroll", () => { if (!this.restoring) this.lastView = host.view!(); }, { capture: true, passive: true });
     (globalThis as { __lynkTrail?: unknown }).__lynkTrail = this;   // a first screen inside a flow (sign-in) leaves history when it is done
   }
 
+  /** The current place's view, as kept by the scroll listener; a new place starts with nothing kept. */
+  private lastView: ViewState = {};
   private show(address: string, state: ViewState, how: "back" | "forward" | "up" | "go"): void {
+    this.lastView = state;
     const copy = this.copies.get(address);
     if (copy === undefined) return;
     this.restoring = true;
@@ -493,10 +500,12 @@ export class ScreenTrail<T> {
     if (flowHere && flowNew !== flowHere && this.R.done_replaces.includes(flowHere) && t.flowStart(flowHere) <= t.index && this.isEnd(address)) {
       this.copies.set(address, this.host.snapshot());
       this.nav.complete(flowHere, address);
+      this.lastView = {};
       return;
     }
     this.copies.set(address, this.host.snapshot());
     this.nav.go(flowNew ? "step" : "page", address, {}, flowNew ?? undefined);
+    this.lastView = {};
   }
   /** A flow ends when the person lands on its result (a receipt, a done page, home), not when they step back out of it. */
   private isEnd(address: string): boolean { return !this.nav.trail.entries.slice(0, this.nav.trail.index).some((e) => e.address === address); }
