@@ -373,7 +373,9 @@
   "customer_email",
   "receipt_logo",
   "invoice_logo",
-  "lynkmarket_card"
+  "lynkmarket_card",
+  "customer_portal",
+  "pay_link_page"
  ],
  "never_themed": [
   "app_chrome",

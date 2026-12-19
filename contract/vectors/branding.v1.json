@@ -894,6 +894,14 @@
    "expect": true
   },
   {
+   "a": "customer_portal",
+   "expect": true
+  },
+  {
+   "a": "pay_link_page",
+   "expect": true
+  },
+  {
    "a": "app_chrome",
    "expect": false
   },
