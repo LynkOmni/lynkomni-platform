@@ -23,7 +23,7 @@ export interface TsRate { num: number; den: number; source: string }
 export interface TsRow { n: number; from: string; to: string; opening: number; interest: number; coupon: number; principal: number; closing: number; posted: boolean }
 export interface TsCovenant { id: string; kind: string; limit: number }
 export interface TsBorrowing { id: string; name: string; kind: string; lenders: { name: string; bp: number }[]; currency: string; principal: number; fees: number; rateBp: number; dayCount: TsDayCount; every: number; start: string; maturity: string; repayment: string; covenants: TsCovenant[]; by: string; approvedBy: string | null; drawn: boolean; posted: number[] }
-export interface TsInvestment { id: string; name: string; issuer: string; currency: string; face: number; price: number; couponBp: number; dayCount: TsDayCount; every: number; start: string; maturity: string; model: string; sppi: boolean; intent: string; framework: TsFramework; cls: string; stage: number | "lifetime"; pd12Bp: number; pdLifeBp: number; lgdBp: number; riskSource: string; allowance: number; by: string; approvedBy: string | null; bought: boolean; posted: number[] }
+export interface TsInvestment { id: string; name: string; issuer: string; currency: string; face: number; price: number; couponBp: number; dayCount: TsDayCount; every: number; start: string; maturity: string; model: string; sppi: boolean; intent: string; framework: TsFramework; cls: string; stage: number | "lifetime"; pd12Bp: number; pdLifeBp: number; lgdBp: number; riskSource: string; allowance: number; by: string; approvedBy: string | null; bought: boolean; posted: number[]; fvAdj: number; fair: { day: string; value: number; source: string; level: number }[]; sold: string | null }
 export interface TsExposure { id: string; kind: "payable" | "receivable"; currency: string; amount: number; due: string; ref: string; by: string; settled: string | null; reclassified: number }
 export interface TsPolicy { id: string; objective: string; strategy: string; hedged_risk: string; instrument: string; ratio_bp: number; method: string; by: string; validatedBy: string | null; at: string }
 export interface TsMark { date: string; rate: TsRate; fv: number; hyp: number; reserve: number; offsetBp: number | null; by: string }
@@ -212,7 +212,7 @@ export class LiveTreasury {
     if (!(TI.frameworks as readonly string[]).includes(o.framework) || !(TI.investment.business_models as readonly string[]).includes(o.model)) return this.no("ts_why_kind");
     const cls = tsClassify(o.framework, o.model, o.sppi, o.intent ?? "");
     if (!cls) return this.no("ts_why_intent");
-    const v: TsInvestment = { id: this.next("TI"), name: o.name.trim(), issuer: o.issuer.trim(), currency: this.base, face: o.face, price: o.price, couponBp: o.couponBp, dayCount: o.dayCount, every: o.every, start: o.start, maturity: o.maturity, model: o.model, sppi: o.sppi, intent: o.intent ?? "", framework: o.framework, cls, stage: o.framework === "us_gaap" ? "lifetime" : 1, pd12Bp: 0, pdLifeBp: 0, lgdBp: 0, riskSource: "", allowance: 0, by, approvedBy: null, bought: false, posted: [] };
+    const v: TsInvestment = { id: this.next("TI"), name: o.name.trim(), issuer: o.issuer.trim(), currency: this.base, face: o.face, price: o.price, couponBp: o.couponBp, dayCount: o.dayCount, every: o.every, start: o.start, maturity: o.maturity, model: o.model, sppi: o.sppi, intent: o.intent ?? "", framework: o.framework, cls, stage: o.framework === "us_gaap" ? "lifetime" : 1, pd12Bp: 0, pdLifeBp: 0, lgdBp: 0, riskSource: "", allowance: 0, by, approvedBy: null, bought: false, posted: [], fvAdj: 0, fair: [], sold: null };
     if (!this.invSchedule(v)) return this.no("ts_why_cash_flows");
     this.investments.push(v); this.note(by, "investment", v.id, true); return { ok: true, id: v.id };
   }
@@ -222,11 +222,10 @@ export class LiveTreasury {
     if (s) s.rows.forEach((r) => (r.posted = v.posted.includes(r.n)));
     return s;
   }
-  /** Buying an investment carried at amortised cost; one measured at fair value is recorded but not bought into these books. */
+  /** Buying an investment into the books at its price, whatever its class; one measured at fair value is then remeasured. */
   buy(id: string, by: string): TsRes {
     const v = this.investments.find((x) => x.id === id);
     if (!v || !v.approvedBy || v.bought) return this.no("ts_why_state");
-    if (!AMORTISED.includes(v.cls)) return this.no("ts_why_fair_value");
     if (!this.may(by, TI.set_up)) return this.no("ts_why_role", by, "buy", id);
     const r = this.post(`trs:${id}:buy`, v.start, v.name, [[ACC.investment, v.price, 0], [ACC.bank, 0, v.price]], by);
     if (r.ok) { v.bought = true; this.note(by, "buy", id, true); }
@@ -270,6 +269,50 @@ export class LiveTreasury {
     const r = this.post(`trs:${id}:ecl:${date}`, date, `${v.name}`, d > 0 ? [[ACC.credit_loss, d, 0], [ACC.allowance, 0, d]] : [[ACC.allowance, -d, 0], [ACC.credit_loss, 0, -d]], by);
     if (r.ok) { v.allowance = target; this.note(by, "credit_loss", id, true); }
     return { ...r, value: d };
+  }
+
+  // ---- fair value: remeasurement and sale -------------------------------------------------------------------------------------------
+  private toOci(v: TsInvestment): boolean { return (TI.investment.fair_value.to_oci as readonly string[]).includes(v.cls); }
+  /** The fair value carrying amount: the amortised cost (gross) plus the fair value adjustment. */
+  carrying(id: string): number { const v = this.investments.find((x) => x.id === id); return v ? this.gross(v) + v.fvAdj : 0; }
+  /** Remeasures an investment at fair value to the value the business records, with its source and level: the change goes to the
+   *  fair value reserve (other comprehensive income) or to profit or loss, posted once for a second person. */
+  remeasure(id: string, o: { day: string; value: number; source: string; level: number }, by: string): TsRes {
+    const v = this.investments.find((x) => x.id === id);
+    if (!v || !v.bought || v.sold) return this.no("ts_why_state");
+    if (!(TI.investment.fair_value.classes as readonly string[]).includes(v.cls)) return this.no("ts_why_amortised");
+    if (!this.may(by, TI.set_up)) return this.no("ts_why_role", by, "fair_value", id);
+    if (!okDay(o.day) || v.fair.some((f) => f.day >= o.day)) return this.no("ts_why_day");
+    if (!tsWhole(o.value) || o.value <= 0) return this.no("ts_why_amount");
+    if (!(TI.investment.fair_value.sources as readonly string[]).includes(o.source) || !(TI.investment.fair_value.levels as readonly number[]).includes(o.level)) return this.no("ts_why_evidence");
+    const d = o.value - this.carrying(id);
+    let pending: string | undefined;
+    if (d) {
+      const other = this.toOci(v) ? ACC.fv_reserve : d > 0 ? ACC.fv_gain : ACC.fv_loss;
+      const r = this.post(`trs:${id}:fv:${o.day}`, o.day, `${v.name}`, d > 0 ? [[ACC.fv_adjustment, d, 0], [other, 0, d]] : [[other, -d, 0], [ACC.fv_adjustment, 0, -d]], by);
+      if (!r.ok) return r;
+      pending = r.id;
+    }
+    v.fvAdj += d; v.fair.push({ day: o.day, value: o.value, source: o.source, level: o.level }); this.note(by, "fair_value", id, true);
+    return pending ? { ok: true, id: pending, value: d } : { ok: true, value: d };   // the posting waiting for a second person (none when the value did not move)
+  }
+  /** Sells an investment: proceeds to the bank, the carrying amount out, the reserve built up moved to profit or loss, and the rest a
+   *  gain or loss, posted once for a second person. */
+  sell(id: string, o: { day: string; proceeds: number }, by: string): TsRes {
+    const v = this.investments.find((x) => x.id === id);
+    if (!v || !v.bought || v.sold) return this.no("ts_why_state");
+    if (!this.may(by, TI.set_up)) return this.no("ts_why_role", by, "sell", id);
+    if (!okDay(o.day) || o.day < v.start) return this.no("ts_why_day");
+    if (!tsWhole(o.proceeds) || o.proceeds <= 0) return this.no("ts_why_amount");
+    const g = this.gross(v), f = v.fvAdj, a = v.allowance, oci = this.toOci(v);
+    const pl = o.proceeds + a - g - (oci ? 0 : f);
+    const lines: Line[] = [[ACC.bank, o.proceeds, 0], [ACC.allowance, a, 0], [ACC.investment, 0, g], f >= 0 ? [ACC.fv_adjustment, 0, f] : [ACC.fv_adjustment, -f, 0]];
+    if (oci && f) lines.push(f > 0 ? [ACC.fv_reserve, f, 0] : [ACC.fv_reserve, 0, -f]);
+    if (pl) lines.push(pl > 0 ? [ACC.fv_gain, 0, pl] : [ACC.fv_loss, -pl, 0]);
+    const r = this.post(`trs:${id}:sold`, o.day, `${v.name}`, lines, by);
+    if (!r.ok) return r;
+    v.sold = o.day; this.note(by, "sell", id, true);
+    return { ok: true, ...(r.id ? { id: r.id } : {}), value: pl };
   }
 
   // ---- exposures, forwards and hedges (TRS-002) ---------------------------------------------------------------------------------

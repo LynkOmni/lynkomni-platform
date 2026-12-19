@@ -37,8 +37,19 @@ def problems(r):
         out.append("cycles share by fixed shares, a key figure or posted amounts")
     if set(r["centres"]["kinds"]) != {"cost", "profit", "responsibility"}:
         out.append("centres are cost, profit and responsibility centres")
-    if set(r["cycles"]["kinds"]) != {"assessment", "distribution", "absorption"}:
-        out.append("cycles are assessment, distribution and absorption")
+    if set(r["cycles"]["kinds"]) != {"assessment", "distribution", "absorption", "reciprocal"}:
+        out.append("cycles are assessment, distribution, absorption and reciprocal")
+    rc = r["cycles"].get("reciprocal", {})
+    if rc.get("account") != r["cycles"]["assessment_account"] or "posted" in rc.get("bases", []) or rc.get("dim") != "cost_centre":
+        out.append("a reciprocal cycle shares by shares or key figures between cost centres on the assessment account")
+    if "never posts" not in r["cycles"].get("plan", {}).get("rule", ""):
+        out.append("a plan run never posts")
+    cs = r.get("costing", {})
+    if set(cs.get("prepare", [])) & set(cs.get("release", [])) - {"owner", "finance"} or not cs.get("variances"):
+        out.append("costing names who prepares and who releases, and its variances")
+    for phrase in ("released as the standard cost by someone else", "adding up exactly", "never posted here"):
+        if phrase not in cs.get("rule", ""):
+            out.append(f"the costing rule says: {phrase}")
     mv = r["orders"]["moves"]
     if mv.get("closed") or set(mv) != set(r["orders"]["states"]):
         out.append("every order state has its moves and closed is final")

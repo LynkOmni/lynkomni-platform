@@ -2,6 +2,15 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.215.0 (2026-12-19)
+LynkAcc catches up with its leader (catch-up 7 of 9): reciprocal allocation, allocation on the plan, product costing, bonds at fair value and the finance agent are built, and Johnny passed 7 more tasks (22 of LynkAcc's tasks have passed).
+- Reciprocal cycles (allocation cycles page): support centres that serve each other, such as facilities and IT, are shared out together. Each centre's total is solved exactly with whole-number fractions and rounded once; every sender clears to nothing and the final receivers hold every own cost. Step-down cycles still refuse a circle.
+- Run on a budget: any approved cycle can be run on the plan or forecast budget. It never posts, keeps its fingerprint, and shows the plan beside what was actually shared out, receiver by receiver.
+- Product costing (new page): activity types of a cost centre with their planned quantity and cost; cost estimates of materials (each price with its source), activities and overhead for a lot, released as the standard cost by someone other than the preparer, a later release replacing the old one; and a lot's price, quantity and overhead variances, adding up exactly to actual less standard. Variances are shown, never posted here.
+- Bonds at fair value (investments page): a bond at fair value through other comprehensive income or through profit or loss is bought at its price, remeasured to a value recorded with its source and level, and sold. The change goes to the fair value reserve or to profit or loss; on sale nothing is left on the investment, the adjustment or the reserve. Every posting waits for a second person. Chart of accounts version 16 adds 1706, 3070, 4530 and 6740 (version 15 kept).
+- Finance agent: LynkAssist's agents may read a cost centre and its budget variance and draft a simulation or a budget move, as the person they act for and with that person's rights. Running a cycle is never an agent's tool.
+- Fixed: recording a fair value or selling a bond now hands back the posting that waits for a second person, so it can be approved.
+
 ## v0.213.0 (2026-12-18)
 LynkCRM catches up with its leader (catch-up 5 of 9): forecasts across currencies, an estimate from history, and the partner channel's leads, funds, community and exchange with partners' own CRMs are built, and Johnny passed 20 of 20 tasks.
 - Your rates (forecast page): the organisation's own rate for each currency from a day, with its source (central bank, bank, agreed or your books), set only by an owner or a manager. A deal in another currency joins the forecast at the rate on its day, rounded once; a written rate never changes and a later one takes over. Deals with no rate are still shown apart, never converted by guess.

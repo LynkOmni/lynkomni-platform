@@ -42,6 +42,13 @@ export interface CoAvailability { budget: number; actual: number; committed: num
 export interface CoCommitment { centre: string; account: string; month: string; amount: number; ref: string }
 export interface CoProfitRow { value: string; revenue: number; cost_of_sales: number; margin_1: number; direct_costs: number; margin_2: number; allocated: number; margin_3: number }
 export interface CoProfit { by: CoProfitBy; from: string; to: string; rows: CoProfitRow[]; unassigned: CoProfitRow; total: CoProfitRow; ledger: number; difference: number }
+export interface CoPlanRun { cycle: string; cycleVersion: number; version: CoVersion; month: string; moves: CoMove[]; total: number; fingerprint: string; by: string; at: string }
+export interface CoActivity { id: string; centre: string; unit: string; year: string; qty: number; cost: number; by: string }
+export interface CoEstimate {
+  id: string; product: string; year: string; lot: number; materials: { item: string; qty: number; price: number; source: string; amount: number }[]; activities: { activity: string; qty: number; amount: number }[];
+  overheadBp: number; overhead: number; total: number; unit: number; state: (typeof CO.costing.states)[number]; by: string; releasedBy: string | null; from: string | null;
+}
+export interface CoVariance { product: string; lot: number; standard: number; actual: number; total: number; rows: { line: string; kind: "material" | "activity" | "overhead"; standard: number; actual: number; price: number; quantity: number }[] }
 export interface CoLog { at: string; kind: (typeof CO.log)[number]; by: string; ref: string }
 
 const coDayOk = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d) && fromDayNumber(dayNumber(d)) === d;
@@ -70,6 +77,7 @@ export class LiveControlling {
   cycles: CoCycle[] = []; sims: CoSim[] = []; runs: CoRun[] = [];
   budget: CoBudgetLine[] = []; versionStates: CoVersionState[] = []; moves: CoBudgetMove[] = []; exceptions: CoException[] = [];
   log: CoLog[] = [];
+  planRuns: CoPlanRun[] = []; activities: CoActivity[] = []; estimates: CoEstimate[] = [];
   /** LynkStock's open purchases by cost centre and account (the commitments door); none when LynkStock is not joined. */
   commitments: () => CoCommitment[] = () => [];
   private seq: Record<string, number> = {};
@@ -242,14 +250,20 @@ export class LiveControlling {
     if (!(CO.cycles.receiver_dimensions as readonly string[]).includes(s.dim)) return "co_why_dim";
     if (!s.receivers.length || s.receivers.length > CO.cycles.max_receivers || new Set(s.receivers).size !== s.receivers.length) return "co_why_receivers";
     if (s.receivers.includes(s.sender)) return "co_why_circle";
+    if (kind === "reciprocal") {
+      if (s.dim !== CO.cycles.reciprocal.dim || !(CO.cycles.reciprocal.bases as readonly string[]).includes(s.basis)) return "co_why_basis";
+      if (earlier.some((e) => e.sender === s.sender)) return "co_why_segments";
+      if (earlier.length + 1 > CO.cycles.reciprocal.max_senders) return "co_why_segments";
+    }
     for (const r of s.receivers) {
       const c = this.centre(r);
       if ((s.dim === "cost_centre" || s.dim === "profit_centre") && (!c || c.kind === "responsibility" || !!c.closed || CO.centres.dimension[c.kind as "cost" | "profit"] !== s.dim)) return "co_why_receivers";
       if (s.dim === "internal_order" && this.order(r)?.state !== "released") return "co_why_receivers";
       if (!(s.dim === "cost_centre" || s.dim === "profit_centre" || s.dim === "internal_order") && !this.books.gl.dims[s.dim]?.some((x) => x.code === r && !x.closedFrom)) return "co_why_receivers";
     }
-    // nothing goes back to a centre that already sent in this cycle (step-down order, never a circle)
-    if (earlier.some((e) => s.receivers.includes(e.sender))) return "co_why_circle";
+    // nothing goes back to a centre that already sent in this cycle (step-down order, never a circle); a reciprocal cycle is
+    // solved as a whole instead
+    if (kind !== "reciprocal" && earlier.some((e) => s.receivers.includes(e.sender))) return "co_why_circle";
     if (kind === "absorption") {
       if (s.basis !== "key_figure" || !s.figure || !this.figures.some((f) => f.id === s.figure)) return "co_why_basis";
       if (!coWhole(s.rate) || s.rate! <= 0) return "co_why_rate";
@@ -327,7 +341,18 @@ export class LiveControlling {
       const pc = s.dim === "cost_centre" || s.dim === "profit_centre" ? null : this.centre(s.sender)?.profit ?? null;
       return pc ? { [s.dim]: r, profit_centre: pc } : { [s.dim]: r };
     };
+    if (c.kind === "reciprocal") {
+      const own = c.segments.map((s) => Object.values(senderBal(s.sender, s.accounts)).reduce((a, n) => a + Math.max(0, n), 0));
+      const m = own.some((n) => n > 0) ? this.reciprocalMoves(c, own, month) : null;
+      if (own.some((n) => n > 0) && !m) return { ok: false, why: "co_why_circle" };
+      const acc = CO.cycles.reciprocal.account, senders = c.segments.map((s) => s.sender);
+      for (const mv of m?.moves ?? []) { lines.push([acc, mv.amount, 0]); dims.push({ cost_centre: mv.receiver }); moves.push(mv); }
+      (m?.cleared ?? []).forEach((n, i) => { if (n) { lines.push([acc, 0, n]); dims.push({ cost_centre: senders[i]! }); } });
+      total = (m?.moves ?? []).filter((mv) => !senders.includes(mv.receiver)).reduce((a, mv) => a + mv.amount, 0);
+      if (!m) c.segments.forEach((_, i) => skipped.push(i));
+    }
     c.segments.forEach((s, si) => {
+      if (c.kind === "reciprocal") return;
       if (c.kind === "absorption") {
         const charges = s.receivers.map((r) => mulDiv(s.rate!, this.figureOf(s.figure!, r, month), 1000)), sum = charges.reduce((a, n) => a + n, 0);
         if (!sum) { skipped.push(si); return; }
@@ -409,6 +434,172 @@ export class LiveControlling {
     if (!entry) return "waiting";
     if (this.books.entries.find((e) => e.id === entry)?.reversedBy) return "reversed";
     return r.reversal && this.books.pending.some((p) => p.id === r.reversal) ? "reversing" : "posted";
+  }
+
+  // ---- reciprocal cycles: support centres that send to each other, solved exactly -------------------------------------------
+  /** Each support centre's total solved exactly from T_i = own_i + Σ_j share_ji × T_j (whole-number fractions), rounded once. */
+  private solveReciprocal(own: readonly number[], w: readonly number[][], idx: readonly number[][]): number[] | null {
+    const n = own.length;
+    type Q = [bigint, bigint];
+    const g = (a: bigint, b: bigint): bigint => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a || 1n; };
+    const norm = ([p, q]: Q): Q => { if (q < 0n) { p = -p; q = -q; } const d = g(p, q); return [p / d, q / d]; };
+    const sub = (a: Q, b: Q): Q => norm([a[0] * b[1] - b[0] * a[1], a[1] * b[1]]);
+    const mul = (a: Q, b: Q): Q => norm([a[0] * b[0], a[1] * b[1]]);
+    const div = (a: Q, b: Q): Q => norm([a[0] * b[1], a[1] * b[0]]);
+    // row i: T_i - Σ_j (w_j[k where receiver k is sender i] / Σw_j) T_j = own_i
+    const m: Q[][] = Array.from({ length: n }, (_, i) => [...Array.from({ length: n }, (_, j): Q => [i === j ? 1n : 0n, 1n]), [BigInt(own[i]!), 1n]]);
+    for (let j = 0; j < n; j++) {
+      const sum = BigInt(w[j]!.reduce((a, b) => a + b, 0));
+      idx[j]!.forEach((i, k) => { if (i >= 0) m[i]![j] = sub(m[i]![j]!, [BigInt(w[j]![k]!), sum]); });
+    }
+    for (let c = 0; c < n; c++) {
+      const p = m.findIndex((row, r) => r >= c && row[c]![0] !== 0n); if (p < 0) return null;
+      [m[c], m[p]] = [m[p]!, m[c]!];
+      for (let r = 0; r < n; r++) if (r !== c && m[r]![c]![0] !== 0n) { const f = div(m[r]![c]!, m[c]![c]!); for (let k = c; k <= n; k++) m[r]![k] = sub(m[r]![k]!, mul(f, m[c]![k]!)); }
+    }
+    return m.map((row, i) => { const [p, q] = div(row[n]!, row[i]!); const twice = (2n * p) / q, r = twice >= 0n ? (twice + 1n) / 2n : (twice - 1n) / 2n; return Number(r); });
+  }
+  /** The moves of a reciprocal cycle for given own amounts by sender (actuals or plan): every sender ends at nothing. */
+  private reciprocalMoves(c: CoCycle, own: readonly number[], month: string): { moves: CoMove[]; cleared: number[] } | null {
+    const senders = c.segments.map((s) => s.sender), w = c.segments.map((s) => this.weights(s, month));
+    if (w.some((x) => x.reduce((a, b) => a + b, 0) <= 0)) return null;
+    const idx = c.segments.map((s) => s.receivers.map((r) => senders.indexOf(r)));
+    const total = this.solveReciprocal(own, w, idx); if (!total) return null;
+    const acc = CO.cycles.reciprocal.account, moves: CoMove[] = [], got = own.map(() => 0);
+    const parts = c.segments.map((s, i) => coShare(total[i]!, w[i]!)!);
+    parts.forEach((ps, i) => ps.forEach((n, k) => { const j = idx[i]![k]!; if (j >= 0) got[j] = got[j]! + n; }));
+    c.segments.forEach((s, i) => {
+      const ps = parts[i]!, finals = s.receivers.map((_, k) => k).filter((k) => idx[i]![k]! < 0);
+      // what rounding leaves goes to the largest final receiver, so the sender clears exactly
+      const left = own[i]! + got[i]! - total[i]!;
+      if (left) { const k = (finals.length ? finals : ps.map((_, x) => x)).reduce((a, b) => (ps[b]! > ps[a]! ? b : a)); ps[k]! += left; }
+      ps.forEach((n, k) => { if (n) moves.push({ segment: i, sender: s.sender, receiver: s.receivers[k]!, dim: "cost_centre", account: acc, amount: n }); });
+    });
+    return { moves, cleared: own.map((o, i) => o + got[i]!) };
+  }
+
+  // ---- plan allocation: a cycle on a budget version, never posted -------------------------------------------------------------
+  /** A sender's planned amount in a month for the accounts a segment shares (its budget in the groups that hold them). */
+  private planned(version: CoVersion, s: CoSegment, month: string): number {
+    const groups = (Object.entries(CO.budgets.groups) as [CoGroup, readonly string[]][]).filter(([, accs]) => accs.some((a) => s.accounts.includes(a))).map(([g]) => g);
+    return this.budget.filter((b) => b.version === version && b.centre === s.sender && b.month === month && groups.includes(b.group)).reduce((a, b) => a + b.amount, 0);
+  }
+  /** Runs an approved cycle on a budget version's figures: kept with its fingerprint, never posted. */
+  planRun(id: string, version: CoVersion, month: string, by: string): CoPlanRun | CoRes {
+    const c = this.cycle(id);
+    if (!this.can(by, "prepare")) return { ok: false, why: "co_why_role" };
+    if (!c || c.state !== "approved") return { ok: false, why: "co_why_not_approved" };
+    if (!(CO.budgets.versions as readonly string[]).includes(version)) return { ok: false, why: "co_why_version" };
+    if (!coMonthOk(month)) return { ok: false, why: "acl_why_date" };
+    let moves: CoMove[] = [];
+    if (c.kind === "absorption") {
+      c.segments.forEach((s, si) => s.receivers.forEach((r) => { const n = mulDiv(s.rate!, this.figureOf(s.figure!, r, month), 1000); if (n) moves.push({ segment: si, sender: s.sender, receiver: r, dim: s.dim, account: CO.cycles.absorption_account, amount: n }); }));
+    } else if (c.kind === "reciprocal") {
+      const m = this.reciprocalMoves(c, c.segments.map((s) => this.planned(version, s, month)), month); if (!m) return { ok: false, why: "co_why_circle" };
+      moves = m.moves;
+    } else {
+      const got: Record<string, number> = {};
+      c.segments.forEach((s, si) => {
+        const amount = this.planned(version, s, month) + (got[s.sender] ?? 0), w = this.weights(s, month);
+        if (amount <= 0 || w.reduce((a, b) => a + b, 0) <= 0) return;
+        coShare(amount, w)!.forEach((n, k) => { if (!n) return; const r = s.receivers[k]!; moves.push({ segment: si, sender: s.sender, receiver: r, dim: s.dim, account: CO.cycles.assessment_account, amount: n }); if (s.dim === "cost_centre") got[r] = (got[r] ?? 0) + n; });
+        got[s.sender] = 0;
+      });
+    }
+    const finals = moves.filter((m) => !(c.kind === "reciprocal" && c.segments.some((s) => s.sender === m.receiver)));
+    const total = finals.reduce((a, m) => a + m.amount, 0);
+    const fingerprint = shaHex(sha256(shaUtf8(JSON.stringify({ cycle: c.id, cv: c.version, version, month, moves: moves.map((m) => [m.segment, m.receiver, m.amount]) }))));
+    const run: CoPlanRun = { cycle: c.id, cycleVersion: c.version, version, month, moves, total, fingerprint, by, at: this.today() };
+    this.planRuns = this.planRuns.filter((x) => !(x.cycle === id && x.version === version && x.month === month)); this.planRuns.push(run);
+    this.note("plan_run", by, `${id} ${version} ${month}`);
+    return run;
+  }
+  /** Plan and actual allocation side by side by receiver: the plan run of a version and the month's live actual run. */
+  planVsActual(id: string, version: CoVersion, month: string): { receiver: string; plan: number; actual: number; difference: number }[] {
+    const p = this.planRuns.find((x) => x.cycle === id && x.version === version && x.month === month);
+    const live = this.liveRun(id, month), sim = live ? this.sims.find((s) => s.cycle === id && s.month === month && s.fingerprint === live.fingerprint) : undefined;
+    const c = this.cycle(id), support = new Set(c?.kind === "reciprocal" ? c.segments.map((s) => s.sender) : []);
+    const add = (o: Map<string, number>, ms: readonly CoMove[]) => { for (const m of ms) if (!support.has(m.receiver)) o.set(m.receiver, (o.get(m.receiver) ?? 0) + m.amount); };
+    const plan = new Map<string, number>(), actual = new Map<string, number>(); add(plan, p?.moves ?? []); add(actual, sim?.moves ?? []);
+    return [...new Set([...plan.keys(), ...actual.keys()])].sort().map((r) => ({ receiver: r, plan: plan.get(r) ?? 0, actual: actual.get(r) ?? 0, difference: (actual.get(r) ?? 0) - (plan.get(r) ?? 0) }));
+  }
+
+  // ---- product costing: activity types, cost estimates and variances (CO-004 in part) -------------------------------------------
+  activity(id: string): CoActivity | undefined { return this.activities.find((a) => a.id === id); }
+  /** An activity type of a cost centre with its planned quantity and cost for a year; its price is cost over quantity, exactly. */
+  setActivity(o: { id: string; centre: string; unit: string; year: string; qty: number; cost: number }, by: string): CoRes {
+    if (!this.can(by, "setup")) return { ok: false, why: "co_why_role" };
+    const id = o.id.trim().toUpperCase(), c = this.centre(o.centre);
+    if (!coCodeOk(id)) return { ok: false, why: "co_why_code" };
+    if (!c || c.kind !== "cost" || c.closed) return { ok: false, why: "co_why_sender" };
+    if (!(CO.costing.activity_units as readonly string[]).includes(o.unit)) return { ok: false, why: "co_why_unit" };
+    if (!/^\d{4}$/.test(o.year)) return { ok: false, why: "acl_why_date" };
+    if (!coWhole(o.qty) || o.qty <= 0 || !coWhole(o.cost) || o.cost < 0) return { ok: false, why: "co_why_amount" };
+    this.activities = this.activities.filter((a) => !(a.id === id && a.year === o.year));
+    this.activities.push({ id, centre: c.code, unit: o.unit, year: o.year, qty: o.qty, cost: o.cost, by });
+    this.note("activity_set", by, `${id} ${o.year}`);
+    return { ok: true, id };
+  }
+  /** An activity's amount for a quantity (thousandths), rounded once: quantity × planned cost ÷ planned quantity. */
+  activityAmount(id: string, year: string, qty: number): number | null {
+    const a = this.activities.find((x) => x.id === id && x.year === year); return a ? mulDiv(qty, a.cost, a.qty) : null;
+  }
+  /** A cost estimate for a product and lot: materials, activities and overhead, each line rounded once. */
+  addEstimate(o: { product: string; year: string; lot: number; materials: { item: string; qty: number; price: number; source: string }[]; activities: { activity: string; qty: number }[]; overheadBp: number }, by: string): CoRes {
+    if (!this.can(by, "prepare")) return { ok: false, why: "co_why_role" };
+    if (!o.product.trim()) return { ok: false, why: "co_why_name" };
+    if (!coWhole(o.lot) || o.lot <= 0 || o.lot > CO.costing.lot_max) return { ok: false, why: "co_why_lot" };
+    if (!coWhole(o.overheadBp) || o.overheadBp < 0 || o.overheadBp > CO.costing.overhead_max_bp) return { ok: false, why: "co_why_rate" };
+    if (!o.materials.length && !o.activities.length) return { ok: false, why: "co_why_lines" };
+    if (o.materials.some((m) => !m.item.trim() || !coWhole(m.qty) || m.qty <= 0 || !coWhole(m.price) || m.price < 0 || !m.source.trim())) return { ok: false, why: "co_why_lines" };
+    if (o.activities.some((a) => !coWhole(a.qty) || a.qty <= 0 || this.activityAmount(a.activity, o.year, a.qty) === null)) return { ok: false, why: "co_why_activity" };
+    const materials = o.materials.map((m) => ({ ...m, item: m.item.trim(), amount: mulDiv(m.qty, m.price, 1000) }));
+    const activities = o.activities.map((a) => ({ ...a, amount: this.activityAmount(a.activity, o.year, a.qty)! }));
+    const mat = materials.reduce((s, m) => s + m.amount, 0), act = activities.reduce((s, a) => s + a.amount, 0), overhead = mulDiv(mat, o.overheadBp, 10000);
+    const total = mat + act + overhead, id = this.next("EST");
+    this.estimates.push({ id, product: o.product.trim(), year: o.year, lot: o.lot, materials, activities, overheadBp: o.overheadBp, overhead, total, unit: mulDiv(total, 1000, o.lot), state: "draft", by, releasedBy: null, from: null });
+    this.note("estimate_added", by, id);
+    return { ok: true, id, value: total };
+  }
+  /** Released as the product's standard cost by someone other than its preparer; the previous standard is replaced from that day. */
+  releaseEstimate(id: string, who: string, from: string): CoRes {
+    const e = this.estimates.find((x) => x.id === id);
+    if (!e || e.state !== "draft") return { ok: false, why: "acl_why_state" };
+    if (who === e.by) return { ok: false, why: "acl_why_own" };
+    if (!(CO.costing.release as readonly string[]).includes(this.role(who))) return { ok: false, why: "co_why_role" };
+    if (!coDayOk(from)) return { ok: false, why: "acl_why_date" };
+    for (const x of this.estimates) if (x.product === e.product && x.state === "released") x.state = "replaced";
+    e.state = "released"; e.releasedBy = who; e.from = from;
+    this.note("estimate_released", who, id);
+    return { ok: true, id };
+  }
+  standard(product: string): CoEstimate | undefined { return this.estimates.find((x) => x.product === product && x.state === "released"); }
+  /** The variances of a lot against the standard scaled to the lot actually made: each line rounded once, adding up exactly to
+   *  actual cost less standard cost. Shown, never posted here. */
+  variances(product: string, actual: { lot: number; materials: { item: string; qty: number; amount: number }[]; activities: { activity: string; qty: number; amount: number }[]; overhead: number }): CoVariance | null {
+    const s = this.standard(product); if (!s || !coWhole(actual.lot) || actual.lot <= 0) return null;
+    const rows: CoVariance["rows"] = [];
+    let stdTotal = 0, actTotal = 0, stdMat = 0;
+    const items = [...new Set([...s.materials.map((m) => m.item), ...actual.materials.map((m) => m.item)])];
+    for (const it of items) {
+      const sm = s.materials.find((m) => m.item === it), am = actual.materials.find((m) => m.item === it);
+      const price = sm?.price ?? 0, stdQty = sm ? mulDiv(sm.qty, actual.lot, s.lot) : 0, std = mulDiv(stdQty, price, 1000);
+      const aq = am?.qty ?? 0, amt = am?.amount ?? 0, atStd = mulDiv(aq, price, 1000);
+      rows.push({ line: it, kind: "material", standard: std, actual: amt, price: amt - atStd, quantity: atStd - std });
+      stdTotal += std; actTotal += amt; stdMat += std;
+    }
+    const acts = [...new Set([...s.activities.map((a) => a.activity), ...actual.activities.map((a) => a.activity)])];
+    for (const id of acts) {
+      const sa = s.activities.find((a) => a.activity === id), aa = actual.activities.find((a) => a.activity === id);
+      const stdQty = sa ? mulDiv(sa.qty, actual.lot, s.lot) : 0, std = this.activityAmount(id, s.year, stdQty) ?? 0;
+      const aq = aa?.qty ?? 0, amt = aa?.amount ?? 0, atStd = this.activityAmount(id, s.year, aq) ?? 0;
+      rows.push({ line: id, kind: "activity", standard: std, actual: amt, price: amt - atStd, quantity: atStd - std });
+      stdTotal += std; actTotal += amt;
+    }
+    const stdOh = mulDiv(stdMat, s.overheadBp, 10000);
+    rows.push({ line: "overhead", kind: "overhead", standard: stdOh, actual: actual.overhead, price: actual.overhead - stdOh, quantity: 0 });
+    stdTotal += stdOh; actTotal += actual.overhead;
+    return { product, lot: actual.lot, standard: stdTotal, actual: actTotal, total: actTotal - stdTotal, rows };
   }
 
   // ---- budgets, availability, commitments and exceptions (CO-005) ------------------------------------------------------------------

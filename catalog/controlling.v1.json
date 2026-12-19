@@ -1,7 +1,7 @@
 {
  "version": 1,
  "agreed": "2026-12-17 (enterprise step 9, Johnny's ERP-09; requirements CO-001, CO-002, CO-003 and CO-005)",
- "rule": "Controlling in LynkAcc: cost, profit and responsibility centres in a hierarchy, internal orders, statistical key figures, cycles that share costs out (assessment, distribution, sharing by a key figure, absorption at a rate), budgets with versions, availability control, commitments and exceptions, and profitability by customer, product, channel, region and segment. It reads the books and writes to them only through LiveBooks, as journals a second person approves. Every share is whole minor units and the shares add up exactly: each part is rounded half away from zero and the last receiver takes what is left. A cycle runs only on the result of a simulation of the same figures, once per month, and a run is undone only by its reversal, never by editing; the same figures always give the same result and fingerprint. A cycle never sends costs back to a centre that has already sent in the same run. Budgets warn and, for purchases, hold the request until an owner or manager who did not ask allows it with a reason; a real cost already incurred is never refused, only shown over the budget. Management figures always agree to the financial books: the profit by any segment plus what is unassigned equals the ledger's profit, and the difference is shown when it is not zero.",
+ "rule": "Controlling in LynkAcc: cost, profit and responsibility centres in a hierarchy, internal orders, statistical key figures, cycles that share costs out (assessment, distribution, sharing by a key figure, absorption at a rate), budgets with versions, availability control, commitments and exceptions, and profitability by customer, product, channel, region and segment. It reads the books and writes to them only through LiveBooks, as journals a second person approves. Every share is whole minor units and the shares add up exactly: each part is rounded half away from zero and the last receiver takes what is left. A cycle runs only on the result of a simulation of the same figures, once per month, and a run is undone only by its reversal, never by editing; the same figures always give the same result and fingerprint. A cycle never sends costs back to a centre that has already sent in the same run. Budgets warn and, for purchases, hold the request until an owner or manager who did not ask allows it with a reason; a real cost already incurred is never refused, only shown over the budget. Management figures always agree to the financial books: the profit by any segment plus what is unassigned equals the ledger's profit, and the difference is shown when it is not zero. Reciprocal cycles are solved exactly and leave every support centre at nothing; plan runs never post; product cost estimates are released as standards by someone other than their preparer and their variances add up exactly.",
  "centres": {
   "kinds": [
    "cost",
@@ -72,7 +72,8 @@
   "kinds": [
    "assessment",
    "distribution",
-   "absorption"
+   "absorption",
+   "reciprocal"
   ],
   "bases": [
    "shares",
@@ -109,7 +110,21 @@
    "accountant",
    "finance"
   ],
-  "rule": "Assessment moves a centre's costs in one sum on 6950 and distribution keeps each original account; both share by fixed shares, by the receivers' key figures (allocation by a key figure) or by what the receivers posted on chosen accounts. Absorption charges receivers a rate per unit of a key figure on 6960, leaving what is under- or over-absorbed on the sender. Segments run in order; a receiver may send in a later segment, but nothing goes back to a centre that already sent. A cycle is approved by someone other than its preparer; a month is simulated first and runs only on that simulation's fingerprint, as one journal for a second person to approve, and is reversed only as a whole."
+  "rule": "Assessment moves a centre's costs in one sum on 6950 and distribution keeps each original account; both share by fixed shares, by the receivers' key figures (allocation by a key figure) or by what the receivers posted on chosen accounts. Absorption charges receivers a rate per unit of a key figure on 6960, leaving what is under- or over-absorbed on the sender. Segments run in order; a receiver may send in a later segment, but nothing goes back to a centre that already sent. A cycle is approved by someone other than its preparer; a month is simulated first and runs only on that simulation's fingerprint, as one journal for a second person to approve, and is reversed only as a whole.",
+  "reciprocal": {
+   "bases": [
+    "shares",
+    "key_figure"
+   ],
+   "dim": "cost_centre",
+   "account": "6950",
+   "max_senders": 20,
+   "rule": "A reciprocal cycle lets support centres send to each other as well as to their final receivers. Each support centre's total (its own costs and what the others send it) is solved exactly as simultaneous equations with whole numbers, rounded once to whole minor units; each total is shared by its segment's shares or key figures, and what rounding leaves goes to that support's largest final receiver, so every support centre ends at nothing and the run adds up exactly. A system that cannot be solved (a closed loop with nothing leaving it) is refused."
+  },
+  "plan": {
+   "versions_from": "budgets.versions",
+   "rule": "Any approved cycle can be run on a budget version's figures for a month: each sender's planned amount is its budget in the groups whose accounts the segment shares, shared the same way as the actuals. A plan run is kept with its fingerprint and never posts anything; plan and actual allocation are shown side by side by receiver."
+  }
  },
  "budgets": {
   "versions": [
@@ -210,10 +225,10 @@
    "read_all"
   ],
   "finance": [
-   "setup",
-   "prepare",
    "approve",
-   "read_all"
+   "prepare",
+   "read_all",
+   "setup"
   ],
   "accountant": [
    "setup",
@@ -246,7 +261,11 @@
   "budget_moved",
   "exception_asked",
   "exception_decided",
-  "held"
+  "held",
+  "plan_run",
+  "activity_set",
+  "estimate_added",
+  "estimate_released"
  ],
  "ownership": {
   "lynkacc": [
@@ -259,8 +278,46 @@
    "allocation_runs",
    "controlling_budgets",
    "budget_moves",
-   "budget_exceptions"
+   "budget_exceptions",
+   "activity_types",
+   "cost_estimates",
+   "plan_runs"
   ],
   "rule": "LynkAcc owns the controlling records; LynkStat, LynkCRM, LynkProj and LynkHR read frozen copies or hand data in through doors, and LynkStock's purchases reach the engine only through the commitments door and the purchase gate."
+ },
+ "costing": {
+  "activity_units": [
+   "hour",
+   "machine_hour",
+   "unit",
+   "kg",
+   "km",
+   "run"
+  ],
+  "states": [
+   "draft",
+   "released",
+   "replaced"
+  ],
+  "prepare": [
+   "owner",
+   "accountant",
+   "finance"
+  ],
+  "release": [
+   "owner",
+   "manager",
+   "finance"
+  ],
+  "overhead_max_bp": 30000,
+  "lot_max": 1000000000,
+  "variances": [
+   "material_price",
+   "material_quantity",
+   "activity_price",
+   "activity_quantity",
+   "overhead"
+  ],
+  "rule": "Activity types belong to a cost centre with a planned quantity and planned cost for a year; the activity price is planned cost over planned quantity, kept as an exact fraction and used rounded once per line. A cost estimate for a product and lot size adds materials (quantity times unit price with its source), activities (quantity times the activity price) and overhead in basis points of materials, rounded once per line; the cost per unit is the total over the lot, rounded once. An estimate is prepared by one person and released as the standard cost by someone else; a new release replaces the old one from its day. Variances for a lot compare what was used and paid with the standard: material price and quantity, activity price and quantity, and overhead, adding up exactly to the difference between actual and standard cost. Variances are shown, never posted here; they post with production orders in manufacturing."
  }
 }

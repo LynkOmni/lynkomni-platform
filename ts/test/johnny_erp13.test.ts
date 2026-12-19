@@ -96,7 +96,8 @@ test("ERP-13: a bond at amortised cost by the effective rate, classified by the 
   const id = t.addInvestment(bond, "johnny").id!;
   const fv = t.addInvestment({ ...bond, name: "Litware note (sample)", model: "hold_to_collect_and_sell" }, "johnny").id!;
   for (const x of [id, fv]) assert.ok(t.approveInvestment(x, "omar").ok);
-  assert.equal(t.buy(fv, "johnny").why, "ts_why_fair_value", "a fair value investment is not carried at amortised cost here");
+  // the fair value note is bought into the books and remeasured in catch-up 7 (ts/test/johnny_acc_more.test.ts); here it waits
+  assert.equal(t.investments.find((v) => v.id === fv)!.cls, "fvoci");
   approve(t.buy(id, "johnny"));
 
   // The independent schedule: 973,000.00 paid for 1,000,000.00 at 4%; effective rate 4.9913%;

@@ -170,7 +170,31 @@
      "lifetime"
     ]
    },
-   "rule": "A debt investment is classified under the framework in use: under IFRS 9 by its business model and whether its cash flows are solely payments of principal and interest (both pass: amortised cost; hold to collect and sell: fair value through other comprehensive income; otherwise fair value through profit or loss); under US GAAP by the intent recorded (held to maturity, available for sale or trading). Interest is at the effective rate on the gross carrying amount, or on the net amount once credit-impaired (stage 3). Expected credit loss uses the probabilities of default and the loss given default the business records with their source, never invented: 12 months in stage 1, lifetime in stage 2 and 3, lifetime from day one under US GAAP."
+   "rule": "A debt investment is classified under the framework in use: under IFRS 9 by its business model and whether its cash flows are solely payments of principal and interest (both pass: amortised cost; hold to collect and sell: fair value through other comprehensive income; otherwise fair value through profit or loss); under US GAAP by the intent recorded (held to maturity, available for sale or trading). Interest is at the effective rate on the gross carrying amount, or on the net amount once credit-impaired (stage 3). Expected credit loss uses the probabilities of default and the loss given default the business records with their source, never invented: 12 months in stage 1, lifetime in stage 2 and 3, lifetime from day one under US GAAP.",
+   "fair_value": {
+    "classes": [
+     "fvoci",
+     "fvtpl",
+     "available_for_sale",
+     "trading"
+    ],
+    "to_oci": [
+     "fvoci",
+     "available_for_sale"
+    ],
+    "sources": [
+     "exchange_price",
+     "dealer_quote",
+     "valuation_model",
+     "agreed"
+    ],
+    "rule": "A debt investment measured at fair value is bought into the books at its price like one at amortised cost, earns interest at its effective rate the same way, and is remeasured on a day to the fair value the business records with its source and level, never invented: the change goes to the fair value reserve (3070) for fair value through other comprehensive income and available for sale, or to profit or loss (4530, 6740) for fair value through profit or loss and trading. On sale, the reserve built up is moved to profit or loss and the rest of the difference to the proceeds is a gain or loss. Each remeasurement and sale posts once, for a second person.",
+    "levels": [
+     1,
+     2,
+     3
+    ]
+   }
   },
   "derivatives": {
    "kinds": [
@@ -218,7 +242,11 @@
    "derivative_gain": "4520",
    "derivative_loss": "6730",
    "fx_gain": "4400",
-   "fx_loss": "6700"
+   "fx_loss": "6700",
+   "fv_adjustment": "1706",
+   "fv_reserve": "3070",
+   "fv_gain": "4530",
+   "fv_loss": "6740"
   }
  }
 }

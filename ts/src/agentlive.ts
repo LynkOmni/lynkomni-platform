@@ -4,11 +4,12 @@
  *  run's budget, what is never allowed, approvals (an agent never approves), where the request came from (content is never
  *  obeyed), the agent's own tools and level, the person's rights, the data scope and the business, the daily budgets, then the
  *  bulk and confirmation waits. Restricted fields are masked for roles that may not see them. The services an agent reaches are
- *  doors handed in (agMemoryDoor, agCrmDoor, agSalesDoor), never brought in as running code; every step is logged. */
+ *  doors handed in (agMemoryDoor, agCrmDoor, agSalesDoor, agControllingDoor), never brought in as running code; every step is logged. */
 import { AGENTS } from "./agents.generated.js";
 import { ENTERPRISE } from "./enterprise.generated.js";
 import type { LiveCRM, ContactField } from "./crmlive.js";
 import type { LiveSales } from "./saleslive.js";
+import type { LiveControlling, CoGroup, CoSim } from "./colive.js";
 
 const AG = AGENTS;
 export type AgRole = (typeof AG.roles)[number];
@@ -310,6 +311,25 @@ export function agSalesDoor(business: string, sales: LiveSales): AgDoor {
     act: (tool, args, as) => {
       if (tool === "inv_quote") { const r = sales.quote({ customer: String(args["customer"]), lines: args["lines"] as never, orderDiscBp: Number(args["orderDiscBp"] ?? 0), by: as }); return r.ok ? { ok: true, id: r.id! } : { ok: false, why: r.why ?? "sales" }; }
       if (tool === "inv_submit_quote") { const r = sales.submit(String(args["id"])); return r.ok ? { ok: true, id: r.id! } : { ok: false, why: r.why ?? "sales" }; }
+      return { ok: false, why: "tool" };
+    },
+  };
+}
+/** LynkAcc's controlling as a door: a centre's figures and budget variance are read, a cycle is simulated (writes nothing) and a budget
+ *  move is drafted as a request for a person to approve; running a cycle stays with people (acc_run_cycle is never an agent's). */
+export function agControllingDoor(business: string, co: LiveControlling): AgDoor & { drafts: { tool: string; args: Record<string, unknown>; as: string }[] } {
+  const drafts: { tool: string; args: Record<string, unknown>; as: string }[] = [];
+  return {
+    business, drafts,
+    read: (kind, id) => {
+      const [code = "", from = "", to = ""] = id.split("|"), c = co.centre(code); if (!c) return null;
+      if (kind === "centre") return { business, code: c.code, name: c.name, kind: c.kind, actual: co.actual(c.code, null, from, to) };
+      if (kind === "variance") { const rows = co.budgetReport(from.slice(0, 7), to.slice(0, 7)).filter((r) => r.centre === c.code); return { business, code: c.code, rows }; }
+      return null;
+    },
+    act: (tool, args, as) => {
+      if (tool === "acc_simulate_cycle") { const r = co.simulate(String(args["id"]), String(args["month"]), as); return "fingerprint" in r ? { ok: true, id: (r as CoSim).fingerprint, value: (r as CoSim).total } : { ok: false, why: (r as { why?: string }).why ?? "controlling" }; }
+      if (tool === "acc_draft_budget_move") { const r = co.moveBudget({ from: (args["from"] as string | null) ?? null, to: String(args["to"]), group: args["group"] as CoGroup, month: String(args["month"]), amount: Number(args["amount"]), reason: String(args["reason"] ?? "") }, as); if (r.ok) drafts.push({ tool, args, as }); return r.ok ? { ok: true, id: r.id! } : { ok: false, why: r.why ?? "controlling" }; }
       return { ok: false, why: "tool" };
     },
   };
