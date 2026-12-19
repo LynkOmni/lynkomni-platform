@@ -461,9 +461,9 @@ export class CoView {
     if (rc.ok) { X.approveCycle(rc.id!, F); X.planRun(rc.id!, "plan", month, A); }
     // product costing: machine hours on facilities, a cost estimate released as the standard, and one lot's actuals
     X.setActivity({ id: "MACH", centre: "CC-FAC", unit: "machine_hour", year: y, qty: 2_000_000, cost: 4_000_000 }, A);
-    const est = X.addEstimate({ product: this.t("co_s_product_1"), year: y, lot: 100_000, overheadBp: 1000, materials: [{ item: this.t("co_s_mat_1"), qty: 50_000, price: 400, source: this.t("co_s_mat_source") }, { item: this.t("co_s_mat_2"), qty: 100_000, price: 250, source: this.t("co_s_mat_source") }], activities: [{ activity: "MACH", qty: 30_000 }] }, A);
+    const est = X.addEstimate({ product: this.t("co_hint_product"), year: y, lot: 100_000, overheadBp: 1000, materials: [{ item: this.t("co_s_mat_1"), qty: 50_000, price: 400, source: this.t("co_s_mat_source") }, { item: this.t("co_s_mat_2"), qty: 100_000, price: 250, source: this.t("co_s_mat_source") }], activities: [{ activity: "MACH", qty: 30_000 }] }, A);
     if (est.ok) X.releaseEstimate(est.id!, F, `${y}-01-01`);
-    this.lotActual = { product: this.t("co_s_product_1"), lot: 100_000, overhead: 4_800, materials: [{ item: this.t("co_s_mat_1"), qty: 55_000, amount: 20_900 }, { item: this.t("co_s_mat_2"), qty: 100_000, amount: 25_000 }], activities: [{ activity: "MACH", qty: 32_000, amount: 67_200 }] };
+    this.lotActual = { product: this.t("co_hint_product"), lot: 100_000, overhead: 4_800, materials: [{ item: this.t("co_s_mat_1"), qty: 55_000, amount: 20_900 }, { item: this.t("co_s_mat_2"), qty: 100_000, amount: 25_000 }], activities: [{ activity: "MACH", qty: 32_000, amount: 67_200 }] };
     this.f["month"] = month; this.f["year"] = y; this.who = "u-amina"; this.sampleOn = true;
   }
 

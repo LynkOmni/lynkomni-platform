@@ -7801,7 +7801,7 @@
  "of_acct_3070": "Fair value reserve",
  "of_acct_4530": "Fair value gains on investments",
  "of_acct_6740": "Fair value losses on investments",
- "ts_s_bond_2": "Contoso 5% notes",
+ "ts_s_bond_2": "Contoso 5% notes (sample)",
  "ts_fv_oci_note": "This investment is measured at fair value through other comprehensive income: changes in its fair value go to the fair value reserve until it is sold.",
  "ts_fv_pl_note": "This investment is measured at fair value through profit or loss: changes in its fair value go straight to profit or loss.",
  "ts_fvs_exchange_price": "Exchange price",
