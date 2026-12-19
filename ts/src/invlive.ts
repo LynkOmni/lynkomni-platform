@@ -95,6 +95,8 @@ export class LiveInvoices {
   /** From now on every money effect also posts once to LynkAcc's books (a customer is one party per currency there). */
   link(books: LiveBooks): void { this.books = books; this.base = books.gl.entity.currency; }
   get linked(): boolean { return !!this.books; }
+  /** LynkAcc's books when linked (for a part of LynkInv that posts its own fact once, such as a card surcharge). */
+  linkedBooks(): LiveBooks | null { return this.books; }
 
   // ---- customers ---------------------------------------------------------------------------------------------------------------
   addCustomer(o: { name: string; currency: string; terms?: string; limit?: number | null; channels?: string[]; lang?: string; owner?: string }): IvRes {

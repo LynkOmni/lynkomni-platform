@@ -27,6 +27,21 @@ def problems(r):
         out.append("a buyer never sees a quote before it is sent, or a replaced version")
     if not 0 < r["invite_days"] <= 30 or not 1 < r["plan_max"] <= 24:
         out.append("invitations end within 30 days; a plan has 2 to 24 parts")
+    if "cash" in r["autopay"]["ways"] or r["surcharge"]["ways"] != ["card"]:
+        out.append("paying automatically is never cash; a surcharge is only ever on a card")
+    if not 0 < r["surcharge"]["cap_bp"] <= 400 or r["surcharge"]["default"] != "off":
+        out.append("a surcharge is off by default and never above 4%")
+    if not 0 < r["links"]["days_default"] <= r["links"]["days_max"] <= 90 or r["links"]["token_bytes"] < 32:
+        out.append("a pay link ends within 90 days and its key has at least 32 random bytes")
+    if r["join"]["role"] != "viewer" or r["sso"]["role"] != "viewer":
+        out.append("anyone who joins by themselves starts as a viewer")
+    if r["delivery"]["fallback"] not in r["delivery"]["channels"] or set(r["delivery"]["network"]) - set(r["delivery"]["channels"]):
+        out.append("every delivery channel and its fallback are listed")
+    if r["autopay"]["automation"] != "standing-collection":
+        out.append("paying automatically runs only as the registered automation standing-collection")
+    for phrase in ("never by themselves", "standing instruction held by the licensed provider", "kept only as a digest", "never moving money by itself", "only by the network", "never on the pay step"):
+        if phrase not in r["rule"]:
+            out.append(f"the rule says: {phrase}")
     return out
 
 

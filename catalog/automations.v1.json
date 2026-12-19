@@ -633,7 +633,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": true,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "ts/src/portallive.ts runAutopay (catalog/portal.v1.json autopay)"
   },
   {
    "id": "invoice-reminders",
