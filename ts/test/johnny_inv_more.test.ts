@@ -132,7 +132,7 @@ test("INV-05 who may pay automatically, and stopping it", () => {
 test("INV-06 pay links: one invoice, a digest only, part payments without paying twice, and an end", () => {
   const { clock, L, P } = setup();
   assert.equal(P.makeLink("ana", "INV-1001").why, "pt_why_role");
-  assert.equal(P.makeLink("maria", "INV-1001", 61).why, "pt_why_days");
+  assert.equal(P.makeLink("maria", "INV-1001", 61).why, "pt_why_link_days");
   const made = P.makeLink("maria", "INV-1001", 14, KEY);
   assert.equal(made.key, KEY);
   assert.deepEqual(Object.keys(P.links[0]!).sort(), ["by", "digest", "made", "no", "stopped", "until"], "the key itself is never kept");

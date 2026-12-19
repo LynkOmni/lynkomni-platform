@@ -304,5 +304,6 @@
  "pt_n_autopay_sent": "{no} for {amount} was sent to the provider.",
  "pt_n_autopay_over_cap": "{no} for {amount} is above your cap, so it is not paid automatically.",
  "pt_n_certificate_ends": "A certificate ends soon. Send a new one.",
- "pt_n_delivery_failed": "{no} could not reach your accounts portal, so it was sent by email."
+ "pt_n_delivery_failed": "{no} could not reach your accounts portal, so it was sent by email.",
+ "pt_why_link_days": "A pay link lasts from 1 to 60 days."
 }

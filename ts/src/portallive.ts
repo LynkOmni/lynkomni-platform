@@ -347,7 +347,7 @@ export class LivePortal {
     if (!this.staff(by)) return { ok: false, why: "pt_why_role" };
     const i = this.inv.inv(no);
     if (!i || !i.no || i.kind !== "invoice" || !IV_OPEN.includes(i.state)) return { ok: false, why: "pt_why_state" };
-    if (!Number.isInteger(days) || days < 1 || days > PORTAL.links.days_max) return { ok: false, why: "pt_why_days" };
+    if (!Number.isInteger(days) || days < 1 || days > PORTAL.links.days_max) return { ok: false, why: "pt_why_link_days" };
     const k = key ?? Array.from(crypto.getRandomValues(new Uint8Array(PORTAL.links.token_bytes)), (b) => b.toString(16).padStart(2, "0")).join("");
     this.links.push({ digest: ptDigest(k), no, until: addDays(this.today(), days), by, made: this.today(), stopped: false });
     return { ok: true, id: no, key: k };
