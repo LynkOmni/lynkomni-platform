@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "670eb4123d645ea215782bf068fb90ff46ef3f997b03cbb4903da9cdf060a250",
+ "source_sha256": "1e575101e8d628949671014669bb3c71b944e3cc61570dd1c5af9938d183f810",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -7554,7 +7554,7 @@
   "ts_s_bank_b": "Bank B (eksempel)",
   "ts_s_bank_c": "Bank C (eksempel)",
   "ts_s_bond": "Fabrikam-obligasjon 4% (eksempel)",
-  "ts_s_bond_2": "Contoso-obligasjoner 5%",
+  "ts_s_bond_2": "Contoso-obligasjoner 5% (eksempel)",
   "ts_s_evidence": "Omarbeidede ledelsestall (eksempel)",
   "ts_s_forward": "Termin EUR (eksempel)",
   "ts_s_loan": "Syndikert lån (eksempel)",

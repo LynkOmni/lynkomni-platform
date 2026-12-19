@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "670eb4123d645ea215782bf068fb90ff46ef3f997b03cbb4903da9cdf060a250",
+ "source_sha256": "1e575101e8d628949671014669bb3c71b944e3cc61570dd1c5af9938d183f810",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiungi tutti i conti che ti servono: scrivine uno per riga, aggiungi righe o incollali da un foglio di calcolo.",
@@ -7554,7 +7554,7 @@
   "ts_s_bank_b": "Banca B (esempio)",
   "ts_s_bank_c": "Banca C (esempio)",
   "ts_s_bond": "Obbligazione Fabrikam 4% (esempio)",
-  "ts_s_bond_2": "Obbligazioni Contoso 5%",
+  "ts_s_bond_2": "Obbligazioni Contoso 5% (esempio)",
   "ts_s_evidence": "Conti gestionali rideterminati (esempio)",
   "ts_s_forward": "Contratto a termine EUR (esempio)",
   "ts_s_loan": "Prestito sindacato (esempio)",

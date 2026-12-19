@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "670eb4123d645ea215782bf068fb90ff46ef3f997b03cbb4903da9cdf060a250",
+ "source_sha256": "1e575101e8d628949671014669bb3c71b944e3cc61570dd1c5af9938d183f810",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als je nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -7554,7 +7554,7 @@
   "ts_s_bank_b": "Bank B (voorbeeld)",
   "ts_s_bank_c": "Bank C (voorbeeld)",
   "ts_s_bond": "Fabrikam-obligatie 4% (voorbeeld)",
-  "ts_s_bond_2": "Contoso-obligaties 5%",
+  "ts_s_bond_2": "Contoso-obligaties 5% (voorbeeld)",
   "ts_s_evidence": "Aangepaste managementcijfers (voorbeeld)",
   "ts_s_forward": "Termijncontract EUR (voorbeeld)",
   "ts_s_loan": "Gesyndiceerde lening (voorbeeld)",

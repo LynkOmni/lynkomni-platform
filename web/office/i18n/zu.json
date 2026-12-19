@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "670eb4123d645ea215782bf068fb90ff46ef3f997b03cbb4903da9cdf060a250",
+ "source_sha256": "1e575101e8d628949671014669bb3c71b944e3cc61570dd1c5af9938d183f810",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -7554,7 +7554,7 @@
   "ts_s_bank_b": "Ibhange B (isibonelo)",
   "ts_s_bank_c": "Ibhange C (isibonelo)",
   "ts_s_bond": "Ibhondi le-Fabrikam 4% (isibonelo)",
-  "ts_s_bond_2": "Amabhondi e-Contoso 5%",
+  "ts_s_bond_2": "Amabhondi e-Contoso 5% (isibonelo)",
   "ts_s_evidence": "Ama-akhawunti okuphatha alungisiwe (isibonelo)",
   "ts_s_forward": "Isivumelwano sesikhathi esizayo EUR (isibonelo)",
   "ts_s_loan": "Imalimboleko yababoleki abaningi (isibonelo)",

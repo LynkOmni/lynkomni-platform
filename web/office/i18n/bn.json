@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "670eb4123d645ea215782bf068fb90ff46ef3f997b03cbb4903da9cdf060a250",
+ "source_sha256": "1e575101e8d628949671014669bb3c71b944e3cc61570dd1c5af9938d183f810",
  "texts": {
   "acl_accounts_added": "{n}টি অ্যাকাউন্ট যোগ হয়েছে।",
   "acl_accounts_how": "যত অ্যাকাউন্ট দরকার যোগ করুন: প্রতিটি এক সারিতে লিখুন, সারি যোগ করুন, বা স্প্রেডশিট থেকে পেস্ট করুন।",
@@ -7554,7 +7554,7 @@
   "ts_s_bank_b": "ব্যাংক B (নমুনা)",
   "ts_s_bank_c": "ব্যাংক C (নমুনা)",
   "ts_s_bond": "Fabrikam 4% বন্ড (নমুনা)",
-  "ts_s_bond_2": "Contoso 5% বন্ড",
+  "ts_s_bond_2": "Contoso 5% বন্ড (নমুনা)",
   "ts_s_evidence": "পুনঃউপস্থাপিত ব্যবস্থাপনা হিসাব (নমুনা)",
   "ts_s_forward": "ফরোয়ার্ড EUR (নমুনা)",
   "ts_s_loan": "সিন্ডিকেট ঋণ (নমুনা)",

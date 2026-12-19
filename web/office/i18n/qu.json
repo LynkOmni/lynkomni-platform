@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "670eb4123d645ea215782bf068fb90ff46ef3f997b03cbb4903da9cdf060a250",
+ "source_sha256": "1e575101e8d628949671014669bb3c71b944e3cc61570dd1c5af9938d183f810",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -7554,7 +7554,7 @@
   "ts_s_bank_b": "Banco B (qhawarichina)",
   "ts_s_bank_c": "Banco C (qhawarichina)",
   "ts_s_bond": "Fabrikam 4% bono (qhawarichina)",
-  "ts_s_bond_2": "Contoso 5% bonokuna",
+  "ts_s_bond_2": "Contoso 5% bonokuna (qhawarichina)",
   "ts_s_evidence": "Musuqmanta qusqa kamachiy yupaykuna (qhawarichina)",
   "ts_s_forward": "Ñawpaqman rantinakuy EUR (qhawarichina)",
   "ts_s_loan": "Achka mañachiqkunapa mañakusqan (qhawarichina)",

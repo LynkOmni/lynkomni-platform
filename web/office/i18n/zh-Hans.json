@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "670eb4123d645ea215782bf068fb90ff46ef3f997b03cbb4903da9cdf060a250",
+ "source_sha256": "1e575101e8d628949671014669bb3c71b944e3cc61570dd1c5af9938d183f810",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -7554,7 +7554,7 @@
   "ts_s_bank_b": "银行 B（示例）",
   "ts_s_bank_c": "银行 C（示例）",
   "ts_s_bond": "Fabrikam 4% 债券（示例）",
-  "ts_s_bond_2": "Contoso 5% 债券",
+  "ts_s_bond_2": "Contoso 5% 债券（示例）",
   "ts_s_evidence": "重述的管理报表（示例）",
   "ts_s_forward": "远期 EUR（示例）",
   "ts_s_loan": "银团贷款（示例）",

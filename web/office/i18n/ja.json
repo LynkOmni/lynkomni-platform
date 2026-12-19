@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "670eb4123d645ea215782bf068fb90ff46ef3f997b03cbb4903da9cdf060a250",
+ "source_sha256": "1e575101e8d628949671014669bb3c71b944e3cc61570dd1c5af9938d183f810",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -7554,7 +7554,7 @@
   "ts_s_bank_b": "銀行 B（サンプル）",
   "ts_s_bank_c": "銀行 C（サンプル）",
   "ts_s_bond": "Fabrikam 4% 債券（サンプル）",
-  "ts_s_bond_2": "Contoso 5% 社債",
+  "ts_s_bond_2": "Contoso 5% 社債（サンプル）",
   "ts_s_evidence": "修正後の管理会計（サンプル）",
   "ts_s_forward": "先物予約 EUR（サンプル）",
   "ts_s_loan": "シンジケートローン（サンプル）",

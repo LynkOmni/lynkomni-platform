@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "670eb4123d645ea215782bf068fb90ff46ef3f997b03cbb4903da9cdf060a250",
+ "source_sha256": "1e575101e8d628949671014669bb3c71b944e3cc61570dd1c5af9938d183f810",
  "texts": {
   "acl_accounts_added": "{n} کاتا شامل ٿيا.",
   "acl_accounts_how": "جيترا کاتا گهرجن شامل ڪريو: هر هڪ کي هڪ قطار ۾ لکو، قطارون شامل ڪريو، يا اسپريڊشيٽ مان پيسٽ ڪريو.",
@@ -7554,7 +7554,7 @@
   "ts_s_bank_b": "بئنڪ B (نمونو)",
   "ts_s_bank_c": "بئنڪ C (نمونو)",
   "ts_s_bond": "Fabrikam جو 4% بانڊ (نمونو)",
-  "ts_s_bond_2": "Contoso جا 5% بانڊ",
+  "ts_s_bond_2": "Contoso جا 5% بانڊ (نمونو)",
   "ts_s_evidence": "ٻيهر پيش ڪيل انتظامي کاتا (نمونو)",
   "ts_s_forward": "فارورڊ EUR (نمونو)",
   "ts_s_loan": "گڏيل قرض (نمونو)",

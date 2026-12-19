@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "670eb4123d645ea215782bf068fb90ff46ef3f997b03cbb4903da9cdf060a250",
+ "source_sha256": "1e575101e8d628949671014669bb3c71b944e3cc61570dd1c5af9938d183f810",
  "texts": {
   "acl_accounts_added": "Dodato konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta vam treba: unesite svako u red, dodajte redove ili ih nalepite iz tabele.",
@@ -7554,7 +7554,7 @@
   "ts_s_bank_b": "Banka B (primer)",
   "ts_s_bank_c": "Banka C (primer)",
   "ts_s_bond": "Obveznica Fabrikam 4% (primer)",
-  "ts_s_bond_2": "Obveznice Contoso 5%",
+  "ts_s_bond_2": "Obveznice Contoso 5% (primer)",
   "ts_s_evidence": "Korigovani upravljački podaci (primer)",
   "ts_s_forward": "Terminska EUR (primer)",
   "ts_s_loan": "Sindicirani kredit (primer)",

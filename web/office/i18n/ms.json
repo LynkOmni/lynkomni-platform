@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "670eb4123d645ea215782bf068fb90ff46ef3f997b03cbb4903da9cdf060a250",
+ "source_sha256": "1e575101e8d628949671014669bb3c71b944e3cc61570dd1c5af9938d183f810",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -7554,7 +7554,7 @@
   "ts_s_bank_b": "Bank B (contoh)",
   "ts_s_bank_c": "Bank C (contoh)",
   "ts_s_bond": "Bon Fabrikam 4% (contoh)",
-  "ts_s_bond_2": "Bon Contoso 5%",
+  "ts_s_bond_2": "Bon Contoso 5% (contoh)",
   "ts_s_evidence": "Akaun pengurusan dinyatakan semula (contoh)",
   "ts_s_forward": "Kontrak hadapan EUR (contoh)",
   "ts_s_loan": "Pinjaman bersindiket (contoh)",

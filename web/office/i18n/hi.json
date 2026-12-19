@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "670eb4123d645ea215782bf068fb90ff46ef3f997b03cbb4903da9cdf060a250",
+ "source_sha256": "1e575101e8d628949671014669bb3c71b944e3cc61570dd1c5af9938d183f810",
  "texts": {
   "acl_accounts_added": "{n} खाते जोड़े गए।",
   "acl_accounts_how": "जितने खाते चाहिए जोड़ें: हर एक को एक पंक्ति में लिखें, पंक्तियाँ जोड़ें, या स्प्रेडशीट से चिपकाएँ।",
@@ -7554,7 +7554,7 @@
   "ts_s_bank_b": "बैंक B (नमूना)",
   "ts_s_bank_c": "बैंक C (नमूना)",
   "ts_s_bond": "Fabrikam 4% बॉन्ड (नमूना)",
-  "ts_s_bond_2": "Contoso 5% बॉन्ड",
+  "ts_s_bond_2": "Contoso 5% बॉन्ड (नमूना)",
   "ts_s_evidence": "पुनः प्रस्तुत प्रबंधन खाते (नमूना)",
   "ts_s_forward": "वायदा EUR (नमूना)",
   "ts_s_loan": "सामूहिक ऋण (नमूना)",

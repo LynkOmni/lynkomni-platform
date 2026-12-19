@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "670eb4123d645ea215782bf068fb90ff46ef3f997b03cbb4903da9cdf060a250",
+ "source_sha256": "1e575101e8d628949671014669bb3c71b944e3cc61570dd1c5af9938d183f810",
  "texts": {
   "acl_accounts_added": "계정 {n}개를 추가했습니다.",
   "acl_accounts_how": "필요한 만큼 계정을 추가하세요: 한 행에 하나씩 입력하거나, 행을 추가하거나, 스프레드시트에서 붙여 넣으세요.",
@@ -7554,7 +7554,7 @@
   "ts_s_bank_b": "은행 B (예시)",
   "ts_s_bank_c": "은행 C (예시)",
   "ts_s_bond": "Fabrikam 4% 채권 (예시)",
-  "ts_s_bond_2": "Contoso 5% 채권",
+  "ts_s_bond_2": "Contoso 5% 채권 (예시)",
   "ts_s_evidence": "재작성한 관리회계 (예시)",
   "ts_s_forward": "선도계약 EUR (예시)",
   "ts_s_loan": "신디케이트론 (예시)",

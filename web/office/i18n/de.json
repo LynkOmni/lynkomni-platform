@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "670eb4123d645ea215782bf068fb90ff46ef3f997b03cbb4903da9cdf060a250",
+ "source_sha256": "1e575101e8d628949671014669bb3c71b944e3cc61570dd1c5af9938d183f810",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -7554,7 +7554,7 @@
   "ts_s_bank_b": "Bank B (Beispiel)",
   "ts_s_bank_c": "Bank C (Beispiel)",
   "ts_s_bond": "Fabrikam-Anleihe 4% (Beispiel)",
-  "ts_s_bond_2": "Contoso-Anleihen 5%",
+  "ts_s_bond_2": "Contoso-Anleihen 5% (Beispiel)",
   "ts_s_evidence": "Angepasste Managementzahlen (Beispiel)",
   "ts_s_forward": "Termingeschäft EUR (Beispiel)",
   "ts_s_loan": "Konsortialkredit (Beispiel)",

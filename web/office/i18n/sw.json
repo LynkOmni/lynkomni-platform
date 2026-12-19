@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "670eb4123d645ea215782bf068fb90ff46ef3f997b03cbb4903da9cdf060a250",
+ "source_sha256": "1e575101e8d628949671014669bb3c71b944e3cc61570dd1c5af9938d183f810",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -7554,7 +7554,7 @@
   "ts_s_bank_b": "Benki B (mfano)",
   "ts_s_bank_c": "Benki C (mfano)",
   "ts_s_bond": "Hati fungani ya Fabrikam 4% (mfano)",
-  "ts_s_bond_2": "Hati fungani za Contoso 5%",
+  "ts_s_bond_2": "Hati fungani za Contoso 5% (mfano)",
   "ts_s_evidence": "Hesabu za usimamizi zilizorekebishwa (mfano)",
   "ts_s_forward": "Mkataba wa baadaye EUR (mfano)",
   "ts_s_loan": "Mkopo wa pamoja (mfano)",

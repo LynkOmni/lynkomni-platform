@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "670eb4123d645ea215782bf068fb90ff46ef3f997b03cbb4903da9cdf060a250",
+ "source_sha256": "1e575101e8d628949671014669bb3c71b944e3cc61570dd1c5af9938d183f810",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -7554,7 +7554,7 @@
   "ts_s_bank_b": "Banka B (örnek)",
   "ts_s_bank_c": "Banka C (örnek)",
   "ts_s_bond": "Fabrikam %4 tahvili (örnek)",
-  "ts_s_bond_2": "Contoso %5 tahvilleri",
+  "ts_s_bond_2": "Contoso %5 tahvilleri (örnek)",
   "ts_s_evidence": "Yeniden düzenlenmiş yönetim hesapları (örnek)",
   "ts_s_forward": "Vadeli EUR (örnek)",
   "ts_s_loan": "Sendikasyon kredisi (örnek)",

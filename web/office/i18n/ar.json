@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "670eb4123d645ea215782bf068fb90ff46ef3f997b03cbb4903da9cdf060a250",
+ "source_sha256": "1e575101e8d628949671014669bb3c71b944e3cc61570dd1c5af9938d183f810",
  "texts": {
   "acl_accounts_added": "أُضيف {n} من الحسابات.",
   "acl_accounts_how": "أضف ما تحتاجه من حسابات: اكتب كل حساب في صف، أو أضف صفوفًا، أو الصقها من جدول بيانات.",
@@ -7554,7 +7554,7 @@
   "ts_s_bank_b": "البنك B (نموذج)",
   "ts_s_bank_c": "البنك C (نموذج)",
   "ts_s_bond": "سند Fabrikam بنسبة 4% (نموذج)",
-  "ts_s_bond_2": "سندات Contoso بنسبة 5%",
+  "ts_s_bond_2": "سندات Contoso بنسبة 5% (نموذج)",
   "ts_s_evidence": "حسابات إدارية معاد عرضها (نموذج)",
   "ts_s_forward": "عقد آجل EUR (نموذج)",
   "ts_s_loan": "قرض مشترك (نموذج)",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "670eb4123d645ea215782bf068fb90ff46ef3f997b03cbb4903da9cdf060a250",
+ "source_sha256": "1e575101e8d628949671014669bb3c71b944e3cc61570dd1c5af9938d183f810",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -7554,7 +7554,7 @@
   "ts_s_bank_b": "Banki B (misali)",
   "ts_s_bank_c": "Banki C (misali)",
   "ts_s_bond": "Takardar bashi Fabrikam 4% (misali)",
-  "ts_s_bond_2": "Takardun lamuni na Contoso 5%",
+  "ts_s_bond_2": "Takardun lamuni na Contoso 5% (misali)",
   "ts_s_evidence": "Lissafin gudanarwa da aka gyara (misali)",
   "ts_s_forward": "Yarjejeniyar gaba EUR (misali)",
   "ts_s_loan": "Bashin hadin gwiwa (misali)",

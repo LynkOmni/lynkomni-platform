@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "670eb4123d645ea215782bf068fb90ff46ef3f997b03cbb4903da9cdf060a250",
+ "source_sha256": "1e575101e8d628949671014669bb3c71b944e3cc61570dd1c5af9938d183f810",
  "texts": {
   "acl_accounts_added": "Ua faaopoopo teugatupe e {n}.",
   "acl_accounts_how": "Faaopoopo teugatupe e tele e te manaʻomia: tusi taitasi i se laina, faaopoopo laina, pe faapipii mai se laupepa fuainumera.",
@@ -7554,7 +7554,7 @@
   "ts_s_bank_b": "Faletupe B (faataʻitaʻiga)",
   "ts_s_bank_c": "Faletupe C (faataʻitaʻiga)",
   "ts_s_bond": "Pone a Fabrikam 4% (faataʻitaʻiga)",
-  "ts_s_bond_2": "Pone a Contoso 5%",
+  "ts_s_bond_2": "Pone a Contoso 5% (faataʻitaʻiga)",
   "ts_s_evidence": "Tusi tupe o le pulega ua toe faʻaalia (faataʻitaʻiga)",
   "ts_s_forward": "Konekarate mo le lumanaʻi EUR (faataʻitaʻiga)",
   "ts_s_loan": "Nonogātupe faʻatasi (faataʻitaʻiga)",

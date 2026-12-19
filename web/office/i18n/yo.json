@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "670eb4123d645ea215782bf068fb90ff46ef3f997b03cbb4903da9cdf060a250",
+ "source_sha256": "1e575101e8d628949671014669bb3c71b944e3cc61570dd1c5af9938d183f810",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -7554,7 +7554,7 @@
   "ts_s_bank_b": "Báǹkì B (àpẹẹrẹ)",
   "ts_s_bank_c": "Báǹkì C (àpẹẹrẹ)",
   "ts_s_bond": "Ìwé gbèsè Fabrikam 4% (àpẹẹrẹ)",
-  "ts_s_bond_2": "Ìwé ẹ̀rí gbèsè Contoso 5%",
+  "ts_s_bond_2": "Ìwé ẹ̀rí gbèsè Contoso 5% (àpẹẹrẹ)",
   "ts_s_evidence": "Ìṣirò ìṣàkóso tí a tún ṣe (àpẹẹrẹ)",
   "ts_s_forward": "Àdéhùn ọjọ́ iwájú EUR (àpẹẹrẹ)",
   "ts_s_loan": "Awin àjọṣepọ̀ (àpẹẹrẹ)",

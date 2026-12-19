@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "670eb4123d645ea215782bf068fb90ff46ef3f997b03cbb4903da9cdf060a250",
+ "source_sha256": "1e575101e8d628949671014669bb3c71b944e3cc61570dd1c5af9938d183f810",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -7554,7 +7554,7 @@
   "ts_s_bank_b": "Ngân hàng B (mẫu)",
   "ts_s_bank_c": "Ngân hàng C (mẫu)",
   "ts_s_bond": "Trái phiếu Fabrikam 4% (mẫu)",
-  "ts_s_bond_2": "Trái phiếu Contoso 5%",
+  "ts_s_bond_2": "Trái phiếu Contoso 5% (mẫu)",
   "ts_s_evidence": "Báo cáo quản trị điều chỉnh lại (mẫu)",
   "ts_s_forward": "Kỳ hạn EUR (mẫu)",
   "ts_s_loan": "Khoản vay hợp vốn (mẫu)",
