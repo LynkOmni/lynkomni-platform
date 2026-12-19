@@ -13,7 +13,9 @@ import type { LiveCRM, Account } from "./crmlive.js";
 import type { LiveDeals, Deal } from "./deallive.js";
 import type { LiveWorkforce } from "./workforcelive.js";
 import type { LiveCommission } from "./comlive.js";
+import type { LivePartners } from "./partnerlive.js";
 import { mulDiv } from "./books.js";
+import { convert, glDecimals, glDayOk } from "./glcore.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
 const FR = SALES_PLAN;
@@ -41,7 +43,20 @@ export interface QuotaPlan {
   id: string; period: string; scenario: string; state: string; targets: Record<string, number>; people: QuotaPerson[];
   preparedBy: string; approvedBy: string | null; handed: { person: string; amount: number; ok: boolean; why: string }[];
 }
-export interface FcLine { deal: string; n: number; name: string; account: string; territory: string; owner: string; stage: string; category: string; amount: number; currency: string; close: string }
+export interface FcLine {
+  deal: string; n: number; name: string; account: string; territory: string; owner: string; stage: string; category: string; amount: number; currency: string; close: string;
+  /** A deal in another currency joined at the organisation's dated rate: its own amount and the rate it used (kept in a snapshot). */
+  orig?: { amount: number; currency: string; num: number; den: number; from: string; source: string };
+}
+/** The organisation's own rate for a currency from a day: one unit of it is num/den units of the forecast currency. */
+export interface FcRate { currency: string; from: string; num: number; den: number; source: string; by: string; at: string }
+/** One stage of the estimate from history: open amount, how many closed deals reached the stage and how many of those were won. */
+export interface FcEstimateRow { stage: string; open: number; reached: number; won: number; rateBp: number | null; estimate: number | null }
+/** LynkCRM's partner channel, handed in: which approved partner registration a deal belongs to. */
+export interface FcPartnerDoor { partnerOf(deal: number): { id: string; name: string } | null }
+export function fcPartnersFrom(p: LivePartners): FcPartnerDoor {
+  return { partnerOf: (n) => { const r = p.regs.find((x) => x.deal === n && (x.state === "approved" || x.state === "converted")); const pt = r ? p.partner(r.partner) : undefined; return pt ? { id: pt.id, name: pt.name } : null; } };
+}
 export interface FcCall { period: string; territory: string; commit: number; best_case: number; by: string; at: string }
 export interface FcOverride extends FcCall { reason: string; was: { commit: number; best_case: number } }
 export interface FcRow {
@@ -130,6 +145,8 @@ export class LiveForecast {
   chosen = new Map<string, { category: string; by: string; at: string }>(); calls: FcCall[] = []; overrides: FcOverride[] = [];
   snapshots: FcSnapshot[] = []; log: FcEvent[] = [];
   quotaDoor: FcQuotaDoor | null = null;
+  rates: FcRate[] = [];
+  partnerDoor: FcPartnerDoor | null = null;
   private seq: Record<string, number> = {};
   constructor(public crm: LiveCRM, public deals: LiveDeals, public staff: FcStaff, public currency: string) {}
   today = (): string => this.crm.today();
@@ -371,7 +388,76 @@ export class LiveForecast {
   lines(period: string, day = this.today()): { lines: FcLine[]; other: FcLine[] } {
     const all = this.deals.deals.filter((d) => fcQuarterOf(d.close) === period).map((d): FcLine => ({ deal: d.id, n: d.n, name: d.name, account: d.account, territory: this.territoryOf(d.account, day) ?? "",
       owner: d.owner, stage: d.stage, category: this.categoryOf(d), amount: d.amount, currency: d.currency, close: d.close }));
-    return { lines: all.filter((l) => l.currency === this.currency), other: all.filter((l) => l.currency !== this.currency) };
+    const lines: FcLine[] = [], other: FcLine[] = [];
+    for (const l of all) {
+      if (l.currency === this.currency) { lines.push(l); continue; }
+      const j = this.joined(l.amount, l.currency, day);
+      if (j) lines.push({ ...l, amount: j.amount, currency: this.currency, orig: { amount: l.amount, currency: l.currency, num: j.rate.num, den: j.rate.den, from: j.rate.from, source: j.rate.source } });
+      else other.push(l);
+    }
+    return { lines, other };
+  }
+  // ---- the organisation's dated rates ---------------------------------------------------------------------------------------------
+  /** The rate for a currency on a day: the latest one typed from that day or before; none means the deal stays apart. */
+  rateOn(currency: string, day: string): FcRate | null {
+    return this.rates.filter((r) => r.currency === currency && r.from <= day).sort((a, b) => (a.from < b.from ? 1 : -1))[0] ?? null;
+  }
+  /** An amount in another currency in the forecast currency at the rate of the day, rounded once; null without a usable rate. */
+  joined(amount: number, currency: string, day: string): { amount: number; rate: FcRate } | null {
+    const r = this.rateOn(currency, day); if (!r) return null;
+    const v = convert(amount, currency, this.currency, { num: r.num, den: r.den, source: r.source, date: r.from });
+    return v === null ? null : { amount: v, rate: r };
+  }
+  /** An owner or manager types the organisation's own rate for a currency from a day, with its source; a typed rate is never changed
+   *  (a later day takes over), so every forecast and snapshot can be worked again. */
+  setRate(o: { currency: string; from: string; num: number; den: number; source: string }, who: string): FcRes {
+    if (!this.may(who, "rates")) return { ok: false, why: "fc_why_role" };
+    const cur = o.currency.trim().toUpperCase(), lim = 10 ** FR.rates.max_digits;
+    if (glDecimals(cur) === null || cur === this.currency) return { ok: false, why: "fc_why_currency" };
+    if (!glDayOk(o.from)) return { ok: false, why: "fc_why_day" };
+    if (![o.num, o.den].every((x) => Number.isInteger(x) && x > 0 && x < lim)) return { ok: false, why: "fc_why_rate" };
+    if (!(FR.rates.sources as readonly string[]).includes(o.source)) return { ok: false, why: "fc_why_source" };
+    if (this.rates.some((r) => r.currency === cur && r.from === o.from)) return { ok: false, why: "fc_why_rate_twice" };
+    this.rates.push({ currency: cur, from: o.from, num: o.num, den: o.den, source: o.source, by: who, at: this.today() });
+    this.note(who, "rate", cur, { to: `${o.num}/${o.den} ${o.from}` }); return { ok: true, id: cur };
+  }
+
+  // ---- an estimate from history -------------------------------------------------------------------------------------------------
+  /** The furthest open stage a deal reached: its opening stage and every stage it moved to (a won deal reached every stage). */
+  private reachedIndex(d: Deal, open: readonly string[]): number {
+    if (d.stage === "won") return open.length - 1;
+    let top = -1;
+    for (const h of d.history) for (const st of [h.from, h.to]) { const i = st ? open.indexOf(st) : -1; if (i > top) top = i; }
+    return Math.max(top, 0);
+  }
+  /** An estimate of the quarter from history, always labelled an estimate and never a call: for each open stage, the open amount
+   *  (forecast currency, dated rates included) times the share of deals closed in the window that reached that stage and were won,
+   *  shown only from min_history such deals and rounded once per stage. */
+  estimate(period: string, day = this.today()): { rows: FcEstimateRow[]; estimated: number; notEstimated: number; history: number } {
+    const open = Object.keys(FR.forecast.by_stage).filter((st) => st !== "won" && st !== "lost");
+    const start = (() => { const d = new Date(`${day}T00:00:00Z`); d.setUTCMonth(d.getUTCMonth() - FR.predict.window_months); return d.toISOString().slice(0, 10); })();
+    const closed = this.deals.deals.filter((d) => (d.stage === "won" || d.stage === "lost") && d.close <= day && d.close > start);
+    const lines = this.lines(period, day).lines.filter((l) => l.stage !== "won" && l.stage !== "lost");
+    const rows = open.map((stage, i): FcEstimateRow => {
+      const amount = lines.filter((l) => l.stage === stage).reduce((a, l) => a + l.amount, 0);
+      const reached = closed.filter((d) => this.reachedIndex(d, open) >= i), won = reached.filter((d) => d.stage === "won").length;
+      const ok = reached.length >= FR.predict.min_history;
+      return { stage, open: amount, reached: reached.length, won, rateBp: ok ? mulDiv(won, 10000, reached.length) : null, estimate: ok ? mulDiv(amount, won, reached.length) : null };
+    });
+    return { rows, estimated: rows.reduce((a, r) => a + (r.estimate ?? 0), 0), notEstimated: rows.filter((r) => r.estimate === null).reduce((a, r) => a + r.open, 0), history: closed.length };
+  }
+
+  // ---- partner deals ---------------------------------------------------------------------------------------------------------------
+  /** The quarter's figures by partner beside the direct deals; they add up to the same totals as the whole forecast. */
+  partnerFigures(period: string, day = this.today()): { rows: { partner: string; name: string; figures: Record<FcFigure, number> }[]; total: Record<FcFigure, number> } {
+    const { lines } = this.lines(period, day), by = new Map<string, { name: string; lines: FcLine[] }>();
+    for (const l of lines) {
+      const p = this.partnerDoor?.partnerOf(l.n) ?? null, key = p?.id ?? FR.partners.direct;
+      const g = by.get(key) ?? { name: p?.name ?? "", lines: [] }; g.lines.push(l); by.set(key, g);
+    }
+    const rows = [...by.entries()].map(([partner, g]) => ({ partner, name: g.name, figures: fcFigures(g.lines) }))
+      .sort((a, b) => (a.partner === FR.partners.direct ? 1 : b.partner === FR.partners.direct ? -1 : a.name.localeCompare(b.name)));
+    return { rows, total: fcFigures(lines) };
   }
   rollup(period: string, day = this.today()): FcRow[] {
     const m = this.modelOn(day);
@@ -428,7 +514,9 @@ export class LiveForecast {
     const s = this.snapshots.find((x) => x.id === id);
     if (!s) return [];
     const geo = s.territories.filter((t) => t.kind !== "overlay");
-    const won = this.deals.deals.filter((d) => d.stage === "won" && d.currency === s.currency && fcQuarterOf(d.close) === s.period);
+    const won = this.deals.deals.filter((d) => d.stage === "won" && fcQuarterOf(d.close) === s.period)
+      .map((d) => ({ account: d.account, amount: d.currency === s.currency ? d.amount : this.joined(d.amount, d.currency, s.day)?.amount ?? null }))
+      .filter((d): d is { account: string; amount: number } => d.amount !== null);
     return s.rows.map((r) => {
       const under = fcSubtree(geo, r.territory), w = won.filter((d) => under.includes(this.territoryOf(d.account, s.day) ?? "")).reduce((a, d) => a + d.amount, 0), diff = r.effective.commit - w;
       return { territory: r.territory, call: r.effective.commit, won: w, diff, accuracyBp: w ? Math.max(0, 10000 - mulDiv(Math.abs(diff), 10000, w)) : (r.effective.commit ? 0 : 10000) };

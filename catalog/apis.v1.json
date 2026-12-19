@@ -112,12 +112,14 @@
    "id": "crm",
    "family": "lynkcrm",
    "name": "LynkCRM API",
-   "can": "Contacts and notes with consent, segments and follow-up tasks",
+   "can": "Contacts and notes with consent, segments and follow-up tasks; partners that keep their own CRM send deal registrations and read back their own registrations' updates",
    "usage": "none",
    "build_section": 4,
    "scopes": [
     "contacts.read",
     "contacts.write",
+    "partners.registrations.write",
+    "partners.updates.read",
     "tasks.write",
     "tracking.read",
     "tracking.events"

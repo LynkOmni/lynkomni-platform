@@ -452,18 +452,16 @@
     {
      "id": "currency",
      "leader": "Forecasts convert currencies with the organisation's rates",
-     "lynkomni": "Deals in another currency are listed apart and never converted by guess; converting with dated rates comes with the group currencies",
-     "built": false,
-     "where": "step 10 (ERP-10)",
-     "build_in": "step 10"
+     "lynkomni": "The organisation's own dated rates per currency with their source, set by an owner or manager; each foreign deal converts at the rate on its day, rounded once, and a snapshot keeps the rates it used",
+     "built": true,
+     "where": "ts/src/forecastlive.ts setRate, rateOn, lines (v0.213.0)"
     },
     {
      "id": "predictive",
      "leader": "Predictive forecasting from history",
-     "lynkomni": "Not built yet; waits for real history, labelled an estimate when it comes",
-     "built": false,
-     "where": "STA-01 and step 11 (AST-01B)",
-     "build_in": "step 11"
+     "lynkomni": "An estimate from 24 months of closed deals, each stage only from 5 closed deals, always labelled an estimate and never changing the submitted forecast",
+     "built": true,
+     "where": "forecastlive.ts estimate, reachedIndex"
     },
     {
      "id": "map_design",
@@ -476,10 +474,9 @@
     {
      "id": "partner_forecast",
      "leader": "Partner deals in the forecast",
-     "lynkomni": "Partner channel forecasting comes with the partner channel",
-     "built": false,
-     "where": "CRM-06, step 9",
-     "build_in": "step 11"
+     "lynkomni": "The forecast split by partner beside direct deals, the rows adding up to the same totals",
+     "built": true,
+     "where": "forecastlive.ts partnerFigures, fcPartnersFrom"
     },
     {
      "id": "partner_onboarding",
@@ -526,34 +523,30 @@
     {
      "id": "partner_leads",
      "leader": "Lead distribution to partners with response times",
-     "lynkomni": "Not built yet: leads offered to partners with a time to answer, through LynkFlow",
-     "built": false,
-     "where": "step 11",
-     "build_in": "step 11"
+     "lynkomni": "Leads offered to one partner at a time with a time to answer; accepted becomes a protected registration, declined or expired comes back; each partner's response times",
+     "built": true,
+     "where": "ts/src/partnerlive.ts offerLead, answerLead, sweepLeads, responseTimes"
     },
     {
      "id": "partner_funds",
      "leader": "Market development funds and co-op claims",
-     "lynkomni": "Not built yet: funds budgeted in LynkAcc and claimed with proof",
-     "built": false,
-     "where": "step 11 with LynkAcc's budgets",
-     "build_in": "step 11"
+     "lynkomni": "Quarterly funds per partner, claims with proof within 90 days approved by someone else, posted once to LynkAcc (key mdf:) and paid only on the payment partner's confirmation",
+     "built": true,
+     "where": "partnerlive.ts setFund, claim, decideClaim, postClaim, payClaim"
     },
     {
      "id": "partner_community",
      "leader": "A partner community",
-     "lynkomni": "Not built yet: the moderated community of PRT-002",
-     "built": false,
-     "where": "CRM-08B, step 11",
-     "build_in": "step 11"
+     "lynkomni": "A moderated community: posts held until an owner or manager shows them, contact details refused, reports, removal only with a reason, audience by tier",
+     "built": true,
+     "where": "partnerlive.ts writePost, moderate, report, feed"
     },
     {
      "id": "partner_other_crm",
      "leader": "Co-selling with partners who use their own CRM",
-     "lynkomni": "Not built yet: registrations and updates exchanged through LynkOmni's open API",
-     "built": false,
-     "where": "step 11 (PLT-01)",
-     "build_in": "step 11"
+     "lynkomni": "Partners with their own CRM send registrations with their own reference through the LynkCRM API and read updates back; the same reference and content is the same registration",
+     "built": true,
+     "where": "partnerlive.ts importRegistration, exportUpdates; catalog/apis.v1.json crm"
     }
    ],
    "tasks_target": 20,
@@ -573,7 +566,11 @@
     "ERP-03B",
     "ERP-12",
     "PLT-01",
-    "SRV-01"
+    "SRV-01",
+    "CRM-11",
+    "CRM-12",
+    "CRM-13",
+    "CRM-14"
    ],
    "status": "building",
    "compared": "2026-12-17",

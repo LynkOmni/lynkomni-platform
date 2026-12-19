@@ -11,7 +11,7 @@ statutory reports and the draft tax return read the whole ledger, because the la
 import json, os
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-with open(os.path.join(_ROOT, "contract", "chart-of-accounts.v14.json"), encoding="utf-8") as _f:    # v14 keeps every v1 to v13 code and posting
+with open(os.path.join(_ROOT, "contract", "chart-of-accounts.v15.json"), encoding="utf-8") as _f:    # v15 keeps every v1 to v14 code and posting
     CHART = json.load(_f)
 ACCOUNTS = CHART["accounts"]
 POSTINGS = {k: v for k, v in CHART["postings"].items() if k != "description"}

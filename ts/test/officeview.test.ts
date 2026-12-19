@@ -235,7 +235,8 @@ test("The partner channel starts empty, then the sample shows partners, a confli
   assert.equal(v.pt.note?.text, EN["pt_ok_decided"]);
   assert.equal(X.reg(conflict.id)!.share_bp, 3000);
   //    The portal shows one partner's own records only.
-  const portal = v.pt.draw("crm_partner_portal");
+  //    (the "View as" chooser above it is the business's own control and lists every partner's people)
+  const page = v.pt.draw("crm_partner_portal"), portal = page.slice(page.indexOf("<section"));
   assert.ok(!portal.includes(X.partner(conflict.partner)!.name), "nothing of another partner");
   for (const p of PT_PAGES) assert.ok(!/MISSING:/.test(v.pt.draw(p)), p);
 });

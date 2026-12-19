@@ -21,7 +21,7 @@ WORK = json.load(open(os.path.join(ROOT, "web", "work", "strings.en.json"), enco
 V12 = json.load(open(os.path.join(ROOT, "contract", "chart-of-accounts.v12.json"), encoding="utf-8"))
 V13 = json.load(open(os.path.join(ROOT, "contract", "chart-of-accounts.v13.json"), encoding="utf-8"))
 SRC = os.path.join(ROOT, "ts", "src")
-PAGES = ("crm_partners", "crm_registrations", "crm_partner_fees", "crm_partner_portal", "acc_partner_fees")
+PAGES = ("crm_partners", "crm_registrations", "crm_partner_fees", "crm_partner_portal", "acc_partner_fees", "crm_partner_leads", "crm_partner_funds", "crm_partner_community")
 
 
 def imports(name):
@@ -65,7 +65,9 @@ class PartnersRegister(unittest.TestCase):
             self.assertIn(v, {**OFFICE, **WORK}, v)
         families = {"pt_kind_": REG["kinds"], "pt_st_": REG["states"], "pt_tier_": REG["tiers"]["order"], "pt_step_": REG["onboarding"]["steps"], "pt_rs_": REG["registration"]["states"],
                     "pt_out_": REG["registration"]["outcomes"], "pt_reason_": REG["registration"]["reject_reasons"], "pt_role_": list(REG["portal"]["roles"]), "pt_fs_": REG["fees"]["states"],
-                    "pt_ps_": ["waiting", "invited", "active", "removed"], "pt_s_ref_": REG["onboarding"]["steps"]}
+                    "pt_ps_": ["waiting", "invited", "active", "removed"], "pt_s_ref_": REG["onboarding"]["steps"],
+                    "pt_ls_": REG["leads"]["states"], "pt_dr_": REG["leads"]["decline_reasons"], "pt_cs_": REG["funds"]["claim_states"], "pt_pk_": REG["funds"]["proof_kinds"],
+                    "pt_pkind_": REG["community"]["kinds"], "pt_pst_": REG["community"]["states"], "pt_rr_": REG["community"]["remove_reasons"], "pt_aud_": REG["community"]["audience"]}
         for p, vals in families.items():
             for v in vals:
                 self.assertTrue(p + v in OFFICE or p + v in same, p + v)

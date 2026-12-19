@@ -3,14 +3,15 @@
  *  fee statements, the partner portal as a partner's person sees it, and LynkAcc's door to partner fees. Pages are drawn only here
  *  from LynkCRM's partner engine (ts/src/partnerlive.ts). Words live in web/office (prefix pt_). The host binds data-act (of:pt:...)
  *  and data-in (of:pt:...). */
-import { LivePartners, PT_KINDS, PT_TIERS, PT_STEPS, PT_REASONS, PT_ROLES, PT_STATES } from "./partnerlive.js";
-import type { PtBenefits, PtTierName, PtOutcome, PtRole, PtState, PtStep, PtKind, Registration } from "./partnerlive.js";
+import { LivePartners, PT_KINDS, PT_TIERS, PT_STEPS, PT_REASONS, PT_ROLES, PT_STATES, PT_DECLINE_REASONS, PT_PROOF_KINDS, PT_POST_KINDS, PT_REMOVE_REASONS } from "./partnerlive.js";
+import type { PtBenefits, PtTierName, PtOutcome, PtRole, PtState, PtStep, PtKind, Registration, PtLeadState, PtClaimState, PtPost, PtPostKind } from "./partnerlive.js";
 import type { LiveCRM } from "./crmlive.js";
 import type { LiveDeals } from "./deallive.js";
 import type { LiveBooks } from "./acclive.js";
 import { SandboxPayoutRail } from "./explive.js";
 import { ACC_PEOPLE } from "./accview.js";
 import { noticeHtml } from "./errorbox.js";
+import { PARTNER_PROGRAMME } from "./partners.generated.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridRow } from "./datagrid.js";
 import { parseAmount } from "./enterprise.js";
@@ -25,13 +26,18 @@ export interface PtCtx { t: Tf; money: (minor: number) => string; icon: (id: str
   /** LynkAcc's books, when LynkAcc is used: statements are posted there once and paid only once approved there. */
   books?: () => LiveBooks | null }
 /** LynkCRM's four pages and LynkAcc's door. */
-export const PT_PAGES = ["crm_partners", "crm_registrations", "crm_partner_fees", "crm_partner_portal", "acc_partner_fees"] as const;
+export const PT_PAGES = ["crm_partners", "crm_registrations", "crm_partner_fees", "crm_partner_portal", "acc_partner_fees", "crm_partner_leads", "crm_partner_funds", "crm_partner_community"] as const;
 /** Words that already exist elsewhere in LynkOmni with the same meaning are reused, never written twice. */
 const PT_SAME: Record<string, string> = {
+  pt_accept: "cm_accept",
   pt_allowed: "pa_allowed",
   pt_approve_statement: "so_approve",
+  pt_col_accepted: "so_q_accepted",
   pt_col_amount: "of_col_amount",
+  pt_col_answer_in: "pt_answer_times",
+  pt_col_budget: "of_col_budget",
   pt_col_by: "ct_col_by",
+  pt_col_claim: "ex_col_claim",
   pt_col_country: "fb_kind_country",
   pt_col_currency: "gl_f_currency",
   pt_col_customer: "of_customer",
@@ -40,11 +46,14 @@ const PT_SAME: Record<string, string> = {
   pt_col_from: "fa_f_day",
   pt_col_industry: "crl_f_industry",
   pt_col_kind: "tx_f_kind",
+  pt_col_left: "fa_col_left",
   pt_col_month: "rv_f_month",
   pt_col_now: "fc_col_now",
+  pt_col_offered: "cc_col_offered",
   pt_col_partner: "dl_tr_partner",
   pt_col_product: "gl_dim_product",
   pt_col_proposed: "po_st_proposed",
+  pt_col_quarter: "cm_f_quarter",
   pt_col_reason: "pa_f_why",
   pt_col_ref: "acl_f_ref",
   pt_col_result: "fa_col_result",
@@ -53,32 +62,54 @@ const PT_SAME: Record<string, string> = {
   pt_col_statement: "pa_did_statement",
   pt_col_step: "fw_step",
   pt_col_steps: "cs_onboarding",
+  pt_col_text: "sd_col_text",
   pt_col_tier: "gw_col_tier",
   pt_col_total: "of_total",
   pt_col_what: "pa_col_did",
   pt_col_who: "of_col_who",
   pt_col_won: "cs_won",
+  pt_cs_approved: "of_state_approved",
+  pt_cs_paid: "bu_p_paid",
+  pt_cs_posted: "rv_in_books",
+  pt_cs_rejected: "so_q_rejected",
+  pt_cs_sent: "pt_fs_sent",
   pt_decline: "wk_decline",
+  pt_dr_other: "so_ret_other",
   pt_fs_approved: "so_q_approved",
   pt_fs_draft: "bu_run_prepared",
   pt_fs_paid: "bu_p_paid",
   pt_fs_posted: "rv_in_books",
+  pt_ls_accepted: "so_q_accepted",
+  pt_ls_declined: "pt_col_declined",
+  pt_n_days: "so_days",
   pt_none: "so_none",
+  pt_nothing_held: "iv_none_waiting",
   pt_ok_sent: "bu_ok_sent",
   pt_onboarding: "cs_onboarding",
   pt_out_rejected: "so_q_rejected",
+  pt_pk_invoice: "of_doc_invoice",
+  pt_pk_report: "gl_f_report",
+  pt_pkind_question: "fb_col_question",
   pt_post: "cs_to_books",
   pt_ps_active: "rv_st_active",
   pt_ps_invited: "pa_did_invite",
   pt_ps_waiting: "bu_s_pending",
+  pt_pst_held: "pt_held",
+  pt_pst_removed: "pt_ps_removed",
+  pt_pst_shown: "fc_shown",
   pt_reason_other: "so_ret_other",
   pt_refused: "pa_refused",
+  pt_reject_claim: "cm_reject",
+  pt_remove_post: "gl_remove",
+  pt_rr_other: "so_ret_other",
   pt_rs_rejected: "so_q_rejected",
   pt_s_product_1: "fc_s_deal_1",
+  pt_show_post: "sc_show",
   pt_st_active: "rv_st_active",
   pt_st_applied: "cs_onboarding",
   pt_st_declined: "wf_lv_declined",
   pt_st_ended: "fa_ls_ended",
+  pt_their_funds: "of_page_crm_partner_funds",
   pt_view_as: "pa_as_buyer",
   pt_why_role: "cs_why_role",
   pt_why_state: "rv_why_state"
@@ -88,8 +119,12 @@ const prtPct = (bp: number): string => `${(bp / 100).toFixed(bp % 100 ? 2 : 0)}%
 const PT_STATE_CHIP: Record<PtState, Chip> = { applied: "queued", active: "confirmed", suspended: "sent", ended: "accepted", declined: "failed" };
 const PT_REG_CHIP: Record<Registration["state"], Chip> = { submitted: "queued", conflict: "sent", approved: "confirmed", converted: "confirmed", rejected: "failed", expired: "accepted" };
 /** What a partner's person did, in words: the customer portal's words where they mean the same. */
-const PT_DID: Record<string, string> = { apply: "pt_did_apply", see: "pa_did_view", registration: "pa_did_view", register: "pt_did_register", invite: "pa_did_invite", join: "pa_did_join", role: "pa_did_role" };
+const PT_DID: Record<string, string> = { apply: "pt_did_apply", see: "pa_did_view", registration: "pa_did_view", register: "pt_did_register", invite: "pa_did_invite", join: "pa_did_join", role: "pa_did_role",
+  accept_lead: "pt_did_accept_lead", decline_lead: "pt_did_decline_lead", claim: "pt_did_claim", post: "pt_did_post", report: "pt_did_report", community: "pt_did_community", api_in: "pt_did_api_in", api_out: "pt_did_api_out" };
 const PT_FEE_CHIP = { draft: "queued", approved: "accepted", posted: "accepted", sent: "sent", paid: "confirmed" } as const;
+const PT_LEAD_CHIP: Record<PtLeadState, Chip> = { offered: "sent", accepted: "confirmed", declined: "failed", expired: "accepted" };
+const PT_CLAIM_CHIP: Record<PtClaimState, Chip> = { submitted: "queued", approved: "accepted", rejected: "failed", posted: "accepted", sent: "sent", paid: "confirmed" };
+const PT_POST_CHIP: Record<PtPost["state"], Chip> = { held: "queued", shown: "confirmed", removed: "failed" };
 
 export class PtView {
   who = "u-jean"; note: { ok: boolean; text: string } | null = null; sampleOn = false;
@@ -171,6 +206,9 @@ export class PtView {
       case "crm_partner_fees": return this.feesPage();
       case "crm_partner_portal": return this.portalPage();
       case "acc_partner_fees": return this.accPage();
+      case "crm_partner_leads": return this.leadsPage();
+      case "crm_partner_funds": return this.fundsPage();
+      case "crm_partner_community": return this.communityPage();
       default: return "";
     }
   }
@@ -269,13 +307,87 @@ export class PtView {
     // only the partner's own people, each action in plain words
     const log = X.log.filter((l) => l.partner === w.partner && (!!X.person(l.who) || l.who.startsWith("portal:")) && PT_DID[l.what]).slice(-12).reverse();
     const audit = this.section("pt_log", log.length ? this.table(["pt_col_day", "pt_col_who", "pt_col_what", "pt_col_result"], log.map((l) => [`<bdi>${prtEsc(l.at)}</bdi>`, `<bdi>${prtEsc(this.person(l.who))}</bdi>`, prtEsc(this.t(PT_DID[l.what]!)), l.ok ? this.state("confirmed", "pt_allowed") : this.state("failed", "pt_refused")])) : this.none(), "pt_log_rule");
-    return `${this.top("crm_partner_portal")}${pick}${this.section("pt_their_programme", head)}${this.section("pt_their_registrations", `${regs}${form}`)}${this.section("pt_their_statements", st)}${audit}`;
+    return `${this.top("crm_partner_portal")}${pick}${this.section("pt_their_programme", head)}${this.section("pt_their_registrations", `${regs}${form}`)}${this.section("pt_their_statements", st)}${this.portalMore(as)}${audit}`;
+  }
+  private quarter(): string { return (this.f["fq"] ?? "").trim() || `${this.c.today.slice(0, 4)}-Q${Math.floor((Number(this.c.today.slice(5, 7)) - 1) / 3) + 1}`; }
+  private choices(prefix: string, list: readonly string[]): [string, string][] { return list.map((x) => [x, this.t(`${prefix}${x}`)] as [string, string]); }
+  private leadsPage(): string {
+    const X = this.X; X.sweepLeads();
+    const active = this.partnerOpts(), days = Array.from({ length: X.programme ? 7 : 0 }, (_, i) => [String(i + 1), this.t("pt_n_days", { n: i + 1 })] as [string, string]);
+    const offer = this.boss() && active.length ? `<div class="acl-form">${this.select("ptLp", "lp", "pt_col_partner", active)}${this.field("ptLc", "lcust", "pt_col_customer", "rv_hint_customer")}${this.field("ptLco", "lcountry", "pt_col_country", "pl_hint_country")}${this.field("ptLpr", "lprod", "pt_col_product", "pl_hint_product")}${this.field("ptLa", "lamount", "pt_col_amount", "fmt:amount", "decimal")}${this.field("ptLcl", "lclose", "pt_col_close", "of_hint_date")}${this.select("ptLd", "ldays", "pt_col_answer_in", days, "2")}</div><div class="acl-acts">${this.btn("offer", "pt_offer", "primary")}</div>` : "";
+    const rows = X.offers.slice().reverse().map((o) => [`${prtEsc(o.customer.name)}<br><span class="note"><bdi>${prtEsc(o.customer.country)}</bdi> · ${prtEsc(o.product)}</span>`, prtEsc(this.partnerName(o.partner)), this.m(o.amount),
+      `<bdi>${prtEsc(o.offered)}</bdi>`, `<bdi>${prtEsc(o.due)}</bdi>`, `${this.state(PT_LEAD_CHIP[o.state], `pt_ls_${o.state}`)}${o.reason ? `<br><span class="note">${prtEsc(this.t(`pt_dr_${o.reason}`))}</span>` : ""}${o.reg ? `<br><span class="note"><bdi>${prtEsc(o.reg)}</bdi></span>` : ""}`]);
+    const times = X.responseTimes().map((r) => [prtEsc(this.partnerName(r.partner)), prtEsc(String(r.offered)), prtEsc(String(r.accepted)), prtEsc(String(r.declined)), prtEsc(String(r.expired)), prtEsc(r.avgTenths === null ? "—" : this.t("pt_days_avg", { d: (r.avgTenths / 10).toFixed(1) }))]);
+    return `${this.top("crm_partner_leads")}${this.section("pt_offer_lead", offer || this.none("pt_no_partners"), "pt_offer_rule")}${this.section("pt_offers", rows.length ? this.table(["pt_col_customer", "pt_col_partner", "pt_col_amount", "pt_col_offered", "pt_col_due", "pt_col_state"], rows, [2]) : this.none("pt_no_offers"))}${
+      this.section("pt_answer_times", times.length ? this.table(["pt_col_partner", "pt_col_offers", "pt_col_accepted", "pt_col_declined", "pt_col_expired", "pt_col_avg"], times, [1, 2, 3, 4, 5]) : this.none("pt_no_offers"), "pt_answer_times_rule")}`;
+  }
+  private claimRows(list: readonly import("./partnerlive.js").PtClaim[], actions: boolean): string[][] {
+    const books = this.books();
+    return list.slice().reverse().map((c) => {
+      const a: string[] = [];
+      if (actions && this.boss()) {
+        if (c.state === "submitted") a.push(this.btn(`capprove:${c.id}`, "pt_approve_claim", "primary"), this.btn(`creject:${c.id}`, "pt_reject_claim"));
+        if (c.state === "approved" && books) a.push(this.btn(`cpost:${c.id}`, "pt_post", "primary"));
+        if ((c.state === "approved" && !books) || (c.state === "posted" && books)) a.push(this.btn(`cpay:${c.id}`, "pt_pay"));
+        if (c.state === "sent") a.push(this.btn(`cconfirm:${c.payRef}`, "py_partner_confirms"));
+      }
+      return [`<bdi>${prtEsc(c.id)}</bdi> · ${prtEsc(this.partnerName(c.partner))}`, `${prtEsc(c.activity)}<br><span class="note"><bdi>${prtEsc(c.day)}</bdi></span>`, this.m(c.amount),
+        prtEsc(c.proofs.map((x) => `${this.t(`pt_pk_${x.kind}`)} ${x.ref}`).join(" · ")), `${this.state(PT_CLAIM_CHIP[c.state], `pt_cs_${c.state}`)}${c.reason ? `<br><span class="note">${prtEsc(c.reason)}</span>` : ""}`, this.acts(a)];
+    });
+  }
+  private fundsPage(): string {
+    const X = this.X, q = this.quarter(), active = this.partnerOpts();
+    const funds = X.funds.filter((f) => f.quarter === q).map((f) => [prtEsc(this.partnerName(f.partner)), `<bdi>${prtEsc(f.quarter)}</bdi>`, this.m(f.amount), this.m(X.fundUsed(f.partner, f.quarter)), this.m(X.fundLeft(f.partner, f.quarter))]);
+    const budget = this.boss() && active.length ? `<div class="acl-form">${this.select("ptFbp", "fbp", "pt_col_partner", active)}${this.field("ptFba", "fba", "pt_col_budget", "fmt:amount", "decimal")}</div><div class="acl-acts">${this.btn("fund", "pt_save_fund", "primary")}</div>` : "";
+    const claim = (this.boss() || this.role() === "staff") && active.length ? `<h3>${prtEsc(this.t("pt_claim_for"))}</h3>${this.claimForm(active)}` : "";
+    const reject = X.claims.some((c) => c.state === "submitted") && this.boss() ? `<div class="acl-form">${this.field("ptCr", "creason", "pt_col_reason", "pt_hint_reason")}</div>` : "";
+    const rows = this.claimRows(X.claims.filter((c) => c.quarter === q), true);
+    return `${this.top("crm_partner_funds")}<div class="acl-form">${this.field("ptFq", "fq", "pt_col_quarter", "fmt:quarter")}</div>${this.section("pt_funds", `${funds.length ? this.table(["pt_col_partner", "pt_col_quarter", "pt_col_budget", "pt_col_used", "pt_col_left"], funds, [2, 3, 4]) : this.none("pt_no_funds")}${budget}`, "pt_funds_rule")}${
+      this.section("pt_claims", `${rows.length ? this.table(["pt_col_claim", "pt_col_activity", "pt_col_amount", "pt_col_proof", "pt_col_state", "of_col_action"], rows, [2]) : this.none("pt_no_claims")}${reject}${claim}`, "pt_claims_rule")}`;
+  }
+  private claimForm(partners: [string, string][] | null): string {
+    return `<div class="acl-form">${partners ? this.select("ptCp", "cp", "pt_col_partner", partners) : ""}${this.field("ptCa", "cact", "pt_col_activity", "pt_hint_activity")}${this.field("ptCd", "cday", "pt_col_day", "of_hint_date")}${this.field("ptCm", "camount", "pt_col_amount", "fmt:amount", "decimal")}${
+      this.select("ptCk", "ckind", "pt_col_proof_kind", this.choices(`pt_pk_`, PT_PROOF_KINDS))}${this.field("ptCf", "cref", "pt_col_proof", "pt_hint_proof")}</div><div class="acl-acts">${this.btn(partners ? "claim" : "pclaim", "pt_send_claim", "primary")}</div>`;
+  }
+  private postRow(x: PtPost, actions: boolean, reporter = ""): string[] {
+    const a: string[] = [];
+    if (actions && this.boss()) { if (x.state === "held") a.push(this.btn(`show:${x.id}`, "pt_show_post", "primary")); if (x.state !== "removed") a.push(this.btn(`remove:${x.id}`, "pt_remove_post")); }
+    if (reporter && x.state === "shown") a.push(this.btn(`report:${x.id}`, "pt_report_post", "link"));
+    return [`${prtEsc(x.partner ? this.partnerName(x.partner) : this.t("pt_from_us"))}<br><span class="note">${prtEsc(this.t(`pt_pkind_${x.kind}`))}${x.tier ? ` · ${prtEsc(this.t("pt_for_tier", { t: this.t(`pt_tier_${x.tier}`) }))}` : ""}${x.parent ? ` · ${prtEsc(this.t("pt_reply"))}` : ""}</span>`,
+      `<span class="pt-text">${prtEsc(x.text)}</span>`, `${this.state(PT_POST_CHIP[x.state], `pt_pst_${x.state}`)}${x.reason ? `<br><span class="note">${prtEsc(this.t(`pt_rr_${x.reason}`))}</span>` : ""}${x.reports ? `<br><span class="note">${prtEsc(this.t("pt_reports_n", { n: x.reports }))}</span>` : ""}`, this.acts(a)];
+  }
+  private postForm(act: string): string {
+    return `<div class="acl-form">${this.select("ptPk", "pkind2", "pt_col_kind", this.choices(`pt_pkind_`, PT_POST_KINDS))}${this.select("ptPa", "paud", "pt_col_audience", this.choices(`pt_aud_`, ["all", "tier"]))}<label class="of-field" for="ptPt"><span>${prtEsc(this.t("pt_col_text"))}</span><textarea id="ptPt" rows="3" data-in="of:pt:f:ptext" data-draft placeholder="${prtEsc(this.t("of_grid_eg", { x: this.t("pt_hint_post") }))}">${prtEsc(this.f["ptext"] ?? "")}</textarea></label></div><div class="acl-acts">${this.btn(act, "pt_send_post", "primary")}</div>`;
+  }
+  private communityPage(): string {
+    const X = this.X, held = X.posts.filter((p) => p.state === "held"), shown = X.posts.filter((p) => p.state === "shown"), removed = X.posts.filter((p) => p.state === "removed");
+    const reason = held.length || shown.length ? (this.boss() ? `<div class="acl-form">${this.select("ptRr", "rr", "pt_col_reason", this.choices(`pt_rr_`, PT_REMOVE_REASONS))}</div>` : "") : "";
+    const table = (list: PtPost[]): string => this.table(["pt_col_from", "pt_col_text", "pt_col_state", "of_col_action"], list.map((x) => this.postRow(x, true)));
+    return `${this.top("crm_partner_community")}${this.section("pt_held", `${held.length ? table(held) : this.none("pt_nothing_held")}${reason}`, "pt_held_rule")}${this.section("pt_shown", shown.length ? table(shown) : this.none("pt_no_posts"))}${
+      removed.length ? this.section("pt_removed", table(removed)) : ""}${this.boss() ? this.section("pt_write_post", this.postForm("bpost"), "pt_write_rule") : ""}`;
+  }
+  /** The partner's person: offers to answer, funds and claims, the community and what their own CRM sent through the open API. */
+  private portalMore(as: string): string {
+    const X = this.X, p = X.person(as)!, rights = (({ partner_admin: ["leads", "funds", "community"], partner_sales: ["leads", "community"], view_only: [] }) as Record<string, string[]>)[p.role] ?? [];
+    const offers = X.offers.filter((o) => o.partner === p.partner && o.state === "offered");
+    const oRows = offers.map((o) => [`${prtEsc(o.customer.name)}<br><span class="note"><bdi>${prtEsc(o.customer.country)}</bdi> · ${prtEsc(o.product)}</span>`, this.m(o.amount), `<bdi>${prtEsc(o.due)}</bdi>`,
+      this.acts(rights.includes("leads") ? [this.btn(`laccept:${o.id}`, "pt_accept", "primary"), this.btn(`ldecline:${o.id}`, "pt_decline")] : [])]);
+    const decl = offers.length && rights.includes("leads") ? `<div class="acl-form">${this.select("ptDr", "dr", "pt_col_reason", this.choices(`pt_dr_`, PT_DECLINE_REASONS))}</div>` : "";
+    const q = this.quarter(), fund = X.funds.find((f) => f.partner === p.partner && f.quarter === q);
+    const funds = `${fund ? `<p class="note">${prtEsc(this.t("pt_fund_left", { a: this.c.money(X.fundLeft(p.partner, q)), b: this.c.money(fund.amount), q }))}</p>` : this.none("pt_no_funds")}${
+      this.claimRows(X.claims.filter((c) => c.partner === p.partner), false).length ? this.table(["pt_col_claim", "pt_col_activity", "pt_col_amount", "pt_col_proof", "pt_col_state", "of_col_action"], this.claimRows(X.claims.filter((c) => c.partner === p.partner), false), [2]) : ""}${fund && rights.includes("funds") ? this.claimForm(null) : ""}`;
+    const feed = X.feed(as), posts = feed.ok ? feed.posts : [];
+    const comm = `${posts.length ? this.table(["pt_col_from", "pt_col_text", "pt_col_state", "of_col_action"], posts.map((x) => this.postRow(x as PtPost, false, as))) : this.none("pt_no_posts")}${rights.includes("community") ? this.postForm("ppost") : ""}`;
+    const refs = X.refs.filter((r) => r.partner === p.partner).map((r) => [`<bdi>${prtEsc(r.ref)}</bdi>`, `<bdi>${prtEsc(r.reg)}</bdi>`, this.state(PT_REG_CHIP[X.reg(r.reg)!.state], `pt_rs_${X.reg(r.reg)!.state}`)]);
+    return `${this.section("pt_their_offers", `${oRows.length ? this.table(["pt_col_customer", "pt_col_amount", "pt_col_due", "of_col_action"], oRows, [1]) : this.none("pt_no_offers")}${decl}`, "pt_their_offers_rule")}${
+      this.section("pt_their_funds", funds, "pt_claims_rule")}${this.section("pt_community", comm, "pt_held_rule")}${
+      this.section("pt_own_crm", refs.length ? this.table(["pt_col_their_ref", "pt_col_registration", "pt_col_state"], refs) : this.none("pt_no_api"), "pt_own_crm_rule")}`;
   }
   private accPage(): string {
     const X = this.X, books = this.books(), rows = X.accRows();
     const owed = books ? books.balance("2460") : null;
     const agree = owed === null ? "" : `<p class="note">${prtEsc(this.t(owed === X.payableOpen() ? "pt_books_agree" : "pt_books_differ", { a: this.c.money(owed), b: this.c.money(X.payableOpen()) }))}</p>`;
-    return `${this.top("acc_partner_fees")}${this.section("pt_statements", `${rows.length ? this.table(["pt_col_statement", "pt_col_month", "pt_col_total", "pt_col_state"], rows.map((r) => [`<bdi>${prtEsc(r.id)}</bdi> · ${prtEsc(r.partner)}`, `<bdi>${prtEsc(r.month)}</bdi>`, this.m(r.total), this.state(PT_FEE_CHIP[r.state], `pt_fs_${r.state}`)]), [2]) : this.none("pt_no_statements")}${agree}`, "pt_acc_rule")}<div class="acl-acts">${this.btn("go:crm_partner_fees", "pt_open_in_crm")}</div>`;
+    return `${this.top("acc_partner_fees")}${this.section("pt_statements", `${rows.length ? this.table(["pt_col_statement", "pt_col_month", "pt_col_total", "pt_col_state"], rows.map((r) => [`<bdi>${prtEsc(r.id)}</bdi> · ${prtEsc(r.partner)}`, `<bdi>${prtEsc(r.month)}</bdi>`, this.m(r.total), this.state(PT_FEE_CHIP[r.state], `pt_fs_${r.state}`)]), [2]) : this.none("pt_no_statements")}${agree}`, "pt_acc_rule")}${X.claims.some((c) => c.state !== "submitted" && c.state !== "rejected") ? this.section("pt_claims", this.table(["pt_col_claim", "pt_col_activity", "pt_col_amount", "pt_col_proof", "pt_col_state", "of_col_action"], this.claimRows(X.claims.filter((c) => c.state !== "submitted" && c.state !== "rejected"), false), [2]), "pt_claims_acc_rule") : ""}<div class="acl-acts">${this.btn("go:crm_partner_fees", "pt_open_in_crm")}</div>`;
   }
 
   // ---- the sample (labelled Sample) ----------------------------------------------------------------------------------------------------
@@ -297,7 +409,9 @@ export class PtView {
     if (res.id) X.decidePartner(res.id, true, O);
     if (!D.pipeline("PT")) D.savePipeline({ id: "PT", name: this.t("pt_s_pipeline"), chances: {}, exit: {}, playbook: {} }, O);
     const accs = crm.liveAccounts().filter((a) => a.lifecycle !== "partner");
-    const close = new Date(Date.parse(`${this.c.today}T00:00:00Z`) + 45 * 864e5).toISOString().slice(0, 10);
+    // the sample deals close on the last day of this quarter, so they show in this quarter's forecast beside the direct deals
+    const ty = Number(this.c.today.slice(0, 4)), qm = Math.floor((Number(this.c.today.slice(5, 7)) - 1) / 3) * 3 + 3;
+    const close = new Date(Date.UTC(ty, qm, 0)).toISOString().slice(0, 10);
     const grace = X.people.find((p) => p.partner === ref.id)?.id ?? "";
     const a0 = accs[0], a1 = accs[1], a2 = accs[2];
     if (ref.id && a0) { const r = X.register(ref.id, { customer: { name: a0.name, country: a0.country, industry: a0.industry }, product: this.t("pt_s_product_1"), amount: usd(48_000), currency: cur, close }, grace); if (r.id) X.decide(r.id, "partner", J); }
@@ -312,6 +426,18 @@ export class PtView {
     }
     if (a0) D.open({ name: this.t("pt_s_direct_deal"), account: a0.id, pipeline: "PT", amount: usd(9_000), currency: cur, close, owner: A }, A);
     X.sweep();
+    // Lead offers, marketing funds, the community and a registration from the reseller's own CRM (all labelled Sample).
+    const q = this.quarter(), a3 = accs[3], seller = res.id ? X.invite(J, "lena.okafor", res.id, "partner_admin").id : undefined;
+    if (seller) X.join(seller);
+    if (ref.id && a3) X.offerLead({ lead: `${a3.name}|${a3.country}`, customer: { name: a3.name, country: a3.country, industry: a3.industry }, product: this.t("pt_s_product_2"), amount: usd(22_000), currency: cur, close }, ref.id, 3, J);
+    if (ref.id) { X.setFund(ref.id, q, usd(15_000), J); X.claim(ref.id, { quarter: q, activity: this.t("pt_s_activity"), day: this.c.today, amount: usd(4_500), proofs: [{ kind: "invoice", ref: "2026-118" }] }, grace); }
+    if (res.id) X.setFund(res.id, q, usd(10_000), J);
+    const tip = X.writePost(grace, { kind: "tip", text: this.t("pt_s_post_tip"), audience: "all" });
+    if (tip.id) X.moderate(tip.id, true, O);
+    X.writePost(J, { kind: "news", text: this.t("pt_s_post_news"), audience: "all" });
+    if (seller) X.writePost(seller, { kind: "question", text: this.t("pt_s_post_question"), audience: "all" });
+    const a4 = accs[4];
+    if (seller && a4) X.importRegistration(seller, { format: PARTNER_PROGRAMME.exchange.formats.in, partner_ref: "CRM-1042", customer: { name: a4.name, country: a4.country, industry: a4.industry }, product: this.t("pt_s_product_3"), amount: usd(18_000), currency: cur, close });
     this.who = J; this.open = ref.id ?? ""; this.portalAs = grace; this.sampleOn = true; delete this.grids["ptg_tiers"];
   }
 
@@ -374,6 +500,32 @@ export class PtView {
     else if (k === "post") { const b = this.books(); this.said(b ? X.post(v, b, who) : { ok: false, why: "pt_why_no_books" }, "pt_ok_posted"); }
     else if (k === "pay") this.said(X.pay(v, who, this.books()), "pt_ok_sent");
     else if (k === "confirm") this.said(X.paidConfirmed(v, this.c.today, this.books()), "pt_ok_paid");
+    else if (k === "offer") {
+      const name = (f["lcust"] ?? "").trim(), country = (f["lcountry"] ?? "").trim().toUpperCase();
+      const r = X.offerLead({ lead: `${name}|${country}`, customer: { name, country, industry: "" }, product: f["lprod"] ?? "", amount: this.amount("lamount"), currency: X.programme?.currency ?? "", close: (f["lclose"] ?? "").trim() }, f["lp"] ?? this.partnerOpts()[0]?.[0] ?? "", Number(f["ldays"] ?? "2"), who);
+      if (this.said(r, "pt_ok_offered")) for (const x of ["lcust", "lcountry", "lprod", "lamount", "lclose"]) f[x] = "";
+    }
+    else if (k === "laccept") this.said(X.answerLead(v, true, this.portalAs), "pt_ok_accepted");
+    else if (k === "ldecline") this.said(X.answerLead(v, false, this.portalAs, f["dr"] ?? PT_DECLINE_REASONS[0]!), "pt_ok_declined_lead");
+    else if (k === "fund") { if (this.said(X.setFund(f["fbp"] ?? this.partnerOpts()[0]?.[0] ?? "", this.quarter(), this.amount("fba"), who), "pt_ok_fund")) f["fba"] = ""; }
+    else if (k === "claim" || k === "pclaim") {
+      const partner = k === "claim" ? f["cp"] ?? this.partnerOpts()[0]?.[0] ?? "" : X.person(this.portalAs)?.partner ?? "", by = k === "claim" ? who : this.portalAs;
+      const day = (f["cday"] ?? "").trim(), q = /^\d{4}-\d{2}/.test(day) ? `${day.slice(0, 4)}-Q${Math.floor((Number(day.slice(5, 7)) - 1) / 3) + 1}` : this.quarter();
+      const r = X.claim(partner, { quarter: q, activity: f["cact"] ?? "", day, amount: this.amount("camount"), proofs: (f["cref"] ?? "").trim() ? [{ kind: f["ckind"] ?? PT_PROOF_KINDS[0]!, ref: f["cref"] ?? "" }] : [] }, by);
+      if (this.said(r, "pt_ok_claimed")) for (const x of ["cact", "cday", "camount", "cref"]) f[x] = "";
+    }
+    else if (k === "capprove") this.said(X.decideClaim(v, true, who), "pt_ok_claim_approved");
+    else if (k === "creject") { if (this.said(X.decideClaim(v, false, who, f["creason"] ?? ""), "pt_ok_claim_rejected")) f["creason"] = ""; }
+    else if (k === "cpost") { const b = this.books(); this.said(b ? X.postClaim(v, b, who) : { ok: false, why: "pt_why_no_books" }, "pt_ok_posted"); }
+    else if (k === "cpay") this.said(X.payClaim(v, who, this.books()), "pt_ok_sent");
+    else if (k === "cconfirm") this.said(X.claimPaid(v, this.c.today, this.books()), "pt_ok_paid");
+    else if (k === "bpost" || k === "ppost") {
+      const r = X.writePost(k === "bpost" ? who : this.portalAs, { kind: (f["pkind2"] ?? PT_POST_KINDS[0]) as PtPostKind, text: f["ptext"] ?? "", audience: f["paud"] === "tier" ? "tier" : "all" });
+      if (this.said(r, k === "bpost" ? "pt_ok_post_shown" : "pt_ok_post_held")) f["ptext"] = "";
+    }
+    else if (k === "show") this.said(X.moderate(v, true, who), "pt_ok_post_shown");
+    else if (k === "remove") this.said(X.moderate(v, false, who, f["rr"] ?? PT_REMOVE_REASONS[0]!), "pt_ok_post_removed");
+    else if (k === "report") this.said(X.report(v, this.portalAs), "pt_ok_reported");
     else if (k === "pregister") {
       const p = X.person(this.portalAs || X.people.find((x) => x.state === "active")?.id || "");
       if (!p) { this.note = { ok: false, text: this.t("pt_why_not_in") }; return true; }

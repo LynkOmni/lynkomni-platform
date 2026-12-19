@@ -2,6 +2,17 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.213.0 (2026-12-18)
+LynkCRM catches up with its leader (catch-up 5 of 9): forecasts across currencies, an estimate from history, and the partner channel's leads, funds, community and exchange with partners' own CRMs are built, and Johnny passed 20 of 20 tasks.
+- Your rates (forecast page): the organisation's own rate for each currency from a day, with its source (central bank, bank, agreed or your books), set only by an owner or a manager. A deal in another currency joins the forecast at the rate on its day, rounded once; a written rate never changes and a later one takes over. Deals with no rate are still shown apart, never converted by guess.
+- Estimate from history: beside the submitted forecast, each stage's open amount times the share of closed deals in the last 24 months that reached it and were won, only for stages with at least 5 closed deals. Always labelled an estimate; the forecast and totals never change because of it.
+- Partner deals: the forecast split by partner beside direct deals, every row adding up to the same totals.
+- Leads for partners (new page): a lead goes to one partner at a time with a time to answer (2 days by default, at most 7). Accepted, it becomes that partner's registration, protected from that day; declined with a reason or unanswered, it comes back. Each partner's response times are shown.
+- Marketing funds (new page): a quarter's fund per partner in the programme's currency; partners claim with proof within 90 days of the activity, never above what is left; someone other than the claimant approves; the claim posts to LynkAcc once (new account 6380 Partner marketing funds, chart of accounts version 15) and counts as paid only on the payment partner's confirmation.
+- Partner community (new page): tips, questions and news; partners' posts wait until an owner or manager shows them, posts with an email address or phone number are refused, anyone can report a post, and removing one needs a reason. Posts can be for every partner or a tier and up.
+- Partners with their own CRM send registrations through the LynkCRM API with their own reference and read updates back; sending the same reference and content again is the same registration.
+- Johnny's CRM-11 to CRM-14 (ts/test/johnny_crm_more.test.ts) pass with every figure worked by hand. LynkCRM has its 20 tasks; the territory map comes with the location core in section 7B, so its leader entry stays building.
+
 ## v0.212.0 (2026-12-18)
 LynkSurvey catches up with its leader (catch-up 4 of 9): text analysis, key drivers and action plans are built, and Johnny passed 20 of 20 tasks.
 - Attributes: a survey can ask up to 12 extra ratings (for example speed, staff, price) from 1 to 5 beside its main score. Their questions are written in every language before the survey goes live, and they are never required.

@@ -56,6 +56,11 @@ def problems(r):
         if w not in r["rule"]:
             out.append(f"the rule says: {w}")
 
+    if "staff" in r["rates"]["set"] or not r["rates"]["sources"] or r["predict"]["min_history"] < 5 or r["predict"]["label"] != "estimate":
+        out.append("rates are set by an owner or manager with a source; an estimate needs at least 5 closed deals and is labelled an estimate")
+    for w in ("the organisation's own rate", "never converted by guess", "keeps the rate each line used", "always labelled an estimate", "add up to the same totals"):
+        if w not in r["rule"]:
+            out.append(f"the rule says: {w}")
     def floats(x):
         return isinstance(x, float) or (isinstance(x, dict) and any(floats(v) for v in x.values())) or (isinstance(x, list) and any(floats(v) for v in x))
     if floats(r):
