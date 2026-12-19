@@ -2,6 +2,18 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.214.0 (2026-12-19)
+LynkInv catches up with its leader (catch-up 6 of 9): joining by work email or the company's own sign-in, paying automatically, pay links, remittance advice, certificates, delivery into the customer's own accounts portal, the business's look and card surcharges are built, and Johnny passed 20 tasks.
+- Joining and sign-in (new page): the business sets the work email domains of each customer company; a person with such an email asks to join and comes in as a viewer once a buyer admin of that company or the business says yes (requests end after 14 days). A company with its own sign-in lets in only the people its directory confirms, again as viewers.
+- Paying automatically: a buyer who may pay sets a standing instruction with a cap, held by the licensed provider. The company is told three days before each due day; on the day, each invoice under the cap is sent to the provider once and counts as paid only when the provider confirms. Disputed invoices are left alone, and one above the cap is never collected (the company is told). It runs as the registered automation standing-collection.
+- Pay links: a link for one invoice that ends after its days (14 by default, at most 60). Only a fingerprint of the link is kept, the page shows nothing else of the customer, and the open amount is never paid twice.
+- Remittance advice: the buyer sends a CSV of invoice, paid, deducted and reason. Every row is checked, a deduction opens a dispute with its reason, and the business records the payment exactly as the advice says. Nothing moves money by itself.
+- Certificates: tax exemption and resale certificates (PDF or picture, checked by their bytes) count once the business accepts them, and the company is told once, 30 days before one ends. LynkInv never changes a tax by itself because of one.
+- Delivery: invoices go each customer's way, including into their own accounts portal or an e-invoice network through its connector. Only the network writes accepted, confirmed or failed; a failed one goes by email instead.
+- The business's look: the portal and pay link pages show the business's name and colours in light and dark, never on the pay step.
+- Card surcharges stay off until a country's rule is confirmed; then never above the business's own card cost or 4%, shown before paying, rounded once and posted once to LynkAcc (clearing to other income) when the provider confirms. Card payments can carry the invoice's line data, worked the same way as the invoice.
+- Johnny's INV-02 to INV-14 (ts/test/johnny_inv_more.test.ts) pass with every figure worked by hand. Government e-invoices stay task INV-01B in step 11, so LynkInv's leader entry stays building.
+
 ## v0.213.0 (2026-12-18)
 LynkCRM catches up with its leader (catch-up 5 of 9): forecasts across currencies, an estimate from history, and the partner channel's leads, funds, community and exchange with partners' own CRMs are built, and Johnny passed 20 of 20 tasks.
 - Your rates (forecast page): the organisation's own rate for each currency from a day, with its source (central bank, bank, agreed or your books), set only by an owner or a manager. A deal in another currency joins the forecast at the rate on its day, rounded once; a written rate never changes and a later one takes over. Deals with no rate are still shown apart, never converted by guess.

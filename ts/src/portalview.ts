@@ -132,7 +132,7 @@ export class PaView {
       ${this.section("pa_links", (links.length ? this.table(["pt_col_no", "pa_col_ends", "pa_col_state", "pt_col_action"], links) : this.none()) + makeLink + holder, "pa_links_rule")}
       ${this.section("pa_autopay", (aps.length ? this.table(["pa_col_company", "pt_col_way", "pa_col_cap", "pa_col_since", "pa_col_state"], aps, [2]) : this.none()) + `<div class="acl-acts">${this.btn("aprun", "pa_run_autopay")}</div>` + (notes.length ? this.table(["pt_col_day", "pa_col_company", "pt_col_what"], notes) : ""), "pa_autopay_rule")}
       ${this.section("pa_remittances", remits.length ? this.table(["pa_col_company", "pt_col_day", "pt_col_ref", "pt_col_rows", "pt_col_amount", "pt_col_action"], remits, [4]) : this.none(), "pa_remittances_rule")}
-      ${this.section("pa_certificates", (certs.length ? this.table(["pa_col_company", "pt_col_kind", "pt_col_number", "pt_col_until", "pt_col_action"], certs) : this.none()) + certWhy, "pa_certificates_rule")}
+      ${this.section("pa_certificates", (certs.length ? this.table(["pa_col_company", "pt_col_kind", "pt_col_no", "pt_col_until", "pt_col_action"], certs) : this.none()) + certWhy, "pa_certificates_rule")}
       ${this.section("pa_delivery", (dels.length ? this.table(["pt_col_no", "pa_col_company", "pa_col_channel", "pa_col_state", "pt_col_action"], dels) : this.none()) + setDel, "pa_delivery_rule")}
       ${this.section("pa_surcharge", sur, "pa_surcharge_rule")}
       ${this.section("pa_card_lines", cardPick + (card.length ? this.table(["pa_col_line", "pa_col_text", "pa_col_qty", "pa_col_unit", "pa_col_tax", "pt_col_total"], card, [2, 3, 4, 5]) : this.none()), "pa_card_lines_rule")}`;

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "310d5fa26b96da3d21acc36945522f6b65ba1fda53e589b8da5a8156eda93848",
+ "source_sha256": "aad3c409f59d4d89415765ee01e19e9e6f2c427e82d6290efb00390002642caf",
  "texts": {
   "pt_accept": "Yamukela",
   "pt_age_current": "Isikhathi asikafiki",
@@ -154,6 +154,7 @@
   "pt_why_fill": "Gcwalisa yonke indawo.",
   "pt_why_held": "Umhlinzeki akakawuqinisekisi umyalo. Zama futhi.",
   "pt_why_link": "Lesi sixhumanisi sokukhokha siphelelwe yisikhathi noma asilungile. Cela ibhizinisi esinye.",
+  "pt_why_link_days": "Isixhumanisi sokukhokha sihlala izinsuku ezisuka ku-1 kuya ku-60.",
   "pt_why_more_than_open": "Lokhu kungaphezu kwalokho okusavulekile ku-invoyisi.",
   "pt_why_no_sign_in": "Le nkampani ayikabi nakho ukungena kwayo.",
   "pt_why_not_confirmed": "Ukungena kwenkampani uqobo akuyiqinisekisanga le akhawunti.",

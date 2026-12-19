@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "310d5fa26b96da3d21acc36945522f6b65ba1fda53e589b8da5a8156eda93848",
+ "source_sha256": "aad3c409f59d4d89415765ee01e19e9e6f2c427e82d6290efb00390002642caf",
  "texts": {
   "pt_accept": "Elfogadás",
   "pt_age_current": "Még nem esedékes",
@@ -154,6 +154,7 @@
   "pt_why_fill": "Töltsön ki minden mezőt.",
   "pt_why_held": "A szolgáltató még nem erősítette meg a megbízást. Próbálja újra.",
   "pt_why_link": "Ez a fizetési link lejárt vagy nem jó. Kérjen újat a vállalkozástól.",
+  "pt_why_link_days": "A fizetési link 1 és 60 nap között érvényes.",
   "pt_why_more_than_open": "Ez több, mint ami a számlán nyitott.",
   "pt_why_no_sign_in": "Ennek a cégnek még nincs saját bejelentkezése.",
   "pt_why_not_confirmed": "A cég saját bejelentkezése nem erősítette meg ezt a fiókot.",

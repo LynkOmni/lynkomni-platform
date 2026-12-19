@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "310d5fa26b96da3d21acc36945522f6b65ba1fda53e589b8da5a8156eda93848",
+ "source_sha256": "aad3c409f59d4d89415765ee01e19e9e6f2c427e82d6290efb00390002642caf",
  "texts": {
   "pt_accept": "Terima",
   "pt_age_current": "Belum jatuh tempo",
@@ -154,6 +154,7 @@
   "pt_why_fill": "Isi setiap kolom.",
   "pt_why_held": "Penyedia belum mengonfirmasi perintahnya. Coba lagi.",
   "pt_why_link": "Tautan bayar ini sudah berakhir atau tidak benar. Minta yang baru kepada bisnis.",
+  "pt_why_link_days": "Tautan bayar berlaku 1 sampai 60 hari.",
   "pt_why_more_than_open": "Ini melebihi sisa yang terbuka pada faktur.",
   "pt_why_no_sign_in": "Perusahaan ini belum punya login sendiri.",
   "pt_why_not_confirmed": "Login milik perusahaan tidak mengonfirmasi akun ini.",

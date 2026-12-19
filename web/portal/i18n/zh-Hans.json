@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "310d5fa26b96da3d21acc36945522f6b65ba1fda53e589b8da5a8156eda93848",
+ "source_sha256": "aad3c409f59d4d89415765ee01e19e9e6f2c427e82d6290efb00390002642caf",
  "texts": {
   "pt_accept": "接受",
   "pt_age_current": "尚未到期",
@@ -154,6 +154,7 @@
   "pt_why_fill": "请填写每个字段。",
   "pt_why_held": "服务商尚未确认该指令。请重试。",
   "pt_why_link": "此付款链接已过期或不正确。请向企业索取新的。",
+  "pt_why_link_days": "付款链接的有效期为 1 到 60 天。",
   "pt_why_more_than_open": "这超过了发票上未结的金额。",
   "pt_why_no_sign_in": "该公司还没有自有登录。",
   "pt_why_not_confirmed": "公司的自有登录未确认此账户。",

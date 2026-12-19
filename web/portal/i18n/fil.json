@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "310d5fa26b96da3d21acc36945522f6b65ba1fda53e589b8da5a8156eda93848",
+ "source_sha256": "aad3c409f59d4d89415765ee01e19e9e6f2c427e82d6290efb00390002642caf",
  "texts": {
   "pt_accept": "Tanggapin",
   "pt_age_current": "Hindi pa takdang araw",
@@ -154,6 +154,7 @@
   "pt_why_fill": "Punan ang bawat field.",
   "pt_why_held": "Hindi pa kinukumpirma ng provider ang utos. Subukan ulit.",
   "pt_why_link": "Natapos na o mali ang link sa pagbabayad na ito. Humingi ng bago sa negosyo.",
+  "pt_why_link_days": "Ang link sa pagbabayad ay tumatagal ng 1 hanggang 60 araw.",
   "pt_why_more_than_open": "Mas malaki ito kaysa sa bukas pa sa invoice.",
   "pt_why_no_sign_in": "Wala pang sariling sign-in ang kumpanyang ito.",
   "pt_why_not_confirmed": "Hindi kinumpirma ng sariling sign-in ng kumpanya ang account na ito.",

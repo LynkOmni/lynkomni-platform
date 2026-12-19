@@ -331,7 +331,7 @@ export class LivePortal {
       const open = this.inv.invoices.filter((i) => i.customer === a.customer && i.kind === "invoice" && i.no && IV_OPEN.includes(i.state) && i.currency === c.currency && !i.disputed && this.inv.open(i) > 0 && this.waiting(i.no) === 0);
       for (const i of open) {
         const amt = this.inv.open(i);
-        if (i.due === addDays(day, PORTAL.autopay.notice_days) && !this.notices.some((n) => n.kind === "autopay_soon" && n.ref === i.no)) { this.notices.push({ day, customer: a.customer, kind: amt > a.cap ? "autopay_over_cap" : "autopay_soon", ref: i.no!, amount: amt }); out.told += 1; }
+        if (i.due === portalAddDays(day, PORTAL.autopay.notice_days) && !this.notices.some((n) => n.kind === "autopay_soon" && n.ref === i.no)) { this.notices.push({ day, customer: a.customer, kind: amt > a.cap ? "autopay_over_cap" : "autopay_soon", ref: i.no!, amount: amt }); out.told += 1; }
         if (i.due! > day) continue;
         if (amt > a.cap) { if (!this.notices.some((n) => n.kind === "autopay_over_cap" && n.ref === i.no)) this.notices.push({ day, customer: a.customer, kind: "autopay_over_cap", ref: i.no!, amount: amt }); out.over += 1; continue; }
         const r = this.inv.receive({ customer: a.customer, currency: c.currency, amount: amt, way: a.way, ref: a.held, invoices: [i.no!] }, `autopay:${a.id}`);
@@ -349,7 +349,7 @@ export class LivePortal {
     if (!i || !i.no || i.kind !== "invoice" || !IV_OPEN.includes(i.state)) return { ok: false, why: "pt_why_state" };
     if (!Number.isInteger(days) || days < 1 || days > PORTAL.links.days_max) return { ok: false, why: "pt_why_link_days" };
     const k = key ?? Array.from(crypto.getRandomValues(new Uint8Array(PORTAL.links.token_bytes)), (b) => b.toString(16).padStart(2, "0")).join("");
-    this.links.push({ digest: ptDigest(k), no, until: addDays(this.today(), days), by, made: this.today(), stopped: false });
+    this.links.push({ digest: ptDigest(k), no, until: portalAddDays(this.today(), days), by, made: this.today(), stopped: false });
     return { ok: true, id: no, key: k };
   }
   private link(key: string): PtLink | null {
@@ -517,5 +517,5 @@ export function ptMinor(text: string, currency: string): number | null {
   const n = Number(w) * 10 ** d + Number((f + "0".repeat(d)).slice(0, d));
   return Number.isSafeInteger(n) ? n : null;
 }
-const addDays = (day: string, n: number): string => new Date(Date.parse(`${day}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+const portalAddDays = (day: string, n: number): string => new Date(Date.parse(`${day}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 const dayGap = (a: string, b: string): number => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 864e5);

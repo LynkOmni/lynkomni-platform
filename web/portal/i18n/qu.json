@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "310d5fa26b96da3d21acc36945522f6b65ba1fda53e589b8da5a8156eda93848",
+ "source_sha256": "aad3c409f59d4d89415765ee01e19e9e6f2c427e82d6290efb00390002642caf",
  "texts": {
   "pt_accept": "Chaskiy",
   "pt_age_current": "Manaraq p'unchawnin chayamun",
@@ -154,6 +154,7 @@
   "pt_why_fill": "Sapa k'itita hunt'achiy.",
   "pt_why_held": "Proveedor manaraq kamachiyta takyachinchu. Hukmanta kallpachakuy.",
   "pt_why_link": "Kay paganapaq t'inkiqa tukukunña otaq mana allinchu. Empresata hukta mañakuy.",
+  "pt_why_link_days": "Paganapaq t'inkiqa 1 manta 60 p'unchawkama allin.",
   "pt_why_more_than_open": "Kayqa facturapi kicharisqa kaqmanta aswanmi.",
   "pt_why_no_sign_in": "Kay empresaqa manaraq kikin haykunayuqchu.",
   "pt_why_not_confirmed": "Empresapa kikin haykunanqa manan kay cuentata takyachirqanchu.",

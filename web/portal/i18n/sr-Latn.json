@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "310d5fa26b96da3d21acc36945522f6b65ba1fda53e589b8da5a8156eda93848",
+ "source_sha256": "aad3c409f59d4d89415765ee01e19e9e6f2c427e82d6290efb00390002642caf",
  "texts": {
   "pt_accept": "Prihvati",
   "pt_age_current": "Još nije dospelo",
@@ -154,6 +154,7 @@
   "pt_why_fill": "Popunite svako polje.",
   "pt_why_held": "Pružalac još nije potvrdio nalog. Pokušajte ponovo.",
   "pt_why_link": "Ova veza za plaćanje je istekla ili nije tačna. Zatražite novu od firme.",
+  "pt_why_link_days": "Veza za plaćanje važi od 1 do 60 dana.",
   "pt_why_more_than_open": "To je više nego što je otvoreno na fakturi.",
   "pt_why_no_sign_in": "Ova firma još nema sopstvenu prijavu.",
   "pt_why_not_confirmed": "Sopstvena prijava firme nije potvrdila ovaj nalog.",

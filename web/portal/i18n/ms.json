@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "310d5fa26b96da3d21acc36945522f6b65ba1fda53e589b8da5a8156eda93848",
+ "source_sha256": "aad3c409f59d4d89415765ee01e19e9e6f2c427e82d6290efb00390002642caf",
  "texts": {
   "pt_accept": "Terima",
   "pt_age_current": "Belum sampai tempoh",
@@ -154,6 +154,7 @@
   "pt_why_fill": "Isi setiap ruangan.",
   "pt_why_held": "Penyedia belum mengesahkan arahan itu. Cuba lagi.",
   "pt_why_link": "Pautan bayar ini telah tamat atau tidak betul. Minta yang baharu daripada perniagaan.",
+  "pt_why_link_days": "Pautan bayar sah antara 1 hingga 60 hari.",
   "pt_why_more_than_open": "Ini melebihi baki terbuka pada invois.",
   "pt_why_no_sign_in": "Syarikat ini belum mempunyai log masuk sendiri.",
   "pt_why_not_confirmed": "Log masuk syarikat sendiri tidak mengesahkan akaun ini.",

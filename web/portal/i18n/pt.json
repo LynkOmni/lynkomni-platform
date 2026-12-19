@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "310d5fa26b96da3d21acc36945522f6b65ba1fda53e589b8da5a8156eda93848",
+ "source_sha256": "aad3c409f59d4d89415765ee01e19e9e6f2c427e82d6290efb00390002642caf",
  "texts": {
   "pt_accept": "Aceitar",
   "pt_age_current": "Ainda não vencido",
@@ -154,6 +154,7 @@
   "pt_why_fill": "Preencha todos os campos.",
   "pt_why_held": "O prestador ainda não confirmou a ordem. Tente de novo.",
   "pt_why_link": "Este link de pagamento terminou ou não está certo. Peça um novo à empresa.",
+  "pt_why_link_days": "Um link de pagamento dura de 1 a 60 dias.",
   "pt_why_more_than_open": "É mais do que está em aberto na fatura.",
   "pt_why_no_sign_in": "Esta empresa ainda não tem um início de sessão próprio.",
   "pt_why_not_confirmed": "O início de sessão próprio da empresa não confirmou esta conta.",

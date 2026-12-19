@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "310d5fa26b96da3d21acc36945522f6b65ba1fda53e589b8da5a8156eda93848",
+ "source_sha256": "aad3c409f59d4d89415765ee01e19e9e6f2c427e82d6290efb00390002642caf",
  "texts": {
   "pt_accept": "Chấp nhận",
   "pt_age_current": "Chưa đến hạn",
@@ -154,6 +154,7 @@
   "pt_why_fill": "Điền mọi ô.",
   "pt_why_held": "Nhà cung cấp chưa xác nhận lệnh. Hãy thử lại.",
   "pt_why_link": "Đường dẫn thanh toán này đã hết hạn hoặc không đúng. Hãy xin doanh nghiệp một đường dẫn khác.",
+  "pt_why_link_days": "Đường dẫn thanh toán có hiệu lực từ 1 đến 60 ngày.",
   "pt_why_more_than_open": "Số này lớn hơn phần còn mở trên hóa đơn.",
   "pt_why_no_sign_in": "Công ty này chưa thiết lập đăng nhập riêng.",
   "pt_why_not_confirmed": "Đăng nhập riêng của công ty không xác nhận tài khoản này.",

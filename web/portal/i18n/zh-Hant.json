@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "310d5fa26b96da3d21acc36945522f6b65ba1fda53e589b8da5a8156eda93848",
+ "source_sha256": "aad3c409f59d4d89415765ee01e19e9e6f2c427e82d6290efb00390002642caf",
  "texts": {
   "pt_accept": "接受",
   "pt_age_current": "尚未到期",
@@ -154,6 +154,7 @@
   "pt_why_fill": "請填寫每個欄位。",
   "pt_why_held": "服務商尚未確認該指示。請重試。",
   "pt_why_link": "此付款連結已過期或不正確。請向企業索取新的。",
+  "pt_why_link_days": "付款連結的有效期為 1 到 60 天。",
   "pt_why_more_than_open": "這超過了發票上未結的金額。",
   "pt_why_no_sign_in": "該公司還沒有自有登入。",
   "pt_why_not_confirmed": "公司的自有登入未確認此帳戶。",

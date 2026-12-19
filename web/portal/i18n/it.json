@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "310d5fa26b96da3d21acc36945522f6b65ba1fda53e589b8da5a8156eda93848",
+ "source_sha256": "aad3c409f59d4d89415765ee01e19e9e6f2c427e82d6290efb00390002642caf",
  "texts": {
   "pt_accept": "Accetta",
   "pt_age_current": "Non ancora scaduto",
@@ -154,6 +154,7 @@
   "pt_why_fill": "Compila ogni campo.",
   "pt_why_held": "Il fornitore non ha ancora confermato l'ordine. Riprovate.",
   "pt_why_link": "Questo link di pagamento è scaduto o non è corretto. Chiedetene uno nuovo all'azienda.",
+  "pt_why_link_days": "Un link di pagamento dura da 1 a 60 giorni.",
   "pt_why_more_than_open": "È più di quanto resta aperto sulla fattura.",
   "pt_why_no_sign_in": "Questa azienda non ha ancora un proprio accesso.",
   "pt_why_not_confirmed": "L'accesso proprio dell'azienda non ha confermato questo account.",

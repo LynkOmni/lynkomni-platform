@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "310d5fa26b96da3d21acc36945522f6b65ba1fda53e589b8da5a8156eda93848",
+ "source_sha256": "aad3c409f59d4d89415765ee01e19e9e6f2c427e82d6290efb00390002642caf",
  "texts": {
   "pt_accept": "Talia",
   "pt_age_current": "E leʻi oʻo i le aso",
@@ -154,6 +154,7 @@
   "pt_why_fill": "Faʻatumu avanoa uma.",
   "pt_why_held": "E leʻi faamaonia e le kamupani le poloaiga. Toe taumafai.",
   "pt_why_link": "Ua uma pe le saʻo lenei fesoʻotaʻiga e totogi ai. Talosaga i le pisinisi mo se isi.",
+  "pt_why_link_days": "E tumau se fesoʻotaʻiga e totogi ai mai le 1 i le 60 aso.",
   "pt_why_more_than_open": "E sili atu lenei nai lo le mea o loʻo matala i le pili.",
   "pt_why_no_sign_in": "E leʻi iai se ulufale a lenei kamupani.",
   "pt_why_not_confirmed": "E leʻi faamaonia e le ulufale a le kamupani lenei teugatupe.",

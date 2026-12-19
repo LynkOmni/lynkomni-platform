@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "310d5fa26b96da3d21acc36945522f6b65ba1fda53e589b8da5a8156eda93848",
+ "source_sha256": "aad3c409f59d4d89415765ee01e19e9e6f2c427e82d6290efb00390002642caf",
  "texts": {
   "pt_accept": "Acceptera",
   "pt_age_current": "Inte förfallet än",
@@ -154,6 +154,7 @@
   "pt_why_fill": "Fyll i alla fält.",
   "pt_why_held": "Leverantören har inte bekräftat ordern än. Försök igen.",
   "pt_why_link": "Den här betallänken har gått ut eller stämmer inte. Be företaget om en ny.",
+  "pt_why_link_days": "En betallänk gäller 1 till 60 dagar.",
   "pt_why_more_than_open": "Det är mer än vad som är öppet på fakturan.",
   "pt_why_no_sign_in": "Det här företaget har ingen egen inloggning ännu.",
   "pt_why_not_confirmed": "Företagets egen inloggning bekräftade inte det här kontot.",

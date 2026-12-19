@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "310d5fa26b96da3d21acc36945522f6b65ba1fda53e589b8da5a8156eda93848",
+ "source_sha256": "aad3c409f59d4d89415765ee01e19e9e6f2c427e82d6290efb00390002642caf",
  "texts": {
   "pt_accept": "Prihvati",
   "pt_age_current": "Još nije dospjelo",
@@ -154,6 +154,7 @@
   "pt_why_fill": "Ispunite svako polje.",
   "pt_why_held": "Pružatelj još nije potvrdio nalog. Pokušajte ponovno.",
   "pt_why_link": "Ova poveznica za plaćanje je istekla ili nije točna. Zatražite novu od tvrtke.",
+  "pt_why_link_days": "Poveznica za plaćanje vrijedi od 1 do 60 dana.",
   "pt_why_more_than_open": "To je više nego što je otvoreno na računu.",
   "pt_why_no_sign_in": "Ova tvrtka još nema vlastitu prijavu.",
   "pt_why_not_confirmed": "Vlastita prijava tvrtke nije potvrdila ovaj račun.",

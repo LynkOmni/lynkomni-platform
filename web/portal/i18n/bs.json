@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "310d5fa26b96da3d21acc36945522f6b65ba1fda53e589b8da5a8156eda93848",
+ "source_sha256": "aad3c409f59d4d89415765ee01e19e9e6f2c427e82d6290efb00390002642caf",
  "texts": {
   "pt_accept": "Prihvati",
   "pt_age_current": "Još nije dospjelo",
@@ -154,6 +154,7 @@
   "pt_why_fill": "Popunite svako polje.",
   "pt_why_held": "Pružalac još nije potvrdio nalog. Pokušajte ponovo.",
   "pt_why_link": "Ovaj link za plaćanje je istekao ili nije tačan. Zatražite novi od firme.",
+  "pt_why_link_days": "Link za plaćanje važi od 1 do 60 dana.",
   "pt_why_more_than_open": "To je više nego što je otvoreno na fakturi.",
   "pt_why_no_sign_in": "Ova firma još nema vlastitu prijavu.",
   "pt_why_not_confirmed": "Vlastita prijava firme nije potvrdila ovaj račun.",

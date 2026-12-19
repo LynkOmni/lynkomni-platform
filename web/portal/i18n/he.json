@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "310d5fa26b96da3d21acc36945522f6b65ba1fda53e589b8da5a8156eda93848",
+ "source_sha256": "aad3c409f59d4d89415765ee01e19e9e6f2c427e82d6290efb00390002642caf",
  "texts": {
   "pt_accept": "אישור",
   "pt_age_current": "טרם הגיע מועדו",
@@ -154,6 +154,7 @@
   "pt_why_fill": "מלא כל שדה.",
   "pt_why_held": "הספק עדיין לא אישר את ההוראה. נסו שוב.",
   "pt_why_link": "קישור התשלום הזה פג או שאינו נכון. בקשו מהעסק קישור אחר.",
+  "pt_why_link_days": "קישור תשלום תקף מ־1 עד 60 ימים.",
   "pt_why_more_than_open": "זה יותר ממה שנשאר פתוח בחשבונית.",
   "pt_why_no_sign_in": "לחברה הזו עדיין אין כניסה משלה.",
   "pt_why_not_confirmed": "הכניסה של החברה עצמה לא אישרה את החשבון הזה.",

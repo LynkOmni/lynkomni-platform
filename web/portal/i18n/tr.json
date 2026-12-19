@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "310d5fa26b96da3d21acc36945522f6b65ba1fda53e589b8da5a8156eda93848",
+ "source_sha256": "aad3c409f59d4d89415765ee01e19e9e6f2c427e82d6290efb00390002642caf",
  "texts": {
   "pt_accept": "Kabul et",
   "pt_age_current": "Vadesi gelmedi",
@@ -154,6 +154,7 @@
   "pt_why_fill": "Her alanı doldurun.",
   "pt_why_held": "Sağlayıcı talimatı henüz onaylamadı. Yeniden deneyin.",
   "pt_why_link": "Bu ödeme bağlantısının süresi doldu ya da doğru değil. İşletmeden yenisini isteyin.",
+  "pt_why_link_days": "Bir ödeme bağlantısı 1 ile 60 gün arasında geçerlidir.",
   "pt_why_more_than_open": "Bu, faturada açık olandan fazla.",
   "pt_why_no_sign_in": "Bu şirketin henüz kendi oturum açması kurulmadı.",
   "pt_why_not_confirmed": "Şirketin kendi oturum açması bu hesabı onaylamadı.",

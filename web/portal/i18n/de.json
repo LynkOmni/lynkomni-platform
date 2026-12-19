@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "310d5fa26b96da3d21acc36945522f6b65ba1fda53e589b8da5a8156eda93848",
+ "source_sha256": "aad3c409f59d4d89415765ee01e19e9e6f2c427e82d6290efb00390002642caf",
  "texts": {
   "pt_accept": "Annehmen",
   "pt_age_current": "Noch nicht fällig",
@@ -154,6 +154,7 @@
   "pt_why_fill": "Füllen Sie jedes Feld aus.",
   "pt_why_held": "Der Anbieter hat den Auftrag noch nicht bestätigt. Versuchen Sie es erneut.",
   "pt_why_link": "Dieser Zahlungslink ist abgelaufen oder nicht richtig. Bitten Sie das Unternehmen um einen neuen.",
+  "pt_why_link_days": "Ein Zahlungslink gilt 1 bis 60 Tage.",
   "pt_why_more_than_open": "Das ist mehr, als auf der Rechnung offen ist.",
   "pt_why_no_sign_in": "Dieses Unternehmen hat noch keine eigene Anmeldung eingerichtet.",
   "pt_why_not_confirmed": "Die eigene Anmeldung des Unternehmens hat dieses Konto nicht bestätigt.",

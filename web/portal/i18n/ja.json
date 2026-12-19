@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "310d5fa26b96da3d21acc36945522f6b65ba1fda53e589b8da5a8156eda93848",
+ "source_sha256": "aad3c409f59d4d89415765ee01e19e9e6f2c427e82d6290efb00390002642caf",
  "texts": {
   "pt_accept": "承諾する",
   "pt_age_current": "期限前",
@@ -154,6 +154,7 @@
   "pt_why_fill": "すべての項目を入力してください。",
   "pt_why_held": "事業者がまだ指示を確認していません。もう一度お試しください。",
   "pt_why_link": "この支払いリンクは期限切れか正しくありません。事業者に別のリンクを依頼してください。",
+  "pt_why_link_days": "支払いリンクの有効期間は1日から60日です。",
   "pt_why_more_than_open": "請求書の未払い残高を超えています。",
   "pt_why_no_sign_in": "この会社にはまだ独自のサインインがありません。",
   "pt_why_not_confirmed": "会社独自のサインインがこのアカウントを確認しませんでした。",
