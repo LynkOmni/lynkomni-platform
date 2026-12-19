@@ -6,9 +6,16 @@
  *  in the five words (sent until the provider confirms). Words live in web/portal (prefix pt_; the state words st_ are the shell's); acts are `${prefix}...`. */
 import type { PtView } from "./portallive.js";
 import { PORTAL } from "./portal.generated.js";
+import { palette, paletteVars } from "./branding.js";
+import type { Mode } from "./branding.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface PtLook { t: Tf; money: (minor: number, currency: string) => string; icon: (id: string) => string; prefix: string; role: string }
+export interface PtLook { t: Tf; money: (minor: number, currency: string) => string; icon: (id: string) => string; prefix: string; role: string; look?: { name: string; colour: string | null } | null; mode?: Mode }
+/** The business's palette for its own page (catalog/branding.v1.json themed place customer_portal or pay_link_page); never the pay step. */
+const ptVars = (L: PtLook): string => (L.look?.colour ? paletteVars(palette(L.look.colour), L.mode ?? "light") : "");
+/** A certificate's state in the words the page already has. */
+export const PT_CE: Record<string, string> = { waiting: "pt_ra_waiting", accepted: "pt_q_accepted", turned_down: "pt_q_rejected" };
+const ptPct = (bp: number): string => `${Math.floor(bp / 100)}${bp % 100 ? `.${String(bp % 100).padStart(2, "0").replace(/0$/, "")}` : ""}%`;
 const ptEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const PT_STATE: Record<string, string> = { sent: "sent", confirmed: "confirmed", failed: "failed" };
 
@@ -51,10 +58,38 @@ export function ptBuyerHtml(views: readonly PtView[], current: string, L: PtLook
   const orders = v.orders.map((o) => [`<strong>${ptEsc(o.no)}</strong>`, ptEsc(o.day), ptEsc(t(`pt_o_${o.state}`)), ptEsc(v.deliveries.filter((d) => d.order === o.no).map((d) => `${d.no} (${d.day})`).join(", ") || t("pt_not_yet"))]);
   const pays = v.payments.map((x) => [ptEsc(x.day), m(x.amount), ptEsc(t(`pt_way_${x.way}`)), `<strong>${ptEsc(t(`st_${PT_STATE[x.state] ?? "sent"}`))}</strong>`, ptEsc(x.covers.join(", "))]);
   const reqs = v.requests.map((r) => [ptEsc(r.inv), ptEsc(t(`pt_req_${r.kind}`)), ptEsc(r.kind === "dispute" ? t(`pt_reason_${r.reason}`) : t("pt_parts", { n: r.count })), `<strong>${ptEsc(t(`pt_rq_${r.state}`))}</strong>${r.answer ? `<br><span class="note">${ptEsc(r.answer)}</span>` : ""}`]);
-  return `<div class="of-col"><h2>${ptEsc(v.name)}</h2>${chooser}${sum}
-    ${section("pt_invoices", (invRows.length ? table(["pt_col_no", "pt_col_total", "pt_col_open", "pt_col_state", "pt_col_action"], invRows, [1, 2]) : none) + payAll + payForm + disputeForm, "pt_invoices_rule")}
+  const ap = v.autopay;
+  const autopay = ap ? `<p>${ptEsc(t("pt_autopay_on", { way: t(`pt_way_${ap.way}`), cap: L.money(ap.cap, v.currency) }))}</p>${canPay ? `<div class="acl-acts">${btn(`apstop:${ap.id}`, "pt_autopay_stop")}</div>` : ""}`
+    : canPay ? `<div class="acl-form"><label class="of-field" for="ptApWay"><span>${ptEsc(t("pt_f_way"))}</span><select id="ptApWay" data-in="${ptEsc(p)}f:apway">${(PORTAL.autopay.ways as readonly string[]).map((w) => `<option value="${w}"${(f["apway"] ?? "card") === w ? " selected" : ""}>${ptEsc(t(`pt_way_${w}`))}</option>`).join("")}</select></label><label class="of-field" for="ptApCap"><span>${ptEsc(t("pt_f_cap"))}</span><input id="ptApCap" data-in="${ptEsc(p)}f:apcap" inputmode="decimal" autocomplete="off" value="${ptEsc(f["apcap"] ?? "")}" placeholder="${ptEsc(t("pt_eg", { x: "3000.00" }))}"></label></div><div class="acl-acts">${btn("apset", "pt_autopay", "primary")}</div>` : `<p class="note">${ptEsc(t("pt_autopay_off"))}</p>`;
+  const notices = v.notices.map((n) => [ptEsc(n.day), ptEsc(t(`pt_n_${n.kind}`, { no: n.ref, amount: L.money(n.amount, v.currency) }))]);
+  const remits = v.remittances.map((r) => [ptEsc(r.day), `<bdi>${ptEsc(r.ref)}</bdi>`, ptEsc(String(r.rows)), m(r.paid), ptEsc(t(`pt_ra_${r.state}`))]);
+  const certs = v.certificates.map((c) => [ptEsc(t(`pt_cert_${c.kind}`)), `<bdi>${ptEsc(c.number)}</bdi>`, ptEsc(c.until), `<strong>${ptEsc(t(PT_CE[c.state] ?? "pt_ra_waiting"))}</strong>${c.answer ? `<br><span class="note">${ptEsc(c.answer)}</span>` : ""}`]);
+  const look = L.look?.name ? `<p class="pt-from">${ptEsc(t("pt_from_business", { name: L.look.name }))}</p>` : "";
+  const sur = v.surcharge_bp ? `<p class="note">${ptEsc(t("pt_surcharge_note", { pct: ptPct(v.surcharge_bp) }))}</p>` : "";
+  const paySection = payForm || payAll ? `<section class="pt-pay of-form"><h2>${ptEsc(t("pt_pay_this"))}</h2>${payAll}${payForm}${sur}</section>` : "";
+  return `<div class="of-col"><div class="of-col pt-look${L.look?.colour ? " bd-branded" : ""}"${ptVars(L) ? ` style="${ptVars(L)}"` : ""}>${look}<h2>${ptEsc(v.name)}</h2>${chooser}${sum}
+    ${section("pt_invoices", (invRows.length ? table(["pt_col_no", "pt_col_total", "pt_col_open", "pt_col_state", "pt_col_action"], invRows, [1, 2]) : none) + disputeForm, "pt_invoices_rule")}
     ${v.quotes.length ? section("pt_quotes", table(["pt_col_no", "pt_col_net", "pt_col_state", "pt_col_action"], quotes, [1])) : ""}
     ${v.orders.length ? section("pt_orders", table(["pt_col_no", "pt_col_day", "pt_col_state", "pt_col_deliveries"], orders)) : ""}
     ${section("pt_payments", pays.length ? table(["pt_col_day", "pt_col_amount", "pt_col_way", "pt_col_state", "pt_col_covers"], pays, [1]) : none, "pt_payments_rule")}
-    ${v.requests.length ? section("pt_requests", table(["pt_col_no", "pt_col_kind", "pt_col_what", "pt_col_state"], reqs)) : ""}</div>`;
+    ${v.requests.length ? section("pt_requests", table(["pt_col_no", "pt_col_kind", "pt_col_what", "pt_col_state"], reqs)) : ""}
+    ${section("pt_autopay", autopay + (notices.length ? table(["pt_col_day", "pt_col_what"], notices) : ""), "pt_autopay_rule")}
+    ${section("pt_remittances", (remits.length ? table(["pt_col_day", "pt_col_ref", "pt_col_rows", "pt_col_amount", "pt_col_state"], remits, [3]) : none) + (canPay ? `<div class="acl-acts">${btn("remit", "pt_remit_send")}</div>` : ""), "pt_remittances_rule")}
+    ${section("su_certificates", (certs.length ? table(["pt_col_kind", "pt_col_no", "pt_col_until", "pt_col_state"], certs) : none) + (canDispute ? `<div class="acl-acts">${btn("cert", "pt_cert_send")}</div>` : ""), "pt_certificates_rule")}</div>
+    ${paySection}</div>`;
+}
+
+/** A pay link page: the business's name in its look, the one invoice, then the plain pay step (amount, way, the surcharge shown
+ *  first). Nothing else of the customer is ever on it. Acts: `${prefix}lpay`; inputs `${prefix}f:lamount` and `${prefix}f:lway`. */
+export function ptLinkHtml(v: { no: string; business: string; due: string; total: number; open: number; currency: string; surcharge_bp: number } | null, L: PtLook, f: Record<string, string> = {}): string {
+  const t = L.t, p = L.prefix;
+  if (!v) return `<div class="of-empty"><p>${ptEsc(t("pt_link_gone"))}</p><p class="note">${ptEsc(t("pt_link_gone_how"))}</p></div>`;
+  const m = (n: number): string => ptEsc(L.money(n, v.currency));
+  const ways = (PORTAL.ways as readonly string[]).map((w) => `<option value="${w}"${(f["lway"] ?? "card") === w ? " selected" : ""}>${ptEsc(t(`pt_way_${w}`))}</option>`).join("");
+  const name = v.business || L.look?.name || "";
+  const head = `<div class="of-col pt-look${L.look?.colour ? " bd-branded" : ""}"${ptVars(L) ? ` style="${ptVars(L)}"` : ""}>${name ? `<p class="pt-from">${ptEsc(t("pt_from_business", { name }))}</p>` : ""}<h2>${ptEsc(t("pt_link_title", { no: v.no }))}</h2>
+    <div class="gl-tiles"><div class="gl-tile"><span class="note">${ptEsc(t("pt_col_total"))}</span><strong>${m(v.total)}</strong></div><div class="gl-tile"><span class="note">${ptEsc(t("pt_open"))}</span><strong>${m(v.open)}</strong></div><div class="gl-tile"><span class="note">${ptEsc(t("su_col_due"))}</span><strong>${ptEsc(v.due)}</strong></div></div></div>`;
+  const pay = v.open > 0 ? `<section class="pt-pay of-form"><h2>${ptEsc(t("pt_pay_this"))}</h2><div class="acl-form"><label class="of-field" for="ptLAmt"><span>${ptEsc(t("pt_f_amount"))}</span><input id="ptLAmt" data-in="${ptEsc(p)}f:lamount" inputmode="decimal" autocomplete="off" value="${ptEsc(f["lamount"] ?? "")}" placeholder="${ptEsc(t("pt_eg", { x: "100.00" }))}"></label><label class="of-field" for="ptLWay"><span>${ptEsc(t("pt_f_way"))}</span><select id="ptLWay" data-in="${ptEsc(p)}f:lway">${ways}</select></label></div>${v.surcharge_bp ? `<p class="note">${ptEsc(t("pt_surcharge_note", { pct: ptPct(v.surcharge_bp) }))}</p>` : ""}<p class="note">${ptEsc(t("pt_pay_rule"))}</p><div class="acl-acts"><button class="primary" data-act="${ptEsc(p)}lpay">${ptEsc(t("pt_pay_this"))}</button></div></section>`
+    : `<p class="note">${ptEsc(t("pt_paid"))}</p>`;
+  return `<div class="of-col">${head}${pay}</div>`;
 }

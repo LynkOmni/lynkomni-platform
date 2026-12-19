@@ -3610,6 +3610,176 @@
    "report": "ts/test/johnny_crm_more.test.ts; project doc claude/lynkomni-lynkcrm-tasks.md"
   },
   {
+   "id": "INV-02",
+   "title": "Joining by a work email domain",
+   "does": "Fabrikam's work domain is set; a person with an address on it asks to join, a buyer admin lets them in; another domain, a second request and a late decision are refused",
+   "products": [
+    "lynkinv"
+   ],
+   "passes": "The person joins as a viewer only after someone else says yes; only the domain is kept",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_inv_more.test.ts; project doc claude/lynkomni-lynkinv-tasks.md"
+  },
+  {
+   "id": "INV-03",
+   "title": "The company's own sign-in",
+   "does": "Fabrikam names its own sign-in; only people its directory confirms come in, as viewers, and only to Fabrikam",
+   "products": [
+    "lynkinv"
+   ],
+   "passes": "An unconfirmed account and another company are refused; the second sign-in is the same person",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_inv_more.test.ts; project doc claude/lynkomni-lynkinv-tasks.md"
+  },
+  {
+   "id": "INV-04",
+   "title": "Paying automatically",
+   "does": "A standing instruction with a 3,000.00 cap; three invoices due on one day, one disputed and one above the cap",
+   "products": [
+    "lynkinv"
+   ],
+   "passes": "Told three days before, only the invoice under the cap is sent on the due day, never twice, and paid only once the provider confirms",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_inv_more.test.ts; project doc claude/lynkomni-lynkinv-tasks.md"
+  },
+  {
+   "id": "INV-05",
+   "title": "Who may pay automatically",
+   "does": "Viewers, cash, a zero cap and an unconfirmed instruction are refused; a new instruction replaces the old; stopping it collects nothing",
+   "products": [
+    "lynkinv"
+   ],
+   "passes": "Each refusal has its reason and nothing is collected after a stop",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_inv_more.test.ts; project doc claude/lynkomni-lynkinv-tasks.md"
+  },
+  {
+   "id": "INV-06",
+   "title": "Pay links",
+   "does": "A pay link for one invoice paid in two parts, a link that ends and a stopped link",
+   "products": [
+    "lynkinv"
+   ],
+   "passes": "Only the key's digest is kept, nothing else of the customer shows, and the open amount is never paid twice",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_inv_more.test.ts; project doc claude/lynkomni-lynkinv-tasks.md"
+  },
+  {
+   "id": "INV-07",
+   "title": "Card surcharge",
+   "does": "A surcharge switched on only where the country's rule allows, at most the business's own card cost, and charged on a pay link payment",
+   "products": [
+    "lynkinv"
+   ],
+   "passes": "30.86 on 1,234.57 at 2.5% and 12.50 on 500.00, never on a bank transfer",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_inv_more.test.ts; project doc claude/lynkomni-lynkinv-tasks.md"
+  },
+  {
+   "id": "INV-08",
+   "title": "Remittance advice with a deduction",
+   "does": "A CSV advice paying three invoices with a deduction on one; a wrong file, wrong columns and three wrong rows",
+   "products": [
+    "lynkinv"
+   ],
+   "passes": "The deduction becomes a dispute, the payments follow the advice exactly and the open amounts match the hand-worked figures",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_inv_more.test.ts; project doc claude/lynkomni-lynkinv-tasks.md"
+  },
+  {
+   "id": "INV-09",
+   "title": "Certificates",
+   "does": "A tax exemption certificate checked by its bytes, accepted by the business, and warned 30 days before it ends",
+   "products": [
+    "lynkinv"
+   ],
+   "passes": "A program file, a past date and the buyer's own approval are refused; the warning is told once",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_inv_more.test.ts; project doc claude/lynkomni-lynkinv-tasks.md"
+  },
+  {
+   "id": "INV-10",
+   "title": "Delivery into the customer's own accounts portal",
+   "does": "Invoices delivered through the network, accepted then confirmed, and one failed that goes by email",
+   "products": [
+    "lynkinv"
+   ],
+   "passes": "Only the network moves a delivery forward, never backwards, and a failure falls back to email once",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_inv_more.test.ts; project doc claude/lynkomni-lynkinv-tasks.md"
+  },
+  {
+   "id": "INV-11",
+   "title": "Card line data",
+   "does": "An invoice of three lines at two tax rates sent as card line data",
+   "products": [
+    "lynkinv"
+   ],
+   "passes": "Each line is worked like the invoice and the lines add up to 356.16",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_inv_more.test.ts; project doc claude/lynkomni-lynkinv-tasks.md"
+  },
+  {
+   "id": "INV-12",
+   "title": "The business's look on the portal",
+   "does": "The portal page and the pay link page in the business's colours, with the pay step plain",
+   "products": [
+    "lynkinv"
+   ],
+   "passes": "Both modes of the palette travel with the page and none reach the pay step",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_inv_more.test.ts; project doc claude/lynkomni-lynkinv-tasks.md"
+  },
+  {
+   "id": "INV-13",
+   "title": "Joined with LynkAcc",
+   "does": "A surcharge on a card payment through a pay link with LynkAcc linked",
+   "products": [
+    "lynkinv",
+    "lynkacc"
+   ],
+   "passes": "10.00 posts once to clearing and other income after a second person, and confirming again changes nothing",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_inv_more.test.ts; project doc claude/lynkomni-lynkinv-tasks.md"
+  },
+  {
+   "id": "INV-14",
+   "title": "Everything logged",
+   "does": "Refused joins, sign-ins, remittances and instructions",
+   "products": [
+    "lynkinv"
+   ],
+   "passes": "Every refusal is in the log with what was tried",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_inv_more.test.ts; project doc claude/lynkomni-lynkinv-tasks.md"
+  },
+  {
    "id": "ACC-01",
    "title": "Support centres that serve each other",
    "does": "Facilities and IT send costs to each other and to two sales centres in a reciprocal cycle, simulated, run once and approved by a second person",

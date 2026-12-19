@@ -312,58 +312,51 @@
     {
      "id": "self_registration_sso",
      "leader": "Self-registration and company single sign-on",
-     "lynkomni": "Invitation only for now",
-     "built": false,
-     "where": "ERP-03B follow-up: section 7",
-     "build_in": "7"
+     "lynkomni": "People ask to join with a work email on a domain the business set, and join as viewers once a buyer admin or the business says yes; a company with its own sign-in lets in only the people its directory confirms",
+     "built": true,
+     "where": "ts/src/portallive.ts setDomains, askToJoin, decideJoin, setSignIn, signInWithCompany (v0.214.0)"
     },
     {
      "id": "autopay",
      "leader": "Auto-pay at a scheduled frequency",
-     "lynkomni": "Not built; a customer's capped standing instruction held by the licensed provider (automation rule) is the way",
-     "built": false,
-     "where": "step 9 with the payment engine",
-     "build_in": "7"
+     "lynkomni": "The customer's own capped standing instruction held by the licensed provider: told three days before, collected on the due day only under the cap, never twice, paid only on the provider's confirmation (automation standing-collection)",
+     "built": true,
+     "where": "portallive.ts setAutopay, stopAutopay, runAutopay"
     },
     {
      "id": "guest_pay_links",
      "leader": "Custom-branded guest payment pages and pay links in reminder emails",
-     "lynkomni": "LynkCheckout pay links exist; they are not yet joined to the portal and its branding",
-     "built": false,
-     "where": "step 9 with the payment engine",
-     "build_in": "7"
+     "lynkomni": "Pay links for one invoice, kept only as a digest, ending on their day, in the business's look with a plain pay step",
+     "built": true,
+     "where": "portallive.ts makeLink, linkView, payByLink, stopLink; portalbuyer.ts ptLinkHtml"
     },
     {
      "id": "remittance_upload",
      "leader": "Upload remittances, claims and tax exemption certificates; AI email remittance capture",
-     "lynkomni": "Not built",
-     "built": false,
-     "where": "step 11 with LynkFiles intake",
-     "build_in": "step 11"
+     "lynkomni": "Remittance advice files checked by their bytes and rows, deductions opened as disputes, payments recorded exactly as the advice says; tax exemption and resale certificates accepted by the business and warned before they end",
+     "built": true,
+     "where": "portallive.ts uploadRemittance, receiveAdvice, sendCertificate, decideCertificate, certificatesOn"
     },
     {
      "id": "ap_portal_invoicing",
      "leader": "Invoice delivery into 100+ customer AP and government portals",
-     "lynkomni": "Not built; e-invoices are task INV-01B",
-     "built": false,
-     "where": "step 11 (INV-01B)",
-     "build_in": "step 11"
+     "lynkomni": "Delivery into the customer's own accounts portal or e-invoice network through the e_invoice_network connector; only the network writes accepted, confirmed or failed, and a failure goes by email",
+     "built": true,
+     "where": "portallive.ts setDelivery, deliver, deliveryAnswer"
     },
     {
      "id": "branding",
      "leader": "Merchant-branded portal",
-     "lynkomni": "The business look of catalog/branding.v1.json is not yet applied to the portal",
-     "built": false,
-     "where": "section 7",
-     "build_in": "7"
+     "lynkomni": "The business's look on its portal and pay link pages, both modes on the page, never on the pay step",
+     "built": true,
+     "where": "portalbuyer.ts ptVars; catalog/branding.v1.json customer_portal, pay_link_page"
     },
     {
      "id": "surcharge",
      "leader": "Surcharges and level III card data",
-     "lynkomni": "Not built; needs the payment partner and each country's law",
-     "built": false,
-     "where": "step 9 with the payment engine",
-     "build_in": "7"
+     "lynkomni": "Card surcharges only where the country's rule is confirmed, never above the business's own card cost or 4%, shown first, rounded once and posted once; level III card line data worked like the invoice",
+     "built": true,
+     "where": "portallive.ts setSurcharge, surchargeOn, confirm, cardDetail"
     }
    ],
    "tasks_target": 20,
@@ -374,7 +367,20 @@
     "ERP-03B",
     "ERP-04",
     "INV-01",
-    "INV-01B"
+    "INV-01B",
+    "INV-02",
+    "INV-03",
+    "INV-04",
+    "INV-05",
+    "INV-06",
+    "INV-07",
+    "INV-08",
+    "INV-09",
+    "INV-10",
+    "INV-11",
+    "INV-12",
+    "INV-13",
+    "INV-14"
    ],
    "status": "building",
    "compared": "2026-12-16",

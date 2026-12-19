@@ -18,6 +18,9 @@ REG = json.load(open(os.path.join(ROOT, "catalog", "portal.v1.json"), encoding="
 OFFICE = json.load(open(os.path.join(ROOT, "web", "office", "strings.en.json"), encoding="utf-8"))
 PORTAL = json.load(open(os.path.join(ROOT, "web", "portal", "strings.en.json"), encoding="utf-8"))
 SRC = os.path.join(ROOT, "ts", "src")
+# words the business pages share with other pages: written once, under the other key (portalview.ts PA_SAME)
+_view = open(os.path.join(SRC, "portalview.ts"), encoding="utf-8").read()
+SAME = dict(re.findall(r'(pa_[a-z0-9_]+): "([a-z0-9_]+)"', _view[_view.index("const PA_SAME"):_view.index("};", _view.index("const PA_SAME"))]))
 
 
 def imports(name):
@@ -52,15 +55,43 @@ class PortalRegister(unittest.TestCase):
             for k in set(re.findall(r'"(pt_[a-z0-9_]+)"', text)):
                 self.assertIn(k, PORTAL, f"{f}: {k}")
             for k in set(re.findall(r'"(pa_[a-z0-9_]+)"', text)):
-                self.assertIn(k, OFFICE, f"{f}: {k}")
+                self.assertIn(SAME.get(k, k), OFFICE, f"{f}: {k}")
         for r in REG["roles"]:
             self.assertIn(f"pt_role_{r}", PORTAL)
         for w in REG["ways"]:
             self.assertIn(f"pt_way_{w}", PORTAL)
         for s in REG["dispute_reasons"]:
             self.assertIn(f"pt_reason_{s}", PORTAL)
-        for p in ("iv_portal", "iv_portal_buyer"):
+        for p in ("iv_portal", "iv_portal_buyer", "iv_portal_join", "iv_portal_collect"):
             self.assertIn(f"of_page_{p}", OFFICE)
+        # the word families the pages build from the register
+        for c in REG["delivery"]["channels"]:
+            self.assertIn(SAME.get(f"pa_ch_{c}", f"pa_ch_{c}"), OFFICE, c)
+        for k in REG["certificates"]["kinds"]:
+            self.assertIn(f"pt_cert_{k}", PORTAL)
+        for k in ("autopay_soon", "autopay_sent", "autopay_over_cap", "certificate_ends", "delivery_failed"):
+            self.assertIn(f"pt_n_{k}", PORTAL)
+        for s in ("asked", "joined", "turned_down", "ended"):
+            self.assertIn(SAME.get(f"pa_join_{s}", f"pa_join_{s}"), OFFICE)
+        for w in ("domains", "ask_join", "decide_join", "sign_in", "company_sign_in", "autopay", "autopay_stop", "remittance", "remittance_used", "certificate"):
+            self.assertIn(f"pa_did_{w}", OFFICE)
+        for v in SAME.values():
+            self.assertIn(v, OFFICE)
+
+    def test_new_parts_follow_the_rules(self):
+        self.assertNotIn("cash", REG["autopay"]["ways"])
+        self.assertEqual(REG["surcharge"]["ways"], ["card"])
+        self.assertEqual(REG["surcharge"]["default"], "off")
+        self.assertEqual(REG["join"]["role"], "viewer")
+        self.assertEqual(REG["autopay"]["automation"], "standing-collection")
+        autos = json.load(open(os.path.join(ROOT, "catalog", "automations.v1.json"), encoding="utf-8"))
+        a = [x for x in (autos.get("automations") or autos.get("items")) if x["id"] == "standing-collection"][0]
+        self.assertTrue(a["standing_instruction"])
+        self.assertIn("portallive.ts", a["implemented_by"])
+        # the pay step never takes the business's look
+        brand = json.load(open(os.path.join(ROOT, "catalog", "branding.v1.json"), encoding="utf-8"))
+        self.assertIn("customer_portal", brand["themed_places"])
+        self.assertIn("payment", brand["never_themed"])
 
     def test_engine_brings_in_no_other_engine(self):
         self.assertFalse(imports("portallive.ts") & {"acclive", "saleslive", "crmlive", "revlive", "successlive", "servicelive"})
