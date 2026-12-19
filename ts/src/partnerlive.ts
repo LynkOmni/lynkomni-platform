@@ -38,6 +38,14 @@ export const PT_REASONS = PT_REG.registration.reject_reasons as readonly string[
 export const PT_OUTCOMES = PT_REG.registration.outcomes as readonly PtOutcome[];
 export const PT_ROLES = Object.keys(PT_REG.portal.roles) as PtRole[];
 export const PT_FEE_STATES = PT_REG.fees.states as readonly PtFeeState[];
+export type PtLeadState = typeof PT_REG.leads.states[number];
+export type PtClaimState = typeof PT_REG.funds.claim_states[number];
+export type PtPostState = typeof PT_REG.community.states[number];
+export type PtPostKind = typeof PT_REG.community.kinds[number];
+export const PT_DECLINE_REASONS = PT_REG.leads.decline_reasons as readonly string[];
+export const PT_PROOF_KINDS = PT_REG.funds.proof_kinds as readonly string[];
+export const PT_POST_KINDS = PT_REG.community.kinds as readonly PtPostKind[];
+export const PT_REMOVE_REASONS = PT_REG.community.remove_reasons as readonly string[];
 
 export interface PtRes { ok: boolean; why?: string; id?: string; value?: number }
 export interface PtBenefits { min_won: number; protection_days: number; fee_bp: number; discount_bp: number }
@@ -63,6 +71,24 @@ export interface PtStatement {
   id: string; partner: string; month: string; lines: PtFeeLine[]; apart: { reg: string; deal: number; amount: number; currency: string }[]; total: number;
   state: PtFeeState; preparedBy: string; approvedBy: string | null; journal: string | null; payRef: string | null; paid: string | null;
 }
+/** A lead offered to one partner, with a time to answer. */
+export interface PtLeadOffer {
+  id: string; lead: string; partner: string; customer: PtCustomer; product: string; amount: number; currency: string; close: string;
+  days: number; offered: string; due: string; by: string; state: PtLeadState; answered: string | null; answeredBy: string | null; reason: string; reg: string | null;
+}
+/** A partner's marketing fund for a quarter, in the programme's currency. */
+export interface PtFund { partner: string; quarter: string; amount: number; by: string; at: string }
+export interface PtClaim {
+  id: string; partner: string; quarter: string; activity: string; day: string; amount: number; proofs: { kind: string; ref: string }[];
+  by: string; submitted: string; state: PtClaimState; decidedBy: string | null; reason: string; journal: string | null; payRef: string | null; paid: string | null;
+}
+/** A community post: held until an owner or manager shows it; a post for a tier is seen at that tier or above. */
+export interface PtPost {
+  id: string; partner: string; by: string; kind: PtPostKind; text: string; tier: PtTierName | null; parent: string | null;
+  state: PtPostState; posted: string; decidedBy: string | null; reason: string; reports: number;
+}
+/** One update a partner's own CRM reads back, in order. */
+export interface PtUpdate { format: string; seq: number; id: string; partner_ref: string | null; state: PtRegState; outcome: PtOutcome | null; expires: string | null; deal_stage: string | null }
 export interface PtLog { n: number; at: string; who: string; what: string; ref: string; ok: boolean; partner: string }
 /** What a partner's person sees: frozen copies of that partner's records only. */
 export interface PtView {
@@ -75,6 +101,9 @@ export interface PtView {
 const ptDayOk = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
 const ptAddDays = (d: string, n: number): string => new Date(Date.parse(`${d}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 const ptMonthEnd = (m: string): string => new Date(Date.UTC(Number(m.slice(0, 4)), Number(m.slice(5, 7)), 0)).toISOString().slice(0, 10);
+const ptQuarter = (d: string): string => `${d.slice(0, 4)}-Q${Math.floor((Number(d.slice(5, 7)) - 1) / 3) + 1}`;
+/** Whether a text holds an email address or a phone number (seven or more digits, spaces, dots, dashes and brackets allowed between). */
+export const ptHasContact = (t: string): boolean => /[^\s@]+@[^\s@]+\.[^\s@]+/.test(t) || /\+?\d(?:[\s.()\-]*\d){6,}/.test(t);
 const ptMonthsBack = (day: string, months: number): string => { const d = new Date(`${day}T00:00:00Z`); d.setUTCMonth(d.getUTCMonth() - months); return d.toISOString().slice(0, 10); };
 /** A customer's name as compared for registrations: one case, no punctuation, no company endings. */
 export const ptKey = (name: string, country: string): string =>
@@ -89,6 +118,9 @@ export class LivePartners {
   partners: Partner[] = []; people: PtPerson[] = []; regs: Registration[] = []; conflicts: PtConflict[] = []; statements: PtStatement[] = []; log: PtLog[] = [];
   /** The payment partner's door (providers/registry.v1.json bank_transfer); handed in. */
   rail: PayoutRail | null = null;
+  offers: PtLeadOffer[] = []; funds: PtFund[] = []; claims: PtClaim[] = []; posts: PtPost[] = [];
+  /** A partner's own CRM: its references to our registrations, the content each was sent with, and the updates read back. */
+  refs: { partner: string; ref: string; reg: string; hash: string }[] = []; outbox: (PtUpdate & { partner: string; key: string })[] = [];
   private seq: Record<string, number> = {};
   constructor(public crm: LiveCRM, public deals: LiveDeals) {}
   today = (): string => this.crm.today();
@@ -375,8 +407,8 @@ export class LivePartners {
     if (books) { const r = books.partnerFeesPaid({ date, ref: payRef, amount: s.total, by: "partner" }); if (!r.ok) return { ok: false, why: r.why ?? "pt_why_state" }; }
     s.state = "paid"; s.paid = date; this.note("partner", "paid", s.id, true, s.partner); return { ok: true };
   }
-  /** What LynkAcc should hold in partner fees payable: posted statements not yet paid. */
-  payableOpen(): number { return this.statements.filter((s) => s.state === "posted" || s.state === "sent").reduce((a, s) => a + s.total, 0); }
+  /** What LynkAcc should hold in partner fees payable (2460): posted statements and fund claims not yet paid. */
+  payableOpen(): number { return this.statements.filter((s) => s.state === "posted" || s.state === "sent").reduce((a, s) => a + s.total, 0) + this.claims.filter((c) => c.state === "posted" || c.state === "sent").reduce((a, c) => a + c.amount, 0); }
 
   // ---- the partner portal ----------------------------------------------------------------------------------------------------------
   /** May this person do this for this partner? Every answer, yes or no, is logged. */
@@ -429,6 +461,216 @@ export class LivePartners {
     if (!m.ok || !p) return { ok: false, why: m.why ?? "pt_why_not_in" };
     const v = this.portal(person); if (!v.ok) return v;
     return { ok: true, reg: v.view.registrations.find((x) => x.id === id)! };
+  }
+
+  // ---- leads offered to partners ------------------------------------------------------------------------------------------------
+  /** An owner or manager offers a lead to one active partner at a time, with a time to answer in days. A customer another partner
+   *  protects is never offered. */
+  offerLead(o: { lead: string; customer: PtCustomer; product: string; amount: number; currency: string; close: string }, partnerId: string, days: number, who: string): PtRes {
+    if (!(PT_REG.leads.offer as readonly string[]).includes(this.role(who))) return { ok: false, why: "pt_why_role" };
+    const p = this.partner(partnerId); if (!p || p.state !== "active") return { ok: false, why: "pt_why_not_active" };
+    if (!Number.isInteger(days) || days < 1 || days > PT_REG.leads.answer_days.max) return { ok: false, why: "pt_why_days" };
+    this.sweepLeads();
+    if (!o.lead.trim()) return { ok: false, why: "pt_why_name" };
+    if (this.offers.some((x) => x.lead === o.lead && (x.state === "offered" || x.state === "accepted"))) return { ok: false, why: "pt_why_offered" };
+    const c = { name: o.customer.name.trim(), country: o.customer.country.trim().toUpperCase(), industry: o.customer.industry.trim() };
+    if (!c.name) return { ok: false, why: "pt_why_name" };
+    if (!/^[A-Z]{2}$/.test(c.country)) return { ok: false, why: "pt_why_country" };
+    if (!o.product.trim()) return { ok: false, why: "pt_why_product" };
+    if (!ptWhole(o.amount) || o.amount === 0) return { ok: false, why: "pt_why_amount" };
+    if (!/^[A-Z]{3}$/.test(o.currency)) return { ok: false, why: "pt_why_currency" };
+    if (!ptDayOk(o.close) || o.close < this.today()) return { ok: false, why: "pt_why_date" };
+    const account = this.accountFor(c), key = ptKey(c.name, c.country);
+    if (this.regs.some((r) => r.partner !== partnerId && this.sameCustomer(r, account, key) && this.protects(r))) return { ok: false, why: "pt_why_protected" };
+    const id = this.next("LO"), due = ptAddDays(this.today(), days);
+    this.offers.push({ id, lead: o.lead.trim(), partner: partnerId, customer: c, product: o.product.trim(), amount: o.amount, currency: o.currency, close: o.close,
+      days, offered: this.today(), due, by: who, state: "offered", answered: null, answeredBy: null, reason: "", reg: null });
+    this.note(who, "offer_lead", id, true, partnerId); return { ok: true, id };
+  }
+  /** Offers not answered by the end of their time come back to the business. */
+  sweepLeads(day = this.today()): number {
+    let n = 0;
+    for (const x of this.offers) if (x.state === "offered" && x.due < day) { x.state = "expired"; n++; this.note("cloud", "lead_expired", x.id, true, x.partner); }
+    return n;
+  }
+  /** The partner's person accepts (it becomes the partner's approved registration, protected from today) or declines with a reason. */
+  answerLead(id: string, yes: boolean, person: string, reason = ""): PtRes {
+    this.sweepLeads();
+    const x = this.offers.find((y) => y.id === id);
+    const m = this.mayPortal(person, x?.partner ?? `?${id}`, "leads", yes ? "accept_lead" : "decline_lead", id); if (!m.ok) return m;
+    if (!x || x.state !== "offered") { this.log[this.log.length - 1]!.ok = false; return { ok: false, why: x?.state === "expired" ? "pt_why_expired" : "pt_why_state" }; }
+    if (!yes && !PT_DECLINE_REASONS.includes(reason)) { this.log[this.log.length - 1]!.ok = false; return { ok: false, why: "pt_why_reason" }; }
+    x.answered = this.today(); x.answeredBy = person;
+    if (!yes) { x.state = "declined"; x.reason = reason; return { ok: true }; }
+    const p = this.partner(x.partner)!, b = this.benefits(p)!, rid = this.next("DR");
+    this.regs.push({ id: rid, partner: p.id, by: person, customer: { ...x.customer }, account: this.accountFor(x.customer), product: x.product, amount: x.amount, currency: x.currency, close: x.close,
+      state: "approved", submitted: this.today(), conflicts: [], decidedBy: x.by, decided: this.today(), outcome: "partner", reason: "", share_bp: 10000,
+      fee_bp: b.fee_bp, discount_bp: b.discount_bp, expires: ptAddDays(this.today(), b.protection_days), extended: 0, deal: null });
+    x.state = "accepted"; x.reg = rid; return { ok: true, id: rid };
+  }
+  /** Each partner's time to answer: offers, answers and the average days to answer in tenths of a day, rounded once. */
+  responseTimes(): { partner: string; offered: number; accepted: number; declined: number; expired: number; avgTenths: number | null }[] {
+    return this.partners.filter((p) => this.offers.some((x) => x.partner === p.id)).map((p) => {
+      const mine = this.offers.filter((x) => x.partner === p.id), answered = mine.filter((x) => x.answered !== null);
+      const days = answered.reduce((a, x) => a + Math.round((Date.parse(`${x.answered}T00:00:00Z`) - Date.parse(`${x.offered}T00:00:00Z`)) / 864e5), 0);
+      return { partner: p.id, offered: mine.length, accepted: mine.filter((x) => x.state === "accepted").length, declined: mine.filter((x) => x.state === "declined").length,
+        expired: mine.filter((x) => x.state === "expired").length, avgTenths: answered.length ? mulDiv(days, 10, answered.length) : null };
+    });
+  }
+
+  // ---- marketing funds -------------------------------------------------------------------------------------------------------------
+  /** An owner or manager budgets a partner's fund for a quarter (YYYY-Qn) in the programme's currency; never below what is claimed. */
+  setFund(partnerId: string, quarter: string, amount: number, who: string): PtRes {
+    if (!(PT_REG.funds.budget as readonly string[]).includes(this.role(who))) return { ok: false, why: "pt_why_role" };
+    const p = this.partner(partnerId); if (!p || p.state !== "active") return { ok: false, why: "pt_why_not_active" };
+    if (!this.programme) return { ok: false, why: "pt_why_programme" };
+    if (!/^\d{4}-Q[1-4]$/.test(quarter)) return { ok: false, why: "pt_why_quarter" };
+    if (!ptWhole(amount)) return { ok: false, why: "pt_why_amount" };
+    if (amount < this.fundUsed(partnerId, quarter)) return { ok: false, why: "pt_why_below_claimed" };
+    const f = this.funds.find((x) => x.partner === partnerId && x.quarter === quarter);
+    if (f) { f.amount = amount; f.by = who; f.at = this.today(); } else this.funds.push({ partner: partnerId, quarter, amount, by: who, at: this.today() });
+    this.note(who, "fund", `${partnerId}:${quarter}`, true, partnerId); return { ok: true, value: amount };
+  }
+  /** What the claims not rejected already hold of a fund (claims waiting for a decision included). */
+  fundUsed(partnerId: string, quarter: string): number { return this.claims.filter((c) => c.partner === partnerId && c.quarter === quarter && c.state !== "rejected").reduce((a, c) => a + c.amount, 0); }
+  fundLeft(partnerId: string, quarter: string): number { return (this.funds.find((x) => x.partner === partnerId && x.quarter === quarter)?.amount ?? 0) - this.fundUsed(partnerId, quarter); }
+  /** A claim from the partner's person (or the business for them): the activity, its day in the fund's quarter, within claim_days,
+   *  the amount (never above what is left) and at least one proof (a kept file's reference). */
+  claim(partnerId: string, o: { quarter: string; activity: string; day: string; amount: number; proofs: { kind: string; ref: string }[] }, by: string): PtRes {
+    const portal = this.person(by);
+    if (portal) { const m = this.mayPortal(by, partnerId, "funds", "claim", o.activity); if (!m.ok) return m; }
+    else if (!this.may(by, "run")) return { ok: false, why: "pt_why_role" };
+    const fail = (why: string): PtRes => { if (portal) this.log[this.log.length - 1]!.ok = false; return { ok: false, why }; };
+    if (!this.funds.some((x) => x.partner === partnerId && x.quarter === o.quarter)) return fail("pt_why_no_fund");
+    if (!o.activity.trim()) return fail("pt_why_activity");
+    if (!ptDayOk(o.day) || ptQuarter(o.day) !== o.quarter || o.day > this.today()) return fail("pt_why_date");
+    if (ptAddDays(o.day, PT_REG.funds.claim_days) < this.today()) return fail("pt_why_too_late");
+    if (!ptWhole(o.amount) || o.amount === 0) return fail("pt_why_amount");
+    if (!o.proofs.length || o.proofs.some((x) => !PT_PROOF_KINDS.includes(x.kind) || !x.ref.trim())) return fail("pt_why_proof");
+    if (o.amount > this.fundLeft(partnerId, o.quarter)) return fail("pt_why_over_fund");
+    const id = this.next("MC");
+    this.claims.push({ id, partner: partnerId, quarter: o.quarter, activity: o.activity.trim(), day: o.day, amount: o.amount, proofs: o.proofs.map((x) => ({ kind: x.kind, ref: x.ref.trim() })),
+      by, submitted: this.today(), state: "submitted", decidedBy: null, reason: "", journal: null, payRef: null, paid: null });
+    if (portal) this.log[this.log.length - 1]!.ref = id; else this.note(by, "claim", id, true, partnerId);
+    return { ok: true, id };
+  }
+  /** An owner or manager who did not make the claim approves it, or rejects it with a reason. */
+  decideClaim(id: string, yes: boolean, who: string, reason = ""): PtRes {
+    const c = this.claims.find((x) => x.id === id); if (!c || c.state !== "submitted") return { ok: false, why: "pt_why_state" };
+    if (!(PT_REG.funds.approve as readonly string[]).includes(this.role(who))) return { ok: false, why: "pt_why_role" };
+    if (c.by === who) return { ok: false, why: "pt_why_own" };
+    if (!yes && !reason.trim()) return { ok: false, why: "pt_why_reason" };
+    c.state = yes ? "approved" : "rejected"; c.decidedBy = who; c.reason = reason.trim();
+    this.note(who, yes ? "approve_claim" : "reject_claim", id, true, c.partner); return { ok: true };
+  }
+  /** LynkAcc: one journal per approved claim (key mdf:<claim>) that a second person approves there. */
+  postClaim(id: string, books: LiveBooks, who: string): PtRes {
+    const c = this.claims.find((x) => x.id === id); if (!c || c.state !== "approved") return { ok: false, why: "pt_why_state" };
+    if (!this.may(who, "fees")) return { ok: false, why: "pt_why_role" };
+    const res = books.sendKeyed({ date: this.today(), lines: [[PT_REG.funds.accounts.expense, c.amount, 0], [PT_REG.funds.accounts.payable, 0, c.amount]], ref: `${this.partner(c.partner)!.name} ${c.activity}`, by: who, key: `mdf:${c.id}`, src: "partners" });
+    if (!res.ok) return { ok: false, why: res.why ?? "pt_why_state" };
+    c.journal = res.id ?? null; c.state = "posted"; this.note(who, "post_claim", id, true, c.partner); return { ok: true, id: res.id ?? undefined, value: c.amount };
+  }
+  /** Paid only through the payment partner; with LynkAcc joined, only once the journal is approved there. */
+  payClaim(id: string, who: string, books: LiveBooks | null = null): PtRes {
+    const c = this.claims.find((x) => x.id === id); if (!c) return { ok: false, why: "pt_why_state" };
+    if (!this.may(who, "fees")) return { ok: false, why: "pt_why_role" };
+    if (books ? c.state !== "posted" || !books.gl.posted(`mdf:${c.id}`) : c.state !== "approved") return { ok: false, why: books ? "pt_why_not_in_books" : "pt_why_state" };
+    if (!this.rail) return { ok: false, why: "pt_why_rail" };
+    const sent = this.rail.submit(c.id, [{ person: c.partner, amount: c.amount }]);
+    if (!sent.ok) return { ok: false, why: sent.why ?? "pt_why_rail" };
+    c.payRef = sent.ref ?? c.id; c.state = "sent"; this.note(who, "pay_claim", id, true, c.partner); return { ok: true, id: c.payRef };
+  }
+  /** The payment partner confirmed (cloud only): paid; LynkAcc clears what was owed to the partner. */
+  claimPaid(payRef: string, date: string, books: LiveBooks | null = null): PtRes {
+    const c = this.claims.find((x) => x.payRef === payRef); if (!c || c.state !== "sent") return { ok: false, why: "pt_why_state" };
+    if (books) { const r = books.partnerFeesPaid({ date, ref: payRef, amount: c.amount, by: "partner" }); if (!r.ok) return { ok: false, why: r.why ?? "pt_why_state" }; }
+    c.state = "paid"; c.paid = date; this.note("partner", "claim_paid", c.id, true, c.partner); return { ok: true };
+  }
+
+  // ---- the partner community -------------------------------------------------------------------------------------------------------
+  /** A partner's person (or the business) writes a post or a reply. A partner's post is held until an owner or manager shows it; the
+   *  business's own post shows at once. A post holding an email address or a phone number is refused. */
+  writePost(by: string, o: { kind: PtPostKind; text: string; audience: "all" | "tier"; parent?: string }): PtRes {
+    const portal = this.person(by), partnerId = portal?.partner ?? "";
+    if (portal) { const m = this.mayPortal(by, partnerId, "community", "post", o.kind); if (!m.ok) return m; }
+    else if (!(PT_REG.community.moderate as readonly string[]).includes(this.role(by))) return { ok: false, why: "pt_why_role" };
+    const fail = (why: string): PtRes => { if (portal) this.log[this.log.length - 1]!.ok = false; return { ok: false, why }; };
+    const text = o.text.trim();
+    if (!PT_POST_KINDS.includes(o.kind)) return fail("pt_why_kind");
+    if (!text || [...text].length > PT_REG.community.text_max) return fail("pt_why_text");
+    if (ptHasContact(text)) return fail("pt_why_contact");
+    if (!(PT_REG.community.audience as readonly string[]).includes(o.audience)) return fail("pt_why_audience");
+    const parent = o.parent ? this.posts.find((x) => x.id === o.parent) : undefined;
+    if (o.parent && (!parent || parent.state !== "shown" || parent.parent)) return fail("pt_why_state");
+    const tier = o.audience === "tier" ? (portal ? this.partner(partnerId)!.tier : PT_TIERS[PT_TIERS.length - 1]!) : null, id = this.next("CP");
+    this.posts.push({ id, partner: partnerId, by, kind: o.kind, text, tier: parent ? parent.tier : tier, parent: parent?.id ?? null, state: portal ? "held" : "shown",
+      posted: this.today(), decidedBy: portal ? null : by, reason: "", reports: 0 });
+    if (portal) this.log[this.log.length - 1]!.ref = id; else this.note(by, "post", id);
+    return { ok: true, id };
+  }
+  /** An owner or manager shows a held post, or removes any post with a reason. */
+  moderate(id: string, show: boolean, who: string, reason = ""): PtRes {
+    const x = this.posts.find((y) => y.id === id); if (!x || x.state === "removed") return { ok: false, why: "pt_why_state" };
+    if (!(PT_REG.community.moderate as readonly string[]).includes(this.role(who))) return { ok: false, why: "pt_why_role" };
+    if (show) { if (x.state !== "held") return { ok: false, why: "pt_why_state" }; x.state = "shown"; }
+    else { if (!PT_REMOVE_REASONS.includes(reason)) return { ok: false, why: "pt_why_reason" }; x.state = "removed"; x.reason = reason; }
+    x.decidedBy = who; this.note(who, show ? "show_post" : "remove_post", id, true, x.partner); return { ok: true };
+  }
+  /** Whether a partner may see a post: shown, and for all or for its tier and above. */
+  private seesPost(partnerId: string, x: PtPost): boolean {
+    const p = this.partner(partnerId); if (!p || x.state !== "shown") return false;
+    return x.tier === null || PT_TIERS.indexOf(p.tier) >= PT_TIERS.indexOf(x.tier);
+  }
+  /** A partner's person reports a post they can see: it is held again for a moderator. */
+  report(id: string, person: string): PtRes {
+    const x = this.posts.find((y) => y.id === id), p = this.person(person);
+    const m = this.mayPortal(person, p?.partner ?? "", "see", "report", id); if (!m.ok) return m;
+    if (!x || !this.seesPost(p!.partner, x)) { this.log[this.log.length - 1]!.ok = false; return { ok: false, why: "pt_why_state" }; }
+    x.reports += 1; x.state = "held"; return { ok: true };
+  }
+  /** The community as a partner's person sees it: shown posts for their tier, and their own partner's posts still held. */
+  feed(person: string): { ok: true; posts: readonly Readonly<PtPost>[] } | { ok: false; why: string } {
+    const p = this.person(person);
+    const m = this.mayPortal(person, p?.partner ?? "", "see", "community", "feed"); if (!m.ok) return { ok: false, why: m.why! };
+    const mine = this.posts.filter((x) => this.seesPost(p!.partner, x) || (x.partner === p!.partner && x.state === "held"));
+    return { ok: true, posts: JSON.parse(JSON.stringify(mine)) as PtPost[] };
+  }
+
+  // ---- partners that keep their own CRM --------------------------------------------------------------------------------------------
+  /** A registration sent through the open API by the partner's person (their API key): the partner's own reference makes it the same
+   *  registration when sent again with the same content; other content under the same reference is refused. Every call is logged. */
+  importRegistration(person: string, msg: unknown): PtRes {
+    const p = this.person(person), partnerId = p?.partner ?? "";
+    const m = this.mayPortal(person, partnerId, "register", "api_in", "registration"); if (!m.ok) return m;
+    const fail = (why: string): PtRes => { this.log[this.log.length - 1]!.ok = false; return { ok: false, why }; };
+    const x = (msg && typeof msg === "object" ? msg : {}) as Record<string, unknown>, c = (x["customer"] && typeof x["customer"] === "object" ? x["customer"] : {}) as Record<string, unknown>;
+    if (x["format"] !== PT_REG.exchange.formats.in) return fail("pt_why_format");
+    const ref = typeof x["partner_ref"] === "string" ? x["partner_ref"] : "";
+    if (!/^[A-Za-z0-9._:-]+$/.test(ref) || ref.length > PT_REG.exchange.ref_max) return fail("pt_why_ref");
+    const str = (v: unknown): string => (typeof v === "string" ? v : ""), num = (v: unknown): number => (typeof v === "number" ? v : NaN);
+    const body = { customer: { name: str(c["name"]), country: str(c["country"]), industry: str(c["industry"]) }, product: str(x["product"]), amount: num(x["amount"]), currency: str(x["currency"]), close: str(x["close"]) };
+    const hash = JSON.stringify(body), seen = this.refs.find((r) => r.partner === partnerId && r.ref === ref);
+    if (seen) { if (seen.hash !== hash) return fail("pt_why_changed"); this.log[this.log.length - 1]!.ref = seen.reg; return { ok: true, id: seen.reg, value: 0 }; }
+    const r = this.registerChecked(this.partner(partnerId)!, body, person);
+    if (!r.ok) return fail(r.why!);
+    this.refs.push({ partner: partnerId, ref, reg: r.id!, hash }); this.log[this.log.length - 1]!.ref = r.id!;
+    return { ok: true, id: r.id, value: 1 };
+  }
+  /** The updates the partner's own CRM reads back: only its own registrations, each change once, in order after the last seq it read;
+   *  never a customer's contact details. */
+  exportUpdates(person: string, after = 0): { ok: true; updates: readonly PtUpdate[] } | { ok: false; why: string } {
+    const p = this.person(person), partnerId = p?.partner ?? "";
+    const m = this.mayPortal(person, partnerId, "see", "api_out", String(after)); if (!m.ok) return { ok: false, why: m.why! };
+    for (const r of this.regs.filter((y) => y.partner === partnerId)) {
+      const stage = r.deal !== null ? this.deals.deal(r.deal)?.stage ?? null : null, key = JSON.stringify([r.state, r.outcome, r.expires, stage]);
+      const last = [...this.outbox].reverse().find((u) => u.partner === partnerId && u.id === r.id);
+      if (last?.key === key) continue;
+      this.outbox.push({ format: PT_REG.exchange.formats.out, seq: this.outbox.filter((u) => u.partner === partnerId).length + 1, id: r.id, partner_ref: this.refs.find((y) => y.reg === r.id)?.ref ?? null,
+        state: r.state, outcome: r.outcome, expires: r.expires, deal_stage: stage, partner: partnerId, key });
+    }
+    const out = this.outbox.filter((u) => u.partner === partnerId && u.seq > after).map(({ partner: _p, key: _k, ...u }) => u);
+    return { ok: true, updates: JSON.parse(JSON.stringify(out)) as PtUpdate[] };
   }
 
   // ---- doors -----------------------------------------------------------------------------------------------------------------------

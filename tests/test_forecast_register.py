@@ -53,7 +53,7 @@ class ForecastRegister(unittest.TestCase):
             self.assertNotIn(k, OFFICE, f"{k} reuses {v}, so it is never written twice")
             self.assertIn(v, {**OFFICE, **WORK}, v)
         families = {"fc_kind_": REG["territories"]["kinds"], "fc_ms_": REG["models"]["states"], "fc_reason_": REG["reassign"]["reasons"], "fc_sc_": REG["quotas"]["scenarios"],
-                    "fc_ps_": REG["quotas"]["states"], "fc_cat_": REG["forecast"]["categories"], "fc_mv_": ["waiting", "approved", "refused"]}
+                    "fc_ps_": REG["quotas"]["states"], "fc_cat_": REG["forecast"]["categories"], "fc_mv_": ["waiting", "approved", "refused"], "fc_src_": REG["rates"]["sources"]}
         for p, vals in families.items():
             for v in vals:
                 self.assertTrue(p + v in OFFICE or p + v in same, p + v)
@@ -63,7 +63,7 @@ class ForecastRegister(unittest.TestCase):
         self.assertIn("wk_quotas_in_crm", WORK)
 
     def test_the_engine_is_standalone(self):
-        self.assertFalse(imports("forecastlive.ts") - {"forecast.generated", "books", "sha256"}, "the engine brings in only its register, whole-number arithmetic and sha256")
+        self.assertFalse(imports("forecastlive.ts") - {"forecast.generated", "books", "sha256", "glcore"}, "the engine brings in only its register, whole-number arithmetic, LynkAcc's exact currency conversion and sha256")
         self.assertFalse(imports("forecastview.ts") & {"comlive", "workforcelive", "acclive"}, "LynkHR and the commission engine are handed in")
 
 

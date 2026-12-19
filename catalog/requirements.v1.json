@@ -3555,6 +3555,59 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_fbk01.test.ts; project doc claude/lynkomni-fbk01-test.md"
+  },
+  {
+   "id": "CRM-11",
+   "title": "Forecast across currencies",
+   "does": "A forecast in US dollars with deals in euros and pounds, the organisation's own dated rates set by a manager, a rate changed mid-quarter and a snapshot taken before the change",
+   "products": [
+    "lynkcrm"
+   ],
+   "passes": "Every line converts at the rate on its day, rounded once; the snapshot keeps its old figures",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_crm_more.test.ts; project doc claude/lynkomni-lynkcrm-tasks.md"
+  },
+  {
+   "id": "CRM-12",
+   "title": "Estimate from history",
+   "does": "An estimate from 24 months of closed deals beside the submitted forecast, with one stage below 5 closed deals",
+   "products": [
+    "lynkcrm"
+   ],
+   "passes": "Each stage's estimate matches the hand-worked share; the thin stage is left out and the forecast never changes",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_crm_more.test.ts; project doc claude/lynkomni-lynkcrm-tasks.md"
+  },
+  {
+   "id": "CRM-13",
+   "title": "Partner leads, a partner's own CRM and partner deals in the forecast",
+   "does": "Leads offered to two partners with times to answer, one accepted, one declined, one expired; a partner sends a registration from its own CRM through the API twice; the forecast split by partner",
+   "products": [
+    "lynkcrm"
+   ],
+   "passes": "Accepted leads become protected registrations, the repeat is the same registration, and the partner rows add up to the forecast",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_crm_more.test.ts; project doc claude/lynkomni-lynkcrm-tasks.md"
+  },
+  {
+   "id": "CRM-14",
+   "title": "Marketing funds and the partner community",
+   "does": "A quarter's fund for a reseller, a claim with proof approved by someone else, posted to LynkAcc once and paid on the partner's confirmation; posts held, shown, reported and removed with a reason",
+   "products": [
+    "lynkcrm",
+    "lynkacc"
+   ],
+   "passes": "The fund's balance, the journal and the payable agree; a post with a phone number is refused",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_crm_more.test.ts; project doc claude/lynkomni-lynkcrm-tasks.md"
   }
  ]
 }

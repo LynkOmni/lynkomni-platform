@@ -10,7 +10,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "catalog", "partners.v1.json")
 TS = os.path.join(ROOT, "ts", "src", "partners.generated.ts")
-CHART = os.path.join(ROOT, "contract", "chart-of-accounts.v13.json")
+CHART = os.path.join(ROOT, "contract", "chart-of-accounts.v15.json")
 
 
 def problems(r):
@@ -45,11 +45,26 @@ def problems(r):
     p = r["portal"]
     if p["first_role"] not in p["roles"] or any("decide" in v or "approve" in v for v in p["roles"].values()):
         out.append("a partner's people never decide or approve")
-    if "see" not in p["roles"]["view_only"] or len(p["roles"]["view_only"]) != 1:
+    if "see" not in p["roles"]["view_only"] or not set(p["roles"]["view_only"]) <= {"see", "community_read"}:
         out.append("view only only sees")
+    ld = r["leads"]
+    if ld["states"][0] != "offered" or "staff" in ld["offer"] or not 1 <= ld["answer_days"]["default"] <= ld["answer_days"]["max"] <= 14:
+        out.append("a lead is offered by an owner or manager with a time to answer of 1 to 14 days")
+    fu = r["funds"]
+    if fu["claim_states"] != ["submitted", "approved", "rejected", "posted", "sent", "paid"] or "staff" in fu["approve"] or "staff" in fu["budget"] or fu["claim_days"] < 1:
+        out.append("a fund claim is submitted, approved or rejected, posted, sent and paid; staff never approve or budget")
+    if chart and (chart.get(fu["accounts"]["expense"], {}).get("type") != "expense" or chart.get(fu["accounts"]["payable"], {}).get("type") != "liability"):
+        out.append("fund claims post to an expense account and a liability account of the chart")
+    cm = r["community"]
+    if cm["states"] != ["held", "shown", "removed"] or "staff" in cm["moderate"] or not 0 < cm["text_max"] <= 5000:
+        out.append("community posts start held and are moderated by an owner or manager")
+    ex = r["exchange"]
+    if not ex["formats"]["in"].endswith(".v1") or not ex["formats"]["out"].endswith(".v1") or "deal_stage" not in ex["updates"] or not 8 <= ex["ref_max"] <= 128:
+        out.append("the exchange has versioned formats and sends deal stages back")
     for w in ("did not ask", "never invented", "never approved by itself", "nobody decides a registration they made", "extended at most once", "deal protection is honoured",
               "rounded once", "earned once", "never converted by guess", "did not prepare", "key prt:<statement>", "only on its confirmation", "only their own partner's records",
-              "refusals included", "nobody changes their own role"):
+              "refusals included", "nobody changes their own role", "one active partner at a time", "time to answer is measured", "key mdf:<claim>",
+              "never above what is left", "held until an owner or manager shows them", "email address or a phone number", "never a second one", "never a customer's contact details"):
         if w not in r["rule"]:
             out.append(f"the rule says: {w}")
 
