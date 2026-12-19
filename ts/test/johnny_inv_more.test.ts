@@ -273,9 +273,11 @@ test("INV-12 the business's look on its portal and pay link pages, never on the 
   const pal = palette("#0B6E4F")!;
   P.look = { name: "Microsoft Store (sample)", colour: "#0B6E4F" };
   const v = P.view(nadia, fab) as PtView;
-  const L = { t: (k: string, x?: Record<string, string | number>) => `${k}${x ? JSON.stringify(x) : ""}`, money: (n: number) => String(n), icon: () => "", prefix: "x:", role: "buyer_admin", look: P.look };
+  const L = { t: (k: string, x?: Record<string, string | number>) => `${k}${x ? JSON.stringify(x) : ""}`, money: (n: number) => String(n), icon: () => "", prefix: "x:", role: "buyer_admin", look: P.look, mode: "light" as const };
+  // in the dark theme the page carries the dark palette instead
+  assert.ok(ptBuyerHtml([P.view(nadia, fab) as PtView], fab, { ...L, mode: "dark" }).includes(paletteVars(pal, "dark")));
   const html = ptBuyerHtml([v], fab, L);
-  const vars = paletteVars(pal, "light").replace(/--brand-/g, "--ptl-");   // both modes travel with the page
+  const vars = paletteVars(pal, "light");
   assert.ok(html.includes(vars), "the portal page carries the business's palette");
   const pay = html.indexOf('class="pt-pay');
   assert.ok(pay > 0 && html.indexOf(vars, pay) < 0, "the pay step after it carries none");

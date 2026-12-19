@@ -70,6 +70,8 @@ export interface OfficeCtx {
   nav: NavRegister; role: string; user: string; today: string; taxBp: () => number; online?: () => boolean;
   /** The page's own country code (examples in country fields). */
   country?: () => string;
+  /** Is the page in the dark theme? (a business's own look picks its dark palette; presentation only) */
+  dark?: () => boolean;
   /** ADS UPDATE 79: the host's labelled ad slot for LynkStat Free (ts/src/ads.ts), or "" (no gap); drawn last on the overview. */
   ad?: () => string;
   /** LynkProj's portfolio as a door (acc_projects, crm_projects, iv_projects), drawn read-only by ts/src/portview.ts on the same engine. */
@@ -181,7 +183,7 @@ export class OfficeView {
     this.cf = new CfView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books, treasury: () => (this.ts.X.borrowings.length || this.ts.X.forwards.length || this.ts.X.investments.length || this.ts.X.exposures.length ? tsForecastFrom(this.ts.X) : null), ...(c.payroll ? { payroll: c.payroll } : {}) });
     this.pt = new PtView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, crm: () => this.crm.crm, deals: () => this.pipe.deals, books: () => this.acc.books });
     this.sa = new SaView({ t: c.t, money: c.money, icon: c.icon, today: c.today, src: () => this.sc.engine, sampleSourcing: () => { this.sc.act("of:sc:sample"); } });
-    this.pa = new PaView({ t: c.t, money: c.money, icon: c.icon, today: c.today, inv: () => this.inv.L, sales: () => this.sales.sales });
+    this.pa = new PaView({ t: c.t, money: c.money, icon: c.icon, today: c.today, dark: () => c.dark?.() ?? false, inv: () => this.inv.L, sales: () => this.sales.sales });
     this.fa = new FixView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books });
     this.acc.ap = () => (this.buy.sups.suppliers.length ? this.buy.ap : null);   // the supplier list switches on the supplier checks and payment runs
   }

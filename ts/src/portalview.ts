@@ -17,7 +17,7 @@ import { PORTAL } from "./portal.generated.js";
 import { noticeHtml } from "./errorbox.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface PaCtx { t: Tf; money: (minor: number) => string; icon: (id: string) => string; today: string; inv: () => LiveInvoices; sales: () => LiveSales | null }
+export interface PaCtx { t: Tf; money: (minor: number) => string; icon: (id: string) => string; today: string; dark?: () => boolean; inv: () => LiveInvoices; sales: () => LiveSales | null }
 export const PA_PAGES = ["iv_portal", "iv_portal_buyer", "iv_portal_join", "iv_portal_collect"] as const;
 const paEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** The business's own people on these pages (the same team as LynkInv's other pages); a person's name is never translated. */
@@ -113,7 +113,7 @@ export class PaView {
     const links = X.links.map((l) => [paEsc(l.no), paEsc(l.until), paEsc(this.t(l.stopped ? "pa_link_stopped" : l.until < today ? "pa_link_ended" : "pa_link_open")), l.stopped || l.until < today ? "" : `<span class="acl-acts">${this.btn(`lstop:${l.no}`, "pa_stop")}</span>`]);
     const makeLink = opens.length ? `<div class="acl-form">${this.select("paLi", "linv", "pt_col_no", opens)}${this.field("paLd", "ldays", "pa_f_days", String(PORTAL.links.days_default), "numeric")}</div><div class="acl-acts">${this.btn("link", "pa_make_link", "primary")}</div>` : "";
     const lv = this.lastLink ? X.linkView(this.lastLink) : null;
-    const holder = lv && "no" in lv ? `<h3>${paEsc(this.t("pa_as_link_holder"))}</h3>${ptLinkHtml(lv, { t: this.t, money: (n) => this.c.money(n), icon: this.c.icon, prefix: "of:pa:h:", role: "viewer", look: X.look }, this.bf)}` : "";
+    const holder = lv && "no" in lv ? `<h3>${paEsc(this.t("pa_as_link_holder"))}</h3>${ptLinkHtml(lv, { t: this.t, money: (n) => this.c.money(n), icon: this.c.icon, prefix: "of:pa:h:", role: "viewer", look: X.look, mode: this.c.dark?.() ? "dark" : "light" }, this.bf)}` : "";
     const aps = X.autopays.map((a) => [paEsc(this.cname(a.customer)), paEsc(this.t(`pt_way_${a.way}`)), paEsc(this.c.money(a.cap)), paEsc(a.since), paEsc(this.t(`pa_ap_${a.state}`))]);
     const notes = [...X.notices].reverse().slice(0, 10).map((n) => [paEsc(n.day), paEsc(this.cname(n.customer)), paEsc(this.t(`pt_n_${n.kind}`, { no: n.ref, amount: this.c.money(n.amount) }))]);
     const remits = X.remittances.map((r) => [paEsc(this.cname(r.customer)), paEsc(r.day), `<bdi>${paEsc(r.ref)}</bdi>`, paEsc(String(r.rows.length)), paEsc(this.c.money(r.rows.reduce((t, x) => t + x.paid, 0))), r.state === "waiting" ? `<span class="acl-acts">${this.btn(`radv:${r.id}`, "pa_record_payment", "primary")}</span>` : paEsc(this.t("pt_ra_used"))]);
@@ -173,7 +173,7 @@ export class PaView {
     if (!me) return `${this.top("iv_portal_buyer", "pa_rule_iv_portal_buyer")}${pick}${this.none()}`;
     this.buyer = me.id;
     const views = X.companies(me.id).map((c) => X.view(me.id, c)).filter((v): v is PtView => "invoices" in v);
-    return `${this.top("iv_portal_buyer", "pa_rule_iv_portal_buyer")}${pick}${ptBuyerHtml(views, this.company || views[0]?.customer || "", { t: this.t, money: (n) => this.c.money(n), icon: this.c.icon, prefix: "of:pa:b:", role: me.role, look: X.look }, { ...this.bf, today: this.c.today })}`;
+    return `${this.top("iv_portal_buyer", "pa_rule_iv_portal_buyer")}${pick}${ptBuyerHtml(views, this.company || views[0]?.customer || "", { t: this.t, money: (n) => this.c.money(n), icon: this.c.icon, prefix: "of:pa:b:", role: me.role, look: X.look, mode: this.c.dark?.() ? "dark" : "light" }, { ...this.bf, today: this.c.today })}`;
   }
 
   // ---- the sample: Northwind's two companies and Contoso in LynkInv, with their people ------------------------------------------------

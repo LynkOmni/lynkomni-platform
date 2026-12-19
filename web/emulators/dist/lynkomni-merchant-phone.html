@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4lRoZQ9ZYSrFXouue3wfiX91cW5qwu8yhkHVVdbo5qU=' 'sha256-japrvAcAAsLqDSsXBjUYNGBedbaaVaEwxphKMqIZvKs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-OAPxirIGxvHcxwj6MFFLMU/O9vEQBCIFz3V6Qap9ueU=' 'sha256-vNi/9t7Eo5Uf19t1f3FpD9Icib7hDropVHqNX4rzcik='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -1556,11 +1556,10 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .bd-bar.neg .bd-fill { background: var(--status-danger-border); }
 @media (max-width: 420px) { .bd-bar { grid-template-columns: minmax(0, 1fr) auto; } .bd-bar .bd-track { grid-column: 1 / -1; grid-row: 2; } }
 
-/* LynkInv's customer portal and pay link pages in the business's own look (catalog/branding.v1.json customer_portal and pay_link_page);
-   the pay step (.pt-pay) never takes it. Both modes come on the page; the theme picks one. */
-.pt-look.bd-branded { --brand-fill: var(--ptl-fill); --brand-on-fill: var(--ptl-on-fill); --brand-ink: var(--ptl-ink); --brand-subtle: var(--ptl-subtle); --brand-on-subtle: var(--ptl-on-subtle); }
-.dark .pt-look.bd-branded { --brand-fill: var(--ptd-fill); --brand-on-fill: var(--ptd-on-fill); --brand-ink: var(--ptd-ink); --brand-subtle: var(--ptd-subtle); --brand-on-subtle: var(--ptd-on-subtle); }
-@media (prefers-color-scheme: dark) { :root:not(.light):not(.dark) .pt-look.bd-branded { --brand-fill: var(--ptd-fill); --brand-on-fill: var(--ptd-on-fill); --brand-ink: var(--ptd-ink); --brand-subtle: var(--ptd-subtle); --brand-on-subtle: var(--ptd-on-subtle); } }
+/* LynkInv's customer portal and pay link pages in the business's own look (catalog/branding.v1.json customer_portal and pay_link_page):
+   the host passes the theme, so the palette of that theme comes on the page; the pay step (.pt-pay) never takes it. */
+/* the neutral defaults; a business's palette set on the element (paletteVars) takes over */
+.pt-look { --brand-fill: var(--brand-primary); --brand-on-fill: var(--on-brand); --brand-on-subtle: var(--brand-ink); }
 .pt-look.bd-branded > h2, .pt-look.bd-branded .of-form > h2 { color: var(--brand-ink); }
 .pt-look.bd-branded .gl-tile { background: var(--brand-subtle); color: var(--brand-on-subtle); }
 .pt-look.bd-branded .primary { background: var(--brand-fill); color: var(--brand-on-fill); border-color: var(--brand-fill); }
@@ -20947,7 +20946,7 @@ function shvPlans() {
     return plansLimitsHtml(rows, shvLook());
 }
 const OF_HUB = { books: "lynkacc", invoicing: "lynkinv", customers: "lynkcrm", reports: "lynkstat", contact_centre: "lynkchat", feedback_programme: "lynksurvey", agents: "lynkassist", flows: "lynkflow", campaigns: "lynkgrow" };
-const OV = madeLater(() => new (late("OfficeView"))({ projects: (page, title) => WV.port.door(page, title), portfolio: () => WV.port.P, workforce: () => WV.wf.E, payroll: () => WV.pay.P, t, money, icon, chip, nav: NAV, role: "owner", user: "u-owner", today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, country: () => S.country, online: () => online() }));
+const OV = madeLater(() => new (late("OfficeView"))({ projects: (page, title) => WV.port.door(page, title), portfolio: () => WV.port.P, workforce: () => WV.wf.E, payroll: () => WV.pay.P, t, money, icon, chip, nav: NAV, role: "owner", user: "u-owner", today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, dark: () => S.theme === "dark", country: () => S.country, online: () => online() }));
 let OFP = ""; // the office page open inside its hub
 const ofCurrent = (svc) => (OFFICE_PAGES[svc].some((p) => p.id === OFP) ? OFP : OFFICE_PAGES[svc][0].id);
 function officeHub(id, svc) {
@@ -41220,7 +41219,7 @@ class OfficeView {
         this.cf = new CfView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books, treasury: () => (this.ts.X.borrowings.length || this.ts.X.forwards.length || this.ts.X.investments.length || this.ts.X.exposures.length ? tsForecastFrom(this.ts.X) : null), ...(c.payroll ? { payroll: c.payroll } : {}) });
         this.pt = new PtView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, crm: () => this.crm.crm, deals: () => this.pipe.deals, books: () => this.acc.books });
         this.sa = new SaView({ t: c.t, money: c.money, icon: c.icon, today: c.today, src: () => this.sc.engine, sampleSourcing: () => { this.sc.act("of:sc:sample"); } });
-        this.pa = new PaView({ t: c.t, money: c.money, icon: c.icon, today: c.today, inv: () => this.inv.L, sales: () => this.sales.sales });
+        this.pa = new PaView({ t: c.t, money: c.money, icon: c.icon, today: c.today, dark: () => c.dark?.() ?? false, inv: () => this.inv.L, sales: () => this.sales.sales });
         this.fa = new FixView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books });
         this.acc.ap = () => (this.buy.sups.suppliers.length ? this.buy.ap : null); // the supplier list switches on the supplier checks and payment runs
     }
@@ -63317,13 +63316,7 @@ const dayGap = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`
 // ---- ts/src/portalbuyer.js
 
 
-const ptVars = (L) => {
-    const pal = L.look?.colour ? palette(L.look.colour) : null;
-    if (!pal)
-        return "";
-    const pre = (mode, tag) => paletteVars(pal, mode).replace(/--brand-/g, `--pt${tag}-`);
-    return L.mode ? paletteVars(pal, L.mode) : pre("light", "l") + pre("dark", "d");
-};
+const ptVars = (L) => (L.look?.colour ? paletteVars(palette(L.look.colour), L.mode ?? "light") : "");
 const PT_CE = { waiting: "pt_ra_waiting", accepted: "pt_q_accepted", turned_down: "pt_q_rejected" };
 const ptPct = (bp) => `${Math.floor(bp / 100)}${bp % 100 ? `.${String(bp % 100).padStart(2, "0").replace(/0$/, "")}` : ""}%`;
 const ptEsc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -63377,7 +63370,7 @@ function ptBuyerHtml(views, current, L, f = {}) {
     const look = L.look?.name ? `<p class="pt-from">${ptEsc(t("pt_from_business", { name: L.look.name }))}</p>` : "";
     const sur = v.surcharge_bp ? `<p class="note">${ptEsc(t("pt_surcharge_note", { pct: ptPct(v.surcharge_bp) }))}</p>` : "";
     const paySection = payForm || payAll ? `<section class="pt-pay of-form"><h2>${ptEsc(t("pt_pay_this"))}</h2>${payAll}${payForm}${sur}</section>` : "";
-    return `<div class="of-col"><div class="pt-look${L.look?.colour ? " bd-branded" : ""}"${ptVars(L) ? ` style="${ptVars(L)}"` : ""}>${look}<h2>${ptEsc(v.name)}</h2>${chooser}${sum}
+    return `<div class="of-col"><div class="of-col pt-look${L.look?.colour ? " bd-branded" : ""}"${ptVars(L) ? ` style="${ptVars(L)}"` : ""}>${look}<h2>${ptEsc(v.name)}</h2>${chooser}${sum}
     ${section("pt_invoices", (invRows.length ? table(["pt_col_no", "pt_col_total", "pt_col_open", "pt_col_state", "pt_col_action"], invRows, [1, 2]) : none) + disputeForm, "pt_invoices_rule")}
     ${v.quotes.length ? section("pt_quotes", table(["pt_col_no", "pt_col_net", "pt_col_state", "pt_col_action"], quotes, [1])) : ""}
     ${v.orders.length ? section("pt_orders", table(["pt_col_no", "pt_col_day", "pt_col_state", "pt_col_deliveries"], orders)) : ""}
@@ -63395,7 +63388,7 @@ function ptLinkHtml(v, L, f = {}) {
     const m = (n) => ptEsc(L.money(n, v.currency));
     const ways = PORTAL.ways.map((w) => `<option value="${w}"${(f["lway"] ?? "card") === w ? " selected" : ""}>${ptEsc(t(`pt_way_${w}`))}</option>`).join("");
     const name = v.business || L.look?.name || "";
-    const head = `<div class="pt-look${L.look?.colour ? " bd-branded" : ""}"${ptVars(L) ? ` style="${ptVars(L)}"` : ""}>${name ? `<p class="pt-from">${ptEsc(t("pt_from_business", { name }))}</p>` : ""}<h2>${ptEsc(t("pt_link_title", { no: v.no }))}</h2>
+    const head = `<div class="of-col pt-look${L.look?.colour ? " bd-branded" : ""}"${ptVars(L) ? ` style="${ptVars(L)}"` : ""}>${name ? `<p class="pt-from">${ptEsc(t("pt_from_business", { name }))}</p>` : ""}<h2>${ptEsc(t("pt_link_title", { no: v.no }))}</h2>
     <div class="gl-tiles"><div class="gl-tile"><span class="note">${ptEsc(t("pt_col_total"))}</span><strong>${m(v.total)}</strong></div><div class="gl-tile"><span class="note">${ptEsc(t("pt_open"))}</span><strong>${m(v.open)}</strong></div><div class="gl-tile"><span class="note">${ptEsc(t("su_col_due"))}</span><strong>${ptEsc(v.due)}</strong></div></div></div>`;
     const pay = v.open > 0 ? `<section class="pt-pay of-form"><h2>${ptEsc(t("pt_pay_this"))}</h2><div class="acl-form"><label class="of-field" for="ptLAmt"><span>${ptEsc(t("pt_f_amount"))}</span><input id="ptLAmt" data-in="${ptEsc(p)}f:lamount" inputmode="decimal" autocomplete="off" value="${ptEsc(f["lamount"] ?? "")}" placeholder="${ptEsc(t("pt_eg", { x: "100.00" }))}"></label><label class="of-field" for="ptLWay"><span>${ptEsc(t("pt_f_way"))}</span><select id="ptLWay" data-in="${ptEsc(p)}f:lway">${ways}</select></label></div>${v.surcharge_bp ? `<p class="note">${ptEsc(t("pt_surcharge_note", { pct: ptPct(v.surcharge_bp) }))}</p>` : ""}<p class="note">${ptEsc(t("pt_pay_rule"))}</p><div class="acl-acts"><button class="primary" data-act="${ptEsc(p)}lpay">${ptEsc(t("pt_pay_this"))}</button></div></section>`
         : `<p class="note">${ptEsc(t("pt_paid"))}</p>`;
@@ -63508,7 +63501,7 @@ class PaView {
         const links = X.links.map((l) => [paEsc(l.no), paEsc(l.until), paEsc(this.t(l.stopped ? "pa_link_stopped" : l.until < today ? "pa_link_ended" : "pa_link_open")), l.stopped || l.until < today ? "" : `<span class="acl-acts">${this.btn(`lstop:${l.no}`, "pa_stop")}</span>`]);
         const makeLink = opens.length ? `<div class="acl-form">${this.select("paLi", "linv", "pt_col_no", opens)}${this.field("paLd", "ldays", "pa_f_days", String(PORTAL.links.days_default), "numeric")}</div><div class="acl-acts">${this.btn("link", "pa_make_link", "primary")}</div>` : "";
         const lv = this.lastLink ? X.linkView(this.lastLink) : null;
-        const holder = lv && "no" in lv ? `<h3>${paEsc(this.t("pa_as_link_holder"))}</h3>${ptLinkHtml(lv, { t: this.t, money: (n) => this.c.money(n), icon: this.c.icon, prefix: "of:pa:h:", role: "viewer", look: X.look }, this.bf)}` : "";
+        const holder = lv && "no" in lv ? `<h3>${paEsc(this.t("pa_as_link_holder"))}</h3>${ptLinkHtml(lv, { t: this.t, money: (n) => this.c.money(n), icon: this.c.icon, prefix: "of:pa:h:", role: "viewer", look: X.look, mode: this.c.dark?.() ? "dark" : "light" }, this.bf)}` : "";
         const aps = X.autopays.map((a) => [paEsc(this.cname(a.customer)), paEsc(this.t(`pt_way_${a.way}`)), paEsc(this.c.money(a.cap)), paEsc(a.since), paEsc(this.t(`pa_ap_${a.state}`))]);
         const notes = [...X.notices].reverse().slice(0, 10).map((n) => [paEsc(n.day), paEsc(this.cname(n.customer)), paEsc(this.t(`pt_n_${n.kind}`, { no: n.ref, amount: this.c.money(n.amount) }))]);
         const remits = X.remittances.map((r) => [paEsc(this.cname(r.customer)), paEsc(r.day), `<bdi>${paEsc(r.ref)}</bdi>`, paEsc(String(r.rows.length)), paEsc(this.c.money(r.rows.reduce((t, x) => t + x.paid, 0))), r.state === "waiting" ? `<span class="acl-acts">${this.btn(`radv:${r.id}`, "pa_record_payment", "primary")}</span>` : paEsc(this.t("pt_ra_used"))]);
@@ -63595,7 +63588,7 @@ class PaView {
             return `${this.top("iv_portal_buyer", "pa_rule_iv_portal_buyer")}${pick}${this.none()}`;
         this.buyer = me.id;
         const views = X.companies(me.id).map((c) => X.view(me.id, c)).filter((v) => "invoices" in v);
-        return `${this.top("iv_portal_buyer", "pa_rule_iv_portal_buyer")}${pick}${ptBuyerHtml(views, this.company || views[0]?.customer || "", { t: this.t, money: (n) => this.c.money(n), icon: this.c.icon, prefix: "of:pa:b:", role: me.role, look: X.look }, { ...this.bf, today: this.c.today })}`;
+        return `${this.top("iv_portal_buyer", "pa_rule_iv_portal_buyer")}${pick}${ptBuyerHtml(views, this.company || views[0]?.customer || "", { t: this.t, money: (n) => this.c.money(n), icon: this.c.icon, prefix: "of:pa:b:", role: me.role, look: X.look, mode: this.c.dark?.() ? "dark" : "light" }, { ...this.bf, today: this.c.today })}`;
     }
     loadSample() {
         const L = this.c.inv(), by = "u-owner";
