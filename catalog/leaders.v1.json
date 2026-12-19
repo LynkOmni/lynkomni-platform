@@ -158,46 +158,48 @@
     {
      "id": "fair_value_investments",
      "leader": "Fair value measurement of debt investments through other comprehensive income or profit and loss",
-     "lynkomni": "Investments classified at fair value are recorded and shown with their classification, but are not yet carried or remeasured in the books",
-     "built": false,
-     "where": "a later step with market data feeds (fair value measurement)",
-     "build_in": "step 11"
+     "lynkomni": "Debt investments at fair value through other comprehensive income (available for sale under US GAAP) or through profit or loss (trading), bought at their price, remeasured to a value recorded with its source and level, the change to the fair value reserve or to profit or loss, and on sale the reserve recycled so nothing is left; every posting waits for a second person",
+     "built": true,
+     "where": "ts/src/trslive.ts remeasure, sell, carrying; trsview.ts fair value section (v0.215.0)"
     },
     {
      "id": "reciprocal",
      "leader": "Iterative cycles where centres send to each other",
-     "lynkomni": "Cycles run step down and refuse a circle; reciprocal (iterative) allocation is not built yet",
-     "built": false,
-     "where": "step 10 with product costing (CO-004)",
-     "build_in": "step 10"
+     "lynkomni": "Reciprocal cycles where support centres send to each other, solved exactly with whole-number fractions, rounded once, every sender clearing to nothing; step-down cycles still refuse a circle",
+     "built": true,
+     "where": "ts/src/colive.ts solveReciprocal, reciprocalMoves, simulate (v0.215.0)"
     },
     {
      "id": "plan_allocation",
      "leader": "Allocations run on plan data as well as actuals",
-     "lynkomni": "Cycles run on posted actuals only; allocating budget versions is not built yet",
-     "built": false,
-     "where": "step 10 (ERP-06)",
-     "build_in": "step 10"
+     "lynkomni": "Any approved cycle runs on a budget version, kept with its fingerprint and never posted, and stands beside the month's actual run by receiver",
+     "built": true,
+     "where": "colive.ts planRun, planVsActual; coview.ts acc_cycles (v0.215.0)"
     },
     {
      "id": "product_costing",
      "leader": "Activity types, price calculation and product cost estimates",
-     "lynkomni": "Not built; product cost planning and variances are requirement CO-004",
-     "built": false,
-     "where": "step 10",
-     "build_in": "step 10"
+     "lynkomni": "Activity types with planned quantity and cost, product cost estimates of materials (with their source), activities and overhead, released as the standard by someone other than the preparer, replacing the old one, and a lot's price, quantity and overhead variances adding up exactly",
+     "built": true,
+     "where": "colive.ts setActivity, addEstimate, releaseEstimate, variances; coview.ts acc_costing (v0.215.0)"
     },
     {
      "id": "finance_agents",
      "leader": "Joule agents for finance tasks",
-     "lynkomni": "LynkAssist drafts are not yet wired to controlling",
-     "built": false,
-     "where": "step 11 (AST-01B)",
-     "build_in": "step 11"
+     "lynkomni": "LynkAssist's agents read cost centres and budget variances and draft simulations and budget moves as the person they act for, with that person's rights; running or posting a cycle is never an agent's tool",
+     "built": true,
+     "where": "ts/src/agentlive.ts agControllingDoor; catalog/agents.v1.json acc_* tools (v0.215.0)"
     }
    ],
    "tasks_target": 20,
    "johnny_tasks": [
+    "ACC-01",
+    "ACC-02",
+    "ACC-03",
+    "ACC-04",
+    "ACC-05",
+    "ACC-06",
+    "ACC-07",
     "CRM-04",
     "CRM-06",
     "CRM-09",

@@ -15,6 +15,9 @@ import type { HintKind } from "./hints.js";
 import { deliverOutput, outputsHtml, OUTPUT_KINDS } from "./outputs.js";
 import type { DocCell, OutDoc, OutputKind } from "./outputs.js";
 import { sampleOther, sampleQuote } from "./samplefx.js";
+import { TREASURY } from "./treasury.generated.js";
+
+const TI_FV = TREASURY.instruments.investment.fair_value;
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 type Chip = "queued" | "sent" | "accepted" | "confirmed" | "failed";
@@ -25,6 +28,11 @@ const TS_PEOPLE = [{ id: "u-owner", role: "owner", name: "of_role_owner" }, { id
   { id: "u-amina", role: "accountant", name: "of_sample_staff_1" }, { id: "u-staff", role: "staff", name: "co_sample_staff" }] as const;
 /** Words that already exist elsewhere in LynkOmni with the same meaning are reused, never written twice. */
 const TS_SAME: Record<string, string> = {
+  ts_col_day: "rv_f_day",
+  ts_col_level: "co_col_level",
+  ts_carrying: "fa_col_carrying",
+  ts_fair_value: "fa_f_fair",
+  ts_fv_adjustment: "acl_f_acq_fva",
   ts_col_forwards: "ts_forwards",
   ts_borrowings: "of_acct_2600",
   ts_col_bank: "of_acct_1020",
@@ -200,14 +208,18 @@ export class TsView {
   private investDetail(v: TsInvestment): string {
     const X = this.X, s = X.invSchedule(v)!, next = v.posted.length + 1, acts: string[] = [], amort = ["amortised_cost", "held_to_maturity"].includes(v.cls);
     if (!v.approvedBy && this.boss() && v.by !== this.who) acts.push(this.btn(`approvei:${v.id}`, "ts_approve", "primary"));
-    if (v.approvedBy && !v.bought && amort && this.reader()) acts.push(this.btn(`buy:${v.id}`, "ts_buy", "primary"));
+    if (v.approvedBy && !v.bought && this.reader()) acts.push(this.btn(`buy:${v.id}`, "ts_buy", "primary"));
     if (v.bought && next <= s.rows.length && s.rows[next - 1]!.to <= this.c.today && this.reader()) acts.push(this.btn(`periodi:${v.id}`, "ts_post_period", "primary", { d: tsIso(s.rows[next - 1]!.to) }));
-    const why = amort ? "" : noticeHtml(this.t, { level: "info", text: this.t("ts_fair_value_note") });
+    const why = amort ? "" : noticeHtml(this.t, { level: "info", text: this.t(X.investments.some((x) => x.id === v.id && ["fvoci", "available_for_sale"].includes(x.cls)) ? "ts_fv_oci_note" : "ts_fv_pl_note") });
+    const fv = amort ? "" : this.section("ts_fair_value", `${v.fair.length ? this.table(["ts_col_day", "ts_col_fair_value", "ts_col_source", "ts_col_level"], v.fair.map((x) => [`<bdi>${tsEsc(tsIso(x.day))}</bdi>`, tsEsc(this.money(x.value, v.currency)), tsEsc(this.t(`ts_fvs_${x.source}`)), tsEsc(String(x.level))]), [1, 3]) : this.none("ts_no_fair_value")}`
+      + `<div class="cards"><div class="card"><span>${tsEsc(this.t("ts_carrying"))}</span><strong>${tsEsc(this.money(X.carrying(v.id), v.currency))}</strong></div><div class="card"><span>${tsEsc(this.t("ts_fv_adjustment"))}</span><strong>${tsEsc(this.money(v.fvAdj, v.currency))}</strong></div></div>`
+      + (v.sold ? `<p>${this.c.chip("confirmed")} ${tsEsc(this.t("ts_sold_on", { d: tsIso(v.sold) }))}</p>` : v.bought && this.reader() ? `<div class="acl-form">${this.field("tsFDay", "fvday", "ts_col_day", "of_hint_date", "numeric")}${this.field("tsFVal", "fvval", "ts_col_fair_value", "raw:981000.00", "decimal")}${this.select("tsFSrc", "fvsrc", "ts_col_source", TI_FV.sources.map((k) => [k, this.t(`ts_fvs_${k}`)] as [string, string]))}${this.select("tsFLvl", "fvlvl", "ts_col_level", TI_FV.levels.map((k) => [String(k), this.t(`ts_fvl_${k}`)] as [string, string]))}</div><div class="acl-acts">${this.btn(`remeasure:${v.id}`, "ts_remeasure", "primary")}</div>`
+        + `<div class="acl-form">${this.field("tsSDay", "sday", "ts_col_day", "of_hint_date", "numeric")}${this.field("tsSPro", "spro", "ts_col_proceeds", "raw:990000.00", "decimal")}</div><div class="acl-acts">${this.btn(`sell:${v.id}`, "ts_sell")}</div>` : ""), "ts_fair_value_rule");
     const stages = (v.framework === "us_gaap" ? ["lifetime"] : ["1", "2", "3"]).map((k) => [k, this.t(`ts_stage_${k}`)] as [string, string]);
     const risk = `<p>${tsEsc(this.t("ts_risk_now", { s: this.t(`ts_stage_${v.stage}`), p12: tsBp(v.pd12Bp), pl: tsBp(v.pdLifeBp), l: tsBp(v.lgdBp) }))}</p>${v.riskSource ? `<p class="note">${tsEsc(this.t("ts_risk_source", { s: v.riskSource }))}</p>` : ""}`
       + `<div class="cards"><div class="card"><span>${tsEsc(this.t("ts_ecl_now"))}</span><strong>${tsEsc(this.money(v.riskSource ? X.expectedLoss(v.id) : 0, v.currency))}</strong></div><div class="card"><span>${tsEsc(this.t("ts_allowance_booked"))}</span><strong>${tsEsc(this.money(v.allowance, v.currency))}</strong></div><div class="card"><span>${tsEsc(this.t("ts_gross"))}</span><strong>${tsEsc(this.money(X.gross(v), v.currency))}</strong></div></div>`
       + (this.reader() ? `<div class="acl-form">${this.select("tsRStage", "rstage", "ts_col_stage", stages)}${this.field("tsRP12", "rp12", "ts_f_pd12", "raw:0.50", "decimal")}${this.field("tsRPl", "rpl", "ts_f_pdlife", "raw:3.00", "decimal")}${this.field("tsRLgd", "rlgd", "ts_f_lgd", "raw:45.00", "decimal")}${this.field("tsRSrc", "rsrc", "ts_col_source", "ts_hint_source")}</div><div class="acl-acts">${this.btn(`risk:${v.id}`, "ts_save_risk")}${v.bought && v.riskSource ? this.btn(`ecl:${v.id}`, "ts_post_ecl", "primary") : ""}</div>` : "");
-    return `${this.section(v.name, `<p>${this.approvedCell(v)} · ${tsEsc(this.t(`ts_class_${v.cls}`))}</p>${why}${this.acts(acts)}`, undefined, true)}${this.section("ts_schedule", this.scheduleTable(s.rows, v.currency, s.rate), "ts_schedule_rule")}${this.section("ts_credit_loss", risk, "ts_credit_loss_rule")}`;
+    return `${this.section(v.name, `<p>${this.approvedCell(v)} · ${tsEsc(this.t(`ts_class_${v.cls}`))}</p>${why}${this.acts(acts)}`, undefined, true)}${fv}${this.section("ts_schedule", this.scheduleTable(s.rows, v.currency, s.rate), "ts_schedule_rule")}${this.section("ts_credit_loss", risk, "ts_credit_loss_rule")}`;
   }
   private hedgePage(): string {
     const X = this.X, day = this.c.today;
@@ -278,6 +290,8 @@ export class TsView {
     if (L.ok) { X.approveBorrowing(L.id!, J); ok(X.draw(L.id!, A)); ok(X.postBorrowingPeriod(L.id!, 1, A)); X.testCovenants(L.id!, today, A, { ebitda: 25_000_000, evidence: this.t("ts_s_evidence") }); }
     const V = X.addInvestment({ name: this.t("ts_s_bond"), issuer: this.t("ts_s_issuer"), face: 10_000_000, price: 9_730_000, couponBp: 400, dayCount: "30_360", every: 12, start, maturity: mat, model: "hold_to_collect", sppi: true, framework: "ifrs9" }, A);
     if (V.ok) { X.approveInvestment(V.id!, J); ok(X.buy(V.id!, A)); X.setRisk(V.id!, { stage: 1, pd12Bp: 50, pdLifeBp: 300, lgdBp: 4500, source: this.t("ts_s_rating") }, A); ok(X.postCreditLoss(V.id!, start, A)); ok(X.postInvestmentPeriod(V.id!, 1, A)); }
+    const W = X.addInvestment({ name: this.t("ts_s_bond_2"), issuer: this.t("ts_s_issuer"), face: 5_000_000, price: 5_000_000, couponBp: 500, dayCount: "30_360", every: 12, start, maturity: mat, model: "hold_to_collect_and_sell", sppi: true, framework: "ifrs9" }, A);
+    if (W.ok) { X.approveInvestment(W.id!, J); ok(X.buy(W.id!, A)); X.setRisk(W.id!, { stage: 1, pd12Bp: 50, pdLifeBp: 300, lgdBp: 4500, source: this.t("ts_s_rating") }, A); ok(X.remeasure(W.id!, { day: addMonths(start, 6), value: 5_080_000, source: "dealer_quote", level: 2 }, A)); }
     const due = addMonths(today, 2), trade = addMonths(today, -1);
     // The hedged payable is in a currency other than the books' own: euros, or US dollars when the books are in euros.
     const fx = this.otherCur();
@@ -327,6 +341,8 @@ export class TsView {
     else if (k === "periodi") { const i = X.investments.find((x) => x.id === v); if (i) this.said(X.postInvestmentPeriod(v, i.posted.length + 1, who), "ts_ok_sent"); }
     else if (k === "test") { const eb = (f["ceb"] ?? "").trim() ? this.amt("ceb") : undefined; if (eb === null) this.said({ ok: false, why: "ts_why_amount" }, ""); else this.said(X.testCovenants(v, (f["cday"] ?? "").trim() || this.c.today, who, eb !== undefined ? { ebitda: eb, evidence: f["cev"] ?? "" } : undefined), "ts_ok_tested"); }
     else if (k === "risk") { const st = f["rstage"] ?? (X.investments.find((x) => x.id === v)?.framework === "us_gaap" ? "lifetime" : "1"); this.said(X.setRisk(v, { stage: st === "lifetime" ? "lifetime" : Number(st), pd12Bp: this.bp("rp12") ?? -1, pdLifeBp: this.bp("rpl") ?? -1, lgdBp: this.bp("rlgd") ?? -1, source: f["rsrc"] ?? "" }, who), "ts_ok_saved"); }
+    else if (k === "remeasure") { const cur = X.investments.find((x) => x.id === v)?.currency ?? X.base; if (this.said(X.remeasure(v, { day: (f["fvday"] ?? "").trim() || this.c.today, value: this.amt("fvval", cur) ?? -1, source: f["fvsrc"] ?? TI_FV.sources[0]!, level: Number(f["fvlvl"] ?? TI_FV.levels[0]) }, who), "ts_ok_sent")) this.clear(["fvday", "fvval"]); }
+    else if (k === "sell") { const cur = X.investments.find((x) => x.id === v)?.currency ?? X.base; if (this.said(X.sell(v, { day: (f["sday"] ?? "").trim() || this.c.today, proceeds: this.amt("spro", cur) ?? -1 }, who), "ts_ok_sent")) this.clear(["sday", "spro"]); }
     else if (k === "ecl") this.said(X.postCreditLoss(v, this.c.today, who), "ts_ok_sent");
     else if (k === "validate") this.said(X.validatePolicy(v, who), "ts_ok_validated");
     else if (k === "designate") { const pol = f["dpol"] ?? X.policies.find((p) => p.validatedBy)?.id ?? "", ex = f["dexp"] ?? X.exposures.find((x) => !x.settled)?.id ?? ""; this.said(X.designate(v, { policy: pol, exposure: ex, from: this.c.today }, who), "ts_ok_designated"); }

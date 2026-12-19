@@ -3778,6 +3778,97 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_inv_more.test.ts; project doc claude/lynkomni-lynkinv-tasks.md"
+  },
+  {
+   "id": "ACC-01",
+   "title": "Support centres that serve each other",
+   "does": "Facilities and IT send costs to each other and to two sales centres in a reciprocal cycle, simulated, run once and approved by a second person",
+   "products": [
+    "lynkacc"
+   ],
+   "passes": "Each centre's total is solved exactly, every sender clears to nothing and the final receivers hold every own cost",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_acc_more.test.ts; project doc claude/lynkomni-lynkacc-tasks.md"
+  },
+  {
+   "id": "ACC-02",
+   "title": "Reciprocal totals that do not divide evenly",
+   "does": "The same cycle with shares whose totals are fractions of a cent",
+   "products": [
+    "lynkacc"
+   ],
+   "passes": "Totals are rounded once, the shares add up exactly and the senders still clear; a step-down cycle still refuses the circle",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_acc_more.test.ts; project doc claude/lynkomni-lynkacc-tasks.md"
+  },
+  {
+   "id": "ACC-03",
+   "title": "Allocation on the plan",
+   "does": "An approved reciprocal cycle run on the plan budget beside the month's actual run",
+   "products": [
+    "lynkacc"
+   ],
+   "passes": "The plan run never posts, gives the same fingerprint again, and stands beside the actual by receiver with the difference",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_acc_more.test.ts; project doc claude/lynkomni-lynkacc-tasks.md"
+  },
+  {
+   "id": "ACC-04",
+   "title": "Product cost estimate and variances",
+   "does": "Machine-hour activity prices, a chair's cost estimate released by someone other than its preparer, and a lot of 120 chairs",
+   "products": [
+    "lynkacc"
+   ],
+   "passes": "The standard and every price and quantity variance match the hand-worked cost sheet and add up exactly to actual less standard",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_acc_more.test.ts; project doc claude/lynkomni-lynkacc-tasks.md"
+  },
+  {
+   "id": "ACC-05",
+   "title": "Bond at fair value through other comprehensive income",
+   "does": "A bond bought at par, remeasured twice from a dealer quote and an exchange price, then sold",
+   "products": [
+    "lynkacc"
+   ],
+   "passes": "Changes go to the fair value reserve, each posting waits for a second person, and on sale nothing is left on the investment, adjustment or reserve",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_acc_more.test.ts; project doc claude/lynkomni-lynkacc-tasks.md"
+  },
+  {
+   "id": "ACC-06",
+   "title": "Bond at fair value through profit or loss",
+   "does": "A bond remeasured from a valuation model and sold; an amortised cost bond asked for a fair value",
+   "products": [
+    "lynkacc"
+   ],
+   "passes": "Every change goes to profit or loss, the life-time loss is exactly proceeds less cost, and amortised cost has no fair value to record",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_acc_more.test.ts; project doc claude/lynkomni-lynkacc-tasks.md"
+  },
+  {
+   "id": "ACC-07",
+   "title": "Finance agent in controlling",
+   "does": "LynkAssist's agent acting for Johnny reads a cost centre and its budget variance, drafts a simulation and a budget move",
+   "products": [
+    "lynkacc"
+   ],
+   "passes": "Reads and drafts run as Johnny and write nothing to the books; running a cycle can never be given to an agent",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_acc_more.test.ts; project doc claude/lynkomni-lynkacc-tasks.md"
   }
  ]
 }

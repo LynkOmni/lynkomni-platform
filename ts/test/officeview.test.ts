@@ -183,6 +183,11 @@ test("Controlling starts empty, then the sample shows centres, a run in the book
   assert.ok(v.co.X.centre("CC-NEW"));
   assert.ok(v.draw("lynkacc", "acc_centres").includes(EN["co_why_code"]!));
   for (const p of CO_PAGES) assert.ok(!/MISSING:/.test(v.co.draw(p)), p);
+  // The reciprocal cycle ran on the plan budget without posting; product costing shows the released standard and the lot's variances.
+  assert.equal(v.co.X.planRuns.length, 1);
+  const hc = v.draw("lynkacc", "acc_costing");
+  assert.ok(hc.includes(EN["co_variances"]!) && hc.includes(EN["co_variance_total"]!.split("{")[0]!), "costing shows the variances");
+  assert.equal(v.co.X.estimates[0]!.state, "released");
 });
 test("Territories, quotas and the forecast start empty, then the sample shows a live model, an approved plan, calls, a change from above and a snapshot", () => {
   const v = view();
@@ -307,7 +312,11 @@ test("The treasury starts empty, then the sample shows loans with covenants, a b
   v.act("of:ts:sample");
   for (const p of TS_PAGES) { const h = v.ts.draw(p); assert.ok(h.includes(EN["ts_sample_on"]!), `${p} is labelled Sample`); assert.ok(!/MISSING:/.test(h), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); }
   const X = v.ts.X;
-  assert.equal(X.borrowings.length, 1); assert.equal(X.investments.length, 1); assert.equal(X.forwards.length, 1);
+  assert.equal(X.borrowings.length, 1); assert.equal(X.investments.length, 2); assert.equal(X.forwards.length, 1);
+  //    The second bond is at fair value through other comprehensive income: its sample fair value is on its page, with sell and record.
+  const fv = X.investments[1]!; assert.equal(fv.cls, "fvoci"); assert.equal(fv.fair.length, 1);
+  v.act(`of:ts:open:${fv.id}`); const hf = v.ts.draw("acc_investments");
+  assert.ok(hf.includes(EN["ts_fv_oci_note"]!) && hf.includes(EN["ts_remeasure"]!) && hf.includes(EN["ts_fvs_dealer_quote"]!) && !/MISSING:/.test(hf));
   assert.ok(X.forwards[0]!.hedge, "the forward hedges the euro payable under the validated policy");
   assert.ok(X.lastTest(X.borrowings[0]!.id), "the covenants were tested");
   //    The stress view writes nothing to the books.

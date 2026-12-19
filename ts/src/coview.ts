@@ -5,7 +5,7 @@
  *  here from LynkAcc's controlling engine (ts/src/colive.ts). Words live in web/office (prefix co_). The host binds data-act
  *  (of:co:...) and data-in (of:co:...). */
 import { LiveControlling, coCommitmentsFrom, coHeadcountFrom, coProcureGate, coTakeHeadcount } from "./colive.js";
-import type { CoCentreKind, CoCycleKind, CoBasis, CoDim, CoGroup, CoProfitBy, CoRole, CoSegment, CoSim, CoVersion, CoProfitRow } from "./colive.js";
+import type { CoCentreKind, CoCycleKind, CoBasis, CoDim, CoGroup, CoProfitBy, CoRole, CoSegment, CoSim, CoVersion, CoProfitRow, CoVariance } from "./colive.js";
 import { CONTROLLING } from "./controlling.generated.js";
 import type { LiveBooks } from "./acclive.js";
 import type { LiveProcure } from "./p2plive.js";
@@ -25,11 +25,34 @@ export interface CoCtx { t: Tf; money: (minor: number) => string; icon: (id: str
   /** LynkHR's people (head count by cost centre), when it is there. */
   workforce?: () => LiveWorkforce | null }
 /** LynkAcc's four pages and the doors in LynkStat, LynkCRM, LynkProj and LynkHR. */
-export const CO_PAGES = ["acc_centres", "acc_cycles", "acc_budgets", "acc_profit", "stat_controlling", "crm_profit", "pj_orders", "hr_centres"] as const;
+export const CO_PAGES = ["acc_centres", "acc_cycles", "acc_budgets", "acc_profit", "acc_costing", "stat_controlling", "crm_profit", "pj_orders", "hr_centres"] as const;
 const COV = CONTROLLING;
 /** Words that already exist elsewhere in LynkOmni with the same meaning are reused, never written twice. */
 const CO_SAME: Record<string, string> = {
-  co_ms_waiting: "co_es_waiting", co_segments: "co_col_segments", co_pl_allocated: "co_group_assessed", co_col_order: "gl_dim_internal_order", co_hint_figure: "co_s_floor",
+  co_col_plan: "co_ver_plan",
+  co_col_difference: "of_col_difference",
+  co_au_hour: "co_unit_hours",
+  co_au_unit: "co_unit_units",
+  co_col_activity: "pt_col_activity",
+  co_col_cost: "fa_col_cost",
+  co_col_price: "of_price",
+  co_release: "acl_release",
+  co_ces_draft: "of_state_draft",
+  co_ces_released: "so_o_released",
+  co_ces_replaced: "fc_ps_replaced",
+  co_lk_overhead: "co_okind_overhead",
+  co_col_line: "of_col_line",
+  co_col_source: "fa_col_source",
+  co_col_product: "gl_dim_product",
+  co_hint_source: "co_s_mat_source",
+  co_hint_line: "co_s_mat_1",
+  co_lk_activity: "pt_col_activity",
+  co_why_amount: "acl_why_amount",
+  co_ms_waiting: "co_es_waiting",
+  co_segments: "co_col_segments",
+  co_pl_allocated: "co_group_assessed",
+  co_col_order: "gl_dim_internal_order",
+  co_hint_figure: "co_s_floor",
   co_cs_draft: "gl_st_draft",
   co_cs_approved: "of_state_approved",
   co_cs_retired: "gw_state_retired",
@@ -99,7 +122,7 @@ const CO_SAME: Record<string, string> = {
   co_version: "gl_version_n",
   co_hint_rate: "ex_hint_receipt_over",
   co_s_heads: "gl_hint_measure",
-  co_s_hq: "fa_sample_office"
+  co_s_hq: "fa_sample_office",
 };
 const coEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** The people of the sample and their controlling roles; books approvals happen under the same ids. */
@@ -119,6 +142,8 @@ export class CoView {
   f: Record<string, string> = {}; probs: Record<string, (string | null)[]> = {};
   private grids: Record<string, DataGrid> = {};
   private boundTo: LiveBooks | null = null; private E!: LiveControlling; private sim: CoSim | null = null;
+  /** The lot whose variances are shown (typed in the actuals table, or the sample's). */
+  private lotActual: { product: string; lot: number; materials: { item: string; qty: number; amount: number }[]; activities: { activity: string; qty: number; amount: number }[]; overhead: number } | null = null;
   constructor(private c: CoCtx) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(CO_SAME[k] ?? k, v);
   private m = (n: number): string => coEsc(this.c.money(n));
@@ -189,6 +214,18 @@ export class CoView {
         { key: "by", label: "co_col_by", kind: "text", hint: "co_hint_by" },
         { key: "dim", label: "co_col_dim", kind: "choice", options: COV.cycles.receiver_dimensions.map((d) => [d, this.t(`gl_dim_${d}`)] as [string, string]) },
         { key: "receivers", label: "co_col_receivers", kind: "text", format: "code_short" }], 1, { basis: "key_figure", dim: "cost_centre" });
+      if (id === "cog_a") return new DataGrid(id, [
+        { key: "id", label: "co_col_activity", kind: "text", format: "code_short", example: "MACH" },
+        { key: "centre", label: "co_col_centre", kind: "choice", options: centres(["cost"]) },
+        { key: "unit", label: "co_col_unit", kind: "choice", options: COV.costing.activity_units.map((u) => [u, this.t(`co_au_${u}`)] as [string, string]) },
+        { key: "qty", label: "co_col_qty", kind: "amount", format: "count" },
+        { key: "cost", label: "co_col_cost", kind: "amount", format: "amount" }], 2, { unit: "hour" });
+      if (id === "cog_e" || id === "cog_v") return new DataGrid(id, [
+        { key: "kind", label: "co_col_kind", kind: "choice", options: [["material", this.t("co_lk_material")], ["activity", this.t("co_lk_activity")]] },
+        { key: "line", label: "co_col_line", kind: "text", hint: "co_hint_line" },
+        { key: "qty", label: "co_col_qty", kind: "amount", format: "count" },
+        { key: id === "cog_e" ? "price" : "amount", label: id === "cog_e" ? "co_col_price" : "co_col_amount", kind: "amount", format: "amount" },
+        ...(id === "cog_e" ? [{ key: "source", label: "co_col_source", kind: "text" as const, hint: "co_hint_source" }] : [])], 2, { kind: "material" });
       return new DataGrid(id, [
         { key: "centre", label: "co_col_centre", kind: "choice", options: centres(["cost"]) },
         { key: "group", label: "co_col_group", kind: "choice", options: CO_GROUPS.map((g) => [g, this.t(`co_group_${g}`)] as [string, string]) },
@@ -211,6 +248,7 @@ export class CoView {
       case "acc_cycles": return this.cyclesPage();
       case "acc_budgets": return this.budgetsPage();
       case "acc_profit": return this.profitPage("acc_profit");
+      case "acc_costing": return this.costingPage();
       case "stat_controlling": return this.statPage();
       case "crm_profit": return this.profitPage("crm_profit");
       case "pj_orders": return this.ordersDoor();
@@ -264,7 +302,7 @@ export class CoView {
     const month = (this.f["month"] ?? "").trim() || coPrevMonth(this.c.today.slice(0, 7));
     const detail = open ? this.section("co_segments", `${this.table(["co_col_sender", "co_col_accounts", "co_col_basis", "co_col_dim", "co_col_receivers"], open.segments.map((s) => [this.centreCell(s.sender), coEsc(s.accounts.join(", ") || "—"),
       coEsc(`${this.t(`co_basis_${s.basis}`)}${s.figure ? ` · ${s.figure}` : ""}${s.shares ? ` · ${s.shares.map((x) => coPct(x)).join(" / ")}` : ""}${s.rate ? ` · ${this.c.money(s.rate)}` : ""}`), coEsc(this.t(`gl_dim_${s.dim}`)), `<bdi>${coEsc(s.receivers.join(", "))}</bdi>`]))}
-      <div class="acl-form">${this.field("coMonth", "month", "co_col_month", "co_hint_month", "numeric")}</div><div class="acl-acts">${this.can("prepare") ? this.btn(`simulate:${open.id}`, "co_simulate", "primary", { month }) : this.why("co_why_accountant_runs")}</div>${this.simHtml(open.id, open.kind)}`, "co_sim_rule") : "";
+      <div class="acl-form">${this.field("coMonth", "month", "co_col_month", "co_hint_month", "numeric")}</div><div class="acl-acts">${this.can("prepare") ? this.btn(`simulate:${open.id}`, "co_simulate", "primary", { month }) : this.why("co_why_accountant_runs")}</div>${this.simHtml(open.id, open.kind)}${this.planHtml(open.id, month)}`, "co_sim_rule") : "";
     const runs = X.runs.slice().reverse().map((r) => {
       const st = X.runState(r), a: string[] = [];
       if (st === "waiting") a.push(this.can("approve") && r.by !== this.who ? this.btn(`books:${r.pending}`, "co_approve_books", "primary") : this.why(r.by === this.who ? "co_why_own" : "co_why_finance_approves"));
@@ -284,6 +322,37 @@ export class CoView {
     return `<h3>${coEsc(this.t("co_sim_of", { month: s.month }))}</h3>${moves.length ? this.table(["co_col_segment", "co_col_sender", "co_col_receiver", "co_col_account", "co_col_amount"], moves, [0, 4]) : this.none("co_sim_nothing")}
       <p><strong>${coEsc(this.t("co_sim_total", { amount: this.c.money(s.total) }))}</strong>${kind === "absorption" ? ` · ${coEsc(this.t("co_under", { amount: this.c.money(s.under) }))}` : ""}</p>${s.skipped.length ? `<p class="note">${coEsc(this.t("co_skipped", { list: s.skipped.map((x) => x + 1).join(", ") }))}</p>` : ""}
       <p class="note">${coEsc(this.t("co_fingerprint"))} <bdi class="of-nowrap">${coEsc(s.fingerprint.slice(0, 16))}</bdi></p><div class="acl-acts">${run}</div>`;
+  }
+  /** An approved cycle run on a budget version (never posted), and plan beside actual by receiver. */
+  private planHtml(id: string, month: string): string {
+    const X = this.X, c = X.cycle(id); if (!c || c.state !== "approved") return "";
+    const ver = (this.f["pver"] ?? "plan") as CoVersion, p = X.planRuns.find((x) => x.cycle === id && x.version === ver && x.month === month);
+    const rows = p ? X.planVsActual(id, ver, month).map((r) => [this.centreCell(r.receiver), this.m(r.plan), this.m(r.actual), this.m(r.difference)]) : [];
+    return `<h3>${coEsc(this.t("co_plan_run"))}</h3><p class="note">${coEsc(this.t("co_plan_rule"))}</p><div class="acl-form">${this.select("coPv", "pver", "co_col_version", COV.budgets.versions.map((v) => [v, this.t(`co_ver_${v}`)] as [string, string]))}</div>
+      <div class="acl-acts">${this.can("prepare") ? this.btn(`plan:${id}`, "co_run_plan") : this.why("co_why_accountant_runs")}</div>${p ? `${this.table(["co_col_receiver", "co_col_plan", "co_col_actual", "co_col_difference"], rows, [1, 2, 3])}<p class="note">${coEsc(this.t("co_fingerprint"))} <bdi class="of-nowrap">${coEsc(p.fingerprint.slice(0, 16))}</bdi></p>` : ""}`;
+  }
+  /** Product costing: activity types with their prices, cost estimates released as standards, and the variances of a lot. */
+  private costingPage(): string {
+    const X = this.X, y = this.year();
+    const acts = X.activities.filter((a) => a.year === y).map((a) => [`<bdi>${coEsc(a.id)}</bdi>`, this.centreCell(a.centre), coEsc(this.t(`co_au_${a.unit}`)), coEsc(String(a.qty / 1000)), this.m(a.cost), this.m(X.activityAmount(a.id, y, 1000) ?? 0)]);
+    const actForm = this.can("setup") ? `${this.gridHtml("cog_a")}<div class="acl-acts">${this.btn("acts", "co_save_activities", "primary")}</div>` : "";
+    const ests = X.estimates.map((e) => {
+      const a: string[] = [];
+      if (e.state === "draft") a.push(e.by !== this.who && (COV.costing.release as readonly string[]).includes(this.role()) ? this.btn(`release:${e.id}`, "co_release", "primary") : this.why(e.by === this.who ? "co_why_own" : "co_why_finance_approves"));
+      return [`<strong>${coEsc(e.product)}</strong><br><span class="note"><bdi>${coEsc(e.id)}</bdi></span>`, coEsc(String(e.lot / 1000)), this.m(e.total), this.m(e.unit), coEsc(this.t(`co_ces_${e.state}`)), this.acts(a)];
+    });
+    const open = X.estimates.find((e) => e.id === this.open) ?? X.estimates.find((e) => e.state === "released") ?? X.estimates[0];
+    const lines = open ? [...open.materials.map((m) => [coEsc(this.t("co_lk_material")), coEsc(m.item), coEsc(String(m.qty / 1000)), this.m(m.price), this.m(m.amount)]),
+      ...open.activities.map((a) => [coEsc(this.t("co_lk_activity")), `<bdi>${coEsc(a.activity)}</bdi>`, coEsc(String(a.qty / 1000)), "", this.m(a.amount)]),
+      [coEsc(this.t("co_lk_overhead")), coEsc(coPct(open.overheadBp)), "", "", this.m(open.overhead)]] : [];
+    const estForm = this.can("prepare") ? `<h3>${coEsc(this.t("co_new_estimate"))}</h3><div class="acl-form">${this.field("coEp", "eprod", "co_col_product", "co_hint_product")}${this.field("coEl", "elot", "co_col_lot", "fmt:count", "decimal")}${this.field("coEo", "eoh", "co_col_overhead", "fmt:count", "decimal")}</div>${this.gridHtml("cog_e")}<div class="acl-acts">${this.btn("estimate", "co_add_estimate", "primary")}</div>` : "";
+    const v: CoVariance | null = this.lotActual ? X.variances(this.lotActual.product, this.lotActual) : null;
+    const vrows = v ? v.rows.map((r) => [coEsc(r.kind === "overhead" ? this.t("co_lk_overhead") : r.line), coEsc(this.t(`co_lk_${r.kind}`)), this.m(r.standard), this.m(r.actual), this.m(r.price), this.m(r.quantity)]) : [];
+    const varForm = X.estimates.some((e) => e.state === "released") ? `<h3>${coEsc(this.t("co_actual_lot"))}</h3><div class="acl-form">${this.select("coVp", "vprod", "co_col_product", X.estimates.filter((e) => e.state === "released").map((e) => [e.product, e.product] as [string, string]))}${this.field("coVl", "vlot", "co_col_lot", "fmt:count", "decimal")}${this.field("coVo", "voh", "co_col_overhead_actual", "fmt:amount", "decimal")}</div>${this.gridHtml("cog_v")}<div class="acl-acts">${this.btn("variances", "co_work_variances", "primary")}</div>` : "";
+    return `${this.top("acc_costing")}
+      ${this.section("co_activities", (acts.length ? this.table(["co_col_activity", "co_col_centre", "co_col_unit", "co_col_qty", "co_col_cost", "co_col_price"], acts, [3, 4, 5]) : this.none()) + actForm, "co_activities_rule")}
+      ${this.section("co_estimates", `${ests.length ? this.table(["co_col_product", "co_col_lot", "co_col_total", "co_col_unit_cost", "wf_col_state", "of_col_action"], ests, [1, 2, 3]) : this.none()}${open ? `<h3>${coEsc(this.t("co_estimate_of", { product: open.product }))}</h3>${this.table(["co_col_kind", "co_col_line", "co_col_qty", "co_col_price", "co_col_amount"], lines, [2, 3, 4])}` : ""}${estForm}`, "co_estimates_rule")}
+      ${this.section("co_variances", `${v ? `${this.table(["co_col_line", "co_col_kind", "co_col_standard", "co_col_actual", "co_col_price_var", "co_col_qty_var"], vrows, [2, 3, 4, 5])}<p><strong>${coEsc(this.t("co_variance_total", { amount: this.c.money(v.total) }))}</strong></p>` : this.none()}${varForm}`, "co_variances_rule")}`;
   }
   private budgetsPage(): string {
     const X = this.X, y = this.year(), ver = (this.f["ver"] ?? "plan") as CoVersion, vs = X.versionState(ver, y);
@@ -385,6 +454,16 @@ export class CoView {
     X.moveOrder("IO-1", "released", A); X.setOrderRules("IO-1", [{ centre: "CC-SN", bp: 6000 }, { centre: "CC-SS", bp: 4000 }], A);
     X.askException({ ref: "PR-1001", centre: "CC-SS", group: "staff", month, amount: 250_000, reason: this.t("co_s_reason") }, "u-staff");
     X.moveBudget({ from: "CC-SN", to: "CC-SS", group: "staff", month, amount: 50_000, reason: this.t("co_s_move_reason") }, A);
+    // support centres that serve each other (facilities and IT), shared out together; run on the plan budget
+    const rc = X.addCycle({ text: this.t("co_s_cycle_3"), kind: "reciprocal", segments: [
+      { name: "FAC", sender: "CC-FAC", accounts: ["6000"], basis: "shares", shares: [2000, 3000, 5000], dim: "cost_centre", receivers: ["CC-IT", "CC-SN", "CC-SS"] },
+      { name: "IT", sender: "CC-IT", accounts: ["6300", "6100"], basis: "shares", shares: [1000, 4000, 5000], dim: "cost_centre", receivers: ["CC-FAC", "CC-SN", "CC-SS"] }] }, A);
+    if (rc.ok) { X.approveCycle(rc.id!, F); X.planRun(rc.id!, "plan", month, A); }
+    // product costing: machine hours on facilities, a cost estimate released as the standard, and one lot's actuals
+    X.setActivity({ id: "MACH", centre: "CC-FAC", unit: "machine_hour", year: y, qty: 2_000_000, cost: 4_000_000 }, A);
+    const est = X.addEstimate({ product: this.t("co_hint_product"), year: y, lot: 100_000, overheadBp: 1000, materials: [{ item: this.t("co_s_mat_1"), qty: 50_000, price: 400, source: this.t("co_s_mat_source") }, { item: this.t("co_s_mat_2"), qty: 100_000, price: 250, source: this.t("co_s_mat_source") }], activities: [{ activity: "MACH", qty: 30_000 }] }, A);
+    if (est.ok) X.releaseEstimate(est.id!, F, `${y}-01-01`);
+    this.lotActual = { product: this.t("co_hint_product"), lot: 100_000, overhead: 4_800, materials: [{ item: this.t("co_s_mat_1"), qty: 55_000, amount: 20_900 }, { item: this.t("co_s_mat_2"), qty: 100_000, amount: 25_000 }], activities: [{ activity: "MACH", qty: 32_000, amount: 67_200 }] };
     this.f["month"] = month; this.f["year"] = y; this.who = "u-amina"; this.sampleOn = true;
   }
 
@@ -405,7 +484,7 @@ export class CoView {
     if (k !== "grid") this.note = null;
     if (k === "sample") this.loadSample();
     else if (k === "go") this.jump = v;
-    else if (k === "grid") { const rest = parts.slice(3).join(":"); for (const id of ["cog_c", "cog_f", "cog_s", "cog_b"]) { const n = this.grid(id).act(rest); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; if (n >= 0) break; } }
+    else if (k === "grid") { const rest = parts.slice(3).join(":"); for (const id of ["cog_c", "cog_f", "cog_s", "cog_b", "cog_a", "cog_e", "cog_v"]) { const n = this.grid(id).act(rest); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; if (n >= 0) break; } }
     else if (k === "open") { this.open = this.open === v ? "" : v; this.sim = null; }
     else if (k === "centres") this.rowsSave("cog_c", (r) => X.addCentre({ code: r["code"] ?? "", name: r["name"] ?? "", kind: (r["kind"] ?? "cost") as CoCentreKind, parent: (r["parent"] ?? "").trim().toUpperCase() || null, profit: (r["profit"] ?? "").trim().toUpperCase() || null, owner: r["owner"] ?? "", from: this.c.today }, who));
     else if (k === "close") this.said(X.closeCentre(v, this.c.today, who), "co_ok_closed");
@@ -440,6 +519,24 @@ export class CoView {
       const r = X.addCycle({ text: f["ctext"] ?? "", kind, segments: segs }, who);
       if (this.said(r, "co_ok_cycle")) { f["ctext"] = ""; f["rate"] = ""; g.reset(1); this.open = r.id!; }
     }
+    else if (k === "plan") { const r = X.planRun(v, (f["pver"] ?? "plan") as CoVersion, (f["month"] ?? "").trim() || coPrevMonth(this.c.today.slice(0, 7)), who); this.said("fingerprint" in r ? { ok: true } : r, "co_ok_plan"); }
+    else if (k === "acts") this.rowsSave("cog_a", (r) => X.setActivity({ id: r["id"] ?? "", centre: r["centre"] ?? "", unit: r["unit"] ?? "hour", year: this.year(), qty: parseAmount((r["qty"] ?? "").trim(), 3) ?? -1, cost: parseAmount((r["cost"] ?? "").trim(), 2) ?? -1 }, who));
+    else if (k === "estimate") {
+      const g = this.grid("cog_e"), rows = g.filled(), num = (x: string | undefined, d: number): number => parseAmount((x ?? "").trim(), d) ?? -1;
+      const r = X.addEstimate({ product: f["eprod"] ?? "", year: this.year(), lot: num(f["elot"], 3), overheadBp: (f["eoh"] ?? "").trim() ? num(f["eoh"], 2) : 0,
+        materials: rows.filter((x) => (x["kind"] ?? "material") === "material").map((x) => ({ item: x["line"] ?? "", qty: num(x["qty"], 3), price: num(x["price"], 2), source: x["source"] ?? "" })),
+        activities: rows.filter((x) => x["kind"] === "activity").map((x) => ({ activity: (x["line"] ?? "").trim().toUpperCase(), qty: num(x["qty"], 3) })) }, who);
+      if (this.said(r, "co_ok_estimate")) { f["eprod"] = ""; f["elot"] = ""; f["eoh"] = ""; g.reset(2); this.open = r.id!; }
+    }
+    else if (k === "release") this.said(X.releaseEstimate(v, who, this.c.today), "co_ok_released");
+    else if (k === "variances") {
+      const g = this.grid("cog_v"), rows = g.filled(), num = (x: string | undefined, d: number): number => parseAmount((x ?? "").trim(), d) ?? -1;
+      const product = f["vprod"] || X.estimates.find((e) => e.state === "released")?.product || "", lot = num(f["vlot"], 3);
+      const a = { product, lot, overhead: (f["voh"] ?? "").trim() ? num(f["voh"], 2) : 0, materials: rows.filter((x) => (x["kind"] ?? "material") === "material").map((x) => ({ item: x["line"] ?? "", qty: num(x["qty"], 3), amount: num(x["amount"], 2) })),
+        activities: rows.filter((x) => x["kind"] === "activity").map((x) => ({ activity: (x["line"] ?? "").trim().toUpperCase(), qty: num(x["qty"], 3), amount: num(x["amount"], 2) })) };
+      const bad = lot <= 0 || a.overhead < 0 || [...a.materials, ...a.activities].some((x) => x.qty < 0 || x.amount < 0);
+      if (bad || !X.variances(product, a)) this.said({ ok: false, why: "co_why_lot" }, ""); else { this.lotActual = a; this.note = { ok: true, text: this.t("co_ok_variances") }; }
+    }
     else if (k === "budget") this.rowsSave("cog_b", (r) => X.setBudget({ version: (f["ver"] ?? "plan") as CoVersion, centre: r["centre"] ?? "", group: (r["group"] ?? "staff") as CoGroup, month: (r["month"] ?? "").trim(), amount: parseAmount((r["amount"] ?? "").trim(), 2) ?? -1 }, who));
     else if (k === "bapprove") this.said(X.approveBudget(v as CoVersion, parts[4] ?? this.year(), who), "co_ok_budget_approved");
     else if (k === "move") { if (this.said(X.moveBudget({ from: (f["mfrom"] ?? "") || null, to: f["mto"] ?? X.centres.find((c) => c.kind === "cost")?.code ?? "", group: (f["mgroup"] ?? "staff") as CoGroup, month: (f["mmonth"] ?? "").trim(), amount: parseAmount((f["mamount"] ?? "").trim(), 2) ?? -1, reason: f["mreason"] ?? "" }, who), "co_ok_move")) { f["mamount"] = ""; f["mreason"] = ""; } }
@@ -454,7 +551,7 @@ export class CoView {
     if (rest === "who") { this.who = value; this.note = null; }
     else if (rest === "f:by") { this.by = value as CoProfitBy; this.f["by"] = value; }
     else if (rest.startsWith("f:")) this.f[rest.slice(2)] = value;
-    else if (rest.startsWith("grid:")) { const more = rest.slice(5); for (const id of ["cog_c", "cog_f", "cog_s", "cog_b"]) if (this.grid(id).input(more, value)) break; }
+    else if (rest.startsWith("grid:")) { const more = rest.slice(5); for (const id of ["cog_c", "cog_f", "cog_s", "cog_b", "cog_a", "cog_e", "cog_v"]) if (this.grid(id).input(more, value)) break; }
     return true;
   }
 }
