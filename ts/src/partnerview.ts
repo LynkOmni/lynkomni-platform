@@ -11,6 +11,7 @@ import type { LiveBooks } from "./acclive.js";
 import { SandboxPayoutRail } from "./explive.js";
 import { ACC_PEOPLE } from "./accview.js";
 import { noticeHtml } from "./errorbox.js";
+import { PARTNER_PROGRAMME } from "./partners.generated.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridRow } from "./datagrid.js";
 import { parseAmount } from "./enterprise.js";
@@ -436,7 +437,7 @@ export class PtView {
     X.writePost(J, { kind: "news", text: this.t("pt_s_post_news"), audience: "all" });
     if (seller) X.writePost(seller, { kind: "question", text: this.t("pt_s_post_question"), audience: "all" });
     const a4 = accs[4];
-    if (seller && a4) X.importRegistration(seller, { format: "lynkomni.partner.registration.v1", partner_ref: "CRM-1042", customer: { name: a4.name, country: a4.country, industry: a4.industry }, product: this.t("pt_s_product_3"), amount: usd(18_000), currency: cur, close });
+    if (seller && a4) X.importRegistration(seller, { format: PARTNER_PROGRAMME.exchange.formats.in, partner_ref: "CRM-1042", customer: { name: a4.name, country: a4.country, industry: a4.industry }, product: this.t("pt_s_product_3"), amount: usd(18_000), currency: cur, close });
     this.who = J; this.open = ref.id ?? ""; this.portalAs = grace; this.sampleOn = true; delete this.grids["ptg_tiers"];
   }
 

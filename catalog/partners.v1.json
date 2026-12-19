@@ -226,8 +226,8 @@
  },
  "exchange": {
   "formats": {
-   "in": "lynkomni.partner.registration.v1",
-   "out": "lynkomni.partner.update.v1"
+   "in": "partner-registration.v1",
+   "out": "partner-update.v1"
   },
   "ref_max": 64,
   "updates": [

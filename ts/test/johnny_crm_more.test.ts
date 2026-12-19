@@ -211,7 +211,7 @@ test("CRM-13 leads offered to partners, a partner's own CRM through the open API
   assert.ok(pt.log.some((x) => x.what === "accept_lead" && x.who === vic && !x.ok), "a refused answer is logged");
 
   // 2. Litware keeps its own CRM: registrations come through the open API with Litware's own reference.
-  const msg = (over: Record<string, unknown> = {}) => ({ format: "lynkomni.partner.registration.v1", partner_ref: "LW-2027-001", customer: { name: "Adatum (sample)", country: "US", industry: "Retail" },
+  const msg = (over: Record<string, unknown> = {}) => ({ format: "partner-registration.v1", partner_ref: "LW-2027-001", customer: { name: "Adatum (sample)", country: "US", industry: "Retail" },
     product: "Analytics", amount: usd(75_000), currency: "USD", close: "2027-03-25", ...over });
   assert.equal(pt.importRegistration(lee, msg({ format: "csv" })).why, "pt_why_format");
   assert.equal(pt.importRegistration(lee, msg({ partner_ref: "LW 2027/001" })).why, "pt_why_ref");
