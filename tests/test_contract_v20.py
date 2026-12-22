@@ -34,7 +34,8 @@ class ContractV20(unittest.TestCase):
                 self.assertEqual(set(new) - set(old), NEW, name)
                 widened.append(name)
         self.assertIn("EmulatorConnected", widened)
-        self.assertEqual(set(V20["events"]["EmulatorConnected"]["payload"]["properties"]["emulator"]["enum"]), set(E.EMULATORS))
+        self.assertEqual(set(V20["events"]["EmulatorConnected"]["payload"]["properties"]["emulator"]["enum"]),
+                         {e for e, x in E.EMULATORS.items() if x.get("contract_since", 7) <= 20})      # a later emulator joins a later version (7B: v23)
 
     def test_a_version_19_event_reads_as_version_20_unchanged(self):
         ev = {"schema_version": 19, "type": "LeaveRequested", "payload": {"leave_id": "x"}}
