@@ -90,6 +90,7 @@
   "disputeevidencehandofflynkproof",
   "doc",
   "docs",
+  "drone",
   "duffel",
   "ebm",
   "edgenetworkandcdnlynkedge",
@@ -114,6 +115,7 @@
   "filestorageandmalwarescanningmerchantlogos",
   "fiscal",
   "flightstatus",
+  "forecasts",
   "foreignexchangerates",
   "fraud",
   "gate",
@@ -246,6 +248,7 @@
   "notary",
   "null",
   "official",
+  "officialdronezones",
   "onlineshop",
   "onlineshoppluginlistings",
   "ops",
@@ -404,12 +407,16 @@
   "voicemenu",
   "void",
   "vote",
+  "voyages",
   "vts",
   "warehouses",
+  "weather",
+  "weatherforecastsforvoyagesandflights",
   "without",
   "witness",
   "witnessmirrorsoflynkvotespubliclist",
-  "www"
+  "www",
+  "zones"
  ],
  "cases": [
   {
