@@ -14,6 +14,7 @@
 import { whatYouGetHtml, planCompareHtml, type TierFeatures } from "./plans.js";
 import { esc } from "./shell.js";
 import { menuOrder } from "./navigation.js";
+import { LITE_NAME } from "./footer.js";
 import { aboutOf, forFamily, iconOf, nameById, nameLabel, namesIndexHtml, plainOf } from "./names.js";
 import { NAME_INFO_KEYS } from "./nameinfo.js";
 
@@ -323,6 +324,22 @@ export function statusOf(d: SiteData, path: string): 200 | 404 | 410 {
   if (path === "/" || path === "/pricing" || path === "/motion" || path === "/payments" || path === "/legal/cookies" || path === "/names" || productAt(d, path) || pageAt(d, path) || (d.planned ?? []).includes(path)) return 200;
   return 404;
 }
+/** The download page: the four ways in that the footer lists (its ids are the page's parts, so /download#pwa lands on its card).
+ *  Only what exists is offered: the browser and the installed web app now; the store apps say they are coming soon (no store
+ *  badge or mark is ever drawn); LynkOmni Lite is the same app made light. */
+export function downloadHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t;
+  const card = (id: string, head: string, text: string, extra: string): string => `<li class="ws-panel ws-dlcard" id="${id}"><h2>${esc(head)}</h2><p>${esc(text)}</p>${extra}</li>`;
+  const soon = `<p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(t("ws_dl_soon"))}</span></p>`;
+  const cards = [card("web", t("ws_dl_web"), t("ws_dl_web_text"), `<p><button type="button" class="ws-primary" data-act="site:app">${esc(t("ws_open"))}</button></p>`),
+    card("pwa", t("ws_dl_install"), t("ws_dl_install_text"), ""),
+    card("lite", LITE_NAME, t("ws_dl_lite_text"), ""),
+    card("appstore", "App Store", t("ws_dl_store_text"), soon),
+    card("gplay", "Google Play", t("ws_dl_store_text"), soon)].join("");
+  return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/download", t("ws_dl_nav")]])}${eyebrow(L.emblem, t("ws_dl_nav"))}<h1 class="ws-display">${esc(t("ws_dl_title"))}</h1>
+    <p class="ws-lead">${esc(t("ws_profile_devices"))}</p></div><div class="ws-devices ws-rise">${deviceHtml(L, "phone", sampleScreen(L, "phone"))}</div></div></section>
+    ${reveal(`<ul class="ws-dlcards ws-solhub" data-order="fixed" data-why="most_used">${cards}</ul>`)}`;
+}
 /** The start page: one free account for every service; what sign-up asks for (said plainly, never the age needed), the two ways
  *  in, and what comes next. Create account and Sign in open the account site (the app), like Open LynkOmni. */
 export function startHtml(d: SiteData, L: SiteLook): string {
@@ -390,6 +407,7 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/how-it-works") return howItWorksHtml(d, L);
   if (path === "/faq") return faqHtml(d, L);
   if (path === "/start") return startHtml(d, L);
+  if (path === "/download") return downloadHtml(d, L);
   const sol = solutionAt(d, path);
   if (sol) return solutionHtml(d, L, sol);
   const p = productAt(d, path);

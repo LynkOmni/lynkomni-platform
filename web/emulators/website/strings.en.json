@@ -243,5 +243,16 @@
  "ws_start_need_time": "A few minutes",
  "ws_start_after": "After you sign up",
  "seo_title_www-start": "Start with LynkOmni for free",
- "seo_desc_www-start": "Create one free account for every LynkOmni service, on every device, in a few minutes."
+ "seo_desc_www-start": "Create one free account for every LynkOmni service, on every device, in a few minutes.",
+ "ws_dl_nav": "Download",
+ "ws_dl_title": "Use LynkOmni on every device",
+ "ws_dl_web": "In your browser",
+ "ws_dl_web_text": "Open LynkOmni in any modern browser on a phone, tablet or computer. There is nothing to download.",
+ "ws_dl_install": "Install the web app",
+ "ws_dl_install_text": "In your browser, choose Install or Add to Home Screen. LynkOmni then opens like any other app and keeps working without internet.",
+ "ws_dl_lite_text": "The same LynkOmni, made light for older phones and slow networks. It switches on by itself on a weak phone, and every feature stays within reach.",
+ "ws_dl_store_text": "The LynkOmni app for phones and tablets from this store.",
+ "ws_dl_soon": "Coming soon.",
+ "seo_title_www-download": "Download LynkOmni",
+ "seo_desc_www-download": "Use LynkOmni in your browser, install the web app or use LynkOmni Lite on older phones and slow networks."
 }
