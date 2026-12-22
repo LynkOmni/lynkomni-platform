@@ -85,5 +85,83 @@
  "ownership": {
   "lynkproject": ["portfolios", "programmes", "projects", "wbs_elements", "project_tasks", "task_links", "project_resources", "resource_assignments", "project_budgets", "project_commitments", "project_actuals", "project_progress", "project_billing"]
  },
- "rule": "LynkProj's portfolio rules. Money is whole minor units and percentages whole basis points, rounded once, half away from zero. Nobody approves what they prepared. Overloads and overspends are shown, never blocked. Every billable item is billed once. A team member never sees rates or margins."
+ "rule": "LynkProj's portfolio rules. Money is whole minor units and percentages whole basis points, rounded once, half away from zero. Nobody approves what they prepared. Overloads and overspends are shown, never blocked. Every billable item is billed once. A team member never sees rates or margins.",
+ "demand": {
+  "criteria": [
+   {
+    "id": "value",
+    "weight_bp": 3500,
+    "lower_is_better": false
+   },
+   {
+    "id": "fit",
+    "weight_bp": 2500,
+    "lower_is_better": false
+   },
+   {
+    "id": "urgency",
+    "weight_bp": 2000,
+    "lower_is_better": false
+   },
+   {
+    "id": "risk",
+    "weight_bp": 2000,
+    "lower_is_better": true
+   }
+  ],
+  "scale_max": 5,
+  "states": [
+   "submitted",
+   "scored",
+   "approved",
+   "rejected",
+   "withdrawn"
+  ],
+  "score": [
+   "owner",
+   "portfolio_manager",
+   "finance",
+   "project_manager"
+  ],
+  "decide": [
+   "owner",
+   "portfolio_manager"
+  ],
+  "rule": "Anyone with a role asks for a project with its cost and length. People other than the asker score it from 0 to 5 on each criterion; its score is the average of their weighted scores in basis points. Only an owner or portfolio manager who did not ask approves (which opens the project as proposed) or rejects with a reason; the asker may withdraw before a decision."
+ },
+ "scenarios": {
+  "rule": "A scenario is a set of asked-for projects against a budget and a number of working days of the shared people. Its cost, length and score are added up and it says when it does not fit. The suggestion fills the budget by score for each unit of cost (ties by higher score, then the order asked) and is always labelled a suggestion. Nothing changes the plan until a person applies a scenario, which approves its projects one by one by the same rules."
+ },
+ "sprints": {
+  "points": [
+   1,
+   2,
+   3,
+   5,
+   8,
+   13
+  ],
+  "max_days": 30,
+  "rule": "Sprints live inside the same plan: each belongs to a lowest work breakdown element measured in units, its items carry story points, and closing a sprint sets that element's units to the points done out of all points, so agile work counts in earned value. An item is in one sprint at a time; unfinished items go back to the backlog when a sprint closes. Velocity is the points done per closed sprint."
+ },
+ "risk": {
+  "levels": {
+   "medium": 30,
+   "high": 60
+  },
+  "weights": {
+   "cpi_amber": 20,
+   "cpi_red": 35,
+   "spi_amber": 20,
+   "spi_red": 35,
+   "late_milestone": 15,
+   "late_cap": 30,
+   "overload": 5,
+   "overload_cap": 15,
+   "over_budget": 20,
+   "commitments_over": 15,
+   "velocity_down": 10
+  },
+  "rule": "LynkAssist's risk forecast adds up named signals from the project's own figures (CPI, SPI, late milestones, overloads, budget used, open commitments beyond what is left, falling velocity) into points from 0 to 100, with every reason shown and the finish forecast from SPI. It is always labelled a forecast and a suggestion; the status summary is a draft a person checks and sends. It never changes the plan."
+ }
 }
