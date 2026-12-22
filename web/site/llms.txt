@@ -54,6 +54,7 @@ LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, nev
 - [LynkOmni for merchants and retail](https://lynkomni.com/solutions/merchants)
 - [LynkOmni for organisations and non-profits](https://lynkomni.com/solutions/organisations)
 - [LynkOmni for suppliers](https://lynkomni.com/solutions/suppliers)
+- [Start with LynkOmni for free](https://lynkomni.com/start)
 - [LynkStock: Inventory](https://lynkomni.com/stock)
 - [LynkSuite: All-in-one](https://lynkomni.com/suite)
 - [LynkSurvey: Surveys](https://lynkomni.com/survey)

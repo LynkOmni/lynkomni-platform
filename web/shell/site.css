@@ -349,3 +349,8 @@
 .ws-faq[open] summary::after { content: "\2212"; }
 .ws-faq summary h2 { margin: 0; font-size: 1.15rem; }
 .ws-faq p { margin: 0.75rem 0 0; color: var(--text-secondary); }
+/* Start: what sign-up asks for, each with its icon */
+.ws-needs { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.ws-need { display: flex; align-items: center; gap: 0.75rem; padding: 16px 20px; }
+.ws-needmark { display: inline-grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; flex: none; border-radius: var(--radius-pill); background: var(--brand-subtle); color: var(--brand-ink); }
+.ws-needmark svg { inline-size: 1.25rem; block-size: 1.25rem; }

@@ -18,7 +18,8 @@
   "/solutions/organisations",
   "/solutions/suppliers",
   "/how-it-works",
-  "/faq"
+  "/faq",
+  "/start"
  ],
  "built_kinds": [
   "product"

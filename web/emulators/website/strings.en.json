@@ -232,5 +232,16 @@
  "ws_faq_a_country": "Services that need no licensed partner work in every country. Payments, cards, exchange and other regulated services say they are coming soon, and you can ask to be told, until a licensed partner is signed in your country.",
  "ws_faq_a_names": "Every Lynk name is shown with a plain word that says what it does. Names A to Z lists them all.",
  "seo_title_www-faq": "LynkFAQ: questions and answers about LynkOmni",
- "seo_desc_www-faq": "Simple answers about prices, working without internet, hardware, your money and data, and where LynkOmni works."
+ "seo_desc_www-faq": "Simple answers about prices, working without internet, hardware, your money and data, and where LynkOmni works.",
+ "ws_start_title": "Create your free LynkOmni account",
+ "ws_start_lead": "One account for every LynkOmni service, on every device. Signing up takes a few minutes.",
+ "ws_start_create": "Create account",
+ "ws_start_signin": "Sign in",
+ "ws_start_need": "What you need",
+ "ws_start_need_email": "An email address",
+ "ws_start_need_phone": "A mobile number that can receive a code",
+ "ws_start_need_time": "A few minutes",
+ "ws_start_after": "After you sign up",
+ "seo_title_www-start": "Start with LynkOmni for free",
+ "seo_desc_www-start": "Create one free account for every LynkOmni service, on every device, in a few minutes."
 }
