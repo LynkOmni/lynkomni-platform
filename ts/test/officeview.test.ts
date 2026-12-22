@@ -658,3 +658,28 @@ test("Group payment runs: the sample pays two companies apart, and real companie
   // On the company's own payments page the approved account is used; nobody types another one.
   assert.ok(!clean(w.draw("lynkacc", "ap_paying")).includes('id="buMyIban"'));
 });
+test("Manufacturing starts empty with a first step; the sample shows a closed order, one in work, failed units and variances that agree with the books", () => {
+  const v = view(), clean = (p: string): string => { const h = v.draw("lynkacc", p); assert.ok(!/MISSING:/.test(h), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); return h; };
+  const pages = ["mk_orders", "mk_boms", "mk_quality", "mk_costs"];
+  for (const p of pages) assert.ok(clean(p).includes(EN["mk_first"]!), `${p} starts empty`);
+  v.act("of:mk:sample");
+  for (const p of pages) assert.ok(clean(p).includes(EN["wh_sample_on"]!), `${p} is labelled Sample`);
+  const X = v.mk.X, wip = (): number => X.orders.reduce((s, o) => s + X.wip(o), 0);
+  assert.equal(X.order("MO-1001")!.state, "closed"); assert.equal(wip(), v.acc.books.balance("1220")); assert.ok(clean("mk_costs").includes(EN["wh_agrees"]!));
+  // the owner decides on the units Eric failed, needs a reason, and someone else approves the scrap
+  const n = X.ncrs[0]!.id;
+  v.input("of:mk:who", "u-owner"); v.act(`of:mk:decide:${n}:scrap`); assert.ok(clean("mk_quality").includes(EN["so_why_reason"]!));
+  v.input(`of:mk:f:dw:${n}`, "Not worth fixing"); v.act(`of:mk:decide:${n}:scrap`); v.act(`of:mk:scrap:${n}`); assert.equal(X.ncr(n)!.settled, false);
+  v.input("of:mk:who", "u-jean"); v.act(`of:mk:scrap:${n}`); assert.equal(X.ncr(n)!.settled, true);
+  // a bill of materials typed as a table: the item and the work centre in one save, then approved by someone else
+  v.input("of:mk:who", "u-amina"); clean("mk_boms");
+  v.input("of:mk:f:bprod", "MK-FOAM"); v.input("of:mk:f:blot", "10"); v.input("of:mk:grid:mkl:0:ref", "i:MK-TUBE"); v.input("of:mk:grid:mkl:0:qty", "20"); v.act("of:mk:grid:mkl:add"); clean("mk_boms");
+  v.input("of:mk:grid:mkl:1:ref", "t:ASM"); v.input("of:mk:grid:mkl:1:qty", "0.5"); v.act("of:mk:bom");
+  const b = X.boms.at(-1)!; assert.deepEqual([b.product, b.lot, b.comps[0]!.qty, b.steps[0]!.run], ["MK-FOAM", 10_000, 20_000, 500], v.mk.note?.text);
+  v.act(`of:mk:bomok:${b.id}`); assert.equal(b.state, "draft"); v.input("of:mk:who", "u-jean"); v.act(`of:mk:bomok:${b.id}`); assert.equal(b.state, "released");
+  for (const p of pages) clean(p);
+  // whoever the register lets close an order is offered it; anyone else is told why not
+  X.finish("MO-1002", "u-amina"); assert.ok(clean("mk_orders").includes("of:mk:close:MO-1002"));
+  v.input("of:mk:who", "u-amina"); assert.ok(!clean("mk_orders").includes("of:mk:close:MO-1002")); assert.ok(clean("mk_orders").includes(EN["fa_why_role"]!));
+  assert.ok(v.draw("lynkacc", "acc_journal").includes(EN["acl_e_making"]!)); assert.ok(!/MISSING:/.test(v.draw("lynkacc", "acc_journal")));
+});
