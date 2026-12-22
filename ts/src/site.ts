@@ -393,6 +393,30 @@ export function safetyHtml(d: SiteData, L: SiteLook): string {
     + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_sf_what"))}</h2><ul class="ws-sflist" data-order="fixed" data-why="safety">${what}</ul></article><article class="ws-panel ws-contact"><h2>${esc(t("ws_sf_report"))}</h2><p class="ws-addr" translate="no">${esc(contactOf(d, "/safety"))}</p><p>${esc(t("ws_sf_checked"))}</p><p>${link("/trust/disclosure", esc(t("ws_ct_vuln")), "ws-textlink")}</p></article></div>`)
     + reveal(`<p class="ws-soon" role="note">${L.icon("ui-info")}<span>${esc(t("ws_sf_emergency"))}</span></p>${neverAsk(L)}`);
 }
+/** The trust pages: the hub (the locked trust words and the ways in), how an account is protected (only protections that exist,
+ *  and never a claim that anything is perfectly secure) and how to report a security weakness (address and reply time from
+ *  catalog/contacts.v1.json). */
+function trustHero(L: SiteLook, trail: [string, string][], title: string, lead: string): string {
+  return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", L.t("ws_home")], ...trail])}${eyebrow(L.emblem, L.t("ws_profile_trust_title"))}<h1 class="ws-display">${esc(title)}</h1><p class="ws-lead">${esc(lead)}</p></div></div></section>`;
+}
+export function trustHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t;
+  const rows: [string, string][] = [[t("ws_tr_sec"), "/trust/security"], [t("ws_ct_vuln"), "/trust/disclosure"], [t("ws_ck_nav"), "/legal/cookies"], [nameById("safety") ?? "", "/safety"]];
+  const cards = menuOrder(rows.map(([label, path]) => ({ id: path, label, path })), L.lang).map((r) => `<li class="ws-panel ws-contact" data-label="${esc(r.label)}"><h2>${link(r.path, esc(r.label))}</h2></li>`).join("");
+  return trustHero(L, [["/trust", t("ws_tr_nav")]], t("ws_tr_nav"), t("ws_profile_trust"))
+    + reveal(`<ul class="ws-dlcards ws-trlist" data-order="alpha" data-find="off" data-menu="web:trust">${cards}</ul>${neverAsk(L)}`);
+}
+export function trustSecurityHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t;
+  const items = [1, 2, 3, 4, 5, 6, 7].map((i) => `<li class="ws-panel">${esc(t(`ws_tr_s${i}`))}</li>`).join("");
+  return trustHero(L, [["/trust", t("ws_tr_nav")], ["/trust/security", t("ws_tr_sec")]], t("ws_tr_how"), t("ws_profile_trust"))
+    + reveal(`<ul class="ws-dlcards ws-trlist" data-order="fixed" data-why="safety">${items}</ul><p class="ws-solopen">${esc(t("ws_tr_honest"))}</p><p>${link("/trust/disclosure", esc(t("ws_ct_vuln")), "ws-textlink")}</p>${neverAsk(L)}`);
+}
+export function trustDisclosureHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t;
+  return trustHero(L, [["/trust", t("ws_tr_nav")], ["/trust/disclosure", t("ws_ct_vuln")]], t("ws_ct_vuln"), t("ws_tr_d_lead"))
+    + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_tr_d_what_h"))}</h2><p>${esc(t("ws_tr_d_what"))}</p><p>${esc(t("ws_tr_d_please"))}</p></article><article class="ws-panel ws-contact"><h2>${esc(t("ws_co_write"))}</h2><p class="ws-addr" translate="no">${esc(contactOf(d, "/trust/disclosure"))}</p><p>${esc(t("ws_tr_d_reply"))}</p><p>${esc(t("ws_tr_d_thanks"))}</p></article></div>`);
+}
 /** The download page: the four ways in that the footer lists (its ids are the page's parts, so /download#pwa lands on its card).
  *  Only what exists is offered: the browser and the installed web app now; the store apps say they are coming soon (no store
  *  badge or mark is ever drawn); LynkOmni Lite is the same app made light. */
@@ -478,6 +502,9 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/start") return startHtml(d, L);
   if (path === "/download") return downloadHtml(d, L);
   if (path === "/about") return aboutHtml(d, L);
+  if (path === "/trust") return trustHtml(d, L);
+  if (path === "/trust/security") return trustSecurityHtml(d, L);
+  if (path === "/trust/disclosure") return trustDisclosureHtml(d, L);
   if (path === "/contact") return contactHtml(d, L);
   if (path === "/support") return supportHtml(d, L);
   if (path === "/safety") return safetyHtml(d, L);

@@ -376,3 +376,7 @@
 .ws-contact h2 a { color: var(--brand-ink); }
 .ws-never { display: flex; align-items: center; gap: 0.5rem; padding: 12px 16px; }
 .ws-never svg { flex: none; inline-size: 1.1rem; block-size: 1.1rem; }
+/* Trust pages */
+@container (min-width: 760px) { .ws-trlist { grid-template-columns: repeat(2, 1fr); } }
+.ws-trlist li { font-weight: 600; }
+@container (min-width: 760px) { .ws-trlist > li:last-child:nth-child(odd) { grid-column: 1 / -1; } }

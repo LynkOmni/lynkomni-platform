@@ -27,7 +27,10 @@
   "/careers",
   "/contact",
   "/support",
-  "/safety"
+  "/safety",
+  "/trust",
+  "/trust/security",
+  "/trust/disclosure"
  ],
  "built_kinds": [
   "product"

@@ -67,6 +67,9 @@ LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, nev
 - [LynkSupport: help with LynkOmni](https://lynkomni.com/support)
 - [LynkSurvey: Surveys](https://lynkomni.com/survey)
 - [LynkTrace: Order & delivery tracking](https://lynkomni.com/tracking)
+- [LynkOmni security and trust](https://lynkomni.com/trust)
+- [Report a security weakness to LynkOmni](https://lynkomni.com/trust/disclosure)
+- [How LynkOmni protects your account](https://lynkomni.com/trust/security)
 - [LynkVote: Voting](https://lynkomni.com/voting)
 
 ## Names
