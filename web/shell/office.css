@@ -184,3 +184,6 @@
 .pt-look.bd-branded .gl-tile { background: var(--brand-subtle); color: var(--brand-on-subtle); }
 .pt-look.bd-branded .primary { background: var(--brand-fill); color: var(--brand-on-fill); border-color: var(--brand-fill); }
 .pt-from { margin: 0; font-weight: 600; color: var(--brand-ink, var(--text-secondary)); }
+/* LynkFiles' generated document (ts/src/agreeview.ts): the exact text that was generated, shown as a sheet. */
+.ag-doc { border: 1px solid var(--border-strong); border-radius: var(--radius-card); padding: 12px 16px; background: var(--bg-surface); margin-block-start: 8px; }
+.ag-doc p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }

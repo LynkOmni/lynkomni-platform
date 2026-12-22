@@ -2113,30 +2113,30 @@
     {
      "id": "ai_review",
      "leader": "AI review, summaries and extraction of terms",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "LynkAssist compares an agreement with the business's own playbook (required clauses, longest term, shortest notice) and clause library, lists labelled findings by importance and a summary read from the agreement's own terms; it never changes anything and a person decides",
+     "built": true,
+     "where": "ts/src/agreelive.ts setPlaybook, review, summary; ts/src/agreeview.ts fl_review (catalog/files.v1.json agreements.review)"
     },
     {
      "id": "semantic_search",
      "leader": "Semantic search across agreements",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Search across the titles, parties, clauses and obligations of every agreement; close words are found too (same word, one begins the other, same first letters) and ranked; nothing leaves LynkOmni",
+     "built": true,
+     "where": "ts/src/agreelive.ts agWords, agClose, agScore, search; ts/src/agreeview.ts fl_search (catalog/files.v1.json agreements.search)"
     },
     {
      "id": "doc_generation",
      "leader": "Document generation from templates with data",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Templates of the business's own wording with named fields and versions; a document is made only when every field has a value, values can be filled from the agreement's own terms, and each document keeps its fingerprint and template version",
+     "built": true,
+     "where": "ts/src/agreelive.ts saveTemplate, agFields, dataFrom, generate; ts/src/agreeview.ts fl_templates (catalog/files.v1.json agreements.templates)"
     },
     {
      "id": "bulk_send",
      "leader": "Bulk send and web forms",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "One document sent to many people for signing from a pasted or typed table (rows with a problem stay with their reason and send nothing), and forms that ask a template's fields, then ask the person to sign their own document, always with a last day",
+     "built": true,
+     "where": "ts/src/agreelive.ts bulk, tally, openForm, submit, closeForm, signAs; ts/src/agreeview.ts fl_bulk (catalog/files.v1.json agreements.bulk, forms)"
     },
     {
      "id": "qualified_signatures",
