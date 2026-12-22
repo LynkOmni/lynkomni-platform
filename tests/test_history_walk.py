@@ -93,6 +93,17 @@ class BackAndForwardEverywhere(unittest.TestCase):
         pg.wait_for_timeout(70)
         return pg.evaluate(PROBE)
 
+    def press_and_leave(self, pg, keys):
+        """A payment step asks before Back leaves it (102.5): the trail waits for the answer, and Leave then moves on."""
+        before = pg.evaluate(PROBE)
+        q = self.press(pg, keys)
+        if q["index"] == before["index"] and pg.locator('.hi-ask [data-hi="leave"]').count():
+            self.assertEqual(q["here"], before["here"], "nothing moves before the answer")
+            pg.click('.hi-ask [data-hi="leave"]')
+            pg.wait_for_timeout(100)
+            q = pg.evaluate(PROBE)
+        return q
+
     def test_every_screen_goes_back_and_forward(self):
         moved = 0
         for e in H.RULES["screens"]["on_trail"]:
@@ -106,7 +117,7 @@ class BackAndForwardEverywhere(unittest.TestCase):
                     for way, keys, can in (("back", "Alt+ArrowLeft", "canBack"), ("forward", "Alt+ArrowRight", "canForward")):
                         steps = 0
                         while pr[can] and steps < 80:
-                            q = self.press(pg, keys)
+                            q = self.press_and_leave(pg, keys)
                             if e == "lynk-kiosk" and way == "back" and q["index"] == 0 and not q["canForward"]:
                                 pr = q; break   # back at the kiosk's start ends the visit and clears it (102.12)
                             self.assertEqual(q["index"], pr["index"] + (-1 if way == "back" else 1), f"{way} moves one place at a time")

@@ -51,7 +51,7 @@ import { watchNames, namePair, nameEntries, namesChoice, namesAct, namesSheet, n
 import { NAME_INFO_KEYS } from "../../../ts/src/nameinfo.js";
 import { focusHeadHtml, payHtml, personBarHtml, placeMenuHtml, oneScanHtml, watchCode, PLACE_START } from "../../../ts/src/personframe.js";
 import type { PersonLook } from "../../../ts/src/personframe.js";
-import { payLeaveAsks, payMove, readCode } from "../../../ts/src/personscan.js";
+import { payLeaveAsks, payMove, personPlaceOf, readCode } from "../../../ts/src/personscan.js";
 import type { CodeRead, PayStep } from "../../../ts/src/personscan.js";
 import { paymentOptions } from "../../../ts/src/payments.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
@@ -632,7 +632,7 @@ function draw(): void { const dv = document.getElementById("cDevice"); if (dv) d
   const layout = pageLayout();
   const nav = signedIn() ? personBarHtml(personLook(), { layout, screen: paying ? "pay" : "home", page: S.screen }) : "";
   const beside = nav.includes("ash-rail"), column = signedIn() && S.size === "computer" ? placeMenu("column") : "";
-  const row = signedIn() && !column && S.screen !== "me" ? placeMenu("row") : "";
+  const row = signedIn() && !column && personPlaceOf(S.screen) !== "me" ? placeMenu("row") : "";   // Me lists its many pages on its own page, one tap away; a short place shows them all, wrapped
   const toasts = S.undo.openToasts(Date.now()).map((u) => undoToast(u, Date.now(), t, icon)).join("");
   const shellHtml = `<div class="shell">${head}<div class="shell-body">${beside ? nav : "<i hidden></i>"}${column || "<i hidden></i>"}<main class="shell-main" id="main"><div data-wait-area data-wrap>${paying ? "" : crumbs()}${row}${page()}</div>${paying ? "" : `<div class="footer-line">${esc(S.realUser ? "" : t("sandbox"))} <span class="deeplink">account.lynkomni.com${esc(screenPath())}</span></div><div id="footSlot"></div>`}</main></div>${beside ? "" : nav}${overlay()}<div class="toasts">${toasts}</div></div>`;
   if (!patchShell(d, shellHtml)) { d.innerHTML = shellHtml; placeFooter(d); }
