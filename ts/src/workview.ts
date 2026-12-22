@@ -114,7 +114,7 @@ export class WorkView {
     this.talent = new TalentView({ t: c.t, money: c.money, icon: c.icon, today: c.today, wf: this.wf, pay: () => this.pay.P });
     this.port = new PortView({ t: c.t, money: c.money, icon: c.icon, today: c.today, ...(c.invoicer ? { invoicer: c.invoicer } : {}) });
     this.demand = new DemandView({ t: c.t, money: c.money, icon: c.icon, today: c.today, port: () => this.port });
-    this.agree = new AgreeView({ t: c.t, icon: c.icon, today: c.today, ...(c.contractBook ? { book: c.contractBook } : {}) });
+    this.agree = new AgreeView({ t: c.t, icon: c.icon, today: c.today, currency: () => businessCurrency(c.books?.()?.gl.entity.currency, c.country?.()), ...(c.contractBook ? { book: c.contractBook } : {}) });
   }
 
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);

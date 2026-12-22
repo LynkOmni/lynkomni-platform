@@ -15,7 +15,7 @@ import type { GridCol } from "./datagrid.js";
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 /** The Contracts page's own book and sample (ts/src/contractview.ts), handed in by the host. */
 export interface AgBook { k: LiveContracts; loadSample(): void }
-export interface AgreeCtx { t: Tf; icon: (id: string) => string; today: string; book?: () => AgBook | null }
+export interface AgreeCtx { t: Tf; icon: (id: string) => string; today: string; book?: () => AgBook | null; /** The business's own currency, for the sample (never typed here). */ currency: () => string }
 export const AGREE_PAGES = ["fl_review", "fl_search", "fl_templates", "fl_bulk"] as const;
 const agrEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const agDigits = (cur: string): number => { try { return new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 2; } catch { return 2; } };
@@ -173,7 +173,7 @@ export class AgreeView {
     else if (!this.K.contracts.length) {
       const K = this.K, y = Number(this.c.today.slice(0, 4));
       K.saveClause("c1", this.t("ct_s_scope"), this.t("ct_s_scope_text")); K.saveClause("c2", this.t("ct_hint_clause_title"), this.t("ct_hint_clause_text")); K.saveClause("c3", this.t("ct_s_law"), this.t("ct_s_law_text"));
-      K.draft({ kind: "master", title: this.t("ct_hint_title"), account: this.t("crl_hint_company"), clauses: ["c1", "c2"], terms: { start: `${y}-01-01`, end: `${y}-12-31`, value: 120_000_000, currency: "USD", renewal: "auto", notice_days: 60, term_months: 12 } }, "u-owner");
+      K.draft({ kind: "master", title: this.t("ct_hint_title"), account: this.t("crl_hint_company"), clauses: ["c1", "c2"], terms: { start: `${y}-01-01`, end: `${y}-12-31`, value: 120_000_000, currency: this.c.currency(), renewal: "auto", notice_days: 60, term_months: 12 } }, "u-owner");
     }
     const A = this.Ag, ids = this.K.clauses.map((x) => x.id);
     A.setPlaybook({ required: { master: ids.slice(0, 3), amendment: [] }, max_term_months: 24, min_notice_days: 90 }, "u-owner");
