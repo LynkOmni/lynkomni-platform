@@ -27,7 +27,7 @@ import { IdeasHost, ideasBoardHtml, ideasBoardTyped, ideasLinksHtml, ideasSheetH
 import type { BoardFilters } from "../../../ts/src/ideasview.js";
 
 declare const DATA: Build & { site: SiteData; blogArt: { light: string; dark: string } };
-const PAGES = ["/", "/pricing", "/payments", "/pos", "/accounting", "/cards", "/motion", "/motion/land", "/blog", "/blog/lynkpos-sells-at-the-counter-and-online-in-one-place", "/blog/topics/run-the-office", "/feedback", "/about", "/names", "/gps", "/no-such-page"] as const;
+const PAGES = ["/", "/pricing", "/payments", "/pos", "/accounting", "/cards", "/motion", "/motion/land", "/blog", "/blog/lynkpos-sells-at-the-counter-and-online-in-one-place", "/blog/topics/run-the-office", "/feedback", "/about", "/names", "/solutions", "/solutions/merchants", "/how-it-works", "/gps", "/no-such-page"] as const;
 const S: PanelState & { path: string; shown: "computer" | "phone"; menu: boolean; notified: string[]; device: DemoDevice; offline: boolean; trying: boolean; calc: number; group: string; yearly: boolean; cleared: number | null } =
   { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", path: "/", shown: "computer", menu: false, notified: [], device: "phone", offline: false, trying: false, calc: 2, group: "", yearly: false, cleared: null };
 const DEVICES_ORDER: DemoDevice[] = ["phone", "tablet", "computer"];
