@@ -12,6 +12,10 @@ LEDGER = json.loads((ROOT / "providers" / "registry.v1.json").read_text(encoding
 
 
 class BankFeeds(unittest.TestCase):
+    def setUp(self):
+        import os
+        os.environ.pop("LYNK_MODE", None)          # these checks are about real users, never the sandbox (another test may have switched it on)
+
     def test_off_everywhere_until_a_provider_is_signed(self):
         countries = json.loads((ROOT / "contract" / "countries.v1.json").read_text(encoding="utf-8"))
         codes = [c["code"] if isinstance(c, dict) else c for c in (countries.get("countries") or countries)]
