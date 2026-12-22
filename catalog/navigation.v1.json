@@ -821,7 +821,8 @@
     "bet-counter",
     "lynk-kiosk",
     "files-signing",
-    "survey-page"
+    "survey-page",
+    "motion-driver-phone"
    ],
    "one_place": {
     "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",
