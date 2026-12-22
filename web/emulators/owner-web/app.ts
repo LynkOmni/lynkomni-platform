@@ -39,6 +39,8 @@ import { NAME_INFO_KEYS } from "../../../ts/src/nameinfo.js";
 import { Tracking } from "../../../ts/src/tracking.js";
 import { REGISTER } from "../../../ts/src/tracking.generated.js";
 import { towerHtml, exceptionsHtml, scanHtml, extraStepsHtml } from "../../../ts/src/trackview.js";
+import { trackRequestsHtml, trackTakeHtml } from "../../../ts/src/tracklinks.js";
+import type { AskRow, DeskLook } from "../../../ts/src/tracklinks.js";
 import type { TowerLook } from "../../../ts/src/trackview.js";
 import { SHARED_PAGES, sampleShared, sharedPage, sharedAct, sharedInput, plansLimitsHtml } from "../../../ts/src/sharedview.js";
 import type { SharedLook, SharedPage, ConsentLink } from "../../../ts/src/sharedview.js";
@@ -238,14 +240,27 @@ trkSample();
 const TS: { item: string; step: string; proof: string; result: { ok: boolean; event: string | null; why: string[] } | null; extra: { id: string; label: string }[]; draft: string } =
   { item: "delivery|d1", step: "on_the_way", proof: "", result: null, extra: [], draft: "" };
 const towerLook = (): TowerLook => ({ t, esc, icon, chip, time: (x) => C.clock(Date.parse(x)), name: (_k, r) => TRK_NAMES[r] ?? r });
+/** What customers asked from their tracking link, and which requests this business takes (ts/src/tracklinks.ts; the cloud keeps
+ *  both: services/track_links.py). The owner is signed in here, so the switches can be changed. Sample requests. */
+const TK: { take: Record<string, boolean>; rows: AskRow[] } = { take: { new_time: true, pickup: true },
+  rows: [{ id: "a1", kind: "order", record: "o1", action: "new_time", choice: "1:afternoon" }, { id: "a2", kind: "delivery", record: "d1", action: "place", choice: "sample" }, { id: "a3", kind: "order", record: "o2", action: "problem", choice: "missing" }] };
+const deskLook = (): DeskLook => ({ ...towerLook(), btn: { primary: "primary", secondary: "secondary" }, mayChange: true, online: S.online, point: (id) => id, place: () => t("tl_place_hint"),
+  day: (n) => { const d = new Date((T_NOW + n * 86400) * 1000); try { return new Intl.DateTimeFormat(C.locale(), { timeZone: C.pack().tz, weekday: "long", day: "numeric", month: "long" }).format(d); } catch { return d.toISOString().slice(0, 10); } } });
+function tlkAct(a: string): boolean {
+  if (!a.startsWith("tlk:")) return false;
+  const [, k = "", v = "", yes = ""] = a.split(":");
+  if (k === "answer" && S.online && TK.rows.some((r) => r.id === v)) { TK.rows = TK.rows.filter((r) => r.id !== v); LOG.emit("TrackingRequestAnswered", { ask_id: v, agreed: yes === "yes" }, "server"); }
+  if (k === "take") TK.take = { ...TK.take, [v]: !TK.take[v] };
+  return true;
+}
 function tracking(): string {
   const o = towerLook(), active = TRK.active(ME, T_NOW);
   const items = active.map((v) => ({ kind: v.kind, record: v.record ?? "" })).filter((x) => x.record);
   const kind = TS.item.split("|")[0] ?? "delivery";
   const steps = Object.keys(REGISTER.kinds.find((k) => k.id === kind)?.scan ?? {});
   if (!steps.includes(TS.step)) TS.step = steps[0] ?? "";
-  return `<h1>${esc(t("trk_tower"))}</h1>${exceptionsHtml(TRK.exceptions(ME, T_NOW), o)}${towerHtml(TRK.tower(ME, T_NOW), o, TRK_PRACTICE)}
-    ${scanHtml(items, steps, o, TS)}${extraStepsHtml("order", TS.extra, REGISTER.engine?.extra_steps_max ?? 5, o, TS.draft)}`;
+  return `<h1>${esc(t("trk_tower"))}</h1>${exceptionsHtml(TRK.exceptions(ME, T_NOW), o)}${trackRequestsHtml(TK.rows, deskLook())}${towerHtml(TRK.tower(ME, T_NOW), o, TRK_PRACTICE)}
+    ${scanHtml(items, steps, o, TS)}${extraStepsHtml("order", TS.extra, REGISTER.engine?.extra_steps_max ?? 5, o, TS.draft)}${trackTakeHtml(TK.take, deskLook())}`;
 }
 function trkAct(a: string): boolean {
   if (!a.startsWith("trk:")) return false;
@@ -363,7 +378,7 @@ function act(a: string): void {
   const [k = "", v = ""] = a.split(":");
   if (menuNoticeAct(a)) { draw(); return; }                          // MENU ORDER: the one-time "Menus are now A to Z" notice
   if (SG.act(a, S.online)) { draw(); return; }                       // a suggestion card's choice, a first-open pick or the owner's switches
-  if (trkAct(a) || auAct(a) || sharedAct(SHV, a)) { draw(); return; }
+  if (trkAct(a) || tlkAct(a) || auAct(a) || sharedAct(SHV, a)) { draw(); return; }
   if (k === "rail") { const to = RAIL[v]; if (to) { if (to.startsWith("dsh:")) { if (DSH.act(to)) return; } else act(to); } return; }
   if (a === "launcher") { S.launcher = !S.launcher; draw(); return; }
   if (k === "office") { S.office = v; if (lateReady()) OV.reset(); draw(); return; }

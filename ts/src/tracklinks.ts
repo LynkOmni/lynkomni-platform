@@ -86,3 +86,49 @@ export function trackAsksHtml(can: readonly string[], asked: readonly { action: 
   }).join("");
   return `<section class="tl" aria-labelledby="tl-h"><h2 id="tl-h">${o.esc(o.t("tl_title"))}</h2><ul class="tl-list" role="list" data-order="fixed" data-why="most_used">${rows}</ul>${o.online ? "" : `<p class="trk-empty" role="status">${o.icon("ui-offline")}<span>${o.esc(o.t("fd_go_online"))}</span></p>`}</section>`;
 }
+
+// ---- the business's side: what customers asked, its answer, and which requests it takes ------------------------------------
+export interface AskRow { id: string; kind: string; record: string; action: string; choice: string }
+export interface DeskLook extends TrackLook {
+  btn: { primary: string; secondary: string };
+  /** the item's name on the business's own screen (an order number, say) */
+  name: (kind: string, record: string) => string;
+  day: (ahead: number) => string;
+  /** a pickup point's own name, and a new delivery place read from the vault for the person who will deliver */
+  point: (id: string) => string;
+  place: (ref: string) => string;
+  /** only the owner or a manager chooses what the business takes */
+  mayChange: boolean;
+  online: boolean;
+}
+/** What was chosen, in words: the day and part of the day, the pickup point, the new place or the reason. */
+export function askChoiceText(r: AskRow, o: DeskLook): string {
+  const kind = TL[r.action]?.input;
+  if (kind === "time") { const i = r.choice.indexOf(":"); return `${o.day(Number(r.choice.slice(0, i)))} · ${o.t(`tl_${r.choice.slice(i + 1)}`)}`; }
+  if (kind === "reason") return o.t(`tl_r_${r.choice}`);
+  if (kind === "point") return o.point(r.choice);
+  if (kind === "place") return o.place(r.choice);
+  return "";
+}
+/** The requests nobody has answered yet, oldest first, each with Accept and Decline. The answer tells the customer; the change
+ *  itself (a new time on the delivery, a cancelled order) is made as usual and moves the tracker by its own event. */
+export function trackRequestsHtml(rows: readonly AskRow[], o: DeskLook): string {
+  const e = o.esc, off = o.online ? "" : " disabled";
+  const list = rows.length ? `<ul class="tl-list tl-desk" role="list" data-order="fixed" data-why="time_size">${rows.map((r) => {
+    const what = askChoiceText(r, o);
+    return `<li class="tl-ask"><span class="tl-main"><span class="trk-nm">${e(o.name(r.kind, r.record))}</span><span class="trk-sub">${e(o.t(`tl_${r.action}`))}</span>${what ? `<span class="tl-what">${TL[r.action]?.input === "place" ? `<span class="trk-sub">${e(o.t("tl_new_place"))}</span> ` : ""}${e(what)}</span>` : ""}</span>
+      <span class="tl-picks" data-order="fixed" data-why="safety"><button type="button" class="${o.btn.secondary}" data-act="tlk:answer:${e(r.id)}:no" data-wait${off}>${e(o.t("tl_decline"))}</button><button type="button" class="${o.btn.primary}" data-act="tlk:answer:${e(r.id)}:yes" data-wait${off}>${e(o.t("tl_accept"))}</button></span></li>`;
+  }).join("")}</ul><p class="trk-sub">${e(o.t("tl_answer_note"))}</p>` : `<p class="trk-empty">${o.icon("ui-check")}<span>${e(o.t("tl_asked_none"))}</span></p>`;
+  return `<section class="trk-panel" aria-labelledby="tl-asked-h"><h2 id="tl-asked-h">${e(o.t("tl_asked_title"))}</h2>${list}${o.online ? "" : `<p class="trk-empty" role="status">${o.icon("ui-offline")}<span>${e(o.t("fd_go_online"))}</span></p>`}</section>`;
+}
+/** Which requests the business takes: a switch for each, Report a problem always on. */
+export function trackTakeHtml(settings: LinkSettings, o: DeskLook): string {
+  const e = o.esc;
+  const rows = Object.keys(TL).map((a) => {
+    const rule = TL[a]!, on = !!(rule.always_on || (settings?.[a] ?? rule.default_on)), label = o.t(`tl_${a}`);
+    const sw = rule.always_on ? `<span class="trk-sub">${e(o.t("tl_always_on"))}</span>`
+      : `<button type="button" class="tl-switch" role="switch" aria-checked="${on}" aria-label="${e(label)}" data-act="tlk:take:${e(a)}"${o.mayChange ? "" : ' disabled data-why="shown"'}><span class="tl-sw" aria-hidden="true"></span></button>`;
+    return `<li class="tl-take" data-label="${e(label)}"><span class="tl-name">${o.icon(TL_ICON[a] ?? "ui-info")}<span>${e(label)}</span></span>${sw}</li>`;
+  }).join("");
+  return `<section class="trk-panel" aria-labelledby="tl-take-h"><h2 id="tl-take-h">${e(o.t("tl_take_title"))}</h2><p class="trk-sub">${e(o.t("tl_take_note"))}</p><ul class="tl-list" role="list" data-order="alpha" data-menu="track:take">${rows}</ul>${o.mayChange ? "" : `<p class="trk-sub">${e(o.t("tl_owner_only"))}</p>`}</section>`;
+}
