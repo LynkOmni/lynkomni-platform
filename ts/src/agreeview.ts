@@ -15,7 +15,7 @@ import type { GridCol } from "./datagrid.js";
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 /** The Contracts page's own book and sample (ts/src/contractview.ts), handed in by the host. */
 export interface AgBook { k: LiveContracts; loadSample(): void }
-export interface AgreeCtx { t: Tf; icon: (id: string) => string; today: string; book?: () => AgBook | null; /** The business's own currency, for the sample (never typed here). */ currency: () => string;
+export interface AgreeCtx { t: Tf; icon: (id: string) => string; today: string; book?: () => AgBook | null;
   /** The business's own currency (its books, else its country's): a sample agreement is in it. */
   currency: () => string }
 export const AGREE_PAGES = ["fl_review", "fl_search", "fl_templates", "fl_bulk"] as const;
