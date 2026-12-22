@@ -2633,30 +2633,30 @@
     {
      "id": "demand_intake",
      "leader": "Demand management with scoring",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Anyone asks for a project with its cost and length; people other than the asker score it on weighted criteria (value, strategic fit, urgency, risk); only an owner or portfolio manager who did not ask approves (the project opens as proposed) or rejects with a reason",
+     "built": true,
+     "where": "ts/src/demandlive.ts ask, scoreIt, score, ranked, approve, reject, withdraw; ts/src/demandview.ts pj_intake (catalog/portfolio.v1.json demand)"
     },
     {
      "id": "scenarios",
      "leader": "Portfolio scenario planning",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Scenarios of requested projects against a budget and working days, with totals and what does not fit; a labelled suggestion by score for each unit of cost; applying approves each project by the same rules",
+     "built": true,
+     "where": "ts/src/demandlive.ts addScenario, totals, suggest, apply; ts/src/demandview.ts pj_scenarios (catalog/portfolio.v1.json scenarios)"
     },
     {
      "id": "agile_boards",
      "leader": "Agile boards and sprints in the same plan",
-     "lynkomni": "Board and sprint rules exist (core/project.py); hybrid plans with sprints in the portfolio are not built yet",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Sprints and backlogs inside the same plan: each sprint belongs to a work breakdown element measured in units, closing it sets that element's units so agile work counts in earned value; velocity and burndown",
+     "built": true,
+     "where": "ts/src/demandlive.ts addItem, addSprint, plan, start, finishItem, close, velocity, burndown; ts/src/demandview.ts pj_sprints (catalog/portfolio.v1.json sprints)"
     },
     {
      "id": "ai_risk",
      "leader": "AI risk prediction and status summaries",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "LynkAssist's risk forecast from each project's own figures (CPI, SPI, late milestones, overloads, budget used, commitments beyond what is left, falling velocity) with every reason and its points and the finish forecast from SPI, and a draft status summary; labelled, never changes the plan",
+     "built": true,
+     "where": "ts/src/demandlive.ts risk, summary; ts/src/demandview.ts pj_risk (catalog/portfolio.v1.json risk; assist actions pj_spot_risk and pj_status_report)"
     },
     {
      "id": "integrations",
