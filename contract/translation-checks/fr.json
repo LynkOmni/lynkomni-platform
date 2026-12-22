@@ -70,6 +70,20 @@
    "retranslated": 9,
    "texts": 138
   },
+  "blog": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "2b013b4005791c74114d618b9455fb41b55b9e2fa7055d4a1c8c9261ce719a10",
+   "retranslated": 4,
+   "texts": 241
+  },
   "blog-desk": {
    "checks": [
     "counts",
