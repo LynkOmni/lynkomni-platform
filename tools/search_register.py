@@ -15,7 +15,7 @@ from core.breadcrumbs import trail  # noqa: E402
 from core import names  # noqa: E402
 
 OUT = os.path.join(ROOT, "catalog", "search.v1.json")
-PRIVATE_RECORD = re.compile(r"\{LO(?!LST)[A-Z]+\}|\{table\}")
+PRIVATE_RECORD = re.compile(r"\{LO(?!LST)[A-Z]+\}|\{table\}|^/track(/|$)")      # every tracking page is private, the shared-link page included
 HOST_SECTION = {"lynkomni.com": 5, "shop.lynkomni.com": 7, "status.lynkomni.com": 6, "vote.lynkomni.com": 14}
 FAMILIES = [
     {"id": "countries", "what": "one page per country, only where the country truly differs (what is on, local rules)", "build_section": 5},

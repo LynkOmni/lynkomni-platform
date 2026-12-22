@@ -4213,13 +4213,13 @@
     "came_in",
     "incident_id",
     "intake_id",
-    "position_known",
     "side",
+    "spot_marked",
     "vessel_id"
    ],
    "required": [
     "incident_id",
-    "position_known",
+    "spot_marked",
     "vessel_id"
    ]
   },
