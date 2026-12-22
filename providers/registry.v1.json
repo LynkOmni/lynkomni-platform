@@ -4061,6 +4061,21 @@
    "placeholders": [],
    "done_when": "Checked at every language wave and every section lock until the whole LynkOmni build is finished (section 14): the profile doc and the assembled profile state the count from tools/blueprint_numbers.py, and once CruxOmni Group is registered the founding year, founder and the leadership page are added (owner, 22 December 2026).",
    "blocks_note": "/about/leadership"
+  },
+  {
+   "id": "position_store_keys",
+   "name": "The position store's master key in a key service",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "There is no cloud account yet (owner action, Google Cloud account); until then the key comes from the environment or is new for each run.",
+   "placeholders": [
+    {
+     "file": "services/location.py",
+     "token": "PLACEHOLDER"
+    }
+   ],
+   "done_when": "The master key is made, held and turned over inside the cloud's key service, never leaves it, every use is logged, and tests prove that an old day still opens after a turn-over and that no day opens with a wrong key.",
+   "blocks_note": "storing real people's and vehicles' positions"
   }
  ],
  "user_actions": [
