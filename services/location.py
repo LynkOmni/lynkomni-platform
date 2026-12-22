@@ -17,11 +17,17 @@ import secrets
 import sqlite3
 import time
 
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 from contract.tools.validate_contract import uuid7
 from core import location as L
 from core.regions import country
+
+
+def AESGCM(key):
+    """The cipher, brought in only when a position store is made: jobs that never keep a position (the provider check among them)
+    run without the encryption library."""
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM as cipher
+    return cipher(key)
 
 DAY = 86_400
 AREA = {"vessel": "lynkmotion_sea", "aircraft": "lynkmotion_air", "drone": "lynkmotion_air"}       # everything else is on land
