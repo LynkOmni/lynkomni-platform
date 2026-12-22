@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "35a815e7fd1bb338ec4613489d96fcedf51b1774b9b67941d2d91c5e687ab4aa",
+ "source_sha256": "2e79eb393b44532ccb5640db31967f8da960016dbb2b78229e06169903b2e3e9",
  "texts": {
   "hub_act_add_keys": "ቁልፎች ታክለዋል",
   "hub_act_approve": "ጸድቋል",
@@ -93,6 +93,7 @@
   "hub_slot_agent_partner_gateways": "ወኪል አጋሮች",
   "hub_slot_airtel_money": "የAirtel Money ቦርሳ",
   "hub_slot_assist_model": "ለLynkAssist የቋንቋ ሞዴል",
+  "hub_slot_bank_feeds": "የባንክ መግለጫ ፍሰቶች",
   "hub_slot_bank_terminal_link": "ከባንክ ተርሚናል ጋር ግንኙነት",
   "hub_slot_bank_transfer": "የባንክ ዝውውሮች እና ክፍያዎች",
   "hub_slot_betting_operators": "ፈቃድ ያላቸው የውርርድ አንቀሳቃሾች",

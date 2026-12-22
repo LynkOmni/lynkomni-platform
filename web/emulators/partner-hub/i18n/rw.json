@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "35a815e7fd1bb338ec4613489d96fcedf51b1774b9b67941d2d91c5e687ab4aa",
+ "source_sha256": "2e79eb393b44532ccb5640db31967f8da960016dbb2b78229e06169903b2e3e9",
  "texts": {
   "hub_act_add_keys": "Imfunguzo zongeweho",
   "hub_act_approve": "Byemejwe",
@@ -93,6 +93,7 @@
   "hub_slot_agent_partner_gateways": "Abafatanyabikorwa b'abakozi b'ishami",
   "hub_slot_airtel_money": "Ikofi rya Airtel Money",
   "hub_slot_assist_model": "Imashini y'ururimi ya LynkAssist",
+  "hub_slot_bank_feeds": "Imiyoboro y'amakuru ya konti za banki",
   "hub_slot_bank_terminal_link": "Guhuza n'imashini ya banki",
   "hub_slot_bank_transfer": "Kohereza no kwishyura binyuze kuri banki",
   "hub_slot_betting_operators": "Abakoresha imikino y'amahirwe bafite uruhushya",

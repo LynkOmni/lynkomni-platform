@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "35a815e7fd1bb338ec4613489d96fcedf51b1774b9b67941d2d91c5e687ab4aa",
+ "source_sha256": "2e79eb393b44532ccb5640db31967f8da960016dbb2b78229e06169903b2e3e9",
  "texts": {
   "hub_act_add_keys": "A ti fi kọ́kọ́rọ́ kún un",
   "hub_act_approve": "A ti fọwọ́ sí i",
@@ -93,6 +93,7 @@
   "hub_slot_agent_partner_gateways": "Àwọn alábàáṣiṣẹ́ aṣojú",
   "hub_slot_airtel_money": "Àpò Airtel Money",
   "hub_slot_assist_model": "Àwòṣe èdè fún LynkAssist",
+  "hub_slot_bank_feeds": "Àwọn ìṣàn àkọsílẹ̀ ilé ìfowópamọ́",
   "hub_slot_bank_terminal_link": "Ìsopọ̀ ẹ̀rọ ìsanwó báńkì",
   "hub_slot_bank_transfer": "Ìfiránṣẹ́ owó àti ìsanwó ní báńkì",
   "hub_slot_betting_operators": "Àwọn olùṣàkóso tẹ́tẹ́ tó ní ìwé-àṣẹ",

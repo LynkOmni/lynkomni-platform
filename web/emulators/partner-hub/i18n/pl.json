@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "35a815e7fd1bb338ec4613489d96fcedf51b1774b9b67941d2d91c5e687ab4aa",
+ "source_sha256": "2e79eb393b44532ccb5640db31967f8da960016dbb2b78229e06169903b2e3e9",
  "texts": {
   "hub_act_add_keys": "Dodano klucze",
   "hub_act_approve": "Zatwierdzono",
@@ -93,6 +93,7 @@
   "hub_slot_agent_partner_gateways": "Partnerzy agenci",
   "hub_slot_airtel_money": "Portfel Airtel Money",
   "hub_slot_assist_model": "Model językowy dla LynkAssist",
+  "hub_slot_bank_feeds": "Kanały wyciągów bankowych",
   "hub_slot_bank_terminal_link": "Połączenie z terminalem bankowym",
   "hub_slot_bank_transfer": "Przelewy i wypłaty bankowe",
   "hub_slot_betting_operators": "Licencjonowani operatorzy zakładów",

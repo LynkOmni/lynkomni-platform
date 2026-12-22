@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "35a815e7fd1bb338ec4613489d96fcedf51b1774b9b67941d2d91c5e687ab4aa",
+ "source_sha256": "2e79eb393b44532ccb5640db31967f8da960016dbb2b78229e06169903b2e3e9",
  "texts": {
   "hub_act_add_keys": "ئاچقۇچلار قوشۇلدى",
   "hub_act_approve": "تەستىقلاندى",
@@ -93,6 +93,7 @@
   "hub_slot_agent_partner_gateways": "ۋاكالەتچى ھەمراھلار",
   "hub_slot_airtel_money": "Airtel Money ھەميان",
   "hub_slot_assist_model": "LynkAssist ئۈچۈن تىل مودېلى",
+  "hub_slot_bank_feeds": "بانكا ھېسابات ئۇچۇر ئېقىمى",
   "hub_slot_bank_terminal_link": "بانكا تېرمىنالىغا ئۇلىنىش",
   "hub_slot_bank_transfer": "بانكا يۆتكىمە ۋە تۆلىمە",
   "hub_slot_betting_operators": "ئىجازەتنامىلىك گىرۋەك تىجارەتچىلىرى",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "35a815e7fd1bb338ec4613489d96fcedf51b1774b9b67941d2d91c5e687ab4aa",
+ "source_sha256": "2e79eb393b44532ccb5640db31967f8da960016dbb2b78229e06169903b2e3e9",
  "texts": {
   "hub_act_add_keys": "चाबियाँ जोड़ी गईं",
   "hub_act_approve": "स्वीकृत",
@@ -93,6 +93,7 @@
   "hub_slot_agent_partner_gateways": "एजेंट साझेदार",
   "hub_slot_airtel_money": "Airtel Money वॉलेट",
   "hub_slot_assist_model": "LynkAssist के लिए भाषा मॉडल",
+  "hub_slot_bank_feeds": "बैंक विवरण फ़ीड",
   "hub_slot_bank_terminal_link": "बैंक टर्मिनल से जुड़ाव",
   "hub_slot_bank_transfer": "बैंक ट्रांसफ़र और भुगतान",
   "hub_slot_betting_operators": "लाइसेंसशुदा सट्टा संचालक",

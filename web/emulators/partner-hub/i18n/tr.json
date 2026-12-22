@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "35a815e7fd1bb338ec4613489d96fcedf51b1774b9b67941d2d91c5e687ab4aa",
+ "source_sha256": "2e79eb393b44532ccb5640db31967f8da960016dbb2b78229e06169903b2e3e9",
  "texts": {
   "hub_act_add_keys": "Anahtarlar eklendi",
   "hub_act_approve": "Onaylandı",
@@ -93,6 +93,7 @@
   "hub_slot_agent_partner_gateways": "Temsilci ortakları",
   "hub_slot_airtel_money": "Airtel Money cüzdanı",
   "hub_slot_assist_model": "LynkAssist için dil modeli",
+  "hub_slot_bank_feeds": "Banka ekstresi akışları",
   "hub_slot_bank_terminal_link": "Banka terminali bağlantısı",
   "hub_slot_bank_transfer": "Banka havaleleri ve ödemeler",
   "hub_slot_betting_operators": "Lisanslı bahis operatörleri",

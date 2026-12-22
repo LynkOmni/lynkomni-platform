@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "35a815e7fd1bb338ec4613489d96fcedf51b1774b9b67941d2d91c5e687ab4aa",
+ "source_sha256": "2e79eb393b44532ccb5640db31967f8da960016dbb2b78229e06169903b2e3e9",
  "texts": {
   "hub_act_add_keys": "Đã thêm khóa",
   "hub_act_approve": "Đã duyệt",
@@ -93,6 +93,7 @@
   "hub_slot_agent_partner_gateways": "Đối tác đại lý",
   "hub_slot_airtel_money": "Ví Airtel Money",
   "hub_slot_assist_model": "Mô hình ngôn ngữ cho LynkAssist",
+  "hub_slot_bank_feeds": "Nguồn cấp sao kê ngân hàng",
   "hub_slot_bank_terminal_link": "Kết nối máy POS ngân hàng",
   "hub_slot_bank_transfer": "Chuyển khoản và chi trả ngân hàng",
   "hub_slot_betting_operators": "Nhà điều hành cá cược được cấp phép",

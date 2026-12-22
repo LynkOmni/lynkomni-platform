@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "35a815e7fd1bb338ec4613489d96fcedf51b1774b9b67941d2d91c5e687ab4aa",
+ "source_sha256": "2e79eb393b44532ccb5640db31967f8da960016dbb2b78229e06169903b2e3e9",
  "texts": {
   "hub_act_add_keys": "Τα κλειδιά προστέθηκαν",
   "hub_act_approve": "Εγκρίθηκε",
@@ -93,6 +93,7 @@
   "hub_slot_agent_partner_gateways": "Συνεργάτες αντιπρόσωποι",
   "hub_slot_airtel_money": "Πορτοφόλι Airtel Money",
   "hub_slot_assist_model": "Γλωσσικό μοντέλο για το LynkAssist",
+  "hub_slot_bank_feeds": "Ροές τραπεζικών κινήσεων",
   "hub_slot_bank_terminal_link": "Σύνδεση με τραπεζικό τερματικό",
   "hub_slot_bank_transfer": "Τραπεζικές μεταφορές και πληρωμές",
   "hub_slot_betting_operators": "Αδειοδοτημένοι φορείς στοιχημάτων",

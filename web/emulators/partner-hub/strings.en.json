@@ -212,5 +212,6 @@
  "hub_slot_assist_model": "Language model for LynkAssist",
  "hub_slot_content_safety": "Content safety check",
  "hub_slot_weather_data": "Weather forecasts",
- "hub_slot_drone_zones": "Official drone zones"
+ "hub_slot_drone_zones": "Official drone zones",
+ "hub_slot_bank_feeds": "Bank statement feeds"
 }

@@ -2,6 +2,194 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.257.0 (2026-12-23)
+Section 7: LynkCheckout in the cloud and Fix my payment, with six automations (67.9, 67.10) (pull request #405, lane M3; merged in the train of 23 December).
+- Section 7, LynkCheckout in the cloud and Fix my payment (blueprint 67.9, 67.10): pay links paid in parts, baskets, collect from many, donations, digital goods delivered once after the provider confirms, one reminder where agreed, and the fix link with a plain reason. Rules in catalog/checkout.v1.json; code in services/checkout.py and services/checkout_automations.py.
+- Rows and tasks: Part of 67.17 (section 7): LynkCheckout's cloud engine and Fix my payment. The row stays open for the screens, the customer side of LynkRewards, gift cards, scan and pay, pre-orders, saved ways to pay, pay in parts and the LynkVCard additions. - Automations with code: pay-link-reminder, basket-reminder, collect-reminder, fix-my-payment-link, digital-goods-delivery, donor-receipt.
+
+## v0.256.0 (2026-12-23)
+e-invoices in the sandbox (enterprise step 11, Johnny's INV-01B) (pull request #404, lane M5; merged in the train of 23 December).
+- E-invoices in the sandbox (enterprise step 11, Johnny's INV-01B): LynkInv hands an issued invoice or credit note to the country's e-invoice network only where the country pack is validated and the network signed; until then it waits, said plainly, and is never shown as compliant. Only the network writes accepted, confirmed or failed, and a repeated answer changes nothing.
+- Rows and tasks: Requirement TAX-004 and task INV-01B (marked on the rebase after step 10 closes).
+
+## v0.255.0 (2026-12-23)
+LynkMotion driver phone: the first 7B screen, on the real engines (stacked on #384 and #399) (pull request #403, lane M4; merged in the train of 23 December).
+- LynkMotion driver phone (section 7B; web/emulators/motion-driver-phone): a driver signs in with their own PIN, sees the vehicle with its distance and service state, checks it before the trip (eight items: fine, small fault or unsafe), answers job offers and marks each job on the way, arrived and done with the customer's code or a photo of the parcel, or says why it could not be done. The screens run on the real engines: an unsafe fault keeps the vehicle from starting a job until someone else repairs it and a manager clears it. Touch or keypad, upright or sideways, online or offline, light or dark, in all 51 languages. Sample data only.
+- Rows and tasks: None yet. Table 91.9, section 7B is in progress (first emulator of blueprint 91's emulator table).
+
+## v0.254.0 (2026-12-23)
+Section 7: the three tracking automations (blueprint 72.4) (pull request #402, lane M3; merged in the train of 23 December).
+- Section 7, tracking automations (blueprint 72.4): the delay notice to the person waiting (once per change, never a flood, from LynkFlow's minute clock), a reached step drafting the next thing for a person to confirm, and closing the loop when an item ends (evidence filed in LynkFiles, a review asked after a good ending, figures for LynkStat). Rules in catalog/track-automations.v1.json; code in services/track_automations.py.
+- Rows and tasks: Automations with code: tracking-delay-notice, tracking-step-starts-next, tracking-close-the-loop (section 7: 22 of 25 still to build).
+
+## v0.253.0 (2026-12-23)
+website pages for enterprise, partners, accountants, agents, suppliers and advertisers (pull request #401, lane M1; merged in the train of 23 December).
+- 0.X.0: The website gets its pages for large organisations, partners, accountants, agents, suppliers and advertisers, in every language (Lynk Build M1).
+- Rows and tasks: None marked; these seven section 5 website pages are now built.
+
+## v0.252.0 (2026-12-23)
+Section 7: a person's Chats inbox in Messages (row 74.9) (pull request #400, lane M3; merged in the train of 23 December).
+- Section 7, a person's Chats inbox (row 74.9): Messages on the account site opens with Chats (LynkSupport pinned, businesses newest first), each conversation on the shared chat part with the verified mark, the look-alike warning and the first-contact notice, and the person's choices: mute, stop offers, block, report. Rules in catalog/person-chats.v1.json; cloud service services/person_chats.py.
+- Rows and tasks: 74.9 (section 7): "A person's one inbox; customer controls; first-contact notice; verified mark".
+
+## v0.251.0 (2026-12-23)
+Contract version 23: the events of the 7B links and the 7B emulator ids (pull request #399, lane M4; merged in the train of 23 December).
+- Contract version 23 (section 7B; contract/tools/build_v23.py, upcaster 22 to 23 changes nothing): fourteen events for the 7B links (UnitAdded, TripStarted, TripEnded, ExpenseClaimDrafted, FieldTaskDone, RouteDeviated, ManOverboard, AnchorDragged, FlightPlanFiled, FlightOverdue, TamperDetected, TheftModeOn, ImmobiliseRequested, ImmobiliseAnswered) and eleven more 7B emulator ids for the Emulator Panel. No event carries a position, a place, a plate, a name or anyone's words. Only the cloud writes an overdue flight and what became of a safe stop; the safe stop request is online only and never queued, typed in or sent as a file. The eight 7B links that still had planned events now list them as events. The validator reads version 23 (2,429 checks pass).
+- Rows and tasks: None yet. Table 91.9, section 7B is in progress.
+
+## v0.250.0 (2026-12-23)
+LynkStatus, engine and public status page (pull request #398, lane M2; merged in the train of 23 December).
+- **Lane M2, section 6: LynkStatus, engine and public page.** From main ea54ab8. For Lynk Build M to merge once green.
+
+## v0.249.0 (2026-12-23)
+bank feeds (enterprise step 11, Johnny's ERP-11C) (pull request #397, lane M5; merged in the train of 23 December).
+- Bank feeds (enterprise step 11, Johnny's ERP-11C): a business connects a bank account through an authorised provider with its own consent at the bank; lines come in only while that consent is live, each line joins once whether it came by feed or by file, and consent is renewed, ended, withdrawn at the bank or runs out. Off until a provider is signed in the country.
+- Rows and tasks: Requirement BNK-002 and task ERP-11C (marked on the rebase after step 10 closes).
+
+## v0.248.0 (2026-12-23)
+leaders found for LynkFAQ, LynkSupport, LynkStatus and LynkSafety (pull request #396, lane M2; merged in the train of 23 December).
+- **Lane M2, section 6: the four leaders are found and compared.** From main ea54ab8. Register only (no screens). For Lynk Build M to merge.
+
+## v0.247.0 (2026-12-23)
+website Security and Trust pages (pull request #395, lane M1; merged in the train of 23 December).
+- 0.X.0: The website gets its Security and Trust pages: how an account is protected and how to report a security weakness, in every language (Lynk Build M1).
+- Rows and tasks: None marked; section 5 website pages /trust, /trust/security and /trust/disclosure are now built.
+
+## v0.246.0 (2026-12-23)
+LynkFiles' section 6 leader gaps (review, search, templates, send to many and forms) (pull request #394, lane M2; merged in the train of 23 December).
+- **Lane M2, section 6: LynkFiles catches up with its leader (4 gaps).** Rebased on main ea54ab8. For Lynk Build M to merge.
+
+## v0.245.0 (2026-12-23)
+Group accounts in several currencies: translation, eliminations, goodwill and outside shares (ERP-10) (pull request #393, lane M5; merged in the train of 23 December).
+- LynkAcc builds group accounts for companies in different currencies: who owns what from which day and by which method, each company's own trial balance in its own currency, exchange rates with their source, what group companies report about each other (goods, services, royalties, interest, loans) with matching, disputes and cash on its way, unrealised profit in stock, goodwill kept in the acquired company's currency, associates as one line, companies owned through another company, the non-controlling interest and the currency translation reserve. A trial balance that does not balance is held with its exact difference and never forced; a missing rate is named and never guessed; anything unexplained keeps the run provisional. Three new pages (Group structure, Between group companies, Group accounts in several currencies) in every language. Wide tables in LynkStock's item list and the payment pages now turn into cards in a narrow space. Not in this change: a consolidated cash flow statement, part disposals and step purchases with gains, and hyperinflation. LynkAcc's existing one-currency Group page stays as it is and agrees with the new engine (tested).
+- Rows and tasks: Task ERP-10 passed; requirements GRP-001, GRP-002 and GRP-003 accepted (catalog/requirements.v1.json). Report: project doc claude/lynkomni-erp10-test.md. Notes for merging: touches the same generated pages, budgets and owner-web state list as #373 and #379; I rebase and rebuild each one after the one before it merges.
+
+## v0.244.0 (2026-12-23)
+Weather and drone zone partners for LynkMotion Sea and Air (pull request #392, lane M4; merged in the train of 23 December).
+- Weather and drone zone partners (section 7B): "weather_data" (wind and wave forecasts for voyages and flights) and "drone_zones" (official drone zones) are partner parts of the location core, each behind its interface with a labelled sandbox, off in every country until signed, paid by the business that uses them. The ledger, the provider directory (Open-Meteo's commercial API and Storm Glass for weather, Altitude Angel for zones) and the Partner Hub's words in every language follow.
+- Rows and tasks: None yet. Table 91.9, section 7B is in progress.
+
+## v0.243.0 (2026-12-23)
+website Contact, LynkSupport and LynkSafety pages (pull request #391, lane M1; merged in the train of 23 December).
+- 0.X.0: The website gets its Contact, LynkSupport and LynkSafety pages, every address from the contacts register, in every language (Lynk Build M1).
+- Rows and tasks: None marked; section 5 website pages /contact, /support and /safety are now built.
+
+## v0.242.0 (2026-12-23)
+LynkMotion Sea and Air: voyages, anchor watch, man overboard, flight plans, overdue flights, logs and drone zones (pull request #390, lane M4; merged in the train of 23 December).
+- LynkMotion Sea's and Air's engines (section 7B). Sea: voyages on a planned line with an off-line alarm, port calls, leaving against a warning only with a kept reason, an arrival time that says where it comes from, late vessels told ashore from the deadline even when silent, anchor and mooring watch that sounds on board with no network and sounds again while the boat is still outside, man overboard that is never refused, the sealed logbook, rest against the organisation's own rule, crew certificates, fuel, noon and voyage reports, weather against the owner's limits, areas and catches. Air: aircraft and drones, flight plans checked against the fuel, overdue flights raised by the cloud step by step, logs with versions so hours are never counted twice, the pilot's logbook, inspections by hours, landings and days, grounding defects released by another person, duty times against the operator's own rule, drone zones from the official data partner, arrival times and one shared flight that never shows a position. Johnny's SEA-01 (10 tests) and AIR-01 (8 tests) pass, every figure worked by hand.
+- Rows and tasks: None yet. Table 91.9, section 7B is in progress.
+
+## v0.241.0 (2026-12-23)
+website company pages (About, Newsroom, Investors, Careers) (pull request #389, lane M1; merged in the train of 23 December).
+- 0.X.0: The website gets About, Newsroom, Investors and Careers, word for word from the locked company profile, with the language count read from the build and each contact from the contacts register, in every language; a standing note keeps the profile's facts current until the build ends (Lynk Build M1).
+- Rows and tasks: None marked; section 5 website pages /about, /newsroom, /investors and /careers are now built. /about/leadership stays planned (waits for registration).
+
+## v0.240.0 (2026-12-23)
+LynkProj demand intake, scenarios, sprints in the plan, risk forecast (pull request #388, lane M2; merged in the train of 23 December).
+- Lane M2 (Lynk Build M2). LynkProj's four open section 6 leader gaps (leader: Planview AdaptiveWork). The last one, integrations, belongs to section 11.
+
+## v0.239.0 (2026-12-23)
+Private tracking links and asking from the tracker (pull request #387, lane M3; merged in the train of 23 December).
+- Private tracking links: a buyer follows an order by a link that cannot be guessed and ends by itself, shares a delivery-only link with the person receiving it, and asks the shop from the tracker for another time, place or pickup point, to cancel, or to report a problem; nothing moves until the shop answers.
+- Rows and tasks: None in full. 72.9 (section 7): private link pages, buyer and receiver views, sharing, and the customer's side of self-service actions are done.
+
+## v0.238.0 (2026-12-23)
+LynkTrace's engine: shipments, hand-overs, cold goods, arrival times and returns (pull request #386, lane M4; merged in the train of 23 December).
+- LynkTrace's engine (section 7B): shipments of one or many pieces over any number of legs and carriers. Scans count in any order and a missing piece shows. Hand-overs are sealed one onto the other, so a changed or missing one shows, and a gap in custody is marked. A problem offers only next steps that fit it. Cold goods have a record with the time outside the limits and the silent stretches. The arrival time comes from the plan or from five finished trips, with its range and reasons. Pieces can go another way or come back once, and carriers are compared from five finished legs. Johnny's TRC-01 passes.
+- Rows and tasks: None yet. Table 91.9, section 7B is in progress.
+
+## v0.237.0 (2026-12-23)
+LynkGuard's and LynkSentry's engines: protection, alarms, recovery and incidents (pull request #385, lane M4; merged in the train of 23 December).
+- LynkGuard's and LynkSentry's engines (section 7B). LynkGuard notices when a unit moves without its owner, is towed, moves outside its hours, leaves its zone, has its tracker opened, jammed or cut off, or goes silent; one stray position wakes nobody. It has theft mode, recovery links that end by themselves, and the safe stop: only a certified fitting, standing still, asked by the owner with a PIN and a reason, agreed by a second person, looked at again when it is sent, and confirmed only by the fitting. LynkSentry makes one incident of alarms about one thing, tells people in turn until someone has it, tells everyone at once for an SOS, and is closed only by a person. Johnny's GRD-01 and SEN-01 pass.
+- Rows and tasks: None yet. Table 91.9, section 7B is in progress.
+
+## v0.236.0 (2026-12-23)
+LynkMotion's engine: fleet, trips, servicing, costs, jobs and routes (pull request #384, lane M4; merged in the train of 23 December).
+- LynkMotion's engine (section 7B): units and who has them; trips, the distance on the clock and mileage for business or private use, where a claimed trip never changes and later positions show only the difference; servicing by distance, engine time or days; document reminders; checks before a trip, where an unsafe fault keeps a unit in until someone else repairs it and a manager clears it; fuel and charging with Please check; costs in each currency apart. Jobs: who could take one and why the others cannot, offers that come back after two minutes, marks made offline at their own time, proof, and clashes settled by a person. Routes of up to 100 stops put promised times first, then the shortest way, and list what does not fit. Johnny's MOT-01 and MOT-02 pass.
+- Rows and tasks: None yet. Table 91.9, section 7B is in progress.
+
+## v0.235.0 (2026-12-23)
+Position store: encrypted, time-limited, every look written down (pull request #383, lane M4; merged in the train of 23 December).
+- The position store (section 7B): positions are kept encrypted, each unit and day under its own key, and the key is destroyed with the day once the plan's time (or the country's shorter limit) is over. A worker's position is kept only for moments on shift with their own yes, and a no deletes everything kept unless a legal hold keeps it. A person's share leaves nothing behind. A driver sees a unit only for the times it was theirs. Every look is written down, refusals included, and a worker sees who looked.
+- Rows and tasks: None yet. Table 91.9, section 7B is in progress.
+
+## v0.234.0 (2026-12-23)
+The Track home: everything a person waits on in one list (pull request #382, lane M3; merged in the train of 23 December).
+- The Track home: a person's account lists everything they wait on in one place, what needs them first with one button, then what is in progress with late items first and said in words, then what ended lately.
+- Rows and tasks: None in full. 72.9 (section 7): the "Track" home part is done. Still to build there: private link pages, self-service actions, sharing, buyer and receiver views, delivery wishes, the chat card, QR codes on receipts, the business's own look and website tracker, the new tracker kinds, and trackers between two businesses.
+
+## v0.233.0 (2026-12-23)
+website Download page (pull request #381, lane M1; merged in the train of 23 December).
+- 0.X.0: The website gets its Download page: the browser, the installed web app and LynkOmni Lite now, with the store apps marked coming soon, in every language (Lynk Build M1).
+- Rows and tasks: None marked; section 5 website page /download is now built.
+
+## v0.232.0 (2026-12-23)
+website Start page (pull request #380, lane M1; merged in the train of 23 December).
+- 0.X.0: The website gets its Start page: one free account for every service, what sign-up asks for and what comes next, in every language (Lynk Build M1).
+- Rows and tasks: None marked; section 5 website page /start is now built.
+
+## v0.231.0 (2026-12-23)
+Manufacturing: bills of materials, production orders, quality checks and production cost (ERP-06) (pull request #379, lane M5; merged in the train of 23 December).
+- LynkStock makes things: bills of materials of any depth with versions, work centres, standard prices and the rolled-up standard cost; production orders that take materials, time and overhead and give good and scrapped units; lots held for a quality check, failed units used as they are, reworked or scrapped, with a corrective action; and what each order cost against its standard, line by line. Every money effect posts once to LynkAcc (1220 work in progress, 5020 production variances, 6970 labour and overhead put into production). It also works with no books at all. Four new pages (Production orders, Bills of materials, Quality checks, Production cost) in every language. Not in this change: production events in the contract, offline shop-floor devices and the public API for production orders. They are not claimed here.
+- Rows and tasks: Task ERP-06 passed; requirements MFG-001, MFG-002 and CO-004 accepted (catalog/requirements.v1.json). Report: project doc claude/lynkomni-erp06-test.md. Notes for merging: chart-of-accounts v17 is new here; if another lane also adds v17, one of the two becomes v18. File budgets of merchant-phone and owner-web rise by 100 KB with the reason written; first-screen and tap budgets are unchanged. #373 touches the same generated pages, so whichever merges second is rebuilt.
+
+## v0.230.0 (2026-12-23)
+The personal card page: Back and Forward, and the shared step-up card (pull request #378, lane M3; merged in the train of 23 December).
+- The personal card page joins Back and Forward, and card details ask with the shared step-up card (password, passkey or 2FA), close by button, Back, or when the connection drops, and are never brought back by Forward; the monthly limit and the sample cards read correctly in every language.
+- Rows and tasks: None in full. 102.10 (section 7): the card page part is done. 107.6 (section 7): the step-up card on card details is done.
+
+## v0.229.0 (2026-12-23)
+LynkHR talent, succession, workforce plan, pay equity, handbook and ID cards (pull request #377, lane M2; merged in the train of 23 December).
+- Lane M2 (Lynk Build M2). LynkHR's six open section 6 leader gaps (leader: Workday HCM, UKG Pro compared).
+
+## v0.228.0 (2026-12-23)
+website LynkFAQ page (pull request #376, lane M1; merged in the train of 23 December).
+- 0.X.0: The website gets the LynkFAQ page: seven common questions answered with the company profile's own words, with question-and-answer data for search engines, in every language (Lynk Build M1).
+- Rows and tasks: None marked; section 5 website page /faq is now built.
+
+## v0.227.0 (2026-12-23)
+website How It Works page (pull request #374, lane M1; merged in the train of 23 December).
+- 0.X.0: The website gets its How It Works page: three steps to start, work without internet and what each of the five states means, in every language (Lynk Build M1).
+- Rows and tasks: None marked; section 5 website page /how-it-works is now built.
+
+## v0.226.0 (2026-12-23)
+Group payment runs: one run across several companies (pull request #373, lane M5; merged in the train of 23 December).
+- Group payment runs in LynkAcc (enterprise step 10, Johnny's ERP-02C): one run pays the approved bills of several companies, each from its own approved account, with its own approval, bank file and books; the same bill entered in two companies is held until someone says who owes it; a run not yet sent can be taken back; and each company's suppliers and payments stay with it when switching companies.
+- Rows and tasks: No build-table rows. Task ERP-02C passed; requirement AP-005 accepted.
+
+## v0.225.0 (2026-12-23)
+Leaders of LynkVote, LynkAcademy, LynkCheckout, LynkMarket and LynkID (pull request #372, lane M3; merged in the train of 23 December).
+- The leaders of LynkVote, LynkAcademy, LynkCheckout, LynkMarket and LynkID are recorded with their sources, and 76 gaps compared: 15 built, 61 placed in the section that builds them.
+
+## v0.224.0 (2026-12-23)
+LynkQueue's section 6 leader gaps (journeys across places, Ask about my ticket) (pull request #371, lane M2; merged in the train of 23 December).
+- LynkQueue catches up with its leader in section 6: journeys across sections and places with paths, slowest steps and where people left (groups under 5 hidden), and Ask about my ticket in the person's own words on the phone page and the basic phone, answered only from the ticket.
+- Rows and tasks: No build-table row. Leader gaps marked built in this PR: lynkqueue journey_analytics, ai_assistant (LynkQueue status building).
+
+## v0.223.0 (2026-12-23)
+website Solutions hub and five Solutions pages (pull request #370, lane M1; merged in the train of 23 December).
+- 0.X.0: The website gets its Solutions pages: a hub and one page each for merchants, suppliers, individuals, companies and organisations, listing the products that fit, in every language (Lynk Build M1).
+- Rows and tasks: None marked; section 5 website pages: /solutions and its five subpages are now built.
+
+## v0.222.0 (2026-12-23)
+The personal account frame, the one Scan and the pay focus frame (section 7, row 73.9) (pull request #369, lane M3; merged in the train of 23 December).
+- The LynkOmni account has the personal frame (Home, Track, Scan, Chats, Me) on every size, one Scan for every LynkOmni code, and a pay screen with nothing around it but Cancel and the connection. In all 51 language packs.
+- Rows and tasks: None yet. Row 73.9 (section 7) has its frame, bottom bar, Scan and pay focus frame; its shop pages are still to come.
+
+## v0.221.0 (2026-12-23)
+LynkAttend's section 6 leader gaps (open shifts, swaps, suggested rosters, working-time limits) (pull request #368, lane M2; merged in the train of 23 December).
+- LynkAttend catches up with its leader in section 6: open shifts and swaps approved by a manager, suggested rosters from the people needed each hour, and working-time limits from the organisation and, once confirmed, the country.
+- Rows and tasks: No build-table row (leader gaps only). Leader gaps marked built in this PR: lynkattend demand_scheduling, country_time_rules, shift_swaps.
+
+## v0.220.0 (2026-12-23)
+website not-found, gone, Names A to Z, llms.txt, link check (pull request #367, lane M1; merged in the train of 23 December).
+- 0.X.0: The website gets its not-found and gone pages, the Names A to Z page and llms.txt, and a check that every website link leads somewhere (Lynk Build M1).
+- Rows and tasks: Partly: 110.9 (not-found and gone pages, llms.txt) and 84.6 (Names A to Z page). Not marked done; M decides.
+
+## v0.219.0 (2026-12-23)
+Leaders of the six location products, with every gap placed (pull request #366, lane M4; merged in the train of 23 December).
+- The leaders of LynkMotion Land, Sea and Air, LynkTrace, LynkGuard and LynkSentry are recorded with their sources, and every feature still to build has its section.
+
 ## v0.218.0 (2026-12-22)
 Catch-up 10: the automations of locked build section 4 that were registered but never wired now run (deep scan of 22 December 2026), and a test stops this from happening again.
 - 43 automations now run on LynkFlow through services/office_automations.py, each only through the service that owns the records: LynkAcc (bank matching, expense categories that learn from corrections, the month-end checklist, the tax and payroll drafts), LynkInv (recurring invoices, stepped reminders, payment matching, the refund credit-note draft), LynkCRM (duplicate customers, follow-up tasks for quiet quotes, greetings, lapsed customers, warranty reminders, repair updates), LynkStat (daily alert, weekly notes, monthly report, anomaly flag, stock-out and cash forecasts), LynkFiles (signature reminders, expired requests, share links ending, the signed copy), LynkVote (invitations, reminder rounds, closing on time, roll updates, the anomaly flag, the results notice), LynkBooking (money to the books, commission, company invoices), LynkExchange (books, paying an invoice or bill, the proof), the ad share, and the five links from LynkAttend, LynkQueue and LynkSurvey into the office services.
