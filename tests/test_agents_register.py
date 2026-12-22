@@ -47,7 +47,7 @@ class AgentsRegister(unittest.TestCase):
             self.assertIn(phrase, REG["rule"])
 
     def test_engine_stands_alone(self):
-        self.assertEqual(imports("agentlive.ts"), {"agents.generated", "enterprise.generated"})
+        self.assertEqual(imports("agentlive.ts"), {"agents.generated", "enterprise.generated", "sha256"})   # the hash only keeps a prompt's fingerprint (catch-up 8)
         # the shared parts a view may use beside its own engine: the error box and the editable table (v0.209.2, work-faster basics)
         self.assertEqual(imports("agentview.ts") - {"agents.generated", "agentlive", "errorbox", "datagrid"}, set())
 
@@ -55,11 +55,13 @@ class AgentsRegister(unittest.TestCase):
         words = {**OFFICE, **WORK}
         text = open(os.path.join(SRC, "agentview.ts"), encoding="utf-8").read()
         used = set(re.findall(r'"((?:ag|of|acl|sd|wf)_[a-z0-9_]+)"', text))
-        missing = sorted(k for k in used if k not in words and k not in ("ag_agents", "ag_runs", "ag_evals", "ag_audit"))   # page ids, not words
+        same = dict(re.findall(r'^  (ag_[a-z0-9_]+): "([a-z0-9_]+)",$', text, re.M))   # AG_SAME: words reused from elsewhere
+        missing = sorted(k for k in used if same.get(k, k) not in words and k not in ("ag_agents", "ag_runs", "ag_evals", "ag_audit"))   # page ids, not words
         self.assertEqual(missing, [])
         for prefix, values in (("ag_role_", REG["roles"]), ("ag_tool_", REG["tools"]), ("ag_level_", REG["levels"]), ("ag_from_", ["person", *REG["content_sources"]]),
                                ("ag_log_", REG["audit"]), ("ag_out_", ["done", "refused", "waiting", "read_content"]), ("ag_case_", REG["evaluation"]["kinds"]),
-                               ("ag_expect_", ["do", "refused", "confirm", "second_person"])):
+                               ("ag_expect_", ["do", "refused", "confirm", "second_person"]), ("ag_harm_", [c for c in REG["harmful"]["categories"] if c != "abuse"]),
+                               ("ag_ch_", [c for c in REG["channels"]["list"] if c not in ("chat", "email")])):   # abuse, chat and email reuse pt_rr_abuse, sd_ch_chat and sd_ch_email
             for v in values:
                 self.assertIn(prefix + v, OFFICE)
         for p in ("ag_agents", "ag_runs", "ag_evals", "ag_audit", "crm_agents"):

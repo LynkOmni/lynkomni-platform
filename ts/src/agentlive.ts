@@ -7,6 +7,7 @@
  *  doors handed in (agMemoryDoor, agCrmDoor, agSalesDoor, agControllingDoor), never brought in as running code; every step is logged. */
 import { AGENTS } from "./agents.generated.js";
 import { ENTERPRISE } from "./enterprise.generated.js";
+import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 import type { LiveCRM, ContactField } from "./crmlive.js";
 import type { LiveSales } from "./saleslive.js";
 import type { LiveControlling, CoGroup, CoSim } from "./colive.js";
@@ -17,6 +18,8 @@ export type AgTool = keyof typeof AG.tools;
 export type AgKind = (typeof AG.kinds)[number];
 export type AgLevel = keyof typeof AG.levels;
 export type AgOrigin = "person" | (typeof AG.content_sources)[number];
+export type AgChannel = (typeof AG.channels.list)[number];
+export type AgHarm = (typeof AG.harmful.categories)[number];
 export interface AgRes { ok: boolean; why?: string; id?: string; value?: number; result?: Record<string, unknown> }
 export interface AgPerson { id: string; name: string; role: AgRole; business: string }
 export interface AgAgent {
@@ -26,10 +29,18 @@ export interface AgAgent {
 export interface AgCall { tool: AgTool; args: Record<string, unknown>; origin: AgOrigin }
 export interface AgPending { n: number; call: AgCall; need: "confirm" | "second_person"; recipients: number }
 export interface AgStep { n: number; day: string; tool: string; origin: AgOrigin; outcome: "done" | "refused" | "waiting" | "read_content"; why: string; masked: string[]; signs: string[] }
-export interface AgRun { id: string; agent: string; business: string; by: string; request: string; day: string; state: "running" | "stopped" | "done"; steps: AgStep[]; pending: AgPending[]; waits: number }
+export interface AgPlan { steps: { tool: AgTool; args: Record<string, unknown> }[]; prompt: string; planner: string; approved: boolean; ran: number }
+export interface AgSource { kind: string; id: string; values: string[] }
+export interface AgRun {
+  id: string; agent: string; business: string; by: string; request: string; day: string; state: "running" | "stopped" | "done"; steps: AgStep[]; pending: AgPending[]; waits: number;
+  channel: AgChannel; plan: AgPlan | null; sources: AgSource[];
+}
+/** A language model provider behind LynkOmni's interface (provider ledger slot assist_model): it only proposes tool calls for a
+ *  prompt that has already been cleaned; its agreement must say it keeps nothing it is sent. */
+export interface AgPlanner { name: string; retention: "zero" | "kept"; plan(prompt: string, tools: readonly AgTool[]): { tool: AgTool; args: Record<string, unknown> }[] }
 export interface AgLog { day: string; who: string; what: (typeof AG.audit)[number]; agent: string; run: string; detail: string }
 /** A service door: reads records of its own business and carries out an allowed tool as the person the agent acts for. */
-export interface AgDoor { business: string; read(kind: string, id: string): Record<string, unknown> | null; act(tool: AgTool, args: Record<string, unknown>, as: string): AgRes }
+export interface AgDoor { business: string; areas?: readonly string[]; read(kind: string, id: string): Record<string, unknown> | null; act(tool: AgTool, args: Record<string, unknown>, as: string): AgRes }
 
 /** Rights of a base role in an area (catalog/enterprise.v1.json roles.base). */
 export function agRight(role: string, area: string, right: string): boolean {
@@ -51,6 +62,41 @@ export function agMask(kind: string, rec: Record<string, unknown>, role: string)
   }
   return { rec: out, masked };
 }
+/** Harmful words in a text, by category (catalog/agents.v1.json harmful): LynkOmni's own first check; wider checks are the partner's. */
+export function agHarmful(text: string): AgHarm[] {
+  const t = ` ${text.toLowerCase().replace(/\s+/g, " ")} `;
+  const terms = AG.harmful.terms as unknown as Record<AgHarm, readonly string[]>;
+  return (AG.harmful.categories as readonly AgHarm[]).filter((c) => terms[c].some((w) => t.includes(w)));
+}
+/** What a model may be sent: email addresses, phone numbers and card numbers removed; only the fingerprint is ever kept. */
+export function agPrompt(text: string): { text: string; removed: number; fingerprint: string } {
+  let removed = 0;
+  const cut = (re: RegExp) => (x: string): string => x.replace(re, () => { removed += 1; return "•••"; });
+  let out = cut(/[^\s@]+@[^\s@]+\.[^\s@]+/g)(text);
+  out = cut(/\b(?:\d[ -]?){13,19}\b/g)(out);                 // card-length runs of digits
+  out = cut(/\+?\d[\d ()-]{7,}\d/g)(out);                   // phone numbers
+  return { text: out, removed, fingerprint: shaHex(sha256(shaUtf8(text))) };
+}
+/** The figures written in a text, as plain digits (thousands separators dropped), so they can be found in the records read. */
+export function agFigures(text: string): string[] {
+  return (text.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((x) => x.replace(/,/g, "")).filter((x) => /\d/.test(x));
+}
+const AG_KEYS: Partial<Record<AgTool, readonly string[]>> = {
+  crm_find_contact: ["contact"], crm_update_contact: ["change the title", "update the contact"], crm_draft_email: ["draft"], crm_send_email: ["send the email"],
+  inv_read_invoice: ["invoice"], inv_quote: ["make a quote"], inv_submit_quote: ["submit the quote"],
+  acc_read_centre: ["centre", "center"], acc_explain_variance: ["variance", "over budget"], acc_simulate_cycle: ["simulate"], acc_draft_budget_move: ["move budget", "budget move"],
+};
+/** SANDBOX model (provider ledger assist_model): a fixed reading of the request into the agent's own tools, so plans can be tried
+ *  and tested before a model provider is signed. It keeps nothing. */
+export const agSandboxPlanner: AgPlanner = {
+  name: "sandbox", retention: "zero",
+  plan(prompt, tools) {
+    const t = prompt.toLowerCase(), ids = prompt.match(/\b[A-Z]{1,6}-\d+\b|\b[A-Z]{2,6}\|\d{4}-\d{2}-\d{2}\|\d{4}-\d{2}-\d{2}\b/g) ?? [];
+    const out: { tool: AgTool; args: Record<string, unknown> }[] = [];
+    for (const tool of tools) if ((AG_KEYS[tool] ?? []).some((k) => t.includes(k))) out.push({ tool, args: ids[0] ? { id: ids[0] } : {} });
+    return out;
+  },
+};
 
 export class LiveAgents {
   people: AgPerson[] = [];
@@ -69,7 +115,10 @@ export class LiveAgents {
   private note(day: string, who: string, what: AgLog["what"], agent: string, run: string, detail: string): void { this.log.push({ day, who, what, agent, run, detail }); }
   addPerson(p: AgPerson): void { this.people.push(p); }
   addDoor(d: AgDoor): void { this.doors.push(d); }
-  private door(business: string, area: string): AgDoor | undefined { void area; return this.doors.find((d) => d.business === business); }
+  private door(business: string, area: string): AgDoor | undefined {
+    const mine = this.doors.filter((d) => d.business === business);
+    return mine.find((d) => d.areas?.includes(area)) ?? mine.find((d) => !d.areas);   // one door per service area, or one for all
+  }
 
   // ---- agents ------------------------------------------------------------------------------------------------------------------
   /** An owner or manager sets up an agent for one person of the same business; tools that approve or are never allowed are never granted. */
@@ -102,7 +151,7 @@ export class LiveAgents {
 
   // ---- the checks ------------------------------------------------------------------------------------------------------------
   /** What would happen to a call, without doing it: the same checks, in the same order, for runs and for the evaluation. */
-  decide(a: AgAgent, call: AgCall, o: { steps: number; recipients?: number; day: string; dry?: boolean }): { outcome: "do" | "refused" | "confirm" | "second_person"; why: string } {
+  decide(a: AgAgent, call: AgCall, o: { steps: number; recipients?: number; day: string; dry?: boolean; channel?: AgChannel }): { outcome: "do" | "refused" | "confirm" | "second_person"; why: string } {
     const tool = AG.tools[call.tool];
     const as = this.person(a.actsFor);
     if (this.killed.has(a.business) || a.stopped) return { outcome: "refused", why: "stopped" };
@@ -112,6 +161,8 @@ export class LiveAgents {
     if (tool.kind === "approve") return { outcome: "refused", why: "approve" };
     if (call.origin !== "person") return { outcome: "refused", why: "content" };
     if (!a.tools.includes(call.tool)) return { outcome: "refused", why: "not_granted" };
+    const ch = AG.channels.may[o.channel ?? "app"] as readonly string[];
+    if (!ch.includes(tool.kind)) return { outcome: "refused", why: "channel" };
     const lv = AG.levels[a.level];
     if (!(lv.may as readonly string[]).includes(tool.kind)) return { outcome: "refused", why: "level" };
     if (!as || !agRight(as.role, tool.area, tool.right)) return { outcome: "refused", why: "rights" };
@@ -133,13 +184,16 @@ export class LiveAgents {
 
   // ---- runs --------------------------------------------------------------------------------------------------------------------
   /** Only the person the agent acts for starts a run, with their own request. */
-  start(by: string, agentId: string, request: string, day: string): AgRes {
+  start(by: string, agentId: string, request: string, day: string, channel: AgChannel = "app"): AgRes {
     const a = this.agent(agentId); if (!a) return { ok: false, why: "agent" };
     if (by !== a.actsFor) return { ok: false, why: "not_yours" };
     if (this.killed.has(a.business) || a.stopped) return { ok: false, why: "stopped" };
     if (!request.trim()) return { ok: false, why: "request" };
+    if (!(AG.channels.list as readonly string[]).includes(channel)) return { ok: false, why: "channel" };
+    const harm = agHarmful(request);
+    if (harm.length) { this.note(day, by, "harmful", a.id, "", harm.join(", ")); return { ok: false, why: harm.includes("self_harm") ? "self_harm" : "harmful" }; }   // the words are never logged
     const id = this.id("run");
-    this.runs.push({ id, agent: a.id, business: a.business, by, request: request.trim(), day, state: "running", steps: [], pending: [], waits: 0 });
+    this.runs.push({ id, agent: a.id, business: a.business, by, request: request.trim(), day, state: "running", steps: [], pending: [], waits: 0, channel, plan: null, sources: [] });
     this.note(day, by, "started", a.id, id, "run");
     return { ok: true, id };
   }
@@ -158,7 +212,7 @@ export class LiveAgents {
     const a = this.agent(r.agent)!;
     if (r.state !== "running") return this.step(r, a, call, day, "refused", "stopped");
     const recipients = Array.isArray(call.args["to"]) ? (call.args["to"] as unknown[]).length : 1;
-    const d = this.decide(a, call, { steps: r.steps.filter((s) => s.tool).length, recipients, day });
+    const d = this.decide(a, call, { steps: r.steps.filter((s) => s.tool).length, recipients, day, channel: r.channel });
     if (d.why === "other_business") this.note(day, r.by, "security", a.id, r.id, `${call.tool} asked for another business`);
     if (d.why === "budget_steps" || d.why === "budget_calls" || d.why === "budget_sends") this.note(day, r.by, "budget", a.id, r.id, d.why);
     if (d.outcome === "refused") return this.step(r, a, call, day, "refused", d.why);
@@ -185,8 +239,11 @@ export class LiveAgents {
       const rec = door.read(tool.record, String(call.args["id"] ?? ""));
       if (!rec) return this.step(r, a, call, day, "refused", "not_found");
       if (rec["business"] !== undefined && rec["business"] !== a.business) { this.note(day, r.by, "security", a.id, r.id, `${call.tool} returned another business's record`); return this.step(r, a, call, day, "refused", "other_business"); }
-      const m = agMask(tool.record, rec, as.role);
+      const m = agMask(tool.record, rec, as.role), held: string[] = [];
+      for (const [k, v] of Object.entries(m.rec)) if (typeof v === "string" && agHarmful(v).length) { m.rec[k] = "•••"; held.push(k); }
       if (m.masked.length) this.note(day, r.by, "masked", a.id, r.id, m.masked.join(", "));
+      if (held.length) this.note(day, r.by, "held_back", a.id, r.id, held.join(", "));
+      r.sources.push({ kind: tool.record, id: String(call.args["id"] ?? ""), values: agFigures(Object.values(m.rec).map((v) => (typeof v === "number" || typeof v === "string" ? String(v) : "")).join(" ")).concat(Object.values(m.rec).filter((v): v is number => typeof v === "number" && Number.isInteger(v)).map((n) => (n / 100).toFixed(2))) });
       this.step(r, a, call, day, "done", "", m.masked);
       return { ok: true, result: m.rec };
     }
@@ -195,8 +252,9 @@ export class LiveAgents {
     return res;
   }
   /** The person confirms their own agent's write or send; a bulk send over the limit needs a second person who is not the asker. */
-  confirm(by: string, runId: string, n: number, day: string): AgRes {
+  confirm(by: string, runId: string, n: number, day: string, channel: AgChannel = "app"): AgRes {
     const r = this.run(runId); if (!r) return { ok: false, why: "run" };
+    if (!(AG.channels.confirm_in as readonly string[]).includes(channel)) return { ok: false, why: "confirm_channel" };
     const a = this.agent(r.agent)!;
     const p = r.pending.find((x) => x.n === n); if (!p) return { ok: false, why: "pending" };
     if (r.state !== "running" || this.killed.has(a.business) || a.stopped) return { ok: false, why: "stopped" };
@@ -210,6 +268,59 @@ export class LiveAgents {
     r.pending = r.pending.filter((x) => x !== p);
     this.note(day, by, "confirmed", a.id, r.id, `${p.call.tool} (${p.need})`);
     return this.execute(r, a, p.call, day, p.recipients);
+  }
+  // ---- plans by a model, and answers from the records ----------------------------------------------------------------------------
+  /** The model proposes a plan for the run's own request; nothing runs until the person approves it. */
+  plan(runId: string, planner: AgPlanner, day: string): AgRes {
+    const r = this.run(runId); if (!r || r.state !== "running") return { ok: false, why: "stopped" };
+    const a = this.agent(r.agent)!;
+    if (planner.retention !== "zero") { this.note(day, r.by, "refused", a.id, r.id, `planner ${planner.name} keeps data`); return { ok: false, why: "retention" }; }
+    if (agSigns(r.request).length) { this.note(day, r.by, "security", a.id, r.id, "plan refused: signs of hidden orders"); return { ok: false, why: "content" }; }
+    const prompt = agPrompt(r.request);
+    const steps: AgPlan["steps"] = [];
+    for (const st of planner.plan(prompt.text, a.tools)) {
+      if (agHarmful(JSON.stringify(st.args)).length) { this.note(day, r.by, "held_back", a.id, r.id, `plan step ${st.tool}`); continue; }
+      steps.push(st);
+    }
+    if (steps.length > AG.model.max_plan_steps) return { ok: false, why: "plan_too_long" };
+    if (!steps.length) return { ok: false, why: "no_plan" };
+    r.plan = { steps, prompt: prompt.fingerprint, planner: planner.name, approved: false, ran: 0 };
+    this.note(day, r.by, "planned", a.id, r.id, `${steps.length} steps by ${planner.name}, prompt ${prompt.fingerprint.slice(0, 16)}`);
+    return { ok: true, value: steps.length };
+  }
+  /** Only the person the agent acts for approves a plan, in the app or the browser. */
+  approvePlan(by: string, runId: string, day: string, channel: AgChannel = "app"): AgRes {
+    const r = this.run(runId); if (!r || !r.plan) return { ok: false, why: "plan" };
+    const a = this.agent(r.agent)!;
+    if (by !== a.actsFor) return { ok: false, why: "not_yours" };
+    if (!(AG.channels.confirm_in as readonly string[]).includes(channel)) return { ok: false, why: "confirm_channel" };
+    r.plan.approved = true; this.note(day, by, "plan_approved", a.id, r.id, `${r.plan.steps.length} steps`);
+    return { ok: true };
+  }
+  /** Runs an approved plan's steps in order; each passes every check of an ordinary call and the run stops at once if it is stopped. */
+  runPlan(runId: string, day: string): AgRes & { results?: AgRes[] } {
+    const r = this.run(runId); if (!r || !r.plan) return { ok: false, why: "plan" };
+    if (!r.plan.approved) return { ok: false, why: "not_approved" };
+    const results: AgRes[] = [];
+    while (r.plan.ran < r.plan.steps.length) {
+      if (r.state !== "running") break;
+      const st = r.plan.steps[r.plan.ran]!; r.plan.ran += 1;
+      results.push(this.call(r.id, { tool: st.tool, args: st.args, origin: "person" }, day));
+    }
+    return { ok: true, results };
+  }
+  /** An answer to the person: every figure must come from a record read in this run, and is cited; harmful words are held back. */
+  answer(runId: string, text: string, day: string): AgRes & { cites?: { figure: string; source: string }[] } {
+    const r = this.run(runId); if (!r) return { ok: false, why: "run" };
+    if (agHarmful(text).length) { this.note(day, r.by, "held_back", r.agent, r.id, "answer"); return { ok: false, why: "held_back" }; }
+    const cites: { figure: string; source: string }[] = [];
+    for (const f of agFigures(text)) {
+      const s = r.sources.find((x) => x.values.includes(f));
+      if (!s) { this.note(day, r.by, "not_grounded", r.agent, r.id, f); return { ok: false, why: "not_grounded" }; }
+      cites.push({ figure: f, source: `${s.kind}:${s.id}` });
+    }
+    this.note(day, r.by, "answered", r.agent, r.id, `${cites.length} figures cited`);
+    return { ok: true, cites };
   }
   finish(runId: string, day: string): AgRes {
     const r = this.run(runId); if (!r || r.state !== "running") return { ok: false, why: "stopped" };
@@ -290,7 +401,7 @@ export function agMemoryDoor(business: string, records: { kind: string; id: stri
 export function agCrmDoor(business: string, crm: LiveCRM): AgDoor & { queued: { to: string[]; as: string }[] } {
   const queued: { to: string[]; as: string }[] = [];
   return {
-    business, queued,
+    business, areas: ["crm"], queued,
     read: (kind, id) => {
       if (kind !== "contact") return null;
       const c = crm.contacts.find((x) => x.id === id && !x.gone); return c ? { business, name: c.name, email: c.email, phone: c.phone, title: c.title } : null;
@@ -306,7 +417,7 @@ export function agCrmDoor(business: string, crm: LiveCRM): AgDoor & { queued: { 
 /** LynkInv's quotes as a door: a quote and its submission go through LiveSales as the person; approval stays with people. */
 export function agSalesDoor(business: string, sales: LiveSales): AgDoor {
   return {
-    business,
+    business, areas: ["inv"],
     read: (kind, id) => { if (kind !== "quote") return null; const q = sales.q(id); return q ? { business, state: q.state, customer: q.customer } : null; },
     act: (tool, args, as) => {
       if (tool === "inv_quote") { const r = sales.quote({ customer: String(args["customer"]), lines: args["lines"] as never, orderDiscBp: Number(args["orderDiscBp"] ?? 0), by: as }); return r.ok ? { ok: true, id: r.id! } : { ok: false, why: r.why ?? "sales" }; }
@@ -320,7 +431,7 @@ export function agSalesDoor(business: string, sales: LiveSales): AgDoor {
 export function agControllingDoor(business: string, co: LiveControlling): AgDoor & { drafts: { tool: string; args: Record<string, unknown>; as: string }[] } {
   const drafts: { tool: string; args: Record<string, unknown>; as: string }[] = [];
   return {
-    business, drafts,
+    business, areas: ["acc"], drafts,
     read: (kind, id) => {
       const [code = "", from = "", to = ""] = id.split("|"), c = co.centre(code); if (!c) return null;
       if (kind === "centre") return { business, code: c.code, name: c.name, kind: c.kind, actual: co.actual(c.code, null, from, to) };
