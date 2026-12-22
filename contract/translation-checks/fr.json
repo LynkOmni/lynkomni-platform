@@ -1,0 +1,397 @@
+{
+ "glossary": {
+  "PIN": "PIN",
+  "account": "compte",
+  "balance": "solde",
+  "booking": "réservation",
+  "business": "entreprise",
+  "cash": "espèces",
+  "customer": "client",
+  "discount": "remise",
+  "invoice": "facture",
+  "order": "commande",
+  "password": "mot de passe",
+  "payment": "paiement",
+  "price": "prix",
+  "queue": "file d'attente",
+  "receipt": "reçu",
+  "refund": "remboursement",
+  "sale": "vente",
+  "settings": "réglages",
+  "sign in": "connexion",
+  "sign up": "inscription",
+  "staff": "personnel",
+  "stock": "stock",
+  "supplier": "fournisseur",
+  "tax": "taxe",
+  "ticket": "ticket"
+ },
+ "lang": "fr",
+ "packs": {
+  "blog-desk": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "811d6bb94923f152062d5bbb420342c6af5dbf2fe39dec7185b2dbba54868377",
+   "retranslated": 0,
+   "texts": 5
+  },
+  "browser-frame": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "0b1bb074a48c030715008f5e8e04221577ee0832a5cacb936f90d63ad41d94dd",
+   "retranslated": 0,
+   "texts": 51
+  },
+  "counter-tablet": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "d99ab23cbf91fc69d78ae815a6c9208811c2e37be764bcb0f95a6291f90e63c5",
+   "retranslated": 0,
+   "texts": 1
+  },
+  "customer-display": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "c339155c87855924703a6297b5c8694aee3b31a39a9c9b2cfeaafa392df7a3ad",
+   "retranslated": 0,
+   "texts": 13
+  },
+  "fields": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "20deddbf47a81d8e6575bb9abcbe0837394cde91703abd355c4dfad34c549332",
+   "retranslated": 3,
+   "texts": 45
+  },
+  "files-signing": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "574e0dc732897c13dd8b905cf34439d1584d4366b89f22a4b492ffa5bd9f8354",
+   "retranslated": 0,
+   "texts": 38
+  },
+  "footer": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "dd03db3441a1991faef500019f05169b8e3a45c16efc1cf7eae431f3b3730b3d",
+   "retranslated": 0,
+   "texts": 68
+  },
+  "kitchen-screen": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "087d4970abbd989ff55ffcfac6e80539a9fd0922753f646684e340ff2a4deaf0",
+   "retranslated": 0,
+   "texts": 2
+  },
+  "lynk-cdisplay": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "5874a1bb5893f8c38d00091b218bb950b02b8223770b223f0b8bac9e0002915e",
+   "retranslated": 0,
+   "texts": 2
+  },
+  "lynk-dscreen": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "b8b84b3d52ae3c9a8ce06872db241f5bfea7a046884c4b2853aa05e833f3452b",
+   "retranslated": 0,
+   "texts": 5
+  },
+  "lynk-kiosk": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "97061ad2053ac61b3caff2d4f61b8afae5bc43fecb39464c685b021454de3347",
+   "retranslated": 0,
+   "texts": 13
+  },
+  "menuorder": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "97202953759e56035acd45db5ae0fc8970cf9d50095796af4acdd5a16c585c09",
+   "retranslated": 2,
+   "texts": 29
+  },
+  "mesh-relay": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "5c5ab1ebd9efb35dc7022907384550e970b740eaa867c99d685b6f1319e76b33",
+   "retranslated": 0,
+   "texts": 1
+  },
+  "nameinfo": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "61f52e46191c6be29a84f06bceea7580c5978977d749ef5b5cd2831cf13e6c01",
+   "retranslated": 4,
+   "texts": 63
+  },
+  "navigation": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "ffb418f6f7d95c5b1b12bda40e3d2333eb378307faa0fae273850ba5b9ba426b",
+   "retranslated": 0,
+   "texts": 73
+  },
+  "outlink": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "e962a3d770dafcd8c6832f1eb37e4af0df0d323633973bf4fdce6ae0bb1eb01c",
+   "retranslated": 0,
+   "texts": 10
+  },
+  "owner-web": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "3a9343385ea347e0493eeb0f58c6b729bfe8ffb1ec775edb99b7cc6933c6cdf4",
+   "retranslated": 0,
+   "texts": 17
+  },
+  "permissions": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "b93f750a5dbdb6a3c3b7de8e7146c6541b31cc769975f7413cf1906bb52d4cb3",
+   "retranslated": 0,
+   "texts": 73
+  },
+  "queue-page": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "d5618073d3100f869aaf4d400dcd1e4af77cd679a7726d75cb687e0249d14aa1",
+   "retranslated": 0,
+   "texts": 5
+  },
+  "rider-phone": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "caedc41ff91990e4f1d96841d1dd27d9432227392067e0955dd77ebce11fef6e",
+   "retranslated": 1,
+   "texts": 23
+  },
+  "stock-scanner": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "0f1f61af5628fd1029f7af69d16a6d30b6c047a711f8567a967928d12d2c5199",
+   "retranslated": 0,
+   "texts": 3
+  },
+  "suggest": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "19af332154f2d21d44f8a929c7525294fdf2a3d7b68ef10d57bd16b18883b870",
+   "retranslated": 1,
+   "texts": 47
+  },
+  "survey-page": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "ed5e16df295ce4655fa75dc7a7ac8ff920cc3279199b18c8ebe43dae4a0bc3ce",
+   "retranslated": 1,
+   "texts": 5
+  },
+  "track-page": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "6fcb9a0301a7aed89e29eec59b71972ecac3717bc538f3592269aed477260520",
+   "retranslated": 0,
+   "texts": 2
+  },
+  "vcard-card": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "4c4d03004e80af81ca0a277741109b12d96aa3592a8b8fd29188b097863866c4",
+   "retranslated": 0,
+   "texts": 5
+  },
+  "wait": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "93436fb0a98450a6686f40a0bab8ce8665bf5f699cb25d0cfa3b2baa1480e029",
+   "retranslated": 1,
+   "texts": 14
+  }
+ },
+ "voice": "vous (polite form)"
+}
