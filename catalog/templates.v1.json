@@ -482,6 +482,7 @@
   "track-page": "page",
   "queue-page": "page",
   "survey-page": "page",
+  "status-page": "page",
   "browser-frame": "page",
   "website": "page"
  },

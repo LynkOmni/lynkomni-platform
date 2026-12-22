@@ -154,6 +154,12 @@
    "root": "#screen",
    "file_kb": 2280,
    "file_kb_reason": "Raised on 22 December 2026 (v0.217.0, catch-up 9): the LynkBlog pages carry LynkLetter's register and engine (double opt-in, quiet hours, the checks and results) and the desk's letter words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Raised on 18 December 2026 (v0.209.0, MENU ORDER): every page now carries the shared menu sorter (the alphabet of every interface language, about 39 KB, so menus sort the same offline), the long-list part (Find, letter headings, the A to Z strip, Pinned and Recent, type to jump) and its words in all 51 language packs; a real app downloads one language and one alphabet at a time. First-screen and tap budgets are unchanged. Raised on 17 December 2026 (v0.206.0, FEEDBACK UPDATE): every device's help panel and account menu now carry Suggest an improvement and Rate this service through the one shared part (its rules, engine, the form, the 1 to 5 rating with words and similar ideas) with its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are unchanged. Set on 17 December 2026 (v0.205.0, LYNKBLOG UPDATE): LynkOmni's own LynkBlog desk on a staff computer carries the post editor, the checks, LynkAssist's drafts, the email side with LynkLetter, the figures and the shared staff parts, with every word in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the same as the Partner Hub's."
+  },
+  "status-page": {
+   "first_tap": "[data-act^=\"stu:open:\"]",
+   "root": "#screen",
+   "file_kb": 1200,
+   "file_kb_reason": "New in build section 6 (lane M2): the public status page with the shared menu sorter, names with their plain words, the message part and its 83 words in all 51 languages; a real page downloads one language at a time."
   }
  }
 }

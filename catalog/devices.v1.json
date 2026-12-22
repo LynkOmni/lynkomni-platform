@@ -568,7 +568,8 @@
    "queue-page": "LynkMobile",
    "survey-page": "LynkMobile",
    "partner-hub": "LynkPC",
-   "blog-desk": "LynkPC"
+   "blog-desk": "LynkPC",
+   "status-page": "LynkMobile"
   }
  },
  "shapes": {

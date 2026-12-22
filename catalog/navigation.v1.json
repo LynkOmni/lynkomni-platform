@@ -830,7 +830,8 @@
     "customer-display": "Faces the customer and follows the till's sale step by step; the customer never moves between places on it.",
     "lynk-cdisplay": "Faces the customer and follows the counter; nothing on it moves between places.",
     "lynk-dscreen": "A display screen showing called tickets; nobody taps it.",
-    "mesh-relay": "One status screen of the nearby relay; there are no places to move between."
+    "mesh-relay": "One status screen of the nearby relay; there are no places to move between.",
+    "status-page": "One public page (status.lynkomni.com); a service opens in place, so nothing is behind it but the browser's own Back."
    },
    "own_way": {
     "button-phone": "Menus by numbers: 0 is Back and 00 the Main menu on every menu with a Back line, and on a voice call the spoken word back is 0 (core/channels.py, identity/basic_phone.py and their TypeScript ports, contract vectors)."
