@@ -323,6 +323,17 @@ export function statusOf(d: SiteData, path: string): 200 | 404 | 410 {
   if (path === "/" || path === "/pricing" || path === "/motion" || path === "/payments" || path === "/legal/cookies" || path === "/names" || productAt(d, path) || pageAt(d, path) || (d.planned ?? []).includes(path)) return 200;
   return 404;
 }
+/** The start page: one free account for every service; what sign-up asks for (said plainly, never the age needed), the two ways
+ *  in, and what comes next. Create account and Sign in open the account site (the app), like Open LynkOmni. */
+export function startHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t;
+  const need = ["email", "phone", "time"].map((k) => `<li class="ws-panel ws-need"><span class="ws-needmark" aria-hidden="true">${L.icon(k === "email" ? "ui-mail" : k === "phone" ? "ui-phone" : "ui-info")}</span><span>${esc(t(`ws_start_need_${k}`))}</span></li>`).join("");
+  const after = [2, 3].map((i) => `<li class="ws-panel ws-step"><span class="ws-stepno" aria-hidden="true">${esc(num(i - 1, L.locale))}</span><h3>${esc(t(`ws_hiw_s${i}`))}</h3><p>${esc(t(`ws_hiw_s${i}_text`))}</p></li>`).join("");
+  return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/start", t("ws_start")]])}${eyebrow(L.emblem, t("ws_start"))}<h1 class="ws-display">${esc(t("ws_start_title"))}</h1>
+    <p class="ws-lead">${esc(t("ws_start_lead"))}</p><p class="ws-ctas"><button type="button" class="ws-primary ws-big" data-act="site:app">${esc(t("ws_start_create"))}</button><button type="button" class="ws-ghost ws-big" data-act="site:app">${esc(t("ws_start_signin"))}</button></p></div>${deviceHtml(L, "phone", sampleScreen(L, "phone"))}</div></section>
+    ${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_start_need"))}</h2></div><ul class="ws-needs" data-order="fixed" data-why="steps">${need}</ul>`)}
+    ${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_start_after"))}</h2></div><ol class="ws-steps" data-order="fixed" data-why="steps">${after}</ol><p>${link("/solutions", esc(t("ws_sol_all")), "ws-textlink")}</p>`)}`;
+}
 /** The questions-and-answers page (names register id faq): the questions people ask first: each answer is the locked company profile's own words where one exists, so nothing here
  *  says more than LynkOmni has agreed; the page also tells search engines it is a list of questions and answers. */
 export const FAQ: [string, string][] = [["free", "ws_pricing_lead"], ["offline", "ws_profile_never"], ["hardware", "ws_profile_devices"], ["money", "ws_profile_trust"],
@@ -378,6 +389,7 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/solutions") return solutionsHtml(d, L);
   if (path === "/how-it-works") return howItWorksHtml(d, L);
   if (path === "/faq") return faqHtml(d, L);
+  if (path === "/start") return startHtml(d, L);
   const sol = solutionAt(d, path);
   if (sol) return solutionHtml(d, L, sol);
   const p = productAt(d, path);
