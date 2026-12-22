@@ -26,6 +26,8 @@ import { Tracking } from "../../../ts/src/tracking.js";
 import type { View as TrackView } from "../../../ts/src/tracking.js";
 import { REGISTER } from "../../../ts/src/tracking.generated.js";
 import { trackerHtml } from "../../../ts/src/trackview.js";
+import { homeItem, homeNeed, trackHome, trackHomeHtml } from "../../../ts/src/trackhome.js";
+import type { HomeItem } from "../../../ts/src/trackhome.js";
 import { browserFacts, chooseInterface, layoutFor } from "../../../ts/src/interfaces.js";
 import { applyLayout } from "../../../ts/src/turn.js";
 import type { Choice } from "../../../ts/src/interfaces.js";
@@ -100,6 +102,7 @@ const S = {
   passkeys: [{ locrd: SAMPLE_CRD[0] as string, device: "device_phone", at: T_NOW() - 40 * DAY, here: true }, { locrd: SAMPLE_CRD[1] as string, device: "device_laptop", at: T_NOW() - 12 * DAY, here: false }],
   sessions: [{ tail: "a1f3", site: "account", device: "device_phone", place: "sample_city", at: T_NOW() - 600 }, { tail: "9c0e", site: "merchant", device: "device_laptop", place: "sample_city", at: T_NOW() - 3 * 3600 }],
   seenDevices: [{ device: "device_phone", place: "sample_city" }, { device: "device_laptop", place: "sample_city" }],
+  track: { kind: null as string | null, open: null as string | null },
   secEvents: [{ type: "SessionStarted", at: T_NOW() - 600 }, { type: "PasskeyEnrolled", at: T_NOW() - 12 * DAY }, { type: "ConsentGranted", at: T_NOW() - 20 * DAY }] as { type: string; at: number }[],
   consents: [{ scope: "accountant", grantee: "LOID-1100-2200-3302", purpose: "monthly books", expires: T_NOW() + 5 * DAY }] as Consent[],
   stepup: null as null | { ok: boolean; then: string },
@@ -237,7 +240,7 @@ function record(type: string, origin: "device" | "server", payload: unknown): vo
 /** The person's orders and requests (they are the customer, so the customer's view: no ids, addresses or positions), each a tracker from the shared engine (catalog/tracking.v1.json) replaying the cloud's
  *  events: the same steps the shop's phone, the rider's phone and the tracking page show. Sample records only. */
 const TRK = new Tracking(REGISTER);
-const ORDER_NOW = "0001-ord-now", ORDER_PAST = "0002-ord-past", DLV_NOW = "0003-dlv-now", DLV_PAST = "0004-dlv-past";
+const ORDER_NOW = "0001-ord-now", ORDER_PAST = "0002-ord-past", DLV_NOW = "0003-dlv-now", DLV_PAST = "0004-dlv-past", ORDER_COLLECT = "0005-ord-collect", REPAIR = "0006-repair", TICKET = "0007-ticket", DATA_REQ = "data-1";
 (() => {
   const at = T_NOW() - 1500, ev = (type: string, payload: Record<string, unknown>, dt: number): void => { TRK.apply({ type, payload, at: at + dt }, "shop"); };
   ev("OrderSentToKitchen", { order_id: ORDER_PAST, lines: [{ line_no: 0 }] }, -2 * DAY);
@@ -253,8 +256,26 @@ const ORDER_NOW = "0001-ord-now", ORDER_PAST = "0002-ord-past", DLV_NOW = "0003-
   ev("DeliveryAccepted", { delivery_id: DLV_NOW, eta: new Date((at + 2700) * 1000).toISOString().slice(0, 19) + "Z" }, 760);
   ev("DeliveryPickedUp", { delivery_id: DLV_NOW }, 900);
   TRK.setProgress("delivery", DLV_NOW, 0.55);
+  ev("OrderSentToKitchen", { order_id: ORDER_COLLECT, lines: [{ line_no: 0 }] }, -3000);
+  ev("KitchenItemReady", { order_id: ORDER_COLLECT, line_no: 0 }, -1200);
+  ev("RepairTicketOpened", { ticket_id: REPAIR }, -DAY);
+  ev("RepairStatusChanged", { ticket_id: REPAIR, to_status: "diagnosing" }, -DAY + 3600);
+  ev("TicketIssued", { ticket_id: TICKET }, 600);
 })();
 const trackLook = () => ({ t, esc, icon: (id: string) => icon(id), time: (iso: string) => { try { return clock(Date.parse(iso)); } catch { return iso.slice(11, 16); } }, chip: (st: UserState) => `<span class="chip st-${st}">${icon(`status-${st}`)}<span>${esc(t(`st_${st}`))}</span></span>` });
+/** The Track home (TRACKING UPDATE 72.3, ts/src/trackhome.ts): everything this person waits on, from every service and business.
+ *  The names on screen are the shop and the kind; the record's own key stays in this table and never shows. */
+const TRACKED: Record<string, { kind: string; record: string; from?: string }> = {
+  t1: { kind: "order", record: ORDER_NOW, from: "shop_name" }, t2: { kind: "order", record: ORDER_PAST, from: "client_pharmacy" }, t3: { kind: "order", record: ORDER_COLLECT, from: "client_pharmacy" },
+  t4: { kind: "repair", record: REPAIR, from: "shop_name" }, t5: { kind: "queue_ticket", record: TICKET, from: "client_pharmacy" }, t6: { kind: "data_request", record: DATA_REQ },
+};
+const trackTitle = (ref: string): string => { const x = TRACKED[ref]; if (!x) return ""; return x.kind === "order" && x.from ? t("order_from", { shop: t(x.from) }) : `${t(`trk_k_${x.kind}`)}${x.from ? ` · ${t(x.from)}` : ""}`; };
+const pageAt = (path: string): Page | null => PAGES.find((p) => pagePath(p) === path) ?? null;
+function trackPage(now: number): string {
+  const items = Object.entries(TRACKED).map(([ref, x]) => homeItem(TRK, x.kind, x.record, ref, now)).filter((x): x is HomeItem => x !== null);
+  return trackHomeHtml(trackHome(items, now, S.track.kind), { ...trackLook(), title: trackTitle, view: (ref) => { const x = TRACKED[ref]; return x ? TRK.view(x.kind, x.record, "customer", now) : null; },
+    btn: { primary: "primary", secondary: "secondary" }, can: (p) => pageAt(p) !== null, offline: S.link === "offline" }, S.track.open);
+}
 const tracker = (kind: string, id: string, title?: string): string => { const v: TrackView | null = TRK.view(kind, id, "customer", T_NOW()); return v ? trackerHtml(v, trackLook(), title) : ""; };
 const secEvent = (type: string): void => { S.secEvents.unshift({ type, at: T_NOW() }); record(type, "server", { lynkid: LYNKID }); };
 
@@ -464,7 +485,7 @@ function page(): string {
         kv(esc(t("client_pharmacy")), `${esc(t("role_accountant"))} · ${ok(t("consent_active", { when: dateOf(now + 300 * DAY) }))}`, `<button class="primary" data-act="open:client1">${esc(t("switch_to"))}</button>`),
         kv(esc(t("client_taxi")), `${esc(t("role_accountant"))} · ${wait(t("consent_missing"))}`, `<button class="secondary" disabled>${esc(t("switch_to"))}</button>`),
       ])}</div></div>`;
-    case "orders": return `${pageTitle("orders")}<div class="cards"><div class="card">${tracker("order", ORDER_NOW, t("order_from", { shop: t("shop_name") }))}</div><div class="card">${tracker("order", ORDER_PAST, t("order_from", { shop: t("client_pharmacy") }))}</div></div><p class="muted">${esc(t("trk_privacy"))}</p>`;
+    case "orders": return `${pageTitle("orders")}${trackPage(now)}<p class="muted">${esc(t("trk_privacy"))}</p>`;
     case "transactions": return `${pageTitle("transactions")}<div class="card">${rows([kv(esc(t("shop_name")), esc(whenOf(now - 2 * DAY)) + " · " + esc(money(1500))), kv(esc(t("client_taxi")), `${esc(whenOf(now - 5 * DAY))} · ${esc(money(4200))} · ${wait(t("refund_owed", { amount: money(4200) }))}`)])}</div>`;
     case "wallet": return `${pageTitle("wallet")}<div class="cards">
       <div class="card"><h2>${esc(t("wallet_points"))}</h2>${rows([kv(esc(t("points_at", { n: n(240), shop: t("shop_name") })), "")])}</div>
@@ -721,6 +742,12 @@ function act(a: string): void {
       S.overlay = S.overlay === map[v] ? null : (map[v] ?? null); S.query = ""; draw();
       if (S.overlay === "cmd") $<HTMLInputElement>("#cmdIn")?.focus();
       return;
+    }
+    case "track": {   // the Track home: open an item to its steps, choose a kind, or go where it needs the person
+      const [what = "", w = ""] = v.split(":");
+      if (what === "kind") { S.track = { kind: w || null, open: null }; draw(); return; }
+      if (what === "need") { const x = TRACKED[w], i = x ? homeItem(TRK, x.kind, x.record, w, now) : null, to = i ? homeNeed(i) : null, p = to ? pageAt(to.page) : null; if (p) { S.screen = p; S.overlay = null; } draw(); return; }
+      S.track.open = S.track.open === w ? null : w; draw(); return;
     }
     case "nav": { if (v === "more") { S.overlay = S.overlay === "pages" ? null : "pages"; draw(); return; } S.screen = pick(SCREENS, v, S.screen); S.overlay = null; draw(); return; }
     case "ptab": { const to = PLACE_START[v]; if (to) S.screen = pick(SCREENS, to, S.screen); S.overlay = null; draw(); return; }
