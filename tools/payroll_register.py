@@ -26,6 +26,16 @@ def problems(r):
     t = r["time"]
     if not 0 < t["rest_minutes_between_shifts"] < 1440 or not 0 < t["longest_shift_minutes"] <= 1440:
         out.append("rest and shift lengths are within a day")
+    ro = r.get("rosters", {})
+    if ro.get("open_shift_states", [None])[0] != "open" or ro.get("swap_states", [None])[0] != "asked":
+        out.append("open shifts start open and swaps start asked")
+    dm = ro.get("demand", {})
+    if dm.get("label") != "suggestion" or not 0 < dm.get("min_shift_minutes", 0) <= dm.get("shift_minutes", 0) <= t["longest_shift_minutes"]:
+        out.append("a suggested roster is labelled a suggestion and its shifts fit the longest shift")
+    if set(ro.get("work_time_fields", [])) != {"daily_max_minutes", "weekly_max_minutes", "break_after_minutes", "break_minutes"}:
+        out.append("the working-time limits are daily, weekly and the break")
+    if "never decides" not in ro.get("rule", ""):
+        out.append("the roster rule says LynkAssist never decides who works")
     if r["runs"]["states"][0] != "draft" or r["runs"]["states"][-1] != "paid":
         out.append("runs go from draft to paid")
     chart = _j.load(open(_o.path.join(ROOT, "contract", "chart-of-accounts.v9.json"), encoding="utf-8"))["accounts"]
