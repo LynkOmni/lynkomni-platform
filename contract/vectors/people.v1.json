@@ -645,7 +645,1078 @@
     "d",
     "b"
    ]
-  }
+  },
+  "journeys": {
+   "in": [
+    {
+     "place": "North",
+     "tickets": [
+      {
+       "steps": [
+        {
+         "section": "SRV",
+         "at": 0,
+         "called": 10,
+         "done": 18,
+         "outcome": "sent"
+        },
+        {
+         "section": "PAY",
+         "at": 18,
+         "called": 30,
+         "done": 34,
+         "outcome": "served"
+        }
+       ]
+      },
+      {
+       "steps": [
+        {
+         "section": "SRV",
+         "at": 0,
+         "called": 11,
+         "done": 19,
+         "outcome": "sent"
+        },
+        {
+         "section": "PAY",
+         "at": 19,
+         "called": 31,
+         "done": 35,
+         "outcome": "served"
+        }
+       ]
+      },
+      {
+       "steps": [
+        {
+         "section": "SRV",
+         "at": 0,
+         "called": 12,
+         "done": 20,
+         "outcome": "sent"
+        },
+        {
+         "section": "PAY",
+         "at": 20,
+         "called": 32,
+         "done": 36,
+         "outcome": "served"
+        }
+       ]
+      },
+      {
+       "steps": [
+        {
+         "section": "SRV",
+         "at": 0,
+         "called": 13,
+         "done": 21,
+         "outcome": "sent"
+        },
+        {
+         "section": "PAY",
+         "at": 21,
+         "called": 33,
+         "done": 37,
+         "outcome": "served"
+        }
+       ]
+      },
+      {
+       "steps": [
+        {
+         "section": "SRV",
+         "at": 0,
+         "called": 14,
+         "done": 22,
+         "outcome": "sent"
+        },
+        {
+         "section": "PAY",
+         "at": 22,
+         "called": 34,
+         "done": 38,
+         "outcome": "served"
+        }
+       ]
+      },
+      {
+       "steps": [
+        {
+         "section": "SRV",
+         "at": 0,
+         "called": 12,
+         "done": 20,
+         "outcome": "sent"
+        },
+        {
+         "section": "PAY",
+         "at": 20,
+         "called": null,
+         "done": 41,
+         "outcome": "left"
+        }
+       ]
+      },
+      {
+       "steps": [
+        {
+         "section": "SRV",
+         "at": 5,
+         "called": 9,
+         "done": 13,
+         "outcome": "served"
+        }
+       ]
+      },
+      {
+       "steps": [
+        {
+         "section": "SRV",
+         "at": 5,
+         "called": 10,
+         "done": 14,
+         "outcome": "served"
+        }
+       ]
+      },
+      {
+       "steps": [
+        {
+         "section": "SRV",
+         "at": 5,
+         "called": 11,
+         "done": 15,
+         "outcome": "served"
+        }
+       ]
+      },
+      {
+       "steps": [
+        {
+         "section": "SRV",
+         "at": 5,
+         "called": 12,
+         "done": 16,
+         "outcome": "served"
+        }
+       ]
+      },
+      {
+       "steps": [
+        {
+         "section": "SRV",
+         "at": 5,
+         "called": 13,
+         "done": 17,
+         "outcome": "served"
+        }
+       ]
+      },
+      {
+       "steps": [
+        {
+         "section": "SRV",
+         "at": 0,
+         "called": null,
+         "done": 25,
+         "outcome": "left"
+        }
+       ]
+      },
+      {
+       "steps": [
+        {
+         "section": "SRV",
+         "at": 0,
+         "called": null,
+         "done": 25,
+         "outcome": "left"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "place": "South",
+     "tickets": [
+      {
+       "steps": [
+        {
+         "section": "SRV",
+         "at": 0,
+         "called": 3,
+         "done": 7,
+         "outcome": "served"
+        }
+       ]
+      },
+      {
+       "steps": [
+        {
+         "section": "SRV",
+         "at": 0,
+         "called": 3,
+         "done": 7,
+         "outcome": "served"
+        }
+       ]
+      },
+      {
+       "steps": [
+        {
+         "section": "SRV",
+         "at": 0,
+         "called": 3,
+         "done": 7,
+         "outcome": "served"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "out": [
+    {
+     "place": "North",
+     "tickets": 13,
+     "served": 10,
+     "left": 3,
+     "missed": 0,
+     "not_served_today": 0,
+     "journey_minutes": 23,
+     "wait_minutes": 10,
+     "serve_minutes": 6,
+     "paths": [
+      {
+       "path": "SRV",
+       "tickets": 7,
+       "journey_minutes": 10,
+       "slowest": "SRV"
+      },
+      {
+       "path": "SRV>PAY",
+       "tickets": 6,
+       "journey_minutes": 36,
+       "slowest": "PAY"
+      }
+     ],
+     "left_from": [],
+     "hidden": 0
+    },
+    {
+     "place": "South",
+     "tickets": 3,
+     "served": 3,
+     "left": 0,
+     "missed": 0,
+     "not_served_today": 0,
+     "journey_minutes": 7,
+     "wait_minutes": 3,
+     "serve_minutes": 4,
+     "paths": [],
+     "left_from": [],
+     "hidden": 3
+    }
+   ]
+  },
+  "ask_intent": [
+   {
+    "text": "how long",
+    "phrasings": {
+     "where": [
+      "Where am I in the line?",
+      "Où en suis-je dans la file ?",
+      "列の何番目ですか？"
+     ],
+     "how_long": [
+      "How long will I wait?",
+      "Combien de temps vais-je attendre ?",
+      "あとどのくらい待ちますか？"
+     ],
+     "counter": [
+      "Which counter do I go to?",
+      "À quel guichet dois-je aller ?"
+     ],
+     "number": [
+      "What is my number?",
+      "Quel est mon numéro ?"
+     ],
+     "running_late": [
+      "I'm running late",
+      "Je suis en retard"
+     ],
+     "leave": [
+      "I want to leave the line",
+      "Je veux quitter la file"
+     ]
+    },
+    "intent": "how_long"
+   },
+   {
+    "text": "how long until my turn?",
+    "phrasings": {
+     "where": [
+      "Where am I in the line?",
+      "Où en suis-je dans la file ?",
+      "列の何番目ですか？"
+     ],
+     "how_long": [
+      "How long will I wait?",
+      "Combien de temps vais-je attendre ?",
+      "あとどのくらい待ちますか？"
+     ],
+     "counter": [
+      "Which counter do I go to?",
+      "À quel guichet dois-je aller ?"
+     ],
+     "number": [
+      "What is my number?",
+      "Quel est mon numéro ?"
+     ],
+     "running_late": [
+      "I'm running late",
+      "Je suis en retard"
+     ],
+     "leave": [
+      "I want to leave the line",
+      "Je veux quitter la file"
+     ]
+    },
+    "intent": null
+   },
+   {
+    "text": "où suis-je",
+    "phrasings": {
+     "where": [
+      "Where am I in the line?",
+      "Où en suis-je dans la file ?",
+      "列の何番目ですか？"
+     ],
+     "how_long": [
+      "How long will I wait?",
+      "Combien de temps vais-je attendre ?",
+      "あとどのくらい待ちますか？"
+     ],
+     "counter": [
+      "Which counter do I go to?",
+      "À quel guichet dois-je aller ?"
+     ],
+     "number": [
+      "What is my number?",
+      "Quel est mon numéro ?"
+     ],
+     "running_late": [
+      "I'm running late",
+      "Je suis en retard"
+     ],
+     "leave": [
+      "I want to leave the line",
+      "Je veux quitter la file"
+     ]
+    },
+    "intent": "where"
+   },
+   {
+    "text": "combien de temps",
+    "phrasings": {
+     "where": [
+      "Where am I in the line?",
+      "Où en suis-je dans la file ?",
+      "列の何番目ですか？"
+     ],
+     "how_long": [
+      "How long will I wait?",
+      "Combien de temps vais-je attendre ?",
+      "あとどのくらい待ちますか？"
+     ],
+     "counter": [
+      "Which counter do I go to?",
+      "À quel guichet dois-je aller ?"
+     ],
+     "number": [
+      "What is my number?",
+      "Quel est mon numéro ?"
+     ],
+     "running_late": [
+      "I'm running late",
+      "Je suis en retard"
+     ],
+     "leave": [
+      "I want to leave the line",
+      "Je veux quitter la file"
+     ]
+    },
+    "intent": "how_long"
+   },
+   {
+    "text": "あとどのくらい",
+    "phrasings": {
+     "where": [
+      "Where am I in the line?",
+      "Où en suis-je dans la file ?",
+      "列の何番目ですか？"
+     ],
+     "how_long": [
+      "How long will I wait?",
+      "Combien de temps vais-je attendre ?",
+      "あとどのくらい待ちますか？"
+     ],
+     "counter": [
+      "Which counter do I go to?",
+      "À quel guichet dois-je aller ?"
+     ],
+     "number": [
+      "What is my number?",
+      "Quel est mon numéro ?"
+     ],
+     "running_late": [
+      "I'm running late",
+      "Je suis en retard"
+     ],
+     "leave": [
+      "I want to leave the line",
+      "Je veux quitter la file"
+     ]
+    },
+    "intent": "how_long"
+   },
+   {
+    "text": "my number please",
+    "phrasings": {
+     "where": [
+      "Where am I in the line?",
+      "Où en suis-je dans la file ?",
+      "列の何番目ですか？"
+     ],
+     "how_long": [
+      "How long will I wait?",
+      "Combien de temps vais-je attendre ?",
+      "あとどのくらい待ちますか？"
+     ],
+     "counter": [
+      "Which counter do I go to?",
+      "À quel guichet dois-je aller ?"
+     ],
+     "number": [
+      "What is my number?",
+      "Quel est mon numéro ?"
+     ],
+     "running_late": [
+      "I'm running late",
+      "Je suis en retard"
+     ],
+     "leave": [
+      "I want to leave the line",
+      "Je veux quitter la file"
+     ]
+    },
+    "intent": "number"
+   },
+   {
+    "text": "I'll be late",
+    "phrasings": {
+     "where": [
+      "Where am I in the line?",
+      "Où en suis-je dans la file ?",
+      "列の何番目ですか？"
+     ],
+     "how_long": [
+      "How long will I wait?",
+      "Combien de temps vais-je attendre ?",
+      "あとどのくらい待ちますか？"
+     ],
+     "counter": [
+      "Which counter do I go to?",
+      "À quel guichet dois-je aller ?"
+     ],
+     "number": [
+      "What is my number?",
+      "Quel est mon numéro ?"
+     ],
+     "running_late": [
+      "I'm running late",
+      "Je suis en retard"
+     ],
+     "leave": [
+      "I want to leave the line",
+      "Je veux quitter la file"
+     ]
+    },
+    "intent": null
+   },
+   {
+    "text": "leave",
+    "phrasings": {
+     "where": [
+      "Where am I in the line?",
+      "Où en suis-je dans la file ?",
+      "列の何番目ですか？"
+     ],
+     "how_long": [
+      "How long will I wait?",
+      "Combien de temps vais-je attendre ?",
+      "あとどのくらい待ちますか？"
+     ],
+     "counter": [
+      "Which counter do I go to?",
+      "À quel guichet dois-je aller ?"
+     ],
+     "number": [
+      "What is my number?",
+      "Quel est mon numéro ?"
+     ],
+     "running_late": [
+      "I'm running late",
+      "Je suis en retard"
+     ],
+     "leave": [
+      "I want to leave the line",
+      "Je veux quitter la file"
+     ]
+    },
+    "intent": "leave"
+   },
+   {
+    "text": "weather tomorrow",
+    "phrasings": {
+     "where": [
+      "Where am I in the line?",
+      "Où en suis-je dans la file ?",
+      "列の何番目ですか？"
+     ],
+     "how_long": [
+      "How long will I wait?",
+      "Combien de temps vais-je attendre ?",
+      "あとどのくらい待ちますか？"
+     ],
+     "counter": [
+      "Which counter do I go to?",
+      "À quel guichet dois-je aller ?"
+     ],
+     "number": [
+      "What is my number?",
+      "Quel est mon numéro ?"
+     ],
+     "running_late": [
+      "I'm running late",
+      "Je suis en retard"
+     ],
+     "leave": [
+      "I want to leave the line",
+      "Je veux quitter la file"
+     ]
+    },
+    "intent": null
+   },
+   {
+    "text": "",
+    "phrasings": {
+     "where": [
+      "Where am I in the line?",
+      "Où en suis-je dans la file ?",
+      "列の何番目ですか？"
+     ],
+     "how_long": [
+      "How long will I wait?",
+      "Combien de temps vais-je attendre ?",
+      "あとどのくらい待ちますか？"
+     ],
+     "counter": [
+      "Which counter do I go to?",
+      "À quel guichet dois-je aller ?"
+     ],
+     "number": [
+      "What is my number?",
+      "Quel est mon numéro ?"
+     ],
+     "running_late": [
+      "I'm running late",
+      "Je suis en retard"
+     ],
+     "leave": [
+      "I want to leave the line",
+      "Je veux quitter la file"
+     ]
+    },
+    "intent": null
+   }
+  ],
+  "ask": [
+   {
+    "intent": "where",
+    "ticket": {
+     "number": "SRV-A2K9P2",
+     "state": "waiting",
+     "place": 4,
+     "minutes": 12,
+     "counter": null,
+     "late_used": false
+    },
+    "out": [
+     "ppl_qa_a_where",
+     {
+      "n": 4
+     },
+     null
+    ]
+   },
+   {
+    "intent": "where",
+    "ticket": {
+     "number": "SRV-A2K9P3",
+     "state": "waiting",
+     "place": 1,
+     "minutes": null,
+     "counter": null,
+     "late_used": true
+    },
+    "out": [
+     "ppl_qa_a_where",
+     {
+      "n": 1
+     },
+     null
+    ]
+   },
+   {
+    "intent": "where",
+    "ticket": {
+     "number": "SRV-A2K9P4",
+     "state": "called",
+     "place": null,
+     "minutes": null,
+     "counter": "Counter 2",
+     "late_used": false
+    },
+    "out": [
+     "ppl_qa_a_called",
+     {
+      "counter": "Counter 2"
+     },
+     null
+    ]
+   },
+   {
+    "intent": "where",
+    "ticket": {
+     "number": "SRV-A2K9P5",
+     "state": "served",
+     "place": null,
+     "minutes": null,
+     "counter": null,
+     "late_used": false
+    },
+    "out": [
+     "ppl_qa_a_finished",
+     {},
+     null
+    ]
+   },
+   {
+    "intent": "how_long",
+    "ticket": {
+     "number": "SRV-A2K9P2",
+     "state": "waiting",
+     "place": 4,
+     "minutes": 12,
+     "counter": null,
+     "late_used": false
+    },
+    "out": [
+     "ppl_qa_a_how_long",
+     {
+      "m": 12
+     },
+     null
+    ]
+   },
+   {
+    "intent": "how_long",
+    "ticket": {
+     "number": "SRV-A2K9P3",
+     "state": "waiting",
+     "place": 1,
+     "minutes": null,
+     "counter": null,
+     "late_used": true
+    },
+    "out": [
+     "ppl_qa_a_no_estimate",
+     {},
+     null
+    ]
+   },
+   {
+    "intent": "how_long",
+    "ticket": {
+     "number": "SRV-A2K9P4",
+     "state": "called",
+     "place": null,
+     "minutes": null,
+     "counter": "Counter 2",
+     "late_used": false
+    },
+    "out": [
+     "ppl_qa_a_called",
+     {
+      "counter": "Counter 2"
+     },
+     null
+    ]
+   },
+   {
+    "intent": "how_long",
+    "ticket": {
+     "number": "SRV-A2K9P5",
+     "state": "served",
+     "place": null,
+     "minutes": null,
+     "counter": null,
+     "late_used": false
+    },
+    "out": [
+     "ppl_qa_a_finished",
+     {},
+     null
+    ]
+   },
+   {
+    "intent": "counter",
+    "ticket": {
+     "number": "SRV-A2K9P2",
+     "state": "waiting",
+     "place": 4,
+     "minutes": 12,
+     "counter": null,
+     "late_used": false
+    },
+    "out": [
+     "ppl_qa_a_not_called",
+     {},
+     null
+    ]
+   },
+   {
+    "intent": "counter",
+    "ticket": {
+     "number": "SRV-A2K9P3",
+     "state": "waiting",
+     "place": 1,
+     "minutes": null,
+     "counter": null,
+     "late_used": true
+    },
+    "out": [
+     "ppl_qa_a_not_called",
+     {},
+     null
+    ]
+   },
+   {
+    "intent": "counter",
+    "ticket": {
+     "number": "SRV-A2K9P4",
+     "state": "called",
+     "place": null,
+     "minutes": null,
+     "counter": "Counter 2",
+     "late_used": false
+    },
+    "out": [
+     "ppl_qa_a_counter",
+     {
+      "counter": "Counter 2"
+     },
+     null
+    ]
+   },
+   {
+    "intent": "counter",
+    "ticket": {
+     "number": "SRV-A2K9P5",
+     "state": "served",
+     "place": null,
+     "minutes": null,
+     "counter": null,
+     "late_used": false
+    },
+    "out": [
+     "ppl_qa_a_finished",
+     {},
+     null
+    ]
+   },
+   {
+    "intent": "number",
+    "ticket": {
+     "number": "SRV-A2K9P2",
+     "state": "waiting",
+     "place": 4,
+     "minutes": 12,
+     "counter": null,
+     "late_used": false
+    },
+    "out": [
+     "ppl_qa_a_number",
+     {
+      "number": "SRV-A2K9P2"
+     },
+     null
+    ]
+   },
+   {
+    "intent": "number",
+    "ticket": {
+     "number": "SRV-A2K9P3",
+     "state": "waiting",
+     "place": 1,
+     "minutes": null,
+     "counter": null,
+     "late_used": true
+    },
+    "out": [
+     "ppl_qa_a_number",
+     {
+      "number": "SRV-A2K9P3"
+     },
+     null
+    ]
+   },
+   {
+    "intent": "number",
+    "ticket": {
+     "number": "SRV-A2K9P4",
+     "state": "called",
+     "place": null,
+     "minutes": null,
+     "counter": "Counter 2",
+     "late_used": false
+    },
+    "out": [
+     "ppl_qa_a_number",
+     {
+      "number": "SRV-A2K9P4"
+     },
+     null
+    ]
+   },
+   {
+    "intent": "number",
+    "ticket": {
+     "number": "SRV-A2K9P5",
+     "state": "served",
+     "place": null,
+     "minutes": null,
+     "counter": null,
+     "late_used": false
+    },
+    "out": [
+     "ppl_qa_a_finished",
+     {},
+     null
+    ]
+   },
+   {
+    "intent": "running_late",
+    "ticket": {
+     "number": "SRV-A2K9P2",
+     "state": "waiting",
+     "place": 4,
+     "minutes": 12,
+     "counter": null,
+     "late_used": false
+    },
+    "out": [
+     "ppl_qa_a_late_confirm",
+     {
+      "n": 3
+     },
+     "late"
+    ]
+   },
+   {
+    "intent": "running_late",
+    "ticket": {
+     "number": "SRV-A2K9P3",
+     "state": "waiting",
+     "place": 1,
+     "minutes": null,
+     "counter": null,
+     "late_used": true
+    },
+    "out": [
+     "ppl_qa_a_late_used",
+     {},
+     null
+    ]
+   },
+   {
+    "intent": "running_late",
+    "ticket": {
+     "number": "SRV-A2K9P4",
+     "state": "called",
+     "place": null,
+     "minutes": null,
+     "counter": "Counter 2",
+     "late_used": false
+    },
+    "out": [
+     "ppl_qa_a_called",
+     {
+      "counter": "Counter 2"
+     },
+     null
+    ]
+   },
+   {
+    "intent": "running_late",
+    "ticket": {
+     "number": "SRV-A2K9P5",
+     "state": "served",
+     "place": null,
+     "minutes": null,
+     "counter": null,
+     "late_used": false
+    },
+    "out": [
+     "ppl_qa_a_finished",
+     {},
+     null
+    ]
+   },
+   {
+    "intent": "leave",
+    "ticket": {
+     "number": "SRV-A2K9P2",
+     "state": "waiting",
+     "place": 4,
+     "minutes": 12,
+     "counter": null,
+     "late_used": false
+    },
+    "out": [
+     "ppl_qa_a_leave_confirm",
+     {},
+     "leave"
+    ]
+   },
+   {
+    "intent": "leave",
+    "ticket": {
+     "number": "SRV-A2K9P3",
+     "state": "waiting",
+     "place": 1,
+     "minutes": null,
+     "counter": null,
+     "late_used": true
+    },
+    "out": [
+     "ppl_qa_a_leave_confirm",
+     {},
+     "leave"
+    ]
+   },
+   {
+    "intent": "leave",
+    "ticket": {
+     "number": "SRV-A2K9P4",
+     "state": "called",
+     "place": null,
+     "minutes": null,
+     "counter": "Counter 2",
+     "late_used": false
+    },
+    "out": [
+     "ppl_qa_a_called",
+     {
+      "counter": "Counter 2"
+     },
+     null
+    ]
+   },
+   {
+    "intent": "leave",
+    "ticket": {
+     "number": "SRV-A2K9P5",
+     "state": "served",
+     "place": null,
+     "minutes": null,
+     "counter": null,
+     "late_used": false
+    },
+    "out": [
+     "ppl_qa_a_finished",
+     {},
+     null
+    ]
+   },
+   {
+    "intent": "weather",
+    "ticket": {
+     "number": "SRV-A2K9P2",
+     "state": "waiting",
+     "place": 4,
+     "minutes": 12,
+     "counter": null,
+     "late_used": false
+    },
+    "out": [
+     "ppl_qa_a_unknown",
+     {},
+     null
+    ]
+   },
+   {
+    "intent": "weather",
+    "ticket": {
+     "number": "SRV-A2K9P3",
+     "state": "waiting",
+     "place": 1,
+     "minutes": null,
+     "counter": null,
+     "late_used": true
+    },
+    "out": [
+     "ppl_qa_a_unknown",
+     {},
+     null
+    ]
+   },
+   {
+    "intent": "weather",
+    "ticket": {
+     "number": "SRV-A2K9P4",
+     "state": "called",
+     "place": null,
+     "minutes": null,
+     "counter": "Counter 2",
+     "late_used": false
+    },
+    "out": [
+     "ppl_qa_a_unknown",
+     {},
+     null
+    ]
+   },
+   {
+    "intent": "weather",
+    "ticket": {
+     "number": "SRV-A2K9P5",
+     "state": "served",
+     "place": null,
+     "minutes": null,
+     "counter": null,
+     "late_used": false
+    },
+    "out": [
+     "ppl_qa_a_unknown",
+     {},
+     null
+    ]
+   }
+  ]
  },
  "survey": {
   "sample": [

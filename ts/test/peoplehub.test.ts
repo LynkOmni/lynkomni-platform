@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { PeopleHub, devicesCard, lynkNames, setupCard, surveyCard } from "../src/peoplehub.js";
 import { AfterPay, afterPaymentRating } from "../src/afterpay.js";
-import { QU_LYNK, QU_PHONE_WAYS, QueueDesk, quCDisplayView, quCounterView, quCountersView, quDevicesView, quKioskView, quPhoneView, quPublicView, quReceptionView, quReportsView, quScreenView, quSectionsView, quSetupView, quTicketsView } from "../src/queuedesk.js";
+import { QU_LYNK, QU_PHONE_WAYS, QueueDesk, quAskBox, quJourneysHtml, quCDisplayView, quCounterView, quCountersView, quDevicesView, quKioskView, quPhoneView, quPublicView, quReceptionView, quReportsView, quScreenView, quSectionsView, quSetupView, quTicketsView } from "../src/queuedesk.js";
 import type { QuLook, QuPlan } from "../src/queuedesk.js";
 import { AttendDesk, atDoor, checkInsView, peopleView, registerView, reportsView, visitorsView } from "../src/attenddesk.js";
 import type { AtLook, AtPlan, AtTier } from "../src/attenddesk.js";
@@ -306,4 +306,39 @@ test("the door's sample line lists every sample person and their own ways, face 
   assert.equal(lines.length, d.people.length);
   const sets = new Set(d.people.map((p) => p.set));
   assert.ok([...sets].some((s) => s.includes("face")) && [...sets].some((s) => s.includes("finger")) && sets.has("idcn"));
+});
+
+test("LynkQueue journeys (section 6 leader gap): every ticket keeps its steps, Send to adds one, paid plans see the journeys", () => {
+  const { d, clock } = desk();
+  for (const t of d.tickets) t.state = "served";
+  const c = d.counters[0]!, tk = d.issue("SRV", false, "reception")!;
+  const start = d.minuteAbs();
+  clock.now += 6 * 60000; assert.equal(d.callNext(c.id)?.id, tk.id);
+  clock.now += 4 * 60000; d.sendTo(c.id, "PAY");
+  clock.now += 9 * 60000; const c2 = d.counters.find((x) => x.sections[0] === "PAY")!; d.counterState(c2.id, "open"); assert.equal(d.callNext(c2.id)?.id, tk.id);
+  clock.now += 3 * 60000; d.finish(c2.id, "served");
+  // SRV: joined at start, called after 6 minutes, sent on after 10; PAY: joined at 10, called at 19, served at 22
+  assert.deepEqual(tk.steps, [{ section: "SRV", at: start, called: start + 6, done: start + 10, outcome: "sent" }, { section: "PAY", at: start + 10, called: start + 19, done: start + 22, outcome: "served" }]);
+  const mine = d.journeyRows()[0]!;
+  assert.equal(mine.served >= 1, true);
+  d.setup = "many_places";
+  const html = quJourneysHtml(d, QLOOK);
+  match(html, /ppl_qu_journeys_note/); match(html, /ppl_qu_j_sample_branch/, "another place is compared side by side, labelled");
+  match(html, /SRV → PAY/, "the sample place shows its path of 6 tickets");
+  d.tier = "free"; match(quJourneysHtml(d, QLOOK), /ppl_qu_plan_journeys/, "free plans see what it is and which plan has it");
+});
+
+test("Ask about my ticket (section 6 leader gap): answers only from the ticket, Running late and Leave only after Confirm", () => {
+  const { d } = desk();
+  const me = d.phoneJoin("SRV", true)!; assert.ok(me); d.phone.ticket = me.id;
+  const say = { how_long: ["How long will I wait?"], where: ["Where am I in the line?"], leave: ["I want to leave the line"] };
+  assert.equal(d.ask(me, "how long will I wait", say, "").key, "ppl_qa_a_how_long");
+  assert.equal(d.ask(me, "where am I", say, "").key, "ppl_qa_a_where");
+  assert.equal(d.ask(me, "what is the weather", say, "").key, "ppl_qa_a_unknown", "a question the ticket cannot answer says what can be asked");
+  d.act("qu:askq:where", QCTX); match(quAskBox(d, me, QLOOK), /ppl_qa_a_where/);
+  d.act("qu:askq:leave", QCTX); const box = quAskBox(d, me, QLOOK);
+  match(box, /ppl_qa_a_leave_confirm/); match(box, /data-act="qu:qaok:leave"/);
+  assert.equal(me.state, "waiting", "asking never changes the ticket");
+  d.act("qu:qaok:leave", QCTX); assert.equal(me.state, "left");
+  assert.equal(quAskBox(d, me, QLOOK), "", "a finished ticket has nothing to ask about");
 });

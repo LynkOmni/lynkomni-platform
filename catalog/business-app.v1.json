@@ -742,7 +742,8 @@
     "busy_forecast",
     "please_check",
     "close_day",
-    "q_billing_count"
+    "q_billing_count",
+    "journeys"
    ],
    "path": "/queue/reports"
   },

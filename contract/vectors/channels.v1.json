@@ -3249,7 +3249,27 @@
      false
     ]
    ],
-   "ticket": null
+   "ticket": null,
+   "ask": {
+    "where": [
+     "Where am I in the line?"
+    ],
+    "how_long": [
+     "How long will I wait?"
+    ],
+    "counter": [
+     "Which counter do I go to?"
+    ],
+    "number": [
+     "What is my number?"
+    ],
+    "running_late": [
+     "I'm running late"
+    ],
+    "leave": [
+     "I want to leave the line"
+    ]
+   }
   },
   "ticket": {
    "number": "SRV-222226",
@@ -3984,6 +4004,201 @@
      "ends": false,
      "action": {
       "join": 0
+     }
+    },
+    {
+     "input": "2",
+     "ctx_ticket": {
+      "number": "SRV-222226",
+      "place": 5,
+      "minutes": 20,
+      "state": "waiting",
+      "late_used": false
+     },
+     "page": [
+      [
+       "ch_q_left",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "leave": true
+     }
+    }
+   ],
+   [
+    {
+     "input": null,
+     "ctx_ticket": null,
+     "page": [
+      [
+       "ch_q_title",
+       {
+        "place": "Sample place"
+       }
+      ],
+      [
+       "ch_q_section",
+       {
+        "n": 1,
+        "name": "Service desk",
+        "waiting": 4,
+        "minutes": 20
+       }
+      ],
+      [
+       "ch_q_section",
+       {
+        "n": 2,
+        "name": "Payments",
+        "waiting": 0,
+        "minutes": 4
+       }
+      ],
+      [
+       "ch_q_section_closed",
+       {
+        "n": 3,
+        "name": "Collections",
+        "waiting": 2,
+        "minutes": 12
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "ctx_ticket": {
+      "number": "SRV-222226",
+      "place": 5,
+      "minutes": 20,
+      "state": "waiting",
+      "late_used": false
+     },
+     "page": [
+      [
+       "ch_q_ticket",
+       {
+        "number": "SRV-222226",
+        "place": 5,
+        "minutes": 20
+       }
+      ],
+      [
+       "ch_q_late",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_q_leave",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": {
+      "join": 0
+     }
+    },
+    {
+     "input": "how long will I wait",
+     "ctx_ticket": {
+      "number": "SRV-222226",
+      "place": 5,
+      "minutes": 20,
+      "state": "waiting",
+      "late_used": false
+     },
+     "page": [
+      [
+       "ch_q_ticket",
+       {
+        "number": "SRV-222226",
+        "place": 5,
+        "minutes": 20
+       }
+      ],
+      [
+       "ch_q_late",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_q_leave",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": {
+      "ask": "how_long"
+     }
+    },
+    {
+     "input": "what is the weather",
+     "ctx_ticket": {
+      "number": "SRV-222226",
+      "place": 5,
+      "minutes": 20,
+      "state": "waiting",
+      "late_used": false
+     },
+     "page": [
+      [
+       "ch_q_ticket",
+       {
+        "number": "SRV-222226",
+        "place": 5,
+        "minutes": 20
+       }
+      ],
+      [
+       "ch_q_late",
+       {
+        "n": 1
+       }
+      ],
+      [
+       "ch_q_leave",
+       {
+        "n": 2
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": {
+      "ask": "unknown"
      }
     },
     {

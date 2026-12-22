@@ -1630,9 +1630,9 @@
     {
      "id": "journey_analytics",
      "leader": "Journey business intelligence across branches",
-     "lynkomni": "Reports per place; journey analytics across branches not yet",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Journeys across sections and places: paths of 5 or more with the usual whole visit and the slowest step, where people left, each place side by side, groups under 5 hidden",
+     "built": true,
+     "where": "core/queue_tickets.py journeys and ts/src/queue.ts (shared vectors); ts/src/queuedesk.ts journeyRows, quJourneysHtml; every ticket keeps its steps"
     },
     {
      "id": "digital_signage",
@@ -1644,14 +1644,14 @@
     {
      "id": "ai_assistant",
      "leader": "AI chat and voice assistant for the queue",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Ask about my ticket on the phone page in the person's own words or ready questions, and in words on the basic phone's text and voice menu; answers only from the ticket, Running late and Leave only after Confirm, nothing kept",
+     "built": true,
+     "where": "core/queue_tickets.py ask_intent, ask_answer; ts/src/queue.ts askIntent, askAnswer; ts/src/queuedesk.ts quAskBox; core/channels.py and ts/src/channels.ts queue_step ask"
     }
    ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "compared",
+   "status": "building",
    "compared": "2026-12-18",
    "tasks_in": "6"
   },
