@@ -1034,19 +1034,7 @@
       "3B"
      ],
      "part": "No change when they are built; their screens move onto the new parts in section 4",
-     "nothing": true,
-     "done": {
-      "3A": "v0.217.1",
-      "3B": "v0.217.1"
-     },
-     "progress": {
-      "3A": [
-       "v0.217.1: nothing to build in this section; the work named was done in section 4, which is locked (stale row closed by M)"
-      ],
-      "3B": [
-       "v0.217.1: nothing to build in this section; the work named was done in section 4, which is locked (stale row closed by M)"
-      ]
-     }
+     "nothing": true
     },
     {
      "sections": [
@@ -1158,19 +1146,7 @@
       "3B"
      ],
      "part": "No change when they are built; their chat banners and queue, attendance and survey cards are added when their screens move onto the shared chat part in section 4",
-     "nothing": true,
-     "done": {
-      "3A": "v0.217.1",
-      "3B": "v0.217.1"
-     },
-     "progress": {
-      "3A": [
-       "v0.217.1: nothing to build in this section; the work named was done in section 4, which is locked (stale row closed by M)"
-      ],
-      "3B": [
-       "v0.217.1: nothing to build in this section; the work named was done in section 4, which is locked (stale row closed by M)"
-      ]
-     }
+     "nothing": true
     },
     {
      "sections": [
@@ -1287,19 +1263,7 @@
       "3B"
      ],
      "part": "No change when they are built; their skills are added when their screens move onto the shared parts in section 4",
-     "nothing": true,
-     "done": {
-      "3A": "v0.217.1",
-      "3B": "v0.217.1"
-     },
-     "progress": {
-      "3A": [
-       "v0.217.1: nothing to build in this section; the work named was done in section 4, which is locked (stale row closed by M)"
-      ],
-      "3B": [
-       "v0.217.1: nothing to build in this section; the work named was done in section 4, which is locked (stale row closed by M)"
-      ]
-     }
+     "nothing": true
     },
     {
      "sections": [
@@ -1398,19 +1362,7 @@
       "3B"
      ],
      "part": "No change when they are built; their screens are re-tested in section 4",
-     "nothing": true,
-     "done": {
-      "3A": "v0.217.1",
-      "3B": "v0.217.1"
-     },
-     "progress": {
-      "3A": [
-       "v0.217.1: nothing to build in this section; the work named was done in section 4, which is locked (stale row closed by M)"
-      ],
-      "3B": [
-       "v0.217.1: nothing to build in this section; the work named was done in section 4, which is locked (stale row closed by M)"
-      ]
-     }
+     "nothing": true
     },
     {
      "sections": [
@@ -1581,23 +1533,7 @@
       "3A"
      ],
      "part": "No change when they were built; their ad places are re-tested in section 4",
-     "nothing": true,
-     "done": {
-      "3": "v0.217.1",
-      "3B": "v0.217.1",
-      "3A": "v0.217.1"
-     },
-     "progress": {
-      "3": [
-       "v0.217.1: nothing to build in this section; the work named was done in section 4, which is locked (stale row closed by M)"
-      ],
-      "3B": [
-       "v0.217.1: nothing to build in this section; the work named was done in section 4, which is locked (stale row closed by M)"
-      ],
-      "3A": [
-       "v0.217.1: nothing to build in this section; the work named was done in section 4, which is locked (stale row closed by M)"
-      ]
-     }
+     "nothing": true
     },
     {
      "sections": [
@@ -1624,15 +1560,7 @@
       "10"
      ],
      "part": "No ad places (LynkFiles, LynkHR, LynkProj, LynkMotion, LynkGuard, LynkJobs, LynkSchool, LynkProperty and Exchange screens never show ads)",
-     "nothing": true,
-     "done": {
-      "4B": "v0.217.1"
-     },
-     "progress": {
-      "4B": [
-       "v0.217.1: nothing to build in this section; the work named was done in section 4, which is locked (stale row closed by M)"
-      ]
-     }
+     "nothing": true
     },
     {
      "sections": [
@@ -1846,23 +1774,7 @@
       "3A"
      ],
      "part": "No change when they were built; their screens are moved onto the skeletons, hints and empty states in section 4",
-     "nothing": true,
-     "done": {
-      "3": "v0.217.1",
-      "3B": "v0.217.1",
-      "3A": "v0.217.1"
-     },
-     "progress": {
-      "3": [
-       "v0.217.1: nothing to build in this section; the work named was done in section 4, which is locked (stale row closed by M)"
-      ],
-      "3B": [
-       "v0.217.1: nothing to build in this section; the work named was done in section 4, which is locked (stale row closed by M)"
-      ],
-      "3A": [
-       "v0.217.1: nothing to build in this section; the work named was done in section 4, which is locked (stale row closed by M)"
-      ]
-     }
+     "nothing": true
     },
     {
      "sections": [

@@ -10,10 +10,6 @@ Catch-up 10: the automations of locked build section 4 that were registered but 
 - New guard (tests/test_automations_built.py): an automation of a locked section must name its code, the code must exist, and it is never still "planned". It also found one stale marker (the morning brief), now corrected.
 - A shared schedule is no longer reported as a clash between two customer messages; a clash is two messages about the same event.
 
-## v0.217.1 (2026-12-22)
-Fifteen build-table rows of locked sections 3, 3A, 3B and 4B that were finished long ago but never marked are now marked done.
-- Rows 73.9, 74.9, 75.9, 76.8, 79.10 and 83.6 for those sections carry their done mark, with a note of where each part was built. Nothing in the product changed.
-
 ## v0.217.0 (2026-12-22)
 Section 5's own services catch up with their leaders (catch-up 9 of 9): LynkLetter (Newsletter) is compared with the world's leading newsletter platform and beats it on fifteen points, LynkFeedback gets its staff desk engine and LynkBlog its offline saving; Johnny passed LynkLetter's 20 tasks and 19 more each for LynkFeedback and LynkBlog (20 each).
 - One register and one engine: catalog/letter.v1.json (`python3 tools/letter_register.py` after a change) with ts/src/letterlive.ts. Readers are vault references only.
