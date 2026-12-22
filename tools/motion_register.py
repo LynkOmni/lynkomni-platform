@@ -28,6 +28,15 @@ def problems(r):
         out.append("reminders count down")
     if not 0 < r["service"]["soon_bp"] < 10000 or r["fuel"]["high_use_bp"] <= 10000:
         out.append("soon is a part of the interval, and high use is above the average")
+    j = r["jobs"]
+    if set(j["moves"]) != set(j["states"]) or any(x not in j["states"] for v in j["moves"].values() for x in v):
+        out.append("every job state has its moves")
+    if any(j["moves"][x] for x in ("done", "cancelled")):
+        out.append("a job that is done or cancelled stays so")
+    if "never read" not in j["rule"] or "never dropped" not in r["routes"]["rule"]:
+        out.append("the job and route rules say what is never done")
+    if r["routes"]["road_bp"] < 10000:
+        out.append("a road is never shorter than the straight line")
     return out
 
 

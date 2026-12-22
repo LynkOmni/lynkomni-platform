@@ -4,39 +4,175 @@
  "blueprint": "91 LOCATION UPDATE",
  "rule": "LynkMotion runs what a person or organisation owns and follows: trips, mileage, servicing, documents, checks, fuel and costs, for a phone on one motorbike up to a worldwide fleet, on land, at sea and in the air. It stands on the shared location core and works on its own; every other service joins only as a door handed in. Whole numbers only: metres, seconds, millilitres or watt-hours, and whole minor units of money. A figure is worked only from what was recorded, and an odd figure says Please check, never an accusation. Nothing here locks, slows or stops a vehicle.",
  "roles": {
-  "manage": ["owner", "manager"],
-  "record": ["owner", "manager", "driver"],
-  "read_costs": ["owner", "manager", "accountant"]
+  "manage": [
+   "owner",
+   "manager"
+  ],
+  "record": [
+   "owner",
+   "manager",
+   "driver"
+  ],
+  "read_costs": [
+   "owner",
+   "manager",
+   "accountant"
+  ],
+  "dispatch": [
+   "owner",
+   "manager",
+   "dispatcher"
+  ]
  },
  "trips": {
-  "purposes": ["business", "private"],
+  "purposes": [
+   "business",
+   "private"
+  ],
   "rule": "A trip comes from the location core. When late positions change a trip, the new one takes its place and keeps its purpose, unless the trip was already claimed: a claimed trip never changes and the difference is shown. The driver or a manager says what a trip was for; until then it is shown apart, never guessed."
  },
  "service": {
-  "measures": ["metres", "engine_seconds", "days"],
+  "measures": [
+   "metres",
+   "engine_seconds",
+   "days"
+  ],
   "soon_bp": 1000,
   "soon_days": 14,
   "rule": "A service is due at whichever comes first: distance, engine time or days. It is soon in the last tenth of the distance or engine time, or the last 14 days."
  },
  "documents": {
-  "kinds": ["insurance", "registration", "inspection", "permit", "driver_licence", "certificate"],
-  "remind_days": [30, 14, 7, 1],
+  "kinds": [
+   "insurance",
+   "registration",
+   "inspection",
+   "permit",
+   "driver_licence",
+   "certificate"
+  ],
+  "remind_days": [
+   30,
+   14,
+   7,
+   1
+  ],
   "rule": "Each reminder is given once. An expired document is shown on the unit and the driver; giving out the unit then needs a manager's reason, because the law and the insurance are the owner's to judge."
  },
  "checks": {
-  "items": ["brakes", "tyres", "lights", "steering", "fluids", "mirrors", "belts", "load"],
-  "faults": ["minor", "unsafe"],
+  "items": [
+   "brakes",
+   "tyres",
+   "lights",
+   "steering",
+   "fluids",
+   "mirrors",
+   "belts",
+   "load"
+  ],
+  "faults": [
+   "minor",
+   "unsafe"
+  ],
   "rule": "An unsafe fault keeps the unit from being given out until someone other than the person who reported it records the repair and an owner or manager clears it. A minor one is kept on the list and stops nothing."
  },
  "fuel": {
-  "energies": {"liquid": "millilitres", "electric": "watt-hours"},
+  "energies": {
+   "liquid": "millilitres",
+   "electric": "watt-hours"
+  },
   "far_m": 2000,
   "high_use_bp": 13000,
   "min_history": 3,
   "rule": "Use is worked only between two full fills. Please check shows for a fill larger than the tank, a fill more than two kilometres from where the unit was, or use above 130 percent of the unit's own average of at least three earlier full fills."
  },
  "costs": {
-  "kinds": ["fuel", "repair", "service", "toll", "parking", "insurance", "tax", "fine", "other"],
+  "kinds": [
+   "fuel",
+   "repair",
+   "service",
+   "toll",
+   "parking",
+   "insurance",
+   "tax",
+   "fine",
+   "other"
+  ],
   "rule": "Each cost is kept in the currency it was paid in and never converted by guess; the cost of a kilometre is given for each currency apart and only when there was distance."
+ },
+ "jobs": {
+  "states": [
+   "waiting",
+   "offered",
+   "accepted",
+   "on_the_way",
+   "arrived",
+   "done",
+   "failed",
+   "cancelled"
+  ],
+  "moves": {
+   "waiting": [
+    "offered",
+    "cancelled"
+   ],
+   "offered": [
+    "accepted",
+    "waiting",
+    "cancelled"
+   ],
+   "accepted": [
+    "on_the_way",
+    "waiting",
+    "cancelled"
+   ],
+   "on_the_way": [
+    "arrived",
+    "failed",
+    "cancelled"
+   ],
+   "arrived": [
+    "done",
+    "failed",
+    "cancelled"
+   ],
+   "done": [],
+   "failed": [
+    "waiting"
+   ],
+   "cancelled": []
+  },
+  "driver_moves": [
+   "on_the_way",
+   "arrived",
+   "done",
+   "failed"
+  ],
+  "proofs": [
+   "code",
+   "photo",
+   "signature",
+   "note"
+  ],
+  "fail_reasons": [
+   "nobody_there",
+   "refused",
+   "address_problem",
+   "damaged",
+   "unit_problem",
+   "unsafe_place"
+  ],
+  "offer_s": 120,
+  "rule": "LynkMotion suggests who could take a job and why; a dispatcher or the driver decides. The order is distance, then the fewest open jobs; what a customer spends and how often a driver said no are never read. An unanswered offer comes back by itself. A job is done only with the proof it asks for. Marks made offline count at their own time; when a job was cancelled meanwhile, both are kept and a person decides."
+ },
+ "routes": {
+  "road_bp": 13000,
+  "speed_mms": {
+   "vehicle": 8300,
+   "person": 1300,
+   "drone": 10000,
+   "vessel": 4000
+  },
+  "max_stops": 100,
+  "rule": "A planned route puts the fewest late minutes first, then the fewest metres, and is never worse than the order it was given. Without a road map, the way is the straight line and three tenths more at the register's steady speed, and every time is shown as an estimate. Nothing is planned beyond the load or the driver's hours; what does not fit is listed, never dropped. A plan is only a suggestion."
  }
 }
