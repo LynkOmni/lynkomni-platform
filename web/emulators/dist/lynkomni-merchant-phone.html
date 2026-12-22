@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-TZNj8l6TNuqWupyXak9F8Z0ZExzIwwjhFELWEAUiEKA=' 'sha256-wjpiFEn8OtaHlWdSh//8dUL9nHe524q+Rk1NvbmaK2Y='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-TZNj8l6TNuqWupyXak9F8Z0ZExzIwwjhFELWEAUiEKA=' 'sha256-Uf9nfnV2cgKBQkOGoo6xEkf23IUHM0vTrGPUnWcf98c='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -36650,7 +36650,7 @@ class GcView {
     val(key, opts) { const v = this.f[key]; return opts.some(([a]) => a === v) ? v : opts[0]?.[0] ?? ""; }
     table(head, rows, num = []) {
         const h = (x) => gcEsc(this.t(x));
-        return `<div class="dg-wrap${head.length > 5 ? " acl-wide" : ""}"><table class="of-table of-stack"><thead><tr>${head.map((x, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${h(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${h(head[i])}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+        return `<div class="dg-wrap${head.length > 3 ? " acl-wide" : ""}"><table class="of-table of-stack"><thead><tr>${head.map((x, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${h(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${h(head[i])}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     }
     acts(list) { return list.length ? `<div class="acl-acts">${list.join("")}</div>` : ""; }
     why = (w) => `<span class="of-why">${gcEsc(this.t(w))}</span>`;
