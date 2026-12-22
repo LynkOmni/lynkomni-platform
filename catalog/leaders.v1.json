@@ -1796,12 +1796,118 @@
    "name": "LynkVote",
    "kind": "product",
    "home_section": "7",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Scytl Invote (its maker states 300,000 online elections run and customers in more than 30 countries), with Simply Voting compared for associations, unions and universities",
+   "sources": [
+    "https://scytl.com/online-voting/invote/gov/",
+    "https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RW1bshK",
+    "https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RW1bshI",
+    "https://www.capterra.com/p/159426/Simply-Voting/",
+    "https://www.idea.int/sites/default/files/2025-11/online-voting-current-and-future-practices.pdf"
+   ],
+   "gaps": [
+    {
+     "id": "locked_on_device",
+     "leader": "Each ballot encrypted before it is sent",
+     "lynkomni": "The choice is locked on the voter's own device and the server never sees it; no single trustee or LynkOmni opens anything",
+     "built": true,
+     "where": "core/vote_crypto.py, ts/src/votecrypto.ts, services/vote.py cast"
+    },
+    {
+     "id": "anyone_checks",
+     "leader": "Every step can be audited by a third party",
+     "lynkomni": "Every opening and shuffle carries a proof anyone can check, and the public list of tracking codes is a chain compared with each witness's copy",
+     "built": true,
+     "where": "core/vote_crypto.py, services/vote.py public_list, publish_mirrors, check_mirrors"
+    },
+    {
+     "id": "counting_methods",
+     "leader": "Several ballot types and weighted voting; ranked choice in the second product",
+     "lynkomni": "23 counting methods with whole numbers and exact fractions, weighted votes included, and ties settled by a published draw",
+     "built": true,
+     "where": "catalog/vote.v1.json methods, core/vote_count.py"
+    },
+    {
+     "id": "roll_and_reminders",
+     "leader": "Voter management, notices and turnout",
+     "lynkomni": "The roll is imported and locked, codes are kept only as fingerprints, and people who have not voted are reminded",
+     "built": true,
+     "where": "services/vote.py import_roll, lock_roll, remind"
+    },
+    {
+     "id": "governance_home",
+     "leader": "Not named in the pages read",
+     "lynkomni": "By-laws, committees, a register of decisions with who must act, and signed minutes",
+     "built": true,
+     "where": "services/vote.py set_up_governance, record_decision, sign_minutes"
+    },
+    {
+     "id": "voter_checks_choice",
+     "leader": "The voter checks with a receipt and an election app that the right choice was recorded and counted",
+     "lynkomni": "Not yet: the second-device checking app and Check my vote on the voter's page",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "voter_page",
+     "leader": "Voting from any place and device, in several languages",
+     "lynkomni": "Not yet: vote.lynkomni.com with the ballot, receipt, blank-ballot warnings and lost-code recovery in every interface language",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "accessible_voting",
+     "leader": "Works with assistive technology for voters with disabilities",
+     "lynkomni": "Not yet: the voter's page checked by screen reader, keys only, large type and long languages; audio ballots by phone follow in section 9",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "phone_and_text",
+     "leader": "Voting by phone in the second product",
+     "lynkomni": "Not yet: voting by phone menu, text and a phone call with an audio ballot",
+     "built": false,
+     "build_in": "9"
+    },
+    {
+     "id": "paper_and_online",
+     "leader": "Joins with paper voting for a mixed election",
+     "lynkomni": "Not yet: paper ballots scanned and counted with the online ones, each voter counted once",
+     "built": false,
+     "build_in": "13"
+    },
+    {
+     "id": "own_sign_in",
+     "leader": "Connects to the organisation's own sign-in",
+     "lynkomni": "Not yet: voters sign in through their organisation's directory (ledger staff_directory) before the ballot is given",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "published_source",
+     "leader": "The election's source code can be published",
+     "lynkomni": "Not yet: the checking tools published with the API, so others can check a result with their own copy",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "organiser_screens",
+     "leader": "The organiser runs elections of any size alone once trained",
+     "lynkomni": "Not yet: the organiser's side in full in the Business app",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "proven_in_public_elections",
+     "leader": "Years of government elections",
+     "lynkomni": "Not yet: Certification, an outside cryptographers' review and a public attack test come first; this edge waits for real elections and is never claimed before",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-22"
   },
   {
    "id": "lynkhr",
@@ -2022,12 +2128,126 @@
    "name": "LynkAcademy",
    "kind": "product",
    "home_section": "7",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Cornerstone Learning (third overall and a Product Experience leader in the ISG Buyers Guide for learning platforms 2026, where Oracle ranks first), with Udemy compared for selling courses",
+   "sources": [
+    "https://research.isg-one.com/buyers-guide/business-technologies/employees-and-hcm/learning-platforms/2026",
+    "https://www.cornerstoneondemand.com/platform/learning/",
+    "https://cornerstoneondemand.com/platform/learning-management-lms",
+    "https://support.udemy.com/hc/en-us/sections/22243995692439-Learning-Experience-General",
+    "https://teach.udemy.com/teaching-on-udemy/about-udemys-gen-ai-program/",
+    "https://www.g2.com/products/udemy-business/features"
+   ],
+   "gaps": [
+    {
+     "id": "course_builder",
+     "leader": "Content creation for led and self-led courses",
+     "lynkomni": "Not yet: the course builder with lessons, quizzes, assignments, exams, question banks and scheduled release",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "learning_paths",
+     "leader": "Learning paths by role",
+     "lynkomni": "Not yet: learning paths by role with dates, and what is next for each learner",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "compliance",
+     "leader": "Assignments, certifications, renewals and proof made automatically",
+     "lynkomni": "Not yet: assigned training with deadlines, expiring certificates, renewals and a record ready for an audit",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "assessments",
+     "leader": "Assessments, practice tests and manual grading",
+     "lynkomni": "Not yet: practice tests with explained answers, marked assignments, and marks the teacher confirms",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "offline_learning",
+     "leader": "The mobile app gives courses offline",
+     "lynkomni": "Not yet: lessons, notes and quizzes work offline and join once, and lessons by basic phone",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "skills_records",
+     "leader": "A skills graph that ties training to the workforce",
+     "lynkomni": "Not yet: finished training becomes a skill in LynkHR with the person's consent",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "course_market",
+     "leader": "A marketplace of courses with quality review before publishing",
+     "lynkomni": "Not yet: selling on the Storefront with a quality check, free previews and a refund period",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "study_helper",
+     "leader": "An assistant that answers from the course, in 12 languages",
+     "lynkomni": "Not yet: a study helper that answers only from the course, in every interface language, and says when the course does not cover it",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "practice_talks",
+     "leader": "Role plays with a character and feedback",
+     "lynkomni": "Not yet: practice conversations written by the teacher, with feedback labelled a suggestion and never a mark",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "coding_practice",
+     "leader": "Coding exercises",
+     "lynkomni": "Not yet: coding exercises run in a closed sandbox on the learner's own device",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "training_figures",
+     "leader": "Dashboards, custom reports and training needs ahead",
+     "lynkomni": "Not yet: who has finished, who is late, where learners stop, and exports; small groups hidden",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "live_classes",
+     "leader": "Led training and virtual classrooms",
+     "lynkomni": "Not yet: live classes through the licensed video partner, with attendance; in-person sessions follow with LynkBooking in section 8",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "outside_learners",
+     "leader": "Training for customers and partners",
+     "lynkomni": "Not yet: learners outside the organisation, each group seeing only its own courses",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "connected_tools",
+     "leader": "Joins HR, CRM and meeting tools",
+     "lynkomni": "Not yet: the LynkAcademy API and the learning standards other systems use",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "content_library",
+     "leader": "A ready library from many publishers",
+     "lynkomni": "Not yet: Matched through signed content partners; waits for them and is never claimed before",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-22"
   },
   {
    "id": "lynkproperty",
@@ -2329,12 +2549,131 @@
    "name": "LynkCheckout",
    "kind": "engine",
    "home_section": "7",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Stripe Checkout (its maker states more than 125 payment methods, 34 languages and more than 135 currencies)",
+   "sources": [
+    "https://docs.stripe.com/payments/checkout/build-integration",
+    "https://stripe.com/payments/checkout",
+    "https://stripe.com/br/features",
+    "https://support.stripe.com/questions/what-is-stripe-checkout"
+   ],
+   "gaps": [
+    {
+     "id": "pay_links",
+     "leader": "Payment links without code",
+     "lynkomni": "Pay links that end by themselves, for any amount owed, also from an invoice",
+     "built": true,
+     "where": "services/suite.py PayLinks, services/invoicing.py pay_link"
+    },
+    {
+     "id": "stock_held",
+     "leader": "Stock and fulfilment through the product catalogue",
+     "lynkomni": "Stock is held while the buyer pays and is taken only on the provider's confirmation; a counter sale is never blocked",
+     "built": true,
+     "where": "core/reservations.py, ts/src/reservations.ts"
+    },
+    {
+     "id": "several_invoices",
+     "leader": "One payment for each session",
+     "lynkomni": "Several invoices paid at once, and plans to pay in instalments",
+     "built": true,
+     "where": "services/invoicing.py pay_several, instalment_plan"
+    },
+    {
+     "id": "ways_by_country",
+     "leader": "The most fitting payment methods shown first, turned on without code",
+     "lynkomni": "Not yet: the country's own ways to pay from its pack, the ones this buyer used first, and only those the signed provider offers",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "saved_ways",
+     "leader": "Payment details saved for next time; one-click payment",
+     "lynkomni": "Not yet: saved ways to pay held by the licensed provider, chosen with one tap and the step-up card where needed",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "own_currency",
+     "leader": "The buyer pays in their local currency",
+     "lynkomni": "Not yet: the price in the buyer's currency from a known, dated rate held for a short time; never a guess",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "full_summary",
+     "leader": "A summary with tax, delivery, discounts and codes",
+     "lynkomni": "Not yet: one summary with tax, delivery fee, promotions, gift cards and store credit, adding up exactly",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "add_ons",
+     "leader": "Optional items and upsells",
+     "lynkomni": "Not yet: items the seller offers with the order, never ticked in advance and never on the pay step",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "split_ways",
+     "leader": "One order paid in more than one way",
+     "lynkomni": "Not yet: part gift card or store credit and part another way, each confirmed by itself",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "regular_payments",
+     "leader": "Subscriptions and free trials",
+     "lynkomni": "Not yet: subscriptions and trials under the buyer's own capped instruction, told before each payment",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "fix_my_payment",
+     "leader": "Declines handled on the page",
+     "lynkomni": "Not yet: the Fix my payment page: why it failed in plain words and what to do next",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "own_look",
+     "leader": "15 settings on the full page, 70 on the form; own domain",
+     "lynkomni": "Not yet: the seller's look and domain around the page, never on the pay step itself",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "embedded",
+     "leader": "A form or parts placed inside the seller's own site",
+     "lynkomni": "Not yet: the checkout inside other sites through LynkDev",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "tests_and_figures",
+     "leader": "Performance reports, recommendations and tests of payment methods",
+     "lynkomni": "Not yet: where buyers stop, by way to pay and country, and a fair test between two layouts; small groups hidden",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "tax_handled",
+     "leader": "Tax worked out and collected in more than 100 countries, and handled in full by the maker in more than 80",
+     "lynkomni": "Not yet: Needs a licensed tax partner for each country; matched when one is signed",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "licensed_reach",
+     "leader": "Payments accepted in more than 195 markets",
+     "lynkomni": "Not yet: LynkOmni holds no money; matched through licensed providers signed for each country",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-22"
   },
   {
    "id": "lynkrecover",
@@ -2631,12 +2970,141 @@
    "name": "LynkMarket",
    "kind": "platform_service",
    "home_section": "7",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Amazon (first in the world by goods sold in 2025, US$847 billion by ECDB's figures, with 754 million buyers)",
+   "sources": [
+    "https://static.ecdb.com/media/2026/07/ecdb-amazon-marketplace-report-14369.pdf",
+    "https://www.marketplacepulse.com/articles/amazon-gmv-surpassed-800-billion-in-2025",
+    "https://www.marketplacepulse.com/articles/top-10-e-commerce-marketplaces-in-2026",
+    "https://aboutamazon.com/news/retail/best-amazon-shopping-tips",
+    "https://aboutamazon.com/news/retail/amazon-shopping-features-rufus-lens",
+    "https://www.aboutamazon.com/md/news/how-amazon-works/amazon-backs-all-products-in-its-store-with-new-a-to-z-guarantee",
+    "https://sellingpartners.aboutamazon.com/subscribe-save"
+   ],
+   "gaps": [
+    {
+     "id": "order_tracking",
+     "leader": "Orders followed after buying",
+     "lynkomni": "Every order is followed on one tracker; the buyer sees steps only, never the rider's identity or position",
+     "built": true,
+     "where": "services/tracking.py, ts/src/trackview.ts"
+    },
+    {
+     "id": "every_category",
+     "leader": "Goods in most categories",
+     "lynkomni": "Not yet: every category a shop offers: food and drink, groceries, goods, services and digital products, with search and filters",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "shopping_helper",
+     "leader": "A shopping assistant",
+     "lynkomni": "Not yet: LynkAssist answers from the sellers' own listings, with its sources, and never ranks for money without the word Sponsored",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "picture_search",
+     "leader": "Search with the camera",
+     "lynkomni": "Not yet: search by a photo or a code, on the device where possible, with the picture not kept",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "lists_and_price_drops",
+     "leader": "Lists, and a message when a price drops",
+     "lynkomni": "Not yet: saved lists that can be shared, and a price or back-in-stock message only when asked",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "compare",
+     "leader": "Similar items and unit prices side by side",
+     "lynkomni": "Not yet: compare up to four items side by side with the price for each unit",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "true_reviews",
+     "leader": "Customer reviews",
+     "lynkomni": "Not yet: reviews only from confirmed orders (LOREV-), with pictures, the seller's answer and no paid reviews",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "buy_again",
+     "leader": "Buy again and favourite reorders",
+     "lynkomni": "Not yet: buy again from past orders, with today's price shown first",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "regular_orders",
+     "leader": "Regular deliveries with a discount",
+     "lynkomni": "Not yet: regular orders under the buyer's own instruction, told before each one, stopped in one tap",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "buyer_protection",
+     "leader": "A guarantee when an item does not arrive or is not as described",
+     "lynkomni": "Not yet: one place to report a problem; paid but not delivered is always owed back, through the licensed provider",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "easy_returns",
+     "leader": "Free returns on many items",
+     "lynkomni": "Not yet: returns followed step by step, by each seller's stated rules",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "pickup_or_delivery",
+     "leader": "Same-day and next-day delivery",
+     "lynkomni": "Not yet: pickup or delivery with the full fee before paying, and a tracking code only LynkOmni issues",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "delivery_network",
+     "leader": "Its own delivery network",
+     "lynkomni": "Not yet: delivery companies and riders signed and verified for each country, and the seller's own riders",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "seller_figures",
+     "leader": "Search, purchase, price and review trends for sellers",
+     "lynkomni": "Not yet: what buyers looked for, saw and bought from the seller's own shop; small groups hidden",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "fake_goods",
+     "leader": "A brand protection programme",
+     "lynkomni": "Not yet: listing checks, a report button on every listing and a review by two people",
+     "built": false,
+     "build_in": "12"
+    },
+    {
+     "id": "special_categories",
+     "leader": "Age checks and pharmacy rules",
+     "lynkomni": "Not yet: categories with their own rules: age-checked items, pharmacy, hot food and goods by weight",
+     "built": false,
+     "build_in": "9"
+    },
+    {
+     "id": "buyers_and_sellers",
+     "leader": "754 million buyers and years of sales data",
+     "lynkomni": "Not yet: Waits for real buyers and sellers; never claimed before",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-22"
   },
   {
    "id": "safety",
@@ -2815,12 +3283,119 @@
    "name": "LynkID",
    "kind": "platform_service",
    "home_section": "7",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Google Account (one account for sign-in across its services and other companies' apps, with passkeys, Security Checkup and Recovery Contacts)",
+   "sources": [
+    "https://safety.google/authentication/",
+    "https://guidebooks.google.com/online-security/protect-your-google-account/use-security-checkup",
+    "https://blog.google/technology/safety-security/recovery-contacts-verify-google-account/",
+    "https://support.google.com/accounts/topic/7188671",
+    "https://support.google.com/accounts/answer/46526?hl=en-GB",
+    "https://www.google.com/account/about/?authuser=4"
+   ],
+   "gaps": [
+    {
+     "id": "passkeys",
+     "leader": "Passkeys",
+     "lynkomni": "Passkeys beside a password that follows NIST SP 800-63B-4, security keys and authenticator apps",
+     "built": true,
+     "where": "identity/account.py enroll_passkey, identity/ways_in.py"
+    },
+    {
+     "id": "checkup",
+     "leader": "A security checkup with advice for this account",
+     "lynkomni": "A checkup in order of importance, starting with a way to reach the person that works",
+     "built": true,
+     "where": "identity/ways_in.py checkup, reachable"
+    },
+    {
+     "id": "recovery_contacts",
+     "leader": "Up to 10 trusted people who help the person back in",
+     "lynkomni": "Recovery contacts, and every other way back shown strongest first with its wait and one Cancel",
+     "built": true,
+     "where": "identity/ways_in.py set_recovery_contacts, identity/recover.py"
+    },
+    {
+     "id": "strongest_protection",
+     "leader": "An advanced programme for people at risk",
+     "lynkomni": "Advanced protection, Lock everything, a cool-off after a new device and a country lock",
+     "built": true,
+     "where": "identity/protection.py, identity/ways_in.py set_country_lock"
+    },
+    {
+     "id": "connected_apps",
+     "leader": "Outside connections in one place",
+     "lynkomni": "Every permission with what it is for and when it ends, withdrawn in one tap",
+     "built": true,
+     "where": "identity/account.py consents, withdraw_consent"
+    },
+    {
+     "id": "two_names",
+     "leader": "Personal details in the account",
+     "lynkomni": "A legal name kept only in the vault and a display name for everyone else, with a list of who was given the legal name",
+     "built": true,
+     "where": "identity/account.py legal_name_for, legal_name_went"
+    },
+    {
+     "id": "sign_in_elsewhere",
+     "leader": "Signs people in to other companies' apps",
+     "lynkomni": "Not yet: sign in to other apps with LynkOmni, sharing only what the person agrees to",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "take_data",
+     "leader": "Download the data or copy it to another service",
+     "lynkomni": "Not yet: the full download with saved settings, and a copy sent straight to another service the person picks",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "password_helpers",
+     "leader": "A password manager that fills in and changes passwords",
+     "lynkomni": "Not yet: full support for every password manager, with the change-password address they use",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "privacy_checkup",
+     "leader": "A privacy checkup",
+     "lynkomni": "Not yet: one walk through what is kept, who sees what and what can go, each with its switch",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "own_history",
+     "leader": "Activity seen and deleted in one place",
+     "lynkomni": "Not yet: what LynkOmni and LynkAssist keep about the person, deleted item by item or by itself after a time",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "unused_account",
+     "leader": "A plan for the account when it is no longer used",
+     "lynkomni": "Not yet: the successor, once the lawyer confirms each country's law",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "saved_across_places",
+     "leader": "Autofill and choices that follow the person",
+     "lynkomni": "Not yet: settings, pins and saved details follow the person to every device they sign in on",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "reach",
+     "leader": "Years of data on attacks",
+     "lynkomni": "Not yet: Waits for real use; never claimed before",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-22"
   }
  ]
 }
