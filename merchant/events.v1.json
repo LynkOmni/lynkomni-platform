@@ -674,6 +674,91 @@
     "by_automation"
    ],
    "note": "A tracked item ended: the LynkFiles document that holds what happened (or none), whether a review is asked, and its figures in whole minutes and steps. LynkStat reads the figures from here."
+  },
+  "CheckoutLinkMade": {
+   "written_by": "cloud",
+   "payload": [
+    "link",
+    "kind",
+    "total",
+    "currency",
+    "ends_at",
+    "side"
+   ],
+   "note": "A pay link, basket, collection, donation page or digital link was made. Its code is never in an event."
+  },
+  "CheckoutLinkStopped": {
+   "written_by": "cloud",
+   "payload": [
+    "link"
+   ],
+   "note": "The business stopped a link; money already confirmed stays."
+  },
+  "CheckoutPaymentAsked": {
+   "written_by": "cloud",
+   "payload": [
+    "payment_id",
+    "link",
+    "amount",
+    "currency"
+   ],
+   "note": "A payer asked to pay; the request waits for the provider. Nothing is paid yet."
+  },
+  "PaymentFailed": {
+   "written_by": "cloud",
+   "payload": [
+    "payment_id",
+    "link",
+    "reason"
+   ],
+   "note": "The provider said a payment failed, with LynkOmni's plain reason (never the provider's own code)."
+  },
+  "CheckoutReminderSent": {
+   "written_by": "automation",
+   "payload": [
+    "link",
+    "kind",
+    "channel",
+    "lang",
+    "by_automation"
+   ],
+   "note": "One reminder for an unpaid pay link, basket or collection share, by the way the person agreed to. Never a contact."
+  },
+  "FixLinkSent": {
+   "written_by": "automation",
+   "payload": [
+    "payment_id",
+    "fix",
+    "reason",
+    "channel",
+    "lang",
+    "by_automation"
+   ],
+   "note": "The Fix my payment link was sent by the way the customer agreed to. The link's code is never in an event."
+  },
+  "DigitalGoodsDelivered": {
+   "written_by": "automation",
+   "payload": [
+    "payment_id",
+    "link",
+    "grant",
+    "channel",
+    "lang",
+    "by_automation"
+   ],
+   "note": "Digital goods were delivered once, after the provider confirmed the payment. The download code is never in an event."
+  },
+  "DonorReceiptSent": {
+   "written_by": "automation",
+   "payload": [
+    "payment_id",
+    "link",
+    "receipt_kind",
+    "channel",
+    "lang",
+    "by_automation"
+   ],
+   "note": "A donor's receipt was sent: donor_receipt only where the country's rule is confirmed, otherwise payment_receipt; never a tax receipt."
   }
  }
 }

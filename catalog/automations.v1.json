@@ -1188,6 +1188,12 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
+   "implemented_by": "services/checkout_automations.py remind (pay_link) on services/checkout.py",
+   "never_doubles_with": [
+    "basket-reminder",
+    "collect-reminder",
+    "renewal-reminder"
+   ],
    "consent": "opt_in"
   },
   {
@@ -3796,6 +3802,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
+   "implemented_by": "services/checkout_automations.py fix_my_payment on services/checkout.py",
    "consent": "transactional"
   },
   {
@@ -3829,6 +3836,12 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
+   "implemented_by": "services/checkout_automations.py remind (basket) on services/checkout.py",
+   "never_doubles_with": [
+    "pay-link-reminder",
+    "collect-reminder",
+    "renewal-reminder"
+   ],
    "consent": "opt_in"
   },
   {
@@ -3846,6 +3859,12 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
+   "implemented_by": "services/checkout_automations.py remind (collect) on services/checkout.py",
+   "never_doubles_with": [
+    "pay-link-reminder",
+    "basket-reminder",
+    "renewal-reminder"
+   ],
    "consent": "transactional"
   },
   {
@@ -3863,6 +3882,10 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
+   "implemented_by": "services/checkout_automations.py digital_goods on services/checkout.py",
+   "never_doubles_with": [
+    "donor-receipt"
+   ],
    "consent": "transactional"
   },
   {
@@ -3880,6 +3903,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
+   "implemented_by": "services/checkout_automations.py donor_receipt on services/checkout.py",
    "consent": "transactional"
   },
   {

@@ -575,7 +575,10 @@
   "/r/{LORCP}",
   "/quotes/{LOQUO}",
   "/standing/{LOSUB}",
-  "/listings/{LOLST}"
+  "/listings/{LOLST}",
+  "/link",
+  "/fix",
+  "/download"
  ],
  "shop_paths": [
   "/{username}",

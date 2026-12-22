@@ -124,6 +124,10 @@ class Platform(_Base):
         s.person_chats = PersonChats(s)                       # a person's controls over a business in LynkChat (catalog/person-chats.v1.json)
         from services.track_automations import register as register_tracking_7
         register_tracking_7(s.flow, s)                        # the tracking automations of build section 7 (blueprint 72.4)
+        from services.checkout import Checkout
+        from services.checkout_automations import register as register_checkout_7
+        s.checkout = Checkout(s)                              # LynkCheckout in the cloud and Fix my payment (blueprint 67.9, 67.10; section 7)
+        register_checkout_7(s.flow, s)
     def mesh_for(s, ccbox, **kw):
         """A mesh relay whose state is saved in this platform's database."""
         from services.improvements import MeshRelay

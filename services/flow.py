@@ -253,6 +253,7 @@ class Flow:
                 named = b["id"] in a.get("clashes_with", []) or a["id"] in b.get("clashes_with", [])
                 double = a["trigger"] == b["trigger"] and a["trigger"].startswith("event:") and a["customer_message"] and b["customer_message"]   # a shared clock is no clash: each run is about its own records
                 if b["id"] in a.get("never_doubles_with", []) or a["id"] in b.get("never_doubles_with", []): double = False   # their code never messages about the same event
+                if b["id"] in a.get("never_doubles_with", []) or a["id"] in b.get("never_doubles_with", []): double = False   # their code never messages about the same event
                 if named or double:
                     out.append({"a": a["id"], "b": b["id"], "trigger": a["trigger"], "why": "named" if named else "two_customer_messages"})
         return out
