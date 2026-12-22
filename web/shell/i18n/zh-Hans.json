@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "fff21d02ad6b55ebe825e88d2bb45cb03365d8e465ef8a455ad995d3c45a7da7",
+ "source_sha256": "f1d7d9f52053e064c9d9530012cccb30016ef1b7abfcff1c75966e9c8d7b39aa",
  "texts": {
   "account_menu": "账户",
   "action_add": "添加第一个",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "访客接待",
   "emk_em_attend_visitor_kiosk": "访客自助机",
   "emk_em_essential_agent_counter": "代理柜台",
+  "emk_em_motion_driver_phone": "司机应用",
   "emk_em_pay_till": "收银台收款",
   "emk_em_pos_counter_tablet": "柜台平板",
   "emk_em_pos_customer_display": "顾客屏",

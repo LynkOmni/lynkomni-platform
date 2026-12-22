@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "fff21d02ad6b55ebe825e88d2bb45cb03365d8e465ef8a455ad995d3c45a7da7",
+ "source_sha256": "f1d7d9f52053e064c9d9530012cccb30016ef1b7abfcff1c75966e9c8d7b39aa",
  "texts": {
   "account_menu": "Àkáǹtì",
   "action_add": "Ṣàfikún àkọ́kọ́",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "Gbígba àlejò",
   "emk_em_attend_visitor_kiosk": "Kíọ́sìkì àlejò",
   "emk_em_essential_agent_counter": "Tábìlì aṣojú",
+  "emk_em_motion_driver_phone": "Ohun èlò awakọ̀",
   "emk_em_pay_till": "Ìsanwó níbi ìsanwó",
   "emk_em_pos_counter_tablet": "Tábúlẹ́ẹ̀tì kọ̀ǹtà",
   "emk_em_pos_customer_display": "Iboju oníbàárà",

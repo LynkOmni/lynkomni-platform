@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "fff21d02ad6b55ebe825e88d2bb45cb03365d8e465ef8a455ad995d3c45a7da7",
+ "source_sha256": "f1d7d9f52053e064c9d9530012cccb30016ef1b7abfcff1c75966e9c8d7b39aa",
  "texts": {
   "account_menu": "บัญชี",
   "action_add": "เพิ่มรายการแรก",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "แผนกต้อนรับผู้มาเยือน",
   "emk_em_attend_visitor_kiosk": "ตู้คีออสก์ผู้มาเยือน",
   "emk_em_essential_agent_counter": "เคาน์เตอร์ตัวแทน",
+  "emk_em_motion_driver_phone": "แอปคนขับ",
   "emk_em_pay_till": "การชำระเงินที่จุดชำระเงิน",
   "emk_em_pos_counter_tablet": "แท็บเล็ตหน้าเคาน์เตอร์",
   "emk_em_pos_customer_display": "จอลูกค้า",

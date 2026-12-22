@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "fff21d02ad6b55ebe825e88d2bb45cb03365d8e465ef8a455ad995d3c45a7da7",
+ "source_sha256": "f1d7d9f52053e064c9d9530012cccb30016ef1b7abfcff1c75966e9c8d7b39aa",
  "texts": {
   "account_menu": "Account",
   "action_add": "Voeg de eerste toe",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "Bezoekersontvangst",
   "emk_em_attend_visitor_kiosk": "Bezoekerskiosk",
   "emk_em_essential_agent_counter": "Agentenbalie",
+  "emk_em_motion_driver_phone": "Chauffeursapp",
   "emk_em_pay_till": "Betalingen aan de kassa",
   "emk_em_pos_counter_tablet": "Toonbanktablet",
   "emk_em_pos_customer_display": "Klantscherm",

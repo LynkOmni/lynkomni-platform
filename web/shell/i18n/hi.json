@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "fff21d02ad6b55ebe825e88d2bb45cb03365d8e465ef8a455ad995d3c45a7da7",
+ "source_sha256": "f1d7d9f52053e064c9d9530012cccb30016ef1b7abfcff1c75966e9c8d7b39aa",
  "texts": {
   "account_menu": "खाता",
   "action_add": "पहला जोड़ें",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "आगंतुक स्वागत",
   "emk_em_attend_visitor_kiosk": "आगंतुक कियोस्क",
   "emk_em_essential_agent_counter": "एजेंट काउंटर",
+  "emk_em_motion_driver_phone": "ड्राइवर ऐप",
   "emk_em_pay_till": "काउंटर पर भुगतान",
   "emk_em_pos_counter_tablet": "काउंटर टैबलेट",
   "emk_em_pos_customer_display": "ग्राहक स्क्रीन",

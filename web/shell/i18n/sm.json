@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "fff21d02ad6b55ebe825e88d2bb45cb03365d8e465ef8a455ad995d3c45a7da7",
+ "source_sha256": "f1d7d9f52053e064c9d9530012cccb30016ef1b7abfcff1c75966e9c8d7b39aa",
  "texts": {
   "account_menu": "Teugatupe",
   "action_add": "Faaopoopo le muamua",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "Taliaga o tagata asiasi",
   "emk_em_attend_visitor_kiosk": "Kiosk o tagata asiasi",
   "emk_em_essential_agent_counter": "Laulau a le sui",
+  "emk_em_motion_driver_phone": "Polokalame a le avetaʻavale",
   "emk_em_pay_till": "Totogi i le teutupe",
   "emk_em_pos_counter_tablet": "Laupapa komepiuta o le laulau",
   "emk_em_pos_customer_display": "Lau a le tagata faatau",

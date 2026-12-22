@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "fff21d02ad6b55ebe825e88d2bb45cb03365d8e465ef8a455ad995d3c45a7da7",
+ "source_sha256": "f1d7d9f52053e064c9d9530012cccb30016ef1b7abfcff1c75966e9c8d7b39aa",
  "texts": {
   "account_menu": "Conta",
   "action_add": "Adicionar o primeiro",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "Receção de visitantes",
   "emk_em_attend_visitor_kiosk": "Quiosque de visitantes",
   "emk_em_essential_agent_counter": "Balcão de agente",
+  "emk_em_motion_driver_phone": "App do motorista",
   "emk_em_pay_till": "Pagamentos no caixa",
   "emk_em_pos_counter_tablet": "Tablet de balcão",
   "emk_em_pos_customer_display": "Ecrã do cliente",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "fff21d02ad6b55ebe825e88d2bb45cb03365d8e465ef8a455ad995d3c45a7da7",
+ "source_sha256": "f1d7d9f52053e064c9d9530012cccb30016ef1b7abfcff1c75966e9c8d7b39aa",
  "texts": {
   "account_menu": "アカウント",
   "action_add": "最初の 1 件を追加",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "来訪者受付",
   "emk_em_attend_visitor_kiosk": "来訪者キオスク",
   "emk_em_essential_agent_counter": "代理店カウンター",
+  "emk_em_motion_driver_phone": "ドライバーアプリ",
   "emk_em_pay_till": "レジでの支払い",
   "emk_em_pos_counter_tablet": "カウンタータブレット",
   "emk_em_pos_customer_display": "お客様用画面",
