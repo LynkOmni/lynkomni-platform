@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-1JSsYSQUEwcAObZ4LnFJbYs9i0/7BNUXTdL9jHgZGs8=' 'sha256-yeTj6pmcH/NboefKF7xfBcBy22yF7QAnqtLpIF8LTEE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-1JSsYSQUEwcAObZ4LnFJbYs9i0/7BNUXTdL9jHgZGs8=' 'sha256-fhM6idKvreAiIbzdib9X8fqpv0yY4gMh9hlXbo8pt2s='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -33133,7 +33133,7 @@ class AgreeView {
             K.saveClause("c1", this.t("ct_s_scope"), this.t("ct_s_scope_text"));
             K.saveClause("c2", this.t("ct_hint_clause_title"), this.t("ct_hint_clause_text"));
             K.saveClause("c3", this.t("ct_s_law"), this.t("ct_s_law_text"));
-            K.draft({ kind: "master", title: this.t("ct_hint_title"), account: this.t("crl_hint_company"), clauses: ["c1", "c2"], terms: { start: `${y}-01-01`, end: `${y}-12-31`, value: 120_000_000, currency: "USD", renewal: "auto", notice_days: 60, term_months: 12 } }, "u-owner");
+            K.draft({ kind: "master", title: this.t("ct_hint_title"), account: this.t("crl_hint_company"), clauses: ["c1", "c2"], terms: { start: `${y}-01-01`, end: `${y}-12-31`, value: 120_000_000, currency: this.c.currency(), renewal: "auto", notice_days: 60, term_months: 12 } }, "u-owner");
         }
         const A = this.Ag, ids = this.K.clauses.map((x) => x.id);
         A.setPlaybook({ required: { master: ids.slice(0, 3), amendment: [] }, max_term_months: 24, min_notice_days: 90 }, "u-owner");
@@ -56024,7 +56024,7 @@ class WorkView {
         this.wf = new WorkforceView({ t: c.t, money: c.money, icon: c.icon, today: c.today, currency: () => businessCurrency(c.books?.()?.gl.entity.currency, c.country?.()) });
         this.pay = new PayView({ t: c.t, money: c.money, icon: c.icon, today: c.today, wf: this.wf, ...(c.books ? { books: c.books } : {}) });
         this.port = new PortView({ t: c.t, money: c.money, icon: c.icon, today: c.today, ...(c.invoicer ? { invoicer: c.invoicer } : {}) });
-        this.agree = new AgreeView({ t: c.t, icon: c.icon, today: c.today, ...(c.contractBook ? { book: c.contractBook } : {}) });
+        this.agree = new AgreeView({ t: c.t, icon: c.icon, today: c.today, currency: () => businessCurrency(c.books?.()?.gl.entity.currency, c.country?.()), ...(c.contractBook ? { book: c.contractBook } : {}) });
     }
     t = (k, v) => this.c.t(k, v);
     sample() { return `<p class="of-sample">${this.c.icon("ui-info")}<span>${wkEsc(this.t("wk_sample_note"))}</span></p>`; }

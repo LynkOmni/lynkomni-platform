@@ -106,7 +106,7 @@ export class WorkView {
     this.wf = new WorkforceView({ t: c.t, money: c.money, icon: c.icon, today: c.today, currency: () => businessCurrency(c.books?.()?.gl.entity.currency, c.country?.()) });
     this.pay = new PayView({ t: c.t, money: c.money, icon: c.icon, today: c.today, wf: this.wf, ...(c.books ? { books: c.books } : {}) });
     this.port = new PortView({ t: c.t, money: c.money, icon: c.icon, today: c.today, ...(c.invoicer ? { invoicer: c.invoicer } : {}) });
-    this.agree = new AgreeView({ t: c.t, icon: c.icon, today: c.today, ...(c.contractBook ? { book: c.contractBook } : {}) });
+    this.agree = new AgreeView({ t: c.t, icon: c.icon, today: c.today, currency: () => businessCurrency(c.books?.()?.gl.entity.currency, c.country?.()), ...(c.contractBook ? { book: c.contractBook } : {}) });
   }
 
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
