@@ -323,6 +323,14 @@ class AccountLayout(DarkPass, unittest.TestCase):
                 found[name] = p
         for st in ["signin"] + self.PAGES:
             pg.click(f'#stateButtons button[data-state="{st}"]'); check(st)
+        # section 7 row 74.9: a person's Chats inbox (ts/src/personchats.ts on the shared chat part)
+        pg.click('#stateButtons button[data-state="messages"]'); pg.click('[data-act="pc:open:copy"]'); check("chat first contact")
+        pg.click('[data-act="pc:report"]'); check("chat report why"); pg.click('[data-act="pc:reason:pretending"]'); check("chat reported")
+        pg.click('[data-act="pc:back"]'); check("chats with a blocked business")
+        pg.click('[data-act="pc:open:kitchen"]'); pg.fill("#chIn", "4111 1111 1111 1111"); pg.click('[data-act="pc:send"]'); check("chat card number warning")
+        pg.click('[data-act="pc:sendmasked"]'); pg.click('[data-act="pc:stop"]'); pg.click('[data-act="pc:mute:hour"]'); check("chat sent hidden")
+        pg.click('.ch-more >> nth=0'); check("chat message details"); pg.click('[data-act="pc:closedetails"]')
+        pg.click('[data-act="pc:back"]'); pg.click('[data-act="pc:open:support"]'); check("chat with LynkSupport")
         # section 4C points 3 and 5: the shared sign-up, sign-in and Can't sign in? part (ts/src/waysview.ts)
         # OUTSIDE SIGN-IN UPDATE 101: the start choice, the provider's page (sample), Check your details
         pg.click('#stateButtons button[data-state="signup"]'); check("signup start")

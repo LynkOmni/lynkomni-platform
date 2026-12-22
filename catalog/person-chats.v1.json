@@ -1,0 +1,25 @@
+{
+ "version": 1,
+ "agreed": "Owner, 19 November 2026: CHAT UPDATE, master blueprint section 74 (a person's one inbox with LynkSupport pinned; mute a business, stop its messages in one tap, block and report it, reports to the safety desk; the first-contact notice; the verified business mark and a warning for names that look like another business); built in section 7, row 74.9. The conversation rules themselves stay in catalog/chat.v1.json.",
+ "rules": [
+  "One list for a person: LynkSupport pinned first, then every business newest first. A blocked business is listed apart and can be unblocked at any time.",
+  "LynkSupport can be muted like any conversation; it is never stopped, blocked or reported here.",
+  "Stop ends that business's optional messages (offers and news) until the person opts in again. Block also keeps its chat messages from reaching the person. Messages that are part of an order the person placed, and security and safety messages, always arrive.",
+  "The business is never told it was muted, stopped, blocked or reported, or by whom. Its message stays at sent, because it did not reach the other side.",
+  "A report carries a reason from the list, never the person's words, and goes to the security desk (scams and pretending) or the safety desk (the rest).",
+  "Verified is shown, with the word, only when the licensed partner's identity check confirmed the business. Nothing on a device can make a business verified.",
+  "A business that is not verified, whose name or username looks at a glance like a verified business's (the username skeleton), carries a warning naming that business.",
+  "The first-contact notice shows when the business wrote first, the person has not answered and has never ordered from it."
+ ],
+ "pinned": "support",
+ "kinds": ["chat", "optional", "transactional", "safety"],
+ "controls": {
+  "mute": { "support": true, "holds": [] },
+  "stop": { "support": false, "holds": ["optional"] },
+  "block": { "support": false, "holds": ["optional", "chat"] },
+  "report": { "support": false, "holds": [] }
+ },
+ "report_reasons": { "spam": "safety", "scam": "security", "pretending": "security", "abuse": "safety", "other": "safety" },
+ "report_blocks": true,
+ "name_max": 80
+}

@@ -51,6 +51,11 @@ import { watchNames, namePair, nameEntries, namesChoice, namesAct, namesSheet, n
 import { NAME_INFO_KEYS } from "../../../ts/src/nameinfo.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
+import { CHAT } from "../../../ts/src/chat.generated.js";
+import { chatDigest, prepareSend, threadHtml } from "../../../ts/src/chatview.js";
+import type { ChatLook, ChatMsg } from "../../../ts/src/chatview.js";
+import { pcControlsHtml, pcDesk, pcFirstContact, pcHeadHtml, pcInboxHtml, pcLookAlike, pcMay } from "../../../ts/src/personchats.js";
+import type { PcLook } from "../../../ts/src/personchats.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 const HEADER_ROOM = { computer: 160, tablet: 160, phone: 160 } as const;   // px the shell header gives its brand place at each size; web-header shows the logo from 96 px (brand/surfaces.v1.json), so every size has room for it
 
@@ -115,6 +120,7 @@ const S = {
   coolOffUntil: 0, locked: false, advanced: false, secondWay: true, held: "" as "" | "locked" | "cool_off",
   contactChange: null as null | { until: number }, signupWay: "phone" as "phone" | "email",
   nset: { off: [] as string[], muted: [] as string[], paused: false, dnd: false, summary: false, lock: "neutral" as "neutral" | "full" | "none", deputy: null as null | number, tested: false, health: false, reminders: [] as { id: string; at: number }[] },
+  pcThread: "", pcDraft: "", pcWarn: [] as string[], pcDetails: "", pcReport: false,
   lines: [] as Line[], sent: [] as Sent[], bellFilter: "all", lastOpened: 0, whyNid: "",
   history: [] as { id: string; action: string; ran: boolean; why: string; at: number; undone: boolean; was?: string }[], pendingAssist: null as null | string, assistFresh: false, ask: "",
 };
@@ -360,6 +366,89 @@ const statePic = (kind: StateKind): Pic | null => {
   const p = DATA.statePictures[id]?.[S.mode === "sunlight" ? "light" : S.theme];
   return p ? { svg: S.mode === "sunlight" ? (p.contrast ?? p.svg) : p.svg, alt: p.alt } : null;
 };
+// ---- Chats (CHAT UPDATE 74; section 7 row 74.9): a person's one inbox with businesses and LynkSupport, on the shared chat part ----
+/** A sample conversation. Its business words are the business's own; a text that is a word name is translated when drawn. */
+interface PcThread { id: string; business: string; name: string; verified?: boolean; support?: boolean; startedBy: "me" | "business"; orders: number; unread: number; msgs: ChatMsg[] }
+const PC_AGO = (minutes: number): number => Date.now() - minutes * 60_000;
+const pcSample = (id: string, out: boolean, author: string, text: string, minutes: number): ChatMsg => { const at = PC_AGO(minutes);
+  return { id, out, author, text, at, state: out ? "confirmed" : "accepted", times: out ? { written: at, sent: at, accepted: at, confirmed: at + 60_000 } : { written: at, accepted: at } }; };
+/** In the inbox a time today shows as a time and an older one as its day, so a row stays short. */
+const pcShort = (at: number): string => { try { return dtf(Date.now() - at < 20 * 3600_000 ? "pc_time" : "pc_day", Date.now() - at < 20 * 3600_000 ? { timeStyle: "short" } : { dateStyle: "medium" }).format(at); } catch { return whenOf(at / 1000); } };
+const PC = {
+  threads: [
+    { id: "support", business: "lynksupport", name: "LynkSupport", support: true, startedBy: "me", orders: 0, unread: 0, msgs: [pcSample("s1", true, "customer", "ch_c_order", 4320), pcSample("s2", false, "assistant", "ch_assist_order", 4319)] },
+    { id: "kitchen", business: "mamas.kitchen", name: "Mama's Kitchen", verified: true, startedBy: "me", orders: 2, unread: 1, msgs: [pcSample("k1", true, "customer", "ch_hint_message", 95), pcSample("k2", false, "business", "ch_sample_reply", 90)] },
+    { id: "copy", business: "mamas_kitchen", name: "Mamas Kitchen", startedBy: "business", orders: 0, unread: 1, msgs: [pcSample("c1", false, "business", "pc_sample_open", 30)] },
+  ] as PcThread[],
+  muted: {} as Record<string, string | null>, stopped: new Set<string>(), blocked: new Set<string>(), reported: new Set<string>(), seq: 0,
+};
+const pcText = (x: string): string => (/^(ch|pc)_[a-z_]+$/.test(x) ? t(x) : x);
+const pcOnline = (): boolean => S.link !== "offline";
+const pcChip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
+const pcLook = (): PcLook => ({ t, icon: (id, cls) => icon(id, cls), chip: pcChip, clock: (at) => whenOf(at / 1000), esc, btn: { primary: "primary", secondary: "secondary" }, online: pcOnline(),
+  card: (kind) => `<span class="pc-card">${icon(kind === "photo" ? "ui-doc" : "ui-mic")}<span>${esc(t(`pc_card_${kind}`))}</span></span>`,
+  reducedMotion: S.mode === "lite" || matchMedia("(prefers-reduced-motion: reduce)").matches });
+const pcOpen = (): PcThread | undefined => PC.threads.find((x) => x.id === S.pcThread);
+/** Online, a queued message leaves the device (sent); the cloud alone then says it reached the other side (accepted). */
+function pcDeliver(m: ChatMsg): void {
+  if (!pcOnline() || m.state !== "queued") return;
+  m.state = "sent"; (m.times ??= {}).sent = Date.now();
+  setTimeout(() => { if (m.state !== "sent") return; m.state = "accepted"; m.times!.accepted = Date.now(); record("MessageStateChanged", "server", { message_id: m.id, state: "accepted" }); if (S.screen === "messages") draw(); }, 700);
+}
+/** Sends what was typed: card numbers and codes are hidden on the device first (a warning before sending), and only the
+ *  message's fingerprint goes into the record. Offline it waits as queued and sends by itself. */
+function pcSend(card?: { kind: string; label: string }, confirmed = false): void {
+  const th = pcOpen(); if (!th || (!th.support && PC.blocked.has(th.business))) return;
+  let text = "", found: string[] = [];
+  if (!card) { const r = prepareSend(CHAT, t, S.pcDraft); text = r.text; found = r.found; if (!text) return; if (found.length && !confirmed) { S.pcWarn = found; draw(); return; } }
+  const now = Date.now(), m: ChatMsg = { id: `p${++PC.seq}`, author: "customer", out: true, text, at: now, state: "queued", card, times: { written: now } };
+  th.msgs.push(m); if (!card) S.pcDraft = ""; S.pcWarn = [];
+  record("MessagePosted", "device", { message_id: m.id, conversation_id: th.id, author: "customer", body: card ? card.kind : "text", masked: found.length > 0, content_sha256: chatDigest(text || `${card?.kind ?? ""}:${m.id}`) });
+  pcDeliver(m); draw();
+}
+function pcAct(rest: string): void {
+  const [k = "", id = ""] = rest.split(/:(.*)/s), th = pcOpen();
+  if (k === "open") { const x = PC.threads.find((y) => y.id === id); if (x) { S.pcThread = x.id; x.unread = 0; S.pcDraft = ""; S.pcWarn = []; S.pcDetails = ""; S.pcReport = false; } draw(); return; }
+  if (k === "back") { S.pcThread = ""; draw(); return; }
+  if (k === "unblock") { if (pcOnline() && PC.blocked.delete(id)) record("BusinessUnblocked", "server", { business: id }); draw(); return; }
+  if (!th) return;
+  const m = th.msgs.find((x) => x.id === id), change = pcOnline();   // stop, block and report are asked of the cloud: online only
+  switch (k) {
+    case "send": pcSend(); return;
+    case "sendmasked": pcSend(undefined, true); return;
+    case "edit": S.pcWarn = []; draw(); document.getElementById("chIn")?.focus(); return;
+    case "details": S.pcDetails = id; draw(); return;
+    case "closedetails": S.pcDetails = ""; draw(); return;
+    case "retry": if (m) { m.state = "queued"; pcDeliver(m); draw(); } return;
+    case "attach": pcSend({ kind: "photo", label: "" }); return;
+    case "record": pcSend({ kind: "voice_note", label: "" }); return;
+    case "mute": PC.muted[th.id] = id; draw(); return;
+    case "unmute": PC.muted[th.id] = null; draw(); return;
+    case "stop": if (change && pcMay("stop", !!th.support)) { if (!PC.stopped.delete(th.business)) PC.stopped.add(th.business); record("ConsentChanged", "server", { business: th.business, optional: !PC.stopped.has(th.business) }); } draw(); return;
+    case "block": if (change && pcMay("block", !!th.support)) { const on = !PC.blocked.delete(th.business); if (on) PC.blocked.add(th.business); record(on ? "BusinessBlocked" : "BusinessUnblocked", "server", { business: th.business }); } draw(); return;
+    case "report": S.pcReport = !S.pcReport; draw(); return;
+    case "reason": { const desk = pcDesk(id); if (!change || !desk || !pcMay("report", !!th.support)) { draw(); return; }
+      PC.reported.add(th.business); PC.blocked.add(th.business); S.pcReport = false; record("BusinessReported", "server", { business: th.business, reason: id, desk }); draw(); return; }
+  }
+}
+/** The Chats part of Messages: the one inbox, or one conversation with who it is, the warnings and the person's choices. */
+function pcPage(): string {
+  const look = pcLook(), th = pcOpen();
+  if (!th) {
+    const rows = PC.threads.map((x) => { const last = x.msgs[x.msgs.length - 1]; return { id: x.id, business: x.business, name: x.name, support: x.support, verified: x.verified, last: last ? last.card ? t(`pc_card_${last.card.kind}`) : pcText(last.text) : "", at: last?.at ?? null, unread: x.unread, muted: !!PC.muted[x.id] }; });
+    return `<section class="card pc" aria-labelledby="pc-h"><h2 id="pc-h">${esc(t("pc_chats"))}</h2>${pcInboxHtml(CHAT, rows, [...PC.blocked], { ...look, clock: pcShort }, t("pc_pinned"))}</section>`;
+  }
+  for (const m of th.msgs) if (m.out && m.state === "queued") pcDeliver(m);
+  const known = PC.threads.filter((x) => x.verified).map((x) => ({ username: x.business, name: x.name, verified: true }));
+  const me = { username: th.business, name: th.name, verified: th.verified }, like = th.support ? null : pcLookAlike(me, known);
+  const blocked = !th.support && PC.blocked.has(th.business);
+  const head = pcHeadHtml(me, look, { lookAlike: like ? known.find((x) => x.username === like) ?? null : null, firstContact: !th.support && pcFirstContact(th.startedBy, th.msgs.filter((m) => m.out).length, th.orders) });
+  const talk = blocked ? "" : threadHtml(CHAT, look, { id: th.id, kind: th.support ? "support" : "customer_business", title: th.name, side: "internal", msgs: th.msgs.map((m) => ({ ...m, text: pcText(m.text) })),
+    online: pcOnline(), queued: th.msgs.filter((m) => m.out && m.state === "queued").length, reader: th.support ? "support" : "business", draft: S.pcDraft, draftHint: t("ch_hint_message"),
+    warning: S.pcWarn, muted: PC.muted[th.id], details: S.pcDetails, act: "pc" });
+  const controls = pcControlsHtml(CHAT, { muted: PC.muted[th.id] ?? null, stopped: PC.stopped.has(th.business), blocked, reportOpen: S.pcReport, reported: PC.reported.has(th.business) }, look, !!th.support);
+  return `<section class="card pc pc-thread" aria-label="${esc(th.name)}"><button type="button" class="linkbtn pc-back" data-act="pc:back">${icon("ui-chevron-right", "ic pc-bk")}<span>${esc(t("pc_all"))}</span></button>${head}${talk}</section><div class="card pc">${controls}</div>`;
+}
 const pageTitle = (page: Page): string => `<div class="pagetitle"><h1>${esc(t(`page_${page}`))}</h1>${connectionChip(sync(), t, icon)}</div>`;
 const rows = (items: string[]): string => `<ul class="rows">${items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
 const kv = (k: string, v: string, action = ""): string => `<span class="k">${k}</span><span class="v">${v}</span>${action}`;
@@ -430,7 +519,7 @@ function page(): string {
       <div class="card"><h2>${esc(t("close_account"))}</h2><p class="muted">${esc(t("close_hint"))}</p>${S.closing ? `${wait(t("close_requested", { when: dateOf(S.closing) }))}<div class="actions"><button class="primary" data-act="close:cancel">${esc(t("keep_account"))}</button></div>` : `<div class="actions"><button class="secondary" data-act="stepup:close">${esc(t("close_account"))}</button></div>`}</div></div>`;
     case "permissions": pmLoad(); return `<div class="card wide">${permissionsPageHtml(t, PM_STATES)}</div>`;   // PERMISSIONS UPDATE: what this browser lets LynkOmni use
     case "notifications": return notificationSettings();
-    case "messages": return `${pageTitle("messages")}<div class="card">${messagesList([...S.sent].sort((x, y) => y.at - x.at).map((m) => ({ ...m, title: t(m.title) })), t, icon, (ms) => whenOf(ms / 1000))}</div>`;
+    case "messages": return `${pageTitle("messages")}${pcPage()}${S.pcThread ? "" : `<div class="card">${messagesList([...S.sent].sort((x, y) => y.at - x.at).map((m) => ({ ...m, title: t(m.title) })), t, icon, (ms) => whenOf(ms / 1000))}</div>`}`;
     case "assist": return assistPage();
     case "support": {
       const desk = (side: "internal" | "external") => t(side === "external" ? "support_seller" : "support_workspace");
@@ -667,7 +756,8 @@ function act(a: string): void {
       return;
     }
     case "nav": { if (v === "more") { S.overlay = S.overlay === "pages" ? null : "pages"; draw(); return; } S.screen = pick(SCREENS, v, S.screen); S.overlay = null; draw(); return; }
-    case "go": S.screen = pick(SCREENS, v, S.screen); S.overlay = null; if (v === "recover") S.recover = { otherDevice: null, hasCode: null, started: null }; draw(); return;
+    case "pc": pcAct(v); return;
+    case "go": S.screen = pick(SCREENS, v, S.screen); S.overlay = null; S.pcThread = ""; if (v === "recover") S.recover = { otherDevice: null, hasCode: null, started: null }; draw(); return;
     case "place": { const p = v.replace(/^page-/, ""); if (v.startsWith("page-")) S.screen = pick(SCREENS, p, S.screen); S.overlay = null; draw(); return; }
     case "lang": S.lang = pick(Object.keys(PACKS), v, S.lang); $<HTMLSelectElement>("#cLang").value = S.lang; S.overlay = null; draw(); return;
     case "view": S.override = v === "auto" ? null : (VIEWS as readonly string[]).includes(v) ? v : null; S.overlay = null; draw(); record("InterfaceChosen", "device", { interface: S.choice?.interface, rule: S.choice?.rule }); return;
@@ -895,6 +985,7 @@ function init(): void {
     if (el.dataset["filter"] === "regions") { const list = $("#regionList"); if (list) filterRegions(list, el.value); return; }
     if (el.id === "cmdIn") { S.query = plain(el.value); const list = $("#cmdList"); const index = overlay(); const m = /<ul id="cmdList"[^>]*>([\s\S]*?)<\/ul>/.exec(index); if (list && m) list.innerHTML = m[1]!; }
     if (el.dataset["in"]?.startsWith("wy:")) { waysInput(WY, el.dataset["in"], el.value, el.checked); if (el.type === "checkbox") draw(); else waysTyped(document, WY, el.dataset["in"], t); return; }
+    if (el.dataset["in"] === "chat") { S.pcDraft = el.value; return; }
     if (el.dataset["in"]?.startsWith("pt:f:")) { S.ptF[el.dataset["in"].slice(5)] = el.value; return; }
     if (el.dataset["in"]?.startsWith("su:f:")) { S.suF[el.dataset["in"].slice(5)] = el.value; return; }
     if (el.id === "usernameIn") { act(`username:${el.value}`); const inp = $<HTMLInputElement>("#usernameIn"); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
@@ -902,6 +993,7 @@ function init(): void {
   $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["act"]?.startsWith("toggle:")) act(el.dataset["act"]); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && !(e.target as HTMLElement).matches("input,select,textarea")) { e.preventDefault(); act("shell:search"); }
+    if (e.key === "Enter" && (e.target as HTMLElement).dataset?.["in"] === "chat") { e.preventDefault(); S.pcDraft = (e.target as HTMLInputElement).value; pcSend(); return; }
     if (e.key === "Escape" && S.overlay) { S.overlay = null; draw(); return; }
     const group = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>(".shell-nav, .lgrid, .choices");
     if (group) arrowNav(e, group, $("#display").dir === "rtl");                   // keyboard, remote and switch access move inside a group
@@ -923,14 +1015,14 @@ function init(): void {
 /** Back and Forward (NAVIGATION UPDATE 102): every page has its address (screenPath), the shared history part watches after
  *  each draw, and the browser bar's Back, Forward and Reload, Alt with the arrows and the mouse's buttons work. An open panel
  *  closes on Back first on a phone; a finished sign-in or sign-up leaves history, and signing out clears it. */
-const PLACE_KEYS = ["screen"] as const;
+const PLACE_KEYS = ["screen", "pcThread"] as const;
 type Place = { [K in (typeof PLACE_KEYS)[number]]: (typeof S)[K] };
 let TRAIL: ScreenTrail<Place> | null = null;
 let BAR: (() => void) | null = null;
 const FLOWS: Record<string, string> = { "/sign-in": "sign_in", "/sign-up": "sign_up", "/recover": "recovery" };
 function startTrail(): void {
   TRAIL = new ScreenTrail<Place>(HISTORY_RULES, {
-    address: () => screenPath(),
+    address: () => (S.screen === "messages" && S.pcThread ? `${screenPath()}?step=chat` : screenPath()),
     snapshot: () => Object.fromEntries(PLACE_KEYS.map((k) => [k, S[k]])) as Place,
     restore: (c) => { Object.assign(S, c); S.overlay = null; draw(); },
     view: () => ({ scroll: document.getElementById("main")?.scrollTop ?? 0 }),
