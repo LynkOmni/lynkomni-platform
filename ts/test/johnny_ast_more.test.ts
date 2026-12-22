@@ -88,7 +88,7 @@ test("AST-07: the prompt leaves without email addresses, phone numbers or card n
   //   three removed: the email, the 16-digit card run, then the phone.
   const pr = agPrompt(req);
   assert.equal(pr.removed, 3);
-  assert.ok(!pr.text.includes("example.com") && !pr.text.includes("4111") && !pr.text.includes("780"));
+  assert.ok(!/buyer@/.test(pr.text) && !pr.text.includes("4111") && !pr.text.includes("780"));
   let seen = "";
   const spy: AgPlanner = { name: "spy", retention: "zero", plan: (prompt, tools) => { seen = prompt; return agSandboxPlanner.plan(prompt, tools); } };
   const run = ag.start("johnny", id, req, DAY).id!;
