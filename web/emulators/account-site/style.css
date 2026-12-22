@@ -107,3 +107,8 @@ button, input, select { font: inherit; color: inherit; }
 /* MASTER UPDATE section 2: the notification grid wraps its channel switches; the "always on" note sits under its area */
 .rows .k .sub { display: block; font-weight: 400; font-size: var(--text-14); color: var(--text-secondary); }
 .wrapline { display: flex; flex-wrap: wrap; gap: 0 16px; justify-content: flex-end; min-inline-size: 0; }
+
+/* the leave question (ts/src/history.ts LeaveGuard) sits in the display, outside the shell: its buttons take the shell's look */
+.hi-row button { padding: 0 18px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font-weight: 600; cursor: pointer; }
+.hi-row button.primary { border-color: transparent; background: var(--brand-primary); color: var(--on-brand); }
+.hi-row button.link { border-color: transparent; background: transparent; color: var(--brand-ink); }

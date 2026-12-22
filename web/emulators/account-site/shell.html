@@ -11,7 +11,7 @@
 <body>
 <header class="pagehead">
   <h1>LynkOmni Account <span class="draft">Draft design</span></h1>
-  <p>Interactive emulator of one identity for every LynkOmni place (build section 2): sign-up online in ten steps with email and phone both confirmed, sign-in with your own ways strongest first, the Can't sign in? hub with every way back in, backup codes, authenticator apps, security keys, QR sign-in, recovery contacts, the anti-phishing word, the Security Center, businesses and the accountant's client switcher, wallet, plans, privacy, standing payments and Start a business. MASTER UPDATE section 2: the security check-up, two ways in, Lock everything, advanced protection, the cool-off after a new device, the slow contact change, staff views, the agreed terms, notification settings, the bell, Messages, breadcrumbs, LynkAssist with its history, and cards by group. Sample data, sandbox partners, test money only. Not reviewed by a designer yet.</p>
+  <p>Interactive emulator of one identity for every LynkOmni place (build section 2): sign-up online in ten steps with email and phone both confirmed, sign-in with your own ways strongest first, the Can't sign in? hub with every way back in, backup codes, authenticator apps, security keys, QR sign-in, recovery contacts, the anti-phishing word, the Security Center, businesses and the accountant's client switcher, wallet, plans, privacy, standing payments and Start a business. MASTER UPDATE section 2: the security check-up, two ways in, Lock everything, advanced protection, the cool-off after a new device, the slow contact change, staff views, the agreed terms, notification settings, the bell, Messages, breadcrumbs, LynkAssist with its history, and cards by group. INTERFACE UPDATE (section 7): the personal account frame with Home, Track, Scan, Chats and Me, the one Scan and the pay focus frame. Sample data, sandbox partners, test money only. Not reviewed by a designer yet.</p>
 </header>
 <main class="stage">
   <section class="rig" id="rig" aria-label="Browser window" data-width="1280">
@@ -34,6 +34,7 @@
     <label class="row"><span>Connection</span> <select id="cLink"><option value="good">Good</option><option value="weak">Weak</option><option value="offline">Offline</option></select></label>
     <label class="row"><span>Country</span> <select id="cCountry" data-own-from="country" data-own-word="mo_your_country"></select></label>
     <label><input type="checkbox" id="cReal"> <span>A country where partners are not signed yet<br><span class="help">Start a business and standing payments say "Coming to your country soon." until their licensed partner is signed there.</span></span></label>
+    <label><input type="checkbox" id="cPayNo"> <span>The payment provider refuses the next payment</span></label>
     <label><input type="checkbox" id="cFirst"> <span>First open on this device (nothing saved yet)</span></label>
     <label><input type="checkbox" id="cDark"> <span>Dark theme</span></label>
     <label class="row"><span>Mode</span> <select id="cMode"><option value="">Normal</option><option value="lite">Lite (no pictures, system fonts)</option><option value="sunlight">Sunlight (high contrast)</option></select></label>
