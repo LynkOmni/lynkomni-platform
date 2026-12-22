@@ -160,6 +160,12 @@
    "root": "#screen",
    "file_kb": 1200,
    "file_kb_reason": "New in build section 6 (lane M2): the public status page with the shared menu sorter, names with their plain words, the message part and its 83 words in all 51 languages; a real page downloads one language at a time."
+  },
+  "motion-driver-phone": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "Set on 22 December 2026 (build section 7B, lane M4): the LynkMotion driver phone is a staff phone like the rider phone and carries the same shared parts and words in all 51 language packs, plus the fleet and dispatch engines; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   }
  }
 }

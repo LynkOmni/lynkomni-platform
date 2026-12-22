@@ -7,13 +7,13 @@ import { MOTION } from "./motion.generated.js";
 import { locDistanceM, locTrips } from "./location.js";
 import type { LocKept, LocKind, LocPlace, LocTrip } from "./location.js";
 
-const MO = MOTION;
-export type MoPurpose = (typeof MO.trips.purposes)[number];
-export type MoDocKind = (typeof MO.documents.kinds)[number];
-export type MoCheckItem = (typeof MO.checks.items)[number];
-export type MoFault = (typeof MO.checks.faults)[number];
-export type MoCostKind = (typeof MO.costs.kinds)[number];
-export type MoEnergy = keyof typeof MO.fuel.energies;
+const MOT = MOTION;
+export type MoPurpose = (typeof MOT.trips.purposes)[number];
+export type MoDocKind = (typeof MOT.documents.kinds)[number];
+export type MoCheckItem = (typeof MOT.checks.items)[number];
+export type MoFault = (typeof MOT.checks.faults)[number];
+export type MoCostKind = (typeof MOT.costs.kinds)[number];
+export type MoEnergy = keyof typeof MOT.fuel.energies;
 export interface MoRes { ok: boolean; why?: string; id?: string }
 export interface MoPerson { id: string; role: string }
 export interface MoUnit { id: string; name: string; kind: LocKind; energy: MoEnergy; tank: number; reading_m: number; reading_t: number; by: string }
@@ -48,7 +48,7 @@ export class LiveMotion {
   constructor(public people: readonly MoPerson[], public now: () => number) {}
 
   private id(p: string): string { return `${p}${++this.n}`; }
-  private may(who: string, what: keyof typeof MO.roles): boolean { const r = this.people.find((p) => p.id === who)?.role; return !!r && (MO.roles[what] as readonly string[]).includes(r); }
+  private may(who: string, what: keyof typeof MOT.roles): boolean { const r = this.people.find((p) => p.id === who)?.role; return !!r && (MOT.roles[what] as readonly string[]).includes(r); }
   unit(id: string): MoUnit | undefined { return this.units.find((u) => u.id === id); }
 
   // ---- units and who has them
@@ -151,7 +151,7 @@ export class LiveMotion {
     if (!t) return moNo("no_trip");
     if (t.claimed) return moNo("claimed");
     if (by !== t.driver && !this.may(by, "manage")) return moNo("not_allowed");
-    if (!(MO.trips.purposes as readonly string[]).includes(purpose)) return moNo("purpose");
+    if (!(MOT.trips.purposes as readonly string[]).includes(purpose)) return moNo("purpose");
     t.purpose = purpose;
     return { ok: true };
   }
@@ -202,7 +202,7 @@ export class LiveMotion {
 
   /** Every service with what is left of it, the most pressing first. */
   due(unit?: string): MoDue[] {
-    const S = MO.service, today = moDayNo(moDay(this.now()));
+    const S = MOT.service, today = moDayNo(moDay(this.now()));
     const rank = { due: 0, soon: 1, ok: 2 };
     return this.plans.filter((p) => !unit || p.unit === unit).map((p): MoDue => {
       const left_m = p.metres === null ? null : p.last_m + p.metres - this.odometer(p.unit);
@@ -239,7 +239,7 @@ export class LiveMotion {
     const today = moDayNo(moDay(this.now())), out: { doc: string; of: string; kind: MoDocKind; left_days: number }[] = [];
     for (const d of this.docs) {
       if (this.docs.some((n) => n !== d && n.of === d.of && n.kind === d.kind && n.ends > d.ends)) continue;
-      const left = moDayNo(d.ends) - today, reached = MO.documents.remind_days.filter((r) => left <= r);
+      const left = moDayNo(d.ends) - today, reached = MOT.documents.remind_days.filter((r) => left <= r);
       if (left < 0 || !reached.length || reached.every((r) => d.told.includes(r))) continue;
       d.told = [...reached];
       out.push({ doc: d.id, of: d.of, kind: d.kind, left_days: left });
@@ -279,7 +279,7 @@ export class LiveMotion {
   // ---- fuel, charging and costs
   /** A fill or a charge. An odd one is kept and marked Please check, with why; it is never refused and never an accusation. */
   addFill(x: { unit: string; amount: number; cost: number; currency: string; full: boolean; by: string; ref?: string; place?: LocPlace; unit_place?: LocPlace }): MoRes & { check?: MoFill["check"]; per_100km?: number | null } {
-    const u = this.unit(x.unit), F = MO.fuel;
+    const u = this.unit(x.unit), F = MOT.fuel;
     if (!u) return moNo("no_unit");
     if (!this.may(x.by, "record")) return moNo("not_allowed");
     if (!wholeUp(x.amount) || x.amount === 0 || !wholeUp(x.cost)) return moNo("not_whole");

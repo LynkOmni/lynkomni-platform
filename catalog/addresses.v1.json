@@ -499,7 +499,13 @@
   "/external/gate",
   "/essential",
   "/developers",
-  "/external/developers"
+  "/external/developers",
+  "/motion/jobs",
+  "/motion/checks",
+  "/motion/checks/new",
+  "/external/motion/jobs",
+  "/external/motion/checks",
+  "/external/motion/checks/new"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -726,7 +732,10 @@
    "/business/settings/message-wording",
    "/cctv",
    "/gate",
-   "/developers"
+   "/developers",
+   "/motion/jobs",
+   "/motion/checks",
+   "/motion/checks/new"
   ],
   "storefront_only": [
    "/external/academy/listings",
