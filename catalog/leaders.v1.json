@@ -1383,72 +1383,620 @@
    "name": "LynkMotion",
    "kind": "product",
    "home_section": "7B",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Geotab (ranked first in ABI Research's commercial telematics ranking of February 2025 for the fourth time in a row, with 4.6 million connected vehicles; first for growth in Frost & Sullivan's 2026 Frost Radar for North America), with Samsara compared",
+   "sources": [
+    "https://www.geotab.com/press-release/-top-abi-ranking/",
+    "https://www.abiresearch.com/blogs/2023/04/06/top-fleet-telematics-companies/?hsLang=en",
+    "https://www.geotab.com/press-release/frost-sullivan-geotab-visionary-leader/",
+    "https://www.geotab.com/blog/best-telematics-companies/"
+   ],
+   "gaps": [
+    {
+     "id": "safe_sharing",
+     "leader": "Tracking of the fleet's vehicles and drivers",
+     "lynkomni": "A person shares a trip only by their own consent, for a set time, always shown to them, with a check-in deadline the cloud watches",
+     "built": true,
+     "where": "identity/arrive_safe.py"
+    },
+    {
+     "id": "any_tracker",
+     "leader": "Connects through its own device, the vehicle maker's data or approved outside hardware; data from more than 9,000 makes and models made alike",
+     "lynkomni": "Not yet in full: driver kinds for trackers exist; any phone as the tracker, outside trackers and the maker's own data through one adapter",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "live_map_trips",
+     "leader": "GPS tracking, trips and driver activity on one map",
+     "lynkomni": "Not yet: live map, trips, stops, idling and playback for every kind of unit",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "offline_first",
+     "leader": "A connected platform",
+     "lynkomni": "Not yet: the unit keeps recording without a network and its late positions join the same trip",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "maintenance",
+     "leader": "Engine faults, vehicle health and maintenance",
+     "lynkomni": "Not yet: service due by distance, hours and date, faults and documents with reminders",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "fuel_and_costs",
+     "leader": "Fuel reports",
+     "lynkomni": "Not yet: fuel, tolls and costs for each unit, posted to LynkAcc once",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "safety_coaching",
+     "leader": "Driver safety and AI-based video coaching",
+     "lynkomni": "Not yet: coaching scores the driver sees first, never an accusation; dashcam video joins with LynkCCTV",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "dashcam_video",
+     "leader": "Video telematics",
+     "lynkomni": "Not yet: dashcams through LynkCCTV",
+     "built": false,
+     "build_in": "9"
+    },
+    {
+     "id": "routing_restrictions",
+     "leader": "Routing that avoids restrictions for the vehicle",
+     "lynkomni": "Not yet: many stops, time windows, size and weight, driver hours, tolls and zones",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "ask_the_fleet",
+     "leader": "A generative AI assistant answers questions about the fleet",
+     "lynkomni": "Not yet: LynkAssist answers from the fleet's own records with links, never decides about a person",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "driving_hours",
+     "leader": "Compliance reports",
+     "lynkomni": "Not yet: driving hours and rest for each country's pack, certified logbooks only through a certified partner",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "open_platform",
+     "leader": "Open APIs, a marketplace and 430 or more integrations",
+     "lynkomni": "The open API and apps for LynkMotion",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "native_background",
+     "leader": "Mobile apps",
+     "lynkomni": "Not yet: background tracking and crash detection in the native apps",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-22"
   },
   {
    "id": "lynkmotion_sea",
    "name": "LynkMotion",
    "kind": "product",
    "home_section": "7B",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "MarineTraffic (part of Kpler, which runs the world's largest combined land and satellite AIS network by its own figures; used by over 10,000 organisations)",
+   "sources": [
+    "https://www.kpler.com/es/solution/ship-tracking",
+    "https://kpler.com/solution/ship-tracking",
+    "https://www.kpler.com/zh/product/maritime/ship-tracking",
+    "https://www.kpler.com/ko/product/maritime/ship-tracking",
+    "https://www.kpler.com/ja-jp/product/maritime/ship-tracking"
+   ],
+   "gaps": [
+    {
+     "id": "fleet_voyages",
+     "leader": "The whole fleet's voyages in one dashboard",
+     "lynkomni": "Not yet: voyages, port calls, crew and logbook for one boat up to a shipping line",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "passage_plan",
+     "leader": "Passage plans uploaded and followed against live positions",
+     "lynkomni": "Not yet: planned route with an off-route alarm",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "voyage_report",
+     "leader": "Detailed reports after the voyage",
+     "lynkomni": "Not yet: voyage and noon reports drafted from the record",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "small_boats",
+     "leader": "AIS-equipped vessels",
+     "lynkomni": "Not yet: a phone is the tracker for a canoe or a fishing boat, working offline",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "anchor_mob",
+     "leader": "Ship tracking and notifications",
+     "lynkomni": "Not yet: anchor and mooring watch and man overboard, working on board with no network",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "ais_network",
+     "leader": "More than 13,000 AIS receivers and satellite AIS",
+     "lynkomni": "Other vessels only through a licensed AIS partner (ledger transport_data); own receivers through LynkDriver",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "weather",
+     "leader": "Current and forecast wind, waves and storms",
+     "lynkomni": "Not yet: through a weather partner, with a return-to-port warning for small boats",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "risk",
+     "leader": "Sanctions screening, AIS gaps and dark transfers",
+     "lynkomni": "Not yet: own vessels that stop reporting are flagged; screening only through a licensed partner",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "areas_of_interest",
+     "leader": "Areas of interest, piracy zones included",
+     "lynkomni": "Not yet: zones of any shape at sea with enter, leave and stay alarms",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "port_boards",
+     "leader": "Port effectiveness and arrivals",
+     "lynkomni": "Not yet: port and ferry boards",
+     "built": false,
+     "build_in": "13"
+    },
+    {
+     "id": "data_api",
+     "leader": "Data services and API",
+     "lynkomni": "LynkMotion Sea's API",
+     "built": false,
+     "build_in": "11"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-22"
   },
   {
    "id": "lynkmotion_air",
    "name": "LynkMotion",
    "kind": "product",
    "home_section": "7B",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "FlightAware Global (its own description: the leading flight tracking platform for aircraft and helicopter owners; its predictions are built into Collins' flight operations platform)",
+   "sources": [
+    "https://flightaware.com/global/",
+    "https://blog.flightaware.com/flightawares-role-in-airspace-modernization",
+    "https://flightaware.com/commercial/firehose"
+   ],
+   "gaps": [
+    {
+     "id": "fleet_flights",
+     "leader": "Fleet management, schedule view and unlimited flight alerts",
+     "lynkomni": "Not yet: every flight, aircraft and drone of the organisation with its alerts",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "overdue",
+     "leader": "Flight alerts",
+     "lynkomni": "Not yet: a flight plan's deadline watched by the cloud, so an overdue flight is raised even when the aircraft is silent",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "history_reports",
+     "leader": "Extended history and automatic history reports",
+     "lynkomni": "Not yet: flight logs, engine and airframe hours and pilot logbooks",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "maintenance_duty",
+     "leader": "Fleet management",
+     "lynkomni": "Not yet: inspections due by hours and dates, and duty times (advisory)",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "drones",
+     "leader": "Aircraft and helicopters",
+     "lynkomni": "Not yet: drones in the same place, with advisory no-fly zones from an official data partner",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "space_adsb",
+     "leader": "Satellite ADS-B with a position every minute, on the top plan",
+     "lynkomni": "Only through a licensed data partner (ledger transport_data)",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "datalink",
+     "leader": "Datalink providers joined to the tracking",
+     "lynkomni": "Not yet: satellite trackers and own ADS-B receivers through LynkDriver and partners",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "predictions",
+     "leader": "Predicted arrival, taxi time and runway from years of data",
+     "lynkomni": "Not yet: an arrival time with its reasons, labelled an estimate; marked as waiting for real data",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "privacy",
+     "leader": "Blocked aircraft shared leg by leg with chosen people",
+     "lynkomni": "Not yet: an owner's aircraft is never public; one leg is shared for a set time",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "weather_maps",
+     "leader": "Premium weather and maps",
+     "lynkomni": "Not yet: through weather and chart partners, advisory only",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "streaming_api",
+     "leader": "A streaming data feed and an API",
+     "lynkomni": "LynkMotion Air's API and webhooks",
+     "built": false,
+     "build_in": "11"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-22"
   },
   {
    "id": "lynktrace",
    "name": "LynkTrace",
    "kind": "product",
    "home_section": "7B",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "project44 Movement (a Leader in the Gartner Magic Quadrant for Real-Time Transportation Visibility Platforms for the fifth year in 2025, first in all five use cases of its Critical Capabilities), with FourKites and Shippeo compared",
+   "sources": [
+    "https://www.project44.com/?p=63077",
+    "https://project44.com/?p=62363",
+    "https://www.ajot.com/news/project44-achieves-first-positive-operating-free-cash-flow-quarter-with-48-new-arr-growth-in-q4",
+    "https://www.getapp.co.uk/software/2102832/project44-freight-apis",
+    "https://logisticsviewpoints.com/2026/10/06/project44-real-time-logistics-data-execution/"
+   ],
+   "gaps": [
+    {
+     "id": "promise_exceptions",
+     "leader": "Exceptions found and handled",
+     "lynkomni": "One tracking engine for every service with promises, at risk, stuck, exceptions and clashes for a person to settle",
+     "built": true,
+     "where": "services/tracking.py, ts/src/tracking.ts"
+    },
+    {
+     "id": "receiver_privacy",
+     "leader": "Post-purchase tracking for consumers",
+     "lynkomni": "The receiver sees steps and a share of the trip, never a position or who the rider is",
+     "built": true,
+     "where": "services/tracking.py, ts/src/trackview.ts"
+    },
+    {
+     "id": "offline_scans",
+     "leader": "Data from carrier systems and telematics",
+     "lynkomni": "A scan at a hand-over works offline and joins once",
+     "built": true,
+     "where": "services/tracking.py, services/hardware_intake.py"
+    },
+    {
+     "id": "multimodal",
+     "leader": "Shipments and stock seen by sea, air, rail and road",
+     "lynkomni": "Not yet: one shipment over several legs and carriers, with each hand-over sealed",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "predicted_arrival",
+     "leader": "Predicted arrival across every leg, with the reasons for each change",
+     "lynkomni": "Not yet: predicted arrival with its reasons and an honest range",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "carrier_network",
+     "leader": "A large carrier data network",
+     "lynkomni": "Not yet: carriers joined through the Partner Hub, their steps reported into LynkOmni's own code",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "cold_goods",
+     "leader": "Temperature monitoring with its own exceptions",
+     "lynkomni": "Not yet: temperature limits, alerts before goods spoil and a record for inspectors",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "returns",
+     "leader": "Returns seen from end to end",
+     "lynkomni": "Not yet: things that come back, on the same tracker",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "last_mile",
+     "leader": "Last-mile exceptions, insights and delivery dates before buying",
+     "lynkomni": "Not yet: time windows, reschedule, proof of delivery and the buyer's hand-over code",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "shared_dashboards",
+     "leader": "Outside people invited to dashboards and alerts",
+     "lynkomni": "Not yet: one shipment or lane shared for a set time",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "data_agents",
+     "leader": "AI agents that find missing data and correct shipment numbers",
+     "lynkomni": "Not yet: LynkAssist drafts the correction and a person confirms",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "carrier_rating",
+     "leader": "Rating, tendering and booking of carriers",
+     "lynkomni": "Not yet: carrier comparison on real results and prices, then a booking a person confirms",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "yard",
+     "leader": "Yard and dock appointments",
+     "lynkomni": "Not yet: dock times with LynkBooking",
+     "built": false,
+     "build_in": "8"
+    },
+    {
+     "id": "api_first",
+     "leader": "An API-first design",
+     "lynkomni": "LynkTrace's API",
+     "built": false,
+     "build_in": "11"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-22"
   },
   {
    "id": "lynkguard",
    "name": "LynkGuard",
    "kind": "product",
    "home_section": "7B",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "LoJack (with Tracker in the UK, CalAmp's stolen vehicle recovery: over $1.5 billion of vehicles recovered by August 2021; Tracker states a 95% recovery rate in the UK)",
+   "sources": [
+    "https://www.tracker.co.uk/why-tracker/about-us",
+    "https://www.tracker.co.uk/news-and-resources/calamp-parent-company-tracker-uk-reaches-global-milestone-over-15-billion-worth-stolen-vehicle-recoveries-date",
+    "https://lojack.com/products/stolen-vehicle-recovery-cars-trucks-suvs/",
+    "https://www.autoremarketing.com/?p=4102"
+   ],
+   "gaps": [
+    {
+     "id": "theft_mode",
+     "leader": "Recovery started once the vehicle is reported stolen",
+     "lynkomni": "Not yet: theft mode in one tap, faster reports and a recovery link that ends, for the police or a recovery partner",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "moved_without_you",
+     "leader": "Vehicle location on the phone",
+     "lynkomni": "Not yet: the owner is asked at once when the unit moves without them, is towed or moves after hours",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "hidden_backup",
+     "leader": "Battery-powered hidden units",
+     "lynkomni": "Not yet: a second hidden tracker beside the first, with its battery watched",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "jamming",
+     "leader": "Resists jamming; radio finds vehicles in garages and containers",
+     "lynkomni": "Not yet: jamming and false positions are flagged; radio search only through a recovery partner",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "finder_network",
+     "leader": "A recovery network shared with the police",
+     "lynkomni": "Not yet: tags found by other LynkOmni phones, anonymous and only by choice",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "police_partnership",
+     "leader": "A formal agreement with every UK police force and trained agents",
+     "lynkomni": "An evidence pack the owner sends; agreements only through signed recovery and monitoring partners (ledger monitoring)",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "certification",
+     "leader": "Insurer-approved product classes",
+     "lynkomni": "Certified trackers come from their makers through LynkDriver; an insurer pack from the record",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "safe_stop",
+     "leader": "Theft protection products",
+     "lynkomni": "Not yet: a safe stop only with certified hardware, only standing still, only by the owner with a second person, a PIN and a reason",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "rentals_keys",
+     "leader": "Dealer and fleet products",
+     "lynkomni": "Not yet: rentals, driver sharing, curfews and driver identity",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "health",
+     "leader": "Vehicle health and service reminders",
+     "lynkomni": "Through LynkMotion on the same core, never entered twice",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "anything_owned",
+     "leader": "Cars, motorcycles, leisure vehicles, vans and farm machines",
+     "lynkomni": "Not yet: also tools, containers, cargo, boats and animals",
+     "built": false,
+     "build_in": "7B"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-22"
   },
   {
    "id": "lynksentry",
    "name": "LynkSentry",
    "kind": "product",
    "home_section": "7B",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Everbridge 360 (scored highest for current offering, strategy and market presence in The Forrester Wave: Critical Event Management Platforms, Q4 2023), with its Control Center compared for alarm desks",
+   "sources": [
+    "https://www.everbridge.com/about/why-everbridge/",
+    "https://www.everbridge.com/?p=100284",
+    "https://www.everbridge.com/resource/everbridge-360/",
+    "https://www.everbridge.com/?p=105948",
+    "https://businesswire.com/news/home/20231207865482/en"
+   ],
+   "gaps": [
+    {
+     "id": "until_acknowledged",
+     "leader": "Notifications repeat until acknowledged",
+     "lynkomni": "Critical alerts repeat until read, and a call is only the last step",
+     "built": true,
+     "where": "services/messages.py, catalog/messages.v1.json"
+    },
+    {
+     "id": "overdue_checkin",
+     "leader": "Check-in, SOS and emergency call buttons",
+     "lynkomni": "A trip plan the cloud watches tells trusted contacts when nobody checks in, even with a dead phone",
+     "built": true,
+     "where": "identity/arrive_safe.py"
+    },
+    {
+     "id": "one_incident",
+     "leader": "Critical events set up and run from alert to close",
+     "lynkomni": "Not yet: several alarms about one thing become one incident with one owner and a full record",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "alarm_desk",
+     "leader": "A common operating picture joining cameras, access and alarms",
+     "lynkomni": "Not yet: alarm desk and control room for land, sea and air; cameras and gates join in section 9",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "escalation",
+     "leader": "On-call rotas and paging",
+     "lynkomni": "Not yet: who is on duty, then who is next, with the time each took",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "sos_everywhere",
+     "leader": "SOS and safe corridors from the phone",
+     "lynkomni": "Not yet: SOS from a phone, tracker, basic phone or button, online or not, with a silent duress way",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "crash",
+     "leader": "A personal safety device",
+     "lynkomni": "Are you OK? after a crash, then an SOS when nobody answers",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "mass_messages",
+     "leader": "25 or more ways to reach people",
+     "lynkomni": "Not yet: everyone in a zone asked if they are safe, answers counted live, on LynkOmni's own channels",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "risk_feeds",
+     "leader": "Risk intelligence feeds",
+     "lynkomni": "Not yet: weather, flood and road feeds only through partners",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "playbooks",
+     "leader": "Automated workflows",
+     "lynkomni": "Not yet: a checked list of steps for each kind of incident, each step with its person and time",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "after_review",
+     "leader": "Reports to improve afterwards",
+     "lynkomni": "Not yet: an after-action report from the record, drafted by LynkAssist and approved by a person",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "connectors",
+     "leader": "A library of over 250 connectors",
+     "lynkomni": "LynkSentry's API and webhooks",
+     "built": false,
+     "build_in": "11"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-22"
   },
   {
    "id": "lynkcctv",
