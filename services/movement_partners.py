@@ -9,6 +9,8 @@ working sandbox, and each stays "Coming to your country soon." until its partner
 - transport_data: licensed ship-position and flight-status data;
 - satellite: satellite messaging for SOS and trackers where there is no network;
 - iot_sim: data plans for trackers, seals and sensors bought on demand.
+- weather_data: wind and wave forecasts for a voyage or a flight (LOCATION UPDATE, section 7B);
+- drone_zones: official no-fly and restricted zones for drones (LOCATION UPDATE, section 7B).
 
 Rules every adapter keeps: no adapter ever returns or stores a customer's position; a partner answer is a fact only when the
 partner confirms it; nothing here moves money; and LynkSentry never contacts police by itself (the owner sends the report pack).
@@ -93,3 +95,42 @@ class SandboxIotSim(IotSim):
     """SANDBOX: activates a labelled sample plan; real plans and prices come from the partner."""
     def activate(self, device_id, plan):
         return {"ok": True, "device_id": device_id, "plan": plan, "status": "sandbox"}
+
+
+class WeatherData:
+    """Wind and wave forecasts along a planned way, hour by hour, for LynkMotion Sea and Air. Whole numbers only: seconds,
+    millimetres a second and millimetres. The answer always carries its source and the time it was made; LynkMotion reads it
+    against the owner's own limits and never calls anything safe."""
+    def forecast(self, way, from_t, to_t):
+        raise NotImplementedError
+
+
+class SandboxWeather(WeatherData):
+    """SANDBOX: a calm, clearly labelled sample for each hour asked about; a real forecast comes only from the partner."""
+    MAX_HOURS = 72
+
+    def forecast(self, way, from_t, to_t):
+        if not way or to_t <= from_t:
+            return {"ok": False, "reason": "nothing_asked"}
+        if any(not (isinstance(a, int) and isinstance(b, int) and abs(a) <= 90_000_000 and abs(b) <= 180_000_000) for a, b in way):
+            return {"ok": False, "reason": "place"}
+        hours = min(self.MAX_HOURS, (to_t - from_t + 3599) // 3600)
+        return {"ok": True, "source": "Sample", "made": from_t, "status": "sandbox",
+                "hours": [{"t": from_t + h * 3600, "wind_mms": 4000, "wave_mm": 500} for h in range(hours + 1)]}
+
+
+class DroneZones:
+    """Official no-fly and restricted zones for drones inside a box, with their heights and times. The answer always carries
+    its source and the time it was made; LynkMotion says "in a zone", "none known" or "unknown", never "allowed"."""
+    def zones(self, south, west, north, east):
+        raise NotImplementedError
+
+
+class SandboxDroneZones(DroneZones):
+    """SANDBOX: one clearly labelled sample zone in the middle of the box asked about; real zones come only from the partner."""
+    def zones(self, south, west, north, east):
+        if not all(isinstance(x, int) for x in (south, west, north, east)) or south >= north or west >= east:
+            return {"ok": False, "reason": "box"}
+        return {"ok": True, "source": "Sample", "made": 0, "status": "sandbox",
+                "zones": [{"id": "sample-1", "name": "Sample zone", "from_m": 0, "to_m": 120, "starts": None, "ends": None,
+                           "zone": {"shape": "circle", "lat": (south + north) // 2, "lon": (west + east) // 2, "radius_m": 500}}]}

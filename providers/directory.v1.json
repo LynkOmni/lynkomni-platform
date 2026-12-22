@@ -11063,6 +11063,87 @@
     "the languages supported and a no-storage request"
    ],
    "cost": "free"
+  },
+  {
+   "id": "open_meteo",
+   "name": "Open-Meteo (commercial API)",
+   "slots": [
+    "weather_data"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "api_key_query",
+   "sandbox": "self_serve",
+   "route": "self_serve",
+   "signup": "https://open-meteo.com/en/pricing",
+   "docs": "https://open-meteo.com/en/docs/marine-weather-api",
+   "ask_for": [
+    "commercial API key"
+   ],
+   "except_": [
+    "@SANCTIONED",
+    "RU",
+    "BY"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "stormglass",
+   "name": "Storm Glass",
+   "slots": [
+    "weather_data"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "api_key_header",
+   "sandbox": "self_serve",
+   "route": "self_serve",
+   "signup": "https://stormglass.io/",
+   "docs": "https://docs.stormglass.io/",
+   "ask_for": [
+    "API key"
+   ],
+   "except_": [
+    "@SANCTIONED",
+    "RU",
+    "BY"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "altitude_angel",
+   "name": "Altitude Angel",
+   "slots": [
+    "drone_zones"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "api_key_header",
+   "sandbox": "self_serve",
+   "route": "apply",
+   "signup": "https://www.altitudeangel.com/developer-portal",
+   "docs": "https://docs.altitudeangel.com/docs/geojson-map-data-service",
+   "ask_for": [
+    "API key"
+   ],
+   "except_": [
+    "@SANCTIONED",
+    "RU",
+    "BY"
+   ],
+   "cost": "paid"
   }
  ],
  "authorities": {
