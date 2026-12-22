@@ -271,6 +271,8 @@ class Books:
     def import_statement(s, m, lines):
         """Statement lines from a file (live bank connections come through the bank partner, provider ledger)."""
         s.bank.put(m, {"lines": list(lines)})
+        import hashlib, json
+        s.p.c.store.append(m, "server", "bank.statement_imported", {"lines": len(lines), "sha256": hashlib.sha256(json.dumps(list(lines), sort_keys=True).encode()).hexdigest()})
         return len(lines)
 
     def match_bank(s, m, book_items, days=None):

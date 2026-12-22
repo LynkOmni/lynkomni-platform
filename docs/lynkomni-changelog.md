@@ -2,6 +2,18 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.218.0 (2026-12-22)
+Catch-up 10: the automations of locked build section 4 that were registered but never wired now run (deep scan of 22 December 2026), and a test stops this from happening again.
+- 43 automations now run on LynkFlow through services/office_automations.py, each only through the service that owns the records: LynkAcc (bank matching, expense categories that learn from corrections, the month-end checklist, the tax and payroll drafts), LynkInv (recurring invoices, stepped reminders, payment matching, the refund credit-note draft), LynkCRM (duplicate customers, follow-up tasks for quiet quotes, greetings, lapsed customers, warranty reminders, repair updates), LynkStat (daily alert, weekly notes, monthly report, anomaly flag, stock-out and cash forecasts), LynkFiles (signature reminders, expired requests, share links ending, the signed copy), LynkVote (invitations, reminder rounds, closing on time, roll updates, the anomaly flag, the results notice), LynkBooking (money to the books, commission, company invoices), LynkExchange (books, paying an invoice or bill, the proof), the ad share, and the five links from LynkAttend, LynkQueue and LynkSurvey into the office services.
+- Nothing moves money, files with an authority or pays anyone: drafts wait for a person, a customer is messaged only on a channel they agreed to, each fact is acted on once and every automation can be switched off. A report with nothing to say is not sent.
+- LynkCRM gains the after-sale records its reminders need: warranties and repair tickets, within the plan's limits.
+- New guard (tests/test_automations_built.py): an automation of a locked section must name its code, the code must exist, and it is never still "planned". It also found one stale marker (the morning brief), now corrected.
+- A shared schedule is no longer reported as a clash between two customer messages; a clash is two messages about the same event.
+
+## v0.217.1 (2026-12-22)
+Fifteen build-table rows of locked sections 3, 3A, 3B and 4B that were finished long ago but never marked are now marked done.
+- Rows 73.9, 74.9, 75.9, 76.8, 79.10 and 83.6 for those sections carry their done mark, with a note of where each part was built. Nothing in the product changed.
+
 ## v0.217.0 (2026-12-22)
 Section 5's own services catch up with their leaders (catch-up 9 of 9): LynkLetter (Newsletter) is compared with the world's leading newsletter platform and beats it on fifteen points, LynkFeedback gets its staff desk engine and LynkBlog its offline saving; Johnny passed LynkLetter's 20 tasks and 19 more each for LynkFeedback and LynkBlog (20 each).
 - One register and one engine: catalog/letter.v1.json (`python3 tools/letter_register.py` after a change) with ts/src/letterlive.ts. Readers are vault references only.
@@ -13,6 +25,12 @@ Section 5's own services catch up with their leaders (catch-up 9 of 9): LynkLett
 - The LynkBlog staff desk's Email tab shows readers by state, the letters, a new letter from the newest post, the checks, Send a test to staff, Send to readers and the results, in every language.
 - LynkFeedback's staff desk engine: an alert when 20 low ratings and reports about one service arrive within 30 minutes, rating drops after a new version or in one country, language or device (groups under 5 left out), replies due after 72 hours, staff-only leader tags that never reach the board, and the owner's weekly summary that is never sent empty. Its Control Center screen comes in section 12.
 - LynkBlog saves a post for reading offline with every live fact as it was, its version and the time; back online the copy knows to refresh after a correction or follows its post's permanent forward. The app's Saved posts screen comes in section 7.
+
+## v0.216.1 (2026-12-22)
+Records for work merged on 22 December before the master wrote them (pull requests #365, #362 and #363).
+- The shared location core (lane M4, section 7B, part 1, #365): one set of rules decides which positions may be kept (owned assets, consenting workers on shift, a person's own share while it is on; never a child) and who sees them (a customer only ever gets a share of the trip that serves them). Distances, zones, trips, stops, idling, battery warnings and silence are worked out with whole numbers, the same in Python and TypeScript.
+- Dependency updates taken in (owner rule of 8 November): the TypeScript toolchain 7.0.2 to 7.1.2 (#363) and org.json for Android 20260814 to 20261213 (#362).
+- Lane rule restated: only Lynk Build M merges a lane's pull request, so that each piece gets its version and records at merge.
 
 ## v0.216.0 (2026-12-22)
 LynkAssist catches up with its leader (catch-up 8 of 9): plans from a language model, harmful words, keeping nothing, answers from the records and channels are built, and Johnny passed 19 more tasks (20 of LynkAssist's tasks have passed).

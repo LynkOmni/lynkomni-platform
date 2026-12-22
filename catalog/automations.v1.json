@@ -62,7 +62,7 @@
    "rule": "Several drafts can be approved at once; each is still checked and recorded on its own, and one refusal never stops the others."
   },
   "clashes": {
-   "rule": "Two automations that are on and would both message the customer about the same trigger, or that the register names as a pair (clashes_with), are shown as a clash warning before either runs; the owner chooses which stays on."
+   "rule": "Two automations that are on and would both message the customer about the same event (a shared schedule is not a clash: each run is about its own records), or that the register names as a pair (clashes_with), are shown as a clash warning before either runs; the owner chooses which stays on."
   },
   "digest": {
    "rule": "An owner may gather inform-level notices into one daily digest per automation, with each run's reason; safety and security notices are never held for a digest."
@@ -526,7 +526,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py bank_match"
   },
   {
    "id": "expense-categorise",
@@ -544,7 +545,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py expense_categorise"
   },
   {
    "id": "month-close-checklist",
@@ -560,7 +562,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py month_close_checklist"
   },
   {
    "id": "tax-return-prepare",
@@ -578,7 +581,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py tax_return_prepare"
   },
   {
    "id": "payroll-run-prepare",
@@ -597,7 +601,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py payroll_run_prepare"
   },
   {
    "id": "recurring-invoice-issue",
@@ -614,7 +619,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/office_automations.py recurring_invoice_issue"
   },
   {
    "id": "standing-collection",
@@ -651,7 +657,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "opt_in"
+   "consent": "opt_in",
+   "implemented_by": "services/office_automations.py invoice_reminders"
   },
   {
    "id": "payment-match",
@@ -667,7 +674,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py payment_match"
   },
   {
    "id": "refund-credit-note",
@@ -685,7 +693,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py refund_credit_note"
   },
   {
    "id": "duplicate-customers",
@@ -701,7 +710,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py duplicate_customers"
   },
   {
    "id": "follow-up-tasks",
@@ -717,7 +727,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py follow_up_tasks"
   },
   {
    "id": "consented-greetings",
@@ -734,7 +745,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "opt_in"
+   "consent": "opt_in",
+   "implemented_by": "services/office_automations.py consented_greetings"
   },
   {
    "id": "lapsed-customers",
@@ -750,7 +762,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py lapsed_customers"
   },
   {
    "id": "warranty-reminder",
@@ -767,7 +780,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "opt_in"
+   "consent": "opt_in",
+   "implemented_by": "services/office_automations.py warranty_reminder"
   },
   {
    "id": "repair-status",
@@ -784,7 +798,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/office_automations.py repair_status"
   },
   {
    "id": "daily-alert",
@@ -800,7 +815,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py daily_alert"
   },
   {
    "id": "weekly-insight",
@@ -816,7 +832,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py weekly_insight"
   },
   {
    "id": "monthly-report",
@@ -832,7 +849,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py monthly_report"
   },
   {
    "id": "anomaly-watch",
@@ -848,7 +866,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py anomaly_watch"
   },
   {
    "id": "stock-out-forecast",
@@ -866,7 +885,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py stock_out_forecast"
   },
   {
    "id": "cash-forecast",
@@ -884,7 +904,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py cash_forecast"
   },
   {
    "id": "plan-finder",
@@ -933,7 +954,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "opt_in"
+   "consent": "opt_in",
+   "implemented_by": "ts/src/letterlive.ts subscribe (confirm; catalog/letter.v1.json)"
   },
   {
    "id": "support-first-line",
@@ -2248,7 +2270,7 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "implemented_by": "planned: section 4 (NEW UPDATE 4, blueprint 63.4) on LynkFlow"
+   "implemented_by": "services/office_automations.py attend_hours_to_payroll"
   },
   {
    "id": "attend-offers-till-shift",
@@ -2542,7 +2564,7 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "implemented_by": "planned: section 4 (NEW UPDATE 4, blueprint 63.4) on LynkFlow"
+   "implemented_by": "services/office_automations.py queue_visits_to_crm"
   },
   {
    "id": "queue-survey-after-done",
@@ -2613,7 +2635,7 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "implemented_by": "planned: section 4 (NEW UPDATE 4, blueprint 63.4) on LynkFlow",
+   "implemented_by": "services/office_automations.py survey_after_invoice_paid",
    "consent": "transactional"
   },
   {
@@ -2669,7 +2691,7 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "implemented_by": "planned: section 4 (NEW UPDATE 4, blueprint 63.4) on LynkFlow"
+   "implemented_by": "services/office_automations.py survey_answers_to_crm"
   },
   {
    "id": "survey-call-back",
@@ -2790,7 +2812,7 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "implemented_by": "planned: section 4 (NEW UPDATE 4, blueprint 63.4) on LynkFlow"
+   "implemented_by": "services/office_automations.py people_dashboards"
   },
   {
    "area": "Emulator Panel",
@@ -2877,7 +2899,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/office_automations.py docs_signature_reminder"
   },
   {
    "id": "jobs-new-application-to-employer",
@@ -2928,7 +2951,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/office_automations.py vote_invite_on_open"
   },
   {
    "id": "vote-reminder-rounds",
@@ -2945,7 +2969,8 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/office_automations.py vote_reminder_rounds"
   },
   {
    "id": "vote-close-on-time",
@@ -2961,7 +2986,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py vote_close_on_time"
   },
   {
    "id": "vote-roll-sync",
@@ -2979,7 +3005,8 @@
    "customer_message": false,
    "offline": false,
    "default": "off",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py vote_roll_sync"
   },
   {
    "id": "vote-anomaly-watch",
@@ -2995,7 +3022,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py vote_anomaly_watch"
   },
   {
    "id": "vote-results-notice",
@@ -3012,7 +3040,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/office_automations.py vote_results_notice"
   },
   {
    "id": "signature-request-expiry",
@@ -3028,7 +3057,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py signature_request_expiry"
   },
   {
    "id": "share-link-expiry",
@@ -3044,7 +3074,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py share_link_expiry"
   },
   {
    "id": "signed-copy-to-record",
@@ -3060,7 +3091,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py signed_copy_to_record"
   },
   {
    "id": "booking-money-to-books",
@@ -3078,7 +3110,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py booking_money_to_books"
   },
   {
    "id": "booking-commission-record",
@@ -3096,7 +3129,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py booking_commission_record"
   },
   {
    "id": "booking-company-invoice",
@@ -3114,7 +3148,8 @@
    "customer_message": false,
    "offline": false,
    "default": "off",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py booking_company_invoice"
   },
   {
    "id": "exchange-to-books",
@@ -3132,7 +3167,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py exchange_to_books"
   },
   {
    "id": "exchange-pays-invoice-or-bill",
@@ -3150,7 +3186,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py exchange_pays_invoice_or_bill"
   },
   {
    "id": "exchange-proof-on-settle",
@@ -3166,7 +3203,8 @@
    "customer_message": false,
    "offline": false,
    "default": "off",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py exchange_proof_on_settle"
   },
   {
    "id": "ads-earnings-to-books",
@@ -3184,7 +3222,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/office_automations.py ads_earnings_to_books"
   },
   {
    "id": "project-task-due-reminder",
@@ -4142,7 +4181,7 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "implemented_by": "services/assist_connect.py run_morning_briefs",
+   "implemented_by": "services/assist_connect.py run_morning_brief",
    "consent": "opt_in"
   },
   {

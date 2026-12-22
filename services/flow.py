@@ -21,6 +21,7 @@ def _now(n): return time.time() if n is None else n
 class Flow:
     def __init__(s, c):
         s.c, s.db, s.handlers = c, c.store.db, {}
+        s.tick_hooks = []                             # a service that looks again with time (services/office_automations.py)
         s.is_test = lambda subject: False             # set by the platform: a test copy never messages a customer (catalog/shared.v1.json)
         s.db.executescript("""
         create table if not exists flow_runs(key text primary key, automation text, subject text, trigger_event text, at real, level text, did text, why text);
@@ -70,6 +71,7 @@ class Flow:
                 if last and _now(now) - last[0] < period: continue
                 s.db.execute("insert or replace into flow_last values(?,?,?)", (a["id"], subject, _now(now))); s.db.commit()
                 ran += s._run(a, subject, {"period": kind}, trigger_event=f"{kind}:{int(_now(now) // period)}", now=now)
+        for hook in s.tick_hooks: ran += hook(kind, subjects, now)
         return ran
     def metric(s, name, subject, payload, key, now=None):
         """A watched number crossed its line (trigger 'metric:<name>'): the service that owns the number says so, with a key that makes
@@ -247,7 +249,7 @@ class Flow:
         for i, a in enumerate(on):
             for b in on[i + 1:]:
                 named = b["id"] in a.get("clashes_with", []) or a["id"] in b.get("clashes_with", [])
-                double = a["trigger"] == b["trigger"] and a["customer_message"] and b["customer_message"]
+                double = a["trigger"] == b["trigger"] and a["trigger"].startswith("event:") and a["customer_message"] and b["customer_message"]   # a shared clock is no clash: each run is about its own records
                 if named or double:
                     out.append({"a": a["id"], "b": b["id"], "trigger": a["trigger"], "why": "named" if named else "two_customer_messages"})
         return out
