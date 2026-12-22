@@ -651,7 +651,7 @@ export class AccView {
       ${this.books.entries.length ? this.outRow("acc_journal") : ""}
       ${led ? `<table class="of-table"><thead><tr><th>${aclEsc(this.t("of_col_date"))}</th><th>${aclEsc(this.t("of_col_record"))}</th><th>${aclEsc(this.t("of_col_what"))}</th><th class="of-num">${aclEsc(this.t("of_col_amount"))}</th><th class="of-num">${aclEsc(this.t("acl_running"))}</th></tr></thead><tbody>${led}</tbody></table>` : `<p class="note">${aclEsc(this.t("acl_no_moves"))}</p>`}${this.docsHtml()}${this.auditHtml()}`;
   }
-  private kindWord(kind: string): string { return kind.startsWith("adj_") ? this.t(kind === "adj_accrual_back" ? "acl_e_accrual_back" : `acl_adj_${kind.slice(4)}`) : this.t(`acl_e_${kind}`); }
+  private kindWord(kind: string): string { return kind.startsWith("making_") ? this.t("acl_e_making") : kind.startsWith("adj_") ? this.t(kind === "adj_accrual_back" ? "acl_e_accrual_back" : `acl_adj_${kind.slice(4)}`) : this.t(`acl_e_${kind}`); }
   private grid(head: readonly string[], rows: string[][], num: readonly number[] = []): string {
     const wide = head.length > 4 ? " acl-wide" : "";
     return `<div class="acl-wrap${wide}"><table class="of-table of-stack"><thead><tr>${head.map((h, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${aclEsc(this.t(h))}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${aclEsc(this.t(head[i] ?? ""))}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;

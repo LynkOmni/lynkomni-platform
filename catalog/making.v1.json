@@ -1,0 +1,87 @@
+{
+ "version": 1,
+ "agreed": "2026-12-22",
+ "rule": "LynkStock's manufacturing (enterprise step 10, Johnny's ERP-06): bills of materials, work centres, routings, standard cost, production orders, scrap, quality and variances.",
+ "bom": {
+  "states": [
+   "draft",
+   "released",
+   "replaced"
+  ],
+  "prepare": [
+   "owner",
+   "manager",
+   "accountant",
+   "staff",
+   "stock_staff"
+  ],
+  "release": [
+   "owner",
+   "manager"
+  ],
+  "max_depth": 10,
+  "component_scrap_max_bp": 5000,
+  "overhead_max_bp": 30000,
+  "rule": "A bill of materials names what one lot of a product takes: components with their planned loss, and steps at work centres with set-up and running time. A component may itself be made, to any depth, never in a circle. One person prepares a version and an owner or manager who did not prepare it releases it; a released version never changes, a new version replaces it."
+ },
+ "cost": {
+  "states": [
+   "draft",
+   "released",
+   "replaced"
+  ],
+  "rule": "The standard cost rolls up from the bottom: bought components at their standard price (with its source), made components at their own standard, steps at the work centre's rate an hour, and overhead in basis points of materials. Every line is rounded once and the unit cost once. The whole roll-up is released together by an owner or manager who did not prepare it."
+ },
+ "order": {
+  "states": [
+   "planned",
+   "released",
+   "done",
+   "closed",
+   "cancelled"
+  ],
+  "release": [
+   "owner",
+   "manager"
+  ],
+  "close": [
+   "owner",
+   "manager",
+   "accountant"
+  ],
+  "accounts": {
+   "wip": "1220",
+   "stock": "1200",
+   "variance": "5020",
+   "absorbed": "6970"
+  },
+  "rule": "An order keeps the bill of materials and the standard it was released with. Materials go into work in progress at the cost they leave stock at, time at the work centre's rate, overhead on the materials issued. Good units come into stock at standard cost. Nothing is issued or received beyond what stock and the order allow. Closing takes what is left in work in progress to production variances, by someone who reported nothing on the order, so a closed order holds nothing."
+ },
+ "variances": {
+  "kinds": [
+   "material_price",
+   "material_quantity",
+   "time",
+   "overhead",
+   "scrap",
+   "rounding"
+  ],
+  "rule": "Each kind is worked against the standard for the units started (good and scrapped); what the scrapped units cost at standard is its own line. The lines add up exactly to what closing posts."
+ },
+ "quality": {
+  "results": [
+   "passed",
+   "failed"
+  ],
+  "dispositions": [
+   "use_as_is",
+   "rework",
+   "scrap"
+  ],
+  "decide": [
+   "owner",
+   "manager"
+  ],
+  "rule": "A product with a quality check comes in on hold: it is on hand and in the books, and nothing can use, move or deliver it. Someone who did not report the production records each measurement; a lot within its limits is freed. Units that fail go into their own lot with a nonconformance: an owner or manager who did not inspect decides, with a reason, to use them as they are, rework them (they stay on hold until they pass again) or scrap them (a write-off a second person approves). A nonconformance closes only when its units are settled and its corrective action is done and checked by someone else."
+ }
+}

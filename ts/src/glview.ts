@@ -63,6 +63,7 @@ export class GlView {
   constructor(private c: GlCtx) {}
   private get L(): LiveBooks { return this.c.books(); }
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
+  private kindWord = (k: string): string => this.t(k.startsWith("making_") ? "acl_e_making" : `acl_e_${k}`);
 
   // ---- parts -----------------------------------------------------------------------------------------------------------------
   private people(): string {
@@ -200,7 +201,7 @@ export class GlView {
       const s = L.stateOf(e.id), detail = [e.docDate ? this.t("gl_doc_on", { date: e.docDate }) : "", e.cur ? this.t("gl_fx_line", { amount: glAmount(e.cur.tx.reduce((x, [d]) => x + d, 0), e.cur.code), rate: `${e.cur.rate.num}/${e.cur.rate.den}`, source: this.t(`gl_rs_${e.cur.rate.source}`), date: e.cur.rate.date }) : "",
         e.ledgers?.length ? this.t("gl_only_ledgers", { list: e.ledgers.join(", ") }) : "", e.reason ? this.t("gl_reason_line", { why: e.reason, who: e.authority ?? "" }) : "", e.hist?.length ? e.hist.map((h) => `${this.t(`gl_st_${h.state}`)} · ${h.by} · ${h.at}`).join(" → ") : ""].filter(Boolean);
       const acts = s === "posted" && !e.reverses ? `${this.btn(`reverseopen:${e.id}`, "acl_reverse", "link")} ${this.btn(`correctopen:${e.id}`, "gl_correct", "link")} ${this.btn(`archive:${e.id}`, "gl_archive", "link")}` : s === "reversed" || s === "corrected" ? this.btn(`archive:${e.id}`, "gl_archive", "link") : "";
-      return [glEsc(e.no), glEsc(e.date), `${glEsc(e.ref || this.t(`acl_e_${e.kind}`))}${detail.length ? `<br><span class="note">${detail.map(glEsc).join("<br>")}</span>` : ""}`, st(s), glEsc(this.c.money(e.lines.reduce((x, [, d]) => x + d, 0))), acts];
+      return [glEsc(e.no), glEsc(e.date), `${glEsc(e.ref || this.kindWord(e.kind))}${detail.length ? `<br><span class="note">${detail.map(glEsc).join("<br>")}</span>` : ""}`, st(s), glEsc(this.c.money(e.lines.reduce((x, [, d]) => x + d, 0))), acts];
     });
     const form = this.open ? this.fixForm() : "";
     const memoForm = `<section class="of-form"><h2>${glEsc(this.t("gl_memos"))}</h2><p class="note">${glEsc(this.t("gl_memos_rule"))}</p>
@@ -325,7 +326,7 @@ export class GlView {
         ${c.delegations.length ? this.table(["gl_f_delegate_from", "gl_f_delegate_to", "gl_f_from", "gl_f_until"], c.delegations.map((d) => [glEsc(name(d.from)), glEsc(name(d.to)), glEsc(d.start), glEsc(d.end)])) : ""}</section>
       <section class="of-form"><h2>${glEsc(this.t("gl_conflicts"))}</h2>${conflicts.length ? this.table(["gl_col_person", "of_col_what"], conflicts) : `<p class="note">${glEsc(this.t("gl_no_conflicts"))}</p>`}</section>
       <section class="of-form"><h2>${glEsc(this.t("gl_documents"))}</h2><p class="note">${glEsc(this.t("gl_documents_rule"))}</p>
-        ${L.entries.length ? `${this.select("glDocRec", "doc_record", "gl_f_record", L.entries.slice(-20).reverse().map((e) => [e.id, `${e.no} · ${e.ref || this.t(`acl_e_${e.kind}`)}`] as [string, string]), this.f["doc_record"] ?? (L.entries[L.entries.length - 1]?.id ?? ""))}<label class="of-field" for="glDocFile"><span>${glEsc(this.t("gl_f_file"))}</span><input id="glDocFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.csv,.txt" data-file="of:gl:doc:${glEsc(this.f["doc_record"] ?? (L.entries[L.entries.length - 1]?.id ?? ""))}"></label>` : `<p class="note">${glEsc(this.t("gl_documents_first"))}</p>`}
+        ${L.entries.length ? `${this.select("glDocRec", "doc_record", "gl_f_record", L.entries.slice(-20).reverse().map((e) => [e.id, `${e.no} · ${e.ref || this.kindWord(e.kind)}`] as [string, string]), this.f["doc_record"] ?? (L.entries[L.entries.length - 1]?.id ?? ""))}<label class="of-field" for="glDocFile"><span>${glEsc(this.t("gl_f_file"))}</span><input id="glDocFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.csv,.txt" data-file="of:gl:doc:${glEsc(this.f["doc_record"] ?? (L.entries[L.entries.length - 1]?.id ?? ""))}"></label>` : `<p class="note">${glEsc(this.t("gl_documents_first"))}</p>`}
         ${docs.length ? this.table(["gl_f_name", "gl_col_version", "gl_col_fingerprint", "gl_col_keep_until", "gl_col_who_opens"], docs) : `<p class="note">${glEsc(this.t("gl_no_documents"))}</p>`}</section>`;
   }
 
@@ -396,7 +397,7 @@ export class GlView {
   }
   private rowLabel(key: string, kind: string): string {
     if (key === "profit") return this.t("of_profit");
-    if (kind === "ledger" || kind === "journals") { const e = this.L.entries.find((x) => x.id === key); return e ? `${e.no} · ${e.date} · ${e.ref || this.t(`acl_e_${e.kind}`)}` : key; }
+    if (kind === "ledger" || kind === "journals") { const e = this.L.entries.find((x) => x.id === key); return e ? `${e.no} · ${e.date} · ${e.ref || this.kindWord(e.kind)}` : key; }
     return `${key} ${this.t(`of_acct_${key.split(".")[0]}`)}`;
   }
   runDoc(): OutDoc | null {
@@ -422,7 +423,7 @@ export class GlView {
       ${rows.length ? this.table(head, [...rows, [`<strong>${glEsc(this.t("acl_col_total"))}</strong>`, `<strong>${glEsc(this.c.money(f.total))}</strong>`, ...(f.compareTotal !== null ? [glEsc(this.c.money(f.compareTotal)), glEsc(this.c.money(f.total - f.compareTotal))] : [])]]) : `<p class="note">${glEsc(this.t("gl_no_figures"))}</p>`}
       ${rows.length ? outputsHtml((k) => this.t(k), glEsc, "of:gl:out") : ""}</section>` : "";
     const tr = this.trailOf ? journalTrail(L, this.trailOf) : null;
-    const trail = tr ? `<section class="of-form"><h2>${glEsc(this.t("gl_trail_title", { n: tr.entry.no }))}</h2><p class="note">${glEsc(`${tr.entry.date} · ${tr.entry.ref || this.t(`acl_e_${tr.entry.kind}`)}`)}</p>
+    const trail = tr ? `<section class="of-form"><h2>${glEsc(this.t("gl_trail_title", { n: tr.entry.no }))}</h2><p class="note">${glEsc(`${tr.entry.date} · ${tr.entry.ref || this.kindWord(tr.entry.kind)}`)}</p>
       ${this.table(["acl_f_account", "acl_f_debit", "acl_f_credit"], tr.entry.lines.map(([a, d, c]) => [glEsc(`${a} ${this.t(`of_acct_${a.split(".")[0]}`)}`), d ? glEsc(this.c.money(d)) : "", c ? glEsc(this.c.money(c)) : ""]))}
       <h3>${glEsc(this.t("gl_documents"))}</h3>${tr.attached.length || tr.stored.length ? `<ul class="rows">${[...tr.attached.map((d) => d.name), ...tr.stored.map((d) => `${d.name} · ${this.t("gl_version_n", { n: d.version })}`)].map((n) => `<li>${uploadHtml(n, 100, "queued", this.t)}</li>`).join("")}</ul>` : `<p class="note">${glEsc(this.t("gl_no_documents"))}</p>`}
       <h3>${glEsc(this.t("gl_approval_steps"))}</h3>${tr.history.length ? this.table(["of_col_state", "gl_col_person", "gl_col_when"], tr.history.map((h) => [glEsc(this.t(`gl_st_${h.state}`)), glEsc(this.t(ACC_PEOPLE.find((x) => x.id === h.by)?.name ?? "of_role_owner")), glEsc(h.at)])) : `<p class="note">${glEsc(this.t("gl_posted_direct"))}</p>`}

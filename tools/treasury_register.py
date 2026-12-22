@@ -9,7 +9,7 @@ import sys
 
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CHART = os.path.join(ROOT, "contract", "chart-of-accounts.v16.json")
+CHART = os.path.join(ROOT, "contract", "chart-of-accounts.v17.json")
 SRC = os.path.join(ROOT, "catalog", "treasury.v1.json")
 TS = os.path.join(ROOT, "ts", "src", "treasury.generated.ts")
 
