@@ -210,5 +210,7 @@
  "hub_slot_supplier_screening": "Supplier screening",
  "hub_slot_payroll_engine": "Country payroll engine",
  "hub_slot_assist_model": "Language model for LynkAssist",
- "hub_slot_content_safety": "Content safety check"
+ "hub_slot_content_safety": "Content safety check",
+ "hub_slot_weather_data": "Weather forecasts",
+ "hub_slot_drone_zones": "Official drone zones"
 }

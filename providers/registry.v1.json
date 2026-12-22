@@ -3375,6 +3375,77 @@
     "Set status to contract_signed, then the country switches on by itself"
    ],
    "who_pays": "user"
+  },
+  {
+   "id": "weather_data",
+   "name": "Weather forecasts for voyages and flights",
+   "kind": "weather_data",
+   "used_by": [
+    "weather_data"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.movement_partners:WeatherData",
+   "sandbox": "services.movement_partners:SandboxWeather",
+   "needed_from_provider": [
+    "commercial weather data agreement",
+    "hourly wind and wave forecasts by place",
+    "attribution rules",
+    "price inside the plan or shown first"
+   ],
+   "placeholders": [
+    {
+     "file": "services/movement_partners.py",
+     "token": "SandboxWeather"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LOCATION UPDATE (blueprint 91, section 7B): LynkMotion Sea and Air. Read against the owner's own limits; an old or missing forecast is unknown and nothing is ever called safe.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "drone_zones",
+   "name": "Official drone zones",
+   "kind": "drone_zones",
+   "used_by": [
+    "drone_zones"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.movement_partners:DroneZones",
+   "sandbox": "services.movement_partners:SandboxDroneZones",
+   "needed_from_provider": [
+    "official or authority-sourced geo-zone data agreement",
+    "zone shapes with heights and times",
+    "refresh terms and attribution rules"
+   ],
+   "placeholders": [
+    {
+     "file": "services/movement_partners.py",
+     "token": "SandboxDroneZones"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LOCATION UPDATE (blueprint 91, section 7B): LynkMotion Air, advisory only. The answer is in a zone, none known or unknown, never allowed.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
   }
  ],
  "later": [
