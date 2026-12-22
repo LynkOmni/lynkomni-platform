@@ -4597,7 +4597,8 @@
    "build_section": 12,
    "trigger": "schedule:minutely",
    "action": "When many people send the same problem about one service within a short time, alert the staff who look after it at once and check LynkStatus; treat it as a possible incident",
-   "level": "inform"
+   "level": "inform",
+   "implemented_by": "ts/src/ideaslive.ts LiveIdeas.manyReports"
   },
   {
    "family": "staff",
@@ -4613,7 +4614,8 @@
    "build_section": 12,
    "trigger": "schedule:daily",
    "action": "Alert the staff who look after a service when its rating drops after a new version or in one country or language (totals only, groups under 5 hidden)",
-   "level": "inform"
+   "level": "inform",
+   "implemented_by": "ts/src/ideaslive.ts LiveIdeas.ratingDrops"
   },
   {
    "family": "staff",
@@ -4629,7 +4631,8 @@
    "build_section": 12,
    "trigger": "schedule:weekly",
    "action": "Send the owner the week's top ideas, rating changes and themes by service, in the Control Center and by email (totals only)",
-   "level": "inform"
+   "level": "inform",
+   "implemented_by": "ts/src/ideaslive.ts LiveIdeas.weeklySummary"
   }
  ],
  "careful": [

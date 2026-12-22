@@ -4379,6 +4379,500 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_ltr.test.ts; project doc claude/lynkomni-lynkletter-tasks.md"
+  },
+  {
+   "id": "FBK-02",
+   "title": "A launch-day flood raises one alert",
+   "does": "A launch-day flood of low ratings and reports about one service raises one alert within 30 minutes",
+   "products": [
+    "lynkfeedback"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFeedback alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fbk.test.ts; project doc claude/lynkomni-feedback-tasks.md"
+  },
+  {
+   "id": "FBK-03",
+   "title": "A rating drop after a new version is found for the service",
+   "does": "A rating drop after a new version is found for the service and each group big enough, never below 5",
+   "products": [
+    "lynkfeedback"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFeedback alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fbk.test.ts; project doc claude/lynkomni-feedback-tasks.md"
+  },
+  {
+   "id": "FBK-04",
+   "title": "A suggestion without a staff reply after 72 hours is due",
+   "does": "A suggestion without a staff reply after 72 hours is due, and the first reply clears it",
+   "products": [
+    "lynkfeedback"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFeedback alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fbk.test.ts; project doc claude/lynkomni-feedback-tasks.md"
+  },
+  {
+   "id": "FBK-05",
+   "title": "Leader tags stay with staff",
+   "does": "Leader tags and other labels are staff-only, logged and never on the board",
+   "products": [
+    "lynkfeedback"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFeedback alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fbk.test.ts; project doc claude/lynkomni-feedback-tasks.md"
+  },
+  {
+   "id": "FBK-06",
+   "title": "The owner's weekly summary has totals only",
+   "does": "The owner's weekly summary has totals only, hides small groups and is never sent empty",
+   "products": [
+    "lynkfeedback"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFeedback alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fbk.test.ts; project doc claude/lynkomni-feedback-tasks.md"
+  },
+  {
+   "id": "FBK-07",
+   "title": "Similar ideas are found while typing in other scripts",
+   "does": "Similar ideas are found while typing in other scripts, so people vote instead of making copies",
+   "products": [
+    "lynkfeedback"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFeedback alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fbk.test.ts; project doc claude/lynkomni-feedback-tasks.md"
+  },
+  {
+   "id": "FBK-08",
+   "title": "Merging copies keeps every vote",
+   "does": "Merging copies keeps every vote and follower once, and a vote on the copy reaches the idea it joined",
+   "products": [
+    "lynkfeedback"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFeedback alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fbk.test.ts; project doc claude/lynkomni-feedback-tasks.md"
+  },
+  {
+   "id": "FBK-09",
+   "title": "Hourly limits stop floods",
+   "does": "Hourly limits stop floods: 10 suggestions and 30 votes an hour for one person",
+   "products": [
+    "lynkfeedback"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFeedback alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fbk.test.ts; project doc claude/lynkomni-feedback-tasks.md"
+  },
+  {
+   "id": "FBK-10",
+   "title": "Every status move needs its dated note",
+   "does": "Every status move needs its dated note, Done its version and Not planned its reason, and only real moves",
+   "products": [
+    "lynkfeedback"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFeedback alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fbk.test.ts; project doc claude/lynkomni-feedback-tasks.md"
+  },
+  {
+   "id": "FBK-11",
+   "title": "Everyone who cares is told every move",
+   "does": "The author, voters and followers are told every move, staff are not, and the author is thanked with plan credit when it ships",
+   "products": [
+    "lynkfeedback"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFeedback alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fbk.test.ts; project doc claude/lynkomni-feedback-tasks.md"
+  },
+  {
+   "id": "FBK-12",
+   "title": "A rating is 1 to 5 with words",
+   "does": "A rating is 1 to 5 with words, one current per person and service, and a low one offers help without pushing it",
+   "products": [
+    "lynkfeedback"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFeedback alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fbk.test.ts; project doc claude/lynkomni-feedback-tasks.md"
+  },
+  {
+   "id": "FBK-13",
+   "title": "Only staff see ratings, every look logged",
+   "does": "Only staff see ratings, every look is logged, and a country under 5 people is hidden",
+   "products": [
+    "lynkfeedback"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFeedback alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fbk.test.ts; project doc claude/lynkomni-feedback-tasks.md"
+  },
+  {
+   "id": "FBK-14",
+   "title": "The small polite question waits for the person's first two weeks",
+   "does": "The small polite question waits for the person's first two weeks and ten uses, comes at most once a month and never on a protected screen",
+   "products": [
+    "lynkfeedback"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFeedback alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fbk.test.ts; project doc claude/lynkomni-feedback-tasks.md"
+  },
+  {
+   "id": "FBK-15",
+   "title": "A company's private ideas stay inside it",
+   "does": "A company's private ideas stay inside it: its admin sees its own staff's suggestions, never on the board, never ratings",
+   "products": [
+    "lynkfeedback"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFeedback alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fbk.test.ts; project doc claude/lynkomni-feedback-tasks.md"
+  },
+  {
+   "id": "FBK-16",
+   "title": "Only the author edits their own suggestion",
+   "does": "Only the author edits their own suggestion, only while under review, and a public edit is checked again",
+   "products": [
+    "lynkfeedback"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFeedback alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fbk.test.ts; project doc claude/lynkomni-feedback-tasks.md"
+  },
+  {
+   "id": "FBK-17",
+   "title": "Data download and leaving",
+   "does": "A person's data download carries their own suggestions and ratings, and leaving takes them and their votes away",
+   "products": [
+    "lynkfeedback"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFeedback alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fbk.test.ts; project doc claude/lynkomni-feedback-tasks.md"
+  },
+  {
+   "id": "FBK-18",
+   "title": "Closed ideas leave two years after closing",
+   "does": "Closed ideas leave two years after closing and raw ratings after two years",
+   "products": [
+    "lynkfeedback"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFeedback alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fbk.test.ts; project doc claude/lynkomni-feedback-tasks.md"
+  },
+  {
+   "id": "FBK-19",
+   "title": "LynkAssist fills the form in from what the person said",
+   "does": "LynkAssist fills the form in from what the person said, labelled, and only their Send makes it a suggestion with no words in the event",
+   "products": [
+    "lynkfeedback"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFeedback alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fbk.test.ts; project doc claude/lynkomni-feedback-tasks.md"
+  },
+  {
+   "id": "FBK-20",
+   "title": "Each kind goes where it belongs",
+   "does": "Each kind goes where it belongs and Coming next shows only planned and in progress public ideas",
+   "products": [
+    "lynkfeedback"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFeedback alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fbk.test.ts; project doc claude/lynkomni-feedback-tasks.md"
+  },
+  {
+   "id": "BLG-02",
+   "title": "Every address is plain and never reused",
+   "does": "Every address is plain, readable and never taken twice, in any language of the title",
+   "products": [
+    "lynkblog"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkBlog alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_blg.test.ts; project doc claude/lynkomni-lynkblog-tasks.md"
+  },
+  {
+   "id": "BLG-03",
+   "title": "Reading time and contents from the post's words",
+   "does": "Reading time and contents come from the post's own words",
+   "products": [
+    "lynkblog"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkBlog alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_blg.test.ts; project doc claude/lynkomni-lynkblog-tasks.md"
+  },
+  {
+   "id": "BLG-04",
+   "title": "A claims reviewer is needed for sensitive kinds",
+   "does": "A claims reviewer is needed for sensitive kinds, figures and products, and nothing publishes without every approval",
+   "products": [
+    "lynkblog"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkBlog alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_blg.test.ts; project doc claude/lynkomni-lynkblog-tasks.md"
+  },
+  {
+   "id": "BLG-05",
+   "title": "The owner may do either part",
+   "does": "The owner may do either part, but never both on one post",
+   "products": [
+    "lynkblog"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkBlog alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_blg.test.ts; project doc claude/lynkomni-lynkblog-tasks.md"
+  },
+  {
+   "id": "BLG-06",
+   "title": "Sending back needs a reason",
+   "does": "Sending back needs a reason, and any edit after that needs every approval again",
+   "products": [
+    "lynkblog"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkBlog alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_blg.test.ts; project doc claude/lynkomni-lynkblog-tasks.md"
+  },
+  {
+   "id": "BLG-07",
+   "title": "An approved post goes out at its scheduled minute by itself",
+   "does": "An approved post goes out at its scheduled minute by itself, within a year, and can be taken back before",
+   "products": [
+    "lynkblog"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkBlog alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_blg.test.ts; project doc claude/lynkomni-lynkblog-tasks.md"
+  },
+  {
+   "id": "BLG-08",
+   "title": "A published post changes only by a dated correction a second editor approves",
+   "does": "A published post changes only by a dated correction a second editor approves, and the sitemap follows",
+   "products": [
+    "lynkblog"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkBlog alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_blg.test.ts; project doc claude/lynkomni-lynkblog-tasks.md"
+  },
+  {
+   "id": "BLG-09",
+   "title": "An archived post's address forwards forever",
+   "does": "An archived post's address forwards forever and is never given to another post",
+   "products": [
+    "lynkblog"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkBlog alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_blg.test.ts; project doc claude/lynkomni-lynkblog-tasks.md"
+  },
+  {
+   "id": "BLG-10",
+   "title": "One featured post at a time",
+   "does": "One featured post at a time, and only a published one",
+   "products": [
+    "lynkblog"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkBlog alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_blg.test.ts; project doc claude/lynkomni-lynkblog-tasks.md"
+  },
+  {
+   "id": "BLG-11",
+   "title": "Related posts share a topic or products",
+   "does": "Related posts share a topic or products, best first, at most three",
+   "products": [
+    "lynkblog"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkBlog alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_blg.test.ts; project doc claude/lynkomni-lynkblog-tasks.md"
+  },
+  {
+   "id": "BLG-12",
+   "title": "Search finds only published posts holding every word asked",
+   "does": "Search finds only published posts holding every word asked",
+   "products": [
+    "lynkblog"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkBlog alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_blg.test.ts; project doc claude/lynkomni-lynkblog-tasks.md"
+  },
+  {
+   "id": "BLG-13",
+   "title": "Prices are live and gaps are flagged",
+   "does": "Prices are live: a new price shows at once, and a price that no longer exists is flagged for a person",
+   "products": [
+    "lynkblog"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkBlog alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_blg.test.ts; project doc claude/lynkomni-lynkblog-tasks.md"
+  },
+  {
+   "id": "BLG-14",
+   "title": "A link to a page that was removed is flagged",
+   "does": "A link to a page that was removed is flagged, never silently left broken",
+   "products": [
+    "lynkblog"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkBlog alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_blg.test.ts; project doc claude/lynkomni-lynkblog-tasks.md"
+  },
+  {
+   "id": "BLG-15",
+   "title": "Every language, or English said",
+   "does": "Every language is machine-translated with its checks or keeps English and says so; a staff fix marks it edited",
+   "products": [
+    "lynkblog"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkBlog alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_blg.test.ts; project doc claude/lynkomni-lynkblog-tasks.md"
+  },
+  {
+   "id": "BLG-16",
+   "title": "LynkAssist only drafts from the post itself",
+   "does": "LynkAssist only drafts from the post itself, a person accepts, and Ask about this post answers only from it",
+   "products": [
+    "lynkblog"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkBlog alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_blg.test.ts; project doc claude/lynkomni-lynkblog-tasks.md"
+  },
+  {
+   "id": "BLG-17",
+   "title": "One Was this helpful? vote per reader",
+   "does": "One Was this helpful? vote per reader, and every reading figure under 5 stays hidden",
+   "products": [
+    "lynkblog"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkBlog alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_blg.test.ts; project doc claude/lynkomni-lynkblog-tasks.md"
+  },
+  {
+   "id": "BLG-18",
+   "title": "LynkLetter reaches only those who chose it",
+   "does": "LynkLetter sends a new post only to those who chose every post (and its topic), and the weekly digest is never empty",
+   "products": [
+    "lynkblog"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkBlog alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_blg.test.ts; project doc claude/lynkomni-lynkblog-tasks.md"
+  },
+  {
+   "id": "BLG-19",
+   "title": "Feeds and structured data",
+   "does": "Feeds carry the newest 20 posts as escaped text, and the structured data names CruxOmni Group as the publisher's parent",
+   "products": [
+    "lynkblog"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkBlog alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_blg.test.ts; project doc claude/lynkomni-lynkblog-tasks.md"
+  },
+  {
+   "id": "BLG-20",
+   "title": "Yearly review and saved offline copies",
+   "does": "A post unreviewed for a year goes back to its editor, and a saved offline copy knows when to refresh or where its post moved",
+   "products": [
+    "lynkblog"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkBlog alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_blg.test.ts; project doc claude/lynkomni-lynkblog-tasks.md"
   }
  ]
 }

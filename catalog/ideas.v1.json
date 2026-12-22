@@ -245,7 +245,24 @@
   "many_reports": {
    "window_minutes": 30,
    "count": 20
-  }
+  },
+  "tags": [
+   "leader_gap",
+   "quick_win",
+   "accessibility",
+   "translation",
+   "needs_research",
+   "many_asked"
+  ],
+  "weekly": {
+   "to": [
+    "owner",
+    "feedback_lead"
+   ],
+   "top": 5,
+   "never_empty": true
+  },
+  "drop_compare_days": 28
  },
  "keeping": {
   "suggestions": "until_deleted_or_closed_plus_two_years",
