@@ -381,3 +381,8 @@
 @container (min-width: 760px) { .ws-trlist { grid-template-columns: repeat(2, 1fr); } }
 .ws-trlist li { font-weight: 600; }
 @container (min-width: 760px) { .ws-trlist > li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.ws-bzlist p { margin: 0; font-weight: 600; }
+@container (min-width: 760px) { .ws-bzlist > p:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.ws-bzlist + .ws-soon { margin-top: 1rem; }
+.ws-bzwrite { margin-top: 1rem; }
+.ws-bzwrite + .ws-trlist { margin-top: 1rem; }

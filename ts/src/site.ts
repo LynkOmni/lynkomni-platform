@@ -393,6 +393,32 @@ export function safetyHtml(d: SiteData, L: SiteLook): string {
     + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_sf_what"))}</h2><ul class="ws-sflist" data-order="fixed" data-why="safety">${what}</ul></article><article class="ws-panel ws-contact"><h2>${esc(t("ws_sf_report"))}</h2><p class="ws-addr" translate="no">${esc(contactOf(d, "/safety"))}</p><p>${esc(t("ws_sf_checked"))}</p><p>${link("/trust/disclosure", esc(t("ws_ct_vuln")), "ws-textlink")}</p></article></div>`)
     + reveal(`<p class="ws-soon" role="note">${L.icon("ui-info")}<span>${esc(t("ws_sf_emergency"))}</span></p>${neverAsk(L)}`);
 }
+/** The pages for organisations that work with LynkOmni (Enterprise, Custom Integrations, Partner Program, Accountants, Become an
+ *  Agent, Suppliers, Advertise): each says only what the rules already promise, names no price, and shows the address
+ *  catalog/contacts.v1.json gives for that page. */
+type BizPage = { path: string; up?: string; nav: (L: SiteLook) => string; pre: string; points: number; write?: string; soon?: boolean; more?: string[] };
+const BIZ: BizPage[] = [
+  { path: "/enterprise", nav: (L) => L.t("ws_ct_ent"), pre: "ws_en", points: 4, more: ["/enterprise/integrations", "/partners"] },
+  { path: "/enterprise/integrations", up: "/enterprise", nav: (L) => L.t("ws_in_nav"), pre: "ws_in", points: 3, write: "/enterprise", more: ["/developers"] },
+  { path: "/partners", nav: (L) => L.t("ws_ct_partner"), pre: "ws_pa", points: 3, more: ["/partners/accountants", "/agents", "/suppliers", "/ads"] },
+  { path: "/partners/accountants", up: "/partners", nav: (L) => L.t("ws_pc_nav"), pre: "ws_pc", points: 3 },
+  { path: "/agents", nav: (L) => L.t("ws_ag_nav"), pre: "ws_ag", points: 4, soon: true },
+  { path: "/suppliers", nav: (L) => L.t("ws_su_nav"), pre: "ws_su", points: 3 },
+  { path: "/ads", nav: (L) => L.t("ws_ad_nav"), pre: "ws_ad", points: 5 },
+];
+export function bizHtml(d: SiteData, L: SiteLook, path: string): string {
+  const t = L.t, b = BIZ.find((x) => x.path === path)!;
+  const of = (p: string): BizPage | undefined => BIZ.find((x) => x.path === p);
+  const up = b.up ? of(b.up) : undefined;
+  const trail: [string, string][] = [["/", t("ws_home")], ...(up ? [[up.path, up.nav(L)] as [string, string]] : []), [b.path, b.nav(L)]];
+  const points = Array.from({ length: b.points }, (_, i) => `<p class="ws-panel">${esc(t(`${b.pre}_${i + 1}`))}</p>`).join("");
+  const label = (p: string): string => of(p)?.nav(L) ?? t("ws_developers");
+  const more = b.more?.length ? `<ul class="ws-dlcards ws-trlist" data-order="alpha" data-find="off" data-menu="web:biz">${menuOrder(b.more.map((p) => ({ id: p, label: label(p), path: p })), L.lang).map((r) => `<li class="ws-panel ws-contact" data-label="${esc(r.label)}"><h2>${link(r.path, esc(r.label))}</h2></li>`).join("")}</ul>` : "";
+  const addr = contactOf(d, b.write ?? b.path);
+  const write = b.write ? `<article class="ws-panel ws-contact ws-bzwrite"><h2>${link(b.write, esc(of(b.write)!.nav(L)))}</h2><p>${esc(t("ws_bz_person"))}</p></article>` : `<article class="ws-panel ws-contact ws-bzwrite"><h2>${esc(t("ws_co_write"))}</h2><p class="ws-addr" translate="no">${esc(addr)}</p><p>${esc(t("ws_bz_person"))}</p></article>`;
+  return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, trail)}${eyebrow(L.emblem, b.nav(L))}<h1 class="ws-display">${esc(t(`${b.pre}_title`))}</h1><p class="ws-lead">${esc(t(`${b.pre}_lead`))}</p></div></div></section>`
+    + reveal(`<div class="ws-dlcards ws-trlist ws-bzlist">${points}</div>${b.soon ? `<p class="ws-soon">${esc(t("ws_coming"))}</p>` : ""}${write}${more}`);
+}
 /** The trust pages: the hub (the locked trust words and the ways in), how an account is protected (only protections that exist,
  *  and never a claim that anything is perfectly secure) and how to report a security weakness (address and reply time from
  *  catalog/contacts.v1.json). */
@@ -502,6 +528,7 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/start") return startHtml(d, L);
   if (path === "/download") return downloadHtml(d, L);
   if (path === "/about") return aboutHtml(d, L);
+  if (BIZ.some((b) => b.path === path)) return bizHtml(d, L, path);
   if (path === "/trust") return trustHtml(d, L);
   if (path === "/trust/security") return trustSecurityHtml(d, L);
   if (path === "/trust/disclosure") return trustDisclosureHtml(d, L);

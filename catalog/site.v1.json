@@ -30,7 +30,14 @@
   "/safety",
   "/trust",
   "/trust/security",
-  "/trust/disclosure"
+  "/trust/disclosure",
+  "/enterprise",
+  "/enterprise/integrations",
+  "/partners",
+  "/partners/accountants",
+  "/agents",
+  "/suppliers",
+  "/ads"
  ],
  "built_kinds": [
   "product"
