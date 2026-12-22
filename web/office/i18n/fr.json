@@ -6053,7 +6053,7 @@
   "pa_remove": "Retirer",
   "pa_rule_iv_portal": "Les personnes de vos clients ne voient que les enregistrements de leurs propres sociétés, selon leur rôle. Chaque consultation et action est journalisée.",
   "pa_rule_iv_portal_buyer": "Exactement ce que cet acheteur voit dans son propre compte.",
-  "pa_rule_iv_portal_collect": "Liens à payer, prélèvement automatique, avis de règlement, certificats, envoi et frais de carte.",
+  "pa_rule_iv_portal_collect": "Liens à payer, prélèvement automatique, avis de paiement, certificats, envoi et frais de carte.",
   "pa_rule_iv_portal_join": "Laissez les personnes de vos clients rejoindre avec leur e-mail professionnel ou la connexion de leur propre entreprise.",
   "pa_run_autopay": "Lancer les prélèvements du jour",
   "pa_sample_ask": "Exemple : quelqu'un demande à rejoindre",
