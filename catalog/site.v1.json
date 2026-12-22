@@ -20,7 +20,11 @@
   "/how-it-works",
   "/faq",
   "/start",
-  "/download"
+  "/download",
+  "/about",
+  "/newsroom",
+  "/investors",
+  "/careers"
  ],
  "built_kinds": [
   "product"

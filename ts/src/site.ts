@@ -39,7 +39,7 @@ export interface SiteData { products: SiteProduct[]; groups: SiteGroup[]; pages:
   /** What the Cookies page lists (catalog/storage.v1.json): every item kept on a device, the three kinds and what LynkOmni never does. */
   storage: { kinds: string[]; never: string[]; items: { id: string; place: string; kind: string; keep: string; synced: boolean }[] };
   /** Website pages planned for a later step (they say so plainly) and addresses removed for good (catalog/addresses.v1.json system gone). */
-  planned?: string[]; gone?: string[]; solutions?: SiteSolution[] }
+  planned?: string[]; gone?: string[]; solutions?: SiteSolution[]; contacts?: Record<string, string[]> }
 export type DemoDevice = "phone" | "tablet" | "computer";
 /** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
 export interface SiteLook { t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
@@ -324,6 +324,44 @@ export function statusOf(d: SiteData, path: string): 200 | 404 | 410 {
   if (path === "/" || path === "/pricing" || path === "/motion" || path === "/payments" || path === "/legal/cookies" || path === "/names" || productAt(d, path) || pageAt(d, path) || (d.planned ?? []).includes(path)) return 200;
   return 404;
 }
+/** The company pages (locked company profile, blueprint 81): About (step 7), Newsroom (the press boilerplate, step 9), Investors (the
+ *  elevator pitch, step 8) and Careers (the core values, step 5). Their words are the profile's own, word for word; the language
+ *  count is read from the build and never typed; each email address comes from catalog/contacts.v1.json for that page. */
+const contactOf = (d: SiteData, path: string): string => (d.contacts?.[path] ?? [])[0] ?? "";
+const contactHtml = (L: SiteLook, d: SiteData, path: string, key: string): string => { const a = contactOf(d, path); return a ? `<article class="ws-panel ws-contact"><h2>${esc(L.t(key))}</h2><p class="ws-addr" translate="no">${esc(a)}</p></article>` : ""; };
+const langWord = (d: SiteData, L: SiteLook): { languages: string } => ({ languages: num(d.counts.languages, L.locale) });
+function companyHero(L: SiteLook, path: string, nav: string, title: string, lead: string, long = false): string {
+  return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", L.t("ws_home")], [path, nav]])}${eyebrow(L.emblem, nav)}<h1 class="ws-display${long ? " ws-long" : ""}">${esc(title)}</h1>${lead ? `<p class="ws-lead">${esc(lead)}</p>` : ""}</div></div></section>`;
+}
+export function aboutHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, n = langWord(d, L);
+  const glance = [1, 2, 3, 4, 5].map((i) => `<li>${esc(t(`ws_ab_glance${i}`, n))}</li>`).join("");
+  const panel = (k: string): string => `<article class="ws-panel"><h2>${esc(t(`ws_profile_${k}_title`))}</h2><p>${esc(t(`ws_profile_${k}`))}</p></article>`;
+  return companyHero(L, "/about", t("ws_ab_nav"), t("ws_ab_def"), t("ws_ab_body", n), true)
+    + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_ab_mission_h"))}</h2><p class="ws-statement">${esc(t("ws_ab_mission"))}</p></article><article class="ws-panel"><h2>${esc(t("ws_ab_vision_h"))}</h2><p class="ws-statement">${esc(t("ws_ab_vision"))}</p></article></div>`)
+    + reveal(`<div class="ws-sechead"><h2>${esc(t("ws_ab_glance"))}</h2></div><ul class="ws-glance ws-solhub" data-order="fixed" data-why="most_used">${glance}</ul>`)
+    + reveal(`<div class="ws-split ws-cards2">${panel("grow")}${panel("never")}${panel("trust")}${panel("link")}</div>`)
+    + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><p class="ws-statement">${esc(t("ws_tagline"))}</p><p>${esc(t("ws_ab_made"))}</p></article>${contactHtml(L, d, "/about", "ws_co_write")}</div>`);
+}
+export function newsroomHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t;
+  return companyHero(L, "/newsroom", t("ws_nr_nav"), t("ws_nr_nav"), t("ws_nr_lead"))
+    + reveal(`<p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(t("ws_nr_none"))}</span></p>`)
+    + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_nr_about"))}</h2><p>${esc(t("ws_nr_boiler", langWord(d, L)))}</p></article>${contactHtml(L, d, "/newsroom", "ws_nr_media")}</div>`);
+}
+export function investorsHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t;
+  const pitch = [1, 2, 3, 4].map((i) => `<p>${esc(t(`ws_inv_p${i}`, langWord(d, L)))}</p>`).join("");
+  return companyHero(L, "/investors", t("ws_inv_nav"), t("ws_ab_mission"), t("ws_inv_lead"))
+    + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel ws-pitch">${pitch}<p class="ws-statement">${esc(t("ws_tagline"))}</p></article>${contactHtml(L, d, "/investors", "ws_inv_contact")}</div>`);
+}
+export function careersHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t;
+  const values = [1, 2, 3, 4, 5, 6].map((i) => `<li class="ws-panel"><span class="ws-stepno" aria-hidden="true">${esc(num(i, L.locale))}</span><h3>${esc(t(`ws_val${i}`))}</h3><p>${esc(t(`ws_val${i}_text`))}</p></li>`).join("");
+  return companyHero(L, "/careers", t("ws_car_nav"), t("ws_ab_mission"), t("ws_car_lead"))
+    + reveal(`<div class="ws-sechead"><h2>${esc(t("ws_car_values"))}</h2></div><ol class="ws-steps ws-values" data-order="fixed" data-why="numbered">${values}</ol>`)
+    + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(t("ws_car_none"))}</span></p></article>${contactHtml(L, d, "/careers", "ws_co_write")}</div>`);
+}
 /** The download page: the four ways in that the footer lists (its ids are the page's parts, so /download#pwa lands on its card).
  *  Only what exists is offered: the browser and the installed web app now; the store apps say they are coming soon (no store
  *  badge or mark is ever drawn); LynkOmni Lite is the same app made light. */
@@ -408,6 +446,10 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/faq") return faqHtml(d, L);
   if (path === "/start") return startHtml(d, L);
   if (path === "/download") return downloadHtml(d, L);
+  if (path === "/about") return aboutHtml(d, L);
+  if (path === "/newsroom") return newsroomHtml(d, L);
+  if (path === "/investors") return investorsHtml(d, L);
+  if (path === "/careers") return careersHtml(d, L);
   const sol = solutionAt(d, path);
   if (sol) return solutionHtml(d, L, sol);
   const p = productAt(d, path);
