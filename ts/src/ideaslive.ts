@@ -57,6 +57,8 @@ export class LiveIdeas {
   views: { by: string; what: string; at: number; allowed: boolean }[] = [];
   staff = new Map<string, IdStaffRole>();
   asked = new Map<string, { last: number; never: boolean; recommendYear: number }>();
+  /** Staff-only labels on ideas (catalog/ideas.v1.json staff.tags), kept apart from the idea so they never reach the board. */
+  private tags = new Map<string, Map<string, string>>();
   private seq = 0;
   private acts = new Map<string, number[]>();
   constructor(readonly code = "7300") {}
@@ -242,6 +244,72 @@ export class LiveIdeas {
     const days = IDR.keeping.closed_keep_days * ID_DAY;
     this.ideas = this.ideas.filter((i) => !((i.status === "done" || i.status === "not_planned") && now - (i.notes[i.notes.length - 1]?.at ?? i.createdAt) > days));
     this.ratings = this.ratings.filter((r) => now - r.at <= IDR.keeping.ratings_raw_days * ID_DAY);
+  }
+  // ---- the staff feedback desk (engine; its Control Center screen is built in section 12) ------------------------------------
+  /** A staff-only label on an idea (a leader gap names the gap it answers). Logged; never on the board or in an event. */
+  tag(staff: string, id: string, tag: (typeof IDEAS.staff.tags)[number], ref = "", at = 0): IdResult {
+    const allowed = this.staff.has(staff); this.views.push({ by: staff, what: `tag:${id}`, at, allowed });
+    if (!allowed) return idNo("staff_only");
+    if (!(IDR.staff.tags as readonly string[]).includes(tag)) return idNo("not_a_tag");
+    if (tag === "leader_gap" && !ref.trim()) return idNo("needs_ref");
+    const i = this.get(id); if (!i) return idNo("not_found");
+    const m = this.tags.get(id) ?? new Map<string, string>(); m.set(tag, ref.trim()); this.tags.set(id, m);
+    return idOk(undefined);
+  }
+  tagged(staff: string, tag: string): IdResult<{ id: string; ref: string }[]> {
+    if (!this.staff.has(staff)) return idNo("staff_only");
+    return idOk([...this.tags].flatMap(([id, m]) => (m.has(tag) ? [{ id, ref: m.get(tag)! }] : [])));
+  }
+  /** Automation ideas-many-reports: a service with at least many_reports.count low ratings and suggestions in the last
+   *  many_reports.window_minutes is a possible incident; staff are alerted at once (inform only). */
+  manyReports(at: number): { service: string; count: number }[] {
+    const M = IDR.staff.many_reports, since = at - M.window_minutes * 60000, low = IDR.rating.low as readonly number[];
+    const by = new Map<string, number>();
+    for (const r of this.ratings) if (r.at > since && r.at <= at && low.includes(r.stars)) by.set(r.service, (by.get(r.service) ?? 0) + 1);
+    for (const i of this.ideas) if (i.createdAt > since && i.createdAt <= at) by.set(i.service, (by.get(i.service) ?? 0) + 1);
+    return [...by].filter(([, n]) => n >= M.count).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([service, count]) => ({ service, count }));
+  }
+  private avg100(xs: IdRating[]): number | null { return xs.length < IDR.staff.min_group ? null : Math.floor((xs.reduce((s, r) => s + r.stars, 0) * 200 + xs.length) / (2 * xs.length)); }
+  /** Automation ideas-rating-drop: this week's average against the drop_compare_days before it, for each service and each split
+   *  value; a drop of drop_alert_points_bp (a point is 10000) or more is flagged; any group under min_group is left out. */
+  ratingDrops(at: number): { service: string; split: string; key: string; before100: number; now100: number }[] {
+    const week = at - 7 * ID_DAY, back = week - IDR.staff.drop_compare_days * ID_DAY, drop = IDR.rating.drop_alert_points_bp / 100;
+    const out: { service: string; split: string; key: string; before100: number; now100: number }[] = [];
+    const services = [...new Set(this.ratings.map((r) => r.service))].sort();
+    for (const service of services) {
+      const rs = this.ratings.filter((r) => r.service === service);
+      const groups: [string, string, IdRating[]][] = [["all", "all", rs]];
+      for (const split of IDR.rating.splits) { const keys = [...new Set(rs.map((r) => String((r.context as unknown as Record<string, string>)[split] ?? "")))].filter(Boolean).sort(); for (const k of keys) groups.push([split, k, rs.filter((r) => String((r.context as unknown as Record<string, string>)[split] ?? "") === k)]); }
+      for (const [split, key, xs] of groups) {
+        const b = this.avg100(xs.filter((r) => r.at > back && r.at <= week)), n = this.avg100(xs.filter((r) => r.at > week && r.at <= at));
+        if (b !== null && n !== null && b - n >= drop) out.push({ service, split, key, before100: b, now100: n });
+      }
+    }
+    return out;
+  }
+  /** Suggestions still without a staff reply after reply_target_hours (only the system's first note). */
+  replyDue(at: number): string[] {
+    return this.ideas.filter((i) => !i.mergedInto && i.status === "under_review" && i.notes.every((n) => n.by === "system") && at - i.createdAt >= IDR.staff.reply_target_hours * ID_HOUR).map((i) => i.id);
+  }
+  /** Automation ideas-owner-weekly: the week's new ideas, moves and ideas done, the top voted on the board and each service's
+   *  average with its change; only for the owner and the feedback lead, every look logged; totals only, groups under 5 hidden;
+   *  null when the week had nothing (never sent empty). */
+  weeklySummary(staff: string, at: number): IdResult<{ newIdeas: number; moved: number; done: number; top: { id: string; votes: number }[]; services: { service: string; now100: number | null; change100: number | null }[] } | null> {
+    const role = this.staff.get(staff), allowed = !!role && (IDR.staff.weekly.to as readonly string[]).includes(role);
+    this.views.push({ by: staff, what: "weekly", at, allowed });
+    if (!allowed) return idNo("staff_only");
+    const week = at - 7 * ID_DAY, prev = week - 7 * ID_DAY;
+    const newIdeas = this.ideas.filter((i) => i.createdAt > week && i.createdAt <= at).length;
+    const moves = this.events.filter((e) => e.type === "SuggestionStatusChanged" && e.at > week && e.at <= at);
+    const ratings = this.ratings.filter((r) => r.at > week && r.at <= at);
+    if (!newIdeas && !moves.length && !ratings.length) return idOk(null);
+    const services = [...new Set(ratings.map((r) => r.service))].sort().map((service) => {
+      const now100 = this.avg100(ratings.filter((r) => r.service === service));
+      const before = this.avg100(this.ratings.filter((r) => r.service === service && r.at > prev && r.at <= week));
+      return { service, now100, change100: now100 !== null && before !== null ? now100 - before : null };
+    });
+    const top = this.board().slice(0, IDR.staff.weekly.top).filter((i) => i.votes.size >= IDR.staff.min_group).map((i) => ({ id: i.id, votes: i.votes.size }));
+    return idOk({ newIdeas, moved: moves.length, done: moves.filter((e) => e.to === "done").length, top, services });
   }
   /** LynkAssist fills in the form from what the person said (I have an idea, Something is missing); the person checks and sends it. */
   draftFrom(said: string, service: string): { kind: IdKind; service: string; title: string; text: string; suggested: true } {

@@ -17,7 +17,8 @@ import { watchNames } from "../../../ts/src/names.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import type { SiteData } from "../../../ts/src/site.js";
-import { blogFactsFrom, deskForm, deskHtml, sampleBlog } from "../../../ts/src/blogview.js";
+import { blogFactsFrom, deskForm, deskHtml, letterAct, letterTyped, sampleBlog } from "../../../ts/src/blogview.js";
+import { LiveLetter } from "../../../ts/src/letterlive.js";
 import type { Desk, DeskTab } from "../../../ts/src/blogview.js";
 import type { BlBlock, BlKind, BlSubscriber, BlTopic } from "../../../ts/src/bloglive.js";
 
@@ -48,7 +49,20 @@ const draftKey = BLOGS.create("johnny", NOW - 3_600_000, { kind: "guide", topic:
   blocks: [{ k: "heading", level: 2, text: W.english("lb_s1_h1") }, { k: "paragraph", text: W.english("lb_s1_p2") }] }).id!;
 /** LynkLetter's sample subscribers: references only (the addresses stay in the vault). */
 const SUBS: BlSubscriber[] = Array.from({ length: 23 }, (_, i): BlSubscriber => ({ ref: `s${i}`, choice: i < 9 ? "every_post" : i < 21 ? "weekly" : "off", topics: i % 4 === 0 ? ["sell"] : [], lang: "en", consent: i !== 5 }));
-const D: Desk = { t, en: (k) => W.english(k), icon, locale: C.locale(), blog: BLOGS, site: DATA.site, me: "", now: NOW, tab: "posts", open: null, form: null, reason: "", note: "", when: "2026-12-18T09:00", drafts: {}, subs: SUBS, msg: null, addKind: "paragraph" };
+/** LynkLetter's sample: 30 readers who confirmed (references only), 2 waiting for their click, 1 who left; a letter made from the
+ *  newest post, approved by Ana, tested to staff and sent; its results are the engine's own totals (no opens). */
+const LETTERS = new LiveLetter([{ id: "johnny", role: "writer" }, { id: "ana", role: "editor" }, { id: "ben", role: "writer" }, { id: "grace", role: "owner" }, { id: "sam", role: "support" }], BLOGS.facts);
+LETTERS.testList = ["johnny", "ana", "grace"];
+for (let k = 1; k <= 33; k++) { const ref = `r${k}`; LETTERS.subscribe(ref, ["blog", "product"], "en", 0, true, NOW - 9 * 86_400_000); if (k <= 31) LETTERS.confirm(ref, NOW - 9 * 86_400_000 + 600_000); }
+LETTERS.unsubscribe("r31", NOW - 8 * 86_400_000);
+{
+  const p = BLOGS.published()[0]!;
+  const id = LETTERS.create("johnny", NOW - 2 * 86_400_000, { list: "blog", subject: p.title, preheader: p.description.slice(0, 110), blocks: p.blocks }).id!;
+  LETTERS.submit("johnny", NOW - 2 * 86_400_000, id); LETTERS.review("ana", NOW - 2 * 86_400_000, id, true); LETTERS.test("johnny", NOW - 2 * 86_400_000, id, ["ana", "grace"]);
+  LETTERS.send("grace", NOW - 2 * 86_400_000, id);
+  for (let k = 0; k < 7; k++) LETTERS.visit(id, "a");
+}
+const D: Desk = { t, en: (k) => W.english(k), icon, locale: C.locale(), blog: BLOGS, site: DATA.site, me: "", now: NOW, tab: "posts", open: null, form: null, reason: "", note: "", when: "2026-12-18T09:00", drafts: {}, subs: SUBS, msg: null, addKind: "paragraph", letter: { lt: LETTERS, open: null } };
 
 const OK: Record<string, string> = { save: "lb_ok_saved", submit: "lb_ok_submitted", approve: "lb_ok_approved", claims: "lb_ok_approved", back: "lb_ok_sent_back", schedule: "lb_ok_scheduled",
   publish: "lb_ok_published", correct: "lb_ok_correction", approvefix: "lb_ok_corrected", archive: "lb_ok_archived", feature: "lb_ok_featured", unschedule: "lb_ok_saved" };
@@ -77,6 +91,7 @@ function act(a: string): void {
   const [, k = "", v = "", x = "", y = ""] = a.split(":");
   const me = GATE.me()?.person ?? "", at = D.now, key = D.open ?? "";
   D.me = me;
+  if (k === "lt") { const r = letterAct(D, v, x); D.msg = r ? { level: r.ok ? "success" : "error", text: r.text } : null; if (r?.ok) LOG.emit(`LynkLetter:${v}`, { letter: D.letter?.open ?? "" }, "server"); draw(); return; }
   if (k === "tab") { D.tab = (["posts", "review", "letter", "figures", "log"] as const).includes(v as DeskTab) ? v as DeskTab : "posts"; open(null); }
   else if (k === "open") { D.tab = D.tab === "review" ? "review" : "posts"; open(v); D.tab = "posts"; }
   else if (k === "close") open(null);
@@ -123,11 +138,12 @@ function draw(): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang"], S, W, C) + deviceChoiceHtml(DM, t) + turnFixedHtml(t, "turn_fixed_laptop") + hardwareNoneHtml(t);
   $("#log").innerHTML = LOG.html(esc, () => "", t("no_events"));
-  stateButtons($("#stateButtons"), ["signed_in", "lock_screen", "duress", "posts", "draft", "published", "review", "letter", "figures", "log"], (k) => {
+  stateButtons($("#stateButtons"), ["signed_in", "lock_screen", "duress", "posts", "draft", "published", "review", "letter", "letter_sent", "figures", "log"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); GATE.open = false; draw(); return; }
     if (k === "draft") { D.tab = "posts"; open(draftKey); }
     else if (k === "published") { D.tab = "posts"; open(BLOGS.published()[0]?.key ?? null); }
-    else if (k === "posts" || k === "review" || k === "letter" || k === "figures" || k === "log") { D.tab = k; open(null); }
+    else if (k === "letter_sent") { D.tab = "letter"; open(null); if (D.letter) D.letter.open = LETTERS.archive()[0]?.key ?? null; }
+    else if (k === "posts" || k === "review" || k === "letter" || k === "figures" || k === "log") { D.tab = k; open(null); if (D.letter) D.letter.open = null; }
     GATE.goAfterPin(() => draw()); draw();                         // the PIN is never skipped
   });
 }
@@ -149,6 +165,7 @@ function startTrail(): void {
 function typed(el: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement): void {
   const k = el.dataset["in"] ?? "", f = D.form; if (!k.startsWith("bd:")) return;
   const [, what = "", i = ""] = k.split(":"), n = Number(i), b = f?.blocks[n];
+  if (what === "lt") { letterTyped(D, i, el.value); return; }
   if (what === "reason") D.reason = el.value;
   else if (what === "note") D.note = el.value;
   else if (what === "when") D.when = el.value;

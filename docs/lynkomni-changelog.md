@@ -2,6 +2,18 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.217.0 (2026-12-22)
+Section 5's own services catch up with their leaders (catch-up 9 of 9): LynkLetter (Newsletter) is compared with the world's leading newsletter platform and beats it on fifteen points, LynkFeedback gets its staff desk engine and LynkBlog its offline saving; Johnny passed LynkLetter's 20 tasks and 19 more each for LynkFeedback and LynkBlog (20 each).
+- One register and one engine: catalog/letter.v1.json (`python3 tools/letter_register.py` after a change) with ts/src/letterlive.ts. Readers are vault references only.
+- Double opt-in always, no imports, a preference centre (lists, how often, language, a 30 or 90 day pause) with no sign-in, one click out from every letter (RFC 8058 headers), and a hard bounce, three soft bounces or a complaint stop every send.
+- An issue is written by one person, approved by an editor who did not write it, tested to the staff list on its exact version and sent only while SPF, DKIM and DMARC are found; any change needs approval and a test again.
+- Every reader gets it in their own daytime (quiet hours held to their morning in their own time zone), never twice in one of their days, weekly or monthly readers only the first issue of their week or month, and in their own language (English kept and said when a translation failed).
+- No open pixels and no click redirects: results are delivered, came back, left and marked as spam, plus visits to LynkOmni's own pages carrying the letter's tag, each hidden below 5. A subject test decides only by those visits and keeps the editor's subject when they are too few.
+- Every reader is asked once a year whether they still want it and leaves when they do not answer in 30 days. Prices and counts are live facts; typed prices, claims, competitor and retired names and broken links are refused before review.
+- The LynkBlog staff desk's Email tab shows readers by state, the letters, a new letter from the newest post, the checks, Send a test to staff, Send to readers and the results, in every language.
+- LynkFeedback's staff desk engine: an alert when 20 low ratings and reports about one service arrive within 30 minutes, rating drops after a new version or in one country, language or device (groups under 5 left out), replies due after 72 hours, staff-only leader tags that never reach the board, and the owner's weekly summary that is never sent empty. Its Control Center screen comes in section 12.
+- LynkBlog saves a post for reading offline with every live fact as it was, its version and the time; back online the copy knows to refresh after a correction or follows its post's permanent forward. The app's Saved posts screen comes in section 7.
+
 ## v0.216.0 (2026-12-22)
 LynkAssist catches up with its leader (catch-up 8 of 9): plans from a language model, harmful words, keeping nothing, answers from the records and channels are built, and Johnny passed 19 more tasks (20 of LynkAssist's tasks have passed).
 - Plans: a model proposes steps from the agent's own tools for the person's own request. Nothing runs until the person the agent works for approves them in the app or the browser, and every step still passes every check (a send still waits, a tool never given is refused). A request with signs of hidden orders gets no plan; plans are at most ten steps.
