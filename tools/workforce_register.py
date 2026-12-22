@@ -37,6 +37,11 @@ def problems(r):
         out.append("review cycles start in setup and are released")
     if r["skills"]["levels"] < 2:
         out.append("skills have levels")
+    tl = r.get("talent", {})
+    if tl.get("top_level") != r["skills"]["levels"] or not 0 < tl.get("match_min_bp", 0) <= 10000 or tl.get("min_group", 0) < 5 or tl.get("readiness", [None])[0] != "now":
+        out.append("talent: the top skill level, a match share in basis points, groups of 5 or more and readiness from now")
+    if "never decides" not in tl.get("rule", "") or "only by HR and the owner" not in tl.get("rule", ""):
+        out.append("talent: LynkAssist never decides and the sensitive parts are seen only by HR and the owner")
     def floats(x):
         return isinstance(x, float) or (isinstance(x, dict) and any(floats(v) for v in x.values())) or (isinstance(x, list) and any(floats(v) for v in x))
     if floats(r):

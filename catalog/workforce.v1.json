@@ -139,5 +139,22 @@
    "completions"
   ],
   "rule": "LynkHR owns these records. Its engine needs no books and no other service: it never brings in LynkAcc's, LynkCRM's, LynkProj's or a money engine. Pay, time and cost reach LynkAcc and LynkProj in step 5b only through their own engines."
+ },
+ "talent": {
+  "readiness": [
+   "now",
+   "one_year",
+   "two_years"
+  ],
+  "match_min_bp": 5000,
+  "min_group": 5,
+  "top_level": 4,
+  "card_months": 24,
+  "gig_states": [
+   "open",
+   "filled",
+   "closed"
+  ],
+  "rule": "LynkHR's talent parts (section 6 leader gaps skills_mobility, succession, workforce_planning, pay_equity, handbook_ids, hr_agents). Internal moves, gigs and mentors are suggestions with their reason (the share of a position's skill needs a person's confirmed levels cover, at least match_min_bp), never a decision; a person may say they do not want to be suggested, only they offer themself as a mentor or show interest in a gig, and a manager or HR (never the person) picks. Succession benches, workforce plans and pay equity are seen only by HR and the owner. Pay equity compares the usual (median) full-time yearly pay of the organisation's own groups within one job title; groups under min_group people are only counted as hidden; gaps are whole basis points; nobody is named. The handbook keeps every version and each person acknowledges the version in force themself. An ID card carries the staff id, name, job and its valid-until day (card_months after issue); its check code is shown once and kept only as a fingerprint; a guard sees only valid, expired or not valid. LynkAssist only drafts a job post or a development plan from the records, always labelled a draft; it never decides about a person."
  }
 }
