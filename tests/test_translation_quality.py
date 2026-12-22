@@ -142,3 +142,13 @@ class NoNativeSpeakerReview(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EveryPackIsTested(unittest.TestCase):
+    def test_every_word_pack_is_in_the_testing(self):
+        """A word pack (any folder with i18n packs under web/) is never left out of the full translation testing."""
+        import glob as _g
+        have = {os.path.abspath(f) for f in q.packs().values()}
+        missing = sorted(os.path.relpath(os.path.dirname(d), ROOT) for d in _g.glob(os.path.join(ROOT, "web", "**", "i18n"), recursive=True)
+                         if os.path.abspath(os.path.dirname(d)) not in have)
+        self.assertEqual(missing, [])
