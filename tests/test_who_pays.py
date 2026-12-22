@@ -11,7 +11,9 @@ class WhoPays(unittest.TestCase):
         reg = providers.registry()
         self.assertEqual(payer_problems(reg), [])
         own = {i["id"] for i in reg["items"] if i["who_pays"] == "lynkomni_own"}
-        self.assertLessEqual(own, {"edge_cdn", "mesh_relay", "logo_storage", "content_store", "fx_rates", "geo_lookup", "sms_otp"})
+        # assist_model and content_safety run LynkAssist itself, LynkOmni's own service (expense row "ai", catch-up 8, v0.216.0)
+        self.assertLessEqual(own, {"edge_cdn", "mesh_relay", "logo_storage", "content_store", "fx_rates", "geo_lookup", "sms_otp", "assist_model", "content_safety"})
+        self.assertEqual(X.PAYER["ai"], X.OWN)
         for i in reg["items"]:
             if i["kind"] in ("mobile_money", "bank_rail", "card_acquiring", "qr_rail", "identity", "checks", "voice", "post", "logistics", "biller"):
                 self.assertNotEqual(i["who_pays"], "lynkomni_own", i["id"])
