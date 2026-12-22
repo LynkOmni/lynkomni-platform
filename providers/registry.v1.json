@@ -3334,6 +3334,47 @@
     "Set status to contract_signed, then the country switches on by itself"
    ],
    "who_pays": "lynkomni_own"
+  },
+  {
+   "id": "bank_feeds",
+   "name": "Bank feeds (account information)",
+   "kind": "bank_integration",
+   "used_by": [
+    "bank_feeds"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.bank_feed_partners:BankFeed",
+   "sandbox": "services.bank_feed_partners:SandboxBankFeed",
+   "needed_from_provider": [
+    "an authorised account information service per country (open banking or the bank's own data access)",
+    "a consent page hosted by the bank or the provider, with the consent's end day",
+    "statement lines with the provider's own line id, date, amount, reference and description",
+    "signed notices when a consent is granted, refused, renewed or withdrawn at the bank",
+    "the fee per connected account, shown to the business first or inside its plan"
+   ],
+   "placeholders": [
+    {
+     "file": "services/bank_feed_partners.py",
+     "token": "SandboxBankFeed"
+    },
+    {
+     "file": "ts/src/bankfeedlive.ts",
+     "token": "SandboxBankFeed"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "Enterprise step 11 (ERP-11C, BNK-002): statement files (CSV, XLSX, OFX, QIF, MT940, CAMT.053) work everywhere meanwhile. LynkOmni never sees a bank password and keeps only the provider's consent reference.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
   }
  ],
  "later": [

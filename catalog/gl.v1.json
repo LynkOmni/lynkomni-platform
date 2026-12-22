@@ -392,5 +392,40 @@
   "max_saved_views": 50,
   "bulk_max": 500,
   "undo_days": 30
+ },
+ "bank_feeds": {
+  "rule": "A bank feed brings statement lines in through an authorised account information provider, only while the business's consent at its bank is live. The business gives consent on the bank's or the provider's own page; LynkOmni never sees or keeps a bank password and keeps only the provider's consent reference. Consent has an end day; it can be renewed before or after it ends and withdrawn at any time, and from that moment nothing more comes in. Only the provider's answer, written by the cloud, makes a consent live, ends it or renews it. Every line joins once, whether it came by feed or by file: a feed line already in from a statement file is tied to that line, never added again, and a later file keeps out what a feed already brought. A line dated in a reconciled period is held back and shown, never forced in.",
+  "partner": "bank_feeds",
+  "states": [
+   "asked",
+   "live",
+   "expired",
+   "revoked",
+   "refused"
+  ],
+  "ask_roles": [
+   "owner",
+   "manager",
+   "accountant"
+  ],
+  "end_roles": [
+   "owner",
+   "manager",
+   "accountant"
+  ],
+  "max_days": 180,
+  "renew_soon_days": 14,
+  "pull_days_max": 90,
+  "log": [
+   "asked",
+   "granted",
+   "refused",
+   "renew_asked",
+   "renewed",
+   "revoked",
+   "revoked_at_bank",
+   "pulled",
+   "pull_refused"
+  ]
  }
 }

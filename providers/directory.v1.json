@@ -3047,7 +3047,8 @@
    "name": "TrueLayer",
    "slots": [
     "bank_transfer",
-    "qr"
+    "qr",
+    "bank_feeds"
    ],
    "covers": [
     "@EEA",
@@ -3072,7 +3073,8 @@
    "id": "plaid",
    "name": "Plaid",
    "slots": [
-    "bank_transfer"
+    "bank_transfer",
+    "bank_feeds"
    ],
    "covers": [
     "US",
@@ -3099,7 +3101,8 @@
    "id": "tink",
    "name": "Tink (Visa)",
    "slots": [
-    "bank_transfer"
+    "bank_transfer",
+    "bank_feeds"
    ],
    "covers": [
     "@EEA",
@@ -3122,7 +3125,8 @@
    "id": "yapily",
    "name": "Yapily",
    "slots": [
-    "bank_transfer"
+    "bank_transfer",
+    "bank_feeds"
    ],
    "covers": [
     "@EEA",
@@ -3146,7 +3150,8 @@
    "name": "Mono",
    "slots": [
     "bank_transfer",
-    "registration_gateway"
+    "registration_gateway",
+    "bank_feeds"
    ],
    "covers": [
     "NG",
@@ -3173,7 +3178,8 @@
    "name": "Stitch",
    "slots": [
     "bank_transfer",
-    "card_acquirer"
+    "card_acquirer",
+    "bank_feeds"
    ],
    "covers": [
     "ZA"
@@ -3195,7 +3201,8 @@
    "id": "belvo",
    "name": "Belvo",
    "slots": [
-    "bank_transfer"
+    "bank_transfer",
+    "bank_feeds"
    ],
    "covers": [
     "MX",
