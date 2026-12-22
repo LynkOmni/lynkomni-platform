@@ -1,3 +1,4 @@
+import { EI_PAGES } from "../src/einvview.js";
 import { test } from "node:test";
 import { PORT_DOORS } from "../src/portview.js";
 import assert from "node:assert/strict";
@@ -47,7 +48,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EI_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("the service desk starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
@@ -613,4 +614,14 @@ test("the assets and leases pages start with a first step, and a loaded sample i
   assert.equal(X.group("DC-1").parts.length, 4);
   assert.equal(X.missing().length, 1);
   for (const c of X.ledgerCheck("2099-12-31")) assert.equal(c.register, c.ledger, c.key);
+});
+test("E-invoices wait until the country is ready; the sample shows every state and only its network answers", () => {
+  const v = view(), clean = (): string => { const h = v.draw("lynkinv", "inv_einvoice"); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; };
+  assert.ok(clean().includes(EN["of_einvoice_off"]!));
+  v.act("of:ei:sample"); const h = clean(); assert.ok(h.includes(EN["ei_sample_on"]!)); assert.ok(!h.includes(EN["of_einvoice_off"]!));
+  const X = v.ei.X, states = X.subs.map((s) => s.state).sort(); assert.deepEqual(states, ["accepted", "confirmed", "failed", "sent"]);
+  for (const w of ["ei_r_buyer", "ei_not_yet", "ei_send", "ei_send_again", "ei_sample_accept", "ei_sample_confirm"]) assert.ok(h.includes(EN[w]!.replace(/'/g, "&#39;")) || h.includes(EN[w]!), w);
+  const sent = X.subs.find((s) => s.state === "sent")!; v.act(`of:ei:ans:${sent.ref}:accepted`); assert.equal(X.shown(sent.no).compliant, true);
+  const none = X.unsent()[0]!; v.input("of:ei:who", "u-amina"); v.act(`of:ei:send:${none.no}`); assert.equal(v.ei.note!.text, EN["ei_ok_sent"]); v.act(`of:ei:send:${none.no}`); assert.equal(v.ei.note!.text, EN["ei_why_twice"]);
+  v.input("of:ei:tax", ""); clean();
 });
