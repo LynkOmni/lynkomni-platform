@@ -17,6 +17,7 @@ DEVICES = {
     "counter-tablet": ("1234", "d{}"),
     "stock-scanner": ("2468", "pin:{}"),
     "rider-phone": ("1357", "pin:{}"),
+    "motion-driver-phone": ("1357", "pin:{}"),
     "kitchen-screen": ("3691", "pin:{}"),
     "bet-counter": ("1234", "pin:{}"),
 }
@@ -55,7 +56,7 @@ class PanelNeverSkipsThePin(unittest.TestCase):
             b.close()
 
 
-LOCKS = {"stock-scanner": "lock_screen", "rider-phone": "lock_screen", "kitchen-screen": "lock_screen", "bet-counter": "lock_screen", "counter-tablet": "locked"}
+LOCKS = {"stock-scanner": "lock_screen", "rider-phone": "lock_screen", "motion-driver-phone": "lock_screen", "kitchen-screen": "lock_screen", "bet-counter": "lock_screen", "counter-tablet": "locked"}
 DOTS = ".pinpad .pdot, .lock .dots i"
 LANG = '#cLang, select[data-ctl="lang"]'
 KEYS_FIT = """() => { const k = document.querySelector('.pinpad .pkeys') || document.querySelector('.lock .soft');
