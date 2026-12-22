@@ -42,6 +42,20 @@
    "retranslated": 2,
    "texts": 108
   },
+  "bet-counter": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "8a98e3ca63e043aaeb5b1e57a23c507d9fbc2a3c963bfaefafaacfe0e75c0af3",
+   "retranslated": 8,
+   "texts": 138
+  },
   "blog-desk": {
    "checks": [
     "counts",
@@ -392,6 +406,20 @@
    "retranslated": 1,
    "texts": 23
   },
+  "shared": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "e5fec19fe607fb1670b8d6920e760cee73c4c9245612bfa4a51e55e017e9bbbd",
+   "retranslated": 3,
+   "texts": 151
+  },
   "stock-scanner": {
    "checks": [
     "counts",
@@ -475,6 +503,20 @@
    "fingerprint": "93436fb0a98450a6686f40a0bab8ce8665bf5f699cb25d0cfa3b2baa1480e029",
    "retranslated": 1,
    "texts": 14
+  },
+  "website": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "91e5b50fcb8c04c6ec4a1e84d247e70be5ca23f1db918601177395967d60e431",
+   "retranslated": 11,
+   "texts": 164
   }
  },
  "voice": "vous (polite form)"
