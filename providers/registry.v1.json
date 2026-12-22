@@ -3259,6 +3259,81 @@
     "Set status to contract_signed, then the country switches on by itself"
    ],
    "who_pays": "user"
+  },
+  {
+   "id": "assist_model",
+   "name": "Language model for LynkAssist",
+   "kind": "infrastructure",
+   "used_by": [
+    "intelligence"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.assist_partners:AssistModel",
+   "sandbox": "services.assist_partners:SandboxAssistModel",
+   "needed_from_provider": [
+    "a model API that proposes tool calls for a prompt",
+    "a signed agreement that it keeps nothing it is sent (zero data retention) and never trains on it",
+    "regions where prompts are processed",
+    "sandbox and live API keys"
+   ],
+   "placeholders": [
+    {
+     "file": "services/assist_partners.py",
+     "token": "SandboxAssistModel"
+    },
+    {
+     "file": "ts/src/agentlive.ts",
+     "token": "agSandboxPlanner"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "Catch-up 8 (v0.216.0): a model only proposes plans the person approves; every step passes the agent's checks. Until a provider with zero retention is signed, the sandbox planner reads requests into the agent's own tools.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "lynkomni_own"
+  },
+  {
+   "id": "content_safety",
+   "name": "Content safety check",
+   "kind": "infrastructure",
+   "used_by": [
+    "intelligence"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.assist_partners:ContentSafety",
+   "sandbox": "services.assist_partners:SandboxContentSafety",
+   "needed_from_provider": [
+    "harmful content checks for abuse, threats, hate, sexual content and self-harm in every interface language",
+    "a signed agreement that it keeps nothing it is sent",
+    "sandbox and live API keys"
+   ],
+   "placeholders": [
+    {
+     "file": "services/assist_partners.py",
+     "token": "SandboxContentSafety"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "Catch-up 8 (v0.216.0): LynkOmni's own English word check runs everywhere; other languages and wider checks wait for this partner.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "lynkomni_own"
   }
  ],
  "later": [
