@@ -116,6 +116,10 @@ class Platform(_Base):
         s.message_desk.on_shift = s.attendance.in_now          # who holds a role now (link attend-messages)
         from services.tracking import PlatformTracking
         s.tracking = PlatformTracking(s)                      # one tracking engine for every service (catalog/tracking.v1.json)
+        from services.checkout import Checkout
+        from services.checkout_automations import register as register_checkout_7
+        s.checkout = Checkout(s)                              # LynkCheckout in the cloud and Fix my payment (blueprint 67.9, 67.10; section 7)
+        register_checkout_7(s.flow, s)
     def mesh_for(s, ccbox, **kw):
         """A mesh relay whose state is saved in this platform's database."""
         from services.improvements import MeshRelay
