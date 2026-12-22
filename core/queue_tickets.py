@@ -129,3 +129,112 @@ def running_late(order, ticket_id):
     rest = [t for t in order if t != ticket_id]
     at = min(order.index(ticket_id) + RUNNING_LATE_PLACES, len(rest))
     return rest[:at] + [ticket_id] + rest[at:]
+
+
+# ---- journeys across sections and places (LynkQueue leader gap journey_analytics, section 6) ------------------------------
+JOURNEY_MIN_GROUP = 5         # a path or a "left at" group with fewer tickets is never shown on its own, only counted as hidden
+JOURNEY_OUTCOMES = ("served", "left", "missed", "not_served_today")
+
+
+def _avg(total, n):
+    """Whole minutes, half rounded up; None with nothing to count."""
+    return None if not n else (2 * total + n) // (2 * n)
+
+
+def journeys(places):
+    """places: [{"place": name, "tickets": [{"steps": [{"section", "at", "called", "done", "outcome"}]}]}], times in whole minutes.
+    Each ticket's steps are the sections it went through, in order (Send to adds a step); the last step's outcome is the ticket's.
+    For each place: tickets, each outcome, the usual whole journey for tickets served (first joined to last done), the usual wait
+    (joined to called) and the usual time at the counter (called to done), each over the steps that have them; then the paths
+    ("SRV>PAY") with at least JOURNEY_MIN_GROUP tickets, each with its usual journey and its slowest step by usual wait, the
+    sections people left from (5 or more), and how many tickets sit in groups too small to show. Places are listed busiest first."""
+    out = []
+    for p in places:
+        tickets = [t for t in p["tickets"] if t.get("steps")]
+        counts = {o: 0 for o in JOURNEY_OUTCOMES}
+        jt = jn = wt = wn = st = sn = 0
+        paths, left = {}, {}
+        for t in tickets:
+            steps, last = t["steps"], t["steps"][-1]
+            o = last.get("outcome")
+            if o in counts: counts[o] += 1
+            for s in steps:
+                if s.get("called") is not None: wt += s["called"] - s["at"]; wn += 1
+                if s.get("called") is not None and s.get("done") is not None and s.get("outcome") in ("served", "sent"): st += s["done"] - s["called"]; sn += 1
+            key = ">".join(s["section"] for s in steps)
+            g = paths.setdefault(key, {"n": 0, "jt": 0, "jn": 0, "w": {}})
+            g["n"] += 1
+            if o == "served" and last.get("done") is not None:
+                d = last["done"] - steps[0]["at"]; jt += d; jn += 1; g["jt"] += d; g["jn"] += 1
+            for s in steps:
+                if s.get("called") is not None:
+                    w = g["w"].setdefault(s["section"], [0, 0]); w[0] += s["called"] - s["at"]; w[1] += 1
+            if o == "left": left[last["section"]] = left.get(last["section"], 0) + 1
+        shown, hidden = [], 0
+        for key in sorted(paths, key=lambda k: (-paths[k]["n"], k)):
+            g = paths[key]
+            if g["n"] < JOURNEY_MIN_GROUP: hidden += g["n"]; continue
+            slow = sorted(g["w"].items(), key=lambda kv: (-_avg(kv[1][0], kv[1][1]), kv[0]))
+            shown.append({"path": key, "tickets": g["n"], "journey_minutes": _avg(g["jt"], g["jn"]), "slowest": slow[0][0] if slow else None})
+        left_shown = sorted(([s, n] for s, n in left.items() if n >= JOURNEY_MIN_GROUP), key=lambda x: (-x[1], x[0]))
+        out.append({"place": p["place"], "tickets": len(tickets), **counts, "journey_minutes": _avg(jt, jn), "wait_minutes": _avg(wt, wn),
+                    "serve_minutes": _avg(st, sn), "paths": shown, "left_from": left_shown,
+                    "hidden": hidden})
+    return sorted(out, key=lambda r: (-r["tickets"], r["place"]))
+
+
+# ---- the ticket holder's questions (LynkQueue leader gap ai_assistant, section 6) --------------------------------------------
+ASK_INTENTS = ("where", "how_long", "counter", "number", "running_late", "leave")
+ASK_CONFIRM = ("running_late", "leave")       # these change the ticket, so they need the person's Confirm
+
+
+def ask_answer(intent, ticket):
+    """The answer to one question about the person's own ticket, from the ticket alone: (word key, values, act needing Confirm or
+    None). ticket: {"number", "state", "place", "minutes", "counter", "late_used"}. Never a guess: a question the ticket cannot answer
+    says so."""
+    st = ticket["state"]
+    if intent not in ASK_INTENTS: return "ppl_qa_a_unknown", {}, None
+    if st not in ("waiting", "called"): return "ppl_qa_a_finished", {}, None
+    if intent == "number": return "ppl_qa_a_number", {"number": ticket["number"]}, None
+    if intent == "counter":
+        return ("ppl_qa_a_counter", {"counter": ticket["counter"]}, None) if st == "called" and ticket.get("counter") else ("ppl_qa_a_not_called", {}, None)
+    if st == "called": return "ppl_qa_a_called", {"counter": ticket.get("counter") or ""}, None
+    if intent == "where": return "ppl_qa_a_where", {"n": ticket["place"]}, None
+    if intent == "how_long": return ("ppl_qa_a_how_long", {"m": ticket["minutes"]}, None) if ticket.get("minutes") is not None else ("ppl_qa_a_no_estimate", {}, None)
+    if intent == "running_late":
+        return ("ppl_qa_a_late_used", {}, None) if ticket.get("late_used") else ("ppl_qa_a_late_confirm", {"n": RUNNING_LATE_PLACES}, "late")
+    return "ppl_qa_a_leave_confirm", {}, "leave"
+
+
+def _clean(text):
+    return "".join(c.lower() if (c.isalpha() or c.isdigit()) else " " for c in text or "")
+
+
+def ask_words(text):
+    """The words of a question that carry meaning: four letters or more (short words such as "the" or "où" count only through
+    their pieces, so they never decide a question on their own)."""
+    return {w for w in _clean(text).split() if len(w) > 3}
+
+
+def ask_pieces(text):
+    """Three-letter pieces across the words, so languages written without spaces match too."""
+    flat = _clean(text).replace(" ", "")
+    return {flat[i:i + 3] for i in range(len(flat) - 2)}
+
+
+ASK_LONG_WORD = 5     # a shared word this long names the question by itself
+
+
+def ask_intent(text, phrasings):
+    """Which question someone asked, in their own words, typed or said: phrasings is {intent: [questions in the person's language
+    and English]}. A question matches when it shares a word of five letters or more with one of the intent's questions, or when
+    at least half of its three-letter pieces are found there; among matches the most shared (a word 3, a piece 1) wins, ties to the
+    earlier intent. None when nothing matches: the answer then says what can be asked. A wrong guess is worse than none."""
+    qw, qp, best, top = ask_words(text), ask_pieces(text), None, 0
+    for intent in ASK_INTENTS:
+        for p in phrasings.get(intent, ()):
+            w, pc = qw & ask_words(p), len(qp & ask_pieces(p))
+            if not (any(len(x) >= ASK_LONG_WORD for x in w) or (qp and 2 * pc >= len(qp))): continue
+            score = 3 * len(w) + pc
+            if score > top: best, top = intent, score
+    return best

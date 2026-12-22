@@ -37,6 +37,7 @@ import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { mayShow, slotHtml, whyHtml } from "../../../ts/src/ads.js";
 import type { Ad, AdLook } from "../../../ts/src/ads.js";
+import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
 
 interface BuildData {
   icons: Record<string, string>;
@@ -206,7 +207,7 @@ const SPEAK = { t: (lang: string) => (k: string, vars: Record<string, string | n
   dir: (lang: string): "ltr" | "rtl" => (S.lang === "xx-rtl" ? "rtl" : isTest() ? "ltr" : PACKS[lang]?.dir ?? "ltr"), code: (lang: string): string => (isTest() ? "en" : lang), own: (): string => S.lang, native: (lang: string): string => PACKS[lang]?.native ?? lang };
 const phCtx = (): { online: boolean; redraw: () => void; language: string } => ({ online: S.online, redraw: draw, language: S.lang });
 /** How the LynkQueue screens look on this terminal: the ticket prints on the receipt printer, so it is not drawn on the screen too. */
-const quLook = (): QuLook => ({ ...atLook(), place: SHOP, powered: `<small class="pb">${esc(t("ppl_qu_powered", { brand: "LynkOmni" }))}</small>`, paper: false });
+const quLook = (): QuLook => ({ ...atLook(), place: SHOP, powered: `<small class="pb">${esc(t("ppl_qu_powered", { brand: "LynkOmni" }))}</small>`, paper: false, journeys: (d) => quJourneysHtml(d, quLook()) });
 const quCtx = (): { online: boolean; partner: boolean; pairCode: () => string; redraw: () => void } => ({ online: S.online, partner: !S.realUser, pairCode, redraw: draw });
 /** The ticket on the receipt printer: the place, the section, the big number, its QR, the time and the place in the queue (no name, no phone number). */
 function printTicket(): void {

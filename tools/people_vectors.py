@@ -20,6 +20,23 @@ AFTER = [None, "22222Z", "A2K9P2", "FUCKZZ", "ZZZZZY"]
 WAITING = [{"id": "a", "seq": 1}, {"id": "b", "seq": 2, "priority": True}, {"id": "c", "seq": 3}, {"id": "d", "seq": 4, "appointment": 600},
            {"id": "e", "seq": 5, "held": True}]
 PICKS = [(0, 500), (3, 500), (0, 595), (5, 700)]
+# Journeys (section 6): two places; at the first, 6 go SRV then PAY (one leaves at PAY), 5 are served at SRV only, 2 leave at SRV
+def _j(steps): return {"steps": [dict(zip(("section", "at", "called", "done", "outcome"), s)) for s in steps]}
+JOURNEY_IN = [
+    {"place": "North", "tickets": [_j([("SRV", 0, 10 + i, 18 + i, "sent"), ("PAY", 18 + i, 30 + i, 34 + i, "served")]) for i in range(5)]
+     + [_j([("SRV", 0, 12, 20, "sent"), ("PAY", 20, None, 41, "left")])]
+     + [_j([("SRV", 5, 9 + i, 13 + i, "served")]) for i in range(5)]
+     + [_j([("SRV", 0, None, 25, "left")]) for _ in range(2)]},
+    {"place": "South", "tickets": [_j([("SRV", 0, 3, 7, "served")]) for _ in range(3)]},
+]
+ASK_PHRASINGS = {"where": ["Where am I in the line?", "Où en suis-je dans la file ?", "列の何番目ですか？"], "how_long": ["How long will I wait?", "Combien de temps vais-je attendre ?", "あとどのくらい待ちますか？"],
+                 "counter": ["Which counter do I go to?", "À quel guichet dois-je aller ?"], "number": ["What is my number?", "Quel est mon numéro ?"],
+                 "running_late": ["I'm running late", "Je suis en retard"], "leave": ["I want to leave the line", "Je veux quitter la file"]}
+ASK_TEXTS = ["how long", "how long until my turn?", "où suis-je", "combien de temps", "あとどのくらい", "my number please", "I'll be late", "leave", "weather tomorrow", ""]
+ASK_TICKETS = [{"number": "SRV-A2K9P2", "state": "waiting", "place": 4, "minutes": 12, "counter": None, "late_used": False},
+               {"number": "SRV-A2K9P3", "state": "waiting", "place": 1, "minutes": None, "counter": None, "late_used": True},
+               {"number": "SRV-A2K9P4", "state": "called", "place": None, "minutes": None, "counter": "Counter 2", "late_used": False},
+               {"number": "SRV-A2K9P5", "state": "served", "place": None, "minutes": None, "counter": None, "late_used": False}]
 
 
 def build():
@@ -47,6 +64,9 @@ def build():
             "wait": [{"place": p, "avg": a, "open": o, "minutes": Q.wait_minutes(p, a, o)} for p, a, o in ((8, 6, 2), (1, 4, 3), (5, 5, 0))],
             "put_back": [{"order": ["a", "b", "c", "d", "e"], "ticket": "a", "missed": 100, "now": n, "out": Q.put_back(["a", "b", "c", "d", "e"], "a", 100, n)} for n in (110, 116)],
             "running_late": {"order": ["a", "b", "c", "d"], "ticket": "b", "out": Q.running_late(["a", "b", "c", "d"], "b")},
+            "journeys": {"in": JOURNEY_IN, "out": Q.journeys(JOURNEY_IN)},
+            "ask_intent": [{"text": x, "phrasings": ASK_PHRASINGS, "intent": Q.ask_intent(x, ASK_PHRASINGS)} for x in ASK_TEXTS],
+            "ask": [{"intent": i, "ticket": tk, "out": list(Q.ask_answer(i, tk))} for i in Q.ASK_INTENTS + ("weather",) for tk in ASK_TICKETS],
         },
         "survey": {
             "sample": [{"margin": m, "population": p, "n": S.sample_size(m, p)} for m, p in ((5, None), (3, None), (5, 1000), (10, None), (1, 100000))],
