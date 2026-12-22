@@ -53,7 +53,7 @@ export class GcView {
   private val(key: string, opts: readonly (readonly [string, string])[]): string { const v = this.f[key]; return opts.some(([a]) => a === v) ? v! : opts[0]?.[0] ?? ""; }
   private table(head: string[], rows: string[][], num: number[] = []): string {
     const h = (x: string): string => gcEsc(this.t(x));
-    return `<div class="dg-wrap${head.length > 5 ? " acl-wide" : ""}"><table class="of-table of-stack"><thead><tr>${head.map((x, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${h(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${h(head[i]!)}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    return `<div class="dg-wrap${head.length > 3 ? " acl-wide" : ""}"><table class="of-table of-stack"><thead><tr>${head.map((x, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${h(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${h(head[i]!)}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
   private acts(list: string[]): string { return list.length ? `<div class="acl-acts">${list.join("")}</div>` : ""; }
   private why = (w: string): string => `<span class="of-why">${gcEsc(this.t(w))}</span>`;
