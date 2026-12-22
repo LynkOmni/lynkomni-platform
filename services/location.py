@@ -49,7 +49,7 @@ def master_key():
 
 class PositionStore:
     def __init__(s, p, key=None, now=time.time):
-        s.p, s.db, s.now, s._master = p, p.c.store.db, now, AESGCM(key or master_key())
+        s.p, s.db, s.now, s._key, s._cipher = p, p.c.store.db, now, key, None      # the cipher is made at the first position, never at start-up
         s.db.executescript("""
         create table if not exists loc_units(unit text primary key, merchant text, subject text, kind text, added real, removed real);
         create table if not exists loc_devices(device text primary key, unit text);
@@ -62,6 +62,11 @@ class PositionStore:
         create index if not exists loc_seen_by on loc_seen(unit, day);
         create index if not exists loc_spans_by on loc_spans(unit, what);""")
 
+
+    def _master(s):
+        if s._cipher is None:
+            s._cipher = AESGCM(s._key or master_key())
+        return s._cipher
     def _now(s, now):
         return int(s.now() if now is None else now)
 
@@ -208,11 +213,11 @@ class PositionStore:
         tag = f"{unit}|{day}".encode()
         r = s.db.execute("select locked from loc_keys where unit=? and day=?", (unit, day)).fetchone()
         if r:
-            return AESGCM(s._master.decrypt(r[0][:12], r[0][12:], tag)), tag
+            return AESGCM(s._master().decrypt(r[0][:12], r[0][12:], tag)), tag
         if not make:
             return None, tag
         key, nonce = secrets.token_bytes(32), os.urandom(12)
-        s.db.execute("insert into loc_keys values(?,?,?)", (unit, day, nonce + s._master.encrypt(nonce, key, tag)))
+        s.db.execute("insert into loc_keys values(?,?,?)", (unit, day, nonce + s._master().encrypt(nonce, key, tag)))
         return AESGCM(key), tag
 
     def receive(s, m, device, fixes, now=None):
