@@ -3935,6 +3935,21 @@
    "placeholders": [],
    "done_when": "Beside the language choice, a person can suggest a better wording for any screen text (opt-in, never required, no personal data kept with it); suggestions are grouped by text and language, and only a LynkOmni staff member approves one, which then goes through tools/translation/claude_packs.py and the full translation testing (catalog/translation-quality.v1.json) and its checks like every other translation.",
    "blocks_note": "wording fixes from the people who use each language"
+  },
+  {
+   "id": "position_store_keys",
+   "name": "The position store's master key in a key service",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "There is no cloud account yet (owner action, Google Cloud account); until then the key comes from the environment or is new for each run.",
+   "placeholders": [
+    {
+     "file": "services/location.py",
+     "token": "PLACEHOLDER"
+    }
+   ],
+   "done_when": "The master key is made, held and turned over inside the cloud's key service, never leaves it, every use is logged, and tests prove that an old day still opens after a turn-over and that no day opens with a wrong key.",
+   "blocks_note": "storing real people's and vehicles' positions"
   }
  ],
  "user_actions": [
