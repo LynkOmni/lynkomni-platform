@@ -54,3 +54,87 @@ export function runningLate(order: readonly string[], id: string): string[] {
   const rest = order.filter((t) => t !== id), at = Math.min(order.indexOf(id) + RUNNING_LATE_PLACES, rest.length);
   return [...rest.slice(0, at), id, ...rest.slice(at)];
 }
+
+// ---- journeys across sections and places (leader gap journey_analytics, section 6; core/queue_tickets.py journeys) ----------
+export const JOURNEY_MIN_GROUP = 5;
+export const JOURNEY_OUTCOMES = ["served", "left", "missed", "not_served_today"] as const;
+export interface JourneyStep { section: string; at: number; called: number | null; done: number | null; outcome: string | null }
+export interface JourneyPlace { place: string; tickets: { steps: JourneyStep[] }[] }
+export interface JourneyRow { place: string; tickets: number; served: number; left: number; missed: number; not_served_today: number; journey_minutes: number | null; wait_minutes: number | null;
+  serve_minutes: number | null; paths: { path: string; tickets: number; journey_minutes: number | null; slowest: string | null }[]; left_from: [string, number][]; hidden: number }
+const jAvg = (total: number, n: number): number | null => (n ? Math.floor((2 * total + n) / (2 * n)) : null);
+const jCmp = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
+/** For each place: outcomes, the usual whole journey, wait and time at the counter, the paths with at least 5 tickets with their
+ *  slowest step, where people left (5 or more), and how many tickets sit in groups too small to show; busiest place first. */
+export function journeys(places: readonly JourneyPlace[]): JourneyRow[] {
+  const out: JourneyRow[] = [];
+  for (const p of places) {
+    const tickets = p.tickets.filter((t) => t.steps.length);
+    const counts: Record<string, number> = { served: 0, left: 0, missed: 0, not_served_today: 0 };
+    let jt = 0, jn = 0, wt = 0, wn = 0, st = 0, sn = 0;
+    const paths = new Map<string, { n: number; jt: number; jn: number; w: Map<string, [number, number]> }>(), left = new Map<string, number>();
+    for (const t of tickets) {
+      const steps = t.steps, last = steps[steps.length - 1]!, o = last.outcome ?? "";
+      if (o in counts) counts[o]! += 1;
+      for (const s of steps) {
+        if (s.called !== null) { wt += s.called - s.at; wn += 1; }
+        if (s.called !== null && s.done !== null && (s.outcome === "served" || s.outcome === "sent")) { st += s.done - s.called; sn += 1; }
+      }
+      const key = steps.map((s) => s.section).join(">");
+      const g = paths.get(key) ?? { n: 0, jt: 0, jn: 0, w: new Map() }; paths.set(key, g); g.n += 1;
+      if (o === "served" && last.done !== null) { const d = last.done - steps[0]!.at; jt += d; jn += 1; g.jt += d; g.jn += 1; }
+      for (const s of steps) if (s.called !== null) { const w = g.w.get(s.section) ?? [0, 0]; w[0] += s.called - s.at; w[1] += 1; g.w.set(s.section, w); }
+      if (o === "left") left.set(last.section, (left.get(last.section) ?? 0) + 1);
+    }
+    const shown: JourneyRow["paths"] = []; let hidden = 0;
+    for (const key of [...paths.keys()].sort((a, b) => paths.get(b)!.n - paths.get(a)!.n || jCmp(a, b))) {
+      const g = paths.get(key)!;
+      if (g.n < JOURNEY_MIN_GROUP) { hidden += g.n; continue; }
+      const slow = [...g.w.entries()].sort((a, b) => jAvg(b[1][0], b[1][1])! - jAvg(a[1][0], a[1][1])! || jCmp(a[0], b[0]));
+      shown.push({ path: key, tickets: g.n, journey_minutes: jAvg(g.jt, g.jn), slowest: slow[0]?.[0] ?? null });
+    }
+    const leftShown = [...left.entries()].filter(([, n]) => n >= JOURNEY_MIN_GROUP).sort((a, b) => b[1] - a[1] || jCmp(a[0], b[0]));
+    out.push({ place: p.place, tickets: tickets.length, served: counts["served"]!, left: counts["left"]!, missed: counts["missed"]!, not_served_today: counts["not_served_today"]!,
+      journey_minutes: jAvg(jt, jn), wait_minutes: jAvg(wt, wn), serve_minutes: jAvg(st, sn), paths: shown, left_from: leftShown, hidden });
+  }
+  return out.sort((a, b) => b.tickets - a.tickets || jCmp(a.place, b.place));
+}
+
+// ---- the ticket holder's questions (leader gap ai_assistant, section 6; core/queue_tickets.py ask_answer) -------------------
+export const ASK_INTENTS = ["where", "how_long", "counter", "number", "running_late", "leave"] as const;
+export type AskIntent = (typeof ASK_INTENTS)[number];
+export interface AskTicket { number: string; state: string; place: number | null; minutes: number | null; counter: string | null; late_used: boolean }
+/** The answer from the ticket alone: [word key, values, act that needs the person's Confirm or null]. Never a guess. */
+export function askAnswer(intent: string, tk: AskTicket): [string, Record<string, string | number>, string | null] {
+  const st = tk.state;
+  if (!(ASK_INTENTS as readonly string[]).includes(intent)) return ["ppl_qa_a_unknown", {}, null];
+  if (st !== "waiting" && st !== "called") return ["ppl_qa_a_finished", {}, null];
+  if (intent === "number") return ["ppl_qa_a_number", { number: tk.number }, null];
+  if (intent === "counter") return st === "called" && tk.counter ? ["ppl_qa_a_counter", { counter: tk.counter }, null] : ["ppl_qa_a_not_called", {}, null];
+  if (st === "called") return ["ppl_qa_a_called", { counter: tk.counter ?? "" }, null];
+  if (intent === "where") return ["ppl_qa_a_where", { n: tk.place ?? 0 }, null];
+  if (intent === "how_long") return tk.minutes !== null ? ["ppl_qa_a_how_long", { m: tk.minutes }, null] : ["ppl_qa_a_no_estimate", {}, null];
+  if (intent === "running_late") return tk.late_used ? ["ppl_qa_a_late_used", {}, null] : ["ppl_qa_a_late_confirm", { n: RUNNING_LATE_PLACES }, "late"];
+  return ["ppl_qa_a_leave_confirm", {}, "leave"];
+}
+const askClean = (text: string): string => Array.from(text ?? "").map((c) => (/[\p{L}\p{N}]/u.test(c) ? c.toLowerCase() : " ")).join("");
+/** The words that carry meaning, four letters or more (core/queue_tickets.py ask_words). */
+export const askWords = (text: string): Set<string> => new Set(askClean(text).split(/\s+/).filter((w) => Array.from(w).length > 3));
+/** Three-letter pieces across the words (ask_pieces). */
+export function askPieces(text: string): Set<string> { const f = Array.from(askClean(text).replace(/\s+/g, "")), out = new Set<string>(); for (let i = 0; i + 2 < f.length; i++) out.add(f.slice(i, i + 3).join("")); return out; }
+export const ASK_LONG_WORD = 5;
+const askShared = (a: Set<string>, b: Set<string>): string[] => [...a].filter((x) => b.has(x));
+/** Which question was asked, typed or said (core/queue_tickets.py ask_intent): a shared word of five letters or more, or half the
+ *  question's pieces, makes a match; the most shared wins; null when nothing matches. */
+export function askIntent(text: string, phrasings: Partial<Record<AskIntent, readonly string[]>>): AskIntent | null {
+  const qw = askWords(text), qp = askPieces(text); let best: AskIntent | null = null, top = 0;
+  for (const intent of ASK_INTENTS) {
+    for (const p of phrasings[intent] ?? []) {
+      const w = askShared(qw, askWords(p)), pc = askShared(qp, askPieces(p)).length;
+      if (!(w.some((x) => Array.from(x).length >= ASK_LONG_WORD) || (qp.size > 0 && 2 * pc >= qp.size))) continue;
+      const score = 3 * w.length + pc;
+      if (score > top) { best = intent; top = score; }
+    }
+  }
+  return best;
+}

@@ -160,8 +160,10 @@ def queue_page(state, ctx):
 
 
 def queue_step(state, text, ctx):
-    """One reply. Returns (new state, ends, action or None). Actions: {"join": section index}, {"running_late": True}, {"leave": True};
-    the caller asks the cloud, which passes it to the place's queue keeper."""
+    """One reply. Returns (new state, ends, action or None). Actions: {"join": section index}, {"running_late": True}, {"leave": True},
+    {"ask": intent} (a question in words on the ticket page, when ctx carries "ask" phrasings: the caller reads out
+    core.queue_tickets.ask_answer; Running late and Leave still need their number); the caller asks the cloud, which passes it to
+    the place's queue keeper."""
     s, t = dict(state), (text or "").strip()
     if s["screen"] == "sections":
         if t == "0": s["screen"] = "bye"; return s, True, None
@@ -173,6 +175,10 @@ def queue_step(state, text, ctx):
         if t == "0" or tk["state"] != "waiting": s["screen"] = "bye"; return s, True, None
         if t == "1" and not tk["late_used"]: return s, False, {"running_late": True}
         if t == "2": s["screen"] = "left"; return s, True, {"leave": True}
+        if t and not t.isdigit() and ctx.get("ask"):          # a question in the person's own words, said or typed (section 6)
+            from core import queue_tickets as QT
+            intent = QT.ask_intent(t, ctx["ask"])
+            return s, False, {"ask": intent or "unknown"}
         return s, False, None
     return s, True, None
 

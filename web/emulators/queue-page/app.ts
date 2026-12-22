@@ -46,8 +46,8 @@ function draw(): void {
 }
 function act(a: string): void {
   // The person's own buttons need the internet (the page talks to the cloud); the building's own devices do not.
-  const mineOnly = /^qu:(join|late|leave|way|atplace|pnew)/.test(a);
-  if (a.startsWith("qu:")) { if (!mineOnly || S.online || /^qu:(way|atplace|pnew)/.test(a)) Q.act(a, { online: S.online, partner: !S.realUser, pairCode, redraw: draw }); }
+  const mineOnly = /^qu:(join|late|leave|way|atplace|pnew|ask|qaok|qano)/.test(a);
+  if (a.startsWith("qu:")) { if (!mineOnly || S.online || /^qu:(way|atplace|pnew|ask|qano)/.test(a)) Q.act(a, { online: S.online, partner: !S.realUser, pairCode, redraw: draw }); }
   else if (a === "tab:ticket" || a === "tab:public") S.tab = a.slice(4) as Tab;
   draw();
 }
@@ -73,6 +73,8 @@ function panel(): void {
 function main(): void {
   S.country = DATA.packOrder[0] ?? "";
   panel(); draw();
+  // typing a question keeps every key where it is (never a redraw while typing); Ask reads it
+  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["in"] === "qu:typed") Q.phone.typed = el.value; });
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && DEV.act(b.dataset["act"] ?? "")) return; if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   $("#panel").addEventListener("change", (e) => {
     const el = e.target as HTMLInputElement & HTMLSelectElement;
