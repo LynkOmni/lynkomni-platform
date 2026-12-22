@@ -490,8 +490,9 @@ export function welcomeAct(a: string, prefix: string): boolean {
 
 // ---- Names A to Z
 /** Every name with its plain word, what it does and the names it could be confused with, A to Z. */
-export function namesIndexHtml(say?: Say, icon?: (id: string) => string): string {
-  const all = [...NM_REG.names].sort((a, b) => a.name.localeCompare(b.name, "en"));
+export function namesIndexHtml(say?: Say, icon?: (id: string) => string, publicOnly = false): string {
+  // publicOnly (the website's Names A to Z): LynkOmni's internal payment engines are never promoted to the public (billing ENGINES)
+  const all = [...NM_REG.names].filter((n) => !publicOnly || n.kind !== "engine").sort((a, b) => a.name.localeCompare(b.name, "en"));
   return `<section class="lindex" data-names="off"><h2>${nmEsc(nmSaid(say, "nm_az_title") ?? "Names A to Z")}</h2><p class="sub">${nmEsc(nmSaid(say, "nm_az_note") ?? "")}</p><ul class="list card" data-order="alpha" data-menu="names">${all.map((n) => `<li id="name-${n.id}" data-label="${nmEsc(namesMode() === "plain_first" ? plainOf(n.name, say) || n.name : n.name)}" data-plain="${nmEsc(plainOf(n.name, say))}" data-about="${nmEsc(aboutOf(n.name, say))}"><div class="rowbtn static"><span class="main"><span class="nm">${nameLabel(n.name, say, "label", namesMode(), icon)}</span>${aboutOf(n.name, say) ? `<span class="sub">${nmEsc(aboutOf(n.name, say))}</span>` : ""}</span></div></li>`).join("")}</ul></section>`;
 }
 

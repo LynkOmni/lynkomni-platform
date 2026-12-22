@@ -13,7 +13,7 @@
  */
 import { whatYouGetHtml, planCompareHtml, type TierFeatures } from "./plans.js";
 import { esc } from "./shell.js";
-import { aboutOf, forFamily, iconOf, nameLabel, plainOf } from "./names.js";
+import { aboutOf, forFamily, iconOf, nameLabel, namesIndexHtml, plainOf } from "./names.js";
 import { NAME_INFO_KEYS } from "./nameinfo.js";
 
 /** Every product page leads with its one-line description (web/nameinfo): importing the part makes those words travel with
@@ -33,7 +33,9 @@ export interface SiteData { products: SiteProduct[]; groups: SiteGroup[]; pages:
   counts: { products: number; languages: number; packs: number; countries: number }; recommended: string; yearlyMonths: number; suite: { members: string[]; family: string };
   chart: Record<"light" | "dark", { svg: string; alt: string }>;
   /** What the Cookies page lists (catalog/storage.v1.json): every item kept on a device, the three kinds and what LynkOmni never does. */
-  storage: { kinds: string[]; never: string[]; items: { id: string; place: string; kind: string; keep: string; synced: boolean }[] } }
+  storage: { kinds: string[]; never: string[]; items: { id: string; place: string; kind: string; keep: string; synced: boolean }[] };
+  /** Website pages planned for a later step (they say so plainly) and addresses removed for good (catalog/addresses.v1.json system gone). */
+  planned?: string[]; gone?: string[] }
 export type DemoDevice = "phone" | "tablet" | "computer";
 /** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
 export interface SiteLook { t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
@@ -292,6 +294,32 @@ export function cookiesHtml(d: SiteData, L: SiteLook): string {
 export function laterHtml(L: SiteLook, path: string): string {
   return `<section class="ws-hero"><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", L.t("ws_home")], [path, path]])}<p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(L.t("ws_later"))}</span></p><p>${link("/", esc(L.t("ws_home")), "ws-ghost")}</p></div></div></section>`;
 }
+/** Where to go from a page that is not there: the home page, pricing, Names A to Z and help, all real pages. */
+function wayOnHtml(L: SiteLook): string {
+  const t = L.t;
+  return `<ul class="ws-wayon">${[["/", t("ws_home")], ["/pricing", t("ws_pricing")], ["/names", t("nm_az_title")]].map(([h, w]) => `<li>${link(h!, esc(w!), "ws-ghost")}</li>`).join("")}</ul>`;
+}
+/** The designed not-found page (the served page answers 404): said plainly, never blaming the visitor, with ways on. */
+export function notFoundHtml(L: SiteLook, path: string): string {
+  return `<section class="ws-hero"><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", L.t("ws_home")], [path, path]])}<h1 class="ws-display">${esc(L.t("ws_nf_title"))}</h1>
+    <p class="ws-lead">${esc(L.t("ws_nf_text"))}</p>${wayOnHtml(L)}</div></div></section>`;
+}
+/** The designed gone page for an address removed for good (the served page answers 410). */
+export function goneHtml(L: SiteLook, path: string): string {
+  return `<section class="ws-hero"><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", L.t("ws_home")], [path, path]])}<h1 class="ws-display">${esc(L.t("ws_gone_title"))}</h1>
+    <p class="ws-lead">${esc(L.t("ws_gone_text"))}</p>${wayOnHtml(L)}</div></div></section>`;
+}
+/** Names A to Z (lynkomni.com/names): every Lynk name with its plain word and what it does, from the names register. */
+export function namesPageHtml(L: SiteLook): string {
+  return `<section class="ws-hero ws-pricehero"><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", L.t("ws_home")], ["/names", L.t("nm_az_title")]])}${eyebrow(L.emblem, L.t("ws_profile_link_title"))}<h1 class="ws-display">${esc(L.t("nm_az_title"))}</h1>
+    <p class="ws-lead">${esc(L.t("nm_az_note"))}</p></div></div></section><div class="ws-wrap ws-names">${namesIndexHtml(L.t, L.icon, true)}</div>`;
+}
+/** What a served page answers: 200 for a page (a planned page says so plainly), 410 for an address removed for good, 404 for anything else. */
+export function statusOf(d: SiteData, path: string): 200 | 404 | 410 {
+  if ((d.gone ?? []).includes(path)) return 410;
+  if (path === "/" || path === "/pricing" || path === "/motion" || path === "/payments" || path === "/legal/cookies" || path === "/names" || productAt(d, path) || pageAt(d, path) || (d.planned ?? []).includes(path)) return 200;
+  return 404;
+}
 /** The page for an address. */
 export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/") return homeHtml(d, L);
@@ -299,8 +327,11 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/motion") return motionHtml(d, L);
   if (path === "/payments") return paymentsHtml(d, L);
   if (path === "/legal/cookies") return cookiesHtml(d, L);
+  if (path === "/names") return namesPageHtml(L);
   const p = productAt(d, path);
-  return p ? productHtml(d, L, p) : laterHtml(L, path);
+  if (p) return productHtml(d, L, p);
+  const st = statusOf(d, path);
+  return st === 410 ? goneHtml(L, path) : st === 404 ? notFoundHtml(L, path) : laterHtml(L, path);
 }
 /** The skeleton shape of each page while it waits (ts/src/placeholder.ts). */
 export const shapeOf = (path: string): string => (path === "/pricing" || path === "/legal/cookies" ? "table" : path === "/" || path === "/motion" ? "cards" : "record");

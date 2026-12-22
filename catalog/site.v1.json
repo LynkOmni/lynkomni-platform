@@ -9,7 +9,8 @@
   "/payments",
   "/legal/cookies",
   "/blog",
-  "/feedback"
+  "/feedback",
+  "/names"
  ],
  "built_kinds": [
   "product"

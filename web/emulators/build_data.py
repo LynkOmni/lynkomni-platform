@@ -381,6 +381,12 @@ def plan_features(family):
     return out
 
 
+def _gone_paths():
+    """Website addresses removed for good (catalog/addresses.v1.json system gone): they answer with the designed gone page."""
+    with open(os.path.join(ROOT, "catalog", "addresses.v1.json"), encoding="utf-8") as f:
+        return list(json.load(f)["system"].get("gone", {}).get("paths", []))
+
+
 def site():
     """The website (build section 5, catalog/site.v1.json): every product with its page, Lynk name, menu group, plans and prices in
     whole US cents (services/billing.py FAMILIES), its picture in both themes, and its availability gate; the pages built so far."""
@@ -419,6 +425,8 @@ def site():
     suite = {"members": list(billing.SUITE_MEMBERS), "family": "lynksuite"}
     return {"site": {"open": open_, "counts": counts, "recommended": reg["recommended_tier"]["tier"], "yearlyMonths": billing.YEARLY_MONTHS, "suite": suite, "chart": chart, "products": out, "groups": [{"id": g["id"], "label": g["label_key"], "families": g["families"]} for g in groups],
                      "pages": [{k: v for k, v in p.items() if k in ("url", "kind", "title_key", "description_key", "breadcrumb", "langs")} for p in pages if p["breadcrumb"][-1] in built],
+                     "planned": sorted(p["breadcrumb"][-1] for p in pages if p["breadcrumb"][-1] not in built),
+                     "gone": _gone_paths(),
                      "storage": _storage_lite()}}
 
 
