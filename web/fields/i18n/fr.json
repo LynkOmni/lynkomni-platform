@@ -36,7 +36,7 @@
   "fd_one_to_fix": "1 point à corriger",
   "fd_our_side": "Un problème est survenu de notre côté. Ce n'est pas de votre faute.",
   "fd_owner_access": "Le propriétaire peut vous donner l'accès.",
-  "fd_owner_plan": "Le propriétaire peut choisir une offre plus grande dans Offres et limites.",
+  "fd_owner_plan": "Le propriétaire peut choisir une formule plus grande dans Formules et limites.",
   "fd_range": "de {from} à {to}",
   "fd_ref": "Référence {ref}. Indiquez-la si vous contactez l'assistance.",
   "fd_short": "Ce numéro est trop court. Pour {country}, les numéros ont {n} chiffres.",

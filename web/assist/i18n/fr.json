@@ -105,7 +105,7 @@
   "at_try_price": "Corriger un prix",
   "at_unconfirmed": "Cette règle du pays attend encore sa confirmation.",
   "at_usage": "{used} sur {limit} utilisées",
-  "at_usage_none": "{used} utilisées, sans limite avec votre offre",
+  "at_usage_none": "{used} utilisées, sans limite avec votre formule",
   "at_usage_title": "Questions ce mois-ci",
   "at_w_cash_mismatch": "Les espèces comptées ne correspondent pas à ce que la caisse attend.",
   "at_w_date_in_past": "Cette date est dans le passé.",
