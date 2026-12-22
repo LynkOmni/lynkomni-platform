@@ -56,6 +56,20 @@
    "retranslated": 0,
    "texts": 51
   },
+  "button-phone": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "04d9bda59dde7d92d9d99d07c1d17e4efe303d2cdb51200a350cba423ae3b714",
+   "retranslated": 1,
+   "texts": 81
+  },
   "counter-tablet": {
    "checks": [
     "counts",
@@ -125,6 +139,20 @@
    "fingerprint": "dd03db3441a1991faef500019f05169b8e3a45c16efc1cf7eae431f3b3730b3d",
    "retranslated": 0,
    "texts": 68
+  },
+  "ideas": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "7c3394f1c34efbb5ec3f71dd5cc2436b20f1774ffdb65c08f104aa13a66c85fe",
+   "retranslated": 3,
+   "texts": 83
   },
   "kitchen-screen": {
    "checks": [
@@ -223,6 +251,20 @@
    "fingerprint": "61f52e46191c6be29a84f06bceea7580c5978977d749ef5b5cd2831cf13e6c01",
    "retranslated": 4,
    "texts": 63
+  },
+  "names": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "9312986dcf3e84aaeda25e7422f99652cfb40515cf21bb88a132a7251df36b8b",
+   "retranslated": 0,
+   "texts": 84
   },
   "navigation": {
    "checks": [
