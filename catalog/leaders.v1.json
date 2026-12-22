@@ -2067,16 +2067,16 @@
     {
      "id": "demand_scheduling",
      "leader": "Demand-driven, AI-built schedules from forecasts",
-     "lynkomni": "Not yet: shifts are planned by a person",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Suggested rosters from the people needed each hour (or expected visits), fairest first, every rule kept, labelled a suggestion with the hours nobody can cover; a manager plans it",
+     "built": true,
+     "where": "ts/src/paylive.ts suggestRoster, demandFromVisits, planSuggested; ts/src/payview.ts suggestHtml (catalog/payroll.v1.json rosters.demand)"
     },
     {
      "id": "country_time_rules",
      "leader": "Country rule packs for working time, breaks and overtime",
-     "lynkomni": "Not yet: overtime rules come from the organisation's own policy; country packs mark them unconfirmed",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Daily and weekly limits and breaks: the organisation's own and each country pack's once confirmed, the stricter applied and its source shown",
+     "built": true,
+     "where": "ts/src/paylive.ts timeRules, setTimeRules, shiftProblem; country packs people.work_time (tools/country_people.py); ts/src/payview.ts timeRulesHtml"
     },
     {
      "id": "mobile_geofence",
@@ -2088,9 +2088,9 @@
     {
      "id": "shift_swaps",
      "leader": "Open shifts and swaps between employees",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Open shifts claimed by staff and approved by their manager; swaps of one's own shift accepted by the colleague and approved by a manager of both, every rule checked for the person taking it",
+     "built": true,
+     "where": "ts/src/paylive.ts postOpenShift, claimOpenShift, decideClaim, askSwap, answerSwap, approveSwap; ts/src/payview.ts openShiftsHtml, swapsHtml"
     },
     {
      "id": "visitor_preregistration",
@@ -2109,7 +2109,7 @@
    ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "compared",
+   "status": "building",
    "compared": "2026-12-18",
    "tasks_in": "6"
   },

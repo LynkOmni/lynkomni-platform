@@ -20,7 +20,18 @@ export interface PayRes { ok: boolean; why?: string; id?: string; value?: number
 export type PayKind = (typeof PYR.pay.kinds)[number];
 export interface PayRecord { id: string; person: string; from: string; yearly: number; currency: string; by: string; reason: string; state: "waiting" | "in_force" | "refused"; approvedBy: string | null; seq: number }
 export interface Allowance { id: string; person: string; kind: "allowance" | "benefit"; name: string; monthly: number; from: string; to: string | null; by: string }
-export interface Shift { id: string; person: string; day: string; start: number; end: number; by: string; agreed: boolean; shortRest: boolean }
+export interface Shift { id: string; person: string; day: string; start: number; end: number; by: string; agreed: boolean; shortRest: boolean; breakMinutes: number }
+/** A shift nobody has yet (LynkAttend's open shifts): staff on that day claim it, a manager approves the claim. */
+export interface OpenShift { id: string; day: string; start: number; end: number; breakMinutes: number; by: string; state: (typeof PYR.rosters.open_shift_states)[number]; claimant: string | null; shift: string | null }
+/** A shift offered by its person to someone else: they accept, a manager approves, then the shift moves. */
+export interface Swap { id: string; shift: string; from: string; to: string; by: string; state: (typeof PYR.rosters.swap_states)[number]; decidedBy: string | null; why: string }
+/** Working-time limits in whole minutes; null means no limit set. */
+export interface WorkTime { daily_max_minutes: number | null; weekly_max_minutes: number | null; break_after_minutes: number | null; break_minutes: number | null }
+export type WorkTimeField = keyof WorkTime;
+/** A suggested shift (never planned until a manager plans it), with the reason it was chosen. */
+export interface Suggested { person: string; day: string; start: number; end: number; breakMinutes: number; why: "py_why_fewest" }
+const WT_FIELDS = PYR.rosters.work_time_fields as readonly WorkTimeField[];
+const noLimits = (): WorkTime => ({ daily_max_minutes: null, weekly_max_minutes: null, break_after_minutes: null, break_minutes: null });
 export interface TimeLine { day: string; minutes: number; project: string }
 export interface Timesheet { id: string; person: string; week: string; lines: TimeLine[]; state: (typeof PYR.time.timesheet_states)[number]; by: string; decidedBy: string | null; why: string }
 export interface PayLine { kind: PayKind; amount: number; note: string }
@@ -67,6 +78,11 @@ export function paySplit(total: number, weights: readonly number[]): number[] {
 export class LivePay {
   records: PayRecord[] = []; extras: Allowance[] = []; shifts: Shift[] = []; sheets: Timesheet[] = []; runs: PayRun[] = []; reimbursements: Reimbursement[] = []; commissions: Reimbursement[] = []; projects: { code: string; name: string }[] = [];
   leaving: Record<string, string[]> = {};
+  openShifts: OpenShift[] = []; swaps: Swap[] = [];
+  /** The organisation's own working-time limits by country (set by HR or the owner). */
+  orgTime: Record<string, WorkTime> = {};
+  /** The country packs' working-time limits (people.work_time); only a confirmed pack's values apply. */
+  countryTime: Record<string, WorkTime & { confirmed: boolean }> = {};
   engine: PayrollEngine = new SandboxPayrollEngine();
   rail: WageRail = new SandboxWageRail();
   /** Salary already paid for a person and month (with any arrears paid since), so a back-dated raise pays only the difference. */
@@ -121,18 +137,155 @@ export class LivePay {
     this.projects.push({ code: code.trim(), name: name.trim() }); return { ok: true, id: code.trim() };
   }
   private mayManage(by: string, person: string, day: string): boolean { return this.boss(by) || this.w.above(by, person, day); }
-  planShift(o: { person: string; day: string; start: number; end: number; agreed?: boolean }, by: string): PayRes {
+  /** The minutes a shift is worked (its length less its break). */
+  private worked(s: { start: number; end: number; breakMinutes?: number }): number { return s.end - s.start - (s.breakMinutes ?? 0); }
+  /** The limits that apply in a country: the organisation's own, and the country pack's once confirmed; the stricter wins. */
+  timeRules(country: string): { rules: WorkTime; from: Record<WorkTimeField, "organisation" | "country" | "none"> } {
+    const org = this.orgTime[country] ?? noLimits(), pack = this.countryTime[country], rules = noLimits(), from = {} as Record<WorkTimeField, "organisation" | "country" | "none">;
+    for (const f of WT_FIELDS) {
+      const a = org[f], b = pack?.confirmed ? pack[f] : null;
+      // a longer break is the stricter one; for every other limit the smaller number is
+      const pick = a === null ? b : b === null ? a : f === "break_minutes" ? Math.max(a, b) : Math.min(a, b);
+      rules[f] = pick; from[f] = pick === null ? "none" : a !== null && pick === a ? "organisation" : "country";
+    }
+    return { rules, from };
+  }
+  /** HR or the owner sets the organisation's own limits for a country (whole minutes, or null for none). */
+  setTimeRules(country: string, w: WorkTime, by: string): PayRes {
+    if (!this.boss(by)) return { ok: false, why: "wf_why_role" };
+    if (!/^[A-Z]{2}$/.test(country)) return { ok: false, why: "wf_why_country" };
+    for (const f of WT_FIELDS) { const v = w[f]; if (v !== null && (!Number.isInteger(v) || v <= 0 || v > 10080)) return { ok: false, why: "pay_why_times" }; }
+    if (w.daily_max_minutes !== null && w.daily_max_minutes > 1440) return { ok: false, why: "pay_why_times" };
+    this.orgTime[country] = { ...w }; return { ok: true, id: country };
+  }
+  /** Every rule a shift must keep for a person, whoever plans it; `skip` leaves out a shift being moved, `extra` adds suggestions. */
+  private shiftProblem(person: string, s: { day: string; start: number; end: number; breakMinutes: number }, agreed: boolean, skip = "", extra: readonly { person: string; day: string; start: number; end: number; breakMinutes: number }[] = []): { why?: string; short: boolean } {
+    if (!Number.isInteger(s.start) || !Number.isInteger(s.end) || s.start < 0 || s.end <= s.start || s.end > 2880) return { why: "pay_why_times", short: false };
+    if (!Number.isInteger(s.breakMinutes) || s.breakMinutes < 0 || s.breakMinutes >= s.end - s.start) return { why: "pay_why_times", short: false };
+    if (s.end - s.start > PYR.time.longest_shift_minutes) return { why: "pay_why_long_shift", short: false };
+    const abs = (x: { day: string; start: number; end: number }): [number, number] => [dayNumber(x.day) * 1440 + x.start, dayNumber(x.day) * 1440 + x.end];
+    const others = [...this.shifts.filter((x) => x.person === person && x.id !== skip), ...extra.filter((x) => x.person === person)];
+    const [a, b] = abs(s), mine = others.map(abs);
+    if (mine.some(([x, y]) => a < y && x < b)) return { why: "pay_why_overlap", short: false };
+    const place = this.w.placed(person, s.day), { rules } = this.timeRules(place?.country ?? "");
+    if (rules.break_after_minutes !== null && rules.break_minutes !== null && s.end - s.start > rules.break_after_minutes && s.breakMinutes < rules.break_minutes) return { why: "pay_why_break", short: false };
+    if (rules.daily_max_minutes !== null && others.filter((x) => x.day === s.day).reduce((t, x) => t + this.worked(x), this.worked(s)) > rules.daily_max_minutes) return { why: "pay_why_daily_max", short: false };
+    const wk = this.weekOf(s.day);
+    if (rules.weekly_max_minutes !== null && others.filter((x) => this.weekOf(x.day) === wk).reduce((t, x) => t + this.worked(x), this.worked(s)) > rules.weekly_max_minutes) return { why: "pay_why_weekly_max", short: false };
+    const short = mine.some(([x, y]) => (y <= a && a - y < PYR.time.rest_minutes_between_shifts) || (b <= x && x - b < PYR.time.rest_minutes_between_shifts));
+    if (short && !agreed) return { why: "pay_why_rest", short };
+    return { short };
+  }
+  /** The Monday that starts a day's week. */
+  private weekOf(day: string): string { const n = dayNumber(day), back = (new Date(n * 86400000).getUTCDay() + 6) % 7; return fromDayNumber(n - back); }
+  planShift(o: { person: string; day: string; start: number; end: number; agreed?: boolean; breakMinutes?: number }, by: string): PayRes {
     const e = this.w.person(o.person); if (!e) return { ok: false, why: "wf_why_person" };
     if (!payDayOk(o.day) || !this.w.placed(e.id, o.day)) return { ok: false, why: "wf_why_not_on_staff" };
     if (!this.mayManage(by, e.id, o.day)) return { ok: false, why: "wf_why_scope" };
-    if (!Number.isInteger(o.start) || !Number.isInteger(o.end) || o.start < 0 || o.end <= o.start || o.end > 2880) return { ok: false, why: "pay_why_times" };
+    const brk = o.breakMinutes ?? 0, chk = this.shiftProblem(e.id, { day: o.day, start: o.start, end: o.end, breakMinutes: brk }, !!o.agreed);
+    if (chk.why) return { ok: false, why: chk.why };
+    const id = this.next("SHF"); this.shifts.push({ id, person: e.id, day: o.day, start: o.start, end: o.end, by, agreed: !!o.agreed, shortRest: chk.short, breakMinutes: brk }); return { ok: true, id };
+  }
+
+  // ---- open shifts and swaps (LynkAttend, leader gap shift_swaps) ---------------------------------------------------------------
+  /** Someone who manages at least one person on that day (or HR, or the owner) may post an open shift. */
+  private managesAnyone(by: string, day: string): boolean { return this.boss(by) || this.w.scope(by, day).some((p) => p.id !== by && this.w.above(by, p.id, day)); }
+  postOpenShift(o: { day: string; start: number; end: number; breakMinutes?: number }, by: string): PayRes {
+    if (!payDayOk(o.day)) return { ok: false, why: "wf_why_day" };
+    if (!this.managesAnyone(by, o.day)) return { ok: false, why: "wf_why_scope" };
+    const brk = o.breakMinutes ?? 0;
+    if (!Number.isInteger(o.start) || !Number.isInteger(o.end) || o.start < 0 || o.end <= o.start || o.end > 2880 || !Number.isInteger(brk) || brk < 0 || brk >= o.end - o.start) return { ok: false, why: "pay_why_times" };
     if (o.end - o.start > PYR.time.longest_shift_minutes) return { ok: false, why: "pay_why_long_shift" };
-    const abs = (s: { day: string; start: number; end: number }): [number, number] => [dayNumber(s.day) * 1440 + s.start, dayNumber(s.day) * 1440 + s.end];
-    const [a, b] = abs(o), mine = this.shifts.filter((s) => s.person === e.id).map(abs);
-    if (mine.some(([x, y]) => a < y && x < b)) return { ok: false, why: "pay_why_overlap" };
-    const short = mine.some(([x, y]) => (y <= a && a - y < PYR.time.rest_minutes_between_shifts) || (b <= x && x - b < PYR.time.rest_minutes_between_shifts));
-    if (short && !o.agreed) return { ok: false, why: "pay_why_rest" };
-    const id = this.next("SHF"); this.shifts.push({ id, person: e.id, day: o.day, start: o.start, end: o.end, by, agreed: !!o.agreed, shortRest: short }); return { ok: true, id };
+    const id = this.next("OPN"); this.openShifts.push({ id, day: o.day, start: o.start, end: o.end, breakMinutes: brk, by, state: "open", claimant: null, shift: null }); return { ok: true, id };
+  }
+  /** A person on staff that day claims an open shift for themselves; every rule is checked for them now and again at approval. */
+  claimOpenShift(id: string, by: string): PayRes {
+    const o = this.openShifts.find((x) => x.id === id); if (!o || o.state !== "open") return { ok: false, why: "wf_why_state" };
+    const e = this.w.person(by); if (!e || !this.w.placed(e.id, o.day)) return { ok: false, why: "wf_why_not_on_staff" };
+    const chk = this.shiftProblem(e.id, o, false); if (chk.why) return { ok: false, why: chk.why };
+    o.state = "claimed"; o.claimant = e.id; return { ok: true, id };
+  }
+  /** The claimant's manager (never the claimant) approves or refuses; a refusal puts the shift back on offer. */
+  decideClaim(id: string, yes: boolean, by: string): PayRes {
+    const o = this.openShifts.find((x) => x.id === id); if (!o || o.state !== "claimed" || !o.claimant) return { ok: false, why: "wf_why_state" };
+    if (o.claimant === by) return { ok: false, why: "wf_why_own" };
+    if (!this.mayManage(by, o.claimant, o.day)) return { ok: false, why: "wf_why_scope" };
+    if (!yes) { o.state = "open"; o.claimant = null; return { ok: true, id }; }
+    const r = this.planShift({ person: o.claimant, day: o.day, start: o.start, end: o.end, breakMinutes: o.breakMinutes }, by);
+    if (!r.ok) return r;
+    o.state = "filled"; o.shift = r.id!; return { ok: true, id: r.id! };
+  }
+  withdrawOpenShift(id: string, by: string): PayRes {
+    const o = this.openShifts.find((x) => x.id === id); if (!o || (o.state !== "open" && o.state !== "claimed")) return { ok: false, why: "wf_why_state" };
+    if (o.by !== by && !this.boss(by)) return { ok: false, why: "wf_why_scope" };
+    o.state = "withdrawn"; return { ok: true, id };
+  }
+  /** A person offers their own planned shift to someone on staff that day. */
+  askSwap(shift: string, to: string, by: string): PayRes {
+    const s = this.shifts.find((x) => x.id === shift); if (!s) return { ok: false, why: "wf_why_state" };
+    if (s.person !== by) return { ok: false, why: "wf_why_own_only" };
+    const t = this.w.person(to); if (!t || t.id === by || !this.w.placed(t.id, s.day)) return { ok: false, why: "wf_why_not_on_staff" };
+    if (this.swaps.some((x) => x.shift === shift && (x.state === "asked" || x.state === "accepted"))) return { ok: false, why: "pay_why_swap" };
+    const id = this.next("SWP"); this.swaps.push({ id, shift, from: by, to: t.id, by, state: "asked", decidedBy: null, why: "" }); return { ok: true, id };
+  }
+  /** Only the person asked answers; accepting checks every rule for them. */
+  answerSwap(id: string, yes: boolean, by: string): PayRes {
+    const w = this.swaps.find((x) => x.id === id); if (!w || w.state !== "asked") return { ok: false, why: "wf_why_state" };
+    if (w.to !== by) return { ok: false, why: "wf_why_own_only" };
+    if (!yes) { w.state = "refused"; w.decidedBy = by; return { ok: true, id }; }
+    const s = this.shifts.find((x) => x.id === w.shift)!, chk = this.shiftProblem(w.to, s, false, s.id);
+    if (chk.why) return { ok: false, why: chk.why };
+    w.state = "accepted"; return { ok: true, id };
+  }
+  /** A manager of both people (neither of them) approves; the rules are checked again and the shift moves. */
+  approveSwap(id: string, yes: boolean, by: string, reason = ""): PayRes {
+    const w = this.swaps.find((x) => x.id === id); if (!w || w.state !== "accepted") return { ok: false, why: "wf_why_state" };
+    const s = this.shifts.find((x) => x.id === w.shift); if (!s) return { ok: false, why: "wf_why_state" };
+    if (by === w.from || by === w.to) return { ok: false, why: "wf_why_own" };
+    if (!this.mayManage(by, w.from, s.day) || !this.mayManage(by, w.to, s.day)) return { ok: false, why: "wf_why_scope" };
+    if (!yes) { if (!reason.trim()) return { ok: false, why: "wf_why_reason" }; w.state = "refused"; w.decidedBy = by; w.why = reason.trim(); return { ok: true, id }; }
+    const chk = this.shiftProblem(w.to, s, false, s.id); if (chk.why) return { ok: false, why: chk.why };
+    s.person = w.to; s.by = by; s.shortRest = chk.short; w.state = "approved"; w.decidedBy = by; return { ok: true, id };
+  }
+  withdrawSwap(id: string, by: string): PayRes {
+    const w = this.swaps.find((x) => x.id === id); if (!w || (w.state !== "asked" && w.state !== "accepted")) return { ok: false, why: "wf_why_state" };
+    if (w.from !== by) return { ok: false, why: "wf_why_own_only" };
+    w.state = "withdrawn"; return { ok: true, id };
+  }
+
+  // ---- suggested rosters from demand (LynkAttend, leader gap demand_scheduling) -------------------------------------------------
+  /** People needed in each hour from expected visits in that hour and how many visits one person handles in an hour (rounded up). */
+  static demandFromVisits(visits: readonly number[], perPersonPerHour: number): number[] {
+    if (!Number.isInteger(perPersonPerHour) || perPersonPerHour <= 0) return visits.map(() => 0);
+    return visits.map((v) => (Number.isInteger(v) && v > 0 ? Math.ceil(v / perPersonPerHour) : 0));
+  }
+  /** Suggests shifts covering the people needed in each hour of a day (24 whole numbers), from the people named, fairly (the person
+   *  with the fewest minutes that week first, then in the order the people were given) and keeping every rule. Nothing is planned: a manager plans the suggestion. */
+  suggestRoster(o: { day: string; need: readonly number[]; people: readonly string[] }, by: string): PayRes & { suggestions?: Suggested[]; unmet?: number[] } {
+    if (!payDayOk(o.day) || o.need.length !== 24 || o.need.some((n) => !Number.isInteger(n) || n < 0 || n > 999)) return { ok: false, why: "pay_why_needs" };
+    if (!this.managesAnyone(by, o.day)) return { ok: false, why: "wf_why_scope" };
+    const D = PYR.rosters.demand, people = [...new Set(o.people)].filter((p) => this.w.placed(p, o.day) && this.mayManage(by, p, o.day));
+    const last = o.need.reduce((l, n, h) => (n > 0 ? h : l), -1), cover = new Array<number>(24).fill(0), out: Suggested[] = [], unmet: number[] = [];
+    const wk = this.weekOf(o.day), minutes = (p: string): number => [...this.shifts.filter((s) => s.person === p), ...out.filter((s) => s.person === p)].filter((s) => this.weekOf(s.day) === wk).reduce((t, s) => t + this.worked(s), 0);
+    for (let guard = 0; guard < 24 * 50; guard++) {
+      const h = o.need.findIndex((n, i) => cover[i]! < n && !unmet.includes(i)); if (h < 0) break;
+      const start = h * 60; let end = Math.min(start + D.shift_minutes, PYR.time.longest_shift_minutes + start, (last + 1) * 60);
+      if (end - start < D.min_shift_minutes) end = Math.min(start + D.min_shift_minutes, 1440);
+      // the break each person's country needs for a shift this long (their organisation's or confirmed country limits)
+      const brk = (p: string): number => { const { rules } = this.timeRules(this.w.placed(p, o.day)?.country ?? ""); return rules.break_after_minutes !== null && rules.break_minutes !== null && end - start > rules.break_after_minutes ? rules.break_minutes : 0; };
+      const pick = people.slice().sort((a, b) => minutes(a) - minutes(b) || people.indexOf(a) - people.indexOf(b))
+        .find((p) => !this.shiftProblem(p, { day: o.day, start, end, breakMinutes: brk(p) }, false, "", out).why);
+      if (!pick) { unmet.push(h); continue; }
+      out.push({ person: pick, day: o.day, start, end, breakMinutes: brk(pick), why: "py_why_fewest" });
+      for (let i = h; i < Math.min(24, Math.ceil(end / 60)); i++) cover[i] = cover[i]! + 1;
+    }
+    return { ok: true, suggestions: out, unmet: unmet.sort((a, b) => a - b) };
+  }
+  /** Plans the suggested shifts a manager chose; each one is checked again and any that no longer fits is left out with its reason. */
+  planSuggested(list: readonly Suggested[], by: string): PayRes & { failed?: { person: string; why: string }[] } {
+    const failed: { person: string; why: string }[] = []; let n = 0;
+    for (const s of list) { const r = this.planShift({ person: s.person, day: s.day, start: s.start, end: s.end, breakMinutes: s.breakMinutes }, by); if (r.ok) n++; else failed.push({ person: s.person, why: r.why ?? "wf_why_state" }); }
+    return { ok: n > 0 || !list.length, value: n, failed };
   }
   submitTimesheet(o: { person: string; week: string; lines: TimeLine[] }, by: string): PayRes {
     const e = this.w.person(o.person); if (!e) return { ok: false, why: "wf_why_person" };
