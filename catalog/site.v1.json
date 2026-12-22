@@ -24,7 +24,10 @@
   "/about",
   "/newsroom",
   "/investors",
-  "/careers"
+  "/careers",
+  "/contact",
+  "/support",
+  "/safety"
  ],
  "built_kinds": [
   "product"

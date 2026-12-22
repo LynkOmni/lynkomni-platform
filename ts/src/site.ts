@@ -328,7 +328,7 @@ export function statusOf(d: SiteData, path: string): 200 | 404 | 410 {
  *  elevator pitch, step 8) and Careers (the core values, step 5). Their words are the profile's own, word for word; the language
  *  count is read from the build and never typed; each email address comes from catalog/contacts.v1.json for that page. */
 const contactOf = (d: SiteData, path: string): string => (d.contacts?.[path] ?? [])[0] ?? "";
-const contactHtml = (L: SiteLook, d: SiteData, path: string, key: string): string => { const a = contactOf(d, path); return a ? `<article class="ws-panel ws-contact"><h2>${esc(L.t(key))}</h2><p class="ws-addr" translate="no">${esc(a)}</p></article>` : ""; };
+const contactBox = (L: SiteLook, d: SiteData, path: string, key: string): string => { const a = contactOf(d, path); return a ? `<article class="ws-panel ws-contact"><h2>${esc(L.t(key))}</h2><p class="ws-addr" translate="no">${esc(a)}</p></article>` : ""; };
 const langWord = (d: SiteData, L: SiteLook): { languages: string } => ({ languages: num(d.counts.languages, L.locale) });
 function companyHero(L: SiteLook, path: string, nav: string, title: string, lead: string, long = false): string {
   return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", L.t("ws_home")], [path, nav]])}${eyebrow(L.emblem, nav)}<h1 class="ws-display${long ? " ws-long" : ""}">${esc(title)}</h1>${lead ? `<p class="ws-lead">${esc(lead)}</p>` : ""}</div></div></section>`;
@@ -341,26 +341,57 @@ export function aboutHtml(d: SiteData, L: SiteLook): string {
     + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_ab_mission_h"))}</h2><p class="ws-statement">${esc(t("ws_ab_mission"))}</p></article><article class="ws-panel"><h2>${esc(t("ws_ab_vision_h"))}</h2><p class="ws-statement">${esc(t("ws_ab_vision"))}</p></article></div>`)
     + reveal(`<div class="ws-sechead"><h2>${esc(t("ws_ab_glance"))}</h2></div><ul class="ws-glance ws-solhub" data-order="fixed" data-why="most_used">${glance}</ul>`)
     + reveal(`<div class="ws-split ws-cards2">${panel("grow")}${panel("never")}${panel("trust")}${panel("link")}</div>`)
-    + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><p class="ws-statement">${esc(t("ws_tagline"))}</p><p>${esc(t("ws_ab_made"))}</p></article>${contactHtml(L, d, "/about", "ws_co_write")}</div>`);
+    + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><p class="ws-statement">${esc(t("ws_tagline"))}</p><p>${esc(t("ws_ab_made"))}</p></article>${contactBox(L, d, "/about", "ws_co_write")}</div>`);
 }
 export function newsroomHtml(d: SiteData, L: SiteLook): string {
   const t = L.t;
   return companyHero(L, "/newsroom", t("ws_nr_nav"), t("ws_nr_nav"), t("ws_nr_lead"))
     + reveal(`<p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(t("ws_nr_none"))}</span></p>`)
-    + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_nr_about"))}</h2><p>${esc(t("ws_nr_boiler", langWord(d, L)))}</p></article>${contactHtml(L, d, "/newsroom", "ws_nr_media")}</div>`);
+    + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_nr_about"))}</h2><p>${esc(t("ws_nr_boiler", langWord(d, L)))}</p></article>${contactBox(L, d, "/newsroom", "ws_nr_media")}</div>`);
 }
 export function investorsHtml(d: SiteData, L: SiteLook): string {
   const t = L.t;
   const pitch = [1, 2, 3, 4].map((i) => `<p>${esc(t(`ws_inv_p${i}`, langWord(d, L)))}</p>`).join("");
   return companyHero(L, "/investors", t("ws_inv_nav"), t("ws_ab_mission"), t("ws_inv_lead"))
-    + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel ws-pitch">${pitch}<p class="ws-statement">${esc(t("ws_tagline"))}</p></article>${contactHtml(L, d, "/investors", "ws_inv_contact")}</div>`);
+    + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel ws-pitch">${pitch}<p class="ws-statement">${esc(t("ws_tagline"))}</p></article>${contactBox(L, d, "/investors", "ws_inv_contact")}</div>`);
 }
 export function careersHtml(d: SiteData, L: SiteLook): string {
   const t = L.t;
   const values = [1, 2, 3, 4, 5, 6].map((i) => `<li class="ws-panel"><span class="ws-stepno" aria-hidden="true">${esc(num(i, L.locale))}</span><h3>${esc(t(`ws_val${i}`))}</h3><p>${esc(t(`ws_val${i}_text`))}</p></li>`).join("");
   return companyHero(L, "/careers", t("ws_car_nav"), t("ws_ab_mission"), t("ws_car_lead"))
     + reveal(`<div class="ws-sechead"><h2>${esc(t("ws_car_values"))}</h2></div><ol class="ws-steps ws-values" data-order="fixed" data-why="numbered">${values}</ol>`)
-    + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(t("ws_car_none"))}</span></p></article>${contactHtml(L, d, "/careers", "ws_co_write")}</div>`);
+    + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(t("ws_car_none"))}</span></p></article>${contactBox(L, d, "/careers", "ws_co_write")}</div>`);
+}
+/** Contact, the help page and the safety page: every address comes from catalog/contacts.v1.json for its page, every Lynk name from
+ *  the names register with its own description, and nobody is ever asked for a password, PIN or code. */
+const svcCard = (L: SiteLook, id: string, path: string): string => { const nm = nameById(id) ?? ""; const ic = iconOf(nm);
+  return `<li class="ws-card ws-solcard" data-label="${esc(nm)}">${link(path, `${ic ? `<span class="ws-mark" aria-hidden="true">${L.icon(ic)}</span>` : ""}<span class="ws-nb"><strong>${esc(nm)}</strong><span class="ws-plain">${esc(plainOf(nm, L.t))}</span></span><span class="ws-soltext">${esc(aboutOf(nm, L.t))}</span>`)}</li>`; };
+const neverAsk = (L: SiteLook): string => `<p class="ws-soon ws-never" role="note">${L.icon("ui-info")}<span>${esc(L.t("ws_ct_never"))}</span></p>`;
+export function contactHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, safety = nameById("safety") ?? "";
+  const rows: [string, string][] = [[t("ws_ct_general"), "/contact"], [t("ws_ct_help"), "/support"], [safety, "/safety"], [t("ws_ct_vuln"), "/trust/disclosure"], [t("ws_nr_nav"), "/newsroom"],
+    [t("ws_inv_nav"), "/investors"], [t("ws_car_nav"), "/careers"], [t("ws_ct_ent"), "/enterprise"], [t("ws_ct_partner"), "/partners"]];
+  const cards = menuOrder(rows.map(([label, path]) => ({ id: path, label, path })), L.lang).map((r) => `<li class="ws-panel ws-contact" data-label="${esc(r.label)}"><h2>${r.path === "/contact" ? esc(r.label) : link(r.path, esc(r.label))}</h2><p class="ws-addr" translate="no">${esc(contactOf(d, r.path))}</p></li>`).join("");
+  return companyHero(L, "/contact", t("ws_ct_nav"), t("ws_ct_nav"), t("ws_ct_lead"))
+    + reveal(`<ul class="ws-dlcards ws-ctcards" data-order="alpha" data-find="off" data-menu="web:contact">${cards}</ul><p class="ws-solopen">${esc(t("ws_ct_reply"))}</p>${neverAsk(L)}`);
+}
+function nameHero(L: SiteLook, path: string, id: string, lead: string): string {
+  const nm = nameById(id) ?? "";
+  return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", L.t("ws_home")], [path, nm]])}${eyebrow(L.icon(iconOf(nm) ?? "ui-info"), plainOf(nm, L.t))}<h1 class="ws-display">${nameLabel(nm, L.t, "header")}</h1><p class="ws-lead">${esc(lead)}</p></div></div></section>`;
+}
+export function supportHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, assist = d.products.find((p) => p.family === "lynkassist");
+  const cards = [svcCard(L, "faq", "/faq"), assist ? svcCard(L, "assist", assist.page) : "", svcCard(L, "feedback", "/feedback"), svcCard(L, "safety", "/safety")].join("");
+  return nameHero(L, "/support", "support", t("ws_su_lead"))
+    + reveal(`<ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:support">${cards}</ul>`)
+    + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel ws-contact"><h2>${esc(t("ws_co_write"))}</h2><p class="ws-addr" translate="no">${esc(contactOf(d, "/support"))}</p><p>${esc(t("ws_su_case"))}</p></article><article class="ws-panel">${neverAsk(L)}</article></div>`);
+}
+export function safetyHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, nm = nameById("safety") ?? "";
+  const what = [1, 2, 3, 4].map((i) => `<li>${esc(t(`ws_sf_r${i}`))}</li>`).join("");
+  return nameHero(L, "/safety", "safety", aboutOf(nm, t))
+    + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_sf_what"))}</h2><ul class="ws-sflist" data-order="fixed" data-why="safety">${what}</ul></article><article class="ws-panel ws-contact"><h2>${esc(t("ws_sf_report"))}</h2><p class="ws-addr" translate="no">${esc(contactOf(d, "/safety"))}</p><p>${esc(t("ws_sf_checked"))}</p><p>${link("/trust/disclosure", esc(t("ws_ct_vuln")), "ws-textlink")}</p></article></div>`)
+    + reveal(`<p class="ws-soon" role="note">${L.icon("ui-info")}<span>${esc(t("ws_sf_emergency"))}</span></p>${neverAsk(L)}`);
 }
 /** The download page: the four ways in that the footer lists (its ids are the page's parts, so /download#pwa lands on its card).
  *  Only what exists is offered: the browser and the installed web app now; the store apps say they are coming soon (no store
@@ -447,6 +478,9 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/start") return startHtml(d, L);
   if (path === "/download") return downloadHtml(d, L);
   if (path === "/about") return aboutHtml(d, L);
+  if (path === "/contact") return contactHtml(d, L);
+  if (path === "/support") return supportHtml(d, L);
+  if (path === "/safety") return safetyHtml(d, L);
   if (path === "/newsroom") return newsroomHtml(d, L);
   if (path === "/investors") return investorsHtml(d, L);
   if (path === "/careers") return careersHtml(d, L);
