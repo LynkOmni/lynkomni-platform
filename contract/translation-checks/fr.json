@@ -406,6 +406,20 @@
    "retranslated": 0,
    "texts": 73
   },
+  "plans": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "f5d32cbd60e8d70539f67758982adc4aa13b23b755ca7a0c473575653e93d0b5",
+   "retranslated": 7,
+   "texts": 701
+  },
   "portal": {
    "checks": [
     "counts",
