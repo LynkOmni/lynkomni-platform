@@ -65,7 +65,7 @@ export class EiView {
     const rows = docs.map((i) => [`<bdi class="of-nowrap">${eiEsc(i.no)}</bdi>`, eiEsc(L.customer(i.customer)?.name ?? ""), this.money(i.total, i.currency), this.stateCell(i), this.acts(i)]);
     const seller = `<section class="of-form" aria-label="${eiEsc(this.t("so_f_taxno"))}"><label class="of-field" for="eiTax"><span>${eiEsc(this.t("ei_seller_tax"))}</span><input id="eiTax" data-in="of:ei:tax" autocomplete="off" value="${eiEsc(this.tax || X.sellerTax)}" placeholder="${eiEsc(this.t("of_grid_eg", { x: this.t("so_hint_taxno") }))}"></label><div class="acl-acts">${this.btn("seller", "acl_save")}</div></section>`;
     return `${top}${off}${rule}${seller}
-      <div class="dg-wrap"><table class="of-table of-stack"><thead><tr>${head.map((h, k) => `<th${k === 2 ? ' class="of-num"' : ""}>${eiEsc(this.t(h))}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, k) => `<td${k === 2 ? ' class="of-num"' : ""} data-label="${eiEsc(this.t(head[k]!))}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+      <div class="dg-wrap acl-wide"><table class="of-table of-stack"><thead><tr>${head.map((h, k) => `<th${k === 2 ? ' class="of-num"' : ""}>${eiEsc(this.t(h))}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, k) => `<td${k === 2 ? ' class="of-num"' : ""} data-label="${eiEsc(this.t(head[k]!))}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
       <div class="acl-acts">${!this.sampleOn && wait ? this.btn("sample", "bu_load_sample") : ""}${this.btn("go:inv_list", "of_page_inv_list")}</div>`;
   }
   /** The sample: LynkInv's own sample invoices in a made-up country, one e-invoice in each state. Everything is labelled. */
