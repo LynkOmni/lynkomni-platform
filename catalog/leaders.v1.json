@@ -2542,12 +2542,144 @@
    "name": "LynkLetter",
    "kind": "platform_service",
    "home_section": "5",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Mailchimp (the most used email newsletter and marketing platform: double opt-in, segments, send-time optimisation, subject tests, deliverability)",
+   "sources": [
+    "https://mailchimp.com/solutions/email-marketing-platform/",
+    "https://mailchimp.com/resources/best-email-marketing-platforms/",
+    "https://www.techradar.com/reviews/mailchimp",
+    "https://www.capterra.com/p/110228/MailChimp/"
+   ],
+   "gaps": [
+    {
+     "id": "double_opt_in",
+     "leader": "Double opt-in is a setting a list owner may turn off",
+     "lynkomni": "Double opt-in always: nobody is on a list until they click the confirmation within 48 hours, nothing pre-ticked, and the answer never says whether an address was already there",
+     "built": true,
+     "where": "ts/src/letterlive.ts subscribe, confirm (v0.217.0)"
+    },
+    {
+     "id": "no_imports",
+     "leader": "Lists can be imported from elsewhere",
+     "lynkomni": "No list is ever imported or bought: every reader signed up and confirmed themselves",
+     "built": true,
+     "where": "ts/src/letterlive.ts importList (v0.217.0)"
+    },
+    {
+     "id": "preferences",
+     "leader": "Preference centre for groups and interests",
+     "lynkomni": "A preference centre with lists, how often (every issue, weekly, monthly), language and a 30 or 90 day pause, with no sign-in",
+     "built": true,
+     "where": "ts/src/letterlive.ts prefs, pause, resume (v0.217.0)"
+    },
+    {
+     "id": "one_click",
+     "leader": "One-click unsubscribe headers",
+     "lynkomni": "One click from every letter (RFC 8058 headers by the reader's own link and by mail), done twice changes nothing, and never undone except by the person signing up again",
+     "built": true,
+     "where": "ts/src/letterlive.ts unsubscribe, headers (v0.217.0)"
+    },
+    {
+     "id": "hygiene",
+     "leader": "Bounces and complaints handled by the platform",
+     "lynkomni": "A hard bounce, three soft bounces or a complaint stop every send at once and an import can never bring the reader back",
+     "built": true,
+     "where": "ts/src/letterlive.ts bounce, complain (v0.217.0)"
+    },
+    {
+     "id": "privacy",
+     "leader": "Open and click tracking on by default",
+     "lynkomni": "No open pixels and no click redirects: results are delivered, bounced, unsubscribed, complaints and visits to LynkOmni's own pages carrying the letter's tag, each hidden below 5",
+     "built": true,
+     "where": "ts/src/letterlive.ts results, visit (v0.217.0)"
+    },
+    {
+     "id": "approval",
+     "leader": "Approvals on higher plans",
+     "lynkomni": "An issue is approved by an editor who did not write it, on the exact version they read; any change after that needs approval and a test again",
+     "built": true,
+     "where": "ts/src/letterlive.ts review, edit (v0.217.0)"
+    },
+    {
+     "id": "test_first",
+     "leader": "Test emails before sending",
+     "lynkomni": "Sending is refused until the current version was sent to the staff test list (never a reader, at most 10 people)",
+     "built": true,
+     "where": "ts/src/letterlive.ts test, send (v0.217.0)"
+    },
+    {
+     "id": "domain",
+     "leader": "Domain authentication recommended",
+     "lynkomni": "Sending is refused while SPF, DKIM or DMARC is missing on the sending domain",
+     "built": true,
+     "where": "ts/src/letterlive.ts send domain (v0.217.0)"
+    },
+    {
+     "id": "quiet_hours",
+     "leader": "Send-time optimisation predicts a time",
+     "lynkomni": "Every reader is reached in their own daytime: quiet hours are held to the reader's morning in their own time zone, from their country",
+     "built": true,
+     "where": "ts/src/letterlive.ts ltQuietUntil, place, release (v0.217.0)"
+    },
+    {
+     "id": "once_a_day",
+     "leader": "Frequency limits through settings",
+     "lynkomni": "Never more than one letter in a reader's day, and weekly or monthly readers get only the first issue of their week or month",
+     "built": true,
+     "where": "ts/src/letterlive.ts place, wants (v0.217.0)"
+    },
+    {
+     "id": "languages",
+     "leader": "Multilingual through separate campaigns",
+     "lynkomni": "Each reader gets the letter in their own language; where the translation failed its checks English is kept and said",
+     "built": true,
+     "where": "ts/src/letterlive.ts translate, deliver (v0.217.0)"
+    },
+    {
+     "id": "subject_test",
+     "leader": "A/B tests pick winners by opens or clicks",
+     "lynkomni": "Subject tests decide only by visits to LynkOmni's own pages, and keep the editor's first subject when neither reaches 5",
+     "built": true,
+     "where": "ts/src/letterlive.ts send, pickWinner (v0.217.0)"
+    },
+    {
+     "id": "live_facts",
+     "leader": "Prices typed into the email",
+     "lynkomni": "Prices and counts are live facts read at sending time; typed prices, absolute claims, competitor and retired names and broken inside links are refused before review",
+     "built": true,
+     "where": "ts/src/letterlive.ts ltChecks, plainText (v0.217.0)"
+    },
+    {
+     "id": "still_want",
+     "leader": "Re-engagement campaigns are manual",
+     "lynkomni": "Every reader is asked once a year whether they still want it and leaves the list when they do not answer within 30 days",
+     "built": true,
+     "where": "ts/src/letterlive.ts reconfirmDue, stillWant, lapse (v0.217.0)"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "LTR-01",
+    "LTR-02",
+    "LTR-03",
+    "LTR-04",
+    "LTR-05",
+    "LTR-06",
+    "LTR-07",
+    "LTR-08",
+    "LTR-09",
+    "LTR-10",
+    "LTR-11",
+    "LTR-12",
+    "LTR-13",
+    "LTR-14",
+    "LTR-15",
+    "LTR-16",
+    "LTR-17",
+    "LTR-18",
+    "LTR-19",
+    "LTR-20"
+   ],
+   "status": "building"
   },
   {
    "id": "blog",

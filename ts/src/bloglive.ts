@@ -103,6 +103,9 @@ const has = (text: string, word: string): boolean => new RegExp(`(^|[^\\p{L}\\p{
 /** A typed price or figure: a currency sign or code beside a number, or a percentage. Live facts are blocks, never typed. */
 const TYPED = /([$€£¥₦₵]|\b(?:USD|EUR|GBP|RWF|KES|NGN|GHS|XAF|XOF|ZAR)\b)\s?\d|\d[\d.,]*\s?(%|[$€£¥₦₵]|\b(?:USD|EUR|GBP|RWF|KES|NGN|GHS|XAF|XOF|ZAR)\b)/u;
 const LINK = /\[[^\]]+\]\((\/[^)\s]*)\)/g;
+/** Shared with LynkLetter's checks (ts/src/letterlive.ts): a whole word or name in a text, and a typed price or figure. */
+export const blHas = has;
+export const blTyped = (t: string): boolean => TYPED.test(t);
 
 /** Every check of the register on one post. Errors stop the post from going to review; warnings are shown and allowed. */
 export function blChecks(p: BlPost, others: readonly BlPost[], facts: BlogFacts): BlProblem[] {

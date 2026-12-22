@@ -16,7 +16,8 @@
  "shared_homes": [
   "lynkflow",
   "lynkblog",
-  "lynkfeedback"
+  "lynkfeedback",
+  "lynkletter"
  ],
  "steps": [
   {
@@ -4118,6 +4119,266 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_ast_more.test.ts; project doc claude/lynkomni-lynkassist-tasks.md"
+  },
+  {
+   "id": "LTR-01",
+   "title": "Nobody is on the list until they confirm by email",
+   "does": "Nobody is on the list until they confirm by email, and the answer never gives away who is already there",
+   "products": [
+    "lynkletter"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkLetter alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ltr.test.ts; project doc claude/lynkomni-lynkletter-tasks.md"
+  },
+  {
+   "id": "LTR-02",
+   "title": "No list is ever imported",
+   "does": "No list is ever imported, and a reader who never confirmed gets nothing",
+   "products": [
+    "lynkletter"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkLetter alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ltr.test.ts; project doc claude/lynkomni-lynkletter-tasks.md"
+  },
+  {
+   "id": "LTR-03",
+   "title": "The preference centre changes lists, how often and language",
+   "does": "The preference centre changes lists, how often and language, and the event carries no address",
+   "products": [
+    "lynkletter"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkLetter alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ltr.test.ts; project doc claude/lynkomni-lynkletter-tasks.md"
+  },
+  {
+   "id": "LTR-04",
+   "title": "A pause of 30 days holds every letter",
+   "does": "A pause of 30 days holds every letter, then sending starts again by itself",
+   "products": [
+    "lynkletter"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkLetter alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ltr.test.ts; project doc claude/lynkomni-lynkletter-tasks.md"
+  },
+  {
+   "id": "LTR-05",
+   "title": "One click leaves from every letter",
+   "does": "One click leaves from every letter, twice changes nothing, and only the person signing up again comes back",
+   "products": [
+    "lynkletter"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkLetter alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ltr.test.ts; project doc claude/lynkomni-lynkletter-tasks.md"
+  },
+  {
+   "id": "LTR-06",
+   "title": "Hard and repeated soft bounces stop sending",
+   "does": "A hard bounce stops at once, and three soft bounces stop too",
+   "products": [
+    "lynkletter"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkLetter alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ltr.test.ts; project doc claude/lynkomni-lynkletter-tasks.md"
+  },
+  {
+   "id": "LTR-07",
+   "title": "A reader who marks a letter as spam is never sent another",
+   "does": "A reader who marks a letter as spam is never sent another",
+   "products": [
+    "lynkletter"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkLetter alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ltr.test.ts; project doc claude/lynkomni-lynkletter-tasks.md"
+  },
+  {
+   "id": "LTR-08",
+   "title": "The checks refuse prices, claims, competitors and broken links",
+   "does": "The checks refuse a typed price, a claim, a competitor, a retired name and a broken inside link before review",
+   "products": [
+    "lynkletter"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkLetter alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ltr.test.ts; project doc claude/lynkomni-lynkletter-tasks.md"
+  },
+  {
+   "id": "LTR-09",
+   "title": "Nobody approves their own issue, and a writer never sends",
+   "does": "The writer never approves their own issue and never sends; an editor who did not write it approves",
+   "products": [
+    "lynkletter"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkLetter alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ltr.test.ts; project doc claude/lynkomni-lynkletter-tasks.md"
+  },
+  {
+   "id": "LTR-10",
+   "title": "Sending waits for a test to the staff list on the exact version",
+   "does": "Sending waits for a test to the staff list on the exact version, and any change needs approval and a test again",
+   "products": [
+    "lynkletter"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkLetter alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ltr.test.ts; project doc claude/lynkomni-lynkletter-tasks.md"
+  },
+  {
+   "id": "LTR-11",
+   "title": "Nothing leaves without SPF, DKIM and DMARC",
+   "does": "Nothing leaves while SPF, DKIM or DMARC is missing on the sending domain",
+   "products": [
+    "lynkletter"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkLetter alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ltr.test.ts; project doc claude/lynkomni-lynkletter-tasks.md"
+  },
+  {
+   "id": "LTR-12",
+   "title": "Every reader is reached in their own daytime",
+   "does": "Every reader is reached in their own daytime: quiet hours are held to their morning",
+   "products": [
+    "lynkletter"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkLetter alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ltr.test.ts; project doc claude/lynkomni-lynkletter-tasks.md"
+  },
+  {
+   "id": "LTR-13",
+   "title": "Never two letters in one reader's day",
+   "does": "Never two letters in one reader's day: the second waits for their next morning",
+   "products": [
+    "lynkletter"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkLetter alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ltr.test.ts; project doc claude/lynkomni-lynkletter-tasks.md"
+  },
+  {
+   "id": "LTR-14",
+   "title": "A weekly reader gets only the first issue of their week",
+   "does": "A weekly reader gets only the first issue of their week",
+   "products": [
+    "lynkletter"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkLetter alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ltr.test.ts; project doc claude/lynkomni-lynkletter-tasks.md"
+  },
+  {
+   "id": "LTR-15",
+   "title": "Each reader gets their own language",
+   "does": "Each reader gets their own language, and English is kept and said where the translation failed",
+   "products": [
+    "lynkletter"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkLetter alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ltr.test.ts; project doc claude/lynkomni-lynkletter-tasks.md"
+  },
+  {
+   "id": "LTR-16",
+   "title": "A subject test decides only by visits",
+   "does": "A subject test decides only by visits to LynkOmni's own pages, and keeps the editor's subject when they are too few",
+   "products": [
+    "lynkletter"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkLetter alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ltr.test.ts; project doc claude/lynkomni-lynkletter-tasks.md"
+  },
+  {
+   "id": "LTR-17",
+   "title": "The subject with more visits wins",
+   "does": "With enough visits on both, the subject with more visits wins and goes to everyone else",
+   "products": [
+    "lynkletter"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkLetter alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ltr.test.ts; project doc claude/lynkomni-lynkletter-tasks.md"
+  },
+  {
+   "id": "LTR-18",
+   "title": "Results have no opens",
+   "does": "Results have no opens, and every figure below 5 stays hidden",
+   "products": [
+    "lynkletter"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkLetter alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ltr.test.ts; project doc claude/lynkomni-lynkletter-tasks.md"
+  },
+  {
+   "id": "LTR-19",
+   "title": "Once a year every reader is asked Still want this?",
+   "does": "Once a year every reader is asked Still want this?, and those who do not answer in 30 days leave",
+   "products": [
+    "lynkletter"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkLetter alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ltr.test.ts; project doc claude/lynkomni-lynkletter-tasks.md"
+  },
+  {
+   "id": "LTR-20",
+   "title": "A scheduled issue goes out by itself, with no address anywhere",
+   "does": "A scheduled issue goes out by itself; staff figures hide small groups; events and the plain text carry no address",
+   "products": [
+    "lynkletter"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkLetter alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ltr.test.ts; project doc claude/lynkomni-lynkletter-tasks.md"
   }
  ]
 }
