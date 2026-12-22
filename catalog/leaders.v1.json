@@ -2528,44 +2528,44 @@
     {
      "id": "skills_mobility",
      "leader": "Skills Cloud recommendations for internal mobility, gigs and mentors",
-     "lynkomni": "Skills and courses are recorded; recommendations and internal jobs are not built yet",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Internal moves and gigs suggested from confirmed skill levels against what each position needs (at least half covered), people opt in, gigs picked by the poster, mentors who offered; suggestions only, a manager or HR decides",
+     "built": true,
+     "where": "ts/src/talentlive.ts moves, postGig, interest, pickGig, mentorsFor; ts/src/talentview.ts hr_talent"
     },
     {
      "id": "succession",
      "leader": "Succession and talent pools",
-     "lynkomni": "Not yet (a tier feature in billing)",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Key positions with ranked successors (ready now, in one year, in two years), the holder never their own successor, at risk shown when nobody is ready now; HR and the owner only",
+     "built": true,
+     "where": "ts/src/talentlive.ts markKey, nominate, bench; ts/src/talentview.ts hr_succession"
     },
     {
      "id": "workforce_planning",
      "leader": "Strategic workforce planning",
-     "lynkomni": "Not yet (a tier feature in billing)",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Planned full-time people per unit and month against people in place on the first day and open positions, the shortfall shown; HR and the owner only",
+     "built": true,
+     "where": "ts/src/talentlive.ts planFte, planGaps; ts/src/talentview.ts hr_plan"
     },
     {
      "id": "pay_equity",
      "leader": "Pay equity analysis",
-     "lynkomni": "Not yet (a tier feature in billing)",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Usual (median) full-time yearly pay per group in the same job and its gap to the best-paid group in basis points; groups under 5 hidden, nobody named, only groups the law allows",
+     "built": true,
+     "where": "ts/src/talentlive.ts setGroup, equity; ts/src/talentview.ts hr_equity"
     },
     {
      "id": "handbook_ids",
      "leader": "Employee handbook and ID cards",
-     "lynkomni": "Not yet (tier features in billing)",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Versioned handbook kept forever, each person confirms the version in force, a list of who has not; staff ID cards with a check code kept only as a fingerprint, valid, expired or withdrawn",
+     "built": true,
+     "where": "ts/src/talentlive.ts publishHandbook, acknowledge, notAcknowledged, issueCard, revokeCard, checkCard; ts/src/talentview.ts hr_handbook"
     },
     {
      "id": "hr_agents",
      "leader": "AI agents for HR tasks",
-     "lynkomni": "Not yet: LynkAssist never decides about a person; drafting help is still to build",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "LynkAssist drafts job posts and development plans from the position and the person's confirmed skills, labelled drafts a person checks; it never decides about a person",
+     "built": true,
+     "where": "ts/src/talentlive.ts draftJobPost, draftDevelopment; ts/src/talentview.ts"
     }
    ],
    "tasks_target": 20,
