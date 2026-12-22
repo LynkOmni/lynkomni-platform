@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-hjXtr7XEViMpT4FhdrQzCmcMzuR88L4KIAluE9Cjfr8=' 'sha256-wFs8TIft1Ot6JAtFsm7m8fFprvHyO3K1FWi8NsCakNQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-hjXtr7XEViMpT4FhdrQzCmcMzuR88L4KIAluE9Cjfr8=' 'sha256-mtHHlmiwZt3hVtM4P4GVg8kSVDp0hZwVTX3leWF9/i8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -26258,7 +26258,7 @@ class BfView {
     t = (k, v) => this.c.t(k, v);
     btn(act, word, cls = "secondary") { return `<button class="${cls}" data-act="of:bf:${bfEsc(act)}">${bfEsc(this.t(word))}</button>`; }
     table(head, rows, num = []) {
-        return `<div class="dg-wrap"><table class="of-table of-stack"><thead><tr>${head.map((h, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${bfEsc(this.t(h))}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${bfEsc(this.t(head[i]))}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+        return `<div class="dg-wrap${head.length > 3 ? " acl-wide" : ""}"><table class="of-table of-stack"><thead><tr>${head.map((h, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${bfEsc(this.t(h))}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${bfEsc(this.t(head[i]))}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     }
     money(n, acct) { const ccy = this.c.books().bankCurrency(acct), d = glDecimals(ccy) ?? 2, per = 10 ** d, a = Math.abs(n); return `<bdi class="of-nowrap">${bfEsc(`${n < 0 ? "-" : ""}${ccy} ${Math.trunc(a / per).toLocaleString("en")}${d ? `.${String(a % per).padStart(d, "0")}` : ""}`)}</bdi>`; }
     name(acct) { const b = this.c.books(); return b.banks.account(acct, b.gl.entity?.currency ?? "").name || this.t("of_acct_1020"); }

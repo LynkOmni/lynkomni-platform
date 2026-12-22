@@ -29,7 +29,7 @@ export class BfView {
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private btn(act: string, word: string, cls = "secondary"): string { return `<button class="${cls}" data-act="of:bf:${bfEsc(act)}">${bfEsc(this.t(word))}</button>`; }
   private table(head: string[], rows: string[][], num: number[] = []): string {
-    return `<div class="dg-wrap"><table class="of-table of-stack"><thead><tr>${head.map((h, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${bfEsc(this.t(h))}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${bfEsc(this.t(head[i]!))}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    return `<div class="dg-wrap${head.length > 3 ? " acl-wide" : ""}"><table class="of-table of-stack"><thead><tr>${head.map((h, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${bfEsc(this.t(h))}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${bfEsc(this.t(head[i]!))}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
   private money(n: number, acct: string): string { const ccy = this.c.books().bankCurrency(acct), d = glDecimals(ccy) ?? 2, per = 10 ** d, a = Math.abs(n); return `<bdi class="of-nowrap">${bfEsc(`${n < 0 ? "-" : ""}${ccy} ${Math.trunc(a / per).toLocaleString("en")}${d ? `.${String(a % per).padStart(d, "0")}` : ""}`)}</bdi>`; }
   private name(acct: string): string { const b = this.c.books(); return b.banks.account(acct, b.gl.entity?.currency ?? "").name || this.t("of_acct_1020"); }
