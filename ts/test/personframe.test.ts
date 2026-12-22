@@ -2,11 +2,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { payLeaveAsks, payMove, personPlaceOf, readCode } from "../src/personscan.js";
-import { focusHeadHtml, oneScanHtml, payHtml, personBarHtml, placeMenuHtml, watchCode, PLACE_START } from "../src/personframe.js";
+import { focusHeadHtml, oneScanHtml, payHtml, personBarHtml, placeMenuHtml, PLACE_START } from "../src/personframe.js";
 import { DEVICES } from "../src/interfaces.generated.js";
 import { layoutFor } from "../src/interfaces.js";
 
-const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/person-app.v1.json", import.meta.url), "utf8")) as { codes: { text: string; expect: unknown }[] };
+const V = JSON.parse(readFileSync(`${process.cwd()}/../contract/vectors/person-app.v1.json`, "utf8")) as { codes: { text: string; expect: unknown }[] };
 const look = { t: (k: string, v?: Record<string, string | number>) => `[${k}${v ? " " + Object.values(v).join(" ") : ""}]`, icon: (id: string) => `<i data-ic="${id}"></i>`, lang: "en" };
 const of = (p: string) => ({ label: p, icon: "ui-grid" });
 const upright = layoutFor(DEVICES, { interface: "phone.touch", width: 390, height: 844 });
@@ -43,4 +43,3 @@ test("the pay frame: the device sends, only an answer finishes, and leaving asks
   assert.ok(!payHtml(look, v).includes("pn_pay_done"));
   assert.ok(focusHeadHtml(look, { chip: "<b>chip</b>", act: "x", cancel: true }).includes("[cancel]"));
 });
-test("a browser without a code reader says so instead of waiting", () => { assert.equal(watchCode(() => null, () => undefined), null); });

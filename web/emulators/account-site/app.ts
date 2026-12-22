@@ -49,7 +49,7 @@ import type { PtView } from "../../../ts/src/portallive.js";
 import { TERMS_IN_FORCE, cardPlanName, contactWaitSeconds, coolOffSeconds, mayNow } from "../../../ts/src/protection.js";
 import { watchNames, namePair, nameEntries, namesChoice, namesAct, namesSheet, namesFocusOf, focusName, renameNotices, renameAct } from "../../../ts/src/names.js";
 import { NAME_INFO_KEYS } from "../../../ts/src/nameinfo.js";
-import { canWatch, focusHeadHtml, payHtml, personBarHtml, placeMenuHtml, oneScanHtml, watchCode, PLACE_START } from "../../../ts/src/personframe.js";
+import { focusHeadHtml, payHtml, personBarHtml, placeMenuHtml, oneScanHtml, watchCode, PLACE_START } from "../../../ts/src/personframe.js";
 import type { PersonLook } from "../../../ts/src/personframe.js";
 import { payLeaveAsks, payMove, readCode } from "../../../ts/src/personscan.js";
 import type { CodeRead, PayStep } from "../../../ts/src/personscan.js";
@@ -390,12 +390,11 @@ function camOff(): void { CAM?.stop(); CAM?.stream.getTracks().forEach((tr) => t
 const readScan = (text: string): void => { S.scan.text = text; S.scan.read = readCode(text); };
 const video = (): HTMLVideoElement | null => document.querySelector<HTMLVideoElement>("#pnVideo");
 async function camOn(): Promise<void> {
-  if (!canWatch() || (await PM_GATE.need("camera")) !== "use") { S.scan.camera = "none"; draw(); return; }
+  if ((await PM_GATE.need("camera")) !== "use") { S.scan.camera = "none"; draw(); return; }
   const stream = await openCamera();
   if (!stream || S.screen !== "scan") { stream?.getTracks().forEach((tr) => tr.stop()); S.scan.camera = stream ? "off" : "none"; draw(); return; }
   S.scan.camera = "on";
   const stop = watchCode(video, (text) => { camOff(); readScan(text); draw(); });
-  if (!stop) { stream.getTracks().forEach((tr) => tr.stop()); S.scan.camera = "none"; draw(); return; }
   CAM = { stream, stop }; draw();
 }
 /** After every draw: the camera's picture goes back into the new screen, and the camera closes as soon as the person leaves Scan. */
