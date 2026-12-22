@@ -2450,15 +2450,15 @@
      "id": "team_publishing",
      "leader": "Team Publishing: work in progress, ready for review, approved, published, with assignment",
      "lynkomni": "Draft, in review, approved and published; the writer never approves their own article; every move dated and named",
-     "built": true,
-     "where": "12"
+     "built": false,
+     "build_in": "12"
     },
     {
      "id": "verification",
      "leader": "Article verification rules and reminders to review",
      "lynkomni": "Each article carries its review-by day by kind (money and safety sooner); an overdue article is flagged on the page for staff and listed for its owner",
-     "built": true,
-     "where": "12"
+     "built": false,
+     "build_in": "12"
     },
     {
      "id": "content_blocks",
@@ -2492,8 +2492,8 @@
      "id": "content_gaps",
      "leader": "Content cues: searches with no results and trending topics",
      "lynkomni": "Searches that found nothing and articles that did not help, as totals by words and language, shown to staff from 5 up",
-     "built": true,
-     "where": "12"
+     "built": false,
+     "build_in": "12"
     },
     {
      "id": "scheduled_publishing",
@@ -2603,8 +2603,8 @@
      "id": "swarming",
      "leader": "Swarming with Expert Finder",
      "lynkomni": "Ask an expert: a second desk joins a case with a time limit and sees only what the case's consent allows; the owner of the case never changes by itself",
-     "built": true,
-     "where": "12"
+     "built": false,
+     "build_in": "12"
     },
     {
      "id": "screen_view",
@@ -2631,8 +2631,8 @@
      "id": "quality",
      "leader": "Quality management and satisfaction surveys",
      "lynkomni": "One rating after a case closes, never required, results hidden below 5, and case reviews by a lead with their reasons",
-     "built": true,
-     "where": "12"
+     "built": false,
+     "build_in": "12"
     },
     {
      "id": "desks",
@@ -2700,8 +2700,8 @@
      "id": "templates",
      "leader": "Incident templates",
      "lynkomni": "Prepared wordings per kind of problem with fill-in parts checked before sending; free text only in the staff note",
-     "built": true,
-     "where": "12"
+     "built": false,
+     "build_in": "12"
     },
     {
      "id": "maintenance",
@@ -2714,8 +2714,8 @@
      "id": "subscribers",
      "leader": "Subscribers by email, text and webhook, per component",
      "lynkomni": "Tell me about this: per service, country or one incident, by bell, push and email (never text or a call), through the message register with one tap to stop; webhooks for developers through the API",
-     "built": true,
-     "where": "6"
+     "built": false,
+     "build_in": "6"
     },
     {
      "id": "history_uptime",
@@ -3017,8 +3017,8 @@
      "id": "notice_and_action",
      "leader": "Notice and action with documented decisions",
      "lynkomni": "Each report ends in a decision with its policy reason from a fixed list, dated and named, by a person; two different people for removing an account; flags are never accusations",
-     "built": true,
-     "where": "12"
+     "built": false,
+     "build_in": "12"
     },
     {
      "id": "statement_of_reasons",
@@ -3052,15 +3052,15 @@
      "id": "transparency",
      "leader": "One-click transparency reports",
      "lynkomni": "A public yearly report from the real totals: reports by kind, decisions, median time in hours, appeals and how many were overturned; groups under 5 hidden; counts are never estimated",
-     "built": true,
-     "where": "12"
+     "built": false,
+     "build_in": "12"
     },
     {
      "id": "trusted_flaggers",
      "leader": "Trusted flagger handling",
      "lynkomni": "Reports from recognised bodies (through the Partner Hub) are handled first; authorities' orders go only through the legal desk with their record",
-     "built": true,
-     "where": "12"
+     "built": false,
+     "build_in": "12"
     },
     {
      "id": "tracker",
