@@ -500,10 +500,10 @@
    "from": "lynkmotion_land",
    "to": "lynkacc",
    "what": "Mileage from trips goes into expense claims",
-   "events": [],
-   "planned_events": [
+   "events": [
     "ExpenseClaimDrafted"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "7B"
   },
@@ -512,10 +512,10 @@
    "from": "lynkmotion_land",
    "to": "lynkcrm",
    "what": "Repair visits and field jobs show on the customer's record",
-   "events": [],
-   "planned_events": [
+   "events": [
     "FieldTaskDone"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "7B"
   },
@@ -1076,11 +1076,11 @@
    "from": "lynkmotion_land",
    "to": "lynktrace",
    "what": "Trip started and ended and the arrival time feed the customer's delivery steps (LOCATION UPDATE 91.2)",
-   "events": [],
-   "planned_events": [
+   "events": [
     "TripStarted",
     "TripEnded"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "7B"
   },
@@ -1089,12 +1089,12 @@
    "from": "lynkmotion_land",
    "to": "lynkguard",
    "what": "Trips and unit status, so LynkGuard can check its rules",
-   "events": [],
-   "planned_events": [
+   "events": [
     "UnitAdded",
     "TripStarted",
     "TripEnded"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "7B"
   },
@@ -1115,11 +1115,11 @@
    "from": "lynkmotion_sea",
    "to": "lynksentry",
    "what": "Man overboard and a dragging anchor raise an alarm",
-   "events": [],
-   "planned_events": [
+   "events": [
     "ManOverboard",
     "AnchorDragged"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "7B"
   },
@@ -1128,11 +1128,11 @@
    "from": "lynkmotion_air",
    "to": "lynksentry",
    "what": "A flight plan deadline missed raises an overdue alarm",
-   "events": [],
-   "planned_events": [
+   "events": [
     "FlightPlanFiled",
     "FlightOverdue"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "7B"
   },
@@ -1142,12 +1142,11 @@
    "to": "lynksentry",
    "what": "A broken protection rule becomes one incident",
    "events": [
-    "ProtectionAlertRaised"
-   ],
-   "planned_events": [
+    "ProtectionAlertRaised",
     "RouteDeviated",
     "TamperDetected"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "7B"
   },
@@ -1156,11 +1155,11 @@
    "from": "lynksentry",
    "to": "lynkguard",
    "what": "The owner's decision on an incident starts theft mode, a recovery link or a safe-stop request",
-   "events": [],
-   "planned_events": [
+   "events": [
     "TheftModeOn",
     "ImmobiliseRequested"
    ],
+   "planned_events": [],
    "consent": "person",
    "build_section": "7B"
   },
