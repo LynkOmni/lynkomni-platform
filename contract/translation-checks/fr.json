@@ -392,6 +392,20 @@
    "retranslated": 0,
    "texts": 73
   },
+  "pos": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "58cbce34d78b33c0bf49f7e37a1ef2fd8f43148bd9764b58454d24d9e3e06e74",
+   "retranslated": 9,
+   "texts": 515
+  },
   "pos-terminal": {
    "checks": [
     "counts",
