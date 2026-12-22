@@ -120,6 +120,8 @@ class Platform(_Base):
         s.tracking = PlatformTracking(s)                      # one tracking engine for every service (catalog/tracking.v1.json)
         from services.track_links import TrackLinks
         s.track_links = TrackLinks(s)                         # private tracking links and requests from the tracker (catalog/track-links.v1.json)
+        from services.person_chats import PersonChats
+        s.person_chats = PersonChats(s)                       # a person's controls over a business in LynkChat (catalog/person-chats.v1.json)
     def mesh_for(s, ccbox, **kw):
         """A mesh relay whose state is saved in this platform's database."""
         from services.improvements import MeshRelay

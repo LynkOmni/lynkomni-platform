@@ -797,6 +797,30 @@
     "why"
    ],
    "note": "PASSWORD UPDATE 107: the password was found in a breach (or there is credible evidence); the next sign-in asks for a new one"
+  },
+  "BusinessBlocked": {
+   "payload": [
+    "lynkid",
+    "business"
+   ],
+   "note": "CHAT UPDATE 74 (a person's controls): the person blocked a business; its chat and optional messages no longer reach them. The business is never told."
+  },
+  "BusinessUnblocked": {
+   "payload": [
+    "lynkid",
+    "business"
+   ],
+   "note": "CHAT UPDATE 74: the person unblocked a business."
+  },
+  "BusinessReported": {
+   "payload": [
+    "lynkid",
+    "business",
+    "reason",
+    "report",
+    "desk"
+   ],
+   "note": "CHAT UPDATE 74: the person reported a business with a reason from the list (never their words); the report (LORPT-) went to the security or safety desk. The business is never told who reported it."
   }
  }
 }
