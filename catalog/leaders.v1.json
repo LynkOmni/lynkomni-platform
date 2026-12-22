@@ -1265,48 +1265,62 @@
     {
      "id": "language_model",
      "leader": "Reasoning with a large language model, topics and instructions in Agent Builder",
-     "lynkomni": "Not built: LynkAssist's agents run the person's requests through the checked tools; planning by a model comes with the model provider",
-     "built": false,
-     "where": "LynkAssist home section, provider ledger",
-     "build_in": "step 11"
+     "lynkomni": "A model proposes plans from the agent's own tools for the person's own request; nothing runs until that person approves, in the app or the browser, and every step passes every check; plans are capped at ten steps, a request with hidden-order signs gets none, and the model provider sits behind its interface in the provider ledger (assist_model) with a sandbox planner",
+     "built": true,
+     "where": "ts/src/agentlive.ts plan, approvePlan, runPlan, agSandboxPlanner; services/assist_partners.py (v0.216.0)"
     },
     {
      "id": "toxicity",
      "leader": "Toxicity detection on prompts and responses",
-     "lynkomni": "Not built",
-     "built": false,
-     "where": "LynkAssist home section",
-     "build_in": "step 11"
+     "lynkomni": "Harmful words in abuse, threat, hate, sexual and self-harm categories: a request is refused and logged by category only, a plan step, answer or record field is held back; a self-harm sign points to help; other languages through the content safety partner (content_safety)",
+     "built": true,
+     "where": "agentlive.ts agHarmful, start, plan, answer, read masking (v0.216.0)"
     },
     {
      "id": "zero_retention",
      "leader": "Zero data retention with outside model providers",
-     "lynkomni": "Not built: no outside model is called yet; the rule comes with the model provider's agreement",
-     "built": false,
-     "where": "provider ledger",
-     "build_in": "step 11"
+     "lynkomni": "A model provider is used only when its agreement says it keeps nothing; prompts leave with email addresses, phone numbers and card numbers removed and restricted fields masked, and only the prompt's fingerprint is kept",
+     "built": true,
+     "where": "agentlive.ts agPrompt, plan retention check; providers/registry.v1.json assist_model (v0.216.0)"
     },
     {
      "id": "grounding",
      "leader": "Grounding in Data Cloud",
-     "lynkomni": "Not built: agents reach only the doors handed in (LynkCRM, LynkInv's quotes)",
-     "built": false,
-     "where": "later sections",
-     "build_in": "step 11"
+     "lynkomni": "Answers state only figures from records read in the run, each cited with its record; a figure from nowhere is refused; one door per service area joins LynkCRM, LynkInv and LynkAcc in one run with the person's rights",
+     "built": true,
+     "where": "agentlive.ts answer, agFigures, sources, door by area (v0.216.0)"
     },
     {
      "id": "channels",
      "leader": "Agents in many channels (web, messaging, voice)",
-     "lynkomni": "Not built: agents run inside the Business app and the browser",
-     "built": false,
-     "where": "LynkAssist home section",
-     "build_in": "14"
+     "lynkomni": "Runs started from the Business app, the browser, a chat, a voice call or email, each allowing only its own kinds of tools; a chat never sends to many, a call reads, drafts and asks, email only reads and drafts, and every confirmation is given in the app or the browser",
+     "built": true,
+     "where": "catalog/agents.v1.json channels; agentlive.ts decide, confirm, approvePlan (v0.216.0)"
     }
    ],
    "tasks_target": 20,
    "johnny_tasks": [
     "AST-01",
-    "AST-01B"
+    "AST-01B",
+    "AST-02",
+    "AST-03",
+    "AST-04",
+    "AST-05",
+    "AST-06",
+    "AST-07",
+    "AST-08",
+    "AST-09",
+    "AST-10",
+    "AST-11",
+    "AST-12",
+    "AST-13",
+    "AST-14",
+    "AST-15",
+    "AST-16",
+    "AST-17",
+    "AST-18",
+    "AST-19",
+    "AST-20"
    ],
    "status": "building",
    "compared": "2026-12-17",

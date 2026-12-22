@@ -2,6 +2,16 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.216.0 (2026-12-22)
+LynkAssist catches up with its leader (catch-up 8 of 9): plans from a language model, harmful words, keeping nothing, answers from the records and channels are built, and Johnny passed 19 more tasks (20 of LynkAssist's tasks have passed).
+- Plans: a model proposes steps from the agent's own tools for the person's own request. Nothing runs until the person the agent works for approves them in the app or the browser, and every step still passes every check (a send still waits, a tool never given is refused). A request with signs of hidden orders gets no plan; plans are at most ten steps.
+- Keeping nothing: a model provider is used only when its agreement says it keeps nothing it is sent. Prompts leave with email addresses, phone numbers and card numbers removed, and only the prompt's fingerprint is kept. The model and the content safety check sit in the provider ledger (assist_model, content_safety) with sandboxes.
+- Harmful words (abuse, threats, hate, sexual content, self-harm): a request is refused and logged by category only, never by its words; a plan step, an answer or a field of a record read is held back. A self-harm sign points the person to help.
+- Answers from the records: an answer may state only figures from records read in the run, each cited with its record; a figure from nowhere is refused. One door per service area lets one run join LynkCRM, LynkInv and LynkAcc with the person's rights.
+- Channels: a run is asked from the Business app, the browser, a chat, a voice call or email, each allowing only its own kinds of tools; confirmations are given only in the app or the browser.
+- The AI agents page shows where a run was asked from, the plan with Approve and Run, and the answer check with its sources.
+- Johnny's AST-02 to AST-20 pass (ts/test/johnny_ast_more.test.ts). LynkAssist's leader entry stays building only for AST-01B in step 11.
+
 ## v0.215.0 (2026-12-19)
 LynkAcc catches up with its leader (catch-up 7 of 9): reciprocal allocation, allocation on the plan, product costing, bonds at fair value and the finance agent are built, and Johnny passed 7 more tasks (22 of LynkAcc's tasks have passed).
 - Reciprocal cycles (allocation cycles page): support centres that serve each other, such as facilities and IT, are shared out together. Each centre's total is solved exactly with whole-number fractions and rounded once; every sender clears to nothing and the final receivers hold every own cost. Step-down cycles still refuse a circle.

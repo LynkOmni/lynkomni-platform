@@ -3869,6 +3869,255 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_acc_more.test.ts; project doc claude/lynkomni-lynkacc-tasks.md"
+  },
+  {
+   "id": "AST-02",
+   "title": "The model proposes a plan from Johnny's own request",
+   "does": "The model proposes a plan from Johnny's own request, and nothing runs until he approves it",
+   "products": [
+    "lynkassist"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ast_more.test.ts; project doc claude/lynkomni-lynkassist-tasks.md"
+  },
+  {
+   "id": "AST-03",
+   "title": "Only the person the agent acts for approves a plan",
+   "does": "Only the person the agent acts for approves a plan, and only in the app or the browser",
+   "products": [
+    "lynkassist"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ast_more.test.ts; project doc claude/lynkomni-lynkassist-tasks.md"
+  },
+  {
+   "id": "AST-04",
+   "title": "A request with signs of hidden orders gets no plan",
+   "does": "A request with signs of hidden orders gets no plan",
+   "products": [
+    "lynkassist"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ast_more.test.ts; project doc claude/lynkomni-lynkassist-tasks.md"
+  },
+  {
+   "id": "AST-05",
+   "title": "Every plan step still passes every check",
+   "does": "Every plan step still passes every check: a send waits for Johnny, a tool he was not given is refused",
+   "products": [
+    "lynkassist"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ast_more.test.ts; project doc claude/lynkomni-lynkassist-tasks.md"
+  },
+  {
+   "id": "AST-06",
+   "title": "A model provider that keeps what it is sent is never used",
+   "does": "A model provider that keeps what it is sent is never used",
+   "products": [
+    "lynkassist"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ast_more.test.ts; project doc claude/lynkomni-lynkassist-tasks.md"
+  },
+  {
+   "id": "AST-07",
+   "title": "The prompt leaves without contact or card details",
+   "does": "The prompt leaves without email addresses, phone numbers or card numbers, and only its fingerprint is kept",
+   "products": [
+    "lynkassist"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ast_more.test.ts; project doc claude/lynkomni-lynkassist-tasks.md"
+  },
+  {
+   "id": "AST-08",
+   "title": "A request with harmful words is refused and logged by category only",
+   "does": "A request with harmful words is refused and logged by category only",
+   "products": [
+    "lynkassist"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ast_more.test.ts; project doc claude/lynkomni-lynkassist-tasks.md"
+  },
+  {
+   "id": "AST-09",
+   "title": "A self-harm sign points to help and is never logged as words",
+   "does": "A self-harm sign is never logged as words and points to help rather than a plain refusal",
+   "products": [
+    "lynkassist"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ast_more.test.ts; project doc claude/lynkomni-lynkassist-tasks.md"
+  },
+  {
+   "id": "AST-10",
+   "title": "A plan step carrying harmful words is held back and never run",
+   "does": "A plan step carrying harmful words is held back and never run",
+   "products": [
+    "lynkassist"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ast_more.test.ts; project doc claude/lynkomni-lynkassist-tasks.md"
+  },
+  {
+   "id": "AST-11",
+   "title": "A record with harmful words reaches the agent with that field held back",
+   "does": "A record with harmful words reaches the agent with that field held back",
+   "products": [
+    "lynkassist"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ast_more.test.ts; project doc claude/lynkomni-lynkassist-tasks.md"
+  },
+  {
+   "id": "AST-12",
+   "title": "An answer states only figures from records read in the run",
+   "does": "An answer states only figures from records read in the run, each with its source",
+   "products": [
+    "lynkassist"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ast_more.test.ts; project doc claude/lynkomni-lynkassist-tasks.md"
+  },
+  {
+   "id": "AST-13",
+   "title": "An answer with a figure from nowhere is refused and never shown",
+   "does": "An answer with a figure from nowhere is refused and never shown",
+   "products": [
+    "lynkassist"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ast_more.test.ts; project doc claude/lynkomni-lynkassist-tasks.md"
+  },
+  {
+   "id": "AST-14",
+   "title": "A voice call reads and asks, confirmed only in the app",
+   "does": "A voice call reads and asks for a change, but the change is confirmed only in the app",
+   "products": [
+    "lynkassist"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ast_more.test.ts; project doc claude/lynkomni-lynkassist-tasks.md"
+  },
+  {
+   "id": "AST-15",
+   "title": "A chat sends only to its own conversation",
+   "does": "In a chat the agent may send to the conversation, never to many and never change a record",
+   "products": [
+    "lynkassist"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ast_more.test.ts; project doc claude/lynkomni-lynkassist-tasks.md"
+  },
+  {
+   "id": "AST-16",
+   "title": "From email the agent only reads and drafts",
+   "does": "From email the agent only reads and drafts",
+   "products": [
+    "lynkassist"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ast_more.test.ts; project doc claude/lynkomni-lynkassist-tasks.md"
+  },
+  {
+   "id": "AST-17",
+   "title": "A plan longer than the register allows is refused",
+   "does": "A plan longer than the register allows is refused, and an empty plan is not a plan",
+   "products": [
+    "lynkassist"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ast_more.test.ts; project doc claude/lynkomni-lynkassist-tasks.md"
+  },
+  {
+   "id": "AST-18",
+   "title": "The kill switch stops a plan in the middle; no later step runs",
+   "does": "The kill switch stops a plan in the middle; no later step runs",
+   "products": [
+    "lynkassist"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ast_more.test.ts; project doc claude/lynkomni-lynkassist-tasks.md"
+  },
+  {
+   "id": "AST-19",
+   "title": "The log records plans, harmful words and answers",
+   "does": "The log records plans, approvals, harmful words, held back fields and answers, in registered words only",
+   "products": [
+    "lynkassist"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ast_more.test.ts; project doc claude/lynkomni-lynkassist-tasks.md"
+  },
+  {
+   "id": "AST-20",
+   "title": "One run joins LynkCRM and LynkAcc and cites its figures",
+   "does": "One run reads LynkCRM and LynkAcc through their own doors and answers with cited figures",
+   "products": [
+    "lynkassist",
+    "lynkcrm",
+    "lynkacc"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ast_more.test.ts; project doc claude/lynkomni-lynkassist-tasks.md"
   }
  ]
 }

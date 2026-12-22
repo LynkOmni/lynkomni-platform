@@ -45,6 +45,31 @@ def problems(r):
         if phrase not in r["rule"]:
             out.append(f"the rule says: {phrase}")
 
+    m = r.get("model", {})
+    if m.get("retention") != "zero" or not 1 <= m.get("max_plan_steps", 0) <= r["budget"]["steps_per_run"] or m.get("plan_approver") != "acts_for":
+        out.append("a model keeps nothing, plans fit the run's budget and only the person approves a plan")
+    for phrase in ("Nothing runs until the person", "never used", "fingerprint"):
+        if phrase not in m.get("rule", ""):
+            out.append(f"the model rule says: {phrase}")
+    h = r.get("harmful", {})
+    if set(h.get("terms", {})) != set(h.get("categories", [])) or not all(h["terms"].values()):
+        out.append("every harmful category has its own words")
+    if "never repeated in the log" not in h.get("rule", "") or "never refuses help" not in h.get("rule", ""):
+        out.append("the harmful rule keeps words out of the log and never refuses help")
+    if "not_grounded" not in r.get("grounding", {}).get("rule", ""):
+        out.append("answers are grounded")
+    ch = r.get("channels", {})
+    if set(ch.get("may", {})) != set(ch.get("list", [])) or not set(ch.get("confirm_in", [])) <= {"app", "browser"}:
+        out.append("every channel names its kinds and confirmations are only in the app or the browser")
+    for c, kinds in ch.get("may", {}).items():
+        if not set(kinds) <= set(r["kinds"]) or "approve" in kinds or "never" in kinds:
+            out.append(f"channel {c}: kinds")
+    if "bulk_send" in ch.get("may", {}).get("chat", []):
+        out.append("a chat never sends to many")
+    for w in ("planned", "plan_approved", "harmful", "held_back", "not_grounded", "answered"):
+        if w not in r["audit"]:
+            out.append(f"audit {w}")
+
     def floats(x):
         return isinstance(x, float) or (isinstance(x, dict) and any(floats(v) for v in x.values())) or (isinstance(x, list) and any(floats(v) for v in x))
     if floats(r):
