@@ -4,8 +4,8 @@
 import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
 import { PAGE_RETRY, PageWait } from "../../../ts/src/placeholder.js";
 import { hintFor } from "../../../ts/src/hints.js";
-import { STATE_PICTURE, Undo, accountMenu, viewSheet, IFACE_NAME, commandBar, connectionChip, esc, filterRegions, globeSheet, regionName, header, helpPanel, launcher, maskId, navigation, search, state, comingSoon, syncSheet, translator, undoToast, usernameField } from "../../../ts/src/shell.js";
-import type { AddressMap, Entry, Icon, Link, NavItem, Pic, StateKind, SyncInfo, T, UsernameStatus, Viewport } from "../../../ts/src/shell.js";
+import { STATE_PICTURE, Undo, accountMenu, viewSheet, IFACE_NAME, commandBar, connectionChip, esc, filterRegions, globeSheet, regionName, header, helpPanel, launcher, maskId, search, state, comingSoon, syncSheet, translator, undoToast, usernameField } from "../../../ts/src/shell.js";
+import type { AddressMap, Entry, Icon, Link, Pic, StateKind, SyncInfo, T, UsernameStatus, Viewport } from "../../../ts/src/shell.js";
 import { DAY, PAGES, RECOVERY, REGISTRATION_STEPS, SECURITY_EVENT_KEY, SIGN_UP_STEPS, applicationStatus, canSubmit, closesAt, consentState, dataRequestDue, nextSignUpStep, pagePath, payoutChange, recoveryPath, recoveryReady, recoveryReadyAt, signInAlertNeeded } from "../../../ts/src/account.js";
 import type { ApplicationStatus, Consent, Page, RecoveryPath, RegistrationStep, SignUpState } from "../../../ts/src/account.js";
 import type { UserState } from "../../../ts/src/pos.js";
@@ -13,7 +13,7 @@ import { brandMark, markFor } from "../../../ts/src/brand.js";
 import { buildFooter, mainFooterHtml, newsArt, FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
-import { AccessGate, ACCESS_KINDS, accessState, permissionsPageHtml } from "../../../ts/src/permissions.js";
+import { AccessGate, ACCESS_KINDS, accessState, openCamera, permissionsPageHtml } from "../../../ts/src/permissions.js";
 import type { Access, AccessState } from "../../../ts/src/permissions.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { signUpHtml, signInHtml, recoverHtml, lostPhoneHtml, securityHtml, waysStart, waysAct, waysInput, waysTyped, stepUpHtml, stepUpOpen } from "../../../ts/src/waysview.js";
@@ -49,6 +49,11 @@ import type { PtView } from "../../../ts/src/portallive.js";
 import { TERMS_IN_FORCE, cardPlanName, contactWaitSeconds, coolOffSeconds, mayNow } from "../../../ts/src/protection.js";
 import { watchNames, namePair, nameEntries, namesChoice, namesAct, namesSheet, namesFocusOf, focusName, renameNotices, renameAct } from "../../../ts/src/names.js";
 import { NAME_INFO_KEYS } from "../../../ts/src/nameinfo.js";
+import { canWatch, focusHeadHtml, payHtml, personBarHtml, placeMenuHtml, oneScanHtml, watchCode, PLACE_START } from "../../../ts/src/personframe.js";
+import type { PersonLook } from "../../../ts/src/personframe.js";
+import { payLeaveAsks, payMove, readCode } from "../../../ts/src/personscan.js";
+import type { CodeRead, PayStep } from "../../../ts/src/personscan.js";
+import { paymentOptions } from "../../../ts/src/payments.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
@@ -76,8 +81,8 @@ type Overlay = null | "launcher" | "account" | "globe" | "cmd" | "help" | "bell"
 const VIEWS = ["universal", "phone.touch", "tablet.touch", "computer.touch", "computer.pointer"] as const;
 const SIZE_OF_CLASS: Record<string, Viewport> = { phone: "phone", watch: "phone", voice: "phone", tablet: "tablet", eink: "tablet", computer: "computer", tv: "computer" };
 const TEST_VIEW: Record<string, string> = { computer: "computer.pointer", tablet: "tablet.touch", phone: "phone.touch", phone_side: "phone.touch" };
-type Screen = "signin" | "signup" | "recover" | Page;
-const SCREENS: Screen[] = ["signin", "signup", "recover", ...PAGES];
+type Screen = "signin" | "signup" | "recover" | "pay" | Page;
+const SCREENS: Screen[] = ["signin", "signup", "recover", ...PAGES, "pay"];
 /** Sample credential ids in the one public id format (core/ids.py: valid check digits; tests/test_emulators.py checks every id written here). */
 const SAMPLE_CRD = ["LOCRD-0001-0002-0015", "LOCRD-0001-0002-0023", "LOCRD-0001-0002-0031", "LOCRD-0001-0002-0049", "LOCRD-0001-0002-0056", "LOCRD-0001-0002-0064", "LOCRD-0001-0002-0072", "LOCRD-0001-0002-0080"];
 // The sample account opened before the LynkLedger and LynkDash name changes, so its owner sees each one-time notice once.
@@ -103,6 +108,8 @@ const S = {
   standing: [{ losub: "LOSUB-5100-0200-0030", merchant: "Blue Taxi", cap: 300000, active: true }] as Standing[],
   app: null as null | { status: ApplicationStatus; steps: Record<RegistrationStep, boolean>; lynkoid?: string },
   restrictedUntil: 0,
+  // INTERFACE UPDATE 73.9 (section 7): the one Scan and the pay focus frame
+  scan: { text: "", read: null as CodeRead | null, camera: "off" as "off" | "on" | "none" }, pay: { step: "review" as PayStep, way: "", ref: "", at: 0 }, payRefused: false,
   workspaces: [] as { entity: "person" | "company" | "organisation" }[],
   testSize: "auto", override: null as string | null, choice: null as Choice | null,
   idCheck: null as null | "sent" | "confirmed", cases: [] as { side: "internal" | "external"; ref: string }[],
@@ -146,7 +153,7 @@ const appFooter = (): string => {
 /** The footer changes only with the language, the size and the country, so it is built once for each and the same element is put
  *  back after every redraw instead of being parsed again (speed budget: a tap never re-parses the footer and its pictures). */
 const FOOT: { key: string; el: HTMLElement | null } = { key: "", el: null };
-const footKey = (): string => `${S.lang}|${S.size}|${pack().code}|${signedIn()}`;
+const footKey = (): string => `${S.lang}|${S.size}|${pack().code}|${signedIn()}|${S.screen === "pay"}`;
 function placeFooter(root: HTMLElement): void {
   const slot = root.querySelector<HTMLElement>("#footSlot"); if (!slot) return;
   if (!FOOT.el || FOOT.key !== footKey()) {
@@ -339,20 +346,15 @@ function doLock(by: "in_person" | "not_me" | "assist"): void {
 
 // ---------------------------------------------------------------- navigation
 const signedIn = (): boolean => !["signin", "signup", "recover"].includes(S.screen);
-const navItems = (): NavItem[] => {
-  const phone: NavItem[] = [
-    { id: "overview", label: t("nav_overview"), icon: "ui-home", href: "/", current: S.screen === "overview" },
-    { id: "security", label: t("nav_security"), icon: "ui-lock", href: "/security", current: S.screen === "security" },
-    { id: "businesses", label: t("nav_businesses"), icon: "ui-grid", href: "/businesses", current: S.screen === "businesses" },
-    { id: "wallet", label: t("nav_wallet"), icon: "ui-pay-wallet", href: "/wallet", current: S.screen === "wallet" },
-    { id: "more", label: t("nav_more"), icon: "ui-menu", href: "/more", current: !["overview", "security", "businesses", "wallet"].includes(S.screen) },
-  ];
-  if (S.size === "phone") return phone;
-  return PAGES.map((p) => ({ id: p, label: t(`page_${p}`), icon: PAGE_ICON[p], href: pagePath(p), current: S.screen === p }));
-};
+/** The personal account frame (INTERFACE UPDATE 73.9): the five places, the pages of the open one, the one Scan and the pay focus
+ *  frame are drawn only by ts/src/personframe.ts on catalog/person-app.v1.json. */
+const personLook = (): PersonLook => ({ t, icon, lang: isTest() ? "en" : S.lang });
+const turned = (): boolean => S.testSize === "phone_side" && S.size === "phone";      // TURN UPDATE 76.8: the phone turned sideways (844 by 390)
+const pageLayout = () => layoutFor(DEVICES, { interface: S.choice?.interface ?? "universal", ...(turned() ? { width: 844, height: 390 } : { width: { computer: 1280, tablet: 800, phone: 390 }[S.size] ?? 1280, height: { computer: 800, tablet: 1280, phone: 844 }[S.size] ?? 800 }) });
+const placeMenu = (look: "row" | "column" | "list"): string => placeMenuHtml(personLook(), { page: S.screen, look, of: (p) => ({ label: t(`page_${p}`), icon: PAGE_ICON[p as Page] ?? "ui-grid" }) });
 const PAGE_ICON: Record<Page, string> = { overview: "ui-home", profile: "ui-user", security: "ui-lock", businesses: "ui-grid", orders: "ui-cart", transactions: "ui-receipt", wallet: "ui-pay-wallet", billing: "ui-pay-card", memberships: "ui-check", privacy: "ui-doc", permissions: "ui-lock", notifications: "ui-bell", support: "ui-info", payslips: "ui-doc", payments: "ui-pay-instant", start: "ui-bolt", storefront: "ui-cart", trips: "ui-globe", collect: "ui-qr", messages: "product-chat", assist: "product-assist",
-  attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey", invoices: "product-inv", buyers: "product-stock" };
-const screenPath = (): string => (S.screen === "signin" ? "/sign-in" : S.screen === "signup" ? "/sign-up" : S.screen === "recover" ? "/recover" : pagePath(S.screen));
+  attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey", invoices: "product-inv", buyers: "product-stock", scan: "ui-qr", me: "ui-user" };
+const screenPath = (): string => (S.screen === "signin" ? "/sign-in" : S.screen === "signup" ? "/sign-up" : S.screen === "recover" ? "/recover" : S.screen === "pay" ? "/pay" : pagePath(S.screen));
 const sync = (): SyncInfo => ({ link: S.link, pending: S.pending, lastSync: S.lastSync, dataSaver: false, forcedOffline: false });
 const statePic = (kind: StateKind): Pic | null => {
   const id = STATE_PICTURE[kind];
@@ -375,6 +377,52 @@ function authSignIn(): string { wySync(); return authMark() + signInHtml(wyLook(
 function authSignUp(): string { wySync(); return authMark() + signUpHtml(wyLook(), WY); }
 function authRecover(): string { wySync(); return `${authMark()}<div class="wy-stack">${recoverHtml(wyLook(), WY)}${WY.rc.problem === "lost_phone" ? lostPhoneHtml(wyLook(), WY) : ""}</div>`; }
 
+// ---------------------------------------------------------------- the one Scan and the pay focus frame
+/** Labelled samples: they go through the same check as a real code (ts/src/personscan.ts readCode). */
+const SCAN_SAMPLES = [
+  { kind: "pay", text: "https://pay.lynkomni.com/listings/LOLST-2026-1222-0014" }, { kind: "collect", text: "https://shop.lynkomni.com/track/LOSHP-2026-1222-0030" },
+  { kind: "join_queue", text: "https://shop.lynkomni.com/mamas.kitchen/queue" }, { kind: "connect_emulator", text: "https://app.lynkomni.com/business/emulators?code=K7M2QX" },
+  { kind: "open", text: "https://shop.lynkomni.com/track/LOORD-2026-1222-0048" }];
+/** The country's own ways to pay from its pack, never cash (a remote payment). */
+const payWays = () => paymentOptions(pack(), pack().sample).map((m) => ({ id: m.id, label: `ft_pm_${m.id}` in EN ? t(`ft_pm_${m.id}`) : m.label, icon: m.icon }));   // brands stay names; the general ways are translated
+let CAM: { stream: MediaStream; stop: () => void } | null = null;
+function camOff(): void { CAM?.stop(); CAM?.stream.getTracks().forEach((tr) => tr.stop()); CAM = null; if (S.scan.camera === "on") S.scan.camera = "off"; }
+const readScan = (text: string): void => { S.scan.text = text; S.scan.read = readCode(text); };
+const video = (): HTMLVideoElement | null => document.querySelector<HTMLVideoElement>("#pnVideo");
+async function camOn(): Promise<void> {
+  if (!canWatch() || (await PM_GATE.need("camera")) !== "use") { S.scan.camera = "none"; draw(); return; }
+  const stream = await openCamera();
+  if (!stream || S.screen !== "scan") { stream?.getTracks().forEach((tr) => tr.stop()); S.scan.camera = stream ? "off" : "none"; draw(); return; }
+  S.scan.camera = "on";
+  const stop = watchCode(video, (text) => { camOff(); readScan(text); draw(); });
+  if (!stop) { stream.getTracks().forEach((tr) => tr.stop()); S.scan.camera = "none"; draw(); return; }
+  CAM = { stream, stop }; draw();
+}
+/** After every draw: the camera's picture goes back into the new screen, and the camera closes as soon as the person leaves Scan. */
+function camSeen(): void {
+  if (CAM && S.screen !== "scan") camOff();
+  const menu = document.querySelector<HTMLElement>(".pn-row .pn-items"), here = menu?.querySelector<HTMLElement>('[aria-current="page"]');   // the open page stays in view in the place's row
+  if (menu && here && menu.scrollWidth > menu.clientWidth) menu.scrollLeft = here.offsetLeft - menu.offsetLeft - (menu.clientWidth - here.offsetWidth) / 2;
+  const v = video(); if (CAM && v && v.srcObject !== CAM.stream) { v.srcObject = CAM.stream; void v.play().catch(() => undefined); }
+}
+/** The step a code opens. Nothing is paid, joined, collected or connected by the scan itself. */
+function openCode(r: CodeRead): void {
+  record("CodeOpened", "device", { kind: r.kind, host: r.host, path: r.path });
+  S.scan = { text: "", read: null, camera: "off" };
+  if (r.kind === "pay") { S.pay = { step: "review", way: "", ref: r.value, at: 0 }; S.screen = "pay"; }
+  else S.screen = r.kind === "collect" ? "collect" : r.kind === "join_queue" ? "tickets" : r.kind === "connect_emulator" ? "businesses" : r.path.startsWith("/track/") ? "orders" : "overview";
+}
+function paySend(): void {
+  if (S.pay.step !== "review" || S.link === "offline") return;
+  S.pay.step = payMove("review", "waiting"); const ref = S.pay.ref;
+  record("PaymentRequested", "device", { for: ref, way: S.pay.way || payWays()[0]?.id, amount_minor: 1850, currency: pack().currency });
+  window.setTimeout(() => {   // the sandbox provider's answer: written by the cloud, never by the device
+    if (S.pay.ref !== ref || S.pay.step !== "waiting") return;
+    S.pay.step = payMove("waiting", S.payRefused ? "failed" : "done"); S.pay.at = T_NOW();
+    record(S.pay.step === "done" ? "PaymentConfirmed" : "PaymentFailed", "server", { for: ref }); draw();
+  }, 1200);
+}
+
 // ---------------------------------------------------------------- pages
 function page(): string {
   const now = T_NOW();
@@ -382,6 +430,12 @@ function page(): string {
     case "signin": return authSignIn();
     case "signup": return authSignUp();
     case "recover": return authRecover();
+    case "scan": return `${pageTitle("scan")}${oneScanHtml(personLook(), { ...S.scan, online: S.link !== "offline", samples: SCAN_SAMPLES })}`;
+    case "me": return `${pageTitle("me")}<div class="card"><h2>${esc(t("person_name"))}</h2><p class="muted"><span dir="ltr">@${esc(S.signUp.username || "grace.k")}</span></p><div class="lynkid-box"><span>${esc(maskId(LYNKID))}</span></div></div>${S.size === "computer" ? "" : `<div class="card pn-mecard">${placeMenu("list")}</div>`}`;
+    case "pay": {
+      if (!ready("paylinks")) return `<div class="card pn-pay">${comingSoon(t("pn_k_pay"), t, statePic("coming_soon"), S.notified.has("paylinks"))}</div>`;
+      return payHtml(personLook(), { step: S.pay.step, name: t("shop_name"), handle: "mamas.kitchen", what: t("pn_sample_item"), amount: money(1850), ways: payWays(), way: S.pay.way || payWays()[0]?.id || "", online: S.link !== "offline", ...(S.pay.at ? { when: whenOf(S.pay.at) } : {}) });
+    }
     case "overview": {
       const todo = S.passkeys.length < 2;
       return `${pageTitle("overview")}<div class="cards">${renameNotices(t, ACCOUNT_SINCE, { act: "nmr" })}
@@ -574,15 +628,17 @@ function draw(): void { const dv = document.getElementById("cDevice"); if (dv) d
   if (d.dir !== wantDir) d.dir = wantDir;
   for (const p of document.querySelectorAll<HTMLElement>("#panel, #log, #emkCtl")) { if (p.lang !== d.lang) p.lang = d.lang; if (p.dir !== d.dir) p.dir = d.dir; }   // the "Try it" controls speak the same language
   const logo = brandMark(DATA.brand.places, "web-header", S.theme === "dark", "brandfill", HEADER_ROOM[S.size]);
-  const items = signedIn() ? navItems() : [];
-  const head = header({ logo, nav: items, notifications: signedIn() ? S.lines.filter((l) => !l.read && MESSAGES.priorities[MESSAGES.kinds[l.kind]?.priority ?? "low"]?.raises_count).length : 0, signedIn: signedIn(), title: S.size === "computer" || !signedIn() ? undefined : t("site_short"), surface: "app" }, S.size, t, icon);
-  const nav = signedIn() ? navigation(items, S.size, t, icon) : "";
+  const paying = S.screen === "pay";
+  const head = paying ? focusHeadHtml(personLook(), { chip: connectionChip(sync(), t, icon), act: "pay:back", cancel: payLeaveAsks(S.pay.step) }) : header({ logo, nav: [], notifications: signedIn() ? S.lines.filter((l) => !l.read && MESSAGES.priorities[MESSAGES.kinds[l.kind]?.priority ?? "low"]?.raises_count).length : 0, signedIn: signedIn(), title: S.size === "computer" || !signedIn() ? undefined : t("site_short"), surface: "app" }, S.size, t, icon);
+  const layout = pageLayout();
+  const nav = signedIn() ? personBarHtml(personLook(), { layout, screen: paying ? "pay" : "home", page: S.screen }) : "";
+  const beside = nav.includes("ash-rail"), column = signedIn() && S.size === "computer" ? placeMenu("column") : "";
+  const row = signedIn() && !column && S.screen !== "me" ? placeMenu("row") : "";
   const toasts = S.undo.openToasts(Date.now()).map((u) => undoToast(u, Date.now(), t, icon)).join("");
-  const shellHtml = `<div class="shell">${head}<div class="shell-body">${S.size === "phone" ? "" : nav}<main class="shell-main" id="main"><div data-wait-area data-wrap>${crumbs()}${page()}</div><div class="footer-line">${esc(S.realUser ? "" : t("sandbox"))} <span class="deeplink">account.lynkomni.com${esc(screenPath())}</span></div><div id="footSlot"></div></main></div>${S.size === "phone" ? nav : ""}${overlay()}<div class="toasts">${toasts}</div></div>`;
+  const shellHtml = `<div class="shell">${head}<div class="shell-body">${beside ? nav : "<i hidden></i>"}${column || "<i hidden></i>"}<main class="shell-main" id="main"><div data-wait-area data-wrap>${paying ? "" : crumbs()}${row}${page()}</div>${paying ? "" : `<div class="footer-line">${esc(S.realUser ? "" : t("sandbox"))} <span class="deeplink">account.lynkomni.com${esc(screenPath())}</span></div><div id="footSlot"></div>`}</main></div>${beside ? "" : nav}${overlay()}<div class="toasts">${toasts}</div></div>`;
   if (!patchShell(d, shellHtml)) { d.innerHTML = shellHtml; placeFooter(d); }
-  const side = S.testSize === "phone_side" && S.size === "phone";      // TURN UPDATE 76.8: the phone turned sideways (844 by 390)
-  $("#device").className = `device ${S.size}${side ? " side" : ""}`;
-  if (S.testSize !== "auto") applyLayout(d, layoutFor(DEVICES, { interface: S.choice.interface, ...(side ? { width: 844, height: 390 } : { width: { computer: 1280, tablet: 800, phone: 390 }[S.size] ?? 1280, height: { computer: 800, tablet: 1280, phone: 844 }[S.size] ?? 800 }) }));
+  $("#device").className = `device ${S.size}${turned() ? " side" : ""}`;
+  if (S.testSize !== "auto") applyLayout(d, layout);
   $("#tab").className = `tab ${S.theme}`;                       // the tab and its icon follow the page theme (brand surface "favicon")
   $("#url").textContent = `https://account.lynkomni.com${screenPath()}`;
   $("#tabTitle").textContent = t("site_title");
@@ -592,6 +648,7 @@ function draw(): void { const dv = document.getElementById("cDevice"); if (dv) d
   wireOutLinks(d, { t: () => t, icon: (id) => DATA.icons[id] ?? "" });   // every link that leaves LynkOmni asks first (EXTERNAL LINKS)
   newsWire(d); wireFields(d, wyFieldCtx()); wireCodes(d, { t, lang: locale() }); wireNotices(d);
   WAIT.apply(d, { t, online: () => S.link !== "offline", redraw: draw, retryAct: PAGE_RETRY, retryClass: "ph-retry" });
+  camSeen();
   TRAIL?.seen(); BAR?.();
 }
 // ---- PERMISSIONS UPDATE (section 109): this browser's access, read from the browser itself; Ask now goes through the one gate ----
@@ -667,6 +724,24 @@ function act(a: string): void {
       return;
     }
     case "nav": { if (v === "more") { S.overlay = S.overlay === "pages" ? null : "pages"; draw(); return; } S.screen = pick(SCREENS, v, S.screen); S.overlay = null; draw(); return; }
+    case "ptab": { const to = PLACE_START[v]; if (to) S.screen = pick(SCREENS, to, S.screen); S.overlay = null; draw(); return; }
+    case "scan": {
+      const [what = "", x = ""] = v.split(":");
+      if (what === "camera") { void camOn(); return; }
+      if (what === "stop") camOff();
+      if (what === "check") readScan(S.scan.text);
+      if (what === "clear") S.scan = { text: "", read: null, camera: "off" };
+      if (what === "sample") { const s = SCAN_SAMPLES[Number(x)]; if (s) { camOff(); readScan(s.text); } }
+      if (what === "go" && S.scan.read && S.link !== "offline") openCode(S.scan.read);
+      draw(); if (what === "sample" || what === "check") document.getElementById("pnRead")?.scrollIntoView({ block: "nearest" }); return;
+    }
+    case "pay": {
+      if (v === "send") paySend();
+      if (v === "again") S.pay.step = payMove("failed", "review");
+      if (v === "back") { if (TRAIL?.canBack()) TRAIL.back(); else { S.screen = "scan"; draw(); } return; }
+      if (v === "close") S.screen = "transactions";
+      draw(); return;
+    }
     case "go": S.screen = pick(SCREENS, v, S.screen); S.overlay = null; if (v === "recover") S.recover = { otherDevice: null, hasCode: null, started: null }; draw(); return;
     case "place": { const p = v.replace(/^page-/, ""); if (v.startsWith("page-")) S.screen = pick(SCREENS, p, S.screen); S.overlay = null; draw(); return; }
     case "lang": S.lang = pick(Object.keys(PACKS), v, S.lang); $<HTMLSelectElement>("#cLang").value = S.lang; S.overlay = null; draw(); return;
@@ -771,6 +846,7 @@ function act(a: string): void {
        draw(); return;
     case "close": if (v === "cancel") { S.closing = null; record("AccountCloseCancelled", "server", {}); } draw(); return;
     case "toggle":
+      if (v.startsWith("payway:")) { S.pay.way = pick(payWays().map((w) => w.id), v.slice(7), S.pay.way); return; }
       if (v === "wty") { S.wasThisYou = !S.wasThisYou; record("NotificationChoiceChanged", "server", { choice: "attend_was_this_you", on: S.wasThisYou }); draw(); return; }
       if (v.startsWith("snd:")) { const k = v.slice(4) as "tones" | "vibration" | "notification_sounds"; const me: SoundPrefs = savePrefs({ [k]: !loadPrefs()[k] }); record("NotificationChoiceChanged", "server", { sounds: k, on: me[k] }); draw(); return; }
       if (v.startsWith("grid:")) { const key = v.slice(5); S.nset.off = S.nset.off.includes(key) ? S.nset.off.filter((y) => y !== key) : [...S.nset.off, key]; record("NotificationChoiceChanged", "server", { choice: key, on: !S.nset.off.includes(key) }); draw(); return; }
@@ -867,6 +943,7 @@ function init(): void {
   bind("#cDark", (el) => { S.theme = el.checked ? "dark" : "light"; draw(); });
   bind("#cFirst", (el) => { FIRST.on = el.checked; draw(); });
   bind("#cMode", (el) => { S.mode = pick(["", "lite", "sunlight"] as ("" | "lite" | "sunlight")[], el.value, S.mode); draw(); });
+  bind("#cPayNo", (el) => { S.payRefused = el.checked; });
   bind("#cReal", (el) => { S.realUser = el.checked; draw(); });
   const country = $<HTMLSelectElement>("#cCountry");
   country.innerHTML = DATA.packOrder.map((c) => { const p = DATA.packs[c] as CountryPack; return `<option value="${esc(c)}">${esc(p.sample ? t("sample_country") : p.name)}</option>`; }).join("");
@@ -876,7 +953,7 @@ function init(): void {
   sel.value = "en";
   sel.addEventListener("change", (e) => { S.lang = pick(Object.keys(PACKS).concat(["xx", "xx-rtl"]), (e.target as HTMLSelectElement).value, S.lang); draw(); });
   $("#stateButtons").innerHTML = SCREENS.map((k) => `<button type="button" data-state="${k}">${esc(k === "signin" ? "Sign in" : k === "signup" ? "Sign up" : k === "recover" ? "Recover" : k)}</button>`).join("");
-  $("#stateButtons").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("button[data-state]"); if (b) { const picked = SCREENS.find((k) => k === b.dataset["state"]); if (picked) { S.screen = picked; S.overlay = null; if (picked === "recover") { S.recover = { otherDevice: null, hasCode: null, started: null }; Object.assign(WY.rc, waysStart(T_NOW(), wySample).rc); } if (picked === "signup") { S.signUp = {}; S.username = ""; S.cloud = null; WY.su.done = []; WY.su.start = null; WY.out.provider = null; WY.out.cancelled = null; WY.su.ageOk = false; WY.su.ageConfirm = false; WY.su.birth = { d: "", m: "", y: "" }; } if (picked === "signin") { WY.si.step = "who"; WY.si.via = null; WY.out.provider = null; WY.out.cancelled = null; } draw(); } } });
+  $("#stateButtons").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("button[data-state]"); if (b) { const picked = SCREENS.find((k) => k === b.dataset["state"]); if (picked) { S.screen = picked; S.overlay = null; if (picked === "pay") S.pay = { step: "review", way: "", ref: "LOLST-2026-1222-0014", at: 0 }; if (picked === "recover") { S.recover = { otherDevice: null, hasCode: null, started: null }; Object.assign(WY.rc, waysStart(T_NOW(), wySample).rc); } if (picked === "signup") { S.signUp = {}; S.username = ""; S.cloud = null; WY.su.done = []; WY.su.start = null; WY.out.provider = null; WY.out.cancelled = null; WY.su.ageOk = false; WY.su.ageConfirm = false; WY.su.birth = { d: "", m: "", y: "" }; } if (picked === "signin") { WY.si.step = "who"; WY.si.via = null; WY.out.provider = null; WY.out.cancelled = null; } draw(); } } });
   $("#display").addEventListener("click", (e) => {   // Ask now on the Permissions page (the gate shows LynkOmni's card first)
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-pm^="ask:"]');
     const k = ACCESS_KINDS.find((x) => `ask:${x}` === b?.dataset["pm"]);
@@ -897,19 +974,20 @@ function init(): void {
     if (el.dataset["in"]?.startsWith("wy:")) { waysInput(WY, el.dataset["in"], el.value, el.checked); if (el.type === "checkbox") draw(); else waysTyped(document, WY, el.dataset["in"], t); return; }
     if (el.dataset["in"]?.startsWith("pt:f:")) { S.ptF[el.dataset["in"].slice(5)] = el.value; return; }
     if (el.dataset["in"]?.startsWith("su:f:")) { S.suF[el.dataset["in"].slice(5)] = el.value; return; }
+    if (el.dataset["in"] === "pn:code") { S.scan.text = el.value; return; }
     if (el.id === "usernameIn") { act(`username:${el.value}`); const inp = $<HTMLInputElement>("#usernameIn"); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
   });
   $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["act"]?.startsWith("toggle:")) act(el.dataset["act"]); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && !(e.target as HTMLElement).matches("input,select,textarea")) { e.preventDefault(); act("shell:search"); }
     if (e.key === "Escape" && S.overlay) { S.overlay = null; draw(); return; }
-    const group = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>(".shell-nav, .lgrid, .choices");
+    const group = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>(".ash-bottom, .ash-rail, .pn-menu, .lgrid, .choices");
     if (group) arrowNav(e, group, $("#display").dir === "rtl");                   // keyboard, remote and switch access move inside a group
   });
   gestures($("#display"), {
     edgeSwipe: () => { if (!S.overlay && signedIn()) act("shell:launcher"); },
     swipeDown: (el) => { if (S.overlay && el.closest(".overlay")) { S.overlay = null; draw(); } },
-    longPress: (el) => { if (el.closest(".navitem")) { S.overlay = "help"; draw(); } },
+    longPress: (el) => { if (el.closest(".ash-bottom button, .ash-rail button")) { S.overlay = "help"; draw(); } },
   }, () => $("#display").dir === "rtl");
   const fit = () => { const w = $("#rig").clientWidth - 8, dev = S.testSize === "phone_side" ? 844 : { computer: 1280, tablet: 800, phone: 390 }[S.size] ?? 1280; document.documentElement.style.setProperty("--fit", String(Math.min(1, w / dev))); };
   new ResizeObserver(fit).observe($("#rig")); fit();
@@ -927,7 +1005,8 @@ const PLACE_KEYS = ["screen"] as const;
 type Place = { [K in (typeof PLACE_KEYS)[number]]: (typeof S)[K] };
 let TRAIL: ScreenTrail<Place> | null = null;
 let BAR: (() => void) | null = null;
-const FLOWS: Record<string, string> = { "/sign-in": "sign_in", "/sign-up": "sign_up", "/recover": "recovery" };
+const FLOWS: Record<string, string> = { "/sign-in": "sign_in", "/sign-up": "sign_up", "/recover": "recovery", "/pay": "payment" };
+const GUARD = new LeaveGuard(HISTORY_RULES, () => document.getElementById("display"), (k) => t(k));
 function startTrail(): void {
   TRAIL = new ScreenTrail<Place>(HISTORY_RULES, {
     address: () => screenPath(),
@@ -938,7 +1017,9 @@ function startTrail(): void {
     flowOf: (a) => FLOWS[a.split("?")[0] ?? a] ?? null,
     popup: () => S.overlay,
     closePopup: () => { S.overlay = null; draw(); },
-  }, { device: S.size === "phone" ? "phone" : S.size === "tablet" ? "tablet" : "computer", keys: true, guard: new LeaveGuard(HISTORY_RULES, () => document.getElementById("display"), (k) => t(k)) });
+    leaving: () => (S.screen === "pay" && payLeaveAsks(S.pay.step) ? { screen: "payment", dirty: false } : { screen: null, dirty: GUARD.dirty }),
+    ask: (q) => GUARD.ask(q, screenPath()),
+  }, { device: S.size === "phone" ? "phone" : S.size === "tablet" ? "tablet" : "computer", keys: true, guard: GUARD });
   BAR = wireBrowserBar(document, { back: () => TRAIL?.back(), forward: () => TRAIL?.forward(), reload: () => draw(), canBack: () => TRAIL?.canBack() ?? false, canForward: () => TRAIL?.canForward() ?? false });
   BAR();
 }

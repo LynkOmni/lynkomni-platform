@@ -93,6 +93,11 @@ export async function askDevice(kind: Access): Promise<boolean> {
   return false;
 }
 
+/** Opens the back camera to read a code, after AccessGate said "use". The caller stops every track when it is done; nothing is kept. */
+export async function openCamera(): Promise<MediaStream | null> {
+  try { return await (navigator as Nav).mediaDevices.getUserMedia({ video: { facingMode: "environment" } }); } catch { return null; }
+}
+
 // ---- What people see -------------------------------------------------------------------------------------------------------------
 /** LynkOmni's own card before the system's question: what, why, the other way, Continue and Not now. */
 export function accessCardHtml(t: PmT, kind: Access, icon?: (id: string) => string): string {

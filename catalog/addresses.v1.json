@@ -560,7 +560,10 @@
   "/work",
   "/school",
   "/home",
-  "/bets"
+  "/bets",
+  "/me",
+  "/pay",
+  "/scan"
  ],
  "pay_paths": [
   "/r/{LORCP}",
