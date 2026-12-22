@@ -21,7 +21,7 @@ export interface BankFeed {
 /** SANDBOX: accepts a request, never claims a consent, and hands over only the sample lines put in it. */
 export class SandboxBankFeed implements BankFeed {
   sample: Record<string, BfLine[]> = {}; ended: string[] = [];
-  start(requestId: string, country: string): { ok: boolean; state?: string } { return requestId && /^[A-Z]{2}$/.test(country) ? { ok: true, state: "pending" } : { ok: false }; }
+  start(requestId: string, country: string): { ok: boolean; state?: string } { return requestId && (!country || /^[A-Z]{2}$/.test(country)) ? { ok: true, state: "pending" } : { ok: false }; }   // a sample runs before the business has said its country
   end(consentRef: string): { ok: boolean } { this.ended.push(consentRef); return { ok: !!consentRef }; }
   lines(consentRef: string, since: string): BfLine[] { return (this.sample[consentRef] ?? []).filter((l) => l.date >= since).map((l) => ({ ...l })); }
 }
@@ -47,13 +47,13 @@ export class LiveBankFeeds {
 
   /** Asks the provider to start a consent for one bank account. The person then consents on the bank's own page. */
   ask(acct: string, by: string): BfRes {
-    if (!this.available()) return { ok: false, why: "bf_why_soon" };
+    if (!this.available()) return { ok: false, why: "bf_soon" };
     if (!(BF.ask_roles as readonly string[]).includes(this.role(by))) return { ok: false, why: "fa_why_role" };
     if (!this.books.banks.codes().includes(acct)) return { ok: false, why: "acl_why_account" };
     const c = this.consent(acct), st = this.stateOf(c);
     if (st === "asked" || c?.renewing) return { ok: false, why: "bf_why_waiting" };
     const id = `BFC-${1000 + ++this.n}`;
-    if (!this.feed.start(id, this.country()).ok) return { ok: false, why: "bf_why_soon" };
+    if (!this.feed.start(id, this.country()).ok) return { ok: false, why: "bf_soon" };
     if (st === "live") { c!.renewing = true; this.note("renew_asked", c!.id, by); return { ok: true, id: c!.id }; }   // renewing early keeps the feed running
     this.consents.push({ id, acct, state: "asked", ref: "", from: "", until: "", by, renewing: false, endedBy: null, endedOn: null });
     this.note(st === "expired" ? "renew_asked" : "asked", id, by); return { ok: true, id };
@@ -63,7 +63,7 @@ export class LiveBankFeeds {
     const c = this.consents.find((x) => x.id === id), day = this.today();
     if (!c || !(c.state === "asked" || c.renewing)) return { ok: false, why: "fa_why_state" };
     if (!a.granted) { if (c.renewing) c.renewing = false; else c.state = "refused"; this.note("refused", id, "cloud"); return { ok: true, id }; }
-    if (!a.ref || !a.until || !glDayOk(a.until) || a.until <= day || dayNumber(a.until) - dayNumber(day) > BF.max_days) return { ok: false, why: "bf_why_answer" };
+    if (!a.ref || !a.until || !glDayOk(a.until) || a.until <= day || dayNumber(a.until) - dayNumber(day) > BF.max_days) return { ok: false, why: "fa_why_state" };
     const again = c.renewing; c.ref = a.ref; c.until = a.until; c.renewing = false;
     if (!again) { c.state = "live"; c.from = day; }
     this.note(again ? "renewed" : "granted", id, "cloud"); return { ok: true, id };

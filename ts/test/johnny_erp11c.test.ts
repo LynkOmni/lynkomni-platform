@@ -32,7 +32,7 @@ test("ERP-11C: no feed without live consent, and every line joins once whether i
   bank.sample["c-main"] = [{ id: "f1", date: "2027-01-04", amount: 120_000, ref: "INV-1001" }];
   assert.equal(feeds.pull("1020", "johnny").why, "bf_why_consent", "asked is not consent"); assert.equal(on(b, "1020").length, 0);
   //    Consent may last at most 180 days: 4 January + 181 days is refused, + 90 days (4 April) is taken.
-  assert.equal(feeds.answer(ids[0]!, { granted: true, ref: "c-main", until: "2027-07-04" }).why, "bf_why_answer");
+  assert.equal(feeds.answer(ids[0]!, { granted: true, ref: "c-main", until: "2027-07-04" }).why, "fa_why_state");
   for (const [i, ref] of [[0, "c-main"], [1, "c-pay"], [2, "c-eur"], [3, "c-coll"], [4, "c-gbp"]] as const) assert.ok(feeds.answer(ids[i]!, { granted: true, ref, until: "2027-04-04" }).ok);
   assert.ok(feeds.answer(ids[5]!, { granted: false }).ok);
   assert.deepEqual(ACCTS.map((a) => feeds.stateOf(feeds.consent(a))), ["live", "live", "live", "live", "live", "refused"]);
@@ -97,7 +97,7 @@ test("ERP-11C: no feed without live consent, and every line joins once whether i
 
 test("ERP-11C: feeds wait for a signed provider, and a line in a reconciled month is held back", () => {
   const { b, clock, bank } = setUp(), off = new LiveBankFeeds(b, PEOPLE, bank, () => clock.day, () => "US", () => false);
-  assert.equal(off.ask("1020", "omar").why, "bf_why_soon");
+  assert.equal(off.ask("1020", "omar").why, "bf_soon");
   const feeds = new LiveBankFeeds(b, PEOPLE, bank, () => clock.day, () => "US");
   assert.ok(feeds.answer(feeds.ask("1020.4", "omar").id!, { granted: true, ref: "c-gbp", until: "2027-03-01" }).ok);
   // December is reconciled and approved for the sterling account with nothing in it.
