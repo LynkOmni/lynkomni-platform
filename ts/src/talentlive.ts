@@ -17,7 +17,7 @@ import type { LivePay } from "./paylive.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 const sha256Hex = (s: string): string => shaHex(sha256(shaUtf8(s)));
 
-const TL = (WORKFORCE as unknown as { talent: { readiness: readonly string[]; match_min_bp: number; min_group: number; top_level: number; card_months: number; gig_states: readonly string[] } }).talent;
+const TALENT = (WORKFORCE as unknown as { talent: { readiness: readonly string[]; match_min_bp: number; min_group: number; top_level: number; card_months: number; gig_states: readonly string[] } }).talent;
 export type Readiness = "now" | "one_year" | "two_years";
 export interface Need { skill: string; level: number }
 export interface Match { person: string; position: string; share: number; missing: string[] }
@@ -49,7 +49,7 @@ export class LiveTalent {
   setNeeds(position: string, needs: Need[], by: string): WfRes {
     if (!this.boss(by)) return { ok: false, why: "wf_why_role" };
     if (!this.w.position(position)) return { ok: false, why: "wf_why_position" };
-    if (needs.some((x) => !this.w.skills.some((s) => s.id === x.skill) || !Number.isInteger(x.level) || x.level < 1 || x.level > TL.top_level)) return { ok: false, why: "wf_why_skill" };
+    if (needs.some((x) => !this.w.skills.some((s) => s.id === x.skill) || !Number.isInteger(x.level) || x.level < 1 || x.level > TALENT.top_level)) return { ok: false, why: "wf_why_skill" };
     this.needs[position] = needs.map((x) => ({ ...x })); return { ok: true, id: position };
   }
   /** A person's own choice: not to be suggested for moves and gigs (on by default). */
@@ -69,18 +69,18 @@ export class LiveTalent {
       if (!this.needs[pos.id]?.length || this.w.positionState(pos.id, day) !== "open") continue;
       for (const p of this.w.scope(viewer, day)) {
         if (p.position === pos.id || this.noSuggest.has(p.id)) continue;
-        const s = this.share(p.id, pos.id); if (s.share >= TL.match_min_bp) out.push({ person: p.id, position: pos.id, share: s.share, missing: s.missing });
+        const s = this.share(p.id, pos.id); if (s.share >= TALENT.match_min_bp) out.push({ person: p.id, position: pos.id, share: s.share, missing: s.missing });
       }
     }
     return out.sort((a, b) => b.share - a.share || (a.position < b.position ? -1 : a.position > b.position ? 1 : 0));
   }
   /** Only the person offers themself as a mentor; mentors for a skill are those offering with its top level, never the asker. */
   setMentor(person: string, yes: boolean, by: string): WfRes { if (by !== person) return { ok: false, why: "wf_why_own_only" }; if (yes) this.mentors.add(person); else this.mentors.delete(person); return { ok: true }; }
-  mentorsFor(skill: string, asker: string): string[] { return [...this.mentors].filter((p) => p !== asker && this.level(p, skill) >= TL.top_level && this.w.placed(p)); }
+  mentorsFor(skill: string, asker: string): string[] { return [...this.mentors].filter((p) => p !== asker && this.level(p, skill) >= TALENT.top_level && this.w.placed(p)); }
   postGig(g: { title: string; skill: string; level: number; hours: number }, by: string): WfRes {
     if (!this.boss(by) && !this.w.scope(by).some((p) => p.id !== by && this.w.above(by, p.id))) return { ok: false, why: "wf_why_scope" };
     if (!g.title.trim()) return { ok: false, why: "wf_why_name" };
-    if (!this.w.skills.some((s) => s.id === g.skill) || !Number.isInteger(g.level) || g.level < 1 || g.level > TL.top_level) return { ok: false, why: "wf_why_skill" };
+    if (!this.w.skills.some((s) => s.id === g.skill) || !Number.isInteger(g.level) || g.level < 1 || g.level > TALENT.top_level) return { ok: false, why: "wf_why_skill" };
     if (!Number.isInteger(g.hours) || g.hours < 1 || g.hours > 2000) return { ok: false, why: "wf_why_number" };
     const id = this.next("GIG"); this.gigs.push({ id, title: g.title.trim(), skill: g.skill, level: g.level, hours: g.hours, by, state: "open", interested: [], picked: null }); return { ok: true, id };
   }
@@ -104,7 +104,7 @@ export class LiveTalent {
   nominate(position: string, person: string, readiness: Readiness, by: string): WfRes {
     if (!this.boss(by)) return { ok: false, why: "wf_why_role" };
     if (!this.w.position(position)) return { ok: false, why: "wf_why_position" };
-    if (!TL.readiness.includes(readiness)) return { ok: false, why: "wf_why_state" };
+    if (!TALENT.readiness.includes(readiness)) return { ok: false, why: "wf_why_state" };
     const p = this.w.placed(person); if (!p) return { ok: false, why: "wf_why_not_on_staff" };
     if (p.position === position) return { ok: false, why: "tl_why_holder" };
     this.nominees = this.nominees.filter((x) => !(x.position === position && x.person === person));
@@ -113,7 +113,7 @@ export class LiveTalent {
   /** Key positions and their bench, readiest first; "at risk" when nobody is ready now. Only HR and the owner see it. */
   bench(viewer: string): { position: string; nominees: Nominee[]; atRisk: boolean }[] | null {
     if (!this.boss(viewer)) return null;
-    return [...this.keyPositions].sort().map((pos) => { const n = this.nominees.filter((x) => x.position === pos && this.w.placed(x.person)).sort((a, b) => TL.readiness.indexOf(a.readiness) - TL.readiness.indexOf(b.readiness));
+    return [...this.keyPositions].sort().map((pos) => { const n = this.nominees.filter((x) => x.position === pos && this.w.placed(x.person)).sort((a, b) => TALENT.readiness.indexOf(a.readiness) - TALENT.readiness.indexOf(b.readiness));
       return { position: pos, nominees: n, atRisk: !n.some((x) => x.readiness === "now") }; });
   }
 
@@ -153,7 +153,7 @@ export class LiveTalent {
     }
     return [...byJob.keys()].sort().map((job) => {
       const m = byJob.get(job)!; let hidden = 0;
-      const shown = [...m.entries()].filter(([, xs]) => { if (xs.length < TL.min_group) { hidden += xs.length; return false; } return true; }).map(([g, xs]) => ({ group: g, people: xs.length, median: median(xs) }));
+      const shown = [...m.entries()].filter(([, xs]) => { if (xs.length < TALENT.min_group) { hidden += xs.length; return false; } return true; }).map(([g, xs]) => ({ group: g, people: xs.length, median: median(xs) }));
       const top = Math.max(0, ...shown.map((x) => x.median ?? 0));
       return { job, groups: shown.sort((a, b) => (a.group < b.group ? -1 : 1)).map((x) => ({ ...x, gapBp: shown.length > 1 && top ? Math.floor(((top - (x.median ?? 0)) * 10000) / top) : null })), hidden };
     });
@@ -182,7 +182,7 @@ export class LiveTalent {
     if (!this.w.placed(person)) return { ok: false, why: "wf_why_not_on_staff" };
     if (!/^[2-9A-HJ-NP-Z]{6}$/.test(code)) return { ok: false, why: "wf_why_number" };
     for (const c of this.cards) if (c.person === person && !c.revoked) c.revoked = true;      // a new card replaces the old one
-    const from = this.day(), until = wfAddMonths(from, TL.card_months), id = this.next("CRD");
+    const from = this.day(), until = wfAddMonths(from, TALENT.card_months), id = this.next("CRD");
     this.cards.push({ id, person, from, until, by, revoked: false, check: sha256Hex(`card:${id}:${code}`) }); return { ok: true, id, code };
   }
   revokeCard(id: string, by: string): WfRes { if (!this.boss(by)) return { ok: false, why: "wf_why_role" }; const c = this.cards.find((x) => x.id === id); if (!c || c.revoked) return { ok: false, why: "wf_why_state" }; c.revoked = true; return { ok: true }; }
