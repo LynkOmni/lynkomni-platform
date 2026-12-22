@@ -122,6 +122,8 @@ class Platform(_Base):
         s.track_links = TrackLinks(s)                         # private tracking links and requests from the tracker (catalog/track-links.v1.json)
         from services.person_chats import PersonChats
         s.person_chats = PersonChats(s)                       # a person's controls over a business in LynkChat (catalog/person-chats.v1.json)
+        from services.track_automations import register as register_tracking_7
+        register_tracking_7(s.flow, s)                        # the tracking automations of build section 7 (blueprint 72.4)
     def mesh_for(s, ccbox, **kw):
         """A mesh relay whose state is saved in this platform's database."""
         from services.improvements import MeshRelay

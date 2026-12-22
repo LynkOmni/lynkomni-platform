@@ -4094,7 +4094,10 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned for build section 7 on the tracking engine (services/tracking.py)",
+   "implemented_by": "services/track_automations.py delay_notice and watch on core/track_automations.py and services/tracking.py",
+   "never_doubles_with": [
+    "order-updates"
+   ],
    "consent": "transactional"
   },
   {
@@ -4112,7 +4115,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned for build section 7 on the tracking engine (services/tracking.py)"
+   "implemented_by": "services/track_automations.py starts_next on core/track_automations.py and services/tracking.py"
   },
   {
    "id": "tracking-assign-by-rule",
@@ -4164,7 +4167,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned for build section 7 on the tracking engine (services/tracking.py)"
+   "implemented_by": "services/track_automations.py close_loop on core/track_automations.py and services/tracking.py"
   },
   {
    "id": "assist-morning-brief",
