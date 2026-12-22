@@ -33,5 +33,6 @@ export const WORK_PAGES: Record<WorkService, readonly { id: string; slot: string
   lynkproject: [{ id: "pj_projects", slot: "overview" }, { id: "pj_portfolio", slot: "list" }, { id: "pj_plan", slot: "list" }, { id: "pj_resources", slot: "list" }, { id: "pj_money", slot: "reports" }, { id: "pj_billing", slot: "list" }, { id: "pj_board", slot: "list" }, { id: "pj_mywork", slot: "list" }, { id: "pj_timeline", slot: "reports" },
     { id: "pj_time", slot: "list" }, { id: "pj_changes", slot: "list" }, { id: "pj_deals", slot: "list" }, { id: "pj_onboarding", slot: "list" }, { id: "pj_expenses", slot: "reports" }, { id: "pj_revenue", slot: "reports" }, { id: "pj_capital", slot: "reports" }, { id: "pj_orders", slot: "reports" }, { id: "pj_guests", slot: "settings" },
     { id: "pj_intake", slot: "list" }, { id: "pj_scenarios", slot: "reports" }, { id: "pj_sprints", slot: "list" }, { id: "pj_risk", slot: "reports" }],
-  lynkfiles: [{ id: "fl_files", slot: "overview" }, { id: "fl_signing", slot: "list" }, { id: "fl_contracts", slot: "list" }, { id: "fl_approvals", slot: "list" }, { id: "fl_requests", slot: "list" }, { id: "fl_sharing", slot: "settings" }],
+  lynkfiles: [{ id: "fl_files", slot: "overview" }, { id: "fl_signing", slot: "list" }, { id: "fl_contracts", slot: "list" }, { id: "fl_approvals", slot: "list" }, { id: "fl_requests", slot: "list" }, { id: "fl_sharing", slot: "settings" },
+    { id: "fl_review", slot: "reports" }, { id: "fl_search", slot: "list" }, { id: "fl_templates", slot: "list" }, { id: "fl_bulk", slot: "list" }],
 };
