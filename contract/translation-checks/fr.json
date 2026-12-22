@@ -280,6 +280,20 @@
    "retranslated": 2,
    "texts": 29
   },
+  "merchant-phone": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "eb1b7cde842ed489077f1589d0cedb4cfafa08d890fd1bb01ef26e1ffc11a196",
+   "retranslated": 16,
+   "texts": 791
+  },
   "mesh-relay": {
    "checks": [
     "counts",
