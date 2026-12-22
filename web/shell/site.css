@@ -360,3 +360,11 @@
 .ws-dlcard { scroll-margin-block-start: 88px; display: flex; flex-direction: column; gap: 0.5rem; }
 .ws-dlcard h2 { margin: 0; font-size: 1.25rem; }
 .ws-dlcard p { margin: 0; color: var(--text-secondary); }
+/* Company pages: the locked statements stand out, addresses never break mid-word */
+.ws-statement { font-family: var(--font-heading); font-size: 1.35rem; font-weight: 700; color: var(--text-primary); margin: 0; }
+.ws-glance { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 1.05rem; }
+.ws-glance li { padding: 16px 20px; border-radius: var(--radius-card); background: var(--brand-subtle); color: var(--text-primary); font-weight: 600; }
+.ws-display.ws-long { font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.15; }
+.ws-addr { font-weight: 600; color: var(--brand-ink); overflow-wrap: anywhere; }
+.ws-pitch p { margin: 0 0 0.75rem; }
+@container (min-width: 900px) { .ws-values { grid-template-columns: repeat(3, 1fr); } }
