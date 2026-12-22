@@ -413,11 +413,7 @@
    "doors": [],
    "step": 10,
    "text": "Credit and debit notes, prepayments, retainage, recurring bills, multi-entity, payment runs",
-   "status": "partial",
-   "evidence": {
-    "file": "ts/src/aplive.ts",
-    "marker": "prepay(o: { supplier: string; amount: number; ref: string }, by: string)"
-   }
+   "status": "accepted"
   },
   {
    "id": "AP-006",
@@ -2032,8 +2028,8 @@
    "proves": [
     "AP-005"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_erp02c.test.ts; project doc claude/lynkomni-erp02c-test.md"
   },
   {
    "id": "ERP-03",

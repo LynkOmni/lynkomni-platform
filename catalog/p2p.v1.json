@@ -130,7 +130,8 @@
    "sent",
    "accepted",
    "confirmed",
-   "failed"
+   "failed",
+   "withdrawn"
   ],
   "file": "pain.001",
   "rule": "A run takes every approved bill due by its date from approved suppliers, leaves out held, disputed, likely duplicate and blocked bills and suppliers whose bank change waits, and is approved by someone other than the person who prepared it. Its bank file goes only through the licensed payment partner (provider ledger bank_transfer); the partner says sent, accepted, confirmed or failed for each payment, and a bill is paid only when its payment is confirmed. A failed payment goes back to approved with its reason. Each supplier paid gets a remittance advice naming the bills and notes the payment settles."
@@ -159,5 +160,25 @@
    "remittances"
   ],
   "rule": "LynkStock owns what is asked for, ordered and received; LynkAcc owns suppliers, bills and payments. Each reads the other only through its engine."
+ },
+ "group_run": {
+  "code": "^[A-Z0-9]{2,6}$",
+  "states": [
+   "prepared",
+   "approved",
+   "sent",
+   "done",
+   "withdrawn"
+  ],
+  "preparers": [
+   "owner",
+   "manager",
+   "accountant"
+  ],
+  "keepers": [
+   "owner",
+   "manager"
+  ],
+  "rule": "One group run pays the approved bills of several companies at once, but every company keeps its own run inside it: its own books, its own bank account, its own approval by someone with that role in that company who did not prepare it, and its own bank file. A bank account belongs to one company only and counts once a second person approves it. Amounts in different currencies are totalled apart and never converted. A company not ready is left out with its reason and never holds up the others. The same supplier bill entered in two companies is held in both until a person who entered neither says which company owes it, with a reason. Only the payment partner's answer pays a bill."
  }
 }

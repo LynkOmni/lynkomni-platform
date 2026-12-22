@@ -970,6 +970,8 @@ export class AccView {
   private booksOf(id: string): LiveBooks { return id === this.cur ? this.books : LiveBooks.restore(this.team, this.c.keep?.get(id === "main" ? ACC_KEEP : `${ACC_KEEP}.e.${id}`) ?? null); }
   /** The other companies of the group, for a charge between group companies (ts/src/glview.ts). */
   otherCompanies(): { id: string; name: string }[] { return this.grp.cos.filter((c) => c.id !== this.cur).map((c) => ({ id: c.id, name: c.name })); }
+  /** Every company of the group, this one included (ts/src/grouppayview.ts). */
+  groupCompanies(): { id: string; name: string }[] { this.grpLoad(); return this.grp.cos.map((c) => ({ id: c.id, name: c.name })); }
   /** Another company's books, and keeping them after a change written there. */
   companyBooks(id: string): LiveBooks { return this.booksOf(id); }
   keepCompany(id: string, b: LiveBooks): void { if (id === this.cur) return; this.c.keep?.set(id === "main" ? ACC_KEEP : `${ACC_KEEP}.e.${id}`, b.snapshot()); }
