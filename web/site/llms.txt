@@ -1,0 +1,120 @@
+# LynkOmni
+
+> Run it all. Anywhere. Nonstop. One app to run your business, money and daily life, with or without internet.
+
+LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, never by LynkOmni.
+
+## Pages
+
+- [LynkOmni: Run it all. Anywhere. Nonstop.](https://lynkomni.com/)
+- [LynkAcademy: Courses & training](https://lynkomni.com/academy)
+- [LynkAcc: Accounting](https://lynkomni.com/accounting)
+- [LynkStat: Analytics](https://lynkomni.com/analytics)
+- [LynkAssist: AI assistant](https://lynkomni.com/assistant)
+- [LynkAttend: Attendance](https://lynkomni.com/attendance)
+- [LynkBet: Betting](https://lynkomni.com/betting)
+- [LynkBlog: News, guides and stories](https://lynkomni.com/blog)
+- [LynkBooking: Travel & ticketing](https://lynkomni.com/booking)
+- [LynkVCard: Virtual cards](https://lynkomni.com/cards)
+- [LynkCCTV: Security cameras](https://lynkomni.com/cctv)
+- [LynkChat: Business chat](https://lynkomni.com/chat)
+- [LynkCRM: Customers](https://lynkomni.com/crm)
+- [LynkDev: Developer platform](https://lynkomni.com/developers)
+- [LynkEssential: Bills & connectivity](https://lynkomni.com/essential)
+- [LynkExchange: Currency exchange](https://lynkomni.com/exchange)
+- [LynkOmni: Ideas board](https://lynkomni.com/feedback)
+- [LynkFiles: Documents & signing](https://lynkomni.com/files)
+- [LynkGate: Gate](https://lynkomni.com/gate)
+- [LynkGuard: Vehicle & asset protection](https://lynkomni.com/guard)
+- [LynkHR: Staff management](https://lynkomni.com/hr)
+- [LynkInv: Invoicing](https://lynkomni.com/invoicing)
+- [LynkJobs: Jobs & hiring](https://lynkomni.com/jobs)
+- [LynkOmni: Cookies](https://lynkomni.com/legal/cookies)
+- [LynkRewards: Loyalty](https://lynkomni.com/loyalty)
+- [LynkGrow: Marketing](https://lynkomni.com/marketing)
+- [LynkMotion: Everyday tracking](https://lynkomni.com/motion)
+- [LynkMotion Air: Everyday tracking](https://lynkomni.com/motion/air)
+- [LynkMotion Land: Everyday tracking](https://lynkomni.com/motion/land)
+- [LynkMotion Sea: Everyday tracking](https://lynkomni.com/motion/sea)
+- [LynkOmni names A to Z](https://lynkomni.com/names)
+- [LynkOps: Office bundle](https://lynkomni.com/ops)
+- [LynkOmni: Getting paid](https://lynkomni.com/payments)
+- [LynkPOS: Point of sale](https://lynkomni.com/pos)
+- [LynkOmni: Pricing](https://lynkomni.com/pricing)
+- [LynkProj: Projects](https://lynkomni.com/project)
+- [LynkProperty: Property management](https://lynkomni.com/property)
+- [LynkSentry: Theft & incident alerts](https://lynkomni.com/protection)
+- [LynkQueue: Queue & tickets](https://lynkomni.com/queue)
+- [LynkSchool: School management](https://lynkomni.com/school)
+- [LynkStock: Inventory](https://lynkomni.com/stock)
+- [LynkSuite: All-in-one](https://lynkomni.com/suite)
+- [LynkSurvey: Surveys](https://lynkomni.com/survey)
+- [LynkTrace: Order & delivery tracking](https://lynkomni.com/tracking)
+- [LynkVote: Voting](https://lynkomni.com/voting)
+
+## Names
+
+- LynkAcademy (Courses & training): Create and take courses, with lessons and certificates.
+- LynkAcc (Accounting): Keep your books, expenses and reports in order.
+- LynkAPI (Programming interface): The way apps read and write LynkOmni data, with consent.
+- LynkAssist (AI assistant): Ask questions, get help and have drafts prepared for you.
+- LynkAttend (Attendance): Record who comes and goes: staff, students and visitors.
+- LynkAudit (Audit trail): A full record of who changed what in your books.
+- LynkBet (Betting): Take bets, print tickets and pay winnings for a licensed operator.
+- LynkBlog (Blog): Articles, product stories and guides from LynkOmni.
+- LynkBooking (Travel & ticketing): Book travel, tickets and appointments in one place.
+- LynkCCTV (Security cameras): Watch, record and search every camera on every site in one place.
+- LynkCDisplay (Small screen above a counter)
+- LynkChat (Business chat): Chat with your customers and your team in one inbox.
+- LynkCrest (Credit card): A credit line from a licensed lender.
+- LynkCRM (Customers): Keep track of your customers, deals and follow-ups.
+- LynkDev (Developer platform): Build apps that work with LynkOmni, with open APIs and tools.
+- LynkDoc (Documentation): Guides and references for building with LynkOmni.
+- LynkDriver (Hardware drivers): Connects printers, scanners and other hardware.
+- LynkDScreen (Main display screen)
+- LynkDyna (Debit card): Spends straight from your own account.
+- LynkEdge (Bandwidth & metering): Measures how much developer apps use.
+- LynkEssential (Bills & connectivity): Pay bills, buy airtime and top up everyday services.
+- LynkExchange (Currency exchange): Change money between currencies through licensed partners.
+- LynkFAQ (Questions & answers): Answers to the questions people ask most.
+- LynkFeedback (Product feedback): Tell us what to improve and follow our answers.
+- LynkFiles (Documents & signing): Keep documents safe and get them signed.
+- LynkFlow (Automations): Runs your automations from events and schedules.
+- LynkGate (Gate): Run gates, barriers, car parks and tolls with passes and payments.
+- LynkGrow (Marketing): Reach more customers with campaigns, offers and your shop page.
+- LynkGuard (Vehicle & asset protection): Protect vehicles and valuable things with tracking and alerts.
+- LynkHR (Staff management): Manage staff, leave, shifts and payroll records.
+- LynkHub (Developer portal): Where developers register apps and manage their keys.
+- LynkID (Account ID): Your own identity in LynkOmni, the same on every device.
+- LynkInv (Invoicing): Create and send invoices and see when they are paid.
+- LynkJobs (Jobs & hiring): Post jobs, find work and hire people.
+- LynkKiosk (Self-service kiosk)
+- LynkLetter (Newsletter): Product updates, tips and LynkOmni news by email, only when you ask.
+- LynkMarket (Marketplace): Find and buy from every Storefront: shops, sellers and suppliers in one place.
+- LynkMesh (Offline relay): Passes sales between nearby devices when there is no internet.
+- LynkMobile (Phone)
+- LynkMotion (Everyday tracking): Follow deliveries, trips and your own things day to day.
+- LynkOps (Office bundle): Accounting, invoicing, customers and analytics in one plan.
+- LynkPC (Computer)
+- LynkPOS (Point of sale): Sell at the counter, on a phone or online, even without internet.
+- LynkPrima (Prepaid card): Load money first, then spend it.
+- LynkProj (Projects): Plan work, share tasks and follow progress.
+- LynkProof (Dispute evidence): Gathers the evidence to answer a payment dispute.
+- LynkProperty (Property management): Manage rentals, tenants, rent and repairs.
+- LynkQueue (Queue & tickets): Give out tickets and call people in turn, without crowds.
+- LynkRewards (Loyalty): Reward loyal customers with points, offers and gift cards.
+- LynkSafety (Safety & reporting): Report a safety problem and get help quickly.
+- LynkSchool (School management): Run a school: classes, fees, marks and parents.
+- LynkSDK (Software kits): Ready-made code kits for building apps.
+- LynkSentry (Theft & incident alerts): Get alerts about theft, tampering and incidents.
+- LynkSplit (Split payments): Shares one payment between several people or businesses.
+- LynkStat (Analytics): See your sales, profit and trends in one view.
+- LynkStatus (Service status): See whether every service is running normally.
+- LynkStock (Inventory): Know what you have, what is selling and what to reorder.
+- LynkSuite (All-in-one): Every core service in one plan at one price.
+- LynkSupport (Help): Get help from the LynkOmni support team.
+- LynkSurvey (Surveys): Ask questions and collect honest answers, online or offline.
+- LynkTab (Tablet)
+- LynkTrace (Order & delivery tracking): Follow each order, delivery and request step by step.
+- LynkVCard (Virtual cards): Cards for spending, issued by a licensed partner.
+- LynkVote (Voting): Run secure votes and elections for any group.

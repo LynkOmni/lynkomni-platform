@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-dl3ZQKJ/rum0vEViKxPBynRzdprHbhV0REysB1RNne0=' 'sha256-mo90zTHlYhLMpSJmiZUHPeOu209V+TKjdgh5E8dryvU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-JYZbaetnBgkiBDJI44B926ijA8GBN8xgb4GF0haRxx4=' 'sha256-mo90zTHlYhLMpSJmiZUHPeOu209V+TKjdgh5E8dryvU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -5465,8 +5465,8 @@ function welcomeAct(a, prefix) {
         setWelcomed(n);
     return !!n;
 }
-function namesIndexHtml(say, icon) {
-    const all = [...NM_REG.names].sort((a, b) => a.name.localeCompare(b.name, "en"));
+function namesIndexHtml(say, icon, publicOnly = false) {
+    const all = [...NM_REG.names].filter((n) => !publicOnly || n.kind !== "engine").sort((a, b) => a.name.localeCompare(b.name, "en"));
     return `<section class="lindex" data-names="off"><h2>${nmEsc(nmSaid(say, "nm_az_title") ?? "Names A to Z")}</h2><p class="sub">${nmEsc(nmSaid(say, "nm_az_note") ?? "")}</p><ul class="list card" data-order="alpha" data-menu="names">${all.map((n) => `<li id="name-${n.id}" data-label="${nmEsc(namesMode() === "plain_first" ? plainOf(n.name, say) || n.name : n.name)}" data-plain="${nmEsc(plainOf(n.name, say))}" data-about="${nmEsc(aboutOf(n.name, say))}"><div class="rowbtn static"><span class="main"><span class="nm">${nameLabel(n.name, say, "label", namesMode(), icon)}</span>${aboutOf(n.name, say) ? `<span class="sub">${nmEsc(aboutOf(n.name, say))}</span>` : ""}</span></div></li>`).join("")}</ul></section>`;
 }
 function renameNotices(say, accountSince, o) {

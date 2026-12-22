@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-SFd8YxIl6Jf+hqav6/4TFIW1Sf7IRR9fHgAjUJBIxnQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-lKZhrpCij3YL9lV5QbIyFGJiY5LmItT0vMcXVFlq8HY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkQueue on Your Phone</title>
 <meta name="description" content="Interactive emulator of the LynkQueue page a person opens on their own phone, with no app and no account: see the wait, join the queue, follow the ticket, Running late and Leave queue, and the place's public queue page.">
@@ -3811,8 +3811,8 @@ function welcomeAct(a, prefix) {
         setWelcomed(n);
     return !!n;
 }
-function namesIndexHtml(say, icon) {
-    const all = [...NM_REG.names].sort((a, b) => a.name.localeCompare(b.name, "en"));
+function namesIndexHtml(say, icon, publicOnly = false) {
+    const all = [...NM_REG.names].filter((n) => !publicOnly || n.kind !== "engine").sort((a, b) => a.name.localeCompare(b.name, "en"));
     return `<section class="lindex" data-names="off"><h2>${nmEsc(nmSaid(say, "nm_az_title") ?? "Names A to Z")}</h2><p class="sub">${nmEsc(nmSaid(say, "nm_az_note") ?? "")}</p><ul class="list card" data-order="alpha" data-menu="names">${all.map((n) => `<li id="name-${n.id}" data-label="${nmEsc(namesMode() === "plain_first" ? plainOf(n.name, say) || n.name : n.name)}" data-plain="${nmEsc(plainOf(n.name, say))}" data-about="${nmEsc(aboutOf(n.name, say))}"><div class="rowbtn static"><span class="main"><span class="nm">${nameLabel(n.name, say, "label", namesMode(), icon)}</span>${aboutOf(n.name, say) ? `<span class="sub">${nmEsc(aboutOf(n.name, say))}</span>` : ""}</span></div></li>`).join("")}</ul></section>`;
 }
 function renameNotices(say, accountSince, o) {
