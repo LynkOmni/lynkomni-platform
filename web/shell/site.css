@@ -333,3 +333,10 @@
 .ws-solopen { margin-top: 1.5rem; color: var(--text-secondary); }
 /* the five kinds of customer share the width evenly (3 then 2), never leaving one card alone on a row */
 @container (min-width: 760px) { .ws-solhub { grid-template-columns: repeat(6, 1fr); } .ws-solhub > li { grid-column: span 2; } .ws-solhub > li:nth-last-child(-n + 2):nth-child(3n + 1), .ws-solhub > li:nth-last-child(-n + 2):nth-child(3n + 1) ~ li { grid-column: span 3; } }
+/* How It Works: three numbered steps side by side where they fit, and the five states with what each one means */
+.ws-steps, .ws-statelist { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.ws-step h3 { margin: 0.5rem 0 0.25rem; }
+.ws-step p, .ws-statemean p { margin: 0; color: var(--text-secondary); }
+.ws-stepno { display: inline-grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; border-radius: var(--radius-pill); background: var(--brand-subtle); color: var(--brand-ink); font-weight: 700; }
+.ws-statemean { display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start; }
+@container (min-width: 900px) { .ws-statelist { grid-template-columns: repeat(5, 1fr); } }

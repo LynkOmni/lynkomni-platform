@@ -323,6 +323,20 @@ export function statusOf(d: SiteData, path: string): 200 | 404 | 410 {
   if (path === "/" || path === "/pricing" || path === "/motion" || path === "/payments" || path === "/legal/cookies" || path === "/names" || productAt(d, path) || pageAt(d, path) || (d.planned ?? []).includes(path)) return 200;
   return 404;
 }
+/** How it works: three steps to start, work that never stops without internet, what each of the five states means, and trust. */
+export function howItWorksHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, states = ["queued", "sent", "accepted", "confirmed", "failed"];
+  const steps = [1, 2, 3].map((i) => `<li class="ws-panel ws-step"><span class="ws-stepno" aria-hidden="true">${esc(num(i, L.locale))}</span><h3>${esc(t(`ws_hiw_s${i}`))}</h3><p>${esc(t(`ws_hiw_s${i}_text`))}</p></li>`).join("");
+  const meaning = states.map((s) => `<li class="ws-panel ws-statemean"><span class="chip st-${s}">${L.icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span><p>${esc(t(`ws_hiw_${s}`))}</p></li>`).join("");
+  return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/how-it-works", t("ws_hiw_nav")]])}${eyebrow(L.emblem, t("ws_hiw_nav"))}<h1 class="ws-display">${esc(t("ws_hiw_title"))}</h1>
+    <p class="ws-lead">${esc(t("ws_hiw_lead"))}</p><p class="ws-ctas">${link("/start", esc(t("ws_start")), "ws-primary ws-big")}${link("/pricing", esc(t("ws_see_pricing")), "ws-ghost ws-big")}</p></div>${deviceHtml(L, "phone", sampleScreen(L, "phone"))}</div></section>
+    ${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_hiw_steps"))}</h2></div><ol class="ws-steps" data-order="fixed" data-why="steps">${steps}</ol>`)}
+    ${showSec(`<div class="ws-split"><div><h2>${esc(t("ws_profile_never_title"))}</h2><p class="ws-lead">${esc(t("ws_profile_never"))}</p></div>
+    <div class="ws-flow">${deviceHtml(L, "phone", sampleScreen(L, "phone", true))}<span class="ws-wire" aria-hidden="true"><i></i></span>${deviceHtml(L, "phone", sampleScreen(L, "phone"))}</div></div>`)}
+    ${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_hiw_states"))}</h2></div><ol class="ws-statelist" data-order="fixed" data-why="steps">${meaning}</ol>`)}
+    ${reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_profile_trust_title"))}</h2><p>${esc(t("ws_profile_trust"))}</p></article>
+    <article class="ws-panel"><h2>${esc(t("ws_profile_grow_title"))}</h2><p>${esc(t("ws_profile_grow"))}</p><p>${link("/solutions", esc(t("ws_sol_all")), "ws-ghost")}</p></article></div>`)}`;
+}
 /** The Solutions pages: the hub lists every kind of customer; each page lists the products that fit it, A to Z in the reader's
  *  language, with their marks, plain words and descriptions, and says every product is open to everyone. */
 const solutionAt = (d: SiteData, path: string): SiteSolution | undefined => (d.solutions ?? []).find((x) => x.path === path);
@@ -351,6 +365,7 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/legal/cookies") return cookiesHtml(d, L);
   if (path === "/names") return namesPageHtml(L);
   if (path === "/solutions") return solutionsHtml(d, L);
+  if (path === "/how-it-works") return howItWorksHtml(d, L);
   const sol = solutionAt(d, path);
   if (sol) return solutionHtml(d, L, sol);
   const p = productAt(d, path);

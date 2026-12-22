@@ -26,6 +26,7 @@ LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, nev
 - [LynkFiles: Documents & signing](https://lynkomni.com/files)
 - [LynkGate: Gate](https://lynkomni.com/gate)
 - [LynkGuard: Vehicle & asset protection](https://lynkomni.com/guard)
+- [How LynkOmni works](https://lynkomni.com/how-it-works)
 - [LynkHR: Staff management](https://lynkomni.com/hr)
 - [LynkInv: Invoicing](https://lynkomni.com/invoicing)
 - [LynkJobs: Jobs & hiring](https://lynkomni.com/jobs)
