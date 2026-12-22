@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "141138e429e2b5cb9211d87050704603937403679870373b5268b0d257b1b751",
+ "source_sha256": "f249df47f046d7333e095637fd80d6f0dbf501ceee40dd545f2c10e9ddaf2d66",
  "texts": {
   "title": "LynkVCard igazi kártyaként",
   "vc_failed": "A partner nem hagyta jóvá. Nem történt terhelés.",
+  "vc_month": "{amount} havonta",
   "vc_my_card": "A kártyám",
   "vc_sample_note": "Mintakártya: a szám, a név és a dátumok helyőrzők, amelyek sosem működhetnek.",
   "vc_twelve": "A tizenkét kártya"

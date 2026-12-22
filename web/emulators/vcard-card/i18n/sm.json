@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "141138e429e2b5cb9211d87050704603937403679870373b5268b0d257b1b751",
+ "source_sha256": "f249df47f046d7333e095637fd80d6f0dbf501ceee40dd545f2c10e9ddaf2d66",
  "texts": {
   "title": "LynkVCard e pei o se kata moni",
   "vc_failed": "E leʻi faʻamaonia e le paaga. E leai se mea na totogi.",
+  "vc_month": "{amount} i le masina",
   "vc_my_card": "Laʻu kata",
   "vc_sample_note": "O se kata faʻataʻitaʻi: o le numera, igoa ma aso o ni mea suitulaga e le mafai lava ona galue.",
   "vc_twelve": "O kata e sefululua"

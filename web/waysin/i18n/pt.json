@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "c4eebd276d095fcbe833b352ce286996dfc0b9e184445b2a95163863e391a8fd",
+ "source_sha256": "8300217bdca0d685c361ef8fd39e2f23bc5a02f0a29b4c723a28b95f924d2d37",
  "texts": {
   "wy_activity_title": "Atividade de segurança",
   "wy_add_contact": "Adicionar uma pessoa",
@@ -255,6 +255,7 @@
   "wy_su_act_advanced_protection_change": "mudar a proteção avançada",
   "wy_su_act_anti_phishing_word_change": "mudar sua palavra antiphishing",
   "wy_su_act_assist_sensitive_action": "deixar a LynkAssist fazer isso",
+  "wy_su_act_card_details": "ver os dados do seu cartão",
   "wy_su_act_close_account": "encerrar sua conta",
   "wy_su_act_contact_change": "mudar seu e-mail ou número de telefone",
   "wy_su_act_country_lock_change": "mudar seu bloqueio por país",

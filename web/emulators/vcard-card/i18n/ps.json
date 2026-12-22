@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "141138e429e2b5cb9211d87050704603937403679870373b5268b0d257b1b751",
+ "source_sha256": "f249df47f046d7333e095637fd80d6f0dbf501ceee40dd545f2c10e9ddaf2d66",
  "texts": {
   "title": "LynkVCard د یوه ریښتیني کارت په توګه",
   "vc_failed": "ملګري تایید نه کړ. هېڅ پیسې نه دي اخیستل شوې.",
+  "vc_month": "په میاشت کې {amount}",
   "vc_my_card": "زما کارت",
   "vc_sample_note": "د بېلګې کارت: شمېره، نوم او نېټې ځای ناستي دي چې هېڅکله کار نه کوي.",
   "vc_twelve": "دولس کارتونه"

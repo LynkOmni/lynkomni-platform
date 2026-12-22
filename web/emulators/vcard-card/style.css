@@ -24,14 +24,13 @@ button[disabled] { opacity: .5; cursor: not-allowed; }
 .chip .ic { width: 12px; height: 12px; }
 .issuer { border: 2px dashed var(--border-strong); border-radius: var(--radius-control); padding: 10px; display: flex; flex-direction: column; gap: 6px; background: var(--bg-subtle); }
 .masked { font: 700 18px var(--font-mono); letter-spacing: .1em; }
-.stepup { border: 1px solid var(--border-strong); border-radius: var(--radius-control); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
 .soon { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 @media (prefers-reduced-motion: reduce) { .card3d { transition: none; } }
 /* MASTER UPDATE section 3: the twelve sample cards and Get a card */
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
 .thumb { display: grid; gap: 4px; padding: 4px; border: 2px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); cursor: pointer; min-height: 44px; }
 .thumb.on { border-color: var(--brand-primary); }
-.thumb svg { width: 100%; height: auto; display: block; }
+.thumb svg { width: 100%; height: auto; display: block; direction: ltr; }   /* the printed card reads left to right in every language */
 .thumb .tl { font: 600 12px var(--font-body); overflow-wrap: anywhere; }
 .fieldrow { display: grid; gap: 4px; margin: 6px 0; }
 .fieldrow select { min-height: 44px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: inherit; padding: 0 8px; max-width: 100%; }
