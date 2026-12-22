@@ -107,7 +107,7 @@ for (const e of EMULATORS) {
   // FEEDBACK UPDATE (owner 2026-12-17): every device shell, and every page that draws the ideas board, carries LynkFeedback's one shared part
   { const ds = e.modules.indexOf("ts/src/deviceshell.js"), at = ds >= 0 ? ds : appSrc.includes("ts/src/ideasview.js") ? e.modules.length - 1 : -1;
     if (at >= 0 && !e.modules.includes("ts/src/ideasview.js")) e.modules.splice(at, 0, ...["ts/src/idformat.js", "ts/src/errorbox.js"].filter((m) => !e.modules.includes(m)), "ts/src/ideas.generated.js", "ts/src/ideaslive.js", "ts/src/ideasview.js"); }
-  if (appSrc.includes("ts/src/blogview.js") && !e.modules.includes("ts/src/blogview.js")) e.modules.splice(e.modules.length - 1, 0, ...["ts/src/errorbox.js", "ts/src/phone.generated.js", "ts/src/emailfield.js", "ts/src/hints.js"].filter((m) => !e.modules.includes(m)), "ts/src/blog.generated.js", "ts/src/bloglive.js", "ts/src/blogview.js");   // LynkBlog: the register, the engine, then its pages
+  if (appSrc.includes("ts/src/blogview.js") && !e.modules.includes("ts/src/blogview.js")) e.modules.splice(e.modules.length - 1, 0, ...["ts/src/errorbox.js", "ts/src/phone.generated.js", "ts/src/emailfield.js", "ts/src/hints.js"].filter((m) => !e.modules.includes(m)), "ts/src/blog.generated.js", "ts/src/bloglive.js", ...["ts/src/sha256.js"].filter((m) => !e.modules.includes(m)), "ts/src/letter.generated.js", "ts/src/letterlive.js", "ts/src/blogview.js");   // LynkBlog: the register, the engine, LynkLetter's register and engine, then its pages
 }
 
 const read = (p) => readFileSync(p, "utf8");

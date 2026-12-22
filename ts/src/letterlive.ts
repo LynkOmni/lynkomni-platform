@@ -45,7 +45,7 @@ export interface LtLog { at: number; by: string; what: string; target: string; o
 export interface LtDomain { spf: boolean; dkim: boolean; dmarc: boolean }
 export interface LtSend { sent: { ref: string; variant: "a" | "b"; lang: string; keptEnglish: boolean }[]; held: { ref: string; at: number; why: string }[]; skipped: { ref: string; why: string }[] }
 
-const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+const LT_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 /** The local hour (0 to 23) and day (YYYY-MM-DD) at a moment, for a time zone in whole minutes. */
 export function ltLocal(at: number, tzMin: number): { hour: number; day: string; start: number } {
   const t = at + tzMin * MIN;
@@ -54,9 +54,9 @@ export function ltLocal(at: number, tzMin: number): { hour: number; day: string;
 }
 /** Is this moment inside the reader's quiet hours; if so, when do they end (the next local quiet_end_hour). */
 export function ltQuietUntil(at: number, tzMin: number): number | null {
-  const { hour, start } = ltLocal(at, tzMin);
-  if (hour >= LL.quiet_end_hour && hour < LL.quiet_start_hour) return null;
-  return start + (hour >= LL.quiet_start_hour ? DAY : 0) + LL.quiet_end_hour * HOUR;
+  const here = ltLocal(at, tzMin);
+  if (here.hour >= LL.quiet_end_hour && here.hour < LL.quiet_start_hour) return null;
+  return here.start + (here.hour >= LL.quiet_start_hour ? DAY : 0) + LL.quiet_end_hour * HOUR;
 }
 /** The fingerprint of what an issue says: a test or an approval counts only for the version it saw. */
 export const ltFingerprint = (i: Pick<LtIssue, "subject" | "subjectB" | "preheader" | "blocks" | "list">): string =>
@@ -65,7 +65,7 @@ export const ltFingerprint = (i: Pick<LtIssue, "subject" | "subjectB" | "prehead
 /** Every check of the register on one issue. Errors stop it from going to review; warnings are shown and allowed. */
 export function ltChecks(i: LtIssue, facts: BlogFacts): LtProblem[] {
   const out: LtProblem[] = [];
-  const add = (check: LtCheck, block: number | null, detail: string): void => { out.push({ check, level: LR.checks[check], block, detail }); };
+  const add = (check: LtCheck, part: number | null, what: string): void => { out.push({ check, level: LR.checks[check], block: part, detail: what }); };
   for (const s of [i.subject, ...(i.subjectB === null ? [] : [i.subjectB])]) { const n = [...s].length; if (n < LL.subject_min || n > LL.subject_max) add("subject_length", null, String(n)); }
   if ([...i.preheader].length > LL.preheader_max) add("preheader_length", null, String([...i.preheader].length));
   if (blBodyWords(i.blocks) < LL.body_min_words) add("body_length", null, String(blBodyWords(i.blocks)));
@@ -79,7 +79,7 @@ export function ltChecks(i: LtIssue, facts: BlogFacts): LtProblem[] {
     if (blTyped(t)) add("typed_figures", n, t);
     for (const c of BLOG_COMPETITORS) if (blHas(t, c)) add("competitor_names", n, c);
     for (const r of BLOG_RETIRED) if (blHas(t, r)) add("retired_names", n, r);
-    for (const m of t.matchAll(LINK)) {
+    for (const m of t.matchAll(LT_LINK)) {
       links++;
       const label = (m[1] ?? "").trim().toLowerCase(), to = m[2] ?? "";
       if ((LR.vague_links as readonly string[]).includes(label)) add("link_text", n, label);
@@ -384,7 +384,7 @@ export class LiveLetter {
   plainText(key: string): string {
     const i = this.get(key); if (!i) return "";
     const lines: string[] = [i.subject, ""];
-    const links = (t: string): string => t.replace(LINK, (_m, a: string, b: string) => `${a} (https://lynkomni.com${b})`);
+    const links = (t: string): string => t.replace(LT_LINK, (_m, a: string, b: string) => `${a} (https://lynkomni.com${b})`);
     for (const b of i.blocks) {
       if (b.k === "heading" || b.k === "paragraph" || b.k === "quote" || b.k === "callout") lines.push(links(b.text), "");
       else if (b.k === "list") lines.push(...b.items.map((x) => `- ${links(x)}`), "");

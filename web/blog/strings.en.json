@@ -280,5 +280,6 @@
  "lb_chk_subject_length": "The subject should have 10 to 78 characters.",
  "lb_chk_preheader_length": "The preview line should have at most 110 characters.",
  "lb_chk_link_text": "A link says only click here or read more: say where it goes.",
- "lb_chk_too_many_links": "More than 25 links: keep the letter short."
+ "lb_chk_too_many_links": "More than 25 links: keep the letter short.",
+ "lb_lt_back": "Back to letters"
 }
