@@ -350,6 +350,20 @@
    "retranslated": 0,
    "texts": 17
   },
+  "partner-hub": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "5ab74cc06a46e1b5d0bebbaaf01018022a05694efe43490c5a823db4ed84c204",
+   "retranslated": 1,
+   "texts": 212
+  },
   "permissions": {
    "checks": [
     "counts",
@@ -475,6 +489,20 @@
    "fingerprint": "6fcb9a0301a7aed89e29eec59b71972ecac3717bc538f3592269aed477260520",
    "retranslated": 0,
    "texts": 2
+  },
+  "tracking": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "152fe5778a37a38691922b9b29f40980e8f37d76cd3dd35691b42743cbc633b8",
+   "retranslated": 17,
+   "texts": 228
   },
   "vcard-card": {
    "checks": [
