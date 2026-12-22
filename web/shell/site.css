@@ -326,3 +326,10 @@
 /* Ways on from a page that is not there (not found, gone): real pages only, wrapping on a narrow screen */
 .ws-wayon { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .ws-names .lindex { margin-block: 8px 32px; }
+/* Solutions pages: each card names the customer or product and says what it does */
+.ws-solcard a { display: flex; flex-direction: column; gap: 0.5rem; }
+.ws-soltitle { font-size: 1.15rem; }
+.ws-soltext { color: var(--text-secondary); font-size: 0.95rem; }
+.ws-solopen { margin-top: 1.5rem; color: var(--text-secondary); }
+/* the five kinds of customer share the width evenly (3 then 2), never leaving one card alone on a row */
+@container (min-width: 760px) { .ws-solhub { grid-template-columns: repeat(6, 1fr); } .ws-solhub > li { grid-column: span 2; } .ws-solhub > li:nth-last-child(-n + 2):nth-child(3n + 1), .ws-solhub > li:nth-last-child(-n + 2):nth-child(3n + 1) ~ li { grid-column: span 3; } }
