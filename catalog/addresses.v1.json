@@ -586,7 +586,8 @@
   "/{username}/surveys/{LOSRV}",
   "/{username}/surveys/{LOSRV}/verified",
   "/{username}/certificates/{LODOC}",
-  "/{username}/betting"
+  "/{username}/betting",
+  "/track/shared"
  ],
  "username_rule": {
   "format": "instagram",

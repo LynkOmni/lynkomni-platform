@@ -608,6 +608,41 @@
     "outcome"
    ],
    "note": "A board pack schedule came due: the issued pack's link was queued for each recipient (outcome sent), or no pack was issued (outcome waiting). Never the figures."
+  },
+  "TrackingLinkMade": {
+   "written_by": "cloud",
+   "payload": [
+    "link_id",
+    "kind",
+    "record",
+    "role"
+   ],
+   "note": "A private tracking link was made for one item and one role (buyer or receiver; catalog/track-links.v1.json). Never its code."
+  },
+  "TrackingLinkStopped": {
+   "written_by": "cloud",
+   "payload": [
+    "link_id"
+   ],
+   "note": "A private tracking link was stopped; it opens nothing from now on."
+  },
+  "TrackingRequestMade": {
+   "written_by": "cloud",
+   "payload": [
+    "ask_id",
+    "kind",
+    "record",
+    "action"
+   ],
+   "note": "Someone following an item asked the business for something (another time, a pickup point, a cancellation, a problem). Never what they typed or who they are."
+  },
+  "TrackingRequestAnswered": {
+   "written_by": "cloud",
+   "payload": [
+    "ask_id",
+    "agreed"
+   ],
+   "note": "The business answered a request made from the tracker. The tracker itself moves only on its own events."
   }
  }
 }

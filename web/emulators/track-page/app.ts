@@ -16,12 +16,19 @@ import { Tracking } from "../../../ts/src/tracking.js";
 import type { View } from "../../../ts/src/tracking.js";
 import { REGISTER } from "../../../ts/src/tracking.generated.js";
 import { trackerHtml } from "../../../ts/src/trackview.js";
+import { askChoiceProblem, askOffered, askWhyNot, trackAsksHtml } from "../../../ts/src/tracklinks.js";
+import type { AskDraft, AskState, LinkRole } from "../../../ts/src/tracklinks.js";
+import { wireNotices } from "../../../ts/src/errorbox.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
 type Stage = "placed" | "preparing" | "ready" | "on_the_way" | "late" | "delivered" | "failed";
+/** A private link (TRACKING UPDATE 72.3; ts/src/tracklinks.ts): who holds it (the buyer, or the person receiving), what they asked
+ *  the shop for and its answers. The sample shop takes every request; the real settings and the code live in the cloud. */
+const TAKES = { new_time: true, place: true, pickup: true, cancel: true };
+const L: { role: LinkRole; ended: boolean; asked: { action: string; state: AskState }[]; draft: AskDraft; shared: boolean } = { role: "buyer", ended: false, asked: [], draft: { open: null, place: "", tried: null }, shared: false };
 const STAGES: readonly Stage[] = ["placed", "preparing", "ready", "on_the_way", "late", "delivered", "failed"];
 const S: PanelState & { stage: Stage; channel: string; ticks: number; last: View | null } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "on_the_way", channel: "", ticks: 0, last: null };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -51,31 +58,55 @@ function replay(stage: Stage): View | null {
   if (stage === "failed") ev("DeliveryFailed", { delivery_id: DELIVERY, reason_code: "timeout" }, 900);
   if (order >= 3 && stage !== "failed") { ev("DeliveryPickedUp", { delivery_id: DELIVERY }, 900); tr.setProgress("delivery", DELIVERY, late ? 0.6 : 0.45); }
   if (stage === "delivered") ev("DeliveryDelivered", { delivery_id: DELIVERY, proof: "code" }, 1500);
-  return tr.view("order", ORDER, "customer", Date.now() / 1000);
+  const now = Date.now() / 1000;
+  if (L.role === "receiver") return tr.view("delivery", DELIVERY, "customer", now);   // a receiver follows the delivery, never the order
+  return tr.view("order", ORDER, "customer", now);
+}
+const askLook = () => ({ ...look, btn: { primary: "tl-primary", secondary: "tl-secondary" }, online: S.online, points: [{ id: "p1", name: t("sample_shop") }],
+  day: (n: number): string => { const d = new Date(Date.now() + n * 86400000); try { return new Intl.DateTimeFormat(C.locale(), { timeZone: C.pack().tz, weekday: "long", day: "numeric", month: "long" }).format(d); } catch { return d.toISOString().slice(0, 10); } } });
+const waitingFor = (): string[] => L.asked.filter((a) => a.state === "sent").map((a) => a.action);
+/** Sends one request: the shop's answer comes later, and the tracker itself never moves because of it. */
+function ask(action: string, choice: string): void {
+  const v = S.online ? replay(S.stage) : S.last;
+  if (!v || askWhyNot(action, v.kind, v.step, L.role, TAKES, S.online, waitingFor()) || askChoiceProblem(action, choice)) return;
+  L.asked = [...L.asked.filter((a) => a.action !== action), { action, state: "sent" }]; L.draft = { open: null, place: "", tried: null };
+  LOG.emit("TrackingRequestMade", { ask_id: newId(), kind: v.kind, record: v.kind === "order" ? ORDER : DELIVERY, action }, "server");
+  window.setTimeout(() => { const x = L.asked.find((a) => a.action === action && a.state === "sent"); if (!x) return; x.state = S.fail ? "failed" : "confirmed"; LOG.emit("TrackingRequestAnswered", { ask_id: newId(), agreed: !S.fail }, "server"); draw(); }, 1800);
 }
 function page(): string {
+  if (L.ended) return `<div class="urlbar">${icon("ui-lock")}<span class="u">shop.lynkomni.com/track/shared</span></div><div class="tbody"><div class="thead">${brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96)}</div>
+    <p class="banner" role="status">${icon("ui-info")}<span>${esc(t("tl_ended"))}</span></p>${appShortFooter(C)}</div>`;
   const v = S.online ? replay(S.stage) : S.last;
   if (S.online) S.last = v;
   const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
   const notify = S.channel
     ? `<p class="note" role="status">${esc(t("trk_notify_done"))}</p>`
     : `<div class="btns">${["sms", "chat"].map((c) => `<button data-act="notify:${c}" aria-pressed="false">${esc(t(`trk_by_${c}`))}</button>`).join("")}</div>`;
-  return `<div class="urlbar">${icon("ui-lock")}<span class="u">shop.lynkomni.com/track/${esc(PUBLIC)}</span></div><div class="tbody">
-    <div class="thead">${logo}<span class="from">${esc(t("trk_from_shop", { shop: t("sample_shop") }))}</span></div><h1>${esc(t("track_heading"))}</h1>
+  return `<div class="urlbar">${icon("ui-lock")}<span class="u">shop.lynkomni.com/track/shared</span></div><div class="tbody">
+    <div class="thead">${logo}<span class="from">${esc(t("trk_from_shop", { shop: t("sample_shop") }))}</span></div><h1>${esc(t(L.role === "receiver" ? "trk_k_delivery" : "track_heading"))}</h1>
     ${S.online ? "" : `<p class="banner" role="status">${icon("ui-offline")}<span>${esc(t("trk_last_known"))}</span></p>`}
-    <div class="twait" data-wait-area data-shape="tracker">${v ? trackerHtml(v, look, t("trk_k_order")) : ""}
-    <section class="card"><h2>${esc(t("trk_notify"))}</h2>${notify}</section></div>
+    <div class="twait" data-wait-area data-shape="tracker">${v ? trackerHtml(v, look, t(`trk_k_${v.kind}`)) + trackAsksHtml(askOffered(v.kind, v.step, L.role, TAKES, waitingFor()), L.asked, L.draft, askLook()) : `<p class="note">${esc(t("trk_none"))}</p>`}
+    <section class="card"><h2>${esc(t("trk_notify"))}</h2>${notify}</section>
+    ${L.role === "buyer" ? `<section class="card"><h2>${esc(t("tl_share"))}</h2><p class="note">${esc(t("tl_share_note"))}</p><div class="btns">${L.shared ? `<span class="tl-answer" role="status">${icon("ui-check")}<span>${esc(t("tl_copied"))}</span></span><button data-act="share:stop">${esc(t("tl_stop"))}</button>` : `<button data-act="share:make"${S.online ? "" : " disabled"}>${esc(t("trk_copy"))}</button>`}</div></section>` : ""}</div>
     <p class="note">${esc(t("trk_privacy"))}</p>${appShortFooter(C)}</div>`;
 }
 function draw(): void {
   const el = $("#screen"); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = page();
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8
   applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
-  const a = document.getElementById("address"); if (a) a.textContent = `shop.lynkomni.com/track/${PUBLIC}`;
+  const a = document.getElementById("address"); if (a) a.textContent = "shop.lynkomni.com/track/shared";
+  wireNotices(el);
   pageWaiting(WAIT, S, el, t, draw);                                  // PLACEHOLDER UPDATE 83: the steps wait well on a first open
 }
 function act(a: string): void {
   const [k = "", v = ""] = a.split(":");
+  if (k === "ask") {
+    if (v === "open") L.draft = { open: L.draft.open === a.slice(9) ? null : a.slice(9) || null, place: "", tried: null };
+    else if (v === "place") { if (askChoiceProblem("place", L.draft.place)) L.draft.tried = L.draft.place || " "; else ask("place", L.draft.place); }
+    else { const [, , action = "", ...rest] = a.split(":"); ask(action, rest.join(":")); }
+  }
+  if (k === "share" && v === "make" && S.online) { L.shared = true; LOG.emit("TrackingLinkMade", { link_id: newId(), kind: "order", record: ORDER, role: "receiver" }, "server"); }
+  if (k === "share" && v === "stop") { L.shared = false; LOG.emit("TrackingLinkStopped", { link_id: newId() }, "server"); }
   if (k === "notify" && (v === "sms" || v === "chat")) {
     S.channel = v;   // the contact itself stays in the PII vault; the cloud records only the way and the language (TrackingSubscribed)
     LOG.emit("TrackingSubscribed", { kind: "order", record: ORDER, channel: v, lang: W.htmlLang() }, "server");
@@ -83,14 +114,15 @@ function act(a: string): void {
   draw();
 }
 function panel(): void {
-  $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + anyDeviceHtml(t);
+  $("#panel").innerHTML = panelHtml(["online", "firstopen", "fail", "country", "dark", "lang", "turn"], S, W, C) + anyDeviceHtml(t);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), STAGES, (k) => { S.stage = (STAGES as readonly string[]).includes(k) ? (k as Stage) : "on_the_way"; S.channel = ""; draw(); });
+  stateButtons($("#stateButtons"), [...STAGES, "receiver", "link_ended"], (k) => { L.role = k === "receiver" ? "receiver" : "buyer"; L.ended = k === "link_ended"; L.asked = []; L.draft = { open: null, place: "", tried: null }; L.shared = false; S.stage = (STAGES as readonly string[]).includes(k) ? (k as Stage) : "on_the_way"; S.channel = ""; draw(); });
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? "";
   panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
+  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (el.id === "tlPlace") L.draft.place = el.value; });
   $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400);
   fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 400);
