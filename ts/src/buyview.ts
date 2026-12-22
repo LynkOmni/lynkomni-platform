@@ -18,7 +18,7 @@ import { parseAmount } from "./enterprise.js";
 import { dayNumber, fromDayNumber } from "./books.js";
 
 export interface BuyCtx { t: (k: string, v?: Record<string, string | number>) => string; money: (minor: number) => string; icon: (id: string) => string; today: string; books: () => LiveBooks; stock: () => LiveStock;
-  chip: (s: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string }
+  chip: (s: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string; company?: () => string }
 export const BUY_PAGES = ["ap_suppliers", "st_buying", "ap_paying"] as const;
 const buEsc = (s: unknown): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const buQty = (q: number): string => { const w = Math.trunc(q / 1000), f = Math.abs(q % 1000); return f ? `${w}.${String(f).padStart(3, "0").replace(/0+$/, "")}` : String(w); };
@@ -30,14 +30,28 @@ export class BuyView {
   sp = new DataGrid("sp", [], 0); rq = new DataGrid("rq", [], 0);
   f: Record<string, string> = {};
   private boundTo: LiveBooks | null = null; private S!: LiveSuppliers; private P!: LiveProcure; private A!: LiveAP;
+  private boundCo = "main"; private sets = new Map<string, { S: LiveSuppliers; P: LiveProcure; A: LiveAP }>();
   constructor(private c: BuyCtx) {}
+  /** Another company's suppliers and payments on its own books, for a group payment run (ts/src/grouppayview.ts); null when that
+   *  company has no supplier list here yet. */
+  engineOf(co: string, books: () => LiveBooks): LiveAP | null {
+    this.bind();
+    if (co === this.boundCo) return this.S.suppliers.length ? this.A : null;
+    const k = this.sets.get(co); if (!k || !k.S.suppliers.length) return null;
+    const b = books(); k.S.use(b); k.P.use(b); k.A.use(b); return k.A;
+  }
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private m = (n: number): string => buEsc(this.c.money(n));
   /** The engines follow LynkAcc's books: a new set of books (the sample) starts them again. */
   private bind(): void {
-    const b = this.c.books();
+    const b = this.c.books(), co = this.c.company?.() ?? "main";
     if (b === this.boundTo) return;
-    this.boundTo = b; this.S = new LiveSuppliers(ACC_PEOPLE, b, () => this.c.today); this.P = new LiveProcure(ACC_PEOPLE, b, this.c.stock(), this.S, () => this.c.today); this.A = new LiveAP(ACC_PEOPLE, b, this.S, () => this.c.today);
+    const other = co !== this.boundCo, kept = other ? this.sets.get(co) : undefined;
+    if (other && this.boundTo) this.sets.set(this.boundCo, { S: this.S, P: this.P, A: this.A });
+    this.boundTo = b; this.boundCo = co;
+    // another company of the group opens: its own suppliers, orders and payments come back with its own books
+    if (kept) { this.S = kept.S; this.P = kept.P; this.A = kept.A; this.S.use(b); this.P.use(b); this.A.use(b); return; }
+    this.S = new LiveSuppliers(ACC_PEOPLE, b, () => this.c.today); this.P = new LiveProcure(ACC_PEOPLE, b, this.c.stock(), this.S, () => this.c.today); this.A = new LiveAP(ACC_PEOPLE, b, this.S, () => this.c.today);
   }
   get sups(): LiveSuppliers { this.bind(); return this.S; }
   get proc(): LiveProcure { this.bind(); return this.P; }
@@ -202,16 +216,18 @@ export class BuyView {
       const a: string[] = [];
       if (r.state === "prepared") a.push(r.by === this.who ? this.why("acl_why_own") : this.btn(`runok:${r.id}`, "of_do_approve", "primary"));
       if (r.state === "approved") a.push(this.btn(`runsend:${r.id}`, "bu_send_to_partner", "primary"));
+      if (r.state === "prepared" || r.state === "approved") a.push(this.btn(`backrun:${r.id}`, "acl_unmatch", "link"));
+      const why = this.open === `backrun:${r.id}` ? `<div class="acl-form">${this.field("buRunWhy", "runwhy", "acl_f_reason", "of_hint_reason")}</div><div class="acl-acts">${this.btn(`dobackrun:${r.id}`, "acl_unmatch", "primary")}${this.btn("close", "crl_cancel")}</div>` : r.withdrawn ? `<p class="note">${buEsc(r.withdrawn.why)}</p>` : "";
       const items = r.items.map((x) => {
         const ans = ["sent", "accepted"].includes(x.state) ? `<span class="acl-acts">${this.btn(`ans:${r.id}:${x.e2e}:confirmed`, "bu_partner_confirmed")}${this.btn(`ans:${r.id}:${x.e2e}:failed`, "bu_partner_failed", "link")}</span>` : "";
         return `<li>${this.c.chip(PAY_CHIP[x.state] ?? "queued")}<span>${buEsc(x.supplier)}</span><span>${buEsc(x.kind === "prepay" ? this.t("bu_in_advance") : x.bills.join(", "))}</span><span class="of-num">${this.m(x.amount)}</span>${x.state === "failed" ? `<span class="note">${buEsc(x.why.includes("_") ? this.t(x.why) : x.why)}</span>` : ""}${ans}</li>`;
       }).join("");
       const left = r.left.length ? `<details><summary>${buEsc(this.t("bu_left_out", { n: r.left.length }))}</summary><ul class="rows">${r.left.map((x) => `<li><span>${buEsc(x.supplier)}</span><span>${buEsc(x.bill)}</span><span>${buEsc(this.t(x.why))}</span></li>`).join("")}</ul></details>` : "";
       const file = r.file ? `<details><summary>${buEsc(this.t("bu_bank_file"))}</summary><pre class="of-code" dir="ltr">${buEsc(r.file.replace(/></g, ">\n<"))}</pre></details>` : "";
-      return `<li class="acl-bill"><div class="acl-bill-head"><strong>${buEsc(r.id)}</strong><span>${buEsc(this.t("bu_due_by", { date: r.dueBy }))}</span><span class="of-num">${this.m(r.total)}</span><span>${buEsc(this.t(`bu_run_${r.state}`))}</span><span>${buEsc(this.t("acl_prepared_by", { who: this.nameOf(r.by) }))}</span></div><ul class="rows">${items}</ul>${left}${file}${this.acts(a)}</li>`;
+      return `<li class="acl-bill"><div class="acl-bill-head"><strong>${buEsc(r.id)}</strong><span>${buEsc(this.t("bu_due_by", { date: r.dueBy }))}</span><span class="of-num">${this.m(r.total)}</span><span>${buEsc(this.t(`bu_run_${r.state}`))}</span><span>${buEsc(this.t("acl_prepared_by", { who: this.nameOf(r.by) }))}</span></div><ul class="rows">${items}</ul>${left}${file}${why}${this.acts(a)}</li>`;
     }).join("");
     const debtorIban = this.f["myiban"] ?? "";
-    const runHtml = `<h2>${buEsc(this.t("bu_runs"))}</h2><p class="note">${buEsc(this.t("bu_run_rule"))}</p><div class="acl-form">${this.field("buRunDue", "rundue", "acl_f_due_by", "of_hint_date", "numeric")}${this.field("buMyIban", "myiban", "bu_f_my_iban", "bu_hint_iban")}</div>
+    const runHtml = `<h2>${buEsc(this.t("bu_runs"))}</h2><p class="note">${buEsc(this.t("bu_run_rule"))}</p><div class="acl-form">${this.field("buRunDue", "rundue", "acl_f_due_by", "of_hint_date", "numeric")}${A.own() ? "" : this.field("buMyIban", "myiban", "bu_f_my_iban", "bu_hint_iban")}</div>
       <div class="acl-acts">${this.btn("runpropose", "acl_run_propose")}</div><p class="note">${buEsc(this.t("bu_partner_note"))}</p>${runs ? `<ul class="rows acl-bills">${runs}</ul>` : ""}${debtorIban ? "" : ""}`;
     const rem = A.remittances.slice().reverse().map((x) => [buEsc(x.day), buEsc(x.supplier), buEsc(x.bills.join(", ") || this.t("bu_in_advance")), this.m(x.amount)]);
     const bills = B.bills.filter((b) => A.metaOf(b.id) && !["void", "rejected"].includes(b.state));
@@ -295,7 +311,9 @@ export class BuyView {
     else if (k === "trail") this.open = `trail:${v}`;
     else if (k === "runpropose") { const r = A.propose((this.f["rundue"] ?? "").trim() || today, who); this.said(r, "acl_ok_run"); }
     else if (k === "runok") this.said(A.approveRun(v, who), "of_state_approved");
-    else if (k === "runsend") { const r = A.send(v, { name: this.t("of_role_owner"), iban: (this.f["myiban"] ?? "").trim() || "GB33 BUKB 2020 1555 5555 55", currency: this.c.books().gl.entity.currency }); this.said(r, "bu_ok_sent"); }
+    else if (k === "backrun") { this.open = `backrun:${v}`; this.f["runwhy"] = ""; }
+    else if (k === "dobackrun") { const r = A.withdraw(v, who, this.f["runwhy"] ?? ""); this.said(r, "acl_ok_kept"); if (r.ok) this.open = ""; }
+    else if (k === "runsend") { const r = A.send(v, A.own() ?? { name: this.t("of_role_owner"), iban: (this.f["myiban"] ?? "").trim() || "GB33 BUKB 2020 1555 5555 55", currency: this.c.books().gl.entity.currency }); this.said(r, "bu_ok_sent"); }
     else if (k === "ans") this.said(A.answer(v, w, x === "confirmed" ? "confirmed" : "failed", x === "confirmed" ? "" : "bu_partner_refused"), x === "confirmed" ? "bu_ok_paid" : "bu_ok_failed");
     else if (k === "prepay") { const n = this.minor(this.f["ppamount"]); const r = n === null ? { ok: false, why: "acl_why_amount" } : A.prepay({ supplier: this.f["ppsup"] ?? this.supNames()[0]?.[0] ?? "", amount: n, ref: this.f["ppref"] ?? "" }, who); this.said(r, "bu_ok_prepay"); if (r.ok) { this.f["ppamount"] = ""; this.f["ppref"] = ""; } }
     else if (k === "ppok") this.said(A.approvePrepay(v, who), "of_state_approved");

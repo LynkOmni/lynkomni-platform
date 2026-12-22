@@ -614,3 +614,47 @@ test("the assets and leases pages start with a first step, and a loaded sample i
   assert.equal(X.missing().length, 1);
   for (const c of X.ledgerCheck("2099-12-31")) assert.equal(c.register, c.ledger, c.key);
 });
+test("Group payment runs: the sample pays two companies apart, and real companies each keep their own suppliers and account", () => {
+  const v = view(), page = (): string => v.draw("lynkacc", "ap_group_runs"), clean = (h: string): string => { assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; };
+  assert.ok(clean(page()).includes(EN["gp_first"]!), "one company has nothing to group");
+  // The sample: Ireland is sent and waits for the partner; the US part still waits for someone who did not prepare it.
+  v.act("of:gp:sample");
+  const h = clean(page());
+  assert.ok(h.includes(EN["bu_sample_on"]!) && h.includes("EUR 4,920.00") && h.includes("USD 12,640.00") && h.includes(EN["gp_twins"]!));
+  v.input("of:gp:who", "u-owner");
+  const g = v.gp.X.runs[0]!.id;
+  v.act(`of:gp:ok:${g}:US01`); v.act(`of:gp:send:${g}`);
+  for (const [code, r] of [["US01", v.gp.X.part(g, "US01")!], ["IE01", v.gp.X.part(g, "IE01")!]] as const) for (const x of r.items) v.act(`of:gp:ans:${g}:${code}:${x.e2e}:confirmed`);
+  assert.ok(clean(page()).includes("USD 12,640.00 paid of USD 12,640.00"));
+  assert.ok(v.gp.X.agree().every((x) => x.agrees));
+
+  // Real companies: a subsidiary joins on the group accounts page; each company has its own suppliers, and they come back with it.
+  const w = view();
+  w.draw("lynkacc", "acc_group"); w.acc.input("of:acc:coname", "Harbour Trading Ireland"); w.acc.input("of:acc:coown", "100"); w.acc.input("of:acc:coctl", "2026-01-01"); w.act("of:acc:coadd");
+  const other = w.acc.otherCompanies()[0]?.id ?? ""; assert.ok(other, "the subsidiary joined");
+  const setUp = (iban: string, bill: string): void => {
+    const S = w.buy.sups, A = w.buy.ap;
+    const s = S.add({ name: "Contoso", legal_name: "Contoso Ltd", tax_id: "GB123456789", country: "GB", currency: "USD", terms: 10, bank: { iban, holder: "Contoso Ltd" } }, "u-amina"); assert.ok(s.ok && S.approve(s.id!, "u-jean").ok);
+    const b = A.enterBill({ supplier: "Contoso", number: bill, date: "2026-11-01", account: "6000", net: 90_000, taxBp: 0 }, "u-amina"); assert.ok(b.ok && A.approveBill(b.id!, "u-jean").ok);
+  };
+  setUp("GB82 WEST 1234 5698 7654 32", "M-1");
+  w.acc.switchTo(other); assert.equal(w.buy.sups.suppliers.length, 0, "the other company starts with its own empty list");
+  setUp("GB82 WEST 1234 5698 7654 32", "I-1");
+  w.acc.switchTo("main"); assert.deepEqual(w.buy.ap.meta.map((m) => m.number), ["M-1"], "this company's own suppliers and bills are back");
+  for (const [co, code, acct] of [["main", "HQ01", "11112222"], [other, "IE01", "33334444"]] as const) {
+    w.input("of:gp:who", "u-jean"); w.input("of:gp:f:co", co); w.input("of:gp:f:code", code); w.input("of:gp:f:acct", acct); w.input("of:gp:f:bank", "021000021"); w.act("of:gp:askbank");
+    assert.equal(w.gp.note?.ok, true, w.gp.note?.text);
+    w.input("of:gp:who", "u-owner"); w.act(`of:gp:bankok:${w.gp.X.changes.at(-1)!.id}`);
+  }
+  w.input("of:gp:who", "u-jean"); w.input("of:gp:f:due", "2026-11-30"); w.act("of:gp:propose");
+  const run = w.gp.X.runs[0]!; assert.deepEqual(run.parts.map((p) => p.code), ["HQ01", "IE01"]);
+  w.input("of:gp:who", "u-owner"); for (const c of ["HQ01", "IE01"]) w.act(`of:gp:ok:${run.id}:${c}`);
+  w.act(`of:gp:send:${run.id}`);
+  for (const c of ["HQ01", "IE01"]) w.act(`of:gp:ans:${run.id}:${c}:${w.gp.X.part(run.id, c)!.items[0]!.e2e}:confirmed`);
+  clean(page());
+  assert.equal(w.acc.books.balance("1020"), -90_000, "this company paid its own bill only");
+  w.acc.switchTo(other); assert.equal(w.acc.books.balance("1020"), -90_000, "the other company's payment is in its own books, kept");
+  assert.ok(w.acc.books.controls().payables_agree);
+  // On the company's own payments page the approved account is used; nobody types another one.
+  assert.ok(!clean(w.draw("lynkacc", "ap_paying")).includes('id="buMyIban"'));
+});
