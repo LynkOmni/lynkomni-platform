@@ -1,0 +1,75 @@
+{
+ "version": 1,
+ "agreed": "2026-11-26",
+ "blueprint": "91 LOCATION UPDATE",
+ "rule": "LynkMotion Sea runs boats of every size, from one canoe with a phone to a shipping line: voyages, port calls, crew, the logbook, anchor and mooring watch, man overboard, fuel, catches, passengers and weather. It works on its own and on board with no network; every other service joins only as a door handed in. Whole numbers only: metres, seconds, millilitres, grams and millimetres. It is advisory: it never replaces the ship's distress system, an emergency beacon, AIS duties or official charts, never steers a vessel, and never says that it is safe to sail. LynkOmni never calls a rescue service by itself: it tells people at once and shows them that they must call.",
+ "roles": {
+  "manage": ["owner", "manager"],
+  "command": ["owner", "manager", "skipper"],
+  "record": ["owner", "manager", "skipper", "crew", "shore"],
+  "shore": ["owner", "manager", "shore"]
+ },
+ "voyage": {
+  "states": ["planned", "under_way", "in_port", "ended", "cancelled"],
+  "moves": {"planned": ["under_way", "cancelled"], "under_way": ["in_port", "ended"], "in_port": ["under_way", "ended"], "ended": [], "cancelled": []},
+  "confirm_fixes": 2,
+  "accuracy_m": 100,
+  "late_steps_s": [0, 3600, 7200],
+  "late_tells": ["shore", "contacts", "call_rescue"],
+  "rule": "A voyage follows its planned line inside its width. Leaving it counts only when two good positions in a row are outside. A vessel that has not arrived by its deadline is told ashore even when it is silent, each step once; a new deadline needs a reason."
+ },
+ "before": {
+  "needs_reason": ["certificate_expired", "certificate_missing", "over_capacity", "weather_over_limits", "rest_short"],
+  "shown_only": ["weather_unknown"],
+  "rule": "What stands against leaving is listed. Leaving anyway needs a reason from who commands, and the reason is kept. What nobody knows is shown as not known, never as fine."
+ },
+ "arrival": {
+  "window_s": 21600,
+  "least_s": 1800,
+  "rule": "The arrival time is the way left on the planned line at the speed made good in the last six hours, or at the vessel's own usual speed when there is less than half an hour of it. It is always an estimate and says which one it used."
+ },
+ "watch": {
+  "kinds": ["anchor", "mooring"],
+  "radius_m": [20, 2000],
+  "blind_s": 300,
+  "again_s": 300,
+  "ladder_s": [0, 60, 300],
+  "ladder": ["watch_keeper", "crew", "shore"],
+  "answers": ["checked_holding", "moving_on_purpose", "dragging_acted"],
+  "rule": "The alarm sounds on board, with no network, when two good positions in a row are outside the circle, and also when the watch has had no good position for five minutes, because a watch that cannot see must say so. Unanswered, it goes to the crew and then ashore. Answered but still outside, or still without a position, it sounds again after five minutes until the circle is set anew."
+ },
+ "overboard": {
+  "old_position_s": 60,
+  "remind_s": 300,
+  "tells": ["crew", "shore", "contacts", "call_rescue"],
+  "outcomes": ["recovered", "handed_to_rescue", "false_alarm"],
+  "rule": "One press by anyone on board marks the spot and tells everybody at once; it is never refused and never asks for a sign-in. The spot is the vessel's last good position with its age. The way back is advisory. It stays open and is repeated until who commands says how it ended."
+ },
+ "logbook": {
+  "kinds": ["departure", "arrival", "position", "weather", "engine", "watch", "drill", "fuel", "catch", "incident", "other"],
+  "late_s": 86400,
+  "rule": "An entry is never changed or removed: a correction is a new entry with its reason. Entries are sealed one onto the next, so a changed or missing one shows. One written more than a day later is marked late."
+ },
+ "crew": {
+  "rule": "Rest is checked only against the organisation's own rule with its source; LynkOmni never invents a legal figure. A shortfall is shown, never blamed on the person.",
+  "windows_s": [86400, 604800],
+  "remind_days": [90, 30, 14, 7, 1]
+ },
+ "fuel": {
+  "rule": "Fuel used is what was on board, and what was taken on, less what is left. More left than possible says Please check."
+ },
+ "weather": {
+  "ahead_s": 43200,
+  "stale_s": 43200,
+  "answers": ["return_to_port", "within_limits", "unknown"],
+  "rule": "The forecast comes only from the weather partner with its source and time, and is read against the limits the owner set for the vessel. An old, missing or incomplete forecast is unknown. Within the limits is never called safe."
+ },
+ "areas": {
+  "kinds": ["high_risk", "protected", "own"],
+  "rule": "Areas are the owner's own or come from an official source. Entering, leaving and staying too long are told. A catch written inside a protected area says Please check, never an accusation."
+ },
+ "catches": {
+  "differs_bp": 1000,
+  "rule": "A catch is written by species in grams, kept and returned. What was landed is put beside what was kept, and a difference above ten percent says Please check."
+ }
+}
