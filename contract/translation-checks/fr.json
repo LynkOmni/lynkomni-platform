@@ -28,6 +28,20 @@
  },
  "lang": "fr",
  "packs": {
+  "assist": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "04d6b8988f065b907bce60237bee84979528e469397fc2af5484841d831a5908",
+   "retranslated": 2,
+   "texts": 108
+  },
   "blog-desk": {
    "checks": [
     "counts",
@@ -69,6 +83,20 @@
    "fingerprint": "04d9bda59dde7d92d9d99d07c1d17e4efe303d2cdb51200a350cba423ae3b714",
    "retranslated": 1,
    "texts": 81
+  },
+  "chat": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "ec46f5042108f31046716f4e7611f6bb4016b1d2c989917e11591d2178d852f5",
+   "retranslated": 2,
+   "texts": 88
   },
   "counter-tablet": {
    "checks": [
@@ -321,6 +349,20 @@
    "fingerprint": "b93f750a5dbdb6a3c3b7de8e7146c6541b31cc769975f7413cf1906bb52d4cb3",
    "retranslated": 0,
    "texts": 73
+  },
+  "pos-terminal": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "6404801309b29f2fb1aa9563f7274f1255d43f5fc98daa1916097b8ba49629f6",
+   "retranslated": 6,
+   "texts": 104
   },
   "queue-page": {
    "checks": [
