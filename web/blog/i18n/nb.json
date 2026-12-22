@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "cf5e42e373891950447b01e7a42f1f190b8023cfc6d0c378441e90c5ce04c54c",
+ "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
  "texts": {
   "lb_add": "Legg til en del",
   "lb_all": "Alle emner",
@@ -142,6 +142,7 @@
   "lb_letter_people": "Abonnenter",
   "lb_letter_rule": "Sendes bare til dem som valgte det. Ett trykk stopper det.",
   "lb_letter_weekly": "Ukentlig oppsummering",
+  "lb_lt_back": "Tilbake til brevene",
   "lb_lt_bounced": "Kom tilbake",
   "lb_lt_delivered": "Levert",
   "lb_lt_held": "Venter på leserens morgen eller neste dag: {n}",

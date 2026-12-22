@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "cf5e42e373891950447b01e7a42f1f190b8023cfc6d0c378441e90c5ce04c54c",
+ "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
  "texts": {
   "lb_add": "新增一個部分",
   "lb_all": "全部主題",
@@ -142,6 +142,7 @@
   "lb_letter_people": "訂閱者",
   "lb_letter_rule": "只傳送給選擇接收的人。輕點一下即可停止。",
   "lb_letter_weekly": "每週摘要",
+  "lb_lt_back": "返回各期",
   "lb_lt_bounced": "被退回",
   "lb_lt_delivered": "已送達",
   "lb_lt_held": "等待讀者的早晨或隔天：{n}",

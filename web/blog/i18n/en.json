@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "cf5e42e373891950447b01e7a42f1f190b8023cfc6d0c378441e90c5ce04c54c",
+ "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
  "texts": {
   "lb_add": "Add a part",
   "lb_all": "All topics",
@@ -142,6 +142,7 @@
   "lb_letter_people": "Subscribers",
   "lb_letter_rule": "Sent only to people who chose it. One tap stops it.",
   "lb_letter_weekly": "Weekly digest",
+  "lb_lt_back": "Back to letters",
   "lb_lt_bounced": "Came back",
   "lb_lt_delivered": "Delivered",
   "lb_lt_held": "Waiting for the reader's morning or next day: {n}",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "cf5e42e373891950447b01e7a42f1f190b8023cfc6d0c378441e90c5ce04c54c",
+ "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
  "texts": {
   "lb_add": "Добави част",
   "lb_all": "Всички теми",
@@ -142,6 +142,7 @@
   "lb_letter_people": "Абонати",
   "lb_letter_rule": "Изпраща се само на тези, които са го избрали. Едно докосване го спира.",
   "lb_letter_weekly": "Седмичен обзор",
+  "lb_lt_back": "Назад към писмата",
   "lb_lt_bounced": "Върнати",
   "lb_lt_delivered": "Доставени",
   "lb_lt_held": "Чака сутринта на читателя или следващия ден: {n}",

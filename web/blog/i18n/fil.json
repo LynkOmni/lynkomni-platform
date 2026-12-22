@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "cf5e42e373891950447b01e7a42f1f190b8023cfc6d0c378441e90c5ce04c54c",
+ "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
  "texts": {
   "lb_add": "Magdagdag ng bahagi",
   "lb_all": "Lahat ng paksa",
@@ -142,6 +142,7 @@
   "lb_letter_people": "Mga subscriber",
   "lb_letter_rule": "Ipinapadala lang sa mga pumili nito. Isang pindot ang pipigil dito.",
   "lb_letter_weekly": "Lingguhang buod",
+  "lb_lt_back": "Bumalik sa mga liham",
   "lb_lt_bounced": "Bumalik",
   "lb_lt_delivered": "Naihatid",
   "lb_lt_held": "Naghihintay ng umaga ng mambabasa o ng susunod na araw: {n}",

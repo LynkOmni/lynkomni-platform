@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "cf5e42e373891950447b01e7a42f1f190b8023cfc6d0c378441e90c5ce04c54c",
+ "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
  "texts": {
   "lb_add": "Дадаць частку",
   "lb_all": "Усе тэмы",
@@ -142,6 +142,7 @@
   "lb_letter_people": "Падпісчыкі",
   "lb_letter_rule": "Адпраўляецца толькі тым, хто гэта выбраў. Адзін дотык спыняе рассылку.",
   "lb_letter_weekly": "Штотыднёвая падборка",
+  "lb_lt_back": "Назад да лістоў",
   "lb_lt_bounced": "Вярнулася",
   "lb_lt_delivered": "Дастаўлена",
   "lb_lt_held": "Чакае раніцы чытача або наступнага дня: {n}",

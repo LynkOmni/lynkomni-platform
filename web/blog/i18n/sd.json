@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "cf5e42e373891950447b01e7a42f1f190b8023cfc6d0c378441e90c5ce04c54c",
+ "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
  "texts": {
   "lb_add": "هڪ حصو شامل ڪريو",
   "lb_all": "سڀ موضوع",
@@ -142,6 +142,7 @@
   "lb_letter_people": "رڪن",
   "lb_letter_rule": "رڳو انهن ڏانهن موڪليو ويندو جن اهو چونڊيو. هڪ ڇهاءُ ان کي روڪي ٿو.",
   "lb_letter_weekly": "هفتيوار خلاصو",
+  "lb_lt_back": "خطن ڏانهن واپس",
   "lb_lt_bounced": "واپس آيا",
   "lb_lt_delivered": "پهتا",
   "lb_lt_held": "پڙهندڙ جي صبح يا ٻئي ڏينهن جو انتظار: {n}",

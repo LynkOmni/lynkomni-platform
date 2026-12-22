@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "cf5e42e373891950447b01e7a42f1f190b8023cfc6d0c378441e90c5ce04c54c",
+ "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
  "texts": {
   "lb_add": "Faʻaopopo se vaega",
   "lb_all": "Mataupu uma",
@@ -142,6 +142,7 @@
   "lb_letter_people": "Ē ua lesitala",
   "lb_letter_rule": "E lafo na o ē na filifilia. O se paʻi e tasi e taofi ai.",
   "lb_letter_weekly": "Aotelega o le vaiaso",
+  "lb_lt_back": "Toe foʻi i tusi",
   "lb_lt_bounced": "Ua toe foʻi mai",
   "lb_lt_delivered": "Ua oʻo atu",
   "lb_lt_held": "O loʻo faʻatali mo le taeao o le tagata faitau poʻo le aso e sosoʻo ai: {n}",

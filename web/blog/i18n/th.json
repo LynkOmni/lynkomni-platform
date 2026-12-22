@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "cf5e42e373891950447b01e7a42f1f190b8023cfc6d0c378441e90c5ce04c54c",
+ "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
  "texts": {
   "lb_add": "เพิ่มส่วนหนึ่ง",
   "lb_all": "ทุกหัวข้อ",
@@ -142,6 +142,7 @@
   "lb_letter_people": "สมาชิก",
   "lb_letter_rule": "ส่งให้เฉพาะผู้ที่เลือกรับเท่านั้น แตะครั้งเดียวก็หยุดได้",
   "lb_letter_weekly": "สรุปประจำสัปดาห์",
+  "lb_lt_back": "กลับไปที่จดหมาย",
   "lb_lt_bounced": "ตีกลับ",
   "lb_lt_delivered": "ถึงผู้รับแล้ว",
   "lb_lt_held": "รอเช้าของผู้อ่านหรือวันถัดไป: {n}",

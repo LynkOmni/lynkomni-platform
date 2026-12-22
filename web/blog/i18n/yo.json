@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "cf5e42e373891950447b01e7a42f1f190b8023cfc6d0c378441e90c5ce04c54c",
+ "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
  "texts": {
   "lb_add": "Fi apá kan kún un",
   "lb_all": "Gbogbo àkòrí",
@@ -142,6 +142,7 @@
   "lb_letter_people": "Àwọn olùforúkọsílẹ̀",
   "lb_letter_rule": "A ń fi ránṣẹ́ sí àwọn tí ó yàn án nìkan. Ìfọwọ́kàn kan yóò dá a dúró.",
   "lb_letter_weekly": "Àkópọ̀ ọ̀sẹ̀",
+  "lb_lt_back": "Padà sí àwọn lẹ́tà",
   "lb_lt_bounced": "Ti padà",
   "lb_lt_delivered": "Ti dé",
   "lb_lt_held": "Ó ń dúró de òwúrọ̀ òǹkàwé tàbí ọjọ́ kejì: {n}",

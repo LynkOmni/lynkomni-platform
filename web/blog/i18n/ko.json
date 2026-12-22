@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "cf5e42e373891950447b01e7a42f1f190b8023cfc6d0c378441e90c5ce04c54c",
+ "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
  "texts": {
   "lb_add": "부분 추가",
   "lb_all": "모든 주제",
@@ -142,6 +142,7 @@
   "lb_letter_people": "구독자",
   "lb_letter_rule": "받기로 선택한 분에게만 보냅니다. 한 번만 누르면 중단됩니다.",
   "lb_letter_weekly": "주간 요약",
+  "lb_lt_back": "뉴스레터 목록으로 돌아가기",
   "lb_lt_bounced": "반송됨",
   "lb_lt_delivered": "도착함",
   "lb_lt_held": "독자의 아침이나 다음 날을 기다리는 중: {n}",

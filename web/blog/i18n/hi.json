@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "cf5e42e373891950447b01e7a42f1f190b8023cfc6d0c378441e90c5ce04c54c",
+ "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
  "texts": {
   "lb_add": "एक हिस्सा जोड़ें",
   "lb_all": "सभी विषय",
@@ -142,6 +142,7 @@
   "lb_letter_people": "सदस्य",
   "lb_letter_rule": "केवल उन्हें भेजा जाता है जिन्होंने इसे चुना। एक टैप इसे रोक देता है।",
   "lb_letter_weekly": "साप्ताहिक सारांश",
+  "lb_lt_back": "पत्रों पर वापस",
   "lb_lt_bounced": "लौट आए",
   "lb_lt_delivered": "पहुँचे",
   "lb_lt_held": "पाठक की सुबह या अगले दिन की प्रतीक्षा: {n}",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "cf5e42e373891950447b01e7a42f1f190b8023cfc6d0c378441e90c5ce04c54c",
+ "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
  "texts": {
   "lb_add": "Додај део",
   "lb_all": "Све теме",
@@ -142,6 +142,7 @@
   "lb_letter_people": "Претплатници",
   "lb_letter_rule": "Шаље се само онима који су то одабрали. Један додир то зауставља.",
   "lb_letter_weekly": "Недељни преглед",
+  "lb_lt_back": "Назад на писма",
   "lb_lt_bounced": "Враћено",
   "lb_lt_delivered": "Испоручено",
   "lb_lt_held": "Чека јутро читаоца или следећи дан: {n}",
