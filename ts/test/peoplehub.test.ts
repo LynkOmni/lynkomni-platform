@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { PeopleHub, devicesCard, lynkNames, setupCard, surveyCard } from "../src/peoplehub.js";
 import { AfterPay, afterPaymentRating } from "../src/afterpay.js";
-import { QU_LYNK, QU_PHONE_WAYS, QueueDesk, quAskBox, quJourneysHtml, quCDisplayView, quCounterView, quCountersView, quDevicesView, quKioskView, quPhoneView, quPublicView, quReceptionView, quReportsView, quScreenView, quSectionsView, quSetupView, quTicketsView } from "../src/queuedesk.js";
+import { QU_LYNK, QU_PHONE_WAYS, QueueDesk, quCDisplayView, quCounterView, quCountersView, quDevicesView, quKioskView, quPhoneView, quPublicView, quReceptionView, quReportsView, quScreenView, quSectionsView, quSetupView, quTicketsView } from "../src/queuedesk.js";
+import { quAsk, quAskBox } from "../src/queueask.js";
+import { quJourneysHtml } from "../src/queuejourneys.js";
 import type { QuLook, QuPlan } from "../src/queuedesk.js";
 import { AttendDesk, atDoor, checkInsView, peopleView, registerView, reportsView, visitorsView } from "../src/attenddesk.js";
 import type { AtLook, AtPlan, AtTier } from "../src/attenddesk.js";
@@ -326,19 +328,22 @@ test("LynkQueue journeys (section 6 leader gap): every ticket keeps its steps, S
   match(html, /ppl_qu_journeys_note/); match(html, /ppl_qu_j_sample_branch/, "another place is compared side by side, labelled");
   match(html, /SRV → PAY/, "the sample place shows its path of 6 tickets");
   d.tier = "free"; match(quJourneysHtml(d, QLOOK), /ppl_qu_plan_journeys/, "free plans see what it is and which plan has it");
+  match(quReportsView(d, { ...QLOOK, journeys: (x) => quJourneysHtml(x, QLOOK) }), /data-item="journeys"/, "the Business app devices hand in the journeys card");
+  assert.doesNotMatch(quReportsView(d, QLOOK), /ppl_qu_journeys/, "a page that does not hand it in never carries its words");
 });
 
 test("Ask about my ticket (section 6 leader gap): answers only from the ticket, Running late and Leave only after Confirm", () => {
   const { d } = desk();
   const me = d.phoneJoin("SRV", true)!; assert.ok(me); d.phone.ticket = me.id;
   const say = { how_long: ["How long will I wait?"], where: ["Where am I in the line?"], leave: ["I want to leave the line"] };
-  assert.equal(d.ask(me, "how long will I wait", say, "").key, "ppl_qa_a_how_long");
-  assert.equal(d.ask(me, "where am I", say, "").key, "ppl_qa_a_where");
-  assert.equal(d.ask(me, "what is the weather", say, "").key, "ppl_qa_a_unknown", "a question the ticket cannot answer says what can be asked");
+  assert.equal(quAsk(d, me, "how long will I wait", say, "").key, "ppl_qa_a_how_long");
+  assert.equal(quAsk(d, me, "where am I", say, "").key, "ppl_qa_a_where");
+  assert.equal(quAsk(d, me, "what is the weather", say, "").key, "ppl_qa_a_unknown", "a question the ticket cannot answer says what can be asked");
   d.act("qu:askq:where", QCTX); match(quAskBox(d, me, QLOOK), /ppl_qa_a_where/);
   d.act("qu:askq:leave", QCTX); const box = quAskBox(d, me, QLOOK);
   match(box, /ppl_qa_a_leave_confirm/); match(box, /data-act="qu:qaok:leave"/);
   assert.equal(me.state, "waiting", "asking never changes the ticket");
   d.act("qu:qaok:leave", QCTX); assert.equal(me.state, "left");
   assert.equal(quAskBox(d, me, QLOOK), "", "a finished ticket has nothing to ask about");
+  assert.doesNotMatch(quPhoneView(d, QLOOK), /ppl_qa_/, "pages that do not hand in the ask box never carry its words");
 });

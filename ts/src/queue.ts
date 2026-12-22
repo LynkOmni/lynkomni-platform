@@ -103,20 +103,6 @@ export function journeys(places: readonly JourneyPlace[]): JourneyRow[] {
 // ---- the ticket holder's questions (leader gap ai_assistant, section 6; core/queue_tickets.py ask_answer) -------------------
 export const ASK_INTENTS = ["where", "how_long", "counter", "number", "running_late", "leave"] as const;
 export type AskIntent = (typeof ASK_INTENTS)[number];
-export interface AskTicket { number: string; state: string; place: number | null; minutes: number | null; counter: string | null; late_used: boolean }
-/** The answer from the ticket alone: [word key, values, act that needs the person's Confirm or null]. Never a guess. */
-export function askAnswer(intent: string, tk: AskTicket): [string, Record<string, string | number>, string | null] {
-  const st = tk.state;
-  if (!(ASK_INTENTS as readonly string[]).includes(intent)) return ["ppl_qa_a_unknown", {}, null];
-  if (st !== "waiting" && st !== "called") return ["ppl_qa_a_finished", {}, null];
-  if (intent === "number") return ["ppl_qa_a_number", { number: tk.number }, null];
-  if (intent === "counter") return st === "called" && tk.counter ? ["ppl_qa_a_counter", { counter: tk.counter }, null] : ["ppl_qa_a_not_called", {}, null];
-  if (st === "called") return ["ppl_qa_a_called", { counter: tk.counter ?? "" }, null];
-  if (intent === "where") return ["ppl_qa_a_where", { n: tk.place ?? 0 }, null];
-  if (intent === "how_long") return tk.minutes !== null ? ["ppl_qa_a_how_long", { m: tk.minutes }, null] : ["ppl_qa_a_no_estimate", {}, null];
-  if (intent === "running_late") return tk.late_used ? ["ppl_qa_a_late_used", {}, null] : ["ppl_qa_a_late_confirm", { n: RUNNING_LATE_PLACES }, "late"];
-  return ["ppl_qa_a_leave_confirm", {}, "leave"];
-}
 const askClean = (text: string): string => Array.from(text ?? "").map((c) => (/[\p{L}\p{N}]/u.test(c) ? c.toLowerCase() : " ")).join("");
 /** The words that carry meaning, four letters or more (core/queue_tickets.py ask_words). */
 export const askWords = (text: string): Set<string> => new Set(askClean(text).split(/\s+/).filter((w) => Array.from(w).length > 3));
