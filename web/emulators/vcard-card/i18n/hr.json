@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "141138e429e2b5cb9211d87050704603937403679870373b5268b0d257b1b751",
+ "source_sha256": "f249df47f046d7333e095637fd80d6f0dbf501ceee40dd545f2c10e9ddaf2d66",
  "texts": {
   "title": "LynkVCard kao prava kartica",
   "vc_failed": "Partner to nije odobrio. Ništa nije naplaćeno.",
+  "vc_month": "{amount} mjesečno",
   "vc_my_card": "Moja kartica",
   "vc_sample_note": "Ogledna kartica: broj, ime i datumi su zamjenski podaci koji nikad ne mogu raditi.",
   "vc_twelve": "Dvanaest kartica"

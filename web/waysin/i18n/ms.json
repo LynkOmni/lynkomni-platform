@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "c4eebd276d095fcbe833b352ce286996dfc0b9e184445b2a95163863e391a8fd",
+ "source_sha256": "8300217bdca0d685c361ef8fd39e2f23bc5a02f0a29b4c723a28b95f924d2d37",
  "texts": {
   "wy_activity_title": "Aktiviti keselamatan",
   "wy_add_contact": "Tambah orang",
@@ -255,6 +255,7 @@
   "wy_su_act_advanced_protection_change": "menukar perlindungan lanjutan",
   "wy_su_act_anti_phishing_word_change": "menukar perkataan anti-pancingan anda",
   "wy_su_act_assist_sensitive_action": "membenarkan LynkAssist melakukannya",
+  "wy_su_act_card_details": "melihat butiran kad anda",
   "wy_su_act_close_account": "menutup akaun anda",
   "wy_su_act_contact_change": "menukar e-mel atau nombor telefon anda",
   "wy_su_act_country_lock_change": "menukar kunci negara anda",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "c4eebd276d095fcbe833b352ce286996dfc0b9e184445b2a95163863e391a8fd",
+ "source_sha256": "8300217bdca0d685c361ef8fd39e2f23bc5a02f0a29b4c723a28b95f924d2d37",
  "texts": {
   "wy_activity_title": "Activitate de securitate",
   "wy_add_contact": "Adaugă o persoană",
@@ -255,6 +255,7 @@
   "wy_su_act_advanced_protection_change": "schimbi protecția avansată",
   "wy_su_act_anti_phishing_word_change": "schimbi cuvântul anti-phishing",
   "wy_su_act_assist_sensitive_action": "lași LynkAssist să facă asta",
+  "wy_su_act_card_details": "vezi detaliile cardului tău",
   "wy_su_act_close_account": "închizi contul",
   "wy_su_act_contact_change": "schimbi e-mailul sau numărul de telefon",
   "wy_su_act_country_lock_change": "schimbi blocarea pe țări",

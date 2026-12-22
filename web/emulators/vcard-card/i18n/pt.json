@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "141138e429e2b5cb9211d87050704603937403679870373b5268b0d257b1b751",
+ "source_sha256": "f249df47f046d7333e095637fd80d6f0dbf501ceee40dd545f2c10e9ddaf2d66",
  "texts": {
   "title": "LynkVCard como um cartão real",
   "vc_failed": "O parceiro não aprovou. Nada foi cobrado.",
+  "vc_month": "{amount} por mês",
   "vc_my_card": "Meu cartão",
   "vc_sample_note": "Um cartão de exemplo: o número, o nome e as datas são fictícios e nunca funcionam.",
   "vc_twelve": "Os doze cartões"

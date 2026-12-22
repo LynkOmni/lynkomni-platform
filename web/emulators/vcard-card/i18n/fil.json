@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "141138e429e2b5cb9211d87050704603937403679870373b5268b0d257b1b751",
+ "source_sha256": "f249df47f046d7333e095637fd80d6f0dbf501ceee40dd545f2c10e9ddaf2d66",
  "texts": {
   "title": "LynkVCard bilang totoong card",
   "vc_failed": "Hindi ito inaprubahan ng partner. Walang siningil.",
+  "vc_month": "{amount} kada buwan",
   "vc_my_card": "Ang card ko",
   "vc_sample_note": "Isang sample na card: ang numero, pangalan at petsa ay mga placeholder na hindi kailanman gagana.",
   "vc_twelve": "Ang labindalawang card"

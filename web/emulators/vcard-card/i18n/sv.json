@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "141138e429e2b5cb9211d87050704603937403679870373b5268b0d257b1b751",
+ "source_sha256": "f249df47f046d7333e095637fd80d6f0dbf501ceee40dd545f2c10e9ddaf2d66",
  "texts": {
   "title": "LynkVCard som ett riktigt kort",
   "vc_failed": "Partnern godkände det inte. Inget drogs.",
+  "vc_month": "{amount} i månaden",
   "vc_my_card": "Mitt kort",
   "vc_sample_note": "Ett exempelkort: numret, namnet och datumen är platshållare som aldrig kan fungera.",
   "vc_twelve": "De tolv korten"

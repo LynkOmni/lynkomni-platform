@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "141138e429e2b5cb9211d87050704603937403679870373b5268b0d257b1b751",
+ "source_sha256": "f249df47f046d7333e095637fd80d6f0dbf501ceee40dd545f2c10e9ddaf2d66",
  "texts": {
   "title": "像真卡一样的 LynkVCard",
   "vc_failed": "合作伙伴未批准。未扣任何费用。",
+  "vc_month": "每月 {amount}",
   "vc_my_card": "我的卡",
   "vc_sample_note": "示例卡：卡号、姓名和日期都是永远无法使用的占位内容。",
   "vc_twelve": "十二张卡"

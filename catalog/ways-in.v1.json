@@ -371,7 +371,8 @@
       "unlock_everything",
       "advanced_protection_change",
       "account_merge",
-      "assist_sensitive_action"
+      "assist_sensitive_action",
+      "card_details"
     ]
   },
   "offline_sign_in": {
