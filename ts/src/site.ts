@@ -13,6 +13,7 @@
  */
 import { whatYouGetHtml, planCompareHtml, type TierFeatures } from "./plans.js";
 import { esc } from "./shell.js";
+import { menuOrder } from "./navigation.js";
 import { aboutOf, forFamily, iconOf, nameLabel, namesIndexHtml, plainOf } from "./names.js";
 import { NAME_INFO_KEYS } from "./nameinfo.js";
 
@@ -28,6 +29,8 @@ export interface SiteProduct { family: string; name: string; page: string; group
   /** Prices and limits are placeholders until the licensed partner is signed (catalog/site.v1.json placeholder_prices); said in the
    *  emulator's review panel only, never on the website (owner 2026-11-29: no build or rule notes on visitor pages). */
   placeholder?: boolean }
+/** One Solutions page (catalog/site.v1.json solutions): a kind of customer and the products that fit it. */
+export interface SiteSolution { id: string; path: string; entity: string; families: string[] }
 export interface SiteGroup { id: string; label: string; families: string[] }
 export interface SiteData { products: SiteProduct[]; groups: SiteGroup[]; pages: SearchPageLite[]; open: Record<string, string[]>;
   counts: { products: number; languages: number; packs: number; countries: number }; recommended: string; yearlyMonths: number; suite: { members: string[]; family: string };
@@ -35,7 +38,7 @@ export interface SiteData { products: SiteProduct[]; groups: SiteGroup[]; pages:
   /** What the Cookies page lists (catalog/storage.v1.json): every item kept on a device, the three kinds and what LynkOmni never does. */
   storage: { kinds: string[]; never: string[]; items: { id: string; place: string; kind: string; keep: string; synced: boolean }[] };
   /** Website pages planned for a later step (they say so plainly) and addresses removed for good (catalog/addresses.v1.json system gone). */
-  planned?: string[]; gone?: string[] }
+  planned?: string[]; gone?: string[]; solutions?: SiteSolution[] }
 export type DemoDevice = "phone" | "tablet" | "computer";
 /** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
 export interface SiteLook { t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
@@ -320,6 +323,25 @@ export function statusOf(d: SiteData, path: string): 200 | 404 | 410 {
   if (path === "/" || path === "/pricing" || path === "/motion" || path === "/payments" || path === "/legal/cookies" || path === "/names" || productAt(d, path) || pageAt(d, path) || (d.planned ?? []).includes(path)) return 200;
   return 404;
 }
+/** The Solutions pages: the hub lists every kind of customer; each page lists the products that fit it, A to Z in the reader's
+ *  language, with their marks, plain words and descriptions, and says every product is open to everyone. */
+const solutionAt = (d: SiteData, path: string): SiteSolution | undefined => (d.solutions ?? []).find((x) => x.path === path);
+const solProducts = (d: SiteData, sol: SiteSolution, lang: string): SiteProduct[] =>
+  menuOrder(sol.families.map((f) => d.products.find((p) => p.family === f)).filter((p): p is SiteProduct => Boolean(p)).map((p) => ({ id: p.family, label: p.name, p })), lang).map((x) => x.p);
+const solCard = (L: SiteLook, p: SiteProduct): string =>
+  `<li class="ws-card ws-solcard" data-label="${esc(p.name)}">${link(pathOf(p) ?? p.page, `${nameBlock(L, p)}<span class="ws-soltext">${esc(aboutOf(nameOf(p), L.t))}</span>`)}</li>`;
+export function solutionsHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, list = menuOrder((d.solutions ?? []).map((x) => ({ id: x.id, label: t(`ws_sol_${x.id}`), x })), L.lang).map((y) => y.x);
+  const cards = list.map((x) => `<li class="ws-card ws-solcard" data-label="${esc(t(`ws_sol_${x.id}`))}">${link(x.path, `<strong class="ws-soltitle">${esc(t(`ws_sol_${x.id}`))}</strong><span class="ws-soltext">${esc(t(`ws_sol_${x.id}_lead`))}</span>`)}</li>`).join("");
+  return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/solutions", t("ws_solutions")]])}${eyebrow(L.emblem, t("ws_sol_eyebrow"))}<h1 class="ws-display">${esc(t("ws_sol_title"))}</h1>
+    <p class="ws-lead">${esc(t("ws_sol_lead"))}</p></div></div></section>${reveal(`<ul class="ws-cards ws-solcards ws-solhub" data-order="alpha" data-find="off" data-menu="web:solutions">${cards}</ul><p class="ws-solopen">${esc(t("ws_sol_open"))}</p>`)}`;
+}
+export function solutionHtml(d: SiteData, L: SiteLook, sol: SiteSolution): string {
+  const t = L.t, list = solProducts(d, sol, L.lang);
+  return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/solutions", t("ws_solutions")], [sol.path, t(`ws_sol_${sol.id}`)]])}${eyebrow(L.emblem, t(`ws_sol_${sol.id}`))}<h1 class="ws-display">${esc(t(`ws_sol_${sol.id}_title`))}</h1>
+    <p class="ws-lead">${esc(t(`ws_sol_${sol.id}_lead`))}</p><p class="ws-ctas">${link("/start", esc(t("ws_start")), "ws-primary ws-big")}${link("/pricing", esc(t("ws_see_pricing")), "ws-ghost ws-big")}</p></div></div></section>
+    ${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_sol_fit"))}</h2></div><ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:solution-${esc(sol.id)}">${list.map((p) => solCard(L, p)).join("")}</ul><p class="ws-solopen">${esc(t("ws_sol_open"))}</p><p>${link("/solutions", esc(t("ws_sol_all")), "ws-textlink")}</p>`)}`;
+}
 /** The page for an address. */
 export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/") return homeHtml(d, L);
@@ -328,13 +350,16 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/payments") return paymentsHtml(d, L);
   if (path === "/legal/cookies") return cookiesHtml(d, L);
   if (path === "/names") return namesPageHtml(L);
+  if (path === "/solutions") return solutionsHtml(d, L);
+  const sol = solutionAt(d, path);
+  if (sol) return solutionHtml(d, L, sol);
   const p = productAt(d, path);
   if (p) return productHtml(d, L, p);
   const st = statusOf(d, path);
   return st === 410 ? goneHtml(L, path) : st === 404 ? notFoundHtml(L, path) : laterHtml(L, path);
 }
 /** The skeleton shape of each page while it waits (ts/src/placeholder.ts). */
-export const shapeOf = (path: string): string => (path === "/pricing" || path === "/legal/cookies" ? "table" : path === "/" || path === "/motion" ? "cards" : "record");
+export const shapeOf = (path: string): string => (path === "/pricing" || path === "/legal/cookies" ? "table" : path === "/" || path === "/motion" || path.startsWith("/solutions") ? "cards" : "record");
 
 /** The title of a page in the reader's language: a product page leads with its name and plain word (catalog/search.v1.json names). */
 export function titleOf(d: SiteData, path: string, t: T): string {
