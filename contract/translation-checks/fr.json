@@ -532,6 +532,20 @@
    "retranslated": 1,
    "texts": 14
   },
+  "waysin": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-22",
+   "fingerprint": "31f5960fd701211c76024b98d08efdafe6360c50bcc73883d43ecc5a7c78724e",
+   "retranslated": 5,
+   "texts": 322
+  },
   "website": {
    "checks": [
     "counts",
