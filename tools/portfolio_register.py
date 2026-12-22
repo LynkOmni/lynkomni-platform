@@ -45,6 +45,21 @@ def problems(r):
     if not set(r["calendar"]["work_days"]) <= set(range(7)):
         out.append("work days are 0 (Sunday) to 6")
 
+    dm = r.get("demand")
+    if not dm or sum(c["weight_bp"] for c in dm["criteria"]) != 10000:
+        out.append("demand criteria weights add up to 10000")
+    elif not set(dm["score"]) <= roles or not set(dm["decide"]) <= roles or "team_member" in dm["decide"]:
+        out.append("demand roles name only roles of the register, and a team member never decides")
+    elif "did not ask" not in dm["rule"]:
+        out.append("the asker never approves their own request")
+    if "scenarios" not in r or "labelled a suggestion" not in r["scenarios"]["rule"] or "until a person applies" not in r["scenarios"]["rule"]:
+        out.append("a scenario suggestion is labelled and changes nothing until a person applies it")
+    if "sprints" not in r or "units" not in r["sprints"]["rule"] or r["sprints"]["points"] != sorted(r["sprints"]["points"]):
+        out.append("sprints count in earned value through units")
+    rk = r.get("risk")
+    if not rk or not 0 < rk["levels"]["medium"] < rk["levels"]["high"] <= 100 or "never changes the plan" not in rk["rule"]:
+        out.append("risk levels rise and the forecast never changes the plan")
+
     def floats(x):
         return isinstance(x, float) or (isinstance(x, dict) and any(floats(v) for v in x.values())) or (isinstance(x, list) and any(floats(v) for v in x))
     if floats(r):

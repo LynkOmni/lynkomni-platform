@@ -26,6 +26,7 @@ import { FILES } from "./files.generated.js";
 import { WorkforceView, WORKFORCE_PAGES } from "./workforceview.js";
 import { PayView, PAY_PAGES } from "./payview.js";
 import { PortView, PORT_PAGES, PORT_DOORS } from "./portview.js";
+import { DemandView, DEMAND_PAGES } from "./demandview.js";
 import type { PfInvoicer } from "./portlive.js";
 import type { LiveBooks } from "./acclive.js";
 import { businessCurrency } from "./glcore.js";
@@ -96,10 +97,13 @@ export class WorkView {
   readonly pay: PayView;
   /** LynkProj's project portfolio (enterprise step 6c): portfolio, plan, shared people, money and billing. */
   readonly port: PortView;
+  /** LynkProj's demand, scenarios, sprints in the plan and the risk forecast (section 6), on the same portfolio engine. */
+  readonly demand: DemandView;
   constructor(private c: WorkCtx) {
     this.wf = new WorkforceView({ t: c.t, money: c.money, icon: c.icon, today: c.today, currency: () => businessCurrency(c.books?.()?.gl.entity.currency, c.country?.()) });
     this.pay = new PayView({ t: c.t, money: c.money, icon: c.icon, today: c.today, wf: this.wf, ...(c.books ? { books: c.books } : {}) });
     this.port = new PortView({ t: c.t, money: c.money, icon: c.icon, today: c.today, ...(c.invoicer ? { invoicer: c.invoicer } : {}) });
+    this.demand = new DemandView({ t: c.t, money: c.money, icon: c.icon, today: c.today, port: () => this.port });
   }
 
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
@@ -124,6 +128,7 @@ export class WorkView {
     if ((WORKFORCE_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.wf.draw(page));
     if ((PAY_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.pay.draw(page));
     if ((PORT_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.port.draw(page));
+    if ((DEMAND_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.demand.draw(page));
     if ((PORT_DOORS as readonly string[]).includes(page)) return this.port.door(page, this.title(page));
     if (page === "pj_capital") return this.c.capital ? this.c.capital(page) : `<h1>${wkEsc(this.title(page))}</h1><p class="note">${wkEsc(this.t("wk_capital_in_acc"))}</p>`;
     if (page === "hr_quotas") return this.c.forecast ? this.c.forecast(page) : `<h1>${wkEsc(this.title(page))}</h1><p class="note">${wkEsc(this.t("wk_quotas_in_crm"))}</p>`;
@@ -315,7 +320,7 @@ export class WorkView {
       if (d && (OUTPUT_KINDS as readonly string[]).includes(kind)) deliverOutput(d, kind as OutputKind);
       return true;
     }
-    if (this.wf.act(a) || this.pay.act(a) || this.port.act(a)) return true;
+    if (this.wf.act(a) || this.pay.act(a) || this.port.act(a) || this.demand.act(a)) return true;
     if (!a.startsWith("wk:")) return false;
     const [, k = "", v = "", w = ""] = a.split(":");
     if (k === "leave") { const q = this.leave.find((x) => x.id === v); if (q && q.state === "asked" && hrMayApprove(q.staff, "LOSTF-1001")) { q.state = w; this.leaveNote = this.t(`wk_leave_${w}_note`); } }
@@ -332,7 +337,7 @@ export class WorkView {
     return true;
   }
   input(key: string, value: string): boolean {
-    if (this.wf.input(key, value) || this.pay.input(key, value) || this.port.input(key, value)) return true;
+    if (this.wf.input(key, value) || this.pay.input(key, value) || this.port.input(key, value) || this.demand.input(key, value)) return true;
     if (key === "wk:viewas") { this.viewAs = value; return true; }
     return key.startsWith("wk:");
   }
