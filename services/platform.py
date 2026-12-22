@@ -116,6 +116,8 @@ class Platform(_Base):
         s.message_desk.on_shift = s.attendance.in_now          # who holds a role now (link attend-messages)
         from services.tracking import PlatformTracking
         s.tracking = PlatformTracking(s)                      # one tracking engine for every service (catalog/tracking.v1.json)
+        from services.track_automations import register as register_tracking_7
+        register_tracking_7(s.flow, s)                        # the tracking automations of build section 7 (blueprint 72.4)
     def mesh_for(s, ccbox, **kw):
         """A mesh relay whose state is saved in this platform's database."""
         from services.improvements import MeshRelay

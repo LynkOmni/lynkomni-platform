@@ -608,6 +608,37 @@
     "outcome"
    ],
    "note": "A board pack schedule came due: the issued pack's link was queued for each recipient (outcome sent), or no pack was issued (outcome waiting). Never the figures."
+  },
+  "TrackingDelayTold": {
+   "written_by": "automation",
+   "payload": [
+    "kind",
+    "record",
+    "step",
+    "reason",
+    "new_time",
+    "channel",
+    "lang",
+    "held_until",
+    "by_automation"
+   ],
+   "note": "The person waiting was told their item is delayed (reason past_promise or later_time, with the new time when there is one), once per change, by the way they chose, in their language; held until quiet hours end. Never a name, a contact or a position."
+  },
+  "TrackingLoopClosed": {
+   "written_by": "automation",
+   "payload": [
+    "kind",
+    "record",
+    "ending",
+    "state",
+    "evidence",
+    "ask",
+    "minutes",
+    "steps",
+    "on_time",
+    "by_automation"
+   ],
+   "note": "A tracked item ended: the LynkFiles document that holds what happened (or none), whether a review is asked, and its figures in whole minutes and steps. LynkStat reads the figures from here."
   }
  }
 }

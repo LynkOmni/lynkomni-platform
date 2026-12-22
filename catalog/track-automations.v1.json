@@ -1,0 +1,33 @@
+{
+ "version": 1,
+ "agreed": "2026-12-22",
+ "description": "The rules of the three tracking automations of build section 7 (TRACKING UPDATE, blueprint 72.4): the delay notice to the person waiting, a reached step starting the next thing, and closing the loop when an item ends. core/track_automations.py reads them; services/track_automations.py runs them on LynkFlow.",
+ "rule": "Practice trackers are never told, started or counted. A delay notice goes only to a person who chose a way to hear, once per change, by that way, in their language, and waits for quiet hours. The next thing is only ever a draft a person confirms. Closing the loop files what happened as a text record in LynkFiles, asks for a review only after a good ending, and its figures are whole numbers. No event carries a name, a contact, an address or a position.",
+ "delay": {
+  "reasons": ["past_promise", "later_time"],
+  "max_per_item": 3,
+  "min_gap_minutes": 30,
+  "note": "past_promise: the estimated time has passed and the item has not ended. later_time: the estimate moved later than the one the person was last told. Never more than max_per_item notices for one item, and never two within min_gap_minutes."
+ },
+ "next": {
+  "starts": [
+   { "kind": "payment", "step": "confirmed", "when": "has_order", "next": "start_picking" },
+   { "kind": "order", "step": "ready", "when": "has_delivery", "next": "ask_rider" },
+   { "kind": "order", "step": "ready", "when": "no_delivery", "next": "tell_collect" },
+   { "kind": "order", "step": "collected", "next": "ask_rating" },
+   { "kind": "delivery", "step": "delivered", "next": "ask_rating" },
+   { "kind": "signature_request", "step": "signed", "next": "update_record" }
+  ],
+  "things": ["start_picking", "ask_rider", "tell_collect", "ask_rating", "update_record"],
+  "note": "A payment starts picking only when it names the order it paid for, so a counter sale never makes a draft. Each start is a draft in the business's automations list; nothing is started, sent or changed until a person confirms it."
+ },
+ "loop": {
+  "applies_to": "kinds_with_a_promise",
+  "evidence": { "record_kind": "other", "kind": "other" },
+  "evidence_kinds": ["delivery", "order", "repair"],
+  "ask_review": ["delivery", "order", "repair", "queue_ticket"],
+  "ask_after_states": ["confirmed"],
+  "figures": ["minutes", "steps", "on_time"],
+  "note": "The loop closes only for kinds that promise a time (catalog/tracking.v1.json promise), so a counter payment never makes an extra record; evidence is filed only for evidence_kinds. minutes is the whole minutes from the first step to the ending; on_time is true when no step with a promised time took longer than its promise. LynkStat reads these figures from the event; it never copies the tracker."
+ }
+}
