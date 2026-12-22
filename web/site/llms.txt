@@ -22,6 +22,7 @@ LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, nev
 - [LynkDev: Developer platform](https://lynkomni.com/developers)
 - [LynkEssential: Bills & connectivity](https://lynkomni.com/essential)
 - [LynkExchange: Currency exchange](https://lynkomni.com/exchange)
+- [LynkFAQ: questions and answers about LynkOmni](https://lynkomni.com/faq)
 - [LynkOmni: Ideas board](https://lynkomni.com/feedback)
 - [LynkFiles: Documents & signing](https://lynkomni.com/files)
 - [LynkGate: Gate](https://lynkomni.com/gate)
