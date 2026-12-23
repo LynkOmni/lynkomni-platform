@@ -20,7 +20,7 @@ const hpBtn = (L: HpLook, act: string, key: string, cls = ""): string => `<butto
 function hpHelpful(H: LiveHelp, L: HpLook, st: HpState, id: string): string {
   const head = `<h4>${L.esc(L.t("hp_helpful_q"))}</h4>`;
   if (st.reader.account === "") return `${head}<p class="hp-note">${L.esc(L.t("hp_sign_in_to_answer"))}</p>`;
-  if (H.answered(st.reader.account, id)) return `${head}<p class="hp-note" role="status">${L.esc(L.t("hp_thanks"))}</p>`;
+  if (H.answered(st.reader.account, id, L.today)) return `${head}<p class="hp-note" role="status">${L.esc(L.t("hp_thanks"))}</p>`;
   if (st.saying === id) return `${head}<p class="hp-note">${L.esc(L.t("hp_why"))}</p><div class="hp-btns hp-col">${HELP_RULES.helpful.reasons.map((r) => hpBtn(L, `hp:no:${r}:${id}`, `hp_r_${r}`)).join("")}</div>`;
   return `${head}<div class="hp-btns">${hpBtn(L, `hp:yes:${id}`, "hp_yes")}${hpBtn(L, `hp:say:${id}`, "hp_no")}</div>`;
 }

@@ -3531,7 +3531,28 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
+   "johnny_tasks": [
+    "HLP-01",
+    "HLP-02",
+    "HLP-03",
+    "HLP-04",
+    "HLP-05",
+    "HLP-06",
+    "HLP-07",
+    "HLP-08",
+    "HLP-09",
+    "HLP-10",
+    "HLP-11",
+    "HLP-12",
+    "HLP-13",
+    "HLP-14",
+    "HLP-15",
+    "HLP-16",
+    "HLP-17",
+    "HLP-18",
+    "HLP-19",
+    "HLP-20"
+   ],
    "status": "building"
   },
   {
@@ -3788,7 +3809,28 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
+   "johnny_tasks": [
+    "STS-01",
+    "STS-02",
+    "STS-03",
+    "STS-04",
+    "STS-05",
+    "STS-06",
+    "STS-07",
+    "STS-08",
+    "STS-09",
+    "STS-10",
+    "STS-11",
+    "STS-12",
+    "STS-13",
+    "STS-14",
+    "STS-15",
+    "STS-16",
+    "STS-17",
+    "STS-18",
+    "STS-19",
+    "STS-20"
+   ],
    "status": "compared"
   },
   {

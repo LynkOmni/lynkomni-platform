@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-991MK71XT9biTesM+RNeQXi7qXRc0unnlbtKz5H8Hho='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Y3Kr+oX450LMz79R7CJ/fsKA5JarClE5SMJ6yZIwVHE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Help Page</title>
 <meta name="description" content="Interactive emulator of the public help page: search with an answer made of the article's own sentences, and every question A to Z opened in place.">
@@ -7802,6 +7802,7 @@ class LiveHelp {
     staff;
     facts;
     articles = [];
+    live = new Map(); // the published version readers keep while its next one is written
     votes = new Map(); // account|id|version
     missed = new Map(); // lang|words
     constructor(staff, facts) {
@@ -7828,6 +7829,8 @@ class LiveHelp {
         if (old) {
             if (!HELP_RULES.moves[old.state].includes("draft") && old.state !== "draft")
                 return { ok: false, why: "move" };
+            if (old.state === "published")
+                this.live.set(x.id, old);
             this.articles[this.articles.indexOf(old)] = next;
         }
         else
@@ -7876,6 +7879,8 @@ class LiveHelp {
             return { ok: false, why: "fact" };
         if ([a.title, a.summary, ...a.body].some(hlpTypedMoney))
             return { ok: false, why: "typed" };
+        if (start === today)
+            this.live.delete(id);
         a.state = "published";
         a.publish = start;
         a.end = end;
@@ -7885,6 +7890,8 @@ class LiveHelp {
     retire(who, id) {
         if (!this.can(who, "retire"))
             return { ok: false, why: "role" };
+        if (this.live.delete(id) && this.get(id).state !== "published")
+            return { ok: true, id }; // the version readers see is taken away; the draft stays a draft
         const a = this.step(id, "retired");
         if (!a)
             return { ok: false, why: this.get(id) ? "move" : "missing" };
@@ -7901,25 +7908,27 @@ class LiveHelp {
         return { ok: true, id };
     }
     reviewDue(today) {
-        return this.articles.filter((a) => a.state === "published").map((a) => ({ id: a.id, due: hlpAddDays(a.reviewed, HELP_RULES.kinds[a.kind]) })).filter((x) => x.due < today).sort((x, y) => x.due.localeCompare(y.due));
+        return this.articles.map((a) => (a.state === "published" ? a : this.live.get(a.id))).filter((a) => a !== undefined).map((a) => ({ id: a.id, due: hlpAddDays(a.reviewed, HELP_RULES.kinds[a.kind]) })).filter((x) => x.due < today).sort((x, y) => x.due.localeCompare(y.due));
     }
+    shown(id, today) { const a = this.get(id); return a && a.state === "published" && a.publish <= today ? a : this.live.get(id) ?? a; }
+    onDay(today) { return this.articles.map((a) => this.shown(a.id, today)); }
     allowed(a, r) {
         return a.audience === "everyone" || (a.audience === "signed_in" && r.signedIn) || (a.audience === "business_staff" && r.businessStaff) || (a.audience === "partners" && r.partner) || (a.audience === "lynkomni_staff" && r.staff);
     }
     visible(a, r, today) { return a.state === "published" && a.publish <= today && (a.end === "" || today <= a.end) && this.allowed(a, r); }
     read(id, r, today) {
-        const a = this.get(id);
+        const a = this.shown(id, today);
         if (!a || !this.visible(a, r, today))
             return null;
         return { id: a.id, version: a.version, title: hlpFill(a.title, this.facts), summary: hlpFill(a.summary, this.facts), body: a.body.map((p) => hlpFill(p, this.facts)) };
     }
-    list(r, today, service = "") { return this.articles.filter((a) => this.visible(a, r, today) && (service === "" || a.service === service)); }
+    list(r, today, service = "") { return this.onDay(today).filter((a) => this.visible(a, r, today) && (service === "" || a.service === service)); }
     search(r, question, today, lang) {
         const asked = [...new Set(hlpWords(question))];
         if (asked.length === 0)
             return [];
         const S = HELP_RULES.search, hits = [];
-        for (const a of this.articles) {
+        for (const a of this.onDay(today)) {
             if (!this.visible(a, r, today))
                 continue;
             const t = this.read(a.id, r, today);
@@ -7946,7 +7955,7 @@ class LiveHelp {
         return said.length ? { id: t.id, title: t.title, sentences: said } : null;
     }
     helpful(r, id, yes, reason, today) {
-        const a = this.get(id);
+        const a = this.shown(id, today);
         if (!a || !this.visible(a, r, today))
             return { ok: false, why: "missing" };
         if (r.account === "")
@@ -7959,7 +7968,7 @@ class LiveHelp {
         this.votes.set(k, { yes, reason: yes ? "" : reason });
         return { ok: true, id };
     }
-    answered(account, id) { const a = this.get(id); return !!a && this.votes.has(`${account}|${id}|${a.version}`); }
+    answered(account, id, today = "") { const a = today ? this.shown(id, today) : this.get(id); return !!a && this.votes.has(`${account}|${id}|${a.version}`); }
     totals(id) {
         const a = this.get(id);
         if (!a)
@@ -7982,7 +7991,7 @@ class LiveHelp {
     }
     pack(today) {
         const anyone = { account: "", signedIn: false, businessStaff: false, partner: false, staff: false };
-        return { made: today, articles: this.articles.filter((a) => this.visible(a, anyone, today)).map((a) => this.read(a.id, anyone, today)) };
+        return { made: today, articles: this.onDay(today).filter((a) => this.visible(a, anyone, today)).map((a) => this.read(a.id, anyone, today)) };
     }
     structured(today) {
         return { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: this.pack(today).articles.map((a) => ({ "@type": "Question", name: a.title, acceptedAnswer: { "@type": "Answer", text: a.summary } })) };
@@ -8000,7 +8009,7 @@ function hpHelpful(H, L, st, id) {
     const head = `<h4>${L.esc(L.t("hp_helpful_q"))}</h4>`;
     if (st.reader.account === "")
         return `${head}<p class="hp-note">${L.esc(L.t("hp_sign_in_to_answer"))}</p>`;
-    if (H.answered(st.reader.account, id))
+    if (H.answered(st.reader.account, id, L.today))
         return `${head}<p class="hp-note" role="status">${L.esc(L.t("hp_thanks"))}</p>`;
     if (st.saying === id)
         return `${head}<p class="hp-note">${L.esc(L.t("hp_why"))}</p><div class="hp-btns hp-col">${HELP_RULES.helpful.reasons.map((r) => hpBtn(L, `hp:no:${r}:${id}`, `hp_r_${r}`)).join("")}</div>`;

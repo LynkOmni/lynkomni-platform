@@ -65,6 +65,7 @@ export const hlpFill = (t: string, facts: Readonly<Record<string, string>>): str
 
 export class LiveHelp {
   readonly articles: HlpArticle[] = [];
+  private live = new Map<string, HlpArticle>();                                        // the published version readers keep while its next one is written
   private votes = new Map<string, { yes: boolean; reason: HlpReason | "" }>();       // account|id|version
   private missed = new Map<string, number>();                                          // lang|words
   /** staff: who holds which role; facts: the registers' values by name, filled when an article is drawn. */
@@ -84,7 +85,7 @@ export class LiveHelp {
     const old = this.get(x.id), body = x.body.map((p) => p.trim());
     const next: HlpArticle = { id: x.id, kind: x.kind, service: x.service, audience: x.audience, side: x.side ?? "both", title: x.title.trim(), summary: x.summary.trim(), body,
       version: old ? old.version + 1 : 1, state: "draft", writer: who, approvals: [], publish: "", end: "", reviewed: "" };
-    if (old) { if (!(HELP_RULES.moves[old.state] as readonly string[]).includes("draft") && old.state !== "draft") return { ok: false, why: "move" }; this.articles[this.articles.indexOf(old)] = next; }
+    if (old) { if (!(HELP_RULES.moves[old.state] as readonly string[]).includes("draft") && old.state !== "draft") return { ok: false, why: "move" }; if (old.state === "published") this.live.set(x.id, old); this.articles[this.articles.indexOf(old)] = next; }
     else this.articles.push(next);
     return { ok: true, id: x.id };
   }
@@ -115,11 +116,13 @@ export class LiveHelp {
     if (!hlpDayOk(today) || !hlpDayOk(start) || start < today || (end !== "" && (!hlpDayOk(end) || end < start))) return { ok: false, why: "day" };
     if (hlpFacts(a).some((f) => !(f in this.facts))) return { ok: false, why: "fact" };
     if ([a.title, a.summary, ...a.body].some(hlpTypedMoney)) return { ok: false, why: "typed" };
+    if (start === today) this.live.delete(id);
     a.state = "published"; a.publish = start; a.end = end; a.reviewed = today;
     return { ok: true, id };
   }
   retire(who: string, id: string): HlpRes {
     if (!this.can(who, "retire")) return { ok: false, why: "role" };
+    if (this.live.delete(id) && this.get(id)!.state !== "published") return { ok: true, id };      // the version readers see is taken away; the draft stays a draft
     const a = this.step(id, "retired"); if (!a) return { ok: false, why: this.get(id) ? "move" : "missing" };
     a.state = "retired"; return { ok: true, id };
   }
@@ -131,9 +134,12 @@ export class LiveHelp {
   }
   /** Published articles past their review day, soonest first. */
   reviewDue(today: string): { id: string; due: string }[] {
-    return this.articles.filter((a) => a.state === "published").map((a) => ({ id: a.id, due: hlpAddDays(a.reviewed, HELP_RULES.kinds[a.kind]) })).filter((x) => x.due < today).sort((x, y) => x.due.localeCompare(y.due));
+    return this.articles.map((a) => (a.state === "published" ? a : this.live.get(a.id))).filter((a): a is HlpArticle => a !== undefined).map((a) => ({ id: a.id, due: hlpAddDays(a.reviewed, HELP_RULES.kinds[a.kind]) })).filter((x) => x.due < today).sort((x, y) => x.due.localeCompare(y.due));
   }
 
+  /** The version readers have on a day: the newest once it is published and its day has come, otherwise the one before it. */
+  private shown(id: string, today: string): HlpArticle | undefined { const a = this.get(id); return a && a.state === "published" && a.publish <= today ? a : this.live.get(id) ?? a; }
+  private onDay(today: string): HlpArticle[] { return this.articles.map((a) => this.shown(a.id, today)!); }
   private allowed(a: HlpArticle, r: HlpReader): boolean {
     return a.audience === "everyone" || (a.audience === "signed_in" && r.signedIn) || (a.audience === "business_staff" && r.businessStaff) || (a.audience === "partners" && r.partner) || (a.audience === "lynkomni_staff" && r.staff);
   }
@@ -141,17 +147,17 @@ export class LiveHelp {
   visible(a: HlpArticle, r: HlpReader, today: string): boolean { return a.state === "published" && a.publish <= today && (a.end === "" || today <= a.end) && this.allowed(a, r); }
   /** An article as the reader sees it, facts filled; nothing when it is not theirs to read. */
   read(id: string, r: HlpReader, today: string): (HlpText & { id: string; version: number }) | null {
-    const a = this.get(id); if (!a || !this.visible(a, r, today)) return null;
+    const a = this.shown(id, today); if (!a || !this.visible(a, r, today)) return null;
     return { id: a.id, version: a.version, title: hlpFill(a.title, this.facts), summary: hlpFill(a.summary, this.facts), body: a.body.map((p) => hlpFill(p, this.facts)) };
   }
-  list(r: HlpReader, today: string, service = ""): HlpArticle[] { return this.articles.filter((a) => this.visible(a, r, today) && (service === "" || a.service === service)); }
+  list(r: HlpReader, today: string, service = ""): HlpArticle[] { return this.onDay(today).filter((a) => this.visible(a, r, today) && (service === "" || a.service === service)); }
 
   /** Search: only what the reader may read. A search that finds nothing is counted by its words and language, never by who asked. */
   search(r: HlpReader, question: string, today: string, lang: string): HlpHit[] {
     const asked = [...new Set(hlpWords(question))];
     if (asked.length === 0) return [];
     const S = HELP_RULES.search, hits: HlpHit[] = [];
-    for (const a of this.articles) {
+    for (const a of this.onDay(today)) {
       if (!this.visible(a, r, today)) continue;
       const t = this.read(a.id, r, today)!;
       const score = S.title * hlpScore(asked, t.title) + S.summary * hlpScore(asked, t.summary) + S.body * hlpScore(asked, t.body.join(" "));
@@ -177,7 +183,7 @@ export class LiveHelp {
 
   /** Was this helpful? One answer per person per version; No carries its reason. */
   helpful(r: HlpReader, id: string, yes: boolean, reason: string, today: string): HlpRes {
-    const a = this.get(id); if (!a || !this.visible(a, r, today)) return { ok: false, why: "missing" };
+    const a = this.shown(id, today); if (!a || !this.visible(a, r, today)) return { ok: false, why: "missing" };
     if (r.account === "") return { ok: false, why: "account" };
     if (!yes && !(HELP_RULES.helpful.reasons as readonly string[]).includes(reason)) return { ok: false, why: "reason" };
     const k = `${r.account}|${id}|${a.version}`;
@@ -185,7 +191,7 @@ export class LiveHelp {
     this.votes.set(k, { yes, reason: yes ? "" : (reason as HlpReason) });
     return { ok: true, id };
   }
-  answered(account: string, id: string): boolean { const a = this.get(id); return !!a && this.votes.has(`${account}|${id}|${a.version}`); }
+  answered(account: string, id: string, today = ""): boolean { const a = today ? this.shown(id, today) : this.get(id); return !!a && this.votes.has(`${account}|${id}|${a.version}`); }
   /** Totals for the article's current version; nothing at all below 5 answers. */
   totals(id: string): { yes: number; no: number; reasons: Record<string, number> } | null {
     const a = this.get(id); if (!a) return null;
@@ -200,7 +206,7 @@ export class LiveHelp {
   /** The offline pack: what everyone may read today, facts filled, with the day it was made. */
   pack(today: string): { made: string; articles: (HlpText & { id: string; version: number })[] } {
     const anyone: HlpReader = { account: "", signedIn: false, businessStaff: false, partner: false, staff: false };
-    return { made: today, articles: this.articles.filter((a) => this.visible(a, anyone, today)).map((a) => this.read(a.id, anyone, today)!) };
+    return { made: today, articles: this.onDay(today).filter((a) => this.visible(a, anyone, today)).map((a) => this.read(a.id, anyone, today)!) };
   }
   /** FAQ structured data, only from articles for everyone: each question (title) with its answer (summary). */
   structured(today: string): { "@context": string; "@type": string; mainEntity: { "@type": string; name: string; acceptedAnswer: { "@type": string; text: string } }[] } {

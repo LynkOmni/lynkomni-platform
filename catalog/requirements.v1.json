@@ -19,7 +19,9 @@
   "lynkfeedback",
   "lynkletter",
   "lynksupport",
-  "lynksafety"
+  "lynksafety",
+  "lynkfaq",
+  "lynkstatus"
  ],
  "steps": [
   {
@@ -6951,6 +6953,526 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_sft.test.ts; project doc claude/lynkomni-lynksafety-tasks.md"
+  },
+  {
+   "id": "HLP-01",
+   "title": "A money article needs the editor and the claims reviewer, and its writer can be neither",
+   "does": "A money article needs the editor and the claims reviewer, and its writer can be neither",
+   "products": [
+    "lynkfaq"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFAQ alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hlp.test.ts; project doc claude/lynkomni-lynkfaq-tasks.md"
+  },
+  {
+   "id": "HLP-02",
+   "title": "While a correction is written and checked, readers keep the published article",
+   "does": "While a correction is written and checked, readers keep the published article",
+   "products": [
+    "lynkfaq"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFAQ alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hlp.test.ts; project doc claude/lynkomni-lynkfaq-tasks.md"
+  },
+  {
+   "id": "HLP-03",
+   "title": "A new version set for the first of next month appears that day, with no gap before it",
+   "does": "A new version set for the first of next month appears that day, with no gap before it",
+   "products": [
+    "lynkfaq"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFAQ alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hlp.test.ts; project doc claude/lynkomni-lynkfaq-tasks.md"
+  },
+  {
+   "id": "HLP-04",
+   "title": "An offer's article shows from its first day to its last, and never on the days around them",
+   "does": "An offer's article shows from its first day to its last, and never on the days around them",
+   "products": [
+    "lynkfaq"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFAQ alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hlp.test.ts; project doc claude/lynkomni-lynkfaq-tasks.md"
+  },
+  {
+   "id": "HLP-05",
+   "title": "A visitor cannot find, count or guess an article meant for staff, partners or signed-in people",
+   "does": "A visitor cannot find, count or guess an article meant for staff, partners or signed-in people",
+   "products": [
+    "lynkfaq"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFAQ alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hlp.test.ts; project doc claude/lynkomni-lynkfaq-tasks.md"
+  },
+  {
+   "id": "HLP-06",
+   "title": "A price typed by hand stops publishing in any currency; the same price as a fact goes through",
+   "does": "A price typed by hand stops publishing in any currency; the same price as a fact goes through",
+   "products": [
+    "lynkfaq"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFAQ alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hlp.test.ts; project doc claude/lynkomni-lynkfaq-tasks.md"
+  },
+  {
+   "id": "HLP-07",
+   "title": "An unknown fact stops the article, so no reader meets a blank",
+   "does": "An unknown fact stops the article, so no reader meets a blank",
+   "products": [
+    "lynkfaq"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFAQ alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hlp.test.ts; project doc claude/lynkomni-lynkfaq-tasks.md"
+  },
+  {
+   "id": "HLP-08",
+   "title": "The answer is the article's own sentences, with its name, and there is none when nothing fits",
+   "does": "The answer is the article's own sentences, with its name, and there is none when nothing fits",
+   "products": [
+    "lynkfaq"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFAQ alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hlp.test.ts; project doc claude/lynkomni-lynkfaq-tasks.md"
+  },
+  {
+   "id": "HLP-09",
+   "title": "Among a thousand articles the right one comes first and the list stays short",
+   "does": "Among a thousand articles the right one comes first and the list stays short",
+   "products": [
+    "lynkfaq"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFAQ alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hlp.test.ts; project doc claude/lynkomni-lynkfaq-tasks.md"
+  },
+  {
+   "id": "HLP-10",
+   "title": "People find help in their own writing: Swahili, Arabic, Hindi, Tamil, Thai and Chinese",
+   "does": "People find help in their own writing: Swahili, Arabic, Hindi, Tamil, Thai and Chinese",
+   "products": [
+    "lynkfaq"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFAQ alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hlp.test.ts; project doc claude/lynkomni-lynkfaq-tasks.md"
+  },
+  {
+   "id": "HLP-11",
+   "title": "One person counts once for each version, and a new version starts a new count",
+   "does": "One person counts once for each version, and a new version starts a new count",
+   "products": [
+    "lynkfaq"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFAQ alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hlp.test.ts; project doc claude/lynkomni-lynkfaq-tasks.md"
+  },
+  {
+   "id": "HLP-12",
+   "title": "A small number of answers is never shown",
+   "does": "A small number of answers is never shown",
+   "products": [
+    "lynkfaq"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFAQ alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hlp.test.ts; project doc claude/lynkomni-lynkfaq-tasks.md"
+  },
+  {
+   "id": "HLP-13",
+   "title": "What people could not find is counted by words and language, from five up, never by who asked",
+   "does": "What people could not find is counted by words and language, from five up, never by who asked",
+   "products": [
+    "lynkfaq"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFAQ alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hlp.test.ts; project doc claude/lynkomni-lynkfaq-tasks.md"
+  },
+  {
+   "id": "HLP-14",
+   "title": "Money and safety articles come back for review in 90 days, how-to articles in a year",
+   "does": "Money and safety articles come back for review in 90 days, how-to articles in a year",
+   "products": [
+    "lynkfaq"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFAQ alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hlp.test.ts; project doc claude/lynkomni-lynkfaq-tasks.md"
+  },
+  {
+   "id": "HLP-15",
+   "title": "A wrong article is taken away at once, even while its correction is being written",
+   "does": "A wrong article is taken away at once, even while its correction is being written",
+   "products": [
+    "lynkfaq"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFAQ alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hlp.test.ts; project doc claude/lynkomni-lynkfaq-tasks.md"
+  },
+  {
+   "id": "HLP-16",
+   "title": "The offline pack holds exactly what everyone may read that day, with facts filled and its day",
+   "does": "The offline pack holds exactly what everyone may read that day, with facts filled and its day",
+   "products": [
+    "lynkfaq"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFAQ alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hlp.test.ts; project doc claude/lynkomni-lynkfaq-tasks.md"
+  },
+  {
+   "id": "HLP-17",
+   "title": "Search engines get only public questions, each with its own answer",
+   "does": "Search engines get only public questions, each with its own answer",
+   "products": [
+    "lynkfaq"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFAQ alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hlp.test.ts; project doc claude/lynkomni-lynkfaq-tasks.md"
+  },
+  {
+   "id": "HLP-18",
+   "title": "Nobody skips a step, and people without the role change nothing",
+   "does": "Nobody skips a step, and people without the role change nothing",
+   "products": [
+    "lynkfaq"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFAQ alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hlp.test.ts; project doc claude/lynkomni-lynkfaq-tasks.md"
+  },
+  {
+   "id": "HLP-19",
+   "title": "A list for one service holds only that service, and only what the reader may see",
+   "does": "A list for one service holds only that service, and only what the reader may see",
+   "products": [
+    "lynkfaq"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFAQ alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hlp.test.ts; project doc claude/lynkomni-lynkfaq-tasks.md"
+  },
+  {
+   "id": "HLP-20",
+   "title": "An article changed two hundred times keeps one address, one live version and an honest number",
+   "does": "An article changed two hundred times keeps one address, one live version and an honest number",
+   "products": [
+    "lynkfaq"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkFAQ alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hlp.test.ts; project doc claude/lynkomni-lynkfaq-tasks.md"
+  },
+  {
+   "id": "STS-01",
+   "title": "Forty-three minutes down in ninety days is 99.96%, rounded down, never up",
+   "does": "Forty-three minutes down in ninety days is 99.96%, rounded down, never up",
+   "products": [
+    "lynkstatus"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkStatus alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sts.test.ts; project doc claude/lynkomni-lynkstatus-tasks.md"
+  },
+  {
+   "id": "STS-02",
+   "title": "Three troubles over the same hour are counted once, by the worst",
+   "does": "Three troubles over the same hour are counted once, by the worst",
+   "products": [
+    "lynkstatus"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkStatus alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sts.test.ts; project doc claude/lynkomni-lynkstatus-tasks.md"
+  },
+  {
+   "id": "STS-03",
+   "title": "An outage over midnight is split between its two days to the minute",
+   "does": "An outage over midnight is split between its two days to the minute",
+   "products": [
+    "lynkstatus"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkStatus alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sts.test.ts; project doc claude/lynkomni-lynkstatus-tasks.md"
+  },
+  {
+   "id": "STS-04",
+   "title": "Trouble in Rwanda never marks Kenya, and a worldwide one marks both",
+   "does": "Trouble in Rwanda never marks Kenya, and a worldwide one marks both",
+   "products": [
+    "lynkstatus"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkStatus alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sts.test.ts; project doc claude/lynkomni-lynkstatus-tasks.md"
+  },
+  {
+   "id": "STS-05",
+   "title": "A thousand bad readings suggest one incident, and nothing is public until a person says so",
+   "does": "A thousand bad readings suggest one incident, and nothing is public until a person says so",
+   "products": [
+    "lynkstatus"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkStatus alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sts.test.ts; project doc claude/lynkomni-lynkstatus-tasks.md"
+  },
+  {
+   "id": "STS-06",
+   "title": "A flapping signal, two bad and one good, never wakes anyone",
+   "does": "A flapping signal, two bad and one good, never wakes anyone",
+   "products": [
+    "lynkstatus"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkStatus alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sts.test.ts; project doc claude/lynkomni-lynkstatus-tasks.md"
+  },
+  {
+   "id": "STS-07",
+   "title": "A failing payment partner is rested in its own country only, and used again after three good readings",
+   "does": "A failing payment partner is rested in its own country only, and used again after three good readings",
+   "products": [
+    "lynkstatus"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkStatus alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sts.test.ts; project doc claude/lynkomni-lynkstatus-tasks.md"
+  },
+  {
+   "id": "STS-08",
+   "title": "Fifty thousand people who follow in three ways are each told once per step",
+   "does": "Fifty thousand people who follow in three ways are each told once per step",
+   "products": [
+    "lynkstatus"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkStatus alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sts.test.ts; project doc claude/lynkomni-lynkstatus-tasks.md"
+  },
+  {
+   "id": "STS-09",
+   "title": "Nobody is ever told by text or call, whatever is asked",
+   "does": "Nobody is ever told by text or call, whatever is asked",
+   "products": [
+    "lynkstatus"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkStatus alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sts.test.ts; project doc claude/lynkomni-lynkstatus-tasks.md"
+  },
+  {
+   "id": "STS-10",
+   "title": "Planned work needs 48 hours' notice and ends within 8, and urgent work shows its reason",
+   "does": "Planned work needs 48 hours' notice and ends within 8, and urgent work shows its reason",
+   "products": [
+    "lynkstatus"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkStatus alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sts.test.ts; project doc claude/lynkomni-lynkstatus-tasks.md"
+  },
+  {
+   "id": "STS-11",
+   "title": "Work that runs over says so, and never counts as time lost",
+   "does": "Work that runs over says so, and never counts as time lost",
+   "products": [
+    "lynkstatus"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkStatus alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sts.test.ts; project doc claude/lynkomni-lynkstatus-tasks.md"
+  },
+  {
+   "id": "STS-12",
+   "title": "An hour down owes the world an explanation within five days; fifty-nine minutes does not",
+   "does": "An hour down owes the world an explanation within five days; fifty-nine minutes does not",
+   "products": [
+    "lynkstatus"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkStatus alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sts.test.ts; project doc claude/lynkomni-lynkstatus-tasks.md"
+  },
+  {
+   "id": "STS-13",
+   "title": "Updates only go forward in time and by real steps, and a closed incident stays closed",
+   "does": "Updates only go forward in time and by real steps, and a closed incident stays closed",
+   "products": [
+    "lynkstatus"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkStatus alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sts.test.ts; project doc claude/lynkomni-lynkstatus-tasks.md"
+  },
+  {
+   "id": "STS-14",
+   "title": "Days before the record began say no data, never normal",
+   "does": "Days before the record began say no data, never normal",
+   "products": [
+    "lynkstatus"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkStatus alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sts.test.ts; project doc claude/lynkomni-lynkstatus-tasks.md"
+  },
+  {
+   "id": "STS-15",
+   "title": "Whatever breaks, the page says that selling offline and cash still work",
+   "does": "Whatever breaks, the page says that selling offline and cash still work",
+   "products": [
+    "lynkstatus"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkStatus alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sts.test.ts; project doc claude/lynkomni-lynkstatus-tasks.md"
+  },
+  {
+   "id": "STS-16",
+   "title": "Inside a service a person sees only what touches them, and silence when all is well",
+   "does": "Inside a service a person sees only what touches them, and silence when all is well",
+   "products": [
+    "lynkstatus"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkStatus alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sts.test.ts; project doc claude/lynkomni-lynkstatus-tasks.md"
+  },
+  {
+   "id": "STS-17",
+   "title": "A speed figure moves with the last hour and disappears when measuring stops",
+   "does": "A speed figure moves with the last hour and disappears when measuring stops",
+   "products": [
+    "lynkstatus"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkStatus alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sts.test.ts; project doc claude/lynkomni-lynkstatus-tasks.md"
+  },
+  {
+   "id": "STS-18",
+   "title": "Developers receive public facts only: no names, no followers, no partner",
+   "does": "Developers receive public facts only: no names, no followers, no partner",
+   "products": [
+    "lynkstatus"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkStatus alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sts.test.ts; project doc claude/lynkomni-lynkstatus-tasks.md"
+  },
+  {
+   "id": "STS-19",
+   "title": "A dismissed suggestion leaves no trace on the page or in the figures",
+   "does": "A dismissed suggestion leaves no trace on the page or in the figures",
+   "products": [
+    "lynkstatus"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkStatus alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sts.test.ts; project doc claude/lynkomni-lynkstatus-tasks.md"
+  },
+  {
+   "id": "STS-20",
+   "title": "Ninety days of every service with two hundred incidents add up to the minute",
+   "does": "Ninety days of every service with two hundred incidents add up to the minute",
+   "products": [
+    "lynkstatus"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkStatus alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sts.test.ts; project doc claude/lynkomni-lynkstatus-tasks.md"
   }
  ]
 }
