@@ -4,7 +4,7 @@ What changed in each version, in plain words, newest first. Version numbers: `0.
 
 ## v0.275.1 (2026-12-23)
 Checks fix (Lynk Build M).
-- The screen checks now run in 12 parts, not 10. Each part had grown to 22 to 24 minutes against a 25 minute limit, and one part ran out of time on main after train 3. No screen changed.
+- The screen checks now run in 12 parts, not 10. Each part had grown to 22 to 24 minutes against a 25 minute limit, and one part ran out of time on main after train 3. The typing check moved from part 5, the longest part, to part 12, the shortest. No screen changed.
 
 ## v0.275.0 (2026-12-23)
 LynkCheck's one check engine, and the already built checks moved onto it (CHECK UPDATE catch-up, by Lynk Build M).
