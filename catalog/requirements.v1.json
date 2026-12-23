@@ -7775,8 +7775,8 @@
   },
   {
    "id": "QUE-04",
-   "title": "A government hall serves twelve hundred people in the fair order",
-   "does": "A government hall serves twelve hundred people in the fair order",
+   "title": "A government hall serves 960 people in the fair order",
+   "does": "A government hall serves 960 people in the fair order",
    "products": [
     "lynkqueue"
    ],
@@ -7801,8 +7801,8 @@
   },
   {
    "id": "QUE-06",
-   "title": "A stadium gives two thousand tickets and half of them without internet",
-   "does": "A stadium gives two thousand tickets and half of them without internet",
+   "title": "A stadium gives 1,990 tickets, 1,190 of them without internet",
+   "does": "A stadium gives 1,990 tickets, 1,190 of them without internet",
    "products": [
     "lynkqueue"
    ],

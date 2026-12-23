@@ -78,7 +78,7 @@ class JohnnyQueue(unittest.TestCase):
         # one ticket waits in each city; the hourly closing takes each at its own 17:00: 04:00, 11:30, 14:00, 22:00 and 01:00 the next day (UTC)
         seen = [(h, n[0]) for h in range(0, 48) for n in [s.closing(at("UTC", 2027, 1, 12) + h * 3600)] if n]; self.assertEqual(seen, [(4, 1), (12, 1), (14, 1), (22, 1), (25, 1)])
 
-    def test_que_04_a_government_hall_serves_twelve_hundred_people_in_the_fair_order(self):
+    def test_que_04_a_government_hall_serves_nine_hundred_and_sixty_people_in_the_fair_order(self):
         z = "Africa/Lagos"; t = at(z, 2027, 5, 3, 8); s = Site(t0=t); pl = s.place(z, 12); k = s.keeper(pl); cs = s.counters(pl); tk = []
         for i in range(960): tk.append(k.issue("GEN", priority=i % 5 == 4, by=s.staff))                                       # every fifth is a priority: 192 of 960
         for c in cs: k.counter_state(c, "open")
@@ -105,7 +105,7 @@ class JohnnyQueue(unittest.TestCase):
         # a ticket made up on the old tablet after it was replaced is still refused
         s.clock(a, t + 6 * 3600); a.issue("GEN"); self.assertEqual(s.sync(a)[0]["reason"], "code_not_set_aside_for_this_device")
 
-    def test_que_06_a_stadium_gives_two_thousand_tickets_and_half_of_them_without_internet(self):
+    def test_que_06_a_stadium_gives_1990_tickets_and_1190_of_them_without_internet(self):
         z = "Europe/Madrid"; t = at(z, 2027, 9, 4, 8); s = Site(t0=t); pl = s.place(z, 1, (0, 1440, 0)); k = s.keeper(pl); numbers = [k.issue("GEN")["number"] for _ in range(800)]
         self.ok(s.sync(k)); k.setup(s.q.pack(k.box.d, now=t))                                                                  # at three quarters used, the next thousand was ready
         numbers += [k.issue("GEN")["number"] for _ in range(1190)]; self.assertEqual(len(set(numbers)), 1990)
