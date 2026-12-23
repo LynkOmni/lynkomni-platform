@@ -138,6 +138,70 @@
     "@type": "Answer",
     "text": "Amua kabla ya kuanza ni pesa na muda kiasi gani unaweza kupoteza, na uache ukifikia hapo."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Pesa yangu iko wapi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fungua Ufuatiliaji. Unaonyesha hatua ambayo malipo au ubadilishaji wako umefikia."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Naweza kuleta kumbukumbu zangu kutoka mfumo mwingine?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ndiyo. Tuma faili, na ripoti itaonyesha cha kurekebisha kabla ya kuhifadhi chochote."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kuna anayeweza kuona nilivyopiga kura?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hapana. Chaguo lako hufungwa kwenye kifaa chako mwenyewe kabla ya kutumwa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Je, mtu anaweza kuangalia tena uamuzi kunihusu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ndiyo. Unajibiwa na mtu ambaye hakushiriki katika uamuzi huo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kwa nini ninaona matangazo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Matangazo husaidia kulipia mpango wa bure. Mipango ya kulipia haina matangazo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nani anaweza kuona nilipo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Watu unaoshiriki nao tu, kwa muda unaochagua."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nitapataje nafasi kwenye simu yangu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fungua Hifadhi kwenye programu na uondoe huduma usizotumia."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Je, barua pepe hii imetoka LynkOmni kweli?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni haiombi kamwe nenosiri, PIN au misimbo yako kwenye ujumbe."
+   }
   }
  ]
 }

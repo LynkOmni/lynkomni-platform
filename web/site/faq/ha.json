@@ -138,6 +138,70 @@
     "@type": "Answer",
     "text": "Yanke shawara kafin ka fara nawa ne kuɗi da lokacin da za ka iya rasawa, kuma ka tsaya idan ka kai can."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Ina kuɗina yake?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buɗe Bibiya. Tana nuna matakin da biyanka ko musayarka ta kai."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Zan iya kawo bayanaina daga wani tsari?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "I. Aika fayil, kuma rahoto zai nuna abin da za a gyara kafin a adana komai."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wani zai iya ganin yadda na kaɗa ƙuri’a?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Babu wanda zai gani. An kulle zaɓinka a na’urarka tun kafin a tura shi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mutum zai iya sake duba hukunci game da ni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "I. Wanda bai shiga cikin hukuncin ba zai amsa maka."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Me ya sa nake ganin talla?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Talla tana taimakawa wajen biyan shirin kyauta. Shirin da ake biya ba shi da talla."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wa zai iya ganin inda nake?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mutanen da ka raba da su kawai, na tsawon lokacin da ka zaɓa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaya zan samu sarari a wayata?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buɗe Ma’ajiya a manhajar ka cire ayyukan da ba ka amfani da su."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Shin wannan imel daga LynkOmni ne da gaske?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni ba ya taɓa neman kalmar sirri, PIN ko lambobinka a cikin saƙo."
+   }
   }
  ]
 }

@@ -138,6 +138,70 @@
     "@type": "Answer",
     "text": "Hitamo mbere yo gutangira amafaranga n’igihe ushobora gutakaza, kandi uhagarare nubigeraho."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Amafaranga yanjye ari he?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fungura Gukurikirana. Bikwereka intambwe ubwishyu cyangwa ivunjisha ryawe bigezeho."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nshobora kuzana inyandiko zanjye ziva mu bundi buryo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yego. Ohereza dosiye, maze raporo yerekane icyo gukosora mbere yo kubika ikintu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hari ushobora kubona uko natoye?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oya. Amahitamo yawe afungirwa ku gikoresho cyawe mbere yo koherezwa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Umuntu ashobora kongera gusuzuma icyemezo cyamfatiwe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yego. Usubizwa n’umuntu utaragize uruhare muri icyo cyemezo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kuki mbona amatangazo yamamaza?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Amatangazo afasha kwishyura gahunda y’ubuntu. Gahunda zishyurwa nta zo zigira."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ni nde ushobora kubona aho ndi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Abantu ubisangiza gusa, mu gihe wahisemo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nabona nte umwanya kuri telefone yanjye?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fungura Ububiko muri porogaramu ukuremo serivisi udakoresha."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Iyi imeli yaturutse kuri LynkOmni koko?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni ntiyigera isaba ijambo ry’ibanga, PIN cyangwa kode byawe mu butumwa."
+   }
   }
  ]
 }

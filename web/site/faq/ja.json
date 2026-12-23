@@ -138,6 +138,70 @@
     "@type": "Answer",
     "text": "始める前に、失ってもよい金額と時間を決め、そこに達したらやめてください。"
    }
+  },
+  {
+   "@type": "Question",
+   "name": "私のお金はどこにありますか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "「追跡」を開いてください。支払いや両替がどの段階まで進んだかがわかります。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "別のシステムから記録を移せますか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "はい。ファイルを送ると、保存する前に直すべき点がレポートに表示されます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "自分の投票内容を誰かに見られますか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "いいえ。選んだ内容は、送信前にご自身の端末でロックされます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "自分に関する決定を人に見直してもらえますか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "はい。その決定に関わっていない人がお答えします。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "なぜ広告が表示されるのですか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "広告は無料プランの費用を支えています。有料プランには広告がありません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "私の居場所は誰に見えますか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "あなたが共有した人だけに、あなたが選んだ時間だけ見えます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "スマートフォンの空き容量を増やすには?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "アプリの「ストレージ」を開き、使わないサービスを削除してください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "このメールは本当に LynkOmni からですか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni がメッセージでパスワード、PIN、コードを尋ねることはありません。"
+   }
   }
  ]
 }

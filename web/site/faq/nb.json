@@ -138,6 +138,70 @@
     "@type": "Answer",
     "text": "Bestem hvor mye penger og tid du har råd til å tape før du begynner, og stopp når du når det."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvor er pengene mine?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Åpne Sporing. Der ser du hvilket trinn betalingen eller vekslingen har nådd."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan jeg ta med opplysningene mine fra et annet system?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Send en fil, og en rapport viser hva som må rettes før noe lagres."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan noen se hva jeg stemte?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nei. Valget ditt låses på din egen enhet før det sendes."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan et menneske se på en avgjørelse om meg igjen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Du får svar fra en som ikke var med på avgjørelsen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvorfor ser jeg annonser?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Annonser hjelper til med å betale gratisplanen. Betalte planer har ingen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvem kan se hvor jeg er?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bare de du deler med, så lenge du velger."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvordan frigjør jeg plass på telefonen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Åpne Lagring i appen og fjern tjenestene du ikke bruker."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Er denne e-posten virkelig fra LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni ber aldri om passord, PIN eller koder i en melding."
+   }
   }
  ]
 }

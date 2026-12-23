@@ -138,6 +138,70 @@
     "@type": "Answer",
     "text": "Bepaal vooraf hoeveel geld en tijd u kunt missen en stop wanneer u dat bereikt."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Waar is mijn geld?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open Volgen. Daar ziet u welke stap uw betaling of wissel heeft bereikt."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan ik mijn gegevens uit een ander systeem meenemen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Stuur een bestand, en een rapport laat zien wat u moet verbeteren voordat er iets wordt bewaard."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan iemand zien wat ik heb gestemd?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nee. Uw keuze wordt op uw eigen apparaat vergrendeld voordat die wordt verzonden."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan een mens opnieuw kijken naar een besluit over mij?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. U krijgt antwoord van iemand die niet bij het besluit betrokken was."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Waarom zie ik advertenties?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Advertenties helpen het gratis abonnement te betalen. Betaalde abonnementen hebben er geen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie kan zien waar ik ben?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Alleen de mensen met wie u deelt, zo lang als u kiest."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hoe maak ik ruimte vrij op mijn telefoon?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open Opslag in de app en verwijder diensten die u niet gebruikt."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Komt deze e-mail echt van LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni vraagt in een bericht nooit om uw wachtwoord, PIN of codes."
+   }
   }
  ]
 }

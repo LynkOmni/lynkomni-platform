@@ -138,6 +138,70 @@
     "@type": "Answer",
     "text": "Decida antes de começar quanto dinheiro e tempo pode perder, e pare quando lá chegar."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Onde está o meu dinheiro?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Abra o Acompanhamento. Mostra em que passo está o seu pagamento ou câmbio."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Posso trazer os meus registos de outro sistema?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sim. Envie um ficheiro e um relatório mostra o que corrigir antes de guardar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Alguém pode ver como votei?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Não. A sua escolha é trancada no seu próprio dispositivo antes de ser enviada."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Uma pessoa pode rever uma decisão sobre mim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sim. Responde-lhe alguém que não participou na decisão."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Porque vejo anúncios?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Os anúncios ajudam a pagar o plano gratuito. Os planos pagos não têm anúncios."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quem pode ver onde estou?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Só as pessoas com quem partilha, durante o tempo que escolher."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Como liberto espaço no telemóvel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Abra Armazenamento na aplicação e remova os serviços que não usa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Este e-mail é mesmo da LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A LynkOmni nunca pede a sua palavra-passe, PIN ou códigos numa mensagem."
+   }
   }
  ]
 }

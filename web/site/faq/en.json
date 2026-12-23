@@ -138,6 +138,70 @@
     "@type": "Answer",
     "text": "Decide how much money and time you can afford to lose before you start, and stop when you reach it."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Where is my money?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open Track. It shows the step your payment or exchange has reached."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I bring my records from another system?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Send a file, and a report shows what to fix before anything is saved."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can anyone see how I voted?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Your choice is locked on your own device before it is sent."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can a person look again at a decision about me?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Someone who took no part in the decision answers you."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why do I see adverts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Adverts help pay for the free plan. Paid plans have none."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who can see where I am?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only the people you share with, for the time you choose."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I free space on my phone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open Storage in the app and remove the services you do not use."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is this email really from LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni never asks for your password, PIN or codes in a message."
+   }
   }
  ]
 }

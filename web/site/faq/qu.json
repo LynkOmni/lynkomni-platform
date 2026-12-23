@@ -138,6 +138,70 @@
     "@type": "Answer",
     "text": "Manaraq qallarispa akllay hayka qullqita, hayka pachatapas chinkachiyta atisqaykita, chayman chayaspataq sayay."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Maypitaq qullqiy kachkan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Qatipayta kichay. Qullqi qusqayki utaq cambiayki mayk'aq patamanña chayasqanta rikuchin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Huk sistemamanta qillqasqaykunata apamuyta atiymanchu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Arí. Archivota apachiy, huk willaytaq rikuchisunki imata allichanaykita manaraq waqaychaspa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Pipas rikunmanchu imaynata akllasqayta?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Manam. Akllasqaykiqa kikiykipa dispositivoykipim llavisqa kachkan manaraq apachisqa kaspa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Huk runa noqamanta kamachisqata musuqmanta qhawanmanchu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Arí. Chay kamachiypi mana kaq runam kutichisunki."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Imaraykum anunciokunata rikuni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Anunciokunaqa mana qullqiyuq planta yanapan. Qullqiyuq plankunapiqa manam kanchu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Pitaq rikunman maypi kasqayta?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Willasqayki runakunallam, akllasqayki pachalla."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Imaynatam telefonoypi sitiota kichasaq?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Aplicacionpi Waqaychanata kichay, mana llamk'achisqayki servicio nisqakunata qichuy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kay correo chiqaptachu LynkOmni nisqamanta?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni manam hayk'aqpas willaypi contraseñaykita, PIN nisqata utaq codigoykikunata mañasunkichu."
+   }
   }
  ]
 }

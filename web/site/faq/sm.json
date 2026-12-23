@@ -138,6 +138,70 @@
     "@type": "Answer",
     "text": "Filifili ae e te leʻi amataina po o le a le tele o le tupe ma le taimi e mafai ona e lusia, ma taofi pe a e oo i ai."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "O fea laʻu tupe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tatala le Siakiina. E faaalia ai le laasaga ua oo i ai lau totogi poʻo lau suiga tupe."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E mafai ona ou aumai aʻu faamaumauga mai se isi faiga?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ioe. Lafo mai se faila, ona faaalia lea e se lipoti mea e faasaʻo ae e te leʻi teuina se mea."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E mafai e se isi ona vaai pe na faapefea ona ou palota?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Leai. E lokaina lau filifiliga i lau lava masini ae e leʻi lafoina."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E mafai e se tagata ona toe vaai i se faaiuga e uiga ia te au?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ioe. E tali atu se tagata e leʻi auai i le faaiuga."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Aisea ou te vaai ai i faasalalauga?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "E fesoasoani faasalalauga e totogi ai le polokalame e leai se totogi. E leai ni faasalalauga i polokalame totogi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "O ai e mafai ona vaai pe o fea ou te i ai?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Na o tagata e te faasoa i ai, mo le taimi e te filifilia."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E faapefea ona ou maua se avanoa i laʻu telefoni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tatala le Teuga i le polokalama ma aveese auaunaga e te le faaaogaina."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E moni lava na sau lenei imeli mai LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "E le fesili lava LynkOmni mo lau upu faalilolilo, PIN poʻo numera i se feau."
+   }
   }
  ]
 }

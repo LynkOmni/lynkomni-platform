@@ -138,6 +138,70 @@
     "@type": "Answer",
     "text": "Legen Sie vorher fest, wie viel Geld und Zeit Sie verlieren können, und hören Sie auf, wenn es erreicht ist."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Wo ist mein Geld?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Öffnen Sie die Verfolgung. Sie zeigt, welchen Schritt Ihre Zahlung oder Ihr Umtausch erreicht hat."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kann ich meine Daten aus einem anderen System mitbringen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Schicken Sie eine Datei, und ein Bericht zeigt vor dem Speichern, was zu korrigieren ist."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kann jemand sehen, wie ich abgestimmt habe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nein. Ihre Wahl wird auf Ihrem eigenen Gerät verschlossen, bevor sie gesendet wird."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kann ein Mensch eine Entscheidung über mich noch einmal prüfen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Es antwortet Ihnen jemand, der an der Entscheidung nicht beteiligt war."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Warum sehe ich Werbung?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Werbung hilft, den kostenlosen Tarif zu bezahlen. Bezahlte Tarife haben keine."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wer kann sehen, wo ich bin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nur die Menschen, mit denen Sie teilen, und nur so lange, wie Sie es wählen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie schaffe ich Platz auf meinem Telefon?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Öffnen Sie in der App den Speicher und entfernen Sie Dienste, die Sie nicht nutzen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ist diese E-Mail wirklich von LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni fragt in einer Nachricht nie nach Passwort, PIN oder Codes."
+   }
   }
  ]
 }

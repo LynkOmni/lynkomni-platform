@@ -138,6 +138,70 @@
     "@type": "Answer",
     "text": "Prije početka odlučite koliko novca i vremena možete izgubiti i stanite kad to dosegnete."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Gdje je moj novac?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Otvorite praćenje. Pokazuje do kojeg je koraka stigla vaša uplata ili zamjena."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mogu li prenijeti svoje zapise iz drugog sustava?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Da. Pošaljite datoteku, a izvješće pokazuje što popraviti prije nego što se išta spremi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Može li itko vidjeti kako glasam?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ne. Vaš se izbor zaključava na vašem uređaju prije slanja."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Može li osoba ponovno pogledati odluku o meni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Da. Odgovara vam netko tko nije sudjelovao u odluci."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Zašto vidim oglase?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oglasi pomažu platiti besplatni plan. Plaćeni planovi ih nemaju."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Tko može vidjeti gdje sam?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Samo osobe s kojima dijelite, onoliko dugo koliko odaberete."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kako osloboditi prostor na telefonu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Otvorite pohranu u aplikaciji i uklonite usluge koje ne koristite."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Je li ova e-poruka stvarno od LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni nikada u poruci ne traži vašu lozinku, PIN ili kodove."
+   }
   }
  ]
 }

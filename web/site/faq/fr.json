@@ -138,6 +138,70 @@
     "@type": "Answer",
     "text": "Décidez avant de commencer combien d’argent et de temps vous pouvez perdre, et arrêtez-vous à cette limite."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Où est mon argent ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ouvrez le suivi. Il montre l’étape atteinte par votre paiement ou votre échange."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Puis-je importer mes données d’un autre système ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui. Envoyez un fichier, et un rapport montre ce qu’il faut corriger avant tout enregistrement."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quelqu’un peut-il voir mon vote ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Non. Votre choix est verrouillé sur votre propre appareil avant l’envoi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Une personne peut-elle revoir une décision me concernant ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui. Quelqu’un qui n’a pas pris part à la décision vous répond."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Pourquoi est-ce que je vois des publicités ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Les publicités aident à financer la formule gratuite. Les formules payantes n’en ont pas."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Qui peut voir où je suis ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Seulement les personnes avec qui vous partagez, pendant la durée que vous choisissez."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Comment libérer de l’espace sur mon téléphone ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ouvrez Stockage dans l’application et retirez les services que vous n’utilisez pas."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cet e-mail vient-il vraiment de LynkOmni ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni ne demande jamais votre mot de passe, votre PIN ou vos codes dans un message."
+   }
   }
  ]
 }

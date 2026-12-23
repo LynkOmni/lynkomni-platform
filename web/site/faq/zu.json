@@ -138,6 +138,70 @@
     "@type": "Answer",
     "text": "Nquma ngaphambi kokuqala ukuthi yimalini nesikhathi esingakanani ongakwazi ukulahlekelwa yikho, ume uma ufika lapho."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Iphi imali yami?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vula Ukulandelela. Kubonisa isinyathelo inkokhelo noma ukushintshana kwakho okufike kuso."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ngingawaletha amarekhodi ami avela kolunye uhlelo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yebo. Thumela ifayela, bese umbiko ubonisa okufanele kulungiswe ngaphambi kokugcina noma yini."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ukhona ongabona ukuthi ngivote kanjani?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cha. Ukukhetha kwakho kuyakhiywa kudivayisi yakho ngaphambi kokuthunyelwa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Umuntu angaphinde asibheke isinqumo esimayelana nami?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yebo. Uphendulwa umuntu ongazange abambe iqhaza kuleso sinqumo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kungani ngibona izikhangiso?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Izikhangiso zisiza ukukhokhela uhlelo lwamahhala. Izinhlelo ezikhokhelwayo azinazo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ubani ongabona ukuthi ngikuphi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Abantu owabelana nabo kuphela, isikhathi osikhethayo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ngisikhulula kanjani isikhala efonini yami?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vula Isitoreji kuhlelo lokusebenza ususe amasevisi ongawasebenzisi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ingabe le imeyili ivela ku-LynkOmni ngempela?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "I-LynkOmni ayilokothi icele iphasiwedi, i-PIN noma amakhodi akho emlayezweni."
+   }
   }
  ]
 }

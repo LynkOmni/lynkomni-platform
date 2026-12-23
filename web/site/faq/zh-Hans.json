@@ -138,6 +138,70 @@
     "@type": "Answer",
     "text": "开始前先决定您能承受损失多少钱和时间，达到后就停下。"
    }
+  },
+  {
+   "@type": "Question",
+   "name": "我的钱在哪里？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "打开“跟踪”，即可看到您的付款或兑换进行到哪一步。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "我可以把记录从其他系统带过来吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以。发送一个文件，保存之前会有一份报告说明需要修正什么。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "有人能看到我投了什么吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "不能。您的选择在发送前就已在您自己的设备上锁定。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "可以由真人重新审视关于我的决定吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以。由没有参与该决定的人答复您。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "我为什么会看到广告？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "广告帮助支付免费套餐的费用。付费套餐没有广告。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "谁能看到我在哪里？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "只有您与之共享的人，并且只在您选择的时间内。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "如何释放手机空间？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "在应用中打开“存储”，移除您不使用的服务。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "这封邮件真的来自 LynkOmni 吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni 绝不会在消息中索要您的密码、PIN 或验证码。"
+   }
   }
  ]
 }

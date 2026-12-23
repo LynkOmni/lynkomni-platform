@@ -138,6 +138,70 @@
     "@type": "Answer",
     "text": "Bago magsimula, magpasya kung gaano karaming pera at oras ang kaya mong mawala, at tumigil kapag naabot mo ito."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Nasaan ang pera ko?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buksan ang Pagsubaybay. Ipinapakita nito kung anong hakbang na ang bayad o palitan mo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Madadala ko ba ang mga rekord ko mula sa ibang sistema?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oo. Magpadala ng file, at ipapakita ng ulat kung ano ang aayusin bago may ma-save."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "May makakakita ba kung paano ako bumoto?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Wala. Ikinakandado ang pinili mo sa sarili mong device bago ito ipadala."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Maaari bang muling tingnan ng isang tao ang desisyon tungkol sa akin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oo. Sasagutin ka ng taong walang bahagi sa desisyon."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bakit ako nakakakita ng mga ad?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tumutulong ang mga ad na bayaran ang libreng plan. Walang ad sa mga bayad na plan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Sino ang makakakita kung nasaan ako?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ang mga taong binabahaginan mo lang, sa tagal na pinili mo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano ako maglilibre ng espasyo sa telepono?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buksan ang Storage sa app at alisin ang mga serbisyong hindi mo ginagamit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Galing ba talaga sa LynkOmni ang email na ito?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hindi kailanman hinihingi ng LynkOmni ang password, PIN o mga code mo sa mensahe."
+   }
   }
  ]
 }

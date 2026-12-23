@@ -138,6 +138,70 @@
     "@type": "Answer",
     "text": "開始前先決定您能承受損失多少錢和時間，達到後就停下。"
    }
+  },
+  {
+   "@type": "Question",
+   "name": "我的錢在哪裡？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "開啟「追蹤」，即可看到您的付款或兌換進行到哪一步。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "我可以把紀錄從其他系統帶過來嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以。傳送一個檔案，儲存之前會有一份報告說明需要修正什麼。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "有人能看到我投了什麼嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "不能。您的選擇在送出前就已在您自己的裝置上鎖定。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "可以由真人重新檢視關於我的決定嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以。由沒有參與該決定的人回覆您。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "我為什麼會看到廣告？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "廣告協助支付免費方案的費用。付費方案沒有廣告。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "誰能看到我在哪裡？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "只有您與之分享的人，並且只在您選擇的時間內。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "如何釋放手機空間？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "在應用程式中開啟「儲存空間」，移除您不使用的服務。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "這封郵件真的來自 LynkOmni 嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni 絕不會在訊息中索取您的密碼、PIN 或驗證碼。"
+   }
   }
  ]
 }

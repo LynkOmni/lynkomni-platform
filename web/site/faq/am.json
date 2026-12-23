@@ -138,6 +138,70 @@
     "@type": "Answer",
     "text": "ከመጀመርዎ በፊት ምን ያህል ገንዘብና ጊዜ ማጣት እንደሚችሉ ይወስኑ፣ እዚያ ሲደርሱም ያቁሙ።"
    }
+  },
+  {
+   "@type": "Question",
+   "name": "ገንዘቤ የት ነው?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "መከታተያን ይክፈቱ። ክፍያዎ ወይም ምንዛሪዎ የደረሰበትን ደረጃ ያሳያል።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "መዝገቦቼን ከሌላ ሥርዓት ማምጣት እችላለሁ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "አዎ። ፋይል ይላኩ፣ ምንም ከመቀመጡ በፊት ምን መስተካከል እንዳለበት ሪፖርት ያሳያል።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "እንዴት እንደመረጥኩ ማየት የሚችል አለ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "የለም። ምርጫዎ ከመላኩ በፊት በራስዎ መሣሪያ ላይ ይቆለፋል።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ስለ እኔ የተሰጠን ውሳኔ ሰው እንደገና ማየት ይችላል?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "አዎ። በውሳኔው ያልተሳተፈ ሰው ይመልስልዎታል።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ማስታወቂያ የማየው ለምንድን ነው?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ማስታወቂያዎች ነፃውን ዕቅድ ለመሸፈን ይረዳሉ። የሚከፈልባቸው ዕቅዶች ማስታወቂያ የላቸውም።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "የት እንዳለሁ ማን ማየት ይችላል?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "የሚያጋሯቸው ሰዎች ብቻ፣ እርስዎ በመረጡት ጊዜ ያህል።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "በስልኬ ላይ ቦታ እንዴት ላስለቅቅ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "በመተግበሪያው ውስጥ ማከማቻን ይክፈቱና የማይጠቀሙባቸውን አገልግሎቶች ያስወግዱ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ይህ ኢሜይል በእርግጥ ከLynkOmni ነው?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni በመልእክት የይለፍ ቃልዎን፣ PIN ወይም ኮዶችን በፍጹም አይጠይቅም።"
+   }
   }
  ]
 }

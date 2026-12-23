@@ -138,6 +138,70 @@
     "@type": "Answer",
     "text": "Decida antes de empezar cuánto dinero y tiempo puede permitirse perder, y pare al llegar a ese límite."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Dónde está mi dinero?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Abra Seguimiento. Muestra en qué paso está su pago o su cambio."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Puedo traer mis registros de otro sistema?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sí. Envíe un archivo y un informe muestra qué corregir antes de guardar nada."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Puede alguien ver qué he votado?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Su elección se cierra con llave en su propio dispositivo antes de enviarse."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Puede una persona volver a mirar una decisión sobre mí?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sí. Le responde alguien que no participó en la decisión."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Por qué veo anuncios?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Los anuncios ayudan a pagar el plan gratuito. Los planes de pago no tienen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Quién puede ver dónde estoy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Solo las personas con quienes comparte, durante el tiempo que usted elija."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo libero espacio en mi teléfono?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Abra Almacenamiento en la aplicación y quite los servicios que no usa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Este correo es realmente de LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni nunca pide su contraseña, PIN o códigos en un mensaje."
+   }
   }
  ]
 }

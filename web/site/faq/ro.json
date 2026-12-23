@@ -138,6 +138,70 @@
     "@type": "Answer",
     "text": "Hotărâți înainte de a începe câți bani și cât timp vă permiteți să pierdeți și opriți-vă când ajungeți acolo."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Unde sunt banii mei?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Deschideți Urmărirea. Arată la ce pas a ajuns plata sau schimbul dumneavoastră."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Îmi pot aduce datele din alt sistem?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Da. Trimiteți un fișier, iar un raport arată ce trebuie corectat înainte de salvare."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Poate vedea cineva cum am votat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nu. Alegerea dumneavoastră este încuiată pe propriul dispozitiv înainte de a fi trimisă."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Poate un om să reanalizeze o decizie despre mine?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Da. Vă răspunde cineva care nu a luat parte la decizie."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "De ce văd reclame?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Reclamele ajută la plata planului gratuit. Planurile plătite nu au reclame."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cine poate vedea unde sunt?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Numai persoanele cu care partajați, pe durata pe care o alegeți."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum eliberez spațiu pe telefon?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Deschideți Stocare în aplicație și eliminați serviciile pe care nu le folosiți."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Acest e-mail este într-adevăr de la LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni nu cere niciodată parola, PIN-ul sau codurile într-un mesaj."
+   }
   }
  ]
 }

@@ -138,6 +138,70 @@
     "@type": "Answer",
     "text": "Kezdés előtt döntse el, mennyi pénzt és időt engedhet meg magának elveszíteni, és álljon meg, ha eléri."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Hol a pénzem?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nyissa meg a követést. Megmutatja, hol tart a fizetése vagy a váltása."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Áthozhatom az adataimat egy másik rendszerből?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Igen. Küldjön egy fájlt, és egy jelentés mentés előtt megmutatja, mit kell javítani."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Láthatja valaki, hogyan szavaztam?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nem. A választását a saját eszköze lezárja, mielőtt elküldi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Átnézheti újra egy ember a rólam hozott döntést?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Igen. Olyan valaki válaszol, aki nem vett részt a döntésben."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Miért látok hirdetéseket?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A hirdetések segítenek fizetni az ingyenes csomagot. A fizetős csomagokban nincsenek."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ki láthatja, hol vagyok?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Csak azok, akikkel megosztja, és csak annyi ideig, ameddig Ön választja."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hogyan szabadítsak fel helyet a telefonomon?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nyissa meg a Tárhelyet az alkalmazásban, és távolítsa el a nem használt szolgáltatásokat."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Tényleg a LynkOmni küldte ezt az e-mailt?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A LynkOmni soha nem kéri üzenetben a jelszavát, PIN-jét vagy kódjait."
+   }
   }
  ]
 }

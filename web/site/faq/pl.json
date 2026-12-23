@@ -138,6 +138,70 @@
     "@type": "Answer",
     "text": "Zanim zaczniesz, ustal, ile pieniędzy i czasu możesz stracić, i przestań, gdy to osiągniesz."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Gdzie są moje pieniądze?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Otwórz Śledzenie. Pokazuje, na jakim etapie jest twoja płatność lub wymiana."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy mogę przenieść swoje dane z innego systemu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tak. Wyślij plik, a raport pokaże, co poprawić, zanim cokolwiek zostanie zapisane."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy ktoś może zobaczyć, jak głosuję?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nie. Twój wybór jest zamykany na twoim urządzeniu przed wysłaniem."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy człowiek może ponownie rozpatrzyć decyzję w mojej sprawie?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tak. Odpowie ktoś, kto nie brał udziału w tej decyzji."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Dlaczego widzę reklamy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Reklamy pomagają opłacić darmowy plan. Płatne plany ich nie mają."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kto może zobaczyć, gdzie jestem?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tylko osoby, którym to udostępniasz, i tylko przez wybrany czas."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak zwolnić miejsce w telefonie?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Otwórz Pamięć w aplikacji i usuń usługi, których nie używasz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy ten e-mail naprawdę jest od LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni nigdy nie prosi w wiadomości o hasło, PIN ani kody."
+   }
   }
  ]
 }
