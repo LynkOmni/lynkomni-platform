@@ -921,7 +921,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "core/plan_finder.py find (ts/src/planfinder.ts planFinder; services/site_automations.py on LynkFlow)"
   },
   {
    "id": "sales-questions",
@@ -937,7 +938,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/site_automations.py answer (on LynkFlow; catalog/site.v1.json sales)"
   },
   {
    "id": "newsletter-double-opt-in",
