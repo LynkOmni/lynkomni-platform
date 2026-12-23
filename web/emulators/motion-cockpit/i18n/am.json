@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "በአየር ላይ የቆየበት ጊዜ፦ {n}",
   "cpt_ask": "ሥራ አስኪያጅ እዚህ ገብቶ ምክንያቱን መስጠት አለበት።",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "ነዳጁ ያን ያህል አይቆይም።",
   "cpt_none": "ገና ምንም የለም",
   "cpt_off": "ከማቆሚያው ይወጣል",
+  "cpt_offline": "ግንኙነት የለም። ሌሎቹ ይህ በረራ መነሳቱን ገና አያውቁም።",
   "cpt_on": "ወደ ማቆሚያው ተመልሷል",
   "cpt_only": "ይህን መዝገብ የሚያረጋግጠው አብራሪው ብቻ ነው።",
   "cpt_order": "እያንዳንዱ ደረጃ ከቀዳሚው በኋላ መሆን አለበት።",

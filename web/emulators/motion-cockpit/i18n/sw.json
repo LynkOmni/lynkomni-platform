@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "Muda angani: {n}",
   "cpt_ask": "Meneja lazima aingie hapa na kutoa sababu.",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "Mafuta hayatoshi muda mrefu hivyo.",
   "cpt_none": "Bado hakuna kitu",
   "cpt_off": "Inaondoka kwenye maegesho",
+  "cpt_offline": "Hakuna muunganisho. Wengine bado hawajui kwamba safari hii imeondoka.",
   "cpt_on": "Imerudi kwenye maegesho",
   "cpt_only": "Ni rubani tu anayethibitisha kumbukumbu hii.",
   "cpt_order": "Kila hatua lazima ije baada ya iliyotangulia.",

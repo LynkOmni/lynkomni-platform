@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "Tid i lufta: {n}",
   "cpt_ask": "En leder må logge inn her og oppgi grunnen.",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "Drivstoffet varer ikke så lenge.",
   "cpt_none": "Ingenting ennå",
   "cpt_off": "Forlater oppstillingsplassen",
+  "cpt_offline": "Ingen tilkobling. De andre vet ikke ennå at flygingen har startet.",
   "cpt_on": "Tilbake på oppstillingsplassen",
   "cpt_only": "Bare piloten bekrefter denne loggen.",
   "cpt_order": "Hvert trinn må komme etter det forrige.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "Wayrapi pacha: {n}",
   "cpt_ask": "Kamachiqmi kaypi yaykuspa imarayku nisqanta willanan.",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "Gasolina mana chaykamaqa aypanchu.",
   "cpt_none": "Manaraq imapas",
   "cpt_off": "Sayanan sitiomanta lluqsin",
+  "cpt_offline": "Mana tinkiy kanchu. Hukkunaqa manaraqmi yachankuchu kay phaway lluqsisqanta.",
   "cpt_on": "Sayanan sitioman kutimurqun",
   "cpt_only": "Pilotolla kay qillqata chiqaqchan.",
   "cpt_order": "Sapa ruway ñawpaqninmanta qhipata kanan.",

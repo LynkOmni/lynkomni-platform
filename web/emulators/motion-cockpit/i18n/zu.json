@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "Isikhathi emoyeni: {n}",
   "cpt_ask": "Umphathi kumele angene lapha anikeze isizathu.",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "Uphethiloli awuhlali isikhathi eside kangako.",
   "cpt_none": "Akukho okwamanje",
   "cpt_off": "Iyasuka lapho imi khona",
+  "cpt_offline": "Akukho ukuxhumana. Abanye abakazi ukuthi lolu ndizo seluhambile.",
   "cpt_on": "Ibuyele lapho imi khona",
   "cpt_only": "Umshayeli kuphela oqinisekisa le ncwadi.",
   "cpt_order": "Isinyathelo ngasinye kumele size ngemva kwesangaphambili.",

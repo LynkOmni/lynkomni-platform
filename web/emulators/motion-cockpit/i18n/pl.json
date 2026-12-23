@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "Czas w powietrzu: {n}",
   "cpt_ask": "Kierownik musi się tu zalogować i podać powód.",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "Paliwa nie wystarczy na tak długo.",
   "cpt_none": "Na razie nic",
   "cpt_off": "Opuszcza stanowisko",
+  "cpt_offline": "Brak połączenia. Inni jeszcze nie wiedzą, że ten lot się zaczął.",
   "cpt_on": "Z powrotem na stanowisku",
   "cpt_only": "Tylko pilot potwierdza ten dziennik.",
   "cpt_order": "Każdy etap musi być po poprzednim.",

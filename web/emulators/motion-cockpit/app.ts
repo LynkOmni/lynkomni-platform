@@ -105,6 +105,8 @@ const NUMBERS = ' inputmode="numeric"';
 const blockWord = (b: AvBlock): string => t(b === "grounding_defect" ? "cpt_b_grounded" : b === "inspection_due" ? "cpt_b_inspection" : b === "certificate_expired" ? "cpt_b_expired" : b === "certificate_missing" ? "cpt_b_missing" : "cpt_b_duty");
 const stepWord = (s: Step): string => t(s === "off_stand" ? "cpt_off" : s === "take_off" ? "cpt_up" : s === "landing" ? "cpt_down" : "cpt_on");
 const flies = (): boolean => me() === E.flight(FL)!.pilot || boss();
+/** Take-off was pressed with no connection and has not reached the cloud: nobody on the ground watches this flight yet, and the screen says so. */
+const untold = (): boolean => !S.online && LOG.events.some((e) => e.type === "TripStarted" && (e.payload as { trip_id?: string }).trip_id === FL && e.sync !== "accepted");
 /** The steps with their times; the next one is one large press. */
 function stepsCard(): string {
   const f = E.flight(FL)!, blocks = f.state === "planned" ? E.before(FL) : [], next = STEPS.find((s) => LOGGED[s] === undefined), grounded = blocks.includes("grounding_defect"), held = next === "take_off" && blocks.length > 0 && !boss();
@@ -118,7 +120,7 @@ function flightView(): string {
   if (f.state === "landed" && LOGGED.on_stand !== undefined) return `${head}${logCard()}`;
   const blocks = f.state === "planned" ? E.before(FL) : [];
   const checks = f.state === "planned" ? card("bT", t("cpt_before"), `${blocks.map((b) => noticeHtml(t, { level: "warning", text: blockWord(b) })).join("") || `<p>${esc(t("cpt_b_none"))}</p>`}${blocks.length && !blocks.includes("grounding_defect") && !boss() ? `<p>${esc(t("cpt_ask"))}</p>` : ""}`) : "";
-  const facts = f.state === "landed" ? "" : card("tT", state, `${late ? noticeHtml(t, { level: "warning", text: t("cpt_late"), how: t("cpt_late_how") }) : ""}${a && a.at > then() && !late ? `<p>${esc(t("cpt_eta", { time: clock(a.at) }))}</p>${a.source === "own_flights" ? `<p class="sub">${esc(t("cpt_eta_from", { n: num(a.flights) }))}</p>` : ""}` : ""}<p>${esc(t("cpt_land_by", { time: clock(f.deadline) }))}</p><p>${esc(t("cpt_fuel", { time: clock(out) }))}</p><p>${esc(t("cpt_souls", { n: num(f.souls) }))}</p>`);
+  const facts = f.state === "landed" ? "" : card("tT", state, `${late ? noticeHtml(t, { level: "warning", text: t(untold() ? "cpt_offline" : "cpt_late"), how: t("cpt_late_how") }) : untold() ? noticeHtml(t, { level: "warning", text: t("cpt_offline") }) : ""}${a && a.at > then() && !late ? `<p>${esc(t("cpt_eta", { time: clock(a.at) }))}</p>${a.source === "own_flights" ? `<p class="sub">${esc(t("cpt_eta_from", { n: num(a.flights) }))}</p>` : ""}` : ""}<p>${esc(t("cpt_land_by", { time: clock(f.deadline) }))}</p><p>${esc(t("cpt_fuel", { time: clock(out) }))}</p><p>${esc(t("cpt_souls", { n: num(f.souls) }))}</p>`);
   const more = f.state === "airborne" && flies() ? card("mT", t("cpt_more"), `${err("minutes", t("cpt_whole"))}<div class="pair">${field("minutes", t("cpt_minutes"), F.minutes, "30", NUMBERS)}${field("why", t("cpt_reason"), F.why, t("cpt_why_hint"))}</div>${err("why", t("cpt_why_hint"))}<div class="acts"><button class="secondary" data-act="extend">${esc(t("cpt_more"))}</button></div>`) : "";
   return `${head}${late ? facts : ""}<div class="flow">${stepsCard()}${checks}${late ? "" : facts}${more}</div>`;
 }

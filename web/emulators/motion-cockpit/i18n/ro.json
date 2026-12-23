@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "Timp în aer: {n}",
   "cpt_ask": "Un manager trebuie să intre aici și să dea motivul.",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "Combustibilul nu ține atât.",
   "cpt_none": "Încă nimic",
   "cpt_off": "Părăsește parcarea",
+  "cpt_offline": "Fără conexiune. Ceilalți nu știu încă faptul că acest zbor a plecat.",
   "cpt_on": "Înapoi în parcare",
   "cpt_only": "Numai pilotul confirmă acest jurnal.",
   "cpt_order": "Fiecare etapă trebuie să vină după cea dinainte.",

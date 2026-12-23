@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "Igihe mu kirere: {n}",
   "cpt_ask": "Umuyobozi agomba kwinjira hano agatanga impamvu.",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "Lisansi ntimara icyo gihe cyose.",
   "cpt_none": "Nta kirabaho",
   "cpt_off": "Iva aho ihagarara",
+  "cpt_offline": "Nta murongo uhari. Abandi ntibaramenya ko uru rugendo rwatangiye.",
   "cpt_on": "Yagarutse aho ihagarara",
   "cpt_only": "Umupilote wenyine ni we wemeza iki gitabo.",
   "cpt_order": "Buri ntambwe igomba kuza nyuma y'iyayibanjirije.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "Time in the air: {n}",
   "cpt_ask": "A manager must sign in here and give the reason.",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "The fuel does not last that long.",
   "cpt_none": "Nothing yet",
   "cpt_off": "Leaves the stand",
+  "cpt_offline": "No connection. The others do not know yet that this flight has left.",
   "cpt_on": "Back on the stand",
   "cpt_only": "Only the pilot confirms this log.",
   "cpt_order": "Each step must come after the one before it.",

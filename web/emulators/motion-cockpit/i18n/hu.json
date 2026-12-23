@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "Idő a levegőben: {n}",
   "cpt_ask": "Egy vezetőnek be kell jelentkeznie itt, és meg kell adnia az okot.",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "Az üzemanyag nem tart ki addig.",
   "cpt_none": "Még semmi",
   "cpt_off": "Elhagyja az állóhelyet",
+  "cpt_offline": "Nincs kapcsolat. A többiek még nem tudják, hogy ez a repülés elindult.",
   "cpt_on": "Újra az állóhelyen",
   "cpt_only": "Ezt a naplót csak a pilóta erősíti meg.",
   "cpt_order": "Minden lépésnek az előző után kell jönnie.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "Vrijeme u zraku: {n}",
   "cpt_ask": "Voditelj se mora prijaviti ovdje i navesti razlog.",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "Goriva nema za toliko dugo.",
   "cpt_none": "Još ništa",
   "cpt_off": "Napušta stajanku",
+  "cpt_offline": "Nema veze. Ostali još ne znaju da je ovaj let počeo.",
   "cpt_on": "Opet na stajanci",
   "cpt_only": "Samo pilot potvrđuje ovaj dnevnik.",
   "cpt_order": "Svaki korak mora doći nakon prethodnog.",

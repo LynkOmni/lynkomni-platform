@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "空中時間：{n}",
   "cpt_ask": "經理必須在此登入並說明原因。",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "燃油撐不了那麼久。",
   "cpt_none": "暫時沒有",
   "cpt_off": "離開停機位",
+  "cpt_offline": "沒有網路連線。其他人還不知道這次飛行已經開始。",
   "cpt_on": "回到停機位",
   "cpt_only": "只有飛行員能確認這份記錄。",
   "cpt_order": "每一步都必須在前一步之後。",

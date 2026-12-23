@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "Oras sa himpapawid: {n}",
   "cpt_ask": "Dapat mag-sign in dito ang isang manager at ibigay ang dahilan.",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "Hindi tatagal nang ganoon ang gasolina.",
   "cpt_none": "Wala pa",
   "cpt_off": "Umaalis sa paradahan",
+  "cpt_offline": "Walang koneksyon. Hindi pa alam ng iba na umalis na ang lipad na ito.",
   "cpt_on": "Bumalik sa paradahan",
   "cpt_only": "Ang piloto lamang ang nagkukumpirma ng talaang ito.",
   "cpt_order": "Dapat kasunod ng nauna ang bawat hakbang.",

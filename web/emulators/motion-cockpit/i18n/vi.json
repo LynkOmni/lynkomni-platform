@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "Thời gian trên không: {n}",
   "cpt_ask": "Một quản lý phải đăng nhập tại đây và nêu lý do.",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "Nhiên liệu không đủ lâu như vậy.",
   "cpt_none": "Chưa có gì",
   "cpt_off": "Rời chỗ đỗ",
+  "cpt_offline": "Không có kết nối. Những người khác chưa biết chuyến bay này đã đi.",
   "cpt_on": "Trở lại chỗ đỗ",
   "cpt_only": "Chỉ phi công xác nhận nhật ký này.",
   "cpt_order": "Mỗi bước phải sau bước trước đó.",

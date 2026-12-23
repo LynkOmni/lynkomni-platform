@@ -22,6 +22,7 @@
  "cpt_b_duty": "This goes over your organisation's flying or rest time.",
  "cpt_ask": "A manager must sign in here and give the reason.",
  "cpt_late": "This flight is past its time. The people on the ground are told.",
+ "cpt_offline": "No connection. The others do not know yet that this flight has left.",
  "cpt_late_how": "Tell them by radio that all is well.",
  "cpt_eta_from": "Worked out from the last {n} flights on this route.",
  "cpt_land_by": "Must land by {time}",

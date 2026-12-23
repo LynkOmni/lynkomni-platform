@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "Tid i luften: {n}",
   "cpt_ask": "En chef måste logga in här och ange skälet.",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "Bränslet räcker inte så länge.",
   "cpt_none": "Inget ännu",
   "cpt_off": "Lämnar platsen",
+  "cpt_offline": "Ingen anslutning. De andra vet inte än att flygningen har startat.",
   "cpt_on": "Tillbaka på platsen",
   "cpt_only": "Bara piloten bekräftar den här dagboken.",
   "cpt_order": "Varje steg måste komma efter det förra.",

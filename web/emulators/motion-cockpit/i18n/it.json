@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "Tempo in volo: {n}",
   "cpt_ask": "Un responsabile deve accedere qui e dare il motivo.",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "Il carburante non dura così a lungo.",
   "cpt_none": "Ancora nulla",
   "cpt_off": "Lascia il parcheggio",
+  "cpt_offline": "Nessuna connessione. Gli altri non sanno ancora che questo volo è partito.",
   "cpt_on": "Di nuovo al parcheggio",
   "cpt_only": "Solo il pilota conferma questo registro.",
   "cpt_order": "Ogni passo deve venire dopo il precedente.",

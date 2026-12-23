@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "זמן באוויר: {n}",
   "cpt_ask": "מנהל צריך להיכנס כאן ולתת את הסיבה.",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "הדלק לא מספיק לכל כך הרבה זמן.",
   "cpt_none": "עדיין כלום",
   "cpt_off": "עוזב את העמדה",
+  "cpt_offline": "אין חיבור. האחרים עדיין לא יודעים שהטיסה הזאת יצאה.",
   "cpt_on": "חזר לעמדה",
   "cpt_only": "רק הטייס מאשר את היומן הזה.",
   "cpt_order": "כל שלב חייב לבוא אחרי הקודם.",

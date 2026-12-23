@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "空中时间：{n}",
   "cpt_ask": "经理必须在此登录并说明原因。",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "燃油撑不了那么久。",
   "cpt_none": "暂时没有",
   "cpt_off": "离开停机位",
+  "cpt_offline": "没有网络连接。其他人还不知道这次飞行已经开始。",
   "cpt_on": "回到停机位",
   "cpt_only": "只有飞行员能确认这份记录。",
   "cpt_order": "每一步都必须在前一步之后。",

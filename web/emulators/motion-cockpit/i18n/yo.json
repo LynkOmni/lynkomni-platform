@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "Àkókò nínú òfuurufú: {n}",
   "cpt_ask": "Olùdarí gbọ́dọ̀ wọlé síbí kí ó sì sọ ìdí rẹ̀.",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "Epo kò lè pẹ́ tó bẹ́ẹ̀.",
   "cpt_none": "Kò sí nǹkan síbẹ̀",
   "cpt_off": "Ó ń kúrò ní ibùdókọ̀",
+  "cpt_offline": "Kò sí ìsopọ̀. Àwọn yòókù kò tíì mọ̀ pé ìrìn yìí ti lọ.",
   "cpt_on": "Ó ti padà sí ibùdókọ̀",
   "cpt_only": "Awakọ̀ nìkan ló ń jẹ́rìí sí àkọsílẹ̀ yìí.",
   "cpt_order": "Ìgbésẹ̀ kọ̀ọ̀kan gbọ́dọ̀ wá lẹ́yìn èyí tó ṣáájú.",

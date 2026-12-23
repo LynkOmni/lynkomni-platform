@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "공중 시간: {n}",
   "cpt_ask": "관리자가 여기서 로그인하고 이유를 적어야 합니다.",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "연료가 그렇게 오래가지 않습니다.",
   "cpt_none": "아직 없음",
   "cpt_off": "주기장을 떠남",
+  "cpt_offline": "연결되어 있지 않습니다. 다른 사람들은 이 비행이 시작된 것을 아직 모릅니다.",
   "cpt_on": "주기장으로 돌아옴",
   "cpt_only": "이 기록은 조종사만 확인합니다.",
   "cpt_order": "각 단계는 앞 단계보다 뒤여야 합니다.",

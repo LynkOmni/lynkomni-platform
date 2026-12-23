@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "Taimi i le ea: {n}",
   "cpt_ask": "E tatau i se pule ona saini mai iinei ma tuu mai le mafuaaga.",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "E lē umi faapea le suauʻu.",
   "cpt_none": "E leai se mea",
   "cpt_off": "Tuua le nofoaga",
+  "cpt_offline": "E leai se fesootaiga. E lei iloa e isi ua alu lenei malaga.",
   "cpt_on": "Toe foʻi i le nofoaga",
   "cpt_only": "Naʻo le pailate e faamaonia lenei api.",
   "cpt_order": "E tatau ona sosoʻo laasaga taʻitasi ma le laasaga muamua.",

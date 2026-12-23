@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "Tijd in de lucht: {n}",
   "cpt_ask": "Een manager moet hier inloggen en de reden geven.",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "De brandstof gaat niet zo lang mee.",
   "cpt_none": "Nog niets",
   "cpt_off": "Verlaat de standplaats",
+  "cpt_offline": "Geen verbinding. De anderen weten nog niet dat deze vlucht vertrokken is.",
   "cpt_on": "Terug op de standplaats",
   "cpt_only": "Alleen de piloot bevestigt dit logboek.",
   "cpt_order": "Elke stap moet na de vorige komen.",

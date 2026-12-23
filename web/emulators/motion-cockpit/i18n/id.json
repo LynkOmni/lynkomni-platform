@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "Waktu di udara: {n}",
   "cpt_ask": "Seorang manajer harus masuk di sini dan memberikan alasannya.",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "Bahan bakar tidak cukup selama itu.",
   "cpt_none": "Belum ada",
   "cpt_off": "Meninggalkan tempat parkir",
+  "cpt_offline": "Tidak ada koneksi. Yang lain belum tahu bahwa penerbangan ini sudah berangkat.",
   "cpt_on": "Kembali di tempat parkir",
   "cpt_only": "Hanya pilot yang mengonfirmasi catatan ini.",
   "cpt_order": "Setiap langkah harus setelah langkah sebelumnya.",

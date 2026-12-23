@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "空中の時間: {n}",
   "cpt_ask": "管理者がここでサインインし、理由を書いてください。",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "燃料がそこまでもちません。",
   "cpt_none": "まだ何もありません",
   "cpt_off": "駐機場を出る",
+  "cpt_offline": "接続がありません。この飛行が始まったことを、ほかの人はまだ知りません。",
   "cpt_on": "駐機場に戻る",
   "cpt_only": "この記録を確認できるのは操縦士だけです。",
   "cpt_order": "各手順は前の手順より後にしてください。",

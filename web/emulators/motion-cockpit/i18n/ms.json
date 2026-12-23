@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "Masa di udara: {n}",
   "cpt_ask": "Seorang pengurus mesti log masuk di sini dan memberi sebabnya.",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "Bahan api tidak cukup selama itu.",
   "cpt_none": "Belum ada",
   "cpt_off": "Meninggalkan tempat letak",
+  "cpt_offline": "Tiada sambungan. Yang lain belum tahu bahawa penerbangan ini sudah berlepas.",
   "cpt_on": "Kembali di tempat letak",
   "cpt_only": "Hanya juruterbang mengesahkan log ini.",
   "cpt_order": "Setiap langkah mesti selepas langkah sebelumnya.",

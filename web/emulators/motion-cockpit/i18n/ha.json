@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "Lokaci a sama: {n}",
   "cpt_ask": "Dole manaja ya shiga nan ya ba da dalili.",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "Man ba zai kai haka ba.",
   "cpt_none": "Babu komai tukuna",
   "cpt_off": "Yana barin wurin tsayawa",
+  "cpt_offline": "Babu haɗi. Sauran ba su san cewa wannan tashi ya fara ba tukuna.",
   "cpt_on": "Ya koma wurin tsayawa",
   "cpt_only": "Matuƙi ne kaɗai yake tabbatar da wannan littafi.",
   "cpt_order": "Kowane mataki dole ya zo bayan na gabansa.",

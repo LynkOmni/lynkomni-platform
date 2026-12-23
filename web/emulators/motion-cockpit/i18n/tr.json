@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "Havadaki süre: {n}",
   "cpt_ask": "Bir yönetici burada oturum açıp nedenini yazmalı.",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "Yakıt o kadar uzun yetmez.",
   "cpt_none": "Henüz bir şey yok",
   "cpt_off": "Park yerinden ayrılıyor",
+  "cpt_offline": "Bağlantı yok. Diğerleri bu uçuşun kalktığını henüz bilmiyor.",
   "cpt_on": "Yeniden park yerinde",
   "cpt_only": "Bu kaydı yalnızca pilot onaylar.",
   "cpt_order": "Her adım bir öncekinden sonra gelmeli.",

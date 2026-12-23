@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "7523665b9dd084b5adbca35267dca9463b8acd6efafd0cd76147fbebf460e588",
+ "source_sha256": "fd335546ac5704e06cf8ce0879bece00ed30bd385945f3eabbd2bfdfa316032d",
  "texts": {
   "cpt_air": "Zeit in der Luft: {n}",
   "cpt_ask": "Eine Leitungsperson muss sich hier anmelden und den Grund angeben.",
@@ -51,6 +51,7 @@
   "cpt_no_fuel": "So lange reicht der Kraftstoff nicht.",
   "cpt_none": "Noch nichts",
   "cpt_off": "Verlässt die Parkposition",
+  "cpt_offline": "Keine Verbindung. Die anderen wissen noch nicht, dass dieser Flug gestartet ist.",
   "cpt_on": "Zurück auf der Parkposition",
   "cpt_only": "Nur der Pilot bestätigt diesen Eintrag.",
   "cpt_order": "Jeder Schritt muss nach dem vorigen kommen.",
