@@ -1,0 +1,92 @@
+"""Writes ts/src/market.generated.ts and contract/vectors/market.v1.json from catalog/market.v1.json and core/market.py, so the
+TypeScript port (ts/src/market.ts) and the Python rules stay the same. `--check` fails when either file is out of date."""
+import itertools
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from core import market as M      # noqa: E402
+
+NOW = 1_800_000_000
+
+
+def L(i, shop, name, text, category, price, currency="KES", **k):
+    return {"id": f"LOLST-{i}", "shop": shop, "name": name, "text": text, "category": category, "price": price, "currency": currency, "live": True, "in_stock": True, "listed": NOW - i * 3600, **k}
+
+
+GOODS = [
+    L(1, "Mama's Kitchen", "Grilled chicken", "With chips and salad", "restaurants", 85000, stars_sum=46, reviews=10, metres=900),
+    L(2, "Corner Shop", "Rice 5 kg", "Long grain rice", "pantry", 90000, unit={"qty_milli": 5000, "per": "kg"}, stars_sum=20, reviews=4, metres=400),
+    L(3, "Big Store", "Rice 2 kg", "Basmati rice", "pantry", 42000, unit={"qty_milli": 2000, "per": "kg"}, stars_sum=45, reviews=9, metres=5200),
+    L(4, "Sound House", "Crème de la crème headphones", "Used once", "electronics", 250000, condition="used", ways=["pickup"]),
+    L(5, "Sound House", "Headphones", "New, with a case", "electronics", 1999, "USD", condition="new", stars_sum=9, reviews=5),
+    L(6, "Studio Nine", "Guitar lessons for beginners", "One hour", "lessons", 150000, ways=["at_customer", "online"]),
+    L(7, "Paper & Co", "Recipe book", "200 recipes with rice", "ebooks_and_guides", 60000),
+    L(8, "ร้านขนม", "ไอศกรีมมะพร้าว", "หวานเย็น", "bakery_and_sweets", 4500, "THB"),
+    L(9, "Corner Shop", "Rice cooker", "1.8 litres", "home_and_garden", 350000, in_stock=False),
+    L(10, "Old Shop", "Rice, closed listing", "", "pantry", 100, live=False),
+    L(11, "Cellar", "Red wine", "", "alcohol", 100000),
+    L(12, "Кафе Мир", "Борщ с чёрным хлебом", "Горячий суп", "restaurants", 45000, "UAH"),
+]
+LABELS = {"pantry": "Pantry", "electronics": "Electronics", "restaurants": "Restaurants"}
+FINDS = [("", {}, "best"), ("rice", {}, "best"), ("RICE basmati", {}, "best"), ("ric", {}, "price_low"), ("creme", {}, "best"), ("headphones", {}, "best"), ("ไอศกรีม", {}, "best"),
+         ("มะพร้าว", {}, "best"), ("черным", {}, "best"), ("pantry", {}, "best"), ("corner rice", {}, "best"), ("nothing like it", {}, "best"), ("!!!", {}, "best"),
+         ("", {"group": "goods"}, "price_high"), ("", {"category": "pantry"}, "nearest"), ("", {"way": "online"}, "newest"), ("", {"way": "delivery", "in_stock": True}, "rating"),
+         ("", {"currency": "KES", "price_from": 50000, "price_to": 100000}, "price_low"), ("headphones", {"currency": "USD", "price_to": 2500}, "best"), ("", {"condition": "used"}, "best"),
+         ("", {"stars_from": 40}, "best"), ("", {"metres_to": 1000}, "nearest"), ("", {"currency": "THB"}, "price_low"), ("", {}, "price_low"), ("", {"category": "alcohol"}, "best"), ("", {}, "unknown")]
+OWN = [{"rule": "free"}, {"rule": "fixed", "fee": 15000}, {"rule": "fixed", "fee": 15000, "free_from": 200000}, {"rule": "distance", "base": 5000, "per_km": 3000, "most_metres": 10000},
+       {"rule": "area", "areas": {"centre": 10000, "north": 25000}}, {"rule": "gift"}]
+OFFERS = [{"id": "rider-a", "verified": True, "fee": 12345, "minutes": 35, "stars": 47}, {"id": "firm-b", "verified": True, "fee": 9000, "minutes": 90, "stars": None}, {"id": "new-c", "verified": False, "fee": 100}]
+
+
+def vectors():
+    by = {x["id"]: x for x in GOODS}
+    pick = lambda *n: [by[f"LOLST-{i}"] for i in n]
+    out = {"description": "Shared cases for LynkMarket's rules; written by tools/market_vectors.py", "goods": GOODS, "labels": LABELS}
+    out["words"] = [{"in": s, "out": M.words(s)} for s in ("Crème Brûlée 50kg", "ไอศกรีม มะพร้าว", "Рис, 5 кг!", "أرز بسمتي", "चावल-बासमती", "米飯 5公斤", "", "  --  ")]
+    out["open"] = {"all": M.open_categories(), "groups": {g: M.open_categories(g) for g in M.MARKET["groups"]}}
+    out["counts"] = M.counts(GOODS)
+    out["find"] = [{"q": q, "filters": f, "sort": s, "out": M.find(GOODS, q, f, s, LABELS)} for q, f, s in FINDS]
+    out["public"] = [{"n": n, "out": M.public_page(n)} for n in (0, 4, 5, 6)]
+    out["compare"] = [{"ids": [f"LOLST-{i}" for i in ids], "out": M.compare(pick(*ids))} for ids in ((2, 3), (2, 3, 9), (4, 5), (1, 2, 3, 6), (2,), (2, 2), (2, 11), (1, 2, 3, 4, 5))]
+    out["basket"] = [{"ids": [f"LOLST-{i}" for i in ids], "out": M.basket_ways(pick(*ids))} for ids in ((1, 2), (2, 4), (4, 5), (2, 7), (6, 7), (), (11, 2))]
+    places = [{"goods": g, "metres": m, "area": a} for g, (m, a) in itertools.product((50000, 200000), ((None, None), (400, "centre"), (1000, "north"), (1001, "south"), (10001, None)))]
+    out["own_fee"] = [{"rule": r, **p, "out": M.own_fee(r, p["goods"], p["metres"], p["area"])} for r in OWN for p in places]
+    shops = [{"own": {**OWN[1], "by": "own_rider", "minutes": 45}, "show_offers": True}, {"own": {**OWN[3], "by": "own_courier"}, "show_offers": False}, {"show_offers": True, "pays_up_to": 10000}, {}]
+    out["choices"] = [{"shop": s, "goods": 50000, "metres": m, "offers": OFFERS, "share_bps": 1000, "out": M.delivery_choices(s, 50000, m, None, OFFERS, 1000)} for s in shops for m in (2500, 20000)]
+    line = [{"price": 90000, "qty_milli": 2000}, {"price": 333, "qty_milli": 1500}]
+    c = M.delivery_choices(shops[2], 180500, 2500, None, OFFERS, 1000)["choices"][0]
+    out["totals"] = [{"lines": ls, "way": w, "choice": ch, "out": M.totals(ls, w, ch)} for ls, w, ch in ((line, "pickup", None), (line, "delivery", c), (line, "delivery", None), (line, "pickup", c), (line, "online", None), ([], "pickup", None),
+                      ([{"price": 1, "qty_milli": 0}], "pickup", None), (line, "by_air", None))]
+    a = {"kind": "price_drop", "asked": NOW, "price": 90000, "currency": "KES", "told": None}
+    b = {"kind": "back_in_stock", "asked": NOW, "price": 350000, "currency": "KES", "told": None}
+    rows = [(a, by["LOLST-2"], NOW), (a, {**by["LOLST-2"], "price": 89999}, NOW), ({**a, "told": 80000}, {**by["LOLST-2"], "price": 85000}, NOW), ({**a, "told": 80000}, {**by["LOLST-2"], "price": 79999}, NOW),
+            (a, {**by["LOLST-2"], "price": 1, "currency": "USD"}, NOW), (a, {**by["LOLST-2"], "price": 1}, NOW + 180 * M.DAY), (a, {**by["LOLST-2"], "price": 1, "live": False}, NOW), (b, by["LOLST-9"], NOW),
+            (b, {**by["LOLST-9"], "in_stock": True}, NOW), ({**b, "told": 1}, {**by["LOLST-9"], "in_stock": True}, NOW)]
+    out["alerts"] = [{"alert": x, "listing": y, "now": n, "out": M.alert_due(x, y, n)} for x, y, n in rows]
+    out["again"] = [{"line": ln, "listing": y, "out": M.buy_again(ln, y)} for ln, y in (({"price": 90000, "currency": "KES"}, by["LOLST-2"]), ({"price": 95000, "currency": "KES"}, by["LOLST-2"]), ({"price": 1, "currency": "KES"}, by["LOLST-2"]),
+                    ({"price": 1, "currency": "USD"}, by["LOLST-2"]), ({"price": 1, "currency": "KES"}, by["LOLST-9"]), ({"price": 1, "currency": "KES"}, by["LOLST-10"]), ({"price": 1, "currency": "KES"}, None))]
+    return out
+
+
+def files():
+    reg = {k: v for k, v in M.MARKET.items() if k not in ("version", "agreed", "description", "rule")}
+    ts = "// GENERATED by tools/market_vectors.py from catalog/market.v1.json. Do not edit by hand.\nexport const MARKET = " + json.dumps(reg, ensure_ascii=False, separators=(",", ":")) + " as const;\n"
+    return {os.path.join(ROOT, "ts", "src", "market.generated.ts"): ts,
+            os.path.join(ROOT, "contract", "vectors", "market.v1.json"): json.dumps(vectors(), ensure_ascii=False, indent=1) + "\n"}
+
+
+if __name__ == "__main__":
+    stale = []
+    for path, text in files().items():
+        old = open(path, encoding="utf-8").read() if os.path.isfile(path) else None
+        if old != text:
+            stale.append(os.path.relpath(path, ROOT))
+            if "--check" not in sys.argv:
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write(text)
+                print("wrote", os.path.relpath(path, ROOT))
+    if stale and "--check" in sys.argv:
+        sys.exit("out of date, run python3 tools/market_vectors.py: " + ", ".join(stale))

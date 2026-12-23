@@ -1,0 +1,2780 @@
+{
+ "description": "Shared cases for LynkMarket's rules; written by tools/market_vectors.py",
+ "goods": [
+  {
+   "id": "LOLST-1",
+   "shop": "Mama's Kitchen",
+   "name": "Grilled chicken",
+   "text": "With chips and salad",
+   "category": "restaurants",
+   "price": 85000,
+   "currency": "KES",
+   "live": true,
+   "in_stock": true,
+   "listed": 1799996400,
+   "stars_sum": 46,
+   "reviews": 10,
+   "metres": 900
+  },
+  {
+   "id": "LOLST-2",
+   "shop": "Corner Shop",
+   "name": "Rice 5 kg",
+   "text": "Long grain rice",
+   "category": "pantry",
+   "price": 90000,
+   "currency": "KES",
+   "live": true,
+   "in_stock": true,
+   "listed": 1799992800,
+   "unit": {
+    "qty_milli": 5000,
+    "per": "kg"
+   },
+   "stars_sum": 20,
+   "reviews": 4,
+   "metres": 400
+  },
+  {
+   "id": "LOLST-3",
+   "shop": "Big Store",
+   "name": "Rice 2 kg",
+   "text": "Basmati rice",
+   "category": "pantry",
+   "price": 42000,
+   "currency": "KES",
+   "live": true,
+   "in_stock": true,
+   "listed": 1799989200,
+   "unit": {
+    "qty_milli": 2000,
+    "per": "kg"
+   },
+   "stars_sum": 45,
+   "reviews": 9,
+   "metres": 5200
+  },
+  {
+   "id": "LOLST-4",
+   "shop": "Sound House",
+   "name": "Crème de la crème headphones",
+   "text": "Used once",
+   "category": "electronics",
+   "price": 250000,
+   "currency": "KES",
+   "live": true,
+   "in_stock": true,
+   "listed": 1799985600,
+   "condition": "used",
+   "ways": [
+    "pickup"
+   ]
+  },
+  {
+   "id": "LOLST-5",
+   "shop": "Sound House",
+   "name": "Headphones",
+   "text": "New, with a case",
+   "category": "electronics",
+   "price": 1999,
+   "currency": "USD",
+   "live": true,
+   "in_stock": true,
+   "listed": 1799982000,
+   "condition": "new",
+   "stars_sum": 9,
+   "reviews": 5
+  },
+  {
+   "id": "LOLST-6",
+   "shop": "Studio Nine",
+   "name": "Guitar lessons for beginners",
+   "text": "One hour",
+   "category": "lessons",
+   "price": 150000,
+   "currency": "KES",
+   "live": true,
+   "in_stock": true,
+   "listed": 1799978400,
+   "ways": [
+    "at_customer",
+    "online"
+   ]
+  },
+  {
+   "id": "LOLST-7",
+   "shop": "Paper & Co",
+   "name": "Recipe book",
+   "text": "200 recipes with rice",
+   "category": "ebooks_and_guides",
+   "price": 60000,
+   "currency": "KES",
+   "live": true,
+   "in_stock": true,
+   "listed": 1799974800
+  },
+  {
+   "id": "LOLST-8",
+   "shop": "ร้านขนม",
+   "name": "ไอศกรีมมะพร้าว",
+   "text": "หวานเย็น",
+   "category": "bakery_and_sweets",
+   "price": 4500,
+   "currency": "THB",
+   "live": true,
+   "in_stock": true,
+   "listed": 1799971200
+  },
+  {
+   "id": "LOLST-9",
+   "shop": "Corner Shop",
+   "name": "Rice cooker",
+   "text": "1.8 litres",
+   "category": "home_and_garden",
+   "price": 350000,
+   "currency": "KES",
+   "live": true,
+   "in_stock": false,
+   "listed": 1799967600
+  },
+  {
+   "id": "LOLST-10",
+   "shop": "Old Shop",
+   "name": "Rice, closed listing",
+   "text": "",
+   "category": "pantry",
+   "price": 100,
+   "currency": "KES",
+   "live": false,
+   "in_stock": true,
+   "listed": 1799964000
+  },
+  {
+   "id": "LOLST-11",
+   "shop": "Cellar",
+   "name": "Red wine",
+   "text": "",
+   "category": "alcohol",
+   "price": 100000,
+   "currency": "KES",
+   "live": true,
+   "in_stock": true,
+   "listed": 1799960400
+  },
+  {
+   "id": "LOLST-12",
+   "shop": "Кафе Мир",
+   "name": "Борщ с чёрным хлебом",
+   "text": "Горячий суп",
+   "category": "restaurants",
+   "price": 45000,
+   "currency": "UAH",
+   "live": true,
+   "in_stock": true,
+   "listed": 1799956800
+  }
+ ],
+ "labels": {
+  "pantry": "Pantry",
+  "electronics": "Electronics",
+  "restaurants": "Restaurants"
+ },
+ "words": [
+  {
+   "in": "Crème Brûlée 50kg",
+   "out": [
+    "creme",
+    "brulee",
+    "50kg"
+   ]
+  },
+  {
+   "in": "ไอศกรีม มะพร้าว",
+   "out": [
+    "ไอศกรีม",
+    "มะพร้าว"
+   ]
+  },
+  {
+   "in": "Рис, 5 кг!",
+   "out": [
+    "рис",
+    "5",
+    "кг"
+   ]
+  },
+  {
+   "in": "أرز بسمتي",
+   "out": [
+    "أرز",
+    "بسمتي"
+   ]
+  },
+  {
+   "in": "चावल-बासमती",
+   "out": [
+    "चावल",
+    "बासमती"
+   ]
+  },
+  {
+   "in": "米飯 5公斤",
+   "out": [
+    "米飯",
+    "5公斤"
+   ]
+  },
+  {
+   "in": "",
+   "out": []
+  },
+  {
+   "in": "  --  ",
+   "out": []
+  }
+ ],
+ "open": {
+  "all": [
+   "restaurants",
+   "bakery_and_sweets",
+   "drinks",
+   "fresh_food",
+   "pantry",
+   "household_supplies",
+   "fashion",
+   "electronics",
+   "home_and_garden",
+   "beauty_and_care",
+   "baby_and_kids",
+   "sports_and_outdoors",
+   "books_and_stationery",
+   "tools_and_building",
+   "farm_and_garden_supplies",
+   "vehicles_and_parts",
+   "art_and_crafts",
+   "pets",
+   "home_services",
+   "repairs",
+   "beauty_services",
+   "lessons",
+   "professional_services",
+   "events",
+   "ebooks_and_guides",
+   "music_and_sound",
+   "software_and_templates",
+   "courses"
+  ],
+  "groups": {
+   "food_and_drink": [
+    "restaurants",
+    "bakery_and_sweets",
+    "drinks"
+   ],
+   "groceries": [
+    "fresh_food",
+    "pantry",
+    "household_supplies"
+   ],
+   "goods": [
+    "fashion",
+    "electronics",
+    "home_and_garden",
+    "beauty_and_care",
+    "baby_and_kids",
+    "sports_and_outdoors",
+    "books_and_stationery",
+    "tools_and_building",
+    "farm_and_garden_supplies",
+    "vehicles_and_parts",
+    "art_and_crafts",
+    "pets"
+   ],
+   "services": [
+    "home_services",
+    "repairs",
+    "beauty_services",
+    "lessons",
+    "professional_services",
+    "events"
+   ],
+   "digital": [
+    "ebooks_and_guides",
+    "music_and_sound",
+    "software_and_templates",
+    "courses"
+   ]
+  }
+ },
+ "counts": {
+  "restaurants": 2,
+  "bakery_and_sweets": 1,
+  "pantry": 2,
+  "electronics": 2,
+  "home_and_garden": 1,
+  "lessons": 1,
+  "ebooks_and_guides": 1
+ },
+ "find": [
+  {
+   "q": "",
+   "filters": {},
+   "sort": "best",
+   "out": {
+    "ids": [
+     "LOLST-1",
+     "LOLST-2",
+     "LOLST-3",
+     "LOLST-4",
+     "LOLST-5",
+     "LOLST-6",
+     "LOLST-7",
+     "LOLST-8",
+     "LOLST-9",
+     "LOLST-12"
+    ],
+    "other_currency": 0
+   }
+  },
+  {
+   "q": "rice",
+   "filters": {},
+   "sort": "best",
+   "out": {
+    "ids": [
+     "LOLST-2",
+     "LOLST-3",
+     "LOLST-9",
+     "LOLST-7"
+    ],
+    "other_currency": 0
+   }
+  },
+  {
+   "q": "RICE basmati",
+   "filters": {},
+   "sort": "best",
+   "out": {
+    "ids": [
+     "LOLST-3"
+    ],
+    "other_currency": 0
+   }
+  },
+  {
+   "q": "ric",
+   "filters": {},
+   "sort": "price_low",
+   "out": {
+    "ids": [
+     "LOLST-3",
+     "LOLST-7",
+     "LOLST-2",
+     "LOLST-9"
+    ],
+    "other_currency": 0
+   }
+  },
+  {
+   "q": "creme",
+   "filters": {},
+   "sort": "best",
+   "out": {
+    "ids": [
+     "LOLST-4"
+    ],
+    "other_currency": 0
+   }
+  },
+  {
+   "q": "headphones",
+   "filters": {},
+   "sort": "best",
+   "out": {
+    "ids": [
+     "LOLST-4",
+     "LOLST-5"
+    ],
+    "other_currency": 0
+   }
+  },
+  {
+   "q": "ไอศกรีม",
+   "filters": {},
+   "sort": "best",
+   "out": {
+    "ids": [
+     "LOLST-8"
+    ],
+    "other_currency": 0
+   }
+  },
+  {
+   "q": "มะพร้าว",
+   "filters": {},
+   "sort": "best",
+   "out": {
+    "ids": [
+     "LOLST-8"
+    ],
+    "other_currency": 0
+   }
+  },
+  {
+   "q": "черным",
+   "filters": {},
+   "sort": "best",
+   "out": {
+    "ids": [
+     "LOLST-12"
+    ],
+    "other_currency": 0
+   }
+  },
+  {
+   "q": "pantry",
+   "filters": {},
+   "sort": "best",
+   "out": {
+    "ids": [
+     "LOLST-2",
+     "LOLST-3"
+    ],
+    "other_currency": 0
+   }
+  },
+  {
+   "q": "corner rice",
+   "filters": {},
+   "sort": "best",
+   "out": {
+    "ids": [
+     "LOLST-2",
+     "LOLST-9"
+    ],
+    "other_currency": 0
+   }
+  },
+  {
+   "q": "nothing like it",
+   "filters": {},
+   "sort": "best",
+   "out": {
+    "ids": [],
+    "other_currency": 0
+   }
+  },
+  {
+   "q": "!!!",
+   "filters": {},
+   "sort": "best",
+   "out": {
+    "ids": [],
+    "other_currency": 0
+   }
+  },
+  {
+   "q": "",
+   "filters": {
+    "group": "goods"
+   },
+   "sort": "price_high",
+   "out": {
+    "ids": [
+     "LOLST-9",
+     "LOLST-4",
+     "LOLST-5"
+    ],
+    "other_currency": 0
+   }
+  },
+  {
+   "q": "",
+   "filters": {
+    "category": "pantry"
+   },
+   "sort": "nearest",
+   "out": {
+    "ids": [
+     "LOLST-2",
+     "LOLST-3"
+    ],
+    "other_currency": 0
+   }
+  },
+  {
+   "q": "",
+   "filters": {
+    "way": "online"
+   },
+   "sort": "newest",
+   "out": {
+    "ids": [
+     "LOLST-6",
+     "LOLST-7"
+    ],
+    "other_currency": 0
+   }
+  },
+  {
+   "q": "",
+   "filters": {
+    "way": "delivery",
+    "in_stock": true
+   },
+   "sort": "rating",
+   "out": {
+    "ids": [
+     "LOLST-3",
+     "LOLST-1",
+     "LOLST-5",
+     "LOLST-2",
+     "LOLST-12",
+     "LOLST-8"
+    ],
+    "other_currency": 0
+   }
+  },
+  {
+   "q": "",
+   "filters": {
+    "currency": "KES",
+    "price_from": 50000,
+    "price_to": 100000
+   },
+   "sort": "price_low",
+   "out": {
+    "ids": [
+     "LOLST-7",
+     "LOLST-1",
+     "LOLST-2"
+    ],
+    "other_currency": 3
+   }
+  },
+  {
+   "q": "headphones",
+   "filters": {
+    "currency": "USD",
+    "price_to": 2500
+   },
+   "sort": "best",
+   "out": {
+    "ids": [
+     "LOLST-5"
+    ],
+    "other_currency": 1
+   }
+  },
+  {
+   "q": "",
+   "filters": {
+    "condition": "used"
+   },
+   "sort": "best",
+   "out": {
+    "ids": [
+     "LOLST-4"
+    ],
+    "other_currency": 0
+   }
+  },
+  {
+   "q": "",
+   "filters": {
+    "stars_from": 40
+   },
+   "sort": "best",
+   "out": {
+    "ids": [
+     "LOLST-1",
+     "LOLST-3"
+    ],
+    "other_currency": 0
+   }
+  },
+  {
+   "q": "",
+   "filters": {
+    "metres_to": 1000
+   },
+   "sort": "nearest",
+   "out": {
+    "ids": [
+     "LOLST-2",
+     "LOLST-1"
+    ],
+    "other_currency": 0
+   }
+  },
+  {
+   "q": "",
+   "filters": {
+    "currency": "THB"
+   },
+   "sort": "price_low",
+   "out": {
+    "ids": [
+     "LOLST-8",
+     "LOLST-3",
+     "LOLST-7",
+     "LOLST-1",
+     "LOLST-2",
+     "LOLST-6",
+     "LOLST-4",
+     "LOLST-9",
+     "LOLST-12",
+     "LOLST-5"
+    ],
+    "other_currency": 0
+   }
+  },
+  {
+   "q": "",
+   "filters": {},
+   "sort": "price_low",
+   "out": {
+    "ids": [
+     "LOLST-3",
+     "LOLST-7",
+     "LOLST-1",
+     "LOLST-2",
+     "LOLST-6",
+     "LOLST-4",
+     "LOLST-9",
+     "LOLST-8",
+     "LOLST-12",
+     "LOLST-5"
+    ],
+    "other_currency": 0
+   }
+  },
+  {
+   "q": "",
+   "filters": {
+    "category": "alcohol"
+   },
+   "sort": "best",
+   "out": {
+    "ids": [],
+    "other_currency": 0
+   }
+  },
+  {
+   "q": "",
+   "filters": {},
+   "sort": "unknown",
+   "out": {
+    "ids": [
+     "LOLST-1",
+     "LOLST-2",
+     "LOLST-3",
+     "LOLST-4",
+     "LOLST-5",
+     "LOLST-6",
+     "LOLST-7",
+     "LOLST-8",
+     "LOLST-9",
+     "LOLST-12"
+    ],
+    "other_currency": 0
+   }
+  }
+ ],
+ "public": [
+  {
+   "n": 0,
+   "out": false
+  },
+  {
+   "n": 4,
+   "out": false
+  },
+  {
+   "n": 5,
+   "out": true
+  },
+  {
+   "n": 6,
+   "out": true
+  }
+ ],
+ "compare": [
+  {
+   "ids": [
+    "LOLST-2",
+    "LOLST-3"
+   ],
+   "out": [
+    {
+     "id": "LOLST-2",
+     "price": 90000,
+     "currency": "KES",
+     "unit": {
+      "amount": 18000,
+      "per": "kg"
+     },
+     "stars": null,
+     "ways": [
+      "pickup",
+      "delivery"
+     ],
+     "best_price": false,
+     "best_unit": true,
+     "best_stars": false
+    },
+    {
+     "id": "LOLST-3",
+     "price": 42000,
+     "currency": "KES",
+     "unit": {
+      "amount": 21000,
+      "per": "kg"
+     },
+     "stars": 50,
+     "ways": [
+      "pickup",
+      "delivery"
+     ],
+     "best_price": true,
+     "best_unit": false,
+     "best_stars": false
+    }
+   ]
+  },
+  {
+   "ids": [
+    "LOLST-2",
+    "LOLST-3",
+    "LOLST-9"
+   ],
+   "out": [
+    {
+     "id": "LOLST-2",
+     "price": 90000,
+     "currency": "KES",
+     "unit": {
+      "amount": 18000,
+      "per": "kg"
+     },
+     "stars": null,
+     "ways": [
+      "pickup",
+      "delivery"
+     ],
+     "best_price": false,
+     "best_unit": false,
+     "best_stars": false
+    },
+    {
+     "id": "LOLST-3",
+     "price": 42000,
+     "currency": "KES",
+     "unit": {
+      "amount": 21000,
+      "per": "kg"
+     },
+     "stars": 50,
+     "ways": [
+      "pickup",
+      "delivery"
+     ],
+     "best_price": true,
+     "best_unit": false,
+     "best_stars": false
+    },
+    {
+     "id": "LOLST-9",
+     "price": 350000,
+     "currency": "KES",
+     "unit": null,
+     "stars": null,
+     "ways": [
+      "pickup",
+      "delivery"
+     ],
+     "best_price": false,
+     "best_unit": false,
+     "best_stars": false
+    }
+   ]
+  },
+  {
+   "ids": [
+    "LOLST-4",
+    "LOLST-5"
+   ],
+   "out": [
+    {
+     "id": "LOLST-4",
+     "price": 250000,
+     "currency": "KES",
+     "unit": null,
+     "stars": null,
+     "ways": [
+      "pickup"
+     ],
+     "best_price": false,
+     "best_unit": false,
+     "best_stars": false
+    },
+    {
+     "id": "LOLST-5",
+     "price": 1999,
+     "currency": "USD",
+     "unit": null,
+     "stars": 18,
+     "ways": [
+      "pickup",
+      "delivery"
+     ],
+     "best_price": false,
+     "best_unit": false,
+     "best_stars": false
+    }
+   ]
+  },
+  {
+   "ids": [
+    "LOLST-1",
+    "LOLST-2",
+    "LOLST-3",
+    "LOLST-6"
+   ],
+   "out": [
+    {
+     "id": "LOLST-1",
+     "price": 85000,
+     "currency": "KES",
+     "unit": null,
+     "stars": 46,
+     "ways": [
+      "pickup",
+      "delivery"
+     ],
+     "best_price": false,
+     "best_unit": false,
+     "best_stars": false
+    },
+    {
+     "id": "LOLST-2",
+     "price": 90000,
+     "currency": "KES",
+     "unit": {
+      "amount": 18000,
+      "per": "kg"
+     },
+     "stars": null,
+     "ways": [
+      "pickup",
+      "delivery"
+     ],
+     "best_price": false,
+     "best_unit": false,
+     "best_stars": false
+    },
+    {
+     "id": "LOLST-3",
+     "price": 42000,
+     "currency": "KES",
+     "unit": {
+      "amount": 21000,
+      "per": "kg"
+     },
+     "stars": 50,
+     "ways": [
+      "pickup",
+      "delivery"
+     ],
+     "best_price": true,
+     "best_unit": false,
+     "best_stars": true
+    },
+    {
+     "id": "LOLST-6",
+     "price": 150000,
+     "currency": "KES",
+     "unit": null,
+     "stars": null,
+     "ways": [
+      "at_customer",
+      "online"
+     ],
+     "best_price": false,
+     "best_unit": false,
+     "best_stars": false
+    }
+   ]
+  },
+  {
+   "ids": [
+    "LOLST-2"
+   ],
+   "out": null
+  },
+  {
+   "ids": [
+    "LOLST-2",
+    "LOLST-2"
+   ],
+   "out": null
+  },
+  {
+   "ids": [
+    "LOLST-2",
+    "LOLST-11"
+   ],
+   "out": null
+  },
+  {
+   "ids": [
+    "LOLST-1",
+    "LOLST-2",
+    "LOLST-3",
+    "LOLST-4",
+    "LOLST-5"
+   ],
+   "out": null
+  }
+ ],
+ "basket": [
+  {
+   "ids": [
+    "LOLST-1",
+    "LOLST-2"
+   ],
+   "out": {
+    "ways": [
+     "pickup",
+     "delivery"
+    ],
+    "split": false
+   }
+  },
+  {
+   "ids": [
+    "LOLST-2",
+    "LOLST-4"
+   ],
+   "out": {
+    "ways": [
+     "pickup"
+    ],
+    "split": false
+   }
+  },
+  {
+   "ids": [
+    "LOLST-4",
+    "LOLST-5"
+   ],
+   "out": {
+    "ways": [
+     "pickup"
+    ],
+    "split": false
+   }
+  },
+  {
+   "ids": [
+    "LOLST-2",
+    "LOLST-7"
+   ],
+   "out": {
+    "ways": [],
+    "split": true
+   }
+  },
+  {
+   "ids": [
+    "LOLST-6",
+    "LOLST-7"
+   ],
+   "out": {
+    "ways": [
+     "online"
+    ],
+    "split": false
+   }
+  },
+  {
+   "ids": [],
+   "out": {
+    "ways": [],
+    "split": false
+   }
+  },
+  {
+   "ids": [
+    "LOLST-11",
+    "LOLST-2"
+   ],
+   "out": {
+    "ways": [],
+    "split": true
+   }
+  }
+ ],
+ "own_fee": [
+  {
+   "rule": {
+    "rule": "free"
+   },
+   "goods": 50000,
+   "metres": null,
+   "area": null,
+   "out": {
+    "fee": 0
+   }
+  },
+  {
+   "rule": {
+    "rule": "free"
+   },
+   "goods": 50000,
+   "metres": 400,
+   "area": "centre",
+   "out": {
+    "fee": 0
+   }
+  },
+  {
+   "rule": {
+    "rule": "free"
+   },
+   "goods": 50000,
+   "metres": 1000,
+   "area": "north",
+   "out": {
+    "fee": 0
+   }
+  },
+  {
+   "rule": {
+    "rule": "free"
+   },
+   "goods": 50000,
+   "metres": 1001,
+   "area": "south",
+   "out": {
+    "fee": 0
+   }
+  },
+  {
+   "rule": {
+    "rule": "free"
+   },
+   "goods": 50000,
+   "metres": 10001,
+   "area": null,
+   "out": {
+    "fee": 0
+   }
+  },
+  {
+   "rule": {
+    "rule": "free"
+   },
+   "goods": 200000,
+   "metres": null,
+   "area": null,
+   "out": {
+    "fee": 0
+   }
+  },
+  {
+   "rule": {
+    "rule": "free"
+   },
+   "goods": 200000,
+   "metres": 400,
+   "area": "centre",
+   "out": {
+    "fee": 0
+   }
+  },
+  {
+   "rule": {
+    "rule": "free"
+   },
+   "goods": 200000,
+   "metres": 1000,
+   "area": "north",
+   "out": {
+    "fee": 0
+   }
+  },
+  {
+   "rule": {
+    "rule": "free"
+   },
+   "goods": 200000,
+   "metres": 1001,
+   "area": "south",
+   "out": {
+    "fee": 0
+   }
+  },
+  {
+   "rule": {
+    "rule": "free"
+   },
+   "goods": 200000,
+   "metres": 10001,
+   "area": null,
+   "out": {
+    "fee": 0
+   }
+  },
+  {
+   "rule": {
+    "rule": "fixed",
+    "fee": 15000
+   },
+   "goods": 50000,
+   "metres": null,
+   "area": null,
+   "out": {
+    "fee": 15000
+   }
+  },
+  {
+   "rule": {
+    "rule": "fixed",
+    "fee": 15000
+   },
+   "goods": 50000,
+   "metres": 400,
+   "area": "centre",
+   "out": {
+    "fee": 15000
+   }
+  },
+  {
+   "rule": {
+    "rule": "fixed",
+    "fee": 15000
+   },
+   "goods": 50000,
+   "metres": 1000,
+   "area": "north",
+   "out": {
+    "fee": 15000
+   }
+  },
+  {
+   "rule": {
+    "rule": "fixed",
+    "fee": 15000
+   },
+   "goods": 50000,
+   "metres": 1001,
+   "area": "south",
+   "out": {
+    "fee": 15000
+   }
+  },
+  {
+   "rule": {
+    "rule": "fixed",
+    "fee": 15000
+   },
+   "goods": 50000,
+   "metres": 10001,
+   "area": null,
+   "out": {
+    "fee": 15000
+   }
+  },
+  {
+   "rule": {
+    "rule": "fixed",
+    "fee": 15000
+   },
+   "goods": 200000,
+   "metres": null,
+   "area": null,
+   "out": {
+    "fee": 15000
+   }
+  },
+  {
+   "rule": {
+    "rule": "fixed",
+    "fee": 15000
+   },
+   "goods": 200000,
+   "metres": 400,
+   "area": "centre",
+   "out": {
+    "fee": 15000
+   }
+  },
+  {
+   "rule": {
+    "rule": "fixed",
+    "fee": 15000
+   },
+   "goods": 200000,
+   "metres": 1000,
+   "area": "north",
+   "out": {
+    "fee": 15000
+   }
+  },
+  {
+   "rule": {
+    "rule": "fixed",
+    "fee": 15000
+   },
+   "goods": 200000,
+   "metres": 1001,
+   "area": "south",
+   "out": {
+    "fee": 15000
+   }
+  },
+  {
+   "rule": {
+    "rule": "fixed",
+    "fee": 15000
+   },
+   "goods": 200000,
+   "metres": 10001,
+   "area": null,
+   "out": {
+    "fee": 15000
+   }
+  },
+  {
+   "rule": {
+    "rule": "fixed",
+    "fee": 15000,
+    "free_from": 200000
+   },
+   "goods": 50000,
+   "metres": null,
+   "area": null,
+   "out": {
+    "fee": 15000
+   }
+  },
+  {
+   "rule": {
+    "rule": "fixed",
+    "fee": 15000,
+    "free_from": 200000
+   },
+   "goods": 50000,
+   "metres": 400,
+   "area": "centre",
+   "out": {
+    "fee": 15000
+   }
+  },
+  {
+   "rule": {
+    "rule": "fixed",
+    "fee": 15000,
+    "free_from": 200000
+   },
+   "goods": 50000,
+   "metres": 1000,
+   "area": "north",
+   "out": {
+    "fee": 15000
+   }
+  },
+  {
+   "rule": {
+    "rule": "fixed",
+    "fee": 15000,
+    "free_from": 200000
+   },
+   "goods": 50000,
+   "metres": 1001,
+   "area": "south",
+   "out": {
+    "fee": 15000
+   }
+  },
+  {
+   "rule": {
+    "rule": "fixed",
+    "fee": 15000,
+    "free_from": 200000
+   },
+   "goods": 50000,
+   "metres": 10001,
+   "area": null,
+   "out": {
+    "fee": 15000
+   }
+  },
+  {
+   "rule": {
+    "rule": "fixed",
+    "fee": 15000,
+    "free_from": 200000
+   },
+   "goods": 200000,
+   "metres": null,
+   "area": null,
+   "out": {
+    "fee": 0
+   }
+  },
+  {
+   "rule": {
+    "rule": "fixed",
+    "fee": 15000,
+    "free_from": 200000
+   },
+   "goods": 200000,
+   "metres": 400,
+   "area": "centre",
+   "out": {
+    "fee": 0
+   }
+  },
+  {
+   "rule": {
+    "rule": "fixed",
+    "fee": 15000,
+    "free_from": 200000
+   },
+   "goods": 200000,
+   "metres": 1000,
+   "area": "north",
+   "out": {
+    "fee": 0
+   }
+  },
+  {
+   "rule": {
+    "rule": "fixed",
+    "fee": 15000,
+    "free_from": 200000
+   },
+   "goods": 200000,
+   "metres": 1001,
+   "area": "south",
+   "out": {
+    "fee": 0
+   }
+  },
+  {
+   "rule": {
+    "rule": "fixed",
+    "fee": 15000,
+    "free_from": 200000
+   },
+   "goods": 200000,
+   "metres": 10001,
+   "area": null,
+   "out": {
+    "fee": 0
+   }
+  },
+  {
+   "rule": {
+    "rule": "distance",
+    "base": 5000,
+    "per_km": 3000,
+    "most_metres": 10000
+   },
+   "goods": 50000,
+   "metres": null,
+   "area": null,
+   "out": {
+    "why": "no_place"
+   }
+  },
+  {
+   "rule": {
+    "rule": "distance",
+    "base": 5000,
+    "per_km": 3000,
+    "most_metres": 10000
+   },
+   "goods": 50000,
+   "metres": 400,
+   "area": "centre",
+   "out": {
+    "fee": 8000
+   }
+  },
+  {
+   "rule": {
+    "rule": "distance",
+    "base": 5000,
+    "per_km": 3000,
+    "most_metres": 10000
+   },
+   "goods": 50000,
+   "metres": 1000,
+   "area": "north",
+   "out": {
+    "fee": 8000
+   }
+  },
+  {
+   "rule": {
+    "rule": "distance",
+    "base": 5000,
+    "per_km": 3000,
+    "most_metres": 10000
+   },
+   "goods": 50000,
+   "metres": 1001,
+   "area": "south",
+   "out": {
+    "fee": 11000
+   }
+  },
+  {
+   "rule": {
+    "rule": "distance",
+    "base": 5000,
+    "per_km": 3000,
+    "most_metres": 10000
+   },
+   "goods": 50000,
+   "metres": 10001,
+   "area": null,
+   "out": {
+    "why": "too_far"
+   }
+  },
+  {
+   "rule": {
+    "rule": "distance",
+    "base": 5000,
+    "per_km": 3000,
+    "most_metres": 10000
+   },
+   "goods": 200000,
+   "metres": null,
+   "area": null,
+   "out": {
+    "why": "no_place"
+   }
+  },
+  {
+   "rule": {
+    "rule": "distance",
+    "base": 5000,
+    "per_km": 3000,
+    "most_metres": 10000
+   },
+   "goods": 200000,
+   "metres": 400,
+   "area": "centre",
+   "out": {
+    "fee": 8000
+   }
+  },
+  {
+   "rule": {
+    "rule": "distance",
+    "base": 5000,
+    "per_km": 3000,
+    "most_metres": 10000
+   },
+   "goods": 200000,
+   "metres": 1000,
+   "area": "north",
+   "out": {
+    "fee": 8000
+   }
+  },
+  {
+   "rule": {
+    "rule": "distance",
+    "base": 5000,
+    "per_km": 3000,
+    "most_metres": 10000
+   },
+   "goods": 200000,
+   "metres": 1001,
+   "area": "south",
+   "out": {
+    "fee": 11000
+   }
+  },
+  {
+   "rule": {
+    "rule": "distance",
+    "base": 5000,
+    "per_km": 3000,
+    "most_metres": 10000
+   },
+   "goods": 200000,
+   "metres": 10001,
+   "area": null,
+   "out": {
+    "why": "too_far"
+   }
+  },
+  {
+   "rule": {
+    "rule": "area",
+    "areas": {
+     "centre": 10000,
+     "north": 25000
+    }
+   },
+   "goods": 50000,
+   "metres": null,
+   "area": null,
+   "out": {
+    "why": "no_place"
+   }
+  },
+  {
+   "rule": {
+    "rule": "area",
+    "areas": {
+     "centre": 10000,
+     "north": 25000
+    }
+   },
+   "goods": 50000,
+   "metres": 400,
+   "area": "centre",
+   "out": {
+    "fee": 10000
+   }
+  },
+  {
+   "rule": {
+    "rule": "area",
+    "areas": {
+     "centre": 10000,
+     "north": 25000
+    }
+   },
+   "goods": 50000,
+   "metres": 1000,
+   "area": "north",
+   "out": {
+    "fee": 25000
+   }
+  },
+  {
+   "rule": {
+    "rule": "area",
+    "areas": {
+     "centre": 10000,
+     "north": 25000
+    }
+   },
+   "goods": 50000,
+   "metres": 1001,
+   "area": "south",
+   "out": {
+    "why": "not_there"
+   }
+  },
+  {
+   "rule": {
+    "rule": "area",
+    "areas": {
+     "centre": 10000,
+     "north": 25000
+    }
+   },
+   "goods": 50000,
+   "metres": 10001,
+   "area": null,
+   "out": {
+    "why": "no_place"
+   }
+  },
+  {
+   "rule": {
+    "rule": "area",
+    "areas": {
+     "centre": 10000,
+     "north": 25000
+    }
+   },
+   "goods": 200000,
+   "metres": null,
+   "area": null,
+   "out": {
+    "why": "no_place"
+   }
+  },
+  {
+   "rule": {
+    "rule": "area",
+    "areas": {
+     "centre": 10000,
+     "north": 25000
+    }
+   },
+   "goods": 200000,
+   "metres": 400,
+   "area": "centre",
+   "out": {
+    "fee": 10000
+   }
+  },
+  {
+   "rule": {
+    "rule": "area",
+    "areas": {
+     "centre": 10000,
+     "north": 25000
+    }
+   },
+   "goods": 200000,
+   "metres": 1000,
+   "area": "north",
+   "out": {
+    "fee": 25000
+   }
+  },
+  {
+   "rule": {
+    "rule": "area",
+    "areas": {
+     "centre": 10000,
+     "north": 25000
+    }
+   },
+   "goods": 200000,
+   "metres": 1001,
+   "area": "south",
+   "out": {
+    "why": "not_there"
+   }
+  },
+  {
+   "rule": {
+    "rule": "area",
+    "areas": {
+     "centre": 10000,
+     "north": 25000
+    }
+   },
+   "goods": 200000,
+   "metres": 10001,
+   "area": null,
+   "out": {
+    "why": "no_place"
+   }
+  },
+  {
+   "rule": {
+    "rule": "gift"
+   },
+   "goods": 50000,
+   "metres": null,
+   "area": null,
+   "out": {
+    "why": "not_offered"
+   }
+  },
+  {
+   "rule": {
+    "rule": "gift"
+   },
+   "goods": 50000,
+   "metres": 400,
+   "area": "centre",
+   "out": {
+    "why": "not_offered"
+   }
+  },
+  {
+   "rule": {
+    "rule": "gift"
+   },
+   "goods": 50000,
+   "metres": 1000,
+   "area": "north",
+   "out": {
+    "why": "not_offered"
+   }
+  },
+  {
+   "rule": {
+    "rule": "gift"
+   },
+   "goods": 50000,
+   "metres": 1001,
+   "area": "south",
+   "out": {
+    "why": "not_offered"
+   }
+  },
+  {
+   "rule": {
+    "rule": "gift"
+   },
+   "goods": 50000,
+   "metres": 10001,
+   "area": null,
+   "out": {
+    "why": "not_offered"
+   }
+  },
+  {
+   "rule": {
+    "rule": "gift"
+   },
+   "goods": 200000,
+   "metres": null,
+   "area": null,
+   "out": {
+    "why": "not_offered"
+   }
+  },
+  {
+   "rule": {
+    "rule": "gift"
+   },
+   "goods": 200000,
+   "metres": 400,
+   "area": "centre",
+   "out": {
+    "why": "not_offered"
+   }
+  },
+  {
+   "rule": {
+    "rule": "gift"
+   },
+   "goods": 200000,
+   "metres": 1000,
+   "area": "north",
+   "out": {
+    "why": "not_offered"
+   }
+  },
+  {
+   "rule": {
+    "rule": "gift"
+   },
+   "goods": 200000,
+   "metres": 1001,
+   "area": "south",
+   "out": {
+    "why": "not_offered"
+   }
+  },
+  {
+   "rule": {
+    "rule": "gift"
+   },
+   "goods": 200000,
+   "metres": 10001,
+   "area": null,
+   "out": {
+    "why": "not_offered"
+   }
+  }
+ ],
+ "choices": [
+  {
+   "shop": {
+    "own": {
+     "rule": "fixed",
+     "fee": 15000,
+     "by": "own_rider",
+     "minutes": 45
+    },
+    "show_offers": true
+   },
+   "goods": 50000,
+   "metres": 2500,
+   "offers": [
+    {
+     "id": "rider-a",
+     "verified": true,
+     "fee": 12345,
+     "minutes": 35,
+     "stars": 47
+    },
+    {
+     "id": "firm-b",
+     "verified": true,
+     "fee": 9000,
+     "minutes": 90,
+     "stars": null
+    },
+    {
+     "id": "new-c",
+     "verified": false,
+     "fee": 100
+    }
+   ],
+   "share_bps": 1000,
+   "out": {
+    "choices": [
+     {
+      "id": "firm-b",
+      "by": "matched",
+      "fee": 9000,
+      "seller_pays": 0,
+      "buyer_pays": 9000,
+      "share": 900,
+      "minutes": 90,
+      "stars": null
+     },
+     {
+      "id": "rider-a",
+      "by": "matched",
+      "fee": 12345,
+      "seller_pays": 0,
+      "buyer_pays": 12345,
+      "share": 1235,
+      "minutes": 35,
+      "stars": 47
+     },
+     {
+      "id": "own",
+      "by": "own_rider",
+      "fee": 15000,
+      "seller_pays": 0,
+      "buyer_pays": 15000,
+      "share": 0,
+      "minutes": 45,
+      "stars": null
+     }
+    ],
+    "closed": null
+   }
+  },
+  {
+   "shop": {
+    "own": {
+     "rule": "fixed",
+     "fee": 15000,
+     "by": "own_rider",
+     "minutes": 45
+    },
+    "show_offers": true
+   },
+   "goods": 50000,
+   "metres": 20000,
+   "offers": [
+    {
+     "id": "rider-a",
+     "verified": true,
+     "fee": 12345,
+     "minutes": 35,
+     "stars": 47
+    },
+    {
+     "id": "firm-b",
+     "verified": true,
+     "fee": 9000,
+     "minutes": 90,
+     "stars": null
+    },
+    {
+     "id": "new-c",
+     "verified": false,
+     "fee": 100
+    }
+   ],
+   "share_bps": 1000,
+   "out": {
+    "choices": [
+     {
+      "id": "firm-b",
+      "by": "matched",
+      "fee": 9000,
+      "seller_pays": 0,
+      "buyer_pays": 9000,
+      "share": 900,
+      "minutes": 90,
+      "stars": null
+     },
+     {
+      "id": "rider-a",
+      "by": "matched",
+      "fee": 12345,
+      "seller_pays": 0,
+      "buyer_pays": 12345,
+      "share": 1235,
+      "minutes": 35,
+      "stars": 47
+     },
+     {
+      "id": "own",
+      "by": "own_rider",
+      "fee": 15000,
+      "seller_pays": 0,
+      "buyer_pays": 15000,
+      "share": 0,
+      "minutes": 45,
+      "stars": null
+     }
+    ],
+    "closed": null
+   }
+  },
+  {
+   "shop": {
+    "own": {
+     "rule": "distance",
+     "base": 5000,
+     "per_km": 3000,
+     "most_metres": 10000,
+     "by": "own_courier"
+    },
+    "show_offers": false
+   },
+   "goods": 50000,
+   "metres": 2500,
+   "offers": [
+    {
+     "id": "rider-a",
+     "verified": true,
+     "fee": 12345,
+     "minutes": 35,
+     "stars": 47
+    },
+    {
+     "id": "firm-b",
+     "verified": true,
+     "fee": 9000,
+     "minutes": 90,
+     "stars": null
+    },
+    {
+     "id": "new-c",
+     "verified": false,
+     "fee": 100
+    }
+   ],
+   "share_bps": 1000,
+   "out": {
+    "choices": [
+     {
+      "id": "own",
+      "by": "own_courier",
+      "fee": 14000,
+      "seller_pays": 0,
+      "buyer_pays": 14000,
+      "share": 0,
+      "minutes": null,
+      "stars": null
+     }
+    ],
+    "closed": null
+   }
+  },
+  {
+   "shop": {
+    "own": {
+     "rule": "distance",
+     "base": 5000,
+     "per_km": 3000,
+     "most_metres": 10000,
+     "by": "own_courier"
+    },
+    "show_offers": false
+   },
+   "goods": 50000,
+   "metres": 20000,
+   "offers": [
+    {
+     "id": "rider-a",
+     "verified": true,
+     "fee": 12345,
+     "minutes": 35,
+     "stars": 47
+    },
+    {
+     "id": "firm-b",
+     "verified": true,
+     "fee": 9000,
+     "minutes": 90,
+     "stars": null
+    },
+    {
+     "id": "new-c",
+     "verified": false,
+     "fee": 100
+    }
+   ],
+   "share_bps": 1000,
+   "out": {
+    "choices": [],
+    "closed": "too_far"
+   }
+  },
+  {
+   "shop": {
+    "show_offers": true,
+    "pays_up_to": 10000
+   },
+   "goods": 50000,
+   "metres": 2500,
+   "offers": [
+    {
+     "id": "rider-a",
+     "verified": true,
+     "fee": 12345,
+     "minutes": 35,
+     "stars": 47
+    },
+    {
+     "id": "firm-b",
+     "verified": true,
+     "fee": 9000,
+     "minutes": 90,
+     "stars": null
+    },
+    {
+     "id": "new-c",
+     "verified": false,
+     "fee": 100
+    }
+   ],
+   "share_bps": 1000,
+   "out": {
+    "choices": [
+     {
+      "id": "firm-b",
+      "by": "matched",
+      "fee": 9000,
+      "seller_pays": 9000,
+      "buyer_pays": 0,
+      "share": 900,
+      "minutes": 90,
+      "stars": null
+     },
+     {
+      "id": "rider-a",
+      "by": "matched",
+      "fee": 12345,
+      "seller_pays": 10000,
+      "buyer_pays": 2345,
+      "share": 1235,
+      "minutes": 35,
+      "stars": 47
+     }
+    ],
+    "closed": null
+   }
+  },
+  {
+   "shop": {
+    "show_offers": true,
+    "pays_up_to": 10000
+   },
+   "goods": 50000,
+   "metres": 20000,
+   "offers": [
+    {
+     "id": "rider-a",
+     "verified": true,
+     "fee": 12345,
+     "minutes": 35,
+     "stars": 47
+    },
+    {
+     "id": "firm-b",
+     "verified": true,
+     "fee": 9000,
+     "minutes": 90,
+     "stars": null
+    },
+    {
+     "id": "new-c",
+     "verified": false,
+     "fee": 100
+    }
+   ],
+   "share_bps": 1000,
+   "out": {
+    "choices": [
+     {
+      "id": "firm-b",
+      "by": "matched",
+      "fee": 9000,
+      "seller_pays": 9000,
+      "buyer_pays": 0,
+      "share": 900,
+      "minutes": 90,
+      "stars": null
+     },
+     {
+      "id": "rider-a",
+      "by": "matched",
+      "fee": 12345,
+      "seller_pays": 10000,
+      "buyer_pays": 2345,
+      "share": 1235,
+      "minutes": 35,
+      "stars": 47
+     }
+    ],
+    "closed": null
+   }
+  },
+  {
+   "shop": {},
+   "goods": 50000,
+   "metres": 2500,
+   "offers": [
+    {
+     "id": "rider-a",
+     "verified": true,
+     "fee": 12345,
+     "minutes": 35,
+     "stars": 47
+    },
+    {
+     "id": "firm-b",
+     "verified": true,
+     "fee": 9000,
+     "minutes": 90,
+     "stars": null
+    },
+    {
+     "id": "new-c",
+     "verified": false,
+     "fee": 100
+    }
+   ],
+   "share_bps": 1000,
+   "out": {
+    "choices": [],
+    "closed": null
+   }
+  },
+  {
+   "shop": {},
+   "goods": 50000,
+   "metres": 20000,
+   "offers": [
+    {
+     "id": "rider-a",
+     "verified": true,
+     "fee": 12345,
+     "minutes": 35,
+     "stars": 47
+    },
+    {
+     "id": "firm-b",
+     "verified": true,
+     "fee": 9000,
+     "minutes": 90,
+     "stars": null
+    },
+    {
+     "id": "new-c",
+     "verified": false,
+     "fee": 100
+    }
+   ],
+   "share_bps": 1000,
+   "out": {
+    "choices": [],
+    "closed": null
+   }
+  }
+ ],
+ "totals": [
+  {
+   "lines": [
+    {
+     "price": 90000,
+     "qty_milli": 2000
+    },
+    {
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "way": "pickup",
+   "choice": null,
+   "out": {
+    "goods": 180500,
+    "delivery": 0,
+    "total": 180500,
+    "cash": true
+   }
+  },
+  {
+   "lines": [
+    {
+     "price": 90000,
+     "qty_milli": 2000
+    },
+    {
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "way": "delivery",
+   "choice": {
+    "id": "firm-b",
+    "by": "matched",
+    "fee": 9000,
+    "seller_pays": 9000,
+    "buyer_pays": 0,
+    "share": 900,
+    "minutes": 90,
+    "stars": null
+   },
+   "out": {
+    "goods": 180500,
+    "delivery": 0,
+    "total": 180500,
+    "cash": true
+   }
+  },
+  {
+   "lines": [
+    {
+     "price": 90000,
+     "qty_milli": 2000
+    },
+    {
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "way": "delivery",
+   "choice": null,
+   "out": null
+  },
+  {
+   "lines": [
+    {
+     "price": 90000,
+     "qty_milli": 2000
+    },
+    {
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "way": "pickup",
+   "choice": {
+    "id": "firm-b",
+    "by": "matched",
+    "fee": 9000,
+    "seller_pays": 9000,
+    "buyer_pays": 0,
+    "share": 900,
+    "minutes": 90,
+    "stars": null
+   },
+   "out": null
+  },
+  {
+   "lines": [
+    {
+     "price": 90000,
+     "qty_milli": 2000
+    },
+    {
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "way": "online",
+   "choice": null,
+   "out": {
+    "goods": 180500,
+    "delivery": 0,
+    "total": 180500,
+    "cash": false
+   }
+  },
+  {
+   "lines": [],
+   "way": "pickup",
+   "choice": null,
+   "out": null
+  },
+  {
+   "lines": [
+    {
+     "price": 1,
+     "qty_milli": 0
+    }
+   ],
+   "way": "pickup",
+   "choice": null,
+   "out": null
+  },
+  {
+   "lines": [
+    {
+     "price": 90000,
+     "qty_milli": 2000
+    },
+    {
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "way": "by_air",
+   "choice": null,
+   "out": null
+  }
+ ],
+ "alerts": [
+  {
+   "alert": {
+    "kind": "price_drop",
+    "asked": 1800000000,
+    "price": 90000,
+    "currency": "KES",
+    "told": null
+   },
+   "listing": {
+    "id": "LOLST-2",
+    "shop": "Corner Shop",
+    "name": "Rice 5 kg",
+    "text": "Long grain rice",
+    "category": "pantry",
+    "price": 90000,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 1799992800,
+    "unit": {
+     "qty_milli": 5000,
+     "per": "kg"
+    },
+    "stars_sum": 20,
+    "reviews": 4,
+    "metres": 400
+   },
+   "now": 1800000000,
+   "out": false
+  },
+  {
+   "alert": {
+    "kind": "price_drop",
+    "asked": 1800000000,
+    "price": 90000,
+    "currency": "KES",
+    "told": null
+   },
+   "listing": {
+    "id": "LOLST-2",
+    "shop": "Corner Shop",
+    "name": "Rice 5 kg",
+    "text": "Long grain rice",
+    "category": "pantry",
+    "price": 89999,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 1799992800,
+    "unit": {
+     "qty_milli": 5000,
+     "per": "kg"
+    },
+    "stars_sum": 20,
+    "reviews": 4,
+    "metres": 400
+   },
+   "now": 1800000000,
+   "out": true
+  },
+  {
+   "alert": {
+    "kind": "price_drop",
+    "asked": 1800000000,
+    "price": 90000,
+    "currency": "KES",
+    "told": 80000
+   },
+   "listing": {
+    "id": "LOLST-2",
+    "shop": "Corner Shop",
+    "name": "Rice 5 kg",
+    "text": "Long grain rice",
+    "category": "pantry",
+    "price": 85000,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 1799992800,
+    "unit": {
+     "qty_milli": 5000,
+     "per": "kg"
+    },
+    "stars_sum": 20,
+    "reviews": 4,
+    "metres": 400
+   },
+   "now": 1800000000,
+   "out": false
+  },
+  {
+   "alert": {
+    "kind": "price_drop",
+    "asked": 1800000000,
+    "price": 90000,
+    "currency": "KES",
+    "told": 80000
+   },
+   "listing": {
+    "id": "LOLST-2",
+    "shop": "Corner Shop",
+    "name": "Rice 5 kg",
+    "text": "Long grain rice",
+    "category": "pantry",
+    "price": 79999,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 1799992800,
+    "unit": {
+     "qty_milli": 5000,
+     "per": "kg"
+    },
+    "stars_sum": 20,
+    "reviews": 4,
+    "metres": 400
+   },
+   "now": 1800000000,
+   "out": true
+  },
+  {
+   "alert": {
+    "kind": "price_drop",
+    "asked": 1800000000,
+    "price": 90000,
+    "currency": "KES",
+    "told": null
+   },
+   "listing": {
+    "id": "LOLST-2",
+    "shop": "Corner Shop",
+    "name": "Rice 5 kg",
+    "text": "Long grain rice",
+    "category": "pantry",
+    "price": 1,
+    "currency": "USD",
+    "live": true,
+    "in_stock": true,
+    "listed": 1799992800,
+    "unit": {
+     "qty_milli": 5000,
+     "per": "kg"
+    },
+    "stars_sum": 20,
+    "reviews": 4,
+    "metres": 400
+   },
+   "now": 1800000000,
+   "out": false
+  },
+  {
+   "alert": {
+    "kind": "price_drop",
+    "asked": 1800000000,
+    "price": 90000,
+    "currency": "KES",
+    "told": null
+   },
+   "listing": {
+    "id": "LOLST-2",
+    "shop": "Corner Shop",
+    "name": "Rice 5 kg",
+    "text": "Long grain rice",
+    "category": "pantry",
+    "price": 1,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 1799992800,
+    "unit": {
+     "qty_milli": 5000,
+     "per": "kg"
+    },
+    "stars_sum": 20,
+    "reviews": 4,
+    "metres": 400
+   },
+   "now": 1815552000,
+   "out": false
+  },
+  {
+   "alert": {
+    "kind": "price_drop",
+    "asked": 1800000000,
+    "price": 90000,
+    "currency": "KES",
+    "told": null
+   },
+   "listing": {
+    "id": "LOLST-2",
+    "shop": "Corner Shop",
+    "name": "Rice 5 kg",
+    "text": "Long grain rice",
+    "category": "pantry",
+    "price": 1,
+    "currency": "KES",
+    "live": false,
+    "in_stock": true,
+    "listed": 1799992800,
+    "unit": {
+     "qty_milli": 5000,
+     "per": "kg"
+    },
+    "stars_sum": 20,
+    "reviews": 4,
+    "metres": 400
+   },
+   "now": 1800000000,
+   "out": false
+  },
+  {
+   "alert": {
+    "kind": "back_in_stock",
+    "asked": 1800000000,
+    "price": 350000,
+    "currency": "KES",
+    "told": null
+   },
+   "listing": {
+    "id": "LOLST-9",
+    "shop": "Corner Shop",
+    "name": "Rice cooker",
+    "text": "1.8 litres",
+    "category": "home_and_garden",
+    "price": 350000,
+    "currency": "KES",
+    "live": true,
+    "in_stock": false,
+    "listed": 1799967600
+   },
+   "now": 1800000000,
+   "out": false
+  },
+  {
+   "alert": {
+    "kind": "back_in_stock",
+    "asked": 1800000000,
+    "price": 350000,
+    "currency": "KES",
+    "told": null
+   },
+   "listing": {
+    "id": "LOLST-9",
+    "shop": "Corner Shop",
+    "name": "Rice cooker",
+    "text": "1.8 litres",
+    "category": "home_and_garden",
+    "price": 350000,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 1799967600
+   },
+   "now": 1800000000,
+   "out": true
+  },
+  {
+   "alert": {
+    "kind": "back_in_stock",
+    "asked": 1800000000,
+    "price": 350000,
+    "currency": "KES",
+    "told": 1
+   },
+   "listing": {
+    "id": "LOLST-9",
+    "shop": "Corner Shop",
+    "name": "Rice cooker",
+    "text": "1.8 litres",
+    "category": "home_and_garden",
+    "price": 350000,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 1799967600
+   },
+   "now": 1800000000,
+   "out": false
+  }
+ ],
+ "again": [
+  {
+   "line": {
+    "price": 90000,
+    "currency": "KES"
+   },
+   "listing": {
+    "id": "LOLST-2",
+    "shop": "Corner Shop",
+    "name": "Rice 5 kg",
+    "text": "Long grain rice",
+    "category": "pantry",
+    "price": 90000,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 1799992800,
+    "unit": {
+     "qty_milli": 5000,
+     "per": "kg"
+    },
+    "stars_sum": 20,
+    "reviews": 4,
+    "metres": 400
+   },
+   "out": {
+    "state": "same",
+    "price": 90000
+   }
+  },
+  {
+   "line": {
+    "price": 95000,
+    "currency": "KES"
+   },
+   "listing": {
+    "id": "LOLST-2",
+    "shop": "Corner Shop",
+    "name": "Rice 5 kg",
+    "text": "Long grain rice",
+    "category": "pantry",
+    "price": 90000,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 1799992800,
+    "unit": {
+     "qty_milli": 5000,
+     "per": "kg"
+    },
+    "stars_sum": 20,
+    "reviews": 4,
+    "metres": 400
+   },
+   "out": {
+    "state": "lower",
+    "price": 90000
+   }
+  },
+  {
+   "line": {
+    "price": 1,
+    "currency": "KES"
+   },
+   "listing": {
+    "id": "LOLST-2",
+    "shop": "Corner Shop",
+    "name": "Rice 5 kg",
+    "text": "Long grain rice",
+    "category": "pantry",
+    "price": 90000,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 1799992800,
+    "unit": {
+     "qty_milli": 5000,
+     "per": "kg"
+    },
+    "stars_sum": 20,
+    "reviews": 4,
+    "metres": 400
+   },
+   "out": {
+    "state": "higher",
+    "price": 90000
+   }
+  },
+  {
+   "line": {
+    "price": 1,
+    "currency": "USD"
+   },
+   "listing": {
+    "id": "LOLST-2",
+    "shop": "Corner Shop",
+    "name": "Rice 5 kg",
+    "text": "Long grain rice",
+    "category": "pantry",
+    "price": 90000,
+    "currency": "KES",
+    "live": true,
+    "in_stock": true,
+    "listed": 1799992800,
+    "unit": {
+     "qty_milli": 5000,
+     "per": "kg"
+    },
+    "stars_sum": 20,
+    "reviews": 4,
+    "metres": 400
+   },
+   "out": {
+    "state": "other_currency",
+    "price": 90000
+   }
+  },
+  {
+   "line": {
+    "price": 1,
+    "currency": "KES"
+   },
+   "listing": {
+    "id": "LOLST-9",
+    "shop": "Corner Shop",
+    "name": "Rice cooker",
+    "text": "1.8 litres",
+    "category": "home_and_garden",
+    "price": 350000,
+    "currency": "KES",
+    "live": true,
+    "in_stock": false,
+    "listed": 1799967600
+   },
+   "out": {
+    "state": "out_of_stock",
+    "price": 350000
+   }
+  },
+  {
+   "line": {
+    "price": 1,
+    "currency": "KES"
+   },
+   "listing": {
+    "id": "LOLST-10",
+    "shop": "Old Shop",
+    "name": "Rice, closed listing",
+    "text": "",
+    "category": "pantry",
+    "price": 100,
+    "currency": "KES",
+    "live": false,
+    "in_stock": true,
+    "listed": 1799964000
+   },
+   "out": {
+    "state": "gone",
+    "price": null
+   }
+  },
+  {
+   "line": {
+    "price": 1,
+    "currency": "KES"
+   },
+   "listing": null,
+   "out": {
+    "state": "gone",
+    "price": null
+   }
+  }
+ ]
+}
