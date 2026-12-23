@@ -513,9 +513,9 @@ export class AccView {
   }
   /** A file chosen in a file box: its type from its bytes (programs refused), read, then checked by the Move in rules. */
   /** A file meant for another LynkAcc page (bills received): that page takes it. */
-  otherFiles: ((key: string, name: string, bytes: Uint8Array) => boolean) | null = null;
+  otherFiles: ((key: string, name: string, bytes: Uint8Array) => boolean | Promise<boolean>) | null = null;
   async fileIn(key: string, name: string, bytes: Uint8Array): Promise<boolean> {
-    if (this.otherFiles?.(key, name, bytes)) return true;
+    if (await this.otherFiles?.(key, name, bytes)) return true;
     if (key.startsWith("of:gl:ev:")) {   // evidence for a bank adjustment (catalog/gl.v1.json reconciliation): kept with its line
       this.books.actor = this.who;
       this.said(this.books.attach(key.slice(9), { name, type: sniffType(bytes), size: bytes.length }, this.who), "acl_ok_doc");

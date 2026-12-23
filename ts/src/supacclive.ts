@@ -32,6 +32,24 @@ export interface AcAuction {
 export interface AcAuctionView { id: string; title: string; state: AcAuctionState; starts: string; ends: string; lines: readonly EventLine[]; ceiling: number; step: number; currency: string; mine: { total: number; prices: readonly number[]; at: string } | null; rank: number | null; best: number | null; next: number }
 export type AcAuctionState = (typeof SAC.auction.states)[number];
 
+/** One supplier's account beyond its portal page: frozen copies, for this supplier alone. */
+export interface AcSupplierView {
+  agreements: readonly { id: string; live: number; day: string; waiting: boolean; answer: string }[];
+  orders: readonly { id: string; lines: readonly { sku: string; ordered: number; shipped: number; invoiced: number; price: number }[]; open: boolean; billable: boolean }[];
+  ships: readonly { id: string; release: string; day: string; arrives: string; ref: string; qty: number }[];
+  invoices: readonly { id: string; number: string; release: string; date: string; net: number; total: number; state: AcInvoice["state"]; answer: string }[];
+  auctions: readonly AcAuctionView[];
+}
+/** Rows of a catalogue from a table (a CSV or spreadsheet file). Columns are matched by the register's names in the first row when it
+ *  has them, and otherwise taken in the register's order. A number that cannot be read stays unread, so its row is reported. */
+export function acRowsFrom(table: readonly (readonly string[])[], money: (s: string) => number | null, qty: (s: string) => number | null): AcRow[] {
+  const cols = SAC.catalogue.columns as readonly string[], clean = (s: string | undefined): string => (s ?? "").trim(), first = (table[0] ?? []).map((c) => clean(c).toLowerCase().replace(/[\s-]+/g, "_"));
+  const named = first.includes("item") && first.includes("price"), at = (k: string): number => (named ? first.indexOf(k) : cols.indexOf(k));
+  const whole = (s: string): number => (s === "" ? 0 : /^\d+$/.test(s) ? Number(s) : NaN);
+  return table.slice(named ? 1 : 0).filter((r) => r.some((c) => clean(c))).map((r) => { const g = (k: string): string => { const i = at(k); return i < 0 ? "" : clean(r[i]); };
+    return { item: g("item"), name: g("name"), unit: g("unit"), price: money(g("price")) ?? NaN, lead_days: whole(g("lead_days")), min_qty: g("min_qty") === "" ? 0 : qty(g("min_qty")) ?? NaN }; });
+}
+
 const acTimeOk = (s: string): boolean => /^\d{4}-\d{2}-\d{2}T([01]\d|2[0-3]):[0-5]\d$/.test(s) && srcDayOk(s.slice(0, 10));
 export const acAddMinutes = (s: string, n: number): string => new Date(Date.parse(`${s}:00Z`) + n * 60000).toISOString().slice(0, 16);
 const acMinutes = (a: string, b: string): number => Math.round((Date.parse(`${b}:00Z`) - Date.parse(`${a}:00Z`)) / 60000);
@@ -120,7 +138,7 @@ export class LiveSupplierAccount {
   /** CLOUD ONLY: the basket the supplier's shop sends back, once and in time. Each line says why it cannot be ordered, if it cannot. */
   basketBack(id: string, lines: readonly { item: string; qty: number; price: number }[]): AcRes {
     const v = this.visits.find((x) => x.id === id); if (!v || v.state !== "open") return { ok: false, why: "su_why_state" };
-    if (acMinutes(v.started, this.now()) > SAC.shop_visit.minutes) return { ok: false, why: "su_why_expired" };
+    if (acMinutes(v.started, this.now()) > SAC.shop_visit.minutes) return { ok: false, why: "su_why_visit_old" };
     const a = this.src.agreement(v.agreement)!;
     v.lines = lines.map((l) => { const g = a.lines.find((x) => x.sku === l.item); return { ...l, why: !g ? "sr_why_not_agreed" : !acWhole(l.qty, 1) || !acWhole(l.price, 1) ? "su_why_row_numbers" : l.price > g.price ? "su_why_row_above" : "" }; });
     v.state = "back"; return { ok: true, id, value: v.lines.filter((l) => !l.why).length };
@@ -228,6 +246,21 @@ export class LiveSupplierAccount {
     const rk = this.ranking(a), i = rk.findIndex((b) => b.reg === reg), m = i < 0 ? null : rk[i]!;
     return Object.freeze({ id: a.id, title: a.title, state: this.auctionState(a), starts: a.starts, ends: a.ends, lines: Object.freeze(a.lines.map((l) => Object.freeze({ ...l }))), ceiling: a.ceiling, step: a.step, currency: a.currency,
       mine: m ? Object.freeze({ total: m.total, prices: Object.freeze([...m.prices]), at: m.at }) : null, rank: i < 0 ? null : i + 1, best: a.shows === "rank_and_best" ? rk[0]?.total ?? null : null, next: m ? m.total - a.step : a.ceiling });
+  }
+  /** Everything this supplier may see and do here; one logged look. */
+  viewFor(person: string, reg: string): AcSupplierView | AcRes {
+    const may = this.portal.allowed(person, reg, "view", "account_view", reg); if (!may.ok) return may;
+    this.recheck();
+    const S = this.src, ags = S.agreements.filter((a) => a.reg === reg);
+    return Object.freeze({
+      agreements: Object.freeze(ags.map((a) => { const mine = this.catalogues.filter((c) => c.agreement === a.id), live = this.live(a.id), last = mine[mine.length - 1]; return Object.freeze({ id: a.id, live: live?.rows.length ?? 0, day: live?.day ?? "", waiting: mine.some((c) => c.state === "waiting"), answer: last?.state === "turned_down" ? last.answer : "" }); })),
+      orders: Object.freeze(S.releases.filter((r) => ags.some((a) => a.id === r.agreement)).map((r) => {
+        const lines = r.lines.filter((l, i) => r.lines.findIndex((x) => x.sku === l.sku) === i).map((l) => Object.freeze({ sku: l.sku, price: l.price, ordered: r.lines.filter((x) => x.sku === l.sku).reduce((n, x) => n + x.qty, 0), shipped: this.shipped(r.id, l.sku), invoiced: this.invoiced(r.id, l.sku) }));
+        return Object.freeze({ id: r.id, lines: Object.freeze(lines), open: lines.some((l) => l.shipped < l.ordered), billable: lines.some((l) => l.invoiced < l.shipped) }); })),
+      ships: Object.freeze(this.ships.filter((x) => x.reg === reg).map((x) => Object.freeze({ id: x.id, release: x.release, day: x.day, arrives: x.arrives, ref: x.ref, qty: x.lines.reduce((n, l) => n + l.qty, 0) }))),
+      invoices: Object.freeze(this.invoices.filter((x) => x.reg === reg).map((x) => Object.freeze({ id: x.id, number: x.number, release: x.release, date: x.date, net: x.net, total: x.total, state: x.state, answer: x.answer }))),
+      auctions: Object.freeze(this.auctions.filter((a) => a.invited.includes(reg)).map((a) => this.auctionFor(person, reg, a.id) as AcAuctionView)),
+    });
   }
   cancelAuction(id: string, by: string, reason: string): AcRes {
     const a = this.auction(id); if (!a || ["closed", "cancelled"].includes(this.auctionState(a))) return { ok: false, why: "acl_why_state" };

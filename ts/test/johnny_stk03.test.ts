@@ -68,7 +68,7 @@ test("STK-03 2: a basket from the supplier's shop comes back once, in time, and 
   assert.equal(A.orderBasket(v, "2026-12-10", "ana").value, 36000);                    // 3 docks at the agreed 120.00 = 360.00
   assert.equal(s.releases.length, 1); assert.equal(why(A.orderBasket(v, "2026-12-10", "ana")), "su_why_state");
   const late = A.startVisit(agr, "ana").id!; clock.t = "2026-12-01T10:01";             // 61 minutes later
-  assert.equal(why(A.basketBack(late, [{ item: "DOCK", qty: 1000, price: 12000 }])), "su_why_expired");
+  assert.equal(why(A.basketBack(late, [{ item: "DOCK", qty: 1000, price: 12000 }])), "su_why_visit_old");
 });
 
 /** 10 docks at 120.00 and 20 cables at 9.00: 1,200.00 + 180.00 = 1,380.00. */
