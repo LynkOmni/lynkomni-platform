@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "Natanggap na cash: {amount}",
   "of_act_created": "Idinagdag noong {date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "Naibigay: {n}. Walang ipinapadala hangga't hindi naaprubahan ang mismong kampanya.",
   "cd_e_organisation": "Parehong kompanya",
   "cd_k_see": "Makita ang kanyang datos",
-  "cd_answer_it": "Gawin ngayon"
+  "cd_answer_it": "Gawin ngayon",
+  "ct_f_order": "Paano sila pipirma",
+  "ct_o_in_order": "Magkakasunod, isang tao bawat pagkakataon",
+  "ct_o_together": "Lahat nang magkasabay",
+  "ct_as_signer_refuse": "Tumanggi bilang pipirma",
+  "ct_waits_sign": "Hindi pa napirmahan",
+  "ct_old_wording": "May mas bagong pananalita sa aklatan: {list}",
+  "ct_take_new": "Gamitin ang pinakabagong pananalita",
+  "ct_waits_partner": "Hinihintay ang partner sa pagkakakilanlan"
  }
 }

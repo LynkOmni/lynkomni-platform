@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "已收现金：{amount}",
   "of_act_created": "{date} 添加",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "已移交：{n}。在活动本身获批之前不会发送任何内容。",
   "cd_e_organisation": "相同公司",
   "cd_k_see": "查看自己的数据",
-  "cd_answer_it": "立即执行"
+  "cd_answer_it": "立即执行",
+  "ct_f_order": "签署方式",
+  "ct_o_in_order": "依次签署",
+  "ct_o_together": "所有人同时签署",
+  "ct_as_signer_refuse": "以签署人身份拒签",
+  "ct_waits_sign": "尚未签署",
+  "ct_old_wording": "条款库中有更新的措辞：{list}",
+  "ct_take_new": "使用最新措辞",
+  "ct_waits_partner": "正在等待身份核验合作伙伴"
  }
 }

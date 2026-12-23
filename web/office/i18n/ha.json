@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "Kuɗin hannu da aka karɓa: {amount}",
   "of_act_created": "An ƙara a {date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "An miƙa: {n}. Ba a aika komai sai an amince da kamfen ɗin kansa.",
   "cd_e_organisation": "Kamfani ɗaya",
   "cd_k_see": "Ganin bayanansa",
-  "cd_answer_it": "Yi yanzu"
+  "cd_answer_it": "Yi yanzu",
+  "ct_f_order": "Yadda za su sa hannu",
+  "ct_o_in_order": "Ɗaya bayan ɗaya",
+  "ct_o_together": "Duka a lokaci guda",
+  "ct_as_signer_refuse": "Ƙi a matsayin mai sa hannu",
+  "ct_waits_sign": "Ba a sa hannu ba tukuna",
+  "ct_old_wording": "Akwai sabbin kalmomi a ɗakin: {list}",
+  "ct_take_new": "Yi amfani da sabbin kalmomi",
+  "ct_waits_partner": "Ana jiran abokin hulɗa na shaida"
  }
 }

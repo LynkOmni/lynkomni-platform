@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
  "texts": {
   "agr_batches": "Hantaran pukal",
   "agr_bulk": "Hantar kepada ramai",
@@ -1470,6 +1470,23 @@
   "wk_worker_seasonal": "Bermusim",
   "wk_worker_volunteer": "Sukarelawan",
   "wk_workload": "Beban kerja minggu ini",
-  "wk_works_everywhere": "Berfungsi dalam sebarang pelayar yang telah log masuk dan dalam aplikasi Business, dalam talian dan luar talian."
+  "wk_works_everywhere": "Berfungsi dalam sebarang pelayar yang telah log masuk dan dalam aplikasi Business, dalam talian dan luar talian.",
+  "pay_why_changed": "Ada perubahan sejak gaji ini dikira. Kira semula.",
+  "pay_why_order": "Selesaikan gaji bulan sebelumnya dahulu.",
+  "pay_why_on_leave": "Orang ini bercuti pada hari itu.",
+  "pay_why_future": "Hari itu belum tiba.",
+  "pay_why_books_currency": "Buku akaun ini dalam mata wang lain.",
+  "wf_why_circle": "Pengurus baharu itu orang bawahan orang ini.",
+  "py_owed_back": "Terlebih bayar",
+  "py_owed_back_rule": "Mereka ini sudah berhenti kerja. Minta mereka memulangkan wang ini.",
+  "po_why_future": "Hari itu belum tiba.",
+  "po_why_ended": "Projek ini telah ditutup atau dibatalkan.",
+  "po_why_still_waiting": "Masih ada yang menunggu kelulusan. Luluskan atau tolak dahulu.",
+  "po_why_wbs_in_use": "Bahagian itu sudah mempunyai tugas, kos atau belanjawan.",
+  "po_change_task": "Tukar tugas",
+  "po_f_units_done": "Unit siap",
+  "po_f_units_planned": "Unit dirancang",
+  "po_f_commitment": "Komitmen yang dibayar oleh bil ini",
+  "agr_why_field_name": "Tulis nama medan dengan huruf kecil tanpa ruang, seperti start_day. Sila tukar: {list}"
  }
 }

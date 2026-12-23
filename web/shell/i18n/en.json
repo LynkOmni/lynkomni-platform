@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "9d7b6da162078c654a188c97e5e02a98ba369171cdf4e89fc265b9c0632f092a",
+ "source_sha256": "5b435da1513a4b98e47efa8fac25fc790dee61d7e5b7d63878a4ae8f150df2d6",
  "texts": {
   "account_menu": "Account",
   "action_add": "Add the first one",
@@ -624,6 +624,7 @@
   "ppl_at_sign_out": "Sign out",
   "ppl_at_step_details": "The person and their ID document",
   "ppl_at_today_time": "Today: {h} h {m} min",
+  "ppl_at_id_twice": "This ID document is already registered here. Each person has one record only.",
   "ppl_at_too_few": "This ID document has too few numbers. Please register another ID document for this person.",
   "ppl_at_visiting": "Visiting {name}",
   "ppl_at_visitor_needed": "Type the visitor's name and pick who they are visiting.",

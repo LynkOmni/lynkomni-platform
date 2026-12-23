@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "Otrzymana gotówka: {amount}",
   "of_act_created": "Dodano {date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "Przekazano: {n}. Nic nie zostanie wysłane, dopóki sama kampania nie zostanie zatwierdzona.",
   "cd_e_organisation": "Ta sama firma",
   "cd_k_see": "Zobaczyć swoje dane",
-  "cd_answer_it": "Zrób to teraz"
+  "cd_answer_it": "Zrób to teraz",
+  "ct_f_order": "Sposób podpisywania",
+  "ct_o_in_order": "Jedna osoba po drugiej",
+  "ct_o_together": "Wszyscy naraz",
+  "ct_as_signer_refuse": "Odmów jako podpisujący",
+  "ct_waits_sign": "Jeszcze nie podpisano",
+  "ct_old_wording": "Nowsze brzmienie w bibliotece: {list}",
+  "ct_take_new": "Użyj najnowszego brzmienia",
+  "ct_waits_partner": "Czekamy na partnera tożsamości"
  }
 }

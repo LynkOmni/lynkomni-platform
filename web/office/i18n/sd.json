@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "نقد رقم ملي: {amount}",
   "of_act_created": "{date} تي شامل ڪيو ويو",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "حوالي ڪيا ويا: {n}. جيستائين مهم پاڻ منظور نه ٿئي، ڪجهه به نه موڪليو ويندو.",
   "cd_e_organisation": "ساڳي ڪمپني",
   "cd_k_see": "پنهنجي ڊيٽا ڏسڻ",
-  "cd_answer_it": "هاڻي ڪريو"
+  "cd_answer_it": "هاڻي ڪريو",
+  "ct_f_order": "اهي ڪيئن صحيح ڪندا",
+  "ct_o_in_order": "هڪ ٻئي پٺيان",
+  "ct_o_together": "سڀ گڏجي",
+  "ct_as_signer_refuse": "صحيح ڪندڙ طور انڪار ڪريو",
+  "ct_waits_sign": "اڃا صحيح ناهي ٿي",
+  "ct_old_wording": "لائبريري ۾ نئين عبارت آهي: {list}",
+  "ct_take_new": "سڀ کان نئين عبارت وٺو",
+  "ct_waits_partner": "سڃاڻپ واري ڀائيوار جو انتظار آهي"
  }
 }

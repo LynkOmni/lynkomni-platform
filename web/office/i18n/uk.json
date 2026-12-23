@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "Отримано готівку: {amount}",
   "of_act_created": "Додано {date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "Передано: {n}. Нічого не надсилається, доки не схвалено саму кампанію.",
   "cd_e_organisation": "Та сама компанія",
   "cd_k_see": "Побачити свої дані",
-  "cd_answer_it": "Зробити зараз"
+  "cd_answer_it": "Зробити зараз",
+  "ct_f_order": "Як підписують",
+  "ct_o_in_order": "Один за одним",
+  "ct_o_together": "Усі одразу",
+  "ct_as_signer_refuse": "Відмовитися як підписант",
+  "ct_waits_sign": "Ще не підписано",
+  "ct_old_wording": "Новіше формулювання в бібліотеці: {list}",
+  "ct_take_new": "Узяти найновіше формулювання",
+  "ct_waits_partner": "Чекаємо на партнера з перевірки особи"
  }
 }

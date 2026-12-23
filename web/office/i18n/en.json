@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "Cash received: {amount}",
   "of_act_created": "Added on {date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "Handed over: {n}. Nothing is sent until the campaign itself is approved.",
   "cd_e_organisation": "Same company",
   "cd_k_see": "See their data",
-  "cd_answer_it": "Do it now"
+  "cd_answer_it": "Do it now",
+  "ct_f_order": "How they sign",
+  "ct_o_in_order": "One after another",
+  "ct_o_together": "All at once",
+  "ct_as_signer_refuse": "Refuse as the signer",
+  "ct_waits_sign": "Not signed yet",
+  "ct_old_wording": "Newer wording in the library: {list}",
+  "ct_take_new": "Use the newest wording",
+  "ct_waits_partner": "Waiting for the identity partner"
  }
 }

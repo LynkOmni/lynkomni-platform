@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "Атрымана наяўнымі: {amount}",
   "of_act_created": "Дададзена {date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "Перададзена: {n}. Нічога не адпраўляецца, пакуль не ўхвалена сама кампанія.",
   "cd_e_organisation": "Тая ж кампанія",
   "cd_k_see": "Убачыць свае даныя",
-  "cd_answer_it": "Зрабіць зараз"
+  "cd_answer_it": "Зрабіць зараз",
+  "ct_f_order": "Як падпісваюць",
+  "ct_o_in_order": "Адзін за адным",
+  "ct_o_together": "Усе адразу",
+  "ct_as_signer_refuse": "Адмовіцца як падпісант",
+  "ct_waits_sign": "Яшчэ не падпісана",
+  "ct_old_wording": "Навейшы тэкст у бібліятэцы: {list}",
+  "ct_take_new": "Узяць найноўшы тэкст",
+  "ct_waits_partner": "Чакаем партнёра па праверцы асобы"
  }
 }

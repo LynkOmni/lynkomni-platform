@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
  "texts": {
   "agr_batches": "Các lần gửi hàng loạt",
   "agr_bulk": "Gửi cho nhiều người",
@@ -1470,6 +1470,23 @@
   "wk_worker_seasonal": "Theo mùa",
   "wk_worker_volunteer": "Tình nguyện viên",
   "wk_workload": "Khối lượng việc tuần này",
-  "wk_works_everywhere": "Dùng được trong mọi trình duyệt đã đăng nhập và trong ứng dụng Business, có mạng hay không có mạng."
+  "wk_works_everywhere": "Dùng được trong mọi trình duyệt đã đăng nhập và trong ứng dụng Business, có mạng hay không có mạng.",
+  "pay_why_changed": "Có thay đổi kể từ khi tính bảng lương này. Hãy tính lại.",
+  "pay_why_order": "Hãy hoàn tất bảng lương của tháng trước đó trước.",
+  "pay_why_on_leave": "Người này nghỉ phép vào ngày đó.",
+  "pay_why_future": "Ngày đó chưa đến.",
+  "pay_why_books_currency": "Sổ sách này dùng loại tiền khác.",
+  "wf_why_circle": "Quản lý mới là cấp dưới của người này.",
+  "py_owed_back": "Trả thừa",
+  "py_owed_back_rule": "Những người này đã nghỉ việc. Hãy yêu cầu họ hoàn trả số tiền này.",
+  "po_why_future": "Ngày đó chưa đến.",
+  "po_why_ended": "Dự án này đã đóng hoặc đã hủy.",
+  "po_why_still_waiting": "Vẫn còn mục đang chờ duyệt. Hãy duyệt hoặc từ chối trước.",
+  "po_why_wbs_in_use": "Phần đó đã có công việc, chi phí hoặc ngân sách.",
+  "po_change_task": "Thay đổi công việc",
+  "po_f_units_done": "Đơn vị đã xong",
+  "po_f_units_planned": "Đơn vị dự kiến",
+  "po_f_commitment": "Cam kết mà hóa đơn này thanh toán",
+  "agr_why_field_name": "Viết tên trường bằng chữ thường, không có khoảng trắng, chẳng hạn start_day. Vui lòng sửa: {list}"
  }
 }

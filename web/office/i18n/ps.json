@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "ترلاسه شوې نغدې پیسې: {amount}",
   "of_act_created": "په {date} زیات شو",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "وسپارل شول: {n}. تر هغې چې کمپاین پخپله تصویب نه شي، هېڅ نه لېږل کېږي.",
   "cd_e_organisation": "ورته شرکت",
   "cd_k_see": "د خپلو معلوماتو لیدل",
-  "cd_answer_it": "اوس یې وکړئ"
+  "cd_answer_it": "اوس یې وکړئ",
+  "ct_f_order": "څنګه لاسلیک کوي",
+  "ct_o_in_order": "یو په بل پسې",
+  "ct_o_together": "ټول په یو وخت",
+  "ct_as_signer_refuse": "د لاسلیکوونکي په توګه رد کړئ",
+  "ct_waits_sign": "لا نه دی لاسلیک شوی",
+  "ct_old_wording": "په کتابتون کې نوی متن شته: {list}",
+  "ct_take_new": "تر ټولو نوی متن وکاروئ",
+  "ct_waits_partner": "د هویت شریک ته انتظار دی"
  }
 }

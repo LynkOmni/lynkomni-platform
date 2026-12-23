@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
  "texts": {
   "agr_batches": "Envios em massa",
   "agr_bulk": "Enviar a muitos",
@@ -1470,6 +1470,23 @@
   "wk_worker_seasonal": "Sazonal",
   "wk_worker_volunteer": "Voluntário",
   "wk_workload": "Carga de trabalho esta semana",
-  "wk_works_everywhere": "Funciona em qualquer navegador com sessão iniciada e na app Business, com e sem ligação."
+  "wk_works_everywhere": "Funciona em qualquer navegador com sessão iniciada e na app Business, com e sem ligação.",
+  "pay_why_changed": "Algo mudou desde que esta folha de pagamento foi calculada. Calcule-a de novo.",
+  "pay_why_order": "Termine primeiro a folha do mês anterior.",
+  "pay_why_on_leave": "Essa pessoa está de licença nesse dia.",
+  "pay_why_future": "Esse dia ainda não chegou.",
+  "pay_why_books_currency": "Esta contabilidade está em outra moeda.",
+  "wf_why_circle": "O novo gestor responde a esta pessoa.",
+  "py_owed_back": "Pago a mais",
+  "py_owed_back_rule": "Estas pessoas já saíram. Peça que devolvam este valor.",
+  "po_why_future": "Esse dia ainda não chegou.",
+  "po_why_ended": "Este projeto está encerrado ou cancelado.",
+  "po_why_still_waiting": "Algo ainda aguarda aprovação. Aprove ou recuse primeiro.",
+  "po_why_wbs_in_use": "Essa parte já tem tarefas, custos ou um orçamento.",
+  "po_change_task": "Alterar uma tarefa",
+  "po_f_units_done": "Unidades feitas",
+  "po_f_units_planned": "Unidades planejadas",
+  "po_f_commitment": "Compromisso que esta fatura paga",
+  "agr_why_field_name": "Escreva os nomes dos campos em minúsculas e sem espaços, como start_day. Altere: {list}"
  }
 }

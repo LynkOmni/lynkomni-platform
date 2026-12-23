@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "9d7b6da162078c654a188c97e5e02a98ba369171cdf4e89fc265b9c0632f092a",
+ "source_sha256": "5b435da1513a4b98e47efa8fac25fc790dee61d7e5b7d63878a4ae8f150df2d6",
  "texts": {
   "account_menu": "Cont",
   "action_add": "Adăugați primul",
@@ -1469,6 +1469,7 @@
   "emk_em_motion_driver_phone": "Aplicația șoferului",
   "emk_em_motion_dispatch_desk": "Pupitru de dispecerat",
   "emk_em_sentry_control_room": "Cameră de control",
-  "emk_em_motion_tracker_phone": "Aplicație localizator"
+  "emk_em_motion_tracker_phone": "Aplicație localizator",
+  "ppl_at_id_twice": "Acest act de identitate este deja înregistrat aici. Fiecare persoană are o singură fișă."
  }
 }

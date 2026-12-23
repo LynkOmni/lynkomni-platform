@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "Numerar primit: {amount}",
   "of_act_created": "Adăugat pe {date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "Predate: {n}. Nimic nu se trimite până nu este aprobată campania însăși.",
   "cd_e_organisation": "Aceeași companie",
   "cd_k_see": "Să-și vadă datele",
-  "cd_answer_it": "Fă acum"
+  "cd_answer_it": "Fă acum",
+  "ct_f_order": "Cum semnează",
+  "ct_o_in_order": "Unul după altul",
+  "ct_o_together": "Toți odată",
+  "ct_as_signer_refuse": "Refuzați ca semnatar",
+  "ct_waits_sign": "Încă nesemnat",
+  "ct_old_wording": "Formulare mai nouă în bibliotecă: {list}",
+  "ct_take_new": "Folosiți cea mai nouă formulare",
+  "ct_waits_partner": "Se așteaptă partenerul de identitate"
  }
 }

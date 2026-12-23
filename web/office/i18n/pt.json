@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "Dinheiro recebido: {amount}",
   "of_act_created": "Adicionado em {date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "Entregues: {n}. Nada é enviado até a própria campanha ser aprovada.",
   "cd_e_organisation": "Mesma empresa",
   "cd_k_see": "Ver os seus dados",
-  "cd_answer_it": "Fazer agora"
+  "cd_answer_it": "Fazer agora",
+  "ct_f_order": "Como assinam",
+  "ct_o_in_order": "Um a seguir ao outro",
+  "ct_o_together": "Todos ao mesmo tempo",
+  "ct_as_signer_refuse": "Recusar como signatário",
+  "ct_waits_sign": "Ainda não assinado",
+  "ct_old_wording": "Redação mais recente na biblioteca: {list}",
+  "ct_take_new": "Usar a redação mais recente",
+  "ct_waits_partner": "À espera do parceiro de identidade"
  }
 }

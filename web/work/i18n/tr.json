@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
  "texts": {
   "agr_batches": "Toplu gönderimler",
   "agr_bulk": "Birçok kişiye gönder",
@@ -1470,6 +1470,23 @@
   "wk_worker_seasonal": "Mevsimlik",
   "wk_worker_volunteer": "Gönüllü",
   "wk_workload": "Bu haftaki iş yükü",
-  "wk_works_everywhere": "Oturum açılmış her tarayıcıda ve Business uygulamasında, çevrimiçi ve çevrimdışı çalışır."
+  "wk_works_everywhere": "Oturum açılmış her tarayıcıda ve Business uygulamasında, çevrimiçi ve çevrimdışı çalışır.",
+  "pay_why_changed": "Bu bordro hesaplandıktan sonra bir şey değişti. Yeniden hesaplayın.",
+  "pay_why_order": "Önce önceki ayın bordrosunu bitirin.",
+  "pay_why_on_leave": "Bu kişi o gün izinli.",
+  "pay_why_future": "O gün henüz gelmedi.",
+  "pay_why_books_currency": "Bu defterler başka bir para biriminde.",
+  "wf_why_circle": "Yeni yönetici bu kişiye bağlı çalışıyor.",
+  "py_owed_back": "Fazla ödenen",
+  "py_owed_back_rule": "Bu kişiler işten ayrıldı. Bu tutarı geri ödemelerini isteyin.",
+  "po_why_future": "O gün henüz gelmedi.",
+  "po_why_ended": "Bu proje kapatıldı veya iptal edildi.",
+  "po_why_still_waiting": "Hâlâ onay bekleyen bir şey var. Önce onaylayın veya reddedin.",
+  "po_why_wbs_in_use": "O bölümün zaten görevleri, maliyetleri veya bütçesi var.",
+  "po_change_task": "Görev değiştir",
+  "po_f_units_done": "Tamamlanan birimler",
+  "po_f_units_planned": "Planlanan birimler",
+  "po_f_commitment": "Bu faturanın ödediği taahhüt",
+  "agr_why_field_name": "Alan adlarını küçük harflerle ve boşluksuz yazın, örneğin start_day. Lütfen değiştirin: {list}"
  }
 }

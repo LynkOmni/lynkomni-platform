@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
  "texts": {
   "agr_batches": "Massutskick",
   "agr_bulk": "Skicka till många",
@@ -1470,6 +1470,23 @@
   "wk_worker_seasonal": "Säsongsanställd",
   "wk_worker_volunteer": "Volontär",
   "wk_workload": "Arbetsbelastning den här veckan",
-  "wk_works_everywhere": "Fungerar i alla inloggade webbläsare och i företagsappen, online och offline."
+  "wk_works_everywhere": "Fungerar i alla inloggade webbläsare och i företagsappen, online och offline.",
+  "pay_why_changed": "Något har ändrats sedan den här lönekörningen beräknades. Beräkna den igen.",
+  "pay_why_order": "Avsluta lönekörningen för den tidigare månaden först.",
+  "pay_why_on_leave": "Personen är ledig den dagen.",
+  "pay_why_future": "Den dagen har inte kommit än.",
+  "pay_why_books_currency": "Den här bokföringen förs i en annan valuta.",
+  "wf_why_circle": "Den nya chefen är underställd den här personen.",
+  "py_owed_back": "För mycket utbetalt",
+  "py_owed_back_rule": "De här personerna har slutat. Be dem betala tillbaka detta.",
+  "po_why_future": "Den dagen har inte kommit än.",
+  "po_why_ended": "Det här projektet är avslutat eller avbrutet.",
+  "po_why_still_waiting": "Något väntar fortfarande på godkännande. Godkänn eller avslå det först.",
+  "po_why_wbs_in_use": "Den delen har redan uppgifter, kostnader eller en budget.",
+  "po_change_task": "Ändra en uppgift",
+  "po_f_units_done": "Klara enheter",
+  "po_f_units_planned": "Planerade enheter",
+  "po_f_commitment": "Åtagandet som fakturan betalar",
+  "agr_why_field_name": "Skriv fältnamn med små bokstäver utan mellanslag, till exempel start_day. Ändra: {list}"
  }
 }

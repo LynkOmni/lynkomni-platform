@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "Kontanter mottagna: {amount}",
   "of_act_created": "Tillagd {date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "Överlämnade: {n}. Inget skickas förrän själva kampanjen är godkänd.",
   "cd_e_organisation": "Samma företag",
   "cd_k_see": "Se sina uppgifter",
-  "cd_answer_it": "Gör det nu"
+  "cd_answer_it": "Gör det nu",
+  "ct_f_order": "Så skriver de under",
+  "ct_o_in_order": "En efter en",
+  "ct_o_together": "Alla samtidigt",
+  "ct_as_signer_refuse": "Avböj som undertecknaren",
+  "ct_waits_sign": "Inte undertecknat än",
+  "ct_old_wording": "Nyare formulering i biblioteket: {list}",
+  "ct_take_new": "Använd den nyaste formuleringen",
+  "ct_waits_partner": "Väntar på identitetspartnern"
  }
 }

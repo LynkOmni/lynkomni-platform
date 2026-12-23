@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
  "texts": {
   "agr_batches": "Grupna slanja",
   "agr_bulk": "Pošalji mnogima",
@@ -1470,6 +1470,23 @@
   "wk_worker_seasonal": "Sezonski",
   "wk_worker_volunteer": "Volonter",
   "wk_workload": "Opterećenje ovaj sedmicu",
-  "wk_works_everywhere": "Radi u svakom prijavljenom pretraživaču i u poslovnoj aplikaciji, na mreži i izvan mreže."
+  "wk_works_everywhere": "Radi u svakom prijavljenom pretraživaču i u poslovnoj aplikaciji, na mreži i izvan mreže.",
+  "pay_why_changed": "Nešto se promijenilo otkako je ovaj obračun izračunat. Izračunajte ga ponovo.",
+  "pay_why_order": "Najprije završite obračun za raniji mjesec.",
+  "pay_why_on_leave": "Ta osoba je tog dana na odsustvu.",
+  "pay_why_future": "Taj dan još nije došao.",
+  "pay_why_books_currency": "Ove knjige se vode u drugoj valuti.",
+  "wf_why_circle": "Novi menadžer odgovara ovoj osobi.",
+  "py_owed_back": "Previše isplaćeno",
+  "py_owed_back_rule": "Ove osobe su otišle. Zamolite ih da ovo vrate.",
+  "po_why_future": "Taj dan još nije došao.",
+  "po_why_ended": "Ovaj projekat je zatvoren ili otkazan.",
+  "po_why_still_waiting": "Nešto još čeka odobrenje. Najprije to odobrite ili odbijte.",
+  "po_why_wbs_in_use": "Taj dio već ima zadatke, troškove ili budžet.",
+  "po_change_task": "Promijeni zadatak",
+  "po_f_units_done": "Urađene jedinice",
+  "po_f_units_planned": "Planirane jedinice",
+  "po_f_commitment": "Obaveza koju ovaj račun plaća",
+  "agr_why_field_name": "Pišite nazive polja malim slovima bez razmaka, na primjer start_day. Promijenite: {list}"
  }
 }

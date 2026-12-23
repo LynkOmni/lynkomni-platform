@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "النقد المستلم: {amount}",
   "of_act_created": "أُضيف في {date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "تم التسليم: {n}. لا يُرسل شيء حتى تتم الموافقة على الحملة نفسها.",
   "cd_e_organisation": "الشركة نفسها",
   "cd_k_see": "رؤية بياناته",
-  "cd_answer_it": "افعل ذلك الآن"
+  "cd_answer_it": "افعل ذلك الآن",
+  "ct_f_order": "طريقة التوقيع",
+  "ct_o_in_order": "واحدًا بعد الآخر",
+  "ct_o_together": "الجميع في وقت واحد",
+  "ct_as_signer_refuse": "الرفض بصفة الموقّع",
+  "ct_waits_sign": "لم يوقّع بعد",
+  "ct_old_wording": "صياغة أحدث في المكتبة: {list}",
+  "ct_take_new": "استخدام أحدث صياغة",
+  "ct_waits_partner": "بانتظار شريك التحقق من الهوية"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "9d7b6da162078c654a188c97e5e02a98ba369171cdf4e89fc265b9c0632f092a",
+ "source_sha256": "5b435da1513a4b98e47efa8fac25fc790dee61d7e5b7d63878a4ae8f150df2d6",
  "texts": {
   "account_menu": "Konti",
   "action_add": "Ongeraho icya mbere",
@@ -1469,6 +1469,7 @@
   "emk_em_motion_driver_phone": "Porogaramu y'umushoferi",
   "emk_em_motion_dispatch_desk": "Ibiro byo kohereza",
   "emk_em_sentry_control_room": "Icyumba cy'igenzura",
-  "emk_em_motion_tracker_phone": "Porogaramu ikurikirana"
+  "emk_em_motion_tracker_phone": "Porogaramu ikurikirana",
+  "ppl_at_id_twice": "Iki cyangombwa cy'irangamuntu cyamaze kwandikwa hano. Buri muntu agira inyandiko imwe gusa."
  }
 }

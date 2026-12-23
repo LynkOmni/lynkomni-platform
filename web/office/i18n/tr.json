@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "Alınan nakit: {amount}",
   "of_act_created": "{date} tarihinde eklendi",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "Teslim edilen: {n}. Kampanyanın kendisi onaylanana kadar hiçbir şey gönderilmez.",
   "cd_e_organisation": "Aynı şirket",
   "cd_k_see": "Verilerini görmek",
-  "cd_answer_it": "Şimdi yap"
+  "cd_answer_it": "Şimdi yap",
+  "ct_f_order": "Nasıl imzalarlar",
+  "ct_o_in_order": "Birbiri ardına",
+  "ct_o_together": "Hepsi aynı anda",
+  "ct_as_signer_refuse": "İmzalayan olarak reddet",
+  "ct_waits_sign": "Henüz imzalanmadı",
+  "ct_old_wording": "Kitaplıkta daha yeni metin var: {list}",
+  "ct_take_new": "En yeni metni kullan",
+  "ct_waits_partner": "Kimlik ortağı bekleniyor"
  }
 }

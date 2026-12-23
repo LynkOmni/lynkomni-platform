@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "9d7b6da162078c654a188c97e5e02a98ba369171cdf4e89fc265b9c0632f092a",
+ "source_sha256": "5b435da1513a4b98e47efa8fac25fc790dee61d7e5b7d63878a4ae8f150df2d6",
  "texts": {
   "account_menu": "账户",
   "action_add": "添加第一个",
@@ -1469,6 +1469,7 @@
   "emk_em_motion_driver_phone": "司机应用",
   "emk_em_motion_dispatch_desk": "调度台",
   "emk_em_sentry_control_room": "控制室",
-  "emk_em_motion_tracker_phone": "定位应用"
+  "emk_em_motion_tracker_phone": "定位应用",
+  "ppl_at_id_twice": "此身份证件已在这里登记。每个人只有一份记录。"
  }
 }

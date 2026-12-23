@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "የተቀበለ ጥሬ ገንዘብ: {amount}",
   "of_act_created": "{date} ላይ ታክሏል",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "ተረክቧል፦ {n}። ዘመቻው ራሱ እስኪጸድቅ ድረስ ምንም አይላክም።",
   "cd_e_organisation": "ተመሳሳይ ኩባንያ",
   "cd_k_see": "ውሂቡን ማየት",
-  "cd_answer_it": "አሁን አድርግ"
+  "cd_answer_it": "አሁን አድርግ",
+  "ct_f_order": "እንዴት እንደሚፈርሙ",
+  "ct_o_in_order": "አንዱ ከሌላው በኋላ",
+  "ct_o_together": "ሁሉም በአንድ ጊዜ",
+  "ct_as_signer_refuse": "እንደ ፈራሚ እምቢ በል",
+  "ct_waits_sign": "ገና አልተፈረመም",
+  "ct_old_wording": "በቤተ መጻሕፍቱ ውስጥ አዲስ አጻጻፍ አለ፦ {list}",
+  "ct_take_new": "አዲሱን አጻጻፍ ተጠቀም",
+  "ct_waits_partner": "የማንነት አጋሩን በመጠበቅ ላይ"
  }
 }

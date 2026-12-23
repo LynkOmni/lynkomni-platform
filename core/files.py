@@ -21,6 +21,9 @@ def sniff(data):
         return "blocked"
     for name, magic in FILES["content"]["allowed"].items():
         if magic and head.startswith(magic):
+            also = FILES["content"]["inside"].get(name)          # RIFF is also sound and film: a picture says WEBP further in
+            if also and bytes(data[also["at"]:also["at"] + len(also["hex"]) // 2]).hex() != also["hex"]:
+                continue
             return name
     try:
         text = bytes(data).decode("utf-8")

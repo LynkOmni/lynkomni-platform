@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "Átvett készpénz: {amount}",
   "of_act_created": "Hozzáadva: {date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "Átadva: {n}. Semmi sem megy ki, amíg magát a kampányt jóvá nem hagyják.",
   "cd_e_organisation": "Azonos cég",
   "cd_k_see": "Adatai megtekintése",
-  "cd_answer_it": "Elvégzés most"
+  "cd_answer_it": "Elvégzés most",
+  "ct_f_order": "Az aláírás módja",
+  "ct_o_in_order": "Egymás után",
+  "ct_o_together": "Mindenki egyszerre",
+  "ct_as_signer_refuse": "Elutasítás aláíróként",
+  "ct_waits_sign": "Még nincs aláírva",
+  "ct_old_wording": "Újabb szöveg a záradéktárban: {list}",
+  "ct_take_new": "A legújabb szöveg használata",
+  "ct_waits_partner": "Várakozás a személyazonossági partnerre"
  }
 }

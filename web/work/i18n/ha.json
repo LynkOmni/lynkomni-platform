@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
  "texts": {
   "agr_batches": "Aikawar jama'a",
   "agr_bulk": "Aika ga mutane da yawa",
@@ -1470,6 +1470,23 @@
   "wk_worker_seasonal": "Na yanayi",
   "wk_worker_volunteer": "Mai aikin sa kai",
   "wk_workload": "Nauyin aiki na wannan mako",
-  "wk_works_everywhere": "Yana aiki a kowace mashigar yanar gizo da aka shiga da kuma a manhajar Business, a kan layi da wajen layi."
+  "wk_works_everywhere": "Yana aiki a kowace mashigar yanar gizo da aka shiga da kuma a manhajar Business, a kan layi da wajen layi.",
+  "pay_why_changed": "Wani abu ya canza tun da aka ƙididdige wannan albashi. Sake ƙididdige shi.",
+  "pay_why_order": "Fara kammala albashin watan da ya gabata.",
+  "pay_why_on_leave": "Yana hutu a wannan ranar.",
+  "pay_why_future": "Wannan ranar ba ta zo ba tukuna.",
+  "pay_why_books_currency": "Waɗannan littattafan lissafi suna cikin wani kuɗi daban.",
+  "wf_why_circle": "Sabon manajan yana ƙarƙashin wannan mutum.",
+  "py_owed_back": "An biya fiye da kima",
+  "py_owed_back_rule": "Waɗannan mutane sun bar aiki. Ka nemi su mayar da wannan kuɗi.",
+  "po_why_future": "Wannan ranar ba ta zo ba tukuna.",
+  "po_why_ended": "An rufe ko an soke wannan aikin.",
+  "po_why_still_waiting": "Akwai abin da har yanzu ke jiran amincewa. Fara amincewa da shi ko ka ƙi shi.",
+  "po_why_wbs_in_use": "Wannan ɓangaren yana da ayyuka, kuɗaɗe ko kasafi tuni.",
+  "po_change_task": "Canza wani aiki",
+  "po_f_units_done": "Raka'o'in da aka gama",
+  "po_f_units_planned": "Raka'o'in da aka tsara",
+  "po_f_commitment": "Alƙawarin da wannan lissafin yake biya",
+  "agr_why_field_name": "Rubuta sunayen filaye da ƙananan haruffa ba tare da sarari ba, kamar start_day. Da fatan a canza: {list}"
  }
 }

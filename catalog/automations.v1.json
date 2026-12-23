@@ -2485,7 +2485,7 @@
    "build_section": "3B",
    "family": "lynkqueue",
    "min_tier": "free",
-   "trigger": "schedule:closing",
+   "trigger": "schedule:hourly",
    "action": "Closes tickets still waiting at closing as \"Not served today\"",
    "level": "auto",
    "assist": null,

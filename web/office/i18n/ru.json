@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "Получены наличные: {amount}",
   "of_act_created": "Добавлено {date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "Передано: {n}. Ничего не отправляется, пока не одобрена сама кампания.",
   "cd_e_organisation": "Та же компания",
   "cd_k_see": "Увидеть свои данные",
-  "cd_answer_it": "Сделать сейчас"
+  "cd_answer_it": "Сделать сейчас",
+  "ct_f_order": "Как подписывают",
+  "ct_o_in_order": "Один за другим",
+  "ct_o_together": "Все сразу",
+  "ct_as_signer_refuse": "Отказаться как подписант",
+  "ct_waits_sign": "Ещё не подписано",
+  "ct_old_wording": "Более новая формулировка в библиотеке: {list}",
+  "ct_take_new": "Взять новейшую формулировку",
+  "ct_waits_partner": "Ждём партнёра по проверке личности"
  }
 }

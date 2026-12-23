@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "Contanti ricevuti: {amount}",
   "of_act_created": "Aggiunto il {date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "Consegnate: {n}. Nulla viene inviato finché la campagna stessa non è approvata.",
   "cd_e_organisation": "Stessa azienda",
   "cd_k_see": "Vedere i suoi dati",
-  "cd_answer_it": "Fallo ora"
+  "cd_answer_it": "Fallo ora",
+  "ct_f_order": "Come firmano",
+  "ct_o_in_order": "Uno dopo l’altro",
+  "ct_o_together": "Tutti insieme",
+  "ct_as_signer_refuse": "Rifiuta come chi firma",
+  "ct_waits_sign": "Non ancora firmato",
+  "ct_old_wording": "Formulazione più recente nella raccolta: {list}",
+  "ct_take_new": "Usa la formulazione più recente",
+  "ct_waits_partner": "In attesa del partner di identità"
  }
 }

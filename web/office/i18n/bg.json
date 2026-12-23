@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "Получени пари в брой: {amount}",
   "of_act_created": "Добавено на {date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "Предадени: {n}. Нищо не се изпраща, докато самата кампания не бъде одобрена.",
   "cd_e_organisation": "Същата фирма",
   "cd_k_see": "Да види данните си",
-  "cd_answer_it": "Направи го сега"
+  "cd_answer_it": "Направи го сега",
+  "ct_f_order": "Как подписват",
+  "ct_o_in_order": "Един след друг",
+  "ct_o_together": "Всички наведнъж",
+  "ct_as_signer_refuse": "Откажете като подписващ",
+  "ct_waits_sign": "Още не е подписано",
+  "ct_old_wording": "По-нов текст в библиотеката: {list}",
+  "ct_take_new": "Вземете най-новия текст",
+  "ct_waits_partner": "Чака се партньорът за самоличност"
  }
 }

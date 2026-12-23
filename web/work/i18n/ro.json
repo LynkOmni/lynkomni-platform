@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
  "texts": {
   "agr_batches": "Trimiteri în masă",
   "agr_bulk": "Trimite la mai mulți",
@@ -1470,6 +1470,23 @@
   "wk_worker_seasonal": "Sezonier",
   "wk_worker_volunteer": "Voluntar",
   "wk_workload": "Volumul de muncă săptămâna aceasta",
-  "wk_works_everywhere": "Funcționează în orice browser conectat și în aplicația pentru afaceri, online și offline."
+  "wk_works_everywhere": "Funcționează în orice browser conectat și în aplicația pentru afaceri, online și offline.",
+  "pay_why_changed": "Ceva s-a schimbat de când a fost calculat acest stat de plată. Calculați-l din nou.",
+  "pay_why_order": "Încheiați mai întâi statul de plată al lunii anterioare.",
+  "pay_why_on_leave": "Persoana este în concediu în ziua aceea.",
+  "pay_why_future": "Ziua aceea nu a venit încă.",
+  "pay_why_books_currency": "Aceste registre sunt ținute în altă monedă.",
+  "wf_why_circle": "Noul manager este în subordinea acestei persoane.",
+  "py_owed_back": "Plătit prea mult",
+  "py_owed_back_rule": "Aceste persoane au plecat. Cereți-le să returneze suma.",
+  "po_why_future": "Ziua aceea nu a venit încă.",
+  "po_why_ended": "Acest proiect este închis sau anulat.",
+  "po_why_still_waiting": "Ceva încă așteaptă aprobarea. Aprobați sau refuzați mai întâi.",
+  "po_why_wbs_in_use": "Partea aceea are deja sarcini, costuri sau un buget.",
+  "po_change_task": "Modificați o sarcină",
+  "po_f_units_done": "Unități realizate",
+  "po_f_units_planned": "Unități planificate",
+  "po_f_commitment": "Angajamentul plătit de această factură",
+  "agr_why_field_name": "Scrieți numele câmpurilor cu litere mici, fără spații, de exemplu start_day. Schimbați: {list}"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
  "texts": {
   "agr_batches": "Tömeges küldések",
   "agr_bulk": "Küldés sokaknak",
@@ -1470,6 +1470,23 @@
   "wk_worker_seasonal": "Idénymunkás",
   "wk_worker_volunteer": "Önkéntes",
   "wk_workload": "Munkaterhelés ezen a héten",
-  "wk_works_everywhere": "Bármely bejelentkezett böngészőben és az üzleti alkalmazásban működik, online és offline."
+  "wk_works_everywhere": "Bármely bejelentkezett böngészőben és az üzleti alkalmazásban működik, online és offline.",
+  "pay_why_changed": "Valami megváltozott a bérszámfejtés kiszámítása óta. Számítsa ki újra.",
+  "pay_why_order": "Előbb fejezze be a korábbi hónap bérszámfejtését.",
+  "pay_why_on_leave": "Aznap szabadságon van.",
+  "pay_why_future": "Ez a nap még nem jött el.",
+  "pay_why_books_currency": "Ezt a könyvelést más pénznemben vezetik.",
+  "wf_why_circle": "Az új vezető ennek a személynek a beosztottja.",
+  "py_owed_back": "Túlfizetés",
+  "py_owed_back_rule": "Ezek az emberek már kiléptek. Kérje meg őket, hogy fizessék vissza ezt.",
+  "po_why_future": "Ez a nap még nem jött el.",
+  "po_why_ended": "Ez a projekt le van zárva vagy törölve van.",
+  "po_why_still_waiting": "Valami még jóváhagyásra vár. Előbb hagyja jóvá vagy utasítsa el.",
+  "po_why_wbs_in_use": "Ennek a résznek már vannak feladatai, költségei vagy költségvetése.",
+  "po_change_task": "Feladat módosítása",
+  "po_f_units_done": "Elkészült egységek",
+  "po_f_units_planned": "Tervezett egységek",
+  "po_f_commitment": "A számla által fizetett kötelezettség",
+  "agr_why_field_name": "A mezőneveket kisbetűvel, szóköz nélkül írja, például start_day. Módosítsa: {list}"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "Imali ekhokhwe ngokheshi: {amount}",
   "of_act_created": "Kungezwe ngo-{date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "Kunikezelwe: {n}. Akukho okuthunyelwayo kuze kuvunywe umkhankaso uqobo.",
   "cd_e_organisation": "Inkampani efanayo",
   "cd_k_see": "Ukubona idatha yakhe",
-  "cd_answer_it": "Kwenze manje"
+  "cd_answer_it": "Kwenze manje",
+  "ct_f_order": "Indlela abasayina ngayo",
+  "ct_o_in_order": "Oyedwa emva komunye",
+  "ct_o_together": "Bonke ngesikhathi esisodwa",
+  "ct_as_signer_refuse": "Yenqaba njengosayinayo",
+  "ct_waits_sign": "Akukasayinwa",
+  "ct_old_wording": "Kunamagama amasha kumtapo: {list}",
+  "ct_take_new": "Sebenzisa amagama amasha",
+  "ct_waits_partner": "Kulindwe umlingani wobuwena"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
  "texts": {
   "agr_batches": "שליחות מרוכזות",
   "agr_bulk": "שליחה לרבים",
@@ -1470,6 +1470,23 @@
   "wk_worker_seasonal": "עונתי",
   "wk_worker_volunteer": "מתנדב",
   "wk_workload": "עומס השבוע",
-  "wk_works_everywhere": "עובד בכל דפדפן מחובר ובאפליקציית Business, מקוון ולא מקוון."
+  "wk_works_everywhere": "עובד בכל דפדפן מחובר ובאפליקציית Business, מקוון ולא מקוון.",
+  "pay_why_changed": "משהו השתנה מאז שחושבה המשכורת הזאת. חשבו אותה שוב.",
+  "pay_why_order": "סיימו קודם את המשכורות של החודש הקודם.",
+  "pay_why_on_leave": "העובד בחופשה באותו יום.",
+  "pay_why_future": "היום הזה עוד לא הגיע.",
+  "pay_why_books_currency": "הספרים האלה מנוהלים במטבע אחר.",
+  "wf_why_circle": "המנהל החדש כפוף לאדם הזה.",
+  "py_owed_back": "שולם יותר מדי",
+  "py_owed_back_rule": "האנשים האלה עזבו. בקשו מהם להחזיר את הסכום הזה.",
+  "po_why_future": "היום הזה עוד לא הגיע.",
+  "po_why_ended": "הפרויקט הזה סגור או מבוטל.",
+  "po_why_still_waiting": "משהו עדיין ממתין לאישור. אשרו או דחו אותו קודם.",
+  "po_why_wbs_in_use": "לחלק הזה כבר יש משימות, עלויות או תקציב.",
+  "po_change_task": "שינוי משימה",
+  "po_f_units_done": "יחידות שבוצעו",
+  "po_f_units_planned": "יחידות מתוכננות",
+  "po_f_commitment": "ההתחייבות שהחשבון הזה משלם",
+  "agr_why_field_name": "כתבו שמות שדות באותיות לטיניות קטנות וללא רווחים, למשל start_day. נא לשנות: {list}"
  }
 }

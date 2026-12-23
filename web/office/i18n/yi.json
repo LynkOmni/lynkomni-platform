@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "באָרגעלט באַקומען: {amount}",
   "of_act_created": "צוגעגעבן דעם {date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "איבערגעגעבן: {n}. גאָרנישט ווערט געשיקט ביז דער קאַמפּיין אַליין איז באַשטעטיקט.",
   "cd_e_organisation": "די זעלבע פֿירמע",
   "cd_k_see": "זען זיינע דאַטן",
-  "cd_answer_it": "טאָן עס איצט"
+  "cd_answer_it": "טאָן עס איצט",
+  "ct_f_order": "ווי אַזוי מע שרײַבט אונטער",
+  "ct_o_in_order": "איינער נאָכן אַנדערן",
+  "ct_o_together": "אַלע אין איין מאָל",
+  "ct_as_signer_refuse": "אָפּזאָגן ווי דער אונטערשרײַבער",
+  "ct_waits_sign": "נאָך נישט אונטערגעשריבן",
+  "ct_old_wording": "אַ נײַערער נוסח אין דער ביבליאָטעק: {list}",
+  "ct_take_new": "ניצט דעם נײַסטן נוסח",
+  "ct_waits_partner": "מע וואַרט אויפֿן אידענטיטעט־שותּף"
  }
 }

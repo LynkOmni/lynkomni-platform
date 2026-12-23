@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "Tiền mặt đã nhận: {amount}",
   "of_act_created": "Đã thêm ngày {date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "Đã chuyển giao: {n}. Không gửi gì cho đến khi chính chiến dịch được duyệt.",
   "cd_e_organisation": "Cùng công ty",
   "cd_k_see": "Xem dữ liệu của mình",
-  "cd_answer_it": "Làm ngay"
+  "cd_answer_it": "Làm ngay",
+  "ct_f_order": "Cách ký",
+  "ct_o_in_order": "Lần lượt từng người",
+  "ct_o_together": "Tất cả cùng lúc",
+  "ct_as_signer_refuse": "Từ chối với tư cách người ký",
+  "ct_waits_sign": "Chưa ký",
+  "ct_old_wording": "Có lời văn mới hơn trong thư viện: {list}",
+  "ct_take_new": "Dùng lời văn mới nhất",
+  "ct_waits_partner": "Đang chờ đối tác xác minh danh tính"
  }
 }

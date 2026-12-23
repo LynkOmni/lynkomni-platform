@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
  "texts": {
   "agr_batches": "一括送信の履歴",
   "agr_bulk": "多くの人に送信",
@@ -1470,6 +1470,23 @@
   "wk_worker_seasonal": "季節労働",
   "wk_worker_volunteer": "ボランティア",
   "wk_workload": "今週の仕事量",
-  "wk_works_everywhere": "サインインしたどのブラウザーでも Business アプリでも、オンラインでもオフラインでも使えます。"
+  "wk_works_everywhere": "サインインしたどのブラウザーでも Business アプリでも、オンラインでもオフラインでも使えます。",
+  "pay_why_changed": "この給与計算の後に変更がありました。もう一度計算してください。",
+  "pay_why_order": "先に前の月の給与計算を終えてください。",
+  "pay_why_on_leave": "その日は休暇中です。",
+  "pay_why_future": "その日はまだ来ていません。",
+  "pay_why_books_currency": "この帳簿は別の通貨でつけられています。",
+  "wf_why_circle": "新しい上司はこの人の部下です。",
+  "py_owed_back": "払いすぎ",
+  "py_owed_back_rule": "この人たちは退職しました。この金額の返金を頼んでください。",
+  "po_why_future": "その日はまだ来ていません。",
+  "po_why_ended": "このプロジェクトは終了または中止されています。",
+  "po_why_still_waiting": "まだ承認待ちのものがあります。先に承認するか却下してください。",
+  "po_why_wbs_in_use": "その部分にはすでにタスク、費用、または予算があります。",
+  "po_change_task": "タスクを変更",
+  "po_f_units_done": "完了した単位数",
+  "po_f_units_planned": "計画した単位数",
+  "po_f_commitment": "この請求書で支払う発注",
+  "agr_why_field_name": "項目名は start_day のように英小文字で、空白なしで書いてください。変更してください: {list}"
  }
 }

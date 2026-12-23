@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "เงินสดที่ได้รับ: {amount}",
   "of_act_created": "เพิ่มเมื่อ {date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "ส่งมอบแล้ว: {n} จะไม่มีการส่งใด ๆ จนกว่าแคมเปญเองจะได้รับอนุมัติ",
   "cd_e_organisation": "บริษัทเดียวกัน",
   "cd_k_see": "ดูข้อมูลของตน",
-  "cd_answer_it": "ทำตอนนี้"
+  "cd_answer_it": "ทำตอนนี้",
+  "ct_f_order": "วิธีลงนาม",
+  "ct_o_in_order": "ทีละคนตามลำดับ",
+  "ct_o_together": "ทุกคนพร้อมกัน",
+  "ct_as_signer_refuse": "ปฏิเสธในฐานะผู้ลงนาม",
+  "ct_waits_sign": "ยังไม่ได้ลงนาม",
+  "ct_old_wording": "มีถ้อยคำใหม่กว่าในคลัง: {list}",
+  "ct_take_new": "ใช้ถ้อยคำล่าสุด",
+  "ct_waits_partner": "กำลังรอพันธมิตรตรวจสอบตัวตน"
  }
 }

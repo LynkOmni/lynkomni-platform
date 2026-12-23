@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "Uang tunai diterima: {amount}",
   "of_act_created": "Ditambahkan pada {date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "Diserahkan: {n}. Tidak ada yang dikirim sampai kampanyenya sendiri disetujui.",
   "cd_e_organisation": "Perusahaan sama",
   "cd_k_see": "Melihat datanya",
-  "cd_answer_it": "Lakukan sekarang"
+  "cd_answer_it": "Lakukan sekarang",
+  "ct_f_order": "Cara mereka menandatangani",
+  "ct_o_in_order": "Satu demi satu",
+  "ct_o_together": "Semua sekaligus",
+  "ct_as_signer_refuse": "Tolak sebagai penanda tangan",
+  "ct_waits_sign": "Belum ditandatangani",
+  "ct_old_wording": "Ada bunyi yang lebih baru di pustaka: {list}",
+  "ct_take_new": "Pakai bunyi terbaru",
+  "ct_waits_partner": "Menunggu mitra identitas"
  }
 }

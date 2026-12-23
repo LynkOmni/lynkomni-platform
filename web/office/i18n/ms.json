@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "Tunai diterima: {amount}",
   "of_act_created": "Ditambah pada {date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "Diserahkan: {n}. Tiada apa dihantar sehingga kempen itu sendiri diluluskan.",
   "cd_e_organisation": "Syarikat sama",
   "cd_k_see": "Melihat datanya",
-  "cd_answer_it": "Lakukan sekarang"
+  "cd_answer_it": "Lakukan sekarang",
+  "ct_f_order": "Cara mereka menandatangani",
+  "ct_o_in_order": "Seorang demi seorang",
+  "ct_o_together": "Semua serentak",
+  "ct_as_signer_refuse": "Tolak sebagai penandatangan",
+  "ct_waits_sign": "Belum ditandatangani",
+  "ct_old_wording": "Ada teks lebih baharu dalam pustaka: {list}",
+  "ct_take_new": "Guna teks terbaharu",
+  "ct_waits_partner": "Menunggu rakan kongsi identiti"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "9d7b6da162078c654a188c97e5e02a98ba369171cdf4e89fc265b9c0632f092a",
+ "source_sha256": "5b435da1513a4b98e47efa8fac25fc790dee61d7e5b7d63878a4ae8f150df2d6",
  "texts": {
   "account_menu": "Account",
   "action_add": "Aggiungi il primo",
@@ -1469,6 +1469,7 @@
   "emk_em_motion_driver_phone": "App dell'autista",
   "emk_em_motion_dispatch_desk": "Postazione di smistamento",
   "emk_em_sentry_control_room": "Sala di controllo",
-  "emk_em_motion_tracker_phone": "App localizzatore"
+  "emk_em_motion_tracker_phone": "App localizzatore",
+  "ppl_at_id_twice": "Questo documento d'identità è già registrato qui. Ogni persona ha una sola scheda."
  }
 }

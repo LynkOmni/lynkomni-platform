@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "מזומן שהתקבל: {amount}",
   "of_act_created": "נוסף ב-{date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "נמסרו: {n}. שום דבר לא נשלח עד שהקמפיין עצמו מאושר.",
   "cd_e_organisation": "אותה חברה",
   "cd_k_see": "לראות את הנתונים",
-  "cd_answer_it": "לבצע עכשיו"
+  "cd_answer_it": "לבצע עכשיו",
+  "ct_f_order": "אופן החתימה",
+  "ct_o_in_order": "בזה אחר זה",
+  "ct_o_together": "כולם בבת אחת",
+  "ct_as_signer_refuse": "סירוב בתור החותם",
+  "ct_waits_sign": "עדיין לא נחתם",
+  "ct_old_wording": "נוסח חדש יותר בספרייה: {list}",
+  "ct_take_new": "שימוש בנוסח החדש ביותר",
+  "ct_waits_partner": "ממתינים לשותף אימות הזהות"
  }
 }

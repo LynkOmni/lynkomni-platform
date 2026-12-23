@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "नकद प्राप्त: {amount}",
   "of_act_created": "{date} को जोड़ा गया",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "सौंपे गए: {n}। जब तक अभियान स्वयं स्वीकृत नहीं होता, कुछ नहीं भेजा जाता।",
   "cd_e_organisation": "वही कंपनी",
   "cd_k_see": "अपना डेटा देखना",
-  "cd_answer_it": "अभी करें"
+  "cd_answer_it": "अभी करें",
+  "ct_f_order": "वे कैसे हस्ताक्षर करेंगे",
+  "ct_o_in_order": "एक के बाद एक",
+  "ct_o_together": "सभी एक साथ",
+  "ct_as_signer_refuse": "हस्ताक्षरकर्ता के रूप में मना करें",
+  "ct_waits_sign": "अभी हस्ताक्षर नहीं हुए",
+  "ct_old_wording": "लाइब्रेरी में नया पाठ है: {list}",
+  "ct_take_new": "सबसे नया पाठ लें",
+  "ct_waits_partner": "पहचान साझेदार की प्रतीक्षा है"
  }
 }

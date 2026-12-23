@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "Примљена готовина: {amount}",
   "of_act_created": "Додато {date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "Предато: {n}. Ништа се не шаље док сама кампања не буде одобрена.",
   "cd_e_organisation": "Иста фирма",
   "cd_k_see": "Да види своје податке",
-  "cd_answer_it": "Уради сада"
+  "cd_answer_it": "Уради сада",
+  "ct_f_order": "Како потписују",
+  "ct_o_in_order": "Један за другим",
+  "ct_o_together": "Сви одједном",
+  "ct_as_signer_refuse": "Одбиј као потписник",
+  "ct_waits_sign": "Још није потписано",
+  "ct_old_wording": "Новији текст у библиотеци: {list}",
+  "ct_take_new": "Узми најновији текст",
+  "ct_waits_partner": "Чека се партнер за идентитет"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "받은 현금: {amount}",
   "of_act_created": "{date}에 추가됨",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "넘김: {n}. 캠페인 자체가 승인될 때까지 아무것도 보내지 않습니다.",
   "cd_e_organisation": "같은 회사",
   "cd_k_see": "자신의 데이터 보기",
-  "cd_answer_it": "지금 하기"
+  "cd_answer_it": "지금 하기",
+  "ct_f_order": "서명 방식",
+  "ct_o_in_order": "한 명씩 차례로",
+  "ct_o_together": "모두 동시에",
+  "ct_as_signer_refuse": "서명자로 거절",
+  "ct_waits_sign": "아직 서명하지 않음",
+  "ct_old_wording": "라이브러리에 새 문구가 있습니다: {list}",
+  "ct_take_new": "최신 문구 사용",
+  "ct_waits_partner": "신원 확인 파트너를 기다리는 중입니다"
  }
 }

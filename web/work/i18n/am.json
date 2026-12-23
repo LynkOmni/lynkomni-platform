@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
  "texts": {
   "agr_batches": "ለብዙዎች የተላኩ",
   "agr_bulk": "ለብዙዎች ላክ",
@@ -1470,6 +1470,23 @@
   "wk_worker_seasonal": "ወቅታዊ",
   "wk_worker_volunteer": "በጎ ፈቃደኛ",
   "wk_workload": "የዚህ ሳምንት የሥራ ጫና",
-  "wk_works_everywhere": "በማንኛውም የገባ አሳሽ እና በ Business መተግበሪያ፣ በመስመር ላይ እና ከመስመር ውጭ ይሠራል።"
+  "wk_works_everywhere": "በማንኛውም የገባ አሳሽ እና በ Business መተግበሪያ፣ በመስመር ላይ እና ከመስመር ውጭ ይሠራል።",
+  "pay_why_changed": "ይህ ክፍያ ከተሰላ በኋላ የተለወጠ ነገር አለ። እንደገና ያስሉት።",
+  "pay_why_order": "መጀመሪያ የቀደመውን ወር የደመወዝ ክፍያ ያጠናቅቁ።",
+  "pay_why_on_leave": "በዚያ ቀን ፈቃድ ላይ ናቸው።",
+  "pay_why_future": "ያ ቀን ገና አልደረሰም።",
+  "pay_why_books_currency": "ይህ የሂሳብ መዝገብ በሌላ ምንዛሬ ነው።",
+  "wf_why_circle": "አዲሱ ኃላፊ ለዚህ ሰው ሪፖርት ያደርጋል።",
+  "py_owed_back": "ከሚገባው በላይ የተከፈለ",
+  "py_owed_back_rule": "እነዚህ ሰዎች ሥራ ለቀዋል። ይህን እንዲመልሱ ይጠይቋቸው።",
+  "po_why_future": "ያ ቀን ገና አልደረሰም።",
+  "po_why_ended": "ይህ ፕሮጀክት ተዘግቷል ወይም ተሰርዟል።",
+  "po_why_still_waiting": "አሁንም ማጽደቅ የሚጠብቅ ነገር አለ። መጀመሪያ ያጽድቁት ወይም ውድቅ ያድርጉት።",
+  "po_why_wbs_in_use": "ያ ክፍል አስቀድሞ ተግባራት፣ ወጪዎች ወይም በጀት አለው።",
+  "po_change_task": "ተግባር ይቀይሩ",
+  "po_f_units_done": "የተጠናቀቁ አሃዶች",
+  "po_f_units_planned": "የታቀዱ አሃዶች",
+  "po_f_commitment": "ይህ ደረሰኝ የሚከፍለው ግዴታ",
+  "agr_why_field_name": "የመስክ ስሞችን በትናንሽ የላቲን ፊደላት ያለ ክፍተት ይጻፉ፣ ለምሳሌ start_day። እባክዎ ይቀይሩ፦ {list}"
  }
 }

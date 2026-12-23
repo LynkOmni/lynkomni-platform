@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
  "texts": {
   "agr_batches": "Envois groupés",
   "agr_bulk": "Envoyer à plusieurs",
@@ -1470,6 +1470,23 @@
   "wk_worker_seasonal": "Saisonnier",
   "wk_worker_volunteer": "Bénévole",
   "wk_workload": "Charge de travail cette semaine",
-  "wk_works_everywhere": "Fonctionne dans tout navigateur connecté et dans l'appli Business, en ligne et hors ligne."
+  "wk_works_everywhere": "Fonctionne dans tout navigateur connecté et dans l'appli Business, en ligne et hors ligne.",
+  "pay_why_changed": "Quelque chose a changé depuis le calcul de cette paie. Calculez-la de nouveau.",
+  "pay_why_order": "Terminez d'abord la paie du mois précédent.",
+  "pay_why_on_leave": "Cette personne est en congé ce jour-là.",
+  "pay_why_future": "Ce jour n'est pas encore arrivé.",
+  "pay_why_books_currency": "Ces comptes sont tenus dans une autre devise.",
+  "wf_why_circle": "Le nouveau responsable dépend de cette personne.",
+  "py_owed_back": "Trop payé",
+  "py_owed_back_rule": "Ces personnes sont parties. Demandez-leur de rembourser cette somme.",
+  "po_why_future": "Ce jour n'est pas encore arrivé.",
+  "po_why_ended": "Ce projet est clôturé ou annulé.",
+  "po_why_still_waiting": "Quelque chose attend encore une approbation. Approuvez-le ou refusez-le d'abord.",
+  "po_why_wbs_in_use": "Cette partie a déjà des tâches, des coûts ou un budget.",
+  "po_change_task": "Modifier une tâche",
+  "po_f_units_done": "Unités réalisées",
+  "po_f_units_planned": "Unités prévues",
+  "po_f_commitment": "Engagement réglé par cette facture",
+  "agr_why_field_name": "Écrivez les noms de champs en minuscules et sans espace, comme start_day. À modifier : {list}"
  }
 }

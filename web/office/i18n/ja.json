@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "受け取った現金: {amount}",
   "of_act_created": "{date} に追加",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "引き渡し：{n}。キャンペーン自体が承認されるまで何も送信されません。",
   "cd_e_organisation": "同じ会社",
   "cd_k_see": "自分のデータを見る",
-  "cd_answer_it": "今すぐ行う"
+  "cd_answer_it": "今すぐ行う",
+  "ct_f_order": "署名の進め方",
+  "ct_o_in_order": "1人ずつ順番に",
+  "ct_o_together": "全員同時に",
+  "ct_as_signer_refuse": "署名者として断る",
+  "ct_waits_sign": "まだ署名されていません",
+  "ct_old_wording": "ライブラリに新しい文言があります: {list}",
+  "ct_take_new": "最新の文言を使う",
+  "ct_waits_partner": "本人確認パートナーを待っています"
  }
 }

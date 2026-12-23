@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
  "texts": {
   "agr_batches": "Okuthunyelwe kwabaningi",
   "agr_bulk": "Thumela kwabaningi",
@@ -1470,6 +1470,23 @@
   "wk_worker_seasonal": "Owesizini",
   "wk_worker_volunteer": "Ivolontiya",
   "wk_workload": "Umthwalo womsebenzi waleli sonto",
-  "wk_works_everywhere": "Isebenza kunoma yisiphi isiphequluli esingenwe kuso nakuhlelo lokusebenza lwe-Business, ku-inthanethi nangaphandle kwayo."
+  "wk_works_everywhere": "Isebenza kunoma yisiphi isiphequluli esingenwe kuso nakuhlelo lokusebenza lwe-Business, ku-inthanethi nangaphandle kwayo.",
+  "pay_why_changed": "Kukhona okushintshile selokhu kwabalwa le miholo. Yibale futhi.",
+  "pay_why_order": "Qala uqede imiholo yenyanga edlule.",
+  "pay_why_on_leave": "Lo muntu usekhefini ngalolo suku.",
+  "pay_why_future": "Lolo suku alukafiki.",
+  "pay_why_books_currency": "Lezi zincwadi zezimali zingenye imali.",
+  "wf_why_circle": "Umphathi omusha ungaphansi kwalo muntu.",
+  "py_owed_back": "Ukhokhelwe ngokweqile",
+  "py_owed_back_rule": "Laba bantu sebehambile emsebenzini. Bacele bayibuyisele le mali.",
+  "po_why_future": "Lolo suku alukafiki.",
+  "po_why_ended": "Le phrojekthi ivaliwe noma ikhanseliwe.",
+  "po_why_still_waiting": "Kukhona okusalinde ukugunyazwa. Qala ukugunyaze noma ukwenqabe.",
+  "po_why_wbs_in_use": "Leyo ngxenye isivele inemisebenzi, izindleko noma isabelomali.",
+  "po_change_task": "Shintsha umsebenzi",
+  "po_f_units_done": "Amayunithi aqediwe",
+  "po_f_units_planned": "Amayunithi ahleliwe",
+  "po_f_commitment": "Isibopho esikhokhelwa yile nvoyisi",
+  "agr_why_field_name": "Bhala amagama ezinkambu ngezinhlamvu ezincane ngaphandle kwezikhala, njenge-start_day. Sicela ushintshe: {list}"
  }
 }

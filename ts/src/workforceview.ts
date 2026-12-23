@@ -337,7 +337,7 @@ export class WorkforceView {
     else if (k === "chno") this.open = `refuse:${v}`;
     else if (k === "dono") { if (this.said(E.decideChange(v, false, who, f["nowhy"] ?? ""), "wf_ok_saved")) { this.open = ""; f["nowhy"] = ""; } }
     else if (k === "fix") this.open = `fix:${v}`;
-    else if (k === "dofix") { const fte = (f["fixfte"] ?? "").trim() ? parseAmount((f["fixfte"] ?? "").trim(), 2) ?? -1 : undefined; const r = E.correct(v, { ...(fte !== undefined ? { fte } : {}), ...(f["fixpos"] ? { position: f["fixpos"] } : {}) }, f["fixwhy"] ?? "", who); if (this.said(r, "wf_ok_corrected")) { this.open = ""; f["fixwhy"] = ""; f["fixfte"] = ""; } }
+    else if (k === "dofix") { const fte = (f["fixfte"] ?? "").trim() ? parseAmount((f["fixfte"] ?? "").trim(), 2) ?? -1 : undefined; const r = E.correct(v, { ...(fte !== undefined ? { fte } : {}), ...(f["fixpos"] ? { position: f["fixpos"] } : {}) }, f["fixwhy"] ?? "", who); if (this.said(r, E.changes.find((x) => x.id === r.id)?.state === "waiting" ? "wf_ok_requisition" : "wf_ok_corrected")) { this.open = ""; f["fixwhy"] = ""; f["fixfte"] = ""; } }
     else if (k === "policy") {
       const days = wfHalfOf(f["pdays"]), cap = wfHalfOf(f["pcap"]), wait = Number.parseInt((f["pwait"] ?? "0").trim() || "0", 10), country = (f["pc"] ?? "").trim().toUpperCase();
       const old = E.policies.find((p) => p.country === country);

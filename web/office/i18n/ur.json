@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "نقد رقم وصول: {amount}",
   "of_act_created": "{date} کو شامل کیا گیا",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "حوالے کیے گئے: {n}۔ جب تک خود مہم منظور نہ ہو کچھ نہیں بھیجا جاتا۔",
   "cd_e_organisation": "ایک ہی کمپنی",
   "cd_k_see": "اپنا ڈیٹا دیکھنا",
-  "cd_answer_it": "ابھی کریں"
+  "cd_answer_it": "ابھی کریں",
+  "ct_f_order": "وہ کیسے دستخط کریں گے",
+  "ct_o_in_order": "ایک کے بعد ایک",
+  "ct_o_together": "سب ایک ساتھ",
+  "ct_as_signer_refuse": "دستخط کنندہ کے طور پر انکار کریں",
+  "ct_waits_sign": "ابھی دستخط نہیں ہوئے",
+  "ct_old_wording": "لائبریری میں نئی عبارت ہے: {list}",
+  "ct_take_new": "تازہ ترین عبارت لیں",
+  "ct_waits_partner": "شناختی شراکت دار کا انتظار ہے"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "Pesa taslimu zilizopokelewa: {amount}",
   "of_act_created": "Imeongezwa {date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "Waliokabidhiwa: {n}. Hakuna kinachotumwa hadi kampeni yenyewe iidhinishwe.",
   "cd_e_organisation": "Kampuni ileile",
   "cd_k_see": "Kuona data yake",
-  "cd_answer_it": "Fanya sasa"
+  "cd_answer_it": "Fanya sasa",
+  "ct_f_order": "Jinsi wanavyotia sahihi",
+  "ct_o_in_order": "Mmoja baada ya mwingine",
+  "ct_o_together": "Wote kwa pamoja",
+  "ct_as_signer_refuse": "Kataa kama mtia sahihi",
+  "ct_waits_sign": "Bado haijasainiwa",
+  "ct_old_wording": "Kuna maneno mapya katika maktaba: {list}",
+  "ct_take_new": "Tumia maneno mapya zaidi",
+  "ct_waits_partner": "Tunasubiri mshirika wa utambulisho"
  }
 }

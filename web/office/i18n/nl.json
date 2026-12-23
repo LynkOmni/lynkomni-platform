@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "Contant ontvangen: {amount}",
   "of_act_created": "Toegevoegd op {date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "Overgedragen: {n}. Er wordt niets verzonden tot de campagne zelf is goedgekeurd.",
   "cd_e_organisation": "Zelfde bedrijf",
   "cd_k_see": "Gegevens zien",
-  "cd_answer_it": "Nu doen"
+  "cd_answer_it": "Nu doen",
+  "ct_f_order": "Hoe ze tekenen",
+  "ct_o_in_order": "Na elkaar",
+  "ct_o_together": "Allemaal tegelijk",
+  "ct_as_signer_refuse": "Weigeren als ondertekenaar",
+  "ct_waits_sign": "Nog niet getekend",
+  "ct_old_wording": "Nieuwere tekst in de bibliotheek: {list}",
+  "ct_take_new": "Nieuwste tekst gebruiken",
+  "ct_waits_partner": "Wachten op de identiteitspartner"
  }
 }

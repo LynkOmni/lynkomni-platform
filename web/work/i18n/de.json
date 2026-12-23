@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
  "texts": {
   "agr_batches": "Massenversand",
   "agr_bulk": "An viele senden",
@@ -1470,6 +1470,23 @@
   "wk_worker_seasonal": "Saisonkraft",
   "wk_worker_volunteer": "Ehrenamtlich",
   "wk_workload": "Arbeitslast diese Woche",
-  "wk_works_everywhere": "Funktioniert in jedem angemeldeten Browser und in der Business-App, online und offline."
+  "wk_works_everywhere": "Funktioniert in jedem angemeldeten Browser und in der Business-App, online und offline.",
+  "pay_why_changed": "Seit dieser Abrechnung hat sich etwas geändert. Bitte neu berechnen.",
+  "pay_why_order": "Schließen Sie zuerst die Abrechnung des früheren Monats ab.",
+  "pay_why_on_leave": "Diese Person hat an dem Tag Urlaub.",
+  "pay_why_future": "Dieser Tag ist noch nicht gekommen.",
+  "pay_why_books_currency": "Diese Bücher werden in einer anderen Währung geführt.",
+  "wf_why_circle": "Die neue Führungskraft ist dieser Person unterstellt.",
+  "py_owed_back": "Zu viel gezahlt",
+  "py_owed_back_rule": "Diese Personen haben die Firma verlassen. Fordern Sie den Betrag zurück.",
+  "po_why_future": "Dieser Tag ist noch nicht gekommen.",
+  "po_why_ended": "Dieses Projekt ist abgeschlossen oder storniert.",
+  "po_why_still_waiting": "Etwas wartet noch auf Freigabe. Geben Sie es zuerst frei oder lehnen Sie es ab.",
+  "po_why_wbs_in_use": "Dieser Teil hat bereits Aufgaben, Kosten oder ein Budget.",
+  "po_change_task": "Aufgabe ändern",
+  "po_f_units_done": "Erledigte Einheiten",
+  "po_f_units_planned": "Geplante Einheiten",
+  "po_f_commitment": "Verpflichtung, die diese Rechnung begleicht",
+  "agr_why_field_name": "Schreiben Sie Feldnamen in Kleinbuchstaben ohne Leerzeichen, etwa start_day. Bitte ändern: {list}"
  }
 }

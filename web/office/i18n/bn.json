@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "নগদ পাওয়া গেছে: {amount}",
   "of_act_created": "{date} তারিখে যোগ হয়েছে",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "হস্তান্তর হয়েছে: {n}। ক্যাম্পেইনটি নিজে অনুমোদিত না হওয়া পর্যন্ত কিছুই পাঠানো হয় না।",
   "cd_e_organisation": "একই কোম্পানি",
   "cd_k_see": "নিজের ডেটা দেখা",
-  "cd_answer_it": "এখনই করুন"
+  "cd_answer_it": "এখনই করুন",
+  "ct_f_order": "তাঁরা কীভাবে স্বাক্ষর করবেন",
+  "ct_o_in_order": "একজনের পর একজন",
+  "ct_o_together": "সবাই একসঙ্গে",
+  "ct_as_signer_refuse": "স্বাক্ষরকারী হিসেবে প্রত্যাখ্যান করুন",
+  "ct_waits_sign": "এখনও স্বাক্ষর হয়নি",
+  "ct_old_wording": "লাইব্রেরিতে নতুন লেখা আছে: {list}",
+  "ct_take_new": "সবচেয়ে নতুন লেখা নিন",
+  "ct_waits_partner": "পরিচয় অংশীদারের অপেক্ষা"
  }
 }

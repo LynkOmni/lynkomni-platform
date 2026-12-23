@@ -617,6 +617,7 @@
  "ppl_at_sign_out": "Sign out",
  "ppl_at_step_details": "The person and their ID document",
  "ppl_at_today_time": "Today: {h} h {m} min",
+ "ppl_at_id_twice": "This ID document is already registered here. Each person has one record only.",
  "ppl_at_too_few": "This ID document has too few numbers. Please register another ID document for this person.",
  "ppl_at_visiting": "Visiting {name}",
  "ppl_at_visitor_needed": "Type the visitor's name and pick who they are visiting.",

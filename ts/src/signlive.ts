@@ -22,12 +22,16 @@ export class LiveSign {
   requests: SignRequest[] = []; private n = 0;
   constructor(private today: () => string) {}
   req = (id: string): SignRequest | undefined => this.requests.find((r) => r.id === id);
+  /** Still waiting for someone: neither finished, refused, ended nor cancelled. */
+  open(r: SignRequest): boolean { return ["sent", "partly_signed"].includes(this.state(r)); }
+  /** The day the last signature counted (a partner's yes for an identity-checked one), or null before that. */
+  signedOn(id: string): string | null { const r = this.req(id); return r && this.state(r) === "completed" ? r.history.filter((h) => h.what === "signed" || h.what === "partner_yes").at(-1)?.at ?? null : null; }
   state(r: SignRequest): string { return signRequestState(r.signers, r.signed, r.declined, this.today() > r.until, r.cancelled); }
   /** Who may sign now (in order: only the first who has not signed; together: everyone left). */
   next(r: SignRequest): string[] { return ["completed", "declined", "expired", "cancelled"].includes(this.state(r)) ? [] : nextSigners(SG_F, r.order, r.signers, [...r.signed, ...r.waiting], r.declined); }
   request(o: { doc: string; version: number; hash: string; signers: string[]; level: SignLevel; order?: string; by: string }): SignRes {
     const signers = o.signers.map((s) => s.trim()).filter(Boolean), order = o.order ?? "in_order";
-    if (!signers.length || signers.length > SG_F.signing.max_signers || new Set(signers).size !== signers.length) return { ok: false, why: "sg_why_signers" };
+    if (!signers.length || signers.length > SG_F.signing.max_signers || new Set(signers.map((s) => s.toLowerCase())).size !== signers.length) return { ok: false, why: "sg_why_signers" };
     if (!(O2C.signature.levels as readonly string[]).includes(o.level) || !SG_F.signing.orders.includes(order)) return { ok: false, why: "sg_why_level" };
     if (!/^[0-9a-f]{64}$/.test(o.hash)) return { ok: false, why: "sg_why_changed" };
     const id = `SG-${++this.n}`, day = this.today();
@@ -51,10 +55,11 @@ export class LiveSign {
     else { r.waiting.push(signer); r.history.push({ at: this.today(), who: signer, what: "waiting" }); }
     return { ok: true, id };
   }
-  /** The identity partner's answer for one signer (cloud only): yes makes the signature count; no takes it back. */
+  /** The identity partner's answer for one signer (cloud only): yes makes the signature count; no takes it back. An answer that comes
+   *  after the request was refused, cancelled or ended changes nothing. */
   partnerAnswer(id: string, signer: string, yes: boolean): SignRes {
     const r = this.req(id);
-    if (!r || !r.waiting.includes(signer)) return { ok: false, why: "sg_why_not_waiting" };
+    if (!r || !r.waiting.includes(signer) || !this.open(r)) return { ok: false, why: "sg_why_not_waiting" };
     r.waiting = r.waiting.filter((s) => s !== signer);
     if (yes) r.signed.push(signer);
     r.history.push({ at: this.today(), who: signer, what: yes ? "partner_yes" : "partner_no" });
@@ -68,7 +73,7 @@ export class LiveSign {
   }
   cancel(id: string, by: string): SignRes {
     const r = this.req(id);
-    if (!r || ["completed", "cancelled"].includes(this.state(r))) return { ok: false, why: "sg_why_not_waiting" };
+    if (!r || !this.open(r)) return { ok: false, why: "sg_why_not_waiting" };
     r.cancelled = true; r.history.push({ at: this.today(), who: by, what: "cancelled" });
     return { ok: true, id };
   }

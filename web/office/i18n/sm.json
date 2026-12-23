@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "Tupe ua maua: {amount}",
   "of_act_created": "Faaopoopo i le {date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "Ua tuʻuina atu: {n}. E leai se mea e auina atu seia faʻamaonia le faʻasalalauga lava ia.",
   "cd_e_organisation": "Tutusa le kamupani",
   "cd_k_see": "Vaʻai i ana faʻamatalaga",
-  "cd_answer_it": "Fai nei"
+  "cd_answer_it": "Fai nei",
+  "ct_f_order": "Auala latou te saini ai",
+  "ct_o_in_order": "Tasi i le isi",
+  "ct_o_together": "O tagata uma i le taimi e tasi",
+  "ct_as_signer_refuse": "Teena o le tagata saini",
+  "ct_waits_sign": "E leʻi sainia",
+  "ct_old_wording": "O loʻo i ai ni upu fou i le faletusi: {list}",
+  "ct_take_new": "Faaaoga upu aupito fou",
+  "ct_waits_partner": "O loʻo faatali mo le paaga o le faasinomaga"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "66c8f36d0659dae97548b666fbbd7cf0040dd7b6a913e264a0c057aedd2a2635",
+ "source_sha256": "70e84527b8bcfdf2f156542a567f330a12d5bc1b89a38b7cf99d3939c180a1eb",
  "texts": {
   "of_act_cash": "پول نقد دریافت‌شده: {amount}",
   "of_act_created": "افزوده‌شده در {date}",
@@ -8362,6 +8362,14 @@
   "cd_ok_used": "تحویل شد: {n}. تا خود کمپین تأیید نشود چیزی فرستاده نمی‌شود.",
   "cd_e_organisation": "شرکت یکسان",
   "cd_k_see": "دیدن داده‌هایش",
-  "cd_answer_it": "اکنون انجام بده"
+  "cd_answer_it": "اکنون انجام بده",
+  "ct_f_order": "شیوهٔ امضا",
+  "ct_o_in_order": "یکی پس از دیگری",
+  "ct_o_together": "همه با هم",
+  "ct_as_signer_refuse": "رد کردن به‌عنوان امضاکننده",
+  "ct_waits_sign": "هنوز امضا نشده",
+  "ct_old_wording": "متن تازه‌تر در کتابخانه: {list}",
+  "ct_take_new": "استفاده از تازه‌ترین متن",
+  "ct_waits_partner": "در انتظار شریک بررسی هویت"
  }
 }
