@@ -5,6 +5,7 @@ What changed in each version, in plain words, newest first. Version numbers: `0.
 ## v0.282.0 (2026-12-23)
 LynkMotion tracker phone (pull request #434, lane M4, section 7B; merged in train 4 of 23 December).
 - A worker's own phone can be the tracker, only after they agree and only during their shift, with sharing stopped in one tap, in all 51 languages.
+- Fixed in the train: on the tracker phone and the driver phone, a button alone on its row now takes the whole row and long words wrap (the Tamil "I agree" spilled).
 
 ## v0.281.0 (2026-12-23)
 Developers tab, Track box and sticky button (pull request #432, lane M1, section 5; merged in train 4 of 23 December).
