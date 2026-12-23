@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "pl",
+ "native": "Polski",
+ "source_sha256": "fd7a5ac21bf6a73855373d8fd799710035c968a4b87947be50850222539e617e",
+ "texts": {
+  "mtp_agree": "Zgadzam się",
+  "mtp_agree_1": "Tylko podczas twojej zmiany.",
+  "mtp_agree_2": "Widzą ją tylko właściciel i kierownicy {shop}.",
+  "mtp_agree_3": "Usuwa się sama po czasie ustalonym w planie.",
+  "mtp_agree_4": "Możesz przerwać w każdej chwili.",
+  "mtp_agree_title": "Udostępnianie twojej pozycji w pracy",
+  "mtp_batt": "Bateria: {n}%",
+  "mtp_end": "Zakończ moją zmianę",
+  "mtp_kept": "Pozycje zapisane w tym telefonie: {n}. Zostaną wysłane, gdy będzie połączenie.",
+  "mtp_last": "Bateria prawie pusta: wysłano ostatnią wiadomość.",
+  "mtp_left": "Pominięte, bo nie miały sensu: {n}",
+  "mtp_low": "Słaba bateria: telefon zgłasza się rzadziej.",
+  "mtp_marked": "Zapisane, ale oznaczone jako niepewne: {n}",
+  "mtp_moving": "W ruchu",
+  "mtp_off": "Twoja pozycja nie jest udostępniana",
+  "mtp_on": "Twoja pozycja jest udostępniana firmie {shop}",
+  "mtp_pace": "Tempo zgłaszania: co {n} s",
+  "mtp_sent": "Wysłane pozycje: {n}",
+  "mtp_start": "Zacznij moją zmianę",
+  "mtp_still": "Stoi w miejscu",
+  "mtp_stop": "Przestań udostępniać",
+  "mtp_why_shift": "Nie jesteś na zmianie. Nic nie jest zapisywane.",
+  "title": "Telefon lokalizujący LynkMotion"
+ }
+}

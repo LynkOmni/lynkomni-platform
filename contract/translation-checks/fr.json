@@ -556,9 +556,9 @@
     "voice"
    ],
    "date": "2026-12-23",
-   "fingerprint": "035e110292224f83ecf9b9a505954380e8bebdc9c67841fbd60d3d1e6f4b82fc",
+   "fingerprint": "9bf976d9cfe2617344facfd638d5b9c486a716deec82258e3081ee94455f9d77",
    "retranslated": 0,
-   "texts": 1463
+   "texts": 1464
   },
   "status-page": {
    "checks": [
@@ -696,9 +696,9 @@
     "voice"
    ],
    "date": "2026-12-23",
-   "fingerprint": "b4ea2bd92268684769f323e2066f95c9c20bfc8eecd4d1442b4f1f1d7b9e06f2",
-   "retranslated": 3,
-   "texts": 491
+   "fingerprint": "d2dc9f6892e2971597b71f7713162077e636d80c4a67f6b94d696e7a42a51f8a",
+   "retranslated": 4,
+   "texts": 521
   },
   "work": {
    "checks": [

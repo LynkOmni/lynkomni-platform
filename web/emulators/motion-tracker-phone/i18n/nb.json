@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nb",
+ "native": "Norsk bokmål",
+ "source_sha256": "fd7a5ac21bf6a73855373d8fd799710035c968a4b87947be50850222539e617e",
+ "texts": {
+  "mtp_agree": "Jeg godtar",
+  "mtp_agree_1": "Bare mens du er på vakt.",
+  "mtp_agree_2": "Bare eieren og lederne i {shop} kan se den.",
+  "mtp_agree_3": "Den slettes av seg selv etter tiden abonnementet setter.",
+  "mtp_agree_4": "Du kan stoppe når som helst.",
+  "mtp_agree_title": "Del posisjonen din på jobb",
+  "mtp_batt": "Batteri: {n} %",
+  "mtp_end": "Avslutt vakten min",
+  "mtp_kept": "Posisjoner lagret på denne telefonen: {n}. De sendes når det finnes en forbindelse.",
+  "mtp_last": "Batteriet nesten tomt: en siste melding ble sendt.",
+  "mtp_left": "Utelatt fordi de ikke ga mening: {n}",
+  "mtp_low": "Lavt batteri: telefonen rapporterer sjeldnere.",
+  "mtp_marked": "Lagret, men merket som usikre: {n}",
+  "mtp_moving": "I bevegelse",
+  "mtp_off": "Posisjonen din deles ikke",
+  "mtp_on": "Posisjonen din deles med {shop}",
+  "mtp_pace": "Rapporttakt: hvert {n}. s",
+  "mtp_sent": "Sendte posisjoner: {n}",
+  "mtp_start": "Start vakten min",
+  "mtp_still": "Står stille",
+  "mtp_stop": "Stopp deling",
+  "mtp_why_shift": "Du er ikke på vakt. Ingenting lagres.",
+  "title": "LynkMotion sporingstelefon"
+ }
+}
