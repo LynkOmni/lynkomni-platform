@@ -72,5 +72,14 @@
  "hp_a_reach_person_b1": "Support staff see your data only with your consent, for a limited time. They will never ask for your password, PIN or codes.",
  "hp_a_staff_pin_t": "A staff PIN is locked. What now?",
  "hp_a_staff_pin_s": "After several wrong tries a staff PIN waits, then locks. Nothing on the device is ever wiped.",
- "hp_a_staff_pin_b1": "The owner or a manager resets it on the device. Nobody resets their own."
+ "hp_a_staff_pin_b1": "The owner or a manager resets it on the device. Nobody resets their own.",
+ "hp_t_about": "About LynkOmni",
+ "hp_t_account": "Account",
+ "hp_t_money": "Money",
+ "hp_t_safety": "Safety",
+ "hp_t_selling": "Selling",
+ "hp_t_support": "Support",
+ "hp_service": "Service",
+ "hp_every_service": "Every service",
+ "hp_support": "Talk to support"
 }

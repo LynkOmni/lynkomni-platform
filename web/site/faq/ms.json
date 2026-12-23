@@ -1,0 +1,111 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "ms",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Apakah itu LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni membantu anda menguruskan perniagaan, wang dan kehidupan anda, semuanya daripada satu aplikasi, dalam talian atau luar talian."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bolehkah saya terus menjual tanpa internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ya. Jualan disimpan dengan selamat pada peranti dan dihantar sebaik sahaja sambungan kembali."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Apakah maksud dalam giliran, dihantar, diterima, disahkan dan gagal?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Itulah lima keadaan bagi semua yang anda hantar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Adakah LynkOmni memegang wang saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tidak. Rakan kongsi berlesen yang memegang dan memindahkan wang, bukan LynkOmni."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Apakah yang disimpan LynkOmni pada peranti saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hanya apa yang mengekalkan anda log masuk, pilihan anda sendiri dan kerja yang belum anda hantar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mengapa LynkOmni meminta nama sah saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Peraturan dan rakan kongsi berlesen perlu tahu siapa pemilik sesebuah akaun. Orang lain hanya melihat nama paparan dan nama pengguna anda."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bolehkah saya teruskan dengan Google, Microsoft atau Apple?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ya. Anda tetap mengesahkan nombor telefon dengan kodnya sendiri dan memilih nama pengguna sendiri."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Saya tidak boleh log masuk. Apa yang boleh saya buat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pilih Tidak boleh log masuk? pada skrin log masuk. Ia menunjukkan cara kembali yang telah anda sediakan, yang paling kukuh dahulu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Apakah itu LynkOmni Lite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Aplikasi yang sama, dihantar lebih ringan untuk telefon dengan ruang kecil atau sambungan lemah."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Apakah maksud nama Lynk?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Setiap nama Lynk dipaparkan dengan perkataan mudah yang menyatakan fungsinya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimanakah saya melaporkan masalah atau sesuatu yang tidak selamat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gunakan Laporkan pada tawaran, kedai, mesej atau profil. Laporan anda mendapat rujukannya sendiri dan anda boleh mengikuti statusnya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimanakah saya tahu jika sesuatu perkhidmatan bermasalah?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buka status.lynkomni.com. Ia menunjukkan setiap perkhidmatan untuk negara anda dan apa yang masih berfungsi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimanakah saya menghubungi seseorang?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buka satu soalan di sini dan pilih Masih perlukan bantuan. Apa yang anda tanya dan apa yang anda baca pergi bersama anda."
+   }
+  }
+ ]
+}

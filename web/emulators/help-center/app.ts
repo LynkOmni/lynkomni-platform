@@ -12,7 +12,8 @@ import { Country, EventLog, Words, applyRoot, esc, fitToWidth, pageWaiting, pane
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { brandMark } from "../../../ts/src/brand.js";
 import { LiveHelp } from "../../../ts/src/helplive.js";
-import type { HlpAudience, HlpKind, HlpReader } from "../../../ts/src/helplive.js";
+import type { HlpReader } from "../../../ts/src/helplive.js";
+import { HELP_RULES } from "../../../ts/src/help.generated.js";
 import { helpAct, helpPageHtml } from "../../../ts/src/helpview.js";
 import type { HpLook, HpState } from "../../../ts/src/helpview.js";
 import { wireNotices } from "../../../ts/src/errorbox.js";
@@ -23,20 +24,11 @@ import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 declare const DATA: Build;
 type Stage = "visitor" | "signed_in" | "staff" | "found" | "nothing" | "opened" | "what_was_wrong" | "stuck";
 const STAGES: readonly Stage[] = ["visitor", "signed_in", "staff", "found", "nothing", "opened", "what_was_wrong", "stuck"];
-/** Every article: its kind, who may read it and how many paragraphs its body has. Its words are hp_a_<id>_t, _s and _b1, _b2. */
-const ARTICLES: readonly { id: string; kind: HlpKind; audience: HlpAudience; body: number }[] = [
-  { id: "what_is", kind: "about", audience: "everyone", body: 2 }, { id: "offline", kind: "how_to", audience: "everyone", body: 1 },
-  { id: "states", kind: "how_to", audience: "everyone", body: 1 }, { id: "money", kind: "money", audience: "everyone", body: 1 },
-  { id: "device_keeps", kind: "account", audience: "everyone", body: 1 }, { id: "legal_name_why", kind: "account", audience: "everyone", body: 1 },
-  { id: "legal_name_where", kind: "account", audience: "signed_in", body: 1 }, { id: "outside_sign_in", kind: "account", audience: "everyone", body: 1 },
-  { id: "cant_sign_in", kind: "account", audience: "everyone", body: 1 }, { id: "lite", kind: "how_to", audience: "everyone", body: 1 },
-  { id: "names", kind: "names", audience: "everyone", body: 1 }, { id: "report", kind: "safety", audience: "everyone", body: 1 },
-  { id: "status_where", kind: "how_to", audience: "everyone", body: 1 }, { id: "reach_person", kind: "how_to", audience: "everyone", body: 1 },
-  { id: "staff_pin", kind: "account", audience: "business_staff", body: 1 },
-];
+/** Every article is listed in catalog/help.v1.json (kind, audience, topic, service); its words are hp_a_<id>_t, _s and _b1, _b2. */
+const ARTICLES = HELP_RULES.articles;
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "visitor", ticks: 0 };
 const VISITOR: HlpReader = { account: "", signedIn: false, businessStaff: false, partner: false, staff: false };
-const V: HpState = { reader: VISITOR, q: "", asked: "", open: "", saying: "", stuck: "", online: true, packDay: "" };
+const V: HpState = { reader: VISITOR, q: "", asked: "", open: "", saying: "", stuck: "", online: true, packDay: "", service: "" };
 const VOTES: { reader: HlpReader; id: string; yes: boolean; reason: string }[] = [];     // kept while the sample is rebuilt in another language
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
@@ -55,16 +47,18 @@ function sample(): LiveHelp {
   const h = new LiveHelp({ wren: "writer", eda: "editor", cal: "claims_reviewer" }, { languages: String(Math.max(1, Object.keys(DATA.i18n).length - 1)) });
   for (const a of ARTICLES) {
     const body: string[] = []; for (let i = 1; i <= a.body; i += 1) body.push(t(`hp_a_${a.id}_b${i}`));
-    h.write("wren", { id: a.id, kind: a.kind, service: "", audience: a.audience, title: t(`hp_a_${a.id}_t`), summary: t(`hp_a_${a.id}_s`), body });
+    h.write("wren", { id: a.id, kind: a.kind, service: a.service, audience: a.audience, title: t(`hp_a_${a.id}_t`), summary: t(`hp_a_${a.id}_s`), body });
     h.submit("wren", a.id); h.approve("eda", a.id); h.approve("cal", a.id); h.publish("eda", a.id, TODAY);
   }
   for (const v of VOTES) h.helpful(v.reader, v.id, v.yes, v.reason, TODAY);
   return h;
 }
+/** Where Talk to support leads, shown in the address bar: the support page is its own emulator. */
+let GO = "";
 function page(): string {
   V.online = S.online; if (S.online || V.packDay === "") V.packDay = TODAY;
   const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
-  return `<div class="urlbar">${icon("ui-lock")}<span class="u">lynkomni.com/faq</span></div><div class="tbody">
+  return `<div class="urlbar">${icon("ui-lock")}<span class="u">${esc(GO || "lynkomni.com/faq")}</span></div><div class="tbody">
     <div class="thead">${logo}</div><h1>${esc(t("hp_heading"))}</h1>
     <div class="twait" data-wait-area data-shape="list">${helpPageHtml(sample(), look(), V)}</div>${appShortFooter(C)}</div>`;
 }
@@ -81,16 +75,18 @@ function draw(): void {
 function act(a: string): void {
   if (!a.startsWith("hp:")) return;
   const h = sample(), parts = a.split(":");
+  GO = parts[1] === "support" ? `lynkomni.com${HELP_RULES.hand_over.address}?article=${parts[2] ?? ""}` : "";
+  if (GO) { draw(); return; }
   if (parts[1] === "yes") VOTES.push({ reader: V.reader, id: parts[2] ?? "", yes: true, reason: "" });
   if (parts[1] === "no") VOTES.push({ reader: V.reader, id: parts[3] ?? "", yes: false, reason: parts[2] ?? "" });
   if (helpAct(h, V, look(), a)) draw();
 }
 /** A state of the page for review: who is reading, and where they are in it. */
 function stage(k: Stage): void {
-  S.stage = k;
+  S.stage = k; GO = "";
   const ana: HlpReader = { account: "ana", signedIn: true, businessStaff: false, partner: false, staff: false };
   V.reader = k === "visitor" || k === "nothing" ? VISITOR : k === "staff" ? { ...ana, account: "ben", businessStaff: true } : ana;
-  V.q = ""; V.asked = ""; V.open = ""; V.saying = ""; V.stuck = "";
+  V.q = ""; V.asked = ""; V.open = ""; V.saying = ""; V.stuck = ""; V.service = "";
   if (k === "found") { V.q = t("hp_hint_search"); V.asked = V.q; }
   if (k === "nothing") { V.q = "zzzz qqqq"; V.asked = V.q; }
   if (k === "opened" || k === "what_was_wrong" || k === "stuck") V.open = "offline";
@@ -109,6 +105,7 @@ function main(): void {
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
   document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement; if (i.dataset?.["in"] === "hp:q") V.q = i.value; });
+  document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement; if (i.dataset?.["in"] === "hp:service") { V.service = i.value; V.open = ""; draw(); } });
   document.addEventListener("keydown", (e) => { const i = e.target as HTMLInputElement; if (e.key === "Enter" && i.dataset?.["in"] === "hp:q") { e.preventDefault(); V.q = i.value; act("hp:search"); } });
   document.addEventListener("submit", (e) => { e.preventDefault(); });
   $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });

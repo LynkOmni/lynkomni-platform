@@ -19,6 +19,14 @@
  "review": {"major_minutes": 60, "major_states": ["down"], "publish_within_days": 5, "parts": ["cause", "effect", "done", "changes"], "rule": "A confirmed incident that was down for 60 minutes or more gets What happened within 5 days, with all four parts, sent to those who followed it."},
  "follow": {"scopes": ["service", "country", "incident"], "channels": ["bell", "push", "email"], "never": ["text", "call"], "max_per_account": 200, "rule": "Tell me about this: free ways only (bell, push, email), through the message register, with one tap to stop."},
  "line": {"rule": "Inside a service the status line shows only what touches this person's services and country, with what still works, and nothing at all when everything is normal."},
- "figures": {"rule": "A public figure is shown only from a real measurement with its time; a figure not yet measured says so."},
+ "figures": {"list": ["page_open", "sign_in", "message"], "window_minutes": 60, "min_readings": 5, "rule": "A public figure is the middle of the real measurements of the last hour in whole milliseconds, with the time of the latest one; with fewer than 5 it is not measured yet and the page says so. Never typed and never estimated."},
+ "signals": {"readings": 3, "within_minutes": 15, "clear_readings": 3, "metrics": {
+   "page_open": {"kind": "pages_slow", "over": 3000, "state": "slow"},
+   "sign_in_failed_bp": {"kind": "sign_in", "over": 2000, "state": "partly_down"},
+   "sync_delay_minutes": {"kind": "sync_late", "over": 10, "state": "slow"},
+   "message_delay_minutes": {"kind": "messages_late", "over": 10, "state": "slow"},
+   "payment_wait_minutes": {"kind": "payments_waiting", "over": 10, "state": "slow", "partner": true},
+   "partner_failed_bp": {"kind": "partner_down", "over": 5000, "state": "down", "partner": true}},
+  "rule": "A health signal suggests an incident only after 3 readings in a row over the line within 15 minutes, once while that trouble lasts; a person confirms or dismisses it. The same readings tell a live route (a payment way, an exchange partner) whether to use a partner now: not while its last 3 readings are over the line, and again after 3 good ones. The lines are working values the owner has not approved.", "routes_only": "A route is only rested, never removed, and never moves a payment already sent."},
  "partner_names": {"rule": "A partner's name shows only with its brand licence in the Partner Hub; otherwise the slot's plain word (for example Payment partner).", "slots": ["payments", "cards", "messages", "delivery", "exchange", "identity"]}
 }

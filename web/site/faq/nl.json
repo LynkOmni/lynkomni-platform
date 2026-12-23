@@ -1,0 +1,111 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "nl",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Wat is LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni helpt u uw bedrijf, uw geld en uw leven te regelen, alles vanuit één app, online of offline."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan ik blijven verkopen zonder internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Verkopen worden veilig op het apparaat opgeslagen en verzonden zodra de verbinding terug is."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wat betekenen in wachtrij, verzonden, geaccepteerd, bevestigd en mislukt?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Het zijn de vijf toestanden van alles wat u verzendt."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Houdt LynkOmni mijn geld vast?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nee. Partners met een vergunning houden en verplaatsen geld, nooit LynkOmni."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wat bewaart LynkOmni op mijn apparaat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Alleen wat u ingelogd houdt, uw eigen keuzes en werk dat u nog niet hebt verzonden."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Waarom vraagt LynkOmni om mijn wettelijke naam?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "De wet en partners met een vergunning moeten weten van wie een account is. Alle anderen zien alleen uw weergavenaam en gebruikersnaam."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan ik doorgaan met Google, Microsoft of Apple?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. U bevestigt nog steeds uw telefoonnummer met een eigen code en kiest uw eigen gebruikersnaam."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ik kan niet inloggen. Wat kan ik doen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kies Kunt u niet inloggen? op het inlogscherm. Het toont de manieren om terug te komen die u hebt ingesteld, de sterkste eerst."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wat is LynkOmni Lite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dezelfde app, lichter geleverd voor telefoons met weinig ruimte of een zwakke verbinding."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wat betekenen de Lynk-namen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Elke Lynk-naam wordt getoond met een gewoon woord dat zegt wat hij doet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hoe meld ik een probleem of iets onveiligs?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gebruik Melden bij de advertentie, de winkel, het bericht of het profiel. Uw melding krijgt een eigen referentie en u kunt de status volgen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hoe weet ik of een dienst een probleem heeft?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open status.lynkomni.com. Daar ziet u elke dienst voor uw land en wat nog werkt."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hoe bereik ik een persoon?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open hier een vraag en kies Nog niet opgelost. Wat u vroeg en wat u las, gaat met u mee."
+   }
+  }
+ ]
+}

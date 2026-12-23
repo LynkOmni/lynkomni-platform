@@ -4,6 +4,7 @@
  *  Words live in the page's own pack with the prefix stu_. Acts are stu:<what>:<id>. */
 import { STATUS, STATUS_SERVICES } from "./status.generated.js";
 import { stPercent, stWorks } from "./statuslive.js";
+import type { SgFigure } from "./statussignals.js";
 import type { LiveStatus, StIncident, StPlanned, StState } from "./statuslive.js";
 import { nameById, nameLabel } from "./names.js";
 import { sortedOptions } from "./menuorder.js";
@@ -18,8 +19,10 @@ export interface StuLook {
   lang: string; country: string; countryName: string;
   /** A country code as its name, for an incident limited to some countries. */
   countryOf: (code: string) => string;
+  /** Whole milliseconds, written out in the reader's language. */
+  ms: (n: number) => string;
 }
-export interface StuState { account: string; open: string; asking: string; online: boolean; at: number }
+export interface StuState { account: string; open: string; asking: string; online: boolean; at: number; figures: readonly { figure: SgFigure; ms: number | null; at: number | null }[] }
 
 const stuChip = (L: StuLook, s: StState | "none"): string => `<span class="stu-chip stu-${s}">${L.esc(L.t(`stu_s_${s}`))}</span>`;
 const stuName = (L: StuLook, id: string): string => nameLabel(nameById(id) ?? id, L.t);
@@ -84,7 +87,8 @@ export function statusPageHtml(S: LiveStatus, L: StuLook, st: StuState): string 
       <p class="stu-note">${L.esc(L.t("stu_for", { country: L.countryName }))} · ${L.esc(L.t("stu_checked", { time: L.time(st.at) }))}</p>${stuFollow(S, L, st, "country", L.country)}</section>
     <section class="stu-sec"><h2>${L.esc(L.t("stu_now"))}</h2>${now.length ? now.map((i) => stuIncident(S, L, st, i)).join("") : `<p class="stu-empty">${L.esc(L.t("stu_none_now"))}</p>`}</section>
     <section class="stu-sec"><h2>${L.esc(L.t("stu_planned"))}</h2>${planned.length ? planned.map((p) => stuPlanned(S, L, p, st.at)).join("") : `<p class="stu-empty">${L.esc(L.t("stu_none_planned"))}</p>`}</section>
-    <section class="stu-sec"><h2>${L.esc(L.t("stu_services"))}</h2><p class="stu-note">${L.esc(L.t("stu_services_note"))}</p><ul class="stu-list">${list}</ul></section>`;
+    <section class="stu-sec"><h2>${L.esc(L.t("stu_services"))}</h2><p class="stu-note">${L.esc(L.t("stu_services_note"))}</p><ul class="stu-list">${list}</ul></section>
+    <section class="stu-sec"><h2>${L.esc(L.t("stu_figures"))}</h2><p class="stu-note">${L.esc(L.t("stu_figures_note"))}</p><div class="stu-card"><dl class="stu-dl">${st.figures.map((f) => `<dt>${L.esc(L.t(`stu_fig_${f.figure}`))}</dt><dd>${L.esc(f.ms === null ? L.t("stu_not_measured") : `${L.ms(f.ms)} · ${L.t("stu_checked", { time: L.time(f.at!) })}`)}</dd>`).join("")}</dl></div></section>`;
 }
 
 /** The page's acts. Returns true when something changed and the page should be drawn again. */

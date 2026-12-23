@@ -1,0 +1,111 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "en",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni helps you run your business, your money and your life, all from one app, online or offline."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I keep selling without internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Sales are saved safely on the device and sent the moment the connection returns."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What do queued, sent, accepted, confirmed and failed mean?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "They are the five states of anything you send."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does LynkOmni hold my money?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Licensed partners hold and move money, never LynkOmni."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does LynkOmni keep on my device?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only what keeps you signed in, your own choices, and work you have not sent yet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does LynkOmni ask for my legal name?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The law and licensed partners need to know who holds an account. Everyone else sees only your display name and username."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I continue with Google, Microsoft or Apple?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. You still confirm your phone number with its own code and choose your own username."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I cannot sign in. What can I do?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Choose Can't sign in? on the sign-in screen. It shows the ways back that you set up, strongest first."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is LynkOmni Lite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The same app, delivered lighter for phones with little space or a weak connection."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What do the Lynk names mean?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Every Lynk name is shown with a plain word that says what it does."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I report a problem or something unsafe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use Report on the listing, shop, message or profile. Your report gets its own reference and you can follow its status."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I know if a service has a problem?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open status.lynkomni.com. It shows every service for your country and what still works."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I reach a person?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open a question here and choose Still stuck. What you asked and what you read go with you."
+   }
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "qu",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "¿Imataq LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni yanapasunki negocioykita, qullqiykita, kawsayniykitapas purichinaykipaq, tukuyta huk aplicacionllamanta, tinkisqa utaq mana tinkisqa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Mana internetwan rantikuyta atiymanraqchu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Arí. Rantikusqakuna antakipi allinta waqaychakun, tinkiy kutimuptin hinataq apachikun."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Imatataq ninku suyachkan, apachisqa, chaskisqa, takyachisqa, mana atisqa?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Chaykunam ima apachisqaykipapas pichqa kayninkuna."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿LynkOmnichu qullqiyta hap'in?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mana. Licenciayuq masikunam qullqita hap'inku, kuyuchinkupas, manam hayk'appas LynkOmnichu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Imatataq LynkOmni antakiypi waqaychan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yaykusqallata hap'isuqniykita, kikiykipa akllasqaykikunata, manaraq apachisqayki llamk'aytawan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Imanasqataq LynkOmni legal sutiyta mañakun?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kamachiypas licenciayuq masikunapas yachananku pipa cuentanchus. Wakin runakunaqa rikuchina sutillaykita, usuario sutillaykitawan rikunku."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Google, Microsoft utaq Applewan qatiyta atiymanchu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Arí. Telefono yupayniykitaqa kikinpa codigonwanraqmi takyachinki, kikiykipa usuario sutiykitataq akllanki."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Manam yaykuyta atinichu. ¿Imatataq ruwayman?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yaykuna pantallapi ¿Manachu yaykuyta atinki? nisqata akllay. Churasqayki kutimuna ñankunata rikuchin, aswan sinchi kaq ñawpaqta."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Imataq LynkOmni Lite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kikin aplicacionllam, pisi k'itiyuq utaq pisi kallpa tinkiyniyuq telefonokunapaq aswan llamp'ulla apamusqa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Imatataq ninku Lynk sutikuna?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sapa Lynk suti rikuchikun imatachus ruwan chayta niq mana sasa simiwan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Imaynatataq huk sasachakuyta utaq mana seguro kaqta willayman?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Willay nisqata llamk'achiy anunciopi, tiendapi, willaypi utaq perfilpi. Willasqayki kikinpa referencianta chaskin, imayna kasqantapas qatipayta atinki."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Imaynatataq yachasaq huk servicio sasachakuyniyuq kasqanta?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "status.lynkomni.com nisqata kichay. Suyuykipaq sapa serviciota rikuchin, llamk'achkaqraq kaqtapas."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Imaynatataq huk runaman chayayman?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kaypi huk tapuyta kichaspa Yanapayta munaniraqmi nisqata akllay. Tapusqaykipas ñawinchasqaykipas qanwan kuska rin."
+   }
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "zu",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Yini i-LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "I-LynkOmni ikusiza ukuphatha ibhizinisi lakho, imali yakho nempilo yakho, konke kusuka ku-app eyodwa, uxhunyiwe noma ungaxhunyiwe."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ngingaqhubeka ngithengisa ngaphandle kwe-inthanethi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yebo. Ukuthengisa kulondolozwa ngokuphepha kudivayisi futhi kuthunyelwe lapho uxhumo lubuya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kusho ukuthini ukuthi kulayini, kuthunyelwe, kwamukelwe, kuqinisekisiwe nokuthi kuhlulekile?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yizimo ezinhlanu zanoma yini oyithumelayo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ingabe i-LynkOmni ibamba imali yami?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cha. Ozakwethu abanelayisensi yibo ababamba futhi bahambise imali, hhayi i-LynkOmni nanini."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I-LynkOmni igcinani kudivayisi yami?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kuphela lokho okukugcina ungenile, ukukhetha kwakho nomsebenzi ongakawuthumeli."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kungani i-LynkOmni icela igama lami elisemthethweni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Umthetho nozakwethu abanelayisensi kudingeka bazi ukuthi i-akhawunti ingekabani. Bonke abanye babona kuphela igama lakho elibonisiwe negama lomsebenzisi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ngingaqhubeka nge-Google, i-Microsoft noma i-Apple?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yebo. Usaqinisekisa inombolo yakho yocingo ngekhodi yayo futhi uzikhethele igama lomsebenzisi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Angikwazi ukungena. Ngingenzani?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Khetha Awukwazi ukungena? esikrinini sokungena. Sibonisa izindlela zokubuyela ozimisile, eqine kakhulu kuqala."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yini i-LynkOmni Lite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "I-app efanayo, elethwa ilula kumafoni anesikhala esincane noma uxhumo olubuthaka."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Asho ukuthini amagama e-Lynk?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Igama ngalinye le-Lynk liboniswa negama elilula elisho ukuthi lenzani."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ngiyibika kanjani inkinga noma into engaphephile?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sebenzisa Bika kokufakiwe, esitolo, emyalezweni noma kuphrofayela. Umbiko wakho uthola inkomba yawo futhi ungalandela isimo sawo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ngazi kanjani uma insizakalo inenkinga?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vula i-status.lynkomni.com. Ibonisa insizakalo ngayinye yezwe lakho nalokho okusasebenza."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ngimfinyelela kanjani umuntu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vula umbuzo lapha bese ukhetha Ngisadinga usizo. Okubuzile nokufundile kuhamba nawe."
+   }
+  }
+ ]
+}

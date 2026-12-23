@@ -1,0 +1,111 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "yo",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Kí ni LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni ń ràn ọ́ lọ́wọ́ láti ṣàkóso iṣẹ́ òwò rẹ, owó rẹ àti ìgbésí ayé rẹ, gbogbo rẹ̀ láti inú áàpù kan, lórí ayélujára tàbí láìsí i."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ṣé mo lè máa tà lọ láìsí íńtánẹ́ẹ̀tì?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bẹ́ẹ̀ ni. A ń fi àwọn ọjà títà pamọ́ láìséwu sórí ẹ̀rọ, a sì ń fi wọ́n ránṣẹ́ ní kété tí ìsopọ̀ bá padà."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kí ni ìtumọ̀ wà lórí ìlà, a ti fi ránṣẹ́, a ti gbà á, a ti fìdí rẹ̀ múlẹ̀ àti kùnà?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Àwọn ni ipò márùn-ún ohunkóhun tí o bá fi ránṣẹ́."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ṣé LynkOmni ń mú owó mi dání?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Rárá. Àwọn alábàáṣiṣẹ́ tó ní ìwé-àṣẹ ni wọ́n ń mú owó dání tí wọ́n sì ń gbé e, kì í ṣe LynkOmni láé."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kí ni LynkOmni ń fi pamọ́ sórí ẹ̀rọ mi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kìkì ohun tó ń jẹ́ kí o wà ní wíwọlé, àwọn àṣàyàn tìrẹ àti iṣẹ́ tí o kò tíì fi ránṣẹ́."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kí nìdí tí LynkOmni fi ń béèrè orúkọ mi lábẹ́ òfin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Òfin àti àwọn alábàáṣiṣẹ́ tó ní ìwé-àṣẹ nílò láti mọ ẹni tó ni àkáǹtì. Gbogbo àwọn yòókù ń rí kìkì orúkọ ìfihàn rẹ àti orúkọ aṣàmúlò rẹ."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ṣé mo lè tẹ̀síwájú pẹ̀lú Google, Microsoft tàbí Apple?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bẹ́ẹ̀ ni. O ṣì máa fìdí nọ́ńbà fóònù rẹ múlẹ̀ pẹ̀lú kóòdù tirẹ̀, o sì máa yan orúkọ aṣàmúlò tìrẹ."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mi ò lè wọlé. Kí ni mo lè ṣe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yan O kò lè wọlé? lórí ojú-ìbòjú ìwọlé. Ó ń fi àwọn ọ̀nà ìpadà tí o ti ṣètò hàn, èyí tó lágbára jù lọ ṣáájú."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kí ni LynkOmni Lite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Áàpù kan náà, tí a fi jíṣẹ́ ní fífúyẹ́ fún àwọn fóònù tó ní ààyè kékeré tàbí ìsopọ̀ tí kò lágbára."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kí ni àwọn orúkọ Lynk túmọ̀ sí?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A ń fi orúkọ Lynk kọ̀ọ̀kan hàn pẹ̀lú ọ̀rọ̀ rírọrùn tó sọ ohun tó ń ṣe."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Báwo ni mo ṣe lè jábọ̀ ìṣòro tàbí ohun tí kò ní ààbò?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Lo Jábọ̀ lórí ìpolówó ọjà, ṣọ́ọ̀bù, ìfiránṣẹ́ tàbí profáìlì. Ìjábọ̀ rẹ máa gba nọ́ńbà ìtọ́kasí tirẹ̀, o sì lè tẹ̀lé ipò rẹ̀."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Báwo ni mo ṣe máa mọ̀ bí iṣẹ́ kan bá ní ìṣòro?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ṣí status.lynkomni.com. Ó ń fi iṣẹ́ kọ̀ọ̀kan hàn fún orílẹ̀-èdè rẹ àti ohun tó ṣì ń ṣiṣẹ́."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Báwo ni mo ṣe lè dé ọ̀dọ̀ ènìyàn?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ṣí ìbéèrè kan níbí kí o sì yan Mo ṣì nílò ìrànlọ́wọ́. Ohun tí o béèrè àti ohun tí o kà máa bá ọ lọ."
+   }
+  }
+ ]
+}

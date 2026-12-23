@@ -54,6 +54,14 @@ def problems(r):
     for k, w in r["works"].items():
         if "offline" not in w or "cash" not in w:
             out.append(f"{k}: selling offline and cash always still work")
+    g = r["signals"]
+    if g["readings"] < 3 or g["clear_readings"] != g["readings"] or g["within_minutes"] < g["readings"]:
+        out.append("a signal needs at least three readings in a row, and as many good ones to clear")
+    for m, x in g["metrics"].items():
+        if x["kind"] not in r["kinds"] or x["state"] not in states or x["state"] == "normal" or not isinstance(x["over"], int) or x["over"] < 1:
+            out.append(f"signal {m} names a kind, a state and a whole line of the register")
+    if r["figures"]["min_readings"] < 5:
+        out.append("a public figure needs at least 5 real measurements")
     if "confirm" in r["roles"]["signal"] or r["roles"]["signal"] != ["suggest"]:
         out.append("a health signal only ever suggests")
     if not any("confirm" in v for k, v in r["roles"].items() if k != "signal"):

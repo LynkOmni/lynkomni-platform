@@ -1,0 +1,111 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "nb",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Hva er LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni hjelper deg med å drive virksomheten din, pengene dine og livet ditt, alt fra én app, på nett eller frakoblet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan jeg fortsette å selge uten internett?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Salg lagres trygt på enheten og sendes så snart forbindelsen er tilbake."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hva betyr i kø, sendt, mottatt, bekreftet og mislyktes?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "De er de fem tilstandene for alt du sender."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Holder LynkOmni pengene mine?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nei. Lisensierte partnere holder og flytter penger, aldri LynkOmni."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hva lagrer LynkOmni på enheten min?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bare det som holder deg innlogget, dine egne valg og arbeid du ikke har sendt ennå."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvorfor spør LynkOmni om mitt juridiske navn?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Loven og lisensierte partnere må vite hvem som har en konto. Alle andre ser bare visningsnavnet og brukernavnet ditt."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan jeg fortsette med Google, Microsoft eller Apple?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Du bekrefter likevel telefonnummeret ditt med en egen kode og velger ditt eget brukernavn."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jeg får ikke logget inn. Hva kan jeg gjøre?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Velg Får du ikke logget inn? på innloggingsskjermen. Den viser veiene tilbake som du har satt opp, den sterkeste først."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hva er LynkOmni Lite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Den samme appen, levert lettere for telefoner med lite plass eller svak forbindelse."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hva betyr Lynk-navnene?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hvert Lynk-navn vises med et vanlig ord som sier hva det gjør."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvordan melder jeg fra om et problem eller noe utrygt?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bruk Rapporter på annonsen, butikken, meldingen eller profilen. Rapporten din får sin egen referanse, og du kan følge statusen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvordan vet jeg om en tjeneste har et problem?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Åpne status.lynkomni.com. Der vises hver tjeneste for landet ditt og hva som fortsatt virker."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvordan når jeg en person?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Åpne et spørsmål her og velg Står fortsatt fast. Det du spurte om og det du leste, følger med deg."
+   }
+  }
+ ]
+}

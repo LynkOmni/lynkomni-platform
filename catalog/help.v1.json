@@ -18,5 +18,26 @@
  "facts": {"rule": "A fact is written {fact:name} and filled when the article is drawn. An article with an unknown fact, or with a typed amount of money, cannot be published."},
  "schedule": {"rule": "An article may carry a publish day and an end day; nothing shows before or after them."},
  "offline": {"rule": "The offline pack holds the same published articles for everyone per language, with the day it was made."},
- "structured_data": {"rule": "FAQ structured data is built from the same source, only for articles whose audience is everyone."}
+ "structured_data": {"rule": "FAQ structured data is built from the same source, only for articles whose audience is everyone."},
+ "topics": ["about", "account", "money", "safety", "selling", "support"],
+ "topics_rule": "Every article has one topic, and a service when it is about one (its id in catalog/names.v1.json, empty when it is about all of LynkOmni). The help page groups by topic and narrows by service; both lists are A to Z in the reader's language.",
+ "hand_over": {"address": "/support", "rule": "Still stuck opens LynkSupport with the question and the article already attached, so nobody repeats themselves; the article is not suggested again."},
+ "articles_from": "web/emulators/help-center",
+ "articles": [
+  {"id": "what_is", "kind": "about", "audience": "everyone", "body": 2, "topic": "about", "service": ""},
+  {"id": "offline", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "selling", "service": "pos"},
+  {"id": "states", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "selling", "service": "pos"},
+  {"id": "money", "kind": "money", "audience": "everyone", "body": 1, "topic": "money", "service": ""},
+  {"id": "device_keeps", "kind": "account", "audience": "everyone", "body": 1, "topic": "account", "service": ""},
+  {"id": "legal_name_why", "kind": "account", "audience": "everyone", "body": 1, "topic": "account", "service": ""},
+  {"id": "legal_name_where", "kind": "account", "audience": "signed_in", "body": 1, "topic": "account", "service": ""},
+  {"id": "outside_sign_in", "kind": "account", "audience": "everyone", "body": 1, "topic": "account", "service": ""},
+  {"id": "cant_sign_in", "kind": "account", "audience": "everyone", "body": 1, "topic": "account", "service": ""},
+  {"id": "lite", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "about", "service": ""},
+  {"id": "names", "kind": "names", "audience": "everyone", "body": 1, "topic": "about", "service": ""},
+  {"id": "report", "kind": "safety", "audience": "everyone", "body": 1, "topic": "safety", "service": "safety"},
+  {"id": "status_where", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "support", "service": "status"},
+  {"id": "reach_person", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "support", "service": "support"},
+  {"id": "staff_pin", "kind": "account", "audience": "business_staff", "body": 1, "topic": "account", "service": "pos"}
+ ]
 }

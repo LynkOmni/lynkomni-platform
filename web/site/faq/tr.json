@@ -1,0 +1,111 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "tr",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "LynkOmni nedir?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni işinizi, paranızı ve hayatınızı yönetmenize yardım eder; hepsi tek bir uygulamadan, çevrimiçi veya çevrimdışı."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "İnternet olmadan satışa devam edebilir miyim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Evet. Satışlar cihaza güvenle kaydedilir ve bağlantı geri gelir gelmez gönderilir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Sırada, gönderildi, kabul edildi, onaylandı ve başarısız ne demek?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bunlar gönderdiğiniz her şeyin beş durumudur."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni paramı tutuyor mu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hayır. Parayı lisanslı ortaklar tutar ve taşır, asla LynkOmni değil."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni cihazımda ne saklıyor?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yalnızca oturumunuzu açık tutanı, kendi tercihlerinizi ve henüz göndermediğiniz işleri."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni neden yasal adımı soruyor?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yasaların ve lisanslı ortakların bir hesabın kime ait olduğunu bilmesi gerekir. Diğer herkes yalnızca görünen adınızı ve kullanıcı adınızı görür."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Google, Microsoft veya Apple ile devam edebilir miyim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Evet. Telefon numaranızı yine kendi koduyla onaylar ve kendi kullanıcı adınızı seçersiniz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Oturum açamıyorum. Ne yapabilirim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oturum açma ekranında Oturum açamıyor musunuz? seçeneğini seçin. Ayarladığınız geri dönüş yollarını, en güçlüsü önce olacak şekilde gösterir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni Lite nedir?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Aynı uygulama, az alanı veya zayıf bağlantısı olan telefonlar için daha hafif sunulur."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Lynk adları ne anlama geliyor?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Her Lynk adı, ne yaptığını söyleyen sade bir sözcükle gösterilir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bir sorunu veya güvensiz bir şeyi nasıl bildiririm?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "İlanda, mağazada, mesajda veya profilde Bildir seçeneğini kullanın. Bildiriminiz kendi referansını alır ve durumunu izleyebilirsiniz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bir hizmette sorun olduğunu nasıl anlarım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "status.lynkomni.com adresini açın. Ülkeniz için her hizmeti ve hâlâ çalışanları gösterir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bir kişiye nasıl ulaşırım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Burada bir soru açın ve Hâlâ takıldım seçeneğini seçin. Sorduğunuz ve okuduğunuz şeyler sizinle birlikte gider."
+   }
+  }
+ ]
+}

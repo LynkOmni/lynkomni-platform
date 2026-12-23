@@ -1,0 +1,111 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "vi",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "LynkOmni là gì?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni giúp bạn điều hành việc kinh doanh, tiền bạc và cuộc sống, tất cả từ một ứng dụng, trực tuyến hoặc ngoại tuyến."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Tôi có thể tiếp tục bán hàng khi không có internet không?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Có. Đơn bán được lưu an toàn trên thiết bị và gửi đi ngay khi có kết nối trở lại."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Đang chờ, đã gửi, đã nhận, đã xác nhận và thất bại nghĩa là gì?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Đó là năm trạng thái của bất cứ thứ gì bạn gửi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni có giữ tiền của tôi không?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Không. Đối tác có giấy phép giữ và chuyển tiền, không bao giờ là LynkOmni."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni lưu gì trên thiết bị của tôi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Chỉ những gì giữ cho bạn đăng nhập, các lựa chọn của riêng bạn và công việc bạn chưa gửi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Vì sao LynkOmni hỏi tên pháp lý của tôi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pháp luật và đối tác có giấy phép cần biết ai sở hữu tài khoản. Những người khác chỉ thấy tên hiển thị và tên người dùng của bạn."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Tôi có thể tiếp tục bằng Google, Microsoft hoặc Apple không?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Có. Bạn vẫn xác nhận số điện thoại bằng mã riêng và chọn tên người dùng của riêng mình."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Tôi không đăng nhập được. Tôi có thể làm gì?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Chọn Không đăng nhập được? trên màn hình đăng nhập. Màn hình đó hiện các cách quay lại bạn đã thiết lập, cách mạnh nhất trước."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni Lite là gì?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vẫn là ứng dụng đó, được cung cấp nhẹ hơn cho điện thoại ít dung lượng hoặc kết nối yếu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Các tên Lynk nghĩa là gì?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mỗi tên Lynk được hiện kèm một từ đơn giản cho biết nó làm gì."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Làm sao để báo cáo một vấn đề hoặc điều gì đó không an toàn?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dùng Báo cáo trên tin đăng, cửa hàng, tin nhắn hoặc hồ sơ. Báo cáo của bạn có mã tham chiếu riêng và bạn có thể theo dõi trạng thái."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Làm sao biết một dịch vụ đang gặp sự cố?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mở status.lynkomni.com. Trang đó hiện từng dịch vụ cho quốc gia của bạn và những gì vẫn hoạt động."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Làm sao để gặp một người hỗ trợ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mở một câu hỏi tại đây và chọn Vẫn cần trợ giúp. Điều bạn đã hỏi và bài bạn đã đọc sẽ đi cùng bạn."
+   }
+  }
+ ]
+}

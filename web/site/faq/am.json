@@ -1,0 +1,111 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "am",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "LynkOmni ምንድን ነው?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni ንግድዎን፣ ገንዘብዎን እና ሕይወትዎን ከአንድ መተግበሪያ፣ በመስመር ላይም ሆነ ከመስመር ውጭ፣ እንዲያስተዳድሩ ይረዳዎታል።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ያለ ኢንተርኔት መሸጥ መቀጠል እችላለሁ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "አዎ። ሽያጮች በመሣሪያው ላይ በደህና ይቀመጣሉ፣ ግንኙነቱ እንደተመለሰም ይላካሉ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "በወረፋ ላይ፣ ተልኳል፣ ተቀባይነት አግኝቷል፣ ተረጋግጧል እና አልተሳካም ምን ማለት ናቸው?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "የሚልኩት ማንኛውም ነገር አምስቱ ሁኔታዎች ናቸው።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni ገንዘቤን ይይዛል?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "አይ። ገንዘብ የሚይዙትና የሚያንቀሳቅሱት ፈቃድ ያላቸው አጋሮች ናቸው፣ LynkOmni በጭራሽ አይደለም።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni በመሣሪያዬ ላይ ምን ያስቀምጣል?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "እንደገቡ የሚያቆይዎትን፣ የራስዎን ምርጫዎች እና ገና ያልላኩትን ሥራ ብቻ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni ሕጋዊ ስሜን ለምን ይጠይቃል?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ሕጉ እና ፈቃድ ያላቸው አጋሮች መለያው የማን እንደሆነ ማወቅ አለባቸው። ሌሎች ሁሉ የሚያዩት የማሳያ ስምዎንና የተጠቃሚ ስምዎን ብቻ ነው።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "በGoogle፣ Microsoft ወይም Apple መቀጠል እችላለሁ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "አዎ። አሁንም የስልክ ቁጥርዎን በራሱ ኮድ ያረጋግጣሉ፣ የራስዎን የተጠቃሚ ስምም ይመርጣሉ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "መግባት አልቻልኩም። ምን ማድረግ እችላለሁ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "በመግቢያ ማያ ገጹ ላይ መግባት አልቻሉም? የሚለውን ይምረጡ። ያዘጋጁዋቸውን የመመለሻ መንገዶች ያሳያል፣ በጣም ጠንካራው ቀድሞ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni Lite ምንድን ነው?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ያው መተግበሪያ፣ አነስተኛ ቦታ ወይም ደካማ ግንኙነት ላላቸው ስልኮች ቀለል ብሎ የቀረበ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "የLynk ስሞች ምን ማለት ናቸው?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "እያንዳንዱ የLynk ስም ምን እንደሚሰራ ከሚናገር ቀላል ቃል ጋር ይታያል።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ችግርን ወይም ደህንነቱ ያልተጠበቀ ነገርን እንዴት ሪፖርት አደርጋለሁ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "በዝርዝሩ፣ በሱቁ፣ በመልእክቱ ወይም በመገለጫው ላይ ሪፖርት አድርግ የሚለውን ይጠቀሙ። ሪፖርትዎ የራሱ ማጣቀሻ ያገኛል፣ ሁኔታውንም መከታተል ይችላሉ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "አንድ አገልግሎት ችግር እንዳለበት እንዴት አውቃለሁ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "status.lynkomni.com ይክፈቱ። ለአገርዎ እያንዳንዱን አገልግሎት እና አሁንም የሚሰራውን ያሳያል።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ሰው እንዴት አገኛለሁ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "እዚህ አንድ ጥያቄ ከፍተው አሁንም እገዛ እፈልጋለሁ የሚለውን ይምረጡ። የጠየቁትና ያነበቡት ከእርስዎ ጋር ይሄዳል።"
+   }
+  }
+ ]
+}

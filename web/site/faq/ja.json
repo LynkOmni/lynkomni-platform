@@ -1,0 +1,111 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "ja",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "LynkOmni とは？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni は、仕事もお金も暮らしも、オンラインでもオフラインでも、ひとつのアプリで管理できるようにします。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "インターネットがなくても販売を続けられますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "はい。販売は端末に安全に保存され、接続が戻りしだい送信されます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "待機中、送信済み、受付済み、確認済み、失敗とは何ですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "送信するものすべてに共通する5つの状態です。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni は私のお金を預かりますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "いいえ。お金を預かり動かすのは認可を受けたパートナーであり、LynkOmni ではありません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni は私の端末に何を保存しますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "サインイン状態を保つもの、あなた自身の設定、まだ送信していない作業だけです。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni はなぜ本名を尋ねるのですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "法律と認可を受けたパートナーは、アカウントの持ち主を知る必要があります。ほかの人に見えるのは表示名とユーザー名だけです。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Google、Microsoft、Apple で続行できますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "はい。その場合も電話番号を専用のコードで確認し、自分のユーザー名を選びます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "サインインできません。どうすればよいですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "サインイン画面でサインインできませんか？を選んでください。設定済みの復帰方法が、最も安全なものから順に表示されます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni Lite とは？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "同じアプリを、空き容量が少ない端末や接続が弱い端末向けに軽くして届けるものです。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Lynk の名前にはどんな意味がありますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Lynk の名前にはそれぞれ、何をするものかを表すやさしい言葉が添えられています。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "問題や安全でないことを報告するには？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "出品、ショップ、メッセージ、プロフィールにある報告を使ってください。報告には専用の参照番号が付き、状況を確認できます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "サービスに問題があるかどうかを知るには？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "status.lynkomni.com を開いてください。あなたの国の各サービスと、引き続き使えるものが表示されます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "担当者に連絡するには？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ここで質問を開き、まだ解決しないを選んでください。質問した内容と読んだ記事が一緒に引き継がれます。"
+   }
+  }
+ ]
+}

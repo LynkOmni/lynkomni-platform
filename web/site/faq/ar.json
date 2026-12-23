@@ -1,0 +1,111 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "ar",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "ما هو LynkOmni؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "يساعدك LynkOmni على إدارة عملك ومالك وحياتك، كل ذلك من تطبيق واحد، متصلًا أو غير متصل."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "هل أستطيع مواصلة البيع بدون إنترنت؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "نعم. تُحفظ المبيعات بأمان على الجهاز وتُرسل فور عودة الاتصال."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ماذا تعني في الانتظار، أُرسل، قُبل، تأكّد وفشل؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "هي الحالات الخمس لأي شيء ترسله."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "هل يحتفظ LynkOmni بأموالي؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "لا. الشركاء المرخصون هم من يحتفظون بالأموال وينقلونها، وليس LynkOmni أبدًا."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ماذا يحفظ LynkOmni على جهازي؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "فقط ما يبقيك مسجّل الدخول، واختياراتك أنت، والعمل الذي لم ترسله بعد."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "لماذا يطلب LynkOmni اسمي القانوني؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "يحتاج القانون والشركاء المرخصون إلى معرفة صاحب الحساب. الآخرون جميعًا يرون فقط اسم العرض واسم المستخدم."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "هل أستطيع المتابعة عبر Google أو Microsoft أو Apple؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "نعم. تؤكد رقم هاتفك برمز خاص به وتختار اسم المستخدم بنفسك."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "لا أستطيع تسجيل الدخول. ماذا أفعل؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "اختر لا تستطيع تسجيل الدخول؟ في شاشة تسجيل الدخول. تعرض طرق العودة التي أعددتها، والأقوى أولًا."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ما هو LynkOmni Lite؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "التطبيق نفسه، يُقدَّم بحجم أخف للهواتف ذات المساحة القليلة أو الاتصال الضعيف."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ماذا تعني أسماء Lynk؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "يظهر كل اسم Lynk مع كلمة بسيطة تقول ما يفعله."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "كيف أبلّغ عن مشكلة أو شيء غير آمن؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "استخدم إبلاغ في الإعلان أو المتجر أو الرسالة أو الملف الشخصي. يحصل بلاغك على مرجع خاص به ويمكنك متابعة حالته."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "كيف أعرف أن في خدمة ما مشكلة؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "افتح status.lynkomni.com. يعرض كل خدمة لبلدك وما زال يعمل منها."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "كيف أصل إلى شخص؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "افتح سؤالًا هنا واختر ما زلت أحتاج إلى مساعدة. ما سألت عنه وما قرأته ينتقلان معك."
+   }
+  }
+ ]
+}

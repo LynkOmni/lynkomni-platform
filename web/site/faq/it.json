@@ -1,0 +1,111 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "it",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Che cos'è LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni ti aiuta a gestire la tua attività, il tuo denaro e la tua vita, tutto da un'unica app, online o offline."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Posso continuare a vendere senza internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sì. Le vendite vengono salvate in sicurezza sul dispositivo e inviate appena torna la connessione."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Che cosa significano in coda, inviato, accettato, confermato e non riuscito?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sono i cinque stati di tutto ciò che invii."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni custodisce il mio denaro?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Sono i partner autorizzati a custodire e muovere il denaro, mai LynkOmni."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Che cosa conserva LynkOmni sul mio dispositivo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Solo ciò che ti mantiene connesso, le tue scelte e il lavoro che non hai ancora inviato."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Perché LynkOmni chiede il mio nome legale?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "La legge e i partner autorizzati devono sapere chi è titolare di un account. Tutti gli altri vedono solo il tuo nome visualizzato e il tuo nome utente."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Posso continuare con Google, Microsoft o Apple?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sì. Confermi comunque il tuo numero di telefono con il suo codice e scegli il tuo nome utente."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Non riesco ad accedere. Che cosa posso fare?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Scegli Non riesci ad accedere? nella schermata di accesso. Mostra i modi per rientrare che hai impostato, il più sicuro per primo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Che cos'è LynkOmni Lite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "La stessa app, fornita più leggera per telefoni con poco spazio o connessione debole."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Che cosa significano i nomi Lynk?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ogni nome Lynk è mostrato con una parola semplice che dice cosa fa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Come segnalo un problema o qualcosa di non sicuro?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usa Segnala sull'annuncio, sul negozio, sul messaggio o sul profilo. La tua segnalazione riceve un proprio riferimento e puoi seguirne lo stato."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Come faccio a sapere se un servizio ha un problema?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Apri status.lynkomni.com. Mostra ogni servizio per il tuo paese e ciò che funziona ancora."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Come parlo con una persona?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Apri una domanda qui e scegli Ho ancora bisogno di aiuto. Ciò che hai chiesto e ciò che hai letto ti accompagnano."
+   }
+  }
+ ]
+}

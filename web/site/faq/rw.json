@@ -1,0 +1,111 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "rw",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "LynkOmni ni iki?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni igufasha gucunga ubucuruzi bwawe, amafaranga yawe n'ubuzima bwawe, byose uhereye kuri porogaramu imwe, uri kuri interineti cyangwa utayiriho."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nshobora gukomeza kugurisha nta interineti?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yego. Ibyagurishijwe bibikwa neza ku gikoresho bikoherezwa interineti ikimara kugaruka."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ku murongo, byoherejwe, byakiriwe, byemejwe na byanze bisobanura iki?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ni imimerere itanu y'ikintu cyose wohereza."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ese LynkOmni ibika amafaranga yanjye?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oya. Abafatanyabikorwa bafite uruhushya ni bo babika bakanimura amafaranga, ntabwo ari LynkOmni na rimwe."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni ibika iki ku gikoresho cyanjye?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gusa ibituma ukomeza kwinjira, amahitamo yawe bwite n'akazi utarohereza."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kuki LynkOmni isaba izina ryanjye ryemewe n'amategeko?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Amategeko n'abafatanyabikorwa bafite uruhushya bakeneye kumenya nyiri konti. Abandi bose babona gusa izina ryawe rigaragara n'izina ukoresha."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nshobora gukomeza nkoresheje Google, Microsoft cyangwa Apple?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yego. Uracyemeza nimero ya telefoni yawe ukoresheje kode yayo kandi ugahitamo izina ukoresha ryawe bwite."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Sinshobora kwinjira. Nakora iki?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hitamo Ntushobora kwinjira? kuri ecran yo kwinjira. Yerekana inzira zo kugaruka washyizeho, ikomeye kurusha izindi ikabanza."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni Lite ni iki?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ni ya porogaramu imwe, itangwa yoroheje kuri telefoni zifite umwanya muto cyangwa interineti idakomeye."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Amazina ya Lynk asobanura iki?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buri zina rya Lynk ryerekanwa hamwe n'ijambo ryoroshye rivuga icyo rikora."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Namenyesha nte ikibazo cyangwa ikintu kidatekanye?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Koresha Menyesha ku itangazo, ku iduka, ku butumwa cyangwa ku mwirondoro. Raporo yawe ihabwa nimero yayo kandi ushobora gukurikirana aho igeze."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nabwirwa n'iki ko serivisi ifite ikibazo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fungura status.lynkomni.com. Yerekana buri serivisi y'igihugu cyawe n'ibigikora."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nagera nte ku muntu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fungura ikibazo hano uhitemo Ndacyakeneye ubufasha. Ibyo wabajije n'ibyo wasomye bijyana nawe."
+   }
+  }
+ ]
+}

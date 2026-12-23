@@ -16,6 +16,9 @@ export interface HlpText { title: string; summary: string; body: string[] }
 export interface HlpArticle extends HlpText { id: string; kind: HlpKind; service: string; audience: HlpAudience; side: (typeof HELP_RULES.sides)[number]; version: number; state: HlpState;
   writer: string; approvals: string[]; publish: string; end: string; reviewed: string }
 export interface HlpReader { account: string; signedIn: boolean; businessStaff: boolean; partner: boolean; staff: boolean }
+export type HlpTopic = (typeof HELP_RULES.topics)[number];
+/** The topic of an article of the register; an article written later shows under support until it is listed. */
+export const hlpTopic = (id: string): HlpTopic => HELP_RULES.articles.find((a) => a.id === id)?.topic ?? "support";
 export interface HlpHit { id: string; score: number; title: string; summary: string }
 export interface HlpAnswer { id: string; title: string; sentences: string[] }
 

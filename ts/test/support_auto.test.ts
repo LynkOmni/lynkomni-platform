@@ -82,3 +82,7 @@ test("each can be switched off, a promise stays, and the record of a run holds n
   const { S, A } = all(); A.switch("sla-timer", false); A.switch("support-first-line", false); const id = S.open(ask({ topic: "technical" })).id!; assert.equal(A.firstLine(id, at(0, 9)), null); S.person(id, at(0, 9)); assert.deepEqual(A.timer(at(0, 16)), []); assert.equal(S.find(id)!.promise, at(0, 17));
   A.switch("sla-timer", true); assert.equal(A.timer(at(0, 16)).length, 1); A.mail(mail({ sender: "ref:secret", text: "My private words" })); const log = JSON.stringify(A.runs); assert.ok(!log.includes("secret") && !log.includes("private")); assert.ok(A.runs.every((r) => r.why !== ""));
 });
+test("still stuck: the article goes with the person and is not suggested again", () => {
+  const { S, A } = all(), id = A.fromHelp(ask({ topic: "technical", text: "The printer has a paper jam" }), "paper_jam").id!, c = S.find(id)!; assert.deepEqual(c.tried, ["paper_jam"]); assert.equal(c.step, "waiting"); assert.deepEqual(S.handover(id), { question: "The printer has a paper jam", tried: ["paper_jam"], answers: [] });
+  S.assign(at(0, 9)); assert.equal(A.suggest("ana", id, at(0, 9))!.answer, null); assert.deepEqual(S.find(A.fromHelp(ask({ topic: "technical" }), "no_such").id!)!.tried, []);
+});

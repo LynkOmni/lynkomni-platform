@@ -1,0 +1,111 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "sv",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Vad är LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni hjälper dig att sköta ditt företag, dina pengar och ditt liv, allt från en app, online eller offline."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan jag fortsätta sälja utan internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Försäljningar sparas säkert på enheten och skickas så snart anslutningen är tillbaka."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Vad betyder i kö, skickad, mottagen, bekräftad och misslyckad?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "De är de fem tillstånden för allt du skickar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Håller LynkOmni mina pengar?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nej. Licensierade partner håller och flyttar pengar, aldrig LynkOmni."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Vad sparar LynkOmni på min enhet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bara det som håller dig inloggad, dina egna val och arbete du inte har skickat än."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Varför frågar LynkOmni efter mitt juridiska namn?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Lagen och licensierade partner behöver veta vem som har ett konto. Alla andra ser bara ditt visningsnamn och användarnamn."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan jag fortsätta med Google, Microsoft eller Apple?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Du bekräftar ändå ditt telefonnummer med en egen kod och väljer ditt eget användarnamn."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jag kan inte logga in. Vad kan jag göra?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Välj Kan du inte logga in? på inloggningsskärmen. Den visar vägarna tillbaka som du har ställt in, den starkaste först."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Vad är LynkOmni Lite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Samma app, levererad lättare för telefoner med lite utrymme eller svag anslutning."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Vad betyder Lynk-namnen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Varje Lynk-namn visas med ett vanligt ord som säger vad det gör."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur anmäler jag ett problem eller något osäkert?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Använd Anmäl på annonsen, butiken, meddelandet eller profilen. Din anmälan får en egen referens och du kan följa dess status."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur vet jag om en tjänst har problem?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Öppna status.lynkomni.com. Där visas varje tjänst för ditt land och vad som fortfarande fungerar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur når jag en person?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Öppna en fråga här och välj Fortfarande fast. Det du frågade och det du läste följer med dig."
+   }
+  }
+ ]
+}

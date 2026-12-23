@@ -53,3 +53,6 @@
 .hp-hand { padding: 10px; border-radius: var(--radius-card); border: 1px solid var(--border-subtle); background: var(--bg-surface); display: flex; flex-direction: column; gap: 6px; }
 .hp-hand ul { margin: 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
 .hp-q:focus-visible, .hp-btns button:focus-visible, .hp-field input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.hp-topic { margin: 14px 0 6px; font: 700 14px var(--font-heading); color: var(--text-primary); overflow-wrap: anywhere; }
+.hp-field select { inline-size: 100%; min-height: 48px; }
+.hp-go { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: var(--radius-control); background: var(--brand-primary); color: var(--on-brand); font: 600 14px var(--font-body); text-decoration: none; box-sizing: border-box; overflow-wrap: anywhere; }

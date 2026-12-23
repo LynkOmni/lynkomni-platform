@@ -1,0 +1,111 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "zh-Hant",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "什麼是 LynkOmni？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni 協助您打理生意、資金和生活，全部在一個應用程式中完成，線上或離線皆可。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "沒有網路時還能繼續銷售嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以。銷售紀錄會安全地儲存在裝置上，連線恢復後立即傳送。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "排隊中、已傳送、已接收、已確認和失敗分別是什麼意思？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "它們是您傳送的任何內容的五種狀態。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni 會保管我的錢嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "不會。資金由持牌合作夥伴保管和移轉，絕不是 LynkOmni。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni 在我的裝置上保存什麼？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "只保存讓您維持登入的內容、您自己的選擇以及您尚未傳送的工作。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni 為什麼要我的法定姓名？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "法律和持牌合作夥伴需要知道帳戶屬於誰。其他人只能看到您的顯示名稱和使用者名稱。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "我可以使用 Google、Microsoft 或 Apple 繼續嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以。您仍需用獨立的驗證碼確認手機號碼，並選擇自己的使用者名稱。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "我無法登入。該怎麼辦？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "在登入畫面選擇無法登入？。它會顯示您已設定的找回方式，最安全的排在最前。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "什麼是 LynkOmni Lite？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "同一個應用程式，以更輕量的方式提供給儲存空間小或網路較弱的手機。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Lynk 名稱是什麼意思？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "每個 Lynk 名稱都搭配一個說明其用途的白話詞語。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "如何檢舉問題或不安全的情況？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "在商品資訊、商店、訊息或個人檔案上使用檢舉。您的檢舉會有自己的編號，您可以查看其進度。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "如何知道某項服務出了問題？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "開啟 status.lynkomni.com。它會顯示您所在國家的每項服務以及仍可使用的部分。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "如何聯絡真人？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "在這裡開啟一個問題並選擇仍需協助。您問過和讀過的內容會隨您一起轉交。"
+   }
+  }
+ ]
+}

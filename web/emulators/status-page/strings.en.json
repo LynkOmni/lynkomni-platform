@@ -81,5 +81,11 @@
  "stu_x_cause": "A security certificate ran out.",
  "stu_x_effect": "New sign-ins failed. Devices that were already signed in kept working.",
  "stu_x_done": "We renewed the certificate and checked every region.",
- "stu_x_changes": "Renewal dates are now checked every day."
+ "stu_x_changes": "Renewal dates are now checked every day.",
+ "stu_fig_page_open": "Opening a page",
+ "stu_fig_sign_in": "Signing in",
+ "stu_not_measured": "Not measured yet.",
+ "stu_figures_note": "The middle of the real measurements of the last hour.",
+ "stu_figures": "Figures",
+ "stu_fig_message": "Messages"
 }

@@ -1,0 +1,111 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "de",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Was ist LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni hilft Ihnen, Ihr Geschäft, Ihr Geld und Ihr Leben zu führen, alles aus einer App, online oder offline."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kann ich ohne Internet weiterverkaufen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Verkäufe werden sicher auf dem Gerät gespeichert und gesendet, sobald die Verbindung zurück ist."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Was bedeuten in Warteschlange, gesendet, angenommen, bestätigt und fehlgeschlagen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Das sind die fünf Zustände von allem, was Sie senden."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Verwahrt LynkOmni mein Geld?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nein. Lizenzierte Partner verwahren und bewegen Geld, niemals LynkOmni."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Was speichert LynkOmni auf meinem Gerät?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nur das, was Sie angemeldet hält, Ihre eigenen Einstellungen und Arbeit, die Sie noch nicht gesendet haben."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Warum fragt LynkOmni nach meinem amtlichen Namen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Das Gesetz und lizenzierte Partner müssen wissen, wem ein Konto gehört. Alle anderen sehen nur Ihren Anzeigenamen und Ihren Benutzernamen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kann ich mit Google, Microsoft oder Apple fortfahren?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Sie bestätigen trotzdem Ihre Telefonnummer mit einem eigenen Code und wählen Ihren eigenen Benutzernamen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ich kann mich nicht anmelden. Was kann ich tun?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Wählen Sie Anmeldung nicht möglich? auf dem Anmeldebildschirm. Dort stehen die Wege zurück, die Sie eingerichtet haben, der sicherste zuerst."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Was ist LynkOmni Lite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dieselbe App, leichter ausgeliefert für Handys mit wenig Speicher oder schwacher Verbindung."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Was bedeuten die Lynk-Namen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Jeder Lynk-Name wird mit einem einfachen Wort gezeigt, das sagt, was er tut."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie melde ich ein Problem oder etwas Unsicheres?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nutzen Sie Melden beim Angebot, beim Shop, bei der Nachricht oder beim Profil. Ihre Meldung erhält eine eigene Referenz und Sie können ihren Stand verfolgen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie erfahre ich, ob ein Dienst ein Problem hat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Öffnen Sie status.lynkomni.com. Dort sehen Sie jeden Dienst für Ihr Land und was weiterhin funktioniert."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie erreiche ich eine Person?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Öffnen Sie hier eine Frage und wählen Sie Noch nicht gelöst. Was Sie gefragt und gelesen haben, begleitet Sie."
+   }
+  }
+ ]
+}
