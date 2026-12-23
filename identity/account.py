@@ -386,6 +386,18 @@ class Account:
         s.db.execute("update acct_idchecks set state=?, partner=?, answered=? where lover=?", (state, partner, _now(now), lover)); s.db.commit()
         if confirmed: s.emit(r[0], "IdentityCheckConfirmed", {"lynkid": s._lynkid(r[0]), "lover": lover, "partner": partner}, now)
         return state
+    def checks_of(s, person):
+        """The person's own identity checks as LynkCheck's engine reads them (the groundwork of My checks): the record, why it
+        was asked and the result; never a document, a name or a number."""
+        from core import checks as CK
+        return [{"lover": lover, "purpose": purpose, **CK.outcome("account.identity", state)}
+                for lover, purpose, state in s.db.execute("select lover, purpose, state from acct_idchecks where person=? order by requested, lover", (person,))]
+    def age_check_result(s, lover):
+        """The partner's age answer as LynkCheck's engine reads it: passed, not passed or waiting; never the date or the age."""
+        from core import checks as CK
+        r = s.db.execute("select state from acct_age_idchecks where lover=?", (lover,)).fetchone()
+        if not r: raise ValueError("no such age check")
+        return {"lover": lover, **CK.outcome("account.age_id", r[0])}
     def identity_confirmed(s, person):
         return s.db.execute("select 1 from acct_idchecks where person=? and state='confirmed'", (person,)).fetchone() is not None
     def change_username(s, person, new, now=None):

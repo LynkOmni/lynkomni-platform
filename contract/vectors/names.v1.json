@@ -130,20 +130,21 @@
    "icon": "product-mpay",
    "spoken": "Link M Pay",
    "similar": [
-    "LynkCheckout",
+    "LynkCart",
     "LynkRecover"
    ]
   },
   {
-   "name": "LynkCheckout",
-   "brand_first": "LynkCheckout (Pay links & QR)",
-   "plain_first": "Pay links & QR (LynkCheckout)",
+   "name": "LynkCart",
+   "brand_first": "LynkCart (Pay links & QR)",
+   "plain_first": "Pay links & QR (LynkCart)",
    "part_of": null,
    "icon": "product-checkout",
-   "spoken": "Link Checkout",
+   "spoken": "Link Cart",
    "similar": [
     "LynkMPay",
-    "LynkRecover"
+    "LynkRecover",
+    "LynkVCard"
    ]
   },
   {
@@ -155,7 +156,7 @@
    "spoken": "Link Recover",
    "similar": [
     "LynkMPay",
-    "LynkCheckout"
+    "LynkCart"
    ]
   },
   {
@@ -165,7 +166,9 @@
    "part_of": null,
    "icon": "product-vcard",
    "spoken": "Link V Card",
-   "similar": []
+   "similar": [
+    "LynkCart"
+   ]
   },
   {
    "name": "LynkAcc",
@@ -420,6 +423,15 @@
    "part_of": null,
    "icon": "product-vote",
    "spoken": "Link Vote",
+   "similar": []
+  },
+  {
+   "name": "LynkCheck",
+   "brand_first": "LynkCheck (Check)",
+   "plain_first": "Check (LynkCheck)",
+   "part_of": null,
+   "icon": "product-check",
+   "spoken": "Link Check",
    "similar": []
   },
   {
@@ -907,21 +919,20 @@
    "plain_first": "No names here."
   },
   {
-   "text": "Paid with LynkCheckout. LynkCheckout again.",
-   "expect": "Paid with LynkCheckout (Pay links & QR). LynkCheckout again.",
-   "plain_first": "Paid with Pay links & QR (LynkCheckout). LynkCheckout again."
+   "text": "Paid with LynkCart. LynkCart again.",
+   "expect": "Paid with LynkCart (Pay links & QR). LynkCart again.",
+   "plain_first": "Paid with Pay links & QR (LynkCart). LynkCart again."
   }
  ],
  "paper": [
   {
    "lines": [
-    "Paid by LynkCheckout",
+    "Paid by LynkCart",
     "LynkMPay"
    ],
    "width": 24,
    "expect": [
-    "LynkCheckout: Pay links",
-    "  & QR",
+    "LynkCart: Pay links & QR",
     "LynkMPay: Payments"
    ]
   },
@@ -982,6 +993,10 @@
   {
    "old": "LynkProject",
    "expect": "LynkProj"
+  },
+  {
+   "old": "LynkCheckout",
+   "expect": "LynkCart"
   },
   {
    "old": "LynkShield",

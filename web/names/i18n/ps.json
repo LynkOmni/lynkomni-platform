@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
+ "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
  "texts": {
   "nm_academy": "کورسونه او روزنه",
   "nm_acc": "محاسبه",
@@ -20,6 +20,7 @@
   "nm_cctv": "امنیتي کامرې",
   "nm_cdisplay": "د کاونټر پورته کوچنۍ پرده",
   "nm_chat": "سوداګریز چټ",
+  "nm_check": "کتنه",
   "nm_checkout": "د تادیې لینکونه او QR",
   "nm_compare_title": "زه کوم یو ته اړتیا لرم؟",
   "nm_crest": "کرېډټ کارت",

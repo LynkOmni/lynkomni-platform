@@ -45,7 +45,8 @@
     "lynkchat",
     "lynkattend",
     "lynkqueue",
-    "lynkhr"
+    "lynkhr",
+    "lynkcheck"
    ]
   },
   {
@@ -824,6 +825,7 @@
     "survey-page",
     "vcard-card",
     "motion-driver-phone",
+    "sentry-control-room",
     "motion-dispatch-desk"
    ],
    "one_place": {
