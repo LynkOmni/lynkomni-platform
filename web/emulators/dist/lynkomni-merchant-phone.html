@@ -1536,7 +1536,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .dg th { overflow-wrap: normal; word-break: normal; hyphens: manual; vertical-align: bottom; }   /* a column name never splits inside a word */
 .dg input { min-inline-size: 7em; }
 .dg input[data-in$=":jno"] { min-inline-size: 3.5em; inline-size: 4em; }
-.dg input[data-in$=":party"], .dg input[data-in$=":desc"] { min-inline-size: 9em; }
+.dg input[data-in^="of:vr:grid:"][data-in$=":name"], .dg input[data-in$=":party"], .dg input[data-in$=":desc"] { min-inline-size: 9em; }
 /* A grid with five or more columns needs more room to stay one row per line: below 760 px of its own space it becomes cards too. */
 @container (max-width: 760px) {
   .dg-many > .dg, .dg-many > .dg > tbody, .dg-many > .dg > tbody > tr, .dg-many > .dg > tbody > tr > td { display: block; inline-size: 100%; }
