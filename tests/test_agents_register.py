@@ -51,6 +51,25 @@ class AgentsRegister(unittest.TestCase):
         # the shared parts a view may use beside its own engine: the error box and the editable table (v0.209.2, work-faster basics)
         self.assertEqual(imports("agentview.ts") - {"agents.generated", "agentlive", "errorbox", "datagrid"}, set())
 
+    def test_suggestions(self):
+        """Suggestions, forecasts and unusual figures (Johnny's AST-01B): only drafts, services only as doors, every word there."""
+        self.assertEqual(imports("readlive.ts"), {"agents.generated", "agentlive"})   # the services come in as types only
+        g = REG["suggest"]
+        for names in g["tools"].values():
+            for n in names:
+                self.assertEqual(REG["tools"][n]["kind"], "draft")
+        self.assertGreaterEqual(g["unusual"]["team_min"], 5)
+        text = open(os.path.join(SRC, "readview.ts"), encoding="utf-8").read()
+        pages = {"ag_suggest", "ag_outlook"}
+        missing = sorted(k for k in set(re.findall(r'"((?:rd|ag|of|acl|ct|gl|wh|fa|sc|so|bi|co)_[a-z0-9_]+)"', text)) if k not in {**OFFICE, **WORK} and k not in pages and k not in ("rd_why_right", "rd_why_soon", "rd_why_gap"))
+        self.assertEqual(missing, [])
+        for why in set(re.findall(r'"(rd_why_[a-z]+)"', open(os.path.join(SRC, "readlive.ts"), encoding="utf-8").read())) - {"rd_why_right", "rd_why_soon", "rd_why_gap"}:
+            self.assertIn(why, OFFICE)
+        for p in ("acc_assist", "inv_assist", "crm_assist"):
+            self.assertIn("of_page_" + p, OFFICE)
+        for p in ("hr_assist", "pj_assist"):
+            self.assertIn("wk_page_" + p, WORK)
+
     def test_every_word_exists(self):
         words = {**OFFICE, **WORK}
         text = open(os.path.join(SRC, "agentview.ts"), encoding="utf-8").read()
