@@ -38,9 +38,9 @@
     "voice"
    ],
    "date": "2026-12-23",
-   "fingerprint": "6e72da3ac3cf9a033d6189ce39f9fca41c4c5c197acc7e130cdc1945663948a5",
+   "fingerprint": "6eaed09f83526a8362748e5b6b3b1b744775d560376b3cc21e2d6add5d2fa455",
    "retranslated": 1,
-   "texts": 431
+   "texts": 432
   },
   "assist": {
    "checks": [
@@ -80,9 +80,9 @@
     "voice"
    ],
    "date": "2026-12-23",
-   "fingerprint": "2a400f3fb23e31178c47842c67e48446da323618bf9ad9f33381067ba43fec42",
-   "retranslated": 2,
-   "texts": 283
+   "fingerprint": "d3c40df133f93fb568f75917e93b8b67c725cff6eabd2c088a8c984135a5ba8d",
+   "retranslated": 3,
+   "texts": 311
   },
   "blog-desk": {
    "checks": [
@@ -696,9 +696,9 @@
     "voice"
    ],
    "date": "2026-12-23",
-   "fingerprint": "a0ab0c1037b329d49ac4de5106815a279314920af978c51dfc03ae4f14f8fb9e",
+   "fingerprint": "a9f8038afcf94b82650a3e66436ed2c537d50b5c9e26ce2f4e1f03fefaedd074",
    "retranslated": 20,
-   "texts": 477
+   "texts": 478
   },
   "work": {
    "checks": [
