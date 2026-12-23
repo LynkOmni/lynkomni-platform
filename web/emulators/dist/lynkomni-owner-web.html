@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-fo/1opr6M4KsXyxKeBWSgv+fKyg1RTMOEoJlVXlvCcU=' 'sha256-mEPOqZkKWj9NgPesq8cnzkebdrwV0mxZX7sziFaGQ7U='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-fo/1opr6M4KsXyxKeBWSgv+fKyg1RTMOEoJlVXlvCcU=' 'sha256-Tk/jxTCwA53gQpgRp9oR9vrSfMWXNUtMw7pXg6WEuXI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -1531,6 +1531,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 /* LynkFiles' generated document (ts/src/agreeview.ts): the exact text that was generated, shown as a sheet. */
 .ag-doc { border: 1px solid var(--border-strong); border-radius: var(--radius-card); padding: 12px 16px; background: var(--bg-surface); margin-block-start: 8px; }
 .ag-doc p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.of-field > .note + button { margin-block-start: 6px; align-self: flex-start; }   /* a button under a field note never touches it (found on Bills in: It is right) */
 
 /* The shared parts' pages (ts/src/sharedview.ts, CONNECT UPDATE 71.3): calendar, contacts, recycle bin, audit, consents, test copy,
    plans and limits. Design tokens only; logical properties so right-to-left mirrors; text wraps in every language. */
@@ -36719,6 +36720,7 @@ class LiveAgreements {
 
 
 
+const agShown = (f) => f.replace(/_/g, " ");
 const AGREE_PAGES = ["fl_review", "fl_search", "fl_templates", "fl_bulk"];
 const agrEsc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const agDigits = (cur) => { try {
@@ -36827,7 +36829,7 @@ class AgreeView {
     }
     templatePage() {
         const A = this.Ag, tops = this.templateOpts();
-        const list = A.templates.map((t) => [agrEsc(t.title), agrEsc(String(t.versions.at(-1).v)), `<span dir="ltr">${agrEsc(agFields(t.versions.at(-1).body).join(", ") || "–")}</span>`]);
+        const list = A.templates.map((t) => [agrEsc(t.title), agrEsc(String(t.versions.at(-1).v)), `<code dir="ltr">${agrEsc(agFields(t.versions.at(-1).body).join(", ") || "–")}</code>`]);
         const add = `<div class="acl-form">${this.select("agTc", "tc", "agr_f_change", [["", this.t("agr_new_template")], ...tops])}${this.field("agTt", "tt", "ct_f_title", "agr_hint_title")}</div>
       <label class="of-field" for="agTb"><span>${agrEsc(this.t("agr_f_body"))}</span><textarea id="agTb" rows="4" data-draft data-in="wk:ag:f:tb" placeholder="${agrEsc(this.t("of_grid_eg", { x: this.t("agr_hint_body") }))}">${agrEsc(this.f["tb"] ?? "")}</textarea></label>
       <div class="acl-acts">${this.btn("template", "agr_save_template", "primary")}</div>`;
@@ -36835,7 +36837,7 @@ class AgreeView {
         if (tops.length) {
             const tid = this.pick("gt", tops), fields = agFields(A.template(tid).versions.at(-1).body), cops = this.contractOpts();
             gen = this.section("agr_generate", `<div class="acl-form">${this.select("agGt", "gt", "agr_f_template", tops)}${cops.length ? this.select("agGc", "gc", "agr_f_agreement", cops) : ""}</div>
-        ${cops.length ? `<div class="acl-acts">${this.btn("fill", "agr_fill_from")}</div>` : ""}<div class="acl-form">${fields.map((f, i) => this.field(`agV${i}`, `v_${f}`, f, f, "text", true)).join("")}</div>
+        ${cops.length ? `<div class="acl-acts">${this.btn("fill", "agr_fill_from")}</div>` : ""}<div class="acl-form">${fields.map((f, i) => this.field(`agV${i}`, `v_${f}`, agShown(f), agShown(f), "text", true)).join("")}</div>
         <div class="acl-acts">${this.btn("generate", "agr_generate_do", "primary")}</div>`, "agr_generate_rule");
         }
         const docs = A.docs.slice(-5).reverse().map((d) => [agrEsc(d.title), agrEsc(String(d.v)), agrEsc(d.at), `<span dir="ltr">${agrEsc(d.hash.slice(0, 12))}</span>`]);
@@ -36853,7 +36855,7 @@ class AgreeView {
         }
         return this.bg;
     }
-    gridT = (k, v) => (k.startsWith("field:") ? k.slice(6) : this.t(k, v));
+    gridT = (k, v) => (k.startsWith("field:") ? agShown(k.slice(6)) : this.t(k, v));
     bulkPage() {
         const A = this.Ag, tops = this.templateOpts();
         if (!tops.length)
@@ -36871,7 +36873,7 @@ class AgreeView {
         if (openOnes.length) {
             const fid = this.pick("ff", openOnes), ff = A.forms.find((x) => x.id === fid), ffields = agFields(A.template(ff.template).versions.at(-1).body);
             fill = `<h3>${agrEsc(this.t("agr_fill_form"))}</h3>${this.label("agr_sample_side")}<div class="acl-form">${this.select("agFf", "ff", "agr_f_form", openOnes)}${this.field("agFs", "fs", "ct_f_signer", AG_SIGNERS[0], "email", false, true)}
-        ${ffields.map((f, i) => this.field(`agFv${i}`, `w_${f}`, f, f, "text", true)).join("")}</div><div class="acl-acts">${this.btn("submit", "agr_submit_form", "primary")}</div>`;
+        ${ffields.map((f, i) => this.field(`agFv${i}`, `w_${f}`, agShown(f), agShown(f), "text", true)).join("")}</div><div class="acl-acts">${this.btn("submit", "agr_submit_form", "primary")}</div>`;
         }
         const formPart = this.section("agr_forms", (forms.length ? this.table(["ct_f_title", "agr_f_template", "agr_col_until", "of_col_state", "agr_col_filled", "of_col_action"], forms, [4]) : this.none())
             + `<div class="acl-form">${this.field("agFt", "ft", "ct_f_title", "agr_hint_form")}${this.field("agFu", "fu", "agr_col_until", "of_hint_date", "numeric")}</div><div class="acl-acts">${this.btn("openform", "agr_open_form", "primary")}</div>${fill}`, "agr_form_rule");

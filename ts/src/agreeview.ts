@@ -18,6 +18,8 @@ export interface AgBook { k: LiveContracts; loadSample(): void }
 export interface AgreeCtx { t: Tf; icon: (id: string) => string; today: string; book?: () => AgBook | null;
   /** The business's own currency (its books, else its country's): a sample agreement is in it. */
   currency: () => string }
+/** A template field as a person reads it: the name as written in the template, its underscores shown as spaces. */
+const agShown = (f: string): string => f.replace(/_/g, " ");
 export const AGREE_PAGES = ["fl_review", "fl_search", "fl_templates", "fl_bulk"] as const;
 const agrEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const agDigits = (cur: string): number => { try { return new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 2; } catch { return 2; } };
@@ -119,7 +121,7 @@ export class AgreeView {
   // ---- templates and generated documents ---------------------------------------------------------------------------------------------
   private templatePage(): string {
     const A = this.Ag, tops = this.templateOpts();
-    const list = A.templates.map((t) => [agrEsc(t.title), agrEsc(String(t.versions.at(-1)!.v)), `<span dir="ltr">${agrEsc(agFields(t.versions.at(-1)!.body).join(", ") || "–")}</span>`]);
+    const list = A.templates.map((t) => [agrEsc(t.title), agrEsc(String(t.versions.at(-1)!.v)), `<code dir="ltr">${agrEsc(agFields(t.versions.at(-1)!.body).join(", ") || "–")}</code>`]);
     const add = `<div class="acl-form">${this.select("agTc", "tc", "agr_f_change", [["", this.t("agr_new_template")], ...tops])}${this.field("agTt", "tt", "ct_f_title", "agr_hint_title")}</div>
       <label class="of-field" for="agTb"><span>${agrEsc(this.t("agr_f_body"))}</span><textarea id="agTb" rows="4" data-draft data-in="wk:ag:f:tb" placeholder="${agrEsc(this.t("of_grid_eg", { x: this.t("agr_hint_body") }))}">${agrEsc(this.f["tb"] ?? "")}</textarea></label>
       <div class="acl-acts">${this.btn("template", "agr_save_template", "primary")}</div>`;
@@ -127,7 +129,7 @@ export class AgreeView {
     if (tops.length) {
       const tid = this.pick("gt", tops), fields = agFields(A.template(tid)!.versions.at(-1)!.body), cops = this.contractOpts();
       gen = this.section("agr_generate", `<div class="acl-form">${this.select("agGt", "gt", "agr_f_template", tops)}${cops.length ? this.select("agGc", "gc", "agr_f_agreement", cops) : ""}</div>
-        ${cops.length ? `<div class="acl-acts">${this.btn("fill", "agr_fill_from")}</div>` : ""}<div class="acl-form">${fields.map((f, i) => this.field(`agV${i}`, `v_${f}`, f, f, "text", true)).join("")}</div>
+        ${cops.length ? `<div class="acl-acts">${this.btn("fill", "agr_fill_from")}</div>` : ""}<div class="acl-form">${fields.map((f, i) => this.field(`agV${i}`, `v_${f}`, agShown(f), agShown(f), "text", true)).join("")}</div>
         <div class="acl-acts">${this.btn("generate", "agr_generate_do", "primary")}</div>`, "agr_generate_rule");
     }
     const docs = A.docs.slice(-5).reverse().map((d) => [agrEsc(d.title), agrEsc(String(d.v)), agrEsc(d.at), `<span dir="ltr">${agrEsc(d.hash.slice(0, 12))}</span>`]);
@@ -144,7 +146,7 @@ export class AgreeView {
     return this.bg;
   }
   /** A template's own field names are the person's words: shown as written, never looked up as word names. */
-  private gridT = (k: string, v?: Record<string, string | number>): string => (k.startsWith("field:") ? k.slice(6) : this.t(k, v));
+  private gridT = (k: string, v?: Record<string, string | number>): string => (k.startsWith("field:") ? agShown(k.slice(6)) : this.t(k, v));
   private bulkPage(): string {
     const A = this.Ag, tops = this.templateOpts();
     if (!tops.length) return `${this.top("fl_bulk")}${this.section("agr_bulk", this.none("agr_no_templates"))}`;
@@ -161,7 +163,7 @@ export class AgreeView {
     if (openOnes.length) {
       const fid = this.pick("ff", openOnes), ff = A.forms.find((x) => x.id === fid)!, ffields = agFields(A.template(ff.template)!.versions.at(-1)!.body);
       fill = `<h3>${agrEsc(this.t("agr_fill_form"))}</h3>${this.label("agr_sample_side")}<div class="acl-form">${this.select("agFf", "ff", "agr_f_form", openOnes)}${this.field("agFs", "fs", "ct_f_signer", AG_SIGNERS[0], "email", false, true)}
-        ${ffields.map((f, i) => this.field(`agFv${i}`, `w_${f}`, f, f, "text", true)).join("")}</div><div class="acl-acts">${this.btn("submit", "agr_submit_form", "primary")}</div>`;
+        ${ffields.map((f, i) => this.field(`agFv${i}`, `w_${f}`, agShown(f), agShown(f), "text", true)).join("")}</div><div class="acl-acts">${this.btn("submit", "agr_submit_form", "primary")}</div>`;
     }
     const formPart = this.section("agr_forms", (forms.length ? this.table(["ct_f_title", "agr_f_template", "agr_col_until", "of_col_state", "agr_col_filled", "of_col_action"], forms, [4]) : this.none())
       + `<div class="acl-form">${this.field("agFt", "ft", "ct_f_title", "agr_hint_form")}${this.field("agFu", "fu", "agr_col_until", "of_hint_date", "numeric")}</div><div class="acl-acts">${this.btn("openform", "agr_open_form", "primary")}</div>${fill}`, "agr_form_rule");
