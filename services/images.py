@@ -17,6 +17,7 @@ import struct
 
 from contract.tools.validate_contract import uuid7
 from core import branding as BR
+from core import picture_look as PL
 from core import picture_scan as PS
 from services import merchant_logo
 from services.improvements import Table
@@ -276,7 +277,7 @@ class Images:
         position = len(mine) if limit > 1 else 0
         s.pics.put(pid, {"owner": owner, "kind": kind, "for_id": for_id, "sha256": sha, "box": list(box), "position": position,
                          "state": state, "review": ("asked" if held_by_person else scan["state"]) if state == "accepted" else None, "described": False,
-                         "asked_about": [p["reason"] for p in problems] if held_by_person else [], "fingerprint": found["fingerprint"],
+                         "asked_about": [p["reason"] for p in problems] if held_by_person else [], "fingerprint": found["fingerprint"], **({"look": PL.look(pw, ph, rgba)} if kind == "product_photo" else {}),
                          "visibility": visibility or (BR.B["avatar_visibility"]["default"] if person else None), "reports": 0})
         if person:
             s._emit(owner, "ProfilePictureChanged", {"lynkid": s.p.account._lynkid(owner), "visibility": s.pics.get(pid)["visibility"]}, person=True)

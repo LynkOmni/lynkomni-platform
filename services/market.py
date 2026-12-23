@@ -13,6 +13,7 @@ import secrets
 import time
 
 from contract.tools.validate_contract import uuid7
+from core import picture_look as PL
 from core import market as M
 from core import regions
 from core.reservations import Reservations
@@ -60,8 +61,10 @@ class Market:
         if regular_off_bps is not None and (not M.whole(regular_off_bps) or regular_off_bps > M.REGULAR["most_off_bps"]): raise ValueError("a discount is between nothing and half the price")
         s.shops[m] = {"regular_off_bps": regular_off_bps, "returns": returns, "own": own, "show_offers": bool(show_offers), "pays_up_to": pays_up_to}
 
-    def put(s, m, name, category, price, text="", ways=None, unit=None, on_hand_milli=None, listing=None, product=None, now=None):
-        """Lists an item, or changes one of the shop's own. `on_hand_milli` None: the shop does not count this item's stock."""
+    def put(s, m, name, category, price, text="", ways=None, unit=None, on_hand_milli=None, listing=None, product=None, code=None, now=None):
+        """Lists an item, or changes one of the shop's own. `on_hand_milli` None: the shop does not count this item's stock; `code` is the
+        number under the product's barcode."""
+        if code and not M.product_code(code): raise ValueError("this is not a product's barcode number: check each digit")
         cur = s._biz(m)["currency"]
         if category not in M.open_categories(): raise ValueError("this category is not open yet")
         if not str(name).strip() or not M.whole(price): raise ValueError("a listing has a name and a whole price")
@@ -69,13 +72,25 @@ class Market:
         if listing and (not old or old["merchant"] != m): raise ValueError("unknown listing")
         id_ = listing or s.p.ids.assign("LST", uuid7())
         x = {"id": id_, "merchant": m, "shop": m, "name": str(name).strip(), "text": text, "category": category, "price": price, "currency": cur, "live": True,
-             "listed": old["listed"] if old else _now(now), "ways": ways, "unit": unit, "product": product, "on_hand_milli": on_hand_milli, "in_stock": on_hand_milli is None or on_hand_milli > 0}
+             "listed": old["listed"] if old else _now(now), "ways": ways, "unit": unit, "product": product, "code": M.product_code(code) if code else None, "on_hand_milli": on_hand_milli, "in_stock": on_hand_milli is None or on_hand_milli > 0}
         if old:
             x.update({k: old[k] for k in ("stars_sum", "reviews") if k in old})          # a changed listing keeps what buyers said
             x["prices"] = old.get("prices", []) if old["price"] == price else (old.get("prices", []) + [[_now(now), old["price"]]])[-M.FIGURES["price_changes"]:]
         if not M.ways_of(x): raise ValueError("say how this item is received")
         s.listings[id_] = x
         return id_
+
+    def with_picture(s, look=None, code=None):
+        """Search with a picture: the device sends only the look or the number it read, never the picture, and nothing is kept. A number
+        finds exactly that product; a look finds what is most like it (core/picture_look.py), from pictures already checked and shown."""
+        if code:
+            if not M.product_code(code): raise ValueError("this is not a product's barcode number")
+            return {"same": M.find(list(s.listings.values()), code)["ids"], "alike": []}
+        if not PL.valid(look): raise ValueError("this is not a picture's look")
+        return {"same": [], "alike": PL.alike(look, [{**x, "looks": s._looks(x)} for x in s.listings.values() if x["live"]], M.shown)}
+
+    def _looks(s, x):
+        return [r["look"] for _, r in s.p.images.pics.items() if r["kind"] == "product_photo" and r["owner"] == x["merchant"] and r["state"] == "confirmed" and r.get("look") and r.get("for_id") in (x["id"], x["product"] or x["id"])]
 
     def take_down(s, m, listing):
         x = s.listings.get(listing)

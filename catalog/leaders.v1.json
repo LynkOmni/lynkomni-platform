@@ -4199,9 +4199,9 @@
     {
      "id": "picture_search",
      "leader": "Search with the camera",
-     "lynkomni": "Not yet: search by a photo or a code, on the device where possible, with the picture not kept",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Search with a picture, read on the person's own device and never sent or kept: a product's barcode finds exactly that product, a LynkOmni code opens its item, and otherwise the items that look most like it, always called a likeness; a barcode number typed in the search works too",
+     "built": true,
+     "where": "core/picture_look.py, ts/src/picturelook.ts, ts/src/barread.ts, ts/src/marketlook.ts, services/market.py with_picture"
     },
     {
      "id": "lists_and_price_drops",

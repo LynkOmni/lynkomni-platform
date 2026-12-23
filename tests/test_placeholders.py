@@ -169,9 +169,10 @@ class NoGapsLeft(unittest.TestCase):
         self.assertEqual(sv.count("svRefusedStaff(d.refused, t)"), 2)
 
     def test_pictures_uploads_and_longer_lists_use_their_parts(self):
+        local = json.load(open(os.path.join(ROOT, "catalog", "placeholders.v1.json"), encoding="utf-8"))["fields"]["no_upload"]
         for f, s in self.code():
             self.assertNotRegex(s, r"<img\b|createElement\(\"img\"\)", f"{f}: draw a picture with pictureHtml (it keeps its shape and its alt text)")
-            if 'type="file"' in s:
+            if 'type="file"' in s and f not in local:                 # a file that is only read on the device is never uploaded
                 self.assertIn("uploadHtml(", s, f"{f}: a file field shows its upload with uploadHtml")
             if re.search(r"load[_-]?more|loadMore", s):
                 self.assertIn("listEnd(", s, f"{f}: a list that loads more ends with listEnd")

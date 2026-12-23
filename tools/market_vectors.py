@@ -7,7 +7,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from core import market as M      # noqa: E402
+from core import market as M, picture_look as PL      # noqa: E402
 
 NOW = 1_800_000_000
 
@@ -88,6 +88,25 @@ def vectors():
     ways = {"delivery": "Delivery", "pickup": "Pickup", "at_business": "At the business"}
     asks = [("I would like rice for the week, up to 1,000", 2), ("rice 5 kg", 2), ("rices and headphones under 2 500", 2), ("Delivery of rice for 420.50", 2), ("rice 300", 2), ("chicken, rice and a guitar", 2), ("something nice", 2), ("", 2), ("rice 5000", 0),
             ("rice 10.5", 0), ("อยากกินไอศกรีมมะพร้าว 45", 2), ("борщ до ٤٥٠", 2), ("rice 1.500", 0), ("PANTRY", 2), ("rice 0", 2), ("headphones 25", 2)]
+    out["codes"] = [{"text": x, "out": M.product_code(x)} for x in ("4006381333931", "4006381333932", "0 36000-29145 2", "036000291452", "96385074", "٤٠٠٦٣٨١٣٣٣٩٣١", "", None, "rice", "00000000", "10012345000017", "400638133393\u00b2")]
+    coded = [{**x, "code": c} for x, c in zip(GOODS, ("04006381333931", None, "4006381333931"))]
+    out["find_code"] = [{"query": q, "goods": coded, "out": M.find(coded, q)} for q in ("4006381333931", "96385074", "400638133393")]
+    def drawn(kind, r, g, b, w=40, h=36, back=(240, 236, 228), at=(8, 6)):          # small pictures worked out from numbers, so every language draws the same
+        px = []
+        for y in range(h):
+            for x in range(w):
+                u, v = x - at[0], y - at[1]
+                on = (0 <= u < 22 and 0 <= v < 24) if kind == "box" else (u - 11) ** 2 + (v - 11) ** 2 < 121 if kind == "round" else 0 <= u < 26 and 0 <= v < 22 and u >= v
+                c = (r, g, b) if on else back
+                px += [max(0, min(255, k + (x * 7 + y * 5) % 9 - 4)) for k in (c if not (on and v in (9, 10, 11)) else (235, 235, 235))]
+        return {"w": w, "h": h, "rgb": bytes(px).hex()}
+    rgba = lambda p: b"".join(bytes.fromhex(p["rgb"])[i:i + 3] + b"\xff" for i in range(0, p["w"] * p["h"] * 3, 3))
+    pics = [drawn("box", 200, 40, 40), drawn("box", 170, 34, 34, 48, 40, (200, 200, 200), (14, 9)), drawn("round", 40, 80, 190), drawn("wedge", 40, 150, 70), drawn("round", 30, 30, 34), drawn("box", 240, 236, 228), {"w": 9, "h": 8, "rgb": "10" * 216}, {"w": 7, "h": 9, "rgb": "10" * 189}, drawn("round", 220, 190, 40, 200, 110, (250, 250, 250), (60, 30))]
+    looks = [PL.look(p["w"], p["h"], rgba(p)) for p in pics]; real = [k for k in looks if k]
+    out["looks"] = [{"picture": p, "out": k} for p, k in zip(pics, looks)]
+    out["apart"] = [{"a": a, "b": b, "out": PL.apart(a, b)} for a in real for b in real]
+    sold = [{"id": f"L{i}", "category": "clothing", "live": i != 2, "looks": [k]} for i, k in enumerate(real)]
+    out["alike"] = [{"mine": k, "sold": sold, "out": PL.alike(k, sold, lambda x: x["live"])} for k in [*real, None]]
     local = [("米 1 キロ", "1週間分のお米、5000まで"), ("米 1 キロ", "3キロの米"), ("食用油 1 リットル", "食用油 1 リットル"), ("大米 1 公斤", "5公斤大米，100以内"), ("சமையல் எண்ணெய் 1 லி", "சமையல் எண்ணெய் 1 லி, 500 வரை"), ("אורז 1 ק״ג", "אורז 2 ק״ג"), ("चावल 1 किलो", "5 किलो चावल"),
              ("Rice 1 kg", "2 lb of rice for 9 pounds"), ("iPhone 15 case", "case"), ("ข้าว 5 กก.", "ข้าว5กก.ไม่เกิน200"), ("Reis 1 Kilogramm", "2 Kilogramm Reis")]
     out["help_local"] = [{"name": n, "text": s, "out": M.help_read(s, [{**GOODS[0], "name": n}], {}, {}, 2)} for n, s in local]

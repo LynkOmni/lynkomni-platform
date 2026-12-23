@@ -91,17 +91,26 @@ def stars_tenths(listing):
     return half_up(10 * listing["stars_sum"], n) if n >= FIND["rating_from_reviews"] else None
 
 
+def product_code(text):
+    """A product's own number (the one under its barcode: GTIN, 8, 12, 13 or 14 digits) as 14 digits, or None when it is not one."""
+    n = "".join(c for c in unicodedata.normalize("NFKC", str(text or "")) if c not in " -")
+    if len(n) not in MARKET["picture"]["code_digits"] or not n.isdecimal():
+        return None
+    n = "".join(str(unicodedata.decimal(c)) for c in n)
+    return n.zfill(14) if sum(int(c) * (3 if i % 2 else 1) for i, c in enumerate(reversed(n))) % 10 == 0 and int(n) else None
+
+
 def find(listings, query="", filters=None, sort="best", labels=None):
     """{ids, other_currency}: the listings that match every word and every filter, in order. A price filter is in one currency; what
     is priced in another is left out and counted, never converted by guess. Filters: group, category, way, currency, price_from,
     price_to, in_stock, condition, stars_from (tenths), metres_to."""
-    f, asked, kept, other = filters or {}, query_words(query), [], 0
+    f, asked, kept, other, code = filters or {}, query_words(query), [], 0, product_code(query)          # a product's number finds only that product
     if (query or "").strip() and not asked:
         return {"ids": [], "other_currency": 0}
     for x in listings:
         if not shown(x):
             continue
-        s = score(x, asked, (labels or {}).get(x["category"], "")) if asked else 0
+        s = int(product_code(x.get("code")) == code) if code else score(x, asked, (labels or {}).get(x["category"], "")) if asked else 0
         stars, metres = stars_tenths(x), x.get("metres")
         if (asked and not s) or (f.get("group") and MARKET["categories"][x["category"]]["group"] != f["group"]) \
                 or (f.get("category") and x["category"] != f["category"]) or (f.get("way") and f["way"] not in ways_of(x)) \

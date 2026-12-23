@@ -17,6 +17,9 @@ import { pfFix, pfRead } from "../../../ts/src/picturefile.js";
 import type { PfRead } from "../../../ts/src/picturefile.js";
 import { tokens } from "../../../ts/src/tokens.js";
 import { MARKET } from "../../../ts/src/market.generated.js";
+import { mlFile, mlOf } from "../../../ts/src/marketlook.js";
+import { plLook } from "../../../ts/src/picturelook.js";
+import type { PlLook } from "../../../ts/src/picturelook.js";
 import { mkRegularMost } from "../../../ts/src/market.js";
 import type { McRegular } from "../../../ts/src/marketcare.js";
 import type { MkListing, MkReturnRule } from "../../../ts/src/market.js";
@@ -33,7 +36,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build & { deliveryShareBps: number };
-const SAMPLES = ["home", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
+const SAMPLES = ["home", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
 const M: MkState = mkStart();
@@ -55,6 +58,17 @@ const ID = Object.fromEntries(IDS) as Record<string, string>;
 /** Drawn sample pictures for the review screens: the person's own come from their device. */
 const samplePic = (id: string, back: string, front: string): { id: string; src: string; state: "confirmed" } => ({ id, state: "confirmed", src: `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="${back}"/><path d="M36 44h48l8 56a8 8 0 0 1-8 8H36a8 8 0 0 1-8-8z" fill="${front}"/><path d="M40 44c0-20 40-20 40 0" fill="none" stroke="${front}" stroke-width="6"/></svg>`)}` });
 const SAMPLE_PICS = [samplePic("sample-1", tokens.light["accent-essential"], tokens.light["brand-primary"]), samplePic("sample-2", tokens.light["accent-booking"], tokens.light["brand-ink"])];
+/** Drawn sample pictures of a few items, as a shop would show them, and what they look like (worked out here, as the cloud does for real ones). */
+const itemPic = (shape: string): string => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 120 120"><rect width="120" height="120" fill="white"/>${shape}</svg>`)}`;
+const TL = tokens.light, ITEM_PICS: Record<string, string> = {
+  rice: itemPic(`<path d="M34 20h52l8 84a8 8 0 0 1-8 8H34a8 8 0 0 1-8-8z" fill="${TL["accent-essential"]}"/><rect x="38" y="48" width="44" height="28" fill="white"/>`),
+  oil: itemPic(`<path d="M52 10h16v18l10 14v64a8 8 0 0 1-8 8H50a8 8 0 0 1-8-8V42l10-14z" fill="${TL["brand-primary"]}"/>`),
+  headphones: itemPic(`<path d="M22 78V62a38 38 0 0 1 76 0v16" fill="none" stroke="${TL["text-primary"]}" stroke-width="9"/><rect x="14" y="70" width="22" height="36" rx="9" fill="${TL["brand-ink"]}"/><rect x="84" y="70" width="22" height="36" rx="9" fill="${TL["brand-ink"]}"/>`),
+};
+const ITEM_LOOKS: Record<string, PlLook> = {};
+/** Draws a picture address on a canvas and hands over its points. */
+const points = (src: string, dim: number, done: (d: { data: Uint8ClampedArray; width: number; height: number }) => void): void => { const i = new Image(); i.onload = () => { const c = document.createElement("canvas"), g = c.getContext("2d"); c.width = c.height = 240; if (!g) return; g.filter = `brightness(${dim})`; g.drawImage(i, 0, 0, 240, 240); done(g.getImageData(0, 0, 240, 240)); }; i.src = src; };
+for (const [k, src] of Object.entries(ITEM_PICS)) points(src, 1, (d) => { const l = plLook(d); if (l) ITEM_LOOKS[k] = l; });
 /** The last chosen picture, kept on the device only while its problems show, so a fix can work on it. */
 let LAST: PfRead | null = null;
 const prints = (): string[] => M.care.pics.flatMap((x) => (x.print ? [x.print] : []));
@@ -66,12 +80,12 @@ function chosen(r: PfRead): void {
 }
 function world(): MkWorld {
   const now = Math.floor(Date.now() / 1000), at = (n: number): number => now - n * 86_400;
-  const L = (k: string, shop: string, name: string, category: string, price: number, n: number, more: Partial<MkListing> = {}): MkListing => ({ id: ID[k]!, shop, name: t("pn_sample", { what: t(name) }), category, price: unit(price), currency: cur(), live: true, in_stock: true, listed: at(n), ...more });
+  const L = (k: string, shop: string, name: string, category: string, price: number, n: number, more: Partial<MkListing> = {}): MkListing => ({ id: ID[k]!, shop, name: t("pn_sample", { what: t(name) }), category, price: unit(price), currency: cur(), live: true, in_stock: true, listed: at(n), ...(ITEM_PICS[k] ? { pic: ITEM_PICS[k] } : {}), ...(ITEM_LOOKS[k] ? { looks: [ITEM_LOOKS[k]] } : {}), ...more });
   const shop = (id: string, word: string, handle: string, metres: number, more: Partial<MkShopInfo>): MkShopInfo => ({ id, name: t(word), handle, returns: RULES[id] ?? null, metres: P.far ? 90_000 : metres, avatarHtml: avatarHtml({ name: t(word), shape: "square", size: "m" }), ...more });
   return { currency: cur(), decimals: decimals(), online: S.online, said: { [ID["rice"]!]: [{ stars: 5, text: t("hint_answer"), answer: null, pics: SAMPLE_PICS }, { stars: 3, text: t("hint_yousaid"), answer: t("hint_answer") }] }, shareBps: DATA.deliveryShareBps,
     listings: [
       L("chicken", "kitchen", "p_chicken", "restaurants", 8, 1, { stars_sum: 92, reviews: 20, metres: 900 }), L("juice", "kitchen", "p_juice", "drinks", 2, 5, { stars_sum: 13, reviews: 3, metres: 900 }),
-      L("rice", "corner", "p_rice", "pantry", 3, 9, { text: t("mk_h_sample"), unit: { qty_milli: 1000, per: "kg" }, stars_sum: 45, reviews: 10, metres: 2400 }), L("rice5", "kitchen", "p_rice_plate", "restaurants", 5, 3, { metres: 900 }),
+      L("rice", "corner", "p_rice", "pantry", 3, 9, { text: t("mk_h_sample"), code: "4006381333931", unit: { qty_milli: 1000, per: "kg" }, stars_sum: 45, reviews: 10, metres: 2400 }), L("rice5", "kitchen", "p_rice_plate", "restaurants", 5, 3, { metres: 900 }),
       L("oil", "corner", "p_oil", "pantry", 5, 7, { unit: { qty_milli: 1000, per: "l" }, stars_sum: 33, reviews: 8, metres: 2400 }), L("soap", "corner", "p_soap", "household_supplies", 1, 12, { unit: { qty_milli: 1000, per: "piece" }, metres: 2400, in_stock: false }),
       L("headphones", "music", "sh_headphones", "electronics", 25, 2, { condition: "new", stars_sum: 42, reviews: 9, metres: 5200, ways: ["pickup", "delivery"] }), L("lesson", "music", "sh_lesson", "lessons", 15, 4, { stars_sum: 49, reviews: 10, metres: 5200, ways: ["at_business", "online"] }),
       L("book", "kitchen", "sh_book", "ebooks_and_guides", 6, 6),
@@ -203,6 +217,13 @@ function load(k: Sample): void {
     if (k === "saved_shared") M.lists[0]!.share = shareLink();
     go({ at: "saved", list: k === "saved_two" ? "l1" : "first" });
   }
+  if (k.startsWith("look")) {
+    go({ at: "look" }); const none = { src: SAMPLE_PICS[1]!.src, code: null, link: null, look: null };
+    if (k === "look_code") M.look = { ...none, src: ITEM_PICS["rice"]!, code: "04006381333931" };
+    if (k === "look_alike") points(ITEM_PICS["headphones"]!, 0.85, (d) => { if (M.place.at === "look") { M.look = mlOf(d, ITEM_PICS["headphones"]!); draw(); } });
+    if (k === "look_none") M.look = none;
+    if (k === "look_bad") M.lookBad = true;
+  }
   if (k.startsWith("ask")) {
     const typed: Record<string, string> = { ask_found: `${t("p_rice")} 10`, ask_each: `${t("p_oil")}, ${t("p_soap")}, ${t("sh_headphones")}`, ask_over: `${t("sh_headphones")} 2`, ask_lost: "zzzz" }, h = M.help;
     if (["ask_again", "ask_put", "ask_report"].includes(k)) { put("rice", "oil"); go({ at: "receive", shop: "corner" }); ordered(); P.sent = false; }
@@ -254,6 +275,7 @@ function main(): void {
   draw(); wireSystemBack($("#screen"), () => TRAIL?.back());
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled") && b.tagName !== "INPUT") act(b.dataset["act"] ?? ""); });
   $("#screen").addEventListener("change", (e) => {
+    if ((e.target as HTMLElement).dataset["file"] === "mk:look") { const i = e.target as HTMLInputElement, f = i.files?.[0]; if (f) mlFile(f, (r) => { if (M.place.at !== "look") return; M.look = r; M.lookBad = !r; draw(); }); i.value = ""; return; }
     if ((e.target as HTMLElement).dataset["file"] === "mk:pic") { const i = e.target as HTMLInputElement, f = i.files?.[0]; if (f) pfRead("review_photo", f, f.name, prints(), chosen); i.value = ""; return; }
     const el = e.target as HTMLInputElement, a = el.dataset["act"] ?? "", f = el.dataset["in"] ?? "";
     if (a.startsWith("toggle:payway:")) { P.way = a.slice(14); draw(); } else if (a.startsWith("toggle:")) act(a.slice(7));

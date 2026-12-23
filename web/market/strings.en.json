@@ -310,5 +310,15 @@
  "mk_h_fill": "Fill in the form for me",
  "mk_h_filled": "LynkAssist filled this in. Check it, then send it.",
  "mk_h_put": "Put these in your basket?",
- "mk_h_sample": "Long grain rice. Keep it in a dry place."
+ "mk_h_sample": "Long grain rice. Keep it in a dry place.",
+ "mk_q_title": "Search with a picture",
+ "mk_q_pick": "Take or choose a picture",
+ "mk_q_mine": "Your picture",
+ "mk_q_same": "This is the item with that code",
+ "mk_q_alike": "These look most like your picture",
+ "mk_q_none": "Nothing here looks like your picture.",
+ "mk_q_nocode": "No shop here sells the item with that code.",
+ "mk_q_none_how": "Search by its name instead.",
+ "mk_q_note": "The picture stays on this device and is not kept.",
+ "mk_q_bad": "This picture could not be opened."
 }

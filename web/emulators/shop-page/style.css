@@ -94,3 +94,5 @@
 .mk-chip svg { inline-size: 16px; block-size: 16px; } .mk-why { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
 .mk-said { margin: 8px 0 0; padding: 8px 12px; border-inline-start: 3px solid var(--brand-primary); background: var(--bg-subtle); border-radius: var(--radius-small); color: var(--text-primary); overflow-wrap: anywhere; }
 .mk-tools > * + * { margin-block-start: 10px; }
+/* Search with a picture (ts/src/marketlook.ts) */
+.mk-mine { max-inline-size: 180px; } .mk-mine .ph-pic, .mk-pic .ph-pic { display: block; inline-size: 100%; } .mk-pic { overflow: hidden; }

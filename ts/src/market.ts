@@ -1,6 +1,7 @@
 /** LynkMarket for buyers (MARKETPLACE UPDATE, blueprint 104 and 104.7; section 7 row 104.6): the TypeScript port of core/market.py.
  *  The rules live only in catalog/market.v1.json (ts/src/market.generated.ts); contract/vectors/market.v1.json proves both agree
  *  (`python3 tools/market_vectors.py`). Nothing here reads whether a seller pays: a paid place is the ad part's own labelled row. */
+import type { PlLook } from "./picturelook.js";
 import { MARKET } from "./market.generated.js";
 
 export type MkCategory = keyof typeof MARKET.categories;
@@ -9,7 +10,7 @@ export type MkWay = keyof typeof MARKET.ways;
 export type MkSort = (typeof MARKET.find.sorts)[number];
 export interface MkListing {
   id: string; shop: string; name: string; text?: string; category: string; price: number; currency: string; live: boolean; in_stock: boolean; listed: number;
-  ways?: readonly string[]; unit?: { qty_milli: number; per: string }; condition?: string; stars_sum?: number; reviews?: number; metres?: number;
+  ways?: readonly string[]; unit?: { qty_milli: number; per: string }; code?: string | null; pic?: string; looks?: readonly PlLook[]; condition?: string; stars_sum?: number; reviews?: number; metres?: number;
 }
 export interface MkFilters { group?: string; category?: string; way?: string; currency?: string; price_from?: number; price_to?: number; in_stock?: boolean; condition?: string; stars_from?: number; metres_to?: number }
 export interface MkFee { rule: string; fee?: number; base?: number; per_km?: number; most_metres?: number; areas?: Record<string, number>; free_from?: number; by?: string; minutes?: number }
@@ -58,13 +59,19 @@ export const mkStars = (x: MkListing): number | null => ((x.reviews ?? 0) >= F.r
 
 /** The listings that match every word and every filter, in order; what is priced in another currency than the price filter's is left
  *  out and counted, never converted by guess. */
+/** A product's own number (the one under its barcode: 8, 12, 13 or 14 digits) as 14 digits, or null when it is not one. */
+export function mkProductCode(text: string | null | undefined): string | null {
+  const n = (text ?? "").normalize("NFKC").replace(/[ -]/g, ""); if (!(MARKET.picture.code_digits as readonly number[]).includes([...n].length) || !/^\p{Nd}+$/u.test(n)) return null;
+  const d = mkDigits(n); return [...d].reverse().reduce((s, c, i) => s + Number(c) * (i % 2 ? 3 : 1), 0) % 10 === 0 && Number(d) ? d.padStart(14, "0") : null;
+}
 export function mkFind(listings: readonly MkListing[], query = "", f: MkFilters = {}, sort: string = "best", labels: Record<string, string> = {}): { ids: string[]; other_currency: number } {
   const asked = mkWords([...query].slice(0, F.longest_query).join("")).slice(0, F.most_words);
   if (query.trim() && !asked.length) return { ids: [], other_currency: 0 };
+  const code = mkProductCode(query);                                   // a product's number finds only that product
   let other = 0; const kept: { x: MkListing; s: number; stars: number | null; metres: number | null }[] = [];
   for (const x of listings) {
     if (!mkShown(x)) continue;
-    const s = asked.length ? score(x, asked, labels[x.category] ?? "") : 0, stars = mkStars(x), metres = x.metres ?? null;
+    const s = code ? Number(mkProductCode(x.code) === code) : asked.length ? score(x, asked, labels[x.category] ?? "") : 0, stars = mkStars(x), metres = x.metres ?? null;
     if ((asked.length && !s) || (f.group && CATS[x.category]!.group !== f.group) || (f.category && x.category !== f.category) || (f.way && !mkWays(x).includes(f.way)) || (f.in_stock && !x.in_stock)
       || (f.condition && x.condition !== f.condition) || (f.stars_from !== undefined && (stars === null || stars < f.stars_from)) || (f.metres_to !== undefined && (metres === null || metres > f.metres_to))) continue;
     if (f.price_from !== undefined || f.price_to !== undefined) {
