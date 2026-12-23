@@ -1422,9 +1422,9 @@
     {
      "id": "maintenance",
      "leader": "Engine faults, vehicle health and maintenance",
-     "lynkomni": "Not yet: service due by distance, hours and date, faults and documents with reminders",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Service due by distance, hours and date, faults and documents with reminders",
+     "built": true,
+     "where": "ts/src/motionlive.ts (MOT-01, MOT-05, MOT-06, MOT-09, MOT-10)"
     },
     {
      "id": "fuel_and_costs",
@@ -1484,8 +1484,29 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "compared",
+   "johnny_tasks": [
+    "MOT-01",
+    "MOT-02",
+    "MOT-03",
+    "MOT-04",
+    "MOT-05",
+    "MOT-06",
+    "MOT-07",
+    "MOT-08",
+    "MOT-09",
+    "MOT-10",
+    "MOT-11",
+    "MOT-12",
+    "MOT-13",
+    "MOT-14",
+    "MOT-15",
+    "MOT-16",
+    "MOT-17",
+    "MOT-18",
+    "MOT-19",
+    "MOT-20"
+   ],
+   "status": "building",
    "compared": "2026-12-22"
   },
   {
@@ -1512,16 +1533,16 @@
     {
      "id": "passage_plan",
      "leader": "Passage plans uploaded and followed against live positions",
-     "lynkomni": "Not yet: planned route with an off-route alarm",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Planned route with an off-route alarm",
+     "built": true,
+     "where": "ts/src/sealive.ts (SEA-01, SEA-03)"
     },
     {
      "id": "voyage_report",
      "leader": "Detailed reports after the voyage",
-     "lynkomni": "Not yet: voyage and noon reports drafted from the record",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Voyage and noon reports drafted from the record",
+     "built": true,
+     "where": "ts/src/sealive.ts (SEA-01, SEA-13, SEA-19)"
     },
     {
      "id": "small_boats",
@@ -1533,9 +1554,9 @@
     {
      "id": "anchor_mob",
      "leader": "Ship tracking and notifications",
-     "lynkomni": "Not yet: anchor and mooring watch and man overboard, working on board with no network",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Anchor and mooring watch and man overboard, working on board with no network",
+     "built": true,
+     "where": "ts/src/sealive.ts (SEA-01, SEA-08, SEA-09, SEA-10)"
     },
     {
      "id": "ais_network",
@@ -1547,23 +1568,23 @@
     {
      "id": "weather",
      "leader": "Current and forecast wind, waves and storms",
-     "lynkomni": "Not yet: through a weather partner, with a return-to-port warning for small boats",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Through a weather partner, with a return-to-port warning for small boats",
+     "built": true,
+     "where": "ts/src/sealive.ts (SEA-01, SEA-14) on services/movement_partners.py WeatherData; off until a weather partner is signed"
     },
     {
      "id": "risk",
      "leader": "Sanctions screening, AIS gaps and dark transfers",
-     "lynkomni": "Not yet: own vessels that stop reporting are flagged; screening only through a licensed partner",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Own vessels that stop reporting are flagged; screening only through a licensed partner",
+     "built": true,
+     "where": "ts/src/sealive.ts (SEA-01, SEA-17); screening stays with a licensed partner"
     },
     {
      "id": "areas_of_interest",
      "leader": "Areas of interest, piracy zones included",
-     "lynkomni": "Not yet: zones of any shape at sea with enter, leave and stay alarms",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Zones of any shape at sea with enter, leave and stay alarms",
+     "built": true,
+     "where": "ts/src/sealive.ts (SEA-01, SEA-15)"
     },
     {
      "id": "port_boards",
@@ -1581,8 +1602,29 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "compared",
+   "johnny_tasks": [
+    "SEA-01",
+    "SEA-02",
+    "SEA-03",
+    "SEA-04",
+    "SEA-05",
+    "SEA-06",
+    "SEA-07",
+    "SEA-08",
+    "SEA-09",
+    "SEA-10",
+    "SEA-11",
+    "SEA-12",
+    "SEA-13",
+    "SEA-14",
+    "SEA-15",
+    "SEA-16",
+    "SEA-17",
+    "SEA-18",
+    "SEA-19",
+    "SEA-20"
+   ],
+   "status": "building",
    "compared": "2026-12-22"
   },
   {
@@ -1607,30 +1649,30 @@
     {
      "id": "overdue",
      "leader": "Flight alerts",
-     "lynkomni": "Not yet: a flight plan's deadline watched by the cloud, so an overdue flight is raised even when the aircraft is silent",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "A flight plan's deadline watched by the cloud, so an overdue flight is raised even when the aircraft is silent",
+     "built": true,
+     "where": "ts/src/airlive.ts (AIR-01, AIR-03, AIR-17, AIR-19)"
     },
     {
      "id": "history_reports",
      "leader": "Extended history and automatic history reports",
-     "lynkomni": "Not yet: flight logs, engine and airframe hours and pilot logbooks",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Flight logs, engine and airframe hours and pilot logbooks",
+     "built": true,
+     "where": "ts/src/airlive.ts (AIR-01, AIR-06, AIR-18)"
     },
     {
      "id": "maintenance_duty",
      "leader": "Fleet management",
-     "lynkomni": "Not yet: inspections due by hours and dates, and duty times (advisory)",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Inspections due by hours and dates, and duty times (advisory)",
+     "built": true,
+     "where": "ts/src/airlive.ts (AIR-01, AIR-07, AIR-08, AIR-11)"
     },
     {
      "id": "drones",
      "leader": "Aircraft and helicopters",
-     "lynkomni": "Not yet: drones in the same place, with advisory no-fly zones from an official data partner",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Drones in the same place, with advisory no-fly zones from an official data partner",
+     "built": true,
+     "where": "ts/src/airlive.ts (AIR-01, AIR-02, AIR-12, AIR-13) on services/movement_partners.py DroneZones; off until an official data partner is signed"
     },
     {
      "id": "space_adsb",
@@ -1656,9 +1698,9 @@
     {
      "id": "privacy",
      "leader": "Blocked aircraft shared leg by leg with chosen people",
-     "lynkomni": "Not yet: an owner's aircraft is never public; one leg is shared for a set time",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "An owner's aircraft is never public; one leg is shared for a set time",
+     "built": true,
+     "where": "ts/src/airlive.ts (AIR-01, AIR-15, AIR-16)"
     },
     {
      "id": "weather_maps",
@@ -1676,8 +1718,29 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "compared",
+   "johnny_tasks": [
+    "AIR-01",
+    "AIR-02",
+    "AIR-03",
+    "AIR-04",
+    "AIR-05",
+    "AIR-06",
+    "AIR-07",
+    "AIR-08",
+    "AIR-09",
+    "AIR-10",
+    "AIR-11",
+    "AIR-12",
+    "AIR-13",
+    "AIR-14",
+    "AIR-15",
+    "AIR-16",
+    "AIR-17",
+    "AIR-18",
+    "AIR-19",
+    "AIR-20"
+   ],
+   "status": "building",
    "compared": "2026-12-22"
   },
   {
@@ -1718,16 +1781,16 @@
     {
      "id": "multimodal",
      "leader": "Shipments and stock seen by sea, air, rail and road",
-     "lynkomni": "Not yet: one shipment over several legs and carriers, with each hand-over sealed",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "One shipment over several legs and carriers, with each hand-over sealed",
+     "built": true,
+     "where": "ts/src/tracelive.ts (TRC-01, TRC-03, TRC-13, TRC-14, TRC-20)"
     },
     {
      "id": "predicted_arrival",
      "leader": "Predicted arrival across every leg, with the reasons for each change",
-     "lynkomni": "Not yet: predicted arrival with its reasons and an honest range",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Predicted arrival with its reasons and an honest range",
+     "built": true,
+     "where": "ts/src/tracelive.ts (TRC-01, TRC-04 to TRC-07)"
     },
     {
      "id": "carrier_network",
@@ -1739,16 +1802,16 @@
     {
      "id": "cold_goods",
      "leader": "Temperature monitoring with its own exceptions",
-     "lynkomni": "Not yet: temperature limits, alerts before goods spoil and a record for inspectors",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Temperature limits, alerts before goods spoil and a record for inspectors",
+     "built": true,
+     "where": "ts/src/tracelive.ts (TRC-01, TRC-10, TRC-11, TRC-12)"
     },
     {
      "id": "returns",
      "leader": "Returns seen from end to end",
-     "lynkomni": "Not yet: things that come back, on the same tracker",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Things that come back, on the same tracker",
+     "built": true,
+     "where": "ts/src/tracelive.ts (TRC-01, TRC-17)"
     },
     {
      "id": "last_mile",
@@ -1794,8 +1857,29 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "compared",
+   "johnny_tasks": [
+    "TRC-01",
+    "TRC-02",
+    "TRC-03",
+    "TRC-04",
+    "TRC-05",
+    "TRC-06",
+    "TRC-07",
+    "TRC-08",
+    "TRC-09",
+    "TRC-10",
+    "TRC-11",
+    "TRC-12",
+    "TRC-13",
+    "TRC-14",
+    "TRC-15",
+    "TRC-16",
+    "TRC-17",
+    "TRC-18",
+    "TRC-19",
+    "TRC-20"
+   ],
+   "status": "building",
    "compared": "2026-12-22"
   },
   {
@@ -1814,16 +1898,16 @@
     {
      "id": "theft_mode",
      "leader": "Recovery started once the vehicle is reported stolen",
-     "lynkomni": "Not yet: theft mode in one tap, faster reports and a recovery link that ends, for the police or a recovery partner",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Theft mode in one tap, faster reports and a recovery link that ends, for the police or a recovery partner",
+     "built": true,
+     "where": "ts/src/guardlive.ts (GRD-01, GRD-14, GRD-15, GRD-16)"
     },
     {
      "id": "moved_without_you",
      "leader": "Vehicle location on the phone",
-     "lynkomni": "Not yet: the owner is asked at once when the unit moves without them, is towed or moves after hours",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "The owner is asked at once when the unit moves without them, is towed or moves after hours",
+     "built": true,
+     "where": "ts/src/guardlive.ts (GRD-01, GRD-03 to GRD-09)"
     },
     {
      "id": "hidden_backup",
@@ -1835,9 +1919,9 @@
     {
      "id": "jamming",
      "leader": "Resists jamming; radio finds vehicles in garages and containers",
-     "lynkomni": "Not yet: jamming and false positions are flagged; radio search only through a recovery partner",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Jamming and false positions are flagged; radio search only through a recovery partner",
+     "built": true,
+     "where": "ts/src/guardlive.ts (GRD-01, GRD-11); radio search stays with a recovery partner"
     },
     {
      "id": "finder_network",
@@ -1863,9 +1947,9 @@
     {
      "id": "safe_stop",
      "leader": "Theft protection products",
-     "lynkomni": "Not yet: a safe stop only with certified hardware, only standing still, only by the owner with a second person, a PIN and a reason",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "A safe stop only with certified hardware, only standing still, only by the owner with a second person, a PIN and a reason",
+     "built": true,
+     "where": "ts/src/guardlive.ts (GRD-01, GRD-17, GRD-18, GRD-19); off until certified hardware is connected and the human safety review is done"
     },
     {
      "id": "rentals_keys",
@@ -1890,8 +1974,29 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "compared",
+   "johnny_tasks": [
+    "GRD-01",
+    "GRD-02",
+    "GRD-03",
+    "GRD-04",
+    "GRD-05",
+    "GRD-06",
+    "GRD-07",
+    "GRD-08",
+    "GRD-09",
+    "GRD-10",
+    "GRD-11",
+    "GRD-12",
+    "GRD-13",
+    "GRD-14",
+    "GRD-15",
+    "GRD-16",
+    "GRD-17",
+    "GRD-18",
+    "GRD-19",
+    "GRD-20"
+   ],
+   "status": "building",
    "compared": "2026-12-22"
   },
   {
@@ -1925,9 +2030,9 @@
     {
      "id": "one_incident",
      "leader": "Critical events set up and run from alert to close",
-     "lynkomni": "Not yet: several alarms about one thing become one incident with one owner and a full record",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Several alarms about one thing become one incident with one owner and a full record",
+     "built": true,
+     "where": "ts/src/sentrylive.ts (SEN-01, SEN-03, SEN-04)"
     },
     {
      "id": "alarm_desk",
@@ -1939,9 +2044,9 @@
     {
      "id": "escalation",
      "leader": "On-call rotas and paging",
-     "lynkomni": "Not yet: who is on duty, then who is next, with the time each took",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Who is on duty, then who is next, with the time each took",
+     "built": true,
+     "where": "ts/src/sentrylive.ts (SEN-01, SEN-05 to SEN-09, SEN-17)"
     },
     {
      "id": "sos_everywhere",
@@ -1994,8 +2099,29 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "compared",
+   "johnny_tasks": [
+    "SEN-01",
+    "SEN-02",
+    "SEN-03",
+    "SEN-04",
+    "SEN-05",
+    "SEN-06",
+    "SEN-07",
+    "SEN-08",
+    "SEN-09",
+    "SEN-10",
+    "SEN-11",
+    "SEN-12",
+    "SEN-13",
+    "SEN-14",
+    "SEN-15",
+    "SEN-16",
+    "SEN-17",
+    "SEN-18",
+    "SEN-19",
+    "SEN-20"
+   ],
+   "status": "building",
    "compared": "2026-12-22"
   },
   {
