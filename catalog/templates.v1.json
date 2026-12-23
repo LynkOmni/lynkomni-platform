@@ -490,7 +490,8 @@
   "motion-tracker-phone": "device",
   "sentry-control-room": "device",
   "motion-dispatch-desk": "device",
-  "pay-page": "page"
+  "pay-page": "page",
+  "support-page": "page"
  },
  "frames": {
   "app": "header, two-level side bar on a computer, rail on a tablet, bottom bar on a phone, helper panel, footer of the app",

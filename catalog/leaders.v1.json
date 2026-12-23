@@ -3584,22 +3584,22 @@
      "id": "assist_first",
      "leader": "AI agents answer first and hand over to a person",
      "lynkomni": "LynkAssist answers first from the help articles, then a warm hand-over with a summary and the steps already tried, so nobody repeats themselves; a person is always one tap away",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/supportlive.ts open, assistSays, person, handover; ts/src/supportview.ts; web/emulators/support-page"
     },
     {
      "id": "place_in_line",
      "leader": "Queue position and estimated wait in messaging",
      "lynkomni": "Place in line with an honest wait range from the last hour's real waits, Message me instead, and a reply-time promise by plan shown before the person writes",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/supportlive.ts place, messageMe, suPromise; ts/src/supportview.ts; web/emulators/support-page"
     },
     {
      "id": "out_of_hours",
      "leader": "Business hours with out-of-office handling",
      "lynkomni": "Out of hours the conversation becomes a case with its promise day in the person's own time zone; nothing is ever dropped",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/supportlive.ts person, suPromise; ts/src/supportview.ts; web/emulators/support-page"
     },
     {
      "id": "entitlement_clocks",
@@ -3612,8 +3612,8 @@
      "id": "incident_mode",
      "leader": "Customer Service Incident Management: link cases to an incident and broadcast updates",
      "lynkomni": "Incident mode: cases about a confirmed incident join it, each person gets the status updates in their language and one closing note, and the fast lane stays open for other matters",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/supportlive.ts incident, looksLike, link, incidentStep; ts/src/supportview.ts; web/emulators/support-page"
     },
     {
      "id": "duplicates_reopen",
@@ -3633,22 +3633,22 @@
      "id": "screen_view",
      "leader": "Screen sharing and co-browse add-ons",
      "lynkomni": "Screen view only with the person's consent each time, never during a payment, count, signature or PIN, ended by either side, and the diagnostics pack the person reads before sending",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/supportlive.ts startView, sees, endView, suPack; ts/src/supportview.ts; web/emulators/support-page"
     },
     {
      "id": "offer_help_first",
      "leader": "Proactive service from detected problems",
      "lynkomni": "Help offered first when a known problem touches the person (a failed payout, a stuck tracker), once, with Why am I seeing this?",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/supportlive.ts offer, answerOffer; ts/src/supportview.ts; web/emulators/support-page"
     },
     {
      "id": "consent_access",
      "leader": "Agents see the customer record",
      "lynkomni": "Support sees customer data only through a time-limited consent record, listed in the person's account and ended by them at any time",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/supportlive.ts askConsent, answerConsent, endConsent, maySee; ts/src/supportview.ts; web/emulators/support-page"
     },
     {
      "id": "quality",
@@ -3661,13 +3661,13 @@
      "id": "desks",
      "leader": "Queues by product and channel",
      "lynkomni": "The desks of 74.9, 79.10 and 91.9 (seller support, ads, advertisers, the four location desks, large organisations) as rows of one register, each with its hours, languages and promise",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "catalog/support.v1.json desks; ts/src/supportlive.ts suDesk"
     }
    ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "compared"
+   "status": "building"
   },
   {
    "id": "status",

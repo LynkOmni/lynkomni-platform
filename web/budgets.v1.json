@@ -196,6 +196,12 @@
    "root": "#screen",
    "file_kb": 1950,
    "file_kb_reason": "Set on 23 December 2026 (build section 7B, lane M4): the LynkMotion tracker phone is a staff phone like the driver phone, with the same shared parts and words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "support-page": {
+   "first_tap": "[data-act=\"sup:start\"]",
+   "root": "#screen",
+   "file_kb": 1400,
+   "file_kb_reason": "New in build section 6 (lane M2): the support page with the support engine, the shared conversation part, the menu sorter, names with their plain words and the message part, in all 51 languages; a real page downloads one language at a time."
   }
  }
 }
