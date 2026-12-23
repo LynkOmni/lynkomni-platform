@@ -2,6 +2,30 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.270.0 (2026-12-23)
+Deal room (enterprise step 11, Johnny's CRM-03B) (pull request #422, lane M5; merged in train 2 of 23 December).
+- Deal room (enterprise step 11, COL-001): every deal has a team room with notes that mention people, tasks with owners and days, and meetings and emails from each person's own calendar and mailbox with their consent; My deal work shows a person's messages, tasks and connections. Deal and lead lines on a customer's timeline now have their words. Johnny's CRM-03B passed.
+
+## v0.269.0 (2026-12-23)
+Pay page, Fix my payment and download pages (pull request #419, lane M3, section 7; merged in train 2 of 23 December).
+- Pay page, Fix my payment and download pages (section 7, blueprint 67.9 and 67.10): the public pages behind a pay link, drawn only by `ts/src/checkoutview.ts` on `ts/src/checkout.ts`; emulator `pay-page`; 55 words in every language; leader gap fix_my_payment built.
+
+## v0.268.0 (2026-12-23)
+Tax returns (enterprise step 11, Johnny's ERP-12B) (pull request #418, lane M5; merged in train 2 of 23 December).
+- Tax returns (enterprise step 11, TAX-003): LynkAcc prepares a tax return from the books for each tax registration, checks it against the tax accounts, has a second person review it, and files it only through the country's signed tax filing connection; where none is signed the business files itself and records the reference. Johnny's ERP-12B passed.
+
+## v0.267.0 (2026-12-23)
+LynkMotion dispatch desk (pull request #417, lane M4, section 7B; merged in train 2 of 23 December).
+- LynkMotion dispatch desk (section 7B): the dispatcher's tablet shows every job on one board, says who could take a job and why the others cannot, offers, takes back and cancels with a reason, settles a clash with a driver's offline mark and plans a driver's route as an estimate, on the real dispatch engine, in all 51 languages. The Kotlin tests in CI keep their own saved downloads, so they no longer ask Maven Central for the JUnit files on every run.
+
+## v0.266.0 (2026-12-23)
+LynkFAQ help page with its first 15 articles (pull request #416, lane M2, section 6; merged in train 2 of 23 December).
+- LynkFAQ: the public help page with its first 15 articles in all 51 languages (search with one answer from the article's own words, Was this helpful?, Still stuck hand-over).
+
+## v0.265.0 (2026-12-23)
+LynkStatus: six leader gaps marked built (pull request #411, lane M2, section 6; merged in train 2 of 23 December).
+- Leaders register: six LynkStatus gaps marked built.
+
 ## v0.264.0 (2026-12-23)
 Moderated community (enterprise step 11, Johnny's CRM-08B) (pull request #421, lane M5; merged without the master, records written after).
 - Customers and partners ask and answer in LynkCRM's community; spaces are moderated before or after, private details are refused, reports are settled by a person, best answers become knowledge article drafts and private matters move to support cases. Requirement PRT-002; Johnny's CRM-08B passed.
