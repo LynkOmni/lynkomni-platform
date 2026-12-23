@@ -60,6 +60,15 @@ def problems(r):
         out.append("what support can never do is services/support.py FORBIDDEN_ACTIONS")
     if r["screen"]["max_minutes"] > max(r["consent"]["minutes"]) or not all(whole(x) for x in r["consent"]["minutes"]) or max(r["consent"]["minutes"]) > 1440:
         out.append("a consent ends within a day")
+    a = r["automations"]
+    with open(os.path.join(ROOT, "catalog", "automations.v1.json"), encoding="utf-8") as f:
+        mine = {x["id"]: x for x in json.load(f)["automations"] if x["id"] in a["list"]}
+    if set(mine) != set(a["list"]) or any(x["build_section"] != 6 for x in mine.values()):
+        out.append("every support automation is in catalog/automations.v1.json for section 6")
+    if any(t in r["fast_topics"] or t not in r["topics"] for t in a["triage"]["topic_by_article"].values()):
+        out.append("sorting never moves a request into the fast lane")
+    if a["rating"]["hide_below"] != 5 or a["rating"]["rest_days"] < 30 or not whole(a["email"]["per_sender_a_day"]):
+        out.append("a rating is asked at most once in 30 days and totals under 5 are hidden")
     for f in r["diagnostics"]["fields"]:
         if any(w in f for w in ("name", "phone", "email", "position", "text")):
             out.append(f"diagnostics never carry {f}")

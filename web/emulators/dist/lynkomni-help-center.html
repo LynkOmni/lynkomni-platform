@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-7HzSlqH06rL3NqfI3AKfd0O1g4K25wbeoZIhEVYlsAA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-CEtBH5STVV+aElhDauv4p8zyHU2DfYQ+BM+qZYpAJTg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Help Page</title>
 <meta name="description" content="Interactive emulator of the public help page: search with an answer made of the article's own sentences, and every question A to Z opened in place.">
@@ -7930,6 +7930,7 @@ class LiveHelp {
         }
         return hits.slice(0, S.max_hits);
     }
+    covers(r, question, today) { const kept = new Map(this.missed), hit = this.search(r, question, today, "").length > 0; this.missed = kept; return hit; }
     answer(r, question, today, lang) {
         const top = this.search(r, question, today, lang)[0];
         if (!top || top.score < HELP_RULES.answer.min_score)
