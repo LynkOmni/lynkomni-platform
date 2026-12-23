@@ -13,7 +13,7 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
             "chat_channels", "chat_calls", "pay_in_parts", "listing_sync", "outside_warehouses", "shop_plugins", "transport_bills", "government_fees",
             "betting", "phone_owner_match", "age_id_check", "outside_sign_in",
             "travel_flights", "travel_stays", "travel_cars", "travel_activities", "travel_rail", "travel_esim", "travel_cover",
-            "travel_partner_pay", "supplier_screening", "payroll_engine", "bank_feeds", "weather_data", "drone_zones", "document_reading"]
+            "travel_partner_pay", "supplier_screening", "payroll_engine", "bank_feeds", "weather_data", "drone_zones", "document_reading", "bank_feeds"]
 # BANK FEEDS (enterprise step 11, 2026-12-22): "bank_feeds" (the authorised account information provider that brings statement lines in
 # under the business's own consent at its bank; the business pays its fee, shown first or inside its plan) is off until one is signed
 # in the country (services/bank_feed_partners.py); statement files work everywhere meanwhile.
@@ -23,6 +23,9 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
 # DOCUMENT READING (enterprise step 11, 2026-12-23): "document_reading" (the partner that reads a photo or PDF of a supplier's bill into
 # suggested fields; the business pays its fee, shown first or inside its plan) is off until one is signed in the country
 # (services/document_reading_partners.py); typing a bill and importing a file work everywhere meanwhile.
+# BANK FEEDS (enterprise step 11, 2026-12-22): "bank_feeds" (the authorised account information provider that brings statement lines in
+# under the business's own consent at its bank; the business pays its fee, shown first or inside its plan) is off until one is signed
+# in the country (services/bank_feed_partners.py); statement files work everywhere meanwhile.
 # PAYROLL (enterprise step 5b, 2026-12-09): "payroll_engine" (the validated country payroll engine or licensed payroll partner that
 # gives tax and social contributions; the business pays its fee, shown first or inside its plan) is off until one is signed in the
 # country (services/payroll_partners.py); meanwhile the sandbox engine shows the steps with made-up rates, labelled Sample.

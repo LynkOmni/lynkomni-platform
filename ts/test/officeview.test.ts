@@ -737,3 +737,11 @@ test("Bills received are drafts until a person confirms; an e-invoice's figures 
   const u = X.waiting()[0]!; v.act(`of:bn:open:${u.id}`); v.act("of:bn:confirm"); assert.equal(v.bn.note!.text, EN["bi_why_supplier"]); v.input("of:bn:f:reason", "not_ours"); v.act("of:bn:refuse"); assert.equal(X.waiting().length, 0);
   assert.equal(v.bn.fileIn("of:bn:photo", new TextEncoder().encode("a,b")), true); assert.equal(v.bn.note!.text, EN["bi_why_type"]); clean();
 });
+test("Bank feeds wait for a signed provider; the sample connects, brings lines in once, and ends", () => {
+  const v = view(), clean = (): string => { const h = v.draw("lynkacc", "acc_feeds"); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; };
+  assert.ok(clean().includes(EN["bf_soon"]!)); v.act("of:bf:ask:1020"); assert.equal(v.bf.X.consents.length, 0, "nothing is asked before a provider is signed");
+  v.act("of:bf:sample"); assert.ok(clean().includes(EN["bf_sample_on"]!)); assert.equal(v.bf.X.stateOf(v.bf.X.consent("1020")), "live");
+  v.input("of:bf:who", "u-amina"); v.act("of:bf:pull:1020"); assert.equal(v.acc.books.bank.length, 3); v.act("of:bf:pull:1020"); assert.equal(v.acc.books.bank.length, 3); assert.ok(clean().includes("0 new"));
+  v.act("of:bf:end:1020"); assert.ok(clean().includes(EN["bf_st_revoked"]!)); v.act("of:bf:pull:1020"); assert.equal(v.bf.note!.text, EN["bf_why_consent"]);
+  v.act("of:bf:ask:1020"); assert.ok(clean().includes(EN["bf_sample_yes"]!)); v.act(`of:bf:yes:${v.bf.X.consent("1020")!.id}`); assert.ok(clean().includes("of:bf:pull:1020"));
+});
