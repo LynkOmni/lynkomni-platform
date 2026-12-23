@@ -57,13 +57,13 @@ function score(x: MkListing, asked: readonly string[], label: string): number {
 /** The rating in tenths of a star, or null below the least number of reviews (a rating is never made up). */
 export const mkStars = (x: MkListing): number | null => ((x.reviews ?? 0) >= F.rating_from_reviews ? mkHalfUp(10n * BigInt(x.stars_sum ?? 0), BigInt(x.reviews!)) : null);
 
-/** The listings that match every word and every filter, in order; what is priced in another currency than the price filter's is left
- *  out and counted, never converted by guess. */
 /** A product's own number (the one under its barcode: 8, 12, 13 or 14 digits) as 14 digits, or null when it is not one. */
 export function mkProductCode(text: string | null | undefined): string | null {
   const n = (text ?? "").normalize("NFKC").replace(/[ -]/g, ""); if (!(MARKET.picture.code_digits as readonly number[]).includes([...n].length) || !/^\p{Nd}+$/u.test(n)) return null;
   const d = mkDigits(n); return [...d].reverse().reduce((s, c, i) => s + Number(c) * (i % 2 ? 3 : 1), 0) % 10 === 0 && Number(d) ? d.padStart(14, "0") : null;
 }
+/** The listings that match every word and every filter, in order; what is priced in another currency than the price filter's is left
+ *  out and counted, never converted by guess. */
 export function mkFind(listings: readonly MkListing[], query = "", f: MkFilters = {}, sort: string = "best", labels: Record<string, string> = {}): { ids: string[]; other_currency: number } {
   const asked = mkWords([...query].slice(0, F.longest_query).join("")).slice(0, F.most_words);
   if (query.trim() && !asked.length) return { ids: [], other_currency: 0 };
@@ -257,13 +257,14 @@ function afterNumber(run: string): [boolean, string] {
 const mkDigits = (s: string): string => [...s].filter((c) => /\p{Nd}/u.test(c)).map((c) => { let z = c.codePointAt(0)!; const at = z; while (at - z < 9 && /\p{Nd}/u.test(String.fromCodePoint(z - 1))) z--; return String(at - z); }).join("");
 const mkChars = (s: string): number => [...s].length;
 /** The listing's own word when a typed word means it: the same start, or the same word with a short ending; null otherwise. */
+const HANGUL = /[\u1100-\u11ff]/;                                       // a Korean syllable is up to three letters here
 function mkLike(asked: string, word: string): string | null {
   if (asked === word || (joined(asked) && (asked.includes(word) || word.includes(asked)))) return mkChars(word) > 1 || asked === word || /[\u3400-\u9fff]/.test(word) ? word : null;
   if (mkChars(asked) >= HELP.word_from && word.startsWith(asked)) return asked;
-  return mkChars(word) >= HELP.word_from && asked.startsWith(word) && mkChars(asked) - mkChars(word) <= HELP.ending ? word : null;
+  return mkChars(word) >= HELP.word_from && asked.startsWith(word) && mkChars(asked) - mkChars(word) <= HELP.ending * (HANGUL.test(word) ? 3 : 1) ? word : null;
 }
 /** The words that name a thing: a short word between others (for, and, de, la) names nothing; numbers and sizes neither. */
-const mkNaming = (name: string): string[] => mkWords(name).filter((x, i, w) => !/^\p{Nd}+$/u.test(x) && !(i > 0 && /^\p{Nd}+$/u.test(w[i - 1]!) && SIZES.has(x))).filter((x, i, w) => i === 0 || i === w.length - 1 || mkChars(x) > HELP.word_from || joined(x));
+const mkNaming = (name: string): string[] => mkWords(name).filter((x, i, w) => !/^\p{Nd}+$/u.test(x) && !(/^\p{Nd}/u.test(x) && SIZES.has(x.replace(/^\p{Nd}+/u, ""))) && !(i > 0 && /^\p{Nd}+$/u.test(w[i - 1]!) && SIZES.has(x))).filter((x, i, w) => i === 0 || i === w.length - 1 || mkChars(x) > HELP.word_from || joined(x) || HANGUL.test(x));
 const inOrder = (a: string, b: string): number => { const x = [...a], y = [...b]; for (let i = 0; i < Math.min(x.length, y.length); i++) { const d = x[i]!.codePointAt(0)! - y[i]!.codePointAt(0)!; if (d) return d; } return x.length - y.length; };
 /** What a person asks for in their own words. A number is the most to pay unless a size follows it; a word counts only when a shop uses it. */
 export function mkHelpRead(typed: string, listings: readonly MkListing[], labels: Record<string, string>, wayLabels: Record<string, string>, decimals: number): MkRead {

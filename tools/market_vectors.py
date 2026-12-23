@@ -108,7 +108,7 @@ def vectors():
     sold = [{"id": f"L{i}", "category": "clothing", "live": i != 2, "looks": [k]} for i, k in enumerate(real)]
     out["alike"] = [{"mine": k, "sold": sold, "out": PL.alike(k, sold, lambda x: x["live"])} for k in [*real, None]]
     local = [("米 1 キロ", "1週間分のお米、5000まで"), ("米 1 キロ", "3キロの米"), ("食用油 1 リットル", "食用油 1 リットル"), ("大米 1 公斤", "5公斤大米，100以内"), ("சமையல் எண்ணெய் 1 லி", "சமையல் எண்ணெய் 1 லி, 500 வரை"), ("אורז 1 ק״ג", "אורז 2 ק״ג"), ("चावल 1 किलो", "5 किलो चावल"),
-             ("Rice 1 kg", "2 lb of rice for 9 pounds"), ("iPhone 15 case", "case"), ("ข้าว 5 กก.", "ข้าว5กก.ไม่เกิน200"), ("Reis 1 Kilogramm", "2 Kilogramm Reis")]
+             ("샘플: 쌀 1킬로그램", "쌀 1킬로그램, 10 이하"), ("유기농 쌀 포대", "쌀을 5000까지"), ("Milk 500ml tea", "tea"), ("Rice 1 kg", "2 lb of rice for 9 pounds"), ("iPhone 15 case", "case"), ("ข้าว 5 กก.", "ข้าว5กก.ไม่เกิน200"), ("Reis 1 Kilogramm", "2 Kilogramm Reis")]
     out["help_local"] = [{"name": n, "text": s, "out": M.help_read(s, [{**GOODS[0], "name": n}], {}, {}, 2)} for n, s in local]
     out["help"] = [{"text": s, "decimals": d, "read": r, "out": {c: M.help_suggest(GOODS, r, c, LABELS) for c in ("KES", "USD")}} for s, d in asks for r in (M.help_read(s, GOODS, LABELS, ways, d),)]
     out["help_ways"] = ways

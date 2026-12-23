@@ -194,8 +194,8 @@
   "shop-page": {
    "first_tap": "[data-act=\"mk:basket\"]",
    "root": "#screen",
-   "file_kb": 1900,
-   "file_kb_reason": "New in build section 7 (lane M3): LynkMarket and the shop page, with Back and Forward, the one shared pay step (and the parts it brings), pictures and logos, names with their plain words and its words in all 51 languages."
+   "file_kb": 1980,
+   "file_kb_reason": "New in build section 7 (lane M3): LynkMarket and the shop page, the shopping helper and search with a picture (read on the device, so its barcode and likeness readers travel with the page), with Back and Forward, the one shared pay step (and the parts it brings), pictures and logos, names with their plain words and its words in all 51 languages."
   }
  }
 }

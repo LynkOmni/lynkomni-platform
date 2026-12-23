@@ -13053,6 +13053,39 @@
    }
   },
   {
+   "name": "샘플: 쌀 1킬로그램",
+   "text": "쌀 1킬로그램, 10 이하",
+   "out": {
+    "terms": [
+     "쌀"
+    ],
+    "price_to": 1000,
+    "way": null
+   }
+  },
+  {
+   "name": "유기농 쌀 포대",
+   "text": "쌀을 5000까지",
+   "out": {
+    "terms": [
+     "쌀"
+    ],
+    "price_to": 500000,
+    "way": null
+   }
+  },
+  {
+   "name": "Milk 500ml tea",
+   "text": "tea",
+   "out": {
+    "terms": [
+     "tea"
+    ],
+    "price_to": null,
+    "way": null
+   }
+  },
+  {
    "name": "Rice 1 kg",
    "text": "2 lb of rice for 9 pounds",
    "out": {

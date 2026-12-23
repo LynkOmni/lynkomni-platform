@@ -418,20 +418,25 @@ def _after_number(run):
 _digits = lambda s: "".join(str(unicodedata.decimal(c)) for c in s if c.isdecimal())
 
 
+_hangul = lambda word: any("\u1100" <= c <= "\u11ff" for c in word)
+
+
 def _like(asked, word):
     """The listing's own word when a typed word means it: the same start, or the same word with a short ending; None otherwise."""
     if asked == word or (joined(asked) and (word in asked or asked in word)):
         return word if len(word) > 1 or asked == word or "\u3400" <= word <= "\u9fff" else None
     if len(asked) >= HELPER["word_from"] and word.startswith(asked):
         return asked
-    return word if len(word) >= HELPER["word_from"] and asked.startswith(word) and len(asked) - len(word) <= HELPER["ending"] else None
+    ending = HELPER["ending"] * (3 if _hangul(word) else 1)                  # a Korean syllable is up to three letters here
+    return word if len(word) >= HELPER["word_from"] and asked.startswith(word) and len(asked) - len(word) <= ending else None
 
 
 def _naming(name):
     """The words that name a thing: a short word between others (for, and, de, la) names nothing; numbers and sizes neither."""
     w = words(name)
-    w = [x for i, x in enumerate(w) if not x.isdecimal() and not (i and w[i - 1].isdecimal() and x in _SIZES)]
-    return [x for i, x in enumerate(w) if i in (0, len(w) - 1) or len(x) > HELPER["word_from"] or joined(x)]
+    size = lambda x: x[:1].isdecimal() and x.lstrip("".join(c for c in x if c.isdecimal())) in _SIZES            # 500ml, 1kg
+    w = [x for i, x in enumerate(w) if not x.isdecimal() and not size(x) and not (i and w[i - 1].isdecimal() and x in _SIZES)]
+    return [x for i, x in enumerate(w) if i in (0, len(w) - 1) or len(x) > HELPER["word_from"] or joined(x) or _hangul(x)]
 
 
 def help_read(text, listings, labels, way_labels, decimals):
