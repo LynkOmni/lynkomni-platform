@@ -1,6 +1,6 @@
 """TURN UPDATE (master blueprint 76.2 and 76.6, section 4 step B2b): turning the device in the middle of a task changes the layout
 only. The basket, the screen, typed text and the event log stay exactly as they were; nothing is repeated or cancelled; turning
-back gives the same screen again. Runs in the browser (CI layout job, part 3)."""
+back gives the same screen again. Runs in the browser (CI layout job)."""
 import os, unittest
 from tests.phone_sample import fill_phone, sign_in_business
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
