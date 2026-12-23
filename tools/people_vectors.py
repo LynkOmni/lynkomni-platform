@@ -52,7 +52,7 @@ def build():
             "door": [{"set": s, "attempts": a, "broken": b, "out": A.door(s, a, b)} for s, a, b in DOORS],
             "checkers": {"list": ["ama", "ben", "chi"], "me": "ben", "choices": A.checker_choices(["ama", "ben", "chi"], "ben")},
             "warning": [{"used": u, "warn": A.pin_group_warning(u)} for u in (0, 899_009, 899_010, A.PIN_GROUP_SIZE)],
-            "no_check_out": [{"in": i, "end": e, "due": A.no_check_out_due(i, e)} for i, e in ((480, 1020), (480, None), (1200, 1380), (1320, 300))],
+            "no_check_out": [{"in": i, "end": e, "due": A.no_check_out_due(i, e)} for i, e in ((480, 1020), (480, None), (1200, 1380), (1320, 300), (1320, 360), (1080, 1020), (30, 360), (1170, 210))],
         },
         "queue": {
             "alphabet": Q.ALPHABET, "capacity": Q.CAPACITY,

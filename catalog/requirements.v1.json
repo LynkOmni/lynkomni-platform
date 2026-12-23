@@ -7473,6 +7473,266 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_sts.test.ts; project doc claude/lynkomni-lynkstatus-tasks.md"
+  },
+  {
+   "id": "ATT-01",
+   "title": "A hospital night shift is inside all night and never marked while working",
+   "does": "A hospital night shift is inside all night and never marked while working",
+   "products": [
+    "lynkattend"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkAttend alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_att.py; project doc claude/lynkomni-lynkattend-tasks.md"
+  },
+  {
+   "id": "ATT-02",
+   "title": "Five sites on four continents each follow their own clock",
+   "does": "Five sites on four continents each follow their own clock",
+   "products": [
+    "lynkattend"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkAttend alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_att.py; project doc claude/lynkomni-lynkattend-tasks.md"
+  },
+  {
+   "id": "ATT-03",
+   "title": "The nights the clocks change pay the hours really worked",
+   "does": "The nights the clocks change pay the hours really worked",
+   "products": [
+    "lynkattend"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkAttend alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_att.py; project doc claude/lynkomni-lynkattend-tasks.md"
+  },
+  {
+   "id": "ATT-04",
+   "title": "A mine twelve days without internet loses and doubles nothing",
+   "does": "A mine twelve days without internet loses and doubles nothing",
+   "products": [
+    "lynkattend"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkAttend alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_att.py; project doc claude/lynkomni-lynkattend-tasks.md"
+  },
+  {
+   "id": "ATT-05",
+   "title": "One person inside twice, through two doors without a link, is found",
+   "does": "One person inside twice, through two doors without a link, is found",
+   "products": [
+    "lynkattend"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkAttend alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_att.py; project doc claude/lynkomni-lynkattend-tasks.md"
+  },
+  {
+   "id": "ATT-06",
+   "title": "A forgotten check out is put right and the door lets the person in next morning",
+   "does": "A forgotten check out is put right and the door lets the person in next morning",
+   "products": [
+    "lynkattend"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkAttend alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_att.py; project doc claude/lynkomni-lynkattend-tasks.md"
+  },
+  {
+   "id": "ATT-07",
+   "title": "A ghost worker cannot be put on the list",
+   "does": "A ghost worker cannot be put on the list",
+   "products": [
+    "lynkattend"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkAttend alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_att.py; project doc claude/lynkomni-lynkattend-tasks.md"
+  },
+  {
+   "id": "ATT-08",
+   "title": "A buddy-punching pair shows on the third day, and nobody is accused",
+   "does": "A buddy-punching pair shows on the third day, and nobody is accused",
+   "products": [
+    "lynkattend"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkAttend alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_att.py; project doc claude/lynkomni-lynkattend-tasks.md"
+  },
+  {
+   "id": "ATT-09",
+   "title": "Five hundred people change shift at four doors and the bill is exact",
+   "does": "Five hundred people change shift at four doors and the bill is exact",
+   "products": [
+    "lynkattend"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkAttend alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_att.py; project doc claude/lynkomni-lynkattend-tasks.md"
+  },
+  {
+   "id": "ATT-10",
+   "title": "A fire with no internet lists exactly who is inside each building",
+   "does": "A fire with no internet lists exactly who is inside each building",
+   "products": [
+    "lynkattend"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkAttend alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_att.py; project doc claude/lynkomni-lynkattend-tasks.md"
+  },
+  {
+   "id": "ATT-11",
+   "title": "A broken camera stops nobody, and the repair is asked for",
+   "does": "A broken camera stops nobody, and the repair is asked for",
+   "products": [
+    "lynkattend"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkAttend alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_att.py; project doc claude/lynkomni-lynkattend-tasks.md"
+  },
+  {
+   "id": "ATT-12",
+   "title": "People who work at two branches use one pin and a third branch never knows it",
+   "does": "People who work at two branches use one pin and a third branch never knows it",
+   "products": [
+    "lynkattend"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkAttend alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_att.py; project doc claude/lynkomni-lynkattend-tasks.md"
+  },
+  {
+   "id": "ATT-13",
+   "title": "A stolen door device is worth nothing, and the day goes on",
+   "does": "A stolen door device is worth nothing, and the day goes on",
+   "products": [
+    "lynkattend"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkAttend alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_att.py; project doc claude/lynkomni-lynkattend-tasks.md"
+  },
+  {
+   "id": "ATT-14",
+   "title": "A door clock three hours fast marks only its own wrong day",
+   "does": "A door clock three hours fast marks only its own wrong day",
+   "products": [
+    "lynkattend"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkAttend alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_att.py; project doc claude/lynkomni-lynkattend-tasks.md"
+  },
+  {
+   "id": "ATT-15",
+   "title": "A door that was offline never brings back a person who asked to be deleted",
+   "does": "A door that was offline never brings back a person who asked to be deleted",
+   "products": [
+    "lynkattend"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkAttend alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_att.py; project doc claude/lynkomni-lynkattend-tasks.md"
+  },
+  {
+   "id": "ATT-16",
+   "title": "Forty requests are reminded on the day and deleted on day thirty only if nobody acted",
+   "does": "Forty requests are reminded on the day and deleted on day thirty only if nobody acted",
+   "products": [
+    "lynkattend"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkAttend alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_att.py; project doc claude/lynkomni-lynkattend-tasks.md"
+  },
+  {
+   "id": "ATT-17",
+   "title": "Nobody changes their own time, and every plan keeps its limits",
+   "does": "Nobody changes their own time, and every plan keeps its limits",
+   "products": [
+    "lynkattend"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkAttend alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_att.py; project doc claude/lynkomni-lynkattend-tasks.md"
+  },
+  {
+   "id": "ATT-18",
+   "title": "A school gate knows every visitor, and forgets them after thirty days",
+   "does": "A school gate knows every visitor, and forgets them after thirty days",
+   "products": [
+    "lynkattend"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkAttend alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_att.py; project doc claude/lynkomni-lynkattend-tasks.md"
+  },
+  {
+   "id": "ATT-19",
+   "title": "A month of mixed shifts for sixty people adds up to the minute on the local calendar",
+   "does": "A month of mixed shifts for sixty people adds up to the minute on the local calendar",
+   "products": [
+    "lynkattend"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkAttend alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_att.py; project doc claude/lynkomni-lynkattend-tasks.md"
+  },
+  {
+   "id": "ATT-20",
+   "title": "An auditor finds every manager act and not one secret",
+   "does": "An auditor finds every manager act and not one secret",
+   "products": [
+    "lynkattend"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkAttend alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_att.py; project doc claude/lynkomni-lynkattend-tasks.md"
   }
  ]
 }

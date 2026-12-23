@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-AXgoqJuI5qDYFdKObawUSnjF/qTHvg9bBEESipzlDMw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-QPgaSRWtk+lGMhNRpB2Cl4kj+nyrAcrBxE7MPlOYh70='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkSurvey on Your Phone</title>
 <meta name="description" content="Interactive emulator of the LynkSurvey page a person opens on their own phone, with no app and no account: who is asking and why, the code for one answer per phone, one question a page, and thank you with Don't ask me again.">
@@ -7813,7 +7813,7 @@ function deviceChoiceHtml(mode, t) {
 const ATTEND_SETS = ["face_finger_idcn", "face_idcn", "finger_idcn", "idcn"];
 const ORDER = ["face", "finger", "idcn"];
 const PIN_LENGTH = 6, IDCN_LENGTH = 6, IDCN_MIN_DIGITS = 4, BIOMETRIC_TRIES = 3, IDCN_TRIES = 5;
-const PIN_TRIES_BEFORE_PAUSE = 5, PIN_PAUSE_SECONDS = 60, PIN_GROUP_WARN_PERCENT = 90, NO_CHECK_OUT_AFTER_MINUTES = 120;
+const PIN_TRIES_BEFORE_PAUSE = 5, PIN_PAUSE_SECONDS = 60, PIN_GROUP_WARN_PERCENT = 90, NO_CHECK_OUT_AFTER_MINUTES = 120, LONGEST_SHIFT_MINUTES = 16 * 60;
 function idcn(fullIdNumber) {
     const digits = [...fullIdNumber].filter((c) => c >= "0" && c <= "9").join("");
     if (digits.length < IDCN_MIN_DIGITS)
@@ -7879,7 +7879,8 @@ const checkerFlags = (checkerCheckedIn) => (checkerCheckedIn ? [] : ["checker_no
 function noCheckOutDue(checkInMinute, shiftEndMinute) {
     if (shiftEndMinute === null)
         return 1440;
-    return shiftEndMinute >= checkInMinute ? Math.min(shiftEndMinute + NO_CHECK_OUT_AFTER_MINUTES, 1440) : 1440;
+    const end = shiftEndMinute >= checkInMinute ? shiftEndMinute : shiftEndMinute + 1440; // a shift that ends after midnight ends the next day
+    return end - checkInMinute <= LONGEST_SHIFT_MINUTES ? end + NO_CHECK_OUT_AFTER_MINUTES : 1440;
 }
 
 // ---- ts/src/queue.js
