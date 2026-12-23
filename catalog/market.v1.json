@@ -116,6 +116,7 @@
   "stars": 5,
   "days": 90,
   "longest_text": 1000,
+  "pictures": {"kind": "review_photo", "most": 4, "report_reasons": ["harmful", "adult", "copies_a_brand", "not_theirs", "other"], "rule": "The buyer may add pictures of the item to their own review while they may still review it. Every picture passes the picture rules and the safety scan before anyone sees it, a picture held for a person stays hidden, and anyone may report one. Removing a review removes its pictures."},
   "remove_reasons": ["contact_details", "insult", "not_about_the_item", "against_the_law"]
  },
  "regular": {

@@ -13,6 +13,10 @@ import { brandMark, markFor } from "../../../ts/src/brand.js";
 import { avatarHtml, setBrandPlaceholders } from "../../../ts/src/brandview.js";
 import { mkFirstDay, mkAct, mkAddress, mkHtml, mkInput, mkReceive, mkStart } from "../../../ts/src/marketview.js";
 import type { MkLook, MkPlace, MkShopInfo, MkState, MkWorld } from "../../../ts/src/marketview.js";
+import { pfFix, pfRead } from "../../../ts/src/picturefile.js";
+import type { PfRead } from "../../../ts/src/picturefile.js";
+import { tokens } from "../../../ts/src/tokens.js";
+import { MARKET } from "../../../ts/src/market.generated.js";
 import { mkRegularMost } from "../../../ts/src/market.js";
 import type { McRegular } from "../../../ts/src/marketcare.js";
 import type { MkListing, MkReturnRule } from "../../../ts/src/market.js";
@@ -29,7 +33,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build & { deliveryShareBps: number };
-const SAMPLES = ["home", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "repeat", "regular", "regular_waiting"] as const;
+const SAMPLES = ["home", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
 const M: MkState = mkStart();
@@ -48,11 +52,23 @@ const unit = (major: number): number => Math.round(major * 10 ** decimals());
 
 const IDS = ["chicken", "juice", "rice", "rice5", "oil", "soap", "headphones", "lesson", "book"].map((k) => [k, publicId("LST")] as const);
 const ID = Object.fromEntries(IDS) as Record<string, string>;
+/** Drawn sample pictures for the review screens: the person's own come from their device. */
+const samplePic = (id: string, back: string, front: string): { id: string; src: string; state: "confirmed" } => ({ id, state: "confirmed", src: `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="${back}"/><path d="M36 44h48l8 56a8 8 0 0 1-8 8H36a8 8 0 0 1-8-8z" fill="${front}"/><path d="M40 44c0-20 40-20 40 0" fill="none" stroke="${front}" stroke-width="6"/></svg>`)}` });
+const SAMPLE_PICS = [samplePic("sample-1", tokens.light["accent-essential"], tokens.light["brand-primary"]), samplePic("sample-2", tokens.light["accent-booking"], tokens.light["brand-ink"])];
+/** The last chosen picture, kept on the device only while its problems show, so a fix can work on it. */
+let LAST: PfRead | null = null;
+const prints = (): string[] => M.care.pics.flatMap((x) => (x.print ? [x.print] : []));
+function chosen(r: PfRead): void {
+  const f = M.care; if (M.place.at !== "review") return;
+  LAST = r.problems.length ? r : null; f.why = r.problems.length ? { problems: r.problems, src: r.src } : null;
+  if (!r.problems.length && f.pics.length < MARKET.reviews.pictures.most) f.pics = [...f.pics, { id: newId(), src: r.src, state: "queued", print: r.print, name: r.name }];
+  draw();
+}
 function world(): MkWorld {
   const now = Math.floor(Date.now() / 1000), at = (n: number): number => now - n * 86_400;
   const L = (k: string, shop: string, name: string, category: string, price: number, n: number, more: Partial<MkListing> = {}): MkListing => ({ id: ID[k]!, shop, name: t("pn_sample", { what: t(name) }), category, price: unit(price), currency: cur(), live: true, in_stock: true, listed: at(n), ...more });
   const shop = (id: string, word: string, handle: string, metres: number, more: Partial<MkShopInfo>): MkShopInfo => ({ id, name: t(word), handle, returns: RULES[id] ?? null, metres: P.far ? 90_000 : metres, avatarHtml: avatarHtml({ name: t(word), shape: "square", size: "m" }), ...more });
-  return { currency: cur(), online: S.online, said: { [ID["rice"]!]: [{ stars: 5, text: t("hint_answer"), answer: null }, { stars: 3, text: t("hint_yousaid"), answer: t("hint_answer") }] }, shareBps: DATA.deliveryShareBps,
+  return { currency: cur(), online: S.online, said: { [ID["rice"]!]: [{ stars: 5, text: t("hint_answer"), answer: null, pics: SAMPLE_PICS }, { stars: 3, text: t("hint_yousaid"), answer: t("hint_answer") }] }, shareBps: DATA.deliveryShareBps,
     listings: [
       L("chicken", "kitchen", "p_chicken", "restaurants", 8, 1, { stars_sum: 92, reviews: 20, metres: 900 }), L("juice", "kitchen", "p_juice", "drinks", 2, 5, { stars_sum: 13, reviews: 3, metres: 900 }),
       L("rice", "corner", "p_rice", "pantry", 3, 9, { unit: { qty_milli: 1000, per: "kg" }, stars_sum: 45, reviews: 10, metres: 2400 }), L("rice5", "kitchen", "p_rice_plate", "restaurants", 5, 3, { metres: 900 }),
@@ -142,11 +158,16 @@ function draw(): void {
 function act(a: string): void {
   const [k = "", ...rest] = a.split(":"), v = rest.join(":");
   if (k === "notify") P.notified = true;
+  if (k === "mk" && /^pic:(fit|shrink|trim)$/.test(v)) { if (LAST) pfFix("review_photo", v.slice(4), LAST, prints(), chosen); return; }
+  if (k === "mk" && v === "pic:ask") { if (LAST) { M.care.pics = [...M.care.pics, { id: newId(), src: LAST.src, state: "held", print: LAST.print, name: LAST.name }]; M.care.why = null; LAST = null; } draw(); return; }
   if (k === "mk") {
     if (v === "track") ordered();
     else { if (P.sent) { P.sent = false; P.step = null; } const asked = mkAct(M, world(), v); if (asked === "pay" && mkReceive(M, world(), shopId()).repeat) { if (ready()) repeats(false); else P.step = "review"; }
     else if (asked === "pay") { P.step = "review"; P.at = 0; } if (asked === "share") { const l = M.lists.find((x) => x.id === v.slice(6)); if (l) l.share = shareLink(); } if (asked === "send") {
       const p = M.place.at === "order" ? M.past.find((x) => x.order === (M.place as { order: string }).order) : undefined; for (const k of ["report", "review"]) clearDraft(`market:${k}:${p?.order ?? ""}`); LOG.emit("MarketProblemReported", { order_id: p?.order ?? "" }, "server");
+      const mine = Object.values(p?.said ?? {}).flatMap((x) => x.pics ?? []).filter((x) => x.state === "queued");
+      for (const x of mine) LOG.emit("MarketReviewPictureAdded", { picture_id: x.id }, "server");
+      if (mine.length) later(() => { for (const x of mine) x.state = S.fail ? "held" : "confirmed"; });      // the cloud's own scan answers
       if (p?.problem?.step === "open") later(() => { if (p.problem?.step === "open") p.problem = { ...p.problem, step: "offered", offer: { outcome: "refund", amount: Math.floor((p.lines[0]?.price ?? 0) / 2) } }; });
     }
     if (asked === "yes" || asked === "no" || asked === "gotback") {
@@ -198,6 +219,9 @@ function load(k: Sample): void {
     if (k === "return_item") M.care.picked = [ID["oil"]!];
     if (k === "review_contact") Object.assign(M.care, { picked: [ID["rice"]!], stars: 4, text: "0123456789", tried: true });
   }
+  if (k === "review_pictures") Object.assign(M.care, { picked: [ID["rice"]!], stars: 4, pics: SAMPLE_PICS.map((x, i) => ({ ...x, state: i ? "held" : "queued" })) });
+  if (k === "review_refused") Object.assign(M.care, { picked: [ID["rice"]!], stars: 4, why: { src: SAMPLE_PICS[0]!.src, problems: [{ reason: "wrong_shape", have: [1200, 900] }, { reason: "text", boxes: [[30, 60, 60, 30]], size: [120, 120] }] } });
+  if (k === "picture") go({ at: "picture", item: ID["rice"]!, pic: "sample-1" });
   if (k === "repeat" || k.startsWith("regular")) {
     put("rice", "oil"); go({ at: "receive", shop: "corner" }); M.way = "delivery"; M.often = "week";
     if (k !== "repeat") { repeats(true); if (k === "regular_waiting") M.regulars[0]!.state = "waiting"; }
@@ -214,7 +238,7 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? "";
   load("home"); panel(); draw();
   TRAIL = new ScreenTrail<Copy>(HISTORY_RULES, {
-    address, snapshot: () => structuredClone({ M, P }), restore: (c) => { const { baskets, compare, lists, alerts, past, regulars } = M; Object.assign(M, c.M, { baskets, compare, lists, alerts, past, regulars, told: null }); Object.assign(P, c.P); draw(); },   // Back changes the place, never what is in a basket: a sent order is never offered twice
+    address, snapshot: () => structuredClone({ M, P }), restore: (c) => { const { baskets, compare, lists, alerts, past, regulars, reported } = M; Object.assign(M, c.M, { baskets, compare, lists, alerts, past, regulars, reported, told: null }); Object.assign(P, c.P); draw(); },   // Back changes the place, never what is in a basket: a sent order is never offered twice
     view: () => ({ scroll: document.querySelector("#screen .pbody")?.scrollTop ?? 0 }), putView: (v) => { const b = document.querySelector("#screen .pbody"); if (b) b.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; },
     flowOf: (a) => (/step=(receive|pay)$/.test(a) ? "payment" : null),
   }, { device: "phone", keys: true });
@@ -222,6 +246,7 @@ function main(): void {
   draw(); wireSystemBack($("#screen"), () => TRAIL?.back());
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled") && b.tagName !== "INPUT") act(b.dataset["act"] ?? ""); });
   $("#screen").addEventListener("change", (e) => {
+    if ((e.target as HTMLElement).dataset["file"] === "mk:pic") { const i = e.target as HTMLInputElement, f = i.files?.[0]; if (f) pfRead("review_photo", f, f.name, prints(), chosen); i.value = ""; return; }
     const el = e.target as HTMLInputElement, a = el.dataset["act"] ?? "", f = el.dataset["in"] ?? "";
     if (a.startsWith("toggle:payway:")) { P.way = a.slice(14); draw(); } else if (a.startsWith("toggle:")) act(a.slice(7));
     else if (f.startsWith("mk:") && el.tagName === "SELECT" && mkInput(M, f.slice(3), el.value, parse)) draw();

@@ -203,6 +203,7 @@ class SandboxPictureSafety(PictureSafety):
 
 # ---- the service --------------------------------------------------------------------------------------------------------------------
 BUSINESS_KINDS = ("logo", "cover", "product_photo")
+QUIET = ("buyer",)                                    # a review's pictures: the market says so itself (services/market.py), never a brand event
 
 
 class Images:
@@ -241,7 +242,7 @@ class Images:
                 problems.append({"reason": "logo_rules"})
         mine = [r for _, r in s.pics.items() if r["owner"] == owner and r["kind"] == kind and r.get("for_id") == for_id and r["state"] != "failed"]
         limit = BR.KINDS[kind]["count"]
-        if kind == "product_photo" and len(mine) >= limit:
+        if limit > 1 and len(mine) >= limit:
             problems.append({"reason": "too_many", "limit": limit})
         clean = strip(fmt, data)
         try:
@@ -279,7 +280,7 @@ class Images:
                          "visibility": visibility or (BR.B["avatar_visibility"]["default"] if person else None), "reports": 0})
         if person:
             s._emit(owner, "ProfilePictureChanged", {"lynkid": s.p.account._lynkid(owner), "visibility": s.pics.get(pid)["visibility"]}, person=True)
-        else:
+        elif BR.KINDS[kind]["who"] not in QUIET:
             s._emit(owner, "PictureAdded", {"picture_id": pid, "kind": kind, "sha256": sha, **({"for_id": for_id} if for_id else {}), "order_index": position})
             s._emit(owner, "PictureChecked", {"picture_id": pid, "result": "shown" if state == "confirmed" else "held"})
         return {"picture_id": pid, "state": state}
@@ -304,7 +305,7 @@ class Images:
             r["state"], r["review"] = "confirmed", None
         else:
             s._delete(r)
-        if BR.KINDS[r["kind"]]["who"] != "person":
+        if BR.KINDS[r["kind"]]["who"] == "business":
             s._emit(r["owner"], "PictureChecked", {"picture_id": picture_id, "result": "shown" if show else "refused"})
         return r["state"]
 
@@ -323,7 +324,8 @@ class Images:
         if person:
             s._emit(owner, "ProfilePictureRemoved", {"lynkid": s.p.account._lynkid(owner)}, person=True)
         else:
-            s._emit(owner, "PictureRemoved", {"picture_id": picture_id})
+            if BR.KINDS[r["kind"]]["who"] not in QUIET:
+                s._emit(owner, "PictureRemoved", {"picture_id": picture_id})
             s._renumber(owner, r["kind"], r.get("for_id"))
 
     def _renumber(s, owner, kind, for_id):
@@ -352,7 +354,7 @@ class Images:
         if not text or len(text) > 250:
             raise ValueError("a description is 1 to 250 characters")
         r["description"], r["described"] = text, True
-        if BR.KINDS[r["kind"]]["who"] != "person":
+        if BR.KINDS[r["kind"]]["who"] == "business":
             s._emit(owner, "PictureDescribed", {"picture_id": picture_id, "sha256": hashlib.sha256(text.encode()).hexdigest()})
 
     def set_visibility(s, person, visibility):

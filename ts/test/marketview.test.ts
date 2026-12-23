@@ -106,3 +106,12 @@ test("a regular order takes the shop's discount, shows the most, and stops at on
   mkAct(s, w, "skip:r"); assert.match(mkHtml(s, w, look), /Apr 21, 1970/); mkAct(s, world({ online: false }), "stop:r"); assert.equal(s.regulars[0]!.state, "on"); mkAct(s, w, "stop:r"); assert.match(mkHtml(s, w, look), /mk_reg_stopped/);
   const t = run(w, "add:d", "receive:s2"); w.shops[1]!.regular_off_bps = 0; assert.doesNotMatch(mkHtml(t, w, look), /mk:often/);       // a lesson does not repeat
 });
+test("a picture in a review shows once it is checked, and never again to the person who reported it", () => {
+  const w = world({ now: 2000 }), s = mkStart(); s.past = [order()]; const pic = (id: string, state: "queued" | "confirmed" | "held") => ({ id, src: "data:image/png;base64,AA==", state });
+  mkAct(s, w, "review:O1"); mkAct(s, w, "only:a"); mkAct(s, w, "star:4"); s.care.pics = [pic("x", "queued"), pic("y", "held"), pic("z", "queued")]; assert.match(mkHtml(s, w, look), /bd_rule_best/);
+  mkAct(s, w, "pic:drop:2"); assert.equal(s.care.pics.length, 2); s.care.pics.push(pic("z", "queued"), pic("q", "queued")); assert.doesNotMatch(mkHtml(s, w, look), /id="mcPic"/);       // 4 at most
+  assert.equal(mkAct(s, w, "send:review"), "send"); assert.match(mkHtml(s, w, look), /bd_asked/); mkAct(s, w, "item:a"); assert.doesNotMatch(mkHtml(s, w, look), /mk:picture:/);
+  s.past[0]!.said!["a"]!.pics![0]!.state = "confirmed"; assert.match(mkHtml(s, w, look), /mk:picture:a~x/); assert.doesNotMatch(mkHtml(s, w, look), /a~y/);
+  mkAct(s, w, "picture:a~x"); assert.equal(mkAddress(s.place, w), "/corner.shop/pantry/a?step=picture"); assert.match(mkHtml(s, w, look), /mk:picwhy:copies_a_brand/);
+  mkAct(s, w, "picwhy:other"); assert.deepEqual(s.place, { at: "item", id: "a" }); assert.match(mkHtml(s, w, look), /mk_v_pic_told/); assert.doesNotMatch(mkHtml(s, w, look), /mk:picture:/);
+});

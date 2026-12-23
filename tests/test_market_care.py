@@ -90,6 +90,29 @@ class Care(unittest.TestCase):
         with self.assertRaises(ValueError): self.k.move_return(self.m, r, "refused", "because")
         self.k.move_return(self.m, r, "refused", "used"); self.assertEqual(self.of("MarketBackDue"), [])
 
+    def test_pictures_in_a_review(self):
+        import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import picture_samples as PSM
+        from services import images as I
+        pic = lambda n: PSM.png_bytes(PSM.scene(600 + n, 600 + n, seed=10 + n)); im = self.k.p.images
+        o = self.bought(); rid = self.k.review("b1", o, self.rice, 4, "Good.", T0 + 1); add = lambda n, who="b1", at=T0 + 2, **k: self.k.add_review_picture(who, rid, pic(n), now=at, **k)["picture_id"]
+        for f in (lambda: add(0, "b2"), lambda: add(0, at=T0 + 90 * D), lambda: self.k.add_review_picture("b1", "LOREV-none", pic(0))):                       # only the writer, only while they may review
+            with self.assertRaisesRegex(ValueError, "not_now"): f()
+        ids = [add(n) for n in range(4)]; shown = lambda: self.k.reviews_of(self.rice)[0]["pictures"]; self.assertEqual(shown(), ids)
+        with self.assertRaises(I.PictureRefused) as e: add(4)                                                                                                    # 4 at most
+        self.assertEqual(e.exception.reason, "too_many"); self.assertEqual(e.exception.problems[0]["limit"], 4)
+        with self.assertRaises(ValueError): self.k.remove_review_picture("b2", rid, ids[0])
+        self.k.remove_review_picture("b1", rid, ids[0]); self.assertEqual(shown(), ids[1:])
+        with self.assertRaises(I.PictureRefused) as e: self.k.add_review_picture("b1", rid, b"<svg xmlns='x'></svg>", now=T0 + 2)
+        self.assertEqual(e.exception.reason, "svg_or_markup"); self.assertEqual(shown(), ids[1:])                                                               # a refused one keeps nothing
+        with self.assertRaises(ValueError): self.k.report_review_picture(rid, ids[1], "ugly")
+        self.assertFalse(self.k.report_review_picture(rid, ids[1], "other")["held"]); self.assertEqual(shown(), ids[1:])                                         # one report waits, a copied brand hides at once
+        self.assertTrue(self.k.report_review_picture(rid, ids[2], "copies_a_brand")["held"]); self.assertEqual(shown(), [ids[1], ids[3]])
+        with self.assertRaises(ValueError): self.k.report_review_picture(rid, ids[2], "other")
+        im.decide(ids[2], True, by_staff="staff1"); self.assertEqual(shown(), ids[1:])                                                                           # a person at LynkOmni decides
+        self.assertFalse([e for e in self.k.p.c.store.since("b1") if e["type"].startswith("Picture")])                                                          # never a brand event
+        self.assertEqual({x["result"] for x in self.of("MarketReviewPictureAdded")}, {"shown"}); self.assertTrue(all("b1" not in x.values() for x in self.of("MarketReviewPictureAdded")))
+        self.k.remove_review("staff1", rid, "insult"); self.assertEqual([k for k, x in im.pics.items() if x["kind"] == "review_photo" and not x.get("removed")], [])   # and its pictures go with it
+
     def test_only_a_person_who_received_it_reviews_it_once(self):
         o = self.bought(upto="on_the_way")
         with self.assertRaises(ValueError): self.k.review("b1", o, self.rice, 5, now=T0 + 1)
@@ -98,7 +121,7 @@ class Care(unittest.TestCase):
             with self.assertRaises(ValueError): f()
         with self.assertRaisesRegex(ValueError, "contact_details"): self.k.review("b1", o, self.oil, 5, "Call 0788 123 456", T0 + 2)
         self.k.put(self.m, "Rice, new bag", "pantry", 31000, on_hand_milli=5000, listing=self.rice, now=T0); x = self.k.listings[self.rice]; self.assertEqual((x["stars_sum"], x["reviews"]), (2, 1))   # a changed listing keeps it
-        self.assertEqual(set(self.k.reviews_of(self.rice)[0]), {"id", "stars", "text", "at", "answer"}); self.k.answer_review(self.m, rid, "Sorry, we changed the supplier.")
+        self.assertEqual(set(self.k.reviews_of(self.rice)[0]), {"id", "stars", "text", "at", "answer", "pictures"}); self.k.answer_review(self.m, rid, "Sorry, we changed the supplier.")
         with self.assertRaises(ValueError): self.k.answer_review(self.m, rid, "Again")
         with self.assertRaises(ValueError): self.k.remove_review(self.m, rid, "insult")
         with self.assertRaises(ValueError): self.k.remove_review("staff1", rid, "too_low")

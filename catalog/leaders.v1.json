@@ -4209,9 +4209,9 @@
     {
      "id": "true_reviews",
      "leader": "Customer reviews",
-     "lynkomni": "Reviews only from people who received the item, once for each order, with the seller's one answer and no paid reviews. Not yet: pictures in a review",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Reviews only from people who received the item, once for each order, with the seller's one answer and no paid reviews. Up to 4 pictures, checked before anyone sees them, with location and camera data removed; anyone can report one",
+     "built": true,
+     "where": "services/market.py review and add_review_picture, services/images.py, ts/src/marketcare.ts mcReviewHtml, ts/src/picturefile.ts"
     },
     {
      "id": "buy_again",

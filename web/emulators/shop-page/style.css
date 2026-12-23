@@ -80,6 +80,12 @@
 .mk-keep { margin: 0; padding: 0; border: 0; display: grid; gap: 2px; min-inline-size: 0; } .mk-keep legend { font: 600 16px var(--font-heading); padding: 0; } .mk-keep .mk-pickme span { overflow-wrap: anywhere; min-inline-size: 0; }
 .mk textarea { min-block-size: 96px; padding: 12px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 16px var(--font-body); inline-size: 100%; box-sizing: border-box; resize: vertical; }
 .mk-help { display: grid; gap: 8px; } .mk-help button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; } .mk-offer { display: grid; gap: 8px; }
+.mk-picwhy { display: grid; gap: 10px; } .mk-picwhy:empty { display: none; }
+.mk-pics { display: grid; gap: 10px; min-inline-size: 0; } .mk-pics h2 { margin: 0; }
+.mk-thumbs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); align-items: start; } .mk-thumbs li { display: grid; gap: 6px; min-inline-size: 0; }
+.mk-thumbs .ph-upload { grid-template-columns: 1fr; } .mk-thumbs .ph-uname { overflow-wrap: anywhere; font-size: 13px; } .mk-thumbs .ph-ustate { font-size: 13px; color: var(--text-secondary); }
+.mk-thumb { padding: 0; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: none; overflow: hidden; cursor: pointer; } .mk-thumb .ph-pic, .mk-large .ph-pic { display: block; inline-size: 100%; }
+.mk-large { max-inline-size: 420px; }
 .mk-starpick > div { display: flex; flex-wrap: wrap; gap: 8px; } .mk-starpick label { flex: 1 1 40px; justify-content: center; gap: 4px; padding: 8px 2px; }
 .mk-lines .mk-plain .mk-lname { grid-column: 1; }
 .mk .mk-plainh { margin: 0; padding: 0; border: 0; color: var(--text-primary); font: 600 15px var(--font-heading); }

@@ -936,6 +936,32 @@
    ],
    "note": "The shop answered a review, once."
   },
+  "MarketReviewPictureAdded": {
+   "written_by": "cloud",
+   "payload": [
+    "review_id",
+    "picture_id",
+    "result"
+   ],
+   "note": "A buyer added a picture to their own review; result is shown or held. Never the picture or who added it."
+  },
+  "MarketReviewPictureRemoved": {
+   "written_by": "cloud",
+   "payload": [
+    "review_id",
+    "picture_id"
+   ],
+   "note": "A buyer took a picture out of their own review."
+  },
+  "MarketReviewPictureReported": {
+   "written_by": "cloud",
+   "payload": [
+    "review_id",
+    "picture_id",
+    "reason"
+   ],
+   "note": "Someone reported a picture in a review. Never who reported it."
+  },
   "MarketReviewRemoved": {
    "written_by": "cloud",
    "payload": [

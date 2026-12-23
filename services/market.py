@@ -427,11 +427,39 @@ class Market:
         """Only a person at LynkOmni, only for a stated reason; the shop can never do it."""
         r = s.reviews.get(rid)
         if not r or r["removed"] or staff == r["merchant"] or reason not in M.REVIEWS["remove_reasons"]: raise ValueError("not_now")
-        r["removed"] = reason; s._count(r["listing"], r["stars"], -1); s._signal(r["merchant"], "MarketReviewRemoved", {"review_id": rid, "listing": r["listing"], "reason": reason}, _now(now))
+        r["removed"] = reason; s._count(r["listing"], r["stars"], -1)
+        for pid in s._review_pics(rid): s.p.images.remove(s.orders[r["order"]]["buyer"], pid)
+        s._signal(r["merchant"], "MarketReviewRemoved", {"review_id": rid, "listing": r["listing"], "reason": reason}, _now(now))
+
+    # pictures in a review: the buyer's own, checked and cleaned like every picture; nothing shows before the scan is clean
+    def _review_pics(s, rid):
+        return [k for k, x in s.p.images.pics.items() if x["kind"] == M.REVIEWS["pictures"]["kind"] and x.get("for_id") == rid and not x.get("removed")]
+
+    def _shown_pics(s, rid): return s.p.images.shown(s.orders[s.reviews[rid]["order"]]["buyer"], M.REVIEWS["pictures"]["kind"], rid)
+
+    def add_review_picture(s, buyer, rid, data, ask_for_check=False, now=None):
+        """One picture of the item, by the person who wrote the review, while they may still review it."""
+        t, r = _now(now), s.reviews.get(rid); o = s.orders.get(r["order"]) if r else None
+        if not r or r["removed"] or o["buyer"] != buyer or not M.may_review(o["step"], o["received_at"], t): raise ValueError("not_now")
+        x = s.p.images.add(buyer, M.REVIEWS["pictures"]["kind"], data, for_id=rid, ask_for_check=ask_for_check)
+        s._signal(r["merchant"], "MarketReviewPictureAdded", {"review_id": rid, "picture_id": x["picture_id"], "result": "shown" if x["state"] == "confirmed" else "held"}, t)
+        return x
+
+    def remove_review_picture(s, buyer, rid, pid, now=None):
+        r = s.reviews.get(rid)
+        if not r or s.orders[r["order"]]["buyer"] != buyer or pid not in s._review_pics(rid): raise ValueError("not_now")
+        s.p.images.remove(buyer, pid); s._signal(r["merchant"], "MarketReviewPictureRemoved", {"review_id": rid, "picture_id": pid}, _now(now))
+
+    def report_review_picture(s, rid, pid, reason, now=None):
+        """Anyone who sees it; whoever reports never sees it again, and a person at LynkOmni looks. Nobody is told who reported it."""
+        r = s.reviews.get(rid)
+        if not r or r["removed"] or pid not in s._shown_pics(rid): raise ValueError("not_now")
+        if reason not in M.REVIEWS["pictures"]["report_reasons"]: raise ValueError("unknown reason")
+        x = s.p.images.report(pid, reason); s._signal(r["merchant"], "MarketReviewPictureReported", {"review_id": rid, "picture_id": pid, "reason": reason}, _now(now)); return x
 
     def reviews_of(s, listing):
         """What everyone sees, newest first: never who wrote it or which order it was."""
-        return [{"id": k, "stars": r["stars"], "text": r["text"], "at": r["at"], "answer": r["answer"]} for k, r in sorted(s.reviews.items(), key=lambda x: -x[1]["at"]) if r["listing"] == listing and not r["removed"]]
+        return [{"id": k, "stars": r["stars"], "text": r["text"], "at": r["at"], "answer": r["answer"], "pictures": s._shown_pics(k)} for k, r in sorted(s.reviews.items(), key=lambda x: -x[1]["at"]) if r["listing"] == listing and not r["removed"]]
 
     # ---- reading
     def _own(s, buyer, oid):
