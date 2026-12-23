@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "0315dfc3f3976b1cbbdcdce10439b1d2dd4735bb293ea69a9208a4ccb20a4116",
+ "source_sha256": "e4331f18d5586bedb4f2d7ff49067bcc5699c5b420966a3b0d7c9cec9e93b759",
  "texts": {
   "hp_a_cant_sign_in_b1": "Osoblje podrške i LynkAssist nikad ne mogu da dovrše oporavak niti da umesto vas promene vaše podatke za prijavu. Posle oporavka neke radnje čekaju 24 sata radi zaštite vašeg naloga.",
   "hp_a_cant_sign_in_s": "Izaberite Ne možete da se prijavite? na ekranu za prijavu. Prikazuje načine povratka koje ste podesili, najjači prvi.",
@@ -124,6 +124,18 @@
   "hp_a_free_space_b1": "Usluga se ponovo preuzima kada je otvorite. Zapisi koji čekaju slanje i vaši nacrti nikada se ne uklanjaju.",
   "hp_a_fake_email_t": "Da li je ovaj imejl zaista od LynkOmni?",
   "hp_a_fake_email_s": "LynkOmni nikada u poruci ne traži vašu lozinku, PIN ili kodove.",
-  "hp_a_fake_email_b1": "Ako ste postavili bezbednosnu reč, pravi imejlovi je pokazuju. Ako nešto izgleda pogrešno, ne otvarajte veze i prijavite to na stranici o bezbednosti."
+  "hp_a_fake_email_b1": "Ako ste postavili bezbednosnu reč, pravi imejlovi je pokazuju. Ako nešto izgleda pogrešno, ne otvarajte veze i prijavite to na stranici o bezbednosti.",
+  "hp_a_assist_how_t": "Kako radi LynkAssist?",
+  "hp_a_assist_how_s": "Odgovara iz pomoći LynkOmni i iz vaših zapisa i kaže koliko je siguran.",
+  "hp_a_assist_how_b1": "Pita vas pre svake važne promene i nikada ne odlučuje o osobi. Ako odgovor nije tačan, izaberite „To je pogrešno” i proveriće ga čovek.",
+  "hp_a_check_failed_t": "Provera o meni nije prošla. Šta mogu da uradim?",
+  "hp_a_check_failed_s": "Vidite šta nije prošlo, zašto i kako da se popravi.",
+  "hp_a_check_failed_b1": "„Molimo proverite” znači da čovek još mora da pogleda i nikada nije optužba. Ako mislite da je rezultat pogrešan, zamolite podršku da ponovo pogleda.",
+  "hp_a_bet_paid_t": "Kada se isplaćuje dobitna opklada?",
+  "hp_a_bet_paid_s": "Kada kladioničarska kompanija potvrdi listić. Tada vam radnja plaća jednom.",
+  "hp_a_bet_paid_b1": "Čuvajte originalni listić, jer se kopija nikada ne isplaćuje. Radnji treba internet da bi platila.",
+  "hp_a_identity_stolen_t": "Neko koristi moje ime ili dokument. Šta da radim?",
+  "hp_a_identity_stolen_s": "Prijavite to na stranici o bezbednosti. Ako je neko ušao u vaš nalog, zaključajte ga.",
+  "hp_a_identity_stolen_b1": "„Zaključaj sve” odjavljuje sve vaše uređaje. Javite i svojoj banci i lokalnoj policiji."
  }
 }

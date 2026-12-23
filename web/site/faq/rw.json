@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "LynkOmni ntiyigera isaba ijambo ry’ibanga, PIN cyangwa kode byawe mu butumwa."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkAssist ikora ite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Isubiza ikoresheje ubufasha bwa LynkOmni n’inyandiko zawe, ikavuga uko ibyizeye."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Igenzura ryankorewe ntiryatsinze. Nakora iki?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ubona icyatsinzwe, impamvu, n’uko gikosorwa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ni ryari umukino watsinze wishyurwa?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Iyo isosiyete y’imikino yemeje itike. Icyo gihe iduka rikwishyura rimwe."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hari umuntu ukoresha izina cyangwa indangamuntu yanjye. Nkore iki?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bimenyeshe ku rupapuro rw’umutekano. Niba hari uwinjiye muri konti yawe, yifunge."
+   }
   }
  ]
 }

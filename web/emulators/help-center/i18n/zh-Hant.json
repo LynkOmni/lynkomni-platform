@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "0315dfc3f3976b1cbbdcdce10439b1d2dd4735bb293ea69a9208a4ccb20a4116",
+ "source_sha256": "e4331f18d5586bedb4f2d7ff49067bcc5699c5b420966a3b0d7c9cec9e93b759",
  "texts": {
   "hp_a_cant_sign_in_b1": "支援人員和 LynkAssist 絕不能替您完成復原或變更您的登入憑證。復原之後，部分操作會等待 24 小時以保護您的帳戶。",
   "hp_a_cant_sign_in_s": "在登入畫面選擇無法登入？。它會顯示您已設定的找回方式，最安全的排在最前。",
@@ -124,6 +124,18 @@
   "hp_a_free_space_b1": "再次開啟服務時會重新下載。等待傳送的紀錄和您的草稿絕不會被移除。",
   "hp_a_fake_email_t": "這封郵件真的來自 LynkOmni 嗎？",
   "hp_a_fake_email_s": "LynkOmni 絕不會在訊息中索取您的密碼、PIN 或驗證碼。",
-  "hp_a_fake_email_b1": "如果您設定了安全詞，真正的郵件會顯示它。如果有什麼不對勁，請不要開啟連結，並在安全頁面上檢舉。"
+  "hp_a_fake_email_b1": "如果您設定了安全詞，真正的郵件會顯示它。如果有什麼不對勁，請不要開啟連結，並在安全頁面上檢舉。",
+  "hp_a_assist_how_t": "LynkAssist 是如何運作的？",
+  "hp_a_assist_how_s": "它根據 LynkOmni 自己的說明和您自己的紀錄回答，並說明有多大把握。",
+  "hp_a_assist_how_b1": "任何重要變更之前它都會先問您，並且絕不會對人作出決定。如果回答有誤，請選擇「這不對」，由真人核查。",
+  "hp_a_check_failed_t": "關於我的一項檢查沒有通過。我該怎麼辦？",
+  "hp_a_check_failed_s": "您會看到什麼沒有通過、為什麼，以及如何解決。",
+  "hp_a_check_failed_b1": "「請核查」表示仍需真人查看，絕不是指控。如果您認為結果有誤，請讓客服重新查看。",
+  "hp_a_bet_paid_t": "贏了的投注什麼時候付款？",
+  "hp_a_bet_paid_s": "投注公司確認票券之後。然後店家會向您付款一次。",
+  "hp_a_bet_paid_b1": "請保留原始票券，因為影本絕不會付款。店家需要連線才能付款。",
+  "hp_a_identity_stolen_t": "有人在使用我的姓名或證件。我該怎麼辦？",
+  "hp_a_identity_stolen_s": "請在安全頁面上檢舉。如果有人進入了您的帳戶，請將其鎖定。",
+  "hp_a_identity_stolen_b1": "「全部鎖定」會登出您的所有裝置。也請告知您的銀行和當地警方。"
  }
 }

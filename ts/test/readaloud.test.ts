@@ -22,7 +22,7 @@ test("no voice for the language is said plainly, and nothing is read in another 
 test("Staying safe shows LynkFAQ's own safety articles, opened in place, for everyone", () => {
   const H = new LiveSafety([], () => "X", () => "LOLST-"), L: SfLook = { t, esc, lang: "en", when: String }, w = voice(["en"]);
   const st: SfState = { account: "", now: 1, online: true, form: newSfForm(), appeal: "", why: "", missing: false, waiting: [], check: "", checked: "", helpOpen: "", aloud: new ReadAloud(() => undefined, w.v) };
-  const ids = HELP_RULES.articles.filter((a) => a.topic === "safety").map((a) => a.id as string); assert.deepEqual(ids.sort(), ["fake_email", "fake_job", "location_private", "meet_buyer", "rent_home", "report", "safer_betting", "vote_secret"]);
+  const ids = HELP_RULES.articles.filter((a) => a.topic === "safety").map((a) => a.id as string); assert.deepEqual(ids.sort(), ["fake_email", "fake_job", "identity_stolen", "location_private", "meet_buyer", "rent_home", "report", "safer_betting", "vote_secret"]);
   let html = safetyPageHtml(H, L, st); for (const i of ids) assert.ok(html.includes(`sfr:help:${i}`)); assert.ok(!html.includes("hp_a_meet_buyer_b1"));
   safetyAct(H, st, "sfr:help:meet_buyer"); html = safetyPageHtml(H, L, st); assert.ok(html.includes("hp_a_meet_buyer_b1") && html.includes("ra:meet_buyer"));
   assert.equal(safetyArticleText(t, "meet_buyer"), "hp_a_meet_buyer_t\nhp_a_meet_buyer_s\nhp_a_meet_buyer_b1"); assert.equal(safetyArticleText(t, "staff_pin"), "");

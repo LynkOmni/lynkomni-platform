@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "LynkOmni ba ya taɓa neman kalmar sirri, PIN ko lambobinka a cikin saƙo."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaya LynkAssist yake aiki?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yana amsawa daga taimakon LynkOmni da bayanan da kake da su, kuma yana faɗin yadda ya tabbata."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wani bincike game da ni bai yi nasara ba. Me zan yi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Za ka ga abin da bai yi nasara ba, dalili, da yadda za a gyara."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaushe ake biyan caca da ta ci?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Idan kamfanin caca ya tabbatar da tikiti. Sai shagon ya biya ka sau ɗaya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wani yana amfani da sunana ko katin shaidata. Me zan yi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kai rahoto a shafin tsaro. Idan wani ya shiga asusunka, kulle shi."
+   }
   }
  ]
 }

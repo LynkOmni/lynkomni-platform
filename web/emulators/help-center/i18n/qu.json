@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "0315dfc3f3976b1cbbdcdce10439b1d2dd4735bb293ea69a9208a4ccb20a4116",
+ "source_sha256": "e4331f18d5586bedb4f2d7ff49067bcc5699c5b420966a3b0d7c9cec9e93b759",
  "texts": {
   "hp_a_cant_sign_in_b1": "Yanapaq llamk'aqkunapas LynkAssistpas manam hayk'appas kutichipuyta tukuyta atinkuchu, nitaq yaykuna willayniykikunata qanpa rantiyki tikrayta. Kutichipuy qhipata, wakin ruwaykuna 24 horata suyanku cuentaykita amachanapaq.",
   "hp_a_cant_sign_in_s": "Yaykuna pantallapi ¿Manachu yaykuyta atinki? nisqata akllay. Churasqayki kutimuna ñankunata rikuchin, aswan sinchi kaq ñawpaqta.",
@@ -124,6 +124,18 @@
   "hp_a_free_space_b1": "Servicioqa kichaptiyki musuqmanta uraykamun. Apachiyta suyaq qillqakunaqa borradorniykikunapas manam hayk'aqpas qichusqachu.",
   "hp_a_fake_email_t": "Kay correo chiqaptachu LynkOmni nisqamanta?",
   "hp_a_fake_email_s": "LynkOmni manam hayk'aqpas willaypi contraseñaykita, PIN nisqata utaq codigoykikunata mañasunkichu.",
-  "hp_a_fake_email_b1": "Waqaychay simita churarqanki chayqa, chiqap correokuna chayta rikuchin. Imapas mana allinchu kaptin, ama enlacekunata kichaychu, waqaychay p'anqapi willakuy."
+  "hp_a_fake_email_b1": "Waqaychay simita churarqanki chayqa, chiqap correokuna chayta rikuchin. Imapas mana allinchu kaptin, ama enlacekunata kichaychu, waqaychay p'anqapi willakuy.",
+  "hp_a_assist_how_t": "Imaynatam LynkAssist llamk'an?",
+  "hp_a_assist_how_s": "LynkOmni yanapayninmanta, qillqasqaykikunamantapas kutichin, hayk'a chiqap kasqantapas willan.",
+  "hp_a_assist_how_b1": "Hatun tikrayta manaraq ruwaspa tapusunki, manam hayk'aqpas runamanta kamachinchu. Kutichiy mana allin kaptin, \"Chayqa pantasqam\" nisqata akllay, huk runam qhawanqa.",
+  "hp_a_check_failed_t": "Noqamanta huk qhaway manam atirqanchu. Imatataq ruwayman?",
+  "hp_a_check_failed_s": "Rikunki imas mana atirqanchu, imarayku, imayna allichanatapas.",
+  "hp_a_check_failed_b1": "\"Ama hina kaspa qhaway\" ninanqa runaraqmi qhawanan, manam hayk'aqpas tumpaychu. Mana allin kasqanta yuyaspaqa, yanapaqkunata mañay musuqmanta qhawanankupaq.",
+  "hp_a_bet_paid_t": "Hayk'aqmi atipaq apuesta qukun?",
+  "hp_a_bet_paid_s": "Apuesta empresa boletota chiqaqchaptin. Chaymanta tienda huk kutilla qusunki.",
+  "hp_a_bet_paid_b1": "Kikin boletota waqaychay, copiaqa manam hayk'aqpas qukunchu. Tiendaqa internetta necesitan qunanpaq.",
+  "hp_a_identity_stolen_t": "Pipas sutiyta utaq documentoyta llamk'achichkan. Imatam ruwasaq?",
+  "hp_a_identity_stolen_s": "Waqaychay p'anqapi willakuy. Pipas cuentaykiman yaykurqan chayqa, llaviy.",
+  "hp_a_identity_stolen_b1": "\"Tukuyta llaviy\" llapan dispositivoykikunamanta lluqsichin. Bancoykimanpas llaqta policiamanpas willay."
  }
 }

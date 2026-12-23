@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "LynkOmni nu cere niciodată parola, PIN-ul sau codurile într-un mesaj."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum funcționează LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Răspunde din ajutorul LynkOmni și din datele dumneavoastră și spune cât de sigur este."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "O verificare despre mine nu a trecut. Ce pot face?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vedeți ce nu a trecut, de ce și cum se repară."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Când se plătește un pariu câștigător?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Când compania de pariuri confirmă biletul. Atunci magazinul vă plătește o singură dată."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cineva îmi folosește numele sau actul de identitate. Ce fac?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Raportați pe pagina de siguranță. Dacă cineva a intrat în contul dumneavoastră, blocați-l."
+   }
   }
  ]
 }

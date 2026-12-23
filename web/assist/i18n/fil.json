@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "a8f46e162fc12235e3c9941bdfe9c47c9b2336208e1b3865b962884dbbb6af28",
+ "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
  "texts": {
   "at_across_title": "Magtanong sa lahat ng serbisyo",
   "at_after": "Pagkatapos",
@@ -113,6 +113,24 @@
   "at_w_payment_failing": "Patuloy na pumapalya ang bayad na ito.",
   "at_w_price_below_cost": "Mas mababa ang presyong ito sa ginastos mo ({cost}).",
   "at_w_stock_low": "Mas mababa ang produktong ito sa antas ng muling pag-order.",
-  "at_what": "Ano"
+  "at_what": "Ano",
+  "aw_btn": "Mali iyan",
+  "aw_r_unsafe": "Maaari itong makapinsala sa tao",
+  "aw_desk": "Mga sagot na sinabing mali",
+  "aw_n": "Mga ulat: {n}",
+  "aw_fixed": "Naitama na ang sagot",
+  "aw_right": "Tama ang sagot",
+  "aw_second": "Ibang tao ang dapat magpasya.",
+  "aw_first": "I-publish muna ang naitamang artikulo.",
+  "aw_hint": "Nagbago ang tuntunin noong nakaraang linggo",
+  "aw_ask": "Ano ang mali?",
+  "aw_r_fact": "Hindi ito totoo",
+  "aw_r_old": "Luma na ito",
+  "aw_r_other": "Hindi nito sinagot ang tanong ko",
+  "aw_r_hard": "Mahirap itong sundan",
+  "aw_when": "Titingnan ito ng isang tao bago ang {when}.",
+  "aw_offline": "Offline ka. Itinatago ang isinusulat mo at ipinapadala kapag online ka na ulit.",
+  "aw_why": "Isulat kung bakit.",
+  "aw_need": "Isulat muna kung bakit."
  }
 }

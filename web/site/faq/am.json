@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "LynkOmni በመልእክት የይለፍ ቃልዎን፣ PIN ወይም ኮዶችን በፍጹም አይጠይቅም።"
    }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkAssist እንዴት ይሠራል?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ከLynkOmni የራሱ እገዛና ከራስዎ መዝገቦች ይመልሳል፣ ምን ያህል እርግጠኛ እንደሆነም ይናገራል።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ስለ እኔ የተደረገ ማጣሪያ አላለፈም። ምን ማድረግ እችላለሁ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ምን እንዳላለፈ፣ ለምን እንደሆነና እንዴት እንደሚስተካከል ያያሉ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ያሸነፈ ውርርድ መቼ ይከፈላል?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "የውርርድ ድርጅቱ ትኬቱን ሲያረጋግጥ። ከዚያም ሱቁ አንድ ጊዜ ይከፍልዎታል።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ሰው ስሜን ወይም መታወቂያዬን እየተጠቀመ ነው። ምን ላድርግ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "በደህንነት ገጹ ላይ ሪፖርት ያድርጉ። ሰው ወደ መለያዎ ከገባ ይቆልፉት።"
+   }
   }
  ]
 }

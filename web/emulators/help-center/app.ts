@@ -20,11 +20,15 @@ import { wireNotices } from "../../../ts/src/errorbox.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { ReadAloud } from "../../../ts/src/readaloud.js";
+import { LiveWrongs } from "../../../ts/src/wronglive.js";
+import type { WrAnswer } from "../../../ts/src/wronglive.js";
+import { newWrAsk, wrongAskAct, wrongAskHtml, wrongSend } from "../../../ts/src/wrongview.js";
+import type { WrLook } from "../../../ts/src/wrongview.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-type Stage = "visitor" | "signed_in" | "staff" | "found" | "nothing" | "opened" | "what_was_wrong" | "stuck";
-const STAGES: readonly Stage[] = ["visitor", "signed_in", "staff", "found", "nothing", "opened", "what_was_wrong", "stuck"];
+type Stage = "visitor" | "signed_in" | "staff" | "found" | "nothing" | "opened" | "what_was_wrong" | "stuck" | "answer_wrong" | "answer_checked";
+const STAGES: readonly Stage[] = ["visitor", "signed_in", "staff", "found", "nothing", "opened", "what_was_wrong", "stuck", "answer_wrong", "answer_checked"];
 /** Every article is listed in catalog/help.v1.json (kind, audience, topic, service); its words are hp_a_<id>_t, _s and _b1, _b2. */
 const ARTICLES = HELP_RULES.articles;
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "visitor", ticks: 0 };
@@ -42,6 +46,12 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const look = (): HpLook => ({ t, esc, lang: W.htmlLang(), today: TODAY,
   date: (d) => { try { return new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(Date.parse(`${d}T12:00:00Z`)); } catch { return d; } } });
 
+/** That is wrong: said under an answer, checked by a person at the support desk. */
+let WR = new LiveWrongs(["lea", "ana"]), ASK = newWrAsk();
+const NOW = (): number => Math.floor(Date.now() / 60_000);
+const wlook = (): WrLook => ({ t, esc, when: (at) => look().date(new Date(at * 60_000).toISOString().slice(0, 10)) });
+/** The answer on the page, as the engine that checks it needs it. */
+function shown(): WrAnswer | null { const h = sample(), a = V.asked ? h.answer(V.reader, V.asked, TODAY, W.htmlLang()) : null; return a ? { source: a.id, version: h.read(a.id, V.reader, TODAY)!.version, lang: S.lang, title: a.title, sentences: a.sentences } : null; }
 /** The articles in the reader's language, taken through the engine's own steps by sample staff (written, reviewed by an editor and,
  *  for money and safety, the claims reviewer, then published). The number of languages is a fact read from the build, never typed. */
 function sample(): LiveHelp {
@@ -57,7 +67,8 @@ function sample(): LiveHelp {
 /** Where Talk to support leads, shown in the address bar: the support page is its own emulator. */
 let GO = "";
 function page(): string {
-  V.online = S.online; if (S.online || V.packDay === "") V.packDay = TODAY;
+  if (S.online) wrongSend(WR, ASK, V.reader.account, NOW());
+  V.online = S.online; V.under = () => { const a = shown(); return a ? wrongAskHtml(WR, wlook(), ASK, V.reader.account, a) : ""; }; if (S.online || V.packDay === "") V.packDay = TODAY;
   const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
   return `<div class="urlbar">${icon("ui-lock")}<span class="u">${esc(GO || "lynkomni.com/faq")}</span></div><div class="tbody">
     <div class="thead">${logo}</div><h1>${esc(t("hp_heading"))}</h1>
@@ -75,7 +86,9 @@ function draw(): void {
 }
 function act(a: string): void {
   if (a.startsWith("ra:")) { const id = a.slice(3), r = sample().read(id, V.reader, TODAY); if (r) V.aloud!.press(id, [r.title, r.summary, ...r.body].join("\n"), W.htmlLang()); return; }
+  if (a.startsWith("aw:")) { if (wrongAskAct(WR, ASK, V.reader.account, shown(), V.asked, S.online, NOW(), a)) draw(); return; }
   if (!a.startsWith("hp:")) return;
+  if (a !== "hp:search") ASK.asking = false;
   if (/^hp:(open|search|clear)/.test(a)) V.aloud!.stop();
   const h = sample(), parts = a.split(":");
   GO = parts[1] === "support" ? `lynkomni.com${HELP_RULES.hand_over.address}?article=${parts[2] ?? ""}` : "";
@@ -90,7 +103,10 @@ function stage(k: Stage): void {
   const ana: HlpReader = { account: "ana", signedIn: true, businessStaff: false, partner: false, staff: false };
   V.reader = k === "visitor" || k === "nothing" ? VISITOR : k === "staff" ? { ...ana, account: "ben", businessStaff: true } : ana;
   V.q = ""; V.asked = ""; V.open = ""; V.saying = ""; V.stuck = ""; V.service = "";
-  if (k === "found") { V.q = t("hp_hint_search"); V.asked = V.q; }
+  WR = new LiveWrongs(["lea", "ana"]); ASK = newWrAsk();
+  if (k === "found" || k === "answer_wrong" || k === "answer_checked") { V.q = t("hp_hint_search"); V.asked = V.q; }
+  if (k === "answer_wrong") ASK.asking = true;
+  if (k === "answer_checked") { const a = shown(); if (a) { const r = WR.report(V.reader.account, a, "old", V.asked, NOW()); WR.decide("lea", r.id!, "right", t("aw_hint"), a.version, NOW()); } }
   if (k === "nothing") { V.q = "zzzz qqqq"; V.asked = V.q; }
   if (k === "opened" || k === "what_was_wrong" || k === "stuck") V.open = "offline";
   if (k === "what_was_wrong") V.saying = "offline";

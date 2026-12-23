@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "0315dfc3f3976b1cbbdcdce10439b1d2dd4735bb293ea69a9208a4ccb20a4116",
+ "source_sha256": "e4331f18d5586bedb4f2d7ff49067bcc5699c5b420966a3b0d7c9cec9e93b759",
  "texts": {
   "hp_a_cant_sign_in_b1": "Ma'aikatan tallafi da LynkAssist ba za su taɓa iya kammala dawo da asusu ko canza bayanan shigarka a madadinka ba. Bayan dawo da asusu, wasu ayyuka suna jiran awa 24 don kare asusunka.",
   "hp_a_cant_sign_in_s": "Zaɓi Ba za ka iya shiga ba? a allon shiga. Yana nuna hanyoyin dawowa da ka saita, mafi ƙarfi da farko.",
@@ -124,6 +124,18 @@
   "hp_a_free_space_b1": "Ana sake sauke aiki idan ka buɗe shi. Ba a taɓa cire bayanan da ke jiran aikawa ko daftarinka ba.",
   "hp_a_fake_email_t": "Shin wannan imel daga LynkOmni ne da gaske?",
   "hp_a_fake_email_s": "LynkOmni ba ya taɓa neman kalmar sirri, PIN ko lambobinka a cikin saƙo.",
-  "hp_a_fake_email_b1": "Idan ka saita kalmar tsaro, imel na gaske yana nuna ta. Idan wani abu ya yi kama da kuskure, kada ka buɗe hanyoyin, ka kai rahoto a shafin tsaro."
+  "hp_a_fake_email_b1": "Idan ka saita kalmar tsaro, imel na gaske yana nuna ta. Idan wani abu ya yi kama da kuskure, kada ka buɗe hanyoyin, ka kai rahoto a shafin tsaro.",
+  "hp_a_assist_how_t": "Yaya LynkAssist yake aiki?",
+  "hp_a_assist_how_s": "Yana amsawa daga taimakon LynkOmni da bayanan da kake da su, kuma yana faɗin yadda ya tabbata.",
+  "hp_a_assist_how_b1": "Yana tambayarka kafin kowane babban sauyi kuma ba ya taɓa yanke hukunci a kan mutum. Idan amsa kuskure ce, zaɓi \"Wannan kuskure ne\" domin mutum ya duba ta.",
+  "hp_a_check_failed_t": "Wani bincike game da ni bai yi nasara ba. Me zan yi?",
+  "hp_a_check_failed_s": "Za ka ga abin da bai yi nasara ba, dalili, da yadda za a gyara.",
+  "hp_a_check_failed_b1": "\"Da fatan a duba\" na nufin mutum bai duba ba tukuna, kuma ba zargi ba ne. Idan kana ganin sakamakon kuskure ne, nemi tallafi su sake dubawa.",
+  "hp_a_bet_paid_t": "Yaushe ake biyan caca da ta ci?",
+  "hp_a_bet_paid_s": "Idan kamfanin caca ya tabbatar da tikiti. Sai shagon ya biya ka sau ɗaya.",
+  "hp_a_bet_paid_b1": "Ajiye tikitin asali, domin ba a taɓa biyan kwafi ba. Shagon yana buƙatar intanet kafin ya biya.",
+  "hp_a_identity_stolen_t": "Wani yana amfani da sunana ko katin shaidata. Me zan yi?",
+  "hp_a_identity_stolen_s": "Kai rahoto a shafin tsaro. Idan wani ya shiga asusunka, kulle shi.",
+  "hp_a_identity_stolen_b1": "\"Kulle komai\" yana fitar da duk na’urorinka. Ka kuma sanar da bankinka da ’yan sandan yankinku."
  }
 }

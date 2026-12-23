@@ -22,10 +22,12 @@ import { SupportAutomations } from "../../../ts/src/supportauto.js";
 import { LiveHelp } from "../../../ts/src/helplive.js";
 import { LiveStatus } from "../../../ts/src/statuslive.js";
 import { newSudState, sudMine, sudSay, supportDeskAct, supportDeskHtml } from "../../../ts/src/supportdesk.js";
+import { LiveWrongs } from "../../../ts/src/wronglive.js";
+import { newWrDesk, wrongDeskAct, wrongDeskHtml } from "../../../ts/src/wrongview.js";
 import type { SudLook } from "../../../ts/src/supportdesk.js";
 
 declare const DATA: Build;
-const STAGES = ["signed_in", "lock_screen", "duress", "morning", "at_risk", "waiting_for_person", "same_person", "opened_again", "evening"] as const;
+const STAGES = ["signed_in", "lock_screen", "duress", "morning", "at_risk", "waiting_for_person", "same_person", "opened_again", "evening", "wrong_answers"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage } = { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "morning" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -49,6 +51,10 @@ let H = new LiveSupport([]), A: SupportAutomations;
 /** What the duress PIN opens: a quiet desk with no requests, so nobody's details are shown while the alert leaves silently. */
 const QUIET = new LiveSupport([]);
 const V = newSudState("ana", DAY + 600);
+/** Answers people said are wrong, and the version of each source readers have now (from LynkFAQ in real use). */
+let WR = new LiveWrongs([]), WD = newWrDesk("ana");
+let NEWEST: Record<string, number> = {};
+const wlook = () => ({ t, esc, when: (at: number): string => fmt(at, { weekday: "short", hour: "numeric", minute: "2-digit" }) });
 const fmt = (at: number, o: Intl.DateTimeFormatOptions): string => new Intl.DateTimeFormat(C.locale(), { ...o, timeZone: "UTC" }).format(at * 60_000);
 const look = (): SudLook => ({ t, esc, reg: CHAT, name: (id) => NAMES[id] ?? id, when: (at) => fmt(at, { weekday: "short", hour: "numeric", minute: "2-digit" }),
   chat: { t, icon: (id, cls) => icon(id, cls), chip: (s) => chip(s as UserState), clock: (at) => fmt(at, { hour: "numeric", minute: "2-digit" }), reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches } });
@@ -70,6 +76,12 @@ function stage(k: Stage): void {
   if (k === "at_risk") { V.now = m(12, 45); V.open = b; H.raise(V.now); }                                       // priority: 240 minutes from 09:30; 195 used
   if (k === "waiting_for_person") { H.say("ana", a, t("sud_x_fix"), m(9, 57), true); V.now = m(15); }
   if (k === "opened_again") { H.say("ana", a, t("sud_x_fix"), m(9, 57)); H.resolve("ana", a, m(10)); H.write(a, t("sud_x_same"), m(13)); V.now = m(13, 5); }
+  WR = new LiveWrongs(["ana", "lea", "sam"]); WD = newWrDesk(V.me); NEWEST = { printer: 2, drawer: 1 };
+  if (k === "wrong_answers") {
+    const said = (source: string, title: string): { source: string; version: number; lang: string; title: string; sentences: string[] } => ({ source, version: 1, lang: S.lang, title: t(title), sentences: [t("sud_x_fix")] });
+    WR.report("kofi", said("printer", "sud_x_printer"), "old", t("sud_x_printer"), m(8)); WR.report("grace", said("printer", "sud_x_printer"), "hard", "", m(8, 20));
+    WR.report("juma", said("drawer", "sud_x_drawer"), "unsafe", t("sud_x_drawer"), m(9));
+  }
   if (k === "evening") V.now = m(19, 50);
   if (GATE.open && V.me === "sam") V.open = sudMine(H, "sam")[0]?.id ?? "";
 }
@@ -90,7 +102,9 @@ function act(a: string): void {
     if (what === "closedetails") { V.details = ""; draw(); }
     return;
   }
+  if (area === "aw") { WD.me = V.me; if (wrongDeskAct(WR, WD, t, S.online, (s) => NEWEST[s] ?? 0, V.now, a)) draw(); return; }
   if (area !== "sud") return;
+  WD.msg = null;
   if (what === "wait") { send(V.draft, false, true); return; }
   if (supportDeskAct(H, A, V, t, a)) draw();
 }
@@ -99,7 +113,7 @@ function screen(): string {
   if (!GATE.open) return `${head}<main class="hub-main">${GATE.view("dk-gate dk-scroll")}</main>`;
   if (GATE.limited) return `${head}<main class="hub-main" id="main" tabindex="-1">${GATE.whoRow()}<div data-wait-area data-shape="list">${supportDeskHtml(QUIET, A, look(), newSudState("ana", V.now))}</div></main>`;
   signedIn(); V.online = S.online;
-  return `${head}<main class="hub-main" id="main" tabindex="-1">${GATE.whoRow()}<div data-wait-area data-shape="list">${supportDeskHtml(H, A, look(), V)}</div></main>`;
+  return `${head}<main class="hub-main" id="main" tabindex="-1">${GATE.whoRow()}<div data-wait-area data-shape="list">${wrongDeskHtml(WR, wlook(), { ...WD, me: V.me })}${supportDeskHtml(H, A, look(), V)}</div></main>`;
 }
 function draw(): void {
   const el = $("#screen"); DM.apply(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
@@ -140,7 +154,7 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? ""; stage("morning"); panel(); draw(); startTrail();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
-  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k === "chat") V.draft = i.value; else if (k === "sud:note") V.note = i.value; else if (k === "sud:why") V.why = i.value; });
+  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k === "chat") V.draft = i.value; else if (k === "sud:note") V.note = i.value; else if (k === "sud:why") V.why = i.value; else if (k?.startsWith("aw:why:")) WD.whys[k.slice(7)] = i.value; });
   document.addEventListener("keydown", (e) => { const i = e.target as HTMLInputElement; if (e.key === "Enter" && i.dataset?.["in"] === "chat") { e.preventDefault(); V.draft = i.value; send(V.draft); return; } GATE.key(e); });
   $("#panel").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["ctl"] === "version") { DM.version = el.value === "touch" ? "touch" : "non_touch"; panel(); draw(); return; } const lang = S.lang; if (panelChange(el as unknown as HTMLSelectElement, S, DATA)) panel(); if (S.lang !== lang) stage(S.stage); draw(); });
   window.setInterval(() => { if (GATE.tick()) draw(); }, 1000);

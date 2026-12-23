@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "LynkOmni tidak pernah meminta kata sandi, PIN atau kode Anda lewat pesan."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana cara kerja LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkAssist menjawab dari bantuan LynkOmni dan catatan Anda, serta menyebutkan seberapa yakin jawabannya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Pemeriksaan tentang saya tidak lolos. Apa yang bisa saya lakukan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Anda melihat apa yang tidak lolos, alasannya, dan cara memperbaikinya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kapan taruhan yang menang dibayar?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Saat perusahaan taruhan mengonfirmasi tiketnya. Setelah itu toko membayar Anda satu kali."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Seseorang memakai nama atau identitas saya. Apa yang harus dilakukan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Laporkan di halaman keamanan. Jika ada yang masuk ke akun Anda, kunci akun itu."
+   }
   }
  ]
 }

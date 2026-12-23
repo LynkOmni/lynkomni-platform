@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "LynkOmni nigdy nie prosi w wiadomości o hasło, PIN ani kody."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak działa LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Odpowiada na podstawie pomocy LynkOmni i twoich danych i mówi, na ile jest pewny."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kontrola dotycząca mnie nie powiodła się. Co mogę zrobić?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Widzisz, co się nie powiodło, dlaczego i jak to naprawić."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kiedy wypłacany jest wygrany zakład?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gdy firma bukmacherska potwierdzi kupon. Wtedy sklep wypłaca ci pieniądze jeden raz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ktoś używa mojego nazwiska lub dokumentu. Co robić?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Zgłoś to na stronie bezpieczeństwa. Jeśli ktoś wszedł na twoje konto, zablokuj je."
+   }
   }
  ]
 }

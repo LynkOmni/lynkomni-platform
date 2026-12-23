@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "LynkOmni vraagt in een bericht nooit om uw wachtwoord, PIN of codes."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Hoe werkt LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkAssist antwoordt uit de hulp van LynkOmni en uw eigen gegevens, en zegt hoe zeker het antwoord is."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Een controle over mij is niet geslaagd. Wat kan ik doen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "U ziet wat niet is geslaagd, waarom, en hoe u het oplost."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wanneer wordt een gewonnen weddenschap uitbetaald?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Zodra het gokbedrijf het ticket bevestigt. De winkel betaalt u dan één keer."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Iemand gebruikt mijn naam of mijn identiteitsbewijs. Wat doe ik?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Meld het op de veiligheidspagina. Is iemand in uw account gekomen, vergrendel het dan."
+   }
   }
  ]
 }

@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "LynkOmni 絕不會在訊息中索取您的密碼、PIN 或驗證碼。"
    }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkAssist 是如何運作的？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "它根據 LynkOmni 自己的說明和您自己的紀錄回答，並說明有多大把握。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "關於我的一項檢查沒有通過。我該怎麼辦？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "您會看到什麼沒有通過、為什麼，以及如何解決。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "贏了的投注什麼時候付款？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "投注公司確認票券之後。然後店家會向您付款一次。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "有人在使用我的姓名或證件。我該怎麼辦？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "請在安全頁面上檢舉。如果有人進入了您的帳戶，請將其鎖定。"
+   }
   }
  ]
 }

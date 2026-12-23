@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "LynkOmni kì í béèrè ọ̀rọ̀ ìgbaniwọlé, PIN tàbí kóòdù yín nínú ìfiránṣẹ́ láé."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Báwo ni LynkAssist ṣe ń ṣiṣẹ́?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ó ń dáhùn láti inú ìrànlọ́wọ́ LynkOmni àti àkọsílẹ̀ yín, ó sì ń sọ bí ó ṣe dá a lójú tó."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Àyẹ̀wò kan nípa mi kò yege. Kí ni mo lè ṣe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ẹ ó rí ohun tí kò yege, ìdí rẹ̀, àti bí ẹ ṣe lè ṣàtúnṣe rẹ̀."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ìgbà wo ni a ń san owó tẹ́tẹ́ tó jẹ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nígbà tí ilé iṣẹ́ tẹ́tẹ́ bá fìdí tíkẹ́ẹ̀tì múlẹ̀. Lẹ́yìn náà ṣọ́ọ̀bù yóò san owó fún yín lẹ́ẹ̀kan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ẹnì kan ń lo orúkọ tàbí ìdánimọ̀ mi. Kí ni kí n ṣe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ẹ fi tó wa létí lórí ojú ìwé ààbò. Bí ẹnì kan bá ti wọ àkáǹtì yín, ẹ tì í pa."
+   }
   }
  ]
 }

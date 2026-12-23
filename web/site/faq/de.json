@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "LynkOmni fragt in einer Nachricht nie nach Passwort, PIN oder Codes."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie funktioniert LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkAssist antwortet aus der Hilfe von LynkOmni und Ihren eigenen Daten und sagt, wie sicher die Antwort ist."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Eine Prüfung über mich wurde nicht bestanden. Was kann ich tun?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sie sehen, was nicht bestanden wurde, warum, und wie Sie es beheben."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wann wird eine gewonnene Wette ausgezahlt?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sobald der Wettanbieter den Schein bestätigt. Dann zahlt der Laden Ihnen einmal aus."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jemand benutzt meinen Namen oder meinen Ausweis. Was tun?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Melden Sie es auf der Sicherheitsseite. War jemand in Ihrem Konto, sperren Sie es."
+   }
   }
  ]
 }

@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "Hindi kailanman hinihingi ng LynkOmni ang password, PIN o mga code mo sa mensahe."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano gumagana ang LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sumasagot ito mula sa sariling tulong ng LynkOmni at sa mga rekord mo, at sinasabi kung gaano ito katiyak."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hindi pumasa ang isang pagsusuri tungkol sa akin. Ano ang magagawa ko?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Makikita mo kung ano ang hindi pumasa, bakit, at paano ito aayusin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kailan binabayaran ang panalong taya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kapag kinumpirma ng kompanya ng pustahan ang tiket. Babayaran ka ng tindahan nang isang beses."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "May gumagamit ng pangalan o ID ko. Ano ang gagawin ko?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Iulat ito sa pahina ng kaligtasan. Kung may nakapasok sa account mo, i-lock ito."
+   }
   }
  ]
 }

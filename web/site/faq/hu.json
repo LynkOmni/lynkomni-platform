@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "A LynkOmni soha nem kéri üzenetben a jelszavát, PIN-jét vagy kódjait."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Hogyan működik a LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A LynkOmni saját súgójából és az Ön adataiból válaszol, és megmondja, mennyire biztos."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Egy rólam szóló ellenőrzés nem sikerült. Mit tehetek?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Látja, mi nem sikerült, miért, és hogyan javítható."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mikor fizetik ki a nyertes fogadást?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Amikor a fogadócég megerősíti a szelvényt. Ekkor az üzlet egyszer fizet Önnek."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Valaki a nevemet vagy az igazolványomat használja. Mit tegyek?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Jelentse a biztonsági oldalon. Ha valaki bejutott a fiókjába, zárolja."
+   }
   }
  ]
 }

@@ -57,3 +57,11 @@
 .sud-item:focus-visible, .sud-main input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 .sud-talk .ch-msg.out .ch-meta, .sud-talk .ch-msg.out .ch-more, .sud-talk .ch-help .lpl, .sud-tip .lpl { color: var(--text-primary); }
 .sud-talk .ch-compose { row-gap: 8px; }
+
+/* Answers people said are wrong (ts/src/wrongview.ts) */
+.aw-desk { display: flex; flex-direction: column; gap: 12px; margin-block-end: 16px; }
+.aw-desk h2 { margin: 0; font: 700 17px var(--font-heading); color: var(--text-primary); }
+.aw-list { columns: 2 360px; column-gap: 16px; }
+.aw-list > .sud-block { break-inside: avoid; margin-block-end: 12px; }
+.aw-list p, .aw-why { margin: 0; color: var(--text-primary); }
+.aw-why { padding-inline-start: 20px; }

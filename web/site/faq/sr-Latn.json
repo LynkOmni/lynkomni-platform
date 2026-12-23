@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "LynkOmni nikada u poruci ne traži vašu lozinku, PIN ili kodove."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Kako radi LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Odgovara iz pomoći LynkOmni i iz vaših zapisa i kaže koliko je siguran."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Provera o meni nije prošla. Šta mogu da uradim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vidite šta nije prošlo, zašto i kako da se popravi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kada se isplaćuje dobitna opklada?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kada kladioničarska kompanija potvrdi listić. Tada vam radnja plaća jednom."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Neko koristi moje ime ili dokument. Šta da radim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Prijavite to na stranici o bezbednosti. Ako je neko ušao u vaš nalog, zaključajte ga."
+   }
   }
  ]
 }

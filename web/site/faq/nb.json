@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "LynkOmni ber aldri om passord, PIN eller koder i en melding."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvordan virker LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Den svarer ut fra LynkOmnis egen hjelp og dine egne opplysninger, og sier hvor sikker den er."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "En kontroll om meg ble ikke bestått. Hva kan jeg gjøre?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Du ser hva som ikke ble bestått, hvorfor, og hvordan du retter det."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Når utbetales et vinnende spill?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Når spillselskapet bekrefter kupongen. Da betaler butikken deg én gang."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Noen bruker navnet eller legitimasjonen min. Hva gjør jeg?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Rapporter det på sikkerhetssiden. Hvis noen har kommet inn i kontoen din, lås den."
+   }
   }
  ]
 }

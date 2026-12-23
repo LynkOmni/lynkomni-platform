@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "LynkOmni never asks for your password, PIN or codes in a message."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "How does LynkAssist work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It answers from LynkOmni's own help and your own records, and says how sure it is."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "A check about me did not pass. What can I do?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You see what did not pass, why, and how to fix it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When is a winning bet paid?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "When the betting company confirms the ticket. The shop then pays you once."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Someone is using my name or my ID. What do I do?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Report it on the safety page. If someone got into your account, lock it."
+   }
   }
  ]
 }

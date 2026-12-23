@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "LynkOmni non chiede mai password, PIN o codici in un messaggio."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Come funziona LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Risponde usando la guida di LynkOmni e i vostri dati, e dice quanto è sicuro."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Un controllo su di me non è stato superato. Che cosa posso fare?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vedete che cosa non è stato superato, perché e come rimediare."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quando viene pagata una scommessa vincente?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Quando la società di scommesse conferma il biglietto. Allora il negozio vi paga una volta."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Qualcuno usa il mio nome o il mio documento. Che cosa faccio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Segnalatelo nella pagina sulla sicurezza. Se qualcuno è entrato nel vostro account, bloccatelo."
+   }
   }
  ]
 }

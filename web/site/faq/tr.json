@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "LynkOmni bir mesajda asla parolanızı, PIN veya kodlarınızı istemez."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkAssist nasıl çalışır?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni'nin kendi yardımından ve sizin kayıtlarınızdan yanıt verir, ne kadar emin olduğunu da söyler."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hakkımdaki bir kontrol geçmedi. Ne yapabilirim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Neyin geçmediğini, nedenini ve nasıl düzeltileceğini görürsünüz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kazanan bahis ne zaman ödenir?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bahis şirketi bileti onayladığında. Ardından dükkân size bir kez ödeme yapar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Biri adımı veya kimliğimi kullanıyor. Ne yapmalıyım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Güvenlik sayfasında bildirin. Biri hesabınıza girdiyse hesabı kilitleyin."
+   }
   }
  ]
 }

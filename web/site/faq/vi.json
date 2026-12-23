@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "LynkOmni không bao giờ hỏi mật khẩu, PIN hay mã của bạn trong tin nhắn."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkAssist hoạt động thế nào?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkAssist trả lời từ phần trợ giúp của LynkOmni và dữ liệu của bạn, và cho biết mức độ chắc chắn."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Một lần kiểm tra về tôi không đạt. Tôi có thể làm gì?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bạn thấy điều gì không đạt, vì sao và cách sửa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Khi nào vé cược thắng được trả tiền?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Khi công ty cá cược xác nhận vé. Sau đó cửa hàng trả tiền cho bạn một lần."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Có người dùng tên hoặc giấy tờ của tôi. Nên làm gì?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hãy báo cáo trên trang an toàn. Nếu ai đó đã vào tài khoản của bạn, hãy khóa lại."
+   }
   }
  ]
 }

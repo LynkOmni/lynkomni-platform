@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "I-LynkOmni ayilokothi icele iphasiwedi, i-PIN noma amakhodi akho emlayezweni."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "I-LynkAssist isebenza kanjani?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Iphendula ngosizo lwe-LynkOmni nangamarekhodi akho, futhi isho ukuthi iqiniseka kangakanani."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ukuhlolwa okungami akuphumelelanga. Ngingenzani?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ubona okungaphumelelanga, isizathu, nendlela yokukulungisa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ukubheja okuwinile kukhokhwa nini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Lapho inkampani yokubheja iqinisekisa ithikithi. Isitolo sibe sesikukhokhela kanye."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Othile usebenzisa igama noma umazisi wami. Ngenzeni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kubike ekhasini lokuphepha. Uma othile engene ku-akhawunti yakho, yikhiye."
+   }
   }
  ]
 }

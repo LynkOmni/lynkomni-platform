@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "LynkOmni tidak pernah meminta kata laluan, PIN atau kod anda dalam mesej."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimanakah LynkAssist berfungsi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkAssist menjawab daripada bantuan LynkOmni dan rekod anda, serta menyatakan sejauh mana ia pasti."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Satu semakan tentang saya tidak lulus. Apa yang boleh saya buat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Anda melihat perkara yang tidak lulus, sebabnya, dan cara membetulkannya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bilakah pertaruhan yang menang dibayar?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Apabila syarikat pertaruhan mengesahkan tiket. Kedai kemudian membayar anda sekali."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Seseorang menggunakan nama atau pengenalan saya. Apa perlu saya buat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Laporkan di halaman keselamatan. Jika seseorang memasuki akaun anda, kunci akaun itu."
+   }
   }
  ]
 }

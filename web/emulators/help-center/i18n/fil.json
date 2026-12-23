@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "0315dfc3f3976b1cbbdcdce10439b1d2dd4735bb293ea69a9208a4ccb20a4116",
+ "source_sha256": "e4331f18d5586bedb4f2d7ff49067bcc5699c5b420966a3b0d7c9cec9e93b759",
  "texts": {
   "hp_a_cant_sign_in_b1": "Hindi kailanman makukumpleto ng support staff at ng LynkAssist ang recovery o mababago ang mga kredensyal mo para sa iyo. Pagkatapos ng recovery, naghihintay ng 24 oras ang ilang aksyon para protektahan ang account mo.",
   "hp_a_cant_sign_in_s": "Piliin ang Hindi makapag-sign in? sa screen ng pagpasok. Ipinapakita nito ang mga paraan ng pagbalik na itinakda mo, pinakamatibay muna.",
@@ -124,6 +124,18 @@
   "hp_a_free_space_b1": "Mada-download muli ang serbisyo kapag binuksan mo ito. Hindi kailanman inaalis ang mga rekord na naghihintay ipadala at ang mga draft mo.",
   "hp_a_fake_email_t": "Galing ba talaga sa LynkOmni ang email na ito?",
   "hp_a_fake_email_s": "Hindi kailanman hinihingi ng LynkOmni ang password, PIN o mga code mo sa mensahe.",
-  "hp_a_fake_email_b1": "Kung nagtakda ka ng salitang pangkaligtasan, ipinapakita ito ng totoong email. Kung may mukhang mali, huwag buksan ang mga link, at iulat ito sa pahina ng kaligtasan."
+  "hp_a_fake_email_b1": "Kung nagtakda ka ng salitang pangkaligtasan, ipinapakita ito ng totoong email. Kung may mukhang mali, huwag buksan ang mga link, at iulat ito sa pahina ng kaligtasan.",
+  "hp_a_assist_how_t": "Paano gumagana ang LynkAssist?",
+  "hp_a_assist_how_s": "Sumasagot ito mula sa sariling tulong ng LynkOmni at sa mga rekord mo, at sinasabi kung gaano ito katiyak.",
+  "hp_a_assist_how_b1": "Tinatanong ka nito bago ang mahalagang pagbabago at hindi kailanman nagpapasya tungkol sa isang tao. Kung mali ang sagot, piliin ang \"Mali iyan\" at susuriin ito ng isang tao.",
+  "hp_a_check_failed_t": "Hindi pumasa ang isang pagsusuri tungkol sa akin. Ano ang magagawa ko?",
+  "hp_a_check_failed_s": "Makikita mo kung ano ang hindi pumasa, bakit, at paano ito aayusin.",
+  "hp_a_check_failed_b1": "Ang \"Pakisuri\" ay nangangahulugang may tao pang titingin, at hindi ito kailanman paratang. Kung sa tingin mo ay mali ang resulta, hilingin sa support na tingnan ito muli.",
+  "hp_a_bet_paid_t": "Kailan binabayaran ang panalong taya?",
+  "hp_a_bet_paid_s": "Kapag kinumpirma ng kompanya ng pustahan ang tiket. Babayaran ka ng tindahan nang isang beses.",
+  "hp_a_bet_paid_b1": "Itago ang orihinal na tiket, dahil hindi kailanman binabayaran ang kopya. Kailangan ng tindahan ng internet para magbayad.",
+  "hp_a_identity_stolen_t": "May gumagamit ng pangalan o ID ko. Ano ang gagawin ko?",
+  "hp_a_identity_stolen_s": "Iulat ito sa pahina ng kaligtasan. Kung may nakapasok sa account mo, i-lock ito.",
+  "hp_a_identity_stolen_b1": "Isinasara ng \"I-lock lahat\" ang pag-sign in sa lahat ng device mo. Sabihin din sa bangko mo at sa lokal na pulisya."
  }
 }

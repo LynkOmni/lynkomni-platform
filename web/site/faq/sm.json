@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "E le fesili lava LynkOmni mo lau upu faalilolilo, PIN poʻo numera i se feau."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "E faapefea ona galue LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "E tali mai i le fesoasoani a LynkOmni ma au lava faamaumauga, ma ta mai le mautinoa o le tali."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E leʻi pasi se siaki e uiga ia te aʻu. O le a se mea e mafai ona ou faia?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "E te vaai i le mea e leʻi pasi, le mafuaaga, ma le auala e faasaʻo ai."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "O afea e totogi ai se siaki ua manumalo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pe a faamaonia e le kamupani o faiga taaloga le pepa. Ona totogi atu lea o oe e le faleoloa i le taimi e tasi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "O loʻo faaaoga e se tasi loʻu igoa poʻo laʻu ID. O le a se mea ou te faia?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Lipoti i le itulau o le saogalemu. Afai ua ulu atu se tasi i lau faamatalaga, loka loa."
+   }
   }
  ]
 }

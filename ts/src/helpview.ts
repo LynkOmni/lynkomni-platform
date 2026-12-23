@@ -14,7 +14,9 @@ import type { ReadAloud } from "./readaloud.js";
 export interface HpLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; lang: string; today: string;
   /** A day (YYYY-MM-DD) as a date in the reader's language. */
   date: (day: string) => string }
-export interface HpState { reader: HlpReader; q: string; asked: string; open: string; saying: string; stuck: string; online: boolean; packDay: string; service: string; aloud?: ReadAloud }
+export interface HpState { reader: HlpReader; q: string; asked: string; open: string; saying: string; stuck: string; online: boolean; packDay: string; service: string; aloud?: ReadAloud;
+  /** What stands under an answer: That is wrong (ts/src/wrongview.ts), handed in by the page. */
+  under?: (a: { id: string; title: string; sentences: string[] }) => string }
 
 const hpBtn = (L: HpLook, act: string, key: string, cls = ""): string => `<button type="button"${cls ? ` class="${cls}"` : ""} data-act="${L.esc(act)}">${L.esc(L.t(key))}</button>`;
 
@@ -48,7 +50,7 @@ export function helpPageHtml(H: LiveHelp, L: HpLook, st: HpState): string {
     ids = hits.map((h) => h.id);
     found = hits.length === 0
       ? noticeHtml(L.t, { level: "info", text: L.t("hp_none"), how: L.t("hp_none_next") })
-      : ans ? `<section class="hp-answer" aria-live="polite"><h2>${L.esc(L.t("hp_answer"))}</h2>${ans.sentences.map((s) => `<p>${L.esc(s)}</p>`).join("")}<p class="hp-note">${L.esc(L.t("hp_from", { title: ans.title }))}</p></section>` : "";
+      : ans ? `<section class="hp-answer" aria-live="polite"><h2>${L.esc(L.t("hp_answer"))}</h2>${ans.sentences.map((s) => `<p>${L.esc(s)}</p>`).join("")}<p class="hp-note">${L.esc(L.t("hp_from", { title: ans.title }))}</p>${st.under ? st.under(ans) : ""}</section>` : "";
   }
   const mine = H.list(st.reader, L.today), services = [...new Set(mine.map((a) => a.service).filter((s) => s !== ""))];
   const all = mine.filter((a) => ids !== null || st.service === "" || a.service === st.service).map((a) => H.read(a.id, st.reader, L.today)!).filter((a) => ids === null || ids.includes(a.id));

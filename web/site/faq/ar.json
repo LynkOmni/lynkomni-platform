@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "لا يطلب LynkOmni أبدًا كلمة المرور أو رقم PIN أو الرموز في رسالة."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "كيف يعمل LynkAssist؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "يجيب من مساعدة LynkOmni نفسها ومن سجلاتكم، ويقول مدى تأكده."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "لم ينجح تحقق يخصني. ماذا أفعل؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ترون ما الذي لم ينجح ولماذا وكيف يمكن إصلاحه."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "متى يُدفع الرهان الفائز؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "عندما تؤكد شركة المراهنات التذكرة. ثم يدفع لكم المتجر مرة واحدة."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "شخص يستخدم اسمي أو هويتي. ماذا أفعل؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "أبلغوا عن ذلك في صفحة الأمان. وإذا دخل أحد إلى حسابكم فاقفلوه."
+   }
   }
  ]
 }

@@ -117,5 +117,17 @@
  "hp_a_free_space_b1": "A service downloads again when you open it. Records waiting to be sent and your drafts are never removed.",
  "hp_a_fake_email_t": "Is this email really from LynkOmni?",
  "hp_a_fake_email_s": "LynkOmni never asks for your password, PIN or codes in a message.",
- "hp_a_fake_email_b1": "If you set a safety word, real emails show it. If something looks wrong, do not open the links, and report it on the safety page."
+ "hp_a_fake_email_b1": "If you set a safety word, real emails show it. If something looks wrong, do not open the links, and report it on the safety page.",
+ "hp_a_assist_how_t": "How does LynkAssist work?",
+ "hp_a_assist_how_s": "It answers from LynkOmni's own help and your own records, and says how sure it is.",
+ "hp_a_assist_how_b1": "It asks you before any important change and never decides about a person. If an answer is wrong, choose That is wrong and a person checks it.",
+ "hp_a_check_failed_t": "A check about me did not pass. What can I do?",
+ "hp_a_check_failed_s": "You see what did not pass, why, and how to fix it.",
+ "hp_a_check_failed_b1": "Please check means that a person still has to look, and is never an accusation. If you think the result is wrong, ask support to look again.",
+ "hp_a_bet_paid_t": "When is a winning bet paid?",
+ "hp_a_bet_paid_s": "When the betting company confirms the ticket. The shop then pays you once.",
+ "hp_a_bet_paid_b1": "Keep the original ticket, because a copy is never paid. The shop needs internet to pay.",
+ "hp_a_identity_stolen_t": "Someone is using my name or my ID. What do I do?",
+ "hp_a_identity_stolen_s": "Report it on the safety page. If someone got into your account, lock it.",
+ "hp_a_identity_stolen_b1": "Lock everything signs out all your devices. Tell your bank and the local police too."
 }

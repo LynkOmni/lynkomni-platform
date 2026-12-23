@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "LynkOmni ne demande jamais votre mot de passe, votre PIN ou vos codes dans un message."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Comment fonctionne LynkAssist ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Il répond à partir de l’aide de LynkOmni et de vos propres données, et dit à quel point il est sûr."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Une vérification me concernant n’est pas passée. Que faire ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vous voyez ce qui n’est pas passé, pourquoi, et comment le corriger."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quand un pari gagnant est-il payé ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Quand la société de paris confirme le ticket. La boutique vous paie alors une seule fois."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quelqu’un utilise mon nom ou ma pièce d’identité. Que faire ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Signalez-le sur la page de sécurité. Si quelqu’un est entré dans votre compte, verrouillez-le."
+   }
   }
  ]
 }

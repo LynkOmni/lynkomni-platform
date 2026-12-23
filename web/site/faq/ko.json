@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "LynkOmni는 메시지로 비밀번호, PIN, 코드를 절대 묻지 않습니다."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkAssist는 어떻게 작동하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni의 도움말과 내 기록에서 답하고, 얼마나 확실한지 알려 줍니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "나에 대한 확인이 통과되지 않았습니다. 어떻게 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "무엇이 통과되지 않았는지, 이유와 고치는 방법을 볼 수 있습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "당첨된 베팅은 언제 지급되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "베팅 회사가 티켓을 확인하면 지급됩니다. 그러면 매장이 한 번 지급합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "누군가 내 이름이나 신분증을 쓰고 있습니다. 어떻게 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "안전 페이지에서 신고하세요. 누군가 내 계정에 들어왔다면 계정을 잠그세요."
+   }
   }
  ]
 }

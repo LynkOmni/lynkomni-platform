@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "0315dfc3f3976b1cbbdcdce10439b1d2dd4735bb293ea69a9208a4ccb20a4116",
+ "source_sha256": "e4331f18d5586bedb4f2d7ff49067bcc5699c5b420966a3b0d7c9cec9e93b759",
  "texts": {
   "hp_a_cant_sign_in_b1": "Pracownicy pomocy i LynkAssist nigdy nie mogą dokończyć odzyskiwania ani zmienić za ciebie danych logowania. Po odzyskaniu niektóre działania czekają 24 godziny, aby chronić konto.",
   "hp_a_cant_sign_in_s": "Wybierz Nie możesz się zalogować? na ekranie logowania. Pokazuje ustawione przez ciebie sposoby powrotu, od najsilniejszego.",
@@ -124,6 +124,18 @@
   "hp_a_free_space_b1": "Usługa pobiera się ponownie, gdy ją otworzysz. Dane czekające na wysłanie i twoje wersje robocze nigdy nie są usuwane.",
   "hp_a_fake_email_t": "Czy ten e-mail naprawdę jest od LynkOmni?",
   "hp_a_fake_email_s": "LynkOmni nigdy nie prosi w wiadomości o hasło, PIN ani kody.",
-  "hp_a_fake_email_b1": "Jeśli masz ustawione słowo bezpieczeństwa, prawdziwe e-maile je pokazują. Jeśli coś wygląda źle, nie otwieraj linków i zgłoś to na stronie bezpieczeństwa."
+  "hp_a_fake_email_b1": "Jeśli masz ustawione słowo bezpieczeństwa, prawdziwe e-maile je pokazują. Jeśli coś wygląda źle, nie otwieraj linków i zgłoś to na stronie bezpieczeństwa.",
+  "hp_a_assist_how_t": "Jak działa LynkAssist?",
+  "hp_a_assist_how_s": "Odpowiada na podstawie pomocy LynkOmni i twoich danych i mówi, na ile jest pewny.",
+  "hp_a_assist_how_b1": "Pyta cię przed każdą ważną zmianą i nigdy nie decyduje o człowieku. Jeśli odpowiedź jest błędna, wybierz „To nieprawda”, a sprawdzi ją człowiek.",
+  "hp_a_check_failed_t": "Kontrola dotycząca mnie nie powiodła się. Co mogę zrobić?",
+  "hp_a_check_failed_s": "Widzisz, co się nie powiodło, dlaczego i jak to naprawić.",
+  "hp_a_check_failed_b1": "„Proszę sprawdzić” oznacza, że człowiek musi jeszcze spojrzeć, i nigdy nie jest oskarżeniem. Jeśli wynik wydaje ci się błędny, poproś pomoc o ponowne spojrzenie.",
+  "hp_a_bet_paid_t": "Kiedy wypłacany jest wygrany zakład?",
+  "hp_a_bet_paid_s": "Gdy firma bukmacherska potwierdzi kupon. Wtedy sklep wypłaca ci pieniądze jeden raz.",
+  "hp_a_bet_paid_b1": "Zachowaj oryginalny kupon, bo kopia nigdy nie jest wypłacana. Sklep potrzebuje internetu, aby wypłacić.",
+  "hp_a_identity_stolen_t": "Ktoś używa mojego nazwiska lub dokumentu. Co robić?",
+  "hp_a_identity_stolen_s": "Zgłoś to na stronie bezpieczeństwa. Jeśli ktoś wszedł na twoje konto, zablokuj je.",
+  "hp_a_identity_stolen_b1": "„Zablokuj wszystko” wylogowuje wszystkie twoje urządzenia. Powiadom też swój bank i lokalną policję."
  }
 }

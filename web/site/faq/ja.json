@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "LynkOmni がメッセージでパスワード、PIN、コードを尋ねることはありません。"
    }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkAssist はどのように働きますか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni のヘルプとあなた自身の記録から答え、どのくらい確かかを伝えます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "私についての確認が通りませんでした。どうすればよいですか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "何が通らなかったか、その理由、直し方がわかります。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "当たった賭けはいつ支払われますか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "賭けの会社が券を確認したときです。その後、店が一度だけ支払います。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "誰かが私の名前や身分証を使っています。どうすればよいですか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "安全のページで報告してください。誰かがアカウントに入った場合は、ロックしてください。"
+   }
   }
  ]
 }

@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "LynkOmni manam hayk'aqpas willaypi contraseñaykita, PIN nisqata utaq codigoykikunata mañasunkichu."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Imaynatam LynkAssist llamk'an?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni yanapayninmanta, qillqasqaykikunamantapas kutichin, hayk'a chiqap kasqantapas willan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Noqamanta huk qhaway manam atirqanchu. Imatataq ruwayman?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Rikunki imas mana atirqanchu, imarayku, imayna allichanatapas."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hayk'aqmi atipaq apuesta qukun?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Apuesta empresa boletota chiqaqchaptin. Chaymanta tienda huk kutilla qusunki."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Pipas sutiyta utaq documentoyta llamk'achichkan. Imatam ruwasaq?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Waqaychay p'anqapi willakuy. Pipas cuentaykiman yaykurqan chayqa, llaviy."
+   }
   }
  ]
 }

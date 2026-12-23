@@ -202,6 +202,38 @@
     "@type": "Answer",
     "text": "A LynkOmni nunca pede a sua palavra-passe, PIN ou códigos numa mensagem."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Como funciona o LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Responde com a ajuda da LynkOmni e com os seus registos, e diz até que ponto tem certeza."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Uma verificação sobre mim não passou. O que posso fazer?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vê o que não passou, porquê e como corrigir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quando é paga uma aposta vencedora?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Quando a empresa de apostas confirma o bilhete. A loja paga-lhe então uma vez."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Alguém usa o meu nome ou o meu documento. O que faço?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Denuncie na página de segurança. Se alguém entrou na sua conta, bloqueie-a."
+   }
   }
  ]
 }

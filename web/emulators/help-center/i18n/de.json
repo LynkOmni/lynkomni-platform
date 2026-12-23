@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "0315dfc3f3976b1cbbdcdce10439b1d2dd4735bb293ea69a9208a4ccb20a4116",
+ "source_sha256": "e4331f18d5586bedb4f2d7ff49067bcc5699c5b420966a3b0d7c9cec9e93b759",
  "texts": {
   "hp_a_cant_sign_in_b1": "Support-Mitarbeitende und LynkAssist können niemals eine Wiederherstellung abschließen oder Ihre Anmeldedaten für Sie ändern. Nach einer Wiederherstellung warten manche Aktionen 24 Stunden, um Ihr Konto zu schützen.",
   "hp_a_cant_sign_in_s": "Wählen Sie Anmeldung nicht möglich? auf dem Anmeldebildschirm. Dort stehen die Wege zurück, die Sie eingerichtet haben, der sicherste zuerst.",
@@ -124,6 +124,18 @@
   "hp_a_free_space_b1": "Ein Dienst wird beim Öffnen wieder heruntergeladen. Datensätze, die auf das Senden warten, und Ihre Entwürfe werden nie entfernt.",
   "hp_a_fake_email_t": "Ist diese E-Mail wirklich von LynkOmni?",
   "hp_a_fake_email_s": "LynkOmni fragt in einer Nachricht nie nach Passwort, PIN oder Codes.",
-  "hp_a_fake_email_b1": "Wenn Sie ein Sicherheitswort festgelegt haben, zeigen echte E-Mails es an. Wirkt etwas falsch, öffnen Sie keine Links und melden Sie es auf der Sicherheitsseite."
+  "hp_a_fake_email_b1": "Wenn Sie ein Sicherheitswort festgelegt haben, zeigen echte E-Mails es an. Wirkt etwas falsch, öffnen Sie keine Links und melden Sie es auf der Sicherheitsseite.",
+  "hp_a_assist_how_t": "Wie funktioniert LynkAssist?",
+  "hp_a_assist_how_s": "LynkAssist antwortet aus der Hilfe von LynkOmni und Ihren eigenen Daten und sagt, wie sicher die Antwort ist.",
+  "hp_a_assist_how_b1": "Vor jeder wichtigen Änderung werden Sie gefragt, und über Menschen wird nie entschieden. Ist eine Antwort falsch, wählen Sie „Das ist falsch“, und ein Mensch prüft sie.",
+  "hp_a_check_failed_t": "Eine Prüfung über mich wurde nicht bestanden. Was kann ich tun?",
+  "hp_a_check_failed_s": "Sie sehen, was nicht bestanden wurde, warum, und wie Sie es beheben.",
+  "hp_a_check_failed_b1": "„Bitte prüfen“ heißt, dass noch ein Mensch hinschauen muss, und ist nie ein Vorwurf. Halten Sie das Ergebnis für falsch, bitten Sie den Support um eine neue Prüfung.",
+  "hp_a_bet_paid_t": "Wann wird eine gewonnene Wette ausgezahlt?",
+  "hp_a_bet_paid_s": "Sobald der Wettanbieter den Schein bestätigt. Dann zahlt der Laden Ihnen einmal aus.",
+  "hp_a_bet_paid_b1": "Behalten Sie den Originalschein, denn eine Kopie wird nie ausgezahlt. Zum Auszahlen braucht der Laden Internet.",
+  "hp_a_identity_stolen_t": "Jemand benutzt meinen Namen oder meinen Ausweis. Was tun?",
+  "hp_a_identity_stolen_s": "Melden Sie es auf der Sicherheitsseite. War jemand in Ihrem Konto, sperren Sie es.",
+  "hp_a_identity_stolen_b1": "„Alles sperren“ meldet alle Ihre Geräte ab. Informieren Sie auch Ihre Bank und die örtliche Polizei."
  }
 }
