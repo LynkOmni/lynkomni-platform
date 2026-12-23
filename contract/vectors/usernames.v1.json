@@ -42,6 +42,7 @@
   "billing",
   "booking",
   "bookings",
+  "calendar",
   "call",
   "callpartner",
   "cardpaymentsacquirer",
@@ -100,6 +101,7 @@
   "edgenetworkandcdnlynkedge",
   "efris",
   "einvoice",
+  "emailandcalendarconnectionapersonsownmailboxandcalendar",
   "emoney",
   "employerofrecord",
   "employerofrecordpartners",
@@ -226,6 +228,7 @@
   "lynkvcard",
   "lynkvote",
   "mail",
+  "mailbox",
   "map",
   "mapandsearchlistingconnectors",
   "market",
@@ -280,6 +283,7 @@
   "payroll",
   "pension",
   "pensionandbenefitproviders",
+  "person",
   "phone",
   "physicalcompanioncardkycandfulfilment",
   "plans",
@@ -428,11 +432,7 @@
   "witness",
   "witnessmirrorsoflynkvotespubliclist",
   "www",
-  "zones",
-  "calendar",
-  "emailandcalendarconnectionapersonsownmailboxandcalendar",
-  "mailbox",
-  "person"
+  "zones"
  ],
  "cases": [
   {
