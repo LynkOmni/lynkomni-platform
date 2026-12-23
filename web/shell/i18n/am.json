@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "32670037767702e8033c9e25891846f525c5a32bff3b141fe43a982b220bb4cc",
+ "source_sha256": "1ce281ba0caee767d1e2d18c05e62f4cff386e3e45b22bcf37db86202a88709b",
  "texts": {
   "account_menu": "መለያ",
   "action_add": "የመጀመሪያውን ያክሉ",
@@ -1468,6 +1468,7 @@
   "ppl_qa_star_hint": "የምሳሌ ጥያቄ ለመናገር * ይጫኑ።",
   "emk_em_motion_driver_phone": "የአሽከርካሪ መተግበሪያ",
   "emk_em_motion_dispatch_desk": "የስምሪት ዴስክ",
-  "emk_em_sentry_control_room": "መቆጣጠሪያ ክፍል"
+  "emk_em_sentry_control_room": "መቆጣጠሪያ ክፍል",
+  "emk_em_motion_drone_pilot": "ድሮን አብራሪ"
  }
 }

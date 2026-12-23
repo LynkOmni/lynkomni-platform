@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "32670037767702e8033c9e25891846f525c5a32bff3b141fe43a982b220bb4cc",
+ "source_sha256": "1ce281ba0caee767d1e2d18c05e62f4cff386e3e45b22bcf37db86202a88709b",
  "texts": {
   "account_menu": "Account",
   "action_add": "Add the first one",
@@ -1468,6 +1468,7 @@
   "ppl_qa_star_hint": "Press * to say a sample question.",
   "emk_em_motion_driver_phone": "Driver app",
   "emk_em_motion_dispatch_desk": "Dispatch desk",
-  "emk_em_sentry_control_room": "Control room"
+  "emk_em_sentry_control_room": "Control room",
+  "emk_em_motion_drone_pilot": "Drone pilot"
  }
 }

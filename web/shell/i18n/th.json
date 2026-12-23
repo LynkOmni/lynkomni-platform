@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "32670037767702e8033c9e25891846f525c5a32bff3b141fe43a982b220bb4cc",
+ "source_sha256": "1ce281ba0caee767d1e2d18c05e62f4cff386e3e45b22bcf37db86202a88709b",
  "texts": {
   "account_menu": "บัญชี",
   "action_add": "เพิ่มรายการแรก",
@@ -1468,6 +1468,7 @@
   "ppl_qa_star_hint": "กด * เพื่อพูดคำถามตัวอย่าง",
   "emk_em_motion_driver_phone": "แอปคนขับ",
   "emk_em_motion_dispatch_desk": "โต๊ะจ่ายงาน",
-  "emk_em_sentry_control_room": "ห้องควบคุม"
+  "emk_em_sentry_control_room": "ห้องควบคุม",
+  "emk_em_motion_drone_pilot": "นักบินโดรน"
  }
 }
