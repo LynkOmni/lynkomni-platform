@@ -1,0 +1,78 @@
+/** The pay page, the Fix my payment page and the download page (SERVICES UPDATE, blueprint 67.9 and 67.10; section 7), drawn
+ *  from the rules of ts/src/checkout.ts. The payment step itself is the one shared pay focus frame (ts/src/personframe.ts
+ *  payHtml): these pages only show what a link is, what is still due and what the provider answered. A business's own look never
+ *  reaches them. Words: web/checkout (prefix ck_). */
+import { CHECKOUT } from "./checkout.generated.js";
+import { ckFixAdvice, ckMayAsk, ckShown, type CkKind, type CkState } from "./checkout.js";
+import { noticeHtml } from "./errorbox.js";
+
+type T = (k: string, v?: Record<string, string | number>) => string;
+export interface CkLook { t: T; esc: (s: string) => string; icon: (id: string, cls?: string) => string; chip: (s: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string;
+  money: (minor: number) => string; btn: { primary: string; secondary: string }; amountHint: string }
+export interface CkLinkView {
+  kind: CkKind; state: CkState; shop: string; what: string; total: number | null; paid: number; due: number | null; payReady: boolean; online: boolean;
+  items?: readonly { name: string; qty: string; amount: number }[];
+  share?: { mine: number; minePaid: boolean; members: number; membersPaid: number };
+  suggested?: readonly number[]; goal?: number | null; receipt?: boolean; receiptKind?: "donor_receipt" | "payment_receipt";
+  /** what the person typed or picked, and whether they have tried to go on (errors show only then) */
+  amount: number | null; typed: string; tried: boolean;
+  /** shown where the service waits for its licensed partner (the host's own Coming soon part) */
+  comingSoonHtml: string;
+}
+const row = (o: CkLook, label: string, value: string, cls = ""): string => `<div${cls ? ` class="${cls}"` : ""}><dt>${o.esc(label)}</dt><dd>${value}</dd></div>`;
+/** The amount this page would ask for: the picked or typed amount, else all that is due. */
+export const ckAmountOf = (v: CkLinkView): number | null => (v.kind === "collect" ? (v.share?.mine ?? null) : v.amount ?? (v.kind === "donation" ? null : v.due));
+/** Why Continue is refused (a word name for the field's message), or null. */
+export function ckProblem(v: CkLinkView): string | null {
+  const why = ckMayAsk(v.kind, v.state, ckAmountOf(v), v.kind === "collect" ? (v.share && !v.share.minePaid ? v.share.mine : 0) : v.due);
+  return why === "bad_amount" || why === "more_than_due" ? why : why ? "closed" : null;
+}
+/** A link's page: who asks, what for, what is paid and still due, then the amount and Continue to pay. */
+export function ckLinkHtml(v: CkLinkView, o: CkLook): string {
+  const { t, esc } = o, K = CHECKOUT.kinds[v.kind];
+  const head = `<header class="ck-head"><p class="ck-from">${esc(t("ck_from", { shop: v.shop }))}</p><h1>${esc(t(`ck_k_${v.kind}`))}</h1><p class="ck-what" data-names="off">${esc(v.what)}</p>${o.chip(ckShown(v.state))}</header>`;
+  const sums = [v.total !== null ? row(o, t("ck_total"), esc(o.money(v.total)), "ck-total") : "",
+    v.paid > 0 && K.payers !== "many" ? row(o, t("ck_paid"), esc(o.money(v.paid))) : "",
+    v.due !== null && v.paid > 0 && v.due > 0 && K.payers !== "many" ? row(o, t("ck_due"), esc(o.money(v.due)), "ck-due") : ""].join("");
+  const items = v.items?.length ? `<ul class="ck-items" role="list" data-order="fixed" data-why="numbered">${v.items.map((i) => `<li><span class="ck-qty" dir="ltr">${esc(i.qty)} ×</span><span class="ck-item" data-names="off">${esc(i.name)}</span><span class="ck-line">${esc(o.money(i.amount))}</span></li>`).join("")}</ul>` : "";
+  const share = v.share ? `<dl class="ck-sums">${row(o, t("ck_share"), esc(o.money(v.share.mine)), "ck-due")}</dl><p class="ck-note">${esc(t("ck_members_paid", { paid: v.share.membersPaid, all: v.share.members }))}</p>` : "";
+  const goal = v.kind === "donation" ? `<p class="ck-note">${esc(t("ck_reached", { amount: o.money(v.paid) }))}${v.goal ? ` · ${esc(t("ck_goal", { goal: o.money(v.goal) }))}` : ""}</p>` : "";
+  const closed = v.state === "paid" || v.state === "ended" || v.state === "stopped" ? noticeHtml(t, { level: v.state === "paid" ? "success" : "info", text: t(`ck_st_${v.state}`) }) : "";
+  const minePaid = v.share?.minePaid ? noticeHtml(t, { level: "success", text: t("ck_st_paid") }) : "";
+  const body = `${head}${items}${sums ? `<dl class="ck-sums">${sums}</dl>` : ""}${share}${goal}`;
+  if (closed || minePaid) return `<section class="ck-card">${body}${closed || minePaid}</section>`;
+  if (!v.payReady) return `<section class="ck-card">${body}</section>${v.comingSoonHtml}`;
+  const problem = v.tried ? ckProblem(v) : null;
+  const err = problem === "bad_amount" ? t("ck_e_bad_amount") : problem === "more_than_due" ? t("ck_e_more_than_due") : "";
+  const how = problem === "more_than_due" ? t("ck_e_most", { amount: o.money(v.due ?? 0) }) : t("ck_e_bad_how");
+  const field = v.kind === "pay_link" || v.kind === "donation"
+    ? `<div class="ck-field"><label for="ckAmount">${esc(t("ck_amount"))}</label><input id="ckAmount" data-in="ck:amount" inputmode="decimal" autocomplete="off" value="${esc(v.typed)}" placeholder="${esc(o.amountHint)}"${err ? ' aria-invalid="true" aria-describedby="ckAmount-msg"' : ""}>${v.kind === "pay_link" && K.parts ? `<p class="ck-note">${esc(t("ck_part_note"))}</p>` : ""}${err ? noticeHtml(t, { level: "error", text: err, how, field: "ckAmount" }) : ""}</div>` : "";
+  const picks = v.kind === "donation" && v.suggested?.length ? `<div class="ck-picks" role="group" aria-label="${esc(t("ck_amount"))}" data-order="fixed" data-why="time_size">${v.suggested.map((a) => `<button type="button" data-act="ck:pick:${a}" aria-pressed="${v.amount === a && !v.typed}">${esc(o.money(a))}</button>`).join("")}</div>` : "";
+  const receipt = v.kind === "donation" ? `<label class="ck-check"><input type="checkbox" data-act="toggle:ck:receipt"${v.receipt ? " checked" : ""}><span>${esc(t("ck_receipt"))}</span></label>${v.receiptKind === "payment_receipt" ? `<p class="ck-note">${esc(t("ck_receipt_note"))}</p>` : ""}` : "";
+  const digital = v.kind === "digital" ? `<p class="ck-note">${o.icon("ui-doc")}<span>${esc(t("ck_files_after"))}</span></p>` : "";
+  const offline = v.online ? "" : noticeHtml(t, { level: "info", text: t("fd_go_online") });
+  return `<section class="ck-card">${body}${digital}${picks}${field}${receipt}${offline}<div class="ck-acts"><button type="button" class="${o.btn.primary}" data-act="ck:continue"${v.online ? "" : " disabled"}>${esc(t("ck_continue"))}</button></div>
+    <p class="ck-note ck-safe">${o.icon("ui-lock")}<span>${esc(t("ck_safe"))}</span></p></section>`;
+}
+
+export interface CkFixView { state: "open" | "ended" | "no_more_tries" | "used"; reason: string; shop: string; amount: number; triesLeft: number; online: boolean }
+/** Fix my payment: the plain reason, what to do, and Try again only where it can help. Never the provider's own code. */
+export function ckFixHtml(v: CkFixView, o: CkLook): string {
+  const { t, esc } = o, a = ckFixAdvice(v.reason);
+  const head = `<header class="ck-head"><p class="ck-from">${esc(t("ck_from", { shop: v.shop }))}</p><h1>${esc(t("ck_fix_title"))}</h1></header><dl class="ck-sums">${row(o, t("ck_total"), esc(o.money(v.amount)), "ck-total")}</dl>`;
+  if (v.state !== "open" && !(v.state === "no_more_tries" && !a.retry))
+    return `<section class="ck-card">${head}${noticeHtml(t, { level: "info", text: t(v.state === "ended" ? "ck_fix_ended" : v.state === "used" ? "ck_fix_used" : "ck_fix_no_more") })}</section>`;
+  const why = noticeHtml(t, { level: "warning", text: t(`ck_r_${a.reason}`), how: t(`ck_a_${a.advice}`) });
+  const again = a.retry ? `<p class="ck-note">${esc(t("ck_tries_left", { n: v.triesLeft }))}</p>${v.online ? "" : noticeHtml(t, { level: "info", text: t("fd_go_online") })}<div class="ck-acts"><button type="button" class="${o.btn.primary}" data-act="ck:retry"${v.online ? "" : " disabled"}>${esc(t("fd_try_again"))}</button></div>` : "";
+  return `<section class="ck-card">${head}${why}${again}<p class="ck-note ck-safe">${o.icon("ui-lock")}<span>${esc(t("ck_safe"))}</span></p></section>`;
+}
+
+export interface CkDownloadView { state: "open" | "ended" | "used_up" | "unknown"; shop: string; files: number; left: number; online: boolean }
+/** The download page of digital goods: each opening counts, and the link ends by itself. */
+export function ckDownloadHtml(v: CkDownloadView, o: CkLook): string {
+  const { t, esc } = o;
+  const head = `<header class="ck-head"><p class="ck-from">${esc(t("ck_from", { shop: v.shop }))}</p><h1>${esc(t("ck_files"))}</h1></header>`;
+  if (v.state !== "open") return `<section class="ck-card">${head}${noticeHtml(t, { level: "info", text: t(v.state === "used_up" ? "ck_dl_used" : "ck_dl_ended") })}</section>`;
+  const list = Array.from({ length: v.files }, (_, i) => `<li><span>${o.icon("ui-doc")}<span>${esc(t("ck_file", { n: i + 1 }))}</span></span><button type="button" class="${o.btn.secondary}" data-act="ck:open:${i}"${v.online ? "" : " disabled"}>${esc(t("ck_open"))}</button></li>`).join("");
+  return `<section class="ck-card">${head}<ul class="ck-files" role="list" data-order="fixed" data-why="numbered">${list}</ul><p class="ck-note">${esc(t("ck_dl_left", { n: v.left }))}</p>${v.online ? "" : noticeHtml(t, { level: "info", text: t("fd_go_online") })}</section>`;
+}

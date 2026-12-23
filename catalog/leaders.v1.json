@@ -3192,9 +3192,9 @@
     {
      "id": "fix_my_payment",
      "leader": "Declines handled on the page",
-     "lynkomni": "Not yet: the Fix my payment page: why it failed in plain words and what to do next",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "The Fix my payment page: why it failed in plain words (never the provider's code), what to do next, and Try again only where it can help; the link ends by itself and is used once",
+     "built": true,
+     "where": "services/checkout.py fix_link, ts/src/checkoutview.ts ckFixHtml, web/emulators/pay-page"
     },
     {
      "id": "own_look",

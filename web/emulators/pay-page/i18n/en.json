@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "source",
+ "kept_in_english": [],
+ "lang": "en",
+ "native": "English",
+ "source_sha256": "4b50047c1409a9d78f36e52eb1b6226eb9400b28cb7552b455fe4b7d1a49558a",
+ "texts": {
+  "pp_book": "Recipe book",
+  "pp_fund": "School roof fund",
+  "pp_gift": "Leaving gift for a colleague",
+  "title": "Pay page"
+ }
+}
