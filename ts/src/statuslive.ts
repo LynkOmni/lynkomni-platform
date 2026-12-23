@@ -30,7 +30,8 @@ const stRank = (s: StState): number => STATUS.rank[s];
 export const stWorst = (a: StState, b: StState): StState => (stRank(b) > stRank(a) ? b : a);
 /** Basis points as a percentage in text, from whole numbers only: 9995 is "99.95". */
 export const stPercent = (bp: number): string => `${Math.floor(bp / 100)}.${String(bp % 100).padStart(2, "0")}`;
-export const stWorks = (kind: StKind): readonly string[] => STATUS.works[kind];
+/** What still works: by the partner slot where the register says so (only a partner that does not answer), else by the kind. */
+export const stWorks = (kind: StKind, partner = ""): readonly string[] => (kind === "partner_down" ? (STATUS.works_partner as Readonly<Record<string, readonly string[]>>)[partner] : undefined) ?? STATUS.works[kind];
 
 export class LiveStatus {
   readonly incidents: StIncident[] = [];
@@ -216,7 +217,7 @@ export class LiveStatus {
       if (state === "normal") continue;
       const inc = this.incidents.filter((i) => this.shown(i) && this.covers(i, s, country) && i.spans.some((sp) => sp.from <= at && (sp.to === null || at < sp.to)))
         .sort((a, b) => stRank(b.spans[b.spans.length - 1]!.state) - stRank(a.spans[a.spans.length - 1]!.state))[0];
-      out.push({ service: s, state, kind: inc?.kind ?? null, works: inc ? stWorks(inc.kind) : ["offline", "cash"] });
+      out.push({ service: s, state, kind: inc?.kind ?? null, works: inc ? stWorks(inc.kind, inc.partner) : ["offline", "cash"] });
     }
     return out;
   }

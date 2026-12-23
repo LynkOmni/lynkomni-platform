@@ -10,6 +10,8 @@
  "moves": {"suggested": ["investigating", "dismissed"], "investigating": ["investigating", "identified", "monitoring", "resolved"], "identified": ["identified", "monitoring", "resolved"], "monitoring": ["monitoring", "identified", "resolved"], "resolved": [], "dismissed": []},
  "kinds": ["pages_slow", "sign_in", "sync_late", "messages_late", "payments_waiting", "partner_down", "search", "printing"],
  "works": {"pages_slow": ["offline", "cash"], "sign_in": ["offline", "cash", "signed_in"], "sync_late": ["offline", "cash", "queued"], "messages_late": ["offline", "cash", "bell"], "payments_waiting": ["offline", "cash", "queued"], "partner_down": ["offline", "cash", "other_ways"], "search": ["offline", "cash", "menus"], "printing": ["offline", "cash", "by_message"]},
+ "works_partner": {"identity": ["offline", "cash", "signed_in", "queued"]},
+ "works_partner_rule": "A partner slot whose outage leaves something else working than the kind says: an identity partner that does not answer never signs anyone out, and checks wait safely (LynkCheck, build table 117.16).",
  "works_rule": "Selling offline and cash are in every list: an offline sale is never blocked and cash is never blocked (CLAUDE.md).",
  "scopes": ["service", "country", "partner"],
  "roles": {"status_lead": ["suggest", "confirm", "update", "plan", "review"], "engineer_on_call": ["suggest", "confirm", "update", "plan"], "support_lead": ["suggest"], "signal": ["suggest"]},

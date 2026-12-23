@@ -54,6 +54,9 @@ def problems(r):
     for k, w in r["works"].items():
         if "offline" not in w or "cash" not in w:
             out.append(f"{k}: selling offline and cash always still work")
+    for k, w in r["works_partner"].items():
+        if k not in r["partner_names"]["slots"] or not {"offline", "cash"} <= set(w) <= {x for v in r["works"].values() for x in v}:
+            out.append(f"{k}: a partner slot of the register, with selling offline, cash and known words")
     if "confirm" in r["roles"]["signal"] or r["roles"]["signal"] != ["suggest"]:
         out.append("a health signal only ever suggests")
     if not any("confirm" in v for k, v in r["roles"].items() if k != "signal"):
