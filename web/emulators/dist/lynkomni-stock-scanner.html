@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-bjLUlxz3jEmxSWq5GSRNuEqsKYq/JPlpFFd7zdcqJRc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-yHmd1HJggwrRrBzKIuNH5KKOYfFHD+ZmGZs8xmls6g8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkStock Scanner</title>
 <meta name="description" content="Interactive emulator of a rugged handheld stock scanner: scan to count, receive a supplier delivery, move stock and see low and negative stock, all offline.">
@@ -7483,6 +7483,93 @@ function putBack(order, id, missedMinute, nowMinute) {
 function runningLate(order, id) {
     const rest = order.filter((t) => t !== id), at = Math.min(order.indexOf(id) + RUNNING_LATE_PLACES, rest.length);
     return [...rest.slice(0, at), id, ...rest.slice(at)];
+}
+const JOURNEY_MIN_GROUP = 5;
+const JOURNEY_OUTCOMES = ["served", "left", "missed", "not_served_today"];
+const jAvg = (total, n) => (n ? Math.floor((2 * total + n) / (2 * n)) : null);
+const jCmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+function journeys(places) {
+    const out = [];
+    for (const p of places) {
+        const tickets = p.tickets.filter((t) => t.steps.length);
+        const counts = { served: 0, left: 0, missed: 0, not_served_today: 0 };
+        let jt = 0, jn = 0, wt = 0, wn = 0, st = 0, sn = 0;
+        const paths = new Map(), left = new Map();
+        for (const t of tickets) {
+            const steps = t.steps, last = steps[steps.length - 1], o = last.outcome ?? "";
+            if (o in counts)
+                counts[o] += 1;
+            for (const s of steps) {
+                if (s.called !== null) {
+                    wt += s.called - s.at;
+                    wn += 1;
+                }
+                if (s.called !== null && s.done !== null && (s.outcome === "served" || s.outcome === "sent")) {
+                    st += s.done - s.called;
+                    sn += 1;
+                }
+            }
+            const key = steps.map((s) => s.section).join(">");
+            const g = paths.get(key) ?? { n: 0, jt: 0, jn: 0, w: new Map() };
+            paths.set(key, g);
+            g.n += 1;
+            if (o === "served" && last.done !== null) {
+                const d = last.done - steps[0].at;
+                jt += d;
+                jn += 1;
+                g.jt += d;
+                g.jn += 1;
+            }
+            for (const s of steps)
+                if (s.called !== null) {
+                    const w = g.w.get(s.section) ?? [0, 0];
+                    w[0] += s.called - s.at;
+                    w[1] += 1;
+                    g.w.set(s.section, w);
+                }
+            if (o === "left")
+                left.set(last.section, (left.get(last.section) ?? 0) + 1);
+        }
+        const shown = [];
+        let hidden = 0;
+        for (const key of [...paths.keys()].sort((a, b) => paths.get(b).n - paths.get(a).n || jCmp(a, b))) {
+            const g = paths.get(key);
+            if (g.n < JOURNEY_MIN_GROUP) {
+                hidden += g.n;
+                continue;
+            }
+            const slow = [...g.w.entries()].sort((a, b) => jAvg(b[1][0], b[1][1]) - jAvg(a[1][0], a[1][1]) || jCmp(a[0], b[0]));
+            shown.push({ path: key, tickets: g.n, journey_minutes: jAvg(g.jt, g.jn), slowest: slow[0]?.[0] ?? null });
+        }
+        const leftShown = [...left.entries()].filter(([, n]) => n >= JOURNEY_MIN_GROUP).sort((a, b) => b[1] - a[1] || jCmp(a[0], b[0]));
+        out.push({ place: p.place, tickets: tickets.length, served: counts["served"], left: counts["left"], missed: counts["missed"], not_served_today: counts["not_served_today"],
+            journey_minutes: jAvg(jt, jn), wait_minutes: jAvg(wt, wn), serve_minutes: jAvg(st, sn), paths: shown, left_from: leftShown, hidden });
+    }
+    return out.sort((a, b) => b.tickets - a.tickets || jCmp(a.place, b.place));
+}
+const ASK_INTENTS = ["where", "how_long", "counter", "number", "running_late", "leave"];
+const askClean = (text) => Array.from(text ?? "").map((c) => (/[\p{L}\p{N}]/u.test(c) ? c.toLowerCase() : " ")).join("");
+const askWords = (text) => new Set(askClean(text).split(/\s+/).filter((w) => Array.from(w).length > 3));
+function askPieces(text) { const f = Array.from(askClean(text).replace(/\s+/g, "")), out = new Set(); for (let i = 0; i + 2 < f.length; i++)
+    out.add(f.slice(i, i + 3).join("")); return out; }
+const ASK_LONG_WORD = 5;
+const askShared = (a, b) => [...a].filter((x) => b.has(x));
+function askIntent(text, phrasings) {
+    const qw = askWords(text), qp = askPieces(text);
+    let best = null, top = 0;
+    for (const intent of ASK_INTENTS) {
+        for (const p of phrasings[intent] ?? []) {
+            const w = askShared(qw, askWords(p)), pc = askShared(qp, askPieces(p)).length;
+            if (!(w.some((x) => Array.from(x).length >= ASK_LONG_WORD) || (qp.size > 0 && 2 * pc >= qp.size)))
+                continue;
+            const score = 3 * w.length + pc;
+            if (score > top) {
+                best = intent;
+                top = score;
+            }
+        }
+    }
+    return best;
 }
 
 // ---- ts/src/emulators.generated.js
