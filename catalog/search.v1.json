@@ -457,7 +457,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned"
+   "status": "built"
   },
   {
    "url": "https://lynkomni.com/developers/docs",
@@ -471,7 +471,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned"
+   "status": "built"
   },
   {
    "url": "https://lynkomni.com/developers/sdks",
@@ -485,7 +485,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned"
+   "status": "built"
   },
   {
    "url": "https://lynkomni.com/download",
