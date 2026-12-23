@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "ba2d7d992926bebda38daf7faffc008c87ff0aa67f297c3f035166b11d08cc45",
  "texts": {
   "account_menu": "Asusu",
   "action_add": "Ƙara na farko",
@@ -1466,6 +1466,7 @@
   "ppl_qu_j_left_from": "Mutane {n} sun tafi yayin da suke jira a {section}",
   "ppl_qu_j_hidden": "Tikiti {n} suna cikin ƙananan ƙungiyoyi kuma ba a nuna su daban.",
   "ppl_qa_star_hint": "Danna * don faɗin tambayar misali.",
-  "emk_em_motion_driver_phone": "Manhajar direba"
+  "emk_em_motion_driver_phone": "Manhajar direba",
+  "emk_em_motion_dispatch_desk": "Teburin tura aiki"
  }
 }

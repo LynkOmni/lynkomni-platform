@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "ba2d7d992926bebda38daf7faffc008c87ff0aa67f297c3f035166b11d08cc45",
  "texts": {
   "account_menu": "Račun",
   "action_add": "Dodaj prvi",
@@ -1466,6 +1466,7 @@
   "ppl_qu_j_left_from": "Otišlo je {n} ljudi dok su čekali na {section}",
   "ppl_qu_j_hidden": "Listića u manjim skupinama koji se ne prikazuju zasebno: {n}.",
   "ppl_qa_star_hint": "Pritisnite * da izgovorite primjer pitanja.",
-  "emk_em_motion_driver_phone": "Aplikacija za vozače"
+  "emk_em_motion_driver_phone": "Aplikacija za vozače",
+  "emk_em_motion_dispatch_desk": "Dispečerski pult"
  }
 }
