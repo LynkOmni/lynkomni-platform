@@ -39,7 +39,7 @@ export function explainRead(root: ParentNode): ExLine[] {
 }
 /** The panel. Each line is dsh:show:<place in the list>. */
 export function explainHtml(lines: readonly ExLine[], t: (k: string, v?: Record<string, string | number>) => string, esc: (s: string) => string): string {
-  const part = (kind: ExRaw["kind"], key: string): string => { const rows = lines.filter((l) => l.kind === kind); return rows.length === 0 ? "" : `<h3>${esc(t(key))}</h3><ul class="articles" data-order="fixed" data-why="screen">${rows.map((l) => `<li><a href="#show" data-act="dsh:show:${l.at}"><span>${esc(l.label)}${l.more ? ` <small>${esc(t("ex_more", { n: l.more }))}</small>` : ""}${l.off ? ` <small>${esc(t("ex_off", { why: l.off }))}</small>` : ""}</span></a></li>`).join("")}</ul>`; };
+  const part = (kind: ExRaw["kind"], key: string): string => { const rows = lines.filter((l) => l.kind === kind); return rows.length === 0 ? "" : `<h3>${esc(t(key))}</h3><ul class="articles" data-order="fixed" data-why="own_order">${rows.map((l) => `<li><a href="#show" data-act="dsh:show:${l.at}"><span>${esc(l.label)}${l.more ? ` <small>${esc(t("ex_more", { n: l.more }))}</small>` : ""}${l.off ? ` <small>${esc(t("ex_off", { why: l.off }))}</small>` : ""}</span></a></li>`).join("")}</ul>`; };
   return `<aside class="help-panel" role="dialog" aria-label="${esc(t("ex_title"))}"><h2>${esc(t("ex_title"))}</h2><p>${esc(t(lines.length ? "ex_tap" : "ex_none"))}</p>${part("press", "ex_press")}${part("fill", "ex_fill")}</aside>`;
 }
 /** Show me how: the real one comes into view, is outlined for a moment and takes the focus; it is never pressed. */

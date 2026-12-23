@@ -301,6 +301,21 @@
     "*"
    ],
    "status": "in_use"
+  },
+  {
+   "id": "easy_reading",
+   "place": "local_storage",
+   "key": "lynkomni.reading.v1",
+   "kind": "your_choice",
+   "owner": "ts/src/readaloud.ts",
+   "keep": "until_cleared",
+   "max_bytes": 16,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
+    "*"
+   ],
+   "status": "in_use"
   }
  ],
  "keeps": {

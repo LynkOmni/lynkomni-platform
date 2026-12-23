@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
+ "source_sha256": "85c4cf6eac1c27ee1be977bb586a5a0183da4a0370c40bf81ac4da9435df6cdb",
  "texts": {
   "account_menu": "खाता",
   "action_add": "पहला जोड़ें",
@@ -1477,6 +1477,7 @@
   "ex_fill": "आप भर या चुन सकते हैं",
   "ex_more": "और {n} अन्य",
   "ex_off": "अभी उपलब्ध नहीं: {why}",
-  "ex_none": "इस स्क्रीन पर दबाने के लिए कुछ नहीं है।"
+  "ex_none": "इस स्क्रीन पर दबाने के लिए कुछ नहीं है।",
+  "ra_easy": "सरल पठन"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
+ "source_sha256": "85c4cf6eac1c27ee1be977bb586a5a0183da4a0370c40bf81ac4da9435df6cdb",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Den ersten Eintrag hinzufügen",
@@ -1477,6 +1477,7 @@
   "ex_fill": "Sie können ausfüllen oder auswählen",
   "ex_more": "und {n} weitere",
   "ex_off": "Jetzt nicht verfügbar: {why}",
-  "ex_none": "Auf diesem Bildschirm gibt es nichts zu drücken."
+  "ex_none": "Auf diesem Bildschirm gibt es nichts zu drücken.",
+  "ra_easy": "Einfaches Lesen"
  }
 }

@@ -16,7 +16,7 @@ import type { SfLook, SfState } from "../../../ts/src/safetyview.js";
 import { wireNotices } from "../../../ts/src/errorbox.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import { watchNames } from "../../../ts/src/names.js";
-import { ReadAloud } from "../../../ts/src/readaloud.js";
+import { easyAct, ReadAloud } from "../../../ts/src/readaloud.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
@@ -89,6 +89,7 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? "";
   panel(); stage("visitor");
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (!b || b.hasAttribute("disabled")) return; const a = b.dataset["act"] ?? "";
+    if (easyAct(a)) { draw(); return; }
     if (a.startsWith("ra:")) V.aloud!.press(a.slice(3), safetyArticleText(t, a.slice(3)), W.htmlLang()); else if (safetyAct(H, V, a)) draw(); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
   const kept = (e: Event): void => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (k.startsWith("sfr:") && safetyInput(V, k, i.value, i.checked)) draw(); };

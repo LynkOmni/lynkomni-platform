@@ -20,7 +20,7 @@ from datetime import datetime
 from contract.tools.validate_contract import uuid4
 from core import attendance as R, regions
 from people import common
-from people.common import EPOCH_DAY  # noqa: F401  (day numbers are counted from here)
+from people.common import EPOCH_DAY, NO_ZONE  # noqa: F401  (day numbers are counted from here)
 from services import billing
 
 DAY = 86400
@@ -377,7 +377,7 @@ class Attendance:
         n = _now(now); since = n - WARN_WINDOW_DAYS * DAY; found = []
         rows = s.db.execute("select record_id, member, device, in_at, means, backup, flags from at_records where merchant=? and in_at>=? order by in_at", (merchant, since)).fetchall()
         by_member, pairs, zones = {}, {}, {r[0]: r[1] for r in s.db.execute("select m.member_id, p.tz from at_members m join at_places p on p.place_id=m.place where m.merchant=?", (merchant,))}
-        local = lambda member, at: s._local(zones.get(member) or "UTC", at)
+        local = lambda member, at: s._local(zones.get(member) or NO_ZONE, at)
         for i, (rec, member, device, in_at, means, backup, flags) in enumerate(rows):
             by_member.setdefault(member, []).append((rec, in_at, means, backup, json.loads(flags)))
             if i and rows[i - 1][2] == device and rows[i - 1][1] != member and in_at - rows[i - 1][3] <= PAIR_SECONDS:

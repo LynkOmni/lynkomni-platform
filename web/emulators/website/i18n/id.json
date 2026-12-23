@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "47aed652524a969700ddc815e1d1d3e221388ddc469c84dee4db5b05ddd2743b",
+ "source_sha256": "31cc6ada22d5ee657e19a17f8464d2bafbba081f309c770caec7b3d2fa8678e7",
  "texts": {
   "seo_desc_www-about": "LynkOmni membantu Anda mengelola bisnis, uang, dan hidup Anda dari satu aplikasi, daring maupun luring. Dibuat oleh CruxOmni Group.",
   "seo_desc_www-ads": "Di sini iklan sesuai dengan topik layar, tidak pernah dengan orang yang melihatnya.",
@@ -459,6 +459,7 @@
   "ws_val6": "Kesempurnaan adalah standar.",
   "ws_val6_text": "Kami menjaga setiap detail setara perusahaan terbaik dunia. Kami memperbaiki yang salah sebelum ada yang meminta, dan kami tidak pernah merilis sesuatu yang tidak akan kami banggakan.",
   "ws_year": "{price} per tahun",
-  "ws_yearly": "Tahunan"
+  "ws_yearly": "Tahunan",
+  "ws_ck_easy_reading": "Apakah bantuan ditampilkan satu kalimat setiap kali"
  }
 }

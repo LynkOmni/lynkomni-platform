@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
+ "source_sha256": "85c4cf6eac1c27ee1be977bb586a5a0183da4a0370c40bf81ac4da9435df6cdb",
  "texts": {
   "account_menu": "계정",
   "action_add": "첫 항목 추가",
@@ -1477,6 +1477,7 @@
   "ex_fill": "입력하거나 고를 수 있는 것",
   "ex_more": "외 {n}개",
   "ex_off": "지금은 쓸 수 없음: {why}",
-  "ex_none": "이 화면에는 누를 것이 없습니다."
+  "ex_none": "이 화면에는 누를 것이 없습니다.",
+  "ra_easy": "쉬운 읽기"
  }
 }

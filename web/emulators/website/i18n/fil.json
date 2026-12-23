@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "47aed652524a969700ddc815e1d1d3e221388ddc469c84dee4db5b05ddd2743b",
+ "source_sha256": "31cc6ada22d5ee657e19a17f8464d2bafbba081f309c770caec7b3d2fa8678e7",
  "texts": {
   "seo_desc_www-about": "Tinutulungan ka ng LynkOmni na patakbuhin ang iyong negosyo, pera at buhay, lahat sa iisang app, online man o offline. Gawa ng CruxOmni Group.",
   "seo_desc_www-ads": "Dito, tumutugma ang mga ad sa paksa ng screen, hindi kailanman sa taong tumitingin.",
@@ -459,6 +459,7 @@
   "ws_val6": "Ang kahusayan ang pamantayan.",
   "ws_val6_text": "Itinataas namin ang bawat detalye sa antas ng pinakamahuhusay na kompanya sa mundo. Inaayos namin ang mali bago pa may humiling, at hindi kami naglalabas ng anumang hindi namin ipagmamalaki.",
   "ws_year": "{price} bawat taon",
-  "ws_yearly": "Taunan"
+  "ws_yearly": "Taunan",
+  "ws_ck_easy_reading": "Kung isang pangungusap sa bawat pagkakataon ang ipinapakita ng tulong"
  }
 }

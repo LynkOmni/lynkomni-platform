@@ -7,9 +7,12 @@ from core import regions
 EPOCH_DAY = date(1970, 1, 1).toordinal()
 
 
+NO_ZONE = "UTC"      # the plain clock for a record whose place or country pack names no time zone
+
+
 def zone_of(country, tz=None):
     """The time zone of a place: its own, or its country pack's. One nobody knows stops here."""
-    zone = tz or regions.country(country).get("tz") or "UTC"
+    zone = tz or regions.country(country).get("tz") or NO_ZONE
     ZoneInfo(zone)
     return zone
 

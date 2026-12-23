@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
+ "source_sha256": "85c4cf6eac1c27ee1be977bb586a5a0183da4a0370c40bf81ac4da9435df6cdb",
  "texts": {
   "account_menu": "অ্যাকাউন্ট",
   "action_add": "প্রথমটি যোগ করুন",
@@ -1477,6 +1477,7 @@
   "ex_fill": "আপনি পূরণ করতে বা বেছে নিতে পারেন",
   "ex_more": "এবং আরও {n}টি",
   "ex_off": "এখন পাওয়া যাচ্ছে না: {why}",
-  "ex_none": "এই স্ক্রিনে চাপার মতো কিছু নেই।"
+  "ex_none": "এই স্ক্রিনে চাপার মতো কিছু নেই।",
+  "ra_easy": "সহজ পাঠ"
  }
 }

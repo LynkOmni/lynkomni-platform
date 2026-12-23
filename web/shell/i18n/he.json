@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
+ "source_sha256": "85c4cf6eac1c27ee1be977bb586a5a0183da4a0370c40bf81ac4da9435df6cdb",
  "texts": {
   "account_menu": "חשבון",
   "action_add": "הוסיפו את הראשון",
@@ -1477,6 +1477,7 @@
   "ex_fill": "אפשר למלא או לבחור",
   "ex_more": "ועוד {n}",
   "ex_off": "לא זמין עכשיו: {why}",
-  "ex_none": "אין על מה ללחוץ במסך הזה."
+  "ex_none": "אין על מה ללחוץ במסך הזה.",
+  "ra_easy": "קריאה פשוטה"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "47aed652524a969700ddc815e1d1d3e221388ddc469c84dee4db5b05ddd2743b",
+ "source_sha256": "31cc6ada22d5ee657e19a17f8464d2bafbba081f309c770caec7b3d2fa8678e7",
  "texts": {
   "seo_desc_www-about": "E fesoasoani LynkOmni iā te oe e pulea lau pisinisi, au tupe ma lou olaga, mai le polokalame e tasi, i luga o le initaneti pe leai. Na faia e CruxOmni Group.",
   "seo_desc_www-ads": "O iinei, e fetaui faʻasalalauga ma le mataupu o le lau, e lē o le tagata o loʻo matamata.",
@@ -459,6 +459,7 @@
   "ws_val6": "O le atoatoa o le tulaga faatonu.",
   "ws_val6_text": "Matou te taofia auiliiliga uma i le tulaga o kamupani sili ona lelei i le lalolagi. Matou te toe faasaʻo mea sese aʻo leʻi fesiligia e se tasi, ma matou te lē tuuina atu lava se mea matou te lē mitamita e faaali.",
   "ws_year": "{price} i le tausaga",
-  "ws_yearly": "Tausaga taʻitasi"
+  "ws_yearly": "Tausaga taʻitasi",
+  "ws_ck_easy_reading": "Pe faʻaali mai le fesoasoani i le fuaiupu e tasi i le taimi"
  }
 }

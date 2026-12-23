@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
+ "source_sha256": "85c4cf6eac1c27ee1be977bb586a5a0183da4a0370c40bf81ac4da9435df6cdb",
  "texts": {
   "account_menu": "Account",
   "action_add": "Add the first one",
@@ -1477,6 +1477,7 @@
   "ex_fill": "You can fill in or choose",
   "ex_more": "and {n} more",
   "ex_off": "Not available now: {why}",
-  "ex_none": "There is nothing to press on this screen."
+  "ex_none": "There is nothing to press on this screen.",
+  "ra_easy": "Simple reading"
  }
 }

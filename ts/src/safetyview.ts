@@ -8,7 +8,7 @@ import type { LiveSafety, SaReason, SaTarget, SaThing } from "./safetylive.js";
 import { sortedOptions } from "./menuorder.js";
 import { noticeHtml } from "./errorbox.js";
 import { HELP_RULES } from "./help.generated.js";
-import { readAloudHtml, readAloudNote } from "./readaloud.js";
+import { easyButtonHtml, easyHtml, easyReading, readAloudHtml, readAloudNote } from "./readaloud.js";
 import type { ReadAloud } from "./readaloud.js";
 
 export interface SfLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; lang: string; when: (at: number) => string;
@@ -80,7 +80,7 @@ export function safetyArticleText(t: SfLook["t"], id: string): string { const a 
 function sfStay(L: SfLook, st: SfState): string {
   const list = sortedOptions(sfArticles.map((a) => ({ value: a.id as string, label: L.t(`hp_a_${a.id}_t`) })), L.lang).rest;
   return `<section class="sfr-sec"><h2>${L.esc(L.t("sfr_stay"))}</h2><ul class="sfr-list">${list.map((o) => { const open = st.helpOpen === o.value, body = open ? safetyArticleText(L.t, o.value).split("\n").slice(1) : [];
-    return `<li class="sfr-help"><button type="button" class="sfr-q" data-act="sfr:help:${L.esc(o.value)}" aria-expanded="${open}">${L.esc(o.label)}</button>${open ? `<div class="sfr-art">${body.map((x, i) => `<p>${i === 0 ? `<strong>${L.esc(x)}</strong>` : L.esc(x)}</p>`).join("")}${st.aloud ? `<div class="sfr-btns">${readAloudHtml(L.t, L.esc, st.aloud, o.value)}</div>${readAloudNote(L.t, st.aloud, o.value)}` : ""}</div>` : ""}</li>`; }).join("")}</ul></section>`;
+    return `<li class="sfr-help"><button type="button" class="sfr-q" data-act="sfr:help:${L.esc(o.value)}" aria-expanded="${open}">${L.esc(o.label)}</button>${open ? `<div class="sfr-art">${st.aloud && easyReading() ? easyHtml(L.t, L.esc, body) : body.map((x, i) => `<p>${i === 0 ? `<strong>${L.esc(x)}</strong>` : L.esc(x)}</p>`).join("")}${st.aloud ? `<div class="sfr-btns">${readAloudHtml(L.t, L.esc, st.aloud, o.value)}${easyButtonHtml(L.t, L.esc)}</div>${readAloudNote(L.t, st.aloud, o.value)}` : ""}</div>` : ""}</li>`; }).join("")}</ul></section>`;
 }
 /** The whole safety page: for anyone, signed in or not. */
 export function safetyPageHtml(H: LiveSafety, L: SfLook, st: SfState): string {

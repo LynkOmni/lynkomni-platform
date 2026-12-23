@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
+ "source_sha256": "85c4cf6eac1c27ee1be977bb586a5a0183da4a0370c40bf81ac4da9435df6cdb",
  "texts": {
   "account_menu": "Asusu",
   "action_add": "Ƙara na farko",
@@ -1477,6 +1477,7 @@
   "ex_fill": "Za ka iya cikawa ko zaɓa",
   "ex_more": "da ƙarin {n}",
   "ex_off": "Babu shi yanzu: {why}",
-  "ex_none": "Babu abin dannawa a wannan allon."
+  "ex_none": "Babu abin dannawa a wannan allon.",
+  "ra_easy": "Karatu mai sauƙi"
  }
 }

@@ -19,7 +19,7 @@ import type { HpLook, HpState } from "../../../ts/src/helpview.js";
 import { wireNotices } from "../../../ts/src/errorbox.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import { watchNames } from "../../../ts/src/names.js";
-import { ReadAloud } from "../../../ts/src/readaloud.js";
+import { easyAct, ReadAloud } from "../../../ts/src/readaloud.js";
 import { LiveWrongs } from "../../../ts/src/wronglive.js";
 import type { WrAnswer } from "../../../ts/src/wronglive.js";
 import { newWrAsk, wrongAskAct, wrongAskHtml, wrongSend } from "../../../ts/src/wrongview.js";
@@ -85,6 +85,7 @@ function draw(): void {
   pageWaiting(WAIT, S, el, t, draw);                                               // PLACEHOLDER UPDATE 83
 }
 function act(a: string): void {
+  if (easyAct(a)) { draw(); return; }
   if (a.startsWith("ra:")) { const id = a.slice(3), r = sample().read(id, V.reader, TODAY); if (r) V.aloud!.press(id, [r.title, r.summary, ...r.body].join("\n"), W.htmlLang()); return; }
   if (a.startsWith("aw:")) { if (wrongAskAct(WR, ASK, V.reader.account, shown(), V.asked, S.online, NOW(), a)) draw(); return; }
   if (!a.startsWith("hp:")) return;

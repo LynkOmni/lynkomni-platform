@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
+ "source_sha256": "85c4cf6eac1c27ee1be977bb586a5a0183da4a0370c40bf81ac4da9435df6cdb",
  "texts": {
   "account_menu": "Account",
   "action_add": "Idagdag ang una",
@@ -1477,6 +1477,7 @@
   "ex_fill": "Maaari mong punan o piliin",
   "ex_more": "at {n} pa",
   "ex_off": "Hindi available ngayon: {why}",
-  "ex_none": "Walang mapipindot sa screen na ito."
+  "ex_none": "Walang mapipindot sa screen na ito.",
+  "ra_easy": "Simpleng pagbasa"
  }
 }

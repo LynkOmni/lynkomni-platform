@@ -30516,6 +30516,118 @@
     "q": "How do I reach a person?",
     "a": "Open a question here and choose Still stuck. What you asked and what you read go with you. Support staff see your data only with your consent, for a limited time. They will never ask for your password, PIN or codes.",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-meet_buyer",
+    "topic": "how_to",
+    "q": "How do I meet a buyer or seller safely?",
+    "a": "Meet in a busy public place in daylight, and check the item before you pay. Tell someone where you are going. Pay in person or through LynkOmni, and never send money in advance to a stranger. If anything feels wrong, leave and report it.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-fake_job",
+    "topic": "how_to",
+    "q": "How do I spot a fake job?",
+    "a": "A real employer never asks you to pay to get a job. Never send money, a PIN or a code for an interview, training or a uniform. Check the company's own website before you share your documents. If anyone asks for a fee, report the advert.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-rent_home",
+    "topic": "how_to",
+    "q": "How do I rent a home safely?",
+    "a": "See the home and check who owns it before you pay anything. Be careful if the price is far too low, the owner cannot meet you or you are told to hurry. Sign an agreement, and keep the receipt for every payment.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-safer_betting",
+    "topic": "how_to",
+    "q": "How do I keep betting under control?",
+    "a": "Decide how much money and time you can afford to lose before you start, and stop when you reach it. Betting is not a way to earn money or pay a debt. Never bet to win back what you lost. Betting is for adults only. Ask the betting shop to set a limit or to stop you betting for a while.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-where_money",
+    "topic": "how_to",
+    "q": "Where is my money?",
+    "a": "Open Track. It shows the step your payment or exchange has reached. Each step shows only when the licensed partner confirms it. If you paid and nothing was delivered, a refund is due to you.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-move_in",
+    "topic": "how_to",
+    "q": "Can I bring my records from another system?",
+    "a": "Yes. Send a file, and a report shows what to fix before anything is saved. Nothing is added while the report shows an error. You can also download everything you keep in LynkOmni.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-vote_secret",
+    "topic": "how_to",
+    "q": "Can anyone see how I voted?",
+    "a": "No. Your choice is locked on your own device before it is sent. A tracking code lets you check that your ballot arrived. It never shows what you chose.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-human_review",
+    "topic": "how_to",
+    "q": "Can a person look again at a decision about me?",
+    "a": "Yes. Someone who took no part in the decision answers you. You see the rule, the facts and the reason. LynkAssist never decides about a person.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-ads_why",
+    "topic": "how_to",
+    "q": "Why do I see adverts?",
+    "a": "Adverts help pay for the free plan. Paid plans have none. An advert matches the page you are on, not who you are. Each one is labelled, says why you see it and can be reported.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-location_private",
+    "topic": "how_to",
+    "q": "Who can see where I am?",
+    "a": "Only the people you share with, for the time you choose. Sharing always shows while it is on, stops in one tap and ends by itself. Someone following a delivery sees how far along it is, never where the rider is.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-free_space",
+    "topic": "how_to",
+    "q": "How do I free space on my phone?",
+    "a": "Open Storage in the app and remove the services you do not use. A service downloads again when you open it. Records waiting to be sent and your drafts are never removed.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-fake_email",
+    "topic": "how_to",
+    "q": "Is this email really from LynkOmni?",
+    "a": "LynkOmni never asks for your password, PIN or codes in a message. If you set a safety word, real emails show it. If something looks wrong, do not open the links, and report it on the safety page.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-assist_how",
+    "topic": "how_to",
+    "q": "How does LynkAssist work?",
+    "a": "It answers from LynkOmni's own help and your own records, and says how sure it is. It asks you before any important change and never decides about a person. If an answer is wrong, choose That is wrong and a person checks it.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-check_failed",
+    "topic": "how_to",
+    "q": "A check about me did not pass. What can I do?",
+    "a": "You see what did not pass, why, and how to fix it. Please check means that a person still has to look, and is never an accusation. If you think the result is wrong, ask support to look again.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-bet_paid",
+    "topic": "how_to",
+    "q": "When is a winning bet paid?",
+    "a": "When the betting company confirms the ticket. The shop then pays you once. Keep the original ticket, because a copy is never paid. The shop needs internet to pay.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-identity_stolen",
+    "topic": "how_to",
+    "q": "Someone is using my name or my ID. What do I do?",
+    "a": "Report it on the safety page. If someone got into your account, lock it. Lock everything signs out all your devices. Tell your bank and the local police too.",
+    "source": "catalog/help.v1.json"
    }
   ],
   "ar": [
@@ -31700,6 +31812,118 @@
     "topic": "how_to",
     "q": "كيف أصل إلى شخص؟",
     "a": "افتح سؤالًا هنا واختر ما زلت أحتاج إلى مساعدة. ما سألت عنه وما قرأته ينتقلان معك. يرى موظفو الدعم بياناتك فقط بموافقتك ولوقت محدود. لن يطلبوا أبدًا كلمة مرورك أو PIN أو رموزك.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-meet_buyer",
+    "topic": "how_to",
+    "q": "كيف ألتقي بمشترٍ أو بائع بأمان؟",
+    "a": "التقوا في مكان عام مزدحم في وضح النهار، وافحصوا السلعة قبل الدفع. أخبروا أحدًا بالمكان الذي تذهبون إليه. ادفعوا وجهًا لوجه أو عبر LynkOmni، ولا ترسلوا مالًا مقدمًا إلى شخص لا تعرفونه. وإذا شعرتم بأن شيئًا ما ليس على ما يرام فغادروا وأبلغوا عنه.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-fake_job",
+    "topic": "how_to",
+    "q": "كيف أكتشف الوظيفة الوهمية؟",
+    "a": "صاحب العمل الحقيقي لا يطلب منكم أبدًا أن تدفعوا للحصول على وظيفة. لا ترسلوا أبدًا مالًا أو رقم PIN أو رمزًا مقابل مقابلة أو تدريب أو زي عمل. تحققوا من موقع الشركة نفسها قبل مشاركة وثائقكم. وإذا طلب أحد رسومًا فأبلغوا عن الإعلان.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-rent_home",
+    "topic": "how_to",
+    "q": "كيف أستأجر منزلًا بأمان؟",
+    "a": "عاينوا المنزل وتحققوا من مالكه قبل دفع أي شيء. احذروا إذا كان السعر منخفضًا جدًا، أو تعذّر على المالك مقابلتكم، أو طُلب منكم الاستعجال. وقّعوا عقدًا واحتفظوا بإيصال كل دفعة.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-safer_betting",
+    "topic": "how_to",
+    "q": "كيف أُبقي المراهنة تحت السيطرة؟",
+    "a": "قرروا قبل البدء مقدار المال والوقت الذي يمكنكم تحمّل خسارته، وتوقفوا عند بلوغه. المراهنة ليست وسيلة لكسب المال أو سداد دين. لا تراهنوا أبدًا لاسترداد ما خسرتموه. المراهنة للبالغين فقط. اطلبوا من محل المراهنات أن يضع لكم حدًا أو يوقفكم عن المراهنة مدة من الزمن.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-where_money",
+    "topic": "how_to",
+    "q": "أين أموالي؟",
+    "a": "افتحوا التتبع. يعرض الخطوة التي وصل إليها الدفع أو الصرف. تظهر كل خطوة فقط عندما يؤكدها الشريك المرخّص. وإذا دفعتم ولم يصلكم شيء فمن حقكم استرداد المبلغ.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-move_in",
+    "topic": "how_to",
+    "q": "هل يمكنني نقل سجلاتي من نظام آخر؟",
+    "a": "نعم. أرسلوا ملفًا، وسيعرض تقرير ما يجب إصلاحه قبل حفظ أي شيء. لا يُضاف شيء ما دام التقرير يعرض خطأ. ويمكنكم أيضًا تنزيل كل ما تحفظونه في LynkOmni.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-vote_secret",
+    "topic": "how_to",
+    "q": "هل يمكن لأحد أن يرى كيف صوّتُّ؟",
+    "a": "لا. يُقفل اختياركم على جهازكم قبل إرساله. يتيح لكم رمز التتبع التأكد من وصول ورقة اقتراعكم. ولا يعرض أبدًا ما اخترتموه.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-human_review",
+    "topic": "how_to",
+    "q": "هل يمكن لشخص أن يعيد النظر في قرار يخصني؟",
+    "a": "نعم. يجيبكم شخص لم يشارك في القرار. ترون القاعدة والوقائع والسبب. ولا يتخذ LynkAssist أبدًا قرارًا بشأن شخص.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-ads_why",
+    "topic": "how_to",
+    "q": "لماذا أرى إعلانات؟",
+    "a": "تساعد الإعلانات في تمويل الباقة المجانية. ولا توجد إعلانات في الباقات المدفوعة. يتوافق الإعلان مع الصفحة التي تتصفحونها لا مع هويتكم. وكل إعلان معلَّم ويوضح سبب ظهوره ويمكن الإبلاغ عنه.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-location_private",
+    "topic": "how_to",
+    "q": "من يمكنه رؤية مكاني؟",
+    "a": "فقط الأشخاص الذين تشاركونهم، وللمدة التي تختارونها. تظهر المشاركة دائمًا وهي قيد التشغيل، وتتوقف بنقرة واحدة، وتنتهي تلقائيًا. ومن يتابع توصيلًا يرى مقدار ما قُطع من الطريق، ولا يرى أبدًا مكان المندوب.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-free_space",
+    "topic": "how_to",
+    "q": "كيف أوفّر مساحة على هاتفي؟",
+    "a": "افتحوا التخزين في التطبيق وأزيلوا الخدمات التي لا تستخدمونها. تُنزَّل الخدمة مجددًا عند فتحها. ولا تُزال أبدًا السجلات التي تنتظر الإرسال ولا مسوداتكم.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-fake_email",
+    "topic": "how_to",
+    "q": "هل هذا البريد من LynkOmni حقًا؟",
+    "a": "لا يطلب LynkOmni أبدًا كلمة المرور أو رقم PIN أو الرموز في رسالة. إذا حددتم كلمة أمان فستظهر في الرسائل الحقيقية. وإذا بدا شيء غير صحيح فلا تفتحوا الروابط، وأبلغوا عنه في صفحة الأمان.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-assist_how",
+    "topic": "how_to",
+    "q": "كيف يعمل LynkAssist؟",
+    "a": "يجيب من مساعدة LynkOmni نفسها ومن سجلاتكم، ويقول مدى تأكده. يسألكم قبل أي تغيير مهم ولا يتخذ أبدًا قرارًا بشأن شخص. وإذا كانت إجابة خاطئة فاختاروا «هذا خطأ» وسيراجعها شخص.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-check_failed",
+    "topic": "how_to",
+    "q": "لم ينجح تحقق يخصني. ماذا أفعل؟",
+    "a": "ترون ما الذي لم ينجح ولماذا وكيف يمكن إصلاحه. تعني «يُرجى التحقق» أن شخصًا ما زال عليه أن ينظر، وليست اتهامًا أبدًا. وإذا رأيتم أن النتيجة خاطئة فاطلبوا من الدعم النظر مجددًا.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-bet_paid",
+    "topic": "how_to",
+    "q": "متى يُدفع الرهان الفائز؟",
+    "a": "عندما تؤكد شركة المراهنات التذكرة. ثم يدفع لكم المتجر مرة واحدة. احتفظوا بالتذكرة الأصلية، فالنسخة لا تُدفع أبدًا. ويحتاج المتجر إلى الإنترنت كي يدفع.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-identity_stolen",
+    "topic": "how_to",
+    "q": "شخص يستخدم اسمي أو هويتي. ماذا أفعل؟",
+    "a": "أبلغوا عن ذلك في صفحة الأمان. وإذا دخل أحد إلى حسابكم فاقفلوه. يسجّل «قفل كل شيء» الخروج من جميع أجهزتكم. وأخبروا أيضًا مصرفكم والشرطة المحلية.",
     "source": "catalog/help.v1.json"
    }
   ],
@@ -32886,6 +33110,118 @@
     "q": "担当者に連絡するには？",
     "a": "ここで質問を開き、まだ解決しないを選んでください。質問した内容と読んだ記事が一緒に引き継がれます。 サポート担当者は、あなたの同意がある場合に限り、限られた時間だけデータを見ることができます。パスワード、PIN、コードを尋ねることはありません。",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-meet_buyer",
+    "topic": "how_to",
+    "q": "買い手や売り手と安全に会うには?",
+    "a": "昼間に人の多い公共の場所で会い、支払う前に品物を確認してください。 行き先を誰かに伝えましょう。支払いは対面か LynkOmni で行い、知らない人に前もってお金を送らないでください。おかしいと感じたら、その場を離れて報告してください。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-fake_job",
+    "topic": "how_to",
+    "q": "偽の求人を見分けるには?",
+    "a": "本物の雇用主が、仕事を与えるためにお金を求めることは決してありません。 面接、研修、制服のためにお金、PIN、コードを決して送らないでください。書類を渡す前に、会社自身のウェブサイトを確認してください。手数料を求められたら、その広告を報告してください。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-rent_home",
+    "topic": "how_to",
+    "q": "安全に家を借りるには?",
+    "a": "何かを支払う前に家を見て、所有者が誰かを確認してください。 家賃が安すぎる、所有者に会えない、急がされるときは注意してください。契約書に署名し、支払いごとの領収書を保管してください。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-safer_betting",
+    "topic": "how_to",
+    "q": "賭けをほどほどに保つには?",
+    "a": "始める前に、失ってもよい金額と時間を決め、そこに達したらやめてください。 賭けはお金を稼いだり借金を返したりする方法ではありません。負けを取り戻すために賭けないでください。賭けは成人だけのものです。店舗に、上限の設定や一定期間の利用停止を頼んでください。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-where_money",
+    "topic": "how_to",
+    "q": "私のお金はどこにありますか?",
+    "a": "「追跡」を開いてください。支払いや両替がどの段階まで進んだかがわかります。 各段階は、認可を受けたパートナーが確認したときだけ表示されます。支払ったのに何も届いていない場合は、返金を受けられます。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-move_in",
+    "topic": "how_to",
+    "q": "別のシステムから記録を移せますか?",
+    "a": "はい。ファイルを送ると、保存する前に直すべき点がレポートに表示されます。 レポートに誤りがある間は何も追加されません。LynkOmni に保管しているものはすべてダウンロードもできます。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-vote_secret",
+    "topic": "how_to",
+    "q": "自分の投票内容を誰かに見られますか?",
+    "a": "いいえ。選んだ内容は、送信前にご自身の端末でロックされます。 追跡コードで、投票が届いたことを確認できます。何を選んだかが表示されることはありません。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-human_review",
+    "topic": "how_to",
+    "q": "自分に関する決定を人に見直してもらえますか?",
+    "a": "はい。その決定に関わっていない人がお答えします。 規則、事実、理由を確認できます。LynkAssist が人について決定することはありません。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-ads_why",
+    "topic": "how_to",
+    "q": "なぜ広告が表示されるのですか?",
+    "a": "広告は無料プランの費用を支えています。有料プランには広告がありません。 広告は開いているページに合わせたもので、あなたが誰かによるものではありません。どの広告にも表示があり、理由がわかり、報告もできます。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-location_private",
+    "topic": "how_to",
+    "q": "私の居場所は誰に見えますか?",
+    "a": "あなたが共有した人だけに、あなたが選んだ時間だけ見えます。 共有中は常に表示され、1回のタップで止まり、自動的に終わります。配達を追っている人には進み具合が見えますが、配達員の居場所は見えません。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-free_space",
+    "topic": "how_to",
+    "q": "スマートフォンの空き容量を増やすには?",
+    "a": "アプリの「ストレージ」を開き、使わないサービスを削除してください。 サービスは開くと再びダウンロードされます。送信待ちの記録と下書きが削除されることはありません。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-fake_email",
+    "topic": "how_to",
+    "q": "このメールは本当に LynkOmni からですか?",
+    "a": "LynkOmni がメッセージでパスワード、PIN、コードを尋ねることはありません。 安全の合言葉を設定している場合、本物のメールにはそれが表示されます。おかしいと思ったらリンクを開かず、安全のページで報告してください。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-assist_how",
+    "topic": "how_to",
+    "q": "LynkAssist はどのように働きますか?",
+    "a": "LynkOmni のヘルプとあなた自身の記録から答え、どのくらい確かかを伝えます。 大事な変更の前には必ず確認し、人について決定することはありません。回答が違うときは「これは間違いです」を選ぶと、人が確認します。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-check_failed",
+    "topic": "how_to",
+    "q": "私についての確認が通りませんでした。どうすればよいですか?",
+    "a": "何が通らなかったか、その理由、直し方がわかります。 「ご確認ください」は、まだ人が見る必要があるという意味で、非難ではありません。結果が違うと思ったら、サポートに見直しを頼んでください。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-bet_paid",
+    "topic": "how_to",
+    "q": "当たった賭けはいつ支払われますか?",
+    "a": "賭けの会社が券を確認したときです。その後、店が一度だけ支払います。 コピーには支払われないので、元の券を保管してください。店が支払うにはインターネットが必要です。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-identity_stolen",
+    "topic": "how_to",
+    "q": "誰かが私の名前や身分証を使っています。どうすればよいですか?",
+    "a": "安全のページで報告してください。誰かがアカウントに入った場合は、ロックしてください。 「すべてロック」で、すべての端末からサインアウトします。銀行と地元の警察にも知らせてください。",
+    "source": "catalog/help.v1.json"
    }
   ],
   "fr": [
@@ -34070,6 +34406,118 @@
     "topic": "how_to",
     "q": "Comment joindre une personne ?",
     "a": "Ouvrez une question ici et choisissez Toujours bloqué. Ce que vous avez demandé et ce que vous avez lu vous accompagnent. Le personnel d'assistance ne voit vos données qu'avec votre accord, pour une durée limitée. Il ne vous demandera jamais votre mot de passe, votre PIN ni vos codes.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-meet_buyer",
+    "topic": "how_to",
+    "q": "Comment rencontrer un acheteur ou un vendeur en sécurité ?",
+    "a": "Donnez rendez-vous de jour dans un lieu public fréquenté et vérifiez l’article avant de payer. Dites à quelqu’un où vous allez. Payez en personne ou par LynkOmni, et n’envoyez jamais d’argent à l’avance à un inconnu. Si quelque chose vous semble anormal, partez et signalez-le.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-fake_job",
+    "topic": "how_to",
+    "q": "Comment repérer une fausse offre d’emploi ?",
+    "a": "Un vrai employeur ne vous demande jamais de payer pour obtenir un emploi. N’envoyez jamais d’argent, de PIN ni de code pour un entretien, une formation ou un uniforme. Vérifiez le site de l’entreprise avant de transmettre vos documents. Si quelqu’un demande des frais, signalez l’annonce.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-rent_home",
+    "topic": "how_to",
+    "q": "Comment louer un logement en sécurité ?",
+    "a": "Visitez le logement et vérifiez à qui il appartient avant de payer quoi que ce soit. Méfiez-vous si le prix est beaucoup trop bas, si le propriétaire ne peut pas vous rencontrer ou si l’on vous presse. Signez un contrat et gardez le reçu de chaque paiement.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-safer_betting",
+    "topic": "how_to",
+    "q": "Comment garder le contrôle de mes paris ?",
+    "a": "Décidez avant de commencer combien d’argent et de temps vous pouvez perdre, et arrêtez-vous à cette limite. Parier n’est pas un moyen de gagner sa vie ou de rembourser une dette. Ne pariez jamais pour récupérer ce que vous avez perdu. Les paris sont réservés aux adultes. Demandez au point de paris de vous fixer une limite ou de vous empêcher de parier pendant un temps.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-where_money",
+    "topic": "how_to",
+    "q": "Où est mon argent ?",
+    "a": "Ouvrez le suivi. Il montre l’étape atteinte par votre paiement ou votre échange. Chaque étape s’affiche seulement quand le partenaire agréé la confirme. Si vous avez payé et que rien n’a été livré, un remboursement vous est dû.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-move_in",
+    "topic": "how_to",
+    "q": "Puis-je importer mes données d’un autre système ?",
+    "a": "Oui. Envoyez un fichier, et un rapport montre ce qu’il faut corriger avant tout enregistrement. Rien n’est ajouté tant que le rapport affiche une erreur. Vous pouvez aussi télécharger tout ce que vous gardez dans LynkOmni.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-vote_secret",
+    "topic": "how_to",
+    "q": "Quelqu’un peut-il voir mon vote ?",
+    "a": "Non. Votre choix est verrouillé sur votre propre appareil avant l’envoi. Un code de suivi vous permet de vérifier que votre bulletin est arrivé. Il ne montre jamais ce que vous avez choisi.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-human_review",
+    "topic": "how_to",
+    "q": "Une personne peut-elle revoir une décision me concernant ?",
+    "a": "Oui. Quelqu’un qui n’a pas pris part à la décision vous répond. Vous voyez la règle, les faits et la raison. LynkAssist ne décide jamais au sujet d’une personne.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-ads_why",
+    "topic": "how_to",
+    "q": "Pourquoi est-ce que je vois des publicités ?",
+    "a": "Les publicités aident à financer la formule gratuite. Les formules payantes n’en ont pas. Une publicité correspond à la page que vous consultez, pas à qui vous êtes. Chacune porte une étiquette, dit pourquoi vous la voyez et peut être signalée.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-location_private",
+    "topic": "how_to",
+    "q": "Qui peut voir où je suis ?",
+    "a": "Seulement les personnes avec qui vous partagez, pendant la durée que vous choisissez. Le partage est toujours visible quand il est actif, s’arrête d’un geste et prend fin tout seul. Qui suit une livraison voit son avancement, jamais où se trouve le livreur.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-free_space",
+    "topic": "how_to",
+    "q": "Comment libérer de l’espace sur mon téléphone ?",
+    "a": "Ouvrez Stockage dans l’application et retirez les services que vous n’utilisez pas. Un service se télécharge à nouveau quand vous l’ouvrez. Les données en attente d’envoi et vos brouillons ne sont jamais supprimés.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-fake_email",
+    "topic": "how_to",
+    "q": "Cet e-mail vient-il vraiment de LynkOmni ?",
+    "a": "LynkOmni ne demande jamais votre mot de passe, votre PIN ou vos codes dans un message. Si vous avez choisi un mot de sécurité, les vrais e-mails l’affichent. Si quelque chose semble anormal, n’ouvrez pas les liens et signalez-le sur la page de sécurité.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-assist_how",
+    "topic": "how_to",
+    "q": "Comment fonctionne LynkAssist ?",
+    "a": "Il répond à partir de l’aide de LynkOmni et de vos propres données, et dit à quel point il est sûr. Il vous demande avant tout changement important et ne décide jamais au sujet d’une personne. Si une réponse est fausse, choisissez « C’est faux » et une personne la vérifie.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-check_failed",
+    "topic": "how_to",
+    "q": "Une vérification me concernant n’est pas passée. Que faire ?",
+    "a": "Vous voyez ce qui n’est pas passé, pourquoi, et comment le corriger. « À vérifier » veut dire qu’une personne doit encore regarder, et n’est jamais une accusation. Si le résultat vous semble faux, demandez à l’assistance de regarder à nouveau.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-bet_paid",
+    "topic": "how_to",
+    "q": "Quand un pari gagnant est-il payé ?",
+    "a": "Quand la société de paris confirme le ticket. La boutique vous paie alors une seule fois. Gardez le ticket original, car une copie n’est jamais payée. La boutique a besoin d’internet pour payer.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-identity_stolen",
+    "topic": "how_to",
+    "q": "Quelqu’un utilise mon nom ou ma pièce d’identité. Que faire ?",
+    "a": "Signalez-le sur la page de sécurité. Si quelqu’un est entré dans votre compte, verrouillez-le. « Tout verrouiller » déconnecte tous vos appareils. Prévenez aussi votre banque et la police locale.",
     "source": "catalog/help.v1.json"
    }
   ],
@@ -35256,6 +35704,118 @@
     "q": "Nitampataje mtu?",
     "a": "Fungua swali hapa na uchague Bado nahitaji msaada. Ulichouliza na ulichosoma vinaenda pamoja nawe. Wafanyakazi wa msaada huona data yako kwa idhini yako tu, kwa muda maalum. Hawatakuuliza kamwe nenosiri, PIN wala misimbo yako.",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-meet_buyer",
+    "topic": "how_to",
+    "q": "Nitakutanaje na mnunuzi au muuzaji kwa usalama?",
+    "a": "Kutaneni mchana mahali pa umma penye watu wengi, na ukague bidhaa kabla ya kulipa. Mwambie mtu unakoenda. Lipa ana kwa ana au kupitia LynkOmni, na usitume pesa mapema kwa mtu usiyemjua. Kitu kikionekana si sawa, ondoka na uripoti.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-fake_job",
+    "topic": "how_to",
+    "q": "Nitatambuaje kazi ya uongo?",
+    "a": "Mwajiri wa kweli hakuombi ulipe ili upate kazi. Usitume kamwe pesa, PIN au msimbo kwa ajili ya usaili, mafunzo au sare. Angalia tovuti ya kampuni yenyewe kabla ya kutoa hati zako. Mtu akiomba ada, ripoti tangazo hilo.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-rent_home",
+    "topic": "how_to",
+    "q": "Nitapangaje nyumba kwa usalama?",
+    "a": "Iona nyumba na uthibitishe mmiliki wake kabla ya kulipa chochote. Kuwa mwangalifu ikiwa bei ni ya chini mno, mmiliki hawezi kukutana nawe au unaharakishwa. Saini mkataba, na utunze risiti ya kila malipo.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-safer_betting",
+    "topic": "how_to",
+    "q": "Nitadhibitije kubeti?",
+    "a": "Amua kabla ya kuanza ni pesa na muda kiasi gani unaweza kupoteza, na uache ukifikia hapo. Kubeti si njia ya kupata pesa wala kulipa deni. Usibeti kamwe ili kurudisha ulichopoteza. Kubeti ni kwa watu wazima pekee. Omba duka la kubeti likuwekee kikomo au likuzuie kwa muda.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-where_money",
+    "topic": "how_to",
+    "q": "Pesa yangu iko wapi?",
+    "a": "Fungua Ufuatiliaji. Unaonyesha hatua ambayo malipo au ubadilishaji wako umefikia. Kila hatua huonekana tu mshirika mwenye leseni anapoithibitisha. Ukiwa umelipa na hakuna kilicholetwa, unastahili kurudishiwa pesa.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-move_in",
+    "topic": "how_to",
+    "q": "Naweza kuleta kumbukumbu zangu kutoka mfumo mwingine?",
+    "a": "Ndiyo. Tuma faili, na ripoti itaonyesha cha kurekebisha kabla ya kuhifadhi chochote. Hakuna kinachoongezwa wakati ripoti inaonyesha kosa. Pia unaweza kupakua kila unachohifadhi katika LynkOmni.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-vote_secret",
+    "topic": "how_to",
+    "q": "Kuna anayeweza kuona nilivyopiga kura?",
+    "a": "Hapana. Chaguo lako hufungwa kwenye kifaa chako mwenyewe kabla ya kutumwa. Msimbo wa ufuatiliaji hukuwezesha kuangalia kwamba kura yako imefika. Hauonyeshi kamwe ulichochagua.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-human_review",
+    "topic": "how_to",
+    "q": "Je, mtu anaweza kuangalia tena uamuzi kunihusu?",
+    "a": "Ndiyo. Unajibiwa na mtu ambaye hakushiriki katika uamuzi huo. Unaona kanuni, ukweli na sababu. LynkAssist haiamui kamwe kuhusu mtu.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-ads_why",
+    "topic": "how_to",
+    "q": "Kwa nini ninaona matangazo?",
+    "a": "Matangazo husaidia kulipia mpango wa bure. Mipango ya kulipia haina matangazo. Tangazo hulingana na ukurasa ulipo, si wewe ni nani. Kila moja lina lebo, linasema kwa nini unaliona na linaweza kuripotiwa.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-location_private",
+    "topic": "how_to",
+    "q": "Nani anaweza kuona nilipo?",
+    "a": "Watu unaoshiriki nao tu, kwa muda unaochagua. Kushiriki huonekana daima kukiwa kumewashwa, husimama kwa mguso mmoja na huisha kwenyewe. Anayefuatilia uwasilishaji huona umefika umbali gani, kamwe si mahali alipo msafirishaji.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-free_space",
+    "topic": "how_to",
+    "q": "Nitapataje nafasi kwenye simu yangu?",
+    "a": "Fungua Hifadhi kwenye programu na uondoe huduma usizotumia. Huduma hupakuliwa tena ukiifungua. Kumbukumbu zinazosubiri kutumwa na rasimu zako haziondolewi kamwe.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-fake_email",
+    "topic": "how_to",
+    "q": "Je, barua pepe hii imetoka LynkOmni kweli?",
+    "a": "LynkOmni haiombi kamwe nenosiri, PIN au misimbo yako kwenye ujumbe. Ukiwa umeweka neno la usalama, barua pepe za kweli hulionyesha. Kitu kikionekana si sawa, usifungue viungo, na ukiripoti kwenye ukurasa wa usalama.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-assist_how",
+    "topic": "how_to",
+    "q": "LynkAssist hufanyaje kazi?",
+    "a": "Hujibu kutokana na usaidizi wa LynkOmni na kumbukumbu zako, na husema ina uhakika kiasi gani. Hukuuliza kabla ya badiliko lolote muhimu na haiamui kamwe kuhusu mtu. Jibu likiwa na kosa, chagua \"Hiyo si sahihi\" na mtu atalikagua.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-check_failed",
+    "topic": "how_to",
+    "q": "Ukaguzi kunihusu haukupita. Nifanye nini?",
+    "a": "Unaona kisichopita, sababu, na jinsi ya kukirekebisha. \"Tafadhali kagua\" ina maana kwamba mtu bado anapaswa kuangalia, na si shutuma kamwe. Ukiona matokeo si sahihi, omba usaidizi waangalie tena.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-bet_paid",
+    "topic": "how_to",
+    "q": "Dau lililoshinda hulipwa lini?",
+    "a": "Kampuni ya kamari inapothibitisha tiketi. Kisha duka hukulipa mara moja. Tunza tiketi halisi, kwa sababu nakala hailipwi kamwe. Duka linahitaji intaneti ili kulipa.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-identity_stolen",
+    "topic": "how_to",
+    "q": "Mtu anatumia jina au kitambulisho changu. Nifanye nini?",
+    "a": "Iripoti kwenye ukurasa wa usalama. Mtu akiwa ameingia kwenye akaunti yako, ifunge. \"Funga kila kitu\" huondoa vifaa vyako vyote. Iambie pia benki yako na polisi wa eneo lako.",
+    "source": "catalog/help.v1.json"
    }
   ],
   "zh-Hans": [
@@ -36441,6 +37001,118 @@
     "q": "如何联系真人？",
     "a": "在这里打开一个问题并选择仍需帮助。您问过和读过的内容会随您一起转交。 支持人员只有在您同意后才能在限定时间内查看您的数据。他们绝不会索要您的密码、PIN 或验证码。",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-meet_buyer",
+    "topic": "how_to",
+    "q": "如何安全地与买家或卖家见面？",
+    "a": "白天在人多的公共场所见面，付款前先检查物品。 告诉别人您要去哪里。当面付款或通过 LynkOmni 付款，切勿提前给陌生人汇款。如果感觉不对劲，请离开并举报。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-fake_job",
+    "topic": "how_to",
+    "q": "如何识别虚假工作？",
+    "a": "真正的雇主绝不会要求您付钱才能得到工作。 切勿为面试、培训或制服发送钱款、PIN 或验证码。提供证件前，请查看该公司自己的网站。如果有人索要费用，请举报该广告。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-rent_home",
+    "topic": "how_to",
+    "q": "如何安全地租房？",
+    "a": "付任何钱之前，先看房并核实房主是谁。 如果价格过低、房主无法与您见面或有人催您赶快，请小心。签订合同，并保留每笔付款的收据。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-safer_betting",
+    "topic": "how_to",
+    "q": "如何控制投注？",
+    "a": "开始前先决定您能承受损失多少钱和时间，达到后就停下。 投注不是赚钱或还债的办法。切勿为了赢回损失而投注。投注仅限成年人。可以请投注店为您设定限额，或暂停您投注一段时间。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-where_money",
+    "topic": "how_to",
+    "q": "我的钱在哪里？",
+    "a": "打开“跟踪”，即可看到您的付款或兑换进行到哪一步。 只有持牌合作伙伴确认后，每一步才会显示。如果您付了款却没有收到任何东西，您有权获得退款。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-move_in",
+    "topic": "how_to",
+    "q": "我可以把记录从其他系统带过来吗？",
+    "a": "可以。发送一个文件，保存之前会有一份报告说明需要修正什么。 只要报告显示错误，就不会添加任何内容。您也可以下载自己保存在 LynkOmni 中的所有内容。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-vote_secret",
+    "topic": "how_to",
+    "q": "有人能看到我投了什么吗？",
+    "a": "不能。您的选择在发送前就已在您自己的设备上锁定。 跟踪码可让您确认选票已送达。它绝不会显示您的选择。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-human_review",
+    "topic": "how_to",
+    "q": "可以由真人重新审视关于我的决定吗？",
+    "a": "可以。由没有参与该决定的人答复您。 您会看到规则、事实和理由。LynkAssist 绝不会对人作出决定。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-ads_why",
+    "topic": "how_to",
+    "q": "我为什么会看到广告？",
+    "a": "广告帮助支付免费套餐的费用。付费套餐没有广告。 广告与您正在看的页面相关，与您是谁无关。每条广告都有标注，说明您看到它的原因，并且可以举报。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-location_private",
+    "topic": "how_to",
+    "q": "谁能看到我在哪里？",
+    "a": "只有您与之共享的人，并且只在您选择的时间内。 共享开启时始终可见，轻点一下即可停止，并会自动结束。跟踪配送的人只能看到进度，看不到骑手的位置。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-free_space",
+    "topic": "how_to",
+    "q": "如何释放手机空间？",
+    "a": "在应用中打开“存储”，移除您不使用的服务。 再次打开服务时会重新下载。等待发送的记录和您的草稿绝不会被移除。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-fake_email",
+    "topic": "how_to",
+    "q": "这封邮件真的来自 LynkOmni 吗？",
+    "a": "LynkOmni 绝不会在消息中索要您的密码、PIN 或验证码。 如果您设置了安全词，真正的邮件会显示它。如果有什么不对劲，请不要打开链接，并在安全页面上举报。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-assist_how",
+    "topic": "how_to",
+    "q": "LynkAssist 是如何工作的？",
+    "a": "它根据 LynkOmni 自己的帮助和您自己的记录回答，并说明有多大把握。 任何重要更改之前它都会先问您，并且绝不会对人作出决定。如果回答有误，请选择“这不对”，由真人核查。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-check_failed",
+    "topic": "how_to",
+    "q": "关于我的一项检查没有通过。我该怎么办？",
+    "a": "您会看到什么没有通过、为什么，以及如何解决。 “请核查”表示仍需真人查看，绝不是指控。如果您认为结果有误，请让客服重新查看。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-bet_paid",
+    "topic": "how_to",
+    "q": "赢了的投注什么时候付款？",
+    "a": "投注公司确认票据之后。然后店铺会向您付款一次。 请保留原始票据，因为复印件绝不会付款。店铺需要联网才能付款。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-identity_stolen",
+    "topic": "how_to",
+    "q": "有人在使用我的姓名或证件。我该怎么办？",
+    "a": "请在安全页面上举报。如果有人进入了您的账户，请将其锁定。 “全部锁定”会退出您的所有设备。也请告知您的银行和当地警方。",
+    "source": "catalog/help.v1.json"
    }
   ],
   "hi": [
@@ -37625,6 +38297,118 @@
     "topic": "how_to",
     "q": "मैं किसी व्यक्ति तक कैसे पहुँचूँ?",
     "a": "यहाँ कोई प्रश्न खोलें और अब भी मदद चाहिए चुनें। आपने जो पूछा और जो पढ़ा, वह आपके साथ जाता है। सहायता कर्मचारी आपका डेटा केवल आपकी सहमति से, सीमित समय के लिए देखते हैं। वे आपका पासवर्ड, PIN या कोड कभी नहीं पूछेंगे।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-meet_buyer",
+    "topic": "how_to",
+    "q": "मैं खरीदार या विक्रेता से सुरक्षित कैसे मिलूँ?",
+    "a": "दिन में भीड़ वाली सार्वजनिक जगह पर मिलें, और पैसे देने से पहले सामान जाँचें। किसी को बताएँ कि आप कहाँ जा रहे हैं। आमने-सामने या LynkOmni से भुगतान करें, और किसी अजनबी को पहले से पैसे कभी न भेजें। कुछ गलत लगे तो चले जाएँ और रिपोर्ट करें।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-fake_job",
+    "topic": "how_to",
+    "q": "मैं फ़र्ज़ी नौकरी कैसे पहचानूँ?",
+    "a": "असली नियोक्ता नौकरी देने के लिए कभी पैसे नहीं माँगता। इंटरव्यू, प्रशिक्षण या वर्दी के लिए कभी पैसे, PIN या कोड न भेजें। अपने दस्तावेज़ देने से पहले कंपनी की अपनी वेबसाइट देखें। कोई शुल्क माँगे तो विज्ञापन की रिपोर्ट करें।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-rent_home",
+    "topic": "how_to",
+    "q": "मैं सुरक्षित रूप से घर किराए पर कैसे लूँ?",
+    "a": "कुछ भी देने से पहले घर देखें और जाँचें कि उसका मालिक कौन है। अगर किराया बहुत कम हो, मालिक मिल न सके या आपको जल्दी करने को कहा जाए तो सावधान रहें। समझौते पर हस्ताक्षर करें और हर भुगतान की रसीद रखें।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-safer_betting",
+    "topic": "how_to",
+    "q": "मैं सट्टे को काबू में कैसे रखूँ?",
+    "a": "शुरू करने से पहले तय करें कि आप कितना पैसा और समय गँवा सकते हैं, और वहाँ पहुँचते ही रुक जाएँ। सट्टा पैसे कमाने या कर्ज़ चुकाने का तरीका नहीं है। हारा हुआ वापस पाने के लिए कभी दाँव न लगाएँ। सट्टा केवल वयस्कों के लिए है। सट्टे की दुकान से अपने लिए सीमा तय करने या कुछ समय के लिए आपको रोकने को कहें।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-where_money",
+    "topic": "how_to",
+    "q": "मेरा पैसा कहाँ है?",
+    "a": "ट्रैक खोलें। यह दिखाता है कि आपका भुगतान या विनिमय किस चरण तक पहुँचा है। हर चरण तभी दिखता है जब लाइसेंस प्राप्त साझेदार उसकी पुष्टि करता है। अगर आपने भुगतान किया और कुछ नहीं मिला, तो आपको पैसा वापस मिलना चाहिए।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-move_in",
+    "topic": "how_to",
+    "q": "क्या मैं अपने रिकॉर्ड दूसरी प्रणाली से ला सकता हूँ?",
+    "a": "हाँ। एक फ़ाइल भेजें, और कुछ भी सहेजने से पहले रिपोर्ट दिखाती है कि क्या ठीक करना है। जब तक रिपोर्ट में गलती है, कुछ नहीं जोड़ा जाता। आप LynkOmni में रखी हर चीज़ डाउनलोड भी कर सकते हैं।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-vote_secret",
+    "topic": "how_to",
+    "q": "क्या कोई देख सकता है कि मैंने किसे वोट दिया?",
+    "a": "नहीं। भेजने से पहले आपकी पसंद आपके अपने उपकरण पर ताला लगाकर बंद हो जाती है। ट्रैकिंग कोड से आप जाँच सकते हैं कि आपका मतपत्र पहुँचा। यह कभी नहीं दिखाता कि आपने क्या चुना।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-human_review",
+    "topic": "how_to",
+    "q": "क्या कोई इंसान मेरे बारे में लिए गए फ़ैसले को फिर से देख सकता है?",
+    "a": "हाँ। आपको वह व्यक्ति जवाब देता है जो उस फ़ैसले में शामिल नहीं था। आप नियम, तथ्य और कारण देखते हैं। LynkAssist कभी किसी इंसान के बारे में फ़ैसला नहीं करता।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-ads_why",
+    "topic": "how_to",
+    "q": "मुझे विज्ञापन क्यों दिखते हैं?",
+    "a": "विज्ञापन मुफ़्त प्लान का खर्च उठाने में मदद करते हैं। सशुल्क प्लान में विज्ञापन नहीं होते। विज्ञापन आपके खुले पेज से मेल खाता है, इससे नहीं कि आप कौन हैं। हर एक पर लेबल होता है, वह बताता है कि क्यों दिख रहा है और उसकी रिपोर्ट की जा सकती है।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-location_private",
+    "topic": "how_to",
+    "q": "कौन देख सकता है कि मैं कहाँ हूँ?",
+    "a": "केवल वे लोग जिनसे आप साझा करते हैं, आपके चुने समय तक। साझा करना चालू रहने पर हमेशा दिखता है, एक टैप से रुकता है और अपने आप खत्म होता है। डिलीवरी देखने वाला यह देखता है कि वह कितनी आगे बढ़ी, यह कभी नहीं कि राइडर कहाँ है।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-free_space",
+    "topic": "how_to",
+    "q": "मैं अपने फ़ोन में जगह कैसे खाली करूँ?",
+    "a": "ऐप में स्टोरेज खोलें और जिन सेवाओं का उपयोग नहीं करते उन्हें हटा दें। सेवा खोलने पर फिर से डाउनलोड हो जाती है। भेजे जाने की प्रतीक्षा में रखे रिकॉर्ड और आपके ड्राफ़्ट कभी नहीं हटाए जाते।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-fake_email",
+    "topic": "how_to",
+    "q": "क्या यह ईमेल सच में LynkOmni से है?",
+    "a": "LynkOmni संदेश में कभी आपका पासवर्ड, PIN या कोड नहीं माँगता। अगर आपने सुरक्षा शब्द रखा है, तो असली ईमेल उसे दिखाते हैं। कुछ गलत लगे तो लिंक न खोलें, और सुरक्षा पेज पर रिपोर्ट करें।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-assist_how",
+    "topic": "how_to",
+    "q": "LynkAssist कैसे काम करता है?",
+    "a": "यह LynkOmni की अपनी मदद और आपके रिकॉर्ड से जवाब देता है, और बताता है कि वह कितना पक्का है। यह हर ज़रूरी बदलाव से पहले आपसे पूछता है और कभी किसी इंसान के बारे में फ़ैसला नहीं करता। जवाब गलत हो तो \"यह गलत है\" चुनें, और एक इंसान उसे जाँचेगा।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-check_failed",
+    "topic": "how_to",
+    "q": "मेरे बारे में एक जाँच पास नहीं हुई। मैं क्या करूँ?",
+    "a": "आप देखते हैं कि क्या पास नहीं हुआ, क्यों, और उसे कैसे ठीक करें। \"कृपया जाँचें\" का मतलब है कि एक इंसान को अभी देखना है, यह कभी आरोप नहीं होता। अगर आपको नतीजा गलत लगे, तो सहायता से फिर देखने को कहें।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-bet_paid",
+    "topic": "how_to",
+    "q": "जीती हुई शर्त का पैसा कब मिलता है?",
+    "a": "जब सट्टा कंपनी टिकट की पुष्टि करती है। तब दुकान आपको एक बार पैसा देती है। असली टिकट रखें, क्योंकि कॉपी पर कभी पैसा नहीं मिलता। पैसा देने के लिए दुकान को इंटरनेट चाहिए।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-identity_stolen",
+    "topic": "how_to",
+    "q": "कोई मेरे नाम या पहचान पत्र का इस्तेमाल कर रहा है। मैं क्या करूँ?",
+    "a": "सुरक्षा पेज पर इसकी रिपोर्ट करें। कोई आपके खाते में घुस गया हो तो उसे लॉक करें। \"सब कुछ लॉक करें\" आपके सभी उपकरणों से साइन आउट कर देता है। अपने बैंक और स्थानीय पुलिस को भी बताएँ।",
     "source": "catalog/help.v1.json"
    }
   ]

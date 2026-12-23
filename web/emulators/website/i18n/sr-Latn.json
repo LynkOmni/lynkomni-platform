@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "47aed652524a969700ddc815e1d1d3e221388ddc469c84dee4db5b05ddd2743b",
+ "source_sha256": "31cc6ada22d5ee657e19a17f8464d2bafbba081f309c770caec7b3d2fa8678e7",
  "texts": {
   "seo_desc_www-about": "LynkOmni vam pomaže da vodite posao, novac i život, sve iz jedne aplikacije, na mreži ili van nje. Pravi ga CruxOmni Group.",
   "seo_desc_www-ads": "Ovde oglasi odgovaraju temi ekrana, nikada osobi koja ga gleda.",
@@ -459,6 +459,7 @@
   "ws_val6": "Savršenstvo je merilo.",
   "ws_val6_text": "Svaki detalj držimo na nivou najboljih svetskih kompanija. Ispravljamo ono što ne valja pre nego što iko mora da traži i nikad ne isporučujemo ono čime ne bismo bili ponosni.",
   "ws_year": "{price} godišnje",
-  "ws_yearly": "Godišnje"
+  "ws_yearly": "Godišnje",
+  "ws_ck_easy_reading": "Da li se pomoć prikazuje rečenicu po rečenicu"
  }
 }

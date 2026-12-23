@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
+ "source_sha256": "85c4cf6eac1c27ee1be977bb586a5a0183da4a0370c40bf81ac4da9435df6cdb",
  "texts": {
   "account_menu": "Account",
   "action_add": "Voeg de eerste toe",
@@ -1477,6 +1477,7 @@
   "ex_fill": "U kunt invullen of kiezen",
   "ex_more": "en nog {n}",
   "ex_off": "Nu niet beschikbaar: {why}",
-  "ex_none": "Er is niets om op te drukken op dit scherm."
+  "ex_none": "Er is niets om op te drukken op dit scherm.",
+  "ra_easy": "Eenvoudig lezen"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
+ "source_sha256": "85c4cf6eac1c27ee1be977bb586a5a0183da4a0370c40bf81ac4da9435df6cdb",
  "texts": {
   "account_menu": "Tài khoản",
   "action_add": "Thêm mục đầu tiên",
@@ -1477,6 +1477,7 @@
   "ex_fill": "Bạn có thể điền hoặc chọn",
   "ex_more": "và {n} mục nữa",
   "ex_off": "Hiện chưa dùng được: {why}",
-  "ex_none": "Không có gì để nhấn trên màn hình này."
+  "ex_none": "Không có gì để nhấn trên màn hình này.",
+  "ra_easy": "Đọc đơn giản"
  }
 }

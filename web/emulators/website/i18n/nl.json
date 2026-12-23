@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "47aed652524a969700ddc815e1d1d3e221388ddc469c84dee4db5b05ddd2743b",
+ "source_sha256": "31cc6ada22d5ee657e19a17f8464d2bafbba081f309c770caec7b3d2fa8678e7",
  "texts": {
   "seo_desc_www-about": "LynkOmni helpt u uw bedrijf, uw geld en uw leven te regelen, allemaal vanuit één app, online of offline. Gemaakt door CruxOmni Group.",
   "seo_desc_www-ads": "Advertenties passen hier bij het onderwerp van het scherm, nooit bij de persoon die kijkt.",
@@ -459,6 +459,7 @@
   "ws_val6": "Perfectie is de standaard.",
   "ws_val6_text": "We houden elk detail op het niveau van de beste bedrijven ter wereld. We herstellen wat fout is voordat iemand erom hoeft te vragen, en we leveren nooit iets op waar we niet trots op zouden zijn.",
   "ws_year": "{price} per jaar",
-  "ws_yearly": "Jaarlijks"
+  "ws_yearly": "Jaarlijks",
+  "ws_ck_easy_reading": "Of de hulp zin voor zin wordt getoond"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "47aed652524a969700ddc815e1d1d3e221388ddc469c84dee4db5b05ddd2743b",
+ "source_sha256": "31cc6ada22d5ee657e19a17f8464d2bafbba081f309c770caec7b3d2fa8678e7",
  "texts": {
   "seo_desc_www-about": "LynkOmni, işinizi, paranızı ve hayatınızı tek bir uygulamadan, çevrimiçi ya da çevrimdışı yönetmenize yardım eder. CruxOmni Group tarafından geliştirilir.",
   "seo_desc_www-ads": "Buradaki reklamlar ekranın konusuyla eşleşir, asla ona bakan kişiyle değil.",
@@ -459,6 +459,7 @@
   "ws_val6": "Mükemmellik standarttır.",
   "ws_val6_text": "Her ayrıntıyı dünyanın en iyi şirketlerinin düzeyinde tutarız. Yanlışı kimse istemeden düzeltiriz ve göstermekten gurur duymayacağımız hiçbir şeyi yayınlamayız.",
   "ws_year": "Yılda {price}",
-  "ws_yearly": "Yıllık"
+  "ws_yearly": "Yıllık",
+  "ws_ck_easy_reading": "Yardımın her seferinde bir cümle gösterip göstermeyeceği"
  }
 }

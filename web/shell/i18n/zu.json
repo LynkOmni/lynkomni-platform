@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
+ "source_sha256": "85c4cf6eac1c27ee1be977bb586a5a0183da4a0370c40bf81ac4da9435df6cdb",
  "texts": {
   "account_menu": "I-akhawunti",
   "action_add": "Engeza eyokuqala",
@@ -1477,6 +1477,7 @@
   "ex_fill": "Ungagcwalisa noma ukhethe",
   "ex_more": "nokunye okungu-{n}",
   "ex_off": "Akutholakali manje: {why}",
-  "ex_none": "Akukho okungacindezelwa kulesi sikrini."
+  "ex_none": "Akukho okungacindezelwa kulesi sikrini.",
+  "ra_easy": "Ukufunda okulula"
  }
 }

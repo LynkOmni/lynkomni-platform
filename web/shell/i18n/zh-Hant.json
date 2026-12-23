@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
+ "source_sha256": "85c4cf6eac1c27ee1be977bb586a5a0183da4a0370c40bf81ac4da9435df6cdb",
  "texts": {
   "account_menu": "帳戶",
   "action_add": "新增第一個",
@@ -1477,6 +1477,7 @@
   "ex_fill": "您可以填寫或選擇",
   "ex_more": "以及另外 {n} 項",
   "ex_off": "現在無法使用：{why}",
-  "ex_none": "此畫面上沒有可按的內容。"
+  "ex_none": "此畫面上沒有可按的內容。",
+  "ra_easy": "簡易閱讀"
  }
 }

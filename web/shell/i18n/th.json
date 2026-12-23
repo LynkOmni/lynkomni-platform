@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
+ "source_sha256": "85c4cf6eac1c27ee1be977bb586a5a0183da4a0370c40bf81ac4da9435df6cdb",
  "texts": {
   "account_menu": "บัญชี",
   "action_add": "เพิ่มรายการแรก",
@@ -1477,6 +1477,7 @@
   "ex_fill": "คุณกรอกหรือเลือกได้",
   "ex_more": "และอีก {n}",
   "ex_off": "ยังใช้ไม่ได้ตอนนี้: {why}",
-  "ex_none": "ไม่มีอะไรให้กดบนหน้าจอนี้"
+  "ex_none": "ไม่มีอะไรให้กดบนหน้าจอนี้",
+  "ra_easy": "อ่านแบบง่าย"
  }
 }

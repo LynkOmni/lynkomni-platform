@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
+ "source_sha256": "85c4cf6eac1c27ee1be977bb586a5a0183da4a0370c40bf81ac4da9435df6cdb",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Añadir el primero",
@@ -1477,6 +1477,7 @@
   "ex_fill": "Puede rellenar o elegir",
   "ex_more": "y {n} más",
   "ex_off": "No disponible ahora: {why}",
-  "ex_none": "No hay nada que pulsar en esta pantalla."
+  "ex_none": "No hay nada que pulsar en esta pantalla.",
+  "ra_easy": "Lectura sencilla"
  }
 }

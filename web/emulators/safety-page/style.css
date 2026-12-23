@@ -57,3 +57,6 @@
 .sfr-id { font-size: 12px; color: var(--text-secondary); text-align: start; }
 [dir="rtl"] .sfr-id { text-align: end; }
 .sfr-btns button:focus-visible, .sfr-q:focus-visible, .sfr-btns a:focus-visible, .sfr-field textarea:focus-visible, .sfr-field input:focus-visible, .sfr-tick input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.sfr-art .ra-easy { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 18px; line-height: 1.6; }
+.sfr-art .ra-easy li { overflow-wrap: anywhere; }
+.sfr-art button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }

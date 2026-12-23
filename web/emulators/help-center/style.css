@@ -60,3 +60,6 @@
 
 /* That is wrong, under an answer (ts/src/wrongview.ts) */
 .aw-says { margin-block-start: 8px; }
+.hp-art .ra-easy { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 18px; line-height: 1.6; }
+.hp-art .ra-easy li { overflow-wrap: anywhere; }
+.hp-art button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }

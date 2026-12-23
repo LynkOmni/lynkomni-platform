@@ -90,6 +90,86 @@
     "reach_person",
     "How do I reach a person?",
     "Open a question here and choose Still stuck. What you asked and what you read go with you."
+   ],
+   [
+    "meet_buyer",
+    "How do I meet a buyer or seller safely?",
+    "Meet in a busy public place in daylight, and check the item before you pay."
+   ],
+   [
+    "fake_job",
+    "How do I spot a fake job?",
+    "A real employer never asks you to pay to get a job."
+   ],
+   [
+    "rent_home",
+    "How do I rent a home safely?",
+    "See the home and check who owns it before you pay anything."
+   ],
+   [
+    "safer_betting",
+    "How do I keep betting under control?",
+    "Decide how much money and time you can afford to lose before you start, and stop when you reach it."
+   ],
+   [
+    "where_money",
+    "Where is my money?",
+    "Open Track. It shows the step your payment or exchange has reached."
+   ],
+   [
+    "move_in",
+    "Can I bring my records from another system?",
+    "Yes. Send a file, and a report shows what to fix before anything is saved."
+   ],
+   [
+    "vote_secret",
+    "Can anyone see how I voted?",
+    "No. Your choice is locked on your own device before it is sent."
+   ],
+   [
+    "human_review",
+    "Can a person look again at a decision about me?",
+    "Yes. Someone who took no part in the decision answers you."
+   ],
+   [
+    "ads_why",
+    "Why do I see adverts?",
+    "Adverts help pay for the free plan. Paid plans have none."
+   ],
+   [
+    "location_private",
+    "Who can see where I am?",
+    "Only the people you share with, for the time you choose."
+   ],
+   [
+    "free_space",
+    "How do I free space on my phone?",
+    "Open Storage in the app and remove the services you do not use."
+   ],
+   [
+    "fake_email",
+    "Is this email really from LynkOmni?",
+    "LynkOmni never asks for your password, PIN or codes in a message."
+   ],
+   [
+    "assist_how",
+    "How does LynkAssist work?",
+    "It answers from LynkOmni's own help and your own records, and says how sure it is."
+   ],
+   [
+    "check_failed",
+    "A check about me did not pass. What can I do?",
+    "You see what did not pass, why, and how to fix it."
+   ],
+   [
+    "bet_paid",
+    "When is a winning bet paid?",
+    "When the betting company confirms the ticket. The shop then pays you once."
+   ],
+   [
+    "identity_stolen",
+    "Someone is using my name or my ID. What do I do?",
+    "Report it on the safety page. If someone got into your account, lock it."
    ]
   ]
  },
@@ -3394,6 +3474,13 @@
       }
      ],
      [
+      "bp_msg_line",
+      {
+       "n": 2,
+       "title": "How do I meet a buyer or seller safely?"
+      }
+     ],
+     [
       "ch_more",
       {
        "n": "9"
@@ -3423,14 +3510,14 @@
       "bp_msg_line",
       {
        "n": 1,
-       "title": "What is LynkOmni?"
+       "title": "How do I spot a fake job?"
       }
      ],
      [
       "bp_msg_line",
       {
        "n": 2,
-       "title": "Can I keep selling without internet?"
+       "title": "How do I rent a home safely?"
       }
      ],
      [
@@ -3463,14 +3550,14 @@
       "bp_msg_line",
       {
        "n": 1,
-       "title": "What is LynkOmni?"
+       "title": "How do I spot a fake job?"
       }
      ],
      [
       "bp_msg_line",
       {
        "n": 2,
-       "title": "Can I keep selling without internet?"
+       "title": "How do I rent a home safely?"
       }
      ],
      [
@@ -3502,7 +3589,7 @@
      [
       "bp_msg_read",
       {
-       "title": "LynkOmni helps you run your business, your money and your life, all from one app, online or offline."
+       "title": "A real employer never asks you to pay to get a job."
       }
      ],
      [

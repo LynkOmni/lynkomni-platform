@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "47aed652524a969700ddc815e1d1d3e221388ddc469c84dee4db5b05ddd2743b",
+ "source_sha256": "31cc6ada22d5ee657e19a17f8464d2bafbba081f309c770caec7b3d2fa8678e7",
  "texts": {
   "seo_desc_www-about": "LynkOmni helps you run your business, your money and your life, all from one app, online or offline. Made by CruxOmni Group.",
   "seo_desc_www-ads": "Ads here match the subject of the screen, never the person looking at it.",
@@ -459,6 +459,7 @@
   "ws_val6": "Perfection is the standard.",
   "ws_val6_text": "We hold every detail to the level of the world's best companies. We fix what is wrong before anyone has to ask, and we never ship what we would not be proud to show.",
   "ws_year": "{price} a year",
-  "ws_yearly": "Yearly"
+  "ws_yearly": "Yearly",
+  "ws_ck_easy_reading": "Whether help shows one sentence at a time"
  }
 }

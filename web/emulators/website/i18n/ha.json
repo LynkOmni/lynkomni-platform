@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "47aed652524a969700ddc815e1d1d3e221388ddc469c84dee4db5b05ddd2743b",
+ "source_sha256": "31cc6ada22d5ee657e19a17f8464d2bafbba081f309c770caec7b3d2fa8678e7",
  "texts": {
   "seo_desc_www-about": "LynkOmni yana taimaka maka gudanar da kasuwancinka, kuɗinka da rayuwarka, duka daga manhaja ɗaya, a intanet ko babu. CruxOmni Group ne ke ƙera shi.",
   "seo_desc_www-ads": "A nan talla tana dacewa da batun allo, ba da mutumin da ke kallo ba.",
@@ -459,6 +459,7 @@
   "ws_val6": "Kammala ita ce ma’auni.",
   "ws_val6_text": "Muna riƙe kowane ɗan bayani a matakin manyan kamfanoni mafi kyau a duniya. Muna gyara abin da ba daidai ba kafin wani ya nema, kuma ba mu taɓa fitar da abin da ba za mu yi alfahari da nunawa ba.",
   "ws_year": "{price} a shekara",
-  "ws_yearly": "Kowace shekara"
+  "ws_yearly": "Kowace shekara",
+  "ws_ck_easy_reading": "Ko taimako yana nuna jimla ɗaya a lokaci guda"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
+ "source_sha256": "85c4cf6eac1c27ee1be977bb586a5a0183da4a0370c40bf81ac4da9435df6cdb",
  "texts": {
   "account_menu": "Akun",
   "action_add": "Tambahkan yang pertama",
@@ -1477,6 +1477,7 @@
   "ex_fill": "Anda dapat mengisi atau memilih",
   "ex_more": "dan {n} lainnya",
   "ex_off": "Tidak tersedia sekarang: {why}",
-  "ex_none": "Tidak ada yang bisa ditekan di layar ini."
+  "ex_none": "Tidak ada yang bisa ditekan di layar ini.",
+  "ra_easy": "Bacaan sederhana"
  }
 }

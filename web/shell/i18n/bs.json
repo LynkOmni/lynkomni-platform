@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
+ "source_sha256": "85c4cf6eac1c27ee1be977bb586a5a0183da4a0370c40bf81ac4da9435df6cdb",
  "texts": {
   "account_menu": "Račun",
   "action_add": "Dodaj prvi",
@@ -1477,6 +1477,7 @@
   "ex_fill": "Možete popuniti ili izabrati",
   "ex_more": "i još {n}",
   "ex_off": "Trenutno nije dostupno: {why}",
-  "ex_none": "Na ovom ekranu nema ničega za pritisnuti."
+  "ex_none": "Na ovom ekranu nema ničega za pritisnuti.",
+  "ra_easy": "Jednostavno čitanje"
  }
 }

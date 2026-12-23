@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
+ "source_sha256": "85c4cf6eac1c27ee1be977bb586a5a0183da4a0370c40bf81ac4da9435df6cdb",
  "texts": {
   "account_menu": "Fiók",
   "action_add": "Az első hozzáadása",
@@ -1477,6 +1477,7 @@
   "ex_fill": "Kitöltheti vagy kiválaszthatja",
   "ex_more": "és még {n}",
   "ex_off": "Most nem érhető el: {why}",
-  "ex_none": "Ezen a képernyőn nincs mit megnyomni."
+  "ex_none": "Ezen a képernyőn nincs mit megnyomni.",
+  "ra_easy": "Egyszerű olvasás"
  }
 }

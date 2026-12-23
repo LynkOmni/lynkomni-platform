@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
+ "source_sha256": "85c4cf6eac1c27ee1be977bb586a5a0183da4a0370c40bf81ac4da9435df6cdb",
  "texts": {
   "account_menu": "Account",
   "action_add": "Aggiungi il primo",
@@ -1477,6 +1477,7 @@
   "ex_fill": "Potete compilare o scegliere",
   "ex_more": "e altri {n}",
   "ex_off": "Non disponibile ora: {why}",
-  "ex_none": "In questa schermata non c'è nulla da premere."
+  "ex_none": "In questa schermata non c'è nulla da premere.",
+  "ra_easy": "Lettura semplice"
  }
 }

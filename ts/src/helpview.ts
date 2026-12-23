@@ -8,7 +8,7 @@ import type { HlpReader, HlpTopic, LiveHelp } from "./helplive.js";
 import { nameById } from "./names.js";
 import { sortedOptions } from "./menuorder.js";
 import { noticeHtml } from "./errorbox.js";
-import { readAloudHtml, readAloudNote } from "./readaloud.js";
+import { easyButtonHtml, easyHtml, easyReading, readAloudHtml, readAloudNote } from "./readaloud.js";
 import type { ReadAloud } from "./readaloud.js";
 
 export interface HpLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; lang: string; today: string;
@@ -36,7 +36,7 @@ function hpStuck(L: HpLook, st: HpState, id: string, title: string): string {
 }
 function hpArticle(H: LiveHelp, L: HpLook, st: HpState, id: string): string {
   const a = H.read(id, st.reader, L.today); if (!a) return "";
-  return `<div class="hp-art"><p class="hp-sum">${L.esc(a.summary)}</p>${a.body.map((p) => `<p>${L.esc(p)}</p>`).join("")}${st.aloud ? `<div class="hp-btns">${readAloudHtml(L.t, L.esc, st.aloud, id)}</div>${readAloudNote(L.t, st.aloud, id)}` : ""}${hpHelpful(H, L, st, id)}${hpStuck(L, st, id, a.title)}</div>`;
+  return `<div class="hp-art">${st.aloud && easyReading() ? easyHtml(L.t, L.esc, [a.summary, ...a.body]) : `<p class="hp-sum">${L.esc(a.summary)}</p>${a.body.map((p) => `<p>${L.esc(p)}</p>`).join("")}`}${st.aloud ? `<div class="hp-btns">${readAloudHtml(L.t, L.esc, st.aloud, id)}${easyButtonHtml(L.t, L.esc)}</div>${readAloudNote(L.t, st.aloud, id)}` : ""}${hpHelpful(H, L, st, id)}${hpStuck(L, st, id, a.title)}</div>`;
 }
 
 /** The whole help page. Offline, the host hands in the engine filled from the saved pack and says the day it was made. */

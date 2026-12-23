@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
+ "source_sha256": "85c4cf6eac1c27ee1be977bb586a5a0183da4a0370c40bf81ac4da9435df6cdb",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Ñawpaq kaqta yapay",
@@ -1477,6 +1477,7 @@
   "ex_fill": "Kayta hunt'ayta utaq akllayta atinki",
   "ex_more": "hinaspa {n} aswan",
   "ex_off": "Kunan mana kanchu: {why}",
-  "ex_none": "Kay pantallapi manam ñit'inapaq kanchu."
+  "ex_none": "Kay pantallapi manam ñit'inapaq kanchu.",
+  "ra_easy": "Facil ñawinchay"
  }
 }

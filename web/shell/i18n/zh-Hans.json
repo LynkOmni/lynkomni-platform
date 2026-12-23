@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
+ "source_sha256": "85c4cf6eac1c27ee1be977bb586a5a0183da4a0370c40bf81ac4da9435df6cdb",
  "texts": {
   "account_menu": "账户",
   "action_add": "添加第一个",
@@ -1477,6 +1477,7 @@
   "ex_fill": "您可以填写或选择",
   "ex_more": "以及另外 {n} 项",
   "ex_off": "现在不可用：{why}",
-  "ex_none": "此屏幕上没有可按的内容。"
+  "ex_none": "此屏幕上没有可按的内容。",
+  "ra_easy": "简易阅读"
  }
 }
