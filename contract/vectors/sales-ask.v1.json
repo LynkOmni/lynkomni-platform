@@ -564,6 +564,13 @@
     ]
    },
    {
+    "family": "lynkcheck",
+    "words": [
+     "LynkCheck",
+     "Check"
+    ]
+   },
+   {
     "family": "lynkhr",
     "words": [
      "LynkHR",
@@ -801,6 +808,13 @@
     "words": [
      "LynkVote",
      "Vote"
+    ]
+   },
+   {
+    "family": "lynkcheck",
+    "words": [
+     "LynkCheck",
+     "Vérification"
     ]
    },
    {

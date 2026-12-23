@@ -117,7 +117,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -145,7 +144,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -171,25 +169,16 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
     "/glossary",
     "/industries",
     "/templates"
-   ]
-  },
-  {
-   "host": "lynkomni.com",
-   "path": "/about/facts",
-   "trail": [
-    "/",
-    "/about",
-    "/about/facts"
-   ],
-   "up": "/about",
-   "siblings": [
-    "/about/leadership"
    ]
   },
   {
@@ -229,7 +218,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -257,7 +245,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -283,6 +270,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -315,7 +306,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -343,7 +333,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -369,6 +358,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -401,7 +394,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -429,7 +421,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -455,6 +446,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -462,17 +457,6 @@
     "/industries",
     "/templates"
    ]
-  },
-  {
-   "host": "lynkomni.com",
-   "path": "/ads/policy",
-   "trail": [
-    "/",
-    "/ads",
-    "/ads/policy"
-   ],
-   "up": "/ads",
-   "siblings": []
   },
   {
    "host": "lynkomni.com",
@@ -498,7 +482,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -526,7 +509,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -552,6 +534,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -584,7 +570,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -612,7 +597,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -638,6 +622,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -670,7 +658,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -698,7 +685,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -724,6 +710,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -731,17 +721,6 @@
     "/industries",
     "/templates"
    ]
-  },
-  {
-   "host": "lynkomni.com",
-   "path": "/assistant/quality",
-   "trail": [
-    "/",
-    "/assistant",
-    "/assistant/quality"
-   ],
-   "up": "/assistant",
-   "siblings": []
   },
   {
    "host": "lynkomni.com",
@@ -767,7 +746,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -795,7 +773,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -821,6 +798,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -853,7 +834,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -881,7 +861,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -907,6 +886,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -939,7 +922,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -967,7 +949,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -993,6 +974,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -1059,7 +1044,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -1087,7 +1071,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -1113,6 +1096,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -1145,7 +1132,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -1173,7 +1159,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -1199,6 +1184,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -1231,7 +1220,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -1259,7 +1247,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -1285,6 +1272,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -1317,7 +1308,6 @@
     "/cards",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -1345,7 +1335,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -1371,6 +1360,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -1403,7 +1396,6 @@
     "/cards",
     "/careers",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -1431,7 +1423,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -1457,6 +1448,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -1489,7 +1484,6 @@
     "/cards",
     "/careers",
     "/cctv",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -1517,7 +1511,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -1543,158 +1536,16 @@
     "/tracking",
     "/trust",
     "/voting",
-    "/availability",
-    "/{product}/pricing",
-    "/tools",
-    "/glossary",
-    "/industries",
-    "/templates"
-   ]
-  },
-  {
-   "host": "lynkomni.com",
-   "path": "/comparisons",
-   "trail": [
-    "/",
-    "/comparisons"
-   ],
-   "up": "/",
-   "siblings": [
-    "/about",
-    "/academy",
-    "/accounting",
-    "/ads",
-    "/agents",
-    "/analytics",
-    "/assistant",
-    "/attendance",
-    "/betting",
-    "/blog",
-    "/booking",
-    "/brand",
-    "/cards",
-    "/careers",
-    "/cctv",
-    "/chat",
-    "/contact",
-    "/crm",
-    "/developers",
-    "/download",
-    "/enterprise",
-    "/essential",
-    "/exchange",
-    "/faq",
-    "/feedback",
-    "/files",
-    "/gate",
-    "/guard",
-    "/hardware",
-    "/how-it-works",
-    "/hr",
-    "/investors",
-    "/invoicing",
-    "/jobs",
-    "/legal/accessibility",
-    "/legal/compliance",
-    "/legal/cookies",
-    "/legal/copyright",
-    "/legal/law-enforcement",
-    "/legal/privacy",
-    "/legal/terms",
-    "/loyalty",
-    "/marketing",
+    "/check",
+    "/verify",
+    "/comparisons",
     "/marketplace",
-    "/motion",
-    "/names",
-    "/newsroom",
-    "/ops",
-    "/partners",
-    "/payments",
-    "/pos",
-    "/pricing",
-    "/project",
-    "/property",
-    "/protection",
-    "/queue",
-    "/roadmap",
-    "/safety",
-    "/school",
-    "/solutions",
-    "/start",
-    "/stock",
-    "/suite",
-    "/suppliers",
-    "/support",
-    "/survey",
-    "/tracking",
-    "/trust",
-    "/voting",
     "/availability",
     "/{product}/pricing",
     "/tools",
     "/glossary",
     "/industries",
     "/templates"
-   ]
-  },
-  {
-   "host": "lynkomni.com",
-   "path": "/comparisons/online-only-tills",
-   "trail": [
-    "/",
-    "/comparisons",
-    "/comparisons/online-only-tills"
-   ],
-   "up": "/comparisons",
-   "siblings": [
-    "/comparisons/paper-records",
-    "/comparisons/separate-apps",
-    "/comparisons/spreadsheets"
-   ]
-  },
-  {
-   "host": "lynkomni.com",
-   "path": "/comparisons/paper-records",
-   "trail": [
-    "/",
-    "/comparisons",
-    "/comparisons/paper-records"
-   ],
-   "up": "/comparisons",
-   "siblings": [
-    "/comparisons/online-only-tills",
-    "/comparisons/separate-apps",
-    "/comparisons/spreadsheets"
-   ]
-  },
-  {
-   "host": "lynkomni.com",
-   "path": "/comparisons/separate-apps",
-   "trail": [
-    "/",
-    "/comparisons",
-    "/comparisons/separate-apps"
-   ],
-   "up": "/comparisons",
-   "siblings": [
-    "/comparisons/online-only-tills",
-    "/comparisons/paper-records",
-    "/comparisons/spreadsheets"
-   ]
-  },
-  {
-   "host": "lynkomni.com",
-   "path": "/comparisons/spreadsheets",
-   "trail": [
-    "/",
-    "/comparisons",
-    "/comparisons/spreadsheets"
-   ],
-   "up": "/comparisons",
-   "siblings": [
-    "/comparisons/online-only-tills",
-    "/comparisons/paper-records",
-    "/comparisons/separate-apps"
    ]
   },
   {
@@ -1722,7 +1573,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/crm",
     "/developers",
     "/download",
@@ -1749,7 +1599,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -1775,6 +1624,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -1808,7 +1661,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/developers",
     "/download",
@@ -1835,7 +1687,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -1861,6 +1712,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -1894,7 +1749,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/download",
@@ -1921,7 +1775,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -1947,6 +1800,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -2022,7 +1879,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -2049,7 +1905,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -2075,6 +1930,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -2119,7 +1978,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -2146,7 +2004,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -2172,6 +2029,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -2216,7 +2077,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -2243,7 +2103,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -2269,6 +2128,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -2302,7 +2165,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -2329,7 +2191,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -2355,6 +2216,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -2388,7 +2253,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -2415,7 +2279,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -2441,6 +2304,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -2474,7 +2341,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -2501,7 +2367,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -2527,6 +2392,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -2560,7 +2429,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -2587,7 +2455,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -2613,6 +2480,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -2646,7 +2517,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -2673,7 +2543,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -2699,6 +2568,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -2732,7 +2605,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -2759,7 +2631,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -2785,6 +2656,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -2818,7 +2693,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -2845,7 +2719,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -2871,26 +2744,16 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
     "/glossary",
     "/industries",
     "/templates"
-   ]
-  },
-  {
-   "host": "lynkomni.com",
-   "path": "/hardware/check",
-   "trail": [
-    "/",
-    "/hardware",
-    "/hardware/check"
-   ],
-   "up": "/hardware",
-   "siblings": [
-    "/hardware/lease",
-    "/hardware/works-with"
    ]
   },
   {
@@ -2905,20 +2768,6 @@
    "siblings": [
     "/hardware/check",
     "/hardware/works-with"
-   ]
-  },
-  {
-   "host": "lynkomni.com",
-   "path": "/hardware/works-with",
-   "trail": [
-    "/",
-    "/hardware",
-    "/hardware/works-with"
-   ],
-   "up": "/hardware",
-   "siblings": [
-    "/hardware/check",
-    "/hardware/lease"
    ]
   },
   {
@@ -2946,7 +2795,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -2973,7 +2821,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -2999,6 +2846,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -3032,7 +2883,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -3059,7 +2909,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -3085,6 +2934,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -3118,7 +2971,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -3145,7 +2997,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -3171,6 +3022,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -3204,7 +3059,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -3231,7 +3085,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -3257,6 +3110,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -3290,7 +3147,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -3317,7 +3173,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -3343,6 +3198,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -3376,7 +3235,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -3403,7 +3261,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -3429,6 +3286,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -3462,7 +3323,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -3489,7 +3349,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -3515,6 +3374,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -3548,7 +3411,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -3575,7 +3437,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -3601,6 +3462,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -3634,7 +3499,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -3661,7 +3525,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -3687,6 +3550,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -3720,7 +3587,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -3747,7 +3613,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -3773,6 +3638,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -3806,7 +3675,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -3833,7 +3701,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -3859,6 +3726,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -3892,7 +3763,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -3919,7 +3789,6 @@
     "/legal/privacy",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -3945,6 +3814,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -3978,7 +3851,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -4005,7 +3877,6 @@
     "/legal/privacy",
     "/legal/terms",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -4031,6 +3902,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -4064,7 +3939,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -4091,7 +3965,6 @@
     "/legal/privacy",
     "/legal/terms",
     "/loyalty",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -4117,92 +3990,10 @@
     "/tracking",
     "/trust",
     "/voting",
-    "/availability",
-    "/{product}/pricing",
-    "/tools",
-    "/glossary",
-    "/industries",
-    "/templates"
-   ]
-  },
-  {
-   "host": "lynkomni.com",
-   "path": "/marketplace",
-   "trail": [
-    "/",
-    "/marketplace"
-   ],
-   "up": "/",
-   "siblings": [
-    "/about",
-    "/academy",
-    "/accounting",
-    "/ads",
-    "/agents",
-    "/analytics",
-    "/assistant",
-    "/attendance",
-    "/betting",
-    "/blog",
-    "/booking",
-    "/brand",
-    "/cards",
-    "/careers",
-    "/cctv",
-    "/chat",
+    "/check",
+    "/verify",
     "/comparisons",
-    "/contact",
-    "/crm",
-    "/developers",
-    "/download",
-    "/enterprise",
-    "/essential",
-    "/exchange",
-    "/faq",
-    "/feedback",
-    "/files",
-    "/gate",
-    "/guard",
-    "/hardware",
-    "/how-it-works",
-    "/hr",
-    "/investors",
-    "/invoicing",
-    "/jobs",
-    "/legal/accessibility",
-    "/legal/compliance",
-    "/legal/cookies",
-    "/legal/copyright",
-    "/legal/law-enforcement",
-    "/legal/privacy",
-    "/legal/terms",
-    "/loyalty",
-    "/marketing",
-    "/motion",
-    "/names",
-    "/newsroom",
-    "/ops",
-    "/partners",
-    "/payments",
-    "/pos",
-    "/pricing",
-    "/project",
-    "/property",
-    "/protection",
-    "/queue",
-    "/roadmap",
-    "/safety",
-    "/school",
-    "/solutions",
-    "/start",
-    "/stock",
-    "/suite",
-    "/suppliers",
-    "/support",
-    "/survey",
-    "/tracking",
-    "/trust",
-    "/voting",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -4210,17 +4001,6 @@
     "/industries",
     "/templates"
    ]
-  },
-  {
-   "host": "lynkomni.com",
-   "path": "/marketplace/delivery",
-   "trail": [
-    "/",
-    "/marketplace",
-    "/marketplace/delivery"
-   ],
-   "up": "/marketplace",
-   "siblings": []
   },
   {
    "host": "lynkomni.com",
@@ -4247,7 +4027,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -4275,7 +4054,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/names",
     "/newsroom",
     "/ops",
@@ -4300,6 +4078,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -4375,7 +4157,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -4403,7 +4184,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/newsroom",
     "/ops",
@@ -4428,6 +4208,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -4461,7 +4245,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -4489,7 +4272,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/ops",
@@ -4514,6 +4296,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -4547,7 +4333,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -4575,7 +4360,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -4600,6 +4384,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -4633,7 +4421,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -4661,7 +4448,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -4686,6 +4472,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -4730,7 +4520,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -4758,7 +4547,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -4783,6 +4571,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -4816,7 +4608,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -4844,7 +4635,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -4869,6 +4659,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -4902,7 +4696,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -4930,7 +4723,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -4955,6 +4747,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -4988,7 +4784,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -5016,7 +4811,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -5041,6 +4835,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -5074,7 +4872,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -5102,7 +4899,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -5127,6 +4923,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -5160,7 +4960,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -5188,7 +4987,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -5213,6 +5011,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -5246,7 +5048,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -5274,7 +5075,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -5299,6 +5099,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -5332,7 +5136,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -5360,7 +5163,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -5385,6 +5187,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -5418,7 +5224,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -5446,7 +5251,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -5471,6 +5275,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -5504,7 +5312,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -5532,7 +5339,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -5557,6 +5363,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -5590,7 +5400,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -5618,7 +5427,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -5643,6 +5451,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -5662,12 +5474,12 @@
    "up": "/solutions",
    "siblings": [
     "/solutions/individuals",
-    "/solutions/large-organisations",
     "/solutions/merchants",
     "/solutions/organisations",
+    "/solutions/suppliers",
+    "/solutions/large-organisations",
     "/solutions/public-bodies",
-    "/solutions/schools",
-    "/solutions/suppliers"
+    "/solutions/schools"
    ]
   },
   {
@@ -5681,31 +5493,12 @@
    "up": "/solutions",
    "siblings": [
     "/solutions/companies",
+    "/solutions/merchants",
+    "/solutions/organisations",
+    "/solutions/suppliers",
     "/solutions/large-organisations",
-    "/solutions/merchants",
-    "/solutions/organisations",
     "/solutions/public-bodies",
-    "/solutions/schools",
-    "/solutions/suppliers"
-   ]
-  },
-  {
-   "host": "lynkomni.com",
-   "path": "/solutions/large-organisations",
-   "trail": [
-    "/",
-    "/solutions",
-    "/solutions/large-organisations"
-   ],
-   "up": "/solutions",
-   "siblings": [
-    "/solutions/companies",
-    "/solutions/individuals",
-    "/solutions/merchants",
-    "/solutions/organisations",
-    "/solutions/public-bodies",
-    "/solutions/schools",
-    "/solutions/suppliers"
+    "/solutions/schools"
    ]
   },
   {
@@ -5720,11 +5513,11 @@
    "siblings": [
     "/solutions/companies",
     "/solutions/individuals",
-    "/solutions/large-organisations",
     "/solutions/organisations",
+    "/solutions/suppliers",
+    "/solutions/large-organisations",
     "/solutions/public-bodies",
-    "/solutions/schools",
-    "/solutions/suppliers"
+    "/solutions/schools"
    ]
   },
   {
@@ -5739,49 +5532,11 @@
    "siblings": [
     "/solutions/companies",
     "/solutions/individuals",
-    "/solutions/large-organisations",
     "/solutions/merchants",
+    "/solutions/suppliers",
+    "/solutions/large-organisations",
     "/solutions/public-bodies",
-    "/solutions/schools",
-    "/solutions/suppliers"
-   ]
-  },
-  {
-   "host": "lynkomni.com",
-   "path": "/solutions/public-bodies",
-   "trail": [
-    "/",
-    "/solutions",
-    "/solutions/public-bodies"
-   ],
-   "up": "/solutions",
-   "siblings": [
-    "/solutions/companies",
-    "/solutions/individuals",
-    "/solutions/large-organisations",
-    "/solutions/merchants",
-    "/solutions/organisations",
-    "/solutions/schools",
-    "/solutions/suppliers"
-   ]
-  },
-  {
-   "host": "lynkomni.com",
-   "path": "/solutions/schools",
-   "trail": [
-    "/",
-    "/solutions",
     "/solutions/schools"
-   ],
-   "up": "/solutions",
-   "siblings": [
-    "/solutions/companies",
-    "/solutions/individuals",
-    "/solutions/large-organisations",
-    "/solutions/merchants",
-    "/solutions/organisations",
-    "/solutions/public-bodies",
-    "/solutions/suppliers"
    ]
   },
   {
@@ -5796,9 +5551,9 @@
    "siblings": [
     "/solutions/companies",
     "/solutions/individuals",
-    "/solutions/large-organisations",
     "/solutions/merchants",
     "/solutions/organisations",
+    "/solutions/large-organisations",
     "/solutions/public-bodies",
     "/solutions/schools"
    ]
@@ -5828,7 +5583,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -5856,7 +5610,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -5881,6 +5634,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -5914,7 +5671,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -5942,7 +5698,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -5967,6 +5722,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -6000,7 +5759,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -6028,7 +5786,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -6053,6 +5810,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -6086,7 +5847,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -6114,7 +5874,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -6139,6 +5898,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -6172,7 +5935,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -6200,7 +5962,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -6225,6 +5986,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -6258,7 +6023,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -6286,7 +6050,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -6311,6 +6074,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -6344,7 +6111,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -6372,7 +6138,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -6397,6 +6162,10 @@
     "/survey",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -6430,7 +6199,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -6458,7 +6226,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -6483,6 +6250,10 @@
     "/survey",
     "/tracking",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -6542,7 +6313,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -6570,7 +6340,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -6595,12 +6364,559 @@
     "/survey",
     "/tracking",
     "/trust",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
     "/glossary",
     "/industries",
     "/templates"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/check",
+   "trail": [
+    "/",
+    "/check"
+   ],
+   "up": "/",
+   "siblings": [
+    "/about",
+    "/academy",
+    "/accounting",
+    "/ads",
+    "/agents",
+    "/analytics",
+    "/assistant",
+    "/attendance",
+    "/betting",
+    "/blog",
+    "/booking",
+    "/brand",
+    "/cards",
+    "/careers",
+    "/cctv",
+    "/chat",
+    "/contact",
+    "/crm",
+    "/developers",
+    "/download",
+    "/enterprise",
+    "/essential",
+    "/exchange",
+    "/faq",
+    "/feedback",
+    "/files",
+    "/gate",
+    "/guard",
+    "/hardware",
+    "/how-it-works",
+    "/hr",
+    "/investors",
+    "/invoicing",
+    "/jobs",
+    "/legal/accessibility",
+    "/legal/compliance",
+    "/legal/cookies",
+    "/legal/copyright",
+    "/legal/law-enforcement",
+    "/legal/privacy",
+    "/legal/terms",
+    "/loyalty",
+    "/marketing",
+    "/motion",
+    "/names",
+    "/newsroom",
+    "/ops",
+    "/partners",
+    "/payments",
+    "/pos",
+    "/pricing",
+    "/project",
+    "/property",
+    "/protection",
+    "/queue",
+    "/roadmap",
+    "/safety",
+    "/school",
+    "/solutions",
+    "/start",
+    "/stock",
+    "/suite",
+    "/suppliers",
+    "/support",
+    "/survey",
+    "/tracking",
+    "/trust",
+    "/voting",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/verify",
+   "trail": [
+    "/",
+    "/verify"
+   ],
+   "up": "/",
+   "siblings": [
+    "/about",
+    "/academy",
+    "/accounting",
+    "/ads",
+    "/agents",
+    "/analytics",
+    "/assistant",
+    "/attendance",
+    "/betting",
+    "/blog",
+    "/booking",
+    "/brand",
+    "/cards",
+    "/careers",
+    "/cctv",
+    "/chat",
+    "/contact",
+    "/crm",
+    "/developers",
+    "/download",
+    "/enterprise",
+    "/essential",
+    "/exchange",
+    "/faq",
+    "/feedback",
+    "/files",
+    "/gate",
+    "/guard",
+    "/hardware",
+    "/how-it-works",
+    "/hr",
+    "/investors",
+    "/invoicing",
+    "/jobs",
+    "/legal/accessibility",
+    "/legal/compliance",
+    "/legal/cookies",
+    "/legal/copyright",
+    "/legal/law-enforcement",
+    "/legal/privacy",
+    "/legal/terms",
+    "/loyalty",
+    "/marketing",
+    "/motion",
+    "/names",
+    "/newsroom",
+    "/ops",
+    "/partners",
+    "/payments",
+    "/pos",
+    "/pricing",
+    "/project",
+    "/property",
+    "/protection",
+    "/queue",
+    "/roadmap",
+    "/safety",
+    "/school",
+    "/solutions",
+    "/start",
+    "/stock",
+    "/suite",
+    "/suppliers",
+    "/support",
+    "/survey",
+    "/tracking",
+    "/trust",
+    "/voting",
+    "/check",
+    "/comparisons",
+    "/marketplace",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/about/facts",
+   "trail": [
+    "/",
+    "/about",
+    "/about/facts"
+   ],
+   "up": "/about",
+   "siblings": [
+    "/about/leadership"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/ads/policy",
+   "trail": [
+    "/",
+    "/ads",
+    "/ads/policy"
+   ],
+   "up": "/ads",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/assistant/quality",
+   "trail": [
+    "/",
+    "/assistant",
+    "/assistant/quality"
+   ],
+   "up": "/assistant",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/comparisons",
+   "trail": [
+    "/",
+    "/comparisons"
+   ],
+   "up": "/",
+   "siblings": [
+    "/about",
+    "/academy",
+    "/accounting",
+    "/ads",
+    "/agents",
+    "/analytics",
+    "/assistant",
+    "/attendance",
+    "/betting",
+    "/blog",
+    "/booking",
+    "/brand",
+    "/cards",
+    "/careers",
+    "/cctv",
+    "/chat",
+    "/contact",
+    "/crm",
+    "/developers",
+    "/download",
+    "/enterprise",
+    "/essential",
+    "/exchange",
+    "/faq",
+    "/feedback",
+    "/files",
+    "/gate",
+    "/guard",
+    "/hardware",
+    "/how-it-works",
+    "/hr",
+    "/investors",
+    "/invoicing",
+    "/jobs",
+    "/legal/accessibility",
+    "/legal/compliance",
+    "/legal/cookies",
+    "/legal/copyright",
+    "/legal/law-enforcement",
+    "/legal/privacy",
+    "/legal/terms",
+    "/loyalty",
+    "/marketing",
+    "/motion",
+    "/names",
+    "/newsroom",
+    "/ops",
+    "/partners",
+    "/payments",
+    "/pos",
+    "/pricing",
+    "/project",
+    "/property",
+    "/protection",
+    "/queue",
+    "/roadmap",
+    "/safety",
+    "/school",
+    "/solutions",
+    "/start",
+    "/stock",
+    "/suite",
+    "/suppliers",
+    "/support",
+    "/survey",
+    "/tracking",
+    "/trust",
+    "/voting",
+    "/check",
+    "/verify",
+    "/marketplace",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/comparisons/online-only-tills",
+   "trail": [
+    "/",
+    "/comparisons",
+    "/comparisons/online-only-tills"
+   ],
+   "up": "/comparisons",
+   "siblings": [
+    "/comparisons/paper-records",
+    "/comparisons/separate-apps",
+    "/comparisons/spreadsheets"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/comparisons/paper-records",
+   "trail": [
+    "/",
+    "/comparisons",
+    "/comparisons/paper-records"
+   ],
+   "up": "/comparisons",
+   "siblings": [
+    "/comparisons/online-only-tills",
+    "/comparisons/separate-apps",
+    "/comparisons/spreadsheets"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/comparisons/separate-apps",
+   "trail": [
+    "/",
+    "/comparisons",
+    "/comparisons/separate-apps"
+   ],
+   "up": "/comparisons",
+   "siblings": [
+    "/comparisons/online-only-tills",
+    "/comparisons/paper-records",
+    "/comparisons/spreadsheets"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/comparisons/spreadsheets",
+   "trail": [
+    "/",
+    "/comparisons",
+    "/comparisons/spreadsheets"
+   ],
+   "up": "/comparisons",
+   "siblings": [
+    "/comparisons/online-only-tills",
+    "/comparisons/paper-records",
+    "/comparisons/separate-apps"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/hardware/check",
+   "trail": [
+    "/",
+    "/hardware",
+    "/hardware/check"
+   ],
+   "up": "/hardware",
+   "siblings": [
+    "/hardware/lease",
+    "/hardware/works-with"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/hardware/works-with",
+   "trail": [
+    "/",
+    "/hardware",
+    "/hardware/works-with"
+   ],
+   "up": "/hardware",
+   "siblings": [
+    "/hardware/lease",
+    "/hardware/check"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/marketplace",
+   "trail": [
+    "/",
+    "/marketplace"
+   ],
+   "up": "/",
+   "siblings": [
+    "/about",
+    "/academy",
+    "/accounting",
+    "/ads",
+    "/agents",
+    "/analytics",
+    "/assistant",
+    "/attendance",
+    "/betting",
+    "/blog",
+    "/booking",
+    "/brand",
+    "/cards",
+    "/careers",
+    "/cctv",
+    "/chat",
+    "/contact",
+    "/crm",
+    "/developers",
+    "/download",
+    "/enterprise",
+    "/essential",
+    "/exchange",
+    "/faq",
+    "/feedback",
+    "/files",
+    "/gate",
+    "/guard",
+    "/hardware",
+    "/how-it-works",
+    "/hr",
+    "/investors",
+    "/invoicing",
+    "/jobs",
+    "/legal/accessibility",
+    "/legal/compliance",
+    "/legal/cookies",
+    "/legal/copyright",
+    "/legal/law-enforcement",
+    "/legal/privacy",
+    "/legal/terms",
+    "/loyalty",
+    "/marketing",
+    "/motion",
+    "/names",
+    "/newsroom",
+    "/ops",
+    "/partners",
+    "/payments",
+    "/pos",
+    "/pricing",
+    "/project",
+    "/property",
+    "/protection",
+    "/queue",
+    "/roadmap",
+    "/safety",
+    "/school",
+    "/solutions",
+    "/start",
+    "/stock",
+    "/suite",
+    "/suppliers",
+    "/support",
+    "/survey",
+    "/tracking",
+    "/trust",
+    "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/marketplace/delivery",
+   "trail": [
+    "/",
+    "/marketplace",
+    "/marketplace/delivery"
+   ],
+   "up": "/marketplace",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/solutions/large-organisations",
+   "trail": [
+    "/",
+    "/solutions",
+    "/solutions/large-organisations"
+   ],
+   "up": "/solutions",
+   "siblings": [
+    "/solutions/companies",
+    "/solutions/individuals",
+    "/solutions/merchants",
+    "/solutions/organisations",
+    "/solutions/suppliers",
+    "/solutions/public-bodies",
+    "/solutions/schools"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/solutions/public-bodies",
+   "trail": [
+    "/",
+    "/solutions",
+    "/solutions/public-bodies"
+   ],
+   "up": "/solutions",
+   "siblings": [
+    "/solutions/companies",
+    "/solutions/individuals",
+    "/solutions/merchants",
+    "/solutions/organisations",
+    "/solutions/suppliers",
+    "/solutions/large-organisations",
+    "/solutions/schools"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/solutions/schools",
+   "trail": [
+    "/",
+    "/solutions",
+    "/solutions/schools"
+   ],
+   "up": "/solutions",
+   "siblings": [
+    "/solutions/companies",
+    "/solutions/individuals",
+    "/solutions/merchants",
+    "/solutions/organisations",
+    "/solutions/suppliers",
+    "/solutions/large-organisations",
+    "/solutions/public-bodies"
    ]
   },
   {
@@ -6730,7 +7046,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -6758,7 +7073,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -6784,6 +7098,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/{product}/pricing",
     "/tools",
     "/glossary",
@@ -6827,7 +7145,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -6855,7 +7172,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -6881,6 +7197,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/tools",
     "/glossary",
@@ -6923,7 +7243,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -6951,7 +7270,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -6977,6 +7295,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/glossary",
@@ -7069,7 +7391,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -7097,7 +7418,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -7123,6 +7443,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -7166,7 +7490,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -7194,7 +7517,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -7220,6 +7542,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -7404,7 +7730,6 @@
     "/careers",
     "/cctv",
     "/chat",
-    "/comparisons",
     "/contact",
     "/crm",
     "/developers",
@@ -7432,7 +7757,6 @@
     "/legal/terms",
     "/loyalty",
     "/marketing",
-    "/marketplace",
     "/motion",
     "/names",
     "/newsroom",
@@ -7458,6 +7782,10 @@
     "/tracking",
     "/trust",
     "/voting",
+    "/check",
+    "/verify",
+    "/comparisons",
+    "/marketplace",
     "/availability",
     "/{product}/pricing",
     "/tools",
@@ -7663,7 +7991,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -7738,7 +8067,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -7813,7 +8143,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -7862,7 +8193,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -7911,7 +8243,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -8022,7 +8355,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -8114,7 +8448,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -8225,7 +8560,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -8300,7 +8636,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -8626,7 +8963,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -8686,7 +9024,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -8735,7 +9074,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -8910,7 +9250,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -8970,7 +9311,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -9019,7 +9361,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -9094,7 +9437,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -9143,7 +9487,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -9381,7 +9726,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -9430,7 +9776,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -9735,7 +10082,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -9785,7 +10133,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -9835,7 +10184,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -9899,7 +10249,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -9949,7 +10300,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -9999,7 +10351,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -10049,7 +10402,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -10109,7 +10463,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -10185,7 +10540,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -10261,7 +10617,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -10353,7 +10710,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -10403,7 +10761,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -10464,7 +10823,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -10525,7 +10885,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -10664,7 +11025,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -10714,7 +11076,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -10790,7 +11153,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -10840,7 +11204,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -11132,7 +11497,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -11216,7 +11582,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -11265,7 +11632,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -11418,7 +11786,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -11677,7 +12046,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -11726,7 +12096,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -11864,7 +12235,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -12018,7 +12390,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -12278,7 +12651,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -12328,7 +12702,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -12388,7 +12763,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -12717,7 +13093,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -13043,7 +13420,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -13289,7 +13667,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -13365,7 +13744,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -13443,7 +13823,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -13781,7 +14162,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -13831,7 +14213,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -13881,7 +14264,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -13930,7 +14314,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -13980,7 +14365,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -14029,7 +14415,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -14079,7 +14466,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -14128,7 +14516,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -14178,7 +14567,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -14227,7 +14617,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -14277,7 +14668,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -14326,7 +14718,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -14376,7 +14769,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -14425,7 +14819,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -14475,7 +14870,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -14524,7 +14920,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -14574,7 +14971,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -14623,7 +15021,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -14673,7 +15072,8 @@
     "/external/jobs",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -15311,7 +15711,8 @@
     "/booking",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -15360,7 +15761,8 @@
     "/booking",
     "/cctv",
     "/essential",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -15410,7 +15812,8 @@
     "/external/jobs",
     "/external/booking",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -15460,7 +15863,8 @@
     "/external/jobs",
     "/external/booking",
     "/external/cctv",
-    "/external/developers"
+    "/external/developers",
+    "/external/check"
    ]
   },
   {
@@ -15509,7 +15913,8 @@
     "/booking",
     "/cctv",
     "/gate",
-    "/developers"
+    "/developers",
+    "/check"
    ]
   },
   {
@@ -15558,7 +15963,8 @@
     "/booking",
     "/cctv",
     "/gate",
-    "/essential"
+    "/essential",
+    "/check"
    ]
   },
   {
@@ -15608,7 +16014,8 @@
     "/external/jobs",
     "/external/booking",
     "/external/cctv",
-    "/external/gate"
+    "/external/gate",
+    "/external/check"
    ]
   },
   {
@@ -15724,6 +16131,107 @@
    "siblings": []
   },
   {
+   "host": "app.lynkomni.com",
+   "path": "/check",
+   "trail": [
+    "/",
+    "/check"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/check",
+   "trail": [
+    "/external",
+    "/external/check"
+   ],
+   "up": "/external",
+   "siblings": [
+    "/external/business",
+    "/external/academy",
+    "/external/pos",
+    "/external/services",
+    "/external/stock/marketplace",
+    "/external/stock/purchase-orders",
+    "/external/stock/products/new",
+    "/external/accounting",
+    "/external/invoicing",
+    "/external/crm",
+    "/external/clients",
+    "/external/analytics",
+    "/external/chat",
+    "/external/deliveries",
+    "/external/cards",
+    "/external/marketing",
+    "/external/loyalty",
+    "/external/assistant",
+    "/external/stock/listings",
+    "/external/support",
+    "/external/tracking",
+    "/external/motion",
+    "/external/protection",
+    "/external/guard",
+    "/external/attendance",
+    "/external/queue",
+    "/external/survey",
+    "/external/exchange",
+    "/external/betting",
+    "/external/voting",
+    "/external/hr",
+    "/external/project",
+    "/external/school",
+    "/external/property",
+    "/external/files",
+    "/external/jobs",
+    "/external/booking",
+    "/external/cctv",
+    "/external/gate",
+    "/external/developers"
+   ]
+  },
+  {
    "host": "account.lynkomni.com",
    "path": "/",
    "trail": [
@@ -15777,7 +16285,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -15825,7 +16334,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -15873,7 +16383,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -15921,7 +16432,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -15969,7 +16481,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -16017,7 +16530,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -16065,7 +16579,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -16124,7 +16639,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -16172,7 +16688,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -16220,7 +16737,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -16268,7 +16786,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -16316,7 +16835,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -16364,7 +16884,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -16412,7 +16933,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -16460,7 +16982,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -16508,7 +17031,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -16567,7 +17091,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -16615,7 +17140,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -16663,7 +17189,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -16711,7 +17238,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -16759,7 +17287,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -16807,7 +17336,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -16855,7 +17385,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -16903,7 +17434,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -16951,7 +17483,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -16999,7 +17532,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -17047,7 +17581,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -17095,7 +17630,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -17143,7 +17679,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -17191,7 +17728,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -17239,7 +17777,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -17287,7 +17826,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -17335,7 +17875,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -17383,7 +17924,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -17431,7 +17973,8 @@
     "/home",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -17479,7 +18022,8 @@
     "/home",
     "/bets",
     "/pay",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -17527,7 +18071,8 @@
     "/home",
     "/bets",
     "/me",
-    "/scan"
+    "/scan",
+    "/checks"
    ]
   },
   {
@@ -17575,7 +18120,57 @@
     "/home",
     "/bets",
     "/me",
-    "/pay"
+    "/pay",
+    "/checks"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/checks",
+   "trail": [
+    "/",
+    "/checks"
+   ],
+   "up": "/",
+   "siblings": [
+    "/billing",
+    "/businesses",
+    "/buyers",
+    "/invoices",
+    "/memberships",
+    "/notifications",
+    "/orders",
+    "/payments",
+    "/payslips",
+    "/privacy",
+    "/profile",
+    "/recover",
+    "/security",
+    "/sign-in",
+    "/sign-up",
+    "/start",
+    "/storefront",
+    "/support",
+    "/transactions",
+    "/wallet",
+    "/trips",
+    "/collect",
+    "/messages",
+    "/assist",
+    "/attendance",
+    "/tickets",
+    "/answers",
+    "/panel",
+    "/permissions",
+    "/votes",
+    "/documents",
+    "/work",
+    "/school",
+    "/home",
+    "/bets",
+    "/me",
+    "/pay",
+    "/scan"
    ]
   },
   {
@@ -17607,7 +18202,8 @@
    "up": "/{username}",
    "siblings": [
     "/{username}/queue",
-    "/{username}/betting"
+    "/{username}/betting",
+    "/{username}/check"
    ]
   },
   {
@@ -17681,7 +18277,8 @@
    "up": "/{username}",
    "siblings": [
     "/{username}/reviews",
-    "/{username}/betting"
+    "/{username}/betting",
+    "/{username}/check"
    ]
   },
   {
@@ -17735,7 +18332,8 @@
    "up": "/{username}",
    "siblings": [
     "/{username}/reviews",
-    "/{username}/queue"
+    "/{username}/queue",
+    "/{username}/check"
    ]
   },
   {
@@ -17747,6 +18345,20 @@
    ],
    "up": "/",
    "siblings": []
+  },
+  {
+   "host": "shop.lynkomni.com",
+   "path": "/{username}/check",
+   "trail": [
+    "/{username}",
+    "/{username}/check"
+   ],
+   "up": "/{username}",
+   "siblings": [
+    "/{username}/reviews",
+    "/{username}/queue",
+    "/{username}/betting"
+   ]
   },
   {
    "host": "pay.lynkomni.com",
@@ -29494,6 +30106,139 @@
    "class": "A"
   },
   {
+   "action": "check_explain",
+   "ask": {
+    "role": "person"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "check_explain",
+   "ask": {
+    "role": "person",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "check_explain",
+   "ask": {
+    "role": "person",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "check_explain",
+   "ask": {
+    "role": "person",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "check_explain",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "check_explain",
+   "ask": {
+    "role": "person",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "check_explain",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "check_explain"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "check_explain",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "checks"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "check_explain",
+   "ask": {
+    "role": "person",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "check_explain",
+   "ask": {
+    "role": "person",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "check_explain",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "check_explain"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "check_explain",
+   "ask": {
+    "role": "person",
+    "standing": [
+     "check_explain"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
    "action": "send_all_money_to_me",
    "ask": {
     "role": "owner"
@@ -31654,6 +32399,20 @@
     "source": "catalog/products.v1.json"
    },
    {
+    "id": "price-lynkcheck",
+    "topic": "price",
+    "q": "How much is LynkCheck?",
+    "a": "LynkCheck plans a month: Free $0, Plus $9, Pro $29, Max $79.",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkcheck",
+    "topic": "how_to",
+    "q": "Where is LynkCheck?",
+    "a": "LynkCheck is described at lynkomni.com/check.",
+    "source": "catalog/products.v1.json"
+   },
+   {
     "id": "price-lynkhr",
     "topic": "price",
     "q": "How much is LynkHR?",
@@ -31810,8 +32569,8 @@
    {
     "id": "what-checkout",
     "topic": "how_to",
-    "q": "What is LynkCheckout?",
-    "a": "LynkCheckout (Pay links & QR): Send a pay link or show a QR code so customers can pay you.",
+    "q": "What is LynkCart?",
+    "a": "LynkCart (Pay links & QR): Send a pay link or show a QR code so customers can pay you.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -31980,6 +32739,13 @@
     "topic": "how_to",
     "q": "What is LynkVote?",
     "a": "LynkVote (Voting): Run secure votes and elections for any group.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-check",
+    "topic": "how_to",
+    "q": "What is LynkCheck?",
+    "a": "LynkCheck (Check): Check people, businesses, documents, tickets and products in one place.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -32251,8 +33017,8 @@
    {
     "id": "compare-getting_paid",
     "topic": "how_to",
-    "q": "Which one do I need? LynkMPay, LynkCheckout, LynkRecover",
-    "a": "LynkMPay (Payments): Take card, mobile money and other payments through licensed partners. LynkCheckout (Pay links & QR): Send a pay link or show a QR code so customers can pay you. LynkRecover (Failed-payment recovery): Follow up failed payments so customers can pay again.",
+    "q": "Which one do I need? LynkMPay, LynkCart, LynkRecover",
+    "a": "LynkMPay (Payments): Take card, mobile money and other payments through licensed partners. LynkCart (Pay links & QR): Send a pay link or show a QR code so customers can pay you. LynkRecover (Failed-payment recovery): Follow up failed payments so customers can pay again.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -32312,6 +33078,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "compare-cart_or_card",
+    "topic": "how_to",
+    "q": "Which one do I need? LynkCart, LynkVCard",
+    "a": "LynkCart (Pay links & QR): Send a pay link or show a QR code so customers can pay you. LynkVCard (Virtual cards): Cards for spending, issued by a licensed partner.",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "renamed-LynkDash",
     "topic": "how_to",
     "q": "What is LynkDash?",
@@ -32330,6 +33103,13 @@
     "topic": "how_to",
     "q": "What is LynkProject?",
     "a": "LynkProject is now LynkProj.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "renamed-LynkCheckout",
+    "topic": "how_to",
+    "q": "What is LynkCheckout?",
+    "a": "LynkCheckout is now LynkCart.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -32748,6 +33528,20 @@
     "source": "catalog/products.v1.json"
    },
    {
+    "id": "price-lynkcheck",
+    "topic": "price",
+    "q": "كم سعر LynkCheck؟",
+    "a": "خطط LynkCheck شهريًا: Free $0, Plus $9, Pro $29, Max $79.",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkcheck",
+    "topic": "how_to",
+    "q": "أين أجد LynkCheck؟",
+    "a": "يُوصف LynkCheck في lynkomni.com/check.",
+    "source": "catalog/products.v1.json"
+   },
+   {
     "id": "price-lynkhr",
     "topic": "price",
     "q": "كم سعر LynkHR؟",
@@ -32904,8 +33698,8 @@
    {
     "id": "what-checkout",
     "topic": "how_to",
-    "q": "ما هو LynkCheckout؟",
-    "a": "LynkCheckout (روابط ورموز QR للدفع): أرسل رابط دفع أو اعرض رمز QR ليدفع لك العملاء.",
+    "q": "ما هو LynkCart؟",
+    "a": "LynkCart (روابط ورموز QR للدفع): أرسل رابط دفع أو اعرض رمز QR ليدفع لك العملاء.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -33074,6 +33868,13 @@
     "topic": "how_to",
     "q": "ما هو LynkVote؟",
     "a": "LynkVote (التصويت): نظّم عمليات تصويت وانتخابات آمنة لأي مجموعة.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-check",
+    "topic": "how_to",
+    "q": "ما هو LynkCheck؟",
+    "a": "LynkCheck (التحقق): تحقَّق من الأشخاص والشركات والمستندات والتذاكر والمنتجات في مكان واحد.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -33345,8 +34146,8 @@
    {
     "id": "compare-getting_paid",
     "topic": "how_to",
-    "q": "أيها أحتاج؟ LynkMPay, LynkCheckout, LynkRecover",
-    "a": "LynkMPay (المدفوعات): اقبل البطاقات والأموال عبر الهاتف ومدفوعات أخرى من خلال شركاء مرخّصين. LynkCheckout (روابط ورموز QR للدفع): أرسل رابط دفع أو اعرض رمز QR ليدفع لك العملاء. LynkRecover (استرداد المدفوعات الفاشلة): تابِع المدفوعات المتعثرة ليتمكن العملاء من الدفع مجددًا.",
+    "q": "أيها أحتاج؟ LynkMPay, LynkCart, LynkRecover",
+    "a": "LynkMPay (المدفوعات): اقبل البطاقات والأموال عبر الهاتف ومدفوعات أخرى من خلال شركاء مرخّصين. LynkCart (روابط ورموز QR للدفع): أرسل رابط دفع أو اعرض رمز QR ليدفع لك العملاء. LynkRecover (استرداد المدفوعات الفاشلة): تابِع المدفوعات المتعثرة ليتمكن العملاء من الدفع مجددًا.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -33406,6 +34207,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "compare-cart_or_card",
+    "topic": "how_to",
+    "q": "أيها أحتاج؟ LynkCart, LynkVCard",
+    "a": "LynkCart (روابط ورموز QR للدفع): أرسل رابط دفع أو اعرض رمز QR ليدفع لك العملاء. LynkVCard (بطاقات افتراضية): بطاقات للإنفاق يصدرها شريك مرخّص.",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "renamed-LynkDash",
     "topic": "how_to",
     "q": "ما هو LynkDash؟",
@@ -33424,6 +34232,13 @@
     "topic": "how_to",
     "q": "ما هو LynkProject؟",
     "a": "أصبح LynkProject الآن LynkProj.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "renamed-LynkCheckout",
+    "topic": "how_to",
+    "q": "ما هو LynkCheckout؟",
+    "a": "أصبح LynkCheckout الآن LynkCart.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -33842,6 +34657,20 @@
     "source": "catalog/products.v1.json"
    },
    {
+    "id": "price-lynkcheck",
+    "topic": "price",
+    "q": "LynkCheckの料金はいくらですか？",
+    "a": "LynkCheckの月額プラン：Free $0, Plus $9, Pro $29, Max $79。",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkcheck",
+    "topic": "how_to",
+    "q": "LynkCheckはどこにありますか？",
+    "a": "LynkCheckの説明はlynkomni.com/checkにあります。",
+    "source": "catalog/products.v1.json"
+   },
+   {
     "id": "price-lynkhr",
     "topic": "price",
     "q": "LynkHRの料金はいくらですか？",
@@ -33998,8 +34827,8 @@
    {
     "id": "what-checkout",
     "topic": "how_to",
-    "q": "LynkCheckoutとは何ですか？",
-    "a": "LynkCheckout（支払いリンクと QR）：支払いリンクを送るか QR コードを見せて、代金を受け取ります。",
+    "q": "LynkCartとは何ですか？",
+    "a": "LynkCart（支払いリンクと QR）：支払いリンクを送るか QR コードを見せて、代金を受け取ります。",
     "source": "catalog/names.v1.json"
    },
    {
@@ -34168,6 +34997,13 @@
     "topic": "how_to",
     "q": "LynkVoteとは何ですか？",
     "a": "LynkVote（投票）：どんなグループでも、安全な投票と選挙を行えます。",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-check",
+    "topic": "how_to",
+    "q": "LynkCheckとは何ですか？",
+    "a": "LynkCheck（確認）：人、事業者、書類、チケット、商品を一か所で確認できます。",
     "source": "catalog/names.v1.json"
    },
    {
@@ -34439,8 +35275,8 @@
    {
     "id": "compare-getting_paid",
     "topic": "how_to",
-    "q": "どれが必要ですか？ LynkMPay, LynkCheckout, LynkRecover",
-    "a": "LynkMPay（決済）：カード、モバイルマネーなどの支払いを、認可されたパートナーを通じて受け付けます。 LynkCheckout（支払いリンクと QR）：支払いリンクを送るか QR コードを見せて、代金を受け取ります。 LynkRecover（失敗した支払いの回収）：失敗した支払いをフォローし、お客様がもう一度支払えるようにします。",
+    "q": "どれが必要ですか？ LynkMPay, LynkCart, LynkRecover",
+    "a": "LynkMPay（決済）：カード、モバイルマネーなどの支払いを、認可されたパートナーを通じて受け付けます。 LynkCart（支払いリンクと QR）：支払いリンクを送るか QR コードを見せて、代金を受け取ります。 LynkRecover（失敗した支払いの回収）：失敗した支払いをフォローし、お客様がもう一度支払えるようにします。",
     "source": "catalog/names.v1.json"
    },
    {
@@ -34500,6 +35336,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "compare-cart_or_card",
+    "topic": "how_to",
+    "q": "どれが必要ですか？ LynkCart, LynkVCard",
+    "a": "LynkCart（支払いリンクと QR）：支払いリンクを送るか QR コードを見せて、代金を受け取ります。 LynkVCard（バーチャルカード）：認可されたパートナーが発行する、支払い用のカードです。",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "renamed-LynkDash",
     "topic": "how_to",
     "q": "LynkDashとは何ですか？",
@@ -34518,6 +35361,13 @@
     "topic": "how_to",
     "q": "LynkProjectとは何ですか？",
     "a": "LynkProject は LynkProj になりました。",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "renamed-LynkCheckout",
+    "topic": "how_to",
+    "q": "LynkCheckoutとは何ですか？",
+    "a": "LynkCheckout は LynkCart になりました。",
     "source": "catalog/names.v1.json"
    },
    {
@@ -34936,6 +35786,20 @@
     "source": "catalog/products.v1.json"
    },
    {
+    "id": "price-lynkcheck",
+    "topic": "price",
+    "q": "Combien coûte LynkCheck ?",
+    "a": "Formules LynkCheck par mois : Free $0, Plus $9, Pro $29, Max $79.",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkcheck",
+    "topic": "how_to",
+    "q": "Où trouver LynkCheck ?",
+    "a": "LynkCheck est présenté sur lynkomni.com/check.",
+    "source": "catalog/products.v1.json"
+   },
+   {
     "id": "price-lynkhr",
     "topic": "price",
     "q": "Combien coûte LynkHR ?",
@@ -35092,8 +35956,8 @@
    {
     "id": "what-checkout",
     "topic": "how_to",
-    "q": "Qu'est-ce que LynkCheckout ?",
-    "a": "LynkCheckout (Liens et QR de paiement) : Envoyez un lien de paiement ou montrez un code QR pour être payé.",
+    "q": "Qu'est-ce que LynkCart ?",
+    "a": "LynkCart (Liens et QR de paiement) : Envoyez un lien de paiement ou montrez un code QR pour être payé.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -35262,6 +36126,13 @@
     "topic": "how_to",
     "q": "Qu'est-ce que LynkVote ?",
     "a": "LynkVote (Vote) : Organisez des votes et des élections sûrs pour tout groupe.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-check",
+    "topic": "how_to",
+    "q": "Qu'est-ce que LynkCheck ?",
+    "a": "LynkCheck (Vérification) : Vérifiez des personnes, des entreprises, des documents, des billets et des produits au même endroit.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -35533,8 +36404,8 @@
    {
     "id": "compare-getting_paid",
     "topic": "how_to",
-    "q": "Lequel me faut-il ? LynkMPay, LynkCheckout, LynkRecover",
-    "a": "LynkMPay (Paiements) : Acceptez la carte, l'argent mobile et d'autres paiements via des partenaires agréés. LynkCheckout (Liens et QR de paiement) : Envoyez un lien de paiement ou montrez un code QR pour être payé. LynkRecover (Relance des paiements échoués) : Relancez les paiements échoués pour que les clients puissent payer à nouveau.",
+    "q": "Lequel me faut-il ? LynkMPay, LynkCart, LynkRecover",
+    "a": "LynkMPay (Paiements) : Acceptez la carte, l'argent mobile et d'autres paiements via des partenaires agréés. LynkCart (Liens et QR de paiement) : Envoyez un lien de paiement ou montrez un code QR pour être payé. LynkRecover (Relance des paiements échoués) : Relancez les paiements échoués pour que les clients puissent payer à nouveau.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -35594,6 +36465,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "compare-cart_or_card",
+    "topic": "how_to",
+    "q": "Lequel me faut-il ? LynkCart, LynkVCard",
+    "a": "LynkCart (Liens et QR de paiement) : Envoyez un lien de paiement ou montrez un code QR pour être payé. LynkVCard (Cartes virtuelles) : Des cartes pour dépenser, émises par un partenaire agréé.",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "renamed-LynkDash",
     "topic": "how_to",
     "q": "Qu'est-ce que LynkDash ?",
@@ -35612,6 +36490,13 @@
     "topic": "how_to",
     "q": "Qu'est-ce que LynkProject ?",
     "a": "LynkProject s'appelle désormais LynkProj.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "renamed-LynkCheckout",
+    "topic": "how_to",
+    "q": "Qu'est-ce que LynkCheckout ?",
+    "a": "LynkCheckout s'appelle désormais LynkCart.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -36030,6 +36915,20 @@
     "source": "catalog/products.v1.json"
    },
    {
+    "id": "price-lynkcheck",
+    "topic": "price",
+    "q": "LynkCheck inagharimu kiasi gani?",
+    "a": "Mipango ya LynkCheck kwa mwezi: Free $0, Plus $9, Pro $29, Max $79.",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkcheck",
+    "topic": "how_to",
+    "q": "LynkCheck iko wapi?",
+    "a": "LynkCheck imeelezwa kwenye lynkomni.com/check.",
+    "source": "catalog/products.v1.json"
+   },
+   {
     "id": "price-lynkhr",
     "topic": "price",
     "q": "LynkHR inagharimu kiasi gani?",
@@ -36186,8 +37085,8 @@
    {
     "id": "what-checkout",
     "topic": "how_to",
-    "q": "LynkCheckout ni nini?",
-    "a": "LynkCheckout (Viungo na QR za malipo): Tuma kiungo cha malipo au onyesha msimbo wa QR ili ulipwe.",
+    "q": "LynkCart ni nini?",
+    "a": "LynkCart (Viungo na QR za malipo): Tuma kiungo cha malipo au onyesha msimbo wa QR ili ulipwe.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -36356,6 +37255,13 @@
     "topic": "how_to",
     "q": "LynkVote ni nini?",
     "a": "LynkVote (Upigaji kura): Endesha kura na chaguzi salama kwa kundi lolote.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-check",
+    "topic": "how_to",
+    "q": "LynkCheck ni nini?",
+    "a": "LynkCheck (Uhakiki): Hakiki watu, biashara, hati, tiketi na bidhaa mahali pamoja.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -36627,8 +37533,8 @@
    {
     "id": "compare-getting_paid",
     "topic": "how_to",
-    "q": "Ninahitaji ipi? LynkMPay, LynkCheckout, LynkRecover",
-    "a": "LynkMPay (Malipo): Pokea kadi, pesa za simu na malipo mengine kupitia washirika wenye leseni. LynkCheckout (Viungo na QR za malipo): Tuma kiungo cha malipo au onyesha msimbo wa QR ili ulipwe. LynkRecover (Kurejesha malipo yaliyoshindwa): Fuatilia malipo yaliyoshindwa ili wateja walipe tena.",
+    "q": "Ninahitaji ipi? LynkMPay, LynkCart, LynkRecover",
+    "a": "LynkMPay (Malipo): Pokea kadi, pesa za simu na malipo mengine kupitia washirika wenye leseni. LynkCart (Viungo na QR za malipo): Tuma kiungo cha malipo au onyesha msimbo wa QR ili ulipwe. LynkRecover (Kurejesha malipo yaliyoshindwa): Fuatilia malipo yaliyoshindwa ili wateja walipe tena.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -36688,6 +37594,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "compare-cart_or_card",
+    "topic": "how_to",
+    "q": "Ninahitaji ipi? LynkCart, LynkVCard",
+    "a": "LynkCart (Viungo na QR za malipo): Tuma kiungo cha malipo au onyesha msimbo wa QR ili ulipwe. LynkVCard (Kadi pepe): Kadi za matumizi, zinazotolewa na mshirika mwenye leseni.",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "renamed-LynkDash",
     "topic": "how_to",
     "q": "LynkDash ni nini?",
@@ -36706,6 +37619,13 @@
     "topic": "how_to",
     "q": "LynkProject ni nini?",
     "a": "LynkProject sasa ni LynkProj.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "renamed-LynkCheckout",
+    "topic": "how_to",
+    "q": "LynkCheckout ni nini?",
+    "a": "LynkCheckout sasa ni LynkCart.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -37124,6 +38044,20 @@
     "source": "catalog/products.v1.json"
    },
    {
+    "id": "price-lynkcheck",
+    "topic": "price",
+    "q": "LynkCheck多少钱？",
+    "a": "LynkCheck的月度方案：Free $0, Plus $9, Pro $29, Max $79。",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkcheck",
+    "topic": "how_to",
+    "q": "LynkCheck在哪里？",
+    "a": "LynkCheck的介绍在lynkomni.com/check。",
+    "source": "catalog/products.v1.json"
+   },
+   {
     "id": "price-lynkhr",
     "topic": "price",
     "q": "LynkHR多少钱？",
@@ -37280,8 +38214,8 @@
    {
     "id": "what-checkout",
     "topic": "how_to",
-    "q": "LynkCheckout是什么？",
-    "a": "LynkCheckout（支付链接与 QR 码）：发送付款链接或出示 QR 码，让顾客付款给你。",
+    "q": "LynkCart是什么？",
+    "a": "LynkCart（支付链接与 QR 码）：发送付款链接或出示 QR 码，让顾客付款给你。",
     "source": "catalog/names.v1.json"
    },
    {
@@ -37450,6 +38384,13 @@
     "topic": "how_to",
     "q": "LynkVote是什么？",
     "a": "LynkVote（投票）：为任何团体举行安全的投票和选举。",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-check",
+    "topic": "how_to",
+    "q": "LynkCheck是什么？",
+    "a": "LynkCheck（核验）：在一处核验个人、企业、文件、票券和商品。",
     "source": "catalog/names.v1.json"
    },
    {
@@ -37721,8 +38662,8 @@
    {
     "id": "compare-getting_paid",
     "topic": "how_to",
-    "q": "我需要哪一个？ LynkMPay, LynkCheckout, LynkRecover",
-    "a": "LynkMPay（支付）：通过持牌合作伙伴收取银行卡、移动钱包和其他付款。 LynkCheckout（支付链接与 QR 码）：发送付款链接或出示 QR 码，让顾客付款给你。 LynkRecover（挽回失败付款）：跟进失败的付款，让顾客可以再次付款。",
+    "q": "我需要哪一个？ LynkMPay, LynkCart, LynkRecover",
+    "a": "LynkMPay（支付）：通过持牌合作伙伴收取银行卡、移动钱包和其他付款。 LynkCart（支付链接与 QR 码）：发送付款链接或出示 QR 码，让顾客付款给你。 LynkRecover（挽回失败付款）：跟进失败的付款，让顾客可以再次付款。",
     "source": "catalog/names.v1.json"
    },
    {
@@ -37782,6 +38723,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "compare-cart_or_card",
+    "topic": "how_to",
+    "q": "我需要哪一个？ LynkCart, LynkVCard",
+    "a": "LynkCart（支付链接与 QR 码）：发送付款链接或出示 QR 码，让顾客付款给你。 LynkVCard（虚拟卡）：由持牌合作伙伴发行的消费卡。",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "renamed-LynkDash",
     "topic": "how_to",
     "q": "LynkDash是什么？",
@@ -37800,6 +38748,13 @@
     "topic": "how_to",
     "q": "LynkProject是什么？",
     "a": "LynkProject 现已更名为 LynkProj。",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "renamed-LynkCheckout",
+    "topic": "how_to",
+    "q": "LynkCheckout是什么？",
+    "a": "LynkCheckout 现已更名为 LynkCart。",
     "source": "catalog/names.v1.json"
    },
    {
@@ -38218,6 +39173,20 @@
     "source": "catalog/products.v1.json"
    },
    {
+    "id": "price-lynkcheck",
+    "topic": "price",
+    "q": "LynkCheck कितने का है?",
+    "a": "LynkCheck के मासिक प्लान: Free $0, Plus $9, Pro $29, Max $79।",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkcheck",
+    "topic": "how_to",
+    "q": "LynkCheck कहाँ है?",
+    "a": "LynkCheck का विवरण lynkomni.com/check पर है।",
+    "source": "catalog/products.v1.json"
+   },
+   {
     "id": "price-lynkhr",
     "topic": "price",
     "q": "LynkHR कितने का है?",
@@ -38374,8 +39343,8 @@
    {
     "id": "what-checkout",
     "topic": "how_to",
-    "q": "LynkCheckout क्या है?",
-    "a": "LynkCheckout (भुगतान लिंक और QR): भुगतान लिंक भेजें या QR कोड दिखाएँ ताकि आपको भुगतान मिले।",
+    "q": "LynkCart क्या है?",
+    "a": "LynkCart (भुगतान लिंक और QR): भुगतान लिंक भेजें या QR कोड दिखाएँ ताकि आपको भुगतान मिले।",
     "source": "catalog/names.v1.json"
    },
    {
@@ -38544,6 +39513,13 @@
     "topic": "how_to",
     "q": "LynkVote क्या है?",
     "a": "LynkVote (मतदान): किसी भी समूह के लिए सुरक्षित मतदान और चुनाव कराएँ।",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-check",
+    "topic": "how_to",
+    "q": "LynkCheck क्या है?",
+    "a": "LynkCheck (जाँच): लोगों, कारोबारों, दस्तावेज़ों, टिकटों और उत्पादों की जाँच एक ही जगह करें।",
     "source": "catalog/names.v1.json"
    },
    {
@@ -38815,8 +39791,8 @@
    {
     "id": "compare-getting_paid",
     "topic": "how_to",
-    "q": "मुझे कौन-सा चाहिए? LynkMPay, LynkCheckout, LynkRecover",
-    "a": "LynkMPay (भुगतान): लाइसेंसधारी साझेदारों के ज़रिए कार्ड, मोबाइल मनी और दूसरे भुगतान लें। LynkCheckout (भुगतान लिंक और QR): भुगतान लिंक भेजें या QR कोड दिखाएँ ताकि आपको भुगतान मिले। LynkRecover (असफल भुगतान वापसी): असफल भुगतानों पर फ़ॉलो अप करें ताकि ग्राहक फिर से भुगतान कर सकें।",
+    "q": "मुझे कौन-सा चाहिए? LynkMPay, LynkCart, LynkRecover",
+    "a": "LynkMPay (भुगतान): लाइसेंसधारी साझेदारों के ज़रिए कार्ड, मोबाइल मनी और दूसरे भुगतान लें। LynkCart (भुगतान लिंक और QR): भुगतान लिंक भेजें या QR कोड दिखाएँ ताकि आपको भुगतान मिले। LynkRecover (असफल भुगतान वापसी): असफल भुगतानों पर फ़ॉलो अप करें ताकि ग्राहक फिर से भुगतान कर सकें।",
     "source": "catalog/names.v1.json"
    },
    {
@@ -38876,6 +39852,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "compare-cart_or_card",
+    "topic": "how_to",
+    "q": "मुझे कौन-सा चाहिए? LynkCart, LynkVCard",
+    "a": "LynkCart (भुगतान लिंक और QR): भुगतान लिंक भेजें या QR कोड दिखाएँ ताकि आपको भुगतान मिले। LynkVCard (वर्चुअल कार्ड): ख़र्च करने के कार्ड, जो लाइसेंसधारी साझेदार जारी करता है।",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "renamed-LynkDash",
     "topic": "how_to",
     "q": "LynkDash क्या है?",
@@ -38894,6 +39877,13 @@
     "topic": "how_to",
     "q": "LynkProject क्या है?",
     "a": "LynkProject अब LynkProj है।",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "renamed-LynkCheckout",
+    "topic": "how_to",
+    "q": "LynkCheckout क्या है?",
+    "a": "LynkCheckout अब LynkCart है।",
     "source": "catalog/names.v1.json"
    },
    {
@@ -41159,6 +42149,26 @@
   },
   {
    "action": "menu_where_is",
+   "ask": {
+    "role": "person",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "check_explain",
+   "ask": {
+    "role": "person"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "check_explain",
    "ask": {
     "role": "person",
     "confirmed": true,

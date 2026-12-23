@@ -11,7 +11,7 @@ the cloud; the cloud checks the plan and passes the request to the place's queue
 import hashlib, hmac, json, time
 
 from contract.tools.validate_contract import uuid4
-from core import queue_tickets as R
+from core import queue_tickets as R, checks as CK
 from services import billing
 
 DAY = 86400
@@ -253,7 +253,7 @@ class Queue:
             rows = dict(s.db.execute("select staff, count(*) from qu_checks where merchant=? and sign=? and at>=? group by staff", (merchant, sign, n - 30 * DAY)).fetchall())
             for staff, c in rows.items():
                 others = [v for k, v in rows.items() if k != staff]
-                if c >= PLEASE_CHECK_TIMES and others and c >= PLEASE_CHECK_TIMES * (sum(others) / len(others)): out.append({"staff": staff, "sign": sign, "times": c})
+                if c >= PLEASE_CHECK_TIMES and others and c >= PLEASE_CHECK_TIMES * (sum(others) / len(others)): out.append({"staff": staff, "sign": sign, "times": c, "check": CK.result("queue.staff_pattern", "flagged")})   # the one check engine: please_check, a person looks
         return out
 
     # ---- the person on a phone: the link or QR, LynkChat, basic phone

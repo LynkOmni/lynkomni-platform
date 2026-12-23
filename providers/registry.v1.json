@@ -2632,7 +2632,7 @@
     "visual": "state-coming-soon",
     "message": "Coming to your country soon."
    },
-   "notes": "SERVICES UPDATE 67.8 and 67.18: LynkMPay and LynkCheckout; the lender alone decides; LynkOmni never lends or holds money.",
+   "notes": "SERVICES UPDATE 67.8 and 67.18: LynkMPay and LynkCart; the lender alone decides; LynkOmni never lends or holds money.",
    "integrate": [
     "Sign the agreement through the Partner Hub and get sandbox credentials",
     "Write the real adapter next to the sandbox one behind the same interface",

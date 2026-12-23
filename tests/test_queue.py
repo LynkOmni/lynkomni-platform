@@ -127,7 +127,7 @@ class QueueTests(unittest.TestCase):
         self.k.call_again(self.c1); self.k.call_again(self.c1)
         with self.assertRaisesRegex(LocalRejection, "called_three_times"): self.k.call_again(self.c1)
         self.k.missed(self.c1)
-        self.assertEqual(self.k.check_ticket(a["number"]), {"valid": False, "state": "missed"})
+        self.assertEqual(self.k.check_ticket(a["number"]), {"valid": False, "state": "missed", "check": "not_passed"})
         self.box.advance(minutes=10); self.k.put_back(a["ticket_id"], self.staff)
         self.assertEqual(self.k.order("GEN").index(a["ticket_id"]), 3)                                    # after the next 3 people
         b = self.give(1)[0]
@@ -225,7 +225,7 @@ class QueueTests(unittest.TestCase):
         other = uuid4()
         for t in self.give(4): self.k.mark_priority(t["ticket_id"], self.staff)
         self.k.mark_priority(self.give(1)[0]["ticket_id"], other); self.sync()
-        self.assertEqual(self.q.please_check(self.m, now=T0), [{"staff": self.staff, "sign": "priority", "times": 4}])   # a flag, never an accusation
+        self.assertEqual(self.q.please_check(self.m, now=T0), [{"staff": self.staff, "sign": "priority", "times": 4, "check": "please_check"}])   # a flag, never an accusation
         printer = uuid4(); self.q.add_device(self.m, self.place, printer, "printer", self.boss, now=T0); self.q.device_health(self.m, printer, "paper_low", now=T0)
         self.assertEqual([d["health"] for d in self.q.devices(self.m, self.place)], ["ok", "paper_low"])
 

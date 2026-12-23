@@ -37,7 +37,8 @@
   "LynkPortal",
   "LynkVCards",
   "LynkGPS",
-  "LynkProject"
+  "LynkProject",
+  "LynkCheckout"
  ],
  "names": [
   {
@@ -58,11 +59,11 @@
   },
   {
    "id": "checkout",
-   "name": "LynkCheckout",
+   "name": "LynkCart",
    "kind": "engine",
    "family": "lynkcheckout",
    "icon": "product-checkout",
-   "spoken": "Link Checkout"
+   "spoken": "Link Cart"
   },
   {
    "id": "recover",
@@ -259,6 +260,14 @@
    "family": "lynkvote",
    "icon": "product-vote",
    "spoken": "Link Vote"
+  },
+  {
+   "id": "check",
+   "name": "LynkCheck",
+   "kind": "product",
+   "family": "lynkcheck",
+   "icon": "product-check",
+   "spoken": "Link Check"
   },
   {
    "id": "hr",
@@ -589,6 +598,11 @@
    "old": "LynkProject",
    "id": "project",
    "since": "2026-12-02"
+  },
+  {
+   "old": "LynkCheckout",
+   "id": "checkout",
+   "since": "2026-12-23"
   }
  ],
  "now_called_rule": "A retired name with a successor still finds the new name in search with a short \"now called\" note, and a person whose account is older than the change sees a one-time notice. A retired name appears only there; retired names without a successor are never shown. A renamed product adds its line here in the same change.",
@@ -695,6 +709,13 @@
     "dyna",
     "crest"
    ]
+  },
+  {
+   "id": "cart_or_card",
+   "names": [
+    "checkout",
+    "vcard"
+   ]
   }
  ],
  "similar_rule": "Names that sound alike or do neighbouring jobs are grouped here. Wherever one of them is explained (the note, search, LynkAssist, the product page), \"Which one do I need?\" shows the group side by side with each plain word and description. A new name that sounds like another joins a group in the same change.",
@@ -744,7 +765,7 @@
   },
   {
    "place": "customers",
-   "how": "Storefront, payment, queue, survey and card pages explain names like every screen; printed receipts and documents sent to customers end with one line per Lynk name they show, \"LynkCheckout: Pay links & QR\" (core/names.py paper_lines). Fiscal documents keep the tax authority's layout.",
+   "how": "Storefront, payment, queue, survey and card pages explain names like every screen; printed receipts and documents sent to customers end with one line per Lynk name they show, \"LynkCart: Pay links & QR\" (core/names.py paper_lines). Fiscal documents keep the tax authority's layout.",
    "build_section": "4"
   },
   {

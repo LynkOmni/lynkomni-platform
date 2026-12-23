@@ -115,20 +115,6 @@
    "status": "built"
   },
   {
-   "url": "https://lynkomni.com/about/facts",
-   "kind": "company",
-   "title_key": "seo_title_www-about-facts",
-   "description_key": "seo_desc_www-about-facts",
-   "breadcrumb": [
-    "/",
-    "/about",
-    "/about/facts"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "built"
-  },
-  {
    "url": "https://lynkomni.com/about/leadership",
    "kind": "company",
    "title_key": "seo_title_www-about-leadership",
@@ -190,20 +176,6 @@
    "status": "built"
   },
   {
-   "url": "https://lynkomni.com/ads/policy",
-   "kind": "page",
-   "title_key": "seo_title_www-ads-policy",
-   "description_key": "seo_desc_www-ads-policy",
-   "breadcrumb": [
-    "/",
-    "/ads",
-    "/ads/policy"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "built"
-  },
-  {
    "url": "https://lynkomni.com/agents",
    "kind": "page",
    "title_key": "seo_title_www-agents",
@@ -249,20 +221,6 @@
    "name": "LynkAssist",
    "plain_key": "nm_assist",
    "old_names": []
-  },
-  {
-   "url": "https://lynkomni.com/assistant/quality",
-   "kind": "page",
-   "title_key": "seo_title_www-assistant-quality",
-   "description_key": "seo_desc_www-assistant-quality",
-   "breadcrumb": [
-    "/",
-    "/assistant",
-    "/assistant/quality"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "built"
   },
   {
    "url": "https://lynkomni.com/attendance",
@@ -441,75 +399,6 @@
    "name": "LynkChat",
    "plain_key": "nm_chat",
    "old_names": []
-  },
-  {
-   "url": "https://lynkomni.com/comparisons",
-   "kind": "page",
-   "title_key": "seo_title_www-comparisons",
-   "description_key": "seo_desc_www-comparisons",
-   "breadcrumb": [
-    "/",
-    "/comparisons"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "built"
-  },
-  {
-   "url": "https://lynkomni.com/comparisons/online-only-tills",
-   "kind": "page",
-   "title_key": "seo_title_www-comparisons-online-only-tills",
-   "description_key": "seo_desc_www-comparisons-online-only-tills",
-   "breadcrumb": [
-    "/",
-    "/comparisons",
-    "/comparisons/online-only-tills"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "built"
-  },
-  {
-   "url": "https://lynkomni.com/comparisons/paper-records",
-   "kind": "page",
-   "title_key": "seo_title_www-comparisons-paper-records",
-   "description_key": "seo_desc_www-comparisons-paper-records",
-   "breadcrumb": [
-    "/",
-    "/comparisons",
-    "/comparisons/paper-records"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "built"
-  },
-  {
-   "url": "https://lynkomni.com/comparisons/separate-apps",
-   "kind": "page",
-   "title_key": "seo_title_www-comparisons-separate-apps",
-   "description_key": "seo_desc_www-comparisons-separate-apps",
-   "breadcrumb": [
-    "/",
-    "/comparisons",
-    "/comparisons/separate-apps"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "built"
-  },
-  {
-   "url": "https://lynkomni.com/comparisons/spreadsheets",
-   "kind": "page",
-   "title_key": "seo_title_www-comparisons-spreadsheets",
-   "description_key": "seo_desc_www-comparisons-spreadsheets",
-   "breadcrumb": [
-    "/",
-    "/comparisons",
-    "/comparisons/spreadsheets"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "built"
   },
   {
    "url": "https://lynkomni.com/contact",
@@ -772,20 +661,6 @@
    "status": "built"
   },
   {
-   "url": "https://lynkomni.com/hardware/check",
-   "kind": "page",
-   "title_key": "seo_title_www-hardware-check",
-   "description_key": "seo_desc_www-hardware-check",
-   "breadcrumb": [
-    "/",
-    "/hardware",
-    "/hardware/check"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "built"
-  },
-  {
    "url": "https://lynkomni.com/hardware/lease",
    "kind": "page",
    "title_key": "seo_title_www-hardware-lease",
@@ -798,20 +673,6 @@
    "langs": "all",
    "build_section": 5,
    "status": "planned"
-  },
-  {
-   "url": "https://lynkomni.com/hardware/works-with",
-   "kind": "page",
-   "title_key": "seo_title_www-hardware-works-with",
-   "description_key": "seo_desc_www-hardware-works-with",
-   "breadcrumb": [
-    "/",
-    "/hardware",
-    "/hardware/works-with"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "built"
   },
   {
    "url": "https://lynkomni.com/how-it-works",
@@ -1009,33 +870,6 @@
    "name": "LynkGrow",
    "plain_key": "nm_grow",
    "old_names": []
-  },
-  {
-   "url": "https://lynkomni.com/marketplace",
-   "kind": "page",
-   "title_key": "seo_title_www-marketplace",
-   "description_key": "seo_desc_www-marketplace",
-   "breadcrumb": [
-    "/",
-    "/marketplace"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "built"
-  },
-  {
-   "url": "https://lynkomni.com/marketplace/delivery",
-   "kind": "page",
-   "title_key": "seo_title_www-marketplace-delivery",
-   "description_key": "seo_desc_www-marketplace-delivery",
-   "breadcrumb": [
-    "/",
-    "/marketplace",
-    "/marketplace/delivery"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "built"
   },
   {
    "url": "https://lynkomni.com/motion",
@@ -1362,20 +1196,6 @@
    "status": "built"
   },
   {
-   "url": "https://lynkomni.com/solutions/large-organisations",
-   "kind": "solutions",
-   "title_key": "seo_title_www-solutions-large-organisations",
-   "description_key": "seo_desc_www-solutions-large-organisations",
-   "breadcrumb": [
-    "/",
-    "/solutions",
-    "/solutions/large-organisations"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "built"
-  },
-  {
    "url": "https://lynkomni.com/solutions/merchants",
    "kind": "solutions",
    "title_key": "seo_title_www-solutions-merchants",
@@ -1398,34 +1218,6 @@
     "/",
     "/solutions",
     "/solutions/organisations"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "built"
-  },
-  {
-   "url": "https://lynkomni.com/solutions/public-bodies",
-   "kind": "solutions",
-   "title_key": "seo_title_www-solutions-public-bodies",
-   "description_key": "seo_desc_www-solutions-public-bodies",
-   "breadcrumb": [
-    "/",
-    "/solutions",
-    "/solutions/public-bodies"
-   ],
-   "langs": "all",
-   "build_section": 5,
-   "status": "built"
-  },
-  {
-   "url": "https://lynkomni.com/solutions/schools",
-   "kind": "solutions",
-   "title_key": "seo_title_www-solutions-schools",
-   "description_key": "seo_desc_www-solutions-schools",
-   "breadcrumb": [
-    "/",
-    "/solutions",
-    "/solutions/schools"
    ],
    "langs": "all",
    "build_section": 5,
@@ -1604,6 +1396,243 @@
    "name": "LynkVote",
    "plain_key": "nm_vote",
    "old_names": []
+  },
+  {
+   "url": "https://lynkomni.com/check",
+   "kind": "product",
+   "title_key": "seo_title_www-check",
+   "description_key": "seo_desc_www-check",
+   "breadcrumb": [
+    "/",
+    "/check"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built",
+   "name": "LynkCheck",
+   "plain_key": "nm_check",
+   "old_names": []
+  },
+  {
+   "url": "https://lynkomni.com/verify",
+   "kind": "page",
+   "title_key": "seo_title_www-verify",
+   "description_key": "seo_desc_www-verify",
+   "breadcrumb": [
+    "/",
+    "/verify"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "planned"
+  },
+  {
+   "url": "https://lynkomni.com/about/facts",
+   "kind": "company",
+   "title_key": "seo_title_www-about-facts",
+   "description_key": "seo_desc_www-about-facts",
+   "breadcrumb": [
+    "/",
+    "/about",
+    "/about/facts"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/ads/policy",
+   "kind": "page",
+   "title_key": "seo_title_www-ads-policy",
+   "description_key": "seo_desc_www-ads-policy",
+   "breadcrumb": [
+    "/",
+    "/ads",
+    "/ads/policy"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/assistant/quality",
+   "kind": "page",
+   "title_key": "seo_title_www-assistant-quality",
+   "description_key": "seo_desc_www-assistant-quality",
+   "breadcrumb": [
+    "/",
+    "/assistant",
+    "/assistant/quality"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/comparisons",
+   "kind": "page",
+   "title_key": "seo_title_www-comparisons",
+   "description_key": "seo_desc_www-comparisons",
+   "breadcrumb": [
+    "/",
+    "/comparisons"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/comparisons/online-only-tills",
+   "kind": "page",
+   "title_key": "seo_title_www-comparisons-online-only-tills",
+   "description_key": "seo_desc_www-comparisons-online-only-tills",
+   "breadcrumb": [
+    "/",
+    "/comparisons",
+    "/comparisons/online-only-tills"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/comparisons/paper-records",
+   "kind": "page",
+   "title_key": "seo_title_www-comparisons-paper-records",
+   "description_key": "seo_desc_www-comparisons-paper-records",
+   "breadcrumb": [
+    "/",
+    "/comparisons",
+    "/comparisons/paper-records"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/comparisons/separate-apps",
+   "kind": "page",
+   "title_key": "seo_title_www-comparisons-separate-apps",
+   "description_key": "seo_desc_www-comparisons-separate-apps",
+   "breadcrumb": [
+    "/",
+    "/comparisons",
+    "/comparisons/separate-apps"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/comparisons/spreadsheets",
+   "kind": "page",
+   "title_key": "seo_title_www-comparisons-spreadsheets",
+   "description_key": "seo_desc_www-comparisons-spreadsheets",
+   "breadcrumb": [
+    "/",
+    "/comparisons",
+    "/comparisons/spreadsheets"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/hardware/check",
+   "kind": "page",
+   "title_key": "seo_title_www-hardware-check",
+   "description_key": "seo_desc_www-hardware-check",
+   "breadcrumb": [
+    "/",
+    "/hardware",
+    "/hardware/check"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/hardware/works-with",
+   "kind": "page",
+   "title_key": "seo_title_www-hardware-works-with",
+   "description_key": "seo_desc_www-hardware-works-with",
+   "breadcrumb": [
+    "/",
+    "/hardware",
+    "/hardware/works-with"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/marketplace",
+   "kind": "page",
+   "title_key": "seo_title_www-marketplace",
+   "description_key": "seo_desc_www-marketplace",
+   "breadcrumb": [
+    "/",
+    "/marketplace"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/marketplace/delivery",
+   "kind": "page",
+   "title_key": "seo_title_www-marketplace-delivery",
+   "description_key": "seo_desc_www-marketplace-delivery",
+   "breadcrumb": [
+    "/",
+    "/marketplace",
+    "/marketplace/delivery"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/solutions/large-organisations",
+   "kind": "solutions",
+   "title_key": "seo_title_www-solutions-large-organisations",
+   "description_key": "seo_desc_www-solutions-large-organisations",
+   "breadcrumb": [
+    "/",
+    "/solutions",
+    "/solutions/large-organisations"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/solutions/public-bodies",
+   "kind": "solutions",
+   "title_key": "seo_title_www-solutions-public-bodies",
+   "description_key": "seo_desc_www-solutions-public-bodies",
+   "breadcrumb": [
+    "/",
+    "/solutions",
+    "/solutions/public-bodies"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/solutions/schools",
+   "kind": "solutions",
+   "title_key": "seo_title_www-solutions-schools",
+   "description_key": "seo_desc_www-solutions-schools",
+   "breadcrumb": [
+    "/",
+    "/solutions",
+    "/solutions/schools"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
   },
   {
    "url": "https://lynkomni.com/voting/demo",
@@ -2160,6 +2189,19 @@
    "breadcrumb": [
     "/{username}",
     "/{username}/betting"
+   ],
+   "langs": "all",
+   "build_section": 7,
+   "status": "planned"
+  },
+  {
+   "url": "https://shop.lynkomni.com/{username}/check",
+   "kind": "site",
+   "title_key": "seo_title_shop-username-check",
+   "description_key": "seo_desc_shop-username-check",
+   "breadcrumb": [
+    "/{username}",
+    "/{username}/check"
    ],
    "langs": "all",
    "build_section": 7,
