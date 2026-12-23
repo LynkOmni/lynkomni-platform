@@ -3533,7 +3533,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/cold_goods.py register"
   },
   {
    "id": "points-expiry-notice",
