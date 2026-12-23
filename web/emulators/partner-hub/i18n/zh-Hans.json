@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "60010be6cfaf9c8317ee73d637d415d9d8ac8b121fc1cdc83fbc2f694421645d",
  "texts": {
   "hub_act_add_keys": "已添加密钥",
   "hub_act_approve": "已批准",
@@ -148,6 +148,7 @@
   "hub_slot_iot_sim": "定位器流量套餐",
   "hub_slot_live_video": "直播课程与活动",
   "hub_slot_logo_storage": "文件存储与扫描",
+  "hub_slot_mail_calendar": "邮箱和日历连接",
   "hub_slot_marketplace_partners": "市场供应商",
   "hub_slot_merchant_of_record": "数字销售的正式卖方",
   "hub_slot_mesh_relay": "LynkMesh 的近距离中继",

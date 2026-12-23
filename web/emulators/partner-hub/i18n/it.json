@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "60010be6cfaf9c8317ee73d637d415d9d8ac8b121fc1cdc83fbc2f694421645d",
  "texts": {
   "hub_act_add_keys": "Chiavi aggiunte",
   "hub_act_approve": "Approvato",
@@ -148,6 +148,7 @@
   "hub_slot_iot_sim": "Piani dati per localizzatori",
   "hub_slot_live_video": "Sessioni e lezioni dal vivo",
   "hub_slot_logo_storage": "Archiviazione e scansione dei file",
+  "hub_slot_mail_calendar": "Collegamento di email e calendario",
   "hub_slot_marketplace_partners": "Fornitori del marketplace",
   "hub_slot_merchant_of_record": "Venditore ufficiale per le vendite digitali",
   "hub_slot_mesh_relay": "Inoltro vicino per LynkMesh",

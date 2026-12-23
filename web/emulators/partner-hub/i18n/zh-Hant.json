@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "60010be6cfaf9c8317ee73d637d415d9d8ac8b121fc1cdc83fbc2f694421645d",
  "texts": {
   "hub_act_add_keys": "已新增金鑰",
   "hub_act_approve": "已核准",
@@ -148,6 +148,7 @@
   "hub_slot_iot_sim": "定位器數據方案",
   "hub_slot_live_video": "直播課程與活動",
   "hub_slot_logo_storage": "檔案儲存與掃描",
+  "hub_slot_mail_calendar": "信箱和行事曆連接",
   "hub_slot_marketplace_partners": "市集供應商",
   "hub_slot_merchant_of_record": "數位銷售的正式賣方",
   "hub_slot_mesh_relay": "LynkMesh 的近距離中繼",

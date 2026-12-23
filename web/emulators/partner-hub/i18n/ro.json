@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "60010be6cfaf9c8317ee73d637d415d9d8ac8b121fc1cdc83fbc2f694421645d",
  "texts": {
   "hub_act_add_keys": "Chei adăugate",
   "hub_act_approve": "Aprobat",
@@ -148,6 +148,7 @@
   "hub_slot_iot_sim": "Planuri de date pentru dispozitive de urmărire",
   "hub_slot_live_video": "Sesiuni și cursuri live",
   "hub_slot_logo_storage": "Stocare și scanare de fișiere",
+  "hub_slot_mail_calendar": "Conexiune email și calendar",
   "hub_slot_marketplace_partners": "Furnizori din piață",
   "hub_slot_merchant_of_record": "Vânzător oficial pentru vânzări digitale",
   "hub_slot_mesh_relay": "Releu din apropiere pentru LynkMesh",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "60010be6cfaf9c8317ee73d637d415d9d8ac8b121fc1cdc83fbc2f694421645d",
  "texts": {
   "hub_act_add_keys": "Ключовете са добавени",
   "hub_act_approve": "Одобрено",
@@ -148,6 +148,7 @@
   "hub_slot_iot_sim": "Планове за данни за тракери",
   "hub_slot_live_video": "Сесии и уроци на живо",
   "hub_slot_logo_storage": "Съхранение и сканиране на файлове",
+  "hub_slot_mail_calendar": "Връзка с имейл и календар",
   "hub_slot_marketplace_partners": "Доставчици на пазара",
   "hub_slot_merchant_of_record": "Официален търговец за дигитални продажби",
   "hub_slot_mesh_relay": "Близко реле за LynkMesh",

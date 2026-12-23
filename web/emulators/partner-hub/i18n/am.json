@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "60010be6cfaf9c8317ee73d637d415d9d8ac8b121fc1cdc83fbc2f694421645d",
  "texts": {
   "hub_act_add_keys": "ቁልፎች ታክለዋል",
   "hub_act_approve": "ጸድቋል",
@@ -148,6 +148,7 @@
   "hub_slot_iot_sim": "ለመከታተያዎች የመረጃ ጥቅሎች",
   "hub_slot_live_video": "የቀጥታ ክፍለ ጊዜዎች እና ትምህርቶች",
   "hub_slot_logo_storage": "የፋይል ማከማቻ እና ፍተሻ",
+  "hub_slot_mail_calendar": "የኢሜይልና የቀን መቁጠሪያ ግንኙነት",
   "hub_slot_marketplace_partners": "የገበያ አቅራቢዎች",
   "hub_slot_merchant_of_record": "ለዲጂታል ሽያጭ ይፋዊ ሻጭ",
   "hub_slot_mesh_relay": "ለLynkMesh በአቅራቢያ ማስተላለፊያ",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "60010be6cfaf9c8317ee73d637d415d9d8ac8b121fc1cdc83fbc2f694421645d",
  "texts": {
   "hub_act_add_keys": "Sleutels toegevoegd",
   "hub_act_approve": "Goedgekeurd",
@@ -148,6 +148,7 @@
   "hub_slot_iot_sim": "Databundels voor trackers",
   "hub_slot_live_video": "Livesessies en lessen",
   "hub_slot_logo_storage": "Bestandsopslag en controle",
+  "hub_slot_mail_calendar": "Koppeling van e-mail en agenda",
   "hub_slot_marketplace_partners": "Leveranciers van de marktplaats",
   "hub_slot_merchant_of_record": "Officiële verkoper voor digitale verkoop",
   "hub_slot_mesh_relay": "Doorgifte dichtbij voor LynkMesh",

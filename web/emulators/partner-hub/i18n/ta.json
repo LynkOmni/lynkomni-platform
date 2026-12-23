@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "60010be6cfaf9c8317ee73d637d415d9d8ac8b121fc1cdc83fbc2f694421645d",
  "texts": {
   "hub_act_add_keys": "சாவிகள் சேர்க்கப்பட்டன",
   "hub_act_approve": "ஒப்புதல் அளிக்கப்பட்டது",
@@ -148,6 +148,7 @@
   "hub_slot_iot_sim": "கண்காணிப்பான்களுக்கான தரவுத் திட்டங்கள்",
   "hub_slot_live_video": "நேரலை அமர்வுகளும் வகுப்புகளும்",
   "hub_slot_logo_storage": "கோப்புச் சேமிப்பும் சோதனையும்",
+  "hub_slot_mail_calendar": "மின்னஞ்சல் மற்றும் நாட்காட்டி இணைப்பு",
   "hub_slot_marketplace_partners": "சந்தை விநியோகஸ்தர்கள்",
   "hub_slot_merchant_of_record": "டிஜிட்டல் விற்பனைக்கான அதிகாரப்பூர்வ விற்பனையாளர்",
   "hub_slot_mesh_relay": "LynkMesh க்கான அருகிலுள்ள அஞ்சல்",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "60010be6cfaf9c8317ee73d637d415d9d8ac8b121fc1cdc83fbc2f694421645d",
  "texts": {
   "hub_act_add_keys": "Nøkler lagt til",
   "hub_act_approve": "Godkjent",
@@ -148,6 +148,7 @@
   "hub_slot_iot_sim": "Dataabonnementer for sporere",
   "hub_slot_live_video": "Direkte økter og klasser",
   "hub_slot_logo_storage": "Fillagring og skanning",
+  "hub_slot_mail_calendar": "Tilkobling av e-post og kalender",
   "hub_slot_marketplace_partners": "Leverandører på markedsplassen",
   "hub_slot_merchant_of_record": "Formell selger for digitalt salg",
   "hub_slot_mesh_relay": "Relé i nærheten for LynkMesh",

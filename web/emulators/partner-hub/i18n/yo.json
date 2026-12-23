@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "60010be6cfaf9c8317ee73d637d415d9d8ac8b121fc1cdc83fbc2f694421645d",
  "texts": {
   "hub_act_add_keys": "A ti fi kọ́kọ́rọ́ kún un",
   "hub_act_approve": "A ti fọwọ́ sí i",
@@ -148,6 +148,7 @@
   "hub_slot_iot_sim": "Àwọn ìdìpọ̀ dátà fún ẹ̀rọ ìtọpa",
   "hub_slot_live_video": "Ìpàdé àti kíláàsì tààrà",
   "hub_slot_logo_storage": "Ìpamọ́ fáìlì àti àyẹ̀wò",
+  "hub_slot_mail_calendar": "Ìsopọ̀ ímeèlì àti kàlẹ́ńdà",
   "hub_slot_marketplace_partners": "Àwọn olùpèsè ọjà",
   "hub_slot_merchant_of_record": "Olùtajà òṣìṣẹ́ fún títà orí ayélujára",
   "hub_slot_mesh_relay": "Ìtàn-káàkiri nítòsí fún LynkMesh",

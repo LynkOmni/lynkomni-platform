@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "60010be6cfaf9c8317ee73d637d415d9d8ac8b121fc1cdc83fbc2f694421645d",
  "texts": {
   "hub_act_add_keys": "שליסלען צוגעגעבן",
   "hub_act_approve": "באַשטעטיקט",
@@ -148,6 +148,7 @@
   "hub_slot_iot_sim": "דאַטן פּלענער פֿאַר נאָכשפּירער",
   "hub_slot_live_video": "לעבעדיקע סעסיעס און קלאַסן",
   "hub_slot_logo_storage": "טעקע שפּײַכלער און קאָנטראָל",
+  "hub_slot_mail_calendar": "פֿאַרבינדונג פֿון בליצפּאָסט און קאַלענדאַר",
   "hub_slot_marketplace_partners": "ליפֿערער פֿון דעם מאַרק",
   "hub_slot_merchant_of_record": "אָפֿיציעלער פֿאַרקויפֿער פֿאַר דיגיטאַלע פֿאַרקויפֿן",
   "hub_slot_mesh_relay": "נאָענטער רעלע פֿאַר LynkMesh",

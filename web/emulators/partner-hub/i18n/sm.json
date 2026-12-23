@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "60010be6cfaf9c8317ee73d637d415d9d8ac8b121fc1cdc83fbc2f694421645d",
  "texts": {
   "hub_act_add_keys": "Ua faʻaopoopo ki",
   "hub_act_approve": "Ua faʻamaonia",
@@ -148,6 +148,7 @@
   "hub_slot_iot_sim": "Fuafuaga faʻamatalaga mo masini mataʻitu",
   "hub_slot_live_video": "Vasega ma sauniga ola",
   "hub_slot_logo_storage": "Teuina ma suʻesuʻeina o faila",
+  "hub_slot_mail_calendar": "Fesootaʻiga o le imeli ma le kalena",
   "hub_slot_marketplace_partners": "Tagata tuʻuina oloa i le maketi",
   "hub_slot_merchant_of_record": "Faʻatau aloaʻia mo faʻatauga faʻatekinolosi",
   "hub_slot_mesh_relay": "Faʻasoa latalata mo LynkMesh",

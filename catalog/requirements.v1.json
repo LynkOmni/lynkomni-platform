@@ -1851,7 +1851,7 @@
    ],
    "step": 11,
    "text": "Shared account workspaces, mentions, tasks; email and calendar sync through providers",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "MOB-001",
@@ -2272,8 +2272,8 @@
    "proves": [
     "COL-001"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_crm03b.test.ts; project doc claude/lynkomni-crm03b-test.md"
   },
   {
    "id": "CRM-04",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "60010be6cfaf9c8317ee73d637d415d9d8ac8b121fc1cdc83fbc2f694421645d",
  "texts": {
   "hub_act_add_keys": "An ƙara maɓallai",
   "hub_act_approve": "An amince",
@@ -148,6 +148,7 @@
   "hub_slot_iot_sim": "Fakitin bayanai don na'urorin bibiya",
   "hub_slot_live_video": "Zaman kai tsaye da darussa",
   "hub_slot_logo_storage": "Ajiyar fayil da dubawa",
+  "hub_slot_mail_calendar": "Haɗin imel da kalanda",
   "hub_slot_marketplace_partners": "Masu samar da kaya na kasuwa",
   "hub_slot_merchant_of_record": "Mai sayarwa na hukuma don cinikin intanet",
   "hub_slot_mesh_relay": "Isar da saƙo na kusa don LynkMesh",

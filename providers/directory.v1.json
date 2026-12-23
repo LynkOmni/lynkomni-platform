@@ -11152,6 +11152,55 @@
     "BY"
    ],
    "cost": "paid"
+  },
+  {
+   "id": "google_workspace_mail_calendar",
+   "name": "Google Calendar and Gmail APIs",
+   "slots": [
+    "mail_calendar"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "oauth2_user",
+   "sandbox": "self_serve",
+   "route": "apply",
+   "signup": "https://console.cloud.google.com/",
+   "docs": "https://developers.google.com/calendar/api/guides/overview",
+   "ask_for": [
+    "OAuth client ID and secret, kept only in the secret store",
+    "verification for the calendar and email metadata scopes, with the security assessment Google asks for"
+   ],
+   "except_": [
+    "CN"
+   ],
+   "cost": "free"
+  },
+  {
+   "id": "microsoft_graph_mail_calendar",
+   "name": "Microsoft Graph (Outlook mail and calendar)",
+   "slots": [
+    "mail_calendar"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "oauth2_user",
+   "sandbox": "self_serve",
+   "route": "self_serve",
+   "signup": "https://entra.microsoft.com/",
+   "docs": "https://learn.microsoft.com/graph/outlook-calendar-concept-overview",
+   "ask_for": [
+    "application (client) ID and secret, kept only in the secret store",
+    "publisher verification for the delegated calendar and mail permissions"
+   ],
+   "cost": "free"
   }
  ],
  "authorities": {

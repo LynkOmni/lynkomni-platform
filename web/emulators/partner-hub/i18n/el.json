@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "60010be6cfaf9c8317ee73d637d415d9d8ac8b121fc1cdc83fbc2f694421645d",
  "texts": {
   "hub_act_add_keys": "Τα κλειδιά προστέθηκαν",
   "hub_act_approve": "Εγκρίθηκε",
@@ -148,6 +148,7 @@
   "hub_slot_iot_sim": "Πακέτα δεδομένων για συσκευές εντοπισμού",
   "hub_slot_live_video": "Ζωντανές συνεδρίες και μαθήματα",
   "hub_slot_logo_storage": "Αποθήκευση και σάρωση αρχείων",
+  "hub_slot_mail_calendar": "Σύνδεση email και ημερολογίου",
   "hub_slot_marketplace_partners": "Προμηθευτές της αγοράς",
   "hub_slot_merchant_of_record": "Επίσημος πωλητής για ψηφιακές πωλήσεις",
   "hub_slot_mesh_relay": "Κοντινός αναμεταδότης για το LynkMesh",

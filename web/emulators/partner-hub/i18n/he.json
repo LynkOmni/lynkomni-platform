@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "60010be6cfaf9c8317ee73d637d415d9d8ac8b121fc1cdc83fbc2f694421645d",
  "texts": {
   "hub_act_add_keys": "נוספו מפתחות",
   "hub_act_approve": "אושר",
@@ -148,6 +148,7 @@
   "hub_slot_iot_sim": "חבילות נתונים למכשירי מעקב",
   "hub_slot_live_video": "מפגשים ושיעורים חיים",
   "hub_slot_logo_storage": "אחסון וסריקת קבצים",
+  "hub_slot_mail_calendar": "חיבור אימייל ויומן",
   "hub_slot_marketplace_partners": "ספקי השוק",
   "hub_slot_merchant_of_record": "מוכר רשמי למכירות דיגיטליות",
   "hub_slot_mesh_relay": "ממסר קרוב עבור LynkMesh",

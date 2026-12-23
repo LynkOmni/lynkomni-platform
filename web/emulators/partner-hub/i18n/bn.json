@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "60010be6cfaf9c8317ee73d637d415d9d8ac8b121fc1cdc83fbc2f694421645d",
  "texts": {
   "hub_act_add_keys": "চাবি যোগ হয়েছে",
   "hub_act_approve": "অনুমোদিত",
@@ -148,6 +148,7 @@
   "hub_slot_iot_sim": "ট্র্যাকারের ডেটা প্ল্যান",
   "hub_slot_live_video": "লাইভ সেশন ও ক্লাস",
   "hub_slot_logo_storage": "ফাইল সংরক্ষণ ও যাচাই",
+  "hub_slot_mail_calendar": "ইমেল ও ক্যালেন্ডার সংযোগ",
   "hub_slot_marketplace_partners": "মার্কেটপ্লেস সরবরাহকারী",
   "hub_slot_merchant_of_record": "ডিজিটাল বিক্রির জন্য সরকারি বিক্রেতা",
   "hub_slot_mesh_relay": "LynkMesh এর জন্য কাছের রিলে",

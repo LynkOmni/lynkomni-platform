@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "60010be6cfaf9c8317ee73d637d415d9d8ac8b121fc1cdc83fbc2f694421645d",
  "texts": {
   "hub_act_add_keys": "Đã thêm khóa",
   "hub_act_approve": "Đã duyệt",
@@ -148,6 +148,7 @@
   "hub_slot_iot_sim": "Gói dữ liệu cho thiết bị định vị",
   "hub_slot_live_video": "Buổi học và phiên trực tiếp",
   "hub_slot_logo_storage": "Lưu trữ và quét tệp",
+  "hub_slot_mail_calendar": "Kết nối email và lịch",
   "hub_slot_marketplace_partners": "Nhà cung cấp sàn thương mại",
   "hub_slot_merchant_of_record": "Người bán chính thức cho bán hàng số",
   "hub_slot_mesh_relay": "Chuyển tiếp lân cận cho LynkMesh",
