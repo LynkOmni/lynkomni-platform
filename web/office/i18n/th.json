@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "276b538671c4536afbef4743da7d67ad1e5f979da5c3ab90c2b7ca171f21c036",
+ "source_sha256": "25c466c469927608867f6be08f6ac62da8ec2d367d0c18f4f44fd7429904c3f3",
  "texts": {
   "of_act_cash": "เงินสดที่ได้รับ: {amount}",
   "of_act_created": "เพิ่มเมื่อ {date}",
@@ -8116,6 +8116,14 @@
   "bi_ok_held": "บันทึกเป็นบิลและพักไว้ เพราะดูคล้ายกับบิลที่บันทึกไปแล้ว",
   "bi_ok_refused": "ปฏิเสธแล้ว ไม่มีอะไรเข้าสมุดบัญชี",
   "bi_ok_fetched": "ใหม่ {n} รายการ ได้รับแล้ว {twice} รายการ",
-  "bi_ok_photo": "เพิ่มแล้ว โปรดตรวจสอบก่อนยืนยัน"
+  "bi_ok_photo": "เพิ่มแล้ว โปรดตรวจสอบก่อนยืนยัน",
+  "ct_f_order": "วิธีลงนาม",
+  "ct_o_in_order": "ทีละคนตามลำดับ",
+  "ct_o_together": "ทุกคนพร้อมกัน",
+  "ct_as_signer_refuse": "ปฏิเสธในฐานะผู้ลงนาม",
+  "ct_waits_sign": "ยังไม่ได้ลงนาม",
+  "ct_old_wording": "มีถ้อยคำใหม่กว่าในคลัง: {list}",
+  "ct_take_new": "ใช้ถ้อยคำล่าสุด",
+  "ct_waits_partner": "กำลังรอพันธมิตรตรวจสอบตัวตน"
  }
 }

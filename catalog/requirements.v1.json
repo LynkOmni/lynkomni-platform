@@ -8478,6 +8478,253 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_prj_more.test.ts; project doc claude/lynkomni-lynkproj-tasks.md"
+  },
+  {
+   "id": "FIL-02",
+   "title": "Five signers in order, each on the exact version",
+   "does": "Fifty signers at most, one after another, and the same person typed twice in other letters",
+   "products": [
+    "lynkfiles"
+   ],
+   "passes": "Nobody signs before their turn; the contract starts on 6 March, the day of the last signature",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fil_more.test.ts; project doc claude/lynkomni-lynkfiles-tasks.md"
+  },
+  {
+   "id": "FIL-03",
+   "title": "Everyone signs at once and one person refuses",
+   "does": "Three signers together, a refusal, a new version and a second round",
+   "products": [
+    "lynkfiles"
+   ],
+   "passes": "The refusal stays on record; the second round completes at $1,100,000",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fil_more.test.ts; project doc claude/lynkomni-lynkfiles-tasks.md"
+  },
+  {
+   "id": "FIL-04",
+   "title": "The signing link ends and the identity answer comes too late",
+   "does": "30 days over the end of February, a refused check and a late one",
+   "products": [
+    "lynkfiles"
+   ],
+   "passes": "A late answer signs nothing; in force from 6 March, the day it was confirmed",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fil_more.test.ts; project doc claude/lynkomni-lynkfiles-tasks.md"
+  },
+  {
+   "id": "FIL-05",
+   "title": "Changing the value never changes a word",
+   "does": "A clause moves on twice in the library while a contract is a draft",
+   "products": [
+    "lynkfiles"
+   ],
+   "passes": "The wording stays until the newest is taken on purpose; dates that do not exist are refused",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fil_more.test.ts; project doc claude/lynkomni-lynkfiles-tasks.md"
+  },
+  {
+   "id": "FIL-06",
+   "title": "Three amendments and two renewals over four years",
+   "does": "Amendments signed before and after automatic renewals",
+   "products": [
+    "lynkfiles"
+   ],
+   "passes": "The end, value and notice in force are right on every day, up to 30 June 2030",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fil_more.test.ts; project doc claude/lynkomni-lynkfiles-tasks.md"
+  },
+  {
+   "id": "FIL-07",
+   "title": "Obligations over a leap year and an early end",
+   "does": "Monthly, yearly and single duties; the contract is ended on 10 March 2028",
+   "products": [
+    "lynkfiles"
+   ],
+   "passes": "Twelve month-end reports in the year; nothing falls due after the early end",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fil_more.test.ts; project doc claude/lynkomni-lynkfiles-tasks.md"
+  },
+  {
+   "id": "FIL-08",
+   "title": "A year of renewals across twelve contracts",
+   "does": "One contract ends each month of 2028; half renew by themselves",
+   "products": [
+    "lynkfiles"
+   ],
+   "passes": "Warnings at 90, 60 and 30 days; 7 renewals, 7 expiries, month ends stay month ends",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fil_more.test.ts; project doc claude/lynkomni-lynkfiles-tasks.md"
+  },
+  {
+   "id": "FIL-09",
+   "title": "Contract numbers are never used twice",
+   "does": "Drafts deleted, a contract sent, one signed and one held",
+   "products": [
+    "lynkfiles"
+   ],
+   "passes": "Numbers never come back; sent and signed contracts stay; LynkCRM gets read-only copies",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fil_more.test.ts; project doc claude/lynkomni-lynkfiles-tasks.md"
+  },
+  {
+   "id": "FIL-10",
+   "title": "The review reads the terms in force",
+   "does": "An amendment puts right a short notice and a long renewal",
+   "products": [
+    "lynkfiles"
+   ],
+   "passes": "The findings go from four to one; the end is flagged at 90 days, not at 91",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fil_more.test.ts; project doc claude/lynkomni-lynkfiles-tasks.md"
+  },
+  {
+   "id": "FIL-11",
+   "title": "One search over thirty agreements",
+   "does": "Close words in clauses, parties and obligations",
+   "products": [
+    "lynkfiles"
+   ],
+   "passes": "Ten found and ranked by hand-worked points; never more than 20 shown",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fil_more.test.ts; project doc claude/lynkomni-lynkfiles-tasks.md"
+  },
+  {
+   "id": "FIL-12",
+   "title": "A letter from the contract's own terms",
+   "does": "Money with no, two and three decimals; badly written field names",
+   "products": [
+    "lynkfiles"
+   ],
+   "passes": "1,200,000.00 USD in the letter; no field in brackets ever reaches the signer",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fil_more.test.ts; project doc claude/lynkomni-lynkfiles-tasks.md"
+  },
+  {
+   "id": "FIL-13",
+   "title": "One policy to 500 people",
+   "does": "A pasted list with 23 rows that have a problem",
+   "products": [
+    "lynkfiles"
+   ],
+   "passes": "477 sent, 23 kept with their reason; 400 signed, 10 refused, 67 waiting",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fil_more.test.ts; project doc claude/lynkomni-lynkfiles-tasks.md"
+  },
+  {
+   "id": "FIL-14",
+   "title": "A visitor form open for 90 days",
+   "does": "Four visitors, a text that changes and a last day",
+   "products": [
+    "lynkfiles"
+   ],
+   "passes": "One document each, on the text of that day; nothing after 1 April",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fil_more.test.ts; project doc claude/lynkomni-lynkfiles-tasks.md"
+  },
+  {
+   "id": "FIL-15",
+   "title": "A legal hold while the contract is out for signature",
+   "does": "The signer signs during the hold; the hold is lifted in August",
+   "products": [
+    "lynkfiles"
+   ],
+   "passes": "The held contract does not change; then it is in force from 4 May, the day it was signed",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fil_more.test.ts; project doc claude/lynkomni-lynkfiles-tasks.md"
+  },
+  {
+   "id": "FIL-16",
+   "title": "File types, versions and storage to the last byte",
+   "does": "Programs and sound named as something else, eleven versions, the 5 GB limit",
+   "products": [
+    "lynkfiles"
+   ],
+   "passes": "All refused by their bytes; one byte over the plan is refused",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_fil.py; project doc claude/lynkomni-lynkfiles-tasks.md"
+  },
+  {
+   "id": "FIL-17",
+   "title": "A shared link cannot be guessed",
+   "does": "Wrong passwords, blocked downloads, the last second and the recycle bin",
+   "products": [
+    "lynkfiles"
+   ],
+   "passes": "After five wrong tries it waits 15 minutes, even for the right password; it ends to the second",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_fil.py; project doc claude/lynkomni-lynkfiles-tasks.md"
+  },
+  {
+   "id": "FIL-18",
+   "title": "A signature holds to one text whatever happens",
+   "does": "A new version, a deletion, a late partner answer and a legal hold during signing",
+   "products": [
+    "lynkfiles"
+   ],
+   "passes": "Open requests end with a changed or deleted file; a signed document is never deleted",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_fil.py; project doc claude/lynkomni-lynkfiles-tasks.md"
+  },
+  {
+   "id": "FIL-19",
+   "title": "Every file opens only where its own service allows",
+   "does": "Ten kinds of record against eight roles, and another business",
+   "products": [
+    "lynkfiles"
+   ],
+   "passes": "Exactly 10 of 80 open; the other business reaches nothing in ten attempts",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_fil.py; project doc claude/lynkomni-lynkfiles-tasks.md"
+  },
+  {
+   "id": "FIL-20",
+   "title": "Approvals and document requests keep their order",
+   "does": "Four approvers, a change halfway, a certificate sent twice",
+   "products": [
+    "lynkfiles"
+   ],
+   "passes": "A change sends the route back; a checked document cannot be swapped",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_fil.py; project doc claude/lynkomni-lynkfiles-tasks.md"
   }
  ]
 }

@@ -3121,7 +3121,26 @@
    ],
    "tasks_target": 20,
    "johnny_tasks": [
-    "FIL-01"
+    "FIL-01",
+    "FIL-02",
+    "FIL-03",
+    "FIL-04",
+    "FIL-05",
+    "FIL-06",
+    "FIL-07",
+    "FIL-08",
+    "FIL-09",
+    "FIL-10",
+    "FIL-11",
+    "FIL-12",
+    "FIL-13",
+    "FIL-14",
+    "FIL-15",
+    "FIL-16",
+    "FIL-17",
+    "FIL-18",
+    "FIL-19",
+    "FIL-20"
    ],
    "status": "building",
    "compared": "2026-12-18"

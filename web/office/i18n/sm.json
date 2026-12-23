@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "276b538671c4536afbef4743da7d67ad1e5f979da5c3ab90c2b7ca171f21c036",
+ "source_sha256": "25c466c469927608867f6be08f6ac62da8ec2d367d0c18f4f44fd7429904c3f3",
  "texts": {
   "of_act_cash": "Tupe ua maua: {amount}",
   "of_act_created": "Faaopoopo i le {date}",
@@ -8116,6 +8116,14 @@
   "bi_ok_held": "Ua tusia o se pili ma taofia, auā e foliga tutusa ma se pili ua uma ona tusia.",
   "bi_ok_refused": "Ua teena. E leai se mea na ulufale i tusi.",
   "bi_ok_fetched": "{n} fou, {twice} ua uma ona maua",
-  "bi_ok_photo": "Ua faʻaopoopo. Siaki aʻo leʻi faʻamaonia."
+  "bi_ok_photo": "Ua faʻaopoopo. Siaki aʻo leʻi faʻamaonia.",
+  "ct_f_order": "Auala latou te saini ai",
+  "ct_o_in_order": "Tasi i le isi",
+  "ct_o_together": "O tagata uma i le taimi e tasi",
+  "ct_as_signer_refuse": "Teena o le tagata saini",
+  "ct_waits_sign": "E leʻi sainia",
+  "ct_old_wording": "O loʻo i ai ni upu fou i le faletusi: {list}",
+  "ct_take_new": "Faaaoga upu aupito fou",
+  "ct_waits_partner": "O loʻo faatali mo le paaga o le faasinomaga"
  }
 }

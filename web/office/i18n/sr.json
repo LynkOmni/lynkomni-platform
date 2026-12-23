@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "276b538671c4536afbef4743da7d67ad1e5f979da5c3ab90c2b7ca171f21c036",
+ "source_sha256": "25c466c469927608867f6be08f6ac62da8ec2d367d0c18f4f44fd7429904c3f3",
  "texts": {
   "of_act_cash": "Примљена готовина: {amount}",
   "of_act_created": "Додато {date}",
@@ -8116,6 +8116,14 @@
   "bi_ok_held": "Унет као рачун и задржан, јер личи на већ унети рачун.",
   "bi_ok_refused": "Одбијен. Ништа није ушло у књиге.",
   "bi_ok_fetched": "{n} нових, {twice} већ примљено",
-  "bi_ok_photo": "Додато. Проверите га пре потврде."
+  "bi_ok_photo": "Додато. Проверите га пре потврде.",
+  "ct_f_order": "Како потписују",
+  "ct_o_in_order": "Један за другим",
+  "ct_o_together": "Сви одједном",
+  "ct_as_signer_refuse": "Одбиј као потписник",
+  "ct_waits_sign": "Још није потписано",
+  "ct_old_wording": "Новији текст у библиотеци: {list}",
+  "ct_take_new": "Узми најновији текст",
+  "ct_waits_partner": "Чека се партнер за идентитет"
  }
 }

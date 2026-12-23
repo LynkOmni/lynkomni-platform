@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "276b538671c4536afbef4743da7d67ad1e5f979da5c3ab90c2b7ca171f21c036",
+ "source_sha256": "25c466c469927608867f6be08f6ac62da8ec2d367d0c18f4f44fd7429904c3f3",
  "texts": {
   "of_act_cash": "Otrzymana gotówka: {amount}",
   "of_act_created": "Dodano {date}",
@@ -8116,6 +8116,14 @@
   "bi_ok_held": "Wprowadzono jako fakturę i wstrzymano, bo wygląda jak już wprowadzona.",
   "bi_ok_refused": "Odrzucono. Nic nie trafiło do ksiąg.",
   "bi_ok_fetched": "{n} nowych, {twice} już odebranych",
-  "bi_ok_photo": "Dodano. Sprawdź ją przed potwierdzeniem."
+  "bi_ok_photo": "Dodano. Sprawdź ją przed potwierdzeniem.",
+  "ct_f_order": "Sposób podpisywania",
+  "ct_o_in_order": "Jedna osoba po drugiej",
+  "ct_o_together": "Wszyscy naraz",
+  "ct_as_signer_refuse": "Odmów jako podpisujący",
+  "ct_waits_sign": "Jeszcze nie podpisano",
+  "ct_old_wording": "Nowsze brzmienie w bibliotece: {list}",
+  "ct_take_new": "Użyj najnowszego brzmienia",
+  "ct_waits_partner": "Czekamy na partnera tożsamości"
  }
 }

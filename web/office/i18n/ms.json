@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "276b538671c4536afbef4743da7d67ad1e5f979da5c3ab90c2b7ca171f21c036",
+ "source_sha256": "25c466c469927608867f6be08f6ac62da8ec2d367d0c18f4f44fd7429904c3f3",
  "texts": {
   "of_act_cash": "Tunai diterima: {amount}",
   "of_act_created": "Ditambah pada {date}",
@@ -8116,6 +8116,14 @@
   "bi_ok_held": "Dimasukkan sebagai bil dan ditahan, kerana ia kelihatan seperti yang sudah dimasukkan.",
   "bi_ok_refused": "Ditolak. Tiada satu pun masuk ke dalam buku.",
   "bi_ok_fetched": "{n} baharu, {twice} sudah diterima",
-  "bi_ok_photo": "Ditambah. Semak sebelum mengesahkan."
+  "bi_ok_photo": "Ditambah. Semak sebelum mengesahkan.",
+  "ct_f_order": "Cara mereka menandatangani",
+  "ct_o_in_order": "Seorang demi seorang",
+  "ct_o_together": "Semua serentak",
+  "ct_as_signer_refuse": "Tolak sebagai penandatangan",
+  "ct_waits_sign": "Belum ditandatangani",
+  "ct_old_wording": "Ada teks lebih baharu dalam pustaka: {list}",
+  "ct_take_new": "Guna teks terbaharu",
+  "ct_waits_partner": "Menunggu rakan kongsi identiti"
  }
 }

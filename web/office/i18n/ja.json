@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "276b538671c4536afbef4743da7d67ad1e5f979da5c3ab90c2b7ca171f21c036",
+ "source_sha256": "25c466c469927608867f6be08f6ac62da8ec2d367d0c18f4f44fd7429904c3f3",
  "texts": {
   "of_act_cash": "受け取った現金: {amount}",
   "of_act_created": "{date} に追加",
@@ -8116,6 +8116,14 @@
   "bi_ok_held": "入力済みのものに似ているため、請求書として入力して保留にしました。",
   "bi_ok_refused": "却下しました。帳簿には何も入っていません。",
   "bi_ok_fetched": "新規 {n} 件、受信済み {twice} 件",
-  "bi_ok_photo": "追加しました。確定する前に確認してください。"
+  "bi_ok_photo": "追加しました。確定する前に確認してください。",
+  "ct_f_order": "署名の進め方",
+  "ct_o_in_order": "1人ずつ順番に",
+  "ct_o_together": "全員同時に",
+  "ct_as_signer_refuse": "署名者として断る",
+  "ct_waits_sign": "まだ署名されていません",
+  "ct_old_wording": "ライブラリに新しい文言があります: {list}",
+  "ct_take_new": "最新の文言を使う",
+  "ct_waits_partner": "本人確認パートナーを待っています"
  }
 }

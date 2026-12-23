@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "276b538671c4536afbef4743da7d67ad1e5f979da5c3ab90c2b7ca171f21c036",
+ "source_sha256": "25c466c469927608867f6be08f6ac62da8ec2d367d0c18f4f44fd7429904c3f3",
  "texts": {
   "of_act_cash": "已收現金：{amount}",
   "of_act_created": "{date} 新增",
@@ -8116,6 +8116,14 @@
   "bi_ok_held": "已輸入為帳單並暫緩，因為它與已輸入的一張相似。",
   "bi_ok_refused": "已拒絕。沒有任何內容進入帳簿。",
   "bi_ok_fetched": "{n} 張新增，{twice} 張已收到過",
-  "bi_ok_photo": "已新增。請在確認前核對。"
+  "bi_ok_photo": "已新增。請在確認前核對。",
+  "ct_f_order": "簽署方式",
+  "ct_o_in_order": "依次簽署",
+  "ct_o_together": "所有人同時簽署",
+  "ct_as_signer_refuse": "以簽署人身分拒簽",
+  "ct_waits_sign": "尚未簽署",
+  "ct_old_wording": "條款庫中有更新的措辭：{list}",
+  "ct_take_new": "使用最新措辭",
+  "ct_waits_partner": "正在等待身分核驗合作夥伴"
  }
 }

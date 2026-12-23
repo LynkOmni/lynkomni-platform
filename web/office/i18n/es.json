@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "276b538671c4536afbef4743da7d67ad1e5f979da5c3ab90c2b7ca171f21c036",
+ "source_sha256": "25c466c469927608867f6be08f6ac62da8ec2d367d0c18f4f44fd7429904c3f3",
  "texts": {
   "of_act_cash": "Efectivo recibido: {amount}",
   "of_act_created": "Añadido el {date}",
@@ -8116,6 +8116,14 @@
   "bi_ok_held": "Registrada como factura y retenida, porque se parece a una ya registrada.",
   "bi_ok_refused": "Rechazada. Nada entró en los libros.",
   "bi_ok_fetched": "{n} nuevas, {twice} ya recibidas",
-  "bi_ok_photo": "Añadida. Compruébala antes de confirmar."
+  "bi_ok_photo": "Añadida. Compruébala antes de confirmar.",
+  "ct_f_order": "Cómo firman",
+  "ct_o_in_order": "Uno tras otro",
+  "ct_o_together": "Todos a la vez",
+  "ct_as_signer_refuse": "Rechazar como firmante",
+  "ct_waits_sign": "Aún sin firmar",
+  "ct_old_wording": "Redacción más reciente en la biblioteca: {list}",
+  "ct_take_new": "Usar la redacción más reciente",
+  "ct_waits_partner": "Esperando al socio de identidad"
  }
 }

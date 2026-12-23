@@ -1479,5 +1479,6 @@
  "po_change_task": "Change a task",
  "po_f_units_done": "Units done",
  "po_f_units_planned": "Units planned",
- "po_f_commitment": "Commitment this bill pays"
+ "po_f_commitment": "Commitment this bill pays",
+ "agr_why_field_name": "Write field names in small letters with no spaces, such as start_day. Please change: {list}"
 }

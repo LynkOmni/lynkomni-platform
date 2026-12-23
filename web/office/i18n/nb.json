@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "276b538671c4536afbef4743da7d67ad1e5f979da5c3ab90c2b7ca171f21c036",
+ "source_sha256": "25c466c469927608867f6be08f6ac62da8ec2d367d0c18f4f44fd7429904c3f3",
  "texts": {
   "of_act_cash": "Kontanter mottatt: {amount}",
   "of_act_created": "Lagt til {date}",
@@ -8116,6 +8116,14 @@
   "bi_ok_held": "Lagt inn som regning og holdt tilbake, fordi den ligner en som allerede er lagt inn.",
   "bi_ok_refused": "Avslått. Ingenting kom inn i bøkene.",
   "bi_ok_fetched": "{n} nye, {twice} allerede mottatt",
-  "bi_ok_photo": "Lagt til. Kontroller den før du bekrefter."
+  "bi_ok_photo": "Lagt til. Kontroller den før du bekrefter.",
+  "ct_f_order": "Slik signerer de",
+  "ct_o_in_order": "Én etter én",
+  "ct_o_together": "Alle samtidig",
+  "ct_as_signer_refuse": "Avslå som signataren",
+  "ct_waits_sign": "Ikke signert ennå",
+  "ct_old_wording": "Nyere ordlyd i biblioteket: {list}",
+  "ct_take_new": "Bruk den nyeste ordlyden",
+  "ct_waits_partner": "Venter på identitetspartneren"
  }
 }

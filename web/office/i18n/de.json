@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "276b538671c4536afbef4743da7d67ad1e5f979da5c3ab90c2b7ca171f21c036",
+ "source_sha256": "25c466c469927608867f6be08f6ac62da8ec2d367d0c18f4f44fd7429904c3f3",
  "texts": {
   "of_act_cash": "Bargeld erhalten: {amount}",
   "of_act_created": "Hinzugefügt am {date}",
@@ -8116,6 +8116,14 @@
   "bi_ok_held": "Als Rechnung erfasst und zurückgehalten, weil sie einer bereits erfassten ähnelt.",
   "bi_ok_refused": "Abgelehnt. Nichts ist in die Bücher gelangt.",
   "bi_ok_fetched": "{n} neu, {twice} bereits empfangen",
-  "bi_ok_photo": "Hinzugefügt. Bitte vor dem Bestätigen prüfen."
+  "bi_ok_photo": "Hinzugefügt. Bitte vor dem Bestätigen prüfen.",
+  "ct_f_order": "Reihenfolge beim Unterschreiben",
+  "ct_o_in_order": "Nacheinander",
+  "ct_o_together": "Alle gleichzeitig",
+  "ct_as_signer_refuse": "Als unterschreibende Person ablehnen",
+  "ct_waits_sign": "Noch nicht unterschrieben",
+  "ct_old_wording": "Neuerer Wortlaut in der Bibliothek: {list}",
+  "ct_take_new": "Neuesten Wortlaut übernehmen",
+  "ct_waits_partner": "Warten auf den Identitätspartner"
  }
 }

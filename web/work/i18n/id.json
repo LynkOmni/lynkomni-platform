@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "e38e2bd2c9c164f716cb9db1465fde3b51c759e53c7972602d3ad52cbd866c9d",
+ "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
  "texts": {
   "wk_accept": "Terima",
   "wk_answers": "{n} jawaban",
@@ -1486,6 +1486,7 @@
   "po_change_task": "Ubah tugas",
   "po_f_units_done": "Unit selesai",
   "po_f_units_planned": "Unit direncanakan",
-  "po_f_commitment": "Komitmen yang dibayar tagihan ini"
+  "po_f_commitment": "Komitmen yang dibayar tagihan ini",
+  "agr_why_field_name": "Tulis nama kolom dengan huruf kecil tanpa spasi, seperti start_day. Harap ubah: {list}"
  }
 }

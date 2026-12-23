@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "276b538671c4536afbef4743da7d67ad1e5f979da5c3ab90c2b7ca171f21c036",
+ "source_sha256": "25c466c469927608867f6be08f6ac62da8ec2d367d0c18f4f44fd7429904c3f3",
  "texts": {
   "of_act_cash": "Kuɗin hannu da aka karɓa: {amount}",
   "of_act_created": "An ƙara a {date}",
@@ -8116,6 +8116,14 @@
   "bi_ok_held": "An shigar a matsayin takardar kuɗi kuma an riƙe ta, domin tana kama da wadda aka riga aka shigar.",
   "bi_ok_refused": "An ƙi. Babu abin da ya shiga littattafai.",
   "bi_ok_fetched": "{n} sababbi, {twice} an riga an karɓa",
-  "bi_ok_photo": "An ƙara. Duba ta kafin ka tabbatar."
+  "bi_ok_photo": "An ƙara. Duba ta kafin ka tabbatar.",
+  "ct_f_order": "Yadda za su sa hannu",
+  "ct_o_in_order": "Ɗaya bayan ɗaya",
+  "ct_o_together": "Duka a lokaci guda",
+  "ct_as_signer_refuse": "Ƙi a matsayin mai sa hannu",
+  "ct_waits_sign": "Ba a sa hannu ba tukuna",
+  "ct_old_wording": "Akwai sabbin kalmomi a ɗakin: {list}",
+  "ct_take_new": "Yi amfani da sabbin kalmomi",
+  "ct_waits_partner": "Ana jiran abokin hulɗa na shaida"
  }
 }

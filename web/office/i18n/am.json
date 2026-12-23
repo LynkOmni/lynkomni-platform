@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "276b538671c4536afbef4743da7d67ad1e5f979da5c3ab90c2b7ca171f21c036",
+ "source_sha256": "25c466c469927608867f6be08f6ac62da8ec2d367d0c18f4f44fd7429904c3f3",
  "texts": {
   "of_act_cash": "የተቀበለ ጥሬ ገንዘብ: {amount}",
   "of_act_created": "{date} ላይ ታክሏል",
@@ -8116,6 +8116,14 @@
   "bi_ok_held": "ቀድሞ ከገባ ጋር ስለሚመሳሰል እንደ ሂሳብ ገብቶ ታግዷል።",
   "bi_ok_refused": "ውድቅ ተደርጓል። ወደ መዝገቦቹ ምንም አልገባም።",
   "bi_ok_fetched": "{n} አዲስ፣ {twice} ቀድሞ የተቀበሉ",
-  "bi_ok_photo": "ታክሏል። ከማረጋገጥዎ በፊት ይፈትሹት።"
+  "bi_ok_photo": "ታክሏል። ከማረጋገጥዎ በፊት ይፈትሹት።",
+  "ct_f_order": "እንዴት እንደሚፈርሙ",
+  "ct_o_in_order": "አንዱ ከሌላው በኋላ",
+  "ct_o_together": "ሁሉም በአንድ ጊዜ",
+  "ct_as_signer_refuse": "እንደ ፈራሚ እምቢ በል",
+  "ct_waits_sign": "ገና አልተፈረመም",
+  "ct_old_wording": "በቤተ መጻሕፍቱ ውስጥ አዲስ አጻጻፍ አለ፦ {list}",
+  "ct_take_new": "አዲሱን አጻጻፍ ተጠቀም",
+  "ct_waits_partner": "የማንነት አጋሩን በመጠበቅ ላይ"
  }
 }

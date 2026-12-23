@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "276b538671c4536afbef4743da7d67ad1e5f979da5c3ab90c2b7ca171f21c036",
+ "source_sha256": "25c466c469927608867f6be08f6ac62da8ec2d367d0c18f4f44fd7429904c3f3",
  "texts": {
   "of_act_cash": "Alınan nakit: {amount}",
   "of_act_created": "{date} tarihinde eklendi",
@@ -8116,6 +8116,14 @@
   "bi_ok_held": "Fatura olarak girildi ve bekletildi, çünkü daha önce girilmiş birine benziyor.",
   "bi_ok_refused": "Reddedildi. Defterlere hiçbir şey girmedi.",
   "bi_ok_fetched": "{n} yeni, {twice} zaten alınmış",
-  "bi_ok_photo": "Eklendi. Onaylamadan önce denetleyin."
+  "bi_ok_photo": "Eklendi. Onaylamadan önce denetleyin.",
+  "ct_f_order": "Nasıl imzalarlar",
+  "ct_o_in_order": "Birbiri ardına",
+  "ct_o_together": "Hepsi aynı anda",
+  "ct_as_signer_refuse": "İmzalayan olarak reddet",
+  "ct_waits_sign": "Henüz imzalanmadı",
+  "ct_old_wording": "Kitaplıkta daha yeni metin var: {list}",
+  "ct_take_new": "En yeni metni kullan",
+  "ct_waits_partner": "Kimlik ortağı bekleniyor"
  }
 }

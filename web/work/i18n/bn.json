@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "e38e2bd2c9c164f716cb9db1465fde3b51c759e53c7972602d3ad52cbd866c9d",
+ "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
  "texts": {
   "wk_accept": "গ্রহণ করুন",
   "wk_answers": "{n}টি উত্তর",
@@ -1486,6 +1486,7 @@
   "po_change_task": "একটি কাজ বদলান",
   "po_f_units_done": "সম্পন্ন একক",
   "po_f_units_planned": "পরিকল্পিত একক",
-  "po_f_commitment": "এই বিল যে প্রতিশ্রুতি মেটায়"
+  "po_f_commitment": "এই বিল যে প্রতিশ্রুতি মেটায়",
+  "agr_why_field_name": "ঘরের নাম ছোট হাতের ইংরেজি অক্ষরে, ফাঁক ছাড়া লিখুন, যেমন start_day। বদলান: {list}"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "e38e2bd2c9c164f716cb9db1465fde3b51c759e53c7972602d3ad52cbd866c9d",
+ "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
  "texts": {
   "wk_accept": "ஏற்கவும்",
   "wk_answers": "{n} பதில்கள்",
@@ -1486,6 +1486,7 @@
   "po_change_task": "பணியை மாற்று",
   "po_f_units_done": "முடிந்த அலகுகள்",
   "po_f_units_planned": "திட்டமிட்ட அலகுகள்",
-  "po_f_commitment": "இந்த ரசீது செலுத்தும் உறுதிமொழி"
+  "po_f_commitment": "இந்த ரசீது செலுத்தும் உறுதிமொழி",
+  "agr_why_field_name": "புலப் பெயர்களை இடைவெளி இல்லாமல் சிறிய ஆங்கில எழுத்துகளில் எழுதுங்கள், உதாரணமாக start_day. மாற்றுங்கள்: {list}"
  }
 }

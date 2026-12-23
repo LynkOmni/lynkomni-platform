@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "276b538671c4536afbef4743da7d67ad1e5f979da5c3ab90c2b7ca171f21c036",
+ "source_sha256": "25c466c469927608867f6be08f6ac62da8ec2d367d0c18f4f44fd7429904c3f3",
  "texts": {
   "of_act_cash": "Owó ọwọ́ tí a gbà: {amount}",
   "of_act_created": "A fi kún un ní {date}",
@@ -8116,6 +8116,14 @@
   "bi_ok_held": "A tẹ̀ ẹ́ gẹ́gẹ́ bí ìwé owó a sì dá a dúró, nítorí ó jọ èyí tí a ti tẹ̀ tẹ́lẹ̀.",
   "bi_ok_refused": "A kọ̀ ọ́. Kò sí ohun tó wọ inú ìwé àkọsílẹ̀.",
   "bi_ok_fetched": "{n} tuntun, {twice} ti dé tẹ́lẹ̀",
-  "bi_ok_photo": "A ti fi kún un. Ṣàyẹ̀wò rẹ̀ kí o tó jẹ́rìí sí i."
+  "bi_ok_photo": "A ti fi kún un. Ṣàyẹ̀wò rẹ̀ kí o tó jẹ́rìí sí i.",
+  "ct_f_order": "Bí wọ́n ṣe ń fọwọ́ sí i",
+  "ct_o_in_order": "Ẹnì kan tẹ̀lé ẹnì kejì",
+  "ct_o_together": "Gbogbo wọn lẹ́ẹ̀kan náà",
+  "ct_as_signer_refuse": "Kọ̀ ọ́ bí ẹni tó ń fọwọ́ sí i",
+  "ct_waits_sign": "A kò tíì fọwọ́ sí i",
+  "ct_old_wording": "Ọ̀rọ̀ tuntun wà nínú ilé ìkówèésí: {list}",
+  "ct_take_new": "Lo ọ̀rọ̀ tó tuntun jù",
+  "ct_waits_partner": "À ń dúró de alábàáṣiṣẹ́pọ̀ ìdánimọ̀"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "276b538671c4536afbef4743da7d67ad1e5f979da5c3ab90c2b7ca171f21c036",
+ "source_sha256": "25c466c469927608867f6be08f6ac62da8ec2d367d0c18f4f44fd7429904c3f3",
  "texts": {
   "of_act_cash": "نقد رقم ملي: {amount}",
   "of_act_created": "{date} تي شامل ڪيو ويو",
@@ -8116,6 +8116,14 @@
   "bi_ok_held": "بل طور داخل ٿيو ۽ روڪيو ويو، ڇاڪاڻ ته اهو اڳ داخل ٿيل بل جهڙو لڳي ٿو.",
   "bi_ok_refused": "رد ٿيو. کاتن ۾ ڪجهه به نه ويو.",
   "bi_ok_fetched": "{n} نوان، {twice} اڳ ۾ مليل",
-  "bi_ok_photo": "شامل ٿيو. تصديق کان اڳ ان کي جانچيو."
+  "bi_ok_photo": "شامل ٿيو. تصديق کان اڳ ان کي جانچيو.",
+  "ct_f_order": "اهي ڪيئن صحيح ڪندا",
+  "ct_o_in_order": "هڪ ٻئي پٺيان",
+  "ct_o_together": "سڀ گڏجي",
+  "ct_as_signer_refuse": "صحيح ڪندڙ طور انڪار ڪريو",
+  "ct_waits_sign": "اڃا صحيح ناهي ٿي",
+  "ct_old_wording": "لائبريري ۾ نئين عبارت آهي: {list}",
+  "ct_take_new": "سڀ کان نئين عبارت وٺو",
+  "ct_waits_partner": "سڃاڻپ واري ڀائيوار جو انتظار آهي"
  }
 }

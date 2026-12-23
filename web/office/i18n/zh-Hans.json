@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "276b538671c4536afbef4743da7d67ad1e5f979da5c3ab90c2b7ca171f21c036",
+ "source_sha256": "25c466c469927608867f6be08f6ac62da8ec2d367d0c18f4f44fd7429904c3f3",
  "texts": {
   "of_act_cash": "已收现金：{amount}",
   "of_act_created": "{date} 添加",
@@ -8116,6 +8116,14 @@
   "bi_ok_held": "已录入为账单并暂缓，因为它与已录入的一张相似。",
   "bi_ok_refused": "已拒绝。没有任何内容进入账簿。",
   "bi_ok_fetched": "{n} 张新增，{twice} 张已收到过",
-  "bi_ok_photo": "已添加。请在确认前核对。"
+  "bi_ok_photo": "已添加。请在确认前核对。",
+  "ct_f_order": "签署方式",
+  "ct_o_in_order": "依次签署",
+  "ct_o_together": "所有人同时签署",
+  "ct_as_signer_refuse": "以签署人身份拒签",
+  "ct_waits_sign": "尚未签署",
+  "ct_old_wording": "条款库中有更新的措辞：{list}",
+  "ct_take_new": "使用最新措辞",
+  "ct_waits_partner": "正在等待身份核验合作伙伴"
  }
 }

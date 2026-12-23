@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "e38e2bd2c9c164f716cb9db1465fde3b51c759e53c7972602d3ad52cbd866c9d",
+ "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
  "texts": {
   "wk_accept": "ยอมรับ",
   "wk_answers": "{n} คำตอบ",
@@ -1486,6 +1486,7 @@
   "po_change_task": "เปลี่ยนงาน",
   "po_f_units_done": "หน่วยที่เสร็จแล้ว",
   "po_f_units_planned": "หน่วยที่วางแผนไว้",
-  "po_f_commitment": "ภาระผูกพันที่บิลนี้ชำระ"
+  "po_f_commitment": "ภาระผูกพันที่บิลนี้ชำระ",
+  "agr_why_field_name": "เขียนชื่อช่องด้วยอักษรอังกฤษตัวเล็กโดยไม่เว้นวรรค เช่น start_day โปรดเปลี่ยน: {list}"
  }
 }

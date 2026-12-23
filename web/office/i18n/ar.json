@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "276b538671c4536afbef4743da7d67ad1e5f979da5c3ab90c2b7ca171f21c036",
+ "source_sha256": "25c466c469927608867f6be08f6ac62da8ec2d367d0c18f4f44fd7429904c3f3",
  "texts": {
   "of_act_cash": "النقد المستلم: {amount}",
   "of_act_created": "أُضيف في {date}",
@@ -8116,6 +8116,14 @@
   "bi_ok_held": "أُدخلت كفاتورة وحُجزت، لأنها تشبه فاتورة مُدخلة من قبل.",
   "bi_ok_refused": "رُفضت. لم يدخل شيء إلى الدفاتر.",
   "bi_ok_fetched": "{n} جديدة، {twice} مستلمة من قبل",
-  "bi_ok_photo": "أُضيفت. راجعها قبل التأكيد."
+  "bi_ok_photo": "أُضيفت. راجعها قبل التأكيد.",
+  "ct_f_order": "طريقة التوقيع",
+  "ct_o_in_order": "واحدًا بعد الآخر",
+  "ct_o_together": "الجميع في وقت واحد",
+  "ct_as_signer_refuse": "الرفض بصفة الموقّع",
+  "ct_waits_sign": "لم يوقّع بعد",
+  "ct_old_wording": "صياغة أحدث في المكتبة: {list}",
+  "ct_take_new": "استخدام أحدث صياغة",
+  "ct_waits_partner": "بانتظار شريك التحقق من الهوية"
  }
 }

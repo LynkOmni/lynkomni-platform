@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "276b538671c4536afbef4743da7d67ad1e5f979da5c3ab90c2b7ca171f21c036",
+ "source_sha256": "25c466c469927608867f6be08f6ac62da8ec2d367d0c18f4f44fd7429904c3f3",
  "texts": {
   "of_act_cash": "Contant ontvangen: {amount}",
   "of_act_created": "Toegevoegd op {date}",
@@ -8116,6 +8116,14 @@
   "bi_ok_held": "Ingevoerd als factuur en vastgehouden, omdat ze lijkt op een al ingevoerde factuur.",
   "bi_ok_refused": "Geweigerd. Er is niets in de boeken gekomen.",
   "bi_ok_fetched": "{n} nieuw, {twice} al ontvangen",
-  "bi_ok_photo": "Toegevoegd. Controleer haar voordat je bevestigt."
+  "bi_ok_photo": "Toegevoegd. Controleer haar voordat je bevestigt.",
+  "ct_f_order": "Hoe ze tekenen",
+  "ct_o_in_order": "Na elkaar",
+  "ct_o_together": "Allemaal tegelijk",
+  "ct_as_signer_refuse": "Weigeren als ondertekenaar",
+  "ct_waits_sign": "Nog niet getekend",
+  "ct_old_wording": "Nieuwere tekst in de bibliotheek: {list}",
+  "ct_take_new": "Nieuwste tekst gebruiken",
+  "ct_waits_partner": "Wachten op de identiteitspartner"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "276b538671c4536afbef4743da7d67ad1e5f979da5c3ab90c2b7ca171f21c036",
+ "source_sha256": "25c466c469927608867f6be08f6ac62da8ec2d367d0c18f4f44fd7429904c3f3",
  "texts": {
   "of_act_cash": "نقد رقم وصول: {amount}",
   "of_act_created": "{date} کو شامل کیا گیا",
@@ -8116,6 +8116,14 @@
   "bi_ok_held": "بل کے طور پر درج ہوا اور روک لیا گیا، کیونکہ یہ پہلے سے درج بل جیسا لگتا ہے۔",
   "bi_ok_refused": "مسترد ہو گیا۔ کھاتوں میں کچھ نہیں گیا۔",
   "bi_ok_fetched": "{n} نئے، {twice} پہلے سے موصول",
-  "bi_ok_photo": "شامل ہو گیا۔ تصدیق سے پہلے اسے جانچ لیں۔"
+  "bi_ok_photo": "شامل ہو گیا۔ تصدیق سے پہلے اسے جانچ لیں۔",
+  "ct_f_order": "وہ کیسے دستخط کریں گے",
+  "ct_o_in_order": "ایک کے بعد ایک",
+  "ct_o_together": "سب ایک ساتھ",
+  "ct_as_signer_refuse": "دستخط کنندہ کے طور پر انکار کریں",
+  "ct_waits_sign": "ابھی دستخط نہیں ہوئے",
+  "ct_old_wording": "لائبریری میں نئی عبارت ہے: {list}",
+  "ct_take_new": "تازہ ترین عبارت لیں",
+  "ct_waits_partner": "شناختی شراکت دار کا انتظار ہے"
  }
 }

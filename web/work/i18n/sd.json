@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "e38e2bd2c9c164f716cb9db1465fde3b51c759e53c7972602d3ad52cbd866c9d",
+ "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
  "texts": {
   "wk_accept": "قبول ڪريو",
   "wk_answers": "{n} جواب",
@@ -1486,6 +1486,7 @@
   "po_change_task": "ڪو ڪم بدلايو",
   "po_f_units_done": "مڪمل ٿيل يونٽ",
   "po_f_units_planned": "رٿيل يونٽ",
-  "po_f_commitment": "اهو واعدو جيڪو هي بل ادا ڪري ٿو"
+  "po_f_commitment": "اهو واعدو جيڪو هي بل ادا ڪري ٿو",
+  "agr_why_field_name": "خانن جا نالا ننڍن لاطيني اکرن ۾ بنا خال جي لکو، جيئن start_day. مهرباني ڪري بدلايو: {list}"
  }
 }

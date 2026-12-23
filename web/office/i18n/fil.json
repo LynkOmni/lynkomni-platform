@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "276b538671c4536afbef4743da7d67ad1e5f979da5c3ab90c2b7ca171f21c036",
+ "source_sha256": "25c466c469927608867f6be08f6ac62da8ec2d367d0c18f4f44fd7429904c3f3",
  "texts": {
   "of_act_cash": "Natanggap na cash: {amount}",
   "of_act_created": "Idinagdag noong {date}",
@@ -8116,6 +8116,14 @@
   "bi_ok_held": "Naipasok bilang bill at pinigil, dahil kamukha ito ng naipasok na.",
   "bi_ok_refused": "Tinanggihan. Walang pumasok sa mga libro.",
   "bi_ok_fetched": "{n} bago, {twice} natanggap na",
-  "bi_ok_photo": "Naidagdag. Suriin ito bago kumpirmahin."
+  "bi_ok_photo": "Naidagdag. Suriin ito bago kumpirmahin.",
+  "ct_f_order": "Paano sila pipirma",
+  "ct_o_in_order": "Magkakasunod, isang tao bawat pagkakataon",
+  "ct_o_together": "Lahat nang magkasabay",
+  "ct_as_signer_refuse": "Tumanggi bilang pipirma",
+  "ct_waits_sign": "Hindi pa napirmahan",
+  "ct_old_wording": "May mas bagong pananalita sa aklatan: {list}",
+  "ct_take_new": "Gamitin ang pinakabagong pananalita",
+  "ct_waits_partner": "Hinihintay ang partner sa pagkakakilanlan"
  }
 }

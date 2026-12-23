@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "276b538671c4536afbef4743da7d67ad1e5f979da5c3ab90c2b7ca171f21c036",
+ "source_sha256": "25c466c469927608867f6be08f6ac62da8ec2d367d0c18f4f44fd7429904c3f3",
  "texts": {
   "of_act_cash": "Tiền mặt đã nhận: {amount}",
   "of_act_created": "Đã thêm ngày {date}",
@@ -8116,6 +8116,14 @@
   "bi_ok_held": "Đã nhập thành hóa đơn và tạm giữ, vì trông giống một hóa đơn đã nhập.",
   "bi_ok_refused": "Đã từ chối. Không có gì vào sổ sách.",
   "bi_ok_fetched": "{n} mới, {twice} đã nhận rồi",
-  "bi_ok_photo": "Đã thêm. Hãy kiểm tra trước khi xác nhận."
+  "bi_ok_photo": "Đã thêm. Hãy kiểm tra trước khi xác nhận.",
+  "ct_f_order": "Cách ký",
+  "ct_o_in_order": "Lần lượt từng người",
+  "ct_o_together": "Tất cả cùng lúc",
+  "ct_as_signer_refuse": "Từ chối với tư cách người ký",
+  "ct_waits_sign": "Chưa ký",
+  "ct_old_wording": "Có lời văn mới hơn trong thư viện: {list}",
+  "ct_take_new": "Dùng lời văn mới nhất",
+  "ct_waits_partner": "Đang chờ đối tác xác minh danh tính"
  }
 }

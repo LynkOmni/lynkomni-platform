@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "276b538671c4536afbef4743da7d67ad1e5f979da5c3ab90c2b7ca171f21c036",
+ "source_sha256": "25c466c469927608867f6be08f6ac62da8ec2d367d0c18f4f44fd7429904c3f3",
  "texts": {
   "of_act_cash": "Cash received: {amount}",
   "of_act_created": "Added on {date}",
@@ -8116,6 +8116,14 @@
   "bi_ok_held": "Entered as a bill and held, because it looks like one already entered.",
   "bi_ok_refused": "Refused. Nothing reached the books.",
   "bi_ok_fetched": "{n} new, {twice} already received",
-  "bi_ok_photo": "Added. Check it before you confirm."
+  "bi_ok_photo": "Added. Check it before you confirm.",
+  "ct_f_order": "How they sign",
+  "ct_o_in_order": "One after another",
+  "ct_o_together": "All at once",
+  "ct_as_signer_refuse": "Refuse as the signer",
+  "ct_waits_sign": "Not signed yet",
+  "ct_old_wording": "Newer wording in the library: {list}",
+  "ct_take_new": "Use the newest wording",
+  "ct_waits_partner": "Waiting for the identity partner"
  }
 }

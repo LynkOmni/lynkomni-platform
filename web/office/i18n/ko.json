@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "276b538671c4536afbef4743da7d67ad1e5f979da5c3ab90c2b7ca171f21c036",
+ "source_sha256": "25c466c469927608867f6be08f6ac62da8ec2d367d0c18f4f44fd7429904c3f3",
  "texts": {
   "of_act_cash": "받은 현금: {amount}",
   "of_act_created": "{date}에 추가됨",
@@ -8116,6 +8116,14 @@
   "bi_ok_held": "이미 입력된 것과 비슷해 청구서로 입력하고 보류했습니다.",
   "bi_ok_refused": "거절되었습니다. 장부에는 아무것도 들어가지 않았습니다.",
   "bi_ok_fetched": "신규 {n}건, 이미 받음 {twice}건",
-  "bi_ok_photo": "추가되었습니다. 확정하기 전에 확인하세요."
+  "bi_ok_photo": "추가되었습니다. 확정하기 전에 확인하세요.",
+  "ct_f_order": "서명 방식",
+  "ct_o_in_order": "한 명씩 차례로",
+  "ct_o_together": "모두 동시에",
+  "ct_as_signer_refuse": "서명자로 거절",
+  "ct_waits_sign": "아직 서명하지 않음",
+  "ct_old_wording": "라이브러리에 새 문구가 있습니다: {list}",
+  "ct_take_new": "최신 문구 사용",
+  "ct_waits_partner": "신원 확인 파트너를 기다리는 중입니다"
  }
 }

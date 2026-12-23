@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "276b538671c4536afbef4743da7d67ad1e5f979da5c3ab90c2b7ca171f21c036",
+ "source_sha256": "25c466c469927608867f6be08f6ac62da8ec2d367d0c18f4f44fd7429904c3f3",
  "texts": {
   "of_act_cash": "پول نقد دریافت‌شده: {amount}",
   "of_act_created": "افزوده‌شده در {date}",
@@ -8116,6 +8116,14 @@
   "bi_ok_held": "به‌عنوان صورت‌حساب ثبت و نگه داشته شد، چون شبیه یکی از ثبت‌شده‌هاست.",
   "bi_ok_refused": "رد شد. چیزی وارد دفاتر نشد.",
   "bi_ok_fetched": "{n} تازه، {twice} قبلاً دریافت‌شده",
-  "bi_ok_photo": "اضافه شد. پیش از تأیید آن را بررسی کنید."
+  "bi_ok_photo": "اضافه شد. پیش از تأیید آن را بررسی کنید.",
+  "ct_f_order": "شیوهٔ امضا",
+  "ct_o_in_order": "یکی پس از دیگری",
+  "ct_o_together": "همه با هم",
+  "ct_as_signer_refuse": "رد کردن به‌عنوان امضاکننده",
+  "ct_waits_sign": "هنوز امضا نشده",
+  "ct_old_wording": "متن تازه‌تر در کتابخانه: {list}",
+  "ct_take_new": "استفاده از تازه‌ترین متن",
+  "ct_waits_partner": "در انتظار شریک بررسی هویت"
  }
 }

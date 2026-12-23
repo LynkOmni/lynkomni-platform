@@ -8109,5 +8109,13 @@
  "bi_ok_held": "Entered as a bill and held, because it looks like one already entered.",
  "bi_ok_refused": "Refused. Nothing reached the books.",
  "bi_ok_fetched": "{n} new, {twice} already received",
- "bi_ok_photo": "Added. Check it before you confirm."
+ "bi_ok_photo": "Added. Check it before you confirm.",
+ "ct_f_order": "How they sign",
+ "ct_o_in_order": "One after another",
+ "ct_o_together": "All at once",
+ "ct_as_signer_refuse": "Refuse as the signer",
+ "ct_waits_sign": "Not signed yet",
+ "ct_old_wording": "Newer wording in the library: {list}",
+ "ct_take_new": "Use the newest wording",
+ "ct_waits_partner": "Waiting for the identity partner"
 }
