@@ -4269,6 +4269,21 @@
    ],
    "done_when": "The master key is made, held and turned over inside the cloud's key service, never leaves it, every use is logged, and tests prove that an old day still opens after a turn-over and that no day opens with a wrong key.",
    "blocks_note": "storing real people's and vehicles' positions"
+  },
+  {
+   "id": "supplier_shop_connection",
+   "name": "Connections to suppliers' own shops",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Each supplier's shop is connected with that supplier's own address and keys, so it needs a first real supplier; until then only the labelled sample brings a basket back, and catalogues and agreed prices work without it.",
+   "placeholders": [
+    {
+     "file": "ts/src/supacclive.ts",
+     "token": "PLACEHOLDER"
+    }
+   ],
+   "done_when": "A buyer opens a connected supplier's shop through the open standards for this (cXML PunchOut or OCI), the signed basket comes back once and in time through basketBack in the cloud, and tests prove that a changed, late or repeated basket is refused.",
+   "blocks_note": "opening a real supplier's shop from LynkStock"
   }
  ],
  "user_actions": [

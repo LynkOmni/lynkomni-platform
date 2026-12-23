@@ -95,7 +95,7 @@ export class SkView {
       if (st === "closed") act.push(this.btn("go:st_sourcing", "sk_to_award", "primary")); if (this.c.sampleOn() && st === "live") act.push(this.btn(`end:${a.id}`, "sk_sample_end"));
       return `<div class="of-form"><h3>${skEsc(a.title)} ${this.no(a.id)}</h3><p class="note"><strong>${skEsc(this.t(`su_as_${st}`))}</strong> · ${skEsc(this.t("su_au_times", { from: a.starts.replace("T", " "), to: a.ends.replace("T", " ") }))}${st === "live" ? ` · ${skEsc(this.t("sk_left"))}: ${skEsc(this.t("sk_minutes", { n: left }))}` : ""}${a.extensions ? ` · ${skEsc(this.t("sk_extended", { n: a.extensions }))}` : ""}${a.cancelled ? ` · ${skEsc(a.cancelled)}` : ""}</p><div class="gl-tiles">${tiles.map(([k, x]) => `<div class="gl-tile"><span class="note">${skEsc(this.t(k))}</span><strong>${skEsc(x)}</strong></div>`).join("")}</div>
         ${this.table(["su_au_rank", "sa_col_supplier", "su_col_total", "sk_col_bids", "sk_col_at"], rk.map((b, i) => [String(i + 1), skEsc(this.name(b.reg)), skEsc(this.c.money(b.total)), String(a.bids.filter((x) => x.reg === b.reg).length), this.no(b.at.replace("T", " "))]), [2, 3])}
-        ${st === "ended" && !met ? `<p class="note">${skEsc(this.t("sk_target_missed"))}</p>` : ""}${["planned", "live", "ended"].includes(st) ? `<div class="acl-form">${this.field(`why_${a.id}`, "so_f_reason", this.t("sk_hint_why"))}</div>` : ""}<div class="acl-acts">${act.join("")}</div></div>`;
+        ${st === "ended" && !met ? `<p class="note">${skEsc(this.t("sk_target_missed"))}</p>` : ""}${["planned", "live", "ended"].includes(st) ? `<div class="acl-form">${this.field(`because-${a.id}`, "so_f_reason", this.t("sk_hint_why"))}</div>` : ""}<div class="acl-acts">${act.join("")}</div></div>`;
     };
     const ok = S.regs.filter((r) => S.eligible(r.id)), soon = acAddMinutes(this.c.now(), 60).replace("T", " "), end = acAddMinutes(this.c.now(), 120).replace("T", " ");
     const pick = `<fieldset class="of-form"><legend>${skEsc(this.t("sk_invite"))}</legend><div class="acl-form">${ok.map((r) => `<label class="gw-tick" for="skI${skEsc(r.id)}"><input type="checkbox" id="skI${skEsc(r.id)}" data-act="of:sk:inv:${skEsc(r.id)}"${this.f[`inv:${r.id}`] === "1" ? " checked" : ""}> <span>${skEsc(r.name)} · ${skEsc(r.currency)}</span></label>`).join("")}</div></fieldset>`;
@@ -116,7 +116,7 @@ export class SkView {
     if (rel && rel.day <= day) { A.shipNotice(p.id, p.reg, rel.id, { day, arrives: day, ref: "TRK-204", lines: [{ sku: rel.lines[0]!.sku, qty: rel.lines[0]!.qty / 2 }] }); A.invoice(p.id, p.reg, rel.id, { number: "INV-204", date: day, taxBp: 2000 }); }
     const invited = S.regs.filter((r) => S.eligible(r.id)); for (const r of invited) if (!X.people.some((x) => x.reg === r.id && x.state === "active")) { const w = X.people.find((x) => x.reg === r.id && x.state === "invited"); if (w) X.join(w.id, w.account); }
     const start = acAddMinutes(this.c.now(), 1), bidders = X.people.filter((x) => x.state === "active" && invited.some((r) => r.id === x.reg));
-    const au = A.createAuction({ title: this.t("sk_sample_auction"), lines: [{ sku: a.lines[0]!.sku, qty: 100_000, unit: a.lines[0]!.unit }], starts: start, ends: acAddMinutes(start, 90), ceiling: 1_200_000, step: 10_000, target: 1_050_000, shows: "rank", near: 5, extend: 5, maxExtensions: 3, invited: invited.map((r) => r.id) }, "u-owner");
+    const au = A.createAuction({ title: this.t("sc_hint_title"), lines: [{ sku: a.lines[0]!.sku, qty: 100_000, unit: a.lines[0]!.unit }], starts: start, ends: acAddMinutes(start, 90), ceiling: 1_200_000, step: 10_000, target: 1_050_000, shows: "rank", near: 5, extend: 5, maxExtensions: 3, invited: invited.map((r) => r.id) }, "u-owner");
     if (au.ok) { this.c.later(1); [11_500, 11_300].forEach((price, i) => { const b = bidders[i]; if (b) A.auctionBid(b.id, b.reg, au.id!, [price]); }); }
   }
   act(a: string): boolean {
@@ -135,8 +135,8 @@ export class SkView {
     else if (k === "order") { if (this.say(A.orderBasket(v, (f["due"] ?? "").trim(), this.who), "sk_ok_order")) f["due"] = ""; }
     else if (k === "refuse") { if (this.say(A.turnDownInvoice(this.who, v, f["why"] ?? ""), "sa_ok_turned_down")) f["why"] = ""; }
     else if (k === "end") { const x = A.auction(v); if (x) this.c.later(Math.max(0, Math.round((Date.parse(`${x.ends}:00Z`) - Date.parse(`${this.c.now()}:00Z`)) / 60000))); }
-    else if (k === "cancel") this.say(A.cancelAuction(v, this.who, f[`why_${v}`] ?? ""), "sk_ok_cancelled");
-    else if (k === "close") this.say(A.closeAuction(v, this.who, f[`why_${v}`] ?? ""), "sk_ok_closed");
+    else if (k === "cancel") this.say(A.cancelAuction(v, this.who, f[`because-${v}`] ?? ""), "sk_ok_cancelled");
+    else if (k === "close") this.say(A.closeAuction(v, this.who, f[`because-${v}`] ?? ""), "sk_ok_closed");
     else if (k === "create") this.create();
     else return false;
     return true;

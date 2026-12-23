@@ -45,6 +45,8 @@ import type { SoundPrefs, Volume } from "../../../ts/src/soundprefs.js";
 import { ptBuyerHtml } from "../../../ts/src/portalbuyer.js";
 import { PT_SAMPLE } from "../../../ts/src/portalsample.generated.js";
 import { suSupplierHtml } from "../../../ts/src/supplierpage.js";
+import { skSupplierHtml, skTyped } from "../../../ts/src/supacctpage.js";
+import type { AcSupplierView } from "../../../ts/src/supacclive.js";
 import { SU_SAMPLE } from "../../../ts/src/supsample.generated.js";
 import type { SuView } from "../../../ts/src/supportal.js";
 import type { PtView } from "../../../ts/src/portallive.js";
@@ -125,7 +127,7 @@ const S = {
   shares: [] as { id: string; scope: "live" | "trips" | "zones"; until: number }[], plan: null as null | { due: number; checked: boolean }, trusted: "none" as "none" | "invited" | "accepted", passWindow: 0,
   // NEW UPDATE 4 section 2: My details (LynkAttend), My tickets (LynkQueue), My answers and the Panel (LynkSurvey)
   att: "closed" as "closed" | "code_sent" | "open", attShow: "" as "" | "pin" | "idcn", attRequest: null as null | { kind: "delete_my_details" | "dispute"; at: number }, wasThisYou: true,
-  tkLate: false, tkLeft: false, answers: ["sv1", "sv2"] as string[], optOut: [] as string[], panel: false, ptCompany: "", ptF: {} as Record<string, string>, ptNote: "", suF: {} as Record<string, string>, suNote: "",
+  tkLate: false, tkLeft: false, answers: ["sv1", "sv2"] as string[], optOut: [] as string[], panel: false, ptCompany: "", ptF: {} as Record<string, string>, ptNote: "", suF: {} as Record<string, string>, suNote: "", suAcct: skTyped(),
   // MASTER UPDATE section 2: protections (identity/protection.py decides; the page shows), the bell and Messages, LynkAssist
   coolOffUntil: 0, locked: false, advanced: false, secondWay: true, held: "" as "" | "locked" | "cool_off",
   contactChange: null as null | { until: number }, signupWay: "phone" as "phone" | "email",
@@ -673,7 +675,7 @@ function page(): string {
     case "buyers": {   // LynkStock's supplier portal: the businesses you supply (catalog/sourcing.v1.json portal; ts/src/supplierpage.ts)
       const cash = (minor: number, cur: string): string => { try { return new Intl.NumberFormat(locale(), { style: "currency", currency: cur }).format(minor / 100); } catch { return `${cur} ${(minor / 100).toFixed(2)}`; } };
       const note = S.suNote ? noticeHtml(t, { level: "info", text: t(S.suNote) }) : "";
-      return `${pageTitle("buyers")}<div class="card"><p class="muted">${esc(t("su_sample_on"))}</p>${note}${suSupplierHtml(SU_SAMPLE.view as unknown as SuView, { t, money: cash, icon, prefix: "su:", role: SU_SAMPLE.role }, S.suF)}</div>`;
+      return `${pageTitle("buyers")}<div class="card"><p class="muted">${esc(t("su_sample_on"))}</p>${note}<div class="of-col">${suSupplierHtml(SU_SAMPLE.view as unknown as SuView, { t, money: cash, icon, prefix: "su:", role: SU_SAMPLE.role }, S.suF)}${skSupplierHtml(SU_SAMPLE.account as unknown as AcSupplierView, { t, money: cash, icon, prefix: "su:", role: SU_SAMPLE.role }, SU_SAMPLE.view.currency, S.suAcct)}</div></div>`;
     }
     case "payslips": return `${pageTitle("payslips")}<div class="card">${rows([kv(esc(t("payslip_line", { period: "2026-10", employer: t("client_pharmacy") })), "LODOC-9001-0044-2814", `<button class="secondary" data-act="open:payslip">${esc(t("switch_to"))}</button>`)])}<p class="muted">${esc(t("payslips_empty"))}</p></div>`;
     case "payments": {
@@ -805,7 +807,8 @@ function act(a: string): void {
       draw(); return;
     }
     case "su": {   // the supplier portal sample: every action is a request the business answers; it shows here once accepted
-      S.suNote = "su_ok_sample"; draw(); return;
+      if (v.startsWith("sk:skc:")) S.suAcct.grid.act(v.slice(3)); else S.suNote = "su_ok_sample";   // the catalogue table itself works here
+      draw(); return;
     }
     case "wy": {
       const r = waysAct(WY, plain(a), wySample);
@@ -1090,6 +1093,9 @@ function init(): void {
     if (el.dataset["in"]?.startsWith("wy:")) { waysInput(WY, el.dataset["in"], el.value, el.checked); if (el.type === "checkbox") draw(); else waysTyped(document, WY, el.dataset["in"], t); return; }
     if (el.dataset["in"] === "chat") { S.pcDraft = el.value; return; }
     if (el.dataset["in"]?.startsWith("pt:f:")) { S.ptF[el.dataset["in"].slice(5)] = el.value; return; }
+    if (el.dataset["file"]?.startsWith("su:")) { S.suNote = "su_ok_sample"; draw(); return; }
+    if (el.dataset["in"]?.startsWith("su:sk:f:")) { S.suAcct.f[el.dataset["in"].slice(8)] = el.value; return; }
+    if (el.dataset["in"]?.startsWith("su:sk:skc:")) { S.suAcct.grid.input(el.dataset["in"].slice(6), el.value); return; }
     if (el.dataset["in"]?.startsWith("su:f:")) { S.suF[el.dataset["in"].slice(5)] = el.value; return; }
     if (el.dataset["in"] === "pn:code") { S.scan.text = el.value; return; }
     if (el.id === "usernameIn") { act(`username:${el.value}`); const inp = $<HTMLInputElement>("#usernameIn"); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }

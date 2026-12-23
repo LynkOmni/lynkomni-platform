@@ -135,6 +135,7 @@ export class LiveSupplierAccount {
     if (!this.src.eligible(a.reg)) return { ok: false, why: "sr_why_not_eligible" };
     const id = this.id("VIS"); this.visits.push({ id, agreement, by, started: this.now(), state: "open", lines: [], release: null }); return { ok: true, id };
   }
+  // PLACEHOLDER: a real shop's connection is ledger later item supplier_shop_connection; until then only the labelled sample calls this.
   /** CLOUD ONLY: the basket the supplier's shop sends back, once and in time. Each line says why it cannot be ordered, if it cannot. */
   basketBack(id: string, lines: readonly { item: string; qty: number; price: number }[]): AcRes {
     const v = this.visits.find((x) => x.id === id); if (!v || v.state !== "open") return { ok: false, why: "su_why_state" };

@@ -10,7 +10,7 @@ import { LiveSupplierPortal } from "./supportal.js";
 import type { SuRole, SuView } from "./supportal.js";
 import { LiveSupplierAccount, acAddMinutes } from "./supacclive.js";
 import type { AcSupplierView } from "./supacclive.js";
-import { SkSupplierPart } from "./supacctpage.js";
+import { SkSupplierPart } from "./supacctpart.js";
 import type { CertKind, LiveSourcing, RegCheck } from "./sourcelive.js";
 import { suSupplierHtml } from "./supplierpage.js";
 import { SOURCING } from "./sourcing.generated.js";
@@ -110,7 +110,7 @@ export class SaView {
     if (!me) return `${this.top("st_portal_supplier", "sa_rule_st_portal_supplier")}${pick}${this.none()}`;
     this.supplier = me.id;
     const v = X.view(me.id, me.reg);
-    return `${this.top("st_portal_supplier", "sa_rule_st_portal_supplier")}${pick}${suSupplierHtml("invitations" in v ? (v as SuView) : null, { t: this.t, money: (n) => this.c.money(n), icon: this.c.icon, prefix: "of:sa:s:", role: me.role }, this.sf)}${this.partHtml(me.id, me.reg, me.role)}`;
+    return `${this.top("st_portal_supplier", "sa_rule_st_portal_supplier")}${pick}<div class="of-col">${suSupplierHtml("invitations" in v ? (v as SuView) : null, { t: this.t, money: (n) => this.c.money(n), icon: this.c.icon, prefix: "of:sa:s:", role: me.role }, this.sf)}${this.partHtml(me.id, me.reg, me.role)}</div>`;
   }
 
   private partHtml(person: string, reg: string, role: SuRole): string {
