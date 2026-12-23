@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
+ "source_sha256": "207a45da0c419dee64ec5140862a5829e23344b6994fb484efe98e14bb410c1c",
  "texts": {
   "of_act_cash": "已收現金：{amount}",
   "of_act_created": "{date} 新增",
@@ -8270,6 +8270,27 @@
   "dr_why_brought": "只有匯入此項的人可以移除它。",
   "dr_why_meeting": "請填寫標題、將來的日期和時間，以及分鐘數。",
   "crl_ev_job_done": "到訪已完成",
-  "crl_ev_job_failed": "到訪未完成"
+  "crl_ev_job_failed": "到訪未完成",
+  "fcm_chosen": "已選：{n}。",
+  "fcm_closer": "放大查看",
+  "fcm_col_across": "最遠距離",
+  "fcm_col_missing": "不在地圖上",
+  "fcm_col_place": "地點",
+  "fcm_give": "放入此區域",
+  "fcm_km": "{n} 公里",
+  "fcm_missing": "尚未在地圖上：{n}。",
+  "fcm_ok_given": "{n} 位客戶現在屬於{name}。模型生效前請先模擬。",
+  "fcm_ok_places": "已儲存 {n} 個位置。",
+  "fcm_pick": "選擇一個或多個方格，即可選取其中的客戶。",
+  "fcm_places": "客戶在哪裡",
+  "fcm_places_rule": "在任何地圖應用程式中複製該位置的兩個數字，然後貼到這裡。",
+  "fcm_rule": "每個數字代表一位客戶，並顯示其所屬區域。只有有人標示過位置的客戶才會出現在地圖上。地圖按比例繪製，暫時沒有街道。",
+  "fcm_save": "儲存位置",
+  "fcm_scale": "每個方格約寬 {n} 公里。",
+  "fcm_title": "地圖上的客戶",
+  "fcm_why_none": "請至少選擇一個有客戶的方格。",
+  "fcm_why_place": "請貼上兩個數字：先是北或南，再是東或西。",
+  "fcm_why_planning": "要從地圖更改區域，請先建立新的模型。",
+  "fcm_why_rest": "這會改變該區域的涵蓋範圍。請先為它設定國家，或選擇其他區域。"
  }
 }

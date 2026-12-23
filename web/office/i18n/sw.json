@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
+ "source_sha256": "207a45da0c419dee64ec5140862a5829e23344b6994fb484efe98e14bb410c1c",
  "texts": {
   "of_act_cash": "Pesa taslimu zilizopokelewa: {amount}",
   "of_act_created": "Imeongezwa {date}",
@@ -8270,6 +8270,27 @@
   "dr_why_brought": "Aliyeleta hii pekee ndiye anayeweza kuiondoa.",
   "dr_why_meeting": "Weka kichwa, tarehe na saa ya baadaye, na muda kwa dakika.",
   "crl_ev_job_done": "Ziara imekamilika",
-  "crl_ev_job_failed": "Ziara haikukamilika"
+  "crl_ev_job_failed": "Ziara haikukamilika",
+  "fcm_chosen": "Waliochaguliwa: {n}.",
+  "fcm_closer": "Tazama kwa karibu",
+  "fcm_col_across": "Umbali mkubwa zaidi",
+  "fcm_col_missing": "Hawapo kwenye ramani",
+  "fcm_col_place": "Mahali",
+  "fcm_give": "Waweke katika eneo hili",
+  "fcm_km": "km {n}",
+  "fcm_missing": "Bado hawapo kwenye ramani: {n}.",
+  "fcm_ok_given": "Wateja {n} sasa wako katika {name}. Fanya jaribio la kielelezo kabla hakijaanza kutumika.",
+  "fcm_ok_places": "Mahali {n} pamehifadhiwa.",
+  "fcm_pick": "Chagua mraba mmoja au zaidi ili kuchagua wateja walio ndani.",
+  "fcm_places": "Wateja walipo",
+  "fcm_places_rule": "Katika programu yoyote ya ramani, nakili namba mbili za mahali kisha uzibandike hapa.",
+  "fcm_rule": "Kila namba ni mteja na inaonyesha eneo lake. Mteja yupo kwenye ramani pale tu mtu alipomweka. Ramani imechorwa kwa kipimo na bado haina mitaa.",
+  "fcm_save": "Hifadhi mahali",
+  "fcm_scale": "Mraba mmoja una upana wa takriban km {n}.",
+  "fcm_title": "Wateja kwenye ramani",
+  "fcm_why_none": "Chagua angalau mraba mmoja wenye wateja.",
+  "fcm_why_place": "Bandika namba mbili: kaskazini au kusini kwanza, kisha mashariki au magharibi.",
+  "fcm_why_planning": "Anzisha kielelezo kipya ili kubadilisha maeneo kutoka kwenye ramani.",
+  "fcm_why_rest": "Hii ingebadilisha kile ambacho eneo linachukua. Lipe nchi kwanza, au chagua eneo lingine."
  }
 }

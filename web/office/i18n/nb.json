@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
+ "source_sha256": "207a45da0c419dee64ec5140862a5829e23344b6994fb484efe98e14bb410c1c",
  "texts": {
   "of_act_cash": "Kontanter mottatt: {amount}",
   "of_act_created": "Lagt til {date}",
@@ -8270,6 +8270,27 @@
   "dr_why_brought": "Bare den som hentet dette inn, kan fjerne det.",
   "dr_why_meeting": "Oppgi en tittel, en kommende dato og et klokkeslett, og en lengde i minutter.",
   "crl_ev_job_done": "Besøket er utført",
-  "crl_ev_job_failed": "Besøket ble ikke fullført"
+  "crl_ev_job_failed": "Besøket ble ikke fullført",
+  "fcm_chosen": "Valgt: {n}.",
+  "fcm_closer": "Se nærmere",
+  "fcm_col_across": "Lengste avstand",
+  "fcm_col_missing": "Ikke på kartet",
+  "fcm_col_place": "Sted",
+  "fcm_give": "Legg dem i dette området",
+  "fcm_km": "{n} km",
+  "fcm_missing": "Ikke på kartet ennå: {n}.",
+  "fcm_ok_given": "{n} kunder er nå i {name}. Simuler modellen før den trer i kraft.",
+  "fcm_ok_places": "{n} steder lagret.",
+  "fcm_pick": "Velg én eller flere ruter for å velge kundene i dem.",
+  "fcm_places": "Hvor kundene er",
+  "fcm_places_rule": "Kopier de to tallene for stedet i en hvilken som helst kartapp, og lim dem inn her.",
+  "fcm_rule": "Hvert tall er en kunde og viser området. En kunde er på kartet bare der noen har plassert den. Kartet er i riktig målestokk og har ingen gater ennå.",
+  "fcm_save": "Lagre stedene",
+  "fcm_scale": "Én rute er omtrent {n} km bred.",
+  "fcm_title": "Kunder på kartet",
+  "fcm_why_none": "Velg minst én rute med kunder.",
+  "fcm_why_place": "Lim inn to tall: først nord eller sør, så øst eller vest.",
+  "fcm_why_planning": "Start en ny modell for å endre områder fra kartet.",
+  "fcm_why_rest": "Dette ville endre hva området omfatter. Gi det et land først, eller velg et annet område."
  }
 }

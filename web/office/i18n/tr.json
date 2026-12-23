@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
+ "source_sha256": "207a45da0c419dee64ec5140862a5829e23344b6994fb484efe98e14bb410c1c",
  "texts": {
   "of_act_cash": "Alınan nakit: {amount}",
   "of_act_created": "{date} tarihinde eklendi",
@@ -8270,6 +8270,27 @@
   "dr_why_brought": "Bunu yalnızca getiren kişi kaldırabilir.",
   "dr_why_meeting": "Bir başlık, ileri bir tarih ve saat ile dakika olarak süre girin.",
   "crl_ev_job_done": "Ziyaret tamamlandı",
-  "crl_ev_job_failed": "Ziyaret tamamlanmadı"
+  "crl_ev_job_failed": "Ziyaret tamamlanmadı",
+  "fcm_chosen": "Seçilen: {n}.",
+  "fcm_closer": "Yakından bak",
+  "fcm_col_across": "En uzak mesafe",
+  "fcm_col_missing": "Haritada değil",
+  "fcm_col_place": "Yer",
+  "fcm_give": "Bu bölgeye koy",
+  "fcm_km": "{n} km",
+  "fcm_missing": "Henüz haritada değil: {n}.",
+  "fcm_ok_given": "{n} müşteri artık {name} içinde. Yürürlüğe girmeden önce modeli simüle edin.",
+  "fcm_ok_places": "{n} yer kaydedildi.",
+  "fcm_pick": "İçindeki müşterileri seçmek için bir veya daha fazla kare seçin.",
+  "fcm_places": "Müşteriler nerede",
+  "fcm_places_rule": "Herhangi bir harita uygulamasında yerin iki sayısını kopyalayıp buraya yapıştırın.",
+  "fcm_rule": "Her sayı bir müşteridir ve bölgesini gösterir. Bir müşteri haritada yalnızca birinin yerleştirdiği yerde görünür. Harita ölçeklidir ve henüz sokak içermez.",
+  "fcm_save": "Yerleri kaydet",
+  "fcm_scale": "Bir kare yaklaşık {n} km genişliğindedir.",
+  "fcm_title": "Haritadaki müşteriler",
+  "fcm_why_none": "İçinde müşteri olan en az bir kare seçin.",
+  "fcm_why_place": "İki sayı yapıştırın: önce kuzey veya güney, sonra doğu veya batı.",
+  "fcm_why_planning": "Bölgeleri haritadan değiştirmek için yeni bir model başlatın.",
+  "fcm_why_rest": "Bu, bölgenin neyi kapsadığını değiştirir. Önce ona bir ülke verin veya başka bir bölge seçin."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
+ "source_sha256": "207a45da0c419dee64ec5140862a5829e23344b6994fb484efe98e14bb410c1c",
  "texts": {
   "of_act_cash": "Tunai diterima: {amount}",
   "of_act_created": "Ditambah pada {date}",
@@ -8270,6 +8270,27 @@
   "dr_why_brought": "Hanya orang yang membawanya masuk boleh membuangnya.",
   "dr_why_meeting": "Berikan tajuk, tarikh dan masa akan datang, serta tempoh dalam minit.",
   "crl_ev_job_done": "Lawatan selesai",
-  "crl_ev_job_failed": "Lawatan tidak selesai"
+  "crl_ev_job_failed": "Lawatan tidak selesai",
+  "fcm_chosen": "Dipilih: {n}.",
+  "fcm_closer": "Lihat lebih dekat",
+  "fcm_col_across": "Jarak paling jauh",
+  "fcm_col_missing": "Tiada pada peta",
+  "fcm_col_place": "Lokasi",
+  "fcm_give": "Letakkan dalam wilayah ini",
+  "fcm_km": "{n} km",
+  "fcm_missing": "Belum ada pada peta: {n}.",
+  "fcm_ok_given": "{n} pelanggan kini berada dalam {name}. Simulasikan model sebelum ia berkuat kuasa.",
+  "fcm_ok_places": "{n} tempat disimpan.",
+  "fcm_pick": "Pilih satu petak atau lebih untuk memilih pelanggan di dalamnya.",
+  "fcm_places": "Di mana pelanggan berada",
+  "fcm_places_rule": "Dalam sebarang aplikasi peta, salin dua nombor tempat itu dan tampalkannya di sini.",
+  "fcm_rule": "Setiap nombor ialah seorang pelanggan dan menunjukkan wilayahnya. Pelanggan ada pada peta hanya di tempat seseorang meletakkannya. Peta ini mengikut skala dan belum ada jalan.",
+  "fcm_save": "Simpan tempat",
+  "fcm_scale": "Lebar satu petak adalah sekitar {n} km.",
+  "fcm_title": "Pelanggan pada peta",
+  "fcm_why_none": "Pilih sekurang-kurangnya satu petak yang ada pelanggan.",
+  "fcm_why_place": "Tampalkan dua nombor: utara atau selatan dahulu, kemudian timur atau barat.",
+  "fcm_why_planning": "Mulakan model baharu untuk mengubah wilayah daripada peta.",
+  "fcm_why_rest": "Ini akan mengubah apa yang diliputi wilayah itu. Beri negara dahulu, atau pilih wilayah lain."
  }
 }

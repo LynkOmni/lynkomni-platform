@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-qpXd3M5csJlC18Ncgyqgo/INQWTigOD+zIGr3oEj264='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ntxCwh15vkgEL4FMO/d2ap5JVBzKng99sw5rBtQv2+w='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkSentry Control Room on LynkTab</title>
 <meta name="description" content="Interactive emulator of the tablet a control room uses with LynkSentry: every open incident, who has it, notes, hand-over, closing with an outcome, and the review afterwards.">
@@ -9123,8 +9123,8 @@ const A_MM = 6378137000n;
 const E2 = 6694379990141n;
 const R_MM = 6371008771n;
 const NEAR = 1_000_000;
-const whole = (...v) => v.every((x) => typeof x === "number" && Number.isSafeInteger(x));
-const halfUp = (mm) => Math.floor((mm + 500) / 1000);
+const locWhole = (...v) => v.every((x) => typeof x === "number" && Number.isSafeInteger(x));
+const locHalfUp = (mm) => Math.floor((mm + 500) / 1000);
 function locRoot(n) {
     if (n < 2n)
         return n;
@@ -9185,7 +9185,7 @@ function locDistanceMm(a, b) {
     const h = (sy * sy) / ONE + (((cosLat(a[0]) * cosLat(b[0])) / ONE) * ((sx * sx) / ONE)) / ONE;
     return Number((2n * R_MM * locAsin(locRoot((h < ONE ? h : ONE) * ONE))) / ONE);
 }
-const locDistanceM = (a, b) => halfUp(locDistanceMm(a, b));
+const locDistanceM = (a, b) => locHalfUp(locDistanceMm(a, b));
 function locMayStore(subject, f = {}) {
     const how = LOCATION.subjects[subject]?.store ?? "never";
     if (how === "owned")
@@ -9203,9 +9203,9 @@ function locMaySee(viewer, subject, f = {}) {
     return (v.trip_share[subject] ?? []).includes(viewer) && f.serving ? "trip_share" : "nothing";
 }
 const locKeepDays = (planDays, countryDays = null) => countryDays === null ? planDays : Math.min(planDays, countryDays);
-const placeOk = (lat, lon) => whole(lat, lon) && Math.abs(lat) <= 90_000_000 && Math.abs(lon) <= 180_000_000;
+const placeOk = (lat, lon) => locWhole(lat, lon) && Math.abs(lat) <= 90_000_000 && Math.abs(lon) <= 180_000_000;
 function locRefuse(x, now, keepS) {
-    if (!whole(x.t, x.seq, x.lat, x.lon, x.acc_m) || !(x.speed_mms === undefined || x.speed_mms === null || whole(x.speed_mms)))
+    if (!locWhole(x.t, x.seq, x.lat, x.lon, x.acc_m) || !(x.speed_mms === undefined || x.speed_mms === null || locWhole(x.speed_mms)))
         return "not_whole_numbers";
     if (!placeOk(x.lat, x.lon) || x.acc_m < 0 || (x.speed_mms ?? 0) < 0)
         return "out_of_range";
@@ -9265,7 +9265,7 @@ function locZoneProblems(z) {
     if (z.shape === "circle") {
         if (!placeOk(z.lat, z.lon))
             out.push("place");
-        if (!whole(z.radius_m) || z.radius_m < r.circle_m[0] || z.radius_m > r.circle_m[1])
+        if (!locWhole(z.radius_m) || z.radius_m < r.circle_m[0] || z.radius_m > r.circle_m[1])
             out.push("size");
         return out;
     }
@@ -9275,7 +9275,7 @@ function locZoneProblems(z) {
     if (pts.some((p) => p.length !== 2 || !placeOk(p[0], p[1])))
         return [...out, "place"];
     if (z.shape === "corridor") {
-        if (!whole(z.width_m) || z.width_m < r.corridor_width_m[0] || z.width_m > r.corridor_width_m[1])
+        if (!locWhole(z.width_m) || z.width_m < r.corridor_width_m[0] || z.width_m > r.corridor_width_m[1])
             out.push("size");
         if (pts.some((p, i) => i > 0 && Math.max(Math.abs(p[0] - pts[i - 1][0]), Math.abs(locLonDiff(pts[i - 1][1], p[1]))) > r.corridor_leg_udeg))
             out.push("leg_too_long");
@@ -9359,7 +9359,7 @@ function locTrips(kept, kind) {
     let prev = null, anchor = null, first = null, run = 0;
     const close = (t, open) => {
         const m = t.mark;
-        out.push({ start: t.start, end: m.t, distance_m: halfUp(m.mm), duration_s: m.t - t.start, stopped_s: m.stopped, stops: m.stops, idle_s: m.idle, gaps: m.gaps, top_mms: m.top, open });
+        out.push({ start: t.start, end: m.t, distance_m: locHalfUp(m.mm), duration_s: m.t - t.start, stopped_s: m.stopped, stops: m.stops, idle_s: m.idle, gaps: m.gaps, top_mms: m.top, open });
     };
     for (const x of kept) {
         if (x.state !== "ok")

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
+ "source_sha256": "207a45da0c419dee64ec5140862a5829e23344b6994fb484efe98e14bb410c1c",
  "texts": {
   "of_act_cash": "Espèces reçues : {amount}",
   "of_act_created": "Ajouté le {date}",
@@ -8270,6 +8270,27 @@
   "dr_why_brought": "Seule la personne qui l'a apporté peut le retirer.",
   "dr_why_meeting": "Donnez un titre, une date et une heure à venir, et une durée en minutes.",
   "crl_ev_job_done": "Visite effectuée",
-  "crl_ev_job_failed": "Visite non terminée"
+  "crl_ev_job_failed": "Visite non terminée",
+  "fcm_chosen": "Sélection : {n}.",
+  "fcm_closer": "Voir de plus près",
+  "fcm_col_across": "Plus grande distance",
+  "fcm_col_missing": "Hors de la carte",
+  "fcm_col_place": "Lieu",
+  "fcm_give": "Les mettre dans ce territoire",
+  "fcm_km": "{n} km",
+  "fcm_missing": "Pas encore sur la carte : {n}.",
+  "fcm_ok_given": "{n} clients sont maintenant dans {name}. Simulez le modèle avant sa mise en service.",
+  "fcm_ok_places": "{n} lieux enregistrés.",
+  "fcm_pick": "Choisissez un ou plusieurs carrés pour choisir les clients qui s'y trouvent.",
+  "fcm_places": "Où se trouvent les clients",
+  "fcm_places_rule": "Dans n'importe quelle application de cartes, copiez les deux nombres du lieu et collez-les ici.",
+  "fcm_rule": "Chaque numéro est un client et indique son territoire. Un client n'est sur la carte que là où quelqu'un l'a placé. La carte est à l'échelle et n'a pas encore de rues.",
+  "fcm_save": "Enregistrer les lieux",
+  "fcm_scale": "Un carré fait environ {n} km de large.",
+  "fcm_title": "Les clients sur la carte",
+  "fcm_why_none": "Choisissez au moins un carré avec des clients.",
+  "fcm_why_place": "Collez deux nombres : d'abord nord ou sud, puis est ou ouest.",
+  "fcm_why_planning": "Commencez un nouveau modèle pour modifier les territoires depuis la carte.",
+  "fcm_why_rest": "Cela changerait ce que couvre le territoire. Donnez-lui d'abord un pays ou choisissez un autre territoire."
  }
 }

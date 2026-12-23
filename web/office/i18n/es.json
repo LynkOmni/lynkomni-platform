@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
+ "source_sha256": "207a45da0c419dee64ec5140862a5829e23344b6994fb484efe98e14bb410c1c",
  "texts": {
   "of_act_cash": "Efectivo recibido: {amount}",
   "of_act_created": "Añadido el {date}",
@@ -8270,6 +8270,27 @@
   "dr_why_brought": "Solo quien lo trajo puede quitarlo.",
   "dr_why_meeting": "Indique un título, una fecha y hora futuras y una duración en minutos.",
   "crl_ev_job_done": "Visita realizada",
-  "crl_ev_job_failed": "Visita no completada"
+  "crl_ev_job_failed": "Visita no completada",
+  "fcm_chosen": "Elegidos: {n}.",
+  "fcm_closer": "Ver de cerca",
+  "fcm_col_across": "Mayor distancia",
+  "fcm_col_missing": "Fuera del mapa",
+  "fcm_col_place": "Lugar",
+  "fcm_give": "Ponerlos en este territorio",
+  "fcm_km": "{n} km",
+  "fcm_missing": "Aún no están en el mapa: {n}.",
+  "fcm_ok_given": "{n} clientes están ahora en {name}. Simula el modelo antes de activarlo.",
+  "fcm_ok_places": "{n} lugares guardados.",
+  "fcm_pick": "Elige uno o más cuadros para elegir los clientes que contienen.",
+  "fcm_places": "Dónde están los clientes",
+  "fcm_places_rule": "En cualquier aplicación de mapas, copia los dos números del lugar y pégalos aquí.",
+  "fcm_rule": "Cada número es un cliente y muestra su territorio. Un cliente está en el mapa solo donde alguien lo colocó. El mapa está a escala y todavía no tiene calles.",
+  "fcm_save": "Guardar los lugares",
+  "fcm_scale": "Un cuadro mide unos {n} km de ancho.",
+  "fcm_title": "Clientes en el mapa",
+  "fcm_why_none": "Elige al menos un cuadro con clientes.",
+  "fcm_why_place": "Pega dos números: primero norte o sur, luego este u oeste.",
+  "fcm_why_planning": "Empieza un modelo nuevo para cambiar territorios desde el mapa.",
+  "fcm_why_rest": "Esto cambiaría lo que abarca el territorio. Asígnale primero un país o elige otro territorio."
  }
 }

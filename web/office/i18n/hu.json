@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
+ "source_sha256": "207a45da0c419dee64ec5140862a5829e23344b6994fb484efe98e14bb410c1c",
  "texts": {
   "of_act_cash": "Átvett készpénz: {amount}",
   "of_act_created": "Hozzáadva: {date}",
@@ -8270,6 +8270,27 @@
   "dr_why_brought": "Csak az távolíthatja el, aki behozta.",
   "dr_why_meeting": "Adjon meg címet, jövőbeli dátumot és időpontot, valamint hosszt percben.",
   "crl_ev_job_done": "A látogatás megtörtént",
-  "crl_ev_job_failed": "A látogatás nem fejeződött be"
+  "crl_ev_job_failed": "A látogatás nem fejeződött be",
+  "fcm_chosen": "Kiválasztva: {n}.",
+  "fcm_closer": "Közelebbről",
+  "fcm_col_across": "Legnagyobb távolság",
+  "fcm_col_missing": "Nincs a térképen",
+  "fcm_col_place": "Helyszín",
+  "fcm_give": "Áthelyezés ebbe a területbe",
+  "fcm_km": "{n} km",
+  "fcm_missing": "Még nincs a térképen: {n}.",
+  "fcm_ok_given": "{n} ügyfél most a következő területen van: {name}. Szimulálja a modellt, mielőtt életbe lép.",
+  "fcm_ok_places": "{n} hely mentve.",
+  "fcm_pick": "Válasszon egy vagy több négyzetet a bennük lévő ügyfelek kiválasztásához.",
+  "fcm_places": "Hol vannak az ügyfelek",
+  "fcm_places_rule": "Bármelyik térképalkalmazásban másolja ki a hely két számát, és illessze be ide.",
+  "fcm_rule": "Minden szám egy ügyfél, és a területét mutatja. Egy ügyfél csak ott van a térképen, ahová valaki elhelyezte. A térkép méretarányos, és még nincsenek rajta utcák.",
+  "fcm_save": "Helyek mentése",
+  "fcm_scale": "Egy négyzet körülbelül {n} km széles.",
+  "fcm_title": "Ügyfelek a térképen",
+  "fcm_why_none": "Válasszon legalább egy olyan négyzetet, amelyben van ügyfél.",
+  "fcm_why_place": "Illesszen be két számot: először észak vagy dél, majd kelet vagy nyugat.",
+  "fcm_why_planning": "Kezdjen új modellt, ha a térképről szeretne területeket módosítani.",
+  "fcm_why_rest": "Ez megváltoztatná, mit fed le a terület. Előbb adjon meg hozzá országot, vagy válasszon másik területet."
  }
 }

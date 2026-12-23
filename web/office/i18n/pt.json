@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
+ "source_sha256": "207a45da0c419dee64ec5140862a5829e23344b6994fb484efe98e14bb410c1c",
  "texts": {
   "of_act_cash": "Dinheiro recebido: {amount}",
   "of_act_created": "Adicionado em {date}",
@@ -8270,6 +8270,27 @@
   "dr_why_brought": "Só quem o trouxe o pode remover.",
   "dr_why_meeting": "Indique um título, uma data e hora futuras e uma duração em minutos.",
   "crl_ev_job_done": "Visita realizada",
-  "crl_ev_job_failed": "Visita não concluída"
+  "crl_ev_job_failed": "Visita não concluída",
+  "fcm_chosen": "Escolhidos: {n}.",
+  "fcm_closer": "Ver mais de perto",
+  "fcm_col_across": "Maior distância",
+  "fcm_col_missing": "Fora do mapa",
+  "fcm_col_place": "Local",
+  "fcm_give": "Colocar neste território",
+  "fcm_km": "{n} km",
+  "fcm_missing": "Ainda não estão no mapa: {n}.",
+  "fcm_ok_given": "{n} clientes estão agora em {name}. Simule o modelo antes de entrar em vigor.",
+  "fcm_ok_places": "{n} locais guardados.",
+  "fcm_pick": "Escolha um ou mais quadrados para escolher os clientes que estão neles.",
+  "fcm_places": "Onde estão os clientes",
+  "fcm_places_rule": "Em qualquer aplicação de mapas, copie os dois números do local e cole-os aqui.",
+  "fcm_rule": "Cada número é um cliente e mostra o seu território. Um cliente só está no mapa onde alguém o colocou. O mapa está à escala e ainda não tem ruas.",
+  "fcm_save": "Guardar os locais",
+  "fcm_scale": "Um quadrado tem cerca de {n} km de largura.",
+  "fcm_title": "Clientes no mapa",
+  "fcm_why_none": "Escolha pelo menos um quadrado com clientes.",
+  "fcm_why_place": "Cole dois números: primeiro norte ou sul, depois este ou oeste.",
+  "fcm_why_planning": "Comece um novo modelo para alterar territórios a partir do mapa.",
+  "fcm_why_rest": "Isto mudaria o que o território abrange. Dê-lhe primeiro um país ou escolha outro território."
  }
 }

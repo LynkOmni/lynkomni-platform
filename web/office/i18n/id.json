@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
+ "source_sha256": "207a45da0c419dee64ec5140862a5829e23344b6994fb484efe98e14bb410c1c",
  "texts": {
   "of_act_cash": "Uang tunai diterima: {amount}",
   "of_act_created": "Ditambahkan pada {date}",
@@ -8270,6 +8270,27 @@
   "dr_why_brought": "Hanya orang yang membawanya masuk yang dapat menghapusnya.",
   "dr_why_meeting": "Isi judul, tanggal dan waktu yang akan datang, serta lama dalam menit.",
   "crl_ev_job_done": "Kunjungan selesai",
-  "crl_ev_job_failed": "Kunjungan tidak selesai"
+  "crl_ev_job_failed": "Kunjungan tidak selesai",
+  "fcm_chosen": "Dipilih: {n}.",
+  "fcm_closer": "Lihat lebih dekat",
+  "fcm_col_across": "Jarak terjauh",
+  "fcm_col_missing": "Tidak di peta",
+  "fcm_col_place": "Lokasi",
+  "fcm_give": "Masukkan ke wilayah ini",
+  "fcm_km": "{n} km",
+  "fcm_missing": "Belum ada di peta: {n}.",
+  "fcm_ok_given": "{n} pelanggan sekarang ada di {name}. Simulasikan model sebelum diberlakukan.",
+  "fcm_ok_places": "{n} tempat disimpan.",
+  "fcm_pick": "Pilih satu kotak atau lebih untuk memilih pelanggan di dalamnya.",
+  "fcm_places": "Di mana pelanggan berada",
+  "fcm_places_rule": "Di aplikasi peta mana pun, salin dua angka tempat itu lalu tempelkan di sini.",
+  "fcm_rule": "Setiap angka adalah pelanggan dan menunjukkan wilayahnya. Pelanggan ada di peta hanya di tempat seseorang meletakkannya. Peta ini sesuai skala dan belum memiliki jalan.",
+  "fcm_save": "Simpan tempat",
+  "fcm_scale": "Lebar satu kotak sekitar {n} km.",
+  "fcm_title": "Pelanggan di peta",
+  "fcm_why_none": "Pilih setidaknya satu kotak yang berisi pelanggan.",
+  "fcm_why_place": "Tempelkan dua angka: utara atau selatan dulu, lalu timur atau barat.",
+  "fcm_why_planning": "Mulai model baru untuk mengubah wilayah dari peta.",
+  "fcm_why_rest": "Ini akan mengubah cakupan wilayah. Beri dulu sebuah negara, atau pilih wilayah lain."
  }
 }

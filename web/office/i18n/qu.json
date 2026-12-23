@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
+ "source_sha256": "207a45da0c419dee64ec5140862a5829e23344b6994fb484efe98e14bb410c1c",
  "texts": {
   "of_act_cash": "Qullqi chaskisqa: {amount}",
   "of_act_created": "{date} nisqapi yapasqa",
@@ -8270,6 +8270,27 @@
   "dr_why_brought": "Kayta apamuq runallan qichuyta atin.",
   "dr_why_meeting": "Sutinta, hamuq punchawta, pachata, unayninta minutokunapi quy.",
   "crl_ev_job_done": "Watukuyqa tukusqañam",
-  "crl_ev_job_failed": "Watukuyqa manam tukusqachu"
+  "crl_ev_job_failed": "Watukuyqa manam tukusqachu",
+  "fcm_chosen": "Akllasqa: {n}.",
+  "fcm_closer": "Aswan qayllamanta qaway",
+  "fcm_col_across": "Aswan karu",
+  "fcm_col_missing": "Manam mapapichu",
+  "fcm_col_place": "Kiti",
+  "fcm_give": "Kay suyuman churay",
+  "fcm_km": "{n} km",
+  "fcm_missing": "Manaraq mapapichu: {n}.",
+  "fcm_ok_given": "{n} rantiqkunam kunan {name} ukupi kachkanku. Manaraq qallarichkaptin rikch'anata malliy.",
+  "fcm_ok_places": "{n} maypi waqaychasqa.",
+  "fcm_pick": "Huk utaq aswan tawa k'uchuta akllay, ukunpi rantiqkunata akllanaykipaq.",
+  "fcm_places": "Maypi rantiqkuna kachkanku",
+  "fcm_places_rule": "Mayqin mapa appmantapas iskay yupayninta copiaspa kayman k'askachiy.",
+  "fcm_rule": "Sapa yupaymi huk rantiq, suyuntam rikuchin. Rantiqqa mapapi rikukun pipas churasqallanpim. Mapaqa chiqan tupuyuqmi, manaraqmi ñankuna kanchu.",
+  "fcm_save": "Maypi kasqanta waqaychay",
+  "fcm_scale": "Huk tawa k'uchuqa {n} km hinam anchun.",
+  "fcm_title": "Mapapi rantiqkuna",
+  "fcm_why_none": "Rantiqniyuq huk tawa k'uchullatapas akllay.",
+  "fcm_why_place": "Iskay yupayta k'askachiy: ñawpaqta chincha utaq qulla, chaymanta anti utaq kunti.",
+  "fcm_why_planning": "Mapamanta suyukunata tikranapaq musuq rikch'anata qallariy.",
+  "fcm_why_rest": "Kayqa suyupa hap'isqantam tikranman. Ñawpaqta huk mamallaqtata churay utaq huk suyuta akllay."
  }
 }

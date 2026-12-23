@@ -474,10 +474,9 @@
     {
      "id": "map_design",
      "leader": "Territory design on an interactive map",
-     "lynkomni": "Territories are designed as a tree with rules; a map view is not built yet",
-     "built": false,
-     "where": "section 7B with the location core",
-     "build_in": "7B"
+     "lynkomni": "Territories are shaped on a map to scale: customers where a person placed them, squares chosen by touch, keys or mouse, moved into a territory of a planned model that is simulated and approved as always; each territory's customers and farthest way. Streets wait for a map source",
+     "built": true,
+     "where": "ts/src/terrmap.ts give, frame, balance; forecastview.ts mapSection"
     },
     {
      "id": "partner_forecast",

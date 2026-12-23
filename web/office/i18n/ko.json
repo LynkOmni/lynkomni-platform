@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
+ "source_sha256": "207a45da0c419dee64ec5140862a5829e23344b6994fb484efe98e14bb410c1c",
  "texts": {
   "of_act_cash": "받은 현금: {amount}",
   "of_act_created": "{date}에 추가됨",
@@ -8270,6 +8270,27 @@
   "dr_why_brought": "가져온 사람만 제거할 수 있습니다.",
   "dr_why_meeting": "제목, 앞으로의 날짜와 시간, 길이(분)를 입력하세요.",
   "crl_ev_job_done": "방문 완료",
-  "crl_ev_job_failed": "방문이 완료되지 않음"
+  "crl_ev_job_failed": "방문이 완료되지 않음",
+  "fcm_chosen": "선택됨: {n}.",
+  "fcm_closer": "가까이 보기",
+  "fcm_col_across": "가장 먼 거리",
+  "fcm_col_missing": "지도에 없음",
+  "fcm_col_place": "장소",
+  "fcm_give": "이 구역에 넣기",
+  "fcm_km": "{n}킬로미터",
+  "fcm_missing": "아직 지도에 없음: {n}.",
+  "fcm_ok_given": "이제 고객 {n}곳이 {name}에 있습니다. 적용하기 전에 모델을 시뮬레이션하세요.",
+  "fcm_ok_places": "위치 {n}개를 저장했습니다.",
+  "fcm_pick": "칸을 하나 이상 선택하면 그 안의 고객이 선택됩니다.",
+  "fcm_places": "고객이 있는 곳",
+  "fcm_places_rule": "아무 지도 앱에서나 위치의 두 숫자를 복사해 여기에 붙여 넣으세요.",
+  "fcm_rule": "각 번호는 고객이며 그 고객의 구역을 나타냅니다. 고객은 누군가 위치를 정한 곳에만 지도에 나타납니다. 지도는 축척에 맞으며 아직 도로가 없습니다.",
+  "fcm_save": "위치 저장",
+  "fcm_scale": "한 칸의 너비는 약 {n}킬로미터입니다.",
+  "fcm_title": "지도 위의 고객",
+  "fcm_why_none": "고객이 있는 칸을 하나 이상 선택하세요.",
+  "fcm_why_place": "북쪽이나 남쪽, 그다음 동쪽이나 서쪽 순서로 숫자 두 개를 붙여 넣으세요.",
+  "fcm_why_planning": "지도에서 구역을 바꾸려면 새 모델을 시작하세요.",
+  "fcm_why_rest": "이렇게 하면 구역이 맡는 범위가 바뀝니다. 먼저 국가를 지정하거나 다른 구역을 선택하세요."
  }
 }

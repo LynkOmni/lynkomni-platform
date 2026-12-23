@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
+ "source_sha256": "207a45da0c419dee64ec5140862a5829e23344b6994fb484efe98e14bb410c1c",
  "texts": {
   "of_act_cash": "Imali ekhokhwe ngokheshi: {amount}",
   "of_act_created": "Kungezwe ngo-{date}",
@@ -8270,6 +8270,27 @@
   "dr_why_brought": "Umuntu olethe lokhu kuphela ongakususa.",
   "dr_why_meeting": "Nikeza isihloko, usuku nesikhathi esizayo, nobude ngemizuzu.",
   "crl_ev_job_done": "Ukuvakasha kuqediwe",
-  "crl_ev_job_failed": "Ukuvakasha akuqedwanga"
+  "crl_ev_job_failed": "Ukuvakasha akuqedwanga",
+  "fcm_chosen": "Okukhethiwe: {n}.",
+  "fcm_closer": "Bheka eduze",
+  "fcm_col_across": "Ibanga elide kakhulu",
+  "fcm_col_missing": "Akukho kumephu",
+  "fcm_col_place": "Indawo",
+  "fcm_give": "Bafake kule ndawo yokuthengisa",
+  "fcm_km": "{n} km",
+  "fcm_missing": "Abakabi kumephu: {n}.",
+  "fcm_ok_given": "Amakhasimende angu-{n} manje aku-{name}. Lingisa imodeli ngaphambi kokuthi iqale ukusebenza.",
+  "fcm_ok_places": "Izindawo ezingu-{n} zigciniwe.",
+  "fcm_pick": "Khetha isikwele esisodwa noma ngaphezulu ukuze ukhethe amakhasimende angaphakathi.",
+  "fcm_places": "Lapho amakhasimende ekhona",
+  "fcm_places_rule": "Kunoma yiluphi uhlelo lokusebenza lwemephu, kopisha izinombolo ezimbili zendawo bese uzinamathisela lapha.",
+  "fcm_rule": "Inombolo ngayinye iyikhasimende futhi ikhombisa indawo yalo yokuthengisa. Ikhasimende likumephu kuphela lapho umuntu elibeke khona. Imephu ilandela isikali futhi ayikabi nemigwaqo.",
+  "fcm_save": "Gcina izindawo",
+  "fcm_scale": "Isikwele esisodwa sibanzi cishe ngo-{n} km.",
+  "fcm_title": "Amakhasimende kumephu",
+  "fcm_why_none": "Khetha okungenani isikwele esisodwa esinamakhasimende.",
+  "fcm_why_place": "Namathisela izinombolo ezimbili: inyakatho noma iningizimu kuqala, bese kuba impumalanga noma intshonalanga.",
+  "fcm_why_planning": "Qala imodeli entsha ukuze uguqule izindawo zokuthengisa kumephu.",
+  "fcm_why_rest": "Lokhu kungashintsha okuthathwa yindawo yokuthengisa. Yinike izwe kuqala, noma khetha enye."
  }
 }
