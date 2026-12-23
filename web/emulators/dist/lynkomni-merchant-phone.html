@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-PivRRtEds5b/NZMXN1OcF4+FYcdx0prsuURnIoWZQEs=' 'sha256-FECC1tqXILJ6MVdKcLiImc1fpgxZARZdYYZEI3E4O78='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-PivRRtEds5b/NZMXN1OcF4+FYcdx0prsuURnIoWZQEs=' 'sha256-hXyAReBrzF1W0GU4dm6b6sR+hEw+KieIkl4F0Uj1ikc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -72964,11 +72964,11 @@ class MarketDesk {
     show(tab, open = "") { this.tab = tab; this.open = open; this.told = null; this.clear(); }
     html(o) {
         const { t, esc } = o, n = { orders: this.d.orders.filter((x) => x.step === "placed").length, problems: this.d.problems.filter((p) => p.step === "open").length, returns: this.d.returns.filter((r) => r.step === "asked").length };
-        const tabs = `<div class="ms-tabs" role="group" aria-label="${esc(t("mkd_orders"))}" data-order="fixed" data-why="most_used" data-item="desk_tabs">${MS_TABS.map((x) => `<button type="button" class="pk-chip" data-act="ms:tab:${x}" aria-pressed="${x === this.tab}">${esc(t(MS_TAB[x]))}${n[x] ? `<span class="ms-n">${esc(o.num(n[x]))}</span>` : ""}</button>`).join("")}</div>`;
+        const tabs = `<div class="ms-tabs" role="group" aria-label="${esc(t("mkd_orders"))}" data-order="fixed" data-why="most_used" data-item="desk_tabs">${MS_TABS.map((x) => `<button type="button" class="pk-chip" data-item="desk_${x}" data-act="ms:tab:${x}" aria-pressed="${x === this.tab}">${esc(t(MS_TAB[x]))}${n[x] ? `<span class="ms-n">${esc(o.num(n[x]))}</span>` : ""}</button>`).join("")}</div>`;
         const said = this.told && !this.told.field ? noticeHtml(t, { level: this.told.level, text: this.told.text, ...(this.told.how ? { how: this.told.how } : {}) }) : "";
         const off = o.online ? "" : noticeHtml(t, { level: "info", text: t("fd_go_online") });
         const body = this.tab === "orders" ? (this.d.orders.some((x) => x.id === this.open) ? this.order(o) : this.orders(o)) : this.tab === "problems" ? this.problems(o) : this.tab === "returns" ? this.returns(o) : this.tab === "reviews" ? this.reviews(o) : this.figures(o);
-        return `<div class="ms">${tabs}${said}${off}<div class="ms-body" data-item="desk_${this.tab}">${body}</div></div>`;
+        return `<div class="ms" data-item="market_orders">${tabs}${said}${off}<div class="ms-body">${body}</div></div>`;
     }
     empty(o, word, next = "") { return `<div class="card ms-empty"><p><strong>${o.esc(o.t(word))}</strong></p>${next ? `<p>${o.esc(o.t(next))}</p>` : ""}</div>`; }
     btn(o, act, word, main = false, vars) { return `<button type="button" class="${main ? "primary inline" : "ghost inline"}" data-act="ms:${act}"${o.online ? "" : ` disabled data-why="${o.esc(o.t("fd_go_online"))}"`}><span>${o.esc(o.t(word, vars))}</span></button>`; }
