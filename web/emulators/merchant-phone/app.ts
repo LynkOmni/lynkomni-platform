@@ -1833,7 +1833,7 @@ function agentSend(): void {
 
 // ---- a business without a till (41 E: Home, Invoices, Customers, Chats, Business) -----------------------------------------
 /** Invoicing is LynkInv (services/invoicing.py, a cloud service): issued invoices never change (a credit note instead), every
- *  invoice is paid through a LynkCheckout pay link, and an electronic payment counts only when the provider confirms it. */
+ *  invoice is paid through a LynkCart pay link, and an electronic payment counts only when the provider confirms it. */
 function invoices(): string {
   return `${topBar(t("tab_invoices"))}<div class="body"><button class="big" data-act="newinvoice">${icon("ui-plus")}<span>${esc(t("new_invoice"))}</span></button>
     <ul class="list card">${S.invoices.map((v) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(v.number)} · ${esc(v.customer)}</span><span class="sub">${esc(v.id)} · ${esc(money(v.amount))}</span></span>${chip(v.state)}</div></li>`).join("") || `<li><p class="info">${esc(t("no_invoices"))}</p></li>`}</ul>

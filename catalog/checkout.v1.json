@@ -1,7 +1,7 @@
 {
  "version": 1,
  "agreed": "2026-12-22",
- "description": "LynkCheckout in the cloud (SERVICES UPDATE, blueprint 67.10) and LynkRecover's Fix my payment (67.9): pay links, baskets, collect from many, donations and fundraising, digital goods, reminders and the fix link. core/checkout.py reads it; services/checkout.py runs it. LynkCheckout and LynkRecover are internal payment engines, never products.",
+ "description": "LynkCart in the cloud (SERVICES UPDATE, blueprint 67.10) and LynkRecover's Fix my payment (67.9): pay links, baskets, collect from many, donations and fundraising, digital goods, reminders and the fix link. core/checkout.py reads it; services/checkout.py runs it. LynkCart and LynkRecover are internal payment engines, never products.",
  "rule": "Money is whole minor units with a currency. A payment counts only when the provider confirms it, and only the cloud writes the provider's answer; a repeated answer changes nothing. Nobody is asked for more than is still due. A link's code is kept only as a lookup digest and travels after the # of its address, never in the path. Electronic payment stays Coming to your country soon until the licensed partner is signed there. Contacts are vault references; no event carries a name, a contact, an address or a code. LynkOmni never holds the money.",
  "kinds": {
   "pay_link": { "amount": "fixed", "parts": true, "payers": "one" },

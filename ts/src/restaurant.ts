@@ -25,7 +25,7 @@ export const DELIVERY_STATES = ["sent", "accepted", "picked_up", "delivered", "f
 export type DeliveryState = (typeof DELIVERY_STATES)[number];
 export const PROOFS = ["code", "photo"] as const;     // never a photo of a person
 export interface DeliveryEntitlement { partnerDeliveriesPerMonth: number | null; ownRiders: number | null; routing: boolean }
-/** The higher of LynkPOS or LynkCheckout decides (null = unlimited). */
+/** The higher of LynkPOS or LynkCart decides (null = unlimited). */
 export function deliveryEntitlement(pos: PosEntitlement, checkout: PosEntitlement): DeliveryEntitlement {
   const higher = (a: number | null | undefined, b: number | null | undefined): number | null => (a === null || a === undefined || b === null || b === undefined ? null : Math.max(a, b));
   return { partnerDeliveriesPerMonth: higher(pos.partner_deliveries_per_month, checkout.partner_deliveries_per_month), ownRiders: higher(pos.own_riders, checkout.own_riders), routing: !!(pos.delivery_routing || checkout.delivery_routing) };

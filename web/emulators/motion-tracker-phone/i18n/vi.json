@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "vi",
+ "native": "Tiếng Việt",
+ "source_sha256": "fd7a5ac21bf6a73855373d8fd799710035c968a4b87947be50850222539e617e",
+ "texts": {
+  "mtp_agree": "Tôi đồng ý",
+  "mtp_agree_1": "Chỉ trong ca của bạn.",
+  "mtp_agree_2": "Chỉ chủ sở hữu và quản lý của {shop} mới xem được.",
+  "mtp_agree_3": "Vị trí tự xóa sau thời gian gói dịch vụ quy định.",
+  "mtp_agree_4": "Bạn có thể dừng bất cứ lúc nào.",
+  "mtp_agree_title": "Chia sẻ vị trí của bạn khi làm việc",
+  "mtp_batt": "Pin: {n}%",
+  "mtp_end": "Kết thúc ca của tôi",
+  "mtp_kept": "Vị trí lưu trên điện thoại này: {n}. Sẽ được gửi khi có kết nối.",
+  "mtp_last": "Pin sắp hết: đã gửi một tin nhắn cuối.",
+  "mtp_left": "Bị loại vì không hợp lý: {n}",
+  "mtp_low": "Pin yếu: điện thoại báo cáo thưa hơn.",
+  "mtp_marked": "Được lưu nhưng đánh dấu là chưa chắc chắn: {n}",
+  "mtp_moving": "Đang di chuyển",
+  "mtp_off": "Vị trí của bạn không được chia sẻ",
+  "mtp_on": "Vị trí của bạn đang được chia sẻ với {shop}",
+  "mtp_pace": "Nhịp báo cáo: mỗi {n} giây",
+  "mtp_sent": "Vị trí đã gửi: {n}",
+  "mtp_start": "Bắt đầu ca của tôi",
+  "mtp_still": "Đứng yên",
+  "mtp_stop": "Dừng chia sẻ",
+  "mtp_why_shift": "Bạn không trong ca. Không có gì được lưu.",
+  "title": "Điện thoại định vị LynkMotion"
+ }
+}

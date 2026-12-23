@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sr-Latn",
+ "native": "Srpski (latinica)",
+ "source_sha256": "fd7a5ac21bf6a73855373d8fd799710035c968a4b87947be50850222539e617e",
+ "texts": {
+  "mtp_agree": "Slažem se",
+  "mtp_agree_1": "Samo tokom vaše smene.",
+  "mtp_agree_2": "Mogu da ga vide samo vlasnik i menadžeri {shop}.",
+  "mtp_agree_3": "Briše se sam posle vremena koje određuje plan.",
+  "mtp_agree_4": "Možete da prekinete u svakom trenutku.",
+  "mtp_agree_title": "Deljenje vašeg položaja na poslu",
+  "mtp_batt": "Baterija: {n}%",
+  "mtp_end": "Završi moju smenu",
+  "mtp_kept": "Položaji sačuvani na ovom telefonu: {n}. Šalju se kada ima veze.",
+  "mtp_last": "Baterija skoro prazna: poslata je poslednja poruka.",
+  "mtp_left": "Izostavljeni jer nisu imali smisla: {n}",
+  "mtp_low": "Slaba baterija: telefon se javlja ređe.",
+  "mtp_marked": "Sačuvani, ali označeni kao nesigurni: {n}",
+  "mtp_moving": "U pokretu",
+  "mtp_off": "Vaš položaj se ne deli",
+  "mtp_on": "Vaš položaj se deli sa {shop}",
+  "mtp_pace": "Tempo javljanja: svakih {n} s",
+  "mtp_sent": "Poslati položaji: {n}",
+  "mtp_start": "Počni moju smenu",
+  "mtp_still": "Stoji",
+  "mtp_stop": "Prekini deljenje",
+  "mtp_why_shift": "Niste u smeni. Ništa se ne čuva.",
+  "title": "LynkMotion telefon za praćenje"
+ }
+}

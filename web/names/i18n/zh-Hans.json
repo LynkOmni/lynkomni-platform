@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
+ "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
  "texts": {
   "nm_academy": "课程与培训",
   "nm_acc": "记账",
@@ -20,6 +20,7 @@
   "nm_cctv": "安防摄像头",
   "nm_cdisplay": "柜台上方的小屏幕",
   "nm_chat": "商务聊天",
+  "nm_check": "核验",
   "nm_checkout": "支付链接与 QR 码",
   "nm_compare_title": "我需要哪一个？",
   "nm_crest": "信用卡",

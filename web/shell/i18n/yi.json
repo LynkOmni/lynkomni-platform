@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "9d7b6da162078c654a188c97e5e02a98ba369171cdf4e89fc265b9c0632f092a",
  "texts": {
   "account_menu": "חשבון",
   "action_add": "לייגט צו דעם ערשטן",
@@ -1466,6 +1466,9 @@
   "ppl_qu_j_left_from": "{n} מענטשן זענען אַוועק בײַם וואַרטן בײַ {section}",
   "ppl_qu_j_hidden": "{n} בילעטן זענען אין קלענערע גרופּעס און ווערן ניט באַזונדער געוויזן.",
   "ppl_qa_star_hint": "דריקט * צו זאָגן אַ בײַשפּיל־פֿראַגע.",
-  "emk_em_motion_driver_phone": "שאָפֿער־אַפּ"
+  "emk_em_motion_driver_phone": "שאָפֿער־אַפּ",
+  "emk_em_motion_dispatch_desk": "דיספּעטש־טיש",
+  "emk_em_sentry_control_room": "קאָנטראָל־צימער",
+  "emk_em_motion_tracker_phone": "טרעקער־אַפּ"
  }
 }

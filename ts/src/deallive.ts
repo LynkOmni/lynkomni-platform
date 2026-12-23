@@ -43,6 +43,8 @@ const idx = (s: string): number => STAGES.indexOf(s);
 
 export class LiveDeals {
   deals: Deal[] = []; pipelines: Pipeline[] = [];
+  /** The deal room's tasks (ts/src/dealroomlive.ts, handed in), shown in LynkProj beside the plan's own steps. */
+  roomTasks: (d: Deal) => PlanStep[] = () => [];
   constructor(public crm: LiveCRM, public people: readonly DealPerson[]) {}
   private today = (): string => this.crm.today();
   deal = (n: number): Deal | undefined => this.deals.find((d) => d.n === n);
@@ -105,6 +107,17 @@ export class LiveDeals {
     if (!this.person(member)) return { ok: false, why: "dl_why_person" };
     if (!DEAL_RULES.team_roles.includes(role) || role === "owner") return { ok: false, why: "dl_why_role" };
     if (!d.team.some((m) => m.who === member)) { d.team.push({ who: member, role }); this.step(d, who, "team", { to: member }); }
+    return { ok: true, id: String(n) };
+  }
+
+  /** Takes a person off the deal team: the deal's owner, a manager or the business owner does it, never for the deal's owner. */
+  removeMember(n: number, member: string, who: string): Result {
+    const d = this.mine(n, who);
+    if (typeof d === "string") return { ok: false, why: d };
+    const r = this.person(who)?.role;
+    if (who !== d.owner && r !== "owner" && r !== "manager") return { ok: false, why: "dl_why_access" };
+    if (member === d.owner || !d.team.some((m) => m.who === member)) return { ok: false, why: "dl_why_person" };
+    d.team = d.team.filter((m) => m.who !== member); this.step(d, who, "team_out", { from: member });
     return { ok: true, id: String(n) };
   }
 
@@ -251,7 +264,7 @@ export class LiveDeals {
   // ---- the LynkProj door -------------------------------------------------------------------------------------------------------
   /** Mutual action plans as frozen copies for LynkProj (it shows them and never changes them). */
   plans(who: string): readonly DealPlanCopy[] {
-    return Object.freeze(this.visible(who).filter((d) => d.plan.length && d.stage !== "lost").map((d) => Object.freeze({ deal: d.name, account: this.crm.account(d.account)?.name ?? "", close: d.close,
-      steps: Object.freeze(d.plan.map((s) => Object.freeze({ ...s }))) })));
+    return Object.freeze(this.visible(who).filter((d) => (d.plan.length || this.roomTasks(d).length) && d.stage !== "lost").map((d) => Object.freeze({ deal: d.name, account: this.crm.account(d.account)?.name ?? "", close: d.close,
+      steps: Object.freeze([...d.plan, ...this.roomTasks(d)].map((s) => Object.freeze({ ...s }))) })));
   }
 }

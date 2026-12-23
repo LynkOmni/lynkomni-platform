@@ -261,7 +261,7 @@
     "contrast-dark"
    ],
    "alt": "An invoice page with lines of text and a round tick badge",
-   "purpose": "Empty state, feature header and onboarding for LynkCheckout",
+   "purpose": "Empty state, feature header and onboarding for LynkCart",
    "used_in": [
     "empty-state",
     "feature-header",
@@ -1680,6 +1680,26 @@
    ],
    "alt": "A ballot box with a ticked ballot going in, a lock on the box and a check badge",
    "purpose": "Empty state, feature header and onboarding for LynkVote",
+   "used_in": [
+    "empty-state",
+    "feature-header",
+    "onboarding"
+   ],
+   "budget_kb": 12
+  },
+  {
+   "id": "product-check",
+   "kind": "illustration",
+   "scene": "check",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark",
+    "contrast-light",
+    "contrast-dark"
+   ],
+   "alt": "A document with a square code and a round seal with a tick, beside a phone scanning it",
+   "purpose": "Empty state, feature header and onboarding for LynkCheck",
    "used_in": [
     "empty-state",
     "feature-header",

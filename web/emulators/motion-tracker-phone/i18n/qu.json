@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "fd7a5ac21bf6a73855373d8fd799710035c968a4b87947be50850222539e617e",
+ "texts": {
+  "mtp_agree": "Arí nini",
+  "mtp_agree_1": "Llamkay pachaykipilla.",
+  "mtp_agree_2": "{shop} nisqapa duyñunwan kamachiqninkunallam rikuyta atinku.",
+  "mtp_agree_3": "Plan nisqapa churasqan pacha qhipata kikillanmanta chinkan.",
+  "mtp_agree_4": "Hayk'appas sayachiyta atinki.",
+  "mtp_agree_title": "Llamkaypi maypi kasqaykita rakinakuy",
+  "mtp_batt": "Batería: {n}%",
+  "mtp_end": "Llamkay pachayta tukuy",
+  "mtp_kept": "Kay telefonopi waqaychasqa maypi kasqakuna: {n}. Tinkiy kaptin apachikunqa.",
+  "mtp_last": "Batería tukukuchkanña: qhipa willakuy apachisqa karqan.",
+  "mtp_left": "Mana chaninchu kasqanrayku saqisqa: {n}",
+  "mtp_low": "Batería pisilla: telefonoqa aswan pisita willakun.",
+  "mtp_marked": "Waqaychasqa, ichaqa mana chiqapchu nispa sananchasqa: {n}",
+  "mtp_moving": "Kuyuchkan",
+  "mtp_off": "Maypi kasqaykiqa mana rakinakuchkanchu",
+  "mtp_on": "Maypi kasqaykiqa {shop} nisqawan rakinakuchkan",
+  "mtp_pace": "Willakuy utqay: sapa {n} s",
+  "mtp_sent": "Apachisqa maypi kasqakuna: {n}",
+  "mtp_start": "Llamkay pachayta qallariy",
+  "mtp_still": "Sayachkan",
+  "mtp_stop": "Rakinakuyta sayachiy",
+  "mtp_why_shift": "Manam llamkay pachaykipichu kachkanki. Manam imapas waqaychakunchu.",
+  "title": "LynkMotion qatipana telefono"
+ }
+}

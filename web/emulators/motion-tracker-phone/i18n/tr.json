@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "tr",
+ "native": "Türkçe",
+ "source_sha256": "fd7a5ac21bf6a73855373d8fd799710035c968a4b87947be50850222539e617e",
+ "texts": {
+  "mtp_agree": "Kabul ediyorum",
+  "mtp_agree_1": "Yalnızca vardiyanız sırasında.",
+  "mtp_agree_2": "Yalnızca {shop} sahibi ve yöneticileri görebilir.",
+  "mtp_agree_3": "Planın belirlediği süreden sonra kendiliğinden silinir.",
+  "mtp_agree_4": "İstediğiniz zaman durdurabilirsiniz.",
+  "mtp_agree_title": "İşte konumunuzu paylaşın",
+  "mtp_batt": "Pil: %{n}",
+  "mtp_end": "Vardiyamı bitir",
+  "mtp_kept": "Bu telefonda saklanan konumlar: {n}. Bağlantı olduğunda gönderilir.",
+  "mtp_last": "Pil bitmek üzere: son bir mesaj gönderildi.",
+  "mtp_left": "Anlamsız olduğu için dışarıda bırakılan: {n}",
+  "mtp_low": "Pil zayıf: telefon daha seyrek bildirim gönderir.",
+  "mtp_marked": "Saklanan ama belirsiz olarak işaretlenen: {n}",
+  "mtp_moving": "Hareket halinde",
+  "mtp_off": "Konumunuz paylaşılmıyor",
+  "mtp_on": "Konumunuz {shop} ile paylaşılıyor",
+  "mtp_pace": "Bildirim sıklığı: her {n} sn",
+  "mtp_sent": "Gönderilen konumlar: {n}",
+  "mtp_start": "Vardiyamı başlat",
+  "mtp_still": "Duruyor",
+  "mtp_stop": "Paylaşmayı durdur",
+  "mtp_why_shift": "Vardiyada değilsiniz. Hiçbir şey saklanmıyor.",
+  "title": "LynkMotion takip telefonu"
+ }
+}

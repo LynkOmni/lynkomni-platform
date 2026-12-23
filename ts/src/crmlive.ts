@@ -46,6 +46,8 @@ export interface CrmEvent { n: number; at: string; who: string; kind: string; re
 export interface MergeRecord {
   n: number; kind: "account" | "contact"; keep: string; gone: string[]; at: string; who: string; undone: boolean;
   before: { accounts: Account[]; contacts: Contact[] };
+  /** A person in this merge was deleted at their own request: their details are gone from here too, so it cannot be undone. */
+  erased?: boolean;
 }
 export interface PreviewRow { field: string; values: { id: string; value: string }[]; chosen: string; why: "newest" | "picked" | "same" }
 export interface Preview { kind: "account" | "contact"; keep: string; gone: string[]; rows: PreviewRow[]; moves: { contacts: number; children: number; reports: number } }
@@ -188,6 +190,23 @@ export class LiveCRM {
     this.note(who, given ? "consent_given" : "consent_withdrawn", contact, { field: channel });
     return { ok: true, id: contact };
   }
+  /** Deletes a person at their own request (catalog/customer-data.v1.json): their details leave the record, every record merged into it,
+   *  the change history and the copies kept for undoing a merge. The lines of what happened stay, without the person's details. */
+  eraseContact(id: string, who: string): Result {
+    if (!this.contact(id)) return { ok: false, why: "crl_why_missing" };
+    const all = new Set([id]); for (let grew = true; grew;) { grew = false; for (const c of this.contacts) if (c.gone && all.has(c.gone) && !all.has(c.id)) { all.add(c.id); grew = true; } }
+    for (const c of this.contacts) {
+      if (all.has(c.id)) Object.assign(c, { name: "", email: "", phone: "", title: "", lang: "", tz: "", reports_to: null, accounts: [], consents: [], gone: "erased" });
+      else if (c.reports_to && all.has(c.reports_to)) c.reports_to = null;
+    }
+    for (const e of this.log) if (all.has(e.rec) && (CONTACT_FIELDS as readonly string[]).includes(e.field ?? "") && e.kind === "edited") { delete e.from; delete e.to; }
+    for (const m of this.merges) {
+      if (m.kind === "contact" && (all.has(m.keep) || m.gone.some((g) => all.has(g)))) { m.before = { accounts: [], contacts: [] }; m.erased = true; }
+      else m.before.contacts = m.before.contacts.filter((c) => !all.has(c.id)).map((c) => (c.reports_to && all.has(c.reports_to) ? { ...c, reports_to: null } : c));
+    }
+    this.note(who, "erased", id);
+    return { ok: true, id };
+  }
   mayContact = (contact: string, channel: string, marketing = false): boolean => consentOk(this.contact(contact)?.consents ?? [], channel, marketing);
 
   // ---- duplicates and the review queue --------------------------------------------------------------------------------------
@@ -276,7 +295,7 @@ export class LiveCRM {
   undo(n: number, who: string): Result {
     if (!this.mayMerge(who)) return { ok: false, why: "crl_why_merge_role" };
     const m = this.merges.find((x) => x.n === n && !x.undone);
-    if (!m) return { ok: false, why: "crl_why_missing" };
+    if (!m || m.erased) return { ok: false, why: "crl_why_missing" };
     if (daysBetween(m.at, this.today()) > UNDO_DAYS) return { ok: false, why: "crl_why_undo_late" };
     for (const a of m.before.accounts) { const i = this.accounts.findIndex((x) => x.id === a.id); if (i >= 0) this.accounts[i] = structuredClone(a); }
     for (const c of m.before.contacts) { const i = this.contacts.findIndex((x) => x.id === c.id); if (i >= 0) this.contacts[i] = structuredClone(c); }
@@ -284,7 +303,7 @@ export class LiveCRM {
     this.note(who, "unmerged", m.keep, { to: m.gone.join(",") });
     return { ok: true, id: m.keep };
   }
-  undoOpen = (m: MergeRecord): boolean => !m.undone && daysBetween(m.at, this.today()) <= UNDO_DAYS;
+  undoOpen = (m: MergeRecord): boolean => !m.undone && !m.erased && daysBetween(m.at, this.today()) <= UNDO_DAYS;
 
   /** The record's timeline, newest first: its own lines and those of records merged into it. */
   timeline(id: string): CrmEvent[] {

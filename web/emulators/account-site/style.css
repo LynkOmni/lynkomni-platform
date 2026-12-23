@@ -160,3 +160,40 @@ button, input, select { font: inherit; color: inherit; }
 .pc .ch-meta { color: var(--text-primary); }
 .pc .ch-meta .chip { background: var(--bg-surface); color: var(--text-primary); }
 .card.pc { margin-block-end: 12px; }
+
+/* Saved posts (section 7): LynkBlog posts kept on this device (ts/src/savedposts.ts) */
+.sp { display: grid; gap: 12px; min-inline-size: 0; }
+.sp .cards { grid-template-columns: minmax(0, 1fr); }
+.sp-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.sp-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 0; border-block-start: 1px solid var(--border-subtle); min-inline-size: 0; }
+.sp-row:first-child { border-block-start: 0; padding-block-start: 0; }
+.sp-text { display: grid; gap: 4px; flex: 1 1 260px; min-inline-size: 0; overflow-wrap: anywhere; }
+.sp-desc { color: var(--text-secondary); font-size: var(--text-14); }
+.sp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; color: var(--text-secondary); font-size: var(--text-12); }
+.sp-row .actions { margin-block-start: 0; }
+.sp-empty { display: grid; justify-items: center; gap: 6px; padding: 16px 8px; text-align: center; }
+.sp-empty svg { inline-size: 28px; block-size: 28px; color: var(--brand-ink); }
+.sp-empty p { margin: 0; }
+.sp-back { margin: 0; }
+.sp-back button { display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; }
+.sp-bk { display: inline-flex; inline-size: 20px; block-size: 20px; }
+.sp-bk svg { display: block; }
+.sp-meta .chip { color: var(--text-primary); }
+[dir="rtl"] .sp-bk { transform: scaleX(-1); }
+.sp-post { display: grid; gap: 12px; max-inline-size: 720px; margin-inline: auto; inline-size: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
+.sp-post header { display: grid; gap: 6px; }
+.sp-post h1 { margin: 0; font-size: var(--text-24); }
+.sp-lead { margin: 0; color: var(--text-secondary); }
+.sp-body { display: grid; gap: 10px; }
+.sp-body h2 { margin: 8px 0 0; font-size: var(--text-20); }
+.sp-body h3 { margin: 4px 0 0; font-size: var(--text-16); }
+.sp-body p, .sp-body ul, .sp-body blockquote { margin: 0; }
+.sp-body ul { padding-inline-start: 20px; display: grid; gap: 4px; }
+.sp-body blockquote { padding-inline-start: 12px; border-inline-start: 3px solid var(--brand-ink); color: var(--text-secondary); }
+.sp-callout, .sp-alt, .sp-fact, .sp-asof { display: flex; align-items: flex-start; gap: 8px; margin: 0; }
+.sp-callout svg, .sp-alt svg, .sp-fact svg, .sp-asof svg { flex: none; inline-size: 18px; block-size: 18px; margin-block-start: 2px; }
+.sp-callout, .sp-fact, .sp-product { padding: 10px 12px; border-radius: var(--radius-card); background: var(--brand-subtle); color: var(--text-primary); }
+.sp-product { margin: 0; }
+.sp-callout .lpl, .sp-fact .lpl, .sp-product .lpl { color: inherit; }   /* on the tinted box the plain word keeps the text colour, so it keeps its contrast */
+.sp-alt, .sp-asof { color: var(--text-secondary); font-size: var(--text-14); }
+.sp-code { margin: 0; padding: 10px 12px; border-radius: var(--radius-card); background: var(--bg-subtle); overflow-x: auto; }

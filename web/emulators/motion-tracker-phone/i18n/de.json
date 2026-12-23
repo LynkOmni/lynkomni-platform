@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "de",
+ "native": "Deutsch",
+ "source_sha256": "fd7a5ac21bf6a73855373d8fd799710035c968a4b87947be50850222539e617e",
+ "texts": {
+  "mtp_agree": "Ich stimme zu",
+  "mtp_agree_1": "Nur während Ihrer Schicht.",
+  "mtp_agree_2": "Nur der Inhaber und die Manager von {shop} können ihn sehen.",
+  "mtp_agree_3": "Er wird nach der im Tarif festgelegten Zeit von selbst gelöscht.",
+  "mtp_agree_4": "Sie können jederzeit aufhören.",
+  "mtp_agree_title": "Ihren Standort bei der Arbeit teilen",
+  "mtp_batt": "Akku: {n} %",
+  "mtp_end": "Meine Schicht beenden",
+  "mtp_kept": "Auf diesem Telefon gespeicherte Standorte: {n}. Gesendet wird, sobald eine Verbindung besteht.",
+  "mtp_last": "Akku fast leer: Eine letzte Nachricht wurde gesendet.",
+  "mtp_left": "Verworfen, weil unplausibel: {n}",
+  "mtp_low": "Akku schwach: Das Telefon meldet seltener.",
+  "mtp_marked": "Behalten, aber als unsicher markiert: {n}",
+  "mtp_moving": "In Bewegung",
+  "mtp_off": "Ihr Standort wird nicht geteilt",
+  "mtp_on": "Ihr Standort wird mit {shop} geteilt",
+  "mtp_pace": "Meldetakt: alle {n} s",
+  "mtp_sent": "Gesendete Standorte: {n}",
+  "mtp_start": "Meine Schicht beginnen",
+  "mtp_still": "Steht still",
+  "mtp_stop": "Teilen beenden",
+  "mtp_why_shift": "Sie sind nicht im Dienst. Nichts wird gespeichert.",
+  "title": "LynkMotion-Tracker-Telefon"
+ }
+}
