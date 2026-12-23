@@ -108,7 +108,11 @@
    ],
    "step": 11,
    "text": "Support access across tenants only with approval, a time limit, a reason, strong sign-in and a tamper-evident record",
-   "status": "due"
+   "status": "accepted",
+   "evidence": {
+    "file": "ts/src/trustlive.ts",
+    "marker": "askSupport("
+   }
   },
   {
    "id": "MDM-001",
@@ -1184,7 +1188,11 @@
    ],
    "step": 11,
    "text": "Country packs switched on only after review; regulatory change register",
-   "status": "due"
+   "status": "accepted",
+   "evidence": {
+    "file": "ts/src/golivelive.ts",
+    "marker": "switchOn("
+   }
   },
   {
    "id": "AI-001",
@@ -1283,7 +1291,11 @@
    ],
    "step": 11,
    "text": "Multi-factor sign-in, single sign-on, staff directory sync, role and attribute policies, OWASP ASVS 5.0 as reference",
-   "status": "due"
+   "status": "accepted",
+   "evidence": {
+    "file": "ts/src/trustlive.ts",
+    "marker": "requireSso("
+   }
   },
   {
    "id": "API-001",
@@ -1300,7 +1312,11 @@
    ],
    "step": 11,
    "text": "Versioned APIs, signed webhooks with retries, sandbox and developer portal",
-   "status": "due"
+   "status": "accepted",
+   "evidence": {
+    "file": "ts/src/hooklive.ts",
+    "marker": "deliver("
+   }
   },
   {
    "id": "DAT-001",
@@ -1348,7 +1364,11 @@
    ],
    "step": 11,
    "text": "Migration with mapping, control totals, rehearsal, cutover and parallel run",
-   "status": "due"
+   "status": "accepted",
+   "evidence": {
+    "file": "ts/src/golivelive.ts",
+    "marker": "rehearse("
+   }
   },
   {
    "id": "TST-001",
@@ -1376,7 +1396,11 @@
    ],
    "step": 11,
    "text": "Recovery point and time targets proven by a timed restore",
-   "status": "due"
+   "status": "accepted",
+   "evidence": {
+    "file": "ts/src/golivelive.ts",
+    "marker": "class LiveRestore"
+   }
   },
   {
    "id": "EXT-001",
@@ -1392,7 +1416,11 @@
    ],
    "step": 11,
    "text": "Own fields and governed own objects, configuration moved between environments with approval",
-   "status": "due"
+   "status": "accepted",
+   "evidence": {
+    "file": "ts/src/shapelive.ts",
+    "marker": "putBack("
+   }
   },
   {
    "id": "IND-001",
@@ -1406,7 +1434,11 @@
    ],
    "step": 11,
    "text": "Industry packs: manufacturing, retail, construction, services, nonprofit, agriculture",
-   "status": "due"
+   "status": "accepted",
+   "evidence": {
+    "file": "ts/src/shapelive.ts",
+    "marker": "addPack("
+   }
   },
   {
    "id": "C360-001",
@@ -1883,7 +1915,11 @@
    ],
    "step": 11,
    "text": "CRM APIs, webhooks and marketplace review",
-   "status": "due"
+   "status": "accepted",
+   "evidence": {
+    "file": "ts/src/hooklive.ts",
+    "marker": "decide("
+   }
   },
   {
    "id": "IND-002",
@@ -1893,7 +1929,11 @@
    "doors": [],
    "step": 11,
    "text": "CRM industry packs with configurable templates",
-   "status": "due"
+   "status": "accepted",
+   "evidence": {
+    "file": "ts/src/shapelive.ts",
+    "marker": "onLive"
+   }
   },
   {
    "id": "INT-001",
@@ -1930,7 +1970,11 @@
    ],
    "step": 11,
    "text": "CRM migration of accounts, contacts, leads, deals, activities, cases, campaigns and consent with reconciliation",
-   "status": "due"
+   "status": "accepted",
+   "evidence": {
+    "file": "ts/src/golivedoors.ts",
+    "marker": "gvCrmDoor("
+   }
   }
  ],
  "tasks": [
@@ -3520,8 +3564,8 @@
     "API-002",
     "NFR-001"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_plt01.test.ts; project doc claude/lynkomni-plt01-test.md"
   },
   {
    "id": "BLG-01",

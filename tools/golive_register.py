@@ -13,7 +13,8 @@ TS = os.path.join(ROOT, "ts", "src", "golive.generated.ts")
 
 
 def _load(name):
-    return json.load(open(os.path.join(ROOT, "catalog", name), encoding="utf-8"))
+    with open(os.path.join(ROOT, "catalog", name), encoding="utf-8") as f:
+        return json.load(f)
 
 
 def problems(r):
@@ -78,15 +79,23 @@ def render(r):
 
 
 def main():
-    r = json.load(open(SRC, encoding="utf-8"))
+    r = _load("golive.v1.json")
     bad = problems(r)
     if bad:
-        print("\n".join(bad)); return 1
+        print("\n".join(bad))
+        return 1
     text = render(r)
     if "--check" in sys.argv:
-        ok = os.path.exists(TS) and open(TS, encoding="utf-8").read() == text
-        print("up to date" if ok else "stale: run python3 tools/golive_register.py"); return 0 if ok else 1
-    open(TS, "w", encoding="utf-8").write(text); print("wrote", os.path.relpath(TS, ROOT)); return 0
+        ok = False
+        if os.path.exists(TS):
+            with open(TS, encoding="utf-8") as f:
+                ok = f.read() == text
+        print("up to date" if ok else "stale: run python3 tools/golive_register.py")
+        return 0 if ok else 1
+    with open(TS, "w", encoding="utf-8") as f:
+        f.write(text)
+    print("wrote", os.path.relpath(TS, ROOT))
+    return 0
 
 
 if __name__ == "__main__":

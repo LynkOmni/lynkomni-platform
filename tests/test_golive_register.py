@@ -13,6 +13,8 @@ import golive_register  # noqa: E402
 
 with open(os.path.join(ROOT, "catalog", "golive.v1.json"), encoding="utf-8") as f:
     REG = json.load(f)
+with open(os.path.join(ROOT, "web", "office", "strings.en.json"), encoding="utf-8") as f:
+    EN = json.load(f)
 
 
 class GoLive(unittest.TestCase):
@@ -34,15 +36,14 @@ class GoLive(unittest.TestCase):
             self.assertTrue(golive_register.problems(bad), path)
 
     def test_packs_have_pages_and_words(self):
-        en = json.load(open(os.path.join(ROOT, "web", "office", "strings.en.json"), encoding="utf-8"))
         for k, p in REG["industry"].items():
             need = [f"gvp_{k}"] + [f"of_page_{x}" for x in p["pages"]] + [f"gvc_{x}" for x in p["cases"]]
             for f in (f for fs in p["fields"].values() for f in fs):
                 need += [f"gvf_{f['id']}"] + [f"gvo_{o}" for o in f.get("options", [])]
-            self.assertEqual([w for w in need if w not in en], [], k)
+            self.assertEqual([w for w in need if w not in EN], [], k)
 
     def test_the_reference_is_never_shown_as_a_certificate(self):
-        shown = " ".join(v for k, v in json.load(open(os.path.join(ROOT, "web", "office", "strings.en.json"), encoding="utf-8")).items() if k.startswith("gv"))
+        shown = " ".join(v for k, v in EN.items() if k.startswith("gv"))
         for word in ("ASVS", "OWASP", "certified", "unhackable"):
             self.assertNotIn(word.lower(), shown.lower())
 
