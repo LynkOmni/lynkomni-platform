@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "34f24220b1ed08cf09b3be4240fe93dbd25690fd11968fa09e62354e4cdce347",
+ "source_sha256": "3e963f65281ff40a4171cd51b3010200541c7d2a1e424f75b20fd1791fb9cb5b",
  "texts": {
   "account_menu": "Akaunti",
   "action_add": "Ongeza ya kwanza",
@@ -1467,6 +1467,9 @@
   "your_handle_business": "Utambulisho wa biashara yako",
   "your_handle_partner": "Utambulisho wako wa mshirika",
   "your_handle_shop": "Utambulisho wa duka lako",
-  "your_handle_user": "Jina lako la mtumiaji"
+  "your_handle_user": "Jina lako la mtumiaji",
+  "ra_none": "Kifaa hiki hakina sauti ya lugha hii.",
+  "ra_read": "Soma kwa sauti",
+  "ra_stop": "Acha kusoma"
  }
 }

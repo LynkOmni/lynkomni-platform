@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "fbe55ab29b046badd83d9a95918a1ab47a739530336222a76eb1b923dc040318",
+ "source_sha256": "d6a8540b2c1a2197324307e1e6cec54f22722b528da6b6a5bad16edfa5ff15b4",
  "texts": {
   "hp_a_cant_sign_in_b1": "Kundestøtte og LynkAssist kan aldri fullføre en gjenoppretting eller endre innloggingsopplysningene dine for deg. Etter en gjenoppretting venter noen handlinger 24 timer for å beskytte kontoen din.",
   "hp_a_cant_sign_in_s": "Velg Får du ikke logget inn? på innloggingsskjermen. Den viser veiene tilbake som du har satt opp, den sterkeste først.",
@@ -88,6 +88,18 @@
   "hp_thanks": "Takk. Svaret ditt ble talt én gang.",
   "hp_why": "Hva var galt?",
   "hp_yes": "Ja",
-  "title": "Hjelpeside"
+  "title": "Hjelpeside",
+  "hp_a_meet_buyer_t": "Hvordan møter jeg en kjøper eller selger trygt?",
+  "hp_a_meet_buyer_s": "Møtes i dagslys på et travelt offentlig sted, og sjekk varen før du betaler.",
+  "hp_a_meet_buyer_b1": "Fortell noen hvor du skal. Betal ansikt til ansikt eller gjennom LynkOmni, og send aldri penger på forhånd til en fremmed. Hvis noe føles galt, gå og meld fra.",
+  "hp_a_fake_job_t": "Hvordan kjenner jeg igjen en falsk jobb?",
+  "hp_a_fake_job_s": "En ekte arbeidsgiver ber deg aldri betale for å få en jobb.",
+  "hp_a_fake_job_b1": "Send aldri penger, en PIN eller en kode for intervju, opplæring eller uniform. Sjekk firmaets eget nettsted før du deler dokumentene dine. Hvis noen ber om et gebyr, rapporter annonsen.",
+  "hp_a_rent_home_t": "Hvordan leier jeg bolig trygt?",
+  "hp_a_rent_home_s": "Se boligen og sjekk hvem som eier den før du betaler noe.",
+  "hp_a_rent_home_b1": "Vær forsiktig hvis prisen er altfor lav, eieren ikke kan møte deg eller du blir bedt om å skynde deg. Signer en avtale, og ta vare på kvitteringen for hver betaling.",
+  "hp_a_safer_betting_t": "Hvordan holder jeg spillingen under kontroll?",
+  "hp_a_safer_betting_s": "Bestem hvor mye penger og tid du har råd til å tape før du begynner, og stopp når du når det.",
+  "hp_a_safer_betting_b1": "Spill er ikke en måte å tjene penger eller betale gjeld på. Spill aldri for å vinne tilbake det du har tapt. Spill er bare for voksne. Be spillbutikken sette en grense for deg eller stenge deg ute en stund."
  }
 }

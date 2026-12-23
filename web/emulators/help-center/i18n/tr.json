@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "fbe55ab29b046badd83d9a95918a1ab47a739530336222a76eb1b923dc040318",
+ "source_sha256": "d6a8540b2c1a2197324307e1e6cec54f22722b528da6b6a5bad16edfa5ff15b4",
  "texts": {
   "hp_a_cant_sign_in_b1": "Destek personeli ve LynkAssist asla bir kurtarmayı tamamlayamaz veya kimlik bilgilerinizi sizin yerinize değiştiremez. Kurtarmadan sonra bazı işlemler hesabınızı korumak için 24 saat bekler.",
   "hp_a_cant_sign_in_s": "Oturum açma ekranında Oturum açamıyor musunuz? seçeneğini seçin. Ayarladığınız geri dönüş yollarını, en güçlüsü önce olacak şekilde gösterir.",
@@ -88,6 +88,18 @@
   "hp_thanks": "Teşekkürler. Yanıtınız bir kez sayıldı.",
   "hp_why": "Sorun neydi?",
   "hp_yes": "Evet",
-  "title": "Yardım sayfası"
+  "title": "Yardım sayfası",
+  "hp_a_meet_buyer_t": "Bir alıcı veya satıcıyla nasıl güvenle buluşurum?",
+  "hp_a_meet_buyer_s": "Gündüz, kalabalık bir halka açık yerde buluşun ve ödemeden önce ürünü kontrol edin.",
+  "hp_a_meet_buyer_b1": "Nereye gittiğinizi birine söyleyin. Yüz yüze veya LynkOmni üzerinden ödeyin ve tanımadığınız birine asla önceden para göndermeyin. Bir şey yanlış gelirse oradan ayrılın ve bildirin.",
+  "hp_a_fake_job_t": "Sahte bir işi nasıl anlarım?",
+  "hp_a_fake_job_s": "Gerçek bir işveren, iş vermek için sizden asla para istemez.",
+  "hp_a_fake_job_b1": "Görüşme, eğitim veya üniforma için asla para, PIN veya kod göndermeyin. Belgelerinizi paylaşmadan önce şirketin kendi web sitesine bakın. Biri ücret isterse ilanı bildirin.",
+  "hp_a_rent_home_t": "Bir evi nasıl güvenle kiralarım?",
+  "hp_a_rent_home_s": "Herhangi bir ödeme yapmadan önce evi görün ve sahibinin kim olduğunu kontrol edin.",
+  "hp_a_rent_home_b1": "Fiyat çok düşükse, ev sahibi sizinle buluşamıyorsa veya acele etmeniz isteniyorsa dikkatli olun. Bir sözleşme imzalayın ve her ödemenin makbuzunu saklayın.",
+  "hp_a_safer_betting_t": "Bahsi nasıl kontrol altında tutarım?",
+  "hp_a_safer_betting_s": "Başlamadan önce ne kadar para ve zaman kaybetmeyi göze alabileceğinize karar verin ve oraya ulaşınca durun.",
+  "hp_a_safer_betting_b1": "Bahis, para kazanmanın veya borç ödemenin bir yolu değildir. Kaybettiğinizi geri kazanmak için asla bahis oynamayın. Bahis yalnızca yetişkinler içindir. Bahis bayisinden size bir sınır koymasını veya bir süre bahis oynamanızı engellemesini isteyin."
  }
 }

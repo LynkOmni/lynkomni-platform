@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "Open a question here and choose Still stuck. What you asked and what you read go with you."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I meet a buyer or seller safely?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Meet in a busy public place in daylight, and check the item before you pay."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I spot a fake job?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A real employer never asks you to pay to get a job."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I rent a home safely?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "See the home and check who owns it before you pay anything."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I keep betting under control?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Decide how much money and time you can afford to lose before you start, and stop when you reach it."
+   }
   }
  ]
 }

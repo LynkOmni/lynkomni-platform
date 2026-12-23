@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "34f24220b1ed08cf09b3be4240fe93dbd25690fd11968fa09e62354e4cdce347",
+ "source_sha256": "3e963f65281ff40a4171cd51b3010200541c7d2a1e424f75b20fd1791fb9cb5b",
  "texts": {
   "account_menu": "Account",
   "action_add": "Idagdag ang una",
@@ -1467,6 +1467,9 @@
   "your_handle_business": "Ang handle ng negosyo mo",
   "your_handle_partner": "Ang partner handle mo",
   "your_handle_shop": "Ang handle ng tindahan mo",
-  "your_handle_user": "Ang username mo"
+  "your_handle_user": "Ang username mo",
+  "ra_none": "Walang boses ang device na ito para sa wikang ito.",
+  "ra_read": "Basahin nang malakas",
+  "ra_stop": "Ihinto ang pagbasa"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "cf5d0dc198740c2d0d97735aae80d78adbd3f9751c39c88d5e320aab1b0721d3",
+ "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
  "texts": {
   "sfr_about": "Decisions about you",
   "sfr_again": "Report something else",
@@ -98,6 +98,7 @@
   "sfr_x_restored": "The receipt shows that the bag is real.",
   "title": "Safety page",
   "sfr_call": "Call {number}",
-  "sfr_call_in": "Emergency number in {country}:"
+  "sfr_call_in": "Emergency number in {country}:",
+  "sfr_stay": "Staying safe"
  }
 }

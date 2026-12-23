@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "cf5d0dc198740c2d0d97735aae80d78adbd3f9751c39c88d5e320aab1b0721d3",
+ "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
  "texts": {
   "sfr_about": "Beslut om dig",
   "sfr_again": "Anmäl något annat",
@@ -98,6 +98,7 @@
   "sfr_x_restored": "Kvittot visar att väskan är äkta.",
   "title": "Säkerhetssida",
   "sfr_call": "Ring {number}",
-  "sfr_call_in": "Nödnummer i {country}:"
+  "sfr_call_in": "Nödnummer i {country}:",
+  "sfr_stay": "Var trygg"
  }
 }

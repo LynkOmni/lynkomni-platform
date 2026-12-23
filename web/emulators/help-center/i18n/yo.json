@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "fbe55ab29b046badd83d9a95918a1ab47a739530336222a76eb1b923dc040318",
+ "source_sha256": "d6a8540b2c1a2197324307e1e6cec54f22722b528da6b6a5bad16edfa5ff15b4",
  "texts": {
   "hp_a_cant_sign_in_b1": "Àwọn òṣìṣẹ́ àtìlẹ́yìn àti LynkAssist kò lè parí ìgbàpadà láé, wọn kò sì lè yí àwọn ẹ̀rí ìwọlé rẹ padà fún ọ. Lẹ́yìn ìgbàpadà, àwọn ìgbésẹ̀ kan máa dúró fún wákàtí 24 láti dáàbò bo àkáǹtì rẹ.",
   "hp_a_cant_sign_in_s": "Yan O kò lè wọlé? lórí ojú-ìbòjú ìwọlé. Ó ń fi àwọn ọ̀nà ìpadà tí o ti ṣètò hàn, èyí tó lágbára jù lọ ṣáájú.",
@@ -88,6 +88,18 @@
   "hp_thanks": "A dúpẹ́. A ka ìdáhùn rẹ lẹ́ẹ̀kan.",
   "hp_why": "Kí ni kò tọ́?",
   "hp_yes": "Bẹ́ẹ̀ ni",
-  "title": "Ojú-ìwé ìrànlọ́wọ́"
+  "title": "Ojú-ìwé ìrànlọ́wọ́",
+  "hp_a_meet_buyer_t": "Báwo ni mo ṣe lè pàdé olùrà tàbí olùtà láìléwu?",
+  "hp_a_meet_buyer_s": "Ẹ pàdé ní ọ̀sán ní ibi gbangba tí èrò pọ̀ sí, kí ẹ sì yẹ ọjà wò kí ẹ tó sanwó.",
+  "hp_a_meet_buyer_b1": "Ẹ sọ ibi tí ẹ ń lọ fún ẹnì kan. Ẹ sanwó lójúkojú tàbí nípasẹ̀ LynkOmni, ẹ má sì ṣe fi owó ránṣẹ́ ṣáájú sí ẹni tí ẹ kò mọ̀. Bí nǹkan kan kò bá tọ́, ẹ kúrò níbẹ̀ kí ẹ sì fi tó wa létí.",
+  "hp_a_fake_job_t": "Báwo ni mo ṣe lè dá iṣẹ́ èké mọ̀?",
+  "hp_a_fake_job_s": "Agbanisíṣẹ́ tòótọ́ kì í ní kí ẹ sanwó kí ẹ tó rí iṣẹ́.",
+  "hp_a_fake_job_b1": "Ẹ má ṣe fi owó, PIN tàbí kóòdù ránṣẹ́ láé nítorí ìfọ̀rọ̀wánilẹ́nuwò, ẹ̀kọ́ tàbí aṣọ iṣẹ́. Ẹ yẹ ojú òpó ilé iṣẹ́ náà fúnra rẹ̀ wò kí ẹ tó fún wọn ní ìwé yín. Bí ẹnikẹ́ni bá bèèrè owó, ẹ fi ìpolówó náà tó wa létí.",
+  "hp_a_rent_home_t": "Báwo ni mo ṣe lè yá ilé láìléwu?",
+  "hp_a_rent_home_s": "Ẹ wo ilé náà kí ẹ sì mọ ẹni tó ni ín kí ẹ tó san ohunkóhun.",
+  "hp_a_rent_home_b1": "Ẹ ṣọ́ra bí iye owó bá kéré jù, bí onílé kò bá lè pàdé yín tàbí bí wọ́n bá ní kí ẹ yára. Ẹ fọwọ́ sí àdéhùn, kí ẹ sì tọ́jú ìwé ẹ̀rí gbogbo owó tí ẹ san.",
+  "hp_a_safer_betting_t": "Báwo ni mo ṣe lè ṣàkóso títa tẹ́tẹ́?",
+  "hp_a_safer_betting_s": "Ẹ pinnu iye owó àti àkókò tí ẹ lè pàdánù kí ẹ tó bẹ̀rẹ̀, kí ẹ sì dúró nígbà tí ẹ bá dé ibẹ̀.",
+  "hp_a_safer_betting_b1": "Tẹ́tẹ́ kì í ṣe ọ̀nà láti rí owó tàbí san gbèsè. Ẹ má ṣe ta tẹ́tẹ́ láé láti gba ohun tí ẹ pàdánù padà. Àgbàlagbà nìkan ni tẹ́tẹ́ wà fún. Ẹ ní kí ilé tẹ́tẹ́ fi ààlà sí i fún yín tàbí kí wọ́n dá yín dúró fún ìgbà díẹ̀."
  }
 }

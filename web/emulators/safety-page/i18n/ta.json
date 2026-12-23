@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "cf5d0dc198740c2d0d97735aae80d78adbd3f9751c39c88d5e320aab1b0721d3",
+ "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
  "texts": {
   "sfr_about": "உங்களைப் பற்றிய முடிவுகள்",
   "sfr_again": "வேறு புகார் அளிக்கவும்",
@@ -98,6 +98,7 @@
   "sfr_x_restored": "பை உண்மையானது என்று ரசீது காட்டுகிறது.",
   "title": "பாதுகாப்புப் பக்கம்",
   "sfr_call": "{number} எண்ணை அழையுங்கள்",
-  "sfr_call_in": "{country} அவசர எண்:"
+  "sfr_call_in": "{country} அவசர எண்:",
+  "sfr_stay": "பாதுகாப்பாக இருத்தல்"
  }
 }

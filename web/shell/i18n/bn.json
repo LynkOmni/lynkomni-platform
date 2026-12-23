@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "34f24220b1ed08cf09b3be4240fe93dbd25690fd11968fa09e62354e4cdce347",
+ "source_sha256": "3e963f65281ff40a4171cd51b3010200541c7d2a1e424f75b20fd1791fb9cb5b",
  "texts": {
   "account_menu": "অ্যাকাউন্ট",
   "action_add": "প্রথমটি যোগ করুন",
@@ -1467,6 +1467,9 @@
   "your_handle_business": "আপনার ব্যবসার হ্যান্ডেল",
   "your_handle_partner": "আপনার অংশীদার হ্যান্ডেল",
   "your_handle_shop": "আপনার দোকানের হ্যান্ডেল",
-  "your_handle_user": "আপনার ইউজারনেম"
+  "your_handle_user": "আপনার ইউজারনেম",
+  "ra_none": "এই ডিভাইসে এই ভাষার কণ্ঠ নেই।",
+  "ra_read": "জোরে পড়ে শোনান",
+  "ra_stop": "পড়া থামান"
  }
 }

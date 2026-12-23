@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "fbe55ab29b046badd83d9a95918a1ab47a739530336222a76eb1b923dc040318",
+ "source_sha256": "d6a8540b2c1a2197324307e1e6cec54f22722b528da6b6a5bad16edfa5ff15b4",
  "texts": {
   "hp_a_cant_sign_in_b1": "Supportpersonal och LynkAssist kan aldrig slutföra en återställning eller ändra dina inloggningsuppgifter åt dig. Efter en återställning väntar vissa åtgärder 24 timmar för att skydda ditt konto.",
   "hp_a_cant_sign_in_s": "Välj Kan du inte logga in? på inloggningsskärmen. Den visar vägarna tillbaka som du har ställt in, den starkaste först.",
@@ -88,6 +88,18 @@
   "hp_thanks": "Tack. Ditt svar räknades en gång.",
   "hp_why": "Vad var fel?",
   "hp_yes": "Ja",
-  "title": "Hjälpsida"
+  "title": "Hjälpsida",
+  "hp_a_meet_buyer_t": "Hur träffar jag en köpare eller säljare säkert?",
+  "hp_a_meet_buyer_s": "Träffas i dagsljus på en livlig offentlig plats och kontrollera varan innan du betalar.",
+  "hp_a_meet_buyer_b1": "Berätta för någon vart du ska. Betala på plats eller genom LynkOmni och skicka aldrig pengar i förväg till en främling. Om något känns fel, gå därifrån och rapportera det.",
+  "hp_a_fake_job_t": "Hur känner jag igen ett falskt jobb?",
+  "hp_a_fake_job_s": "En riktig arbetsgivare ber dig aldrig betala för att få ett jobb.",
+  "hp_a_fake_job_b1": "Skicka aldrig pengar, en PIN eller en kod för en intervju, utbildning eller uniform. Kontrollera företagets egen webbplats innan du delar dina dokument. Om någon begär en avgift, rapportera annonsen.",
+  "hp_a_rent_home_t": "Hur hyr jag en bostad säkert?",
+  "hp_a_rent_home_s": "Se bostaden och kontrollera vem som äger den innan du betalar något.",
+  "hp_a_rent_home_b1": "Var försiktig om priset är alldeles för lågt, ägaren inte kan träffa dig eller du blir ombedd att skynda dig. Skriv under ett avtal och spara kvittot på varje betalning.",
+  "hp_a_safer_betting_t": "Hur håller jag spelandet under kontroll?",
+  "hp_a_safer_betting_s": "Bestäm hur mycket pengar och tid du har råd att förlora innan du börjar, och sluta när du når dit.",
+  "hp_a_safer_betting_b1": "Spel är inget sätt att tjäna pengar eller betala en skuld. Spela aldrig för att vinna tillbaka det du förlorat. Spel är bara för vuxna. Be spelbutiken sätta en gräns åt dig eller stänga av dig en tid."
  }
 }

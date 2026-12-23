@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "Abra uma pergunta aqui e escolha Ainda com dúvidas. O que perguntou e o que leu vão consigo."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Como me encontro em segurança com um comprador ou vendedor?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Encontrem-se de dia num local público movimentado e verifique o artigo antes de pagar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Como identifico um emprego falso?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Um empregador verdadeiro nunca pede que pague para conseguir um emprego."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Como arrendo uma casa em segurança?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Veja a casa e confirme quem é o dono antes de pagar seja o que for."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Como mantenho as apostas sob controlo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Decida antes de começar quanto dinheiro e tempo pode perder, e pare quando lá chegar."
+   }
   }
  ]
 }

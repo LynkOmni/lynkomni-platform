@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "34f24220b1ed08cf09b3be4240fe93dbd25690fd11968fa09e62354e4cdce347",
+ "source_sha256": "3e963f65281ff40a4171cd51b3010200541c7d2a1e424f75b20fd1791fb9cb5b",
  "texts": {
   "account_menu": "Konti",
   "action_add": "Ongeraho icya mbere",
@@ -1467,6 +1467,9 @@
   "your_handle_business": "Irangamuntu y'ubucuruzi bwawe",
   "your_handle_partner": "Irangamuntu yawe y'umufatanyabikorwa",
   "your_handle_shop": "Irangamuntu y'iduka ryawe",
-  "your_handle_user": "Izina ukoresha"
+  "your_handle_user": "Izina ukoresha",
+  "ra_none": "Iki gikoresho nta jwi gifite ry’uru rurimi.",
+  "ra_read": "Soma mu ijwi riranguruye",
+  "ra_stop": "Hagarika gusoma"
  }
 }

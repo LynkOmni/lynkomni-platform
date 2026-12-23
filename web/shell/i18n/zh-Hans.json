@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "34f24220b1ed08cf09b3be4240fe93dbd25690fd11968fa09e62354e4cdce347",
+ "source_sha256": "3e963f65281ff40a4171cd51b3010200541c7d2a1e424f75b20fd1791fb9cb5b",
  "texts": {
   "account_menu": "账户",
   "action_add": "添加第一个",
@@ -1467,6 +1467,9 @@
   "your_handle_business": "你的企业账号名",
   "your_handle_partner": "你的合作伙伴账号名",
   "your_handle_shop": "你的店铺账号名",
-  "your_handle_user": "你的用户名"
+  "your_handle_user": "你的用户名",
+  "ra_none": "此设备没有这种语言的语音。",
+  "ra_read": "朗读",
+  "ra_stop": "停止朗读"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "cf5d0dc198740c2d0d97735aae80d78adbd3f9751c39c88d5e320aab1b0721d3",
+ "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
  "texts": {
   "sfr_about": "החלטות לגביך",
   "sfr_again": "דיווח על משהו אחר",
@@ -98,6 +98,7 @@
   "sfr_x_restored": "הקבלה מראה שהתיק מקורי.",
   "title": "עמוד הבטיחות",
   "sfr_call": "חיוג אל {number}",
-  "sfr_call_in": "מספר חירום ב{country}:"
+  "sfr_call_in": "מספר חירום ב{country}:",
+  "sfr_stay": "נשארים בטוחים"
  }
 }

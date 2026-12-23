@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "cf5d0dc198740c2d0d97735aae80d78adbd3f9751c39c88d5e320aab1b0721d3",
+ "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
  "texts": {
   "sfr_about": "あなたに関する決定",
   "sfr_again": "別の報告をする",
@@ -98,6 +98,7 @@
   "sfr_x_restored": "レシートにより、バッグが本物だと分かりました。",
   "title": "安全ページ",
   "sfr_call": "{number} に電話する",
-  "sfr_call_in": "{country}の緊急通報番号:"
+  "sfr_call_in": "{country}の緊急通報番号:",
+  "sfr_stay": "安全に過ごすために"
  }
 }

@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "Magbukas ng tanong dito at piliin ang Kailangan ko pa ng tulong. Kasama mong mapupunta ang itinanong mo at ang binasa mo."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano ako makikipagkita nang ligtas sa bumibili o nagbebenta?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Magkita sa mataong pampublikong lugar habang maliwanag, at suriin ang gamit bago magbayad."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano ko makikilala ang pekeng trabaho?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hindi ka kailanman hihingan ng bayad ng tunay na employer para matanggap sa trabaho."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano ako ligtas na uupa ng bahay?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tingnan ang bahay at alamin kung sino ang may-ari bago magbayad ng anuman."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano ko makokontrol ang pagtaya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bago magsimula, magpasya kung gaano karaming pera at oras ang kaya mong mawala, at tumigil kapag naabot mo ito."
+   }
   }
  ]
 }

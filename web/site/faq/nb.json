@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "Åpne et spørsmål her og velg Står fortsatt fast. Det du spurte om og det du leste, følger med deg."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvordan møter jeg en kjøper eller selger trygt?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Møtes i dagslys på et travelt offentlig sted, og sjekk varen før du betaler."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvordan kjenner jeg igjen en falsk jobb?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "En ekte arbeidsgiver ber deg aldri betale for å få en jobb."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvordan leier jeg bolig trygt?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Se boligen og sjekk hvem som eier den før du betaler noe."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvordan holder jeg spillingen under kontroll?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bestem hvor mye penger og tid du har råd til å tape før du begynner, og stopp når du når det."
+   }
   }
  ]
 }

@@ -17,7 +17,7 @@
  "gaps": {"show_from": 5, "rule": "Searches that found nothing are kept only as totals by their words and language, never with who asked, and shown to staff from 5 up."},
  "facts": {"rule": "A fact is written {fact:name} and filled when the article is drawn. An article with an unknown fact, or with a typed amount of money, cannot be published."},
  "schedule": {"rule": "An article may carry a publish day and an end day; nothing shows before or after them."},
- "offline": {"rule": "The offline pack holds the same published articles for everyone per language, with the day it was made. Every device downloads its languages' packs; basic phones read the short answers by menu. pages names the emulator pages that carry the articles built in: full, or short (title and short answer).", "pages": {"account-site": "full", "counter-tablet": "full", "button-phone": "short"}},
+ "offline": {"rule": "The offline pack holds the same published articles for everyone per language, with the day it was made. Every device downloads its languages' packs; basic phones read the short answers by menu. pages names the emulator pages that carry the articles built in: full, short (title and short answer), or safety (only the articles about staying safe).", "pages": {"account-site": "full", "counter-tablet": "full", "button-phone": "short", "safety-page": "safety"}},
  "structured_data": {"rule": "FAQ structured data is built from the same source, only for articles whose audience is everyone."},
  "topics": ["about", "account", "money", "safety", "selling", "support"],
  "topics_rule": "Every article has one topic, and a service when it is about one (its id in catalog/names.v1.json, empty when it is about all of LynkOmni). The help page groups by topic and narrows by service; both lists are A to Z in the reader's language.",
@@ -38,6 +38,10 @@
   {"id": "report", "kind": "safety", "audience": "everyone", "body": 1, "topic": "safety", "service": "safety"},
   {"id": "status_where", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "support", "service": "status"},
   {"id": "reach_person", "kind": "how_to", "audience": "everyone", "body": 1, "topic": "support", "service": "support"},
-  {"id": "staff_pin", "kind": "account", "audience": "business_staff", "body": 1, "topic": "account", "service": "pos"}
+  {"id": "staff_pin", "kind": "account", "audience": "business_staff", "body": 1, "topic": "account", "service": "pos"},
+  {"id": "meet_buyer", "kind": "safety", "audience": "everyone", "body": 1, "topic": "safety", "service": "market"},
+  {"id": "fake_job", "kind": "safety", "audience": "everyone", "body": 1, "topic": "safety", "service": "jobs"},
+  {"id": "rent_home", "kind": "safety", "audience": "everyone", "body": 1, "topic": "safety", "service": "property"},
+  {"id": "safer_betting", "kind": "safety", "audience": "everyone", "body": 1, "topic": "safety", "service": "bet"}
  ]
 }

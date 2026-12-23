@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "fbe55ab29b046badd83d9a95918a1ab47a739530336222a76eb1b923dc040318",
+ "source_sha256": "d6a8540b2c1a2197324307e1e6cec54f22722b528da6b6a5bad16edfa5ff15b4",
  "texts": {
   "hp_a_cant_sign_in_b1": "Ma'aikatan tallafi da LynkAssist ba za su taɓa iya kammala dawo da asusu ko canza bayanan shigarka a madadinka ba. Bayan dawo da asusu, wasu ayyuka suna jiran awa 24 don kare asusunka.",
   "hp_a_cant_sign_in_s": "Zaɓi Ba za ka iya shiga ba? a allon shiga. Yana nuna hanyoyin dawowa da ka saita, mafi ƙarfi da farko.",
@@ -88,6 +88,18 @@
   "hp_thanks": "Mun gode. An ƙidaya amsarka sau ɗaya.",
   "hp_why": "Me ya kasance ba daidai ba?",
   "hp_yes": "Eh",
-  "title": "Shafin taimako"
+  "title": "Shafin taimako",
+  "hp_a_meet_buyer_t": "Yaya zan haɗu da mai saye ko mai sayarwa lafiya?",
+  "hp_a_meet_buyer_s": "Ku haɗu da rana a wurin jama’a mai cunkoso, kuma ku duba kayan kafin ku biya.",
+  "hp_a_meet_buyer_b1": "Faɗa wa wani inda za ka je. Biya gaba da gaba ko ta LynkOmni, kuma kada ka taɓa aika kuɗi tun da wuri ga wanda ba ka sani ba. Idan wani abu bai yi maka daidai ba, tafi ka kai rahoto.",
+  "hp_a_fake_job_t": "Yaya zan gane aikin bogi?",
+  "hp_a_fake_job_s": "Mai ɗaukar aiki na gaske ba ya taɓa neman ka biya kafin ka sami aiki.",
+  "hp_a_fake_job_b1": "Kada ka taɓa aika kuɗi, PIN ko lamba saboda tambayoyin aiki, horo ko kayan aiki. Duba shafin yanar gizon kamfanin kafin ka ba da takardunka. Idan wani ya nemi kuɗi, kai rahoton tallar.",
+  "hp_a_rent_home_t": "Yaya zan yi hayar gida lafiya?",
+  "hp_a_rent_home_s": "Duba gidan kuma tabbatar da mai shi kafin ka biya komai.",
+  "hp_a_rent_home_b1": "Yi hankali idan farashin ya yi ƙasa sosai, mai gidan ba zai iya haɗuwa da kai ba ko ana gaggauta ka. Sa hannu a yarjejeniya, kuma ajiye rasit na kowane biya.",
+  "hp_a_safer_betting_t": "Yaya zan riƙe caca cikin iko?",
+  "hp_a_safer_betting_s": "Yanke shawara kafin ka fara nawa ne kuɗi da lokacin da za ka iya rasawa, kuma ka tsaya idan ka kai can.",
+  "hp_a_safer_betting_b1": "Caca ba hanyar samun kuɗi ko biyan bashi ba ce. Kada ka taɓa yin caca domin dawo da abin da ka rasa. Caca ta manya ce kawai. Nemi shagon caca ya sa maka iyaka ko ya hana ka yin caca na wani lokaci."
  }
 }

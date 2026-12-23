@@ -4564,8 +4564,9 @@
      "id": "safer_words",
      "leader": "Policy pages",
      "lynkomni": "Safety help for each service (safer betting 86.12, meeting a buyer, job scams, renting) and the safety response in plain-language and read-aloud modes",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "build_in": "6",
+     "where": "catalog/help.v1.json (meet_buyer, fake_job, rent_home, safer_betting, report); ts/src/safetyview.ts Staying safe; ts/src/readaloud.ts (help and safety pages)"
     }
    ],
    "tasks_target": 20,

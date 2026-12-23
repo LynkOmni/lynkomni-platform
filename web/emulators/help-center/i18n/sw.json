@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "fbe55ab29b046badd83d9a95918a1ab47a739530336222a76eb1b923dc040318",
+ "source_sha256": "d6a8540b2c1a2197324307e1e6cec54f22722b528da6b6a5bad16edfa5ff15b4",
  "texts": {
   "hp_a_cant_sign_in_b1": "Wafanyakazi wa msaada na LynkAssist hawawezi kamwe kukamilisha urejeshaji wala kubadilisha vitambulisho vyako kwa niaba yako. Baada ya urejeshaji, baadhi ya vitendo husubiri saa 24 ili kulinda akaunti yako.",
   "hp_a_cant_sign_in_s": "Chagua Huwezi kuingia? kwenye skrini ya kuingia. Inaonyesha njia za kurudi ulizoweka, iliyo imara zaidi kwanza.",
@@ -88,6 +88,18 @@
   "hp_thanks": "Asante. Jibu lako limehesabiwa mara moja.",
   "hp_why": "Nini hakikuwa sawa?",
   "hp_yes": "Ndiyo",
-  "title": "Ukurasa wa msaada"
+  "title": "Ukurasa wa msaada",
+  "hp_a_meet_buyer_t": "Nitakutanaje na mnunuzi au muuzaji kwa usalama?",
+  "hp_a_meet_buyer_s": "Kutaneni mchana mahali pa umma penye watu wengi, na ukague bidhaa kabla ya kulipa.",
+  "hp_a_meet_buyer_b1": "Mwambie mtu unakoenda. Lipa ana kwa ana au kupitia LynkOmni, na usitume pesa mapema kwa mtu usiyemjua. Kitu kikionekana si sawa, ondoka na uripoti.",
+  "hp_a_fake_job_t": "Nitatambuaje kazi ya uongo?",
+  "hp_a_fake_job_s": "Mwajiri wa kweli hakuombi ulipe ili upate kazi.",
+  "hp_a_fake_job_b1": "Usitume kamwe pesa, PIN au msimbo kwa ajili ya usaili, mafunzo au sare. Angalia tovuti ya kampuni yenyewe kabla ya kutoa hati zako. Mtu akiomba ada, ripoti tangazo hilo.",
+  "hp_a_rent_home_t": "Nitapangaje nyumba kwa usalama?",
+  "hp_a_rent_home_s": "Iona nyumba na uthibitishe mmiliki wake kabla ya kulipa chochote.",
+  "hp_a_rent_home_b1": "Kuwa mwangalifu ikiwa bei ni ya chini mno, mmiliki hawezi kukutana nawe au unaharakishwa. Saini mkataba, na utunze risiti ya kila malipo.",
+  "hp_a_safer_betting_t": "Nitadhibitije kubeti?",
+  "hp_a_safer_betting_s": "Amua kabla ya kuanza ni pesa na muda kiasi gani unaweza kupoteza, na uache ukifikia hapo.",
+  "hp_a_safer_betting_b1": "Kubeti si njia ya kupata pesa wala kulipa deni. Usibeti kamwe ili kurudisha ulichopoteza. Kubeti ni kwa watu wazima pekee. Omba duka la kubeti likuwekee kikomo au likuzuie kwa muda."
  }
 }

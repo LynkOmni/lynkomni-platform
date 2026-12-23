@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "34f24220b1ed08cf09b3be4240fe93dbd25690fd11968fa09e62354e4cdce347",
+ "source_sha256": "3e963f65281ff40a4171cd51b3010200541c7d2a1e424f75b20fd1791fb9cb5b",
  "texts": {
   "account_menu": "Акаунт",
   "action_add": "Додати перший",
@@ -1467,6 +1467,9 @@
   "your_handle_business": "Ім'я вашого бізнесу",
   "your_handle_partner": "Ваше ім'я партнера",
   "your_handle_shop": "Ім'я вашого магазину",
-  "your_handle_user": "Ваше ім'я користувача"
+  "your_handle_user": "Ваше ім'я користувача",
+  "ra_none": "На цьому пристрої немає голосу для цієї мови.",
+  "ra_read": "Прочитати вголос",
+  "ra_stop": "Зупинити читання"
  }
 }

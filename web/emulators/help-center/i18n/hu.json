@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "fbe55ab29b046badd83d9a95918a1ab47a739530336222a76eb1b923dc040318",
+ "source_sha256": "d6a8540b2c1a2197324307e1e6cec54f22722b528da6b6a5bad16edfa5ff15b4",
  "texts": {
   "hp_a_cant_sign_in_b1": "Az ügyfélszolgálat munkatársai és a LynkAssist soha nem fejezhetnek be helyreállítást, és nem módosíthatják Ön helyett a belépési adatait. Helyreállítás után egyes műveletek 24 órát várnak a fiókja védelmében.",
   "hp_a_cant_sign_in_s": "Válassza a Nem tud bejelentkezni? lehetőséget a bejelentkezési képernyőn. Megmutatja az Ön által beállított visszajutási módokat, a legerősebbel kezdve.",
@@ -88,6 +88,18 @@
   "hp_thanks": "Köszönjük. A válaszát egyszer számoltuk.",
   "hp_why": "Mi volt a gond?",
   "hp_yes": "Igen",
-  "title": "Súgóoldal"
+  "title": "Súgóoldal",
+  "hp_a_meet_buyer_t": "Hogyan találkozzam biztonságosan vevővel vagy eladóval?",
+  "hp_a_meet_buyer_s": "Nappal, forgalmas nyilvános helyen találkozzanak, és fizetés előtt nézze meg az árut.",
+  "hp_a_meet_buyer_b1": "Mondja el valakinek, hová megy. Személyesen vagy a LynkOmni rendszerén keresztül fizessen, és soha ne küldjön előre pénzt idegennek. Ha valami nem tűnik rendben lévőnek, menjen el, és jelentse.",
+  "hp_a_fake_job_t": "Hogyan ismerem fel az álláscsalást?",
+  "hp_a_fake_job_s": "Az igazi munkáltató soha nem kér pénzt azért, hogy állást adjon.",
+  "hp_a_fake_job_b1": "Soha ne küldjön pénzt, PIN-t vagy kódot interjúért, képzésért vagy egyenruháért. Nézze meg a cég saját weboldalát, mielőtt megosztja az iratait. Ha valaki díjat kér, jelentse a hirdetést.",
+  "hp_a_rent_home_t": "Hogyan béreljek biztonságosan lakást?",
+  "hp_a_rent_home_s": "Nézze meg a lakást, és ellenőrizze, kié, mielőtt bármit fizet.",
+  "hp_a_rent_home_b1": "Legyen óvatos, ha az ár túl alacsony, a tulajdonos nem tud találkozni Önnel, vagy sürgetik. Írjon alá szerződést, és őrizze meg minden fizetés nyugtáját.",
+  "hp_a_safer_betting_t": "Hogyan tartsam kézben a fogadást?",
+  "hp_a_safer_betting_s": "Kezdés előtt döntse el, mennyi pénzt és időt engedhet meg magának elveszíteni, és álljon meg, ha eléri.",
+  "hp_a_safer_betting_b1": "A fogadás nem pénzkereset és nem adósságtörlesztés. Soha ne fogadjon azért, hogy visszanyerje, amit elveszített. Fogadni csak felnőttek számára szabad. Kérje a fogadóirodát, hogy állítson be Önnek korlátot, vagy egy időre tiltsa ki a fogadásból."
  }
 }

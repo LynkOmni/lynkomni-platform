@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "Buka sebuah pertanyaan di sini dan pilih Masih butuh bantuan. Yang Anda tanyakan dan yang Anda baca ikut bersama Anda."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana bertemu pembeli atau penjual dengan aman?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bertemulah siang hari di tempat umum yang ramai, dan periksa barangnya sebelum membayar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana mengenali lowongan kerja palsu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pemberi kerja yang asli tidak pernah meminta Anda membayar untuk mendapat pekerjaan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana menyewa rumah dengan aman?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Lihat rumahnya dan pastikan siapa pemiliknya sebelum membayar apa pun."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana menjaga taruhan tetap terkendali?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tentukan sebelum mulai berapa uang dan waktu yang sanggup Anda relakan, dan berhenti saat mencapainya."
+   }
   }
  ]
 }

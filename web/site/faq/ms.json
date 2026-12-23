@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "Buka satu soalan di sini dan pilih Masih perlukan bantuan. Apa yang anda tanya dan apa yang anda baca pergi bersama anda."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana bertemu pembeli atau penjual dengan selamat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Jumpa pada waktu siang di tempat awam yang ramai, dan periksa barang sebelum membayar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana mengesan kerja palsu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Majikan sebenar tidak pernah meminta anda membayar untuk mendapat kerja."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana menyewa rumah dengan selamat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Lihat rumah itu dan pastikan siapa pemiliknya sebelum membuat sebarang bayaran."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana mengawal pertaruhan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tetapkan sebelum bermula berapa banyak wang dan masa yang anda sanggup hilang, dan berhenti apabila mencapainya."
+   }
   }
  ]
 }

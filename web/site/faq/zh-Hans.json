@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "在这里打开一个问题并选择仍需帮助。您问过和读过的内容会随您一起转交。"
    }
+  },
+  {
+   "@type": "Question",
+   "name": "如何安全地与买家或卖家见面？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "白天在人多的公共场所见面，付款前先检查物品。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "如何识别虚假工作？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "真正的雇主绝不会要求您付钱才能得到工作。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "如何安全地租房？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "付任何钱之前，先看房并核实房主是谁。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "如何控制投注？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "开始前先决定您能承受损失多少钱和时间，达到后就停下。"
+   }
   }
  ]
 }

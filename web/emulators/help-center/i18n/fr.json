@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "fbe55ab29b046badd83d9a95918a1ab47a739530336222a76eb1b923dc040318",
+ "source_sha256": "d6a8540b2c1a2197324307e1e6cec54f22722b528da6b6a5bad16edfa5ff15b4",
  "texts": {
   "hp_a_cant_sign_in_b1": "Le personnel d'assistance et LynkAssist ne peuvent jamais terminer une récupération ni modifier vos informations de connexion à votre place. Après une récupération, certaines actions attendent 24 heures pour protéger votre compte.",
   "hp_a_cant_sign_in_s": "Choisissez Impossible de se connecter ? sur l'écran de connexion. Il montre les moyens de revenir que vous avez configurés, le plus sûr en premier.",
@@ -88,6 +88,18 @@
   "hp_thanks": "Merci. Votre réponse a été comptée une fois.",
   "hp_why": "Qu'est-ce qui n'allait pas ?",
   "hp_yes": "Oui",
-  "title": "Page d'aide"
+  "title": "Page d'aide",
+  "hp_a_meet_buyer_t": "Comment rencontrer un acheteur ou un vendeur en sécurité ?",
+  "hp_a_meet_buyer_s": "Donnez rendez-vous de jour dans un lieu public fréquenté et vérifiez l’article avant de payer.",
+  "hp_a_meet_buyer_b1": "Dites à quelqu’un où vous allez. Payez en personne ou par LynkOmni, et n’envoyez jamais d’argent à l’avance à un inconnu. Si quelque chose vous semble anormal, partez et signalez-le.",
+  "hp_a_fake_job_t": "Comment repérer une fausse offre d’emploi ?",
+  "hp_a_fake_job_s": "Un vrai employeur ne vous demande jamais de payer pour obtenir un emploi.",
+  "hp_a_fake_job_b1": "N’envoyez jamais d’argent, de PIN ni de code pour un entretien, une formation ou un uniforme. Vérifiez le site de l’entreprise avant de transmettre vos documents. Si quelqu’un demande des frais, signalez l’annonce.",
+  "hp_a_rent_home_t": "Comment louer un logement en sécurité ?",
+  "hp_a_rent_home_s": "Visitez le logement et vérifiez à qui il appartient avant de payer quoi que ce soit.",
+  "hp_a_rent_home_b1": "Méfiez-vous si le prix est beaucoup trop bas, si le propriétaire ne peut pas vous rencontrer ou si l’on vous presse. Signez un contrat et gardez le reçu de chaque paiement.",
+  "hp_a_safer_betting_t": "Comment garder le contrôle de mes paris ?",
+  "hp_a_safer_betting_s": "Décidez avant de commencer combien d’argent et de temps vous pouvez perdre, et arrêtez-vous à cette limite.",
+  "hp_a_safer_betting_b1": "Parier n’est pas un moyen de gagner sa vie ou de rembourser une dette. Ne pariez jamais pour récupérer ce que vous avez perdu. Les paris sont réservés aux adultes. Demandez au point de paris de vous fixer une limite ou de vous empêcher de parier pendant un temps."
  }
 }

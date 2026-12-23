@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "fbe55ab29b046badd83d9a95918a1ab47a739530336222a76eb1b923dc040318",
+ "source_sha256": "d6a8540b2c1a2197324307e1e6cec54f22722b528da6b6a5bad16edfa5ff15b4",
  "texts": {
   "hp_a_cant_sign_in_b1": "Nhân viên hỗ trợ và LynkAssist không bao giờ có thể hoàn tất việc khôi phục hay đổi thông tin đăng nhập thay bạn. Sau khi khôi phục, một số thao tác chờ 24 giờ để bảo vệ tài khoản của bạn.",
   "hp_a_cant_sign_in_s": "Chọn Không đăng nhập được? trên màn hình đăng nhập. Màn hình đó hiện các cách quay lại bạn đã thiết lập, cách mạnh nhất trước.",
@@ -88,6 +88,18 @@
   "hp_thanks": "Cảm ơn bạn. Câu trả lời của bạn đã được tính một lần.",
   "hp_why": "Điều gì chưa ổn?",
   "hp_yes": "Có",
-  "title": "Trang trợ giúp"
+  "title": "Trang trợ giúp",
+  "hp_a_meet_buyer_t": "Làm sao gặp người mua hoặc người bán một cách an toàn?",
+  "hp_a_meet_buyer_s": "Gặp nhau ban ngày ở nơi công cộng đông người và kiểm tra món hàng trước khi trả tiền.",
+  "hp_a_meet_buyer_b1": "Hãy cho ai đó biết bạn đi đâu. Trả tiền trực tiếp hoặc qua LynkOmni và đừng bao giờ gửi tiền trước cho người lạ. Nếu thấy có gì không ổn, hãy rời đi và báo cáo.",
+  "hp_a_fake_job_t": "Làm sao nhận ra việc làm giả?",
+  "hp_a_fake_job_s": "Nhà tuyển dụng thật không bao giờ yêu cầu bạn trả tiền để có việc.",
+  "hp_a_fake_job_b1": "Đừng bao giờ gửi tiền, PIN hoặc mã cho việc phỏng vấn, đào tạo hay đồng phục. Hãy xem trang web của chính công ty trước khi đưa giấy tờ của bạn. Nếu ai đó đòi phí, hãy báo cáo quảng cáo đó.",
+  "hp_a_rent_home_t": "Làm sao thuê nhà an toàn?",
+  "hp_a_rent_home_s": "Hãy xem nhà và kiểm tra ai là chủ trước khi trả bất cứ khoản nào.",
+  "hp_a_rent_home_b1": "Hãy cẩn thận nếu giá quá thấp, chủ nhà không thể gặp bạn hoặc bạn bị giục nhanh lên. Hãy ký hợp đồng và giữ biên nhận của mọi khoản thanh toán.",
+  "hp_a_safer_betting_t": "Làm sao giữ việc cá cược trong tầm kiểm soát?",
+  "hp_a_safer_betting_s": "Trước khi bắt đầu, hãy quyết định bạn có thể mất bao nhiêu tiền và thời gian, và dừng lại khi đến mức đó.",
+  "hp_a_safer_betting_b1": "Cá cược không phải là cách kiếm tiền hay trả nợ. Đừng bao giờ cược để gỡ lại những gì đã mất. Cá cược chỉ dành cho người trưởng thành. Hãy nhờ cửa hàng cá cược đặt giới hạn hoặc tạm ngừng cho bạn cược một thời gian."
  }
 }

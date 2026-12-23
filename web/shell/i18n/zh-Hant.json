@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "34f24220b1ed08cf09b3be4240fe93dbd25690fd11968fa09e62354e4cdce347",
+ "source_sha256": "3e963f65281ff40a4171cd51b3010200541c7d2a1e424f75b20fd1791fb9cb5b",
  "texts": {
   "account_menu": "帳戶",
   "action_add": "新增第一個",
@@ -1467,6 +1467,9 @@
   "your_handle_business": "你的企業帳號名稱",
   "your_handle_partner": "你的合作夥伴帳號名稱",
   "your_handle_shop": "你的商店帳號名稱",
-  "your_handle_user": "你的使用者名稱"
+  "your_handle_user": "你的使用者名稱",
+  "ra_none": "此裝置沒有這種語言的語音。",
+  "ra_read": "朗讀",
+  "ra_stop": "停止朗讀"
  }
 }

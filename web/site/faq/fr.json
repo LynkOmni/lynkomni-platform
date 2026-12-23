@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "Ouvrez une question ici et choisissez Toujours bloqué. Ce que vous avez demandé et ce que vous avez lu vous accompagnent."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Comment rencontrer un acheteur ou un vendeur en sécurité ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Donnez rendez-vous de jour dans un lieu public fréquenté et vérifiez l’article avant de payer."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Comment repérer une fausse offre d’emploi ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Un vrai employeur ne vous demande jamais de payer pour obtenir un emploi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Comment louer un logement en sécurité ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Visitez le logement et vérifiez à qui il appartient avant de payer quoi que ce soit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Comment garder le contrôle de mes paris ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Décidez avant de commencer combien d’argent et de temps vous pouvez perdre, et arrêtez-vous à cette limite."
+   }
   }
  ]
 }

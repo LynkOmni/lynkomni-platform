@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "ここで質問を開き、まだ解決しないを選んでください。質問した内容と読んだ記事が一緒に引き継がれます。"
    }
+  },
+  {
+   "@type": "Question",
+   "name": "買い手や売り手と安全に会うには?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "昼間に人の多い公共の場所で会い、支払う前に品物を確認してください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "偽の求人を見分けるには?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "本物の雇用主が、仕事を与えるためにお金を求めることは決してありません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "安全に家を借りるには?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "何かを支払う前に家を見て、所有者が誰かを確認してください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "賭けをほどほどに保つには?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "始める前に、失ってもよい金額と時間を決め、そこに達したらやめてください。"
+   }
   }
  ]
 }

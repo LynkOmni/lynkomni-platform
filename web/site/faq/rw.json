@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "Fungura ikibazo hano uhitemo Ndacyakeneye ubufasha. Ibyo wabajije n'ibyo wasomye bijyana nawe."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Nahura nte n’umuguzi cyangwa umugurisha mu mutekano?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Muhurire ahantu hahurira abantu benshi ku manywa, kandi urebe ikintu mbere yo kwishyura."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Namenya nte akazi k’ikinyoma?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Umukoresha nyakuri ntajya agusaba kwishyura kugira ngo ubone akazi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nakodesha inzu nte mu mutekano?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Banza urebe inzu kandi umenye nyirayo mbere yo kwishyura ikintu icyo ari cyo cyose."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nagenzura nte gutega?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hitamo mbere yo gutangira amafaranga n’igihe ushobora gutakaza, kandi uhagarare nubigeraho."
+   }
   }
  ]
 }

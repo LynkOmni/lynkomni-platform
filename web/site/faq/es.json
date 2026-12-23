@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "Abre una pregunta aquí y elige Sigo con dudas. Lo que preguntaste y lo que leíste van contigo."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo quedo con un comprador o vendedor de forma segura?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Quede de día en un lugar público concurrido y revise el artículo antes de pagar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo detecto una oferta de trabajo falsa?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Un empleador de verdad nunca pide dinero para darle un trabajo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo alquilo una vivienda de forma segura?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Visite la vivienda y compruebe quién es el dueño antes de pagar nada."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo mantengo las apuestas bajo control?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Decida antes de empezar cuánto dinero y tiempo puede permitirse perder, y pare al llegar a ese límite."
+   }
   }
  ]
 }

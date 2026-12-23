@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "fbe55ab29b046badd83d9a95918a1ab47a739530336222a76eb1b923dc040318",
+ "source_sha256": "d6a8540b2c1a2197324307e1e6cec54f22722b528da6b6a5bad16edfa5ff15b4",
  "texts": {
   "hp_a_cant_sign_in_b1": "Abasebenzi bosizo ne-LynkAssist abasoze baqeda ukubuyisela noma bashintshe imininingwane yakho yokungena esikhundleni sakho. Ngemva kokubuyisela, ezinye izenzo zilinda amahora angu-24 ukuze kuvikelwe i-akhawunti yakho.",
   "hp_a_cant_sign_in_s": "Khetha Awukwazi ukungena? esikrinini sokungena. Sibonisa izindlela zokubuyela ozimisile, eqine kakhulu kuqala.",
@@ -88,6 +88,18 @@
   "hp_thanks": "Siyabonga. Impendulo yakho ibalwe kanye.",
   "hp_why": "Yini ebingalungile?",
   "hp_yes": "Yebo",
-  "title": "Ikhasi losizo"
+  "title": "Ikhasi losizo",
+  "hp_a_meet_buyer_t": "Ngihlangana kanjani nomthengi noma umthengisi ngokuphepha?",
+  "hp_a_meet_buyer_s": "Hlanganani emini endaweni yomphakathi enabantu abaningi, uhlole into ngaphambi kokukhokha.",
+  "hp_a_meet_buyer_b1": "Tshela othile lapho uya khona. Khokha ubuso nobuso noma nge-LynkOmni, futhi ungalokothi uthumele imali kusengaphambili kumuntu ongamazi. Uma kukhona okungahambi kahle, hamba ubike.",
+  "hp_a_fake_job_t": "Ngiwubona kanjani umsebenzi mbumbulu?",
+  "hp_a_fake_job_s": "Umqashi wangempela akalokothi akucele ukuthi ukhokhe ukuze uthole umsebenzi.",
+  "hp_a_fake_job_b1": "Ungalokothi uthumele imali, i-PIN noma ikhodi ngenxa yenhlolokhono, ukuqeqeshwa noma iyunifomu. Hlola iwebhusayithi yenkampani uqobo ngaphambi kokunikeza amadokhumenti akho. Uma umuntu ecela imali, bika isikhangiso.",
+  "hp_a_rent_home_t": "Ngiyiqasha kanjani indlu ngokuphepha?",
+  "hp_a_rent_home_s": "Bona indlu uqinisekise ukuthi ngeyabani ngaphambi kokukhokha noma yini.",
+  "hp_a_rent_home_b1": "Qaphela uma intengo iphansi kakhulu, umnikazi engakwazi ukuhlangana nawe noma utshelwa ukuthi usheshe. Sayina isivumelwano, ugcine irisidi yenkokhelo ngayinye.",
+  "hp_a_safer_betting_t": "Ngikulawula kanjani ukubheja?",
+  "hp_a_safer_betting_s": "Nquma ngaphambi kokuqala ukuthi yimalini nesikhathi esingakanani ongakwazi ukulahlekelwa yikho, ume uma ufika lapho.",
+  "hp_a_safer_betting_b1": "Ukubheja akuyona indlela yokuthola imali noma yokukhokha isikweletu. Ungalokothi ubheje ukuze ubuyise olahlekelwe yikho. Ukubheja kungokwabantu abadala kuphela. Cela isitolo sokubheja sikubekele umkhawulo noma sikuvimbe isikhashana."
  }
 }

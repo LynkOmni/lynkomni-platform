@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "Apri una domanda qui e scegli Ho ancora bisogno di aiuto. Ciò che hai chiesto e ciò che hai letto ti accompagnano."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Come incontro in sicurezza chi compra o vende?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Incontratevi di giorno in un luogo pubblico frequentato e controllate l'oggetto prima di pagare."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Come riconosco un falso lavoro?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Un vero datore di lavoro non chiede mai di pagare per avere un lavoro."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Come affitto una casa in sicurezza?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Visitate la casa e verificate di chi è prima di pagare qualsiasi cosa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Come tengo le scommesse sotto controllo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Decidete prima di iniziare quanto denaro e tempo potete permettervi di perdere, e fermatevi quando ci arrivate."
+   }
   }
  ]
 }

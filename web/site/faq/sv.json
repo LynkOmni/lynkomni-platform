@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "Öppna en fråga här och välj Fortfarande fast. Det du frågade och det du läste följer med dig."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur träffar jag en köpare eller säljare säkert?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Träffas i dagsljus på en livlig offentlig plats och kontrollera varan innan du betalar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur känner jag igen ett falskt jobb?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "En riktig arbetsgivare ber dig aldrig betala för att få ett jobb."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur hyr jag en bostad säkert?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Se bostaden och kontrollera vem som äger den innan du betalar något."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur håller jag spelandet under kontroll?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bestäm hur mycket pengar och tid du har råd att förlora innan du börjar, och sluta när du når dit."
+   }
   }
  ]
 }

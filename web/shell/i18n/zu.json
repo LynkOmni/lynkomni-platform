@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "34f24220b1ed08cf09b3be4240fe93dbd25690fd11968fa09e62354e4cdce347",
+ "source_sha256": "3e963f65281ff40a4171cd51b3010200541c7d2a1e424f75b20fd1791fb9cb5b",
  "texts": {
   "account_menu": "I-akhawunti",
   "action_add": "Engeza eyokuqala",
@@ -1467,6 +1467,9 @@
   "your_handle_business": "Igama lebhizinisi lakho",
   "your_handle_partner": "Igama lakho lozakwethu",
   "your_handle_shop": "Igama lesitolo sakho",
-  "your_handle_user": "Igama lakho lomsebenzisi"
+  "your_handle_user": "Igama lakho lomsebenzisi",
+  "ra_none": "Le divayisi ayinalo izwi lalolu limi.",
+  "ra_read": "Funda ngokuzwakalayo",
+  "ra_stop": "Yeka ukufunda"
  }
 }

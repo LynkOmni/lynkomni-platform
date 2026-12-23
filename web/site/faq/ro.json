@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "Deschideți aici o întrebare și alegeți Încă am nevoie de ajutor. Ce ați întrebat și ce ați citit merg împreună cu dumneavoastră."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum mă întâlnesc în siguranță cu un cumpărător sau vânzător?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Întâlniți-vă ziua într-un loc public aglomerat și verificați obiectul înainte de a plăti."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum recunosc un loc de muncă fals?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Un angajator real nu vă cere niciodată să plătiți ca să primiți un loc de muncă."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum închiriez o locuință în siguranță?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vedeți locuința și verificați cine este proprietarul înainte de a plăti ceva."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum țin pariurile sub control?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hotărâți înainte de a începe câți bani și cât timp vă permiteți să pierdeți și opriți-vă când ajungeți acolo."
+   }
   }
  ]
 }

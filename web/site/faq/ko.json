@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "여기에서 질문을 열고 아직 해결되지 않음을 선택하세요. 질문한 내용과 읽은 글이 함께 전달됩니다."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "구매자나 판매자를 안전하게 만나려면?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "낮에 사람이 많은 공공장소에서 만나고, 돈을 내기 전에 물건을 확인하세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "가짜 일자리를 알아보려면?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "진짜 고용주는 일자리를 주는 대가로 돈을 요구하지 않습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "집을 안전하게 빌리려면?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "무엇이든 돈을 내기 전에 집을 보고 주인이 누구인지 확인하세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "베팅을 통제하려면?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "시작하기 전에 잃어도 되는 돈과 시간을 정하고, 거기에 이르면 멈추세요."
+   }
   }
  ]
 }

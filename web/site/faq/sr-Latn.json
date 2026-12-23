@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "Ovde otvorite pitanje i izaberite I dalje mi treba pomoć. Ono što ste pitali i pročitali ide sa vama."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Kako da se bezbedno nađem sa kupcem ili prodavcem?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nađite se danju na prometnom javnom mestu i proverite predmet pre plaćanja."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kako da prepoznam lažan posao?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pravi poslodavac nikada ne traži da platite da biste dobili posao."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kako da bezbedno iznajmim stan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pogledajte stan i proverite ko je vlasnik pre nego što bilo šta platite."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kako da držim klađenje pod kontrolom?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pre početka odlučite koliko novca i vremena možete da izgubite i stanite kada to dostignete."
+   }
   }
  ]
 }

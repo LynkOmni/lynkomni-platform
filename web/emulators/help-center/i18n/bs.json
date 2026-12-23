@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "fbe55ab29b046badd83d9a95918a1ab47a739530336222a76eb1b923dc040318",
+ "source_sha256": "d6a8540b2c1a2197324307e1e6cec54f22722b528da6b6a5bad16edfa5ff15b4",
  "texts": {
   "hp_a_cant_sign_in_b1": "Osoblje podrške i LynkAssist nikad ne mogu dovršiti oporavak niti umjesto vas promijeniti vaše podatke za prijavu. Nakon oporavka neke radnje čekaju 24 sata radi zaštite vašeg računa.",
   "hp_a_cant_sign_in_s": "Odaberite Ne možete se prijaviti? na ekranu za prijavu. Prikazuje načine povratka koje ste postavili, najjači prvi.",
@@ -88,6 +88,18 @@
   "hp_thanks": "Hvala. Vaš je odgovor ubrojan jednom.",
   "hp_why": "Šta nije bilo u redu?",
   "hp_yes": "Da",
-  "title": "Stranica pomoći"
+  "title": "Stranica pomoći",
+  "hp_a_meet_buyer_t": "Kako se sigurno naći s kupcem ili prodavcem?",
+  "hp_a_meet_buyer_s": "Nađite se danju na prometnom javnom mjestu i provjerite predmet prije plaćanja.",
+  "hp_a_meet_buyer_b1": "Recite nekome kuda idete. Platite lično ili preko LynkOmni i nikada ne šaljite novac unaprijed nepoznatoj osobi. Ako nešto nije u redu, otiđite i prijavite to.",
+  "hp_a_fake_job_t": "Kako prepoznati lažni posao?",
+  "hp_a_fake_job_s": "Pravi poslodavac nikada ne traži da platite da biste dobili posao.",
+  "hp_a_fake_job_b1": "Nikada ne šaljite novac, PIN ili kod za razgovor, obuku ili uniformu. Provjerite web stranicu same firme prije nego što podijelite dokumente. Ako neko traži naknadu, prijavite oglas.",
+  "hp_a_rent_home_t": "Kako sigurno iznajmiti stan?",
+  "hp_a_rent_home_s": "Pogledajte stan i provjerite ko je vlasnik prije nego što bilo šta platite.",
+  "hp_a_rent_home_b1": "Budite oprezni ako je cijena preniska, vlasnik se ne može naći s vama ili vas požuruju. Potpišite ugovor i čuvajte račun za svaku uplatu.",
+  "hp_a_safer_betting_t": "Kako držati klađenje pod kontrolom?",
+  "hp_a_safer_betting_s": "Prije početka odlučite koliko novca i vremena možete izgubiti i stanite kada to dostignete.",
+  "hp_a_safer_betting_b1": "Klađenje nije način da zaradite novac ili vratite dug. Nikada se ne kladite da biste vratili izgubljeno. Klađenje je samo za punoljetne. Zamolite kladionicu da vam postavi ograničenje ili da vam na neko vrijeme zabrani klađenje."
  }
 }

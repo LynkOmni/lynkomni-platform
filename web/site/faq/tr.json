@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "Burada bir soru açın ve Hâlâ takıldım seçeneğini seçin. Sorduğunuz ve okuduğunuz şeyler sizinle birlikte gider."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Bir alıcı veya satıcıyla nasıl güvenle buluşurum?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gündüz, kalabalık bir halka açık yerde buluşun ve ödemeden önce ürünü kontrol edin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Sahte bir işi nasıl anlarım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gerçek bir işveren, iş vermek için sizden asla para istemez."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bir evi nasıl güvenle kiralarım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Herhangi bir ödeme yapmadan önce evi görün ve sahibinin kim olduğunu kontrol edin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bahsi nasıl kontrol altında tutarım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Başlamadan önce ne kadar para ve zaman kaybetmeyi göze alabileceğinize karar verin ve oraya ulaşınca durun."
+   }
   }
  ]
 }

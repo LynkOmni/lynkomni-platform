@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "fbe55ab29b046badd83d9a95918a1ab47a739530336222a76eb1b923dc040318",
+ "source_sha256": "d6a8540b2c1a2197324307e1e6cec54f22722b528da6b6a5bad16edfa5ff15b4",
  "texts": {
   "hp_a_cant_sign_in_b1": "Kakitangan sokongan dan LynkAssist tidak sekali-kali boleh menyelesaikan pemulihan atau menukar kelayakan anda bagi pihak anda. Selepas pemulihan, sesetengah tindakan menunggu 24 jam untuk melindungi akaun anda.",
   "hp_a_cant_sign_in_s": "Pilih Tidak boleh log masuk? pada skrin log masuk. Ia menunjukkan cara kembali yang telah anda sediakan, yang paling kukuh dahulu.",
@@ -88,6 +88,18 @@
   "hp_thanks": "Terima kasih. Jawapan anda dikira sekali.",
   "hp_why": "Apa yang tidak kena?",
   "hp_yes": "Ya",
-  "title": "Halaman bantuan"
+  "title": "Halaman bantuan",
+  "hp_a_meet_buyer_t": "Bagaimana bertemu pembeli atau penjual dengan selamat?",
+  "hp_a_meet_buyer_s": "Jumpa pada waktu siang di tempat awam yang ramai, dan periksa barang sebelum membayar.",
+  "hp_a_meet_buyer_b1": "Beritahu seseorang ke mana anda pergi. Bayar secara bersemuka atau melalui LynkOmni, dan jangan sekali-kali menghantar wang pendahuluan kepada orang yang tidak dikenali. Jika ada yang tidak kena, beredar dan laporkan.",
+  "hp_a_fake_job_t": "Bagaimana mengesan kerja palsu?",
+  "hp_a_fake_job_s": "Majikan sebenar tidak pernah meminta anda membayar untuk mendapat kerja.",
+  "hp_a_fake_job_b1": "Jangan hantar wang, PIN atau kod untuk temu duga, latihan atau pakaian seragam. Semak laman web syarikat itu sendiri sebelum berkongsi dokumen anda. Jika sesiapa meminta bayaran, laporkan iklan itu.",
+  "hp_a_rent_home_t": "Bagaimana menyewa rumah dengan selamat?",
+  "hp_a_rent_home_s": "Lihat rumah itu dan pastikan siapa pemiliknya sebelum membuat sebarang bayaran.",
+  "hp_a_rent_home_b1": "Berhati-hati jika harganya terlalu rendah, pemilik tidak dapat bertemu anda atau anda disuruh cepat. Tandatangani perjanjian, dan simpan resit bagi setiap bayaran.",
+  "hp_a_safer_betting_t": "Bagaimana mengawal pertaruhan?",
+  "hp_a_safer_betting_s": "Tetapkan sebelum bermula berapa banyak wang dan masa yang anda sanggup hilang, dan berhenti apabila mencapainya.",
+  "hp_a_safer_betting_b1": "Pertaruhan bukan cara untuk mencari wang atau membayar hutang. Jangan bertaruh untuk mendapatkan semula apa yang hilang. Pertaruhan hanya untuk orang dewasa. Minta kedai pertaruhan menetapkan had atau menghentikan anda buat sementara."
  }
 }

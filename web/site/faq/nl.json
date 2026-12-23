@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "Open hier een vraag en kies Nog niet opgelost. Wat u vroeg en wat u las, gaat met u mee."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Hoe ontmoet ik een koper of verkoper veilig?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Spreek overdag af op een drukke openbare plek en controleer het artikel voordat u betaalt."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hoe herken ik een nepbaan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Een echte werkgever vraagt u nooit te betalen om een baan te krijgen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hoe huur ik veilig een woning?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bekijk de woning en controleer wie de eigenaar is voordat u iets betaalt."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hoe houd ik gokken onder controle?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bepaal vooraf hoeveel geld en tijd u kunt missen en stop wanneer u dat bereikt."
+   }
   }
  ]
 }

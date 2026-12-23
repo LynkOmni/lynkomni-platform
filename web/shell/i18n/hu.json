@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "34f24220b1ed08cf09b3be4240fe93dbd25690fd11968fa09e62354e4cdce347",
+ "source_sha256": "3e963f65281ff40a4171cd51b3010200541c7d2a1e424f75b20fd1791fb9cb5b",
  "texts": {
   "account_menu": "Fiók",
   "action_add": "Az első hozzáadása",
@@ -1467,6 +1467,9 @@
   "your_handle_business": "A vállalkozásod azonosítója",
   "your_handle_partner": "A partnerazonosítód",
   "your_handle_shop": "Az üzleted azonosítója",
-  "your_handle_user": "Felhasználóneved"
+  "your_handle_user": "Felhasználóneved",
+  "ra_none": "Ezen az eszközön nincs hang ehhez a nyelvhez.",
+  "ra_read": "Felolvasás",
+  "ra_stop": "Felolvasás leállítása"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "fbe55ab29b046badd83d9a95918a1ab47a739530336222a76eb1b923dc040318",
+ "source_sha256": "d6a8540b2c1a2197324307e1e6cec54f22722b528da6b6a5bad16edfa5ff15b4",
  "texts": {
   "hp_a_cant_sign_in_b1": "Support staff and LynkAssist can never finish a recovery or change your sign-in details for you. After a recovery, some actions wait 24 hours to keep your account safe.",
   "hp_a_cant_sign_in_s": "Choose Can't sign in? on the sign-in screen. It shows the ways back that you set up, strongest first.",
@@ -88,6 +88,18 @@
   "hp_thanks": "Thank you. Your answer was counted once.",
   "hp_why": "What was wrong?",
   "hp_yes": "Yes",
-  "title": "Help page"
+  "title": "Help page",
+  "hp_a_meet_buyer_t": "How do I meet a buyer or seller safely?",
+  "hp_a_meet_buyer_s": "Meet in a busy public place in daylight, and check the item before you pay.",
+  "hp_a_meet_buyer_b1": "Tell someone where you are going. Pay in person or through LynkOmni, and never send money in advance to a stranger. If anything feels wrong, leave and report it.",
+  "hp_a_fake_job_t": "How do I spot a fake job?",
+  "hp_a_fake_job_s": "A real employer never asks you to pay to get a job.",
+  "hp_a_fake_job_b1": "Never send money, a PIN or a code for an interview, training or a uniform. Check the company's own website before you share your documents. If anyone asks for a fee, report the advert.",
+  "hp_a_rent_home_t": "How do I rent a home safely?",
+  "hp_a_rent_home_s": "See the home and check who owns it before you pay anything.",
+  "hp_a_rent_home_b1": "Be careful if the price is far too low, the owner cannot meet you or you are told to hurry. Sign an agreement, and keep the receipt for every payment.",
+  "hp_a_safer_betting_t": "How do I keep betting under control?",
+  "hp_a_safer_betting_s": "Decide how much money and time you can afford to lose before you start, and stop when you reach it.",
+  "hp_a_safer_betting_b1": "Betting is not a way to earn money or pay a debt. Never bet to win back what you lost. Betting is for adults only. Ask the betting shop to set a limit or to stop you betting for a while."
  }
 }

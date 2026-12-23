@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "Fungua swali hapa na uchague Bado nahitaji msaada. Ulichouliza na ulichosoma vinaenda pamoja nawe."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Nitakutanaje na mnunuzi au muuzaji kwa usalama?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kutaneni mchana mahali pa umma penye watu wengi, na ukague bidhaa kabla ya kulipa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nitatambuaje kazi ya uongo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mwajiri wa kweli hakuombi ulipe ili upate kazi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nitapangaje nyumba kwa usalama?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Iona nyumba na uthibitishe mmiliki wake kabla ya kulipa chochote."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nitadhibitije kubeti?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Amua kabla ya kuanza ni pesa na muda kiasi gani unaweza kupoteza, na uache ukifikia hapo."
+   }
   }
  ]
 }

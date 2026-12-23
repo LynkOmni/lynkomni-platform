@@ -99,7 +99,7 @@ class HelpOffline(unittest.TestCase):
         with open(os.path.join(ROOT, "catalog", "help.v1.json"), encoding="utf-8") as f:
             pages = json.load(f)["offline"]["pages"]
         for page, level in pages.items():
-            self.assertIn(level, ("full", "short"))
+            self.assertIn(level, ("full", "short", "safety"))
             self.assertTrue(os.path.isdir(os.path.join(ROOT, "web", "emulators", page)), page)
 
 

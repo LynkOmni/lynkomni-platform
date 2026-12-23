@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "Ṣí ìbéèrè kan níbí kí o sì yan Mo ṣì nílò ìrànlọ́wọ́. Ohun tí o béèrè àti ohun tí o kà máa bá ọ lọ."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Báwo ni mo ṣe lè pàdé olùrà tàbí olùtà láìléwu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ẹ pàdé ní ọ̀sán ní ibi gbangba tí èrò pọ̀ sí, kí ẹ sì yẹ ọjà wò kí ẹ tó sanwó."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Báwo ni mo ṣe lè dá iṣẹ́ èké mọ̀?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Agbanisíṣẹ́ tòótọ́ kì í ní kí ẹ sanwó kí ẹ tó rí iṣẹ́."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Báwo ni mo ṣe lè yá ilé láìléwu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ẹ wo ilé náà kí ẹ sì mọ ẹni tó ni ín kí ẹ tó san ohunkóhun."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Báwo ni mo ṣe lè ṣàkóso títa tẹ́tẹ́?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ẹ pinnu iye owó àti àkókò tí ẹ lè pàdánù kí ẹ tó bẹ̀rẹ̀, kí ẹ sì dúró nígbà tí ẹ bá dé ibẹ̀."
+   }
   }
  ]
 }

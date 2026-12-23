@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "fbe55ab29b046badd83d9a95918a1ab47a739530336222a76eb1b923dc040318",
+ "source_sha256": "d6a8540b2c1a2197324307e1e6cec54f22722b528da6b6a5bad16edfa5ff15b4",
  "texts": {
   "hp_a_cant_sign_in_b1": "Abakozi b'ubufasha na LynkAssist ntibashobora na rimwe kurangiza igikorwa cyo kugarura konti cyangwa guhindura amakuru yawe yo kwinjira mu mwanya wawe. Nyuma yo kugarura konti, ibikorwa bimwe bitegereza amasaha 24 kugira ngo konti yawe irindwe.",
   "hp_a_cant_sign_in_s": "Hitamo Ntushobora kwinjira? kuri ecran yo kwinjira. Yerekana inzira zo kugaruka washyizeho, ikomeye kurusha izindi ikabanza.",
@@ -88,6 +88,18 @@
   "hp_thanks": "Murakoze. Igisubizo cyawe cyabazwe rimwe.",
   "hp_why": "Ni iki kitari kimeze neza?",
   "hp_yes": "Yego",
-  "title": "Urupapuro rw'ubufasha"
+  "title": "Urupapuro rw'ubufasha",
+  "hp_a_meet_buyer_t": "Nahura nte n’umuguzi cyangwa umugurisha mu mutekano?",
+  "hp_a_meet_buyer_s": "Muhurire ahantu hahurira abantu benshi ku manywa, kandi urebe ikintu mbere yo kwishyura.",
+  "hp_a_meet_buyer_b1": "Bwira umuntu aho ugiye. Ishyura muhuye cyangwa ukoresheje LynkOmni, kandi ntukigere wohereza amafaranga mbere ku muntu utazi. Niba hari ikitagenda neza, genda maze ubimenyeshe.",
+  "hp_a_fake_job_t": "Namenya nte akazi k’ikinyoma?",
+  "hp_a_fake_job_s": "Umukoresha nyakuri ntajya agusaba kwishyura kugira ngo ubone akazi.",
+  "hp_a_fake_job_b1": "Ntukohereze amafaranga, PIN cyangwa kode kubera ikizamini, amahugurwa cyangwa imyenda y’akazi. Reba urubuga rw’ikigo ubwacyo mbere yo gutanga inyandiko zawe. Niba hari usabye amafaranga, menyesha iryo tangazo.",
+  "hp_a_rent_home_t": "Nakodesha inzu nte mu mutekano?",
+  "hp_a_rent_home_s": "Banza urebe inzu kandi umenye nyirayo mbere yo kwishyura ikintu icyo ari cyo cyose.",
+  "hp_a_rent_home_b1": "Witonde niba igiciro kiri hasi cyane, nyirayo atabasha guhura nawe cyangwa bakubwira kwihuta. Sinya amasezerano, kandi ubike inyemezabwishyu ya buri bwishyu.",
+  "hp_a_safer_betting_t": "Nagenzura nte gutega?",
+  "hp_a_safer_betting_s": "Hitamo mbere yo gutangira amafaranga n’igihe ushobora gutakaza, kandi uhagarare nubigeraho.",
+  "hp_a_safer_betting_b1": "Gutega si uburyo bwo gushaka amafaranga cyangwa kwishyura umwenda. Ntukigere utega ushaka kugaruza ibyo watakaje. Gutega ni iby’abantu bakuru gusa. Saba iduka ry’imikino y’amahirwe kugushyiriraho umupaka cyangwa kukubuza gutega igihe runaka."
  }
 }

@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "Kaypi huk tapuyta kichaspa Yanapayta munaniraqmi nisqata akllay. Tapusqaykipas ñawinchasqaykipas qanwan kuska rin."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Imaynatam rantiqwan utaq rantikuqwan mana mancharikuspa tupasaq?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Punchawpi achka runayuq plazapi tupay, manaraq qullqita quspa kaqta qhaway."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Imaynatam llulla llamkayta riqsisaq?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Chiqap llamkachiqqa manam hayk'aqpas qullqita mañasunkichu llamkayta qunanpaq."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Imaynatam wasita mana mancharikuspa arrendasaq?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Wasita qhaway, pipas dueñon kasqanta yachay, manaraq imatapas qullqita quspa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Imaynatam apuestata kamachisaq?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Manaraq qallarispa akllay hayka qullqita, hayka pachatapas chinkachiyta atisqaykita, chayman chayaspataq sayay."
+   }
   }
  ]
 }

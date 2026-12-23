@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "Tatala se fesili iinei ma filifili O loʻo ou manaʻomia pea se fesoasoani. O le mea na e fesili ai ma le mea na e faitauina e alu faʻatasi ma oe."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "E faapefea ona ou feiloaʻi saogalemu ma se tagata faatau?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Feiloaʻi i le ao i se nofoaga e toʻatele ai tagata, ma siaki le mea ae e te leʻi totogia."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E faapefea ona ou iloa se galuega pepelo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "E le talosagaina lava oe e se pule moni e totogi ina ia maua se galuega."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E faapefea ona ou mautotogi saogalemu se fale?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vaai i le fale ma siaki po o ai e ana ae e te leʻi totogia se mea."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E faapefea ona ou pulea laʻu peti?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Filifili ae e te leʻi amataina po o le a le tele o le tupe ma le taimi e mafai ona e lusia, ma taofi pe a e oo i ai."
+   }
   }
  ]
 }

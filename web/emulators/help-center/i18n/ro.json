@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "fbe55ab29b046badd83d9a95918a1ab47a739530336222a76eb1b923dc040318",
+ "source_sha256": "d6a8540b2c1a2197324307e1e6cec54f22722b528da6b6a5bad16edfa5ff15b4",
  "texts": {
   "hp_a_cant_sign_in_b1": "Personalul de asistență și LynkAssist nu pot niciodată încheia o recuperare sau schimba datele de conectare în locul dumneavoastră. După o recuperare, unele acțiuni așteaptă 24 de ore pentru a proteja contul.",
   "hp_a_cant_sign_in_s": "Alegeți Nu vă puteți conecta? pe ecranul de conectare. Arată căile de revenire configurate, cea mai sigură mai întâi.",
@@ -88,6 +88,18 @@
   "hp_thanks": "Mulțumim. Răspunsul a fost numărat o singură dată.",
   "hp_why": "Ce nu a fost în regulă?",
   "hp_yes": "Da",
-  "title": "Pagina de ajutor"
+  "title": "Pagina de ajutor",
+  "hp_a_meet_buyer_t": "Cum mă întâlnesc în siguranță cu un cumpărător sau vânzător?",
+  "hp_a_meet_buyer_s": "Întâlniți-vă ziua într-un loc public aglomerat și verificați obiectul înainte de a plăti.",
+  "hp_a_meet_buyer_b1": "Spuneți cuiva unde mergeți. Plătiți personal sau prin LynkOmni și nu trimiteți niciodată bani în avans unui necunoscut. Dacă ceva vi se pare în neregulă, plecați și raportați.",
+  "hp_a_fake_job_t": "Cum recunosc un loc de muncă fals?",
+  "hp_a_fake_job_s": "Un angajator real nu vă cere niciodată să plătiți ca să primiți un loc de muncă.",
+  "hp_a_fake_job_b1": "Nu trimiteți niciodată bani, un PIN sau un cod pentru un interviu, o instruire sau o uniformă. Verificați site-ul propriu al firmei înainte de a vă da documentele. Dacă cineva cere o taxă, raportați anunțul.",
+  "hp_a_rent_home_t": "Cum închiriez o locuință în siguranță?",
+  "hp_a_rent_home_s": "Vedeți locuința și verificați cine este proprietarul înainte de a plăti ceva.",
+  "hp_a_rent_home_b1": "Aveți grijă dacă prețul este mult prea mic, proprietarul nu se poate întâlni cu dumneavoastră sau vi se spune să vă grăbiți. Semnați un contract și păstrați chitanța fiecărei plăți.",
+  "hp_a_safer_betting_t": "Cum țin pariurile sub control?",
+  "hp_a_safer_betting_s": "Hotărâți înainte de a începe câți bani și cât timp vă permiteți să pierdeți și opriți-vă când ajungeți acolo.",
+  "hp_a_safer_betting_b1": "Pariurile nu sunt o cale de a câștiga bani sau de a plăti o datorie. Nu pariați niciodată ca să recuperați ce ați pierdut. Pariurile sunt numai pentru adulți. Cereți agenției de pariuri să vă pună o limită sau să vă oprească o vreme."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "fbe55ab29b046badd83d9a95918a1ab47a739530336222a76eb1b923dc040318",
+ "source_sha256": "d6a8540b2c1a2197324307e1e6cec54f22722b528da6b6a5bad16edfa5ff15b4",
  "texts": {
   "hp_a_cant_sign_in_b1": "E lē mafai lava e le aufaigaluega fesoasoani ma LynkAssist ona faʻamaeʻa se toe faʻafoʻisia pe sui au faʻamatalaga saini mo oe. A maeʻa se toe faʻafoʻisia, e faʻatali nisi gaioiga mo le 24 itula e puipui ai lau teugātupe.",
   "hp_a_cant_sign_in_s": "Filifili E lē mafai ona saini i totonu? i le lau e saini ai. E faʻaali mai ai auala e toe foʻi ai na e faʻatulagaina, e muamua le aupito mālosi.",
@@ -88,6 +88,18 @@
   "hp_thanks": "Faʻafetai. Ua faitauina faʻatasi lau tali.",
   "hp_why": "O le ā le mea na sesē?",
   "hp_yes": "Ioe",
-  "title": "Itulau fesoasoani"
+  "title": "Itulau fesoasoani",
+  "hp_a_meet_buyer_t": "E faapefea ona ou feiloaʻi saogalemu ma se tagata faatau?",
+  "hp_a_meet_buyer_s": "Feiloaʻi i le ao i se nofoaga e toʻatele ai tagata, ma siaki le mea ae e te leʻi totogia.",
+  "hp_a_meet_buyer_b1": "Taʻu i se isi le mea e te alu i ai. Totogi faafesagaʻi pe ala i le LynkOmni, ma aua lava neʻi e lafo muamua se tupe i se tagata e te le iloa. Afai e i ai se mea e le saʻo, alu ese ma lipoti.",
+  "hp_a_fake_job_t": "E faapefea ona ou iloa se galuega pepelo?",
+  "hp_a_fake_job_s": "E le talosagaina lava oe e se pule moni e totogi ina ia maua se galuega.",
+  "hp_a_fake_job_b1": "Aua lava neʻi e lafo se tupe, PIN poʻo se numera faalilolilo mo se faatalanoaga, aʻoaʻoga poʻo se toniga. Siaki le upega tafaʻilagi a le kamupani ae e te leʻi tuuina atu au pepa. Afai e i ai se isi e talosaga se totogi, lipoti le faasalalauga.",
+  "hp_a_rent_home_t": "E faapefea ona ou mautotogi saogalemu se fale?",
+  "hp_a_rent_home_s": "Vaai i le fale ma siaki po o ai e ana ae e te leʻi totogia se mea.",
+  "hp_a_rent_home_b1": "Faaeteete pe afai e maualalo tele le tau, e le mafai e le e ona le fale ona feiloaʻi ma oe pe fai atu e faavave. Saini se maliega, ma teu le lisiti o totogi taitasi.",
+  "hp_a_safer_betting_t": "E faapefea ona ou pulea laʻu peti?",
+  "hp_a_safer_betting_s": "Filifili ae e te leʻi amataina po o le a le tele o le tupe ma le taimi e mafai ona e lusia, ma taofi pe a e oo i ai.",
+  "hp_a_safer_betting_b1": "O le peti e le o se auala e maua ai tupe pe totogi ai se aitalafu. Aua lava neʻi e peti ina ia toe maua mea na e lusia. O le peti mo na o tagata matutua. Talosaga i le faleoloa peti e seti sau tapulaʻa pe taofi oe mo sina taimi."
  }
 }

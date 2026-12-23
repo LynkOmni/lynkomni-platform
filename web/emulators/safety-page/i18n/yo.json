@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "cf5d0dc198740c2d0d97735aae80d78adbd3f9751c39c88d5e320aab1b0721d3",
+ "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
  "texts": {
   "sfr_about": "Àwọn ìpinnu nípa rẹ",
   "sfr_again": "Fi ohun mìíràn sùn",
@@ -98,6 +98,7 @@
   "sfr_x_restored": "Rísíìtì fi hàn pé ojúlówó ni àpò náà.",
   "title": "Ojú Ewé Ààbò",
   "sfr_call": "Pe {number}",
-  "sfr_call_in": "Nọ́ńbà pàjáwìrì ní {country}:"
+  "sfr_call_in": "Nọ́ńbà pàjáwìrì ní {country}:",
+  "sfr_stay": "Wíwà láìléwu"
  }
 }

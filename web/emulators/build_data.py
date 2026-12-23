@@ -183,9 +183,12 @@ def language_packs(emulator):
         helpreg = json.load(f)
     level = helpreg["offline"]["pages"].get(emulator)
     if level:                                                        # LynkFAQ's public articles, built into the pages the register names
-        want = {f"hp_a_{a['id']}_{x}" for a in helpreg["articles"] if a["audience"] == "everyone" for x in ["t", "s"] + ([f"b{i + 1}" for i in range(a["body"])] if level == "full" else [])}
+        want = {f"hp_a_{a['id']}_{x}" for a in helpreg["articles"] if a["audience"] == "everyone" and (level != "safety" or a["topic"] == "safety") for x in ["t", "s"] + ([f"b{i + 1}" for i in range(a["body"])] if level != "short" else [])}
         arts = _packs(os.path.join(ROOT, helpreg["articles_from"]))
         own = {lang: {**own[lang], "texts": {**{k: x for k, x in arts[lang]["texts"].items() if k in want}, **own[lang]["texts"]}} for lang in own}
+    if imports_part(emulator, "readaloud.ts"):                        # Read this aloud travels with every page that has it (build section 6)
+        shell = _packs(os.path.join(ROOT, "web", "shell"))
+        own = {lang: {**own[lang], "texts": {**{k: x for k, x in shell[lang]["texts"].items() if k.startswith("ra_")}, **own[lang]["texts"]}} for lang in own}
     carried = [m for m in ("devicenote.ts", "keyboard.ts") if imports_part(emulator, m)]
     if carried:                                                      # the panel's plain lines and the drawn keyboard travel with every page that shows them
         import re

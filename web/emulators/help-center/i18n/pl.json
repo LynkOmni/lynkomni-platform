@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "fbe55ab29b046badd83d9a95918a1ab47a739530336222a76eb1b923dc040318",
+ "source_sha256": "d6a8540b2c1a2197324307e1e6cec54f22722b528da6b6a5bad16edfa5ff15b4",
  "texts": {
   "hp_a_cant_sign_in_b1": "Pracownicy pomocy i LynkAssist nigdy nie mogą dokończyć odzyskiwania ani zmienić za ciebie danych logowania. Po odzyskaniu niektóre działania czekają 24 godziny, aby chronić konto.",
   "hp_a_cant_sign_in_s": "Wybierz Nie możesz się zalogować? na ekranie logowania. Pokazuje ustawione przez ciebie sposoby powrotu, od najsilniejszego.",
@@ -88,6 +88,18 @@
   "hp_thanks": "Dziękujemy. Twoja odpowiedź została policzona raz.",
   "hp_why": "Co było nie tak?",
   "hp_yes": "Tak",
-  "title": "Strona pomocy"
+  "title": "Strona pomocy",
+  "hp_a_meet_buyer_t": "Jak bezpiecznie spotkać się z kupującym lub sprzedającym?",
+  "hp_a_meet_buyer_s": "Spotkaj się za dnia w ruchliwym miejscu publicznym i sprawdź rzecz, zanim zapłacisz.",
+  "hp_a_meet_buyer_b1": "Powiedz komuś, dokąd idziesz. Zapłać osobiście lub przez LynkOmni i nigdy nie wysyłaj pieniędzy z góry nieznajomemu. Jeśli coś jest nie tak, odejdź i zgłoś to.",
+  "hp_a_fake_job_t": "Jak rozpoznać fałszywą ofertę pracy?",
+  "hp_a_fake_job_s": "Prawdziwy pracodawca nigdy nie żąda opłaty za przyjęcie do pracy.",
+  "hp_a_fake_job_b1": "Nigdy nie wysyłaj pieniędzy, PIN-u ani kodu za rozmowę, szkolenie lub strój roboczy. Sprawdź własną stronę firmy, zanim udostępnisz dokumenty. Jeśli ktoś żąda opłaty, zgłoś ogłoszenie.",
+  "hp_a_rent_home_t": "Jak bezpiecznie wynająć mieszkanie?",
+  "hp_a_rent_home_s": "Obejrzyj mieszkanie i sprawdź, kto jest właścicielem, zanim cokolwiek zapłacisz.",
+  "hp_a_rent_home_b1": "Uważaj, jeśli cena jest o wiele za niska, właściciel nie może się spotkać albo ktoś cię pogania. Podpisz umowę i zachowaj potwierdzenie każdej płatności.",
+  "hp_a_safer_betting_t": "Jak zachować kontrolę nad zakładami?",
+  "hp_a_safer_betting_s": "Zanim zaczniesz, ustal, ile pieniędzy i czasu możesz stracić, i przestań, gdy to osiągniesz.",
+  "hp_a_safer_betting_b1": "Zakłady nie są sposobem na zarobek ani na spłatę długu. Nigdy nie obstawiaj, aby odzyskać stratę. Zakłady są tylko dla dorosłych. Poproś punkt bukmacherski o ustawienie limitu lub o czasowe wykluczenie z gry."
  }
 }

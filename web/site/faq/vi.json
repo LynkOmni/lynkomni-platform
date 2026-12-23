@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "Mở một câu hỏi tại đây và chọn Vẫn cần trợ giúp. Điều bạn đã hỏi và bài bạn đã đọc sẽ đi cùng bạn."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Làm sao gặp người mua hoặc người bán một cách an toàn?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gặp nhau ban ngày ở nơi công cộng đông người và kiểm tra món hàng trước khi trả tiền."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Làm sao nhận ra việc làm giả?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nhà tuyển dụng thật không bao giờ yêu cầu bạn trả tiền để có việc."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Làm sao thuê nhà an toàn?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hãy xem nhà và kiểm tra ai là chủ trước khi trả bất cứ khoản nào."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Làm sao giữ việc cá cược trong tầm kiểm soát?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Trước khi bắt đầu, hãy quyết định bạn có thể mất bao nhiêu tiền và thời gian, và dừng lại khi đến mức đó."
+   }
   }
  ]
 }

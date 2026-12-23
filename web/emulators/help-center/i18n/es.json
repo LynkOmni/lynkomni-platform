@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "fbe55ab29b046badd83d9a95918a1ab47a739530336222a76eb1b923dc040318",
+ "source_sha256": "d6a8540b2c1a2197324307e1e6cec54f22722b528da6b6a5bad16edfa5ff15b4",
  "texts": {
   "hp_a_cant_sign_in_b1": "El personal de soporte y LynkAssist nunca pueden terminar una recuperación ni cambiar tus datos de acceso por ti. Tras una recuperación, algunas acciones esperan 24 horas para proteger tu cuenta.",
   "hp_a_cant_sign_in_s": "Elige ¿No puedes iniciar sesión? en la pantalla de inicio de sesión. Muestra las formas de volver que configuraste, la más segura primero.",
@@ -88,6 +88,18 @@
   "hp_thanks": "Gracias. Tu respuesta se contó una vez.",
   "hp_why": "¿Qué estaba mal?",
   "hp_yes": "Sí",
-  "title": "Página de ayuda"
+  "title": "Página de ayuda",
+  "hp_a_meet_buyer_t": "¿Cómo quedo con un comprador o vendedor de forma segura?",
+  "hp_a_meet_buyer_s": "Quede de día en un lugar público concurrido y revise el artículo antes de pagar.",
+  "hp_a_meet_buyer_b1": "Diga a alguien adónde va. Pague en persona o a través de LynkOmni y nunca envíe dinero por adelantado a un desconocido. Si algo no le parece bien, márchese y denúncielo.",
+  "hp_a_fake_job_t": "¿Cómo detecto una oferta de trabajo falsa?",
+  "hp_a_fake_job_s": "Un empleador de verdad nunca pide dinero para darle un trabajo.",
+  "hp_a_fake_job_b1": "Nunca envíe dinero, un PIN o un código por una entrevista, una formación o un uniforme. Compruebe el sitio web de la propia empresa antes de compartir sus documentos. Si alguien pide una tarifa, denuncie el anuncio.",
+  "hp_a_rent_home_t": "¿Cómo alquilo una vivienda de forma segura?",
+  "hp_a_rent_home_s": "Visite la vivienda y compruebe quién es el dueño antes de pagar nada.",
+  "hp_a_rent_home_b1": "Tenga cuidado si el precio es demasiado bajo, el dueño no puede reunirse con usted o le meten prisa. Firme un contrato y guarde el recibo de cada pago.",
+  "hp_a_safer_betting_t": "¿Cómo mantengo las apuestas bajo control?",
+  "hp_a_safer_betting_s": "Decida antes de empezar cuánto dinero y tiempo puede permitirse perder, y pare al llegar a ese límite.",
+  "hp_a_safer_betting_b1": "Apostar no es una forma de ganarse la vida ni de pagar una deuda. Nunca apueste para recuperar lo perdido. Las apuestas son solo para adultos. Pida al local de apuestas que le ponga un límite o que le impida apostar durante un tiempo."
  }
 }

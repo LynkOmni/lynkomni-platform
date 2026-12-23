@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "Otwórz tutaj pytanie i wybierz Nadal potrzebuję pomocy. Twoje pytanie i przeczytany artykuł trafią razem z tobą."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak bezpiecznie spotkać się z kupującym lub sprzedającym?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Spotkaj się za dnia w ruchliwym miejscu publicznym i sprawdź rzecz, zanim zapłacisz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak rozpoznać fałszywą ofertę pracy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Prawdziwy pracodawca nigdy nie żąda opłaty za przyjęcie do pracy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak bezpiecznie wynająć mieszkanie?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Obejrzyj mieszkanie i sprawdź, kto jest właścicielem, zanim cokolwiek zapłacisz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak zachować kontrolę nad zakładami?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Zanim zaczniesz, ustal, ile pieniędzy i czasu możesz stracić, i przestań, gdy to osiągniesz."
+   }
   }
  ]
 }

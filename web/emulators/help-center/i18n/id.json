@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "fbe55ab29b046badd83d9a95918a1ab47a739530336222a76eb1b923dc040318",
+ "source_sha256": "d6a8540b2c1a2197324307e1e6cec54f22722b528da6b6a5bad16edfa5ff15b4",
  "texts": {
   "hp_a_cant_sign_in_b1": "Staf dukungan dan LynkAssist tidak pernah dapat menyelesaikan pemulihan atau mengubah kredensial Anda untuk Anda. Setelah pemulihan, beberapa tindakan menunggu 24 jam untuk melindungi akun Anda.",
   "hp_a_cant_sign_in_s": "Pilih Tidak bisa masuk? di layar masuk. Layar itu menampilkan cara kembali yang sudah Anda siapkan, yang terkuat lebih dulu.",
@@ -88,6 +88,18 @@
   "hp_thanks": "Terima kasih. Jawaban Anda dihitung satu kali.",
   "hp_why": "Apa yang salah?",
   "hp_yes": "Ya",
-  "title": "Halaman bantuan"
+  "title": "Halaman bantuan",
+  "hp_a_meet_buyer_t": "Bagaimana bertemu pembeli atau penjual dengan aman?",
+  "hp_a_meet_buyer_s": "Bertemulah siang hari di tempat umum yang ramai, dan periksa barangnya sebelum membayar.",
+  "hp_a_meet_buyer_b1": "Beri tahu seseorang ke mana Anda pergi. Bayar langsung atau lewat LynkOmni, dan jangan pernah mengirim uang di muka kepada orang asing. Jika ada yang terasa janggal, pergi dan laporkan.",
+  "hp_a_fake_job_t": "Bagaimana mengenali lowongan kerja palsu?",
+  "hp_a_fake_job_s": "Pemberi kerja yang asli tidak pernah meminta Anda membayar untuk mendapat pekerjaan.",
+  "hp_a_fake_job_b1": "Jangan pernah mengirim uang, PIN atau kode untuk wawancara, pelatihan atau seragam. Periksa situs resmi perusahaan sebelum membagikan dokumen Anda. Jika ada yang meminta biaya, laporkan iklannya.",
+  "hp_a_rent_home_t": "Bagaimana menyewa rumah dengan aman?",
+  "hp_a_rent_home_s": "Lihat rumahnya dan pastikan siapa pemiliknya sebelum membayar apa pun.",
+  "hp_a_rent_home_b1": "Berhati-hatilah jika harganya terlalu murah, pemilik tidak bisa menemui Anda atau Anda didesak untuk segera membayar. Tanda tangani perjanjian, dan simpan kuitansi setiap pembayaran.",
+  "hp_a_safer_betting_t": "Bagaimana menjaga taruhan tetap terkendali?",
+  "hp_a_safer_betting_s": "Tentukan sebelum mulai berapa uang dan waktu yang sanggup Anda relakan, dan berhenti saat mencapainya.",
+  "hp_a_safer_betting_b1": "Taruhan bukan cara mencari uang atau membayar utang. Jangan pernah bertaruh untuk mengejar kekalahan. Taruhan hanya untuk orang dewasa. Minta toko taruhan menetapkan batas atau menghentikan Anda bertaruh untuk sementara."
  }
 }

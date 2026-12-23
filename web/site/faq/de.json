@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "Öffnen Sie hier eine Frage und wählen Sie Noch nicht gelöst. Was Sie gefragt und gelesen haben, begleitet Sie."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie treffe ich Käufer oder Verkäufer sicher?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Treffen Sie sich tagsüber an einem belebten öffentlichen Ort und prüfen Sie die Ware, bevor Sie zahlen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Woran erkenne ich ein falsches Stellenangebot?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ein echter Arbeitgeber verlangt nie Geld dafür, dass Sie eine Stelle bekommen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie miete ich sicher eine Wohnung?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sehen Sie sich die Wohnung an und prüfen Sie, wem sie gehört, bevor Sie etwas zahlen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie behalte ich das Wetten im Griff?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Legen Sie vorher fest, wie viel Geld und Zeit Sie verlieren können, und hören Sie auf, wenn es erreicht ist."
+   }
   }
  ]
 }

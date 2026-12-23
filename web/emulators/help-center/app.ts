@@ -19,6 +19,7 @@ import type { HpLook, HpState } from "../../../ts/src/helpview.js";
 import { wireNotices } from "../../../ts/src/errorbox.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import { watchNames } from "../../../ts/src/names.js";
+import { ReadAloud } from "../../../ts/src/readaloud.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
@@ -28,7 +29,7 @@ const STAGES: readonly Stage[] = ["visitor", "signed_in", "staff", "found", "not
 const ARTICLES = HELP_RULES.articles;
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "visitor", ticks: 0 };
 const VISITOR: HlpReader = { account: "", signedIn: false, businessStaff: false, partner: false, staff: false };
-const V: HpState = { reader: VISITOR, q: "", asked: "", open: "", saying: "", stuck: "", online: true, packDay: "", service: "" };
+const V: HpState = { reader: VISITOR, q: "", asked: "", open: "", saying: "", stuck: "", online: true, packDay: "", service: "", aloud: new ReadAloud(() => draw()) };
 const VOTES: { reader: HlpReader; id: string; yes: boolean; reason: string }[] = [];     // kept while the sample is rebuilt in another language
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
@@ -73,7 +74,9 @@ function draw(): void {
   pageWaiting(WAIT, S, el, t, draw);                                               // PLACEHOLDER UPDATE 83
 }
 function act(a: string): void {
+  if (a.startsWith("ra:")) { const id = a.slice(3), r = sample().read(id, V.reader, TODAY); if (r) V.aloud!.press(id, [r.title, r.summary, ...r.body].join("\n"), W.htmlLang()); return; }
   if (!a.startsWith("hp:")) return;
+  if (/^hp:(open|search|clear)/.test(a)) V.aloud!.stop();
   const h = sample(), parts = a.split(":");
   GO = parts[1] === "support" ? `lynkomni.com${HELP_RULES.hand_over.address}?article=${parts[2] ?? ""}` : "";
   if (GO) { draw(); return; }
@@ -83,7 +86,7 @@ function act(a: string): void {
 }
 /** A state of the page for review: who is reading, and where they are in it. */
 function stage(k: Stage): void {
-  S.stage = k; GO = "";
+  S.stage = k; GO = ""; V.aloud!.stop();
   const ana: HlpReader = { account: "ana", signedIn: true, businessStaff: false, partner: false, staff: false };
   V.reader = k === "visitor" || k === "nothing" ? VISITOR : k === "staff" ? { ...ana, account: "ben", businessStaff: true } : ana;
   V.q = ""; V.asked = ""; V.open = ""; V.saying = ""; V.stuck = ""; V.service = "";
@@ -108,7 +111,7 @@ function main(): void {
   document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement; if (i.dataset?.["in"] === "hp:service") { V.service = i.value; V.open = ""; draw(); } });
   document.addEventListener("keydown", (e) => { const i = e.target as HTMLInputElement; if (e.key === "Enter" && i.dataset?.["in"] === "hp:q") { e.preventDefault(); V.q = i.value; act("hp:search"); } });
   document.addEventListener("submit", (e) => { e.preventDefault(); });
-  $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });
+  $("#panel").addEventListener("change", (e) => { V.aloud!.stop(); if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400);
   fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 400);
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "fbe55ab29b046badd83d9a95918a1ab47a739530336222a76eb1b923dc040318",
+ "source_sha256": "d6a8540b2c1a2197324307e1e6cec54f22722b528da6b6a5bad16edfa5ff15b4",
  "texts": {
   "hp_a_cant_sign_in_b1": "Hindi kailanman makukumpleto ng support staff at ng LynkAssist ang recovery o mababago ang mga kredensyal mo para sa iyo. Pagkatapos ng recovery, naghihintay ng 24 oras ang ilang aksyon para protektahan ang account mo.",
   "hp_a_cant_sign_in_s": "Piliin ang Hindi makapag-sign in? sa screen ng pagpasok. Ipinapakita nito ang mga paraan ng pagbalik na itinakda mo, pinakamatibay muna.",
@@ -88,6 +88,18 @@
   "hp_thanks": "Salamat. Isang beses binilang ang sagot mo.",
   "hp_why": "Ano ang mali?",
   "hp_yes": "Oo",
-  "title": "Pahina ng tulong"
+  "title": "Pahina ng tulong",
+  "hp_a_meet_buyer_t": "Paano ako makikipagkita nang ligtas sa bumibili o nagbebenta?",
+  "hp_a_meet_buyer_s": "Magkita sa mataong pampublikong lugar habang maliwanag, at suriin ang gamit bago magbayad.",
+  "hp_a_meet_buyer_b1": "Sabihin sa isang kakilala kung saan ka pupunta. Magbayad nang harapan o sa LynkOmni, at huwag magpadala ng paunang pera sa hindi mo kilala. Kung may kahina-hinala, umalis at iulat ito.",
+  "hp_a_fake_job_t": "Paano ko makikilala ang pekeng trabaho?",
+  "hp_a_fake_job_s": "Hindi ka kailanman hihingan ng bayad ng tunay na employer para matanggap sa trabaho.",
+  "hp_a_fake_job_b1": "Huwag magpadala ng pera, PIN o code para sa interbyu, pagsasanay o uniporme. Tingnan ang sariling website ng kompanya bago ibahagi ang mga dokumento mo. Kapag may humingi ng bayad, iulat ang anunsiyo.",
+  "hp_a_rent_home_t": "Paano ako ligtas na uupa ng bahay?",
+  "hp_a_rent_home_s": "Tingnan ang bahay at alamin kung sino ang may-ari bago magbayad ng anuman.",
+  "hp_a_rent_home_b1": "Mag-ingat kung sobrang baba ng presyo, hindi ka makatagpo ng may-ari o pinagmamadali ka. Pumirma ng kasunduan, at itago ang resibo ng bawat bayad.",
+  "hp_a_safer_betting_t": "Paano ko makokontrol ang pagtaya?",
+  "hp_a_safer_betting_s": "Bago magsimula, magpasya kung gaano karaming pera at oras ang kaya mong mawala, at tumigil kapag naabot mo ito.",
+  "hp_a_safer_betting_b1": "Ang pagtaya ay hindi paraan para kumita o magbayad ng utang. Huwag tumaya para bawiin ang natalo mo. Para lamang sa nasa hustong gulang ang pagtaya. Hilingin sa tayaan na lagyan ka ng limitasyon o pigilan ka munang tumaya."
  }
 }

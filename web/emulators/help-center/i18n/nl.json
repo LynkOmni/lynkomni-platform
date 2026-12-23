@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "fbe55ab29b046badd83d9a95918a1ab47a739530336222a76eb1b923dc040318",
+ "source_sha256": "d6a8540b2c1a2197324307e1e6cec54f22722b528da6b6a5bad16edfa5ff15b4",
  "texts": {
   "hp_a_cant_sign_in_b1": "Supportmedewerkers en LynkAssist kunnen nooit een herstel afronden of uw inloggegevens voor u wijzigen. Na een herstel wachten sommige acties 24 uur om uw account te beschermen.",
   "hp_a_cant_sign_in_s": "Kies Kunt u niet inloggen? op het inlogscherm. Het toont de manieren om terug te komen die u hebt ingesteld, de sterkste eerst.",
@@ -88,6 +88,18 @@
   "hp_thanks": "Bedankt. Uw antwoord is één keer geteld.",
   "hp_why": "Wat was er mis?",
   "hp_yes": "Ja",
-  "title": "Hulppagina"
+  "title": "Hulppagina",
+  "hp_a_meet_buyer_t": "Hoe ontmoet ik een koper of verkoper veilig?",
+  "hp_a_meet_buyer_s": "Spreek overdag af op een drukke openbare plek en controleer het artikel voordat u betaalt.",
+  "hp_a_meet_buyer_b1": "Vertel iemand waar u heen gaat. Betaal persoonlijk of via LynkOmni en stuur nooit vooraf geld naar een onbekende. Voelt iets niet goed, ga dan weg en meld het.",
+  "hp_a_fake_job_t": "Hoe herken ik een nepbaan?",
+  "hp_a_fake_job_s": "Een echte werkgever vraagt u nooit te betalen om een baan te krijgen.",
+  "hp_a_fake_job_b1": "Stuur nooit geld, een PIN of een code voor een gesprek, een training of een uniform. Bekijk de eigen website van het bedrijf voordat u documenten deelt. Vraagt iemand om een vergoeding, meld dan de advertentie.",
+  "hp_a_rent_home_t": "Hoe huur ik veilig een woning?",
+  "hp_a_rent_home_s": "Bekijk de woning en controleer wie de eigenaar is voordat u iets betaalt.",
+  "hp_a_rent_home_b1": "Wees voorzichtig als de prijs veel te laag is, de eigenaar u niet kan ontmoeten of u moet opschieten. Teken een overeenkomst en bewaar het bewijs van elke betaling.",
+  "hp_a_safer_betting_t": "Hoe houd ik gokken onder controle?",
+  "hp_a_safer_betting_s": "Bepaal vooraf hoeveel geld en tijd u kunt missen en stop wanneer u dat bereikt.",
+  "hp_a_safer_betting_b1": "Gokken is geen manier om geld te verdienen of een schuld te betalen. Gok nooit om verlies terug te winnen. Gokken is alleen voor volwassenen. Vraag de gokwinkel om u een limiet te geven of u een tijd te weigeren."
  }
 }

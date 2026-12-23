@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "34f24220b1ed08cf09b3be4240fe93dbd25690fd11968fa09e62354e4cdce347",
+ "source_sha256": "3e963f65281ff40a4171cd51b3010200541c7d2a1e424f75b20fd1791fb9cb5b",
  "texts": {
   "account_menu": "الحساب",
   "action_add": "أضف الأول",
@@ -1467,6 +1467,9 @@
   "your_handle_business": "معرّف نشاطك التجاري",
   "your_handle_partner": "معرّفك كشريك",
   "your_handle_shop": "معرّف متجرك",
-  "your_handle_user": "اسم المستخدم الخاص بك"
+  "your_handle_user": "اسم المستخدم الخاص بك",
+  "ra_none": "لا يوجد في هذا الجهاز صوت لهذه اللغة.",
+  "ra_read": "القراءة بصوت عالٍ",
+  "ra_stop": "إيقاف القراءة"
  }
 }

@@ -106,6 +106,38 @@
     "@type": "Answer",
     "text": "Buɗe tambaya a nan ka zaɓi Har yanzu ina bukatar taimako. Abin da ka tambaya da abin da ka karanta suna tafiya tare da kai."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaya zan haɗu da mai saye ko mai sayarwa lafiya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ku haɗu da rana a wurin jama’a mai cunkoso, kuma ku duba kayan kafin ku biya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaya zan gane aikin bogi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mai ɗaukar aiki na gaske ba ya taɓa neman ka biya kafin ka sami aiki."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaya zan yi hayar gida lafiya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Duba gidan kuma tabbatar da mai shi kafin ka biya komai."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaya zan riƙe caca cikin iko?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yanke shawara kafin ka fara nawa ne kuɗi da lokacin da za ka iya rasawa, kuma ka tsaya idan ka kai can."
+   }
   }
  ]
 }
