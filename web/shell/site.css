@@ -386,3 +386,5 @@
 .ws-bzlist + .ws-soon { margin-top: 1rem; }
 .ws-bzwrite { margin-top: 1rem; }
 .ws-bzwrite + .ws-trlist { margin-top: 1rem; }
+.ws-panel p.ws-soon { color: var(--status-info-text); }
+.ws-contact h2 a { display: inline-flex; align-items: center; min-block-size: 44px; }
