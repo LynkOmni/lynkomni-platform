@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
+ "source_sha256": "2f7d135a0f8c90d02b61ded00bf026cb4dab74bd0a043486f9bfb77db11523ac",
  "texts": {
   "nma_academy": "Creează și urmează cursuri, cu lecții și certificate.",
   "nma_acc": "Ține în ordine contabilitatea, cheltuielile și rapoartele.",
@@ -17,6 +17,7 @@
   "nma_booking": "Rezervă călătorii, bilete și programări într-un singur loc.",
   "nma_cctv": "Urmărește, înregistrează și caută în fiecare cameră de pe fiecare locație, într-un singur loc.",
   "nma_chat": "Discută cu clienții și cu echipa ta într-o singură căsuță.",
+  "nma_check": "Verifică persoane, firme, documente, bilete și produse într-un singur loc.",
   "nma_checkout": "Trimite un link de plată sau arată un cod QR ca clienții să te poată plăti.",
   "nma_crest": "O linie de credit de la un creditor autorizat.",
   "nma_crm": "Ține evidența clienților, afacerilor și revenirilor.",

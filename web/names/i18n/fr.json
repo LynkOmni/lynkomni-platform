@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
+ "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
  "texts": {
   "nm_academy": "Cours et formation",
   "nm_acc": "Comptabilité",
@@ -20,6 +20,7 @@
   "nm_cctv": "Caméras de sécurité",
   "nm_cdisplay": "Petit écran au-dessus du guichet",
   "nm_chat": "Chat professionnel",
+  "nm_check": "Vérification",
   "nm_checkout": "Liens et QR de paiement",
   "nm_compare_title": "Lequel me faut-il ?",
   "nm_crest": "Carte de crédit",

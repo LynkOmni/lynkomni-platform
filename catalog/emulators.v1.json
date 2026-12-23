@@ -1512,6 +1512,213 @@
     "outputs": []
    },
    "contract_since": 23
+  },
+  {
+   "id": "check.desk",
+   "service": "lynkcheck",
+   "devices": [
+    "LynkPC",
+    "LynkTab"
+   ],
+   "built_in": null,
+   "build_section": 7,
+   "planned": true,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "partner_parts_online_only",
+    "sides": [
+     "internal",
+     "external"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 480,
+    "outputs": []
+   }
+  },
+  {
+   "id": "check.scanner",
+   "service": "lynkcheck",
+   "devices": [
+    "LynkMobile",
+    "LynkPOS"
+   ],
+   "built_in": null,
+   "build_section": 7,
+   "planned": true,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "partner_parts_online_only",
+    "sides": [
+     "internal",
+     "external"
+    ]
+   },
+   "hardware": [
+    "scanner"
+   ],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   }
+  },
+  {
+   "id": "check.inspector",
+   "service": "lynkcheck",
+   "devices": [
+    "LynkMobile",
+    "LynkTab"
+   ],
+   "built_in": null,
+   "build_section": 7,
+   "planned": true,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "partner_parts_online_only",
+    "sides": [
+     "internal",
+     "external"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   }
+  },
+  {
+   "id": "check.kiosk",
+   "service": "lynkcheck",
+   "devices": [
+    "LynkKiosk"
+   ],
+   "built_in": null,
+   "build_section": 13,
+   "planned": true,
+   "counted": false,
+   "customer_facing": true,
+   "user": "none",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "partner_parts_online_only",
+    "sides": [
+     "internal",
+     "external"
+    ]
+   },
+   "hardware": [
+    "scanner"
+   ],
+   "needs": {
+    "min_short_side_px": 480,
+    "outputs": []
+   }
+  },
+  {
+   "id": "check.dscreen",
+   "service": "lynkcheck",
+   "devices": [
+    "LynkDScreen"
+   ],
+   "built_in": null,
+   "build_section": 13,
+   "planned": true,
+   "counted": false,
+   "customer_facing": true,
+   "user": "none",
+   "shared_with": null,
+   "checks": {
+    "touch": {
+     "touch": false,
+     "why": "board"
+    },
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal",
+     "external"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 480,
+    "outputs": []
+   }
+  },
+  {
+   "id": "check.my_checks",
+   "service": "lynkcheck",
+   "devices": [
+    "LynkMobile",
+    "LynkTab",
+    "LynkPC"
+   ],
+   "built_in": null,
+   "build_section": 7,
+   "planned": true,
+   "counted": false,
+   "customer_facing": true,
+   "user": "none",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "partner_parts_online_only",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   }
+  },
+  {
+   "id": "check.basic_phone",
+   "service": "lynkcheck",
+   "devices": [
+    "LynkMobile"
+   ],
+   "built_in": null,
+   "build_section": 7,
+   "planned": true,
+   "counted": false,
+   "customer_facing": true,
+   "user": "none",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "partner_parts_online_only",
+    "sides": [
+     "internal",
+     "external"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 240,
+    "outputs": []
+   }
   }
  ],
  "later_services": {

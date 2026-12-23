@@ -196,7 +196,7 @@ def language_packs(emulator):
 SERVICES = [("pos", "LynkPOS", "product-pos"), ("accountant", "LynkAcc", "product-acc"), ("invoicing", "LynkInv", "product-inv"),
             ("crm", "LynkCRM", "product-crm"), ("inventory", "LynkStock", "product-stock"),
             ("dashboard", "LynkStat", "product-stat"), ("intelligence", "LynkGrow", "product-grow"), ("chat", "LynkChat", "product-chat"),
-            ("payments", "LynkMPay", "product-mpay"), ("paylinks", "LynkCheckout", "product-checkout"), ("loyalty", "LynkRewards", "product-rewards"),
+            ("payments", "LynkMPay", "product-mpay"), ("paylinks", "LynkCart", "product-checkout"), ("loyalty", "LynkRewards", "product-rewards"),
             ("recovery", "LynkRecover", "product-recover"), ("vcard", "LynkVCard", "product-vcard"),
             ("movement", "LynkMotion", "product-motion"), ("movement", "LynkTrace", "product-trace"), ("movement", "LynkGuard", "product-guard"),
             ("movement", "LynkSentry", "product-sentry"),     # LOCATION UPDATE (2026-11-26): four products on the one "movement" service
