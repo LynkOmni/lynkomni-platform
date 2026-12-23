@@ -9,6 +9,7 @@ import json
 import os
 import re
 import unicodedata
+from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(ROOT, "catalog", "market.v1.json"), encoding="utf-8") as f:
@@ -330,3 +331,32 @@ def review_problem(stars, text):
 
 def may_review(step, received_at, now):
     return step == "received" and now < received_at + REVIEWS["days"] * DAY
+
+
+# ---- regular orders ------------------------------------------------------------------------------------------------------------
+REGULAR = MARKET["regular"]
+_EPOCH = date(1970, 1, 1).toordinal()
+
+
+def regular_day(first, every, n):
+    """The day (counted from 1 January 1970) of the n-th order, 0 being the first. A month keeps its day of the month, or the month's
+    last day when it is shorter, and returns to the first day of choice afterwards."""
+    if every != "month": return first + n * (7 if every == "week" else 14)
+    d = date.fromordinal(first + _EPOCH); m = d.month - 1 + n; y, m = d.year + m // 12, m % 12 + 1
+    last = (date(y + m // 12, m % 12 + 1, 1).toordinal() - 1)
+    return min(date(y, m, 1).toordinal() + d.day - 1, last) - _EPOCH
+
+
+def regular_price(price, off_bps):
+    """The price of one item in a regular order: the shop's own discount, rounded once, half up."""
+    return price - half_up(price * off_bps, 10000)
+
+
+def may_repeat(listings):
+    """Only things that are used up or worn out repeat; a service, a file or a ticket is ordered again by hand."""
+    return bool(listings) and all(MARKET["categories"][x["category"]]["kind"] in REGULAR["kinds"] for x in listings)
+
+
+def regular_most(total, pct):
+    """The most a buyer agrees to pay each time: today's amount and a share more."""
+    return total + half_up(total * pct, 100)

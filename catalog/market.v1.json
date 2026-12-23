@@ -117,5 +117,15 @@
   "days": 90,
   "longest_text": 1000,
   "remove_reasons": ["contact_details", "insult", "not_about_the_item", "against_the_law"]
+ },
+ "regular": {
+  "rule": "A regular order repeats only because the buyer asked for it, up to the most they said they would pay. They are told the day and today's full amount before each order; when it would cost more than they were told or than their most, nothing is ordered and they are told that instead. Skip and Stop take one tap and work at once. Paid online, it runs only under the buyer's own instruction held by the licensed payment partner; paid in cash, it needs no instruction. LynkOmni never holds the money.",
+  "every": ["week", "two_weeks", "month"],
+  "kinds": ["food", "goods"],
+  "tell_days": 3,
+  "most_off_bps": 5000,
+  "most_choices_pct": [0, 10, 25],
+  "most": 20,
+  "states": {"waiting": ["on", "stopped"], "on": ["stopped"], "stopped": []}
  }
 }

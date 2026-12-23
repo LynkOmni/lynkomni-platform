@@ -1,4 +1,4 @@
-"""LynkMarket's two messages a person asks for (section 7, blueprint 104): an item is back, or its price dropped. Registered in
+"""LynkMarket's automations (section 7, blueprint 104): the two messages a person asks for (an item is back, or its price dropped) and regular orders. Registered in
 catalog/automations.v1.json, run by LynkFlow on services/market.py and sent only by services/messages.py. Nobody is told who did not
 ask for that item; each is told once for an item coming back and once for each lower price, by LynkOmni's own free ways (never a
 text), and the business is never told who asked. No event carries a person."""
@@ -21,3 +21,13 @@ def register(flow, platform):
 
     flow.handle("back-in-stock", tell("back_in_stock", "back-in-stock", "MarketItemBack", "item_back", "an item people asked about is back in stock: each is told once"))
     flow.handle("price-drop", tell("price_drop", "price-drop", "MarketPriceDropped", "item_price_drop", "the price of an item people asked about is lower: each is told once for each lower price"))
+
+    def regular(f, m, p, now):
+        """Regular orders: money moves only under the buyer's own instruction, and they are told every time, before and after."""
+        done = k.regular_day(m, now)
+        for d in done:
+            platform.notifier.notify({"soon": "regular_order_soon", "placed": "regular_order_placed", "held": "regular_order_held"}[d["what"]], d["buyer"], f"{d['regular']}:{d['day']}:{d['what']}", now,
+                                     facts={"day": d["day"], "total": d["total"], "currency": d["currency"], "why": d.get("why")}, record=d["regular"], lang=d["lang"])
+        return {"soon": sum(d["what"] == "soon" for d in done), "placed": sum(d["what"] == "placed" for d in done), "held": sum(d["what"] == "held" for d in done), "why": "the buyers asked for these orders to repeat; each is told before and after"} if done else None
+
+    flow.handle("regular-orders", regular)

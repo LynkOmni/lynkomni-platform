@@ -29,6 +29,7 @@ class Market:
         s.p = platform
         s.shops, s.listings, s.orders, s.asked = {}, {}, {}, {}        # merchant -> settings; listing id -> listing; order id -> order; (buyer, key) -> order id
         s.pays, s.holds, s.lists, s.alerts = {}, {}, {}, {}
+        s.regular = {}
         s.backs, s.problems, s.returns, s.reviews = {}, {}, {}, {}
         s.p.c.store.observers.append(s._follow)
 
@@ -47,13 +48,14 @@ class Market:
 
     def _signal(s, m, type_, payload, t): return s.p.cloud.signal(m, type_, payload, now=t)
 
-    def set_shop(s, m, own=None, show_offers=False, pays_up_to=0, returns=None):
+    def set_shop(s, m, own=None, show_offers=False, pays_up_to=0, returns=None, regular_off_bps=None):
         """How this shop delivers: its own fee, whether buyers see the signed-up options, and how much of their fee it pays."""
         s._biz(m)
         if own is not None and (own.get("rule") not in M.MARKET["delivery"]["rules"] or own.get("by") not in ("own_rider", "own_courier")): raise ValueError("unknown delivery rule")
         if not M.whole(pays_up_to): raise ValueError("an amount is whole minor units")
         if returns is not None and not M.return_rule_ok(returns): raise ValueError("a return rule has a number of days and who pays")
-        s.shops[m] = {"returns": returns, "own": own, "show_offers": bool(show_offers), "pays_up_to": pays_up_to}
+        if regular_off_bps is not None and (not M.whole(regular_off_bps) or regular_off_bps > M.REGULAR["most_off_bps"]): raise ValueError("a discount is between nothing and half the price")
+        s.shops[m] = {"regular_off_bps": regular_off_bps, "returns": returns, "own": own, "show_offers": bool(show_offers), "pays_up_to": pays_up_to}
 
     def put(s, m, name, category, price, text="", ways=None, unit=None, on_hand_milli=None, listing=None, product=None, now=None):
         """Lists an item, or changes one of the shop's own. `on_hand_milli` None: the shop does not count this item's stock."""
@@ -87,7 +89,7 @@ class Market:
             x["on_hand_milli"] += milli; x["in_stock"] = x["on_hand_milli"] > 0
 
     # ---- what the buyer would pay
-    def quote(s, m, items, way, choice=None, metres=None, area=None, offers=(), now=None):
+    def quote(s, m, items, way, choice=None, metres=None, area=None, offers=(), now=None, _off=0):
         """The full amount now, or {why}: unknown_item, out_of_stock, other_way, no_delivery. items: [{listing, qty_milli}]."""
         t, lines = _now(now), []
         if not items or len(items) > O["most_lines"]: raise ValueError("an order has between 1 and %d lines" % O["most_lines"])
@@ -98,7 +100,7 @@ class Market:
             if not M.whole(i["qty_milli"]) or not i["qty_milli"]: raise ValueError("a quantity is a positive whole number of thousandths")
             free = s._free(x, t)
             if free is not None and free < i["qty_milli"]: return {"why": "out_of_stock", "listing": x["id"], "left_milli": max(0, free)}
-            lines.append((x, i["qty_milli"]))
+            lines.append((x if not _off else {**x, "price": M.regular_price(x["price"], _off)}, i["qty_milli"]))
         if way not in M.basket_ways([x for x, _ in lines])["ways"]: return {"why": "other_way"}
         picked = None
         if way == "delivery":
@@ -110,13 +112,13 @@ class Market:
         return {**t_, "currency": lines[0][0]["currency"], "choice": picked, "lines": [{"listing": x["id"], "name": x["name"], "category": x["category"], "price": x["price"], "qty_milli": q} for x, q in lines]}
 
     # ---- ordering
-    def order(s, buyer, m, items, way, pay, seen_total, key, choice=None, metres=None, area=None, offers=(), now=None):
+    def order(s, buyer, m, items, way, pay, seen_total, key, choice=None, metres=None, area=None, offers=(), now=None, _off=0, _regular=None):
         """Places an order. `seen_total` is the amount on the buyer's screen: a different one now is never charged, it is shown again.
         `key` is the buyer's device's own key for this tap: the same tap twice is one order."""
         t = s._at = _now(now)
         if (buyer, key) in s.asked: return s.view(buyer, s.asked[(buyer, key)], t)
         if pay not in ("online", "cash"): raise ValueError("unknown way to pay")
-        q = s.quote(m, items, way, choice, metres, area, offers, t)
+        q = s.quote(m, items, way, choice, metres, area, offers, t, _off)
         if "why" in q: return {"refused": q["why"], **{k: v for k, v in q.items() if k != "why"}}
         if q["total"] != seen_total: return {"refused": "price_changed", "total": q["total"], "currency": q["currency"]}
         if pay == "cash" and not q["cash"]: return {"refused": "cash_not_here"}                   # nobody is there to take it
@@ -132,7 +134,7 @@ class Market:
         s.orders[oid], s.asked[(buyer, key)] = o, oid
         if pay == "online":
             pid = uuid7(); o["payment"] = pid; s.pays[pid] = {"order": oid, "kind": "pay", "state": "asked"}
-            s._signal(m, "MarketPaymentAsked", {"state": "waiting_payment", "order_id": oid, "payment_id": pid, "amount": o["total"], "currency": o["currency"]}, t)
+            s._signal(m, "MarketPaymentAsked", {"state": "waiting_payment", "order_id": oid, "payment_id": pid, "amount": o["total"], "currency": o["currency"], **({"regular_id": _regular} if _regular else {})}, t)
         else:
             s._take(o); s._placed(o, t)
         return s.view(buyer, oid, t)
@@ -164,8 +166,12 @@ class Market:
         p = s.pays.get(payment_id)
         if p is None: raise ValueError("unknown payment")
         if p["state"] != "asked": return p["state"]
-        t = s._at = _now(now); o = s.orders[p["order"]]; m = o["merchant"]
-        p["state"] = "confirmed" if confirmed else "failed"
+        t = s._at = _now(now); p["state"] = "confirmed" if confirmed else "failed"
+        if p["kind"] == "instruction":                                          # the partner accepted the buyer's own instruction, or not
+            r = s.regular[p["regular"]]
+            if r["state"] == "waiting": s._regular_to(p["regular"], "on" if confirmed else "stopped", t)
+            return p["state"]
+        o = s.orders[p["order"]]; m = o["merchant"]
         if p["kind"] == "back":
             s.backs[p["back"]]["state"] = "returned" if confirmed else "due"
             s._signal(m, "MarketRefundAnswered", {"state": "returned" if confirmed else "requested", "refund_id": p["back"], "order_id": o["id"], "payment_id": payment_id, "returned": bool(confirmed)}, t)
@@ -442,6 +448,88 @@ class Market:
 
     def shop_orders(s, m):
         return [{k: o[k] for k in ("id", "code", "step", "way", "pay", "total", "currency", "refund")} for o in s.orders.values() if o["merchant"] == m and o["placed_at"]]
+
+    # ---- regular orders, only under the buyer's own instruction
+    def _regular_to(s, rid, state, t):
+        r = s.regular[rid]
+        if state not in M.REGULAR["states"][r["state"]]: raise ValueError("not_now")
+        r["state"] = state; s._signal(r["merchant"], "MarketRegularChanged", {"regular_id": rid, "state": state}, t)
+
+    def _regular_quote(s, r, t):
+        return s.quote(r["merchant"], r["items"], r["way"], None, r["metres"], r["area"], (), t, (s.shops.get(r["merchant"]) or {}).get("regular_off_bps") or 0)
+
+    def start_regular(s, buyer, m, items, way, pay, every, first_day, most, metres=None, area=None, lang="en", now=None):
+        """The buyer asks for these items again and again, at the shop's discount, up to `most` each time. Paid online it waits until the
+        payment partner has accepted the buyer's instruction; in cash it starts at once."""
+        t = s._at = _now(now); today = int(t // 86400); shop = s.shops.get(m) or {}
+        if shop.get("regular_off_bps") is None or every not in M.REGULAR["every"] or pay not in ("online", "cash"): raise ValueError("this shop takes no regular orders")
+        if not M.whole(first_day) or first_day < today + M.REGULAR["tell_days"]: raise ValueError("too_soon")            # there is always time to tell them first
+        if sum(1 for r in s.regular.values() if r["buyer"] == buyer and r["state"] != "stopped") >= M.REGULAR["most"]: raise ValueError("full")
+        r = {"buyer": buyer, "merchant": m, "items": [dict(i) for i in items], "way": way, "pay": pay, "every": every, "first": first_day, "n": 0, "most": most, "metres": metres, "area": area, "lang": lang,
+             "state": "waiting" if pay == "online" else "on", "told": None, "orders": []}
+        q = s._regular_quote(r, t)
+        if "why" in q: return {"refused": q["why"]}
+        if not M.may_repeat([s.listings[i["listing"]] for i in items]): return {"refused": "not_this_kind"}
+        if not M.whole(most) or most < q["total"]: return {"refused": "over_most", "total": q["total"]}
+        if pay == "cash" and not q["cash"]: return {"refused": "cash_not_here"}
+        if pay == "online" and not regions.enabled(s._biz(m)["country"], "paylinks"): return {"refused": "coming_soon"}
+        rid = uuid7(); s.regular[rid] = r
+        s._signal(m, "MarketRegularChanged", {"regular_id": rid, "state": r["state"]}, t)
+        if pay == "online":
+            pid = uuid7(); r["instruction"] = pid; s.pays[pid] = {"regular": rid, "kind": "instruction", "state": "asked"}
+            s._signal(m, "MarketInstructionAsked", {"regular_id": rid, "payment_id": pid, "most": most, "currency": q["currency"], "every": every}, t)
+        return {"regular": rid, "total": q["total"], "state": r["state"]}
+
+    def _my_regular(s, buyer, rid):
+        r = s.regular.get(rid)
+        if not r or r["buyer"] != buyer: raise ValueError("unknown regular order")
+        return r
+
+    def skip_regular(s, buyer, rid, now=None):
+        """Leaves out the next one only."""
+        r = s._my_regular(buyer, rid)
+        if r["state"] == "stopped": raise ValueError("not_now")
+        r["n"], r["told"] = r["n"] + 1, None
+        return M.regular_day(r["first"], r["every"], r["n"])
+
+    def stop_regular(s, buyer, rid, now=None):
+        """Ends it at once, and the partner's instruction with it; an order already placed keeps its own rules."""
+        r, t = s._my_regular(buyer, rid), _now(now); s._regular_to(rid, "stopped", t)
+        if r["pay"] == "online": s._signal(r["merchant"], "MarketInstructionEnded", {"regular_id": rid, "payment_id": r["instruction"]}, t)
+
+    def my_regular(s, buyer, now=None):
+        t = _now(now); out = []
+        for i, r in s.regular.items():
+            if r["buyer"] != buyer: continue
+            q = s._regular_quote(r, t)
+            out.append({"regular": i, "state": r["state"], "every": r["every"], "next_day": None if r["state"] == "stopped" else M.regular_day(r["first"], r["every"], r["n"]), "most": r["most"], "total": q.get("total"), "why": q.get("why") or ("over_most" if q["total"] > r["most"] else None)})
+        return out
+
+    def regular_day(s, m, now=None):
+        """The day's work for one shop: tells each buyer what comes, places what is due, and says so when nothing is ordered. A run
+        that comes late never orders the missed ones at once: it goes on with the next day still to come."""
+        t = s._at = _now(now); today, out = int(t // 86400), []
+        for rid, r in s.regular.items():
+            if r["merchant"] != m or r["state"] != "on": continue
+            due = M.regular_day(r["first"], r["every"], r["n"])
+            while due < today: r["n"], r["told"] = r["n"] + 1, None; due = M.regular_day(r["first"], r["every"], r["n"])
+            say = lambda what, **k: out.append({"what": what, "regular": rid, "buyer": r["buyer"], "lang": r["lang"], "day": due, **k})
+            q = s._regular_quote(r, t); why = q.get("why") or ("over_most" if q["total"] > r["most"] else None)
+            if due > today:
+                if r["told"] is None and due - today <= M.REGULAR["tell_days"]:
+                    r["told"] = {"total": None if why else q["total"]}; say("held" if why else "soon", total=q.get("total"), currency=q.get("currency"), why=why)
+                continue
+            told = (r["told"] or {}).get("total")
+            if not why and told is None: why = "not_told"
+            if not why and q["total"] > told: why = "dearer_than_told"
+            if why:
+                if r["told"] is None or told is not None: say("held", total=q.get("total"), currency=q.get("currency"), why=why)       # told once, not twice
+            else:
+                v = s.order(r["buyer"], m, r["items"], r["way"], r["pay"], q["total"], f"regular:{rid}:{r['n']}", None, r["metres"], r["area"], (), t, (s.shops.get(m) or {}).get("regular_off_bps") or 0, rid)
+                if "refused" in v: say("held", total=q["total"], currency=q["currency"], why=v["refused"])
+                else: r["orders"].append(v["order"]); say("placed", total=q["total"], currency=q["currency"], order=v["order"])
+            r["n"], r["told"] = r["n"] + 1, None
+        return out
 
     # ---- buying again, saved lists and messages the person asked for
     def buy_again(s, buyer, oid):

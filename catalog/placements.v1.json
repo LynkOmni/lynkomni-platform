@@ -3605,6 +3605,18 @@
     "sitemap"
    ],
    "section": 7
+  },
+  {
+   "id": "market_regular",
+   "kind": "feature",
+   "service": "storefront",
+   "what": "Regular orders on LynkMarket at the shop's own discount: told before each one, skipped or stopped in one tap",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 7
   }
  ]
 }

@@ -763,6 +763,7 @@
   "MarketPaymentAsked": {
    "written_by": "cloud",
    "payload": [
+    "regular_id",
     "state",
     "order_id",
     "payment_id",
@@ -943,6 +944,33 @@
     "reason"
    ],
    "note": "A person at LynkOmni removed a review for a stated reason, never for being low."
+  },
+  "MarketRegularChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "regular_id",
+    "state"
+   ],
+   "note": "A regular order started, waits for the payment partner, or stopped. Never whose it is."
+  },
+  "MarketInstructionAsked": {
+   "written_by": "cloud",
+   "payload": [
+    "regular_id",
+    "payment_id",
+    "most",
+    "currency",
+    "every"
+   ],
+   "note": "The payment partner is asked to hold the buyer's own instruction, capped at the most they agreed to."
+  },
+  "MarketInstructionEnded": {
+   "written_by": "cloud",
+   "payload": [
+    "regular_id",
+    "payment_id"
+   ],
+   "note": "The buyer stopped it: the payment partner ends the instruction."
   }
  }
 }

@@ -4720,6 +4720,26 @@
    "standing_instruction": false,
    "consent": "opt_in",
    "implemented_by": "services/market_automations.py tell (price_drop) on services/market.py"
+  },
+  {
+   "id": "regular-orders",
+   "area": "Customer app and shop",
+   "build_section": 7,
+   "family": "storefront",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "Place a buyer's regular orders under their own instruction, capped, told before and after; nothing is ordered when it would cost more than they were told",
+   "level": "auto",
+   "assist": null,
+   "touches": [
+    "money"
+   ],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": true,
+   "consent": "transactional",
+   "implemented_by": "services/market_automations.py regular on services/market.py"
   }
  ],
  "careful": [

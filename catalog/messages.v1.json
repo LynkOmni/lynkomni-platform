@@ -3474,6 +3474,66 @@
    "actions": [],
    "build_section": 7,
    "note": "LynkMarket: the price of an item you asked about dropped, once for each lower price (104)"
+  },
+  {
+   "id": "regular_order_soon",
+   "area": "orders",
+   "trigger": "MarketRegularChanged",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkMarket: the next regular order, its day and full amount, three days before (104)"
+  },
+  {
+   "id": "regular_order_placed",
+   "area": "orders",
+   "trigger": "MarketRegularChanged",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkMarket: a regular order was placed (104)"
+  },
+  {
+   "id": "regular_order_held",
+   "area": "orders",
+   "trigger": "MarketRegularChanged",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkMarket: a regular order was not placed, and why (104)"
   }
  ],
  "system": {
