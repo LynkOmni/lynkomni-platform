@@ -53,6 +53,9 @@ export interface SiteData { templates?: { id: TplKind; path: string; family: str
   planned?: string[]; gone?: string[]; solutions?: SiteSolution[]; contacts?: Record<string, string[]>;
   /** The families that have an API (catalog/apis.v1.json), for the developer pages. */
   apis?: string[];
+  /** The honest comparisons with kinds of tools (catalog/site.v1.json comparisons) and LynkAssist's quality bars (catalog/assist-trust.v1.json). */
+  comparisons?: { columns: string[]; lynkomni: Record<string, string>; pages: { id: string; path: string; values: Record<string, string>; families: string[] }[] };
+  quality?: { samples: number; solved: number; wrong: number; runs: number; accepted: number };
   /** The public facts about the company (catalog/site.v1.json company), for the facts page's data. */
   company?: { made_by: string; founded: number; founder: string; city: string; country: string };
   /** What the plan finder works from (core/plan_finder.py data: prices, bundles and what each plan includes, from billing). */
@@ -311,7 +314,7 @@ export function productHtml(d: SiteData, L: SiteLook, p: SiteProduct): string {
     ${eyebrow(L.icon(iconOf(nameOf(p)) ?? "ui-info"), t(`ws_g_${p.group}`))}<h1 class="ws-display">${nameLabel(nm === p.name ? nm : p.name, t, "header")}</h1>
     ${nm !== p.name ? `<p class="ws-plainline">${esc(plainOf(nm, t))}</p>` : ""}<p class="ws-lead">${esc(aboutOf(nm, t))}</p><p class="ws-ctas">${notifyOrStart(L, open, p.family)}${open ? link("/pricing", esc(t("ws_see_pricing")), "ws-ghost ws-big") : ""}</p></div>${demoHtml(L, p)}</div></section>
     ${withSticky(`${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_plans"))}</h2>${periodHtml(L)}</div>${plansHtml(L, p, d.recommended)}<p class="ws-ctas">${link(`${p.page}/pricing`, esc(t("ws_pp_title", { name: p.name })), "ws-textlink")}${link("/pricing", esc(t("ws_compare")), "ws-textlink")}</p>`)}
-    ${p.family === "lynkvote" ? reveal(moreList(L, "web:vote", votePages(L))) : ""}${more.length ? reveal(`<div class="ws-sechead"><h2>${esc(t("ws_more_in", { group: t(`ws_g_${p.group}`) }))}</h2></div><ul class="ws-cards">${more.map((x) => card(L, x)).join("")}</ul>`) : ""}`, notifyOrStart(L, open, p.family))}`;
+    ${p.family === "lynkvote" ? reveal(moreList(L, "web:vote", votePages(L))) : ""}${p.family === "lynkassist" ? reveal(moreList(L, "web:assist", [["/assistant/quality", t("ws_aq_nav")]])) : ""}${more.length ? reveal(`<div class="ws-sechead"><h2>${esc(t("ws_more_in", { group: t(`ws_g_${p.group}`) }))}</h2></div><ul class="ws-cards">${more.map((x) => card(L, x)).join("")}</ul>`) : ""}`, notifyOrStart(L, open, p.family))}`;
 }
 /** The LynkMotion page: its three products, for land, sea and air. */
 export function motionHtml(d: SiteData, L: SiteLook): string {
@@ -463,6 +466,32 @@ export function aboutHtml(d: SiteData, L: SiteLook): string {
     + reveal(`<div class="ws-sechead"><h2>${esc(t("ws_ab_glance"))}</h2></div><ul class="ws-glance ws-solhub" data-order="fixed" data-why="most_used">${glance}</ul>`)
     + reveal(`<div class="ws-split ws-cards2">${panel("grow")}${panel("never")}${panel("trust")}${panel("link")}</div>`)
     + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><p class="ws-statement">${esc(t("ws_tagline"))}</p><p>${esc(t("ws_ab_made"))}</p></article>${contactBox(L, d, "/about", "ws_co_write")}</div>${moreList(L, "web:about-more", [["/about/facts", t("ws_fx_nav")], ["/newsroom", t("ws_nr_nav")], ["/brand", t("ws_br_nav")]])}`);
+}
+/** Comparisons with kinds of tools (LynkReach comparisons): the hub shows every kind side by side; each kind says first when it is
+ *  enough, then when LynkOmni helps. No company is ever named. The values come from catalog/site.v1.json comparisons. */
+function comparisonTable(d: SiteData, L: SiteLook, ids: string[]): string {
+  const t = L.t, c = d.comparisons!, pages = c.pages.filter((p) => ids.includes(p.id)), heads = [...pages.map((p) => t(`ws_cq_${p.id}`)), "LynkOmni"], values = [...pages.map((p) => p.values), c.lynkomni];
+  const word = (v: string): string => (v === "yes" ? t("ws_cq_yes") : v === "no" ? t("ws_cq_no") : t("ws_cq_some"));
+  return `<table class="pl-table ws-pctable" data-names="off" data-cols="${values.length > 2 ? 3 : 2}"><thead><tr><th scope="col"><span class="sr">${esc(t("ws_cq_side"))}</span></th>${heads.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${c.columns.map((k) => `<tr><th scope="row">${esc(t(`ws_cq_c_${k}`))}</th>${values.map((v, i) => `<td data-tier="${esc(heads[i]!)}">${esc(word(v[k] ?? "some"))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+export function comparisonsHtml(d: SiteData, L: SiteLook, path: string): string {
+  const t = L.t, all = d.comparisons!.pages, one = all.find((p) => p.path === path), name = (id: string): string => t(`ws_cq_${id}`), side = `<div class="ws-sechead"><h2>${esc(t("ws_cq_side"))}</h2></div>`;
+  const others = (skip?: string): [string, string][] => all.filter((p) => p.id !== skip).map((p) => [p.path, name(p.id)]);
+  if (!one) return plainHero(L, [["/", t("ws_home")], ["/comparisons", t("ws_cq_nav")]], t("ws_cq_nav"), t("ws_cq_title"), t("ws_cq_lead"))
+    + reveal(`<ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:comparisons">${menuOrder(all.map((p) => ({ id: p.id, label: name(p.id), p })), L.lang).map((x) => `<li class="ws-card ws-solcard" data-label="${esc(x.label)}">${link(x.p.path, `<strong class="ws-soltitle">${esc(x.label)}</strong><span class="ws-soltext">${esc(t(`ws_cq_${x.id}_helps`))}</span>`)}</li>`).join("")}</ul>`)
+    + reveal(`${side}${comparisonTable(d, L, all.map((p) => p.id))}`) + reveal(moreList(L, "web:comparisons-more", [["/pricing/compare", t("ws_pc_nav")], ["/solutions", t("ws_solutions")], ["/about/facts", t("ws_fx_nav")]]));
+  const panel = (h: string, x: string): string => `<article class="ws-panel"><h2>${esc(t(h))}</h2><p>${esc(t(x))}</p></article>`, fit = one.families.map((f) => d.products.find((p) => p.family === f)).filter((p): p is SiteProduct => Boolean(p));
+  return plainHero(L, [["/", t("ws_home")], ["/comparisons", t("ws_cq_nav")], [path, name(one.id)]], t("ws_cq_nav"), t("ws_cq_one", { name: name(one.id) }), t("ws_cq_lead"))
+    + reveal(`<div class="ws-split ws-cards2">${panel("ws_cq_enough_h", `ws_cq_${one.id}_enough`)}${panel("ws_cq_helps_h", `ws_cq_${one.id}_helps`)}</div>`)
+    + reveal(`${side}${comparisonTable(d, L, [one.id])}<p class="ws-solopen">${esc(t("ws_cq_move"))}</p>`)
+    + reveal(`<div class="ws-sechead"><h2>${esc(t("ws_products"))}</h2></div><ul class="ws-cards ws-solcards ws-solhub" data-order="alpha" data-find="off" data-menu="web:comparison-products">${menuOrder(fit.map((p) => ({ id: p.family, label: p.name, p })), L.lang).map((x) => solCard(L, x.p)).join("")}</ul>${moreList(L, "web:comparison-more", others(one.id))}`);
+}
+/** LynkAssist's public quality page: the bars of catalog/assist-trust.v1.json in plain words, and an honest "no scores yet". */
+export function assistQualityHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, q = d.quality!, pct = (bp: number): string => new Intl.NumberFormat(L.locale, { style: "percent", maximumFractionDigits: 2 }).format(bp / 10000), name = nameById("assist") ?? t("ws_products");
+  const points = [t("ws_aq_1", { n: num(q.samples, L.locale), m: pct(q.solved), k: pct(q.wrong) }), t("ws_aq_2", { n: num(q.runs, L.locale), m: pct(q.accepted) }), t("ws_aq_3")];
+  return plainHero(L, [["/", t("ws_home")], ["/assistant", name], ["/assistant/quality", t("ws_aq_nav")]], t("ws_aq_nav"), t("ws_aq_title"), t("ws_aq_lead"))
+    + reveal(`<div class="ws-dlcards ws-trlist ws-bzlist">${points.map((p) => `<p class="ws-panel"><span>${esc(p)}</span></p>`).join("")}</div><p class="ws-soon ws-after" role="status">${L.icon("ui-info")}<span>${esc(t("ws_aq_none"))}</span></p>${moreList(L, "web:quality-more", [["/assistant", name], ["/trust", t("ws_tr_nav")]])}`);
 }
 /** The public facts page (LynkReach, blueprint 97.6): one page a reader, a journalist or an AI assistant can quote. The counts come
  *  from the registers, the company line from the locked profile, each product's words from the names register and its lowest paid
@@ -649,8 +678,8 @@ export function compareProductsHtml(d: SiteData, L: SiteLook): string {
   const full = pick.filter((p) => p.features), all = full.map((p) => resolveTiers(p.features ?? [])[lvl] ?? new Map()), keys = [...new Set(full.flatMap((p) => featureKeys(p.features ?? [])))].filter((k) => full.filter((p) => featureKeys(p.features ?? []).includes(k)).length > 1);
   const cell = (p: SiteProduct, inner: string): string => `<td data-tier="${esc(p.name)}">${inner}</td>`;
   const row = (head: string, f: (p: SiteProduct, i: number) => string, of = pick): string => `<tr><th scope="row">${esc(head)}</th>${of.map((p, i) => cell(p, f(p, i))).join("")}</tr>`;
-  const table = !pick.length ? `<p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(t("ws_pc_pick"))}</span></p>` : `<table class="pl-table ws-pctable"><thead><tr><th scope="col">${esc(t("ws_product"))}</th>${pick.map((p) => `<th scope="col">${link(`${p.page}/pricing`, esc(p.name))}</th>`).join("")}</tr></thead><tbody>${cols.map((c, i) => row(t(`ws_tier_${c}`), (p) => esc(p.tiers.length === 4 ? priceText(L, p.cents[i] ?? 0) : "")) ).join("")}${row(t("ws_av_nav"), (p) => esc(t(isOpen(d, p, L.country) ? "ws_rm_now" : "ws_coming")))}</tbody></table>
-    ${keys.length ? `<h2 class="ws-wkh ws-pcsame">${esc(t("ws_pc_same"))}</h2>${levels}<table class="pl-table ws-pctable"><thead><tr><th scope="col">${esc(t("pl_feature"))}</th>${full.map((p) => `<th scope="col">${esc(p.name)}</th>`).join("")}</tr></thead><tbody>${keys.map((k) => row(featureLabel(k, t), (_, i) => valueHtml(k, all[i]!.has(k) ? all[i]!.get(k) : undefined, t, L.locale, L.icon), full)).join("")}</tbody></table>` : ""}`;
+  const table = !pick.length ? `<p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(t("ws_pc_pick"))}</span></p>` : `<table class="pl-table ws-pctable" data-cols="${pick.length > 2 ? 3 : 2}"><thead><tr><th scope="col">${esc(t("ws_product"))}</th>${pick.map((p) => `<th scope="col">${link(`${p.page}/pricing`, esc(p.name))}</th>`).join("")}</tr></thead><tbody>${cols.map((c, i) => row(t(`ws_tier_${c}`), (p) => esc(p.tiers.length === 4 ? priceText(L, p.cents[i] ?? 0) : "")) ).join("")}${row(t("ws_av_nav"), (p) => esc(t(isOpen(d, p, L.country) ? "ws_rm_now" : "ws_coming")))}</tbody></table>
+    ${keys.length ? `<h2 class="ws-wkh ws-pcsame">${esc(t("ws_pc_same"))}</h2>${levels}<table class="pl-table ws-pctable" data-cols="${full.length > 2 ? 3 : 2}"><thead><tr><th scope="col">${esc(t("pl_feature"))}</th>${full.map((p) => `<th scope="col">${esc(p.name)}</th>`).join("")}</tr></thead><tbody>${keys.map((k) => row(featureLabel(k, t), (_, i) => valueHtml(k, all[i]!.has(k) ? all[i]!.get(k) : undefined, t, L.locale, L.icon), full)).join("")}</tbody></table>` : ""}`;
   return plainHero(L, [["/", t("ws_home")], ["/pricing", t("ws_pricing")], ["/pricing/compare", t("ws_pc_nav")]], t("ws_pc_nav"), t("ws_pc_title"), t("ws_pc_lead"))
     + reveal(`<div class="ws-sechead"><h2>${esc(t("ws_products"))}</h2>${periodHtml(L)}</div>${chips}${table}`)
     + reveal(moreList(L, "web:compare-more", [["/pricing", t("ws_pricing")], ["/solutions", t("ws_solutions")]]));
@@ -933,7 +962,7 @@ export function solutionsHtml(d: SiteData, L: SiteLook): string {
   const t = L.t, list = menuOrder((d.solutions ?? []).map((x) => ({ id: x.id, label: t(`ws_sol_${x.id}`), x })), L.lang).map((y) => y.x);
   const cards = list.map((x) => `<li class="ws-card ws-solcard" data-label="${esc(t(`ws_sol_${x.id}`))}">${link(x.path, `<strong class="ws-soltitle">${esc(t(`ws_sol_${x.id}`))}</strong><span class="ws-soltext">${esc(t(`ws_sol_${x.id}_lead`))}</span>`)}</li>`).join("");
   return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/solutions", t("ws_solutions")]])}${eyebrow(L.emblem, t("ws_sol_eyebrow"))}<h1 class="ws-display">${esc(t("ws_sol_title"))}</h1>
-    <p class="ws-lead">${esc(t("ws_sol_lead"))}</p></div></div></section>${reveal(`<ul class="ws-cards ws-solcards ws-solhub" data-order="alpha" data-find="off" data-menu="web:solutions">${cards}</ul><p class="ws-solopen">${esc(t("ws_sol_open"))}</p>${moreList(L, "web:solutions-more", [["/templates", t("ws_tp_nav")], ["/industries", t("ws_ind_nav")], ["/glossary", t("ws_gl_nav")], ["/tools", t("ws_tl_nav")], ["/pricing/compare", t("ws_pc_nav")], ["/availability", t("ws_av_nav")]])}`)}`;
+    <p class="ws-lead">${esc(t("ws_sol_lead"))}</p></div></div></section>${reveal(`<ul class="ws-cards ws-solcards ws-solhub" data-order="alpha" data-find="off" data-menu="web:solutions">${cards}</ul><p class="ws-solopen">${esc(t("ws_sol_open"))}</p>${moreList(L, "web:solutions-more", [["/templates", t("ws_tp_nav")], ["/industries", t("ws_ind_nav")], ["/glossary", t("ws_gl_nav")], ["/tools", t("ws_tl_nav")], ["/pricing/compare", t("ws_pc_nav")], ["/comparisons", t("ws_cq_nav")], ["/availability", t("ws_av_nav")]])}`)}`;
 }
 /** Where each kind of customer goes next, beside every solution. */
 const SOL_MORE: Record<string, [string, string][]> = { large_organisations: [["/enterprise", "ws_ct_ent"], ["/enterprise/integrations", "ws_in_nav"]], suppliers: [["/marketplace", "@market"], ["/suppliers", "ws_su_nav"]],
@@ -959,6 +988,8 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/download") return downloadHtml(d, L);
   if (path === "/about") return aboutHtml(d, L);
   if (path === "/about/facts") return factsHtml(d, L);
+  if (path === "/comparisons" || d.comparisons?.pages.some((p) => p.path === path)) return comparisonsHtml(d, L, path);
+  if (path === "/assistant/quality") return assistQualityHtml(d, L);
   if (path === "/hardware") return hardwareHtml(d, L);
   if (path === "/download/driver") return driverHtml(d, L);
   if (path === "/brand") return brandHtml(d, L);

@@ -303,6 +303,7 @@
 @container (max-width: 280px) {
   .pl-table tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@container (max-width: 759px) { .pl-table[data-cols="2"] tr { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pl-table[data-cols="3"] tr { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 
 /* Monthly or Yearly (billing YEARLY_MONTHS: a year costs 10 months' price). One switch for every price on the page. */

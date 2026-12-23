@@ -33,6 +33,11 @@ const crlEsc = (s: unknown): string => String(s).replace(/&/g, "&amp;").replace(
 const FIELD_WORD: Record<string, string> = { name: "crl_f_name", kind: "crl_f_kind", country: "crl_f_country", address: "crl_f_address", tz: "crl_f_tz", territory: "crl_f_territory", industry: "crl_f_industry",
   lifecycle: "crl_f_lifecycle", plan: "crl_f_plan", parent: "crl_f_parent", email: "crl_f_email", phone: "crl_f_phone", title: "crl_f_title", channel: "crl_f_channel", lang: "crl_f_lang" };
 
+/** Lines other LynkCRM engines write on a customer's timeline (deals, their room and converted leads), said with the words those
+ *  pages already use. The deal's own details stay with its team. */
+const DEAL_LINE: Record<string, string[]> = { deal_opened: ["pl_open_deal"], deal_team: ["pl_team"], deal_team_out: ["pl_team"], deal_committee: ["pl_committee"], deal_plan: ["pl_plan"], deal_plan_done: ["pl_plan", "of_done"], deal_document: ["pl_docs"],
+  deal_answered: ["pl_gate"], deal_stage: ["of_col_stage"], deal_slipped: ["pl_close_date"], deal_close: ["pl_close_date"], deal_competitor: ["pl_competitors"], deal_meeting: ["dr_meeting"], deal_email: ["of_field_email"],
+  lead_source: ["pl_col_lead", "pl_f_source"], lead_activity: ["pl_col_lead", "pt_col_activity"], converted_from_lead: ["pl_col_lead", "ld_st_converted"] };
 export class CrmView {
   crm: LiveCRM; who = "u-owner"; open = ""; query = ""; sampleOn = false; note: { ok: boolean; text: string } | null = null; jump: string | null = null;
   ga = new DataGrid("ga", [], 0); gc = new DataGrid("gc", [], 0); gaWhy: (string | null)[] = []; gcWhy: (string | null)[] = [];
@@ -175,7 +180,7 @@ export class CrmView {
       case "merged": return this.t("crl_ev_merged", { n: (e.to ?? "").split(",").filter(Boolean).length });
       case "imported": return this.t("crl_ev_imported", { n: e.to ?? "0" });
       case "consent_given": case "consent_withdrawn": return this.t(`crl_ev_${e.kind}`, { field });
-      default: return this.t(`crl_ev_${e.kind}`);
+      default: return DEAL_LINE[e.kind] ? this.t("dr_ev_deal", { what: DEAL_LINE[e.kind]!.map((w) => this.t(w)).join(", ") }) : this.t(`crl_ev_${e.kind}`);
     }
   }
   private trail(events: readonly CrmEvent[]): string {

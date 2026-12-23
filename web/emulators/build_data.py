@@ -32,7 +32,7 @@ def uses_shell(emulator):
 
 # Word folders a page carries when it uses the module anywhere, even through another shared part (the footer and the
 # shell use ts/src/names.ts): every Lynk name a page shows must carry its plain word (catalog/names.v1.json).
-DEEP_WORDS = (("errorbox", os.path.join("web", "fields")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")), ("outlink", os.path.join("web", "outlink")), ("permissions", os.path.join("web", "permissions")), ("portalbuyer", os.path.join("web", "portal")), ("supplierpage", os.path.join("web", "portal")), ("suggestview", os.path.join("web", "suggest")), ("blogview", os.path.join("web", "blog")), ("ideasview", os.path.join("web", "ideas")), ("menuorder", os.path.join("web", "menuorder")), ("personframe", os.path.join("web", "person")), ("personframe", os.path.join("web", "navigation")))
+DEEP_WORDS = (("errorbox", os.path.join("web", "fields")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")), ("outlink", os.path.join("web", "outlink")), ("permissions", os.path.join("web", "permissions")), ("portalbuyer", os.path.join("web", "portal")), ("supplierpage", os.path.join("web", "portal")), ("suggestview", os.path.join("web", "suggest")), ("blogview", os.path.join("web", "blog")), ("ideasview", os.path.join("web", "ideas")), ("menuorder", os.path.join("web", "menuorder")), ("personframe", os.path.join("web", "person")), ("personframe", os.path.join("web", "navigation")), ("checkoutview", os.path.join("web", "checkout")))
 
 
 def imported_modules(emulator):
@@ -435,6 +435,13 @@ def _api_families():
         return sorted({a["family"] for a in json.load(f)["apis"] if a.get("family")})
 
 
+def _assist_quality():
+    """The bars LynkAssist must pass, for its public quality page (catalog/assist-trust.v1.json quality)."""
+    with open(os.path.join(ROOT, "catalog", "assist-trust.v1.json"), encoding="utf-8") as f:
+        q = json.load(f)["quality"]
+    return {"samples": q["language_bar"]["min_samples"], "solved": q["language_bar"]["solved_alone_min_bp"], "wrong": q["language_bar"]["wrong_max_bp"], "runs": q["new_skill"]["act_after"]["runs"], "accepted": q["new_skill"]["act_after"]["accepted_min_bp"]}
+
+
 def _site_contacts():
     """The email address each website page shows (catalog/contacts.v1.json shown_on): never typed in a page."""
     with open(os.path.join(ROOT, "catalog", "contacts.v1.json"), encoding="utf-8") as f:
@@ -485,7 +492,7 @@ def site():
     return {"site": {"open": open_, "counts": counts, "recommended": reg["recommended_tier"]["tier"], "yearlyMonths": billing.YEARLY_MONTHS, "suite": suite, "chart": chart, "products": out, "groups": [{"id": g["id"], "label": g["label_key"], "families": g["families"]} for g in groups],
                      "pages": [{k: v for k, v in p.items() if k in ("url", "kind", "title_key", "description_key", "breadcrumb", "langs")} for p in pages if p["breadcrumb"][-1] in built],
                      "planned": sorted(p["breadcrumb"][-1] for p in pages if p["breadcrumb"][-1] not in built),
-                     "gone": _gone_paths(), "solutions": reg["solutions"]["pages"], "contacts": _site_contacts(), "apis": _api_families(), "company": {k: v for k, v in reg["company"].items() if k != "rule"}, "finder": _plan_finder(), "track": _track_numbers(), "tools": reg["tools"]["list"], "templates": reg["templates"]["list"], "industries": reg["industries"]["pages"], "glossary": reg["glossary"]["terms"], "adPolicy": _ad_policy(), "vote": _vote_facts(), "runs": _emulator_needs(), "deliveryShareBps": billing.SERVICE_FEES["delivery_share_bps"], "api": {"prices": dict(billing.API_PRICES), "free": dict(billing.API_FREE_MONTHLY), "discount_bps": billing.API_BUSINESS_DISCOUNT_BPS, "family": "lynkdev", "discount_tier": "business"}, "sales": {k: reg["sales"][k] for k in ("larger_buyer", "hand_over_page", "next_pages")},
+                     "gone": _gone_paths(), "solutions": reg["solutions"]["pages"], "contacts": _site_contacts(), "apis": _api_families(), "comparisons": {k: v for k, v in reg["comparisons"].items() if k != "rule"}, "quality": _assist_quality(), "company": {k: v for k, v in reg["company"].items() if k != "rule"}, "finder": _plan_finder(), "track": _track_numbers(), "tools": reg["tools"]["list"], "templates": reg["templates"]["list"], "industries": reg["industries"]["pages"], "glossary": reg["glossary"]["terms"], "adPolicy": _ad_policy(), "vote": _vote_facts(), "runs": _emulator_needs(), "deliveryShareBps": billing.SERVICE_FEES["delivery_share_bps"], "api": {"prices": dict(billing.API_PRICES), "free": dict(billing.API_FREE_MONTHLY), "discount_bps": billing.API_BUSINESS_DISCOUNT_BPS, "family": "lynkdev", "discount_tier": "business"}, "sales": {k: reg["sales"][k] for k in ("larger_buyer", "hand_over_page", "next_pages")},
                      "storage": _storage_lite()}}
 
 

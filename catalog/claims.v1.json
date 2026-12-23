@@ -508,6 +508,24 @@
   "plain_words": {
    "what": "An instruction, a label or a format, not a claim about LynkOmni",
    "where": []
+  },
+  "assist_bars": {
+   "what": "The bars LynkAssist must pass, read from its register",
+   "where": [
+    {
+     "file": "tests/test_comparisons.py",
+     "marker": "def test_the_quality_page_reads_the_real_bars_and_claims_no_score"
+    }
+   ]
+  },
+  "move_in": {
+   "what": "Nothing moves in while its check report shows an error",
+   "where": [
+    {
+     "file": "catalog/enterprise.v1.json",
+     "marker": "Every file gets a check report first"
+    }
+   ]
   }
  },
  "claims": {
@@ -769,6 +787,18 @@
    ],
    "ws_tp_bad_time": [
     "plain_words"
+   ],
+   "ws_aq_1": [
+    "assist_bars"
+   ],
+   "ws_aq_2": [
+    "assist_bars"
+   ],
+   "ws_cq_move": [
+    "move_in"
+   ],
+   "ws_cq_c_offline": [
+    "works_offline"
    ]
   },
   "web/plans": {

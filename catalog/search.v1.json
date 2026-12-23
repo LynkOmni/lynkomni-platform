@@ -251,6 +251,20 @@
    "old_names": []
   },
   {
+   "url": "https://lynkomni.com/assistant/quality",
+   "kind": "page",
+   "title_key": "seo_title_www-assistant-quality",
+   "description_key": "seo_desc_www-assistant-quality",
+   "breadcrumb": [
+    "/",
+    "/assistant",
+    "/assistant/quality"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
    "url": "https://lynkomni.com/attendance",
    "kind": "product",
    "title_key": "seo_title_www-attendance",
@@ -427,6 +441,75 @@
    "name": "LynkChat",
    "plain_key": "nm_chat",
    "old_names": []
+  },
+  {
+   "url": "https://lynkomni.com/comparisons",
+   "kind": "page",
+   "title_key": "seo_title_www-comparisons",
+   "description_key": "seo_desc_www-comparisons",
+   "breadcrumb": [
+    "/",
+    "/comparisons"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/comparisons/online-only-tills",
+   "kind": "page",
+   "title_key": "seo_title_www-comparisons-online-only-tills",
+   "description_key": "seo_desc_www-comparisons-online-only-tills",
+   "breadcrumb": [
+    "/",
+    "/comparisons",
+    "/comparisons/online-only-tills"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/comparisons/paper-records",
+   "kind": "page",
+   "title_key": "seo_title_www-comparisons-paper-records",
+   "description_key": "seo_desc_www-comparisons-paper-records",
+   "breadcrumb": [
+    "/",
+    "/comparisons",
+    "/comparisons/paper-records"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/comparisons/separate-apps",
+   "kind": "page",
+   "title_key": "seo_title_www-comparisons-separate-apps",
+   "description_key": "seo_desc_www-comparisons-separate-apps",
+   "breadcrumb": [
+    "/",
+    "/comparisons",
+    "/comparisons/separate-apps"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/comparisons/spreadsheets",
+   "kind": "page",
+   "title_key": "seo_title_www-comparisons-spreadsheets",
+   "description_key": "seo_desc_www-comparisons-spreadsheets",
+   "breadcrumb": [
+    "/",
+    "/comparisons",
+    "/comparisons/spreadsheets"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
   },
   {
    "url": "https://lynkomni.com/contact",

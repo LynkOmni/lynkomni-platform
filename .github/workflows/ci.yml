@@ -19,7 +19,8 @@ jobs:
   kotlin:
     runs-on: ubuntu-24.04
     # The Kotlin compiler is cached between runs and fetched with retries: its download lives on GitHub's release store, which times out at times.
-    steps: [{uses: actions/checkout@v7}, {uses: actions/setup-java@v6, with: {distribution: temurin, java-version: "21"}}, {uses: actions/cache@v6, with: {path: ~/.gradle/caches, key: "gradle-${{ hashFiles('android/**/*.gradle.kts') }}"}}, {run: "cd android && for i in 1 2 3 4 5; do gradle :core:test && exit 0; echo retry $i; sleep 60; done; exit 1"}]
+    # Its cache has its own key: the code scan only compiles, so a cache it saved first never held the test files (JUnit), and every run asked Maven Central for them until it answered 429.
+    steps: [{uses: actions/checkout@v7}, {uses: actions/setup-java@v6, with: {distribution: temurin, java-version: "21"}}, {uses: actions/cache@v6, with: {path: ~/.gradle/caches, key: "gradle-test-${{ hashFiles('android/**/*.gradle.kts') }}", restore-keys: "gradle-${{ hashFiles('android/**/*.gradle.kts') }}"}}, {run: "cd android && for i in 1 2 3 4 5; do gradle :core:test && exit 0; echo retry $i; sleep 60; done; exit 1"}]
   swift:                       # LynkCore is plain Swift + Foundation, so it is tested on Linux (macOS runners kept getting cancelled in the queue); the macOS run is ios-macos.yml
     runs-on: ubuntu-24.04
     steps: [{uses: actions/checkout@v7}, {run: swift --version && cd ios && swift test}]

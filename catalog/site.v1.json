@@ -23,6 +23,12 @@
   "/download",
   "/about",
   "/about/facts",
+  "/comparisons",
+  "/comparisons/online-only-tills",
+  "/comparisons/paper-records",
+  "/comparisons/separate-apps",
+  "/comparisons/spreadsheets",
+  "/assistant/quality",
   "/newsroom",
   "/investors",
   "/careers",
@@ -114,6 +120,8 @@
   "city": "Kigali",
   "country": "RW"
  },
+ "comparisons": {"rule": "Honest comparisons with kinds of tools, never with a named company (naming one waits for a lawyer's review). Each says first when the other way is enough. LynkOmni's own column is held to the same words, its weak side included.", "columns": ["offline", "adds", "updates", "together", "learn"], "lynkomni": {"offline": "yes", "adds": "yes", "updates": "yes", "together": "yes", "learn": "no"}, "pages": [{"id": "paper", "path": "/comparisons/paper-records", "values": {"offline": "yes", "adds": "no", "updates": "no", "together": "no", "learn": "yes"}, "families": ["lynkpos", "lynkinv", "lynkacc"]}, {"id": "spreadsheets", "path": "/comparisons/spreadsheets", "values": {"offline": "some", "adds": "yes", "updates": "no", "together": "some", "learn": "some"}, "families": ["lynkacc", "lynkstock", "lynkstat"]}, {"id": "separate", "path": "/comparisons/separate-apps", "values": {"offline": "some", "adds": "yes", "updates": "some", "together": "yes", "learn": "no"}, "families": ["lynkops", "lynksuite", "lynkcrm"]}, {"id": "online", "path": "/comparisons/online-only-tills", "values": {"offline": "no", "adds": "yes", "updates": "some", "together": "yes", "learn": "no"}, "families": ["lynkpos", "lynkstock", "lynkinv"]}]},
+ "reviews": {"rule": "Every public page has an owner by role and is read again after a set number of days, or as soon as its words change. A page nobody has read yet is due. The dates live in catalog/page-reviews.v1.json, written only when a person has read the page; python3 tools/page_reviews.py lists what is due. Visitors never see this.", "kinds": {"product": ["product_lead", 180], "pricing": ["product_lead", 90], "company": ["press_lead", 180], "help": ["support_lead", 90], "trust": ["security_lead", 90], "legal": ["legal_lead", 180], "solutions": ["website_editor", 180], "developers": ["developer_lead", 90], "page": ["website_editor", 180], "home": ["website_editor", 90]}},
  "facts": {
   "rule": "Every built page carries its head from ts/src/pagehead.ts (title, description, canonical, one alternate per language and x-default, robots, sharing tags, breadcrumb data); a product page adds Product data with one Offer per tier from billing; the home page adds the Organization's name, address and logo only."
  },
