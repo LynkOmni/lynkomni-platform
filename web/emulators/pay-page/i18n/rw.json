@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "rw",
+ "native": "Ikinyarwanda",
+ "source_sha256": "4b50047c1409a9d78f36e52eb1b6226eb9400b28cb7552b455fe4b7d1a49558a",
+ "texts": {
+  "pp_book": "Igitabo cy'amafunguro",
+  "pp_fund": "Ikigega cy'igisenge cy'ishuri",
+  "pp_gift": "Impano yo gusezera kuri mugenzi wawe",
+  "title": "Urupapuro rwo kwishyura"
+ }
+}

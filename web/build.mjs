@@ -72,6 +72,8 @@ const EMULATORS = [
   { id: "status-page", out: "lynkomni-status-page.html", modules: ["ts/src/keyboards.generated.js", "ts/src/keyboard.js", ...DEVICE_MODULES, "ts/src/turn.js", "ts/src/status.generated.js", "ts/src/statuslive.js", "ts/src/statusview.js", "web/emulators/status-page/app.js"], extraCss: ["web/device/device.css"] },
   // LynkFAQ (build section 6, lane M2): the public help page on a person's own phone
   { id: "help-center", out: "lynkomni-help-center.html", modules: ["ts/src/keyboards.generated.js", "ts/src/keyboard.js", ...DEVICE_MODULES, "ts/src/turn.js", "ts/src/help.generated.js", "ts/src/helplive.js", "ts/src/helpview.js", "web/emulators/help-center/app.js"], extraCss: ["web/device/device.css"] },
+  // the pay page, Fix my payment and the download page (section 7, blueprint 67.9 and 67.10): its own modules only
+  { id: "pay-page", out: "lynkomni-pay-page.html", modules: ["ts/src/keyboards.generated.js", "ts/src/keyboard.js", "ts/src/usernames.generated.js", "ts/src/usernames.js", ...DEVICE_MODULES, "ts/src/turn.js", "ts/src/errorbox.js", "ts/src/hints.js", "ts/src/qr.js", "ts/src/outlink.generated.js", "ts/src/outlink.js", "ts/src/queue.js", "ts/src/navigation.js", "ts/src/navigation.generated.js", "ts/src/appshell.js", "ts/src/person.generated.js", "ts/src/personscan.js", "ts/src/qrread.js", "ts/src/personframe.js", "ts/src/checkout.generated.js", "ts/src/checkout.js", "ts/src/checkoutview.js", "web/emulators/pay-page/app.js"], extraCss: ["web/device/device.css"] },
 ];
 
 // Every Lynk name on every page carries its plain word (catalog/names.v1.json): the names part joins every page before the

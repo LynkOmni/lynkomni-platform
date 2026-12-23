@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sw",
+ "native": "Kiswahili",
+ "source_sha256": "4b50047c1409a9d78f36e52eb1b6226eb9400b28cb7552b455fe4b7d1a49558a",
+ "texts": {
+  "pp_book": "Kitabu cha mapishi",
+  "pp_fund": "Mfuko wa paa la shule",
+  "pp_gift": "Zawadi ya kuaga kwa mfanyakazi mwenzako",
+  "title": "Ukurasa wa malipo"
+ }
+}

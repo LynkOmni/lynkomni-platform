@@ -178,6 +178,12 @@
    "root": "#screen",
    "file_kb": 1950,
    "file_kb_reason": "Set on 23 December 2026 (build section 7B, lane M4): the LynkMotion dispatch desk is a staff tablet with the same shared parts and words in all 51 language packs as the driver phone, plus the dispatch engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "pay-page": {
+   "first_tap": "[data-act=\"ck:continue\"]",
+   "root": "#screen",
+   "file_kb": 1500,
+   "file_kb_reason": "New in build section 7 (lane M3): the pay page, Fix my payment and the download page, with the one shared pay step (and the parts it brings), the message part, names with their plain words and its words in all 51 languages."
   }
  }
 }
