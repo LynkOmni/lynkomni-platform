@@ -10,7 +10,7 @@ import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { brandMark } from "../../../ts/src/brand.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import { watchNames } from "../../../ts/src/names.js";
-import { clearMySettings } from "../../../ts/src/storage.js";
+import { clearMySettings, freeSpace, keepValue, keptValue } from "../../../ts/src/storage.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 import { buildFooter, mainFooterHtml, newsArt, FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
@@ -19,6 +19,8 @@ import { markFor } from "../../../ts/src/brand.js";
 import { SITE_ORIGIN, addressIn, deviceHere, pageFacts, productDemoHtml, shapeOf, siteHeaderHtml, sitePageHtml, titleOf } from "../../../ts/src/site.js";
 import type { DemoDevice, SiteData, SiteDevice, SiteLook } from "../../../ts/src/site.js";
 import { DemoVote } from "../../../ts/src/votedemo.js";
+import { LiteApp, deviceFacts, languageReady, lightMode, liteChoice, liteFiles } from "../../../ts/src/lite.js";
+import type { LiteChoice } from "../../../ts/src/lite.js";
 import { TemplateDesk, type TplKind } from "../../../ts/src/doctemplates.js";
 import { deliverOutput, type OutputKind } from "../../../ts/src/outputs.js";
 import { wireSiteMotion } from "../../../ts/src/sitemotion.js";
@@ -35,6 +37,9 @@ const S: PanelState & { path: string; shown: "computer" | "phone"; menu: boolean
   { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", path: "/", shown: "computer", menu: false, notified: [], device: "phone", offline: false, trying: false, calc: 2, group: "", need: [], ask: { q: "", asked: "" }, track: { q: "", asked: "" }, dev: deviceHere(window), compare: ["lynkacc", "lynkinv", "lynkcrm"], yearly: false, cleared: null };
 const TOOL: { v: Record<string, string>; asked: Record<string, string> | null } = { v: {}, asked: null };   // the free tools: what is typed and what was last worked out, on this page only
 const TPLS = new TemplateDesk(), tplHere = (): TplKind => (DATA.site.templates ?? []).find((y) => y.path === S.path)?.id ?? "invoice";   // the free templates: what is typed, on this page only
+/** The visitor's own country, language and light mode, remembered on this device (catalog/storage.v1.json site_choices), and the Lite web app. */
+const SET = { open: false, choice: "auto" as LiteChoice, facts: deviceFacts(), missing: "" }, KEPT = "lynkomni.site.v1";
+const APP = new LiteApp(() => redraw());
 const PRACTICE = new DemoVote();                                            // the demo vote: worked out on this device, never kept or sent
 const DEVICES_ORDER: DemoDevice[] = ["phone", "tablet", "computer"];
 /** The full-screen copy of this page (web/emulators/dist/full/lynkomni-website.html, written by web/build.mjs): the website fills the browser it is opened in,
@@ -51,7 +56,16 @@ const WAIT = new PageWait();
 /** The website sends nothing on its own: the log stays empty (Notify me keeps its consent and contact in the account, services/waitlist.py). */
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, () => "", t("no_events")); });
 const NEWS = { text: "" };
-const look = (): SiteLook => ({ t, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
+const redraw = (): void => { const at = $("#screen").scrollTop; draw(); $("#screen").scrollTop = at; };
+const light = () => lightMode(SET.facts, SET.choice);
+const keepSite = (): void => { keepValue(KEPT, JSON.stringify({ lang: S.lang, country: S.country, light: SET.choice })); };
+/** A new language: its words arrive first (the hosted copy fetches them once); when they cannot, the visitor keeps the one they have. */
+async function speak(code: string): Promise<boolean> {
+  const packs = DATA.i18n as Record<string, { native?: string; texts?: Record<string, string> }>, ok = await languageReady(code, packs, (DATA as unknown as { K?: string[] }).K ?? []);
+  SET.missing = ok ? "" : packs[code]?.native ?? code; if (ok) S.lang = code;
+  return ok;
+}
+const look = (): SiteLook => ({ t, set: { open: SET.open, langs: SET.open ? W.options("", "").replace(/<option value="xx(-rtl)?">[^<]*<\/option>/g, "") : "", countries: SET.open ? C.options(t("sample_country")) : "", choice: SET.choice, state: light(), install: APP.canInstall, installed: APP.installed, ready: APP.ready, missing: SET.missing }, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
   logo: brandMark(DATA.brand.places, "web-header", S.dark, "ws-brand", 120), emblem: markFor(DATA.brand.places, "web-showcase", S.dark, 96).svg,
   demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, need: S.need, ask: S.ask, track: S.track, dev: S.dev, vote: PRACTICE.view, tool: TOOL, tpl: TPLS, currency: C.pack().currency, countryName: C.pack().name, compare: S.compare, yearly: S.yearly, yearlyMonths: DATA.site.yearlyMonths, cleared: S.cleared });
 /** LynkBlog (catalog/blog.v1.json): the blog with its two sample posts, published through the engine from the English words, and the
@@ -93,7 +107,7 @@ function facts(): void {
   $("#factsHead").textContent = t("ws_facts");
 }
 function draw(): void {
-  const el = $("#screen"); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
+  const el = $("#screen"); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); if (light().on) el.setAttribute("data-mode", "lite"); else el.removeAttribute("data-mode");
   STOP?.();                                                         // the content waits; the header stays
   const top = `${siteHeaderHtml(DATA.site, look())}<main id="main" class="ws-main" tabindex="-1" data-wait-area data-shape="${shapeOf(S.path)}">${S.path === "/feedback" ? feedbackPageHtml() : ((S.path.startsWith("/blog") ? blogPageHtml(blogPage(), S.path) : null) ?? sitePageHtml(DATA.site, look(), S.path) + productIdeas())}</main>`;
   // The footer stays where it is while only the header and the page change (speed budget: a tap never lays the footer out again);
@@ -105,7 +119,7 @@ function draw(): void {
     page.insertBefore(tpl.content, live);
   } else { el.innerHTML = `<div class="ws-page">${top}${footer()}</div>`; FOOT.live = liveKey; }
   const again = DRAWN === `${S.path}|${S.lang}|${S.dark}`; DRAWN = `${S.path}|${S.lang}|${S.dark}`;
-  STOP = wireSiteMotion({ root: el, scroller: el, still: () => false, locale: () => C.locale(), again,
+  STOP = wireSiteMotion({ root: el, scroller: el, still: () => light().on, locale: () => C.locale(), again,
     onDemoTick: () => {                                               // the walkthrough moves to the next device; only it is redrawn
       if (S.trying) return;
       S.device = DEVICES_ORDER[(DEVICES_ORDER.indexOf(S.device) + 1) % DEVICES_ORDER.length] ?? "phone";
@@ -128,7 +142,7 @@ function draw(): void {
 let TRAIL: BrowserTrail;
 function open(path: string, scroll: number): void {
   TOOL.v = {}; TOOL.asked = null;
-  S.path = path; S.menu = false; S.trying = false; S.offline = false; S.device = "phone"; S.cleared = null; draw();
+  S.path = path; S.menu = false; SET.open = false; S.trying = false; S.offline = false; S.device = "phone"; S.cleared = null; draw();
   $("#main")?.focus({ preventScroll: true });
   restoreScroll(scroll);
 }
@@ -141,7 +155,7 @@ function restoreScroll(to: number): void {
   el.addEventListener("wheel", () => { RESTORE += 1; }, { once: true, passive: true });   // the person scrolls: their place wins
 }
 function go(path: string): void {
-  if (path === S.path && !S.menu) { $("#screen").scrollTop = 0; return; }
+  if (path === S.path && !S.menu && !SET.open) { $("#screen").scrollTop = 0; return; }
   if (TRAIL.go("page", path).did === "refused") return;
   open(path, 0);
 }
@@ -157,7 +171,7 @@ function act(a: string): void {
   if (k === "fk") { IH.act(a, Date.now()); if ((v === "suggest" || v === "rate") && x) FB.service = x; if (S.path !== "/feedback" && IH.mode) { go("/feedback"); return; } const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; return; }
   if (k === "support") { IH.close(); go("/support"); return; }
   if (k !== "site") return;
-  if (v === "menu") { S.menu = !S.menu; if (S.menu) TRAIL.openPopup("menu"); else TRAIL.closedPopup(); }
+  if (v === "menu") { if (SET.open) { SET.open = false; TRAIL.closedPopup(); } S.menu = !S.menu; if (S.menu) TRAIL.openPopup("menu"); else TRAIL.closedPopup(); }
   else if (v === "try") S.trying = true;
   else if (v === "device" && (x === "phone" || x === "tablet" || x === "computer")) { S.device = x; S.trying = true; }
   else if (v === "offline") S.offline = !S.offline;
@@ -186,7 +200,9 @@ function act(a: string): void {
   else if (v === "clear") S.cleared = clearMySettings();                         // Clear my settings: only the visitor's own choices on this device
   else if (v === "app") return;                                                   // Open LynkOmni leaves the website for the app: its own emulators
   else if (v === "notify" && x && !S.notified.includes(x)) S.notified.push(x);   // told once: consent and contact live in the account (services/waitlist.py)
-  else if (v === "globe") { document.querySelector<HTMLElement>('[data-ctl="lang"] select, #panel select')?.focus(); return; }
+  else if (v === "globe") { if (S.menu) { S.menu = false; TRAIL.closedPopup(); } SET.open = !SET.open; SET.missing = ""; if (SET.open) TRAIL.openPopup("settings"); else TRAIL.closedPopup(); redraw(); document.querySelector<HTMLElement>(SET.open ? "#wsSet button" : ".ws-globe")?.focus(); return; }
+  else if (v === "lite") { SET.choice = liteChoice(x); keepSite(); }
+  else if (v === "install") { void APP.install(); return; }
   const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep;       // a choice on the page keeps the place on it
 }
 function fit(): void {
@@ -208,10 +224,15 @@ function main(): void {
   TRAIL = new BrowserTrail(HISTORY_RULES, SITE_VIEW ? new HashWindow(window) : new MemoryWindow("/"), {
     show: (path, state) => open(path, typeof state["scroll"] === "number" ? state["scroll"] : 0),
     view: () => ({ scroll: $("#screen").scrollTop }),
-    closePopup: () => { S.menu = false; const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; },
+    closePopup: () => { S.menu = false; SET.open = false; const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; },
   }, { device: S.shown === "phone" ? "phone" : "computer", keys: !SITE_VIEW });
   S.path = TRAIL.trail.here.address;
-  panel(); draw(); fit();
+  let kept: { lang?: string; country?: string; light?: string } = {};
+  try { kept = JSON.parse(keptValue(KEPT) ?? "{}") as typeof kept; } catch { /* unreadable: the usual start */ }
+  SET.choice = liteChoice(kept.light); if (kept.country && DATA.packs[kept.country]) S.country = kept.country;
+  const start = (): void => { panel(); draw(); fit(); void APP.start(); void freeSpace().then((mb) => { if (mb === undefined) return; const was = light().on; SET.facts = { ...SET.facts, storage_mb: mb }; if (light().on !== was) redraw(); }); };
+  const own = kept.lang && kept.lang in DATA.i18n ? kept.lang : "en";
+  if (own !== "en" && liteFiles()) void speak(own).finally(start); else { S.lang = own; start(); }
   document.addEventListener("click", (e) => {
     const g = (e.target as HTMLElement).closest<HTMLElement>("[data-go]");
     if (g) { e.preventDefault(); go(g.dataset["go"] ?? "/"); return; }
@@ -222,9 +243,10 @@ function main(): void {
     const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? "");
   });
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement, k = el.dataset["in"] ?? ""; if (k.startsWith("bl:")) blogInput(blogPage(), S.path, k, el.value); else if (k === "site:ask") S.ask.q = el.value; else if (k === "site:track") S.track.q = el.value; else if (k.startsWith("site:tpl:v:")) TPLS.v[k.slice(11)] = el.value; else if (k.startsWith("site:tpl:g:")) TPLS.grid(tplHere()).input(k.slice(11), el.value); else if (k.startsWith("site:tool:")) TOOL.v[k.slice(10)] = el.value; else if (k === "fk:q") { FB.q = el.value; ideasBoardTyped(document, IH, FB, t, icon, services()); } else if (k.startsWith("fk:")) { IH.input(k, el.value); ideasTyped(document, IH, k, t, icon, serviceName); } });
+  document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, w = el.dataset?.["set"]; if (w === "country") { S.country = el.value; keepSite(); panel(); redraw(); } else if (w === "languages") void speak(el.value).then((ok) => { if (ok) { keepSite(); panel(); } redraw(); document.getElementById("wsSetLang")?.closest("label")?.querySelector("button")?.focus(); }); });
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, k = el.dataset?.["in"] ?? ""; if (k === "fk:svc" || k === "fk:st" || k === "fk:sort") { if (k === "fk:svc") FB.service = el.value; else if (k === "fk:st") FB.status = el.value; else FB.sort = el.value as BoardFilters["sort"]; const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } });   // typing on the blog is kept without drawing again
   document.addEventListener("keydown", (e) => { const el = e.target as HTMLInputElement; if (e.key === "Enter" && (el.dataset?.["in"] === "bl:q" || el.dataset?.["in"] === "bl:ask")) { e.preventDefault(); act(el.dataset["in"] === "bl:q" ? "bl:search" : "bl:ask"); return; } if (e.key === "Enter" && (el.dataset?.["in"] === "site:ask" || el.dataset?.["in"] === "site:track")) { e.preventDefault(); act(el.dataset["in"]!); return; } });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && S.menu) { e.preventDefault(); act("site:menu"); document.querySelector<HTMLElement>(".ws-menubtn")?.focus(); } });   // Escape closes the menu (102.6)
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && SET.open) { e.preventDefault(); act("site:globe"); } else if (e.key === "Escape" && S.menu) { e.preventDefault(); act("site:menu"); document.querySelector<HTMLElement>(".ws-menubtn")?.focus(); } });   // Escape closes the menu (102.6)
   $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); fit(); });
   $("#cShown").addEventListener("change", (e) => { S.shown = (e.target as HTMLSelectElement).value === "phone" ? "phone" : "computer"; if (S.menu) TRAIL.closedPopup(); TRAIL.trail.device = S.shown; S.menu = false; draw(); fit(); });
 }

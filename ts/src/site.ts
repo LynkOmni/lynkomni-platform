@@ -18,6 +18,7 @@ import { salesAnswer, type SaSales } from "./salesask.js";
 import { canRun, type EmulatorRegister } from "./emulators.js";
 import type { VoteView } from "./votedemo.js";
 import { LOAN_MAX_MONTHS, LOAN_MAX_RATE_BP, loan, margin, plainDigits, readHundredths, type ToolId } from "./freetools.js";
+import type { LiteChoice, LiteState } from "./lite.js";
 import { TPL, TPL_LONG, type TemplateDesk, type TplKind } from "./doctemplates.js";
 import { outputsHtml } from "./outputs.js";
 import { QR_MAX_BYTES, qrSvg } from "./qr.js";
@@ -69,7 +70,9 @@ export interface SiteData { templates?: { id: TplKind; path: string; family: str
 export type DemoDevice = "phone" | "tablet" | "computer";
 export interface SiteDevice { size: "small" | "phone" | "tablet" | "large"; touch: boolean; keys: boolean; camera: boolean; sound: boolean }
 /** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
-export interface SiteLook { tpl?: TemplateDesk; currency?: string; tool?: { v: Record<string, string>; asked: Record<string, string> | null }; countryName?: string; compare?: string[]; vote?: VoteView; t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
+/** The Country and language sheet (LITE UPDATE 96): the choosers ready as options, light mode, and what the Lite web app can do now. */
+export interface SiteSettings { open: boolean; langs: string; countries: string; choice: LiteChoice; state: LiteState; install: boolean; installed: boolean; ready: boolean; missing: string }
+export interface SiteLook { set?: SiteSettings; tpl?: TemplateDesk; currency?: string; tool?: { v: Record<string, string>; asked: Record<string, string> | null }; countryName?: string; compare?: string[]; vote?: VoteView; t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
   demo: { device: DemoDevice; offline: boolean; trying: boolean }; calcTier: number; group: string;
   /** Prices for a year (10 months' price, billing YEARLY_MONTHS) instead of a month: the visitor's Monthly or Yearly choice. */
   yearly?: boolean; yearlyMonths?: number;
@@ -145,11 +148,24 @@ export function siteHeaderHtml(d: SiteData, L: SiteLook): string {
   // reader's language (ts/src/menuorder.ts sorts them before the page is painted); Open LynkOmni stays the call to action.
   const groups = d.groups.map((g) => `<section class="ws-mgroup" data-label="${esc(t(`ws_g_${g.id}`))}"><h3>${esc(t(`ws_g_${g.id}`))}</h3><ul data-order="alpha" data-find="off" data-menu="web:${esc(g.id)}">${siteGroupOf(d, g.id).map((p) => `<li>${link(pathOf(p) ?? p.page, nameBlock(L, p))}</li>`).join("")}</ul></section>`).join("");
   return `<a class="ws-skip" href="#main">${esc(t("ws_skip"))}</a><header class="ws-head"><div class="ws-bar">${link("/", L.logo, "ws-logo", `LynkOmni: ${t("ws_home")}`)}
-    <div class="ws-tools"><button type="button" class="ws-ghost ws-globe" data-act="site:globe" aria-label="${esc(t("ws_country_lang"))}">${L.icon("ui-globe")}<span>${esc(L.country)} · ${esc(L.lang)}</span></button>
+    <div class="ws-tools"><button type="button" class="ws-ghost ws-globe" data-act="site:globe" aria-expanded="${L.set?.open ?? false}" aria-controls="wsSet" aria-label="${esc(t("ws_country_lang"))}">${L.icon("ui-globe")}<span>${esc(L.country)} · ${esc(L.lang)}</span></button>
     <button type="button" class="ws-primary ws-toolopen" data-act="site:app">${esc(t("ws_open"))}</button><button type="button" class="ws-menubtn" data-act="site:menu" aria-expanded="${L.menu}" aria-controls="wsMenu">${L.icon(L.menu ? "ui-close" : "ui-menu")}<span>${esc(t(L.menu ? "ws_close" : "ws_menu"))}</span></button></div>
     <nav class="ws-nav${L.menu ? " open" : ""}" id="wsMenu" aria-label="${esc(t("ws_products"))}"><span class="ws-navitems" data-order="alpha" data-menu="web:header"><details class="ws-products" data-place="first" data-label="${esc(t("ws_products"))}"><summary>${esc(t("ws_products"))}</summary><div class="ws-mega" data-order="alpha" data-find="off" data-menu="web:groups">${groups}</div></details>
     ${link("/solutions", esc(t("ws_solutions")))}${link("/payments", esc(t("ws_pay_nav")))}${link("/pricing", esc(t("ws_pricing")))}${link("/developers", esc(t("ws_developers")))}</span><button type="button" class="ws-primary ws-navopen" data-act="site:app">${esc(t("ws_open"))}</button></nav>
+    ${settingsHtml(L)}
 </div></header>`;
+}
+const liteWhy = (L: SiteLook, s: SiteSettings): string => (s.state.why === "choice" ? "" : `<p class="ws-setnote" role="status">${esc(L.t(`ws_lt_why_${s.state.why}`))}</p>`);
+/** Light mode: Automatic, On or Off, with why it is on or off now. */
+export function lightModeHtml(L: SiteLook): string {
+  const t = L.t, s = L.set; if (!s) return "";
+  return `<div class="ws-light"><h3>${esc(t("ws_lt_light"))}</h3><p>${esc(t("ws_lt_light_about"))}</p><div class="ws-chips" role="group" aria-label="${esc(t("ws_lt_light"))}">${(["auto", "on", "off"] as const).map((c) => `<button type="button" class="ws-chipbtn" data-act="site:lite:${c}" aria-pressed="${s.choice === c}">${esc(t(`ws_lt_${c}`))}</button>`).join("")}</div>${liteWhy(L, s)}</div>`;
+}
+/** Country, language and light mode in one place, under the globe button. */
+function settingsHtml(L: SiteLook): string {
+  const t = L.t, s = L.set; if (!s?.open) return "";
+  const pick = (id: string, word: string, own: string, options: string, now: string): string => `<label class="field" for="${id}"><span>${esc(t(word))}</span><select id="${id}" data-own-from="${own}" data-own-word="${own === "country" ? "mo_your_country" : "mo_your_languages"}" data-set="${own}">${options.replace(`value="${esc(now)}"`, `value="${esc(now)}" selected`)}</select></label>`;
+  return `<section class="ws-set" id="wsSet" aria-label="${esc(t("ws_country_lang"))}"><div class="ws-setrow">${pick("wsSetCountry", "ws_lt_country", "country", s.countries, L.country)}${pick("wsSetLang", "ws_lt_language", "languages", s.langs, L.lang)}</div>${s.missing ? noticeHtml(t, { level: "error", field: "wsSetLang", text: t("ws_lt_missing", { name: s.missing }), how: t("ws_lt_missing_how") }) : ""}${lightModeHtml(L)}<p class="ws-ctas"><button type="button" class="ws-ghost" data-act="site:globe">${esc(t("ws_close"))}</button></p></section>`;
 }
 
 /** The label that opens every hero: a soft violet pill with a mark (the LynkOmni emblem, or the product's own mark) and a few
@@ -822,12 +838,12 @@ export function downloadHtml(d: SiteData, L: SiteLook): string {
   const soon = `<p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(t("ws_dl_soon"))}</span></p>`;
   const cards = [card("web", t("ws_dl_web"), t("ws_dl_web_text"), `<p><button type="button" class="ws-primary" data-act="site:app">${esc(t("ws_open"))}</button></p>`),
     card("pwa", t("ws_dl_install"), t("ws_dl_install_text"), ""),
-    card("lite", LITE_NAME, t("ws_dl_lite_text"), ""),
+    card("lite", LITE_NAME, t("ws_dl_lite_text"), `${L.set?.installed ? `<p class="ws-soon" role="status">${L.icon("ui-check")}<span>${esc(t("ws_lt_installed"))}</span></p>` : L.set?.install ? `<p><button type="button" class="ws-primary" data-act="site:install">${esc(t("ws_lt_install"))}</button></p>` : ""}${L.set?.ready ? `<p class="ws-soon" role="status">${L.icon("ui-check")}<span>${esc(t("ws_lt_ready"))}</span></p>` : ""}`),
     card("appstore", "App Store", t("ws_dl_store_text"), soon),
     card("gplay", "Google Play", t("ws_dl_store_text"), soon)].join("");
   return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/download", t("ws_dl_nav")]])}${eyebrow(L.emblem, t("ws_dl_nav"))}<h1 class="ws-display">${esc(t("ws_dl_title"))}</h1>
     <p class="ws-lead">${esc(t("ws_profile_devices"))}</p></div><div class="ws-devices ws-rise">${deviceHtml(L, "phone", sampleScreen(L, "phone"))}</div></div></section>
-    ${reveal(`<ul class="ws-dlcards ws-solhub" data-order="fixed" data-why="most_used">${cards}</ul>`)}`;
+    ${reveal(`<ul class="ws-dlcards ws-solhub" data-order="fixed" data-why="most_used">${cards}</ul>`)}${L.set ? reveal(`<div class="ws-panel ws-vt">${lightModeHtml(L)}</div>`) : ""}`;
 }
 /** The start page: one free account for every service; what sign-up asks for (said plainly, never the age needed), the two ways
  *  in, and what comes next. Create account and Sign in open the account site (the app), like Open LynkOmni. */

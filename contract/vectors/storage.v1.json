@@ -9,6 +9,7 @@
   "names_seen",
   "names_welcomed",
   "recent_searches",
+  "site_choices",
   "sounds"
  ],
  "description": "Which register item a kept key belongs to (core/storage.py is the reference).",
