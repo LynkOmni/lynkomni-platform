@@ -12,11 +12,12 @@ import { LiveBooks } from "../src/acclive.js";
 import { LiveCRM } from "../src/crmlive.js";
 import { LiveLeads } from "../src/leadlive.js";
 import { LiveDeals } from "../src/deallive.js";
+import { LiveStock } from "../src/stocklive.js";
 import { LiveInbox } from "../src/inboxlive.js";
 import { LiveService, sampleCalendar } from "../src/servicelive.js";
 import { LiveGoLive, LiveRestore, gvGuess, gvMapped } from "../src/golivelive.js";
 import type { GvDoor, GvFile, GvPlan } from "../src/golivelive.js";
-import { gvBooksDoor, gvCrmDoor } from "../src/golivedoors.js";
+import { gvBooksDoor, gvCrmDoor, gvStockDoor } from "../src/golivedoors.js";
 import type { GvCases } from "../src/golivedoors.js";
 import { LiveTrust } from "../src/trustlive.js";
 import { LiveShape } from "../src/shapelive.js";
@@ -34,13 +35,13 @@ function services() {
   leads.setRules([], "max"); deals.pipelines = [{ id: "sales", name: "Sales", chances: {}, exit: {}, playbook: {} }];
   const inbox = new LiveInbox(), S = new LiveService(inbox), cal = sampleCalendar(); S.calendars = [cal]; S.addCategory({ id: "moved", skills: [], rootCause: false });
   const cases: GvCases = { has: (id) => !!S.case(id), open: (o) => { if (!S.customers.some((c) => c.id === o.contact)) S.addCustomer({ id: o.contact, org: "", entitlement: "standard", calendar: cal.id }); const at = Date.parse(`${o.opened}T08:00:00Z`) / 60_000, c = inbox.open("email", o.contact, "", "en", o.subject, at); return S.open({ conv: c.id!, category: "moved", priority: "normal", severity: "sev4", at }); } };
-  return { L, C, leads, deals, S, cases };
+  return { L, C, leads, deals, S, cases, K: new LiveStock() };
 }
 function setUp() {
   const clock = { at: T0 }, real = services();
   const door = (area: string, isReal: boolean, p: GvPlan): GvDoor | null => {
     const s = isReal ? real : (copies[p.rehearsals.length] ??= services());
-    return area === "acc" ? gvBooksDoor(s.L, { day: p.day, decimals: 2, second: () => p.approvedBy ?? "max" }) : area === "crm" ? gvCrmDoor(s.C, s.leads, s.deals, s.cases, { currency: p.currency, decimals: 2, pipeline: s.deals.pipelines[0]!.id, country: p.country, language: "en" }) : null;
+    return area === "acc" ? gvBooksDoor(s.L, { day: p.day, decimals: 2, second: () => p.approvedBy ?? "max" }) : area === "stock" ? gvStockDoor(s.K, { day: p.day, decimals: 2, place: "NAIROBI" }) : area === "crm" ? gvCrmDoor(s.C, s.leads, s.deals, s.cases, { currency: p.currency, decimals: 2, pipeline: s.deals.pipelines[0]!.id, country: p.country, language: "en" }) : null;
   };
   const copies: Record<number, ReturnType<typeof services>> = {};
   return { clock, real, G: new LiveGoLive(PEOPLE, () => clock.at, door) };
@@ -58,6 +59,9 @@ const INVOICES = file("open_invoices", ["Number", "Customer ref", "Issued on", "
 const BILLS = file("open_bills", ["ref", "supplier_ref", "received_on", "due_on", "amount"], [["B-1", "S1", "2026-12-10", "2027-01-09", "200000"], ["B-2", "S2", "2026-12-22", "2027-01-21", "150000"]], { count: 2, sums: { amount: 35_000_000 } });
 const CUSTOMERS = file("customers", ["ref", "name"], [["C1", "Savanna Foods"], ["C2", "Lakeside Clinics"]], { count: 2, sums: {} });
 const SUPPLIERS = file("suppliers", ["ref", "name"], [["S1", "Rift Power"], ["S2", "Coast Freight"]], { count: 2, sums: {} });
+const ITEMS = file("stock_items", ["ref", "name"], [["RICE-50", "Rice, 50 kg sack"], ["OIL-5", "Cooking oil, 5 litres"]], { count: 2, sums: {} });
+// 400 sacks at 1,000.00 = 400,000 and 1,100 cans at 200.00 = 220,000: 620,000, the stock balance. 400 + 1,100 = 1,500 units.
+const STOCK_ROWS = [["RICE-50", "NAIROBI", "400", "1000.00"], ["OIL-5", "NAIROBI", "1100", "200.00"]], ON_HAND = file("opening_stock", ["product_ref", "place", "quantity", "unit_cost"], STOCK_ROWS, { count: 2, sums: { quantity: 1500 } });
 const DEALS = [["D1", "Cold store", "A1", "1500000", "Offer", "2027-03-31"], ["D2", "Clinic beds", "A3", "800000", "Early", "2027-04-30"], ["D3", "Spare parts", "A2", "250000", "Closed won", "2026-12-18"]];
 // The three deals: 1,500,000 + 800,000 + 250,000 = 2,550,000.
 const CRM_FILES = (dealSum: number): Omit<GvFile, "by">[] => [
@@ -75,7 +79,7 @@ const CRM_FILES = (dealSum: number): Omit<GvFile, "by">[] => [
 /** The whole move, up to the cutover: used by the tests that follow it. */
 function moved() {
   const s = setUp(), { G } = s, id = G.open({ name: "Contoso East Africa Ltd", country: "KE", currency: "KES", decimals: 2, day: "2027-01-01" }, "ada").id!;
-  for (const f of [CUSTOMERS, SUPPLIERS, INVOICES, BILLS, OPENING, ...CRM_FILES(255_000_000)]) assert.equal(G.addFile(id, f, "ada").ok, true);
+  for (const f of [CUSTOMERS, SUPPLIERS, INVOICES, BILLS, OPENING, ITEMS, ON_HAND, ...CRM_FILES(255_000_000)]) assert.equal(G.addFile(id, f, "ada").ok, true);
   assert.deepEqual(G.check(id).flatMap((c) => c.errors.map((e) => [c.kind, e])), []);
   assert.equal(G.rehearse(id, "ada").ok, true, JSON.stringify(G.plan(id)!.rehearsals.at(-1)));
   assert.equal(G.approve(id, "max").ok, true); assert.equal(G.cutOver(id, "ada").ok, true);
@@ -94,6 +98,9 @@ test("PLT-01: columns are matched, every wrong row is said, and a total that dif
   assert.deepEqual(bad.errors.map((e) => [e.row, e.column, e.issue]), [[3, "amount", "bad_amount"], [3, "customer_ref", "unknown_ref"], [0, "amount", "not_the_account"]]);
   assert.equal(G.rehearse(id, "ada").why, "gv_why_errors");
   G.addFile(id, INVOICES, "ada");
+  // stock counted 10 sacks short: 610,000 against 620,000 in the books
+  G.addFile(id, ITEMS, "ada"); G.addFile(id, { ...ON_HAND, rows: [["RICE-50", "NAIROBI", "390", "1000.00"], STOCK_ROWS[1]!] }, "ada");
+  assert.deepEqual(G.check(id).find((c) => c.kind === "opening_stock")!.errors.map((e) => e.issue), ["not_the_account"]); G.addFile(id, ON_HAND, "ada");
   // the old system's own report said 2,650,000 of deals; the file holds 2,550,000: 100,000 apart
   for (const f of CRM_FILES(265_000_000)) G.addFile(id, f, "ada");
   assert.equal(G.rehearse(id, "ada").why, "gv_why_differs");
@@ -108,7 +115,7 @@ test("PLT-01: columns are matched, every wrong row is said, and a total that dif
 
 test("PLT-01: the books and the customer records arrive once, whole, and agree with the old system", () => {
   const { G, real, id } = moved(), { L, C, deals, leads, S } = real;
-  assert.deepEqual(G.plan(id)!.cut!.lines.map((l) => [l.kind, l.ok]), ["customers", "suppliers", "open_invoices", "open_bills", "opening_balances", "accounts", "contacts", "leads", "deals", "activities", "cases", "campaigns", "consents"].map((k) => [k, true]));
+  assert.deepEqual(G.plan(id)!.cut!.lines.map((l) => [l.kind, l.ok]), ["customers", "suppliers", "open_invoices", "open_bills", "opening_balances", "stock_items", "opening_stock", "accounts", "contacts", "leads", "deals", "activities", "cases", "campaigns", "consents"].map((k) => [k, true]));
   assert.deepEqual(["1020", "1100", "1200", "1500", "2000", "2100", "2600", "3000"].map((a) => Math.abs(L.balance(a))), [125_000_000, 48_000_000, 62_000_000, 90_000_000, 35_000_000, 8_500_000, 100_000_000, 181_500_000]);
   assert.deepEqual(L.openItems("customers", "2027-01-01").items.map((i) => [i.party, i.no, i.open]), [["Lakeside Clinics", "INV-103", 18_000_000], ["Savanna Foods", "INV-101", 18_000_000], ["Savanna Foods", "INV-102", 12_000_000]]);
   assert.deepEqual([C.accounts.length, C.contacts.length, leads.leads.length, deals.deals.length, S.cases.length, C.past.length], [3, 4, 2, 3, 2, 5]);   // 3 activities and 2 campaigns
@@ -116,6 +123,7 @@ test("PLT-01: the books and the customer records arrive once, whole, and agree w
   const p = (n: string) => C.contacts.find((c) => c.name === n)!.id;
   assert.deepEqual([C.mayContact(p("Riya Shah"), "email", true), C.mayContact(p("Dana Kip"), "email", true), C.mayContact(p("Dana Kip"), "phone", true)], [false, true, false]);   // the newest answer counts, whatever the file's order
   assert.deepEqual(deals.deals.map((d) => [d.name, d.stage, d.amount]), [["Cold store", "proposal", 150_000_000], ["Clinic beds", "qualified", 80_000_000], ["Spare parts", "won", 25_000_000]]);
+  assert.deepEqual(real.K.stockList().map((x) => [x.sku, x.onHand, x.value]), [["OIL-5", 1_100_000, 22_000_000], ["RICE-50", 400_000, 40_000_000]]);
   const n = L.entries.length; assert.equal(G.cutOver(id, "ada").ok, true); assert.deepEqual([L.entries.length, C.contacts.length], [n, 4]);   // pressed twice, nothing doubles
   assert.equal(G.addFile(id, CUSTOMERS, "ada").why, "gv_why_moved");
 });

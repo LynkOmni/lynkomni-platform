@@ -4,6 +4,7 @@ import { parseAmount } from "./enterprise.js";
 import type { GvDoor, GvTotals } from "./golivelive.js";
 import type { LiveBooks } from "./acclive.js";
 import type { Line } from "./books.js";
+import type { LiveStock } from "./stocklive.js";
 import type { LiveCRM } from "./crmlive.js";
 import type { LiveLeads } from "./leadlive.js";
 import type { LiveDeals } from "./deallive.js";
@@ -62,6 +63,26 @@ export function gvBooksDoor(L: LiveBooks, o: { day: string; decimals: number; se
       const [y, mo] = month.split("-").map(Number), to = new Date(Date.UTC(y!, mo!, 0)).toISOString().slice(0, 10), es = L.entries.filter((e) => e.date.slice(0, 7) === month && e.kind !== "opening" && L.inLedger(e)), ch = L.chart();
       const net = (t: string): number => es.reduce((s, e) => s + e.lines.reduce((x, [a, d, c]) => x + (ch[a]?.type === t ? d - c : 0), 0), 0) || 0;
       return m === "income" ? -net("income") || 0 : m === "costs" ? net("expense") : m === "profit" ? -net("income") - net("expense") || 0 : m === "bank" ? bal("1020", to) : m === "receivables" ? bal("1100", to) : m === "payables" ? -bal("2000", to) || 0 : null;
+    },
+  };
+}
+
+/** LynkStock's items and what is on hand on the first day, at its cost. The opening journal already holds their value in LynkAcc, so
+ *  nothing is posted here; the move is refused when the two do not agree. */
+export function gvStockDoor(S: LiveStock, o: { day: string; decimals: number; place: string }): GvDoor {
+  return {
+    load(kind, rows, _idOf, _by) {
+      const ids: Record<string, string> = {}, refused: { row: number; why: string }[] = [];
+      rows.forEach((r, i) => {
+        if (kind === "stock_items") { const x = S.addItem(r["ref"]!, r["name"]!, r["unit"] ? { unit: r["unit"] } : {}); if (x.ok) ids[r["ref"]!] = x.id!; else refused.push({ row: i + 1, why: x.why ?? "st_why_sku" }); return; }
+        const wh = r["place"] || o.place; if (!S.warehouses.some((w) => w.code === wh)) S.addWarehouse(wh, wh);
+        const x = S.receive({ sku: r["product_ref"]!, wh, qty: parseAmount(r["quantity"]!, 0)! * 1000, unitCost: parseAmount(r["unit_cost"]!, o.decimals)!, ref: "opening", day: o.day }); if (x.ok) ids[`${r["product_ref"]!}@${wh}`] = `${r["product_ref"]!}@${wh}`; else refused.push({ row: i + 1, why: x.why ?? "st_why_qty" });
+      });
+      return { ids, refused };
+    },
+    totals(kind, list): GvTotals {
+      if (kind === "stock_items") return { count: list.filter((x) => S.item(x)).length, sums: {} };
+      const on = S.stockList().filter((x) => list.includes(`${x.sku}@${x.wh}`)); return { count: on.length, sums: { quantity: on.reduce((s, x) => s + x.onHand, 0) / 1000 } };
     },
   };
 }

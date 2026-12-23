@@ -6,13 +6,13 @@ import { GOLIVE } from "./golive.generated.js";
 import { fieldValueOk } from "./crm.js";
 import { ChainLog, chPrint } from "./chainlog.js";
 
-const SH = GOLIVE.shape;
+const SH_REG = GOLIVE.shape;
 export type ShPack = keyof typeof GOLIVE.industry;
 export interface ShRes { ok: boolean; why?: string; id?: string }
-export interface ShField { id: string; /** The words a person typed, or a pack's word (shown in the reader's language). */ label: string; word?: string; type: (typeof SH.types)[number]; options?: string[]; required: boolean; retired: boolean; pack?: string; /** For a link: the kind of record it points at. */ to?: string }
+export interface ShField { id: string; /** The words a person typed, or a pack's word (shown in the reader's language). */ label: string; word?: string; type: (typeof SH_REG.types)[number]; options?: string[]; required: boolean; retired: boolean; pack?: string; /** For a link: the kind of record it points at. */ to?: string }
 export interface ShObject { id: string; label: string; retired: boolean }
 export interface ShSet { fields: Record<string, ShField[]>; objects: ShObject[]; stages: Record<string, number>; cases: string[]; pages: string[]; packs: string[] }
-export interface ShVersion { n: number; set: ShSet; print: string; state: (typeof SH.states)[number]; by: string; tried: { at: number; ok: boolean; problems: ShProblem[] } | null; approvedBy: string | null; movedAt: number | null; why: string }
+export interface ShVersion { n: number; set: ShSet; print: string; state: (typeof SH_REG.states)[number]; by: string; tried: { at: number; ok: boolean; problems: ShProblem[] } | null; approvedBy: string | null; movedAt: number | null; why: string }
 export interface ShProblem { rec: string; id: string; field: string; why: "required" | "value" }
 export interface ShDiff { what: "field" | "object" | "stage" | "case" | "page"; where: string; id: string; change: "added" | "changed" | "retired" }
 /** The real records a new required field is tried against: only their ids. */
@@ -25,6 +25,8 @@ export const shKey = (label: string): string => label.trim().toLowerCase().norma
 
 export class LiveShape {
   versions: ShVersion[] = []; test: ShSet = shEmpty(); log = new ChainLog(); private lastBy = "";
+  /** Told whenever the real settings change, so the services take the stages, case kinds and fields over. */
+  onLive: (set: ShSet) => void = () => {};
   values: Record<string, Record<string, Record<string, string>>> = {}; private own: Record<string, number> = {};
   constructor(public people: readonly { id: string; role: string }[], public now: () => number, public records: ShRecords) {}
   private may = (id: string, w: "prepare" | "approve"): boolean => (GOLIVE.roles[w] as readonly string[]).includes(this.people.find((p) => p.id === id)?.role ?? "");
@@ -32,7 +34,7 @@ export class LiveShape {
   get liveVersion(): ShVersion | undefined { return this.versions.find((v) => v.state === "live"); }
   get live(): ShSet { return this.liveVersion?.set ?? shEmpty(); }
   ids(rec: string): string[] { return this.live.objects.some((o) => o.id === rec) ? Object.keys(this.values[rec] ?? {}) : this.records(rec); }
-  private takes = (set: ShSet, rec: string): boolean => (SH.records as readonly string[]).includes(rec) || set.objects.some((o) => o.id === rec && !o.retired);
+  private takes = (set: ShSet, rec: string): boolean => (SH_REG.records as readonly string[]).includes(rec) || set.objects.some((o) => o.id === rec && !o.retired);
   private filled = (rec: string, field: string): boolean => Object.values(this.values[rec] ?? {}).some((v) => (v[field] ?? "") !== "");
 
   // ---- the test copy ----------------------------------------------------------------------------------------------------------------
@@ -45,13 +47,13 @@ export class LiveShape {
     if (!this.takes(this.test, rec)) return shNo("gv_why_kind");
     const id = shKey(f.label), list = this.test.fields[rec] ??= [], had = list.find((x) => x.id === id);
     if (!id) return shNo("gv_why_name");
-    if (!(SH.types as readonly string[]).includes(f.type)) return shNo("gv_why_details");
+    if (!(SH_REG.types as readonly string[]).includes(f.type)) return shNo("gv_why_details");
     const options = (f.options ?? []).map((o) => o.trim()).filter(Boolean);
-    if (f.type === "choice" && (options.length < 2 || options.length > SH.limits.options || new Set(options).size !== options.length)) return shNo("gv_why_options");
+    if (f.type === "choice" && (options.length < 2 || options.length > SH_REG.limits.options || new Set(options).size !== options.length)) return shNo("gv_why_options");
     if (f.type === "link" && (!f.to || !this.takes(this.test, f.to))) return shNo("gv_why_link");
     if (had && !had.retired) return shNo("gv_why_twice");
     if (had && had.type !== f.type && this.filled(rec, id)) return shNo("gv_why_holds");
-    if (list.filter((x) => !x.retired).length >= SH.limits.fields) return shNo("gv_why_many");
+    if (list.filter((x) => !x.retired).length >= SH_REG.limits.fields) return shNo("gv_why_many");
     const x: ShField = { id, label: f.label.trim(), type: f.type as ShField["type"], ...(f.type === "choice" ? { options } : {}), ...(f.type === "link" ? { to: f.to } : {}), required: !!f.required, retired: false };
     if (had) Object.assign(had, x); else list.push(x);
     return this.changed("field", `${rec}:${id}`, by);
@@ -66,8 +68,8 @@ export class LiveShape {
   addObject(label: string, by: string): ShRes {
     if (!this.may(by, "prepare")) return shNo("gv_why_role");
     const id = shKey(label); if (!id) return shNo("gv_why_name");
-    if ((SH.records as readonly string[]).includes(id) || this.test.objects.some((o) => o.id === id)) return shNo("gv_why_twice");
-    if (this.test.objects.length >= SH.limits.objects) return shNo("gv_why_many");
+    if ((SH_REG.records as readonly string[]).includes(id) || this.test.objects.some((o) => o.id === id)) return shNo("gv_why_twice");
+    if (this.test.objects.length >= SH_REG.limits.objects) return shNo("gv_why_many");
     this.test.objects.push({ id, label: label.trim(), retired: false }); return this.changed("object", id, by);
   }
   /** An industry pack joins the test copy like any other change; what the organisation already made is never overwritten. */
@@ -127,14 +129,14 @@ export class LiveShape {
     if (!this.may(by, "prepare")) return shNo("gv_why_role");
     if (chPrint(v.set) !== v.print) return shNo("gv_why_changed");
     const problems = this.tryOn(v.set); if (problems.length) { v.tried = { at: this.now(), ok: false, problems }; v.state = "draft"; v.approvedBy = null; return shNo("gv_why_tried"); }
-    const was = this.liveVersion; if (was) was.state = "replaced"; v.state = "live"; v.movedAt = this.now(); this.note("moved", String(n), by); return shYes();
+    const was = this.liveVersion; if (was) was.state = "replaced"; v.state = "live"; v.movedAt = this.now(); this.onLive(v.set); this.note("moved", String(n), by); return shYes();
   }
   /** Puts an earlier version back, with a reason: nothing any field holds is lost. */
   putBack(n: number, why: string, by: string): ShRes {
     const v = this.versions.find((x) => x.n === n); if (!v?.movedAt || v.state === "live") return shNo("gv_why_state");
     if (!this.may(by, "approve")) return shNo("gv_why_role");
     if (!why.trim()) return shNo("gv_why_reason");
-    const was = this.liveVersion; if (was) was.state = "replaced"; v.state = "live"; v.movedAt = this.now(); this.test = shClone(v.set); this.note("put_back", `${n}:${why.trim()}`, by); return shYes();
+    const was = this.liveVersion; if (was) was.state = "replaced"; v.state = "live"; v.movedAt = this.now(); this.test = shClone(v.set); this.onLive(v.set); this.note("put_back", `${n}:${why.trim()}`, by); return shYes();
   }
 
   // ---- what the fields hold --------------------------------------------------------------------------------------------------------------

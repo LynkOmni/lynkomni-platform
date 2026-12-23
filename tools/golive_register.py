@@ -32,8 +32,8 @@ def problems(r):
     for k, s in m["kinds"].items():
         if not set(s["required"]) <= set(s["columns"]) or not set(s.get("types", {})) <= set(s["columns"]) or not set(s.get("known", {})) <= set(s["columns"]):
             out.append(f"{k}: required, typed and known columns are its columns")
-    if not set(m["subledgers"]) <= set(m["doors"]["acc"]):
-        out.append("a list that must agree with an account is LynkAcc's")
+    if not set(m["subledgers"]) <= set(listed):
+        out.append("a list that must agree with an account is a kind that moves in")
     if not set(r["roles"]["approve"]) <= set(r["roles"]["prepare"]):
         out.append("whoever approves may also prepare")
     if not set(r["country"]["areas"].values()) <= set(r["roles"]["review_country"]):

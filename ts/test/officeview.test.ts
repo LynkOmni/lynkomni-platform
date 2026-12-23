@@ -1,4 +1,5 @@
 import { CU_PAGES } from "../src/communityview.js";
+import { GV_PAGES } from "../src/goliveview.js";
 import { EI_PAGES } from "../src/einvview.js";
 import { DR_PAGES } from "../src/dealroomview.js";
 import { test } from "node:test";
@@ -50,7 +51,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EI_PAGES as readonly string[]).includes(p.id) && !(CU_PAGES as readonly string[]).includes(p.id) && !(DR_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EI_PAGES as readonly string[]).includes(p.id) && !(CU_PAGES as readonly string[]).includes(p.id) && !(GV_PAGES as readonly string[]).includes(p.id) && !(DR_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("the service desk starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
@@ -708,6 +709,19 @@ test("The group sample also works where the books' currency has no sample rate: 
   v.draw("lynkacc", "gc_structure"); v.act("of:gc:sample"); assert.deepEqual([...new Set(v.gc.X.companies.map((c) => c.ccy))], ["XAF"]); v.gc.finishSample();
   assert.deepEqual([v.gc.X.runs[0]!.findings, v.gc.X.runs[0]!.columns.map((c) => c.translation)], [[], [0, 0, 0]]);
 });
+test("Go live: the sample branch is rehearsed, approved by someone else, moved and compared; every page draws in words", () => {
+  const v = view(), draw = (pg: string): string => { const h = v.draw(pg.startsWith("crm_") ? "lynkcrm" : "lynkacc", pg); assert.ok(!/MISSING:|undefined|NaN/.test(h), `${pg} ${h.match(/MISSING:\w+|.{60}undefined|.{60}NaN/)?.[0]}`); return h; };
+  for (const p of GV_PAGES) draw(p);                                                      // a business's own empty pages first
+  v.act("of:gv:sample"); for (const p of GV_PAGES) draw(p);
+  const S = v.gv.S, plan = () => S.go.plan(S.plan)!; assert.equal(plan().state, "rehearsed", JSON.stringify(plan().rehearsals));
+  v.act("of:gv:approve"); assert.equal(plan().state, "rehearsed");                        // the person who prepared it cannot approve
+  v.input("of:gv:who", "u-jean"); v.act("of:gv:approve"); assert.equal(plan().state, "approved"); v.input("of:gv:who", "u-amina"); v.act("of:gv:move"); assert.equal(plan().state, "cut_over");
+  assert.equal(S.sv.books.balance("1100"), S.sv.books.openItems("customers").items.reduce((s, i) => s + i.open, 0)); assert.equal(v.acc.books.entries.length, 0);   // the business's own books untouched
+  v.act("of:gv:sample"); v.gv.finishSample(); for (const p of GV_PAGES) draw(p);
+  assert.equal(v.gv.S.rs.drills[0]!.ok, true); assert.equal(v.gv.S.apps.notices[0]!.state, "sent"); assert.ok(v.gv.S.shape.live.packs.includes("manufacturing"));
+  const raw = new TextEncoder().encode("Ref,Name\nC9,Hill Farms\n"); v.act("of:gv:sample"); v.gv.page = "go_plan"; assert.equal(v.gv.fileIn("of:gv:file", raw, "customers.csv"), true); v.input("of:gv:r:kind", "customers"); draw("go_plan"); v.input("of:gv:f:s:customers:count", "1"); v.act("of:gv:addfile");
+  assert.deepEqual([v.gv.S.go.plan(v.gv.S.plan)!.files.find((f) => f.kind === "customers")!.rows, v.gv.S.go.plan(v.gv.S.plan)!.state], [[["C9", "Hill Farms"]], "draft"]); draw("go_plan"); v.act("of:gv:own"); assert.equal(v.gv.S.go.plans.length, 0);
+});
 test("Community: the sample shows a waiting answer and a report; a moderator shows, settles, and a best answer becomes an article", () => {
   const v = view(), clean = (): string => { const h = v.draw("lynkcrm", "crm_community"); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; };
   assert.ok(clean().includes(EN["cu_empty"]!)); v.act("of:cu:space"); assert.equal(v.cu.note!.text, EN["fa_why_role"]); v.input("of:cu:who", "u-owner"); v.act("of:cu:space"); assert.equal(v.cu.note!.text, EN["cu_why_space"]);
@@ -778,4 +792,11 @@ test("Bills received are drafts until a person confirms; an e-invoice's figures 
   v.input("of:bn:f:total", "2750.00"); v.act("of:bn:agree:total"); v.act("of:bn:confirm"); assert.equal(v.bn.note!.text, EN["bi_ok_confirmed"]); assert.equal(v.acc.books.bills.length, bills + 2);
   const u = X.waiting()[0]!; v.act(`of:bn:open:${u.id}`); v.act("of:bn:confirm"); assert.equal(v.bn.note!.text, EN["bi_why_supplier"]); v.input("of:bn:f:reason", "not_ours"); v.act("of:bn:refuse"); assert.equal(X.waiting().length, 0);
   assert.equal(v.bn.fileIn("of:bn:photo", new TextEncoder().encode("a,b")), true); assert.equal(v.bn.note!.text, EN["bi_why_type"]); clean();
+});
+test("Go live: a pack moved to the business's own settings changes its pipeline, its case kinds and what a company's page shows", () => {
+  const v = view(), S = v.gv.S, acc = S.sv.crm.addAccount({ name: "Hill Farms", country: "KE" }, "u-owner").id!;
+  v.input("of:gv:who", "u-amina"); v.act("of:gv:pack:agriculture"); v.input("of:gv:f:shWhy", "Farm branch"); v.act("of:gv:send"); v.input("of:gv:who", "u-jean"); v.act("of:gv:shok:1"); v.act("of:gv:shmove:1");
+  assert.deepEqual([v.pipe.deals.pipelines[0]!.chances["qualified"], v.pipe.deals.pipelines[0]!.chances["proposal"]], [3500, 6000]); assert.ok(v.sd.X.categories.some((c) => c.id === "late_delivery"));
+  v.input("of:gv:r:vField", "accounts:farm_size"); v.input("of:gv:f:vId", acc); v.input("of:gv:f:vVal", "120"); v.act("of:gv:value"); v.crm.open = acc;
+  const h = v.draw("lynkcrm", "crm_orgs"); assert.ok(h.includes(EN["gvf_farm_size"]!) && h.includes("<td>120</td>"));
 });

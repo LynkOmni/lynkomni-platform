@@ -8,13 +8,13 @@ import { GOLIVE } from "./golive.generated.js";
 import { ENTERPRISE } from "./enterprise.generated.js";
 import { ChainLog } from "./chainlog.js";
 
-const TR = GOLIVE.access, TR_SUP = GOLIVE.support, TR_DAY = 1440;
+const TR_ACC = GOLIVE.access, TR_SUP = GOLIVE.support, TR_DAY = 1440;
 const TR_BASE = ENTERPRISE.roles.base as unknown as Record<string, Record<string, readonly string[]>>;
 export interface TrRes { ok: boolean; why?: string; id?: string }
 export interface TrPerson { id: string; name: string; entity: string; country: string; active: boolean; factors: string[]; gone: number | null }
 export interface TrGrant { id: string; who: string; role: string; from: number; until: number; by: string; ended: number | null; reviewed: number }
 /** Only ever takes rights away: the right is given only when every rule for it says yes. */
-export interface TrRule { id: string; area: string; perm: string; attribute: (typeof TR.attributes)[number]; allow: string[]; most: number | null; by: string }
+export interface TrRule { id: string; area: string; perm: string; attribute: (typeof TR_ACC.attributes)[number]; allow: string[]; most: number | null; by: string }
 export interface TrAsk { entity?: string; country?: string; amount?: number; network?: string }
 export interface TrReview { id: string; opened: number; due: number; by: string; items: { grant: string; answer: "keep" | "remove" | null; by: string | null }[]; closed: number | null }
 export interface TrSupport { id: string; who: string; reason: string; note: string; areas: string[]; minutes: number; state: (typeof TR_SUP.states)[number]; asked: number; approvedBy: string | null; opened: number | null; ends: number | null; views: { at: number; area: string; record: string }[] }
@@ -25,7 +25,7 @@ const trIs = (l: readonly unknown[], x: string): boolean => l.includes(x);
 
 export class LiveTrust {
   people: TrPerson[] = []; grants: TrGrant[] = []; rules: TrRule[] = []; reviews: TrReview[] = []; support: TrSupport[] = []; log = new ChainLog();
-  sso: { state: "off" | (typeof TR.sso)[number]; required: boolean; ref: string | null; keeps: string | null } = { state: "off", required: false, ref: null, keeps: null };
+  sso: { state: "off" | (typeof TR_ACC.sso)[number]; required: boolean; ref: string | null; keeps: string | null } = { state: "off", required: false, ref: null, keeps: null };
   private n = 0; private sessions = new Map<string, number>();
   /** `supporters` are LynkOmni's own support people; they are never people of the organisation. */
   constructor(public now: () => number, owner: { id: string; name: string; entity: string; country: string; factors: string[] }, public supporters: readonly string[] = []) {
@@ -52,11 +52,11 @@ export class LiveTrust {
     if (on && !(this.roles(keeps).includes("owner") && this.person(keeps)!.factors.length)) return trNo("gv_why_keeps");
     this.sso.required = on; this.sso.keeps = on ? keeps : null; this.note(on ? "sso_required" : "sso_optional", keeps, by); return trYes();
   }
-  addFactor(who: string, factor: string): TrRes { const p = this.person(who); if (!p?.active) return trNo("gv_why_person"); if (!trIs(TR.factors, factor)) return trNo("gv_why_factor"); if (!p.factors.includes(factor)) { p.factors.push(factor); this.note("factor", `${who}:${factor}`, who); } return trYes(); }
+  addFactor(who: string, factor: string): TrRes { const p = this.person(who); if (!p?.active) return trNo("gv_why_person"); if (!trIs(TR_ACC.factors, factor)) return trNo("gv_why_factor"); if (!p.factors.includes(factor)) { p.factors.push(factor); this.note("factor", `${who}:${factor}`, who); } return trYes(); }
   signIn(who: string, way: { factor: string; sso: boolean }): TrRes {
     const p = this.person(who), no = (why: string): TrRes => { this.note("sign_in_refused", `${who}:${why}`, who); return trNo(why); };
     if (!p?.active) return no("gv_why_person");
-    if (!trIs(TR.factors, way.factor) || (!way.sso && !p.factors.includes(way.factor))) return no("gv_why_factor");
+    if (!trIs(TR_ACC.factors, way.factor) || (!way.sso && !p.factors.includes(way.factor))) return no("gv_why_factor");
     if (way.sso ? this.sso.state !== "live" : this.sso.required && this.sso.keeps !== who) return no("gv_why_sso");
     if (!this.roles(who).length) return no("gv_why_ended");
     this.sessions.set(who, this.now()); this.note("signed_in", who, who); return trYes();
@@ -83,13 +83,13 @@ export class LiveTrust {
     if (!this.person(who)?.active) return trNo("gv_why_person");
     if (!(role in TR_BASE)) return trNo("gv_why_details");
     if (role === "owner" && !this.roles(by).includes("owner")) return trNo("gv_why_role");
-    if (!Number.isInteger(days) || days < 1 || days > TR.longest_days) return trNo("gv_why_days");
+    if (!Number.isInteger(days) || days < 1 || days > TR_ACC.longest_days) return trNo("gv_why_days");
     for (const g of this.grants) if (g.who === who && g.ended === null) { if (g.role === "owner" && !this.roles(by).includes("owner")) return trNo("gv_why_role"); g.ended = this.now(); }
     const id = this.id("gr"), at = this.now(); this.grants.push({ id, who, role, from: at, until: at + days * TR_DAY, by, ended: null, reviewed: at }); this.note("access_given", `${who}:${role}:${days}`, by); return trYes(id);
   }
   addRule(r: Omit<TrRule, "id" | "by">, by: string): TrRes {
     if (!this.boss(by)) return trNo("gv_why_role");
-    if (!trIs(ENTERPRISE.areas, r.area) || !trIs(ENTERPRISE.permissions as readonly unknown[], r.perm) || !trIs(TR.attributes, r.attribute)) return trNo("gv_why_details");
+    if (!trIs(ENTERPRISE.areas, r.area) || !trIs(ENTERPRISE.permissions as readonly unknown[], r.perm) || !trIs(TR_ACC.attributes, r.attribute)) return trNo("gv_why_details");
     if (r.attribute === "amount" ? !Number.isSafeInteger(r.most) || r.most! < 0 : !r.allow.length) return trNo("gv_why_details");
     const id = this.id("ru"); this.rules.push({ ...r, id, by }); this.note("rule_added", `${id}:${r.area}:${r.perm}:${r.attribute}`, by); return trYes(id);
   }
@@ -114,7 +114,7 @@ export class LiveTrust {
     if (!this.boss(by)) return trNo("gv_why_role");
     if (this.reviews.some((r) => r.closed === null)) return trNo("gv_why_review_open");
     const at = this.now(), id = this.id("rv"), items = this.grants.filter((g) => this.live(g)).map((g) => ({ grant: g.id, answer: null, by: null }));
-    this.reviews.push({ id, opened: at, due: at + TR.review_open_days * TR_DAY, by, items, closed: null }); this.note("review_opened", id, by); return trYes(id);
+    this.reviews.push({ id, opened: at, due: at + TR_ACC.review_open_days * TR_DAY, by, items, closed: null }); this.note("review_opened", id, by); return trYes(id);
   }
   /** Nobody reviews their own access. Removing it ends it at once. */
   answer(review: string, grant: string, keep: boolean, by: string): TrRes {
@@ -137,7 +137,7 @@ export class LiveTrust {
     for (const s of this.support) if (s.state === "open" && at >= s.ends!) { s.state = "ended"; this.note("support_ended", s.id, "clock"); }
   }
   /** Reviewed: every access people have today was given or kept within the review period, and at least one review is finished. */
-  reviewed = (): boolean => this.reviews.some((r) => r.closed !== null && this.now() - r.closed <= TR.review_every_days * TR_DAY) && this.grants.filter((g) => this.live(g)).every((g) => this.now() - g.reviewed <= TR.review_every_days * TR_DAY);
+  reviewed = (): boolean => this.reviews.some((r) => r.closed !== null && this.now() - r.closed <= TR_ACC.review_every_days * TR_DAY) && this.grants.filter((g) => this.live(g)).every((g) => this.now() - g.reviewed <= TR_ACC.review_every_days * TR_DAY);
 
   // ---- LynkOmni's own support ---------------------------------------------------------------------------------------------------------------
   askSupport(o: { reason: string; note: string; areas: string[]; minutes: number }, by: string): TrRes {
@@ -157,7 +157,7 @@ export class LiveTrust {
   openSupport(id: string, factor: string, by: string): TrRes {
     const s = this.support.find((x) => x.id === id); if (!s || s.state !== "approved") return trNo("gv_why_state");
     if (s.who !== by) return trNo("gv_why_role");
-    if (!trIs(TR.factors, factor)) return trNo("gv_why_factor");
+    if (!trIs(TR_ACC.factors, factor)) return trNo("gv_why_factor");
     s.state = "open"; s.opened = this.now(); s.ends = s.opened + s.minutes; this.note("support_opened", id, by); return trYes();
   }
   /** Support looks at one record: only while open, only in the areas approved; each look is written down for the organisation. */

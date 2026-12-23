@@ -40,6 +40,10 @@
     "open_bills",
     "opening_balances"
    ],
+   "stock": [
+    "stock_items",
+    "opening_stock"
+   ],
    "crm": [
     "accounts",
     "contacts",
@@ -49,18 +53,6 @@
     "cases",
     "campaigns",
     "consents"
-   ],
-   "stock": [
-    "products",
-    "stock_levels"
-   ],
-   "hr": [
-    "staff",
-    "leave_balances"
-   ],
-   "project": [
-    "projects",
-    "tasks"
    ]
   },
   "kinds": {
@@ -224,6 +216,40 @@
     "known": {
      "contact_ref": "contacts"
     }
+   },
+   "stock_items": {
+    "columns": [
+     "ref",
+     "name",
+     "unit"
+    ],
+    "required": [
+     "ref",
+     "name"
+    ],
+    "ref": "ref",
+    "types": {}
+   },
+   "opening_stock": {
+    "columns": [
+     "product_ref",
+     "place",
+     "quantity",
+     "unit_cost"
+    ],
+    "required": [
+     "product_ref",
+     "quantity",
+     "unit_cost"
+    ],
+    "ref": null,
+    "types": {
+     "quantity": "whole",
+     "unit_cost": "amount"
+    },
+    "known": {
+     "product_ref": "stock_items"
+    }
    }
   },
   "sums": {
@@ -240,33 +266,21 @@
    "deals": [
     "amount"
    ],
-   "products": [
-    "price"
-   ],
-   "stock_levels": [
-    "quantity"
-   ],
-   "staff": [
-    "salary"
-   ],
-   "leave_balances": [
-    "half_days"
-   ],
-   "projects": [
-    "budget"
-   ],
    "campaigns": [
     "sent_to"
+   ],
+   "opening_stock": [
+    "quantity"
    ]
   },
   "whole": [
    "quantity",
-   "half_days",
    "sent_to"
   ],
   "subledgers": {
    "open_invoices": "1100",
-   "open_bills": "2000"
+   "open_bills": "2000",
+   "opening_stock": "1200"
   },
   "once": [
    "chart",
@@ -279,10 +293,7 @@
    "activities",
    "cases",
    "campaigns",
-   "products",
-   "staff",
-   "projects",
-   "tasks"
+   "stock_items"
   ],
   "parallel": {
    "measures": [
@@ -547,8 +558,7 @@
     ]
    },
    "pages": [
-    "pj_plan",
-    "pj_money",
+    "acc_projects",
     "fa_cip",
     "acc_revenue"
    ],
@@ -581,9 +591,9 @@
     ]
    },
    "pages": [
-    "pj_resources",
-    "pj_billing",
-    "crm_renewals"
+    "acc_projects",
+    "crm_renewals",
+    "acc_rev_schedule"
    ],
    "cases": [
     "billing_question",

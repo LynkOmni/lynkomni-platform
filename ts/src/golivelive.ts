@@ -100,10 +100,11 @@ export class LiveGoLive {
       const m = gvMapped(f), r = moveInCheck(GV_REG, f.kind, m.header, m.rows, p.decimals, "iso", known, accounts), got = gvAdd(f.kind, m, p.decimals), errors = [...r.errors];
       // a list of open items must add up to its own account in the opening balances
       const acct = (GVM.subledgers as Record<string, string>)[f.kind];
-      if (acct) {
+      if (acct && p.files.some((x) => x.kind === "opening_balances")) {
         const a = col("opening_balances", "account"), d = col("opening_balances", "debit"), c = col("opening_balances", "credit");
         const bal = a.reduce((s, x, i) => s + (x === acct ? (parseAmount(d[i] || "0", p.decimals) ?? 0) - (parseAmount(c[i] || "0", p.decimals) ?? 0) : 0), 0);
-        if (Math.abs(bal) !== (got.sums["amount"] ?? 0)) errors.push({ row: 0, column: "amount", issue: "not_the_account" });
+        const cols = (["quantity", "unit_cost"] as const).map((x) => col(f.kind, x)), list = f.kind === "opening_stock" ? cols[0]!.reduce((s, q, i) => s + (parseAmount(q, 0) ?? 0) * (parseAmount(cols[1]![i]!, p.decimals) ?? 0), 0) : got.sums["amount"] ?? 0;
+        if (Math.abs(bal) !== list) errors.push({ row: 0, column: "amount", issue: "not_the_account" });
       }
       return { kind: f.kind, errors, got, want: f.control, agrees: gvSame(got, f.control, gvSumCols(f.kind)) };
     });
