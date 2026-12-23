@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-x2utqW5AoCfAo9PgcHBYPfzGomCyx5sQ2Lx1EN8wxJQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4iCIllvtB6nxSI7mj80ajVwbDcGgp1oYFW4r2+9jIu8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Air Cockpit on LynkTab</title>
 <meta name="description" content="Interactive emulator of the pilot's tablet with LynkMotion Air: sign in with your own PIN, see what stands against leaving, press each step of the flight as it happens, give a new time with a reason, confirm the flight log, report faults and see your own hours. It is advisory: it does not replace the instruments, charts or air traffic control.">
@@ -1340,6 +1340,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .tscreen .tick { display: flex; align-items: center; gap: 8px; min-block-size: var(--touch-target); } .tscreen .tick input { inline-size: 22px; block-size: 22px; flex: none; }
 .tscreen .pair { grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); } .tscreen .pair > * { min-inline-size: 0; }
 .tscreen .flow { columns: 2 250px; column-gap: 10px; } .tscreen .flow > * { break-inside: avoid; margin-block-end: 10px; }   /* balanced columns: no large empty space beside a short card */
+.tscreen:dir(rtl) input::placeholder { font-style: normal; }   /* right-to-left scripts are not slanted: a slant cut the first letter */
 /* script cover */
 :is([lang|="ar"], [lang|="fa"], [lang|="ur"], [lang|="ps"], [lang|="ckb"], [lang|="sd"], [lang|="ug"], [lang|="hi"], [lang|="bn"], [lang|="ta"], [lang|="th"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num) { letter-spacing: 0 !important; text-transform: none !important; }
 :is([lang|="zh-Hans"], [lang|="zh-Hant"], [lang|="ja"], [lang|="ko"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num) { letter-spacing: 0 !important; text-spacing-trim: space-all; }
@@ -10743,7 +10744,7 @@ function flightView() {
         return `${head}${logCard()}`;
     const blocks = f.state === "planned" ? E.before(FL) : [];
     const checks = f.state === "planned" ? card("bT", t("cpt_before"), `${blocks.map((b) => noticeHtml(t, { level: "warning", text: blockWord(b) })).join("") || `<p>${esc(t("cpt_b_none"))}</p>`}${blocks.length && !blocks.includes("grounding_defect") && !boss() ? `<p>${esc(t("cpt_ask"))}</p>` : ""}`) : "";
-    const facts = f.state === "landed" ? "" : card("tT", state, `${late ? noticeHtml(t, { level: "warning", text: t("cpt_late"), how: t("cpt_late_how") }) : ""}${a && !late ? `<p>${esc(t("cpt_eta", { time: clock(a.at) }))}</p>${a.source === "own_flights" ? `<p class="sub">${esc(t("cpt_eta_from", { n: num(a.flights) }))}</p>` : ""}` : ""}<p>${esc(t("cpt_land_by", { time: clock(f.deadline) }))}</p><p>${esc(t("cpt_fuel", { time: clock(out) }))}</p><p>${esc(t("cpt_souls", { n: num(f.souls) }))}</p>`);
+    const facts = f.state === "landed" ? "" : card("tT", state, `${late ? noticeHtml(t, { level: "warning", text: t("cpt_late"), how: t("cpt_late_how") }) : ""}${a && a.at > then() && !late ? `<p>${esc(t("cpt_eta", { time: clock(a.at) }))}</p>${a.source === "own_flights" ? `<p class="sub">${esc(t("cpt_eta_from", { n: num(a.flights) }))}</p>` : ""}` : ""}<p>${esc(t("cpt_land_by", { time: clock(f.deadline) }))}</p><p>${esc(t("cpt_fuel", { time: clock(out) }))}</p><p>${esc(t("cpt_souls", { n: num(f.souls) }))}</p>`);
     const more = f.state === "airborne" && flies() ? card("mT", t("cpt_more"), `${err("minutes", t("cpt_whole"))}<div class="pair">${field("minutes", t("cpt_minutes"), F.minutes, "30", NUMBERS)}${field("why", t("cpt_reason"), F.why, t("cpt_why_hint"))}</div>${err("why", t("cpt_why_hint"))}<div class="acts"><button class="secondary" data-act="extend">${esc(t("cpt_more"))}</button></div>`) : "";
     return `${head}${late ? facts : ""}<div class="flow">${stepsCard()}${checks}${late ? "" : facts}${more}</div>`;
 }

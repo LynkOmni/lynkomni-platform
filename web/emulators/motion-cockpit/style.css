@@ -42,3 +42,4 @@
 .tscreen .tick { display: flex; align-items: center; gap: 8px; min-block-size: var(--touch-target); } .tscreen .tick input { inline-size: 22px; block-size: 22px; flex: none; }
 .tscreen .pair { grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); } .tscreen .pair > * { min-inline-size: 0; }
 .tscreen .flow { columns: 2 250px; column-gap: 10px; } .tscreen .flow > * { break-inside: avoid; margin-block-end: 10px; }   /* balanced columns: no large empty space beside a short card */
+.tscreen:dir(rtl) input::placeholder { font-style: normal; }   /* right-to-left scripts are not slanted: a slant cut the first letter */
