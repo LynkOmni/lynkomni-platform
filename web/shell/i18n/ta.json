@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "c7b3717e99ffe1cfc1f888cf2d95c38d45758b7f27c41ff058a741a12172a197",
+ "source_sha256": "869188cfbe695042857daf7fd12af87061cd6777bc9a6bfb86b9de646e3618d6",
  "texts": {
   "account_menu": "கணக்கு",
   "action_add": "முதலாவதைச் சேர்க்கவும்",
@@ -1467,6 +1467,9 @@
   "ppl_qu_j_hidden": "{n} டிக்கெட்டுகள் சிறிய குழுக்களில் உள்ளன, தனியாகக் காட்டப்படுவதில்லை.",
   "ppl_qa_star_hint": "மாதிரிக் கேள்வியைச் சொல்ல * அழுத்தவும்.",
   "emk_em_motion_driver_phone": "ஓட்டுநர் செயலி",
+  "emk_em_motion_dispatch_desk": "அனுப்புகை மேசை",
+  "emk_em_sentry_control_room": "கட்டுப்பாட்டு அறை",
+  "emk_em_motion_tracker_phone": "கண்காணிப்பு செயலி",
   "emk_em_motion_map": "வரைபடச் செயலி"
  }
 }

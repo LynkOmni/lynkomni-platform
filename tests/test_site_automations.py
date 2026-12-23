@@ -82,8 +82,38 @@ class SalesQuestions(unittest.TestCase):
         a = sa.answer("What is the weather?")
         self.assertEqual((a["kind"], a["next"]), ("not_sure", ["/faq", "/contact"]))
 
+    def test_a_name_that_begins_another_is_not_mistaken_for_it(self):
+        self.assertEqual(sa.answer("LynkAcademy for our school")["family"], "lynkacademy")           # LynkAcc is inside LynkAcademy
+
+    def test_the_shared_cases_are_current(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("sav", os.path.join(ROOT, "tools", "sales_ask_vectors.py")); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        self.assertEqual(json.loads(json.dumps(m.cases(), sort_keys=True)), load("contract", "vectors", "sales-ask.v1.json"), "run python3 tools/sales_ask_vectors.py")
+
     def test_the_engines_are_never_offered_as_products(self):
-        for name in ("LynkMPay", "LynkCheckout", "LynkRecover"): self.assertEqual(sa.answer(f"How much is {name}?")["kind"], "not_sure")
+        for name in ("LynkMPay", "LynkCart", "LynkRecover"): self.assertEqual(sa.answer(f"How much is {name}?")["kind"], "not_sure")
+
+
+class ApiPriceList(unittest.TestCase):
+    def test_every_api_price_and_included_amount_has_its_row_on_the_pricing_page(self):
+        import re
+        src = open(os.path.join(ROOT, "ts", "src", "site.ts"), encoding="utf-8").read()
+        rows = re.findall(r'\["([a-z0-9_]+_cents)", "(ws_ap_[a-z0-9]+)", "[a-z]+", "([a-z_]*)"\]', src)
+        self.assertEqual(sorted(r[0] for r in rows), sorted(billing.API_PRICES), "a price in billing API_PRICES needs its row in ts/src/site.ts API_ROWS")
+        self.assertEqual(sorted(r[2] for r in rows if r[2]), sorted(billing.API_FREE_MONTHLY))
+        words = load("web", "emulators", "website", "strings.en.json")
+        for _, label, _ in rows: self.assertIn(label, words)
+        self.assertNotRegex(src[src.index("function apiPricesHtml"):src.index("/** The plan finder on the Pricing page")], r"\$\d")   # no price typed in the page
+
+    def test_the_page_data_carries_billing_exactly(self):
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, "web", "emulators"))
+        import build_data
+        api = build_data.site()["site"]["api"]
+        self.assertEqual(api["prices"], billing.API_PRICES); self.assertEqual(api["free"], billing.API_FREE_MONTHLY)
+        self.assertEqual(api["discount_bps"], billing.API_BUSINESS_DISCOUNT_BPS)
+        self.assertIn(api["discount_tier"], billing.FAMILIES[api["family"]][2])
+        self.assertTrue(all(type(v) is int for v in api["prices"].values()))
 
 
 class OnLynkFlow(unittest.TestCase):

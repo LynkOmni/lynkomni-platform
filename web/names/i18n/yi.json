@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
+ "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
  "texts": {
   "nm_academy": "קורסן און טריינינג",
   "nm_acc": "בוכהאַלטונג",
@@ -20,6 +20,7 @@
   "nm_cctv": "זיכערהייט־קאַמערעס",
   "nm_cdisplay": "קליינער עקראַן איבער דעם קאָונטער",
   "nm_chat": "געשעפֿט־שמועס",
+  "nm_check": "באַשטעטיקונג",
   "nm_checkout": "צאָל־לינקס און QR",
   "nm_compare_title": "וועלכן דאַרף איך?",
   "nm_crest": "קרעדיט קאַרטל",

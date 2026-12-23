@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
+ "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
  "texts": {
   "nm_academy": "หลักสูตรและการฝึกอบรม",
   "nm_acc": "บัญชี",
@@ -20,6 +20,7 @@
   "nm_cctv": "กล้องวงจรปิด",
   "nm_cdisplay": "จอเล็กเหนือเคาน์เตอร์",
   "nm_chat": "แชทธุรกิจ",
+  "nm_check": "การตรวจสอบ",
   "nm_checkout": "ลิงก์และ QR รับเงิน",
   "nm_compare_title": "ฉันต้องใช้อันไหน",
   "nm_crest": "บัตรเครดิต",

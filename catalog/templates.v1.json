@@ -483,10 +483,17 @@
   "queue-page": "page",
   "survey-page": "page",
   "status-page": "page",
+  "help-center": "page",
   "browser-frame": "page",
   "website": "page",
   "motion-driver-phone": "device",
-  "motion-map": "device"
+  "motion-map": "device",
+  "motion-tracker-phone": "device",
+  "sentry-control-room": "device",
+  "motion-dispatch-desk": "device",
+  "pay-page": "page",
+  "support-page": "page",
+  "safety-page": "page"
  },
  "frames": {
   "app": "header, two-level side bar on a computer, rail on a tablet, bottom bar on a phone, helper panel, footer of the app",

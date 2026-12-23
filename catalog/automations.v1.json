@@ -973,7 +973,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportauto.ts firstLine"
   },
   {
    "id": "case-triage",
@@ -989,7 +990,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportauto.ts triage"
   },
   {
    "id": "agent-suggested-replies",
@@ -1005,7 +1007,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportauto.ts suggest"
   },
   {
    "id": "case-number-reply",
@@ -1022,7 +1025,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "ts/src/supportauto.ts mail"
   },
   {
    "id": "incident-link",
@@ -1038,7 +1042,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportauto.ts incident"
   },
   {
    "id": "sla-timer",
@@ -1054,7 +1059,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportauto.ts timer"
   },
   {
    "id": "help-gap-finder",
@@ -1070,7 +1076,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportauto.ts gaps"
   },
   {
    "id": "satisfaction-survey",
@@ -1087,7 +1094,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "opt_in"
+   "consent": "opt_in",
+   "implemented_by": "ts/src/supportauto.ts rateAsk"
   },
   {
    "id": "order-updates",
@@ -1901,7 +1909,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "ts/src/supportauto.ts promise"
   },
   {
    "id": "driver-update-reminder",
@@ -2802,7 +2811,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 6 (NEW UPDATE 4, blueprint 63.4) on LynkFlow",
+   "implemented_by": "ts/src/supportauto.ts surveyAsk",
    "consent": "transactional"
   },
   {
@@ -3290,7 +3299,7 @@
    "family": "lynkproperty",
    "min_tier": "free",
    "trigger": "schedule:daily",
-   "action": "A tenant is reminded before rent is due by the way they chose; paying opens LynkCheckout and is never taken automatically",
+   "action": "A tenant is reminded before rent is due by the way they chose; paying opens LynkCart and is never taken automatically",
    "level": "auto",
    "assist": null,
    "touches": [],
@@ -4701,6 +4710,478 @@
    "action": "Send the owner the week's top ideas, rating changes and themes by service, in the Control Center and by email (totals only)",
    "level": "inform",
    "implemented_by": "ts/src/ideaslive.ts LiveIdeas.weeklySummary"
+  },
+  {
+   "id": "check-paper-expiry",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "A paper that expires in 30, 14, 7 and 1 days brings a reminder to its holder and the business; on the day the mark is removed and the business is told",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "consent": "transactional"
+  },
+  {
+   "id": "check-passed-next-step",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "free",
+   "trigger": "event:CheckResultRecorded",
+   "action": "When a check passes, the next step in the asking service starts by itself (a rider gets orders, a seller's offer goes live, a staff member gets access), within what the business set",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false
+  },
+  {
+   "id": "check-failed-how-to-fix",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "free",
+   "trigger": "event:CheckResultRecorded",
+   "action": "When a check does not pass, the person is told where, why and how to fix it, in their language",
+   "level": "inform",
+   "assist": "explain",
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "consent": "transactional"
+  },
+  {
+   "id": "check-please-check-escalate",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "plus",
+   "trigger": "schedule:hourly",
+   "action": "A Please check case that waits past its promised time moves up to the next reviewer; it is never decided by itself",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false
+  },
+  {
+   "id": "check-recheck",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "plus",
+   "trigger": "schedule:daily",
+   "action": "A re-check starts on the business's schedule, when owners change and after a serious report, with the person's agreement each time",
+   "level": "draft",
+   "assist": null,
+   "touches": [
+    "personal_data"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false
+  },
+  {
+   "id": "check-partner-down",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "pro",
+   "trigger": "event:CheckPartnerUnavailable",
+   "action": "When a partner is down, checks queue, the second partner is tried where one is signed, and the status page says so; nothing is lost or sent twice",
+   "level": "auto_undo",
+   "assist": null,
+   "touches": [
+    "partner_routing"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false
+  },
+  {
+   "id": "check-document-changed",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "free",
+   "trigger": "event:CheckCodeReplaced",
+   "action": "When a document is cancelled or replaced, its check page changes at once and shows Replaced or Cancelled with the reason",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false
+  },
+  {
+   "id": "check-ticket-used-twice",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "free",
+   "trigger": "event:CheckCodeUsed",
+   "action": "A second scan of a used-once ticket is refused with where and when it was first used, and the manager is told",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false
+  },
+  {
+   "id": "check-consent-withdrawn",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "free",
+   "trigger": "event:CheckConsentWithdrawn",
+   "action": "When a person withdraws their agreement, sharing stops at once and the data is deleted at the end of its legal period; the asker is told",
+   "level": "inform",
+   "assist": null,
+   "touches": [
+    "consent"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false
+  },
+  {
+   "id": "check-dispute-opened",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "free",
+   "trigger": "event:CheckDisputeOpened",
+   "action": "A dispute starts its timer and goes to a reviewer who did not make the first decision; the person gets the answer with its reason",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "consent": "transactional"
+  },
+  {
+   "id": "check-unusual-pattern",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "free",
+   "trigger": "metric:check_shared_device_or_number",
+   "action": "One device, face or number across many accounts raises Please check for a person to look at; never a ban by itself, never an accusation",
+   "level": "inform",
+   "assist": "watch",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false
+  },
+  {
+   "id": "check-partner-fee",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "plus",
+   "trigger": "event:CheckFeeRecorded",
+   "action": "A partner check's fee is shown and agreed before the check, then drafted into LynkAcc with LynkOmni's share; nothing is drafted for a check the partner does not charge",
+   "level": "draft",
+   "assist": null,
+   "touches": [
+    "books"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false
+  },
+  {
+   "id": "check-plan-limit",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "free",
+   "trigger": "metric:check_plan_use",
+   "action": "The owner is told at 80% and 100% of the plan's check cases and check codes; nothing already started is stopped",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false
+  },
+  {
+   "id": "check-weekly-summary",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "free",
+   "trigger": "schedule:weekly",
+   "action": "A weekly summary to the owner who chose it: checks, passes, flags and papers about to expire, as counts only; never sent with nothing to say",
+   "level": "auto",
+   "assist": "summarize",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "off",
+   "standing_instruction": false
+  },
+  {
+   "id": "check-inactive-close",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "A check nobody acted on is closed after the business's set time, with a notice to the person and the asker first",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false
+  },
+  {
+   "id": "check-registry-change",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "plus",
+   "trigger": "event:CheckRegistryChanged",
+   "action": "A registry change (struck off, new director, lapsed licence) on a watched business tells the business watching and prepares a re-check",
+   "level": "draft",
+   "assist": null,
+   "touches": [
+    "personal_data"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false
+  },
+  {
+   "id": "check-update-once",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "free",
+   "trigger": "event:CheckDetailUpdated",
+   "action": "When a person updates a detail once (new ID, address or name), every business that still has their agreement is offered the update; the person confirms the list first",
+   "level": "draft",
+   "assist": null,
+   "touches": [
+    "personal_data",
+    "consent"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false
+  },
+  {
+   "id": "check-spending-cap",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "plus",
+   "trigger": "metric:check_partner_spend",
+   "action": "When spending on partner checks reaches the business's cap, new paid checks wait for the owner's or a manager's approval",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false
+  },
+  {
+   "id": "check-id-pictures-deleted",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "ID pictures are deleted when their timer ends; only the result stays",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false
+  },
+  {
+   "id": "check-not-me",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "free",
+   "trigger": "user:not_my_check",
+   "action": "I did not start this check: the check stops at once, the asker is told and the case goes to the safety desk",
+   "level": "inform",
+   "assist": null,
+   "touches": [
+    "personal_data"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false
+  },
+  {
+   "id": "check-label-scanned-too-often",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "plus",
+   "trigger": "metric:check_label_scans",
+   "action": "A product label scanned far more often than one item could be raises Please check to the maker; never a verdict",
+   "level": "inform",
+   "assist": "watch",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false
+  },
+  {
+   "id": "check-yearly-round",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "plus",
+   "trigger": "schedule:yearly",
+   "action": "A yearly re-check round (all staff, all riders) is prepared, chased and reported; each person agrees to their own check",
+   "level": "draft",
+   "assist": null,
+   "touches": [
+    "personal_data"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false
+  },
+  {
+   "id": "check-inspection-due",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "plus",
+   "trigger": "schedule:daily",
+   "action": "When an inspection is due the inspector's visit is drafted in LynkBooking and reminded; on the day the item is marked Inspection overdue",
+   "level": "draft",
+   "assist": null,
+   "touches": [
+    "partner_booking"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false
+  },
+  {
+   "id": "check-staff-leaves",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "plus",
+   "trigger": "event:StaffLeft",
+   "action": "When a staff member leaves or changes role, their badge and access proofs stop at once",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false
+  },
+  {
+   "id": "check-access-review",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "plus",
+   "trigger": "schedule:quarterly",
+   "action": "An access review round opens every quarter: each manager confirms who still needs access; no answer pauses the access with a notice, and a person restores it",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false
+  },
+  {
+   "id": "check-helper-past-permission",
+   "area": "LynkCheck",
+   "build_section": 7,
+   "family": "lynkcheck",
+   "min_tier": "free",
+   "trigger": "event:CheckHelperRefused",
+   "action": "When a software helper goes past its permission the action is refused and its owner is told",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false
+  },
+  {
+   "id": "check-report-fake",
+   "area": "LynkCheck",
+   "build_section": 5,
+   "family": "lynkcheck",
+   "min_tier": "free",
+   "trigger": "user:report_fake",
+   "action": "A Report a fake tells the issuer and the safety desk, and the reporter gets an answer",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "consent": "transactional"
+  },
+  {
+   "id": "check-presence-confirmation",
+   "area": "LynkCheck",
+   "build_section": 9,
+   "family": "lynkcheck",
+   "min_tier": "max",
+   "trigger": "schedule:yearly",
+   "action": "A yearly presence confirmation (pensions, benefits) brings reminders, the nearest agent point and a home visit task for those who cannot travel",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "consent": "transactional"
   }
  ],
  "careful": [

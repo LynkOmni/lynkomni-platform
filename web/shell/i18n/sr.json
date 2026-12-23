@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "c7b3717e99ffe1cfc1f888cf2d95c38d45758b7f27c41ff058a741a12172a197",
+ "source_sha256": "869188cfbe695042857daf7fd12af87061cd6777bc9a6bfb86b9de646e3618d6",
  "texts": {
   "account_menu": "Налог",
   "action_add": "Додај први",
@@ -1467,6 +1467,9 @@
   "ppl_qu_j_hidden": "Листића у мањим групама који се не приказују засебно: {n}.",
   "ppl_qa_star_hint": "Притисните * да изговорите пример питања.",
   "emk_em_motion_driver_phone": "Апликација за возаче",
+  "emk_em_motion_dispatch_desk": "Диспечерски пулт",
+  "emk_em_sentry_control_room": "Контролна соба",
+  "emk_em_motion_tracker_phone": "Апликација за праћење",
   "emk_em_motion_map": "Апликација мапе"
  }
 }

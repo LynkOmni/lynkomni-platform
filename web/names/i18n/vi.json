@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
+ "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
  "texts": {
   "nm_academy": "Khóa học & đào tạo",
   "nm_acc": "Kế toán",
@@ -20,6 +20,7 @@
   "nm_cctv": "Camera an ninh",
   "nm_cdisplay": "Màn hình nhỏ trên quầy",
   "nm_chat": "Chat kinh doanh",
+  "nm_check": "Kiểm tra",
   "nm_checkout": "Liên kết và QR thanh toán",
   "nm_compare_title": "Tôi cần cái nào?",
   "nm_crest": "Thẻ tín dụng",

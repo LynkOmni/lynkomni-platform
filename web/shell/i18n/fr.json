@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "c7b3717e99ffe1cfc1f888cf2d95c38d45758b7f27c41ff058a741a12172a197",
+ "source_sha256": "869188cfbe695042857daf7fd12af87061cd6777bc9a6bfb86b9de646e3618d6",
  "texts": {
   "account_menu": "Compte",
   "action_add": "Ajouter le premier",
@@ -1457,7 +1457,7 @@
   "ppl_qa_not_now": "Pas maintenant",
   "ppl_qu_journeys": "Parcours",
   "ppl_qu_journeys_note": "Comment les gens passent d'un service à l'autre. Les groupes de moins de {n} tickets ne sont pas montrés seuls.",
-  "ppl_qu_plan_journeys": "Les parcours entre services et lieux sont dans les offres payantes.",
+  "ppl_qu_plan_journeys": "Les parcours entre services et lieux sont dans les formules payantes.",
   "ppl_qu_what_journeys": "Voyez comment les gens passent d'un service à l'autre et comparez vos lieux côte à côte.",
   "ppl_qu_j_sample_branch": "Un autre lieu",
   "ppl_qu_j_visit": "visite complète d'environ {m} minutes",
@@ -1467,6 +1467,9 @@
   "ppl_qu_j_hidden": "{n} tickets sont dans de plus petits groupes et ne sont pas montrés seuls.",
   "ppl_qa_star_hint": "Appuyez sur * pour dire une question d'exemple.",
   "emk_em_motion_driver_phone": "Appli chauffeur",
+  "emk_em_motion_dispatch_desk": "Poste de répartition",
+  "emk_em_sentry_control_room": "Salle de contrôle",
+  "emk_em_motion_tracker_phone": "Appli traceur",
   "emk_em_motion_map": "Appli carte"
  }
 }

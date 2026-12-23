@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "c7b3717e99ffe1cfc1f888cf2d95c38d45758b7f27c41ff058a741a12172a197",
+ "source_sha256": "869188cfbe695042857daf7fd12af87061cd6777bc9a6bfb86b9de646e3618d6",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Legg til den første",
@@ -1467,6 +1467,9 @@
   "ppl_qu_j_hidden": "{n} billetter er i mindre grupper og vises ikke for seg.",
   "ppl_qa_star_hint": "Trykk * for å si et eksempelspørsmål.",
   "emk_em_motion_driver_phone": "Sjåførapp",
+  "emk_em_motion_dispatch_desk": "Trafikkledelse",
+  "emk_em_sentry_control_room": "Alarmsentral",
+  "emk_em_motion_tracker_phone": "Sporingsapp",
   "emk_em_motion_map": "Kartapp"
  }
 }
