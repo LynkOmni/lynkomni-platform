@@ -4865,6 +4865,1566 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_blg.test.ts; project doc claude/lynkomni-lynkblog-tasks.md"
+  },
+  {
+   "id": "MOT-01",
+   "title": "A delivery fleet's month: trips, services, checks and costs",
+   "does": "Positions become trips, the clock, a service and mileage; A late trip keeps its purpose until it is claimed; An unsafe van stays in until two people have dealt with it; an expired paper needs a reason; Fuel use, Please check and the cost of a kilometre",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Land alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_mot01.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-02",
+   "title": "A dispatcher's day: who takes it, offline marks and the route",
+   "does": "Who could take it, and why the others cannot; An offer nobody answers comes back, and a no is never held against anyone; Marks made offline count at their own time, need proof, and never overwrite a decision; A route in the shortest order, worked by hand; A promise to a customer comes before a shorter way; Load and hours are kept, and what does not fit is listed; Never worse than the order given, for a hundred made-up mornings; A hundred stops are planned while a dispatcher waits",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Land alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_mot02.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-03",
+   "title": "A motorbike taxi with only a phone keeps its private ride apart",
+   "does": "A motorbike taxi with only a phone keeps its private ride apart",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Land alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_mot_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-04",
+   "title": "An electric van counts watt-hours the way others count fuel",
+   "does": "An electric van counts watt-hours the way others count fuel",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Land alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_mot_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-05",
+   "title": "A service by engine time is soon in its last tenth and then due",
+   "does": "A service by engine time is soon in its last tenth and then due",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Land alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_mot_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-06",
+   "title": "A service by days is soon in its last fourteen",
+   "does": "A service by days is soon in its last fourteen",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Land alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_mot_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-07",
+   "title": "Two drivers share a van, and each trip belongs to who had it",
+   "does": "Two drivers share a van, and each trip belongs to who had it",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Land alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_mot_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-08",
+   "title": "A reading taken in the middle of a trip counts only the part driven after it",
+   "does": "A reading taken in the middle of a trip counts only the part driven after it",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Land alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_mot_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-09",
+   "title": "The insurance is reminded about four times, once each, and a renewed paper clears the van",
+   "does": "The insurance is reminded about four times, once each, and a renewed paper clears the van",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Land alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_mot_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-10",
+   "title": "A small fault is kept on the list and stops nobody",
+   "does": "A small fault is kept on the list and stops nobody",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Land alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_mot_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-11",
+   "title": "A part fill waits for the next full one before use is worked out",
+   "does": "A part fill waits for the next full one before use is worked out",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Land alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_mot_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-12",
+   "title": "Costs stay in their own money, and a van that stood still has no cost per kilometre",
+   "does": "Costs stay in their own money, and a van that stood still has no cost per kilometre",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Land alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_mot_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-13",
+   "title": "A van that never moved shows as seven still days",
+   "does": "A van that never moved shows as seven still days",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Land alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_mot_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-14",
+   "title": "A driver who already carries a load is not offered more than fits",
+   "does": "A driver who already carries a load is not offered more than fits",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Land alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_mot_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-15",
+   "title": "A job taken back by the office is not marked by the driver who had it",
+   "does": "A job taken back by the office is not marked by the driver who had it",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Land alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_mot_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-16",
+   "title": "Nobody at the door, tried again and delivered with a photo",
+   "does": "Nobody at the door, tried again and delivered with a photo",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Land alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_mot_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-17",
+   "title": "A round that ends back at the depot counts the way home",
+   "does": "A round that ends back at the depot counts the way home",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Land alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_mot_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-18",
+   "title": "The same round on foot takes a walker's time",
+   "does": "The same round on foot takes a walker's time",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Land alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_mot_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-19",
+   "title": "Waiting for a shop to open is better than driving past it twice",
+   "does": "Waiting for a shop to open is better than driving past it twice",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Land alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_mot_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MOT-20",
+   "title": "What other services read back holds no driver, place or cost",
+   "does": "What other services read back holds no driver, place or cost",
+   "products": [
+    "lynkmotion_land"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Land alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_mot_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEA-01",
+   "title": "A voyage from the check before leaving to the voyage report",
+   "does": "A voyage is checked before it leaves, and a warning needs a reason; The planned line, the arrival time and the off-line alarm; A silent vessel is told ashore from its deadline, each step once; Anchor watch sounds on board, climbs, and never goes quiet while the boat is still outside; Man overboard is never refused, shows the way back, and only who commands ends it; The logbook is sealed and corrected only by a new line; Rest against the organisation's own rule, and certificates; Fuel, the noon report and the voyage report; The weather is over the limits, within them or unknown, never safe; Areas and catches ask for a look, never accuse",
+   "products": [
+    "lynkmotion_sea"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Sea alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sea01.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEA-02",
+   "title": "A canoe with a phone goes fishing with no forecast and no papers",
+   "does": "A canoe with a phone goes fishing with no forecast and no papers",
+   "products": [
+    "lynkmotion_sea"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Sea alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sea_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEA-03",
+   "title": "A voyage over the date line is an ordinary voyage",
+   "does": "A voyage over the date line is an ordinary voyage",
+   "products": [
+    "lynkmotion_sea"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Sea alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sea_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEA-04",
+   "title": "Two ports, and the time alongside is not sailing time",
+   "does": "Two ports, and the time alongside is not sailing time",
+   "products": [
+    "lynkmotion_sea"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Sea alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sea_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEA-05",
+   "title": "More people than the ferry may carry are counted, shown, and need a reason to sail",
+   "does": "More people than the ferry may carry are counted, shown, and need a reason to sail",
+   "products": [
+    "lynkmotion_sea"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Sea alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sea_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEA-06",
+   "title": "A missing certificate is named, and a renewed one is not reminded about",
+   "does": "A missing certificate is named, and a renewed one is not reminded about",
+   "products": [
+    "lynkmotion_sea"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Sea alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sea_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEA-07",
+   "title": "A week of long watches is short of the weekly rest, though every day is in order",
+   "does": "A week of long watches is short of the weekly rest, though every day is in order",
+   "products": [
+    "lynkmotion_sea"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Sea alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sea_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEA-08",
+   "title": "A mooring watch replaces the anchor watch, and a circle must make sense",
+   "does": "A mooring watch replaces the anchor watch, and a circle must make sense",
+   "products": [
+    "lynkmotion_sea"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Sea alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sea_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEA-09",
+   "title": "An unanswered anchor alarm reaches the shore office after five minutes",
+   "does": "An unanswered anchor alarm reaches the shore office after five minutes",
+   "products": [
+    "lynkmotion_sea"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Sea alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sea_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEA-10",
+   "title": "Man overboard with an old position says how old it is",
+   "does": "Man overboard with an old position says how old it is",
+   "products": [
+    "lynkmotion_sea"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Sea alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sea_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEA-11",
+   "title": "A logbook line taken out of the middle shows where the book breaks",
+   "does": "A logbook line taken out of the middle shows where the book breaks",
+   "products": [
+    "lynkmotion_sea"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Sea alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sea_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEA-12",
+   "title": "Fuel needs two readings, and what was taken on counts",
+   "does": "Fuel needs two readings, and what was taken on counts",
+   "products": [
+    "lynkmotion_sea"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Sea alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sea_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEA-13",
+   "title": "The second day's report begins where the first one ended",
+   "does": "The second day's report begins where the first one ended",
+   "products": [
+    "lynkmotion_sea"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Sea alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sea_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEA-14",
+   "title": "Wind over the limit says return to port, and a boat with no limits is never told it is fine",
+   "does": "Wind over the limit says return to port, and a boat with no limits is never told it is fine",
+   "products": [
+    "lynkmotion_sea"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Sea alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sea_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEA-15",
+   "title": "A high-risk area tells entering, staying too long and leaving",
+   "does": "A high-risk area tells entering, staying too long and leaving",
+   "products": [
+    "lynkmotion_sea"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Sea alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sea_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEA-16",
+   "title": "A catch is written as it is, and never on a voyage that is over",
+   "does": "A catch is written as it is, and never on a voyage that is over",
+   "products": [
+    "lynkmotion_sea"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Sea alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sea_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEA-17",
+   "title": "Of two boats at sea, only the one that stopped reporting is flagged",
+   "does": "Of two boats at sea, only the one that stopped reporting is flagged",
+   "products": [
+    "lynkmotion_sea"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Sea alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sea_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEA-18",
+   "title": "A new deadline needs a reason, and being late is told afresh from it",
+   "does": "A new deadline needs a reason, and being late is told afresh from it",
+   "products": [
+    "lynkmotion_sea"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Sea alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sea_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEA-19",
+   "title": "The voyage report counts what happened on the way",
+   "does": "The voyage report counts what happened on the way",
+   "products": [
+    "lynkmotion_sea"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Sea alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sea_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEA-20",
+   "title": "One boat is on one voyage at a time, and a cancelled plan frees it",
+   "does": "One boat is on one voyage at a time, and a cancelled plan frees it",
+   "products": [
+    "lynkmotion_sea"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Sea alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sea_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "AIR-01",
+   "title": "An operator's flights: plans, overdue, logs, inspections and duty",
+   "does": "A plan is checked against the fuel, the craft and who is on board; An overdue flight is raised from its deadline even when it is silent; Logs, a correction, and hours that are never counted twice; Inspections by hours, landings and days, and leaving with one due needs the operator; A grounding defect needs a repair and another person's release; Duty times against the operator's own rule; A drone's way against official zones; The arrival time says where it comes from, and a shared flight never shows a position",
+   "products": [
+    "lynkmotion_air"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Air alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_air01.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "AIR-02",
+   "title": "A survey drone's day is planned, flown and logged like any flight",
+   "does": "A survey drone's day is planned, flown and logged like any flight",
+   "products": [
+    "lynkmotion_air"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Air alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_air_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "AIR-03",
+   "title": "Leaving late moves no deadline by itself",
+   "does": "Leaving late moves no deadline by itself",
+   "products": [
+    "lynkmotion_air"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Air alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_air_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "AIR-04",
+   "title": "A flight in the air is not cancelled, and one handed to rescue stays open until it lands",
+   "does": "A flight in the air is not cancelled, and one handed to rescue stays open until it lands",
+   "products": [
+    "lynkmotion_air"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Air alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_air_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "AIR-05",
+   "title": "One aircraft is planned once at a time, back to back is fine",
+   "does": "One aircraft is planned once at a time, back to back is fine",
+   "products": [
+    "lynkmotion_air"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Air alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_air_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "AIR-06",
+   "title": "A log needs a landing and four times that follow each other",
+   "does": "A log needs a landing and four times that follow each other",
+   "products": [
+    "lynkmotion_air"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Air alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_air_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "AIR-07",
+   "title": "An inspection every three landings falls due on the third",
+   "does": "An inspection every three landings falls due on the third",
+   "products": [
+    "lynkmotion_air"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Air alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_air_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "AIR-08",
+   "title": "An inspection is not signed off while a flight's log is missing",
+   "does": "An inspection is not signed off while a flight's log is missing",
+   "products": [
+    "lynkmotion_air"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Air alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_air_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "AIR-09",
+   "title": "A pilot's certificate is reminded about and then named as expired",
+   "does": "A pilot's certificate is reminded about and then named as expired",
+   "products": [
+    "lynkmotion_air"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Air alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_air_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "AIR-10",
+   "title": "A small defect is kept on the list and stops nothing",
+   "does": "A small defect is kept on the list and stops nothing",
+   "products": [
+    "lynkmotion_air"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Air alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_air_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "AIR-11",
+   "title": "A flight inside a duty period with enough rest before it passes the operator's rule",
+   "does": "A flight inside a duty period with enough rest before it passes the operator's rule",
+   "products": [
+    "lynkmotion_air"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Air alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_air_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "AIR-12",
+   "title": "A drone's way through an area or along a corridor names every zone it touches",
+   "does": "A drone's way through an area or along a corridor names every zone it touches",
+   "products": [
+    "lynkmotion_air"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Air alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_air_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "AIR-13",
+   "title": "Zone data is replaced whole and never taken from the future",
+   "does": "Zone data is replaced whole and never taken from the future",
+   "products": [
+    "lynkmotion_air"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Air alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_air_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "AIR-14",
+   "title": "The arrival time learns only from flights the same way round",
+   "does": "The arrival time learns only from flights the same way round",
+   "products": [
+    "lynkmotion_air"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Air alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_air_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "AIR-15",
+   "title": "A shared flight ends when it is stopped or when its time is up",
+   "does": "A shared flight ends when it is stopped or when its time is up",
+   "products": [
+    "lynkmotion_air"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Air alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_air_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "AIR-16",
+   "title": "A late flight's shared arrival time never lies in the past",
+   "does": "A late flight's shared arrival time never lies in the past",
+   "products": [
+    "lynkmotion_air"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Air alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_air_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "AIR-17",
+   "title": "Each step of an overdue flight is told once, however often the desk looks",
+   "does": "Each step of an overdue flight is told once, however often the desk looks",
+   "products": [
+    "lynkmotion_air"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Air alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_air_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "AIR-18",
+   "title": "A pilot's logbook for one month holds only that month's confirmed flights",
+   "does": "A pilot's logbook for one month holds only that month's confirmed flights",
+   "products": [
+    "lynkmotion_air"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Air alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_air_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "AIR-19",
+   "title": "A new deadline is measured against the fuel from the planned leaving time",
+   "does": "A new deadline is measured against the fuel from the planned leaving time",
+   "products": [
+    "lynkmotion_air"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Air alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_air_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "AIR-20",
+   "title": "A flying school's day adds up",
+   "does": "A flying school's day adds up",
+   "products": [
+    "lynkmotion_air"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMotion Air alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_air_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "TRC-01",
+   "title": "A shipment of boxes over several legs, kept cold",
+   "does": "A shipment is checked before it goes; Scans in any order, a missing box, and sealed hand-overs; Kept cold, a warm hour, and a silent sensor; The arrival time, from the plan and then from what really happens; Five finished trips teach the usual time and its range; four do not; A problem offers only what fits; a box goes another way; one comes back once",
+   "products": [
+    "lynktrace"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkTrace alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trc01.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "TRC-02",
+   "title": "One parcel across town, as the receiver sees it",
+   "does": "One parcel across town, as the receiver sees it",
+   "products": [
+    "lynktrace"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkTrace alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trc_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "TRC-03",
+   "title": "A leg leaves after the one before it came in, and is said once",
+   "does": "A leg leaves after the one before it came in, and is said once",
+   "products": [
+    "lynktrace"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkTrace alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trc_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "TRC-04",
+   "title": "Leaving half an hour late moves the arrival by half an hour and says why",
+   "does": "Leaving half an hour late moves the arrival by half an hour and says why",
+   "products": [
+    "lynktrace"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkTrace alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trc_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "TRC-05",
+   "title": "A parcel that should have come an hour ago is said to be running late, never given a time in the past",
+   "does": "A parcel that should have come an hour ago is said to be running late, never given a time in the past",
+   "products": [
+    "lynktrace"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkTrace alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trc_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "TRC-06",
+   "title": "Five finished trips the same way give the time and its range",
+   "does": "Five finished trips the same way give the time and its range",
+   "products": [
+    "lynktrace"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkTrace alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trc_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "TRC-07",
+   "title": "When the way usually takes longer than planned, the time says so",
+   "does": "When the way usually takes longer than planned, the time says so",
+   "products": [
+    "lynktrace"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkTrace alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trc_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "TRC-08",
+   "title": "Nobody home: only the next steps that fit are offered, and a manager closes it",
+   "does": "Nobody home: only the next steps that fit are offered, and a manager closes it",
+   "products": [
+    "lynktrace"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkTrace alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trc_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "TRC-09",
+   "title": "A customs hold ends by itself when the parcel is handed over",
+   "does": "A customs hold ends by itself when the parcel is handed over",
+   "products": [
+    "lynktrace"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkTrace alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trc_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "TRC-10",
+   "title": "Cold goods kept between 2 and 8 degrees all the way have a clean record",
+   "does": "Cold goods kept between 2 and 8 degrees all the way have a clean record",
+   "products": [
+    "lynktrace"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkTrace alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trc_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "TRC-11",
+   "title": "An hour too warm is out of limits, and a shorter time inside the allowance is kept and shown",
+   "does": "An hour too warm is out of limits, and a shorter time inside the allowance is kept and shown",
+   "products": [
+    "lynktrace"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkTrace alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trc_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "TRC-12",
+   "title": "An hour without readings is shown as a gap, never filled in",
+   "does": "An hour without readings is shown as a gap, never filled in",
+   "products": [
+    "lynktrace"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkTrace alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trc_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "TRC-13",
+   "title": "A hand-over by somebody who never received the parcel is kept and marked as a gap",
+   "does": "A hand-over by somebody who never received the parcel is kept and marked as a gap",
+   "products": [
+    "lynktrace"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkTrace alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trc_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "TRC-14",
+   "title": "A hand-over changed afterwards breaks the chain from there",
+   "does": "A hand-over changed afterwards breaks the chain from there",
+   "products": [
+    "lynktrace"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkTrace alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trc_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "TRC-15",
+   "title": "A hand-over must make sense",
+   "does": "A hand-over must make sense",
+   "products": [
+    "lynktrace"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkTrace alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trc_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "TRC-16",
+   "title": "One box of three goes another way and keeps its link and its cold limits",
+   "does": "One box of three goes another way and keeps its link and its cold limits",
+   "products": [
+    "lynktrace"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkTrace alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trc_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "TRC-17",
+   "title": "Only what was delivered comes back, and only once",
+   "does": "Only what was delivered comes back, and only once",
+   "products": [
+    "lynktrace"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkTrace alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trc_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "TRC-18",
+   "title": "Carriers are compared only from five finished legs, on time and by the kilogram",
+   "does": "Carriers are compared only from five finished legs, on time and by the kilogram",
+   "products": [
+    "lynktrace"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkTrace alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trc_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "TRC-19",
+   "title": "A box that was not scanned where the others were shows as missing until it is",
+   "does": "A box that was not scanned where the others were shows as missing until it is",
+   "products": [
+    "lynktrace"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkTrace alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trc_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "TRC-20",
+   "title": "Three legs with waiting time between them: a late first leg is absorbed, a late second start is said",
+   "does": "Three legs with waiting time between them: a late first leg is absorbed, a late second start is said",
+   "products": [
+    "lynktrace"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkTrace alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trc_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "GRD-01",
+   "title": "A stolen motorbike: alarms, theft mode and a safe stop",
+   "does": "One stray position wakes nobody; two in a row away from the spot do, once; Towed, after hours, out of its zone, jammed, opened and silent; Theft mode, and a recovery link that ends; A safe stop only standing still, by the owner and a second person, and looked at again; From the first alarm to the bike found",
+   "products": [
+    "lynkguard"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkGuard alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grd01.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "GRD-02",
+   "title": "Protection is set by the owner or a manager, inside sensible limits",
+   "does": "Protection is set by the owner or a manager, inside sensible limits",
+   "products": [
+    "lynkguard"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkGuard alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grd_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "GRD-03",
+   "title": "A yard of 500 m lets the bike move about inside it",
+   "does": "A yard of 500 m lets the bike move about inside it",
+   "products": [
+    "lynkguard"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkGuard alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grd_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "GRD-04",
+   "title": "Watched again after a false alarm, it speaks again",
+   "does": "Watched again after a false alarm, it speaks again",
+   "products": [
+    "lynkguard"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkGuard alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grd_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "GRD-05",
+   "title": "Where it was before the watch began says nothing",
+   "does": "Where it was before the watch began says nothing",
+   "products": [
+    "lynkguard"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkGuard alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grd_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "GRD-06",
+   "title": "A rough position is no reason for an alarm",
+   "does": "A rough position is no reason for an alarm",
+   "products": [
+    "lynkguard"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkGuard alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grd_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "GRD-07",
+   "title": "A night watchman's bike may move from eight in the evening to four in the morning",
+   "does": "A night watchman's bike may move from eight in the evening to four in the morning",
+   "products": [
+    "lynkguard"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkGuard alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grd_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "GRD-08",
+   "title": "Standing still outside its hours is not moving",
+   "does": "Standing still outside its hours is not moving",
+   "products": [
+    "lynkguard"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkGuard alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grd_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "GRD-09",
+   "title": "Leaving the yard, coming back and leaving again are two breaches",
+   "does": "Leaving the yard, coming back and leaving again are two breaches",
+   "products": [
+    "lynkguard"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkGuard alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grd_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "GRD-10",
+   "title": "What the hardware says comes with its own weight",
+   "does": "What the hardware says comes with its own weight",
+   "products": [
+    "lynkguard"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkGuard alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grd_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "GRD-11",
+   "title": "Positions that stop making sense three times in a row are told once an hour",
+   "does": "Positions that stop making sense three times in a row are told once an hour",
+   "products": [
+    "lynkguard"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkGuard alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grd_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "GRD-12",
+   "title": "A tracker that reports every ten minutes is silent after three missed reports",
+   "does": "A tracker that reports every ten minutes is silent after three missed reports",
+   "products": [
+    "lynkguard"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkGuard alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grd_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "GRD-13",
+   "title": "It was me stays in the record under the name of who said it first",
+   "does": "It was me stays in the record under the name of who said it first",
+   "products": [
+    "lynkguard"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkGuard alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grd_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "GRD-14",
+   "title": "How often a tracker reports, by plan and battery, and at the fastest pace once it is stolen",
+   "does": "How often a tracker reports, by plan and battery, and at the fastest pace once it is stolen",
+   "products": [
+    "lynkguard"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkGuard alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grd_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "GRD-15",
+   "title": "Two recovery links for two helpers, each ending by itself or when stopped",
+   "does": "Two recovery links for two helpers, each ending by itself or when stopped",
+   "products": [
+    "lynkguard"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkGuard alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grd_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "GRD-16",
+   "title": "Theft mode keeps the time it began and takes every link with it when it ends",
+   "does": "Theft mode keeps the time it began and takes every link with it when it ends",
+   "products": [
+    "lynkguard"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkGuard alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grd_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "GRD-17",
+   "title": "A safe stop is for vehicles and machines with a certified fitting only",
+   "does": "A safe stop is for vehicles and machines with a certified fitting only",
+   "products": [
+    "lynkguard"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkGuard alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grd_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "GRD-18",
+   "title": "A stop is confirmed or failed only by the fitting's own answer",
+   "does": "A stop is confirmed or failed only by the fitting's own answer",
+   "products": [
+    "lynkguard"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkGuard alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grd_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "GRD-19",
+   "title": "The second person is checked like the first, and every step keeps its name",
+   "does": "The second person is checked like the first, and every step keeps its name",
+   "products": [
+    "lynkguard"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkGuard alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grd_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "GRD-20",
+   "title": "One night across the fleet: a bike gone, a van out of its yard, a trailer knocked",
+   "does": "One night across the fleet: a bike gone, a van out of its yard, a trailer knocked",
+   "products": [
+    "lynkguard"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkGuard alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grd_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEN-01",
+   "title": "One incident and an SOS, from the first alarm to the review",
+   "does": "One incident, people told in turn, handed over, closed by a person, on LynkSentry alone; An SOS tells everyone at once, repeats, and closes only when the person is safe or someone answers for it",
+   "products": [
+    "lynksentry"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSentry alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_grd01.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEN-02",
+   "title": "A knock is kept as a notice and wakes nobody",
+   "does": "A knock is kept as a notice and wakes nobody",
+   "products": [
+    "lynksentry"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSentry alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sen_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEN-03",
+   "title": "Alarms about one thing within half an hour are one incident, later ones a new one",
+   "does": "Alarms about one thing within half an hour are one incident, later ones a new one",
+   "products": [
+    "lynksentry"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSentry alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sen_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEN-04",
+   "title": "Two things in trouble at once are two incidents",
+   "does": "Two things in trouble at once are two incidents",
+   "products": [
+    "lynksentry"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSentry alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sen_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEN-05",
+   "title": "A warning nobody takes goes to the next person every ten minutes",
+   "does": "A warning nobody takes goes to the next person every ten minutes",
+   "products": [
+    "lynksentry"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSentry alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sen_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEN-06",
+   "title": "An urgent one goes round every two minutes",
+   "does": "An urgent one goes round every two minutes",
+   "products": [
+    "lynksentry"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSentry alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sen_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEN-07",
+   "title": "When the people named are not there, the owner is told",
+   "does": "When the people named are not there, the owner is told",
+   "products": [
+    "lynksentry"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSentry alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sen_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEN-08",
+   "title": "Once someone has it, nobody else is woken",
+   "does": "Once someone has it, nobody else is woken",
+   "products": [
+    "lynksentry"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSentry alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sen_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEN-09",
+   "title": "At the end of a shift an incident goes to a named person with a note, never to nobody",
+   "does": "At the end of a shift an incident goes to a named person with a note, never to nobody",
+   "products": [
+    "lynksentry"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSentry alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sen_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEN-10",
+   "title": "Notes are written by who has it or who manages, and never after it is closed",
+   "does": "Notes are written by who has it or who manages, and never after it is closed",
+   "products": [
+    "lynksentry"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSentry alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sen_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEN-11",
+   "title": "A person closes it, with one of four outcomes and a reason",
+   "does": "A person closes it, with one of four outcomes and a reason",
+   "products": [
+    "lynksentry"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSentry alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sen_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEN-12",
+   "title": "An SOS from someone already being looked for turns the incident into an SOS",
+   "does": "An SOS from someone already being looked for turns the incident into an SOS",
+   "products": [
+    "lynksentry"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSentry alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sen_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEN-13",
+   "title": "An SOS is repeated to everyone every two minutes until someone has it",
+   "does": "An SOS is repeated to everyone every two minutes until someone has it",
+   "products": [
+    "lynksentry"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSentry alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sen_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEN-14",
+   "title": "An SOS with no word from the person is closed only by the owner or a manager",
+   "does": "An SOS with no word from the person is closed only by the owner or a manager",
+   "products": [
+    "lynksentry"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSentry alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sen_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEN-15",
+   "title": "I am safe is the word of the person who asked for help, and only for an SOS",
+   "does": "I am safe is the word of the person who asked for help, and only for an SOS",
+   "products": [
+    "lynksentry"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSentry alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sen_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEN-16",
+   "title": "When it gets worse while someone has it, they keep it and nobody else is woken",
+   "does": "When it gets worse while someone has it, they keep it and nobody else is woken",
+   "products": [
+    "lynksentry"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSentry alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sen_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEN-17",
+   "title": "The review afterwards gives the three times",
+   "does": "The review afterwards gives the three times",
+   "products": [
+    "lynksentry"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSentry alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sen_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEN-18",
+   "title": "The report is a copy with a fingerprint that moves when the record does",
+   "does": "The report is a copy with a fingerprint that moves when the record does",
+   "products": [
+    "lynksentry"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSentry alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sen_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEN-19",
+   "title": "The kind of incident follows what was heard",
+   "does": "The kind of incident follows what was heard",
+   "products": [
+    "lynksentry"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSentry alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sen_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SEN-20",
+   "title": "A night with two incidents at once, each with its own round and its own figures",
+   "does": "A night with two incidents at once, each with its own round and its own figures",
+   "products": [
+    "lynksentry"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSentry alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sen_more.test.ts; project doc claude/lynkomni-location-tasks.md"
   }
  ]
 }

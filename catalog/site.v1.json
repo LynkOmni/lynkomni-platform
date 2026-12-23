@@ -37,7 +37,11 @@
   "/partners/accountants",
   "/agents",
   "/suppliers",
-  "/ads"
+  "/ads",
+  "/hardware",
+  "/download/driver",
+  "/brand",
+  "/roadmap"
  ],
  "built_kinds": [
   "product"
@@ -188,6 +192,23 @@
      "lynkvote"
     ]
    }
+  ]
+ },
+ "sales": {
+  "rule": "The website's two automations (catalog/automations.v1.json plan-finder and sales-questions; core/plan_finder.py, services/site_automations.py). LynkAssist answers a visitor only on the open topics, from the registers, labelled a suggestion; a larger buyer is handed to the address of hand_over_page (catalog/contacts.v1.json), never answered with a made-up price. The sizes are LynkOmni's own starting figures and change only here.",
+  "open_topics": [
+   "price",
+   "plan_features",
+   "country_availability"
+  ],
+  "hand_over_page": "/enterprise",
+  "larger_buyer": {
+   "people": 250,
+   "places": 10
+  },
+  "next_pages": [
+   "/faq",
+   "/contact"
   ]
  }
 }
