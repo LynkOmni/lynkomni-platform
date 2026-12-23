@@ -200,3 +200,12 @@
 /* LynkFiles' generated document (ts/src/agreeview.ts): the exact text that was generated, shown as a sheet. */
 .ag-doc { border: 1px solid var(--border-strong); border-radius: var(--radius-card); padding: 12px 16px; background: var(--bg-surface); margin-block-start: 8px; }
 .ag-doc p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* LynkHR talent (section 6): a LynkAssist draft box and the staff ID card (ts/src/talentview.ts) */
+.tl-draftbox { display: flex; flex-direction: column; gap: 8px; padding: 12px; margin-block: 8px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); }
+.tl-draft { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+.tl-card { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 2px; align-items: center; max-inline-size: 340px; padding: 16px; margin-block: 8px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--brand-subtle); color: var(--text-primary); }
+.tl-card > p { grid-column: 2; margin: 0; overflow-wrap: anywhere; }
+.tl-card-pic { grid-row: 1 / span 4; inline-size: 56px; block-size: 56px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-secondary); }
+.tl-card-pic svg { inline-size: 32px; block-size: 32px; }
+.tl-card-name { font: 700 16px var(--font-heading); }
+.tl-card-id { font: 600 13px var(--font-body); color: var(--text-secondary); }
