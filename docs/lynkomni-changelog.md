@@ -2,6 +2,10 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.263.0 (2026-12-23)
+Website: developer pages for the APIs, the documentation and the software kits (pull request #420, lane M1; merged without the master, records written after).
+- Every product that has an API is listed from the API register; the pages say "published when the APIs open" until section 11 builds them.
+
 ## v0.262.0 (2026-12-23)
 Website automations: the plan finder and product questions (pull request #415, lane M1; merged without the master, records written after).
 - The plan finder works out the cheapest plans for what a business needs and compares the bundles; LynkAssist answers product questions on the website from the registers and hands larger buyers to a person. Both only inform and are labelled suggestions; a larger buyer is never quoted a price; a question's words are never kept, only its fingerprint. Section 5's two automations now have code.
