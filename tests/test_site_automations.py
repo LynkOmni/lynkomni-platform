@@ -82,6 +82,14 @@ class SalesQuestions(unittest.TestCase):
         a = sa.answer("What is the weather?")
         self.assertEqual((a["kind"], a["next"]), ("not_sure", ["/faq", "/contact"]))
 
+    def test_a_name_that_begins_another_is_not_mistaken_for_it(self):
+        self.assertEqual(sa.answer("LynkAcademy for our school")["family"], "lynkacademy")           # LynkAcc is inside LynkAcademy
+
+    def test_the_shared_cases_are_current(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("sav", os.path.join(ROOT, "tools", "sales_ask_vectors.py")); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        self.assertEqual(json.loads(json.dumps(m.cases(), sort_keys=True)), load("contract", "vectors", "sales-ask.v1.json"), "run python3 tools/sales_ask_vectors.py")
+
     def test_the_engines_are_never_offered_as_products(self):
         for name in ("LynkMPay", "LynkCheckout", "LynkRecover"): self.assertEqual(sa.answer(f"How much is {name}?")["kind"], "not_sure")
 
