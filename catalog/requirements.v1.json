@@ -376,7 +376,7 @@
    ],
    "step": 11,
    "text": "Bills by hand, e-invoice, file import and photo reading with a person confirming",
-   "status": "partial",
+   "status": "accepted",
    "evidence": {
     "file": "services/accounting.py",
     "marker": "def record_bill(s, m, by"
@@ -533,7 +533,7 @@
    "doors": [],
    "step": 11,
    "text": "Bank feeds through authorised providers with consent lifecycle",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "BNK-003",
@@ -668,7 +668,7 @@
    ],
    "step": 11,
    "text": "E-invoicing only where the country pack is validated; never shown as compliant before",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "EXP-001",
@@ -2014,8 +2014,8 @@
    "proves": [
     "AP-002"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_erp02b.test.ts; project doc claude/lynkomni-erp02b-test.md"
   },
   {
    "id": "ERP-02C",
@@ -2440,8 +2440,8 @@
    "proves": [
     "TAX-004"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_inv01b.test.ts; project doc claude/lynkomni-inv01b-test.md"
   },
   {
    "id": "STK-01",
@@ -3423,8 +3423,8 @@
    "proves": [
     "BNK-002"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_erp11c.test.ts; project doc claude/lynkomni-erp11c-test.md"
   },
   {
    "id": "ERP-12",
