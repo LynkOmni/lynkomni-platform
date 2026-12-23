@@ -12,7 +12,22 @@ from services import messages as M
 from services.translation import languages
 
 READY = [k for k in E.KINDS if E.has_words(k)]
+STOP = "https://account.lynkomni.com/notifications"
+NEWS = {k for k in READY if E.stream_of(E.KINDS[k]["sender"])["optional"]}
 FACTS = ["Android, 21:14"]
+
+
+def made(kind, lang="en", **k):
+    """The email of a kind, with the one-tap stop where it is optional, and a sample postal address for the news stream."""
+    if E.KINDS[kind]["basis"] == "opt_in":
+        k["stop_url"] = STOP
+    old = E.REG["postal_address"]
+    if kind in NEWS:
+        E.REG["postal_address"] = "Sample street 1"
+    try:
+        return E.compose(kind, lang, 2026, **k)
+    finally:
+        E.REG["postal_address"] = old
 
 
 def parts(m):
@@ -26,10 +41,10 @@ class Template(unittest.TestCase):
         self.assertEqual(E.problems(), [])
 
     def test_every_account_and_security_email_in_every_language(self):
-        self.assertGreaterEqual(len(READY), 28)
+        self.assertGreaterEqual(len(READY), 75)
         for lang in languages():
             for kind in READY:
-                m = E.compose(kind, lang, 2026, to="a@example.com", word="Mango", lines=FACTS)
+                m = made(kind, lang, to="a@example.com", word="Mango", lines=FACTS)
                 text, page = parts(m)
                 rtl = E.direction(lang) == "rtl"
                 self.assertIn(f'<html lang="{lang}" dir="{"rtl" if rtl else "ltr"}">', page)
@@ -44,12 +59,12 @@ class Template(unittest.TestCase):
 
     def test_no_tracking_no_web_loads_no_script(self):
         for kind in READY:
-            page = parts(E.compose(kind, "en", 2026, word="Mango"))[1]
+            page = parts(made(kind, word="Mango"))[1]
             self.assertEqual(set(re.findall(r'src="([^"]*)"', page)), {"cid:logo-light", "cid:logo-dark", "cid:mark-light", "cid:mark-dark"})
             self.assertNotRegex(page, r"<script|<form|<input|url\(|@import|<link")
             for a in re.findall(r'href="([^"]*)"', page):
                 self.assertTrue(E.inside(a), a)
-            self.assertLessEqual(page.count("<a "), 1)
+            self.assertLessEqual(page.count("<a "), 2 if E.KINDS[kind]["basis"] == "opt_in" else 1)
 
     def test_pictures_travel_in_the_email_with_a_name(self):
         m = E.compose("new_sign_in", "en", 2026)
@@ -82,23 +97,28 @@ class Template(unittest.TestCase):
                 E.compose(k, "en", 2026)
 
     def test_optional_emails_need_a_one_tap_stop_and_a_postal_address(self):
-        news = next(k for k in E.KINDS.values() if "email" in k["channels"] and E.stream_of(k["sender"])["optional"])
-        words, address = E.words("en"), E.REG["postal_address"]
-        words[f"em_{news['id']}"] = "News"
-        stop = "https://news.lynkomni.com/stop"
-        try:
+        self.assertEqual(NEWS, {"blog_new_post", "blog_weekly_digest"})
+        for kind in ("blog_new_post", "owner_summary"):
             with self.assertRaises(ValueError):
-                E.compose(news["id"], "en", 2026)
-            with self.assertRaises(ValueError):
-                E.compose(news["id"], "en", 2026, stop_url=stop)
-            E.REG["postal_address"] = "Sample street 1"
-            m = E.compose(news["id"], "en", 2026, stop_url=stop)
-            self.assertEqual((m["List-Unsubscribe"], m["List-Unsubscribe-Post"]), (f"<{stop}>", "List-Unsubscribe=One-Click"))
-            self.assertIn("Sample street 1", parts(m)[0])
-        finally:
-            E.REG["postal_address"] = address
-            del words[f"em_{news['id']}"]
+                E.compose(kind, "en", 2026)
+        with self.assertRaises(ValueError):                     # the company's address is not known yet, so news waits
+            E.compose("blog_new_post", "en", 2026, stop_url=STOP)
+        m = made("blog_new_post")
+        self.assertEqual((m["List-Unsubscribe"], m["List-Unsubscribe-Post"]), (f"<{STOP}>", "List-Unsubscribe=One-Click"))
+        self.assertIn("Sample street 1", parts(m)[0])
         self.assertIsNone(E.compose("new_sign_in", "en", 2026)["List-Unsubscribe"])
+
+    def test_every_built_section_has_its_words(self):
+        self.assertEqual([s for s in E.due() if s in ("0", "1", "2", "3", "3A", "3B", "4", "4B", "4C", "5")], [])
+
+    def test_a_private_link_opens_only_lynkomni(self):
+        link = "https://account.lynkomni.com/documents#k=abc"
+        self.assertIn(f'href="{link}"', parts(E.compose("please_sign", "en", 2026, link=link))[1])
+        with self.assertRaises(ValueError):
+            E.compose("please_sign", "en", 2026, link="https://evil.example/")
+
+    def test_an_alert_about_a_person_says_nothing_private(self):
+        self.assertNotRegex(parts(E.compose("duress_alert", "en", 2026))[0], r"(?i)PIN\b|duress|https?://")
 
 
 class Sending(unittest.TestCase):

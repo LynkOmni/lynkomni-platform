@@ -104,9 +104,9 @@ def _logo(place, height):
     return "".join(f'<img class="only-{t}" src="cid:{cid}-{t}" alt="{name}" height="{height}" style="height:{height}px;width:auto;border:0;{"display:none;" if t == "dark" else ""}">' for t in ("light", "dark"))
 
 
-def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=None, business=None, reply_to=None, stop_url=None):
+def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=None, business=None, reply_to=None, stop_url=None, link=None):
     """One complete email of a kind. lines are short facts already in the reader's language (a device, a place, a time); path opens
-    the signed-in account; word is the person's own secret word; stop_url is the one-tap stop of an optional email."""
+    the signed-in account; link is the private LynkOmni link of someone who may have no account (a signer, a voter); word is the person's own secret word; stop_url is the one-tap stop of an optional email."""
     k, T = KINDS[kind], REG["template"]
     if "email" not in k["channels"]:
         raise ValueError(f"{kind} does not go by email")
@@ -122,10 +122,9 @@ def compose(kind, lang, year, to=None, lines=(), record=None, path=None, word=No
         raise ValueError("an optional email waits for the company's postal address")
     act = next((a for a in k["actions"] if a in REG["buttons"]), None)
     button = None
-    if act:
-        button = (w[REG["buttons"][act][0]], "https://account.lynkomni.com" + REG["buttons"][act][1])
-    elif path or kind in REG["open_at"]:
-        button = (w["ntf_act_open"], "https://account.lynkomni.com" + (path or REG["open_at"][kind]))
+    at = path or REG["open_at"].get(kind) or (REG["buttons"][act][1] if act else None)
+    if link or at:
+        button = (w[REG["buttons"][act][0] if act else "ntf_act_open"], link or (at if at.startswith("https:") else "https://account.lynkomni.com" + at))
     if button and not inside(button[1]):
         raise ValueError("a button opens only LynkOmni")
     body = [str(x) for x in lines] + [w[f"em_{s}"] for s in REG["signs"].get(act, [])]
@@ -230,8 +229,12 @@ def problems():
     for k in KINDS.values():
         if k["basis"] in ("security", "safety") and "email" in k["channels"] and stream_of(k["sender"])["optional"]:
             out.append(f"{k['id']}: a safety message never shares the news stream")
-    paths = set(_ADDR["account_paths"])
-    out += [f"{p}: not an account page" for p in [b[1] for b in REG["buttons"].values()] + list(REG["open_at"].values()) if p not in paths]
+    known = {"account": _ADDR["account_paths"], "app": _ADDR["app_paths"], "staff": _ADDR["staff_paths"], "": _ADDR["website_paths"]}
+    for p in [b[1] for b in REG["buttons"].values()] + list(REG["open_at"].values()):
+        m = re.fullmatch(r"https://(?:(app|staff)\.)?lynkomni\.com(/.*)", p)
+        if (m.group(2) if m else p) not in known[(m.group(1) or "") if m else "account"]:
+            out.append(f"{p}: no such page")
+    out += [f"{k}: no such message" for k in REG["open_at"] if k not in KINDS]
     out += [f"{b[0]}: no such word" for b in REG["buttons"].values() if b[0] not in words("en")]
     out += [f"em_{x}: no such message" for x in (w[3:] for w in _load("web", "email", "strings.en.json")) if x not in KINDS and x not in ("word", *[s for v in REG["signs"].values() for s in v])]
     return out

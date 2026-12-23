@@ -14,9 +14,11 @@ DARK = "@media (prefers-color-scheme:dark)"
 
 def main(out, langs="en,fr,ar,sw"):
     langs, kinds, pics, pages = langs.split(","), [k for k in E.KINDS if E.has_words(k)], {}, {}
+    E.REG["postal_address"] = E.REG["postal_address"] or "(the company's postal address)"
     for lang in langs:
         for k in kinds:
-            m = E.compose(k, lang, 2026, word="Mango", lines=["Sample: Android, 21:14"] if E.KINDS[k]["basis"] == "security" else [])
+            m = E.compose(k, lang, 2026, word="Mango", lines=["Sample: Android, 21:14"] if E.KINDS[k]["basis"] == "security" else [],
+                          stop_url="https://account.lynkomni.com/notifications" if E.KINDS[k]["basis"] == "opt_in" else None)
             for p in m.walk():
                 if p.get_content_type() == "image/png":
                     pics[p["Content-ID"].strip("<>")] = "data:image/png;base64," + base64.b64encode(p.get_payload(decode=True)).decode()
