@@ -825,7 +825,7 @@
    ],
    "step": 10,
    "text": "Product cost planning, standard and actual cost, roll-up and production variance",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "CO-005",
@@ -1016,7 +1016,7 @@
    ],
    "step": 10,
    "text": "Multi-level bills of materials, routings, work centres, production orders, WIP, scrap and variances",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "MFG-002",
@@ -1026,7 +1026,7 @@
    "doors": [],
    "step": 10,
    "text": "Quality inspections, holds, nonconformance and corrective action controlling stock use",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "MFG-003",
@@ -2127,8 +2127,8 @@
     "MFG-002",
     "CO-004"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_erp06.test.ts; project doc claude/lynkomni-erp06-test.md"
   },
   {
    "id": "ERP-07",
