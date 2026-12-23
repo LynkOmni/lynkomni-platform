@@ -66,7 +66,7 @@ test("a message is off until it is asked for, and off again in one tap", () => {
   mkAct(s, w, "tell:back_in_stock~e"); assert.equal(s.alerts.length, 0); mkAct(s, w, "tell:anything~e"); assert.equal(s.alerts.length, 0);
 });
 test("buying again shows today's price first and puts only what is sold in the basket", () => {
-  const w = world(), s = mkStart(), line = (id: string, price: number, qty: number) => ({ id, name: id, price, currency: "KES", qty });
+  const w = world(), s = mkStart(), line = (id: string, price: number, qty: number) => ({ id, name: id, category: "groceries", price, currency: "KES", qty });
   s.past = [{ order: "O1", shop: "s1", when: "", lines: [line("a", 350, 2), line("b", 500, 1), line("e", 100, 4), line("w", 100, 1)] }]; mkAct(s, w, "again");
   const h = mkHtml(s, w, look); assert.match(h, /mk_t_lower<br>mk_last_time\(price=KES 350\)/); assert.match(h, /mk_t_same/); assert.match(h, /mk_out/); assert.match(h, /mk_t_gone/);
   mkAct(s, w, "again:O1"); assert.deepEqual(s.baskets, { s1: { a: 2, b: 1 } }); assert.deepEqual(s.place, { at: "basket" });
