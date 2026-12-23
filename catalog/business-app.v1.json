@@ -1057,6 +1057,18 @@
    ]
   },
   {
+   "id": "storefront_pay_links",
+   "path": "/external/business/pay-links",
+   "items": [
+    "cart_desk",
+    "cart_links",
+    "cart_codes",
+    "cart_plans",
+    "cart_figures",
+    "cart_address"
+   ]
+  },
+  {
    "id": "storefront_stock",
    "path": "/external/stock/listings",
    "items": [

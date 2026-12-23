@@ -457,6 +457,7 @@
     "storefront",
     "storefront_listings",
     "storefront_orders",
+    "storefront_pay_links",
     "storefront_payouts"
    ]
   }

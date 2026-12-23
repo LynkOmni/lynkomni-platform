@@ -76,7 +76,9 @@ class InTheCloud(unittest.TestCase):
         self.assertEqual(self.c.use_code(code, "", now=T0)["discount"], 0)
         for _ in range(10): self.assertEqual(self.c.use_code(code, "WRONG1", now=T0), {"refused": "unknown"})
         self.assertEqual(self.c.use_code(code, "SAVE10", now=T0), {"refused": "too_many_tries"})
-        self.assertNotIn("SAVE10", repr(self.c.promos))                                            # only the digest is kept
+        self.assertEqual([(x["text"], x["uses"]) for x in self.c.codes(self.m)], [("SAVE10", 0)]); self.assertEqual(self.c.codes("other"), [])
+        with self.assertRaises(ValueError): self.c.set_code(self.m, "save10", off=1)
+        self.c.end_code(self.m, "SAVE10", T0 + 1); self.assertEqual(self.c.use_code(self.basket(), "SAVE10", now=T0 + 1), {"refused": "ended"})
 
     def test_a_code_for_one_use_is_not_used_by_two_waiting_payments(self):
         self.c.set_code(self.m, "ONCE1", off=500, most_uses=1)
@@ -151,6 +153,17 @@ class InTheCloud(unittest.TestCase):
         self.assertEqual(self.c.plans_day(self.m, day(third - 3))[0]["why"], "over_most"); self.assertEqual(self.c.plans_day(self.m, day(third))[0]["what"], "hold")
         with self.assertRaises(ValueError): self.c.stop_plan("b2", i, T0)
         self.c.stop_plan("b1", i, T0); self.assertEqual(self.c.plans_day(self.m, day(third + 30)), [])
+
+    def test_a_seller_offers_a_subscription_and_a_rise_waits_for_the_buyer(self):
+        self.assertEqual(self.c.make_plan(self.m, "owner", "Tea box", 1000, "month", 0, 1200, T0), {"refused": "plan"}); self.plan(2)
+        made = self.c.make_plan(self.m, "owner", "Tea box", 1000, "month", 0, 1200, T0); code = made["code"]; self.assertEqual(self.c.plan_page(code)["most"], 1200)
+        self.assertEqual(self.c.join_plan(code, "b1", False, T0), {"refused": "not_agreed"}); a = self.c.join_plan(code, "b1", True, T0)["plan"]; self.c.instruction_answer(a, True, T0)
+        self.assertEqual(self.c.join_plan(code, "b1", True, T0), {"refused": "already_on"})
+        x = self.c.sold_plans(self.m, T0)[0]; self.assertEqual((x["buyers"], x["next"], x["over"]), (1, int(T0 // D), 0)); self.assertNotIn("b1", json.dumps(x))
+        self.c.price_plan(self.m, x["id"], 1300); self.assertEqual(self.c.sold_plans(self.m, T0)[0]["over"], 1)              # 1300 is above the 1200 agreed: held until they agree again
+        with self.assertRaises(ValueError): self.c.agree_more("b2", a, 1300)
+        self.c.agree_more("b1", a, 1300); self.assertEqual(self.c.sold_plans(self.m, T0)[0]["over"], 0)
+        self.c.close_plan(self.m, x["id"]); self.assertIsNone(self.c.plan_page(code)); self.assertEqual(self.c.join_plan(code, "b2", True, T0), {"refused": "ended"})
 
     def test_the_subscription_automation_tells_then_asks_the_provider(self):
         self.plan(2); r = self.c.start_plan(self.m, "b1", 1000, "week", 0, 1000, "tea-box", T0 - D); self.c.instruction_answer(r["plan"], True, T0 - D)

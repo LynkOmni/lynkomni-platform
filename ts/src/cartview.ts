@@ -11,7 +11,7 @@ export interface CaItem { ref: string; name: string; qty: string; amount: number
 export interface CaView {
   shop: string; sum: CaSummary; rest: number; items: readonly CaItem[]; offers: readonly { ref: string; name: string; amount: number }[]; cards: readonly { id: string; last: string; amount: number }[];
   code: { typed: string; on: string | null; refused: string | null }; card: { typed: string; refused: boolean };
-  own: { currency: string; amount: string; source: string; time: string; on: boolean } | null; online: boolean; colour: string | null; dark: boolean; hint: string;
+  own: { currency: string; amount: string; source: string; time: string; on: boolean } | null; online: boolean; colour: string | null; dark: boolean; hint: string; layout?: "a" | "b";
 }
 const caRow = (o: CkLook, label: string, value: string, cls = ""): string => `<div${cls ? ` class="${cls}"` : ""}><dt>${o.esc(label)}</dt><dd>${o.esc(value)}</dd></div>`;
 /** The seller's own colours around what it says, never around the pay step. */
@@ -27,7 +27,7 @@ export function caBasketHtml(v: CaView, o: CkLook): string {
   const card = `${used}${v.rest > 0 ? box("ckCard", "ck_c_card", "card", v.card.typed, "ck:c:card", v.card.refused ? noticeHtml(t, { level: "error", text: t("ck_c_card_bad"), how: t("ck_c_card_how"), field: "ckCard" }) : "", "", " data-sensitive") : ""}${v.cards.length && v.rest > 0 ? `<p class="ck-note">${esc(t("ck_c_card_held"))}</p>` : ""}`;
   const sums = `<dl class="ck-sums">${caRow(o, t("ck_c_goods"), m(s.goods))}${s.discount ? caRow(o, t("ck_c_discount"), m(-s.discount)) : ""}${s.delivery ? caRow(o, t("ck_c_delivery"), m(s.delivery)) : ""}${s.tax && !s.included ? caRow(o, t("ck_c_tax"), m(s.tax)) : ""}${caRow(o, t("ck_total"), m(s.total), "ck-total")}${s.tax && s.included ? caRow(o, t("ck_c_tax_in"), m(s.tax)) : ""}${v.cards.length ? `${caRow(o, t("ck_c_card"), m(v.rest - s.total))}${caRow(o, t("ck_due"), m(v.rest), "ck-due")}` : ""}</dl>`;
   const own = v.own && v.rest > 0 ? `<div class="ck-ownrate"><label class="ck-check"><input type="checkbox" data-act="toggle:ck:own"${v.own.on ? " checked" : ""}><span>${esc(t("ck_c_pay_in", { currency: v.own.currency }))}: <strong>${esc(v.own.amount)}</strong></span></label><p class="ck-note">${esc(t("ck_c_rate", { source: v.own.source, time: v.own.time }))}</p></div>` : "";
-  return `<section class="ck-card${caDress(v.colour, v.dark)}"><header class="ck-head"><p class="ck-from" data-names="off">${esc(t("ck_from", { shop: v.shop }))}</p><h1>${esc(t("ck_k_basket"))}</h1></header>${items}${offers}${code}${card}${sums}${own}
+  return `<section class="ck-card${caDress(v.colour, v.dark)}"><header class="ck-head"><p class="ck-from" data-names="off">${esc(t("ck_from", { shop: v.shop }))}</p><h1>${esc(t("ck_k_basket"))}</h1></header>${v.layout === "b" ? `${sums}${own}${items}${offers}${code}${card}` : `${items}${offers}${code}${card}${sums}${own}`}
     ${v.online ? "" : noticeHtml(t, { level: "info", text: t("fd_go_online") })}<div class="ck-acts"><button type="button" class="${o.btn.primary}" data-act="ck:continue"${lock(v.online)}>${esc(t("ck_continue"))}</button></div><p class="ck-note ck-safe">${o.icon("ui-lock")}<span>${esc(t("ck_safe"))}</span></p></section>`;
 }
 export interface CaPlanView { shop: string; what: string; amount: number; most: number; every: "week" | "two_weeks" | "month"; trial: number; first: string; agreed: boolean; tried: boolean; state: "offer" | "waiting" | "on" | "stopped"; online: boolean; colour: string | null; dark: boolean; soonHtml: string }

@@ -26,7 +26,7 @@ class Cart:
         s.p, s.co = platform, platform.checkout
         s.signed = signed or (lambda m, country: s._country_ways(country))      # the ways the seller's signed provider offers; the sandbox offers all of the country's
         s.promos, s.uses, s.shops = {}, {}, {}      # (merchant, code digest) -> rule; digest -> {buyer: times}; merchant -> its settings
-        s.saved, s.plans, s.rates = {}, {}, {}
+        s.saved, s.plans, s.rates, s.sold = {}, {}, {}, {}
         s.counts, s.today, s.tests, s.tries = {}, {}, {}, {}
         s.co.on_answer.append(s._answered)
 
@@ -49,12 +49,20 @@ class Cart:
         return got
 
     def set_code(s, m, text, now=None, **rule):
-        """A discount code: {off_bp} or {off}, with least, ends_at, most_uses and each_once. Only its digest is kept."""
+        """A discount code: {off_bp} or {off}, with least, ends_at, most_uses and each_once. The seller sees their own codes; a buyer's typing is compared by its digest."""
         t = K.code_text(text)
         if not t: raise ValueError("a code has 4 to 24 plain letters and digits")
         if (rule.get("off_bp") is None) == (rule.get("off") is None): raise ValueError("a code takes off a share or an amount")
         if rule.get("off_bp") is not None and not 0 < C.whole(rule["off_bp"]) <= 10000 or rule.get("off") is not None and not C.whole(rule["off"]): raise ValueError("a code takes something off")
-        s.promos[(m, lookup_digest(m + "|" + t))] = {k: rule.get(k) for k in ("off_bp", "off", "least", "ends_at", "most_uses", "each_once")}
+        key = (m, lookup_digest(m + "|" + t))
+        if key in s.promos: raise ValueError("you already have this code")
+        s.promos[key] = {"text": t, **{k: rule.get(k) for k in ("off_bp", "off", "least", "ends_at", "most_uses", "each_once")}}
+
+    def codes(s, m): return [{**r, "uses": sum(s.uses.get(k, {}).values())} for k, r in s.promos.items() if k[0] == m]
+
+    def end_code(s, m, text, now=None):
+        """No new order can use it; orders that did keep it."""
+        s.promos[(m, lookup_digest(m + "|" + (K.code_text(text) or "")))]["ends_at"] = _now(now)
 
     # ---- the buyer's page
     def _cart(s, code, now):
@@ -187,6 +195,48 @@ class Cart:
         if x: x["most_paid"], x["last_used"] = max(x["most_paid"], p["amount"]), t
 
     # ---- subscriptions
+    def make_plan(s, m, by, what, amount, every, trial_days, most, now=None):
+        """What a seller offers: a page any buyer opens with its link. `what` is the seller's own words."""
+        why = K.plan_ok(every, trial_days, amount, most)
+        if why: return {"refused": why}
+        if not s._has(m, "recurring"): return {"refused": "plan"}
+        code = secrets.token_urlsafe(24); s.sold[lookup_digest(code)] = {"id": uuid7(), "merchant": m, "by": by, "what": str(what).strip()[:120], "amount": amount, "every": every, "trial": trial_days, "most": most, "currency": s.co._biz(m)["currency"], "open": True}
+        return {"code": code, "url": f"https://pay.lynkomni.com{C.RULES['link']['path']}#{code}"}
+
+    def plan_page(s, code):
+        x = s.sold.get(lookup_digest(code)); return {k: x[k] for k in ("what", "amount", "every", "trial", "most", "currency")} if x and x["open"] else None
+
+    def join_plan(s, code, buyer, agreed, now=None, channel="email", lang="en"):
+        """The buyer's yes to the payments, up to the highest price shown. Without it nothing starts."""
+        x = s.sold.get(lookup_digest(code))
+        if not x or not x["open"]: return {"refused": "ended"}
+        if agreed is not True: return {"refused": "not_agreed"}
+        if any(p["buyer"] == buyer and p["ref"] == x["id"] and p["state"] != "stopped" for p in s.plans.values()): return {"refused": "already_on"}
+        return s.start_plan(x["merchant"], buyer, x["amount"], x["every"], x["trial"], x["most"], x["id"], now, channel, lang)
+
+    def sold_plans(s, m, now=None):
+        """The seller's subscriptions: how many are on, the next payment's day and how many payments are held. Never who."""
+        today, out = int(_now(now) // K.DAY), []
+        for x in s.sold.values():
+            if x["merchant"] != m: continue
+            on = [p for p in s.plans.values() if p["ref"] == x["id"] and p["state"] == "on"]
+            out.append({**{k: x[k] for k in ("id", "what", "amount", "every", "trial", "most", "currency", "open")}, "buyers": len(on), "next": min([d for d in (K.plan_day(p["start"], p["trial"], p["every"], p["n"]) for p in on) if d >= today], default=None), "over": sum(p["amount"] > p["most"] for p in on)})
+        return out
+
+    def price_plan(s, m, i, amount):
+        """A new price for everyone on it: told before the next payment, and never taken from a buyer above what they agreed to."""
+        x = next((x for x in s.sold.values() if x["id"] == i and x["merchant"] == m), None)
+        if not x: raise ValueError("unknown subscription")
+        x["amount"] = C.whole(amount); x["most"] = max(x["most"], x["amount"])
+        for k, p in s.plans.items():
+            if p["ref"] == i: s.set_plan_price(m, k, amount)
+
+    def close_plan(s, m, i):
+        """No new buyer can join; the ones on it stay until they stop."""
+        x = next((x for x in s.sold.values() if x["id"] == i and x["merchant"] == m), None)
+        if not x: raise ValueError("unknown subscription")
+        x["open"] = False
+
     def start_plan(s, m, buyer, amount, every, trial_days, most, ref, now=None, channel="email", lang="en"):
         """A subscription waits until the provider holds the buyer's own instruction; `amount` is the price today, `most` the highest they agree to."""
         t = _now(now); why = K.plan_ok(every, trial_days, amount, most); biz = s.co._biz(m)
@@ -209,6 +259,11 @@ class Cart:
         x = s.plans.get(i)
         if not x or x["merchant"] != m: raise ValueError("unknown subscription")
         x["amount"] = C.whole(amount)
+
+    def agree_more(s, buyer, i, most):
+        """The buyer's own yes to a higher limit, held by the provider with their instruction."""
+        if s.plans.get(i, {}).get("buyer") != buyer: raise ValueError("unknown subscription")
+        s.plans[i]["most"] = C.whole(most)
 
     def stop_plan(s, buyer, i, now=None):
         if s.plans.get(i, {}).get("buyer") != buyer: raise ValueError("unknown subscription")
