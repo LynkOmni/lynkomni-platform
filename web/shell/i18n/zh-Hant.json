@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "8d4571517541701e1699f61b1891ca9dc358ed93ba6f34e81ac9abc805b9ed07",
  "texts": {
   "account_menu": "帳戶",
   "action_add": "新增第一個",
@@ -1466,6 +1466,7 @@
   "ppl_qu_j_left_from": "{n} 人在 {section} 等待時離開",
   "ppl_qu_j_hidden": "{n} 張票在更小的組中，不單獨顯示。",
   "ppl_qa_star_hint": "按 * 說一個示例問題。",
-  "emk_em_motion_driver_phone": "司機應用程式"
+  "emk_em_motion_driver_phone": "司機應用程式",
+  "emk_em_guard_gate_post": "門崗應用程式"
  }
 }

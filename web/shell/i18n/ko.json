@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "8d4571517541701e1699f61b1891ca9dc358ed93ba6f34e81ac9abc805b9ed07",
  "texts": {
   "account_menu": "계정",
   "action_add": "첫 항목 추가",
@@ -1466,6 +1466,7 @@
   "ppl_qu_j_left_from": "{section}에서 기다리다 떠난 사람 {n}명",
   "ppl_qu_j_hidden": "번호표 {n}장은 더 작은 그룹에 있어 따로 보여 주지 않습니다.",
   "ppl_qa_star_hint": "*를 누르면 예시 질문을 말합니다.",
-  "emk_em_motion_driver_phone": "운전자 앱"
+  "emk_em_motion_driver_phone": "운전자 앱",
+  "emk_em_guard_gate_post": "출입문 초소 앱"
  }
 }

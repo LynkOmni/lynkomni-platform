@@ -153,5 +153,38 @@
    "dropped"
   ],
   "rule": "A safe stop is only for a certified fitting on something on wheels or tracks that is standing still, asked by the owner with their PIN and a reason and agreed by a second person, over a live connection. It is looked at again at the moment it is sent. Only the fitting's own answer makes it confirmed. It is never queued offline, never by voice, never through the API and never by LynkAssist."
+ },
+ "gate": {
+  "plan": [
+   "owner",
+   "manager"
+  ],
+  "post": [
+   "staff",
+   "operator",
+   "manager",
+   "owner"
+  ],
+  "allow": [
+   "owner",
+   "manager"
+  ],
+  "early_s": 900,
+  "pass_s": [
+   300,
+   2592000
+  ],
+  "problems": [
+   "no_pass",
+   "too_early",
+   "too_late",
+   "other_driver",
+   "seal_differs",
+   "theft_mode"
+  ],
+  "never": [
+   "theft_mode"
+  ],
+  "rule": "A pass says which of the owner's own vehicles may leave, with whom, when and with which seal. The person at the gate checks it and decides: LynkOmni never opens or closes a barrier by itself. When something differs, the vehicle leaves only when an owner or a manager who is not the person at the gate agrees with a reason. One reported stolen never leaves on anyone's word at the gate: the owner ends theft mode first. A seal that differs is an alarm, never an accusation. A pass is used once. Works with no connection. No plate, name or place is in an event. LynkGate runs lanes, tolls and barriers (section 9) and reads these passes, never its own."
  }
 }

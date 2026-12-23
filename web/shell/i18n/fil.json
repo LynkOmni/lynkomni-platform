@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "8d4571517541701e1699f61b1891ca9dc358ed93ba6f34e81ac9abc805b9ed07",
  "texts": {
   "account_menu": "Account",
   "action_add": "Idagdag ang una",
@@ -1466,6 +1466,7 @@
   "ppl_qu_j_left_from": "{n} tao ang umalis habang naghihintay sa {section}",
   "ppl_qu_j_hidden": "{n} tiket ang nasa mas maliliit na grupo at hindi ipinapakita nang hiwalay.",
   "ppl_qa_star_hint": "Pindutin ang * para magsabi ng halimbawang tanong.",
-  "emk_em_motion_driver_phone": "App ng driver"
+  "emk_em_motion_driver_phone": "App ng driver",
+  "emk_em_guard_gate_post": "App ng tarangkahan"
  }
 }

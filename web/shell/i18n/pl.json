@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "8d4571517541701e1699f61b1891ca9dc358ed93ba6f34e81ac9abc805b9ed07",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Dodaj pierwszy",
@@ -1466,6 +1466,7 @@
   "ppl_qu_j_left_from": "Osoby, które odeszły, czekając w sekcji {section}: {n}",
   "ppl_qu_j_hidden": "Bilety w mniejszych grupach, niepokazywane osobno: {n}.",
   "ppl_qa_star_hint": "Naciśnij *, aby powiedzieć przykładowe pytanie.",
-  "emk_em_motion_driver_phone": "Aplikacja kierowcy"
+  "emk_em_motion_driver_phone": "Aplikacja kierowcy",
+  "emk_em_guard_gate_post": "Aplikacja posterunku"
  }
 }
