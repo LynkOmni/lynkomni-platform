@@ -41,7 +41,10 @@
   "/hardware",
   "/download/driver",
   "/brand",
-  "/roadmap"
+  "/roadmap",
+  "/developers/api",
+  "/developers/docs",
+  "/developers/sdks"
  ],
  "built_kinds": [
   "product"

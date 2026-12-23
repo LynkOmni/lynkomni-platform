@@ -39,7 +39,9 @@ export interface SiteData { products: SiteProduct[]; groups: SiteGroup[]; pages:
   /** What the Cookies page lists (catalog/storage.v1.json): every item kept on a device, the three kinds and what LynkOmni never does. */
   storage: { kinds: string[]; never: string[]; items: { id: string; place: string; kind: string; keep: string; synced: boolean }[] };
   /** Website pages planned for a later step (they say so plainly) and addresses removed for good (catalog/addresses.v1.json system gone). */
-  planned?: string[]; gone?: string[]; solutions?: SiteSolution[]; contacts?: Record<string, string[]> }
+  planned?: string[]; gone?: string[]; solutions?: SiteSolution[]; contacts?: Record<string, string[]>;
+  /** The families that have an API (catalog/apis.v1.json), for the developer pages. */
+  apis?: string[] }
 export type DemoDevice = "phone" | "tablet" | "computer";
 /** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
 export interface SiteLook { t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
@@ -426,6 +428,18 @@ export function roadmapHtml(d: SiteData, L: SiteLook): string {
     + (sorted(false).length ? reveal(list(t("ws_coming"), "web:roadmap-next", sorted(false))) : "")
     + reveal(`<p class="ws-solopen">${esc(t("ws_rm_idea"))}</p>${moreList(L, "web:roadmap", [["/feedback", t("seo_title_www-feedback")], ["/names", t("nm_az_title")]])}`);
 }
+/** The developer pages under LynkDev: the APIs (every product that has one, from catalog/apis.v1.json), the documentation and the
+ *  software kits. They state only what the API rules promise, name no price, and say plainly that the reference, guides and kits are
+ *  published when the APIs open (build section 11). */
+const DEV: { path: string; id: string; pre: string }[] = [{ path: "/developers/api", id: "api", pre: "ws_da" }, { path: "/developers/docs", id: "doc", pre: "ws_dc" }, { path: "/developers/sdks", id: "sdk", pre: "ws_dk" }];
+export function devHtml(d: SiteData, L: SiteLook, path: string): string {
+  const t = L.t, v = DEV.find((x) => x.path === path)!, name = (id: string): string => nameById(id) ?? t("ws_developers"), dev = name("dev");
+  const withApi = menuOrder(d.products.filter((p) => (d.apis ?? []).includes(p.family)).map((p) => ({ id: p.family, label: p.name, p })), L.lang).map((x) => x.p);
+  const apis = v.id === "api" && withApi.length ? `<div class="ws-sechead"><h2>${esc(t("ws_da_list"))}</h2></div><ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:apis">${withApi.map((p) => solCard(L, p)).join("")}</ul>` : "";
+  const others: [string, string][] = [["/developers", dev], ...DEV.filter((x) => x.path !== path).map((x) => [x.path, name(x.id)] as [string, string]), ["/enterprise/integrations", t("ws_in_nav")]];
+  return plainHero(L, [["/", t("ws_home")], ["/developers", dev], [path, name(v.id)]], name(v.id), t(`${v.pre}_title`), t(`${v.pre}_lead`))
+    + reveal(`${pointList(t, v.pre, 3)}<p class="ws-soon ws-after" role="status">${L.icon("ui-info")}<span>${esc(t("ws_dv_soon"))}</span></p>${apis}${moreList(L, "web:developers", others)}`);
+}
 /** The pages for organisations that work with LynkOmni (Enterprise, Custom Integrations, Partner Program, Accountants, Become an
  *  Agent, Suppliers, Advertise): each says only what the rules already promise, names no price, and shows the address
  *  catalog/contacts.v1.json gives for that page. */
@@ -565,6 +579,7 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/download/driver") return driverHtml(d, L);
   if (path === "/brand") return brandHtml(d, L);
   if (path === "/roadmap") return roadmapHtml(d, L);
+  if (DEV.some((v) => v.path === path)) return devHtml(d, L, path);
   if (BIZ.some((b) => b.path === path)) return bizHtml(d, L, path);
   if (path === "/trust") return trustHtml(d, L);
   if (path === "/trust/security") return trustSecurityHtml(d, L);
