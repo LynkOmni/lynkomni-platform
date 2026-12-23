@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "32670037767702e8033c9e25891846f525c5a32bff3b141fe43a982b220bb4cc",
+ "source_sha256": "9d7b6da162078c654a188c97e5e02a98ba369171cdf4e89fc265b9c0632f092a",
  "texts": {
   "account_menu": "खाता",
   "action_add": "पहला जोड़ें",
@@ -1468,6 +1468,7 @@
   "ppl_qa_star_hint": "उदाहरण का सवाल बोलने के लिए * दबाएँ।",
   "emk_em_motion_driver_phone": "ड्राइवर ऐप",
   "emk_em_motion_dispatch_desk": "डिस्पैच डेस्क",
-  "emk_em_sentry_control_room": "नियंत्रण कक्ष"
+  "emk_em_sentry_control_room": "नियंत्रण कक्ष",
+  "emk_em_motion_tracker_phone": "ट्रैकर ऐप"
  }
 }

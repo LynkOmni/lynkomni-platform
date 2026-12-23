@@ -959,7 +959,9 @@
       "5"
      ],
      "part": "The \"Track\" box on the website; public help on tracking",
-     "done": {}
+     "done": {
+      "5": "v0.281.0"
+     }
     },
     {
      "sections": [
@@ -1072,7 +1074,9 @@
       "5"
      ],
      "part": "The website: header menu, folding footer, phone menu, sticky button, product and pricing pages",
-     "done": {},
+     "done": {
+      "5": "v0.281.0"
+     },
      "progress": {
       "5": [
        "v0.134.0: step 1, the website header (every product in its group, Solutions, Pricing, Developers, country and language, Open LynkOmni, the folding phone menu), a page for every product and the pricing page, from the registers"
@@ -2253,7 +2257,9 @@
       "5"
      ],
      "part": "Pricing page Developers tab with the API price list in 38 languages (updated in section 11)",
-     "done": {}
+     "done": {
+      "5": "v0.281.0"
+     }
     },
     {
      "sections": [
