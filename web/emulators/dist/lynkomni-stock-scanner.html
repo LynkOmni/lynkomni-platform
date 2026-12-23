@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-f6X8h4SFL5Xhn/RYafzoefDeSnIic/VgdmvYP+nBCbw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-aRbDQneKfENapBjusSbgEtQTWAcDWnnvfAy6Qk7DXqk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkStock Scanner</title>
 <meta name="description" content="Interactive emulator of a rugged handheld stock scanner: scan to count, receive a supplier delivery, move stock and see low and negative stock, all offline.">
@@ -7482,8 +7482,45 @@ function pickNext(waiting, servedSincePriority, nowMinute, balance = PRIORITY_BA
         return normal[0].id;
     return [...live].sort((a, b) => (appt(a) ?? 0) - (appt(b) ?? 0) || a.seq - b.seq)[0].id;
 }
+function lineOrder(waiting, servedSincePriority, nowMinute, balance = PRIORITY_BALANCE) {
+    const live = waiting.filter((t) => !t.held), out = [];
+    let since = servedSincePriority;
+    const appt = (t) => t.appointment ?? null, bySeq = (a, b) => a.seq - b.seq;
+    const appts = live.filter((t) => appt(t) !== null).sort((a, b) => appt(a) - appt(b) || a.seq - b.seq), due = appts.filter((t) => appt(t) <= nowMinute + APPOINTMENT_GRACE_MINUTES);
+    const normal = live.filter((t) => !t.priority && appt(t) === null).sort(bySeq), prio = live.filter((t) => t.priority && appt(t) === null).sort(bySeq);
+    for (const t of due) {
+        out.push(t.id);
+        since = t.priority ? 0 : since + 1;
+    }
+    for (let n = 0, p = 0; n < normal.length || p < prio.length;) {
+        if (p < prio.length && (since >= balance || n >= normal.length)) {
+            out.push(prio[p++].id);
+            since = 0;
+        }
+        else {
+            out.push(normal[n++].id);
+            since += 1;
+        }
+    }
+    return [...out, ...appts.slice(due.length).map((t) => t.id)];
+}
 const placeOf = (id, order) => order.indexOf(id) + 1;
 const waitMinutes = (place, avg, open) => (open < 1 ? null : Math.ceil((place * avg) / open));
+function minutesLeft(opens, closes, minute) {
+    if (opens % 1440 === closes % 1440)
+        return 1440;
+    if (opens < closes)
+        return minute >= opens && minute < closes ? closes - minute : null;
+    return minute >= opens ? 1440 - minute + closes : minute < closes ? closes - minute : null;
+}
+const LONGEST_SERVICE_MINUTES = 240;
+const learned = (hundredths, seconds) => (seconds > 0 && seconds <= LONGEST_SERVICE_MINUTES * 60 ? Math.max(50, Math.floor((hundredths * 9 + Math.floor((seconds * 100) / 60) + 5) / 10)) : hundredths);
+const usualMinutes = (hundredths) => Math.max(1, Math.floor((hundredths + 50) / 100));
+function seqBetween(order, id, seqs, special = new Set()) {
+    const i = order.indexOf(id), before = order.slice(0, i).filter((t) => !special.has(t)), after = order.slice(i + 1).filter((t) => !special.has(t));
+    const low = before.length ? seqs[before[before.length - 1]] : after.length ? seqs[after[0]] - 1 : 0;
+    return after.length ? (low + seqs[after[0]]) / 2 : low + 0.5;
+}
 function putBack(order, id, missedMinute, nowMinute) {
     if (nowMinute - missedMinute > PUT_BACK_MINUTES)
         return null;

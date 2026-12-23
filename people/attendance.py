@@ -15,15 +15,15 @@ What happens here, in the order a manager and a person meet it:
 Personal details (the full ID number, the IDCN, the PIN, contacts, names) live only in the PII vault, by reference; no event
 carries one. In production the vault is encrypted (provider ledger: later)."""
 import hashlib, hmac, json, secrets, time
-from datetime import date, datetime
-from zoneinfo import ZoneInfo
+from datetime import datetime
 
 from contract.tools.validate_contract import uuid4
 from core import attendance as R, regions
+from people import common
+from people.common import EPOCH_DAY  # noqa: F401  (day numbers are counted from here)
 from services import billing
 
 DAY = 86400
-EPOCH_DAY = date(1970, 1, 1).toordinal()
 REQUEST_REMINDER_DAYS = (7, 14, 25)
 REQUEST_DELETE_AFTER_DAYS = 30
 VISITOR_ID_KEPT_DAYS = 30
@@ -94,8 +94,7 @@ class Attendance:
         s._need_manager(merchant, by)
         limit = s._ent(merchant)["branches"]
         if limit is not None and s.db.execute("select count(*) from at_places where merchant=?", (merchant,)).fetchone()[0] >= limit: raise PermissionError("branch_limit_for_tier")
-        zone = tz or regions.country(country).get("tz") or "UTC"
-        ZoneInfo(zone)                                              # a time zone nobody knows stops here
+        zone = common.zone_of(country, tz)
         group = s.db.execute("select group_id from at_places where place_id=? and merchant=?", (join_group_of, merchant)).fetchone()[0] if join_group_of else uuid4()
         place = uuid4()
         s.db.execute("insert into at_places values(?,?,?,?,?,?)", (place, merchant, group, shift_end_min, country, zone)); s._log(merchant, by, "place_added", now=now); s.db.commit()
@@ -104,12 +103,8 @@ class Attendance:
         r = s.db.execute("select merchant, group_id, shift_end_min, country, tz from at_places where place_id=?", (place,)).fetchone()
         if not r: raise KeyError("no such place")
         return dict(zip(("merchant", "group", "shift_end_min", "country", "tz"), r))
-    def _local(s, tz, at):
-        """The place's own day number (days since 1 January 1970 on its calendar) and minute of the day."""
-        t = datetime.fromtimestamp(at, ZoneInfo(tz)); return t.date().toordinal() - EPOCH_DAY, t.hour * 60 + t.minute
-    def _midnight(s, tz, day, minutes=0):
-        """The moment a place's clock shows this many minutes after midnight of a day; clocks going forward or back are followed."""
-        d = date.fromordinal(EPOCH_DAY + day + minutes // 1440); return datetime(d.year, d.month, d.day, minutes % 1440 // 60, minutes % 60, tzinfo=ZoneInfo(tz)).timestamp()
+    def _local(s, tz, at): return common.local(tz, at)
+    def _midnight(s, tz, day, minutes=0): return common.midnight(tz, day, minutes)
     def _tz(s, member):
         """The clock of the person's place; a person who is gone or unknown has no hours, on any clock."""
         r = s.db.execute("select p.tz from at_members m join at_places p on p.place_id=m.place where m.member_id=?", (member,)).fetchone(); return r[0] if r else "UTC"

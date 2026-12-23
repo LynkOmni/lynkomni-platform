@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-UWb3JWykFXBQzmkS25VsN+H548llYAhT9y1o8LGniuE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-SMykfj+Jy2yLdNknZ4/6sBJY/5QMSDMMZvzMneWKAJ0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkKiosk</title>
 <meta name="description" content="Interactive emulator of LynkKiosk, the self-service kiosk: check in or out with LynkAttend, take a ticket with LynkQueue and give an answer with LynkSurvey, by touch or by buttons only, with or without internet.">
@@ -7670,8 +7670,45 @@ function pickNext(waiting, servedSincePriority, nowMinute, balance = PRIORITY_BA
         return normal[0].id;
     return [...live].sort((a, b) => (appt(a) ?? 0) - (appt(b) ?? 0) || a.seq - b.seq)[0].id;
 }
+function lineOrder(waiting, servedSincePriority, nowMinute, balance = PRIORITY_BALANCE) {
+    const live = waiting.filter((t) => !t.held), out = [];
+    let since = servedSincePriority;
+    const appt = (t) => t.appointment ?? null, bySeq = (a, b) => a.seq - b.seq;
+    const appts = live.filter((t) => appt(t) !== null).sort((a, b) => appt(a) - appt(b) || a.seq - b.seq), due = appts.filter((t) => appt(t) <= nowMinute + APPOINTMENT_GRACE_MINUTES);
+    const normal = live.filter((t) => !t.priority && appt(t) === null).sort(bySeq), prio = live.filter((t) => t.priority && appt(t) === null).sort(bySeq);
+    for (const t of due) {
+        out.push(t.id);
+        since = t.priority ? 0 : since + 1;
+    }
+    for (let n = 0, p = 0; n < normal.length || p < prio.length;) {
+        if (p < prio.length && (since >= balance || n >= normal.length)) {
+            out.push(prio[p++].id);
+            since = 0;
+        }
+        else {
+            out.push(normal[n++].id);
+            since += 1;
+        }
+    }
+    return [...out, ...appts.slice(due.length).map((t) => t.id)];
+}
 const placeOf = (id, order) => order.indexOf(id) + 1;
 const waitMinutes = (place, avg, open) => (open < 1 ? null : Math.ceil((place * avg) / open));
+function minutesLeft(opens, closes, minute) {
+    if (opens % 1440 === closes % 1440)
+        return 1440;
+    if (opens < closes)
+        return minute >= opens && minute < closes ? closes - minute : null;
+    return minute >= opens ? 1440 - minute + closes : minute < closes ? closes - minute : null;
+}
+const LONGEST_SERVICE_MINUTES = 240;
+const learned = (hundredths, seconds) => (seconds > 0 && seconds <= LONGEST_SERVICE_MINUTES * 60 ? Math.max(50, Math.floor((hundredths * 9 + Math.floor((seconds * 100) / 60) + 5) / 10)) : hundredths);
+const usualMinutes = (hundredths) => Math.max(1, Math.floor((hundredths + 50) / 100));
+function seqBetween(order, id, seqs, special = new Set()) {
+    const i = order.indexOf(id), before = order.slice(0, i).filter((t) => !special.has(t)), after = order.slice(i + 1).filter((t) => !special.has(t));
+    const low = before.length ? seqs[before[before.length - 1]] : after.length ? seqs[after[0]] - 1 : 0;
+    return after.length ? (low + seqs[after[0]]) / 2 : low + 0.5;
+}
 function putBack(order, id, missedMinute, nowMinute) {
     if (nowMinute - missedMinute > PUT_BACK_MINUTES)
         return null;
@@ -8720,6 +8757,7 @@ class QueueDesk {
     devices = [];
     history = [];
     seq = 0;
+    retired = {};
     servedSincePriority = 0;
     earlierThisMonth = 0;
     section = "SRV";
@@ -8764,10 +8802,10 @@ class QueueDesk {
     has(kind) { if (kind === "printer" && this.ownPrinter)
         return true; return (this.plan.own_hardware || !QU_NO_DISPLAY.includes(kind)) && this.devices.some((d) => d.kind === kind && !d.locked && d.state === "confirmed"); }
     closedWhy(section) {
-        const s = this.sec(section), m = this.minute();
-        if (!s || m < s.opens || m >= s.closes)
+        const s = this.sec(section), left = s ? minutesLeft(s.opens, s.closes, this.minute()) : null;
+        if (!s || left === null)
             return "section_closed";
-        if (s.lastBefore > 0 && m >= s.closes - s.lastBefore)
+        if (left < 1440 && s.lastBefore > 0 && left <= s.lastBefore)
             return "after_last_ticket_time";
         if (this.plan.extra_place_cents === null && this.earlierThisMonth >= this.plan.tickets_per_place_month)
             return "free_limit_reached";
@@ -8778,9 +8816,11 @@ class QueueDesk {
         if (!s)
             return false;
         const w = waitMinutes(this.waiting(section).length + 1, s.avg, Math.max(1, this.openCounters(section)));
-        return w !== null && this.minute() + w > s.closes;
+        const left = minutesLeft(s.opens, s.closes, this.minute());
+        return w !== null && left !== null && w > left;
     }
     issue(section, priority, via, phone = false, quiet = false) {
+        this.tidy();
         const s = this.sec(section);
         this.refused = "";
         if (!s || !s.block) {
@@ -8804,6 +8844,10 @@ class QueueDesk {
         s.last = c;
         this.seq += 1;
         const tk = { id: newId(), section, first: section, code: c, seq: this.seq, priority, state: "waiting", calls: 0, counter: null, at: this.now(), via, phone, lateUsed: false, missedAt: null, told: false, pager: null, calledAt: null, doneAt: null, steps: [{ section, at: this.minuteAbs(), called: null, done: null, outcome: null }] };
+        {
+            const left = minutesLeft(s.opens, s.closes, this.minute());
+            tk.until = this.minuteAbs() + (left === 1440 ? 1440 : 1440 - ((this.minute() - s.opens + 1440) % 1440));
+        }
         this.tickets.push(tk);
         this.lastTicket = tk.id;
         if (quiet)
@@ -8821,6 +8865,12 @@ class QueueDesk {
         this.log("given", tk, via === "reception" ? "staff" : "person");
         return tk;
     }
+    tidy() { for (const t of this.tickets)
+        if ((t.state === "waiting" || t.state === "missed") && t.until !== undefined && this.minuteAbs() >= t.until) {
+            t.state = "not_served_today";
+            t.doneAt = this.now();
+            this.step(t, { done: this.minuteAbs(), outcome: "not_served_today" });
+        } }
     minuteAbs() { return Math.floor(this.now() / 60000); }
     step(tk, set) { const s = tk.steps[tk.steps.length - 1]; if (s)
         Object.assign(s, set); }
@@ -8839,15 +8889,10 @@ class QueueDesk {
         const ids = [];
         let since = this.servedSincePriority;
         for (const sc of sections ?? this.sections.map((s) => s.code)) {
-            const left = this.waiting(sc).map((t) => ({ id: t.id, seq: t.seq, priority: t.priority }));
-            while (left.length) {
-                const id = pickNext(left, since, this.minute(), this.balance);
-                if (!id)
-                    break;
+            const left = this.waiting(sc), first = new Set(left.filter((t) => t.priority).map((t) => t.id));
+            for (const id of lineOrder(left.map((t) => ({ id: t.id, seq: t.seq, priority: t.priority })), since, this.minute(), this.balance)) {
                 ids.push(id);
-                const i = left.findIndex((x) => x.id === id);
-                since = left[i].priority ? 0 : since + 1;
-                left.splice(i, 1);
+                since = first.has(id) ? 0 : since + 1;
             }
         }
         return ids;
@@ -8856,9 +8901,9 @@ class QueueDesk {
     placeOf(tk) { const i = this.order([tk.section]).indexOf(tk.id); return i < 0 ? null : i + 1; }
     waitOf(tk) { const p = this.placeOf(tk), s = this.sec(tk.section); return p === null || !s ? null : waitMinutes(p, s.avg, Math.max(1, this.openCounters(tk.section))); }
     reseq(tk, order) {
-        const i = order.indexOf(tk.id), before = i > 0 ? this.tk(order[i - 1]).seq : 0, after = i + 1 < order.length ? this.tk(order[i + 1]).seq : before + 2;
-        tk.seq = (before + after) / 2;
-        if (i > 0)
+        const seqs = Object.fromEntries(order.map((x) => [x, this.tk(x).seq])), special = new Set(order.filter((x) => x !== tk.id && this.tk(x).priority));
+        tk.seq = seqBetween(order, tk.id, seqs, special);
+        if (order.indexOf(tk.id) > 0)
             tk.priority = false;
     }
     counter(id) { return this.counters.find((c) => c.id === id); }
@@ -8871,6 +8916,7 @@ class QueueDesk {
         this.log(`counter_${state}`, null);
     }
     callNext(id) {
+        this.tidy();
         const c = this.counter(id);
         if (!c || c.state !== "open" || c.serving)
             return null;
@@ -8913,11 +8959,13 @@ class QueueDesk {
         tk.pager = how === "served" ? null : tk.pager;
         this.step(tk, { done: this.minuteAbs(), outcome: how });
         if (how === "missed")
-            tk.missedAt = this.minute();
+            tk.missedAt = this.minuteAbs();
         else {
-            const sec = this.sec(tk.section), took = tk.calledAt ? (tk.doneAt - tk.calledAt) / 60000 : 0;
-            if (sec && took > 0)
-                sec.avg = Math.max(1, Math.round((sec.avg * 9 + took) / 10));
+            const sec = this.sec(tk.section), took = tk.calledAt ? Math.floor((tk.doneAt - tk.calledAt) / 1000) : 0;
+            if (sec) {
+                sec.usual = learned(sec.usual ?? sec.avg * 100, took);
+                sec.avg = usualMinutes(sec.usual);
+            }
         } // the wait time learns by itself
         this.emit(how === "served" ? "TicketServed" : "TicketMissed", how === "served" ? { ticket_id: tk.id, counter_id: c.id } : { ticket_id: tk.id });
         this.log(how, tk);
@@ -8937,12 +8985,12 @@ class QueueDesk {
         this.emit("TicketSentTo", { ticket_id: tk.id, to_section: to });
         this.log("sent_to", tk);
     }
-    canPutBack(tk) { return tk.state === "missed" && tk.missedAt !== null && this.minute() - tk.missedAt <= PUT_BACK_MINUTES && this.minute() >= tk.missedAt; }
+    canPutBack(tk) { return tk.state === "missed" && tk.missedAt !== null && this.minuteAbs() - tk.missedAt <= PUT_BACK_MINUTES; }
     putBack(id) {
         const tk = this.tk(id);
         if (!tk || !this.canPutBack(tk))
             return;
-        const o = putBack([...this.order([tk.section]), tk.id], tk.id, tk.missedAt ?? 0, this.minute());
+        const o = putBack([...this.order([tk.section]), tk.id], tk.id, tk.missedAt ?? 0, this.minuteAbs());
         if (!o)
             return;
         this.reseq(tk, o);
@@ -9009,13 +9057,18 @@ class QueueDesk {
         if (this.sectionWhy())
             return;
         const sc = this.draft.code.trim().toUpperCase();
-        this.sections.push({ code: sc, key: null, name: this.draft.name.trim(), opens: 8 * 60, closes: 17 * 60, lastBefore: 30, avg: 4, last: null, block: reserveBlock(null) });
+        this.sections.push({ code: sc, key: null, name: this.draft.name.trim(), opens: 8 * 60, closes: 17 * 60, lastBefore: 30, avg: 4, last: this.retired[sc] ?? null, block: reserveBlock(this.retired[sc] ?? null) });
         this.draft = { code: "", name: "" };
         this.log("section_added", null);
     }
     removeSection(sc) {
         if (this.sections.length < 2 || this.tickets.some((t) => t.section === sc && (t.state === "waiting" || t.state === "called")))
             return;
+        {
+            const gone = this.sec(sc);
+            if (gone?.block)
+                this.retired[sc] = [gone.block.last, ...this.devices.flatMap((d) => (d.standby ? [d.standby.last] : []))].sort((a, b) => index(b) - index(a))[0];
+        }
         this.sections = this.sections.filter((s) => s.code !== sc);
         for (const c of this.counters) {
             c.sections = c.sections.filter((x) => x !== sc);
@@ -9027,8 +9080,7 @@ class QueueDesk {
         this.log("section_removed", null);
     }
     setHours(sc, field, minutes) { const s = this.sec(sc); if (!s || !Number.isInteger(minutes) || minutes < 0 || minutes > 24 * 60)
-        return; s[field] = minutes; if (s.closes <= s.opens)
-        s.closes = Math.min(24 * 60, s.opens + 60); }
+        return; s[field] = minutes; } // closing earlier than opening is a night section; the same time is open day and night
     canAddCounter() { return this.plan.counters_per_place === null || this.counters.length < this.plan.counters_per_place; }
     addCounter() { if (!this.canAddCounter())
         return; this.counters.push({ id: newId(), n: this.counters.length + 1, state: "closed", serving: null, sections: [this.sections[0].code] }); this.log("counter_added", null); }

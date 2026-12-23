@@ -7733,6 +7733,266 @@
    "proves": [],
    "status": "passed",
    "report": "tests/test_johnny_att.py; project doc claude/lynkomni-lynkattend-tasks.md"
+  },
+  {
+   "id": "QUE-01",
+   "title": "An emergency room never closes and nobody is dropped at midnight",
+   "does": "An emergency room never closes and nobody is dropped at midnight",
+   "products": [
+    "lynkqueue"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkQueue alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_que.py; project doc claude/lynkomni-lynkqueue-tasks.md"
+  },
+  {
+   "id": "QUE-02",
+   "title": "A night clinic from eight in the evening to six in the morning",
+   "does": "A night clinic from eight in the evening to six in the morning",
+   "products": [
+    "lynkqueue"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkQueue alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_que.py; project doc claude/lynkomni-lynkqueue-tasks.md"
+  },
+  {
+   "id": "QUE-03",
+   "title": "Five cities open at eight on their own clocks",
+   "does": "Five cities open at eight on their own clocks",
+   "products": [
+    "lynkqueue"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkQueue alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_que.py; project doc claude/lynkomni-lynkqueue-tasks.md"
+  },
+  {
+   "id": "QUE-04",
+   "title": "A government hall serves twelve hundred people in the fair order",
+   "does": "A government hall serves twelve hundred people in the fair order",
+   "products": [
+    "lynkqueue"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkQueue alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_que.py; project doc claude/lynkomni-lynkqueue-tasks.md"
+  },
+  {
+   "id": "QUE-05",
+   "title": "A tablet with a flat battery loses nothing when it comes back",
+   "does": "A tablet with a flat battery loses nothing when it comes back",
+   "products": [
+    "lynkqueue"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkQueue alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_que.py; project doc claude/lynkomni-lynkqueue-tasks.md"
+  },
+  {
+   "id": "QUE-06",
+   "title": "A stadium gives two thousand tickets and half of them without internet",
+   "does": "A stadium gives two thousand tickets and half of them without internet",
+   "products": [
+    "lynkqueue"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkQueue alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_que.py; project doc claude/lynkomni-lynkqueue-tasks.md"
+  },
+  {
+   "id": "QUE-07",
+   "title": "The place on the phone is the place in the hall through a wild morning",
+   "does": "The place on the phone is the place in the hall through a wild morning",
+   "products": [
+    "lynkqueue"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkQueue alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_que.py; project doc claude/lynkomni-lynkqueue-tasks.md"
+  },
+  {
+   "id": "QUE-08",
+   "title": "Your turn is told at once in the person's language, and never hours late",
+   "does": "Your turn is told at once in the person's language, and never hours late",
+   "products": [
+    "lynkqueue"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkQueue alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_que.py; project doc claude/lynkomni-lynkqueue-tasks.md"
+  },
+  {
+   "id": "QUE-09",
+   "title": "Last night's requests never take this morning's first numbers",
+   "does": "Last night's requests never take this morning's first numbers",
+   "products": [
+    "lynkqueue"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkQueue alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_que.py; project doc claude/lynkomni-lynkqueue-tasks.md"
+  },
+  {
+   "id": "QUE-10",
+   "title": "A section that comes back never gives an old number again",
+   "does": "A section that comes back never gives an old number again",
+   "products": [
+    "lynkqueue"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkQueue alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_que.py; project doc claude/lynkomni-lynkqueue-tasks.md"
+  },
+  {
+   "id": "QUE-11",
+   "title": "The waiting time learns from real visits and not from a forgotten counter",
+   "does": "The waiting time learns from real visits and not from a forgotten counter",
+   "products": [
+    "lynkqueue"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkQueue alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_que.py; project doc claude/lynkomni-lynkqueue-tasks.md"
+  },
+  {
+   "id": "QUE-12",
+   "title": "One visit through four sections is one ticket and one bill",
+   "does": "One visit through four sections is one ticket and one bill",
+   "products": [
+    "lynkqueue"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkQueue alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_que.py; project doc claude/lynkomni-lynkqueue-tasks.md"
+  },
+  {
+   "id": "QUE-13",
+   "title": "A person who missed the call waits for three and not for the whole hall",
+   "does": "A person who missed the call waits for three and not for the whole hall",
+   "products": [
+    "lynkqueue"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkQueue alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_que.py; project doc claude/lynkomni-lynkqueue-tasks.md"
+  },
+  {
+   "id": "QUE-14",
+   "title": "The free plan turns nobody away on the day and starts again on the first",
+   "does": "The free plan turns nobody away on the day and starts again on the first",
+   "products": [
+    "lynkqueue"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkQueue alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_que.py; project doc claude/lynkomni-lynkqueue-tasks.md"
+  },
+  {
+   "id": "QUE-15",
+   "title": "A chain of seven branches is billed to the cent",
+   "does": "A chain of seven branches is billed to the cent",
+   "products": [
+    "lynkqueue"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkQueue alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_que.py; project doc claude/lynkomni-lynkqueue-tasks.md"
+  },
+  {
+   "id": "QUE-16",
+   "title": "A stolen tablet gives nothing calls nobody and tells nothing",
+   "does": "A stolen tablet gives nothing calls nobody and tells nothing",
+   "products": [
+    "lynkqueue"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkQueue alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_que.py; project doc claude/lynkomni-lynkqueue-tasks.md"
+  },
+  {
+   "id": "QUE-17",
+   "title": "A friend let in through the priority button is seen and nobody is accused",
+   "does": "A friend let in through the priority button is seen and nobody is accused",
+   "products": [
+    "lynkqueue"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkQueue alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_que.py; project doc claude/lynkomni-lynkqueue-tasks.md"
+  },
+  {
+   "id": "QUE-18",
+   "title": "Two hundred phone numbers are used for one visit and forgotten after thirty days",
+   "does": "Two hundred phone numbers are used for one visit and forgotten after thirty days",
+   "products": [
+    "lynkqueue"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkQueue alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_que.py; project doc claude/lynkomni-lynkqueue-tasks.md"
+  },
+  {
+   "id": "QUE-19",
+   "title": "The month's report is right to the minute, in the hours people know",
+   "does": "The month's report is right to the minute, in the hours people know",
+   "products": [
+    "lynkqueue"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkQueue alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_que.py; project doc claude/lynkomni-lynkqueue-tasks.md"
+  },
+  {
+   "id": "QUE-20",
+   "title": "A field clinic works twelve days without a link",
+   "does": "A field clinic works twelve days without a link",
+   "products": [
+    "lynkqueue"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkQueue alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_que.py; project doc claude/lynkomni-lynkqueue-tasks.md"
   }
  ]
 }
