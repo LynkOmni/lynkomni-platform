@@ -1419,7 +1419,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/developers.py"
   },
   {
    "id": "app-automations",
@@ -1453,7 +1454,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/developers.py"
   },
   {
    "id": "usage-alert",
@@ -1469,7 +1471,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/developers.py"
   },
   {
    "id": "docs-assistant",
@@ -3973,7 +3976,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/developers.py"
   },
   {
    "id": "api-end-of-life",
@@ -3989,7 +3993,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/developers.py"
   },
   {
    "id": "usage-low-alert",

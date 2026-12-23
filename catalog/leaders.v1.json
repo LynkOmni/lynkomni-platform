@@ -1345,14 +1345,119 @@
    "name": "LynkDev",
    "kind": "product",
    "home_section": "11",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Stripe's developer platform (owner, 23 December 2026), with Shopify and Twilio compared",
+   "sources": [
+    "https://docs.stripe.com/workbench/overview",
+    "https://docs.stripe.com/development",
+    "https://docs.stripe.com/webhooks",
+    "https://hookdeck.com/webhooks/stripe/guide-duplicates-ordering-retries-timeouts",
+    "https://apievangelist.com"
+   ],
+   "gaps": [
+    {
+     "id": "keys_and_limits",
+     "leader": "Standard and restricted keys, network limits, roll with an overlap",
+     "lynkomni": "Every key is limited by name to what its app asked for; it always ends within a year; networks, roll with an overlap, a fresh proof of the person for a live key, and a key seen in public code is stopped at once",
+     "built": true,
+     "where": "core/developers.py, services/developers.py, tests/test_developers.py"
+    },
+    {
+     "id": "consent_per_permission",
+     "leader": "Platform accounts connect to a business",
+     "lynkomni": "The business allows each permission by name and takes it back at once, waiting notices included, and sees every look at its data",
+     "built": true,
+     "where": "core/developers.py, services/developers.py, tests/test_developers.py"
+    },
+    {
+     "id": "safe_repeats",
+     "leader": "Repeat keys on writes",
+     "lynkomni": "A repeat key is required to make anything, kept 30 days, refused for a changed request, never counted twice, and free again after our own fault",
+     "built": true,
+     "where": "core/developers.py, services/developers.py, tests/test_developers.py"
+    },
+    {
+     "id": "signed_notices",
+     "leader": "Signed notices tried again for three days; a stopped endpoint loses the rest",
+     "lynkomni": "Thin signed notices with a number for their order, tried for three days; what comes while an endpoint is stopped is kept and sent again on request; private networks refused at every send",
+     "built": true,
+     "where": "core/developers.py, services/developers.py, tests/test_developers.py"
+    },
+    {
+     "id": "errors_with_fix",
+     "leader": "Recent errors with suggestions",
+     "lynkomni": "Every refusal gives its reason and its fix, in the answer, the log and the day's health",
+     "built": true,
+     "where": "core/developers.py, services/developers.py, tests/test_developers.py"
+    },
+    {
+     "id": "spending_limit",
+     "leader": "Usage prices on the bill",
+     "lynkomni": "A month's limit the developer sets; without one nothing above the plan is charged",
+     "built": true,
+     "where": "core/developers.py, services/developers.py, tests/test_developers.py"
+    },
+    {
+     "id": "console",
+     "leader": "A console in the browser: overview, logs, errors, health, events, endpoints",
+     "lynkomni": "Not yet: the developer portal on every device, in every language",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "explorer",
+     "leader": "An explorer that builds a request and prints its code; a shell",
+     "lynkomni": "Not yet: the explorer and practice data for every API",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "records_inspector",
+     "leader": "Any record with its related records, requests and events",
+     "lynkomni": "Not yet: the same for every LynkOmni record, with who changed it",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "command_line",
+     "leader": "A command line tool that sends notices to the developer's own computer",
+     "lynkomni": "Not yet: the same tool, also working offline on practice data",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "agents_door",
+     "leader": "A door for AI agents with logs of each tool call",
+     "lynkomni": "Not yet: the agents' door on LynkAssist's rules: consent, limits and approval by a person",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "infrastructure_as_code",
+     "leader": "Resources managed as code; batch jobs from one file",
+     "lynkomni": "Not yet: settings as a file with a preview, and batch jobs with a check report",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "cloud_destinations",
+     "leader": "Notices to cloud event services",
+     "lynkomni": "Not yet: queues of the large clouds and a stream, beside web addresses",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "sandboxes",
+     "leader": "Several separate practice places for a team",
+     "lynkomni": "Not yet: separate practice places that can be filled, moved in time and reset",
+     "built": false,
+     "build_in": "11"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [
     "PLT-01"
    ],
-   "status": "to_find"
+   "status": "building"
   },
   {
    "id": "lynkbooking",

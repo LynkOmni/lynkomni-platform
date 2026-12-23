@@ -4260,6 +4260,21 @@
    "blocks_note": "/about/leadership"
   },
   {
+   "id": "webhook_secret_key",
+   "name": "The key that locks webhook signing secrets, in a key service",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "There is no cloud account yet (owner action, Google Cloud account); until then the key comes from the environment (LYNK_SECRETS_KEY), or the development key in tests and sandboxes.",
+   "placeholders": [
+    {
+     "file": "core/secretbox.py",
+     "token": "DEV_KEY"
+    }
+   ],
+   "done_when": "The key is held by a key service, changed on a schedule, and a restore drill opens old secrets with it.",
+   "blocks_note": "sending signed notices to real apps"
+  },
+  {
    "id": "position_store_keys",
    "name": "The position store's master key in a key service",
    "blocks": [],
