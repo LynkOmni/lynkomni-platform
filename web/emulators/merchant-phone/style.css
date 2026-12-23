@@ -66,6 +66,7 @@ button, input, select { font: inherit; color: inherit; }
 .card { padding: 12px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .card h2 { margin: 0; font: 700 14px var(--font-heading); display: flex; gap: 6px; align-items: center; min-width: 0; }
 .card p { margin: 0; color: var(--text-secondary); font-size: 13px; }
+.card .lf-msg p { color: inherit; }   /* a message inside a card keeps its own status colour */
 .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 .kpi { display: flex; flex-direction: column; min-width: 0; }
 .kpi span { font-size: 12px; color: var(--text-secondary); }
@@ -324,6 +325,8 @@ button, input, select { font: inherit; color: inherit; }
 .ms-tabs { gap: 6px; }
 .ms-tabs .pk-chip { display: inline-flex; align-items: center; gap: 6px; overflow-wrap: anywhere; }
 .ms-n { display: inline-grid; place-items: center; min-inline-size: 22px; block-size: 22px; padding: 0 6px; border-radius: var(--radius-pill); background: var(--status-warning-bg); color: var(--status-warning-text); border: 1px solid var(--status-warning-border); font-size: 12px; font-weight: 700; flex: none; }
+.ms .out-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.ms .out-row button { flex: 0 1 auto; inline-size: auto; padding-inline: 16px; }
 .ms .card h2, .ms .card p { margin: 0; overflow-wrap: anywhere; }
 .ms .card { display: flex; flex-direction: column; gap: 8px; }
 .ms ul.list.card { gap: 0; }
@@ -336,7 +339,9 @@ button, input, select { font: inherit; color: inherit; }
 .ms-field .text { inline-size: 100%; min-block-size: 48px; padding: 10px 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-base); color: var(--text-primary); font: inherit; font-weight: 400; }
 .ms-said { margin: 0; padding-inline-start: 12px; border-inline-start: 4px solid var(--border-strong); overflow-wrap: anywhere; }
 .ms-lines, .ms-fig { list-style: none; margin: 0; padding: 0; }
-.ms-lines .kv > :first-child, .ms-fig dt { min-inline-size: 0; overflow-wrap: anywhere; }
-.ms-fig dd { margin: 0; text-align: end; display: flex; flex-direction: column; min-inline-size: 0; }
-.ms-acts > button { flex: 0 1 auto; inline-size: auto; }
+.ms-lines .kv > :first-child, .ms-fig dt { flex: 1 1 0; min-inline-size: 0; overflow-wrap: anywhere; }
+.ms-fig dd { margin: 0; flex: 0 1 auto; max-inline-size: 60%; text-align: end; display: flex; flex-direction: column; min-inline-size: 0; }
+.ms-fig dd > * { min-inline-size: 0; max-inline-size: 100%; flex: 0 1 auto; overflow-wrap: anywhere; }
+.ms-acts > button { flex: 0 1 auto; inline-size: auto; min-inline-size: 0; max-inline-size: 100%; white-space: normal; block-size: auto; min-block-size: 48px; }
+.ms-acts > button span { min-inline-size: 0; overflow-wrap: anywhere; }
 .ms-empty { text-align: start; }
