@@ -35,7 +35,8 @@
   "files",
   "jobs",
   "ops",
-  "suite"
+  "suite",
+  "check"
  ],
  "permissions": [
   "view",
@@ -349,6 +350,14 @@
      "post",
      "export",
      "admin"
+    ],
+    "check": [
+     "view",
+     "prepare",
+     "approve",
+     "post",
+     "export",
+     "admin"
     ]
    },
    "manager": {
@@ -512,6 +521,11 @@
      "approve"
     ],
     "suite": [
+     "view",
+     "prepare",
+     "approve"
+    ],
+    "check": [
      "view",
      "prepare",
      "approve"
@@ -1035,6 +1049,7 @@
   "lynkfiles": "files",
   "lynkjobs": "jobs",
   "lynkops": "ops",
-  "lynksuite": "suite"
+  "lynksuite": "suite",
+  "lynkcheck": "check"
  }
 }

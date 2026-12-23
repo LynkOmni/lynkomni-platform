@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
+ "source_sha256": "2f7d135a0f8c90d02b61ded00bf026cb4dab74bd0a043486f9bfb77db11523ac",
  "texts": {
   "nma_academy": "Dersler ve sertifikalarla kurs oluşturun ve alın.",
   "nma_acc": "Defterlerinizi, giderlerinizi ve raporlarınızı düzenli tutun.",
@@ -17,6 +17,7 @@
   "nma_booking": "Seyahat, bilet ve randevuları tek yerden ayırtın.",
   "nma_cctv": "Her yerdeki her kamerayı tek yerden izleyin, kaydedin ve arayın.",
   "nma_chat": "Müşterileriniz ve ekibinizle tek gelen kutusunda yazışın.",
+  "nma_check": "Kişileri, işletmeleri, belgeleri, biletleri ve ürünleri tek yerden doğrulayın.",
   "nma_checkout": "Ödeme almak için ödeme bağlantısı gönderin veya QR kodu gösterin.",
   "nma_crest": "Lisanslı bir borç verenden kredi limiti.",
   "nma_crm": "Müşterilerinizi, anlaşmalarınızı ve takiplerinizi izleyin.",

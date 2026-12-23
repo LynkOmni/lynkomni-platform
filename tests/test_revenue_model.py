@@ -167,6 +167,15 @@ class ExpensesAndProfit(unittest.TestCase):
         self.assertTrue(all(g["assumption"] for g in got.values()))
         self.assertNotIn("betting", R.ECO_ROWS)
 
+    def test_checking_stream_is_separate_and_an_assumption(self):
+        # CHECK UPDATE (2026-12-23, blueprint 117.13): LynkCheck plans and LynkOmni's 10% on partner checks are their own stream,
+        # outside the agreed totals until real data exists. The adoption mix and the partner price are ASSUMPTIONS.
+        got = {st: R.checking(st) for st in R.STAGES}
+        self.assertEqual({st: (g["plans"], g["partner_share"], g["month"]) for st, g in got.items()},
+                         {"stage1": (273, 176, 449), "stage2": (15588, 10080, 25668), "stage3": (476300, 308000, 784300)})
+        self.assertTrue(all(g["assumption"] for g in got.values()))
+        self.assertNotIn("checking", R.ECO_ROWS); self.assertNotIn("lynkcheck", R.ECO_ROWS)
+
     def test_delivery_stream_is_separate_and_an_assumption(self):
         # MARKETPLACE UPDATE (2026-12-01, blueprint 104.7): 10% of the fee on deliveries LynkOmni matched, its own stream outside
         # the agreed totals until pilot data exists. The adoption mix and the average fee are ASSUMPTIONS.

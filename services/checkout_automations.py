@@ -1,4 +1,4 @@
-"""LynkCheckout's and LynkRecover's automations of build section 7 (blueprint 67.9 and 67.10), registered in
+"""LynkCart's and LynkRecover's automations of build section 7 (blueprint 67.9 and 67.10), registered in
 catalog/automations.v1.json and run by LynkFlow on services/checkout.py. Each tells a person something they agreed to hear,
 once; none asks the provider for money, and no event carries a contact, a name or a link's code (codes go only to the message
 engine's own hand-over, never into the log)."""

@@ -14,7 +14,7 @@ outside the answer itself. The devices only follow: a kiosk, phone or screen nev
 import csv, hashlib, hmac, io, json, math, re, secrets, time
 
 from contract.tools.validate_contract import uuid4
-from core import surveys as R
+from core import surveys as R, checks as CK
 from services import billing
 
 DAY = 86400
@@ -422,7 +422,7 @@ class Survey:
         if flags and not test:
             for mg in s._managers(merchant): s._tell("survey_please_check", mg, eid, n, record=survey, business=merchant, role="manager")
         if not test and result == "accepted" and s._unhappy(sv, answers, survey): s._burst(merchant, survey, place, eid, n)
-        return {"state": result, "answer_id": aid, "test": bool(test)}
+        return {"state": result, "answer_id": aid, "test": bool(test), "check": CK.result("survey.answer", result)}   # asked of the one check engine (catalog/checks.v1.json)
     def _managers(s, merchant): return [r[0] for r in s.db.execute("select person from sv_roles where merchant=? and role in ('owner','manager')", (merchant,))]
     def _unhappy(s, sv, answers, survey):
         qs = {q["id"]: q["type"] for q in s.questions(survey)["questions"]}
@@ -439,6 +439,11 @@ class Survey:
         s.db.execute("update sv_answers set result=? where answer_id=? and merchant=? and result='please_check'", ("accepted" if accept else "set_aside", answer_id, merchant))
         s.cloud.event(merchant, "SurveyAnswerChecked", {"answer_id": answer_id, "result": "accepted" if accept else "set_aside"}, now=now)
         s._log(merchant, by, "kept_answer" if accept else "set_answer_aside", now=now); s.db.commit()
+        return CK.outcome("survey.answer", "accepted" if accept else "set_aside")
+    def please_check(s, merchant):
+        """The answers waiting for a manager, for LynkCheck's one list: the answer and its reason, never who answered."""
+        return [{"answer_id": a, "survey_id": sv, "reason": why, "check": CK.result("survey.answer", "please_check")}
+                for a, sv, why in s.db.execute("select answer_id, survey_id, reason from sv_answers where merchant=? and result='please_check' and deleted=0 and test=0 order by at, answer_id", (merchant,))]
     def correct_paper(s, merchant, answer_id, by, answers, reason, now=None):
         """A wrong paper entry is corrected with a reason; the old one is kept beside it (answers are never changed quietly)."""
         s._need(merchant, by, SEES_ALL + ("field_worker",))
@@ -674,11 +679,12 @@ class Survey:
     def check_link(s, digest):
         """The public check: "real and untouched" while the answers still give the same digest."""
         r = s.db.execute("select survey_id, version, counts, method from sv_verified where digest=?", (digest,)).fetchone()
-        if not r: return {"state": "unknown"}
+        if not r: return {"state": "unknown", "check": CK.result("survey.results", "unknown")}
         rows = s.db.execute("select answer_id, answers from sv_answers where survey_id=? and version=? and test=0 and result='accepted' and deleted=0 order by answer_id", (r[0], r[1])).fetchall()
         body = json.dumps([[a, json.loads(x)] for a, x in rows], sort_keys=True)
         same = hashlib.sha256((body + json.dumps(json.loads(r[3]), sort_keys=True)).encode()).hexdigest() == digest
-        return {"state": "real_and_untouched" if same else "changed_since", "counts": json.loads(r[2]), "method": json.loads(r[3])}
+        state = "real_and_untouched" if same else "changed_since"
+        return {"state": state, "check": CK.result("survey.results", state), "counts": json.loads(r[2]), "method": json.loads(r[3])}
     def download(s, merchant, survey, by, fmt="csv"):
         """Full research downloads with the questions and labels; never who answered, and never for fewer than 5 answers."""
         s._need(merchant, by, SEES_ALL + ("creator",))

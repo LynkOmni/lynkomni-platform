@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
+ "source_sha256": "2f7d135a0f8c90d02b61ded00bf026cb4dab74bd0a043486f9bfb77db11523ac",
  "texts": {
   "nma_academy": "Dala futhi uthathe izifundo, ezinezifundo ezincane nezitifiketi.",
   "nma_acc": "Gcina amabhuku akho, izindleko nemibiko kuhlelekile.",
@@ -17,6 +17,7 @@
   "nma_booking": "Bhukha uhambo, amathikithi nama-aphoyintimenti endaweni eyodwa.",
   "nma_cctv": "Buka, rekhoda futhi useshe kuyo yonke ikhamera kuyo yonke indawo endaweni eyodwa.",
   "nma_chat": "Xoxa namakhasimende nethimba lakho ebhokisini elilodwa.",
+  "nma_check": "Hlola abantu, amabhizinisi, amadokhumenti, amathikithi nemikhiqizo endaweni eyodwa.",
   "nma_checkout": "Thumela isixhumanisi sokukhokha noma ubonise ikhodi ye-QR ukuze ukhokhelwe.",
   "nma_crest": "Umkhawulo wesikweletu ovela kumbolekisi onelayisensi.",
   "nma_crm": "Landelela amakhasimende akho, izivumelwano nokulandelela.",
