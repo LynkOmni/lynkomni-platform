@@ -387,6 +387,12 @@ def _gone_paths():
         return list(json.load(f)["system"].get("gone", {}).get("paths", []))
 
 
+def _plan_finder():
+    """What the website's plan finder works from (core/plan_finder.py data, from billing): never typed in a page."""
+    from core import plan_finder
+    return plan_finder.data()
+
+
 def _api_families():
     """The families that have an API (catalog/apis.v1.json), for the website's developer pages."""
     with open(os.path.join(ROOT, "catalog", "apis.v1.json"), encoding="utf-8") as f:
@@ -443,7 +449,7 @@ def site():
     return {"site": {"open": open_, "counts": counts, "recommended": reg["recommended_tier"]["tier"], "yearlyMonths": billing.YEARLY_MONTHS, "suite": suite, "chart": chart, "products": out, "groups": [{"id": g["id"], "label": g["label_key"], "families": g["families"]} for g in groups],
                      "pages": [{k: v for k, v in p.items() if k in ("url", "kind", "title_key", "description_key", "breadcrumb", "langs")} for p in pages if p["breadcrumb"][-1] in built],
                      "planned": sorted(p["breadcrumb"][-1] for p in pages if p["breadcrumb"][-1] not in built),
-                     "gone": _gone_paths(), "solutions": reg["solutions"]["pages"], "contacts": _site_contacts(), "apis": _api_families(),
+                     "gone": _gone_paths(), "solutions": reg["solutions"]["pages"], "contacts": _site_contacts(), "apis": _api_families(), "finder": _plan_finder(),
                      "storage": _storage_lite()}}
 
 

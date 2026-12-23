@@ -475,5 +475,11 @@
  "seo_title_www-developers-docs": "Learn to build on LynkOmni",
  "seo_desc_www-developers-docs": "Guides, the reference for every API and worked examples, in one place.",
  "seo_title_www-developers-sdks": "Ready-made code for your app",
- "seo_desc_www-developers-sdks": "Software kits that call LynkOmni's APIs for you, so an app is connected with less work."
+ "seo_desc_www-developers-sdks": "Software kits that call LynkOmni's APIs for you, so an app is connected with less work.",
+ "ws_pf_title": "Find the plan that fits",
+ "ws_pf_lead": "Choose the services you need and a plan level. We work out the lowest price, bundles included.",
+ "ws_pf_none": "Choose at least one service.",
+ "ws_pf_best": "The lowest price for your choice",
+ "ws_pf_extra": "This bundle also gives you:",
+ "ws_pf_note": "This is a suggestion worked out from the prices on this page."
 }

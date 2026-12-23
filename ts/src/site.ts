@@ -13,6 +13,7 @@
  */
 import { whatYouGetHtml, planCompareHtml, type TierFeatures } from "./plans.js";
 import { esc } from "./shell.js";
+import { planFinder, type PfData } from "./planfinder.js";
 import { menuOrder } from "./navigation.js";
 import { LITE_NAME } from "./footer.js";
 import { aboutOf, forFamily, iconOf, nameById, nameLabel, namesIndexHtml, plainOf } from "./names.js";
@@ -41,13 +42,17 @@ export interface SiteData { products: SiteProduct[]; groups: SiteGroup[]; pages:
   /** Website pages planned for a later step (they say so plainly) and addresses removed for good (catalog/addresses.v1.json system gone). */
   planned?: string[]; gone?: string[]; solutions?: SiteSolution[]; contacts?: Record<string, string[]>;
   /** The families that have an API (catalog/apis.v1.json), for the developer pages. */
-  apis?: string[] }
+  apis?: string[];
+  /** What the plan finder works from (core/plan_finder.py data: prices, bundles and what each plan includes, from billing). */
+  finder?: PfData }
 export type DemoDevice = "phone" | "tablet" | "computer";
 /** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
 export interface SiteLook { t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
   demo: { device: DemoDevice; offline: boolean; trying: boolean }; calcTier: number; group: string;
   /** Prices for a year (10 months' price, billing YEARLY_MONTHS) instead of a month: the visitor's Monthly or Yearly choice. */
   yearly?: boolean; yearlyMonths?: number;
+  /** The services the visitor ticked in the plan finder (families). */
+  need?: string[];
   /** How many settings Clear my settings just removed on this device (the Cookies page says so), or null before. */
   cleared?: number | null }
 
@@ -256,6 +261,29 @@ export function paymentsHtml(d: SiteData, L: SiteLook): string {
 }
 /** The pricing page: LynkSuite next to its services bought one by one at the same plan level, every product's plans by group, and the
  *  price ladder chart (visuals module). Every figure comes from billing. */
+/** The plan finder on the Pricing page (automation plan-finder): the visitor ticks the services they need and a plan level, and
+ *  ts/src/planfinder.ts works out the lowest price from the listed prices, bundles included. Always labelled a suggestion. */
+function finderHtml(d: SiteData, L: SiteLook): string {
+  const f = d.finder, t = L.t, cols = ["free", "plus", "pro", "max"];
+  if (!f) return "";
+  const lvl = Math.min(Math.max(L.calcTier, 1), 3), need = (L.need ?? []).filter((x) => f.families[x] && !f.kinds.includes(f.families[x]!.kind));
+  const of = (fam: string): SiteProduct | undefined => d.products.find((p) => p.family === fam);
+  const choices = menuOrder(d.products.filter((p) => f.families[p.family] && !f.kinds.includes(f.families[p.family]!.kind)).map((p) => ({ id: p.family, label: p.name, p })), L.lang).map((x) => x.p);
+  const ticks = `<div class="ws-chips ws-pfticks" role="group" aria-label="${esc(t("ws_products"))}">${choices.map((p) => `<button type="button" class="ws-chipbtn" data-act="site:need:${p.family}" aria-pressed="${need.includes(p.family)}">${esc(p.name)}</button>`).join("")}</div>`;
+  const levels = `<div class="ws-chips" role="group" aria-label="${esc(t("ws_plans"))}">${[1, 2, 3].map((i) => `<button type="button" class="ws-chipbtn" data-act="site:calc:${i}" aria-pressed="${lvl === i}">${esc(t(`ws_tier_${cols[i]}`))}</button>`).join("")}</div>`;
+  const r = need.length ? planFinder(f, Object.fromEntries(need.map((x) => [x, f.families[x]!.tiers[lvl]!]))) : null;
+  let out = `<p class="ws-pfnone" role="status">${esc(t("ws_pf_none"))}</p>`;
+  if (r && r.ok) {
+    const rows = r.picks.map((p) => { const pr = of(p.family); return `<div class="ws-barrow ws-pfrow"><span>${pr ? link(pathOf(pr) ?? pr.page, esc(pr.name)) : ""}</span><span class="ws-tiername">${esc(t(`ws_tier_${p.tier}`))}</span><strong>${esc(priceText(L, p.cents))}</strong></div>`; }).join("");
+    const bundle = r.picks.find((p) => f.kinds.includes(f.families[p.family]!.kind));
+    const extra = bundle ? (r.options.find((o) => o.bundle === bundle.family && o.tier === bundle.tier)?.extra ?? []).map((x) => of(x)?.name).filter((x): x is string => Boolean(x)) : [];
+    out = `<div class="ws-calc ws-pfout" role="status"><h3>${esc(t("ws_pf_best"))}</h3>${rows}<div class="ws-barrow ws-pfrow ws-suite"><span>${esc(t("ws_s_total"))}</span><span></span><strong>${esc(priceText(L, r.total_cents))}</strong></div>`
+      + (r.saves_cents > 0 ? `<div class="ws-barrow ws-pfrow"><span>${esc(t("ws_calc_separate"))}</span><span></span><strong>${esc(priceText(L, r.separate_cents))}</strong></div><p class="ws-save">${esc(t(L.yearly ? "ws_calc_save_year" : "ws_calc_save", { amount: usd(periodCents(L, r.saves_cents), L.locale) }))}</p>` : "")
+      + (extra.length ? `<p class="ws-pfextra">${esc(t("ws_pf_extra"))} <span translate="no">${esc(extra.join(", "))}</span></p>` : "")
+      + `<p class="ws-pfnote">${esc(t("ws_pf_note"))}</p></div>`;
+  }
+  return showSec(`<div class="ws-sechead"><h2>${esc(t("ws_pf_title"))}</h2><p class="ws-lead">${esc(t("ws_pf_lead"))}</p></div>${ticks}${levels}${out}`, "ws-calcsec ws-pfsec");
+}
 export function pricingHtml(d: SiteData, L: SiteLook): string {
   const t = L.t, cols = ["free", "plus", "pro", "max"];
   const shown = L.group ? d.groups.filter((g) => g.id === L.group) : d.groups;
@@ -275,6 +303,7 @@ export function pricingHtml(d: SiteData, L: SiteLook): string {
   return `<section class="ws-hero ws-pricehero"><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/pricing", t("ws_pricing")]])}${eyebrow(L.emblem, t("ws_profile_grow_title"))}<h1 class="ws-display">${esc(t("ws_pricing"))}</h1>
     <p class="ws-lead">${esc(t("ws_pricing_lead"))}</p>${periodHtml(L)}</div></div></section>
     ${calc}
+    ${finderHtml(d, L)}
     ${reveal(`${chips}${shown.map((g) => `<div class="ws-pgroup"><h2>${esc(t(`ws_g_${g.id}`))}</h2><table class="ws-ptable"><thead><tr><th scope="col">${esc(t("ws_product"))}</th>${cols.map((c) => `<th scope="col"${c === d.recommended ? ' class="best"' : ""}>${esc(t(`ws_tier_${c}`))}${c === d.recommended ? ` <span class="ws-best">${esc(t("ws_recommended"))}</span>` : ""}</th>`).join("")}</tr></thead><tbody>${siteGroupOf(d, g.id).map(row).join("")}</tbody></table></div>`).join("")}`)}${reveal(`<figure class="ws-figure"><div class="ws-chartimg" role="img" aria-label="${esc(chart.alt)}">${chart.svg}</div></figure>`)}`;
 }
 /** The Cookies page (COOKIE UPDATE, blueprint 99), drawn from the storage register only: what LynkOmni never does, everything it keeps
