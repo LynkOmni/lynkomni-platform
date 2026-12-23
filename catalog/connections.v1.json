@@ -1187,6 +1187,60 @@
    ],
    "consent": "none",
    "build_section": "9"
+  },
+  {
+   "id": "stock-storefront",
+   "from": "lynkstock",
+   "to": "storefront",
+   "what": "Goods the shop receives reach its LynkMarket listings by themselves, and those who asked hear that an item is back",
+   "events": [
+    "StockReceived"
+   ],
+   "planned_events": [],
+   "consent": "none",
+   "build_section": 7
+  },
+  {
+   "id": "storefront-checkout",
+   "from": "storefront",
+   "to": "lynkcheckout",
+   "what": "A LynkMarket order is paid and paid back through the payment engine; it counts only when the provider confirms",
+   "events": [
+    "PaymentStatusChanged"
+   ],
+   "planned_events": [],
+   "consent": "none",
+   "build_section": 7
+  },
+  {
+   "id": "storefront-track",
+   "from": "storefront",
+   "to": "track",
+   "what": "Orders, refunds, returns and problems are followed on LynkOmni's one tracker",
+   "events": [],
+   "planned_events": [],
+   "consent": "none",
+   "build_section": 7
+  },
+  {
+   "id": "storefront-support",
+   "from": "storefront",
+   "to": "support",
+   "what": "A problem the shop does not answer in time, or the buyer does not accept, goes to a person at LynkSupport",
+   "events": [],
+   "planned_events": [],
+   "consent": "person",
+   "build_section": 7
+  },
+  {
+   "id": "storefront-messages",
+   "from": "storefront",
+   "to": "messages",
+   "what": "Price and back-in-stock messages, only to who asked, by LynkOmni's free ways",
+   "events": [],
+   "planned_events": [],
+   "consent": "person",
+   "build_section": 7
   }
  ],
  "journeys": [

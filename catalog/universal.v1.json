@@ -535,7 +535,50 @@
   ],
   "lynkfiles": [
    "files"
+  ],
+  "storefront": [
+   "market",
+   "orders"
   ]
  },
- "areas_note": "Which areas of the LynkAssist register (catalog/assist.v1.json) and the message register (catalog/messages.v1.json) belong to each family. A family with no area here has its LynkAssist skills and messages due in its home section; its build adds the area here and its entries there."
+ "areas_note": "Which areas of the LynkAssist register (catalog/assist.v1.json) and the message register (catalog/messages.v1.json) belong to each family. A family with no area here has its LynkAssist skills and messages due in its home section; its build adds the area here and its entries there.",
+ "platform_services": {
+  "storefront": {
+   "name": "LynkMarket",
+   "leader": "market",
+   "home": "7",
+   "emulator": "shop-page"
+  }
+ },
+ "platform_rules": [
+  "places",
+  "api",
+  "tracking",
+  "automations",
+  "emulator",
+  "connections",
+  "build_tables",
+  "ads",
+  "cash",
+  "assist",
+  "messages"
+ ],
+ "platform_waiting": {
+  "hub": "11",
+  "doc": "11",
+  "api": "11",
+  "sdk": "11",
+  "faq": "6",
+  "support": "6",
+  "status": "6",
+  "feedback": "5",
+  "letter": "5",
+  "blog": "5",
+  "safety": "6",
+  "flow": "14",
+  "mesh": "14",
+  "driver": "14",
+  "id": "7"
+ },
+ "platform_note": "A service with no price of its own (LynkMarket, LynkSupport, LynkBlog and the rest) follows the same rules; it is not a billing family, so it is listed here. platform_waiting names the open build section in which each of the others joins platform_services and is checked by every rule; none may wait in a locked section (owner, 2026-12-23: every rule already set applies to every service without being asked again)."
 }

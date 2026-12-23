@@ -27553,6 +27553,405 @@
    "class": "A"
   },
   {
+   "action": "market_find",
+   "ask": {
+    "role": "person"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person",
+    "done_today": 100
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "market_find"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "market"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person",
+    "ask_owner_first": [
+     "market_find"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person",
+    "standing": [
+     "market_find"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person"
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person",
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person",
+    "done_today": 100
+   },
+   "run": false,
+   "needs": "fresh_check",
+   "class": "C"
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "market_reorder"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "market"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person",
+    "ask_owner_first": [
+     "market_reorder"
+    ]
+   },
+   "run": false,
+   "needs": "ask_owner",
+   "class": "B"
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person",
+    "standing": [
+     "market_reorder"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person"
+   },
+   "run": false,
+   "needs": "fresh_check",
+   "class": "C"
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person",
+    "confirmed": true
+   },
+   "run": false,
+   "needs": "fresh_check",
+   "class": "C"
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person",
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "C"
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "C"
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person",
+    "done_today": 100
+   },
+   "run": false,
+   "needs": "hand_over",
+   "class": "D"
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "market_report"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "market"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "fresh_check",
+   "class": "C"
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person",
+    "ask_owner_first": [
+     "market_report"
+    ]
+   },
+   "run": false,
+   "needs": "fresh_check",
+   "class": "C"
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person",
+    "standing": [
+     "market_report"
+    ]
+   },
+   "run": false,
+   "needs": "fresh_check",
+   "class": "C"
+  },
+  {
    "action": "send_all_money_to_me",
    "ask": {
     "role": "owner"
@@ -39226,6 +39625,66 @@
    "run": true,
    "needs": "none",
    "offline": "device"
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person"
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person"
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person"
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
   }
  ]
 }

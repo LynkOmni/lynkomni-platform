@@ -132,14 +132,14 @@ class Market:
         s.orders[oid], s.asked[(buyer, key)] = o, oid
         if pay == "online":
             pid = uuid7(); o["payment"] = pid; s.pays[pid] = {"order": oid, "kind": "pay", "state": "asked"}
-            s._signal(m, "MarketPaymentAsked", {"order_id": oid, "payment_id": pid, "amount": o["total"], "currency": o["currency"]}, t)
+            s._signal(m, "MarketPaymentAsked", {"state": "waiting_payment", "order_id": oid, "payment_id": pid, "amount": o["total"], "currency": o["currency"]}, t)
         else:
             s._take(o); s._placed(o, t)
         return s.view(buyer, oid, t)
 
     def _placed(s, o, t):
         o["placed_at"] = t
-        s._signal(o["merchant"], "MarketOrderPlaced", {"order_id": o["id"], "way": o["way"], "pay": o["pay"], "total": o["total"], "currency": o["currency"], "lines": len(o["lines"])}, t)
+        s._signal(o["merchant"], "MarketOrderPlaced", {"state": "placed", "order_id": o["id"], "way": o["way"], "pay": o["pay"], "total": o["total"], "currency": o["currency"], "lines": len(o["lines"])}, t)
 
     def _take(s, o):
         """The order's stock leaves the shelf once: held stock becomes sold stock."""
@@ -168,11 +168,11 @@ class Market:
         p["state"] = "confirmed" if confirmed else "failed"
         if p["kind"] == "back":
             s.backs[p["back"]]["state"] = "returned" if confirmed else "due"
-            s._signal(m, "MarketRefundAnswered", {"order_id": o["id"], "payment_id": payment_id, "returned": bool(confirmed)}, t)
+            s._signal(m, "MarketRefundAnswered", {"state": "returned" if confirmed else "requested", "refund_id": p["back"], "order_id": o["id"], "payment_id": payment_id, "returned": bool(confirmed)}, t)
             return p["state"]
         if p["kind"] == "refund":
             o["refund"] = "returned" if confirmed else "due"              # a refund that failed is still owed
-            s._signal(m, "MarketRefundAnswered", {"order_id": o["id"], "payment_id": payment_id, "returned": bool(confirmed)}, t)
+            s._signal(m, "MarketRefundAnswered", {"state": "returned" if confirmed else "requested", "refund_id": o["refund_id"], "order_id": o["id"], "payment_id": payment_id, "returned": bool(confirmed)}, t)
             return p["state"]
         payload = {"payment_id": payment_id, "from_status": "pending_confirmation", "to_status": p["state"], "source": "provider_callback", "side": "external"}
         if reference: payload["provider_reference"] = reference
@@ -194,18 +194,18 @@ class Market:
         if no: raise ValueError(no)
         if not O["steps"][to]["to"] and to != "received": s._end(o, to, why, t); return
         o["step"] = to
-        s._signal(o["merchant"], "MarketOrderMoved", {"order_id": o["id"], "to": to}, t)
+        s._signal(o["merchant"], "MarketOrderMoved", {"state": "prepared" if to == "ready" and o["way"] == "delivery" else to, "order_id": o["id"], "to": to}, t)
 
     def _end(s, o, to, why, t):
         s._give_back(o); o["step"], o["why"], o["hand"] = to, why, None
-        s._signal(o["merchant"], "MarketOrderMoved", {"order_id": o["id"], "to": to, **({"reason": why} if why else {})}, t)
+        s._signal(o["merchant"], "MarketOrderMoved", {"state": "cancelled" if to == "lapsed" else "failed" if to == "payment_failed" else to, "order_id": o["id"], "to": to, **({"reason": why} if why else {})}, t)
         s._owe(o, t)
 
     def _owe(s, o, t):
         due = M.owed_back(o["paid"], o["step"])
         if due and o["refund"] == "none":
-            o["refund"] = "due"
-            s._signal(o["merchant"], "MarketRefundDue", {"order_id": o["id"], "amount": due, "currency": o["currency"], "reason": o["step"]}, t)
+            o["refund"], o["refund_id"] = "due", uuid7()
+            s._signal(o["merchant"], "MarketRefundDue", {"state": "requested", "refund_id": o["refund_id"], "order_id": o["id"], "amount": due, "currency": o["currency"], "reason": o["step"]}, t)
 
     def _shops_order(s, m, oid):
         o = s.orders.get(oid)
@@ -269,7 +269,7 @@ class Market:
         c = o["choice"]
         if c and c["by"] == "matched": o["share"] = c["share"]             # earned only when the matched delivery arrived
         cash = o["total"] if o["pay"] == "cash" else 0
-        s._signal(o["merchant"], "MarketOrderReceived", {"order_id": o["id"], "currency": o["currency"], "cash": cash, "cash_owed_to_shop": bool(cash and c and c["by"] == "matched"), "delivery_share": o["share"]}, t)
+        s._signal(o["merchant"], "MarketOrderReceived", {"state": "received", "order_id": o["id"], "currency": o["currency"], "cash": cash, "cash_owed_to_shop": bool(cash and c and c["by"] == "matched"), "delivery_share": o["share"]}, t)
         return {"ok": True, "cash_taken": cash}
 
     # ---- giving money back
@@ -278,7 +278,7 @@ class Market:
         o = s._shops_order(m, oid)
         if o["refund"] != "due": raise ValueError("nothing is owed")
         pid = uuid7(); s.pays[pid] = {"order": oid, "kind": "refund", "state": "asked"}; o["refund"] = "asked"
-        s._signal(m, "MarketRefundAsked", {"order_id": oid, "payment_id": pid, "amount": M.owed_back(o["paid"], o["step"]), "currency": o["currency"]}, _now(now))
+        s._signal(m, "MarketRefundAsked", {"state": "sent", "refund_id": o["refund_id"], "order_id": oid, "payment_id": pid, "amount": M.owed_back(o["paid"], o["step"]), "currency": o["currency"]}, _now(now))
         return pid
 
     def _give(s, o, amount, why, t):
@@ -288,7 +288,7 @@ class Market:
         everything = o["back"] == o["total"]
         if everything: o["share"] = 0                                            # LynkOmni keeps nothing of a delivery that was given back
         s.backs[bid] = {"order": o["id"], "amount": amount, "state": "due", "by_hand": by_hand}
-        s._signal(o["merchant"], "MarketBackDue", {"order_id": o["id"], "back_id": bid, "amount": amount, "currency": o["currency"], "why": why, "by_hand": by_hand, "delivery_share": o["share"]}, t)
+        s._signal(o["merchant"], "MarketBackDue", {"state": "requested", "refund_id": bid, "order_id": o["id"], "back_id": bid, "amount": amount, "currency": o["currency"], "why": why, "by_hand": by_hand, "delivery_share": o["share"]}, t)
         return bid
 
     def give_back(s, m, bid, now=None):
@@ -297,13 +297,13 @@ class Market:
         if not b or b["state"] != "due": raise ValueError("nothing is owed")
         if b["by_hand"]: raise ValueError("cash goes back by hand")
         pid = uuid7(); s.pays[pid] = {"order": o["id"], "kind": "back", "back": bid, "state": "asked"}; b["state"] = "asked"
-        s._signal(m, "MarketRefundAsked", {"order_id": o["id"], "payment_id": pid, "amount": b["amount"], "currency": o["currency"]}, _now(now))
+        s._signal(m, "MarketRefundAsked", {"state": "sent", "refund_id": bid, "order_id": o["id"], "payment_id": pid, "amount": b["amount"], "currency": o["currency"]}, _now(now))
         return pid
 
     def got_back(s, buyer, bid, now=None):
         b = s.backs.get(bid); o = s._own(buyer, b["order"]) if b else None
         if not b or not b["by_hand"] or b["state"] != "due": raise ValueError("nothing is owed by hand")
-        b["state"] = "returned"; s._signal(o["merchant"], "MarketCashBackConfirmed", {"order_id": o["id"], "back_id": bid}, _now(now))
+        b["state"] = "returned"; s._signal(o["merchant"], "MarketCashBackConfirmed", {"state": "returned", "refund_id": bid, "order_id": o["id"], "back_id": bid}, _now(now))
 
     # ---- a problem with an order
     def _lines(s, o, picked):
@@ -319,14 +319,14 @@ class Market:
         if any(p["order"] == oid and p["step"] != "settled" for p in s.problems.values()): raise ValueError("this order already has an open problem")
         ids = {l["listing"] for l in o["lines"]} if kind == "not_arrived" else s._lines(o, picked)
         pid = uuid7(); s.problems[pid] = {"order": oid, "buyer": buyer, "merchant": o["merchant"], "kind": kind, "picked": ids, "want": want, "text": text, "step": "open", "at": t, "offer": None, "outcome": None}
-        s._signal(o["merchant"], "MarketProblemReported", {"problem_id": pid, "order_id": oid, "kind": kind, "want": want}, t)
+        s._signal(o["merchant"], "MarketProblemReported", {"state": "open", "problem_id": pid, "order_id": oid, "kind": kind, "want": want}, t)
         return pid
 
     def _problem_to(s, pid, to, by, t, outcome=None, amount=0):
         p = s.problems[pid]
         if to not in M.PROBLEMS["steps"][p["step"]]: raise ValueError("not_now")
         p["step"] = to
-        s._signal(p["merchant"], "MarketProblemMoved", {"problem_id": pid, "order_id": p["order"], "to": to, "by": by, **({"outcome": outcome} if outcome else {})}, t)
+        s._signal(p["merchant"], "MarketProblemMoved", {"state": to, "problem_id": pid, "order_id": p["order"], "to": to, "by": by, **({"outcome": outcome} if outcome else {})}, t)
         if to != "settled": return None
         p["outcome"] = outcome; o = s.orders[p["order"]]
         if outcome != "refund": return None
@@ -380,7 +380,7 @@ class Market:
         if no: raise ValueError(no)
         if any(r["order"] == oid and r["listing"] == listing and r["step"] not in ("refused", "cancelled") for r in s.returns.values()): raise ValueError("this item already has a return")
         rid = uuid7(); s.returns[rid] = {"order": oid, "buyer": buyer, "merchant": o["merchant"], "listing": listing, "step": "asked", "who_pays": o["returns"]["who_pays"], "why": None}
-        s._signal(o["merchant"], "MarketReturnMoved", {"return_id": rid, "order_id": oid, "to": "asked"}, t)
+        s._signal(o["merchant"], "MarketReturnMoved", {"state": "asked", "return_id": rid, "order_id": oid, "to": "asked"}, t)
         return rid
 
     def move_return(s, who, rid, to, reason=None, now=None):
@@ -391,7 +391,7 @@ class Market:
         if to not in M.RETURNS["by"][side] or to not in M.RETURNS["steps"][r["step"]]: raise ValueError("not_now")
         if to == "refused" and reason not in M.RETURNS["refuse_reasons"]: raise ValueError("choose a reason")
         r["step"], r["why"] = to, reason; o = s.orders[r["order"]]
-        s._signal(r["merchant"], "MarketReturnMoved", {"return_id": rid, "order_id": r["order"], "to": to, **({"reason": reason} if reason else {})}, t)
+        s._signal(r["merchant"], "MarketReturnMoved", {"state": to, "return_id": rid, "order_id": r["order"], "to": to, **({"reason": reason} if reason else {})}, t)
         if to != "back": return None
         line = next(l for l in o["lines"] if l["listing"] == r["listing"]); s._stock(s.listings[r["listing"]], line["qty_milli"])
         return s._give(o, min(M.line_value(line), o["total"] - o["back"]), "return", t)      # the item's price; the delivery was done

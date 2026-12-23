@@ -763,6 +763,7 @@
   "MarketPaymentAsked": {
    "written_by": "cloud",
    "payload": [
+    "state",
     "order_id",
     "payment_id",
     "amount",
@@ -773,6 +774,7 @@
   "MarketOrderPlaced": {
    "written_by": "cloud",
    "payload": [
+    "state",
     "order_id",
     "way",
     "pay",
@@ -785,6 +787,7 @@
   "MarketOrderMoved": {
    "written_by": "cloud",
    "payload": [
+    "state",
     "order_id",
     "to",
     "reason"
@@ -794,6 +797,7 @@
   "MarketOrderReceived": {
    "written_by": "cloud",
    "payload": [
+    "state",
     "order_id",
     "currency",
     "cash",
@@ -805,6 +809,8 @@
   "MarketRefundDue": {
    "written_by": "cloud",
    "payload": [
+    "state",
+    "refund_id",
     "order_id",
     "amount",
     "currency",
@@ -815,6 +821,8 @@
   "MarketRefundAsked": {
    "written_by": "cloud",
    "payload": [
+    "state",
+    "refund_id",
     "order_id",
     "payment_id",
     "amount",
@@ -825,6 +833,8 @@
   "MarketRefundAnswered": {
    "written_by": "cloud",
    "payload": [
+    "state",
+    "refund_id",
     "order_id",
     "payment_id",
     "returned"
@@ -852,6 +862,7 @@
   "MarketProblemReported": {
    "written_by": "cloud",
    "payload": [
+    "state",
     "problem_id",
     "order_id",
     "kind",
@@ -862,6 +873,7 @@
   "MarketProblemMoved": {
    "written_by": "cloud",
    "payload": [
+    "state",
     "problem_id",
     "order_id",
     "to",
@@ -873,6 +885,8 @@
   "MarketBackDue": {
    "written_by": "cloud",
    "payload": [
+    "state",
+    "refund_id",
     "order_id",
     "back_id",
     "amount",
@@ -886,6 +900,8 @@
   "MarketCashBackConfirmed": {
    "written_by": "cloud",
    "payload": [
+    "state",
+    "refund_id",
     "order_id",
     "back_id"
    ],
@@ -894,6 +910,7 @@
   "MarketReturnMoved": {
    "written_by": "cloud",
    "payload": [
+    "state",
     "return_id",
     "order_id",
     "to",

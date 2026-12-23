@@ -273,5 +273,9 @@
  "tl_take_note": "Customers can ask only for what is switched on. Nothing changes until you answer.",
  "tl_take_title": "What customers may ask for",
  "tl_title": "Need to change something?",
- "tl_waiting": "Sent. The answer will appear here."
+ "tl_waiting": "Sent. The answer will appear here.",
+ "trk_k_market_order": "Shop order",
+ "trk_k_market_return": "Item going back",
+ "trk_k_market_problem": "Problem with an order",
+ "th_answer": "Answer it"
 }

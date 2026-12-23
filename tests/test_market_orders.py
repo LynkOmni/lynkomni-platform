@@ -32,7 +32,7 @@ class Orders(unittest.TestCase):
         self.rice = self.k.put(self.m, "Rice", "pantry", 30000, on_hand_milli=5000, now=T0); self.oil = self.k.put(self.m, "Oil", "pantry", 50000, now=T0)
         self.n = 0
 
-    def of(self, t): return [e["payload"] for e in self.p.c.store.of(self.m, t)]
+    def of(self, t): return [{k: v for k, v in e["payload"].items() if k not in ("state", "refund_id")} for e in self.p.c.store.of(self.m, t)]
     def buy(self, total, pay="online", way="pickup", items=None, key=None, t=T0, buyer="b1", **k):
         self.n += 1
         return self.k.order(buyer, self.m, items or [{"listing": self.rice, "qty_milli": 2000}], way, pay, total, key or f"k{self.n}", now=t, **k)
@@ -43,6 +43,17 @@ class Orders(unittest.TestCase):
         self.k.provider_answer(v["payment"], True, now=T0 + 9); self.k.provider_answer(v["payment"], False, now=T0 + 10)      # a repeat changes nothing
         v = self.k.view("b1", v["order"]); self.assertEqual((v["step"], v["paid"]), ("placed", 60000)); self.assertRegex(v["code"], r"^LOORD-")
         self.assertEqual(self.k.listings[self.rice]["on_hand_milli"], 3000); self.assertEqual(len(self.of("MarketOrderPlaced")), 1)
+
+    def steps(self, kind, rec): return [x["step"] for x in self.p.c.store.of(self.m, "TrackingStepReached") for x in [x["payload"]] if (x["kind"], x["record"]) == (kind, rec)]
+
+    def test_every_order_and_refund_is_followed_on_the_one_tracker(self):
+        v = self.buy(67000, way="delivery", offers=OFFER, choice="rider"); o = v["order"]; self.k.provider_answer(v["payment"], True)
+        for to in ("accepted", "ready", "on_the_way"): self.k.shop_moves(self.m, o, to)
+        self.assertEqual(self.steps("market_order", o), ["waiting_provider", "placed", "accepted", "prepared", "on_the_way"])       # brought, so never 'collect it'
+        seen = self.p.tracking.by_public_id(self.k.view("b1", o)["code"]); self.assertIsNotNone(seen); self.assertNotIn("b1", json.dumps(seen))
+        self.k.shop_moves(self.m, o, "failed", "damaged"); r = self.k.orders[o]["refund_id"]; self.k.provider_answer(self.k.refund(self.m, o), False); self.k.provider_answer(self.k.refund(self.m, o), True)
+        self.assertEqual(self.steps("refund", r), ["requested", "sent_to_provider", "requested", "sent_to_provider", "refunded"])
+        w = self.buy(60000, pay="cash"); [self.k.shop_moves(self.m, w["order"], to) for to in ("accepted", "ready")]; self.assertEqual(self.steps("market_order", w["order"]), ["placed", "accepted", "ready"])
 
     def test_a_double_tap_is_one_order(self):
         a, b = self.buy(60000, key="tap"), self.buy(60000, key="tap"); self.assertEqual(a["order"], b["order"]); self.assertEqual(len(self.k.orders), 1)

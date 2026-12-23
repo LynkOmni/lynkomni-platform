@@ -3533,6 +3533,78 @@
     "sitemap"
    ],
    "section": 5
+  },
+  {
+   "id": "market_compare",
+   "kind": "feature",
+   "service": "storefront",
+   "what": "Compare two to four items side by side, with the price for each kilogram, litre, metre or piece",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 7
+  },
+  {
+   "id": "market_lists",
+   "kind": "feature",
+   "service": "storefront",
+   "what": "Saved lists on LynkMarket that can be shared, and price or back-in-stock messages only when asked",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 7
+  },
+  {
+   "id": "market_buy_again",
+   "kind": "feature",
+   "service": "storefront",
+   "what": "Buy again from an earlier order, with today's price shown first",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 7
+  },
+  {
+   "id": "market_problem",
+   "kind": "feature",
+   "service": "storefront",
+   "what": "Report a problem with an order; a person decides when the shop and the buyer do not agree",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 7
+  },
+  {
+   "id": "market_returns",
+   "kind": "feature",
+   "service": "storefront",
+   "what": "Return an item by the shop's own rule, followed step by step",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 7
+  },
+  {
+   "id": "market_reviews",
+   "kind": "feature",
+   "service": "storefront",
+   "what": "Reviews only from people who received the item",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 7
   }
  ]
 }

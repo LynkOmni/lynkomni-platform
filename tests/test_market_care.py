@@ -50,6 +50,7 @@ class Care(unittest.TestCase):
     def test_a_shop_that_does_not_answer_loses_its_turn(self):
         p = self.k.report("b1", self.bought(), "damaged", [self.oil], "replace", now=T0 + H)
         self.k.tick(T0 + H + 48 * H - 1); self.assertEqual(self.k.problems[p]["step"], "open"); self.k.tick(T0 + H + 48 * H); self.assertEqual(self.k.problems[p]["step"], "with_support")
+        self.assertEqual([x["step"] for x in self.of("TrackingStepReached") if x["kind"] == "market_problem"], ["raised", "in_progress"])
         with self.assertRaises(ValueError): self.k.offer(self.m, p, "replace")
 
     def test_not_arrived_gives_back_everything_and_only_after_a_day(self):
