@@ -800,6 +800,20 @@
    "status": "planned"
   },
   {
+   "url": "https://lynkomni.com/hardware/works-with",
+   "kind": "page",
+   "title_key": "seo_title_www-hardware-works-with",
+   "description_key": "seo_desc_www-hardware-works-with",
+   "breadcrumb": [
+    "/",
+    "/hardware",
+    "/hardware/works-with"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
    "url": "https://lynkomni.com/how-it-works",
    "kind": "page",
    "title_key": "seo_title_www-how-it-works",
@@ -1736,6 +1750,20 @@
    "breadcrumb": [
     "/",
     "/tools"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/tools/camera-planner",
+   "kind": "page",
+   "title_key": "seo_title_www-tools-camera-planner",
+   "description_key": "seo_desc_www-tools-camera-planner",
+   "breadcrumb": [
+    "/",
+    "/tools",
+    "/tools/camera-planner"
    ],
    "langs": "all",
    "build_section": 5,

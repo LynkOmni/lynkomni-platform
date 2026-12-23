@@ -2889,7 +2889,8 @@
    ],
    "up": "/hardware",
    "siblings": [
-    "/hardware/lease"
+    "/hardware/lease",
+    "/hardware/works-with"
    ]
   },
   {
@@ -2902,7 +2903,22 @@
    ],
    "up": "/hardware",
    "siblings": [
-    "/hardware/check"
+    "/hardware/check",
+    "/hardware/works-with"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/hardware/works-with",
+   "trail": [
+    "/",
+    "/hardware",
+    "/hardware/works-with"
+   ],
+   "up": "/hardware",
+   "siblings": [
+    "/hardware/check",
+    "/hardware/lease"
    ]
   },
   {
@@ -6970,6 +6986,21 @@
   },
   {
    "host": "lynkomni.com",
+   "path": "/tools/camera-planner",
+   "trail": [
+    "/",
+    "/tools",
+    "/tools/camera-planner"
+   ],
+   "up": "/tools",
+   "siblings": [
+    "/tools/loan-calculator",
+    "/tools/margin-calculator",
+    "/tools/qr-code-maker"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
    "path": "/tools/loan-calculator",
    "trail": [
     "/",
@@ -6978,6 +7009,7 @@
    ],
    "up": "/tools",
    "siblings": [
+    "/tools/camera-planner",
     "/tools/margin-calculator",
     "/tools/qr-code-maker"
    ]
@@ -6992,6 +7024,7 @@
    ],
    "up": "/tools",
    "siblings": [
+    "/tools/camera-planner",
     "/tools/loan-calculator",
     "/tools/qr-code-maker"
    ]
@@ -7006,6 +7039,7 @@
    ],
    "up": "/tools",
    "siblings": [
+    "/tools/camera-planner",
     "/tools/loan-calculator",
     "/tools/margin-calculator"
    ]

@@ -18,7 +18,7 @@ import { planFinder, type PfData } from "./planfinder.js";
 import { salesAnswer, type SaSales } from "./salesask.js";
 import { canRun, type EmulatorRegister } from "./emulators.js";
 import type { VoteView } from "./votedemo.js";
-import { LOAN_MAX_MONTHS, LOAN_MAX_RATE_BP, loan, margin, plainDigits, readHundredths, type ToolId } from "./freetools.js";
+import { LOAN_MAX_MONTHS, LOAN_MAX_RATE_BP, loan, margin, plainDigits, readHundredths, type ToolId, CAM_LIMITS, cameraPlan, cameraTier, type CamField } from "./freetools.js";
 import type { LiteChoice, LiteState } from "./lite.js";
 import { TPL, TPL_LONG, type TemplateDesk, type TplKind } from "./doctemplates.js";
 import { outputsHtml } from "./outputs.js";
@@ -72,7 +72,9 @@ export interface SiteData { templates?: { id: TplKind; path: string; family: str
   /** The ad rules (catalog/ads.v1.json): the kinds of ad by rule, and how many businesses' reports pause one. */
   adPolicy?: { categories: Record<"blocked" | "age_sensitive" | "regulated", string[]>; reports: number };
   /** What each built emulator needs to run (catalog/emulators.v1.json), for Will It Work?. */
-  runs?: EmulatorRegister["emulators"] }
+  runs?: EmulatorRegister["emulators"];
+  /** Works with LynkOmni: the kinds of hardware the products use (catalog/drivers.v1.json). */
+  hardware?: { id: string; by: string[]; std: string[]; used: string[] }[] }
 export type DemoDevice = "phone" | "tablet" | "computer";
 export interface SiteDevice { size: "small" | "phone" | "tablet" | "large"; touch: boolean; keys: boolean; camera: boolean; sound: boolean }
 /** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
@@ -603,7 +605,21 @@ export function deviceCheckHtml(d: SiteData, L: SiteLook): string {
     return `<li class="ws-panel ws-contact ws-wkrow" data-label="${esc(p.name)}"><h3>${link(pathOf(p) ?? p.page, esc(p.name))}</h3><p class="${full.length ? "ws-wkok" : "ws-wkno"}">${L.icon(full.length ? "ui-check" : "ui-info")}<span>${esc(say[0]!)}</span></p>${say.slice(1).map((x) => `<p>${esc(x)}</p>`).join("")}</li>`; }).join("");
   const out = v.touch || v.keys ? `<ul class="ws-dlcards ws-trlist ws-wklist" data-order="alpha" data-find="off" data-menu="web:check" role="status">${rows}</ul>` : `<p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(t("ws_wk_pick"))}</span></p>`;
   return plainHero(L, [["/", t("ws_home")], ["/hardware", t("ws_hw_nav")], ["/hardware/check", t("ws_wk_nav")]], t("ws_wk_nav"), t("ws_wk_title"), t("ws_wk_lead"))
-    + reveal(`<h2 class="ws-wkh">${esc(t("ws_wk_size"))}</h2><div class="ws-chips" role="group" aria-label="${esc(t("ws_wk_size"))}">${sizes}</div><h2 class="ws-wkh">${esc(t("ws_wk_has"))}</h2><div class="ws-chips" role="group" aria-label="${esc(t("ws_wk_has"))}">${has}</div>${out}<p class="ws-solopen">${esc(t("ws_wk_note"))}</p>${moreList(L, "web:check-more", [["/hardware", t("ws_hw_nav")], ["/download", t("ws_dl_nav")]])}`);
+    + reveal(`<h2 class="ws-wkh">${esc(t("ws_wk_size"))}</h2><div class="ws-chips" role="group" aria-label="${esc(t("ws_wk_size"))}">${sizes}</div><h2 class="ws-wkh">${esc(t("ws_wk_has"))}</h2><div class="ws-chips" role="group" aria-label="${esc(t("ws_wk_has"))}">${has}</div>${out}<p class="ws-solopen">${esc(t("ws_wk_note"))}</p>${moreList(L, "web:check-more", [["/hardware", t("ws_hw_nav")], ["/hardware/works-with", t("ws_wo_nav")], ["/download", t("ws_dl_nav")]])}`);
+}
+/** Names of open standards and connections as they are printed on a box: names, never translated. */
+const HW_STD: Record<string, string> = { esc_pos: "ESC/POS", zpl: "ZPL", epl: "EPL", pdf: "PDF", onvif: "ONVIF", rtsp: "RTSP", uvc: "UVC", hid_keyboard: "HID", ble_hid: "HID", ble_beacon: "BLE", ble_gatt: "BLE", nfc_forum: "NFC Forum", mqtt: "MQTT", obd_ii: "OBD-II", dlms_cosem: "DLMS/COSEM", modbus: "Modbus", m_bus: "M-Bus", wiegand: "Wiegand", osdp: "OSDP", matter: "Matter", rs485: "RS-485", epc_gen2: "EPC Gen2", iso_18000_6b: "ISO 18000-6B", en_15509: "EN 15509", contact_id: "Contact ID", sia: "SIA", snmp: "SNMP", sip: "SIP", fido2: "FIDO2", cctalk: "ccTalk", ssp: "SSP", ocpp: "OCPP" };
+const HW_BY: Record<string, string> = { usb: "USB", bluetooth: "Bluetooth", nfc: "NFC", rs485: "RS-485", wiegand: "Wiegand" };
+const HW_PARTNER: readonly string[] = ["payment_partner_path", "tax_authority_path", "satellite_partner_path"];
+/** Works with LynkOmni (DRIVER UPDATE D6, blueprint 89.10 and 95.8): every kind of hardware the products use, with how it connects and
+ *  the standards to look for. No maker or model is named: a model joins only after a real test, and none has been tested yet. */
+export function worksWithHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, rows = menuOrder((d.hardware ?? []).map((k) => ({ id: k.id, label: t(`ws_wo_k_${k.id}`), k })), L.lang).map(({ k, label }) => {
+    const std = [...new Set(k.std.map((s) => HW_STD[s]).filter((s): s is string => Boolean(s)))], partner = k.std.some((s) => HW_PARTNER.includes(s));
+    const by = k.by.map((c) => HW_BY[c] ?? t(`ws_wo_cn_${c}`)), used = menuOrder(k.used.map((f) => d.products.find((p) => p.family === f)).filter((p): p is SiteProduct => Boolean(p)).map((p) => ({ id: p.family, label: p.name, p })), L.lang);
+    return `<li class="ws-panel ws-contact ws-worow" data-label="${esc(label)}"><h2>${esc(label)}</h2><dl><div><dt>${esc(t("ws_wo_standards"))}</dt><dd>${partner ? esc(t("ws_wo_partner")) : std.length ? `<bdi>${esc(std.join(", "))}</bdi>` : esc(t("ws_wo_driver"))}</dd></div><div><dt>${esc(t("ws_wo_connects"))}</dt><dd>${by.map((x) => `<bdi>${esc(x)}</bdi>`).join(", ")}</dd></div>${used.length ? `<div><dt>${esc(t("ws_wo_used"))}</dt><dd>${used.map((u) => link(u.p.page, esc(u.label))).join(", ")}</dd></div>` : ""}</dl></li>`; }).join("");
+  return plainHero(L, [["/", t("ws_home")], ["/hardware", t("ws_hw_nav")], ["/hardware/works-with", t("ws_wo_nav")]], t("ws_hw_nav"), t("ws_wo_title"), t("ws_wo_lead"))
+    + reveal(`<p class="ws-soon">${L.icon("ui-info")}<span>${esc(t("ws_wo_models"))}</span></p><ul class="ws-wolist" data-order="alpha" data-find="off" data-menu="web:works-with">${rows}</ul>${moreList(L, "web:works-more", [["/hardware/check", t("ws_wk_nav")], ["/tools/camera-planner", t("ws_tl_camera_nav")], ["/contact", t("ws_ct_nav")]])}`);
 }
 /** LynkVote's public pages (VOTE UPDATE, blueprint 68.14): how a vote is protected, a demo vote with the real security core, checking
  *  a result, the directory of public votes, the oversight board and the transparency report. They promise only what the register
@@ -708,7 +724,7 @@ function toolPageHtml(d: SiteData, L: SiteLook, x: { id: ToolId; path: string; f
   const share = (bp: number): string => { try { return siteFmt(L.locale, { style: "percent", maximumFractionDigits: 2 }).format(bp / 10000); } catch { return `${bp / 100}%`; } };
   const field = (id: string, hint: string, number = true): string => `<label class="field" for="wsTool_${id}"><span>${esc(t(`ws_tl_${id}`))}</span><input type="text" id="wsTool_${id}"${number ? ' inputmode="decimal"' : ""} dir="${number ? "ltr" : "auto"}" data-in="site:tool:${id}" value="${esc(st.v[id] ?? "")}" placeholder="${esc(hint)}" autocomplete="off"${bad.has(id) ? ' aria-invalid="true"' : ""}></label>`;
   const read = (id: string, max: number, min = 0): number | null => { const v = readHundredths(a?.[id] ?? ""); if (v === null || v < min || v > max) { bad.set(id, t("ws_tl_bad_how", { example: num(100, L.locale) })); return null; } return v; };
-  const lines = (rows: [string, string][]): string => `<dl class="pl-one ws-tlout" role="status">${rows.map(([k, v]) => `<div><dt>${esc(t(k))}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
+  const lines = (rows: [string, string][]): string => `<dl class="pl-one ws-tlout${x.id === "camera" ? " ws-tlcam" : ""}" role="status">${rows.map(([k, v]) => `<div><dt>${esc(t(k))}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
   let out = "", fields: [string, string][] = [];
   if (x.id === "qr") {
     const text = (a?.["text"] ?? "").trim();
@@ -718,6 +734,21 @@ function toolPageHtml(d: SiteData, L: SiteLook, x: { id: ToolId; path: string; f
   } else if (x.id === "margin") {
     if (a) { const c = read("cost", 1e13), s = read("price", 1e13, 1), m = c !== null && s !== null ? margin(c, s) : null; if (m) out = lines([["ws_tl_profit", money(m.profit)], ["ws_tl_margin", share(m.margin_bp)], ...(m.markup_bp === null ? [] : [["ws_tl_markup", share(m.markup_bp)] as [string, string]])]); }
     fields = [["cost", "0"], ["price", "0"]];
+  } else if (x.id === "camera") {
+    const keys = Object.keys(CAM_LIMITS) as CamField[], v = {} as Record<CamField, number>;
+    if (a) {
+      for (const k of keys) { const [min, max] = CAM_LIMITS[k], s = plainDigits(a[k] ?? "").trim(), n = s === "" && min === 0 ? 0 : /^\d{1,3}$/.test(s) ? Number(s) : -1; v[k] = n; if (n < min || n > max) bad.set(k, t("ws_tl_range", { min: num(min, L.locale), max: num(max, L.locale) })); }
+      const c = bad.size ? null : cameraPlan(v);
+      if (!bad.size && !c) bad.set("doors", t("ws_tl_none"));
+      if (c) {
+        const unit = (n: number, u: string, dec = 0): string => { try { return siteFmt(L.locale, { style: "unit", unit: u, unitDisplay: "short", maximumFractionDigits: dec }).format(n); } catch { return String(n); } };
+        const disk = (gb: number): string => (gb >= 1000 ? unit(Math.ceil(gb / 100) / 10, "terabyte", 1) : unit(gb, "gigabyte"));
+        const tiers = resolveTiers(p?.features ?? []).map((m, i) => ({ cents: p?.cents[i] ?? 0, cameras: Number(m.get("cameras") ?? 0), extra: (m.get("extra_camera_cents") ?? null) as number | null })), best = cameraTier(c.cameras, tiers);
+        out = lines([["ws_tl_cameras", num(c.cameras, L.locale)], ["ws_tl_disk_hd", disk(c.hdGb)], ["ws_tl_disk_4k", disk(c.uhdGb)], ["ws_tl_up", unit(c.upMbps, "megabit-per-second")], ...(best && p ? [["ws_tl_fits", `${p.name} ${t(`ws_tier_${p.tiers[best.tier]}`)}${best.cents ? `: ${t("ws_month", { price: usd(best.cents, L.locale) })}` : ""}`] as [string, string]] : [])])
+          + `<h2 class="ws-wkh">${esc(t("ws_tl_look"))}</h2><ul class="ws-tkhelp">${[1, 2, 3].map((i) => `<li>${esc(t(`ws_tl_look_${i}`))}</li>`).join("")}</ul>`;
+      }
+    }
+    fields = keys.map((k): [string, string] => [k, String(k === "hours" ? 24 : k === "days" ? 30 : 0)]);
   } else {
     if (a) { const s = read("amount", 1e13, 1), r = read("rate", LOAN_MAX_RATE_BP), n = plainDigits(a["months"] ?? "").trim(), mo = /^\d{1,3}$/.test(n) ? Number(n) : 0; if (mo < 1 || mo > LOAN_MAX_MONTHS) bad.set("months", t("ws_tl_months_how", { max: num(LOAN_MAX_MONTHS, L.locale) }));
       const k = s !== null && r !== null && !bad.has("months") ? loan(s, r, mo) : null; if (k) out = lines([["ws_tl_pay", money(k.payment)], ...(k.last !== k.payment ? [["ws_tl_last", money(k.last)] as [string, string]] : []), ["ws_tl_interest", money(k.interest)], ["ws_tl_total", money(k.total)]]); }
@@ -725,8 +756,8 @@ function toolPageHtml(d: SiteData, L: SiteLook, x: { id: ToolId; path: string; f
   }
   const problems = [...bad].map(([id, how]) => noticeHtml(t, { level: "error", field: `wsTool_${id}`, text: `${t(`ws_tl_${id}`)}: ${t("ws_tl_bad")}`, how })).join("");
   return plainHero(L, [["/", t("ws_home")], ["/tools", t("ws_tl_nav")], [x.path, t(`ws_tl_${x.id}_nav`)]], t("ws_tl_nav"), t(`ws_tl_${x.id}_nav`), t(`ws_tl_${x.id}_lead`))
-    + reveal(`<article class="ws-panel ws-vt ws-tool"><div class="ws-tlfields">${fields.map(([id, h]) => field(id, h, x.id !== "qr")).join("")}</div>${problems}<p class="ws-ctas"><button type="button" class="ws-primary" data-act="site:tool">${esc(t(x.id === "qr" ? "ws_tl_make" : "ws_tl_calc"))}</button></p>${out}${x.id === "loan" ? `<p class="ws-solopen">${esc(t("ws_tl_note"))}</p>` : ""}<p class="ws-solopen">${esc(t("ws_tl_private"))}</p></article>`)
-    + reveal(moreList(L, `web:tool-${x.id}`, [...(d.tools ?? []).filter((y) => y.id !== x.id).map((y): [string, string] => [y.path, t(`ws_tl_${y.id}_nav`)]), ...(p ? [[p.page, p.name] as [string, string]] : [])]));
+    + reveal(`<article class="ws-panel ws-vt ws-tool"><div class="ws-tlfields">${fields.map(([id, h]) => field(id, h, x.id !== "qr")).join("")}</div>${problems}<p class="ws-ctas"><button type="button" class="ws-primary" data-act="site:tool">${esc(t(x.id === "qr" ? "ws_tl_make" : "ws_tl_calc"))}</button></p>${out}${x.id === "loan" ? `<p class="ws-solopen">${esc(t("ws_tl_note"))}</p>` : ""}${x.id === "camera" ? `<p class="ws-solopen">${esc(t("ws_tl_camera_note"))} ${esc(t("ws_tl_camera_real"))}</p><p class="ws-solopen">${esc(t("ws_tl_law"))}</p>` : ""}<p class="ws-solopen">${esc(t("ws_tl_private"))}</p></article>`)
+    + reveal(moreList(L, `web:tool-${x.id}`, [...(d.tools ?? []).filter((y) => y.id !== x.id).map((y): [string, string] => [y.path, t(`ws_tl_${y.id}_nav`)]), ...(p ? [[p.page, p.name] as [string, string]] : []), ...(x.id === "camera" ? [["/hardware/works-with", t("ws_wo_nav")] as [string, string]] : [])]));
 }
 /** The free templates (110.9): the everyday documents of a business, filled in here and printed or saved (ts/src/doctemplates.ts). */
 const TPL_OWN: readonly string[] = ["delivery_note", "payslip", "timesheet"];   // the others share their name and meaning with the glossary
@@ -798,7 +829,7 @@ const plainHero = (L: SiteLook, trail: [string, string][], label: string, title:
 export function hardwareHtml(_d: SiteData, L: SiteLook): string {
   const t = L.t, driver = nameById("driver") ?? t("ws_dl_nav");
   return plainHero(L, [["/", t("ws_home")], ["/hardware", t("ws_hw_nav")]], t("ws_hw_nav"), t("ws_hw_title"), t("ws_profile_devices"))
-    + reveal(`${pointList(t, "ws_hw", 4)}${moreList(L, "web:hardware", [["/hardware/check", t("ws_wk_nav")], ["/download/driver", driver], ["/download", t("ws_dl_nav")]])}`);
+    + reveal(`${pointList(t, "ws_hw", 4)}${moreList(L, "web:hardware", [["/hardware/check", t("ws_wk_nav")], ["/hardware/works-with", t("ws_wo_nav")], ["/download/driver", driver], ["/download", t("ws_dl_nav")]])}`);
 }
 export function driverHtml(_d: SiteData, L: SiteLook): string {
   const t = L.t, label = nameById("driver") ?? t("ws_dl_nav");
@@ -1011,6 +1042,7 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/trust/disclosure") return trustDisclosureHtml(d, L);
   if (path === "/ads/policy") return adPolicyHtml(d, L);
   if (path === "/hardware/check") return deviceCheckHtml(d, L);
+  if (path === "/hardware/works-with") return worksWithHtml(d, L);
   if (path === "/tools") return toolsHtml(d, L);
   if (path === "/templates") return templatesHtml(d, L);
   const tpl = (d.templates ?? []).find((x) => x.path === path);

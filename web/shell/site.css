@@ -466,3 +466,14 @@
 .ws-adsee .ad-label, .ws-adsee .ad-why { font-size: 14px; }
 .ws-adsee .ad-acts .linkbtn { min-height: 44px; font-size: 14px; }
 @container (min-width: 760px) { .ws-adsee { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; } .ws-adsee .ad-slot { grid-column: 2; grid-row: 1 / 4; } }
+
+/* Works with LynkOmni: one card for each kind of hardware, packed into even columns */
+.ws-wolist { list-style: none; margin: 24px 0; padding: 0; columns: 300px 3; column-gap: 16px; }
+.ws-worow { break-inside: avoid; margin-block-end: 16px; }
+.ws-worow h2 { margin: 0 0 8px; font-size: 18px; }
+.ws-worow dl { margin: 0; display: grid; gap: 8px; }
+.ws-worow dt { font-size: 14px; color: var(--text-secondary); }
+.ws-worow dd { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+.ws-worow a { color: var(--brand-ink); }
+.ws-tlcam > :last-child { grid-column: 1 / -1; }
+.ws-tool .ws-wkh + .ws-tkhelp { margin-block-start: 0; }

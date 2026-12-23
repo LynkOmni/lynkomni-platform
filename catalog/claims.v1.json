@@ -526,6 +526,19 @@
      "marker": "Every file gets a check report first"
     }
    ]
+  },
+  "camera_estimate": {
+   "what": "The camera planner's two fixed picture rates and its cameras for each place, with sums worked by hand",
+   "where": [
+    {
+     "file": "ts/src/freetools.ts",
+     "marker": "export const CAM_RATES = { hd: 2, uhd: 8 }"
+    },
+    {
+     "file": "ts/test/cameraplan.test.ts",
+     "marker": "camera planner: figures worked by hand"
+    }
+   ]
   }
  },
  "claims": {
@@ -799,6 +812,12 @@
    ],
    "ws_cq_c_offline": [
     "works_offline"
+   ],
+   "ws_tl_camera_note": [
+    "camera_estimate"
+   ],
+   "ws_tl_disk_4k": [
+    "camera_estimate"
    ]
   },
   "web/plans": {
