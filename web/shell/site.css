@@ -434,3 +434,6 @@
 .ws-ftbox { max-inline-size: 760px; margin-inline: auto; } .ws-wrap > h2.ws-pcsame { margin: 32px 0 12px; } .ws-pctable { margin-block-start: 24px; } .pl-table th a { display: inline-block; padding-block: 4px; color: var(--brand-ink); }
 .ws-ppsoon { margin-block-end: 20px; } .ws-wrap > .ws-wkh + .ws-chips { margin-block-end: 8px; }
 .ws-eyebrow .lpl { color: inherit; }
+/* The free tools */
+.ws-tlfields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; align-items: end; margin-block-end: 8px; } .ws-tool .pl-one { margin-block: 20px 8px; }
+.ws-tlqr { display: grid; justify-items: center; gap: 16px; margin-block: 20px 8px; } .ws-tlqr .qr-code { inline-size: min(260px, 100%); block-size: auto; color: black; background: white; border-radius: var(--radius-card); } .ws-tlqr .qr-bg { fill: white; }

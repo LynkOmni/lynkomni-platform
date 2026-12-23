@@ -59,7 +59,11 @@
   "/voting/transparency",
   "/voting/verify",
   "/availability",
-  "/pricing/compare"
+  "/pricing/compare",
+  "/tools",
+  "/tools/loan-calculator",
+  "/tools/margin-calculator",
+  "/tools/qr-code-maker"
  ],
  "built_kinds": [
   "product"
@@ -290,5 +294,6 @@
   ]
  },
  "vote_board": {"min": 5, "max": 7, "agreed": "Owner, 25 November 2026: LynkVote's independent oversight board; its members are named on /voting/oversight only once they are appointed"},
- "product_pages": {"rule": "Every product with a page has its own Pricing page at (its page)/pricing, in the sitemap in every language, and one page for each feature of its plans at (its page)/features/(feature), drawn from billing FEATURES. A feature page is for people who open it from a comparison: it is short, so it asks search engines not to list it until it has text of its own (LynkReach: no thin or doorway pages).", "pricing": true, "features_in_search": false}
+ "product_pages": {"rule": "Every product with a page has its own Pricing page at (its page)/pricing, in the sitemap in every language, and one page for each feature of its plans at (its page)/features/(feature), drawn from billing FEATURES. A feature page is for people who open it from a comparison: it is short, so it asks search engines not to list it until it has text of its own (LynkReach: no thin or doorway pages).", "pricing": true, "features_in_search": false},
+ "tools": {"rule": "The free tools of the website (LynkReach free_tools): each works on the visitor's own device, keeps and sends nothing, and names the product it belongs to.", "list": [{"id": "loan", "path": "/tools/loan-calculator", "family": "lynkacc"}, {"id": "margin", "path": "/tools/margin-calculator", "family": "lynkstock"}, {"id": "qr", "path": "/tools/qr-code-maker", "family": "lynkpos"}]}
 }

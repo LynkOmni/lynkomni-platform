@@ -219,7 +219,11 @@
   "/availability",
   "/pricing/compare",
   "/{product}/pricing",
-  "/{product}/features/{feature}"
+  "/{product}/features/{feature}",
+  "/tools",
+  "/tools/loan-calculator",
+  "/tools/margin-calculator",
+  "/tools/qr-code-maker"
  ],
  "app_paths": [
   "/accounting",

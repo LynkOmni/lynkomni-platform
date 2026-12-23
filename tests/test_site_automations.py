@@ -198,6 +198,19 @@ class AddressPages(unittest.TestCase):
             self.assertEqual(len(slugs), len(set(slugs)), p["family"])
 
 
+class FreeTools(unittest.TestCase):
+    def test_every_tool_has_its_page_words_and_product(self):
+        words = load("web", "emulators", "website", "strings.en.json"); paths = load("catalog", "addresses.v1.json")["website_paths"]
+        fams = {p["family"] for p in load("catalog", "products.v1.json")["products"]}
+        for x in load("catalog", "site.v1.json")["tools"]["list"]:
+            self.assertIn(x["path"], paths); self.assertIn(x["family"], fams)
+            for k in ("nav", "lead"): self.assertIn(f"ws_tl_{x['id']}_{k}", words)
+
+    def test_the_sums_never_send_or_keep_anything(self):
+        with open(os.path.join(ROOT, "ts", "src", "freetools.ts"), encoding="utf-8") as f: src = f.read()
+        for w in ("fetch(", "localStorage", "keepValue", "parseFloat", "Math.round", "sendBeacon"): self.assertNotIn(w, src)
+
+
 class OnLynkFlow(unittest.TestCase):
     def setUp(self):
         os.environ.pop("LYNK_MODE", None); self.p = Platform(); self.v = str(uuid.uuid4())

@@ -1632,6 +1632,61 @@
    "status": "planned"
   },
   {
+   "url": "https://lynkomni.com/tools",
+   "kind": "page",
+   "title_key": "seo_title_www-tools",
+   "description_key": "seo_desc_www-tools",
+   "breadcrumb": [
+    "/",
+    "/tools"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/tools/loan-calculator",
+   "kind": "page",
+   "title_key": "seo_title_www-tools-loan-calculator",
+   "description_key": "seo_desc_www-tools-loan-calculator",
+   "breadcrumb": [
+    "/",
+    "/tools",
+    "/tools/loan-calculator"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/tools/margin-calculator",
+   "kind": "page",
+   "title_key": "seo_title_www-tools-margin-calculator",
+   "description_key": "seo_desc_www-tools-margin-calculator",
+   "breadcrumb": [
+    "/",
+    "/tools",
+    "/tools/margin-calculator"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/tools/qr-code-maker",
+   "kind": "page",
+   "title_key": "seo_title_www-tools-qr-code-maker",
+   "description_key": "seo_desc_www-tools-qr-code-maker",
+   "breadcrumb": [
+    "/",
+    "/tools",
+    "/tools/qr-code-maker"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
    "url": "https://shop.lynkomni.com/{username}",
    "kind": "site",
    "title_key": "seo_title_shop-username",

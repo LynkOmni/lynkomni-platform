@@ -17,6 +17,8 @@ import { planFinder, type PfData } from "./planfinder.js";
 import { salesAnswer, type SaSales } from "./salesask.js";
 import { canRun, type EmulatorRegister } from "./emulators.js";
 import type { VoteView } from "./votedemo.js";
+import { LOAN_MAX_MONTHS, LOAN_MAX_RATE_BP, loan, margin, plainDigits, readHundredths, type ToolId } from "./freetools.js";
+import { QR_MAX_BYTES, qrSvg } from "./qr.js";
 import { format, luhnOk } from "./idformat.js";
 import { noticeHtml } from "./errorbox.js";
 import { menuOrder } from "./navigation.js";
@@ -39,7 +41,7 @@ export interface SiteProduct { family: string; name: string; page: string; group
 /** One Solutions page (catalog/site.v1.json solutions): a kind of customer and the products that fit it. */
 export interface SiteSolution { id: string; path: string; entity: string; families: string[] }
 export interface SiteGroup { id: string; label: string; families: string[] }
-export interface SiteData { vote?: { trustees: number[]; small: number; board: number[]; host: string }; products: SiteProduct[]; groups: SiteGroup[]; pages: SearchPageLite[]; open: Record<string, string[]>;
+export interface SiteData { tools?: { id: ToolId; path: string; family: string }[]; vote?: { trustees: number[]; small: number; board: number[]; host: string }; products: SiteProduct[]; groups: SiteGroup[]; pages: SearchPageLite[]; open: Record<string, string[]>;
   counts: { products: number; languages: number; packs: number; countries: number }; recommended: string; yearlyMonths: number; suite: { members: string[]; family: string };
   chart: Record<"light" | "dark", { svg: string; alt: string }>;
   /** What the Cookies page lists (catalog/storage.v1.json): every item kept on a device, the three kinds and what LynkOmni never does. */
@@ -65,7 +67,7 @@ export interface SiteData { vote?: { trustees: number[]; small: number; board: n
 export type DemoDevice = "phone" | "tablet" | "computer";
 export interface SiteDevice { size: "small" | "phone" | "tablet" | "large"; touch: boolean; keys: boolean; camera: boolean; sound: boolean }
 /** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
-export interface SiteLook { countryName?: string; compare?: string[]; vote?: VoteView; t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
+export interface SiteLook { tool?: { v: Record<string, string>; asked: Record<string, string> | null }; countryName?: string; compare?: string[]; vote?: VoteView; t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
   demo: { device: DemoDevice; offline: boolean; trying: boolean }; calcTier: number; group: string;
   /** Prices for a year (10 months' price, billing YEARLY_MONTHS) instead of a month: the visitor's Monthly or Yearly choice. */
   yearly?: boolean; yearlyMonths?: number;
@@ -621,6 +623,39 @@ export function availabilityHtml(d: SiteData, L: SiteLook): string {
   return plainHero(L, [["/", t("ws_home")], ["/availability", t("ws_av_nav")]], t("ws_av_nav"), t("ws_av_title"), t("ws_rm_lead"))
     + reveal(`<h2 class="ws-wkh">${esc(L.country === "XX" ? t("ws_av_here_all", { n: num(d.products.filter((p) => !p.gate).length, L.locale), total: num(d.products.length, L.locale) }) : t("ws_av_here", { n: num(on, L.locale), total: num(d.products.length, L.locale), country: L.countryName ?? L.country }))}</h2><ul class="ws-dlcards ws-trlist ws-wklist" data-order="alpha" data-find="off" data-menu="web:availability">${rows}</ul><p class="ws-solopen">${esc(t("ws_av_note"))}</p>${moreList(L, "web:availability-more", [["/roadmap", t("ws_rm_nav")], ["/pricing", t("ws_pricing")]])}`);
 }
+/** The free tools (110.9, LynkReach): the QR code maker, the margin calculator and the loan calculator. Each works on the visitor's
+ *  own device from what they typed when they pressed the button; nothing is kept or sent. */
+export function toolsHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, cards = menuOrder((d.tools ?? []).map((x) => ({ id: x.id, label: t(`ws_tl_${x.id}_nav`), x })), L.lang).map(({ x, label }) => `<li class="ws-card ws-solcard" data-label="${esc(label)}">${link(x.path, `<strong class="ws-soltitle">${esc(label)}</strong><span class="ws-soltext">${esc(t(`ws_tl_${x.id}_lead`))}</span>`)}</li>`).join("");
+  return plainHero(L, [["/", t("ws_home")], ["/tools", t("ws_tl_nav")]], t("ws_tl_nav"), t("ws_tl_title"), t("ws_tl_lead"))
+    + reveal(`<ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:tools">${cards}</ul>`);
+}
+function toolPageHtml(d: SiteData, L: SiteLook, x: { id: ToolId; path: string; family: string }): string {
+  const t = L.t, st = L.tool ?? { v: {}, asked: null }, a = st.asked, p = d.products.find((y) => y.family === x.family);
+  const bad = new Map<string, string>(), money = (h: number): string => { try { return siteFmt(L.locale, { minimumFractionDigits: h % 100 ? 2 : 0, maximumFractionDigits: 2 }).format(h / 100); } catch { return String(h / 100); } };
+  const share = (bp: number): string => { try { return siteFmt(L.locale, { style: "percent", maximumFractionDigits: 2 }).format(bp / 10000); } catch { return `${bp / 100}%`; } };
+  const field = (id: string, hint: string, number = true): string => `<label class="field" for="wsTool_${id}"><span>${esc(t(`ws_tl_${id}`))}</span><input type="text" id="wsTool_${id}"${number ? ' inputmode="decimal"' : ""} dir="${number ? "ltr" : "auto"}" data-in="site:tool:${id}" value="${esc(st.v[id] ?? "")}" placeholder="${esc(hint)}" autocomplete="off"${bad.has(id) ? ' aria-invalid="true"' : ""}></label>`;
+  const read = (id: string, max: number, min = 0): number | null => { const v = readHundredths(a?.[id] ?? ""); if (v === null || v < min || v > max) { bad.set(id, t("ws_tl_bad_how", { example: num(100, L.locale) })); return null; } return v; };
+  const lines = (rows: [string, string][]): string => `<dl class="pl-one ws-tlout" role="status">${rows.map(([k, v]) => `<div><dt>${esc(t(k))}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
+  let out = "", fields: [string, string][] = [];
+  if (x.id === "qr") {
+    const text = (a?.["text"] ?? "").trim();
+    if (a && !text) bad.set("text", t("ws_tl_text_empty")); else if (a && new TextEncoder().encode(text).length > QR_MAX_BYTES) bad.set("text", t("ws_tl_text_long"));
+    else if (a) { const svg = qrSvg(text, t("ws_tl_alt"), esc), file = svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ').replace('class="qr-bg"', 'fill="white"').replace("currentColor", "black"); out = `<div class="ws-tlqr" role="status">${svg}<a class="ws-ghost" download="qr-code.svg" href="data:image/svg+xml,${encodeURIComponent(file)}">${esc(t("ws_tl_save"))}</a></div>`; }
+    fields = [["text", SITE_ORIGIN]];
+  } else if (x.id === "margin") {
+    if (a) { const c = read("cost", 1e13), s = read("price", 1e13, 1), m = c !== null && s !== null ? margin(c, s) : null; if (m) out = lines([["ws_tl_profit", money(m.profit)], ["ws_tl_margin", share(m.margin_bp)], ...(m.markup_bp === null ? [] : [["ws_tl_markup", share(m.markup_bp)] as [string, string]])]); }
+    fields = [["cost", "0"], ["price", "0"]];
+  } else {
+    if (a) { const s = read("amount", 1e13, 1), r = read("rate", LOAN_MAX_RATE_BP), n = plainDigits(a["months"] ?? "").trim(), mo = /^\d{1,3}$/.test(n) ? Number(n) : 0; if (mo < 1 || mo > LOAN_MAX_MONTHS) bad.set("months", t("ws_tl_months_how", { max: num(LOAN_MAX_MONTHS, L.locale) }));
+      const k = s !== null && r !== null && !bad.has("months") ? loan(s, r, mo) : null; if (k) out = lines([["ws_tl_pay", money(k.payment)], ...(k.last !== k.payment ? [["ws_tl_last", money(k.last)] as [string, string]] : []), ["ws_tl_interest", money(k.interest)], ["ws_tl_total", money(k.total)]]); }
+    fields = [["amount", "0"], ["rate", "0"], ["months", "0"]];
+  }
+  const problems = [...bad].map(([id, how]) => noticeHtml(t, { level: "error", field: `wsTool_${id}`, text: `${t(`ws_tl_${id}`)}: ${t("ws_tl_bad")}`, how })).join("");
+  return plainHero(L, [["/", t("ws_home")], ["/tools", t("ws_tl_nav")], [x.path, t(`ws_tl_${x.id}_nav`)]], t("ws_tl_nav"), t(`ws_tl_${x.id}_nav`), t(`ws_tl_${x.id}_lead`))
+    + reveal(`<article class="ws-panel ws-vt ws-tool"><div class="ws-tlfields">${fields.map(([id, h]) => field(id, h, x.id !== "qr")).join("")}</div>${problems}<p class="ws-ctas"><button type="button" class="ws-primary" data-act="site:tool">${esc(t(x.id === "qr" ? "ws_tl_make" : "ws_tl_calc"))}</button></p>${out}${x.id === "loan" ? `<p class="ws-solopen">${esc(t("ws_tl_note"))}</p>` : ""}<p class="ws-solopen">${esc(t("ws_tl_private"))}</p></article>`)
+    + reveal(moreList(L, `web:tool-${x.id}`, [...(d.tools ?? []).filter((y) => y.id !== x.id).map((y): [string, string] => [y.path, t(`ws_tl_${y.id}_nav`)]), ...(p ? [[p.page, p.name] as [string, string]] : [])]));
+}
 export function supportHtml(d: SiteData, L: SiteLook): string {
   const t = L.t, assist = d.products.find((p) => p.family === "lynkassist");
   const cards = [svcCard(L, "faq", "/faq"), assist ? svcCard(L, "assist", assist.page) : "", svcCard(L, "feedback", "/feedback"), svcCard(L, "safety", "/safety")].join("");
@@ -813,7 +848,7 @@ export function solutionsHtml(d: SiteData, L: SiteLook): string {
   const t = L.t, list = menuOrder((d.solutions ?? []).map((x) => ({ id: x.id, label: t(`ws_sol_${x.id}`), x })), L.lang).map((y) => y.x);
   const cards = list.map((x) => `<li class="ws-card ws-solcard" data-label="${esc(t(`ws_sol_${x.id}`))}">${link(x.path, `<strong class="ws-soltitle">${esc(t(`ws_sol_${x.id}`))}</strong><span class="ws-soltext">${esc(t(`ws_sol_${x.id}_lead`))}</span>`)}</li>`).join("");
   return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/solutions", t("ws_solutions")]])}${eyebrow(L.emblem, t("ws_sol_eyebrow"))}<h1 class="ws-display">${esc(t("ws_sol_title"))}</h1>
-    <p class="ws-lead">${esc(t("ws_sol_lead"))}</p></div></div></section>${reveal(`<ul class="ws-cards ws-solcards ws-solhub" data-order="alpha" data-find="off" data-menu="web:solutions">${cards}</ul><p class="ws-solopen">${esc(t("ws_sol_open"))}</p>`)}`;
+    <p class="ws-lead">${esc(t("ws_sol_lead"))}</p></div></div></section>${reveal(`<ul class="ws-cards ws-solcards ws-solhub" data-order="alpha" data-find="off" data-menu="web:solutions">${cards}</ul><p class="ws-solopen">${esc(t("ws_sol_open"))}</p>${moreList(L, "web:solutions-more", [["/tools", t("ws_tl_nav")], ["/pricing/compare", t("ws_pc_nav")], ["/availability", t("ws_av_nav")]])}`)}`;
 }
 /** Where each kind of customer goes next, beside every solution. */
 const SOL_MORE: Record<string, [string, string][]> = { large_organisations: [["/enterprise", "ws_ct_ent"], ["/enterprise/integrations", "ws_in_nav"]], suppliers: [["/marketplace", "@market"], ["/suppliers", "ws_su_nav"]],
@@ -849,6 +884,9 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/trust/disclosure") return trustDisclosureHtml(d, L);
   if (path === "/ads/policy") return adPolicyHtml(d, L);
   if (path === "/hardware/check") return deviceCheckHtml(d, L);
+  if (path === "/tools") return toolsHtml(d, L);
+  const tool = (d.tools ?? []).find((x) => x.path === path);
+  if (tool) return toolPageHtml(d, L, tool);
   if (path === "/availability") return availabilityHtml(d, L);
   if (path === "/pricing/compare") return compareProductsHtml(d, L);
   const priced = pricingProduct(d, path), feat = featureAt(d, path);
