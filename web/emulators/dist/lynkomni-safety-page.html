@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-+89anpXoqa57sx5fu96u088YUE3/cNyxWndUzdzQJ2M='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-wAnjxlYcERiFxGaeboVTubxBM42hNxiPvQqI1XDBvkg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Safety Page</title>
 <meta name="description" content="Interactive emulator of the safety page: one report form for everything, danger first, and decisions explained with a way to ask for another look.">
@@ -7992,7 +7992,7 @@ function sfMine(H, L, st) {
 function sfCheck(H, L, st) {
     const s = st.checked ? H.status(st.checked) : null;
     const out = !st.checked ? "" : !s ? noticeHtml(L.t, { level: "error", text: L.t("sfr_check_none"), fix: { label: L.t("sfr_check_no"), focus: "sfCheck" } })
-        : noticeHtml(L.t, { level: "info", text: [L.t(`sfr_s_${s.step}`), s.acted === null ? (s.step === "received" ? L.t("sfr_first", { when: L.when(s.due) }) : "") : L.t(s.acted ? "sfr_out_acted" : "sfr_out_none")].filter(Boolean).join(". ").replace("..", ".") });
+        : noticeHtml(L.t, { level: "info", text: [L.t(`sfr_s_${s.step}`), s.acted === null ? (s.step === "received" ? L.t("sfr_first", { when: L.when(s.due) }) : "") : L.t(s.acted ? "sfr_out_acted" : "sfr_out_none")].filter(Boolean).join(". ") });
     return `<section class="sfr-card"><h2>${L.esc(L.t("sfr_check"))}</h2><label class="sfr-field" for="sfCheck"><span>${L.esc(L.t("sfr_check_no"))}</span><input id="sfCheck" data-in="sfr:check" value="${L.esc(st.check)}" placeholder="${L.esc(L.t("sfr_check_hint"))}" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>${out}<div class="sfr-btns">${sfBtn(L, "sfr:check", "sfr_check_go")}</div></section>`;
 }
 function sfAbout(H, L, st) {
