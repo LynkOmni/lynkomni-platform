@@ -42,6 +42,7 @@ const suWhole = (n: number): boolean => Number.isInteger(n) && n >= 0;
 const SU_DESKS: readonly SuDesk[] = SR.desks;
 const suCal = (d: SuDeskId): BizCalendar => { const id = SU_DESKS.find((x) => x.id === d)!.calendar, c = SR.calendars[id]; return { id, ...c }; };
 const suFast = (t: SuTopic): boolean => (SR.fast_topics as readonly string[]).includes(t);
+export const suFastTopic = suFast;
 /** Open at this minute: the next minute is a business minute. */
 export const suOpen = (d: SuDeskId, at: number): boolean => bizMinutes(suCal(d), at, at + 1) === 1;
 /** The desk of a request: a fast topic, who asks, the Storefront side, a service with its own desk, then the topic. */

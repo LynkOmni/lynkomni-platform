@@ -833,7 +833,8 @@
     "lynk-dscreen": "A display screen showing called tickets; nobody taps it.",
     "mesh-relay": "One status screen of the nearby relay; there are no places to move between.",
     "status-page": "One public page (status.lynkomni.com); a service opens in place, so nothing is behind it but the browser's own Back.",
-    "help-center": "One public page (lynkomni.com/faq); a question opens in place and a search shows its results on the same page, so nothing is behind it but the browser's own Back."
+    "help-center": "One public page (lynkomni.com/faq); a question opens in place and a search shows its results on the same page, so nothing is behind it but the browser's own Back.",
+    "support-page": "One page (lynkomni.com/support); a request opens in place on the same page, so nothing is behind it but the browser's own Back."
    },
    "own_way": {
     "button-phone": "Menus by numbers: 0 is Back and 00 the Main menu on every menu with a Back line, and on a voice call the spoken word back is 0 (core/channels.py, identity/basic_phone.py and their TypeScript ports, contract vectors)."
