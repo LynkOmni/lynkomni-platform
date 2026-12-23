@@ -830,6 +830,24 @@
     "returned"
    ],
    "note": "The provider's answer on a refund; one that failed is still owed."
+  },
+  "MarketItemBack": {
+   "written_by": "cloud",
+   "payload": [
+    "listing",
+    "price",
+    "currency"
+   ],
+   "note": "An item people asked about is back in stock and each was told once. Never who asked."
+  },
+  "MarketPriceDropped": {
+   "written_by": "cloud",
+   "payload": [
+    "listing",
+    "price",
+    "currency"
+   ],
+   "note": "The price of an item people asked about is lower and each was told once for it. Never who asked."
   }
  }
 }

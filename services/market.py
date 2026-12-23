@@ -29,6 +29,14 @@ class Market:
         s.p = platform
         s.shops, s.listings, s.orders, s.asked = {}, {}, {}, {}        # merchant -> settings; listing id -> listing; order id -> order; (buyer, key) -> order id
         s.pays, s.holds, s.lists, s.alerts = {}, {}, {}, {}
+        s.p.c.store.observers.append(s._follow)
+
+    def _follow(s, m, type_, payload, ts):
+        """Goods the shop received reach its listings by themselves: a listing linked to a product counts them."""
+        if type_ != "StockReceived": return
+        for l in payload.get("lines") or []:
+            for x in s.listings.values():
+                if x["merchant"] == m and x.get("product") == l.get("product_id") and x["on_hand_milli"] is not None and M.whole(l.get("quantity_milli")): s._stock(x, l["quantity_milli"])
 
     # ---- the shop
     def _biz(s, m):
@@ -45,7 +53,7 @@ class Market:
         if not M.whole(pays_up_to): raise ValueError("an amount is whole minor units")
         s.shops[m] = {"own": own, "show_offers": bool(show_offers), "pays_up_to": pays_up_to}
 
-    def put(s, m, name, category, price, text="", ways=None, unit=None, on_hand_milli=None, listing=None, now=None):
+    def put(s, m, name, category, price, text="", ways=None, unit=None, on_hand_milli=None, listing=None, product=None, now=None):
         """Lists an item, or changes one of the shop's own. `on_hand_milli` None: the shop does not count this item's stock."""
         cur = s._biz(m)["currency"]
         if category not in M.open_categories(): raise ValueError("this category is not open yet")
@@ -54,7 +62,7 @@ class Market:
         if listing and (not old or old["merchant"] != m): raise ValueError("unknown listing")
         id_ = listing or s.p.ids.assign("LST", uuid7())
         x = {"id": id_, "merchant": m, "shop": m, "name": str(name).strip(), "text": text, "category": category, "price": price, "currency": cur, "live": True,
-             "listed": old["listed"] if old else _now(now), "ways": ways, "unit": unit, "on_hand_milli": on_hand_milli, "in_stock": on_hand_milli is None or on_hand_milli > 0}
+             "listed": old["listed"] if old else _now(now), "ways": ways, "unit": unit, "product": product, "on_hand_milli": on_hand_milli, "in_stock": on_hand_milli is None or on_hand_milli > 0}
         if not M.ways_of(x): raise ValueError("say how this item is received")
         s.listings[id_] = x
         return id_
@@ -323,21 +331,22 @@ class Market:
         l = next((x for x in s.lists.values() if x["share"] == d), None)
         return None if l is None else {"name": l["name"], "items": [i for i in l["items"] if M.shown(s.listings[i])]}
 
-    def alert(s, buyer, listing, kind, on=True, now=None):
+    def alert(s, buyer, listing, kind, on=True, lang="en", now=None):
         """A price or back-in-stock message, only because the person asked for this item; off again in one tap."""
         x = s.listings.get(listing)
         if kind not in M.MARKET["alerts"]["kinds"] or not x: raise ValueError("unknown item or message")
         if not on: s.alerts.pop((buyer, listing, kind), None); return False
         if (buyer, listing, kind) not in s.alerts and sum(1 for k in s.alerts if k[0] == buyer) >= M.MARKET["alerts"]["most"]: raise ValueError("full")
-        s.alerts[(buyer, listing, kind)] = {"kind": kind, "asked": _now(now), "price": x["price"], "currency": x["currency"], "told": None}
+        s.alerts[(buyer, listing, kind)] = {"kind": kind, "asked": _now(now), "price": x["price"], "currency": x["currency"], "told": None, "lang": lang}
         return True
 
-    def alerts_due(s, now=None):
-        """The messages that go out now, each once: marks them told, so a second run finds nothing."""
+    def alerts_due(s, m, kind, now=None):
+        """One shop's messages of one kind that go out now, each once: marks them told, so a second run finds nothing."""
         t, out = _now(now), []
-        for (buyer, listing, kind), a in s.alerts.items():
+        for (buyer, listing, k), a in s.alerts.items():
             x = s.listings.get(listing)
-            if x and M.alert_due(a, x, t): a["told"] = x["price"]; out.append({"buyer": buyer, "listing": listing, "kind": kind, "price": x["price"], "was": a["price"], "currency": x["currency"]})
+            if k == kind and x and x["merchant"] == m and M.alert_due(a, x, t):
+                a["told"] = x["price"]; out.append({"buyer": buyer, "listing": listing, "name": x["name"], "price": x["price"], "was": a["price"], "currency": x["currency"], "asked": int(a["asked"]), "lang": a["lang"]})
         return out
 
 

@@ -70,3 +70,7 @@ test("buying again shows today's price first and puts only what is sold in the b
   const h = mkHtml(s, w, look); assert.match(h, /mk_t_lower<br>mk_last_time\(price=KES 350\)/); assert.match(h, /mk_t_same/); assert.match(h, /mk_out/); assert.match(h, /mk_t_gone/);
   mkAct(s, w, "again:O1"); assert.deepEqual(s.baskets, { s1: { a: 2, b: 1 } }); assert.deepEqual(s.place, { at: "basket" });
 });
+test("a shared list shows its items still sold and nothing that belongs to its owner", () => {
+  const w = world(), s = mkStart(); s.place = { at: "list", name: "<b>Party", items: ["a", "w", "gone"] }; const h = mkHtml(s, w, look);
+  assert.match(h, /&#60;b&#62;Party/); assert.match(h, /mk:item:a/); assert.doesNotMatch(h, /mk:item:w|mk:keep|mk:share|mk:dropl/);
+});

@@ -3434,6 +3434,46 @@
    ],
    "build_section": 5,
    "note": "LynkStat: a scheduled day came and last month's pack is not issued, so nothing was sent; told once to the person who set the schedule"
+  },
+  {
+   "id": "item_back",
+   "area": "orders",
+   "trigger": "MarketItemBack",
+   "audience": "customer",
+   "basis": "opt_in",
+   "priority": "low",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "updates@news.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkMarket: an item you asked about is back in stock, once (104)"
+  },
+  {
+   "id": "item_price_drop",
+   "area": "orders",
+   "trigger": "MarketPriceDropped",
+   "audience": "customer",
+   "basis": "opt_in",
+   "priority": "low",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "updates@news.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkMarket: the price of an item you asked about dropped, once for each lower price (104)"
   }
  ],
  "system": {

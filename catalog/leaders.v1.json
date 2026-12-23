@@ -4195,9 +4195,9 @@
     {
      "id": "lists_and_price_drops",
      "leader": "Lists, and a message when a price drops",
-     "lynkomni": "Not yet: saved lists that can be shared, and a price or back-in-stock message only when asked",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Saved lists that can be shared without showing whose they are, the price on the day an item was saved, and a price or back-in-stock message only when asked, once each",
+     "built": true,
+     "where": "services/market.py alerts_due, services/market_automations.py, ts/src/marketview.ts savedHtml"
     },
     {
      "id": "compare",
@@ -4216,9 +4216,9 @@
     {
      "id": "buy_again",
      "leader": "Buy again and favourite reorders",
-     "lynkomni": "Not yet: buy again from past orders, with today's price shown first",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Buy again from past orders, with today's price beside the price paid then, and only what is still sold goes in the basket",
+     "built": true,
+     "where": "core/market.py buy_again, services/market.py buy_again, ts/src/marketview.ts againHtml"
     },
     {
      "id": "regular_orders",
@@ -4244,9 +4244,9 @@
     {
      "id": "pickup_or_delivery",
      "leader": "Same-day and next-day delivery",
-     "lynkomni": "Not yet: pickup or delivery with the full fee before paying, and a tracking code only LynkOmni issues",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Pickup or delivery is the buyer's choice, with the full fee before paying, a tracking code only LynkOmni issues, and received only on the buyer's own code",
+     "built": true,
+     "where": "core/market.py delivery_choices, services/market.py order and hand_over, ts/src/marketview.ts receiveHtml"
     },
     {
      "id": "delivery_network",

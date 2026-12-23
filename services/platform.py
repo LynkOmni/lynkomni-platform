@@ -130,6 +130,8 @@ class Platform(_Base):
         register_checkout_7(s.flow, s)
         from services.market import Market
         s.market = Market(s)                                  # LynkMarket's orders, saved lists and buying again (blueprint 104; section 7)
+        from services.market_automations import register as register_market_7
+        register_market_7(s.flow, s)
         from services.location import PositionStore
         s.location = PositionStore(s)                         # the one encrypted, time-limited place a position is kept (LOCATION UPDATE, section 7B)
         from services.site_automations import register as register_site_5

@@ -27,7 +27,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build & { deliveryShareBps: number };
-const SAMPLES = ["home", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "saved", "saved_empty", "saved_two", "saved_shared", "again", "again_empty"] as const;
+const SAMPLES = ["home", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
 const M: MkState = mkStart();
@@ -156,6 +156,7 @@ function load(k: Sample): void {
     if (k === "saved_shared") M.lists[0]!.share = shareLink();
     go({ at: "saved", list: k === "saved_two" ? "l1" : "first" });
   }
+  if (k === "list_opened") go({ at: "list", name: t("mk_g_groceries"), items: ["rice", "oil", "soap"].map((i) => ID[i]!) });   // the page of a list's link, as its reader sees it
   if (k.startsWith("again")) {
     if (k === "again") { put("rice", "oil", "soap"); go({ at: "receive", shop: "corner" }); ordered(); const p = M.past[0]!; p.lines[0]!.price = unit(4); const x = world().listings.find((y) => y.id === ID["soap"])!; p.lines.push({ id: x.id, name: x.name, price: x.price, currency: x.currency, qty: 2 }); P.sent = false; }
     go({ at: "again" });

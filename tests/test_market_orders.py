@@ -134,11 +134,23 @@ class Orders(unittest.TestCase):
         with self.assertRaises(ValueError): self.k.save("b2", l, self.rice)
         self.k.share_list("b1", l, on=False); self.assertIsNone(self.k.shared_list(code)); self.assertIsNone(self.k.shared_list(None))
 
+    def told(self, who): return [(l["kind"], l["facts"]["price"], l["lang"]) for l in self.p.notifier.lines.values() if l["person"] == who]
+
     def test_a_price_message_goes_only_to_who_asked_and_once_for_each_lower_price(self):
-        self.k.alert("b1", self.rice, "price_drop", now=T0); self.assertEqual(self.k.alerts_due(T0), [])
-        self.k.put(self.m, "Rice", "pantry", 27000, on_hand_milli=5000, listing=self.rice)
-        self.assertEqual([(a["buyer"], a["price"], a["was"]) for a in self.k.alerts_due(T0 + 1)], [("b1", 27000, 30000)]); self.assertEqual(self.k.alerts_due(T0 + 2), [])
-        self.k.alert("b1", self.rice, "price_drop", on=False); self.k.put(self.m, "Rice", "pantry", 100, on_hand_milli=5000, listing=self.rice); self.assertEqual(self.k.alerts_due(T0 + 3), [])
+        D, price = 86400, lambda n: self.k.put(self.m, "Rice", "pantry", n, on_hand_milli=5000, listing=self.rice)
+        self.k.alert("b1", self.rice, "price_drop", lang="fr", now=T0); day = lambda n: self.p.flow.tick("daily", [self.m, self.other], now=T0 + n * D)
+        day(0); self.assertEqual(self.told("b1"), [])
+        price(27000); day(1); day(2); self.assertEqual(self.told("b1"), [("item_price_drop", 27000, "fr")])
+        price(29000); day(3); price(26000); day(4); self.assertEqual(sorted(x[1] for x in self.told("b1")), [26000, 27000])    # up, then below what they were told
+        self.k.alert("b1", self.rice, "price_drop", on=False); price(100); day(5); self.assertEqual(len(self.told("b1")), 2); self.assertEqual(self.told("b2"), [])
+        self.assertEqual([e["price"] for e in self.of("MarketPriceDropped")], [27000, 26000]); self.assertTrue(all("buyer" not in e and "b1" not in e.values() for e in self.of("MarketPriceDropped")))
+
+    def test_goods_received_reach_the_listing_and_those_who_asked_hear_once(self):
+        pid = str(uuid.uuid4()); soap = self.k.put(self.m, "Soap", "household_supplies", 900, on_hand_milli=0, product=pid, now=T0); self.k.alert("b1", soap, "back_in_stock", now=T0)
+        got = lambda pr, n: self.p.cloud.device_event(self.m, {"event_id": str(uuid.uuid4()), "device_id": "till", "type": "StockReceived", "payload": {"stock_receipt_id": str(uuid.uuid4()), "lines": [{"product_id": pr, "quantity_milli": n}]}}, now=T0 + 60)
+        got(str(uuid.uuid4()), 9000); self.assertEqual((self.k.listings[soap]["on_hand_milli"], self.told("b1")), (0, []))        # another product
+        got(pid, 12000); self.assertEqual(self.k.listings[soap]["on_hand_milli"], 12000); got(pid, 1000)
+        self.assertEqual(self.told("b1"), [("item_back", 900, "en")]); self.assertEqual(len(self.of("MarketItemBack")), 1)
 
 
 if __name__ == "__main__":

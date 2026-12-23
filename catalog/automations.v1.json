@@ -1173,7 +1173,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "opt_in"
+   "consent": "opt_in",
+   "implemented_by": "services/market_automations.py tell (back_in_stock) on services/market.py"
   },
   {
    "id": "pay-link-reminder",
@@ -4701,6 +4702,24 @@
    "action": "Send the owner the week's top ideas, rating changes and themes by service, in the Control Center and by email (totals only)",
    "level": "inform",
    "implemented_by": "ts/src/ideaslive.ts LiveIdeas.weeklySummary"
+  },
+  {
+   "id": "price-drop",
+   "area": "Customer app and shop",
+   "build_section": 7,
+   "family": "customer",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "Tell customers who asked when the price of an item drops, once for each lower price",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "consent": "opt_in",
+   "implemented_by": "services/market_automations.py tell (price_drop) on services/market.py"
   }
  ],
  "careful": [
