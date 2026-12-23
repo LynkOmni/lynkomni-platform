@@ -428,7 +428,11 @@
   "witness",
   "witnessmirrorsoflynkvotespubliclist",
   "www",
-  "zones"
+  "zones",
+  "calendar",
+  "emailandcalendarconnectionapersonsownmailboxandcalendar",
+  "mailbox",
+  "person"
  ],
  "cases": [
   {

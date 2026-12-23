@@ -222,6 +222,7 @@
   "hub_widest": "最も広いカバー範囲",
   "role_partner_manager": "パートナー管理者",
   "role_security_reviewer": "セキュリティ審査者",
-  "role_support": "サポート"
+  "role_support": "サポート",
+  "hub_slot_mail_calendar": "メールとカレンダーの接続"
  }
 }

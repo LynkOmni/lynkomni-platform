@@ -222,6 +222,7 @@
   "hub_widest": "Най-широко покритие",
   "role_partner_manager": "Мениджър партньори",
   "role_security_reviewer": "Проверител по сигурността",
-  "role_support": "Поддръжка"
+  "role_support": "Поддръжка",
+  "hub_slot_mail_calendar": "Връзка с имейл и календар"
  }
 }

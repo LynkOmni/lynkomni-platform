@@ -1,5 +1,6 @@
 import { CU_PAGES } from "../src/communityview.js";
 import { EI_PAGES } from "../src/einvview.js";
+import { DR_PAGES } from "../src/dealroomview.js";
 import { test } from "node:test";
 import { PORT_DOORS } from "../src/portview.js";
 import assert from "node:assert/strict";
@@ -49,7 +50,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EI_PAGES as readonly string[]).includes(p.id) && !(CU_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EI_PAGES as readonly string[]).includes(p.id) && !(CU_PAGES as readonly string[]).includes(p.id) && !(DR_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("the service desk starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
@@ -734,6 +735,18 @@ test("Tax returns: the sample is prepared from its own books, coded, reviewed by
   v.act(`of:vr:say:${r.id}:accepted`); v.act(`of:vr:say:${r.id}:confirmed`); assert.equal(r.state, "confirmed"); assert.ok(clean().includes(`of:vr:settle:${r.id}`));
   v.input("of:vr:who", "u-amina"); v.act(`of:vr:settle:${r.id}`); assert.ok(clean().includes(EN["fa_col_settled"]!));
   v.act("of:vr:leave"); assert.ok(clean().includes(EN["vr_empty"]!)); assert.equal(v.vr.X.regs.length, 0);
+});
+test("The deal room: notes with mentions, tasks and meetings inside a deal; My deal work with a person's own calendar", () => {
+  const v = view(), clean = (page: string): string => { const h = v.draw("lynkcrm", page); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; };
+  assert.ok(clean("crm_mywork").includes(EN["dr_empty"]!)); v.act("of:dr:sample"); let h = clean("crm_mywork");
+  assert.ok(h.includes(EN["dr_mentioned"]!) && h.includes(EN["dr_task_given"]!) && h.includes(EN["dr_st_live"]!)); assert.equal(v.dr.X.waiting.length, 1, "two deals fit: the person chooses");
+  const deal = v.pipe.deals.deal(1)!; v.act(`of:dr:choose:${v.dr.X.waiting[0]!.id}:${deal.id}`); assert.equal(v.dr.X.waiting.length, 0);
+  v.act(`of:dr:open:${v.dr.X.alertsFor("u-amina").at(-1)!.id}`); assert.equal(v.takeJump(), "crm_deals"); h = clean("crm_deals"); assert.ok(h.includes(EN["dr_room"]!) && h.includes(EN["dr_s_call"]!));
+  v.input("of:dr:f:note", "Ready for review"); v.act("of:dr:tick:drm:u-jean"); assert.ok(clean("crm_deals").includes(" checked")); v.act("of:dr:note"); assert.deepEqual(v.dr.X.notes.at(-1)!.mentions, ["u-jean"]); assert.equal(v.dr.X.alertsFor("u-jean").at(0)!.message, "deal_mention");
+  v.input("of:dr:grid:drt:0:text", "Send the offer"); v.input("of:dr:grid:drt:0:owner", "u-jean"); v.act("of:dr:tasks"); assert.equal(v.dr.note!.text, EN["dr_why_due"]); v.input("of:dr:grid:drt:0:due", "2026-12-01"); v.act("of:dr:tasks"); assert.equal(v.dr.note!.ok, true, v.dr.note!.text);
+  v.act("of:dr:plan"); assert.equal(v.dr.note!.text, EN["dr_why_meeting"]); v.input("of:dr:f:outwho", "u-jean"); v.act("of:dr:out"); assert.equal(v.dr.note!.text, EN["dr_why_open_tasks"]);
+  v.act("of:dr:go:crm_mywork"); v.act("of:dr:end:calendar"); assert.ok(clean("crm_mywork").includes(EN["iv_sub_ended"]!));
+  const lines = v.crm.crm.timeline(deal.account).map((e) => e.kind); assert.ok(lines.includes("deal_opened") && lines.includes("deal_meeting"));
 });
 test("Bank feeds wait for a signed provider; the sample connects, brings lines in once, and ends", () => {
   const v = view(), clean = (): string => { const h = v.draw("lynkacc", "acc_feeds"); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; };

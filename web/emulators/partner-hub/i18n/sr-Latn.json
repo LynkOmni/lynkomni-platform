@@ -222,6 +222,7 @@
   "hub_widest": "Najšira pokrivenost",
   "role_partner_manager": "Menadžer partnera",
   "role_security_reviewer": "Bezbednosni recenzent",
-  "role_support": "Podrška"
+  "role_support": "Podrška",
+  "hub_slot_mail_calendar": "Veza sa e-poštom i kalendarom"
  }
 }

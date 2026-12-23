@@ -222,6 +222,7 @@
   "hub_widest": "Legszélesebb lefedettség",
   "role_partner_manager": "Partnerkapcsolati vezető",
   "role_security_reviewer": "Biztonsági ellenőr",
-  "role_support": "Ügyfélszolgálat"
+  "role_support": "Ügyfélszolgálat",
+  "hub_slot_mail_calendar": "E-mail- és naptárkapcsolat"
  }
 }

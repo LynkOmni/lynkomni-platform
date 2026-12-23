@@ -222,6 +222,7 @@
   "hub_widest": "Grootste dekking",
   "role_partner_manager": "Partnerbeheerder",
   "role_security_reviewer": "Beveiligingscontroleur",
-  "role_support": "Ondersteuning"
+  "role_support": "Ondersteuning",
+  "hub_slot_mail_calendar": "Koppeling van e-mail en agenda"
  }
 }

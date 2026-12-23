@@ -3527,6 +3527,47 @@
     "Set status to contract_signed, then the country switches on by itself"
    ],
    "who_pays": "user"
+  },
+  {
+   "id": "mail_calendar",
+   "name": "Email and calendar connection (a person's own mailbox and calendar)",
+   "kind": "productivity",
+   "used_by": [
+    "mail_calendar"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.mail_calendar_partners:MailCalendar",
+   "sandbox": "services.mail_calendar_partners:SandboxMailCalendar",
+   "needed_from_provider": [
+    "a registered application at each email and calendar provider, with separate consent for email and for calendar",
+    "the provider's own review for reading email (security assessment where it asks for one)",
+    "read access to meetings and email headers only: id, change number, subject, time and who took part, never the message or attachments",
+    "write access to the person's own calendar for their tasks and planned meetings",
+    "signed notices when consent is given, refused or withdrawn at the provider"
+   ],
+   "placeholders": [
+    {
+     "file": "services/mail_calendar_partners.py",
+     "token": "SandboxMailCalendar"
+    },
+    {
+     "file": "ts/src/dealroomlive.ts",
+     "token": "SandboxMailCalendar"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "Enterprise step 11 (CRM-03B, COL-001): notes, mentions, tasks and meetings planned in the deal room work everywhere meanwhile. Each person connects only their own mailbox and calendar; LynkOmni never sees a password and keeps only the provider's consent reference.",
+   "integrate": [
+    "Register the application at each provider and pass its review",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "none"
   }
  ],
  "later": [

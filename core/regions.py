@@ -13,10 +13,13 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
             "chat_channels", "chat_calls", "pay_in_parts", "listing_sync", "outside_warehouses", "shop_plugins", "transport_bills", "government_fees",
             "betting", "phone_owner_match", "age_id_check", "outside_sign_in",
             "travel_flights", "travel_stays", "travel_cars", "travel_activities", "travel_rail", "travel_esim", "travel_cover",
-            "travel_partner_pay", "supplier_screening", "payroll_engine", "bank_feeds", "weather_data", "drone_zones", "document_reading", "tax_filing"]
+            "travel_partner_pay", "supplier_screening", "payroll_engine", "bank_feeds", "weather_data", "drone_zones", "document_reading", "tax_filing", "mail_calendar"]
 # TAX FILING (enterprise step 11, 2026-12-23): "tax_filing" (the tax authority's own filing connection or a certified filing partner; the
 # business pays its fee, shown first or inside its plan) is off until one is signed in the country (services/tax_filing_partners.py);
 # returns are prepared, agreed with the books, reviewed and printed everywhere meanwhile, and the business files them itself.
+# EMAIL AND CALENDAR (enterprise step 11, 2026-12-23): "mail_calendar" (a person's own mailbox and calendar at their provider, each with
+# its own consent; nobody pays, the providers' own interfaces are free) is off until the application is approved
+# (services/mail_calendar_partners.py); the deal room's notes, tasks and planned meetings work everywhere meanwhile.
 # BANK FEEDS (enterprise step 11, 2026-12-22): "bank_feeds" (the authorised account information provider that brings statement lines in
 # under the business's own consent at its bank; the business pays its fee, shown first or inside its plan) is off until one is signed
 # in the country (services/bank_feed_partners.py); statement files work everywhere meanwhile.

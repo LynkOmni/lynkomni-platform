@@ -222,6 +222,7 @@
   "hub_widest": "Cea mai largă acoperire",
   "role_partner_manager": "Manager de parteneri",
   "role_security_reviewer": "Evaluator de securitate",
-  "role_support": "Asistență"
+  "role_support": "Asistență",
+  "hub_slot_mail_calendar": "Conexiune email și calendar"
  }
 }
