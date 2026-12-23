@@ -1,7 +1,7 @@
 """The review panel never skips the staff PIN (owner, 2026-11-26), and every screen opened with a PIN shows who is serving with
 Lock (owner, 2026-11-25). For every staff device emulator with screen buttons, in a real browser: from the lock screen each screen
 button keeps the PIN pad on screen (with the sample duress PIN), the sample PIN then opens the chosen screen, and that screen has
-Lock. Runs in the browser (CI layout job)."""
+Lock. Runs in the browser (CI layout job, part 3)."""
 import os
 import unittest
 
