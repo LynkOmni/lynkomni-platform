@@ -53,7 +53,7 @@ Offline selling pauses after 14 days without sign-in (the contract default, conf
 
 ## v0.6 additions (blueprint sections 14, 20 and the developer infrastructure)
 - Billing follows the blueprint rules: one subscription per product, highest tier wins, LynkSuite replaces its seven products, a product above the
-  LynkSuite tier pays only the difference, add-on families (LynkMPay, LynkRecover, LynkCheckout, LynkAssist) are never inside LynkSuite, one invoice per
+  LynkSuite tier pays only the difference, add-on families (LynkMPay, LynkRecover, LynkCart, LynkAssist) are never inside LynkSuite, one invoice per
   period, and each paid subscription is counted once. Prices are standard USD placeholders scaled by the country price index.
 - Ads show on POS, Dashboard and Inventory surfaces only while that product is on its Free tier. LynkSuite Free still shows ads.
 - Alternative Accommodation is the 25th sub-service. Insurance, credit and exchange need per-country terms. Exchange and credit need step-up verification.
@@ -85,7 +85,7 @@ Offline selling pauses after 14 days without sign-in (the contract default, conf
 - Not tested here: Rust (dependencies cannot be downloaded without network), Kotlin and Swift builds; only the shared vectors were extended for the new ID types. Prices, names, domains and trademarks are unchecked placeholders.
 
 ## v0.9.3: invoicing
-- services/invoicing.py: invoices inside LynkCheckout with tier limits (3, 20, 200, unlimited a month), leased offline number blocks, pay link after cloud acceptance, provider-confirmed payment only, credit notes, partial payments, consent-based reminders, recurring invoices. Legal invoice content, numbering and retention rules per country are NOT checked and need a local adviser.
+- services/invoicing.py: invoices inside LynkCart with tier limits (3, 20, 200, unlimited a month), leased offline number blocks, pay link after cloud acceptance, provider-confirmed payment only, credit notes, partial payments, consent-based reminders, recurring invoices. Legal invoice content, numbering and retention rules per country are NOT checked and need a local adviser.
 
 ## v0.9.4: logos and icons
 - The artwork lives in its own repo, `lynkomni-icons`, and is published as `@lynkomni/icons`. This repo never edits it: the brand-sync workflow vendors a release into `brand/vendor` with a SHA-256 `brand.lock.json`, and every read is re-checked. Works offline; nothing is fetched at run time.
@@ -95,7 +95,7 @@ Offline selling pauses after 14 days without sign-in (the contract default, conf
 
 ### v0.9.5: which logo goes where
 - `brand/surfaces.v1.json` now lists 21 places and, for each, which of logo, emblem and wordmark to show, with automatic fall-back to the emblem when space is narrow. `brand.for_surface(place, theme, width)` returns the right file; the CI `brand` job rejects bad rules and any code that places the emblem and wordmark together.
-- Receipts use the wordmark in one colour. "Powered by LynkOmni" (wordmark) shows on pay links and checkout: required on Free, removable on paid tiers (`powered_by` in LynkCheckout FEATURES; which tier removes it is an unconfirmed pricing decision).
+- Receipts use the wordmark in one colour. "Powered by LynkOmni" (wordmark) shows on pay links and checkout: required on Free, removable on paid tiers (`powered_by` in LynkCart FEATURES; which tier removes it is an unconfirmed pricing decision).
 - Needs `@lynkomni/icons` 1.1.0 (adds wordmark email images). Run the brand-sync workflow and merge its pull request.
 
 ### Prices updated (2026-11-06)
@@ -104,7 +104,7 @@ Offline selling pauses after 14 days without sign-in (the contract default, conf
 
 ## Documents with logos (v0.9.6)
 
-`services/documents.py` renders the invoice page, the receipt and a plain email shell. Logos come only from `brand.for_surface`: the LynkOmni logo shows on an invoice only on the Free LynkCheckout tier; receipts use the one-colour wordmark and never a badge; email uses the PNG logo on top and the wordmark in the footer. The "Powered by LynkOmni" badge is removable from LynkCheckout Plus upward (decided 2026-11-06). Invoices are never called tax invoices and say Paid only after the provider confirms. Merchant logo upload (PNG, JPEG, WebP only) is still to come, so a merchant's name shows as text. Fixed: the footer preview's Privacy link no longer floats at the edge.
+`services/documents.py` renders the invoice page, the receipt and a plain email shell. Logos come only from `brand.for_surface`: the LynkOmni logo shows on an invoice only on the Free LynkCart tier; receipts use the one-colour wordmark and never a badge; email uses the PNG logo on top and the wordmark in the footer. The "Powered by LynkOmni" badge is removable from LynkCart Plus upward (decided 2026-11-06). Invoices are never called tax invoices and say Paid only after the provider confirms. Merchant logo upload (PNG, JPEG, WebP only) is still to come, so a merchant's name shows as text. Fixed: the footer preview's Privacy link no longer floats at the edge.
 
 ## Icons (v0.9.7)
 

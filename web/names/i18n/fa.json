@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
+ "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
  "texts": {
   "nm_academy": "دوره‌ها و آموزش",
   "nm_acc": "حسابداری",
@@ -20,6 +20,7 @@
   "nm_cctv": "دوربین‌های امنیتی",
   "nm_cdisplay": "صفحه کوچک بالای باجه",
   "nm_chat": "گفتگوی کاری",
+  "nm_check": "بررسی",
   "nm_checkout": "پیوند و QR پرداخت",
   "nm_compare_title": "کدام را لازم دارم؟",
   "nm_crest": "کارت اعتباری",

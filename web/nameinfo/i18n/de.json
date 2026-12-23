@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
+ "source_sha256": "2f7d135a0f8c90d02b61ded00bf026cb4dab74bd0a043486f9bfb77db11523ac",
  "texts": {
   "nma_academy": "Erstellen und belegen Sie Kurse mit Lektionen und Zertifikaten.",
   "nma_acc": "Halten Sie Bücher, Ausgaben und Berichte in Ordnung.",
@@ -17,6 +17,7 @@
   "nma_booking": "Buchen Sie Reisen, Tickets und Termine an einem Ort.",
   "nma_cctv": "Jede Kamera an jedem Standort an einem Ort ansehen, aufzeichnen und durchsuchen.",
   "nma_chat": "Chatten Sie mit Kunden und Team in einem Posteingang.",
+  "nma_check": "Prüfen Sie Personen, Unternehmen, Dokumente, Tickets und Produkte an einem Ort.",
   "nma_checkout": "Senden Sie einen Zahlungslink oder zeigen Sie einen QR-Code, um bezahlt zu werden.",
   "nma_crest": "Ein Kreditrahmen von einem lizenzierten Kreditgeber.",
   "nma_crm": "Behalten Sie Kunden, Geschäfte und Rückmeldungen im Blick.",
