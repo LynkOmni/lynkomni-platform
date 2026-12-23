@@ -699,6 +699,20 @@
    "fingerprint": "10db5e0f34dee89b97c0803880403e02c5c54c5719226a27c1ff0e51de6185ed",
    "retranslated": 18,
    "texts": 414
+  },
+  "work": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-23",
+   "fingerprint": "2f8e20a4a5ec99f91420c7938795bcee6bb2f8879a178408c820061748d6df78",
+   "retranslated": 17,
+   "texts": 1465
   }
  },
  "voice": "vous (polite form)"
