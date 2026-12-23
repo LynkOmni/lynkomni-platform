@@ -4455,8 +4455,8 @@
      "id": "tracker",
      "leader": "Case status for moderators",
      "lynkomni": "The safety report tracker for the reporter in the five states (TRACKING UPDATE 72.9), with no detail of the other side",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "catalog/tracking.v1.json safety_report; services/support.py Safety.move"
     },
     {
      "id": "safer_words",

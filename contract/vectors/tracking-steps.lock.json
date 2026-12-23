@@ -250,6 +250,18 @@
    "doc_received",
    "doc_checked",
    "doc_closed"
+  ],
+  "support_case": [
+   "received",
+   "in_progress",
+   "case_waiting_for_you",
+   "case_resolved",
+   "case_closed"
+  ],
+  "safety_report": [
+   "received",
+   "in_progress",
+   "report_decided"
   ]
  }
 }
