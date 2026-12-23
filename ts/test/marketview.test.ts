@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkAct, mkAddress, mkBasketCount, mkHtml, mkInput, mkReceive, mkStart } from "../src/marketview.js";
+import { mkAct, mkAddress, mkAlertsDue, mkBasketCount, mkHtml, mkInput, mkReceive, mkStart } from "../src/marketview.js";
 import type { MkLook, MkWorld } from "../src/marketview.js";
 import type { MkListing } from "../src/market.js";
 
@@ -9,7 +9,7 @@ const world = (o: Partial<MkWorld> = {}): MkWorld => ({ currency: "KES", shareBp
   listings: [item("a", "s1", "Rice", "pantry", 300, { unit: { qty_milli: 1000, per: "kg" } }), item("b", "s1", "Oil", "pantry", 500), item("c", "s2", "Soup", "restaurants", 800), item("d", "s2", "Lesson", "lessons", 900), item("e", "s1", "Soap", "pantry", 100, { in_stock: false }), item("w", "s1", "Wine", "alcohol", 100)],
   shops: [{ id: "s1", name: "Corner", handle: "corner.shop", metres: 1500, avatarHtml: "", own: { rule: "distance", base: 100, per_km: 50, most_metres: 5000, by: "own_rider" }, show_offers: true, pays_up_to: 60 }, { id: "s2", name: "Mama", handle: "mama", metres: 100, avatarHtml: "" }],
   offers: [{ id: "p", verified: true, fee: 200, minutes: 20, stars: 46 }, { id: "x", verified: false, fee: 1 }], ...o });
-const look: MkLook = { t: (k, v) => (v ? `${k}(${Object.entries(v).map(([a, b]) => `${a}=${b}`).join(",")})` : k), esc: (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), icon: () => "", lang: "en", money: (n, c) => `${c} ${n}`, num: (n) => String(n), btn: { primary: "p", secondary: "s" }, searchHint: "", amountHint: "0" };
+const look: MkLook = { t: (k, v) => (v ? `${k}(${Object.entries(v).map(([a, b]) => `${a}=${b}`).join(",")})` : k), esc: (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), icon: () => "", lang: "en", money: (n, c) => `${c} ${n}`, num: (n) => String(n), btn: { primary: "p", secondary: "s" }, searchHint: "", listHint: "", amountHint: "0" };
 const run = (w: MkWorld, ...acts: string[]) => { const s = mkStart(); acts.forEach((a) => mkAct(s, w, a)); return s; };
 
 test("a closed category is never shown, and a seller's own words never become page code", () => {
@@ -50,4 +50,23 @@ test("typing never redraws, and a price that is not an amount filters nothing", 
   const s = mkStart(), num = (x: string) => (/^\d+$/.test(x) ? Number(x) : null);
   assert.equal(mkInput(s, "query", "rice", num), false); assert.equal(mkInput(s, "price", "abc", num), false); assert.equal(s.filters.price_to, undefined); assert.equal(s.priceText, "abc");
   mkInput(s, "price", "400", num); assert.match(mkHtml({ ...s, query: "" }, world(), look), /mk_found\(n=2\)/); assert.equal(mkInput(s, "sort", "price_low", num), true);
+});
+test("a list keeps the price of the day an item was saved, and two lists never share a name", () => {
+  const w = world(), s = run(w, "keep:first~a", "keep:first~c"); s.newList = " Party "; mkAct(s, w, "newlist");
+  assert.deepEqual(s.place, { at: "saved", list: "l1" }); s.newList = "Party"; mkAct(s, w, "newlist"); assert.equal(s.lists.length, 2); assert.equal(s.told?.word, "mk_list_named");
+  const cheap = world({ listings: w.listings.map((x) => (x.id === "a" ? { ...x, price: 250 } : x)) }); s.place = { at: "saved", list: "first" };
+  assert.match(mkHtml(s, cheap, look), /mk_was_saved\(price=KES 300\)/); assert.equal(mkHtml(s, cheap, look).match(/mk_was_saved/g)?.length, 1);
+  assert.equal(mkAct(s, w, "share:first"), "share"); assert.equal(mkAct(s, w, "share:l1"), null); s.lists[0]!.share = "x"; mkAct(s, w, "keep:first~a"); mkAct(s, w, "keep:first~c"); assert.equal(s.lists[0]!.share, "");   // an emptied list is no longer shared
+  mkAct(s, w, "dropl:first"); assert.equal(s.lists.length, 2); mkAct(s, w, "dropl:l1"); assert.equal(s.lists.length, 1);
+});
+test("a message is off until it is asked for, and off again in one tap", () => {
+  const w = world(), s = run(w, "item:e"), now = Math.floor(Date.now() / 1000), back = world({ listings: w.listings.map((x) => (x.id === "e" ? { ...x, in_stock: true } : x)) });
+  assert.doesNotMatch(mkHtml(s, w, look), /checked/); mkAct(s, w, "tell:back_in_stock~e"); assert.equal(mkAlertsDue(s, w, now).length, 0); assert.equal(mkAlertsDue(s, back, now).length, 1);
+  mkAct(s, w, "tell:back_in_stock~e"); assert.equal(s.alerts.length, 0); mkAct(s, w, "tell:anything~e"); assert.equal(s.alerts.length, 0);
+});
+test("buying again shows today's price first and puts only what is sold in the basket", () => {
+  const w = world(), s = mkStart(), line = (id: string, price: number, qty: number) => ({ id, name: id, price, currency: "KES", qty });
+  s.past = [{ order: "O1", shop: "s1", when: "", lines: [line("a", 350, 2), line("b", 500, 1), line("e", 100, 4), line("w", 100, 1)] }]; mkAct(s, w, "again");
+  const h = mkHtml(s, w, look); assert.match(h, /mk_t_lower<br>mk_last_time\(price=KES 350\)/); assert.match(h, /mk_t_same/); assert.match(h, /mk_out/); assert.match(h, /mk_t_gone/);
+  mkAct(s, w, "again:O1"); assert.deepEqual(s.baskets, { s1: { a: 2, b: 1 } }); assert.deepEqual(s.place, { at: "basket" });
 });

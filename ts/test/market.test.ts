@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { mkAlertDue, mkBasketWays, mkBuyAgain, mkCompare, mkCounts, mkDeliveryChoices, mkFind, mkOpenCategories, mkOwnFee, mkPublicPage, mkTotals, mkWords } from "../src/market.js";
+import { mkAlertDue, mkBasketWays, mkBuyAgain, mkCompare, mkCounts, mkDeliveryChoices, mkFind, mkMayMove, mkOpenCategories, mkOwedBack, mkOwnFee, mkPublicPage, mkShownState, mkTotals, mkWords } from "../src/market.js";
 import type { MkListing } from "../src/market.js";
 
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/market.v1.json", import.meta.url), "utf8"));
@@ -17,4 +17,7 @@ test("LynkMarket compares, receives, charges and tells like the Python rules", (
   same("compare", V.compare, (c) => mkCompare(pick(c.ids))); same("basket", V.basket, (c) => mkBasketWays(pick(c.ids))); same("own_fee", V.own_fee, (c) => mkOwnFee(c.rule, c.goods, c.metres, c.area));
   same("choices", V.choices, (c) => mkDeliveryChoices(c.shop, c.goods, c.metres, null, c.offers, c.share_bps)); same("totals", V.totals, (c) => mkTotals(c.lines, c.way, c.choice));
   same("alerts", V.alerts, (c) => mkAlertDue(c.alert, c.listing, c.now)); same("again", V.again, (c) => mkBuyAgain(c.line, c.listing));
+});
+test("LynkMarket's orders move, end and pay back like the Python rules", () => {
+  same("moves", V.moves, (c) => mkMayMove(c.step, c.to, c.who)); V.ends.forEach((c: any) => assert.deepEqual([mkOwedBack(67000, c.step), mkShownState(c.step)], [c.owed_back, c.shown]));
 });

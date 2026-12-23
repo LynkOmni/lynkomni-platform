@@ -27,7 +27,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build & { deliveryShareBps: number };
-const SAMPLES = ["home", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered"] as const;
+const SAMPLES = ["home", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "saved", "saved_empty", "saved_two", "saved_shared", "again", "again_empty"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
 const M: MkState = mkStart();
@@ -65,7 +65,7 @@ function world(): MkWorld {
     ],
     offers: P.far ? [] : [{ id: "partner-1", verified: true, fee: unit(2.5), minutes: 25, stars: 47 }, { id: "partner-2", verified: true, fee: unit(2), minutes: 70, stars: null }] };
 }
-const look = (): MkLook => ({ t, esc, icon: (id) => icon(id), lang: W.htmlLang(), money: (n) => C.money(n), num: (n, d = 0) => new Intl.NumberFormat(W.htmlLang(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), btn: { primary: "primary", secondary: "secondary" }, searchHint: t("p_rice"), amountHint: hintFor("amount", t, W.htmlLang()) });
+const look = (): MkLook => ({ t, esc, icon: (id) => icon(id), lang: W.htmlLang(), money: (n) => C.money(n), num: (n, d = 0) => new Intl.NumberFormat(W.htmlLang(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), btn: { primary: "primary", secondary: "secondary" }, searchHint: t("p_rice"), listHint: t("mk_g_groceries"), amountHint: hintFor("amount", t, W.htmlLang()) });
 /** Digits in any of the page's scripts, one decimal mark, whole minor units; null for anything else. */
 function parse(text: string): number | null {
   const plain = text.trim().replace(/\p{Nd}/gu, (d) => { let z = d.codePointAt(0)!; while (/\p{Nd}/u.test(String.fromCodePoint(z - 1)) && d.codePointAt(0)! - z < 9) z--; return String(d.codePointAt(0)! - z); }).replace(/[٫,]/g, ".");
@@ -77,7 +77,12 @@ const ways = () => paymentOptions(C.pack(), C.pack().sample).map((m) => ({ id: m
 const shopId = (): string => (M.place.at === "receive" ? M.place.shop : "kitchen");
 const address = (): string => { const w = world(), a = mkAddress(M.place, w); return P.sent ? `/track/${P.order}` : P.step ? a.replace("step=receive", "step=pay") : a; };
 
-function ordered(): void { P.order = publicId("ORD"); P.sent = true; P.step = null; delete M.baskets[shopId()]; }
+/** A list's link: its code is made by the cloud and kept there only as a digest (services/market.py share_list). */
+const shareLink = (): string => `shop.lynkomni.com/?step=list#${newId()}`;
+function ordered(): void {
+  const r = mkReceive(M, world(), shopId()); if (!r.lines.length) return;
+  P.order = publicId("ORD"); P.sent = true; P.step = null; M.past = [{ order: P.order, shop: shopId(), when: new Intl.DateTimeFormat(W.htmlLang(), { dateStyle: "medium" }).format(new Date()), lines: r.lines.map(({ x, qty }) => ({ id: x.id, name: x.name, price: x.price, currency: x.currency, qty })) }, ...M.past]; delete M.baskets[shopId()];
+}
 /** Asks the provider (the sandbox here): the order waits, and only the provider's answer makes it paid or failed. */
 function send(): void {
   const r = mkReceive(M, world(), shopId()); if (P.step !== "review" || !S.online || !r.totals) return;
@@ -125,7 +130,7 @@ function act(a: string): void {
   if (k === "notify") P.notified = true;
   if (k === "mk") {
     if (v === "track") ordered();
-    else { if (P.sent) { P.sent = false; P.step = null; } const asked = mkAct(M, world(), v); if (asked === "pay") { P.step = "review"; P.at = 0; } if (asked === "cash") { ordered(); LOG.emit("OrderPlaced", { order_id: P.order, pay: "cash_on_receipt" }, "server"); } }
+    else { if (P.sent) { P.sent = false; P.step = null; } const asked = mkAct(M, world(), v); if (asked === "pay") { P.step = "review"; P.at = 0; } if (asked === "share") { const l = M.lists.find((x) => x.id === v.slice(6)); if (l) l.share = shareLink(); } if (asked === "cash") { ordered(); LOG.emit("OrderPlaced", { order_id: P.order, pay: "cash_on_receipt" }, "server"); } }
   }
   if (k === "pay") { if (v === "send") send(); if (v === "again") P.step = payMove("failed", "review"); if (v === "close") { if (P.step === "done") ordered(); else P.step = null; } }
   draw();
@@ -145,7 +150,17 @@ function load(k: Sample): void {
   if (k === "basket_split") { put("headphones", "lesson"); go({ at: "basket" }); }
   if (k.startsWith("receive") || k === "too_far" || k.startsWith("pay_")) { put("rice", "oil"); go({ at: "receive", shop: "corner" }); if (k !== "receive") M.way = "delivery"; }
   if (k.startsWith("pay_")) { P.step = k.slice(4) as PayStep; if (k === "pay_done") P.at = Date.now(); }
-  if (k === "ordered") ordered();
+  if (k.startsWith("saved")) {
+    if (k === "saved_two") { M.newList = t("mk_g_groceries"); mkAct(M, world(), "newlist"); mkAct(M, world(), `keep:l1~${ID["oil"]}`); }
+    if (k !== "saved_empty") { for (const i of ["rice", "soap", "headphones"]) mkAct(M, world(), `keep:first~${ID[i]}`); M.lists[0]!.items[0]!.price = unit(4); mkAct(M, world(), `tell:back_in_stock~${ID["soap"]}`); }   // saved when it cost more
+    if (k === "saved_shared") M.lists[0]!.share = shareLink();
+    go({ at: "saved", list: k === "saved_two" ? "l1" : "first" });
+  }
+  if (k.startsWith("again")) {
+    if (k === "again") { put("rice", "oil", "soap"); go({ at: "receive", shop: "corner" }); ordered(); const p = M.past[0]!; p.lines[0]!.price = unit(4); const x = world().listings.find((y) => y.id === ID["soap"])!; p.lines.push({ id: x.id, name: x.name, price: x.price, currency: x.currency, qty: 2 }); P.sent = false; }
+    go({ at: "again" });
+  }
+  if (k === "ordered") { put("rice"); go({ at: "receive", shop: "corner" }); ordered(); }
   if (k !== "compare_full") M.told = null;
 }
 function panel(): void {
@@ -157,7 +172,7 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? "";
   load("home"); panel(); draw();
   TRAIL = new ScreenTrail<Copy>(HISTORY_RULES, {
-    address, snapshot: () => structuredClone({ M, P }), restore: (c) => { const { baskets, compare } = M; Object.assign(M, c.M, { baskets, compare, told: null }); Object.assign(P, c.P); draw(); },   // Back changes the place, never what is in a basket: a sent order is never offered twice
+    address, snapshot: () => structuredClone({ M, P }), restore: (c) => { const { baskets, compare, lists, alerts, past } = M; Object.assign(M, c.M, { baskets, compare, lists, alerts, past, told: null }); Object.assign(P, c.P); draw(); },   // Back changes the place, never what is in a basket: a sent order is never offered twice
     view: () => ({ scroll: document.querySelector("#screen .pbody")?.scrollTop ?? 0 }), putView: (v) => { const b = document.querySelector("#screen .pbody"); if (b) b.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; },
     flowOf: (a) => (/step=(receive|pay)$/.test(a) ? "payment" : null),
   }, { device: "phone", keys: true });
