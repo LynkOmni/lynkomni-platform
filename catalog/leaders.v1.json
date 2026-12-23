@@ -3566,22 +3566,22 @@
      "id": "components",
      "leader": "Components and component groups with five statuses",
      "lynkomni": "Every service of billing.SERVICES in its menu group, with its parts, the five plain states and the worst part setting the service's state; a new service joins by itself",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/status.generated.ts STATUS_SERVICES (every service of billing.SERVICES by name, from tools/status_register.py); ts/src/statuslive.ts stateOf, overall, stWorst; the page's Every service list (ts/src/statusview.ts)"
     },
     {
      "id": "by_country_and_partner",
      "leader": "One page per product, or audience-specific pages by group",
      "lynkomni": "Status per service, per country and per partner slot of the provider ledger, so a person sees what touches them; a partner's name shows only as the ledger allows",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/statuslive.ts StScope (services, countries, partner slot), covers, open, upcoming; the page shows the slot's plain word (stu_p_*), never a partner's name"
     },
     {
      "id": "incident_updates",
      "leader": "Incidents moving through Investigating, Identified, Monitoring and Resolved with updates",
      "lynkomni": "The same four steps, each update dated with what is affected, what still works (offline selling, cash) and what to do meanwhile, in all 51 languages from prepared wordings",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/statuslive.ts confirm, update (catalog/status.v1.json steps, moves); kinds with what still works (works); ts/src/statusview.ts incident card; prepared wordings stu_k_*, stu_step_*, stu_w_* in all 51 languages"
     },
     {
      "id": "templates",
@@ -3594,8 +3594,8 @@
      "id": "maintenance",
      "leader": "Scheduled maintenance with reminders and automatic start and end",
      "lynkomni": "Planned work announced ahead with its window in the reader's own time zone, a reminder before, and start and end written by events, never by the clock alone",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/statuslive.ts plan (48 hours' notice, 8 hours at most, urgent only with its reason), begin and finish by a person, remindDue, plannedState; the page's Planned work in the reader's own time zone (sending the reminder goes with the subscribers gap)"
     },
     {
      "id": "subscribers",
@@ -3608,15 +3608,15 @@
      "id": "history_uptime",
      "leader": "Incident history and the Uptime Showcase of 90 days",
      "lynkomni": "90 days of history per service with each day's state, the share of minutes in whole basis points worked from the incidents themselves, and planned work counted apart",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/statuslive.ts day, history, stPercent (catalog/status.v1.json lost_bp, history); the opened service on the page; ts/test/status_live.test.ts works 9933 basis points by hand"
     },
     {
      "id": "postmortems",
      "leader": "Postmortems published in the incident",
      "lynkomni": "What happened: cause, effect, what was done and what changes, published within the promised days of a major incident and sent to those who followed it",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/statuslive.ts majorMinutes, reviewDue, review (catalog/status.v1.json review: four parts, 5 days) and toldOf for who followed it; What happened on the incident card (sending it goes with the subscribers gap)"
     },
     {
      "id": "from_health_signals",
@@ -3642,7 +3642,7 @@
    ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "compared"
+   "status": "building"
   },
   {
    "id": "feedback",
