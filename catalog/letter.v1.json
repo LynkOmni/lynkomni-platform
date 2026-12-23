@@ -1,0 +1,244 @@
+{
+ "version": 1,
+ "agreed": "owner 2026-11-27 (LynkLetter is the newsletter's name), 2026-12-17 (LynkBlog sends) and 2026-12-22 (catch-up 9: LynkLetter beats its leader)",
+ "rule": "LynkLetter is LynkOmni's own newsletter, sent only by LynkOmni staff to people who asked for it. Nobody is on a list until they confirm by email (double opt-in); nothing is pre-ticked, no list is bought or imported, and an unsubscribe, complaint or hard bounce is never undone by anyone but the person signing up again. Each person chooses lists, how often and their language in a preference centre that needs no sign-in, may pause, and leaves with one click from every letter (RFC 8058). An issue is written by one person, approved by an editor who did not write it, sent only after a test to staff, from the sending domain only while SPF, DKIM and DMARC are found, in each reader's language (English kept and said when a translation fails its checks), held outside the reader's quiet hours and never more than once a day to one person. No open pixels and no click redirects: results are delivered, bounced, unsubscribed, complaints and visits to LynkOmni's own pages that carry the letter's tag, each total hidden below 5. A subject test picks its winner only by those totals and keeps the editor's choice when neither reaches the smallest group. Every reader is asked once a year whether they still want it and leaves the list when they do not answer. Prices and counts are live facts, never typed.",
+ "lists": [
+  "blog",
+  "company",
+  "developer",
+  "merchant",
+  "product"
+ ],
+ "frequencies": [
+  "every_issue",
+  "weekly",
+  "monthly"
+ ],
+ "subscriber_states": [
+  "pending",
+  "confirmed",
+  "paused",
+  "unsubscribed",
+  "bounced",
+  "complained",
+  "lapsed"
+ ],
+ "never_send": [
+  "pending",
+  "paused",
+  "unsubscribed",
+  "bounced",
+  "complained",
+  "lapsed"
+ ],
+ "never_readd": [
+  "unsubscribed",
+  "bounced",
+  "complained"
+ ],
+ "consent": {
+  "double_opt_in": true,
+  "confirm_hours": 48,
+  "resend_wait_minutes": 60,
+  "version": "newsletter-v1",
+  "reconfirm_days": 365,
+  "reconfirm_answer_days": 30,
+  "imports": false
+ },
+ "issue_states": [
+  "draft",
+  "in_review",
+  "approved",
+  "scheduled",
+  "sending",
+  "sent",
+  "cancelled"
+ ],
+ "moves": {
+  "draft": [
+   "in_review",
+   "cancelled"
+  ],
+  "in_review": [
+   "draft",
+   "approved"
+  ],
+  "approved": [
+   "scheduled",
+   "sending",
+   "draft",
+   "cancelled"
+  ],
+  "scheduled": [
+   "approved",
+   "sending",
+   "cancelled"
+  ],
+  "sending": [
+   "sent"
+  ],
+  "sent": [],
+  "cancelled": []
+ },
+ "roles": {
+  "owner": {
+   "writes": true,
+   "approves": true,
+   "sends": true,
+   "reads_figures": true
+  },
+  "editor": {
+   "writes": true,
+   "approves": true,
+   "sends": true,
+   "reads_figures": true
+  },
+  "writer": {
+   "writes": true,
+   "approves": false,
+   "sends": false,
+   "reads_figures": true
+  },
+  "support": {
+   "writes": false,
+   "approves": false,
+   "sends": false,
+   "reads_figures": false
+  }
+ },
+ "limits": {
+  "subject_min": 10,
+  "subject_max": 78,
+  "preheader_max": 110,
+  "body_min_words": 40,
+  "links_max": 25,
+  "test_list_max": 10,
+  "per_day_per_reader": 1,
+  "quiet_start_hour": 21,
+  "quiet_end_hour": 8,
+  "schedule_max_days": 90,
+  "soft_bounce_max": 3,
+  "min_group": 5,
+  "ab_share_bps": 1000,
+  "ab_wait_hours": 4,
+  "pause_days": [
+   30,
+   90
+  ],
+  "alt_min": 10,
+  "alt_max": 150
+ },
+ "sender": {
+  "address": "updates@news.lynkomni.com",
+  "domain": "news.lynkomni.com",
+  "needs": [
+   "spf",
+   "dkim",
+   "dmarc"
+  ]
+ },
+ "headers": [
+  "List-Unsubscribe",
+  "List-Unsubscribe-Post"
+ ],
+ "vague_links": [
+  "click here",
+  "here",
+  "read more",
+  "link",
+  "this"
+ ],
+ "checks": {
+  "subject_length": "error",
+  "preheader_length": "warning",
+  "body_length": "error",
+  "banned_words": "error",
+  "typed_figures": "error",
+  "competitor_names": "error",
+  "retired_names": "error",
+  "inside_links": "error",
+  "alt_text": "error",
+  "link_text": "warning",
+  "too_many_links": "warning"
+ },
+ "privacy": {
+  "open_tracking": false,
+  "click_redirects": false,
+  "visit_tag": "from",
+  "min_group": 5,
+  "addresses": "vault references only; the address never leaves the vault except to the mailer for that one send"
+ },
+ "events": {
+  "LetterSubscribed": {
+   "payload": [
+    "ref",
+    "lists"
+   ],
+   "note": "a request waiting for the confirmation click"
+  },
+  "LetterConfirmed": {
+   "payload": [
+    "ref"
+   ],
+   "note": "the person clicked the confirmation link"
+  },
+  "LetterPreferencesChanged": {
+   "payload": [
+    "ref",
+    "what"
+   ],
+   "note": "lists, how often, language or a pause"
+  },
+  "LetterUnsubscribed": {
+   "payload": [
+    "ref"
+   ],
+   "note": "one click, never undone except by signing up again"
+  },
+  "LetterBounced": {
+   "payload": [
+    "ref",
+    "hard"
+   ],
+   "note": "a hard bounce, or soft bounces past the limit, stop sending"
+  },
+  "LetterComplained": {
+   "payload": [
+    "ref"
+   ],
+   "note": "marked as spam: never sent again"
+  },
+  "LetterIssueApproved": {
+   "payload": [
+    "issue",
+    "by"
+   ],
+   "note": "an editor who did not write it"
+  },
+  "LetterIssueSent": {
+   "payload": [
+    "issue",
+    "count"
+   ],
+   "note": "sent to everyone due; held ones follow at their morning"
+  },
+  "LetterReconfirmAsked": {
+   "payload": [
+    "ref"
+   ],
+   "note": "the yearly Still want this? letter"
+  },
+  "LetterLapsed": {
+   "payload": [
+    "ref"
+   ],
+   "note": "no answer to Still want this? within the wait"
+  }
+ },
+ "automations": [
+  "newsletter-double-opt-in",
+  "unsubscribe-within-a-day",
+  "blog-letter-new-post",
+  "blog-letter-digest"
+ ]
+}

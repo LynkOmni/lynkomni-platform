@@ -58,6 +58,9 @@ export interface BlogFacts {
 /** A LynkLetter subscriber: only a reference (the address stays in the vault), their choice, topics, language and consent. */
 export interface BlSubscriber { ref: string; choice: BlLetter; topics: BlTopic[]; lang: string; consent: boolean }
 export interface BlStats { reads: number; finished: number; yes: number; no: number }
+/** A post saved for reading offline (the app's Saved posts): its words, every live fact as it was when saved, the version and
+ *  the time; the app shows the saved date and refreshes it when the post was corrected or moved. */
+export interface BlSaved { key: string; slug: string; title: string; description: string; blocks: BlBlock[]; facts: Record<number, number>; version: number; savedAt: number }
 
 const WORD = /[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu;
 export const blWords = (s: string): string[] => s.match(WORD) ?? [];
@@ -103,6 +106,9 @@ const has = (text: string, word: string): boolean => new RegExp(`(^|[^\\p{L}\\p{
 /** A typed price or figure: a currency sign or code beside a number, or a percentage. Live facts are blocks, never typed. */
 const TYPED = /([$€£¥₦₵]|\b(?:USD|EUR|GBP|RWF|KES|NGN|GHS|XAF|XOF|ZAR)\b)\s?\d|\d[\d.,]*\s?(%|[$€£¥₦₵]|\b(?:USD|EUR|GBP|RWF|KES|NGN|GHS|XAF|XOF|ZAR)\b)/u;
 const LINK = /\[[^\]]+\]\((\/[^)\s]*)\)/g;
+/** Shared with LynkLetter's checks (ts/src/letterlive.ts): a whole word or name in a text, and a typed price or figure. */
+export const blHas = has;
+export const blTyped = (t: string): boolean => TYPED.test(t);
 
 /** Every check of the register on one post. Errors stop the post from going to review; warnings are shown and allowed. */
 export function blChecks(p: BlPost, others: readonly BlPost[], facts: BlogFacts): BlProblem[] {
@@ -414,6 +420,21 @@ export class LiveBlog {
     const s = this.stats.get(key) ?? { reads: 0, finished: 0, yes: 0, no: 0 };
     const h = (n: number): number | null => (n < BLIM.min_group ? null : n);
     return { reads: h(s.reads), finished: h(s.finished), yes: h(s.yes), no: h(s.no) };
+  }
+
+  // ---- reading offline (the saving engine; the app's Saved posts screen is built in section 7) ------------------------------
+  /** Saves a published post for reading offline: its words and each fact block's value at saving time (whole cents or counts). */
+  savePack(key: string, at: number): BlSaved | null {
+    const p = this.get(key); if (!p || p.state !== "published") return null;
+    const facts: Record<number, number> = {};
+    p.blocks.forEach((b, i) => { if (b.k === "fact") { const v = blFactValue(b, this.facts); if (v) facts[i] = v.kind === "price" ? v.cents : v.n; } });
+    return { key, slug: p.slug, title: p.title, description: p.description, blocks: JSON.parse(JSON.stringify(p.blocks)) as BlBlock[], facts, version: p.version, savedAt: at };
+  }
+  /** What a saved copy needs when the app is online again: nothing, a fresh copy (corrected), or the address it moved to. */
+  packState(saved: BlSaved): { state: "current" } | { state: "refresh" } | { state: "moved"; to: string } | { state: "gone" } {
+    const p = this.get(saved.key); if (!p) return { state: "gone" };
+    if (p.state === "archived") return { state: "moved", to: p.archivedTo ? `/blog/${p.archivedTo}` : "/blog" };
+    return p.version > saved.version ? { state: "refresh" } : { state: "current" };
   }
 
   // ---- search engines and feeds --------------------------------------------------------------------------------------------

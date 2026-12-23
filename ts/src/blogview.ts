@@ -10,6 +10,9 @@ import { BLOG } from "./blog.generated.js";
 import { LiveBlog, blReadingMinutes, blToc, blFactValue, blSlug, blChecks, blNeedsClaims } from "./bloglive.js";
 import type { BlBlock, BlPost, BlogFacts, BlProblem, BlStaff, BlTopic, BlSubscriber, BlState, BlKind } from "./bloglive.js";
 import { esc } from "./shell.js";
+import { LETTER } from "./letter.generated.js";
+import { ltChecks } from "./letterlive.js";
+import type { LiveLetter, LtIssue } from "./letterlive.js";
 import { usd, link, eyebrow, crumbs, reveal, SITE_ORIGIN } from "./site.js";
 import type { SiteData, SiteLook } from "./site.js";
 import { forFamily, plainOf, iconOf } from "./names.js";
@@ -231,6 +234,8 @@ export interface Desk {
   t: T; en: T; icon: (id: string) => string; locale: string; blog: LiveBlog; site: SiteData; me: string; now: number;
   tab: DeskTab; open: string | null; form: DeskForm | null; reason: string; note: string; when: string; drafts: Record<string, string[]>;
   subs: BlSubscriber[]; msg: { level: "success" | "error" | "info" | "warning"; text: string } | null; addKind: BlBlock["k"];
+  /** LynkLetter's issues and readers (ts/src/letterlive.ts), with the issue open in the Email tab. */
+  letter?: { lt: LiveLetter; open: string | null };
 }
 export const deskForm = (p: BlPost): DeskForm => ({ title: p.title, description: p.description, slug: p.slug, kind: p.kind, topic: p.topic, blocks: JSON.parse(JSON.stringify(p.blocks)) as BlBlock[] });
 const stateChip = (D: Desk, s: BlState): string => `<span class="chip bl-st ${s}">${esc(D.t(`lb_state_${s}`))}</span>`;
@@ -298,7 +303,44 @@ function letterHtml(D: Desk): string {
   const dg = D.blog.digest(D.now, D.subs);
   return `<section class="bl-panel"><h2>${esc(t("lb_letter_people"))}</h2><dl class="bl-dl"><dt>${esc(t("lb_letter_every"))}</dt><dd>${esc(hide(every))}</dd><dt>${esc(t("lb_letter_weekly"))}</dt><dd>${esc(hide(weekly))}</dd></dl><p class="bl-meta"><span>${esc(t("lb_letter_rule"))}</span></p></section>
     <section class="bl-panel"><h2>${esc(t("lb_letter_next"))}</h2>${dg ? `<ul class="bl-rows">${dg.posts.map((k) => `<li><span>${esc(D.blog.get(k)?.title ?? "")}</span></li>`).join("")}</ul>` : `<p>${esc(t("lb_letter_none"))}</p>`}</section>
+    ${D.letter ? letterIssuesHtml(D, D.letter.lt, D.letter.open) : ""}
     <section class="bl-panel"><h2>${esc(t("lb_draft_social"))}</h2>${D.blog.social.length ? `<ul class="bl-rows">${D.blog.social.map((s) => `<li><span lang="en" dir="ltr">${esc(s.text)}</span></li>`).join("")}</ul>` : `<p>${esc(t("lb_none"))}</p>`}<p class="bl-meta"><span>${esc(t("lb_social_note"))}</span></p></section>`;
+}
+/** A LynkLetter issue's state word: the blog's words where the state is the same, LynkLetter's own for the rest. */
+const ltStateWord = (D: Desk, st: LtIssue["state"]): string => D.t(st === "sending" || st === "sent" || st === "cancelled" ? `lb_lt_is_${st}` : `lb_state_${st}`);
+/** LynkLetter in the Email tab: readers by state (each count below 5 hidden), the letters, and the open letter with its checks,
+ *  the next step for the signed-in role and its results (no opens: there are none to count). */
+function letterIssuesHtml(D: Desk, lt: LiveLetter, open: string | null): string {
+  const t = D.t, num = (n: number | null): string => (n === null ? t("lb_hidden") : new Intl.NumberFormat(D.locale).format(n));
+  const counts = lt.counts(D.me);
+  const readers = counts ? `<section class="bl-panel"><h2>${esc(t("lb_lt_readers"))}</h2><dl class="bl-dl">${LETTER.subscriber_states.map((st) => `<dt>${esc(t(`lb_lt_st_${st}`))}</dt><dd>${esc(num(counts[st]))}</dd>`).join("")}</dl></section>` : "";
+  const i = open ? lt.get(open) : undefined;
+  if (!i) {
+    const rows = lt.issues.length ? `<ul class="bl-rows">${[...lt.issues].reverse().map((x) => `<li><button type="button" class="bl-row" data-act="bd:lt:open:${x.key}"><span class="bl-rowt"><strong>${esc(x.subject)}</strong><span>${esc(t(`lb_lt_list_${x.list}`))}</span></span><span class="chip bl-st ${x.state}">${esc(ltStateWord(D, x.state))}</span></button></li>`).join("")}</ul>` : `<p class="bl-none">${esc(t("lb_none"))}</p>`;
+    const make = lt.staff.find((s) => s.id === D.me && LETTER.roles[s.role].writes) && D.blog.published().length ? `<div class="bl-actions"><button type="button" class="btn" data-act="bd:lt:new">${esc(t("lb_lt_new"))}</button></div>` : "";
+    return `${readers}<section class="bl-panel"><h2>${esc(t("lb_lt_issues"))}</h2>${make}${rows}</section>`;
+  }
+  const role = lt.staff.find((s) => s.id === D.me)?.role ?? "support", R = LETTER.roles[role];
+  const b = (act: string, word: string, ghost = false): string => `<button type="button" class="btn${ghost ? " ghost" : ""}" data-act="bd:lt:${act}" data-wait>${esc(t(word))}</button>`;
+  const acts: string[] = [];
+  if (i.state === "draft" && R.writes) acts.push(b("submit", "lb_submit"));
+  if (i.state === "in_review" && R.approves) acts.push(b("approve", "lb_approve"));
+  if ((i.state === "approved" || i.state === "scheduled") && R.writes) acts.push(b("test", "lb_lt_test", true));
+  if ((i.state === "approved" || i.state === "scheduled") && R.sends) acts.push(b("send", "lb_lt_send"));
+  const res = lt.results(D.me, i.key);
+  const results = res && (i.state === "sending" || i.state === "sent") ? `<section class="bl-panel"><h3>${esc(t("lb_lt_results"))}</h3><dl class="bl-dl"><dt>${esc(t("lb_lt_delivered"))}</dt><dd>${esc(num(res.delivered))}</dd><dt>${esc(t("lb_lt_bounced"))}</dt><dd>${esc(num(res.bounced))}</dd><dt>${esc(t("lb_lt_unsub"))}</dt><dd>${esc(num(res.unsubscribed))}</dd><dt>${esc(t("lb_lt_st_complained"))}</dt><dd>${esc(num(res.complaints))}</dd><dt>${esc(t("lb_lt_visits"))}</dt><dd>${esc(num(res.visitsA))}</dd>${i.subjectB !== null ? `<dt>${esc(t("lb_lt_subject_b"))}</dt><dd>${esc(num(res.visitsB))}</dd>` : ""}</dl>${i.held.length ? `<p class="bl-meta"><span>${esc(t("lb_lt_held", { n: new Intl.NumberFormat(D.locale).format(i.held.length) }))}</span></p>` : ""}<p class="bl-meta"><span>${esc(t("lb_lt_rule"))}</span></p></section>` : "";
+  //   a letter's body comes from a post, so its problems are fixed in the post or in the fields above (no Fix button per part).
+  const probs = ltChecks(i, D.blog.facts).map((x) => ({ ...x, block: null, check: x.check as never })) as BlProblem[];
+  const draft = i.state === "draft" && R.writes, dis = draft ? "" : ' disabled data-why="shown"';
+  const fields = `<div class="bl-fields"><label class="field" for="ltSubj"><span>${esc(t("lb_lt_subject"))}</span><input type="text" id="ltSubj" data-in="bd:lt:subject" value="${esc(i.subject)}" placeholder="${esc(t("lb_hint_title"))}"${dis}></label>
+    <label class="field" for="ltSubjB"><span>${esc(t("lb_lt_subject_b"))}</span><input type="text" id="ltSubjB" data-in="bd:lt:subjectB" value="${esc(i.subjectB ?? "")}" placeholder="${esc(t("lb_hint_title"))}"${dis}></label>
+    <label class="field" for="ltPre"><span>${esc(t("lb_lt_preheader"))}</span><input type="text" id="ltPre" data-in="bd:lt:preheader" value="${esc(i.preheader)}" placeholder="${esc(t("lb_hint_desc"))}"${dis}></label>
+    <label class="field"><span>${esc(t("lb_lt_list"))}</span><select data-in="bd:lt:list"${dis}>${LETTER.lists.map((l) => `<option value="${l}"${l === i.list ? " selected" : ""}>${esc(t(`lb_lt_list_${l}`))}</option>`).join("")}</select></label></div>`;
+  if (draft) acts.unshift(b("save", "lb_save", true));
+  return `${readers}<section class="bl-editor" aria-labelledby="ltEd"><div class="bl-edhead"><button type="button" class="btn ghost" data-act="bd:lt:close">${D.icon("ui-arrow-left")}<span>${esc(t("lb_lt_back"))}</span></button><h2 id="ltEd">${esc(i.subject)}</h2><span class="chip bl-st ${i.state}">${esc(ltStateWord(D, i.state))}</span></div>
+    <p class="bl-meta"><span>${esc(t(`lb_lt_list_${i.list}`))}</span>${i.approvedBy ? `<span>${esc(t("lb_approved_by", { name: nameOfStaff(D, i.approvedBy) }))}</span>` : ""}${i.subjectB !== null ? `<span>${esc(t("lb_lt_subject_b"))}: ${esc(i.subjectB)}</span>` : ""}</p>
+    ${fields}<div class="bl-side"><section class="bl-panel"><h3>${esc(t("lb_checks"))}</h3>${checksHtml(D, probs)}</section>${results}</div>
+    ${acts.length ? `<div class="bl-actions">${acts.join("")}</div>` : ""}</section>`;
 }
 function figuresHtml(D: Desk): string {
   const t = D.t, f = (n: number | null): string => (n === null ? t("lb_hidden") : new Intl.NumberFormat(D.locale).format(n));
@@ -323,4 +365,39 @@ export function deskHtml(D: Desk): string {
   else if (D.tab === "figures") body = figuresHtml(D);
   else body = logHtml(D);
   return `${tabs}${msg}<div class="bl-desk">${body}</div>`;
+}
+
+/** The answer word for each LynkLetter step on the desk. */
+const LT_OK: Record<string, string> = { new: "lb_ok_saved", save: "lb_ok_saved", submit: "lb_ok_submitted", approve: "lb_ok_approved", test: "lb_lt_ok_tested", send: "lb_lt_ok_sent" };
+const LT_WHY: Record<string, string> = { role: "lb_err_role", own_issue: "lb_err_own_issue", checks: "lb_err_checks", state: "lb_err_state", test: "lb_err_test", approval: "lb_err_approval", domain: "lb_err_domain", reason: "lb_err_reason", not_staff: "lb_err_role", test_list: "lb_err_role" };
+/** The desk's LynkLetter steps (data-act bd:lt:<step>[:key]); typed fields arrive through letterTyped. Returns the answer to show,
+ *  or null for a step that only moves around. */
+export function letterAct(D: Desk, step: string, key: string): { ok: boolean; text: string } | null {
+  const L = D.letter; if (!L) return null;
+  const lt = L.lt, me = D.me, at = D.now;
+  if (step === "open") { L.open = key; return null; }
+  if (step === "close") { L.open = null; return null; }
+  const answer = (r: { ok: boolean; why?: string }, k: string): { ok: boolean; text: string } => ({ ok: r.ok, text: D.t(r.ok ? LT_OK[k]! : LT_WHY[r.why ?? ""] ?? "lb_err_state") });
+  if (step === "new") {
+    const p = D.blog.published()[0]; if (!p) return answer({ ok: false, why: "state" }, "new");
+    const r = lt.create(me, at, { list: "blog", subject: p.title, preheader: p.description.slice(0, LETTER.limits.preheader_max), blocks: JSON.parse(JSON.stringify(p.blocks)) as BlBlock[] });
+    if (r.ok) L.open = r.id!;
+    return answer(r, "new");
+  }
+  const i = L.open ? lt.get(L.open) : undefined; if (!i) return null;
+  if (step === "save") return answer(lt.edit(me, at, i.key, {}), "save");
+  if (step === "submit") return answer(lt.submit(me, at, i.key), "submit");
+  if (step === "approve") return answer(lt.review(me, at, i.key, true), "approve");
+  if (step === "test") return answer(lt.test(me, at, i.key, lt.testList.filter((s) => s !== me).slice(0, 2).concat(lt.testList.includes(me) ? [me] : [])), "test");
+  if (step === "send") return answer(lt.send(me, at, i.key), "send");
+  return null;
+}
+/** Typing in a letter's fields (only a draft takes them; the engine keeps the version and asks for approval again). */
+export function letterTyped(D: Desk, field: string, value: string): void {
+  const i = D.letter?.open ? D.letter.lt.get(D.letter.open) : undefined;
+  if (!i || i.state !== "draft") return;
+  if (field === "subject") i.subject = value;
+  else if (field === "subjectB") i.subjectB = value.trim() ? value : null;
+  else if (field === "preheader") i.preheader = value;
+  else if (field === "list" && (LETTER.lists as readonly string[]).includes(value)) i.list = value as LtIssue["list"];
 }
