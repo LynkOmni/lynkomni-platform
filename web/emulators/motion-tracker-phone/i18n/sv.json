@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sv",
+ "native": "Svenska",
+ "source_sha256": "fd7a5ac21bf6a73855373d8fd799710035c968a4b87947be50850222539e617e",
+ "texts": {
+  "mtp_agree": "Jag godkänner",
+  "mtp_agree_1": "Bara under ditt pass.",
+  "mtp_agree_2": "Bara ägaren och cheferna på {shop} kan se den.",
+  "mtp_agree_3": "Den raderas av sig själv efter den tid som abonnemanget anger.",
+  "mtp_agree_4": "Du kan sluta när som helst.",
+  "mtp_agree_title": "Dela din position på jobbet",
+  "mtp_batt": "Batteri: {n} %",
+  "mtp_end": "Avsluta mitt pass",
+  "mtp_kept": "Positioner sparade på den här telefonen: {n}. De skickas när det finns en anslutning.",
+  "mtp_last": "Batteriet nästan slut: ett sista meddelande skickades.",
+  "mtp_left": "Utelämnade för att de inte stämde: {n}",
+  "mtp_low": "Lågt batteri: telefonen rapporterar mer sällan.",
+  "mtp_marked": "Sparade men markerade som osäkra: {n}",
+  "mtp_moving": "I rörelse",
+  "mtp_off": "Din position delas inte",
+  "mtp_on": "Din position delas med {shop}",
+  "mtp_pace": "Rapporttakt: var {n}:e s",
+  "mtp_sent": "Skickade positioner: {n}",
+  "mtp_start": "Börja mitt pass",
+  "mtp_still": "Står still",
+  "mtp_stop": "Sluta dela",
+  "mtp_why_shift": "Du är inte i tjänst. Ingenting sparas.",
+  "title": "LynkMotion spårartelefon"
+ }
+}

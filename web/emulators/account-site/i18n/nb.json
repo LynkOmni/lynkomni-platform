@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "95db0d31039f8089591ae6895d6980032c56707053adee2eb2364dd1b0e9f733",
+ "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
  "texts": {
   "active_sessions": "Aktive økter",
   "add_passkey": "Legg til en passnøkkel",
@@ -203,6 +203,7 @@
   "page_permissions": "Tillatelser",
   "page_privacy": "Personvern og data",
   "page_profile": "Profil",
+  "page_saved": "Lagrede innlegg",
   "page_scan": "Skann",
   "page_security": "Sikkerhetssenter",
   "page_start": "Start en bedrift",

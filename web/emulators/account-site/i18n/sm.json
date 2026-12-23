@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "95db0d31039f8089591ae6895d6980032c56707053adee2eb2364dd1b0e9f733",
+ "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
  "texts": {
   "active_sessions": "Taimi ulufale o loʻo faʻagaoioia",
   "add_passkey": "Faʻaopoopo se ki ulufale",
@@ -203,6 +203,7 @@
   "page_permissions": "Faʻatagaga",
   "page_privacy": "Faalilolilo ma faʻamatalaga",
   "page_profile": "Faʻamatalaga o oe",
+  "page_saved": "Tusiga ua sefe",
   "page_scan": "Suʻe koti",
   "page_security": "Nofoaga saogalemu",
   "page_start": "Amata se pisinisi",
