@@ -25,7 +25,7 @@ import type { LocFix } from "../../../ts/src/location.js";
 
 
 declare const DATA: Build;
-const S: PanelState & { consent: boolean; shift: boolean; moving: boolean; battery: number; said: string; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", consent: true, shift: true, moving: true, battery: 80, said: "", ticks: 0 };
+const S: PanelState & { moving: boolean; battery: number; said: string; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", moving: true, battery: 80, said: "", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
@@ -41,6 +41,12 @@ const STAFF = new StaffLock([
 ]);
 const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "motion-tracker-phone", online: () => S.online, redraw: () => draw(), emit: (type, payload, origin) => { LOG.emit(type, payload, origin); } });
 
+/** Agreeing and being on shift belong to the person signed in with their own PIN: nobody agrees or starts a shift for someone
+ *  else. Nothing is shared until that person agrees, and neither is ever kept for Back (going back never switches sharing on). */
+const AGREED = new Set<string>(), ON_SHIFT = new Set<string>();
+const WORKER = "d1";                                                 // the sample positions below are this worker's
+const me = (): string => GATE.me()?.person ?? "";
+
 // ---- the real rules of the location core (ts/src/location.ts), with sample positions that never leave this page
 const now = (): number => Math.floor(Date.now() / 1000);
 const KEEP_S = 30 * 86_400;
@@ -51,7 +57,7 @@ function seed(): void {
   FIXES.push({ device: "p1", seq: 13, t: t0 + 9000, lat: 0, lon: 3900, acc_m: 12 });            // from the future: refused
   FIXES.push({ device: "p1", seq: 14, t: t0 - 5, lat: 0, lon: 4200, acc_m: 900 });              // very rough: kept and marked as uncertain
 }
-const may = (): string => locMayStore("worker", { consent: S.consent, on_shift: S.shift });
+const may = (): string => locMayStore("worker", { consent: AGREED.has(me()), on_shift: ON_SHIFT.has(me()) });
 const every = (): number => locReportEvery("plus", S.moving, S.battery);
 const PATH = "/motion";
 
@@ -69,15 +75,15 @@ const DSH = panelShell({
 
 function home(): string {
   const shop = t("sample_shop");
-  if (!S.consent) return `<h2>${esc(t("mtp_agree_title"))}</h2><section class="mcard" aria-label="${esc(t("mtp_agree_title"))}"><ul class="facts" data-order="fixed" data-why="steps">
+  if (!AGREED.has(me())) return `<h2>${esc(t("mtp_agree_title"))}</h2><section class="mcard" aria-label="${esc(t("mtp_agree_title"))}"><ul class="facts" data-order="fixed" data-why="steps">
       <li>${icon("ui-check")}<span>${esc(t("mtp_agree_1"))}</span></li><li>${icon("ui-check")}<span>${esc(t("mtp_agree_2", { shop }))}</span></li><li>${icon("ui-check")}<span>${esc(t("mtp_agree_3"))}</span></li><li>${icon("ui-check")}<span>${esc(t("mtp_agree_4"))}</span></li></ul></section>
     <div class="mgrid"><button class="primary" data-act="agree">${esc(t("mtp_agree"))}</button></div>${appShortFooter(C)}`;
-  const on = may() === "yes", joined = locJoin(FIXES, "vehicle", now(), KEEP_S), marked = joined.kept.filter((k) => k.state !== "ok").length;
+  const on = may() === "yes", joined = locJoin(me() === WORKER ? FIXES : [], "vehicle", now(), KEEP_S), marked = joined.kept.filter((k) => k.state !== "ok").length;
   const figures = on && !GATE.limited ? `<section class="mcard" aria-label="${esc(t("mtp_on", { shop }))}"><p>${esc(t(S.moving ? "mtp_moving" : "mtp_still"))} · ${esc(t("mtp_pace", { n: every() }))}</p><p>${esc(t("mtp_batt", { n: S.battery }))}</p>
       <p>${esc(S.online ? t("mtp_sent", { n: joined.kept.length }) : t("mtp_kept", { n: joined.kept.length }))}</p>${marked ? `<p>${esc(t("mtp_marked", { n: marked }))}</p>` : ""}${joined.refused.length ? `<p>${esc(t("mtp_left", { n: joined.refused.length }))}</p>` : ""}</section>` : "";
   const batt = !on ? "" : S.said === "last_message" ? noticeHtml(t, { level: "warning", text: t("mtp_last") }) : S.said ? noticeHtml(t, { level: "warning", text: t("mtp_low") }) : "";
   return `<h2>${esc(t(on ? "mtp_on" : "mtp_off", { shop }))}</h2>${on ? "" : `<p>${esc(t("mtp_why_shift"))}</p>`}${batt}${figures}
-    <div class="mgrid"><button class="primary" data-act="${S.shift ? "end" : "start"}">${esc(t(S.shift ? "mtp_end" : "mtp_start"))}</button><button class="secondary" data-act="stop">${esc(t("mtp_stop"))}</button></div>
+    <div class="mgrid"><button class="primary" data-act="${ON_SHIFT.has(me()) ? "end" : "start"}">${esc(t(ON_SHIFT.has(me()) ? "mtp_end" : "mtp_start"))}</button><button class="secondary" data-act="stop">${esc(t("mtp_stop"))}</button></div>
     <p class="hint">${esc(t("mtp_agree_2", { shop }))}</p>${appShortFooter(C)}`;
 }
 
@@ -93,7 +99,7 @@ function draw(): void { drawScreen(); KW.after($("#screen")); wireNotices($("#sc
 let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
 function startTrail(): void {
   TRAIL = deviceTrail(HISTORY_RULES, { where: () => (GATE.open ? { id: "home", path: PATH } : null),
-    state: S, keys: ["consent"], draw: () => draw(), scroll: () => $("#screen").querySelector<HTMLElement>(".rbody"), device: "phone" });
+    state: S, keys: [], draw: () => draw(), scroll: () => $("#screen").querySelector<HTMLElement>(".rbody"), device: "phone" });
 }
 function back(): void { if (TRAIL?.canBack()) TRAIL.back(); else draw(); }
 function drawScreen(): void {
@@ -111,10 +117,11 @@ function drawScreen(): void {
 }
 function act(a: string): void {
   if (GATE.act(a)) return;
-  if (a === "agree") { S.consent = true; S.shift = false; }             // agreeing shares nothing by itself: the shift starts it
-  else if (a === "stop") { S.consent = false; S.shift = false; }       // one tap: nothing more is kept from now on
-  else if (a === "start") S.shift = true;
-  else if (a === "end") S.shift = false;
+  const who = me();
+  if (a === "agree" && who) { AGREED.add(who); ON_SHIFT.delete(who); }        // agreeing shares nothing by itself: the shift starts it
+  else if (a === "stop") { AGREED.delete(who); ON_SHIFT.delete(who); }        // one tap: nothing more is kept from now on
+  else if (a === "start" && AGREED.has(who)) ON_SHIFT.add(who);
+  else if (a === "end") ON_SHIFT.delete(who);
   else if (a === "back") { back(); return; }
   draw();
 }
@@ -123,7 +130,7 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   stateButtons($("#stateButtons"), ["lock_screen", "duress", "ask", "off_shift", "sharing", "still", "low_battery", "last_message"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
-    GATE.goAfterPin(() => { seed(); S.consent = k !== "ask"; S.shift = k !== "ask" && k !== "off_shift"; S.moving = k !== "still"; const was = S.battery = 80;
+    GATE.goAfterPin(() => { seed(); const who = me(); AGREED.delete(who); ON_SHIFT.delete(who); if (k !== "ask") AGREED.add(who); if (k !== "ask" && k !== "off_shift") ON_SHIFT.add(who); S.moving = k !== "still"; const was = S.battery = 80;
       S.battery = k === "low_battery" ? 15 : k === "last_message" ? 4 : 80; S.said = locBatterySays(was, S.battery) ?? "";
       draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }

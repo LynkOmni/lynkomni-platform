@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-NhNbcszvhjcPYCXzDzU8qC2YKR4vmEevNhlbHozjxkk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-PrGkYCcYHs6fXfICCb7XG9WOaFUB+MjSTDwdOVMWZIk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Tracker App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of a worker&#39;s phone used as a tracker with LynkMotion: the worker agrees first, the position is shared only during the shift and only with the owner and managers, sharing stops in one tap, the phone reports less often on a low battery, and positions made offline are kept and sent when a link exists.">
@@ -10204,7 +10204,7 @@ function wireBrowserBar(doc, ways) {
 
 
 
-const S = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", consent: true, shift: true, moving: true, battery: 80, said: "", ticks: 0 };
+const S = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", moving: true, battery: 80, said: "", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang);
 const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
@@ -10219,6 +10219,9 @@ const STAFF = new StaffLock([
     { person: "o1", name: "Grace", role: "owner", pin: "4719" },
 ]);
 const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "motion-tracker-phone", online: () => S.online, redraw: () => draw(), emit: (type, payload, origin) => { LOG.emit(type, payload, origin); } });
+const AGREED = new Set(), ON_SHIFT = new Set();
+const WORKER = "d1"; // the sample positions below are this worker's
+const me = () => GATE.me()?.person ?? "";
 const now = () => Math.floor(Date.now() / 1000);
 const KEEP_S = 30 * 86_400;
 let FIXES = [];
@@ -10230,7 +10233,7 @@ function seed() {
     FIXES.push({ device: "p1", seq: 13, t: t0 + 9000, lat: 0, lon: 3900, acc_m: 12 }); // from the future: refused
     FIXES.push({ device: "p1", seq: 14, t: t0 - 5, lat: 0, lon: 4200, acc_m: 900 }); // very rough: kept and marked as uncertain
 }
-const may = () => locMayStore("worker", { consent: S.consent, on_shift: S.shift });
+const may = () => locMayStore("worker", { consent: AGREED.has(me()), on_shift: ON_SHIFT.has(me()) });
 const every = () => locReportEvery("plus", S.moving, S.battery);
 const PATH = "/motion";
 const shellTitle = () => document.querySelector("#screen h1, #screen h2")?.textContent?.trim() || t("sample_shop");
@@ -10245,16 +10248,16 @@ const DSH = panelShell({
 });
 function home() {
     const shop = t("sample_shop");
-    if (!S.consent)
+    if (!AGREED.has(me()))
         return `<h2>${esc(t("mtp_agree_title"))}</h2><section class="mcard" aria-label="${esc(t("mtp_agree_title"))}"><ul class="facts" data-order="fixed" data-why="steps">
       <li>${icon("ui-check")}<span>${esc(t("mtp_agree_1"))}</span></li><li>${icon("ui-check")}<span>${esc(t("mtp_agree_2", { shop }))}</span></li><li>${icon("ui-check")}<span>${esc(t("mtp_agree_3"))}</span></li><li>${icon("ui-check")}<span>${esc(t("mtp_agree_4"))}</span></li></ul></section>
     <div class="mgrid"><button class="primary" data-act="agree">${esc(t("mtp_agree"))}</button></div>${appShortFooter(C)}`;
-    const on = may() === "yes", joined = locJoin(FIXES, "vehicle", now(), KEEP_S), marked = joined.kept.filter((k) => k.state !== "ok").length;
+    const on = may() === "yes", joined = locJoin(me() === WORKER ? FIXES : [], "vehicle", now(), KEEP_S), marked = joined.kept.filter((k) => k.state !== "ok").length;
     const figures = on && !GATE.limited ? `<section class="mcard" aria-label="${esc(t("mtp_on", { shop }))}"><p>${esc(t(S.moving ? "mtp_moving" : "mtp_still"))} · ${esc(t("mtp_pace", { n: every() }))}</p><p>${esc(t("mtp_batt", { n: S.battery }))}</p>
       <p>${esc(S.online ? t("mtp_sent", { n: joined.kept.length }) : t("mtp_kept", { n: joined.kept.length }))}</p>${marked ? `<p>${esc(t("mtp_marked", { n: marked }))}</p>` : ""}${joined.refused.length ? `<p>${esc(t("mtp_left", { n: joined.refused.length }))}</p>` : ""}</section>` : "";
     const batt = !on ? "" : S.said === "last_message" ? noticeHtml(t, { level: "warning", text: t("mtp_last") }) : S.said ? noticeHtml(t, { level: "warning", text: t("mtp_low") }) : "";
     return `<h2>${esc(t(on ? "mtp_on" : "mtp_off", { shop }))}</h2>${on ? "" : `<p>${esc(t("mtp_why_shift"))}</p>`}${batt}${figures}
-    <div class="mgrid"><button class="primary" data-act="${S.shift ? "end" : "start"}">${esc(t(S.shift ? "mtp_end" : "mtp_start"))}</button><button class="secondary" data-act="stop">${esc(t("mtp_stop"))}</button></div>
+    <div class="mgrid"><button class="primary" data-act="${ON_SHIFT.has(me()) ? "end" : "start"}">${esc(t(ON_SHIFT.has(me()) ? "mtp_end" : "mtp_start"))}</button><button class="secondary" data-act="stop">${esc(t("mtp_stop"))}</button></div>
     <p class="hint">${esc(t("mtp_agree_2", { shop }))}</p>${appShortFooter(C)}`;
 }
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "motion.tracker_phone", "Tracker phone", { short_side: 390, touch: true, camera: true, speaker: true }, "android"), (type, payload, origin) => { LOG.emit(type, payload, origin); });
@@ -10269,7 +10272,7 @@ else
 let TRAIL = null;
 function startTrail() {
     TRAIL = deviceTrail(HISTORY_RULES, { where: () => (GATE.open ? { id: "home", path: PATH } : null),
-        state: S, keys: ["consent"], draw: () => draw(), scroll: () => $("#screen").querySelector(".rbody"), device: "phone" });
+        state: S, keys: [], draw: () => draw(), scroll: () => $("#screen").querySelector(".rbody"), device: "phone" });
 }
 function back() { if (TRAIL?.canBack())
     TRAIL.back();
@@ -10300,18 +10303,19 @@ function drawScreen() {
 function act(a) {
     if (GATE.act(a))
         return;
-    if (a === "agree") {
-        S.consent = true;
-        S.shift = false;
+    const who = me();
+    if (a === "agree" && who) {
+        AGREED.add(who);
+        ON_SHIFT.delete(who);
     } // agreeing shares nothing by itself: the shift starts it
     else if (a === "stop") {
-        S.consent = false;
-        S.shift = false;
+        AGREED.delete(who);
+        ON_SHIFT.delete(who);
     } // one tap: nothing more is kept from now on
-    else if (a === "start")
-        S.shift = true;
+    else if (a === "start" && AGREED.has(who))
+        ON_SHIFT.add(who);
     else if (a === "end")
-        S.shift = false;
+        ON_SHIFT.delete(who);
     else if (a === "back") {
         back();
         return;
@@ -10329,8 +10333,13 @@ function panel() {
         } // for duress, type the sample duress PIN shown on the lock
         GATE.goAfterPin(() => {
             seed();
-            S.consent = k !== "ask";
-            S.shift = k !== "ask" && k !== "off_shift";
+            const who = me();
+            AGREED.delete(who);
+            ON_SHIFT.delete(who);
+            if (k !== "ask")
+                AGREED.add(who);
+            if (k !== "ask" && k !== "off_shift")
+                ON_SHIFT.add(who);
             S.moving = k !== "still";
             const was = S.battery = 80;
             S.battery = k === "low_battery" ? 15 : k === "last_message" ? 4 : 80;
