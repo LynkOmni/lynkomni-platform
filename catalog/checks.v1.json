@@ -340,5 +340,71 @@
    "what": "A software helper's proof of who it acts for, what it may do, its limits and its end date",
    "build_section": "11"
   }
- ]
+ ],
+ "emulators": {
+  "note": "LynkCheck's seven emulators (blueprint 117.12) join catalog/emulators.v1.json, with their slots in billing, in the section that builds them (catalog/emulators.v1.json later_services).",
+  "planned": [
+   {
+    "id": "check.desk",
+    "devices": [
+     "LynkPC",
+     "LynkTab"
+    ],
+    "build_section": "7",
+    "customer_facing": false
+   },
+   {
+    "id": "check.scanner",
+    "devices": [
+     "LynkMobile",
+     "LynkPOS"
+    ],
+    "build_section": "7",
+    "customer_facing": false
+   },
+   {
+    "id": "check.inspector",
+    "devices": [
+     "LynkMobile",
+     "LynkTab"
+    ],
+    "build_section": "7",
+    "customer_facing": false
+   },
+   {
+    "id": "check.kiosk",
+    "devices": [
+     "LynkKiosk"
+    ],
+    "build_section": "13",
+    "customer_facing": true
+   },
+   {
+    "id": "check.dscreen",
+    "devices": [
+     "LynkDScreen"
+    ],
+    "build_section": "13",
+    "customer_facing": true
+   },
+   {
+    "id": "check.my_checks",
+    "devices": [
+     "LynkMobile",
+     "LynkTab",
+     "LynkPC"
+    ],
+    "build_section": "7",
+    "customer_facing": true
+   },
+   {
+    "id": "check.basic_phone",
+    "devices": [
+     "LynkMobile"
+    ],
+    "build_section": "7",
+    "customer_facing": true
+   }
+  ]
+ }
 }

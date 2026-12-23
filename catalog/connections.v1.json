@@ -1487,7 +1487,7 @@
    "id": "check-motion",
    "from": "lynkmotion_land",
    "to": "lynkcheck",
-   "what": "Driver, vehicle paper and vehicle ownership checks; a rider whose paper expires stops getting orders on the day",
+   "what": "Driver, vehicle paper and vehicle ownership checks; a rider whose paper expires stops getting orders on the day (engine side in section 7; the 7B screens follow build table 117.16)",
    "events": [],
    "planned_events": [
     "CheckRequested",
@@ -1495,44 +1495,44 @@
     "CheckMarkRemoved"
    ],
    "consent": "person",
-   "build_section": "7B"
+   "build_section": "7"
   },
   {
    "id": "check-trace",
    "from": "lynktrace",
    "to": "lynkcheck",
-   "what": "A checked hand-over at every step of a delivery and custody checks",
+   "what": "A checked hand-over at every step of a delivery and custody checks (engine side in section 7; the 7B screens follow build table 117.16)",
    "events": [],
    "planned_events": [
     "CheckCodeUsed"
    ],
    "consent": "none",
-   "build_section": "7B"
+   "build_section": "7"
   },
   {
    "id": "check-guard",
    "from": "lynkguard",
    "to": "lynkcheck",
-   "what": "Vehicle and asset ownership checks through official registers and partners",
+   "what": "Vehicle and asset ownership checks through official registers and partners (engine side in section 7; the 7B screens follow build table 117.16)",
    "events": [],
    "planned_events": [
     "CheckRequested",
     "CheckResultRecorded"
    ],
    "consent": "merchant",
-   "build_section": "7B"
+   "build_section": "7"
   },
   {
    "id": "check-sentry",
    "from": "lynksentry",
    "to": "lynkcheck",
-   "what": "I did not start this check and stolen-identity reports go to the safety desk",
+   "what": "I did not start this check and stolen-identity reports go to the safety desk (engine side in section 7; the 7B screens follow build table 117.16)",
    "events": [],
    "planned_events": [
     "CheckStoppedByPerson"
    ],
    "consent": "person",
-   "build_section": "7B"
+   "build_section": "7"
   },
   {
    "id": "check-chat",
