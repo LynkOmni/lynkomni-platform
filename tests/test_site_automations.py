@@ -151,6 +151,33 @@ class PolicyAndDevicePages(unittest.TestCase):
         self.assertGreaterEqual(max(sides), max(r["min_short_side_px"] for r in runs)); self.assertEqual(sides, sorted(sides))
 
 
+class VotePages(unittest.TestCase):
+    PAGES = ("security", "demo", "verify", "directory", "oversight", "transparency")
+
+    def test_the_numbers_come_from_the_registers(self):
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, "web", "emulators"))
+        import build_data
+        v, reg = build_data.site()["site"]["vote"], load("catalog", "vote.v1.json")
+        self.assertEqual(v["trustees"], [reg["trustees"]["min"], reg["trustees"]["max"]]); self.assertEqual(v["small"], reg["small_group_min"])
+        self.assertIn(v["host"], [h["host"] for h in load("catalog", "addresses.v1.json")["hosts"]])
+        paths = load("catalog", "addresses.v1.json")["website_paths"]; built = load("catalog", "site.v1.json")["built"]
+        for p in self.PAGES: self.assertIn(f"/voting/{p}", paths); self.assertIn(f"/voting/{p}", built)
+
+    def test_honest_words_in_every_language(self):
+        never = load("catalog", "vote.v1.json")["honest_words"]["never"]
+        d = os.path.join(ROOT, "web", "emulators", "website", "i18n")
+        for f in sorted(os.listdir(d)):
+            texts = load("web", "emulators", "website", "i18n", f)["texts"]
+            for k, x in texts.items():
+                if k.startswith("ws_vt_"):
+                    for w in never: self.assertNotIn(w, x.lower(), f"{f} {k}")
+
+    def test_nothing_that_does_not_exist_is_shown(self):
+        words = load("web", "emulators", "website", "strings.en.json")
+        self.assertIn("no public votes yet", words["ws_vt_dir_none"]); self.assertIn("not chosen yet", words["ws_vt_ov_none"]); self.assertIn("no report yet", words["ws_vt_tr_none"])
+
+
 class OnLynkFlow(unittest.TestCase):
     def setUp(self):
         os.environ.pop("LYNK_MODE", None); self.p = Platform(); self.v = str(uuid.uuid4())

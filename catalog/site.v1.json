@@ -51,7 +51,13 @@
   "/solutions/public-bodies",
   "/solutions/schools",
   "/ads/policy",
-  "/hardware/check"
+  "/hardware/check",
+  "/voting/demo",
+  "/voting/directory",
+  "/voting/oversight",
+  "/voting/security",
+  "/voting/transparency",
+  "/voting/verify"
  ],
  "built_kinds": [
   "product"
@@ -280,5 +286,6 @@
    "/faq",
    "/contact"
   ]
- }
+ },
+ "vote_board": {"min": 5, "max": 7, "agreed": "Owner, 25 November 2026: LynkVote's independent oversight board; its members are named on /voting/oversight only once they are appointed"}
 }

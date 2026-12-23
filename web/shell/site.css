@@ -419,3 +419,13 @@
 .ws-wkrow h3 { margin: 0; font: 700 18px var(--font-heading); } .ws-wkrow h3 > a { display: inline-block; padding-block: 11px; min-block-size: 44px; color: var(--brand-ink); } .ws-wkrow p { margin: 0; }
 .ws-panel p.ws-wkok, .ws-panel p.ws-wkno { display: flex; gap: 8px; align-items: center; color: var(--text-primary); font-weight: 600; } .ws-wkrow .ic { display: inline-flex; flex: none; inline-size: 20px; block-size: 20px; } .ws-wkrow .ic svg { inline-size: 100%; block-size: 100%; } .ws-wkok .ic { color: var(--brand-ink); }
 .ws-poboxes > .ws-panel { margin-block-end: 24px; break-inside: avoid; } .ws-poboxes { columns: 2 320px; column-gap: 24px; } .ws-poboxes h2 { margin: 0 0 8px; font: 700 20px var(--font-heading); }
+/* LynkVote's public pages: the demo vote, its public list and the checks */
+.ws-vt { max-inline-size: 760px; margin-inline: auto; } .ws-vt h2 { margin: 0 0 16px; font: 700 22px var(--font-heading); } .ws-vt .ws-ctas { margin-block-start: 20px; }
+.ws-vtcode { font: 600 15px/1.6 ui-monospace, monospace; color: var(--text-primary); overflow-wrap: anywhere; }
+.ws-vtlist, .ws-vtchecks, .ws-vtres { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+.ws-vtlist li, .ws-vtchecks li { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; align-items: center; padding-block-end: 12px; border-block-end: 1px solid var(--border-subtle); color: var(--text-primary); }
+.ws-vtlist li > span { color: var(--text-secondary); font-weight: 600; } .ws-vtchecks li > span { flex: 1 1 220px; } .ws-vtchecks b { display: inline-flex; align-items: center; gap: 6px; }
+.ws-vtchecks .ic { display: inline-flex; flex: none; inline-size: 20px; block-size: 20px; } .ws-vtchecks .ic svg { inline-size: 100%; block-size: 100%; }
+.ws-vtres li { display: grid; grid-template-columns: minmax(90px, 1fr) 2fr auto; gap: 12px; align-items: center; color: var(--text-primary); } .ws-vtbar { block-size: 12px; border-radius: var(--radius-pill); background: var(--bg-subtle); overflow: hidden; } .ws-vtbar i { display: block; block-size: 100%; background: var(--brand-primary); border-radius: var(--radius-pill); }
+.ws-vt + .ws-solopen { text-align: center; }
+.ws-soon .lpl { color: inherit; }   /* a name with its plain word in a tinted note keeps the note's own readable colour */

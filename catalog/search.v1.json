@@ -1495,6 +1495,90 @@
    "old_names": []
   },
   {
+   "url": "https://lynkomni.com/voting/demo",
+   "kind": "page",
+   "title_key": "seo_title_www-voting-demo",
+   "description_key": "seo_desc_www-voting-demo",
+   "breadcrumb": [
+    "/",
+    "/voting",
+    "/voting/demo"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/voting/directory",
+   "kind": "page",
+   "title_key": "seo_title_www-voting-directory",
+   "description_key": "seo_desc_www-voting-directory",
+   "breadcrumb": [
+    "/",
+    "/voting",
+    "/voting/directory"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/voting/oversight",
+   "kind": "page",
+   "title_key": "seo_title_www-voting-oversight",
+   "description_key": "seo_desc_www-voting-oversight",
+   "breadcrumb": [
+    "/",
+    "/voting",
+    "/voting/oversight"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/voting/security",
+   "kind": "page",
+   "title_key": "seo_title_www-voting-security",
+   "description_key": "seo_desc_www-voting-security",
+   "breadcrumb": [
+    "/",
+    "/voting",
+    "/voting/security"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/voting/transparency",
+   "kind": "page",
+   "title_key": "seo_title_www-voting-transparency",
+   "description_key": "seo_desc_www-voting-transparency",
+   "breadcrumb": [
+    "/",
+    "/voting",
+    "/voting/transparency"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/voting/verify",
+   "kind": "page",
+   "title_key": "seo_title_www-voting-verify",
+   "description_key": "seo_desc_www-voting-verify",
+   "breadcrumb": [
+    "/",
+    "/voting",
+    "/voting/verify"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
    "url": "https://shop.lynkomni.com/{username}",
    "kind": "site",
    "title_key": "seo_title_shop-username",

@@ -387,6 +387,15 @@ def _gone_paths():
         return list(json.load(f)["system"].get("gone", {}).get("paths", []))
 
 
+def _vote_facts():
+    """The numbers LynkVote's public pages say, from its register (catalog/vote.v1.json) and the agreed size of its board."""
+    with open(os.path.join(ROOT, "catalog", "vote.v1.json"), encoding="utf-8") as f:
+        v = json.load(f)
+    with open(os.path.join(ROOT, "catalog", "site.v1.json"), encoding="utf-8") as f:
+        board = json.load(f)["vote_board"]
+    return {"trustees": [v["trustees"]["min"], v["trustees"]["max"]], "small": v["small_group_min"], "board": [board["min"], board["max"]], "host": "vote.lynkomni.com"}
+
+
 def _ad_policy():
     """The kinds of ad by rule and how many businesses' reports pause one (catalog/ads.v1.json), for the ad policy page."""
     with open(os.path.join(ROOT, "catalog", "ads.v1.json"), encoding="utf-8") as f:
@@ -471,7 +480,7 @@ def site():
     return {"site": {"open": open_, "counts": counts, "recommended": reg["recommended_tier"]["tier"], "yearlyMonths": billing.YEARLY_MONTHS, "suite": suite, "chart": chart, "products": out, "groups": [{"id": g["id"], "label": g["label_key"], "families": g["families"]} for g in groups],
                      "pages": [{k: v for k, v in p.items() if k in ("url", "kind", "title_key", "description_key", "breadcrumb", "langs")} for p in pages if p["breadcrumb"][-1] in built],
                      "planned": sorted(p["breadcrumb"][-1] for p in pages if p["breadcrumb"][-1] not in built),
-                     "gone": _gone_paths(), "solutions": reg["solutions"]["pages"], "contacts": _site_contacts(), "apis": _api_families(), "finder": _plan_finder(), "track": _track_numbers(), "adPolicy": _ad_policy(), "runs": _emulator_needs(), "deliveryShareBps": billing.SERVICE_FEES["delivery_share_bps"], "api": {"prices": dict(billing.API_PRICES), "free": dict(billing.API_FREE_MONTHLY), "discount_bps": billing.API_BUSINESS_DISCOUNT_BPS, "family": "lynkdev", "discount_tier": "business"}, "sales": {k: reg["sales"][k] for k in ("larger_buyer", "hand_over_page", "next_pages")},
+                     "gone": _gone_paths(), "solutions": reg["solutions"]["pages"], "contacts": _site_contacts(), "apis": _api_families(), "finder": _plan_finder(), "track": _track_numbers(), "adPolicy": _ad_policy(), "vote": _vote_facts(), "runs": _emulator_needs(), "deliveryShareBps": billing.SERVICE_FEES["delivery_share_bps"], "api": {"prices": dict(billing.API_PRICES), "free": dict(billing.API_FREE_MONTHLY), "discount_bps": billing.API_BUSINESS_DISCOUNT_BPS, "family": "lynkdev", "discount_tier": "business"}, "sales": {k: reg["sales"][k] for k in ("larger_buyer", "hand_over_page", "next_pages")},
                      "storage": _storage_lite()}}
 
 

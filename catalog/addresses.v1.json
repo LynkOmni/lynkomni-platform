@@ -209,7 +209,13 @@
   "/trust",
   "/trust/disclosure",
   "/trust/security",
-  "/voting"
+  "/voting",
+  "/voting/demo",
+  "/voting/directory",
+  "/voting/oversight",
+  "/voting/security",
+  "/voting/transparency",
+  "/voting/verify"
  ],
  "app_paths": [
   "/accounting",

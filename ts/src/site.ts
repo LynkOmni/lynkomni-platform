@@ -16,6 +16,7 @@ import { esc } from "./shell.js";
 import { planFinder, type PfData } from "./planfinder.js";
 import { salesAnswer, type SaSales } from "./salesask.js";
 import { canRun, type EmulatorRegister } from "./emulators.js";
+import type { VoteView } from "./votedemo.js";
 import { format, luhnOk } from "./idformat.js";
 import { noticeHtml } from "./errorbox.js";
 import { menuOrder } from "./navigation.js";
@@ -38,7 +39,7 @@ export interface SiteProduct { family: string; name: string; page: string; group
 /** One Solutions page (catalog/site.v1.json solutions): a kind of customer and the products that fit it. */
 export interface SiteSolution { id: string; path: string; entity: string; families: string[] }
 export interface SiteGroup { id: string; label: string; families: string[] }
-export interface SiteData { products: SiteProduct[]; groups: SiteGroup[]; pages: SearchPageLite[]; open: Record<string, string[]>;
+export interface SiteData { vote?: { trustees: number[]; small: number; board: number[]; host: string }; products: SiteProduct[]; groups: SiteGroup[]; pages: SearchPageLite[]; open: Record<string, string[]>;
   counts: { products: number; languages: number; packs: number; countries: number }; recommended: string; yearlyMonths: number; suite: { members: string[]; family: string };
   chart: Record<"light" | "dark", { svg: string; alt: string }>;
   /** What the Cookies page lists (catalog/storage.v1.json): every item kept on a device, the three kinds and what LynkOmni never does. */
@@ -64,7 +65,7 @@ export interface SiteData { products: SiteProduct[]; groups: SiteGroup[]; pages:
 export type DemoDevice = "phone" | "tablet" | "computer";
 export interface SiteDevice { size: "small" | "phone" | "tablet" | "large"; touch: boolean; keys: boolean; camera: boolean; sound: boolean }
 /** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
-export interface SiteLook { t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
+export interface SiteLook { vote?: VoteView; t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
   demo: { device: DemoDevice; offline: boolean; trying: boolean }; calcTier: number; group: string;
   /** Prices for a year (10 months' price, billing YEARLY_MONTHS) instead of a month: the visitor's Monthly or Yearly choice. */
   yearly?: boolean; yearlyMonths?: number;
@@ -287,7 +288,7 @@ export function productHtml(d: SiteData, L: SiteLook, p: SiteProduct): string {
     ${eyebrow(L.icon(iconOf(nameOf(p)) ?? "ui-info"), t(`ws_g_${p.group}`))}<h1 class="ws-display">${nameLabel(nm === p.name ? nm : p.name, t, "header")}</h1>
     ${nm !== p.name ? `<p class="ws-plainline">${esc(plainOf(nm, t))}</p>` : ""}<p class="ws-lead">${esc(aboutOf(nm, t))}</p><p class="ws-ctas">${notifyOrStart(L, open, p.family)}${open ? link("/pricing", esc(t("ws_see_pricing")), "ws-ghost ws-big") : ""}</p></div>${demoHtml(L, p)}</div></section>
     ${withSticky(`${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_plans"))}</h2>${periodHtml(L)}</div>${plansHtml(L, p, d.recommended)}<p>${link("/pricing", esc(t("ws_compare")), "ws-textlink")}</p>`)}
-    ${more.length ? reveal(`<div class="ws-sechead"><h2>${esc(t("ws_more_in", { group: t(`ws_g_${p.group}`) }))}</h2></div><ul class="ws-cards">${more.map((x) => card(L, x)).join("")}</ul>`) : ""}`, notifyOrStart(L, open, p.family))}`;
+    ${p.family === "lynkvote" ? reveal(moreList(L, "web:vote", votePages(L))) : ""}${more.length ? reveal(`<div class="ws-sechead"><h2>${esc(t("ws_more_in", { group: t(`ws_g_${p.group}`) }))}</h2></div><ul class="ws-cards">${more.map((x) => card(L, x)).join("")}</ul>`) : ""}`, notifyOrStart(L, open, p.family))}`;
 }
 /** The LynkMotion page: its three products, for land, sea and air. */
 export function motionHtml(d: SiteData, L: SiteLook): string {
@@ -528,6 +529,50 @@ export function deviceCheckHtml(d: SiteData, L: SiteLook): string {
   return plainHero(L, [["/", t("ws_home")], ["/hardware", t("ws_hw_nav")], ["/hardware/check", t("ws_wk_nav")]], t("ws_wk_nav"), t("ws_wk_title"), t("ws_wk_lead"))
     + reveal(`<h2 class="ws-wkh">${esc(t("ws_wk_size"))}</h2><div class="ws-chips" role="group" aria-label="${esc(t("ws_wk_size"))}">${sizes}</div><h2 class="ws-wkh">${esc(t("ws_wk_has"))}</h2><div class="ws-chips" role="group" aria-label="${esc(t("ws_wk_has"))}">${has}</div>${out}<p class="ws-solopen">${esc(t("ws_wk_note"))}</p>${moreList(L, "web:check-more", [["/hardware", t("ws_hw_nav")], ["/download", t("ws_dl_nav")]])}`);
 }
+/** LynkVote's public pages (VOTE UPDATE, blueprint 68.14): how a vote is protected, a demo vote with the real security core, checking
+ *  a result, the directory of public votes, the oversight board and the transparency report. They promise only what the register
+ *  says (honest_words), and say plainly what does not exist yet: no public vote, no board member and no report is ever made up. */
+const VOTE_PAGES: [string, string][] = [["/voting/security", "sec"], ["/voting/demo", "demo"], ["/voting/verify", "ver"], ["/voting/directory", "dir"], ["/voting/oversight", "ov"], ["/voting/transparency", "tr"]];
+const votePages = (L: SiteLook, but = ""): [string, string][] => VOTE_PAGES.filter(([p]) => p !== but).map(([p, k]) => [p, L.t(`ws_vt_${k}_nav`)]);
+export function votePageHtml(d: SiteData, L: SiteLook, path: string): string {
+  const t = L.t, k = VOTE_PAGES.find(([p]) => p === path)?.[1], f = d.vote, nm = nameById("vote") ?? "";
+  if (!k || !f) return "";
+  const n = (x: number): string => num(x, L.locale), board = { min: n(f.board[0]!), max: n(f.board[1]!) };
+  const hero = plainHero(L, [["/", t("ws_home")], ["/voting", nm], [path, t(`ws_vt_${k}_nav`)]], t(`ws_vt_${k}_nav`), t(`ws_vt_${k}_title`), t(`ws_vt_${k}_lead`), L.icon(iconOf(nm) ?? "ui-info"));
+  const box = (title: string, inner: string): string => `<article class="ws-panel"><h2>${esc(t(title))}</h2>${inner}</article>`;
+  const points = (pre: string, count: number, v: Record<string, string> = {}): string => `<div class="ws-dlcards ws-trlist ws-bzlist">${Array.from({ length: count }, (_, i) => `<p class="ws-panel">${esc(t(`${pre}${i + 1}`, v))}</p>`).join("")}</div>`;
+  const none = (key: string): string => `<p class="ws-soon ws-after" role="status">${L.icon("ui-info")}<span>${esc(t(key))}</span></p>`;
+  const more = reveal(moreList(L, `web:vote-${k}`, votePages(L, path)));
+  if (k === "demo") return hero + reveal(demoVoteHtml(L)) + more;
+  if (k === "ver") return hero + reveal(verifyVoteHtml(L, f.host)) + more;
+  if (k === "sec") return hero + reveal(points("ws_vt_s", 6, { min: n(f.trustees[0]!), max: n(f.trustees[1]!), n: n(f.small) })) + reveal(box("ws_vt_not", `<p>${esc(t("ws_vt_not_text"))}</p>`)) + more;
+  if (k === "dir") return hero + reveal(`${none("ws_vt_dir_none")}<p class="ws-solopen">${esc(t("ws_vt_dir_how"))}</p><div class="ws-poboxes">${box("ws_vt_see", `<p>${esc(t("ws_vt_see_text"))}</p>`)}${box("ws_vt_notsee", `<p>${esc(t("ws_vt_notsee_text"))}</p>`)}</div>`) + more;
+  if (k === "ov") return hero + reveal(`<div class="ws-poboxes">${box("ws_vt_who", `<ul class="ws-tkhelp" data-order="fixed" data-why="steps">${[1, 2, 3, 4, 5, 6].map((i) => `<li>${esc(t(`ws_vt_w${i}`))}</li>`).join("")}</ul>`)}${box("ws_vt_can", `<ul class="ws-tkhelp">${[1, 2, 3, 4].map((i) => `<li>${esc(t(`ws_vt_o${i}`, board))}</li>`).join("")}</ul>`)}</div>${none("ws_vt_ov_none")}`) + more;
+  return hero + reveal(points("ws_vt_t", 4) + none("ws_vt_tr_none")) + more;
+}
+const voteBtn = (L: SiteLook, act: string, word: string, main = true): string => `<button type="button" class="${main ? "ws-primary" : "ws-ghost"}" data-act="site:vote:${act}"${L.vote?.busy ? " disabled" : ""}>${esc(L.t(word))}</button>`;
+const voteBusy = (L: SiteLook): string => (L.vote?.busy ? `<p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(L.t("ws_vt_busy"))}</span></p>` : "");
+const voteCode = (c: string): string => `<code class="ws-vtcode" dir="ltr" translate="no">${esc((c.slice(0, 32).match(/.{4}/g) ?? []).join(" "))}</code>`;
+function demoVoteHtml(L: SiteLook): string {
+  const t = L.t, v = L.vote, opt = (i: number): string => t(`ws_vt_a${i + 1}`);
+  if (!v) return "";
+  const btns = (...b: string[]): string => `${voteBusy(L)}<p class="ws-ctas">${b.join("")}</p>`;
+  const list = `<ul class="ws-vtlist" data-order="fixed" data-why="steps">${v.codes.map((c, i) => `<li>${voteCode(c)}<span>${esc(t(i === v.codes.length - 1 ? "ws_vt_yours" : "ws_vt_sample"))}</span></li>`).join("")}</ul>`;
+  const panel = (title: string, inner: string): string => `<article class="ws-panel ws-vt" aria-live="polite"><h2>${esc(title)}</h2>${inner}</article>`;
+  if (v.stage === "choose") return panel(t("ws_vt_q"), `<div class="ws-chips" role="group" aria-label="${esc(t("ws_vt_q"))}">${[0, 1, 2].map((i) => `<button type="button" class="ws-chipbtn" data-act="site:vote:pick:${i}" aria-pressed="${v.choice === i}"${v.busy ? " disabled" : ""}>${esc(opt(i))}</button>`).join("")}</div>${v.ask ? `<p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(t("ws_vt_pick"))}</span></p>` : ""}${btns(voteBtn(L, "lock", "ws_vt_lock"))}`);
+  if (v.stage === "locked") return panel(t("ws_vt_locked"), `<p>${esc(t("ws_vt_code"))}</p><p>${voteCode(v.code)}</p>${btns(voteBtn(L, "cast", "ws_vt_cast"), voteBtn(L, "device", "ws_vt_device", false))}`);
+  if (v.stage === "checked") return panel(t("ws_vt_device"), `<p>${esc(t(v.deviceOk ? "ws_vt_dev_ok" : "ws_vt_dev_bad", { choice: opt(v.choice ?? 0) }))}</p><p>${esc(t("ws_vt_dev_again"))}</p>${btns(voteBtn(L, "relock", "ws_vt_again_lock"))}`);
+  if (v.stage === "cast") return panel(t("ws_vt_listed"), `<p>${esc(t("ws_vt_listed_text"))}</p>${list}${btns(voteBtn(L, "count", "ws_vt_count"))}`);
+  const top = Math.max(1, ...v.totals);
+  return panel(t("ws_vt_result"), `<ul class="ws-vtres" data-order="fixed" data-why="numbered">${v.totals.map((x, i) => `<li><span>${esc(opt(i))}</span><span class="ws-vtbar" aria-hidden="true"><i style="inline-size:${Math.round((x / top) * 100)}%"></i></span><b>${esc(num(x, L.locale))}</b></li>`).join("")}</ul><p>${esc(t("ws_vt_opened"))}</p><p class="ws-ctas">${link("/voting/verify", esc(t("ws_vt_ver_nav")), "ws-primary")}${voteBtn(L, "again", "ws_vt_again", false)}</p>`);
+}
+function verifyVoteHtml(L: SiteLook, host: string): string {
+  const t = L.t, v = L.vote;
+  if (!v) return "";
+  const done = v.checks.length > 0, good = v.checks.every(Boolean);
+  const rows = [1, 2, 3, 4, 5].map((i) => { const ok = v.checks[i - 1]; return `<li><span>${esc(t(`ws_vt_c${i}`))}</span>${done ? `<b class="${ok ? "ws-wkok" : "ws-wkno"}">${L.icon(ok ? "ui-check" : "ui-warning")}<span>${esc(t(ok ? "ws_vt_pass" : "ws_vt_fail"))}</span></b>` : ""}</li>`; }).join("");
+  return `<article class="ws-panel ws-vt" aria-live="polite"><h2>${esc(t("ws_vt_checks"))}</h2><ol class="ws-vtchecks" data-order="fixed" data-why="steps">${rows}</ol>${done && !v.busy ? `<p class="ws-soon" role="status">${L.icon(good ? "ui-check" : "ui-warning")}<span>${esc(t(v.changed ? "ws_vt_found" : good ? "ws_vt_good" : "ws_vt_bad"))}</span></p>` : ""}${voteBusy(L)}<p class="ws-ctas">${voteBtn(L, "check", "ws_vt_run")}${done ? voteBtn(L, "change", "ws_vt_change", false) : ""}</p></article><p class="ws-solopen">${esc(t("ws_vt_real", { host }))}</p>`;
+}
 export function supportHtml(d: SiteData, L: SiteLook): string {
   const t = L.t, assist = d.products.find((p) => p.family === "lynkassist");
   const cards = [svcCard(L, "faq", "/faq"), assist ? svcCard(L, "assist", assist.page) : "", svcCard(L, "feedback", "/feedback"), svcCard(L, "safety", "/safety")].join("");
@@ -756,6 +801,7 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/trust/disclosure") return trustDisclosureHtml(d, L);
   if (path === "/ads/policy") return adPolicyHtml(d, L);
   if (path === "/hardware/check") return deviceCheckHtml(d, L);
+  if (path.startsWith("/voting/")) return votePageHtml(d, L, path);
   if (path === "/marketplace") return marketHtml(d, L);
   if (path === "/marketplace/delivery") return deliveryHtml(d, L);
   if (path === "/contact") return contactHtml(d, L);
