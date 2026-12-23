@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "ae891be904c2f75a49a10e0012120c2a95bfc82b7a09977ff022c26870139037",
+ "source_sha256": "f38a91d8f857e7cf22edb1df7c7d1675ef4d61fe37a10285aaf7477e94720f11",
  "texts": {
   "seo_desc_www-about": "LynkOmni te ajută să îți conduci afacerea, banii și viața, totul dintr-o singură aplicație, online sau offline. Creat de CruxOmni Group.",
   "seo_desc_www-ads": "Aici reclamele se potrivesc cu subiectul ecranului, niciodată cu persoana care îl privește.",
@@ -208,6 +208,7 @@
   "ws_ck_place_local_storage": "Stocare în browser",
   "ws_ck_queue": "Păstrează vânzările și înregistrările făcute offline până le are LynkOmni",
   "ws_ck_recent_searches": "Căutările tale recente",
+  "ws_ck_saved_posts": "Articole LynkBlog pe care le-ați salvat pentru a le citi offline",
   "ws_ck_signin": "Te ține conectat pe acest dispozitiv",
   "ws_ck_sounds": "Alegerile tale de sunet și vibrație",
   "ws_ck_synced": "Și în contul tău, pe fiecare dispozitiv pe care te conectezi",

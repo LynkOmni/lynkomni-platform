@@ -4129,10 +4129,9 @@
     {
      "id": "offline_app",
      "leader": "Reading needs the internet",
-     "lynkomni": "The Saved posts screen in the LynkOmni app, opening saved posts offline",
-     "built": false,
-     "where": "build table 114.3, section 7",
-     "build_in": "7"
+     "lynkomni": "The Saved posts screen in the LynkOmni app: saved posts open offline with their facts as saved; online again a corrected post is fetched afresh and a moved one says where it went; kept only on the device",
+     "built": true,
+     "where": "ts/src/savedposts.ts SavedShelf, spListHtml, spReadHtml; account.lynkomni.com/saved"
     }
    ],
    "tasks_target": 20,

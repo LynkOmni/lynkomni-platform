@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "95db0d31039f8089591ae6895d6980032c56707053adee2eb2364dd1b0e9f733",
+ "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
  "texts": {
   "active_sessions": "เซสชันที่ใช้งานอยู่",
   "add_passkey": "เพิ่มพาสคีย์",
@@ -203,6 +203,7 @@
   "page_permissions": "สิทธิ์การเข้าถึง",
   "page_privacy": "ความเป็นส่วนตัวและข้อมูล",
   "page_profile": "โปรไฟล์",
+  "page_saved": "โพสต์ที่บันทึกไว้",
   "page_scan": "สแกน",
   "page_security": "ศูนย์ความปลอดภัย",
   "page_start": "เริ่มธุรกิจ",
