@@ -53,6 +53,8 @@ export interface SiteData { templates?: { id: TplKind; path: string; family: str
   planned?: string[]; gone?: string[]; solutions?: SiteSolution[]; contacts?: Record<string, string[]>;
   /** The families that have an API (catalog/apis.v1.json), for the developer pages. */
   apis?: string[];
+  /** The public facts about the company (catalog/site.v1.json company), for the facts page's data. */
+  company?: { made_by: string; founded: number; founder: string; city: string; country: string };
   /** What the plan finder works from (core/plan_finder.py data: prices, bundles and what each plan includes, from billing). */
   finder?: PfData;
   /** Who LynkAssist hands a product question to and where it points when unsure (catalog/site.v1.json sales). */
@@ -460,13 +462,33 @@ export function aboutHtml(d: SiteData, L: SiteLook): string {
     + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_ab_mission_h"))}</h2><p class="ws-statement">${esc(t("ws_ab_mission"))}</p></article><article class="ws-panel"><h2>${esc(t("ws_ab_vision_h"))}</h2><p class="ws-statement">${esc(t("ws_ab_vision"))}</p></article></div>`)
     + reveal(`<div class="ws-sechead"><h2>${esc(t("ws_ab_glance"))}</h2></div><ul class="ws-glance ws-solhub" data-order="fixed" data-why="most_used">${glance}</ul>`)
     + reveal(`<div class="ws-split ws-cards2">${panel("grow")}${panel("never")}${panel("trust")}${panel("link")}</div>`)
-    + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><p class="ws-statement">${esc(t("ws_tagline"))}</p><p>${esc(t("ws_ab_made"))}</p></article>${contactBox(L, d, "/about", "ws_co_write")}</div>`);
+    + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><p class="ws-statement">${esc(t("ws_tagline"))}</p><p>${esc(t("ws_ab_made"))}</p></article>${contactBox(L, d, "/about", "ws_co_write")}</div>${moreList(L, "web:about-more", [["/about/facts", t("ws_fx_nav")], ["/newsroom", t("ws_nr_nav")], ["/brand", t("ws_br_nav")]])}`);
+}
+/** The public facts page (LynkReach, blueprint 97.6): one page a reader, a journalist or an AI assistant can quote. The counts come
+ *  from the registers, the company line from the locked profile, each product's words from the names register and its lowest paid
+ *  price from billing (never for a price that is still a placeholder). What LynkOmni is not is said as plainly as what it is. Every
+ *  claim here, as on every page, names its proof in catalog/claims.v1.json (core/claims.py). */
+export function factsHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, c = d.counts;
+  const count = (n: number, key: string): string => `<li><strong class="ws-count">${esc(num(n, L.locale))}</strong><span>${esc(t(key))}</span></li>`;
+  const panel = (h: string, text: string): string => `<article class="ws-panel"><h2>${esc(t(h))}</h2><p>${esc(t(text))}</p></article>`;
+  const list = menuOrder(d.products.map((p) => ({ id: p.family, label: p.name, p })), L.lang).map((x) => x.p);
+  const card = (p: SiteProduct): string => {
+    const paid = p.cents.filter((x) => x > 0), from = paid.length && !p.placeholder ? `<span class="ws-soltext">${esc(t("ws_ask_from", { price: priceText(L, Math.min(...paid)) }))}</span>` : "";
+    return `<li class="ws-card ws-solcard" data-label="${esc(p.name)}">${link(pathOf(p) ?? p.page, `${nameBlock(L, p)}<span class="ws-soltext">${esc(aboutOf(nameOf(p), t))}</span>${from}`)}</li>`;
+  };
+  return plainHero(L, [["/", t("ws_home")], ["/about", t("ws_ab_nav")], ["/about/facts", t("ws_fx_nav")]], t("ws_fx_nav"), t("ws_fx_title"), t("ws_fx_lead"))
+    + reveal(`<ul class="ws-counts">${count(c.products, "ws_c_products")}${count(c.languages, "ws_c_languages")}${count(c.countries, "ws_c_countries")}</ul>`, "ws-band")
+    + reveal(`<div class="ws-split ws-cards2">${panel("ws_fx_what", "ws_ab_def")}${panel("ws_fx_who", "ws_ab_made")}${panel("ws_fx_cost", "ws_pricing_lead")}${panel("ws_offline", "ws_profile_never")}</div>`)
+    + reveal(`<div class="ws-sechead"><h2>${esc(t("ws_fx_not"))}</h2></div>${pointList(t, "ws_fx_n", 5, "")}`)
+    + reveal(`<div class="ws-split ws-cards2">${panel("ws_fx_name_h", "ws_fx_name")}${panel("ws_fx_check_h", "ws_fx_check")}${panel("ws_faq_q_country", "ws_faq_a_country")}<article class="ws-panel"><h2>${esc(t("ws_fx_wrong_h"))}</h2><p>${esc(t("ws_fx_wrong"))}</p><p class="ws-addr" translate="no">${esc(contactOf(d, "/about") ?? "")}</p></article></div>`)
+    + reveal(`<div class="ws-sechead"><h2>${esc(t("ws_products"))}</h2></div><ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:facts">${list.map(card).join("")}</ul>${moreList(L, "web:facts-more", [["/names", t("nm_az_title")], ["/pricing", t("ws_pricing")], ["/newsroom", t("ws_nr_nav")], ["/trust", t("ws_tr_nav")]])}`);
 }
 export function newsroomHtml(d: SiteData, L: SiteLook): string {
   const t = L.t;
   return companyHero(L, "/newsroom", t("ws_nr_nav"), t("ws_nr_nav"), t("ws_nr_lead"))
     + reveal(`<p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(t("ws_nr_none"))}</span></p>`)
-    + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_nr_about"))}</h2><p>${esc(t("ws_nr_boiler", langWord(d, L)))}</p></article>${contactBox(L, d, "/newsroom", "ws_nr_media")}</div>`);
+    + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_nr_about"))}</h2><p>${esc(t("ws_nr_boiler", langWord(d, L)))}</p></article>${contactBox(L, d, "/newsroom", "ws_nr_media")}</div>${moreList(L, "web:newsroom-more", [["/about/facts", t("ws_fx_nav")], ["/about", t("ws_ab_nav")], ["/brand", t("ws_br_nav")]])}`);
 }
 export function investorsHtml(d: SiteData, L: SiteLook): string {
   const t = L.t;
@@ -737,7 +759,7 @@ export function safetyHtml(d: SiteData, L: SiteLook): string {
 /** Hardware (the profile's own devices line: software only, the hardware people bring), the driver page, the Brand Kit (the two
  *  marks from the brand module, the usage rules and the locked brand voice, blueprint 81 step 12) and the Roadmap (what works in the
  *  visitor's country and what is coming there, read from the same gates as the product pages; never a date). */
-const pointList = (t: T, pre: string, n: number, sep = "_"): string => `<div class="ws-dlcards ws-trlist ws-bzlist">${Array.from({ length: n }, (_, i) => `<p class="ws-panel">${esc(t(`${pre}${sep}${i + 1}`))}</p>`).join("")}</div>`;
+const pointList = (t: T, pre: string, n: number, sep = "_"): string => `<div class="ws-dlcards ws-trlist ws-bzlist">${Array.from({ length: n }, (_, i) => `<p class="ws-panel"><span>${esc(t(`${pre}${sep}${i + 1}`))}</span></p>`).join("")}</div>`;
 const moreList = (L: SiteLook, menu: string, rows: [string, string][]): string => `<ul class="ws-dlcards ws-trlist ws-morelist" data-order="alpha" data-find="off" data-menu="${menu}">${menuOrder(rows.map(([path, label]) => ({ id: path, label, path })), L.lang).map((r) => `<li class="ws-panel ws-contact" data-label="${esc(r.label)}"><h2>${link(r.path, esc(r.label))}</h2></li>`).join("")}</ul>`;
 const plainHero = (L: SiteLook, trail: [string, string][], label: string, title: string, lead: string, art = "", named = false): string =>
   `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, trail)}${eyebrow(art || L.emblem, label)}<h1 class="ws-display"${named ? ' data-names="off"' : ""}>${esc(title)}</h1><p class="ws-lead"${named ? ' data-names="off"' : ""}>${esc(lead)}</p></div></div></section>`;
@@ -936,6 +958,7 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/start") return startHtml(d, L);
   if (path === "/download") return downloadHtml(d, L);
   if (path === "/about") return aboutHtml(d, L);
+  if (path === "/about/facts") return factsHtml(d, L);
   if (path === "/hardware") return hardwareHtml(d, L);
   if (path === "/download/driver") return driverHtml(d, L);
   if (path === "/brand") return brandHtml(d, L);
@@ -1014,6 +1037,8 @@ export function pageData(d: SiteData, path: string, t: T): Record<string, unknow
     offers: p.tiers.map((tier, i) => ({ "@type": "Offer", name: t(`ws_tier_${tier}`), price: ((p.cents[i] ?? 0) / 100).toFixed(2), priceCurrency: "USD", url: `${SITE_ORIGIN}${p.page}` })) };
   if (path === "/glossary") return { "@context": "https://schema.org", "@type": "DefinedTermSet", name: t("ws_gl_nav"), hasDefinedTerm: (d.glossary ?? []).map((x) => ({ "@type": "DefinedTerm", name: t(`ws_gl_${x.id}`), description: t(`ws_gl_${x.id}_is`) })) };
   if (path === "/faq") return { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: t(`ws_faq_q_${q}`), acceptedAnswer: { "@type": "Answer", text: t(a) } })) };
+  if (path === "/about/facts" && d.company) return { "@context": "https://schema.org", "@type": "AboutPage", name: t("ws_fx_title"), url: `${SITE_ORIGIN}/about/facts`, mainEntity: { "@type": "Organization", name: "LynkOmni", url: SITE_ORIGIN, description: t("ws_ab_def"), slogan: t("ws_tagline"),
+    parentOrganization: { "@type": "Organization", name: d.company.made_by, foundingDate: String(d.company.founded), founder: { "@type": "Person", name: d.company.founder }, address: { "@type": "PostalAddress", addressLocality: d.company.city, addressCountry: d.company.country } } } };
   if (path === "/") return { "@context": "https://schema.org", "@type": "Organization", name: "LynkOmni", url: SITE_ORIGIN, parentOrganization: { "@type": "Organization", name: "CruxOmni Group" } };
   return null;
 }

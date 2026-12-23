@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
+ "source_sha256": "fc3ec3ff20a54811a4a4cc0e77baa07f353bff3d5fb8a9b0c17cca055aa2b3f8",
  "texts": {
   "lb_add": "Adaugă o parte",
   "lb_all": "Toate subiectele",
@@ -212,7 +212,7 @@
   "lb_s1_l3": "Invită-ți echipa, iar fiecare persoană intră cu propriul PIN.",
   "lb_s1_p1": "Orice magazin poate vinde acum la tejghea și online dintr-un singur loc. O vânzare la casă și o comandă din Storefront folosesc aceleași produse, aceleași prețuri și același stoc, așa că nimic nu se tastează de două ori.",
   "lb_s1_p2": "Când cade internetul, casa continuă să vândă. Vânzările așteaptă în siguranță pe dispozitiv și pleacă imediat ce revine conexiunea. Nu se pierde nimic și nimeni nu așteaptă la tejghea.",
-  "lb_s1_p3": "Planurile încep gratuit. Planul ales de majoritatea magazinelor apare aici, citit în timp real din lista noastră de prețuri, așa că acest articol nu arată niciodată un preț vechi.",
+  "lb_s1_p3": "Planurile încep gratuit. Prețul unui plan apare aici, citit în timp real din lista noastră de prețuri, așa că acest articol nu arată niciodată un preț vechi.",
   "lb_s1_title": "LynkPOS vinde la tejghea și online într-un singur loc",
   "lb_s2_desc": "Fiecare vânzare, factură și plată ajunge de la sine în LynkAcc, în contul potrivit, ca registrele să fie gata când ești și tu.",
   "lb_s2_h1": "De ce contează",

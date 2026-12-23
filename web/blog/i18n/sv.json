@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
+ "source_sha256": "fc3ec3ff20a54811a4a4cc0e77baa07f353bff3d5fb8a9b0c17cca055aa2b3f8",
  "texts": {
   "lb_add": "Lägg till en del",
   "lb_all": "Alla ämnen",
@@ -212,7 +212,7 @@
   "lb_s1_l3": "Bjud in din personal, och var och en loggar in med sin egen PIN.",
   "lb_s1_p1": "Varje butik kan nu sälja vid disken och online från ett ställe. En försäljning i kassan och en beställning från din Storefront använder samma produkter, samma priser och samma lager, så inget skrivs in två gånger.",
   "lb_s1_p2": "När internet försvinner fortsätter kassan att sälja. Försäljningar väntar säkert på enheten och skickas så snart anslutningen är tillbaka. Inget går förlorat och ingen väntar vid disken.",
-  "lb_s1_p3": "Planerna börjar gratis. Planen som de flesta butiker väljer visas här, läst direkt från vår prislista, så det här inlägget visar aldrig ett gammalt pris.",
+  "lb_s1_p3": "Planerna börjar gratis. Priset på en plan visas här, läst direkt från vår prislista, så det här inlägget visar aldrig ett gammalt pris.",
   "lb_s1_title": "LynkPOS säljer vid disken och online på ett ställe",
   "lb_s2_desc": "Varje försäljning, faktura och betalning kommer av sig själv till LynkAcc, på rätt konto, så att dina böcker är klara när du är det.",
   "lb_s2_h1": "Varför det spelar roll",

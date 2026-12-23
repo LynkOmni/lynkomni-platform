@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
+ "source_sha256": "fc3ec3ff20a54811a4a4cc0e77baa07f353bff3d5fb8a9b0c17cca055aa2b3f8",
  "texts": {
   "lb_add": "Tambah bagian",
   "lb_all": "Semua topik",
@@ -212,7 +212,7 @@
   "lb_s1_l3": "Undang tim Anda, dan setiap orang masuk dengan PIN miliknya.",
   "lb_s1_p1": "Setiap toko kini bisa menjual di kasir dan daring dari satu tempat. Penjualan di kasir dan pesanan dari Storefront Anda memakai produk, harga, dan stok yang sama, jadi tidak ada yang diketik dua kali.",
   "lb_s1_p2": "Saat internet putus, kasir tetap berjalan. Penjualan menunggu dengan aman di perangkat dan terkirim begitu koneksi kembali. Tidak ada yang hilang dan tidak ada yang menunggu di kasir.",
-  "lb_s1_p3": "Paket dimulai gratis. Paket yang dipilih kebanyakan toko ditampilkan di sini, dibaca langsung dari daftar harga kami, jadi tulisan ini tidak pernah menampilkan harga lama.",
+  "lb_s1_p3": "Paket dimulai gratis. Harga satu paket ditampilkan di sini, dibaca langsung dari daftar harga kami, jadi tulisan ini tidak pernah menampilkan harga lama.",
   "lb_s1_title": "LynkPOS menjual di kasir dan daring dari satu tempat",
   "lb_s2_desc": "Setiap penjualan, faktur, dan pembayaran masuk sendiri ke LynkAcc, di akun yang tepat, sehingga buku Anda siap saat Anda siap.",
   "lb_s2_h1": "Mengapa ini penting",

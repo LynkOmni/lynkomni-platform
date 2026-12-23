@@ -115,6 +115,7 @@
  "website_paths": [
   "/",
   "/about",
+  "/about/facts",
   "/about/leadership",
   "/academy",
   "/accounting",

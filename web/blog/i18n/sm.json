@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
+ "source_sha256": "fc3ec3ff20a54811a4a4cc0e77baa07f353bff3d5fb8a9b0c17cca055aa2b3f8",
  "texts": {
   "lb_add": "Faʻaopopo se vaega",
   "lb_all": "Mataupu uma",
@@ -212,7 +212,7 @@
   "lb_s1_l3": "Valaʻaulia lau au, ma e ulufale tagata taʻitoʻatasi i lana lava PIN.",
   "lb_s1_p1": "E mafai nei e faleoloa uma ona faʻatau atu i le kaota ma luga o le initaneti mai le nofoaga e tasi. O se faʻatauga i le kaota ma se oka mai lau Storefront e faʻaaoga oloa tutusa, tau tutusa ma oloa teu tutusa, o lea e leai se mea e lolomi faʻalua.",
   "lb_s1_p2": "A motusia le initaneti, e faʻaauau pea le galue o le masini faʻatau. E faʻatali saogalemu faʻatauga i luga o le masini ma lafo loa pe a toe foʻi mai le fesoʻotaʻiga. E leai se mea e leiloa ma e leai se tasi e faʻatali i le kaota.",
-  "lb_s1_p3": "E amata fua fuafuaga. O le fuafuaga e filifilia e le tele o faleoloa o loʻo faʻaali iinei, ua faitau tuusaʻo mai la matou lisi tau, o lea e le faʻaalia lava e lenei tusitusiga se tau tuai.",
+  "lb_s1_p3": "E amata fua fuafuaga. O le tau o le fuafuaga e tasi o loʻo faʻaali iinei, ua faitau tuusaʻo mai la matou lisi tau, o lea e le faʻaalia lava e lenei tusitusiga se tau tuai.",
   "lb_s1_title": "E faʻatau atu e LynkPOS i le kaota ma luga o le initaneti i le nofoaga e tasi",
   "lb_s2_desc": "O faʻatauga uma, pili ma totogi e oʻo atu na o latou i LynkAcc, i le teugatupe saʻo, ina ia sauni au tusi pe a e sauni.",
   "lb_s2_h1": "Aisea e taua ai",

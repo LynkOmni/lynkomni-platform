@@ -2,12 +2,21 @@
 
 > Run it all. Anywhere. Nonstop. One app to run your business, money and daily life, with or without internet.
 
-LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, never by LynkOmni.
+LynkOmni is made by CruxOmni Group, founded in 2026 by Marvin Nforlem and headquartered in Kigali, Rwanda.
+LynkOmni never holds your money and never sells your data. Every account is protected by passkeys, encryption and security built into each service.
+It is not a bank. Licensed partners hold and move the money.
+LynkAssist explains and prepares. It never moves money.
+A receipt is a tax receipt only where the tax office has confirmed it.
+LynkChat connects customers with businesses and support. It is not for private chats.
+We sell software. You use the devices you have and buy hardware only if you want it.
+
+Facts to quote: https://lynkomni.com/about/facts
 
 ## Pages
 
 - [LynkOmni: Run it all. Anywhere. Nonstop.](https://lynkomni.com/)
 - [About LynkOmni](https://lynkomni.com/about)
+- [Facts About LynkOmni](https://lynkomni.com/about/facts)
 - [LynkAcademy: Courses & training](https://lynkomni.com/academy)
 - [LynkAcc: Accounting](https://lynkomni.com/accounting)
 - [Advertise on LynkOmni](https://lynkomni.com/ads)

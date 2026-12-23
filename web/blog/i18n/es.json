@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
+ "source_sha256": "fc3ec3ff20a54811a4a4cc0e77baa07f353bff3d5fb8a9b0c17cca055aa2b3f8",
  "texts": {
   "lb_add": "Añadir una parte",
   "lb_all": "Todos los temas",
@@ -212,7 +212,7 @@
   "lb_s1_l3": "Invita a tu equipo, y cada persona entra con su propio PIN.",
   "lb_s1_p1": "Cada tienda ya puede vender en el mostrador y en línea desde un solo lugar. Una venta en la caja y un pedido de tu Storefront usan los mismos productos, los mismos precios y el mismo stock, así que nada se escribe dos veces.",
   "lb_s1_p2": "Cuando se cae internet, la caja sigue vendiendo. Las ventas esperan seguras en el dispositivo y se envían en cuanto vuelve la conexión. No se pierde nada y nadie espera en el mostrador.",
-  "lb_s1_p3": "Los planes empiezan gratis. El plan que eligen la mayoría de las tiendas se muestra aquí, leído en vivo de nuestra lista de precios, así que esta publicación nunca muestra un precio antiguo.",
+  "lb_s1_p3": "Los planes empiezan gratis. El precio de un plan se muestra aquí, leído en vivo de nuestra lista de precios, así que esta publicación nunca muestra un precio antiguo.",
   "lb_s1_title": "LynkPOS vende en el mostrador y en línea en un solo lugar",
   "lb_s2_desc": "Cada venta, factura y pago llega por sí solo a LynkAcc, en la cuenta correcta, para que tus cuentas estén listas cuando tú lo estés.",
   "lb_s2_h1": "Por qué importa",

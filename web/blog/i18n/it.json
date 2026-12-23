@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
+ "source_sha256": "fc3ec3ff20a54811a4a4cc0e77baa07f353bff3d5fb8a9b0c17cca055aa2b3f8",
  "texts": {
   "lb_add": "Aggiungi una parte",
   "lb_all": "Tutti gli argomenti",
@@ -212,7 +212,7 @@
   "lb_s1_l3": "Invita il tuo team, e ogni persona accede con il proprio PIN.",
   "lb_s1_p1": "Ogni negozio ora può vendere al banco e online da un solo posto. Una vendita alla cassa e un ordine dalla tua Storefront usano gli stessi prodotti, gli stessi prezzi e le stesse scorte, quindi nulla viene scritto due volte.",
   "lb_s1_p2": "Quando internet cade, la cassa continua a vendere. Le vendite aspettano al sicuro sul dispositivo e partono appena torna la connessione. Non si perde nulla e nessuno aspetta al banco.",
-  "lb_s1_p3": "I piani partono gratis. Il piano che sceglie la maggior parte dei negozi è mostrato qui, letto in tempo reale dal nostro listino, quindi questo articolo non mostra mai un prezzo vecchio.",
+  "lb_s1_p3": "I piani partono gratis. Il prezzo di un piano è mostrato qui, letto in tempo reale dal nostro listino, quindi questo articolo non mostra mai un prezzo vecchio.",
   "lb_s1_title": "LynkPOS vende al banco e online in un solo posto",
   "lb_s2_desc": "Ogni vendita, fattura e pagamento arriva da solo in LynkAcc, sul conto giusto, così i tuoi conti sono pronti quando lo sei tu.",
   "lb_s2_h1": "Perché è importante",

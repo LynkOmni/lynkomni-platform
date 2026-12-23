@@ -66,7 +66,7 @@ def llms(pages):
     with open(os.path.join(ROOT, "catalog", "names.v1.json"), encoding="utf-8") as f:
         names = sorted((n for n in json.load(f)["names"] if n.get("kind") != "engine"), key=lambda n: n["name"].lower())   # engines are never promoted
     out = ["# LynkOmni", "", f"> {ws['ws_tagline']} {ws['ws_plain_line']}", "",
-           "LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, never by LynkOmni.", "", "## Pages", ""]
+           ws["ws_ab_made"], ws["ws_profile_trust"], *(ws[f"ws_fx_n{i}"] for i in range(1, 6)), "", "Facts to quote: https://lynkomni.com/about/facts", "", "## Pages", ""]
     sys.path.insert(0, ROOT)
     from services import billing
     with open(os.path.join(ROOT, "catalog", "products.v1.json"), encoding="utf-8") as f:

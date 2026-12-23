@@ -53,7 +53,7 @@
   "stu_r_done": "Ce que nous avons fait",
   "stu_r_effect": "Effet",
   "stu_review": "Ce qui s'est passé",
-  "stu_review_due": "Ce qui s'est passé sera publié avant le {day}.",
+  "stu_review_due": "Ce qui s'est passé sera publié au plus tard le {day}.",
   "stu_s_down": "En panne",
   "stu_s_none": "Aucune donnée",
   "stu_s_normal": "Normal",

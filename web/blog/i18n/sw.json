@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
+ "source_sha256": "fc3ec3ff20a54811a4a4cc0e77baa07f353bff3d5fb8a9b0c17cca055aa2b3f8",
  "texts": {
   "lb_add": "Ongeza sehemu",
   "lb_all": "Mada zote",
@@ -212,7 +212,7 @@
   "lb_s1_l3": "Alika timu yako, na kila mtu aingie kwa PIN yake mwenyewe.",
   "lb_s1_p1": "Kila duka sasa linaweza kuuza kaunta na mtandaoni kutoka sehemu moja. Mauzo kwenye kaunta na oda kutoka Storefront yako hutumia bidhaa zilezile, bei zilezile na stoo ileile, kwa hiyo hakuna kinachoandikwa mara mbili.",
   "lb_s1_p2": "Intaneti ikikatika, mashine ya mauzo inaendelea kufanya kazi. Miamala inasubiri salama kwenye kifaa na kutumwa mara muunganisho unaporudi. Hakuna kinachopotea na hakuna anayesubiri kaunta.",
-  "lb_s1_p3": "Mipango huanza bure. Mpango ambao maduka mengi huchagua unaonyeshwa hapa, ukisomwa moja kwa moja kutoka orodha yetu ya bei, kwa hiyo chapisho hili halionyeshi kamwe bei ya zamani.",
+  "lb_s1_p3": "Mipango huanza bure. Bei ya mpango mmoja inaonyeshwa hapa, ikisomwa moja kwa moja kutoka orodha yetu ya bei, kwa hiyo chapisho hili halionyeshi kamwe bei ya zamani.",
   "lb_s1_title": "LynkPOS inauza kaunta na mtandaoni mahali pamoja",
   "lb_s2_desc": "Kila mauzo, ankara na malipo huingia yenyewe kwenye LynkAcc, kwenye akaunti sahihi, ili vitabu vyako viwe tayari unapokuwa tayari.",
   "lb_s2_h1": "Kwa nini ni muhimu",

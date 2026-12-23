@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
+ "source_sha256": "fc3ec3ff20a54811a4a4cc0e77baa07f353bff3d5fb8a9b0c17cca055aa2b3f8",
  "texts": {
   "lb_add": "Legg til en del",
   "lb_all": "Alle emner",
@@ -212,7 +212,7 @@
   "lb_s1_l3": "Inviter teamet ditt, og hver person logger inn med sin egen PIN.",
   "lb_s1_p1": "Hver butikk kan nå selge ved disken og på nett fra ett sted. Et salg i kassen og en bestilling fra din Storefront bruker de samme produktene, de samme prisene og det samme lageret, så ingenting skrives inn to ganger.",
   "lb_s1_p2": "Når internett faller ut, fortsetter kassen å selge. Salgene venter trygt på enheten og sendes så snart forbindelsen er tilbake. Ingenting går tapt, og ingen venter ved disken.",
-  "lb_s1_p3": "Abonnementene starter gratis. Abonnementet de fleste butikker velger vises her, lest direkte fra prislisten vår, så dette innlegget viser aldri en gammel pris.",
+  "lb_s1_p3": "Abonnementene starter gratis. Prisen på ett abonnement vises her, lest direkte fra prislisten vår, så dette innlegget viser aldri en gammel pris.",
   "lb_s1_title": "LynkPOS selger ved disken og på nett på ett sted",
   "lb_s2_desc": "Hvert salg, hver faktura og hver betaling kommer av seg selv inn i LynkAcc, på riktig konto, slik at regnskapet er klart når du er det.",
   "lb_s2_h1": "Hvorfor det betyr noe",

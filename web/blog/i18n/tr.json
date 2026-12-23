@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
+ "source_sha256": "fc3ec3ff20a54811a4a4cc0e77baa07f353bff3d5fb8a9b0c17cca055aa2b3f8",
  "texts": {
   "lb_add": "Bir bölüm ekle",
   "lb_all": "Tüm konular",
@@ -212,7 +212,7 @@
   "lb_s1_l3": "Ekibinizi davet edin, her kişi kendi PIN koduyla giriş yapar.",
   "lb_s1_p1": "Artık her mağaza tezgâhta ve internette tek bir yerden satış yapabilir. Kasadaki bir satış ile Storefront üzerinden gelen bir sipariş aynı ürünleri, aynı fiyatları ve aynı stoku kullanır, böylece hiçbir şey iki kez yazılmaz.",
   "lb_s1_p2": "İnternet kesildiğinde kasa çalışmaya devam eder. Satışlar cihazda güvenle bekler ve bağlantı döner dönmez gönderilir. Hiçbir şey kaybolmaz ve tezgâhta kimse beklemez.",
-  "lb_s1_p3": "Planlar ücretsiz başlar. Çoğu mağazanın seçtiği plan burada gösterilir, fiyat listemizden canlı okunur, böylece bu yazı asla eski bir fiyat göstermez.",
+  "lb_s1_p3": "Planlar ücretsiz başlar. Bir planın fiyatı burada gösterilir, fiyat listemizden canlı okunur, böylece bu yazı asla eski bir fiyat göstermez.",
   "lb_s1_title": "LynkPOS tezgâhta ve internette tek yerden satış yapıyor",
   "lb_s2_desc": "Her satış, fatura ve ödeme doğru hesaba kendiliğinden LynkAcc içine gelir, böylece defterleriniz siz hazır olduğunuzda hazırdır.",
   "lb_s2_h1": "Neden önemli",

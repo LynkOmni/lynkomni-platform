@@ -115,6 +115,20 @@
    "status": "built"
   },
   {
+   "url": "https://lynkomni.com/about/facts",
+   "kind": "company",
+   "title_key": "seo_title_www-about-facts",
+   "description_key": "seo_desc_www-about-facts",
+   "breadcrumb": [
+    "/",
+    "/about",
+    "/about/facts"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
    "url": "https://lynkomni.com/about/leadership",
    "kind": "company",
    "title_key": "seo_title_www-about-leadership",

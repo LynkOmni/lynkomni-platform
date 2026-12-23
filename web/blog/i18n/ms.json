@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
+ "source_sha256": "fc3ec3ff20a54811a4a4cc0e77baa07f353bff3d5fb8a9b0c17cca055aa2b3f8",
  "texts": {
   "lb_add": "Tambah bahagian",
   "lb_all": "Semua topik",
@@ -212,7 +212,7 @@
   "lb_s1_l3": "Jemput pasukan anda, dan setiap orang log masuk dengan PIN sendiri.",
   "lb_s1_p1": "Setiap kedai kini boleh menjual di kaunter dan dalam talian dari satu tempat. Jualan di mesin tunai dan pesanan daripada Storefront anda menggunakan produk, harga dan stok yang sama, jadi tiada apa ditaip dua kali.",
   "lb_s1_p2": "Apabila internet terputus, mesin tunai terus berfungsi. Jualan menunggu dengan selamat pada peranti dan dihantar sebaik sahaja sambungan pulih. Tiada yang hilang dan tiada siapa menunggu di kaunter.",
-  "lb_s1_p3": "Pelan bermula percuma. Pelan yang dipilih kebanyakan kedai ditunjukkan di sini, dibaca terus daripada senarai harga kami, jadi hantaran ini tidak pernah menunjukkan harga lama.",
+  "lb_s1_p3": "Pelan bermula percuma. Harga satu pelan ditunjukkan di sini, dibaca terus daripada senarai harga kami, jadi hantaran ini tidak pernah menunjukkan harga lama.",
   "lb_s1_title": "LynkPOS menjual di kaunter dan dalam talian dari satu tempat",
   "lb_s2_desc": "Setiap jualan, invois dan bayaran masuk sendiri ke LynkAcc, dalam akaun yang betul, supaya buku anda siap apabila anda siap.",
   "lb_s2_h1": "Mengapa ini penting",

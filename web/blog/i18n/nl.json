@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
+ "source_sha256": "fc3ec3ff20a54811a4a4cc0e77baa07f353bff3d5fb8a9b0c17cca055aa2b3f8",
  "texts": {
   "lb_add": "Een onderdeel toevoegen",
   "lb_all": "Alle onderwerpen",
@@ -212,7 +212,7 @@
   "lb_s1_l3": "Nodig je team uit, en ieder meldt zich aan met een eigen PIN.",
   "lb_s1_p1": "Elke winkel kan nu aan de toonbank en online verkopen vanaf één plek. Een verkoop aan de kassa en een bestelling uit je Storefront gebruiken dezelfde producten, dezelfde prijzen en dezelfde voorraad, dus niets wordt twee keer getypt.",
   "lb_s1_p2": "Als het internet wegvalt, blijft de kassa werken. Verkopen wachten veilig op het apparaat en worden verstuurd zodra de verbinding terug is. Er gaat niets verloren en niemand wacht aan de toonbank.",
-  "lb_s1_p3": "Abonnementen beginnen gratis. Het abonnement dat de meeste winkels kiezen staat hier, live gelezen uit onze prijslijst, dus dit bericht toont nooit een oude prijs.",
+  "lb_s1_p3": "Abonnementen beginnen gratis. De prijs van één abonnement staat hier, live gelezen uit onze prijslijst, dus dit bericht toont nooit een oude prijs.",
   "lb_s1_title": "LynkPOS verkoopt aan de toonbank en online op één plek",
   "lb_s2_desc": "Elke verkoop, factuur en betaling komt vanzelf in LynkAcc terecht, op de juiste rekening, zodat je boeken klaar zijn als jij dat bent.",
   "lb_s2_h1": "Waarom het ertoe doet",

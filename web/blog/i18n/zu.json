@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
+ "source_sha256": "fc3ec3ff20a54811a4a4cc0e77baa07f353bff3d5fb8a9b0c17cca055aa2b3f8",
  "texts": {
   "lb_add": "Engeza ingxenye",
   "lb_all": "Zonke izihloko",
@@ -212,7 +212,7 @@
   "lb_s1_l3": "Mema ithimba lakho, futhi umuntu ngamunye angena nge-PIN yakhe.",
   "lb_s1_p1": "Manje zonke izitolo zingadayisa ekhawunteni naku-inthanethi zisendaweni eyodwa. Ukuthengisa kuthili kanye ne-oda elivela ku-Storefront yakho kusebenzisa imikhiqizo efanayo, amanani afanayo nesitoko esifanayo, ngakho akukho okubhalwa kabili.",
   "lb_s1_p2": "Uma i-inthanethi inqamuka, ithili liyaqhubeka nokusebenza. Ukuthengiselana kulinda ngokuphepha kudivayisi futhi kuthunyelwa ngokushesha lapho ukuxhumana kubuya. Akukho okulahlekayo futhi akekho olinda ekhawunteni.",
-  "lb_s1_p3": "Izinhlelo ziqala mahhala. Uhlelo olukhethwa yizitolo eziningi luboniswe lapha, lufundwa bukhoma ohlwini lwethu lwamanani, ngakho lokhu okuthunyelwe akusoze kwabonisa inani elidala.",
+  "lb_s1_p3": "Izinhlelo ziqala mahhala. Intengo yohlelo olulodwa iboniswe lapha, ifundwa bukhoma ohlwini lwethu lwamanani, ngakho lokhu okuthunyelwe akusoze kwabonisa inani elidala.",
   "lb_s1_title": "I-LynkPOS idayisa ekhawunteni naku-inthanethi endaweni eyodwa",
   "lb_s2_desc": "Konke ukuthengisa, i-invoyisi nokukhokha kungena ngokwakho ku-LynkAcc, ku-akhawunti efanele, ukuze izincwadi zakho zilunge lapho nawe usulungile.",
   "lb_s2_h1": "Kungani kubalulekile",

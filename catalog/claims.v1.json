@@ -1,0 +1,842 @@
+{
+ "version": 1,
+ "agreed": "2026-11-28 (SEO UPDATE, blueprint 97: the claims check of LynkReach)",
+ "rule": "Nothing on a public page claims something untrue. Every sentence with a number, or with a word that promises or compares (never, always, best, lowest, secure and the rest), names its proof here: a test, a register or a locked rule that would fail first if the claim stopped being true. Some words are never used at all. A page with a claim that has no proof is not published (tools/publish_site.py) and fails the tests. The English words are checked; every translation is held to the same numbers and names by tools/translation/claude_packs.py.",
+ "public_words": [
+  "web/emulators/website",
+  "web/plans",
+  "web/nameinfo",
+  "web/footer",
+  "web/names",
+  "web/blog"
+ ],
+ "desk_only": {
+  "web/blog": [
+   "lb_chk_",
+   "lb_err_",
+   "lb_lt_"
+  ],
+  "note": "Words with these beginnings are seen only by staff on the LynkBlog desk, never on a public page."
+ },
+ "never_say": [
+  {
+   "words": [
+    "unhackable",
+    "100% secure",
+    "fraud-proof",
+    "fraud proof",
+    "tamper-proof",
+    "unbreakable",
+    "bank-grade",
+    "military-grade",
+    "zero risk",
+    "risk-free",
+    "risk free",
+    "no risk"
+   ],
+   "why": "No system is perfect."
+  },
+  {
+   "words": [
+    "guaranteed",
+    "guarantee",
+    "zero disputes",
+    "zero downtime",
+    "never fails"
+   ],
+   "why": "A result that depends on others cannot be promised."
+  },
+  {
+   "words": [
+    "number one",
+    "#1",
+    "best in the world",
+    "world's best",
+    "market leader",
+    "leading",
+    "most popular",
+    "most trusted",
+    "most shops choose",
+    "the only platform",
+    "first ever"
+   ],
+   "why": "A comparison needs figures nobody has yet."
+  },
+  {
+   "words": [
+    "end-to-end encryption",
+    "end-to-end encrypted",
+    "AAA"
+   ],
+   "why": "LynkOmni does not offer it."
+  },
+  {
+   "words": [
+    "tax invoice"
+   ],
+   "why": "Only a country's tax office can say so."
+  },
+  {
+   "words": [
+    "not available"
+   ],
+   "why": "We say Coming to your country soon."
+  },
+  {
+   "words": [
+    "revolutionary",
+    "disruptive",
+    "cutting-edge",
+    "seamless"
+   ],
+   "why": "Hype (company profile, step 12)."
+  }
+ ],
+ "allowed": [
+  {
+   "key": "ws_val6_text",
+   "word": "world's best",
+   "why": "The locked value: the level aimed for, not a claim about LynkOmni."
+  }
+ ],
+ "promise_words": [
+  "never",
+  "always",
+  "best",
+  "lowest",
+  "highest",
+  "fastest",
+  "safest",
+  "most",
+  "secure",
+  "securely",
+  "perfect",
+  "perfection",
+  "perfectly",
+  "nothing is lost",
+  "no special",
+  "cannot",
+  "can never"
+ ],
+ "partners_named_ok": [
+  "Google",
+  "Microsoft",
+  "Apple"
+ ],
+ "proofs": {
+  "locked_profile": {
+   "what": "The company profile the owner locked: values and direction, not a measured result",
+   "where": [
+    {
+     "file": "CLAUDE.md",
+     "marker": "Company profile (owner approved 2026-11-19"
+    }
+   ]
+  },
+  "holds_no_money": {
+   "what": "Money moves only through licensed partners",
+   "where": [
+    {
+     "file": "CLAUDE.md",
+     "marker": "LynkOmni never holds customer funds"
+    },
+    {
+     "file": "tests/test_six_partners.py",
+     "marker": "def test_no_sandbox_claims_a_result_or_holds_money"
+    }
+   ]
+  },
+  "sells_no_data": {
+   "what": "Customer and business data is never sold",
+   "where": [
+    {
+     "file": "CLAUDE.md",
+     "marker": "Merchant and customer data is never sold"
+    },
+    {
+     "file": "catalog/storage.v1.json",
+     "marker": "selling_data"
+    }
+   ]
+  },
+  "free_start": {
+   "what": "Every product has a free plan",
+   "where": [
+    {
+     "file": "tests/test_claims.py",
+     "marker": "def test_every_product_starts_free"
+    }
+   ]
+  },
+  "lowest_price": {
+   "what": "The plan finder compares every way to buy the same services",
+   "where": [
+    {
+     "file": "tests/test_site_automations.py",
+     "marker": "def test_the_plan_finder_runs_from_the_pricing_page"
+    },
+    {
+     "file": "ts/test/planfinder.test.ts",
+     "marker": "the plan finder agrees with the Python reference on every case"
+    }
+   ]
+  },
+  "no_hardware_needed": {
+   "what": "Every kind of hardware has a stand-in or a written reason",
+   "where": [
+    {
+     "file": "tests/test_software_only.py",
+     "marker": "def test_every_hardware_kind_has_a_stand_in_or_a_reason"
+    }
+   ]
+  },
+  "hardware_notice": {
+   "what": "Hardware in use is dropped only after a year's notice",
+   "where": [
+    {
+     "file": "catalog/drivers.v1.json",
+     "marker": "\"retire_notice_months\": 12"
+    }
+   ]
+  },
+  "works_offline": {
+   "what": "Work made without internet is kept and sent later",
+   "where": [
+    {
+     "file": "tests/test_journeys.py",
+     "marker": "def test_sale_to_books"
+    },
+    {
+     "file": "tests/test_offline_identity.py",
+     "marker": "def test_offline_limit_turns_to_cash_only_and_never_blocks_a_sale"
+    }
+   ]
+  },
+  "sale_never_blocked": {
+   "what": "A counter sale is never refused for stock",
+   "where": [
+    {
+     "file": "tests/test_reservations.py",
+     "marker": "def test_in_person_sale_is_never_blocked"
+    },
+    {
+     "file": "tests/test_books.py",
+     "marker": "def test_a_sale_beyond_the_stock_is_never_blocked"
+    }
+   ]
+  },
+  "cash_in_person": {
+   "what": "Cash is a choice wherever money is taken in person",
+   "where": [
+    {
+     "file": "tests/test_cash.py",
+     "marker": "def test_built_points_show_the_cash_choice_on_their_screens"
+    }
+   ]
+  },
+  "five_states": {
+   "what": "Every record shows one of the five states",
+   "where": [
+    {
+     "file": "tests/test_tracking.py",
+     "marker": "def test_every_kind_is_complete_and_uses_only_the_five_states"
+    }
+   ]
+  },
+  "basic_phone": {
+   "what": "Basic phones work by menu",
+   "where": [
+    {
+     "file": "tests/test_channels.py",
+     "marker": "def test_every_page_fits_one_ussd_screen"
+    }
+   ]
+  },
+  "account_safety": {
+   "what": "Passkeys, a password with a second step, and alerts that stay on",
+   "where": [
+    {
+     "file": "tests/test_passwords.py",
+     "marker": "def test_sign_up_needs_a_password_and_the_passkey_is_optional"
+    },
+    {
+     "file": "tests/test_notify_settings.py",
+     "marker": "def test_security_and_safety_can_never_be_switched_off"
+    }
+   ]
+  },
+  "never_asks_secrets": {
+   "what": "Passwords, PINs and codes are never asked for in a message",
+   "where": [
+    {
+     "file": "CLAUDE.md",
+     "marker": "never asked by email, text, chat or call"
+    }
+   ]
+  },
+  "essential_storage": {
+   "what": "What must stay on a device is listed and explained",
+   "where": [
+    {
+     "file": "tests/test_storage.py",
+     "marker": "def test_never_list_and_kinds"
+    }
+   ]
+  },
+  "partner_licence": {
+   "what": "Regulated services wait for a signed licensed partner",
+   "where": [
+    {
+     "file": "tests/test_providers.py",
+     "marker": "def test_service_turns_on_only_when_every_provider_is_signed"
+    }
+   ]
+  },
+  "supplier_view": {
+   "what": "A supplier sees only its own records",
+   "where": [
+    {
+     "file": "ts/test/johnny_stk01b.test.ts",
+     "marker": "only the supplier's own copy and outcome"
+    }
+   ]
+  },
+  "ads_context": {
+   "what": "Ads match the screen, not the person, and stay off protected screens",
+   "where": [
+    {
+     "file": "tests/test_ads_update.py",
+     "marker": "def test_reports_hide_small_numbers_and_why_never_names_the_person"
+    },
+    {
+     "file": "tests/test_ads_update.py",
+     "marker": "def test_never_list_covers_every_protected_screen"
+    },
+    {
+     "file": "tests/test_ads_update.py",
+     "marker": "def test_children_households_and_protected_screens_get_nothing"
+    }
+   ]
+  },
+  "brand_rules": {
+   "what": "How the marks may be used",
+   "where": [
+    {
+     "file": "CLAUDE.md",
+     "marker": "Never put the emblem and wordmark side by side to rebuild the logo"
+    }
+   ]
+  },
+  "api_limits": {
+   "what": "What an app may never do through an API",
+   "where": [
+    {
+     "file": "tests/test_apis.py",
+     "marker": "def test_nothing_forbidden_is_ever_an_api"
+    },
+    {
+     "file": "tests/test_billing.py",
+     "marker": "def test_developer_platform_consent_scopes_quota_and_audit"
+    }
+   ]
+  },
+  "tracking_private": {
+   "what": "A customer sees steps, never a person, an address or a position",
+   "where": [
+    {
+     "file": "tests/test_tracking.py",
+     "marker": "def test_the_customer_never_sees_ids_addresses_or_positions"
+    }
+   ]
+  },
+  "refund_due": {
+   "what": "Paid and not delivered means a refund is due",
+   "where": [
+    {
+     "file": "tests/test_travel_partners.py",
+     "marker": "def test_confirmed_only_by_the_supplier_and_refund_due_when_paid_but_not_delivered"
+    },
+    {
+     "file": "CLAUDE.md",
+     "marker": "Paid but undelivered means a refund_due event"
+    }
+   ]
+  },
+  "delivery_share": {
+   "what": "LynkOmni's part of a delivery fee is in the price list",
+   "where": [
+    {
+     "file": "tests/test_price_lock.py",
+     "marker": "def test_delivery_share"
+    }
+   ]
+  },
+  "vote_secret": {
+   "what": "A choice is locked on the voter's device and small results stay hidden",
+   "where": [
+    {
+     "file": "tests/test_vote_service.py",
+     "marker": "def test_every_event_fits_the_contract_and_carries_no_choice_or_voter"
+    },
+    {
+     "file": "tests/test_vote_service.py",
+     "marker": "def test_a_federation_combines_only_published_branch_results"
+    }
+   ]
+  },
+  "vote_honest": {
+   "what": "LynkVote is never called perfect",
+   "where": [
+    {
+     "file": "tests/test_vote_core.py",
+     "marker": "def test_no_screen_or_message_claims_lynkvote_is_unhackable"
+    }
+   ]
+  },
+  "books_balance": {
+   "what": "A journal posts only when it balances",
+   "where": [
+    {
+     "file": "tests/test_books.py",
+     "marker": "def test_a_journal_from_a_payload_must_balance_and_name_real_accounts"
+    }
+   ]
+  },
+  "reply_times": {
+   "what": "The reply time of each address",
+   "where": [
+    {
+     "file": "catalog/contacts.v1.json",
+     "marker": "a person within 2 working days"
+    }
+   ]
+  },
+  "service_count": {
+   "what": "Counted from the names register: products and services",
+   "where": [
+    {
+     "file": "catalog/names.v1.json",
+     "marker": "\"kind\": \"service\""
+    }
+   ]
+  },
+  "public_id": {
+   "what": "The shape of a public number",
+   "where": [
+    {
+     "file": "core/ids.py",
+     "marker": "LO"
+    }
+   ]
+  },
+  "founding": {
+   "what": "The registration certificate of 19 December 2026",
+   "where": [
+    {
+     "file": "catalog/site.v1.json",
+     "marker": "\"founded\": 2026"
+    }
+   ]
+  },
+  "price_list": {
+   "what": "A label of the price list",
+   "where": [
+    {
+     "file": "services/billing.py",
+     "marker": "FEATURES"
+    }
+   ]
+  },
+  "blog_rules": {
+   "what": "LynkBlog's own rules and limits",
+   "where": [
+    {
+     "file": "catalog/blog.v1.json",
+     "marker": "\"limits\""
+    }
+   ]
+  },
+  "worked_example": {
+   "what": "A worked example, checked by hand: 100 less 80 is 20, which is 20% of 100 and 25% of 80",
+   "where": [
+    {
+     "file": "tests/test_claims.py",
+     "marker": "def test_the_worked_examples_are_right"
+    }
+   ]
+  },
+  "assist_money": {
+   "what": "LynkAssist never moves money",
+   "where": [
+    {
+     "file": "CLAUDE.md",
+     "marker": "it never moves money, changes credentials"
+    }
+   ]
+  },
+  "tax_receipt": {
+   "what": "No receipt is called a tax receipt before the tax office confirms it",
+   "where": [
+    {
+     "file": "CLAUDE.md",
+     "marker": "Do not claim a tax receipt is valid until"
+    }
+   ]
+  },
+  "chat_kinds": {
+   "what": "Chat is between a customer and a business, or with support",
+   "where": [
+    {
+     "file": "catalog/chat.v1.json",
+     "marker": "\"never\""
+    }
+   ]
+  },
+  "claims_checked": {
+   "what": "This check runs in the tests and before publishing",
+   "where": [
+    {
+     "file": "tests/test_claims.py",
+     "marker": "def test_every_public_claim_has_its_proof"
+    },
+    {
+     "file": "tools/publish_site.py",
+     "marker": "claims.problems()"
+    }
+   ]
+  },
+  "plain_words": {
+   "what": "An instruction, a label or a format, not a claim about LynkOmni",
+   "where": []
+  }
+ },
+ "claims": {
+  "web/emulators/website": {
+   "ws_profile_devices": [
+    "no_hardware_needed"
+   ],
+   "seo_desc_www-hardware": [
+    "no_hardware_needed"
+   ],
+   "ws_pay_lead": [
+    "holds_no_money",
+    "cash_in_person"
+   ],
+   "ws_profile_never_title": [
+    "locked_profile",
+    "works_offline"
+   ],
+   "ws_profile_never": [
+    "works_offline",
+    "no_hardware_needed"
+   ],
+   "ws_profile_trust": [
+    "holds_no_money",
+    "sells_no_data",
+    "account_safety"
+   ],
+   "seo_desc_www-trust": [
+    "holds_no_money",
+    "sells_no_data",
+    "account_safety"
+   ],
+   "seo_desc_www-payments": [
+    "holds_no_money"
+   ],
+   "ws_ck_never": [
+    "essential_storage"
+   ],
+   "ws_ck_never_selling_data": [
+    "sells_no_data"
+   ],
+   "ws_ck_kind_essential_about": [
+    "essential_storage"
+   ],
+   "ws_ck_keep_30_days": [
+    "essential_storage"
+   ],
+   "ws_pricing_lead": [
+    "free_start"
+   ],
+   "seo_desc_www-pricing": [
+    "free_start"
+   ],
+   "ws_profile_grow": [
+    "free_start"
+   ],
+   "ws_ab_glance3": [
+    "works_offline",
+    "basic_phone"
+   ],
+   "ws_fx_n1": [
+    "holds_no_money"
+   ],
+   "ws_fx_n2": [
+    "assist_money"
+   ],
+   "ws_fx_n3": [
+    "tax_receipt"
+   ],
+   "ws_fx_n4": [
+    "chat_kinds"
+   ],
+   "ws_fx_n5": [
+    "no_hardware_needed"
+   ],
+   "ws_fx_check": [
+    "claims_checked"
+   ],
+   "ws_hiw_lead": [
+    "five_states"
+   ],
+   "seo_desc_www-how-it-works": [
+    "five_states",
+    "works_offline"
+   ],
+   "ws_faq_lead": [
+    "plain_words"
+   ],
+   "ws_ab_body": [
+    "service_count",
+    "works_offline"
+   ],
+   "ws_ab_glance1": [
+    "service_count"
+   ],
+   "ws_ab_glance5": [
+    "holds_no_money"
+   ],
+   "ws_nr_boiler": [
+    "service_count",
+    "holds_no_money",
+    "sells_no_data",
+    "founding"
+   ],
+   "ws_inv_p2": [
+    "service_count"
+   ],
+   "ws_ab_made": [
+    "founding"
+   ],
+   "ws_val1_text": [
+    "locked_profile"
+   ],
+   "ws_val2": [
+    "locked_profile"
+   ],
+   "ws_val2_text": [
+    "sale_never_blocked",
+    "works_offline"
+   ],
+   "ws_val3_text": [
+    "holds_no_money",
+    "sells_no_data"
+   ],
+   "ws_val6": [
+    "locked_profile"
+   ],
+   "ws_val6_text": [
+    "locked_profile"
+   ],
+   "ws_ct_never": [
+    "never_asks_secrets"
+   ],
+   "ws_tr_s5": [
+    "account_safety"
+   ],
+   "ws_tr_honest": [
+    "vote_honest",
+    "plain_words"
+   ],
+   "ws_tr_d_reply": [
+    "reply_times"
+   ],
+   "ws_pa_1": [
+    "holds_no_money",
+    "partner_licence"
+   ],
+   "ws_su_1": [
+    "supplier_view"
+   ],
+   "ws_su_3": [
+    "sells_no_data"
+   ],
+   "ws_ad_lead": [
+    "ads_context"
+   ],
+   "seo_desc_www-ads": [
+    "ads_context"
+   ],
+   "ws_ad_4": [
+    "ads_context"
+   ],
+   "ws_hw_1": [
+    "no_hardware_needed"
+   ],
+   "ws_hw_3": [
+    "no_hardware_needed",
+    "sale_never_blocked"
+   ],
+   "ws_hw_4": [
+    "hardware_notice"
+   ],
+   "ws_dd_1": [
+    "no_hardware_needed"
+   ],
+   "ws_br_r1": [
+    "brand_rules"
+   ],
+   "ws_br_r2": [
+    "brand_rules"
+   ],
+   "ws_br_v4": [
+    "locked_profile"
+   ],
+   "ws_da_3": [
+    "api_limits"
+   ],
+   "ws_dc_2": [
+    "api_limits"
+   ],
+   "ws_dk_3": [
+    "api_limits"
+   ],
+   "ws_pf_lead": [
+    "lowest_price"
+   ],
+   "ws_pf_best": [
+    "lowest_price"
+   ],
+   "ws_tk_how": [
+    "public_id"
+   ],
+   "ws_tk_2": [
+    "tracking_private"
+   ],
+   "ws_tk_3": [
+    "tracking_private"
+   ],
+   "ws_mk_3": [
+    "holds_no_money"
+   ],
+   "ws_mk_4": [
+    "refund_due"
+   ],
+   "ws_dv_j4": [
+    "delivery_share"
+   ],
+   "ws_po_blocked": [
+    "ads_context"
+   ],
+   "ws_po_where": [
+    "ads_context"
+   ],
+   "ws_po_never": [
+    "ads_context"
+   ],
+   "ws_vt_s1": [
+    "vote_secret"
+   ],
+   "ws_vt_s4": [
+    "vote_secret"
+   ],
+   "ws_vt_s6": [
+    "vote_secret"
+   ],
+   "ws_vt_not_text": [
+    "vote_honest"
+   ],
+   "ws_vt_dev_again": [
+    "vote_secret"
+   ],
+   "ws_vt_bad": [
+    "vote_honest"
+   ],
+   "ws_vt_notsee": [
+    "vote_secret"
+   ],
+   "ws_gl_double_entry_is": [
+    "books_balance"
+   ],
+   "ws_gl_margin_is": [
+    "worked_example"
+   ],
+   "ws_gl_markup_is": [
+    "worked_example"
+   ],
+   "ws_tl_months_how": [
+    "plain_words"
+   ],
+   "ws_tp_bad_time": [
+    "plain_words"
+   ]
+  },
+  "web/plans": {
+   "pf_max_places": [
+    "price_list"
+   ],
+   "pf_advisory_only": [
+    "price_list"
+   ],
+   "pf_learners_never_pay": [
+    "price_list"
+   ],
+   "pf_seekers_never_pay": [
+    "price_list"
+   ],
+   "pv_what_matters_most": [
+    "price_list"
+   ],
+   "pf_extra_100_staff_cents": [
+    "price_list"
+   ],
+   "pf_extra_100_gb_cents": [
+    "price_list"
+   ],
+   "pf_extra_100_units_cents": [
+    "price_list"
+   ],
+   "pf_extra_1000_voters_cents": [
+    "price_list"
+   ],
+   "pf_extra_50_members_cents": [
+    "price_list"
+   ],
+   "pf_extra_500_learners_cents": [
+    "price_list"
+   ],
+   "pf_extra_100_learners_cents": [
+    "price_list"
+   ]
+  },
+  "web/nameinfo": {
+   "nma_faq": [
+    "plain_words"
+   ],
+   "nma_vote": [
+    "vote_secret",
+    "vote_honest"
+   ]
+  },
+  "web/footer": {},
+  "web/names": {},
+  "web/blog": {
+   "lb_s1_p2": [
+    "works_offline",
+    "sale_never_blocked"
+   ],
+   "lb_s1_p3": [
+    "price_list"
+   ],
+   "lb_s2_p1": [
+    "blog_rules"
+   ],
+   "lb_hidden": [
+    "blog_rules"
+   ],
+   "lb_fig_rule": [
+    "blog_rules"
+   ]
+  }
+ }
+}

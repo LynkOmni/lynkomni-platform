@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "c9b90435cdf39dc43000efbbef72508066a886578542bf50b43a7670a5a53a7c",
+ "source_sha256": "fc3ec3ff20a54811a4a4cc0e77baa07f353bff3d5fb8a9b0c17cca055aa2b3f8",
  "texts": {
   "lb_add": "Ƙara sashe",
   "lb_all": "Dukkan batutuwa",
@@ -212,7 +212,7 @@
   "lb_s1_l3": "Gayyaci ƙungiyarka, kuma kowane mutum yana shiga da PIN ɗinsa.",
   "lb_s1_p1": "Yanzu kowane shago zai iya sayarwa a kanta da ta yanar gizo daga wuri ɗaya. Sayarwa a wurin biyan kuɗi da oda daga Storefront ɗinka suna amfani da kayayyaki iri ɗaya, farashi iri ɗaya da ajiya iri ɗaya, don haka ba a rubuta komai sau biyu.",
   "lb_s1_p2": "Idan intanet ta ɗauke, naʼurar biyan kuɗi tana ci gaba da aiki. Cinikayya tana jira lafiya a naʼurar kuma ana aika ta da zarar haɗi ya dawo. Babu abin da ke ɓacewa kuma babu wanda ke jira a kanta.",
-  "lb_s1_p3": "Kowane tsari yana farawa kyauta. Tsarin da yawancin shaguna ke zaɓa yana nan, ana karanta shi kai tsaye daga jerin farashinmu, don haka wannan rubutu ba zai taɓa nuna tsohon farashi ba.",
+  "lb_s1_p3": "Kowane tsari yana farawa kyauta. Farashin tsari ɗaya yana nan, ana karanta shi kai tsaye daga jerin farashinmu, don haka wannan rubutu ba zai taɓa nuna tsohon farashi ba.",
   "lb_s1_title": "LynkPOS tana sayarwa a kanta da yanar gizo a wuri ɗaya",
   "lb_s2_desc": "Kowane ciniki, takardar kuɗi da biyan kuɗi suna shiga LynkAcc da kansu, a asusun da ya dace, don littattafanka su kasance a shirye lokacin da kai ma ka shirya.",
   "lb_s2_h1": "Me yasa yake da muhimmanci",

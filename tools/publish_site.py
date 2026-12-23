@@ -93,6 +93,9 @@ def draw(port, lang, paths):
 
 
 def publish(folder, langs, only=None, before=None, date=None, jobs=2):
+    from core import claims
+    wrong = claims.problems()                                                              # an untrue or unproven sentence never goes online
+    if wrong: raise SystemExit("nothing is published: " + "; ".join(wrong[:5]))
     subprocess.run(["node", os.path.join(ROOT, "web", "litesite.mjs"), folder], check=True, stdout=subprocess.DEVNULL)
     date = date or datetime.date.today().isoformat(); all_langs = SF.langs(); reg = pages(); P = {k: v for k, v in reg.items() if not only or k in only}
     with open(os.path.join(folder, "_lynk", "shell.html"), encoding="utf-8") as f: shell = f.read()

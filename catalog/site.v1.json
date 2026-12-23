@@ -22,6 +22,7 @@
   "/start",
   "/download",
   "/about",
+  "/about/facts",
   "/newsroom",
   "/investors",
   "/careers",
@@ -104,6 +105,14 @@
    "/solutions",
    "/developers"
   ]
+ },
+ "company": {
+  "rule": "The public facts about the company (company profile step 7; owner, 23 December 2026), shown on /about/facts and in its page data. Public names only; the full legal names stay on the legal pages.",
+  "made_by": "CruxOmni Group",
+  "founded": 2026,
+  "founder": "Marvin Nforlem",
+  "city": "Kigali",
+  "country": "RW"
  },
  "facts": {
   "rule": "Every built page carries its head from ts/src/pagehead.ts (title, description, canonical, one alternate per language and x-default, robots, sharing tags, breadcrumb data); a product page adds Product data with one Offer per tier from billing; the home page adds the Organization's name, address and logo only."
