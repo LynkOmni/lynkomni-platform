@@ -387,3 +387,10 @@
 .ws-bzwrite { margin-top: 1rem; }
 .ws-bzwrite + .ws-trlist { margin-top: 1rem; }
 .ws-contact h2 > a { display: inline-flex; align-items: center; min-block-size: 44px; }   /* a heading that is itself the link is a full tap target (found on the Enterprise card of /enterprise/integrations) */
+.ws-after { margin-top: 1rem; }
+.ws-morelist { margin-top: 1rem; }
+.ws-brcard { display: flex; flex-direction: column; gap: 0.5rem; }
+.ws-brcard h2 { margin: 0; }
+.ws-brcard p { margin: 0; }
+.ws-brmark { display: flex; align-items: center; justify-content: center; min-block-size: 120px; padding: 1rem; border-radius: var(--radius-card); background: var(--bg-subtle); color: var(--text-primary); }
+.ws-brmark svg, .ws-brmark img { max-inline-size: 220px; max-block-size: 88px; inline-size: auto; block-size: auto; }
