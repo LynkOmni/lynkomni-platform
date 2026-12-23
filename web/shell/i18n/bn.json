@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "ba2d7d992926bebda38daf7faffc008c87ff0aa67f297c3f035166b11d08cc45",
+ "source_sha256": "7f38486ca9e2ec8b11e48c12eef45e47d430c06c4578cd4c4372cb74cb3380d3",
  "texts": {
   "account_menu": "অ্যাকাউন্ট",
   "action_add": "প্রথমটি যোগ করুন",
@@ -1467,6 +1467,7 @@
   "ppl_qu_j_hidden": "{n}টি টিকিট ছোট দলে আছে আর আলাদা করে দেখানো হয় না।",
   "ppl_qa_star_hint": "উদাহরণ প্রশ্ন বলতে * চাপুন।",
   "emk_em_motion_driver_phone": "চালকের অ্যাপ",
-  "emk_em_motion_dispatch_desk": "ডিসপ্যাচ ডেস্ক"
+  "emk_em_motion_dispatch_desk": "ডিসপ্যাচ ডেস্ক",
+  "emk_em_motion_flight_ops": "উড়ান পরিচালনা"
  }
 }

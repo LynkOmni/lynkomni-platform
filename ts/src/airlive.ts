@@ -27,6 +27,7 @@ export interface AvInspection { id: string; craft: string; name: string; measure
 export interface AvDue { id: string; name: string; state: "ok" | "soon" | "due"; left: number }
 export interface AvDefect { id: string; craft: string; text: string; grounding: boolean; by: string; t: number; fixed_by: string | null; work: string; released_by: string | null }
 export interface AvZone { id: string; name: string; zone: LocZone; from_m: number; to_m: number; starts: number | null; ends: number | null }
+export interface AvCall { flight: string; t: number; by: string; note: string }
 export interface AvShare { id: string; flight: string; to: string[]; until: number; stopped: number | null }
 export interface AvShared { state: AvState; progress: number; arrives: number | null; estimate: true }
 
@@ -65,6 +66,7 @@ export class LiveAir {
   dutyRule: { flight_s: number; duty_s: number; rest_s: number; source: string } | null = null;
   zones: { source: string; made: number; list: AvZone[] } | null = null;
   shares: AvShare[] = [];
+  calls: AvCall[] = [];
   private n = 0;
   constructor(public people: readonly AvPerson[], public now: () => number) {}
 
@@ -182,6 +184,8 @@ export class LiveAir {
     this.move(f, "airborne");
     f.off = t; f.reason = reason.trim();
     // Leaving late moves nothing by itself: the deadline stays until somebody gives a new one.
+    // Leaving early can only bring it forward: the flight is raised no later than its fuel lasts.
+    f.deadline = Math.min(f.deadline, t + f.endurance_s);
     return { ok: true, blocks };
   }
   land(flight: string, t: number, by: string): AvRes & { was_late_s?: number } {
@@ -232,6 +236,15 @@ export class LiveAir {
     if (!f) return avNo("no_flight");
     if (!this.may(by, "operate")) return avNo("not_allowed");
     return this.move(f, "handed_to_rescue") ? { ok: true } : avNo("state");
+  }
+
+  /** Who was called about a flight and what they said, kept with its time for the next person on shift. LynkOmni calls nobody itself. */
+  called(flight: string, note: string, by: string): AvRes {
+    if (!this.flight(flight)) return avNo("no_flight");
+    if (!this.may(by, "operate")) return avNo("not_allowed");
+    if (!note.trim()) return avNo("note_missing");
+    this.calls.push({ flight, t: this.now(), by, note: note.trim() });
+    return { ok: true };
   }
 
   // ---- logs, hours and the pilot's logbook

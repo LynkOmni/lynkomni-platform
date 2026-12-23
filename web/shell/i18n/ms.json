@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "ba2d7d992926bebda38daf7faffc008c87ff0aa67f297c3f035166b11d08cc45",
+ "source_sha256": "7f38486ca9e2ec8b11e48c12eef45e47d430c06c4578cd4c4372cb74cb3380d3",
  "texts": {
   "account_menu": "Akaun",
   "action_add": "Tambah yang pertama",
@@ -1467,6 +1467,7 @@
   "ppl_qu_j_hidden": "{n} tiket berada dalam kumpulan kecil dan tidak ditunjukkan sendiri.",
   "ppl_qa_star_hint": "Tekan * untuk menyebut soalan contoh.",
   "emk_em_motion_driver_phone": "Aplikasi pemandu",
-  "emk_em_motion_dispatch_desk": "Meja penghantaran"
+  "emk_em_motion_dispatch_desk": "Meja penghantaran",
+  "emk_em_motion_flight_ops": "Operasi penerbangan"
  }
 }

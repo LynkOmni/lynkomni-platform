@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "ba2d7d992926bebda38daf7faffc008c87ff0aa67f297c3f035166b11d08cc45",
+ "source_sha256": "7f38486ca9e2ec8b11e48c12eef45e47d430c06c4578cd4c4372cb74cb3380d3",
  "texts": {
   "account_menu": "חשבון",
   "action_add": "הוסיפו את הראשון",
@@ -1467,6 +1467,7 @@
   "ppl_qu_j_hidden": "{n} כרטיסים בקבוצות קטנות יותר ולא מוצגים בנפרד.",
   "ppl_qa_star_hint": "לחצו * כדי לומר שאלה לדוגמה.",
   "emk_em_motion_driver_phone": "אפליקציית הנהג",
-  "emk_em_motion_dispatch_desk": "עמדת שיבוץ"
+  "emk_em_motion_dispatch_desk": "עמדת שיבוץ",
+  "emk_em_motion_flight_ops": "מבצעי טיסה"
  }
 }

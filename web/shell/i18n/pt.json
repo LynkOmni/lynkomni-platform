@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "ba2d7d992926bebda38daf7faffc008c87ff0aa67f297c3f035166b11d08cc45",
+ "source_sha256": "7f38486ca9e2ec8b11e48c12eef45e47d430c06c4578cd4c4372cb74cb3380d3",
  "texts": {
   "account_menu": "Conta",
   "action_add": "Adicionar o primeiro",
@@ -1467,6 +1467,7 @@
   "ppl_qu_j_hidden": "{n} senhas estão em grupos mais pequenos e não são mostradas à parte.",
   "ppl_qa_star_hint": "Prima * para dizer uma pergunta de exemplo.",
   "emk_em_motion_driver_phone": "App do motorista",
-  "emk_em_motion_dispatch_desk": "Mesa de despacho"
+  "emk_em_motion_dispatch_desk": "Mesa de despacho",
+  "emk_em_motion_flight_ops": "Operações de voo"
  }
 }

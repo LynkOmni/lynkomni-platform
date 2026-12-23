@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "ba2d7d992926bebda38daf7faffc008c87ff0aa67f297c3f035166b11d08cc45",
+ "source_sha256": "7f38486ca9e2ec8b11e48c12eef45e47d430c06c4578cd4c4372cb74cb3380d3",
  "texts": {
   "account_menu": "帳戶",
   "action_add": "新增第一個",
@@ -1467,6 +1467,7 @@
   "ppl_qu_j_hidden": "{n} 張票在更小的組中，不單獨顯示。",
   "ppl_qa_star_hint": "按 * 說一個示例問題。",
   "emk_em_motion_driver_phone": "司機應用程式",
-  "emk_em_motion_dispatch_desk": "調度台"
+  "emk_em_motion_dispatch_desk": "調度台",
+  "emk_em_motion_flight_ops": "飛航作業"
  }
 }
