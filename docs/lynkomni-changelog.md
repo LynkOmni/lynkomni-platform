@@ -2,6 +2,15 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.259.0 (2026-12-23)
+LynkFAQ register and engine (step 1 of 2) (pull request #409; merged in the train of 23 December).
+- **Lane M2, section 6: LynkFAQ, step 1 of 2 (register and engine; the help pages and the first articles follow).** From main d875662. No page or shared file is touched.
+
+## v0.258.0 (2026-12-23)
+bills by e-invoice or photo (enterprise step 11, Johnny's ERP-02B) (pull request #408; merged in the train of 23 December).
+- Bills by e-invoice or photo (enterprise step 11, Johnny's ERP-02B): a supplier's bill that arrives as an e-invoice or as a photo of paper becomes a draft a person checks and confirms; nothing reaches the books before that, an e-invoice's figures are never changed, a duplicate is refused, and what was read stays beside what was confirmed.
+- Rows and tasks: Requirement AP-002 and task ERP-02B (marked on the rebase after step 10 closes).
+
 ## v0.257.0 (2026-12-23)
 Section 7: LynkCheckout in the cloud and Fix my payment, with six automations (67.9, 67.10) (pull request #405, lane M3; merged in the train of 23 December).
 - Section 7, LynkCheckout in the cloud and Fix my payment (blueprint 67.9, 67.10): pay links paid in parts, baskets, collect from many, donations, digital goods delivered once after the provider confirms, one reminder where agreed, and the fix link with a plain reason. Rules in catalog/checkout.v1.json; code in services/checkout.py and services/checkout_automations.py.
