@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "5d2a32fba4b6b5f20dab1321688385706e99bb7c12e1539aa2c2a2d4324cdf23",
  "texts": {
   "account_menu": "Konti",
   "action_add": "Ongeraho icya mbere",
@@ -1466,6 +1466,7 @@
   "ppl_qu_j_left_from": "Abantu {n} bagiye bategereje kuri {section}",
   "ppl_qu_j_hidden": "Tike {n} ziri mu matsinda mato kandi ntizigaragazwa ukwazo.",
   "ppl_qa_star_hint": "Kanda * kugira ngo uvuge ikibazo cy'urugero.",
-  "emk_em_motion_driver_phone": "Porogaramu y'umushoferi"
+  "emk_em_motion_driver_phone": "Porogaramu y'umushoferi",
+  "emk_em_sentry_control_room": "Icyumba cy'igenzura"
  }
 }

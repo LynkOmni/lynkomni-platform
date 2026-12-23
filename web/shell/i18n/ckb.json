@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "5d2a32fba4b6b5f20dab1321688385706e99bb7c12e1539aa2c2a2d4324cdf23",
  "texts": {
   "account_menu": "هەژمار",
   "action_add": "یەکەم زیاد بکە",
@@ -1466,6 +1466,7 @@
   "ppl_qu_j_left_from": "{n} کەس لە کاتی چاوەڕوانی لە {section} ڕۆیشتن",
   "ppl_qu_j_hidden": "{n} بلیت لە گروپی بچووکتردان و بە جیا پیشان نادرێن.",
   "ppl_qa_star_hint": "بۆ وتنی پرسیارێکی نموونە * دابگرە.",
-  "emk_em_motion_driver_phone": "ئەپی شۆفێر"
+  "emk_em_motion_driver_phone": "ئەپی شۆفێر",
+  "emk_em_sentry_control_room": "ژووری کۆنترۆڵ"
  }
 }
