@@ -5623,6 +5623,636 @@
    "out": 0
   }
  ],
+ "most_back_given": [
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "delivery": 1500,
+   "already": 0,
+   "picked": [
+    "a"
+   ],
+   "given": {},
+   "out": 60000
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "delivery": 1500,
+   "already": 0,
+   "picked": [
+    "b"
+   ],
+   "given": {},
+   "out": 500
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "delivery": 1500,
+   "already": 0,
+   "picked": [
+    "a",
+    "b"
+   ],
+   "given": {},
+   "out": 62000
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "delivery": 1500,
+   "already": 60000,
+   "picked": [
+    "a"
+   ],
+   "given": {
+    "a": 60000
+   },
+   "out": 0
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "delivery": 1500,
+   "already": 60000,
+   "picked": [
+    "b"
+   ],
+   "given": {
+    "a": 60000
+   },
+   "out": 500
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "delivery": 1500,
+   "already": 60000,
+   "picked": [
+    "a",
+    "b"
+   ],
+   "given": {
+    "a": 60000
+   },
+   "out": 2000
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "delivery": 1500,
+   "already": 600,
+   "picked": [
+    "a"
+   ],
+   "given": {
+    "a": 100,
+    "b": 500
+   },
+   "out": 59900
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "delivery": 1500,
+   "already": 600,
+   "picked": [
+    "b"
+   ],
+   "given": {
+    "a": 100,
+    "b": 500
+   },
+   "out": 0
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "delivery": 1500,
+   "already": 600,
+   "picked": [
+    "a",
+    "b"
+   ],
+   "given": {
+    "a": 100,
+    "b": 500
+   },
+   "out": 61400
+  }
+ ],
+ "spread_back": [
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "picked": [
+    "a"
+   ],
+   "amount": 0,
+   "given": {},
+   "out": {}
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "picked": [
+    "a"
+   ],
+   "amount": 100,
+   "given": {},
+   "out": {
+    "a": 100
+   }
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "picked": [
+    "a"
+   ],
+   "amount": 62000,
+   "given": {},
+   "out": {
+    "a": 60000
+   }
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "picked": [
+    "b"
+   ],
+   "amount": 0,
+   "given": {},
+   "out": {}
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "picked": [
+    "b"
+   ],
+   "amount": 100,
+   "given": {},
+   "out": {
+    "b": 100
+   }
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "picked": [
+    "b"
+   ],
+   "amount": 62000,
+   "given": {},
+   "out": {
+    "b": 500
+   }
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "picked": [
+    "a",
+    "b"
+   ],
+   "amount": 0,
+   "given": {},
+   "out": {}
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "picked": [
+    "a",
+    "b"
+   ],
+   "amount": 100,
+   "given": {},
+   "out": {
+    "a": 100
+   }
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "picked": [
+    "a",
+    "b"
+   ],
+   "amount": 62000,
+   "given": {},
+   "out": {
+    "a": 60000,
+    "b": 500
+   }
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "picked": [
+    "a"
+   ],
+   "amount": 0,
+   "given": {
+    "a": 59990
+   },
+   "out": {
+    "a": 59990
+   }
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "picked": [
+    "a"
+   ],
+   "amount": 100,
+   "given": {
+    "a": 59990
+   },
+   "out": {
+    "a": 60000
+   }
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "picked": [
+    "a"
+   ],
+   "amount": 62000,
+   "given": {
+    "a": 59990
+   },
+   "out": {
+    "a": 60000
+   }
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "picked": [
+    "b"
+   ],
+   "amount": 0,
+   "given": {
+    "a": 59990
+   },
+   "out": {
+    "a": 59990
+   }
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "picked": [
+    "b"
+   ],
+   "amount": 100,
+   "given": {
+    "a": 59990
+   },
+   "out": {
+    "a": 59990,
+    "b": 100
+   }
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "picked": [
+    "b"
+   ],
+   "amount": 62000,
+   "given": {
+    "a": 59990
+   },
+   "out": {
+    "a": 59990,
+    "b": 500
+   }
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "picked": [
+    "a",
+    "b"
+   ],
+   "amount": 0,
+   "given": {
+    "a": 59990
+   },
+   "out": {
+    "a": 59990
+   }
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "picked": [
+    "a",
+    "b"
+   ],
+   "amount": 100,
+   "given": {
+    "a": 59990
+   },
+   "out": {
+    "a": 60000,
+    "b": 90
+   }
+  },
+  {
+   "lines": [
+    {
+     "listing": "a",
+     "price": 30000,
+     "qty_milli": 2000
+    },
+    {
+     "listing": "b",
+     "price": 333,
+     "qty_milli": 1500
+    }
+   ],
+   "picked": [
+    "a",
+    "b"
+   ],
+   "amount": 62000,
+   "given": {
+    "a": 59990
+   },
+   "out": {
+    "a": 60000,
+    "b": 500
+   }
+  }
+ ],
  "may_return": [
   {
    "rule": null,

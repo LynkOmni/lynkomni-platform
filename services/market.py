@@ -146,7 +146,7 @@ class Market:
         oid = uuid7()
         o = {"id": oid, "merchant": m, "buyer": buyer, "code": s.p.ids.assign("ORD", oid), "way": way, "pay": pay, "lines": q["lines"], "goods": q["goods"], "delivery": q["delivery"], "total": q["total"],
              "currency": q["currency"], "choice": q["choice"], "step": "waiting_payment" if pay == "online" else "placed", "at": t, "placed_at": None if pay == "online" else t, "paid": 0, "refund": "none",
-             "holds": [], "taken": False, "why": None, "hand": None, "tries": 0, "share": 0, "received_at": None, "back": 0, "returns": (s.shops.get(m) or {}).get("returns")}
+             "holds": [], "taken": False, "why": None, "hand": None, "tries": 0, "share": 0, "received_at": None, "back": 0, "given": {}, "returns": (s.shops.get(m) or {}).get("returns")}
         for n, l in enumerate(q["lines"]):
             x = s.listings[l["listing"]]
             if x["on_hand_milli"] is None: continue
@@ -308,10 +308,10 @@ class Market:
         s._signal(m, "MarketRefundAsked", {"state": "sent", "refund_id": o["refund_id"], "order_id": oid, "payment_id": pid, "amount": M.owed_back(o["paid"], o["step"]), "currency": o["currency"]}, _now(now))
         return pid
 
-    def _give(s, o, amount, why, t):
+    def _give(s, o, amount, why, t, picked):
         """Money owed back on an order the buyer received: through the provider when it was paid that way, by hand when it was cash."""
         if not amount: return None
-        o["back"] += amount; bid = uuid7(); by_hand = o["pay"] == "cash"
+        o["back"] += amount; o["given"] = M.spread_back(o["lines"], picked, amount, o["given"]); bid = uuid7(); by_hand = o["pay"] == "cash"
         everything = o["back"] == o["total"]
         if everything: o["share"] = 0                                            # LynkOmni keeps nothing of a delivery that was given back
         s.backs[bid] = {"order": o["id"], "amount": amount, "state": "due", "by_hand": by_hand}
@@ -358,11 +358,11 @@ class Market:
         p["outcome"] = outcome; o = s.orders[p["order"]]
         if outcome != "refund": return None
         if o["step"] != "received": s._end(o, "failed", "not_arrived", t); return None     # not handed over: everything paid is owed back
-        return s._give(o, amount, "problem", t)
+        return s._give(o, amount, "problem", t, p["picked"])
 
     def most_back(s, pid):
         p = s.problems[pid]; o = s.orders[p["order"]]
-        return M.most_back(o["lines"], o["delivery"], o["back"], p["picked"])
+        return M.most_back(o["lines"], o["delivery"], o["back"], p["picked"], o["given"])
 
     def _amount(s, pid, outcome, amount):
         if outcome not in M.PROBLEMS["outcomes"]: raise ValueError("unknown outcome")
@@ -421,7 +421,7 @@ class Market:
         s._signal(r["merchant"], "MarketReturnMoved", {"state": to, "return_id": rid, "order_id": r["order"], "to": to, **({"reason": reason} if reason else {})}, t)
         if to != "back": return None
         line = next(l for l in o["lines"] if l["listing"] == r["listing"]); s._stock(s.listings[r["listing"]], line["qty_milli"])
-        return s._give(o, min(M.line_value(line), o["total"] - o["back"]), "return", t)      # the item's price; the delivery was done
+        return s._give(o, min(M.line_value(line) - o["given"].get(r["listing"], 0), o["total"] - o["back"]), "return", t, {r["listing"]})      # the item's price, less what already went back for it; the delivery was done
 
     # ---- reviews, only from people who received the item
     def review(s, buyer, oid, listing, stars, text="", now=None):

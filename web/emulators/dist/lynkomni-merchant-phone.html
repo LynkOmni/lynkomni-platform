@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-PivRRtEds5b/NZMXN1OcF4+FYcdx0prsuURnIoWZQEs=' 'sha256-0q2HCkB/pZo5q3EEosZCqaLk6V70G/od3iDWzGZD3iE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-PivRRtEds5b/NZMXN1OcF4+FYcdx0prsuURnIoWZQEs=' 'sha256-y/915/XB0c6vVsKDVVW/iKaiJtRARlJfDG1s/r2JrvQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -72793,9 +72793,20 @@ function mkProblemKinds(step, since, now) {
         return [];
     return Object.entries(MARKET.problems.kinds).filter(([, k]) => k.steps.includes(step) && now >= since + (k.after_hours ?? 0) * MK_HOUR).map(([k]) => k);
 }
-function mkMostBack(lines, delivery, already, picked) {
+function mkMostBack(lines, delivery, already, picked, given = {}) {
     const all = lines.every((l) => picked.includes(l.listing)), sum = (x) => x.reduce((n, l) => n + mkLineValue(l), 0);
-    return Math.max(0, Math.min(sum(lines.filter((l) => picked.includes(l.listing))) + (all ? delivery : 0), sum(lines) + delivery - already));
+    return Math.max(0, Math.min(lines.filter((l) => picked.includes(l.listing)).reduce((n, l) => n + Math.max(0, mkLineValue(l) - (given[l.listing] ?? 0)), 0) + (all ? delivery : 0), sum(lines) + delivery - already));
+}
+function mkSpreadBack(lines, picked, amount, given = {}) {
+    const out = { ...given };
+    for (const l of lines) {
+        const n = picked.includes(l.listing) ? Math.min(amount, Math.max(0, mkLineValue(l) - (out[l.listing] ?? 0))) : 0;
+        if (n) {
+            out[l.listing] = (out[l.listing] ?? 0) + n;
+            amount -= n;
+        }
+    }
+    return out;
 }
 const mkOverdue = (askedAt, now) => now >= askedAt + MARKET.problems.answer_hours * MK_HOUR;
 const mkReturnRuleOk = (r) => !!r && mkWhole(r.days) && r.days > 0 && r.days <= MARKET.returns.most_days && MARKET.returns.who_pays.includes(r.who_pays);
@@ -72900,6 +72911,9 @@ function mkHelpSuggest(listings, read, currency, labels) {
     const ids = mkFind(listings, read.terms.join(" "), under, "best", labels).ids;
     if (ids.length)
         return { mode: "all", ids: ids.slice(0, HELP.suggest) };
+    const near = read.price_to ? mkFind(listings.filter((x) => x.currency === currency), read.terms.join(" "), f, "price_low", labels).ids.slice(0, 1) : [];
+    if (near.length)
+        return { mode: "over", ids: near }; // one thing that is all of it, only dearer, says more than parts of it
     const each = [];
     if (read.terms.length > 1)
         for (const w of read.terms) {
@@ -72907,10 +72921,7 @@ function mkHelpSuggest(listings, read, currency, labels) {
             if (id && !each.includes(id))
                 each.push(id);
         }
-    if (each.length)
-        return { mode: "each", ids: each };
-    const near = read.price_to ? mkFind(listings.filter((x) => x.currency === currency), read.terms.join(" "), f, "price_low", labels).ids.slice(0, 1) : [];
-    return { mode: near.length ? "over" : "none", ids: near };
+    return { mode: each.length ? "each" : "none", ids: each };
 }
 function mkHelpSay(question, text) {
     const asked = mkWords(question).filter((w) => mkChars(w) >= HELP.word_from || joined(w));

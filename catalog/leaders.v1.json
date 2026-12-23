@@ -4296,7 +4296,7 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
+   "johnny_tasks": ["MRK-01", "MRK-02", "MRK-03", "MRK-04", "MRK-05", "MRK-06", "MRK-07", "MRK-08", "MRK-09", "MRK-10", "MRK-11", "MRK-12", "MRK-13", "MRK-14", "MRK-15", "MRK-16", "MRK-17", "MRK-18", "MRK-19", "MRK-20"],
    "status": "building",
    "compared": "2026-12-22"
   },

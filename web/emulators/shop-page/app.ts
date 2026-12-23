@@ -20,7 +20,8 @@ import { MARKET } from "../../../ts/src/market.generated.js";
 import { mlFile, mlOf } from "../../../ts/src/marketlook.js";
 import { plLook } from "../../../ts/src/picturelook.js";
 import type { PlLook } from "../../../ts/src/picturelook.js";
-import { mkRegularMost } from "../../../ts/src/market.js";
+import { mkRegularMost, mkSpreadBack } from "../../../ts/src/market.js";
+import { MC_LINES } from "../../../ts/src/marketcare.js";
 import type { McRegular } from "../../../ts/src/marketcare.js";
 import type { MkListing, MkReturnRule } from "../../../ts/src/market.js";
 import { ScreenTrail, wireBrowserBar, wireSystemBack } from "../../../ts/src/history.js";
@@ -188,7 +189,7 @@ function act(a: string): void {
       const p = M.past.find((x) => M.place.at === "order" && x.order === M.place.order);
       if (p && asked === "gotback" && p.owed) p.owed.done = true;
       if (p?.problem?.step === "offered" && asked === "no") p.problem.step = "with_support";
-      if (p?.problem?.step === "offered" && asked === "yes") { const a = p.problem.offer?.amount ?? 0; p.problem.step = "settled"; p.back += a; if (a) { p.owed = { amount: a, done: false }; if (!p.cash) later(() => { if (p.owed && !S.fail) p.owed.done = true; }); } }
+      if (p?.problem?.step === "offered" && asked === "yes") { const a = p.problem.offer?.amount ?? 0; p.problem.step = "settled"; p.given = mkSpreadBack(MC_LINES(p), p.problem.picked ?? p.lines.map((l) => l.id), a, p.given); p.back += a; if (a) { p.owed = { amount: a, done: false }; if (!p.cash) later(() => { if (p.owed && !S.fail) p.owed.done = true; }); } }
     }
     if (asked === "cash" && mkReceive(M, world(), shopId()).repeat) repeats(true);
     else if (asked === "cash") { ordered(true); LOG.emit("OrderPlaced", { order_id: P.order, pay: "cash_on_receipt" }, "server"); } }

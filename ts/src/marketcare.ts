@@ -13,10 +13,10 @@ export interface McLine { id: string; name: string; category: string; price: num
 export interface McPic { id: string; src: string; state: "queued" | "confirmed" | "held"; print?: string; name?: string }
 /** What people see of a review: never who wrote it. */
 export interface McSaid { stars: number; text: string; answer: string | null; pics?: McPic[] }
-export interface McProblem { kind: string; step: "open" | "offered" | "with_support" | "settled"; offer: { outcome: string; amount: number } | null; outcome: string }
+export interface McProblem { picked?: string[]; kind: string; step: "open" | "offered" | "with_support" | "settled"; offer: { outcome: string; amount: number } | null; outcome: string }
 /** One order of the person: what was bought, where it stands, and what was said about it since. */
 export interface McOrder {
-  order: string; shop: string; when: string; lines: McLine[]; step: MkStep; since: number; delivery: number; back: number; cash: boolean; rule: MkReturnRule | null;
+  order: string; shop: string; when: string; lines: McLine[]; step: MkStep; since: number; delivery: number; back: number; given?: Record<string, number>; cash: boolean; rule: MkReturnRule | null;
   problem: McProblem | null; rets: Record<string, string>; revs: Record<string, number>; owed: { amount: number; done: boolean } | null;
   said?: Record<string, McSaid>;
 }
@@ -24,7 +24,7 @@ export interface McForm { kind: string; picked: string[]; want: string; text: st
 export interface McLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; money: (minor: number, currency: string) => string; num: (n: number, digits?: number) => string; btn: { primary: string; secondary: string }; online: boolean }
 export const mcForm = (): McForm => ({ kind: "", picked: [], want: "refund", text: "", stars: 0, tried: false, pics: [], why: null });
 
-const MC_LINES = (p: McOrder) => p.lines.map((l) => ({ listing: l.id, price: l.price, qty_milli: l.qty * 1000 }));
+export const MC_LINES = (p: McOrder) => p.lines.map((l) => ({ listing: l.id, price: l.price, qty_milli: l.qty * 1000 }));
 const mcPicked = (p: McOrder, f: McForm): string[] => (f.kind === "not_arrived" ? p.lines.map((l) => l.id) : f.picked);
 /** Why the form cannot go yet, or null. */
 export function mcMissing(what: "report" | "return" | "review", p: McOrder, f: McForm, now: number): string | null {
@@ -61,7 +61,7 @@ const mcRule = (p: McOrder, o: McLook): string => mcRuleText(p.rule, o);
 /** A shop's own return rule in words, shown before anyone pays and on the order. */
 export const mcRuleText = (r: MkReturnRule | null | undefined, o: Pick<McLook, "t" | "num">): string => (r ? `${o.t("mk_r_days", { n: o.num(r.days) })} ${o.t(r.who_pays === "shop" ? "mk_r_shop" : "mk_r_buyer")}` : o.t("mk_r_none"));
 export function mcReportHtml(p: McOrder, f: McForm, now: number, o: McLook, helper = ""): string {
-  const { t, esc } = o, cur = p.lines[0]?.currency ?? "", most = mkMostBack(MC_LINES(p), p.delivery, p.back, mcPicked(p, f));
+  const { t, esc } = o, cur = p.lines[0]?.currency ?? "", most = mkMostBack(MC_LINES(p), p.delivery, p.back, mcPicked(p, f), p.given);
   return `<h1>${esc(t("mk_report"))}</h1>${mcBad("report", p, f, o, now)}<section class="mk-box">${mcChoose("mcKind", t("mk_what"), mkProblemKinds(p.step, p.since, now).map((k) => ({ id: k, label: t(`mk_k_${k}`), on: f.kind === k, act: `kind:${k}` })), false, "most_used", o)}
     ${f.kind && f.kind !== "not_arrived" ? mcChoose("mcItem", t("mk_which"), p.lines.map((l) => ({ id: l.id, label: mcName(l, o), on: f.picked.includes(l.id), act: `pick:${l.id}` })), true, "time_size", o) : ""}
     ${mcChoose("mcWant", t("mk_want"), MARKET.problems.wants.map((k) => ({ id: k, label: t(k === "refund" ? "mk_want_money" : "mk_want_new"), ...(k === "refund" && most ? { note: t("mk_up_to", { amount: o.money(most, cur) }) } : {}), on: f.want === k, act: `want:${k}` })), false, "most_used", o)}
@@ -99,7 +99,7 @@ export function mcTap(f: McForm, what: string, v: string): boolean {
 }
 /** The form was accepted: the order shows what was asked. Everything after that is the cloud's. */
 export function mcSent(what: "report" | "return" | "review", p: McOrder, f: McForm): void {
-  if (what === "report") p.problem = { kind: f.kind, step: "open", offer: null, outcome: "" };
+  if (what === "report") p.problem = { picked: [...f.picked], kind: f.kind, step: "open", offer: null, outcome: "" };
   if (what === "return") for (const id of f.picked) p.rets[id] = "asked";
   if (what === "review") for (const id of f.picked) { p.revs[id] = f.stars; (p.said ??= {})[id] = { stars: f.stars, text: f.text.trim(), answer: null, pics: f.pics }; }
 }

@@ -193,9 +193,15 @@ export function mkProblemKinds(step: MkStep, since: number, now: number): string
   return Object.entries(MARKET.problems.kinds as Record<string, { steps: readonly string[]; after_hours?: number }>).filter(([, k]) => k.steps.includes(step) && now >= since + (k.after_hours ?? 0) * MK_HOUR).map(([k]) => k);
 }
 /** The most that may be given back for the chosen items: what they cost, with the delivery when every item is meant, never more than is left. */
-export function mkMostBack(lines: readonly MkLine[], delivery: number, already: number, picked: readonly string[]): number {
+export function mkMostBack(lines: readonly MkLine[], delivery: number, already: number, picked: readonly string[], given: Readonly<Record<string, number>> = {}): number {
   const all = lines.every((l) => picked.includes(l.listing)), sum = (x: readonly MkLine[]): number => x.reduce((n, l) => n + mkLineValue(l), 0);
-  return Math.max(0, Math.min(sum(lines.filter((l) => picked.includes(l.listing))) + (all ? delivery : 0), sum(lines) + delivery - already));
+  return Math.max(0, Math.min(lines.filter((l) => picked.includes(l.listing)).reduce((n, l) => n + Math.max(0, mkLineValue(l) - (given[l.listing] ?? 0)), 0) + (all ? delivery : 0), sum(lines) + delivery - already));
+}
+/** What has gone back for each item once `amount` more is given for `picked`, so no item is ever paid back twice. */
+export function mkSpreadBack(lines: readonly MkLine[], picked: readonly string[], amount: number, given: Readonly<Record<string, number>> = {}): Record<string, number> {
+  const out: Record<string, number> = { ...given };
+  for (const l of lines) { const n = picked.includes(l.listing) ? Math.min(amount, Math.max(0, mkLineValue(l) - (out[l.listing] ?? 0))) : 0; if (n) { out[l.listing] = (out[l.listing] ?? 0) + n; amount -= n; } }
+  return out;
 }
 export const mkOverdue = (askedAt: number, now: number): boolean => now >= askedAt + MARKET.problems.answer_hours * MK_HOUR;
 export const mkReturnRuleOk = (r: MkReturnRule | null | undefined): boolean => !!r && mkWhole(r.days) && r.days > 0 && r.days <= MARKET.returns.most_days && (MARKET.returns.who_pays as readonly string[]).includes(r.who_pays);
@@ -291,11 +297,11 @@ export function mkHelpSuggest(listings: readonly MkListing[], read: MkRead, curr
   if (!read.terms.length) return { mode: "none", ids: [] };
   const f: MkFilters = { in_stock: true, ...(read.way ? { way: read.way } : {}) }, under: MkFilters = { ...f, currency, ...(read.price_to ? { price_to: read.price_to } : {}) };
   const ids = mkFind(listings, read.terms.join(" "), under, "best", labels).ids; if (ids.length) return { mode: "all", ids: ids.slice(0, HELP.suggest) };
+  const near = read.price_to ? mkFind(listings.filter((x) => x.currency === currency), read.terms.join(" "), f, "price_low", labels).ids.slice(0, 1) : [];
+  if (near.length) return { mode: "over", ids: near };                     // one thing that is all of it, only dearer, says more than parts of it
   const each: string[] = [];
   if (read.terms.length > 1) for (const w of read.terms) { const id = mkFind(listings, w, under, "best", labels).ids[0]; if (id && !each.includes(id)) each.push(id); }
-  if (each.length) return { mode: "each", ids: each };
-  const near = read.price_to ? mkFind(listings.filter((x) => x.currency === currency), read.terms.join(" "), f, "price_low", labels).ids.slice(0, 1) : [];
-  return { mode: near.length ? "over" : "none", ids: near };
+  return { mode: each.length ? "each" : "none", ids: each };
 }
 /** The sentences of the shop's own text that hold a word of the question; none when the shop does not say. */
 export function mkHelpSay(question: string, text: string): string[] {

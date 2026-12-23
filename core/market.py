@@ -306,13 +306,23 @@ def problem_kinds(step, since, now):
     return [k for k, v in PROBLEMS["kinds"].items() if step in v["steps"] and now >= since + v.get("after_hours", 0) * 3600]
 
 
-def most_back(lines, delivery, back_already, picked):
+def most_back(lines, delivery, back_already, picked, given=None):
     """The most that may be given back for these lines: what they cost, with the delivery when every line is meant, less what was
-    given back before. `picked` is a set of listing ids."""
+    given back before. `picked` is a set of listing ids; `given` is what already went back for each item, so no item is paid back twice."""
     all_ = {l["listing"] for l in lines} <= set(picked)
-    goods = sum(line_value(l) for l in lines if all_ or l["listing"] in picked)
+    goods = sum(max(0, line_value(l) - (given or {}).get(l["listing"], 0)) for l in lines if all_ or l["listing"] in picked)
     total = sum(line_value(l) for l in lines) + delivery
     return max(0, min(goods + (delivery if all_ else 0), total - back_already))
+
+
+def spread_back(lines, picked, amount, given=None):
+    """What has gone back for each item once `amount` more is given for `picked`: each item in the order's own order up to what it cost;
+    anything beyond is the delivery's and is no item's."""
+    out = dict(given or {})
+    for l in lines:
+        n = min(amount, max(0, line_value(l) - out.get(l["listing"], 0))) if l["listing"] in picked else 0
+        if n: out[l["listing"]] = out.get(l["listing"], 0) + n; amount -= n
+    return out
 
 
 def overdue(asked_at, now):
@@ -478,14 +488,14 @@ def help_suggest(listings, read, currency, labels):
     ids = find(listings, " ".join(read["terms"]), under, "best", labels)["ids"]
     if ids:
         return {"mode": "all", "ids": ids[:HELPER["suggest"]]}
+    same = [x for x in listings if x["currency"] == currency]
+    near = find(same, " ".join(read["terms"]), f, "price_low", labels)["ids"][:1] if read["price_to"] else []
+    if near:                                                    # one thing that is all of it, only dearer, says more than parts of it
+        return {"mode": "over", "ids": near}
     each = []
     for w in read["terms"] if len(read["terms"]) > 1 else []:
         each += [i for i in find(listings, w, under, "best", labels)["ids"][:1] if i not in each]
-    if each:
-        return {"mode": "each", "ids": each}
-    same = [x for x in listings if x["currency"] == currency]
-    near = find(same, " ".join(read["terms"]), f, "price_low", labels)["ids"][:1] if read["price_to"] else []
-    return {"mode": "over" if near else "none", "ids": near}
+    return {"mode": "each" if each else "none", "ids": each}
 
 
 def help_say(question, text):

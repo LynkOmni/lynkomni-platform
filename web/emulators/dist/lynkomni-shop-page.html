@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-wyU8LFyO0xt7w7Mwf0ySiFGXYCGAdgFncwLWYG2Zldc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-kVPXOszW1wmPddzpp0xPvSyjiyKpdMqZlfG2RDOymBg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMarket Shop Page</title>
 <meta name="description" content="Interactive emulator of LynkMarket and a shop page on a person's own phone (shop.lynkomni.com): every category a shop offers, search and filters, one item, comparing up to four items with the price for their size, a basket for each shop, pickup or delivery with the full amount before paying, then the payment. A payment counts only when the provider confirms it. Sample data, sandbox partners, test money only.">
@@ -11555,9 +11555,20 @@ function mkProblemKinds(step, since, now) {
         return [];
     return Object.entries(MARKET.problems.kinds).filter(([, k]) => k.steps.includes(step) && now >= since + (k.after_hours ?? 0) * MK_HOUR).map(([k]) => k);
 }
-function mkMostBack(lines, delivery, already, picked) {
+function mkMostBack(lines, delivery, already, picked, given = {}) {
     const all = lines.every((l) => picked.includes(l.listing)), sum = (x) => x.reduce((n, l) => n + mkLineValue(l), 0);
-    return Math.max(0, Math.min(sum(lines.filter((l) => picked.includes(l.listing))) + (all ? delivery : 0), sum(lines) + delivery - already));
+    return Math.max(0, Math.min(lines.filter((l) => picked.includes(l.listing)).reduce((n, l) => n + Math.max(0, mkLineValue(l) - (given[l.listing] ?? 0)), 0) + (all ? delivery : 0), sum(lines) + delivery - already));
+}
+function mkSpreadBack(lines, picked, amount, given = {}) {
+    const out = { ...given };
+    for (const l of lines) {
+        const n = picked.includes(l.listing) ? Math.min(amount, Math.max(0, mkLineValue(l) - (out[l.listing] ?? 0))) : 0;
+        if (n) {
+            out[l.listing] = (out[l.listing] ?? 0) + n;
+            amount -= n;
+        }
+    }
+    return out;
 }
 const mkOverdue = (askedAt, now) => now >= askedAt + MARKET.problems.answer_hours * MK_HOUR;
 const mkReturnRuleOk = (r) => !!r && mkWhole(r.days) && r.days > 0 && r.days <= MARKET.returns.most_days && MARKET.returns.who_pays.includes(r.who_pays);
@@ -11662,6 +11673,9 @@ function mkHelpSuggest(listings, read, currency, labels) {
     const ids = mkFind(listings, read.terms.join(" "), under, "best", labels).ids;
     if (ids.length)
         return { mode: "all", ids: ids.slice(0, HELP.suggest) };
+    const near = read.price_to ? mkFind(listings.filter((x) => x.currency === currency), read.terms.join(" "), f, "price_low", labels).ids.slice(0, 1) : [];
+    if (near.length)
+        return { mode: "over", ids: near }; // one thing that is all of it, only dearer, says more than parts of it
     const each = [];
     if (read.terms.length > 1)
         for (const w of read.terms) {
@@ -11669,10 +11683,7 @@ function mkHelpSuggest(listings, read, currency, labels) {
             if (id && !each.includes(id))
                 each.push(id);
         }
-    if (each.length)
-        return { mode: "each", ids: each };
-    const near = read.price_to ? mkFind(listings.filter((x) => x.currency === currency), read.terms.join(" "), f, "price_low", labels).ids.slice(0, 1) : [];
-    return { mode: near.length ? "over" : "none", ids: near };
+    return { mode: each.length ? "each" : "none", ids: each };
 }
 function mkHelpSay(question, text) {
     const asked = mkWords(question).filter((w) => mkChars(w) >= HELP.word_from || joined(w));
@@ -11734,7 +11745,7 @@ function mcOrderHtml(p, shop, now, o) {
 const mcRule = (p, o) => mcRuleText(p.rule, o);
 const mcRuleText = (r, o) => (r ? `${o.t("mk_r_days", { n: o.num(r.days) })} ${o.t(r.who_pays === "shop" ? "mk_r_shop" : "mk_r_buyer")}` : o.t("mk_r_none"));
 function mcReportHtml(p, f, now, o, helper = "") {
-    const { t, esc } = o, cur = p.lines[0]?.currency ?? "", most = mkMostBack(MC_LINES(p), p.delivery, p.back, mcPicked(p, f));
+    const { t, esc } = o, cur = p.lines[0]?.currency ?? "", most = mkMostBack(MC_LINES(p), p.delivery, p.back, mcPicked(p, f), p.given);
     return `<h1>${esc(t("mk_report"))}</h1>${mcBad("report", p, f, o, now)}<section class="mk-box">${mcChoose("mcKind", t("mk_what"), mkProblemKinds(p.step, p.since, now).map((k) => ({ id: k, label: t(`mk_k_${k}`), on: f.kind === k, act: `kind:${k}` })), false, "most_used", o)}
     ${f.kind && f.kind !== "not_arrived" ? mcChoose("mcItem", t("mk_which"), p.lines.map((l) => ({ id: l.id, label: mcName(l, o), on: f.picked.includes(l.id), act: `pick:${l.id}` })), true, "time_size", o) : ""}
     ${mcChoose("mcWant", t("mk_want"), MARKET.problems.wants.map((k) => ({ id: k, label: t(k === "refund" ? "mk_want_money" : "mk_want_new"), ...(k === "refund" && most ? { note: t("mk_up_to", { amount: o.money(most, cur) }) } : {}), on: f.want === k, act: `want:${k}` })), false, "most_used", o)}
@@ -11780,7 +11791,7 @@ function mcTap(f, what, v) {
 }
 function mcSent(what, p, f) {
     if (what === "report")
-        p.problem = { kind: f.kind, step: "open", offer: null, outcome: "" };
+        p.problem = { picked: [...f.picked], kind: f.kind, step: "open", offer: null, outcome: "" };
     if (what === "return")
         for (const id of f.picked)
             p.rets[id] = "asked";
@@ -12753,6 +12764,7 @@ function mkInput(s, field, value, parse) {
 
 
 
+
 const SAMPLES = ["home", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "look", "look_code", "look_alike", "look_none", "look_bad", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"];
 const S = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
 const M = mkStart();
@@ -12988,6 +13000,7 @@ function act(a) {
                 if (p?.problem?.step === "offered" && asked === "yes") {
                     const a = p.problem.offer?.amount ?? 0;
                     p.problem.step = "settled";
+                    p.given = mkSpreadBack(MC_LINES(p), p.problem.picked ?? p.lines.map((l) => l.id), a, p.given);
                     p.back += a;
                     if (a) {
                         p.owed = { amount: a, done: false };
