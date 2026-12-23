@@ -456,3 +456,13 @@
 /* Light mode: no movement, no decoration, the device's own fonts (nothing to download) */
 [data-mode="lite"] { --font-body: system-ui, sans-serif; --font-heading: system-ui, sans-serif; } [data-mode="lite"] :is(.ws-glow, .fart) { display: none; } [data-mode="lite"] .ws-head { backdrop-filter: none; background: var(--bg-surface); }
 [data-mode="lite"] .ws-page :is(*, *::before, *::after) { animation: none !important; transition: none !important; } [data-mode="lite"] :is(.ws-reveal > .ws-wrap, .ws-rise .ws-dev) { opacity: 1 !important; transform: none !important; }
+
+/* The sample ad on the advertiser page: the shared slot with full-size buttons; words and answers beside it where there is room */
+.ws-adsee { margin-block: 32px; display: grid; gap: 0 32px; }
+.ws-adsee h2 { margin: 0 0 8px; }
+.ws-adsee > p { margin: 0 0 12px; }
+.ws-adsee .ad-slot { margin: 0; padding: 16px; align-self: start; }
+.ws-adsee .ad-text { font-size: 16px; }
+.ws-adsee .ad-label, .ws-adsee .ad-why { font-size: 14px; }
+.ws-adsee .ad-acts .linkbtn { min-height: 44px; font-size: 14px; }
+@container (min-width: 760px) { .ws-adsee { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; } .ws-adsee .ad-slot { grid-column: 2; grid-row: 1 / 4; } }

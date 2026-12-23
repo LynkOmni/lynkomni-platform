@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "6a35d981a3b138d877b6d26fcc22b1dbf3d8472f6115ae6d5499b1bc6c6b2c16",
+ "source_sha256": "7d02071895ec4b936882dd39e5f8dbbde82200fdd7067d10b647f70caa12e552",
  "texts": {
   "seo_desc_www-about": "A LynkOmni ajuda-o a gerir o seu negócio, o seu dinheiro e a sua vida, tudo numa só aplicação, com ou sem ligação. Criada pelo CruxOmni Group.",
   "seo_desc_www-about-facts": "Cada número desta página vem dos nossos próprios registos. Pode citar esta página.",
@@ -201,7 +201,9 @@
   "ws_ad_5": "Os anúncios abrem em cada país depois da sua verificação legal.",
   "ws_ad_lead": "Aqui os anúncios correspondem ao assunto do ecrã, nunca à pessoa que o vê.",
   "ws_ad_nav": "Anunciar",
+  "ws_ad_see": "Como é um anúncio",
   "ws_ad_title": "Anuncie no LynkOmni",
+  "ws_ad_try": "Experimente os dois botões. São os mesmos em cada anúncio.",
   "ws_ag_1": "O numerário é seu, e o seu saldo eletrónico fica na sua própria conta junto do parceiro.",
   "ws_ag_2": "O parceiro verifica a sua identidade, define os seus limites e paga a sua comissão.",
   "ws_ag_3": "O numerário muda de mãos apenas depois de o parceiro confirmar cada transação.",

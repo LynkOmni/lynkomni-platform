@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "6a35d981a3b138d877b6d26fcc22b1dbf3d8472f6115ae6d5499b1bc6c6b2c16",
+ "source_sha256": "7d02071895ec4b936882dd39e5f8dbbde82200fdd7067d10b647f70caa12e552",
  "texts": {
   "seo_desc_www-about": "LynkOmni hilft Ihnen, Ihr Geschäft, Ihr Geld und Ihr Leben zu führen, alles in einer App, online oder offline. Von CruxOmni Group.",
   "seo_desc_www-about-facts": "Jede Zahl auf dieser Seite stammt aus unseren eigenen Aufzeichnungen. Sie dürfen diese Seite zitieren.",
@@ -201,7 +201,9 @@
   "ws_ad_5": "Anzeigen starten in jedem Land nach dessen rechtlicher Prüfung.",
   "ws_ad_lead": "Anzeigen passen hier zum Thema des Bildschirms, niemals zur Person davor.",
   "ws_ad_nav": "Werben",
+  "ws_ad_see": "So sieht eine Anzeige aus",
   "ws_ad_title": "Werben Sie auf LynkOmni",
+  "ws_ad_try": "Probieren Sie beide Tasten aus. Sie sind bei jeder Anzeige gleich.",
   "ws_ag_1": "Das Bargeld gehört Ihnen, und Ihr elektronisches Guthaben liegt auf Ihrem eigenen Konto beim Partner.",
   "ws_ag_2": "Der Partner prüft Ihre Identität, legt Ihre Limits fest und zahlt Ihre Provision.",
   "ws_ag_3": "Bargeld wechselt erst den Besitzer, nachdem der Partner jede Transaktion bestätigt hat.",

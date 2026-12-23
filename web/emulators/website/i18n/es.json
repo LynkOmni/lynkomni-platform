@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "6a35d981a3b138d877b6d26fcc22b1dbf3d8472f6115ae6d5499b1bc6c6b2c16",
+ "source_sha256": "7d02071895ec4b936882dd39e5f8dbbde82200fdd7067d10b647f70caa12e552",
  "texts": {
   "seo_desc_www-about": "LynkOmni te ayuda a llevar tu negocio, tu dinero y tu vida desde una sola aplicación, con o sin conexión. Creado por CruxOmni Group.",
   "seo_desc_www-about-facts": "Cada cifra de esta página viene de nuestros propios registros. Puedes citar esta página.",
@@ -201,7 +201,9 @@
   "ws_ad_5": "Los anuncios se abren en cada país después de su revisión legal.",
   "ws_ad_lead": "Aquí los anuncios se ajustan al tema de la pantalla, nunca a la persona que la mira.",
   "ws_ad_nav": "Anunciarse",
+  "ws_ad_see": "Cómo se ve un anuncio",
   "ws_ad_title": "Anúnciate en LynkOmni",
+  "ws_ad_try": "Prueba los dos botones. Son los mismos en cada anuncio.",
   "ws_ag_1": "El efectivo es tuyo, y tu saldo electrónico está en tu propia cuenta con el socio.",
   "ws_ag_2": "El socio comprueba tu identidad, fija tus límites y paga tu comisión.",
   "ws_ag_3": "El efectivo cambia de manos solo después de que el socio confirme cada operación.",

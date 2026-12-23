@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "6a35d981a3b138d877b6d26fcc22b1dbf3d8472f6115ae6d5499b1bc6c6b2c16",
+ "source_sha256": "7d02071895ec4b936882dd39e5f8dbbde82200fdd7067d10b647f70caa12e552",
  "texts": {
   "seo_desc_www-about": "LynkOmni, işinizi, paranızı ve hayatınızı tek bir uygulamadan, çevrimiçi ya da çevrimdışı yönetmenize yardım eder. CruxOmni Group tarafından geliştirilir.",
   "seo_desc_www-about-facts": "Bu sayfadaki her rakam kendi kayıtlarımızdan gelir. Bu sayfayı alıntılayabilirsiniz.",
@@ -201,7 +201,9 @@
   "ws_ad_5": "Reklamlar her ülkede oradaki hukuki kontrolden sonra açılır.",
   "ws_ad_lead": "Buradaki reklamlar ekranın konusuyla eşleşir, asla ona bakan kişiyle değil.",
   "ws_ad_nav": "Reklam verin",
+  "ws_ad_see": "Bir reklam nasıl görünür",
   "ws_ad_title": "LynkOmni'de reklam verin",
+  "ws_ad_try": "İki düğmeyi deneyin. Her reklamda aynıdırlar.",
   "ws_ag_1": "Nakit sizindir, elektronik bakiyeniz de iş ortağındaki kendi hesabınızda durur.",
   "ws_ag_2": "İş ortağı kimliğinizi kontrol eder, limitlerinizi belirler ve komisyonunuzu öder.",
   "ws_ag_3": "Nakit, ancak iş ortağı her işlemi onayladıktan sonra el değiştirir.",

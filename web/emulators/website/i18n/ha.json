@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "6a35d981a3b138d877b6d26fcc22b1dbf3d8472f6115ae6d5499b1bc6c6b2c16",
+ "source_sha256": "7d02071895ec4b936882dd39e5f8dbbde82200fdd7067d10b647f70caa12e552",
  "texts": {
   "seo_desc_www-about": "LynkOmni yana taimaka maka gudanar da kasuwancinka, kuɗinka da rayuwarka, duka daga manhaja ɗaya, a intanet ko babu. CruxOmni Group ne ke ƙera shi.",
   "seo_desc_www-about-facts": "Kowace lamba a wannan shafi ta fito ne daga bayananmu. Za ku iya kawo maganar wannan shafi.",
@@ -201,7 +201,9 @@
   "ws_ad_5": "Talla tana buɗewa a kowace ƙasa bayan binciken shari'arta.",
   "ws_ad_lead": "A nan talla tana dacewa da batun allo, ba da mutumin da ke kallo ba.",
   "ws_ad_nav": "Talla",
+  "ws_ad_see": "Yadda talla take",
   "ws_ad_title": "Yi talla a kan LynkOmni",
+  "ws_ad_try": "Gwada maɓallan biyu. Iri ɗaya ne a kowace talla.",
   "ws_ag_1": "Tsabar kuɗin naku ne, kuma ma'aunin ku na lantarki yana cikin asusunku na kanku a wurin abokin hulɗa.",
   "ws_ag_2": "Abokin hulɗa yana tabbatar da ko wane ne ku, yana saita iyakokinku kuma yana biyan kwamishan ɗinku.",
   "ws_ag_3": "Tsabar kuɗi tana canza hannu ne kawai bayan abokin hulɗa ya tabbatar da kowace ma'amala.",

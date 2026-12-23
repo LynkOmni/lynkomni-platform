@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "6a35d981a3b138d877b6d26fcc22b1dbf3d8472f6115ae6d5499b1bc6c6b2c16",
+ "source_sha256": "7d02071895ec4b936882dd39e5f8dbbde82200fdd7067d10b647f70caa12e552",
  "texts": {
   "seo_desc_www-about": "I-LynkOmni ikusiza ukuphatha ibhizinisi lakho, imali yakho nempilo yakho, konke ku-app eyodwa, uxhunyiwe noma ungaxhunyiwe. Yenziwe yi-CruxOmni Group.",
   "seo_desc_www-about-facts": "Sonke isibalo kuleli khasi sivela emarekhodini ethu. Ungalicaphuna leli khasi.",
@@ -201,7 +201,9 @@
   "ws_ad_5": "Izikhangiso zivulwa ezweni ngalinye ngemva kokuhlolwa kwalo kwezomthetho.",
   "ws_ad_lead": "Lapha izikhangiso zihambisana nesihloko sesikrini, azilokothi zihambisane nomuntu osibukayo.",
   "ws_ad_nav": "Khangisa",
+  "ws_ad_see": "Ukuthi isikhangiso sibukeka kanjani",
   "ws_ad_title": "Khangisa ku-LynkOmni",
+  "ws_ad_try": "Zama izinkinobho ezimbili. Ziyefana kuso sonke isikhangiso.",
   "ws_ag_1": "Ukheshi ngowakho, futhi ibhalansi yakho ye-elekthronikhi ihlala ku-akhawunti yakho kuzakwethu.",
   "ws_ag_2": "Uzakwethu uhlola ubuwena, abeke imikhawulo yakho futhi akhokhe ikhomishini yakho.",
   "ws_ag_3": "Ukheshi udlula ezandleni kuphela ngemva kokuthi uzakwethu eqinisekise umsebenzi ngamunye.",

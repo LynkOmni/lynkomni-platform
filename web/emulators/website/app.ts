@@ -62,6 +62,7 @@ const WAIT = new PageWait();
 /** The website sends nothing on its own: the log stays empty (Notify me keeps its consent and contact in the account, services/waitlist.py). */
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, () => "", t("no_events")); });
 const NEWS = { text: "" };
+const AD = { why: false, reported: false };
 const redraw = (): void => { const at = $("#screen").scrollTop; draw(); $("#screen").scrollTop = at; };
 const light = () => lightMode(SET.facts, SET.choice);
 const keepSite = (): void => { keepValue(KEPT, JSON.stringify({ lang: S.lang, country: S.country, light: SET.choice })); };
@@ -73,7 +74,7 @@ async function speak(code: string): Promise<boolean> {
 }
 const look = (): SiteLook => ({ t, set: { open: SET.open, langs: SET.open ? W.options("", "").replace(/<option value="xx(-rtl)?">[^<]*<\/option>/g, "") : "", countries: SET.open ? C.options(t("sample_country")) : "", choice: SET.choice, state: light(), install: APP.canInstall, installed: APP.installed, ready: APP.ready, missing: SET.missing }, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
   logo: brandMark(DATA.brand.places, "web-header", S.dark, "ws-brand", 120), emblem: markFor(DATA.brand.places, "web-showcase", S.dark, 96).svg,
-  demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, need: S.need, ask: S.ask, track: S.track, dev: S.dev, vote: PRACTICE.view, tool: TOOL, tpl: TPLS, currency: C.pack().currency, countryName: C.pack().name, compare: S.compare, yearly: S.yearly, yearlyMonths: DATA.site.yearlyMonths, cleared: S.cleared });
+  demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, need: S.need, ask: S.ask, ad: AD, track: S.track, dev: S.dev, vote: PRACTICE.view, tool: TOOL, tpl: TPLS, currency: C.pack().currency, countryName: C.pack().name, compare: S.compare, yearly: S.yearly, yearlyMonths: DATA.site.yearlyMonths, cleared: S.cleared });
 /** LynkBlog (catalog/blog.v1.json): the blog with its two sample posts, published through the engine from the English words, and the
  *  reader's own choices on its pages. */
 const EN = (k: string): string => W.english(k);
@@ -177,6 +178,7 @@ function act(a: string): void {
   if (k === "bl") { if (blogAct(blogPage(), S.path, a)) { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
   if (k === "fk") { IH.act(a, Date.now()); if ((v === "suggest" || v === "rate") && x) FB.service = x; if (S.path !== "/feedback" && IH.mode) { go("/feedback"); return; } const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; return; }
   if (k === "support") { IH.close(); go("/support"); return; }
+  if (k === "ad") { if (v === "why") AD.why = !AD.why; else if (v === "report") AD.reported = true; redraw(); return; }   // the sample ad on /ads: nothing is counted or sent
   if (k !== "site") return;
   if (v === "menu") { if (SET.open) { SET.open = false; TRAIL.closedPopup(); } S.menu = !S.menu; if (S.menu) TRAIL.openPopup("menu"); else TRAIL.closedPopup(); }
   else if (v === "try") S.trying = true;

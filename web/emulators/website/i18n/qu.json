@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "6a35d981a3b138d877b6d26fcc22b1dbf3d8472f6115ae6d5499b1bc6c6b2c16",
+ "source_sha256": "7d02071895ec4b936882dd39e5f8dbbde82200fdd7067d10b647f70caa12e552",
  "texts": {
   "seo_desc_www-about": "LynkOmniqa yanapasunki qhatuyniykita, qullqiykita, kawsayniykitapas kamachinaykipaq, llapanta huk aplicaciónllamanta, internetwan mana kaptinpas. CruxOmni Groupmi ruwan.",
   "seo_desc_www-about-facts": "Kay p'anqapi llapan yupayqa kikiykup qillqasqaykumantam hamun. Kay p'anqata willakuyta atinki.",
@@ -201,7 +201,9 @@
   "ws_ad_5": "Anunciokunaqa sapa suyupi kichakun, chaypa kamachiy qhawapayninpa qhipanta.",
   "ws_ad_lead": "Kaypiqa anunciokuna pantallapa temanwanmi tupan, manam haykapipas qhawaq runawanchu.",
   "ws_ad_nav": "Willakuy churay",
+  "ws_ad_see": "Imaynatam huk willachikuy rikch'akun",
   "ws_ad_title": "LynkOmni nisqapi willakuyta churay",
+  "ws_ad_try": "Iskay botonkunata llamiykuy. Sapa willachikuypi kikillanmi.",
   "ws_ag_1": "Makipi qullqiqa qampam, electrónico saldoykitaq kikiykipa cuentaykipi kachkan masipi.",
   "ws_ag_2": "Masim riqsichikuyniykita qhawapan, tupuykikunata churan, comisionniykitataq pagan.",
   "ws_ag_3": "Makipi qullqiqa makimanta makiman pasan, masi sapa ruraytaña chiqanchaptillan.",

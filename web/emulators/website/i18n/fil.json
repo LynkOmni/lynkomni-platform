@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "6a35d981a3b138d877b6d26fcc22b1dbf3d8472f6115ae6d5499b1bc6c6b2c16",
+ "source_sha256": "7d02071895ec4b936882dd39e5f8dbbde82200fdd7067d10b647f70caa12e552",
  "texts": {
   "seo_desc_www-about": "Tinutulungan ka ng LynkOmni na patakbuhin ang iyong negosyo, pera at buhay, lahat sa iisang app, online man o offline. Gawa ng CruxOmni Group.",
   "seo_desc_www-about-facts": "Galing sa sarili naming mga tala ang bawat bilang sa pahinang ito. Maaari mong sipiin ang pahinang ito.",
@@ -201,7 +201,9 @@
   "ws_ad_5": "Nagbubukas ang mga ad sa bawat bansa pagkatapos ng legal na pagsusuri roon.",
   "ws_ad_lead": "Dito, tumutugma ang mga ad sa paksa ng screen, hindi kailanman sa taong tumitingin.",
   "ws_ad_nav": "Mag-advertise",
+  "ws_ad_see": "Ano ang hitsura ng isang ad",
   "ws_ad_title": "Mag-advertise sa LynkOmni",
+  "ws_ad_try": "Subukan ang dalawang button. Pareho ang mga ito sa bawat ad.",
   "ws_ag_1": "Sa iyo ang cash, at ang iyong elektronikong balanse ay nasa sarili mong account sa partner.",
   "ws_ag_2": "Sinusuri ng partner ang iyong pagkakakilanlan, itinatakda ang iyong mga limit at binabayaran ang iyong komisyon.",
   "ws_ag_3": "Naipapasa lang ang cash matapos kumpirmahin ng partner ang bawat transaksyon.",

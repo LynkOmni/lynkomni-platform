@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "6a35d981a3b138d877b6d26fcc22b1dbf3d8472f6115ae6d5499b1bc6c6b2c16",
+ "source_sha256": "7d02071895ec4b936882dd39e5f8dbbde82200fdd7067d10b647f70caa12e552",
  "texts": {
   "seo_desc_www-about": "LynkOmni hjelper deg å drive bedriften din, styre pengene dine og livet ditt, alt i én app, på nett eller uten nett. Fra CruxOmni Group.",
   "seo_desc_www-about-facts": "Hvert tall på denne siden kommer fra våre egne registre. Du kan gjerne sitere siden.",
@@ -201,7 +201,9 @@
   "ws_ad_5": "Annonser åpner i hvert land etter den juridiske kontrollen der.",
   "ws_ad_lead": "Her passer annonser til skjermens tema, aldri til personen som ser på.",
   "ws_ad_nav": "Annonser",
+  "ws_ad_see": "Slik ser en annonse ut",
   "ws_ad_title": "Annonser på LynkOmni",
+  "ws_ad_try": "Prøv de to knappene. De er like på hver annonse.",
   "ws_ag_1": "Kontantene er dine, og den elektroniske saldoen din står på din egen konto hos partneren.",
   "ws_ag_2": "Partneren kontrollerer identiteten din, setter grensene dine og betaler provisjonen din.",
   "ws_ag_3": "Kontanter skifter eier først etter at partneren har bekreftet hver transaksjon.",

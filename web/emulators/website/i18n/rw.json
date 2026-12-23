@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "6a35d981a3b138d877b6d26fcc22b1dbf3d8472f6115ae6d5499b1bc6c6b2c16",
+ "source_sha256": "7d02071895ec4b936882dd39e5f8dbbde82200fdd7067d10b647f70caa12e552",
  "texts": {
   "seo_desc_www-about": "LynkOmni igufasha gucunga ubucuruzi bwawe, amafaranga yawe n’ubuzima bwawe, byose muri porogaramu imwe, ufite murandasi cyangwa utayifite. Ikorwa na CruxOmni Group.",
   "seo_desc_www-about-facts": "Umubare wose uri kuri uru rupapuro uva mu nyandiko zacu bwite. Ushobora gusubiramo ibiri kuri uru rupapuro.",
@@ -201,7 +201,9 @@
   "ws_ad_5": "Amatangazo afungurwa muri buri gihugu nyuma y'igenzura ryacyo ry'amategeko.",
   "ws_ad_lead": "Hano amatangazo ahuzwa n'ingingo ya ekara, ntahuzwa na rimwe n'umuntu uyireba.",
   "ws_ad_nav": "Kwamamaza",
+  "ws_ad_see": "Uko itangazo rigaragara",
   "ws_ad_title": "Amamaza kuri LynkOmni",
+  "ws_ad_try": "Gerageza buto ebyiri. Ni zimwe kuri buri tangazo.",
   "ws_ag_1": "Amafaranga afatika ni ayawe, kandi amafaranga yawe y'ikoranabuhanga aba kuri konti yawe bwite ku mufatanyabikorwa.",
   "ws_ag_2": "Umufatanyabikorwa agenzura umwirondoro wawe, agashyiraho imbibi zawe kandi akakwishyura komisiyo yawe.",
   "ws_ag_3": "Amafaranga afatika ahererekanywa gusa nyuma y'uko umufatanyabikorwa yemeje buri gikorwa.",

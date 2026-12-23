@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "6a35d981a3b138d877b6d26fcc22b1dbf3d8472f6115ae6d5499b1bc6c6b2c16",
+ "source_sha256": "7d02071895ec4b936882dd39e5f8dbbde82200fdd7067d10b647f70caa12e552",
  "texts": {
   "seo_desc_www-about": "LynkOmni ti aiuta a gestire la tua attività, il tuo denaro e la tua vita, tutto da un’unica app, online o offline. Creato da CruxOmni Group.",
   "seo_desc_www-about-facts": "Ogni cifra di questa pagina viene dai nostri registri. Puoi citare questa pagina.",
@@ -201,7 +201,9 @@
   "ws_ad_5": "Gli annunci partono in ogni paese dopo la sua verifica legale.",
   "ws_ad_lead": "Qui gli annunci corrispondono all'argomento della schermata, mai alla persona che la guarda.",
   "ws_ad_nav": "Pubblicità",
+  "ws_ad_see": "Come appare un annuncio",
   "ws_ad_title": "Fai pubblicità su LynkOmni",
+  "ws_ad_try": "Prova i due pulsanti. Sono gli stessi su ogni annuncio.",
   "ws_ag_1": "Il contante è tuo, e il tuo saldo elettronico resta sul tuo conto presso il partner.",
   "ws_ag_2": "Il partner verifica la tua identità, fissa i tuoi limiti e paga la tua commissione.",
   "ws_ag_3": "Il contante passa di mano solo dopo che il partner conferma ogni operazione.",

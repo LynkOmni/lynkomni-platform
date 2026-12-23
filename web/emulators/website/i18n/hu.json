@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "6a35d981a3b138d877b6d26fcc22b1dbf3d8472f6115ae6d5499b1bc6c6b2c16",
+ "source_sha256": "7d02071895ec4b936882dd39e5f8dbbde82200fdd7067d10b647f70caa12e552",
  "texts": {
   "seo_desc_www-about": "A LynkOmni segít vállalkozása, pénze és élete intézésében, mindezt egyetlen alkalmazásban, online vagy offline. A CruxOmni Group terméke.",
   "seo_desc_www-about-facts": "Az oldal minden számadata a saját nyilvántartásainkból származik. Az oldal szabadon idézhető.",
@@ -201,7 +201,9 @@
   "ws_ad_5": "A hirdetések minden országban az ottani jogi ellenőrzés után indulnak.",
   "ws_ad_lead": "Itt a hirdetések a képernyő témájához illenek, soha nem ahhoz, aki nézi.",
   "ws_ad_nav": "Hirdetés",
+  "ws_ad_see": "Így néz ki egy hirdetés",
   "ws_ad_title": "Hirdessen a LynkOmni rendszerben",
+  "ws_ad_try": "Próbálja ki a két gombot. Minden hirdetésen ugyanazok.",
   "ws_ag_1": "A készpénz az Öné, az elektronikus egyenlege pedig a saját számláján van a partnernél.",
   "ws_ag_2": "A partner ellenőrzi az Ön személyazonosságát, megszabja a limitjeit és kifizeti a jutalékát.",
   "ws_ag_3": "A készpénz csak azután cserél gazdát, hogy a partner minden tranzakciót megerősített.",

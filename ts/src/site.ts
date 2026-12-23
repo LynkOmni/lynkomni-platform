@@ -11,6 +11,7 @@
  * a tablet and a computer (labelled Sample); every product page plays a short walkthrough and then lets the visitor try it; movement
  * is rich but calm and stops under reduced motion and in Lite mode (ts/src/sitemotion.ts). Pages are plain strings (no DOM).
  */
+import { slotHtml, whyHtml } from "./ads.js";
 import { featureKeys, featureLabel, featureRowHtml, firstTier, planCompareHtml, resolveTiers, valueHtml, whatYouGetHtml, type TierFeatures } from "./plans.js";
 import { esc } from "./shell.js";
 import { planFinder, type PfData } from "./planfinder.js";
@@ -85,6 +86,8 @@ export interface SiteLook { set?: SiteSettings; tpl?: TemplateDesk; currency?: s
   need?: string[];
   /** The product question box: what is typed and what was last asked (kept on the page only, never stored or sent). */
   ask?: { q: string; asked: string };
+  /** The sample ad on the advertiser page: whether its answer is open and whether it was reported (kept on the page only). */
+  ad?: { why: boolean; reported: boolean };
   /** The Track box: what is typed and what was last looked for (kept on the page only). */
   track?: { q: string; asked: string };
   /** Will It Work?: what the visitor says the device has. It starts from what this browser reports and stays on the page. */
@@ -843,6 +846,13 @@ const BIZ: BizPage[] = [
   { path: "/suppliers", nav: (L) => L.t("ws_su_nav"), pre: "ws_su", points: 3 },
   { path: "/ads", nav: (L) => L.t("ws_ad_nav"), pre: "ws_ad", points: 5, more: ["/ads/policy"] },
 ];
+/** What an ad looks like (blueprint 79.10): the one shared ad slot itself, with a sample in it, so an advertiser sees the label and
+ *  tries both buttons. Nothing is counted and nothing is sent. */
+function adSampleHtml(L: SiteLook): string {
+  const t = L.t, look = { t, esc, icon: L.icon };
+  return `<section class="ws-adsee" aria-labelledby="ws-adsee"><h2 id="ws-adsee">${esc(t("ws_ad_see"))}</h2><p>${esc(t("ws_ad_try"))}</p>${slotHtml("discover_listing", { id: "sample", text: t("ad_sample_text"), sample: true }, look)}`
+    + `<div aria-live="polite">${L.ad?.why ? whyHtml(look) : ""}${L.ad?.reported ? `<p class="ad-why" role="status">${esc(t("ad_reported"))}</p>` : ""}</div></section>`;
+}
 export function bizHtml(d: SiteData, L: SiteLook, path: string): string {
   const t = L.t, b = BIZ.find((x) => x.path === path)!;
   const of = (p: string): BizPage | undefined => BIZ.find((x) => x.path === p);
@@ -854,7 +864,7 @@ export function bizHtml(d: SiteData, L: SiteLook, path: string): string {
   const addr = contactOf(d, b.write ?? b.path);
   const write = b.write ? `<article class="ws-panel ws-contact ws-bzwrite"><h2>${link(b.write, esc(of(b.write)!.nav(L)))}</h2><p>${esc(t("ws_bz_person"))}</p></article>` : `<article class="ws-panel ws-contact ws-bzwrite"><h2>${esc(t("ws_co_write"))}</h2><p class="ws-addr" translate="no">${esc(addr)}</p><p>${esc(t("ws_bz_person"))}</p></article>`;
   return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, trail)}${eyebrow(L.emblem, b.nav(L))}<h1 class="ws-display">${esc(t(`${b.pre}_title`))}</h1><p class="ws-lead">${esc(t(`${b.pre}_lead`))}</p></div></div></section>`
-    + reveal(`<div class="ws-dlcards ws-trlist ws-bzlist">${points}</div>${b.soon ? `<p class="ws-soon">${esc(t("ws_coming"))}</p>` : ""}${write}${more}`);
+    + reveal(`<div class="ws-dlcards ws-trlist ws-bzlist">${points}</div>${b.soon ? `<p class="ws-soon">${esc(t("ws_coming"))}</p>` : ""}${path === "/ads" ? adSampleHtml(L) : ""}${write}${more}`);
 }
 /** The trust pages: the hub (the locked trust words and the ways in), how an account is protected (only protections that exist,
  *  and never a claim that anything is perfectly secure) and how to report a security weakness (address and reply time from

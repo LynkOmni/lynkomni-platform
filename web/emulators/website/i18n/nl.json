@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "6a35d981a3b138d877b6d26fcc22b1dbf3d8472f6115ae6d5499b1bc6c6b2c16",
+ "source_sha256": "7d02071895ec4b936882dd39e5f8dbbde82200fdd7067d10b647f70caa12e552",
  "texts": {
   "seo_desc_www-about": "LynkOmni helpt u uw bedrijf, uw geld en uw leven te regelen, allemaal vanuit één app, online of offline. Gemaakt door CruxOmni Group.",
   "seo_desc_www-about-facts": "Elk cijfer op deze pagina komt uit onze eigen gegevens. Je mag deze pagina citeren.",
@@ -201,7 +201,9 @@
   "ws_ad_5": "Advertenties gaan in elk land open na de juridische controle daar.",
   "ws_ad_lead": "Advertenties passen hier bij het onderwerp van het scherm, nooit bij de persoon die kijkt.",
   "ws_ad_nav": "Adverteren",
+  "ws_ad_see": "Zo ziet een advertentie eruit",
   "ws_ad_title": "Adverteer op LynkOmni",
+  "ws_ad_try": "Probeer de twee knoppen. Ze zijn bij elke advertentie hetzelfde.",
   "ws_ag_1": "Het contante geld is van u, en uw elektronische saldo staat op uw eigen rekening bij de partner.",
   "ws_ag_2": "De partner controleert uw identiteit, stelt uw limieten vast en betaalt uw commissie.",
   "ws_ag_3": "Contant geld wisselt pas van eigenaar nadat de partner elke transactie heeft bevestigd.",

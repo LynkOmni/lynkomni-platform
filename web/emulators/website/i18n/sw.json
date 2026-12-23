@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "6a35d981a3b138d877b6d26fcc22b1dbf3d8472f6115ae6d5499b1bc6c6b2c16",
+ "source_sha256": "7d02071895ec4b936882dd39e5f8dbbde82200fdd7067d10b647f70caa12e552",
  "texts": {
   "seo_desc_www-about": "LynkOmni inakusaidia kuendesha biashara yako, pesa zako na maisha yako, yote kutoka programu moja, mtandaoni au nje ya mtandao. Imetengenezwa na CruxOmni Group.",
   "seo_desc_www-about-facts": "Kila takwimu kwenye ukurasa huu inatoka katika kumbukumbu zetu wenyewe. Unaweza kunukuu ukurasa huu.",
@@ -201,7 +201,9 @@
   "ws_ad_5": "Matangazo hufunguliwa katika kila nchi baada ya ukaguzi wake wa kisheria.",
   "ws_ad_lead": "Hapa matangazo hulingana na mada ya skrini, kamwe si na mtu anayeitazama.",
   "ws_ad_nav": "Tangaza",
+  "ws_ad_see": "Tangazo linavyoonekana",
   "ws_ad_title": "Tangaza kwenye LynkOmni",
+  "ws_ad_try": "Jaribu vitufe viwili. Ni sawa kwenye kila tangazo.",
   "ws_ag_1": "Pesa taslimu ni zako, na salio lako la kielektroniki liko kwenye akaunti yako mwenyewe kwa mshirika.",
   "ws_ag_2": "Mshirika hukagua utambulisho wako, huweka viwango vyako na hulipa kamisheni yako.",
   "ws_ag_3": "Pesa taslimu hubadilishana mikono tu baada ya mshirika kuthibitisha kila muamala.",

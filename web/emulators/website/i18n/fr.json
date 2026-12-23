@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "6a35d981a3b138d877b6d26fcc22b1dbf3d8472f6115ae6d5499b1bc6c6b2c16",
+ "source_sha256": "7d02071895ec4b936882dd39e5f8dbbde82200fdd7067d10b647f70caa12e552",
  "texts": {
   "seo_desc_www-about": "LynkOmni vous aide à gérer votre entreprise, votre argent et votre vie, depuis une seule application, en ligne ou hors ligne. Créé par CruxOmni Group.",
   "seo_desc_www-about-facts": "Chaque chiffre de cette page vient de nos propres registres. Vous pouvez citer cette page.",
@@ -201,7 +201,9 @@
   "ws_ad_5": "Les publicités ouvrent dans chaque pays après sa vérification juridique.",
   "ws_ad_lead": "Ici, les publicités correspondent au sujet de l'écran, jamais à la personne qui le regarde.",
   "ws_ad_nav": "Faire de la publicité",
+  "ws_ad_see": "À quoi ressemble une publicité",
   "ws_ad_title": "Faites de la publicité sur LynkOmni",
+  "ws_ad_try": "Essayez les deux boutons. Ils sont les mêmes sur chaque publicité.",
   "ws_ag_1": "Les espèces sont à vous, et votre fonds électronique reste sur votre propre compte chez le partenaire.",
   "ws_ag_2": "Le partenaire vérifie votre identité, fixe vos limites et verse votre commission.",
   "ws_ag_3": "Les espèces changent de main seulement après la confirmation de chaque opération par le partenaire.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "6a35d981a3b138d877b6d26fcc22b1dbf3d8472f6115ae6d5499b1bc6c6b2c16",
+ "source_sha256": "7d02071895ec4b936882dd39e5f8dbbde82200fdd7067d10b647f70caa12e552",
  "texts": {
   "seo_desc_www-about": "LynkOmni vam pomaže voditi posao, novac i život, sve iz jedne aplikacije, na mreži ili izvan nje. Izrađuje ga CruxOmni Group.",
   "seo_desc_www-about-facts": "Svaka brojka na ovoj stranici dolazi iz naših vlastitih evidencija. Ovu stranicu smijete citirati.",
@@ -201,7 +201,9 @@
   "ws_ad_5": "Oglasi se otvaraju u svakoj zemlji nakon tamošnje pravne provjere.",
   "ws_ad_lead": "Ovdje oglasi odgovaraju temi zaslona, nikada osobi koja ga gleda.",
   "ws_ad_nav": "Oglašavanje",
+  "ws_ad_see": "Kako izgleda oglas",
   "ws_ad_title": "Oglašavajte se na LynkOmni",
+  "ws_ad_try": "Isprobajte dva gumba. Isti su na svakom oglasu.",
   "ws_ag_1": "Gotovina je vaša, a vaš elektronički saldo stoji na vašem računu kod partnera.",
   "ws_ag_2": "Partner provjerava vaš identitet, postavlja vaše limite i isplaćuje vašu proviziju.",
   "ws_ag_3": "Gotovina mijenja ruke tek nakon što partner potvrdi svaku transakciju.",

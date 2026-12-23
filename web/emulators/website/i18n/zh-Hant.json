@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "6a35d981a3b138d877b6d26fcc22b1dbf3d8472f6115ae6d5499b1bc6c6b2c16",
+ "source_sha256": "7d02071895ec4b936882dd39e5f8dbbde82200fdd7067d10b647f70caa12e552",
  "texts": {
   "seo_desc_www-about": "LynkOmni 幫您用一個應用管理生意、資金和生活，無論線上還是離線。由 CruxOmni Group 打造。",
   "seo_desc_www-about-facts": "本頁的每個數字都來自我們自己的記錄。您可以引用本頁。",
@@ -201,7 +201,9 @@
   "ws_ad_5": "廣告在每個國家完成當地的法律審查後開放。",
   "ws_ad_lead": "這裡的廣告與螢幕的主題相匹配，絕不與正在觀看的人相匹配。",
   "ws_ad_nav": "投放廣告",
+  "ws_ad_see": "廣告是什麼樣子",
   "ws_ad_title": "在 LynkOmni 上投放廣告",
+  "ws_ad_try": "試試這兩個按鈕。每條廣告上都一樣。",
   "ws_ag_1": "現金歸您所有，您的電子備付金存放在您在合作伙伴處的自有賬戶中。",
   "ws_ag_2": "合作伙伴核實您的身份、設定您的限額並支付您的佣金。",
   "ws_ag_3": "只有在合作伙伴確認每筆交易之後，現金才會易手。",

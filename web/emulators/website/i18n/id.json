@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "6a35d981a3b138d877b6d26fcc22b1dbf3d8472f6115ae6d5499b1bc6c6b2c16",
+ "source_sha256": "7d02071895ec4b936882dd39e5f8dbbde82200fdd7067d10b647f70caa12e552",
  "texts": {
   "seo_desc_www-about": "LynkOmni membantu Anda mengelola bisnis, uang, dan hidup Anda dari satu aplikasi, daring maupun luring. Dibuat oleh CruxOmni Group.",
   "seo_desc_www-about-facts": "Setiap angka di halaman ini berasal dari catatan kami sendiri. Anda boleh mengutip halaman ini.",
@@ -201,7 +201,9 @@
   "ws_ad_5": "Iklan dibuka di setiap negara setelah pemeriksaan hukum di sana.",
   "ws_ad_lead": "Di sini iklan sesuai dengan topik layar, tidak pernah dengan orang yang melihatnya.",
   "ws_ad_nav": "Beriklan",
+  "ws_ad_see": "Seperti apa sebuah iklan",
   "ws_ad_title": "Beriklan di LynkOmni",
+  "ws_ad_try": "Coba kedua tombol. Tombolnya sama di setiap iklan.",
   "ws_ag_1": "Uang tunai itu milik Anda, dan saldo elektronik Anda berada di rekening Anda sendiri pada mitra.",
   "ws_ag_2": "Mitra memeriksa identitas Anda, menetapkan batas Anda, dan membayar komisi Anda.",
   "ws_ag_3": "Uang tunai berpindah tangan hanya setelah mitra mengonfirmasi setiap transaksi.",

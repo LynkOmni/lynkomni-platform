@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "6a35d981a3b138d877b6d26fcc22b1dbf3d8472f6115ae6d5499b1bc6c6b2c16",
+ "source_sha256": "7d02071895ec4b936882dd39e5f8dbbde82200fdd7067d10b647f70caa12e552",
  "texts": {
   "seo_desc_www-about": "LynkOmni helps you run your business, your money and your life, all from one app, online or offline. Made by CruxOmni Group.",
   "seo_desc_www-about-facts": "Every figure here comes from our own records. You may quote this page.",
@@ -201,7 +201,9 @@
   "ws_ad_5": "Ads open in each country after its legal check.",
   "ws_ad_lead": "Ads here match the subject of the screen, never the person looking at it.",
   "ws_ad_nav": "Advertise",
+  "ws_ad_see": "What an ad looks like",
   "ws_ad_title": "Advertise on LynkOmni",
+  "ws_ad_try": "Try the two buttons. They are the same on every ad.",
   "ws_ag_1": "The cash is yours, and your float sits in your own account at the partner.",
   "ws_ag_2": "The partner checks your identity, sets your limits and pays your commission.",
   "ws_ag_3": "Cash changes hands only after the partner confirms each transaction.",

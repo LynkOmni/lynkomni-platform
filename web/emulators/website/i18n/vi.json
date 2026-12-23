@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "6a35d981a3b138d877b6d26fcc22b1dbf3d8472f6115ae6d5499b1bc6c6b2c16",
+ "source_sha256": "7d02071895ec4b936882dd39e5f8dbbde82200fdd7067d10b647f70caa12e552",
  "texts": {
   "seo_desc_www-about": "LynkOmni giúp bạn điều hành công việc kinh doanh, tiền bạc và cuộc sống, tất cả trong một ứng dụng, trực tuyến hay ngoại tuyến. Do CruxOmni Group phát triển.",
   "seo_desc_www-about-facts": "Mỗi con số trên trang này đều lấy từ hồ sơ của chính chúng tôi. Bạn có thể trích dẫn trang này.",
@@ -201,7 +201,9 @@
   "ws_ad_5": "Quảng cáo mở ở mỗi quốc gia sau khi kiểm tra pháp lý tại đó.",
   "ws_ad_lead": "Ở đây quảng cáo khớp với chủ đề của màn hình, không bao giờ với người đang xem.",
   "ws_ad_nav": "Quảng cáo",
+  "ws_ad_see": "Một quảng cáo trông như thế nào",
   "ws_ad_title": "Quảng cáo trên LynkOmni",
+  "ws_ad_try": "Hãy thử hai nút. Mọi quảng cáo đều có hai nút này.",
   "ws_ag_1": "Tiền mặt là của bạn, còn số dư điện tử nằm trong tài khoản của chính bạn tại đối tác.",
   "ws_ag_2": "Đối tác kiểm tra danh tính của bạn, đặt hạn mức và trả hoa hồng cho bạn.",
   "ws_ag_3": "Tiền mặt chỉ được trao tay sau khi đối tác xác nhận từng giao dịch.",

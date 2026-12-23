@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "6a35d981a3b138d877b6d26fcc22b1dbf3d8472f6115ae6d5499b1bc6c6b2c16",
+ "source_sha256": "7d02071895ec4b936882dd39e5f8dbbde82200fdd7067d10b647f70caa12e552",
  "texts": {
   "seo_desc_www-about": "LynkOmni pomaga prowadzić firmę, finanse i życie, wszystko w jednej aplikacji, online lub offline. Tworzone przez CruxOmni Group.",
   "seo_desc_www-about-facts": "Każda liczba na tej stronie pochodzi z naszych własnych zapisów. Możesz cytować tę stronę.",
@@ -201,7 +201,9 @@
   "ws_ad_5": "Reklamy ruszają w każdym kraju po tamtejszej kontroli prawnej.",
   "ws_ad_lead": "Tutaj reklamy pasują do tematu ekranu, nigdy do osoby, która na niego patrzy.",
   "ws_ad_nav": "Reklama",
+  "ws_ad_see": "Tak wygląda reklama",
   "ws_ad_title": "Reklamuj się w LynkOmni",
+  "ws_ad_try": "Wypróbuj oba przyciski. Są takie same w każdej reklamie.",
   "ws_ag_1": "Gotówka jest Twoja, a Twoje saldo elektroniczne leży na Twoim własnym koncie u partnera.",
   "ws_ag_2": "Partner sprawdza Twoją tożsamość, ustala Twoje limity i wypłaca Twoją prowizję.",
   "ws_ag_3": "Gotówka zmienia właściciela dopiero po potwierdzeniu każdej transakcji przez partnera.",

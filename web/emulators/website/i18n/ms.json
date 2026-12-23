@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "6a35d981a3b138d877b6d26fcc22b1dbf3d8472f6115ae6d5499b1bc6c6b2c16",
+ "source_sha256": "7d02071895ec4b936882dd39e5f8dbbde82200fdd7067d10b647f70caa12e552",
  "texts": {
   "seo_desc_www-about": "LynkOmni membantu anda mengurus perniagaan, wang dan kehidupan anda dari satu aplikasi, dalam talian atau luar talian. Dibina oleh CruxOmni Group.",
   "seo_desc_www-about-facts": "Setiap angka di halaman ini datang daripada rekod kami sendiri. Anda boleh memetik halaman ini.",
@@ -201,7 +201,9 @@
   "ws_ad_5": "Iklan dibuka di setiap negara selepas semakan undang di sana.",
   "ws_ad_lead": "Di sini iklan sepadan dengan topik skrin, tidak pernah dengan orang yang melihatnya.",
   "ws_ad_nav": "Mengiklan",
+  "ws_ad_see": "Rupa sebuah iklan",
   "ws_ad_title": "Iklankan di LynkOmni",
+  "ws_ad_try": "Cuba dua butang ini. Butangnya sama pada setiap iklan.",
   "ws_ag_1": "Wang tunai itu milik anda, dan baki elektronik anda berada dalam akaun anda sendiri dengan rakan kongsi.",
   "ws_ag_2": "Rakan kongsi menyemak identiti anda, menetapkan had anda dan membayar komisen anda.",
   "ws_ag_3": "Wang tunai bertukar tangan hanya selepas rakan kongsi mengesahkan setiap transaksi.",

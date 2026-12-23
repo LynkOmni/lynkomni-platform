@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "6a35d981a3b138d877b6d26fcc22b1dbf3d8472f6115ae6d5499b1bc6c6b2c16",
+ "source_sha256": "7d02071895ec4b936882dd39e5f8dbbde82200fdd7067d10b647f70caa12e552",
  "texts": {
   "seo_desc_www-about": "LynkOmni te ajută să îți conduci afacerea, banii și viața, totul dintr-o singură aplicație, online sau offline. Creat de CruxOmni Group.",
   "seo_desc_www-about-facts": "Fiecare cifră de pe această pagină provine din propriile noastre registre. Puteți cita această pagină.",
@@ -201,7 +201,9 @@
   "ws_ad_5": "Reclamele se deschid în fiecare țară după verificarea juridică de acolo.",
   "ws_ad_lead": "Aici reclamele se potrivesc cu subiectul ecranului, niciodată cu persoana care îl privește.",
   "ws_ad_nav": "Publicitate",
+  "ws_ad_see": "Cum arată o reclamă",
   "ws_ad_title": "Faceți publicitate pe LynkOmni",
+  "ws_ad_try": "Încercați cele două butoane. Sunt la fel la fiecare reclamă.",
   "ws_ag_1": "Numerarul este al dumneavoastră, iar soldul electronic stă în propriul cont la partener.",
   "ws_ag_2": "Partenerul vă verifică identitatea, vă stabilește limitele și vă plătește comisionul.",
   "ws_ag_3": "Numerarul trece dintr-o mână în alta doar după ce partenerul confirmă fiecare tranzacție.",

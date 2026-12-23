@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "6a35d981a3b138d877b6d26fcc22b1dbf3d8472f6115ae6d5499b1bc6c6b2c16",
+ "source_sha256": "7d02071895ec4b936882dd39e5f8dbbde82200fdd7067d10b647f70caa12e552",
  "texts": {
   "seo_desc_www-about": "LynkOmni hjälper dig att sköta ditt företag, dina pengar och ditt liv, allt i en app, online eller offline. Från CruxOmni Group.",
   "seo_desc_www-about-facts": "Varje siffra på den här sidan kommer från våra egna register. Du får citera sidan.",
@@ -201,7 +201,9 @@
   "ws_ad_5": "Annonser öppnar i varje land efter dess juridiska kontroll.",
   "ws_ad_lead": "Här matchar annonser skärmens ämne, aldrig personen som tittar.",
   "ws_ad_nav": "Annonsera",
+  "ws_ad_see": "Så ser en annons ut",
   "ws_ad_title": "Annonsera på LynkOmni",
+  "ws_ad_try": "Prova de två knapparna. De är likadana på varje annons.",
   "ws_ag_1": "Kontanterna är era, och ert elektroniska saldo ligger på ert eget konto hos partnern.",
   "ws_ag_2": "Partnern kontrollerar er identitet, sätter era gränser och betalar er provision.",
   "ws_ag_3": "Kontanter byter ägare först efter att partnern har bekräftat varje transaktion.",
