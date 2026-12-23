@@ -614,3 +614,25 @@ test("the assets and leases pages start with a first step, and a loaded sample i
   assert.equal(X.missing().length, 1);
   for (const c of X.ledgerCheck("2099-12-31")) assert.equal(c.register, c.ledger, c.key);
 });
+test("Group accounts in several currencies start empty; the sample holds an unbalanced company, then gives statements a second person approves", () => {
+  const v = view(), clean = (p: string): string => { const h = v.draw("lynkacc", p); assert.ok(!/MISSING:/.test(h), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); return h; };
+  for (const p of ["gc_between", "gc_accounts"]) assert.ok(clean(p).includes(EN["acl_group_first"]!));
+  assert.ok(clean("gc_structure").includes(EN["bu_load_sample"]!)); v.act("of:gc:sample");
+  for (const p of ["gc_structure", "gc_between", "gc_accounts"]) assert.ok(clean(p).includes(EN["gc_sample_on"]!), p);
+  const X = v.gc.X; v.input("of:gc:who", "u-amina"); v.act("of:gc:run"); assert.equal(X.runs.length, 0); assert.ok(clean("gc_accounts").includes("Send a corrected trial balance")); assert.ok(v.gc.note!.text.includes(EN["gc_s_east"]!));
+  v.gc.finishSample(); const r = X.runs[0]!; assert.deepEqual([r.findings, r.state], [[], "waiting"]); clean("gc_accounts");
+  for (const c of r.columns) assert.ok(Math.abs(c.translation - c.proof) <= c.tolerance);
+  v.act(`of:gc:okrun:${r.id}`); assert.equal(r.state, "waiting"); v.input("of:gc:who", "u-jean"); v.act(`of:gc:okrun:${r.id}`); assert.equal(r.state, "approved"); assert.ok(clean("gc_accounts").includes(`of:gc:roll:${r.id}`));
+  // typed rows: a company and a rate, each through the table; a wrong currency stays with its reason
+  v.input("of:gc:who", "u-amina"); clean("gc_structure"); v.input("of:gc:grid:gcc:0:code", "WEST"); v.input("of:gc:grid:gcc:0:name", "Western company"); v.input("of:gc:grid:gcc:0:ccy", "ABC"); v.act("of:gc:companies"); assert.equal(X.companies.length, 3); assert.equal(v.gc.note!.text, EN["gl_why_currency"]);
+  v.input("of:gc:grid:gcc:0:ccy", "GBP"); v.act("of:gc:companies"); assert.equal(X.companies.length, 4);
+  clean("gc_structure"); v.input("of:gc:grid:gcr:0:ccy", "GBP"); v.input("of:gc:grid:gcr:0:day", "2026-12-31"); v.input("of:gc:grid:gcr:0:rate", "1.27"); v.input("of:gc:grid:gcr:0:source", "Central bank"); v.act("of:gc:rates"); assert.equal(X.rate("GBP", "closing", "2026-12-31")!.num, 127_000_000, v.gc.note!.text);
+  // the two sides of a document that differ can be disputed
+  v.input("of:gc:f:bk", "loan"); v.input("of:gc:f:br", "LOAN-7"); v.input("of:gc:f:be", "GROUP"); v.input("of:gc:f:bp", "NORTH"); v.input("of:gc:f:bc", "EUR"); v.input("of:gc:f:ba", "500"); v.input("of:gc:f:bo", "500"); v.input("of:gc:f:bl", "500"); v.act("of:gc:report");
+  const it = X.items.at(-1)!; assert.equal(X.stateOf(it), "missing", v.gc.note!.text); v.act(`of:gc:ask:${it.id}`); clean("gc_between"); v.input("of:gc:f:dr", "Not in our books"); v.act(`of:gc:dispute:${it.id}`); assert.equal(X.stateOf(it), "disputed"); clean("gc_between");
+});
+test("The group sample also works where the books' currency has no sample rate: its companies share that currency", () => {
+  keepValue(ACC_KEEP, null); const v = new OfficeView({ t, money: (n) => String(n), icon: () => "", chip: (s) => s, nav: NAV, role: "owner", user: "u-owner", today: "2026-11-20", taxBp: () => 1800, country: () => "CM" } as ConstructorParameters<typeof OfficeView>[0]);
+  v.draw("lynkacc", "gc_structure"); v.act("of:gc:sample"); assert.deepEqual([...new Set(v.gc.X.companies.map((c) => c.ccy))], ["XAF"]); v.gc.finishSample();
+  assert.deepEqual([v.gc.X.runs[0]!.findings, v.gc.X.runs[0]!.columns.map((c) => c.translation)], [[], [0, 0, 0]]);
+});

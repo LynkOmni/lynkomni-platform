@@ -1154,7 +1154,7 @@
    "doors": [],
    "step": 10,
    "text": "Group hierarchy, ownership, control and consolidation method with effective dates",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "GRP-002",
@@ -1166,7 +1166,7 @@
    ],
    "step": 10,
    "text": "Intercompany trading, loans, interest, matching, disputes and in-transit balances",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "GRP-003",
@@ -1176,7 +1176,7 @@
    "doors": [],
    "step": 10,
    "text": "Consolidation: translation, eliminations, unrealised profit, goodwill and non-controlling interest; an unbalanced input is held, never forced",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "LOC-001",
@@ -2204,8 +2204,8 @@
     "GRP-002",
     "GRP-003"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_erp10.test.ts; project doc claude/lynkomni-erp10-test.md"
   },
   {
    "id": "CRM-01",
