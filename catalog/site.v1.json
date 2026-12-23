@@ -44,7 +44,12 @@
   "/roadmap",
   "/developers/api",
   "/developers/docs",
-  "/developers/sdks"
+  "/developers/sdks",
+  "/marketplace",
+  "/marketplace/delivery",
+  "/solutions/large-organisations",
+  "/solutions/public-bodies",
+  "/solutions/schools"
  ],
  "built_kinds": [
   "product"
@@ -193,6 +198,66 @@
      "lynkstat",
      "lynksurvey",
      "lynkvote"
+    ]
+   },
+   {
+    "id": "schools",
+    "path": "/solutions/schools",
+    "entity": "organisation",
+    "families": [
+     "lynkacademy",
+     "lynkacc",
+     "lynkattend",
+     "lynkbooking",
+     "lynkfiles",
+     "lynkgate",
+     "lynkhr",
+     "lynkinv",
+     "lynkjobs",
+     "lynkmotion_land",
+     "lynkschool",
+     "lynksurvey",
+     "lynkvote"
+    ]
+   },
+   {
+    "id": "public_bodies",
+    "path": "/solutions/public-bodies",
+    "entity": "organisation",
+    "families": [
+     "lynkacc",
+     "lynkattend",
+     "lynkbooking",
+     "lynkcrm",
+     "lynkfiles",
+     "lynkgate",
+     "lynkhr",
+     "lynkmotion_land",
+     "lynkproject",
+     "lynkqueue",
+     "lynkstat",
+     "lynksurvey",
+     "lynkvote"
+    ]
+   },
+   {
+    "id": "large_organisations",
+    "path": "/solutions/large-organisations",
+    "entity": "company",
+    "families": [
+     "lynkacc",
+     "lynkassist",
+     "lynkattend",
+     "lynkcrm",
+     "lynkdev",
+     "lynkfiles",
+     "lynkgrow",
+     "lynkhr",
+     "lynkinv",
+     "lynkproject",
+     "lynkstat",
+     "lynkstock",
+     "lynksuite"
     ]
    }
   ]

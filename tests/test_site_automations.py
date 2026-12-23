@@ -116,6 +116,22 @@ class ApiPriceList(unittest.TestCase):
         self.assertTrue(all(type(v) is int for v in api["prices"].values()))
 
 
+class MarketPages(unittest.TestCase):
+    def test_the_share_of_a_delivery_fee_is_billing_s_and_never_typed(self):
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, "web", "emulators"))
+        import build_data
+        site = build_data.site()["site"]
+        self.assertEqual(site["deliveryShareBps"], billing.SERVICE_FEES["delivery_share_bps"])
+        with open(os.path.join(ROOT, "ts", "src", "site.ts"), encoding="utf-8") as f: src = f.read()
+        self.assertNotRegex(src[src.index("export function marketHtml"):src.index("export function supportHtml")], r"\d\s*%")
+        self.assertIn("{percent}", load("web", "emulators", "website", "strings.en.json")["ws_dv_j4"])
+
+    def test_every_kind_of_customer_has_its_own_page(self):
+        pages = {p["path"] for p in load("catalog", "site.v1.json")["solutions"]["pages"]}
+        for path in ("individuals", "companies", "organisations", "schools", "public-bodies", "large-organisations"): self.assertIn(f"/solutions/{path}", pages)
+
+
 class OnLynkFlow(unittest.TestCase):
     def setUp(self):
         os.environ.pop("LYNK_MODE", None); self.p = Platform(); self.v = str(uuid.uuid4())
