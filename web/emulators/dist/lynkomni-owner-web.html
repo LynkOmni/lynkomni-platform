@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-lAEPJWZISb/ryDeLwPUFeJtmUJaqOWT5mFaWeO61Sdo=' 'sha256-lvl8LSYkLznYdLZNVE5+m/VdASyMEpIQ19rKPmbzpqU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-lAEPJWZISb/ryDeLwPUFeJtmUJaqOWT5mFaWeO61Sdo=' 'sha256-ep7PgkOvioujk6m0tLV1a6NaPLQwYlZkQbpvy8R2pzs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -1534,7 +1534,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .ag-doc p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .of-field > .note + button { margin-block-start: 6px; align-self: flex-start; }   /* a button under a field note never touches it (found on Bills in: It is right) */
 /* LynkCRM's customer map: 6 by 5 squares to scale; the numbers are the territories of the table below. It never turns round in a right-to-left language. */
-.fcm-map { position: relative; flex: none; direction: ltr; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); inline-size: 100%; max-inline-size: 760px; border: 1px solid var(--border-strong); border-radius: var(--radius-small); overflow: hidden; background: var(--bg-base); }
+.fcm-map { position: relative; flex: none; direction: ltr; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; padding: 4px; inline-size: 100%; max-inline-size: 760px; border: 1px solid var(--border-strong); border-radius: var(--radius-small); overflow: hidden; background: var(--bg-base); }
 .fcm-c { aspect-ratio: 1; min-inline-size: 0; padding: 0; margin: 0; border: 0; border-radius: 0; box-shadow: inset 0 0 0 1px var(--border-subtle); background: none; }
 button.fcm-c { cursor: pointer; background: var(--bg-subtle); } button.fcm-c[aria-pressed="true"] { background: var(--brand-subtle); box-shadow: inset 0 0 0 3px var(--brand-primary); }
 button.fcm-c:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
@@ -27814,8 +27814,11 @@ class DrView {
         P.loadSample();
         this.sampleOn = true;
         P.who = me;
-        const X = this.X, D = P.deals, a = D.deal(1), crm = D.crm, c = crm.contactsAt(a.account)[0], day = (n) => new Date(Date.parse(`${this.c.today}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
-        D.open({ name: `${crm.account(a.account)?.name ?? ""} devices`, account: a.account, pipeline: "P1", amount: 9_600_000, currency: a.currency, close: a.close, owner: me }, me);
+        const X = this.X, D = P.deals, crm = D.crm, a = D.deals.find((d) => crm.contactsAt(d.account).length) ?? D.deals[0], c = a && crm.contactsAt(a.account)[0];
+        if (!a || !c)
+            return;
+        const day = (n) => new Date(Date.parse(`${this.c.today}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+        D.open({ name: `${crm.account(a.account)?.name ?? ""} devices`, account: a.account, pipeline: a.pipeline, amount: 9_600_000, currency: a.currency, close: a.close, owner: me }, me);
         X.note(a.id, this.t("dr_hint_note"), [me], "u-jean");
         X.task(a.id, { text: this.t("pl_hint_step"), owner: me, due: day(3) }, "u-jean");
         X.task(a.id, { text: this.t("dr_hint_meeting"), owner: "u-jean", due: day(5) }, me);
