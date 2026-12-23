@@ -488,6 +488,7 @@
   "website": "page",
   "motion-driver-phone": "device",
   "motion-dispatch-desk": "device",
+  "motion-cockpit": "device",
   "pay-page": "page"
  },
  "frames": {

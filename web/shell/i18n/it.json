@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "ba2d7d992926bebda38daf7faffc008c87ff0aa67f297c3f035166b11d08cc45",
+ "source_sha256": "cb9c8ca8baf9a6a6f84fb2209dc73839b25533160d4beaac571cbd8d41b9bf58",
  "texts": {
   "account_menu": "Account",
   "action_add": "Aggiungi il primo",
@@ -1467,6 +1467,7 @@
   "ppl_qu_j_hidden": "{n} biglietti sono in gruppi più piccoli e non sono mostrati da soli.",
   "ppl_qa_star_hint": "Premi * per dire una domanda di esempio.",
   "emk_em_motion_driver_phone": "App dell'autista",
-  "emk_em_motion_dispatch_desk": "Postazione di smistamento"
+  "emk_em_motion_dispatch_desk": "Postazione di smistamento",
+  "emk_em_motion_cockpit": "Cabina di pilotaggio"
  }
 }

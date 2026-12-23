@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "ba2d7d992926bebda38daf7faffc008c87ff0aa67f297c3f035166b11d08cc45",
+ "source_sha256": "cb9c8ca8baf9a6a6f84fb2209dc73839b25533160d4beaac571cbd8d41b9bf58",
  "texts": {
   "account_menu": "اڪائونٽ",
   "action_add": "پهريون شامل ڪريو",
@@ -1467,6 +1467,7 @@
   "ppl_qu_j_hidden": "{n} ٽڪيٽون ننڍن گروهن ۾ آهن ۽ الڳ نه ڏيکاريون وينديون.",
   "ppl_qa_star_hint": "مثال جو سوال چوڻ لاءِ * دٻايو.",
   "emk_em_motion_driver_phone": "ڊرائيور ايپ",
-  "emk_em_motion_dispatch_desk": "موڪلڻ واري ميز"
+  "emk_em_motion_dispatch_desk": "موڪلڻ واري ميز",
+  "emk_em_motion_cockpit": "ڪاڪ پٽ"
  }
 }

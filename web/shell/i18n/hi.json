@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "ba2d7d992926bebda38daf7faffc008c87ff0aa67f297c3f035166b11d08cc45",
+ "source_sha256": "cb9c8ca8baf9a6a6f84fb2209dc73839b25533160d4beaac571cbd8d41b9bf58",
  "texts": {
   "account_menu": "खाता",
   "action_add": "पहला जोड़ें",
@@ -1467,6 +1467,7 @@
   "ppl_qu_j_hidden": "{n} टिकट छोटे समूहों में हैं और अलग से नहीं दिखाए जाते।",
   "ppl_qa_star_hint": "उदाहरण का सवाल बोलने के लिए * दबाएँ।",
   "emk_em_motion_driver_phone": "ड्राइवर ऐप",
-  "emk_em_motion_dispatch_desk": "डिस्पैच डेस्क"
+  "emk_em_motion_dispatch_desk": "डिस्पैच डेस्क",
+  "emk_em_motion_cockpit": "कॉकपिट"
  }
 }
