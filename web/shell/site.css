@@ -476,4 +476,6 @@
 .ws-worow dd { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
 .ws-worow a { color: var(--brand-ink); }
 .ws-tlcam > :last-child { grid-column: 1 / -1; }
+.ws-real textarea { inline-size: 100%; box-sizing: border-box; min-block-size: 112px; padding: 10px 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 400 16px/1.5 var(--font-body); resize: vertical; }
+.ws-real .ws-chips { margin-block: 8px 16px; } .ws-vflist { list-style: none; margin: 16px 0 0; padding: 0; } .ws-vfrow { padding-block: 16px; border-block-start: 1px solid var(--border-subtle); } .ws-vfrow bdi { font-weight: 600; overflow-wrap: anywhere; } .ws-vfrow p { margin: 6px 0 0; } .ws-vfrow .ic { display: inline-flex; flex: none; inline-size: 20px; block-size: 20px; }
 .ws-tool .ws-wkh + .ws-tkhelp { margin-block-start: 0; }

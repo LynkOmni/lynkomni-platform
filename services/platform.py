@@ -134,6 +134,9 @@ class Platform(_Base):
         s.location = PositionStore(s)                         # the one encrypted, time-limited place a position is kept (LOCATION UPDATE, section 7B)
         from services.site_automations import register as register_site_5
         register_site_5(s.flow, s)                            # the website's plan finder and sales questions (build section 5)
+        from services.public_check import FakeReports, register as register_check_5
+        s.fake_reports = FakeReports(s)                       # Report a fake on lynkomni.com/verify (LynkCheck, build section 5)
+        register_check_5(s.flow, s)
     def mesh_for(s, ccbox, **kw):
         """A mesh relay whose state is saved in this platform's database."""
         from services.improvements import MeshRelay

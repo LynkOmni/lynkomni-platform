@@ -60,6 +60,8 @@
   "/ads/policy",
   "/hardware/check",
   "/hardware/works-with",
+  "/verify",
+  "/check/coverage",
   "/voting/demo",
   "/voting/directory",
   "/voting/oversight",

@@ -17,6 +17,8 @@ import { esc } from "./shell.js";
 import { planFinder, type PfData } from "./planfinder.js";
 import { salesAnswer, type SaSales } from "./salesask.js";
 import { canRun, type EmulatorRegister } from "./emulators.js";
+import { checkResult, type CheckResult } from "./checks.js";
+import { verifyText } from "./verify.js";
 import type { VoteView } from "./votedemo.js";
 import { LOAN_MAX_MONTHS, LOAN_MAX_RATE_BP, loan, margin, plainDigits, readHundredths, type ToolId, CAM_LIMITS, cameraPlan, cameraTier, type CamField } from "./freetools.js";
 import type { LiteChoice, LiteState } from "./lite.js";
@@ -76,6 +78,8 @@ export interface SiteData { templates?: { id: TplKind; path: string; family: str
   /** Works with LynkOmni: the kinds of hardware the products use (catalog/drivers.v1.json). */
   hardware?: { id: string; by: string[]; std: string[]; used: string[] }[] }
 export type DemoDevice = "phone" | "tablet" | "computer";
+/** canSend is false on the published website until the cloud that takes the report runs: the page then shows the safety desk's address. */
+export interface SiteReal { text: string; asked: string | null; what: string; where: string; state: "" | "bad" | "sent"; canSend: boolean }
 export interface SiteDevice { size: "small" | "phone" | "tablet" | "large"; touch: boolean; keys: boolean; camera: boolean; sound: boolean }
 /** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
 /** The Country and language sheet (LITE UPDATE 96): the choosers ready as options, light mode, and what the Lite web app can do now. */
@@ -90,6 +94,8 @@ export interface SiteLook { set?: SiteSettings; tpl?: TemplateDesk; currency?: s
   ask?: { q: string; asked: string };
   /** The sample ad on the advertiser page: whether its answer is open and whether it was reported (kept on the page only). */
   ad?: { why: boolean; reported: boolean };
+  /** Is it real? and Report a fake: what is pasted, what was last checked, and the report being written (kept on the page only). */
+  real?: SiteReal;
   /** The Track box: what is typed and what was last looked for (kept on the page only). */
   track?: { q: string; asked: string };
   /** Will It Work?: what the visitor says the device has. It starts from what this browser reports and stays on the page. */
@@ -319,7 +325,7 @@ export function productHtml(d: SiteData, L: SiteLook, p: SiteProduct): string {
     ${eyebrow(L.icon(iconOf(nameOf(p)) ?? "ui-info"), t(`ws_g_${p.group}`))}<h1 class="ws-display">${nameLabel(nm === p.name ? nm : p.name, t, "header")}</h1>
     ${nm !== p.name ? `<p class="ws-plainline">${esc(plainOf(nm, t))}</p>` : ""}<p class="ws-lead">${esc(aboutOf(nm, t))}</p><p class="ws-ctas">${notifyOrStart(L, open, p.family)}${open ? link("/pricing", esc(t("ws_see_pricing")), "ws-ghost ws-big") : ""}</p></div>${demoHtml(L, p)}</div></section>
     ${withSticky(`${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_plans"))}</h2>${periodHtml(L)}</div>${plansHtml(L, p, d.recommended)}<p class="ws-ctas">${link(`${p.page}/pricing`, esc(t("ws_pp_title", { name: p.name })), "ws-textlink")}${link("/pricing", esc(t("ws_compare")), "ws-textlink")}</p>`)}
-    ${p.family === "lynkvote" ? reveal(moreList(L, "web:vote", votePages(L))) : ""}${p.family === "lynkassist" ? reveal(moreList(L, "web:assist", [["/assistant/quality", t("ws_aq_nav")]])) : ""}${more.length ? reveal(`<div class="ws-sechead"><h2>${esc(t("ws_more_in", { group: t(`ws_g_${p.group}`) }))}</h2></div><ul class="ws-cards">${more.map((x) => card(L, x)).join("")}</ul>`) : ""}`, notifyOrStart(L, open, p.family))}`;
+    ${p.family === "lynkvote" ? reveal(moreList(L, "web:vote", votePages(L))) : ""}${p.family === "lynkcheck" ? reveal(moreList(L, "web:check-product", [["/verify", t("ws_vf_nav")], ["/check/coverage", t("ws_cv_nav")]])) : ""}${p.family === "lynkassist" ? reveal(moreList(L, "web:assist", [["/assistant/quality", t("ws_aq_nav")]])) : ""}${more.length ? reveal(`<div class="ws-sechead"><h2>${esc(t("ws_more_in", { group: t(`ws_g_${p.group}`) }))}</h2></div><ul class="ws-cards">${more.map((x) => card(L, x)).join("")}</ul>`) : ""}`, notifyOrStart(L, open, p.family))}`;
 }
 /** The LynkMotion page: its three products, for land, sea and air. */
 export function motionHtml(d: SiteData, L: SiteLook): string {
@@ -601,11 +607,41 @@ export function deviceCheckHtml(d: SiteData, L: SiteLook): string {
   const rows = menuOrder(d.products.filter((p) => list.some((e) => e.service === p.family)).map((p) => ({ id: p.family, label: p.name, p })), L.lang).map(({ p }) => {
     const all = list.filter((e) => e.service === p.family).map((e) => canRun({ emulators: list } as unknown as EmulatorRegister, e.id, caps)), ok = all.filter((r) => r.ok), full = ok.filter((r) => !r.missing.length);
     const needs = full.length ? [] : ok.length ? [...new Set(ok.flatMap((r) => r.missing.map((m) => m.need)))].map((n) => t(`ws_wk_need_${n}`)) : [t("ws_wk_need_screen")];
+    const good = checkResult("device.fit", full.length ? "works" : ok.length ? "needs_more" : "too_small") === "passed";   // the one check engine says what the fit means
     const say = full.length ? [t("ws_wk_works"), ...(all.length > ok.length ? [t("ws_wk_some")] : [])] : needs;
-    return `<li class="ws-panel ws-contact ws-wkrow" data-label="${esc(p.name)}"><h3>${link(pathOf(p) ?? p.page, esc(p.name))}</h3><p class="${full.length ? "ws-wkok" : "ws-wkno"}">${L.icon(full.length ? "ui-check" : "ui-info")}<span>${esc(say[0]!)}</span></p>${say.slice(1).map((x) => `<p>${esc(x)}</p>`).join("")}</li>`; }).join("");
+    return `<li class="ws-panel ws-contact ws-wkrow" data-label="${esc(p.name)}"><h3>${link(pathOf(p) ?? p.page, esc(p.name))}</h3><p class="${good ? "ws-wkok" : "ws-wkno"}">${L.icon(good ? "ui-check" : "ui-info")}<span>${esc(say[0]!)}</span></p>${say.slice(1).map((x) => `<p>${esc(x)}</p>`).join("")}</li>`; }).join("");
   const out = v.touch || v.keys ? `<ul class="ws-dlcards ws-trlist ws-wklist" data-order="alpha" data-find="off" data-menu="web:check" role="status">${rows}</ul>` : `<p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(t("ws_wk_pick"))}</span></p>`;
   return plainHero(L, [["/", t("ws_home")], ["/hardware", t("ws_hw_nav")], ["/hardware/check", t("ws_wk_nav")]], t("ws_wk_nav"), t("ws_wk_title"), t("ws_wk_lead"))
     + reveal(`<h2 class="ws-wkh">${esc(t("ws_wk_size"))}</h2><div class="ws-chips" role="group" aria-label="${esc(t("ws_wk_size"))}">${sizes}</div><h2 class="ws-wkh">${esc(t("ws_wk_has"))}</h2><div class="ws-chips" role="group" aria-label="${esc(t("ws_wk_has"))}">${has}</div>${out}<p class="ws-solopen">${esc(t("ws_wk_note"))}</p>${moreList(L, "web:check-more", [["/hardware", t("ws_hw_nav")], ["/hardware/works-with", t("ws_wo_nav")], ["/download", t("ws_dl_nav")]])}`);
+}
+/** Is it real? (CHECK UPDATE, blueprint 117; ts/src/verify.ts): one box for a link, an email address, a message or a LynkOmni code,
+ *  checked on the visitor's own device, then Report a fake. The page never says a code is real before it can be looked up. */
+const VF_ICON: Record<CheckResult, string> = { passed: "ui-check", not_passed: "ui-warning", please_check: "ui-info", waiting: "ui-info" };
+const VF_WHAT = ["message", "link", "document", "product", "person"] as const;
+export function verifyPageHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, r = L.real ?? { text: "", asked: null, what: "", where: "", state: "", canSend: true }, found = r.asked ? verifyText(r.asked) : [], desk = contactOf(d, "/safety"), safety = nameById("safety") ?? "";
+  const rows = found.map((f) => `<li class="ws-vfrow"><bdi dir="ltr">${esc(f.what)}</bdi><p class="${f.result === "passed" ? "ws-wkok" : "ws-wkno"}">${L.icon(VF_ICON[f.result])}<span>${esc(t(`ws_vf_r_${f.result}`))}</span></p><p>${esc(t(`ws_vf_${f.native}`))}</p></li>`).join("");
+  const empty = r.asked === null ? "" : noticeHtml(t, r.asked ? { level: "info", text: t("ws_vf_nothing") } : { level: "error", field: "wsReal", text: t("ws_vf_empty"), how: t("ws_vf_what") });
+  const box = `<article class="ws-panel ws-vt ws-real"><label class="field" for="wsReal"><span>${esc(t("ws_vf_what"))}</span><textarea id="wsReal" rows="4" dir="auto" data-in="site:real:text" placeholder="${esc(`${SITE_ORIGIN}/pricing`)}" autocomplete="off" spellcheck="false"${r.asked === "" ? ' aria-invalid="true"' : ""}>${esc(r.text)}</textarea></label>
+    <p class="ws-ctas"><button type="button" class="ws-primary" data-act="site:real:check">${esc(t("ws_vf_go"))}</button></p><div role="status">${rows ? `<ul class="ws-vflist" data-order="fixed" data-why="safety">${rows}</ul>` : empty}</div></article>`;
+  const chips = VF_WHAT.map((w) => `<button type="button" class="ws-chipbtn" data-act="site:real:what:${w}" aria-pressed="${r.what === w}">${esc(t(`ws_vf_w_${w}`))}</button>`).join("");
+  const form = !r.canSend ? `<p class="ws-addr" translate="no">${esc(desk)}</p>` : r.state === "sent" ? noticeHtml(t, { level: "success", text: t("ws_vf_rep_done") })
+    : `<h3 class="ws-wkh">${esc(t("ws_vf_rep_what"))}</h3><div class="ws-chips" role="group" aria-label="${esc(t("ws_vf_rep_what"))}">${chips}</div><label class="field" for="wsWhere"><span>${esc(t("ws_vf_rep_where"))}</span><input type="text" id="wsWhere" dir="auto" maxlength="500" data-in="site:real:where" value="${esc(r.where)}" placeholder="${esc(t("ws_vf_rep_eg"))}" autocomplete="off"${r.state === "bad" && !r.where.trim() ? ' aria-invalid="true"' : ""}></label>
+      ${r.state === "bad" ? noticeHtml(t, { level: "error", field: "wsWhere", text: t("ws_vf_rep_empty"), how: t(r.what ? "ws_vf_rep_where" : "ws_vf_rep_what") }) : ""}<p class="ws-ctas"><button type="button" class="ws-primary" data-act="site:real:send">${esc(t("ws_vf_rep_send"))}</button></p>`;
+  return plainHero(L, [["/", t("ws_home")], ["/verify", t("ws_vf_nav")]], t("ws_vf_nav"), t("ws_vf_title"), t("ws_vf_lead"))
+    + reveal(box) + reveal(`<article class="ws-panel ws-vt ws-real"><h2>${esc(t("ws_vf_rep"))}</h2><p>${esc(t("ws_vf_rep_lead"))}</p>${form}<p class="ws-solopen">${esc(t("ws_vf_rep_answer"))}</p></article>`)
+    + reveal(moreList(L, "web:verify", [["/check", d.products.find((p) => p.family === "lynkcheck")?.name ?? ""], ["/check/coverage", t("ws_cv_nav")], ["/voting/verify", t("ws_vt_ver_nav")], ["/hardware/check", t("ws_wk_nav")], ["/safety", safety]]));
+}
+/** Where checks work (117.16): each kind of check with whether it works in the visitor's country. LynkOmni's own checks work
+ *  everywhere; a partner's check opens with its partner (providers.availability), and is never called unavailable. */
+const CV_ROWS: [string, string | null][] = [["links", ""], ["codes", ""], ["door", ""], ["id", "payments"], ["phone", "phone_owner_match"], ["work", "hr_checks"], ["tenant", "tenant_screening"], ["supplier", "supplier_screening"], ["business", null], ["things", null]];
+export function checkCoverageHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, on = d.open[L.country] ?? [];
+  const rows = menuOrder(CV_ROWS.map(([id, gate]) => ({ id, label: t(`ws_cv_${id}`), gate })), L.lang).map(({ label, gate }) => { const ok = gate === "" || (gate !== null && on.includes(gate));
+    return `<li class="ws-panel ws-contact ws-wkrow" data-label="${esc(label)}"><h2>${esc(label)}</h2><p class="${ok ? "ws-wkok" : "ws-wkno"}">${L.icon(ok ? "ui-check" : "ui-info")}<span>${esc(t(ok ? (gate ? "ws_rm_now" : "ws_av_every") : "ws_coming"))}</span></p></li>`; }).join("");
+  return plainHero(L, [["/", t("ws_home")], ["/check", d.products.find((p) => p.family === "lynkcheck")?.name ?? ""], ["/check/coverage", t("ws_cv_nav")]], t("ws_cv_nav"), t("ws_cv_nav"), t("ws_cv_lead"))
+    + reveal(`<ul class="ws-dlcards ws-trlist ws-wklist" data-order="alpha" data-find="off" data-menu="web:coverage">${rows}</ul>`)
+    + reveal(moreList(L, "web:coverage-more", [["/verify", t("ws_vf_nav")], ["/availability", t("ws_av_nav")]]));
 }
 /** Names of open standards and connections as they are printed on a box: names, never translated. */
 const HW_STD: Record<string, string> = { esc_pos: "ESC/POS", zpl: "ZPL", epl: "EPL", pdf: "PDF", onvif: "ONVIF", rtsp: "RTSP", uvc: "UVC", hid_keyboard: "HID", ble_hid: "HID", ble_beacon: "BLE", ble_gatt: "BLE", nfc_forum: "NFC Forum", mqtt: "MQTT", obd_ii: "OBD-II", dlms_cosem: "DLMS/COSEM", modbus: "Modbus", m_bus: "M-Bus", wiegand: "Wiegand", osdp: "OSDP", matter: "Matter", rs485: "RS-485", epc_gen2: "EPC Gen2", iso_18000_6b: "ISO 18000-6B", en_15509: "EN 15509", contact_id: "Contact ID", sia: "SIA", snmp: "SNMP", sip: "SIP", fido2: "FIDO2", cctalk: "ccTalk", ssp: "SSP", ocpp: "OCPP" };
@@ -1042,6 +1078,8 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/trust/disclosure") return trustDisclosureHtml(d, L);
   if (path === "/ads/policy") return adPolicyHtml(d, L);
   if (path === "/hardware/check") return deviceCheckHtml(d, L);
+  if (path === "/verify") return verifyPageHtml(d, L);
+  if (path === "/check/coverage") return checkCoverageHtml(d, L);
   if (path === "/hardware/works-with") return worksWithHtml(d, L);
   if (path === "/tools") return toolsHtml(d, L);
   if (path === "/templates") return templatesHtml(d, L);

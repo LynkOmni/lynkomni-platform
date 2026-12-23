@@ -487,7 +487,7 @@ def site():
         if feats:
             out[-1]["features"] = feats
     built = set(reg["built"]) | {p["breadcrumb"][-1] for p in pages if p["kind"] in reg["built_kinds"]}
-    gates = sorted({g for k, g in reg["gates"].items() if k != "rule"})
+    gates = sorted({g for k, g in reg["gates"].items() if k != "rule"} | {"payments", "phone_owner_match", "hr_checks", "tenant_screening", "supplier_screening"})   # the last five: Where checks work
     codes = list(country_packs(phone=False))
     open_ = {c: [g for g in gates if providers.availability(g, c)["state"] == "available"] for c in codes}
     chart = {th: {"svg": svg(visuals.get("chart-pricing-ladder", th).path), "alt": visuals.get("chart-pricing-ladder", th).alt} for th in ("light", "dark")}

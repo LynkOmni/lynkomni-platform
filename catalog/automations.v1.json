@@ -5155,7 +5155,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/public_check.py register"
   },
   {
    "id": "check-presence-confirmation",

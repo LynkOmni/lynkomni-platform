@@ -539,6 +539,19 @@
      "marker": "camera planner: figures worked by hand"
     }
    ]
+  },
+  "reporter_private": {
+   "what": "Who reported a fake is seen by safety and security staff only and is told to nobody else",
+   "where": [
+    {
+     "file": "services/public_check.py",
+     "marker": "never told to anyone else"
+    },
+    {
+     "file": "tests/test_verify.py",
+     "marker": "test_the_reporter_and_the_words_stay_private"
+    }
+   ]
   }
  },
  "claims": {
@@ -818,6 +831,9 @@
    ],
    "ws_tl_disk_4k": [
     "camera_estimate"
+   ],
+   "ws_vf_rep_done": [
+    "reporter_private"
    ]
   },
   "web/plans": {
@@ -855,6 +871,12 @@
     "price_list"
    ],
    "pf_extra_100_learners_cents": [
+    "price_list"
+   ],
+   "pf_extra_500_cases_cents": [
+    "price_list"
+   ],
+   "pf_extra_5000_codes_cents": [
     "price_list"
    ]
   },

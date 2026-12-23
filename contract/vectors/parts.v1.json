@@ -6466,6 +6466,17 @@
   },
   {
    "host": "lynkomni.com",
+   "path": "/check/coverage",
+   "trail": [
+    "/",
+    "/check",
+    "/check/coverage"
+   ],
+   "up": "/check",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
    "path": "/verify",
    "trail": [
     "/",

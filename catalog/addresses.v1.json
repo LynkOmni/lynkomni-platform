@@ -204,6 +204,7 @@
   "/trust/security",
   "/voting",
   "/check",
+  "/check/coverage",
   "/verify",
   "/about/facts",
   "/ads/policy",

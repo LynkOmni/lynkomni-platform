@@ -1414,6 +1414,20 @@
    "old_names": []
   },
   {
+   "url": "https://lynkomni.com/check/coverage",
+   "kind": "page",
+   "title_key": "seo_title_www-check-coverage",
+   "description_key": "seo_desc_www-check-coverage",
+   "breadcrumb": [
+    "/",
+    "/check",
+    "/check/coverage"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
    "url": "https://lynkomni.com/verify",
    "kind": "page",
    "title_key": "seo_title_www-verify",
@@ -1424,7 +1438,7 @@
    ],
    "langs": "all",
    "build_section": 5,
-   "status": "planned"
+   "status": "built"
   },
   {
    "url": "https://lynkomni.com/about/facts",
