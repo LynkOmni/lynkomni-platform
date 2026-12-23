@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "ba59e542cdaccc7a1650644d6fa93be6d21dc6de4824d633b853f8cd82bd9896",
  "texts": {
   "account_menu": "கணக்கு",
   "action_add": "முதலாவதைச் சேர்க்கவும்",
@@ -1466,6 +1466,7 @@
   "ppl_qu_j_left_from": "{section} இல் காத்திருந்தபோது {n} பேர் சென்றனர்",
   "ppl_qu_j_hidden": "{n} டிக்கெட்டுகள் சிறிய குழுக்களில் உள்ளன, தனியாகக் காட்டப்படுவதில்லை.",
   "ppl_qa_star_hint": "மாதிரிக் கேள்வியைச் சொல்ல * அழுத்தவும்.",
-  "emk_em_motion_driver_phone": "ஓட்டுநர் செயலி"
+  "emk_em_motion_driver_phone": "ஓட்டுநர் செயலி",
+  "emk_em_guard_patrol_phone": "ரோந்துச் செயலி"
  }
 }

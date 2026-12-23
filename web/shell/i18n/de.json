@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "ba59e542cdaccc7a1650644d6fa93be6d21dc6de4824d633b853f8cd82bd9896",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Den ersten Eintrag hinzufügen",
@@ -1466,6 +1466,7 @@
   "ppl_qu_j_left_from": "{n} Personen gingen beim Warten bei {section}",
   "ppl_qu_j_hidden": "{n} Tickets sind in kleineren Gruppen und werden nicht einzeln gezeigt.",
   "ppl_qa_star_hint": "Drücken Sie *, um eine Beispielfrage zu sprechen.",
-  "emk_em_motion_driver_phone": "Fahrer-App"
+  "emk_em_motion_driver_phone": "Fahrer-App",
+  "emk_em_guard_patrol_phone": "Rundgang-App"
  }
 }
