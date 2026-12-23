@@ -57,7 +57,8 @@ class TypingStays(unittest.TestCase):
                     except Exception:
                         break
             pg.close()
-        self.assertGreater(tried, 20, "the walk typed into almost no boxes")
+        # the owner's web view holds nearly all the boxes and is in the second half; the first half has only a few
+        self.assertGreater(tried, 5 if HALF == 0 else 20, "the walk typed into almost no boxes")
 
 
 if __name__ == "__main__":
