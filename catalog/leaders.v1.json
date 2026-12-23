@@ -992,10 +992,9 @@
     {
      "id": "identity",
      "leader": "Identity resolution and audience activation in a customer data platform",
-     "lynkomni": "Step 11 (task CRM-07B: CDP-001, CDP-002)",
-     "built": false,
-     "where": null,
-     "build_in": "step 11"
+     "lynkomni": "Likely matches across LynkCRM, LynkGrow and forms with their evidence, joined only by a person and undone exactly; audiences used only for the purpose people agreed to",
+     "built": true,
+     "where": "ts/src/cdplive.ts, ts/src/cdpview.ts"
     },
     {
      "id": "live_channels",
@@ -1008,10 +1007,9 @@
     {
      "id": "country_rules",
      "leader": "Country marketing rules",
-     "lynkomni": "Step 11 after legal review (task CRM-07B: PRV-001)",
-     "built": false,
-     "where": null,
-     "build_in": "step 11"
+     "lynkomni": "A country rule counts only once its legal review is recorded by a second person; safe defaults until then",
+     "built": true,
+     "where": "ts/src/cdplive.ts"
     }
    ],
    "tasks_target": 20,
