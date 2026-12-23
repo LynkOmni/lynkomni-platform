@@ -162,11 +162,12 @@ function drawScreen(): void {
 }
 function body(): string {
   if (S.view !== "board" && (GATE.limited || !UNITS.some((u) => u.id === S.open))) { S.view = "board"; S.open = ""; }
-  if (S.view === "approve" && (P.outside.has(S.open) || (P.passOf(S.open) !== null && !G.checked))) S.view = "unit";      // never back into an approval already used
-  return S.view === "approve" ? approveView() : S.view === "unit" ? unitView() : board();
+  // Back to an approval whose facts are gone shows the vehicle to check again: never an approval that was already used
+  const stale = S.view === "approve" && (P.outside.has(S.open) || (P.passOf(S.open) !== null && !G.checked));
+  return S.view === "board" ? board() : S.view === "approve" && !stale ? approveView() : unitView();
 }
 function act(a: string): void {
-  if (S.view === "approve" && GATE.open && !GATE.limited) {
+  if (S.view === "approve" && GATE.open && !GATE.limited && (G.checked || !P.passOf(S.open)) && !P.outside.has(S.open)) {
     if (a.startsWith("staff:pick:")) { if (G.reason.trim()) { G.who = a.slice(11); G.msg = ""; } else G.msg = t("gpo_need"); draw(); return; }
     if (a.startsWith("pin:") && G.who) { approvePin(a.slice(4)); draw(); return; }
   }
@@ -176,7 +177,7 @@ function act(a: string): void {
   if (GATE.limited) { draw(); return; }
   if (k === "view") toBoard();
   else if (k === "open") { clear(); S.open = v; S.view = "unit"; }
-  else if (k === "same") { G.same = v === "yes"; G.checked = false; }
+  else if (k === "same") { S.view = "unit"; G.same = v === "yes"; G.checked = false; }
   else if (k === "check" && G.same !== null) G.checked = true;
   else if (k === "out") { const r = P.letOut(S.open, who, seen()); wrote(r); if (r.ok) toBoard(); }
   else if (k === "hold") { const r = P.hold(S.open, who, seen()); wrote(r); if (r.ok) toBoard(); }
@@ -189,9 +190,9 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "board", "vehicle", "may_leave", "differs", "too_early", "no_pass", "stolen", "drove_past", "held", "approve", "no_reason", "manager_pin", "outside"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "board", "vehicle", "may_leave", "differs", "too_early", "no_pass", "stolen", "drove_past", "held", "approve", "no_reason", "outside"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); toBoard(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
-    GATE.goAfterPin(() => { seed(); toBoard(); const bad = ["differs", "held", "approve", "no_reason", "manager_pin"].includes(k);
+    GATE.goAfterPin(() => { seed(); toBoard(); const bad = ["differs", "held", "approve", "no_reason"].includes(k);
       const id = { vehicle: "v1", may_leave: "v1", too_early: "v2", no_pass: "v3", drove_past: "v3", stolen: "v5", outside: "v4" }[k as string] ?? (bad ? "v1" : "");
       if (k === "stolen") STOLEN = "v5";
       if (id) act(`open:${id}`);
@@ -200,9 +201,8 @@ function panel(): void {
       if (bad) { G.same = false; G.seal = "AB 4472"; G.checked = true; }
       if (k === "drove_past") act("passed:ask");
       if (k === "held") act("hold");
-      if (k === "approve" || k === "no_reason" || k === "manager_pin") act("ask");
+      if (k === "approve" || k === "no_reason") act("ask");
       if (k === "no_reason") act("staff:pick:o1");
-      if (k === "manager_pin") { G.reason = t("gpo_reason_hint"); G.who = me() === "o1" ? "m1" : "o1"; }
       draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }
 function main(): void {

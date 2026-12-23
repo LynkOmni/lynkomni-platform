@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-7jwJiHDJib6rq4l/wCbnqw0vWbcGOh0CpKHmTjN7wDQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-bV8QmKcvEDf8udCV2BjYE8zoSqL2jzPMZS7sMijYpeI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkGuard Gate Post on LynkTab</title>
 <meta name="description" content="Interactive emulator of the tablet in the gatehouse with LynkGuard: sign in with your own PIN, see which vehicles are expected to leave, check the driver and the seal against the pass, let the vehicle out or hold it, and ask a manager with their own PIN when something differs. The person at the gate decides; LynkOmni never opens or closes a barrier by itself.">
@@ -10149,12 +10149,11 @@ function body() {
         S.view = "board";
         S.open = "";
     }
-    if (S.view === "approve" && (P.outside.has(S.open) || (P.passOf(S.open) !== null && !G.checked)))
-        S.view = "unit"; // never back into an approval already used
-    return S.view === "approve" ? approveView() : S.view === "unit" ? unitView() : board();
+    const stale = S.view === "approve" && (P.outside.has(S.open) || (P.passOf(S.open) !== null && !G.checked));
+    return S.view === "board" ? board() : S.view === "approve" && !stale ? approveView() : unitView();
 }
 function act(a) {
-    if (S.view === "approve" && GATE.open && !GATE.limited) {
+    if (S.view === "approve" && GATE.open && !GATE.limited && (G.checked || !P.passOf(S.open)) && !P.outside.has(S.open)) {
         if (a.startsWith("staff:pick:")) {
             if (G.reason.trim()) {
                 G.who = a.slice(11);
@@ -10190,6 +10189,7 @@ function act(a) {
         S.view = "unit";
     }
     else if (k === "same") {
+        S.view = "unit";
         G.same = v === "yes";
         G.checked = false;
     }
@@ -10232,7 +10232,7 @@ function act(a) {
 function panel() {
     $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
     $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-    stateButtons($("#stateButtons"), ["lock_screen", "duress", "board", "vehicle", "may_leave", "differs", "too_early", "no_pass", "stolen", "drove_past", "held", "approve", "no_reason", "manager_pin", "outside"], (k) => {
+    stateButtons($("#stateButtons"), ["lock_screen", "duress", "board", "vehicle", "may_leave", "differs", "too_early", "no_pass", "stolen", "drove_past", "held", "approve", "no_reason", "outside"], (k) => {
         if (k === "lock_screen" || k === "duress") {
             GATE.lockNow();
             toBoard();
@@ -10242,7 +10242,7 @@ function panel() {
         GATE.goAfterPin(() => {
             seed();
             toBoard();
-            const bad = ["differs", "held", "approve", "no_reason", "manager_pin"].includes(k);
+            const bad = ["differs", "held", "approve", "no_reason"].includes(k);
             const id = { vehicle: "v1", may_leave: "v1", too_early: "v2", no_pass: "v3", drove_past: "v3", stolen: "v5", outside: "v4" }[k] ?? (bad ? "v1" : "");
             if (k === "stolen")
                 STOLEN = "v5";
@@ -10266,14 +10266,10 @@ function panel() {
                 act("passed:ask");
             if (k === "held")
                 act("hold");
-            if (k === "approve" || k === "no_reason" || k === "manager_pin")
+            if (k === "approve" || k === "no_reason")
                 act("ask");
             if (k === "no_reason")
                 act("staff:pick:o1");
-            if (k === "manager_pin") {
-                G.reason = t("gpo_reason_hint");
-                G.who = me() === "o1" ? "m1" : "o1";
-            }
             draw();
         });
         draw();
