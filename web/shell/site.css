@@ -361,3 +361,4 @@
 .ws-dlcard h2 { margin: 0; font-size: 1.25rem; }
 .ws-dlcard p { margin: 0; }
 .ws-dlcard p:not(.ws-soon) { color: var(--text-secondary); }
+.ws-panel p.ws-soon { color: var(--status-info-text); }
