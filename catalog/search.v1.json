@@ -1467,6 +1467,35 @@
    "old_names": []
   },
   {
+   "url": "https://lynkomni.com/check",
+   "kind": "product",
+   "title_key": "seo_title_www-check",
+   "description_key": "seo_desc_www-check",
+   "breadcrumb": [
+    "/",
+    "/check"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built",
+   "name": "LynkCheck",
+   "plain_key": "nm_check",
+   "old_names": []
+  },
+  {
+   "url": "https://lynkomni.com/verify",
+   "kind": "page",
+   "title_key": "seo_title_www-verify",
+   "description_key": "seo_desc_www-verify",
+   "breadcrumb": [
+    "/",
+    "/verify"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "planned"
+  },
+  {
    "url": "https://shop.lynkomni.com/{username}",
    "kind": "site",
    "title_key": "seo_title_shop-username",
@@ -1538,6 +1567,19 @@
    "breadcrumb": [
     "/{username}",
     "/{username}/betting"
+   ],
+   "langs": "all",
+   "build_section": 7,
+   "status": "planned"
+  },
+  {
+   "url": "https://shop.lynkomni.com/{username}/check",
+   "kind": "site",
+   "title_key": "seo_title_shop-username-check",
+   "description_key": "seo_desc_shop-username-check",
+   "breadcrumb": [
+    "/{username}",
+    "/{username}/check"
    ],
    "langs": "all",
    "build_section": 7,

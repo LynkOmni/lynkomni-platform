@@ -44,7 +44,7 @@ class Registers(unittest.TestCase):
     def test_llms_file_is_current_and_names_only_public_names(self):
         text = open(os.path.join(ROOT, "web", "site", "llms.txt"), encoding="utf-8").read()
         self.assertTrue(text.startswith("# LynkOmni\n"))
-        for engine in ("LynkMPay", "LynkCheckout", "LynkRecover"):
+        for engine in ("LynkMPay", "LynkCart", "LynkRecover"):
             self.assertNotIn(engine, text, "the internal payment engines are never promoted")
         self.assertIn("https://lynkomni.com/names", text)
 

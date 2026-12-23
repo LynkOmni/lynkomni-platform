@@ -26,7 +26,7 @@ CONSENT_SCOPES = {"health-pack": "business health pack (LynkStat Score and trend
 MAX_CONSENT_DAYS = {"health-pack": 90, "accountant": 365, "lender": 30, "developer-app": 365, "support": 1, "supplier-sell-through": 365, "location-share": 30}
 REGISTRATION_STEPS = ("profile", "registration", "tax_number", "bank_account")
 PAGES = ("overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "billing", "memberships", "privacy", "permissions", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "storefront", "trips", "collect",
-         "attendance", "tickets", "answers", "panel", "scan", "me")   # NEW UPDATE 4 (section 2): My details, My tickets, My answers, the LynkSurvey Panel
+         "attendance", "tickets", "answers", "panel", "scan", "me", "saved")   # NEW UPDATE 4 (section 2): My details, My tickets, My answers, the LynkSurvey Panel
 def _now(n): return time.time() if n is None else n
 
 
@@ -386,6 +386,18 @@ class Account:
         s.db.execute("update acct_idchecks set state=?, partner=?, answered=? where lover=?", (state, partner, _now(now), lover)); s.db.commit()
         if confirmed: s.emit(r[0], "IdentityCheckConfirmed", {"lynkid": s._lynkid(r[0]), "lover": lover, "partner": partner}, now)
         return state
+    def checks_of(s, person):
+        """The person's own identity checks as LynkCheck's engine reads them (the groundwork of My checks): the record, why it
+        was asked and the result; never a document, a name or a number."""
+        from core import checks as CK
+        return [{"lover": lover, "purpose": purpose, **CK.outcome("account.identity", state)}
+                for lover, purpose, state in s.db.execute("select lover, purpose, state from acct_idchecks where person=? order by requested, lover", (person,))]
+    def age_check_result(s, lover):
+        """The partner's age answer as LynkCheck's engine reads it: passed, not passed or waiting; never the date or the age."""
+        from core import checks as CK
+        r = s.db.execute("select state from acct_age_idchecks where lover=?", (lover,)).fetchone()
+        if not r: raise ValueError("no such age check")
+        return {"lover": lover, **CK.outcome("account.age_id", r[0])}
     def identity_confirmed(s, person):
         return s.db.execute("select 1 from acct_idchecks where person=? and state='confirmed'", (person,)).fetchone() is not None
     def change_username(s, person, new, now=None):

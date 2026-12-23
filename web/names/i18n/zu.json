@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
+ "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
  "texts": {
   "nm_academy": "Izifundo nokuqeqeshwa",
   "nm_acc": "Ukubalwa kwezimali",
@@ -20,6 +20,7 @@
   "nm_cctv": "Amakhamera okuphepha",
   "nm_cdisplay": "Isikrini esincane ngaphezu kwekhawunta",
   "nm_chat": "Ingxoxo yebhizinisi",
+  "nm_check": "Ukuhlola",
   "nm_checkout": "Izixhumanisi ne-QR zokukhokha",
   "nm_compare_title": "Yikuphi engikudingayo?",
   "nm_crest": "Ikhadi lesikweletu",

@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "be",
+ "native": "Беларуская",
+ "source_sha256": "4b50047c1409a9d78f36e52eb1b6226eb9400b28cb7552b455fe4b7d1a49558a",
+ "texts": {
+  "pp_book": "Кніга рэцэптаў",
+  "pp_fund": "Фонд на школьны дах",
+  "pp_gift": "Развітальны падарунак калезе",
+  "title": "Старонка аплаты"
+ }
+}

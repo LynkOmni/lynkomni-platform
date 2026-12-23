@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "package": "@lynkomni/icons",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "files": {
-    "brand.json": "7ebfc3fe0af7e8a764af1155cc8c4f2b4651283b8dbc7746eb3b6b302381bbed",
+    "brand.json": "aa97d18a144fd70a2f6b41b0fe6871fa4a9fd9c9d3571f3b64b4526e52e847b2",
     "email/logo-dark.png": "8af413240b54203239cdc64a5b1beb0e1fdaad1aba22c5b592c36a11ae5bdf19",
     "email/logo-dark@2x.png": "2dc2f31972ae940e84368c5f7ea2692b9a80706e52d2729f390f35ac0a469f8a",
     "email/logo-light.png": "c9b59c6c0b91f3d719ee060fe818981e1914d0394cb25358ccdbaaf38f8f8a02",
@@ -32,6 +32,7 @@
     "icons/lynkomni-icon-product-booking.svg": "46fb9c4a45810bd17753698d561db7520092e0558767b4072d51555d2a6c180c",
     "icons/lynkomni-icon-product-cctv.svg": "3f63796541f21522a133d5bd8e2c690e613a30ce23371bff37b2afb3e3db3553",
     "icons/lynkomni-icon-product-chat.svg": "7934293bc064e9a7b53422467ab0f60eb21eecbc184124b0928ac3e4ae1905bb",
+    "icons/lynkomni-icon-product-check.svg": "e0a2d854f993bf54f0b5d35848c4acd64fc9ed4967262ee6668c8999b453c336",
     "icons/lynkomni-icon-product-checkout.svg": "4c9c457fb5075d82587ce5cb9e5fd00f551353bf39be86127fbaf75a0b058f46",
     "icons/lynkomni-icon-product-crm.svg": "3c41c4ef6c19bdb3d7daab7631e99e7612f244875815cd8ba53f0f56c6fc7367",
     "icons/lynkomni-icon-product-dash.svg": "12d5cd7437162791caa9e74af6c11a5e995b87608c2a9de8f08c4b2733c7daca",

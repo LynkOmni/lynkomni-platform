@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "9d7b6da162078c654a188c97e5e02a98ba369171cdf4e89fc265b9c0632f092a",
  "texts": {
   "account_menu": "Akaun",
   "action_add": "Tambah yang pertama",
@@ -1466,6 +1466,9 @@
   "ppl_qu_j_left_from": "{n} orang pergi semasa menunggu di {section}",
   "ppl_qu_j_hidden": "{n} tiket berada dalam kumpulan kecil dan tidak ditunjukkan sendiri.",
   "ppl_qa_star_hint": "Tekan * untuk menyebut soalan contoh.",
-  "emk_em_motion_driver_phone": "Aplikasi pemandu"
+  "emk_em_motion_driver_phone": "Aplikasi pemandu",
+  "emk_em_motion_dispatch_desk": "Meja penghantaran",
+  "emk_em_sentry_control_room": "Bilik kawalan",
+  "emk_em_motion_tracker_phone": "Aplikasi penjejak"
  }
 }

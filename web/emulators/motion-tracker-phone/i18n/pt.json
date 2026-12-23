@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "pt",
+ "native": "Português",
+ "source_sha256": "fd7a5ac21bf6a73855373d8fd799710035c968a4b87947be50850222539e617e",
+ "texts": {
+  "mtp_agree": "Aceito",
+  "mtp_agree_1": "Apenas durante o seu turno.",
+  "mtp_agree_2": "Só o proprietário e os gerentes de {shop} a podem ver.",
+  "mtp_agree_3": "É apagada por si própria após o tempo definido pelo plano.",
+  "mtp_agree_4": "Pode parar a qualquer momento.",
+  "mtp_agree_title": "Partilhar a sua posição no trabalho",
+  "mtp_batt": "Bateria: {n}%",
+  "mtp_end": "Terminar o meu turno",
+  "mtp_kept": "Posições guardadas neste telefone: {n}. São enviadas quando houver ligação.",
+  "mtp_last": "Bateria quase vazia: foi enviada uma última mensagem.",
+  "mtp_left": "Excluídas por não fazerem sentido: {n}",
+  "mtp_low": "Bateria fraca: o telefone comunica com menos frequência.",
+  "mtp_marked": "Guardadas mas marcadas como incertas: {n}",
+  "mtp_moving": "Em movimento",
+  "mtp_off": "A sua posição não é partilhada",
+  "mtp_on": "A sua posição é partilhada com {shop}",
+  "mtp_pace": "Ritmo de envio: a cada {n} s",
+  "mtp_sent": "Posições enviadas: {n}",
+  "mtp_start": "Iniciar o meu turno",
+  "mtp_still": "Parado",
+  "mtp_stop": "Parar a partilha",
+  "mtp_why_shift": "Está fora do turno. Nada é guardado.",
+  "title": "Telefone localizador LynkMotion"
+ }
+}

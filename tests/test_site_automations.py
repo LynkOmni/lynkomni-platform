@@ -91,7 +91,7 @@ class SalesQuestions(unittest.TestCase):
         self.assertEqual(json.loads(json.dumps(m.cases(), sort_keys=True)), load("contract", "vectors", "sales-ask.v1.json"), "run python3 tools/sales_ask_vectors.py")
 
     def test_the_engines_are_never_offered_as_products(self):
-        for name in ("LynkMPay", "LynkCheckout", "LynkRecover"): self.assertEqual(sa.answer(f"How much is {name}?")["kind"], "not_sure")
+        for name in ("LynkMPay", "LynkCart", "LynkRecover"): self.assertEqual(sa.answer(f"How much is {name}?")["kind"], "not_sure")
 
 
 class ApiPriceList(unittest.TestCase):
