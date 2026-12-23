@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "4c328e6207854aff132e66e88922f10e0465cac40a2ef90b6f0b40d07c9a7e0d",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Lägg till den första",
@@ -1466,6 +1466,7 @@
   "ppl_qu_j_left_from": "{n} personer gick medan de väntade vid {section}",
   "ppl_qu_j_hidden": "{n} lappar finns i mindre grupper och visas inte för sig.",
   "ppl_qa_star_hint": "Tryck på * för att säga en exempelfråga.",
-  "emk_em_motion_driver_phone": "Förarapp"
+  "emk_em_motion_driver_phone": "Förarapp",
+  "emk_em_motion_tracker_phone": "Spårarapp"
  }
 }

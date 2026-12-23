@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "4c328e6207854aff132e66e88922f10e0465cac40a2ef90b6f0b40d07c9a7e0d",
  "texts": {
   "account_menu": "Teugatupe",
   "action_add": "Faaopoopo le muamua",
@@ -1466,6 +1466,7 @@
   "ppl_qu_j_left_from": "Tagata e {n} na o ese aʻo faatali i le {section}",
   "ppl_qu_j_hidden": "Tiketi e {n} o loo i vaega laiti ma e le faaalia na o latou.",
   "ppl_qa_star_hint": "Oomi * e taʻu ai se fesili faataʻitaʻi.",
-  "emk_em_motion_driver_phone": "Polokalame a le avetaʻavale"
+  "emk_em_motion_driver_phone": "Polokalame a le avetaʻavale",
+  "emk_em_motion_tracker_phone": "Polokalame tulituliloa"
  }
 }

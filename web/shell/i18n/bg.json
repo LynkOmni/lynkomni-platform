@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "4c328e6207854aff132e66e88922f10e0465cac40a2ef90b6f0b40d07c9a7e0d",
  "texts": {
   "account_menu": "Профил",
   "action_add": "Добавете първия",
@@ -1466,6 +1466,7 @@
   "ppl_qu_j_left_from": "Тръгнали си, докато чакат при {section}: {n}",
   "ppl_qu_j_hidden": "Билети в по-малки групи, непоказани отделно: {n}.",
   "ppl_qa_star_hint": "Натиснете *, за да кажете примерен въпрос.",
-  "emk_em_motion_driver_phone": "Приложение за шофьори"
+  "emk_em_motion_driver_phone": "Приложение за шофьори",
+  "emk_em_motion_tracker_phone": "Приложение тракер"
  }
 }

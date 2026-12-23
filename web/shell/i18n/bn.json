@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "4c328e6207854aff132e66e88922f10e0465cac40a2ef90b6f0b40d07c9a7e0d",
  "texts": {
   "account_menu": "অ্যাকাউন্ট",
   "action_add": "প্রথমটি যোগ করুন",
@@ -1466,6 +1466,7 @@
   "ppl_qu_j_left_from": "{section}-এ অপেক্ষার সময় {n} জন চলে গেছেন",
   "ppl_qu_j_hidden": "{n}টি টিকিট ছোট দলে আছে আর আলাদা করে দেখানো হয় না।",
   "ppl_qa_star_hint": "উদাহরণ প্রশ্ন বলতে * চাপুন।",
-  "emk_em_motion_driver_phone": "চালকের অ্যাপ"
+  "emk_em_motion_driver_phone": "চালকের অ্যাপ",
+  "emk_em_motion_tracker_phone": "ট্র্যাকার অ্যাপ"
  }
 }

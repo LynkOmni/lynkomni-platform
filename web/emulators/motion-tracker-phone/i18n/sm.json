@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "fd7a5ac21bf6a73855373d8fd799710035c968a4b87947be50850222539e617e",
+ "texts": {
+  "mtp_agree": "Ou te malie",
+  "mtp_agree_1": "Na o le taimi o lau sifi.",
+  "mtp_agree_2": "E na o le pule ma pule faʻatonu o {shop} e mafai ona vaʻai i ai.",
+  "mtp_agree_3": "E tape lava e ia pe a mavae le taimi ua faʻatulaga e le fuafuaga.",
+  "mtp_agree_4": "E mafai ona e taofi i soʻo se taimi.",
+  "mtp_agree_title": "Faʻasoa lou tulaga i le galuega",
+  "mtp_batt": "Maa: {n}%",
+  "mtp_end": "Faʻauma laʻu sifi",
+  "mtp_kept": "Tulaga o loʻo teuina i lenei telefoni: {n}. E lafo pe a iai se fesoʻotaʻiga.",
+  "mtp_last": "Ua toeitiiti uma le maa: ua lafo le feʻau mulimuli.",
+  "mtp_left": "Ua tuʻua ona e lē talafeagai: {n}",
+  "mtp_low": "Ua maualalo le maa: ua seāseā lipoti le telefoni.",
+  "mtp_marked": "Ua teuina ae ua faʻailogaina e lē mautinoa: {n}",
+  "mtp_moving": "O loʻo gaioi",
+  "mtp_off": "E lē o faʻasoaina lou tulaga",
+  "mtp_on": "O loʻo faʻasoa lou tulaga ma {shop}",
+  "mtp_pace": "Saoasaoa o lipoti: i le {n} sekone uma",
+  "mtp_sent": "Tulaga ua lafo: {n}",
+  "mtp_start": "Amata laʻu sifi",
+  "mtp_still": "O loʻo tu",
+  "mtp_stop": "Taofi le faʻasoa",
+  "mtp_why_shift": "E te lē o galue. E leai se mea e teuina.",
+  "title": "Telefoni tulituliloa a le LynkMotion"
+ }
+}
