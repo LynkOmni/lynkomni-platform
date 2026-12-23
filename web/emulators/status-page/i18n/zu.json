@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "da104a7849adccaa1d1f9fa92e9f16e932040ebb20343830ec62681c00840627",
+ "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
  "texts": {
   "stu_affects": "Kuthinta",
   "stu_all_normal": "Zonke izinsizakalo zisebenza ngokujwayelekile.",
@@ -94,6 +94,7 @@
   "stu_x_changes": "Izinsuku zokuvuselela manje zihlolwa nsuku zonke.",
   "stu_x_done": "Sivuselele isitifiketi sahlola isifunda ngasinye.",
   "stu_x_effect": "Ukungena okusha kwehlulekile. Amadivayisi abesevele engenile aqhubeke nokusebenza.",
-  "title": "Ikhasi lesimo sezinsizakalo"
+  "title": "Ikhasi lesimo sezinsizakalo",
+  "stu_mine": "Okulandelayo"
  }
 }

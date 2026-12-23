@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "da104a7849adccaa1d1f9fa92e9f16e932040ebb20343830ec62681c00840627",
+ "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
  "texts": {
   "stu_affects": "Afeta",
   "stu_all_normal": "Todos os serviços estão a funcionar normalmente.",
@@ -94,6 +94,7 @@
   "stu_x_changes": "As datas de renovação são agora verificadas todos os dias.",
   "stu_x_done": "Renovámos o certificado e verificámos cada região.",
   "stu_x_effect": "Os novos inícios de sessão falharam. Os dispositivos com sessão já iniciada continuaram a funcionar.",
-  "title": "Página de estado dos serviços"
+  "title": "Página de estado dos serviços",
+  "stu_mine": "O que segue"
  }
 }

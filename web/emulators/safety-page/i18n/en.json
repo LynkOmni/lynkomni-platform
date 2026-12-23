@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "797e800fd120b2db10c76ac4eda4343178ed61e56fa6b9d8e98efd595fee6e34",
+ "source_sha256": "cf5d0dc198740c2d0d97735aae80d78adbd3f9751c39c88d5e320aab1b0721d3",
  "texts": {
   "sfr_about": "Decisions about you",
   "sfr_again": "Report something else",
@@ -96,6 +96,8 @@
   "sfr_x_facts": "The maker told us that this bag is a copy.",
   "sfr_x_item": "Leather bag",
   "sfr_x_restored": "The receipt shows that the bag is real.",
-  "title": "Safety page"
+  "title": "Safety page",
+  "sfr_call": "Call {number}",
+  "sfr_call_in": "Emergency number in {country}:"
  }
 }

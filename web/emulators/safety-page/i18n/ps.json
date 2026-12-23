@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "797e800fd120b2db10c76ac4eda4343178ed61e56fa6b9d8e98efd595fee6e34",
+ "source_sha256": "cf5d0dc198740c2d0d97735aae80d78adbd3f9751c39c88d5e320aab1b0721d3",
  "texts": {
   "sfr_about": "ستاسو په اړه پرېکړې",
   "sfr_again": "د بل شي راپور ورکړئ",
@@ -96,6 +96,8 @@
   "sfr_x_facts": "جوړوونکي موږ ته وویل چې دا کڅوړه جعلي ده.",
   "sfr_x_item": "د څرمن کڅوړه",
   "sfr_x_restored": "رسید ښيي چې کڅوړه اصلي ده.",
-  "title": "د خوندیتوب پاڼه"
+  "title": "د خوندیتوب پاڼه",
+  "sfr_call": "{number} ته زنګ ووهئ",
+  "sfr_call_in": "په {country} کې بیړنۍ شمېره:"
  }
 }

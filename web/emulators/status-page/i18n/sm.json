@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "da104a7849adccaa1d1f9fa92e9f16e932040ebb20343830ec62681c00840627",
+ "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
  "texts": {
   "stu_affects": "E aafia ai",
   "stu_all_normal": "O loo galulue lelei auaunaga uma.",
@@ -94,6 +94,7 @@
   "stu_x_changes": "Ua siakiina nei aso faafou i aso uma.",
   "stu_x_done": "Na matou faafouina le tusi faamaonia ma siaki itulagi taitasi.",
   "stu_x_effect": "Na le manuia saini fou i totonu. Sa galulue pea masini ua uma ona saini i totonu.",
-  "title": "Itulau o le tulaga o auaunaga"
+  "title": "Itulau o le tulaga o auaunaga",
+  "stu_mine": "Mea o loʻo e mulimuli ai"
  }
 }

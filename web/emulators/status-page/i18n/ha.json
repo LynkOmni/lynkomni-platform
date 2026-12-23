@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "da104a7849adccaa1d1f9fa92e9f16e932040ebb20343830ec62681c00840627",
+ "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
  "texts": {
   "stu_affects": "Ya shafi",
   "stu_all_normal": "Dukkan ayyuka suna aiki yadda ya kamata.",
@@ -94,6 +94,7 @@
   "stu_x_changes": "Yanzu ana duba ranakun sabuntawa kowace rana.",
   "stu_x_done": "Mun sabunta takardar shaidar kuma mun duba kowane yanki.",
   "stu_x_effect": "Sabbin shiga sun gaza. Na'urorin da suka riga suka shiga sun ci gaba da aiki.",
-  "title": "Shafin yanayin ayyuka"
+  "title": "Shafin yanayin ayyuka",
+  "stu_mine": "Abubuwan da kuke bi"
  }
 }

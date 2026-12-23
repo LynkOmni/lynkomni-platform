@@ -3,12 +3,14 @@
  *  page adds the person's own reports (their step only) and the decisions about them, each with its rule, facts, who found it and how
  *  to ask for another look. Text on a tinted box is the primary text colour. Words: prefix sfr_. Acts are sfr:<what>:<id>. */
 import { SAFETY_RULES } from "./safety.generated.js";
-import { saDue, saReasons } from "./safetylive.js";
+import { saDue, saReasons, saUrgent } from "./safetylive.js";
 import type { LiveSafety, SaReason, SaTarget, SaThing } from "./safetylive.js";
 import { sortedOptions } from "./menuorder.js";
 import { noticeHtml } from "./errorbox.js";
 
-export interface SfLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; lang: string; when: (at: number) => string }
+export interface SfLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; lang: string; when: (at: number) => string;
+  /** The country's emergency numbers from its pack, the main one first, only when confirmed from an official source; else none. */
+  emergency?: { country: string; numbers: readonly string[] } }
 export interface SfForm { attached: SaTarget | null; kind: SaThing; ref: string; reason: SaReason | ""; text: string; noName: boolean; bad: "" | "ref" | "reason" | "wait" | "own"; sent: string }
 export interface SfState { account: string; now: number; online: boolean; form: SfForm; appeal: string; why: string; missing: boolean; waiting: SfForm[]; check: string; checked: string }
 /** A report made offline: kept, and never shown as sent or numbered before it is. */
@@ -20,10 +22,15 @@ const sfP = (L: SfLook, text: string, cls = ""): string => `<p${cls ? ` class="$
 const sfSelect = (L: SfLook, id: string, dataIn: string, label: string, opts: readonly { value: string; label: string }[], now: string, first = ""): string =>
   `<label class="sfr-field" for="${id}"><span>${L.esc(label)}</span><select id="${id}" data-in="${dataIn}">${first ? `<option value=""${now === "" ? " selected" : ""}>${L.esc(first)}</option>` : ""}${opts.map((o) => `<option value="${L.esc(o.value)}"${o.value === now ? " selected" : ""}>${L.esc(o.label)}</option>`).join("")}</select></label>`;
 
+/** Danger to a person: the local emergency number at once, one tap to call it. LynkOmni never makes the call and is no emergency service. */
+export function emergencyHtml(L: SfLook): string {
+  const e = L.emergency, calls = e?.numbers.length ? `${sfP(L, L.t("sfr_call_in", { country: e.country }))}<div class="sfr-btns">${e.numbers.map((n, i) => `<a class="sfr-call${i === 0 ? " sfr-primary" : ""}" href="tel:${L.esc(n.replace(/\D/g, ""))}">${L.esc(L.t("sfr_call", { number: n }))}</a>`).join("")}</div>` : "";
+  return noticeHtml(L.t, { level: "warning", text: L.t("sfr_danger") }) + calls;
+}
 /** The one report form. Attached: only what is wrong is asked. Danger shows the emergency line at once. */
 export function reportFormHtml(L: SfLook, f: SfForm, o: { now: number; account: string }): string {
-  if (f.sent === QUEUED) return `<section class="sfr-card">${noticeHtml(L.t, { level: "info", text: L.t("sfr_queued") })}<div class="sfr-btns">${sfBtn(L, "sfr:again", "sfr_again")}</div></section>`;
-  if (f.sent) return `<section class="sfr-card">${noticeHtml(L.t, { level: "success", text: L.t("sfr_sent", { id: f.sent }) })}${sfP(L, L.t("sfr_sent_next"))}<div class="sfr-btns">${sfBtn(L, "sfr:again", "sfr_again")}</div></section>`;
+  if (f.sent === QUEUED) return `<section class="sfr-card">${noticeHtml(L.t, { level: "info", text: L.t("sfr_queued") })}${f.reason !== "" && saUrgent(f.reason) ? emergencyHtml(L) : ""}<div class="sfr-btns">${sfBtn(L, "sfr:again", "sfr_again")}</div></section>`;
+  if (f.sent) return `<section class="sfr-card">${noticeHtml(L.t, { level: "success", text: L.t("sfr_sent", { id: f.sent }) })}${sfP(L, L.t("sfr_sent_next"))}${f.reason !== "" && saUrgent(f.reason) ? emergencyHtml(L) : ""}<div class="sfr-btns">${sfBtn(L, "sfr:again", "sfr_again")}</div></section>`;
   const things = sortedOptions((Object.keys(SAFETY_RULES.things) as SaThing[]).map((k) => ({ value: k as string, label: L.t(`sfr_k_${k}`) })), L.lang).rest;
   const sorted = sortedOptions(saReasons(f.kind).filter((k) => k !== "other" && k !== "danger").map((k) => ({ value: k as string, label: L.t(`sfr_r_${k}`) })), L.lang).rest;
   const reasons = [{ value: "danger", label: L.t("sfr_r_danger") }, ...sorted, { value: "other", label: L.t("sfr_r_other") }];   // danger is always first, something else always last
@@ -33,7 +40,7 @@ export function reportFormHtml(L: SfLook, f: SfForm, o: { now: number; account: 
   return `<section class="sfr-card"><h2>${L.esc(L.t("sfr_new"))}</h2>${what}
     ${sfSelect(L, "sfReason", "sfr:reason", L.t("sfr_reason"), reasons, f.reason, L.t("sfr_choose"))}
     ${f.bad === "reason" ? noticeHtml(L.t, { level: "error", text: L.t("sfr_reason_missing"), fix: { label: L.t("sfr_reason"), focus: "sfReason" } }) : ""}
-    ${f.reason === "danger" || f.reason === "threat" || f.reason === "child" ? noticeHtml(L.t, { level: "warning", text: L.t("sfr_danger") }) : ""}
+    ${f.reason !== "" && saUrgent(f.reason) ? emergencyHtml(L) : ""}
     <label class="sfr-field" for="sfText"><span>${L.esc(L.t("sfr_text"))}</span><textarea id="sfText" rows="3" maxlength="${SAFETY_RULES.text_max}" data-in="sfr:text" data-draft="safety:new" placeholder="${L.esc(L.t("sfr_text_hint"))}">${L.esc(f.text)}</textarea></label>
     ${o.account ? `<label class="sfr-tick"><input type="checkbox" data-in="sfr:noname"${f.noName ? " checked" : ""}><span>${L.esc(L.t("sfr_noname"))}</span></label>` : ""}
     ${f.bad === "wait" || f.bad === "own" ? noticeHtml(L.t, { level: "error", text: L.t(`sfr_${f.bad}`), how: L.t(`sfr_${f.bad}_how`) }) : ""}

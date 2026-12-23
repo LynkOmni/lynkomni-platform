@@ -321,7 +321,7 @@ def _phone(r):
     return {"code": r["code"], "prefix": r["prefix"], "main": r["main"], "mobile": kind(r["mobile"]), "any": kind(r["any"])}
 
 
-def country_packs(phone=True):
+def country_packs(phone=True, safety=False):
     """Every country pack as the emulator's country chooser sees it, the sample pack first. What works in a country is read
     from the provider ledger, so a pack alone never switches a partner-backed method or service on."""
     ITEMS = {i["id"]: i for i in providers.items()}
@@ -345,6 +345,8 @@ def country_packs(phone=True):
             "card_networks": pack.get("card_networks") or [], "wallets": pack.get("wallets") or [], "providers": pack.get("providers") or [],
             # phone numbering rules (section 4C point 1, tools/country_phone.py): dialling code, lengths, groups and sample
             **({"ph": _phone(pack.get("phone"))} if phone else {}),
+            # emergency numbers read from an official source (tools/country_safety.py), only on pages with the report form
+            **({"em": pack["safety"]["emergency"]} if safety and pack["safety"]["confirmed"] else {}),
         }
     return {SAMPLE: out.pop(SAMPLE), **out}
 
@@ -500,7 +502,8 @@ def main(emulator):
     with open(os.path.join(ROOT, "design", "tokens.v1.json"), encoding="utf-8") as f:
         states = json.load(f)["states"]
     icons = {i: brand.icon_svg(i) for i in icons_used(emulator)}
-    packs = country_packs(phone="ts/src/fields.js" in open(os.path.join(ROOT, "web", "emulators", emulator, "app.ts"), encoding="utf-8").read())
+    src = open(os.path.join(ROOT, "web", "emulators", emulator, "app.ts"), encoding="utf-8").read()
+    packs = country_packs(phone="ts/src/fields.js" in src, safety="ts/src/safetyview.js" in src)
     off = providers.when_off("payments")
     pic = {th: visuals.get(off["visual"], th) for th in ("light", "dark")}
     # every screen state's picture (blueprint 41 B: every state is designed), in both themes and the sunlight contrast set

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "da104a7849adccaa1d1f9fa92e9f16e932040ebb20343830ec62681c00840627",
+ "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
  "texts": {
   "stu_affects": "Betrifft",
   "stu_all_normal": "Alle Dienste laufen normal.",
@@ -94,6 +94,7 @@
   "stu_x_changes": "Die Erneuerungstermine werden jetzt täglich geprüft.",
   "stu_x_done": "Wir haben das Zertifikat erneuert und jede Region geprüft.",
   "stu_x_effect": "Neue Anmeldungen schlugen fehl. Bereits angemeldete Geräte funktionierten weiter.",
-  "title": "Seite zum Dienststatus"
+  "title": "Seite zum Dienststatus",
+  "stu_mine": "Was Sie verfolgen"
  }
 }

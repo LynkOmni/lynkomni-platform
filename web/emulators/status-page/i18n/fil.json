@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "da104a7849adccaa1d1f9fa92e9f16e932040ebb20343830ec62681c00840627",
+ "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
  "texts": {
   "stu_affects": "Apektado",
   "stu_all_normal": "Normal na tumatakbo ang lahat ng serbisyo.",
@@ -94,6 +94,7 @@
   "stu_x_changes": "Sinusuri na ngayon ang mga petsa ng pag-renew bawat araw.",
   "stu_x_done": "Ni-renew namin ang certificate at sinuri ang bawat rehiyon.",
   "stu_x_effect": "Pumalya ang mga bagong pag-sign in. Patuloy na gumana ang mga device na naka-sign in na.",
-  "title": "Pahina ng status ng mga serbisyo"
+  "title": "Pahina ng status ng mga serbisyo",
+  "stu_mine": "Mga sinusubaybayan mo"
  }
 }

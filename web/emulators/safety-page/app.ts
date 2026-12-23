@@ -30,7 +30,9 @@ const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`statu
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); });
 const WAIT = new PageWait();
 const NOW = Math.floor(Date.now() / 86_400_000) * 1440 + 600;                      // today, 10:00 UTC
-const look = (): SfLook => ({ t, esc, lang: W.htmlLang(), when: (at) => new Intl.DateTimeFormat(C.locale(), at - V.now > 14 * 1440 ? { day: "numeric", month: "short", year: "numeric" } : { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(at * 60_000) });
+/** The country's emergency numbers, only from its pack and only when read from an official source (tools/country_safety.py). */
+const emergency = (): { country: string; numbers: readonly string[] } => { const p = C.pack(); let name = p.name; try { name = new Intl.DisplayNames([W.htmlLang()], { type: "region" }).of(p.code) ?? p.name; } catch { /* the pack's own name */ } return { country: name, numbers: p.em ?? [] }; };
+const look = (): SfLook => ({ t, esc, emergency: emergency(), lang: W.htmlLang(), when: (at) => new Intl.DateTimeFormat(C.locale(), at - V.now > 14 * 1440 ? { day: "numeric", month: "short", year: "numeric" } : { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(at * 60_000) });
 /** Sample numbers in the real format's shape; real ones come only from the cloud. */
 let minted = 0;
 const make = (): LiveSafety => { minted = 0; return new LiveSafety([{ id: "ines", desk: "safety" }, { id: "omar", desk: "safety" }, { id: "li", desk: "safety" }, { id: "sam", desk: "security" }], () => `LORPT-SAMPLE-${++minted}`, (code) => `LO${code}-`); };

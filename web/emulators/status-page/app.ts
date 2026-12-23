@@ -23,8 +23,8 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-type Stage = "normal" | "investigating" | "identified" | "monitoring" | "resolved" | "reviewed" | "planned" | "in_progress" | "running_late" | "elsewhere";
-const STAGES: readonly Stage[] = ["normal", "investigating", "identified", "monitoring", "resolved", "reviewed", "planned", "in_progress", "running_late", "elsewhere"];
+type Stage = "normal" | "investigating" | "identified" | "monitoring" | "resolved" | "reviewed" | "planned" | "in_progress" | "running_late" | "elsewhere" | "following";
+const STAGES: readonly Stage[] = ["normal", "investigating", "identified", "monitoring", "resolved", "reviewed", "planned", "in_progress", "running_late", "elsewhere", "following"];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "identified", ticks: 0 };
 const V: StuState = { account: "reader", open: "", asking: "", online: true, at: 0, figures: [] };
 const KEPT: StFollow[] = [];                  // what the reader follows, kept while the sample is rebuilt
@@ -61,7 +61,7 @@ function sample(stage: Stage): LiveStatus {
   const done = st.plan("lead", { services: ["pos", "acc"], countries: [], from: NOW - 9 * DAY, to: NOW - 9 * DAY + 60 }, NOW - 12 * DAY).id ?? "";
   st.begin("eng", done, NOW - 9 * DAY); st.finish("eng", done, NOW - 9 * DAY + 55);
   const steps = ["investigating", "identified", "monitoring", "resolved"] as const, at = steps.indexOf(stage as (typeof steps)[number]);
-  if (at >= 0 || stage === "elsewhere") {
+  if (at >= 0 || stage === "elsewhere" || stage === "following") {
     const id = st.suggest("probe", { kind: "payments_waiting", services: ["pos", "inv"], countries: [stage === "elsewhere" ? other : here], partner: "payments", state: "partly_down", at: NOW - 50 }).id ?? "";
     st.confirm("eng", id, NOW - 46);
     if (at >= 1 || stage === "elsewhere") st.update("eng", id, "identified", NOW - 30);
@@ -79,7 +79,7 @@ function sample(stage: Stage): LiveStatus {
     const id = st.plan("lead", { services: ["chat", "files"], countries: [], from, to: from + 120 }, from - 3 * DAY).id ?? "";
     st.begin("eng", id, from);
   }
-  for (const f of KEPT) st.follow(f.account, f.scope, f.id, f.channel);
+  for (const f of KEPT) st.follow(f.account, f.scope, f.id, f.channel, f.since ?? 0);
   return st;
 }
 function page(): string {
@@ -113,7 +113,7 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + anyDeviceHtml(t);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), STAGES, (k) => { S.stage = (STAGES as readonly string[]).includes(k) ? (k as Stage) : "normal"; V.open = ""; V.asking = ""; draw(); });
+  stateButtons($("#stateButtons"), STAGES, (k) => { S.stage = (STAGES as readonly string[]).includes(k) ? (k as Stage) : "normal"; V.open = ""; V.asking = ""; KEPT.length = 0; if (k === "following") KEPT.push({ account: V.account, scope: "service", id: "pos", channel: "push", since: 0 }, { account: V.account, scope: "service", id: "acc", channel: "email", since: 0 }, { account: V.account, scope: "country", id: C.pack().code, channel: "bell", since: 0 }); draw(); });
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? "";
