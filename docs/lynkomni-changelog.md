@@ -2,9 +2,39 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.282.0 (2026-12-23)
+LynkMotion tracker phone (pull request #434, lane M4, section 7B; merged in train 4 of 23 December).
+- A worker's own phone can be the tracker, only after they agree and only during their shift, with sharing stopped in one tap, in all 51 languages.
+
+## v0.281.0 (2026-12-23)
+Developers tab, Track box and sticky button (pull request #432, lane M1, section 5; merged in train 4 of 23 December).
+- Pricing has a Developers tab with the price of every API, read from billing.
+- The home and support pages have a Track box: type a tracking number and open its page, with short help.
+- On a phone, product and pricing pages keep their main button in reach at the bottom.
+
+## v0.280.0 (2026-12-23)
+Customer data under purpose limits (pull request #430, lane M5, enterprise step 11; merged in train 4 of 23 December).
+- LynkCRM finds the same person across services and joins only by a person's decision, undone exactly; audiences are used only for the purpose people agreed to; copies, corrections and deletions reach every service; country rules count only after a recorded legal review. Johnny's CRM-07B passed.
+
+## v0.279.0 (2026-12-23)
+Ten support automations (pull request #429, lane M2, section 6; merged in train 4 of 23 December).
+- Ten section 6 automations now run on LynkSupport's and LynkFAQ's own engines, each at the level the register gives it.
+
+## v0.278.0 (2026-12-23)
+LynkSafety (pull request #428, lane M2, section 6; merged in train 4 of 23 December).
+- The safety page (lynkomni.com/safety) with its engine. Anyone reports something harmful with or without an account, sees what happens next, and can appeal. Danger, a child or a threat goes first, and the page says to contact local emergency services first.
+
+## v0.277.0 (2026-12-23)
+LynkSupport (pull request #427, lane M2, section 6; merged in train 4 of 23 December).
+- The support page (lynkomni.com/support) with its engine. A person asks by topic, sees when the team answers, writes to a person, follows the request in place and says whether it was solved. Safety, security and fraud are always open and go first.
+
+## v0.276.0 (2026-12-23)
+Saved posts (pull request #426, lane M3, section 7; merged in train 4 of 23 December).
+- LynkBlog posts can be kept on the device and read offline. Only the device holds a saved post.
+
 ## v0.275.1 (2026-12-23)
 Checks fix (Lynk Build M).
-- The screen checks now run in 12 parts, not 10. Each part had grown to 22 to 24 minutes against a 25 minute limit, and one part ran out of time on main after train 3. The typing check moved from part 5, the longest part, to part 12, the shortest. No screen changed.
+- The screen checks now run in 12 parts, not 10. Each part had grown to 22 to 24 minutes against a 25 minute limit, and one part ran out of time on main after train 3. The typing check now runs as two halves in two parts (lane M5's fix). No screen changed.
 - The owner's rule "always say What next" is now in the rules file, so every session reads it from the code too.
 
 ## v0.275.0 (2026-12-23)
