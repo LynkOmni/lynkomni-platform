@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-z3jgvHn+KJ6L+rj4M0mTTydwC3l12IR33x+qz0SIlSk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-KSN8AMWB1dvo0s3cBgktabxsWGkPUMnN0lXXTieCSh0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Sea Bridge on LynkTab</title>
 <meta name="description" content="Interactive emulator of the tablet in the wheelhouse with LynkMotion Sea: sign in with your own PIN, check what stands against leaving, follow the voyage and the arrival time, keep the anchor watch and the logbook, and confirm the daily report. The red Man overboard button works at once, even on the lock screen. It is advisory: it does not replace the radio, charts or an emergency beacon.">
@@ -10910,13 +10910,16 @@ function seed(k = "") {
     E.addCertificate("cal", "master", day(k === "warnings" || k === "no_reason" ? -3 : 90), "o1");
     TRIP = E.plan({ vessel: BOAT, ref: "V-12", skipper: "sky", line: LINE, width_m: 2_000, leave: T0, deadline: T0 + (k === "late" ? 2 * H : 4 * H), crew: ["cal"], by: "sky" }).id;
     const over = k === "return" || k === "warnings" || k === "no_reason";
-    if (k !== "weather_unknown")
-        E.setForecast({ voyage: TRIP, source: "sample", made: n0 - H, hours: Array.from({ length: 16 }, (_, i) => ({ t: n0 - H + i * H, wind_mms: over && i > 3 ? 15_000 : 7_000, wave_mm: 900 })) });
+    const forecast = () => { if (k !== "weather_unknown")
+        E.setForecast({ voyage: TRIP, source: "sample", made: n0 - H, hours: Array.from({ length: 16 }, (_, i) => ({ t: n0 - H + i * H, wind_mms: over && i > 3 ? 15_000 : 7_000, wave_mm: 900 })) }); };
+    if (!away)
+        forecast();
     E.count(TRIP, 32, 0, "sky");
     if (away) {
         AGO = 6_000;
         E.readFuel(BOAT, T0, 400_000, "sky");
-        E.depart(TRIP, T0, "sky", over ? "x" : "");
+        E.depart(TRIP, T0, "sky");
+        forecast();
         AGO = 4_000;
         E.write({ vessel: BOAT, voyage: TRIP, t: then(), kind: "engine", note: t("brg_what_hint"), by: "cal" });
         AGO = 0;
@@ -11055,7 +11058,7 @@ function said(e) {
     if (e.kind === "incident" && over)
         return `${t("brg_mob")}: ${ending(over[1])}`;
     if (e.kind === "departure" && m && m[1].split(", ").every((x) => SEA.before.needs_reason.includes(x)))
-        return `${m[1].split(", ").map((x) => warnText(x)).join(" ")} ${m[2]}`;
+        return `${m[1].split(", ").map((x) => (x === "weather_over_limits" ? `${t("brg_weather")}.` : warnText(x))).join(" ")} ${m[2]}`;
     return e.note;
 }
 const kindWord = (k) => (k === "departure" ? t("brg_k_departure") : k === "arrival" ? t("brg_k_arrival") : k === "engine" ? t("brg_k_engine") : k === "watch" ? t("brg_k_watch") : k === "drill" ? t("brg_k_drill") : k === "fuel" ? t("brg_k_fuel") : k === "weather" ? t("brg_weather") : k === "incident" ? t("brg_k_incident") : t("brg_k_other"));

@@ -73,10 +73,11 @@ function seed(k = ""): void {
   E.addCertificate("sky", "master", day(200), "o1"); E.addCertificate("cal", "master", day(k === "warnings" || k === "no_reason" ? -3 : 90), "o1");
   TRIP = E.plan({ vessel: BOAT, ref: "V-12", skipper: "sky", line: LINE, width_m: 2_000, leave: T0, deadline: T0 + (k === "late" ? 2 * H : 4 * H), crew: ["cal"], by: "sky" }).id!;
   const over = k === "return" || k === "warnings" || k === "no_reason";
-  if (k !== "weather_unknown") E.setForecast({ voyage: TRIP, source: "sample", made: n0 - H, hours: Array.from({ length: 16 }, (_, i) => ({ t: n0 - H + i * H, wind_mms: over && i > 3 ? 15_000 : 7_000, wave_mm: 900 })) });
+  const forecast = (): void => { if (k !== "weather_unknown") E.setForecast({ voyage: TRIP, source: "sample", made: n0 - H, hours: Array.from({ length: 16 }, (_, i) => ({ t: n0 - H + i * H, wind_mms: over && i > 3 ? 15_000 : 7_000, wave_mm: 900 })) }); };
+  if (!away) forecast();
   E.count(TRIP, 32, 0, "sky");
   if (away) {
-    AGO = 6_000; E.readFuel(BOAT, T0, 400_000, "sky"); E.depart(TRIP, T0, "sky", over ? "x" : ""); AGO = 4_000; E.write({ vessel: BOAT, voyage: TRIP, t: then(), kind: "engine", note: t("brg_what_hint"), by: "cal" });
+    AGO = 6_000; E.readFuel(BOAT, T0, 400_000, "sky"); E.depart(TRIP, T0, "sky"); forecast(); AGO = 4_000; E.write({ vessel: BOAT, voyage: TRIP, t: then(), kind: "engine", note: t("brg_what_hint"), by: "cal" });
     AGO = 0; E.readFuel(BOAT, n0, 310_000, "sky"); MOVE = k === "off_route" ? "off" : "sail";
   }
   if (["holding", "dragged", "no_position"].includes(k)) {
@@ -171,11 +172,12 @@ function voyageView(): string {
     : `<section class="card" aria-label="${esc(t("brg_port"))}">${F.msg ? noticeHtml(t, { level: "error", text: F.msg, field: "port", how: t("fd_type_again") }) : ""}${field("port", t("brg_port"), F.port, t("brg_port_hint"))}<div class="acts"><button class="primary" data-act="arrive">${esc(t("brg_arrived"))}</button><button class="secondary" data-act="arrive:last">${esc(t("brg_end"))}</button></div></section>`;
   return `${head}${v.state === "in_port" ? port : ""}<div class="pair">${sail}${weatherCard()}${v.state === "in_port" ? "" : port}${people()}</div>`;
 }
-/** What a logbook line says. The engine's own words for a warning or an outcome are shown in the reader's language. */
+/** What a logbook line says. The engine's own words for a warning or an outcome are shown in the reader's language; the weather that stood
+ *  against leaving is named without a time, because the line belongs to its own day and not to today's forecast. */
 function said(e: VoLogLine): string {
   const over = /^man overboard: (\w+)$/.exec(e.note), m = /^([a-z_]+(?:, [a-z_]+)*): (.*)$/s.exec(e.note);
   if (e.kind === "incident" && over) return `${t("brg_mob")}: ${ending(over[1]!)}`;
-  if (e.kind === "departure" && m && m[1]!.split(", ").every((x) => (SEA.before.needs_reason as readonly string[]).includes(x))) return `${m[1]!.split(", ").map((x) => warnText(x as VoWarn)).join(" ")} ${m[2]}`;
+  if (e.kind === "departure" && m && m[1]!.split(", ").every((x) => (SEA.before.needs_reason as readonly string[]).includes(x))) return `${m[1]!.split(", ").map((x) => (x === "weather_over_limits" ? `${t("brg_weather")}.` : warnText(x as VoWarn))).join(" ")} ${m[2]}`;
   return e.note;
 }
 const kindWord = (k: string): string => (k === "departure" ? t("brg_k_departure") : k === "arrival" ? t("brg_k_arrival") : k === "engine" ? t("brg_k_engine") : k === "watch" ? t("brg_k_watch") : k === "drill" ? t("brg_k_drill") : k === "fuel" ? t("brg_k_fuel") : k === "weather" ? t("brg_weather") : k === "incident" ? t("brg_k_incident") : t("brg_k_other"));
