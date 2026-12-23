@@ -587,6 +587,10 @@
     {
      "file": "services/messages.py",
      "token": "SandboxSender"
+    },
+    {
+     "file": "services/emails.py",
+     "token": "SandboxEmailDoor"
     }
    ],
    "when_off": {
@@ -4276,8 +4280,13 @@
    "blocks": [],
    "status": "pending",
    "why_not_now": "There is no hosting account yet (owner action, Google Cloud account) and the search engine accounts are opened when the website goes live (REMINDER items 13 and 18).",
-   "placeholders": [],
-   "done_when": "The deploy step runs tools/publish_site.py with the last published pages.json, puts the files on the static host with their headers and redirects, and only then sends the changed addresses to IndexNow; Search Console and Bing Webmaster read the sitemap.",
+   "placeholders": [
+     {
+      "file": "services/search_measure.py",
+      "token": "SandboxSearchReports"
+     }
+    ],
+   "done_when": "The deploy step runs tools/publish_site.py with the last published pages.json, puts the files on the static host with their headers and redirects, and only then sends the changed addresses to IndexNow; Search Console and Bing Webmaster read the sitemap, and services/search_measure.py reads their daily reports through a real SearchReports.",
    "blocks_note": "the website and LynkOmni Lite being open to the public"
   }
  ],
