@@ -172,6 +172,16 @@ def language_packs(emulator):
         if folder.endswith("pos") or (folder.endswith("shell") and emulator not in ("browser-frame", "account-site")):   # devices carry only the shell words they can show
             keep = used_keys(emulator, shared.get("en", {}).get("texts", {}).keys())
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
+        if folder.endswith("blog"):   # LynkBlog's pages carry the blog's words, Saved posts (ts/src/savedposts.ts) only its own: neither carries the other's (size budget)
+            texts = shared.get("en", {}).get("texts", {})
+            keep = set(texts)
+            if "blogview" not in imported_modules(emulator):   # the words its own code names, and those of the sample posts it shows
+                import re
+                with open(os.path.join(ROOT, "ts", "src", "savedsample.generated.ts"), encoding="utf-8") as f:
+                    keep &= imported_literals(emulator) | set(re.findall(r'"(lb_[a-z0-9_]+)"', f.read()))
+            if not imports_part(emulator, "savedposts.ts"):
+                keep = {k for k in keep if not k.startswith("lb_sv_") or k in imported_literals(emulator)}
+            shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
         if folder.endswith("shell") and part_words_left_out(emulator):
             out = part_words_left_out(emulator)
             # a word the page's own code uses always stays, even under another part's prefix (owner report 2026-11-19: the queue

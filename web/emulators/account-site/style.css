@@ -185,7 +185,7 @@ button, input, select { font: inherit; color: inherit; }
 .sp-post h1 { margin: 0; font-size: var(--text-24); }
 .sp-lead { margin: 0; color: var(--text-secondary); }
 .sp-body { display: grid; gap: 10px; }
-.sp-body h2 { margin: 8px 0 0; font-size: var(--text-18); }
+.sp-body h2 { margin: 8px 0 0; font-size: var(--text-20); }
 .sp-body h3 { margin: 4px 0 0; font-size: var(--text-16); }
 .sp-body p, .sp-body ul, .sp-body blockquote { margin: 0; }
 .sp-body ul { padding-inline-start: 20px; display: grid; gap: 4px; }
@@ -194,5 +194,6 @@ button, input, select { font: inherit; color: inherit; }
 .sp-callout svg, .sp-alt svg, .sp-fact svg, .sp-asof svg { flex: none; inline-size: 18px; block-size: 18px; margin-block-start: 2px; }
 .sp-callout, .sp-fact, .sp-product { padding: 10px 12px; border-radius: var(--radius-card); background: var(--brand-subtle); color: var(--text-primary); }
 .sp-product { margin: 0; }
+.sp-callout .lpl, .sp-fact .lpl, .sp-product .lpl { color: inherit; }   /* on the tinted box the plain word keeps the text colour, so it keeps its contrast */
 .sp-alt, .sp-asof { color: var(--text-secondary); font-size: var(--text-14); }
 .sp-code { margin: 0; padding: 10px 12px; border-radius: var(--radius-card); background: var(--bg-subtle); overflow-x: auto; }
