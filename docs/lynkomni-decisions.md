@@ -4,6 +4,7 @@ Every decision the owner made, newest first. Lines are never deleted: a changed 
 
 | Date | Decision | Applied in |
 |---|---|---|
+| 2026-12-23 | Owner hard rule: every reply of every LynkOmni session ends with What next, and the session carries on without waiting for "Go". (v0.275.1) | v0.275.1 |
 | 2026-12-23 | LynkCheck's first engine piece (catch-up by M): the three results are passed, not passed and please check, with waiting while a partner or a person has not answered. The already built checks keep their own records and prices and are never counted against LynkCheck's plan. A phone owner answer of "partial" or "no match" is not passed (the person is told how to fix), never please check. (v0.275.0) | v0.275.0 |
 | 2026-12-23 | CHECK UPDATE (owner: "Add", with all 102 improvements): LynkCheck is a full service and its own billing family outside LynkSuite, $0/$9/$29/$79 per organisation, extras 500 cases for $3 and 5,000 codes for $2, partner checks at the partner's price plus LynkOmni's 10%. Master blueprint section 117; build table 117.16; home build section 7. M's choices for the owner to change if he wishes: menu group People, product menu "People and Service", the mark (a seal with a tick). (v0.274.0) | v0.274.0 |
 | 2026-12-23 | LynkCheckout is renamed LynkCart (owner: "Ok note the change LynkCart"), because LynkCheck and LynkCheckout sounded alike. Nothing else about the service changes. Open for the owner: the plain word (Checkout or Cart); it stays "Pay links & QR" until he decides. (v0.273.0) | v0.273.0 |
