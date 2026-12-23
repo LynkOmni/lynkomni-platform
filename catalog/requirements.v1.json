@@ -950,7 +950,7 @@
    "doors": [],
    "step": 11,
    "text": "Demand forecasts, MRP, safety stock, lead times, lot sizing and planner workbench",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "PLN-002",
@@ -962,7 +962,7 @@
    ],
    "step": 11,
    "text": "Freight cost allocation, landed cost and carrier invoice reconciliation",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "WH-001",
@@ -996,7 +996,7 @@
    "doors": [],
    "step": 11,
    "text": "Directed put-away and picking, waves, handling units, labels and dispatch",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "MFG-001",
@@ -1028,7 +1028,7 @@
    "doors": [],
    "step": 11,
    "text": "Engineering revisions, change orders and effectivity",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "EAM-001",
@@ -1040,7 +1040,7 @@
    ],
    "step": 11,
    "text": "Equipment, maintenance plans, work orders, spares and downtime; costs through finance",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "PRJ-001",
@@ -3490,8 +3490,8 @@
     "MFG-003",
     "EAM-001"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_stk02.test.ts; project doc claude/lynkomni-stk02-test.md"
   },
   {
    "id": "PLT-01",

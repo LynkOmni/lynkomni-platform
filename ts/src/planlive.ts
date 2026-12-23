@@ -11,11 +11,11 @@ import type { LiveMaking } from "./makinglive.js";
 import type { LiveSales } from "./saleslive.js";
 import type { LiveBooks } from "./acclive.js";
 
-const PL = SUPPLY.planning, LN = SUPPLY.landed;
-export type PlRule = (typeof PL.lot_rules)[number];
-export type PlMsg = (typeof PL.messages)[number];
-export type LnKind = (typeof LN.kinds)[number];
-export type LnBasis = (typeof LN.bases)[number];
+const SN_PL = SUPPLY.planning, SN_LN = SUPPLY.landed;
+export type PlRule = (typeof SN_PL.lot_rules)[number];
+export type PlMsg = (typeof SN_PL.messages)[number];
+export type LnKind = (typeof SN_LN.kinds)[number];
+export type LnBasis = (typeof SN_LN.bases)[number];
 export interface PlRes { ok: boolean; why?: string; id?: string; value?: number }
 export interface PlPerson { id: string; role: string }
 /** How an item is supplied at a warehouse. size: the fixed quantity, or the multiple; days: how far one order looks ahead. */
@@ -69,24 +69,24 @@ export class LivePlanning {
   setting = (sku: string, wh: string): PlSetting | undefined => this.settings.find((s) => s.sku === sku && s.wh === wh);
   set(o: Partial<PlSetting> & { sku: string; wh: string }, by: string): PlRes {
     const s: PlSetting = { source: "buy", lead: 0, safety: 0, rule: "exact", size: 0, days: 0, supplier: "", price: 0, ...o };
-    if (!this.may(by, PL.plan)) return { ok: false, why: "fa_why_role" };
+    if (!this.may(by, SN_PL.plan)) return { ok: false, why: "fa_why_role" };
     if (!this.stock.item(s.sku)) return { ok: false, why: "st_why_sku" };
     if (!s.wh.trim()) return { ok: false, why: "wh_why_wh" };
-    if (!plZero(s.lead) || s.lead > 365 || !plZero(s.safety) || !plZero(s.price) || !(PL.lot_rules as readonly string[]).includes(s.rule) || !(PL.sources as readonly string[]).includes(s.source)) return { ok: false, why: "sn_why_setting" };
-    if ((s.rule === "fixed" || s.rule === "multiple") && !plQty(s.size)) return { ok: false, why: "sn_why_size" };
-    if (s.rule === "period" && (!plQty(s.days) || s.days > 92)) return { ok: false, why: "sn_why_size" };
+    if (!plZero(s.lead) || s.lead > 365 || !plZero(s.safety) || !plZero(s.price) || !(SN_PL.lot_rules as readonly string[]).includes(s.rule) || !(SN_PL.sources as readonly string[]).includes(s.source)) return { ok: false, why: "sn_why_setting" };
+    if ((s.rule === "fixed" || s.rule === "multiple") && !plQty(s.size)) return { ok: false, why: "sn_why_setting" };
+    if (s.rule === "period" && (!plQty(s.days) || s.days > 92)) return { ok: false, why: "sn_why_setting" };
     this.settings = this.settings.filter((x) => !(x.sku === s.sku && x.wh === s.wh)); this.settings.push(s); return { ok: true, id: s.sku };
   }
   /** What left in each of the last full months, and their average: the forecast from history (none without a full set). */
   history(sku: string, wh: string): { months: { month: string; qty: number }[]; mean: number | null } {
     const months: { month: string; qty: number }[] = []; let m = this.today().slice(0, 7);
-    for (let i = 0; i < PL.forecast_months; i++) { m = plAdd(`${m}-01`, -1).slice(0, 7); months.unshift({ month: m, qty: this.stock.moves.filter((x) => x.sku === sku && x.wh === wh && ["sale", "deliver", "to_production", "maintenance"].includes(x.kind) && x.day.startsWith(m)).reduce((s, x) => s + Math.abs(x.qty), 0) }); }
+    for (let i = 0; i < SN_PL.forecast_months; i++) { m = plAdd(`${m}-01`, -1).slice(0, 7); months.unshift({ month: m, qty: this.stock.moves.filter((x) => x.sku === sku && x.wh === wh && ["sale", "deliver", "to_production", "maintenance"].includes(x.kind) && x.day.startsWith(m)).reduce((s, x) => s + Math.abs(x.qty), 0) }); }
     const first = this.stock.moves.filter((x) => x.sku === sku && x.wh === wh).map((x) => x.day).sort()[0];
     return { months, mean: first && first.slice(0, 7) <= months[0]!.month ? Math.round(months.reduce((s, x) => s + x.qty, 0) / months.length) : null };
   }
   /** A month's forecast: from history as it stands, or typed with a reason. */
   forecast(o: { sku: string; wh: string; month: string; qty?: number; reason?: string }, by: string): PlRes {
-    if (!this.may(by, PL.plan)) return { ok: false, why: "fa_why_role" };
+    if (!this.may(by, SN_PL.plan)) return { ok: false, why: "fa_why_role" };
     if (!this.stock.item(o.sku)) return { ok: false, why: "st_why_sku" };
     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(o.month) || o.month < this.today().slice(0, 7)) return { ok: false, why: "fa_why_date" };
     const typed = o.qty !== undefined, qty = typed ? o.qty! : this.history(o.sku, o.wh).mean;
@@ -98,13 +98,13 @@ export class LivePlanning {
   }
   /** Products before their parts, to any depth the register allows. */
   private levels(day: string): Map<string, number> {
-    const lv = new Map<string, number>(), walk = (sku: string, d: number): void => { if (d > PL.max_depth || (lv.get(sku) ?? -1) >= d) return; lv.set(sku, d); for (const p of this.doors.parts?.(sku, 1_000_000, day) ?? []) walk(p.sku, d + 1); };
+    const lv = new Map<string, number>(), walk = (sku: string, d: number): void => { if (d > SN_PL.max_depth || (lv.get(sku) ?? -1) >= d) return; lv.set(sku, d); for (const p of this.doors.parts?.(sku, 1_000_000, day) ?? []) walk(p.sku, d + 1); };
     for (const s of this.settings) walk(s.sku, 0); return lv;
   }
   run(by: string): PlRes {
-    if (!this.may(by, PL.plan)) return { ok: false, why: "fa_why_role" };
+    if (!this.may(by, SN_PL.plan)) return { ok: false, why: "fa_why_role" };
     if (!this.settings.length) return { ok: false, why: "sn_why_none" };
-    const today = this.today(), end = plAdd(today, PL.horizon_days), open = this.doors.needs().filter((n) => n.day <= end), id = `MRP-${1000 + ++this.n}`, needs = new Map<string, PlNeed[]>(), key = (s: string, w: string): string => `${s}@${w}`;
+    const today = this.today(), end = plAdd(today, SN_PL.horizon_days), open = this.doors.needs().filter((n) => n.day <= end), id = `MRP-${1000 + ++this.n}`, needs = new Map<string, PlNeed[]>(), key = (s: string, w: string): string => `${s}@${w}`;
     const need = (n: PlNeed): void => { const k = key(n.sku, n.wh); needs.set(k, [...(needs.get(k) ?? []), n]); };
     open.forEach(need);
     for (const f of this.forecasts) {                                                             // the forecast less what customers already ordered for that month
@@ -131,7 +131,7 @@ export class LivePlanning {
   release(line: string, by: string): PlRes {
     const run = this.latest(), l = run?.lines.find((x) => x.id === line);
     if (!run || !l || l.order) return { ok: false, why: "acl_why_state" };
-    if (!this.may(by, PL.release)) return { ok: false, why: "so_why_role" };
+    if (!this.may(by, SN_PL.release)) return { ok: false, why: "so_why_role" };
     if (run.day !== this.today()) return { ok: false, why: "sn_why_old_run" };
     const s = this.setting(l.sku, l.wh)!, r = l.source === "buy" ? this.doors.buy?.(l, s, by) : this.doors.make?.(l, by);
     if (!r?.ok || !r.id) return { ok: false, why: r?.why ?? "acl_why_state" };
@@ -166,12 +166,12 @@ export class LiveLanded {
   shipment = (no: string): LnShipment | undefined => this.shipments.find((s) => s.no === no);
   /** The receipts an import brought, and what each extra cost was agreed at. */
   open(o: { name: string; basis: LnBasis; receipts: string[]; grams?: Record<string, number>; charges: { kind: LnKind; carrier: string; agreed: number }[] }, by: string): PlRes {
-    if (!this.may(by, LN.prepare)) return { ok: false, why: "fa_why_role" };
+    if (!this.may(by, SN_LN.prepare)) return { ok: false, why: "fa_why_role" };
     const got = this.stock.moves.filter((m) => m.kind === "receive" && o.receipts.includes(m.ref)), lines: LnLine[] = got.map((m) => ({ receipt: m.ref, sku: m.sku, qty: m.qty, value: m.cost, grams: mulDiv(m.qty, o.grams?.[m.sku] ?? 0, 1000) }));
-    if (!o.name.trim()) return { ok: false, why: "sn_why_name" };
+    if (!o.name.trim()) return { ok: false, why: "crl_why_name" };
     if (!lines.length || o.receipts.some((r) => !lines.some((l) => l.receipt === r)) || new Set(lines.map((l) => `${l.receipt}|${l.sku}`)).size !== lines.length) return { ok: false, why: "sn_why_receipts" };
-    if (!(LN.bases as readonly string[]).includes(o.basis) || lines.some((l) => !this.base(o.basis, l))) return { ok: false, why: "sn_why_basis" };
-    if (!o.charges.length || o.charges.some((c) => !(LN.kinds as readonly string[]).includes(c.kind) || !c.carrier.trim() || !plQty(c.agreed))) return { ok: false, why: "sn_why_charge" };
+    if (!(SN_LN.bases as readonly string[]).includes(o.basis) || lines.some((l) => !this.base(o.basis, l))) return { ok: false, why: "sn_why_basis" };
+    if (!o.charges.length || o.charges.some((c) => !(SN_LN.kinds as readonly string[]).includes(c.kind) || !c.carrier.trim() || !plQty(c.agreed))) return { ok: false, why: "sn_why_charge" };
     const no = `IMP-${1000 + ++this.n}`;
     this.shipments.push({ no, name: o.name.trim(), basis: o.basis, lines, by, day: this.today(), charges: o.charges.map((c) => ({ kind: c.kind, carrier: c.carrier.trim(), agreed: c.agreed, billed: 0, number: "", bill: "", by: "", over: 0, state: "agreed", accepted: "", reason: "", kept: 0, gone: 0, shares: [] })) });
     return { ok: true, id: no };
@@ -180,10 +180,10 @@ export class LiveLanded {
   /** The carrier's bill against what was agreed. Over by more than the tolerance it waits; else it goes to LynkAcc for approval. */
   bill(no: string, i: number, o: { number: string; amount: number }, by: string): PlRes {
     const s = this.shipment(no), c = s?.charges[i]; if (!s || !c || c.state !== "agreed") return { ok: false, why: "acl_why_state" };
-    if (!this.may(by, LN.prepare)) return { ok: false, why: "fa_why_role" };
+    if (!this.may(by, SN_LN.prepare)) return { ok: false, why: "fa_why_role" };
     if (!o.number.trim()) return { ok: false, why: "acl_why_invoice_no" };
     if (!plQty(o.amount)) return { ok: false, why: "acl_why_amount" };
-    const over = Math.max(0, o.amount - c.agreed), held = over > mulDiv(c.agreed, LN.tolerance_bp, 10000);
+    const over = Math.max(0, o.amount - c.agreed), held = over > mulDiv(c.agreed, SN_LN.tolerance_bp, 10000);
     c.billed = o.amount; c.number = o.number.trim(); c.by = by; c.over = over;
     if (held) { c.state = "held"; return { ok: true, value: over }; }
     return this.enter(s, c);
@@ -196,19 +196,19 @@ export class LiveLanded {
   /** Too much is accepted by someone else with a reason, or sent back: the charge waits for a right bill. */
   accept(no: string, i: number, who: string, reason: string): PlRes {
     const s = this.shipment(no), c = s?.charges[i]; if (!s || !c || c.state !== "held") return { ok: false, why: "acl_why_state" };
-    if (who === c.by) return { ok: false, why: "acl_why_own" }; if (!this.may(who, LN.accept)) return { ok: false, why: "so_why_role" };
+    if (who === c.by) return { ok: false, why: "acl_why_own" }; if (!this.may(who, SN_LN.accept)) return { ok: false, why: "so_why_role" };
     if (!reason.trim()) return { ok: false, why: "ct_why_reason" };
     c.accepted = who; c.reason = reason.trim(); return this.enter(s, c);
   }
   sendBack(no: string, i: number, who: string, reason: string): PlRes {
     const c = this.shipment(no)?.charges[i]; if (!c || c.state !== "held") return { ok: false, why: "acl_why_state" };
-    if (!this.may(who, LN.prepare)) return { ok: false, why: "fa_why_role" }; if (!reason.trim()) return { ok: false, why: "ct_why_reason" };
+    if (!this.may(who, SN_LN.prepare)) return { ok: false, why: "fa_why_role" }; if (!reason.trim()) return { ok: false, why: "ct_why_reason" };
     c.state = "agreed"; c.billed = 0; c.over = 0; c.number = ""; c.reason = reason.trim(); return { ok: true };
   }
   /** An approved bill is shared over the shipment's lines, once: what is still here is worth more, what is gone cost more. */
   share(no: string, i: number, by: string): PlRes {
     const s = this.shipment(no), c = s?.charges[i]; if (!s || !c || c.state !== "billed") return { ok: false, why: "acl_why_state" };
-    if (!this.may(by, LN.prepare)) return { ok: false, why: "fa_why_role" };
+    if (!this.may(by, SN_LN.prepare)) return { ok: false, why: "fa_why_role" };
     if (!this.books().bills.some((b) => b.id === c.bill && b.approvedBy)) return { ok: false, why: "sn_why_bill" };
     if (s.lines.some((l) => this.stock.transfers.some((t) => t.lines.some((x) => x.sku === l.sku && x.layers.some((y) => y.qty > 0 && y.ref === l.receipt))))) return { ok: false, why: "sn_why_transit" };
     const total = s.lines.reduce((n, l) => n + this.base(s.basis, l), 0); let seen = 0, done = 0;

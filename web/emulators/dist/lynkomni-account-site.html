@@ -1572,6 +1572,10 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .ag-doc { border: 1px solid var(--border-strong); border-radius: var(--radius-card); padding: 12px 16px; background: var(--bg-surface); margin-block-start: 8px; }
 .ag-doc p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .of-field > .note + button { margin-block-start: 6px; align-self: flex-start; }   /* a button under a field note never touches it (found on Bills in: It is right) */
+.sn-label { display: flex; gap: 16px; align-items: center; padding: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); max-inline-size: 360px; }
+.sn-label .qr-code { flex: 0 0 120px; inline-size: 120px; block-size: 120px; }
+.sn-label p { margin: 4px 0 0; }
+.sn-do > button { overflow-wrap: normal; min-inline-size: min-content; }
 
 /* Sign-up, sign-in, Can't sign in? and the security page (ts/src/waysview.ts, section 4C points 3 and 5). Design tokens only;
    logical properties so right-to-left mirrors; text wraps in every language; corners from the token shapes. */
