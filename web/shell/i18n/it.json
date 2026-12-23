@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "3e963f65281ff40a4171cd51b3010200541c7d2a1e424f75b20fd1791fb9cb5b",
+ "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
  "texts": {
   "account_menu": "Account",
   "action_add": "Aggiungi il primo",
@@ -1470,6 +1470,13 @@
   "your_handle_user": "Il tuo nome utente",
   "ra_none": "Questo dispositivo non ha una voce per questa lingua.",
   "ra_read": "Leggi ad alta voce",
-  "ra_stop": "Interrompi la lettura"
+  "ra_stop": "Interrompi la lettura",
+  "ex_title": "In questa schermata",
+  "ex_tap": "Scegliete una riga per vedere dove si trova. Non viene premuto nulla.",
+  "ex_press": "Potete premere",
+  "ex_fill": "Potete compilare o scegliere",
+  "ex_more": "e altri {n}",
+  "ex_off": "Non disponibile ora: {why}",
+  "ex_none": "In questa schermata non c'è nulla da premere."
  }
 }

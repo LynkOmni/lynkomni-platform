@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "3e963f65281ff40a4171cd51b3010200541c7d2a1e424f75b20fd1791fb9cb5b",
+ "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
  "texts": {
   "account_menu": "Cont",
   "action_add": "Adăugați primul",
@@ -1470,6 +1470,13 @@
   "your_handle_user": "Numele tău de utilizator",
   "ra_none": "Acest dispozitiv nu are voce pentru această limbă.",
   "ra_read": "Citește cu voce tare",
-  "ra_stop": "Oprește citirea"
+  "ra_stop": "Oprește citirea",
+  "ex_title": "Pe acest ecran",
+  "ex_tap": "Alegeți un rând ca să vedeți unde se află. Nu se apasă nimic.",
+  "ex_press": "Puteți apăsa",
+  "ex_fill": "Puteți completa sau alege",
+  "ex_more": "și încă {n}",
+  "ex_off": "Indisponibil acum: {why}",
+  "ex_none": "Nu este nimic de apăsat pe acest ecran."
  }
 }

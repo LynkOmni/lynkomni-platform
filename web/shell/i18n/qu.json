@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "3e963f65281ff40a4171cd51b3010200541c7d2a1e424f75b20fd1791fb9cb5b",
+ "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Ñawpaq kaqta yapay",
@@ -1470,6 +1470,13 @@
   "your_handle_user": "Usuario sutiyki",
   "ra_none": "Kay dispositivopi manam kay simipaq kunka kanchu.",
   "ra_read": "Kallpawan ñawinchay",
-  "ra_stop": "Ñawinchayta sayachiy"
+  "ra_stop": "Ñawinchayta sayachiy",
+  "ex_title": "Kay pantallapi",
+  "ex_tap": "Huk siq'ita akllay maypi kasqanta rikunaykipaq. Manam imapas ñit'ikunchu.",
+  "ex_press": "Kayta ñit'iyta atinki",
+  "ex_fill": "Kayta hunt'ayta utaq akllayta atinki",
+  "ex_more": "hinaspa {n} aswan",
+  "ex_off": "Kunan mana kanchu: {why}",
+  "ex_none": "Kay pantallapi manam ñit'inapaq kanchu."
  }
 }

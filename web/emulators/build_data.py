@@ -73,8 +73,8 @@ def _packs(base):
 
 # The MASTER UPDATE section 1 parts (the bell, sign-in parts, LynkAssist, breadcrumbs): their words travel only in a file that
 # shows them, so a device that does not import them never carries their words (size budget).
-PART_MODULES = ("devicekit.ts", "signin.ts", "notify.ts", "assist.ts", "breadcrumbs.ts", "attenddesk.ts", "queuedesk.ts", "surveydesk.ts", "peoplehub.ts", "afterpay.ts", "officeview.ts", "workview.ts", "waysview.ts", "ads.ts", "hints.ts", "emkit.ts", "placeholder.ts", "brandview.ts")   # ads and hints: their words travel only with pages that import them
-PART_WORDS = {"signin.ts": ("pin_", "match_"), "notify.ts": ("ntf_", "msg_"), "assist.ts": ("as_",), "breadcrumbs.ts": ("crumbs",), "peopleparts.ts": ("ppl_",),
+PART_MODULES = ("explain.ts", "devicekit.ts", "signin.ts", "notify.ts", "assist.ts", "breadcrumbs.ts", "attenddesk.ts", "queuedesk.ts", "surveydesk.ts", "peoplehub.ts", "afterpay.ts", "officeview.ts", "workview.ts", "waysview.ts", "ads.ts", "hints.ts", "emkit.ts", "placeholder.ts", "brandview.ts")   # ads and hints: their words travel only with pages that import them
+PART_WORDS = {"explain.ts": ("ex_",), "signin.ts": ("pin_", "match_"), "notify.ts": ("ntf_", "msg_"), "assist.ts": ("as_",), "breadcrumbs.ts": ("crumbs",), "peopleparts.ts": ("ppl_",),
               "attenddesk.ts": ("ppl_at_",), "queuedesk.ts": ("ppl_qu_",), "surveydesk.ts": ("ppl_sv_",),   # build section 3B: each desk's own words travel only with that desk
               "emkit.ts": ("emk_",), "emulatorpanel.ts": ("emp_",),
               "appshell.ts": ("nv_",), "chatview.ts": ("ch_",), "assistview.ts": ("at_",), "wrongview.ts": ("aw_",), "officeview.ts": ("of_",), "workview.ts": ("wk_",), "waysview.ts": ("wy_",),
@@ -186,6 +186,9 @@ def language_packs(emulator):
         want = {f"hp_a_{a['id']}_{x}" for a in helpreg["articles"] if a["audience"] == "everyone" and (level != "safety" or a["topic"] == "safety") for x in ["t", "s"] + ([f"b{i + 1}" for i in range(a["body"])] if level != "short" else [])}
         arts = _packs(os.path.join(ROOT, helpreg["articles_from"]))
         own = {lang: {**own[lang], "texts": {**{k: x for k, x in arts[lang]["texts"].items() if k in want}, **own[lang]["texts"]}} for lang in own}
+    if imports_part(emulator, "explain.ts"):                          # the device's help opens "Working without internet" in place (build section 6)
+        arts = _packs(os.path.join(ROOT, helpreg["articles_from"]))
+        own = {lang: {**own[lang], "texts": {**{k: x for k, x in arts[lang]["texts"].items() if k in ("hp_a_offline_s", "hp_a_offline_b1")}, **own[lang]["texts"]}} for lang in own}
     if imports_part(emulator, "readaloud.ts"):                        # Read this aloud travels with every page that has it (build section 6)
         shell = _packs(os.path.join(ROOT, "web", "shell"))
         own = {lang: {**own[lang], "texts": {**{k: x for k, x in shell[lang]["texts"].items() if k.startswith("ra_")}, **own[lang]["texts"]}} for lang in own}

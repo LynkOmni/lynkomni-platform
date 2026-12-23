@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "3e963f65281ff40a4171cd51b3010200541c7d2a1e424f75b20fd1791fb9cb5b",
+ "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
  "texts": {
   "account_menu": "Hesap",
   "action_add": "İlkini ekle",
@@ -1470,6 +1470,13 @@
   "your_handle_user": "Kullanıcı adınız",
   "ra_none": "Bu cihazda bu dil için ses yok.",
   "ra_read": "Sesli oku",
-  "ra_stop": "Okumayı durdur"
+  "ra_stop": "Okumayı durdur",
+  "ex_title": "Bu ekranda",
+  "ex_tap": "Nerede olduğunu görmek için bir satır seçin. Hiçbir şeye basılmaz.",
+  "ex_press": "Basabilirsiniz",
+  "ex_fill": "Doldurabilir veya seçebilirsiniz",
+  "ex_more": "ve {n} tane daha",
+  "ex_off": "Şu anda kullanılamıyor: {why}",
+  "ex_none": "Bu ekranda basılacak bir şey yok."
  }
 }

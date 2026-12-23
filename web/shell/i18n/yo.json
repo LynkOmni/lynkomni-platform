@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "3e963f65281ff40a4171cd51b3010200541c7d2a1e424f75b20fd1791fb9cb5b",
+ "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
  "texts": {
   "account_menu": "Àkáǹtì",
   "action_add": "Ṣàfikún àkọ́kọ́",
@@ -1470,6 +1470,13 @@
   "your_handle_user": "Orúkọ olùmúlò rẹ",
   "ra_none": "Ẹ̀rọ yìí kò ní ohùn fún èdè yìí.",
   "ra_read": "Kà á sókè",
-  "ra_stop": "Dá kíkà dúró"
+  "ra_stop": "Dá kíkà dúró",
+  "ex_title": "Lórí ojú ìwòye yìí",
+  "ex_tap": "Ẹ yan ìlà kan láti rí ibi tí ó wà. A kò ní tẹ ohunkóhun.",
+  "ex_press": "Ẹ lè tẹ",
+  "ex_fill": "Ẹ lè kún tàbí yan",
+  "ex_more": "àti {n} míràn",
+  "ex_off": "Kò sí báyìí: {why}",
+  "ex_none": "Kò sí ohun tí ẹ máa tẹ̀ lórí ojú ìwòye yìí."
  }
 }

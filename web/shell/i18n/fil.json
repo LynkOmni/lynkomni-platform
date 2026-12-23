@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "3e963f65281ff40a4171cd51b3010200541c7d2a1e424f75b20fd1791fb9cb5b",
+ "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
  "texts": {
   "account_menu": "Account",
   "action_add": "Idagdag ang una",
@@ -1470,6 +1470,13 @@
   "your_handle_user": "Ang username mo",
   "ra_none": "Walang boses ang device na ito para sa wikang ito.",
   "ra_read": "Basahin nang malakas",
-  "ra_stop": "Ihinto ang pagbasa"
+  "ra_stop": "Ihinto ang pagbasa",
+  "ex_title": "Sa screen na ito",
+  "ex_tap": "Pumili ng linya para makita kung nasaan ito. Walang pipindutin.",
+  "ex_press": "Maaari mong pindutin",
+  "ex_fill": "Maaari mong punan o piliin",
+  "ex_more": "at {n} pa",
+  "ex_off": "Hindi available ngayon: {why}",
+  "ex_none": "Walang mapipindot sa screen na ito."
  }
 }

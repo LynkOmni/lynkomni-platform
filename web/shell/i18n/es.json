@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "3e963f65281ff40a4171cd51b3010200541c7d2a1e424f75b20fd1791fb9cb5b",
+ "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Añadir el primero",
@@ -1470,6 +1470,13 @@
   "your_handle_user": "Tu nombre de usuario",
   "ra_none": "Este dispositivo no tiene voz para este idioma.",
   "ra_read": "Leer en voz alta",
-  "ra_stop": "Dejar de leer"
+  "ra_stop": "Dejar de leer",
+  "ex_title": "En esta pantalla",
+  "ex_tap": "Elija una línea para ver dónde está. No se pulsa nada.",
+  "ex_press": "Puede pulsar",
+  "ex_fill": "Puede rellenar o elegir",
+  "ex_more": "y {n} más",
+  "ex_off": "No disponible ahora: {why}",
+  "ex_none": "No hay nada que pulsar en esta pantalla."
  }
 }

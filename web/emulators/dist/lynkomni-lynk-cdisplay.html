@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Za/jPETf5e3aX+r2Ytt0sxGUEPOi76A5PJbBRUtWc5Y='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-8FLSvgB2QTk7Ho4LL/zHR9cLW0CBUl4SSPJapTn7FPc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkCDisplay</title>
 <meta name="description" content="Interactive emulator of LynkCDisplay, the small LynkQueue screen above each counter: the ticket being served there, flashing when a new ticket is called, back soon and closed, with or without internet.">
@@ -5662,6 +5662,69 @@ function knowledgeFor(i18n, lang) {
     return kcache.entries;
 }
 
+// ---- ts/src/explain.js
+const EX_MANY = 3, EX_MAX = 60;
+const exFamily = (r) => { const f = r.act.includes(":") ? r.act.slice(0, r.act.lastIndexOf(":")) : /^\D+\d+$/.test(r.act) ? r.act.replace(/\d+$/, "#") : ""; return f && `${r.kind}|${r.look ?? ""}|${f}`; };
+function explainLines(raw) {
+    const seen = new Set(), rows = raw.filter((r) => { const k = `${r.kind}|${r.label}`; if (r.label === "" || seen.has(k))
+        return false; seen.add(k); return true; });
+    const n = new Map();
+    for (const r of rows) {
+        const f = exFamily(r);
+        if (f)
+            n.set(f, (n.get(f) ?? 0) + 1);
+    }
+    const done = new Set(), out = [];
+    for (const r of rows) {
+        const f = exFamily(r), many = f !== "" && n.get(f) > EX_MANY;
+        if (many && done.has(f))
+            continue;
+        if (many)
+            done.add(f);
+        out.push({ ...r, more: many ? n.get(f) - 1 : 0 });
+    }
+    return out.slice(0, EX_MAX);
+}
+const EX_ALL = "button, a[href], [data-act], input, select, textarea", EX_SKIP = ".dsh-scrim, .dsh-bar, .mo-part, .mo-strip, .crumbs, [aria-hidden='true'], [hidden], [inert]";
+const exWords = (s) => (s ?? "").replace(/\s+/g, " ").trim().slice(0, 80);
+function explainFind(root) {
+    return Array.from(root.querySelectorAll(EX_ALL)).filter((e) => e.getAttribute("tabindex") !== "-1" && e.getAttribute("type") !== "hidden" && !e.closest(EX_SKIP) && e.dataset["act"] !== "" && e.getClientRects().length > 0);
+}
+function exLabel(e) {
+    const own = exWords(e.getAttribute("aria-label"));
+    if (own)
+        return own;
+    const by = e.getAttribute("aria-labelledby");
+    if (by) {
+        const t = exWords(by.split(/\s+/).map((id) => e.ownerDocument.getElementById(id)?.textContent ?? "").join(" "));
+        if (t)
+            return t;
+    }
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName)) {
+        const l = e.labels?.[0];
+        return exWords(l?.querySelector("span")?.textContent ?? l?.textContent ?? e.getAttribute("placeholder"));
+    } // its label, never what is typed
+    return exWords(e.innerText);
+}
+function explainRead(root) {
+    return explainLines(explainFind(root).map((e, at) => ({ at, look: `${e.tagName}.${e.classList[0] ?? ""}`, label: exLabel(e), act: e.dataset["act"] ?? "", off: e.hasAttribute("disabled") || e.getAttribute("aria-disabled") === "true" ? exWords(e.dataset["why"]) : "",
+        kind: /^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName) || /^(combobox|switch|checkbox|radio|slider)$/.test(e.getAttribute("role") ?? "") || e.getAttribute("aria-haspopup") === "listbox" ? "fill" : "press" })));
+}
+function explainHtml(lines, t, esc) {
+    const part = (kind, key) => { const rows = lines.filter((l) => l.kind === kind); return rows.length === 0 ? "" : `<h3>${esc(t(key))}</h3><ul class="articles" data-order="fixed" data-why="screen">${rows.map((l) => `<li><a href="#show" data-act="dsh:show:${l.at}"><span>${esc(l.label)}${l.more ? ` <small>${esc(t("ex_more", { n: l.more }))}</small>` : ""}${l.off ? ` <small>${esc(t("ex_off", { why: l.off }))}</small>` : ""}</span></a></li>`).join("")}</ul>`; };
+    return `<aside class="help-panel" role="dialog" aria-label="${esc(t("ex_title"))}"><h2>${esc(t("ex_title"))}</h2><p>${esc(t(lines.length ? "ex_tap" : "ex_none"))}</p>${part("press", "ex_press")}${part("fill", "ex_fill")}</aside>`;
+}
+function explainShow(root, at) {
+    const e = explainFind(root)[at];
+    if (!e)
+        return false;
+    e.scrollIntoView({ block: "center", inline: "nearest" });
+    e.classList.add("mo-found");
+    e.focus({ preventScroll: true });
+    setTimeout(() => e.classList.remove("mo-found"), 4000);
+    return true;
+}
+
 // ---- ts/src/idformat.js
 function luhnDigit(p11) {
     let s = 0;
@@ -6883,6 +6946,7 @@ function ideasBoardHtml(H, f, t, icon, services, heading = true) {
 
 
 
+
 const APP_HOST = "app.lynkomni.com";
 class DeviceShell {
     h;
@@ -6896,13 +6960,17 @@ class DeviceShell {
     whyNid = "";
     ask = "";
     ideas;
+    lines_ = [];
+    article = "";
     constructor(h, opts = {}) {
         this.h = h;
         this.firstRun = opts.firstRun ?? true;
         this.ideas = new IdeasHost("you", () => ({ service: this.ideasFor()?.service ?? "", language: this.h.locale().language }));
         globalThis.__dsh = this; // lets the layout test open each panel in every language
     }
-    show(p) { if (p === "first") {
+    show(p) { if (p === "explain")
+        this.lines_ = explainRead(this.under()); if (p === "article")
+        this.article = "fake-payment"; if (p === "first") {
         this.firstRun = true;
         this.panel = "";
     }
@@ -6955,6 +7023,10 @@ class DeviceShell {
             const a = this.h.account();
             body = a ? SH.accountMenu(a, t, icon) + this.picturesToggle() + this.ideasLinks() : "";
         }
+        else if (p === "explain")
+            body = explainHtml(this.lines_, t, SH.esc);
+        else if (p === "article")
+            body = this.articleHtml();
         else if (p === "ideas") {
             body = ideasSheetHtml(this.ideas, t, icon, (s) => ideasService(s).name);
         }
@@ -6964,6 +7036,12 @@ class DeviceShell {
         const close = p === "locale" ? "" : `<button class="dsh-x" data-act="dsh:close" aria-label="${SH.esc(t("close"))}">${icon("ui-close")}</button>`;
         return `<div class="dsh-scrim" data-act="${p === "locale" ? "" : "dsh:close"}"><div class="dsh-panel dsh-${p}" data-stop="1">${close}${body}${note}</div></div>`;
     }
+    articleHtml() {
+        const { t } = this.h, fake = this.article === "fake-payment", title = t(fake ? "article_fake_payment" : "article_offline");
+        const lines = fake ? ["queued", "sent", "accepted", "confirmed", "failed"].map((s) => `<p><strong>${SH.esc(t(`st_${s}`))}</strong>: ${SH.esc(t(`kp_state_${s}`))}</p>`) : [t("hp_a_offline_s"), t("hp_a_offline_b1")].map((x) => `<p>${SH.esc(x)}</p>`);
+        return `<aside class="help-panel" role="dialog" aria-label="${SH.esc(title)}"><h2>${SH.esc(title)}</h2>${lines.join("")}</aside>`;
+    }
+    under() { return document.querySelector(".dsh-scrim")?.parentElement ?? document; }
     askPart() {
         const k = this.h.knowledge ? this.h.knowledge() : [];
         return askBox({ query: this.ask, results: this.ask ? lookup(k, this.ask) : [], online: this.h.sync().link !== "offline", builtOn: this.h.packMade?.() ?? "", suggest: k.slice(0, 3).map((e) => e.q) }, this.h.t, this.h.icon);
@@ -7069,8 +7147,25 @@ class DeviceShell {
                 this.h.redraw();
                 return true;
         }
-        if (k === "help" && v.startsWith("article:"))
+        if (k === "help" && v.startsWith("article:")) {
+            const id = v.slice(8);
+            if (id.startsWith("screen-")) {
+                this.lines_ = explainRead(this.under());
+                return open("explain");
+            }
+            if (id === "offline" || id === "fake-payment") {
+                this.article = id;
+                return open("article");
+            }
             return say("article_opening");
+        }
+        if (k === "dsh" && v.startsWith("show:")) {
+            const root = this.under();
+            this.panel = "";
+            this.h.redraw();
+            explainShow(root.isConnected ? root : document, Number(v.slice(5)));
+            return true;
+        }
         if (k === "ntf") { // the bell's own controls; acting on a line is the device's (run)
             const [what = "", nid = ""] = v.split(":");
             if (what === "filter") {

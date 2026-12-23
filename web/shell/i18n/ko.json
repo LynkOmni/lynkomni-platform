@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "3e963f65281ff40a4171cd51b3010200541c7d2a1e424f75b20fd1791fb9cb5b",
+ "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
  "texts": {
   "account_menu": "계정",
   "action_add": "첫 항목 추가",
@@ -1470,6 +1470,13 @@
   "your_handle_user": "내 사용자 이름",
   "ra_none": "이 기기에는 이 언어의 음성이 없습니다.",
   "ra_read": "소리 내어 읽기",
-  "ra_stop": "읽기 멈추기"
+  "ra_stop": "읽기 멈추기",
+  "ex_title": "이 화면에서",
+  "ex_tap": "줄을 고르면 어디에 있는지 보여 줍니다. 아무것도 눌리지 않습니다.",
+  "ex_press": "누를 수 있는 것",
+  "ex_fill": "입력하거나 고를 수 있는 것",
+  "ex_more": "외 {n}개",
+  "ex_off": "지금은 쓸 수 없음: {why}",
+  "ex_none": "이 화면에는 누를 것이 없습니다."
  }
 }

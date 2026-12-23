@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "3e963f65281ff40a4171cd51b3010200541c7d2a1e424f75b20fd1791fb9cb5b",
+ "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
  "texts": {
   "account_menu": "Account",
   "action_add": "Add the first one",
@@ -1470,6 +1470,13 @@
   "your_handle_user": "Your username",
   "ra_none": "This device has no voice for this language.",
   "ra_read": "Read this aloud",
-  "ra_stop": "Stop reading"
+  "ra_stop": "Stop reading",
+  "ex_title": "On this screen",
+  "ex_tap": "Choose a line to see where it is. Nothing is pressed.",
+  "ex_press": "You can press",
+  "ex_fill": "You can fill in or choose",
+  "ex_more": "and {n} more",
+  "ex_off": "Not available now: {why}",
+  "ex_none": "There is nothing to press on this screen."
  }
 }

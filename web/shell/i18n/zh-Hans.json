@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "3e963f65281ff40a4171cd51b3010200541c7d2a1e424f75b20fd1791fb9cb5b",
+ "source_sha256": "3024f936883e0448a5dbf0067ca8c3cd27020ea57b8d47628bc6bfa22d158ebc",
  "texts": {
   "account_menu": "账户",
   "action_add": "添加第一个",
@@ -1470,6 +1470,13 @@
   "your_handle_user": "你的用户名",
   "ra_none": "此设备没有这种语言的语音。",
   "ra_read": "朗读",
-  "ra_stop": "停止朗读"
+  "ra_stop": "停止朗读",
+  "ex_title": "在此屏幕上",
+  "ex_tap": "选择一行即可查看它的位置。不会按下任何东西。",
+  "ex_press": "您可以按",
+  "ex_fill": "您可以填写或选择",
+  "ex_more": "以及另外 {n} 项",
+  "ex_off": "现在不可用：{why}",
+  "ex_none": "此屏幕上没有可按的内容。"
  }
 }
