@@ -8,6 +8,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from core import market as M, picture_look as PL      # noqa: E402
+from core.readable import item_id, item_part, readable      # noqa: E402
 
 NOW = 1_800_000_000
 
@@ -91,6 +92,8 @@ def vectors():
     asks = [("I would like rice for the week, up to 1,000", 2), ("rice 5 kg", 2), ("rices and headphones under 2 500", 2), ("Delivery of rice for 420.50", 2), ("rice 300", 2), ("chicken, rice and a guitar", 2), ("something nice", 2), ("", 2), ("rice 5000", 0),
             ("rice 10.5", 0), ("อยากกินไอศกรีมมะพร้าว 45", 2), ("борщ до ٤٥٠", 2), ("rice 1.500", 0), ("PANTRY", 2), ("rice 0", 2), ("headphones 25", 2)]
     out["codes"] = [{"text": x, "out": M.product_code(x)} for x in ("4006381333931", "4006381333932", "0 36000-29145 2", "036000291452", "96385074", "٤٠٠٦٣٨١٣٣٣٩٣١", "", None, "rice", "00000000", "10012345000017", "400638133393\u00b2")]
+    out["item_parts"] = [{"slug": readable(n), "id": "LOLST-7710-7148-3826", "part": item_part(n, "LOLST-7710-7148-3826")} for n in ("Рис 1 кг", "Crème brûlée", "!!!")]
+    out["item_ids"] = [{"part": p, "out": item_id(p)} for p in ("ris-1-kg-LOLST-7710-7148-3826", "lolst-7710-7148-3826", "x--LOLST-7710-7148-3826", "LOLST-7710-7148-382", "rice", "", "LOLST-7710-7148-3826-x", "../LOLST-7710-7148-3826")]
     coded = [{**x, "code": c} for x, c in zip(GOODS, ("04006381333931", None, "4006381333931"))]
     out["find_code"] = [{"query": q, "goods": coded, "out": M.find(coded, q)} for q in ("4006381333931", "96385074", "400638133393")]
     def drawn(kind, r, g, b, w=40, h=36, back=(240, 236, 228), at=(8, 6)):          # small pictures worked out from numbers, so every language draws the same

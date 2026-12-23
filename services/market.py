@@ -16,6 +16,7 @@ from contract.tools.validate_contract import uuid7
 from core import picture_look as PL
 from core import market as M
 from core import regions
+from core.readable import item_id, item_part, readable
 from core.reservations import Reservations
 from core.secrethash import code_hash, code_matches, lookup_digest
 
@@ -72,13 +73,28 @@ class Market:
         if listing and (not old or old["merchant"] != m): raise ValueError("unknown listing")
         id_ = listing or s.p.ids.assign("LST", uuid7())
         x = {"id": id_, "merchant": m, "shop": m, "name": str(name).strip(), "text": text, "category": category, "price": price, "currency": cur, "live": True,
-             "listed": old["listed"] if old else _now(now), "ways": ways, "unit": unit, "product": product, "code": M.product_code(code) if code else None, "on_hand_milli": on_hand_milli, "in_stock": on_hand_milli is None or on_hand_milli > 0}
+             "listed": old["listed"] if old else _now(now), "ways": ways, "unit": unit, "product": product, "code": M.product_code(code) if code else None, "slug": readable(name), "on_hand_milli": on_hand_milli, "in_stock": on_hand_milli is None or on_hand_milli > 0}
         if old:
             x.update({k: old[k] for k in ("stars_sum", "reviews") if k in old})          # a changed listing keeps what buyers said
             x["prices"] = old.get("prices", []) if old["price"] == price else (old.get("prices", []) + [[_now(now), old["price"]]])[-M.FIGURES["price_changes"]:]
         if not M.ways_of(x): raise ValueError("say how this item is received")
         s.listings[id_] = x
         return id_
+
+    def address(s, listing):
+        """An item's one address on shop.lynkomni.com: its shop, its category and its readable name with the id that decides."""
+        x = s.listings[listing]; shop = s.p.business.db.execute("select username from biz where lynkoid=?", (x["merchant"],)).fetchone()[0]
+        if not shop: raise ValueError("this shop has no handle yet")
+        return f"/{shop}/{x['category'].replace('_', '-')}/{item_part(x['name'], x['id'])}"
+
+    def at_address(s, path):
+        """What an item's address opens: {listing}, {moved: today's address} when anything before the id is old or wrong, {gone} for an
+        item no longer sold, or None when there never was one."""
+        part = str(path).split("?")[0].split("#")[0].strip("/").split("/"); i = item_id(part[-1]) if len(part) == 3 else None; x = s.listings.get(i) if i else None
+        if not x: return None
+        if not M.shown(x): return {"gone": i}
+        now = s.address(i)
+        return {"listing": i} if now == "/" + "/".join(part) else {"moved": now}
 
     def with_picture(s, look=None, code=None):
         """Search with a picture: the device sends only the look or the number it read, never the picture, and nothing is kept. A number

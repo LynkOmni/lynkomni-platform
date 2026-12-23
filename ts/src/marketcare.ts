@@ -1,7 +1,8 @@
 /** LynkMarket after the order, on screen (section 7, blueprint 104): one order with its help, a problem, sending an item back and a
  *  review. Every rule is ts/src/market.ts; the cloud (services/market.py) alone moves a problem, a return or money. Words: web/market. */
+import type { MoOrder } from "./marketorders.js";
 import { MARKET } from "./market.generated.js";
-import { mkMayRepeat, mkMayReturn, mkMayReview, mkRegularDay, mkMostBack, mkLineValue, mkProblemKinds, mkReviewProblem } from "./market.js";
+import { mkMayRepeat, mkMayReturn, mkMayReview, mkRegularDay, mkMostBack, mkLineValue, mkProblemKinds, mkReviewProblem, mkMayMove } from "./market.js";
 import type { MkEvery, MkReturnRule, MkStep } from "./market.js";
 import { noticeHtml } from "./errorbox.js";
 import { markedPictureHtml, pictureProblemsHtml, pictureRulesHtml } from "./brandview.js";
@@ -19,6 +20,7 @@ export interface McOrder {
   order: string; shop: string; when: string; lines: McLine[]; step: MkStep; since: number; delivery: number; back: number; given?: Record<string, number>; cash: boolean; rule: MkReturnRule | null;
   problem: McProblem | null; rets: Record<string, string>; revs: Record<string, number>; owed: { amount: number; done: boolean } | null;
   said?: Record<string, McSaid>;
+  run?: MoOrder;                                      // where it stands between paying and receiving (ts/src/marketorders.ts)
 }
 export interface McForm { kind: string; picked: string[]; want: string; text: string; stars: number; tried: boolean; pics: McPic[]; why: { problems: PicProblem[]; src: string } | null }
 export interface McLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; money: (minor: number, currency: string) => string; num: (n: number, digits?: number) => string; btn: { primary: string; secondary: string }; online: boolean }
@@ -43,7 +45,15 @@ const mcName = (l: McLine, o: McLook): string => `${l.name} × ${o.num(l.qty)}`;
 const RET_WORD: Record<string, string> = { asked: "mk_ret_asked", accepted: "mk_ret_accepted", back: "mk_ret_back", refused: "mk_ret_refused" };
 
 /** One order: what was bought, what is happening with it, and only the help that is possible today. */
-export function mcOrderHtml(p: McOrder, shop: string, now: number, o: McLook): string {
+/** What the buyer may do while an order is still to come: cancel it before the shop accepts, and the code that hands it over. */
+function mcRunHtml(p: McOrder, o: McLook): string {
+  const { t, esc } = o, r = p.run, off = o.online ? "" : ` disabled data-why="${esc(t("fd_go_online"))}"`, cur = p.lines[0]?.currency ?? ""; if (!r) return "";
+  const back = r.refund === "none" ? "" : noticeHtml(t, { level: r.refund === "returned" ? "success" : "info", text: t(r.refund === "returned" ? "mk_owed_done" : "mk_owed", { amount: o.money(r.paid, cur) }), ...(r.refund === "returned" ? {} : { how: t("mk_owed_how") }) });
+  const hand = r.way === "online" || !["ready", "on_the_way"].includes(r.step) ? "" : `<section class="mk-box mk-hand">${r.code ? `<p class="mk-code" role="status" dir="ltr">${esc(r.code)}</p><p>${esc(t("mk_o_give"))}</p>` : ""}<button type="button" class="${r.code ? o.btn.secondary : o.btn.primary}" data-act="mk:code"${off}>${esc(t(r.code ? "mk_o_new" : "mk_o_code"))}</button></section>`;
+  const stop = mkMayMove(r.step, "cancelled", "buyer") ? "" : `<details class="mk-tools"><summary>${esc(t("tl_cancel"))}</summary><button type="button" class="${o.btn.secondary}" data-act="mk:cancel"${off}>${esc(t("mk_o_sure"))}</button></details>`;
+  return back + hand + stop;
+}
+export function mcOrderHtml(p: McOrder, shop: string, now: number, o: McLook, tracker = ""): string {
   const { t, esc } = o, b = p.problem, cur = p.lines[0]?.currency ?? "";
   const items = p.lines.map((l) => { const bits = [p.rets[l.id] ? t(RET_WORD[p.rets[l.id]!] ?? "mk_ret_asked") : "", p.revs[l.id] ? t("mk_your_stars", { stars: o.num(p.revs[l.id]!) }) : ""].filter(Boolean); return `<li${bits.length ? "" : ` class="mk-plain"`}><span class="mk-lname">${esc(mcName(l, o))}</span>${bits.length ? `<span class="mk-sub">${esc(bits.join(" · "))}</span>` : ""}<span class="mk-line">${esc(o.money(mkLineValue({ listing: l.id, price: l.price, qty_milli: l.qty * 1000 }), l.currency))}</span></li>`; }).join("");
   const problem = !b ? "" : b.step === "open" ? noticeHtml(t, { level: "info", text: t("mk_p_open", { n: o.num(MARKET.problems.answer_hours) }), how: t("mk_p_fair") })
@@ -54,7 +64,7 @@ export function mcOrderHtml(p: McOrder, shop: string, now: number, o: McLook): s
   const can = [mkProblemKinds(p.step, p.since, now).length && (!b || b.step === "settled") ? ["report", "mk_report", "ui-warning"] : null,
     p.step === "received" && p.lines.some((l) => !p.rets[l.id] && mkMayReturn(p.rule, l.category, p.since, now) === null) ? ["return", "mk_return", "ui-undo"] : null,
     mkMayReview(p.step, p.since, now) && p.lines.some((l) => !p.revs[l.id]) ? ["review", "mk_review", "ui-edit"] : null].filter((x): x is [string, string, string] => !!x);
-  return `<h1>${esc(t("mk_from", { shop }))}</h1><p class="mk-sub">${esc(p.when)} · <span dir="ltr">${esc(p.order)}</span></p>${problem}${owed}${Object.values(p.said ?? {}).some((x) => x.pics?.some((y) => y.state === "held")) ? noticeHtml(t, { level: "info", text: t("bd_asked") }) : ""}<section class="mk-box"><ul class="mk-lines" data-order="fixed" data-why="time_size">${items}</ul></section>
+  return `<h1>${esc(t("mk_from", { shop }))}</h1><p class="mk-sub">${esc(p.when)} · <span dir="ltr">${esc(p.order)}</span></p>${tracker}${mcRunHtml(p, o)}${problem}${owed}${Object.values(p.said ?? {}).some((x) => x.pics?.some((y) => y.state === "held")) ? noticeHtml(t, { level: "info", text: t("bd_asked") }) : ""}<section class="mk-box"><ul class="mk-lines" data-order="fixed" data-why="time_size">${items}</ul></section>
     ${can.length ? `<div class="mk-help" data-order="fixed" data-why="most_used">${can.map(([a, w, i]) => `<button type="button" class="${o.btn.secondary}" data-act="mk:${a}:${esc(p.order)}">${o.icon(i)}<span>${esc(t(w))}</span></button>`).join("")}</div>` : ""}<p class="mk-note">${esc(mcRule(p, o))}</p>`;
 }
 const mcRule = (p: McOrder, o: McLook): string => mcRuleText(p.rule, o);

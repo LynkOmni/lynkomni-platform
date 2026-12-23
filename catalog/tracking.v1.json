@@ -2697,6 +2697,7 @@
    "steps": [
     {
      "id": "waiting_provider",
+     "optional": true,
      "state": "sent",
      "customer": true,
      "on": [
@@ -2727,6 +2728,7 @@
     },
     {
      "id": "prepared",
+     "optional": true,
      "state": "accepted",
      "customer": true,
      "on": [
@@ -2737,6 +2739,7 @@
     },
     {
      "id": "ready",
+     "optional": true,
      "state": "accepted",
      "customer": true,
      "on": [
@@ -2747,6 +2750,7 @@
     },
     {
      "id": "on_the_way",
+     "optional": true,
      "state": "accepted",
      "customer": true,
      "on": [

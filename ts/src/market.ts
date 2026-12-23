@@ -10,7 +10,7 @@ export type MkWay = keyof typeof MARKET.ways;
 export type MkSort = (typeof MARKET.find.sorts)[number];
 export interface MkListing {
   id: string; shop: string; name: string; text?: string; category: string; price: number; currency: string; live: boolean; in_stock: boolean; listed: number;
-  ways?: readonly string[]; unit?: { qty_milli: number; per: string }; code?: string | null; pic?: string; looks?: readonly PlLook[]; condition?: string; stars_sum?: number; reviews?: number; metres?: number;
+  ways?: readonly string[]; unit?: { qty_milli: number; per: string }; code?: string | null; slug?: string; pic?: string; looks?: readonly PlLook[]; condition?: string; stars_sum?: number; reviews?: number; metres?: number;
 }
 export interface MkFilters { group?: string; category?: string; way?: string; currency?: string; price_from?: number; price_to?: number; in_stock?: boolean; condition?: string; stars_from?: number; metres_to?: number }
 export interface MkFee { rule: string; fee?: number; base?: number; per_km?: number; most_metres?: number; areas?: Record<string, number>; free_from?: number; by?: string; minutes?: number }
@@ -64,6 +64,10 @@ export function mkProductCode(text: string | null | undefined): string | null {
 }
 /** The listings that match every word and every filter, in order; what is priced in another currency than the price filter's is left
  *  out and counted, never converted by guess. */
+/** The last part of an item's address: its readable name (made by the cloud, core/readable.py), then the id that decides. */
+export const mkItemPart = (x: Pick<MkListing, "id" | "slug">): string => (x.slug ? `${x.slug}-${x.id}` : x.id);
+/** The id in the last part of an address, read in any case, or null. */
+export const mkItemId = (part: string): string | null => /^(?:[a-z0-9]+(?:-[a-z0-9]+)*-)?(LOLST-\d{4}-\d{4}-\d{4})$/i.exec(part)?.[1]?.toUpperCase() ?? null;
 export function mkFind(listings: readonly MkListing[], query = "", f: MkFilters = {}, sort: string = "best", labels: Record<string, string> = {}): { ids: string[]; other_currency: number } {
   const asked = mkWords([...query].slice(0, F.longest_query).join("")).slice(0, F.most_words);
   if (query.trim() && !asked.length) return { ids: [], other_currency: 0 };

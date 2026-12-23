@@ -2,7 +2,7 @@
 """Everything an emulator needs from the rest of LynkOmni, printed as JSON for web/build.mjs.
 Logos and icons come from the brand module, pictures from the visuals module, words from the design tokens, the country
 from the country pack and the on/off state from the provider ledger. Nothing here is typed by hand."""
-import json, os, sys
+import functools, json, os, sys
 from urllib.parse import urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -177,6 +177,25 @@ def market_words(emulator, texts):
     return {k for k in texts if k in named or k in desk or (buyer and not k.startswith("mkd_"))}
 
 
+ONE_TRACKER = {"shop-page": "market_order"}          # pages that draw a single kind of tracker and never the control tower, scans or own steps (size budget)
+
+
+@functools.lru_cache(None)
+def tracker_words(kind):
+    """The words one kind of tracker can show to the person it is for."""
+    with open(os.path.join(ROOT, "catalog", "tracking.v1.json"), encoding="utf-8") as f: k = next(x for x in json.load(f)["kinds"] if x["id"] == kind)
+    return frozenset({f"trk_{s['id']}" for s in k["steps"]} | {f"trk_k_{kind}", "trk_eta", "trk_late", "trk_late_short", "trk_progress", "tl_cancel"})
+
+
+def item_slugs():
+    """The sample items' readable names in each language, as the cloud makes them for real ones (core/readable.py)."""
+    from core.readable import readable
+    keys, out = {"p_chicken", "p_juice", "p_rice", "p_rice_plate", "p_oil", "p_soap", "sh_headphones", "sh_lesson", "sh_book"}, {}
+    for folder in (os.path.join("web", "pos"), os.path.join("web", "emulators", "shop-page")):
+        for lang, v in _packs(os.path.join(ROOT, folder)).items(): out.setdefault(lang, {}).update({k: readable(x) for k, x in v["texts"].items() if k in keys})
+    return out
+
+
 def language_packs(emulator):
     """The emulator's own words, plus the shared shell's or POS devices' words when it uses them (one translation, used everywhere)."""
     own = _packs(os.path.join(ROOT, "web", "emulators", emulator))
@@ -185,6 +204,8 @@ def language_packs(emulator):
         if folder.endswith("pos") or (folder.endswith("shell") and emulator not in ("browser-frame", "account-site")):   # devices carry only the shell words they can show
             keep = used_keys(emulator, shared.get("en", {}).get("texts", {}).keys())
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
+        if folder.endswith("tracking") and emulator in ONE_TRACKER:
+            shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in tracker_words(ONE_TRACKER[emulator])}} for lang, v in shared.items()}
         if folder.endswith("blog"):   # LynkBlog's pages carry the blog's words, Saved posts (ts/src/savedposts.ts) only its own: neither carries the other's (size budget)
             texts = shared.get("en", {}).get("texts", {})
             keep = set(texts)
@@ -566,7 +587,7 @@ def main(emulator):
         # LynkBlog's picture (visuals spot-blog) in both themes, on the pages that draw the blog
         **({"blogArt": {th: svg(visuals.get("spot-blog", th).path) for th in ("light", "dark")}} if imports_part(emulator, "blogview.ts") else {}),
         **(partner_hub() if emulator == "partner-hub" else {}),
-        **({"deliveryShareBps": billing.SERVICE_FEES["delivery_share_bps"]} if emulator == "shop-page" else {}),
+        **({"deliveryShareBps": billing.SERVICE_FEES["delivery_share_bps"], "slugs": item_slugs()} if emulator == "shop-page" else {}),
         **({"automations": automations(3), "taxBp": tax_rates(), "autoSystem": auto_system()} if emulator == "owner-web" else {}),
         **({"planLimits": plan_limits(), "consentLinks": consent_links()} if emulator in ("owner-web", "merchant-phone") else {}),
         **({"assistLimits": assist_limits(), "taxBp": tax_rates()} if emulator == "merchant-phone" else {}),

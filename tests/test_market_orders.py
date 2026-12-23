@@ -164,5 +164,12 @@ class Orders(unittest.TestCase):
         self.assertEqual(self.told("b1"), [("item_back", 900, "en")]); self.assertEqual(len(self.of("MarketItemBack")), 1)
 
 
+class PageRuns(unittest.TestCase):
+    def test_the_pages_runs_are_todays(self):
+        """ts/src/marketorders.ts is proven against these runs, so they must be this service's own."""
+        from tools import market_order_vectors as V
+        with open(os.path.join(os.path.dirname(V.__file__), "..", "contract", "vectors", "market-orders.v1.json"), encoding="utf-8") as f: self.assertEqual(json.load(f), json.loads(json.dumps(V.build())))
+
+
 if __name__ == "__main__":
     unittest.main()

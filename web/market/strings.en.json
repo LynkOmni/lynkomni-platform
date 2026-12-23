@@ -320,5 +320,9 @@
  "mk_q_nocode": "No shop here sells the item with that code.",
  "mk_q_none_how": "Search by its name instead.",
  "mk_q_note": "The picture stays on this device and is not kept.",
- "mk_q_bad": "This picture could not be opened."
+ "mk_q_bad": "This picture could not be opened.",
+ "mk_o_sure": "Yes, cancel it",
+ "mk_o_code": "Show my hand-over code",
+ "mk_o_give": "Give this code only when you have your items.",
+ "mk_o_new": "Get a new code"
 }
