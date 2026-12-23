@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "25c414f6af57060c0cf1442da09ffbaad90ad21fa9daad95015d917b662eaea2",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Legg til den første",
@@ -1466,6 +1466,7 @@
   "your_handle_business": "Bedriftens identifikator",
   "your_handle_partner": "Partnerens identifikator",
   "your_handle_shop": "Butikkens identifikator",
-  "your_handle_user": "Brukernavnet ditt"
+  "your_handle_user": "Brukernavnet ditt",
+  "emk_em_motion_crew_phone": "Mannskapsapp"
  }
 }

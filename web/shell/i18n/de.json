@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "25c414f6af57060c0cf1442da09ffbaad90ad21fa9daad95015d917b662eaea2",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Den ersten Eintrag hinzufügen",
@@ -1466,6 +1466,7 @@
   "your_handle_business": "Das Handle deines Unternehmens",
   "your_handle_partner": "Dein Partner-Handle",
   "your_handle_shop": "Das Handle deines Geschäfts",
-  "your_handle_user": "Dein Benutzername"
+  "your_handle_user": "Dein Benutzername",
+  "emk_em_motion_crew_phone": "Besatzungs-App"
  }
 }

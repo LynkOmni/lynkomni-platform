@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "25c414f6af57060c0cf1442da09ffbaad90ad21fa9daad95015d917b662eaea2",
  "texts": {
   "account_menu": "অ্যাকাউন্ট",
   "action_add": "প্রথমটি যোগ করুন",
@@ -1466,6 +1466,7 @@
   "your_handle_business": "আপনার ব্যবসার হ্যান্ডেল",
   "your_handle_partner": "আপনার অংশীদার হ্যান্ডেল",
   "your_handle_shop": "আপনার দোকানের হ্যান্ডেল",
-  "your_handle_user": "আপনার ইউজারনেম"
+  "your_handle_user": "আপনার ইউজারনেম",
+  "emk_em_motion_crew_phone": "নাবিক অ্যাপ"
  }
 }

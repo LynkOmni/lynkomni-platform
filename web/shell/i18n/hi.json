@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "25c414f6af57060c0cf1442da09ffbaad90ad21fa9daad95015d917b662eaea2",
  "texts": {
   "account_menu": "खाता",
   "action_add": "पहला जोड़ें",
@@ -1466,6 +1466,7 @@
   "your_handle_business": "आपके व्यवसाय का हैंडल",
   "your_handle_partner": "आपका पार्टनर हैंडल",
   "your_handle_shop": "आपकी दुकान का हैंडल",
-  "your_handle_user": "आपका यूज़रनेम"
+  "your_handle_user": "आपका यूज़रनेम",
+  "emk_em_motion_crew_phone": "चालक दल ऐप"
  }
 }

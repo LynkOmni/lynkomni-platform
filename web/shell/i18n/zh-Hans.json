@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "25c414f6af57060c0cf1442da09ffbaad90ad21fa9daad95015d917b662eaea2",
  "texts": {
   "account_menu": "账户",
   "action_add": "添加第一个",
@@ -1466,6 +1466,7 @@
   "your_handle_business": "你的企业账号名",
   "your_handle_partner": "你的合作伙伴账号名",
   "your_handle_shop": "你的店铺账号名",
-  "your_handle_user": "你的用户名"
+  "your_handle_user": "你的用户名",
+  "emk_em_motion_crew_phone": "船员应用程序"
  }
 }
