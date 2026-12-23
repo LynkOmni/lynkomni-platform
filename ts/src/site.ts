@@ -15,6 +15,8 @@ import { whatYouGetHtml, planCompareHtml, type TierFeatures } from "./plans.js";
 import { esc } from "./shell.js";
 import { planFinder, type PfData } from "./planfinder.js";
 import { salesAnswer, type SaSales } from "./salesask.js";
+import { format, luhnOk } from "./idformat.js";
+import { noticeHtml } from "./errorbox.js";
 import { menuOrder } from "./navigation.js";
 import { LITE_NAME } from "./footer.js";
 import { aboutOf, forFamily, iconOf, nameById, nameLabel, namesIndexHtml, plainOf } from "./names.js";
@@ -47,7 +49,11 @@ export interface SiteData { products: SiteProduct[]; groups: SiteGroup[]; pages:
   /** What the plan finder works from (core/plan_finder.py data: prices, bundles and what each plan includes, from billing). */
   finder?: PfData;
   /** Who LynkAssist hands a product question to and where it points when unsure (catalog/site.v1.json sales). */
-  sales?: SaSales }
+  sales?: SaSales;
+  /** The API price list (billing API_PRICES in whole US cents, API_FREE_MONTHLY, the Business discount in basis points, the developer family). */
+  api?: { prices: Record<string, number>; free: Record<string, number>; discount_bps: number; family: string; discount_tier: string };
+  /** Where a tracking number opens (catalog/addresses.v1.json shop_paths /track/{id}): the host and the kinds of number it takes. */
+  track?: { host: string; kinds: string[] } }
 export type DemoDevice = "phone" | "tablet" | "computer";
 /** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
 export interface SiteLook { t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
@@ -58,6 +64,8 @@ export interface SiteLook { t: T; lang: string; dark: boolean; country: string; 
   need?: string[];
   /** The product question box: what is typed and what was last asked (kept on the page only, never stored or sent). */
   ask?: { q: string; asked: string };
+  /** The Track box: what is typed and what was last looked for (kept on the page only). */
+  track?: { q: string; asked: string };
   /** How many settings Clear my settings just removed on this device (the Cookies page says so), or null before. */
   cleared?: number | null }
 
@@ -176,6 +184,27 @@ const deviceHtml = (L: SiteLook, kind: DemoDevice, inner: string, extra = ""): s
 // ---------------------------------------------------------------------------------------------------------------------------------
 // Pages
 
+/** The number a person typed, pasted or read out as a tracking number: a whole tracking address, or the number with or without its
+ *  dashes and in any script's digits. Null when it is not one the tracking page takes (its kind, 12 digits and its check digit). */
+export function trackNumber(kinds: string[], typed: string): string | null {
+  const latin = typed.normalize("NFKC").replace(/\p{Nd}/gu, (ch) => { let c = ch.codePointAt(0)!, n = 0; while (n < 9 && /\p{Nd}/u.test(String.fromCodePoint(c - 1))) { c -= 1; n += 1; } return ch >= "0" && ch <= "9" ? ch : String(n % 10); });
+  const m = /^LO([A-Z]{3,4})(\d{12})$/.exec((latin.trim().split("/track/").pop() ?? "").split(/[?#]/)[0]!.toUpperCase().replace(/[\s.\-\u2010-\u2015]/g, ""));
+  return m && kinds.includes(`LO${m[1]}`) && luhnOk(m[2]!) ? format(m[1]!, m[2]!) : null;
+}
+/** The Track box (TRACKING UPDATE, blueprint 72.9): a person types the number of an order or a delivery and goes to its public
+ *  tracking page, with no account. The box only checks the number's form; the tracking page alone says what it may show. */
+function trackBoxHtml(d: SiteData, L: SiteLook, help = false): string {
+  const t = L.t, k = d.track, a = L.track ?? { q: "", asked: "" };
+  if (!k) return "";
+  const id = a.asked ? trackNumber(k.kinds, a.asked) : null, url = id ? `https://${k.host}/track/${id}` : "";
+  const out = !a.asked ? "" : id ? `<div class="bl-answer" role="status"><p class="ws-addr" translate="no">${esc(id)}</p>${link(url, esc(t("ws_tk_open")), "ws-primary")}</div>`
+    : noticeHtml(t, { level: "error", field: "wsTrack", text: t("ws_tk_bad"), how: t("ws_tk_how") });
+  const more = help ? `<ul class="ws-tkhelp">${[1, 2, 3].map((i) => `<li>${esc(t(`ws_tk_${i}`))}</li>`).join("")}</ul><p>${link("/how-it-works", esc(t("ws_hiw_nav")), "ws-textlink")}</p>` : "";
+  return `<section class="ws-panel ws-ask ws-track"><h2>${esc(t("ws_tk_title"))}</h2><p>${esc(t("ws_tk_lead"))}</p><div class="bl-askrow"><label class="field" for="wsTrack"><span>${esc(t("ws_tk_label"))}</span><input type="text" id="wsTrack" dir="ltr" data-in="site:track" value="${esc(a.q)}" placeholder="${esc(format("ORD", "123456789012"))}" autocomplete="off" autocapitalize="characters" spellcheck="false"${a.asked && !id ? ' aria-invalid="true"' : ""}></label><button type="button" class="ws-primary" data-act="site:track">${esc(t("ws_tk_btn"))}</button></div>${out}${more}</section>`;
+}
+/** Everything below a page's first section on a phone, with its main action always within reach at the bottom (INTERFACE UPDATE
+ *  73.9, the sticky button). It appears once the first section is scrolled past and never covers the footer. */
+const withSticky = (inner: string, action: string): string => `<div class="ws-afterhero">${inner}<div class="ws-stick">${action}</div></div>`;
 /** The home page (company profile, blueprint 81.2): the tag phrase and the plain line over the moving network; real screens on three
  *  devices; the counts from the registers; every product group in packed columns that leave no empty space; never stops; built on trust and grows with you; the close. */
 export function homeHtml(d: SiteData, L: SiteLook): string {
@@ -209,7 +238,7 @@ export function homeHtml(d: SiteData, L: SiteLook): string {
   const trust = reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_profile_trust_title"))}</h2><p>${esc(t("ws_profile_trust"))}</p></article>
     <article class="ws-panel"><h2>${esc(t("ws_profile_grow_title"))}</h2><p>${esc(t("ws_profile_grow"))}</p><p>${link("/pricing", esc(t("ws_see_pricing")), "ws-ghost")}</p></article></div>`);
   const close = showSec(`<h2 class="ws-display">${esc(t("ws_tagline"))}</h2><p class="ws-ctas">${link("/start", esc(t("ws_start")), "ws-primary ws-big")}</p>`, "ws-close");
-  return hero + live + counts + groupsSec + never + trust + close;
+  return hero + live + counts + groupsSec + reveal(trackBoxHtml(d, L)) + never + trust + close;
 }
 
 /** The plans of one product as cards: each tier's name and its monthly price from billing (Free first, always). */
@@ -246,8 +275,8 @@ export function productHtml(d: SiteData, L: SiteLook, p: SiteProduct): string {
   return `<section class="ws-hero ws-show ws-producthero"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext">${crumbs(L, trail)}
     ${eyebrow(L.icon(iconOf(nameOf(p)) ?? "ui-info"), t(`ws_g_${p.group}`))}<h1 class="ws-display">${nameLabel(nm === p.name ? nm : p.name, t, "header")}</h1>
     ${nm !== p.name ? `<p class="ws-plainline">${esc(plainOf(nm, t))}</p>` : ""}<p class="ws-lead">${esc(aboutOf(nm, t))}</p><p class="ws-ctas">${notifyOrStart(L, open, p.family)}${open ? link("/pricing", esc(t("ws_see_pricing")), "ws-ghost ws-big") : ""}</p></div>${demoHtml(L, p)}</div></section>
-    ${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_plans"))}</h2>${periodHtml(L)}</div>${plansHtml(L, p, d.recommended)}<p>${link("/pricing", esc(t("ws_compare")), "ws-textlink")}</p>`)}
-    ${more.length ? reveal(`<div class="ws-sechead"><h2>${esc(t("ws_more_in", { group: t(`ws_g_${p.group}`) }))}</h2></div><ul class="ws-cards">${more.map((x) => card(L, x)).join("")}</ul>`) : ""}`;
+    ${withSticky(`${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_plans"))}</h2>${periodHtml(L)}</div>${plansHtml(L, p, d.recommended)}<p>${link("/pricing", esc(t("ws_compare")), "ws-textlink")}</p>`)}
+    ${more.length ? reveal(`<div class="ws-sechead"><h2>${esc(t("ws_more_in", { group: t(`ws_g_${p.group}`) }))}</h2></div><ul class="ws-cards">${more.map((x) => card(L, x)).join("")}</ul>`) : ""}`, notifyOrStart(L, open, p.family))}`;
 }
 /** The LynkMotion page: its three products, for land, sea and air. */
 export function motionHtml(d: SiteData, L: SiteLook): string {
@@ -266,6 +295,25 @@ export function paymentsHtml(d: SiteData, L: SiteLook): string {
 }
 /** The pricing page: LynkSuite next to its services bought one by one at the same plan level, every product's plans by group, and the
  *  price ladder chart (visuals module). Every figure comes from billing. */
+/** The Developers tab of the Pricing page: the API price list, read only from billing (API_PRICES in whole cents). Each row names
+ *  its use, its price by unit and what a paid developer plan includes each month. A price in billing with no row here fails the tests. */
+export const API_ROWS: [string, string, "each" | "k" | "month" | "m" | "stops", string][] = [
+  ["tracking_shipment_cents", "ws_ap_tracking", "each", "tracked_shipments"], ["geocoding_per_1000_cents", "ws_ap_geocoding", "k", "geocoding"],
+  ["routing_per_1000_cents", "ws_ap_routing", "k", "routing"], ["routing_25_stops_per_1000_cents", "ws_ap_routing25", "stops", ""],
+  ["map_tiles_per_1000_cents", "ws_ap_tiles", "k", "map_tiles"], ["offline_region_month_cents", "ws_ap_offline", "month", ""],
+  ["zone_events_per_1000_cents", "ws_ap_zone", "k", ""], ["lynkstat_queries_per_1000_cents", "ws_ap_stat", "k", ""],
+  ["lynkassist_requests_per_1000_cents", "ws_ap_assist", "k", ""], ["translation_per_million_chars_cents", "ws_ap_translation", "m", ""]];
+function apiPricesHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, a = d.api;
+  if (!a) return "";
+  const price = (cents: number, unit: string): string => { const p = usd(cents, L.locale);
+    return unit === "each" ? t("ws_ap_each", { price: p }) : unit === "month" ? t("ws_month", { price: p }) : unit === "m" ? t("ws_ap_chars", { price: p, n: num(1000000, L.locale) }) : t("ws_ap_per", { price: p, n: num(1000, L.locale) }); };
+  const rows = API_ROWS.filter(([k]) => k in a.prices).map(([k, label, unit, free]) => `<tr><th scope="row">${esc(t(label, { n: num(25, L.locale) }))}</th><td data-tier="${esc(t("ws_ap_price"))}">${esc(price(a.prices[k]!, unit))}</td><td data-tier="${esc(t("ws_ap_free"))}">${free && a.free[free] ? esc(num(a.free[free]!, L.locale)) : ""}</td></tr>`).join("");
+  const dev = d.products.find((p) => p.family === a.family);
+  const pct = ((): string => { try { return siteFmt(L.locale, { style: "percent", maximumFractionDigits: 0 }).format(a.discount_bps / 10000); } catch { return `${a.discount_bps / 100}%`; } })();
+  return `<div class="ws-pgroup ws-apiprices"><h2>${esc(t("ws_ap_title"))}</h2><p class="ws-lead">${esc(t("ws_ap_lead"))}</p><table class="ws-ptable"><thead><tr><th scope="col">${esc(t("ws_ap_use"))}</th><th scope="col">${esc(t("ws_ap_price"))}</th><th scope="col">${esc(t("ws_ap_free"))}</th></tr></thead><tbody>${rows}</tbody></table>
+    <p class="ws-pfnote">${esc(t("ws_ap_free_note"))}</p><p class="ws-pfnote">${esc(t("ws_ap_discount", { plan: t(`ws_tier_${a.discount_tier}`), percent: pct }))}</p>${dev ? `<p>${link(pathOf(dev) ?? dev.page, esc(dev.name), "ws-textlink")}</p>` : ""}</div>`;
+}
 /** The plan finder on the Pricing page (automation plan-finder): the visitor ticks the services they need and a plan level, and
  *  ts/src/planfinder.ts works out the lowest price from the listed prices, bundles included. Always labelled a suggestion. */
 function finderHtml(d: SiteData, L: SiteLook): string {
@@ -293,7 +341,7 @@ export function pricingHtml(d: SiteData, L: SiteLook): string {
   const t = L.t, cols = ["free", "plus", "pro", "max"];
   const shown = L.group ? d.groups.filter((g) => g.id === L.group) : d.groups;
   const chips = `<div class="ws-chips" role="group" aria-label="${esc(t("ws_products"))}"><button type="button" class="ws-chipbtn" data-act="site:group:" aria-pressed="${!L.group}">${esc(t("ws_all"))}</button>${d.groups.map((g) =>
-    `<button type="button" class="ws-chipbtn" data-act="site:group:${g.id}" aria-pressed="${L.group === g.id}">${esc(t(`ws_g_${g.id}`))}</button>`).join("")}</div>`;
+    `<button type="button" class="ws-chipbtn" data-act="site:group:${g.id}" aria-pressed="${L.group === g.id}">${esc(t(`ws_g_${g.id}`))}</button>`).join("")}${d.api ? `<button type="button" class="ws-chipbtn" data-act="site:group:api" aria-pressed="${L.group === "api"}">${esc(t("ws_developers"))}</button>` : ""}</div>`;
   const row = (p: SiteProduct): string => `<tr><th scope="row">${link(pathOf(p) ?? p.page, nameBlock(L, p))}</th>${p.tiers.map((tier, i) =>
     `<td data-tier="${esc(t(`ws_tier_${tier}`))}">${p.tiers.length === 4 && tier !== cols[i] ? `<span class="ws-tiername">${esc(t(`ws_tier_${tier}`))}</span> ` : ""}${esc(priceText(L, p.cents[i] ?? 0))}</td>`).join("")}</tr>`;
   const suite = d.products.find((p) => p.family === d.suite.family), members = d.suite.members.map((f) => d.products.find((p) => p.family === f)).filter((p): p is SiteProduct => Boolean(p));
@@ -307,9 +355,9 @@ export function pricingHtml(d: SiteData, L: SiteLook): string {
   const chart = d.chart[L.dark ? "dark" : "light"];
   return `<section class="ws-hero ws-pricehero"><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/pricing", t("ws_pricing")]])}${eyebrow(L.emblem, t("ws_profile_grow_title"))}<h1 class="ws-display">${esc(t("ws_pricing"))}</h1>
     <p class="ws-lead">${esc(t("ws_pricing_lead"))}</p>${periodHtml(L)}</div></div></section>
-    ${calc}
+    ${withSticky(`${calc}
     ${finderHtml(d, L)}
-    ${reveal(`${chips}${shown.map((g) => `<div class="ws-pgroup"><h2>${esc(t(`ws_g_${g.id}`))}</h2><table class="ws-ptable"><thead><tr><th scope="col">${esc(t("ws_product"))}</th>${cols.map((c) => `<th scope="col"${c === d.recommended ? ' class="best"' : ""}>${esc(t(`ws_tier_${c}`))}${c === d.recommended ? ` <span class="ws-best">${esc(t("ws_recommended"))}</span>` : ""}</th>`).join("")}</tr></thead><tbody>${siteGroupOf(d, g.id).map(row).join("")}</tbody></table></div>`).join("")}`)}${reveal(`<figure class="ws-figure"><div class="ws-chartimg" role="img" aria-label="${esc(chart.alt)}">${chart.svg}</div></figure>`)}`;
+    ${reveal(`${chips}${L.group === "api" ? apiPricesHtml(d, L) : ""}${shown.map((g) => `<div class="ws-pgroup"><h2>${esc(t(`ws_g_${g.id}`))}</h2><table class="ws-ptable"><thead><tr><th scope="col">${esc(t("ws_product"))}</th>${cols.map((c) => `<th scope="col"${c === d.recommended ? ' class="best"' : ""}>${esc(t(`ws_tier_${c}`))}${c === d.recommended ? ` <span class="ws-best">${esc(t("ws_recommended"))}</span>` : ""}</th>`).join("")}</tr></thead><tbody>${siteGroupOf(d, g.id).map(row).join("")}</tbody></table></div>`).join("")}`)}${reveal(`<figure class="ws-figure"><div class="ws-chartimg" role="img" aria-label="${esc(chart.alt)}">${chart.svg}</div></figure>`)}`, link("/start", esc(t("ws_start")), "ws-primary ws-big"))}`;
 }
 /** The Cookies page (COOKIE UPDATE, blueprint 99), drawn from the storage register only: what LynkOmni never does, everything it keeps
  *  on a device by kind (what for, where, how long, whether it follows the account), and Your choices with Clear my settings. */
@@ -332,7 +380,7 @@ export function cookiesHtml(d: SiteData, L: SiteLook): string {
 }
 /** A page the build has not reached yet: said plainly, with the way home (never a placeholder text). */
 export function laterHtml(L: SiteLook, path: string): string {
-  return `<section class="ws-hero"><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", L.t("ws_home")], [path, path]])}<p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(L.t("ws_later"))}</span></p><p>${link("/", esc(L.t("ws_home")), "ws-ghost")}</p></div></div></section>`;
+  return `<section class="ws-hero"><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", L.t("ws_home")], [path, path.startsWith("https://") ? path.split("/").pop()! : path]])}<p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(L.t("ws_later"))}</span></p><p>${link("/", esc(L.t("ws_home")), "ws-ghost")}</p></div></div></section>`;
 }
 /** Where to go from a page that is not there: the home page, pricing, Names A to Z and help, all real pages. */
 function wayOnHtml(L: SiteLook): string {
@@ -357,6 +405,7 @@ export function namesPageHtml(L: SiteLook): string {
 /** What a served page answers: 200 for a page (a planned page says so plainly), 410 for an address removed for good, 404 for anything else. */
 export function statusOf(d: SiteData, path: string): 200 | 404 | 410 {
   if ((d.gone ?? []).includes(path)) return 410;
+  if (d.track && path.startsWith(`https://${d.track.host}/track/`)) return 200;      // the public tracking page, on the shop's own host
   if (path === "/" || path === "/pricing" || path === "/motion" || path === "/payments" || path === "/legal/cookies" || path === "/names" || productAt(d, path) || pageAt(d, path) || (d.planned ?? []).includes(path)) return 200;
   return 404;
 }
@@ -420,6 +469,7 @@ export function supportHtml(d: SiteData, L: SiteLook): string {
   const cards = [svcCard(L, "faq", "/faq"), assist ? svcCard(L, "assist", assist.page) : "", svcCard(L, "feedback", "/feedback"), svcCard(L, "safety", "/safety")].join("");
   return nameHero(L, "/support", "support", t("ws_su_lead"))
     + reveal(`<ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:support">${cards}</ul>`)
+    + reveal(trackBoxHtml(d, L, true))
     + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel ws-contact"><h2>${esc(t("ws_co_write"))}</h2><p class="ws-addr" translate="no">${esc(contactOf(d, "/support"))}</p><p>${esc(t("ws_su_case"))}</p></article><article class="ws-panel">${neverAsk(L)}</article></div>`);
 }
 export function safetyHtml(d: SiteData, L: SiteLook): string {
