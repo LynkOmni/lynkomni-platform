@@ -1871,7 +1871,7 @@
    "doors": [],
    "step": 11,
    "text": "Customer portal, partner portal and moderated community",
-   "status": "partial",
+   "status": "accepted",
    "evidence": {
     "file": "ts/src/servicelive.ts",
     "marker": "portalCases("
@@ -3112,8 +3112,8 @@
    "proves": [
     "PRT-002"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_crm08b.test.ts; project doc claude/lynkomni-crm08b-test.md"
   },
   {
    "id": "FLW-01",
