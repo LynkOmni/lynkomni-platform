@@ -1335,6 +1335,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 @media (max-width: 760px) { .tab { padding: 10px 10px 20px; border-radius: var(--radius-card); } .tscreen { min-block-size: 400px; } .tscreen .rbody { padding: 10px; } }
 /* Turned sideways from the panel: the same device held the other way; ts/src/turn.ts turnDevice sets data-turn. */
 .tab[data-turn="sideways"] { inline-size: 500px; } .tab[data-turn="sideways"] .tscreen { min-block-size: 660px; }
+.tscreen[dir="rtl"] .link .ic svg { transform: scaleX(-1); }   /* Back points the way the language reads */
 /* script cover */
 :is([lang|="ar"], [lang|="fa"], [lang|="ur"], [lang|="ps"], [lang|="ckb"], [lang|="sd"], [lang|="ug"], [lang|="hi"], [lang|="bn"], [lang|="ta"], [lang|="th"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num) { letter-spacing: 0 !important; text-transform: none !important; }
 :is([lang|="zh-Hans"], [lang|="zh-Hant"], [lang|="ja"], [lang|="ko"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num) { letter-spacing: 0 !important; text-spacing-trim: space-all; }
