@@ -42,20 +42,20 @@ test("CRM-08B: nothing unmoderated shows where moderation comes first, every rep
   assert.equal(C.openSpace({ id: "product-help", name: "Product help", audience: "customers", moderation: "before" }, "max").why, "fa_why_role");
   assert.ok(C.openSpace({ id: "product-help", name: "Product help", audience: "customers", moderation: "before" }, "sam").ok);
   assert.ok(C.openSpace({ id: "partners", name: "Partners", audience: "partners", moderation: "after" }, "omar").ok);
-  assert.equal(C.openSpace({ id: "partners", name: "Again", audience: "partners", moderation: "after" }, "omar").why, "cm_why_space");
-  assert.equal(C.openSpace({ id: "open", name: "Open", audience: "everyone", moderation: "sometimes" }, "omar").why, "cm_why_space");
+  assert.equal(C.openSpace({ id: "partners", name: "Again", audience: "partners", moderation: "after" }, "omar").why, "cu_why_space");
+  assert.equal(C.openSpace({ id: "open", name: "Open", audience: "everyone", moderation: "sometimes" }, "omar").why, "cu_why_space");
 
   // 2. Private data is refused before it is kept: an email address, a phone number, a card number. Only a count is kept.
   assert.deepEqual(cmPrivate("Write to dana.k@fabrikam.example please"), ["email"]);
   assert.deepEqual(cmPrivate("Call me on +1 (425) 555-0100"), ["number"]);       // 11 digits
   assert.deepEqual(cmPrivate("My card is 4111 1111 1111 1111"), ["number"]);     // 16 digits
   assert.deepEqual(cmPrivate("Version 2027.1 on 3 laptops since 11 January, order 4520"), [], "short numbers are ordinary words");
-  assert.equal(C.ask("product-help", "dana", "Cannot sign in", "Call me on +1 (425) 555-0100").why, "cm_why_private");
-  assert.equal(C.ask("product-help", "dana", "Mail dana.k@fabrikam.example", "It fails.").why, "cm_why_private", "the title is checked too");
+  assert.equal(C.ask("product-help", "dana", "Cannot sign in", "Call me on +1 (425) 555-0100").why, "cu_why_private");
+  assert.equal(C.ask("product-help", "dana", "Mail dana.k@fabrikam.example", "It fails.").why, "cu_why_private", "the title is checked too");
   assert.deepEqual([C.posts.length, C.refused], [0, 2]);
   assert.equal(C.ask("product-help", "tom", "A partner question", "Where is the price list?").why, "fa_why_role", "a partner does not write in the customers' space");
   assert.equal(C.ask("product-help", "stranger", "Hello", "Anyone?").why, "fa_why_role");
-  assert.equal(C.ask("product-help", "dana", " ", "No title").why, "cm_why_text");
+  assert.equal(C.ask("product-help", "dana", " ", "No title").why, "cu_why_text");
 
   // 3. Moderation first: a customer's question shows to nobody else until a moderator who did not write it shows it.
   const q1 = C.ask("product-help", "dana", "Export stops at 500 rows", "The export to a spreadsheet stops after 500 rows. How do I get them all?").id!;
@@ -88,11 +88,11 @@ test("CRM-08B: nothing unmoderated shows where moderation comes first, every rep
 
   // 5. Reports: once per person, never on your own post, never hiding anything, settled only by a moderator who neither wrote
   //    the post nor reported it. The writer never learns who reported.
-  assert.equal(C.report(a2, "riya", "abuse").why, "cm_why_reported", "not your own post");
+  assert.equal(C.report(a2, "riya", "abuse").why, "cu_why_reported", "not your own post");
   assert.equal(C.report(a2, "tom", "abuse").why, "fa_why_state", "the partner cannot read it");
   assert.equal(C.report(a2, "dana", "rude").why, "acl_why_reason");
   const r1 = C.report(a2, "dana", "wrong_answer", "The list menu has no Download here").id!;
-  assert.equal(C.report(a2, "dana", "abuse").why, "cm_why_reported", "once per person");
+  assert.equal(C.report(a2, "dana", "abuse").why, "cu_why_reported", "once per person");
   const r2 = C.report(a4, "max", "wrong_answer", "Public bodies need the framework price").id!;   // a moderator may report too
   assert.equal(C.post(a2)!.state, "shown", "a report hides nothing"); assert.equal(C.openReports().length, 2);
   assert.ok(!flat(C.feed("riya")).includes("dana") && !flat(C.feed("riya")).includes("report"), "who reported is in nobody's feed");

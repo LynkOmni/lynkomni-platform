@@ -50,23 +50,23 @@ export class LiveCommunity {
 
   openSpace(o: { id: string; name: string; audience: string; moderation: string }, by: string): CmRes {
     if (!(CM.open_space as readonly string[]).includes(this.role(by))) return { ok: false, why: "fa_why_role" };
-    if (!/^[a-z0-9-]{2,24}$/.test(o.id) || this.space(o.id) || !o.name.trim()) return { ok: false, why: "cm_why_space" };
-    if (!(CM.audiences as readonly string[]).includes(o.audience) || !(CM.moderation as readonly string[]).includes(o.moderation)) return { ok: false, why: "cm_why_space" };
+    if (!/^[a-z0-9-]{2,24}$/.test(o.id) || this.space(o.id) || !o.name.trim()) return { ok: false, why: "cu_why_space" };
+    if (!(CM.audiences as readonly string[]).includes(o.audience) || !(CM.moderation as readonly string[]).includes(o.moderation)) return { ok: false, why: "cu_why_space" };
     this.spaces.push({ id: o.id, name: o.name.trim(), audience: o.audience as CmAudience, moderation: o.moderation as CmMode, by });
     this.note("space_opened", o.id, by); return { ok: true, id: o.id };
   }
   private write(s: CmSpace, of: string, by: string, title: string, text: string): CmRes {
     if (!this.mayRead(by, s)) return { ok: false, why: "fa_why_role" };
     const t = title.trim(), x = text.trim();
-    if ((!of && (!t || [...t].length > CM.title_max)) || !x || [...x].length > CM.text_max) return { ok: false, why: "cm_why_text" };
-    if (cmPrivate(`${t}\n${x}`).length) { this.refused++; this.note("refused_private", s.id, by); return { ok: false, why: "cm_why_private" }; }
+    if ((!of && (!t || [...t].length > CM.title_max)) || !x || [...x].length > CM.text_max) return { ok: false, why: "cu_why_text" };
+    if (cmPrivate(`${t}\n${x}`).length) { this.refused++; this.note("refused_private", s.id, by); return { ok: false, why: "cu_why_private" }; }
     const id = `CQ-${1000 + ++this.n}`;
     this.posts.push({ id, space: s.id, of, by, title: t, text: x, state: s.moderation === "before" ? "held" : "shown", at: this.now(), looked: null, decidedBy: null, reason: "", best: false, article: "", caseRef: "" });
     this.note(of ? "answered" : "asked", id, by); return { ok: true, id };
   }
   ask(spaceId: string, by: string, title: string, text: string): CmRes {
     const s = this.space(spaceId);
-    return s ? this.write(s, "", by, title, text) : { ok: false, why: "cm_why_space" };
+    return s ? this.write(s, "", by, title, text) : { ok: false, why: "cu_why_space" };
   }
   /** An answer to a question that shows. */
   answer(questionId: string, by: string, text: string): CmRes {
@@ -82,7 +82,7 @@ export class LiveCommunity {
     if (!p || p.state === "removed" || (p.state === "shown" && p.looked)) return { ok: false, why: "fa_why_state" };
     if (!this.mods(by)) return { ok: false, why: "fa_why_role" };
     if (p.by === by) return { ok: false, why: "acl_why_own" };
-    if (cmPrivate(`${p.title}\n${p.text}`).length) return { ok: false, why: "cm_why_private" };
+    if (cmPrivate(`${p.title}\n${p.text}`).length) return { ok: false, why: "cu_why_private" };
     const was = p.state; p.state = "shown"; p.looked = by; p.decidedBy = by;
     this.note(was === "held" ? "shown" : "looked", p.id, by); return { ok: true, id: p.id };
   }
@@ -100,7 +100,7 @@ export class LiveCommunity {
   report(postId: string, by: string, reason: string, note = ""): CmRes {
     const p = this.post(postId), s = p && this.space(p.space);
     if (!p || !s || p.state !== "shown" || !this.mayRead(by, s)) return { ok: false, why: "fa_why_state" };
-    if (p.by === by || this.reports.some((r) => r.post === postId && r.by === by)) return { ok: false, why: "cm_why_reported" };
+    if (p.by === by || this.reports.some((r) => r.post === postId && r.by === by)) return { ok: false, why: "cu_why_reported" };
     if (!(CM.report_reasons as readonly string[]).includes(reason)) return { ok: false, why: "acl_why_reason" };
     const id = `CR-${1000 + ++this.n}`;
     this.reports.push({ id, post: postId, by, reason, note: cmPrivate(note).length ? "" : note.trim(), at: this.now(), outcome: "", settledBy: null, why: "" });
@@ -135,7 +135,7 @@ export class LiveCommunity {
     const a = this.post(answerId), q = a && this.post(a.of);
     if (!a || !q || !a.best || a.state !== "shown" || q.state !== "shown" || a.article) return { ok: false, why: "fa_why_state" };
     if (!this.mods(by)) return { ok: false, why: "fa_why_role" };
-    if (cmPrivate(`${q.title}\n${q.text}\n${a.text}`).length) return { ok: false, why: "cm_why_private" };
+    if (cmPrivate(`${q.title}\n${q.text}\n${a.text}`).length) return { ok: false, why: "cu_why_private" };
     const r = this.desk.draftArticle(by, q.title, `${q.text}\n\n${a.text}`);
     if (!r.ok || !r.id) return { ok: false, why: "fa_why_role" };
     a.article = r.id; this.note("article_drafted", a.id, by); return { ok: true, id: r.id };
