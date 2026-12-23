@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "2e79eb393b44532ccb5640db31967f8da960016dbb2b78229e06169903b2e3e9",
+ "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
  "texts": {
   "hub_act_add_keys": "鍵を追加",
   "hub_act_approve": "承認済み",
@@ -130,6 +130,7 @@
   "hub_slot_content_store": "ストアフロントのファイル配信",
   "hub_slot_delivery_partners": "配送パートナー",
   "hub_slot_dispute_provider": "LynkProof の紛争証拠",
+  "hub_slot_document_reading": "書類の読み取り",
   "hub_slot_drone_zones": "ドローンの公式区域",
   "hub_slot_e_invoice_network": "政府の電子請求書コネクタ",
   "hub_slot_edge_cdn": "LynkEdge のエッジネットワーク",

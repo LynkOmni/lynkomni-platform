@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "2e79eb393b44532ccb5640db31967f8da960016dbb2b78229e06169903b2e3e9",
+ "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
  "texts": {
   "hub_act_add_keys": "An ƙara maɓallai",
   "hub_act_approve": "An amince",
@@ -130,6 +130,7 @@
   "hub_slot_content_store": "Isar da fayilolin shago",
   "hub_slot_delivery_partners": "Abokan hulɗa na isar da kaya",
   "hub_slot_dispute_provider": "Shaidar takaddama don LynkProof",
+  "hub_slot_document_reading": "Karanta takardu",
   "hub_slot_drone_zones": "Yankunan jirage marasa matuƙi na hukuma",
   "hub_slot_e_invoice_network": "Mahaɗin rasidin intanet na gwamnati",
   "hub_slot_edge_cdn": "Hanyar sadarwa ta gefe don LynkEdge",

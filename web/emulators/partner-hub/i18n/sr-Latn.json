@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "2e79eb393b44532ccb5640db31967f8da960016dbb2b78229e06169903b2e3e9",
+ "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
  "texts": {
   "hub_act_add_keys": "Ključevi dodati",
   "hub_act_approve": "Odobreno",
@@ -130,6 +130,7 @@
   "hub_slot_content_store": "Isporuka datoteka iz izloga",
   "hub_slot_delivery_partners": "Partneri za dostavu",
   "hub_slot_dispute_provider": "Dokazi za sporove za LynkProof",
+  "hub_slot_document_reading": "Čitanje dokumenata",
   "hub_slot_drone_zones": "Zvanične zone za dronove",
   "hub_slot_e_invoice_network": "Konektor za državne e-fakture",
   "hub_slot_edge_cdn": "Rubna mreža za LynkEdge",

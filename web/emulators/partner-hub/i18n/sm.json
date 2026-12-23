@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "2e79eb393b44532ccb5640db31967f8da960016dbb2b78229e06169903b2e3e9",
+ "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
  "texts": {
   "hub_act_add_keys": "Ua faʻaopoopo ki",
   "hub_act_approve": "Ua faʻamaonia",
@@ -130,6 +130,7 @@
   "hub_slot_content_store": "Tilivaina o faila mai le faleoloa faʻaali",
   "hub_slot_delivery_partners": "Paaga tilivaina",
   "hub_slot_dispute_provider": "Molimau mo feeseeseaʻiga mo LynkProof",
+  "hub_slot_document_reading": "Faitauina o pepa",
   "hub_slot_drone_zones": "Sone aloaʻia mo drone",
   "hub_slot_e_invoice_network": "Fesoʻotaʻiga pili faʻaeletonika a le malo",
   "hub_slot_edge_cdn": "Upega pito mo LynkEdge",

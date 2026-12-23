@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "2e79eb393b44532ccb5640db31967f8da960016dbb2b78229e06169903b2e3e9",
+ "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
  "texts": {
   "hub_act_add_keys": "Sleutels toegevoegd",
   "hub_act_approve": "Goedgekeurd",
@@ -130,6 +130,7 @@
   "hub_slot_content_store": "Bestandslevering van de etalage",
   "hub_slot_delivery_partners": "Bezorgpartners",
   "hub_slot_dispute_provider": "Bewijs bij geschillen voor LynkProof",
+  "hub_slot_document_reading": "Documenten lezen",
   "hub_slot_drone_zones": "Officiële dronezones",
   "hub_slot_e_invoice_network": "Koppeling voor e-facturen van de overheid",
   "hub_slot_edge_cdn": "Randnetwerk voor LynkEdge",

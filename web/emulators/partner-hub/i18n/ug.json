@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "2e79eb393b44532ccb5640db31967f8da960016dbb2b78229e06169903b2e3e9",
+ "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
  "texts": {
   "hub_act_add_keys": "ئاچقۇچلار قوشۇلدى",
   "hub_act_approve": "تەستىقلاندى",
@@ -130,6 +130,7 @@
   "hub_slot_content_store": "دۇكان ھۆججەتلىرىنى يەتكۈزۈش",
   "hub_slot_delivery_partners": "يەتكۈزۈش ھەمراھلىرى",
   "hub_slot_dispute_provider": "LynkProof ئۈچۈن تالاش ئىسپاتى",
+  "hub_slot_document_reading": "ھۆججەت ئوقۇش",
   "hub_slot_drone_zones": "ئۇچقۇچىسىز ئايروپىلان رەسمىي رايونلىرى",
   "hub_slot_e_invoice_network": "ھۆكۈمەت ئېلېكترونلۇق تالون ئۇلىغۇچى",
   "hub_slot_edge_cdn": "LynkEdge ئۈچۈن چەت تور",

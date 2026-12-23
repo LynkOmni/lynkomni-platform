@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "2e79eb393b44532ccb5640db31967f8da960016dbb2b78229e06169903b2e3e9",
+ "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
  "texts": {
   "hub_act_add_keys": "چاٻيون شامل ٿيون",
   "hub_act_approve": "منظور ٿيو",
@@ -130,6 +130,7 @@
   "hub_slot_content_store": "دڪان جي فائلن جي ترسيل",
   "hub_slot_delivery_partners": "پهچائڻ جا ڀائيوار",
   "hub_slot_dispute_provider": "LynkProof لاءِ تڪرارن جا ثبوت",
+  "hub_slot_document_reading": "دستاويز پڙهڻ",
   "hub_slot_drone_zones": "ڊرون جا سرڪاري علائقا",
   "hub_slot_e_invoice_network": "سرڪاري اي انوائس ڪنيڪٽر",
   "hub_slot_edge_cdn": "LynkEdge لاءِ ڪناري جو نيٽ ورڪ",

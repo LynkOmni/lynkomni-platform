@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "2e79eb393b44532ccb5640db31967f8da960016dbb2b78229e06169903b2e3e9",
+ "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
  "texts": {
   "hub_act_add_keys": "키 추가됨",
   "hub_act_approve": "승인됨",
@@ -130,6 +130,7 @@
   "hub_slot_content_store": "매장 파일 전달",
   "hub_slot_delivery_partners": "배송 파트너",
   "hub_slot_dispute_provider": "LynkProof의 분쟁 증거",
+  "hub_slot_document_reading": "문서 읽기",
   "hub_slot_drone_zones": "공식 드론 구역",
   "hub_slot_e_invoice_network": "정부 전자 세금계산서 연결",
   "hub_slot_edge_cdn": "LynkEdge의 엣지 네트워크",

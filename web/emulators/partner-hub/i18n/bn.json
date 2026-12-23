@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "2e79eb393b44532ccb5640db31967f8da960016dbb2b78229e06169903b2e3e9",
+ "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
  "texts": {
   "hub_act_add_keys": "চাবি যোগ হয়েছে",
   "hub_act_approve": "অনুমোদিত",
@@ -130,6 +130,7 @@
   "hub_slot_content_store": "স্টোরফ্রন্ট ফাইল ডেলিভারি",
   "hub_slot_delivery_partners": "ডেলিভারি অংশীদার",
   "hub_slot_dispute_provider": "LynkProof এর জন্য বিরোধের প্রমাণ",
+  "hub_slot_document_reading": "নথি পড়া",
   "hub_slot_drone_zones": "ড্রোনের সরকারি অঞ্চল",
   "hub_slot_e_invoice_network": "সরকারি ই-চালান সংযোগকারী",
   "hub_slot_edge_cdn": "LynkEdge এর জন্য এজ নেটওয়ার্ক",

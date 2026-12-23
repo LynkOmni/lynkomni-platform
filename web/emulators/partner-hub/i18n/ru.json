@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "2e79eb393b44532ccb5640db31967f8da960016dbb2b78229e06169903b2e3e9",
+ "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
  "texts": {
   "hub_act_add_keys": "Ключи добавлены",
   "hub_act_approve": "Одобрено",
@@ -130,6 +130,7 @@
   "hub_slot_content_store": "Доставка файлов витрины",
   "hub_slot_delivery_partners": "Партнёры по доставке",
   "hub_slot_dispute_provider": "Доказательства по спорам для LynkProof",
+  "hub_slot_document_reading": "Чтение документов",
   "hub_slot_drone_zones": "Официальные зоны для дронов",
   "hub_slot_e_invoice_network": "Подключение к государственным электронным счетам",
   "hub_slot_edge_cdn": "Периферийная сеть для LynkEdge",
