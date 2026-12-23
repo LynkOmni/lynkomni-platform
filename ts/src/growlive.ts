@@ -40,9 +40,10 @@ export interface GrStep {
 }
 export interface GrCampaign {
   id: string; business: string; name: string; builder: string; segment: string; steps: GrStep[]; goal: GrEventKind | null; domain: string | null;
+  /** When each message goes: at once (left out) or at each person's best time (ts/src/growtime.ts); part of what is approved. */ timing?: "best";
   state: GrState; simulated: string | null; tested: string | null; approvedBy: string | null; launched: number | null; closed: number | null; why: string;
 }
-export interface GrEntry { key: string; campaign: string; pc: number; until: number; state: "active" | "waiting" | "done" | "exited" | "goal"; why: string; at: number; variant: string | null; path: number[] }
+export interface GrEntry { key: string; campaign: string; pc: number; until: number; state: "active" | "waiting" | "done" | "exited" | "goal"; why: string; at: number; variant: string | null; path: number[]; /** The step a message waits at for its time, and how this person is timed. */ held?: number; timed?: "best" | "now" }
 export interface GrSend { id: string; key: string; campaign: string; channel: GrChannel; message: string; at: number; pc: number; test: boolean; variant: string | null }
 export interface GrLog { at: number; kind: GrLogKind; who: string; campaign: string; key: string; channel: string; why: string }
 export interface GrDomain { name: string; state: (typeof GR.domains.states)[number]; records: Record<string, boolean>; at: number }
@@ -52,7 +53,9 @@ export interface GrSimulation { entered: number; notEntered: Partial<Record<GrSk
 export interface GrAttribution { model: GrModel; label: "view"; rows: { campaign: string; credit: number }[]; untouched: number; total: number }
 
 /** The message provider (a sandbox here): queues a message and returns its id. A test send is marked so. */
-export interface GrOutbox { send(m: { id: string; key: string; channel: GrChannel; to: string; message: string; test: boolean }): void; count: number }
+export interface GrOutbox { send(m: { id: string; key: string; channel: GrChannel; to: string; message: string; test: boolean }): void; count: number; /** Is this channel signed where the business is? Left out: every channel (tests and samples). */ ready?(ch: GrChannel): boolean }
+/** When a message to this person may go (now or later), and a lower weekly limit for a tired person (ts/src/growtime.ts). */
+export interface GrTiming { when(c: GrContact, ch: GrChannel, campaign: GrCampaign, e: GrEntry): number; limit(key: string, ch: GrChannel): number | null; /** The same rules on a copy, for a simulation. */ twin(G: LiveGrow): GrTiming }
 /** The email partner's check of a sending domain's records (sandbox). */
 export interface GrDomainCheck { check(name: string): Record<string, boolean> }
 /** LynkCRM's consent, for contacts kept there (one engine, many doors: LynkCRM owns consent; LynkGrow honours it at once). */
@@ -78,8 +81,8 @@ export const grLeadsDoor = (leads: LiveLeads): GrLeads => ({
 });
 
 const GR_DAY = 1440;
-export function grPrint(c: Pick<GrCampaign, "segment" | "steps" | "goal" | "domain">): string {
-  return shaHex(sha256(shaUtf8(JSON.stringify({ segment: c.segment, steps: c.steps, goal: c.goal, domain: c.domain }))));
+export function grPrint(c: Pick<GrCampaign, "segment" | "steps" | "goal" | "domain" | "timing">): string {
+  return shaHex(sha256(shaUtf8(JSON.stringify({ segment: c.segment, steps: c.steps, goal: c.goal, domain: c.domain, ...(c.timing ? { timing: c.timing } : {}) }))));
 }
 const grCmp = (a: unknown, op: GrOp, b: unknown): boolean => {
   if (op === "in") return Array.isArray(b) && b.includes(a as string);
@@ -98,6 +101,8 @@ export class LiveGrow {
   softs = new Map<string, number[]>();
   caps: { per: Record<GrChannel, number>; all: number } = { per: { ...GR.caps.per_channel }, all: GR.caps.all_channels };
   leadsMade = new Set<string>();
+  /** Quiet hours, best time and tired people (ts/src/growtime.ts), set by the host. */
+  timing: GrTiming | null = null;
   private n = 0; private recent = new Map<string, GrSend[]>();
   constructor(public people: readonly GrPerson[], public business: string, public now: () => number, public outbox: GrOutbox = grOutbox(),
     public domainCheck: GrDomainCheck = grDomainCheck(new Set()), public crm: GrCrmConsent | null = null, public leads: GrLeads | null = null) {}
@@ -155,6 +160,8 @@ export class LiveGrow {
     if (channel === "all") this.caps.all = n; else this.caps.per[channel] = n;
     return { ok: true };
   }
+  /** May this person approve sending rules (an owner or a manager)? */
+  approver(who: string): boolean { return !!this.may(who, "approve", GR.approvers); }
   private consentOk(c: GrContact, ch: GrChannel): boolean {
     const list = c.consents[GR.channels[ch].consent] ?? [], last = list[list.length - 1];
     if (!last || !last.given || last.basis !== GR.consent_basis) return false;
@@ -177,7 +184,8 @@ export class LiveGrow {
     if (!this.consentOk(c, ch)) return "no_consent";
     if (!grAddress(c, ch)) return "no_address";
     const w = this.inWindow(key);
-    if (w.filter((s) => s.channel === ch).length >= this.caps.per[ch] || w.length >= this.caps.all) return "cap";
+    const own = this.timing?.limit(key, ch) ?? null, cap = own === null ? this.caps.per[ch] : Math.min(own, this.caps.per[ch]);   // it only ever lowers
+    if (w.filter((s) => s.channel === ch).length >= cap || w.length >= this.caps.all) return "cap";
     return null;
   }
 
@@ -267,7 +275,7 @@ export class LiveGrow {
     if (paths > GR.journey.max_paths) return "paths";
     return null;
   }
-  create(o: { name: string; segment: string; steps: GrStep[]; goal?: GrEventKind | null; domain?: string | null }, who: string): GrRes {
+  create(o: { name: string; segment: string; steps: GrStep[]; goal?: GrEventKind | null; domain?: string | null; timing?: "now" | "best" }, who: string): GrRes {
     if (!this.may(who, "prepare", GR.builders)) return { ok: false, why: "rights" };
     if (!o.name.trim()) return { ok: false, why: "name" };
     if (!this.segments.some((s) => s.id === o.segment)) return { ok: false, why: "segment" };
@@ -275,13 +283,13 @@ export class LiveGrow {
     if (bad) return { ok: false, why: bad };
     if (goal && !(GR.journey.events as readonly string[]).includes(goal)) return { ok: false, why: "goal" };
     const id = this.id("CMP");
-    this.campaigns.push({ id, business: this.business, name: o.name.trim(), builder: who, segment: o.segment, steps: o.steps.map((s) => ({ ...s })), goal, domain: o.domain ?? null,
+    this.campaigns.push({ id, business: this.business, name: o.name.trim(), builder: who, segment: o.segment, steps: o.steps.map((s) => ({ ...s })), goal, domain: o.domain ?? null, ...(o.timing === "best" ? { timing: "best" as const } : {}),
       state: "draft", simulated: null, tested: null, approvedBy: null, launched: null, closed: null, why: "" });
     this.note("built", who, id);
     return { ok: true, id };
   }
   /** Only a draft changes; any change needs a new simulation and test. */
-  edit(id: string, o: Partial<Pick<GrCampaign, "steps" | "segment" | "goal" | "domain">>, who: string): GrRes {
+  edit(id: string, o: Partial<Pick<GrCampaign, "steps" | "segment" | "goal" | "domain">> & { timing?: "now" | "best" }, who: string): GrRes {
     const c = this.campaign(id);
     if (!c) return { ok: false, why: "missing" };
     if (!this.may(who, "prepare", GR.builders)) return { ok: false, why: "rights" };
@@ -289,6 +297,7 @@ export class LiveGrow {
     const steps = o.steps ?? c.steps, goal = o.goal === undefined ? c.goal : o.goal, bad = this.stepsProblem(steps, goal);
     if (bad) return { ok: false, why: bad };
     c.steps = steps.map((s) => ({ ...s })); c.goal = goal; if (o.segment) c.segment = o.segment; if (o.domain !== undefined) c.domain = o.domain;
+    if (o.timing === "best") c.timing = "best"; else if (o.timing === "now") delete c.timing;
     c.simulated = null; c.tested = null;
     this.note("built", who, id);
     return { ok: true, id };
@@ -311,8 +320,9 @@ export class LiveGrow {
     twin.recent = new Map([...this.recent].map(([k, v]) => [k, [...v]]));
     const copy: GrCampaign = { ...c, id: "SIM", steps: c.steps.map((s) => ({ ...s })), state: "approved" };
     twin.campaigns = [copy];
+    if (this.timing) { twin.sends = [...this.sends]; this.timing.twin(twin); }
     const report = twin.start(copy);
-    for (let guard = 0; guard < 400 && twin.entries.some((e) => e.state === "active" || e.state === "waiting"); guard++) {
+    for (let guard = 0; guard < 5000 && twin.entries.some((e) => e.state === "active" || e.state === "waiting"); guard++) {
       const next = Math.min(...twin.entries.filter((e) => e.state === "waiting").map((e) => e.until), Number.MAX_SAFE_INTEGER);
       if (next === Number.MAX_SAFE_INTEGER) break;
       clock = Math.max(clock, next); twin.tick();
@@ -383,6 +393,7 @@ export class LiveGrow {
     if (c.state !== "approved") return { ok: false, why: "not_approved" };
     if (c.simulated !== grPrint(c) || c.tested !== grPrint(c)) return { ok: false, why: "test_first" };
     if (!this.domainOk(c)) return { ok: false, why: "domain" };
+    if (this.outbox.ready && c.steps.some((s) => s.kind === "send" && !this.outbox.ready!(s.channel!))) return { ok: false, why: "channel_off" };
     if (this.members(c.segment).length > GR.limits.max_audience) return { ok: false, why: "audience" };
     c.state = "live"; c.launched = this.now(); this.note("launched", who, id);
     const r = this.start(c);
@@ -450,7 +461,7 @@ export class LiveGrow {
       if (e.pc >= c.steps.length) { e.state = "done"; e.at = this.now(); return; }
       if (this.reached(c, e)) { e.state = "goal"; e.why = c.goal!; e.at = this.now(); this.note("goal", "system", c.id, e.key, "", c.goal!); return; }
       const s = c.steps[e.pc]!, r = this.report(c, e.pc);
-      r.reached++; e.path.push(e.pc);
+      if (e.held !== e.pc) { r.reached++; e.path.push(e.pc); }   // a message that waited for its time is not counted twice
       if (s.kind === "wait") { e.pc = s.to ?? e.pc + 1; e.until = this.now() + s.days! * GR_DAY; e.state = "waiting"; return; }
       if (s.kind === "split") {
         const ct = this.contacts.get(e.key)!;
@@ -469,7 +480,12 @@ export class LiveGrow {
         continue;
       }
       if (s.kind === "goal_check") { e.pc = s.to ?? e.pc + 1; continue; }
-      // send
+      // send: not in quiet hours, and at the person's best time when the campaign asks for it; everything else is checked again then
+      if (this.timing) {
+        const at = this.timing.when(this.contacts.get(e.key)!, s.channel!, c, e); e.held = e.pc;
+        if (at > this.now()) { e.until = at; e.state = "waiting"; return; }
+        delete e.held;
+      }
       const ch = s.channel!, why = this.why(e.key, ch);
       if (why) {
         r.skipped[why] = (r.skipped[why] ?? 0) + 1; this.note("skipped", "system", c.id, e.key, ch, why);

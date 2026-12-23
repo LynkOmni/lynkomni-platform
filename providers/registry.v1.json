@@ -3529,6 +3529,89 @@
    "who_pays": "user"
   },
   {
+   "id": "campaign_email",
+   "name": "Email partner for LynkGrow campaigns",
+   "kind": "messaging",
+   "used_by": [
+    "campaign_email"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.campaign_partners:CampaignSender",
+   "sandbox": "services.campaign_partners:SandboxCampaignSender",
+   "needed_from_provider": [
+    "an email sending agreement that allows marketing messages people asked for",
+    "a separate sender for each business with its own checked domain (SPF, DKIM, DMARC)",
+    "one-click unsubscribe headers (RFC 8058) on every message",
+    "our own message number kept with every message, and a way to look it up",
+    "signed notices for delivered, bounced, complained and unsubscribed",
+    "a second partner as the spare"
+   ],
+   "placeholders": [
+    {
+     "file": "services/campaign_partners.py",
+     "token": "SandboxCampaignSender"
+    },
+    {
+     "file": "ts/src/growsend.ts",
+     "token": "SandboxSendPartner"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "Enterprise step 11 (GRW-03): campaigns by email. A campaign that uses email does not launch in a country without a signed partner; in-app messages work everywhere. The business pays the partner's price.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "campaign_text",
+   "name": "Text partner for LynkGrow campaigns",
+   "kind": "messaging",
+   "used_by": [
+    "campaign_text"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.campaign_partners:CampaignSender",
+   "sandbox": "services.campaign_partners:SandboxCampaignSender",
+   "needed_from_provider": [
+    "a text agreement per country that allows marketing messages people asked for",
+    "a registered sender name or number for each business where the country asks for it",
+    "the stop word handled in the country's languages",
+    "our own message number kept with every message, and a way to look it up",
+    "signed notices for delivered, failed and stopped"
+   ],
+   "placeholders": [
+    {
+     "file": "services/campaign_partners.py",
+     "token": "SandboxCampaignSender"
+    },
+    {
+     "file": "ts/src/growsend.ts",
+     "token": "SandboxSendPartner"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "Enterprise step 11 (GRW-03): campaigns by text. A campaign that uses text does not launch in a country without a signed partner; in-app messages work everywhere. The business pays the partner's price.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
    "id": "mail_calendar",
    "name": "Email and calendar connection (a person's own mailbox and calendar)",
    "kind": "productivity",

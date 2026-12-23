@@ -2523,6 +2523,38 @@
    "report": "ts/test/johnny_grw01.test.ts; project doc claude/lynkomni-grw01-test.md"
   },
   {
+   "id": "GRW-02",
+   "title": "The right time for each customer",
+   "does": "A launch to 2,000 people in three time zones, best hours from what they opened before, a tenth sent at once to compare, and fewer messages to people who stopped opening",
+   "products": [
+    "lynkgrow"
+   ],
+   "passes": "Nothing in anyone's quiet hours; best time only a labelled suggestion inside consent and caps; too few people is said, never judged",
+   "step": 11,
+   "proves": [
+    "MKT-002",
+    "MKT-003"
+   ],
+   "status": "passed",
+   "report": "ts/test/johnny_grw02.test.ts; project doc claude/lynkomni-grw02-test.md"
+  },
+  {
+   "id": "GRW-03",
+   "title": "A launch through live channels on a bad day",
+   "does": "5,000 emails and 500 texts while the main partner refuses, loses answers and reports late and twice",
+   "products": [
+    "lynkgrow"
+   ],
+   "passes": "Nobody gets a message twice; whoever withdraws gets none; only the partner's signed notice confirms; an unsigned channel never launches",
+   "step": 11,
+   "proves": [
+    "MKT-001",
+    "MKT-004"
+   ],
+   "status": "passed",
+   "report": "ts/test/johnny_grw03.test.ts; project doc claude/lynkomni-grw02-test.md"
+  },
+  {
    "id": "CHT-01",
    "title": "Contact centre inbox",
    "does": "50 agents across email, text, in-app and chat with queues, saved replies, SLA timers and collision guard",

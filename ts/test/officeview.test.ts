@@ -111,6 +111,12 @@ test("LynkGrow's campaigns start empty with a first step, and a loaded sample is
   for (const p of GR_PAGES) assert.ok(!v.draw(svc(p), p).includes(EN["gr_sample_on"]!), `${p} shows no sample before it is loaded`);
   v.act("of:gr:sample");
   for (const p of GR_PAGES) { const h = v.draw(svc(p), p); assert.ok(h.includes(EN["gr_sample_on"]!), `${p} is labelled Sample`); assert.ok(!/MISSING:/.test(h), p); }
+  // best time, quiet hours, channels and delivery (GRW-02, GRW-03): 160 of 200 agreed to email, one bounced and one asked for no contact
+  assert.ok(v.draw("lynkgrow", "gr_journey").includes(EN["gr_when_now"]!)); assert.ok(v.draw("lynkgrow", "gr_email").includes(EN["gr_chan_test"]!));
+  const news = v.gr.X.campaigns[0]!.id, both = v.gr.T.compare(news); assert.equal(v.gr.X.sentBy(news), 158); assert.equal(both.best.sent + both.now.sent, 158); assert.equal(both.enough, false);
+  v.input("of:gr:f:open", news); const res = v.draw("lynkgrow", "gr_results"); assert.ok(res.includes(EN["gr_compare_few"]!.replace("{n}", "100"))); assert.ok(res.includes(`${EN["bu_run_confirmed"]} 158`)); v.act(`of:gr:open:${v.gr.X.campaigns[1]!.id}`);
+  assert.ok(!v.draw("lynkgrow", "gr_email").includes(EN["sd_why_state"]!));   // a test that worked never shows a reason it did not
+  v.act("of:gr:tired:on"); assert.ok(v.draw("lynkgrow", "gr_audience").includes(EN["gr_tired_off"]!)); v.act("of:gr:tired:off");
   // the launched journey is locked; the subject test waits for someone other than Ana
   v.act("of:gr:add");
   assert.ok(v.draw("lynkgrow", "gr_journey").includes(EN["gr_why_not_draft"]!));

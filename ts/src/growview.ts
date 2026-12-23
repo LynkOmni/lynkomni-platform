@@ -7,7 +7,10 @@
  *  (ts/src/growlive.ts), which works on its own. Words live in web/office (prefix gr_). The host binds data-act (of:gr:...) and
  *  data-in (of:gr:...). */
 import { CAMPAIGNS } from "./campaigns.generated.js";
-import { LiveGrow, grDomainCheck, grOutbox } from "./growlive.js";
+import { LiveGrow, grDomainCheck } from "./growlive.js";
+import { GrowTime } from "./growtime.js";
+import { GrowDelivery, SandboxSendPartner } from "./growsend.js";
+import { glCountryDefaults } from "./glcore.js";
 import type { GrCampaign, GrChannel, GrPerson, GrRole, GrSimulation, GrStep, GrSkip, GrModel } from "./growlive.js";
 import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
@@ -39,7 +42,7 @@ const GR_NEW: Record<string, GrStep> = {
 };
 const GR_WHY = new Set(["rights", "name", "segment", "steps", "step_kind", "step_target", "send", "wait", "split", "experiment", "experiment_shares", "goal", "paths",
   "not_draft", "simulate_first", "test_list", "test_first", "test_many", "test_customer", "domain", "domain_name", "domain_records", "own", "reason", "not_in_review",
-  "not_approved", "not_live", "not_paused", "cap_raise", "audience", "missing"]);
+  "not_approved", "channel_off", "not_live", "not_paused", "cap_raise", "audience", "missing"]);
 
 export class GrView {
   who = "ana"; note: { ok: boolean; text: string } | null = null; sampleOn = false;
@@ -49,15 +52,37 @@ export class GrView {
   private E: LiveGrow | null = null;
   private clock = 0;
   private added = new Set<string>();
+  private time: GrowTime | null = null; private box: GrowDelivery | null = null; private zones = new Map<string, number>(); private notices = 0;
   constructor(private c: GrCtx) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   get X(): LiveGrow {
     if (!this.E) {
       const people: GrPerson[] = GR_SEATS.map((s) => ({ id: s.id, name: s.name, role: s.role, business: GR_BUSINESS }));
-      this.E = new LiveGrow(people, GR_BUSINESS, () => this.clock, grOutbox(), grDomainCheck(this.added));
+      this.E = new LiveGrow(people, GR_BUSINESS, () => this.clock, this.delivery, grDomainCheck(this.added));
+      this.box!.G = this.E; this.time = new GrowTime(this.E, (c) => this.offset(c.country));
     }
     return this.E;
   }
+  /** Email and text wait for a signed partner in the business's country; the labelled sample runs on test partners. */
+  private get delivery(): GrowDelivery {
+    const p = (n: string): SandboxSendPartner => new SandboxSendPartner(n);
+    return (this.box ??= new GrowDelivery({ email: [p("main"), p("spare")], text: [p("text")], in_app: [p("own")] }, () => this.clock, () => this.sampleOn));
+  }
+  get T(): GrowTime { void this.X; return this.time!; }
+  /** A country's minutes ahead of UTC on the day shown (its main time zone, from the country's defaults). */
+  private offset(country: string): number {
+    const k = `${country}|${Math.floor(this.clock / 1440)}`, had = this.zones.get(k); if (had !== undefined) return had;
+    const at = new Date(`${this.c.today}T00:00:00Z`), when = new Date((Number.isNaN(at.getTime()) ? 0 : at.getTime()) + Math.floor(this.clock / 1440) * 86_400_000);
+    let m = 0; const zone = glCountryDefaults(country)?.time_zone;   // a country nobody knows is not guessed: no difference
+    if (zone) try { const parts = new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }).formatToParts(when), v = (t: string): number => Number(parts.find((x) => x.type === t)?.value ?? 0); m = Math.round((Date.UTC(v("year"), v("month") - 1, v("day"), v("hour"), v("minute")) - when.getTime()) / 60_000); } catch { m = 0; }
+    this.zones.set(k, m); return m;
+  }
+  /** Hands on what waits; in the sample the test partners also report what they delivered. */
+  private deliver(): void {
+    this.delivery.pump();
+    if (this.sampleOn) for (const i of this.delivery.items) if (i.state === "accepted") this.delivery.notice(i.partner, `n${++this.notices}`, i.id, "delivered");
+  }
+  private pass(minutes: number): void { for (let m = 0; m < minutes; m += 60) { this.clock += 60; this.X.tick(); this.deliver(); } }
   title(page: string): string { return this.t(`of_page_${page}`); }
   reset(): void { this.note = null; }
 
@@ -86,6 +111,8 @@ export class GrView {
   private section(title: string, body: string, rule?: string): string { return `<section class="of-form"><h2>${grEsc(this.t(title))}</h2>${rule ? `<p class="note">${grEsc(this.t(rule))}</p>` : ""}${body}</section>`; }
   private none(): string { return `<p class="note">${grEsc(this.t("sd_none"))}</p>`; }
   private whyWord(why: string): string { return why ? this.t(GR_WHY.has(why) ? `gr_why_${why}` : (GRV.skip_reasons as readonly string[]).includes(why) ? `gr_skip_${why}` : "sd_why_state") : ""; }
+  /** Only a real reason is shown in the log: why it was skipped or left, or the words typed when it was sent back. */
+  private logWhy(kind: string, why: string): string { return kind === "sent_back" ? why : (GRV.skip_reasons as readonly string[]).includes(why) ? this.t(`gr_skip_${why}`) : ""; }
   private said(r: { ok: boolean; why?: string }, okWord: string, v?: Record<string, string | number>): boolean { this.note = r.ok ? { ok: true, text: this.t(okWord, v) } : { ok: false, text: this.whyWord(r.why ?? "") }; return r.ok; }
   private empty(page: string): string {
     return `${this.top(page)}<div class="of-empty"><p>${grEsc(this.t("gr_empty"))}</p><p class="note">${grEsc(this.t("gr_first"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`;
@@ -119,7 +146,7 @@ export class GrView {
       grEsc(this.t(`gr_state_${c.state}`)), String(X.sentBy(c.id)), grEsc(this.name(c.builder)), `<div class="acl-acts">${this.nextActs(c)}</div>`]);
     const kits: [string, string][] = Object.keys(GR_KITS).map((k) => [k, this.t(`gr_kit_${k}`)]);
     const segs: [string, string][] = X.segments.map((s) => [s.id, s.name]);
-    const make = `${this.field("grName", "name", "gr_name", "gr_hint_name")}${this.select("grKit", "kit", "fw_start_from", kits)}${segs.length ? this.select("grSeg", "segment", "gr_segment", segs) : ""}<div class="acl-acts">${this.btn("create", "gr_create", "primary")}</div>`;
+    const make = `${this.field("grName", "name", "gr_name", "gr_hint_name")}${this.select("grKit", "kit", "fw_start_from", kits)}${segs.length ? this.select("grSeg", "segment", "gr_segment", segs) : ""}${this.select("grWhen", "when", "gr_when", [["now", this.t("gr_when_now")], ["best", this.t("gr_when_best")]])}<div class="acl-acts">${this.btn("create", "gr_create", "primary")}</div>`;
     const sim = this.sim ? this.section("gr_sim_title", this.table(["gr_col_step", "gr_col_reached", "gr_col_sent", "gr_col_skipped"], this.sim.steps.map((s) => [grEsc(this.stepText(this.current()!.steps[s.pc]!)), String(s.reached), String(s.sent), grEsc(this.skips(s.skipped))]), [1, 2])
       + `<p class="note">${grEsc(this.t("gr_sim_note", { entered: this.sim.entered }))}</p>`, "gr_sim_rule") : "";
     return `${this.top("gr_campaigns")}${rows.length ? this.section("of_page_gr_campaigns", this.table(["gr_col_campaign", "gr_segment", "of_col_state", "gr_col_sent", "fw_col_by", "of_col_action"], rows, [3]) + this.field("grWhy", "why", "fw_reason", "gr_hint_reason")) : ""}${sim}${this.section("gr_new", make, "gr_new_rule")}`;
@@ -134,7 +161,37 @@ export class GrView {
     const chain = `<ol class="fw-chain" aria-label="${grEsc(this.t("gr_chain"))}">${card(grEsc(seg?.name ?? ""), null)}${c.steps.map((s, i) => `<li class="fw-arrow" aria-hidden="true">↓</li>${card(grEsc(this.stepText(s)), i)}`).join("")}</ol>`;
     const goal = `<p class="note">${grEsc(c.goal ? this.t("gr_goal_is", { goal: this.t(`gr_ev_${c.goal}`) }) : this.t("gr_goal_none"))} ${grEsc(this.t("gr_exits_always"))}</p>`;
     const palette = draft ? this.section("fw_add_step", `${this.select("grKind", "kind", "fw_step", Object.keys(GR_NEW).map((k) => [k, this.t(`gr_step_${k}`)]))}<div class="acl-acts">${this.btn("add", "fw_add", "primary")}</div>`, "gr_add_rule") : `<p class="note">${grEsc(this.t("gr_locked"))}</p>`;
-    return `${this.top("gr_journey")}<div class="acl-form">${pick}</div>${this.section("gr_journey_title", chain + goal + palette)}`;
+    return `${this.top("gr_journey")}<div class="acl-form">${pick}</div>${this.section("gr_journey_title", chain + goal + palette)}${this.whenSection(c)}`;
+  }
+  private hour(h: number): string { return `${String(h).padStart(2, "0")}:00`; }
+  /** When it goes: quiet hours always, and each person's best time as a labelled suggestion the builder may take on a draft. */
+  private whenSection(c: GrCampaign): string {
+    const s = this.T.suggest(c.segment), tm = GRV.timing, top = s.hours.map((n, h) => ({ n, h })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n || a.h - b.h).slice(0, 5);
+    const now = `<p><strong>${grEsc(this.t(c.timing === "best" ? "gr_when_best" : "gr_when_now"))}</strong></p>`;
+    const sug = `<p class="note">${grEsc(this.t("of_suggestion"))}: ${grEsc(this.t("gr_when_from", { own: s.basis.own, group: s.basis.group, rest: s.basis.default, hour: this.hour(tm.default_hour) }))}</p>`;
+    const act = c.state === "draft" ? `<div class="acl-acts">${c.timing === "best" ? this.btn("when:now", "gr_when_use_now") : this.btn("when:best", "gr_when_use_best")}</div>` : "";
+    return this.section("gr_when", now + sug + (top.length ? this.table(["gr_col_hour", "gr_col_people"], top.map((x) => [this.hour(x.h), String(x.n)]), [1]) : "") + act).replace("</h2>", `</h2><p class="note">${grEsc(this.t("gr_when_rule", { from: this.hour(tm.quiet_start_hour), to: this.hour(tm.quiet_end_hour) }))}</p>`);
+  }
+  private tiredSection(): string {
+    let n = 0; for (const k of this.X.contacts.keys()) if (this.T.suggestLimit(k, "email") !== null) n++;
+    return this.section("gr_tired", `<p>${grEsc(this.t("gr_tired_n", { n }))}</p><div class="acl-acts">${this.T.tired ? this.btn("tired:off", "gr_tired_off") : this.btn("tired:on", "gr_tired_on")}</div>`, "gr_tired_rule");
+  }
+  private channelsSection(): string {
+    const rows = (Object.keys(GRV.channels) as GrChannel[]).map((k) => {
+      const mine = this.delivery.items.filter((i) => i.channel === k && !i.test), n = (st: string): string => String(mine.filter((i) => i.state === st).length);
+      return [grEsc(this.t(`gr_ch_${k}`)), grEsc(this.t(GRV.delivery.channels[k] === null ? "gr_chan_own" : this.sampleOn ? "gr_chan_test" : "gr_chan_soon")), n("confirmed"), n("failed")];
+    });
+    return this.section("gr_channels", this.table(["gr_col_channel", "of_col_state", "bu_run_confirmed", "bu_run_failed"], rows, [2, 3]), "gr_channels_rule");
+  }
+  private deliverySection(c: GrCampaign): string {
+    const s = this.delivery.states(c.id), line = GRV.delivery.states.map((k) => `${this.t(k === "queued" ? "bd_ds_queued" : `bu_run_${k}`)} ${s[k]}`).join(" · ");
+    let out = this.section("gr_delivery", `<p>${grEsc(line)}</p>`, "gr_delivery_rule");
+    if (c.timing === "best") {
+      const m = this.T.compare(c.id);
+      out += this.section("gr_compare", this.table(["gr_when", "gr_col_sent", "gr_ev_opened"], [[grEsc(this.t("gr_when_best")), String(m.best.sent), String(m.best.opened)], [grEsc(this.t("gr_when_now")), String(m.now.sent), String(m.now.opened)]], [1, 2])
+        + (m.enough ? "" : `<p class="note">${grEsc(this.t("gr_compare_few", { n: GRV.timing.compare_min }))}</p>`), "gr_compare_rule");
+    }
+    return out;
   }
   private audiencePage(): string {
     const X = this.X, ch: GrChannel = (this.f["channel"] as GrChannel) || "email";
@@ -145,7 +202,7 @@ export class GrView {
     const caps = this.table(["gr_col_channel", "gr_col_cap"], (Object.keys(GRV.channels) as GrChannel[]).map((k) => [grEsc(this.t(`gr_ch_${k}`)), grEsc(this.t("gr_cap_is", { n: X.caps.per[k], days: GRV.caps.days }))]));
     const lower = `${this.select("grCapCh", "capch", "gr_col_channel", (Object.keys(GRV.channels) as GrChannel[]).map((k) => [k, this.t(`gr_ch_${k}`)]))}${this.field("grCapN", "capn", "gr_col_cap", "gr_hint_cap")}<div class="acl-acts">${this.btn("cap", "gr_lower")}</div>`;
     const chPick = this.select("grCh", "channel", "gr_col_channel", (Object.keys(GRV.channels) as GrChannel[]).map((k) => [k, this.t(`gr_ch_${k}`)]));
-    return `${this.top("gr_audience")}<p class="note">${grEsc(this.t("gr_people", { n: X.contacts.size }))}</p>${this.section("gr_segments", `<div class="acl-form">${chPick}</div>` + (segs.length ? this.table(["gr_segment", "gr_col_kind", "gr_col_matched", "gr_col_eligible", "gr_col_skipped"], segs, [2, 3]) : this.none()), "gr_segments_rule")}${this.section("gr_suppressions", sup, "gr_suppressions_rule")}${this.section("gr_caps", caps + lower, "gr_caps_rule")}`;
+    return `${this.top("gr_audience")}<p class="note">${grEsc(this.t("gr_people", { n: X.contacts.size }))}</p>${this.section("gr_segments", `<div class="acl-form">${chPick}</div>` + (segs.length ? this.table(["gr_segment", "gr_col_kind", "gr_col_matched", "gr_col_eligible", "gr_col_skipped"], segs, [2, 3]) : this.none()), "gr_segments_rule")}${this.section("gr_suppressions", sup, "gr_suppressions_rule")}${this.section("gr_caps", caps + lower, "gr_caps_rule")}${this.tiredSection()}`;
   }
   /** The test list is typed or pasted as one table (name, email); Save checks every row and keeps the list only when all are good,
    *  since the engine replaces the list as a whole (at most the register's number, never a customer). */
@@ -173,8 +230,8 @@ export class GrView {
     const add = `${this.field("grDom", "domain", "gr_domain", "=mail.yourshop.example")}<div class="acl-acts">${this.btn("domain", "gr_add_domain")}</div>`;
     const seeds = `${X.seeds.length ? `<ul class="rows">${X.seeds.map((s) => `<li class="crl-row"><span>${grEsc(s.name)}</span><span class="note">${grEsc(s.email)}</span></li>`).join("")}</ul>` : this.none()}
       ${this.tlGrid().html(this.c.t, grEsc, "of:gr:grid", this.tlWhy)}<div class="acl-acts">${this.btn("testlist", "acl_save", "primary")}</div>`;   // the whole test list at once, typed or pasted
-    const log = X.log.slice(-30).reverse().map((l) => [grEsc(this.when(l.at)), grEsc(l.who === "system" ? this.t("fw_system") : this.name(l.who)), grEsc(this.t(`gr_log_${l.kind}`)), grEsc(X.campaign(l.campaign)?.name ?? ""), grEsc(l.channel ? (l.channel in GRV.channels ? this.t(`gr_ch_${l.channel}`) : l.channel) : ""), grEsc(this.whyWord(l.why) || "")]);
-    return `${this.top("gr_email")}${this.section("gr_domains", (doms.length ? this.table(["gr_domain", "of_col_state", "gr_col_records", "of_col_action"], doms) : this.none()) + add, "gr_domains_rule")}${this.section("gr_test_list", seeds, "gr_test_rule")}${this.section("gr_log", log.length ? this.table(["of_col_date", "fw_col_by", "fw_col_what", "gr_col_campaign", "gr_col_channel", "fw_col_why"], log) : this.none(), "gr_log_rule")}`;
+    const log = X.log.slice(-30).reverse().map((l) => [grEsc(this.when(l.at)), grEsc(l.who === "system" ? this.t("fw_system") : this.name(l.who)), grEsc(this.t(`gr_log_${l.kind}`)), grEsc(X.campaign(l.campaign)?.name ?? ""), grEsc(l.channel ? (l.channel in GRV.channels ? this.t(`gr_ch_${l.channel}`) : l.channel) : ""), grEsc(this.logWhy(l.kind, l.why))]);
+    return `${this.top("gr_email")}<!--channels-->${this.section("gr_domains", (doms.length ? this.table(["gr_domain", "of_col_state", "gr_col_records", "of_col_action"], doms) : this.none()) + add, "gr_domains_rule")}${this.section("gr_test_list", seeds, "gr_test_rule")}${this.section("gr_log", log.length ? this.table(["of_col_date", "fw_col_by", "fw_col_what", "gr_col_campaign", "gr_col_channel", "fw_col_why"], log) : this.none(), "gr_log_rule")}`.replace("<!--channels-->", this.channelsSection());
   }
   private resultsPage(): string {
     const X = this.X, c = this.current();
@@ -189,7 +246,7 @@ export class GrView {
       const a = X.attribution(m, buys);
       return [grEsc(this.t(`gr_model_${m}`)), grEsc(a.rows.map((r) => `${X.campaign(r.campaign)?.name ?? ""} ${money(r.credit)}`).join(" · ") || "—"), grEsc(money(a.untouched))];
     });
-    return `${this.top("gr_results")}<div class="acl-form">${pick}</div><p class="note">${grEsc(states)}</p>${this.section("gr_steps", steps.length ? this.table(["gr_col_step", "gr_col_reached", "gr_col_sent", "gr_col_skipped"], steps, [1, 2]) : this.none())}${this.section("gr_attribution", this.table(["gr_col_model", "gr_col_credit", "gr_col_untouched"], views), "gr_attribution_rule")}`;
+    return `${this.top("gr_results")}<div class="acl-form">${pick}</div><p class="note">${grEsc(states)}</p>${this.section("gr_steps", steps.length ? this.table(["gr_col_step", "gr_col_reached", "gr_col_sent", "gr_col_skipped"], steps, [1, 2]) : this.none())}<!--delivery-->${this.section("gr_attribution", this.table(["gr_col_model", "gr_col_credit", "gr_col_untouched"], views), "gr_attribution_rule")}`.replace("<!--delivery-->", this.deliverySection(c));
   }
   private crmPage(): string {
     const X = this.X;
@@ -203,6 +260,7 @@ export class GrView {
   loadSample(): void {
     const X = this.X;
     if (X.campaigns.length) { this.sampleOn = true; return; }
+    this.sampleOn = true; this.clock = 5 * 1440 + 600;   // day 6, mid-morning UTC, after some days of opens
     // The first four are LynkCRM's sample contacts, so LynkCRM's customer view shows their marketing (matched by email).
     const crmSample = ["maya.lindqvist@halden.example", "arjun.mehta@halden.example", "sophie.laurent@halden.example", "kenji.sato@halden.example"];
     const rows = Array.from({ length: 200 }, (_, j) => {
@@ -211,26 +269,28 @@ export class GrView {
       return { key: `s${i}`, name: `Sample ${i}`, email: crmSample[j] ?? `p${i}@sample.example`, phone: i % 2 ? "" : `+25078${String(i).padStart(7, "0")}`, app: i % 4 === 0, country: i % 2 ? "RW" : "KE", language: ["en", "fr", "sw"][i % 3]!, consent };
     });
     X.addContacts(rows, "ana");
+    for (const [n, c] of [...X.contacts.values()].entries()) if (n % 2) for (let d = 0; d < 5; d++) c.events.push({ kind: "opened", campaign: "", at: d * 1440 + (9 + (n % 9)) * 60 - this.offset(c.country) });
     X.suppress("s199", "do_not_contact", "all", "ana"); X.suppress("s51", "hard_bounce", "email", "ana");
     X.setCap("email", 2, "ana");
     X.addDomain(GR_DOMAIN, "ana"); this.added.add(GR_DOMAIN); X.verifyDomain(GR_DOMAIN, "ana");
     X.setSeeds([{ name: "Ana (test)", email: "ana.test@sample.example" }], "ana");
     const everyone = X.addSegment(this.t("gr_seg_everyone"), "dynamic", { rules: [{ field: "language", op: "in", value: ["en", "fr", "sw"] }] }, "ana").id!;
     X.addSegment(this.t("gr_seg_country", { code: "RW" }), "dynamic", { rules: [{ field: "country", op: "eq", value: "RW" }] }, "ana");
-    const ship = (name: string, kit: string): string => {
-      const id = X.create({ name, segment: everyone, ...GR_KITS[kit]!, domain: GR_DOMAIN }, "ana").id!;
-      X.simulate(id, "ana"); X.test(id, "ana"); X.submit(id, "ana"); X.approve(id, "grace"); X.launch(id, "grace");
+    const ship = (name: string, kit: string, timing: "now" | "best" = "now"): string => {
+      const id = X.create({ name, segment: everyone, ...GR_KITS[kit]!, domain: GR_DOMAIN, timing }, "ana").id!;
+      X.simulate(id, "ana"); X.test(id, "ana"); X.submit(id, "ana"); X.approve(id, "grace"); X.launch(id, "grace"); this.deliver();
       return id;
     };
-    ship(this.t("gr_kit_newsletter"), "newsletter");
-    this.clock = 1440;
+    const news = ship(this.t("gr_kit_newsletter"), "newsletter", "best");
+    this.pass(1440);
+    for (const s of X.sends.filter((x) => x.campaign === news && !x.test)) if (Number(s.key.slice(1)) % 4 === 1) X.event(s.key, "opened", news);
     const j = ship(this.t("gr_kit_journey"), "journey");
     X.unsubscribe("s3", "email", j);
-    this.clock += 1440;
+    this.pass(1440);
     for (const s of X.sends.filter((x) => x.campaign === j && !x.test)) if (Number(s.key.slice(1)) % 3 === 0) X.event(s.key, "opened", j);
-    this.clock += 1440; X.tick();
-    this.clock += 2 * 1440; for (let i = 21; i <= 200; i += 21) X.event(`s${i}`, "purchased", "");
-    this.clock += 1440; X.tick();
+    this.pass(1440);
+    this.pass(2 * 1440); for (let i = 21; i <= 200; i += 21) X.event(`s${i}`, "purchased", "");
+    this.pass(1440);
     const st = X.create({ name: this.t("gr_kit_subject_test"), segment: everyone, ...GR_KITS["subject_test"]!, domain: GR_DOMAIN }, "ana").id!;
     X.simulate(st, "ana"); X.test(st, "ana"); X.submit(st, "ana");
     this.open = j; this.sampleOn = true;
@@ -244,7 +304,7 @@ export class GrView {
     else if (k === "open") { this.open = v; this.sim = null; this.note = { ok: true, text: this.t("fw_ok_opened") }; }
     else if (k === "create") {
       const kit = GR_KITS[f["kit"] || "journey"]!, seg = f["segment"] || X.segments[0]?.id || "";
-      const r = X.create({ name: f["name"] ?? "", segment: seg, ...kit, domain: X.domains.size ? [...X.domains.keys()][0]! : null }, this.who);
+      const r = X.create({ name: f["name"] ?? "", segment: seg, ...kit, domain: X.domains.size ? [...X.domains.keys()][0]! : null, timing: f["when"] === "best" ? "best" : "now" }, this.who);
       if (this.said(r, "gr_ok_created")) { this.open = r.id!; f["name"] = ""; this.sim = null; }
     }
     else if (k === "simulate") {
@@ -263,6 +323,8 @@ export class GrView {
     else if (k === "grid") { const added = this.tlGrid().act(parts.slice(3).join(":")); if (added > 0) this.note = { ok: true, text: this.t("of_grid_added", { n: added }) }; }
     else if (k === "cap") this.said(X.setCap((f["capch"] || "email") as GrChannel, Number(f["capn"] ?? ""), this.who), "fw_ok_saved");
     else if (k === "domain") { if (this.said(X.addDomain((f["domain"] ?? "").trim().toLowerCase(), this.who), "gr_ok_domain")) f["domain"] = ""; }
+    else if (k === "when") { const c = this.current(); if (c) this.said(X.edit(c.id, { timing: v === "best" ? "best" : "now" }, this.who), "fw_ok_saved"); }
+    else if (k === "tired") this.said(this.T.setTired(v === "on", this.who), "fw_ok_saved");
     else if (k === "verify") { this.added.add(v); this.said(X.verifyDomain(v, this.who), "gr_ok_verified"); }
     else if (k === "add" || k === "remove" || k === "up") {
       const c = this.current(); if (!c) return true;
@@ -273,6 +335,7 @@ export class GrView {
       this.said(X.edit(c.id, { steps }, this.who), "fw_ok_saved");
     }
     else return false;
+    this.deliver();
     return true;
   }
   input(key: string, value: string): boolean {
@@ -281,7 +344,7 @@ export class GrView {
     if (k === "who") { this.who = value; this.note = null; return true; }
     if (k === "f:open") { this.open = value; this.sim = null; return true; }
     if (k.startsWith("grid:")) { this.tl.input(k.slice(5), value); return false; }
-    if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return ["f:kit", "f:kind", "f:segment", "f:channel", "f:capch"].includes(k); }
+    if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return ["f:kit", "f:kind", "f:segment", "f:channel", "f:capch", "f:when"].includes(k); }
     return false;
   }
   draw(page: string): string {

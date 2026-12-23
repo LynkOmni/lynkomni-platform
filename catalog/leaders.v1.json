@@ -984,10 +984,9 @@
     {
      "id": "send_time",
      "leader": "Send-time and frequency optimisation by AI",
-     "lynkomni": "To build with LynkAssist, always labelled a suggestion",
-     "built": false,
-     "where": null,
-     "build_in": "step 11"
+     "lynkomni": "Nothing goes out in a person's quiet hours by their own local time; best time per person as a labelled suggestion (own history, else a group of at least 5, else a default), inside consent and caps and part of what is approved; every tenth person sent at once to compare, never judged on too few; fewer messages to people who stopped opening",
+     "built": true,
+     "where": "growtime.ts GrowTime; growlive.ts advance"
     },
     {
      "id": "identity",
@@ -1000,10 +999,9 @@
     {
      "id": "live_channels",
      "leader": "Live email, SMS and push providers",
-     "lynkomni": "Sandbox outbox today; live through signed messaging partners in the provider ledger",
-     "built": false,
-     "where": null,
-     "build_in": "step 11"
+     "lynkomni": "Each message handed once to the signed email or text partner under its own number, with a spare; a lost answer is looked up before anything is tried again; only signed notices confirm; an unsigned channel never launches; sandbox until a partner is signed in the country",
+     "built": true,
+     "where": "growsend.ts GrowDelivery; services/campaign_partners.py"
     },
     {
      "id": "country_rules",
@@ -1018,7 +1016,9 @@
    "johnny_tasks": [
     "CRM-02",
     "CRM-07",
-    "GRW-01"
+    "GRW-01",
+    "GRW-02",
+    "GRW-03"
    ],
    "status": "building",
    "compared": "2026-12-17",
