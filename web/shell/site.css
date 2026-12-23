@@ -369,3 +369,4 @@
 .ws-addr { font-weight: 600; color: var(--brand-ink); overflow-wrap: anywhere; }
 .ws-pitch p { margin: 0 0 0.75rem; }
 @container (min-width: 900px) { .ws-values { grid-template-columns: repeat(3, 1fr); } }
+.ws-panel p.ws-soon { color: var(--status-info-text); }
