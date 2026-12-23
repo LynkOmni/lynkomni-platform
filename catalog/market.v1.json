@@ -91,5 +91,31 @@
   "code": {"digits": 6, "most_tries": 5},
   "refund": ["none", "due", "asked", "returned"]
  },
- "lists": {"most": 20, "most_items": 200, "longest_name": 60}
+ "lists": {"most": 20, "most_items": 200, "longest_name": 60},
+ "problems": {
+  "rule": "One place to say what went wrong. The shop answers first; when it does not answer in time, or the buyer does not agree, a person at LynkOmni decides. Money comes back from the shop's sale through the licensed payment partner, never from LynkOmni, and never more than was paid. Cash goes back by hand and counts only when the buyer says it arrived.",
+  "kinds": {"not_arrived": {"steps": ["accepted", "ready", "on_the_way"], "after_hours": 24}, "damaged": {"steps": ["received"]}, "wrong_item": {"steps": ["received"]}, "not_as_described": {"steps": ["received"]}, "missing_items": {"steps": ["received"]}},
+  "wants": ["refund", "replace"],
+  "days": 30,
+  "answer_hours": 48,
+  "steps": {"open": ["offered", "with_support"], "offered": ["settled", "with_support"], "with_support": ["settled"], "settled": []},
+  "outcomes": ["refund", "replace", "nothing"],
+  "longest_text": 1000
+ },
+ "returns": {
+  "rule": "Each shop states its own rule before anyone pays: for how many days, and who pays to send the item back. A country's own consumer law always comes first where it gives the buyer more; it is unknown until that country's lawyer confirms it. Food, services and digital goods are not returned, but a problem with them can always be reported.",
+  "kinds": ["goods"],
+  "most_days": 365,
+  "who_pays": ["shop", "buyer"],
+  "steps": {"asked": ["accepted", "refused", "cancelled"], "accepted": ["back", "cancelled"], "back": [], "refused": [], "cancelled": []},
+  "by": {"buyer": ["cancelled"], "shop": ["accepted", "refused", "back"]},
+  "refuse_reasons": ["used", "too_late", "not_ours", "other"]
+ },
+ "reviews": {
+  "rule": "Only a person who received the item can review it, once for each order. Nobody is paid for a review. A review is never removed for being low: only for one of the stated reasons, by a person at LynkOmni, and never by the shop. The shop may answer once.",
+  "stars": 5,
+  "days": 90,
+  "longest_text": 1000,
+  "remove_reasons": ["contact_details", "insult", "not_about_the_item", "against_the_law"]
+ }
 }

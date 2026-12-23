@@ -848,6 +848,84 @@
     "currency"
    ],
    "note": "The price of an item people asked about is lower and each was told once for it. Never who asked."
+  },
+  "MarketProblemReported": {
+   "written_by": "cloud",
+   "payload": [
+    "problem_id",
+    "order_id",
+    "kind",
+    "want"
+   ],
+   "note": "A buyer said something is wrong with an order. The words stay with the problem, never here."
+  },
+  "MarketProblemMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "problem_id",
+    "order_id",
+    "to",
+    "by",
+    "outcome"
+   ],
+   "note": "The shop answered, LynkSupport took it over, or it was settled."
+  },
+  "MarketBackDue": {
+   "written_by": "cloud",
+   "payload": [
+    "order_id",
+    "back_id",
+    "amount",
+    "currency",
+    "why",
+    "by_hand",
+    "delivery_share"
+   ],
+   "note": "Money is owed back on an order the buyer received; delivery_share is what LynkOmni still keeps of its delivery."
+  },
+  "MarketCashBackConfirmed": {
+   "written_by": "cloud",
+   "payload": [
+    "order_id",
+    "back_id"
+   ],
+   "note": "The buyer says the cash came back."
+  },
+  "MarketReturnMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "return_id",
+    "order_id",
+    "to",
+    "reason"
+   ],
+   "note": "An item going back took its next step."
+  },
+  "MarketReviewPublished": {
+   "written_by": "cloud",
+   "payload": [
+    "review_id",
+    "listing",
+    "stars"
+   ],
+   "note": "A review by a person who received the item. Never who wrote it."
+  },
+  "MarketReviewAnswered": {
+   "written_by": "cloud",
+   "payload": [
+    "review_id",
+    "listing"
+   ],
+   "note": "The shop answered a review, once."
+  },
+  "MarketReviewRemoved": {
+   "written_by": "cloud",
+   "payload": [
+    "review_id",
+    "listing",
+    "reason"
+   ],
+   "note": "A person at LynkOmni removed a review for a stated reason, never for being low."
   }
  }
 }

@@ -29,6 +29,7 @@ class Market:
         s.p = platform
         s.shops, s.listings, s.orders, s.asked = {}, {}, {}, {}        # merchant -> settings; listing id -> listing; order id -> order; (buyer, key) -> order id
         s.pays, s.holds, s.lists, s.alerts = {}, {}, {}, {}
+        s.backs, s.problems, s.returns, s.reviews = {}, {}, {}, {}
         s.p.c.store.observers.append(s._follow)
 
     def _follow(s, m, type_, payload, ts):
@@ -46,12 +47,13 @@ class Market:
 
     def _signal(s, m, type_, payload, t): return s.p.cloud.signal(m, type_, payload, now=t)
 
-    def set_shop(s, m, own=None, show_offers=False, pays_up_to=0):
+    def set_shop(s, m, own=None, show_offers=False, pays_up_to=0, returns=None):
         """How this shop delivers: its own fee, whether buyers see the signed-up options, and how much of their fee it pays."""
         s._biz(m)
         if own is not None and (own.get("rule") not in M.MARKET["delivery"]["rules"] or own.get("by") not in ("own_rider", "own_courier")): raise ValueError("unknown delivery rule")
         if not M.whole(pays_up_to): raise ValueError("an amount is whole minor units")
-        s.shops[m] = {"own": own, "show_offers": bool(show_offers), "pays_up_to": pays_up_to}
+        if returns is not None and not M.return_rule_ok(returns): raise ValueError("a return rule has a number of days and who pays")
+        s.shops[m] = {"returns": returns, "own": own, "show_offers": bool(show_offers), "pays_up_to": pays_up_to}
 
     def put(s, m, name, category, price, text="", ways=None, unit=None, on_hand_milli=None, listing=None, product=None, now=None):
         """Lists an item, or changes one of the shop's own. `on_hand_milli` None: the shop does not count this item's stock."""
@@ -63,6 +65,7 @@ class Market:
         id_ = listing or s.p.ids.assign("LST", uuid7())
         x = {"id": id_, "merchant": m, "shop": m, "name": str(name).strip(), "text": text, "category": category, "price": price, "currency": cur, "live": True,
              "listed": old["listed"] if old else _now(now), "ways": ways, "unit": unit, "product": product, "on_hand_milli": on_hand_milli, "in_stock": on_hand_milli is None or on_hand_milli > 0}
+        if old: x.update({k: old[k] for k in ("stars_sum", "reviews") if k in old})          # a changed listing keeps what buyers said
         if not M.ways_of(x): raise ValueError("say how this item is received")
         s.listings[id_] = x
         return id_
@@ -104,7 +107,7 @@ class Market:
             picked = next((c for c in d["choices"] if c["id"] == choice), None) if choice else (d["choices"] or [None])[0]
             if not picked: return {"why": "no_delivery", "closed": d["closed"]}
         t_ = M.totals([{"price": x["price"], "qty_milli": q} for x, q in lines], way, picked)
-        return {**t_, "currency": lines[0][0]["currency"], "choice": picked, "lines": [{"listing": x["id"], "name": x["name"], "price": x["price"], "qty_milli": q} for x, q in lines]}
+        return {**t_, "currency": lines[0][0]["currency"], "choice": picked, "lines": [{"listing": x["id"], "name": x["name"], "category": x["category"], "price": x["price"], "qty_milli": q} for x, q in lines]}
 
     # ---- ordering
     def order(s, buyer, m, items, way, pay, seen_total, key, choice=None, metres=None, area=None, offers=(), now=None):
@@ -121,7 +124,7 @@ class Market:
         oid = uuid7()
         o = {"id": oid, "merchant": m, "buyer": buyer, "code": s.p.ids.assign("ORD", oid), "way": way, "pay": pay, "lines": q["lines"], "goods": q["goods"], "delivery": q["delivery"], "total": q["total"],
              "currency": q["currency"], "choice": q["choice"], "step": "waiting_payment" if pay == "online" else "placed", "at": t, "placed_at": None if pay == "online" else t, "paid": 0, "refund": "none",
-             "holds": [], "taken": False, "why": None, "hand": None, "tries": 0, "share": 0}
+             "holds": [], "taken": False, "why": None, "hand": None, "tries": 0, "share": 0, "received_at": None, "back": 0, "returns": (s.shops.get(m) or {}).get("returns")}
         for n, l in enumerate(q["lines"]):
             x = s.listings[l["listing"]]
             if x["on_hand_milli"] is None: continue
@@ -163,6 +166,10 @@ class Market:
         if p["state"] != "asked": return p["state"]
         t = s._at = _now(now); o = s.orders[p["order"]]; m = o["merchant"]
         p["state"] = "confirmed" if confirmed else "failed"
+        if p["kind"] == "back":
+            s.backs[p["back"]]["state"] = "returned" if confirmed else "due"
+            s._signal(m, "MarketRefundAnswered", {"order_id": o["id"], "payment_id": payment_id, "returned": bool(confirmed)}, t)
+            return p["state"]
         if p["kind"] == "refund":
             o["refund"] = "returned" if confirmed else "due"              # a refund that failed is still owed
             s._signal(m, "MarketRefundAnswered", {"order_id": o["id"], "payment_id": payment_id, "returned": bool(confirmed)}, t)
@@ -223,6 +230,8 @@ class Market:
         for m, h in s.holds.items(): h.expire(t)
         for o in s.orders.values():
             if o["step"] == "placed" and t >= o["placed_at"] + M.ANSWER_S: s._end(o, "lapsed", None, t); out.append(o["id"])
+        for i, p in s.problems.items():
+            if p["step"] == "open" and M.overdue(p["at"], t): s._problem_to(i, "with_support", "cloud", t)      # the shop did not answer in time
         return out
 
     # ---- handing over
@@ -256,7 +265,7 @@ class Market:
         return s._received(o, t)
 
     def _received(s, o, t):
-        o["step"], o["hand"] = "received", None
+        o["step"], o["hand"], o["received_at"] = "received", None, t
         c = o["choice"]
         if c and c["by"] == "matched": o["share"] = c["share"]             # earned only when the matched delivery arrived
         cash = o["total"] if o["pay"] == "cash" else 0
@@ -271,6 +280,152 @@ class Market:
         pid = uuid7(); s.pays[pid] = {"order": oid, "kind": "refund", "state": "asked"}; o["refund"] = "asked"
         s._signal(m, "MarketRefundAsked", {"order_id": oid, "payment_id": pid, "amount": M.owed_back(o["paid"], o["step"]), "currency": o["currency"]}, _now(now))
         return pid
+
+    def _give(s, o, amount, why, t):
+        """Money owed back on an order the buyer received: through the provider when it was paid that way, by hand when it was cash."""
+        if not amount: return None
+        o["back"] += amount; bid = uuid7(); by_hand = o["pay"] == "cash"
+        everything = o["back"] == o["total"]
+        if everything: o["share"] = 0                                            # LynkOmni keeps nothing of a delivery that was given back
+        s.backs[bid] = {"order": o["id"], "amount": amount, "state": "due", "by_hand": by_hand}
+        s._signal(o["merchant"], "MarketBackDue", {"order_id": o["id"], "back_id": bid, "amount": amount, "currency": o["currency"], "why": why, "by_hand": by_hand, "delivery_share": o["share"]}, t)
+        return bid
+
+    def give_back(s, m, bid, now=None):
+        """Asks the provider to return it. Cash is handed over by the shop and counts only when the buyer says so (`got_back`)."""
+        b = s.backs.get(bid); o = s._shops_order(m, b["order"]) if b else None
+        if not b or b["state"] != "due": raise ValueError("nothing is owed")
+        if b["by_hand"]: raise ValueError("cash goes back by hand")
+        pid = uuid7(); s.pays[pid] = {"order": o["id"], "kind": "back", "back": bid, "state": "asked"}; b["state"] = "asked"
+        s._signal(m, "MarketRefundAsked", {"order_id": o["id"], "payment_id": pid, "amount": b["amount"], "currency": o["currency"]}, _now(now))
+        return pid
+
+    def got_back(s, buyer, bid, now=None):
+        b = s.backs.get(bid); o = s._own(buyer, b["order"]) if b else None
+        if not b or not b["by_hand"] or b["state"] != "due": raise ValueError("nothing is owed by hand")
+        b["state"] = "returned"; s._signal(o["merchant"], "MarketCashBackConfirmed", {"order_id": o["id"], "back_id": bid}, _now(now))
+
+    # ---- a problem with an order
+    def _lines(s, o, picked):
+        ids = {l["listing"] for l in o["lines"]}
+        if not picked or not set(picked) <= ids: raise ValueError("choose items of this order")
+        return set(picked)
+
+    def report(s, buyer, oid, kind, picked, want, text="", now=None):
+        """The buyer says what went wrong. One open problem for each order; the words stay with the problem and are never in an event."""
+        t, o = _now(now), s._own(buyer, oid); s._at = t
+        if kind not in M.problem_kinds(o["step"], o["received_at"] or o["placed_at"] or t, t): raise ValueError("not_now")
+        if want not in M.PROBLEMS["wants"] or len(text) > M.PROBLEMS["longest_text"]: raise ValueError("say what you would like, in fewer words")
+        if any(p["order"] == oid and p["step"] != "settled" for p in s.problems.values()): raise ValueError("this order already has an open problem")
+        ids = {l["listing"] for l in o["lines"]} if kind == "not_arrived" else s._lines(o, picked)
+        pid = uuid7(); s.problems[pid] = {"order": oid, "buyer": buyer, "merchant": o["merchant"], "kind": kind, "picked": ids, "want": want, "text": text, "step": "open", "at": t, "offer": None, "outcome": None}
+        s._signal(o["merchant"], "MarketProblemReported", {"problem_id": pid, "order_id": oid, "kind": kind, "want": want}, t)
+        return pid
+
+    def _problem_to(s, pid, to, by, t, outcome=None, amount=0):
+        p = s.problems[pid]
+        if to not in M.PROBLEMS["steps"][p["step"]]: raise ValueError("not_now")
+        p["step"] = to
+        s._signal(p["merchant"], "MarketProblemMoved", {"problem_id": pid, "order_id": p["order"], "to": to, "by": by, **({"outcome": outcome} if outcome else {})}, t)
+        if to != "settled": return None
+        p["outcome"] = outcome; o = s.orders[p["order"]]
+        if outcome != "refund": return None
+        if o["step"] != "received": s._end(o, "failed", "not_arrived", t); return None     # not handed over: everything paid is owed back
+        return s._give(o, amount, "problem", t)
+
+    def most_back(s, pid):
+        p = s.problems[pid]; o = s.orders[p["order"]]
+        return M.most_back(o["lines"], o["delivery"], o["back"], p["picked"])
+
+    def _amount(s, pid, outcome, amount):
+        if outcome not in M.PROBLEMS["outcomes"]: raise ValueError("unknown outcome")
+        if outcome != "refund": return 0
+        most = s.most_back(pid)
+        if s.problems[pid]["kind"] == "not_arrived": return most
+        if not M.whole(amount) or not 0 < amount <= most: raise ValueError("an amount up to %d" % most)
+        return amount
+
+    def offer(s, m, pid, outcome, amount=None, now=None):
+        """The shop's answer. What the buyer asked for in full settles it at once; anything less waits for the buyer's yes."""
+        p, t = s.problems.get(pid), _now(now); s._at = t
+        if not p or p["merchant"] != m: raise ValueError("unknown problem")
+        if p["step"] != "open": raise ValueError("not_now")
+        a = s._amount(pid, outcome, amount); p["offer"] = {"outcome": outcome, "amount": a}
+        s._problem_to(pid, "offered", "shop", t)
+        if outcome == p["want"] and (outcome != "refund" or a == s.most_back(pid)): s._problem_to(pid, "settled", "shop", t, outcome, a)
+        return p["step"]
+
+    def answer_offer(s, buyer, pid, yes, now=None):
+        p, t = s.problems.get(pid), _now(now); s._at = t
+        if not p or p["buyer"] != buyer: raise ValueError("unknown problem")
+        if p["step"] != "offered": raise ValueError("not_now")
+        if yes: s._problem_to(pid, "settled", "buyer", t, p["offer"]["outcome"], p["offer"]["amount"])
+        else: s._problem_to(pid, "with_support", "buyer", t)
+        return p["step"]
+
+    def decide(s, staff, pid, outcome, amount=None, reason="", now=None):
+        """A person at LynkOmni decides, with a reason both sides can read; never the buyer or the shop."""
+        p, t = s.problems.get(pid), _now(now); s._at = t
+        if not p or p["step"] != "with_support": raise ValueError("not_now")
+        if staff in (p["buyer"], p["merchant"]) or not str(reason).strip(): raise ValueError("someone else decides, with a reason")
+        a = s._amount(pid, outcome, amount); p["reason"] = str(reason).strip()
+        s._problem_to(pid, "settled", "support", t, outcome, a)
+        return p["step"]
+
+    # ---- sending an item back, by the shop's rule on the day it was bought
+    def ask_return(s, buyer, oid, listing, now=None):
+        t, o = _now(now), s._own(buyer, oid); line = next((l for l in o["lines"] if l["listing"] == listing), None)
+        if o["step"] != "received" or not line: raise ValueError("not_now")
+        no = M.may_return(o["returns"], line["category"], o["received_at"], t)
+        if no: raise ValueError(no)
+        if any(r["order"] == oid and r["listing"] == listing and r["step"] not in ("refused", "cancelled") for r in s.returns.values()): raise ValueError("this item already has a return")
+        rid = uuid7(); s.returns[rid] = {"order": oid, "buyer": buyer, "merchant": o["merchant"], "listing": listing, "step": "asked", "who_pays": o["returns"]["who_pays"], "why": None}
+        s._signal(o["merchant"], "MarketReturnMoved", {"return_id": rid, "order_id": oid, "to": "asked"}, t)
+        return rid
+
+    def move_return(s, who, rid, to, reason=None, now=None):
+        """The shop accepts, refuses with a reason or has the item back (its price is then owed back at once); the buyer may cancel."""
+        r, t = s.returns.get(rid), _now(now)
+        side = "shop" if r and r["merchant"] == who else "buyer" if r and r["buyer"] == who else None
+        if not side: raise ValueError("unknown return")
+        if to not in M.RETURNS["by"][side] or to not in M.RETURNS["steps"][r["step"]]: raise ValueError("not_now")
+        if to == "refused" and reason not in M.RETURNS["refuse_reasons"]: raise ValueError("choose a reason")
+        r["step"], r["why"] = to, reason; o = s.orders[r["order"]]
+        s._signal(r["merchant"], "MarketReturnMoved", {"return_id": rid, "order_id": r["order"], "to": to, **({"reason": reason} if reason else {})}, t)
+        if to != "back": return None
+        line = next(l for l in o["lines"] if l["listing"] == r["listing"]); s._stock(s.listings[r["listing"]], line["qty_milli"])
+        return s._give(o, min(M.line_value(line), o["total"] - o["back"]), "return", t)      # the item's price; the delivery was done
+
+    # ---- reviews, only from people who received the item
+    def review(s, buyer, oid, listing, stars, text="", now=None):
+        t, o = _now(now), s._own(buyer, oid); text = str(text).strip()
+        if buyer == o["merchant"] or not any(l["listing"] == listing for l in o["lines"]) or not M.may_review(o["step"], o["received_at"], t): raise ValueError("not_now")
+        no = M.review_problem(stars, text)
+        if no: raise ValueError(no)
+        if any(r["order"] == oid and r["listing"] == listing for r in s.reviews.values()): raise ValueError("one review for each order")
+        i = uuid7(); rid = s.p.ids.assign("REV", i)
+        s.reviews[rid] = {"order": oid, "listing": listing, "merchant": o["merchant"], "stars": stars, "text": text, "at": t, "answer": None, "removed": None}
+        s._count(listing, stars, 1); s._signal(o["merchant"], "MarketReviewPublished", {"review_id": rid, "listing": listing, "stars": stars}, t)
+        return rid
+
+    def _count(s, listing, stars, n):
+        x = s.listings[listing]; x["stars_sum"], x["reviews"] = x.get("stars_sum", 0) + n * stars, x.get("reviews", 0) + n
+
+    def answer_review(s, m, rid, text, now=None):
+        r = s.reviews.get(rid); text = str(text).strip()
+        if not r or r["merchant"] != m or r["removed"] or r["answer"]: raise ValueError("not_now")
+        if not text or M.review_problem(1, text): raise ValueError(M.review_problem(1, text) or "empty")
+        r["answer"] = text; s._signal(m, "MarketReviewAnswered", {"review_id": rid, "listing": r["listing"]}, _now(now))
+
+    def remove_review(s, staff, rid, reason, now=None):
+        """Only a person at LynkOmni, only for a stated reason; the shop can never do it."""
+        r = s.reviews.get(rid)
+        if not r or r["removed"] or staff == r["merchant"] or reason not in M.REVIEWS["remove_reasons"]: raise ValueError("not_now")
+        r["removed"] = reason; s._count(r["listing"], r["stars"], -1); s._signal(r["merchant"], "MarketReviewRemoved", {"review_id": rid, "listing": r["listing"], "reason": reason}, _now(now))
+
+    def reviews_of(s, listing):
+        """What everyone sees, newest first: never who wrote it or which order it was."""
+        return [{"id": k, "stars": r["stars"], "text": r["text"], "at": r["at"], "answer": r["answer"]} for k, r in sorted(s.reviews.items(), key=lambda x: -x[1]["at"]) if r["listing"] == listing and not r["removed"]]
 
     # ---- reading
     def _own(s, buyer, oid):

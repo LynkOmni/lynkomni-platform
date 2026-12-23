@@ -7,6 +7,7 @@ the seller gave them, {ways, unit: {qty_milli, per}, condition, stars_sum, revie
 seller who pays is never ordered higher here."""
 import json
 import os
+import re
 import unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -277,3 +278,55 @@ def owed_back(paid, step):
 def shown_state(step):
     """The one of the five states a person sees for this step."""
     return ORDERS["steps"][step]["state"]
+
+
+# ---- problems, returns and reviews ---------------------------------------------------------------------------------------------
+PROBLEMS, RETURNS, REVIEWS = MARKET["problems"], MARKET["returns"], MARKET["reviews"]
+_CONTACT = re.compile(r"[^\s@]+@[^\s@]+\.[^\s@]+|https?://|www\.|(?:\d[\s().-]*){7,}")
+
+
+def line_value(line):
+    return half_up(line["price"] * line["qty_milli"], 1000)
+
+
+def problem_kinds(step, since, now):
+    """What a buyer may report about an order now. `since` is when it was received, or placed while it is still to come: a day after
+    ordering, that it did not arrive; for 30 days after it was received, the rest."""
+    if step == "received" and now >= since + PROBLEMS["days"] * DAY: return []
+    return [k for k, v in PROBLEMS["kinds"].items() if step in v["steps"] and now >= since + v.get("after_hours", 0) * 3600]
+
+
+def most_back(lines, delivery, back_already, picked):
+    """The most that may be given back for these lines: what they cost, with the delivery when every line is meant, less what was
+    given back before. `picked` is a set of listing ids."""
+    all_ = {l["listing"] for l in lines} <= set(picked)
+    goods = sum(line_value(l) for l in lines if all_ or l["listing"] in picked)
+    total = sum(line_value(l) for l in lines) + delivery
+    return max(0, min(goods + (delivery if all_ else 0), total - back_already))
+
+
+def overdue(asked_at, now):
+    """Whether the shop's time to answer has passed."""
+    return now >= asked_at + PROBLEMS["answer_hours"] * 3600
+
+
+def return_rule_ok(rule):
+    return bool(rule) and whole(rule.get("days")) and 0 < rule["days"] <= RETURNS["most_days"] and rule.get("who_pays") in RETURNS["who_pays"]
+
+
+def may_return(rule, category, received_at, now):
+    """None when this item can go back now, otherwise why not: no_returns, not_this_kind or too_late. The rule is the one on the day it was bought."""
+    if MARKET["categories"][category]["kind"] not in RETURNS["kinds"]: return "not_this_kind"
+    if not return_rule_ok(rule): return "no_returns"
+    return "too_late" if now >= received_at + rule["days"] * DAY else None
+
+
+def review_problem(stars, text):
+    """None when the review can be shown, otherwise: stars, too_long or contact_details (digits of every script count)."""
+    if not whole(stars) or not 1 <= stars <= REVIEWS["stars"]: return "stars"
+    if len(text) > REVIEWS["longest_text"]: return "too_long"
+    return "contact_details" if _CONTACT.search(text) else None
+
+
+def may_review(step, received_at, now):
+    return step == "received" and now < received_at + REVIEWS["days"] * DAY
