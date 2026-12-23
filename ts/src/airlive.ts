@@ -25,7 +25,8 @@ export interface AvTimes { off_stand: number; take_off: number; landing: number;
 export interface AvLog extends AvTimes { id: string; flight: string; version: number; block_s: number; air_s: number; by: string; reason: string; confirmed: string | null }
 export interface AvInspection { id: string; craft: string; name: string; measure: AvMeasure; engine: number | null; every: number; last: number; last_day: string }
 export interface AvDue { id: string; name: string; state: "ok" | "soon" | "due"; left: number }
-export interface AvDefect { id: string; craft: string; text: string; grounding: boolean; by: string; t: number; fixed_by: string | null; work: string; released_by: string | null }
+export interface AvDefect { id: string; craft: string; text: string; grounding: boolean; by: string; t: number; fixed_by: string | null; work: string; released_by: string | null; backs: { by: string; t: number; why: string; work: string }[] }
+export interface AvSigned { inspection: string; craft: string; name: string; at: number; by: string; t: number; note: string }
 export interface AvZone { id: string; name: string; zone: LocZone; from_m: number; to_m: number; starts: number | null; ends: number | null }
 export interface AvShare { id: string; flight: string; to: string[]; until: number; stopped: number | null }
 export interface AvShared { state: AvState; progress: number; arrives: number | null; estimate: true }
@@ -59,6 +60,7 @@ export class LiveAir {
   flights: AvFlight[] = [];
   logs: AvLog[] = [];
   inspections: AvInspection[] = [];
+  signed: AvSigned[] = [];
   defects: AvDefect[] = [];
   certificates: { person: string; kind: string; ends: string; told: number[] }[] = [];
   duties: { person: string; from: number; to: number }[] = [];
@@ -301,12 +303,14 @@ export class LiveAir {
       return { id: i.id, name: i.name, state: left <= 0 ? "due" : soon ? "soon" : "ok", left };
     }).sort((a, b) => rank[a.state] - rank[b.state] || (a.name < b.name ? -1 : 1));
   }
-  inspected(id: string, by: string): AvRes {
+  /** An engineer signs that an inspection is done; who, when and at which count is kept and never changed. */
+  inspected(id: string, by: string, note = ""): AvRes {
     const i = this.inspections.find((x) => x.id === id);
     if (!i) return avNo("no_inspection");
     if (!this.may(by, "engineer")) return avNo("not_allowed");
     if (this.hours(i.craft).unlogged && i.measure !== "days") return avNo("logs_missing");
     i.last = this.measured(i.craft, i.measure, i.engine); i.last_day = avDay(this.now());
+    this.signed.push({ inspection: id, craft: i.craft, name: i.name, at: i.last, by, t: this.now(), note: note.trim() });
     return { ok: true };
   }
   defect(craft: string, text: string, grounding: boolean, by: string): AvRes {
@@ -314,15 +318,28 @@ export class LiveAir {
     if (!this.may(by, "record")) return avNo("not_allowed");
     if (!text.trim()) return avNo("text_missing");
     const id = this.id("d");
-    this.defects.push({ id, craft, text: text.trim(), grounding, by, t: this.now(), fixed_by: null, work: "", released_by: null });
+    this.defects.push({ id, craft, text: text.trim(), grounding, by, t: this.now(), fixed_by: null, work: "", released_by: null, backs: [] });
     return { ok: true, id };
   }
   fix(defect: string, work: string, by: string): AvRes {
     const d = this.defects.find((x) => x.id === defect);
     if (!d || d.released_by) return avNo("no_defect");
     if (!this.may(by, "engineer")) return avNo("not_allowed");
+    if (d.fixed_by) return avNo("already_repaired");
     if (!work.trim()) return avNo("work_missing");
     d.fixed_by = by; d.work = work.trim();
+    return { ok: true };
+  }
+  /** The second person found the repair not right: it is open again, and what was tried stays on the record. */
+  sendBack(defect: string, why: string, by: string): AvRes {
+    const d = this.defects.find((x) => x.id === defect);
+    if (!d || d.released_by) return avNo("no_defect");
+    if (!d.fixed_by) return avNo("not_repaired");
+    if (!this.may(by, "engineer") && !this.may(by, "manage")) return avNo("not_allowed");
+    if (by === d.fixed_by) return avNo("another_person");
+    if (!why.trim()) return avNo("reason_missing");
+    d.backs.push({ by, t: this.now(), why: why.trim(), work: d.work });
+    d.fixed_by = null; d.work = "";
     return { ok: true };
   }
   release(defect: string, by: string): AvRes {

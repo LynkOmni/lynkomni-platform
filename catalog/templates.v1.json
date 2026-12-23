@@ -489,6 +489,7 @@
   "motion-driver-phone": "device",
   "sentry-control-room": "device",
   "motion-dispatch-desk": "device",
+  "motion-hangar": "device",
   "pay-page": "page"
  },
  "frames": {

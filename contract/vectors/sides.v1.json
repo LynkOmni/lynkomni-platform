@@ -635,6 +635,10 @@
    "side": "internal"
   },
   {
+   "address": "/motion/air/hangar",
+   "side": "internal"
+  },
+  {
    "address": "/external/tracking",
    "side": "external"
   },
@@ -1927,6 +1931,10 @@
   {
    "path": "/guard/rentals",
    "kind": "mirrored"
+  },
+  {
+   "path": "/motion/air/hangar",
+   "kind": "workspace_only"
   },
   {
    "path": "/external/tracking",

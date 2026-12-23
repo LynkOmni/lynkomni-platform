@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "32670037767702e8033c9e25891846f525c5a32bff3b141fe43a982b220bb4cc",
+ "source_sha256": "612109c8b98f99fb3af0783d3189fd746f22f7e4c585e0e3887c5909a1b3791a",
  "texts": {
   "account_menu": "アカウント",
   "action_add": "最初の 1 件を追加",
@@ -1468,6 +1468,7 @@
   "ppl_qa_star_hint": "* を押すと質問の例を話します。",
   "emk_em_motion_driver_phone": "ドライバーアプリ",
   "emk_em_motion_dispatch_desk": "配車デスク",
-  "emk_em_sentry_control_room": "管制室"
+  "emk_em_sentry_control_room": "管制室",
+  "emk_em_motion_hangar": "格納庫"
  }
 }

@@ -111,6 +111,26 @@ test("AIR-01: a grounding defect needs a repair and another person's release", (
   assert.ok(a.start(id, T, "pia").ok);
 });
 
+test("AIR-01: a repair that is not right goes back, and every signature is kept", () => {
+  const w = world(), { a, c, to } = w, d = a.defect(c, "Left brake weak", true, "pia").id!, id = a.plan(plan(c, "F9", 3 * H)).id!;
+  assert.equal(a.sendBack(d, "Still weak", "eng2").why, "not_repaired");
+  a.fix(d, "New pads", "eng");
+  assert.equal(a.fix(d, "My own work", "eng2").why, "already_repaired", "nobody takes over a repair to let its first worker release it");
+  assert.equal(a.sendBack(d, "Still weak", "eng").why, "another_person");
+  assert.equal(a.sendBack(d, "Still weak", "pia").why, "not_allowed");
+  assert.equal(a.sendBack(d, " ", "eng2").why, "reason_missing");
+  assert.ok(a.sendBack(d, "Still weak", "eng2").ok);
+  assert.deepEqual(a.defects[0]!.backs.map((b) => [b.by, b.why, b.work]), [["eng2", "Still weak", "New pads"]]);
+  assert.equal(a.release(d, "johnny").why, "not_repaired");
+  to(3 * H);
+  assert.equal(a.start(id, T + 3 * H, "ops", "Must go").why, "grounded", "it is on the ground again");
+  a.fix(d, "New pads and fluid", "eng"); assert.ok(a.release(d, "eng2").ok);
+  const i = a.addInspection({ craft: c, name: "Landing gear", measure: "landings", every: 50, by: "eng" }).id!;
+  assert.ok(a.inspected(i, "eng2", "No cracks").ok);
+  // the sample aircraft came with 900 landings and has not flown since
+  assert.deepEqual(a.signed, [{ inspection: i, craft: c, name: "Landing gear", at: 900, by: "eng2", t: T + 3 * H, note: "No cracks" }]);
+});
+
 test("AIR-01: duty times against the operator's own rule", () => {
   const w = world(), { a, c } = w;
   assert.equal(a.dutyCheck("pia", T, T + 2 * H), null, "no rule, no verdict");

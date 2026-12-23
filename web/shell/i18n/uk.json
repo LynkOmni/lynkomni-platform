@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "32670037767702e8033c9e25891846f525c5a32bff3b141fe43a982b220bb4cc",
+ "source_sha256": "612109c8b98f99fb3af0783d3189fd746f22f7e4c585e0e3887c5909a1b3791a",
  "texts": {
   "account_menu": "Акаунт",
   "action_add": "Додати перший",
@@ -1468,6 +1468,7 @@
   "ppl_qa_star_hint": "Натисніть *, щоб промовити приклад запитання.",
   "emk_em_motion_driver_phone": "Застосунок водія",
   "emk_em_motion_dispatch_desk": "Диспетчерський пульт",
-  "emk_em_sentry_control_room": "Пульт охорони"
+  "emk_em_sentry_control_room": "Пульт охорони",
+  "emk_em_motion_hangar": "Ангар"
  }
 }
