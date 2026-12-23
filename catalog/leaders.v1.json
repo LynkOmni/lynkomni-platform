@@ -3616,8 +3616,9 @@
      "id": "entitlement_clocks",
      "leader": "Service-level targets with milestones on cases",
      "lynkomni": "Reply and resolve clocks by support level in business minutes, paused while waiting for the customer, with at-risk and breached shown to staff and the tracker shown to the person",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "build_in": "6",
+     "where": "ts/src/supportlive.ts clocks; ts/src/supportdesk.ts (both clocks, on time, at risk, missed, paused); the tracker support_case"
     },
     {
      "id": "incident_mode",
@@ -3630,8 +3631,9 @@
      "id": "duplicates_reopen",
      "leader": "Case merge and reopen rules",
      "lynkomni": "Joining duplicates keeps both histories; reopening within the window returns to the same person where possible; after it a new linked case opens",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "build_in": "6",
+     "where": "ts/src/supportlive.ts join and write; ts/src/supportdesk.ts (joined only with a reason, both histories kept)"
     },
     {
      "id": "swarming",
