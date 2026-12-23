@@ -43,7 +43,7 @@
    "hr"
   ],
   "back_dated_needs_reason": true,
-  "rule": "A change takes effect on its day and stays until a later change; a future change waits for its day by itself. Transfers, promotions and endings wait for a second person (owner or HR) who did not enter them. A person's history is never rewritten: a wrong change is followed by a correction on the same day with a reason."
+  "rule": "A change takes effect on its day and stays until a later change; a future change waits for its day by itself. Nobody can report to somebody below them. A change HR enters about themself, and a correction of a change that needed a second person, wait for one too. Transfers, promotions and endings wait for a second person (owner or HR) who did not enter them. A person's history is never rewritten: a wrong change is followed by a correction on the same day with a reason."
  },
  "scope": {
   "roles": [
@@ -74,7 +74,7 @@
    "hr",
    "owner"
   ],
-  "rule": "Each country's policy is the organisation's own: half days a year for each kind, monthly (earned for each whole calendar month on staff, at that month's end) or upfront (given on 1 January, or on joining for the whole calendar months left in the year), a carry-over cap, a waiting time before annual leave and the working week and holidays. Proration rounds down to whole half days. A request counts only working days that are not holidays. A request over the balance is refused with the balance; the person's manager on that day, HR or the owner approves, never the person themself. Cancelling before the leave starts gives the days back. At the year end the remainder up to the cap carries over and the rest is shown as lapsed."
+  "rule": "Each country's policy is the organisation's own: half days a year for each kind, monthly (earned for each whole calendar month on staff, at that month's end) or upfront (given on 1 January, or on joining for the whole calendar months left in the year), a carry-over cap, a waiting time before annual leave and the working week and holidays. Each month counts at the rules of the country the person is in at its end, and new rules never change an earlier year. Leave after a person's last day is never taken. Proration rounds down to whole half days. A request counts only working days that are not holidays. A request over the balance is refused with the balance; the person's manager on that day, HR or the owner approves, never the person themself. Cancelling before the leave starts gives the days back. At the year end the remainder up to the cap carries over and the rest is shown as lapsed."
  },
  "recruiting": {
   "requisition_states": [

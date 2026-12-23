@@ -7993,6 +7993,243 @@
    "proves": [],
    "status": "passed",
    "report": "tests/test_johnny_que.py; project doc claude/lynkomni-lynkqueue-tasks.md"
+  },
+  {
+   "id": "HR-02",
+   "title": "Somebody hired after the month was paid gets the days they missed, once",
+   "does": "Hire after the month is posted, arrears for the days missed, next month clean",
+   "products": [
+    "lynkhr"
+   ],
+   "passes": "22 of 31 days = 220,000 paid once, with April",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hr_more.test.ts; project doc claude/lynkomni-lynkhr-tasks.md"
+  },
+  {
+   "id": "HR-03",
+   "title": "A leaver entered after a full month was paid: held until ready, the overpayment set against their leave, the rest asked back",
+   "does": "End entered after a full month was paid, held final pay, overpayment set against leave",
+   "products": [
+    "lynkhr",
+    "lynkacc"
+   ],
+   "passes": "42,923 set off, 117,077 asked back, pay never below zero, books agree",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hr_more.test.ts; project doc claude/lynkomni-lynkhr-tasks.md"
+  },
+  {
+   "id": "HR-04",
+   "title": "Unpaid leave across a month end, approved after the first month was paid, and a whole month unpaid",
+   "does": "Unpaid leave from 29 March to 2 April and a whole month unpaid",
+   "products": [
+    "lynkhr"
+   ],
+   "passes": "6 and 4 half days on the right months; the month's salary is the most that comes off",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hr_more.test.ts; project doc claude/lynkomni-lynkhr-tasks.md"
+  },
+  {
+   "id": "HR-05",
+   "title": "A raise, an allowance and overtime all entered after two months were paid, across the year end",
+   "does": "Raise, allowance and overtime for November and December entered in January",
+   "products": [
+    "lynkhr"
+   ],
+   "passes": "Arrears 147,845 to the cent, once",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hr_more.test.ts; project doc claude/lynkomni-lynkhr-tasks.md"
+  },
+  {
+   "id": "HR-06",
+   "title": "People paid in two currencies: a run and a set of books for each, never added together",
+   "does": "A run and books for euros and for dollars, a move between them mid-month",
+   "products": [
+    "lynkhr",
+    "lynkacc"
+   ],
+   "passes": "No total adds two currencies; the wrong books refuse the run",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hr_more.test.ts; project doc claude/lynkomni-lynkhr-tasks.md"
+  },
+  {
+   "id": "HR-07",
+   "title": "Somebody in HR can never decide their own pay, leave, place or allowance, nor correct a move past the second person",
+   "does": "HR tries to change their own pay, hours, leave and allowance, and to correct an approved move alone",
+   "products": [
+    "lynkhr"
+   ],
+   "passes": "All refused or waiting for a second person",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hr_more.test.ts; project doc claude/lynkomni-lynkhr-tasks.md"
+  },
+  {
+   "id": "HR-08",
+   "title": "Leaves, is paid out, comes back and leaves again: each final pay once, leave never paid twice",
+   "does": "Leave, final pay, rehire, second final pay",
+   "products": [
+    "lynkhr"
+   ],
+   "passes": "42,923 then 71,538; leaving steps start again",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hr_more.test.ts; project doc claude/lynkomni-lynkhr-tasks.md"
+  },
+  {
+   "id": "HR-09",
+   "title": "Leave earned month by month at each country's rules, and a new year's rules never change the year before",
+   "does": "Moves from Ireland to Germany mid-year; new rules the year after",
+   "products": [
+    "lynkhr"
+   ],
+   "passes": "50 earned, 40 carried, last year unchanged",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hr_more.test.ts; project doc claude/lynkomni-lynkhr-tasks.md"
+  },
+  {
+   "id": "HR-10",
+   "title": "Final pay counts only leave up to the last day, half days exactly",
+   "does": "Leaver with approved leave across and after the last day, half days on a day not worked",
+   "products": [
+    "lynkhr"
+   ],
+   "passes": "7 half days taken, 3 paid out",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hr_more.test.ts; project doc claude/lynkomni-lynkhr-tasks.md"
+  },
+  {
+   "id": "HR-11",
+   "title": "Rosters and timesheets: nobody on leave is planned, rest after a night shift, a joiner's first week, no hours ahead of time",
+   "does": "Planning, suggesting and claiming shifts around leave, night rest, a joiner's first week",
+   "products": [
+    "lynkhr"
+   ],
+   "passes": "Nobody on leave is planned; the manager approves the first week",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hr_more.test.ts; project doc claude/lynkomni-lynkhr-tasks.md"
+  },
+  {
+   "id": "HR-12",
+   "title": "A reorganisation of 510 people: no circles, a leaver's team goes to the person above, decisions follow the day",
+   "does": "510 people, manager changes, a head leaves",
+   "products": [
+    "lynkhr"
+   ],
+   "passes": "No circle; teams and decisions go to the person above from that day",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hr_more.test.ts; project doc claude/lynkomni-lynkhr-tasks.md"
+  },
+  {
+   "id": "HR-13",
+   "title": "Recruitment when the job is filled from inside meanwhile, offers only from the hiring side, and 180 days of keeping",
+   "does": "Two jobs, two offers, one job filled from inside",
+   "products": [
+    "lynkhr"
+   ],
+   "passes": "The filled job's offer cannot be accepted; details gone on day 180",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hr_more.test.ts; project doc claude/lynkomni-lynkhr-tasks.md"
+  },
+  {
+   "id": "HR-14",
+   "title": "A review cycle in which the manager changes, somebody leaves and HR is reviewed too",
+   "does": "Manager change, leaver and HR person inside one review cycle",
+   "products": [
+    "lynkhr"
+   ],
+   "passes": "Only the manager of the day rates; nobody excuses or rates themself",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hr_more.test.ts; project doc claude/lynkomni-lynkhr-tasks.md"
+  },
+  {
+   "id": "HR-15",
+   "title": "Required training of 300 people, a leap day, and reminders at 60, 30, 7 and 0 days",
+   "does": "Two required courses for 300 people over a leap day",
+   "products": [
+    "lynkhr"
+   ],
+   "passes": "Gaps and reminders exact on each day",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hr_more.test.ts; project doc claude/lynkomni-lynkhr-tasks.md"
+  },
+  {
+   "id": "HR-16",
+   "title": "Internal moves, succession and a workforce plan while people are away, leaving or do not want to be suggested",
+   "does": "Suggestions, successors and an FTE plan with people away or gone",
+   "products": [
+    "lynkhr"
+   ],
+   "passes": "Shares, risk and gap by hand",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hr_more.test.ts; project doc claude/lynkomni-lynkhr-tasks.md"
+  },
+  {
+   "id": "HR-17",
+   "title": "Pay equity over 610 people: the usual pay by group, small groups hidden, two currencies never compared",
+   "does": "610 people in two currencies and three groups",
+   "products": [
+    "lynkhr"
+   ],
+   "passes": "392 and 1,000 basis points; 4 people hidden",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hr_more.test.ts; project doc claude/lynkomni-lynkhr-tasks.md"
+  },
+  {
+   "id": "HR-18",
+   "title": "2,000 people paid for 12 months, a raise back-dated three months for 500 of them, the books agree to the cent",
+   "does": "12 runs of 2,000 people posted to the books",
+   "products": [
+    "lynkhr",
+    "lynkacc"
+   ],
+   "passes": "3,545,250,000 for the year; no difference in any account",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hr_more.test.ts; project doc claude/lynkomni-lynkhr-tasks.md"
+  },
+  {
+   "id": "HR-19",
+   "title": "HR for one country sees and does only that country's part, and what is approved is what is true now",
+   "does": "HR for Germany against Irish staff; leave approved after a run was worked out",
+   "products": [
+    "lynkhr"
+   ],
+   "passes": "Out of scope refused; old figures cannot be approved",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_hr_more.test.ts; project doc claude/lynkomni-lynkhr-tasks.md"
   }
  ]
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "5127ed8d509f8de27d6ea5f1b380b78668e4c2d6072a3aeec40622f7fddd742d",
  "texts": {
   "wk_accept": "स्वीकार करें",
   "wk_answers": "{n} जवाब",
@@ -1470,6 +1470,14 @@
   "agr_s_t2_body": "{name} ने {year} की कर्मचारी नीति पढ़ ली है और उसे स्वीकार करते हैं।",
   "agr_s_form": "नीति की स्वीकृति",
   "agr_f_change": "बदलने वाला टेम्पलेट",
-  "agr_new_template": "नया टेम्पलेट"
+  "agr_new_template": "नया टेम्पलेट",
+  "pay_why_changed": "इस वेतन की गणना के बाद कुछ बदल गया है। इसकी फिर से गणना करें।",
+  "pay_why_order": "पहले पिछले महीने का वेतन पूरा करें।",
+  "pay_why_on_leave": "वे उस दिन छुट्टी पर हैं।",
+  "pay_why_future": "वह दिन अभी आया नहीं है।",
+  "pay_why_books_currency": "ये बहियाँ किसी दूसरी मुद्रा में हैं।",
+  "wf_why_circle": "नया प्रबंधक इसी व्यक्ति के अधीन काम करता है।",
+  "py_owed_back": "ज़्यादा भुगतान हुआ",
+  "py_owed_back_rule": "ये लोग नौकरी छोड़ चुके हैं। उनसे यह रकम लौटाने को कहें।"
  }
 }

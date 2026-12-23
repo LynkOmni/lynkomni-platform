@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "5127ed8d509f8de27d6ea5f1b380b78668e4c2d6072a3aeec40622f7fddd742d",
  "texts": {
   "wk_accept": "Terima",
   "wk_answers": "{n} jawaban",
@@ -1470,6 +1470,14 @@
   "agr_s_t2_body": "{name} telah membaca dan menyetujui kebijakan staf tahun {year}.",
   "agr_s_form": "Konfirmasi kebijakan",
   "agr_f_change": "Templat yang diubah",
-  "agr_new_template": "Templat baru"
+  "agr_new_template": "Templat baru",
+  "pay_why_changed": "Ada yang berubah sejak penggajian ini dihitung. Hitung lagi.",
+  "pay_why_order": "Selesaikan dulu penggajian bulan sebelumnya.",
+  "pay_why_on_leave": "Orang ini sedang cuti pada hari itu.",
+  "pay_why_future": "Hari itu belum tiba.",
+  "pay_why_books_currency": "Pembukuan ini memakai mata uang lain.",
+  "wf_why_circle": "Manajer baru itu bawahan orang ini.",
+  "py_owed_back": "Dibayar terlalu banyak",
+  "py_owed_back_rule": "Mereka sudah keluar dari pekerjaan. Minta uang ini dikembalikan."
  }
 }

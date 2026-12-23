@@ -19,6 +19,7 @@ test("CRM-10: sales commission, statements match the hand calculation, the books
   w.users = [{ id: "owner", role: "owner" }, { id: "johnny", role: "hr" }];
   const pay = new LivePay(w), rail = new SandboxWageRail(); pay.rail = rail; pay.engine = new SandboxPayrollEngine();
   const books = new LiveBooks([{ id: "johnny", role: "manager" }, { id: "owner", role: "owner" }, { id: "acc", role: "manager" }, { id: "u-fin", role: "manager" }] as never);
+  books.gl.entity = { ...books.gl.entity, currency: "EUR" };
 
   // 1. Sales (cost centre CC-SAL): Mia, the sales director, with 40 account executives and Sam, a solutions engineer, below her.
   w.addUnit({ id: "MS", name: "Microsoft (sample)", kind: "company", parent: null }, "owner");

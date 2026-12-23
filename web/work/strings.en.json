@@ -1463,5 +1463,13 @@
  "agr_s_t2_body": "{name} has read and accepts the staff policy of {year}.",
  "agr_s_form": "Policy confirmation",
  "agr_f_change": "Template to change",
- "agr_new_template": "A new template"
+ "agr_new_template": "A new template",
+ "pay_why_changed": "Something changed since this run was calculated. Calculate it again.",
+ "pay_why_order": "Finish the earlier month's run first.",
+ "pay_why_on_leave": "They are on leave that day.",
+ "pay_why_future": "That day has not come yet.",
+ "pay_why_books_currency": "These books are in another currency.",
+ "wf_why_circle": "The new manager reports to this person.",
+ "py_owed_back": "Paid too much",
+ "py_owed_back_rule": "These people have left. Ask them to pay this back."
 }

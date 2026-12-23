@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "5127ed8d509f8de27d6ea5f1b380b78668e4c2d6072a3aeec40622f7fddd742d",
  "texts": {
   "wk_accept": "Emera",
   "wk_answers": "Ibisubizo {n}",
@@ -1470,6 +1470,14 @@
   "agr_s_t2_body": "{name} yasomye kandi yemeye amabwiriza y'abakozi yo mu {year}.",
   "agr_s_form": "Kwemeza amabwiriza",
   "agr_f_change": "Inyandiko-fatizo yo guhindura",
-  "agr_new_template": "Inyandiko-fatizo nshya"
+  "agr_new_template": "Inyandiko-fatizo nshya",
+  "pay_why_changed": "Hari icyahindutse kuva iyi mishahara ibarwa. Ongera uyibare.",
+  "pay_why_order": "Banza urangize imishahara y'ukwezi kwabanje.",
+  "pay_why_on_leave": "Uwo munsi ari mu kiruhuko.",
+  "pay_why_future": "Uwo munsi nturagera.",
+  "pay_why_books_currency": "Ibi bitabo by'ibaruramari biri mu rindi faranga.",
+  "wf_why_circle": "Umuyobozi mushya ayoborwa n'uyu muntu.",
+  "py_owed_back": "Bishyuwe birenze",
+  "py_owed_back_rule": "Aba bantu bavuye ku kazi. Basabe gusubiza aya mafaranga."
  }
 }

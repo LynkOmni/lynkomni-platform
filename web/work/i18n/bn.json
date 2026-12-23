@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "5127ed8d509f8de27d6ea5f1b380b78668e4c2d6072a3aeec40622f7fddd742d",
  "texts": {
   "wk_accept": "গ্রহণ করুন",
   "wk_answers": "{n}টি উত্তর",
@@ -1470,6 +1470,14 @@
   "agr_s_t2_body": "{name} {year} সালের কর্মী নীতিমালা পড়েছেন এবং মেনে নিচ্ছেন।",
   "agr_s_form": "নীতিমালা স্বীকৃতি",
   "agr_f_change": "যে টেমপ্লেট বদলাবেন",
-  "agr_new_template": "নতুন টেমপ্লেট"
+  "agr_new_template": "নতুন টেমপ্লেট",
+  "pay_why_changed": "এই বেতন হিসাবের পরে কিছু বদলেছে। আবার হিসাব করুন।",
+  "pay_why_order": "আগে আগের মাসের বেতনের কাজ শেষ করুন।",
+  "pay_why_on_leave": "সেদিন তিনি ছুটিতে আছেন।",
+  "pay_why_future": "সেই দিন এখনও আসেনি।",
+  "pay_why_books_currency": "এই হিসাবের খাতা অন্য মুদ্রায়।",
+  "wf_why_circle": "নতুন ব্যবস্থাপক এই ব্যক্তির অধীনে কাজ করেন।",
+  "py_owed_back": "বেশি দেওয়া হয়েছে",
+  "py_owed_back_rule": "এঁরা চাকরি ছেড়ে গেছেন। এই টাকা ফেরত দিতে বলুন।"
  }
 }

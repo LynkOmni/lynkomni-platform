@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "5127ed8d509f8de27d6ea5f1b380b78668e4c2d6072a3aeec40622f7fddd742d",
  "texts": {
   "wk_accept": "Kubali",
   "wk_answers": "Majibu {n}",
@@ -1470,6 +1470,14 @@
   "agr_s_t2_body": "{name} amesoma na anakubali sera ya wafanyakazi ya {year}.",
   "agr_s_form": "Uthibitisho wa sera",
   "agr_f_change": "Kiolezo cha kubadilisha",
-  "agr_new_template": "Kiolezo kipya"
+  "agr_new_template": "Kiolezo kipya",
+  "pay_why_changed": "Kuna kitu kimebadilika tangu mishahara hii ihesabiwe. Ihesabu tena.",
+  "pay_why_order": "Maliza kwanza mishahara ya mwezi uliotangulia.",
+  "pay_why_on_leave": "Mtu huyu yuko likizo siku hiyo.",
+  "pay_why_future": "Siku hiyo bado haijafika.",
+  "pay_why_books_currency": "Vitabu hivi vya hesabu viko katika sarafu nyingine.",
+  "wf_why_circle": "Meneja mpya yuko chini ya mtu huyu.",
+  "py_owed_back": "Amelipwa zaidi",
+  "py_owed_back_rule": "Watu hawa wameacha kazi. Waombe warudishe pesa hizi."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "5127ed8d509f8de27d6ea5f1b380b78668e4c2d6072a3aeec40622f7fddd742d",
  "texts": {
   "wk_accept": "수락",
   "wk_answers": "응답 {n}개",
@@ -1470,6 +1470,14 @@
   "agr_s_t2_body": "{name} 님은 {year}년 직원 정책을 읽고 동의합니다.",
   "agr_s_form": "정책 확인",
   "agr_f_change": "변경할 템플릿",
-  "agr_new_template": "새 템플릿"
+  "agr_new_template": "새 템플릿",
+  "pay_why_changed": "이 급여를 계산한 뒤에 바뀐 내용이 있습니다. 다시 계산하세요.",
+  "pay_why_order": "먼저 이전 달 급여를 마무리하세요.",
+  "pay_why_on_leave": "그날은 휴가 중입니다.",
+  "pay_why_future": "그날은 아직 오지 않았습니다.",
+  "pay_why_books_currency": "이 장부는 다른 통화로 되어 있습니다.",
+  "wf_why_circle": "새 관리자가 이 사람의 부하 직원입니다.",
+  "py_owed_back": "초과 지급",
+  "py_owed_back_rule": "이 사람들은 퇴사했습니다. 이 금액을 돌려 달라고 요청하세요."
  }
 }

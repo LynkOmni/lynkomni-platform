@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "5127ed8d509f8de27d6ea5f1b380b78668e4c2d6072a3aeec40622f7fddd742d",
  "texts": {
   "wk_accept": "Chaskiy",
   "wk_answers": "{n} kutichiykuna",
@@ -1470,6 +1470,14 @@
   "agr_s_t2_body": "{name} {year} watapa llamkaqkunapaq kamachikuyta ñawincharqa, chaskintaqmi.",
   "agr_s_form": "Kamachikuyta chiqanchay",
   "agr_f_change": "Tikrana plantilla",
-  "agr_new_template": "Musuq plantilla"
+  "agr_new_template": "Musuq plantilla",
+  "pay_why_changed": "Kay paga yupasqa qhepaman imapas tikrakun. Wakmanta yupay.",
+  "pay_why_order": "Ñawpaqta ñawpaq killap pagayninta tukuy.",
+  "pay_why_on_leave": "Chay p'unchawqa samachkan.",
+  "pay_why_future": "Chay p'unchawqa manaraqmi chayamunchu.",
+  "pay_why_books_currency": "Kay yupay p'anqakunaqa huk qullqipi kachkan.",
+  "wf_why_circle": "Musuq kamachiqqa kay runap kamachisqanmi.",
+  "py_owed_back": "Aswan pagasqa",
+  "py_owed_back_rule": "Kay runakunaqa llamk'ayta saqirqankuña. Kay qullqita kutichinankupaq mañakuy."
  }
 }

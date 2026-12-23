@@ -2739,9 +2739,27 @@
    "tasks_target": 20,
    "johnny_tasks": [
     "HR-01",
-    "ERP-07"
+    "ERP-07",
+    "HR-02",
+    "HR-03",
+    "HR-04",
+    "HR-05",
+    "HR-06",
+    "HR-07",
+    "HR-08",
+    "HR-09",
+    "HR-10",
+    "HR-11",
+    "HR-12",
+    "HR-13",
+    "HR-14",
+    "HR-15",
+    "HR-16",
+    "HR-17",
+    "HR-18",
+    "HR-19"
    ],
-   "status": "building",
+   "status": "passed",
    "compared": "2026-12-18"
   },
   {

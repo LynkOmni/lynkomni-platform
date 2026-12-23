@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "5127ed8d509f8de27d6ea5f1b380b78668e4c2d6072a3aeec40622f7fddd742d",
  "texts": {
   "wk_accept": "Aceptar",
   "wk_answers": "{n} respuestas",
@@ -1470,6 +1470,14 @@
   "agr_s_t2_body": "{name} ha leído y acepta la política del personal de {year}.",
   "agr_s_form": "Confirmación de la política",
   "agr_f_change": "Plantilla que cambiar",
-  "agr_new_template": "Una plantilla nueva"
+  "agr_new_template": "Una plantilla nueva",
+  "pay_why_changed": "Algo cambió desde que se calculó esta nómina. Calcúlela de nuevo.",
+  "pay_why_order": "Termine primero la nómina del mes anterior.",
+  "pay_why_on_leave": "Esa persona está de permiso ese día.",
+  "pay_why_future": "Ese día todavía no ha llegado.",
+  "pay_why_books_currency": "Esta contabilidad se lleva en otra moneda.",
+  "wf_why_circle": "El nuevo responsable depende de esta persona.",
+  "py_owed_back": "Pagado de más",
+  "py_owed_back_rule": "Estas personas ya no trabajan aquí. Pídales que devuelvan este importe."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "5127ed8d509f8de27d6ea5f1b380b78668e4c2d6072a3aeec40622f7fddd742d",
  "texts": {
   "wk_accept": "接受",
   "wk_answers": "{n} 条回答",
@@ -1470,6 +1470,14 @@
   "agr_s_t2_body": "{name} 已阅读并接受 {year} 年员工政策。",
   "agr_s_form": "政策确认",
   "agr_f_change": "要更改的模板",
-  "agr_new_template": "新模板"
+  "agr_new_template": "新模板",
+  "pay_why_changed": "这次工资计算之后有内容变动。请重新计算。",
+  "pay_why_order": "请先完成上一个月的工资。",
+  "pay_why_on_leave": "此人那天在休假。",
+  "pay_why_future": "那一天还没到。",
+  "pay_why_books_currency": "这套账使用另一种货币。",
+  "wf_why_circle": "新经理是此人的下属。",
+  "py_owed_back": "多付的工资",
+  "py_owed_back_rule": "这些人已经离职。请他们退还这笔钱。"
  }
 }

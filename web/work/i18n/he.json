@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "5127ed8d509f8de27d6ea5f1b380b78668e4c2d6072a3aeec40622f7fddd742d",
  "texts": {
   "wk_accept": "אישור",
   "wk_answers": "{n} תשובות",
@@ -1470,6 +1470,14 @@
   "agr_s_t2_body": "{name} קרא/ה ומקבל/ת את מדיניות העובדים לשנת {year}.",
   "agr_s_form": "אישור מדיניות",
   "agr_f_change": "תבנית לשינוי",
-  "agr_new_template": "תבנית חדשה"
+  "agr_new_template": "תבנית חדשה",
+  "pay_why_changed": "משהו השתנה מאז שחושבה המשכורת הזאת. חשבו אותה שוב.",
+  "pay_why_order": "סיימו קודם את המשכורות של החודש הקודם.",
+  "pay_why_on_leave": "העובד בחופשה באותו יום.",
+  "pay_why_future": "היום הזה עוד לא הגיע.",
+  "pay_why_books_currency": "הספרים האלה מנוהלים במטבע אחר.",
+  "wf_why_circle": "המנהל החדש כפוף לאדם הזה.",
+  "py_owed_back": "שולם יותר מדי",
+  "py_owed_back_rule": "האנשים האלה עזבו. בקשו מהם להחזיר את הסכום הזה."
  }
 }

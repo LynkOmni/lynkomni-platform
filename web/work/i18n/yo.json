@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "5127ed8d509f8de27d6ea5f1b380b78668e4c2d6072a3aeec40622f7fddd742d",
  "texts": {
   "wk_accept": "Gbà",
   "wk_answers": "Ìdáhùn {n}",
@@ -1470,6 +1470,14 @@
   "agr_s_t2_body": "{name} ti ka ìlànà òṣìṣẹ́ ti {year}, ó sì gbà á.",
   "agr_s_form": "Ìfìdímúlẹ̀ ìlànà",
   "agr_f_change": "Àwòṣe láti yí padà",
-  "agr_new_template": "Àwòṣe tuntun"
+  "agr_new_template": "Àwòṣe tuntun",
+  "pay_why_changed": "Ohun kan ti yí padà láti ìgbà tí a ti ṣírò owó oṣù yìí. Tún un ṣírò.",
+  "pay_why_order": "Kọ́kọ́ parí owó oṣù ti oṣù tó ṣáájú.",
+  "pay_why_on_leave": "Ẹni yìí wà ní ìsinmi ní ọjọ́ yẹn.",
+  "pay_why_future": "Ọjọ́ yẹn kò tíì dé.",
+  "pay_why_books_currency": "Ìwé ìṣirò yìí wà ní owó orílẹ̀-èdè mìíràn.",
+  "wf_why_circle": "Alábòójútó tuntun náà wà lábẹ́ ẹni yìí.",
+  "py_owed_back": "Owó tó pọ̀ jù",
+  "py_owed_back_rule": "Àwọn ènìyàn yìí ti kúrò níṣẹ́. Ní kí wọ́n dá owó yìí padà."
  }
 }

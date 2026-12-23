@@ -26,7 +26,7 @@ export interface Nominee { position: string; person: string; readiness: Readines
 export interface PlanLine { unit: string; month: string; fte: number; by: string }
 export interface Handbook { id: string; version: number; title: string; from: string; by: string; acks: Record<string, string> }
 export interface IdCard { id: string; person: string; from: string; until: string; by: string; revoked: boolean; check: string }
-export interface EquityRow { job: string; groups: { group: string; people: number; median: number | null; gapBp: number | null }[]; hidden: number }
+export interface EquityRow { job: string; /** Pay in different currencies is never compared. */ currency: string; groups: { group: string; people: number; median: number | null; gapBp: number | null }[]; hidden: number }
 
 const tlDayOk = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d);
 /** The middle value (the lower of the two middle ones for an even count, so it is always a real pay). */
@@ -148,14 +148,14 @@ export class LiveTalent {
     for (const p of this.w.placedOn(day).values()) {
       const g = this.groups[p.id], rec = this.pay.payOn(p.id, day), title = this.w.position(p.position)?.title;
       if (!g || !rec || !title) continue;
-      const m = byJob.get(title) ?? new Map<string, number[]>(); byJob.set(title, m);
+      const key = `${title}\n${rec.currency}`, m = byJob.get(key) ?? new Map<string, number[]>(); byJob.set(key, m);
       const l = m.get(g) ?? []; l.push(rec.yearly); m.set(g, l);         // a record's yearly pay is the full-time rate
     }
-    return [...byJob.keys()].sort().map((job) => {
-      const m = byJob.get(job)!; let hidden = 0;
+    return [...byJob.keys()].sort().map((key) => {
+      const m = byJob.get(key)!, [job, currency] = key.split("\n") as [string, string]; let hidden = 0;
       const shown = [...m.entries()].filter(([, xs]) => { if (xs.length < TALENT.min_group) { hidden += xs.length; return false; } return true; }).map(([g, xs]) => ({ group: g, people: xs.length, median: median(xs) }));
       const top = Math.max(0, ...shown.map((x) => x.median ?? 0));
-      return { job, groups: shown.sort((a, b) => (a.group < b.group ? -1 : 1)).map((x) => ({ ...x, gapBp: shown.length > 1 && top ? Math.floor(((top - (x.median ?? 0)) * 10000) / top) : null })), hidden };
+      return { job, currency, groups: shown.sort((a, b) => (a.group < b.group ? -1 : 1)).map((x) => ({ ...x, gapBp: shown.length > 1 && top ? Math.floor(((top - (x.median ?? 0)) * 10000) / top) : null })), hidden };
     });
   }
 

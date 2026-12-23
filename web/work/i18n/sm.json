@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "5127ed8d509f8de27d6ea5f1b380b78668e4c2d6072a3aeec40622f7fddd742d",
  "texts": {
   "wk_accept": "Talia",
   "wk_answers": "Tali e {n}",
@@ -1470,6 +1470,14 @@
   "agr_s_t2_body": "Ua faitau e {name} ma talia le tulafono faatonu a le aufaigaluega o le {year}.",
   "agr_s_form": "Faamaoniga o le tulafono faatonu",
   "agr_f_change": "Faataitaiga tusi e sui",
-  "agr_new_template": "Se faataitaiga tusi fou"
+  "agr_new_template": "Se faataitaiga tusi fou",
+  "pay_why_changed": "Ua i ai se mea ua suia talu ona fuafua lenei totogi. Toe fuafua.",
+  "pay_why_order": "Faauma muamua le totogi o le masina na muamua atu.",
+  "pay_why_on_leave": "O loo malolo lea tagata i lena aso.",
+  "pay_why_future": "E leʻi oo mai lena aso.",
+  "pay_why_books_currency": "O nei tusi tau tupe o loo i se isi tupe.",
+  "wf_why_circle": "O le pule fou e pulea e lenei tagata.",
+  "py_owed_back": "Ua sili atu le totogi",
+  "py_owed_back_rule": "Ua tuua e nei tagata le galuega. Talosaga ia latou e toe totogi mai lenei tupe."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "5127ed8d509f8de27d6ea5f1b380b78668e4c2d6072a3aeec40622f7fddd742d",
  "texts": {
   "wk_accept": "منل",
   "wk_answers": "{n} ځوابونه",
@@ -1470,6 +1470,14 @@
   "agr_s_t2_body": "{name} د {year} کال د کارکوونکو پالیسي لوستې او مني یې.",
   "agr_s_form": "د پالیسۍ منل",
   "agr_f_change": "د بدلولو کينډۍ",
-  "agr_new_template": "نوې کينډۍ"
+  "agr_new_template": "نوې کينډۍ",
+  "pay_why_changed": "د دې معاش له حسابولو وروسته څه بدل شوي دي. بیا یې حساب کړئ.",
+  "pay_why_order": "لومړی د مخکینۍ میاشتې معاش بشپړ کړئ.",
+  "pay_why_on_leave": "دا کس په هغه ورځ رخصت دی.",
+  "pay_why_future": "هغه ورځ لا نه ده راغلې.",
+  "pay_why_books_currency": "دا حسابي کتابونه په بله کرنسۍ کې دي.",
+  "wf_why_circle": "نوی مدیر د همدې کس تر لاس لاندې کار کوي.",
+  "py_owed_back": "ډېرې پیسې ورکړل شوې",
+  "py_owed_back_rule": "دې کسانو کار پرې ایښی دی. ترې وغواړئ چې دا پیسې بېرته ورکړي."
  }
 }
