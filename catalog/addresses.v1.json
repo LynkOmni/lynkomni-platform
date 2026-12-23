@@ -215,7 +215,11 @@
   "/voting/oversight",
   "/voting/security",
   "/voting/transparency",
-  "/voting/verify"
+  "/voting/verify",
+  "/availability",
+  "/pricing/compare",
+  "/{product}/pricing",
+  "/{product}/features/{feature}"
  ],
  "app_paths": [
   "/accounting",
@@ -1032,6 +1036,8 @@
   },
   "languages": {
    "default": "en",
+   "folders": {"hr": "hr-hr"},
+   "folders_rule": "A language folder is the language's code in small letters. Where that code is already the address of a product (/hr is LynkHR), the folder is the full standard code with the country instead (/hr-hr for Croatian), so one address never means two pages; tests/test_address_system.py checks every language against every address.",
    "rule": "English at the root of lynkomni.com; every other language in a folder of its lowercase standard code (/fr/pricing, /pt-br/accounting), every page listing all its language versions with English as the default. Never an automatic redirect by place or browser; a bar offers the person's language. A seller's Storefront has a language folder only for pages the seller has translated. App, account, pay and shop addresses never change by language."
   },
   "items": {

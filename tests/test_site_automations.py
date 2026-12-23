@@ -178,6 +178,26 @@ class VotePages(unittest.TestCase):
         self.assertIn("no public votes yet", words["ws_vt_dir_none"]); self.assertIn("not chosen yet", words["ws_vt_ov_none"]); self.assertIn("no report yet", words["ws_vt_tr_none"])
 
 
+class AddressPages(unittest.TestCase):
+    def test_every_product_has_its_pricing_page_in_the_sitemap_in_small_letters(self):
+        import re
+        with open(os.path.join(ROOT, "web", "site", "sitemap.xml"), encoding="utf-8") as f: xml = f.read()
+        for p in load("catalog", "products.v1.json")["products"]:
+            if p["page"].startswith("/"): self.assertIn(f"<loc>https://lynkomni.com{p['page']}/pricing</loc>", xml)
+        locs = re.findall(r"<loc>([^<]+)</loc>", xml)
+        self.assertEqual([x for x in locs if x != x.lower()], [], "every address is in small letters, the language folder too")
+        self.assertEqual(len(locs), len(set(locs))); self.assertLess(len(locs), 50000, "one sitemap holds at most 50,000 addresses")
+        self.assertFalse([x for x in locs if "/features/" in x], "feature pages are not for search until they have text of their own")
+
+    def test_a_feature_never_shares_its_address_with_another(self):
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, "web", "emulators"))
+        import build_data
+        for p in build_data.site()["site"]["products"]:
+            keys = list(dict.fromkeys(k for d in p.get("features", []) for k, _ in d)); slugs = [k.replace("_", "-") for k in keys]
+            self.assertEqual(len(slugs), len(set(slugs)), p["family"])
+
+
 class OnLynkFlow(unittest.TestCase):
     def setUp(self):
         os.environ.pop("LYNK_MODE", None); self.p = Platform(); self.v = str(uuid.uuid4())

@@ -386,7 +386,7 @@
 .ws-bzlist + .ws-soon { margin-top: 1rem; }
 .ws-bzwrite { margin-top: 1rem; }
 .ws-bzwrite + .ws-trlist { margin-top: 1rem; }
-.ws-contact h2 > a { display: inline-flex; align-items: center; min-block-size: 44px; }   /* a heading that is itself the link is a full tap target (found on the Enterprise card of /enterprise/integrations) */
+.ws-contact h2 > a { display: inline-block; padding-block: 10px; min-block-size: 44px; }   /* a heading that is itself the link is a full tap target (found on the Enterprise card of /enterprise/integrations) */
 .ws-after { margin-top: 1rem; }
 .ws-morelist { margin-top: 1rem; }
 .ws-brcard { display: flex; flex-direction: column; gap: 0.5rem; }
@@ -429,3 +429,8 @@
 .ws-vtres li { display: grid; grid-template-columns: minmax(90px, 1fr) 2fr auto; gap: 12px; align-items: center; color: var(--text-primary); } .ws-vtbar { block-size: 12px; border-radius: var(--radius-pill); background: var(--bg-subtle); overflow: hidden; } .ws-vtbar i { display: block; block-size: 100%; background: var(--brand-primary); border-radius: var(--radius-pill); }
 .ws-vt + .ws-solopen { text-align: center; }
 .ws-soon .lpl { color: inherit; }   /* a name with its plain word in a tinted note keeps the note's own readable colour */
+/* The address pages: one feature plan by plan, Compare Products */
+.pl-one { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 0 0 20px; } .pl-one > div { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); padding: 16px; } .pl-one dt { color: var(--text-secondary); font-weight: 600; } .pl-one dd { margin: 8px 0 0; font: 700 18px var(--font-heading); color: var(--text-primary); }
+.ws-ftbox { max-inline-size: 760px; margin-inline: auto; } .ws-wrap > h2.ws-pcsame { margin: 32px 0 12px; } .ws-pctable { margin-block-start: 24px; } .pl-table th a { display: inline-block; padding-block: 4px; color: var(--brand-ink); }
+.ws-ppsoon { margin-block-end: 20px; } .ws-wrap > .ws-wkh + .ws-chips { margin-block-end: 8px; }
+.ws-eyebrow .lpl { color: inherit; }

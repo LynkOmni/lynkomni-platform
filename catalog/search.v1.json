@@ -1579,6 +1579,59 @@
    "status": "built"
   },
   {
+   "url": "https://lynkomni.com/availability",
+   "kind": "page",
+   "title_key": "seo_title_www-availability",
+   "description_key": "seo_desc_www-availability",
+   "breadcrumb": [
+    "/",
+    "/availability"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/pricing/compare",
+   "kind": "pricing",
+   "title_key": "seo_title_www-pricing-compare",
+   "description_key": "seo_desc_www-pricing-compare",
+   "breadcrumb": [
+    "/",
+    "/pricing",
+    "/pricing/compare"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/{product}/pricing",
+   "kind": "page",
+   "title_key": "seo_title_www-product-pricing",
+   "description_key": "seo_desc_www-product-pricing",
+   "breadcrumb": [
+    "/",
+    "/{product}/pricing"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "planned"
+  },
+  {
+   "url": "https://lynkomni.com/{product}/features/{feature}",
+   "kind": "page",
+   "title_key": "seo_title_www-product-features-feature",
+   "description_key": "seo_desc_www-product-features-feature",
+   "breadcrumb": [
+    "/",
+    "/{product}/features/{feature}"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "planned"
+  },
+  {
    "url": "https://shop.lynkomni.com/{username}",
    "kind": "site",
    "title_key": "seo_title_shop-username",

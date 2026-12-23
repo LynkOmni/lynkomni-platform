@@ -57,7 +57,9 @@
   "/voting/oversight",
   "/voting/security",
   "/voting/transparency",
-  "/voting/verify"
+  "/voting/verify",
+  "/availability",
+  "/pricing/compare"
  ],
  "built_kinds": [
   "product"
@@ -287,5 +289,6 @@
    "/contact"
   ]
  },
- "vote_board": {"min": 5, "max": 7, "agreed": "Owner, 25 November 2026: LynkVote's independent oversight board; its members are named on /voting/oversight only once they are appointed"}
+ "vote_board": {"min": 5, "max": 7, "agreed": "Owner, 25 November 2026: LynkVote's independent oversight board; its members are named on /voting/oversight only once they are appointed"},
+ "product_pages": {"rule": "Every product with a page has its own Pricing page at (its page)/pricing, in the sitemap in every language, and one page for each feature of its plans at (its page)/features/(feature), drawn from billing FEATURES. A feature page is for people who open it from a comparison: it is short, so it asks search engines not to list it until it has text of its own (LynkReach: no thin or doorway pages).", "pricing": true, "features_in_search": false}
 }

@@ -11,7 +11,7 @@
  * a tablet and a computer (labelled Sample); every product page plays a short walkthrough and then lets the visitor try it; movement
  * is rich but calm and stops under reduced motion and in Lite mode (ts/src/sitemotion.ts). Pages are plain strings (no DOM).
  */
-import { whatYouGetHtml, planCompareHtml, type TierFeatures } from "./plans.js";
+import { featureKeys, featureLabel, featureRowHtml, firstTier, planCompareHtml, resolveTiers, valueHtml, whatYouGetHtml, type TierFeatures } from "./plans.js";
 import { esc } from "./shell.js";
 import { planFinder, type PfData } from "./planfinder.js";
 import { salesAnswer, type SaSales } from "./salesask.js";
@@ -65,7 +65,7 @@ export interface SiteData { vote?: { trustees: number[]; small: number; board: n
 export type DemoDevice = "phone" | "tablet" | "computer";
 export interface SiteDevice { size: "small" | "phone" | "tablet" | "large"; touch: boolean; keys: boolean; camera: boolean; sound: boolean }
 /** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
-export interface SiteLook { vote?: VoteView; t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
+export interface SiteLook { countryName?: string; compare?: string[]; vote?: VoteView; t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
   demo: { device: DemoDevice; offline: boolean; trying: boolean }; calcTier: number; group: string;
   /** Prices for a year (10 months' price, billing YEARLY_MONTHS) instead of a month: the visitor's Monthly or Yearly choice. */
   yearly?: boolean; yearlyMonths?: number;
@@ -81,11 +81,12 @@ export interface SiteLook { vote?: VoteView; t: T; lang: string; dark: boolean; 
   cleared?: number | null }
 
 export const SITE_ORIGIN = "https://lynkomni.com";
-/** The address of a website page in one language: the language is its first step (/fr/pricing); English has none. The same rule
+/** The address of a website page in one language: the language is its first step (/fr/pricing, /zh-hans/pricing: always small letters, as every address); English has none. The same rule
  *  as ts/src/pagehead.ts langUrl, which writes the served page's head; the website itself carries no head tags. */
+export const LANGUAGE_FOLDERS: Record<string, string> = { hr: "hr-hr" };   // catalog/addresses.v1.json system.languages.folders: that code is a product page
 export function addressIn(url: string, lang: string): string {
   const u = new URL(url);
-  return lang === "en" ? u.href : `${u.origin}/${lang}${u.pathname === "/" ? "" : u.pathname}`;
+  return lang === "en" ? u.href : `${u.origin}/${LANGUAGE_FOLDERS[lang] ?? lang.toLowerCase()}${u.pathname === "/" ? "" : u.pathname}`;
 }
 /** The path of a page on the website, or null for a product that lives on its own host (built in its own section). */
 export const pathOf = (p: SiteProduct): string | null => (p.page.startsWith("/") ? p.page : null);
@@ -254,9 +255,9 @@ export function homeHtml(d: SiteData, L: SiteLook): string {
 }
 
 /** The plans of one product as cards: each tier's name and its monthly price from billing (Free first, always). */
-export function plansHtml(L: SiteLook, p: SiteProduct, recommended: string): string {
+export function plansHtml(L: SiteLook, p: SiteProduct, recommended: string, to?: (key: string) => string): string {
   return `<ul class="ws-tiers">${p.tiers.map((tier, i) => `<li class="ws-tier${i === 0 ? " free" : ""}${tier === recommended ? " best" : ""}" style="--i:${i}">${tier === recommended ? `<span class="ws-best">${esc(L.t("ws_recommended"))}</span>` : ""}<h3>${esc(L.t(`ws_tier_${tier}`))}</h3><p class="ws-price">${esc(priceText(L, p.cents[i] ?? 0))}</p>
-    ${p.features ? whatYouGetHtml(p.features, p.tiers, i, L.t, L.locale, L.icon) : ""}${link("/start", esc(i === 0 ? L.t("ws_start") : L.t("ws_choose", { tier: L.t(`ws_tier_${tier}`) })), i === 0 ? "ws-primary" : "ws-ghost")}</li>`).join("")}</ul>${p.features ? planCompareHtml(p.features, p.tiers, L.t, L.locale, L.icon, recommended) : ""}`;
+    ${p.features ? whatYouGetHtml(p.features, p.tiers, i, L.t, L.locale, L.icon) : ""}${link("/start", esc(i === 0 ? L.t("ws_start") : L.t("ws_choose", { tier: L.t(`ws_tier_${tier}`) })), i === 0 ? "ws-primary" : "ws-ghost")}</li>`).join("")}</ul>${p.features ? planCompareHtml(p.features, p.tiers, L.t, L.locale, L.icon, recommended, to) : ""}`;
 }
 /** The walkthrough on a product page: the product on the devices people already own. It plays by itself (sitemotion: the device
  *  changes every few seconds); Try it yourself stops it and lets the visitor pick the device and switch the internet off, to watch a
@@ -287,7 +288,7 @@ export function productHtml(d: SiteData, L: SiteLook, p: SiteProduct): string {
   return `<section class="ws-hero ws-show ws-producthero"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap ws-herogrid"><div class="ws-herotext">${crumbs(L, trail)}
     ${eyebrow(L.icon(iconOf(nameOf(p)) ?? "ui-info"), t(`ws_g_${p.group}`))}<h1 class="ws-display">${nameLabel(nm === p.name ? nm : p.name, t, "header")}</h1>
     ${nm !== p.name ? `<p class="ws-plainline">${esc(plainOf(nm, t))}</p>` : ""}<p class="ws-lead">${esc(aboutOf(nm, t))}</p><p class="ws-ctas">${notifyOrStart(L, open, p.family)}${open ? link("/pricing", esc(t("ws_see_pricing")), "ws-ghost ws-big") : ""}</p></div>${demoHtml(L, p)}</div></section>
-    ${withSticky(`${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_plans"))}</h2>${periodHtml(L)}</div>${plansHtml(L, p, d.recommended)}<p>${link("/pricing", esc(t("ws_compare")), "ws-textlink")}</p>`)}
+    ${withSticky(`${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_plans"))}</h2>${periodHtml(L)}</div>${plansHtml(L, p, d.recommended)}<p class="ws-ctas">${link(`${p.page}/pricing`, esc(t("ws_pp_title", { name: p.name })), "ws-textlink")}${link("/pricing", esc(t("ws_compare")), "ws-textlink")}</p>`)}
     ${p.family === "lynkvote" ? reveal(moreList(L, "web:vote", votePages(L))) : ""}${more.length ? reveal(`<div class="ws-sechead"><h2>${esc(t("ws_more_in", { group: t(`ws_g_${p.group}`) }))}</h2></div><ul class="ws-cards">${more.map((x) => card(L, x)).join("")}</ul>`) : ""}`, notifyOrStart(L, open, p.family))}`;
 }
 /** The LynkMotion page: its three products, for land, sea and air. */
@@ -418,6 +419,7 @@ export function namesPageHtml(L: SiteLook): string {
 export function statusOf(d: SiteData, path: string): 200 | 404 | 410 {
   if ((d.gone ?? []).includes(path)) return 410;
   if (d.track && path.startsWith(d.track.base)) return 200;      // the public tracking page, on the shop's own host
+  if (pricingProduct(d, path) || featureAt(d, path)) return 200;
   if (path === "/" || path === "/pricing" || path === "/motion" || path === "/payments" || path === "/legal/cookies" || path === "/names" || productAt(d, path) || pageAt(d, path) || (d.planned ?? []).includes(path)) return 200;
   return 404;
 }
@@ -573,6 +575,52 @@ function verifyVoteHtml(L: SiteLook, host: string): string {
   const rows = [1, 2, 3, 4, 5].map((i) => { const ok = v.checks[i - 1]; return `<li><span>${esc(t(`ws_vt_c${i}`))}</span>${done ? `<b class="${ok ? "ws-wkok" : "ws-wkno"}">${L.icon(ok ? "ui-check" : "ui-warning")}<span>${esc(t(ok ? "ws_vt_pass" : "ws_vt_fail"))}</span></b>` : ""}</li>`; }).join("");
   return `<article class="ws-panel ws-vt" aria-live="polite"><h2>${esc(t("ws_vt_checks"))}</h2><ol class="ws-vtchecks" data-order="fixed" data-why="steps">${rows}</ol>${done && !v.busy ? `<p class="ws-soon" role="status">${L.icon(good ? "ui-check" : "ui-warning")}<span>${esc(t(v.changed ? "ws_vt_found" : good ? "ws_vt_good" : "ws_vt_bad"))}</span></p>` : ""}${voteBusy(L)}<p class="ws-ctas">${voteBtn(L, "check", "ws_vt_run")}${done ? voteBtn(L, "change", "ws_vt_change", false) : ""}</p></article><p class="ws-solopen">${esc(t("ws_vt_real", { host }))}</p>`;
 }
+/** The address pages of the website (ADDRESS SYSTEM 110.9): each product's own Pricing page and one page for each feature of its plans,
+ *  Compare Products and Availability. Everything comes from billing (prices, features), the names register and the provider gates. */
+export const pricingProduct = (d: SiteData, path: string): SiteProduct | undefined => (path.endsWith("/pricing") && path !== "/pricing" ? productAt(d, path.slice(0, -"/pricing".length)) : undefined);
+export const featureSlug = (key: string): string => key.replace(/_/g, "-");
+export function featureAt(d: SiteData, path: string): { p: SiteProduct; key: string } | undefined {
+  const [page = "", slug = "", over] = path.split("/features/"), p = over === undefined && slug ? productAt(d, page) : undefined;
+  const key = p?.features ? featureKeys(p.features).find((k) => featureSlug(k) === slug) : undefined;
+  return p && key ? { p, key } : undefined;
+}
+const productTrail = (L: SiteLook, p: SiteProduct): [string, string][] => [["/", L.t("ws_home")], [p.page, p.name]];
+export function productPricingHtml(d: SiteData, L: SiteLook, p: SiteProduct): string {
+  const t = L.t, open = isOpen(d, p, L.country), path = `${p.page}/pricing`;
+  return plainHero(L, [...productTrail(L, p), [path, t("ws_pricing")]], plainOf(nameOf(p), t), t("ws_pp_title", { name: p.name }), t("ws_pp_lead", { name: p.name }), L.icon(iconOf(nameOf(p)) ?? "ui-info"), true)
+    + withSticky(reveal(`<div class="ws-sechead"><h2>${esc(t("ws_plans"))}</h2>${periodHtml(L)}</div>${open ? "" : `<p class="ws-ctas ws-ppsoon">${notifyOrStart(L, open, p.family)}</p>`}${plansHtml(L, p, d.recommended, (k) => `${p.page}/features/${featureSlug(k)}`)}`)
+      + reveal(moreList(L, `web:pp-${p.family}`, [[p.page, p.name], ["/pricing", t("ws_compare")], ["/pricing/compare", t("ws_pc_nav")]])), notifyOrStart(L, open, p.family));
+}
+export function featurePageHtml(d: SiteData, L: SiteLook, p: SiteProduct, key: string): string {
+  const t = L.t, list = p.features ?? [], name = featureLabel(key, t), from = firstTier(list, key), tier = p.tiers[from];
+  const also = d.products.filter((x) => x.family !== p.family && x.features && firstTier(x.features, key) >= 0);
+  return plainHero(L, [...productTrail(L, p), [`${p.page}/pricing`, t("ws_pricing")], [`${p.page}/features/${featureSlug(key)}`, name]], p.name, name, t("ws_ft_lead", { name: p.name, plain: plainOf(nameOf(p), t) }), L.icon(iconOf(nameOf(p)) ?? "ui-info"))
+    + reveal(`<div class="ws-ftbox">${featureRowHtml(list, p.tiers, key, t, L.locale, L.icon)}<p class="ws-solopen">${esc(from <= 0 ? t("ws_ft_every") : t("ws_ft_from", { tier: t(`ws_tier_${tier}`) }))}</p><p>${link(`${p.page}/pricing`, esc(t("ws_pp_title", { name: p.name })), "ws-textlink")}</p></div>`)
+    + (also.length ? reveal(`<div class="ws-sechead"><h2>${esc(t("ws_ft_also"))}</h2></div>${moreList(L, `web:ft-${key}`, also.map((x) => [`${x.page}/features/${featureSlug(key)}`, x.name]))}`) : "");
+}
+/** Compare Products: up to three products side by side at every plan: prices, whether each works in the visitor's country, and every
+ *  feature that at least two of them have, at the plan chosen. */
+export function compareProductsHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, cols = ["free", "plus", "pro", "max"], lvl = Math.min(Math.max(L.calcTier, 0), 3), pick = (L.compare ?? []).map((f) => d.products.find((p) => p.family === f)).filter((p): p is SiteProduct => Boolean(p));
+  const chips = `<div class="ws-chips" data-order="alpha" data-find="off" data-menu="web:compare">${menuOrder(d.products.map((p) => ({ id: p.family, label: p.name })), L.lang).map((x) => `<button type="button" class="ws-chipbtn" data-label="${esc(x.label)}" data-act="site:cmp:${x.id}" aria-pressed="${pick.some((p) => p.family === x.id)}"${pick.length >= 3 && !pick.some((p) => p.family === x.id) ? ` disabled data-why="${esc(t("ws_pc_three"))}"` : ""}>${esc(x.label)}</button>`).join("")}</div>`;
+  const levels = `<div class="ws-chips" role="group" aria-label="${esc(t("ws_plans"))}">${cols.map((c, i) => `<button type="button" class="ws-chipbtn" data-act="site:calc:${i}" aria-pressed="${lvl === i}">${esc(t(`ws_tier_${c}`))}</button>`).join("")}</div>`;
+  const full = pick.filter((p) => p.features), all = full.map((p) => resolveTiers(p.features ?? [])[lvl] ?? new Map()), keys = [...new Set(full.flatMap((p) => featureKeys(p.features ?? [])))].filter((k) => full.filter((p) => featureKeys(p.features ?? []).includes(k)).length > 1);
+  const cell = (p: SiteProduct, inner: string): string => `<td data-tier="${esc(p.name)}">${inner}</td>`;
+  const row = (head: string, f: (p: SiteProduct, i: number) => string, of = pick): string => `<tr><th scope="row">${esc(head)}</th>${of.map((p, i) => cell(p, f(p, i))).join("")}</tr>`;
+  const table = !pick.length ? `<p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(t("ws_pc_pick"))}</span></p>` : `<table class="pl-table ws-pctable"><thead><tr><th scope="col">${esc(t("ws_product"))}</th>${pick.map((p) => `<th scope="col">${link(`${p.page}/pricing`, esc(p.name))}</th>`).join("")}</tr></thead><tbody>${cols.map((c, i) => row(t(`ws_tier_${c}`), (p) => esc(p.tiers.length === 4 ? priceText(L, p.cents[i] ?? 0) : "")) ).join("")}${row(t("ws_av_nav"), (p) => esc(t(isOpen(d, p, L.country) ? "ws_rm_now" : "ws_coming")))}</tbody></table>
+    ${keys.length ? `<h2 class="ws-wkh ws-pcsame">${esc(t("ws_pc_same"))}</h2>${levels}<table class="pl-table ws-pctable"><thead><tr><th scope="col">${esc(t("pl_feature"))}</th>${full.map((p) => `<th scope="col">${esc(p.name)}</th>`).join("")}</tr></thead><tbody>${keys.map((k) => row(featureLabel(k, t), (_, i) => valueHtml(k, all[i]!.has(k) ? all[i]!.get(k) : undefined, t, L.locale, L.icon), full)).join("")}</tbody></table>` : ""}`;
+  return plainHero(L, [["/", t("ws_home")], ["/pricing", t("ws_pricing")], ["/pricing/compare", t("ws_pc_nav")]], t("ws_pc_nav"), t("ws_pc_title"), t("ws_pc_lead"))
+    + reveal(`<div class="ws-sechead"><h2>${esc(t("ws_products"))}</h2>${periodHtml(L)}</div>${chips}${table}`)
+    + reveal(moreList(L, "web:compare-more", [["/pricing", t("ws_pricing")], ["/solutions", t("ws_solutions")]]));
+}
+/** Availability: every product with its state in the visitor's country, from the provider gates (never "not available"). */
+export function availabilityHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, on = d.products.filter((p) => isOpen(d, p, L.country)).length;
+  const rows = menuOrder(d.products.map((p) => ({ id: p.family, label: p.name, p })), L.lang).map(({ p }) => { const ok = isOpen(d, p, L.country);
+    return `<li class="ws-panel ws-contact ws-wkrow" data-label="${esc(p.name)}"><h3>${link(p.page, esc(p.name))}</h3><p class="${ok ? "ws-wkok" : "ws-wkno"}">${L.icon(ok ? "ui-check" : "ui-info")}<span>${esc(t(ok ? (p.gate ? "ws_rm_now" : "ws_av_every") : "ws_coming"))}</span></p></li>`; }).join("");
+  return plainHero(L, [["/", t("ws_home")], ["/availability", t("ws_av_nav")]], t("ws_av_nav"), t("ws_av_title"), t("ws_rm_lead"))
+    + reveal(`<h2 class="ws-wkh">${esc(L.country === "XX" ? t("ws_av_here_all", { n: num(d.products.filter((p) => !p.gate).length, L.locale), total: num(d.products.length, L.locale) }) : t("ws_av_here", { n: num(on, L.locale), total: num(d.products.length, L.locale), country: L.countryName ?? L.country }))}</h2><ul class="ws-dlcards ws-trlist ws-wklist" data-order="alpha" data-find="off" data-menu="web:availability">${rows}</ul><p class="ws-solopen">${esc(t("ws_av_note"))}</p>${moreList(L, "web:availability-more", [["/roadmap", t("ws_rm_nav")], ["/pricing", t("ws_pricing")]])}`);
+}
 export function supportHtml(d: SiteData, L: SiteLook): string {
   const t = L.t, assist = d.products.find((p) => p.family === "lynkassist");
   const cards = [svcCard(L, "faq", "/faq"), assist ? svcCard(L, "assist", assist.page) : "", svcCard(L, "feedback", "/feedback"), svcCard(L, "safety", "/safety")].join("");
@@ -593,8 +641,8 @@ export function safetyHtml(d: SiteData, L: SiteLook): string {
  *  visitor's country and what is coming there, read from the same gates as the product pages; never a date). */
 const pointList = (t: T, pre: string, n: number, sep = "_"): string => `<div class="ws-dlcards ws-trlist ws-bzlist">${Array.from({ length: n }, (_, i) => `<p class="ws-panel">${esc(t(`${pre}${sep}${i + 1}`))}</p>`).join("")}</div>`;
 const moreList = (L: SiteLook, menu: string, rows: [string, string][]): string => `<ul class="ws-dlcards ws-trlist ws-morelist" data-order="alpha" data-find="off" data-menu="${menu}">${menuOrder(rows.map(([path, label]) => ({ id: path, label, path })), L.lang).map((r) => `<li class="ws-panel ws-contact" data-label="${esc(r.label)}"><h2>${link(r.path, esc(r.label))}</h2></li>`).join("")}</ul>`;
-const plainHero = (L: SiteLook, trail: [string, string][], label: string, title: string, lead: string, art = ""): string =>
-  `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, trail)}${eyebrow(art || L.emblem, label)}<h1 class="ws-display">${esc(title)}</h1><p class="ws-lead">${esc(lead)}</p></div></div></section>`;
+const plainHero = (L: SiteLook, trail: [string, string][], label: string, title: string, lead: string, art = "", named = false): string =>
+  `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, trail)}${eyebrow(art || L.emblem, label)}<h1 class="ws-display"${named ? ' data-names="off"' : ""}>${esc(title)}</h1><p class="ws-lead"${named ? ' data-names="off"' : ""}>${esc(lead)}</p></div></div></section>`;
 export function hardwareHtml(_d: SiteData, L: SiteLook): string {
   const t = L.t, driver = nameById("driver") ?? t("ws_dl_nav");
   return plainHero(L, [["/", t("ws_home")], ["/hardware", t("ws_hw_nav")]], t("ws_hw_nav"), t("ws_hw_title"), t("ws_profile_devices"))
@@ -801,6 +849,11 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/trust/disclosure") return trustDisclosureHtml(d, L);
   if (path === "/ads/policy") return adPolicyHtml(d, L);
   if (path === "/hardware/check") return deviceCheckHtml(d, L);
+  if (path === "/availability") return availabilityHtml(d, L);
+  if (path === "/pricing/compare") return compareProductsHtml(d, L);
+  const priced = pricingProduct(d, path), feat = featureAt(d, path);
+  if (priced) return productPricingHtml(d, L, priced);
+  if (feat) return featurePageHtml(d, L, feat.p, feat.key);
   if (path.startsWith("/voting/")) return votePageHtml(d, L, path);
   if (path === "/marketplace") return marketHtml(d, L);
   if (path === "/marketplace/delivery") return deliveryHtml(d, L);
@@ -818,25 +871,31 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   return st === 410 ? goneHtml(L, path) : st === 404 ? notFoundHtml(L, path) : laterHtml(L, path);
 }
 /** The skeleton shape of each page while it waits (ts/src/placeholder.ts). */
-export const shapeOf = (path: string): string => (path === "/pricing" || path === "/legal/cookies" ? "table" : path === "/" || path === "/motion" || path.startsWith("/solutions") ? "cards" : "record");
+export const shapeOf = (path: string): string => (path === "/pricing" || path.startsWith("/pricing/") || path.endsWith("/pricing") || path === "/legal/cookies" ? "table" : path === "/" || path === "/motion" || path.startsWith("/solutions") ? "cards" : "record");
 
 /** The title of a page in the reader's language: a product page leads with its name and plain word (catalog/search.v1.json names). */
 export function titleOf(d: SiteData, path: string, t: T): string {
   const p = productAt(d, path);
   if (p) { const plain = plainOf(nameOf(p), t); return plain ? `${p.name}: ${plain}` : p.name; }
+  const pr = pricingProduct(d, path), ft = featureAt(d, path);
+  if (pr) return t("ws_pp_title", { name: pr.name });
+  if (ft) return `${featureLabel(ft.key, t)}: ${ft.p.name}`;
   const pg = pageAt(d, path);
   return pg ? t(pg.title_key) : "LynkOmni";
 }
 export function descriptionOf(d: SiteData, path: string, t: T): string {
   const p = productAt(d, path);
   if (p) return aboutOf(nameOf(p), t);
+  const pr = pricingProduct(d, path), ft = featureAt(d, path);
+  if (pr) return t("ws_pp_lead", { name: pr.name });
+  if (ft) return t("ws_ft_lead", { name: ft.p.name, plain: plainOf(nameOf(ft.p), t) });
   const pg = pageAt(d, path);
   return pg ? t(pg.description_key) : "";
 }
 /** Structured data for search engines: the organisation on the home page; a product with one offer per plan (whole cents written as
  *  a price); nothing else is claimed. */
 export function pageData(d: SiteData, path: string, t: T): Record<string, unknown> | null {
-  const p = productAt(d, path);
+  const p = productAt(d, path) ?? pricingProduct(d, path);
   if (p) return { "@context": "https://schema.org", "@type": "Product", name: p.name, description: aboutOf(nameOf(p), t), brand: { "@type": "Brand", name: "LynkOmni" },
     offers: p.tiers.map((tier, i) => ({ "@type": "Offer", name: t(`ws_tier_${tier}`), price: ((p.cents[i] ?? 0) / 100).toFixed(2), priceCurrency: "USD", url: `${SITE_ORIGIN}${p.page}` })) };
   if (path === "/faq") return { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: t(`ws_faq_q_${q}`), acceptedAnswer: { "@type": "Answer", text: t(a) } })) };
