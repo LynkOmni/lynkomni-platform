@@ -104,6 +104,8 @@ class Platform(_Base):
         from people.survey import Survey
         from services.people_partners import SandboxSurveyRewards, SandboxSurveyVoice
         s.survey = Survey(s.cloud, s, s.notifier, SandboxPeopleMessages(), SandboxSurveyVoice(), SandboxSurveyRewards())   # LynkSurvey in full (build section 3B)
+        from services.checks import Checks
+        s.checks = Checks(s)                                  # LynkCheck's one check engine in the cloud (CHECK UPDATE, blueprint 117; the catch-up of v0.275.0)
         s.panel = EmulatorPanel(s.cloud, s, s.notifier)                                 # the Emulator Panel (build section 3A)
         register_section_3b(s.flow, s)
         from services.panel_automations import register as register_section_3a
@@ -126,10 +128,12 @@ class Platform(_Base):
         register_tracking_7(s.flow, s)                        # the tracking automations of build section 7 (blueprint 72.4)
         from services.checkout import Checkout
         from services.checkout_automations import register as register_checkout_7
-        s.checkout = Checkout(s)                              # LynkCheckout in the cloud and Fix my payment (blueprint 67.9, 67.10; section 7)
+        s.checkout = Checkout(s)                              # LynkCart in the cloud and Fix my payment (blueprint 67.9, 67.10; section 7)
         register_checkout_7(s.flow, s)
         from services.location import PositionStore
         s.location = PositionStore(s)                         # the one encrypted, time-limited place a position is kept (LOCATION UPDATE, section 7B)
+        from services.site_automations import register as register_site_5
+        register_site_5(s.flow, s)                            # the website's plan finder and sales questions (build section 5)
     def mesh_for(s, ccbox, **kw):
         """A mesh relay whose state is saved in this platform's database."""
         from services.improvements import MeshRelay

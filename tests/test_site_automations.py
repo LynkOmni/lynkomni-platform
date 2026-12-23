@@ -1,0 +1,124 @@
+"""The website's two automations (build section 5): the plan finder and LynkAssist's answers to product questions.
+Every expected figure is worked by hand in the comment beside it, from the locked prices (tests/test_price_lock.py)."""
+import json
+import os
+import unittest
+import uuid
+
+from core import plan_finder as pf
+from services import billing, site_automations as sa
+from services.platform import Platform
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def load(*parts):
+    with open(os.path.join(ROOT, *parts), encoding="utf-8") as f: return json.load(f)
+T0 = 1_797_000_000
+
+
+class PlanFinder(unittest.TestCase):
+    def test_the_bundle_of_four_beats_buying_the_four_apart(self):
+        # 6.00 + 7.00 + 6.00 + 12.00 = 31.00 apart; the bundle is 21.00; 10.00 saved
+        r = pf.find({"lynkacc": "plus", "lynkinv": "plus", "lynkcrm": "plus", "lynkstat": "plus"})
+        self.assertEqual((r["separate_cents"], r["total_cents"], r["saves_cents"]), (3100, 2100, 1000))
+        self.assertEqual([p["family"] for p in r["picks"]], ["lynkops"])
+
+    def test_the_whole_suite_wins_once_the_till_joins(self):
+        # the four (31.00) and the till at Plus (15.00) are 46.00 apart; bundle of four and the till 36.00; the suite 32.00
+        r = pf.find({"lynkacc": "plus", "lynkinv": "plus", "lynkcrm": "plus", "lynkstat": "plus", "lynkpos": "plus"})
+        self.assertEqual((r["separate_cents"], r["total_cents"]), (4600, 3200))
+        self.assertEqual([p["family"] for p in r["picks"]], ["lynksuite"])
+        ops = [o for o in r["options"] if (o["bundle"], o["tier"]) == ("lynkops", "plus")][0]
+        self.assertEqual(ops["more_cents"], 400)                                      # 36.00 - 32.00
+
+    def test_an_included_plan_is_never_paid_twice_and_the_highest_tier_wins(self):
+        self.assertEqual(pf.find({"lynkpos": "pro", "lynkrewards": "plus"})["total_cents"], 3500)      # the till at Pro includes loyalty at Plus
+        self.assertEqual(pf.find({"lynkpos": "pro", "lynkrewards": "max"})["total_cents"], 5700)       # 35.00 + 22.00: Max is above what is included
+        r = pf.find({"lynkacc": "max", "lynkinv": "plus", "lynkcrm": "plus", "lynkstat": "plus"})
+        self.assertEqual(r["total_cents"], 7000)                                      # 49.00 beside the bundle at 21.00
+
+    def test_a_year_is_ten_months_and_free_needs_nothing(self):
+        self.assertEqual(pf.find({"lynkacc": "plus"}, yearly=True)["total_cents"], 6000)               # 6.00 x 10
+        r = pf.find({"lynkacc": "free", "lynkpos": "free"})
+        self.assertEqual((r["picks"], r["total_cents"]), ([], 0))
+
+    def test_what_is_not_sold_is_refused_never_guessed(self):
+        r = pf.find({"lynksuite": "plus", "lynkacc": "gold", "nothing": "plus"})
+        self.assertFalse(r["ok"]); self.assertEqual(len(r["problems"]), 3)
+
+    def test_the_shared_cases_are_current(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("pfv", os.path.join(ROOT, "tools", "plan_finder_vectors.py")); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        on_disk = load("contract", "vectors", "plan-finder.v1.json")
+        self.assertEqual(json.loads(json.dumps(m.cases(), sort_keys=True)), on_disk, "run python3 tools/plan_finder_vectors.py")
+
+    def test_no_money_is_a_float(self):
+        r = pf.find({f: "max" for f in billing.SUITE_MEMBERS}, yearly=True)
+        for k in ("total_cents", "separate_cents", "saves_cents"): self.assertIs(type(r[k]), int)
+        self.assertTrue(all(type(p["cents"]) is int for p in r["picks"]))
+
+
+class SalesQuestions(unittest.TestCase):
+    def test_a_product_question_is_answered_from_the_registers(self):
+        a = sa.answer("How much is LynkAcc?")
+        self.assertEqual((a["kind"], a["family"], a["page"], a["from_cents"], a["free_plan"]), ("product", "lynkacc", "/accounting", 600, True))
+        self.assertEqual(a["labelled"], "suggestion")
+        self.assertEqual(sa.answer("what does invoicing cost")["family"], "lynkinv")              # by its plain word
+
+    def test_a_question_in_another_language_matches_the_plain_word_of_that_language(self):
+        fr = load("web", "names", "i18n", "fr.json")["texts"]["nm_acc"]
+        self.assertEqual(sa.answer(f"Combien coûte {fr.lower()} ?", lang="fr")["family"], "lynkacc")
+
+    def test_a_larger_buyer_is_handed_to_a_person_and_never_quoted_a_price(self):
+        to = [a["address"] for g in load("catalog", "contacts.v1.json").values() if isinstance(g, list) for a in g if isinstance(a, dict) and a.get("shown_on") == "/enterprise"][0]
+        for kw in ({"people": 250}, {"places": 10}, {}):
+            q = "How much is LynkAcc?" if kw else "Do you have an Enterprise plan for LynkAcc?"
+            a = sa.answer(q, **kw)
+            self.assertEqual((a["kind"], a["to"], a["page"]), ("hand_over", to, "/enterprise"))
+            self.assertNotIn("from_cents", a)
+        self.assertEqual(sa.answer("How much is LynkAcc?", people=249, places=9)["kind"], "product")
+
+    def test_two_products_or_none_are_not_guessed(self):
+        self.assertEqual(sa.answer("LynkAcc or LynkInv?")["kind"], "not_sure")
+        a = sa.answer("What is the weather?")
+        self.assertEqual((a["kind"], a["next"]), ("not_sure", ["/faq", "/contact"]))
+
+    def test_a_name_that_begins_another_is_not_mistaken_for_it(self):
+        self.assertEqual(sa.answer("LynkAcademy for our school")["family"], "lynkacademy")           # LynkAcc is inside LynkAcademy
+
+    def test_the_shared_cases_are_current(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("sav", os.path.join(ROOT, "tools", "sales_ask_vectors.py")); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        self.assertEqual(json.loads(json.dumps(m.cases(), sort_keys=True)), load("contract", "vectors", "sales-ask.v1.json"), "run python3 tools/sales_ask_vectors.py")
+
+    def test_the_engines_are_never_offered_as_products(self):
+        for name in ("LynkMPay", "LynkCart", "LynkRecover"): self.assertEqual(sa.answer(f"How much is {name}?")["kind"], "not_sure")
+
+
+class OnLynkFlow(unittest.TestCase):
+    def setUp(self):
+        os.environ.pop("LYNK_MODE", None); self.p = Platform(); self.v = str(uuid.uuid4())
+
+    def test_the_plan_finder_runs_from_the_pricing_page(self):
+        ran = self.p.flow.user_action(self.v, "pricing", {"needs": {"lynkacc": "plus", "lynkinv": "plus", "lynkcrm": "plus", "lynkstat": "plus"}}, now=T0)
+        self.assertEqual(len(ran), 1)
+        self.assertEqual((ran[0]["automation"], ran[0]["level"], ran[0]["total_cents"], ran[0]["labelled"]), ("plan-finder", "inform", 2100, "suggestion"))
+
+    def test_a_question_is_answered_and_its_words_are_never_kept(self):
+        q = "How much is LynkAcc? My name is Sample Person."
+        ran = self.p.flow.user_action(self.v, "chat", {"question": q}, now=T0)
+        self.assertEqual((ran[0]["automation"], ran[0]["kind"], ran[0]["family"]), ("sales-questions", "product", "lynkacc"))
+        log = json.dumps([dict(e) if not isinstance(e, dict) else e for e in self.p.flow.c.store.since(self.v)], default=str)
+        self.assertNotIn("Sample Person", log); self.assertIn("question_sha256", log)
+
+    def test_a_hand_over_writes_no_address_and_no_price_to_the_log(self):
+        ran = self.p.flow.user_action(self.v, "chat", {"question": "LynkAcc for our group", "people": 5000}, now=T0)
+        self.assertEqual(ran[0]["kind"], "hand_over"); self.assertNotIn("to", ran[0]); self.assertNotIn("from_cents", ran[0])
+
+    def test_both_are_marked_built_in_the_register(self):
+        reg = {a["id"]: a for a in load("catalog", "automations.v1.json")["automations"]}
+        for aid in ("plan-finder", "sales-questions"):
+            self.assertTrue(reg[aid]["implemented_by"]); self.assertEqual(reg[aid]["level"], "inform"); self.assertFalse(reg[aid]["customer_message"])
+
+
+if __name__ == "__main__":
+    unittest.main()

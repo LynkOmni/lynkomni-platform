@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "4c328e6207854aff132e66e88922f10e0465cac40a2ef90b6f0b40d07c9a7e0d",
+ "source_sha256": "9d7b6da162078c654a188c97e5e02a98ba369171cdf4e89fc265b9c0632f092a",
  "texts": {
   "account_menu": "Cont",
   "action_add": "Adăugați primul",
@@ -1467,6 +1467,8 @@
   "ppl_qu_j_hidden": "{n} bonuri sunt în grupuri mai mici și nu sunt arătate separat.",
   "ppl_qa_star_hint": "Apăsați * ca să spuneți o întrebare de probă.",
   "emk_em_motion_driver_phone": "Aplicația șoferului",
+  "emk_em_motion_dispatch_desk": "Pupitru de dispecerat",
+  "emk_em_sentry_control_room": "Cameră de control",
   "emk_em_motion_tracker_phone": "Aplicație localizator"
  }
 }

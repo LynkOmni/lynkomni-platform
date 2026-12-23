@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
+ "source_sha256": "2f7d135a0f8c90d02b61ded00bf026cb4dab74bd0a043486f9bfb77db11523ac",
  "texts": {
   "nma_academy": "Tạo và học khóa học, với bài học và chứng chỉ.",
   "nma_acc": "Giữ sổ sách, chi phí và báo cáo luôn ngăn nắp.",
@@ -17,6 +17,7 @@
   "nma_booking": "Đặt chuyến đi, vé và lịch hẹn ở một nơi.",
   "nma_cctv": "Xem, ghi hình và tìm kiếm mọi camera ở mọi địa điểm tại một nơi.",
   "nma_chat": "Trò chuyện với khách hàng và đội ngũ trong một hộp thư.",
+  "nma_check": "Kiểm tra người, doanh nghiệp, giấy tờ, vé và sản phẩm ở cùng một nơi.",
   "nma_checkout": "Gửi liên kết thanh toán hoặc đưa mã QR để được trả tiền.",
   "nma_crest": "Hạn mức tín dụng từ bên cho vay được cấp phép.",
   "nma_crm": "Theo dõi khách hàng, giao dịch và việc cần làm tiếp.",

@@ -26,9 +26,11 @@
   "queue-page": "A page a customer opens on their own phone.",
   "survey-page": "A page a person opens on their own phone.",
   "status-page": "A public page anyone opens on their own phone.",
+  "help-center": "A public page anyone opens on their own phone.",
   "website": "The public website lynkomni.com, open to anyone in any browser; nothing to connect or count.",
   "partner-hub": "LynkOmni's own staff screen in a staff member's browser (staff.lynkomni.com/partner-hub/connect); never assigned to a business.",
-  "blog-desk": "LynkOmni's own LynkBlog desk in a staff member's browser (staff.lynkomni.com/blog); never assigned to a business."
+  "blog-desk": "LynkOmni's own LynkBlog desk in a staff member's browser (staff.lynkomni.com/blog); never assigned to a business.",
+  "pay-page": "A page a person opens from a pay link on their own phone."
  },
  "no_panel_services": [
   "lynkacc",
@@ -1261,9 +1263,9 @@
     "LynkTab",
     "LynkPC"
    ],
-   "built_in": null,
+   "built_in": "motion-dispatch-desk",
    "build_section": "7B",
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
@@ -1486,11 +1488,12 @@
    "id": "sentry.control_room",
    "service": "lynksentry",
    "devices": [
+    "LynkTab",
     "LynkPC"
    ],
-   "built_in": null,
+   "built_in": "sentry-control-room",
    "build_section": "7B",
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
@@ -1517,7 +1520,8 @@
   "lynkexchange": "10",
   "lynkschool": "9B",
   "lynkproperty": "9B",
-  "lynkjobs": "8B"
+  "lynkjobs": "8B",
+  "lynkcheck": "7"
  },
  "sides_rule": "The side follows the address map (catalog/addresses.v1.json storefront): the in-person till, the door, reception, the counter and the kiosks are workspace-only, so their emulators are internal; the Business app on a phone and the stock handheld serve both sides; a customer-facing screen shows the side it was assigned from.",
  "staff_lock": "Owner rule 2026-11-24: every emulator whose user is \"needed\" or \"optional\" (a shared staff device) signs each person in with their own PIN through ts/src/devicekit.ts (StaffLock, StaffGate; rules in identity/device_access.py): waits and a locked PIN after wrong tries, never a wipe; a duress PIN that opens the device's quiet limited view while DuressSignalled leaves silently; a lock after two minutes without use; big or sensitive acts approved with a manager's or the owner's own PIN, never the person serving. Basic phones take a duress PIN at sign-in and at a sale (core/channels.py, identity/basic_phone.py). A planned emulator gets it in the build section that builds it; tests/test_staff_lock.py checks every built one."
