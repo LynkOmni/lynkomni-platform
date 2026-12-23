@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Ga+PNIw1D+yzo1BbGv6XcB1mnDkXN0T77g+dEDnNot4=' 'sha256-/g++Ka7k0OnAzyaYuAAlK3ah0MV1B1i8hs5ln20f7h4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Ga+PNIw1D+yzo1BbGv6XcB1mnDkXN0T77g+dEDnNot4=' 'sha256-M6gK1oYHeJWqecedQT+S6WbncRuMV9HTvHh4NSaYQX4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -36580,7 +36580,7 @@ class LiveBillsIn {
         return d;
     }
     draft = (id) => this.drafts.find((d) => d.id === id);
-    fetch() {
+    collect() {
         const taken = [];
         let twice = 0;
         for (const e of this.inbox.receive()) {
@@ -36847,7 +36847,7 @@ class BnView {
         this.E = null;
         const ccy = this.c.books().gl.entity?.currency ?? "", day = this.c.today, po = "PO-1001";
         this.inbox.waiting.push({ id: "SAMPLE-1", supplier_tax_id: "GB123456789", number: "INV-9001", date: day, currency: ccy, net: 144_000, tax_bp: 0, total: 144_000, lines: [{ item: "DOCK-1", po, qty: 12_000, price: 12_000 }] }, { id: "SAMPLE-2", supplier_tax_id: "ZZ000000000", number: "X-1", date: day, currency: ccy, net: 50_000, tax_bp: 0, total: 50_000 });
-        this.X.fetch();
+        this.X.collect();
         this.shot();
     }
     shot() {
@@ -36882,7 +36882,7 @@ class BnView {
         else if (k === "go")
             this.jump = v;
         else if (k === "fetch") {
-            const r = X.fetch();
+            const r = X.collect();
             this.note = { ok: true, text: this.t("bi_ok_fetched", { n: r.taken.length, twice: r.twice }) };
         }
         else if (k === "shot") {

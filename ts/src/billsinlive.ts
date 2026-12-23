@@ -48,7 +48,7 @@ export class LiveBillsIn {
   }
   draft = (id: string): BiDraft | undefined => this.drafts.find((d) => d.id === id);
   /** Takes the e-invoices waiting at the network. Each becomes a draft; one that already came is not taken again. */
-  fetch(): { taken: string[]; twice: number } {
+  collect(): { taken: string[]; twice: number } {
     const taken: string[] = []; let twice = 0;
     for (const e of this.inbox.receive()) {
       const key = `e:${e.id}`, fp = `f:${fileHash(new TextEncoder().encode(JSON.stringify([e.supplier_tax_id, e.number, e.date, e.currency, e.net, e.tax_bp, e.total])))}`;

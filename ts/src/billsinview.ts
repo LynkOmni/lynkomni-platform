@@ -102,7 +102,7 @@ export class BnView {
     const ccy = this.c.books().gl.entity?.currency ?? "", day = this.c.today, po = "PO-1001";
     this.inbox.waiting.push({ id: "SAMPLE-1", supplier_tax_id: "GB123456789", number: "INV-9001", date: day, currency: ccy, net: 144_000, tax_bp: 0, total: 144_000, lines: [{ item: "DOCK-1", po, qty: 12_000, price: 12_000 }] },
       { id: "SAMPLE-2", supplier_tax_id: "ZZ000000000", number: "X-1", date: day, currency: ccy, net: 50_000, tax_bp: 0, total: 50_000 });
-    this.X.fetch(); this.shot();
+    this.X.collect(); this.shot();
   }
   /** A sample photo: the reader is sure of everything but the total. */
   private shot(): void {
@@ -123,7 +123,7 @@ export class BnView {
     const [, , k = "", ...rest] = a.split(":"), v = rest.join(":"), X = this.X, d = this.open ? X.draft(this.open) : undefined; this.note = null;
     if (k === "sample") { if (!this.sampleOn) this.loadSample(); }
     else if (k === "go") this.jump = v;
-    else if (k === "fetch") { const r = X.fetch(); this.note = { ok: true, text: this.t("bi_ok_fetched", { n: r.taken.length, twice: r.twice }) }; }
+    else if (k === "fetch") { const r = X.collect(); this.note = { ok: true, text: this.t("bi_ok_fetched", { n: r.taken.length, twice: r.twice }) }; }
     else if (k === "shot") { if (this.sampleOn) this.shot(); }
     else if (k === "open") { if (X.draft(v)) { this.open = v; this.f = {}; } }
     else if (k === "back") { this.open = ""; this.f = {}; }

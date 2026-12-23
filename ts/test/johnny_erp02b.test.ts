@@ -35,7 +35,7 @@ test("ERP-02B: nothing posts before a person confirms, a duplicate e-invoice is 
   clock.day = "2026-12-10";
   const DOC = { id: "NET-1", supplier_tax_id: "GB 123 456 789", number: "INV-9001", date: "2026-12-10", currency: "USD", net: 120_000, tax_bp: 1000, total: 132_000, lines: [{ item: "DOCK-1", po: "PO-1001", qty: 10_000, price: 12_000 }] };
   inbox.waiting.push({ ...DOC });
-  const got = bin.fetch(); assert.deepEqual([got.taken.length, got.twice], [1, 0]);
+  const got = bin.collect(); assert.deepEqual([got.taken.length, got.twice], [1, 0]);
   const e1 = bin.draft(got.taken[0]!)!;
   assert.equal(books.bills.length, 0, "nothing posts before a person confirms");
   //    The read figures are the document's, and the supplier is found by its tax number.
@@ -46,7 +46,7 @@ test("ERP-02B: nothing posts before a person confirms, a duplicate e-invoice is 
 
   // 2. The network hands the same e-invoice over again, and once more under another network id: neither is taken.
   inbox.waiting.push({ ...DOC }, { ...DOC, id: "NET-7" });
-  assert.deepEqual(bin.fetch(), { taken: [], twice: 2 }); assert.equal(bin.drafts.length, 1);
+  assert.deepEqual(bin.collect(), { taken: [], twice: 2 }); assert.equal(bin.drafts.length, 1);
 
   // 3. Ana checks and confirms it: now it is a bill, waiting for someone else's approval. The three-way match finds the order and
   //    the receipt, so Johnny's approval approves all 1,200.00. Owed: 1,320.00.
@@ -59,11 +59,11 @@ test("ERP-02B: nothing posts before a person confirms, a duplicate e-invoice is 
 
   // 4. An e-invoice from a tax number nobody knows: it cannot be confirmed, and is refused as not ours.
   inbox.waiting.push({ id: "NET-2", supplier_tax_id: "ZZ000000000", number: "X-1", date: "2026-12-10", currency: "USD", net: 50_000, tax_bp: 0, total: 50_000 });
-  const e2 = bin.draft(bin.fetch().taken[0]!)!;
+  const e2 = bin.draft(bin.collect().taken[0]!)!;
   assert.equal(bin.confirm(e2.id, "6000", "ana").why, "bi_why_supplier"); assert.equal(bin.refuse(e2.id, "because", "ana").why, "ct_why_reason"); assert.ok(bin.refuse(e2.id, "not_ours", "ana").ok);
   //    One whose total does not add up: 1,000.00 + 10% is 1,100.00, not 1,110.00. It cannot be confirmed or corrected here.
   inbox.waiting.push({ id: "NET-3", supplier_tax_id: "US987654321", number: "FS-219", date: "2026-12-10", currency: "USD", net: 100_000, tax_bp: 1000, total: 111_000 });
-  const e3 = bin.draft(bin.fetch().taken[0]!)!;
+  const e3 = bin.draft(bin.collect().taken[0]!)!;
   assert.equal(bin.confirm(e3.id, "6000", "ana").why, "bi_why_totals"); assert.equal(bin.set(e3.id, "total", 110_000, "ana").why, "bi_why_fixed"); assert.ok(bin.refuse(e3.id, "wrong_figures", "ana").ok);
   assert.equal(books.bills.length, 1);
 

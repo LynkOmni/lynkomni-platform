@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-fo/1opr6M4KsXyxKeBWSgv+fKyg1RTMOEoJlVXlvCcU=' 'sha256-uSZGo0XvbP7ou3Bg9ZPCxIkA3fxd4faREJpLo6yTaaQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-fo/1opr6M4KsXyxKeBWSgv+fKyg1RTMOEoJlVXlvCcU=' 'sha256-mEPOqZkKWj9NgPesq8cnzkebdrwV0mxZX7sziFaGQ7U='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -26619,7 +26619,7 @@ class LiveBillsIn {
         return d;
     }
     draft = (id) => this.drafts.find((d) => d.id === id);
-    fetch() {
+    collect() {
         const taken = [];
         let twice = 0;
         for (const e of this.inbox.receive()) {
@@ -26886,7 +26886,7 @@ class BnView {
         this.E = null;
         const ccy = this.c.books().gl.entity?.currency ?? "", day = this.c.today, po = "PO-1001";
         this.inbox.waiting.push({ id: "SAMPLE-1", supplier_tax_id: "GB123456789", number: "INV-9001", date: day, currency: ccy, net: 144_000, tax_bp: 0, total: 144_000, lines: [{ item: "DOCK-1", po, qty: 12_000, price: 12_000 }] }, { id: "SAMPLE-2", supplier_tax_id: "ZZ000000000", number: "X-1", date: day, currency: ccy, net: 50_000, tax_bp: 0, total: 50_000 });
-        this.X.fetch();
+        this.X.collect();
         this.shot();
     }
     shot() {
@@ -26921,7 +26921,7 @@ class BnView {
         else if (k === "go")
             this.jump = v;
         else if (k === "fetch") {
-            const r = X.fetch();
+            const r = X.collect();
             this.note = { ok: true, text: this.t("bi_ok_fetched", { n: r.taken.length, twice: r.twice }) };
         }
         else if (k === "shot") {
