@@ -2,6 +2,13 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.259.1 (2026-12-23)
+After the merge train: the screens fixed inside it, three finished enterprise tasks marked, and the founder and year on the website.
+- **Screens fixed inside merge train 1 (pull request #407), recorded here.** Each lane's work passed alone; together it broke screens. Driver phone: a check choice keeps its whole word and wraps to a new row (Russian, Ukrainian, Polish, Belarusian, Bulgarian). Owner view: English menu words never split in two. Long list cells wrap inside their room (the supplier list after the Bills in sample). Status page: text on tinted boxes meets 4.5:1. Website: Coming soon notes keep their own colour inside a panel, and a heading that is the link is a full tap target. LynkFiles templates: field names read as words, never with underscores. Bills in: the button under a note keeps its space.
+- **Lane M5's two fixes** (branch lynkomni-m5-train1-fixes): supplier tables with more than three columns turn into cards on a narrow screen, and the page "Group accounts in several currencies" is named "Group statements" in every language.
+- **Enterprise step 10 is closed** (ERP-02C, ERP-06 and ERP-10 passed). Three step 11 tasks already built and green are now marked passed with their reports: ERP-11C bank feeds (BNK-002), INV-01B e-invoices in the sandbox (TAX-004) and ERP-02B bills by e-invoice or photo (AP-002).
+- **Company facts on the website** (owner, 23 December 2026): the About page and the press text say CruxOmni Group was founded in 2026 by Marvin Nforlem, in every language (the name is never translated). Checked: no public page shows the private address or a full legal name. The Serbian press text had the website address written in Cyrillic; it is lynkomni.com again.
+
 ## v0.259.0 (2026-12-23)
 LynkFAQ register and engine (step 1 of 2) (pull request #409; merged in the train of 23 December).
 - **Lane M2, section 6: LynkFAQ, step 1 of 2 (register and engine; the help pages and the first articles follow).** From main d875662. No page or shared file is touched.
