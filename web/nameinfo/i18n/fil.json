@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
+ "source_sha256": "2f7d135a0f8c90d02b61ded00bf026cb4dab74bd0a043486f9bfb77db11523ac",
  "texts": {
   "nma_academy": "Gumawa at kumuha ng kurso, may aralin at sertipiko.",
   "nma_acc": "Panatilihing maayos ang iyong libro, gastos at ulat.",
@@ -17,6 +17,7 @@
   "nma_booking": "Mag-book ng biyahe, tiket at appointment sa iisang lugar.",
   "nma_cctv": "Panoorin, i-record at hanapin ang bawat kamera sa bawat lugar sa iisang lugar.",
   "nma_chat": "Makipag-chat sa iyong customer at team sa iisang inbox.",
+  "nma_check": "Suriin ang mga tao, negosyo, dokumento, tiket at produkto sa iisang lugar.",
   "nma_checkout": "Magpadala ng payment link o magpakita ng QR code para mabayaran.",
   "nma_crest": "Credit line mula sa lisensyadong nagpapautang.",
   "nma_crm": "Subaybayan ang iyong mga customer, deal at follow-up.",

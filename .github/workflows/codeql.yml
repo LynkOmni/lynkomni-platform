@@ -35,9 +35,10 @@ jobs:
         uses: actions/setup-java@v6
         with: {distribution: temurin, java-version: "21"}
       - if: matrix.language == 'java-kotlin'
-        # the same Gradle cache as the ci workflow's Kotlin job: Maven Central answers 429 Too Many Requests to busy runners
-        uses: actions/cache@v6
-        with: {path: ~/.gradle/caches, key: "gradle-${{ hashFiles('android/**/*.gradle.kts') }}"}
+        # reads the ci workflow's Kotlin cache (Maven Central answers 429 Too Many Requests to busy runners) and never saves it: this job
+        # only compiles, so a cache saved here lacks the test libraries and the Kotlin tests then have to fetch them on every run
+        uses: actions/cache/restore@v6
+        with: {path: ~/.gradle/caches, key: "gradle-tests-${{ hashFiles('android/**/*.gradle.kts') }}"}
       - uses: github/codeql-action/init@v4
         with: {languages: "${{ matrix.language }}", build-mode: "${{ matrix.build-mode }}"}
       - if: matrix.language == 'java-kotlin'

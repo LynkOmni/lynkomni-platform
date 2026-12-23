@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
+ "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
  "texts": {
   "nm_academy": "課程與培訓",
   "nm_acc": "記帳",
@@ -20,6 +20,7 @@
   "nm_cctv": "保全攝影機",
   "nm_cdisplay": "櫃檯上方的小螢幕",
   "nm_chat": "商務聊天",
+  "nm_check": "查驗",
   "nm_checkout": "付款連結與 QR 碼",
   "nm_compare_title": "我需要哪一個？",
   "nm_crest": "信用卡",

@@ -10278,6 +10278,21 @@
      "max"
     ]
    },
+   "lynkcheck": {
+    "cents": [
+     0,
+     900,
+     2900,
+     7900
+    ],
+    "kind": "people",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
    "lynkcrm": {
     "cents": [
      0,

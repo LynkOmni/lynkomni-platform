@@ -1,4 +1,4 @@
-"""LynkCheckout in the cloud (SERVICES UPDATE, blueprint 67.10) and LynkRecover's Fix my payment (67.9): pay links, baskets,
+"""LynkCart in the cloud (SERVICES UPDATE, blueprint 67.10) and LynkRecover's Fix my payment (67.9): pay links, baskets,
 collect from many, donations, digital goods, reminders and the fix link, with their six automations. Every figure is worked by
 hand in the comment beside it."""
 import json
