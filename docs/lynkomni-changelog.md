@@ -2,6 +2,10 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.275.1 (2026-12-23)
+Checks fix (Lynk Build M).
+- The screen checks now run in 12 parts, not 10. Each part had grown to 22 to 24 minutes against a 25 minute limit, and one part ran out of time on main after train 3. No screen changed.
+
 ## v0.275.0 (2026-12-23)
 LynkCheck's one check engine, and the already built checks moved onto it (CHECK UPDATE catch-up, by Lynk Build M).
 - New: the one check engine. Its rules live in `catalog/checks.v1.json`, with `core/checks.py`, `ts/src/checks.ts` and shared cases (`python3 tools/checks_vectors.py`). Every check answers passed, not passed or please check, or waiting while a partner or a person has not answered. "Please check" never acts by itself and is never an accusation.
