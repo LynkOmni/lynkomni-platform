@@ -1488,11 +1488,12 @@
    "id": "sentry.control_room",
    "service": "lynksentry",
    "devices": [
+    "LynkTab",
     "LynkPC"
    ],
-   "built_in": null,
+   "built_in": "sentry-control-room",
    "build_section": "7B",
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
