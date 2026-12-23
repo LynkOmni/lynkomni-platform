@@ -29,7 +29,7 @@ def problems(r):
     if not all(isinstance(v, int) and v > 0 for v in r["kinds"].values()) or r["kinds"]["money"] > r["kinds"]["how_to"] or r["kinds"]["safety"] > r["kinds"]["how_to"]:
         out.append("every kind has its review days; money and safety are reviewed soonest")
     s = r["search"]
-    if not (s["title"] > s["summary"] > s["body"] >= 1) or s["min_word"] < 2 or s["max_hits"] < 1:
+    if not (s["title"] > s["summary"] > s["body"] >= 1) or s["min_word"] < 2 or not (1 <= s["min_word_unspaced"] <= s["min_word"]) or s["max_hits"] < 1:
         out.append("a title counts more than a summary, a summary more than the body")
     if r["answer"]["min_score"] < s["min_score"] or r["answer"]["sentences"] < 1:
         out.append("an answer needs at least the score of a hit")
