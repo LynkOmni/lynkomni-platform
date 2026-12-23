@@ -211,6 +211,23 @@ class FreeTools(unittest.TestCase):
         for w in ("fetch(", "localStorage", "keepValue", "parseFloat", "Math.round", "sendBeacon"): self.assertNotIn(w, src)
 
 
+class IndustriesAndGlossary(unittest.TestCase):
+    def test_every_page_and_word_comes_from_the_register(self):
+        words = load("web", "emulators", "website", "strings.en.json"); paths = load("catalog", "addresses.v1.json")["website_paths"]; site = load("catalog", "site.v1.json")
+        fams = {p["family"] for p in load("catalog", "products.v1.json")["products"]}
+        for x in site["industries"]["pages"]:
+            self.assertIn(f"/industries/{x['id']}", paths); self.assertIn(f"/industries/{x['id']}", site["built"]); self.assertTrue(set(x["families"]) <= fams)
+            for k in (f"ws_ind_{x['id']}", f"ws_ind_{x['id']}_lead"): self.assertIn(k, words)
+        for x in site["glossary"]["terms"]:
+            self.assertIn(x["family"], fams)
+            for k in (f"ws_gl_{x['id']}", f"ws_gl_{x['id']}_is"): self.assertIn(k, words)
+        self.assertFalse({x["id"] for x in site["industries"]["pages"]} & {x["id"] for x in site["solutions"]["pages"]}, "one page for one search")
+
+    def test_the_examples_are_right(self):
+        words = load("web", "emulators", "website", "strings.en.json")      # buy at 80, sell at 100: 20 of 100 is 20%, 20 of 80 is 25%
+        self.assertIn("20%", words["ws_gl_margin_is"]); self.assertIn("25%", words["ws_gl_markup_is"])
+
+
 class OnLynkFlow(unittest.TestCase):
     def setUp(self):
         os.environ.pop("LYNK_MODE", None); self.p = Platform(); self.v = str(uuid.uuid4())

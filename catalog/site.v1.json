@@ -63,7 +63,17 @@
   "/tools",
   "/tools/loan-calculator",
   "/tools/margin-calculator",
-  "/tools/qr-code-maker"
+  "/tools/qr-code-maker",
+  "/glossary",
+  "/industries",
+  "/industries/clinics",
+  "/industries/construction",
+  "/industries/farms",
+  "/industries/hotels",
+  "/industries/pharmacies",
+  "/industries/restaurants",
+  "/industries/salons",
+  "/industries/transport"
  ],
  "built_kinds": [
   "product"
@@ -295,5 +305,7 @@
  },
  "vote_board": {"min": 5, "max": 7, "agreed": "Owner, 25 November 2026: LynkVote's independent oversight board; its members are named on /voting/oversight only once they are appointed"},
  "product_pages": {"rule": "Every product with a page has its own Pricing page at (its page)/pricing, in the sitemap in every language, and one page for each feature of its plans at (its page)/features/(feature), drawn from billing FEATURES. A feature page is for people who open it from a comparison: it is short, so it asks search engines not to list it until it has text of its own (LynkReach: no thin or doorway pages).", "pricing": true, "features_in_search": false},
- "tools": {"rule": "The free tools of the website (LynkReach free_tools): each works on the visitor's own device, keeps and sends nothing, and names the product it belongs to.", "list": [{"id": "loan", "path": "/tools/loan-calculator", "family": "lynkacc"}, {"id": "margin", "path": "/tools/margin-calculator", "family": "lynkstock"}, {"id": "qr", "path": "/tools/qr-code-maker", "family": "lynkpos"}]}
+ "tools": {"rule": "The free tools of the website (LynkReach free_tools): each works on the visitor's own device, keeps and sends nothing, and names the product it belongs to.", "list": [{"id": "loan", "path": "/tools/loan-calculator", "family": "lynkacc"}, {"id": "margin", "path": "/tools/margin-calculator", "family": "lynkstock"}, {"id": "qr", "path": "/tools/qr-code-maker", "family": "lynkpos"}]},
+ "industries": {"rule": "One page for each kind of business (LynkReach business_kinds): what it does with LynkOmni and the products that fit. Shops and schools already have their page under Solutions, so they are not here again (one page for one search).", "pages": [{"id": "clinics", "families": ["lynkbooking", "lynkqueue", "lynkattend", "lynkinv", "lynkacc"]}, {"id": "construction", "families": ["lynkproject", "lynkhr", "lynkattend", "lynkstock", "lynkinv", "lynkacc", "lynkfiles"]}, {"id": "farms", "families": ["lynkstock", "lynktrace", "lynkmotion_land", "lynkinv", "lynkacc"]}, {"id": "hotels", "families": ["lynkbooking", "lynkpos", "lynkattend", "lynkhr", "lynkcctv", "lynkacc"]}, {"id": "pharmacies", "families": ["lynkpos", "lynkstock", "lynkqueue", "lynktrace", "lynkacc"]}, {"id": "restaurants", "families": ["lynkpos", "lynkstock", "lynkbooking", "lynkqueue", "lynkrewards", "lynkattend", "lynkacc"]}, {"id": "salons", "families": ["lynkbooking", "lynkpos", "lynkrewards", "lynkcrm", "lynkchat"]}, {"id": "transport", "families": ["lynkmotion_land", "lynktrace", "lynkguard", "lynksentry", "lynkhr", "lynkacc"]}]},
+ "glossary": {"rule": "Plain explanations of business words in every language, each with the product that does it. The page /glossary is the one in search; /glossary/(term) opens one word on its own and asks search engines to read the full page instead (no thin pages).", "terms": [{"id": "balance_sheet", "family": "lynkacc"}, {"id": "bank_reconciliation", "family": "lynkacc"}, {"id": "cash_flow", "family": "lynkacc"}, {"id": "credit_note", "family": "lynkinv"}, {"id": "depreciation", "family": "lynkacc"}, {"id": "double_entry", "family": "lynkacc"}, {"id": "invoice", "family": "lynkinv"}, {"id": "margin", "family": "lynkstock"}, {"id": "markup", "family": "lynkstock"}, {"id": "payables", "family": "lynkacc"}, {"id": "receivables", "family": "lynkinv"}, {"id": "payroll", "family": "lynkhr"}, {"id": "purchase_order", "family": "lynkstock"}, {"id": "quote", "family": "lynkcrm"}, {"id": "receipt", "family": "lynkpos"}, {"id": "stock_count", "family": "lynkstock"}]}
 }

@@ -223,7 +223,18 @@
   "/tools",
   "/tools/loan-calculator",
   "/tools/margin-calculator",
-  "/tools/qr-code-maker"
+  "/tools/qr-code-maker",
+  "/glossary",
+  "/glossary/{term}",
+  "/industries",
+  "/industries/clinics",
+  "/industries/construction",
+  "/industries/farms",
+  "/industries/hotels",
+  "/industries/pharmacies",
+  "/industries/restaurants",
+  "/industries/salons",
+  "/industries/transport"
  ],
  "app_paths": [
   "/accounting",

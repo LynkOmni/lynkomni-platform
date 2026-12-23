@@ -1687,6 +1687,158 @@
    "status": "built"
   },
   {
+   "url": "https://lynkomni.com/glossary",
+   "kind": "page",
+   "title_key": "seo_title_www-glossary",
+   "description_key": "seo_desc_www-glossary",
+   "breadcrumb": [
+    "/",
+    "/glossary"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/glossary/{term}",
+   "kind": "page",
+   "title_key": "seo_title_www-glossary-term",
+   "description_key": "seo_desc_www-glossary-term",
+   "breadcrumb": [
+    "/",
+    "/glossary",
+    "/glossary/{term}"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "planned"
+  },
+  {
+   "url": "https://lynkomni.com/industries",
+   "kind": "page",
+   "title_key": "seo_title_www-industries",
+   "description_key": "seo_desc_www-industries",
+   "breadcrumb": [
+    "/",
+    "/industries"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/industries/clinics",
+   "kind": "page",
+   "title_key": "seo_title_www-industries-clinics",
+   "description_key": "seo_desc_www-industries-clinics",
+   "breadcrumb": [
+    "/",
+    "/industries",
+    "/industries/clinics"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/industries/construction",
+   "kind": "page",
+   "title_key": "seo_title_www-industries-construction",
+   "description_key": "seo_desc_www-industries-construction",
+   "breadcrumb": [
+    "/",
+    "/industries",
+    "/industries/construction"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/industries/farms",
+   "kind": "page",
+   "title_key": "seo_title_www-industries-farms",
+   "description_key": "seo_desc_www-industries-farms",
+   "breadcrumb": [
+    "/",
+    "/industries",
+    "/industries/farms"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/industries/hotels",
+   "kind": "page",
+   "title_key": "seo_title_www-industries-hotels",
+   "description_key": "seo_desc_www-industries-hotels",
+   "breadcrumb": [
+    "/",
+    "/industries",
+    "/industries/hotels"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/industries/pharmacies",
+   "kind": "page",
+   "title_key": "seo_title_www-industries-pharmacies",
+   "description_key": "seo_desc_www-industries-pharmacies",
+   "breadcrumb": [
+    "/",
+    "/industries",
+    "/industries/pharmacies"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/industries/restaurants",
+   "kind": "page",
+   "title_key": "seo_title_www-industries-restaurants",
+   "description_key": "seo_desc_www-industries-restaurants",
+   "breadcrumb": [
+    "/",
+    "/industries",
+    "/industries/restaurants"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/industries/salons",
+   "kind": "page",
+   "title_key": "seo_title_www-industries-salons",
+   "description_key": "seo_desc_www-industries-salons",
+   "breadcrumb": [
+    "/",
+    "/industries",
+    "/industries/salons"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/industries/transport",
+   "kind": "page",
+   "title_key": "seo_title_www-industries-transport",
+   "description_key": "seo_desc_www-industries-transport",
+   "breadcrumb": [
+    "/",
+    "/industries",
+    "/industries/transport"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
    "url": "https://shop.lynkomni.com/{username}",
    "kind": "site",
    "title_key": "seo_title_shop-username",

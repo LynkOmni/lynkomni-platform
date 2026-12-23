@@ -437,3 +437,6 @@
 /* The free tools */
 .ws-tlfields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; align-items: end; margin-block-end: 8px; } .ws-tool .pl-one { margin-block: 20px 8px; }
 .ws-tlqr { display: grid; justify-items: center; gap: 16px; margin-block: 20px 8px; } .ws-tlqr .qr-code { inline-size: min(260px, 100%); block-size: auto; color: black; background: white; border-radius: var(--radius-card); } .ws-tlqr .qr-bg { fill: white; }
+/* The glossary: words packed into balanced columns */
+.ws-terms { list-style: none; margin: 0; padding: 0; columns: 3 300px; column-gap: 24px; } .ws-terms > .ws-term { break-inside: avoid; margin-block-end: 24px; } .ws-term h2 { margin: 0; font: 700 20px var(--font-heading); } .ws-term p { margin: 4px 0 0; }
+.ws-indctas { margin-block: 24px; }

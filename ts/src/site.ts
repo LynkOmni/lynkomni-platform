@@ -41,7 +41,7 @@ export interface SiteProduct { family: string; name: string; page: string; group
 /** One Solutions page (catalog/site.v1.json solutions): a kind of customer and the products that fit it. */
 export interface SiteSolution { id: string; path: string; entity: string; families: string[] }
 export interface SiteGroup { id: string; label: string; families: string[] }
-export interface SiteData { tools?: { id: ToolId; path: string; family: string }[]; vote?: { trustees: number[]; small: number; board: number[]; host: string }; products: SiteProduct[]; groups: SiteGroup[]; pages: SearchPageLite[]; open: Record<string, string[]>;
+export interface SiteData { industries?: { id: string; families: string[] }[]; glossary?: { id: string; family: string }[]; tools?: { id: ToolId; path: string; family: string }[]; vote?: { trustees: number[]; small: number; board: number[]; host: string }; products: SiteProduct[]; groups: SiteGroup[]; pages: SearchPageLite[]; open: Record<string, string[]>;
   counts: { products: number; languages: number; packs: number; countries: number }; recommended: string; yearlyMonths: number; suite: { members: string[]; family: string };
   chart: Record<"light" | "dark", { svg: string; alt: string }>;
   /** What the Cookies page lists (catalog/storage.v1.json): every item kept on a device, the three kinds and what LynkOmni never does. */
@@ -421,7 +421,7 @@ export function namesPageHtml(L: SiteLook): string {
 export function statusOf(d: SiteData, path: string): 200 | 404 | 410 {
   if ((d.gone ?? []).includes(path)) return 410;
   if (d.track && path.startsWith(d.track.base)) return 200;      // the public tracking page, on the shop's own host
-  if (pricingProduct(d, path) || featureAt(d, path)) return 200;
+  if (pricingProduct(d, path) || featureAt(d, path) || termAt(d, path)) return 200;
   if (path === "/" || path === "/pricing" || path === "/motion" || path === "/payments" || path === "/legal/cookies" || path === "/names" || productAt(d, path) || pageAt(d, path) || (d.planned ?? []).includes(path)) return 200;
   return 404;
 }
@@ -656,6 +656,30 @@ function toolPageHtml(d: SiteData, L: SiteLook, x: { id: ToolId; path: string; f
     + reveal(`<article class="ws-panel ws-vt ws-tool"><div class="ws-tlfields">${fields.map(([id, h]) => field(id, h, x.id !== "qr")).join("")}</div>${problems}<p class="ws-ctas"><button type="button" class="ws-primary" data-act="site:tool">${esc(t(x.id === "qr" ? "ws_tl_make" : "ws_tl_calc"))}</button></p>${out}${x.id === "loan" ? `<p class="ws-solopen">${esc(t("ws_tl_note"))}</p>` : ""}<p class="ws-solopen">${esc(t("ws_tl_private"))}</p></article>`)
     + reveal(moreList(L, `web:tool-${x.id}`, [...(d.tools ?? []).filter((y) => y.id !== x.id).map((y): [string, string] => [y.path, t(`ws_tl_${y.id}_nav`)]), ...(p ? [[p.page, p.name] as [string, string]] : [])]));
 }
+/** Industries (110.9): one page for each kind of business, with what it does here and the products that fit (catalog/site.v1.json). */
+export function industriesHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, cards = menuOrder((d.industries ?? []).map((x) => ({ id: x.id, label: t(`ws_ind_${x.id}`) })), L.lang).map((x) => `<li class="ws-card ws-solcard" data-label="${esc(x.label)}">${link(`/industries/${x.id}`, `<strong class="ws-soltitle">${esc(x.label)}</strong><span class="ws-soltext">${esc(t(`ws_ind_${x.id}_lead`))}</span>`)}</li>`).join("");
+  return plainHero(L, [["/", t("ws_home")], ["/industries", t("ws_ind_nav")]], t("ws_ind_nav"), t("ws_ind_title"), t("ws_ind_lead"))
+    + reveal(`<ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:industries">${cards}</ul><p class="ws-solopen">${esc(t("ws_sol_open"))}</p>${moreList(L, "web:industries-more", [["/solutions", t("ws_sol_all")], ["/solutions/merchants", t("ws_sol_merchants")], ["/solutions/schools", t("ws_sol_schools")]])}`);
+}
+function industryHtml(d: SiteData, L: SiteLook, x: { id: string; families: string[] }): string {
+  const t = L.t, name = t(`ws_ind_${x.id}`), list = menuOrder(x.families.map((f) => d.products.find((p) => p.family === f)).filter((p): p is SiteProduct => Boolean(p)).map((p) => ({ id: p.family, label: p.name, p })), L.lang).map((y) => y.p);
+  return plainHero(L, [["/", t("ws_home")], ["/industries", t("ws_ind_nav")], [`/industries/${x.id}`, name]], t("ws_ind_nav"), name, t(`ws_ind_${x.id}_lead`))
+    + reveal(`<div class="ws-sechead"><h2>${esc(t("ws_sol_fit"))}</h2></div><ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:industry-${esc(x.id)}">${list.map((p) => solCard(L, p)).join("")}</ul><p class="ws-ctas ws-indctas">${link("/start", esc(t("ws_start")), "ws-primary")}${link("/pricing", esc(t("ws_see_pricing")), "ws-ghost")}</p>${moreList(L, "web:industry-more", [["/industries", t("ws_ind_all")], ["/hardware/check", t("ws_wk_nav")]])}`);
+}
+/** The glossary (110.9): business words explained in plain language, each with the product that does it. */
+export const termAt = (d: SiteData, path: string): { id: string; family: string } | undefined => (path.startsWith("/glossary/") ? (d.glossary ?? []).find((x) => path === `/glossary/${featureSlug(x.id)}`) : undefined);
+const termProduct = (d: SiteData, x: { family: string }): string => { const p = d.products.find((y) => y.family === x.family); return p ? `<p>${link(p.page, esc(p.name), "ws-textlink")}</p>` : ""; };
+export function glossaryHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, rows = menuOrder((d.glossary ?? []).map((x) => ({ id: x.id, label: t(`ws_gl_${x.id}`), x })), L.lang).map(({ x, label }) => `<li class="ws-panel ws-contact ws-term" data-label="${esc(label)}"><h2>${link(`/glossary/${featureSlug(x.id)}`, esc(label))}</h2><p>${esc(t(`ws_gl_${x.id}_is`))}</p>${termProduct(d, x)}</li>`).join("");
+  return plainHero(L, [["/", t("ws_home")], ["/glossary", t("ws_gl_nav")]], t("ws_gl_nav"), t("ws_gl_title"), t("ws_gl_lead"))
+    + reveal(`<ul class="ws-terms" data-order="alpha" data-find="off" data-menu="web:glossary">${rows}</ul>`) + reveal(moreList(L, "web:glossary-more", [["/names", t("nm_az_title")], ["/tools", t("ws_tl_nav")], ["/faq", nameById("faq") ?? ""]]));
+}
+function termHtml(d: SiteData, L: SiteLook, x: { id: string; family: string }): string {
+  const t = L.t, name = t(`ws_gl_${x.id}`), at = `/glossary/${featureSlug(x.id)}`;
+  return plainHero(L, [["/", t("ws_home")], ["/glossary", t("ws_gl_nav")], [at, name]], t("ws_gl_nav"), name, t(`ws_gl_${x.id}_is`))
+    + reveal(`${termProduct(d, x)}${moreList(L, "web:terms", (d.glossary ?? []).filter((y) => y.id !== x.id).map((y): [string, string] => [`/glossary/${featureSlug(y.id)}`, t(`ws_gl_${y.id}`)]))}`);
+}
 export function supportHtml(d: SiteData, L: SiteLook): string {
   const t = L.t, assist = d.products.find((p) => p.family === "lynkassist");
   const cards = [svcCard(L, "faq", "/faq"), assist ? svcCard(L, "assist", assist.page) : "", svcCard(L, "feedback", "/feedback"), svcCard(L, "safety", "/safety")].join("");
@@ -848,7 +872,7 @@ export function solutionsHtml(d: SiteData, L: SiteLook): string {
   const t = L.t, list = menuOrder((d.solutions ?? []).map((x) => ({ id: x.id, label: t(`ws_sol_${x.id}`), x })), L.lang).map((y) => y.x);
   const cards = list.map((x) => `<li class="ws-card ws-solcard" data-label="${esc(t(`ws_sol_${x.id}`))}">${link(x.path, `<strong class="ws-soltitle">${esc(t(`ws_sol_${x.id}`))}</strong><span class="ws-soltext">${esc(t(`ws_sol_${x.id}_lead`))}</span>`)}</li>`).join("");
   return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/solutions", t("ws_solutions")]])}${eyebrow(L.emblem, t("ws_sol_eyebrow"))}<h1 class="ws-display">${esc(t("ws_sol_title"))}</h1>
-    <p class="ws-lead">${esc(t("ws_sol_lead"))}</p></div></div></section>${reveal(`<ul class="ws-cards ws-solcards ws-solhub" data-order="alpha" data-find="off" data-menu="web:solutions">${cards}</ul><p class="ws-solopen">${esc(t("ws_sol_open"))}</p>${moreList(L, "web:solutions-more", [["/tools", t("ws_tl_nav")], ["/pricing/compare", t("ws_pc_nav")], ["/availability", t("ws_av_nav")]])}`)}`;
+    <p class="ws-lead">${esc(t("ws_sol_lead"))}</p></div></div></section>${reveal(`<ul class="ws-cards ws-solcards ws-solhub" data-order="alpha" data-find="off" data-menu="web:solutions">${cards}</ul><p class="ws-solopen">${esc(t("ws_sol_open"))}</p>${moreList(L, "web:solutions-more", [["/industries", t("ws_ind_nav")], ["/glossary", t("ws_gl_nav")], ["/tools", t("ws_tl_nav")], ["/pricing/compare", t("ws_pc_nav")], ["/availability", t("ws_av_nav")]])}`)}`;
 }
 /** Where each kind of customer goes next, beside every solution. */
 const SOL_MORE: Record<string, [string, string][]> = { large_organisations: [["/enterprise", "ws_ct_ent"], ["/enterprise/integrations", "ws_in_nav"]], suppliers: [["/marketplace", "@market"], ["/suppliers", "ws_su_nav"]],
@@ -885,6 +909,12 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/ads/policy") return adPolicyHtml(d, L);
   if (path === "/hardware/check") return deviceCheckHtml(d, L);
   if (path === "/tools") return toolsHtml(d, L);
+  if (path === "/industries") return industriesHtml(d, L);
+  const ind = path.startsWith("/industries/") ? (d.industries ?? []).find((x) => path === `/industries/${x.id}`) : undefined;
+  if (ind) return industryHtml(d, L, ind);
+  if (path === "/glossary") return glossaryHtml(d, L);
+  const term = termAt(d, path);
+  if (term) return termHtml(d, L, term);
   const tool = (d.tools ?? []).find((x) => x.path === path);
   if (tool) return toolPageHtml(d, L, tool);
   if (path === "/availability") return availabilityHtml(d, L);
@@ -909,7 +939,7 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   return st === 410 ? goneHtml(L, path) : st === 404 ? notFoundHtml(L, path) : laterHtml(L, path);
 }
 /** The skeleton shape of each page while it waits (ts/src/placeholder.ts). */
-export const shapeOf = (path: string): string => (path === "/pricing" || path.startsWith("/pricing/") || path.endsWith("/pricing") || path === "/legal/cookies" ? "table" : path === "/" || path === "/motion" || path.startsWith("/solutions") ? "cards" : "record");
+export const shapeOf = (path: string): string => (path === "/pricing" || path.startsWith("/pricing/") || path.endsWith("/pricing") || path === "/legal/cookies" ? "table" : path === "/" || path === "/motion" || path.startsWith("/solutions") || path.startsWith("/industries") ? "cards" : "record");
 
 /** The title of a page in the reader's language: a product page leads with its name and plain word (catalog/search.v1.json names). */
 export function titleOf(d: SiteData, path: string, t: T): string {
@@ -918,6 +948,8 @@ export function titleOf(d: SiteData, path: string, t: T): string {
   const pr = pricingProduct(d, path), ft = featureAt(d, path);
   if (pr) return t("ws_pp_title", { name: pr.name });
   if (ft) return `${featureLabel(ft.key, t)}: ${ft.p.name}`;
+  const tm = termAt(d, path);
+  if (tm) return t(`ws_gl_${tm.id}`);
   const pg = pageAt(d, path);
   return pg ? t(pg.title_key) : "LynkOmni";
 }
@@ -926,6 +958,8 @@ export function descriptionOf(d: SiteData, path: string, t: T): string {
   if (p) return aboutOf(nameOf(p), t);
   const pr = pricingProduct(d, path), ft = featureAt(d, path);
   if (pr) return t("ws_pp_lead", { name: pr.name });
+  const tm = termAt(d, path);
+  if (tm) return t(`ws_gl_${tm.id}_is`);
   if (ft) return t("ws_ft_lead", { name: ft.p.name, plain: plainOf(nameOf(ft.p), t) });
   const pg = pageAt(d, path);
   return pg ? t(pg.description_key) : "";
@@ -936,6 +970,7 @@ export function pageData(d: SiteData, path: string, t: T): Record<string, unknow
   const p = productAt(d, path) ?? pricingProduct(d, path);
   if (p) return { "@context": "https://schema.org", "@type": "Product", name: p.name, description: aboutOf(nameOf(p), t), brand: { "@type": "Brand", name: "LynkOmni" },
     offers: p.tiers.map((tier, i) => ({ "@type": "Offer", name: t(`ws_tier_${tier}`), price: ((p.cents[i] ?? 0) / 100).toFixed(2), priceCurrency: "USD", url: `${SITE_ORIGIN}${p.page}` })) };
+  if (path === "/glossary") return { "@context": "https://schema.org", "@type": "DefinedTermSet", name: t("ws_gl_nav"), hasDefinedTerm: (d.glossary ?? []).map((x) => ({ "@type": "DefinedTerm", name: t(`ws_gl_${x.id}`), description: t(`ws_gl_${x.id}_is`) })) };
   if (path === "/faq") return { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: t(`ws_faq_q_${q}`), acceptedAnswer: { "@type": "Answer", text: t(a) } })) };
   if (path === "/") return { "@context": "https://schema.org", "@type": "Organization", name: "LynkOmni", url: SITE_ORIGIN, parentOrganization: { "@type": "Organization", name: "CruxOmni Group" } };
   return null;
@@ -944,5 +979,5 @@ export function pageData(d: SiteData, path: string, t: T): Record<string, unknow
  *  page data. The served page writes them as head tags with ts/src/pagehead.ts pageHead (title and description from here). */
 export function pageFacts(d: SiteData, path: string, lang: string, t: T): { title: string; description: string; canonical: string; langs: number; data: Record<string, unknown> | null } {
   const pg = pageAt(d, path) ?? { url: `${SITE_ORIGIN}${path}`, kind: "page", title_key: "", description_key: "", breadcrumb: ["/"], langs: "all" as const };
-  return { title: titleOf(d, path, t), description: descriptionOf(d, path, t), canonical: addressIn(pg.url, lang), langs: pg.langs === "all" ? d.counts.packs : pg.langs.length, data: pageData(d, path, t) };
+  return { title: titleOf(d, path, t), description: descriptionOf(d, path, t), canonical: addressIn(termAt(d, path) ? `${SITE_ORIGIN}/glossary` : pg.url, lang), langs: pg.langs === "all" ? d.counts.packs : pg.langs.length, data: pageData(d, path, t) };
 }
