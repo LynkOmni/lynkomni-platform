@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-scBtcePUr8y5DaIp6zS3qaIsFVq18CWYVGAwnNXxXZc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-gUbvN531S6fRcMj0DdtY4OfVqJfRb+1Yhgotli+f7JE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -10614,6 +10614,7 @@ const skpEsc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;
 const skQty = (q) => { const f = q % 1000; return f ? `${Math.trunc(q / 1000)}.${String(f).padStart(3, "0").replace(/0+$/, "")}` : String(q / 1000); };
 const SK_COLS = [{ key: "item", label: "su_col_item", kind: "text", hint: "su_hint_item" }, { key: "name", label: "su_f_item_name", kind: "text", hint: "su_hint_item_name" }, { key: "unit", label: "su_f_unit", kind: "text", hint: "su_hint_unit" },
     { key: "price", label: "su_col_price", kind: "amount", hint: "su_hint_price" }, { key: "lead_days", label: "su_f_lead", kind: "amount", hint: "su_hint_lead" }, { key: "min_qty", label: "su_f_min", kind: "amount", hint: "su_hint_min" }];
+const skWhen = (s) => `\u2066${s.replace("T", " ")}\u2069`;
 const SK_GRID = { of_grid_add: "su_grid_add", of_grid_eg: "su_grid_eg", of_grid_fill: "su_grid_fill", of_grid_paste: "su_grid_paste", of_grid_paste_hint: "su_grid_paste_hint", of_grid_paste_how: "su_grid_paste_how", of_grid_remove: "su_grid_remove", of_grid_remove_short: "su_grid_remove_short", of_grid_row: "su_grid_row", of_col_action: "su_grid_action", of_grid_last: "su_grid_last" };
 const skTyped = () => ({ f: {}, grid: new DataGrid("skc", SK_COLS, 2), chosen: null, problems: [] });
 function skSupplierHtml(v, L, cur, S) {
@@ -10643,7 +10644,7 @@ function skSupplierHtml(v, L, cur, S) {
         const live = a.state === "live" && suMay(L.role, "bid");
         const tiles = [["su_au_rank", a.rank ? String(a.rank) : t("su_au_no_bid")], ["su_au_mine", a.mine ? L.money(a.mine.total, cur) : t("su_au_no_bid")], ...(a.best !== null ? [["su_au_best", L.money(a.best, cur)]] : []), ["su_au_next", L.money(Math.max(0, a.next), cur)]];
         const rows = a.lines.map((l, i) => [no(l.sku), skpEsc(`${skQty(l.qty)} ${l.unit}`), live ? `<input id="skBid_${skpEsc(a.id)}_${i}" aria-label="${skpEsc(t("su_f_price_for", { sku: l.sku }))}" data-in="${skpEsc(p)}:f:bid:${skpEsc(a.id)}:${i}" inputmode="decimal" autocomplete="off" value="${skpEsc(S.f[`bid:${a.id}:${i}`] ?? "")}" placeholder="${skpEsc(t("su_eg", { x: "14.00" }))}">` : a.mine ? m(a.mine.prices[i]) : skpEsc(t("su_no_bid"))]);
-        return `<div class="of-form"><h3>${skpEsc(a.title)} ${no(a.id)}</h3><p class="note"><strong>${skpEsc(t(`su_as_${a.state}`))}</strong> · ${skpEsc(t("su_au_times", { from: a.starts.replace("T", " "), to: a.ends.replace("T", " ") }))}</p><div class="gl-tiles">${tiles.map(([k, x]) => `<div class="gl-tile"><span class="note">${skpEsc(t(k))}</span><strong>${skpEsc(x)}</strong></div>`).join("")}</div>${table(["su_col_item", "su_col_qty", "su_col_price"], rows)}${live ? `<div class="acl-acts">${btn(`bid:${a.id}`, "su_au_bid", "primary")}</div>` : ""}</div>`;
+        return `<div class="of-form"><h3>${skpEsc(a.title)} ${no(a.id)}</h3><p class="note"><strong>${skpEsc(t(`su_as_${a.state}`))}</strong> · ${skpEsc(t("su_au_times", { from: skWhen(a.starts), to: skWhen(a.ends) }))}</p><div class="gl-tiles">${tiles.map(([k, x]) => `<div class="gl-tile"><span class="note">${skpEsc(t(k))}</span><strong>${skpEsc(x)}</strong></div>`).join("")}</div>${table(["su_col_item", "su_col_qty", "su_col_price"], rows)}${live ? `<div class="acl-acts">${btn(`bid:${a.id}`, "su_au_bid", "primary")}</div>` : ""}</div>`;
     }).join("");
     return `<div class="of-col">${section("su_catalogue", "su_catalogue_rule", (cats.length ? table(["su_f_agreement", "su_cat_now", "su_col_state"], cats) : none) + catForm)}
     ${section("su_orders", "su_orders_rule", orders || none)}${ships ? section("su_ships", "su_ships_rule", ships) : ""}${invs ? section("su_invoices", "su_invoices_rule", invs) : ""}

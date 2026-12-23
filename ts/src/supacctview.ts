@@ -6,7 +6,7 @@ import { SOURCING } from "./sourcing.generated.js";
 import type { LiveSourcing } from "./sourcelive.js";
 import { acAddMinutes } from "./supacclive.js";
 import type { AcAuction, LiveSupplierAccount } from "./supacclive.js";
-import { skQty } from "./supacctpage.js";
+import { skQty, skWhen } from "./supacctpage.js";
 import { ACC_PEOPLE } from "./accview.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
@@ -93,11 +93,11 @@ export class SkView {
       const act: string[] = [];
       if (st === "ended") act.push(this.btn(`close:${a.id}`, "sk_close", "primary")); if (["planned", "live", "ended"].includes(st)) act.push(this.btn(`cancel:${a.id}`, "sk_cancel"));
       if (st === "closed") act.push(this.btn("go:st_sourcing", "sk_to_award", "primary")); if (this.c.sampleOn() && st === "live") act.push(this.btn(`end:${a.id}`, "sk_sample_end"));
-      return `<div class="of-form"><h3>${skEsc(a.title)} ${this.no(a.id)}</h3><p class="note"><strong>${skEsc(this.t(`su_as_${st}`))}</strong> · ${skEsc(this.t("su_au_times", { from: a.starts.replace("T", " "), to: a.ends.replace("T", " ") }))}${st === "live" ? ` · ${skEsc(this.t("sk_left"))}: ${skEsc(this.t("sk_minutes", { n: left }))}` : ""}${a.extensions ? ` · ${skEsc(this.t("sk_extended", { n: a.extensions }))}` : ""}${a.cancelled ? ` · ${skEsc(a.cancelled)}` : ""}</p><div class="gl-tiles">${tiles.map(([k, x]) => `<div class="gl-tile"><span class="note">${skEsc(this.t(k))}</span><strong>${skEsc(x)}</strong></div>`).join("")}</div>
+      return `<div class="of-form"><h3>${skEsc(a.title)} ${this.no(a.id)}</h3><p class="note"><strong>${skEsc(this.t(`su_as_${st}`))}</strong> · ${skEsc(this.t("su_au_times", { from: skWhen(a.starts), to: skWhen(a.ends) }))}${st === "live" ? ` · ${skEsc(this.t("sk_left"))}: ${skEsc(this.t("sk_minutes", { n: left }))}` : ""}${a.extensions ? ` · ${skEsc(this.t("sk_extended", { n: a.extensions }))}` : ""}${a.cancelled ? ` · ${skEsc(a.cancelled)}` : ""}</p><div class="gl-tiles">${tiles.map(([k, x]) => `<div class="gl-tile"><span class="note">${skEsc(this.t(k))}</span><strong>${skEsc(x)}</strong></div>`).join("")}</div>
         ${this.table(["su_au_rank", "sa_col_supplier", "su_col_total", "sk_col_bids", "sk_col_at"], rk.map((b, i) => [String(i + 1), skEsc(this.name(b.reg)), skEsc(this.c.money(b.total)), String(a.bids.filter((x) => x.reg === b.reg).length), this.no(b.at.replace("T", " "))]), [2, 3])}
         ${st === "ended" && !met ? `<p class="note">${skEsc(this.t("sk_target_missed"))}</p>` : ""}${["planned", "live", "ended"].includes(st) ? `<div class="acl-form">${this.field(`because-${a.id}`, "so_f_reason", this.t("sk_hint_why"))}</div>` : ""}<div class="acl-acts">${act.join("")}</div></div>`;
     };
-    const ok = S.regs.filter((r) => S.eligible(r.id)), soon = acAddMinutes(this.c.now(), 60).replace("T", " "), end = acAddMinutes(this.c.now(), 120).replace("T", " ");
+    const ok = S.regs.filter((r) => S.eligible(r.id)), soon = skWhen(acAddMinutes(this.c.now(), 60)), end = skWhen(acAddMinutes(this.c.now(), 120));
     const pick = `<fieldset class="of-form"><legend>${skEsc(this.t("sk_invite"))}</legend><div class="acl-form">${ok.map((r) => `<label class="gw-tick" for="skI${skEsc(r.id)}"><input type="checkbox" id="skI${skEsc(r.id)}" data-act="of:sk:inv:${skEsc(r.id)}"${this.f[`inv:${r.id}`] === "1" ? " checked" : ""}> <span>${skEsc(r.name)} · ${skEsc(r.currency)}</span></label>`).join("")}</div></fieldset>`;
     const shows = `<label class="of-field" for="skShows"><span>${skEsc(this.t("sk_f_shows"))}</span><select id="skShows" data-in="of:sk:f:shows">${SOURCING.supplier_account.auction.shows.map((k) => `<option value="${k}"${k === (this.f["shows"] ?? "rank") ? " selected" : ""}>${skEsc(this.t(`sk_shows_${k}`))}</option>`).join("")}</select></label>`;
     const form = `<div class="acl-form">${this.field("title", "sc_f_title", this.t("sc_hint_title"))}${this.field("starts", "sk_f_starts", soon)}${this.field("ends", "sk_f_ends", end)}${this.field("ceiling", "sk_f_ceiling", "12000", "decimal")}${this.field("step", "sk_f_step", "100", "decimal")}${this.field("target", "sk_f_target", "10500", "decimal")}${this.field("near", "sk_f_near", "5", "numeric")}${this.field("extend", "sk_f_extend", "5", "numeric")}${this.field("times", "sk_f_times", "3", "numeric")}${shows}</div>${this.lines.html(this.t, skEsc, "of:sk")}${pick}<div class="acl-acts">${this.btn("create", "sk_create", "primary")}</div>`;
@@ -143,7 +143,7 @@ export class SkView {
   }
   private create(): void {
     const f = this.f, S = this.c.src(), invited = S.regs.filter((r) => f[`inv:${r.id}`] === "1").map((r) => r.id), d = glDecimals(S.reg(invited[0] ?? "")?.currency ?? "") ?? 2;
-    const m = (k: string): number => parseAmount((f[k] ?? "").trim(), d) ?? NaN, n = (k: string): number => (/^\d+$/.test((f[k] ?? "").trim() || "0") ? Number((f[k] ?? "").trim() || "0") : NaN), at = (k: string): string => (f[k] ?? "").trim().replace(/\s+/, "T");
+    const m = (k: string): number => parseAmount((f[k] ?? "").trim(), d) ?? NaN, n = (k: string): number => (/^\d+$/.test((f[k] ?? "").trim() || "0") ? Number((f[k] ?? "").trim() || "0") : NaN), at = (k: string): string => (f[k] ?? "").replace(/[\u2066\u2069]/g, "").trim().replace(/\s+/, "T");
     const r = this.c.acct().createAuction({ title: f["title"] ?? "", lines: this.lines.filled().map((l) => ({ sku: l["sku"] ?? "", qty: parseAmount((l["qty"] ?? "").trim(), 3) ?? NaN, unit: (l["unit"] ?? "").trim() })), starts: at("starts"), ends: at("ends"), ceiling: m("ceiling"), step: m("step"), target: m("target"), shows: (f["shows"] ?? "rank") as "rank", near: n("near"), extend: n("extend"), maxExtensions: n("times"), invited }, this.who);
     if (this.say(r, "sk_ok_created")) { this.f = {}; this.lines.reset(1); }
   }
