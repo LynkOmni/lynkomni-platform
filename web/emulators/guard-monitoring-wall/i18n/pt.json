@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "pt",
+ "native": "Português",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Alarmes",
+  "gwl_k_crash": "Colisão",
+  "gwl_k_custody": "Selo quebrado",
+  "gwl_k_other": "Alarme",
+  "gwl_k_tamper": "Adulteração",
+  "gwl_k_theft": "Possível roubo",
+  "gwl_k_urgent": "Urgente: sala de controlo necessária",
+  "gwl_more": "Mais alarmes: {n}",
+  "gwl_n_taken": "Em tratamento: {n}",
+  "gwl_n_waiting": "Em espera: {n}",
+  "gwl_nobody": "Ainda ninguém o tem",
+  "gwl_old": "Não está atualizado. Últimas notícias às {time}.",
+  "gwl_quiet": "Nenhum alarme aberto",
+  "gwl_rule": "Um alarme nunca é uma acusação.",
+  "gwl_since": "Desde as {time}",
+  "gwl_taken": "Em tratamento",
+  "gwl_truck": "Camião {n}",
+  "gwl_van": "Carrinha {n}",
+  "title": "Parede de vigilância LynkSentry"
+ }
+}

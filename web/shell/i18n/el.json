@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "863823903e9137c0c689ed38096f2e9ba9774454e86a546d7830c089e13e6761",
  "texts": {
   "account_menu": "Λογαριασμός",
   "action_add": "Προσθήκη του πρώτου",
@@ -1466,6 +1466,7 @@
   "ppl_qu_j_left_from": "Έφυγαν ενώ περίμεναν στο {section}: {n}",
   "ppl_qu_j_hidden": "Εισιτήρια σε μικρότερες ομάδες που δεν εμφανίζονται χωριστά: {n}.",
   "ppl_qa_star_hint": "Πατήστε * για να πείτε μια ερώτηση δείγμα.",
-  "emk_em_motion_driver_phone": "Εφαρμογή οδηγού"
+  "emk_em_motion_driver_phone": "Εφαρμογή οδηγού",
+  "emk_em_guard_monitoring_wall": "Τοίχος επιτήρησης"
  }
 }

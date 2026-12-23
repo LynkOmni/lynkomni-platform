@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "863823903e9137c0c689ed38096f2e9ba9774454e86a546d7830c089e13e6761",
  "texts": {
   "account_menu": "I-akhawunti",
   "action_add": "Engeza eyokuqala",
@@ -1466,6 +1466,7 @@
   "ppl_qu_j_left_from": "Abantu abangu-{n} bahamba belinde ku-{section}",
   "ppl_qu_j_hidden": "Amathikithi angu-{n} asemaqenjini amancane futhi awakhonjiswa wodwa.",
   "ppl_qa_star_hint": "Cindezela u-* ukuze usho umbuzo oyisibonelo.",
-  "emk_em_motion_driver_phone": "Uhlelo lomshayeli"
+  "emk_em_motion_driver_phone": "Uhlelo lomshayeli",
+  "emk_em_guard_monitoring_wall": "Udonga lokuqapha"
  }
 }

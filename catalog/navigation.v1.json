@@ -831,6 +831,7 @@
     "customer-display": "Faces the customer and follows the till's sale step by step; the customer never moves between places on it.",
     "lynk-cdisplay": "Faces the customer and follows the counter; nothing on it moves between places.",
     "lynk-dscreen": "A display screen showing called tickets; nobody taps it.",
+    "guard-monitoring-wall": "A display screen showing open alarms; nobody taps it.",
     "mesh-relay": "One status screen of the nearby relay; there are no places to move between.",
     "status-page": "One public page (status.lynkomni.com); a service opens in place, so nothing is behind it but the browser's own Back."
    },

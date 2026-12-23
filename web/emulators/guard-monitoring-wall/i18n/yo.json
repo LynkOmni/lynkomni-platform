@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "yo",
+ "native": "Yorùbá",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Àwọn ìkìlọ̀",
+  "gwl_k_crash": "Ìkọlù",
+  "gwl_k_custody": "Èdìdì tó já",
+  "gwl_k_other": "Ìkìlọ̀",
+  "gwl_k_tamper": "Ìfọwọ́kàn",
+  "gwl_k_theft": "Ó lè jẹ́ olè jíjà",
+  "gwl_k_urgent": "Kánjúkánjú: a nílò yàrá ìṣàkóso",
+  "gwl_more": "Àwọn ìkìlọ̀ mìíràn: {n}",
+  "gwl_n_taken": "A ń bójú tó o: {n}",
+  "gwl_n_waiting": "Ó ń dúró: {n}",
+  "gwl_nobody": "Kò tíì sí ẹni tó gbà á",
+  "gwl_old": "Kì í ṣe ti lọ́wọ́lọ́wọ́. Ìròyìn ìkẹyìn ní {time}.",
+  "gwl_quiet": "Kò sí ìkìlọ̀ tó ṣí sílẹ̀",
+  "gwl_rule": "Ìkìlọ̀ kì í ṣe ẹ̀sùn rárá.",
+  "gwl_since": "Láti {time}",
+  "gwl_taken": "A ń bójú tó o",
+  "gwl_truck": "Ọkọ̀ akẹ́rù ńlá {n}",
+  "gwl_van": "Ọkọ̀ akẹ́rù kékeré {n}",
+  "title": "Ògiri ìṣọ́ LynkSentry"
+ }
+}

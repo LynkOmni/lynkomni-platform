@@ -153,5 +153,14 @@
    "dropped"
   ],
   "rule": "A safe stop is only for a certified fitting on something on wheels or tracks that is standing still, asked by the owner with their PIN and a reason and agreed by a second person, over a live connection. It is looked at again at the moment it is sent. Only the fitting's own answer makes it confirmed. It is never queued offline, never by voice, never through the API and never by LynkAssist."
+ },
+ "wall": {
+  "rows_max": 4,
+  "stale_s": 60,
+  "repeat_s": 120,
+  "private": [
+   "sos"
+  ],
+  "rule": "The wall hangs where visitors see it. It shows what happened to which thing and whether someone has it, never a person's name, a place or a note. A call for help shows only that the control room is needed: never who called, nor that anyone did. A duress alert is never on it. When no news has come for a minute the wall says so in words and colour, because a wall that stands still must never look calm. An urgent alarm nobody has sounds when it comes and again every two minutes; a safety alarm is never silenced, only its volume changes. Nobody acts from the wall."
  }
 }
