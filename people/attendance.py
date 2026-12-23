@@ -110,7 +110,12 @@ class Attendance:
     def _midnight(s, tz, day, minutes=0):
         """The moment a place's clock shows this many minutes after midnight of a day; clocks going forward or back are followed."""
         d = date.fromordinal(EPOCH_DAY + day + minutes // 1440); return datetime(d.year, d.month, d.day, minutes % 1440 // 60, minutes % 60, tzinfo=ZoneInfo(tz)).timestamp()
-    def _tz(s, member): return s._place(s._m(member)["place"])["tz"]
+    def _tz(s, member):
+        """The clock of the person's place; a person who is gone or unknown has no hours, on any clock."""
+        r = s.db.execute("select p.tz from at_members m join at_places p on p.place_id=m.place where m.member_id=?", (member,)).fetchone(); return r[0] if r else "UTC"
+    def week_minutes(s, merchant, member, now=None):
+        """The last seven days up to today, on the place's own calendar."""
+        day = s._local(s._tz(member), _now(now))[0]; return s.hours(merchant, member, day - 6, day)
     def _id_check(s, merchant, full_id_number, id_document="work", country=None):
         """Tells whether an ID number is already registered without keeping it readable: locked with the business's own key, in the vault.
         A work ID is the business's own; an official one is unique only in its country."""
