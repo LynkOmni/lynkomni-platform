@@ -65,6 +65,14 @@ test("LynkChat's contact centre starts empty with a first step, and a loaded sam
   for (const p of CC_PAGES) assert.ok(!v.draw("lynkchat", p).includes(EN["cc_sample_on"]!), `${p} shows no sample before it is loaded`);
   v.act("of:cc:sample");
   for (const p of CC_PAGES) assert.ok(v.draw("lynkchat", p).includes(EN["cc_sample_on"]!), `${p} is labelled Sample`);
+  for (const p of CC_PAGES) assert.ok(!/MISSING:/.test(v.draw("lynkchat", p)), v.draw("lynkchat", p).match(/MISSING:\w+/)?.[0]);
+  // the assistant (CHT-02): two settled, two passed to a person; Ana cannot stop it, Max the lead can; a suggestion only fills the answer box
+  const A = v.cc.assistant.A, pageA = (): string => v.draw("lynkchat", "cht_assistant"); assert.deepEqual([A.report().confirmed, A.report().handed_over, A.on], [2, 2, true]); assert.ok(pageA().includes(EN["ca_stop"]!));
+  v.act("of:cc:ca:stop"); assert.equal(A.on, true); assert.ok(pageA().includes(EN["sd_why_role"]!)); v.input("of:cc:who", "max"); v.act("of:cc:ca:stop"); assert.equal(A.on, false); v.act("of:cc:ca:on"); v.input("of:cc:who", "ana");
+  const passed = [...A.tracks.values()].find((x) => x.reason === "person_topic")!; v.act(`of:cc:open:${passed.conv}`); assert.ok(v.draw("lynkchat", "cht_inbox").includes(EN["ca_suggest"]!)); const sentBefore = v.cc.X.messages.length;
+  v.act(`of:cc:ca:use:${A.live!.cards[1]!.id}`); assert.equal(v.cc.X.messages.length, sentBefore); assert.ok(v.draw("lynkchat", "cht_inbox").includes("choose another day")); v.act("of:cc:close");
+  v.input("of:cc:ca:f:try", "I want a refund"); v.act("of:cc:ca:try"); assert.ok(pageA().includes(EN["ca_do_person"]!.replace("{why}", EN["ca_f_topics"]!)));
+  v.input("of:cc:ca:ans:0:title", "Parking"); v.act("of:cc:ca:saveans"); assert.ok(pageA().includes(EN["sd_why_empty"]!)); assert.equal(A.draft.cards.length, 3);
 });
 test("LynkSurvey's feedback programme starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
   const v = view();

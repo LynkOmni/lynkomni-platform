@@ -1149,10 +1149,9 @@
     {
      "id": "ai_agents",
      "leader": "AI agents that answer before escalating, and agent copilot",
-     "lynkomni": "Not yet: LynkAssist drafts and suggestions in the inbox (requirement AI-002)",
-     "built": false,
-     "where": "enterprise step 7, AI-002",
-     "build_in": "step 11"
+     "lynkomni": "The assistant answers first only with answers the business wrote and a lead approved after its test questions passed, in the customer's language, saying it is not a person; it passes on at once when asked, unsure, repeated or on person-only topics, never counts in the service levels, and resolved means the customer said so; labelled suggestions for the team that a person sends",
+     "built": true,
+     "where": "ts/src/chatassist.ts LiveChatAssist; ts/src/caview.ts"
     },
     {
      "id": "api_and_automation",
@@ -1174,6 +1173,7 @@
    "tasks_target": 20,
    "johnny_tasks": [
     "CHT-01",
+    "CHT-02",
     "CRM-08"
    ],
    "status": "building",

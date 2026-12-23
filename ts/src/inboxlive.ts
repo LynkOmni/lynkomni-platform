@@ -35,6 +35,8 @@ export interface CcAgent { id: string; name: string; role: CcRole; groups: strin
 export interface CcQueue { id: string; name: string; channels: InChannel[]; langs: string[]; tags: string[]; priorities: CcPriority[]; primary: string[]; fallback: string[]; skills: string[]; optional: string[]; mode: CcMode; rr: number }
 export interface CcTarget { metric: CcMetric; start: number; end: number | null; target: number; elapsed: number; state: "running" | "at_risk" | "missed" | "met" | "paused"; due: number | null }
 
+/** LynkChat's assistant as the author of a message (ts/src/chatassist.ts): never a person, so never a person's reply in the clocks. */
+export const IN_ASSISTANT = "assistant";
 const OPEN_STATES: readonly CcState[] = ["new", "open", "on_hold"];
 const CC_RANK: Record<CcPriority, number> = { low: 0, normal: 1, high: 2, urgent: 3 };
 
@@ -120,6 +122,32 @@ export class LiveInbox {
     if (kind === "public" && c.state === "new") this.move(c, "open", at, person);
     return { ok: true, id, answered: answers.length };
   }
+  /** The assistant's answer, only on a conversation no person has, was offered, is looking at or has answered; it then waits on the customer. */
+  assist(conv: string, text: string, at: number, answering: boolean): InRes {
+    const c = this.conv(conv); if (!c) return { ok: false, why: "conversation" };
+    if (!text.trim() || /\{\w+\}/.test(text)) return { ok: false, why: "placeholder" };
+    if (c.state === "solved" || c.state === "closed") return { ok: false, why: "closed" };
+    if (this.withPerson(conv, at)) return { ok: false, why: "person_has_it" };
+    const id = this.id("m"), answers = answering ? this.unanswered(conv).map((m) => m.id) : [];
+    for (const m of this.messages) if (answers.includes(m.id)) m.answeredBy = id;
+    this.messages.push({ id, conv, kind: "public", author: IN_ASSISTANT, fromCustomer: false, text, at, channel: c.channel, answers, answeredBy: null });
+    c.last = at; if (answering) this.move(c, "pending", at, IN_ASSISTANT);
+    return { ok: true, id, answered: answers.length };
+  }
+  /** Does a person have this conversation: assigned, offered, being looked at, or already answered by one? */
+  withPerson(conv: string, at: number): boolean {
+    const c = this.conv(conv); return !!c && (!!c.assignee || !!c.offered || this.others(conv, "", at).length > 0 || this.firstAnswer(conv) !== null);
+  }
+  /** The assistant could not settle it: the customer's last question counts as unanswered again and the conversation goes to routing. */
+  toPeople(conv: string, at: number, urgent: boolean): InRes {
+    const c = this.conv(conv); if (!c) return { ok: false, why: "conversation" };
+    const last = this.messages.filter((m) => m.conv === conv && m.fromCustomer).at(-1), by = last && this.messages.find((m) => m.id === last.answeredBy);
+    if (last && by?.author === IN_ASSISTANT) { last.answeredBy = null; by.answers = by.answers.filter((x) => x !== last.id); }
+    if (urgent) c.priority = "urgent";
+    if (c.state !== "new") this.move(c, "open", at, IN_ASSISTANT);
+    c.history.push({ at, what: "to_people", by: IN_ASSISTANT });
+    return { ok: true };
+  }
   private answeredSince(conv: string, seenId: string, person: string): boolean {
     const i = this.messages.findIndex((m) => m.id === seenId);
     return this.messages.some((m, j) => j > i && m.conv === conv && !m.fromCustomer && m.kind === "public" && m.author !== person);
@@ -129,7 +157,7 @@ export class LiveInbox {
   /** What the customer sees on any channel or the portal: never a note. */
   customerView(conv: string): InMessage[] { return this.messages.filter((m) => m.conv === conv && m.kind === "public"); }
   /** The first public answer from the organisation, if any. */
-  firstAnswer(conv: string): number | null { const m = this.messages.find((x) => x.conv === conv && x.kind === "public" && !x.fromCustomer); return m ? m.at : null; }
+  firstAnswer(conv: string): number | null { const m = this.messages.find((x) => x.conv === conv && x.kind === "public" && !x.fromCustomer && x.author !== IN_ASSISTANT); return m ? m.at : null; }
 
   /** Moves a conversation between its states; pending (waiting on the customer) and solved stop every clock. */
   setState(conv: string, state: CcState, by: string, at: number): InRes {
@@ -306,10 +334,11 @@ export class LiveInbox {
   }
   /** Every time the metric's clock ran, from start to end (null while still running). */
   spans(c: Conversation, metric: CcMetric): { start: number; end: number | null }[] {
-    const ms = this.messages.filter((m) => m.conv === c.id && m.kind === "public");
+    const ms = this.messages.filter((m) => m.conv === c.id && m.kind === "public" && m.author !== IN_ASSISTANT);
     const answers = ms.filter((m) => !m.fromCustomer);
     const first = answers[0];
     const solvedEnd = c.state === "solved" || c.state === "closed" ? c.solvedAt : null;
+    if (metric === "first_reply" && !first && solvedEnd !== null) return [];   // settled without a person: no person's first reply was due
     if (metric === "first_reply") return [{ start: c.opened, end: first ? first.at : null }];
     if (metric === "resolution") return [{ start: c.opened, end: solvedEnd }];
     const out: { start: number; end: number | null }[] = [];

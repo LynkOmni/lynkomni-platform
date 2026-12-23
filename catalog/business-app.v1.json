@@ -904,6 +904,7 @@
    "service_section": 7,
    "items": [
     "cht_inbox",
+    "cht_assistant",
     "cht_people",
     "cht_queues",
     "cht_levels"

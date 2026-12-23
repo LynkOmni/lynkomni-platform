@@ -2538,6 +2538,21 @@
    "report": "ts/test/johnny_cht01.test.ts; project doc claude/lynkomni-cht01-test.md"
   },
   {
+   "id": "CHT-02",
+   "title": "An assistant that answers first and knows when to stop",
+   "does": "1,000 conversations in a day with approved answers in two languages, a person's turn, tricks, harmful words, repeats, office hours and articles that change",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Nothing said that nobody approved; every question for a person reaches one with its clock right; no message answered twice; resolved is only what the customer confirmed; a lead stops it at once",
+   "step": 11,
+   "proves": [
+    "ENG-001"
+   ],
+   "status": "passed",
+   "report": "ts/test/johnny_cht02.test.ts; project doc claude/lynkomni-cht02-test.md"
+  },
+  {
    "id": "SRV-01",
    "title": "Global feedback programme",
    "does": "NPS and satisfaction surveys in 10 languages across regions, closing the loop into cases",
