@@ -40,3 +40,4 @@
 .tscreen .lvl { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 700; align-self: flex-start; border: 1px solid var(--border-strong); color: var(--text-primary); background: var(--bg-base); }
 .tscreen .lvl.urgent { border-color: var(--status-danger-border); background: var(--status-danger-bg); color: var(--status-danger-text); }
 .tscreen .lvl.warning { border-color: var(--status-warning-border); background: var(--status-warning-bg); color: var(--status-warning-text); }
+.tscreen[dir="rtl"] .link .ic svg { transform: scaleX(-1); }   /* Back points the way the language reads */
