@@ -52,7 +52,6 @@
  "brg_write": "Write in the logbook",
  "brg_correct": "Correct",
  "brg_corrects": "Corrects an earlier entry",
- "brg_written_late": "Written late",
  "brg_sealed": "An entry is never changed. A mistake is corrected with a new entry.",
  "brg_anchor": "Anchor watch",
  "brg_radius": "Circle around the anchor, in metres",

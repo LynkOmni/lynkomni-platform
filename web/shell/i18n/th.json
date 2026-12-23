@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "a86d44f185ba59eb963597c690a604b11510f0d311b91265b9d194a339ee3a62",
  "texts": {
   "account_menu": "บัญชี",
   "action_add": "เพิ่มรายการแรก",
@@ -1466,6 +1466,7 @@
   "ppl_qu_j_left_from": "มี {n} คนออกไประหว่างรอที่ {section}",
   "ppl_qu_j_hidden": "{n} บัตรอยู่ในกลุ่มที่เล็กกว่าและไม่แสดงแยก",
   "ppl_qa_star_hint": "กด * เพื่อพูดคำถามตัวอย่าง",
-  "emk_em_motion_driver_phone": "แอปคนขับ"
+  "emk_em_motion_driver_phone": "แอปคนขับ",
+  "emk_em_motion_bridge": "แอปสะพานเดินเรือ"
  }
 }
