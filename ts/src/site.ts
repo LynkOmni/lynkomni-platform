@@ -393,6 +393,39 @@ export function safetyHtml(d: SiteData, L: SiteLook): string {
     + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_sf_what"))}</h2><ul class="ws-sflist" data-order="fixed" data-why="safety">${what}</ul></article><article class="ws-panel ws-contact"><h2>${esc(t("ws_sf_report"))}</h2><p class="ws-addr" translate="no">${esc(contactOf(d, "/safety"))}</p><p>${esc(t("ws_sf_checked"))}</p><p>${link("/trust/disclosure", esc(t("ws_ct_vuln")), "ws-textlink")}</p></article></div>`)
     + reveal(`<p class="ws-soon" role="note">${L.icon("ui-info")}<span>${esc(t("ws_sf_emergency"))}</span></p>${neverAsk(L)}`);
 }
+/** Hardware (the profile's own devices line: software only, the hardware people bring), the driver page, the Brand Kit (the two
+ *  marks from the brand module, the usage rules and the locked brand voice, blueprint 81 step 12) and the Roadmap (what works in the
+ *  visitor's country and what is coming there, read from the same gates as the product pages; never a date). */
+const pointList = (t: T, pre: string, n: number, sep = "_"): string => `<div class="ws-dlcards ws-trlist ws-bzlist">${Array.from({ length: n }, (_, i) => `<p class="ws-panel">${esc(t(`${pre}${sep}${i + 1}`))}</p>`).join("")}</div>`;
+const moreList = (L: SiteLook, menu: string, rows: [string, string][]): string => `<ul class="ws-dlcards ws-trlist ws-morelist" data-order="alpha" data-find="off" data-menu="${menu}">${menuOrder(rows.map(([path, label]) => ({ id: path, label, path })), L.lang).map((r) => `<li class="ws-panel ws-contact" data-label="${esc(r.label)}"><h2>${link(r.path, esc(r.label))}</h2></li>`).join("")}</ul>`;
+const plainHero = (L: SiteLook, trail: [string, string][], label: string, title: string, lead: string, art = ""): string =>
+  `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, trail)}${eyebrow(art || L.emblem, label)}<h1 class="ws-display">${esc(title)}</h1><p class="ws-lead">${esc(lead)}</p></div></div></section>`;
+export function hardwareHtml(_d: SiteData, L: SiteLook): string {
+  const t = L.t, driver = nameById("driver") ?? t("ws_dl_nav");
+  return plainHero(L, [["/", t("ws_home")], ["/hardware", t("ws_hw_nav")]], t("ws_hw_nav"), t("ws_hw_title"), t("ws_profile_devices"))
+    + reveal(`${pointList(t, "ws_hw", 4)}${moreList(L, "web:hardware", [["/download/driver", driver], ["/download", t("ws_dl_nav")]])}`);
+}
+export function driverHtml(_d: SiteData, L: SiteLook): string {
+  const t = L.t, label = nameById("driver") ?? t("ws_dl_nav");
+  return plainHero(L, [["/", t("ws_home")], ["/download", t("ws_dl_nav")], ["/download/driver", label]], label, t("ws_dd_title"), t("ws_dd_lead"))
+    + reveal(`${pointList(t, "ws_dd", 2)}<p class="ws-soon ws-after" role="status">${L.icon("ui-info")}<span>${esc(t("ws_dl_soon"))}</span></p>${moreList(L, "web:driver", [["/hardware", t("ws_hw_nav")], ["/download", t("ws_dl_nav")]])}`);
+}
+export function brandHtml(_d: SiteData, L: SiteLook): string {
+  const t = L.t;
+  const mark = (art: string, head: string, use: string): string => `<article class="ws-panel ws-brcard"><div class="ws-brmark" aria-hidden="true">${art}</div><h2>${esc(head)}</h2><p>${esc(use)}</p></article>`;
+  return plainHero(L, [["/", t("ws_home")], ["/brand", t("ws_br_nav")]], t("ws_br_nav"), t("ws_br_title"), t("ws_br_lead"))
+    + reveal(`<div class="ws-dlcards ws-trlist">${mark(L.logo, t("ws_br_logo"), t("ws_br_use_logo"))}${mark(L.emblem, t("ws_br_emblem"), t("ws_br_use_emblem"))}</div>${pointList(t, "ws_br_r", 3, "").replace("ws-bzlist", "ws-bzlist ws-after")}`)
+    + reveal(`<div class="ws-sechead"><h2>${esc(t("ws_br_voice"))}</h2></div>${pointList(t, "ws_br_v", 5, "")}<p class="ws-solopen">${esc(t("ws_br_ask"))}</p>${moreList(L, "web:brand", [["/newsroom", t("ws_nr_nav")], ["/partners", t("ws_ct_partner")]])}`);
+}
+export function roadmapHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t;
+  const sorted = (open: boolean): SiteProduct[] => menuOrder(d.products.filter((p) => isOpen(d, p, L.country) === open).map((p) => ({ id: p.family, label: p.name, p })), L.lang).map((x) => x.p);
+  const list = (head: string, menu: string, ps: SiteProduct[]): string => ps.length ? `<div class="ws-sechead"><h2>${esc(head)}</h2></div><ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="${menu}">${ps.map((p) => solCard(L, p)).join("")}</ul>` : "";
+  return plainHero(L, [["/", t("ws_home")], ["/roadmap", t("ws_rm_nav")]], t("ws_rm_nav"), t("ws_rm_title"), t("ws_rm_lead"))
+    + reveal(list(t("ws_rm_now"), "web:roadmap-now", sorted(true)))
+    + (sorted(false).length ? reveal(list(t("ws_coming"), "web:roadmap-next", sorted(false))) : "")
+    + reveal(`<p class="ws-solopen">${esc(t("ws_rm_idea"))}</p>${moreList(L, "web:roadmap", [["/feedback", t("seo_title_www-feedback")], ["/names", t("nm_az_title")]])}`);
+}
 /** The pages for organisations that work with LynkOmni (Enterprise, Custom Integrations, Partner Program, Accountants, Become an
  *  Agent, Suppliers, Advertise): each says only what the rules already promise, names no price, and shows the address
  *  catalog/contacts.v1.json gives for that page. */
@@ -528,6 +561,10 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/start") return startHtml(d, L);
   if (path === "/download") return downloadHtml(d, L);
   if (path === "/about") return aboutHtml(d, L);
+  if (path === "/hardware") return hardwareHtml(d, L);
+  if (path === "/download/driver") return driverHtml(d, L);
+  if (path === "/brand") return brandHtml(d, L);
+  if (path === "/roadmap") return roadmapHtml(d, L);
   if (BIZ.some((b) => b.path === path)) return bizHtml(d, L, path);
   if (path === "/trust") return trustHtml(d, L);
   if (path === "/trust/security") return trustSecurityHtml(d, L);
