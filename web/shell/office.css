@@ -218,3 +218,6 @@
 .ag-doc { border: 1px solid var(--border-strong); border-radius: var(--radius-card); padding: 12px 16px; background: var(--bg-surface); margin-block-start: 8px; }
 .ag-doc p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .of-field > .note + button { margin-block-start: 6px; align-self: flex-start; }   /* a button under a field note never touches it (found on Bills in: It is right) */
+/* Customer data (ts/src/cdpview.ts): two records of one person side by side, and a box with its button inside a list row. */
+.cd-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px 24px; overflow-wrap: anywhere; }
+.cd-cell { display: flex; flex-direction: column; gap: 8px; }

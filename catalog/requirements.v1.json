@@ -1779,7 +1779,7 @@
    ],
    "step": 11,
    "text": "Identity resolution with confidence, human review and reversible merges",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "CDP-002",
@@ -1791,7 +1791,7 @@
    ],
    "step": 11,
    "text": "Event collection with consent and audience activation under purpose limits",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "AUT-002",
@@ -1922,7 +1922,7 @@
    ],
    "step": 11,
    "text": "Country marketing and retention rules only after legal review; data requests and legal holds",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "MIG-002",
@@ -3096,8 +3096,8 @@
     "CDP-002",
     "PRV-001"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_crm07b.test.ts; project doc claude/lynkomni-crm07b-test.md"
   },
   {
    "id": "CRM-08B",
