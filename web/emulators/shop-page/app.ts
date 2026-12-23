@@ -22,7 +22,7 @@ import type { PayStep } from "../../../ts/src/personscan.js";
 import { paymentOptions } from "../../../ts/src/payments.js";
 import { hintFor } from "../../../ts/src/hints.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
-import { PageWait } from "../../../ts/src/placeholder.js";
+import { PageWait, clearDraft } from "../../../ts/src/placeholder.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
@@ -135,7 +135,7 @@ function act(a: string): void {
   if (k === "mk") {
     if (v === "track") ordered();
     else { if (P.sent) { P.sent = false; P.step = null; } const asked = mkAct(M, world(), v); if (asked === "pay") { P.step = "review"; P.at = 0; } if (asked === "share") { const l = M.lists.find((x) => x.id === v.slice(6)); if (l) l.share = shareLink(); } if (asked === "send") {
-      const p = M.place.at === "order" ? M.past.find((x) => x.order === (M.place as { order: string }).order) : undefined; LOG.emit("MarketProblemReported", { order_id: p?.order ?? "" }, "server");
+      const p = M.place.at === "order" ? M.past.find((x) => x.order === (M.place as { order: string }).order) : undefined; for (const k of ["report", "review"]) clearDraft(`market:${k}:${p?.order ?? ""}`); LOG.emit("MarketProblemReported", { order_id: p?.order ?? "" }, "server");
       if (p?.problem?.step === "open") later(() => { if (p.problem?.step === "open") p.problem = { ...p.problem, step: "offered", offer: { outcome: "refund", amount: Math.floor((p.lines[0]?.price ?? 0) / 2) } }; });
     }
     if (asked === "yes" || asked === "no" || asked === "gotback") {

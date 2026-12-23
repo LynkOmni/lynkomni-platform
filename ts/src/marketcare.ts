@@ -28,9 +28,9 @@ export function mcMissing(what: "report" | "return" | "review", p: McOrder, f: M
 const mcBad = (what: "report" | "return" | "review", p: McOrder, f: McForm, o: McLook, now: number): string => { const m = f.tried ? mcMissing(what, p, f, now) : null; return m ? noticeHtml(o.t, { level: "error", text: o.t(m === "mk_no_contact_how" ? "mk_no_contact" : "mk_need"), how: o.t(m) }) : ""; };
 const mcSend = (act: string, word: string, o: McLook): string => `${o.online ? "" : noticeHtml(o.t, { level: "info", text: o.t("fd_go_online") })}<button type="button" class="${o.btn.primary}" data-act="mk:${act}"${o.online ? "" : ` disabled data-why="${o.esc(o.t("fd_go_online"))}"`}>${o.esc(o.t(word))}</button>`;
 function mcChoose(name: string, legend: string, items: readonly { id: string; label: string; note?: string; on: boolean; act: string }[], many: boolean, why: string, o: McLook): string {
-  return `<fieldset class="mk-choose" data-order="fixed" data-why="${why}"><legend>${o.esc(legend)}</legend>${items.map((x) => `<label><input type="${many ? "checkbox" : "radio"}" name="${name}" data-act="toggle:mk:${x.act}"${x.on ? " checked" : ""}><span class="mk-by"><span>${o.esc(x.label)}</span>${x.note ? `<span class="mk-sub">${o.esc(x.note)}</span>` : ""}</span></label>`).join("")}</fieldset>`;
+  return `<fieldset class="mk-choose" data-order="fixed" data-why="${why}"><legend>${o.esc(legend)}</legend>${items.map((x) => `<label>${many ? `<input type="checkbox" data-act="toggle:mk:${x.act}"${x.on ? " checked" : ""}>` : `<input type="radio" name="${name}" data-act="toggle:mk:${x.act}"${x.on ? " checked" : ""}>`}<span class="mk-by"><span>${o.esc(x.label)}</span>${x.note ? `<span class="mk-sub">${o.esc(x.note)}</span>` : ""}</span></label>`).join("")}</fieldset>`;
 }
-const mcText = (id: string, label: string, hint: string, f: McForm, o: McLook): string => `<div class="mk-find"><label for="${id}">${o.esc(o.t(label))}</label><textarea id="${id}" rows="4" maxlength="${MARKET.reviews.longest_text}" placeholder="${o.esc(o.t(hint))}" data-in="mk:caretext">${o.esc(f.text)}</textarea></div>`;
+const mcText = (id: string, draft: string, label: string, hint: string, f: McForm, o: McLook): string => `<div class="mk-find"><label for="${id}">${o.esc(o.t(label))}</label><textarea id="${id}" rows="4" maxlength="${MARKET.reviews.longest_text}" placeholder="${o.esc(o.t(hint))}" data-in="mk:caretext" data-draft="market:${o.esc(draft)}">${o.esc(f.text)}</textarea></div>`;
 const mcName = (l: McLine, o: McLook): string => `${l.name} × ${o.num(l.qty)}`;
 const RET_WORD: Record<string, string> = { asked: "mk_ret_asked", accepted: "mk_ret_accepted", back: "mk_ret_back", refused: "mk_ret_refused" };
 
@@ -57,7 +57,7 @@ export function mcReportHtml(p: McOrder, f: McForm, now: number, o: McLook): str
   return `<h1>${esc(t("mk_report"))}</h1>${mcBad("report", p, f, o, now)}<section class="mk-box">${mcChoose("mcKind", t("mk_what"), mkProblemKinds(p.step, p.since, now).map((k) => ({ id: k, label: t(`mk_k_${k}`), on: f.kind === k, act: `kind:${k}` })), false, "most_used", o)}
     ${f.kind && f.kind !== "not_arrived" ? mcChoose("mcItem", t("mk_which"), p.lines.map((l) => ({ id: l.id, label: mcName(l, o), on: f.picked.includes(l.id), act: `pick:${l.id}` })), true, "time_size", o) : ""}
     ${mcChoose("mcWant", t("mk_want"), MARKET.problems.wants.map((k) => ({ id: k, label: t(k === "refund" ? "mk_want_money" : "mk_want_new"), ...(k === "refund" && most ? { note: t("mk_up_to", { amount: o.money(most, cur) }) } : {}), on: f.want === k, act: `want:${k}` })), false, "most_used", o)}
-    ${mcText("mcText", "mk_tell_shop", "mk_tell_hint", f, o)}${mcSend("send:report", "mk_send_shop", o)}<p class="mk-note">${esc(t("mk_p_fair"))}</p></section>`;
+    ${mcText("mcText", `report:${p.order}`, "mk_tell_shop", "mk_tell_hint", f, o)}${mcSend("send:report", "mk_send_shop", o)}<p class="mk-note">${esc(t("mk_p_fair"))}</p></section>`;
 }
 export function mcReturnHtml(p: McOrder, f: McForm, now: number, o: McLook): string {
   const { t, esc } = o, can = p.lines.filter((l) => !p.rets[l.id] && mkMayReturn(p.rule, l.category, p.since, now) === null), cur = p.lines[0]?.currency ?? "";
@@ -69,7 +69,7 @@ export function mcReviewHtml(p: McOrder, f: McForm, now: number, o: McLook): str
   const { t, esc } = o, can = p.lines.filter((l) => !p.revs[l.id]);
   return `<h1>${esc(t("mk_review"))}</h1>${mcBad("review", p, f, o, now)}<section class="mk-box">${mcChoose("mcItem", t("mk_which"), can.map((l) => ({ id: l.id, label: l.name, on: f.picked.includes(l.id), act: `only:${l.id}` })), false, "time_size", o)}
     <fieldset class="mk-choose mk-starpick" data-order="fixed" data-why="time_size"><legend>${esc(t("mk_how_many"))}</legend><div>${Array.from({ length: MARKET.reviews.stars }, (_, i) => i + 1).map((n) => `<label><input type="radio" name="mcStars" data-act="toggle:mk:star:${n}"${f.stars === n ? " checked" : ""} aria-label="${esc(t("mk_out_of", { stars: o.num(n) }))}"><span aria-hidden="true">${esc(o.num(n))}</span></label>`).join("")}</div>${f.stars ? `<p class="mk-sub">${esc(t("mk_out_of", { stars: o.num(f.stars) }))}</p>` : ""}</fieldset>
-    ${mcText("mcText", "mk_your_review", "hint_answer", f, o)}${mcSend("send:review", "mk_publish", o)}<p class="mk-note">${esc(t("mk_v_rule"))}</p></section>`;
+    ${mcText("mcText", `review:${p.order}`, "mk_your_review", "hint_answer", f, o)}${mcSend("send:review", "mk_publish", o)}<p class="mk-note">${esc(t("mk_v_rule"))}</p></section>`;
 }
 /** What a tap in a form does (without its "mk:"); false when it is not one of these. */
 export function mcTap(f: McForm, what: string, v: string): boolean {
