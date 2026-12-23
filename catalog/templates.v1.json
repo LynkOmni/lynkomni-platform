@@ -485,6 +485,7 @@
   "status-page": "page",
   "help-center": "page",
   "support-page": "page",
+  "safety-page": "page",
   "browser-frame": "page",
   "website": "page",
   "motion-driver-phone": "device"

@@ -72,6 +72,7 @@ const EMULATORS = [
   // LynkFAQ (build section 6, lane M2): the public help page on a person's own phone
   { id: "help-center", out: "lynkomni-help-center.html", modules: ["ts/src/keyboards.generated.js", "ts/src/keyboard.js", ...DEVICE_MODULES, "ts/src/turn.js", "ts/src/help.generated.js", "ts/src/helplive.js", "ts/src/helpview.js", "web/emulators/help-center/app.js"], extraCss: ["web/device/device.css"] },
   { id: "support-page", out: "lynkomni-support-page.html", modules: ["ts/src/keyboards.generated.js", "ts/src/keyboard.js", ...DEVICE_MODULES, "ts/src/turn.js", "ts/src/keytones.js", "ts/src/chat.js", "ts/src/chat.generated.js", "ts/src/chatview.js", "ts/src/bizcal.js", "ts/src/support.generated.js", "ts/src/supportlive.js", "ts/src/supportview.js", "web/emulators/support-page/app.js"], extraCss: ["web/device/device.css"] },
+  { id: "safety-page", out: "lynkomni-safety-page.html", modules: ["ts/src/keyboards.generated.js", "ts/src/keyboard.js", ...DEVICE_MODULES, "ts/src/turn.js", "ts/src/safety.generated.js", "ts/src/safetylive.js", "ts/src/safetyview.js", "web/emulators/safety-page/app.js"], extraCss: ["web/device/device.css"] },
 ];
 
 // Every Lynk name on every page carries its plain word (catalog/names.v1.json): the names part joins every page before the
