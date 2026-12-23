@@ -37,5 +37,18 @@
    "unknown": { "advice": "try_again_or_other_way", "retry": true }
   },
   "note": "A plain reason and what to do, never the provider's own code. The link goes by the way the customer agreed to, ends after hours, and allows most_tries tries."
+ },
+ "cart": {
+  "note": "A basket as the buyer sees it before paying (section 7). One summary adds up exactly: items, discount, tax, delivery, gift card or store credit, then what is left to pay. Items the seller offers beside the order are never ticked in advance and never on the pay step. A way to pay is offered only where the signed provider offers it, the buyer's own last way first. A saved way is kept by the licensed provider, only on the buyer's yes. A price in the buyer's currency comes only from a known, dated rate and is held for a short time; without a rate it is not shown. Each part of an order paid in two ways is confirmed by itself, and a gift card is used only once the rest is paid. A seller's look and own domain stop before the pay step.",
+  "most_lines": 200,
+  "offers": { "most": 3 },
+  "codes": { "shortest": 4, "longest": 24, "wrong_tries": 10, "refusals": ["unknown", "ended", "used_up", "too_small", "already_used", "too_many_tries"] },
+  "stored": { "most": 5 },
+  "saved": { "most": 10, "idle_days": 90, "above_times": 2 },
+  "rate": { "hold_minutes": 15, "oldest_hours": 36 },
+  "plan": { "every": ["week", "two_weeks", "month"], "longest_trial_days": 90, "tell_days": 3, "states": { "waiting": ["on", "stopped"], "on": ["stopped"], "stopped": [] } },
+  "domain": { "record": "_lynkomni-pay", "tier_feature": "custom_domain" },
+  "figures": { "smallest": 5, "days": 28, "steps": ["opened", "went_on", "asked", "paid"] },
+  "layout_test": { "least_each": 100, "sure": 38416, "layouts": ["a", "b"] }
  }
 }

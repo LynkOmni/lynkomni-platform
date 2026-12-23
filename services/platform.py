@@ -130,6 +130,8 @@ class Platform(_Base):
         from services.checkout_automations import register as register_checkout_7
         s.checkout = Checkout(s)                              # LynkCart in the cloud and Fix my payment (blueprint 67.9, 67.10; section 7)
         register_checkout_7(s.flow, s)
+        from services.cart import Cart
+        s.cart = Cart(s)                                      # LynkCart's basket before paying (section 7)
         from services.market import Market
         s.market = Market(s)                                  # LynkMarket's orders, saved lists and buying again (blueprint 104; section 7)
         from services.market_automations import register as register_market_7

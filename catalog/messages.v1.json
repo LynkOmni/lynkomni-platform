@@ -2396,6 +2396,25 @@
    "note": "LynkCart: an unpaid basket, once, only with consent (67.10)"
   },
   {
+   "id": "subscription_payment_soon",
+   "area": "money",
+   "trigger": "CartPlanTold",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkCart: a subscription's next payment, a few days before, or why it is held"
+  },
+  {
    "id": "collect_share_due",
    "area": "money",
    "trigger": "CollectShareDue",

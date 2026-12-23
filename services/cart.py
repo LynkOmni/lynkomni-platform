@@ -1,0 +1,277 @@
+"""LynkCart's basket in the cloud (section 7), on the rules of core/cart.py and the links of services/checkout.py.
+
+- The buyer's page shows one summary that adds up exactly; every change is worked out here again, never taken from the page.
+- An order may be paid with gift cards or store credit and another way. The cards are held while the provider decides and are used only
+  once it has confirmed the rest; when it fails they are free again. A card that covers everything needs no provider.
+- A saved way is a reference the licensed provider keeps; LynkOmni keeps that reference, the way and its last four digits, only on the
+  buyer's yes. Paying with it asks for the step-up card where the rule says so (identity/ways_in.py step_up).
+- A price in the buyer's currency comes from a dated rate a source gave; the page's quote is refused once its time is over.
+- A subscription runs under the buyer's own instruction held by the provider: told before each payment, never above what was agreed,
+  stopped in one tap.
+- A seller's own domain counts once its own record is found; the pay step always stays on LynkOmni's address.
+- Figures are counts for each day, way and country, never who; a visit is known only by today's digest."""
+import secrets
+import time
+
+from contract.tools.validate_contract import uuid7
+from core import cart as K, checkout as C, regions
+from core.secrethash import lookup_digest
+
+
+def _now(n): return time.time() if n is None else n
+
+
+class Cart:
+    def __init__(s, platform, signed=None):
+        s.p, s.co = platform, platform.checkout
+        s.signed = signed or (lambda m, country: s._country_ways(country))      # the ways the seller's signed provider offers; the sandbox offers all of the country's
+        s.promos, s.uses, s.shops = {}, {}, {}      # (merchant, code digest) -> rule; digest -> {buyer: times}; merchant -> its settings
+        s.saved, s.plans, s.rates = {}, {}, {}
+        s.counts, s.today, s.tests, s.tries = {}, {}, {}, {}
+        s.co.on_answer.append(s._answered)
+
+    def _country_ways(s, country):
+        pack = regions.country(country) or {}
+        return list(dict.fromkeys(w for k in ("card_networks", "wallets", "providers") for w in pack.get(k) or ()))
+
+    def _has(s, m, feature): return bool(s.p.billing.entitlement(m, "lynkcheckout").get(feature))
+
+    # ---- the seller's side
+    def _emit(s, m, type_, payload, now=None): return s.p.cloud.signal(m, type_, payload, now=now)
+
+    def make(s, m, by, lines, included=False, delivery=0, offers=(), ref=None, days=None, now=None):
+        """A basket link. lines and offers: [{ref, price, qty, tax_bp}]; offers are shown beside the order and never ticked."""
+        rows = [{"ref": str(l["ref"]), "price": l["price"], "qty": l["qty"], "tax_bp": l.get("tax_bp", 0)} for l in lines]
+        total = K.summary(rows, included, None, delivery)["total"]
+        got = s.co.make(m, "basket", by, items=[{"ref": r["ref"], "price": r["price"], "qty": r["qty"]} for r in rows], ref=ref, days=days, side="external", now=now)
+        link = s.co.links[got["link"]]; link["total"] = C.whole(total)
+        link["cart"] = {"lines": rows, "included": bool(included), "delivery": delivery, "offers": {str(o["ref"]): {"ref": str(o["ref"]), "price": o["price"], "qty": o["qty"], "tax_bp": o.get("tax_bp", 0)} for o in offers}, "code": None, "stored": [], "buyer": None}
+        return got
+
+    def set_code(s, m, text, now=None, **rule):
+        """A discount code: {off_bp} or {off}, with least, ends_at, most_uses and each_once. Only its digest is kept."""
+        t = K.code_text(text)
+        if not t: raise ValueError("a code has 4 to 24 plain letters and digits")
+        if (rule.get("off_bp") is None) == (rule.get("off") is None): raise ValueError("a code takes off a share or an amount")
+        if rule.get("off_bp") is not None and not 0 < C.whole(rule["off_bp"]) <= 10000 or rule.get("off") is not None and not C.whole(rule["off"]): raise ValueError("a code takes something off")
+        s.promos[(m, lookup_digest(m + "|" + t))] = {k: rule.get(k) for k in ("off_bp", "off", "least", "ends_at", "most_uses", "each_once")}
+
+    # ---- the buyer's page
+    def _cart(s, code, now):
+        found = s.co.by_code.get(lookup_digest(code)); link = s.co.links.get(found[1]) if found and found[0] == "link" else None
+        if not link or "cart" not in link: raise ValueError("unknown basket")
+        if s.co.state(link["id"], now) != "open": raise ValueError(s.co.state(link["id"], now))
+        if any(p["link"] == link["id"] and p["state"] == "asked" for p in s.co.pays.values()): raise ValueError("already_waiting")
+        return link, link["cart"]
+
+    def _work(s, link, now):
+        """Everything worked out again: the summary, what the cards pay and what another way pays."""
+        c = link["cart"]; promo = s.promos.get(c["code"]) if c["code"] else None
+        if promo and s._why(link, c["code"], c["buyer"], now): c["code"], promo = None, None      # it stopped fitting: taken off, never silently kept
+        m = K.summary(c["lines"], c["included"], promo, c["delivery"]); link["total"] = m["total"]
+        held = [{"id": v, "held": s.p.office_money.balance(link["merchant"], v) - s._waiting(v)} for v in c["stored"]]
+        return m, K.split(m["total"], held)
+
+    def _why(s, link, key, buyer, now):
+        """Why this code cannot be used on this basket now, or None. A payment still waiting for the provider counts as a use."""
+        c = link["cart"]; used = s.uses.get(key, {}); asked = [p["buyer"] for p in s.co.pays.values() if p["state"] == "asked" and p.get("code") == key]
+        return K.code_problem(s.promos.get(key), K.summary(c["lines"], c["included"])["goods"], sum(used.values()) + len(asked), buyer is not None and (used.get(buyer, 0) > 0 or buyer in asked), now)
+
+    def _waiting(s, voucher):
+        """What is held on a card by payments the provider has not answered yet: a card is never used twice at once."""
+        return sum(part["amount"] for p in s.co.pays.values() if p["state"] == "asked" for part in p.get("stored", ()) if part["id"] == voucher)
+
+    def view(s, code, now=None):
+        t = _now(now); link, c = s._cart(code, t); m, sp = s._work(link, t)
+        return {**m, "currency": link["currency"], "parts": sp["parts"], "rest": sp["rest"], "code_on": bool(c["code"]), "offers": [c["offers"][r] for r in K.offers(list(c["offers"]), [l["ref"] for l in c["lines"]], "basket")]}
+
+    def add_offer(s, code, ref, on=True, now=None):
+        """The buyer adds an item offered beside the order, or takes it off again; nothing else can be added here."""
+        t = _now(now); link, c = s._cart(code, t); o = c["offers"].get(ref)
+        if not o: raise ValueError("this item is not offered here")
+        c["lines"] = [l for l in c["lines"] if l["ref"] != ref] + ([o] if on else [])
+        if not c["lines"]: raise ValueError("a basket needs an item")
+        return s.view(code, t)
+
+    def use_code(s, code, text, buyer=None, now=None):
+        """The summary with the code, or {refused}. Ten wrong tries on one basket end the trying."""
+        t = _now(now); link, c = s._cart(code, t)
+        if not text: c["code"] = None; return s.view(code, t)
+        if s.tries.get(link["id"], 0) >= K.CART["codes"]["wrong_tries"]: return {"refused": "too_many_tries"}
+        c["buyer"] = buyer or c["buyer"]; key = (link["merchant"], lookup_digest(link["merchant"] + "|" + (K.code_text(text) or "")))
+        why = s._why(link, key, c["buyer"], t)
+        if why: s.tries[link["id"]] = s.tries.get(link["id"], 0) + (why == "unknown"); return {"refused": why}
+        c["code"] = key; return s.view(code, t)
+
+    def use_cards(s, code, vouchers, now=None):
+        """Gift cards and store credit, in the buyer's order."""
+        t = _now(now); link, c = s._cart(code, t); K.split(0, [{"id": v, "held": 0} for v in vouchers])
+        if any(s.p.office_money.balance(link["merchant"], v) <= 0 for v in vouchers): raise ValueError("nothing is left on this card")
+        c["stored"] = list(vouchers); return s.view(code, t)
+
+    # ---- ways to pay
+    def ways(s, code, buyer=None, now=None):
+        t = _now(now); link, _ = s._cart(code, t); country = s.co._biz(link["merchant"])["country"]
+        used = [p["way"] for p in s.co.pays.values() if buyer and p.get("buyer") == buyer and p["state"] == "confirmed" and p.get("way")]
+        return {"ways": K.ways(s._country_ways(country), s.signed(link["merchant"], country), used), "saved": [{"id": i, "way": x["way"], "last4": x["last4"], "use": K.saved_use(x, max(1, s._work(link, t)[1]["rest"]), t)} for i, x in s.saved.items() if x["buyer"] == buyer] if buyer else []}
+
+    def keep_way(s, buyer, way, provider_ref, last4, yes, now=None):
+        """Keeps the provider's own reference for this way, only on the buyer's yes; never a card number."""
+        if not yes: return None
+        if not buyer or not (last4 is None or (str(last4).isdigit() and len(str(last4)) == 4)) or sum(c.isdigit() for c in str(provider_ref)) >= 12 and str(provider_ref).isdigit(): raise ValueError("only the provider's own reference and four last digits")
+        if sum(1 for x in s.saved.values() if x["buyer"] == buyer) >= K.CART["saved"]["most"]: raise ValueError("full")
+        i = uuid7(); s.saved[i] = {"buyer": buyer, "way": way, "ref": provider_ref, "last4": last4, "most_paid": 0, "last_used": _now(now)}; return i
+
+    def forget_way(s, buyer, i):
+        if s.saved.get(i, {}).get("buyer") != buyer: raise ValueError("unknown way")
+        del s.saved[i]
+
+    # ---- the buyer's own currency
+    def set_rate(s, src, dst, num, den, source, at):
+        """A dated rate from a named source: num/den of dst's minor units for each of src's."""
+        if not str(source).strip(): raise ValueError("a rate names its source")
+        s.rates[(src, dst)] = {"num": C.whole(num), "den": C.whole(den), "source": source, "at": at}
+
+    def in_currency(s, code, currency, now=None):
+        """{amount, until, currency, source} for what is left to pay, or None: without a known rate it is simply not shown."""
+        t = _now(now); link, _ = s._cart(code, t); rest = s._work(link, t)[1]["rest"]; r = s.rates.get((link["currency"], currency)); q = K.quote(rest, r, t) if rest else None
+        if q: link["cart"]["quote"] = {**q, "currency": currency, "of": rest}
+        return {**q, "currency": currency, "source": r["source"]} if q else None
+
+    # ---- paying
+    def pay(s, code, seen_total, way=None, buyer=None, saved=None, stepup_token=None, quoted=None, lang="en", now=None):
+        """Pays what the buyer saw. {paid} when cards cover it all, {payment} when the provider is asked, or {refused}: price_changed,
+        step_up, rate_ended, way."""
+        t = _now(now); link, c = s._cart(code, t); c["buyer"] = buyer or c["buyer"]; m, sp = s._work(link, t)
+        if m["total"] != seen_total: return {"refused": "price_changed", "total": m["total"]}
+        if not sp["rest"]:
+            s._step(link, "asked", "stored_value", t); s._use(link, sp["parts"], c["buyer"], t); s._step(link, "paid", "stored_value", t); return {"paid": True}
+        if saved:
+            x = s.saved.get(saved)
+            if not x or x["buyer"] != buyer: raise ValueError("unknown way")
+            way = x["way"]
+            if K.saved_use(x, sp["rest"], t) == "step_up" and not s.p.account.ways.step_up_valid(stepup_token, "large_payment", now=t, person=buyer): return {"refused": "step_up"}
+        if way not in s.ways(code, buyer, t)["ways"]: return {"refused": "way"}
+        q = c.get("quote") if quoted else None
+        if quoted and not (q and q["currency"] == quoted and q["of"] == sp["rest"] and K.quote_open(q, t)): return {"refused": "rate_ended"}
+        link["held"] = sum(p["amount"] for p in sp["parts"])
+        try: pid = s.co._ask(link, sp["rest"], None, None, None, lang, False, False, t)
+        except Exception: link["held"] = 0; raise
+        s.co.pays[pid].update(way=way, buyer=buyer or c["buyer"], stored=sp["parts"], saved=saved, code=c["code"], charged={"amount": q["amount"], "currency": q["currency"]} if q else None)
+        s._step(link, "asked", way, t); return {"payment": pid, "rest": sp["rest"], **({"charged": s.co.pays[pid]["charged"]} if q else {})}
+
+    def _use(s, link, parts, buyer, t):
+        """The cards are used now, each once; a code counts as used by this buyer."""
+        for x in parts:
+            s.p.c.store.append(link["merchant"], "server", "VoucherRedeemed", {"redemption_id": uuid7(), "voucher_id": x["id"], "amount": x["amount"], "currency": link["currency"], "side": "external"})
+            link["paid"] += x["amount"]
+        k = link["cart"]["code"]
+        if k: s.uses.setdefault(k, {}); s.uses[k][buyer] = s.uses[k].get(buyer, 0) + 1
+        s._emit(link["merchant"], "CartPaid", {"link": link["id"], "total": link["total"], "currency": link["currency"], "by_cards": sum(x["amount"] for x in parts)}, t)
+
+    def _answered(s, p, t):
+        link = s.co.links[p["link"]]
+        if "cart" not in link or "way" not in p: return
+        link["held"] = 0
+        if p["state"] != "confirmed": return
+        s._use(link, p["stored"], p["buyer"], t); s._step(link, "paid", p["way"], t); x = s.saved.get(p["saved"]) if p.get("saved") else None
+        if x: x["most_paid"], x["last_used"] = max(x["most_paid"], p["amount"]), t
+
+    # ---- subscriptions
+    def start_plan(s, m, buyer, amount, every, trial_days, most, ref, now=None, channel="email", lang="en"):
+        """A subscription waits until the provider holds the buyer's own instruction; `amount` is the price today, `most` the highest they agree to."""
+        t = _now(now); why = K.plan_ok(every, trial_days, amount, most); biz = s.co._biz(m)
+        if why: return {"refused": why}
+        if not s._has(m, "recurring"): return {"refused": "plan"}
+        if not regions.enabled(biz["country"], "paylinks"): return {"refused": "coming_soon"}
+        i = uuid7(); s.plans[i] = {"merchant": m, "buyer": buyer, "amount": amount, "currency": biz["currency"], "every": every, "trial": trial_days, "most": most, "ref": ref, "start": int(t // K.DAY), "n": 0, "told": None, "state": "waiting", "paid": [], "channel": channel, "lang": lang}
+        s._emit(m, "CartPlanMoved", {"plan": i, "state": "waiting"}, t); return {"plan": i, "first": K.plan_day(int(t // K.DAY), trial_days, every, 0)}
+
+    def _plan_to(s, i, state, t):
+        x = s.plans[i]
+        if state not in K.CART["plan"]["states"][x["state"]]: raise ValueError("not_now")
+        x["state"] = state; s._emit(x["merchant"], "CartPlanMoved", {"plan": i, "state": state}, t)
+
+    def instruction_answer(s, i, held, now=None):
+        """The provider's answer, once: it holds the buyer's instruction, or not."""
+        if s.plans[i]["state"] == "waiting": s._plan_to(i, "on" if held else "stopped", _now(now))
+
+    def set_plan_price(s, m, i, amount):
+        x = s.plans.get(i)
+        if not x or x["merchant"] != m: raise ValueError("unknown subscription")
+        x["amount"] = C.whole(amount)
+
+    def stop_plan(s, buyer, i, now=None):
+        if s.plans.get(i, {}).get("buyer") != buyer: raise ValueError("unknown subscription")
+        s._plan_to(i, "stopped", _now(now))
+
+    def plans_day(s, m, now=None):
+        """The day's work for one seller: who is told, what is asked of the provider and what is held. A day missed is never paid later."""
+        t = _now(now); today, out = int(t // K.DAY), []
+        for i, x in s.plans.items():
+            if x["merchant"] != m or x["state"] != "on": continue
+            day = K.plan_day(x["start"], x["trial"], x["every"], x["n"])
+            while K.plan_due(day, today, None, 1, 1) == "missed": x["n"], x["told"] = x["n"] + 1, None; day = K.plan_day(x["start"], x["trial"], x["every"], x["n"])
+            what = K.plan_due(day, today, x["told"], x["amount"], x["most"])
+            if what == "tell": x["told"] = min(x["amount"], x["most"]) if x["amount"] <= x["most"] else 0; out.append({"what": "tell", "plan": i, "day": day, "amount": x["amount"], "why": None if x["amount"] <= x["most"] else "over_most"})
+            elif what in ("pay", "hold"):
+                if what == "pay": x["paid"].append({"day": day, "amount": x["amount"], "state": "asked"})
+                out.append({"what": what, "plan": i, "day": day, "amount": x["amount"], "why": None if what == "pay" else "over_most" if x["amount"] > x["most"] else "not_told"}); x["n"], x["told"] = x["n"] + 1, None
+        return out
+
+    def plan_answer(s, i, day, confirmed):
+        for p in s.plans[i]["paid"]:
+            if p["day"] == day and p["state"] == "asked": p["state"] = "confirmed" if confirmed else "failed"
+
+    # ---- the seller's own domain (the pay step stays on LynkOmni's address)
+    def ask_domain(s, m, text):
+        """The record the seller adds at their domain's own settings; nothing changes until it is found."""
+        h = K.domain(text)
+        if not s._has(m, K.CART["domain"]["tier_feature"]): raise PermissionError("a higher plan has your own web address")
+        if not h: raise ValueError("write a domain such as pay.yourshop.example")
+        if any(x.get("domain") == h and x.get("domain_ok") and k != m for k, x in s.shops.items()): raise ValueError("this domain is already used by another business")
+        token = secrets.token_hex(16); s.shops.setdefault(m, {}).update(domain=h, token=token, domain_ok=False)
+        return {"name": f"{K.CART['domain']['record']}.{h}", "value": token}
+
+    def check_domain(s, m, records):
+        """`records` are the texts found at that name now. Losing the record later switches the domain off again."""
+        x = s.shops.get(m) or {}; x["domain_ok"] = bool(x.get("token")) and x["token"] in records; return x["domain_ok"]
+
+    def address(s, m, code):
+        x = s.shops.get(m) or {}
+        return f"https://{x['domain'] if x.get('domain_ok') else 'pay.lynkomni.com'}{C.RULES['link']['path']}#{code}"
+
+    # ---- figures and the fair test
+    def _once(s, day, *what):
+        d = lookup_digest("|".join(map(str, (day, *what))))
+        if (day, d) in s.today: return None
+        for k in [k for k in s.today if k[0] < day]: del s.today[k]
+        s.today[(day, d)] = True; return d
+
+    def _step(s, link, step, way, t):
+        k = (link["merchant"], int(t // K.DAY), way or "", s.co._biz(link["merchant"])["country"]); r = s.counts.setdefault(k, dict.fromkeys(K.CART["figures"]["steps"], 0)); r[step] += 1
+        if link.get("layout") and step == "paid": s.tests[link["merchant"]][link["layout"]]["paid"] += 1
+
+    def opened(s, code, visit, now=None):
+        """The page was opened: counted once a day for each visit. When a test runs, says which layout this visit sees."""
+        t = _now(now); link, _ = s._cart(code, t); day = int(t // K.DAY); d = s._once(day, "open", link["id"], visit)
+        if d: s._step(link, "opened", None, t)
+        if link["merchant"] not in s.tests: return "a"
+        if not link.get("layout"): link["layout"] = K.layout(lookup_digest(f"{link['id']}|{visit}")); s.tests[link["merchant"]][link["layout"]]["n"] += 1
+        return link["layout"]
+
+    def went_on(s, code, visit, now=None):
+        t = _now(now); link, _ = s._cart(code, t)
+        if s._once(int(t // K.DAY), "on", link["id"], visit): s._step(link, "went_on", None, t)
+
+    def start_test(s, m): s.tests[m] = {k: {"n": 0, "paid": 0} for k in K.CART["layout_test"]["layouts"]}
+
+    def test_result(s, m): return {**{k: dict(v) for k, v in s.tests[m].items()}, "result": K.compare(s.tests[m]["a"], s.tests[m]["b"])}
+
+    def figures(s, m, now=None):
+        """The last days: the whole page from opened to paid, and by way to pay how many of those asked were paid. Small groups are hidden."""
+        day, steps = int(_now(now) // K.DAY), K.CART["figures"]["steps"]; rows = [(k, v) for k, v in s.counts.items() if k[0] == m and day - K.CART["figures"]["days"] < k[1] <= day]
+        whole = {x: sum(v[x] for _, v in rows) for x in steps}; by = {}
+        for (_, _, way, _), v in rows:
+            if way: r = by.setdefault(way, {"asked": 0, "paid": 0}); r["asked"] += v["asked"]; r["paid"] += v["paid"]
+        return {"page": K.funnel([{"key": "all", **whole}]), "ways": K.funnel([{"key": w, "opened": r["asked"], "went_on": r["asked"], "asked": r["asked"], "paid": r["paid"]} for w, r in sorted(by.items())])}

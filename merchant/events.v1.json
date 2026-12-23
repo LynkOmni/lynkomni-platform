@@ -713,6 +713,26 @@
    ],
    "note": "The provider said a payment failed, with LynkOmni's plain reason (never the provider's own code)."
   },
+  "CartPaid": {
+   "written_by": "cloud",
+   "payload": ["link", "total", "currency", "by_cards"],
+   "note": "A basket is paid in full: how much of it by gift card or store credit. Never who paid or a card's id."
+  },
+  "CartPlanAsked": {
+   "written_by": "cloud",
+   "payload": ["plan", "day", "amount", "currency"],
+   "note": "A subscription's payment is asked of the provider under the buyer's own capped instruction."
+  },
+  "CartPlanTold": {
+   "written_by": "cloud",
+   "payload": ["plan", "day", "amount", "currency", "why", "channel", "lang"],
+   "note": "The buyer is told of a subscription's next payment, or why it is held. Never a name or a contact."
+  },
+  "CartPlanMoved": {
+   "written_by": "cloud",
+   "payload": ["plan", "state"],
+   "note": "A subscription waits for the buyer's instruction, is on or is stopped."
+  },
   "CheckoutReminderSent": {
    "written_by": "automation",
    "payload": [
