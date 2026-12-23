@@ -2986,6 +2986,111 @@
      "bytes": 1759
     }
    ]
+  },
+  "guide-connect-usb": {
+   "kind": "illustration",
+   "alt": "A receipt printer joined to a computer by a cable with its plug, and a tick on the screen",
+   "purpose": "Picture guide on the website (/hardware/guides): how a device connects",
+   "used_in": [
+    "website-guides"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "illustrations/guide-connect-usb.light.svg",
+     "sha256": "0dc15cdcd1824425475c0cd911f1a1e5fdc212381025145c60a5fc5ed3999945",
+     "bytes": 1679
+    },
+    {
+     "theme": "dark",
+     "file": "illustrations/guide-connect-usb.dark.svg",
+     "sha256": "19b5bfd8aa20c6bcffe46490312ef6e590cfbed1899a9030044095674c9abea7",
+     "bytes": 1679
+    },
+    {
+     "theme": "contrast-light",
+     "file": "illustrations/guide-connect-usb.contrast-light.svg",
+     "sha256": "f5d19b28b513169f44f87764570ecf25d15bda4a43f76919004c3c8761b4bb67",
+     "bytes": 1679
+    },
+    {
+     "theme": "contrast-dark",
+     "file": "illustrations/guide-connect-usb.contrast-dark.svg",
+     "sha256": "19b1211713181fd9fbc0734a2d7a7f1c46146f1c6f97b6a9d923a21ed6f2d592",
+     "bytes": 1679
+    }
+   ]
+  },
+  "guide-connect-bluetooth": {
+   "kind": "illustration",
+   "alt": "A receipt printer and a phone with waves passing between them, and a tick on the phone",
+   "purpose": "Picture guide on the website (/hardware/guides): how a device connects",
+   "used_in": [
+    "website-guides"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "illustrations/guide-connect-bluetooth.light.svg",
+     "sha256": "16cc2f34977d17ae2988312b73944f0143297b63cd629fb16ea9e81c4131ef5b",
+     "bytes": 1631
+    },
+    {
+     "theme": "dark",
+     "file": "illustrations/guide-connect-bluetooth.dark.svg",
+     "sha256": "d03210354f5381f4947eace3dd72e2c6acded83333749e8a86d68c9c36f99040",
+     "bytes": 1631
+    },
+    {
+     "theme": "contrast-light",
+     "file": "illustrations/guide-connect-bluetooth.contrast-light.svg",
+     "sha256": "b6c236d9d94303073cf3cd2134cffae045d34cf63fff3668412bb12831488599",
+     "bytes": 1631
+    },
+    {
+     "theme": "contrast-dark",
+     "file": "illustrations/guide-connect-bluetooth.contrast-dark.svg",
+     "sha256": "4d872acfe7c94c18ab199c9e37e4941109f642aff406f739a34665bd6e46bddd",
+     "bytes": 1631
+    }
+   ]
+  },
+  "guide-connect-network": {
+   "kind": "illustration",
+   "alt": "A network box joined to a receipt printer and a tablet, with a tick on the tablet",
+   "purpose": "Picture guide on the website (/hardware/guides): how a device connects",
+   "used_in": [
+    "website-guides"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "illustrations/guide-connect-network.light.svg",
+     "sha256": "18a8b8b4d621f7c956006db208a369acdc32b6d392a816eb27145b467bd48434",
+     "bytes": 2003
+    },
+    {
+     "theme": "dark",
+     "file": "illustrations/guide-connect-network.dark.svg",
+     "sha256": "ae5448682143d60aeae041f40dabb801fc5081136c0e636641510e4033a4b903",
+     "bytes": 2003
+    },
+    {
+     "theme": "contrast-light",
+     "file": "illustrations/guide-connect-network.contrast-light.svg",
+     "sha256": "5afe60c1a429a626d7f83a3b9660e74f0a8c6e6449478f65c9466e4bba5759ae",
+     "bytes": 2003
+    },
+    {
+     "theme": "contrast-dark",
+     "file": "illustrations/guide-connect-network.contrast-dark.svg",
+     "sha256": "cd65db6685d9bd2bbd6be02a806e731b390041a8a77aaf5625e0b03ae995ea47",
+     "bytes": 2003
+    }
+   ]
   }
  }
 }

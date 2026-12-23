@@ -1,7 +1,7 @@
 /** LynkOmni's free tools on the website (ADDRESS SYSTEM 110.9, LynkReach free_tools): the sums behind the margin and loan
  *  calculators. Everything is worked out on the visitor's device in whole numbers (minor units, basis points), never floats, and
  *  nothing typed is kept or sent. The QR code maker draws with ts/src/qr.ts. */
-export type ToolId = "qr" | "margin" | "loan" | "camera";
+export type ToolId = "qr" | "margin" | "loan" | "camera" | "chat" | "buy";
 /** Digits of any script as 0 to 9: every script's ten digits stand next to each other in Unicode, starting with its zero. */
 export function plainDigits(text: string): string {
   return text.replace(/\p{Nd}/gu, (c) => { const cp = c.codePointAt(0)!; let n = 0; while (n < 60 && /\p{Nd}/u.test(String.fromCodePoint(cp - n - 1))) n++; return String(n % 10); });
@@ -61,4 +61,19 @@ export function cameraTier(cameras: number, tiers: readonly { cents: number; cam
     if (!best || cents <= best.cents) best = { tier: i, cents };
   });
   return best;
+}
+
+/** The Chat Button and Buy Button (SERVICES UPDATE 67.7 and 67.10): a plain link for a business's own website. No script, no cookie, and no
+ *  colour of LynkOmni's: it takes the colours of the page it stands on. */
+export const BUTTON_WORDS_MAX = 40;
+const ftEsc = (s: string): string => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c] as string));
+export function buttonCode(href: string, words: string): string {
+  return `<a href="${ftEsc(href)}" style="display:inline-block;padding:.75em 1.25em;border:2px solid;border-radius:.5em;color:inherit;font-weight:600;text-decoration:none">${ftEsc(words)}</a>`;
+}
+/** The address of an offer as people paste it, cleaned: (shop)/(username)/(list)/(LOLST), with a right check digit; null for anything else. */
+export function offerAddress(shop: string, typed: string, idOk: (p12: string) => boolean): string | null {
+  const s = typed.trim().replace(/^http:/i, "https:"), host = shop.replace(/^[a-z]+:\/\//, ""), at = s.replace(/^[a-z]+:\/\//i, "");
+  if (!at.toLowerCase().startsWith(`${host}/`)) return null;
+  const m = /^([a-z0-9._]{3,30})\/([a-z0-9-]+)\/LOLST-(\d{4})-(\d{4})-(\d{4})$/i.exec(at.slice(host.length + 1).split(/[?#]/)[0]!.replace(/\/$/, ""));
+  return m && idOk(`${m[3]}${m[4]}${m[5]}`) ? `${shop}/${m[1]!.toLowerCase()}/${m[2]!.toLowerCase()}/LOLST-${m[3]}-${m[4]}-${m[5]}` : null;
 }

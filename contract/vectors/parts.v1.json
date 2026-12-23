@@ -2767,7 +2767,9 @@
    "up": "/hardware",
    "siblings": [
     "/hardware/check",
-    "/hardware/works-with"
+    "/hardware/works-with",
+    "/hardware/guides",
+    "/hardware/order"
    ]
   },
   {
@@ -6757,7 +6759,9 @@
    "up": "/hardware",
    "siblings": [
     "/hardware/lease",
-    "/hardware/works-with"
+    "/hardware/works-with",
+    "/hardware/guides",
+    "/hardware/order"
    ]
   },
   {
@@ -6771,7 +6775,41 @@
    "up": "/hardware",
    "siblings": [
     "/hardware/lease",
-    "/hardware/check"
+    "/hardware/check",
+    "/hardware/guides",
+    "/hardware/order"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/hardware/guides",
+   "trail": [
+    "/",
+    "/hardware",
+    "/hardware/guides"
+   ],
+   "up": "/hardware",
+   "siblings": [
+    "/hardware/lease",
+    "/hardware/check",
+    "/hardware/works-with",
+    "/hardware/order"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/hardware/order",
+   "trail": [
+    "/",
+    "/hardware",
+    "/hardware/order"
+   ],
+   "up": "/hardware",
+   "siblings": [
+    "/hardware/lease",
+    "/hardware/check",
+    "/hardware/works-with",
+    "/hardware/guides"
    ]
   },
   {
@@ -7327,6 +7365,42 @@
    ],
    "up": "/tools",
    "siblings": [
+    "/tools/chat-button",
+    "/tools/buy-button",
+    "/tools/loan-calculator",
+    "/tools/margin-calculator",
+    "/tools/qr-code-maker"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/tools/chat-button",
+   "trail": [
+    "/",
+    "/tools",
+    "/tools/chat-button"
+   ],
+   "up": "/tools",
+   "siblings": [
+    "/tools/camera-planner",
+    "/tools/buy-button",
+    "/tools/loan-calculator",
+    "/tools/margin-calculator",
+    "/tools/qr-code-maker"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/tools/buy-button",
+   "trail": [
+    "/",
+    "/tools",
+    "/tools/buy-button"
+   ],
+   "up": "/tools",
+   "siblings": [
+    "/tools/camera-planner",
+    "/tools/chat-button",
     "/tools/loan-calculator",
     "/tools/margin-calculator",
     "/tools/qr-code-maker"
@@ -7343,6 +7417,8 @@
    "up": "/tools",
    "siblings": [
     "/tools/camera-planner",
+    "/tools/chat-button",
+    "/tools/buy-button",
     "/tools/margin-calculator",
     "/tools/qr-code-maker"
    ]
@@ -7358,6 +7434,8 @@
    "up": "/tools",
    "siblings": [
     "/tools/camera-planner",
+    "/tools/chat-button",
+    "/tools/buy-button",
     "/tools/loan-calculator",
     "/tools/qr-code-maker"
    ]
@@ -7373,6 +7451,8 @@
    "up": "/tools",
    "siblings": [
     "/tools/camera-planner",
+    "/tools/chat-button",
+    "/tools/buy-button",
     "/tools/loan-calculator",
     "/tools/margin-calculator"
    ]
@@ -18214,7 +18294,8 @@
    "siblings": [
     "/{username}/queue",
     "/{username}/betting",
-    "/{username}/check"
+    "/{username}/check",
+    "/{username}/chat"
    ]
   },
   {
@@ -18289,7 +18370,8 @@
    "siblings": [
     "/{username}/reviews",
     "/{username}/betting",
-    "/{username}/check"
+    "/{username}/check",
+    "/{username}/chat"
    ]
   },
   {
@@ -18344,7 +18426,8 @@
    "siblings": [
     "/{username}/reviews",
     "/{username}/queue",
-    "/{username}/check"
+    "/{username}/check",
+    "/{username}/chat"
    ]
   },
   {
@@ -18368,7 +18451,23 @@
    "siblings": [
     "/{username}/reviews",
     "/{username}/queue",
-    "/{username}/betting"
+    "/{username}/betting",
+    "/{username}/chat"
+   ]
+  },
+  {
+   "host": "shop.lynkomni.com",
+   "path": "/{username}/chat",
+   "trail": [
+    "/{username}",
+    "/{username}/chat"
+   ],
+   "up": "/{username}",
+   "siblings": [
+    "/{username}/reviews",
+    "/{username}/queue",
+    "/{username}/betting",
+    "/{username}/check"
    ]
   },
   {

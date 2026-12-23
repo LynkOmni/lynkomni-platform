@@ -243,6 +243,7 @@
 @media (prefers-reduced-motion: reduce) { .ws-page *, .ws-page *::before, .ws-page *::after { animation: none !important; transition: none !important; } .ws-reveal > .ws-wrap, .ws-rise .ws-dev { opacity: 1 !important; transform: none !important; } }
 
 /* A narrow screen: the menu folds behind one button, grids stack, a price table becomes one card per product */
+@media (max-width: 1000px) { [data-columns="2"] .ws-bar { flex-wrap: wrap; } [data-columns="2"] .ws-nav { order: 4; flex-basis: 100%; } }   /* a tablet: the menu keeps one row of its own instead of dropping its last word */
 [data-columns="1"] .ws-menubtn { display: inline-flex; }
 [data-columns="1"] .ws-bar { padding-inline: 16px; }
 [data-columns="1"] .ws-nav { display: none; flex-basis: 100%; flex-direction: column; align-items: stretch; }
@@ -478,4 +479,9 @@
 .ws-tlcam > :last-child { grid-column: 1 / -1; }
 .ws-real textarea { inline-size: 100%; box-sizing: border-box; min-block-size: 112px; padding: 10px 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 400 16px/1.5 var(--font-body); resize: vertical; }
 .ws-real .ws-chips { margin-block: 8px 16px; } .ws-vflist { list-style: none; margin: 16px 0 0; padding: 0; } .ws-vfrow { padding-block: 16px; border-block-start: 1px solid var(--border-subtle); } .ws-vfrow bdi { font-weight: 600; overflow-wrap: anywhere; } .ws-vfrow p { margin: 6px 0 0; } .ws-vfrow .ic { display: inline-flex; flex: none; inline-size: 20px; block-size: 20px; }
+.ws-tool:has(.handle-box) .ws-tlfields { align-items: start; } .ws-tool:has(.ws-code) .ws-wkh { margin-block: 28px 8px; } .ws-tool .ws-code + .ws-ctas { margin-block-start: 12px; }
+.ws-code { margin: 8px 0; padding: 12px 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-subtle); color: var(--text-primary); font: 400 14px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; text-align: start; }
+.ws-ownbtn { display: inline-block; padding: .75em 1.25em; border: 2px solid; border-radius: var(--radius-control); color: var(--text-primary); font-weight: 600; overflow-wrap: anywhere; }
+.ws-guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px; } .ws-guide { display: flex; flex-direction: column; gap: 12px; } .ws-guide h2 { margin: 0; font: 700 20px var(--font-heading); } .ws-guidepic svg { display: block; inline-size: 100%; max-inline-size: 320px; block-size: auto; margin-inline: auto; }
+.ws-steps { list-style: decimal; margin: 0; padding-inline-start: 1.5em; color: var(--text-primary); } .ws-steps li { display: list-item; margin-block: 0 10px; } .ws-steps li::marker { font-weight: 700; color: var(--brand-ink); } .ws-askmodel { margin-block-start: 32px; }
 .ws-tool .ws-wkh + .ws-tkhelp { margin-block-start: 0; }

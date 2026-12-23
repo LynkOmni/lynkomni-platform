@@ -216,6 +216,8 @@
   "/comparisons/spreadsheets",
   "/hardware/check",
   "/hardware/works-with",
+  "/hardware/guides",
+  "/hardware/order",
   "/marketplace",
   "/marketplace/delivery",
   "/solutions/large-organisations",
@@ -233,6 +235,8 @@
   "/{product}/features/{feature}",
   "/tools",
   "/tools/camera-planner",
+  "/tools/chat-button",
+  "/tools/buy-button",
   "/tools/loan-calculator",
   "/tools/margin-calculator",
   "/tools/qr-code-maker",
@@ -654,7 +658,8 @@
   "/{username}/certificates/{LODOC}",
   "/{username}/betting",
   "/track/shared",
-  "/{username}/check"
+  "/{username}/check",
+  "/{username}/chat"
  ],
  "username_rule": {
   "format": "instagram",
@@ -914,7 +919,8 @@
     "shop.lynkomni.com/track/{LOTKT}",
     "shop.lynkomni.com/{username}/surveys/{LOSRV}",
     "shop.lynkomni.com/{username}/certificates/{LODOC}",
-    "shop.lynkomni.com/{username}/check"
+    "shop.lynkomni.com/{username}/check",
+    "shop.lynkomni.com/{username}/chat"
    ]
   }
  },

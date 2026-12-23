@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { loan, margin, plainDigits, readHundredths } from "../src/freetools.js";
+import { loan, margin, plainDigits, readHundredths, BUTTON_WORDS_MAX, buttonCode, offerAddress } from "../src/freetools.js";
+import { luhnOk } from "../src/idformat.js";
 
 test("numbers are read the way people write them, in any script", () => {
   for (const [x, v] of [["1,234.50", 123450], ["1.234,50", 123450], ["1 234,5", 123450], ["1,234", 123400], ["1.234", 123400], ["12.5", 1250], ["0", 0], ["١٢٣٤٫٥", 123450], ["१२३", 12300], ["", null], ["abc", null], ["12.", null], ["-5", null]] as [string, number | null][])
@@ -24,4 +25,16 @@ test("the payments always add up to the total and limits are kept", () => {
   for (const [a, r, n] of [[1000000, 1200, 12], [2500000, 975, 60], [99999, 2400, 480]] as [number, number, number][]) { const x = loan(a, r, n)!; assert.equal(x.payment * (n - 1) + x.last, x.total); }
   assert.equal(loan(1000000, 1200, 12)!.payment, 88849);   // the standard table's 8.8849% a month
   assert.equal(loan(100, 100, 481), null); assert.equal(loan(0, 100, 12), null);
+});
+
+test("a button for a business's own website is a plain link, with every character made safe", () => {
+  const code = buttonCode("https://shop.lynkomni.com/amani/chat", 'Buy "now" <b>&');
+  assert.ok(code.includes(">Buy &quot;now&quot; &lt;b&gt;&amp;</a>") && !/<script|onclick|cookie|#[0-9a-f]{6}/i.test(code), code);
+  assert.equal(BUTTON_WORDS_MAX, 40);
+});
+
+test("only the address of an offer in a shop becomes a Buy button", () => {
+  const shop = "https://shop.lynkomni.com", good = `${shop}/amani/products/LOLST-1234-5678-9015`;
+  for (const typed of [good, "shop.lynkomni.com/Amani/products/lolst-1234-5678-9015/", ` ${good}?from=x `]) assert.equal(offerAddress(shop, typed, luhnOk), good, typed);
+  for (const typed of ["", shop, `${shop}/amani`, `${shop}/amani/products/LOLST-1234-5678-9010`, "https://shop.lynkomni.com.evil.example/amani/products/LOLST-1234-5678-9015", "https://evil.example/amani/products/LOLST-1234-5678-9015", "javascript:alert(1)"]) assert.equal(offerAddress(shop, typed, luhnOk), null, typed);
 });

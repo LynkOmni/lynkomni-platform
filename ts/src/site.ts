@@ -20,7 +20,9 @@ import { canRun, type EmulatorRegister } from "./emulators.js";
 import { checkResult, type CheckResult } from "./checks.js";
 import { verifyText } from "./verify.js";
 import type { VoteView } from "./votedemo.js";
-import { LOAN_MAX_MONTHS, LOAN_MAX_RATE_BP, loan, margin, plainDigits, readHundredths, type ToolId, CAM_LIMITS, cameraPlan, cameraTier, type CamField } from "./freetools.js";
+import { LOAN_MAX_MONTHS, LOAN_MAX_RATE_BP, loan, margin, plainDigits, readHundredths, type ToolId, CAM_LIMITS, cameraPlan, cameraTier, type CamField, BUTTON_WORDS_MAX, buttonCode, offerAddress } from "./freetools.js";
+import { USERNAME_RULE } from "./usernames.generated.js";
+import { check, handleFieldHtml, HANDLE_LABEL } from "./usernames.js";
 import type { LiteChoice, LiteState } from "./lite.js";
 import { TPL, TPL_LONG, type TemplateDesk, type TplKind } from "./doctemplates.js";
 import { outputsHtml } from "./outputs.js";
@@ -76,7 +78,9 @@ export interface SiteData { templates?: { id: TplKind; path: string; family: str
   /** What each built emulator needs to run (catalog/emulators.v1.json), for Will It Work?. */
   runs?: EmulatorRegister["emulators"];
   /** Works with LynkOmni: the kinds of hardware the products use (catalog/drivers.v1.json). */
-  hardware?: { id: string; by: string[]; std: string[]; used: string[] }[] }
+  hardware?: { id: string; by: string[]; std: string[]; used: string[] }[];
+  /** The pictures of the connection guides (visuals guide-connect-*), in both themes; the steps beside each say the same in words. */
+  guides?: Record<"usb" | "bluetooth" | "network", { light: string; dark: string }> }
 export type DemoDevice = "phone" | "tablet" | "computer";
 /** canSend is false on the published website until the cloud that takes the report runs: the page then shows the safety desk's address. */
 export interface SiteReal { text: string; asked: string | null; what: string; where: string; state: "" | "bad" | "sent"; canSend: boolean }
@@ -84,7 +88,7 @@ export interface SiteDevice { size: "small" | "phone" | "tablet" | "large"; touc
 /** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
 /** The Country and language sheet (LITE UPDATE 96): the choosers ready as options, light mode, and what the Lite web app can do now. */
 export interface SiteSettings { open: boolean; langs: string; countries: string; choice: LiteChoice; state: LiteState; install: boolean; installed: boolean; ready: boolean; missing: string }
-export interface SiteLook { set?: SiteSettings; tpl?: TemplateDesk; currency?: string; tool?: { v: Record<string, string>; asked: Record<string, string> | null }; countryName?: string; compare?: string[]; vote?: VoteView; t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
+export interface SiteLook { set?: SiteSettings; tpl?: TemplateDesk; currency?: string; tool?: { v: Record<string, string>; asked: Record<string, string> | null; copied?: string }; countryName?: string; compare?: string[]; vote?: VoteView; t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
   demo: { device: DemoDevice; offline: boolean; trying: boolean }; calcTier: number; group: string;
   /** Prices for a year (10 months' price, billing YEARLY_MONTHS) instead of a month: the visitor's Monthly or Yearly choice. */
   yearly?: boolean; yearlyMonths?: number;
@@ -655,11 +659,27 @@ export function worksWithHtml(d: SiteData, L: SiteLook): string {
     const by = k.by.map((c) => HW_BY[c] ?? t(`ws_wo_cn_${c}`)), used = menuOrder(k.used.map((f) => d.products.find((p) => p.family === f)).filter((p): p is SiteProduct => Boolean(p)).map((p) => ({ id: p.family, label: p.name, p })), L.lang);
     return `<li class="ws-panel ws-contact ws-worow" data-label="${esc(label)}"><h2>${esc(label)}</h2><dl><div><dt>${esc(t("ws_wo_standards"))}</dt><dd>${partner ? esc(t("ws_wo_partner")) : std.length ? `<bdi>${esc(std.join(", "))}</bdi>` : esc(t("ws_wo_driver"))}</dd></div><div><dt>${esc(t("ws_wo_connects"))}</dt><dd>${by.map((x) => `<bdi>${esc(x)}</bdi>`).join(", ")}</dd></div>${used.length ? `<div><dt>${esc(t("ws_wo_used"))}</dt><dd>${used.map((u) => link(u.p.page, esc(u.label))).join(", ")}</dd></div>` : ""}</dl></li>`; }).join("");
   return plainHero(L, [["/", t("ws_home")], ["/hardware", t("ws_hw_nav")], ["/hardware/works-with", t("ws_wo_nav")]], t("ws_hw_nav"), t("ws_wo_title"), t("ws_wo_lead"))
-    + reveal(`<p class="ws-soon">${L.icon("ui-info")}<span>${esc(t("ws_wo_models"))}</span></p><ul class="ws-wolist" data-order="alpha" data-find="off" data-menu="web:works-with">${rows}</ul>${moreList(L, "web:works-more", [["/hardware/check", t("ws_wk_nav")], ["/tools/camera-planner", t("ws_tl_camera_nav")], ["/contact", t("ws_ct_nav")]])}`);
+    + reveal(`<p class="ws-soon">${L.icon("ui-info")}<span>${esc(t("ws_wo_models"))}</span></p><ul class="ws-wolist" data-order="alpha" data-find="off" data-menu="web:works-with">${rows}</ul><article class="ws-panel ws-vt ws-askmodel"><h2>${esc(t("ws_wo_ask"))}</h2><p>${esc(t("ws_wo_ask_text"))}</p><p class="ws-ctas"><button type="button" class="ws-ghost" data-act="fk:suggest:driver">${esc(t("ws_wo_ask_go"))}</button></p></article>${moreList(L, "web:works-more", [["/hardware/check", t("ws_wk_nav")], ["/tools/camera-planner", t("ws_tl_camera_nav")], ["/contact", t("ws_ct_nav")]])}`);
 }
 /** LynkVote's public pages (VOTE UPDATE, blueprint 68.14): how a vote is protected, a demo vote with the real security core, checking
  *  a result, the directory of public votes, the oversight board and the transparency report. They promise only what the register
  *  says (honest_words), and say plainly what does not exist yet: no public vote, no board member and no report is ever made up. */
+/** Picture guides (DRIVER UPDATE D9): one guide for each way a device connects, the same last steps for all; and Order Hardware (D31):
+ *  nothing needs buying, LynkOmni's own is supplied only on order, and it opens in a country once a supplier is there. */
+const GUIDES: ["usb" | "bluetooth" | "network", string[]][] = [["usb", ["ws_gd_usb_1", "ws_gd_on"]], ["bluetooth", ["ws_gd_bt_1", "ws_gd_bt_2"]], ["network", ["ws_gd_net_1", "ws_gd_net_2"]]];
+const stepList = (t: T, keys: string[]): string => `<ol class="ws-steps" data-order="fixed" data-why="steps">${keys.map((k) => `<li>${esc(t(k))}</li>`).join("")}</ol>`;
+export function guidesHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, cards = GUIDES.map(([id, steps]) => { const g = d.guides?.[id]; return `<article class="ws-panel ws-guide">${g ? `<div class="ws-guidepic" aria-hidden="true">${g[L.dark ? "dark" : "light"]}</div>` : ""}<h2>${esc(t(`ws_gd_${id}`))}</h2>${stepList(t, [...steps, "ws_gd_find", "ws_gd_test"])}</article>`; }).join("");
+  return plainHero(L, [["/", t("ws_home")], ["/hardware", t("ws_hw_nav")], ["/hardware/guides", t("ws_gd_nav")]], t("ws_hw_nav"), t("ws_gd_title"), t("ws_gd_lead"))
+    + reveal(`<div class="ws-guides">${cards}</div><p class="ws-soon" role="note">${L.icon("ui-info")}<span>${esc(t("ws_gd_stand"))}</span></p>`)
+    + reveal(moreList(L, "web:guides", [["/hardware/works-with", t("ws_wo_nav")], ["/hardware/check", t("ws_wk_nav")], ["/download/driver", nameById("driver") ?? ""]]));
+}
+export function orderHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t;
+  return plainHero(L, [["/", t("ws_home")], ["/hardware", t("ws_hw_nav")], ["/hardware/order", t("ws_or_nav")]], t("ws_or_nav"), t("ws_or_title"), t("ws_or_lead"))
+    + reveal(`<article class="ws-panel ws-vt">${stepList(t, ["ws_or_1", "ws_or_2", "ws_or_3"])}<p class="ws-soon" role="note">${L.icon("ui-info")}<span>${esc(t("ws_coming"))}</span></p><p class="ws-addr" translate="no">${esc(contactOf(d, "/contact"))}</p></article>`)
+    + reveal(moreList(L, "web:order", [["/hardware/check", t("ws_wk_nav")], ["/hardware/works-with", t("ws_wo_nav")], ["/hardware/guides", t("ws_gd_nav")]]));
+}
 const VOTE_PAGES: [string, string][] = [["/voting/security", "sec"], ["/voting/demo", "demo"], ["/voting/verify", "ver"], ["/voting/directory", "dir"], ["/voting/oversight", "ov"], ["/voting/transparency", "tr"]];
 const votePages = (L: SiteLook, but = ""): [string, string][] => VOTE_PAGES.filter(([p]) => p !== but).map(([p, k]) => [p, L.t(`ws_vt_${k}_nav`)]);
 export function votePageHtml(d: SiteData, L: SiteLook, path: string): string {
@@ -755,7 +775,7 @@ export function toolsHtml(d: SiteData, L: SiteLook): string {
     + reveal(`<ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:tools">${cards}</ul>`);
 }
 function toolPageHtml(d: SiteData, L: SiteLook, x: { id: ToolId; path: string; family: string }): string {
-  const t = L.t, st = L.tool ?? { v: {}, asked: null }, a = st.asked, p = d.products.find((y) => y.family === x.family);
+  const t = L.t, st: NonNullable<SiteLook["tool"]> = L.tool ?? { v: {}, asked: null }, a = st.asked, p = d.products.find((y) => y.family === x.family);
   const bad = new Map<string, string>(), money = (h: number): string => { try { return siteFmt(L.locale, { minimumFractionDigits: h % 100 ? 2 : 0, maximumFractionDigits: 2 }).format(h / 100); } catch { return String(h / 100); } };
   const share = (bp: number): string => { try { return siteFmt(L.locale, { style: "percent", maximumFractionDigits: 2 }).format(bp / 10000); } catch { return `${bp / 100}%`; } };
   const field = (id: string, hint: string, number = true): string => `<label class="field" for="wsTool_${id}"><span>${esc(t(`ws_tl_${id}`))}</span><input type="text" id="wsTool_${id}"${number ? ' inputmode="decimal"' : ""} dir="${number ? "ltr" : "auto"}" data-in="site:tool:${id}" value="${esc(st.v[id] ?? "")}" placeholder="${esc(hint)}" autocomplete="off"${bad.has(id) ? ' aria-invalid="true"' : ""}></label>`;
@@ -785,14 +805,24 @@ function toolPageHtml(d: SiteData, L: SiteLook, x: { id: ToolId; path: string; f
       }
     }
     fields = keys.map((k): [string, string] => [k, String(k === "hours" ? 24 : k === "days" ? 30 : 0)]);
+  } else if (x.id === "chat" || x.id === "buy") {
+    const shop = d.track ? new URL(d.track.base).origin : "", words = (a?.["words"] ?? "").trim() || t(x.id === "chat" ? "ws_tl_chat_say" : "ws_tl_buy_say"), h = x.id === "chat" && a ? check(a["handle"] ?? "") : null, offer = x.id === "buy" && a ? offerAddress(shop, a["offer"] ?? "", luhnOk) : null;
+    if (h && !h.ok) bad.set("handle", t("ws_tl_handle_how", { min: num(USERNAME_RULE.min, L.locale), max: num(USERNAME_RULE.max, L.locale) }));
+    if (x.id === "buy" && a && !offer) bad.set("offer", t("ws_tl_offer_how"));
+    if ([...words].length > BUTTON_WORDS_MAX) bad.set("words", t("ws_tl_words_how", { max: num(BUTTON_WORDS_MAX, L.locale) }));
+    if (a && !bad.size) {
+      const href = h ? `${shop}/${h.username}/chat` : offer!, part = (id: string, head: string, text: string, how = ""): string => `<h2 class="ws-wkh">${esc(t(head))}</h2>${how ? `<p>${esc(t(how))}</p>` : ""}<pre class="ws-code" dir="ltr" translate="no" tabindex="0" id="wsCopy_${id}">${esc(text)}</pre><p class="ws-ctas"><button type="button" class="ws-ghost" data-act="site:copy:${id}">${esc(t(st.copied === id ? "copied" : "ws_tl_copy"))}</button></p>`;
+      out = `<div role="status"><h2 class="ws-wkh">${esc(t("ws_tl_preview"))}</h2><p><span class="ws-ownbtn">${esc(words)}</span></p></div>${part("code", "ws_tl_code", buttonCode(href, words), "ws_tl_code_how")}<p>${esc(t("ws_tl_code_safe"))}</p>${part("address", "ws_tl_share", href)}`;
+    }
+    fields = [...(x.id === "buy" ? [["offer", `${shop}/amani/products/${format("LST", "123456789015")}`] as [string, string]] : []), ["words", t(x.id === "chat" ? "ws_tl_chat_say" : "ws_tl_buy_say")]];
   } else {
     if (a) { const s = read("amount", 1e13, 1), r = read("rate", LOAN_MAX_RATE_BP), n = plainDigits(a["months"] ?? "").trim(), mo = /^\d{1,3}$/.test(n) ? Number(n) : 0; if (mo < 1 || mo > LOAN_MAX_MONTHS) bad.set("months", t("ws_tl_months_how", { max: num(LOAN_MAX_MONTHS, L.locale) }));
       const k = s !== null && r !== null && !bad.has("months") ? loan(s, r, mo) : null; if (k) out = lines([["ws_tl_pay", money(k.payment)], ...(k.last !== k.payment ? [["ws_tl_last", money(k.last)] as [string, string]] : []), ["ws_tl_interest", money(k.interest)], ["ws_tl_total", money(k.total)]]); }
     fields = [["amount", "0"], ["rate", "0"], ["months", "0"]];
   }
-  const problems = [...bad].map(([id, how]) => noticeHtml(t, { level: "error", field: `wsTool_${id}`, text: `${t(`ws_tl_${id}`)}: ${t("ws_tl_bad")}`, how })).join("");
+  const problems = [...bad].map(([id, how]) => noticeHtml(t, { level: "error", field: `wsTool_${id}`, text: `${t(id === "handle" ? HANDLE_LABEL.business : `ws_tl_${id}`)}: ${t("ws_tl_bad")}`, how })).join("");
   return plainHero(L, [["/", t("ws_home")], ["/tools", t("ws_tl_nav")], [x.path, t(`ws_tl_${x.id}_nav`)]], t("ws_tl_nav"), t(`ws_tl_${x.id}_nav`), t(`ws_tl_${x.id}_lead`))
-    + reveal(`<article class="ws-panel ws-vt ws-tool"><div class="ws-tlfields">${fields.map(([id, h]) => field(id, h, x.id !== "qr")).join("")}</div>${problems}<p class="ws-ctas"><button type="button" class="ws-primary" data-act="site:tool">${esc(t(x.id === "qr" ? "ws_tl_make" : "ws_tl_calc"))}</button></p>${out}${x.id === "loan" ? `<p class="ws-solopen">${esc(t("ws_tl_note"))}</p>` : ""}${x.id === "camera" ? `<p class="ws-solopen">${esc(t("ws_tl_camera_note"))} ${esc(t("ws_tl_camera_real"))}</p><p class="ws-solopen">${esc(t("ws_tl_law"))}</p>` : ""}<p class="ws-solopen">${esc(t("ws_tl_private"))}</p></article>`)
+    + reveal(`<article class="ws-panel ws-vt ws-tool"><div class="ws-tlfields">${x.id === "chat" ? handleFieldHtml({ id: "wsTool_handle", kind: "business", value: st.v["handle"] ?? "", label: t(HANDLE_LABEL.business), attrs: `data-in="site:tool:handle"${bad.has("handle") ? ' aria-invalid="true"' : ""}` }) : ""}${fields.map(([id, h]) => field(id, h, !["qr", "chat", "buy"].includes(x.id))).join("")}</div>${problems}<p class="ws-ctas"><button type="button" class="ws-primary" data-act="site:tool">${esc(t(x.id === "qr" ? "ws_tl_make" : x.id === "chat" || x.id === "buy" ? "ws_tl_button_make" : "ws_tl_calc"))}</button></p>${out}${x.id === "loan" ? `<p class="ws-solopen">${esc(t("ws_tl_note"))}</p>` : ""}${x.id === "buy" && !(d.open[L.country] ?? []).includes("payments") ? `<p class="ws-soon" role="note">${L.icon("ui-info")}<span>${esc(t("ws_tl_pay_online"))}: ${esc(t("ws_coming"))}</span></p>` : ""}${x.id === "camera" ? `<p class="ws-solopen">${esc(t("ws_tl_camera_note"))} ${esc(t("ws_tl_camera_real"))}</p><p class="ws-solopen">${esc(t("ws_tl_law"))}</p>` : ""}<p class="ws-solopen">${esc(t("ws_tl_private"))}</p></article>`)
     + reveal(moreList(L, `web:tool-${x.id}`, [...(d.tools ?? []).filter((y) => y.id !== x.id).map((y): [string, string] => [y.path, t(`ws_tl_${y.id}_nav`)]), ...(p ? [[p.page, p.name] as [string, string]] : []), ...(x.id === "camera" ? [["/hardware/works-with", t("ws_wo_nav")] as [string, string]] : [])]));
 }
 /** The free templates (110.9): the everyday documents of a business, filled in here and printed or saved (ts/src/doctemplates.ts). */
@@ -865,7 +895,7 @@ const plainHero = (L: SiteLook, trail: [string, string][], label: string, title:
 export function hardwareHtml(_d: SiteData, L: SiteLook): string {
   const t = L.t, driver = nameById("driver") ?? t("ws_dl_nav");
   return plainHero(L, [["/", t("ws_home")], ["/hardware", t("ws_hw_nav")]], t("ws_hw_nav"), t("ws_hw_title"), t("ws_profile_devices"))
-    + reveal(`${pointList(t, "ws_hw", 4)}${moreList(L, "web:hardware", [["/hardware/check", t("ws_wk_nav")], ["/hardware/works-with", t("ws_wo_nav")], ["/download/driver", driver], ["/download", t("ws_dl_nav")]])}`);
+    + reveal(`${pointList(t, "ws_hw", 4)}${moreList(L, "web:hardware", [["/hardware/check", t("ws_wk_nav")], ["/hardware/works-with", t("ws_wo_nav")], ["/hardware/guides", t("ws_gd_nav")], ["/hardware/order", t("ws_or_nav")], ["/download/driver", driver], ["/download", t("ws_dl_nav")]])}`);
 }
 export function driverHtml(_d: SiteData, L: SiteLook): string {
   const t = L.t, label = nameById("driver") ?? t("ws_dl_nav");
@@ -1080,6 +1110,8 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/hardware/check") return deviceCheckHtml(d, L);
   if (path === "/verify") return verifyPageHtml(d, L);
   if (path === "/check/coverage") return checkCoverageHtml(d, L);
+  if (path === "/hardware/guides") return guidesHtml(d, L);
+  if (path === "/hardware/order") return orderHtml(d, L);
   if (path === "/hardware/works-with") return worksWithHtml(d, L);
   if (path === "/tools") return toolsHtml(d, L);
   if (path === "/templates") return templatesHtml(d, L);

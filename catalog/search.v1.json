@@ -1580,6 +1580,34 @@
    "status": "built"
   },
   {
+   "url": "https://lynkomni.com/hardware/guides",
+   "kind": "page",
+   "title_key": "seo_title_www-hardware-guides",
+   "description_key": "seo_desc_www-hardware-guides",
+   "breadcrumb": [
+    "/",
+    "/hardware",
+    "/hardware/guides"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/hardware/order",
+   "kind": "page",
+   "title_key": "seo_title_www-hardware-order",
+   "description_key": "seo_desc_www-hardware-order",
+   "breadcrumb": [
+    "/",
+    "/hardware",
+    "/hardware/order"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
    "url": "https://lynkomni.com/marketplace",
    "kind": "page",
    "title_key": "seo_title_www-marketplace",
@@ -1807,6 +1835,34 @@
     "/",
     "/tools",
     "/tools/camera-planner"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/tools/chat-button",
+   "kind": "page",
+   "title_key": "seo_title_www-tools-chat-button",
+   "description_key": "seo_desc_www-tools-chat-button",
+   "breadcrumb": [
+    "/",
+    "/tools",
+    "/tools/chat-button"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/tools/buy-button",
+   "kind": "page",
+   "title_key": "seo_title_www-tools-buy-button",
+   "description_key": "seo_desc_www-tools-buy-button",
+   "breadcrumb": [
+    "/",
+    "/tools",
+    "/tools/buy-button"
    ],
    "langs": "all",
    "build_section": 5,
@@ -2216,6 +2272,19 @@
    "breadcrumb": [
     "/{username}",
     "/{username}/check"
+   ],
+   "langs": "all",
+   "build_section": 7,
+   "status": "planned"
+  },
+  {
+   "url": "https://shop.lynkomni.com/{username}/chat",
+   "kind": "site",
+   "title_key": "seo_title_shop-username-chat",
+   "description_key": "seo_desc_shop-username-chat",
+   "breadcrumb": [
+    "/{username}",
+    "/{username}/chat"
    ],
    "langs": "all",
    "build_section": 7,

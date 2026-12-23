@@ -9,7 +9,7 @@ import { Country, EventLog, Words, applyRoot, esc, fitToWidth, pageWaiting, pane
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { brandMark } from "../../../ts/src/brand.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
-import { watchNames } from "../../../ts/src/names.js";
+import { nameById, watchNames } from "../../../ts/src/names.js";
 import { clearMySettings, freeSpace, keepValue, keptValue } from "../../../ts/src/storage.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 import { buildFooter, mainFooterHtml, newsArt, FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
@@ -33,10 +33,10 @@ import { IdeasHost, ideasBoardHtml, ideasBoardTyped, ideasLinksHtml, ideasSheetH
 import type { BoardFilters } from "../../../ts/src/ideasview.js";
 
 declare const DATA: Build & { site: SiteData; blogArt: { light: string; dark: string } };
-const PAGES = ["/", "/pricing", "/payments", "/pos", "/accounting", "/cards", "/motion", "/motion/land", "/blog", "/blog/lynkpos-sells-at-the-counter-and-online-in-one-place", "/blog/topics/run-the-office", "/feedback", "/about", "/names", "/solutions", "/solutions/merchants", "/how-it-works", "/faq", "/start", "/download", "/newsroom", "/investors", "/careers", "/contact", "/support", "/safety", "/trust", "/trust/security", "/trust/disclosure", "/enterprise", "/enterprise/integrations", "/partners", "/partners/accountants", "/agents", "/suppliers", "/ads", "/hardware", "/download/driver", "/brand", "/roadmap", "/developers/api", "/developers/docs", "/developers/sdks", "/marketplace", "/marketplace/delivery", "/solutions/schools", "/solutions/public-bodies", "/solutions/large-organisations", "/ads/policy", "/hardware/check", "/verify", "/check", "/check/coverage", "/hardware/works-with", "/voting/demo", "/voting/directory", "/voting/oversight", "/voting/security", "/voting/transparency", "/voting/verify", "/availability", "/pricing/compare", "/pos/pricing", "/pos/features/devices", "/tools", "/tools/camera-planner", "/tools/loan-calculator", "/tools/margin-calculator", "/tools/qr-code-maker", "/industries", "/industries/restaurants", "/glossary", "/glossary/margin", "/templates", "/templates/invoice", "/templates/timesheet", "/gps", "/no-such-page"] as const;
+const PAGES = ["/", "/pricing", "/payments", "/pos", "/accounting", "/cards", "/motion", "/motion/land", "/blog", "/blog/lynkpos-sells-at-the-counter-and-online-in-one-place", "/blog/topics/run-the-office", "/feedback", "/about", "/names", "/solutions", "/solutions/merchants", "/how-it-works", "/faq", "/start", "/download", "/newsroom", "/investors", "/careers", "/contact", "/support", "/safety", "/trust", "/trust/security", "/trust/disclosure", "/enterprise", "/enterprise/integrations", "/partners", "/partners/accountants", "/agents", "/suppliers", "/ads", "/hardware", "/download/driver", "/brand", "/roadmap", "/developers/api", "/developers/docs", "/developers/sdks", "/marketplace", "/marketplace/delivery", "/solutions/schools", "/solutions/public-bodies", "/solutions/large-organisations", "/ads/policy", "/hardware/check", "/hardware/guides", "/hardware/order", "/tools/chat-button", "/tools/buy-button", "/verify", "/check", "/check/coverage", "/hardware/works-with", "/voting/demo", "/voting/directory", "/voting/oversight", "/voting/security", "/voting/transparency", "/voting/verify", "/availability", "/pricing/compare", "/pos/pricing", "/pos/features/devices", "/tools", "/tools/camera-planner", "/tools/loan-calculator", "/tools/margin-calculator", "/tools/qr-code-maker", "/industries", "/industries/restaurants", "/glossary", "/glossary/margin", "/templates", "/templates/invoice", "/templates/timesheet", "/gps", "/no-such-page"] as const;
 const S: PanelState & { path: string; shown: "computer" | "phone"; menu: boolean; notified: string[]; device: DemoDevice; offline: boolean; trying: boolean; calc: number; group: string; need: string[]; ask: { q: string; asked: string }; track: { q: string; asked: string }; dev: SiteDevice; compare: string[]; yearly: boolean; cleared: number | null } =
   { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", path: "/", shown: "computer", menu: false, notified: [], device: "phone", offline: false, trying: false, calc: 2, group: "", need: [], ask: { q: "", asked: "" }, track: { q: "", asked: "" }, dev: deviceHere(window), compare: ["lynkacc", "lynkinv", "lynkcrm"], yearly: false, cleared: null };
-const TOOL: { v: Record<string, string>; asked: Record<string, string> | null } = { v: {}, asked: null };   // the free tools: what is typed and what was last worked out, on this page only
+const TOOL: { v: Record<string, string>; asked: Record<string, string> | null; copied?: string } = { v: {}, asked: null };   // the free tools: what is typed and what was last worked out, on this page only
 const REAL: SiteReal = { text: "", asked: null, what: "", where: "", state: "", canSend: !document.documentElement.dataset["hosted"] };   // Is it real? and Report a fake: what is typed, on this page only
 const TPLS = new TemplateDesk(), tplHere = (): TplKind => (DATA.site.templates ?? []).find((y) => y.path === S.path)?.id ?? "invoice";   // the free templates: what is typed, on this page only
 /** The visitor's own country, language and light mode, remembered on this device (catalog/storage.v1.json site_choices), and the Lite web app. */
@@ -87,7 +87,7 @@ const blogPage = (): BlogPage => Object.assign(BP, { L: look(), art: S.dark ? DA
 const IH = new IdeasHost("visitor", () => ({ service: IH.service, language: S.lang, country: C.pack().code }), HOSTED ? undefined : EN, Date.now());
 const FB: BoardFilters = { service: "", status: "", sort: "most_voted", q: "" };
 const services = (): { id: string; name: string }[] => DATA.site.products.map((p) => ({ id: p.family, name: p.name }));
-const serviceName = (f: string): string => DATA.site.products.find((p) => p.family === f)?.name ?? f;
+const serviceName = (f: string): string => DATA.site.products.find((p) => p.family === f)?.name ?? nameById(f) ?? f;
 function feedbackPageHtml(): string {
   const sheet = IH.mode ? `<section class="ws-sec fk-open"><div class="ws-wrap"><div class="fk-sheetwrap">${ideasSheetHtml(IH, t, icon, serviceName)}</div></div></section>` : "";
   return `<section class="ws-hero fk-hero"><div class="ws-wrap"><div class="ws-herotext"><h1 class="ws-display">${esc(t("fk_board"))}</h1><p class="ws-lead">${esc(t("fk_lead"))}</p><div class="ws-ctas"><button type="button" class="ws-primary" data-act="fk:suggest:${esc(FB.service)}">${esc(t("fk_suggest"))}</button><button type="button" class="ws-ghost" data-act="fk:rate:${esc(FB.service)}">${esc(t("fk_rate"))}</button></div></div></div></section>${sheet}<section class="ws-sec"><div class="ws-wrap">${ideasBoardHtml(IH, FB, t, icon, services(), false)}</div></section>`;
@@ -150,7 +150,7 @@ function draw(): void {
  *  its own in-memory history with the browser bar's Back, Forward and Reload, Alt with the arrows and the mouse's buttons. */
 let TRAIL: BrowserTrail;
 function open(path: string, scroll: number): void {
-  TOOL.v = {}; TOOL.asked = null; Object.assign(REAL, { text: "", asked: null, what: "", where: "", state: "" });
+  TOOL.v = {}; TOOL.asked = null; TOOL.copied = ""; Object.assign(REAL, { text: "", asked: null, what: "", where: "", state: "" });
   S.path = path; S.menu = false; SET.open = false; S.trying = false; S.offline = false; S.device = "phone"; S.cleared = null; draw();
   $("#main")?.focus({ preventScroll: true });
   restoreScroll(scroll);
@@ -204,7 +204,8 @@ function act(a: string): void {
     if (x === "check") REAL.asked = REAL.text.trim(); else if (x === "what") REAL.what = a.split(":")[3] ?? "";
     else REAL.state = REAL.what && REAL.where.trim() ? "sent" : "bad";
   }
-  else if (v === "tool") TOOL.asked = { ...TOOL.v };
+  else if (v === "copy") { TOOL.copied = x; void navigator.clipboard?.writeText(document.getElementById(`wsCopy_${x}`)?.textContent ?? "").catch(() => { TOOL.copied = ""; }); }
+  else if (v === "tool") { TOOL.asked = { ...TOOL.v }; TOOL.copied = ""; }
   else if (v === "vote") {
     const redraw = (): void => { if (!S.path.startsWith("/voting/")) return; const at = $("#screen").scrollTop; draw(); $("#screen").scrollTop = at; };
     if (x === "pick") PRACTICE.pick(Number(a.split(":")[3])); else if (x === "again") PRACTICE.again(); else if (x === "relock") PRACTICE.relock();

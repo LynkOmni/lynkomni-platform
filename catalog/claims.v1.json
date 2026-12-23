@@ -552,6 +552,19 @@
      "marker": "test_the_reporter_and_the_words_stay_private"
     }
    ]
+  },
+  "button_words": {
+   "what": "The longest text a Chat or Buy button takes",
+   "where": [
+    {
+     "file": "ts/src/freetools.ts",
+     "marker": "export const BUTTON_WORDS_MAX = 40"
+    },
+    {
+     "file": "ts/test/freetools.test.ts",
+     "marker": "a button for a business's own website is a plain link"
+    }
+   ]
   }
  },
  "claims": {
@@ -834,6 +847,9 @@
    ],
    "ws_vf_rep_done": [
     "reporter_private"
+   ],
+   "ws_tl_words_how": [
+    "button_words"
    ]
   },
   "web/plans": {
