@@ -21,9 +21,23 @@ export interface HlpAnswer { id: string; title: string; sentences: string[] }
 
 const hlpDayOk = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
 const hlpAddDays = (d: string, n: number): string => new Date(Date.parse(`${d}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
-const hlpClean = (s: string): string => Array.from(s ?? "").map((c) => (/[\p{L}\p{N}]/u.test(c) ? c.toLowerCase() : " ")).join("");
+// marks (\p{M}) belong to their word: vowel signs in Tamil, Bengali, Devanagari and Thai never cut a word in two
+const hlpClean = (s: string): string => Array.from(s ?? "").map((c) => (/[\p{L}\p{M}\p{N}]/u.test(c) ? c.toLowerCase() : " ")).join("");
 /** The words of a text that carry meaning (min_word letters or more), in any script. */
-export const hlpWords = (s: string): string[] => hlpClean(s).split(/\s+/).filter((w) => Array.from(w).length >= HELP_RULES.search.min_word);
+const HLP_UNSPACED = /[\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+interface HlpSegmenter { segment(s: string): Iterable<{ segment: string; isWordLike?: boolean }> }
+const hlpFinder: HlpSegmenter | null = (() => { const S = (Intl as unknown as { Segmenter?: new (l?: string, o?: { granularity: string }) => HlpSegmenter }).Segmenter; return S ? new S(undefined, { granularity: "word" }) : null; })();
+export const hlpWords = (s: string): string[] => {
+  const out: string[] = [], S = HELP_RULES.search;
+  for (const run of hlpClean(s).split(/\s+/)) {
+    if (run === "") continue;
+    if (!HLP_UNSPACED.test(run)) { if (Array.from(run).length >= S.min_word) out.push(run); continue; }
+    // writing without spaces: the device's own word finder; without one, the whole run is one word, as before
+    const parts = hlpFinder ? Array.from(hlpFinder.segment(run)).filter((g) => g.isWordLike !== false).map((g) => g.segment) : [run];
+    for (const w of parts) if (Array.from(w).length >= S.min_word_unspaced) out.push(w);
+  }
+  return out;
+};
 /** How close two words are: the same (3), one begins the other (2), the same first four letters (1). */
 export function hlpClose(a: string, b: string): number {
   if (a === b) return 3;

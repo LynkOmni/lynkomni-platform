@@ -20,6 +20,15 @@ function ready(): LiveHelp {
 
 test("words, close words and scores", () => {
   assert.deepEqual(hlpWords("Can I sell if Wi-Fi is OFF?"), ["can", "sell", "off"]);      // "i", "if", "wi", "fi", "is" are under 3 letters
+  // vowel signs stay inside their word (Tamil, Bengali, Devanagari, Thai), so these languages can be searched
+  assert.deepEqual(hlpWords("இணையமின்றி விற்பனை"), ["இணையமின்றி", "விற்பனை"]);
+  assert.deepEqual(hlpWords("ইন্টারনেট ছাড়া বিক্রি"), ["ইন্টারনেট", "ছাড়া", "বিক্রি"]);
+  assert.equal(hlpClose("விற்பனை", "விற்பனைகள்"), 2);
+  // writing without spaces is split into its words, which count from 2 letters
+  assert.ok(hlpWords("ขายโดยไม่มีอินเทอร์เน็ต").includes("อินเทอร์เน็ต"));
+  assert.ok(hlpScore(hlpWords("ขายโดยไม่มีอินเทอร์เน็ต"), "ฉันขายต่อได้ไหมถ้าไม่มีอินเทอร์เน็ต") >= 3);
+  assert.ok(hlpScore(hlpWords("没有网络时销售"), "没有网络时还能继续销售吗？") >= 3);
+  assert.ok(hlpScore(hlpWords("インターネットなしで販売"), "インターネットがなくても販売を続けられますか？") >= 3);
   assert.equal(hlpClose("refund", "refund"), 3);
   assert.equal(hlpClose("refund", "refunding"), 2);
   assert.equal(hlpClose("selling", "sells"), 1);                                          // same first four letters
