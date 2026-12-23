@@ -47,7 +47,7 @@
 .ws-textlink { color: var(--brand-ink); font-weight: 600; }
 
 /* Sections */
-.ws-sec { position: relative; padding-block: clamp(48px, 9cqi, 112px); overflow: hidden; }
+.ws-sec { position: relative; padding-block: clamp(36px, 5.5cqi, 72px); overflow: hidden; }
 .ws-sechead { display: flex; flex-direction: column; gap: 10px; max-inline-size: 780px; margin-block-end: 32px; }
 .ws-sechead.ws-row { flex-direction: row; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; max-inline-size: none; }
 .ws-sec h2, .ws-sechead h2 { margin: 0; font: 800 clamp(26px, 4cqi, 44px)/1.12 var(--font-heading); overflow-wrap: anywhere; }
