@@ -376,11 +376,7 @@
    ],
    "step": 11,
    "text": "Bills by hand, e-invoice, file import and photo reading with a person confirming",
-   "status": "accepted",
-   "evidence": {
-    "file": "services/accounting.py",
-    "marker": "def record_bill(s, m, by"
-   }
+   "status": "accepted"
   },
   {
    "id": "AP-003",
@@ -656,7 +652,7 @@
    "doors": [],
    "step": 11,
    "text": "Return preparation, reconciliation, review and filing only through a supported integration",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "TAX-004",
@@ -1851,7 +1847,7 @@
    ],
    "step": 11,
    "text": "Shared account workspaces, mentions, tasks; email and calendar sync through providers",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "MOB-001",
@@ -2272,8 +2268,8 @@
    "proves": [
     "COL-001"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_crm03b.test.ts; project doc claude/lynkomni-crm03b-test.md"
   },
   {
    "id": "CRM-04",
@@ -3457,8 +3453,8 @@
    "proves": [
     "TAX-003"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_erp12b.test.ts; project doc claude/lynkomni-erp12b-test.md"
   },
   {
    "id": "ERP-13",

@@ -3436,6 +3436,27 @@
    "note": "LynkStat: a scheduled day came and last month's pack is not issued, so nothing was sent; told once to the person who set the schedule"
   },
   {
+   "id": "deal_mention",
+   "area": "customers",
+   "trigger": "DealMentioned",
+   "audience": "staff",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "open_deal"
+   ],
+   "build_section": 4,
+   "note": "LynkCRM: someone on the deal's team mentioned you in a note; the message names the deal and never repeats the note's words."
+  },
+  {
    "id": "item_back",
    "area": "orders",
    "trigger": "MarketItemBack",

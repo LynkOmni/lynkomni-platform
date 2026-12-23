@@ -83,6 +83,23 @@ class Rules(unittest.TestCase):
         for p in (C.RULES["link"]["path"], C.RULES["fix"]["path"], C.RULES["digital"]["download_path"]): self.assertIn(p, pay)
 
 
+class OnTheDevice(unittest.TestCase):
+    def test_the_typescript_port_and_its_shared_cases_are_current(self):
+        import subprocess, sys
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "checkout_vectors.py"), "--check"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_every_word_the_pages_use_is_in_the_word_pack(self):
+        import re
+        with open(os.path.join(ROOT, "web", "checkout", "strings.en.json"), encoding="utf-8") as f: words = json.load(f)
+        with open(os.path.join(ROOT, "ts", "src", "checkoutview.ts"), encoding="utf-8") as f: src = f.read()
+        used = set(re.findall(r'"(ck_[a-z_]+)"', src))
+        used |= {f"ck_k_{k}" for k in C.RULES["kinds"]} | {f"ck_st_{s}" for s in ("paid", "ended", "stopped")}
+        used |= {f"ck_r_{r}" for r in C.RULES["fix"]["reasons"]} | {f"ck_a_{v['advice']}" for v in C.RULES["fix"]["reasons"].values()}
+        self.assertEqual(sorted(used - set(words)), [])
+        self.assertEqual(sorted(k for k in words if k not in used and k not in ("ck_open_files", "ck_soon_done")), [])   # those two are the pay page's own (after paying, Coming soon)
+
+
 class InTheCloud(unittest.TestCase):
     def setUp(self):
         os.environ["LYNK_MODE"] = "sandbox"                    # the licensed partner's sandbox: electronic payment is on

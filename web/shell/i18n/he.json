@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "ba2d7d992926bebda38daf7faffc008c87ff0aa67f297c3f035166b11d08cc45",
  "texts": {
   "account_menu": "חשבון",
   "action_add": "הוסיפו את הראשון",
@@ -1466,6 +1466,7 @@
   "ppl_qu_j_left_from": "{n} אנשים עזבו בזמן ההמתנה ב־{section}",
   "ppl_qu_j_hidden": "{n} כרטיסים בקבוצות קטנות יותר ולא מוצגים בנפרד.",
   "ppl_qa_star_hint": "לחצו * כדי לומר שאלה לדוגמה.",
-  "emk_em_motion_driver_phone": "אפליקציית הנהג"
+  "emk_em_motion_driver_phone": "אפליקציית הנהג",
+  "emk_em_motion_dispatch_desk": "עמדת שיבוץ"
  }
 }
