@@ -2598,6 +2598,18 @@
    "compared": "2026-12-22"
   },
   {
+   "id": "lynkcheck",
+   "name": "LynkCheck",
+   "kind": "product",
+   "home_section": "7",
+   "leader": null,
+   "sources": [],
+   "gaps": [],
+   "tasks_target": 20,
+   "johnny_tasks": [],
+   "status": "to_find"
+  },
+  {
    "id": "lynkhr",
    "name": "LynkHR",
    "kind": "product",
@@ -3234,7 +3246,7 @@
   },
   {
    "id": "lynkcheckout",
-   "name": "LynkCheckout",
+   "name": "LynkCart",
    "kind": "engine",
    "home_section": "7",
    "leader": "Stripe Checkout (its maker states more than 125 payment methods, 34 languages and more than 135 currencies)",

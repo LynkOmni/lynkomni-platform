@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
+ "source_sha256": "2f7d135a0f8c90d02b61ded00bf026cb4dab74bd0a043486f9bfb77db11523ac",
  "texts": {
   "nma_academy": "创建和学习课程，含课时和证书。",
   "nma_acc": "把账本、开支和报表整理得井井有条。",
@@ -17,6 +17,7 @@
   "nma_booking": "在一个地方预订出行、票务和预约。",
   "nma_cctv": "在一个地方查看、录制和搜索每个场所的每台摄像头。",
   "nma_chat": "在一个收件箱里和顾客及团队聊天。",
+  "nma_check": "在一处核验个人、企业、文件、票券和商品。",
   "nma_checkout": "发送付款链接或出示 QR 码，让顾客付款给你。",
   "nma_crest": "来自持牌贷款方的信用额度。",
   "nma_crm": "跟进你的客户、商机和后续事项。",

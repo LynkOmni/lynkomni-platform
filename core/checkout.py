@@ -1,4 +1,4 @@
-"""LynkCheckout's rules (SERVICES UPDATE, blueprint 67.10) and LynkRecover's Fix my payment (67.9), read from
+"""LynkCart's rules (SERVICES UPDATE, blueprint 67.10) and LynkRecover's Fix my payment (67.9), read from
 catalog/checkout.v1.json. Pure functions: whole minor units only, nothing here asks a provider. services/checkout.py runs them."""
 import json
 import os

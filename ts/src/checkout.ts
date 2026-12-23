@@ -1,4 +1,4 @@
-/** LynkCheckout's rules (SERVICES UPDATE, blueprint 67.10) and LynkRecover's Fix my payment (67.9) on a device: the TypeScript
+/** LynkCart's rules (SERVICES UPDATE, blueprint 67.10) and LynkRecover's Fix my payment (67.9) on a device: the TypeScript
  *  port of core/checkout.py, on catalog/checkout.v1.json (checkout.generated.ts). contract/vectors/checkout.v1.json proves both
  *  agree. Money is whole minor units; nothing here asks a provider, and a payment counts only on the provider's answer, which
  *  the cloud alone writes. */
