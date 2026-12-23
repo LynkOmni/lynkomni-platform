@@ -66,5 +66,30 @@
   "share_fee": "delivery_share_bps",
   "share_on": ["matched"]
  },
- "alerts": {"kinds": ["price_drop", "back_in_stock"], "most": 50, "days": 180}
+ "alerts": {"kinds": ["price_drop", "back_in_stock"], "most": 50, "days": 180},
+ "orders": {
+  "rule": "An order keeps the price the buyer saw: when a price, a fee or the stock changed, the buyer is asked again and nothing is charged. Only the provider's answer makes an order paid and only the provider's answer makes a refund returned. An order that is paid and not handed over is always owed back in full, delivery included. A delivery is received only on the buyer's own hand-over code. The tracking code is only LynkOmni's.",
+  "steps": {
+   "waiting_payment": {"state": "sent", "to": ["placed", "payment_failed", "cancelled", "lapsed"]},
+   "placed": {"state": "sent", "to": ["accepted", "refused", "cancelled", "lapsed"]},
+   "accepted": {"state": "accepted", "to": ["ready", "failed"]},
+   "ready": {"state": "accepted", "to": ["on_the_way", "received", "failed"]},
+   "on_the_way": {"state": "accepted", "to": ["received", "failed"]},
+   "received": {"state": "confirmed", "to": []},
+   "payment_failed": {"state": "failed", "to": []},
+   "refused": {"state": "failed", "to": []},
+   "cancelled": {"state": "failed", "to": []},
+   "lapsed": {"state": "failed", "to": []},
+   "failed": {"state": "failed", "to": []}
+  },
+  "by": {"buyer": ["cancelled"], "shop": ["accepted", "refused", "ready", "on_the_way", "failed"], "cloud": ["placed", "payment_failed", "lapsed", "received"]},
+  "buyer_may_cancel": ["waiting_payment", "placed"],
+  "answer_minutes": 60,
+  "most_lines": 100,
+  "refuse_reasons": ["out_of_stock", "closed", "too_far", "other"],
+  "fail_reasons": ["not_found", "damaged", "shop_could_not", "buyer_away", "other"],
+  "code": {"digits": 6, "most_tries": 5},
+  "refund": ["none", "due", "asked", "returned"]
+ },
+ "lists": {"most": 20, "most_items": 200, "longest_name": 60}
 }

@@ -249,3 +249,31 @@ def buy_again(line, listing):
         return {"state": "other_currency", "price": listing["price"]}
     d = listing["price"] - line["price"]
     return {"state": "same" if d == 0 else "lower" if d < 0 else "higher", "price": listing["price"]}
+
+
+# ---- orders --------------------------------------------------------------------------------------------------------------------
+ORDERS = MARKET["orders"]
+ANSWER_S = ORDERS["answer_minutes"] * 60
+
+
+def may_move(step, to, who):
+    """None when this side may move an order from `step` to `to` now, otherwise why not: ended, not_yours or not_now."""
+    s = ORDERS["steps"][step]
+    if not s["to"]:
+        return "ended"
+    if to not in ORDERS["by"].get(who, []):
+        return "not_yours"
+    if to not in s["to"] or (who == "buyer" and step not in ORDERS["buyer_may_cancel"]):
+        return "not_now"
+    return None
+
+
+def owed_back(paid, step):
+    """What a buyer is owed: all that was paid, delivery included, as soon as the order ends without being received; else 0."""
+    ended = not ORDERS["steps"][step]["to"] and step != "received"
+    return paid if ended else 0
+
+
+def shown_state(step):
+    """The one of the five states a person sees for this step."""
+    return ORDERS["steps"][step]["state"]

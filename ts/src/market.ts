@@ -159,3 +159,18 @@ export function mkBuyAgain(line: { price: number; currency: string }, x: MkListi
   if (x.currency !== line.currency) return { state: "other_currency", price: x.price };
   return { state: x.price === line.price ? "same" : x.price < line.price ? "lower" : "higher", price: x.price };
 }
+
+// ---- orders: the same rules as core/market.py; the cloud alone moves an order, a screen only asks
+export type MkStep = keyof typeof MARKET.orders.steps;
+const STEPS = MARKET.orders.steps as Record<string, { state: string; to: readonly string[] }>;
+/** null when this side may move the order now, otherwise why not. */
+export function mkMayMove(step: MkStep, to: MkStep, who: "buyer" | "shop" | "cloud"): null | "ended" | "not_yours" | "not_now" {
+  const s = STEPS[step]!;
+  if (!s.to.length) return "ended";
+  if (!(MARKET.orders.by[who] as readonly string[]).includes(to)) return "not_yours";
+  return !s.to.includes(to) || (who === "buyer" && !(MARKET.orders.buyer_may_cancel as readonly string[]).includes(step)) ? "not_now" : null;
+}
+/** All that was paid, delivery included, as soon as the order ends without being received; otherwise 0. */
+export const mkOwedBack = (paid: number, step: MkStep): number => (!STEPS[step]!.to.length && step !== "received" ? paid : 0);
+/** The one of the five states a person sees for this step. */
+export const mkShownState = (step: MkStep): string => STEPS[step]!.state;

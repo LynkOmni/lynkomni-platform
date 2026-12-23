@@ -759,6 +759,77 @@
     "by_automation"
    ],
    "note": "A donor's receipt was sent: donor_receipt only where the country's rule is confirmed, otherwise payment_receipt; never a tax receipt."
+  },
+  "MarketPaymentAsked": {
+   "written_by": "cloud",
+   "payload": [
+    "order_id",
+    "payment_id",
+    "amount",
+    "currency"
+   ],
+   "note": "A LynkMarket buyer's payment was sent to the provider; nothing is paid until its answer."
+  },
+  "MarketOrderPlaced": {
+   "written_by": "cloud",
+   "payload": [
+    "order_id",
+    "way",
+    "pay",
+    "total",
+    "currency",
+    "lines"
+   ],
+   "note": "An order reached the shop: paid (the provider confirmed) or to be paid in cash. Never the buyer, a contact or an address."
+  },
+  "MarketOrderMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "order_id",
+    "to",
+    "reason"
+   ],
+   "note": "An order took its next step or ended, with the shop's reason where it gave one."
+  },
+  "MarketOrderReceived": {
+   "written_by": "cloud",
+   "payload": [
+    "order_id",
+    "currency",
+    "cash",
+    "cash_owed_to_shop",
+    "delivery_share"
+   ],
+   "note": "The order was handed over on the buyer's own code. Cash taken by a matched rider is owed to the shop; the delivery share is part of the delivery fee."
+  },
+  "MarketRefundDue": {
+   "written_by": "cloud",
+   "payload": [
+    "order_id",
+    "amount",
+    "currency",
+    "reason"
+   ],
+   "note": "A paid order ended without being handed over: all of it is owed back."
+  },
+  "MarketRefundAsked": {
+   "written_by": "cloud",
+   "payload": [
+    "order_id",
+    "payment_id",
+    "amount",
+    "currency"
+   ],
+   "note": "The provider was asked to return what is owed."
+  },
+  "MarketRefundAnswered": {
+   "written_by": "cloud",
+   "payload": [
+    "order_id",
+    "payment_id",
+    "returned"
+   ],
+   "note": "The provider's answer on a refund; one that failed is still owed."
   }
  }
 }

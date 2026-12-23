@@ -1,0 +1,145 @@
+"""LynkMarket's orders in the cloud (section 7, blueprint 104, 104.7, 104.8): every figure is worked by hand beside it."""
+import json, os, unittest, uuid
+
+from core import market as M
+
+T0 = 1_800_000_000
+OFFER = [{"id": "rider", "verified": True, "fee": 12000, "minutes": 40, "stars": 45}, {"id": "new", "verified": False, "fee": 1}]
+
+
+class Steps(unittest.TestCase):
+    def test_every_step_is_reachable_and_every_move_has_someone_who_makes_it(self):
+        S, by = M.ORDERS["steps"], M.ORDERS["by"]
+        for k, v in S.items():
+            for to in v["to"]: self.assertTrue(any(to in x for x in by.values()), to)
+        seen, todo = set(), ["waiting_payment"]
+        while todo:
+            x = todo.pop()
+            if x not in seen: seen.add(x); todo += S[x]["to"]
+        self.assertEqual(seen, set(S)); self.assertLessEqual({v["state"] for v in S.values()}, {"queued", "sent", "accepted", "confirmed", "failed"})
+
+    def test_what_is_owed_back(self):
+        self.assertEqual([M.owed_back(500, x) for x in ("placed", "received", "refused", "failed", "lapsed", "cancelled")], [0, 0, 500, 500, 500, 500])
+
+
+class Orders(unittest.TestCase):
+    def setUp(self):
+        os.environ["LYNK_MODE"] = "sandbox"; self.addCleanup(lambda: os.environ.pop("LYNK_MODE", None))
+        from services.platform import Platform
+        self.p = Platform(); self.k = self.p.market; self.m, self.other = str(uuid.uuid4()), str(uuid.uuid4())
+        self.p.business.create(self.m, "Shop", "shop", "XX", "USD", now=T0); self.p.business.create(self.other, "Other", "shop", "XX", "USD", now=T0)
+        self.k.set_shop(self.m, own={"rule": "fixed", "fee": 1500, "by": "own_rider"}, show_offers=True, pays_up_to=5000)
+        self.rice = self.k.put(self.m, "Rice", "pantry", 30000, on_hand_milli=5000, now=T0); self.oil = self.k.put(self.m, "Oil", "pantry", 50000, now=T0)
+        self.n = 0
+
+    def of(self, t): return [e["payload"] for e in self.p.c.store.of(self.m, t)]
+    def buy(self, total, pay="online", way="pickup", items=None, key=None, t=T0, buyer="b1", **k):
+        self.n += 1
+        return self.k.order(buyer, self.m, items or [{"listing": self.rice, "qty_milli": 2000}], way, pay, total, key or f"k{self.n}", now=t, **k)
+
+    def test_paid_only_on_the_providers_word_and_the_tracking_code_comes_after(self):
+        v = self.buy(60000)                                                                      # 2 x 300.00
+        self.assertEqual((v["step"], v["shown"], v["paid"], v["code"]), ("waiting_payment", "sent", 0, None)); self.assertEqual(self.k.shop_orders(self.m), [])
+        self.k.provider_answer(v["payment"], True, now=T0 + 9); self.k.provider_answer(v["payment"], False, now=T0 + 10)      # a repeat changes nothing
+        v = self.k.view("b1", v["order"]); self.assertEqual((v["step"], v["paid"]), ("placed", 60000)); self.assertRegex(v["code"], r"^LOORD-")
+        self.assertEqual(self.k.listings[self.rice]["on_hand_milli"], 3000); self.assertEqual(len(self.of("MarketOrderPlaced")), 1)
+
+    def test_a_double_tap_is_one_order(self):
+        a, b = self.buy(60000, key="tap"), self.buy(60000, key="tap"); self.assertEqual(a["order"], b["order"]); self.assertEqual(len(self.k.orders), 1)
+        self.assertNotEqual(self.buy(60000, key="tap", buyer="b2")["order"], a["order"])            # another buyer's tap is their own
+
+    def test_a_changed_price_is_asked_again_and_never_charged(self):
+        self.k.put(self.m, "Rice", "pantry", 31000, on_hand_milli=5000, listing=self.rice)
+        self.assertEqual(self.buy(60000), {"refused": "price_changed", "total": 62000, "currency": "USD"}); self.assertEqual(self.k.pays, {})
+
+    def test_two_buyers_never_pay_for_the_last_items(self):
+        self.buy(120000, items=[{"listing": self.rice, "qty_milli": 4000}])                       # 5 on the shelf, 4 held
+        r = self.buy(60000, buyer="b2"); self.assertEqual((r["refused"], r["left_milli"]), ("out_of_stock", 1000))
+        self.k.tick(T0 + 901); self.assertEqual(self.buy(60000, buyer="b2", t=T0 + 902)["step"], "waiting_payment")   # the 15 minutes ran out
+
+    def test_money_that_comes_too_late_is_owed_back(self):
+        v = self.buy(150000, items=[{"listing": self.rice, "qty_milli": 5000}])
+        w = self.buy(60000, buyer="b2", t=T0 + 1000); self.k.provider_answer(w["payment"], True, now=T0 + 1001)   # 5 - 2 = 3 left, the first needs 5
+        self.k.provider_answer(v["payment"], True, now=T0 + 1100); v = self.k.view("b1", v["order"])
+        self.assertEqual((v["step"], v["why"], v["refund"], v["owed_back"]), ("lapsed", "out_of_stock", "due", 150000)); self.assertEqual(self.k.listings[self.rice]["on_hand_milli"], 3000)
+        x = self.buy(60000, buyer="b3", t=T0 + 1200); self.k.cancel("b3", x["order"], T0 + 1201); self.k.provider_answer(x["payment"], True, now=T0 + 1202)
+        self.assertEqual(self.k.view("b3", x["order"])["owed_back"], 60000)                         # cancelled while the provider decided
+
+    def test_a_refusal_is_owed_back_in_full_and_returned_only_by_the_provider(self):
+        v = self.buy(67000, way="delivery", offers=OFFER, choice="rider")                         # 600.00 + (120.00 - 50.00 the shop pays) = 670.00
+        self.k.provider_answer(v["payment"], True, now=T0 + 5)
+        with self.assertRaises(ValueError): self.k.shop_moves(self.m, v["order"], "refused")       # a reason is needed
+        self.k.shop_moves(self.m, v["order"], "refused", "out_of_stock", T0 + 60)
+        self.assertEqual(self.of("MarketRefundDue"), [{"order_id": v["order"], "amount": 67000, "currency": "USD", "reason": "refused"}])   # delivery included
+        self.assertEqual(self.k.listings[self.rice]["on_hand_milli"], 5000)
+        r = self.k.refund(self.m, v["order"]); self.assertEqual(self.k.view("b1", v["order"])["refund"], "asked")
+        with self.assertRaises(ValueError): self.k.refund(self.m, v["order"])                       # never asked twice
+        self.k.provider_answer(r, False); self.assertEqual(self.k.view("b1", v["order"])["owed_back"], 67000)      # failed: still owed
+        self.k.provider_answer(self.k.refund(self.m, v["order"]), True); self.assertEqual((self.k.view("b1", v["order"])["refund"], self.k.view("b1", v["order"])["owed_back"]), ("returned", 0))
+
+    def test_an_order_the_shop_never_answers_ends_by_itself(self):
+        v = self.buy(60000); self.k.provider_answer(v["payment"], True, now=T0)
+        self.assertEqual(self.k.tick(T0 + 3599), []); self.assertEqual(self.k.tick(T0 + 3600), [v["order"]]); self.assertEqual(self.k.tick(T0 + 3700), [])
+        self.assertEqual(self.k.view("b1", v["order"])["owed_back"], 60000)
+
+    def test_received_only_on_the_buyers_code_and_the_share_only_then(self):
+        v = self.buy(67000, pay="cash", way="delivery", offers=OFFER, choice="rider"); o = v["order"]; self.assertEqual(v["step"], "placed")
+        with self.assertRaises(ValueError): self.k.hand_code("b1", o)                              # nothing to hand over yet
+        for to in ("accepted", "ready"): self.k.shop_moves(self.m, o, to)
+        with self.assertRaises(ValueError): self.k.hand_over(self.m, o, "000000")                   # a delivery is not received before it left
+        self.k.shop_moves(self.m, o, "on_the_way"); self.assertEqual(self.k.hand_over(self.m, o, "123456")["why"], "no_code")
+        code = self.k.hand_code("b1", o); bad = "%06d" % ((int(code) + 1) % 10**6)
+        self.assertEqual([self.k.hand_over(self.m, o, bad).get("left") for _ in range(5)], [4, 3, 2, 1, 0]); self.assertEqual(self.k.hand_over(self.m, o, code), {"ok": False, "why": "locked"})
+        code = self.k.hand_code("b1", o); self.assertEqual(self.k.hand_over(self.m, o, code), {"ok": True, "cash_taken": 67000})
+        self.assertEqual(self.of("MarketOrderReceived"), [{"order_id": o, "currency": "USD", "cash": 67000, "cash_owed_to_shop": True, "delivery_share": 1200}])   # 10% of the 120.00 fee
+        with self.assertRaises(ValueError): self.k.hand_over(self.m, o, code)
+        self.assertNotIn(code, json.dumps(self.p.c.store.since(self.m))); self.assertNotIn(code, json.dumps(self.k.orders[o]))
+
+    def test_a_delivery_that_fails_earns_lynkomni_nothing(self):
+        v = self.buy(67000, way="delivery", offers=OFFER, choice="rider"); self.k.provider_answer(v["payment"], True)
+        for to in ("accepted", "ready", "on_the_way"): self.k.shop_moves(self.m, v["order"], to)
+        self.k.shop_moves(self.m, v["order"], "failed", "damaged"); self.assertEqual((self.k.orders[v["order"]]["share"], self.k.view("b1", v["order"])["owed_back"]), (0, 67000))
+
+    def test_the_buyer_cancels_only_before_the_shop_accepts(self):
+        v = self.buy(60000, pay="cash"); self.assertTrue(v["may_cancel"]); self.k.shop_moves(self.m, v["order"], "accepted")
+        with self.assertRaises(ValueError): self.k.cancel("b1", v["order"])
+        w = self.buy(60000, pay="cash"); self.k.cancel("b1", w["order"]); self.assertEqual(self.of("MarketRefundDue"), [])   # nothing was paid, nothing is owed
+
+    def test_nobody_reaches_anyone_elses_order(self):
+        v = self.buy(60000, pay="cash"); self.buy(60000, pay="cash", buyer="buyer-zz-only")
+        for f in (lambda: self.k.view("b2", v["order"]), lambda: self.k.cancel("b2", v["order"]), lambda: self.k.hand_code("b2", v["order"]), lambda: self.k.shop_moves(self.other, v["order"], "accepted"), lambda: self.k.put(self.other, "x", "pantry", 1, listing=self.rice)):
+            with self.assertRaises(ValueError): f()
+        self.assertNotIn("buyer-zz-only", json.dumps(self.p.c.store.since(self.m)))                           # no event names the buyer
+
+    def test_cash_only_where_someone_takes_it_and_online_only_where_a_partner_is_signed(self):
+        book = self.k.put(self.m, "Book", "ebooks_and_guides", 6000); one = [{"listing": book, "qty_milli": 1000}]
+        self.assertEqual(self.buy(6000, pay="cash", way="online", items=one)["refused"], "cash_not_here")
+        v = self.buy(6000, way="online", items=one); self.k.provider_answer(v["payment"], True)
+        for to in ("accepted", "ready"): self.k.shop_moves(self.m, v["order"], to)
+        self.assertTrue(self.k.done_online(self.m, v["order"])["ok"])
+        os.environ.pop("LYNK_MODE"); self.assertEqual(self.buy(60000)["refused"], "coming_soon"); self.assertEqual(self.buy(60000, pay="cash")["step"], "placed")
+
+    def test_closed_categories_and_items_taken_down_are_not_sold(self):
+        with self.assertRaises(ValueError): self.k.put(self.m, "Wine", "alcohol", 1000)
+        self.k.take_down(self.m, self.oil); self.assertEqual(self.buy(50000, items=[{"listing": self.oil, "qty_milli": 1000}])["refused"], "unknown_item")
+
+    def test_buying_again_shows_todays_price_first(self):
+        v = self.buy(110000, pay="cash", items=[{"listing": self.rice, "qty_milli": 2000}, {"listing": self.oil, "qty_milli": 1000}])      # 600.00 + 500.00
+        self.k.put(self.m, "Rice", "pantry", 28000, on_hand_milli=5000, listing=self.rice); self.k.take_down(self.m, self.oil)
+        self.assertEqual([(x["state"], x["then"], x["price"]) for x in self.k.buy_again("b1", v["order"])], [("lower", 30000, 28000), ("gone", 50000, None)])
+
+    def test_a_shared_list_shows_the_items_and_never_whose_it_is(self):
+        l = self.k.new_list("b1", "Party"); self.k.save("b1", l, self.rice); self.k.save("b1", l, self.oil); self.k.save("b1", l, self.oil); code = self.k.share_list("b1", l)
+        self.k.take_down(self.m, self.oil); self.assertEqual(self.k.shared_list(code), {"name": "Party", "items": [self.rice]}); self.assertNotIn(code, json.dumps(self.k.lists))
+        with self.assertRaises(ValueError): self.k.save("b2", l, self.rice)
+        self.k.share_list("b1", l, on=False); self.assertIsNone(self.k.shared_list(code)); self.assertIsNone(self.k.shared_list(None))
+
+    def test_a_price_message_goes_only_to_who_asked_and_once_for_each_lower_price(self):
+        self.k.alert("b1", self.rice, "price_drop", now=T0); self.assertEqual(self.k.alerts_due(T0), [])
+        self.k.put(self.m, "Rice", "pantry", 27000, on_hand_milli=5000, listing=self.rice)
+        self.assertEqual([(a["buyer"], a["price"], a["was"]) for a in self.k.alerts_due(T0 + 1)], [("b1", 27000, 30000)]); self.assertEqual(self.k.alerts_due(T0 + 2), [])
+        self.k.alert("b1", self.rice, "price_drop", on=False); self.k.put(self.m, "Rice", "pantry", 100, on_hand_milli=5000, listing=self.rice); self.assertEqual(self.k.alerts_due(T0 + 3), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

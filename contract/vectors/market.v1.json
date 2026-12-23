@@ -2776,5 +2776,2242 @@
     "price": null
    }
   }
+ ],
+ "moves": [
+  {
+   "step": "waiting_payment",
+   "to": "waiting_payment",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "waiting_payment",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "waiting_payment",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "placed",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "placed",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "placed",
+   "who": "cloud",
+   "out": null
+  },
+  {
+   "step": "waiting_payment",
+   "to": "accepted",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "accepted",
+   "who": "shop",
+   "out": "not_now"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "accepted",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "ready",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "ready",
+   "who": "shop",
+   "out": "not_now"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "ready",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "on_the_way",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "on_the_way",
+   "who": "shop",
+   "out": "not_now"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "on_the_way",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "received",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "received",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "received",
+   "who": "cloud",
+   "out": "not_now"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "payment_failed",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "payment_failed",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "payment_failed",
+   "who": "cloud",
+   "out": null
+  },
+  {
+   "step": "waiting_payment",
+   "to": "refused",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "refused",
+   "who": "shop",
+   "out": "not_now"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "refused",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "cancelled",
+   "who": "buyer",
+   "out": null
+  },
+  {
+   "step": "waiting_payment",
+   "to": "cancelled",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "cancelled",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "lapsed",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "lapsed",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "lapsed",
+   "who": "cloud",
+   "out": null
+  },
+  {
+   "step": "waiting_payment",
+   "to": "failed",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "failed",
+   "who": "shop",
+   "out": "not_now"
+  },
+  {
+   "step": "waiting_payment",
+   "to": "failed",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "placed",
+   "to": "waiting_payment",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "placed",
+   "to": "waiting_payment",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "placed",
+   "to": "waiting_payment",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "placed",
+   "to": "placed",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "placed",
+   "to": "placed",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "placed",
+   "to": "placed",
+   "who": "cloud",
+   "out": "not_now"
+  },
+  {
+   "step": "placed",
+   "to": "accepted",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "placed",
+   "to": "accepted",
+   "who": "shop",
+   "out": null
+  },
+  {
+   "step": "placed",
+   "to": "accepted",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "placed",
+   "to": "ready",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "placed",
+   "to": "ready",
+   "who": "shop",
+   "out": "not_now"
+  },
+  {
+   "step": "placed",
+   "to": "ready",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "placed",
+   "to": "on_the_way",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "placed",
+   "to": "on_the_way",
+   "who": "shop",
+   "out": "not_now"
+  },
+  {
+   "step": "placed",
+   "to": "on_the_way",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "placed",
+   "to": "received",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "placed",
+   "to": "received",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "placed",
+   "to": "received",
+   "who": "cloud",
+   "out": "not_now"
+  },
+  {
+   "step": "placed",
+   "to": "payment_failed",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "placed",
+   "to": "payment_failed",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "placed",
+   "to": "payment_failed",
+   "who": "cloud",
+   "out": "not_now"
+  },
+  {
+   "step": "placed",
+   "to": "refused",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "placed",
+   "to": "refused",
+   "who": "shop",
+   "out": null
+  },
+  {
+   "step": "placed",
+   "to": "refused",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "placed",
+   "to": "cancelled",
+   "who": "buyer",
+   "out": null
+  },
+  {
+   "step": "placed",
+   "to": "cancelled",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "placed",
+   "to": "cancelled",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "placed",
+   "to": "lapsed",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "placed",
+   "to": "lapsed",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "placed",
+   "to": "lapsed",
+   "who": "cloud",
+   "out": null
+  },
+  {
+   "step": "placed",
+   "to": "failed",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "placed",
+   "to": "failed",
+   "who": "shop",
+   "out": "not_now"
+  },
+  {
+   "step": "placed",
+   "to": "failed",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "accepted",
+   "to": "waiting_payment",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "accepted",
+   "to": "waiting_payment",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "accepted",
+   "to": "waiting_payment",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "accepted",
+   "to": "placed",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "accepted",
+   "to": "placed",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "accepted",
+   "to": "placed",
+   "who": "cloud",
+   "out": "not_now"
+  },
+  {
+   "step": "accepted",
+   "to": "accepted",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "accepted",
+   "to": "accepted",
+   "who": "shop",
+   "out": "not_now"
+  },
+  {
+   "step": "accepted",
+   "to": "accepted",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "accepted",
+   "to": "ready",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "accepted",
+   "to": "ready",
+   "who": "shop",
+   "out": null
+  },
+  {
+   "step": "accepted",
+   "to": "ready",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "accepted",
+   "to": "on_the_way",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "accepted",
+   "to": "on_the_way",
+   "who": "shop",
+   "out": "not_now"
+  },
+  {
+   "step": "accepted",
+   "to": "on_the_way",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "accepted",
+   "to": "received",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "accepted",
+   "to": "received",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "accepted",
+   "to": "received",
+   "who": "cloud",
+   "out": "not_now"
+  },
+  {
+   "step": "accepted",
+   "to": "payment_failed",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "accepted",
+   "to": "payment_failed",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "accepted",
+   "to": "payment_failed",
+   "who": "cloud",
+   "out": "not_now"
+  },
+  {
+   "step": "accepted",
+   "to": "refused",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "accepted",
+   "to": "refused",
+   "who": "shop",
+   "out": "not_now"
+  },
+  {
+   "step": "accepted",
+   "to": "refused",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "accepted",
+   "to": "cancelled",
+   "who": "buyer",
+   "out": "not_now"
+  },
+  {
+   "step": "accepted",
+   "to": "cancelled",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "accepted",
+   "to": "cancelled",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "accepted",
+   "to": "lapsed",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "accepted",
+   "to": "lapsed",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "accepted",
+   "to": "lapsed",
+   "who": "cloud",
+   "out": "not_now"
+  },
+  {
+   "step": "accepted",
+   "to": "failed",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "accepted",
+   "to": "failed",
+   "who": "shop",
+   "out": null
+  },
+  {
+   "step": "accepted",
+   "to": "failed",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "ready",
+   "to": "waiting_payment",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "ready",
+   "to": "waiting_payment",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "ready",
+   "to": "waiting_payment",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "ready",
+   "to": "placed",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "ready",
+   "to": "placed",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "ready",
+   "to": "placed",
+   "who": "cloud",
+   "out": "not_now"
+  },
+  {
+   "step": "ready",
+   "to": "accepted",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "ready",
+   "to": "accepted",
+   "who": "shop",
+   "out": "not_now"
+  },
+  {
+   "step": "ready",
+   "to": "accepted",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "ready",
+   "to": "ready",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "ready",
+   "to": "ready",
+   "who": "shop",
+   "out": "not_now"
+  },
+  {
+   "step": "ready",
+   "to": "ready",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "ready",
+   "to": "on_the_way",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "ready",
+   "to": "on_the_way",
+   "who": "shop",
+   "out": null
+  },
+  {
+   "step": "ready",
+   "to": "on_the_way",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "ready",
+   "to": "received",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "ready",
+   "to": "received",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "ready",
+   "to": "received",
+   "who": "cloud",
+   "out": null
+  },
+  {
+   "step": "ready",
+   "to": "payment_failed",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "ready",
+   "to": "payment_failed",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "ready",
+   "to": "payment_failed",
+   "who": "cloud",
+   "out": "not_now"
+  },
+  {
+   "step": "ready",
+   "to": "refused",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "ready",
+   "to": "refused",
+   "who": "shop",
+   "out": "not_now"
+  },
+  {
+   "step": "ready",
+   "to": "refused",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "ready",
+   "to": "cancelled",
+   "who": "buyer",
+   "out": "not_now"
+  },
+  {
+   "step": "ready",
+   "to": "cancelled",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "ready",
+   "to": "cancelled",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "ready",
+   "to": "lapsed",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "ready",
+   "to": "lapsed",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "ready",
+   "to": "lapsed",
+   "who": "cloud",
+   "out": "not_now"
+  },
+  {
+   "step": "ready",
+   "to": "failed",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "ready",
+   "to": "failed",
+   "who": "shop",
+   "out": null
+  },
+  {
+   "step": "ready",
+   "to": "failed",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "on_the_way",
+   "to": "waiting_payment",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "on_the_way",
+   "to": "waiting_payment",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "on_the_way",
+   "to": "waiting_payment",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "on_the_way",
+   "to": "placed",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "on_the_way",
+   "to": "placed",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "on_the_way",
+   "to": "placed",
+   "who": "cloud",
+   "out": "not_now"
+  },
+  {
+   "step": "on_the_way",
+   "to": "accepted",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "on_the_way",
+   "to": "accepted",
+   "who": "shop",
+   "out": "not_now"
+  },
+  {
+   "step": "on_the_way",
+   "to": "accepted",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "on_the_way",
+   "to": "ready",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "on_the_way",
+   "to": "ready",
+   "who": "shop",
+   "out": "not_now"
+  },
+  {
+   "step": "on_the_way",
+   "to": "ready",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "on_the_way",
+   "to": "on_the_way",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "on_the_way",
+   "to": "on_the_way",
+   "who": "shop",
+   "out": "not_now"
+  },
+  {
+   "step": "on_the_way",
+   "to": "on_the_way",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "on_the_way",
+   "to": "received",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "on_the_way",
+   "to": "received",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "on_the_way",
+   "to": "received",
+   "who": "cloud",
+   "out": null
+  },
+  {
+   "step": "on_the_way",
+   "to": "payment_failed",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "on_the_way",
+   "to": "payment_failed",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "on_the_way",
+   "to": "payment_failed",
+   "who": "cloud",
+   "out": "not_now"
+  },
+  {
+   "step": "on_the_way",
+   "to": "refused",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "on_the_way",
+   "to": "refused",
+   "who": "shop",
+   "out": "not_now"
+  },
+  {
+   "step": "on_the_way",
+   "to": "refused",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "on_the_way",
+   "to": "cancelled",
+   "who": "buyer",
+   "out": "not_now"
+  },
+  {
+   "step": "on_the_way",
+   "to": "cancelled",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "on_the_way",
+   "to": "cancelled",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "on_the_way",
+   "to": "lapsed",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "on_the_way",
+   "to": "lapsed",
+   "who": "shop",
+   "out": "not_yours"
+  },
+  {
+   "step": "on_the_way",
+   "to": "lapsed",
+   "who": "cloud",
+   "out": "not_now"
+  },
+  {
+   "step": "on_the_way",
+   "to": "failed",
+   "who": "buyer",
+   "out": "not_yours"
+  },
+  {
+   "step": "on_the_way",
+   "to": "failed",
+   "who": "shop",
+   "out": null
+  },
+  {
+   "step": "on_the_way",
+   "to": "failed",
+   "who": "cloud",
+   "out": "not_yours"
+  },
+  {
+   "step": "received",
+   "to": "waiting_payment",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "waiting_payment",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "waiting_payment",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "placed",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "placed",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "placed",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "accepted",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "accepted",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "accepted",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "ready",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "ready",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "ready",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "on_the_way",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "on_the_way",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "on_the_way",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "received",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "received",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "received",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "payment_failed",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "payment_failed",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "payment_failed",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "refused",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "refused",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "refused",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "cancelled",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "cancelled",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "cancelled",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "lapsed",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "lapsed",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "lapsed",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "failed",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "failed",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "received",
+   "to": "failed",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "waiting_payment",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "waiting_payment",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "waiting_payment",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "placed",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "placed",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "placed",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "accepted",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "accepted",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "accepted",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "ready",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "ready",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "ready",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "on_the_way",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "on_the_way",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "on_the_way",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "received",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "received",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "received",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "payment_failed",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "payment_failed",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "payment_failed",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "refused",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "refused",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "refused",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "cancelled",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "cancelled",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "cancelled",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "lapsed",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "lapsed",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "lapsed",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "failed",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "failed",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "payment_failed",
+   "to": "failed",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "waiting_payment",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "waiting_payment",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "waiting_payment",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "placed",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "placed",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "placed",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "accepted",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "accepted",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "accepted",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "ready",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "ready",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "ready",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "on_the_way",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "on_the_way",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "on_the_way",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "received",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "received",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "received",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "payment_failed",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "payment_failed",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "payment_failed",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "refused",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "refused",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "refused",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "cancelled",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "cancelled",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "cancelled",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "lapsed",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "lapsed",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "lapsed",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "failed",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "failed",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "refused",
+   "to": "failed",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "waiting_payment",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "waiting_payment",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "waiting_payment",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "placed",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "placed",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "placed",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "accepted",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "accepted",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "accepted",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "ready",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "ready",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "ready",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "on_the_way",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "on_the_way",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "on_the_way",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "received",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "received",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "received",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "payment_failed",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "payment_failed",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "payment_failed",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "refused",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "refused",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "refused",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "cancelled",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "cancelled",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "cancelled",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "lapsed",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "lapsed",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "lapsed",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "failed",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "failed",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "cancelled",
+   "to": "failed",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "waiting_payment",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "waiting_payment",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "waiting_payment",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "placed",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "placed",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "placed",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "accepted",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "accepted",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "accepted",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "ready",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "ready",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "ready",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "on_the_way",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "on_the_way",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "on_the_way",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "received",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "received",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "received",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "payment_failed",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "payment_failed",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "payment_failed",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "refused",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "refused",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "refused",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "cancelled",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "cancelled",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "cancelled",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "lapsed",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "lapsed",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "lapsed",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "failed",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "failed",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "lapsed",
+   "to": "failed",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "waiting_payment",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "waiting_payment",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "waiting_payment",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "placed",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "placed",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "placed",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "accepted",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "accepted",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "accepted",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "ready",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "ready",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "ready",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "on_the_way",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "on_the_way",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "on_the_way",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "received",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "received",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "received",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "payment_failed",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "payment_failed",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "payment_failed",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "refused",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "refused",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "refused",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "cancelled",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "cancelled",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "cancelled",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "lapsed",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "lapsed",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "lapsed",
+   "who": "cloud",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "failed",
+   "who": "buyer",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "failed",
+   "who": "shop",
+   "out": "ended"
+  },
+  {
+   "step": "failed",
+   "to": "failed",
+   "who": "cloud",
+   "out": "ended"
+  }
+ ],
+ "ends": [
+  {
+   "step": "waiting_payment",
+   "owed_back": 0,
+   "shown": "sent"
+  },
+  {
+   "step": "placed",
+   "owed_back": 0,
+   "shown": "sent"
+  },
+  {
+   "step": "accepted",
+   "owed_back": 0,
+   "shown": "accepted"
+  },
+  {
+   "step": "ready",
+   "owed_back": 0,
+   "shown": "accepted"
+  },
+  {
+   "step": "on_the_way",
+   "owed_back": 0,
+   "shown": "accepted"
+  },
+  {
+   "step": "received",
+   "owed_back": 0,
+   "shown": "confirmed"
+  },
+  {
+   "step": "payment_failed",
+   "owed_back": 67000,
+   "shown": "failed"
+  },
+  {
+   "step": "refused",
+   "owed_back": 67000,
+   "shown": "failed"
+  },
+  {
+   "step": "cancelled",
+   "owed_back": 67000,
+   "shown": "failed"
+  },
+  {
+   "step": "lapsed",
+   "owed_back": 67000,
+   "shown": "failed"
+  },
+  {
+   "step": "failed",
+   "owed_back": 67000,
+   "shown": "failed"
+  }
  ]
 }

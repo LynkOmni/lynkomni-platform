@@ -68,6 +68,9 @@ def vectors():
     out["alerts"] = [{"alert": x, "listing": y, "now": n, "out": M.alert_due(x, y, n)} for x, y, n in rows]
     out["again"] = [{"line": ln, "listing": y, "out": M.buy_again(ln, y)} for ln, y in (({"price": 90000, "currency": "KES"}, by["LOLST-2"]), ({"price": 95000, "currency": "KES"}, by["LOLST-2"]), ({"price": 1, "currency": "KES"}, by["LOLST-2"]),
                     ({"price": 1, "currency": "USD"}, by["LOLST-2"]), ({"price": 1, "currency": "KES"}, by["LOLST-9"]), ({"price": 1, "currency": "KES"}, by["LOLST-10"]), ({"price": 1, "currency": "KES"}, None))]
+    steps = list(M.ORDERS["steps"])
+    out["moves"] = [{"step": a, "to": b, "who": w, "out": M.may_move(a, b, w)} for a in steps for b in steps for w in ("buyer", "shop", "cloud")]
+    out["ends"] = [{"step": a, "owed_back": M.owed_back(67000, a), "shown": M.shown_state(a)} for a in steps]
     return out
 
 
