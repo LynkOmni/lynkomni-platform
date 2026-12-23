@@ -1,8 +1,8 @@
 /** LynkMarket after the order, on screen (section 7, blueprint 104): one order with its help, a problem, sending an item back and a
  *  review. Every rule is ts/src/market.ts; the cloud (services/market.py) alone moves a problem, a return or money. Words: web/market. */
 import { MARKET } from "./market.generated.js";
-import { mkMayReturn, mkMayReview, mkMostBack, mkLineValue, mkProblemKinds, mkReviewProblem } from "./market.js";
-import type { MkReturnRule, MkStep } from "./market.js";
+import { mkMayRepeat, mkMayReturn, mkMayReview, mkRegularDay, mkMostBack, mkLineValue, mkProblemKinds, mkReviewProblem } from "./market.js";
+import type { MkEvery, MkReturnRule, MkStep } from "./market.js";
 import { noticeHtml } from "./errorbox.js";
 
 export interface McLine { id: string; name: string; category: string; price: number; currency: string; qty: number }
@@ -87,4 +87,24 @@ export function mcSent(what: "report" | "return" | "review", p: McOrder, f: McFo
   if (what === "report") p.problem = { kind: f.kind, step: "open", offer: null, outcome: "" };
   if (what === "return") for (const id of f.picked) p.rets[id] = "asked";
   if (what === "review") for (const id of f.picked) p.revs[id] = f.stars;
+}
+
+// ---- regular orders
+/** One regular order: what repeats, up to how much, and where it stands. The cloud (services/market.py) places each order. */
+export interface McRegular { id: string; shop: string; what: string; every: MkEvery; first: number; n: number; total: number; most: number; currency: string; state: "waiting" | "on" | "stopped" }
+export const mcDay = (day: number, lang: string): string => new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(day * 86_400_000));
+const EVERY_WORD: Record<MkEvery, string> = { week: "mk_every_week", two_weeks: "mk_every_two_weeks", month: "mk_every_month" };
+/** The choice under How you receive it: just once, or again and again at the shop's own discount. */
+export function mcRepeatHtml(items: readonly { category: string }[], offBps: number | null | undefined, every: string, pct: number, most: (pct: number) => number, currency: string, first: number, lang: string, o: McLook): string {
+  if (offBps === null || offBps === undefined || !mkMayRepeat(items)) return "";
+  const { t, esc } = o, less = offBps ? { note: t("mk_reg_off", { n: o.num(offBps / 100, offBps % 100 ? 2 : 0) }) } : {};
+  return mcChoose("mcOften", t("mk_often"), [{ id: "", label: t("mk_once"), on: !every, act: "often:" }, ...MARKET.regular.every.map((e) => ({ id: e, label: t(EVERY_WORD[e]), ...less, on: every === e, act: `often:${e}` }))], false, "time_size", o)
+    + (every ? `${mcChoose("mcMost", t("mk_reg_most"), MARKET.regular.most_choices_pct.map((p) => ({ id: String(p), label: t("mk_up_to", { amount: o.money(most(p), currency) }), on: pct === p, act: `most:${p}` })), false, "time_size", o)}<p class="mk-note">${esc(`${t("mk_reg_note", { n: o.num(MARKET.regular.tell_days) })} ${t("mk_reg_first", { date: mcDay(first, lang) })}`)}</p>` : "");
+}
+/** The person's regular orders, each with its next day; Skip and Stop take one tap. */
+export function mcRegularsHtml(list: readonly McRegular[], shopName: (id: string) => string, lang: string, o: McLook): string {
+  const { t, esc } = o, off = o.online ? "" : ` disabled data-why="${esc(t("fd_go_online"))}"`;
+  return list.length ? `<h2>${esc(t("mk_regular"))}</h2>${list.map((r) => `<section class="mk-box"><h3 class="mk-plainh">${esc(t("mk_from", { shop: shopName(r.shop) }))}</h3><p>${esc(r.what)}</p><p class="mk-sub">${esc(`${t(EVERY_WORD[r.every])} · ${o.money(r.total, r.currency)} · ${t("mk_up_to", { amount: o.money(r.most, r.currency) })}`)}</p>
+    ${r.state === "stopped" ? noticeHtml(t, { level: "success", text: t("mk_reg_stopped") }) : r.state === "waiting" ? noticeHtml(t, { level: "info", text: t("mk_reg_waiting") }) : `<p><strong>${esc(t("mk_reg_next", { date: mcDay(mkRegularDay(r.first, r.every, r.n), lang) }))}</strong></p>`}
+    ${r.state === "stopped" ? "" : `<div class="mk-acts">${r.state === "on" ? `<button type="button" class="${o.btn.secondary}" data-act="mk:skip:${esc(r.id)}"${off}>${esc(t("mk_reg_skip"))}</button>` : ""}<button type="button" class="${o.btn.secondary}" data-act="mk:stop:${esc(r.id)}"${off}>${esc(t("mk_reg_stop"))}</button></div>`}</section>`).join("")}` : "";
 }

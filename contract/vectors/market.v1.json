@@ -6142,5 +6142,586 @@
    "now": 1807776000,
    "out": false
   }
+ ],
+ "regular_day": [
+  {
+   "first": 20848,
+   "every": "week",
+   "n": 0,
+   "out": 20848
+  },
+  {
+   "first": 20848,
+   "every": "week",
+   "n": 1,
+   "out": 20855
+  },
+  {
+   "first": 20848,
+   "every": "week",
+   "n": 2,
+   "out": 20862
+  },
+  {
+   "first": 20848,
+   "every": "week",
+   "n": 11,
+   "out": 20925
+  },
+  {
+   "first": 20848,
+   "every": "week",
+   "n": 12,
+   "out": 20932
+  },
+  {
+   "first": 20848,
+   "every": "week",
+   "n": 25,
+   "out": 21023
+  },
+  {
+   "first": 20848,
+   "every": "two_weeks",
+   "n": 0,
+   "out": 20848
+  },
+  {
+   "first": 20848,
+   "every": "two_weeks",
+   "n": 1,
+   "out": 20862
+  },
+  {
+   "first": 20848,
+   "every": "two_weeks",
+   "n": 2,
+   "out": 20876
+  },
+  {
+   "first": 20848,
+   "every": "two_weeks",
+   "n": 11,
+   "out": 21002
+  },
+  {
+   "first": 20848,
+   "every": "two_weeks",
+   "n": 12,
+   "out": 21016
+  },
+  {
+   "first": 20848,
+   "every": "two_weeks",
+   "n": 25,
+   "out": 21198
+  },
+  {
+   "first": 20848,
+   "every": "month",
+   "n": 0,
+   "out": 20848
+  },
+  {
+   "first": 20848,
+   "every": "month",
+   "n": 1,
+   "out": 20877
+  },
+  {
+   "first": 20848,
+   "every": "month",
+   "n": 2,
+   "out": 20907
+  },
+  {
+   "first": 20848,
+   "every": "month",
+   "n": 11,
+   "out": 21182
+  },
+  {
+   "first": 20848,
+   "every": "month",
+   "n": 12,
+   "out": 21213
+  },
+  {
+   "first": 20848,
+   "every": "month",
+   "n": 25,
+   "out": 21608
+  },
+  {
+   "first": 20849,
+   "every": "week",
+   "n": 0,
+   "out": 20849
+  },
+  {
+   "first": 20849,
+   "every": "week",
+   "n": 1,
+   "out": 20856
+  },
+  {
+   "first": 20849,
+   "every": "week",
+   "n": 2,
+   "out": 20863
+  },
+  {
+   "first": 20849,
+   "every": "week",
+   "n": 11,
+   "out": 20926
+  },
+  {
+   "first": 20849,
+   "every": "week",
+   "n": 12,
+   "out": 20933
+  },
+  {
+   "first": 20849,
+   "every": "week",
+   "n": 25,
+   "out": 21024
+  },
+  {
+   "first": 20849,
+   "every": "two_weeks",
+   "n": 0,
+   "out": 20849
+  },
+  {
+   "first": 20849,
+   "every": "two_weeks",
+   "n": 1,
+   "out": 20863
+  },
+  {
+   "first": 20849,
+   "every": "two_weeks",
+   "n": 2,
+   "out": 20877
+  },
+  {
+   "first": 20849,
+   "every": "two_weeks",
+   "n": 11,
+   "out": 21003
+  },
+  {
+   "first": 20849,
+   "every": "two_weeks",
+   "n": 12,
+   "out": 21017
+  },
+  {
+   "first": 20849,
+   "every": "two_weeks",
+   "n": 25,
+   "out": 21199
+  },
+  {
+   "first": 20849,
+   "every": "month",
+   "n": 0,
+   "out": 20849
+  },
+  {
+   "first": 20849,
+   "every": "month",
+   "n": 1,
+   "out": 20877
+  },
+  {
+   "first": 20849,
+   "every": "month",
+   "n": 2,
+   "out": 20908
+  },
+  {
+   "first": 20849,
+   "every": "month",
+   "n": 11,
+   "out": 21183
+  },
+  {
+   "first": 20849,
+   "every": "month",
+   "n": 12,
+   "out": 21214
+  },
+  {
+   "first": 20849,
+   "every": "month",
+   "n": 25,
+   "out": 21608
+  },
+  {
+   "first": 21243,
+   "every": "week",
+   "n": 0,
+   "out": 21243
+  },
+  {
+   "first": 21243,
+   "every": "week",
+   "n": 1,
+   "out": 21250
+  },
+  {
+   "first": 21243,
+   "every": "week",
+   "n": 2,
+   "out": 21257
+  },
+  {
+   "first": 21243,
+   "every": "week",
+   "n": 11,
+   "out": 21320
+  },
+  {
+   "first": 21243,
+   "every": "week",
+   "n": 12,
+   "out": 21327
+  },
+  {
+   "first": 21243,
+   "every": "week",
+   "n": 25,
+   "out": 21418
+  },
+  {
+   "first": 21243,
+   "every": "two_weeks",
+   "n": 0,
+   "out": 21243
+  },
+  {
+   "first": 21243,
+   "every": "two_weeks",
+   "n": 1,
+   "out": 21257
+  },
+  {
+   "first": 21243,
+   "every": "two_weeks",
+   "n": 2,
+   "out": 21271
+  },
+  {
+   "first": 21243,
+   "every": "two_weeks",
+   "n": 11,
+   "out": 21397
+  },
+  {
+   "first": 21243,
+   "every": "two_weeks",
+   "n": 12,
+   "out": 21411
+  },
+  {
+   "first": 21243,
+   "every": "two_weeks",
+   "n": 25,
+   "out": 21593
+  },
+  {
+   "first": 21243,
+   "every": "month",
+   "n": 0,
+   "out": 21243
+  },
+  {
+   "first": 21243,
+   "every": "month",
+   "n": 1,
+   "out": 21272
+  },
+  {
+   "first": 21243,
+   "every": "month",
+   "n": 2,
+   "out": 21303
+  },
+  {
+   "first": 21243,
+   "every": "month",
+   "n": 11,
+   "out": 21578
+  },
+  {
+   "first": 21243,
+   "every": "month",
+   "n": 12,
+   "out": 21608
+  },
+  {
+   "first": 21243,
+   "every": "month",
+   "n": 25,
+   "out": 22002
+  },
+  {
+   "first": 21244,
+   "every": "week",
+   "n": 0,
+   "out": 21244
+  },
+  {
+   "first": 21244,
+   "every": "week",
+   "n": 1,
+   "out": 21251
+  },
+  {
+   "first": 21244,
+   "every": "week",
+   "n": 2,
+   "out": 21258
+  },
+  {
+   "first": 21244,
+   "every": "week",
+   "n": 11,
+   "out": 21321
+  },
+  {
+   "first": 21244,
+   "every": "week",
+   "n": 12,
+   "out": 21328
+  },
+  {
+   "first": 21244,
+   "every": "week",
+   "n": 25,
+   "out": 21419
+  },
+  {
+   "first": 21244,
+   "every": "two_weeks",
+   "n": 0,
+   "out": 21244
+  },
+  {
+   "first": 21244,
+   "every": "two_weeks",
+   "n": 1,
+   "out": 21258
+  },
+  {
+   "first": 21244,
+   "every": "two_weeks",
+   "n": 2,
+   "out": 21272
+  },
+  {
+   "first": 21244,
+   "every": "two_weeks",
+   "n": 11,
+   "out": 21398
+  },
+  {
+   "first": 21244,
+   "every": "two_weeks",
+   "n": 12,
+   "out": 21412
+  },
+  {
+   "first": 21244,
+   "every": "two_weeks",
+   "n": 25,
+   "out": 21594
+  },
+  {
+   "first": 21244,
+   "every": "month",
+   "n": 0,
+   "out": 21244
+  },
+  {
+   "first": 21244,
+   "every": "month",
+   "n": 1,
+   "out": 21275
+  },
+  {
+   "first": 21244,
+   "every": "month",
+   "n": 2,
+   "out": 21305
+  },
+  {
+   "first": 21244,
+   "every": "month",
+   "n": 11,
+   "out": 21581
+  },
+  {
+   "first": 21244,
+   "every": "month",
+   "n": 12,
+   "out": 21609
+  },
+  {
+   "first": 21244,
+   "every": "month",
+   "n": 25,
+   "out": 22005
+  }
+ ],
+ "regular_price": [
+  {
+   "price": 0,
+   "off": 0,
+   "out": 0
+  },
+  {
+   "price": 0,
+   "off": 500,
+   "out": 0
+  },
+  {
+   "price": 0,
+   "off": 1250,
+   "out": 0
+  },
+  {
+   "price": 0,
+   "off": 5000,
+   "out": 0
+  },
+  {
+   "price": 10,
+   "off": 0,
+   "out": 10
+  },
+  {
+   "price": 10,
+   "off": 500,
+   "out": 9
+  },
+  {
+   "price": 10,
+   "off": 1250,
+   "out": 9
+  },
+  {
+   "price": 10,
+   "off": 5000,
+   "out": 5
+  },
+  {
+   "price": 333,
+   "off": 0,
+   "out": 333
+  },
+  {
+   "price": 333,
+   "off": 500,
+   "out": 316
+  },
+  {
+   "price": 333,
+   "off": 1250,
+   "out": 291
+  },
+  {
+   "price": 333,
+   "off": 5000,
+   "out": 166
+  },
+  {
+   "price": 30000,
+   "off": 0,
+   "out": 30000
+  },
+  {
+   "price": 30000,
+   "off": 500,
+   "out": 28500
+  },
+  {
+   "price": 30000,
+   "off": 1250,
+   "out": 26250
+  },
+  {
+   "price": 30000,
+   "off": 5000,
+   "out": 15000
+  }
+ ],
+ "regular_most": [
+  {
+   "total": 58000,
+   "pct": 0,
+   "out": 58000
+  },
+  {
+   "total": 58000,
+   "pct": 10,
+   "out": 63800
+  },
+  {
+   "total": 58000,
+   "pct": 25,
+   "out": 72500
+  },
+  {
+   "total": 15,
+   "pct": 0,
+   "out": 15
+  },
+  {
+   "total": 15,
+   "pct": 10,
+   "out": 17
+  },
+  {
+   "total": 15,
+   "pct": 25,
+   "out": 19
+  }
+ ],
+ "may_repeat": [
+  {
+   "items": [
+    {
+     "category": "pantry"
+    }
+   ],
+   "out": true
+  },
+  {
+   "items": [
+    {
+     "category": "pantry"
+    },
+    {
+     "category": "lessons"
+    }
+   ],
+   "out": false
+  },
+  {
+   "items": [
+    {
+     "category": "courses"
+    }
+   ],
+   "out": false
+  },
+  {
+   "items": [],
+   "out": false
+  }
  ]
 }

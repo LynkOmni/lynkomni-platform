@@ -190,5 +190,22 @@
  "mk_no_contact_how": "Take it out, then publish.",
  "mk_need": "Something is not filled in yet.",
  "mk_reviews": "Reviews",
- "mk_v_answer": "The shop answered: {text}"
+ "mk_v_answer": "The shop answered: {text}",
+ "mk_often": "How often?",
+ "mk_once": "Just once",
+ "mk_every_week": "Every week",
+ "mk_every_two_weeks": "Every two weeks",
+ "mk_every_month": "Every month",
+ "mk_reg_off": "{n}% less each time",
+ "mk_reg_most": "The most you pay each time",
+ "mk_reg_note": "We tell you {n} days before each order. If it would cost more, nothing is ordered.",
+ "mk_reg_first": "First order: {date}",
+ "mk_reg_next": "Next order: {date}",
+ "mk_regular": "Regular orders",
+ "mk_reg_skip": "Skip the next one",
+ "mk_reg_stop": "Stop",
+ "mk_reg_stopped": "Stopped. Nothing more is ordered.",
+ "mk_reg_waiting": "Waiting for the payment partner.",
+ "mk_reg_set": "Your regular order is set.",
+ "mk_reg_online": "Pay each order online"
 }

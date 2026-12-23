@@ -82,3 +82,4 @@
 .mk-help { display: grid; gap: 8px; } .mk-help button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; } .mk-offer { display: grid; gap: 8px; }
 .mk-starpick > div { display: flex; flex-wrap: wrap; gap: 8px; } .mk-starpick label { flex: 1 1 40px; justify-content: center; gap: 4px; padding: 8px 2px; }
 .mk-lines .mk-plain .mk-lname { grid-column: 1; }
+.mk .mk-plainh { margin: 0; padding: 0; border: 0; color: var(--text-primary); font: 600 15px var(--font-heading); }

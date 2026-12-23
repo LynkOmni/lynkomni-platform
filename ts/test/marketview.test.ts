@@ -98,3 +98,11 @@ test("a shop's return rule shows before anyone pays", () => {
   const w = world(), s = run(w, "item:a"); assert.match(mkHtml(s, w, look), /mk_r_none/); w.shops[0]!.returns = { days: 14, who_pays: "shop" }; assert.match(mkHtml(s, w, look), /mk_r_days\(n=14\) mk_r_shop/);
   assert.doesNotMatch(mkHtml(run(w, "item:c"), w, look), /mk_r_/);   // food
 });
+test("a regular order takes the shop's discount, shows the most, and stops at once", () => {
+  const w = world({ now: 100 * 86400 }), s = run(w, "add:a", "add:a", "receive:s1"); w.shops[0]!.regular_off_bps = 500;
+  assert.match(mkHtml(s, w, look), /mk:often:week/); assert.equal(mkReceive(s, w, "s1").totals?.total, 600); mkAct(s, w, "often:week"); assert.equal(mkReceive(s, w, "s1").totals?.total, 570);        // 2 x 285
+  assert.match(mkHtml(s, w, look), /mk_up_to\(amount=KES 627\)/); assert.match(mkHtml(s, w, look), /mk_reg_online/);                                                                                  // and 10% more
+  s.regulars = [{ id: "r", shop: "s1", what: "Rice", every: "week", first: 103, n: 0, total: 570, most: 627, currency: "KES", state: "on" }]; mkAct(s, w, "again"); assert.match(mkHtml(s, w, look), /Apr 14, 1970/);
+  mkAct(s, w, "skip:r"); assert.match(mkHtml(s, w, look), /Apr 21, 1970/); mkAct(s, world({ online: false }), "stop:r"); assert.equal(s.regulars[0]!.state, "on"); mkAct(s, w, "stop:r"); assert.match(mkHtml(s, w, look), /mk_reg_stopped/);
+  const t = run(w, "add:d", "receive:s2"); w.shops[1]!.regular_off_bps = 0; assert.doesNotMatch(mkHtml(t, w, look), /mk:often/);       // a lesson does not repeat
+});

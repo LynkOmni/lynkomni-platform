@@ -78,6 +78,10 @@ def vectors():
     out["may_return"] = [{"rule": r, "category": c, "received": t, "now": n, "out": M.may_return(r, c, t, n)} for r in (None, {"days": 14, "who_pays": "shop"}, {"days": 0, "who_pays": "shop"}, {"days": 366, "who_pays": "buyer"}, {"days": 14, "who_pays": "friend"}) for c in ("electronics", "restaurants", "courses") for n in (t, t + 14 * d - 1, t + 14 * d)]
     out["review"] = [{"stars": n, "text": x, "out": M.review_problem(n, x)} for n, x in ((5, ""), (0, ""), (6, ""), (3, "Fresh, 2 kg for 5000"), (4, "me@shop.example"), (4, "Call 0788 123 456"), (4, "٠٧٨٨١٢٣٤٥٦"), (4, "see www.x.example"), (1, "a" * 1000), (1, "a" * 1001), (1, "\U0001F600" * 1000))]
     out["may_review"] = [{"step": a, "received": t, "now": n, "out": M.may_review(a, t, n)} for a in ("received", "ready") for n in (t, t + 90 * d - 1, t + 90 * d)]
+    out["regular_day"] = [{"first": f, "every": e, "n": n, "out": M.regular_day(f, e, n)} for f in (20848, 20849, 21243, 21244) for e in M.REGULAR["every"] for n in (0, 1, 2, 11, 12, 25)]
+    out["regular_price"] = [{"price": p, "off": b, "out": M.regular_price(p, b)} for p in (0, 10, 333, 30000) for b in (0, 500, 1250, 5000)]
+    out["regular_most"] = [{"total": n, "pct": c, "out": M.regular_most(n, c)} for n in (58000, 15) for c in M.REGULAR["most_choices_pct"]]
+    out["may_repeat"] = [{"items": [{"category": c} for c in x], "out": M.may_repeat([{"category": c} for c in x])} for x in (["pantry"], ["pantry", "lessons"], ["courses"], [])]
     return out
 
 

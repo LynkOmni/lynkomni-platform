@@ -4223,9 +4223,9 @@
     {
      "id": "regular_orders",
      "leader": "Regular deliveries with a discount",
-     "lynkomni": "Not yet: regular orders under the buyer's own instruction, told before each one, stopped in one tap",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Regular orders at the shop's own discount under the buyer's own instruction: told three days before with the full amount, never more than they were told or than their own limit, skipped or stopped in one tap",
+     "built": true,
+     "where": "core/market.py regular_day, services/market.py start_regular and regular_day, ts/src/marketcare.ts mcRegularsHtml"
     },
     {
      "id": "buyer_protection",
@@ -4286,7 +4286,7 @@
    ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "compared",
+   "status": "building",
    "compared": "2026-12-22"
   },
   {

@@ -13,7 +13,7 @@ export interface MkListing {
 }
 export interface MkFilters { group?: string; category?: string; way?: string; currency?: string; price_from?: number; price_to?: number; in_stock?: boolean; condition?: string; stars_from?: number; metres_to?: number }
 export interface MkFee { rule: string; fee?: number; base?: number; per_km?: number; most_metres?: number; areas?: Record<string, number>; free_from?: number; by?: string; minutes?: number }
-export interface MkShop { own?: MkFee; show_offers?: boolean; pays_up_to?: number }
+export interface MkShop { own?: MkFee; show_offers?: boolean; pays_up_to?: number; regular_off_bps?: number | null }
 export interface MkOffer { id: string; verified: boolean; fee: number; minutes?: number | null; stars?: number | null }
 export interface MkChoice { id: string; by: string; fee: number; seller_pays: number; buyer_pays: number; share: number; minutes: number | null; stars: number | null }
 export interface MkRow { id: string; price: number; currency: string; unit: { amount: number; per: string } | null; stars: number | null; ways: string[]; best_price: boolean; best_unit: boolean; best_stars: boolean }
@@ -205,3 +205,16 @@ export function mkReviewProblem(stars: number, text: string): null | "stars" | "
   return CONTACT.test(text) ? "contact_details" : null;
 }
 export const mkMayReview = (step: MkStep, receivedAt: number, now: number): boolean => step === "received" && now < receivedAt + MARKET.reviews.days * DAY;
+
+// ---- regular orders: the same rules as core/market.py
+export type MkEvery = (typeof MARKET.regular.every)[number];
+/** The day (counted from 1 January 1970) of the n-th order; a month keeps its day, or takes its last one. */
+export function mkRegularDay(first: number, every: MkEvery, n: number): number {
+  if (every !== "month") return first + n * (every === "week" ? 7 : 14);
+  const d = new Date(first * DAY * 1000), y = d.getUTCFullYear(), m = d.getUTCMonth() + n, last = Date.UTC(y, m + 1, 0) / 1000 / DAY;
+  return Math.min(Date.UTC(y, m, 1) / 1000 / DAY + d.getUTCDate() - 1, last);
+}
+/** One item's price in a regular order: the shop's own discount, rounded once, half up. */
+export const mkRegularPrice = (price: number, offBps: number): number => price - halfUp(BigInt(price) * BigInt(offBps), 10000n);
+export const mkMayRepeat = (items: readonly { category: string }[]): boolean => items.length > 0 && items.every((x) => (MARKET.regular.kinds as readonly string[]).includes(CATS[x.category]?.kind ?? ""));
+export const mkRegularMost = (total: number, pct: number): number => total + halfUp(BigInt(total) * BigInt(pct), 100n);
