@@ -161,6 +161,12 @@
    "file_kb": 1200,
    "file_kb_reason": "New in build section 6 (lane M2): the public status page with the shared menu sorter, names with their plain words, the message part and its 83 words in all 51 languages; a real page downloads one language at a time."
   },
+  "help-center": {
+   "first_tap": "[data-act^=\"hp:open:\"]",
+   "root": "#screen",
+   "file_kb": 1320,
+   "file_kb_reason": "New in build section 6 (lane M2): the public help page with its first 15 articles, the shared menu sorter, names with their plain words and the message part, in all 51 languages; a real page downloads one language at a time."
+  },
   "motion-driver-phone": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",

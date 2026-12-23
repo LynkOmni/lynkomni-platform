@@ -151,7 +151,9 @@ export class LiveHelp {
     const t = this.read(top.id, r, today)!, asked = [...new Set(hlpWords(question))];
     const all = [t.summary, ...t.body].flatMap(hlpSentences).map((s, i) => ({ s, i, n: hlpScore(asked, s) })).filter((x) => x.n > 0);
     const best = [...all].sort((x, y) => y.n - x.n || x.i - y.i).slice(0, HELP_RULES.answer.sentences).sort((x, y) => x.i - y.i);
-    return best.length ? { id: t.id, title: t.title, sentences: best.map((x) => x.s) } : null;
+    // the title matched but no sentence did: the article's own summary is the answer
+    const said = best.length ? best.map((x) => x.s) : hlpSentences(t.summary).slice(0, HELP_RULES.answer.sentences);
+    return said.length ? { id: t.id, title: t.title, sentences: said } : null;
   }
 
   /** Was this helpful? One answer per person per version; No carries its reason. */

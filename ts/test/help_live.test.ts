@@ -93,6 +93,8 @@ test("search scores and the answer, by hand", () => {
   // "offline" -> sell_offline: title 0 ("off" begins "offline": 2!) -> words: selling, when, the, internet, off: offline~off 2, times 3 = 6;
   //   summary "... selling offline ...": offline 3, times 2 = 6; body: no close word ("queued", "cash"...): 0. Total 12.
   assert.deepEqual(h.search(anyone, "offline", D, "en").map((x) => [x.id, x.score]), [["sell_offline", 12]]);
+  // "internet": only the title has the word (3, times 3 = 9), no sentence does: the summary is the answer.
+  assert.deepEqual(h.answer(anyone, "internet", D, "en"), { id: "sell_offline", title: "Selling when the internet is off", sentences: ["You can keep selling offline.", "Sales are saved on the device and sent later."] });
   assert.equal(h.answer(anyone, "printer paper", D, "en"), null);
 });
 
