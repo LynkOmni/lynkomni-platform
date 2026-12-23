@@ -222,7 +222,7 @@ def language_packs(emulator):
 SERVICES = [("pos", "LynkPOS", "product-pos"), ("accountant", "LynkAcc", "product-acc"), ("invoicing", "LynkInv", "product-inv"),
             ("crm", "LynkCRM", "product-crm"), ("inventory", "LynkStock", "product-stock"),
             ("dashboard", "LynkStat", "product-stat"), ("intelligence", "LynkGrow", "product-grow"), ("chat", "LynkChat", "product-chat"),
-            ("payments", "LynkMPay", "product-mpay"), ("paylinks", "LynkCheckout", "product-checkout"), ("loyalty", "LynkRewards", "product-rewards"),
+            ("payments", "LynkMPay", "product-mpay"), ("paylinks", "LynkCart", "product-checkout"), ("loyalty", "LynkRewards", "product-rewards"),
             ("recovery", "LynkRecover", "product-recover"), ("vcard", "LynkVCard", "product-vcard"),
             ("movement", "LynkMotion", "product-motion"), ("movement", "LynkTrace", "product-trace"), ("movement", "LynkGuard", "product-guard"),
             ("movement", "LynkSentry", "product-sentry"),     # LOCATION UPDATE (2026-11-26): four products on the one "movement" service
@@ -413,6 +413,12 @@ def _gone_paths():
         return list(json.load(f)["system"].get("gone", {}).get("paths", []))
 
 
+def _plan_finder():
+    """What the website's plan finder works from (core/plan_finder.py data, from billing): never typed in a page."""
+    from core import plan_finder
+    return plan_finder.data()
+
+
 def _api_families():
     """The families that have an API (catalog/apis.v1.json), for the website's developer pages."""
     with open(os.path.join(ROOT, "catalog", "apis.v1.json"), encoding="utf-8") as f:
@@ -469,7 +475,7 @@ def site():
     return {"site": {"open": open_, "counts": counts, "recommended": reg["recommended_tier"]["tier"], "yearlyMonths": billing.YEARLY_MONTHS, "suite": suite, "chart": chart, "products": out, "groups": [{"id": g["id"], "label": g["label_key"], "families": g["families"]} for g in groups],
                      "pages": [{k: v for k, v in p.items() if k in ("url", "kind", "title_key", "description_key", "breadcrumb", "langs")} for p in pages if p["breadcrumb"][-1] in built],
                      "planned": sorted(p["breadcrumb"][-1] for p in pages if p["breadcrumb"][-1] not in built),
-                     "gone": _gone_paths(), "solutions": reg["solutions"]["pages"], "contacts": _site_contacts(), "apis": _api_families(),
+                     "gone": _gone_paths(), "solutions": reg["solutions"]["pages"], "contacts": _site_contacts(), "apis": _api_families(), "finder": _plan_finder(), "sales": {k: reg["sales"][k] for k in ("larger_buyer", "hand_over_page", "next_pages")},
                      "storage": _storage_lite()}}
 
 

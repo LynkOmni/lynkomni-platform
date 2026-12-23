@@ -202,7 +202,9 @@
   "/trust",
   "/trust/disclosure",
   "/trust/security",
-  "/voting"
+  "/voting",
+  "/check",
+  "/verify"
  ],
  "app_paths": [
   "/accounting",
@@ -506,7 +508,9 @@
   "/motion/checks/new",
   "/external/motion/jobs",
   "/external/motion/checks",
-  "/external/motion/checks/new"
+  "/external/motion/checks/new",
+  "/check",
+  "/external/check"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -521,6 +525,7 @@
   "/stat": "/analytics",
   "/mpay": "/payments",
   "/checkout": "/payments",
+  "/cart": "/payments",
   "/recover": "/payments",
   "/vcard": "/cards",
   "/rewards": "/loyalty",
@@ -571,7 +576,8 @@
   "/bets",
   "/me",
   "/pay",
-  "/scan"
+  "/scan",
+  "/checks"
  ],
  "pay_paths": [
   "/r/{LORCP}",
@@ -598,7 +604,8 @@
   "/{username}/surveys/{LOSRV}/verified",
   "/{username}/certificates/{LODOC}",
   "/{username}/betting",
-  "/track/shared"
+  "/track/shared",
+  "/{username}/check"
  ],
  "username_rule": {
   "format": "instagram",
@@ -740,7 +747,8 @@
    "/developers",
    "/motion/jobs",
    "/motion/checks",
-   "/motion/checks/new"
+   "/motion/checks/new",
+   "/check"
   ],
   "storefront_only": [
    "/external/academy/listings",
@@ -857,7 +865,8 @@
     "shop.lynkomni.com/{username}/queue",
     "shop.lynkomni.com/track/{LOTKT}",
     "shop.lynkomni.com/{username}/surveys/{LOSRV}",
-    "shop.lynkomni.com/{username}/certificates/{LODOC}"
+    "shop.lynkomni.com/{username}/certificates/{LODOC}",
+    "shop.lynkomni.com/{username}/check"
    ]
   }
  },

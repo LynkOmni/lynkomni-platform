@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
+ "source_sha256": "2f7d135a0f8c90d02b61ded00bf026cb4dab74bd0a043486f9bfb77db11523ac",
  "texts": {
   "nma_academy": "Buat dan ikuti kursus, dengan pelajaran dan sertifikat.",
   "nma_acc": "Jaga pembukuan, pengeluaran dan laporan Anda tetap rapi.",
@@ -17,6 +17,7 @@
   "nma_booking": "Pesan perjalanan, tiket dan janji temu di satu tempat.",
   "nma_cctv": "Lihat, rekam, dan cari setiap kamera di setiap lokasi dari satu tempat.",
   "nma_chat": "Mengobrol dengan pelanggan dan tim dalam satu kotak masuk.",
+  "nma_check": "Periksa orang, usaha, dokumen, tiket, dan produk di satu tempat.",
   "nma_checkout": "Kirim tautan pembayaran atau tunjukkan kode QR agar Anda dibayar.",
   "nma_crest": "Batas kredit dari pemberi pinjaman berizin.",
   "nma_crm": "Pantau pelanggan, kesepakatan dan tindak lanjut Anda.",

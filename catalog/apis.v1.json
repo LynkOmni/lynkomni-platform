@@ -92,7 +92,7 @@
    "id": "invoicing",
    "family": "lynkinv",
    "name": "LynkInv API",
-   "can": "Create and issue invoices and credit notes, read their status, pay links through LynkCheckout",
+   "can": "Create and issue invoices and credit notes, read their status, pay links through LynkCart",
    "usage": "plan_limits",
    "build_section": 4,
    "scopes": [
@@ -237,7 +237,7 @@
   {
    "id": "checkout",
    "family": "lynkcheckout",
-   "name": "LynkCheckout API",
+   "name": "LynkCart API",
    "can": "Create pay links and QR codes; payment status after the provider confirms",
    "usage": "existing_tier_fees",
    "build_section": 7,
@@ -691,6 +691,21 @@
    "tracks": [
     "vote"
    ]
+  },
+  {
+   "id": "check",
+   "family": "lynkcheck",
+   "name": "LynkCheck API",
+   "can": "Start a check with the person's agreement, read its result (passed, not passed or please check) and the fields the asker may see, seal a document with a check code and check a code, with signed webhooks; never an ID picture, a name or a number in any event; a request sent twice is never charged twice",
+   "usage": "plan_limits",
+   "build_section": 11,
+   "scopes": [
+    "checks.write",
+    "checks.read",
+    "codes.write",
+    "codes.read"
+   ],
+   "own_account": true
   },
   {
    "id": "hr",

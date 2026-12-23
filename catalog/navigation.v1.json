@@ -45,7 +45,8 @@
     "lynkchat",
     "lynkattend",
     "lynkqueue",
-    "lynkhr"
+    "lynkhr",
+    "lynkcheck"
    ]
   },
   {
@@ -367,48 +368,6 @@
    ]
   },
   {
-   "service": "business",
-   "family": null,
-   "overview": "business",
-   "lists": [
-    "daily_close",
-    "money",
-    "invoicing",
-    "customers",
-    "books",
-    "loyalty",
-    "growth",
-    "assistant",
-    "agents",
-    "flows",
-    "campaigns",
-    "cards",
-    "online_shop",
-    "agent_earnings",
-    "pickup_point",
-    "academy",
-    "deliveries",
-    "team",
-    "people",
-    "projects",
-    "documents",
-    "branches_devices",
-    "plans_billing",
-    "driver",
-    "brand_settings"
-   ],
-   "reports": "reports",
-   "automations": "automations",
-   "emulators": "emulators",
-   "settings": "settings",
-   "storefront": [
-    "storefront",
-    "storefront_listings",
-    "storefront_orders",
-    "storefront_payouts"
-   ]
-  },
-  {
    "service": "attendance",
    "family": "lynkattend",
    "overview": "attendance",
@@ -458,6 +417,48 @@
    "automations": "automations",
    "emulators": "survey_emulators",
    "settings": "settings"
+  },
+  {
+   "service": "business",
+   "family": null,
+   "overview": "business",
+   "lists": [
+    "daily_close",
+    "money",
+    "invoicing",
+    "customers",
+    "books",
+    "loyalty",
+    "growth",
+    "assistant",
+    "agents",
+    "flows",
+    "campaigns",
+    "cards",
+    "online_shop",
+    "agent_earnings",
+    "pickup_point",
+    "academy",
+    "deliveries",
+    "team",
+    "people",
+    "projects",
+    "documents",
+    "branches_devices",
+    "plans_billing",
+    "driver",
+    "brand_settings"
+   ],
+   "reports": "reports",
+   "automations": "automations",
+   "emulators": "emulators",
+   "settings": "settings",
+   "storefront": [
+    "storefront",
+    "storefront_listings",
+    "storefront_orders",
+    "storefront_payouts"
+   ]
   }
  ],
  "header_ways_in": {
@@ -662,10 +663,10 @@
   "survey",
   "survey_results",
   "storefront",
-  "storefront_orders",
   "storefront_listings",
   "deliveries",
-  "delivery"
+  "delivery",
+  "storefront_orders"
  ],
  "history": {
   "agreed": "2026-12-01 (NAVIGATION UPDATE, master blueprint section 102; built from section 5, v0.139.0)",
@@ -826,6 +827,7 @@
     "survey-page",
     "vcard-card",
     "motion-driver-phone",
+    "sentry-control-room",
     "motion-dispatch-desk",
     "shop-page"
    ],

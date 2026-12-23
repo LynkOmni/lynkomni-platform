@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
+ "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
  "texts": {
   "nm_academy": "Курсы и обучение",
   "nm_acc": "Бухгалтерия",
@@ -20,6 +20,7 @@
   "nm_cctv": "Камеры видеонаблюдения",
   "nm_cdisplay": "Маленький экран над стойкой",
   "nm_chat": "Деловой чат",
+  "nm_check": "Проверка",
   "nm_checkout": "Ссылки и QR для оплаты",
   "nm_compare_title": "Что мне нужно?",
   "nm_crest": "Кредитная карта",

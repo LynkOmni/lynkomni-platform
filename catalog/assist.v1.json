@@ -1919,6 +1919,26 @@
    "offline": "device"
   },
   {
+   "id": "check_explain",
+   "area": "checks",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person",
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 7,
+   "status": "planned",
+   "note": "LynkAssist's LynkCheck skill (CHECK UPDATE 117.10): explains a result, lists what is missing, guides a person through a check and drafts a flow; it never decides about a person, never opens an ID picture, and its own actions carry a helper proof",
+   "offline": "device"
+  },
+  {
    "id": "market_find",
    "area": "market",
    "class": "A",

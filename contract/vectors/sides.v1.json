@@ -1211,6 +1211,14 @@
    "side": "external"
   },
   {
+   "address": "/check",
+   "side": "internal"
+  },
+  {
+   "address": "/external/check",
+   "side": "external"
+  },
+  {
    "address": "/",
    "side": "internal"
   },
@@ -2499,6 +2507,14 @@
   {
    "path": "/external/motion/checks/new",
    "kind": "mirrored"
+  },
+  {
+   "path": "/check",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/check",
+   "kind": "mirrored"
   }
  ],
  "twins": [
@@ -2925,6 +2941,10 @@
   {
    "workspace": "/motion/checks/new",
    "storefront": "/external/motion/checks/new"
+  },
+  {
+   "workspace": "/check",
+   "storefront": "/external/check"
   }
  ]
 }
