@@ -76,7 +76,7 @@ class ServiceRegister(unittest.TestCase):
         self.assertEqual(imports("ccview.ts"), {"inboxlive", "service.generated", "errorbox", "datagrid", "caview"})
         # the assistant that answers first (CHT-02) needs LynkChat's inbox, the registers and the shared fingerprint, and no other product
         self.assertEqual(imports("chatassist.ts"), {"inboxlive", "service.generated", "agents.generated", "bizcal", "sha256"})
-        self.assertEqual(imports("caview.ts"), {"chatassist", "inboxlive", "service.generated", "datagrid"})
+        self.assertEqual(imports("caview.ts"), {"chatassist", "service.generated", "datagrid"})
 
     def test_contact_centre_rules(self):
         cc = REG["contact_centre"]
