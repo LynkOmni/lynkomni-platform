@@ -4209,7 +4209,7 @@
     {
      "id": "true_reviews",
      "leader": "Customer reviews",
-     "lynkomni": "Not yet: reviews only from confirmed orders (LOREV-), with pictures, the seller's answer and no paid reviews",
+     "lynkomni": "Reviews only from people who received the item, once for each order, with the seller's one answer and no paid reviews. Not yet: pictures in a review",
      "built": false,
      "build_in": "7"
     },
@@ -4230,16 +4230,16 @@
     {
      "id": "buyer_protection",
      "leader": "A guarantee when an item does not arrive or is not as described",
-     "lynkomni": "Not yet: one place to report a problem; paid but not delivered is always owed back, through the licensed provider",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "One place to report a problem; a shop that does not answer in 48 hours, or an answer the buyer does not accept, goes to a person at LynkSupport; money comes back through the licensed partner, never more than was paid",
+     "built": true,
+     "where": "services/market.py report, offer and decide, ts/src/marketcare.ts mcReportHtml"
     },
     {
      "id": "easy_returns",
      "leader": "Free returns on many items",
-     "lynkomni": "Not yet: returns followed step by step, by each seller's stated rules",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Each shop's own return rule shows before anyone pays and holds from the day of the order; the return is followed step by step and the price is owed back as soon as the shop has the item",
+     "built": true,
+     "where": "core/market.py may_return, services/market.py ask_return and move_return, ts/src/marketcare.ts mcReturnHtml"
     },
     {
      "id": "pickup_or_delivery",

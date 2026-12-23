@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { mkAlertDue, mkBasketWays, mkBuyAgain, mkCompare, mkCounts, mkDeliveryChoices, mkFind, mkMayMove, mkOpenCategories, mkOwedBack, mkOwnFee, mkPublicPage, mkShownState, mkTotals, mkWords } from "../src/market.js";
+import { mkAlertDue, mkBasketWays, mkBuyAgain, mkCompare, mkCounts, mkDeliveryChoices, mkFind, mkMayMove, mkMayReturn, mkMayReview, mkMostBack, mkOpenCategories, mkOwedBack, mkOwnFee, mkProblemKinds, mkPublicPage, mkReviewProblem, mkShownState, mkTotals, mkWords } from "../src/market.js";
 import type { MkListing } from "../src/market.js";
 
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/market.v1.json", import.meta.url), "utf8"));
@@ -20,4 +20,8 @@ test("LynkMarket compares, receives, charges and tells like the Python rules", (
 });
 test("LynkMarket's orders move, end and pay back like the Python rules", () => {
   same("moves", V.moves, (c) => mkMayMove(c.step, c.to, c.who)); V.ends.forEach((c: any) => assert.deepEqual([mkOwedBack(67000, c.step), mkShownState(c.step)], [c.owed_back, c.shown]));
+});
+test("problems, returns and reviews follow the Python rules", () => {
+  same("kinds", V.problem_kinds, (c) => mkProblemKinds(c.step, c.since, c.now)); same("back", V.most_back, (c) => mkMostBack(c.lines, c.delivery, c.already, c.picked)); same("return", V.may_return, (c) => mkMayReturn(c.rule, c.category, c.received, c.now));
+  same("review", V.review, (c) => mkReviewProblem(c.stars, c.text)); same("may", V.may_review, (c) => mkMayReview(c.step, c.received, c.now));
 });

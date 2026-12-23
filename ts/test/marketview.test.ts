@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkAct, mkAddress, mkAlertsDue, mkBasketCount, mkHtml, mkInput, mkReceive, mkStart } from "../src/marketview.js";
+import type { McOrder } from "../src/marketcare.js";
 import type { MkLook, MkWorld } from "../src/marketview.js";
 import type { MkListing } from "../src/market.js";
 
@@ -73,4 +74,27 @@ test("buying again shows today's price first and puts only what is sold in the b
 test("a shared list shows its items still sold and nothing that belongs to its owner", () => {
   const w = world(), s = mkStart(); s.place = { at: "list", name: "<b>Party", items: ["a", "w", "gone"] }; const h = mkHtml(s, w, look);
   assert.match(h, /&#60;b&#62;Party/); assert.match(h, /mk:item:a/); assert.doesNotMatch(h, /mk:item:w|mk:keep|mk:share|mk:dropl/);
+});
+const order = (o: Partial<McOrder> = {}): McOrder => ({ order: "O1", shop: "s1", when: "", step: "received", since: 1000, delivery: 50, back: 0, cash: false, rule: { days: 14, who_pays: "shop" }, problem: null, rets: {}, revs: {}, owed: null,
+  lines: [{ id: "a", name: "Rice", category: "pantry", price: 300, currency: "KES", qty: 2 }, { id: "c", name: "Soup", category: "restaurants", price: 800, currency: "KES", qty: 1 }], ...o });
+test("an order offers only the help that is possible, and a problem reaches the shop once it is complete", () => {
+  const w = world({ now: 2000 }), s = mkStart(); s.past = [order()]; mkAct(s, w, "order:O1"); let h = mkHtml(s, w, look); for (const a of ["report", "return", "review"]) assert.match(h, new RegExp(`mk:${a}:O1`));
+  mkAct(s, w, "report:O1"); assert.equal(mkAct(s, w, "send:report"), null); assert.match(mkHtml(s, w, look), /mk_need_kind_how/);
+  mkAct(s, w, "kind:damaged"); assert.equal(mkAct(s, w, "send:report"), null); assert.match(mkHtml(s, w, look), /mk_need_item_how/);
+  mkAct(s, w, "pick:a"); assert.match(mkHtml(s, w, look), /mk_up_to\(amount=KES 600\)/); mkAct(s, w, "pick:c"); assert.match(mkHtml(s, w, look), /mk_up_to\(amount=KES 1450\)/);   // 600 + 800 + the delivery 50
+  assert.equal(mkAct(s, world({ now: 2000, online: false }), "send:report"), null); assert.equal(mkAct(s, w, "send:report"), "send"); assert.equal(s.past[0]!.problem?.step, "open");
+  h = mkHtml(s, w, look); assert.match(h, /mk_p_open\(n=48\)/); assert.doesNotMatch(h, /mk:report:O1/);
+});
+test("food is not offered for return, and a late order offers less", () => {
+  const w = world({ now: 2000 }), s = mkStart(); s.past = [order()]; mkAct(s, w, "return:O1"); const h = mkHtml(s, w, look); assert.match(h, /mk:pick:a/); assert.doesNotMatch(h, /mk:pick:c/);
+  const late = world({ now: 1000 + 14 * 86400 }); mkAct(s, late, "order:O1"); assert.doesNotMatch(mkHtml(s, late, look), /mk:return:O1/); assert.match(mkHtml(s, late, look), /mk:report:O1/);
+});
+test("a review needs an item and stars and holds no contact details", () => {
+  const w = world({ now: 2000 }), s = mkStart(); s.past = [order()]; mkAct(s, w, "review:O1"); mkAct(s, w, "only:a"); assert.equal(mkAct(s, w, "send:review"), null); assert.match(mkHtml(s, w, look), /mk_need_stars_how/);
+  mkAct(s, w, "star:2"); mkInput(s, "caretext", "call 0788 123 456", () => null); assert.equal(mkAct(s, w, "send:review"), null); assert.match(mkHtml(s, w, look), /mk_no_contact_how/);
+  mkInput(s, "caretext", "Not <fresh>", () => null); assert.match(mkHtml(s, w, look), /Not &#60;fresh/); assert.equal(mkAct(s, w, "send:review"), "send"); assert.deepEqual(s.past[0]!.revs, { a: 2 });
+});
+test("a shop's return rule shows before anyone pays", () => {
+  const w = world(), s = run(w, "item:a"); assert.match(mkHtml(s, w, look), /mk_r_none/); w.shops[0]!.returns = { days: 14, who_pays: "shop" }; assert.match(mkHtml(s, w, look), /mk_r_days\(n=14\) mk_r_shop/);
+  assert.doesNotMatch(mkHtml(run(w, "item:c"), w, look), /mk_r_/);   // food
 });

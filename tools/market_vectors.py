@@ -71,6 +71,13 @@ def vectors():
     steps = list(M.ORDERS["steps"])
     out["moves"] = [{"step": a, "to": b, "who": w, "out": M.may_move(a, b, w)} for a in steps for b in steps for w in ("buyer", "shop", "cloud")]
     out["ends"] = [{"step": a, "owed_back": M.owed_back(67000, a), "shown": M.shown_state(a)} for a in steps]
+    h, d, t = 3600, M.DAY, NOW
+    out["problem_kinds"] = [{"step": a, "since": t, "now": n, "out": M.problem_kinds(a, t, n)} for a in steps for n in (t, t + 24 * h - 1, t + 24 * h, t + 30 * d - 1, t + 30 * d)]
+    ln = [{"listing": "a", "price": 30000, "qty_milli": 2000}, {"listing": "b", "price": 333, "qty_milli": 1500}]
+    out["most_back"] = [{"lines": ln, "delivery": 1500, "already": b, "picked": p, "out": M.most_back(ln, 1500, b, p)} for b in (0, 60000, 62000) for p in (["a"], ["b"], ["a", "b"], [])]
+    out["may_return"] = [{"rule": r, "category": c, "received": t, "now": n, "out": M.may_return(r, c, t, n)} for r in (None, {"days": 14, "who_pays": "shop"}, {"days": 0, "who_pays": "shop"}, {"days": 366, "who_pays": "buyer"}, {"days": 14, "who_pays": "friend"}) for c in ("electronics", "restaurants", "courses") for n in (t, t + 14 * d - 1, t + 14 * d)]
+    out["review"] = [{"stars": n, "text": x, "out": M.review_problem(n, x)} for n, x in ((5, ""), (0, ""), (6, ""), (3, "Fresh, 2 kg for 5000"), (4, "me@shop.example"), (4, "Call 0788 123 456"), (4, "٠٧٨٨١٢٣٤٥٦"), (4, "see www.x.example"), (1, "a" * 1000), (1, "a" * 1001), (1, "\U0001F600" * 1000))]
+    out["may_review"] = [{"step": a, "received": t, "now": n, "out": M.may_review(a, t, n)} for a in ("received", "ready") for n in (t, t + 90 * d - 1, t + 90 * d)]
     return out
 
 

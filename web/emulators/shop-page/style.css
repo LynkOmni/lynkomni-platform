@@ -78,3 +78,7 @@
 .mk-choose label { display: flex; align-items: center; gap: 12px; min-block-size: 48px; padding: 8px 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); cursor: pointer; box-sizing: border-box; } .mk-choose label:has(input:checked) { border-color: var(--brand-ink); background: var(--brand-subtle); } .mk-choose label:has(input:checked) .mk-sub { color: var(--text-primary); }
 .mk-by { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; min-inline-size: 0; overflow-wrap: anywhere; } .mk-by .mk-sub { grid-column: 1 / -1; } .mk-fee { font-weight: 700; }
 .mk-keep { margin: 0; padding: 0; border: 0; display: grid; gap: 2px; min-inline-size: 0; } .mk-keep legend { font: 600 16px var(--font-heading); padding: 0; } .mk-keep .mk-pickme span { overflow-wrap: anywhere; min-inline-size: 0; }
+.mk textarea { min-block-size: 96px; padding: 12px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 16px var(--font-body); inline-size: 100%; box-sizing: border-box; resize: vertical; }
+.mk-help { display: grid; gap: 8px; } .mk-help button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; } .mk-offer { display: grid; gap: 8px; }
+.mk-starpick > div { display: flex; flex-wrap: wrap; gap: 8px; } .mk-starpick label { flex: 1 1 40px; justify-content: center; gap: 4px; padding: 8px 2px; }
+.mk-lines .mk-plain .mk-lname { grid-column: 1; }

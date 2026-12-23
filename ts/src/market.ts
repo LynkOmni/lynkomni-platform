@@ -174,3 +174,34 @@ export function mkMayMove(step: MkStep, to: MkStep, who: "buyer" | "shop" | "clo
 export const mkOwedBack = (paid: number, step: MkStep): number => (!STEPS[step]!.to.length && step !== "received" ? paid : 0);
 /** The one of the five states a person sees for this step. */
 export const mkShownState = (step: MkStep): string => STEPS[step]!.state;
+
+// ---- problems, returns and reviews: the same rules as core/market.py
+export interface MkLine { listing: string; price: number; qty_milli: number }
+export interface MkReturnRule { days: number; who_pays: string }
+const CONTACT = /[^\s@]+@[^\s@]+\.[^\s@]+|https?:\/\/|www\.|(?:\p{Nd}[\s().-]*){7,}/u, HOUR = 3600;
+export const mkLineValue = (l: MkLine): number => halfUp(BigInt(l.price) * BigInt(l.qty_milli), 1000n);
+/** What a buyer may report now. `since` is when it was received, or placed while it is still to come. */
+export function mkProblemKinds(step: MkStep, since: number, now: number): string[] {
+  if (step === "received" && now >= since + MARKET.problems.days * DAY) return [];
+  return Object.entries(MARKET.problems.kinds as Record<string, { steps: readonly string[]; after_hours?: number }>).filter(([, k]) => k.steps.includes(step) && now >= since + (k.after_hours ?? 0) * HOUR).map(([k]) => k);
+}
+/** The most that may be given back for the chosen items: what they cost, with the delivery when every item is meant, never more than is left. */
+export function mkMostBack(lines: readonly MkLine[], delivery: number, already: number, picked: readonly string[]): number {
+  const all = lines.every((l) => picked.includes(l.listing)), sum = (x: readonly MkLine[]): number => x.reduce((n, l) => n + mkLineValue(l), 0);
+  return Math.max(0, Math.min(sum(lines.filter((l) => picked.includes(l.listing))) + (all ? delivery : 0), sum(lines) + delivery - already));
+}
+export const mkOverdue = (askedAt: number, now: number): boolean => now >= askedAt + MARKET.problems.answer_hours * HOUR;
+export const mkReturnRuleOk = (r: MkReturnRule | null | undefined): boolean => !!r && whole(r.days) && r.days > 0 && r.days <= MARKET.returns.most_days && (MARKET.returns.who_pays as readonly string[]).includes(r.who_pays);
+/** null when this item can go back now, otherwise why not. The rule is the one on the day it was bought. */
+export function mkMayReturn(rule: MkReturnRule | null | undefined, category: string, receivedAt: number, now: number): null | "not_this_kind" | "no_returns" | "too_late" {
+  if (!(MARKET.returns.kinds as readonly string[]).includes(CATS[category]?.kind ?? "")) return "not_this_kind";
+  if (!mkReturnRuleOk(rule)) return "no_returns";
+  return now >= receivedAt + rule!.days * DAY ? "too_late" : null;
+}
+/** null when the review can be shown, otherwise why not. */
+export function mkReviewProblem(stars: number, text: string): null | "stars" | "too_long" | "contact_details" {
+  if (!whole(stars) || stars < 1 || stars > MARKET.reviews.stars) return "stars";
+  if ([...text].length > MARKET.reviews.longest_text) return "too_long";
+  return CONTACT.test(text) ? "contact_details" : null;
+}
+export const mkMayReview = (step: MkStep, receivedAt: number, now: number): boolean => step === "received" && now < receivedAt + MARKET.reviews.days * DAY;
