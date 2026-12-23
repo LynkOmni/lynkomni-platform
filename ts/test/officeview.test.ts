@@ -18,6 +18,7 @@ import { CS_PAGES } from "../src/successview.js";
 import { SD_PAGES } from "../src/serviceview.js";
 import { CC_PAGES } from "../src/ccview.js";
 import { FB_PAGES } from "../src/feedview.js";
+import { RD_PAGES } from "../src/readview.js";
 import { AG_PAGES } from "../src/agentview.js";
 import { FW_PAGES } from "../src/flowview.js";
 import { GR_PAGES } from "../src/growview.js";
@@ -49,7 +50,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EI_PAGES as readonly string[]).includes(p.id) && !(CU_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EI_PAGES as readonly string[]).includes(p.id) && !(CU_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(RD_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("the service desk starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
@@ -748,4 +749,20 @@ test("Bills received are drafts until a person confirms; an e-invoice's figures 
   v.input("of:bn:f:total", "2750.00"); v.act("of:bn:agree:total"); v.act("of:bn:confirm"); assert.equal(v.bn.note!.text, EN["bi_ok_confirmed"]); assert.equal(v.acc.books.bills.length, bills + 2);
   const u = X.waiting()[0]!; v.act(`of:bn:open:${u.id}`); v.act("of:bn:confirm"); assert.equal(v.bn.note!.text, EN["bi_why_supplier"]); v.input("of:bn:f:reason", "not_ours"); v.act("of:bn:refuse"); assert.equal(X.waiting().length, 0);
   assert.equal(v.bn.fileIn("of:bn:photo", new TextEncoder().encode("a,b")), true); assert.equal(v.bn.note!.text, EN["bi_why_type"]); clean();
+});
+test("LynkAssist's suggestions: off until switched on, nothing changes before Confirm, and each service shows its own part", () => {
+  const v = view(), clean = (s: "lynkassist" | "lynkacc" | "lynkinv" | "lynkcrm", p: string): string => { const h = v.draw(s, p); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/.{30}(MISSING:\w+|undefined|NaN)/)?.[0]); return h; };
+  assert.ok(clean("lynkassist", "ag_suggest").includes(EN["rd_on_how"]!)); assert.ok(!clean("lynkassist", "ag_suggest").includes("of:rd:on"), "an accountant asks the owner or a manager");
+  v.input("of:rd:who", "u-jean"); v.act("of:rd:on"); assert.equal(v.rd.note!.text, EN["rd_ok_on"]); assert.ok(clean("lynkassist", "ag_suggest").includes(EN["rd_contract_soon"]!));
+  v.act("of:rd:look"); assert.ok(v.rd.note!.ok, v.rd.note!.text); clean("lynkassist", "ag_outlook"); clean("lynkassist", "ag_agents");
+  // The business's own figures: a bank line that names a customer's invoice is suggested, and confirming it settles the invoice.
+  const B = v.acc.books, day = v.rd.X.today(); assert.ok(B.sale({ date: day, net: 120_000, taxBp: 0, way: "credit", ref: "INV-77", by: "u-amina", customer: "Northwind Traders" }).ok);
+  const l = B.addBankLine({ date: day, amount: 120_000, ref: "TRF 9", desc: "NORTHWIND INV-77" }); assert.ok(l.ok); v.act("of:rd:look"); const s = v.rd.X.open("acc").find((x) => x.subject === l.id)!;
+  assert.ok(s); assert.equal(B.owedBy("Northwind Traders"), 120_000); v.act(`of:rd:yes:${s.id}`); assert.equal(v.rd.note!.text, EN["rd_ok_confirmed"]); assert.equal(B.owedBy("Northwind Traders"), 0);
+  // The sample is a business of its own: the books stay as they are.
+  const entries = B.entries.length; v.act("of:rd:sample"); const h = clean("lynkassist", "ag_suggest"); for (const w of ["rd_sample_on", "rd_tie", "rd_signs", "rd_k_coding"]) assert.ok(h.includes(EN[w]!), w);
+  const out = clean("lynkassist", "ag_outlook"); assert.ok(out.includes("Tailspin Toys")); assert.ok(out.includes(EN["rd_col_low"]!)); assert.ok(!clean("lynkcrm", "crm_assist").includes("Tailspin Toys")); assert.ok(clean("lynkinv", "inv_assist").includes("Tailspin Toys")); assert.ok(clean("lynkacc", "acc_assist").includes("Contoso Cleaning"));
+  const c = v.rd.X.open("files")[0]!; v.act(`of:rd:yes:${c.id}`); assert.equal(v.rd.note!.text, EN["rd_why_unsure"]); v.input(`of:rd:f:t${c.id}renewal`, "manual"); v.act(`of:rd:agree:${c.id}:notice_days`); assert.equal(v.rd.note!.text, EN["of_done"]); v.act(`of:rd:yes:${c.id}`); assert.equal(v.rd.note!.text, EN["rd_ok_confirmed"]);
+  const odd = v.rd.X.open("inv")[0]!; v.act(`of:rd:no:${odd.id}`); assert.equal(v.rd.note!.ok, false); v.input(`of:rd:f:why${odd.id}`, "Holiday"); v.act(`of:rd:no:${odd.id}`); assert.equal(v.rd.note!.text, EN["rd_ok_refused"]); clean("lynkassist", "ag_outlook");
+  v.input("of:ag:who", "grace"); v.input("of:ag:f:why", "Checking"); v.act("of:ag:stop_all"); v.act("of:rd:look"); assert.equal(v.rd.note!.text, EN["ag_why_stopped"], "one stop switch for every agent"); assert.equal(B.entries.length, entries); v.act("of:rd:mine"); clean("lynkassist", "ag_suggest");
 });
