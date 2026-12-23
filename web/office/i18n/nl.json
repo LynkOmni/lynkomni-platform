@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "e6c31e1d0b40b477794a7e92643b138d446247b7961d0f6bff42feff94248386",
+ "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
  "texts": {
   "of_act_cash": "Contant ontvangen: {amount}",
   "of_act_created": "Toegevoegd op {date}",
@@ -8268,6 +8268,8 @@
   "dr_why_own": "Iedereen koppelt alleen de eigen e-mail en agenda.",
   "dr_why_connect": "Er is niets gekoppeld. Koppel eerst uw e-mail of agenda.",
   "dr_why_brought": "Alleen wie dit heeft opgehaald, kan het verwijderen.",
-  "dr_why_meeting": "Geef een titel, een toekomstige datum en tijd, en een duur in minuten."
+  "dr_why_meeting": "Geef een titel, een toekomstige datum en tijd, en een duur in minuten.",
+  "crl_ev_job_done": "Bezoek afgerond",
+  "crl_ev_job_failed": "Bezoek niet voltooid"
  }
 }

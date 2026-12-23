@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "e6c31e1d0b40b477794a7e92643b138d446247b7961d0f6bff42feff94248386",
+ "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
  "texts": {
   "of_act_cash": "Kuɗin hannu da aka karɓa: {amount}",
   "of_act_created": "An ƙara a {date}",
@@ -8268,6 +8268,8 @@
   "dr_why_own": "Kowane mutum yana haɗa nasa imel da kalanda ne kaɗai.",
   "dr_why_connect": "Ba a haɗa komai ba. Fara haɗa imel ko kalandarka.",
   "dr_why_brought": "Wanda ya shigo da wannan ne kaɗai zai iya cirewa.",
-  "dr_why_meeting": "Bayar da take, kwanan wata da lokaci na gaba, da tsawo a mintuna."
+  "dr_why_meeting": "Bayar da take, kwanan wata da lokaci na gaba, da tsawo a mintuna.",
+  "crl_ev_job_done": "An gama ziyarar",
+  "crl_ev_job_failed": "Ba a kammala ziyarar ba"
  }
 }

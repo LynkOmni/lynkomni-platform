@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "e6c31e1d0b40b477794a7e92643b138d446247b7961d0f6bff42feff94248386",
+ "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
  "texts": {
   "of_act_cash": "Kontanter mottagna: {amount}",
   "of_act_created": "Tillagd {date}",
@@ -8268,6 +8268,8 @@
   "dr_why_own": "Var och en ansluter bara sin egen e-post och kalender.",
   "dr_why_connect": "Inget är anslutet. Anslut din e-post eller kalender först.",
   "dr_why_brought": "Bara den som hämtade in detta kan ta bort det.",
-  "dr_why_meeting": "Ange en titel, ett kommande datum och klockslag, och en längd i minuter."
+  "dr_why_meeting": "Ange en titel, ett kommande datum och klockslag, och en längd i minuter.",
+  "crl_ev_job_done": "Besöket är utfört",
+  "crl_ev_job_failed": "Besöket slutfördes inte"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "e6c31e1d0b40b477794a7e92643b138d446247b7961d0f6bff42feff94248386",
+ "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
  "texts": {
   "of_act_cash": "Primljena gotovina: {amount}",
   "of_act_created": "Dodano {date}",
@@ -8268,6 +8268,8 @@
   "dr_why_own": "Svako povezuje samo svoju e-poštu i kalendar.",
   "dr_why_connect": "Ništa nije povezano. Prvo povežite e-poštu ili kalendar.",
   "dr_why_brought": "Ukloniti može samo osoba koja je ovo unijela.",
-  "dr_why_meeting": "Navedite naslov, budući datum i vrijeme te trajanje u minutama."
+  "dr_why_meeting": "Navedite naslov, budući datum i vrijeme te trajanje u minutama.",
+  "crl_ev_job_done": "Posjeta obavljena",
+  "crl_ev_job_failed": "Posjeta nije završena"
  }
 }

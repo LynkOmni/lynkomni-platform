@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "e6c31e1d0b40b477794a7e92643b138d446247b7961d0f6bff42feff94248386",
+ "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
  "texts": {
   "of_act_cash": "受け取った現金: {amount}",
   "of_act_created": "{date} に追加",
@@ -8268,6 +8268,8 @@
   "dr_why_own": "各自が接続できるのは自分のメールとカレンダーだけです。",
   "dr_why_connect": "何も接続されていません。先にメールかカレンダーを接続してください。",
   "dr_why_brought": "削除できるのは取り込んだ本人だけです。",
-  "dr_why_meeting": "タイトル、これからの日時、所要時間（分）を入力してください。"
+  "dr_why_meeting": "タイトル、これからの日時、所要時間（分）を入力してください。",
+  "crl_ev_job_done": "訪問完了",
+  "crl_ev_job_failed": "訪問は完了しませんでした"
  }
 }

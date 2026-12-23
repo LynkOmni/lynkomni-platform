@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "e6c31e1d0b40b477794a7e92643b138d446247b7961d0f6bff42feff94248386",
+ "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
  "texts": {
   "of_act_cash": "Espèces reçues : {amount}",
   "of_act_created": "Ajouté le {date}",
@@ -8268,6 +8268,8 @@
   "dr_why_own": "Chacun connecte uniquement ses propres e-mails et son propre agenda.",
   "dr_why_connect": "Rien n'est connecté. Connectez d'abord vos e-mails ou votre agenda.",
   "dr_why_brought": "Seule la personne qui l'a apporté peut le retirer.",
-  "dr_why_meeting": "Donnez un titre, une date et une heure à venir, et une durée en minutes."
+  "dr_why_meeting": "Donnez un titre, une date et une heure à venir, et une durée en minutes.",
+  "crl_ev_job_done": "Visite effectuée",
+  "crl_ev_job_failed": "Visite non terminée"
  }
 }

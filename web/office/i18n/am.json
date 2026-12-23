@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "e6c31e1d0b40b477794a7e92643b138d446247b7961d0f6bff42feff94248386",
+ "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
  "texts": {
   "of_act_cash": "የተቀበለ ጥሬ ገንዘብ: {amount}",
   "of_act_created": "{date} ላይ ታክሏል",
@@ -8268,6 +8268,8 @@
   "dr_why_own": "እያንዳንዱ ሰው የራሱን ኢሜይልና የቀን መቁጠሪያ ብቻ ያገናኛል።",
   "dr_why_connect": "ምንም አልተገናኘም። መጀመሪያ ኢሜይልዎን ወይም የቀን መቁጠሪያዎን ያገናኙ።",
   "dr_why_brought": "ይህን ማስወገድ የሚችለው ያመጣው ሰው ብቻ ነው።",
-  "dr_why_meeting": "ርዕስ፣ የሚመጣ ቀንና ሰዓት፣ እንዲሁም ርዝመት በደቂቃ ይስጡ።"
+  "dr_why_meeting": "ርዕስ፣ የሚመጣ ቀንና ሰዓት፣ እንዲሁም ርዝመት በደቂቃ ይስጡ።",
+  "crl_ev_job_done": "ጉብኝቱ ተጠናቋል",
+  "crl_ev_job_failed": "ጉብኝቱ አልተጠናቀቀም"
  }
 }

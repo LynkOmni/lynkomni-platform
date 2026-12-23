@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "e6c31e1d0b40b477794a7e92643b138d446247b7961d0f6bff42feff94248386",
+ "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
  "texts": {
   "of_act_cash": "Natanggap na cash: {amount}",
   "of_act_created": "Idinagdag noong {date}",
@@ -8268,6 +8268,8 @@
   "dr_why_own": "Sariling email at kalendaryo lamang ang ikinokonekta ng bawat tao.",
   "dr_why_connect": "Walang nakakonekta. Ikonekta muna ang iyong email o kalendaryo.",
   "dr_why_brought": "Ang nagpasok lamang nito ang makapag-aalis nito.",
-  "dr_why_meeting": "Magbigay ng pamagat, darating na petsa at oras, at haba sa minuto."
+  "dr_why_meeting": "Magbigay ng pamagat, darating na petsa at oras, at haba sa minuto.",
+  "crl_ev_job_done": "Tapos na ang pagbisita",
+  "crl_ev_job_failed": "Hindi natapos ang pagbisita"
  }
 }

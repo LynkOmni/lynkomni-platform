@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "e6c31e1d0b40b477794a7e92643b138d446247b7961d0f6bff42feff94248386",
+ "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
  "texts": {
   "of_act_cash": "النقد المستلم: {amount}",
   "of_act_created": "أُضيف في {date}",
@@ -8268,6 +8268,8 @@
   "dr_why_own": "كل شخص يربط بريده وتقويمه فقط.",
   "dr_why_connect": "لا يوجد شيء متصل. اربط بريدك أو تقويمك أولًا.",
   "dr_why_brought": "لا يستطيع إزالته إلا من أحضره.",
-  "dr_why_meeting": "أدخل عنوانًا، وتاريخًا ووقتًا قادمين، والمدة بالدقائق."
+  "dr_why_meeting": "أدخل عنوانًا، وتاريخًا ووقتًا قادمين، والمدة بالدقائق.",
+  "crl_ev_job_done": "تمت الزيارة",
+  "crl_ev_job_failed": "لم تكتمل الزيارة"
  }
 }

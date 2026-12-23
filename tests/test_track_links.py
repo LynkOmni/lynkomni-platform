@@ -149,6 +149,34 @@ class InTheCloud(unittest.TestCase):
         self.assertEqual(t.ask(code, "pickup", "p9", points=("p1",), now=T0 + 20)["why"], "choose_point")
         self.assertTrue(t.ask(code, "pickup", "p1", points=("p1",), now=T0 + 20)["ok"])
 
+    def test_the_shipment_card_in_a_chat_shows_steps_and_opens_the_trackers_own_request(self):
+        """motion-chat: never who carries it or where; only what the business takes; never offline; one link for each card."""
+        from unittest import mock
+        self.deliver("requested")
+        chat = self.p.office_chat
+        with mock.patch.object(chat, "now", lambda: T0 + 70):
+            conv = chat.open(self.m)
+            c = chat.card(self.m, conv, "shipment", self.dlv)
+            self.assertEqual((c["service"], c["body"]["step"], c["actions"]), ("lynktrace", "requested", []))
+            self.assertNotIn(self.dlv, json.dumps(c["body"]))
+            self.assertEqual(sorted(c["body"]), ["ended", "eta", "late", "progress", "state", "step", "steps"])
+            for a in ("new_time", "place"):
+                self.p.track_links.take(self.m, a, True, "owner")
+            self.assertEqual(chat.card(self.m, conv, "shipment", self.dlv)["actions"], ["leave_with", "reschedule"])
+            self.assertEqual(chat.card(self.m, conv, "shipment", self.dlv, online=False)["actions"], [])
+            urls = [chat.act(self.m, conv, "shipment", self.dlv, "reschedule") for _ in range(7)]
+            self.assertEqual((urls[0]["opens"], urls[0]["request"]), ("lynktrace", "new_time"))
+            self.assertIsNone(self.p.track_links.open(urls[0]["url"].split("#")[1], T0 + 71))
+            self.assertIn("new_time", self.p.track_links.open(urls[6]["url"].split("#")[1], T0 + 71)["can"])
+            with self.assertRaises(ValueError):
+                chat.card("someone-else", chat.open("someone-else"), "shipment", self.dlv)
+        self.ev("DeliveryPickedUp", {"delivery_id": self.dlv}, 120)
+        self.assertEqual(chat.card(self.m, conv, "shipment", self.dlv)["actions"], [], "it is on its way: too late")
+        with self.assertRaises(PermissionError):
+            chat.act(self.m, conv, "shipment", self.dlv, "reschedule")
+        for e in self.p.c.store.since(self.m):
+            self.assertNotIn("#", json.dumps(e["payload"]))
+
 
 if __name__ == "__main__":
     unittest.main()

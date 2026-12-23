@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "e6c31e1d0b40b477794a7e92643b138d446247b7961d0f6bff42feff94248386",
+ "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
  "texts": {
   "of_act_cash": "Pesa taslimu zilizopokelewa: {amount}",
   "of_act_created": "Imeongezwa {date}",
@@ -8268,6 +8268,8 @@
   "dr_why_own": "Kila mtu huunganisha barua pepe na kalenda yake mwenyewe pekee.",
   "dr_why_connect": "Hakuna kilichounganishwa. Unganisha barua pepe au kalenda yako kwanza.",
   "dr_why_brought": "Aliyeleta hii pekee ndiye anayeweza kuiondoa.",
-  "dr_why_meeting": "Weka kichwa, tarehe na saa ya baadaye, na muda kwa dakika."
+  "dr_why_meeting": "Weka kichwa, tarehe na saa ya baadaye, na muda kwa dakika.",
+  "crl_ev_job_done": "Ziara imekamilika",
+  "crl_ev_job_failed": "Ziara haikukamilika"
  }
 }

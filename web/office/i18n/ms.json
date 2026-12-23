@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "e6c31e1d0b40b477794a7e92643b138d446247b7961d0f6bff42feff94248386",
+ "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
  "texts": {
   "of_act_cash": "Tunai diterima: {amount}",
   "of_act_created": "Ditambah pada {date}",
@@ -8268,6 +8268,8 @@
   "dr_why_own": "Setiap orang hanya menyambungkan e-mel dan kalendar miliknya.",
   "dr_why_connect": "Tiada yang disambungkan. Sambungkan e-mel atau kalendar anda dahulu.",
   "dr_why_brought": "Hanya orang yang membawanya masuk boleh membuangnya.",
-  "dr_why_meeting": "Berikan tajuk, tarikh dan masa akan datang, serta tempoh dalam minit."
+  "dr_why_meeting": "Berikan tajuk, tarikh dan masa akan datang, serta tempoh dalam minit.",
+  "crl_ev_job_done": "Lawatan selesai",
+  "crl_ev_job_failed": "Lawatan tidak selesai"
  }
 }

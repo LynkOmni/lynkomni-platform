@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "e6c31e1d0b40b477794a7e92643b138d446247b7961d0f6bff42feff94248386",
+ "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
  "texts": {
   "of_act_cash": "Owó ọwọ́ tí a gbà: {amount}",
   "of_act_created": "A fi kún un ní {date}",
@@ -8268,6 +8268,8 @@
   "dr_why_own": "Ẹnì kọ̀ọ̀kan ń so ímeèlì àti kàlẹ́ńdà tirẹ̀ nìkan pọ̀.",
   "dr_why_connect": "Kò sí ohun tí a so pọ̀. Ẹ kọ́kọ́ so ímeèlì tàbí kàlẹ́ńdà yín pọ̀.",
   "dr_why_brought": "Ẹni tó mú èyí wọlé nìkan ló lè yọ ọ́ kúrò.",
-  "dr_why_meeting": "Ẹ fi àkọlé, ọjọ́ àti àkókò tó ń bọ̀, àti gígùn ní ìṣẹ́jú sílẹ̀."
+  "dr_why_meeting": "Ẹ fi àkọlé, ọjọ́ àti àkókò tó ń bọ̀, àti gígùn ní ìṣẹ́jú sílẹ̀.",
+  "crl_ev_job_done": "Ìbẹ̀wò ti parí",
+  "crl_ev_job_failed": "Ìbẹ̀wò kò parí"
  }
 }

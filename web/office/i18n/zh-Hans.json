@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "e6c31e1d0b40b477794a7e92643b138d446247b7961d0f6bff42feff94248386",
+ "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
  "texts": {
   "of_act_cash": "已收现金：{amount}",
   "of_act_created": "{date} 添加",
@@ -8268,6 +8268,8 @@
   "dr_why_own": "每个人只能连接自己的邮箱和日历。",
   "dr_why_connect": "尚未连接。请先连接您的邮箱或日历。",
   "dr_why_brought": "只有导入此项的人可以移除它。",
-  "dr_why_meeting": "请填写标题、将来的日期和时间，以及分钟数。"
+  "dr_why_meeting": "请填写标题、将来的日期和时间，以及分钟数。",
+  "crl_ev_job_done": "上门已完成",
+  "crl_ev_job_failed": "上门未完成"
  }
 }

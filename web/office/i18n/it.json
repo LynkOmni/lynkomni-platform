@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "e6c31e1d0b40b477794a7e92643b138d446247b7961d0f6bff42feff94248386",
+ "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
  "texts": {
   "of_act_cash": "Contanti ricevuti: {amount}",
   "of_act_created": "Aggiunto il {date}",
@@ -8268,6 +8268,8 @@
   "dr_why_own": "Ognuno collega solo la propria email e il proprio calendario.",
   "dr_why_connect": "Non è collegato nulla. Collega prima la tua email o il tuo calendario.",
   "dr_why_brought": "Solo chi l'ha portato può toglierlo.",
-  "dr_why_meeting": "Indica un titolo, una data e un'ora future e una durata in minuti."
+  "dr_why_meeting": "Indica un titolo, una data e un'ora future e una durata in minuti.",
+  "crl_ev_job_done": "Visita effettuata",
+  "crl_ev_job_failed": "Visita non completata"
  }
 }

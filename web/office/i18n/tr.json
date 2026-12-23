@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "e6c31e1d0b40b477794a7e92643b138d446247b7961d0f6bff42feff94248386",
+ "source_sha256": "9e07a12ef1c4865a065227ed8edf65a42f3892c2d830b4b648bc2d9bd9dd2ac4",
  "texts": {
   "of_act_cash": "Alınan nakit: {amount}",
   "of_act_created": "{date} tarihinde eklendi",
@@ -8268,6 +8268,8 @@
   "dr_why_own": "Herkes yalnızca kendi e-postasını ve takvimini bağlar.",
   "dr_why_connect": "Hiçbir şey bağlı değil. Önce e-postanızı veya takviminizi bağlayın.",
   "dr_why_brought": "Bunu yalnızca getiren kişi kaldırabilir.",
-  "dr_why_meeting": "Bir başlık, ileri bir tarih ve saat ile dakika olarak süre girin."
+  "dr_why_meeting": "Bir başlık, ileri bir tarih ve saat ile dakika olarak süre girin.",
+  "crl_ev_job_done": "Ziyaret tamamlandı",
+  "crl_ev_job_failed": "Ziyaret tamamlanmadı"
  }
 }
