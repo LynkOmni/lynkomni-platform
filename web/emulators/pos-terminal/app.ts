@@ -22,7 +22,7 @@ import type { DsScreen, StatePictures } from "../../../ts/src/deviceshell.js";
 import type { Entry } from "../../../ts/src/shell.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
-import { StaffLock, deviceBanners, needsManager, raiseLocal, staffPicker, staffWhoRow, lockWhoButton } from "../../../ts/src/devicekit.js";
+import { StaffLock, deviceBanners, needsManager, raiseLocal, staffPicker, staffWhoRow, lockWhoButton, packDay } from "../../../ts/src/devicekit.js";
 import type { Line } from "../../../ts/src/notify.js";
 import { buildPack } from "../../../ts/src/assist.js";
 import { PeopleHub } from "../../../ts/src/peoplehub.js";
@@ -411,7 +411,7 @@ const DSH = new DeviceShell({
   },
   redraw: () => draw(),
   lines: () => S.lines.map((l) => ({ ...l })),
-  knowledge: () => KP(),
+  knowledge: () => KP(), packMade: () => packDay(locale()),
   crumbLabel: (p) => t(CRUMB[p] ?? "sample_shop"),
 });
 const CRUMB: Record<string, string> = { "/": "sample_shop", "/pos": "sell", "/pos/basket": "basket", "/pos/payment": "pay", "/pos/receipt": "receipt", "/pos/sales": "sales", "/pos/shifts": "count", "/business": "menu", "/business/team": "staff_title", "/business/online-shop": "shop_qr", "/services": "menu", "/crm": "menu", "/attendance/door": "ppl_door_title", "/queue/reception": "ppl_reception_title", "/queue/counter": "ppl_counter_title" };

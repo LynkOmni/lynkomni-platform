@@ -179,6 +179,13 @@ def language_packs(emulator):
             needed = imported_literals(emulator)
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if not k.startswith(out) or k in needed}} for lang, v in shared.items()}
         own = {lang: {**own[lang], "texts": {**shared[lang]["texts"], **own[lang]["texts"]}} for lang in own if lang in shared}
+    with open(os.path.join(ROOT, "catalog", "help.v1.json"), encoding="utf-8") as f:
+        helpreg = json.load(f)
+    level = helpreg["offline"]["pages"].get(emulator)
+    if level:                                                        # LynkFAQ's public articles, built into the pages the register names
+        want = {f"hp_a_{a['id']}_{x}" for a in helpreg["articles"] if a["audience"] == "everyone" for x in ["t", "s"] + ([f"b{i + 1}" for i in range(a["body"])] if level == "full" else [])}
+        arts = _packs(os.path.join(ROOT, helpreg["articles_from"]))
+        own = {lang: {**own[lang], "texts": {**{k: x for k, x in arts[lang]["texts"].items() if k in want}, **own[lang]["texts"]}} for lang in own}
     carried = [m for m in ("devicenote.ts", "keyboard.ts") if imports_part(emulator, m)]
     if carried:                                                      # the panel's plain lines and the drawn keyboard travel with every page that shows them
         import re

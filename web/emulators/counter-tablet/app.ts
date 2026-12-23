@@ -18,7 +18,7 @@ import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, pick, plai
 import type { Build } from "../../../ts/src/emulator.js";
 import { brandMark } from "../../../ts/src/brand.js";
 import { designedState, panelShell, sampleAccount } from "../../../ts/src/deviceshell.js";
-import { StaffLock, deviceBanners, knowledgeFor, raiseLocal, staffPicker, staffWhoRow, lockWhoButton } from "../../../ts/src/devicekit.js";
+import { StaffLock, deviceBanners, knowledgeFor, packDay, raiseLocal, staffPicker, staffWhoRow, lockWhoButton } from "../../../ts/src/devicekit.js";
 import type { Line } from "../../../ts/src/notify.js";
 /** MASTER UPDATE section 3: each person their own PIN on the tablet (samples; a real device keeps only a slow salted hash).
  *  8642 is Aline's sample duress PIN: the quiet limited view (selling for cash) opens and the alert leaves by the first path out. */
@@ -171,7 +171,7 @@ const DSH = panelShell({
   ],
   account: () => sampleAccount(t, "cashier", ["cashier", "manager", "owner"], t("sample_shop"), S.dark ? "dark" : "light", DATA.i18n[S.lang]?.native ?? S.lang, C.pack().sample ? t("sample_country") : C.pack().name),
   run: (a) => { if (a === "role:cashier" || a.startsWith("role:") || a.startsWith("business:")) return; if (a.startsWith("ntf:")) { const nid = a.split(":")[2]; LINES.forEach((l) => { if (l.nid === nid || a === "ntf:allread") { l.read = true; l.acknowledged = true; } }); return; } act(a); }, redraw: () => { syncPanel(); draw(); }, firstRun: true,
-  lines: () => LINES, knowledge: () => knowledgeFor(DATA.i18n, S.lang), crumbLabel: (p) => t(CRUMB[p] ?? "sample_shop"),
+  lines: () => LINES, knowledge: () => knowledgeFor(DATA.i18n, S.lang), packMade: () => packDay(C.locale()), crumbLabel: (p) => t(CRUMB[p] ?? "sample_shop"),
 });
 const CRUMB: Record<string, string> = { "/": "sample_shop", "/pos": "sell", "/stock": "stock", "/business": "business", "/pos/payment": "pay", "/pos/receipt": "receipt", "/pos/shifts": "count_cash", "/pos/tables": "tables", "/pos/kitchen": "kitchen", "/business/team": "staff", "/business/daily-close": "day_close", "/crm": "customers" };
 function syncPanel(): void { ($("#cLang") as HTMLSelectElement).value = S.lang; ($("#cDark") as HTMLInputElement).checked = S.dark; ($("#cOnline") as HTMLInputElement).checked = S.online; }

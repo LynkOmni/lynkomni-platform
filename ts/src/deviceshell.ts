@@ -32,6 +32,8 @@ export interface DsHost {
   lines?(): Line[];
   /** The offline knowledge pack for LynkAssist's Ask box in help (layer 1), in the device's language. */
   knowledge?(): KEntry[];
+  /** The day that pack was made, in the reader's language: said beside every answer given on the device. */
+  packMade?(): string;
   /** A word for a breadcrumb step's address. */
   crumbLabel?(path: string): string;
   /** FEEDBACK UPDATE: the service a suggestion or rating from this screen is about, with its name; null where none is offered (a
@@ -111,7 +113,7 @@ export class DeviceShell {
   /** LynkAssist's Ask box (layer 1 offline): answers from the saved help in the device's language, with its date. */
   askPart(): string {
     const k = this.h.knowledge ? this.h.knowledge() : [];
-    return askBox({ query: this.ask, results: this.ask ? lookup(k, this.ask) : [], online: this.h.sync().link !== "offline", builtOn: "", suggest: k.slice(0, 3).map((e) => e.q) }, this.h.t, this.h.icon);
+    return askBox({ query: this.ask, results: this.ask ? lookup(k, this.ask) : [], online: this.h.sync().link !== "offline", builtOn: this.h.packMade?.() ?? "", suggest: k.slice(0, 3).map((e) => e.q) }, this.h.t, this.h.icon);
   }
   /** The breadcrumb trail of the screen in view (from the address map), compact on small screens. */
   crumbs(compact: boolean): string {
@@ -221,7 +223,7 @@ export function panelShell(o: {
   st: PanelLike; t: SH.T; icon: SH.Icon; clock: (ms: number) => string;
   native(): string; region(): string; currency(): string; pending(): number; lastSync(): number | null;
   screen(): DsScreen; entries(): SH.Entry[]; account?: () => SH.Account | null; run(a: string): void; redraw(): void; firstRun?: boolean;
-  lines?: () => Line[]; knowledge?: () => KEntry[]; crumbLabel?: (path: string) => string;
+  lines?: () => Line[]; knowledge?: () => KEntry[]; packMade?: () => string; crumbLabel?: (path: string) => string;
 }): DeviceShell {
   const ctl = (name: string): HTMLInputElement | null => document.querySelector<HTMLInputElement>(`[data-ctl="${name}"]`);
   return new DeviceShell({
@@ -239,7 +241,7 @@ export function panelShell(o: {
       o.run(a);
     },
     redraw: o.redraw,
-    ...(o.lines ? { lines: o.lines } : {}), ...(o.knowledge ? { knowledge: o.knowledge } : {}), ...(o.crumbLabel ? { crumbLabel: o.crumbLabel } : {}),
+    ...(o.lines ? { lines: o.lines } : {}), ...(o.knowledge ? { knowledge: o.knowledge } : {}), ...(o.packMade ? { packMade: o.packMade } : {}), ...(o.crumbLabel ? { crumbLabel: o.crumbLabel } : {}),
   }, { firstRun: o.firstRun ?? true });
 }
 /** A sample signed-in person for a device (staff on a shop device): never a real person, a masked public id from core/ids.py. */
