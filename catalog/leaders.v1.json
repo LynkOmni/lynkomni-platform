@@ -3656,7 +3656,28 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
+   "johnny_tasks": [
+    "SUP-01",
+    "SUP-02",
+    "SUP-03",
+    "SUP-04",
+    "SUP-05",
+    "SUP-06",
+    "SUP-07",
+    "SUP-08",
+    "SUP-09",
+    "SUP-10",
+    "SUP-11",
+    "SUP-12",
+    "SUP-13",
+    "SUP-14",
+    "SUP-15",
+    "SUP-16",
+    "SUP-17",
+    "SUP-18",
+    "SUP-19",
+    "SUP-20"
+   ],
    "status": "building"
   },
   {
@@ -4404,7 +4425,28 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
+   "johnny_tasks": [
+    "SFT-01",
+    "SFT-02",
+    "SFT-03",
+    "SFT-04",
+    "SFT-05",
+    "SFT-06",
+    "SFT-07",
+    "SFT-08",
+    "SFT-09",
+    "SFT-10",
+    "SFT-11",
+    "SFT-12",
+    "SFT-13",
+    "SFT-14",
+    "SFT-15",
+    "SFT-16",
+    "SFT-17",
+    "SFT-18",
+    "SFT-19",
+    "SFT-20"
+   ],
    "status": "building"
   },
   {

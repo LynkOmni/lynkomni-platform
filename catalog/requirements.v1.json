@@ -17,7 +17,9 @@
   "lynkflow",
   "lynkblog",
   "lynkfeedback",
-  "lynkletter"
+  "lynkletter",
+  "lynksupport",
+  "lynksafety"
  ],
  "steps": [
   {
@@ -6429,6 +6431,526 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_sen_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "SUP-01",
+   "title": "Sixty requests waiting on Monday morning are given in the fair order, and no helper gets more than five",
+   "does": "Sixty requests waiting on Monday morning are given in the fair order, and no helper gets more than five",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup.test.ts; project doc claude/lynkomni-lynksupport-tasks.md"
+  },
+  {
+   "id": "SUP-02",
+   "title": "Promises made on Saturday evening count only open minutes, and fraud never waits for Monday",
+   "does": "Promises made on Saturday evening count only open minutes, and fraud never waits for Monday",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup.test.ts; project doc claude/lynkomni-lynksupport-tasks.md"
+  },
+  {
+   "id": "SUP-03",
+   "title": "Two days of waiting for the customer never count against the time to resolve",
+   "does": "Two days of waiting for the customer never count against the time to resolve",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup.test.ts; project doc claude/lynkomni-lynksupport-tasks.md"
+  },
+  {
+   "id": "SUP-04",
+   "title": "A case reopened after ten days keeps its helper and its clock; after fourteen it is a new, linked one",
+   "does": "A case reopened after ten days keeps its helper and its clock; after fourteen it is a new, linked one",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup.test.ts; project doc claude/lynkomni-lynksupport-tasks.md"
+  },
+  {
+   "id": "SUP-05",
+   "title": "Three requests about the same till become one with the earliest promise and every message in order",
+   "does": "Three requests about the same till become one with the earliest promise and every message in order",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup.test.ts; project doc claude/lynkomni-lynksupport-tasks.md"
+  },
+  {
+   "id": "SUP-06",
+   "title": "An outage touching a hundred requests in four countries is told once per person and closed in one step",
+   "does": "An outage touching a hundred requests in four countries is told once per person and closed in one step",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup.test.ts; project doc claude/lynkomni-lynksupport-tasks.md"
+  },
+  {
+   "id": "SUP-07",
+   "title": "What LynkAssist tried goes with the person, and its answers never count as LynkOmni's reply",
+   "does": "What LynkAssist tried goes with the person, and its answers never count as LynkOmni's reply",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup.test.ts; project doc claude/lynkomni-lynksupport-tasks.md"
+  },
+  {
+   "id": "SUP-08",
+   "title": "The waiting time shown is the middle half of real waits, and unknown when there were too few",
+   "does": "The waiting time shown is the middle half of real waits, and unknown when there were too few",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup.test.ts; project doc claude/lynkomni-lynksupport-tasks.md"
+  },
+  {
+   "id": "SUP-09",
+   "title": "A helper sees one thing, for one case, for the minutes agreed, and a second helper sees nothing",
+   "does": "A helper sees one thing, for one case, for the minutes agreed, and a second helper sees nothing",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup.test.ts; project doc claude/lynkomni-lynksupport-tasks.md"
+  },
+  {
+   "id": "SUP-10",
+   "title": "A screen is viewed only with a fresh yes, never on a payment, PIN or vote, and either side ends it",
+   "does": "A screen is viewed only with a fresh yes, never on a payment, PIN or vote, and either side ends it",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup.test.ts; project doc claude/lynkomni-lynksupport-tasks.md"
+  },
+  {
+   "id": "SUP-11",
+   "title": "A safety case is closed to every other desk, whoever asks",
+   "does": "A safety case is closed to every other desk, whoever asks",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup.test.ts; project doc claude/lynkomni-lynksupport-tasks.md"
+  },
+  {
+   "id": "SUP-12",
+   "title": "A helper who leaves loses nobody: five people go back to their old places",
+   "does": "A helper who leaves loses nobody: five people go back to their old places",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup.test.ts; project doc claude/lynkomni-lynksupport-tasks.md"
+  },
+  {
+   "id": "SUP-13",
+   "title": "The same helper within three days, the least busy one after that",
+   "does": "The same helper within three days, the least busy one after that",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup.test.ts; project doc claude/lynkomni-lynksupport-tasks.md"
+  },
+  {
+   "id": "SUP-14",
+   "title": "People are matched by language first, and nobody waits for a language no one speaks",
+   "does": "People are matched by language first, and nobody waits for a language no one speaks",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup.test.ts; project doc claude/lynkomni-lynksupport-tasks.md"
+  },
+  {
+   "id": "SUP-15",
+   "title": "Forty promises are watched by the minute; each goes up once, at three quarters of its time",
+   "does": "Forty promises are watched by the minute; each goes up once, at three quarters of its time",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup.test.ts; project doc claude/lynkomni-lynksupport-tasks.md"
+  },
+  {
+   "id": "SUP-16",
+   "title": "A mail loop and a flood of email open no storm of cases",
+   "does": "A mail loop and a flood of email open no storm of cases",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup.test.ts; project doc claude/lynkomni-lynksupport-tasks.md"
+  },
+  {
+   "id": "SUP-17",
+   "title": "The facts sent with a request are the nine on the list and never what a person typed",
+   "does": "The facts sent with a request are the nine on the list and never what a person typed",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup.test.ts; project doc claude/lynkomni-lynksupport-tasks.md"
+  },
+  {
+   "id": "SUP-18",
+   "title": "No helper, lead or assistant can change how someone signs in or where they are paid",
+   "does": "No helper, lead or assistant can change how someone signs in or where they are paid",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup.test.ts; project doc claude/lynkomni-lynksupport-tasks.md"
+  },
+  {
+   "id": "SUP-19",
+   "title": "Help is offered before anyone asks, once for each record, and a no is remembered",
+   "does": "Help is offered before anyone asks, once for each record, and a no is remembered",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup.test.ts; project doc claude/lynkomni-lynksupport-tasks.md"
+  },
+  {
+   "id": "SUP-20",
+   "title": "Every kind of customer reaches the right desk: shops, sellers, advertisers, large organisations, trackers",
+   "does": "Every kind of customer reaches the right desk: shops, sellers, advertisers, large organisations, trackers",
+   "products": [
+    "lynksupport"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSupport alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sup.test.ts; project doc claude/lynkomni-lynksupport-tasks.md"
+  },
+  {
+   "id": "SFT-01",
+   "title": "A thousand reports about one offer are one piece of work, not a thousand",
+   "does": "A thousand reports about one offer are one piece of work, not a thousand",
+   "products": [
+    "lynksafety"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSafety alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sft.test.ts; project doc claude/lynkomni-lynksafety-tasks.md"
+  },
+  {
+   "id": "SFT-02",
+   "title": "A report of danger at 03:00 on a Sunday is due within the hour and passes everything waiting",
+   "does": "A report of danger at 03:00 on a Sunday is due within the hour and passes everything waiting",
+   "products": [
+    "lynksafety"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSafety alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sft.test.ts; project doc claude/lynkomni-lynksafety-tasks.md"
+  },
+  {
+   "id": "SFT-03",
+   "title": "The person reported never finds out who reported them, in any view",
+   "does": "The person reported never finds out who reported them, in any view",
+   "products": [
+    "lynksafety"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSafety alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sft.test.ts; project doc claude/lynkomni-lynksafety-tasks.md"
+  },
+  {
+   "id": "SFT-04",
+   "title": "Closing an account takes two people, and the appeal a third",
+   "does": "Closing an account takes two people, and the appeal a third",
+   "products": [
+    "lynksafety"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSafety alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sft.test.ts; project doc claude/lynkomni-lynksafety-tasks.md"
+  },
+  {
+   "id": "SFT-05",
+   "title": "A shop is paused only for a serious reason, is told at once and is free again after seven days at the latest",
+   "does": "A shop is paused only for a serious reason, is told at once and is free again after seven days at the latest",
+   "products": [
+    "lynksafety"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSafety alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sft.test.ts; project doc claude/lynkomni-lynksafety-tasks.md"
+  },
+  {
+   "id": "SFT-06",
+   "title": "A wrong decision is put right: everything comes back, and the record says why",
+   "does": "A wrong decision is put right: everything comes back, and the record says why",
+   "products": [
+    "lynksafety"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSafety alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sft.test.ts; project doc claude/lynkomni-lynksafety-tasks.md"
+  },
+  {
+   "id": "SFT-07",
+   "title": "The last day to appeal is day 183, to the minute, and there is one appeal per decision",
+   "does": "The last day to appeal is day 183, to the minute, and there is one appeal per decision",
+   "products": [
+    "lynksafety"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSafety alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sft.test.ts; project doc claude/lynkomni-lynksafety-tasks.md"
+  },
+  {
+   "id": "SFT-08",
+   "title": "A selling limit of 7, 30 or 90 days ends by itself",
+   "does": "A selling limit of 7, 30 or 90 days ends by itself",
+   "products": [
+    "lynksafety"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSafety alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sft.test.ts; project doc claude/lynkomni-lynksafety-tasks.md"
+  },
+  {
+   "id": "SFT-09",
+   "title": "A rival who files false reports every week is stopped, but may still report a child in danger",
+   "does": "A rival who files false reports every week is stopped, but may still report a child in danger",
+   "products": [
+    "lynksafety"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSafety alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sft.test.ts; project doc claude/lynkomni-lynksafety-tasks.md"
+  },
+  {
+   "id": "SFT-10",
+   "title": "An honest person who was wrong four times and right once is never limited",
+   "does": "An honest person who was wrong four times and right once is never limited",
+   "products": [
+    "lynksafety"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSafety alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sft.test.ts; project doc claude/lynkomni-lynksafety-tasks.md"
+  },
+  {
+   "id": "SFT-11",
+   "title": "A fake LynkOmni email and a fake voting page reach security, with nobody to tell and nothing to hide",
+   "does": "A fake LynkOmni email and a fake voting page reach security, with nobody to tell and nothing to hide",
+   "products": [
+    "lynksafety"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSafety alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sft.test.ts; project doc claude/lynkomni-lynksafety-tasks.md"
+  },
+  {
+   "id": "SFT-12",
+   "title": "Each kind of thing asks only what can be wrong with it",
+   "does": "Each kind of thing asks only what can be wrong with it",
+   "products": [
+    "lynksafety"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSafety alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sft.test.ts; project doc claude/lynkomni-lynksafety-tasks.md"
+  },
+  {
+   "id": "SFT-13",
+   "title": "Our own check finds five hundred copies: it opens work, decides nothing and tells nobody yet",
+   "does": "Our own check finds five hundred copies: it opens work, decides nothing and tells nobody yet",
+   "products": [
+    "lynksafety"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSafety alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sft.test.ts; project doc claude/lynkomni-lynksafety-tasks.md"
+  },
+  {
+   "id": "SFT-14",
+   "title": "The reporter follows the report by its number and learns only that LynkOmni acted",
+   "does": "The reporter follows the report by its number and learns only that LynkOmni acted",
+   "products": [
+    "lynksafety"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSafety alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sft.test.ts; project doc claude/lynkomni-lynksafety-tasks.md"
+  },
+  {
+   "id": "SFT-15",
+   "title": "A new report about something already decided is looked at again as a new case",
+   "does": "A new report about something already decided is looked at again as a new case",
+   "products": [
+    "lynksafety"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSafety alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sft.test.ts; project doc claude/lynkomni-lynksafety-tasks.md"
+  },
+  {
+   "id": "SFT-16",
+   "title": "Work past its time is listed, and stops being late the moment someone looks",
+   "does": "Work past its time is listed, and stops being late the moment someone looks",
+   "products": [
+    "lynksafety"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSafety alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sft.test.ts; project doc claude/lynkomni-lynksafety-tasks.md"
+  },
+  {
+   "id": "SFT-17",
+   "title": "A second person who disagrees sends the closing back, and nothing has happened to the account",
+   "does": "A second person who disagrees sends the closing back, and nothing has happened to the account",
+   "products": [
+    "lynksafety"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSafety alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sft.test.ts; project doc claude/lynkomni-lynksafety-tasks.md"
+  },
+  {
+   "id": "SFT-18",
+   "title": "Nobody reports their own offer, and a report with a wrong number is refused before it is work",
+   "does": "Nobody reports their own offer, and a report with a wrong number is refused before it is work",
+   "products": [
+    "lynksafety"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSafety alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sft.test.ts; project doc claude/lynkomni-lynksafety-tasks.md"
+  },
+  {
+   "id": "SFT-19",
+   "title": "The yearly report counts what happened and hides what is too small to show",
+   "does": "The yearly report counts what happened and hides what is too small to show",
+   "products": [
+    "lynksafety"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSafety alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sft.test.ts; project doc claude/lynkomni-lynksafety-tasks.md"
+  },
+  {
+   "id": "SFT-20",
+   "title": "A year of a busy marketplace: ten thousand reports, every one with a time and none lost",
+   "does": "A year of a busy marketplace: ten thousand reports, every one with a time and none lost",
+   "products": [
+    "lynksafety"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkSafety alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sft.test.ts; project doc claude/lynkomni-lynksafety-tasks.md"
   }
  ]
 }
