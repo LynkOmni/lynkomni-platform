@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
+ "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
  "texts": {
   "nm_academy": "Yachachiykuna yachaypas",
   "nm_acc": "Contabilidad",
@@ -20,6 +20,7 @@
   "nm_cctv": "Amachana kamarakuna",
   "nm_cdisplay": "Qullqi chaskina hawapi huch'uy qhawana",
   "nm_chat": "Negociopa rimanakuynin",
+  "nm_check": "Chiqaqchay",
   "nm_checkout": "Qullqi qana tinkikuna QR nisqapas",
   "nm_compare_title": "¿Mayqintataq munani?",
   "nm_crest": "Manu tarjeta",

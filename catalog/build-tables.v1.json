@@ -399,7 +399,7 @@
      "sections": [
       "7"
      ],
-     "part": "LynkCheckout additions in full (67.10). The customer side of LynkRewards (levels, stamp cards, wallet card, family pooling, paid clubs; 67.4), gift cards and store credit, scan and pay yourself, pre-orders (67.2). The \"Fix my payment\" page (67.9). Saved ways to pay and pay in parts (67.8). LynkVCard additions on the account site (67.11)",
+     "part": "LynkCart additions in full (67.10). The customer side of LynkRewards (levels, stamp cards, wallet card, family pooling, paid clubs; 67.4), gift cards and store credit, scan and pay yourself, pre-orders (67.2). The \"Fix my payment\" page (67.9). Saved ways to pay and pay in parts (67.8). LynkVCard additions on the account site (67.11)",
      "done": {}
     },
     {
@@ -1160,7 +1160,7 @@
       "4": [
        "v0.64.0: the conversation engine and its registers: catalog/chat.v1.json (kinds, the five states, live signs, presence, sounds, routing, masking, offline rules and the card method) read by core/chat.py and ts/src/chat.ts with shared vectors; contract version 10 with the conversation events; every chat card linked in catalog/connections.v1.json; the chat tones and vibrations in the design tokens",
        "v0.65.0: the shared chat part (ts/src/chatview.ts) with live signs, the five states, sounds and vibration, streaming answers with Stop, upload progress, masking with its warning, buttons and small forms, message details, Chat about this and the routing answers; the Business app's chats moved onto it, with its words in 38 languages",
-       "v0.74.0: the LynkAcc, LynkInv, LynkCRM and LynkStat cards working in the cloud (services/office_chat.py): invoice, quote, credit-note, statement, reminder and report cards from their own services; Pay opens LynkCheckout and is never offered offline or on a paid invoice; a quote or invoice made from the chat, a payment promise, a new customer, a note and a follow-up from a message; every conversation on the customer's timeline and the record it is about; the chat figures and the chats behind them by role"
+       "v0.74.0: the LynkAcc, LynkInv, LynkCRM and LynkStat cards working in the cloud (services/office_chat.py): invoice, quote, credit-note, statement, reminder and report cards from their own services; Pay opens LynkCart and is never offered offline or on a paid invoice; a quote or invoice made from the chat, a payment promise, a new customer, a note and a follow-up from a message; every conversation on the customer's timeline and the record it is about; the chat figures and the chats behind them by role"
       ]
      }
     },
@@ -3503,6 +3503,110 @@
       "12"
      ],
      "part": "MENU ORDER: The staff view of finds that returned nothing (totals by word and language from 5 up, never who searched) in the Control Center, and every new screen of the section drawn through the shared sorter.",
+     "done": {},
+     "progress": {}
+    }
+   ]
+  },
+  {
+   "id": "117.16",
+   "update": "CHECK UPDATE",
+   "blueprint_section": 117,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "LynkCheck groundwork: the billing family lynkcheck with its tiers, extras and price lock, the names register, addresses, placements and menus, the leader entry, connections, the 28 automations and the planned emulators (done by M as step 0); the product, pricing and feature pages; the public check page lynkomni.com/verify with the message, link and agent checks and Report a fake; the country coverage page; Will It Work? moved onto the engine.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "6"
+     ],
+     "part": "LynkCheck: help articles; disputes and appeals; stolen-identity help; the caller check before support changes anything; partner outage on the status page; LynkAssist answers.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "LynkCheck in full: the engine and register (catalog/checks.v1.json; the already built checks of LynkAttend, LynkQueue, LynkSurvey, sign-up and the phone owner check moved onto it by M as a catch-up), flows with templates, law rule packs, practice mode and risk levels, cases and connected cases, the review desk, papers and expiry, check codes for documents, files, badges and product labels, sealed bids and fair draws, inspections, vouching, scanning, My checks and the trust page, marks, the issuer directory, the Storefront check page, all emulators, the 20 Johnny tasks CHK-01 to CHK-20.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "7B"
+     ],
+     "part": "LynkCheck: rider, driver, vehicle paper, vehicle ownership and custody checks; a checked hand-over at every delivery step.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "8",
+      "8B"
+     ],
+     "part": "LynkCheck: verified LynkBooking businesses and tickets, changing passes, ticket transfers, event staff and press passes; LynkJobs checks and professional licences.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "9"
+     ],
+     "part": "LynkCheck: Pay a provider detail checks, Is this agent real?, LynkGate passes, LynkBet tickets, age checks, yearly presence confirmation.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "9B"
+     ],
+     "part": "LynkCheck: LynkSchool and LynkProperty checks, property title checks.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "10"
+     ],
+     "part": "LynkCheck: LynkExchange partner checks and proof of exchange.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "11"
+     ],
+     "part": "LynkCheck: the check API, webhooks, test people for developers, the Check button and SDK, connectors, open proof standards, software helper proofs, developer apps checked before they act.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "LynkCheck: the staff review desk and its quality sampling, Partner Hub licence checks, several partners per check, fairness review files, the regulator view, the yearly transparency report, the Control Center row.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "13"
+     ],
+     "part": "LynkCheck: LynkKiosk, LynkDScreen and outside screens; assisted checks at agent points.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "LynkCheck: native parts (camera guidance, reading the chip in a passport or ID, government digital IDs and phone wallet IDs, fake-face defence tested by the attack testers, checked caller on calls), outside reviews and certificates, final price check, partners switched on.",
      "done": {},
      "progress": {}
     }

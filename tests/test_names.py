@@ -162,9 +162,9 @@ class TestImprovements(unittest.TestCase):
                     self.assertIn(x, p[k], f"{lang}: {k}")
 
     def test_messages_and_paper_explain_each_name_once(self):
-        self.assertEqual(N.explain_text("Paid with LynkCheckout. LynkCheckout again."), "Paid with LynkCheckout (Pay links & QR). LynkCheckout again.")
-        lines = N.paper_lines(["Paid by LynkCheckout", "LynkCheckout"], width=24)
-        self.assertEqual(lines, ["LynkCheckout: Pay links", "  & QR"])
+        self.assertEqual(N.explain_text("Paid with LynkCart. LynkCart again."), "Paid with LynkCart (Pay links & QR). LynkCart again.")
+        lines = N.paper_lines(["Paid by LynkCart", "LynkCart"], width=24)
+        self.assertEqual(lines, ["LynkCart: Pay links & QR"])
         self.assertTrue(all(len(l) <= 24 for l in lines))
         self.assertEqual(N.paper_lines(["Thank you"]), [])
 

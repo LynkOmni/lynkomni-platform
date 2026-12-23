@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "ba2d7d992926bebda38daf7faffc008c87ff0aa67f297c3f035166b11d08cc45",
+ "source_sha256": "32670037767702e8033c9e25891846f525c5a32bff3b141fe43a982b220bb4cc",
  "texts": {
   "account_menu": "Профил",
   "action_add": "Добавете първия",
@@ -1467,6 +1467,7 @@
   "ppl_qu_j_hidden": "Билети в по-малки групи, непоказани отделно: {n}.",
   "ppl_qa_star_hint": "Натиснете *, за да кажете примерен въпрос.",
   "emk_em_motion_driver_phone": "Приложение за шофьори",
-  "emk_em_motion_dispatch_desk": "Диспечерски пулт"
+  "emk_em_motion_dispatch_desk": "Диспечерски пулт",
+  "emk_em_sentry_control_room": "Контролна зала"
  }
 }

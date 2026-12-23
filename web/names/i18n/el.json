@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
+ "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
  "texts": {
   "nm_academy": "Μαθήματα και εκπαίδευση",
   "nm_acc": "Λογιστική",
@@ -20,6 +20,7 @@
   "nm_cctv": "Κάμερες ασφαλείας",
   "nm_cdisplay": "Μικρή οθόνη πάνω από ταμείο",
   "nm_chat": "Επαγγελματική συνομιλία",
+  "nm_check": "Έλεγχος",
   "nm_checkout": "Σύνδεσμοι πληρωμής και QR",
   "nm_compare_title": "Ποιο χρειάζομαι;",
   "nm_crest": "Πιστωτική κάρτα",

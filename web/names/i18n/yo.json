@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
+ "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
  "texts": {
   "nm_academy": "Àwọn ẹ̀kọ́ àti ìdánilẹ́kọ̀ọ́",
   "nm_acc": "Ìṣirò owó",
@@ -20,6 +20,7 @@
   "nm_cctv": "Kámẹ́rà ààbò",
   "nm_cdisplay": "Ojú-ìbojú kékeré lórí kántà",
   "nm_chat": "Ìjíròrò iṣòwò",
+  "nm_check": "Ìjẹ́rìísí",
   "nm_checkout": "Ìjápọ̀ àti QR ìsanwó",
   "nm_compare_title": "Èwo ni mo nílò?",
   "nm_crest": "Káàdì kírẹ́dítì",

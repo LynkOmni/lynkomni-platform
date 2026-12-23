@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
+ "source_sha256": "2f7d135a0f8c90d02b61ded00bf026cb4dab74bd0a043486f9bfb77db11523ac",
  "texts": {
   "nma_academy": "Unda na soma kozi, zenye masomo na vyeti.",
   "nma_acc": "Weka hesabu, matumizi na ripoti zako katika mpangilio.",
@@ -17,6 +17,7 @@
   "nma_booking": "Weka nafasi za safari, tiketi na miadi mahali pamoja.",
   "nma_cctv": "Tazama, rekodi na utafute kila kamera ya kila eneo mahali pamoja.",
   "nma_chat": "Zungumza na wateja na timu yako katika kikasha kimoja.",
+  "nma_check": "Hakiki watu, biashara, hati, tiketi na bidhaa mahali pamoja.",
   "nma_checkout": "Tuma kiungo cha malipo au onyesha msimbo wa QR ili ulipwe.",
   "nma_crest": "Kiwango cha mkopo kutoka kwa mkopeshaji mwenye leseni.",
   "nma_crm": "Fuatilia wateja wako, mikataba na ufuatiliaji.",
