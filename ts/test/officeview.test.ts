@@ -614,3 +614,16 @@ test("the assets and leases pages start with a first step, and a loaded sample i
   assert.equal(X.missing().length, 1);
   for (const c of X.ledgerCheck("2099-12-31")) assert.equal(c.register, c.ledger, c.key);
 });
+test("Bills received are drafts until a person confirms; an e-invoice's figures cannot be typed over", () => {
+  const v = view(), clean = (): string => { const h = v.draw("lynkacc", "ap_bills_in").replace(/MISSING:st_\w+/g, ""); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; };   // the five state words live in the shell's own words
+  assert.ok(clean().includes(EN["bi_net_soon"]!)); assert.ok(clean().includes(EN["bi_reader_soon"]!));
+  v.act("of:bn:sample"); const h = clean(); assert.ok(h.includes(EN["bi_sample_on"]!)); assert.ok(h.includes(EN["bi_fetch"]!));
+  const X = v.bn.X, bills = v.acc.books.bills.length; assert.equal(X.waiting().length, 3);
+  const e = X.drafts.find((d) => d.source === "e_invoice" && d.fields.supplier)!, p = X.drafts.find((d) => d.source === "photo")!;
+  v.act(`of:bn:open:${e.id}`); assert.ok(clean().includes(EN["bi_fixed_note"]!)); assert.ok(!clean().includes('data-in="of:bn:f:net"'));
+  v.act("of:bn:confirm"); assert.equal(v.bn.note!.text, EN["bi_ok_confirmed"]); assert.equal(v.acc.books.bills.length, bills + 1);
+  v.act(`of:bn:open:${p.id}`); assert.ok(clean().includes(EN["bi_mark"]!)); v.act("of:bn:confirm"); assert.equal(v.bn.note!.text, EN["bi_why_check"]); assert.equal(v.acc.books.bills.length, bills + 1);
+  v.input("of:bn:f:total", "2750.00"); v.act("of:bn:agree:total"); v.act("of:bn:confirm"); assert.equal(v.bn.note!.text, EN["bi_ok_confirmed"]); assert.equal(v.acc.books.bills.length, bills + 2);
+  const u = X.waiting()[0]!; v.act(`of:bn:open:${u.id}`); v.act("of:bn:confirm"); assert.equal(v.bn.note!.text, EN["bi_why_supplier"]); v.input("of:bn:f:reason", "not_ours"); v.act("of:bn:refuse"); assert.equal(X.waiting().length, 0);
+  assert.equal(v.bn.fileIn("of:bn:photo", new TextEncoder().encode("a,b")), true); assert.equal(v.bn.note!.text, EN["bi_why_type"]); clean();
+});

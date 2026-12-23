@@ -6074,7 +6074,8 @@
     "edge_cdn",
     "content_store",
     "logo_storage",
-    "files_scanning"
+    "files_scanning",
+    "document_reading"
    ],
    "covers": [
     "@ALL"
