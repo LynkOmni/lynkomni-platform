@@ -190,6 +190,12 @@
    "root": "#screen",
    "file_kb": 1950,
    "file_kb_reason": "Set on 23 December 2026 (build section 7B, lane M4): the LynkSentry control room is a staff tablet with the same shared parts and words in all 51 language packs as the driver phone, plus the protection engines; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "motion-tracker-phone": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "Set on 23 December 2026 (build section 7B, lane M4): the LynkMotion tracker phone is a staff phone like the driver phone, with the same shared parts and words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   }
  }
 }

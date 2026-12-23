@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fr",
+ "native": "Français",
+ "source_sha256": "fd7a5ac21bf6a73855373d8fd799710035c968a4b87947be50850222539e617e",
+ "texts": {
+  "mtp_agree": "J'accepte",
+  "mtp_agree_1": "Seulement pendant votre service.",
+  "mtp_agree_2": "Seuls le propriétaire et les responsables de {shop} peuvent la voir.",
+  "mtp_agree_3": "Elle est supprimée d'elle-même après la durée fixée par le forfait.",
+  "mtp_agree_4": "Vous pouvez arrêter à tout moment.",
+  "mtp_agree_title": "Partager votre position au travail",
+  "mtp_batt": "Batterie : {n} %",
+  "mtp_end": "Terminer mon service",
+  "mtp_kept": "Positions gardées sur ce téléphone : {n}. Elles sont envoyées dès qu'une connexion existe.",
+  "mtp_last": "Batterie presque vide : un dernier message a été envoyé.",
+  "mtp_left": "Écartées car incohérentes : {n}",
+  "mtp_low": "Batterie faible : le téléphone envoie moins souvent.",
+  "mtp_marked": "Gardées mais marquées comme incertaines : {n}",
+  "mtp_moving": "En mouvement",
+  "mtp_off": "Votre position n'est pas partagée",
+  "mtp_on": "Votre position est partagée avec {shop}",
+  "mtp_pace": "Rythme d'envoi : toutes les {n} s",
+  "mtp_sent": "Positions envoyées : {n}",
+  "mtp_start": "Commencer mon service",
+  "mtp_still": "À l'arrêt",
+  "mtp_stop": "Arrêter le partage",
+  "mtp_why_shift": "Vous n'êtes pas en service. Rien n'est conservé.",
+  "title": "Téléphone traceur LynkMotion"
+ }
+}

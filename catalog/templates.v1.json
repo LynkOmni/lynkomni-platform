@@ -487,6 +487,7 @@
   "browser-frame": "page",
   "website": "page",
   "motion-driver-phone": "device",
+  "motion-tracker-phone": "device",
   "sentry-control-room": "device",
   "motion-dispatch-desk": "device",
   "pay-page": "page"
