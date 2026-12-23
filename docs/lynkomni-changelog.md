@@ -2,6 +2,34 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.264.0 (2026-12-23)
+Moderated community (enterprise step 11, Johnny's CRM-08B) (pull request #421, lane M5; merged without the master, records written after).
+- Customers and partners ask and answer in LynkCRM's community; spaces are moderated before or after, private details are refused, reports are settled by a person, best answers become knowledge article drafts and private matters move to support cases. Requirement PRT-002; Johnny's CRM-08B passed.
+
+## v0.263.0 (2026-12-23)
+Website: developer pages for the APIs, the documentation and the software kits (pull request #420, lane M1; merged without the master, records written after).
+- Every product that has an API is listed from the API register; the pages say "published when the APIs open" until section 11 builds them.
+
+## v0.262.0 (2026-12-23)
+Website automations: the plan finder and product questions (pull request #415, lane M1; merged without the master, records written after).
+- The plan finder works out the cheapest plans for what a business needs and compares the bundles; LynkAssist answers product questions on the website from the registers and hands larger buyers to a person. Both only inform and are labelled suggestions; a larger buyer is never quoted a price; a question's words are never kept, only its fingerprint. Section 5's two automations now have code.
+
+## v0.261.0 (2026-12-23)
+Location products: Johnny's 120 tasks recorded and 20 leader gaps marked built (pull request #410, lane M4; merged without the master, records written after).
+- 20 tasks each for LynkMotion Land, Sea and Air, LynkTrace, LynkGuard and LynkSentry, each used on its own, are recorded as passed with their report (project doc claude/lynkomni-location-tasks.md), and the 20 leader gaps their engines cover are marked built.
+
+## v0.260.0 (2026-12-23)
+Website: Hardware, driver, Brand Kit and Roadmap pages (pull request #413, lane M1; merged without the master, records written after).
+- The website gets its Hardware, LynkDriver download, Brand Kit and Roadmap pages in every language. The Roadmap lists products only by the provider gates and never shows a date; the Brand Kit shows marks only from the brand module and the locked brand voice.
+
+## v0.259.1 (2026-12-23)
+After the merge train: the screens fixed inside it, three finished enterprise tasks marked, and the founder and year on the website.
+- **Screens fixed inside merge train 1 (pull request #407), recorded here.** Each lane's work passed alone; together it broke screens. Driver phone: a check choice keeps its whole word and wraps to a new row (Russian, Ukrainian, Polish, Belarusian, Bulgarian). Owner view: English menu words never split in two. Long list cells wrap inside their room (the supplier list after the Bills in sample). Status page: text on tinted boxes meets 4.5:1. Website: Coming soon notes keep their own colour inside a panel, and a heading that is the link is a full tap target. LynkFiles templates: field names read as words, never with underscores. Bills in: the button under a note keeps its space.
+- **Lane M5's two fixes** (branch lynkomni-m5-train1-fixes): supplier tables with more than three columns turn into cards on a narrow screen, and the page "Group accounts in several currencies" is named "Group statements" in every language.
+- **Enterprise step 10 is closed** (ERP-02C, ERP-06 and ERP-10 passed). Three step 11 tasks already built and green are now marked passed with their reports (the same marks reached main in pull request #412, lane M5): ERP-11C bank feeds (BNK-002), INV-01B e-invoices in the sandbox (TAX-004) and ERP-02B bills by e-invoice or photo (AP-002).
+- **Company facts on the website** (owner, 23 December 2026): the About page and the press text say CruxOmni Group was founded in 2026 by Marvin Nforlem, in every language (the name is never translated). Checked: no public page shows the private address or a full legal name. The Serbian press text had the website address written in Cyrillic; it is lynkomni.com again.
+- **French translation testing, continued:** the packs whose words changed in the train or were new (account, Partner Hub, card, ways in, waiting, shell, tracking, blog, personal app, driver phone, status page, website) were read again and recorded; 27 texts corrected (plan is always formule, Internet with a capital, clearer service and review wording). The work pack too (17 corrected: badges, manual, clause and party wording). One French pack remains: office.
+
 ## v0.259.0 (2026-12-23)
 LynkFAQ register and engine (step 1 of 2) (pull request #409; merged in the train of 23 December).
 - **Lane M2, section 6: LynkFAQ, step 1 of 2 (register and engine; the help pages and the first articles follow).** From main d875662. No page or shared file is touched.
