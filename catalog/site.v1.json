@@ -37,7 +37,11 @@
   "/partners/accountants",
   "/agents",
   "/suppliers",
-  "/ads"
+  "/ads",
+  "/hardware",
+  "/download/driver",
+  "/brand",
+  "/roadmap"
  ],
  "built_kinds": [
   "product"
