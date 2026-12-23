@@ -485,7 +485,8 @@
   "status-page": "page",
   "browser-frame": "page",
   "website": "page",
-  "motion-driver-phone": "device"
+  "motion-driver-phone": "device",
+  "motion-dispatch-desk": "device"
  },
  "frames": {
   "app": "header, two-level side bar on a computer, rail on a tablet, bottom bar on a phone, helper panel, footer of the app",
