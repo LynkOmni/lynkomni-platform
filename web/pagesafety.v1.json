@@ -14,8 +14,10 @@
   "base-uri": "'none'",
   "form-action": "'none'"
  },
- "lite_rule": "The hosted Lite web app (web/litesite.mjs, LITE UPDATE 96) is several files, so these replace the lines above there: its own files from its own address only, never another address.",
+ "lite_rule": "The hosted Lite web app (web/litesite.mjs, LITE UPDATE 96) is several files, so these replace the lines above there: scripts and everything else only as its own files from its own address only, never another address.",
  "lite_directives": {
+  "script-src": "'self'",
+  "style-src": "'self' 'unsafe-inline'",
   "img-src": "'self' data:",
   "font-src": "'self'",
   "connect-src": "'self'",

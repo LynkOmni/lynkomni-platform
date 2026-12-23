@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-lqwVnv8RoPkkqyYSMF2KWq5ITOIGreY1X65ynDKDE/E='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-+Sxu4KP21jP3/2d12BZLtVyfSXdpNUhG6AGwpkEo6jg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni LynkBlog Desk on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own LynkBlog desk at staff.lynkomni.com/blog: write a post in parts with live facts, pass every check, get the editor's and the claims reviewer's approval, schedule or publish, correct with a dated note, and see the email subscribers, figures and automations.">
@@ -9281,7 +9281,7 @@ function siteHeaderHtml(d, L) {
     const t = L.t;
     const groups = d.groups.map((g) => `<section class="ws-mgroup" data-label="${esc(t(`ws_g_${g.id}`))}"><h3>${esc(t(`ws_g_${g.id}`))}</h3><ul data-order="alpha" data-find="off" data-menu="web:${esc(g.id)}">${siteGroupOf(d, g.id).map((p) => `<li>${link(pathOf(p) ?? p.page, nameBlock(L, p))}</li>`).join("")}</ul></section>`).join("");
     return `<a class="ws-skip" href="#main">${esc(t("ws_skip"))}</a><header class="ws-head"><div class="ws-bar">${link("/", L.logo, "ws-logo", `LynkOmni: ${t("ws_home")}`)}
-    <div class="ws-tools"><button type="button" class="ws-ghost ws-globe" data-act="site:globe" aria-expanded="${L.set?.open ?? false}" aria-controls="wsSet" aria-label="${esc(t("ws_country_lang"))}">${L.icon("ui-globe")}<span>${esc(L.country)} · ${esc(L.lang)}</span></button>
+    <div class="ws-tools"><button type="button" class="ws-ghost ws-globe" data-act="site:globe" aria-expanded="${L.set?.open ?? false}" aria-controls="wsSet" aria-label="${esc(t("ws_country_lang"))}">${L.icon("ui-globe")}<span>${esc(L.country === "XX" ? L.lang : `${L.country} · ${L.lang}`)}</span></button>
     <button type="button" class="ws-primary ws-toolopen" data-act="site:app">${esc(t("ws_open"))}</button><button type="button" class="ws-menubtn" data-act="site:menu" aria-expanded="${L.menu}" aria-controls="wsMenu">${L.icon(L.menu ? "ui-close" : "ui-menu")}<span>${esc(t(L.menu ? "ws_close" : "ws_menu"))}</span></button></div>
     <nav class="ws-nav${L.menu ? " open" : ""}" id="wsMenu" aria-label="${esc(t("ws_products"))}"><span class="ws-navitems" data-order="alpha" data-menu="web:header"><details class="ws-products" data-place="first" data-label="${esc(t("ws_products"))}"><summary>${esc(t("ws_products"))}</summary><div class="ws-mega" data-order="alpha" data-find="off" data-menu="web:groups">${groups}</div></details>
     ${link("/solutions", esc(t("ws_solutions")))}${link("/payments", esc(t("ws_pay_nav")))}${link("/pricing", esc(t("ws_pricing")))}${link("/developers", esc(t("ws_developers")))}</span><button type="button" class="ws-primary ws-navopen" data-act="site:app">${esc(t("ws_open"))}</button></nav>

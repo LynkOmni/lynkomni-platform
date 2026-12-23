@@ -16,17 +16,18 @@ import { buildFooter, mainFooterHtml, newsArt, FOOTER_EMAIL_ID } from "../../../
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
 import { markFor } from "../../../ts/src/brand.js";
-import { SITE_ORIGIN, addressIn, deviceHere, pageFacts, productDemoHtml, shapeOf, siteHeaderHtml, sitePageHtml, titleOf } from "../../../ts/src/site.js";
+import { LANGUAGE_FOLDERS, SITE_ORIGIN, addressIn, deviceHere, pageFacts, productDemoHtml, shapeOf, siteHeaderHtml, sitePageHtml, titleOf } from "../../../ts/src/site.js";
 import type { DemoDevice, SiteData, SiteDevice, SiteLook } from "../../../ts/src/site.js";
 import { DemoVote } from "../../../ts/src/votedemo.js";
-import { LiteApp, deviceFacts, languageReady, lightMode, liteChoice, liteFiles } from "../../../ts/src/lite.js";
+import { LiveBlog } from "../../../ts/src/bloglive.js";
+import { LiteApp, PathWindow, deviceFacts, languageReady, lightMode, liteChoice, liteFiles } from "../../../ts/src/lite.js";
 import type { LiteChoice } from "../../../ts/src/lite.js";
 import { TemplateDesk, type TplKind } from "../../../ts/src/doctemplates.js";
 import { deliverOutput, type OutputKind } from "../../../ts/src/outputs.js";
 import { wireSiteMotion } from "../../../ts/src/sitemotion.js";
 import { BrowserTrail, HashWindow, MemoryWindow } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
-import { blogAct, blogFacts, blogFactsFrom, blogInput, blogPageHtml, sampleBlog } from "../../../ts/src/blogview.js";
+import { blogAct, blogFacts, blogFactsFrom, blogInput, blogPageHtml, BL_STAFF, sampleBlog } from "../../../ts/src/blogview.js";
 import type { BlogPage } from "../../../ts/src/blogview.js";
 import { IdeasHost, ideasBoardHtml, ideasBoardTyped, ideasLinksHtml, ideasSheetHtml, ideasTyped } from "../../../ts/src/ideasview.js";
 import type { BoardFilters } from "../../../ts/src/ideasview.js";
@@ -45,6 +46,11 @@ const DEVICES_ORDER: DemoDevice[] = ["phone", "tablet", "computer"];
 /** The full-screen copy of this page (web/emulators/dist/full/lynkomni-website.html, written by web/build.mjs): the website fills the browser it is opened in,
  *  phone or computer, with no frame or panel, and follows that browser's light or dark setting. */
 const SITE_VIEW = document.documentElement.dataset["view"] === "site";
+/** The published website (tools/publish_site.py): real addresses with the language as their first step, and never a sample post or idea. */
+const HOSTED = document.documentElement.dataset["hosted"] === "path";
+const folderOf = (lang: string): string => (lang === "en" ? "" : LANGUAGE_FOLDERS[lang] ?? lang.toLowerCase());
+let FOLDER = "";                                                      // the language folder of the address now
+const FOLDERS = Object.keys(DATA.i18n).map(folderOf).filter(Boolean), PATHS = new PathWindow(window, () => FOLDER, FOLDERS);
 const siteShape = (): "phone" | "computer" => (window.innerWidth < 760 ? "phone" : "computer");
 let STOP: (() => void) | null = null;
 let DRAWN = "";                                                       // the page last drawn: a choice on it keeps what was already seen
@@ -62,7 +68,7 @@ const keepSite = (): void => { keepValue(KEPT, JSON.stringify({ lang: S.lang, co
 /** A new language: its words arrive first (the hosted copy fetches them once); when they cannot, the visitor keeps the one they have. */
 async function speak(code: string): Promise<boolean> {
   const packs = DATA.i18n as Record<string, { native?: string; texts?: Record<string, string> }>, ok = await languageReady(code, packs, (DATA as unknown as { K?: string[] }).K ?? []);
-  SET.missing = ok ? "" : packs[code]?.native ?? code; if (ok) S.lang = code;
+  SET.missing = ok ? "" : packs[code]?.native ?? code; if (ok) { S.lang = code; if (HOSTED) { FOLDER = folderOf(code); history.replaceState(history.state, "", PATHS.outside(S.path)); } }
   return ok;
 }
 const look = (): SiteLook => ({ t, set: { open: SET.open, langs: SET.open ? W.options("", "").replace(/<option value="xx(-rtl)?">[^<]*<\/option>/g, "") : "", countries: SET.open ? C.options(t("sample_country")) : "", choice: SET.choice, state: light(), install: APP.canInstall, installed: APP.installed, ready: APP.ready, missing: SET.missing }, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
@@ -71,12 +77,12 @@ const look = (): SiteLook => ({ t, set: { open: SET.open, langs: SET.open ? W.op
 /** LynkBlog (catalog/blog.v1.json): the blog with its two sample posts, published through the engine from the English words, and the
  *  reader's own choices on its pages. */
 const EN = (k: string): string => W.english(k);
-const BLOGS = sampleBlog(blogFactsFrom(DATA.site), EN);
+const BLOGS = HOSTED ? new LiveBlog(BL_STAFF, blogFactsFrom(DATA.site)) : sampleBlog(blogFactsFrom(DATA.site), EN);
 const BP: Omit<BlogPage, "L" | "art"> = { site: DATA.site, blog: BLOGS, en: EN, original: false, q: "", asked: null, voted: {}, copied: "", sub: { choice: "weekly", topics: [], done: false, email: "", valid: false, consent: false, tried: false } };
 const blogPage = (): BlogPage => Object.assign(BP, { L: look(), art: S.dark ? DATA.blogArt.dark : DATA.blogArt.light }) as BlogPage;
 /** LynkFeedback (FEEDBACK UPDATE, catalog/ideas.v1.json): Suggest an improvement and Rate this service on every product page and the
  *  public ideas board on /feedback, through the one shared part; the visitor is a signed-in sample person. */
-const IH = new IdeasHost("visitor", () => ({ service: IH.service, language: S.lang, country: C.pack().code }), EN, Date.now());
+const IH = new IdeasHost("visitor", () => ({ service: IH.service, language: S.lang, country: C.pack().code }), HOSTED ? undefined : EN, Date.now());
 const FB: BoardFilters = { service: "", status: "", sort: "most_voted", q: "" };
 const services = (): { id: string; name: string }[] => DATA.site.products.map((p) => ({ id: p.family, name: p.name }));
 const serviceName = (f: string): string => DATA.site.products.find((p) => p.family === f)?.name ?? f;
@@ -119,6 +125,7 @@ function draw(): void {
     page.insertBefore(tpl.content, live);
   } else { el.innerHTML = `<div class="ws-page">${top}${footer()}</div>`; FOOT.live = liveKey; }
   const again = DRAWN === `${S.path}|${S.lang}|${S.dark}`; DRAWN = `${S.path}|${S.lang}|${S.dark}`;
+  if (HOSTED && FOLDER) for (const a of el.querySelectorAll<HTMLAnchorElement>("a[href^='/']")) { const h = a.getAttribute("href") ?? "/"; if (PATHS.inside(h) === h) a.setAttribute("href", PATHS.outside(h)); }   // links to copy or open in a new tab keep the language
   STOP = wireSiteMotion({ root: el, scroller: el, still: () => light().on, locale: () => C.locale(), again,
     onDemoTick: () => {                                               // the walkthrough moves to the next device; only it is redrawn
       if (S.trying) return;
@@ -221,7 +228,8 @@ function main(): void {
     try { S.dark = matchMedia("(prefers-color-scheme: dark)").matches; } catch { /* the light theme */ }
     addEventListener("resize", () => { const was = S.shown; S.shown = siteShape(); if (TRAIL) TRAIL.trail.device = S.shown === "phone" ? "phone" : "computer"; if (was !== S.shown && S.menu) TRAIL.closedPopup(); if (was !== S.shown) S.menu = false; draw(); });
   }
-  TRAIL = new BrowserTrail(HISTORY_RULES, SITE_VIEW ? new HashWindow(window) : new MemoryWindow("/"), {
+  { const f = /^\/([^/]+)/.exec(location.pathname)?.[1] ?? ""; if (HOSTED && FOLDERS.includes(f)) FOLDER = f; }
+  TRAIL = new BrowserTrail(HISTORY_RULES, HOSTED ? PATHS : SITE_VIEW ? new HashWindow(window) : new MemoryWindow("/"), {
     show: (path, state) => open(path, typeof state["scroll"] === "number" ? state["scroll"] : 0),
     view: () => ({ scroll: $("#screen").scrollTop }),
     closePopup: () => { S.menu = false; SET.open = false; const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; },
@@ -231,13 +239,17 @@ function main(): void {
   try { kept = JSON.parse(keptValue(KEPT) ?? "{}") as typeof kept; } catch { /* unreadable: the usual start */ }
   SET.choice = liteChoice(kept.light); if (kept.country && DATA.packs[kept.country]) S.country = kept.country;
   const start = (): void => { panel(); draw(); fit(); void APP.start(); void freeSpace().then((mb) => { if (mb === undefined) return; const was = light().on; SET.facts = { ...SET.facts, storage_mb: mb }; if (light().on !== was) redraw(); }); };
-  const own = kept.lang && kept.lang in DATA.i18n ? kept.lang : "en";
-  if (own !== "en" && liteFiles()) void speak(own).finally(start); else { S.lang = own; start(); }
+  // the published page speaks the language of its address; only the installed app opens in the language the person chose
+  const byAddress = Object.keys(DATA.i18n).find((l) => folderOf(l) !== "" && folderOf(l) === FOLDER), mine = kept.lang && kept.lang in DATA.i18n ? kept.lang : "en";
+  const own = HOSTED ? byAddress ?? (matchMedia("(display-mode: standalone)").matches ? mine : "en") : mine;
+  if (own !== "en" && liteFiles()) void speak(own).then((ok) => { if (ok || !HOSTED) start(); });   // no words, no internet: the page as it was published stays
+  else { S.lang = own; start(); }
   document.addEventListener("click", (e) => {
+    if (HOSTED && (e.ctrlKey || e.metaKey || e.shiftKey)) return;      // a new tab is the browser's own business
     const g = (e.target as HTMLElement).closest<HTMLElement>("[data-go]");
     if (g) { e.preventDefault(); go(g.dataset["go"] ?? "/"); return; }
     const f = (e.target as HTMLElement).closest<HTMLAnchorElement>("footer.mainfoot a[href^='/']");   // the footer's own pages open on the website
-    if (f) { e.preventDefault(); const [path = "/", part] = (f.getAttribute("href") ?? "/").split("#"); go(path); if (part) document.getElementById(part)?.scrollIntoView({ block: "start" }); return; }
+    if (f) { e.preventDefault(); const [path = "/", part] = PATHS.inside(f.getAttribute("href") ?? "/").split("#"); go(path); if (part) document.getElementById(part)?.scrollIntoView({ block: "start" }); return; }
     const h = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-hist]");
     if (h && !h.disabled) { const w = h.dataset["hist"]; if (w === "back") TRAIL.back(); else if (w === "forward") TRAIL.forward(); else { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
     const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? "");

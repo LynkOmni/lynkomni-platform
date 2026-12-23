@@ -4187,6 +4187,16 @@
    ],
    "done_when": "The master key is made, held and turned over inside the cloud's key service, never leaves it, every use is logged, and tests prove that an old day still opens after a turn-over and that no day opens with a wrong key.",
    "blocks_note": "storing real people's and vehicles' positions"
+  },
+  {
+   "id": "website_going_live",
+   "name": "Publishing the website and telling search engines",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "There is no hosting account yet (owner action, Google Cloud account) and the search engine accounts are opened when the website goes live (REMINDER items 13 and 18).",
+   "placeholders": [],
+   "done_when": "The deploy step runs tools/publish_site.py with the last published pages.json, puts the files on the static host with their headers and redirects, and only then sends the changed addresses to IndexNow; Search Console and Bing Webmaster read the sitemap.",
+   "blocks_note": "the website and LynkOmni Lite being open to the public"
   }
  ],
  "user_actions": [

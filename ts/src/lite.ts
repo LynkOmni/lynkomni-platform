@@ -3,6 +3,7 @@
  *  installs from the browser, opens without internet, updates by itself and fetches a language only when the person chooses it;
  *  opened as one file, every language is already inside and there is nothing to install. The device's facts are never sent. */
 import { LITE } from "./lite.generated.js";
+import type { WindowLike } from "./history.js";
 
 export type LiteChoice = "auto" | "on" | "off";
 export interface LiteFacts { memory_gb?: number; cores?: number; touch?: boolean; save_data?: boolean; network?: string; storage_mb?: number }
@@ -57,7 +58,7 @@ export async function languageReady(code: string, packs: Record<string, LitePack
 type InstallAsk = Event & { prompt: () => Promise<unknown> };
 /** Installing, opening without internet and updating: one of these per page. changed() is called when something to show changed. */
 export class LiteApp {
-  ready = false; installed = false; private ask: InstallAsk | null = null; private asked = false; private touched = false;
+  ready = false; installed = false; private ask: InstallAsk | null = null;
   constructor(private changed: () => void) {}
   get canInstall(): boolean { return this.ask !== null; }
   async start(): Promise<void> {
@@ -66,12 +67,10 @@ export class LiteApp {
     if (!files) return;
     addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); this.ask = e as InstallAsk; this.changed(); });
     addEventListener("appinstalled", () => { this.installed = true; this.ask = null; this.changed(); });
-    for (const e of ["pointerdown", "keydown"]) addEventListener(e, () => { this.touched = true; }, { once: true, capture: true });
     if (!("serviceWorker" in navigator)) return;
     try {
       const reg = await navigator.serviceWorker.register(files.sw);
-      navigator.serviceWorker.addEventListener("controllerchange", () => { if (this.asked) location.reload(); });
-      if (reg.waiting && navigator.serviceWorker.controller && !this.touched) { this.asked = true; reg.waiting.postMessage({ type: "take-over" }); return; }   // just opened, nothing begun: the version that is waiting takes over
+      if (reg.waiting && navigator.serviceWorker.controller) reg.waiting.postMessage({ type: "take-over" });   // just opened: the version that came down last time takes over (this page came from the network, so it is new already)
       const on = await navigator.serviceWorker.ready;
       // what this first visit already fetched (its language, its fonts) is kept too, so the next opening needs no internet
       on.active?.postMessage({ type: "keep", urls: performance.getEntriesByType("resource").map((x) => x.name) });
@@ -81,4 +80,22 @@ export class LiteApp {
     } catch { /* no service worker here (a private window): the page works, with internet */ }
   }
   async install(): Promise<void> { const a = this.ask; this.ask = null; if (a) await a.prompt(); this.changed(); }
+}
+
+// ---- the published website: every page has its own real address ---------------------------------------------------------------------
+/** The browser's own history for the published website: the address is the real one, with the language as its first step (/fr/pricing);
+ *  the page itself only ever sees /pricing. folder() is the language folder now, "" for English. */
+export class PathWindow implements WindowLike {
+  constructor(readonly win: Window, readonly folder: () => string, readonly folders: readonly string[]) {}
+  outside = (path: string): string => { const f = this.folder(); return f ? `/${f}${path === "/" ? "" : path.startsWith("/?") || path.startsWith("/#") ? path.slice(1) : path}` : path; };
+  inside = (path: string): string => { const m = /^\/([^/?#]+)(.*)$/.exec(path), rest = m?.[2] ?? ""; return m && this.folders.includes(m[1] ?? "") ? (rest.startsWith("/") ? rest : `/${rest}`) : path; };
+  private wrap = (u?: string): string | undefined => (u === undefined ? undefined : this.outside(u));
+  readonly history = {
+    pushState: (s: unknown, t: string, u?: string) => this.win.history.pushState(s, t, this.wrap(u)),
+    replaceState: (s: unknown, t: string, u?: string) => this.win.history.replaceState(s, t, this.wrap(u)),
+    go: (n: number) => this.win.history.go(n),
+    get state(): unknown { return null; },
+  };
+  get location(): { pathname: string; search: string; hash: string } { const l = this.win.location; return { pathname: this.inside(l.pathname), search: "", hash: "" }; }
+  addEventListener(type: string, fn: (e: never) => void): void { this.win.addEventListener(type, fn as unknown as EventListener); }
 }

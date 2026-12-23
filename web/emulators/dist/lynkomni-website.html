@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-iP3sbMgr6P3Xxf6+JmqEWb3gcrxww+XNnrY1RTncFnA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-IYkbWwOXOzaYQX5AH+gxyE6U1tt+DsVJ3MtE4fWLN4M='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Website</title>
 <meta name="description" content="Interactive emulator of the website lynkomni.com on a phone and in a computer's browser: the showcase home page, a page with a walkthrough for every product, pricing and Getting paid, in 38 languages, built only from the registers.">
@@ -10285,8 +10285,6 @@ class LiteApp {
     ready = false;
     installed = false;
     ask = null;
-    asked = false;
-    touched = false;
     constructor(changed) {
         this.changed = changed;
     }
@@ -10301,19 +10299,12 @@ class LiteApp {
             return;
         addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); this.ask = e; this.changed(); });
         addEventListener("appinstalled", () => { this.installed = true; this.ask = null; this.changed(); });
-        for (const e of ["pointerdown", "keydown"])
-            addEventListener(e, () => { this.touched = true; }, { once: true, capture: true });
         if (!("serviceWorker" in navigator))
             return;
         try {
             const reg = await navigator.serviceWorker.register(files.sw);
-            navigator.serviceWorker.addEventListener("controllerchange", () => { if (this.asked)
-                location.reload(); });
-            if (reg.waiting && navigator.serviceWorker.controller && !this.touched) {
-                this.asked = true;
-                reg.waiting.postMessage({ type: "take-over" });
-                return;
-            } // just opened, nothing begun: the version that is waiting takes over
+            if (reg.waiting && navigator.serviceWorker.controller)
+                reg.waiting.postMessage({ type: "take-over" }); // just opened: the version that came down last time takes over (this page came from the network, so it is new already)
             const on = await navigator.serviceWorker.ready;
             on.active?.postMessage({ type: "keep", urls: performance.getEntriesByType("resource").map((x) => x.name) });
             this.ready = true;
@@ -10326,6 +10317,27 @@ class LiteApp {
     }
     async install() { const a = this.ask; this.ask = null; if (a)
         await a.prompt(); this.changed(); }
+}
+class PathWindow {
+    win;
+    folder;
+    folders;
+    constructor(win, folder, folders) {
+        this.win = win;
+        this.folder = folder;
+        this.folders = folders;
+    }
+    outside = (path) => { const f = this.folder(); return f ? `/${f}${path === "/" ? "" : path.startsWith("/?") || path.startsWith("/#") ? path.slice(1) : path}` : path; };
+    inside = (path) => { const m = /^\/([^/?#]+)(.*)$/.exec(path), rest = m?.[2] ?? ""; return m && this.folders.includes(m[1] ?? "") ? (rest.startsWith("/") ? rest : `/${rest}`) : path; };
+    wrap = (u) => (u === undefined ? undefined : this.outside(u));
+    history = {
+        pushState: (s, t, u) => this.win.history.pushState(s, t, this.wrap(u)),
+        replaceState: (s, t, u) => this.win.history.replaceState(s, t, this.wrap(u)),
+        go: (n) => this.win.history.go(n),
+        get state() { return null; },
+    };
+    get location() { const l = this.win.location; return { pathname: this.inside(l.pathname), search: "", hash: "" }; }
+    addEventListener(type, fn) { this.win.addEventListener(type, fn); }
 }
 
 // ---- ts/src/site.js
@@ -10407,7 +10419,7 @@ function siteHeaderHtml(d, L) {
     const t = L.t;
     const groups = d.groups.map((g) => `<section class="ws-mgroup" data-label="${esc(t(`ws_g_${g.id}`))}"><h3>${esc(t(`ws_g_${g.id}`))}</h3><ul data-order="alpha" data-find="off" data-menu="web:${esc(g.id)}">${siteGroupOf(d, g.id).map((p) => `<li>${link(pathOf(p) ?? p.page, nameBlock(L, p))}</li>`).join("")}</ul></section>`).join("");
     return `<a class="ws-skip" href="#main">${esc(t("ws_skip"))}</a><header class="ws-head"><div class="ws-bar">${link("/", L.logo, "ws-logo", `LynkOmni: ${t("ws_home")}`)}
-    <div class="ws-tools"><button type="button" class="ws-ghost ws-globe" data-act="site:globe" aria-expanded="${L.set?.open ?? false}" aria-controls="wsSet" aria-label="${esc(t("ws_country_lang"))}">${L.icon("ui-globe")}<span>${esc(L.country)} · ${esc(L.lang)}</span></button>
+    <div class="ws-tools"><button type="button" class="ws-ghost ws-globe" data-act="site:globe" aria-expanded="${L.set?.open ?? false}" aria-controls="wsSet" aria-label="${esc(t("ws_country_lang"))}">${L.icon("ui-globe")}<span>${esc(L.country === "XX" ? L.lang : `${L.country} · ${L.lang}`)}</span></button>
     <button type="button" class="ws-primary ws-toolopen" data-act="site:app">${esc(t("ws_open"))}</button><button type="button" class="ws-menubtn" data-act="site:menu" aria-expanded="${L.menu}" aria-controls="wsMenu">${L.icon(L.menu ? "ui-close" : "ui-menu")}<span>${esc(t(L.menu ? "ws_close" : "ws_menu"))}</span></button></div>
     <nav class="ws-nav${L.menu ? " open" : ""}" id="wsMenu" aria-label="${esc(t("ws_products"))}"><span class="ws-navitems" data-order="alpha" data-menu="web:header"><details class="ws-products" data-place="first" data-label="${esc(t("ws_products"))}"><summary>${esc(t("ws_products"))}</summary><div class="ws-mega" data-order="alpha" data-find="off" data-menu="web:groups">${groups}</div></details>
     ${link("/solutions", esc(t("ws_solutions")))}${link("/payments", esc(t("ws_pay_nav")))}${link("/pricing", esc(t("ws_pricing")))}${link("/developers", esc(t("ws_developers")))}</span><button type="button" class="ws-primary ws-navopen" data-act="site:app">${esc(t("ws_open"))}</button></nav>
@@ -14187,6 +14199,7 @@ function letterTyped(D, field, value) {
 
 
 
+
 const PAGES = ["/", "/pricing", "/payments", "/pos", "/accounting", "/cards", "/motion", "/motion/land", "/blog", "/blog/lynkpos-sells-at-the-counter-and-online-in-one-place", "/blog/topics/run-the-office", "/feedback", "/about", "/names", "/solutions", "/solutions/merchants", "/how-it-works", "/faq", "/start", "/download", "/newsroom", "/investors", "/careers", "/contact", "/support", "/safety", "/trust", "/trust/security", "/trust/disclosure", "/enterprise", "/enterprise/integrations", "/partners", "/partners/accountants", "/agents", "/suppliers", "/ads", "/hardware", "/download/driver", "/brand", "/roadmap", "/developers/api", "/developers/docs", "/developers/sdks", "/marketplace", "/marketplace/delivery", "/solutions/schools", "/solutions/public-bodies", "/solutions/large-organisations", "/ads/policy", "/hardware/check", "/voting/demo", "/voting/directory", "/voting/oversight", "/voting/security", "/voting/transparency", "/voting/verify", "/availability", "/pricing/compare", "/pos/pricing", "/pos/features/devices", "/tools", "/tools/loan-calculator", "/tools/margin-calculator", "/tools/qr-code-maker", "/industries", "/industries/restaurants", "/glossary", "/glossary/margin", "/templates", "/templates/invoice", "/templates/timesheet", "/gps", "/no-such-page"];
 const S = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", path: "/", shown: "computer", menu: false, notified: [], device: "phone", offline: false, trying: false, calc: 2, group: "", need: [], ask: { q: "", asked: "" }, track: { q: "", asked: "" }, dev: deviceHere(window), compare: ["lynkacc", "lynkinv", "lynkcrm"], yearly: false, cleared: null };
 const TOOL = { v: {}, asked: null }; // the free tools: what is typed and what was last worked out, on this page only
@@ -14196,6 +14209,10 @@ const APP = new LiteApp(() => redraw());
 const PRACTICE = new DemoVote(); // the demo vote: worked out on this device, never kept or sent
 const DEVICES_ORDER = ["phone", "tablet", "computer"];
 const SITE_VIEW = document.documentElement.dataset["view"] === "site";
+const HOSTED = document.documentElement.dataset["hosted"] === "path";
+const folderOf = (lang) => (lang === "en" ? "" : LANGUAGE_FOLDERS[lang] ?? lang.toLowerCase());
+let FOLDER = ""; // the language folder of the address now
+const FOLDERS = Object.keys(DATA.i18n).map(folderOf).filter(Boolean), PATHS = new PathWindow(window, () => FOLDER, FOLDERS);
 const siteShape = () => (window.innerWidth < 760 ? "phone" : "computer");
 let STOP = null;
 let DRAWN = ""; // the page last drawn: a choice on it keeps what was already seen
@@ -14214,18 +14231,23 @@ const keepSite = () => { keepValue(KEPT, JSON.stringify({ lang: S.lang, country:
 async function speak(code) {
     const packs = DATA.i18n, ok = await languageReady(code, packs, DATA.K ?? []);
     SET.missing = ok ? "" : packs[code]?.native ?? code;
-    if (ok)
+    if (ok) {
         S.lang = code;
+        if (HOSTED) {
+            FOLDER = folderOf(code);
+            history.replaceState(history.state, "", PATHS.outside(S.path));
+        }
+    }
     return ok;
 }
 const look = () => ({ t, set: { open: SET.open, langs: SET.open ? W.options("", "").replace(/<option value="xx(-rtl)?">[^<]*<\/option>/g, "") : "", countries: SET.open ? C.options(t("sample_country")) : "", choice: SET.choice, state: light(), install: APP.canInstall, installed: APP.installed, ready: APP.ready, missing: SET.missing }, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
     logo: brandMark(DATA.brand.places, "web-header", S.dark, "ws-brand", 120), emblem: markFor(DATA.brand.places, "web-showcase", S.dark, 96).svg,
     demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, need: S.need, ask: S.ask, track: S.track, dev: S.dev, vote: PRACTICE.view, tool: TOOL, tpl: TPLS, currency: C.pack().currency, countryName: C.pack().name, compare: S.compare, yearly: S.yearly, yearlyMonths: DATA.site.yearlyMonths, cleared: S.cleared });
 const EN = (k) => W.english(k);
-const BLOGS = sampleBlog(blogFactsFrom(DATA.site), EN);
+const BLOGS = HOSTED ? new LiveBlog(BL_STAFF, blogFactsFrom(DATA.site)) : sampleBlog(blogFactsFrom(DATA.site), EN);
 const BP = { site: DATA.site, blog: BLOGS, en: EN, original: false, q: "", asked: null, voted: {}, copied: "", sub: { choice: "weekly", topics: [], done: false, email: "", valid: false, consent: false, tried: false } };
 const blogPage = () => Object.assign(BP, { L: look(), art: S.dark ? DATA.blogArt.dark : DATA.blogArt.light });
-const IH = new IdeasHost("visitor", () => ({ service: IH.service, language: S.lang, country: C.pack().code }), EN, Date.now());
+const IH = new IdeasHost("visitor", () => ({ service: IH.service, language: S.lang, country: C.pack().code }), HOSTED ? undefined : EN, Date.now());
 const FB = { service: "", status: "", sort: "most_voted", q: "" };
 const services = () => DATA.site.products.map((p) => ({ id: p.family, name: p.name }));
 const serviceName = (f) => DATA.site.products.find((p) => p.family === f)?.name ?? f;
@@ -14276,6 +14298,12 @@ function draw() {
     }
     const again = DRAWN === `${S.path}|${S.lang}|${S.dark}`;
     DRAWN = `${S.path}|${S.lang}|${S.dark}`;
+    if (HOSTED && FOLDER)
+        for (const a of el.querySelectorAll("a[href^='/']")) {
+            const h = a.getAttribute("href") ?? "/";
+            if (PATHS.inside(h) === h)
+                a.setAttribute("href", PATHS.outside(h));
+        } // links to copy or open in a new tab keep the language
     STOP = wireSiteMotion({ root: el, scroller: el, still: () => light().on, locale: () => C.locale(), again,
         onDemoTick: () => {
             if (S.trying)
@@ -14515,7 +14543,12 @@ function main() {
             TRAIL.closedPopup(); if (was !== S.shown)
             S.menu = false; draw(); });
     }
-    TRAIL = new BrowserTrail(HISTORY_RULES, SITE_VIEW ? new HashWindow(window) : new MemoryWindow("/"), {
+    {
+        const f = /^\/([^/]+)/.exec(location.pathname)?.[1] ?? "";
+        if (HOSTED && FOLDERS.includes(f))
+            FOLDER = f;
+    }
+    TRAIL = new BrowserTrail(HISTORY_RULES, HOSTED ? PATHS : SITE_VIEW ? new HashWindow(window) : new MemoryWindow("/"), {
         show: (path, state) => open(path, typeof state["scroll"] === "number" ? state["scroll"] : 0),
         view: () => ({ scroll: $("#screen").scrollTop }),
         closePopup: () => { S.menu = false; SET.open = false; const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; },
@@ -14532,14 +14565,18 @@ function main() {
     const start = () => { panel(); draw(); fit(); void APP.start(); void freeSpace().then((mb) => { if (mb === undefined)
         return; const was = light().on; SET.facts = { ...SET.facts, storage_mb: mb }; if (light().on !== was)
         redraw(); }); };
-    const own = kept.lang && kept.lang in DATA.i18n ? kept.lang : "en";
+    const byAddress = Object.keys(DATA.i18n).find((l) => folderOf(l) !== "" && folderOf(l) === FOLDER), mine = kept.lang && kept.lang in DATA.i18n ? kept.lang : "en";
+    const own = HOSTED ? byAddress ?? (matchMedia("(display-mode: standalone)").matches ? mine : "en") : mine;
     if (own !== "en" && liteFiles())
-        void speak(own).finally(start);
+        void speak(own).then((ok) => { if (ok || !HOSTED)
+            start(); }); // no words, no internet: the page as it was published stays
     else {
         S.lang = own;
         start();
     }
     document.addEventListener("click", (e) => {
+        if (HOSTED && (e.ctrlKey || e.metaKey || e.shiftKey))
+            return; // a new tab is the browser's own business
         const g = e.target.closest("[data-go]");
         if (g) {
             e.preventDefault();
@@ -14549,7 +14586,7 @@ function main() {
         const f = e.target.closest("footer.mainfoot a[href^='/']"); // the footer's own pages open on the website
         if (f) {
             e.preventDefault();
-            const [path = "/", part] = (f.getAttribute("href") ?? "/").split("#");
+            const [path = "/", part] = PATHS.inside(f.getAttribute("href") ?? "/").split("#");
             go(path);
             if (part)
                 document.getElementById(part)?.scrollIntoView({ block: "start" });
