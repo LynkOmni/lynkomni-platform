@@ -114,6 +114,16 @@ export class LiveSupport {
     this.log(c, c.account, c.written ? "case_out_of_hours" : "asked_for_a_person", at);
     return { ok: true, id };
   }
+  /** Sorts a request nobody has taken yet: its topic (never into or out of the fast lane), its desk and its level. The promise only
+   *  ever becomes earlier. False: nothing changed. */
+  sort(id: string, x: { topic?: SuTopic; level?: SuLevel }, at: number): boolean {
+    const c = this.find(id); if (!c || c.fast || c.helper !== null || (c.step !== "assistant" && c.step !== "waiting")) return false;
+    const topic = x.topic && !suFast(x.topic) ? x.topic : c.topic, level = x.level && SR.levels.indexOf(x.level) > SR.levels.indexOf(c.level) ? x.level : c.level;
+    if (topic === c.topic && level === c.level) return false;
+    c.topic = topic; c.level = level; c.desk = suDesk(c);
+    if (c.asked !== null) c.promise = Math.min(c.promise!, bizAdd(suCal(c.desk), c.asked, suTargets(level, false).reply));
+    this.log(c, "system", "sorted", at, `${topic} ${level}`); return true;
+  }
   /** What goes with the person, so nothing is repeated. */
   handover(id: string): SuHandover | null { const c = this.find(id); return c ? { question: c.text, tried: [...c.tried], answers: c.messages.filter((m) => m.from === "assist").map((m) => m.text) } : null; }
   private order(a: SuCase, b: SuCase): number { return Number(b.fast) - Number(a.fast) || SR.levels.indexOf(b.level) - SR.levels.indexOf(a.level) || a.asked! - b.asked! || this.cases.indexOf(a) - this.cases.indexOf(b); }

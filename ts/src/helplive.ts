@@ -158,6 +158,8 @@ export class LiveHelp {
     if (hits.length === 0) { const k = `${lang}|${[...asked].sort().join(" ")}`; this.missed.set(k, (this.missed.get(k) ?? 0) + 1); }
     return hits.slice(0, S.max_hits);
   }
+  /** Would this question find anything? Asked by LynkOmni itself, so it is never counted as a person's search. */
+  covers(r: HlpReader, question: string, today: string): boolean { const kept = new Map(this.missed), hit = this.search(r, question, today, "").length > 0; this.missed = kept; return hit; }
   /** The answer: the best sentences of the best article, word for word, in their own order; nothing below the least score. */
   answer(r: HlpReader, question: string, today: string, lang: string): HlpAnswer | null {
     const top = this.search(r, question, today, lang)[0];

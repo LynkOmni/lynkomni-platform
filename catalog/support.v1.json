@@ -315,5 +315,43 @@
   "disable_2fa",
   "reveal_recovery_code",
   "change_payout"
- ]
+ ],
+ "automations": {
+  "list": [
+   "support-first-line",
+   "case-triage",
+   "escalation-promise",
+   "case-number-reply",
+   "agent-suggested-replies",
+   "incident-link",
+   "sla-timer",
+   "help-gap-finder",
+   "satisfaction-survey",
+   "survey-after-support-case"
+  ],
+  "triage": {
+   "topic_by_article": {
+    "money": "payments",
+    "account": "account"
+   },
+   "rule": "Only a request filed under general is moved, only by a help article that answers it well enough, only before a helper has it, and never into or out of the fast lane. The promise can only become earlier."
+  },
+  "email": {
+   "per_sender_a_day": 20,
+   "rule": "One reply per case with its number and promise. Automatic mail is never answered. Mail that carries the number of the sender's own case is added to it; a number of someone else's case is ignored and never confirmed. More than 20 new cases a day from one sender open no more, and staff see it."
+  },
+  "rating": {
+   "stars": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "hide_below": 5,
+   "rest_days": 30,
+   "rule": "One rating question per case, only to a person who said yes to it, never after a fast-lane case, and never again within 30 days. The survey question after a case closes goes only to someone who was not asked for a rating, under the same rest. Totals under 5 are hidden."
+  },
+  "rule": "Each runs once for the same event, says why it ran, and can be switched off by LynkOmni staff. Switching one off never removes a promise: the case keeps its time."
+ }
 }
