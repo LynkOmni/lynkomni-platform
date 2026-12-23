@@ -84,6 +84,7 @@
 /* Editable tables (ts/src/datagrid.ts) and the output buttons (ts/src/outputs.ts). A row with a problem says why right under it. */
 /* An editable grid measures its own space: one row per line across while it fits, small cards (each cell named) only below 440 px. */
 .dg-wrap { container-type: inline-size; inline-size: 100%; }
+.dg-wrap > .of-stack td { overflow-wrap: anywhere; }   /* a list with many columns and long words still fits its room: a cell wraps before the table grows past it (found on the supplier list in Ukrainian) */
 .dg { inline-size: 100%; }
 .dg td { vertical-align: top; }
 @container (max-width: 440px) {
