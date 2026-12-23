@@ -519,6 +519,10 @@
    "side": "external"
   },
   {
+   "address": "/external/business/orders",
+   "side": "external"
+  },
+  {
    "address": "/external/support",
    "side": "external"
   },
@@ -1802,6 +1806,10 @@
   },
   {
    "path": "/external/business/money/payouts",
+   "kind": "storefront_only"
+  },
+  {
+   "path": "/external/business/orders",
    "kind": "storefront_only"
   },
   {

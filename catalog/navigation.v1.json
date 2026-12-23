@@ -404,6 +404,7 @@
    "storefront": [
     "storefront",
     "storefront_listings",
+    "storefront_orders",
     "storefront_payouts"
    ]
   },
@@ -661,6 +662,7 @@
   "survey",
   "survey_results",
   "storefront",
+  "storefront_orders",
   "storefront_listings",
   "deliveries",
   "delivery"

@@ -19,11 +19,11 @@ export interface MkChoice { id: string; by: string; fee: number; seller_pays: nu
 export interface MkRow { id: string; price: number; currency: string; unit: { amount: number; per: string } | null; stars: number | null; ways: string[]; best_price: boolean; best_unit: boolean; best_stars: boolean }
 export interface MkAlert { kind: string; asked: number; price: number; currency: string; told: number | null }
 
-const F = MARKET.find, DAY = 86_400;
+const F = MARKET.find, MK_DAY = 86_400;
 const CATS = MARKET.categories as Record<string, { group: string; kind: keyof typeof MARKET.kinds; opens_in?: string }>;
 /** Whole-number division rounded half up, exact for every amount (amounts are never negative). */
-const halfUp = (top: bigint, bottom: bigint): number => Number((2n * top + bottom) / (2n * bottom));
-const whole = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
+const mkHalfUp = (top: bigint, bottom: bigint): number => Number((2n * top + bottom) / (2n * bottom));
+const mkWhole = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
 type Key = readonly (number | string | boolean)[];
 const byKey = <T>(key: (x: T) => Key) => (a: T, b: T): number => {
   const x = key(a), y = key(b);
@@ -38,7 +38,7 @@ export function mkWays(x: MkListing): string[] {
   const allowed: readonly string[] = MARKET.kinds[c.kind];
   return allowed.filter((w) => (x.ways?.length ? x.ways : allowed).includes(w));
 }
-export const mkShown = (x: MkListing): boolean => x.live && whole(x.price) && mkWays(x).length > 0;
+export const mkShown = (x: MkListing): boolean => x.live && mkWhole(x.price) && mkWays(x).length > 0;
 
 /** The words of a text, for matching: small letters, no accents, split at anything that is not a letter, a mark or a digit. */
 export const mkWords = (text: string): string[] => text.normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g, "").match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
@@ -54,7 +54,7 @@ function score(x: MkListing, asked: readonly string[], label: string): number {
   return total;
 }
 /** The rating in tenths of a star, or null below the least number of reviews (a rating is never made up). */
-export const mkStars = (x: MkListing): number | null => ((x.reviews ?? 0) >= F.rating_from_reviews ? halfUp(10n * BigInt(x.stars_sum ?? 0), BigInt(x.reviews!)) : null);
+export const mkStars = (x: MkListing): number | null => ((x.reviews ?? 0) >= F.rating_from_reviews ? mkHalfUp(10n * BigInt(x.stars_sum ?? 0), BigInt(x.reviews!)) : null);
 
 /** The listings that match every word and every filter, in order; what is priced in another currency than the price filter's is left
  *  out and counted, never converted by guess. */
@@ -91,8 +91,8 @@ export const mkPublicPage = (n: number): boolean => n >= MARKET.public_page_from
 
 /** The price of one kilogram, litre, metre or piece, or null when the seller gave no size. */
 export function mkUnitPrice(x: MkListing): { amount: number; per: string } | null {
-  const u = x.unit; if (!u || !(MARKET.compare.units as readonly string[]).includes(u.per) || !whole(u.qty_milli) || !u.qty_milli) return null;
-  return { amount: halfUp(BigInt(x.price) * 1000n, BigInt(u.qty_milli)), per: u.per };
+  const u = x.unit; if (!u || !(MARKET.compare.units as readonly string[]).includes(u.per) || !mkWhole(u.qty_milli) || !u.qty_milli) return null;
+  return { amount: mkHalfUp(BigInt(x.price) * 1000n, BigInt(u.qty_milli)), per: u.per };
 }
 /** Two to four different listings side by side; what is best is marked only among those that can truly be compared. */
 export function mkCompare(items: readonly MkListing[]): MkRow[] | null {
@@ -132,9 +132,9 @@ export function mkDeliveryChoices(shop: MkShop, goods: number, metres: number | 
     if ("fee" in r) out.push({ id: "own", by: shop.own.by ?? "own_rider", fee: r.fee, seller_pays: 0, buyer_pays: r.fee, share: 0, minutes: shop.own.minutes ?? null, stars: null }); else closed = r.why;
   }
   for (const o of shop.show_offers ? offers : []) {
-    if (!o.verified || !whole(o.fee)) continue;
+    if (!o.verified || !mkWhole(o.fee)) continue;
     const pays = Math.min(o.fee, shop.pays_up_to ?? 0);
-    out.push({ id: o.id, by: "matched", fee: o.fee, seller_pays: pays, buyer_pays: o.fee - pays, share: halfUp(BigInt(o.fee) * BigInt(shareBps), 10_000n), minutes: o.minutes ?? null, stars: o.stars ?? null });
+    out.push({ id: o.id, by: "matched", fee: o.fee, seller_pays: pays, buyer_pays: o.fee - pays, share: mkHalfUp(BigInt(o.fee) * BigInt(shareBps), 10_000n), minutes: o.minutes ?? null, stars: o.stars ?? null });
   }
   out.sort(byKey((c) => [c.buyer_pays, c.minutes === null, c.minutes ?? 0, c.id]));
   return { choices: out, closed };
@@ -142,14 +142,14 @@ export function mkDeliveryChoices(shop: MkShop, goods: number, metres: number | 
 /** The full amount before paying, or null when a line or the way is not whole and clear. */
 export function mkTotals(lines: readonly { price: number; qty_milli: number }[], way: string, choice: MkChoice | null = null): { goods: number; delivery: number; total: number; cash: boolean } | null {
   const w = (MARKET.ways as Record<string, { cash: boolean; fee: boolean }>)[way];
-  if (!w || !lines.length || (choice !== null) !== w.fee || lines.some((x) => !whole(x.price) || !whole(x.qty_milli) || !x.qty_milli)) return null;
-  const goods = lines.reduce((s, x) => s + halfUp(BigInt(x.price) * BigInt(x.qty_milli), 1000n), 0), delivery = choice?.buyer_pays ?? 0;
+  if (!w || !lines.length || (choice !== null) !== w.fee || lines.some((x) => !mkWhole(x.price) || !mkWhole(x.qty_milli) || !x.qty_milli)) return null;
+  const goods = lines.reduce((s, x) => s + mkHalfUp(BigInt(x.price) * BigInt(x.qty_milli), 1000n), 0), delivery = choice?.buyer_pays ?? 0;
   return { goods, delivery, total: goods + delivery, cash: w.cash };
 }
 
 /** Whether a message the person asked for goes out now: once for each lower price, and once when an item is back. */
 export function mkAlertDue(a: MkAlert, x: MkListing, now: number): boolean {
-  if (now >= a.asked + MARKET.alerts.days * DAY || !mkShown(x) || x.currency !== a.currency || !x.in_stock) return false;
+  if (now >= a.asked + MARKET.alerts.days * MK_DAY || !mkShown(x) || x.currency !== a.currency || !x.in_stock) return false;
   return a.kind === "price_drop" ? x.price < (a.told === null ? a.price : Math.min(a.told, a.price)) : a.kind === "back_in_stock" && a.told === null;
 }
 /** Today's price beside the price paid then. */
@@ -178,46 +178,46 @@ export const mkShownState = (step: MkStep): string => STEPS[step]!.state;
 // ---- problems, returns and reviews: the same rules as core/market.py
 export interface MkLine { listing: string; price: number; qty_milli: number }
 export interface MkReturnRule { days: number; who_pays: string }
-const CONTACT = /[^\s@]+@[^\s@]+\.[^\s@]+|https?:\/\/|www\.|(?:\p{Nd}[\s().-]*){7,}/u, HOUR = 3600;
-export const mkLineValue = (l: MkLine): number => halfUp(BigInt(l.price) * BigInt(l.qty_milli), 1000n);
+const CONTACT = /[^\s@]+@[^\s@]+\.[^\s@]+|https?:\/\/|www\.|(?:\p{Nd}[\s().-]*){7,}/u, MK_HOUR = 3600;
+export const mkLineValue = (l: MkLine): number => mkHalfUp(BigInt(l.price) * BigInt(l.qty_milli), 1000n);
 /** What a buyer may report now. `since` is when it was received, or placed while it is still to come. */
 export function mkProblemKinds(step: MkStep, since: number, now: number): string[] {
-  if (step === "received" && now >= since + MARKET.problems.days * DAY) return [];
-  return Object.entries(MARKET.problems.kinds as Record<string, { steps: readonly string[]; after_hours?: number }>).filter(([, k]) => k.steps.includes(step) && now >= since + (k.after_hours ?? 0) * HOUR).map(([k]) => k);
+  if (step === "received" && now >= since + MARKET.problems.days * MK_DAY) return [];
+  return Object.entries(MARKET.problems.kinds as Record<string, { steps: readonly string[]; after_hours?: number }>).filter(([, k]) => k.steps.includes(step) && now >= since + (k.after_hours ?? 0) * MK_HOUR).map(([k]) => k);
 }
 /** The most that may be given back for the chosen items: what they cost, with the delivery when every item is meant, never more than is left. */
 export function mkMostBack(lines: readonly MkLine[], delivery: number, already: number, picked: readonly string[]): number {
   const all = lines.every((l) => picked.includes(l.listing)), sum = (x: readonly MkLine[]): number => x.reduce((n, l) => n + mkLineValue(l), 0);
   return Math.max(0, Math.min(sum(lines.filter((l) => picked.includes(l.listing))) + (all ? delivery : 0), sum(lines) + delivery - already));
 }
-export const mkOverdue = (askedAt: number, now: number): boolean => now >= askedAt + MARKET.problems.answer_hours * HOUR;
-export const mkReturnRuleOk = (r: MkReturnRule | null | undefined): boolean => !!r && whole(r.days) && r.days > 0 && r.days <= MARKET.returns.most_days && (MARKET.returns.who_pays as readonly string[]).includes(r.who_pays);
+export const mkOverdue = (askedAt: number, now: number): boolean => now >= askedAt + MARKET.problems.answer_hours * MK_HOUR;
+export const mkReturnRuleOk = (r: MkReturnRule | null | undefined): boolean => !!r && mkWhole(r.days) && r.days > 0 && r.days <= MARKET.returns.most_days && (MARKET.returns.who_pays as readonly string[]).includes(r.who_pays);
 /** null when this item can go back now, otherwise why not. The rule is the one on the day it was bought. */
 export function mkMayReturn(rule: MkReturnRule | null | undefined, category: string, receivedAt: number, now: number): null | "not_this_kind" | "no_returns" | "too_late" {
   if (!(MARKET.returns.kinds as readonly string[]).includes(CATS[category]?.kind ?? "")) return "not_this_kind";
   if (!mkReturnRuleOk(rule)) return "no_returns";
-  return now >= receivedAt + rule!.days * DAY ? "too_late" : null;
+  return now >= receivedAt + rule!.days * MK_DAY ? "too_late" : null;
 }
 /** null when the review can be shown, otherwise why not. */
 export function mkReviewProblem(stars: number, text: string): null | "stars" | "too_long" | "contact_details" {
-  if (!whole(stars) || stars < 1 || stars > MARKET.reviews.stars) return "stars";
+  if (!mkWhole(stars) || stars < 1 || stars > MARKET.reviews.stars) return "stars";
   if ([...text].length > MARKET.reviews.longest_text) return "too_long";
   return CONTACT.test(text) ? "contact_details" : null;
 }
-export const mkMayReview = (step: MkStep, receivedAt: number, now: number): boolean => step === "received" && now < receivedAt + MARKET.reviews.days * DAY;
+export const mkMayReview = (step: MkStep, receivedAt: number, now: number): boolean => step === "received" && now < receivedAt + MARKET.reviews.days * MK_DAY;
 
 // ---- regular orders: the same rules as core/market.py
 export type MkEvery = (typeof MARKET.regular.every)[number];
 /** The day (counted from 1 January 1970) of the n-th order; a month keeps its day, or takes its last one. */
 export function mkRegularDay(first: number, every: MkEvery, n: number): number {
   if (every !== "month") return first + n * (every === "week" ? 7 : 14);
-  const d = new Date(first * DAY * 1000), y = d.getUTCFullYear(), m = d.getUTCMonth() + n, last = Date.UTC(y, m + 1, 0) / 1000 / DAY;
-  return Math.min(Date.UTC(y, m, 1) / 1000 / DAY + d.getUTCDate() - 1, last);
+  const d = new Date(first * MK_DAY * 1000), y = d.getUTCFullYear(), m = d.getUTCMonth() + n, last = Date.UTC(y, m + 1, 0) / 1000 / MK_DAY;
+  return Math.min(Date.UTC(y, m, 1) / 1000 / MK_DAY + d.getUTCDate() - 1, last);
 }
 /** One item's price in a regular order: the shop's own discount, rounded once, half up. */
-export const mkRegularPrice = (price: number, offBps: number): number => price - halfUp(BigInt(price) * BigInt(offBps), 10000n);
+export const mkRegularPrice = (price: number, offBps: number): number => price - mkHalfUp(BigInt(price) * BigInt(offBps), 10000n);
 export const mkMayRepeat = (items: readonly { category: string }[]): boolean => items.length > 0 && items.every((x) => (MARKET.regular.kinds as readonly string[]).includes(CATS[x.category]?.kind ?? ""));
-export const mkRegularMost = (total: number, pct: number): number => total + halfUp(BigInt(total) * BigInt(pct), 100n);
+export const mkRegularMost = (total: number, pct: number): number => total + mkHalfUp(BigInt(total) * BigInt(pct), 100n);
 
 // ---- the shop's own side: the same rules as core/market.py
 export type MkShopAct = MkStep | "hand_over" | "done_online";
@@ -232,8 +232,8 @@ export function mkShopNext(step: MkStep, way: string): MkShopAct[] {
   }
 }
 export const mkFewer = (n: number): boolean => n > 0 && n < MARKET.seller_figures.smallest;
-export const mkPerHundred = (part: number, all: number): number | null => (all >= MARKET.seller_figures.smallest && part <= all ? halfUp(1000n * BigInt(part), BigInt(all)) : null);
+export const mkPerHundred = (part: number, all: number): number | null => (all >= MARKET.seller_figures.smallest && part <= all ? mkHalfUp(1000n * BigInt(part), BigInt(all)) : null);
 export function mkChange(now: number, before: number): number | null {
   if (before < MARKET.seller_figures.smallest) return null;
-  return (now >= before ? 1 : -1) * halfUp(100n * BigInt(Math.abs(now - before)), BigInt(before));
+  return (now >= before ? 1 : -1) * mkHalfUp(100n * BigInt(Math.abs(now - before)), BigInt(before));
 }

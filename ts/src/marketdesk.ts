@@ -29,11 +29,11 @@ const MS_STEP: Record<MkStep, string> = { waiting_payment: "trk_waiting", placed
 const MS_DO: Partial<Record<MkShopAct, string>> = { accepted: "mkd_accept", refused: "mkd_refuse", ready: "mkd_ready", on_the_way: "mkd_send", failed: "mkd_fail", hand_over: "mkd_hand", done_online: "mkd_done" };
 const MS_WAY: Record<string, string> = { pickup: "mk_w_pickup", delivery: "mk_w_delivery", at_business: "mk_w_at_business", at_customer: "mkd_at_buyer", online: "mk_w_online" };
 const MS_KIND: Record<string, string> = { not_arrived: "mk_k_not_arrived", damaged: "mk_k_damaged", wrong_item: "mk_k_wrong_item", not_as_described: "mk_k_not_as_described", missing_items: "mk_k_missing_items" };
-const MS_WHY: Record<string, string> = { out_of_stock: "mk_out", closed: "mkd_r_closed", too_far: "mkd_r_too_far", other: "mkd_r_other", not_found: "mkd_r_not_found", damaged: "mkd_r_damaged", shop_could_not: "mkd_r_shop_could_not", buyer_away: "mkd_r_buyer_away", used: "mkd_r_used", too_late: "mkd_r_too_late", not_ours: "mkd_r_not_ours", payment_failed: "trk_failed", not_arrived: "mk_k_not_arrived" };
+const MS_WHY: Record<string, string> = { out_of_stock: "mk_out", closed: "mkd_r_closed", too_far: "mkd_r_too_far", other: "mk_v_pic_other", not_found: "mkd_r_not_found", damaged: "mkd_r_damaged", shop_could_not: "mkd_r_shop_could_not", buyer_away: "mkd_r_buyer_away", used: "mkd_r_used", too_late: "mkd_r_too_late", not_ours: "mkd_r_not_ours", payment_failed: "trk_failed", not_arrived: "mk_k_not_arrived" };
 const MS_RET: Record<string, string> = { asked: "mk_ret_asked", accepted: "mk_ret_accepted", back: "mk_ret_back", refused: "mk_ret_refused", cancelled: "trk_cancelled" };
 
 export class MarketDesk {
-  tab: MsTab = "orders"; open = ""; told: { level: "success" | "error" | "info"; text: string; how?: string } | null = null;
+  tab: MsTab = "orders"; open = ""; told: { level: "success" | "error" | "info"; text: string; how?: string; field?: string } | null = null;
   private asking = ""; private reason = ""; private code = ""; private outcome = ""; private amount = ""; private answers: Record<string, string> = {}; private tried = false;
   constructor(readonly d: MsDesk) {}
   /** What waits on the shop: the number beside Online orders. */
@@ -43,8 +43,8 @@ export class MarketDesk {
 
   html(o: MsLook): string {
     const { t, esc } = o, n: Partial<Record<MsTab, number>> = { orders: this.d.orders.filter((x) => x.step === "placed").length, problems: this.d.problems.filter((p) => p.step === "open").length, returns: this.d.returns.filter((r) => r.step === "asked").length };
-    const tabs = `<div class="ms-tabs" role="group" aria-label="${esc(t("mkd_orders"))}" data-order="fixed" data-why="most_used" data-item="desk_tabs">${MS_TABS.map((x) => `<button type="button" class="ghost" data-act="ms:tab:${x}" aria-pressed="${x === this.tab}">${esc(t(MS_TAB[x]))}${n[x] ? `<span class="ms-n">${esc(o.num(n[x]!))}</span>` : ""}</button>`).join("")}</div>`;
-    const said = this.told ? noticeHtml(t, { level: this.told.level, text: this.told.text, ...(this.told.how ? { how: this.told.how } : {}) } as Parameters<typeof noticeHtml>[1]) : "";
+    const tabs = `<div class="ms-tabs" role="group" aria-label="${esc(t("mkd_orders"))}" data-order="fixed" data-why="most_used" data-item="desk_tabs">${MS_TABS.map((x) => `<button type="button" class="pk-chip" data-act="ms:tab:${x}" aria-pressed="${x === this.tab}">${esc(t(MS_TAB[x]))}${n[x] ? `<span class="ms-n">${esc(o.num(n[x]!))}</span>` : ""}</button>`).join("")}</div>`;
+    const said = this.told && !this.told.field ? noticeHtml(t, { level: this.told.level, text: this.told.text, ...(this.told.how ? { how: this.told.how } : {}) } as Parameters<typeof noticeHtml>[1]) : "";
     const off = o.online ? "" : noticeHtml(t, { level: "info", text: t("fd_go_online") });
     const body = this.tab === "orders" ? (this.d.orders.some((x) => x.id === this.open) ? this.order(o) : this.orders(o)) : this.tab === "problems" ? this.problems(o) : this.tab === "returns" ? this.returns(o) : this.tab === "reviews" ? this.reviews(o) : this.figures(o);
     return `<div class="ms">${tabs}${said}${off}<div class="ms-body" data-item="desk_${this.tab}">${body}</div></div>`;
@@ -54,13 +54,15 @@ export class MarketDesk {
   private choose(o: MsLook, name: string, legend: string, items: readonly { id: string; label: string }[], on: string): string { return `<fieldset class="ms-choose" data-order="fixed" data-why="most_used"><legend>${o.esc(o.t(legend))}</legend>${items.map((x) => `<label><input type="radio" name="${name}" data-act="toggle:ms:${name}:${x.id}"${x.id === on ? " checked" : ""}><span>${o.esc(x.label)}</span></label>`).join("")}</fieldset>`; }
   /** The reasons a step needs, then the button that sends it. */
   private why(o: MsLook, reasons: readonly string[], act: string, word: string): string {
-    const need = this.tried && !this.reason ? noticeHtml(o.t, { level: "error", text: o.t("mk_need"), how: o.t("mkd_choose_why") }) : "";
-    return `<div class="card">${need}${this.choose(o, "why", "mkd_why", reasons.map((r) => ({ id: r, label: o.t(MS_WHY[r] ?? "mkd_r_other") })), this.reason)}<div class="ms-acts">${this.btn(o, act, word, true)}<button type="button" class="ghost inline" data-act="ms:never"><span>${o.esc(o.t("mkd_go_back"))}</span></button></div></div>`;
+    const need = this.tried && !this.reason ? noticeHtml(o.t, { level: "error", text: o.t("mk_need"), how: o.t("mkd_choose") }) : "";
+    return `<div class="card">${need}${this.choose(o, "why", "emp_why", reasons.map((r) => ({ id: r, label: o.t(MS_WHY[r] ?? "mk_v_pic_other") })), this.reason)}<div class="ms-acts">${this.btn(o, act, word, true)}<button type="button" class="ghost inline" data-act="ms:never"><span>${o.esc(o.t("nv_back"))}</span></button></div></div>`;
   }
   private owed(o: MsLook, code: string): string {
     return this.d.owed.filter((b) => b.order === code).map((b) => { const amount = o.money(b.amount, b.currency); return `<div class="card">${b.byHand ? noticeHtml(o.t, { level: "info", text: o.t("mkd_give_cash", { amount }) }) : b.state === "asked" ? noticeHtml(o.t, { level: "info", text: o.t("mkd_give_sent", { amount }) }) : this.btn(o, `back:${b.id}`, "mkd_give", true, { amount })}</div>`; }).join("");
   }
 
+  /** The cloud's answer about the code stands under the code, where the person looks. */
+  private codeSaid(o: MsLook): string { return this.told?.field === "msCode" ? noticeHtml(o.t, { level: "error", text: this.told.text, field: "msCode", how: this.told.how ?? "" }) : ""; }
   private orders(o: MsLook): string {
     const { t, esc } = o; if (!this.d.orders.length) return this.empty(o, "sf_no_orders", "mkd_none_next");
     return `<ul class="list card" data-order="fixed" data-why="time_size">${this.d.orders.map((x) => `<li><button type="button" class="rowbtn" data-act="ms:open:${esc(x.id)}"><span class="main"><span class="nm">${esc(x.lines.map((l) => `${l.name} × ${o.num(l.qty)}`).join(", "))}</span><span class="sub">${esc(`${o.money(x.total, x.currency)} · ${t(MS_WAY[x.way] ?? "mk_w_pickup")} · ${t(MS_STEP[x.step])}`)}</span>${x.answerBy ? `<span class="sub ms-due">${esc(t("mkd_answer_by", { time: o.clock(x.answerBy) }))}</span>` : ""}</span>${o.icon("ui-chevron-right")}</button></li>`).join("")}</ul>`;
@@ -68,10 +70,10 @@ export class MarketDesk {
   private order(o: MsLook): string {
     const { t, esc } = o, x = this.d.orders.find((y) => y.id === this.open)!, next = mkShopNext(x.step, x.way), [good, bad] = next, reasons = bad === "refused" ? MARKET.orders.refuse_reasons : MARKET.orders.fail_reasons;
     const rows = x.lines.map((l) => `<li class="kv"><span>${esc(`${l.name} × ${o.num(l.qty)}`)}</span><strong>${esc(o.money(l.price * l.qty, x.currency))}</strong></li>`).join("");
-    const code = good === "hand_over" ? `<div class="card">${codeFieldHtml({ t, lang: o.lang }, { id: "msCode", label: t("mkd_code"), value: this.code, act: "ms:code" })}<p>${esc(t("mkd_code_note"))}</p>${this.tried && this.code.length < MARKET.orders.code.digits ? noticeHtml(t, { level: "error", text: t("mkd_code_short", { n: o.num(MARKET.orders.code.digits) }), field: "msCode", how: t("fd_type_again") }) : ""}</div>` : "";
+    const code = good === "hand_over" ? `<div class="card">${codeFieldHtml({ t, lang: o.lang }, { id: "msCode", label: t("mkd_code"), value: this.code, act: "ms:code" })}<p>${esc(t("mkd_code_note"))}</p>${this.tried && this.code.length < MARKET.orders.code.digits ? noticeHtml(t, { level: "error", text: t("mkd_code_short", { n: o.num(MARKET.orders.code.digits) }), field: "msCode", how: t("fd_type_again") }) : this.codeSaid(o)}</div>` : "";
     const does = !next.length ? "" : this.asking ? this.why(o, reasons, `do:${bad}`, MS_DO[bad!]!) : `${code}<div class="ms-acts">${this.btn(o, `do:${good}`, MS_DO[good!]!, true)}${this.btn(o, "ask", MS_DO[bad!]!)}</div>`;
     const refund = x.refund === "due" ? `<div class="card">${this.btn(o, `refund:${x.id}`, "mkd_give", true, { amount: o.money(x.total, x.currency) })}</div>` : x.refund === "asked" ? noticeHtml(t, { level: "info", text: t("mkd_give_sent", { amount: o.money(x.total, x.currency) }) }) : x.refund === "returned" ? noticeHtml(t, { level: "success", text: t("trk_refunded") }) : "";
-    return `<button type="button" class="ghost inline" data-act="ms:tab:orders"><span>${esc(t("mkd_all_orders"))}</span></button><div class="card"><h2>${esc(t(MS_STEP[x.step]))}</h2>${x.why ? `<p>${esc(t(MS_WHY[x.why] ?? "mkd_r_other"))}</p>` : ""}${x.answerBy ? `<p class="ms-due">${esc(t("mkd_answer_by", { time: o.clock(x.answerBy) }))}</p>` : ""}<p><span dir="ltr">${esc(x.code)}</span> · ${esc(o.clock(x.at))}</p>
+    return `<button type="button" class="ghost inline" data-act="ms:tab:orders"><span>${esc(t("mkd_all_orders"))}</span></button><div class="card"><h2>${esc(t(MS_STEP[x.step]))}</h2>${x.why ? `<p>${esc(t(MS_WHY[x.why] ?? "mk_v_pic_other"))}</p>` : ""}${x.answerBy ? `<p class="ms-due">${esc(t("mkd_answer_by", { time: o.clock(x.answerBy) }))}</p>` : ""}<p><span dir="ltr">${esc(x.code)}</span> · ${esc(o.clock(x.at))}</p>
       <ul class="ms-lines" data-order="fixed" data-why="time_size">${rows}<li class="kv"><span>${esc(t(x.cash ? "mkd_cash" : "mkd_online"))}</span><strong>${esc(o.money(x.total, x.currency))}</strong></li></ul><p>${esc(t(MS_WAY[x.way] ?? "mk_w_pickup"))}</p></div>${does}${refund}${this.owed(o, x.code)}`;
   }
   private problems(o: MsLook): string {
@@ -79,9 +81,9 @@ export class MarketDesk {
     return this.d.problems.map((p) => {
       const mine = this.open === p.id, all = o.money(p.most, p.currency), n = this.amount.trim() ? o.parse(this.amount) : null, bad = n === null || n < 1 || n > p.most;
       const outs = [...(p.want === "replace" ? [{ id: "replace", label: t("mk_want_new") }] : []), { id: "all", label: t("mkd_all_back", { amount: all }) }, ...(p.kind === "not_arrived" ? [] : [{ id: "part", label: t("mkd_part_back") }]), ...(p.want === "replace" ? [] : [{ id: "replace", label: t("mk_want_new") }]), { id: "nothing", label: t("mkd_nothing") }];
-      const need = this.tried && !this.outcome ? noticeHtml(t, { level: "error", text: t("mk_need"), how: t("mkd_choose_answer") }) : "";
+      const need = this.tried && !this.outcome ? noticeHtml(t, { level: "error", text: t("mk_need"), how: t("mkd_choose") }) : "";
       const form = `${need}${this.choose(o, "out", "mkd_answer", outs, this.outcome)}${this.outcome === "part" ? `<label class="ms-field" for="msAmount"><span>${esc(t("mkd_how_much"))}</span><input class="text" id="msAmount" type="text" inputmode="decimal" autocomplete="off" dir="ltr" data-in="ms:amount" placeholder="${esc(hintFor("amount", t, o.lang))}" value="${esc(this.amount)}"></label>${this.tried && bad ? noticeHtml(t, { level: "error", text: t("mkd_amount_bad"), field: "msAmount", how: t("mkd_amount_how", { amount: all }) }) : ""}` : ""}<div class="ms-acts">${this.btn(o, `answer:${p.id}`, "mkd_send_answer", true)}</div><p>${esc(t("mkd_p_note"))}</p>`;
-      const state = p.step === "open" ? (mine ? form : `<div class="ms-acts">${this.btn(o, `take:${p.id}`, "mkd_answer_it", true)}</div>`) : noticeHtml(t, { level: p.step === "settled" ? "success" : "info", text: t(p.step === "settled" ? "mk_p_settled" : p.step === "offered" ? "mkd_p_buyer" : "mkd_p_person") });
+      const state = p.step === "open" ? (mine ? form : `<div class="ms-acts">${this.btn(o, `take:${p.id}`, "mkd_answer_it", true)}</div>`) : noticeHtml(t, { level: p.step === "settled" ? "success" : "info", text: t(p.step === "settled" ? "mk_p_settled" : p.step === "offered" ? "mkd_p_buyer" : "mk_p_support") });
       return `<section class="card"><h2>${esc(t(MS_KIND[p.kind] ?? "mkd_problems"))}</h2><p><span dir="ltr">${esc(p.order)}</span> · ${esc(p.items.join(", "))}</p>${p.text ? `<blockquote class="ms-said" dir="auto">${esc(p.text)}</blockquote>` : ""}<p>${esc(t("mkd_wants", { what: t(p.want === "refund" ? "mk_want_money" : "mk_want_new") }))}</p>${p.answerBy ? `<p class="ms-due">${esc(t("mkd_answer_by", { time: o.clock(p.answerBy) }))}</p>` : ""}${state}</section>${this.owed(o, p.order)}`;
     }).join("");
   }
@@ -89,7 +91,7 @@ export class MarketDesk {
     const { t, esc } = o; if (!this.d.returns.length) return this.empty(o, "mkd_none_returns");
     return this.d.returns.map((r) => {
       const does = r.step === "asked" ? (this.asking === r.id ? this.why(o, MARKET.returns.refuse_reasons, `ret:${r.id}:refused`, "mkd_ret_refuse") : `<div class="ms-acts">${this.btn(o, `ret:${r.id}:accepted`, "mkd_ret_accept", true)}${this.btn(o, `retask:${r.id}`, "mkd_ret_refuse")}</div>`) : r.step === "accepted" ? `<div class="ms-acts">${this.btn(o, `ret:${r.id}:back`, "mkd_ret_back", true)}</div><p>${esc(t("mkd_ret_note"))}</p>` : "";
-      return `<section class="card"><h2>${esc(r.item)}</h2><p><span dir="ltr">${esc(r.order)}</span> · ${esc(t(MS_RET[r.step] ?? "mk_ret_asked"))}</p><p>${esc(t(r.shopPays ? "mkd_ret_you_pay" : "mkd_ret_buyer_pays"))}</p>${does}</section>${r.step === "back" ? this.owed(o, r.order) : ""}`;
+      return `<section class="card"><h2>${esc(r.item)}</h2><p><span dir="ltr">${esc(r.order)}</span> · ${esc(t(MS_RET[r.step] ?? "mk_ret_asked"))}</p><p>${esc(t(r.shopPays ? "mk_r_shop" : "mkd_ret_buyer_pays"))}</p>${does}</section>${r.step === "back" ? this.owed(o, r.order) : ""}`;
     }).join("");
   }
   private reviews(o: MsLook): string {
@@ -108,7 +110,7 @@ export class MarketDesk {
   }
   private figures(o: MsLook): string {
     const { t, esc } = o, few = o.num(MARKET.seller_figures.smallest);
-    const words = this.d.words.length ? `<ul class="ms-lines" data-order="fixed" data-why="most_used">${this.d.words.map((w) => `<li class="kv"><span dir="auto">${esc(w.word)}</span><strong>${esc(t("mkd_visits", { n: o.num(w.visits) }))}</strong></li>`).join("")}</ul>` : `<p>${esc(t("mkd_none_words"))}</p>`;
+    const words = this.d.words.length ? `<ul class="ms-lines" data-order="fixed" data-why="most_used">${this.d.words.map((w) => `<li class="kv"><span dir="auto">${esc(w.word)}</span><strong>${esc(t("mkd_visits", { n: o.num(w.visits) }))}</strong></li>`).join("")}</ul>` : "";
     const items = this.d.items.map((x) => `<section class="card"><h2>${esc(x.name)}</h2><dl class="ms-fig">${this.rows(o, x).map((r) => `<div class="kv"><dt>${esc(r.head)}</dt><dd><strong>${esc(r.text)}</strong>${r.note ? `<span class="sub">${esc(r.note)}</span>` : ""}</dd></div>`).join("")}</dl></section>`).join("");
     return `<p class="sub">${esc(t("mkd_fig_days", { n: o.num(MARKET.seller_figures.days) }))}</p><section class="card"><h2>${esc(t("mkd_looked"))}</h2>${words}<p>${esc(t("mkd_words_few", { n: few }))}</p></section>${items || this.empty(o, "sf_no_offers")}${items ? outputsHtml(t, esc, "ms:out", "ghost") : ""}`;
   }

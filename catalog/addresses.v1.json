@@ -334,6 +334,7 @@
   "/external/stock/listings/new",
   "/external/stock/listings/{LOLST}",
   "/external/business/money/payouts",
+  "/external/business/orders",
   "/external/support",
   "/tracking",
   "/tracking/shipments",
@@ -755,6 +756,7 @@
    "/external/stock/listings/new",
    "/external/stock/listings/{LOLST}",
    "/external/business/money/payouts",
+   "/external/business/orders",
    "/external/support",
    "/external/survey/panel",
    "/external/queue/public-page"

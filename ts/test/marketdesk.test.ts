@@ -13,7 +13,7 @@ test("what waits on the shop is counted, and nothing a person typed becomes page
 });
 test("refusing needs a reason, and offline nothing is asked", () => {
   const m = new MarketDesk(desk()), L = look(); m.act("open:o1", L); assert.deepEqual(m.act("do:accepted", L), { what: "order", id: "o1", to: "accepted" });
-  m.act("ask", L); assert.equal(m.act("do:refused", L), null); assert.match(m.html(L), /mkd_choose_why/); m.act("why:closed", L); assert.equal(m.act("do:refused", look({ online: false })), null); assert.deepEqual(m.act("do:refused", L), { what: "order", id: "o1", to: "refused", reason: "closed" });
+  m.act("ask", L); assert.equal(m.act("do:refused", L), null); assert.match(m.html(L), /mkd_choose/); m.act("why:closed", L); assert.equal(m.act("do:refused", look({ online: false })), null); assert.deepEqual(m.act("do:refused", L), { what: "order", id: "o1", to: "refused", reason: "closed" });
   assert.equal(m.act("do:received", L), null);                                    // the shop never says itself that it was received
 });
 test("an order is handed over only with the whole code, which is then forgotten", () => {

@@ -31,8 +31,8 @@ class Market(unittest.TestCase):
     def test_every_word_the_screens_build_exists_and_none_is_left_over(self):
         import re
         with open(os.path.join(ROOT, "web", "market", "strings.en.json"), encoding="utf-8") as f: words = set(json.load(f))
-        src = "".join(open(os.path.join(ROOT, *p), encoding="utf-8").read() for p in (("ts", "src", "marketview.ts"), ("ts", "src", "marketcare.ts"), ("web", "emulators", "shop-page", "app.ts")))
-        used = set(re.findall(r'"(mk_[a-z_]+)"', src)) | {f"mk_c_{c}" for c in M.open_categories()} | {f"mk_g_{g}" for g in M.MARKET["groups"]} | {f"mk_w_{w}" for w in M.MARKET["ways"]} \
+        src = "".join(open(os.path.join(ROOT, *p), encoding="utf-8").read() for p in (("ts", "src", "marketview.ts"), ("ts", "src", "marketcare.ts"), ("ts", "src", "marketdesk.ts"), ("ts", "src", "deskdemo.ts"), ("web", "emulators", "shop-page", "app.ts")))
+        used = set(re.findall(r'"(mkd?_[a-z_0-9]+)"', src)) | {f"mk_c_{c}" for c in M.open_categories()} | {f"mk_g_{g}" for g in M.MARKET["groups"]} | {f"mk_w_{w}" for w in M.MARKET["ways"]} \
             | {f"mk_s_{x}" for x in FIND_SORTS} | {f"mk_k_{k}" for k in M.PROBLEMS["kinds"]} | {f"mk_per_{u}" for u in M.MARKET["compare"]["units"]}
         self.assertEqual((sorted(used - words), sorted(words - used)), ([], []))
 

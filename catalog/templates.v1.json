@@ -200,6 +200,9 @@
   "storefront_listings": {
    "template": "list"
   },
+  "storefront_orders": {
+   "template": "list"
+  },
   "storefront_stock": {
    "template": "list"
   },

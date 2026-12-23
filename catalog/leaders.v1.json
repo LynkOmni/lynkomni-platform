@@ -4257,9 +4257,9 @@
     {
      "id": "seller_figures",
      "leader": "Search, purchase, price and review trends for sellers",
-     "lynkomni": "Not yet: what buyers looked for, saw and bought from the seller's own shop; small groups hidden",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "What buyers looked for, saw and bought from the shop's own page over 28 days against the 28 before, with money, reviews and price history; visits counted once a day, groups under 5 hidden, never who",
+     "built": true,
+     "where": "services/market.py figures, saw and looked_for, core/market.py per_hundred and change, ts/src/marketdesk.ts figures"
     },
     {
      "id": "fake_goods",
