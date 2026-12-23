@@ -8230,6 +8230,254 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_hr_more.test.ts; project doc claude/lynkomni-lynkhr-tasks.md"
+  },
+  {
+   "id": "PRJ-02",
+   "title": "A plan that slips after its budget was approved shows as late, until a second person approves a new plan",
+   "does": "A task grows by five days after approval",
+   "products": [
+    "lynkproject"
+   ],
+   "passes": "SPI 0.5333 against the approved dates; 0.80 only after a second person approves new ones",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prj_more.test.ts; project doc claude/lynkomni-lynkproj-tasks.md"
+  },
+  {
+   "id": "PRJ-03",
+   "title": "Holidays listed after the plan was made move every date over the year end",
+   "does": "Two then three holidays listed over the new year",
+   "products": [
+    "lynkproject"
+   ],
+   "passes": "Every start and finish by hand",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prj_more.test.ts; project doc claude/lynkomni-lynkproj-tasks.md"
+  },
+  {
+   "id": "PRJ-04",
+   "title": "500 projects with 5,000 tasks and 50 shared people: the roll-up, every health and every overload",
+   "does": "5,000 linked tasks, 50 shared people, budgets and costs",
+   "products": [
+    "lynkproject"
+   ],
+   "passes": "250,000,000 planned, 247,600,000 earned, 1,000 overloads, 225 red and 275 amber",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prj_more.test.ts; project doc claude/lynkomni-lynkproj-tasks.md"
+  },
+  {
+   "id": "PRJ-05",
+   "title": "One person on three projects: too much work shown, and gone when a project is cancelled or they are taken off",
+   "does": "Overload, cancellation, taking somebody off",
+   "products": [
+    "lynkproject"
+   ],
+   "passes": "5 days over, then none",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prj_more.test.ts; project doc claude/lynkomni-lynkproj-tasks.md"
+  },
+  {
+   "id": "PRJ-06",
+   "title": "Time and materials with a ceiling: billed to the cent up to it and never above",
+   "does": "Twelve days against a ceiling of 1,000,000",
+   "products": [
+    "lynkproject"
+   ],
+   "passes": "480,000 then 520,000, nothing above",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prj_more.test.ts; project doc claude/lynkomni-lynkproj-tasks.md"
+  },
+  {
+   "id": "PRJ-07",
+   "title": "A fixed price in LynkInv: a refused draft changes nothing, a second try makes one invoice for each bill",
+   "does": "Schedule off by one cent, LynkInv refusing once",
+   "products": [
+    "lynkproject",
+    "lynkinv"
+   ],
+   "passes": "Two invoices for two bills, 900,001 in all",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prj_more.test.ts; project doc claude/lynkomni-lynkproj-tasks.md"
+  },
+  {
+   "id": "PRJ-08",
+   "title": "Percentage of completion on a project that turns to a loss: never a negative bill, never more than the contract",
+   "does": "Costs grow until the project loses money",
+   "products": [
+    "lynkproject"
+   ],
+   "passes": "2,272,727, 227,273, no bill, then 2,500,000; never above the contract",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prj_more.test.ts; project doc claude/lynkomni-lynkproj-tasks.md"
+  },
+  {
+   "id": "PRJ-09",
+   "title": "Milestones: accepted by the customer with proof, never ahead of time, each billed once",
+   "does": "Proof, dates and order of acceptance",
+   "products": [
+    "lynkproject"
+   ],
+   "passes": "Three bills adding up exactly to 1,000,000",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prj_more.test.ts; project doc claude/lynkomni-lynkproj-tasks.md"
+  },
+  {
+   "id": "PRJ-10",
+   "title": "A budget sent back, a new one approved, a change withdrawn, another approved: every version kept",
+   "does": "Four versions, two sent back",
+   "products": [
+    "lynkproject"
+   ],
+   "passes": "Each version kept with who decided; 950,000 in force",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prj_more.test.ts; project doc claude/lynkomni-lynkproj-tasks.md"
+  },
+  {
+   "id": "PRJ-11",
+   "title": "Time: 24 hours in a day over every project, no future, sent back and entered again, only approved time costs",
+   "does": "Hours over two projects on one day",
+   "products": [
+    "lynkproject"
+   ],
+   "passes": "1,440 minutes at most; 48,000 and 36,000 in cost",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prj_more.test.ts; project doc claude/lynkomni-lynkproj-tasks.md"
+  },
+  {
+   "id": "PRJ-12",
+   "title": "A commitment paid by several bills, one of them after the project has closed",
+   "does": "Three bills against one order, closing in between",
+   "products": [
+    "lynkproject"
+   ],
+   "passes": "550,000 cost, nothing left open",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prj_more.test.ts; project doc claude/lynkomni-lynkproj-tasks.md"
+  },
+  {
+   "id": "PRJ-13",
+   "title": "The breakdown changed half way: nothing counted twice, nothing with money or time lost",
+   "does": "New parts under and beside parts with money",
+   "products": [
+    "lynkproject"
+   ],
+   "passes": "Budget 1,000,000 throughout; nothing counted twice",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prj_more.test.ts; project doc claude/lynkomni-lynkproj-tasks.md"
+  },
+  {
+   "id": "PRJ-14",
+   "title": "Five parts, each measured its own way",
+   "does": "Percentage, weights, all or nothing, half at start, units",
+   "products": [
+    "lynkproject"
+   ],
+   "passes": "217,780 then 367,780",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prj_more.test.ts; project doc claude/lynkomni-lynkproj-tasks.md"
+  },
+  {
+   "id": "PRJ-15",
+   "title": "Three sprints while the backlog grows, inside the project's earned value",
+   "does": "36 points growing to 52 over three sprints",
+   "products": [
+    "lynkproject"
+   ],
+   "passes": "36.11%, 55.77%, 59.62%; velocity 13, 16, 2",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prj_more.test.ts; project doc claude/lynkomni-lynkproj-tasks.md"
+  },
+  {
+   "id": "PRJ-16",
+   "title": "Five requests, a budget of 600,000.00: the suggestion, a plan applied in two goes by two people",
+   "does": "Scoring, suggestion, applying by two people",
+   "products": [
+    "lynkproject"
+   ],
+   "passes": "550,000.00 of 600,000.00; four projects, none twice",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prj_more.test.ts; project doc claude/lynkomni-lynkproj-tasks.md"
+  },
+  {
+   "id": "PRJ-17",
+   "title": "The finish forecast before the date, after the date and with no work done",
+   "does": "SPI 0.50 before the date, 40% after it, 0%",
+   "products": [
+    "lynkproject"
+   ],
+   "passes": "26 January, 11 March, and no date when there is no pace",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prj_more.test.ts; project doc claude/lynkomni-lynkproj-tasks.md"
+  },
+  {
+   "id": "PRJ-18",
+   "title": "Who may do what: nobody approves their own project, an owner always stays, an ended project takes nothing more",
+   "does": "Every role tries what it may not do",
+   "products": [
+    "lynkproject"
+   ],
+   "passes": "All refused with the reason",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prj_more.test.ts; project doc claude/lynkomni-lynkproj-tasks.md"
+  },
+  {
+   "id": "PRJ-19",
+   "title": "A chain over three projects: a delay in one moves the others, and no circle through any of them",
+   "does": "A three-day delay in the first project",
+   "products": [
+    "lynkproject"
+   ],
+   "passes": "Finishes on 20 and 19 January; circle refused",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prj_more.test.ts; project doc claude/lynkomni-lynkproj-tasks.md"
+  },
+  {
+   "id": "PRJ-20",
+   "title": "A whole project by the pages' own buttons, from its first line to closed",
+   "does": "Every step by button, from adding the project to closing it",
+   "products": [
+    "lynkproject"
+   ],
+   "passes": "470,000 earned, order paid down, billed and closed",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_prj_more.test.ts; project doc claude/lynkomni-lynkproj-tasks.md"
   }
  ]
 }

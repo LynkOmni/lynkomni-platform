@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "5127ed8d509f8de27d6ea5f1b380b78668e4c2d6072a3aeec40622f7fddd742d",
+ "source_sha256": "e38e2bd2c9c164f716cb9db1465fde3b51c759e53c7972602d3ad52cbd866c9d",
  "texts": {
   "wk_accept": "Terima",
   "wk_answers": "{n} jawapan",
@@ -1478,6 +1478,14 @@
   "pay_why_books_currency": "Buku akaun ini dalam mata wang lain.",
   "wf_why_circle": "Pengurus baharu itu orang bawahan orang ini.",
   "py_owed_back": "Terlebih bayar",
-  "py_owed_back_rule": "Mereka ini sudah berhenti kerja. Minta mereka memulangkan wang ini."
+  "py_owed_back_rule": "Mereka ini sudah berhenti kerja. Minta mereka memulangkan wang ini.",
+  "po_why_future": "Hari itu belum tiba.",
+  "po_why_ended": "Projek ini telah ditutup atau dibatalkan.",
+  "po_why_still_waiting": "Masih ada yang menunggu kelulusan. Luluskan atau tolak dahulu.",
+  "po_why_wbs_in_use": "Bahagian itu sudah mempunyai tugas, kos atau belanjawan.",
+  "po_change_task": "Tukar tugas",
+  "po_f_units_done": "Unit siap",
+  "po_f_units_planned": "Unit dirancang",
+  "po_f_commitment": "Komitmen yang dibayar oleh bil ini"
  }
 }

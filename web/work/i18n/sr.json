@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "5127ed8d509f8de27d6ea5f1b380b78668e4c2d6072a3aeec40622f7fddd742d",
+ "source_sha256": "e38e2bd2c9c164f716cb9db1465fde3b51c759e53c7972602d3ad52cbd866c9d",
  "texts": {
   "wk_accept": "Прихвати",
   "wk_answers": "Одговора: {n}",
@@ -1478,6 +1478,14 @@
   "pay_why_books_currency": "Ове књиге се воде у другој валути.",
   "wf_why_circle": "Нови руководилац одговара овој особи.",
   "py_owed_back": "Превише исплаћено",
-  "py_owed_back_rule": "Ове особе су отишле. Замолите их да ово врате."
+  "py_owed_back_rule": "Ове особе су отишле. Замолите их да ово врате.",
+  "po_why_future": "Тај дан још није дошао.",
+  "po_why_ended": "Овај пројекат је затворен или отказан.",
+  "po_why_still_waiting": "Нешто још чека одобрење. Прво то одобрите или одбијте.",
+  "po_why_wbs_in_use": "Тај део већ има задатке, трошкове или буџет.",
+  "po_change_task": "Промени задатак",
+  "po_f_units_done": "Урађене јединице",
+  "po_f_units_planned": "Планиране јединице",
+  "po_f_commitment": "Обавеза коју овај рачун плаћа"
  }
 }

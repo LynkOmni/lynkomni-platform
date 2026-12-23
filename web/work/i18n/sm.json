@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "5127ed8d509f8de27d6ea5f1b380b78668e4c2d6072a3aeec40622f7fddd742d",
+ "source_sha256": "e38e2bd2c9c164f716cb9db1465fde3b51c759e53c7972602d3ad52cbd866c9d",
  "texts": {
   "wk_accept": "Talia",
   "wk_answers": "Tali e {n}",
@@ -1478,6 +1478,14 @@
   "pay_why_books_currency": "O nei tusi tau tupe o loo i se isi tupe.",
   "wf_why_circle": "O le pule fou e pulea e lenei tagata.",
   "py_owed_back": "Ua sili atu le totogi",
-  "py_owed_back_rule": "Ua tuua e nei tagata le galuega. Talosaga ia latou e toe totogi mai lenei tupe."
+  "py_owed_back_rule": "Ua tuua e nei tagata le galuega. Talosaga ia latou e toe totogi mai lenei tupe.",
+  "po_why_future": "E leʻi oo mai lena aso.",
+  "po_why_ended": "Ua tapunia pe ua soloia lenei poloketi.",
+  "po_why_still_waiting": "O loo i ai pea se mea o loo faatali mo le faamaoniga. Faamaonia pe teena muamua.",
+  "po_why_wbs_in_use": "O lena vaega ua iai ni galuega, ni tau po o se paketi.",
+  "po_change_task": "Suia se galuega",
+  "po_f_units_done": "Iunite ua maea",
+  "po_f_units_planned": "Iunite ua fuafuaina",
+  "po_f_commitment": "Le folafolaga e totogi e lenei pili"
  }
 }

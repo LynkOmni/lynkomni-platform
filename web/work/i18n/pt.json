@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "5127ed8d509f8de27d6ea5f1b380b78668e4c2d6072a3aeec40622f7fddd742d",
+ "source_sha256": "e38e2bd2c9c164f716cb9db1465fde3b51c759e53c7972602d3ad52cbd866c9d",
  "texts": {
   "wk_accept": "Aceitar",
   "wk_answers": "{n} respostas",
@@ -1478,6 +1478,14 @@
   "pay_why_books_currency": "Esta contabilidade está em outra moeda.",
   "wf_why_circle": "O novo gestor responde a esta pessoa.",
   "py_owed_back": "Pago a mais",
-  "py_owed_back_rule": "Estas pessoas já saíram. Peça que devolvam este valor."
+  "py_owed_back_rule": "Estas pessoas já saíram. Peça que devolvam este valor.",
+  "po_why_future": "Esse dia ainda não chegou.",
+  "po_why_ended": "Este projeto está encerrado ou cancelado.",
+  "po_why_still_waiting": "Algo ainda aguarda aprovação. Aprove ou recuse primeiro.",
+  "po_why_wbs_in_use": "Essa parte já tem tarefas, custos ou um orçamento.",
+  "po_change_task": "Alterar uma tarefa",
+  "po_f_units_done": "Unidades feitas",
+  "po_f_units_planned": "Unidades planejadas",
+  "po_f_commitment": "Compromisso que esta fatura paga"
  }
 }

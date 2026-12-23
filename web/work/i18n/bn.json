@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "5127ed8d509f8de27d6ea5f1b380b78668e4c2d6072a3aeec40622f7fddd742d",
+ "source_sha256": "e38e2bd2c9c164f716cb9db1465fde3b51c759e53c7972602d3ad52cbd866c9d",
  "texts": {
   "wk_accept": "গ্রহণ করুন",
   "wk_answers": "{n}টি উত্তর",
@@ -1478,6 +1478,14 @@
   "pay_why_books_currency": "এই হিসাবের খাতা অন্য মুদ্রায়।",
   "wf_why_circle": "নতুন ব্যবস্থাপক এই ব্যক্তির অধীনে কাজ করেন।",
   "py_owed_back": "বেশি দেওয়া হয়েছে",
-  "py_owed_back_rule": "এঁরা চাকরি ছেড়ে গেছেন। এই টাকা ফেরত দিতে বলুন।"
+  "py_owed_back_rule": "এঁরা চাকরি ছেড়ে গেছেন। এই টাকা ফেরত দিতে বলুন।",
+  "po_why_future": "সেই দিন এখনও আসেনি।",
+  "po_why_ended": "এই প্রকল্পটি বন্ধ বা বাতিল।",
+  "po_why_still_waiting": "কিছু এখনও অনুমোদনের অপেক্ষায় আছে। আগে সেটি অনুমোদন বা প্রত্যাখ্যান করুন।",
+  "po_why_wbs_in_use": "এই অংশে ইতিমধ্যে কাজ, খরচ বা বাজেট আছে।",
+  "po_change_task": "একটি কাজ বদলান",
+  "po_f_units_done": "সম্পন্ন একক",
+  "po_f_units_planned": "পরিকল্পিত একক",
+  "po_f_commitment": "এই বিল যে প্রতিশ্রুতি মেটায়"
  }
 }

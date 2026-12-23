@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "5127ed8d509f8de27d6ea5f1b380b78668e4c2d6072a3aeec40622f7fddd742d",
+ "source_sha256": "e38e2bd2c9c164f716cb9db1465fde3b51c759e53c7972602d3ad52cbd866c9d",
  "texts": {
   "wk_accept": "אישור",
   "wk_answers": "{n} תשובות",
@@ -1478,6 +1478,14 @@
   "pay_why_books_currency": "הספרים האלה מנוהלים במטבע אחר.",
   "wf_why_circle": "המנהל החדש כפוף לאדם הזה.",
   "py_owed_back": "שולם יותר מדי",
-  "py_owed_back_rule": "האנשים האלה עזבו. בקשו מהם להחזיר את הסכום הזה."
+  "py_owed_back_rule": "האנשים האלה עזבו. בקשו מהם להחזיר את הסכום הזה.",
+  "po_why_future": "היום הזה עוד לא הגיע.",
+  "po_why_ended": "הפרויקט הזה סגור או מבוטל.",
+  "po_why_still_waiting": "משהו עדיין ממתין לאישור. אשרו או דחו אותו קודם.",
+  "po_why_wbs_in_use": "לחלק הזה כבר יש משימות, עלויות או תקציב.",
+  "po_change_task": "שינוי משימה",
+  "po_f_units_done": "יחידות שבוצעו",
+  "po_f_units_planned": "יחידות מתוכננות",
+  "po_f_commitment": "ההתחייבות שהחשבון הזה משלם"
  }
 }

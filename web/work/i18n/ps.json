@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "5127ed8d509f8de27d6ea5f1b380b78668e4c2d6072a3aeec40622f7fddd742d",
+ "source_sha256": "e38e2bd2c9c164f716cb9db1465fde3b51c759e53c7972602d3ad52cbd866c9d",
  "texts": {
   "wk_accept": "منل",
   "wk_answers": "{n} ځوابونه",
@@ -1478,6 +1478,14 @@
   "pay_why_books_currency": "دا حسابي کتابونه په بله کرنسۍ کې دي.",
   "wf_why_circle": "نوی مدیر د همدې کس تر لاس لاندې کار کوي.",
   "py_owed_back": "ډېرې پیسې ورکړل شوې",
-  "py_owed_back_rule": "دې کسانو کار پرې ایښی دی. ترې وغواړئ چې دا پیسې بېرته ورکړي."
+  "py_owed_back_rule": "دې کسانو کار پرې ایښی دی. ترې وغواړئ چې دا پیسې بېرته ورکړي.",
+  "po_why_future": "هغه ورځ لا نه ده راغلې.",
+  "po_why_ended": "دا پروژه تړل شوې یا لغوه شوې ده.",
+  "po_why_still_waiting": "لا هم یو څه تایید ته انتظار باسي. لومړی یې تایید یا رد کړئ.",
+  "po_why_wbs_in_use": "دا برخه له مخکې کارونه، لګښتونه یا بودیجه لري.",
+  "po_change_task": "یو کار بدل کړئ",
+  "po_f_units_done": "بشپړ شوي واحدونه",
+  "po_f_units_planned": "پلان شوي واحدونه",
+  "po_f_commitment": "هغه ژمنه چې دا بیل یې ورکوي"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "5127ed8d509f8de27d6ea5f1b380b78668e4c2d6072a3aeec40622f7fddd742d",
+ "source_sha256": "e38e2bd2c9c164f716cb9db1465fde3b51c759e53c7972602d3ad52cbd866c9d",
  "texts": {
   "wk_accept": "ተቀበል",
   "wk_answers": "{n} መልሶች",
@@ -1478,6 +1478,14 @@
   "pay_why_books_currency": "ይህ የሂሳብ መዝገብ በሌላ ምንዛሬ ነው።",
   "wf_why_circle": "አዲሱ ኃላፊ ለዚህ ሰው ሪፖርት ያደርጋል።",
   "py_owed_back": "ከሚገባው በላይ የተከፈለ",
-  "py_owed_back_rule": "እነዚህ ሰዎች ሥራ ለቀዋል። ይህን እንዲመልሱ ይጠይቋቸው።"
+  "py_owed_back_rule": "እነዚህ ሰዎች ሥራ ለቀዋል። ይህን እንዲመልሱ ይጠይቋቸው።",
+  "po_why_future": "ያ ቀን ገና አልደረሰም።",
+  "po_why_ended": "ይህ ፕሮጀክት ተዘግቷል ወይም ተሰርዟል።",
+  "po_why_still_waiting": "አሁንም ማጽደቅ የሚጠብቅ ነገር አለ። መጀመሪያ ያጽድቁት ወይም ውድቅ ያድርጉት።",
+  "po_why_wbs_in_use": "ያ ክፍል አስቀድሞ ተግባራት፣ ወጪዎች ወይም በጀት አለው።",
+  "po_change_task": "ተግባር ይቀይሩ",
+  "po_f_units_done": "የተጠናቀቁ አሃዶች",
+  "po_f_units_planned": "የታቀዱ አሃዶች",
+  "po_f_commitment": "ይህ ደረሰኝ የሚከፍለው ግዴታ"
  }
 }

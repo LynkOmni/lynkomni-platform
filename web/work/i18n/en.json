@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "5127ed8d509f8de27d6ea5f1b380b78668e4c2d6072a3aeec40622f7fddd742d",
+ "source_sha256": "e38e2bd2c9c164f716cb9db1465fde3b51c759e53c7972602d3ad52cbd866c9d",
  "texts": {
   "wk_accept": "Accept",
   "wk_answers": "{n} answers",
@@ -1478,6 +1478,14 @@
   "pay_why_books_currency": "These books are in another currency.",
   "wf_why_circle": "The new manager reports to this person.",
   "py_owed_back": "Paid too much",
-  "py_owed_back_rule": "These people have left. Ask them to pay this back."
+  "py_owed_back_rule": "These people have left. Ask them to pay this back.",
+  "po_why_future": "That day has not come yet.",
+  "po_why_ended": "This project is closed or cancelled.",
+  "po_why_still_waiting": "Something still waits for approval. Approve or refuse it first.",
+  "po_why_wbs_in_use": "That part already has tasks, costs or a budget.",
+  "po_change_task": "Change a task",
+  "po_f_units_done": "Units done",
+  "po_f_units_planned": "Units planned",
+  "po_f_commitment": "Commitment this bill pays"
  }
 }

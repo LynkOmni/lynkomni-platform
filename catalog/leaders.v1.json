@@ -2854,7 +2854,26 @@
    ],
    "tasks_target": 20,
    "johnny_tasks": [
-    "PRJ-01"
+    "PRJ-01",
+    "PRJ-02",
+    "PRJ-03",
+    "PRJ-04",
+    "PRJ-05",
+    "PRJ-06",
+    "PRJ-07",
+    "PRJ-08",
+    "PRJ-09",
+    "PRJ-10",
+    "PRJ-11",
+    "PRJ-12",
+    "PRJ-13",
+    "PRJ-14",
+    "PRJ-15",
+    "PRJ-16",
+    "PRJ-17",
+    "PRJ-18",
+    "PRJ-19",
+    "PRJ-20"
    ],
    "status": "building",
    "compared": "2026-12-18"
