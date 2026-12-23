@@ -823,7 +823,8 @@
     "files-signing",
     "survey-page",
     "vcard-card",
-    "motion-driver-phone"
+    "motion-driver-phone",
+    "motion-dispatch-desk"
    ],
    "one_place": {
     "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",
@@ -832,7 +833,9 @@
     "lynk-cdisplay": "Faces the customer and follows the counter; nothing on it moves between places.",
     "lynk-dscreen": "A display screen showing called tickets; nobody taps it.",
     "mesh-relay": "One status screen of the nearby relay; there are no places to move between.",
-    "status-page": "One public page (status.lynkomni.com); a service opens in place, so nothing is behind it but the browser's own Back."
+    "status-page": "One public page (status.lynkomni.com); a service opens in place, so nothing is behind it but the browser's own Back.",
+    "help-center": "One public page (lynkomni.com/faq); a question opens in place and a search shows its results on the same page, so nothing is behind it but the browser's own Back.",
+    "pay-page": "One public page (pay.lynkomni.com/link, /fix, /download) opened from a link; the payment step opens in place with its own Cancel and Close and is never a place to come back to, so Back never repeats a payment; the phone browser's own Back leaves it."
    },
    "own_way": {
     "button-phone": "Menus by numbers: 0 is Back and 00 the Main menu on every menu with a Back line, and on a voice call the spoken word back is 0 (core/channels.py, identity/basic_phone.py and their TypeScript ports, contract vectors)."
