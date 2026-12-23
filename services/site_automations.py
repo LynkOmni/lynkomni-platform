@@ -39,17 +39,30 @@ def larger_buyer(question, people=None, places=None):
     lb = SALES["larger_buyer"]
     if isinstance(people, int) and people >= lb["people"]: return "people"
     if isinstance(places, int) and places >= lb["places"]: return "places"
-    if "enterprise" in (question or "").casefold(): return "asked"
+    if "enterprise" in (question or "").lower(): return "asked"
     return None
 
 
+def product_words(lang="en"):
+    """Every product with the words a visitor may call it by: its Lynk name (never translated) and its plain word in their language."""
+    plain = _plain(lang)
+    return [{"family": n["family"], "words": [w for w in (n["name"], plain.get(f"nm_{n['id']}") or "") if w]} for n in NAMES]
+
+
+def match_product(words, question):
+    """The one product a question names, or None. A word inside a longer matched word does not count (one name can begin another),
+    and two products are never guessed between. ts/src/salesask.ts saMatch is the same rule (contract/vectors/sales-ask.v1.json)."""
+    q = (question or "").lower()
+    hits = [(w.lower(), p["family"]) for p in words for w in p["words"] if w and w.lower() in q]
+    fams = []
+    for w, fam in hits:
+        if any(w != o and w in o for o, _ in hits): continue
+        if fam not in fams: fams.append(fam)
+    return fams[0] if len(fams) == 1 else None
+
+
 def product_asked(question, lang="en"):
-    """The one product a question names, by its Lynk name (never translated) or its plain word in the visitor's language."""
-    q = (question or "").casefold(); plain = _plain(lang); found = []
-    for n in NAMES:
-        words = [n["name"].casefold(), (plain.get(f"nm_{n['id']}") or "").casefold()]
-        if any(w and w in q for w in words) and n["family"] not in found: found.append(n["family"])
-    return found[0] if len(found) == 1 else None
+    return match_product(product_words(lang), question)
 
 
 def answer(question, lang="en", people=None, places=None):

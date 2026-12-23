@@ -14,6 +14,7 @@
 import { whatYouGetHtml, planCompareHtml, type TierFeatures } from "./plans.js";
 import { esc } from "./shell.js";
 import { planFinder, type PfData } from "./planfinder.js";
+import { salesAnswer, type SaSales } from "./salesask.js";
 import { menuOrder } from "./navigation.js";
 import { LITE_NAME } from "./footer.js";
 import { aboutOf, forFamily, iconOf, nameById, nameLabel, namesIndexHtml, plainOf } from "./names.js";
@@ -44,7 +45,9 @@ export interface SiteData { products: SiteProduct[]; groups: SiteGroup[]; pages:
   /** The families that have an API (catalog/apis.v1.json), for the developer pages. */
   apis?: string[];
   /** What the plan finder works from (core/plan_finder.py data: prices, bundles and what each plan includes, from billing). */
-  finder?: PfData }
+  finder?: PfData;
+  /** Who LynkAssist hands a product question to and where it points when unsure (catalog/site.v1.json sales). */
+  sales?: SaSales }
 export type DemoDevice = "phone" | "tablet" | "computer";
 /** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
 export interface SiteLook { t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
@@ -53,6 +56,8 @@ export interface SiteLook { t: T; lang: string; dark: boolean; country: string; 
   yearly?: boolean; yearlyMonths?: number;
   /** The services the visitor ticked in the plan finder (families). */
   need?: string[];
+  /** The product question box: what is typed and what was last asked (kept on the page only, never stored or sent). */
+  ask?: { q: string; asked: string };
   /** How many settings Clear my settings just removed on this device (the Cookies page says so), or null before. */
   cleared?: number | null }
 
@@ -550,12 +555,31 @@ export function startHtml(d: SiteData, L: SiteLook): string {
  *  says more than LynkOmni has agreed; the page also tells search engines it is a list of questions and answers. */
 export const FAQ: [string, string][] = [["free", "ws_pricing_lead"], ["offline", "ws_profile_never"], ["hardware", "ws_profile_devices"], ["money", "ws_profile_trust"],
   ["alone", "ws_profile_grow"], ["country", "ws_faq_a_country"], ["names", "ws_faq_a_names"]];
+/** The product question box (automation sales-questions): LynkAssist finds the product a question names through ts/src/salesask.ts
+ *  and shows its page and where its paid plans start, hands a larger buyer to a person without a price, or says where to ask.
+ *  Always labelled a suggestion; the question stays on the page and is never kept. */
+function askHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, s = d.sales, a = L.ask ?? { q: "", asked: "" };
+  if (!s) return "";
+  let out = "";
+  if (a.asked) {
+    const r = salesAnswer(s, d.products.map((p) => ({ family: p.family, words: [nameOf(p), plainOf(nameOf(p), t)].filter(Boolean) })), a.asked);
+    const p = r.family ? d.products.find((x) => x.family === r.family) : undefined;
+    if (r.kind === "product" && p) {
+      const paid = p.cents.filter((c) => c > 0), from = paid.length && !p.placeholder ? `<p>${esc(t("ws_ask_from", { price: priceText(L, Math.min(...paid)) }))}</p>` : "";
+      out = `<p>${esc(t("ws_ask_product"))}</p>${from}<ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:ask">${solCard(L, p)}</ul>`;
+    } else if (r.kind === "hand_over") out = `<p>${esc(t("ws_ask_hand"))}</p>${link(s.hand_over_page, esc(t("ws_ct_ent")), "ws-ghost")}`;
+    else out = `<p>${esc(t("ws_ask_none"))}</p>${link("/contact", esc(t("ws_ct_nav")), "ws-ghost")}`;
+    out = `<div class="bl-answer" role="status">${out}</div>`;
+  }
+  return `<section class="ws-panel ws-ask"><h2>${esc(t("ws_ask_title"))}</h2><div class="bl-askrow"><label class="field" for="wsAsk"><span>${esc(t("lb_question"))}</span><input type="text" id="wsAsk" data-in="site:ask" value="${esc(a.q)}" placeholder="${esc(t("ws_ask_hint"))}" autocomplete="off"></label><button type="button" class="ws-primary" data-act="site:ask">${esc(t("lb_ask_btn"))}</button></div>${out}<p class="ws-pfnote">${esc(t("ws_ask_note"))}</p></section>`;
+}
 export function faqHtml(d: SiteData, L: SiteLook): string {
   const t = L.t, faq = nameById("faq") ?? "";
   const items = FAQ.map(([q, a]) => `<li><details class="ws-panel ws-faq"><summary><h2>${esc(t(`ws_faq_q_${q}`))}</h2></summary><p>${esc(t(a))}</p>${q === "names" ? `<p>${link("/names", esc(t("seo_title_www-names")), "ws-textlink")}</p>` : q === "free" ? `<p>${link("/pricing", esc(t("ws_see_pricing")), "ws-textlink")}</p>` : ""}</details></li>`).join("");
   return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/faq", faq]])}${eyebrow(L.icon(iconOf(faq) ?? "ui-info"), t("ws_faq_eyebrow"))}<h1 class="ws-display">${nameLabel(faq, t, "header")}</h1>
     <p class="ws-plainline">${esc(plainOf(faq, t))}</p><p class="ws-lead">${esc(t("ws_faq_lead"))}</p></div></div></section>
-    ${reveal(`<ol class="ws-faqs" data-order="fixed" data-why="most_used">${items}</ol>`)}`;
+    ${reveal(`<ol class="ws-faqs" data-order="fixed" data-why="most_used">${items}</ol>${askHtml(d, L)}`)}`;
 }
 /** How it works: three steps to start, work that never stops without internet, what each of the five states means, and trust. */
 export function howItWorksHtml(d: SiteData, L: SiteLook): string {

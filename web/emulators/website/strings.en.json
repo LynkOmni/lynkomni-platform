@@ -481,5 +481,12 @@
  "ws_pf_none": "Choose at least one service.",
  "ws_pf_best": "The lowest price for your choice",
  "ws_pf_extra": "This bundle also gives you:",
- "ws_pf_note": "This is a suggestion worked out from the prices on this page."
+ "ws_pf_note": "This is a suggestion worked out from the prices on this page.",
+ "ws_ask_title": "Ask about a product",
+ "ws_ask_hint": "How much is invoicing?",
+ "ws_ask_product": "This is the product that matches your question.",
+ "ws_ask_from": "Paid plans start at {price}.",
+ "ws_ask_hand": "For a larger organisation, a person at LynkOmni answers you.",
+ "ws_ask_none": "We could not match that to one product. Our team can help.",
+ "ws_ask_note": "A suggestion from LynkAssist. Your question is not kept."
 }
