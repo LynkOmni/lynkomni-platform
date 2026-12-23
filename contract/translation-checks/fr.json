@@ -531,20 +531,6 @@
    "fingerprint": "6fcb9a0301a7aed89e29eec59b71972ecac3717bc538f3592269aed477260520",
    "retranslated": 0,
    "texts": 2
-  },
-  "wait": {
-   "checks": [
-    "counts",
-    "crucial",
-    "glossary",
-    "meaning",
-    "two_passes",
-    "voice"
-   ],
-   "date": "2026-12-22",
-   "fingerprint": "f8616b341a277b8f64ffb74734822183ba334a39d091827668036e5e224d7836",
-   "retranslated": 1,
-   "texts": 14
   }
  },
  "voice": "vous (polite form)"
