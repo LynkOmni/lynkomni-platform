@@ -706,6 +706,23 @@ test("The group sample also works where the books' currency has no sample rate: 
   v.draw("lynkacc", "gc_structure"); v.act("of:gc:sample"); assert.deepEqual([...new Set(v.gc.X.companies.map((c) => c.ccy))], ["XAF"]); v.gc.finishSample();
   assert.deepEqual([v.gc.X.runs[0]!.findings, v.gc.X.runs[0]!.columns.map((c) => c.translation)], [[], [0, 0, 0]]);
 });
+test("Tax returns: the sample is prepared from its own books, coded, reviewed by a second person, filed and settled", () => {
+  const v = view(), clean = (): string => { const h = v.draw("lynkacc", "acc_returns"); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; };
+  assert.ok(clean().includes(EN["vr_empty"]!)); v.act("of:vr:new"); assert.ok(clean().includes(EN["vr_f_owed"]!)); v.act("of:vr:register"); assert.equal(v.vr.note!.text, EN["vr_why_registration"]); v.act("of:vr:close");
+  const before = v.acc.books.entries.length;
+  v.act("of:vr:sample"); const X = v.vr.X, r = X.returns[0]!; assert.ok(clean().includes(EN["vr_sample_on"]!)); assert.equal(v.acc.books.entries.length, before, "the sample never touches the real books");
+  //  boxes by hand: tax on sales 240.00 + 600.00 + 80.00 = 920.00; sales before tax 1,200.00 + 3,000.00 + 800.00 = 5,000.00; tax on purchases 180.00
+  assert.deepEqual([r.boxes["1"], r.boxes["2"], r.boxes["4"], r.uncoded.length, X.problem(r.id)], [92_000, 500_000, 18_000, 1, "vr_why_uncoded"]);
+  assert.ok(clean().includes("of:vr:code:TAX-1")); assert.ok(!clean().includes("of:vr:send:"));
+  v.input("of:vr:f:side", "sale"); v.input("of:vr:grid:vrc:0:code", "S-EXM"); v.input("of:vr:grid:vrc:0:net", "500.00"); v.act("of:vr:code:TAX-1"); assert.equal(v.vr.note!.ok, true, v.vr.note!.text);
+  assert.equal(clean().includes("of:vr:send:"), true); assert.deepEqual([r.boxes["3"], r.totals["5"]], [50_000, 74_000]);   // 920.00 - 180.00 = 740.00
+  v.act(`of:vr:send:${r.id}`); v.act(`of:vr:approve:${r.id}`); assert.equal(v.vr.note!.text, EN["acl_why_own"]); assert.equal(r.state, "in_review");
+  v.input("of:vr:who", "u-jean"); v.act(`of:vr:approve:${r.id}`); assert.equal(r.state, "approved"); assert.ok(clean().includes(EN["vr_file_rule"]!));
+  v.act(`of:vr:file:${r.id}`); assert.equal(r.state, "sent"); assert.ok(clean().includes(EN["vr_s_answer"]!));
+  v.act(`of:vr:say:${r.id}:accepted`); v.act(`of:vr:say:${r.id}:confirmed`); assert.equal(r.state, "confirmed"); assert.ok(clean().includes(`of:vr:settle:${r.id}`));
+  v.input("of:vr:who", "u-amina"); v.act(`of:vr:settle:${r.id}`); assert.ok(clean().includes(EN["fa_col_settled"]!));
+  v.act("of:vr:leave"); assert.ok(clean().includes(EN["vr_empty"]!)); assert.equal(v.vr.X.regs.length, 0);
+});
 test("Bank feeds wait for a signed provider; the sample connects, brings lines in once, and ends", () => {
   const v = view(), clean = (): string => { const h = v.draw("lynkacc", "acc_feeds"); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; };
   assert.ok(clean().includes(EN["bf_soon"]!)); v.act("of:bf:ask:1020"); assert.equal(v.bf.X.consents.length, 0, "nothing is asked before a provider is signed");
