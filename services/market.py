@@ -43,9 +43,11 @@ class Market:
 
     # ---- the shop
     def _biz(s, m):
-        r = s.p.business.db.execute("select country, currency from biz where lynkoid=?", (m,)).fetchone()
+        r = s.p.business.db.execute("select country, currency, name from biz where lynkoid=?", (m,)).fetchone()
         if not r: raise ValueError("unknown business")
-        return {"country": r[0], "currency": r[1]}
+        return {"country": r[0], "currency": r[1], "name": r[2]}
+
+    def shop_name(s, m): return s._biz(m)["name"]
 
     def _signal(s, m, type_, payload, t): return s.p.cloud.signal(m, type_, payload, now=t)
 

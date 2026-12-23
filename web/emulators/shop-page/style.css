@@ -40,10 +40,10 @@
 .mk-bar { display: flex; flex-wrap: wrap; gap: 8px; } .mk-bar button { flex: 1 1 auto; }
 .mk-bar button, .mk-acts button, .mk-findrow button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .mk-find { display: grid; gap: 6px; } .mk-find label { font-weight: 600; }
-.mk-findrow { display: flex; flex-wrap: wrap; gap: 8px; } .mk-findrow input { flex: 1 1 160px; } .mk-findrow button { flex: 1 0 auto; }
+.mk-findrow { display: flex; flex-wrap: wrap; gap: 8px; } .mk-findrow input { flex: 1 1 160px; } .mk-findrow textarea { flex: 1 1 100%; min-block-size: 72px; resize: none; } .mk-findrow button { flex: 1 0 auto; }
 .mk input[type="search"], .mk input[type="text"], .mk select { min-block-size: 48px; padding: 0 12px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 16px var(--font-body); inline-size: 100%; min-inline-size: 0; box-sizing: border-box; }
 .mk-cats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.mk-chip { min-block-size: 44px; padding: 0 14px; border-radius: var(--radius-pill); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 500 14px var(--font-body); cursor: pointer; }
+.mk-chip { display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; padding: 0 14px; border-radius: var(--radius-pill); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 500 14px var(--font-body); cursor: pointer; }
 .mk-tools { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); padding: 0 12px; }
 .mk-tools summary { min-block-size: 48px; display: flex; align-items: center; font-weight: 600; cursor: pointer; } .mk-tools[open] { padding-block-end: 12px; }
 .mk-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin-block-end: 12px; }
@@ -89,3 +89,8 @@
 .mk-starpick > div { display: flex; flex-wrap: wrap; gap: 8px; } .mk-starpick label { flex: 1 1 40px; justify-content: center; gap: 4px; padding: 8px 2px; }
 .mk-lines .mk-plain .mk-lname { grid-column: 1; }
 .mk .mk-plainh { margin: 0; padding: 0; border: 0; color: var(--text-primary); font: 600 15px var(--font-heading); }
+/* LynkAssist helps a person shop (ts/src/markethelp.ts) */
+.mk-help-out { display: grid; gap: 10px; } .mk-help-out h2 { margin: 0; } .mk-help-out > p { margin: 0; }
+.mk-chip svg { inline-size: 16px; block-size: 16px; } .mk-why { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.mk-said { margin: 8px 0 0; padding: 8px 12px; border-inline-start: 3px solid var(--brand-primary); background: var(--bg-subtle); border-radius: var(--radius-small); color: var(--text-primary); overflow-wrap: anywhere; }
+.mk-tools > * + * { margin-block-start: 10px; }

@@ -6,6 +6,8 @@ import { mkMayRepeat, mkRegularMost, mkRegularPrice, mkAlertDue, mkBasketWays, m
 import type { MkCategory, MkReturnRule, MkAlert, MkChoice, MkFilters, MkListing, MkOffer, MkShop } from "./market.js";
 import { mcRegularsHtml, mcRepeatHtml, mcForm, mcMissing, mcOrderHtml, mcReportHtml, mcReturnHtml, mcReviewHtml, mcRuleText, mcSent, mcTap } from "./marketcare.js";
 import type { McForm, McOrder, McRegular, McSaid } from "./marketcare.js";
+import { mhAskHtml, mhFill, mhFillHtml, mhItemHtml, mhStart, mhTap, mhTyped } from "./markethelp.js";
+import type { MhState, MhWorld } from "./markethelp.js";
 import { menuOrder } from "./navigation.js";
 import { noticeHtml } from "./errorbox.js";
 import { pictureHtml } from "./placeholder.js";
@@ -15,19 +17,19 @@ export interface MkLook {
   t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; lang: string;
   money: (minor: number, currency: string) => string; num: (n: number, digits?: number) => string; btn: { primary: string; secondary: string }; searchHint: string; listHint: string; amountHint: string;
 }
-export type MkPlace = { at: "home" } | { at: "category"; id: string } | { at: "item"; id: string } | { at: "picture"; item: string; pic: string } | { at: "shop"; id: string } | { at: "compare" } | { at: "basket" } | { at: "saved"; list: string } | { at: "again" } | { at: "order" | "report" | "return" | "review"; order: string } | { at: "list"; name: string; items: string[] } | { at: "receive"; shop: string };
+export type MkPlace = { at: "home" } | { at: "category"; id: string } | { at: "item"; id: string } | { at: "picture"; item: string; pic: string } | { at: "shop"; id: string } | { at: "compare" } | { at: "basket" } | { at: "saved"; list: string } | { at: "again" } | { at: "ask" } | { at: "order" | "report" | "return" | "review"; order: string } | { at: "list"; name: string; items: string[] } | { at: "receive"; shop: string };
 /** A saved list: the price on the day an item was saved, so a lower one can be shown. `share` is the address of the link, or "". */
 export interface MkList { id: string; name: string; items: { id: string; price: number; currency: string }[]; share: string }
 /** The person's own orders, newest first (ts/src/marketcare.ts). */
 export type MkPast = McOrder;
 export interface MkState {
   place: MkPlace; query: string; filters: MkFilters; priceText: string; sort: string; compare: string[]; baskets: Record<string, Record<string, number>>;
-  lists: MkList[]; newList: string; alerts: (MkAlert & { item: string })[]; past: MkPast[]; care: McForm; regulars: McRegular[]; often: string; mostPct: number; reported: string[];
+  lists: MkList[]; newList: string; alerts: (MkAlert & { item: string })[]; past: MkPast[]; care: McForm; help: MhState; regulars: McRegular[]; often: string; mostPct: number; reported: string[];
   way: string; choice: string; told: { level: "success" | "info" | "error"; word: string; how?: string; vars?: Record<string, string | number> } | null;
 }
-export interface MkWorld { listings: readonly MkListing[]; shops: readonly MkShopInfo[]; offers: readonly MkOffer[]; currency: string; shareBps: number; online: boolean; now?: number; said?: Record<string, McSaid[]> }
+export interface MkWorld { listings: readonly MkListing[]; shops: readonly MkShopInfo[]; offers: readonly MkOffer[]; currency: string; shareBps: number; online: boolean; decimals?: number; now?: number; said?: Record<string, McSaid[]> }
 
-export const mkStart = (): MkState => ({ place: { at: "home" }, query: "", filters: {}, priceText: "", sort: "best", compare: [], baskets: {}, lists: [{ id: "first", name: "", items: [], share: "" }], newList: "", alerts: [], past: [], care: mcForm(), regulars: [], often: "", mostPct: 10, reported: [], way: "", choice: "", told: null });
+export const mkStart = (): MkState => ({ place: { at: "home" }, query: "", filters: {}, priceText: "", sort: "best", compare: [], baskets: {}, lists: [{ id: "first", name: "", items: [], share: "" }], newList: "", alerts: [], past: [], care: mcForm(), help: mhStart(), regulars: [], often: "", mostPct: 10, reported: [], way: "", choice: "", told: null });
 const GROUP_ICON: Record<string, string> = { food_and_drink: "ui-cart", groceries: "ui-cart", goods: "ui-grid", services: "ui-user", digital: "ui-doc" };
 const slug = (id: string): string => id.replace(/_/g, "-");
 /** The address of a place (catalog/addresses.v1.json): LynkMarket at /, /explore/(category), /(shop), and one item under its shop. */
@@ -42,6 +44,7 @@ export function mkAddress(p: MkPlace, w: MkWorld): string {
     case "basket": return "/?step=basket";
     case "saved": return "/?step=saved";
     case "again": return "/?step=again";
+    case "ask": return "/?step=ask";
     case "order": case "report": case "return": case "review": return `/?step=${p.at}`;
     case "list": return "/?step=list";
     case "receive": return `/${shop(p.shop)}?step=receive`;
@@ -53,6 +56,7 @@ export const mkBasketCount = (s: MkState): number => Object.values(s.baskets).re
 const linesOf = (s: MkState, w: MkWorld, shop: string): { x: MkListing; qty: number }[] => Object.entries(s.baskets[shop] ?? {}).flatMap(([id, qty]) => { const x = w.listings.find((y) => y.id === id); return x && qty > 0 ? [{ x, qty }] : []; });
 /** The first list is called Saved items in the reader's language until it is given a name. */
 const listName = (l: MkList, o: MkLook): string => l.name || o.t("mk_list_first");
+const helpWorld = (w: MkWorld): MhWorld => ({ listings: w.listings, currency: w.currency, decimals: w.decimals ?? 2, shopName: (id) => shopOf(w, id)?.name ?? "" });
 const savedCount = (s: MkState): number => new Set(s.lists.flatMap((l) => l.items.map((i) => i.id))).size;
 const goodsOf = (lines: readonly { x: MkListing; qty: number }[]): number => lines.reduce((n, l) => n + l.x.price * l.qty, 0);
 
@@ -83,6 +87,7 @@ const told = (s: MkState, o: MkLook): string => (s.told ? noticeHtml(o.t, s.told
 function barHtml(s: MkState, o: MkLook): string {
   const { t, esc } = o, n = mkBasketCount(s);
   return `<div class="mk-bar">${s.place.at === "home" ? "" : `<button type="button" class="${o.btn.secondary}" data-act="mk:home">${o.icon("ui-home")}<span>LynkMarket</span></button>`}
+    ${!["home", "category", "shop"].includes(s.place.at) ? "" : `<button type="button" class="${o.btn.secondary}" data-act="mk:ask">${o.icon("product-assist")}<span>${esc(t("ask_assist_short"))}</span></button>`}
     ${s.compare.length >= MARKET.compare.least && s.place.at !== "compare" ? `<button type="button" class="${o.btn.secondary}" data-act="mk:compare">${esc(`${t("mk_compare")} (${o.num(s.compare.length)})`)}</button>` : ""}
     ${s.place.at === "saved" ? "" : `<button type="button" class="${o.btn.secondary}" data-act="mk:saved">${o.icon("ui-doc")}<span>${esc(`${t("mk_saved")} (${o.num(savedCount(s))})`)}</span></button>`}
     ${s.place.at === "again" || !(s.past.length || s.regulars.length) ? "" : `<button type="button" class="${o.btn.secondary}" data-act="mk:again">${o.icon("ui-sync")}<span>${esc(t("mk_again"))}</span></button>`}
@@ -132,7 +137,7 @@ function savedHtml(s: MkState, w: MkWorld, o: MkLook, id: string): string {
 function careHtml(s: MkState, w: MkWorld, o: MkLook, at: string, id: string): string {
   const p = s.past.find((x) => x.order === id), now = w.now ?? Math.floor(Date.now() / 1000), l = { ...o, online: w.online };
   if (!p) return againHtml(s, w, o);
-  return at === "report" ? mcReportHtml(p, s.care, now, l) : at === "return" ? mcReturnHtml(p, s.care, now, l) : at === "review" ? mcReviewHtml(p, s.care, now, l) : mcOrderHtml(p, shopOf(w, p.shop)?.name ?? "", now, l);
+  return at === "report" ? mcReportHtml(p, s.care, now, l, mhFillHtml(s.help, s.care, o)) : at === "return" ? mcReturnHtml(p, s.care, now, l) : at === "review" ? mcReviewHtml(p, s.care, now, l) : mcOrderHtml(p, shopOf(w, p.shop)?.name ?? "", now, l);
 }
 /** What someone with a list's link sees: its name and the items still sold. Never whose list it is, and nothing to change. */
 function sharedHtml(s: MkState, w: MkWorld, o: MkLook, name: string, ids: readonly string[]): string {
@@ -179,6 +184,7 @@ function itemHtml(s: MkState, w: MkWorld, o: MkLook, id: string): string {
     <h2>${esc(t("mk_way"))}</h2><ul class="mk-ways" data-order="fixed" data-why="most_used">${mkWays(x).map((y) => `<li>${o.icon("ui-check")}<span>${esc(t(`mk_w_${y}`))}</span></li>`).join("")}</ul>
     ${MARKET.categories[x.category as MkCategory].kind === "goods" ? `<p class="mk-sub">${esc(mcRuleText(shop.returns, o))}</p>` : ""}
     ${x.in_stock ? `<button type="button" class="${o.btn.primary}" data-act="mk:add:${esc(x.id)}">${esc(t("mk_add"))}</button>` : noticeHtml(t, { level: "info", text: t("mk_out") })}
+    ${mhItemHtml(s.help, x, helpWorld(w), o)}
     ${keepHtml(s, x, o)}
     <button type="button" class="mk-seller" data-act="mk:shop:${esc(shop.id)}">${shop.avatarHtml}<span><strong>${esc(shop.name)}</strong><span class="mk-sub">${esc(t("mk_visit"))}</span></span>${o.icon("ui-chevron-right")}</button></article>
     ${saidHtml(s, w, x.id, o)}${same.length ? `<h2>${esc(t("mk_similar"))}</h2><ul class="mk-list" data-order="fixed" data-why="most_used">${same.map((y) => cardHtml(y, s, w, o)).join("")}</ul>` : ""}`;
@@ -217,18 +223,20 @@ function receiveHtml(s: MkState, w: MkWorld, o: MkLook, id: string): string {
 }
 export function mkHtml(s: MkState, w: MkWorld, o: MkLook): string {
   const p = s.place;
-  const body = p.at === "item" ? itemHtml(s, w, o, p.id) : p.at === "picture" ? pictureHtmlOf(s, w, o, p.item, p.pic) : p.at === "compare" ? mkCompareHtml(s, w, o) : p.at === "basket" ? basketHtml(s, w, o) : p.at === "saved" ? savedHtml(s, w, o, p.list) : p.at === "again" ? againHtml(s, w, o) : p.at === "order" || p.at === "report" || p.at === "return" || p.at === "review" ? careHtml(s, w, o, p.at, p.order) : p.at === "list" ? sharedHtml(s, w, o, p.name, p.items) : p.at === "receive" ? receiveHtml(s, w, o, p.shop) : browseHtml(s, w, o);
+  const body = p.at === "item" ? itemHtml(s, w, o, p.id) : p.at === "picture" ? pictureHtmlOf(s, w, o, p.item, p.pic) : p.at === "compare" ? mkCompareHtml(s, w, o) : p.at === "basket" ? basketHtml(s, w, o) : p.at === "saved" ? savedHtml(s, w, o, p.list) : p.at === "again" ? againHtml(s, w, o) : p.at === "ask" ? mhAskHtml(s.help, helpWorld(w), s.past, (x, more) => cardHtml(x, s, w, o, more), o) : p.at === "order" || p.at === "report" || p.at === "return" || p.at === "review" ? careHtml(s, w, o, p.at, p.order) : p.at === "list" ? sharedHtml(s, w, o, p.name, p.items) : p.at === "receive" ? receiveHtml(s, w, o, p.shop) : browseHtml(s, w, o);
   return `<div class="mk">${barHtml(s, o)}${told(s, o)}${body}</div>`;
 }
 
 /** What a tap does (act without its "mk:"). Paying and ordering are the host's: this returns which of them was asked. */
-export function mkAct(s: MkState, w: MkWorld, act: string): "pay" | "cash" | "share" | "send" | "yes" | "no" | "gotback" | null {
+export function mkAct(s: MkState, w: MkWorld, act: string, o?: MkLook): "pay" | "cash" | "share" | "send" | "yes" | "no" | "gotback" | null {
   const i = act.indexOf(":"), what = i < 0 ? act : act.slice(0, i), v = i < 0 ? "" : act.slice(i + 1), item = w.listings.find((x) => x.id === v);
   s.told = null;
   const add = (n: number): void => { if (!item) return; const b = (s.baskets[item.shop] ??= {}); b[item.id] = Math.min(999, Math.max(0, (b[item.id] ?? 0) + n)); if (!b[item.id]) delete b[item.id]; };
-  if (mcTap(s.care, what, v)) return null;
+  if (mcTap(s.care, what, v) || mhTap(s.help, act, s.baskets, helpWorld(w), s.past)) return null;
   switch (what) {
-    case "order": case "report": case "return": case "review": s.care = mcForm(); s.place = { at: what, order: v }; break;
+    case "ask": s.place = { at: "ask" }; break;
+    case "h_fill": { const at = s.place, p = at.at === "report" ? s.past.find((x) => x.order === at.order) : null; if (p && o) { mhFill(s.care, p, w.now ?? Math.floor(Date.now() / 1000), o); s.help.filled = p.order; } break; }
+    case "order": case "report": case "return": case "review": s.care = mcForm(); s.help.filled = ""; s.place = { at: what, order: v }; break;
     case "send": {
       const at = s.place; if (at.at !== "report" && at.at !== "return" && at.at !== "review") break;
       const p = s.past.find((x) => x.order === at.order); s.care.tried = true;
@@ -302,6 +310,7 @@ export function mkAct(s: MkState, w: MkWorld, act: string): "pay" | "cash" | "sh
 }
 /** What typing or choosing does; true when the page should be drawn again (never while a person types). */
 export function mkInput(s: MkState, field: string, value: string, parse: (text: string) => number | null): boolean {
+  if (mhTyped(s.help, field, value)) return false;
   if (field === "caretext") { s.care.text = value; return false; }
   if (field === "newlist") { s.newList = value; return false; }
   if (field === "query") { s.query = value; return false; }

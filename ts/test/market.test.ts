@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { mkShopNext, mkPerHundred, mkChange, mkFewer, mkAlertDue, mkBasketWays, mkBuyAgain, mkCompare, mkCounts, mkDeliveryChoices, mkFind, mkMayMove, mkMayRepeat, mkMayReturn, mkMayReview, mkMostBack, mkOpenCategories, mkOwedBack, mkOwnFee, mkProblemKinds, mkPublicPage, mkRegularDay, mkRegularMost, mkRegularPrice, mkReviewProblem, mkShownState, mkTotals, mkWords } from "../src/market.js";
+import { mkHelpRead, mkHelpSuggest, mkHelpSay, mkHelpValue, mkHelpReport, mkShopNext, mkPerHundred, mkChange, mkFewer, mkAlertDue, mkBasketWays, mkBuyAgain, mkCompare, mkCounts, mkDeliveryChoices, mkFind, mkMayMove, mkMayRepeat, mkMayReturn, mkMayReview, mkMostBack, mkOpenCategories, mkOwedBack, mkOwnFee, mkProblemKinds, mkPublicPage, mkRegularDay, mkRegularMost, mkRegularPrice, mkReviewProblem, mkShownState, mkTotals, mkWords } from "../src/market.js";
 import type { MkListing } from "../src/market.js";
 
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/market.v1.json", import.meta.url), "utf8"));
@@ -30,4 +30,11 @@ test("what the shop may do next and its figures follow the Python rules", () => 
 });
 test("regular orders fall on the same days and prices as the Python rules", () => {
   same("day", V.regular_day, (c) => mkRegularDay(c.first, c.every, c.n)); same("price", V.regular_price, (c) => mkRegularPrice(c.price, c.off)); same("most", V.regular_most, (c) => mkRegularMost(c.total, c.pct)); same("repeat", V.may_repeat, (c) => mkMayRepeat(c.items));
+});
+test("LynkAssist reads a request, suggests, answers and fills in as the Python rules do", () => {
+  same("read", V.help.map((c: any) => ({ ...c, out: c.read })), (c) => mkHelpRead(c.text, G, V.labels, V.help_ways, c.decimals));
+  same("help_local", V.help_local, (c) => mkHelpRead(c.text, [{ ...G[0]!, name: c.name }], {}, {}, 2));
+  for (const cur of ["KES", "USD"]) same("suggest", V.help.map((c: any) => ({ ...c, out: c.out[cur] })), (c) => mkHelpSuggest(G, c.read, cur, V.labels));
+  same("say", V.help_say, (c) => mkHelpSay(c.q, c.text)); same("value", V.help_value, (c) => mkHelpValue(pick([c.id])[0]!, G));
+  same("report", V.help_report.cases, (c) => mkHelpReport(c.text, V.help_report.lines, Object.keys(V.help_report.labels), V.help_report.labels));
 });

@@ -4192,9 +4192,9 @@
     {
      "id": "shopping_helper",
      "leader": "A shopping assistant",
-     "lynkomni": "Not yet: LynkAssist answers from the sellers' own listings, with its sources, and never ranks for money without the word Sponsored",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "LynkAssist finds up to three items from the sellers' own listings and shows what it understood, answers a question about an item only in the shop's own words, compares prices by size, buys an earlier order again only after a yes, with Undo, and fills in a problem form without sending it; no shop pays to be suggested and what was asked is never kept",
+     "built": true,
+     "where": "core/market.py help_read, help_suggest, help_say, help_value and help_report, ts/src/markethelp.ts, services/assist_market.py"
     },
     {
      "id": "picture_search",

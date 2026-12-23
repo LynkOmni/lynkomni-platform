@@ -1952,7 +1952,7 @@
    "verify": "none",
    "undo": null,
    "build_section": 7,
-   "status": "planned",
+   "status": "built",
    "note": "Finds and compares items only from the shops' own listings, with the shop named; money never moves a result",
    "offline": "never"
   },
@@ -1970,14 +1970,14 @@
    "verify": "read_back",
    "undo": "empty_from_basket",
    "build_section": 7,
-   "status": "planned",
+   "status": "built",
    "note": "Puts an earlier order in the basket at today's price; the person pays",
    "offline": "never"
   },
   {
    "id": "market_report",
    "area": "market",
-   "class": "C",
+   "class": "A",
    "touches": [],
    "roles": [
     "person"
@@ -1985,12 +1985,12 @@
    "limits": {
     "per_day": 100
    },
-   "verify": "read_back",
+   "verify": "none",
    "undo": null,
    "build_section": 7,
-   "status": "planned",
-   "note": "Fills in Report a problem from the person's words; the person sends it",
-   "offline": "cloud_check"
+   "status": "built",
+   "note": "Fills in Report a problem from the person's own words, on their page; nothing is sent until the person sends it",
+   "offline": "never"
   }
  ],
  "offline_rule": "Offline layer 2 (MASTER UPDATE 1.11; build section 3): every action says what it does without a network. device: changes only this device, done at once and recorded, synced later. queue: the person confirms now, it is sealed on the device and shown as queued, carried out when the network returns, then verified and told; never shown as done before that, and it expires if the device stays offline too long. cloud_check: needs the cloud's fresh identity check, so it waits. never: needs a provider, a partner or a person, so it is not offered offline (LynkAssist prepares the case to send later; the one exception, a card freeze, is queued and shown frozen only when the issuer confirms).",

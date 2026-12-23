@@ -237,3 +237,73 @@ export function mkChange(now: number, before: number): number | null {
   if (before < MARKET.seller_figures.smallest) return null;
   return (now >= before ? 1 : -1) * mkHalfUp(100n * BigInt(Math.abs(now - before)), BigInt(before));
 }
+
+// ---- LynkAssist helps a person shop ---------------------------------------------------------------------------------------------
+export interface MkRead { terms: string[]; price_to: number | null; way: string | null }
+const HELP = MARKET.helper, SIZES = new Set(HELP.sizes.map((x) => mkWords(x).join("")));
+/** Whether what follows a number is a size, and what is left of it: in a script without spaces a size may start a longer run. */
+function afterNumber(run: string): [boolean, string] {
+  if (SIZES.has(run)) return [true, ""];
+  if (joined(run)) for (let n = run.length - 1; n > 0; n--) if (SIZES.has(run.slice(0, n))) return [true, run.slice(n)];
+  return [false, run];
+}
+const mkDigits = (s: string): string => [...s].filter((c) => /\p{Nd}/u.test(c)).map((c) => { let z = c.codePointAt(0)!; const at = z; while (at - z < 9 && /\p{Nd}/u.test(String.fromCodePoint(z - 1))) z--; return String(at - z); }).join("");
+const mkChars = (s: string): number => [...s].length;
+/** The listing's own word when a typed word means it: the same start, or the same word with a short ending; null otherwise. */
+function mkLike(asked: string, word: string): string | null {
+  if (asked === word || (joined(asked) && (asked.includes(word) || word.includes(asked)))) return mkChars(word) > 1 || asked === word || /[\u3400-\u9fff]/.test(word) ? word : null;
+  if (mkChars(asked) >= HELP.word_from && word.startsWith(asked)) return asked;
+  return mkChars(word) >= HELP.word_from && asked.startsWith(word) && mkChars(asked) - mkChars(word) <= HELP.ending ? word : null;
+}
+/** The words that name a thing: a short word between others (for, and, de, la) names nothing; numbers and sizes neither. */
+const mkNaming = (name: string): string[] => mkWords(name).filter((x, i, w) => !/^\p{Nd}+$/u.test(x) && !(i > 0 && /^\p{Nd}+$/u.test(w[i - 1]!) && SIZES.has(x))).filter((x, i, w) => i === 0 || i === w.length - 1 || mkChars(x) > HELP.word_from || joined(x));
+const inOrder = (a: string, b: string): number => { const x = [...a], y = [...b]; for (let i = 0; i < Math.min(x.length, y.length); i++) { const d = x[i]!.codePointAt(0)! - y[i]!.codePointAt(0)!; if (d) return d; } return x.length - y.length; };
+/** What a person asks for in their own words. A number is the most to pay unless a size follows it; a word counts only when a shop uses it. */
+export function mkHelpRead(typed: string, listings: readonly MkListing[], labels: Record<string, string>, wayLabels: Record<string, string>, decimals: number): MkRead {
+  const text = [...typed].slice(0, F.longest_query).join("").normalize("NFKC"); let price: number | null = null, last = 0; const rest: string[] = [];
+  for (const m of text.matchAll(/(\p{Nd}+(?:[.,\u066b\u066c\u00a0\u202f ]\p{Nd}{3}(?!\p{Nd}))*)(?:[.,\u066b](\p{Nd}{1,2})(?!\p{Nd}))?[ \u00a0]*([\p{L}\p{M}\u05f4\u200c]*)/gu)) {
+    rest.push(text.slice(last, m.index)); last = m.index + m[0].length;
+    const all = mkDigits(m[1]!), part = mkDigits(m[2] ?? ""), [size, left] = afterNumber(mkWords(m[3] ?? "").join(""));
+    rest.push(` ${left} `);
+    if (size || part.length > decimals || all.length > 12) continue;
+    price = Math.max(price ?? 0, Number(all + part.padEnd(decimals, "0"))) || null;
+  }
+  let asked = mkWords(rest.join("") + text.slice(last));
+  const way = Object.keys(MARKET.ways).find((w) => { const l = mkWords(wayLabels[w] ?? ""); return l.length === 1 && asked.includes(l[0]!); }) ?? null;
+  if (way) { const l = mkWords(wayLabels[way]!)[0]; asked = asked.filter((a) => a !== l); }
+  const known = [...new Set(listings.filter(mkShown).flatMap((x) => [...mkNaming(x.name), ...mkNaming(labels[x.category] ?? "")]))], terms: string[] = [];
+  for (const a of asked) {
+    const best = known.flatMap((w) => mkLike(a, w) ?? []).sort((x, y) => mkChars(y) - mkChars(x) || inOrder(x, y))[0];
+    if (best && !terms.includes(best)) terms.push(best);
+  }
+  return { terms: terms.slice(0, F.most_words), price_to: price, way };
+}
+/** Items that fit everything, one for each thing named, the closest above the price, or none: only what can be bought now. */
+export function mkHelpSuggest(listings: readonly MkListing[], read: MkRead, currency: string, labels: Record<string, string>): { mode: "all" | "each" | "over" | "none"; ids: string[] } {
+  if (!read.terms.length) return { mode: "none", ids: [] };
+  const f: MkFilters = { in_stock: true, ...(read.way ? { way: read.way } : {}) }, under: MkFilters = { ...f, currency, ...(read.price_to ? { price_to: read.price_to } : {}) };
+  const ids = mkFind(listings, read.terms.join(" "), under, "best", labels).ids; if (ids.length) return { mode: "all", ids: ids.slice(0, HELP.suggest) };
+  const each: string[] = [];
+  if (read.terms.length > 1) for (const w of read.terms) { const id = mkFind(listings, w, under, "best", labels).ids[0]; if (id && !each.includes(id)) each.push(id); }
+  if (each.length) return { mode: "each", ids: each };
+  const near = read.price_to ? mkFind(listings.filter((x) => x.currency === currency), read.terms.join(" "), f, "price_low", labels).ids.slice(0, 1) : [];
+  return { mode: near.length ? "over" : "none", ids: near };
+}
+/** The sentences of the shop's own text that hold a word of the question; none when the shop does not say. */
+export function mkHelpSay(question: string, text: string): string[] {
+  const asked = mkWords(question).filter((w) => mkChars(w) >= HELP.word_from || joined(w));
+  return text.split(/(?<=[.!?\u3002\uff01\uff1f\u061f\u0964\u1362])\s*|\n+/).map((p) => (p ?? "").trim()).filter((p) => p && asked.some((a) => mkWords(p).some((w) => mkLike(a, w)))).slice(0, HELP.say);
+}
+/** For its size, how many of the similar items cost more; null when nothing can truly be compared. */
+export function mkHelpValue(x: MkListing, listings: readonly MkListing[]): { cheaper: number; of: number } | null {
+  const u = mkUnitPrice(x); if (!u) return null;
+  const near = listings.filter((y) => y.id !== x.id && mkShown(y) && y.category === x.category && y.currency === x.currency).map(mkUnitPrice).filter((n) => n !== null && n.per === u.per);
+  return near.length ? { cheaper: near.filter((n) => u.amount < n!.amount).length, of: near.length } : null;
+}
+/** The problem and the items a person's own words name. A kind only when one fits best; nothing is guessed. */
+export function mkHelpReport(text: string, lines: readonly { listing: string; name: string }[], kinds: readonly string[], kindLabels: Record<string, string>): { kind: string | null; items: string[] } {
+  const said = mkWords(text).filter((w) => mkChars(w) >= HELP.word_from || joined(w));
+  const fits = (named: readonly string[]): number => [...new Set(named)].filter((w) => said.some((a) => mkLike(a, w))).length;
+  const n = kinds.map((k) => fits(mkWords(kindLabels[k] ?? "").filter((w) => mkChars(w) > HELP.word_from || joined(w)))), top = Math.max(0, ...n), best = top ? kinds.filter((_, i) => n[i] === top) : [];
+  return { kind: best.length === 1 ? best[0]! : null, items: lines.filter((l) => fits(mkNaming(l.name))).map((l) => l.listing) };
+}

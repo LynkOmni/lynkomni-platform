@@ -28667,9 +28667,9 @@
    "ask": {
     "role": "person"
    },
-   "run": false,
-   "needs": "fresh_check",
-   "class": "C"
+   "run": true,
+   "needs": "none",
+   "class": "A"
   },
   {
    "action": "market_report",
@@ -28677,9 +28677,9 @@
     "role": "person",
     "confirmed": true
    },
-   "run": false,
-   "needs": "fresh_check",
-   "class": "C"
+   "run": true,
+   "needs": "none",
+   "class": "A"
   },
   {
    "action": "market_report",
@@ -28687,9 +28687,9 @@
     "role": "person",
     "fresh_check": true
    },
-   "run": false,
-   "needs": "confirm",
-   "class": "C"
+   "run": true,
+   "needs": "none",
+   "class": "A"
   },
   {
    "action": "market_report",
@@ -28700,7 +28700,7 @@
    },
    "run": true,
    "needs": "none",
-   "class": "C"
+   "class": "A"
   },
   {
    "action": "market_report",
@@ -28718,8 +28718,8 @@
     "done_today": 100
    },
    "run": false,
-   "needs": "hand_over",
-   "class": "D"
+   "needs": "confirm",
+   "class": "B"
   },
   {
    "action": "market_report",
@@ -28767,9 +28767,9 @@
      "country:CM"
     ]
    },
-   "run": false,
-   "needs": "fresh_check",
-   "class": "C"
+   "run": true,
+   "needs": "none",
+   "class": "A"
   },
   {
    "action": "market_report",
@@ -28779,9 +28779,9 @@
      "market_report"
     ]
    },
-   "run": false,
-   "needs": "fresh_check",
-   "class": "C"
+   "run": true,
+   "needs": "none",
+   "class": "A"
   },
   {
    "action": "market_report",
@@ -28791,9 +28791,9 @@
      "market_report"
     ]
    },
-   "run": false,
-   "needs": "fresh_check",
-   "class": "C"
+   "run": true,
+   "needs": "none",
+   "class": "A"
   },
   {
    "action": "send_all_money_to_me",
@@ -40781,7 +40781,7 @@
     "role": "person"
    },
    "run": false,
-   "needs": "wait_for_network",
+   "needs": "prepare_for_later",
    "offline": null
   },
   {
@@ -40792,7 +40792,7 @@
     "fresh_check": true
    },
    "run": false,
-   "needs": "wait_for_network",
+   "needs": "prepare_for_later",
    "offline": null
   }
  ]

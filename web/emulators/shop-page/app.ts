@@ -33,7 +33,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build & { deliveryShareBps: number };
-const SAMPLES = ["home", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
+const SAMPLES = ["home", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered", "saved", "saved_empty", "saved_two", "saved_shared", "list_opened", "again", "again_empty", "ask", "ask_found", "ask_each", "ask_over", "ask_lost", "ask_again", "ask_put", "ask_item", "ask_silent", "ask_report", "order", "order_offer", "order_support", "order_cash_back", "report", "report_missing", "return_item", "review", "review_contact", "review_pictures", "review_refused", "picture", "repeat", "regular", "regular_waiting"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
 const M: MkState = mkStart();
@@ -68,10 +68,10 @@ function world(): MkWorld {
   const now = Math.floor(Date.now() / 1000), at = (n: number): number => now - n * 86_400;
   const L = (k: string, shop: string, name: string, category: string, price: number, n: number, more: Partial<MkListing> = {}): MkListing => ({ id: ID[k]!, shop, name: t("pn_sample", { what: t(name) }), category, price: unit(price), currency: cur(), live: true, in_stock: true, listed: at(n), ...more });
   const shop = (id: string, word: string, handle: string, metres: number, more: Partial<MkShopInfo>): MkShopInfo => ({ id, name: t(word), handle, returns: RULES[id] ?? null, metres: P.far ? 90_000 : metres, avatarHtml: avatarHtml({ name: t(word), shape: "square", size: "m" }), ...more });
-  return { currency: cur(), online: S.online, said: { [ID["rice"]!]: [{ stars: 5, text: t("hint_answer"), answer: null, pics: SAMPLE_PICS }, { stars: 3, text: t("hint_yousaid"), answer: t("hint_answer") }] }, shareBps: DATA.deliveryShareBps,
+  return { currency: cur(), decimals: decimals(), online: S.online, said: { [ID["rice"]!]: [{ stars: 5, text: t("hint_answer"), answer: null, pics: SAMPLE_PICS }, { stars: 3, text: t("hint_yousaid"), answer: t("hint_answer") }] }, shareBps: DATA.deliveryShareBps,
     listings: [
       L("chicken", "kitchen", "p_chicken", "restaurants", 8, 1, { stars_sum: 92, reviews: 20, metres: 900 }), L("juice", "kitchen", "p_juice", "drinks", 2, 5, { stars_sum: 13, reviews: 3, metres: 900 }),
-      L("rice", "corner", "p_rice", "pantry", 3, 9, { unit: { qty_milli: 1000, per: "kg" }, stars_sum: 45, reviews: 10, metres: 2400 }), L("rice5", "kitchen", "p_rice_plate", "restaurants", 5, 3, { metres: 900 }),
+      L("rice", "corner", "p_rice", "pantry", 3, 9, { text: t("mk_h_sample"), unit: { qty_milli: 1000, per: "kg" }, stars_sum: 45, reviews: 10, metres: 2400 }), L("rice5", "kitchen", "p_rice_plate", "restaurants", 5, 3, { metres: 900 }),
       L("oil", "corner", "p_oil", "pantry", 5, 7, { unit: { qty_milli: 1000, per: "l" }, stars_sum: 33, reviews: 8, metres: 2400 }), L("soap", "corner", "p_soap", "household_supplies", 1, 12, { unit: { qty_milli: 1000, per: "piece" }, metres: 2400, in_stock: false }),
       L("headphones", "music", "sh_headphones", "electronics", 25, 2, { condition: "new", stars_sum: 42, reviews: 9, metres: 5200, ways: ["pickup", "delivery"] }), L("lesson", "music", "sh_lesson", "lessons", 15, 4, { stars_sum: 49, reviews: 10, metres: 5200, ways: ["at_business", "online"] }),
       L("book", "kitchen", "sh_book", "ebooks_and_guides", 6, 6),
@@ -162,7 +162,7 @@ function act(a: string): void {
   if (k === "mk" && v === "pic:ask") { if (LAST) { M.care.pics = [...M.care.pics, { id: newId(), src: LAST.src, state: "held", print: LAST.print, name: LAST.name }]; M.care.why = null; LAST = null; } draw(); return; }
   if (k === "mk") {
     if (v === "track") ordered();
-    else { if (P.sent) { P.sent = false; P.step = null; } const asked = mkAct(M, world(), v); if (asked === "pay" && mkReceive(M, world(), shopId()).repeat) { if (ready()) repeats(false); else P.step = "review"; }
+    else { if (P.sent) { P.sent = false; P.step = null; } const asked = mkAct(M, world(), v, look()); if (asked === "pay" && mkReceive(M, world(), shopId()).repeat) { if (ready()) repeats(false); else P.step = "review"; }
     else if (asked === "pay") { P.step = "review"; P.at = 0; } if (asked === "share") { const l = M.lists.find((x) => x.id === v.slice(6)); if (l) l.share = shareLink(); } if (asked === "send") {
       const p = M.place.at === "order" ? M.past.find((x) => x.order === (M.place as { order: string }).order) : undefined; for (const k of ["report", "review"]) clearDraft(`market:${k}:${p?.order ?? ""}`); LOG.emit("MarketProblemReported", { order_id: p?.order ?? "" }, "server");
       const mine = Object.values(p?.said ?? {}).flatMap((x) => x.pics ?? []).filter((x) => x.state === "queued");
@@ -202,6 +202,14 @@ function load(k: Sample): void {
     if (k !== "saved_empty") { for (const i of ["rice", "soap", "headphones"]) mkAct(M, world(), `keep:first~${ID[i]}`); M.lists[0]!.items[0]!.price = unit(4); mkAct(M, world(), `tell:back_in_stock~${ID["soap"]}`); }   // saved when it cost more
     if (k === "saved_shared") M.lists[0]!.share = shareLink();
     go({ at: "saved", list: k === "saved_two" ? "l1" : "first" });
+  }
+  if (k.startsWith("ask")) {
+    const typed: Record<string, string> = { ask_found: `${t("p_rice")} 10`, ask_each: `${t("p_oil")}, ${t("p_soap")}, ${t("sh_headphones")}`, ask_over: `${t("sh_headphones")} 2`, ask_lost: "zzzz" }, h = M.help;
+    if (["ask_again", "ask_put", "ask_report"].includes(k)) { put("rice", "oil"); go({ at: "receive", shop: "corner" }); ordered(); P.sent = false; }
+    go({ at: "ask" }); if (typed[k]) { h.text = typed[k]!; mkAct(M, world(), "h_ask"); }
+    if (k === "ask_again" || k === "ask_put") mkAct(M, world(), "h_again"); if (k === "ask_put") mkAct(M, world(), `h_yes:${M.past[0]!.order}`);
+    if (k === "ask_item" || k === "ask_silent") { const id = ID["rice"]!; go({ at: "item", id }); mkInput(M, `h_q:${id}`, k === "ask_item" ? t("mk_h_sample") : "zzzz", parse); mkAct(M, world(), `h_item:${id}`); }
+    if (k === "ask_report") { go({ at: "report", order: M.past[0]!.order }); M.care.text = `${t("p_oil")} ${t("mk_k_damaged")}`; mkAct(M, world(), "h_fill", look()); }
   }
   if (k === "list_opened") go({ at: "list", name: t("mk_g_groceries"), items: ["rice", "oil", "soap"].map((i) => ID[i]!) });   // the page of a list's link, as its reader sees it
   if (k.startsWith("again")) {
@@ -253,6 +261,7 @@ function main(): void {
   });
   $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f.startsWith("mk:") && el.tagName !== "SELECT") mkInput(M, f.slice(3), el.value, parse); });   // typing never redraws: nothing typed is lost
   $("#screen").addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Enter" && (e.target as HTMLElement).tagName !== "TEXTAREA" && ["mk:query", "mk:price"].includes((e.target as HTMLElement).dataset["in"] ?? "")) act("mk:search"); });
+  $("#screen").addEventListener("keydown", (e) => { const f = (e.target as HTMLElement).dataset["in"] ?? ""; if ((e as KeyboardEvent).key !== "Enter" || !/^mk:h_(text$|q:)/.test(f)) return; e.preventDefault(); act(f === "mk:h_text" ? "mk:h_ask" : f.replace("mk:h_q:", "mk:h_item:")); });   // Enter asks; it never adds a line
   $("#panel").addEventListener("change", (e) => { panelChange(e.target as HTMLSelectElement, S, DATA) && panel(); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400);
   fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 400);

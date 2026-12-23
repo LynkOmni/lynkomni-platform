@@ -60,12 +60,12 @@ export function mcOrderHtml(p: McOrder, shop: string, now: number, o: McLook): s
 const mcRule = (p: McOrder, o: McLook): string => mcRuleText(p.rule, o);
 /** A shop's own return rule in words, shown before anyone pays and on the order. */
 export const mcRuleText = (r: MkReturnRule | null | undefined, o: Pick<McLook, "t" | "num">): string => (r ? `${o.t("mk_r_days", { n: o.num(r.days) })} ${o.t(r.who_pays === "shop" ? "mk_r_shop" : "mk_r_buyer")}` : o.t("mk_r_none"));
-export function mcReportHtml(p: McOrder, f: McForm, now: number, o: McLook): string {
+export function mcReportHtml(p: McOrder, f: McForm, now: number, o: McLook, helper = ""): string {
   const { t, esc } = o, cur = p.lines[0]?.currency ?? "", most = mkMostBack(MC_LINES(p), p.delivery, p.back, mcPicked(p, f));
   return `<h1>${esc(t("mk_report"))}</h1>${mcBad("report", p, f, o, now)}<section class="mk-box">${mcChoose("mcKind", t("mk_what"), mkProblemKinds(p.step, p.since, now).map((k) => ({ id: k, label: t(`mk_k_${k}`), on: f.kind === k, act: `kind:${k}` })), false, "most_used", o)}
     ${f.kind && f.kind !== "not_arrived" ? mcChoose("mcItem", t("mk_which"), p.lines.map((l) => ({ id: l.id, label: mcName(l, o), on: f.picked.includes(l.id), act: `pick:${l.id}` })), true, "time_size", o) : ""}
     ${mcChoose("mcWant", t("mk_want"), MARKET.problems.wants.map((k) => ({ id: k, label: t(k === "refund" ? "mk_want_money" : "mk_want_new"), ...(k === "refund" && most ? { note: t("mk_up_to", { amount: o.money(most, cur) }) } : {}), on: f.want === k, act: `want:${k}` })), false, "most_used", o)}
-    ${mcText("mcText", `report:${p.order}`, "mk_tell_shop", "mk_tell_hint", f, o)}${mcSend("send:report", "mk_send_shop", o)}<p class="mk-note">${esc(t("mk_p_fair"))}</p></section>`;
+    ${mcText("mcText", `report:${p.order}`, "mk_tell_shop", "mk_tell_hint", f, o)}${helper}${mcSend("send:report", "mk_send_shop", o)}<p class="mk-note">${esc(t("mk_p_fair"))}</p></section>`;
 }
 export function mcReturnHtml(p: McOrder, f: McForm, now: number, o: McLook): string {
   const { t, esc } = o, can = p.lines.filter((l) => !p.rets[l.id] && mkMayReturn(p.rule, l.category, p.since, now) === null), cur = p.lines[0]?.currency ?? "";

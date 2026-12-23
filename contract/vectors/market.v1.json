@@ -7135,6 +7135,695 @@
    "out": 2757
   }
  ],
+ "help_local": [
+  {
+   "name": "米 1 キロ",
+   "text": "1週間分のお米、5000まで",
+   "out": {
+    "terms": [
+     "米"
+    ],
+    "price_to": 500000,
+    "way": null
+   }
+  },
+  {
+   "name": "米 1 キロ",
+   "text": "3キロの米",
+   "out": {
+    "terms": [
+     "米"
+    ],
+    "price_to": null,
+    "way": null
+   }
+  },
+  {
+   "name": "食用油 1 リットル",
+   "text": "食用油 1 リットル",
+   "out": {
+    "terms": [
+     "食用油"
+    ],
+    "price_to": null,
+    "way": null
+   }
+  },
+  {
+   "name": "大米 1 公斤",
+   "text": "5公斤大米，100以内",
+   "out": {
+    "terms": [
+     "大米"
+    ],
+    "price_to": 10000,
+    "way": null
+   }
+  },
+  {
+   "name": "சமையல் எண்ணெய் 1 லி",
+   "text": "சமையல் எண்ணெய் 1 லி, 500 வரை",
+   "out": {
+    "terms": [
+     "சமையல்",
+     "எண்ணெய்"
+    ],
+    "price_to": 50000,
+    "way": null
+   }
+  },
+  {
+   "name": "אורז 1 ק״ג",
+   "text": "אורז 2 ק״ג",
+   "out": {
+    "terms": [
+     "אורז"
+    ],
+    "price_to": null,
+    "way": null
+   }
+  },
+  {
+   "name": "चावल 1 किलो",
+   "text": "5 किलो चावल",
+   "out": {
+    "terms": [
+     "चावल"
+    ],
+    "price_to": null,
+    "way": null
+   }
+  },
+  {
+   "name": "Rice 1 kg",
+   "text": "2 lb of rice for 9 pounds",
+   "out": {
+    "terms": [
+     "rice"
+    ],
+    "price_to": 900,
+    "way": null
+   }
+  },
+  {
+   "name": "iPhone 15 case",
+   "text": "case",
+   "out": {
+    "terms": [
+     "case"
+    ],
+    "price_to": null,
+    "way": null
+   }
+  },
+  {
+   "name": "ข้าว 5 กก.",
+   "text": "ข้าว5กก.ไม่เกิน200",
+   "out": {
+    "terms": [
+     "ข้าว"
+    ],
+    "price_to": 20000,
+    "way": null
+   }
+  },
+  {
+   "name": "Reis 1 Kilogramm",
+   "text": "2 Kilogramm Reis",
+   "out": {
+    "terms": [
+     "reis"
+    ],
+    "price_to": null,
+    "way": null
+   }
+  }
+ ],
+ "help": [
+  {
+   "text": "I would like rice for the week, up to 1,000",
+   "decimals": 2,
+   "read": {
+    "terms": [
+     "rice"
+    ],
+    "price_to": 100000,
+    "way": null
+   },
+   "out": {
+    "KES": {
+     "mode": "all",
+     "ids": [
+      "LOLST-2",
+      "LOLST-3",
+      "LOLST-7"
+     ]
+    },
+    "USD": {
+     "mode": "none",
+     "ids": []
+    }
+   }
+  },
+  {
+   "text": "rice 5 kg",
+   "decimals": 2,
+   "read": {
+    "terms": [
+     "rice"
+    ],
+    "price_to": null,
+    "way": null
+   },
+   "out": {
+    "KES": {
+     "mode": "all",
+     "ids": [
+      "LOLST-2",
+      "LOLST-3",
+      "LOLST-7"
+     ]
+    },
+    "USD": {
+     "mode": "all",
+     "ids": [
+      "LOLST-2",
+      "LOLST-3",
+      "LOLST-7"
+     ]
+    }
+   }
+  },
+  {
+   "text": "rices and headphones under 2 500",
+   "decimals": 2,
+   "read": {
+    "terms": [
+     "rice",
+     "headphones"
+    ],
+    "price_to": 250000,
+    "way": null
+   },
+   "out": {
+    "KES": {
+     "mode": "each",
+     "ids": [
+      "LOLST-2",
+      "LOLST-4"
+     ]
+    },
+    "USD": {
+     "mode": "each",
+     "ids": [
+      "LOLST-5"
+     ]
+    }
+   }
+  },
+  {
+   "text": "Delivery of rice for 420.50",
+   "decimals": 2,
+   "read": {
+    "terms": [
+     "rice"
+    ],
+    "price_to": 42050,
+    "way": "delivery"
+   },
+   "out": {
+    "KES": {
+     "mode": "all",
+     "ids": [
+      "LOLST-3"
+     ]
+    },
+    "USD": {
+     "mode": "none",
+     "ids": []
+    }
+   }
+  },
+  {
+   "text": "rice 300",
+   "decimals": 2,
+   "read": {
+    "terms": [
+     "rice"
+    ],
+    "price_to": 30000,
+    "way": null
+   },
+   "out": {
+    "KES": {
+     "mode": "over",
+     "ids": [
+      "LOLST-3"
+     ]
+    },
+    "USD": {
+     "mode": "none",
+     "ids": []
+    }
+   }
+  },
+  {
+   "text": "chicken, rice and a guitar",
+   "decimals": 2,
+   "read": {
+    "terms": [
+     "chicken",
+     "rice",
+     "guitar"
+    ],
+    "price_to": null,
+    "way": null
+   },
+   "out": {
+    "KES": {
+     "mode": "each",
+     "ids": [
+      "LOLST-1",
+      "LOLST-2",
+      "LOLST-6"
+     ]
+    },
+    "USD": {
+     "mode": "each",
+     "ids": [
+      "LOLST-1",
+      "LOLST-2",
+      "LOLST-6"
+     ]
+    }
+   }
+  },
+  {
+   "text": "something nice",
+   "decimals": 2,
+   "read": {
+    "terms": [],
+    "price_to": null,
+    "way": null
+   },
+   "out": {
+    "KES": {
+     "mode": "none",
+     "ids": []
+    },
+    "USD": {
+     "mode": "none",
+     "ids": []
+    }
+   }
+  },
+  {
+   "text": "",
+   "decimals": 2,
+   "read": {
+    "terms": [],
+    "price_to": null,
+    "way": null
+   },
+   "out": {
+    "KES": {
+     "mode": "none",
+     "ids": []
+    },
+    "USD": {
+     "mode": "none",
+     "ids": []
+    }
+   }
+  },
+  {
+   "text": "rice 5000",
+   "decimals": 0,
+   "read": {
+    "terms": [
+     "rice"
+    ],
+    "price_to": 5000,
+    "way": null
+   },
+   "out": {
+    "KES": {
+     "mode": "over",
+     "ids": [
+      "LOLST-3"
+     ]
+    },
+    "USD": {
+     "mode": "none",
+     "ids": []
+    }
+   }
+  },
+  {
+   "text": "rice 10.5",
+   "decimals": 0,
+   "read": {
+    "terms": [
+     "rice"
+    ],
+    "price_to": null,
+    "way": null
+   },
+   "out": {
+    "KES": {
+     "mode": "all",
+     "ids": [
+      "LOLST-2",
+      "LOLST-3",
+      "LOLST-7"
+     ]
+    },
+    "USD": {
+     "mode": "all",
+     "ids": [
+      "LOLST-2",
+      "LOLST-3",
+      "LOLST-7"
+     ]
+    }
+   }
+  },
+  {
+   "text": "อยากกินไอศกรีมมะพร้าว 45",
+   "decimals": 2,
+   "read": {
+    "terms": [
+     "ไอศกรีมมะพร้าว"
+    ],
+    "price_to": 4500,
+    "way": null
+   },
+   "out": {
+    "KES": {
+     "mode": "none",
+     "ids": []
+    },
+    "USD": {
+     "mode": "none",
+     "ids": []
+    }
+   }
+  },
+  {
+   "text": "борщ до ٤٥٠",
+   "decimals": 2,
+   "read": {
+    "terms": [
+     "борщ"
+    ],
+    "price_to": 45000,
+    "way": null
+   },
+   "out": {
+    "KES": {
+     "mode": "none",
+     "ids": []
+    },
+    "USD": {
+     "mode": "none",
+     "ids": []
+    }
+   }
+  },
+  {
+   "text": "rice 1.500",
+   "decimals": 0,
+   "read": {
+    "terms": [
+     "rice"
+    ],
+    "price_to": 1500,
+    "way": null
+   },
+   "out": {
+    "KES": {
+     "mode": "over",
+     "ids": [
+      "LOLST-3"
+     ]
+    },
+    "USD": {
+     "mode": "none",
+     "ids": []
+    }
+   }
+  },
+  {
+   "text": "PANTRY",
+   "decimals": 2,
+   "read": {
+    "terms": [
+     "pantry"
+    ],
+    "price_to": null,
+    "way": null
+   },
+   "out": {
+    "KES": {
+     "mode": "all",
+     "ids": [
+      "LOLST-2",
+      "LOLST-3"
+     ]
+    },
+    "USD": {
+     "mode": "all",
+     "ids": [
+      "LOLST-2",
+      "LOLST-3"
+     ]
+    }
+   }
+  },
+  {
+   "text": "rice 0",
+   "decimals": 2,
+   "read": {
+    "terms": [
+     "rice"
+    ],
+    "price_to": null,
+    "way": null
+   },
+   "out": {
+    "KES": {
+     "mode": "all",
+     "ids": [
+      "LOLST-2",
+      "LOLST-3",
+      "LOLST-7"
+     ]
+    },
+    "USD": {
+     "mode": "all",
+     "ids": [
+      "LOLST-2",
+      "LOLST-3",
+      "LOLST-7"
+     ]
+    }
+   }
+  },
+  {
+   "text": "headphones 25",
+   "decimals": 2,
+   "read": {
+    "terms": [
+     "headphones"
+    ],
+    "price_to": 2500,
+    "way": null
+   },
+   "out": {
+    "KES": {
+     "mode": "over",
+     "ids": [
+      "LOLST-4"
+     ]
+    },
+    "USD": {
+     "mode": "all",
+     "ids": [
+      "LOLST-5"
+     ]
+    }
+   }
+  }
+ ],
+ "help_ways": {
+  "delivery": "Delivery",
+  "pickup": "Pickup",
+  "at_business": "At the business"
+ },
+ "help_say": [
+  {
+   "q": "Does it come with a case?",
+   "text": "New, with a case. One year of warranty! Black.",
+   "out": [
+    "New, with a case."
+   ]
+  },
+  {
+   "q": "warranty and case and black",
+   "text": "New, with a case. One year of warranty! Black.",
+   "out": [
+    "New, with a case.",
+    "One year of warranty!"
+   ]
+  },
+  {
+   "q": "Is it blue?",
+   "text": "Black.",
+   "out": []
+  },
+  {
+   "q": "มะพร้าว",
+   "text": "ทำจากมะพร้าวสด",
+   "out": [
+    "ทำจากมะพร้าวสด"
+   ]
+  },
+  {
+   "q": "",
+   "text": "Black.",
+   "out": []
+  },
+  {
+   "q": "case",
+   "text": "",
+   "out": []
+  }
+ ],
+ "help_value": [
+  {
+   "id": "LOLST-1",
+   "out": null
+  },
+  {
+   "id": "LOLST-2",
+   "out": {
+    "cheaper": 1,
+    "of": 1
+   }
+  },
+  {
+   "id": "LOLST-3",
+   "out": {
+    "cheaper": 0,
+    "of": 1
+   }
+  },
+  {
+   "id": "LOLST-4",
+   "out": null
+  },
+  {
+   "id": "LOLST-5",
+   "out": null
+  },
+  {
+   "id": "LOLST-6",
+   "out": null
+  },
+  {
+   "id": "LOLST-7",
+   "out": null
+  },
+  {
+   "id": "LOLST-8",
+   "out": null
+  },
+  {
+   "id": "LOLST-9",
+   "out": null
+  },
+  {
+   "id": "LOLST-10",
+   "out": null
+  },
+  {
+   "id": "LOLST-11",
+   "out": null
+  },
+  {
+   "id": "LOLST-12",
+   "out": null
+  }
+ ],
+ "help_report": {
+  "lines": [
+   {
+    "listing": "a",
+    "name": "Rice 5 kg"
+   },
+   {
+    "listing": "b",
+    "name": "Headphones"
+   }
+  ],
+  "labels": {
+   "damaged": "It came damaged",
+   "wrong_item": "It is the wrong item",
+   "missing_items": "Something is missing",
+   "not_arrived": "It did not arrive"
+  },
+  "cases": [
+   {
+    "text": "The headphones came damaged",
+    "out": {
+     "kind": "damaged",
+     "items": [
+      "b"
+     ]
+    }
+   },
+   {
+    "text": "The rice is missing",
+    "out": {
+     "kind": "missing_items",
+     "items": [
+      "a"
+     ]
+    }
+   },
+   {
+    "text": "I am not happy",
+    "out": {
+     "kind": null,
+     "items": []
+    }
+   },
+   {
+    "text": "",
+    "out": {
+     "kind": null,
+     "items": []
+    }
+   },
+   {
+    "text": "wrong and damaged",
+    "out": {
+     "kind": null,
+     "items": []
+    }
+   },
+   {
+    "text": "The rice and the headphone are the wrong item",
+    "out": {
+     "kind": "wrong_item",
+     "items": [
+      "a",
+      "b"
+     ]
+    }
+   }
+  ]
+ },
  "fewer": [
   {
    "n": 0,

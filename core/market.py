@@ -390,3 +390,112 @@ def change(now, before):
         return None
     d = now - before
     return (1 if d >= 0 else -1) * half_up(100 * abs(d), before)
+
+
+# ---- LynkAssist helps a person shop --------------------------------------------------------------------------------------------
+HELPER = MARKET["helper"]
+_NUMBER = re.compile(r"(\d+(?:[.,\u066b\u066c\u00a0\u202f ]\d{3}(?!\d))*)(?:[.,\u066b](\d{1,2})(?!\d))?[ \u00a0]*")
+_SIZES = {"".join(words(x)) for x in HELPER["sizes"]}
+
+
+def _after_number(run):
+    """(is a size, what is left): "kg" after a number is a size; in a script without spaces a size may start a longer run."""
+    if run in _SIZES:
+        return True, ""
+    size = next((run[:n] for n in range(len(run) - 1, 0, -1) if run[:n] in _SIZES), "") if joined(run) else ""
+    return bool(size), run[len(size):]
+
+
+_digits = lambda s: "".join(str(unicodedata.decimal(c)) for c in s if c.isdecimal())
+
+
+def _like(asked, word):
+    """The listing's own word when a typed word means it: the same start, or the same word with a short ending; None otherwise."""
+    if asked == word or (joined(asked) and (word in asked or asked in word)):
+        return word if len(word) > 1 or asked == word or "\u3400" <= word <= "\u9fff" else None
+    if len(asked) >= HELPER["word_from"] and word.startswith(asked):
+        return asked
+    return word if len(word) >= HELPER["word_from"] and asked.startswith(word) and len(asked) - len(word) <= HELPER["ending"] else None
+
+
+def _naming(name):
+    """The words that name a thing: a short word between others (for, and, de, la) names nothing; numbers and sizes neither."""
+    w = words(name)
+    w = [x for i, x in enumerate(w) if not x.isdecimal() and not (i and w[i - 1].isdecimal() and x in _SIZES)]
+    return [x for i, x in enumerate(w) if i in (0, len(w) - 1) or len(x) > HELPER["word_from"] or joined(x)]
+
+
+def help_read(text, listings, labels, way_labels, decimals):
+    """{terms, price_to, way}: what a person asks for in their own words. A number is the most to pay unless a size follows it; a word
+    counts only when a shop uses it in a name or a category; the name of one way of receiving is that way."""
+    text, price, rest = unicodedata.normalize("NFKC", (text or "")[:FIND["longest_query"]]), None, []
+    last = 0
+    for m in _NUMBER.finditer(text):
+        rest.append(text[last:m.start()]); last = m.end()
+        while last < len(text) and (unicodedata.category(text[last])[0] in "LM" or text[last] in "\u05f4\u200c"):
+            last += 1
+        whole_, part = _digits(m.group(1)), _digits(m.group(2) or "")
+        size, left = _after_number("".join(words(text[m.end():last])))
+        rest.append(f" {left} ")
+        if size or len(part) > decimals or len(whole_) > 12:
+            continue
+        n = int(whole_) * 10 ** decimals + int((part + "0" * (decimals - len(part))) or 0)
+        price = max(price or 0, n) or None
+    asked = words("".join(rest) + text[last:])
+    way = next((w for w in MARKET["ways"] if len(words(way_labels.get(w, ""))) == 1 and words(way_labels[w])[0] in asked), None)
+    if way:
+        asked = [a for a in asked if a != words(way_labels[way])[0]]
+    known, terms = sorted({w for x in listings if shown(x) for w in _naming(x["name"]) + _naming(labels.get(x["category"], ""))}), []
+    for a in asked:
+        hits = [h for h in (_like(a, w) for w in known) if h]
+        for best in ([sorted(hits, key=lambda h: (-len(h), h))[0]] if hits else []):
+            if best not in terms:
+                terms.append(best)
+    return {"terms": terms[:FIND["most_words"]], "price_to": price, "way": way}
+
+
+def help_suggest(listings, read, currency, labels):
+    """{mode, ids}: all (items that fit everything), each (one for each thing named), over (the closest above the price) or none.
+    Only what can be bought now, in the finding order."""
+    if not read["terms"]:
+        return {"mode": "none", "ids": []}
+    f = {"in_stock": True, **({"way": read["way"]} if read["way"] else {})}
+    under = {**f, "currency": currency, **({"price_to": read["price_to"]} if read["price_to"] else {})}
+    ids = find(listings, " ".join(read["terms"]), under, "best", labels)["ids"]
+    if ids:
+        return {"mode": "all", "ids": ids[:HELPER["suggest"]]}
+    each = []
+    for w in read["terms"] if len(read["terms"]) > 1 else []:
+        each += [i for i in find(listings, w, under, "best", labels)["ids"][:1] if i not in each]
+    if each:
+        return {"mode": "each", "ids": each}
+    same = [x for x in listings if x["currency"] == currency]
+    near = find(same, " ".join(read["terms"]), f, "price_low", labels)["ids"][:1] if read["price_to"] else []
+    return {"mode": "over" if near else "none", "ids": near}
+
+
+def help_say(question, text):
+    """The sentences of the shop's own text that hold a word of the question, in their order; none when the shop does not say."""
+    asked = [w for w in words(question) if len(w) >= HELPER["word_from"] or joined(w)]
+    said = [p.strip() for p in re.split(r"(?<=[.!?\u3002\uff01\uff1f\u061f\u0964\u1362])\s*|\n+", text or "") if p and p.strip()]
+    return [p for p in said if any(_like(a, w) for a in asked for w in words(p))][:HELPER["say"]]
+
+
+def help_value(listing, listings):
+    """{cheaper, of}: for its size, how many of the similar items cost more; None when nothing can truly be compared."""
+    u = unit_price(listing)
+    if not u:
+        return None
+    near = [unit_price(x) for x in listings if x["id"] != listing["id"] and shown(x) and x["category"] == listing["category"] and x["currency"] == listing["currency"]]
+    near = [n for n in near if n and n["per"] == u["per"]]
+    return {"cheaper": sum(u["amount"] < n["amount"] for n in near), "of": len(near)} if near else None
+
+
+def help_report(text, lines, kinds, kind_labels):
+    """{kind, items}: the problem and the items a person's own words name. A kind only when one fits best; nothing is guessed."""
+    said = [w for w in words(text) if len(w) >= HELPER["word_from"] or joined(w)]
+    fits = lambda named: sum(any(_like(a, w) for a in said) for w in set(named))
+    counts = {k: fits(w for w in words(kind_labels.get(k, "")) if len(w) > HELPER["word_from"] or joined(w)) for k in kinds}
+    top = max(counts.values(), default=0)
+    best = [k for k in kinds if counts[k] == top] if top else []
+    return {"kind": best[0] if len(best) == 1 else None, "items": [x["listing"] for x in lines if fits(_naming(x["name"]))]}

@@ -85,6 +85,19 @@ def vectors():
     out["shop_next"] = [{"step": a, "way": w, "out": M.shop_next(a, w)} for a in steps for w in M.MARKET["ways"]]
     out["per_hundred"] = [{"part": a, "whole": b, "out": M.per_hundred(a, b)} for a, b in ((0, 0), (1, 4), (1, 5), (3, 40), (7, 6), (6, 6), (1, 3000))]
     out["change"] = [{"now": a, "before": b, "out": M.change(a, b)} for a, b in ((9, 4), (9, 5), (0, 8), (3, 8), (13, 8), (8, 8), (200, 7))]
+    ways = {"delivery": "Delivery", "pickup": "Pickup", "at_business": "At the business"}
+    asks = [("I would like rice for the week, up to 1,000", 2), ("rice 5 kg", 2), ("rices and headphones under 2 500", 2), ("Delivery of rice for 420.50", 2), ("rice 300", 2), ("chicken, rice and a guitar", 2), ("something nice", 2), ("", 2), ("rice 5000", 0),
+            ("rice 10.5", 0), ("อยากกินไอศกรีมมะพร้าว 45", 2), ("борщ до ٤٥٠", 2), ("rice 1.500", 0), ("PANTRY", 2), ("rice 0", 2), ("headphones 25", 2)]
+    local = [("米 1 キロ", "1週間分のお米、5000まで"), ("米 1 キロ", "3キロの米"), ("食用油 1 リットル", "食用油 1 リットル"), ("大米 1 公斤", "5公斤大米，100以内"), ("சமையல் எண்ணெய் 1 லி", "சமையல் எண்ணெய் 1 லி, 500 வரை"), ("אורז 1 ק״ג", "אורז 2 ק״ג"), ("चावल 1 किलो", "5 किलो चावल"),
+             ("Rice 1 kg", "2 lb of rice for 9 pounds"), ("iPhone 15 case", "case"), ("ข้าว 5 กก.", "ข้าว5กก.ไม่เกิน200"), ("Reis 1 Kilogramm", "2 Kilogramm Reis")]
+    out["help_local"] = [{"name": n, "text": s, "out": M.help_read(s, [{**GOODS[0], "name": n}], {}, {}, 2)} for n, s in local]
+    out["help"] = [{"text": s, "decimals": d, "read": r, "out": {c: M.help_suggest(GOODS, r, c, LABELS) for c in ("KES", "USD")}} for s, d in asks for r in (M.help_read(s, GOODS, LABELS, ways, d),)]
+    out["help_ways"] = ways
+    out["help_say"] = [{"q": q, "text": x, "out": M.help_say(q, x)} for q, x in (("Does it come with a case?", "New, with a case. One year of warranty! Black."), ("warranty and case and black", "New, with a case. One year of warranty! Black."), ("Is it blue?", "Black."), ("มะพร้าว", "ทำจากมะพร้าวสด"), ("", "Black."), ("case", ""))]
+    out["help_value"] = [{"id": x["id"], "out": M.help_value(x, GOODS)} for x in GOODS]
+    kl = {"damaged": "It came damaged", "wrong_item": "It is the wrong item", "missing_items": "Something is missing", "not_arrived": "It did not arrive"}
+    hl = [{"listing": "a", "name": "Rice 5 kg"}, {"listing": "b", "name": "Headphones"}]
+    out["help_report"] = {"lines": hl, "labels": kl, "cases": [{"text": s, "out": M.help_report(s, hl, list(kl), kl)} for s in ("The headphones came damaged", "The rice is missing", "I am not happy", "", "wrong and damaged", "The rice and the headphone are the wrong item")]}
     out["fewer"] = [{"n": n, "out": M.fewer(n)} for n in (0, 1, 4, 5)]
     return out
 
