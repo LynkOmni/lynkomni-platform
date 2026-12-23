@@ -3446,6 +3446,46 @@
     "Set status to contract_signed, then the country switches on by itself"
    ],
    "who_pays": "user"
+  },
+  {
+   "id": "document_reading",
+   "name": "Document reading (bills, receipts and paper forms)",
+   "kind": "document_reading",
+   "used_by": [
+    "document_reading"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.document_reading_partners:DocReader",
+   "sandbox": "services.document_reading_partners:SandboxDocReader",
+   "needed_from_provider": [
+    "reading of supplier bills from a photo or PDF into fields (supplier, number, date, currency, amounts) with a confidence for each field",
+    "reading that keeps no copy of the file and trains on nothing",
+    "processing in the business's data region",
+    "the fee per page, shown to the business first or inside its plan"
+   ],
+   "placeholders": [
+    {
+     "file": "services/document_reading_partners.py",
+     "token": "SandboxDocReader"
+    },
+    {
+     "file": "ts/src/billsinlive.ts",
+     "token": "SandboxDocReader"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "Enterprise step 11 (ERP-02B, AP-002): what the reader reads is only a suggestion; a person checks and confirms every bill, and nothing reaches the books before that. Typing a bill by hand and importing a file work everywhere meanwhile.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
   }
  ],
  "later": [

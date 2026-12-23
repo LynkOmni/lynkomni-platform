@@ -180,5 +180,61 @@
    "manager"
   ],
   "rule": "One group run pays the approved bills of several companies at once, but every company keeps its own run inside it: its own books, its own bank account, its own approval by someone with that role in that company who did not prepare it, and its own bank file. A bank account belongs to one company only and counts once a second person approves it. Amounts in different currencies are totalled apart and never converted. A company not ready is left out with its reason and never holds up the others. The same supplier bill entered in two companies is held in both until a person who entered neither says which company owes it, with a reason. Only the payment partner's answer pays a bill."
+ },
+ "bills_in": {
+  "rule": "Enterprise step 11 (Johnny's ERP-02B, AP-002): a supplier's bill also arrives as an e-invoice through the e-invoice network (provider ledger e_invoice_network) or as a photo or PDF of paper read by the document reading partner (ledger document_reading). Either becomes a draft a person checks; nothing reaches the books before a person confirms it, and a confirmed draft goes through the same duplicate check, three-way match and approval as a bill typed by hand. An e-invoice's own figures are never changed here: a wrong one is refused and the supplier sends a credit note. What the reader read is a suggestion, kept beside what the person confirmed; a field it was unsure of is marked to check. The same e-invoice or the same file is taken once. A file's type comes from its bytes.",
+  "sources": [
+   "e_invoice",
+   "photo"
+  ],
+  "states": [
+   "to_check",
+   "confirmed",
+   "refused"
+  ],
+  "photo_types": [
+   "png",
+   "jpeg",
+   "webp",
+   "pdf"
+  ],
+  "photo_max_bytes": 10000000,
+  "fields": [
+   "supplier",
+   "number",
+   "date",
+   "currency",
+   "net",
+   "tax_bp",
+   "total"
+  ],
+  "e_invoice_fixed": [
+   "supplier",
+   "number",
+   "date",
+   "currency",
+   "net",
+   "tax_bp",
+   "total"
+  ],
+  "sure_from_bp": 9000,
+  "refuse_reasons": [
+   "not_ours",
+   "wrong_figures",
+   "duplicate",
+   "unreadable"
+  ],
+  "partner": "document_reading",
+  "e_invoice_partner": "e_invoice_network",
+  "log": [
+   "received",
+   "read",
+   "unreadable",
+   "twice",
+   "changed",
+   "confirmed",
+   "refused",
+   "held"
+  ]
  }
 }
