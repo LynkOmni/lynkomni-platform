@@ -2806,7 +2806,8 @@
    "waits_on_customer": [
     "ready"
    ],
-   "keep_days": 365
+   "keep_days": 365,
+   "contract_since": "next"
   },
   {
    "id": "refund",
@@ -2857,7 +2858,8 @@
    "promise": {
     "requested": 1440
    },
-   "keep_days": 365
+   "keep_days": 365,
+   "contract_since": "next"
   },
   {
    "id": "market_return",
@@ -2928,7 +2930,8 @@
    "promise": {
     "asked": 2880
    },
-   "keep_days": 365
+   "keep_days": 365,
+   "contract_since": "next"
   },
   {
    "id": "market_problem",
@@ -2990,7 +2993,8 @@
    "waits_on_customer": [
     "offered"
    ],
-   "keep_days": 365
+   "keep_days": 365,
+   "contract_since": "next"
   }
  ],
  "planned": [

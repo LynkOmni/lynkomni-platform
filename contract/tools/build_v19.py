@@ -136,7 +136,7 @@ def build():
     enum = v["events"]["ConversationCardSent"]["payload"]["properties"]["card"]["enum"]
     enum += [k for k in cards if k not in enum]
     with open(os.path.join(CAT, "tracking.v1.json"), encoding="utf-8") as f:
-        kinds = [k["id"] for k in json.load(f)["kinds"]]
+        kinds = [k["id"] for k in json.load(f)["kinds"] if not k.get("contract_since")]      # a published version never reads a kind added later
     enum = v["events"]["TrackingStepMarked"]["payload"]["properties"]["kind"]["enum"]
     enum += [k for k in kinds if k not in enum]
     for name, e in EVENTS.items():
