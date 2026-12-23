@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "5d2a32fba4b6b5f20dab1321688385706e99bb7c12e1539aa2c2a2d4324cdf23",
+ "source_sha256": "32670037767702e8033c9e25891846f525c5a32bff3b141fe43a982b220bb4cc",
  "texts": {
   "account_menu": "Tài khoản",
   "action_add": "Thêm mục đầu tiên",
@@ -1467,6 +1467,7 @@
   "ppl_qu_j_hidden": "{n} vé thuộc các nhóm nhỏ hơn và không được hiện riêng.",
   "ppl_qa_star_hint": "Nhấn * để nói một câu hỏi mẫu.",
   "emk_em_motion_driver_phone": "Ứng dụng tài xế",
+  "emk_em_motion_dispatch_desk": "Bàn điều phối",
   "emk_em_sentry_control_room": "Phòng điều khiển"
  }
 }

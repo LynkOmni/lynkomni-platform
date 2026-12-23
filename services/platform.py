@@ -130,6 +130,8 @@ class Platform(_Base):
         register_checkout_7(s.flow, s)
         from services.location import PositionStore
         s.location = PositionStore(s)                         # the one encrypted, time-limited place a position is kept (LOCATION UPDATE, section 7B)
+        from services.site_automations import register as register_site_5
+        register_site_5(s.flow, s)                            # the website's plan finder and sales questions (build section 5)
     def mesh_for(s, ccbox, **kw):
         """A mesh relay whose state is saved in this platform's database."""
         from services.improvements import MeshRelay

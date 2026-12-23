@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "5d2a32fba4b6b5f20dab1321688385706e99bb7c12e1539aa2c2a2d4324cdf23",
+ "source_sha256": "32670037767702e8033c9e25891846f525c5a32bff3b141fe43a982b220bb4cc",
  "texts": {
   "account_menu": "계정",
   "action_add": "첫 항목 추가",
@@ -1467,6 +1467,7 @@
   "ppl_qu_j_hidden": "번호표 {n}장은 더 작은 그룹에 있어 따로 보여 주지 않습니다.",
   "ppl_qa_star_hint": "*를 누르면 예시 질문을 말합니다.",
   "emk_em_motion_driver_phone": "운전자 앱",
+  "emk_em_motion_dispatch_desk": "배차 데스크",
   "emk_em_sentry_control_room": "관제실"
  }
 }
