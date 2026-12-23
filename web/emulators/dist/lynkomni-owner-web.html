@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-YWn38XVxSrAHW6eP5aRU6MRH7KKuggEMCj9RFLRy6t4=' 'sha256-451T96WDJJDGqLY2sUy0T+dkjEZfFL2S24zJak9yI+0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-YWn38XVxSrAHW6eP5aRU6MRH7KKuggEMCj9RFLRy6t4=' 'sha256-hpZ+vB2ph4ghojhydJM4blAxDMU/iqKkc6wDIYp5Ak4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -48725,6 +48725,7 @@ class LiveApps {
 
 
 
+
 const GV_PAGES = ["go_plan", "go_country", "go_access", "go_shape", "go_apps", "go_restore", "crm_move_in", "crm_packs"];
 const GV_AREAS = { go_plan: ["acc", "stock", "crm"], crm_move_in: ["crm"] };
 const GV_PEOPLE = [...ACC_PEOPLE.map((p) => ({ id: p.id, role: p.role === "staff" ? "accountant" : p.role, name: p.name, word: p.role === "staff" ? "of_role_accountant" : `of_role_${p.role}` })), { id: "u-law", role: "lawyer", name: "", word: "gv_r_lawyer" }, { id: "u-hr", role: "hr", name: "", word: "cm_role_hr" }];
@@ -48884,7 +48885,7 @@ class GvView {
         const sums = gvSumCols(kind).map((c) => this.field(`s:${kind}:${c}`, GV_COL[c], GOLIVE.migration.whole.includes(c) ? "1200" : "125000.00", "decimal")).join("");
         return `<section class="of-form"><h2>${gvEsc(this.t("gv_add_file"))}</h2><p class="note">${gvEsc(this.t("gv_add_file_how"))}</p><div class="acl-form">${this.select("kind", "of_col_what", kinds.map((k) => [k, this.t(GV_KIND[k])]), true)}
       <label class="of-field" for="gvFile"><span>${gvEsc(this.t("gl_f_file"))}</span><input id="gvFile" type="file" data-file="of:gv:file" accept=".csv,.txt,.tsv"></label></div>
-      ${sh ? `<p><bdi>${gvEsc(sh.name)}</bdi> · ${gvEsc(this.t("gv_rows", { n: sh.rows.length }))}</p><h3>${gvEsc(this.t("of_col_column"))}</h3><div class="acl-form">${cols}${this.field(`v:${kind}`, "gv_words", "BK01 = 1020, AR01 = 1100")}</div><h3>${gvEsc(this.t("gv_col_old"))}</h3><p class="note">${gvEsc(this.t("gv_control_how", { currency: p.currency }))}</p><div class="acl-form">${this.field(`s:${kind}:count`, "gr_col_records", "120", "numeric")}${sums}</div>${this.acts([this.btn("addfile", "gv_add_file", "primary")])}` : ""}</section>`;
+      ${sh ? `<p>${uploadHtml(sh.name, 100, "queued", this.t)}</p><p class="note">${gvEsc(this.t("gv_rows", { n: sh.rows.length }))}</p><h3>${gvEsc(this.t("of_col_column"))}</h3><div class="acl-form">${cols}${this.field(`v:${kind}`, "gv_words", "BK01 = 1020, AR01 = 1100")}</div><h3>${gvEsc(this.t("gv_col_old"))}</h3><p class="note">${gvEsc(this.t("gv_control_how", { currency: p.currency }))}</p><div class="acl-form">${this.field(`s:${kind}:count`, "gr_col_records", "120", "numeric")}${sums}</div>${this.acts([this.btn("addfile", "gv_add_file", "primary")])}` : ""}</section>`;
     }
     sideForm(p) {
         const s = this.S, rows = p.sides.map((x) => [gvEsc(x.month), gvEsc(this.t(GV_MEASURE[x.measure])), this.money(x.old, p.decimals), x.now === null ? "" : this.money(x.now, p.decimals), x.now === null ? "" : this.money(x.now - x.old, p.decimals), s.go.sideOk(x) ? gvEsc(this.t(x.now === x.old ? "wh_agrees" : "of_claim_approved")) + (x.reason ? `<br><span class="note">${gvEsc(x.reason)}</span>` : "") : this.inl([this.btn(`side:${x.month}:${x.measure}`, "of_do_approve")]) + `<br><span class="note">${gvEsc(x.reason)}</span>`]);

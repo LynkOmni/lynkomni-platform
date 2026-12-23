@@ -23,6 +23,7 @@ import { ACC_PEOPLE } from "./accview.js";
 import { splitCsv } from "./statements.js";
 import { chPrint } from "./chainlog.js";
 import { noticeHtml } from "./errorbox.js";
+import { uploadHtml } from "./placeholder.js";
 import { parseAmount } from "./enterprise.js";
 import { glDecimals } from "./glcore.js";
 
@@ -158,7 +159,7 @@ export class GvView {
     const sums = gvSumCols(kind).map((c) => this.field(`s:${kind}:${c}`, GV_COL[c]!, (GOLIVE.migration.whole as readonly string[]).includes(c) ? "1200" : "125000.00", "decimal")).join("");
     return `<section class="of-form"><h2>${gvEsc(this.t("gv_add_file"))}</h2><p class="note">${gvEsc(this.t("gv_add_file_how"))}</p><div class="acl-form">${this.select("kind", "of_col_what", kinds.map((k) => [k, this.t(GV_KIND[k]!)] as [string, string]), true)}
       <label class="of-field" for="gvFile"><span>${gvEsc(this.t("gl_f_file"))}</span><input id="gvFile" type="file" data-file="of:gv:file" accept=".csv,.txt,.tsv"></label></div>
-      ${sh ? `<p><bdi>${gvEsc(sh.name)}</bdi> · ${gvEsc(this.t("gv_rows", { n: sh.rows.length }))}</p><h3>${gvEsc(this.t("of_col_column"))}</h3><div class="acl-form">${cols}${this.field(`v:${kind}`, "gv_words", "BK01 = 1020, AR01 = 1100")}</div><h3>${gvEsc(this.t("gv_col_old"))}</h3><p class="note">${gvEsc(this.t("gv_control_how", { currency: p.currency }))}</p><div class="acl-form">${this.field(`s:${kind}:count`, "gr_col_records", "120", "numeric")}${sums}</div>${this.acts([this.btn("addfile", "gv_add_file", "primary")])}` : ""}</section>`;
+      ${sh ? `<p>${uploadHtml(sh.name, 100, "queued", this.t)}</p><p class="note">${gvEsc(this.t("gv_rows", { n: sh.rows.length }))}</p><h3>${gvEsc(this.t("of_col_column"))}</h3><div class="acl-form">${cols}${this.field(`v:${kind}`, "gv_words", "BK01 = 1020, AR01 = 1100")}</div><h3>${gvEsc(this.t("gv_col_old"))}</h3><p class="note">${gvEsc(this.t("gv_control_how", { currency: p.currency }))}</p><div class="acl-form">${this.field(`s:${kind}:count`, "gr_col_records", "120", "numeric")}${sums}</div>${this.acts([this.btn("addfile", "gv_add_file", "primary")])}` : ""}</section>`;
   }
   private sideForm(p: GvPlan): string {
     const s = this.S, rows = p.sides.map((x) => [gvEsc(x.month), gvEsc(this.t(GV_MEASURE[x.measure]!)), this.money(x.old, p.decimals), x.now === null ? "" : this.money(x.now, p.decimals), x.now === null ? "" : this.money(x.now - x.old, p.decimals), s.go.sideOk(x) ? gvEsc(this.t(x.now === x.old ? "wh_agrees" : "of_claim_approved")) + (x.reason ? `<br><span class="note">${gvEsc(x.reason)}</span>` : "") : this.inl([this.btn(`side:${x.month}:${x.measure}`, "of_do_approve")]) + `<br><span class="note">${gvEsc(x.reason)}</span>`]);

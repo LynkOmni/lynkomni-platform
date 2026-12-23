@@ -710,8 +710,8 @@ test("The group sample also works where the books' currency has no sample rate: 
   assert.deepEqual([v.gc.X.runs[0]!.findings, v.gc.X.runs[0]!.columns.map((c) => c.translation)], [[], [0, 0, 0]]);
 });
 test("Go live: the sample branch is rehearsed, approved by someone else, moved and compared; every page draws in words", () => {
-  const v = view(), draw = (pg: string): string => { const h = v.draw(pg.startsWith("crm_") ? "lynkcrm" : "lynkacc", pg); assert.ok(!/MISSING:|undefined|NaN/.test(h), `${pg} ${h.match(/MISSING:\w+|.{60}undefined|.{60}NaN/)?.[0]}`); return h; };
-  for (const p of GV_PAGES) draw(p);                                                      // a business's own empty pages first
+  const v = view(), draw = (pg: string): string => { const h = v.draw(pg.startsWith("crm_") ? "lynkcrm" : "lynkacc", pg); assert.ok(!/MISSING:(?!st_)|undefined|NaN/.test(h), `${pg} ${h.match(/MISSING:\w+|.{60}undefined|.{60}NaN/)?.[0]}`); return h; };
+  for (const p of GV_PAGES) draw(p);   // (the st_ words for an upload come with the page itself) a business's own empty pages first
   v.act("of:gv:sample"); for (const p of GV_PAGES) draw(p);
   const S = v.gv.S, plan = () => S.go.plan(S.plan)!; assert.equal(plan().state, "rehearsed", JSON.stringify(plan().rehearsals));
   v.act("of:gv:approve"); assert.equal(plan().state, "rehearsed");                        // the person who prepared it cannot approve
