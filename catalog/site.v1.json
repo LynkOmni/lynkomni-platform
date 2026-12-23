@@ -49,7 +49,9 @@
   "/marketplace/delivery",
   "/solutions/large-organisations",
   "/solutions/public-bodies",
-  "/solutions/schools"
+  "/solutions/schools",
+  "/ads/policy",
+  "/hardware/check"
  ],
  "built_kinds": [
   "product"

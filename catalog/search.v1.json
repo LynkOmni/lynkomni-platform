@@ -176,6 +176,20 @@
    "status": "built"
   },
   {
+   "url": "https://lynkomni.com/ads/policy",
+   "kind": "page",
+   "title_key": "seo_title_www-ads-policy",
+   "description_key": "seo_desc_www-ads-policy",
+   "breadcrumb": [
+    "/",
+    "/ads",
+    "/ads/policy"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
    "url": "https://lynkomni.com/agents",
    "kind": "page",
    "title_key": "seo_title_www-agents",
@@ -655,6 +669,20 @@
    "breadcrumb": [
     "/",
     "/hardware"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/hardware/check",
+   "kind": "page",
+   "title_key": "seo_title_www-hardware-check",
+   "description_key": "seo_desc_www-hardware-check",
+   "breadcrumb": [
+    "/",
+    "/hardware",
+    "/hardware/check"
    ],
    "langs": "all",
    "build_section": 5,
