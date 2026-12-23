@@ -28,6 +28,8 @@ export class LiveProcure {
   /** LynkAcc's controlling gate (ts/src/colive.ts coProcureGate): a request over its cost centre's budget waits for an allowed exception. */
   gate: ((r: Requisition) => string | null) | null = null;
   constructor(public people: readonly PrPerson[], private books: LiveBooks, private stock: LiveStock, private sups: LiveSuppliers, private today: () => string) {}
+  /** The same company's books opened again (after another company was open). */
+  use(b: LiveBooks): void { this.books = b; }
   private next(s: string): string { this.series[s] = (this.series[s] ?? 1000) + 1; return `${s}-${this.series[s]}`; }
   private role = (who: string): string => this.people.find((p) => p.id === who)?.role ?? "";
   req = (no: string): Requisition | undefined => this.reqs.find((r) => r.no === no);

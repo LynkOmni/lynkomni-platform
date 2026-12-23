@@ -485,10 +485,13 @@
    "id": "position-store",
    "asset": "safety",
    "threat": "Positions are kept too long or seen by the wrong person",
-   "enforced_in": [],
-   "test": "",
+   "enforced_in": [
+    "services/location.py",
+    "core/location.py"
+   ],
+   "test": "tests/test_position_store.py::test_only_who_may_see_and_only_for_as_long_as_allowed",
    "build_section": "7B",
-   "status": "planned"
+   "status": "built"
   },
   {
    "id": "api-keys-and-webhooks",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "c4eebd276d095fcbe833b352ce286996dfc0b9e184445b2a95163863e391a8fd",
+ "source_sha256": "8300217bdca0d685c361ef8fd39e2f23bc5a02f0a29b4c723a28b95f924d2d37",
  "texts": {
   "wy_activity_title": "নিরাপত্তা কার্যকলাপ",
   "wy_add_contact": "একজন যোগ করুন",
@@ -255,6 +255,7 @@
   "wy_su_act_advanced_protection_change": "উন্নত সুরক্ষা বদলানোর",
   "wy_su_act_anti_phishing_word_change": "আপনার অ্যান্টি-ফিশিং শব্দ বদলানোর",
   "wy_su_act_assist_sensitive_action": "LynkAssist-কে এটি করতে দেওয়ার",
+  "wy_su_act_card_details": "আপনার কার্ডের বিবরণ দেখার",
   "wy_su_act_close_account": "আপনার অ্যাকাউন্ট বন্ধ করার",
   "wy_su_act_contact_change": "আপনার ইমেল বা ফোন নম্বর বদলানোর",
   "wy_su_act_country_lock_change": "আপনার দেশ লক বদলানোর",

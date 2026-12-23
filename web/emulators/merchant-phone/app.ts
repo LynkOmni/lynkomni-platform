@@ -95,6 +95,7 @@ import type { OfficeView } from "../../../ts/src/officeview.js";
 import type { WorkView } from "../../../ts/src/workview.js";
 import type { pfInvoicerFor } from "../../../ts/src/portlive.js";
 import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
+import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
 
 interface BuildData {
   people: { attend: Record<AtTier, AtPlan>; queue: Record<AtTier, QuPlan>; survey: Record<AtTier, SvPlan> };
@@ -338,7 +339,7 @@ const AT_PAGES: Record<string, { title: string; draw: () => string }> = {
 };
 /** LynkQueue in full (ts/src/queuedesk.ts): each sub-page of app.lynkomni.com/queue. The kiosk and the calling screen also run here,
  *  on a tablet on a stand or any screen with a browser; LynkKiosk, LynkDScreen and LynkCDisplay have their own emulators. */
-const quLook = (): QuLook => ({ ...atLook(), place: shop(), powered: `<small class="pb">${esc(t("ppl_qu_powered", { brand: "LynkOmni" }))}</small>` });
+const quLook = (): QuLook => ({ ...atLook(), place: shop(), powered: `<small class="pb">${esc(t("ppl_qu_powered", { brand: "LynkOmni" }))}</small>`, journeys: (d) => quJourneysHtml(d, quLook()) });
 const quQr = (): string => pairCodeAt(Math.floor(Date.now() / 180_000));
 const QU_PAGES: Record<string, { title: string; draw: () => string }> = {
   queue_places: { title: "ppl_qu_place", draw: () => quSetupView(PH.q, quLook()) + `<div class="card" data-item="q_public_preview"><h2>${esc(t("ppl_qu_public"))}</h2>${quPublicView(PH.q, quLook())}</div>` },
@@ -1624,7 +1625,7 @@ function officeHub(id: string, svc: OfficeService): string {
 }
 // ---- LynkHR, LynkProj and LynkFiles in the Business app (build section 4B step 4): the same pages as the browser, drawn by ts/src/workview.ts ----
 const WK_HUB: Record<string, WorkService> = { people: "lynkhr", projects: "lynkproject", documents: "lynkfiles" };
-const WV: WorkView = madeLater<WorkView>((): WorkView => new (late<typeof WorkView>("WorkView"))({ country: () => S.country, invoicer: () => late<typeof pfInvoicerFor>("pfInvoicerFor")(OV.inv.L), t, money, icon, chip, nav: NAV, today: "2026-11-25", dealPlans: () => OV.pipe.deals.plans(OV.pipe.who), contracts: () => OV.ct.draw("fl_contracts"), books: () => OV.acc.books, expenses: (page) => OV.exp.draw(page), commission: (page) => OV.com.draw(page), success: (page) => OV.cs.draw(page), revenue: (page) => OV.rev.draw(page), capital: (page) => OV.fa.draw(page), controlling: (page) => OV.co.draw(page), forecast: (page) => OV.fc.draw(page) }));
+const WV: WorkView = madeLater<WorkView>((): WorkView => new (late<typeof WorkView>("WorkView"))({ country: () => S.country, invoicer: () => late<typeof pfInvoicerFor>("pfInvoicerFor")(OV.inv.L), t, money, icon, chip, nav: NAV, today: "2026-11-25", dealPlans: () => OV.pipe.deals.plans(OV.pipe.who), contracts: () => OV.ct.draw("fl_contracts"), contractBook: () => OV.ct, books: () => OV.acc.books, expenses: (page) => OV.exp.draw(page), commission: (page) => OV.com.draw(page), success: (page) => OV.cs.draw(page), revenue: (page) => OV.rev.draw(page), capital: (page) => OV.fa.draw(page), controlling: (page) => OV.co.draw(page), forecast: (page) => OV.fc.draw(page) }));
 let WKP = "";                                       // the page open inside its hub
 const WK_IDS = new Set(Object.values(WORK_PAGES).flatMap((ps) => ps.map((p) => p.id)));
 const wkCurrent = (svc: WorkService): string => (WORK_PAGES[svc].some((p) => p.id === WKP) ? WKP : WORK_PAGES[svc][0]!.id);

@@ -1,0 +1,55 @@
+{
+ "version": 1,
+ "agreed": "2026-11-26",
+ "blueprint": "91 LOCATION UPDATE",
+ "rule": "LynkMotion Air follows aircraft and drones for people on the ground and for the records: flight plans with a deadline, overdue flights, logs and hours, inspections, defects, pilots' logbooks and duty times, and drone zones. It works on its own; every other service joins only as a door handed in. Whole numbers only: metres, seconds and landings. It is advisory: it never navigates an aircraft, never replaces its instruments, its emergency beacon or air traffic services, never files a plan with an authority, and never says that a flight is allowed or safe. LynkOmni never calls a rescue service by itself: it tells people at once and shows them that they must call.",
+ "roles": {
+  "manage": ["owner", "manager"],
+  "operate": ["owner", "manager", "ops"],
+  "fly": ["pilot"],
+  "engineer": ["engineer"],
+  "record": ["owner", "manager", "ops", "pilot", "engineer"]
+ },
+ "kinds": ["aircraft", "drone"],
+ "flight": {
+  "states": ["planned", "airborne", "landed", "cancelled", "handed_to_rescue"],
+  "moves": {"planned": ["airborne", "cancelled"], "airborne": ["landed", "handed_to_rescue"], "landed": [], "cancelled": [], "handed_to_rescue": ["landed"]},
+  "late_steps_s": [0, 1800, 3600],
+  "late_tells": ["ops", "contacts", "call_rescue"],
+  "rule": "The cloud watches the arrival deadline, so an overdue flight is raised even when the aircraft is silent; each step is told once with the last known position to the operations desk. A new deadline needs a reason and is never later than the fuel lasts. A landing sent late counts at its own time."
+ },
+ "before": {
+  "stops": ["grounding_defect"],
+  "needs_reason": ["inspection_due", "certificate_expired", "certificate_missing", "duty_over"],
+  "rule": "A grounding defect keeps the flight from being started here until it is repaired and released by someone other than who repaired it. The rest needs a reason from the operator, which is kept. The pilot in command and the law always decide."
+ },
+ "log": {
+  "rule": "A flight's log has its four times in order: off the stand, take-off, landing, on the stand. Block time is stand to stand and air time is take-off to landing. A log is confirmed by its pilot and never changed: a correction is a new version with its reason, and hours are always worked from the current versions."
+ },
+ "inspections": {
+  "measures": ["airframe_seconds", "engine_seconds", "landings", "days"],
+  "soon_bp": 1000,
+  "soon_days": 30,
+  "rule": "An inspection is due at whichever comes first. It is soon in the last tenth, or the last 30 days."
+ },
+ "certificates": {"remind_days": [90, 30, 14, 7, 1]},
+ "duty": {
+  "window_s": 86400,
+  "rule": "Flight, duty and rest times are checked only against the operator's own rule with its source; LynkOmni never invents a legal figure. The check is advisory and never judges a person."
+ },
+ "zones": {
+  "stale_s": 86400,
+  "answers": ["in_zone", "none_known", "unknown"],
+  "rule": "Drone zones come only from the official data partner with their source and time. A plan that touches one names it. None known is never called allowed, and old or missing data is unknown."
+ },
+ "share": {
+  "max_s": 172800,
+  "progress_step": 5,
+  "rule": "An owner's aircraft is never public. One flight can be shared with chosen people for a set time: they see its state, a share of the way and the estimated arrival, never a position. It ends at the landing, at its time or when it is stopped, whichever comes first."
+ },
+ "arrival": {
+  "least_flights": 3,
+  "history": 10,
+  "rule": "The arrival time comes from the middle of the organisation's last flights between the same two places, at least three, otherwise from the plan. It is always an estimate and says which one it used."
+ }
+}

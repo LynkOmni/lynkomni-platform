@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "141138e429e2b5cb9211d87050704603937403679870373b5268b0d257b1b751",
+ "source_sha256": "f249df47f046d7333e095637fd80d6f0dbf501ceee40dd545f2c10e9ddaf2d66",
  "texts": {
   "title": "LynkVCard ככרטיס אמיתי",
   "vc_failed": "השותף לא אישר אותו. לא חויב דבר.",
+  "vc_month": "{amount} לחודש",
   "vc_my_card": "הכרטיס שלי",
   "vc_sample_note": "כרטיס לדוגמה: המספר, השם והתאריכים הם ממלאי מקום שלעולם לא עובדים.",
   "vc_twelve": "שנים עשר הכרטיסים"

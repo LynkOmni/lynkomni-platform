@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "141138e429e2b5cb9211d87050704603937403679870373b5268b0d257b1b751",
+ "source_sha256": "f249df47f046d7333e095637fd80d6f0dbf501ceee40dd545f2c10e9ddaf2d66",
  "texts": {
   "title": "실제 카드 같은 LynkVCard",
   "vc_failed": "파트너가 승인하지 않았습니다. 청구된 금액은 없습니다.",
+  "vc_month": "월 {amount}",
   "vc_my_card": "내 카드",
   "vc_sample_note": "샘플 카드: 번호, 이름, 날짜는 절대 작동하지 않는 자리표시자입니다.",
   "vc_twelve": "열두 장의 카드"

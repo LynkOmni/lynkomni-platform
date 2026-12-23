@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "c4eebd276d095fcbe833b352ce286996dfc0b9e184445b2a95163863e391a8fd",
+ "source_sha256": "8300217bdca0d685c361ef8fd39e2f23bc5a02f0a29b4c723a28b95f924d2d37",
  "texts": {
   "wy_activity_title": "የደህንነት እንቅስቃሴ",
   "wy_add_contact": "ሰው ያክሉ",
@@ -255,6 +255,7 @@
   "wy_su_act_advanced_protection_change": "የላቀ ጥበቃን ለመቀየር",
   "wy_su_act_anti_phishing_word_change": "የማጭበርበር መከላከያ ቃልዎን ለመቀየር",
   "wy_su_act_assist_sensitive_action": "LynkAssist ይህን እንዲያደርግ ለመፍቀድ",
+  "wy_su_act_card_details": "የካርድዎን ዝርዝሮች ለማየት",
   "wy_su_act_close_account": "መለያዎን ለመዝጋት",
   "wy_su_act_contact_change": "ኢሜይልዎን ወይም ስልክ ቁጥርዎን ለመቀየር",
   "wy_su_act_country_lock_change": "የሀገር መቆለፊያዎን ለመቀየር",

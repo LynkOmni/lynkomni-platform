@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import * as A from "../src/attendance.js";
 import * as Q from "../src/queue.js";
+import { askAnswer } from "../src/queueask.js";
 import * as S from "../src/survey.js";
 
 const root = new URL("../../..", import.meta.url).pathname;
@@ -34,6 +35,9 @@ test("LynkQueue: Lynk Codes, rude-word skipping, blocks, the fair order and put 
   for (const c of q.wait) assert.equal(Q.waitMinutes(c.place, c.avg, c.open), c.minutes);
   for (const c of q.put_back) assert.deepEqual(Q.putBack(c.order, c.ticket, c.missed, c.now), c.out);
   assert.deepEqual(Q.runningLate(q.running_late.order, q.running_late.ticket), q.running_late.out);
+  assert.deepEqual(Q.journeys(q.journeys.in), q.journeys.out, "journeys across sections and places agree with the Python reference");
+  for (const c of q.ask_intent) assert.equal(Q.askIntent(c.text, c.phrasings), c.intent, c.text);
+  for (const c of q.ask) assert.deepEqual(askAnswer(c.intent, c.ticket), c.out, `${c.intent} ${c.ticket.state}`);
 });
 
 test("LynkSurvey: sample size, margins, the group of 5, one answer and the real-answers check agree", () => {

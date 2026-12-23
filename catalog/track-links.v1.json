@@ -1,0 +1,26 @@
+{
+ "version": 1,
+ "agreed": "Owner, 19 November 2026: TRACKING UPDATE, master blueprint 72.3 and 72.8 (follow without an account by a private link that cannot be guessed, ends after the item ends and is never indexed; do it from the tracker where the business allows; buyer and receiver views); built in section 7, row 72.9.",
+ "rules": [
+  "The link's code is long and random, kept only as a lookup digest, and travels after the # of the address, so it never reaches a server log, a search engine or another site; the page takes it out of the address once read.",
+  "A receiver sees the steps of the delivery and its arrival time only: never what was bought, the price, the buyer, an identifier or anyone's details, and may not cancel or move the buyer's order.",
+  "A request never moves a step: the business answers, and only an event in the log changes the tracker. It is sent, then confirmed (agreed) or failed (not possible), never shown as done before the answer.",
+  "The business chooses which requests it takes; reporting a problem is always open. A step past the last one listed refuses the request with the reason.",
+  "A new delivery place is kept only as a vault reference and is never in an event or shown again on the page.",
+  "Requests need the network; nothing is queued, because the item may have moved on by the time it is sent."
+ ],
+ "link": { "path": "/track/shared", "code_bytes": 24, "ends_after_end_days": 14, "longest_days": 90, "most_links": 5, "roles": ["buyer", "receiver"] },
+ "kinds": ["order", "delivery", "repair"],
+ "actions": {
+  "new_time": { "kinds": { "order": ["placed", "preparing", "ready"], "delivery": ["requested", "assigned", "failed"], "repair": ["ready"] }, "roles": ["buyer", "receiver"], "input": "time", "default_on": false },
+  "place": { "kinds": { "order": ["placed", "preparing", "ready"], "delivery": ["requested", "assigned", "failed"] }, "roles": ["buyer"], "input": "place", "default_on": false },
+  "pickup": { "kinds": { "order": ["placed", "preparing", "ready"], "delivery": ["requested", "assigned", "failed"] }, "roles": ["buyer", "receiver"], "input": "point", "default_on": false },
+  "cancel": { "kinds": { "order": ["placed"] }, "roles": ["buyer"], "input": "sure", "default_on": false },
+  "problem": { "kinds": { "order": "any", "delivery": "any", "repair": "any" }, "roles": ["buyer", "receiver"], "input": "reason", "default_on": true, "always_on": true }
+ },
+ "days_ahead": 3,
+ "day_parts": ["morning", "afternoon", "evening"],
+ "reasons": ["late", "missing", "damaged", "wrong", "other"],
+ "place_max": 200,
+ "states": { "asked": "sent", "agreed": "confirmed", "refused": "failed" }
+}

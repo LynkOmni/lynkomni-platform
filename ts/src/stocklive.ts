@@ -20,7 +20,7 @@ interface Level { onHand: number; value: number; negValue: number }   // thousan
 export interface Layer { id: string; sku: string; wh: string; bin: string; lot: string; serial: string; expiry: string; qty: number; value: number; day: string; seq: number; ref: string }
 export interface Hold { id: string; ref: string; sku: string; wh: string; qty: number; held: number; delivered: number; at: number }
 export interface Trace { lot: string; serial: string; qty: number }
-export interface Move { id: string; kind: "receive" | "deliver" | "return_good" | "return_damaged" | "adjust" | "sale" | "transfer_out" | "transfer_in" | "count" | "write_off" | "bin_move"; sku: string; wh: string; qty: number; cost: number; ref: string; day: string; picks?: Trace[] }
+export interface Move { id: string; kind: "receive" | "deliver" | "return_good" | "return_damaged" | "adjust" | "sale" | "transfer_out" | "transfer_in" | "count" | "write_off" | "bin_move" | "to_production"; sku: string; wh: string; qty: number; cost: number; ref: string; day: string; picks?: Trace[] }
 export interface Warehouse { code: string; name: string; kind: typeof STOCK.warehouses.kinds[number]; bins: { zone: string; bin: string }[] }
 export interface Flag { id: string; kind: "negative"; sku: string; wh: string; qty: number; ref: string; day: string; open: boolean }
 export interface TransferLine { sku: string; qty: number; value: number; received: number; arrived: number; layers: Layer[] }
@@ -115,7 +115,42 @@ export class LiveStock {
   // ---- levels ----------------------------------------------------------------------------------------------------------------
   onHand = (sku: string, wh: string): number => this.lvl(sku, wh).onHand;
   held = (sku: string, wh: string): number => this.holds.filter((h) => h.sku === sku && h.wh === wh).reduce((s, h) => s + h.held, 0);
-  available = (sku: string, wh: string): number => this.onHand(sku, wh) - this.held(sku, wh);
+  available = (sku: string, wh: string): number => this.onHand(sku, wh) - this.held(sku, wh) - this.blocked(sku, wh);
+  // ---- lots on hold for quality (catalog/making.v1.json quality): on hand and in the books, but nothing can use, move or deliver them
+  blocks: { sku: string; wh: string; lot: string; why: string }[] = [];
+  isBlocked = (sku: string, wh: string, lot: string): boolean => !!lot && this.blocks.some((b) => b.sku === sku && b.wh === wh && b.lot === lot);
+  blocked = (sku: string, wh: string): number => (this.blocks.length ? this.layers.filter((x) => x.sku === sku && x.wh === wh && x.qty > 0 && this.isBlocked(sku, wh, x.lot)).reduce((s, x) => s + x.qty, 0) : 0);
+  lotQty = (sku: string, wh: string, lot: string): number => this.layers.filter((x) => x.sku === sku && x.wh === wh && x.lot === lot).reduce((s, x) => s + x.qty, 0);
+  /** Puts a lot on hold; refused when an order already holds the units (they are freed there first). */
+  blockLot(sku: string, wh: string, lot: string, why: string): Res {
+    if (!lot.trim() || !this.lotQty(sku, wh, lot)) return { ok: false, why: "wh_why_lot_short" };
+    if (this.isBlocked(sku, wh, lot)) return { ok: true };
+    if (this.lotQty(sku, wh, lot) > this.available(sku, wh)) return { ok: false, why: "st_why_more_than_held" };
+    this.blocks.push({ sku, wh, lot, why }); return { ok: true };
+  }
+  freeLot(sku: string, wh: string, lot: string): Res { this.blocks = this.blocks.filter((b) => !(b.sku === sku && b.wh === wh && b.lot === lot)); this.fillBackorders(sku, wh); return { ok: true }; }
+  /** Part of a lot becomes its own lot (failed units kept apart); no value changes. */
+  splitLot(sku: string, wh: string, lot: string, qty: number, to: string): Res {
+    if (!stWholeQty(qty) || !to.trim() || to === lot || qty > this.lotQty(sku, wh, lot)) return { ok: false, why: "wh_why_lot_short" };
+    let need = qty;
+    for (const x of this.layers.filter((y) => y.sku === sku && y.wh === wh && y.lot === lot && y.qty > 0)) {
+      if (!need) break;
+      const t = Math.min(need, x.qty); need -= t;
+      if (t === x.qty) { x.lot = to; continue; }
+      const v = mulDiv(x.value, t, x.qty); x.qty -= t; x.value -= v;
+      this.layers.push({ ...x, id: this.nextId("y"), lot: to, qty: t, value: v });
+    }
+    return { ok: true, id: to };
+  }
+  /** Material leaves for a production order at its cost (posted once by the caller), never more than is free. */
+  toProduction(o: { sku: string; wh: string; qty: number; ref: string; day: string; lot?: string; serials?: string[] }): Res & { cost?: number } {
+    if (!this.item(o.sku)) return { ok: false, why: "st_why_sku" };
+    if (!stWholeQty(o.qty) || o.qty > this.available(o.sku, o.wh)) return { ok: false, why: "st_why_qty" };
+    const r = this.issue(o.sku, o.wh, o.qty, o.day, { ...(o.serials ? { serials: o.serials } : {}), ...(o.lot ? { lot: o.lot } : {}) });
+    if (!r.ok) return r;
+    this.moves.push({ id: this.nextId("m"), kind: "to_production", sku: o.sku, wh: o.wh, qty: o.qty, cost: r.cost, ref: o.ref, day: o.day, picks: r.picks });
+    return { ok: true, cost: r.cost };
+  }
   /** Average cost in minor units for one whole unit (1,000 thousandths). */
   avgCost(sku: string, wh: string): number { const l = this.lvl(sku, wh); return l.onHand > 0 ? mulDiv(l.value, 1000, l.onHand) : 0; }
   /** The book value of an item in a warehouse: what its layers hold, less what a sale below nothing has already charged. */
@@ -130,7 +165,7 @@ export class LiveStock {
   }
   /** The layers of an item in a warehouse in the order they leave: an expired lot never; lots by first expiry; else first received. */
   private order(sku: string, wh: string, today: string): Layer[] {
-    return this.layers.filter((x) => x.sku === sku && x.wh === wh && x.qty > 0 && !(x.expiry && x.expiry < today))
+    return this.layers.filter((x) => x.sku === sku && x.wh === wh && x.qty > 0 && !(x.expiry && x.expiry < today) && !this.isBlocked(sku, wh, x.lot))
       .sort((a, b) => (a.expiry && b.expiry ? a.expiry.localeCompare(b.expiry) : a.expiry ? -1 : b.expiry ? 1 : 0) || a.seq - b.seq);
   }
   expired = (today: string): Layer[] => this.layers.filter((x) => x.qty > 0 && x.expiry && x.expiry < today);

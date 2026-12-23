@@ -313,7 +313,7 @@ class ShellLayout(DarkPass, unittest.TestCase):
 class AccountLayout(DarkPass, unittest.TestCase):
     """LynkOmni Account (build section 2): sign-in, the ten sign-up steps, the Can't sign in? hub, every account page, the
     step-up sheet and the shell's overlays, at computer, tablet and phone size, in every language."""
-    PAGES = ["overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "billing", "memberships", "privacy", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start"]
+    PAGES = ["overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "billing", "memberships", "privacy", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "me", "scan", "pay"]
 
     def walk(self, pg, lang="en"):
         found = {}
@@ -323,6 +323,14 @@ class AccountLayout(DarkPass, unittest.TestCase):
                 found[name] = p
         for st in ["signin"] + self.PAGES:
             pg.click(f'#stateButtons button[data-state="{st}"]'); check(st)
+        # section 7 row 74.9: a person's Chats inbox (ts/src/personchats.ts on the shared chat part)
+        pg.click('#stateButtons button[data-state="messages"]'); pg.click('[data-act="pc:open:copy"]'); check("chat first contact")
+        pg.click('[data-act="pc:report"]'); check("chat report why"); pg.click('[data-act="pc:reason:pretending"]'); check("chat reported")
+        pg.click('[data-act="pc:back"]'); check("chats with a blocked business")
+        pg.click('[data-act="pc:open:kitchen"]'); pg.fill("#chIn", "4111 1111 1111 1111"); pg.click('[data-act="pc:send"]'); check("chat card number warning")
+        pg.click('[data-act="pc:sendmasked"]'); pg.click('[data-act="pc:stop"]'); pg.click('[data-act="pc:mute:hour"]'); check("chat sent hidden")
+        pg.click('.ch-more >> nth=0'); check("chat message details"); pg.click('[data-act="pc:closedetails"]')
+        pg.click('[data-act="pc:back"]'); pg.click('[data-act="pc:open:support"]'); check("chat with LynkSupport")
         # section 4C points 3 and 5: the shared sign-up, sign-in and Can't sign in? part (ts/src/waysview.ts)
         # OUTSIDE SIGN-IN UPDATE 101: the start choice, the provider's page (sample), Check your details
         pg.click('#stateButtons button[data-state="signup"]'); check("signup start")
@@ -433,12 +441,14 @@ DEVICES = {
     "bet-counter": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),        # BETTING UPDATE (blueprint 86)
     "customer-display": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "rider-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "motion-driver-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "stock-scanner": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "button-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "vcard-card": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "mesh-relay": (["#screenA", "#screenB"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "owner-web": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "track-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "status-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 6
     "lynk-kiosk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 3B
     "lynk-dscreen": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "lynk-cdisplay": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),

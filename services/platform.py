@@ -108,6 +108,8 @@ class Platform(_Base):
         register_section_3b(s.flow, s)
         from services.panel_automations import register as register_section_3a
         register_section_3a(s.flow, s)
+        from services.office_automations import register as register_section_4
+        register_section_4(s.flow, s)                         # the automations of build section 4 (catch-up 10)
         from services.shared import Shared
         s.shared = Shared(s)                                  # the parts every service shares (CONNECT UPDATE 71.3, section 4 row 71.9)
         s.flow.is_test = s.shared.is_test_copy               # a test copy never sends a customer a message
@@ -116,6 +118,18 @@ class Platform(_Base):
         s.message_desk.on_shift = s.attendance.in_now          # who holds a role now (link attend-messages)
         from services.tracking import PlatformTracking
         s.tracking = PlatformTracking(s)                      # one tracking engine for every service (catalog/tracking.v1.json)
+        from services.track_links import TrackLinks
+        s.track_links = TrackLinks(s)                         # private tracking links and requests from the tracker (catalog/track-links.v1.json)
+        from services.person_chats import PersonChats
+        s.person_chats = PersonChats(s)                       # a person's controls over a business in LynkChat (catalog/person-chats.v1.json)
+        from services.track_automations import register as register_tracking_7
+        register_tracking_7(s.flow, s)                        # the tracking automations of build section 7 (blueprint 72.4)
+        from services.checkout import Checkout
+        from services.checkout_automations import register as register_checkout_7
+        s.checkout = Checkout(s)                              # LynkCheckout in the cloud and Fix my payment (blueprint 67.9, 67.10; section 7)
+        register_checkout_7(s.flow, s)
+        from services.location import PositionStore
+        s.location = PositionStore(s)                         # the one encrypted, time-limited place a position is kept (LOCATION UPDATE, section 7B)
     def mesh_for(s, ccbox, **kw):
         """A mesh relay whose state is saved in this platform's database."""
         from services.improvements import MeshRelay

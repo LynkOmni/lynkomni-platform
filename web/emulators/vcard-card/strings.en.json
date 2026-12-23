@@ -3,5 +3,6 @@
  "vc_twelve": "The twelve cards",
  "vc_failed": "The partner did not approve it. Nothing was charged.",
  "vc_sample_note": "A sample card: the number, name and dates are placeholders that can never work.",
- "vc_my_card": "My card"
+ "vc_my_card": "My card",
+ "vc_month": "{amount} a month"
 }

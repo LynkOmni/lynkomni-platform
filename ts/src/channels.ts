@@ -2,6 +2,8 @@
  *  core/channels.py, proved by contract/vectors/channels.v1.json. One menu engine serves a USSD session, text messages and a
  *  voice-call menu; pages are word keys with values, so every channel speaks the person's language. A sale is recorded only
  *  after the PIN; agent and partner requests are never offered here. */
+import { askIntent } from "./queue.js";
+import type { AskIntent } from "./queue.js";
 export const USSD_MAX = 182;
 export const CH_MENU = ["sell", "today", "stock", "help"] as const;
 export type ChScreen = "menu" | "product" | "qty" | "pin" | "done" | "today" | "stock" | "help" | "bye";
@@ -90,8 +92,8 @@ export function parseSms(text: string): SmsCommand | null {
 export const Q_LATE = 8, Q_LEAVE = 9;
 export interface ChQState { screen: "sections" | "ticket" | "left" | "bye" }
 export interface ChQTicket { number: string; place: number; minutes: number; state: string; late_used: boolean; counter?: string }
-export interface ChQCtx { place: string; sections: [string, number, number, boolean][]; ticket: ChQTicket | null }
-export type ChQAction = { join: number } | { running_late: true } | { leave: true };
+export interface ChQCtx { place: string; sections: [string, number, number, boolean][]; ticket: ChQTicket | null; ask?: Partial<Record<AskIntent, readonly string[]>> }
+export type ChQAction = { join: number } | { running_late: true } | { leave: true } | { ask: AskIntent | "unknown" };
 export const chQStart = (hasTicket = false): ChQState => ({ screen: hasTicket ? "ticket" : "sections" });
 export function chQPage(s: ChQState, ctx: ChQCtx): ChLine[] {
   if (s.screen === "sections") return [["ch_q_title", { place: ctx.place }], ...ctx.sections.map((sec, i): ChLine => [sec[3] ? "ch_q_section" : "ch_q_section_closed", { n: i + 1, name: sec[0], waiting: sec[1], minutes: sec[2] }]), ["ch_end", { n: 0 }]];
@@ -115,6 +117,7 @@ export function chQStep(state: ChQState, text: string, ctx: ChQCtx): [ChQState, 
     if (t === "0" || tk.state !== "waiting") { s.screen = "bye"; return [s, true, null]; }
     if (t === "1" && !tk.late_used) return [s, false, { running_late: true }];
     if (t === "2") { s.screen = "left"; return [s, true, { leave: true }]; }
+    if (t && !digit(t) && ctx.ask) return [s, false, { ask: askIntent(t, ctx.ask) ?? "unknown" }];   // a question in words (section 6)
     return [s, false, null];
   }
   return [s, true, null];

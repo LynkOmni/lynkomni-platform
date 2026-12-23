@@ -11,8 +11,10 @@ import { APP_HOST } from "../../../ts/src/deviceshell.js";
 import { chooseInterface } from "../../../ts/src/interfaces.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { chPage, chQPage, chQStart, chQStep, chRender, chSPage, chSStart, chSStep, chStart, chStep, chHeard, chShownNames, parseSms } from "../../../ts/src/channels.js";
-import type { ChQCtx, ChQState, ChSCtx, ChSState, ChState } from "../../../ts/src/channels.js";
-import { nextCode, runningLate, ticketNumber, waitMinutes } from "../../../ts/src/queue.js";
+import type { ChQAction, ChQCtx, ChQState, ChSCtx, ChSState, ChState } from "../../../ts/src/channels.js";
+import { ASK_INTENTS, nextCode, runningLate, ticketNumber, waitMinutes } from "../../../ts/src/queue.js";
+import { askAnswer } from "../../../ts/src/queueask.js";
+import type { AskIntent } from "../../../ts/src/queue.js";
 import { bpPage, bpStart, bpStep, textNotification } from "../../../ts/src/basicphone.js";
 import { ageBlocked } from "../../../ts/src/waysin.js";
 import type { BpCtx, BpState, PinCheck } from "../../../ts/src/basicphone.js";
@@ -36,19 +38,27 @@ const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 type Kind = "button-phone" | "feature-phone" | "basic-phone";
 const KINDS: Kind[] = ["button-phone", "feature-phone", "basic-phone"];
 const WORKING_MS = 700;
-const PH = { working: false, kind: "button-phone" as Kind, mode: "idle" as "idle" | "ussd" | "sms" | "voice" | "acct" | "queue" | "survey", st: chStart() as ChState, input: "", sms: "", reply: "", ended: false,
+const PH = { heard: "", working: false, kind: "button-phone" as Kind, mode: "idle" as "idle" | "ussd" | "sms" | "voice" | "acct" | "queue" | "survey", st: chStart() as ChState, input: "", sms: "", reply: "", ended: false,
   // MASTER UPDATE section 3: the LynkOmni account on a basic phone (identity/basic_phone.py): sign up, sign in, help, the bell
   acct: bpStart() as BpState, wrong: 0, read: new Set<string>(), created: false, ageRefusedAt: null as number | null };
 /** LynkQueue by basic phone (build section 3B; core/channels.py queue menu): a sample place whose queue keeper gives the number. The
  *  menu only asks; ticket codes and the order come from the queue rules (ts/src/queue.ts). "#" plays the counter serving the next person. */
-const QQ = { st: chQStart() as ChQState, place: newId(), last: null as string | null, order: ["a", "b", "c", "d"] as string[], me: null as null | { id: string; code: string; late: boolean; state: "waiting" | "called" | "served" } };
+const QQ = { st: chQStart() as ChQState, place: newId(), last: null as string | null, said: -1, order: ["a", "b", "c", "d"] as string[], me: null as null | { id: string; code: string; late: boolean; state: "waiting" | "called" | "served" } };
 const Q_SECTIONS: [string, boolean][] = [["ch_q_sec_1", true], ["ch_q_sec_2", false]];
 const qCtx = (): ChQCtx => {
   const me = QQ.me, at = me ? QQ.order.indexOf(me.id) + 1 : 0;
   return { place: t("sample_shop"), sections: Q_SECTIONS.map(([k, open], i): [string, number, number, boolean] => [t(k), i ? 0 : QQ.order.length - (me && me.state === "waiting" ? 1 : 0), waitMinutes(QQ.order.length + 1, 4, 1) ?? 0, open]),
-    ticket: me ? { number: ticketNumber("SRV", me.code), place: at, minutes: waitMinutes(Math.max(1, at), 4, 1) ?? 0, state: me.state, late_used: me.late, counter: t("ch_q_counter") } : null };
+    ticket: me ? { number: ticketNumber("SRV", me.code), place: at, minutes: waitMinutes(Math.max(1, at), 4, 1) ?? 0, state: me.state, late_used: me.late, counter: t("ch_q_counter") } : null, ask: qSay() };
 };
-function queueAsk(action: { join: number } | { running_late: true } | { leave: true }): void {
+/** The questions a caller may say on the ticket page, in the phone's language (queue.ts askIntent; LynkQueue leader gap ai_assistant). */
+const Q_SAY: Record<AskIntent, string> = { where: "ppl_qa_q_where", how_long: "ppl_qa_q_how_long", counter: "ppl_qa_q_counter", number: "ppl_qa_q_number", running_late: "ppl_qa_q_running_late", leave: "ppl_qa_q_leave" };
+const qSay = (): Partial<Record<AskIntent, string[]>> => Object.fromEntries(ASK_INTENTS.map((i) => [i, [t(Q_SAY[i])]]));
+function queueAsk(action: ChQAction): void {
+  if ("ask" in action) {      // a question said in words: the answer comes from the ticket alone; Running late and Leave still need their number
+    const tk = qCtx().ticket, [key, vars] = askAnswer(action.ask, tk ? { number: tk.number, state: tk.state, place: tk.place, minutes: tk.minutes, counter: tk.state === "called" ? tk.counter ?? null : null, late_used: tk.late_used } : { number: "", state: "none", place: null, minutes: null, counter: null, late_used: false });
+    PH.reply = t(key, vars); return;
+  }
+  PH.reply = "";
   if ("join" in action) {
     const code = nextCode(QQ.last) ?? "222222"; QQ.last = code; QQ.me = { id: newId(), code, late: false, state: "waiting" }; QQ.order.push(QQ.me.id);
     LOG.emit("TicketIssued", { ticket_id: QQ.me.id, place_id: QQ.place, section: "SRV", code, via: "basic_phone", priority: false });
@@ -104,7 +114,8 @@ function channelBody(): string {
   if (PH.mode === "idle") return `${head}<ol class="bmenu">${[t("ch_dial"), t("ch_text"), t("ch_voice"), t("bp_dial_account"), t("ch_q_dial"), t("ch_s_dial")].map((w, i) => `<li class="${i === S.sel ? "sel" : ""}">${i + 1}. ${esc(w)}</li>`).join("")}</ol><p class="bnote">${esc(t("ch_sandbox"))}</p>${soft(t("confirm"), "")}`;
   if (PH.mode === "queue") {
     const text = chRender(chQPage(QQ.st, qCtx()), (k) => t(k));
-    return `${head}<pre class="bussd" role="status">${esc(text)}</pre>${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>`}<p class="bnote">${esc(t("ch_q_text_help"))} ${esc(t("ch_q_sandbox"))}</p>${soft(t("ch_send"), t("back"))}`;
+    const said = PH.heard && PH.reply ? `<p class="bnote">“${esc(PH.heard)}”</p><p class="breply" role="status">${esc(PH.reply)}</p>` : "";
+    return `${head}<pre class="bussd" role="status">${esc(text)}</pre>${said}${PH.ended ? `<p class="bnote">${esc(t("ch_session_ended"))}</p>` : `<p class="breply">${esc(t("ch_reply"))}: <strong>${esc(PH.input)}</strong>_</p>`}<p class="bnote">${esc(t("ch_q_text_help"))} ${esc(t("ch_q_sandbox"))}${QQ.me ? ` ${esc(t("ppl_qa_star_hint"))}` : ""}</p>${soft(t("ch_send"), t("back"))}`;
   }
   if (PH.mode === "survey") {
     const text = chRender(chSPage(SQ.st, sCtx()), (k) => t(k));
@@ -147,8 +158,12 @@ function channelAct(a: string): void {
   if (PH.mode === "queue") {
     if (n) PH.input = (PH.input + n[1]).slice(0, 2);
     else if (a === "hash") queueMove();
+    else if (a === "star" && QQ.me) {          // SANDBOX: a sample spoken question (the voice call hears words; the keypad stands in for the caller)
+      QQ.said = (QQ.said + 1) % 4; const said = t(Q_SAY[(["how_long", "where", "number", "counter"] as const)[QQ.said]!]);
+      const [st, ends, action] = chQStep(QQ.st, said, qCtx()); PH.heard = said; if (action) queueAsk(action); QQ.st = st; PH.ended = ends;
+    }
     else if (a === "call" || a === "soft:left") {
-      const [st, ends, action] = chQStep(QQ.st, PH.input, qCtx()); PH.input = "";
+      const [st, ends, action] = chQStep(QQ.st, PH.input, qCtx()); PH.input = ""; PH.heard = "";
       if (action) queueAsk(action);
       QQ.st = st; PH.ended = ends;
     }

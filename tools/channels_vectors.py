@@ -20,7 +20,9 @@ SMS = ["1 2 3 1234", "1 2 3", "1 0 3 1234", "2", "3", "4", "5", "", "hello", "1 
 
 Q_CTX = {"place": "Sample place", "sections": [["Service desk", 4, 20, True], ["Payments", 0, 4, True], ["Collections", 2, 12, False]], "ticket": None}
 Q_TICKET = {"number": "SRV-222226", "place": 5, "minutes": 20, "state": "waiting", "late_used": False}
-Q_SESSIONS = [["1", "1", "2"], ["3", "2", "0"], ["9", "0"], ["1", "1", "1", "0"], ["x", "1", "2"]]
+Q_SESSIONS = [["1", "1", "2"], ["3", "2", "0"], ["9", "0"], ["1", "1", "1", "0"], ["x", "1", "2"], ["1", "how long will I wait", "what is the weather", "2"]]
+Q_ASK = {"where": ["Where am I in the line?"], "how_long": ["How long will I wait?"], "counter": ["Which counter do I go to?"], "number": ["What is my number?"],
+         "running_late": ["I'm running late"], "leave": ["I want to leave the line"]}
 Q_SMS = ["1", "3", "8", "9", "7", "0", "hi", " 2 ", "12"]
 
 
@@ -28,7 +30,7 @@ def build_queue():
     """Scripted queue sessions: joining sets the ticket (the caller's part), Running late marks it used."""
     out = []
     for inputs in Q_SESSIONS:
-        ctx, st, steps = dict(Q_CTX), C.queue_start(), []
+        ctx, st, steps = dict(Q_CTX, ask=Q_ASK), C.queue_start(), []
         steps.append({"input": None, "ctx_ticket": None, "page": C.queue_page(st, ctx), "ends": False, "action": None})
         for x in inputs:
             st, ends, action = C.queue_step(st, x, ctx)
@@ -38,7 +40,7 @@ def build_queue():
             if ends: break
         out.append(steps)
     called = dict(Q_TICKET, state="called", counter="Counter 1")
-    return {"ctx": Q_CTX, "ticket": Q_TICKET, "sessions": out, "called_page": C.queue_page(C.queue_start(True), dict(Q_CTX, ticket=called)),
+    return {"ctx": dict(Q_CTX, ask=Q_ASK), "ticket": Q_TICKET, "sessions": out, "called_page": C.queue_page(C.queue_start(True), dict(Q_CTX, ticket=called)),
             "sms": [{"text": t, "parsed": C.parse_queue_sms(t, len(Q_CTX["sections"]))} for t in Q_SMS]}
 
 

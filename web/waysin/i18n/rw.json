@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "c4eebd276d095fcbe833b352ce286996dfc0b9e184445b2a95163863e391a8fd",
+ "source_sha256": "8300217bdca0d685c361ef8fd39e2f23bc5a02f0a29b4c723a28b95f924d2d37",
  "texts": {
   "wy_activity_title": "Ibikorwa by'umutekano",
   "wy_add_contact": "Ongeraho umuntu",
@@ -255,6 +255,7 @@
   "wy_su_act_advanced_protection_change": "uhindure uburinzi bwisumbuyeho",
   "wy_su_act_anti_phishing_word_change": "uhindure ijambo ryawe rirwanya uburiganya",
   "wy_su_act_assist_sensitive_action": "ureke LynkAssist ibikore",
+  "wy_su_act_card_details": "urebe amakuru y'ikarita yawe",
   "wy_su_act_close_account": "ufunge konti yawe",
   "wy_su_act_contact_change": "uhindure imeri cyangwa nimero yawe ya telefoni",
   "wy_su_act_country_lock_change": "uhindure ifunga ry'igihugu",

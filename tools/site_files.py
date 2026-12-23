@@ -41,7 +41,44 @@ def files():
     from core import storage as ST
     head = "# The static host's headers for every public page (core/storage.py public_headers): cached close to the reader, never a cookie.\n/*\n"
     headers = head + "".join(f"  {k}: {v}\n" for k, v in ST.public_headers().items())
-    return {"sitemap.xml": "\n".join(out) + "\n", "robots.txt": robots, "_headers": headers}
+    return {"sitemap.xml": "\n".join(out) + "\n", "robots.txt": robots, "_headers": headers, "llms.txt": llms(pages)}
+
+
+def llms(pages):
+    """lynkomni.com/llms.txt: the short summary of the website for AI assistants (llmstxt.org), from the registers only: the locked
+    tag phrase and plain line, every built page with its English title, and every Lynk name with its plain word and what it does."""
+    def words(folder):
+        with open(os.path.join(ROOT, "web", folder, "strings.en.json"), encoding="utf-8") as f:
+            return json.load(f)
+    ws, nm, na = words("emulators/website"), words("names"), words("nameinfo")
+    with open(os.path.join(ROOT, "catalog", "names.v1.json"), encoding="utf-8") as f:
+        names = sorted((n for n in json.load(f)["names"] if n.get("kind") != "engine"), key=lambda n: n["name"].lower())   # engines are never promoted
+    out = ["# LynkOmni", "", f"> {ws['ws_tagline']} {ws['ws_plain_line']}", "",
+           "LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, never by LynkOmni.", "", "## Pages", ""]
+    sys.path.insert(0, ROOT)
+    from services import billing
+    with open(os.path.join(ROOT, "catalog", "products.v1.json"), encoding="utf-8") as f:
+        product_at = {x["page"]: billing.FAMILIES[x["family"]][1] for x in json.load(f)["products"]}
+    by_name = {}
+    for n in names:
+        by_name[n["name"]] = n
+        for fam in n.get("families", []):
+            by_name[billing.FAMILIES[fam][1]] = n
+    for p in sorted(pages, key=lambda x: x["url"]):
+        path = p["breadcrumb"][-1]
+        if path in product_at:   # a product page leads with its Lynk name and plain word, like its title
+            short = product_at[path]
+            n = by_name.get(short)
+            plain = nm.get(f"nm_{n['id']}", "") if n else ""
+            title = f"{short}: {plain}" if plain else short
+        else:
+            title = ws.get(p["title_key"], "") or path
+        out.append(f"- [{title}]({p['url']})")
+    out += ["", "## Names", ""]
+    for n in names:
+        plain, about = nm.get(f"nm_{n['id']}", ""), na.get(f"nma_{n['id']}", "")
+        out.append(f"- {n['name']} ({plain}): {about}" if about else f"- {n['name']} ({plain})")
+    return "\n".join(out) + "\n"
 
 
 def main(check=False):
@@ -55,7 +92,7 @@ def main(check=False):
             open(path, "w", encoding="utf-8").write(text)
     if bad:
         print("out of date: " + ", ".join(bad) + " (run python3 tools/site_files.py)"); return 1
-    print("website files are current" if check else "wrote web/site/sitemap.xml, robots.txt and _headers")
+    print("website files are current" if check else "wrote web/site/sitemap.xml, robots.txt, _headers and llms.txt")
     return 0
 
 

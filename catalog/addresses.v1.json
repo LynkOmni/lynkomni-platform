@@ -499,7 +499,13 @@
   "/external/gate",
   "/essential",
   "/developers",
-  "/external/developers"
+  "/external/developers",
+  "/motion/jobs",
+  "/motion/checks",
+  "/motion/checks/new",
+  "/external/motion/jobs",
+  "/external/motion/checks",
+  "/external/motion/checks/new"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -560,13 +566,19 @@
   "/work",
   "/school",
   "/home",
-  "/bets"
+  "/bets",
+  "/me",
+  "/pay",
+  "/scan"
  ],
  "pay_paths": [
   "/r/{LORCP}",
   "/quotes/{LOQUO}",
   "/standing/{LOSUB}",
-  "/listings/{LOLST}"
+  "/listings/{LOLST}",
+  "/link",
+  "/fix",
+  "/download"
  ],
  "shop_paths": [
   "/{username}",
@@ -583,7 +595,8 @@
   "/{username}/surveys/{LOSRV}",
   "/{username}/surveys/{LOSRV}/verified",
   "/{username}/certificates/{LODOC}",
-  "/{username}/betting"
+  "/{username}/betting",
+  "/track/shared"
  ],
  "username_rule": {
   "format": "instagram",
@@ -722,7 +735,10 @@
    "/business/settings/message-wording",
    "/cctv",
    "/gate",
-   "/developers"
+   "/developers",
+   "/motion/jobs",
+   "/motion/checks",
+   "/motion/checks/new"
   ],
   "storefront_only": [
    "/external/academy/listings",
@@ -869,7 +885,8 @@
    "owner-web",
    "track-page",
    "queue-page",
-   "survey-page"
+   "survey-page",
+   "status-page"
   ],
   "no_browser": "Every device in catalog/emulators.v1.json (shared staff devices, kiosks, customer displays, stands and boards), the button phone, the mesh relay and the virtual card never open an outside site: they show the address as text and its QR for the person's own phone (outAddressHtml), with the same words.",
   "chat": "Links typed in a chat are never opened by themselves and always go through the notice.",
@@ -1016,6 +1033,12 @@
   "apps": "The same address opens the LynkOmni app when it is installed (Android App Links, Apple Universal Links) and the browser otherwise; QR codes, receipts, emails and texts use these addresses, short ones on pay.lynkomni.com (/r receipt, /i invoice, /l pay link, /q quote, /s standing payment).",
   "changes": "LynkAssist may only draft an address change; a person approves (LynkReach rule). Every move gets its permanent redirect in the same change; old hosts stay alive forever as redirects; the change is told to search engines.",
   "build": "Section 5 (v0.182.0): this register block, core/addresses.py, tests/test_address_system.py and the 12 word fixes with their redirects. The rest is in build table 110.9.",
-  "private_words_rule": "A private value never fills a place in an address: no placeholder is named after any of these words, no segment holds an @ or a run of seven or more digits. A page about such a thing (forward-by-email, security) is fine; its value is never in the address."
+  "private_words_rule": "A private value never fills a place in an address: no placeholder is named after any of these words, no segment holds an @ or a run of seven or more digits. A page about such a thing (forward-by-email, security) is fine; its value is never in the address.",
+  "gone": {
+   "rule": "An address removed for good, with nothing to forward to, answers gone (410) with the designed gone page; it is never reused for something else. A move is never gone: it gets its permanent redirect.",
+   "paths": [
+    "/gps"
+   ]
+  }
  }
 }

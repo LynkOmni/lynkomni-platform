@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "c4eebd276d095fcbe833b352ce286996dfc0b9e184445b2a95163863e391a8fd",
+ "source_sha256": "8300217bdca0d685c361ef8fd39e2f23bc5a02f0a29b4c723a28b95f924d2d37",
  "texts": {
   "wy_activity_title": "பாதுகாப்பு செயல்பாடு",
   "wy_add_contact": "ஒருவரைச் சேர்",
@@ -255,6 +255,7 @@
   "wy_su_act_advanced_protection_change": "மேம்பட்ட பாதுகாப்பை மாற்ற",
   "wy_su_act_anti_phishing_word_change": "உங்கள் ஃபிஷிங் எதிர்ப்புச் சொல்லை மாற்ற",
   "wy_su_act_assist_sensitive_action": "LynkAssist இதைச் செய்ய அனுமதிக்க",
+  "wy_su_act_card_details": "உங்கள் அட்டை விவரங்களைப் பார்க்க",
   "wy_su_act_close_account": "உங்கள் கணக்கை மூட",
   "wy_su_act_contact_change": "உங்கள் மின்னஞ்சல் அல்லது தொலைபேசி எண்ணை மாற்ற",
   "wy_su_act_country_lock_change": "உங்கள் நாட்டுப் பூட்டை மாற்ற",

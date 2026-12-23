@@ -1,3 +1,4 @@
+import { EI_PAGES } from "../src/einvview.js";
 import { test } from "node:test";
 import { PORT_DOORS } from "../src/portview.js";
 import assert from "node:assert/strict";
@@ -47,7 +48,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EI_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("the service desk starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
@@ -613,4 +614,126 @@ test("the assets and leases pages start with a first step, and a loaded sample i
   assert.equal(X.group("DC-1").parts.length, 4);
   assert.equal(X.missing().length, 1);
   for (const c of X.ledgerCheck("2099-12-31")) assert.equal(c.register, c.ledger, c.key);
+});
+test("Group payment runs: the sample pays two companies apart, and real companies each keep their own suppliers and account", () => {
+  const v = view(), page = (): string => v.draw("lynkacc", "ap_group_runs"), clean = (h: string): string => { assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; };
+  assert.ok(clean(page()).includes(EN["gp_first"]!), "one company has nothing to group");
+  // The sample: Ireland is sent and waits for the partner; the US part still waits for someone who did not prepare it.
+  v.act("of:gp:sample");
+  const h = clean(page());
+  assert.ok(h.includes(EN["bu_sample_on"]!) && h.includes("EUR 4,920.00") && h.includes("USD 12,640.00") && h.includes(EN["gp_twins"]!));
+  v.input("of:gp:who", "u-owner");
+  const g = v.gp.X.runs[0]!.id;
+  v.act(`of:gp:ok:${g}:US01`); v.act(`of:gp:send:${g}`);
+  for (const [code, r] of [["US01", v.gp.X.part(g, "US01")!], ["IE01", v.gp.X.part(g, "IE01")!]] as const) for (const x of r.items) v.act(`of:gp:ans:${g}:${code}:${x.e2e}:confirmed`);
+  assert.ok(clean(page()).includes("USD 12,640.00 paid of USD 12,640.00"));
+  assert.ok(v.gp.X.agree().every((x) => x.agrees));
+
+  // Real companies: a subsidiary joins on the group accounts page; each company has its own suppliers, and they come back with it.
+  const w = view();
+  w.draw("lynkacc", "acc_group"); w.acc.input("of:acc:coname", "Harbour Trading Ireland"); w.acc.input("of:acc:coown", "100"); w.acc.input("of:acc:coctl", "2026-01-01"); w.act("of:acc:coadd");
+  const other = w.acc.otherCompanies()[0]?.id ?? ""; assert.ok(other, "the subsidiary joined");
+  const setUp = (iban: string, bill: string): void => {
+    const S = w.buy.sups, A = w.buy.ap;
+    const s = S.add({ name: "Contoso", legal_name: "Contoso Ltd", tax_id: "GB123456789", country: "GB", currency: "USD", terms: 10, bank: { iban, holder: "Contoso Ltd" } }, "u-amina"); assert.ok(s.ok && S.approve(s.id!, "u-jean").ok);
+    const b = A.enterBill({ supplier: "Contoso", number: bill, date: "2026-11-01", account: "6000", net: 90_000, taxBp: 0 }, "u-amina"); assert.ok(b.ok && A.approveBill(b.id!, "u-jean").ok);
+  };
+  setUp("GB82 WEST 1234 5698 7654 32", "M-1");
+  w.acc.switchTo(other); assert.equal(w.buy.sups.suppliers.length, 0, "the other company starts with its own empty list");
+  setUp("GB82 WEST 1234 5698 7654 32", "I-1");
+  w.acc.switchTo("main"); assert.deepEqual(w.buy.ap.meta.map((m) => m.number), ["M-1"], "this company's own suppliers and bills are back");
+  for (const [co, code, acct] of [["main", "HQ01", "11112222"], [other, "IE01", "33334444"]] as const) {
+    w.input("of:gp:who", "u-jean"); w.input("of:gp:f:co", co); w.input("of:gp:f:code", code); w.input("of:gp:f:acct", acct); w.input("of:gp:f:bank", "021000021"); w.act("of:gp:askbank");
+    assert.equal(w.gp.note?.ok, true, w.gp.note?.text);
+    w.input("of:gp:who", "u-owner"); w.act(`of:gp:bankok:${w.gp.X.changes.at(-1)!.id}`);
+  }
+  w.input("of:gp:who", "u-jean"); w.input("of:gp:f:due", "2026-11-30"); w.act("of:gp:propose");
+  const run = w.gp.X.runs[0]!; assert.deepEqual(run.parts.map((p) => p.code), ["HQ01", "IE01"]);
+  w.input("of:gp:who", "u-owner"); for (const c of ["HQ01", "IE01"]) w.act(`of:gp:ok:${run.id}:${c}`);
+  w.act(`of:gp:send:${run.id}`);
+  for (const c of ["HQ01", "IE01"]) w.act(`of:gp:ans:${run.id}:${c}:${w.gp.X.part(run.id, c)!.items[0]!.e2e}:confirmed`);
+  clean(page());
+  assert.equal(w.acc.books.balance("1020"), -90_000, "this company paid its own bill only");
+  w.acc.switchTo(other); assert.equal(w.acc.books.balance("1020"), -90_000, "the other company's payment is in its own books, kept");
+  assert.ok(w.acc.books.controls().payables_agree);
+  // On the company's own payments page the approved account is used; nobody types another one.
+  assert.ok(!clean(w.draw("lynkacc", "ap_paying")).includes('id="buMyIban"'));
+});
+test("Manufacturing starts empty with a first step; the sample shows a closed order, one in work, failed units and variances that agree with the books", () => {
+  const v = view(), clean = (p: string): string => { const h = v.draw("lynkacc", p); assert.ok(!/MISSING:/.test(h), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); return h; };
+  const pages = ["mk_orders", "mk_boms", "mk_quality", "mk_costs"];
+  for (const p of pages) assert.ok(clean(p).includes(EN["mk_first"]!), `${p} starts empty`);
+  v.act("of:mk:sample");
+  for (const p of pages) assert.ok(clean(p).includes(EN["wh_sample_on"]!), `${p} is labelled Sample`);
+  const X = v.mk.X, wip = (): number => X.orders.reduce((s, o) => s + X.wip(o), 0);
+  assert.equal(X.order("MO-1001")!.state, "closed"); assert.equal(wip(), v.acc.books.balance("1220")); assert.ok(clean("mk_costs").includes(EN["wh_agrees"]!));
+  // the owner decides on the units Eric failed, needs a reason, and someone else approves the scrap
+  const n = X.ncrs[0]!.id;
+  v.input("of:mk:who", "u-owner"); v.act(`of:mk:decide:${n}:scrap`); assert.ok(clean("mk_quality").includes(EN["so_why_reason"]!));
+  v.input(`of:mk:f:dw:${n}`, "Not worth fixing"); v.act(`of:mk:decide:${n}:scrap`); v.act(`of:mk:scrap:${n}`); assert.equal(X.ncr(n)!.settled, false);
+  v.input("of:mk:who", "u-jean"); v.act(`of:mk:scrap:${n}`); assert.equal(X.ncr(n)!.settled, true);
+  // a bill of materials typed as a table: the item and the work centre in one save, then approved by someone else
+  v.input("of:mk:who", "u-amina"); clean("mk_boms");
+  v.input("of:mk:f:bprod", "MK-FOAM"); v.input("of:mk:f:blot", "10"); v.input("of:mk:grid:mkl:0:ref", "i:MK-TUBE"); v.input("of:mk:grid:mkl:0:qty", "20"); v.act("of:mk:grid:mkl:add"); clean("mk_boms");
+  v.input("of:mk:grid:mkl:1:ref", "t:ASM"); v.input("of:mk:grid:mkl:1:qty", "0.5"); v.act("of:mk:bom");
+  const b = X.boms.at(-1)!; assert.deepEqual([b.product, b.lot, b.comps[0]!.qty, b.steps[0]!.run], ["MK-FOAM", 10_000, 20_000, 500], v.mk.note?.text);
+  v.act(`of:mk:bomok:${b.id}`); assert.equal(b.state, "draft"); v.input("of:mk:who", "u-jean"); v.act(`of:mk:bomok:${b.id}`); assert.equal(b.state, "released");
+  for (const p of pages) clean(p);
+  // whoever the register lets close an order is offered it; anyone else is told why not
+  X.finish("MO-1002", "u-amina"); assert.ok(clean("mk_orders").includes("of:mk:close:MO-1002"));
+  v.input("of:mk:who", "u-amina"); assert.ok(!clean("mk_orders").includes("of:mk:close:MO-1002")); assert.ok(clean("mk_orders").includes(EN["fa_why_role"]!));
+  assert.ok(v.draw("lynkacc", "acc_journal").includes(EN["acl_e_making"]!)); assert.ok(!/MISSING:/.test(v.draw("lynkacc", "acc_journal")));
+});
+test("Group accounts in several currencies start empty; the sample holds an unbalanced company, then gives statements a second person approves", () => {
+  const v = view(), clean = (p: string): string => { const h = v.draw("lynkacc", p); assert.ok(!/MISSING:/.test(h), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); return h; };
+  for (const p of ["gc_between", "gc_accounts"]) assert.ok(clean(p).includes(EN["acl_group_first"]!));
+  assert.ok(clean("gc_structure").includes(EN["bu_load_sample"]!)); v.act("of:gc:sample");
+  for (const p of ["gc_structure", "gc_between", "gc_accounts"]) assert.ok(clean(p).includes(EN["gc_sample_on"]!), p);
+  const X = v.gc.X; v.input("of:gc:who", "u-amina"); v.act("of:gc:run"); assert.equal(X.runs.length, 0); assert.ok(clean("gc_accounts").includes("Send a corrected trial balance")); assert.ok(v.gc.note!.text.includes(EN["gc_s_east"]!));
+  v.gc.finishSample(); const r = X.runs[0]!; assert.deepEqual([r.findings, r.state], [[], "waiting"]); clean("gc_accounts");
+  for (const c of r.columns) assert.ok(Math.abs(c.translation - c.proof) <= c.tolerance);
+  v.act(`of:gc:okrun:${r.id}`); assert.equal(r.state, "waiting"); v.input("of:gc:who", "u-jean"); v.act(`of:gc:okrun:${r.id}`); assert.equal(r.state, "approved"); assert.ok(clean("gc_accounts").includes(`of:gc:roll:${r.id}`));
+  // typed rows: a company and a rate, each through the table; a wrong currency stays with its reason
+  v.input("of:gc:who", "u-amina"); clean("gc_structure"); v.input("of:gc:grid:gcc:0:code", "WEST"); v.input("of:gc:grid:gcc:0:name", "Western company"); v.input("of:gc:grid:gcc:0:ccy", "ABC"); v.act("of:gc:companies"); assert.equal(X.companies.length, 3); assert.equal(v.gc.note!.text, EN["gl_why_currency"]);
+  v.input("of:gc:grid:gcc:0:ccy", "GBP"); v.act("of:gc:companies"); assert.equal(X.companies.length, 4);
+  clean("gc_structure"); v.input("of:gc:grid:gcr:0:ccy", "GBP"); v.input("of:gc:grid:gcr:0:day", "2026-12-31"); v.input("of:gc:grid:gcr:0:rate", "1.27"); v.input("of:gc:grid:gcr:0:source", "Central bank"); v.act("of:gc:rates"); assert.equal(X.rate("GBP", "closing", "2026-12-31")!.num, 127_000_000, v.gc.note!.text);
+  // the two sides of a document that differ can be disputed
+  v.input("of:gc:f:bk", "loan"); v.input("of:gc:f:br", "LOAN-7"); v.input("of:gc:f:be", "GROUP"); v.input("of:gc:f:bp", "NORTH"); v.input("of:gc:f:bc", "EUR"); v.input("of:gc:f:ba", "500"); v.input("of:gc:f:bo", "500"); v.input("of:gc:f:bl", "500"); v.act("of:gc:report");
+  const it = X.items.at(-1)!; assert.equal(X.stateOf(it), "missing", v.gc.note!.text); v.act(`of:gc:ask:${it.id}`); clean("gc_between"); v.input("of:gc:f:dr", "Not in our books"); v.act(`of:gc:dispute:${it.id}`); assert.equal(X.stateOf(it), "disputed"); clean("gc_between");
+});
+test("The group sample also works where the books' currency has no sample rate: its companies share that currency", () => {
+  keepValue(ACC_KEEP, null); const v = new OfficeView({ t, money: (n) => String(n), icon: () => "", chip: (s) => s, nav: NAV, role: "owner", user: "u-owner", today: "2026-11-20", taxBp: () => 1800, country: () => "CM" } as ConstructorParameters<typeof OfficeView>[0]);
+  v.draw("lynkacc", "gc_structure"); v.act("of:gc:sample"); assert.deepEqual([...new Set(v.gc.X.companies.map((c) => c.ccy))], ["XAF"]); v.gc.finishSample();
+  assert.deepEqual([v.gc.X.runs[0]!.findings, v.gc.X.runs[0]!.columns.map((c) => c.translation)], [[], [0, 0, 0]]);
+});
+test("Bank feeds wait for a signed provider; the sample connects, brings lines in once, and ends", () => {
+  const v = view(), clean = (): string => { const h = v.draw("lynkacc", "acc_feeds"); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; };
+  assert.ok(clean().includes(EN["bf_soon"]!)); v.act("of:bf:ask:1020"); assert.equal(v.bf.X.consents.length, 0, "nothing is asked before a provider is signed");
+  v.act("of:bf:sample"); assert.ok(clean().includes(EN["bf_sample_on"]!)); assert.equal(v.bf.X.stateOf(v.bf.X.consent("1020")), "live");
+  v.input("of:bf:who", "u-amina"); v.act("of:bf:pull:1020"); assert.equal(v.acc.books.bank.length, 3); v.act("of:bf:pull:1020"); assert.equal(v.acc.books.bank.length, 3); assert.ok(clean().includes("0 new"));
+  v.act("of:bf:end:1020"); assert.ok(clean().includes(EN["bf_st_revoked"]!)); v.act("of:bf:pull:1020"); assert.equal(v.bf.note!.text, EN["bf_why_consent"]);
+  v.act("of:bf:ask:1020"); assert.ok(clean().includes(EN["bf_sample_yes"]!)); v.act(`of:bf:yes:${v.bf.X.consent("1020")!.id}`); assert.ok(clean().includes("of:bf:pull:1020"));
+});
+test("E-invoices wait until the country is ready; the sample shows every state and only its network answers", () => {
+  const v = view(), clean = (): string => { const h = v.draw("lynkinv", "inv_einvoice"); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; };
+  assert.ok(clean().includes(EN["of_einvoice_off"]!));
+  v.act("of:ei:sample"); const h = clean(); assert.ok(h.includes(EN["ei_sample_on"]!)); assert.ok(!h.includes(EN["of_einvoice_off"]!));
+  const X = v.ei.X, states = X.subs.map((s) => s.state).sort(); assert.deepEqual(states, ["accepted", "confirmed", "failed", "sent"]);
+  for (const w of ["ei_r_buyer", "ei_not_yet", "ei_send", "ei_send_again", "ei_sample_accept", "ei_sample_confirm"]) assert.ok(h.includes(EN[w]!.replace(/'/g, "&#39;")) || h.includes(EN[w]!), w);
+  const sent = X.subs.find((s) => s.state === "sent")!; v.act(`of:ei:ans:${sent.ref}:accepted`); assert.equal(X.shown(sent.no).compliant, true);
+  const none = X.unsent()[0]!; v.input("of:ei:who", "u-amina"); v.act(`of:ei:send:${none.no}`); assert.equal(v.ei.note!.text, EN["ei_ok_sent"]); v.act(`of:ei:send:${none.no}`); assert.equal(v.ei.note!.text, EN["ei_why_twice"]);
+  v.input("of:ei:tax", ""); clean();
+});
+test("Bills received are drafts until a person confirms; an e-invoice's figures cannot be typed over", () => {
+  const v = view(), clean = (): string => { const h = v.draw("lynkacc", "ap_bills_in").replace(/MISSING:st_\w+/g, ""); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; };   // the five state words live in the shell's own words
+  assert.ok(clean().includes(EN["bi_net_soon"]!)); assert.ok(clean().includes(EN["bi_reader_soon"]!));
+  v.act("of:bn:sample"); const h = clean(); assert.ok(h.includes(EN["bi_sample_on"]!)); assert.ok(h.includes(EN["bi_fetch"]!));
+  const X = v.bn.X, bills = v.acc.books.bills.length; assert.equal(X.waiting().length, 3);
+  const e = X.drafts.find((d) => d.source === "e_invoice" && d.fields.supplier)!, p = X.drafts.find((d) => d.source === "photo")!;
+  v.act(`of:bn:open:${e.id}`); assert.ok(clean().includes(EN["bi_fixed_note"]!)); assert.ok(!clean().includes('data-in="of:bn:f:net"'));
+  v.act("of:bn:confirm"); assert.equal(v.bn.note!.text, EN["bi_ok_confirmed"]); assert.equal(v.acc.books.bills.length, bills + 1);
+  v.act(`of:bn:open:${p.id}`); assert.ok(clean().includes(EN["bi_mark"]!)); v.act("of:bn:confirm"); assert.equal(v.bn.note!.text, EN["bi_why_check"]); assert.equal(v.acc.books.bills.length, bills + 1);
+  v.input("of:bn:f:total", "2750.00"); v.act("of:bn:agree:total"); v.act("of:bn:confirm"); assert.equal(v.bn.note!.text, EN["bi_ok_confirmed"]); assert.equal(v.acc.books.bills.length, bills + 2);
+  const u = X.waiting()[0]!; v.act(`of:bn:open:${u.id}`); v.act("of:bn:confirm"); assert.equal(v.bn.note!.text, EN["bi_why_supplier"]); v.input("of:bn:f:reason", "not_ours"); v.act("of:bn:refuse"); assert.equal(X.waiting().length, 0);
+  assert.equal(v.bn.fileIn("of:bn:photo", new TextEncoder().encode("a,b")), true); assert.equal(v.bn.note!.text, EN["bi_why_type"]); clean();
 });

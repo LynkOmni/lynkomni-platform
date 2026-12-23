@@ -9,7 +9,35 @@
   "/payments",
   "/legal/cookies",
   "/blog",
-  "/feedback"
+  "/feedback",
+  "/names",
+  "/solutions",
+  "/solutions/companies",
+  "/solutions/individuals",
+  "/solutions/merchants",
+  "/solutions/organisations",
+  "/solutions/suppliers",
+  "/how-it-works",
+  "/faq",
+  "/start",
+  "/download",
+  "/about",
+  "/newsroom",
+  "/investors",
+  "/careers",
+  "/contact",
+  "/support",
+  "/safety",
+  "/trust",
+  "/trust/security",
+  "/trust/disclosure",
+  "/enterprise",
+  "/enterprise/integrations",
+  "/partners",
+  "/partners/accountants",
+  "/agents",
+  "/suppliers",
+  "/ads"
  ],
  "built_kinds": [
   "product"
@@ -59,5 +87,107 @@
    "lynkvcard"
   ],
   "rule": "Prices and limits of these products are placeholders until their licensed partner is signed (CLAUDE.md, LynkVCard: tier prices and limits shown anywhere are read from billing and labelled placeholders); their plan section says so in the visitor's language (ws_placeholder_prices)."
+ },
+ "solutions": {
+  "rule": "The Solutions pages (build section 5): one page for each kind of customer, linked from the header and the footer. Each lists the products that fit that customer, A to Z in the reader's language, every one with its mark, Lynk name, plain word and description from the names register, and says that every product is open to every entity (catalog/workspaces.v1.json open_to_all). The products are listed here only; a family not in services/billing.py FAMILIES fails tests/test_site.py.",
+  "pages": [
+   {
+    "id": "merchants",
+    "path": "/solutions/merchants",
+    "entity": "company",
+    "families": [
+     "lynkacc",
+     "lynkbooking",
+     "lynkcctv",
+     "lynkchat",
+     "lynkgrow",
+     "lynkinv",
+     "lynkpos",
+     "lynkqueue",
+     "lynkrewards",
+     "lynkstat",
+     "lynkstock",
+     "lynktrace"
+    ]
+   },
+   {
+    "id": "suppliers",
+    "path": "/solutions/suppliers",
+    "entity": "company",
+    "families": [
+     "lynkacc",
+     "lynkchat",
+     "lynkcrm",
+     "lynkexchange",
+     "lynkfiles",
+     "lynkinv",
+     "lynkmotion_land",
+     "lynkstat",
+     "lynkstock",
+     "lynktrace"
+    ]
+   },
+   {
+    "id": "individuals",
+    "path": "/solutions/individuals",
+    "entity": "person",
+    "families": [
+     "lynkacademy",
+     "lynkacc",
+     "lynkassist",
+     "lynkbooking",
+     "lynkcrm",
+     "lynkessential",
+     "lynkexchange",
+     "lynkfiles",
+     "lynkinv",
+     "lynkjobs",
+     "lynkproject",
+     "lynkvcard"
+    ]
+   },
+   {
+    "id": "companies",
+    "path": "/solutions/companies",
+    "entity": "company",
+    "families": [
+     "lynkacc",
+     "lynkassist",
+     "lynkattend",
+     "lynkchat",
+     "lynkcrm",
+     "lynkdev",
+     "lynkfiles",
+     "lynkgrow",
+     "lynkhr",
+     "lynkinv",
+     "lynkops",
+     "lynkproject",
+     "lynkstat",
+     "lynksuite"
+    ]
+   },
+   {
+    "id": "organisations",
+    "path": "/solutions/organisations",
+    "entity": "organisation",
+    "families": [
+     "lynkacademy",
+     "lynkacc",
+     "lynkattend",
+     "lynkchat",
+     "lynkcrm",
+     "lynkfiles",
+     "lynkhr",
+     "lynkinv",
+     "lynkproperty",
+     "lynkqueue",
+     "lynkschool",
+     "lynkstat",
+     "lynksurvey",
+     "lynkvote"
+    ]
+   }
+  ]
  }
 }

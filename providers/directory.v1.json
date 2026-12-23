@@ -3047,7 +3047,8 @@
    "name": "TrueLayer",
    "slots": [
     "bank_transfer",
-    "qr"
+    "qr",
+    "bank_feeds"
    ],
    "covers": [
     "@EEA",
@@ -3072,7 +3073,8 @@
    "id": "plaid",
    "name": "Plaid",
    "slots": [
-    "bank_transfer"
+    "bank_transfer",
+    "bank_feeds"
    ],
    "covers": [
     "US",
@@ -3099,7 +3101,8 @@
    "id": "tink",
    "name": "Tink (Visa)",
    "slots": [
-    "bank_transfer"
+    "bank_transfer",
+    "bank_feeds"
    ],
    "covers": [
     "@EEA",
@@ -3122,7 +3125,8 @@
    "id": "yapily",
    "name": "Yapily",
    "slots": [
-    "bank_transfer"
+    "bank_transfer",
+    "bank_feeds"
    ],
    "covers": [
     "@EEA",
@@ -3146,7 +3150,8 @@
    "name": "Mono",
    "slots": [
     "bank_transfer",
-    "registration_gateway"
+    "registration_gateway",
+    "bank_feeds"
    ],
    "covers": [
     "NG",
@@ -3173,7 +3178,8 @@
    "name": "Stitch",
    "slots": [
     "bank_transfer",
-    "card_acquirer"
+    "card_acquirer",
+    "bank_feeds"
    ],
    "covers": [
     "ZA"
@@ -3195,7 +3201,8 @@
    "id": "belvo",
    "name": "Belvo",
    "slots": [
-    "bank_transfer"
+    "bank_transfer",
+    "bank_feeds"
    ],
    "covers": [
     "MX",
@@ -6074,7 +6081,8 @@
     "edge_cdn",
     "content_store",
     "logo_storage",
-    "files_scanning"
+    "files_scanning",
+    "document_reading"
    ],
    "covers": [
     "@ALL"
@@ -11063,6 +11071,87 @@
     "the languages supported and a no-storage request"
    ],
    "cost": "free"
+  },
+  {
+   "id": "open_meteo",
+   "name": "Open-Meteo (commercial API)",
+   "slots": [
+    "weather_data"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "api_key_query",
+   "sandbox": "self_serve",
+   "route": "self_serve",
+   "signup": "https://open-meteo.com/en/pricing",
+   "docs": "https://open-meteo.com/en/docs/marine-weather-api",
+   "ask_for": [
+    "commercial API key"
+   ],
+   "except_": [
+    "@SANCTIONED",
+    "RU",
+    "BY"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "stormglass",
+   "name": "Storm Glass",
+   "slots": [
+    "weather_data"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "api_key_header",
+   "sandbox": "self_serve",
+   "route": "self_serve",
+   "signup": "https://stormglass.io/",
+   "docs": "https://docs.stormglass.io/",
+   "ask_for": [
+    "API key"
+   ],
+   "except_": [
+    "@SANCTIONED",
+    "RU",
+    "BY"
+   ],
+   "cost": "paid"
+  },
+  {
+   "id": "altitude_angel",
+   "name": "Altitude Angel",
+   "slots": [
+    "drone_zones"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "api_key_header",
+   "sandbox": "self_serve",
+   "route": "apply",
+   "signup": "https://www.altitudeangel.com/developer-portal",
+   "docs": "https://docs.altitudeangel.com/docs/geojson-map-data-service",
+   "ask_for": [
+    "API key"
+   ],
+   "except_": [
+    "@SANCTIONED",
+    "RU",
+    "BY"
+   ],
+   "cost": "paid"
   }
  ],
  "authorities": {

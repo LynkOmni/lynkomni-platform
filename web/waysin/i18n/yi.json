@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "c4eebd276d095fcbe833b352ce286996dfc0b9e184445b2a95163863e391a8fd",
+ "source_sha256": "8300217bdca0d685c361ef8fd39e2f23bc5a02f0a29b4c723a28b95f924d2d37",
  "texts": {
   "wy_activity_title": "זיכערהייט אַקטיוויטעט",
   "wy_add_contact": "צולייגן אַ מענטש",
@@ -255,6 +255,7 @@
   "wy_su_act_advanced_protection_change": "בײַטן די פֿאָרגעשריטענע באַשיצונג",
   "wy_su_act_anti_phishing_word_change": "בײַטן אײַער אַנטי־פֿישינג וואָרט",
   "wy_su_act_assist_sensitive_action": "לאָזן LynkAssist דאָס טאָן",
+  "wy_su_act_card_details": "זען אײַערע קאַרטל־פּרטים",
   "wy_su_act_close_account": "פֿאַרמאַכן אײַער קאָנטע",
   "wy_su_act_contact_change": "בײַטן אײַער בליצפּאָסט אָדער טעלעפֿאָן־נומער",
   "wy_su_act_country_lock_change": "בײַטן אײַער לענדער־שלאָס",

@@ -107,3 +107,56 @@ button, input, select { font: inherit; color: inherit; }
 /* MASTER UPDATE section 2: the notification grid wraps its channel switches; the "always on" note sits under its area */
 .rows .k .sub { display: block; font-weight: 400; font-size: var(--text-14); color: var(--text-secondary); }
 .wrapline { display: flex; flex-wrap: wrap; gap: 0 16px; justify-content: flex-end; min-inline-size: 0; }
+
+/* the leave question (ts/src/history.ts LeaveGuard) sits in the display, outside the shell: its buttons take the shell's look */
+.hi-row button { padding: 0 18px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font-weight: 600; cursor: pointer; }
+.hi-row button.primary { border-color: transparent; background: var(--brand-primary); color: var(--on-brand); }
+.hi-row button.link { border-color: transparent; background: transparent; color: var(--brand-ink); }
+
+/* Chats (CHAT UPDATE 74; section 7 row 74.9): a person's one inbox and the choices over a business. Tokens only. */
+.pc h2, .pc h3 { margin: 0 0 8px; }
+.pc .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.pc .list > li { border-block-end: 1px solid var(--border-subtle); }
+.pc .list > li:last-child { border-block-end: 0; }
+.pc .rowbtn { inline-size: 100%; min-block-size: 56px; display: flex; align-items: center; gap: 10px; padding: 8px 2px; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; border-radius: var(--radius-small); }
+.pc .rowbtn:hover { background: var(--bg-subtle); }
+.pc .rowbtn > .avatar { flex: none; display: inline-flex; inline-size: 40px; block-size: 40px; align-items: center; justify-content: center; }
+.pc .rowbtn > .main { flex: 1; min-inline-size: 0; display: flex; flex-direction: column; }
+.pc .rowbtn .nm { font-weight: 600; overflow-wrap: anywhere; }
+.pc .rowbtn .sub { color: var(--text-secondary); font-size: var(--text-12); overflow-wrap: anywhere; }
+.pc .rowbtn > .sub { flex: none; max-inline-size: 40%; text-align: end; }
+.pc .pill { flex: none; padding: 1px 8px; border-radius: var(--radius-pill); font-size: var(--text-12); font-weight: 700; border: 1px solid var(--border-subtle); }
+.pc-note { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 0; color: var(--text-secondary); font-size: var(--text-12); }
+.pc-note > span:last-child { flex: 1; min-inline-size: 0; }
+.pc-blocked { margin-block-start: 14px; }
+.pc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pc-gone { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.pc-gone > span { overflow-wrap: anywhere; min-inline-size: 0; }
+.pc-back { display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; padding: 0 4px; border: 0; background: none; color: var(--brand-ink); font: inherit; font-weight: 600; cursor: pointer; }
+.pc-back .pc-bk { display: inline-flex; inline-size: 18px; block-size: 18px; transform: scaleX(-1); }
+.pc-back .pc-bk svg { inline-size: 100%; block-size: 100%; }
+[dir="rtl"] .pc-back .pc-bk { transform: none; }
+.pc .ch-msg { max-inline-size: 94%; }
+.pc-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin-block: 4px 10px; }
+.pc-who { display: flex; flex-direction: column; min-inline-size: 0; }
+.pc-name { font-weight: 700; font-size: var(--text-16); overflow-wrap: anywhere; }
+.pc-user { color: var(--text-secondary); font-size: var(--text-12); overflow-wrap: anywhere; }
+[dir="rtl"] .pc-user { text-align: end; }
+.pc-verified { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: var(--radius-pill); background: var(--brand-subtle); color: var(--brand-ink); font-size: var(--text-12); font-weight: 600; }
+.pc-thread > .notice { margin-block-end: 10px; }
+.pc-card { display: inline-flex; align-items: center; gap: 6px; }
+.pc-controls { display: grid; gap: 10px; justify-items: start; }
+.pc-controls > .notice, .pc-controls > .ch-mute, .pc-controls > #pc-why { justify-self: stretch; }
+.pc-switch { display: inline-flex; align-items: center; gap: 10px; min-block-size: 48px; padding: 4px 2px; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.pc-switch:disabled { opacity: 0.6; cursor: default; }
+.pc-sw { flex: none; position: relative; inline-size: 40px; block-size: 24px; border-radius: var(--radius-pill); background: var(--border-strong); transition: background 0.15s; }
+.pc-sw::after { content: ""; position: absolute; inset-block-start: 3px; inset-inline-start: 3px; inline-size: 18px; block-size: 18px; border-radius: 50%; background: var(--bg-surface); transition: inset-inline-start 0.15s; }
+.pc-switch[aria-checked="true"] .pc-sw { background: var(--brand-ink); }
+.pc-switch[aria-checked="true"] .pc-sw::after { inset-inline-start: 19px; }
+.pc-sub { margin: -4px 0 0; color: var(--text-secondary); font-size: var(--text-12); }
+.pc-picks { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 8px; }
+@media (prefers-reduced-motion: reduce) { .pc-sw, .pc-sw::after { transition: none; } }
+[data-mode="lite"] .pc-sw, [data-mode="lite"] .pc-sw::after { transition: none; }
+.pc .ch-meta { color: var(--text-primary); }
+.pc .ch-meta .chip { background: var(--bg-surface); color: var(--text-primary); }
+.card.pc { margin-block-end: 12px; }

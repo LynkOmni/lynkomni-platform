@@ -3334,6 +3334,158 @@
     "Set status to contract_signed, then the country switches on by itself"
    ],
    "who_pays": "lynkomni_own"
+  },
+  {
+   "id": "bank_feeds",
+   "name": "Bank feeds (account information)",
+   "kind": "bank_integration",
+   "used_by": [
+    "bank_feeds"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.bank_feed_partners:BankFeed",
+   "sandbox": "services.bank_feed_partners:SandboxBankFeed",
+   "needed_from_provider": [
+    "an authorised account information service per country (open banking or the bank's own data access)",
+    "a consent page hosted by the bank or the provider, with the consent's end day",
+    "statement lines with the provider's own line id, date, amount, reference and description",
+    "signed notices when a consent is granted, refused, renewed or withdrawn at the bank",
+    "the fee per connected account, shown to the business first or inside its plan"
+   ],
+   "placeholders": [
+    {
+     "file": "services/bank_feed_partners.py",
+     "token": "SandboxBankFeed"
+    },
+    {
+     "file": "ts/src/bankfeedlive.ts",
+     "token": "SandboxBankFeed"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "Enterprise step 11 (ERP-11C, BNK-002): statement files (CSV, XLSX, OFX, QIF, MT940, CAMT.053) work everywhere meanwhile. LynkOmni never sees a bank password and keeps only the provider's consent reference.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "weather_data",
+   "name": "Weather forecasts for voyages and flights",
+   "kind": "weather_data",
+   "used_by": [
+    "weather_data"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.movement_partners:WeatherData",
+   "sandbox": "services.movement_partners:SandboxWeather",
+   "needed_from_provider": [
+    "commercial weather data agreement",
+    "hourly wind and wave forecasts by place",
+    "attribution rules",
+    "price inside the plan or shown first"
+   ],
+   "placeholders": [
+    {
+     "file": "services/movement_partners.py",
+     "token": "SandboxWeather"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LOCATION UPDATE (blueprint 91, section 7B): LynkMotion Sea and Air. Read against the owner's own limits; an old or missing forecast is unknown and nothing is ever called safe.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "drone_zones",
+   "name": "Official drone zones",
+   "kind": "drone_zones",
+   "used_by": [
+    "drone_zones"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.movement_partners:DroneZones",
+   "sandbox": "services.movement_partners:SandboxDroneZones",
+   "needed_from_provider": [
+    "official or authority-sourced geo-zone data agreement",
+    "zone shapes with heights and times",
+    "refresh terms and attribution rules"
+   ],
+   "placeholders": [
+    {
+     "file": "services/movement_partners.py",
+     "token": "SandboxDroneZones"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LOCATION UPDATE (blueprint 91, section 7B): LynkMotion Air, advisory only. The answer is in a zone, none known or unknown, never allowed.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "document_reading",
+   "name": "Document reading (bills, receipts and paper forms)",
+   "kind": "document_reading",
+   "used_by": [
+    "document_reading"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.document_reading_partners:DocReader",
+   "sandbox": "services.document_reading_partners:SandboxDocReader",
+   "needed_from_provider": [
+    "reading of supplier bills from a photo or PDF into fields (supplier, number, date, currency, amounts) with a confidence for each field",
+    "reading that keeps no copy of the file and trains on nothing",
+    "processing in the business's data region",
+    "the fee per page, shown to the business first or inside its plan"
+   ],
+   "placeholders": [
+    {
+     "file": "services/document_reading_partners.py",
+     "token": "SandboxDocReader"
+    },
+    {
+     "file": "ts/src/billsinlive.ts",
+     "token": "SandboxDocReader"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "Enterprise step 11 (ERP-02B, AP-002): what the reader reads is only a suggestion; a person checks and confirms every bill, and nothing reaches the books before that. Typing a bill by hand and importing a file work everywhere meanwhile.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
   }
  ],
  "later": [
@@ -4010,6 +4162,31 @@
    "placeholders": [],
    "done_when": "Beside the language choice, a person can suggest a better wording for any screen text (opt-in, never required, no personal data kept with it); suggestions are grouped by text and language, and only a LynkOmni staff member approves one, which then goes through tools/translation/claude_packs.py and the full translation testing (catalog/translation-quality.v1.json) and its checks like every other translation.",
    "blocks_note": "wording fixes from the people who use each language"
+  },
+  {
+   "id": "company_profile_facts",
+   "name": "Company profile facts kept current (language count, founding year, founder, leadership)",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "The language count grows with every language wave, and the founding year, founder and leadership can only be shown once CruxOmni Group is registered (blueprint 81). The website reads the count from the build, but the project doc claude/lynkomni-company-profile.md and the assembled profile are updated by hand with each wave, and /about/leadership waits for registration.",
+   "placeholders": [],
+   "done_when": "Checked at every language wave and every section lock until the whole LynkOmni build is finished (section 14): the profile doc and the assembled profile state the count from tools/blueprint_numbers.py, and once CruxOmni Group is registered the founding year, founder and the leadership page are added (owner, 22 December 2026).",
+   "blocks_note": "/about/leadership"
+  },
+  {
+   "id": "position_store_keys",
+   "name": "The position store's master key in a key service",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "There is no cloud account yet (owner action, Google Cloud account); until then the key comes from the environment or is new for each run.",
+   "placeholders": [
+    {
+     "file": "services/location.py",
+     "token": "PLACEHOLDER"
+    }
+   ],
+   "done_when": "The master key is made, held and turned over inside the cloud's key service, never leaves it, every use is logged, and tests prove that an old day still opens after a turn-over and that no day opens with a wrong key.",
+   "blocks_note": "storing real people's and vehicles' positions"
   }
  ],
  "user_actions": [

@@ -1383,72 +1383,620 @@
    "name": "LynkMotion",
    "kind": "product",
    "home_section": "7B",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Geotab (ranked first in ABI Research's commercial telematics ranking of February 2025 for the fourth time in a row, with 4.6 million connected vehicles; first for growth in Frost & Sullivan's 2026 Frost Radar for North America), with Samsara compared",
+   "sources": [
+    "https://www.geotab.com/press-release/-top-abi-ranking/",
+    "https://www.abiresearch.com/blogs/2023/04/06/top-fleet-telematics-companies/?hsLang=en",
+    "https://www.geotab.com/press-release/frost-sullivan-geotab-visionary-leader/",
+    "https://www.geotab.com/blog/best-telematics-companies/"
+   ],
+   "gaps": [
+    {
+     "id": "safe_sharing",
+     "leader": "Tracking of the fleet's vehicles and drivers",
+     "lynkomni": "A person shares a trip only by their own consent, for a set time, always shown to them, with a check-in deadline the cloud watches",
+     "built": true,
+     "where": "identity/arrive_safe.py"
+    },
+    {
+     "id": "any_tracker",
+     "leader": "Connects through its own device, the vehicle maker's data or approved outside hardware; data from more than 9,000 makes and models made alike",
+     "lynkomni": "Not yet in full: driver kinds for trackers exist; any phone as the tracker, outside trackers and the maker's own data through one adapter",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "live_map_trips",
+     "leader": "GPS tracking, trips and driver activity on one map",
+     "lynkomni": "Not yet: live map, trips, stops, idling and playback for every kind of unit",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "offline_first",
+     "leader": "A connected platform",
+     "lynkomni": "Not yet: the unit keeps recording without a network and its late positions join the same trip",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "maintenance",
+     "leader": "Engine faults, vehicle health and maintenance",
+     "lynkomni": "Not yet: service due by distance, hours and date, faults and documents with reminders",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "fuel_and_costs",
+     "leader": "Fuel reports",
+     "lynkomni": "Not yet: fuel, tolls and costs for each unit, posted to LynkAcc once",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "safety_coaching",
+     "leader": "Driver safety and AI-based video coaching",
+     "lynkomni": "Not yet: coaching scores the driver sees first, never an accusation; dashcam video joins with LynkCCTV",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "dashcam_video",
+     "leader": "Video telematics",
+     "lynkomni": "Not yet: dashcams through LynkCCTV",
+     "built": false,
+     "build_in": "9"
+    },
+    {
+     "id": "routing_restrictions",
+     "leader": "Routing that avoids restrictions for the vehicle",
+     "lynkomni": "Not yet: many stops, time windows, size and weight, driver hours, tolls and zones",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "ask_the_fleet",
+     "leader": "A generative AI assistant answers questions about the fleet",
+     "lynkomni": "Not yet: LynkAssist answers from the fleet's own records with links, never decides about a person",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "driving_hours",
+     "leader": "Compliance reports",
+     "lynkomni": "Not yet: driving hours and rest for each country's pack, certified logbooks only through a certified partner",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "open_platform",
+     "leader": "Open APIs, a marketplace and 430 or more integrations",
+     "lynkomni": "The open API and apps for LynkMotion",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "native_background",
+     "leader": "Mobile apps",
+     "lynkomni": "Not yet: background tracking and crash detection in the native apps",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-22"
   },
   {
    "id": "lynkmotion_sea",
    "name": "LynkMotion",
    "kind": "product",
    "home_section": "7B",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "MarineTraffic (part of Kpler, which runs the world's largest combined land and satellite AIS network by its own figures; used by over 10,000 organisations)",
+   "sources": [
+    "https://www.kpler.com/es/solution/ship-tracking",
+    "https://kpler.com/solution/ship-tracking",
+    "https://www.kpler.com/zh/product/maritime/ship-tracking",
+    "https://www.kpler.com/ko/product/maritime/ship-tracking",
+    "https://www.kpler.com/ja-jp/product/maritime/ship-tracking"
+   ],
+   "gaps": [
+    {
+     "id": "fleet_voyages",
+     "leader": "The whole fleet's voyages in one dashboard",
+     "lynkomni": "Not yet: voyages, port calls, crew and logbook for one boat up to a shipping line",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "passage_plan",
+     "leader": "Passage plans uploaded and followed against live positions",
+     "lynkomni": "Not yet: planned route with an off-route alarm",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "voyage_report",
+     "leader": "Detailed reports after the voyage",
+     "lynkomni": "Not yet: voyage and noon reports drafted from the record",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "small_boats",
+     "leader": "AIS-equipped vessels",
+     "lynkomni": "Not yet: a phone is the tracker for a canoe or a fishing boat, working offline",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "anchor_mob",
+     "leader": "Ship tracking and notifications",
+     "lynkomni": "Not yet: anchor and mooring watch and man overboard, working on board with no network",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "ais_network",
+     "leader": "More than 13,000 AIS receivers and satellite AIS",
+     "lynkomni": "Other vessels only through a licensed AIS partner (ledger transport_data); own receivers through LynkDriver",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "weather",
+     "leader": "Current and forecast wind, waves and storms",
+     "lynkomni": "Not yet: through a weather partner, with a return-to-port warning for small boats",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "risk",
+     "leader": "Sanctions screening, AIS gaps and dark transfers",
+     "lynkomni": "Not yet: own vessels that stop reporting are flagged; screening only through a licensed partner",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "areas_of_interest",
+     "leader": "Areas of interest, piracy zones included",
+     "lynkomni": "Not yet: zones of any shape at sea with enter, leave and stay alarms",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "port_boards",
+     "leader": "Port effectiveness and arrivals",
+     "lynkomni": "Not yet: port and ferry boards",
+     "built": false,
+     "build_in": "13"
+    },
+    {
+     "id": "data_api",
+     "leader": "Data services and API",
+     "lynkomni": "LynkMotion Sea's API",
+     "built": false,
+     "build_in": "11"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-22"
   },
   {
    "id": "lynkmotion_air",
    "name": "LynkMotion",
    "kind": "product",
    "home_section": "7B",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "FlightAware Global (its own description: the leading flight tracking platform for aircraft and helicopter owners; its predictions are built into Collins' flight operations platform)",
+   "sources": [
+    "https://flightaware.com/global/",
+    "https://blog.flightaware.com/flightawares-role-in-airspace-modernization",
+    "https://flightaware.com/commercial/firehose"
+   ],
+   "gaps": [
+    {
+     "id": "fleet_flights",
+     "leader": "Fleet management, schedule view and unlimited flight alerts",
+     "lynkomni": "Not yet: every flight, aircraft and drone of the organisation with its alerts",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "overdue",
+     "leader": "Flight alerts",
+     "lynkomni": "Not yet: a flight plan's deadline watched by the cloud, so an overdue flight is raised even when the aircraft is silent",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "history_reports",
+     "leader": "Extended history and automatic history reports",
+     "lynkomni": "Not yet: flight logs, engine and airframe hours and pilot logbooks",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "maintenance_duty",
+     "leader": "Fleet management",
+     "lynkomni": "Not yet: inspections due by hours and dates, and duty times (advisory)",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "drones",
+     "leader": "Aircraft and helicopters",
+     "lynkomni": "Not yet: drones in the same place, with advisory no-fly zones from an official data partner",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "space_adsb",
+     "leader": "Satellite ADS-B with a position every minute, on the top plan",
+     "lynkomni": "Only through a licensed data partner (ledger transport_data)",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "datalink",
+     "leader": "Datalink providers joined to the tracking",
+     "lynkomni": "Not yet: satellite trackers and own ADS-B receivers through LynkDriver and partners",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "predictions",
+     "leader": "Predicted arrival, taxi time and runway from years of data",
+     "lynkomni": "Not yet: an arrival time with its reasons, labelled an estimate; marked as waiting for real data",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "privacy",
+     "leader": "Blocked aircraft shared leg by leg with chosen people",
+     "lynkomni": "Not yet: an owner's aircraft is never public; one leg is shared for a set time",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "weather_maps",
+     "leader": "Premium weather and maps",
+     "lynkomni": "Not yet: through weather and chart partners, advisory only",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "streaming_api",
+     "leader": "A streaming data feed and an API",
+     "lynkomni": "LynkMotion Air's API and webhooks",
+     "built": false,
+     "build_in": "11"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-22"
   },
   {
    "id": "lynktrace",
    "name": "LynkTrace",
    "kind": "product",
    "home_section": "7B",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "project44 Movement (a Leader in the Gartner Magic Quadrant for Real-Time Transportation Visibility Platforms for the fifth year in 2025, first in all five use cases of its Critical Capabilities), with FourKites and Shippeo compared",
+   "sources": [
+    "https://www.project44.com/?p=63077",
+    "https://project44.com/?p=62363",
+    "https://www.ajot.com/news/project44-achieves-first-positive-operating-free-cash-flow-quarter-with-48-new-arr-growth-in-q4",
+    "https://www.getapp.co.uk/software/2102832/project44-freight-apis",
+    "https://logisticsviewpoints.com/2026/10/06/project44-real-time-logistics-data-execution/"
+   ],
+   "gaps": [
+    {
+     "id": "promise_exceptions",
+     "leader": "Exceptions found and handled",
+     "lynkomni": "One tracking engine for every service with promises, at risk, stuck, exceptions and clashes for a person to settle",
+     "built": true,
+     "where": "services/tracking.py, ts/src/tracking.ts"
+    },
+    {
+     "id": "receiver_privacy",
+     "leader": "Post-purchase tracking for consumers",
+     "lynkomni": "The receiver sees steps and a share of the trip, never a position or who the rider is",
+     "built": true,
+     "where": "services/tracking.py, ts/src/trackview.ts"
+    },
+    {
+     "id": "offline_scans",
+     "leader": "Data from carrier systems and telematics",
+     "lynkomni": "A scan at a hand-over works offline and joins once",
+     "built": true,
+     "where": "services/tracking.py, services/hardware_intake.py"
+    },
+    {
+     "id": "multimodal",
+     "leader": "Shipments and stock seen by sea, air, rail and road",
+     "lynkomni": "Not yet: one shipment over several legs and carriers, with each hand-over sealed",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "predicted_arrival",
+     "leader": "Predicted arrival across every leg, with the reasons for each change",
+     "lynkomni": "Not yet: predicted arrival with its reasons and an honest range",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "carrier_network",
+     "leader": "A large carrier data network",
+     "lynkomni": "Not yet: carriers joined through the Partner Hub, their steps reported into LynkOmni's own code",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "cold_goods",
+     "leader": "Temperature monitoring with its own exceptions",
+     "lynkomni": "Not yet: temperature limits, alerts before goods spoil and a record for inspectors",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "returns",
+     "leader": "Returns seen from end to end",
+     "lynkomni": "Not yet: things that come back, on the same tracker",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "last_mile",
+     "leader": "Last-mile exceptions, insights and delivery dates before buying",
+     "lynkomni": "Not yet: time windows, reschedule, proof of delivery and the buyer's hand-over code",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "shared_dashboards",
+     "leader": "Outside people invited to dashboards and alerts",
+     "lynkomni": "Not yet: one shipment or lane shared for a set time",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "data_agents",
+     "leader": "AI agents that find missing data and correct shipment numbers",
+     "lynkomni": "Not yet: LynkAssist drafts the correction and a person confirms",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "carrier_rating",
+     "leader": "Rating, tendering and booking of carriers",
+     "lynkomni": "Not yet: carrier comparison on real results and prices, then a booking a person confirms",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "yard",
+     "leader": "Yard and dock appointments",
+     "lynkomni": "Not yet: dock times with LynkBooking",
+     "built": false,
+     "build_in": "8"
+    },
+    {
+     "id": "api_first",
+     "leader": "An API-first design",
+     "lynkomni": "LynkTrace's API",
+     "built": false,
+     "build_in": "11"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-22"
   },
   {
    "id": "lynkguard",
    "name": "LynkGuard",
    "kind": "product",
    "home_section": "7B",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "LoJack (with Tracker in the UK, CalAmp's stolen vehicle recovery: over $1.5 billion of vehicles recovered by August 2021; Tracker states a 95% recovery rate in the UK)",
+   "sources": [
+    "https://www.tracker.co.uk/why-tracker/about-us",
+    "https://www.tracker.co.uk/news-and-resources/calamp-parent-company-tracker-uk-reaches-global-milestone-over-15-billion-worth-stolen-vehicle-recoveries-date",
+    "https://lojack.com/products/stolen-vehicle-recovery-cars-trucks-suvs/",
+    "https://www.autoremarketing.com/?p=4102"
+   ],
+   "gaps": [
+    {
+     "id": "theft_mode",
+     "leader": "Recovery started once the vehicle is reported stolen",
+     "lynkomni": "Not yet: theft mode in one tap, faster reports and a recovery link that ends, for the police or a recovery partner",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "moved_without_you",
+     "leader": "Vehicle location on the phone",
+     "lynkomni": "Not yet: the owner is asked at once when the unit moves without them, is towed or moves after hours",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "hidden_backup",
+     "leader": "Battery-powered hidden units",
+     "lynkomni": "Not yet: a second hidden tracker beside the first, with its battery watched",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "jamming",
+     "leader": "Resists jamming; radio finds vehicles in garages and containers",
+     "lynkomni": "Not yet: jamming and false positions are flagged; radio search only through a recovery partner",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "finder_network",
+     "leader": "A recovery network shared with the police",
+     "lynkomni": "Not yet: tags found by other LynkOmni phones, anonymous and only by choice",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "police_partnership",
+     "leader": "A formal agreement with every UK police force and trained agents",
+     "lynkomni": "An evidence pack the owner sends; agreements only through signed recovery and monitoring partners (ledger monitoring)",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "certification",
+     "leader": "Insurer-approved product classes",
+     "lynkomni": "Certified trackers come from their makers through LynkDriver; an insurer pack from the record",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "safe_stop",
+     "leader": "Theft protection products",
+     "lynkomni": "Not yet: a safe stop only with certified hardware, only standing still, only by the owner with a second person, a PIN and a reason",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "rentals_keys",
+     "leader": "Dealer and fleet products",
+     "lynkomni": "Not yet: rentals, driver sharing, curfews and driver identity",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "health",
+     "leader": "Vehicle health and service reminders",
+     "lynkomni": "Through LynkMotion on the same core, never entered twice",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "anything_owned",
+     "leader": "Cars, motorcycles, leisure vehicles, vans and farm machines",
+     "lynkomni": "Not yet: also tools, containers, cargo, boats and animals",
+     "built": false,
+     "build_in": "7B"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-22"
   },
   {
    "id": "lynksentry",
    "name": "LynkSentry",
    "kind": "product",
    "home_section": "7B",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Everbridge 360 (scored highest for current offering, strategy and market presence in The Forrester Wave: Critical Event Management Platforms, Q4 2023), with its Control Center compared for alarm desks",
+   "sources": [
+    "https://www.everbridge.com/about/why-everbridge/",
+    "https://www.everbridge.com/?p=100284",
+    "https://www.everbridge.com/resource/everbridge-360/",
+    "https://www.everbridge.com/?p=105948",
+    "https://businesswire.com/news/home/20231207865482/en"
+   ],
+   "gaps": [
+    {
+     "id": "until_acknowledged",
+     "leader": "Notifications repeat until acknowledged",
+     "lynkomni": "Critical alerts repeat until read, and a call is only the last step",
+     "built": true,
+     "where": "services/messages.py, catalog/messages.v1.json"
+    },
+    {
+     "id": "overdue_checkin",
+     "leader": "Check-in, SOS and emergency call buttons",
+     "lynkomni": "A trip plan the cloud watches tells trusted contacts when nobody checks in, even with a dead phone",
+     "built": true,
+     "where": "identity/arrive_safe.py"
+    },
+    {
+     "id": "one_incident",
+     "leader": "Critical events set up and run from alert to close",
+     "lynkomni": "Not yet: several alarms about one thing become one incident with one owner and a full record",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "alarm_desk",
+     "leader": "A common operating picture joining cameras, access and alarms",
+     "lynkomni": "Not yet: alarm desk and control room for land, sea and air; cameras and gates join in section 9",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "escalation",
+     "leader": "On-call rotas and paging",
+     "lynkomni": "Not yet: who is on duty, then who is next, with the time each took",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "sos_everywhere",
+     "leader": "SOS and safe corridors from the phone",
+     "lynkomni": "Not yet: SOS from a phone, tracker, basic phone or button, online or not, with a silent duress way",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "crash",
+     "leader": "A personal safety device",
+     "lynkomni": "Are you OK? after a crash, then an SOS when nobody answers",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "mass_messages",
+     "leader": "25 or more ways to reach people",
+     "lynkomni": "Not yet: everyone in a zone asked if they are safe, answers counted live, on LynkOmni's own channels",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "risk_feeds",
+     "leader": "Risk intelligence feeds",
+     "lynkomni": "Not yet: weather, flood and road feeds only through partners",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "playbooks",
+     "leader": "Automated workflows",
+     "lynkomni": "Not yet: a checked list of steps for each kind of incident, each step with its person and time",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "after_review",
+     "leader": "Reports to improve afterwards",
+     "lynkomni": "Not yet: an after-action report from the record, drafted by LynkAssist and approved by a person",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "connectors",
+     "leader": "A library of over 250 connectors",
+     "lynkomni": "LynkSentry's API and webhooks",
+     "built": false,
+     "build_in": "11"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-22"
   },
   {
    "id": "lynkcctv",
@@ -1519,16 +2067,16 @@
     {
      "id": "demand_scheduling",
      "leader": "Demand-driven, AI-built schedules from forecasts",
-     "lynkomni": "Not yet: shifts are planned by a person",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Suggested rosters from the people needed each hour (or expected visits), fairest first, every rule kept, labelled a suggestion with the hours nobody can cover; a manager plans it",
+     "built": true,
+     "where": "ts/src/paylive.ts suggestRoster, demandFromVisits, planSuggested; ts/src/payview.ts suggestHtml (catalog/payroll.v1.json rosters.demand)"
     },
     {
      "id": "country_time_rules",
      "leader": "Country rule packs for working time, breaks and overtime",
-     "lynkomni": "Not yet: overtime rules come from the organisation's own policy; country packs mark them unconfirmed",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Daily and weekly limits and breaks: the organisation's own and each country pack's once confirmed, the stricter applied and its source shown",
+     "built": true,
+     "where": "ts/src/paylive.ts timeRules, setTimeRules, shiftProblem; country packs people.work_time (tools/country_people.py); ts/src/payview.ts timeRulesHtml"
     },
     {
      "id": "mobile_geofence",
@@ -1540,9 +2088,9 @@
     {
      "id": "shift_swaps",
      "leader": "Open shifts and swaps between employees",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Open shifts claimed by staff and approved by their manager; swaps of one's own shift accepted by the colleague and approved by a manager of both, every rule checked for the person taking it",
+     "built": true,
+     "where": "ts/src/paylive.ts postOpenShift, claimOpenShift, decideClaim, askSwap, answerSwap, approveSwap; ts/src/payview.ts openShiftsHtml, swapsHtml"
     },
     {
      "id": "visitor_preregistration",
@@ -1561,7 +2109,7 @@
    ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "compared",
+   "status": "building",
    "compared": "2026-12-18",
    "tasks_in": "6"
   },
@@ -1630,9 +2178,9 @@
     {
      "id": "journey_analytics",
      "leader": "Journey business intelligence across branches",
-     "lynkomni": "Reports per place; journey analytics across branches not yet",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Journeys across sections and places: paths of 5 or more with the usual whole visit and the slowest step, where people left, each place side by side, groups under 5 hidden",
+     "built": true,
+     "where": "core/queue_tickets.py journeys and ts/src/queue.ts (shared vectors); ts/src/queuedesk.ts journeyRows, quJourneysHtml; every ticket keeps its steps"
     },
     {
      "id": "digital_signage",
@@ -1644,14 +2192,14 @@
     {
      "id": "ai_assistant",
      "leader": "AI chat and voice assistant for the queue",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Ask about my ticket on the phone page in the person's own words or ready questions, and in words on the basic phone's text and voice menu; answers only from the ticket, Running late and Leave only after Confirm, nothing kept",
+     "built": true,
+     "where": "core/queue_tickets.py ask_intent, ask_answer; ts/src/queue.ts askIntent, askAnswer; ts/src/queuedesk.ts quAskBox; core/channels.py and ts/src/channels.ts queue_step ask"
     }
    ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "compared",
+   "status": "building",
    "compared": "2026-12-18",
    "tasks_in": "6"
   },
@@ -1810,12 +2358,118 @@
    "name": "LynkVote",
    "kind": "product",
    "home_section": "7",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Scytl Invote (its maker states 300,000 online elections run and customers in more than 30 countries), with Simply Voting compared for associations, unions and universities",
+   "sources": [
+    "https://scytl.com/online-voting/invote/gov/",
+    "https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RW1bshK",
+    "https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RW1bshI",
+    "https://www.capterra.com/p/159426/Simply-Voting/",
+    "https://www.idea.int/sites/default/files/2025-11/online-voting-current-and-future-practices.pdf"
+   ],
+   "gaps": [
+    {
+     "id": "locked_on_device",
+     "leader": "Each ballot encrypted before it is sent",
+     "lynkomni": "The choice is locked on the voter's own device and the server never sees it; no single trustee or LynkOmni opens anything",
+     "built": true,
+     "where": "core/vote_crypto.py, ts/src/votecrypto.ts, services/vote.py cast"
+    },
+    {
+     "id": "anyone_checks",
+     "leader": "Every step can be audited by a third party",
+     "lynkomni": "Every opening and shuffle carries a proof anyone can check, and the public list of tracking codes is a chain compared with each witness's copy",
+     "built": true,
+     "where": "core/vote_crypto.py, services/vote.py public_list, publish_mirrors, check_mirrors"
+    },
+    {
+     "id": "counting_methods",
+     "leader": "Several ballot types and weighted voting; ranked choice in the second product",
+     "lynkomni": "23 counting methods with whole numbers and exact fractions, weighted votes included, and ties settled by a published draw",
+     "built": true,
+     "where": "catalog/vote.v1.json methods, core/vote_count.py"
+    },
+    {
+     "id": "roll_and_reminders",
+     "leader": "Voter management, notices and turnout",
+     "lynkomni": "The roll is imported and locked, codes are kept only as fingerprints, and people who have not voted are reminded",
+     "built": true,
+     "where": "services/vote.py import_roll, lock_roll, remind"
+    },
+    {
+     "id": "governance_home",
+     "leader": "Not named in the pages read",
+     "lynkomni": "By-laws, committees, a register of decisions with who must act, and signed minutes",
+     "built": true,
+     "where": "services/vote.py set_up_governance, record_decision, sign_minutes"
+    },
+    {
+     "id": "voter_checks_choice",
+     "leader": "The voter checks with a receipt and an election app that the right choice was recorded and counted",
+     "lynkomni": "Not yet: the second-device checking app and Check my vote on the voter's page",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "voter_page",
+     "leader": "Voting from any place and device, in several languages",
+     "lynkomni": "Not yet: vote.lynkomni.com with the ballot, receipt, blank-ballot warnings and lost-code recovery in every interface language",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "accessible_voting",
+     "leader": "Works with assistive technology for voters with disabilities",
+     "lynkomni": "Not yet: the voter's page checked by screen reader, keys only, large type and long languages; audio ballots by phone follow in section 9",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "phone_and_text",
+     "leader": "Voting by phone in the second product",
+     "lynkomni": "Not yet: voting by phone menu, text and a phone call with an audio ballot",
+     "built": false,
+     "build_in": "9"
+    },
+    {
+     "id": "paper_and_online",
+     "leader": "Joins with paper voting for a mixed election",
+     "lynkomni": "Not yet: paper ballots scanned and counted with the online ones, each voter counted once",
+     "built": false,
+     "build_in": "13"
+    },
+    {
+     "id": "own_sign_in",
+     "leader": "Connects to the organisation's own sign-in",
+     "lynkomni": "Not yet: voters sign in through their organisation's directory (ledger staff_directory) before the ballot is given",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "published_source",
+     "leader": "The election's source code can be published",
+     "lynkomni": "Not yet: the checking tools published with the API, so others can check a result with their own copy",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "organiser_screens",
+     "leader": "The organiser runs elections of any size alone once trained",
+     "lynkomni": "Not yet: the organiser's side in full in the Business app",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "proven_in_public_elections",
+     "leader": "Years of government elections",
+     "lynkomni": "Not yet: Certification, an outside cryptographers' review and a public attack test come first; this edge waits for real elections and is never claimed before",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-22"
   },
   {
    "id": "lynkhr",
@@ -1874,44 +2528,44 @@
     {
      "id": "skills_mobility",
      "leader": "Skills Cloud recommendations for internal mobility, gigs and mentors",
-     "lynkomni": "Skills and courses are recorded; recommendations and internal jobs are not built yet",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Internal moves and gigs suggested from confirmed skill levels against what each position needs (at least half covered), people opt in, gigs picked by the poster, mentors who offered; suggestions only, a manager or HR decides",
+     "built": true,
+     "where": "ts/src/talentlive.ts moves, postGig, interest, pickGig, mentorsFor; ts/src/talentview.ts hr_talent"
     },
     {
      "id": "succession",
      "leader": "Succession and talent pools",
-     "lynkomni": "Not yet (a tier feature in billing)",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Key positions with ranked successors (ready now, in one year, in two years), the holder never their own successor, at risk shown when nobody is ready now; HR and the owner only",
+     "built": true,
+     "where": "ts/src/talentlive.ts markKey, nominate, bench; ts/src/talentview.ts hr_succession"
     },
     {
      "id": "workforce_planning",
      "leader": "Strategic workforce planning",
-     "lynkomni": "Not yet (a tier feature in billing)",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Planned full-time people per unit and month against people in place on the first day and open positions, the shortfall shown; HR and the owner only",
+     "built": true,
+     "where": "ts/src/talentlive.ts planFte, planGaps; ts/src/talentview.ts hr_plan"
     },
     {
      "id": "pay_equity",
      "leader": "Pay equity analysis",
-     "lynkomni": "Not yet (a tier feature in billing)",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Usual (median) full-time yearly pay per group in the same job and its gap to the best-paid group in basis points; groups under 5 hidden, nobody named, only groups the law allows",
+     "built": true,
+     "where": "ts/src/talentlive.ts setGroup, equity; ts/src/talentview.ts hr_equity"
     },
     {
      "id": "handbook_ids",
      "leader": "Employee handbook and ID cards",
-     "lynkomni": "Not yet (tier features in billing)",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Versioned handbook kept forever, each person confirms the version in force, a list of who has not; staff ID cards with a check code kept only as a fingerprint, valid, expired or withdrawn",
+     "built": true,
+     "where": "ts/src/talentlive.ts publishHandbook, acknowledge, notAcknowledged, issueCard, revokeCard, checkCard; ts/src/talentview.ts hr_handbook"
     },
     {
      "id": "hr_agents",
      "leader": "AI agents for HR tasks",
-     "lynkomni": "Not yet: LynkAssist never decides about a person; drafting help is still to build",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "LynkAssist drafts job posts and development plans from the position and the person's confirmed skills, labelled drafts a person checks; it never decides about a person",
+     "built": true,
+     "where": "ts/src/talentlive.ts draftJobPost, draftDevelopment; ts/src/talentview.ts"
     }
    ],
    "tasks_target": 20,
@@ -1979,30 +2633,30 @@
     {
      "id": "demand_intake",
      "leader": "Demand management with scoring",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Anyone asks for a project with its cost and length; people other than the asker score it on weighted criteria (value, strategic fit, urgency, risk); only an owner or portfolio manager who did not ask approves (the project opens as proposed) or rejects with a reason",
+     "built": true,
+     "where": "ts/src/demandlive.ts ask, scoreIt, score, ranked, approve, reject, withdraw; ts/src/demandview.ts pj_intake (catalog/portfolio.v1.json demand)"
     },
     {
      "id": "scenarios",
      "leader": "Portfolio scenario planning",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Scenarios of requested projects against a budget and working days, with totals and what does not fit; a labelled suggestion by score for each unit of cost; applying approves each project by the same rules",
+     "built": true,
+     "where": "ts/src/demandlive.ts addScenario, totals, suggest, apply; ts/src/demandview.ts pj_scenarios (catalog/portfolio.v1.json scenarios)"
     },
     {
      "id": "agile_boards",
      "leader": "Agile boards and sprints in the same plan",
-     "lynkomni": "Board and sprint rules exist (core/project.py); hybrid plans with sprints in the portfolio are not built yet",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Sprints and backlogs inside the same plan: each sprint belongs to a work breakdown element measured in units, closing it sets that element's units so agile work counts in earned value; velocity and burndown",
+     "built": true,
+     "where": "ts/src/demandlive.ts addItem, addSprint, plan, start, finishItem, close, velocity, burndown; ts/src/demandview.ts pj_sprints (catalog/portfolio.v1.json sprints)"
     },
     {
      "id": "ai_risk",
      "leader": "AI risk prediction and status summaries",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "LynkAssist's risk forecast from each project's own figures (CPI, SPI, late milestones, overloads, budget used, commitments beyond what is left, falling velocity) with every reason and its points and the finish forecast from SPI, and a draft status summary; labelled, never changes the plan",
+     "built": true,
+     "where": "ts/src/demandlive.ts risk, summary; ts/src/demandview.ts pj_risk (catalog/portfolio.v1.json risk; assist actions pj_spot_risk and pj_status_report)"
     },
     {
      "id": "integrations",
@@ -2036,12 +2690,126 @@
    "name": "LynkAcademy",
    "kind": "product",
    "home_section": "7",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Cornerstone Learning (third overall and a Product Experience leader in the ISG Buyers Guide for learning platforms 2026, where Oracle ranks first), with Udemy compared for selling courses",
+   "sources": [
+    "https://research.isg-one.com/buyers-guide/business-technologies/employees-and-hcm/learning-platforms/2026",
+    "https://www.cornerstoneondemand.com/platform/learning/",
+    "https://cornerstoneondemand.com/platform/learning-management-lms",
+    "https://support.udemy.com/hc/en-us/sections/22243995692439-Learning-Experience-General",
+    "https://teach.udemy.com/teaching-on-udemy/about-udemys-gen-ai-program/",
+    "https://www.g2.com/products/udemy-business/features"
+   ],
+   "gaps": [
+    {
+     "id": "course_builder",
+     "leader": "Content creation for led and self-led courses",
+     "lynkomni": "Not yet: the course builder with lessons, quizzes, assignments, exams, question banks and scheduled release",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "learning_paths",
+     "leader": "Learning paths by role",
+     "lynkomni": "Not yet: learning paths by role with dates, and what is next for each learner",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "compliance",
+     "leader": "Assignments, certifications, renewals and proof made automatically",
+     "lynkomni": "Not yet: assigned training with deadlines, expiring certificates, renewals and a record ready for an audit",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "assessments",
+     "leader": "Assessments, practice tests and manual grading",
+     "lynkomni": "Not yet: practice tests with explained answers, marked assignments, and marks the teacher confirms",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "offline_learning",
+     "leader": "The mobile app gives courses offline",
+     "lynkomni": "Not yet: lessons, notes and quizzes work offline and join once, and lessons by basic phone",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "skills_records",
+     "leader": "A skills graph that ties training to the workforce",
+     "lynkomni": "Not yet: finished training becomes a skill in LynkHR with the person's consent",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "course_market",
+     "leader": "A marketplace of courses with quality review before publishing",
+     "lynkomni": "Not yet: selling on the Storefront with a quality check, free previews and a refund period",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "study_helper",
+     "leader": "An assistant that answers from the course, in 12 languages",
+     "lynkomni": "Not yet: a study helper that answers only from the course, in every interface language, and says when the course does not cover it",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "practice_talks",
+     "leader": "Role plays with a character and feedback",
+     "lynkomni": "Not yet: practice conversations written by the teacher, with feedback labelled a suggestion and never a mark",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "coding_practice",
+     "leader": "Coding exercises",
+     "lynkomni": "Not yet: coding exercises run in a closed sandbox on the learner's own device",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "training_figures",
+     "leader": "Dashboards, custom reports and training needs ahead",
+     "lynkomni": "Not yet: who has finished, who is late, where learners stop, and exports; small groups hidden",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "live_classes",
+     "leader": "Led training and virtual classrooms",
+     "lynkomni": "Not yet: live classes through the licensed video partner, with attendance; in-person sessions follow with LynkBooking in section 8",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "outside_learners",
+     "leader": "Training for customers and partners",
+     "lynkomni": "Not yet: learners outside the organisation, each group seeing only its own courses",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "connected_tools",
+     "leader": "Joins HR, CRM and meeting tools",
+     "lynkomni": "Not yet: the LynkAcademy API and the learning standards other systems use",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "content_library",
+     "leader": "A ready library from many publishers",
+     "lynkomni": "Not yet: Matched through signed content partners; waits for them and is never claimed before",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-22"
   },
   {
    "id": "lynkproperty",
@@ -2113,30 +2881,30 @@
     {
      "id": "ai_review",
      "leader": "AI review, summaries and extraction of terms",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "LynkAssist compares an agreement with the business's own playbook (required clauses, longest term, shortest notice) and clause library, lists labelled findings by importance and a summary read from the agreement's own terms; it never changes anything and a person decides",
+     "built": true,
+     "where": "ts/src/agreelive.ts setPlaybook, review, summary; ts/src/agreeview.ts fl_review (catalog/files.v1.json agreements.review)"
     },
     {
      "id": "semantic_search",
      "leader": "Semantic search across agreements",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Search across the titles, parties, clauses and obligations of every agreement; close words are found too (same word, one begins the other, same first letters) and ranked; nothing leaves LynkOmni",
+     "built": true,
+     "where": "ts/src/agreelive.ts agWords, agClose, agScore, search; ts/src/agreeview.ts fl_search (catalog/files.v1.json agreements.search)"
     },
     {
      "id": "doc_generation",
      "leader": "Document generation from templates with data",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "Templates of the business's own wording with named fields and versions; a document is made only when every field has a value, values can be filled from the agreement's own terms, and each document keeps its fingerprint and template version",
+     "built": true,
+     "where": "ts/src/agreelive.ts saveTemplate, agFields, dataFrom, generate; ts/src/agreeview.ts fl_templates (catalog/files.v1.json agreements.templates)"
     },
     {
      "id": "bulk_send",
      "leader": "Bulk send and web forms",
-     "lynkomni": "Not yet",
-     "built": false,
-     "build_in": "6"
+     "lynkomni": "One document sent to many people for signing from a pasted or typed table (rows with a problem stay with their reason and send nothing), and forms that ask a template's fields, then ask the person to sign their own document, always with a last day",
+     "built": true,
+     "where": "ts/src/agreelive.ts bulk, tally, openForm, submit, closeForm, signAs; ts/src/agreeview.ts fl_bulk (catalog/files.v1.json agreements.bulk, forms)"
     },
     {
      "id": "qualified_signatures",
@@ -2343,12 +3111,131 @@
    "name": "LynkCheckout",
    "kind": "engine",
    "home_section": "7",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Stripe Checkout (its maker states more than 125 payment methods, 34 languages and more than 135 currencies)",
+   "sources": [
+    "https://docs.stripe.com/payments/checkout/build-integration",
+    "https://stripe.com/payments/checkout",
+    "https://stripe.com/br/features",
+    "https://support.stripe.com/questions/what-is-stripe-checkout"
+   ],
+   "gaps": [
+    {
+     "id": "pay_links",
+     "leader": "Payment links without code",
+     "lynkomni": "Pay links that end by themselves, for any amount owed, also from an invoice",
+     "built": true,
+     "where": "services/suite.py PayLinks, services/invoicing.py pay_link"
+    },
+    {
+     "id": "stock_held",
+     "leader": "Stock and fulfilment through the product catalogue",
+     "lynkomni": "Stock is held while the buyer pays and is taken only on the provider's confirmation; a counter sale is never blocked",
+     "built": true,
+     "where": "core/reservations.py, ts/src/reservations.ts"
+    },
+    {
+     "id": "several_invoices",
+     "leader": "One payment for each session",
+     "lynkomni": "Several invoices paid at once, and plans to pay in instalments",
+     "built": true,
+     "where": "services/invoicing.py pay_several, instalment_plan"
+    },
+    {
+     "id": "ways_by_country",
+     "leader": "The most fitting payment methods shown first, turned on without code",
+     "lynkomni": "Not yet: the country's own ways to pay from its pack, the ones this buyer used first, and only those the signed provider offers",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "saved_ways",
+     "leader": "Payment details saved for next time; one-click payment",
+     "lynkomni": "Not yet: saved ways to pay held by the licensed provider, chosen with one tap and the step-up card where needed",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "own_currency",
+     "leader": "The buyer pays in their local currency",
+     "lynkomni": "Not yet: the price in the buyer's currency from a known, dated rate held for a short time; never a guess",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "full_summary",
+     "leader": "A summary with tax, delivery, discounts and codes",
+     "lynkomni": "Not yet: one summary with tax, delivery fee, promotions, gift cards and store credit, adding up exactly",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "add_ons",
+     "leader": "Optional items and upsells",
+     "lynkomni": "Not yet: items the seller offers with the order, never ticked in advance and never on the pay step",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "split_ways",
+     "leader": "One order paid in more than one way",
+     "lynkomni": "Not yet: part gift card or store credit and part another way, each confirmed by itself",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "regular_payments",
+     "leader": "Subscriptions and free trials",
+     "lynkomni": "Not yet: subscriptions and trials under the buyer's own capped instruction, told before each payment",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "fix_my_payment",
+     "leader": "Declines handled on the page",
+     "lynkomni": "Not yet: the Fix my payment page: why it failed in plain words and what to do next",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "own_look",
+     "leader": "15 settings on the full page, 70 on the form; own domain",
+     "lynkomni": "Not yet: the seller's look and domain around the page, never on the pay step itself",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "embedded",
+     "leader": "A form or parts placed inside the seller's own site",
+     "lynkomni": "Not yet: the checkout inside other sites through LynkDev",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "tests_and_figures",
+     "leader": "Performance reports, recommendations and tests of payment methods",
+     "lynkomni": "Not yet: where buyers stop, by way to pay and country, and a fair test between two layouts; small groups hidden",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "tax_handled",
+     "leader": "Tax worked out and collected in more than 100 countries, and handled in full by the maker in more than 80",
+     "lynkomni": "Not yet: Needs a licensed tax partner for each country; matched when one is signed",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "licensed_reach",
+     "leader": "Payments accepted in more than 195 markets",
+     "lynkomni": "Not yet: LynkOmni holds no money; matched through licensed providers signed for each country",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-22"
   },
   {
    "id": "lynkrecover",
@@ -2415,36 +3302,347 @@
    "name": "LynkFAQ",
    "kind": "platform_service",
    "home_section": "6",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Zendesk Knowledge, the help centre of the Zendesk Suite (generative and semantic search, content cues for gaps, Team Publishing, article verification, content blocks, user segments and translations; Zendesk is a Leader in the 2025 Gartner Magic Quadrant for the CRM Customer Engagement Center), with Document360 compared",
+   "sources": [
+    "https://www.zendesk.com/service/help-center/knowledge-base-software/",
+    "https://www.zendesk.com/blog/announcing-content-cues",
+    "https://support.zendesk.com/hc/en-us/articles/360000725648",
+    "https://support.zendesk.com/hc/en-us/articles/4408823842842-Knowledge-resources",
+    "https://support.zendesk.com/hc/en-us/articles/4408839258778",
+    "https://www.gartner.com/en/documents/7105830"
+   ],
+   "gaps": [
+    {
+     "id": "one_source",
+     "leader": "Articles written in the help centre, with AI agents trained on the knowledge base",
+     "lynkomni": "Articles kept once with titles and bodies by language and searched by LynkAssist's search_faq tool",
+     "built": true,
+     "where": "services/support.py FAQ, ASSISTANT_TOOLS"
+    },
+    {
+     "id": "search_close_words",
+     "leader": "Semantic search that understands intent, and generative answers above the results",
+     "lynkomni": "Search that finds close words in any script, ranks by where the words were found, and shows one answer built only from the article's own sentences with the article named",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "categories_sections",
+     "leader": "Categories and sections with article lists and reordering",
+     "lynkomni": "Help home by service and by task, every list through the shared sorter and long-list part",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "team_publishing",
+     "leader": "Team Publishing: work in progress, ready for review, approved, published, with assignment",
+     "lynkomni": "Draft, in review, approved and published; the writer never approves their own article; every move dated and named",
+     "built": false,
+     "build_in": "12"
+    },
+    {
+     "id": "verification",
+     "leader": "Article verification rules and reminders to review",
+     "lynkomni": "Each article carries its review-by day by kind (money and safety sooner); an overdue article is flagged on the page for staff and listed for its owner",
+     "built": false,
+     "build_in": "12"
+    },
+    {
+     "id": "content_blocks",
+     "leader": "Content blocks reused across articles",
+     "lynkomni": "Facts (prices, limits, counts, addresses) are read from the registers at draw time, never typed into an article, so an article cannot go stale on a number",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "audiences",
+     "leader": "View permissions by user segment",
+     "lynkomni": "Each article names its audience (everyone, signed-in, business staff by role, partners, LynkOmni staff) and its side; a reader never sees a title outside their audience",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "translations",
+     "leader": "Translations per article with a flag when the source changed",
+     "lynkomni": "Every article in all 51 languages from one English source through the translation packs; a pack older than its source fails the tests",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "was_this_helpful",
+     "leader": "Article votes and comments",
+     "lynkomni": "Was this helpful? with a reason when not, one answer per person per article version, totals hidden below 5, and Still stuck opens support with the article already attached",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "content_gaps",
+     "leader": "Content cues: searches with no results and trending topics",
+     "lynkomni": "Searches that found nothing and articles that did not help, as totals by words and language, shown to staff from 5 up",
+     "built": false,
+     "build_in": "12"
+    },
+    {
+     "id": "scheduled_publishing",
+     "leader": "Scheduling articles to publish and unpublish",
+     "lynkomni": "An article can carry a publish day and an end day; nothing shows before or after them",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "offline",
+     "leader": "Online help centre",
+     "lynkomni": "The same articles in the offline knowledge pack per language, on every device and the basic phone's help menu, with the day the pack was made",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "faq_structured_data",
+     "leader": "Help centre pages indexed by search engines",
+     "lynkomni": "FAQ structured data built from the same source (SEO UPDATE 97.6), only for public articles",
+     "built": false,
+     "build_in": "6"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared"
   },
   {
    "id": "support",
    "name": "LynkSupport",
    "kind": "platform_service",
    "home_section": "6",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Salesforce Service Cloud (case management, Omni-Channel routing, knowledge-grounded replies, swarming with Expert Finder, Customer Service Incident Management and the self-service help centre; a Leader in the 2025 Gartner Magic Quadrant for the CRM Customer Engagement Center for the sixteenth year), with ServiceNow Customer Service Management and Zendesk compared",
+   "sources": [
+    "https://www.salesforce.com/form/service-cloud/2025-gartner-mq-cec",
+    "https://www.gartner.com/en/documents/7105830",
+    "https://www.salesforce.com/service/cloud/",
+    "https://www.techtarget.com/news/What-is-Salesforce-Service-Cloud/849421/",
+    "https://www.servicenow.com/blogs/2025/gartner-named-leader-crm-customer-engagement",
+    "https://www.cxtoday.com/uncategorized/gartner-magic-quadrant-crm-customer-engagement-center-2025/"
+   ],
+   "gaps": [
+    {
+     "id": "cases_and_conversations",
+     "leader": "Case management with every interaction on the case",
+     "lynkomni": "A conversation and a case are separate records with fixed states; a transfer moves responsibility, never the conversation; every step audited",
+     "built": true,
+     "where": "services/support.py Support (STATES, NEXT, request_transfer, transfer_history)"
+    },
+    {
+     "id": "routing",
+     "leader": "Omni-Channel routing of work to the best person by skills and availability",
+     "lynkomni": "Routing by desk, language, availability and load; the queue's priority follows the account's highest plan; the side picks the desk",
+     "built": true,
+     "where": "services/support.py _pick, priority_for, SIDES"
+    },
+    {
+     "id": "never_credentials",
+     "leader": "Agents act on the customer's record with broad permissions",
+     "lynkomni": "Agents can never reset credentials, change contacts or payouts or finish recovery; the assistant reads and proposes only",
+     "built": true,
+     "where": "services/support.py FORBIDDEN_ACTIONS, ASSISTANT_TOOLS"
+    },
+    {
+     "id": "assist_first",
+     "leader": "AI agents answer first and hand over to a person",
+     "lynkomni": "LynkAssist answers first from the help articles, then a warm hand-over with a summary and the steps already tried, so nobody repeats themselves; a person is always one tap away",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "place_in_line",
+     "leader": "Queue position and estimated wait in messaging",
+     "lynkomni": "Place in line with an honest wait range from the last hour's real waits, Message me instead, and a reply-time promise by plan shown before the person writes",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "out_of_hours",
+     "leader": "Business hours with out-of-office handling",
+     "lynkomni": "Out of hours the conversation becomes a case with its promise day in the person's own time zone; nothing is ever dropped",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "entitlement_clocks",
+     "leader": "Service-level targets with milestones on cases",
+     "lynkomni": "Reply and resolve clocks by support level in business minutes, paused while waiting for the customer, with at-risk and breached shown to staff and the tracker shown to the person",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "incident_mode",
+     "leader": "Customer Service Incident Management: link cases to an incident and broadcast updates",
+     "lynkomni": "Incident mode: cases about a confirmed incident join it, each person gets the status updates in their language and one closing note, and the fast lane stays open for other matters",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "duplicates_reopen",
+     "leader": "Case merge and reopen rules",
+     "lynkomni": "Joining duplicates keeps both histories; reopening within the window returns to the same person where possible; after it a new linked case opens",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "swarming",
+     "leader": "Swarming with Expert Finder",
+     "lynkomni": "Ask an expert: a second desk joins a case with a time limit and sees only what the case's consent allows; the owner of the case never changes by itself",
+     "built": false,
+     "build_in": "12"
+    },
+    {
+     "id": "screen_view",
+     "leader": "Screen sharing and co-browse add-ons",
+     "lynkomni": "Screen view only with the person's consent each time, never during a payment, count, signature or PIN, ended by either side, and the diagnostics pack the person reads before sending",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "offer_help_first",
+     "leader": "Proactive service from detected problems",
+     "lynkomni": "Help offered first when a known problem touches the person (a failed payout, a stuck tracker), once, with Why am I seeing this?",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "consent_access",
+     "leader": "Agents see the customer record",
+     "lynkomni": "Support sees customer data only through a time-limited consent record, listed in the person's account and ended by them at any time",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "quality",
+     "leader": "Quality management and satisfaction surveys",
+     "lynkomni": "One rating after a case closes, never required, results hidden below 5, and case reviews by a lead with their reasons",
+     "built": false,
+     "build_in": "12"
+    },
+    {
+     "id": "desks",
+     "leader": "Queues by product and channel",
+     "lynkomni": "The desks of 74.9, 79.10 and 91.9 (seller support, ads, advertisers, the four location desks, large organisations) as rows of one register, each with its hours, languages and promise",
+     "built": false,
+     "build_in": "6"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared"
   },
   {
    "id": "status",
    "name": "LynkStatus",
    "kind": "platform_service",
    "home_section": "6",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Atlassian Statuspage (components and groups, incidents with four statuses, scheduled maintenance, subscribers by email, text and webhook, incident templates, postmortems, Uptime Showcase and system metrics, third-party components and audience-specific pages), with incident.io Status Pages compared",
+   "sources": [
+    "https://www.atlassian.com/software/statuspage",
+    "https://support.atlassian.com/statuspage/docs/what-is-statuspage",
+    "https://support.atlassian.com/statuspage/docs/read-the-statuspage-user-guide/",
+    "https://www.atlassian.com/software/statuspage/features/uptime-and-performance",
+    "https://www.atlassian.com/software/statuspage/public-pages",
+    "https://statuspage.incident.io/"
+   ],
+   "gaps": [
+    {
+     "id": "independent_hosting",
+     "leader": "A hosted page on the vendor's infrastructure",
+     "lynkomni": "status.lynkomni.com on separate infrastructure and domain, served from a static export so it works when the platform is down",
+     "built": true,
+     "where": "services/support.py StatusBoard export_static, STATUS_HOSTING"
+    },
+    {
+     "id": "verified_incidents",
+     "leader": "Incidents posted by the team",
+     "lynkomni": "An incident is shown only after a person confirms it; unverified reports stay internal",
+     "built": true,
+     "where": "services/support.py StatusBoard report, confirm, unverified"
+    },
+    {
+     "id": "components",
+     "leader": "Components and component groups with five statuses",
+     "lynkomni": "Every service of billing.SERVICES in its menu group, with its parts, the five plain states and the worst part setting the service's state; a new service joins by itself",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "by_country_and_partner",
+     "leader": "One page per product, or audience-specific pages by group",
+     "lynkomni": "Status per service, per country and per partner slot of the provider ledger, so a person sees what touches them; a partner's name shows only as the ledger allows",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "incident_updates",
+     "leader": "Incidents moving through Investigating, Identified, Monitoring and Resolved with updates",
+     "lynkomni": "The same four steps, each update dated with what is affected, what still works (offline selling, cash) and what to do meanwhile, in all 51 languages from prepared wordings",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "templates",
+     "leader": "Incident templates",
+     "lynkomni": "Prepared wordings per kind of problem with fill-in parts checked before sending; free text only in the staff note",
+     "built": false,
+     "build_in": "12"
+    },
+    {
+     "id": "maintenance",
+     "leader": "Scheduled maintenance with reminders and automatic start and end",
+     "lynkomni": "Planned work announced ahead with its window in the reader's own time zone, a reminder before, and start and end written by events, never by the clock alone",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "subscribers",
+     "leader": "Subscribers by email, text and webhook, per component",
+     "lynkomni": "Tell me about this: per service, country or one incident, by bell, push and email (never text or a call), through the message register with one tap to stop; webhooks for developers through the API",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "history_uptime",
+     "leader": "Incident history and the Uptime Showcase of 90 days",
+     "lynkomni": "90 days of history per service with each day's state, the share of minutes in whole basis points worked from the incidents themselves, and planned work counted apart",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "postmortems",
+     "leader": "Postmortems published in the incident",
+     "lynkomni": "What happened: cause, effect, what was done and what changes, published within the promised days of a major incident and sent to those who followed it",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "from_health_signals",
+     "leader": "Component automation by email, API or integrations",
+     "lynkomni": "A suggested incident from the health signals (CONNECT UPDATE 71.9) that a person confirms; live routes for LynkExchange and the partner slots read from the same signals",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "in_product",
+     "leader": "A status embed or widget",
+     "lynkomni": "The status line inside every service and device: only what touches this person, with what still works, and silent when all is well; the basic phone hears it in its menu",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "metrics",
+     "leader": "System metrics such as response time",
+     "lynkomni": "Public figures only from real measurements with their time, never a made-up number; a figure not yet measured says so",
+     "built": false,
+     "build_in": "6"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared"
   },
   {
    "id": "feedback",
@@ -2829,24 +4027,259 @@
    "name": "LynkMarket",
    "kind": "platform_service",
    "home_section": "7",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Amazon (first in the world by goods sold in 2025, US$847 billion by ECDB's figures, with 754 million buyers)",
+   "sources": [
+    "https://static.ecdb.com/media/2026/07/ecdb-amazon-marketplace-report-14369.pdf",
+    "https://www.marketplacepulse.com/articles/amazon-gmv-surpassed-800-billion-in-2025",
+    "https://www.marketplacepulse.com/articles/top-10-e-commerce-marketplaces-in-2026",
+    "https://aboutamazon.com/news/retail/best-amazon-shopping-tips",
+    "https://aboutamazon.com/news/retail/amazon-shopping-features-rufus-lens",
+    "https://www.aboutamazon.com/md/news/how-amazon-works/amazon-backs-all-products-in-its-store-with-new-a-to-z-guarantee",
+    "https://sellingpartners.aboutamazon.com/subscribe-save"
+   ],
+   "gaps": [
+    {
+     "id": "order_tracking",
+     "leader": "Orders followed after buying",
+     "lynkomni": "Every order is followed on one tracker; the buyer sees steps only, never the rider's identity or position",
+     "built": true,
+     "where": "services/tracking.py, ts/src/trackview.ts"
+    },
+    {
+     "id": "every_category",
+     "leader": "Goods in most categories",
+     "lynkomni": "Not yet: every category a shop offers: food and drink, groceries, goods, services and digital products, with search and filters",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "shopping_helper",
+     "leader": "A shopping assistant",
+     "lynkomni": "Not yet: LynkAssist answers from the sellers' own listings, with its sources, and never ranks for money without the word Sponsored",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "picture_search",
+     "leader": "Search with the camera",
+     "lynkomni": "Not yet: search by a photo or a code, on the device where possible, with the picture not kept",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "lists_and_price_drops",
+     "leader": "Lists, and a message when a price drops",
+     "lynkomni": "Not yet: saved lists that can be shared, and a price or back-in-stock message only when asked",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "compare",
+     "leader": "Similar items and unit prices side by side",
+     "lynkomni": "Not yet: compare up to four items side by side with the price for each unit",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "true_reviews",
+     "leader": "Customer reviews",
+     "lynkomni": "Not yet: reviews only from confirmed orders (LOREV-), with pictures, the seller's answer and no paid reviews",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "buy_again",
+     "leader": "Buy again and favourite reorders",
+     "lynkomni": "Not yet: buy again from past orders, with today's price shown first",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "regular_orders",
+     "leader": "Regular deliveries with a discount",
+     "lynkomni": "Not yet: regular orders under the buyer's own instruction, told before each one, stopped in one tap",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "buyer_protection",
+     "leader": "A guarantee when an item does not arrive or is not as described",
+     "lynkomni": "Not yet: one place to report a problem; paid but not delivered is always owed back, through the licensed provider",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "easy_returns",
+     "leader": "Free returns on many items",
+     "lynkomni": "Not yet: returns followed step by step, by each seller's stated rules",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "pickup_or_delivery",
+     "leader": "Same-day and next-day delivery",
+     "lynkomni": "Not yet: pickup or delivery with the full fee before paying, and a tracking code only LynkOmni issues",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "delivery_network",
+     "leader": "Its own delivery network",
+     "lynkomni": "Not yet: delivery companies and riders signed and verified for each country, and the seller's own riders",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "seller_figures",
+     "leader": "Search, purchase, price and review trends for sellers",
+     "lynkomni": "Not yet: what buyers looked for, saw and bought from the seller's own shop; small groups hidden",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "fake_goods",
+     "leader": "A brand protection programme",
+     "lynkomni": "Not yet: listing checks, a report button on every listing and a review by two people",
+     "built": false,
+     "build_in": "12"
+    },
+    {
+     "id": "special_categories",
+     "leader": "Age checks and pharmacy rules",
+     "lynkomni": "Not yet: categories with their own rules: age-checked items, pharmacy, hot food and goods by weight",
+     "built": false,
+     "build_in": "9"
+    },
+    {
+     "id": "buyers_and_sellers",
+     "leader": "754 million buyers and years of sales data",
+     "lynkomni": "Not yet: Waits for real buyers and sellers; never claimed before",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-22"
   },
   {
    "id": "safety",
    "name": "LynkSafety",
    "kind": "platform_service",
    "home_section": "6",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Checkstep (a trust and safety platform: policy management, the flagging API with custom queues, notice and action, statements of reasons, the appeal workflow and transparency reports for the EU Digital Services Act), with ActiveFence compared",
+   "sources": [
+    "https://www.checkstep.com/our-platform",
+    "https://www.checkstep.com/?p=2637",
+    "https://www.checkstep.com/regulations/what-is-the-appeals-process-required-by-the-dsa",
+    "https://www.checkstep.com/regulations/what-transparency-obligations-are-included-in-the-dsa-2-2-2",
+    "https://www.activefence.com/?p=6092",
+    "https://transparency.dsa.ec.europa.eu/page/documentation"
+   ],
+   "gaps": [
+    {
+     "id": "report_and_status",
+     "leader": "Flagging that sends content to a moderation queue",
+     "lynkomni": "A safety report with its own id (LORPT-); the reporter sees its status and never the internal handling; evidence stays out of general support",
+     "built": true,
+     "where": "services/support.py Safety report, view, status_for_reporter"
+    },
+    {
+     "id": "private_disclosure",
+     "leader": "Not part of the product",
+     "lynkomni": "Private vulnerability disclosure with security.txt, kept apart from safety reports",
+     "built": true,
+     "where": "services/support.py Disclosure"
+    },
+    {
+     "id": "report_everywhere",
+     "leader": "A flagging API a platform wires into its own screens",
+     "lynkomni": "Report on every listing, shop, advert, message, review, job and property advert and profile through one shared part, with the thing reported attached by its id, never retyped; a new kind joins the register first",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "report_forms",
+     "leader": "Custom queues by policy",
+     "lynkomni": "The forms of 67.14, 68.14 and 69.14 (marketplaces, a fake voting page, job and property adverts, a fake email, an ad) as rows of one register, each with its questions, urgency and desk",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "urgent_first",
+     "leader": "Prioritisation by risk scores",
+     "lynkomni": "Danger to a person goes first with its own clock and shows local emergency numbers from the country pack at once; LynkOmni never claims to be an emergency service",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "notice_and_action",
+     "leader": "Notice and action with documented decisions",
+     "lynkomni": "Each report ends in a decision with its policy reason from a fixed list, dated and named, by a person; two different people for removing an account; flags are never accusations",
+     "built": false,
+     "build_in": "12"
+    },
+    {
+     "id": "statement_of_reasons",
+     "leader": "Statements of reasons generated for every enforcement",
+     "lynkomni": "The person affected is told what was restricted, why (the rule and the facts), whether a person or a tool found it, and how to appeal, in their language",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "appeals",
+     "leader": "An appeal workflow",
+     "lynkomni": "Appeal within the window from the statement itself; a different person decides; the answer restores or confirms with its reason; the human-review request path of 69.14 uses the same flow",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "reporter_protection",
+     "leader": "Reporter details handled by the platform",
+     "lynkomni": "The reporter is never shown to the reported side; reports can be made without an account; a reporter who misuses reports is limited, never punished for one mistake",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "interim_measures",
+     "leader": "Automated enforcement actions",
+     "lynkomni": "Only reversible measures before a decision (hide from search, pause new orders), each ended by the decision and each one told",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "transparency",
+     "leader": "One-click transparency reports",
+     "lynkomni": "A public yearly report from the real totals: reports by kind, decisions, median time in hours, appeals and how many were overturned; groups under 5 hidden; counts are never estimated",
+     "built": false,
+     "build_in": "12"
+    },
+    {
+     "id": "trusted_flaggers",
+     "leader": "Trusted flagger handling",
+     "lynkomni": "Reports from recognised bodies (through the Partner Hub) are handled first; authorities' orders go only through the legal desk with their record",
+     "built": false,
+     "build_in": "12"
+    },
+    {
+     "id": "tracker",
+     "leader": "Case status for moderators",
+     "lynkomni": "The safety report tracker for the reporter in the five states (TRACKING UPDATE 72.9), with no detail of the other side",
+     "built": false,
+     "build_in": "6"
+    },
+    {
+     "id": "safer_words",
+     "leader": "Policy pages",
+     "lynkomni": "Safety help for each service (safer betting 86.12, meeting a buyer, job scams, renting) and the safety response in plain-language and read-aloud modes",
+     "built": false,
+     "build_in": "6"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared"
   },
   {
    "id": "flow",
@@ -3013,12 +4446,119 @@
    "name": "LynkID",
    "kind": "platform_service",
    "home_section": "7",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Google Account (one account for sign-in across its services and other companies' apps, with passkeys, Security Checkup and Recovery Contacts)",
+   "sources": [
+    "https://safety.google/authentication/",
+    "https://guidebooks.google.com/online-security/protect-your-google-account/use-security-checkup",
+    "https://blog.google/technology/safety-security/recovery-contacts-verify-google-account/",
+    "https://support.google.com/accounts/topic/7188671",
+    "https://support.google.com/accounts/answer/46526?hl=en-GB",
+    "https://www.google.com/account/about/?authuser=4"
+   ],
+   "gaps": [
+    {
+     "id": "passkeys",
+     "leader": "Passkeys",
+     "lynkomni": "Passkeys beside a password that follows NIST SP 800-63B-4, security keys and authenticator apps",
+     "built": true,
+     "where": "identity/account.py enroll_passkey, identity/ways_in.py"
+    },
+    {
+     "id": "checkup",
+     "leader": "A security checkup with advice for this account",
+     "lynkomni": "A checkup in order of importance, starting with a way to reach the person that works",
+     "built": true,
+     "where": "identity/ways_in.py checkup, reachable"
+    },
+    {
+     "id": "recovery_contacts",
+     "leader": "Up to 10 trusted people who help the person back in",
+     "lynkomni": "Recovery contacts, and every other way back shown strongest first with its wait and one Cancel",
+     "built": true,
+     "where": "identity/ways_in.py set_recovery_contacts, identity/recover.py"
+    },
+    {
+     "id": "strongest_protection",
+     "leader": "An advanced programme for people at risk",
+     "lynkomni": "Advanced protection, Lock everything, a cool-off after a new device and a country lock",
+     "built": true,
+     "where": "identity/protection.py, identity/ways_in.py set_country_lock"
+    },
+    {
+     "id": "connected_apps",
+     "leader": "Outside connections in one place",
+     "lynkomni": "Every permission with what it is for and when it ends, withdrawn in one tap",
+     "built": true,
+     "where": "identity/account.py consents, withdraw_consent"
+    },
+    {
+     "id": "two_names",
+     "leader": "Personal details in the account",
+     "lynkomni": "A legal name kept only in the vault and a display name for everyone else, with a list of who was given the legal name",
+     "built": true,
+     "where": "identity/account.py legal_name_for, legal_name_went"
+    },
+    {
+     "id": "sign_in_elsewhere",
+     "leader": "Signs people in to other companies' apps",
+     "lynkomni": "Not yet: sign in to other apps with LynkOmni, sharing only what the person agrees to",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "take_data",
+     "leader": "Download the data or copy it to another service",
+     "lynkomni": "Not yet: the full download with saved settings, and a copy sent straight to another service the person picks",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "password_helpers",
+     "leader": "A password manager that fills in and changes passwords",
+     "lynkomni": "Not yet: full support for every password manager, with the change-password address they use",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "privacy_checkup",
+     "leader": "A privacy checkup",
+     "lynkomni": "Not yet: one walk through what is kept, who sees what and what can go, each with its switch",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "own_history",
+     "leader": "Activity seen and deleted in one place",
+     "lynkomni": "Not yet: what LynkOmni and LynkAssist keep about the person, deleted item by item or by itself after a time",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "unused_account",
+     "leader": "A plan for the account when it is no longer used",
+     "lynkomni": "Not yet: the successor, once the lawyer confirms each country's law",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "saved_across_places",
+     "leader": "Autofill and choices that follow the person",
+     "lynkomni": "Not yet: settings, pins and saved details follow the person to every device they sign in on",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "reach",
+     "leader": "Years of data on attacks",
+     "lynkomni": "Not yet: Waits for real use; never claimed before",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "compared",
+   "compared": "2026-12-22"
   }
  ]
 }

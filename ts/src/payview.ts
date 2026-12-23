@@ -7,7 +7,7 @@
  *  shown only to the person, HR and the owner. Words live in web/work (prefix py_). The host binds data-act (wk:py:...) and data-in
  *  (wk:py:...). */
 import { LivePay } from "./paylive.js";
-import type { PayRun, Payslip, TimeLine } from "./paylive.js";
+import type { PayRun, Payslip, TimeLine, Suggested, WorkTime, WorkTimeField } from "./paylive.js";
 import type { WorkforceView } from "./workforceview.js";
 import type { LiveBooks } from "./acclive.js";
 import { HR } from "./hr.generated.js";
@@ -29,10 +29,26 @@ const pyMinutes = (s: string | undefined): number | null => {
   const v = (s ?? "").trim(), hm = /^(\d+):(\d{2})$/.exec(v); if (hm) return +hm[2]! < 60 ? +hm[1]! * 60 + +hm[2]! : null;
   const h = parseAmount(v, 2); return h === null || (h * 60) % 100 ? null : (h * 60) / 100;
 };
+/** "08-12:2, 12-14:3" as the people needed in each of the 24 hours; null when it cannot be read. */
+export function pyNeeds(s: string): number[] | null {
+  const need = new Array<number>(24).fill(0), parts = s.split(/[,;\s]+/).map((x) => x.trim()).filter(Boolean);
+  if (!parts.length) return null;
+  for (const part of parts) {
+    const m = /^(\d{1,2})-(\d{1,2}):(\d{1,3})$/.exec(part); if (!m) return null;
+    const a = +m[1]!, b = +m[2]!, n = +m[3]!; if (a >= b || b > 24) return null;
+    for (let h = a; h < b; h++) need[h] = n;
+  }
+  return need;
+}
+/** A whole number of minutes typed (empty means 0); null for anything else. */
+const pyWhole = (s: string | undefined): number | null => { const v = (s ?? "").trim(); return v === "" ? 0 : /^\d{1,5}$/.test(v) ? +v : null; };
+const PY_WT: readonly WorkTimeField[] = ["daily_max_minutes", "weekly_max_minutes", "break_after_minutes", "break_minutes"];
 const PY_HR = HR as unknown as { checklists: Record<string, { id: string; must: boolean }[]> };
 
 export class PayView {
   note: { ok: boolean; text: string } | null = null; open = ""; run = ""; f: Record<string, string> = {}; sampleOn = false;
+  /** The last suggested roster, kept until it is planned or a new one is asked for (never saved). */
+  suggestion: { day: string; list: Suggested[]; unmet: number[] } | null = null;
   tg = new DataGrid("pyt", [], 0);
   readonly P: LivePay;
   constructor(private c: PayCtx) { this.P = new LivePay(c.wf.E); }
@@ -120,8 +136,56 @@ export class PayView {
       ${this.open.startsWith("tsno:") ? this.section("py_return", `${this.field("pyTsWhy", "tswhy", "wf_f_reason", "wf_hint_reason")}<div class="acl-acts">${this.btn(`dotsno:${this.open.slice(5)}`, "py_return", "primary")}${this.btn("close", "crl_cancel")}</div>`) : ""}
       ${this.section("py_send_timesheet", `<div class="acl-form">${this.select("pyTsP", "tsp", "wf_f_name", this.people())}${this.field("pyTsW", "tsw", "py_f_week", "py_hint_week")}</div>${this.grid().html(this.c.t, pyEsc, "wk:py:grid")}<div class="acl-acts">${this.btn("sheet", "wf_send_request", "primary")}</div>`, "py_week_rule")}
       ${this.section("py_shifts", shifts.length ? this.table(["wf_f_name", "wf_f_day", "py_col_times", "py_col_rest"], shifts) : this.none(), "py_shift_rule")}
-      ${this.section("py_plan_shift", `<div class="acl-form">${this.select("pyShP", "shp", "wf_f_name", this.people())}${this.field("pyShD", "shd", "wf_f_day", "of_hint_date")}${this.field("pyShS", "shs", "py_f_start", "py_hint_start")}${this.field("pyShE", "she", "py_f_end", "py_hint_end")}${this.select("pyShA", "sha", "py_f_agreed", yes)}</div><div class="acl-acts">${this.btn("shift", "acl_save", "primary")}</div>`)}
+      ${this.section("py_plan_shift", `<div class="acl-form">${this.select("pyShP", "shp", "wf_f_name", this.people())}${this.field("pyShD", "shd", "wf_f_day", "of_hint_date")}${this.field("pyShS", "shs", "py_f_start", "py_hint_start")}${this.field("pyShE", "she", "py_f_end", "py_hint_end")}${this.field("pyShB", "shb", "py_f_break", "py_hint_break", "numeric")}${this.select("pyShA", "sha", "py_f_agreed", yes)}</div><div class="acl-acts">${this.btn("shift", "acl_save", "primary")}</div>`)}
+      ${this.openShiftsHtml()}${this.swapsHtml()}${this.suggestHtml()}${this.timeRulesHtml()}
       ${this.section("py_projects", `${projects.length ? this.table(["wf_f_code", "wf_f_name", "py_col_hours", "py_col_cost"], projects, [2, 3]) : this.none()}<div class="acl-form">${this.field("pyPjC", "pjc", "wf_f_code", "py_hint_project_code")}${this.field("pyPjN", "pjn", "wf_f_name", "py_hint_project")}</div><div class="acl-acts">${this.btn("project", "py_add_project")}</div>`)}`;
+  }
+
+  // ---- open shifts, swaps, suggested rosters and working-time rules (LynkAttend's leader gaps) --------------------------------
+  private times(o: { start: number; end: number; breakMinutes: number }): string {
+    return `<span dir="ltr">${pyEsc(pyClock(o.start))} → ${pyEsc(pyClock(o.end))}</span>${o.breakMinutes ? `<br><span class="note">${pyEsc(this.t("py_break_of", { n: o.breakMinutes }))}</span>` : ""}`;
+  }
+  private openShiftsHtml(): string {
+    const P = this.P, who = this.who;
+    const rows = P.openShifts.filter((o) => o.state !== "withdrawn").slice(-20).reverse().map((o) => {
+      const a: string[] = [];
+      if (o.state === "open" && this.c.wf.E.placed(who, o.day)) a.push(this.btn(`claim:${o.id}`, "py_claim", "primary"));
+      if (o.state === "claimed") a.push(o.claimant === who ? this.why("wf_why_own") : this.btn(`claimyes:${o.id}`, "wf_approve", "primary"), ...(o.claimant === who ? [] : [this.btn(`claimno:${o.id}`, "wf_refuse", "link")]));
+      if ((o.state === "open" || o.state === "claimed") && o.by === who) a.push(this.btn(`unpost:${o.id}`, "py_withdraw", "link"));
+      return [pyEsc(o.day), this.times(o), pyEsc(this.t(o.state === "open" ? "wf_pos_open" : o.state === "withdrawn" ? "wf_st_withdrawn" : `py_os_${o.state}`)) + (o.claimant ? `<br><span class="note">${pyEsc(this.name(o.claimant))}</span>` : ""), this.acts(a)];
+    });
+    const form = `<div class="acl-form">${this.field("pyOsD", "osd", "wf_f_day", "of_hint_date")}${this.field("pyOsS", "oss", "py_f_start", "py_hint_start")}${this.field("pyOsE", "ose", "py_f_end", "py_hint_end")}${this.field("pyOsB", "osb", "py_f_break", "py_hint_break", "numeric")}</div><div class="acl-acts">${this.btn("post", "py_post_open")}</div>`;
+    return this.section("py_open_shifts", `${rows.length ? this.table(["wf_f_day", "py_col_times", "wf_col_state", "of_col_action"], rows) : this.none()}${form}`, "py_open_rule");
+  }
+  private swapsHtml(): string {
+    const P = this.P, who = this.who, mine = P.shifts.filter((x) => x.person === who && x.day >= this.day);
+    const rows = P.swaps.slice(-20).reverse().map((w) => {
+      const s = P.shifts.find((x) => x.id === w.shift), a: string[] = [];
+      if (w.state === "asked" && w.to === who) a.push(this.btn(`swapyes:${w.id}`, "wk_accept", "primary"), this.btn(`swapno:${w.id}`, "wf_refuse", "link"));
+      if (w.state === "accepted" && w.from !== who && w.to !== who) a.push(this.btn(`swapok:${w.id}`, "wf_approve", "primary"), this.btn(`swapnot:${w.id}`, "wf_refuse", "link"));
+      if ((w.state === "asked" || w.state === "accepted") && w.from === who) a.push(this.btn(`swapback:${w.id}`, "py_withdraw", "link"));
+      return [s ? `${pyEsc(s.day)}<br>${this.times(s)}` : "—", pyEsc(this.name(w.from)), pyEsc(this.name(w.to)), pyEsc(this.t(w.state === "withdrawn" ? "wf_st_withdrawn" : `py_sw_${w.state}`)) + (w.why ? `<br><span class="note">${pyEsc(w.why)}</span>` : ""), this.acts(a)];
+    });
+    const others = this.c.wf.E.staff.filter((e) => e.id !== who && this.c.wf.E.placed(e.id, this.day)).slice(0, 40).map((e) => [e.id, e.name] as [string, string]);
+    const form = mine.length && others.length ? `<div class="acl-form">${this.select("pySwS", "sws", "py_f_shift", mine.map((x) => [x.id, `${x.day} ${pyClock(x.start)}–${pyClock(x.end)}`] as [string, string]))}${this.select("pySwT", "swt", "py_f_to", others)}</div><div class="acl-acts">${this.btn("swap", "py_offer_shift")}</div>` : `<p class="note">${pyEsc(this.t("py_no_own_shifts"))}</p>`;
+    const refuse = this.open.startsWith("swapnot:") ? `${this.field("pySwWhy", "swwhy", "wf_f_reason", "wf_hint_reason")}<div class="acl-acts">${this.btn(`doswapnot:${this.open.slice(8)}`, "wf_refuse", "primary")}${this.btn("close", "crl_cancel")}</div>` : "";
+    return this.section("py_swaps", `${rows.length ? this.table(["py_f_shift", "py_col_from", "py_f_to", "wf_col_state", "of_col_action"], rows) : this.none()}${refuse}${form}`, "py_swap_rule");
+  }
+  private suggestHtml(): string {
+    const sg = this.suggestion;
+    const list = sg ? (sg.list.length ? this.table(["wf_f_name", "wf_f_day", "py_col_times", "py_col_why"], sg.list.map((x) => [pyEsc(this.name(x.person)), pyEsc(x.day), this.times(x), pyEsc(this.t(x.why))])) : this.none()) : "";
+    const unmet = sg?.unmet.length ? noticeHtml(this.t, { level: "warning", text: this.t("py_unmet", { hours: sg.unmet.map((h) => `${String(h).padStart(2, "0")}:00`).join(", ") }), how: this.t("py_unmet_fix") }) : "";
+    const out = sg ? `<h3>${pyEsc(this.t("py_suggestions"))}</h3>${noticeHtml(this.t, { level: "info", text: this.t("py_suggestion_label") })}${list}${unmet}${sg.list.length ? `<div class="acl-acts">${this.btn("plansg", "py_plan_these", "primary")}${this.btn("dropsg", "crl_cancel")}</div>` : ""}` : "";
+    return this.section("py_suggest", `<div class="acl-form">${this.field("pySgD", "sgd", "wf_f_day", "of_hint_date")}${this.field("pySgN", "sgn", "py_f_needs", "py_hint_needs")}</div><div class="acl-acts">${this.btn("suggest", "py_do_suggest")}</div>${out}`, "py_suggest_rule");
+  }
+  private timeRulesHtml(): string {
+    const P = this.P, countries = [...new Set(this.people().map(([id]) => this.c.wf.E.placed(id, this.day)?.country ?? "").filter(Boolean))].sort();
+    const lim = (v: number | null): string => (v === null ? pyEsc(this.t("py_not_set")) : `<span dir="ltr">${pyEsc(pyHours(v))}</span>`);
+    const rows = countries.flatMap((c) => { const { rules, from } = P.timeRules(c), org = P.orgTime[c], pack = P.countryTime[c];
+      return PY_WT.map((f) => [pyEsc(c), pyEsc(this.t(`py_wt_${f}`)), lim(org?.[f] ?? null), pack?.confirmed ? lim(pack[f]) : pyEsc(this.t("py_unconfirmed")), `${lim(rules[f])}${from[f] !== "none" ? `<br><span class="note">${pyEsc(this.t(`py_from_${from[f]}`))}</span>` : ""}`]); });
+    const boss = this.role(this.who) === "owner" || this.role(this.who) === "hr";
+    const form = boss ? `<div class="acl-form">${this.field("pyWtC", "wtc", "wf_f_country", "wf_hint_country")}${PY_WT.map((f) => this.field(`pyWt${f.slice(0, 5)}`, `wt_${f}`, `py_wt_${f}`, "po_hint_minutes", "numeric")).join("")}</div><div class="acl-acts">${this.btn("timerules", "acl_save", "primary")}</div>` : "";
+    return this.section("py_time_rules", `${rows.length ? this.table(["wf_f_country", "py_col_rule", "py_col_org", "py_col_country", "py_col_applies"], rows) : this.none()}${form}`, "py_time_rules_rule");
   }
 
   // ---- payroll runs (HCM-005, PAY-001) ---------------------------------------------------------------------------------------
@@ -183,6 +247,7 @@ export class PayView {
     const wk = mon(`${prevMonth}-08`), lines: TimeLine[] = [0, 1, 2, 3, 4].map((k) => { const d = new Date(`${wk}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + k); return { day: d.toISOString().slice(0, 10), minutes: 480, project: k < 3 ? "P-1001" : "" }; });
     const ts = P.submitTimesheet({ person: id("E-DE-S1"), week: wk, lines }, id("E-DE-S1")); if (ts.id) P.decideTimesheet(ts.id, true, id("E-DE-M1"));
     P.planShift({ person: id("E-IE-S1"), day: this.day, start: 540, end: 1020 }, id("E-IE-M1"));
+    P.postOpenShift({ day: this.day, start: 720, end: 1200, breakMinutes: 30 }, id("E-IE-M1"));
     const r = P.calculate(prevMonth, "hr"); if (r.id) { P.approveRun(r.id, "owner"); this.run = r.id; }
     wf.sampleOn = true;
   }
@@ -201,7 +266,31 @@ export class PayView {
     else if (k === "dopayno") { if (this.said(P.approvePay(v, false, who, f["nowhy"] ?? ""), "wf_ok_saved")) { this.open = ""; f["nowhy"] = ""; } }
     else if (k === "extra") { const amt = parseAmount((f["xm"] ?? "").trim(), 2) ?? -1; if (this.said(P.addExtra({ person: f["xp"] ?? this.people()[0]?.[0] ?? "", kind: (f["xk"] ?? "allowance") as "allowance" | "benefit", name: f["xn"] ?? "", monthly: amt, from: (f["xf"] ?? "").trim() }, who), "wf_ok_saved")) for (const q of ["xn", "xm", "xf"]) f[q] = ""; }
     else if (k === "project") { if (this.said(P.addProject((f["pjc"] ?? "").trim(), f["pjn"] ?? "", who), "wf_ok_saved")) { f["pjc"] = ""; f["pjn"] = ""; } }
-    else if (k === "shift") { const s = pyTime(f["shs"]), e = pyTime(f["she"]); const r = s === null || e === null ? { ok: false, why: "pay_why_times" } : P.planShift({ person: f["shp"] ?? this.people()[0]?.[0] ?? "", day: (f["shd"] ?? "").trim(), start: s, end: e <= s ? e + 1440 : e, agreed: f["sha"] === "yes" }, who); this.said(r, "wf_ok_saved"); }
+    else if (k === "shift") { const s = pyTime(f["shs"]), e = pyTime(f["she"]), b = pyWhole(f["shb"]); const r = s === null || e === null || b === null ? { ok: false, why: "pay_why_times" } : P.planShift({ person: f["shp"] ?? this.people()[0]?.[0] ?? "", day: (f["shd"] ?? "").trim(), start: s, end: e <= s ? e + 1440 : e, agreed: f["sha"] === "yes", breakMinutes: b }, who); this.said(r, "wf_ok_saved"); }
+    else if (k === "post") { const s = pyTime(f["oss"]), e = pyTime(f["ose"]), b = pyWhole(f["osb"]); const r = s === null || e === null || b === null ? { ok: false, why: "pay_why_times" } : P.postOpenShift({ day: (f["osd"] ?? "").trim(), start: s, end: e <= s ? e + 1440 : e, breakMinutes: b }, who); if (this.said(r, "wf_ok_saved")) for (const q of ["osd", "oss", "ose", "osb"]) f[q] = ""; }
+    else if (k === "claim") this.said(P.claimOpenShift(v, who), "py_ok_claimed");
+    else if (k === "claimyes") this.said(P.decideClaim(v, true, who), "wf_ok_saved");
+    else if (k === "claimno") this.said(P.decideClaim(v, false, who), "wf_ok_saved");
+    else if (k === "unpost") this.said(P.withdrawOpenShift(v, who), "wf_ok_saved");
+    else if (k === "swap") this.said(P.askSwap(f["sws"] ?? "", f["swt"] ?? "", who), "py_ok_offered");
+    else if (k === "swapyes") this.said(P.answerSwap(v, true, who), "wf_ok_saved");
+    else if (k === "swapno") this.said(P.answerSwap(v, false, who), "wf_ok_saved");
+    else if (k === "swapok") this.said(P.approveSwap(v, true, who), "wf_ok_saved");
+    else if (k === "swapnot") this.open = `swapnot:${v}`;
+    else if (k === "doswapnot") { if (this.said(P.approveSwap(v, false, who, f["swwhy"] ?? ""), "wf_ok_saved")) { this.open = ""; f["swwhy"] = ""; } }
+    else if (k === "swapback") this.said(P.withdrawSwap(v, who), "wf_ok_saved");
+    else if (k === "suggest") {
+      const need = pyNeeds(f["sgn"] ?? ""), day = (f["sgd"] ?? "").trim();
+      const r = need ? P.suggestRoster({ day, need, people: this.people().map(([id]) => id) }, who) : { ok: false, why: "pay_why_needs" };
+      if (r.ok && "suggestions" in r) { this.suggestion = { day, list: r.suggestions ?? [], unmet: r.unmet ?? [] }; this.note = null; } else this.said(r, "wf_ok_saved");
+    }
+    else if (k === "plansg" && this.suggestion) { const r = P.planSuggested(this.suggestion.list, who); this.said(r.failed?.length ? { ok: false, why: r.failed[0]!.why } : r, "py_ok_planned", { n: r.value ?? 0 }); if (!r.failed?.length) this.suggestion = null; }
+    else if (k === "dropsg") this.suggestion = null;
+    else if (k === "timerules") {
+      const vals = PY_WT.map((x) => { const raw = (f[`wt_${x}`] ?? "").trim(); return raw === "" ? null : pyWhole(raw) ?? -1; });
+      const w = Object.fromEntries(PY_WT.map((x, i) => [x, vals[i]!])) as unknown as WorkTime;
+      this.said(P.setTimeRules((f["wtc"] ?? "").trim().toUpperCase(), w, who), "wf_ok_saved");
+    }
     else if (k === "sheet") {
       const rows = this.grid().filled(), lines = rows.map((r) => ({ day: (r["day"] ?? "").trim(), minutes: pyMinutes(r["hours"]) ?? -1, project: r["project"] ?? "" }));
       const res = lines.some((l) => l.minutes < 0) ? { ok: false, why: "pay_why_times" } : P.submitTimesheet({ person: f["tsp"] ?? this.people()[0]?.[0] ?? "", week: (f["tsw"] ?? "").trim(), lines }, who);

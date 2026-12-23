@@ -1,0 +1,25 @@
+{
+ "version": 1,
+ "agreed": "Owner, 19 November 2026: TRACKING UPDATE, master blueprint 72.3 (one Track home: everything a person waits on, from every service and business, newest and most urgent first; Needs you with one button); built in section 7, row 72.9.",
+ "rules": [
+  "The list is worked out from the trackers of catalog/tracking.v1.json only; this file never adds a step or a status.",
+  "Every step a kind waits on the customer for (waits_on_customer) has its one button here, so nothing says it waits for the person without saying what to do.",
+  "A step in needs with unless_child does not wait for the person while a tracker of that kind is under it (an order that a rider brings is never 'collect it').",
+  "A part followed inside another item (a delivery inside its order) shows once, inside that item.",
+  "No identifier, address, phone number, rider or position ever shows; a button opens a page of the person's own account."
+ ],
+ "groups": ["needs_you", "in_progress", "earlier"],
+ "earlier_days": 30,
+ "earlier_max": 20,
+ "filter_from_kinds": 2,
+ "needs": {
+  "order": { "ready": { "act": "collect", "page": "/collect", "unless_child": "delivery" } },
+  "repair": { "ready": { "act": "collect", "page": "/collect" } },
+  "invoice": { "issued": { "act": "pay", "page": "/invoices" }, "partly_paid": { "act": "pay", "page": "/invoices" } },
+  "signature_request": { "sent_for_signing": { "act": "sign", "page": "/documents" } },
+  "document_request": { "doc_asked": { "act": "send", "page": "/documents" } },
+  "queue_ticket": { "called": { "act": "ticket", "page": "/tickets" } },
+  "data_request": { "ready_to_download": { "act": "download", "page": "/privacy" } }
+ },
+ "acts": { "collect": "th_collect", "pay": "th_pay", "sign": "th_sign", "send": "th_send", "ticket": "th_ticket", "download": "th_download" }
+}

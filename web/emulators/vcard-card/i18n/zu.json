@@ -4,10 +4,11 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "141138e429e2b5cb9211d87050704603937403679870373b5268b0d257b1b751",
+ "source_sha256": "f249df47f046d7333e095637fd80d6f0dbf501ceee40dd545f2c10e9ddaf2d66",
  "texts": {
   "title": "I-LynkVCard njengekhadi langempela",
   "vc_failed": "Uzakwethu akaligunyazanga. Akukho okukhokhisiwe.",
+  "vc_month": "{amount} ngenyanga",
   "vc_my_card": "Ikhadi lami",
   "vc_sample_note": "Ikhadi lesibonelo: inombolo, igama nezinsuku kuyizibambi-ndawo ezingasebenzi neze.",
   "vc_twelve": "Amakhadi ayishumi nambili"

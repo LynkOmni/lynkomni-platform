@@ -99,5 +99,33 @@
    "payslips"
   ],
   "rule": "LynkHR owns these. Pay reaches LynkAcc only as the run's journal through LiveBooks; LynkProj sees project hours and cost only as frozen copies."
+ },
+ "rosters": {
+  "open_shift_states": [
+   "open",
+   "claimed",
+   "filled",
+   "withdrawn"
+  ],
+  "swap_states": [
+   "asked",
+   "accepted",
+   "approved",
+   "refused",
+   "withdrawn"
+  ],
+  "demand": {
+   "slot_minutes": 60,
+   "shift_minutes": 480,
+   "min_shift_minutes": 240,
+   "label": "suggestion"
+  },
+  "work_time_fields": [
+   "daily_max_minutes",
+   "weekly_max_minutes",
+   "break_after_minutes",
+   "break_minutes"
+  ],
+  "rule": "LynkAttend's rosters (leader gaps shift_swaps, demand_scheduling and country_time_rules, section 6). An open shift is posted by someone who manages people that day; a person on staff that day claims it for themselves and their manager (never the person) approves. A person offers only their own shift; the person asked accepts, then a manager of both (neither of them) approves and the shift moves. Every rule is checked for whoever will work the shift, at each step: no overlap, the longest shift, rest time, and the working-time limits. The limits are the organisation's own, and a country pack's (people.work_time) only once confirmed for that country; for each limit the stricter one applies and the screen says where it comes from. A suggested roster covers the people needed in each hour from the people the manager may plan, the person with the fewest minutes that week first, keeping every rule; it is labelled a suggestion, hours nobody can cover are listed, and nothing is planned until a manager plans it, each shift checked again. LynkAssist never decides who works."
  }
 }

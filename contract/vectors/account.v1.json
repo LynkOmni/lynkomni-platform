@@ -72,7 +72,9 @@
    "attendance",
    "tickets",
    "answers",
-   "panel"
+   "panel",
+   "scan",
+   "me"
   ]
  },
  "recovery": [

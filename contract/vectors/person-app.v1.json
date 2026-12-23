@@ -1,0 +1,396 @@
+{
+ "version": 1,
+ "description": "What a scanned or typed code opens. core/person_app.py read_code is the reference; ts/src/personscan.ts readCode must agree.",
+ "codes": [
+  {
+   "text": "https://pay.lynkomni.com/listings/LOLST-2026-1222-0014",
+   "expect": {
+    "kind": "pay",
+    "host": "pay.lynkomni.com",
+    "path": "/listings/LOLST-2026-1222-0014",
+    "value": "LOLST-2026-1222-0014",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://pay.lynkomni.com/quotes/LOQUO-2026-1222-0022",
+   "expect": {
+    "kind": "pay",
+    "host": "pay.lynkomni.com",
+    "path": "/quotes/LOQUO-2026-1222-0022",
+    "value": "LOQUO-2026-1222-0022",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "  HTTPS://PAY.LYNKOMNI.COM/listings/LOLST-2026-1222-0014  ",
+   "expect": {
+    "kind": "pay",
+    "host": "pay.lynkomni.com",
+    "path": "/listings/LOLST-2026-1222-0014",
+    "value": "LOLST-2026-1222-0014",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "pay.lynkomni.com/listings/LOLST-2026-1222-0014",
+   "expect": {
+    "kind": "pay",
+    "host": "pay.lynkomni.com",
+    "path": "/listings/LOLST-2026-1222-0014",
+    "value": "LOLST-2026-1222-0014",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://pay.lynkomni.com/listings/LOLST-2026-1222-0015",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://pay.lynkomni.com/listings/LOQUO-2026-1222-0022",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "http://pay.lynkomni.com/listings/LOLST-2026-1222-0014",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://pay.lynkomni.com:8443/listings/LOLST-2026-1222-0014",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://me@pay.lynkomni.com/listings/LOLST-2026-1222-0014",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://pay.lynkomni.com/listings/LOLST-2026-1222-0014?amount=1",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://pay.lynkomni.com/listings/LOLST-2026-1222-0014#x",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://shop.lynkomni.com/track/LOSHP-2026-1222-0030",
+   "expect": {
+    "kind": "collect",
+    "host": "shop.lynkomni.com",
+    "path": "/track/LOSHP-2026-1222-0030",
+    "value": "LOSHP-2026-1222-0030",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://shop.lynkomni.com/track/LOORD-2026-1222-0048",
+   "expect": {
+    "kind": "open",
+    "host": "shop.lynkomni.com",
+    "path": "/track/LOORD-2026-1222-0048",
+    "value": "LOORD-2026-1222-0048",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://shop.lynkomni.com/green.market/queue",
+   "expect": {
+    "kind": "join_queue",
+    "host": "shop.lynkomni.com",
+    "path": "/green.market/queue",
+    "value": "green.market",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://shop.lynkomni.com/green..market/queue",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://shop.lynkomni.com/Green.Market/queue",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://shop.lynkomni.com/gm/queue",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://shop.lynkomni.com/green.market",
+   "expect": {
+    "kind": "open",
+    "host": "shop.lynkomni.com",
+    "path": "/green.market",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://app.lynkomni.com/business/emulators?code=K7M2QX",
+   "expect": {
+    "kind": "connect_emulator",
+    "host": "app.lynkomni.com",
+    "path": "/business/emulators",
+    "value": "K7M2QX",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://app.lynkomni.com/business/emulators?code=k7m2qx",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://app.lynkomni.com/business/emulators?code=K7M2",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://app.lynkomni.com/business/emulators?code=K7M2QX&next=/x",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://staff.lynkomni.com/partner-hub",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://api.lynkomni.com/v1",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://hub.lynkomni.com/",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://lynkomni.com/booking",
+   "expect": {
+    "kind": "open",
+    "host": "lynkomni.com",
+    "path": "/booking",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://lynkomni.com",
+   "expect": {
+    "kind": "open",
+    "host": "lynkomni.com",
+    "path": "/",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://example.com/pay",
+   "expect": {
+    "kind": "outside",
+    "host": "example.com",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://lynkomni.com.example.com/pay",
+   "expect": {
+    "kind": "outside",
+    "host": "lynkomni.com.example.com",
+    "path": "",
+    "value": "",
+    "look_alike": true
+   }
+  },
+  {
+   "text": "https://lynk-omni.com/listings/1",
+   "expect": {
+    "kind": "outside",
+    "host": "lynk-omni.com",
+    "path": "",
+    "value": "",
+    "look_alike": true
+   }
+  },
+  {
+   "text": "javascript:alert(1)",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "WIFI:S:Shop;T:WPA;P:secret;;",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "   ",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "hello",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://pay.lynkomni.com/listings/111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://pay.lynkomni.com/../listings/LOLST-2026-1222-0014",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  },
+  {
+   "text": "https://pay.lynkomni.com/%2e%2e/listings/LOLST-2026-1222-0014",
+   "expect": {
+    "kind": "unknown",
+    "host": "",
+    "path": "",
+    "value": "",
+    "look_alike": false
+   }
+  }
+ ]
+}

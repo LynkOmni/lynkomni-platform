@@ -84,6 +84,7 @@
 /* Editable tables (ts/src/datagrid.ts) and the output buttons (ts/src/outputs.ts). A row with a problem says why right under it. */
 /* An editable grid measures its own space: one row per line across while it fits, small cards (each cell named) only below 440 px. */
 .dg-wrap { container-type: inline-size; inline-size: 100%; }
+.dg-wrap > .of-stack td { overflow-wrap: anywhere; }   /* a list with many columns and long words still fits its room: a cell wraps before the table grows past it (found on the supplier list in Ukrainian) */
 .dg { inline-size: 100%; }
 .dg td { vertical-align: top; }
 @container (max-width: 440px) {
@@ -184,3 +185,36 @@
 .pt-look.bd-branded .gl-tile { background: var(--brand-subtle); color: var(--brand-on-subtle); }
 .pt-look.bd-branded .primary { background: var(--brand-fill); color: var(--brand-on-fill); border-color: var(--brand-fill); }
 .pt-from { margin: 0; font-weight: 600; color: var(--brand-ink, var(--text-secondary)); }
+/* LynkHR talent (section 6): a LynkAssist draft box and the staff ID card (ts/src/talentview.ts) */
+.tl-draftbox { display: flex; flex-direction: column; gap: 8px; padding: 12px; margin-block: 8px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); }
+.tl-draft { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+.tl-card { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 2px; align-items: center; max-inline-size: 340px; padding: 16px; margin-block: 8px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--brand-subtle); color: var(--text-primary); }
+.tl-card > p { grid-column: 2; margin: 0; overflow-wrap: anywhere; }
+.tl-card-pic { grid-row: 1 / span 4; inline-size: 56px; block-size: 56px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-secondary); }
+.tl-card-pic svg { inline-size: 32px; block-size: 32px; }
+.tl-card-name { font: 700 16px var(--font-heading); }
+.tl-card-id { font: 600 13px var(--font-body); color: var(--text-secondary); }
+/* LynkProj's draft status summary (ts/src/demandview.ts): a calm box that reads as a draft to check, never a sent message. */
+.dm-draftbox { border: 1px dashed var(--border-strong); border-radius: var(--radius-card); padding: 12px 16px; background: var(--bg-subtle); }
+.dm-draftbox p { margin: 0; margin-block-end: 6px; }
+.dm-draftbox p:last-child { margin-block-end: 0; }
+/* LynkFiles' generated document (ts/src/agreeview.ts): the exact text that was generated, shown as a sheet. */
+.ag-doc { border: 1px solid var(--border-strong); border-radius: var(--radius-card); padding: 12px 16px; background: var(--bg-surface); margin-block-start: 8px; }
+.ag-doc p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* LynkHR talent (section 6): a LynkAssist draft box and the staff ID card (ts/src/talentview.ts) */
+.tl-draftbox { display: flex; flex-direction: column; gap: 8px; padding: 12px; margin-block: 8px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); }
+.tl-draft { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+.tl-card { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 2px; align-items: center; max-inline-size: 340px; padding: 16px; margin-block: 8px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--brand-subtle); color: var(--text-primary); }
+.tl-card > p { grid-column: 2; margin: 0; overflow-wrap: anywhere; }
+.tl-card-pic { grid-row: 1 / span 4; inline-size: 56px; block-size: 56px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-card); background: var(--bg-surface); color: var(--text-secondary); }
+.tl-card-pic svg { inline-size: 32px; block-size: 32px; }
+.tl-card-name { font: 700 16px var(--font-heading); }
+.tl-card-id { font: 600 13px var(--font-body); color: var(--text-secondary); }
+/* LynkProj's draft status summary (ts/src/demandview.ts): a calm box that reads as a draft to check, never a sent message. */
+.dm-draftbox { border: 1px dashed var(--border-strong); border-radius: var(--radius-card); padding: 12px 16px; background: var(--bg-subtle); }
+.dm-draftbox p { margin: 0; margin-block-end: 6px; }
+.dm-draftbox p:last-child { margin-block-end: 0; }
+/* LynkFiles' generated document (ts/src/agreeview.ts): the exact text that was generated, shown as a sheet. */
+.ag-doc { border: 1px solid var(--border-strong); border-radius: var(--radius-card); padding: 12px 16px; background: var(--bg-surface); margin-block-start: 8px; }
+.ag-doc p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.of-field > .note + button { margin-block-start: 6px; align-self: flex-start; }   /* a button under a field note never touches it (found on Bills in: It is right) */

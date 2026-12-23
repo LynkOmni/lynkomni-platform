@@ -1,7 +1,7 @@
 /** LynkAcc's working books (owner rule 2026-12-02: every service takes in real data, processes it by its rules and delivers real
  *  results). One business's books as they are kept in the browser and on devices: every number on a LynkAcc screen comes from the
  *  entries made here, never from typed figures. Each action checks its input, applies the rules of catalog/books.v1.json through
- *  books.ts, posts a balanced journal on the chart of contract/chart-of-accounts.v16.json and writes a line in the trail (what came
+ *  books.ts, posts a balanced journal on the chart of contract/chart-of-accounts.v17.json and writes a line in the trail (what came
  *  in, which rule acted, what was posted). The cloud service services/accounting.py applies the same rules to the same events.
  *  Rules kept: money is aclWhole minor units; a journal must balance and name real accounts; nothing posts on or before the lock
  *  date; the person who enters a bill, claim, journal or lock date never approves it and the approver's role must be allowed for
@@ -1369,6 +1369,17 @@ export class LiveBooks {
     if (!o.ref.trim() || this.entries.some((e) => e.kind === "stock_count" && e.ref === o.ref.trim())) return aclNo("acl_why_twice");
     const acct = o.transit ? "1210" : "1200", n = Math.abs(o.amount), lines: Line[] = o.amount > 0 ? [[acct, n, 0], ["5010", 0, n]] : [["5010", n, 0], [acct, 0, n]];
     return this.post("stock_count", o.date, o.ref.trim(), lines, o.by);
+  }
+  /** What a production order moves (catalog/making.v1.json order): materials from stock and time and overhead from running costs into
+   *  work in progress, good units into stock at standard, what is left to production variances, and rework time. Once per number;
+   *  a negative amount goes the other way (material back to stock, a cost below standard). */
+  production(o: { kind: "material" | "absorbed" | "finished" | "variance" | "rework"; date: string; ref: string; amount: number; by: string }): Result {
+    if (!aclWhole(o.amount) || !o.amount) return aclNo("acl_why_amount");
+    const kind = `making_${o.kind}`, ref = o.ref.trim(), n = Math.abs(o.amount);
+    if (!ref || this.entries.some((e) => e.kind === kind && e.ref === ref)) return aclNo("acl_why_twice");
+    const A = { material: ["1220", "1200"], absorbed: ["1220", "6970"], finished: ["1200", "1220"], variance: ["5020", "1220"], rework: ["5020", "6970"] }[o.kind] as [string, string];
+    const [d, c] = o.amount > 0 ? A : [A[1], A[0]];
+    return this.post(kind, o.date, ref, [[d, n, 0], [c, 0, n]], o.by);
   }
   /** Net wages paid from the bank, on the payment partner's confirmation of LynkHR's wages file (what the run owed, now paid). */
   wagesPaid(o: { date: string; ref: string; amount: number; by: string }): Result {

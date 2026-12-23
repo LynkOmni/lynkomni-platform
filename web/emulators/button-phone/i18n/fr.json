@@ -35,7 +35,7 @@
   "bp_kind_button": "Téléphone à touches avec l'application",
   "bp_kind_feature": "Téléphone simple (application allégée)",
   "bp_limits": "Ajoutez une adresse e-mail dans l'application ou en boutique pour utiliser les versements, les cartes et le change.",
-  "bp_link_sent": "Nous vous avons envoyé un lien par SMS. Ouvrez-le sur un téléphone avec internet.",
+  "bp_link_sent": "Nous vous avons envoyé un lien par SMS. Ouvrez-le sur un téléphone avec Internet.",
   "bp_locked": "Trop de codes PIN incorrects. Votre compte est bloqué, rien n'a été supprimé. Récupérez-le en ligne ou demandez au propriétaire.",
   "bp_low_rice": "Stock bas : riz 1 kg",
   "bp_messages": "{n}. Messages ({count})",

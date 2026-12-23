@@ -512,7 +512,10 @@ export class AccView {
     return `${box}${head}${noticeHtml(this.t, { level: "success", text: this.t("acl_file_ok") })}${bal}<div class="acl-acts"><button class="primary" data-act="of:acc:fileuse">${aclEsc(this.t(kind === "stmt" ? "acl_add_file_lines" : "acl_file_to_table", { n: f.rows.length }))}</button><button class="secondary" data-act="of:acc:filedrop">${aclEsc(this.t("acl_file_drop"))}</button></div>`;
   }
   /** A file chosen in a file box: its type from its bytes (programs refused), read, then checked by the Move in rules. */
+  /** A file meant for another LynkAcc page (bills received): that page takes it. */
+  otherFiles: ((key: string, name: string, bytes: Uint8Array) => boolean) | null = null;
   async fileIn(key: string, name: string, bytes: Uint8Array): Promise<boolean> {
+    if (this.otherFiles?.(key, name, bytes)) return true;
     if (key.startsWith("of:gl:ev:")) {   // evidence for a bank adjustment (catalog/gl.v1.json reconciliation): kept with its line
       this.books.actor = this.who;
       this.said(this.books.attach(key.slice(9), { name, type: sniffType(bytes), size: bytes.length }, this.who), "acl_ok_doc");
@@ -651,7 +654,7 @@ export class AccView {
       ${this.books.entries.length ? this.outRow("acc_journal") : ""}
       ${led ? `<table class="of-table"><thead><tr><th>${aclEsc(this.t("of_col_date"))}</th><th>${aclEsc(this.t("of_col_record"))}</th><th>${aclEsc(this.t("of_col_what"))}</th><th class="of-num">${aclEsc(this.t("of_col_amount"))}</th><th class="of-num">${aclEsc(this.t("acl_running"))}</th></tr></thead><tbody>${led}</tbody></table>` : `<p class="note">${aclEsc(this.t("acl_no_moves"))}</p>`}${this.docsHtml()}${this.auditHtml()}`;
   }
-  private kindWord(kind: string): string { return kind.startsWith("adj_") ? this.t(kind === "adj_accrual_back" ? "acl_e_accrual_back" : `acl_adj_${kind.slice(4)}`) : this.t(`acl_e_${kind}`); }
+  private kindWord(kind: string): string { return kind.startsWith("making_") ? this.t("acl_e_making") : kind.startsWith("adj_") ? this.t(kind === "adj_accrual_back" ? "acl_e_accrual_back" : `acl_adj_${kind.slice(4)}`) : this.t(`acl_e_${kind}`); }
   private grid(head: readonly string[], rows: string[][], num: readonly number[] = []): string {
     const wide = head.length > 4 ? " acl-wide" : "";
     return `<div class="acl-wrap${wide}"><table class="of-table of-stack"><thead><tr>${head.map((h, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${aclEsc(this.t(h))}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${aclEsc(this.t(head[i] ?? ""))}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -970,6 +973,8 @@ export class AccView {
   private booksOf(id: string): LiveBooks { return id === this.cur ? this.books : LiveBooks.restore(this.team, this.c.keep?.get(id === "main" ? ACC_KEEP : `${ACC_KEEP}.e.${id}`) ?? null); }
   /** The other companies of the group, for a charge between group companies (ts/src/glview.ts). */
   otherCompanies(): { id: string; name: string }[] { return this.grp.cos.filter((c) => c.id !== this.cur).map((c) => ({ id: c.id, name: c.name })); }
+  /** Every company of the group, this one included (ts/src/grouppayview.ts). */
+  groupCompanies(): { id: string; name: string }[] { this.grpLoad(); return this.grp.cos.map((c) => ({ id: c.id, name: c.name })); }
   /** Another company's books, and keeping them after a change written there. */
   companyBooks(id: string): LiveBooks { return this.booksOf(id); }
   keepCompany(id: string, b: LiveBooks): void { if (id === this.cur) return; this.c.keep?.set(id === "main" ? ACC_KEEP : `${ACC_KEEP}.e.${id}`, b.snapshot()); }

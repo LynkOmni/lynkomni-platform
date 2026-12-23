@@ -21,12 +21,15 @@ export interface Prepay { id: string; supplier: string; amount: number; ref: str
 export interface Repeat { id: string; supplier: string; account: string; net: number; taxBp: number; every: "month" | "quarter" | "year"; next: string; prefix: string; made: string[]; by: string }
 export type PayState = "prepared" | "sent" | "accepted" | "confirmed" | "failed";
 export interface PayItem { kind: "bill" | "prepay"; supplier: string; bills: string[]; prepay: string | null; amount: number; state: PayState; why: string; e2e: string }
-export interface PayRunX { id: string; dueBy: string; items: PayItem[]; left: { supplier: string; bill: string; why: string }[]; total: number; by: string; approvedBy: string | null; state: typeof P2P.payment_run.states[number]; file: string; ref: string }
+export interface PayRunX { id: string; dueBy: string; items: PayItem[]; left: { supplier: string; bill: string; why: string }[]; total: number; by: string; approvedBy: string | null; state: typeof P2P.payment_run.states[number]; file: string; ref: string; withdrawn?: { by: string; why: string } }
 export interface Remittance { id: string; run: string; supplier: string; amount: number; bills: string[]; day: string }
 /** The licensed payment partner (provider ledger bank_transfer). The sandbox keeps the file and answers nothing by itself: the cloud
  *  writes each payment's answer (accepted, confirmed or failed) through answer(). */
 export interface BankRail { submit(file: string, runId: string): { ok: boolean; ref?: string; why?: string } }
 export class SandboxBankRail implements BankRail { files: { run: string; file: string }[] = []; submit(file: string, runId: string) { this.files.push({ run: runId, file }); return { ok: true, ref: `SBX-${this.files.length}` }; } }
+
+/** The account a run pays from: the business's own, by IBAN or, where a country has none, by account number and bank code. */
+export interface ApDebtor { name: string; iban?: string; account?: string; bankCode?: string; currency: string }
 
 const DEC = (GL as unknown as { decimals: Record<string, number> }).decimals;
 /** Minor units as the exact decimal text a bank file needs (never a float). */
@@ -47,10 +50,19 @@ const apAddMonths = (d: string, n: number): string => {
 export class LiveAP {
   meta: BillMeta[] = []; notes: ApNote[] = []; prepays: Prepay[] = []; repeats: Repeat[] = []; runs: PayRunX[] = []; remittances: Remittance[] = [];
   rail: BankRail = new SandboxBankRail();
+  /** The company's short code in a group (ts/src/grouppaylive.ts): it goes into run numbers, so two companies' payments never share a
+   *  reference at the payment partner. Empty for a business on its own. */
+  code = "";
+  /** What only the group knows: a bill it holds out of every run with the reason, and an account that is not this company's own. */
+  holdOut: (billId: string) => string | null = () => null; notOurs: (debtor: ApDebtor) => string | null = () => null;
+  /** The company's approved account in its group (null: none, or a business on its own, which types it on the page). */
+  own: () => ApDebtor | null = () => null;
+  /** The same company's books opened again (after another company was open). */
+  use(b: LiveBooks): void { this.books = b; }
   private n = 0;
   constructor(public people: readonly ApPerson[], private books: LiveBooks, public sups: LiveSuppliers, private today: () => string) {}
   private role = (who: string): string => this.people.find((p) => p.id === who)?.role ?? "";
-  private id(p: string): string { this.n++; return `${p}-${1000 + this.n}`; }
+  private id(p: string): string { this.n++; return `${p}-${this.code ? `${this.code}-` : ""}${1000 + this.n}`; }
   bill = (id: string): Bill | undefined => this.books.bills.find((b) => b.id === id);
   metaOf = (id: string): BillMeta | undefined => this.meta.find((m) => m.id === id);
   /** What is still to pay on a bill now: what is open on its line in the suppliers account (retention held back is not). */
@@ -197,7 +209,7 @@ export class LiveAP {
       const owe = this.payable(b);
       if (owe <= 0) continue;
       if (!["approved", "part_approved"].includes(b.state)) { left.push({ supplier: b.supplier, bill: b.number, why: "ap_why_not_approved" }); continue; }
-      const why = this.sups.mayPay(b.supplier);
+      const why = this.sups.mayPay(b.supplier) ?? this.holdOut(b.id);
       if (why) { left.push({ supplier: b.supplier, bill: b.number, why }); continue; }
       const it = bySup.get(b.supplier) ?? { kind: "bill", supplier: b.supplier, bills: [], prepay: null, amount: 0, state: "prepared", why: "", e2e: "" };
       it.bills.push(b.number); it.amount += owe; bySup.set(b.supplier, it);
@@ -219,8 +231,18 @@ export class LiveAP {
     r.approvedBy = who; r.state = "approved";
     return { ok: true, id };
   }
+  /** Takes back a run that has not been sent (any reason but silence): its bills and prepayments wait for the next run. */
+  withdraw(id: string, who: string, reason: string): ApRes {
+    const r = this.run(id);
+    if (!r || !["prepared", "approved"].includes(r.state)) return { ok: false, why: "acl_why_state" };
+    if (!["owner", "manager", "accountant"].includes(this.role(who)) && who !== r.by) return { ok: false, why: "acl_why_role" };
+    if (!reason.trim()) return { ok: false, why: "so_why_reason" };
+    r.state = "withdrawn"; r.withdrawn = { by: who, why: reason.trim() };
+    for (const x of r.items) if (x.prepay) this.prepays.find((p) => p.id === x.prepay)!.state = "approved";
+    return { ok: true, id };
+  }
   /** The run's ISO 20022 pain.001 credit transfer file (the business's own account as the debtor; the supplier's approved bank). */
-  bankFile(id: string, debtor: { name: string; iban: string; currency: string }): string {
+  bankFile(id: string, debtor: ApDebtor): string {
     const r = this.run(id);
     if (!r) return "";
     const items = r.items.filter((x) => x.state === "prepared"), sum = items.reduce((s, x) => s + x.amount, 0), cur = debtor.currency;
@@ -231,12 +253,14 @@ export class LiveAP {
       return `<CdtTrfTxInf><PmtId><EndToEndId>${apX(x.e2e)}</EndToEndId></PmtId><Amt><InstdAmt Ccy="${apX(cur)}">${apMajorText(x.amount, cur)}</InstdAmt></Amt>${agent}<Cdtr><Nm>${apX(s.legal_name)}</Nm></Cdtr><CdtrAcct><Id>${acct}</Id></CdtrAcct><RmtInf><Ustrd>${apX(what.slice(0, 140))}</Ustrd></RmtInf></CdtTrfTxInf>`;
     }).join("");
     return `<?xml version="1.0" encoding="UTF-8"?><Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.001.001.09"><CstmrCdtTrfInitn><GrpHdr><MsgId>${apX(r.id)}</MsgId><CreDtTm>${this.today()}T00:00:00</CreDtTm><NbOfTxs>${items.length}</NbOfTxs><CtrlSum>${apMajorText(sum, cur)}</CtrlSum><InitgPty><Nm>${apX(debtor.name)}</Nm></InitgPty></GrpHdr>`
-      + `<PmtInf><PmtInfId>${apX(r.id)}</PmtInfId><PmtMtd>TRF</PmtMtd><NbOfTxs>${items.length}</NbOfTxs><CtrlSum>${apMajorText(sum, cur)}</CtrlSum><ReqdExctnDt><Dt>${this.today()}</Dt></ReqdExctnDt><Dbtr><Nm>${apX(debtor.name)}</Nm></Dbtr><DbtrAcct><Id><IBAN>${apX(debtor.iban.replace(/\s+/g, "").toUpperCase())}</IBAN></Id></DbtrAcct><DbtrAgt><FinInstnId/></DbtrAgt>${tx}</PmtInf></CstmrCdtTrfInitn></Document>`;
+      + `<PmtInf><PmtInfId>${apX(r.id)}</PmtInfId><PmtMtd>TRF</PmtMtd><NbOfTxs>${items.length}</NbOfTxs><CtrlSum>${apMajorText(sum, cur)}</CtrlSum><ReqdExctnDt><Dt>${this.today()}</Dt></ReqdExctnDt><Dbtr><Nm>${apX(debtor.name)}</Nm></Dbtr><DbtrAcct><Id>${debtor.iban ? `<IBAN>${apX(debtor.iban.replace(/\s+/g, "").toUpperCase())}</IBAN>` : `<Othr><Id>${apX((debtor.account ?? "").replace(/\s+/g, ""))}</Id></Othr>`}</Id></DbtrAcct><DbtrAgt>${!debtor.iban && debtor.bankCode ? `<FinInstnId><Othr><Id>${apX(debtor.bankCode)}</Id></Othr></FinInstnId>` : "<FinInstnId/>"}</DbtrAgt>${tx}</PmtInf></CstmrCdtTrfInitn></Document>`;
   }
   /** Sends the approved run's file through the payment partner; a supplier whose bank changed or was blocked since is taken out first. */
-  send(id: string, debtor: { name: string; iban: string; currency: string }): ApRes {
+  send(id: string, debtor: ApDebtor): ApRes {
     const r = this.run(id);
     if (!r || r.state !== "approved") return { ok: false, why: "acl_why_state" };
+    const wrong = this.notOurs(debtor);
+    if (wrong) return { ok: false, why: wrong };
     for (const x of r.items) { const why = this.sups.mayPay(x.supplier); if (why) { x.state = "failed"; x.why = why; if (x.prepay) this.prepays.find((p) => p.id === x.prepay)!.state = "approved"; } }
     if (!r.items.some((x) => x.state === "prepared")) { r.state = "failed"; return { ok: false, why: "acl_why_nothing_due" }; }
     r.file = this.bankFile(id, debtor);

@@ -32,7 +32,7 @@ def uses_shell(emulator):
 
 # Word folders a page carries when it uses the module anywhere, even through another shared part (the footer and the
 # shell use ts/src/names.ts): every Lynk name a page shows must carry its plain word (catalog/names.v1.json).
-DEEP_WORDS = (("errorbox", os.path.join("web", "fields")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")), ("outlink", os.path.join("web", "outlink")), ("permissions", os.path.join("web", "permissions")), ("portalbuyer", os.path.join("web", "portal")), ("supplierpage", os.path.join("web", "portal")), ("suggestview", os.path.join("web", "suggest")), ("blogview", os.path.join("web", "blog")), ("ideasview", os.path.join("web", "ideas")), ("menuorder", os.path.join("web", "menuorder")))
+DEEP_WORDS = (("errorbox", os.path.join("web", "fields")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")), ("outlink", os.path.join("web", "outlink")), ("permissions", os.path.join("web", "permissions")), ("portalbuyer", os.path.join("web", "portal")), ("supplierpage", os.path.join("web", "portal")), ("suggestview", os.path.join("web", "suggest")), ("blogview", os.path.join("web", "blog")), ("ideasview", os.path.join("web", "ideas")), ("menuorder", os.path.join("web", "menuorder")), ("personframe", os.path.join("web", "person")), ("personframe", os.path.join("web", "navigation")))
 
 
 def imported_modules(emulator):
@@ -381,6 +381,23 @@ def plan_features(family):
     return out
 
 
+def _gone_paths():
+    """Website addresses removed for good (catalog/addresses.v1.json system gone): they answer with the designed gone page."""
+    with open(os.path.join(ROOT, "catalog", "addresses.v1.json"), encoding="utf-8") as f:
+        return list(json.load(f)["system"].get("gone", {}).get("paths", []))
+
+
+def _site_contacts():
+    """The email address each website page shows (catalog/contacts.v1.json shown_on): never typed in a page."""
+    with open(os.path.join(ROOT, "catalog", "contacts.v1.json"), encoding="utf-8") as f:
+        c = json.load(f)
+    out = {}
+    for e in c["inbound"]:
+        if str(e.get("shown_on", "")).startswith("/"):
+            out.setdefault(e["shown_on"], []).append(e["address"])
+    return out
+
+
 def site():
     """The website (build section 5, catalog/site.v1.json): every product with its page, Lynk name, menu group, plans and prices in
     whole US cents (services/billing.py FAMILIES), its picture in both themes, and its availability gate; the pages built so far."""
@@ -419,6 +436,8 @@ def site():
     suite = {"members": list(billing.SUITE_MEMBERS), "family": "lynksuite"}
     return {"site": {"open": open_, "counts": counts, "recommended": reg["recommended_tier"]["tier"], "yearlyMonths": billing.YEARLY_MONTHS, "suite": suite, "chart": chart, "products": out, "groups": [{"id": g["id"], "label": g["label_key"], "families": g["families"]} for g in groups],
                      "pages": [{k: v for k, v in p.items() if k in ("url", "kind", "title_key", "description_key", "breadcrumb", "langs")} for p in pages if p["breadcrumb"][-1] in built],
+                     "planned": sorted(p["breadcrumb"][-1] for p in pages if p["breadcrumb"][-1] not in built),
+                     "gone": _gone_paths(), "solutions": reg["solutions"]["pages"], "contacts": _site_contacts(),
                      "storage": _storage_lite()}}
 
 

@@ -39,6 +39,8 @@ import { NAME_INFO_KEYS } from "../../../ts/src/nameinfo.js";
 import { Tracking } from "../../../ts/src/tracking.js";
 import { REGISTER } from "../../../ts/src/tracking.generated.js";
 import { towerHtml, exceptionsHtml, scanHtml, extraStepsHtml } from "../../../ts/src/trackview.js";
+import { trackRequestsHtml, trackTakeHtml } from "../../../ts/src/tracklinks.js";
+import type { AskRow, DeskLook } from "../../../ts/src/tracklinks.js";
 import type { TowerLook } from "../../../ts/src/trackview.js";
 import { SHARED_PAGES, sampleShared, sharedPage, sharedAct, sharedInput, plansLimitsHtml } from "../../../ts/src/sharedview.js";
 import type { SharedLook, SharedPage, ConsentLink } from "../../../ts/src/sharedview.js";
@@ -238,14 +240,27 @@ trkSample();
 const TS: { item: string; step: string; proof: string; result: { ok: boolean; event: string | null; why: string[] } | null; extra: { id: string; label: string }[]; draft: string } =
   { item: "delivery|d1", step: "on_the_way", proof: "", result: null, extra: [], draft: "" };
 const towerLook = (): TowerLook => ({ t, esc, icon, chip, time: (x) => C.clock(Date.parse(x)), name: (_k, r) => TRK_NAMES[r] ?? r });
+/** What customers asked from their tracking link, and which requests this business takes (ts/src/tracklinks.ts; the cloud keeps
+ *  both: services/track_links.py). The owner is signed in here, so the switches can be changed. Sample requests. */
+const TK: { take: Record<string, boolean>; rows: AskRow[] } = { take: { new_time: true, pickup: true },
+  rows: [{ id: "a1", kind: "order", record: "o1", action: "new_time", choice: "1:afternoon" }, { id: "a2", kind: "delivery", record: "d1", action: "place", choice: "sample" }, { id: "a3", kind: "order", record: "o2", action: "problem", choice: "missing" }] };
+const deskLook = (): DeskLook => ({ ...towerLook(), btn: { primary: "primary", secondary: "secondary" }, mayChange: true, online: S.online, point: (id) => id, place: () => t("tl_place_hint"),
+  day: (n) => { const d = new Date((T_NOW + n * 86400) * 1000); try { return new Intl.DateTimeFormat(C.locale(), { timeZone: C.pack().tz, weekday: "long", day: "numeric", month: "long" }).format(d); } catch { return d.toISOString().slice(0, 10); } } });
+function tlkAct(a: string): boolean {
+  if (!a.startsWith("tlk:")) return false;
+  const [, k = "", v = "", yes = ""] = a.split(":");
+  if (k === "answer" && S.online && TK.rows.some((r) => r.id === v)) { TK.rows = TK.rows.filter((r) => r.id !== v); LOG.emit("TrackingRequestAnswered", { ask_id: v, agreed: yes === "yes" }, "server"); }
+  if (k === "take") TK.take = { ...TK.take, [v]: !TK.take[v] };
+  return true;
+}
 function tracking(): string {
   const o = towerLook(), active = TRK.active(ME, T_NOW);
   const items = active.map((v) => ({ kind: v.kind, record: v.record ?? "" })).filter((x) => x.record);
   const kind = TS.item.split("|")[0] ?? "delivery";
   const steps = Object.keys(REGISTER.kinds.find((k) => k.id === kind)?.scan ?? {});
   if (!steps.includes(TS.step)) TS.step = steps[0] ?? "";
-  return `<h1>${esc(t("trk_tower"))}</h1>${exceptionsHtml(TRK.exceptions(ME, T_NOW), o)}${towerHtml(TRK.tower(ME, T_NOW), o, TRK_PRACTICE)}
-    ${scanHtml(items, steps, o, TS)}${extraStepsHtml("order", TS.extra, REGISTER.engine?.extra_steps_max ?? 5, o, TS.draft)}`;
+  return `<h1>${esc(t("trk_tower"))}</h1>${exceptionsHtml(TRK.exceptions(ME, T_NOW), o)}${trackRequestsHtml(TK.rows, deskLook())}${towerHtml(TRK.tower(ME, T_NOW), o, TRK_PRACTICE)}
+    ${scanHtml(items, steps, o, TS)}${extraStepsHtml("order", TS.extra, REGISTER.engine?.extra_steps_max ?? 5, o, TS.draft)}${trackTakeHtml(TK.take, deskLook())}`;
 }
 function trkAct(a: string): boolean {
   if (!a.startsWith("trk:")) return false;
@@ -296,7 +311,7 @@ const adSlot = (): string => !mayShow("dashboard_card", { screen: "dashboard", c
 // the office views are made from the later part the first time they are used (ts/src/later.ts): the first screen never waits for them
 const OV: OfficeView = madeLater<OfficeView>((): OfficeView => new (late<typeof OfficeView>("OfficeView"))({ projects: (page, title) => WV.port.door(page, title), portfolio: () => WV.port.P, workforce: () => WV.wf.E, payroll: () => WV.pay.P, t, money: (n) => C.money(n), icon, chip, nav: NAV, role: "owner", user: "u-owner", today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, dark: () => S.dark, country: () => S.country, ad: adSlot, online: () => S.online }));
 // ---- LynkHR, LynkProj and LynkFiles in the browser (build section 4B step 4): ts/src/workview.ts on the real rules of hr.ts, project.ts and files.ts
-const WV: WorkView = madeLater<WorkView>((): WorkView => new (late<typeof WorkView>("WorkView"))({ country: () => S.country, invoicer: () => late<typeof pfInvoicerFor>("pfInvoicerFor")(OV.inv.L), t, money: (n) => C.money(n), icon, chip, nav: NAV, today: "2026-11-25", dealPlans: () => OV.pipe.deals.plans(OV.pipe.who), contracts: () => OV.ct.draw("fl_contracts"), books: () => OV.acc.books, expenses: (page) => OV.exp.draw(page), commission: (page) => OV.com.draw(page), success: (page) => OV.cs.draw(page), revenue: (page) => OV.rev.draw(page), capital: (page) => OV.fa.draw(page), controlling: (page) => OV.co.draw(page), forecast: (page) => OV.fc.draw(page) }));
+const WV: WorkView = madeLater<WorkView>((): WorkView => new (late<typeof WorkView>("WorkView"))({ country: () => S.country, invoicer: () => late<typeof pfInvoicerFor>("pfInvoicerFor")(OV.inv.L), t, money: (n) => C.money(n), icon, chip, nav: NAV, today: "2026-11-25", dealPlans: () => OV.pipe.deals.plans(OV.pipe.who), contracts: () => OV.ct.draw("fl_contracts"), contractBook: () => OV.ct, books: () => OV.acc.books, expenses: (page) => OV.exp.draw(page), commission: (page) => OV.com.draw(page), success: (page) => OV.cs.draw(page), revenue: (page) => OV.rev.draw(page), capital: (page) => OV.fa.draw(page), controlling: (page) => OV.co.draw(page), forecast: (page) => OV.fc.draw(page) }));
 const work = (): WorkService | null => (WORK_SERVICES as readonly string[]).includes(S.place) ? (S.place as WorkService) : null;
 const office = (): OfficeService | null => (OFFICE_SERVICES as readonly string[]).includes(S.place) ? (S.place as OfficeService) : null;
 function page(): string { const o = office(), w0 = work(); if ((o || w0) && !lateReady()) { whenLate(() => draw()); return `<div class="of-room">${skeletonHtml("list", t("loading"))}</div>`; }   // the later part is still arriving
@@ -363,7 +378,7 @@ function act(a: string): void {
   const [k = "", v = ""] = a.split(":");
   if (menuNoticeAct(a)) { draw(); return; }                          // MENU ORDER: the one-time "Menus are now A to Z" notice
   if (SG.act(a, S.online)) { draw(); return; }                       // a suggestion card's choice, a first-open pick or the owner's switches
-  if (trkAct(a) || auAct(a) || sharedAct(SHV, a)) { draw(); return; }
+  if (trkAct(a) || tlkAct(a) || auAct(a) || sharedAct(SHV, a)) { draw(); return; }
   if (k === "rail") { const to = RAIL[v]; if (to) { if (to.startsWith("dsh:")) { if (DSH.act(to)) return; } else act(to); } return; }
   if (a === "launcher") { S.launcher = !S.launcher; draw(); return; }
   if (k === "office") { S.office = v; if (lateReady()) OV.reset(); draw(); return; }
@@ -387,17 +402,25 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   const OFFICE_STATES = OFFICE_SERVICES.flatMap((svc) => OFFICE_PAGES[svc].map((p) => p.id));
   const WORK_STATES = WORK_SERVICES.flatMap((svc) => WORK_PAGES[svc].map((p) => p.id));        // every LynkHR, LynkProj and LynkFiles page too        // every office page, so every check visits it
-  stateButtons($("#stateButtons"), [...PAGES, "why", "new-sale", "sg-open", "sg-first", ...OFFICE_STATES, ...WORK_STATES, ...["pj_portfolio", "pj_plan", "pj_resources", "pj_money", "pj_billing", "acc_projects", "crm_projects", "iv_projects", "hr_projects"].map((x) => `po:${x}`), ...["crm_success", "crm_renewals", "iv_subscriptions", "acc_subscriptions", "pj_onboarding"].map((x) => `cs:${x}`), "co:acc_cycles", "co:acc_costing", "ts:acc_investments", "ag:ag_runs", "inv_record", "crm_record", "crm_lead", "crm_deal", "fl_contract", "acc_send"], function onState(k: string): void {
+  stateButtons($("#stateButtons"), [...PAGES, "why", "new-sale", "sg-open", "sg-first", ...OFFICE_STATES, ...WORK_STATES, ...["pj_portfolio", "pj_plan", "pj_resources", "pj_money", "pj_billing", "acc_projects", "crm_projects", "iv_projects", "hr_projects"].map((x) => `po:${x}`), ...["pj_intake", "pj_scenarios", "pj_sprints", "pj_risk"].map((x) => `dm:${x}`), ...["pj_intake", "pj_scenarios", "pj_sprints", "pj_risk"].map((x) => `dm:${x}`), ...["crm_success", "crm_renewals", "iv_subscriptions", "acc_subscriptions", "pj_onboarding"].map((x) => `cs:${x}`), "co:acc_cycles", "co:acc_costing", "gp:ap_group_runs", "mk:mk_orders", "mk:mk_boms", "mk:mk_quality", "mk:mk_costs", "gc:gc_structure", "gc:gc_between", "gc:gc_accounts", "bf:acc_feeds", "ei:inv_einvoice", "bn:ap_bills_in", "bn1:ap_bills_in", "ts:acc_investments", "ag:ag_runs", "inv_record", "crm_record", "crm_lead", "crm_deal", "fl_contract", "acc_send"], function onState(k: string): void {
     if (!lateReady()) { whenLate(() => onState(k)); return; }   // the review buttons that open office pages wait for the later part
     OV.reset();
     const svc = OFFICE_SERVICES.find((x) => OFFICE_PAGES[x].some((p) => p.id === k));
     if (svc) { S.place = svc; S.office = k; draw(); return; }
     const wsv = WORK_SERVICES.find((x) => WORK_PAGES[x].some((p) => p.id === k));
+    if (["fl_review", "fl_search", "fl_templates", "fl_bulk"].includes(k) && !WV.agree.sampleOn) WV.act("wk:ag:sample");   // the agreements sample loaded, so every check visits these pages with data
     if (wsv) { S.place = wsv; S.office = k; draw(); return; }
+    if (k.startsWith("gp:")) { if (!OV.gp.sampleOn) OV.act("of:gp:sample"); S.place = "lynkacc"; S.office = k.slice(3); draw(); return; }   // the group payment run sample: Ireland sent, the US part waiting for approval
+    if (k.startsWith("mk:")) { if (!OV.mk.sampleOn) OV.act("of:mk:sample"); S.place = "lynkacc"; S.office = k.slice(3); draw(); return; }   // the manufacturing sample: a closed order, one in work, failed units and variances
+    if (k.startsWith("gc:")) { if (!OV.gc.sampleOn) OV.act("of:gc:sample"); if (k === "gc:gc_accounts") OV.gc.finishSample(); S.place = "lynkacc"; S.office = k.slice(3); draw(); return; }   // the group sample: two companies in other currencies and their consolidated statements
     if (k === "ag:ag_runs") { if (!OV.ag.sampleOn) OV.act("of:ag:sample"); S.place = "lynkassist"; S.office = "ag_runs"; draw(); return; }   // the agents sample with a plan waiting for Johnny
+    if (k.startsWith("bf:")) { if (!OV.bf.sampleOn) OV.act("of:bf:sample"); S.place = "lynkacc"; S.office = k.slice(3); draw(); return; }   // the bank feed sample: consent given by the sample bank, ready to bring lines in
+    if (k.startsWith("ei:")) { if (!OV.ei.sampleOn) OV.act("of:ei:sample"); S.place = "lynkinv"; S.office = k.slice(3); draw(); return; }   // the e-invoice sample: a made-up country, one e-invoice in each state
+    if (k.startsWith("bn:") || k.startsWith("bn1:")) { if (!OV.bn.sampleOn) OV.act("of:bn:sample"); const one = k.startsWith("bn1:"), first = OV.bn.X.waiting().slice(-1)[0]; OV.act(one && first ? `of:bn:open:${first.id}` : "of:bn:back"); S.place = "lynkacc"; S.office = k.slice(one ? 4 : 3); draw(); return; }   // bills received: the sample list, and one photographed bill open to check
     if (k.startsWith("co:")) { if (!OV.co.sampleOn) OV.act("of:co:sample"); const c = OV.co.X.cycles.find((x) => x.kind === "reciprocal"); if (k === "co:acc_cycles" && c) { OV.co.open = c.id; OV.act(`of:co:plan:${c.id}`); } S.place = "lynkacc"; S.office = k.slice(3); draw(); return; }   // the controlling sample with its reciprocal cycle run on the plan, and product costing with its variances
     if (k.startsWith("ts:")) { if (!OV.ts.sampleOn) OV.act("of:ts:sample"); const fv = OV.ts.X.investments.find((v) => v.cls !== "amortised_cost"); if (fv) OV.ts.open = fv.id; S.place = "lynkacc"; S.office = k.slice(3); draw(); return; }   // the treasury sample with the bond at fair value open
     if (k.startsWith("cs:")) { const pg = k.slice(3), svc = pg.startsWith("pj_") ? "lynkproject" : pg.startsWith("acc_") ? "lynkacc" : pg.startsWith("crm_") ? "lynkcrm" : "lynkinv"; if (!OV.cs.sampleOn) OV.act("of:cs:sample"); S.place = svc; S.office = pg; draw(); return; }   // the success sample loaded, so every check visits each page with data
+    if (k.startsWith("dm:")) { const pg = k.slice(3); if (!WV.demand.Dm.requests.length) WV.act("wk:dm:sample"); S.place = "lynkproject"; S.office = pg; draw(); return; }   // the demand sample loaded on the portfolio sample, so every check visits each page with data
     if (k.startsWith("po:")) { const pg = k.slice(3), svc = pg.startsWith("pj_") ? "lynkproject" : pg.startsWith("acc_") ? "lynkacc" : pg.startsWith("crm_") ? "lynkcrm" : pg.startsWith("iv_") ? "lynkinv" : "lynkhr"; if (!WV.port.sampleOn) WV.act("wk:po:sample"); S.place = svc; S.office = pg; draw(); return; }   // the portfolio sample loaded, so every check visits each page with data
     if (k === "inv_record") { S.place = "lynkinv"; S.office = "inv_list"; OV.act("of:iv:sample"); OV.takeJump(); const IV: InvView = OV.inv, first = IV.L.invoices[0]; if (first) OV.act(`of:iv:open:${first.id}`); draw(); return; }   // the sample invoice's own page, so every check visits it
     if (k === "acc_send") { S.place = "lynkacc"; S.office = "acc_reconcile"; OV.act("of:acc:sendopen:acc_reconcile"); OV.act("of:acc:sendway:chat"); draw(); return; }   // the send panel open, so every check visits it

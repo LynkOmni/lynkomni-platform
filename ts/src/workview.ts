@@ -25,7 +25,11 @@ import type { ProjectRegister, Task } from "./project.js";
 import { FILES } from "./files.generated.js";
 import { WorkforceView, WORKFORCE_PAGES } from "./workforceview.js";
 import { PayView, PAY_PAGES } from "./payview.js";
+import { TalentView, TALENT_PAGES } from "./talentview.js";
 import { PortView, PORT_PAGES, PORT_DOORS } from "./portview.js";
+import { DemandView, DEMAND_PAGES } from "./demandview.js";
+import { AgreeView, AGREE_PAGES } from "./agreeview.js";
+import type { AgBook } from "./agreeview.js";
 import type { PfInvoicer } from "./portlive.js";
 import type { LiveBooks } from "./acclive.js";
 import { businessCurrency } from "./glcore.js";
@@ -44,6 +48,8 @@ export interface WorkCtx {
   books?: () => LiveBooks;
   /** The contracts page, drawn by LynkFiles' contract engine (ts/src/contractview.ts, held by the office view). */
   contracts?: () => string;
+  /** The Contracts page's own book and sample, so LynkFiles' review, search, templates and bulk send work on the same contracts. */
+  contractBook?: () => AgBook | null;
   /** LynkAcc's expense pages as doors (hr_expenses, pj_expenses), drawn by ts/src/expview.ts on the same expense engine. */
   expenses?: (page: string) => string;
   /** LynkCRM's commission page as LynkHR's door (hr_commission), drawn by ts/src/comview.ts on the same commission engine. */
@@ -94,12 +100,21 @@ export class WorkView {
   readonly wf: WorkforceView;
   /** LynkHR's time and pay (enterprise step 5b): pay and benefits, shifts and timesheets, payroll runs. */
   readonly pay: PayView;
+  /** LynkHR's talent parts (section 6 leader gaps): moves, gigs, mentors, succession, plans, pay equity, handbook and ID cards. */
+  readonly talent: TalentView;
   /** LynkProj's project portfolio (enterprise step 6c): portfolio, plan, shared people, money and billing. */
   readonly port: PortView;
+  /** LynkProj's demand, scenarios, sprints in the plan and the risk forecast (section 6), on the same portfolio engine. */
+  readonly demand: DemandView;
+  /** LynkFiles' agreement help (section 6): review, search, templates and bulk send with forms. */
+  readonly agree: AgreeView;
   constructor(private c: WorkCtx) {
     this.wf = new WorkforceView({ t: c.t, money: c.money, icon: c.icon, today: c.today, currency: () => businessCurrency(c.books?.()?.gl.entity.currency, c.country?.()) });
     this.pay = new PayView({ t: c.t, money: c.money, icon: c.icon, today: c.today, wf: this.wf, ...(c.books ? { books: c.books } : {}) });
+    this.talent = new TalentView({ t: c.t, money: c.money, icon: c.icon, today: c.today, wf: this.wf, pay: () => this.pay.P });
     this.port = new PortView({ t: c.t, money: c.money, icon: c.icon, today: c.today, ...(c.invoicer ? { invoicer: c.invoicer } : {}) });
+    this.demand = new DemandView({ t: c.t, money: c.money, icon: c.icon, today: c.today, port: () => this.port });
+    this.agree = new AgreeView({ t: c.t, icon: c.icon, today: c.today, currency: () => businessCurrency(c.books?.()?.gl.entity.currency, c.country?.()), ...(c.contractBook ? { book: c.contractBook } : {}) });
   }
 
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
@@ -123,7 +138,10 @@ export class WorkView {
     void s;
     if ((WORKFORCE_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.wf.draw(page));
     if ((PAY_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.pay.draw(page));
+    if ((TALENT_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.talent.draw(page));
     if ((PORT_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.port.draw(page));
+    if ((DEMAND_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.demand.draw(page));
+    if ((AGREE_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.agree.draw(page));
     if ((PORT_DOORS as readonly string[]).includes(page)) return this.port.door(page, this.title(page));
     if (page === "pj_capital") return this.c.capital ? this.c.capital(page) : `<h1>${wkEsc(this.title(page))}</h1><p class="note">${wkEsc(this.t("wk_capital_in_acc"))}</p>`;
     if (page === "hr_quotas") return this.c.forecast ? this.c.forecast(page) : `<h1>${wkEsc(this.title(page))}</h1><p class="note">${wkEsc(this.t("wk_quotas_in_crm"))}</p>`;
@@ -315,7 +333,7 @@ export class WorkView {
       if (d && (OUTPUT_KINDS as readonly string[]).includes(kind)) deliverOutput(d, kind as OutputKind);
       return true;
     }
-    if (this.wf.act(a) || this.pay.act(a) || this.port.act(a)) return true;
+    if (this.wf.act(a) || this.pay.act(a) || this.talent.act(a) || this.port.act(a) || this.demand.act(a) || this.agree.act(a)) return true;
     if (!a.startsWith("wk:")) return false;
     const [, k = "", v = "", w = ""] = a.split(":");
     if (k === "leave") { const q = this.leave.find((x) => x.id === v); if (q && q.state === "asked" && hrMayApprove(q.staff, "LOSTF-1001")) { q.state = w; this.leaveNote = this.t(`wk_leave_${w}_note`); } }
@@ -332,7 +350,7 @@ export class WorkView {
     return true;
   }
   input(key: string, value: string): boolean {
-    if (this.wf.input(key, value) || this.pay.input(key, value) || this.port.input(key, value)) return true;
+    if (this.wf.input(key, value) || this.pay.input(key, value) || this.talent.input(key, value) || this.port.input(key, value) || this.demand.input(key, value) || this.agree.input(key, value)) return true;
     if (key === "wk:viewas") { this.viewAs = value; return true; }
     return key.startsWith("wk:");
   }

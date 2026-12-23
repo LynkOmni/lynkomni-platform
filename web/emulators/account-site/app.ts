@@ -4,8 +4,8 @@
 import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
 import { PAGE_RETRY, PageWait } from "../../../ts/src/placeholder.js";
 import { hintFor } from "../../../ts/src/hints.js";
-import { STATE_PICTURE, Undo, accountMenu, viewSheet, IFACE_NAME, commandBar, connectionChip, esc, filterRegions, globeSheet, regionName, header, helpPanel, launcher, maskId, navigation, search, state, comingSoon, syncSheet, translator, undoToast, usernameField } from "../../../ts/src/shell.js";
-import type { AddressMap, Entry, Icon, Link, NavItem, Pic, StateKind, SyncInfo, T, UsernameStatus, Viewport } from "../../../ts/src/shell.js";
+import { STATE_PICTURE, Undo, accountMenu, viewSheet, IFACE_NAME, commandBar, connectionChip, esc, filterRegions, globeSheet, regionName, header, helpPanel, launcher, maskId, search, state, comingSoon, syncSheet, translator, undoToast, usernameField } from "../../../ts/src/shell.js";
+import type { AddressMap, Entry, Icon, Link, Pic, StateKind, SyncInfo, T, UsernameStatus, Viewport } from "../../../ts/src/shell.js";
 import { DAY, PAGES, RECOVERY, REGISTRATION_STEPS, SECURITY_EVENT_KEY, SIGN_UP_STEPS, applicationStatus, canSubmit, closesAt, consentState, dataRequestDue, nextSignUpStep, pagePath, payoutChange, recoveryPath, recoveryReady, recoveryReadyAt, signInAlertNeeded } from "../../../ts/src/account.js";
 import type { ApplicationStatus, Consent, Page, RecoveryPath, RegistrationStep, SignUpState } from "../../../ts/src/account.js";
 import type { UserState } from "../../../ts/src/pos.js";
@@ -13,7 +13,7 @@ import { brandMark, markFor } from "../../../ts/src/brand.js";
 import { buildFooter, mainFooterHtml, newsArt, FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
-import { AccessGate, ACCESS_KINDS, accessState, permissionsPageHtml } from "../../../ts/src/permissions.js";
+import { AccessGate, ACCESS_KINDS, accessState, openCamera, permissionsPageHtml } from "../../../ts/src/permissions.js";
 import type { Access, AccessState } from "../../../ts/src/permissions.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { signUpHtml, signInHtml, recoverHtml, lostPhoneHtml, securityHtml, waysStart, waysAct, waysInput, waysTyped, stepUpHtml, stepUpOpen } from "../../../ts/src/waysview.js";
@@ -26,6 +26,8 @@ import { Tracking } from "../../../ts/src/tracking.js";
 import type { View as TrackView } from "../../../ts/src/tracking.js";
 import { REGISTER } from "../../../ts/src/tracking.generated.js";
 import { trackerHtml } from "../../../ts/src/trackview.js";
+import { homeItem, homeNeed, trackHome, trackHomeHtml } from "../../../ts/src/trackhome.js";
+import type { HomeItem } from "../../../ts/src/trackhome.js";
 import { browserFacts, chooseInterface, layoutFor } from "../../../ts/src/interfaces.js";
 import { applyLayout } from "../../../ts/src/turn.js";
 import type { Choice } from "../../../ts/src/interfaces.js";
@@ -49,8 +51,18 @@ import type { PtView } from "../../../ts/src/portallive.js";
 import { TERMS_IN_FORCE, cardPlanName, contactWaitSeconds, coolOffSeconds, mayNow } from "../../../ts/src/protection.js";
 import { watchNames, namePair, nameEntries, namesChoice, namesAct, namesSheet, namesFocusOf, focusName, renameNotices, renameAct } from "../../../ts/src/names.js";
 import { NAME_INFO_KEYS } from "../../../ts/src/nameinfo.js";
+import { focusHeadHtml, payHtml, personBarHtml, placeMenuHtml, oneScanHtml, watchCode, PLACE_START } from "../../../ts/src/personframe.js";
+import type { PersonLook } from "../../../ts/src/personframe.js";
+import { payLeaveAsks, payMove, personPlaceOf, readCode } from "../../../ts/src/personscan.js";
+import type { CodeRead, PayStep } from "../../../ts/src/personscan.js";
+import { paymentOptions } from "../../../ts/src/payments.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
+import { CHAT } from "../../../ts/src/chat.generated.js";
+import { chatDigest, prepareSend, threadHtml } from "../../../ts/src/chatview.js";
+import type { ChatLook, ChatMsg } from "../../../ts/src/chatview.js";
+import { pcControlsHtml, pcDesk, pcFirstContact, pcHeadHtml, pcInboxHtml, pcLookAlike, pcMay } from "../../../ts/src/personchats.js";
+import type { PcLook } from "../../../ts/src/personchats.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 const HEADER_ROOM = { computer: 160, tablet: 160, phone: 160 } as const;   // px the shell header gives its brand place at each size; web-header shows the logo from 96 px (brand/surfaces.v1.json), so every size has room for it
 
@@ -76,8 +88,8 @@ type Overlay = null | "launcher" | "account" | "globe" | "cmd" | "help" | "bell"
 const VIEWS = ["universal", "phone.touch", "tablet.touch", "computer.touch", "computer.pointer"] as const;
 const SIZE_OF_CLASS: Record<string, Viewport> = { phone: "phone", watch: "phone", voice: "phone", tablet: "tablet", eink: "tablet", computer: "computer", tv: "computer" };
 const TEST_VIEW: Record<string, string> = { computer: "computer.pointer", tablet: "tablet.touch", phone: "phone.touch", phone_side: "phone.touch" };
-type Screen = "signin" | "signup" | "recover" | Page;
-const SCREENS: Screen[] = ["signin", "signup", "recover", ...PAGES];
+type Screen = "signin" | "signup" | "recover" | "pay" | Page;
+const SCREENS: Screen[] = ["signin", "signup", "recover", ...PAGES, "pay"];
 /** Sample credential ids in the one public id format (core/ids.py: valid check digits; tests/test_emulators.py checks every id written here). */
 const SAMPLE_CRD = ["LOCRD-0001-0002-0015", "LOCRD-0001-0002-0023", "LOCRD-0001-0002-0031", "LOCRD-0001-0002-0049", "LOCRD-0001-0002-0056", "LOCRD-0001-0002-0064", "LOCRD-0001-0002-0072", "LOCRD-0001-0002-0080"];
 // The sample account opened before the LynkLedger and LynkDash name changes, so its owner sees each one-time notice once.
@@ -95,6 +107,7 @@ const S = {
   passkeys: [{ locrd: SAMPLE_CRD[0] as string, device: "device_phone", at: T_NOW() - 40 * DAY, here: true }, { locrd: SAMPLE_CRD[1] as string, device: "device_laptop", at: T_NOW() - 12 * DAY, here: false }],
   sessions: [{ tail: "a1f3", site: "account", device: "device_phone", place: "sample_city", at: T_NOW() - 600 }, { tail: "9c0e", site: "merchant", device: "device_laptop", place: "sample_city", at: T_NOW() - 3 * 3600 }],
   seenDevices: [{ device: "device_phone", place: "sample_city" }, { device: "device_laptop", place: "sample_city" }],
+  track: { kind: null as string | null, open: null as string | null },
   secEvents: [{ type: "SessionStarted", at: T_NOW() - 600 }, { type: "PasskeyEnrolled", at: T_NOW() - 12 * DAY }, { type: "ConsentGranted", at: T_NOW() - 20 * DAY }] as { type: string; at: number }[],
   consents: [{ scope: "accountant", grantee: "LOID-1100-2200-3302", purpose: "monthly books", expires: T_NOW() + 5 * DAY }] as Consent[],
   stepup: null as null | { ok: boolean; then: string },
@@ -103,6 +116,8 @@ const S = {
   standing: [{ losub: "LOSUB-5100-0200-0030", merchant: "Blue Taxi", cap: 300000, active: true }] as Standing[],
   app: null as null | { status: ApplicationStatus; steps: Record<RegistrationStep, boolean>; lynkoid?: string },
   restrictedUntil: 0,
+  // INTERFACE UPDATE 73.9 (section 7): the one Scan and the pay focus frame
+  scan: { text: "", read: null as CodeRead | null, camera: "off" as "off" | "on" | "none" }, pay: { step: "review" as PayStep, way: "", ref: "", at: 0 }, payRefused: false,
   workspaces: [] as { entity: "person" | "company" | "organisation" }[],
   testSize: "auto", override: null as string | null, choice: null as Choice | null,
   idCheck: null as null | "sent" | "confirmed", cases: [] as { side: "internal" | "external"; ref: string }[],
@@ -115,6 +130,7 @@ const S = {
   coolOffUntil: 0, locked: false, advanced: false, secondWay: true, held: "" as "" | "locked" | "cool_off",
   contactChange: null as null | { until: number }, signupWay: "phone" as "phone" | "email",
   nset: { off: [] as string[], muted: [] as string[], paused: false, dnd: false, summary: false, lock: "neutral" as "neutral" | "full" | "none", deputy: null as null | number, tested: false, health: false, reminders: [] as { id: string; at: number }[] },
+  pcThread: "", pcDraft: "", pcWarn: [] as string[], pcDetails: "", pcReport: false,
   lines: [] as Line[], sent: [] as Sent[], bellFilter: "all", lastOpened: 0, whyNid: "",
   history: [] as { id: string; action: string; ran: boolean; why: string; at: number; undone: boolean; was?: string }[], pendingAssist: null as null | string, assistFresh: false, ask: "",
 };
@@ -146,7 +162,7 @@ const appFooter = (): string => {
 /** The footer changes only with the language, the size and the country, so it is built once for each and the same element is put
  *  back after every redraw instead of being parsed again (speed budget: a tap never re-parses the footer and its pictures). */
 const FOOT: { key: string; el: HTMLElement | null } = { key: "", el: null };
-const footKey = (): string => `${S.lang}|${S.size}|${pack().code}|${signedIn()}`;
+const footKey = (): string => `${S.lang}|${S.size}|${pack().code}|${signedIn()}|${S.screen === "pay"}`;
 function placeFooter(root: HTMLElement): void {
   const slot = root.querySelector<HTMLElement>("#footSlot"); if (!slot) return;
   if (!FOOT.el || FOOT.key !== footKey()) {
@@ -230,7 +246,7 @@ function record(type: string, origin: "device" | "server", payload: unknown): vo
 /** The person's orders and requests (they are the customer, so the customer's view: no ids, addresses or positions), each a tracker from the shared engine (catalog/tracking.v1.json) replaying the cloud's
  *  events: the same steps the shop's phone, the rider's phone and the tracking page show. Sample records only. */
 const TRK = new Tracking(REGISTER);
-const ORDER_NOW = "0001-ord-now", ORDER_PAST = "0002-ord-past", DLV_NOW = "0003-dlv-now", DLV_PAST = "0004-dlv-past";
+const ORDER_NOW = "0001-ord-now", ORDER_PAST = "0002-ord-past", DLV_NOW = "0003-dlv-now", DLV_PAST = "0004-dlv-past", ORDER_COLLECT = "0005-ord-collect", REPAIR = "0006-repair", TICKET = "0007-ticket", DATA_REQ = "data-1";
 (() => {
   const at = T_NOW() - 1500, ev = (type: string, payload: Record<string, unknown>, dt: number): void => { TRK.apply({ type, payload, at: at + dt }, "shop"); };
   ev("OrderSentToKitchen", { order_id: ORDER_PAST, lines: [{ line_no: 0 }] }, -2 * DAY);
@@ -246,8 +262,26 @@ const ORDER_NOW = "0001-ord-now", ORDER_PAST = "0002-ord-past", DLV_NOW = "0003-
   ev("DeliveryAccepted", { delivery_id: DLV_NOW, eta: new Date((at + 2700) * 1000).toISOString().slice(0, 19) + "Z" }, 760);
   ev("DeliveryPickedUp", { delivery_id: DLV_NOW }, 900);
   TRK.setProgress("delivery", DLV_NOW, 0.55);
+  ev("OrderSentToKitchen", { order_id: ORDER_COLLECT, lines: [{ line_no: 0 }] }, -3000);
+  ev("KitchenItemReady", { order_id: ORDER_COLLECT, line_no: 0 }, -1200);
+  ev("RepairTicketOpened", { ticket_id: REPAIR }, -DAY);
+  ev("RepairStatusChanged", { ticket_id: REPAIR, to_status: "diagnosing" }, -DAY + 3600);
+  ev("TicketIssued", { ticket_id: TICKET }, 600);
 })();
 const trackLook = () => ({ t, esc, icon: (id: string) => icon(id), time: (iso: string) => { try { return clock(Date.parse(iso)); } catch { return iso.slice(11, 16); } }, chip: (st: UserState) => `<span class="chip st-${st}">${icon(`status-${st}`)}<span>${esc(t(`st_${st}`))}</span></span>` });
+/** The Track home (TRACKING UPDATE 72.3, ts/src/trackhome.ts): everything this person waits on, from every service and business.
+ *  The names on screen are the shop and the kind; the record's own key stays in this table and never shows. */
+const TRACKED: Record<string, { kind: string; record: string; from?: string }> = {
+  t1: { kind: "order", record: ORDER_NOW, from: "shop_name" }, t2: { kind: "order", record: ORDER_PAST, from: "client_pharmacy" }, t3: { kind: "order", record: ORDER_COLLECT, from: "client_pharmacy" },
+  t4: { kind: "repair", record: REPAIR, from: "shop_name" }, t5: { kind: "queue_ticket", record: TICKET, from: "client_pharmacy" }, t6: { kind: "data_request", record: DATA_REQ },
+};
+const trackTitle = (ref: string): string => { const x = TRACKED[ref]; if (!x) return ""; return x.kind === "order" && x.from ? t("order_from", { shop: t(x.from) }) : `${t(`trk_k_${x.kind}`)}${x.from ? ` · ${t(x.from)}` : ""}`; };
+const pageAt = (path: string): Page | null => PAGES.find((p) => pagePath(p) === path) ?? null;
+function trackPage(now: number): string {
+  const items = Object.entries(TRACKED).map(([ref, x]) => homeItem(TRK, x.kind, x.record, ref, now)).filter((x): x is HomeItem => x !== null);
+  return trackHomeHtml(trackHome(items, now, S.track.kind), { ...trackLook(), title: trackTitle, view: (ref) => { const x = TRACKED[ref]; return x ? TRK.view(x.kind, x.record, "customer", now) : null; },
+    btn: { primary: "primary", secondary: "secondary" }, can: (p) => pageAt(p) !== null, offline: S.link === "offline" }, S.track.open);
+}
 const tracker = (kind: string, id: string, title?: string): string => { const v: TrackView | null = TRK.view(kind, id, "customer", T_NOW()); return v ? trackerHtml(v, trackLook(), title) : ""; };
 const secEvent = (type: string): void => { S.secEvents.unshift({ type, at: T_NOW() }); record(type, "server", { lynkid: LYNKID }); };
 
@@ -339,20 +373,15 @@ function doLock(by: "in_person" | "not_me" | "assist"): void {
 
 // ---------------------------------------------------------------- navigation
 const signedIn = (): boolean => !["signin", "signup", "recover"].includes(S.screen);
-const navItems = (): NavItem[] => {
-  const phone: NavItem[] = [
-    { id: "overview", label: t("nav_overview"), icon: "ui-home", href: "/", current: S.screen === "overview" },
-    { id: "security", label: t("nav_security"), icon: "ui-lock", href: "/security", current: S.screen === "security" },
-    { id: "businesses", label: t("nav_businesses"), icon: "ui-grid", href: "/businesses", current: S.screen === "businesses" },
-    { id: "wallet", label: t("nav_wallet"), icon: "ui-pay-wallet", href: "/wallet", current: S.screen === "wallet" },
-    { id: "more", label: t("nav_more"), icon: "ui-menu", href: "/more", current: !["overview", "security", "businesses", "wallet"].includes(S.screen) },
-  ];
-  if (S.size === "phone") return phone;
-  return PAGES.map((p) => ({ id: p, label: t(`page_${p}`), icon: PAGE_ICON[p], href: pagePath(p), current: S.screen === p }));
-};
+/** The personal account frame (INTERFACE UPDATE 73.9): the five places, the pages of the open one, the one Scan and the pay focus
+ *  frame are drawn only by ts/src/personframe.ts on catalog/person-app.v1.json. */
+const personLook = (): PersonLook => ({ t, icon, lang: isTest() ? "en" : S.lang });
+const turned = (): boolean => S.testSize === "phone_side" && S.size === "phone";      // TURN UPDATE 76.8: the phone turned sideways (844 by 390)
+const pageLayout = () => layoutFor(DEVICES, { interface: S.choice?.interface ?? "universal", ...(turned() ? { width: 844, height: 390 } : { width: { computer: 1280, tablet: 800, phone: 390 }[S.size] ?? 1280, height: { computer: 800, tablet: 1280, phone: 844 }[S.size] ?? 800 }) });
+const placeMenu = (look: "row" | "column" | "list"): string => placeMenuHtml(personLook(), { page: S.screen, look, of: (p) => ({ label: t(`page_${p}`), icon: PAGE_ICON[p as Page] ?? "ui-grid" }) });
 const PAGE_ICON: Record<Page, string> = { overview: "ui-home", profile: "ui-user", security: "ui-lock", businesses: "ui-grid", orders: "ui-cart", transactions: "ui-receipt", wallet: "ui-pay-wallet", billing: "ui-pay-card", memberships: "ui-check", privacy: "ui-doc", permissions: "ui-lock", notifications: "ui-bell", support: "ui-info", payslips: "ui-doc", payments: "ui-pay-instant", start: "ui-bolt", storefront: "ui-cart", trips: "ui-globe", collect: "ui-qr", messages: "product-chat", assist: "product-assist",
-  attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey", invoices: "product-inv", buyers: "product-stock" };
-const screenPath = (): string => (S.screen === "signin" ? "/sign-in" : S.screen === "signup" ? "/sign-up" : S.screen === "recover" ? "/recover" : pagePath(S.screen));
+  attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey", invoices: "product-inv", buyers: "product-stock", scan: "ui-qr", me: "ui-user" };
+const screenPath = (): string => (S.screen === "signin" ? "/sign-in" : S.screen === "signup" ? "/sign-up" : S.screen === "recover" ? "/recover" : S.screen === "pay" ? "/pay" : pagePath(S.screen));
 const sync = (): SyncInfo => ({ link: S.link, pending: S.pending, lastSync: S.lastSync, dataSaver: false, forcedOffline: false });
 const statePic = (kind: StateKind): Pic | null => {
   const id = STATE_PICTURE[kind];
@@ -360,6 +389,89 @@ const statePic = (kind: StateKind): Pic | null => {
   const p = DATA.statePictures[id]?.[S.mode === "sunlight" ? "light" : S.theme];
   return p ? { svg: S.mode === "sunlight" ? (p.contrast ?? p.svg) : p.svg, alt: p.alt } : null;
 };
+// ---- Chats (CHAT UPDATE 74; section 7 row 74.9): a person's one inbox with businesses and LynkSupport, on the shared chat part ----
+/** A sample conversation. Its business words are the business's own; a text that is a word name is translated when drawn. */
+interface PcThread { id: string; business: string; name: string; verified?: boolean; support?: boolean; startedBy: "me" | "business"; orders: number; unread: number; msgs: ChatMsg[] }
+const PC_AGO = (minutes: number): number => Date.now() - minutes * 60_000;
+const pcSample = (id: string, out: boolean, author: string, text: string, minutes: number): ChatMsg => { const at = PC_AGO(minutes);
+  return { id, out, author, text, at, state: out ? "confirmed" : "accepted", times: out ? { written: at, sent: at, accepted: at, confirmed: at + 60_000 } : { written: at, accepted: at } }; };
+/** In the inbox a time today shows as a time and an older one as its day, so a row stays short. */
+const pcShort = (at: number): string => { try { return dtf(Date.now() - at < 20 * 3600_000 ? "pc_time" : "pc_day", Date.now() - at < 20 * 3600_000 ? { timeStyle: "short" } : { dateStyle: "medium" }).format(at); } catch { return whenOf(at / 1000); } };
+const PC = {
+  threads: [
+    { id: "support", business: "lynksupport", name: "LynkSupport", support: true, startedBy: "me", orders: 0, unread: 0, msgs: [pcSample("s1", true, "customer", "ch_c_order", 4320), pcSample("s2", false, "assistant", "ch_assist_order", 4319)] },
+    { id: "kitchen", business: "mamas.kitchen", name: "Mama's Kitchen", verified: true, startedBy: "me", orders: 2, unread: 1, msgs: [pcSample("k1", true, "customer", "ch_hint_message", 95), pcSample("k2", false, "business", "ch_sample_reply", 90)] },
+    { id: "copy", business: "mamas_kitchen", name: "Mamas Kitchen", startedBy: "business", orders: 0, unread: 1, msgs: [pcSample("c1", false, "business", "pc_sample_open", 30)] },
+  ] as PcThread[],
+  muted: {} as Record<string, string | null>, stopped: new Set<string>(), blocked: new Set<string>(), reported: new Set<string>(), seq: 0,
+};
+const pcText = (x: string): string => (/^(ch|pc)_[a-z_]+$/.test(x) ? t(x) : x);
+const pcOnline = (): boolean => S.link !== "offline";
+const pcChip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
+const pcLook = (): PcLook => ({ t, icon: (id, cls) => icon(id, cls), chip: pcChip, clock: (at) => whenOf(at / 1000), esc, btn: { primary: "primary", secondary: "secondary" }, online: pcOnline(),
+  card: (kind) => `<span class="pc-card">${icon(kind === "photo" ? "ui-doc" : "ui-mic")}<span>${esc(t(`pc_card_${kind}`))}</span></span>`,
+  reducedMotion: S.mode === "lite" || matchMedia("(prefers-reduced-motion: reduce)").matches });
+const pcOpen = (): PcThread | undefined => PC.threads.find((x) => x.id === S.pcThread);
+/** Online, a queued message leaves the device (sent); the cloud alone then says it reached the other side (accepted). */
+function pcDeliver(m: ChatMsg): void {
+  if (!pcOnline() || m.state !== "queued") return;
+  m.state = "sent"; (m.times ??= {}).sent = Date.now();
+  setTimeout(() => { if (m.state !== "sent") return; m.state = "accepted"; m.times!.accepted = Date.now(); record("MessageStateChanged", "server", { message_id: m.id, state: "accepted" }); if (S.screen === "messages") draw(); }, 700);
+}
+/** Sends what was typed: card numbers and codes are hidden on the device first (a warning before sending), and only the
+ *  message's fingerprint goes into the record. Offline it waits as queued and sends by itself. */
+function pcSend(card?: { kind: string; label: string }, confirmed = false): void {
+  const th = pcOpen(); if (!th || (!th.support && PC.blocked.has(th.business))) return;
+  let text = "", found: string[] = [];
+  if (!card) { const r = prepareSend(CHAT, t, S.pcDraft); text = r.text; found = r.found; if (!text) return; if (found.length && !confirmed) { S.pcWarn = found; draw(); return; } }
+  const now = Date.now(), m: ChatMsg = { id: `p${++PC.seq}`, author: "customer", out: true, text, at: now, state: "queued", card, times: { written: now } };
+  th.msgs.push(m); if (!card) S.pcDraft = ""; S.pcWarn = [];
+  record("MessagePosted", "device", { message_id: m.id, conversation_id: th.id, author: "customer", body: card ? card.kind : "text", masked: found.length > 0, content_sha256: chatDigest(text || `${card?.kind ?? ""}:${m.id}`) });
+  pcDeliver(m); draw();
+}
+function pcAct(rest: string): void {
+  const [k = "", id = ""] = rest.split(/:(.*)/s), th = pcOpen();
+  if (k === "open") { const x = PC.threads.find((y) => y.id === id); if (x) { S.pcThread = x.id; x.unread = 0; S.pcDraft = ""; S.pcWarn = []; S.pcDetails = ""; S.pcReport = false; } draw(); return; }
+  if (k === "back") { S.pcThread = ""; draw(); return; }
+  if (k === "unblock") { if (pcOnline() && PC.blocked.delete(id)) record("BusinessUnblocked", "server", { business: id }); draw(); return; }
+  if (!th) return;
+  const m = th.msgs.find((x) => x.id === id), change = pcOnline();   // stop, block and report are asked of the cloud: online only
+  switch (k) {
+    case "send": pcSend(); return;
+    case "sendmasked": pcSend(undefined, true); return;
+    case "edit": S.pcWarn = []; draw(); document.getElementById("chIn")?.focus(); return;
+    case "details": S.pcDetails = id; draw(); return;
+    case "closedetails": S.pcDetails = ""; draw(); return;
+    case "retry": if (m) { m.state = "queued"; pcDeliver(m); draw(); } return;
+    case "attach": pcSend({ kind: "photo", label: "" }); return;
+    case "record": pcSend({ kind: "voice_note", label: "" }); return;
+    case "mute": PC.muted[th.id] = id; draw(); return;
+    case "unmute": PC.muted[th.id] = null; draw(); return;
+    case "stop": if (change && pcMay("stop", !!th.support)) { if (!PC.stopped.delete(th.business)) PC.stopped.add(th.business); record("ConsentChanged", "server", { business: th.business, optional: !PC.stopped.has(th.business) }); } draw(); return;
+    case "block": if (change && pcMay("block", !!th.support)) { const on = !PC.blocked.delete(th.business); if (on) PC.blocked.add(th.business); record(on ? "BusinessBlocked" : "BusinessUnblocked", "server", { business: th.business }); } draw(); return;
+    case "report": S.pcReport = !S.pcReport; draw(); return;
+    case "reason": { const desk = pcDesk(id); if (!change || !desk || !pcMay("report", !!th.support)) { draw(); return; }
+      PC.reported.add(th.business); PC.blocked.add(th.business); S.pcReport = false; record("BusinessReported", "server", { business: th.business, reason: id, desk }); draw(); return; }
+  }
+}
+/** The Chats part of Messages: the one inbox, or one conversation with who it is, the warnings and the person's choices. */
+function pcPage(): string {
+  const look = pcLook(), th = pcOpen();
+  if (!th) {
+    const rows = PC.threads.map((x) => { const last = x.msgs[x.msgs.length - 1]; return { id: x.id, business: x.business, name: x.name, support: x.support, verified: x.verified, last: last ? last.card ? t(`pc_card_${last.card.kind}`) : pcText(last.text) : "", at: last?.at ?? null, unread: x.unread, muted: !!PC.muted[x.id] }; });
+    return `<section class="card pc" aria-labelledby="pc-h"><h2 id="pc-h">${esc(t("pc_chats"))}</h2>${pcInboxHtml(CHAT, rows, [...PC.blocked], { ...look, clock: pcShort }, t("pc_pinned"))}</section>`;
+  }
+  for (const m of th.msgs) if (m.out && m.state === "queued") pcDeliver(m);
+  const known = PC.threads.filter((x) => x.verified).map((x) => ({ username: x.business, name: x.name, verified: true }));
+  const me = { username: th.business, name: th.name, verified: th.verified }, like = th.support ? null : pcLookAlike(me, known);
+  const blocked = !th.support && PC.blocked.has(th.business);
+  const head = pcHeadHtml(me, look, { lookAlike: like ? known.find((x) => x.username === like) ?? null : null, firstContact: !th.support && pcFirstContact(th.startedBy, th.msgs.filter((m) => m.out).length, th.orders) });
+  const talk = blocked ? "" : threadHtml(CHAT, look, { id: th.id, kind: th.support ? "support" : "customer_business", title: th.name, side: "internal", msgs: th.msgs.map((m) => ({ ...m, text: pcText(m.text) })),
+    online: pcOnline(), queued: th.msgs.filter((m) => m.out && m.state === "queued").length, reader: th.support ? "support" : "business", draft: S.pcDraft, draftHint: t("ch_hint_message"),
+    warning: S.pcWarn, muted: PC.muted[th.id], details: S.pcDetails, act: "pc" });
+  const controls = pcControlsHtml(CHAT, { muted: PC.muted[th.id] ?? null, stopped: PC.stopped.has(th.business), blocked, reportOpen: S.pcReport, reported: PC.reported.has(th.business) }, look, !!th.support);
+  return `<section class="card pc pc-thread" aria-label="${esc(th.name)}"><button type="button" class="linkbtn pc-back" data-act="pc:back">${icon("ui-chevron-right", "ic pc-bk")}<span>${esc(t("pc_all"))}</span></button>${head}${talk}</section><div class="card pc">${controls}</div>`;
+}
 const pageTitle = (page: Page): string => `<div class="pagetitle"><h1>${esc(t(`page_${page}`))}</h1>${connectionChip(sync(), t, icon)}</div>`;
 const rows = (items: string[]): string => `<ul class="rows">${items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
 const kv = (k: string, v: string, action = ""): string => `<span class="k">${k}</span><span class="v">${v}</span>${action}`;
@@ -375,6 +487,51 @@ function authSignIn(): string { wySync(); return authMark() + signInHtml(wyLook(
 function authSignUp(): string { wySync(); return authMark() + signUpHtml(wyLook(), WY); }
 function authRecover(): string { wySync(); return `${authMark()}<div class="wy-stack">${recoverHtml(wyLook(), WY)}${WY.rc.problem === "lost_phone" ? lostPhoneHtml(wyLook(), WY) : ""}</div>`; }
 
+// ---------------------------------------------------------------- the one Scan and the pay focus frame
+/** Labelled samples: they go through the same check as a real code (ts/src/personscan.ts readCode). */
+const SCAN_SAMPLES = [
+  { kind: "pay", text: "https://pay.lynkomni.com/listings/LOLST-2026-1222-0014" }, { kind: "collect", text: "https://shop.lynkomni.com/track/LOSHP-2026-1222-0030" },
+  { kind: "join_queue", text: "https://shop.lynkomni.com/mamas.kitchen/queue" }, { kind: "connect_emulator", text: "https://app.lynkomni.com/business/emulators?code=K7M2QX" },
+  { kind: "open", text: "https://shop.lynkomni.com/track/LOORD-2026-1222-0048" }];
+/** The country's own ways to pay from its pack, never cash (a remote payment). */
+const payWays = () => paymentOptions(pack(), pack().sample).map((m) => ({ id: m.id, label: `ft_pm_${m.id}` in EN ? t(`ft_pm_${m.id}`) : m.label, icon: m.icon }));   // brands stay names; the general ways are translated
+let CAM: { stream: MediaStream; stop: () => void } | null = null;
+function camOff(): void { CAM?.stop(); CAM?.stream.getTracks().forEach((tr) => tr.stop()); CAM = null; if (S.scan.camera === "on") S.scan.camera = "off"; }
+const readScan = (text: string): void => { S.scan.text = text; S.scan.read = readCode(text); };
+const video = (): HTMLVideoElement | null => document.querySelector<HTMLVideoElement>("#pnVideo");
+async function camOn(): Promise<void> {
+  if ((await PM_GATE.need("camera")) !== "use") { S.scan.camera = "none"; draw(); return; }
+  const stream = await openCamera();
+  if (!stream || S.screen !== "scan") { stream?.getTracks().forEach((tr) => tr.stop()); S.scan.camera = stream ? "off" : "none"; draw(); return; }
+  S.scan.camera = "on";
+  const stop = watchCode(video, (text) => { camOff(); readScan(text); draw(); });
+  CAM = { stream, stop }; draw();
+}
+/** After every draw: the camera's picture goes back into the new screen, and the camera closes as soon as the person leaves Scan. */
+function camSeen(): void {
+  if (CAM && S.screen !== "scan") camOff();
+  const menu = document.querySelector<HTMLElement>(".pn-row .pn-items"), here = menu?.querySelector<HTMLElement>('[aria-current="page"]');   // the open page stays in view in the place's row
+  if (menu && here && menu.scrollWidth > menu.clientWidth) menu.scrollLeft = here.offsetLeft - menu.offsetLeft - (menu.clientWidth - here.offsetWidth) / 2;
+  const v = video(); if (CAM && v && v.srcObject !== CAM.stream) { v.srcObject = CAM.stream; void v.play().catch(() => undefined); }
+}
+/** The step a code opens. Nothing is paid, joined, collected or connected by the scan itself. */
+function openCode(r: CodeRead): void {
+  record("CodeOpened", "device", { kind: r.kind, host: r.host, path: r.path });
+  S.scan = { text: "", read: null, camera: "off" };
+  if (r.kind === "pay") { S.pay = { step: "review", way: "", ref: r.value, at: 0 }; S.screen = "pay"; }
+  else S.screen = r.kind === "collect" ? "collect" : r.kind === "join_queue" ? "tickets" : r.kind === "connect_emulator" ? "businesses" : r.path.startsWith("/track/") ? "orders" : "overview";
+}
+function paySend(): void {
+  if (S.pay.step !== "review" || S.link === "offline") return;
+  S.pay.step = payMove("review", "waiting"); const ref = S.pay.ref;
+  record("PaymentRequested", "device", { for: ref, way: S.pay.way || payWays()[0]?.id, amount_minor: 1850, currency: pack().currency });
+  window.setTimeout(() => {   // the sandbox provider's answer: written by the cloud, never by the device
+    if (S.pay.ref !== ref || S.pay.step !== "waiting") return;
+    S.pay.step = payMove("waiting", S.payRefused ? "failed" : "done"); S.pay.at = T_NOW();
+    record(S.pay.step === "done" ? "PaymentConfirmed" : "PaymentFailed", "server", { for: ref }); draw();
+  }, 1200);
+}
+
 // ---------------------------------------------------------------- pages
 function page(): string {
   const now = T_NOW();
@@ -382,6 +539,12 @@ function page(): string {
     case "signin": return authSignIn();
     case "signup": return authSignUp();
     case "recover": return authRecover();
+    case "scan": return `${pageTitle("scan")}${oneScanHtml(personLook(), { ...S.scan, online: S.link !== "offline", samples: SCAN_SAMPLES })}`;
+    case "me": return `${pageTitle("me")}<div class="card"><h2>${esc(t("person_name"))}</h2><p class="muted"><span dir="ltr">@${esc(S.signUp.username || "grace.k")}</span></p><div class="lynkid-box"><span>${esc(maskId(LYNKID))}</span></div></div>${S.size === "computer" ? "" : `<div class="card pn-mecard">${placeMenu("list")}</div>`}`;
+    case "pay": {
+      if (!ready("paylinks")) return `<div class="card pn-pay">${comingSoon(t("pn_k_pay"), t, statePic("coming_soon"), S.notified.has("paylinks"))}</div>`;
+      return payHtml(personLook(), { step: S.pay.step, name: t("shop_name"), handle: "mamas.kitchen", what: t("pn_sample_item"), amount: money(1850), ways: payWays(), way: S.pay.way || payWays()[0]?.id || "", online: S.link !== "offline", ...(S.pay.at ? { when: whenOf(S.pay.at) } : {}) });
+    }
     case "overview": {
       const todo = S.passkeys.length < 2;
       return `${pageTitle("overview")}<div class="cards">${renameNotices(t, ACCOUNT_SINCE, { act: "nmr" })}
@@ -411,7 +574,7 @@ function page(): string {
         kv(esc(t("client_pharmacy")), `${esc(t("role_accountant"))} · ${ok(t("consent_active", { when: dateOf(now + 300 * DAY) }))}`, `<button class="primary" data-act="open:client1">${esc(t("switch_to"))}</button>`),
         kv(esc(t("client_taxi")), `${esc(t("role_accountant"))} · ${wait(t("consent_missing"))}`, `<button class="secondary" disabled>${esc(t("switch_to"))}</button>`),
       ])}</div></div>`;
-    case "orders": return `${pageTitle("orders")}<div class="cards"><div class="card">${tracker("order", ORDER_NOW, t("order_from", { shop: t("shop_name") }))}</div><div class="card">${tracker("order", ORDER_PAST, t("order_from", { shop: t("client_pharmacy") }))}</div></div><p class="muted">${esc(t("trk_privacy"))}</p>`;
+    case "orders": return `${pageTitle("orders")}${trackPage(now)}<p class="muted">${esc(t("trk_privacy"))}</p>`;
     case "transactions": return `${pageTitle("transactions")}<div class="card">${rows([kv(esc(t("shop_name")), esc(whenOf(now - 2 * DAY)) + " · " + esc(money(1500))), kv(esc(t("client_taxi")), `${esc(whenOf(now - 5 * DAY))} · ${esc(money(4200))} · ${wait(t("refund_owed", { amount: money(4200) }))}`)])}</div>`;
     case "wallet": return `${pageTitle("wallet")}<div class="cards">
       <div class="card"><h2>${esc(t("wallet_points"))}</h2>${rows([kv(esc(t("points_at", { n: n(240), shop: t("shop_name") })), "")])}</div>
@@ -430,7 +593,7 @@ function page(): string {
       <div class="card"><h2>${esc(t("close_account"))}</h2><p class="muted">${esc(t("close_hint"))}</p>${S.closing ? `${wait(t("close_requested", { when: dateOf(S.closing) }))}<div class="actions"><button class="primary" data-act="close:cancel">${esc(t("keep_account"))}</button></div>` : `<div class="actions"><button class="secondary" data-act="stepup:close">${esc(t("close_account"))}</button></div>`}</div></div>`;
     case "permissions": pmLoad(); return `<div class="card wide">${permissionsPageHtml(t, PM_STATES)}</div>`;   // PERMISSIONS UPDATE: what this browser lets LynkOmni use
     case "notifications": return notificationSettings();
-    case "messages": return `${pageTitle("messages")}<div class="card">${messagesList([...S.sent].sort((x, y) => y.at - x.at).map((m) => ({ ...m, title: t(m.title) })), t, icon, (ms) => whenOf(ms / 1000))}</div>`;
+    case "messages": return `${pageTitle("messages")}${pcPage()}${S.pcThread ? "" : `<div class="card">${messagesList([...S.sent].sort((x, y) => y.at - x.at).map((m) => ({ ...m, title: t(m.title) })), t, icon, (ms) => whenOf(ms / 1000))}</div>`}`;
     case "assist": return assistPage();
     case "support": {
       const desk = (side: "internal" | "external") => t(side === "external" ? "support_seller" : "support_workspace");
@@ -574,15 +737,17 @@ function draw(): void { const dv = document.getElementById("cDevice"); if (dv) d
   if (d.dir !== wantDir) d.dir = wantDir;
   for (const p of document.querySelectorAll<HTMLElement>("#panel, #log, #emkCtl")) { if (p.lang !== d.lang) p.lang = d.lang; if (p.dir !== d.dir) p.dir = d.dir; }   // the "Try it" controls speak the same language
   const logo = brandMark(DATA.brand.places, "web-header", S.theme === "dark", "brandfill", HEADER_ROOM[S.size]);
-  const items = signedIn() ? navItems() : [];
-  const head = header({ logo, nav: items, notifications: signedIn() ? S.lines.filter((l) => !l.read && MESSAGES.priorities[MESSAGES.kinds[l.kind]?.priority ?? "low"]?.raises_count).length : 0, signedIn: signedIn(), title: S.size === "computer" || !signedIn() ? undefined : t("site_short"), surface: "app" }, S.size, t, icon);
-  const nav = signedIn() ? navigation(items, S.size, t, icon) : "";
+  const paying = S.screen === "pay";
+  const head = paying ? focusHeadHtml(personLook(), { chip: connectionChip(sync(), t, icon), act: "pay:back", cancel: payLeaveAsks(S.pay.step) }) : header({ logo, nav: [], notifications: signedIn() ? S.lines.filter((l) => !l.read && MESSAGES.priorities[MESSAGES.kinds[l.kind]?.priority ?? "low"]?.raises_count).length : 0, signedIn: signedIn(), title: S.size === "computer" || !signedIn() ? undefined : t("site_short"), surface: "app" }, S.size, t, icon);
+  const layout = pageLayout();
+  const nav = signedIn() ? personBarHtml(personLook(), { layout, screen: paying ? "pay" : "home", page: S.screen }) : "";
+  const beside = nav.includes("ash-rail"), column = signedIn() && S.size === "computer" ? placeMenu("column") : "";
+  const row = signedIn() && !column && personPlaceOf(S.screen) !== "me" ? placeMenu("row") : "";   // Me lists its many pages on its own page, one tap away; a short place shows them all, wrapped
   const toasts = S.undo.openToasts(Date.now()).map((u) => undoToast(u, Date.now(), t, icon)).join("");
-  const shellHtml = `<div class="shell">${head}<div class="shell-body">${S.size === "phone" ? "" : nav}<main class="shell-main" id="main"><div data-wait-area data-wrap>${crumbs()}${page()}</div><div class="footer-line">${esc(S.realUser ? "" : t("sandbox"))} <span class="deeplink">account.lynkomni.com${esc(screenPath())}</span></div><div id="footSlot"></div></main></div>${S.size === "phone" ? nav : ""}${overlay()}<div class="toasts">${toasts}</div></div>`;
+  const shellHtml = `<div class="shell">${head}<div class="shell-body">${beside ? nav : "<i hidden></i>"}${column || "<i hidden></i>"}<main class="shell-main" id="main"><div data-wait-area data-wrap>${paying ? "" : crumbs()}${row}${page()}</div>${paying ? "" : `<div class="footer-line">${esc(S.realUser ? "" : t("sandbox"))} <span class="deeplink">account.lynkomni.com${esc(screenPath())}</span></div><div id="footSlot"></div>`}</main></div>${beside ? "" : nav}${overlay()}<div class="toasts">${toasts}</div></div>`;
   if (!patchShell(d, shellHtml)) { d.innerHTML = shellHtml; placeFooter(d); }
-  const side = S.testSize === "phone_side" && S.size === "phone";      // TURN UPDATE 76.8: the phone turned sideways (844 by 390)
-  $("#device").className = `device ${S.size}${side ? " side" : ""}`;
-  if (S.testSize !== "auto") applyLayout(d, layoutFor(DEVICES, { interface: S.choice.interface, ...(side ? { width: 844, height: 390 } : { width: { computer: 1280, tablet: 800, phone: 390 }[S.size] ?? 1280, height: { computer: 800, tablet: 1280, phone: 844 }[S.size] ?? 800 }) }));
+  $("#device").className = `device ${S.size}${turned() ? " side" : ""}`;
+  if (S.testSize !== "auto") applyLayout(d, layout);
   $("#tab").className = `tab ${S.theme}`;                       // the tab and its icon follow the page theme (brand surface "favicon")
   $("#url").textContent = `https://account.lynkomni.com${screenPath()}`;
   $("#tabTitle").textContent = t("site_title");
@@ -592,6 +757,7 @@ function draw(): void { const dv = document.getElementById("cDevice"); if (dv) d
   wireOutLinks(d, { t: () => t, icon: (id) => DATA.icons[id] ?? "" });   // every link that leaves LynkOmni asks first (EXTERNAL LINKS)
   newsWire(d); wireFields(d, wyFieldCtx()); wireCodes(d, { t, lang: locale() }); wireNotices(d);
   WAIT.apply(d, { t, online: () => S.link !== "offline", redraw: draw, retryAct: PAGE_RETRY, retryClass: "ph-retry" });
+  camSeen();
   TRAIL?.seen(); BAR?.();
 }
 // ---- PERMISSIONS UPDATE (section 109): this browser's access, read from the browser itself; Ask now goes through the one gate ----
@@ -666,8 +832,33 @@ function act(a: string): void {
       if (S.overlay === "cmd") $<HTMLInputElement>("#cmdIn")?.focus();
       return;
     }
+    case "track": {   // the Track home: open an item to its steps, choose a kind, or go where it needs the person
+      const [what = "", w = ""] = v.split(":");
+      if (what === "kind") { S.track = { kind: w || null, open: null }; draw(); return; }
+      if (what === "need") { const x = TRACKED[w], i = x ? homeItem(TRK, x.kind, x.record, w, now) : null, to = i ? homeNeed(i) : null, p = to ? pageAt(to.page) : null; if (p) { S.screen = p; S.overlay = null; } draw(); return; }
+      S.track.open = S.track.open === w ? null : w; draw(); return;
+    }
     case "nav": { if (v === "more") { S.overlay = S.overlay === "pages" ? null : "pages"; draw(); return; } S.screen = pick(SCREENS, v, S.screen); S.overlay = null; draw(); return; }
-    case "go": S.screen = pick(SCREENS, v, S.screen); S.overlay = null; if (v === "recover") S.recover = { otherDevice: null, hasCode: null, started: null }; draw(); return;
+    case "ptab": { const to = PLACE_START[v]; if (to) S.screen = pick(SCREENS, to, S.screen); S.overlay = null; draw(); return; }
+    case "scan": {
+      const [what = "", x = ""] = v.split(":");
+      if (what === "camera") { void camOn(); return; }
+      if (what === "stop") camOff();
+      if (what === "check") readScan(S.scan.text);
+      if (what === "clear") S.scan = { text: "", read: null, camera: "off" };
+      if (what === "sample") { const s = SCAN_SAMPLES[Number(x)]; if (s) { camOff(); readScan(s.text); } }
+      if (what === "go" && S.scan.read && S.link !== "offline") openCode(S.scan.read);
+      draw(); if (what === "sample" || what === "check") document.getElementById("pnRead")?.scrollIntoView({ block: "nearest" }); return;
+    }
+    case "pay": {
+      if (v === "send") paySend();
+      if (v === "again") S.pay.step = payMove("failed", "review");
+      if (v === "back") { if (TRAIL?.canBack()) TRAIL.back(); else { S.screen = "scan"; draw(); } return; }
+      if (v === "close") S.screen = "transactions";
+      draw(); return;
+    }
+    case "pc": pcAct(v); return;
+    case "go": S.screen = pick(SCREENS, v, S.screen); S.overlay = null; S.pcThread = ""; if (v === "recover") S.recover = { otherDevice: null, hasCode: null, started: null }; draw(); return;
     case "place": { const p = v.replace(/^page-/, ""); if (v.startsWith("page-")) S.screen = pick(SCREENS, p, S.screen); S.overlay = null; draw(); return; }
     case "lang": S.lang = pick(Object.keys(PACKS), v, S.lang); $<HTMLSelectElement>("#cLang").value = S.lang; S.overlay = null; draw(); return;
     case "view": S.override = v === "auto" ? null : (VIEWS as readonly string[]).includes(v) ? v : null; S.overlay = null; draw(); record("InterfaceChosen", "device", { interface: S.choice?.interface, rule: S.choice?.rule }); return;
@@ -771,6 +962,7 @@ function act(a: string): void {
        draw(); return;
     case "close": if (v === "cancel") { S.closing = null; record("AccountCloseCancelled", "server", {}); } draw(); return;
     case "toggle":
+      if (v.startsWith("payway:")) { S.pay.way = pick(payWays().map((w) => w.id), v.slice(7), S.pay.way); return; }
       if (v === "wty") { S.wasThisYou = !S.wasThisYou; record("NotificationChoiceChanged", "server", { choice: "attend_was_this_you", on: S.wasThisYou }); draw(); return; }
       if (v.startsWith("snd:")) { const k = v.slice(4) as "tones" | "vibration" | "notification_sounds"; const me: SoundPrefs = savePrefs({ [k]: !loadPrefs()[k] }); record("NotificationChoiceChanged", "server", { sounds: k, on: me[k] }); draw(); return; }
       if (v.startsWith("grid:")) { const key = v.slice(5); S.nset.off = S.nset.off.includes(key) ? S.nset.off.filter((y) => y !== key) : [...S.nset.off, key]; record("NotificationChoiceChanged", "server", { choice: key, on: !S.nset.off.includes(key) }); draw(); return; }
@@ -867,6 +1059,7 @@ function init(): void {
   bind("#cDark", (el) => { S.theme = el.checked ? "dark" : "light"; draw(); });
   bind("#cFirst", (el) => { FIRST.on = el.checked; draw(); });
   bind("#cMode", (el) => { S.mode = pick(["", "lite", "sunlight"] as ("" | "lite" | "sunlight")[], el.value, S.mode); draw(); });
+  bind("#cPayNo", (el) => { S.payRefused = el.checked; });
   bind("#cReal", (el) => { S.realUser = el.checked; draw(); });
   const country = $<HTMLSelectElement>("#cCountry");
   country.innerHTML = DATA.packOrder.map((c) => { const p = DATA.packs[c] as CountryPack; return `<option value="${esc(c)}">${esc(p.sample ? t("sample_country") : p.name)}</option>`; }).join("");
@@ -876,7 +1069,7 @@ function init(): void {
   sel.value = "en";
   sel.addEventListener("change", (e) => { S.lang = pick(Object.keys(PACKS).concat(["xx", "xx-rtl"]), (e.target as HTMLSelectElement).value, S.lang); draw(); });
   $("#stateButtons").innerHTML = SCREENS.map((k) => `<button type="button" data-state="${k}">${esc(k === "signin" ? "Sign in" : k === "signup" ? "Sign up" : k === "recover" ? "Recover" : k)}</button>`).join("");
-  $("#stateButtons").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("button[data-state]"); if (b) { const picked = SCREENS.find((k) => k === b.dataset["state"]); if (picked) { S.screen = picked; S.overlay = null; if (picked === "recover") { S.recover = { otherDevice: null, hasCode: null, started: null }; Object.assign(WY.rc, waysStart(T_NOW(), wySample).rc); } if (picked === "signup") { S.signUp = {}; S.username = ""; S.cloud = null; WY.su.done = []; WY.su.start = null; WY.out.provider = null; WY.out.cancelled = null; WY.su.ageOk = false; WY.su.ageConfirm = false; WY.su.birth = { d: "", m: "", y: "" }; } if (picked === "signin") { WY.si.step = "who"; WY.si.via = null; WY.out.provider = null; WY.out.cancelled = null; } draw(); } } });
+  $("#stateButtons").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("button[data-state]"); if (b) { const picked = SCREENS.find((k) => k === b.dataset["state"]); if (picked) { S.screen = picked; S.overlay = null; if (picked === "pay") S.pay = { step: "review", way: "", ref: "LOLST-2026-1222-0014", at: 0 }; if (picked === "recover") { S.recover = { otherDevice: null, hasCode: null, started: null }; Object.assign(WY.rc, waysStart(T_NOW(), wySample).rc); } if (picked === "signup") { S.signUp = {}; S.username = ""; S.cloud = null; WY.su.done = []; WY.su.start = null; WY.out.provider = null; WY.out.cancelled = null; WY.su.ageOk = false; WY.su.ageConfirm = false; WY.su.birth = { d: "", m: "", y: "" }; } if (picked === "signin") { WY.si.step = "who"; WY.si.via = null; WY.out.provider = null; WY.out.cancelled = null; } draw(); } } });
   $("#display").addEventListener("click", (e) => {   // Ask now on the Permissions page (the gate shows LynkOmni's card first)
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-pm^="ask:"]');
     const k = ACCESS_KINDS.find((x) => `ask:${x}` === b?.dataset["pm"]);
@@ -895,21 +1088,24 @@ function init(): void {
     if (el.dataset["filter"] === "regions") { const list = $("#regionList"); if (list) filterRegions(list, el.value); return; }
     if (el.id === "cmdIn") { S.query = plain(el.value); const list = $("#cmdList"); const index = overlay(); const m = /<ul id="cmdList"[^>]*>([\s\S]*?)<\/ul>/.exec(index); if (list && m) list.innerHTML = m[1]!; }
     if (el.dataset["in"]?.startsWith("wy:")) { waysInput(WY, el.dataset["in"], el.value, el.checked); if (el.type === "checkbox") draw(); else waysTyped(document, WY, el.dataset["in"], t); return; }
+    if (el.dataset["in"] === "chat") { S.pcDraft = el.value; return; }
     if (el.dataset["in"]?.startsWith("pt:f:")) { S.ptF[el.dataset["in"].slice(5)] = el.value; return; }
     if (el.dataset["in"]?.startsWith("su:f:")) { S.suF[el.dataset["in"].slice(5)] = el.value; return; }
+    if (el.dataset["in"] === "pn:code") { S.scan.text = el.value; return; }
     if (el.id === "usernameIn") { act(`username:${el.value}`); const inp = $<HTMLInputElement>("#usernameIn"); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
   });
   $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["act"]?.startsWith("toggle:")) act(el.dataset["act"]); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && !(e.target as HTMLElement).matches("input,select,textarea")) { e.preventDefault(); act("shell:search"); }
+    if (e.key === "Enter" && (e.target as HTMLElement).dataset?.["in"] === "chat") { e.preventDefault(); S.pcDraft = (e.target as HTMLInputElement).value; pcSend(); return; }
     if (e.key === "Escape" && S.overlay) { S.overlay = null; draw(); return; }
-    const group = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>(".shell-nav, .lgrid, .choices");
+    const group = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>(".ash-bottom, .ash-rail, .pn-menu, .lgrid, .choices");
     if (group) arrowNav(e, group, $("#display").dir === "rtl");                   // keyboard, remote and switch access move inside a group
   });
   gestures($("#display"), {
     edgeSwipe: () => { if (!S.overlay && signedIn()) act("shell:launcher"); },
     swipeDown: (el) => { if (S.overlay && el.closest(".overlay")) { S.overlay = null; draw(); } },
-    longPress: (el) => { if (el.closest(".navitem")) { S.overlay = "help"; draw(); } },
+    longPress: (el) => { if (el.closest(".ash-bottom button, .ash-rail button")) { S.overlay = "help"; draw(); } },
   }, () => $("#display").dir === "rtl");
   const fit = () => { const w = $("#rig").clientWidth - 8, dev = S.testSize === "phone_side" ? 844 : { computer: 1280, tablet: 800, phone: 390 }[S.size] ?? 1280; document.documentElement.style.setProperty("--fit", String(Math.min(1, w / dev))); };
   new ResizeObserver(fit).observe($("#rig")); fit();
@@ -923,14 +1119,15 @@ function init(): void {
 /** Back and Forward (NAVIGATION UPDATE 102): every page has its address (screenPath), the shared history part watches after
  *  each draw, and the browser bar's Back, Forward and Reload, Alt with the arrows and the mouse's buttons work. An open panel
  *  closes on Back first on a phone; a finished sign-in or sign-up leaves history, and signing out clears it. */
-const PLACE_KEYS = ["screen"] as const;
+const PLACE_KEYS = ["screen", "pcThread"] as const;
 type Place = { [K in (typeof PLACE_KEYS)[number]]: (typeof S)[K] };
 let TRAIL: ScreenTrail<Place> | null = null;
 let BAR: (() => void) | null = null;
-const FLOWS: Record<string, string> = { "/sign-in": "sign_in", "/sign-up": "sign_up", "/recover": "recovery" };
+const FLOWS: Record<string, string> = { "/sign-in": "sign_in", "/sign-up": "sign_up", "/recover": "recovery", "/pay": "payment" };
+const GUARD = new LeaveGuard(HISTORY_RULES, () => document.getElementById("display"), (k) => t(k));
 function startTrail(): void {
   TRAIL = new ScreenTrail<Place>(HISTORY_RULES, {
-    address: () => screenPath(),
+    address: () => (S.screen === "messages" && S.pcThread ? `${screenPath()}?step=chat` : screenPath()),
     snapshot: () => Object.fromEntries(PLACE_KEYS.map((k) => [k, S[k]])) as Place,
     restore: (c) => { Object.assign(S, c); S.overlay = null; draw(); },
     view: () => ({ scroll: document.getElementById("main")?.scrollTop ?? 0 }),
@@ -938,7 +1135,9 @@ function startTrail(): void {
     flowOf: (a) => FLOWS[a.split("?")[0] ?? a] ?? null,
     popup: () => S.overlay,
     closePopup: () => { S.overlay = null; draw(); },
-  }, { device: S.size === "phone" ? "phone" : S.size === "tablet" ? "tablet" : "computer", keys: true, guard: new LeaveGuard(HISTORY_RULES, () => document.getElementById("display"), (k) => t(k)) });
+    leaving: () => (S.screen === "pay" && payLeaveAsks(S.pay.step) ? { screen: "payment", dirty: false } : { screen: null, dirty: GUARD.dirty }),
+    ask: (q) => GUARD.ask(q, screenPath()),
+  }, { device: S.size === "phone" ? "phone" : S.size === "tablet" ? "tablet" : "computer", keys: true, guard: GUARD });
   BAR = wireBrowserBar(document, { back: () => TRAIL?.back(), forward: () => TRAIL?.forward(), reload: () => draw(), canBack: () => TRAIL?.canBack() ?? false, canForward: () => TRAIL?.canForward() ?? false });
   BAR();
 }

@@ -224,6 +224,7 @@ class BusinessesAndMoney(unittest.TestCase):
     def test_quiet_business_watch_drafts_a_check_in_and_payslips_are_read_only(self):
         self.p.c.store.append(self.org, "d1", "SaleRecorded", {"total": 1}, ts=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 20 * DAY)))
         ran = self.p.flow.tick("weekly", [self.org], time.time())
+        ran = [r for r in ran if r["automation"] == "churn-watch"]
         self.assertEqual(ran[0]["automation"], "churn-watch"); self.assertEqual(ran[0]["level"], "draft")
         self.assertEqual(self.p.c.store.of(self.org, "CheckInDrafted")[0]["payload"]["days_quiet"], 20)
         self.p.c.store.append(self.owner, "server", "payslip.issued", {"lodoc": "LODOC-0000-0000-0001", "period": "2026-10", "lynkoid": "LOOID-1"})

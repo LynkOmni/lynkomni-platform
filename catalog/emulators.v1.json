@@ -25,6 +25,7 @@
   "track-page": "A page a customer opens on their own phone.",
   "queue-page": "A page a customer opens on their own phone.",
   "survey-page": "A page a person opens on their own phone.",
+  "status-page": "A public page anyone opens on their own phone.",
   "website": "The public website lynkomni.com, open to anyone in any browser; nothing to connect or count.",
   "partner-hub": "LynkOmni's own staff screen in a staff member's browser (staff.lynkomni.com/partner-hub/connect); never assigned to a business.",
   "blog-desk": "LynkOmni's own LynkBlog desk in a staff member's browser (staff.lynkomni.com/blog); never assigned to a business."
@@ -971,9 +972,9 @@
    "devices": [
     "LynkMobile"
    ],
-   "built_in": null,
+   "built_in": "motion-driver-phone",
    "build_section": "7B",
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
@@ -1194,6 +1195,320 @@
     "outputs": []
    },
    "contract_since": 20
+  },
+  {
+   "id": "motion.map",
+   "service": "lynkmotion_land",
+   "devices": [
+    "LynkMobile",
+    "LynkTab",
+    "LynkPC"
+   ],
+   "built_in": null,
+   "build_section": "7B",
+   "planned": true,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 23
+  },
+  {
+   "id": "motion.tracker_phone",
+   "service": "lynkmotion_land",
+   "devices": [
+    "LynkMobile"
+   ],
+   "built_in": null,
+   "build_section": "7B",
+   "planned": true,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 23
+  },
+  {
+   "id": "motion.dispatch_desk",
+   "service": "lynkmotion_land",
+   "devices": [
+    "LynkTab",
+    "LynkPC"
+   ],
+   "built_in": null,
+   "build_section": "7B",
+   "planned": true,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 480,
+    "outputs": []
+   },
+   "contract_since": 23
+  },
+  {
+   "id": "motion.bridge",
+   "service": "lynkmotion_sea",
+   "devices": [
+    "LynkTab",
+    "LynkPC"
+   ],
+   "built_in": null,
+   "build_section": "7B",
+   "planned": true,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 480,
+    "outputs": []
+   },
+   "contract_since": 23
+  },
+  {
+   "id": "motion.crew_phone",
+   "service": "lynkmotion_sea",
+   "devices": [
+    "LynkMobile"
+   ],
+   "built_in": null,
+   "build_section": "7B",
+   "planned": true,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 23
+  },
+  {
+   "id": "motion.shore_office",
+   "service": "lynkmotion_sea",
+   "devices": [
+    "LynkPC"
+   ],
+   "built_in": null,
+   "build_section": "7B",
+   "planned": true,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 480,
+    "outputs": []
+   },
+   "contract_since": 23
+  },
+  {
+   "id": "motion.cockpit",
+   "service": "lynkmotion_air",
+   "devices": [
+    "LynkTab"
+   ],
+   "built_in": null,
+   "build_section": "7B",
+   "planned": true,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 480,
+    "outputs": []
+   },
+   "contract_since": 23
+  },
+  {
+   "id": "motion.flight_ops",
+   "service": "lynkmotion_air",
+   "devices": [
+    "LynkPC"
+   ],
+   "built_in": null,
+   "build_section": "7B",
+   "planned": true,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 480,
+    "outputs": []
+   },
+   "contract_since": 23
+  },
+  {
+   "id": "motion.drone_pilot",
+   "service": "lynkmotion_air",
+   "devices": [
+    "LynkMobile",
+    "LynkTab"
+   ],
+   "built_in": null,
+   "build_section": "7B",
+   "planned": true,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 23
+  },
+  {
+   "id": "motion.hangar",
+   "service": "lynkmotion_air",
+   "devices": [
+    "LynkTab",
+    "LynkPC"
+   ],
+   "built_in": null,
+   "build_section": "7B",
+   "planned": true,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 480,
+    "outputs": []
+   },
+   "contract_since": 23
+  },
+  {
+   "id": "sentry.control_room",
+   "service": "lynksentry",
+   "devices": [
+    "LynkPC"
+   ],
+   "built_in": null,
+   "build_section": "7B",
+   "planned": true,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 480,
+    "outputs": []
+   },
+   "contract_since": 23
   }
  ],
  "later_services": {

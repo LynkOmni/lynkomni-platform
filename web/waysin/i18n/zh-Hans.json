@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "c4eebd276d095fcbe833b352ce286996dfc0b9e184445b2a95163863e391a8fd",
+ "source_sha256": "8300217bdca0d685c361ef8fd39e2f23bc5a02f0a29b4c723a28b95f924d2d37",
  "texts": {
   "wy_activity_title": "安全动态",
   "wy_add_contact": "添加联系人",
@@ -255,6 +255,7 @@
   "wy_su_act_advanced_protection_change": "更改高级保护",
   "wy_su_act_anti_phishing_word_change": "更改你的防钓鱼词",
   "wy_su_act_assist_sensitive_action": "让 LynkAssist 来做这件事",
+  "wy_su_act_card_details": "查看你的卡片详情",
   "wy_su_act_close_account": "关闭你的账户",
   "wy_su_act_contact_change": "更改你的邮箱或电话号码",
   "wy_su_act_country_lock_change": "更改你的国家锁定",

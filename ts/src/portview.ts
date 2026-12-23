@@ -24,7 +24,7 @@ const poBp = (n: number): string => `${n < 0 ? "-" : ""}${Math.floor(Math.abs(n)
 /** Basis points shown as a ratio (11527 as 1.15) for CPI, SPI and TCPI, and as a percentage elsewhere. */
 const poRatio = (n: number | null): string => { if (n === null) return "–"; const h = Math.round(n / 100); return `${h < 0 ? "-" : ""}${Math.floor(Math.abs(h) / 100)}.${String(Math.abs(h) % 100).padStart(2, "0")}`; };
 const poPct = (n: number | null): string => (n === null ? "–" : `${poBp(n)}%`);
-const PO_PEOPLE: [string, string, PfRole][] = [["po-own", "Satya", "owner"], ["po-pfm", "Johnny", "portfolio_manager"], ["po-pm", "Priya", "project_manager"], ["po-pm2", "Lee", "project_manager"],
+export const PO_PEOPLE: [string, string, PfRole][] = [["po-own", "Satya", "owner"], ["po-pfm", "Johnny", "portfolio_manager"], ["po-pm", "Priya", "project_manager"], ["po-pm2", "Lee", "project_manager"],
   ["po-fin", "Femi", "finance"], ["po-res", "Rosa", "resource_manager"], ["po-ana", "Ana", "team_member"], ["po-ben", "Ben", "team_member"]];
 
 export class PortView {

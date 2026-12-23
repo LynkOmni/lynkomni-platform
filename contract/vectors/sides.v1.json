@@ -1183,6 +1183,30 @@
    "side": "external"
   },
   {
+   "address": "/motion/jobs",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/checks",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/checks/new",
+   "side": "internal"
+  },
+  {
+   "address": "/external/motion/jobs",
+   "side": "external"
+  },
+  {
+   "address": "/external/motion/checks",
+   "side": "external"
+  },
+  {
+   "address": "/external/motion/checks/new",
+   "side": "external"
+  },
+  {
    "address": "/",
    "side": "internal"
   },
@@ -2443,6 +2467,30 @@
   {
    "path": "/external/developers",
    "kind": "mirrored"
+  },
+  {
+   "path": "/motion/jobs",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/motion/checks",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/motion/checks/new",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/motion/jobs",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/motion/checks",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/motion/checks/new",
+   "kind": "mirrored"
   }
  ],
  "twins": [
@@ -2857,6 +2905,18 @@
   {
    "workspace": "/developers",
    "storefront": "/external/developers"
+  },
+  {
+   "workspace": "/motion/jobs",
+   "storefront": "/external/motion/jobs"
+  },
+  {
+   "workspace": "/motion/checks",
+   "storefront": "/external/motion/checks"
+  },
+  {
+   "workspace": "/motion/checks/new",
+   "storefront": "/external/motion/checks/new"
   }
  ]
 }
