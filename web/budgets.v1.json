@@ -202,6 +202,12 @@
    "root": "#screen",
    "file_kb": 1400,
    "file_kb_reason": "New in build section 6 (lane M2): the support page with the support engine, the shared conversation part, the menu sorter, names with their plain words and the message part, in all 51 languages; a real page downloads one language at a time."
+  },
+  "safety-page": {
+   "first_tap": "[data-act=\"sfr:send\"]",
+   "root": "#screen",
+   "file_kb": 1250,
+   "file_kb_reason": "New in build section 6 (lane M2): the safety page with the one report form, the safety engine, the menu sorter, names with their plain words and the message part, in all 51 languages; a real page downloads one language at a time."
   }
  }
 }
