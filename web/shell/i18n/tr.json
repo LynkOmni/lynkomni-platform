@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "ba2d7d992926bebda38daf7faffc008c87ff0aa67f297c3f035166b11d08cc45",
  "texts": {
   "account_menu": "Hesap",
   "action_add": "İlkini ekle",
@@ -1466,6 +1466,7 @@
   "ppl_qu_j_left_from": "{n} kişi {section} beklerken ayrıldı",
   "ppl_qu_j_hidden": "{n} bilet daha küçük gruplarda ve ayrıca gösterilmiyor.",
   "ppl_qa_star_hint": "Örnek bir soru söylemek için * tuşuna basın.",
-  "emk_em_motion_driver_phone": "Sürücü uygulaması"
+  "emk_em_motion_driver_phone": "Sürücü uygulaması",
+  "emk_em_motion_dispatch_desk": "Sevk masası"
  }
 }

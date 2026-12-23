@@ -1,0 +1,199 @@
+/** LynkMotion dispatch desk (build section 7B; LOCATION UPDATE, master blueprint section 91, emulator motion.dispatch_desk). The
+ *  dispatcher signs in with their own PIN and sees every job on one board. For a waiting job the desk says who could take it,
+ *  nearest first, and why each of the others cannot; the dispatcher offers it, takes it back or cancels it, always with a
+ *  reason, and settles a clash between a driver's offline mark and the office's decision. A driver's route is planned as an
+ *  estimate. The screens run on the real engine (ts/src/dispatchlive.ts LiveDispatch, dsRoute). No position, customer name or
+ *  contact is shown or sent: a place is only its area word. Sample data only. */
+import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
+import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
+import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
+import type { UserState } from "../../../ts/src/pos.js";
+import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
+import { Country, EventLog, Words, applyRoot, esc, fitRig, panelChange, panelHtml, plain, stateButtons } from "../../../ts/src/emulator.js";
+import type { Build, PanelState } from "../../../ts/src/emulator.js";
+import { designedState, panelShell, sampleAccount } from "../../../ts/src/deviceshell.js";
+import type { Entry } from "../../../ts/src/shell.js";
+import { DEVICES } from "../../../ts/src/interfaces.generated.js";
+import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
+import { turnDevice } from "../../../ts/src/turn.js";
+import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
+import { watchNames } from "../../../ts/src/names.js";
+import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
+import { LiveDispatch, dsRoute } from "../../../ts/src/dispatchlive.js";
+import type { DsDriver, DsFail, DsJob, DsPlan, DsState } from "../../../ts/src/dispatchlive.js";
+import { MOTION } from "../../../ts/src/motion.generated.js";
+
+declare const DATA: Build & { brand: { body: string } };
+type View = "board" | "job" | "route";
+const S: PanelState & { view: View; open: string; who: string; typed: string; msg: string; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "board", open: "", who: "d1", typed: "", msg: "", ticks: 0 };
+const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
+const C = new Country(DATA, () => S.country, () => S.lang);
+const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
+const icon = (id: string): string => `<span class="ic" aria-hidden="true">${DATA.icons[id] ?? ""}</span>`;
+const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
+const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); draw(); });
+/** The staff lock (owner rule 2026-11-24): each dispatcher signs in with their own PIN, so every offer, take-back and cancelling
+ *  is tied to a person. 8642 is the manager's sample duress PIN: the desk looks the same but shows no jobs, while the alert
+ *  leaves silently. Samples only: a real device keeps a slow salted hash in its encrypted database. */
+const STAFF = new StaffLock([
+  { person: "m1", name: "Eric", role: "manager", pin: "2580", duress: "8642" },
+  { person: "o1", name: "Grace", role: "owner", pin: "4719" },
+]);
+const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "motion-dispatch-desk", online: () => S.online, redraw: () => draw(), emit: (type, payload, origin) => { LOG.emit(type, payload, origin); } });
+
+// ---- the real engine, with sample data
+const PEOPLE = [{ id: "o1", role: "owner" }, { id: "m1", role: "manager" }, { id: "d1", role: "driver" }, { id: "d2", role: "driver" }, { id: "d3", role: "driver" }];
+const NAME: Record<string, string> = { o1: "Grace", m1: "Eric", d1: "Jean", d2: "Aline", d3: "Paul" };
+const DEPOT = [0, 0] as const;
+const now = (): number => Math.floor(Date.now() / 1000);
+const me = (): string => (GATE.role() === "owner" ? "o1" : "m1");
+let D = new LiveDispatch(PEOPLE, now), NUM: Record<string, number> = {}, CREW: DsDriver[] = [];
+function seed(): void {
+  D = new LiveDispatch(PEOPLE, now); NUM = {};
+  CREW = [{ id: "d1", on_duty: true, place: [0, 5_000], room: 10, skills: [] }, { id: "d2", on_duty: true, place: [0, 40_000], room: 4, skills: [] }, { id: "d3", on_duty: false, place: null, room: 10, skills: [] }];
+  const t0 = now();
+  ([[1042, 1, 2], [1043, 2, 1], [1044, 3, 3], [1045, 4, 2], [1046, 5, 1], [1047, 2, 12]] as const).forEach(([n, far, load]) => {
+    const id = D.add({ ref: `job-${n}`, place: [0, far * 10_000], load, stay_s: 300, proof: "code", ...(n === 1045 ? { from: t0, to: t0 + 1800 } : {}), by: "m1" }).id!;
+    NUM[id] = n;
+  });
+  const [a, b, , , e] = D.jobs.map((j) => j.id);
+  D.offer(a!, "d1", "m1"); D.answer(a!, "d1", true);                                   // 1042: Jean has it
+  D.offer(b!, "d1", "m1");                                                              // 1043: offered, not answered yet
+  D.offer(e!, "d2", "m1"); D.answer(e!, "d2", true); D.mark({ job: e!, driver: "d2", state: "on_the_way" });   // 1046: Aline is on the way
+}
+const AREA: Record<number, string> = { 1042: "area_1", 1043: "area_2", 1044: "area_3", 1045: "area_1", 1046: "area_2", 1047: "area_3" };
+const job = (): DsJob | undefined => D.job(S.open);
+const num = (j: DsJob): string => t("mdd_job", { n: NUM[j.id] ?? 0 });
+const area = (j: DsJob): string => t(AREA[NUM[j.id] ?? 0] ?? "area_1");
+const km = (metres: number): string => new Intl.NumberFormat(C.locale()).format(Math.round(metres / 1000));
+const stateWord = (st: DsState): string => (st === "waiting" ? t("ppl_qu_state_waiting") : st === "offered" ? t("mdd_s_offered") : st === "accepted" ? t("st_accepted") : st === "on_the_way" ? t("mdd_s_on_the_way") : st === "arrived" ? t("mdd_s_arrived") : st === "done" ? t("ppl_at_done") : st === "failed" ? t("st_failed") : t("mdd_cancelled"));
+const whyWord = (w: "off_duty" | "no_position" | "skill" | "room" | "asked_already"): string => t(w === "off_duty" ? "mdd_w_off_duty" : w === "no_position" ? "mdd_w_no_position" : w === "skill" ? "mdd_w_skill" : w === "room" ? "mdd_w_room" : "mdd_w_asked");
+const reasonWord = (r: string): string => { const f = MOTION.jobs.fail_reasons.find((y) => y === r) as DsFail | undefined; return !f ? r : t(f === "nobody_there" ? "mdd_r_nobody_there" : f === "refused" ? "mdd_r_refused" : f === "address_problem" ? "mdd_r_address_problem" : f === "damaged" ? "mdd_r_damaged" : f === "unit_problem" ? "mdd_r_unit_problem" : "mdd_r_unsafe_place"); };
+const PATH: Record<View, string> = { board: "/motion/jobs", job: "/motion/jobs", route: "/motion/routes" };
+const shown = (): DsJob[] => (GATE.limited ? [] : D.jobs);
+
+// ---- the shell parts on this device (41 B): search, help, account, connection chip, first-run card, the screen's address ----
+const shellTitle = (): string => document.querySelector("#screen h1, #screen h2")?.textContent?.trim() || t("sample_shop");
+const DSH = panelShell({
+  st: S, t, icon: (id) => icon(id), clock: (ms) => C.clock(ms),
+  native: () => (DATA.i18n[S.lang]?.native ?? S.lang), region: () => (C.pack().sample ? t("sample_country") : C.pack().name), currency: () => C.pack().currency,
+  pending: () => LOG.pending().count, lastSync: () => LOG.events.find((e) => e.sync === "accepted")?.at ?? null,
+  screen: () => ({ id: S.view, title: shellTitle(), path: PATH[S.view] }),
+  entries: (): Entry[] => [{ id: "board", kind: "action", title: t("mdd_board"), act: "view:board" }, { id: "route", kind: "action", title: t("mdd_plan_route"), act: "view:route" },
+    ...shown().map((j): Entry => ({ id: j.id, kind: "order", title: num(j), subtitle: stateWord(j.state), act: `open:${j.id}` }))],
+  account: () => sampleAccount(t, GATE.role() || "manager", ["manager", "owner"], t("sample_shop"), S.dark ? "dark" : "light", DATA.i18n[S.lang]?.native ?? S.lang, C.pack().sample ? t("sample_country") : C.pack().name),
+  run: (a) => { act(a); }, redraw: () => draw(),
+});
+
+const backLink = (): string => `<button class="link" data-act="back">${icon("ui-arrow-left")}${esc(t("back"))}</button>`;
+const jobButton = (j: DsJob): string => `<li><button class="jb" data-act="open:${j.id}"><strong>${esc(num(j))}</strong><span>${esc(area(j))}${j.driver ? ` · ${esc(NAME[j.driver] ?? "")}` : ""}</span><span>${esc(stateWord(j.state))}</span></button></li>`;
+function board(): string {
+  const waiting = !S.online && LOG.pending().count ? designedState("sync_pending", t, DATA.statePictures, S.dark, null) : "";
+  const all = shown();
+  const col = (id: string, title: string, list: DsJob[]): string => `<section class="col" aria-labelledby="c_${id}"><h3 id="c_${id}">${esc(title)} <span>${list.length}</span></h3>${list.length ? `<ul data-order="fixed" data-why="time_size">${list.map(jobButton).join("")}</ul>` : `<p class="sub">${esc(t("mdd_none"))}</p>`}</section>`;
+  const duty = GATE.limited ? [] : CREW.filter((d) => d.on_duty);   // the quiet duress view shows nobody
+  return `${waiting}<h2>${esc(t("mdd_board"))}</h2>
+    <div class="cols">${col("w", t("ppl_qu_state_waiting"), all.filter((j) => j.state === "waiting"))}${col("o", t("mdd_s_offered"), all.filter((j) => j.state === "offered"))}${col("d", t("mdd_with_driver"), all.filter((j) => ["accepted", "on_the_way", "arrived"].includes(j.state)))}${col("f", t("mdd_finished"), all.filter((j) => ["done", "failed", "cancelled"].includes(j.state)))}</div>
+    ${duty.length ? `<section class="card" aria-labelledby="c_dr"><h3 id="c_dr">${esc(t("mdd_drivers"))}</h3>${duty.map((d) => `<div class="row"><div><strong>${esc(NAME[d.id] ?? "")}</strong><span class="sub">${esc(t("mdd_jobs"))}: ${D.open(d.id).length}</span></div></div>`).join("")}
+      <div class="acts"><button class="secondary" data-act="view:route">${esc(t("mdd_plan_route"))}</button></div></section>` : ""}`;
+}
+function detail(j: DsJob): string {
+  const st = j.state, sug = st === "waiting" && !j.clash ? D.suggest(j.id, CREW) : null;
+  const moves = MOTION.jobs.moves[st] as readonly string[];
+  const who = sug ? `<section class="card" aria-labelledby="c_who"><h3 id="c_who">${esc(t("mdd_who"))}</h3>${sug.can.map((c) => `<div class="row"><div><strong>${esc(NAME[c.driver] ?? "")}</strong><span class="sub">${esc(t("mdd_away", { n: km(c.metres), m: c.open }))}</span></div><button class="primary" data-act="offer:${c.driver}">${esc(t("mdd_offer_to", { name: NAME[c.driver] ?? "" }))}</button></div>`).join("")}
+      ${sug.cannot.length ? `<h3>${esc(t("mdd_cannot"))}</h3>${sug.cannot.map((c) => `<div class="row"><div><strong>${esc(NAME[c.driver] ?? "")}</strong><span class="sub">${esc(whyWord(c.why))}</span></div></div>`).join("")}` : ""}</section>` : "";
+  const offered = st === "offered" && j.driver ? noticeHtml(t, { level: "info", text: t("mdd_offered_wait", { name: NAME[j.driver] ?? "" }) }) : "";
+  const clash = j.clash ? `${noticeHtml(t, { level: "warning", text: t("mdd_clash"), how: `${NAME[j.clash.by] ?? ""}: ${stateWord(j.clash.state)}` })}` : "";
+  const can = j.clash || moves.includes("waiting") || moves.includes("cancelled");
+  const reason = can ? `<label class="field" for="jobReason"><span>${esc(t("mdd_reason"))}</span><input id="jobReason" data-field="reason" value="${esc(S.typed)}" placeholder="${esc(t("mdd_reason_hint"))}" autocomplete="off"></label>` : "";
+  const acts = j.clash ? `<button class="primary" data-act="settle:driver" data-saves>${esc(t("mdd_keep_driver"))}</button><button class="secondary" data-act="settle:office" data-saves>${esc(t("mdd_keep_office"))}</button>`
+    : `${moves.includes("waiting") && st !== "waiting" ? `<button class="secondary" data-act="change:waiting" data-saves>${esc(t("mdd_take_back"))}</button>` : ""}${moves.includes("cancelled") ? `<button class="secondary" data-act="change:cancelled" data-saves>${esc(t("mdd_cancel_job"))}</button>` : ""}`;
+  const log = `<section class="card" aria-labelledby="c_log"><h3 id="c_log">${esc(t("ppl_qu_history"))}</h3>${[...j.log].reverse().map((l) => `<div class="row"><div><strong>${esc(stateWord(l.state))}</strong><span class="sub">${esc(C.clock(l.t * 1000))}${NAME[l.by] ? ` · ${esc(NAME[l.by] ?? "")}` : ""}${l.note ? ` · ${esc(reasonWord(l.note))}` : ""}</span></div></div>`).join("")}</section>`;
+  return `${backLink()}<h2>${esc(num(j))}</h2><p>${esc(area(j))}${j.driver ? ` · ${esc(NAME[j.driver] ?? "")}` : ""}</p><p><span class="tag">${esc(stateWord(st))}</span></p>
+    ${clash}${offered}${who}${S.msg ? noticeHtml(t, { level: "error", text: S.msg, field: "jobReason", how: t("mdd_reason_how") }) : ""}${reason}${acts ? `<div class="acts">${acts}</div>` : ""}${log}`;
+}
+function plan(): DsPlan | null {
+  const d = CREW.find((x) => x.id === S.who && x.on_duty && x.place);
+  if (!d || GATE.limited) return null;
+  const carrying = D.open(d.id).reduce((s, x) => s + x.load, 0);
+  return dsRoute({ start: d.place!, leave: now(), speed: "vehicle", room: d.room - carrying, hours_s: 8 * 3600, back: DEPOT, stops: D.jobs.filter((j) => j.state === "waiting").map((j) => ({ id: j.id, place: j.place, from: j.from, to: j.to, stay_s: j.stay_s, load: j.load })) });
+}
+function route(): string {
+  const p = plan(), duty = CREW.filter((d) => d.on_duty);
+  const pick = `<div class="acts" role="group" aria-label="${esc(t("mdd_drivers"))}">${duty.map((d) => `<button class="secondary" data-act="who:${d.id}" aria-pressed="${S.who === d.id}">${esc(NAME[d.id] ?? "")}</button>`).join("")}</div>`;
+  const stops = p && p.stops.length ? `<ol data-order="fixed" data-why="steps">${p.stops.map((s) => { const j = D.job(s.job)!; return `<li class="row"><div><strong>${esc(num(j))}</strong><span class="sub">${esc(area(j))} · ${esc(t("mdd_stop_line", { time: C.clock(s.arrive * 1000), n: km(s.metres) }))}</span></div>${s.late_s ? `<span class="tag">${esc(t("mdd_late_by", { n: Math.ceil(s.late_s / 60) }))}</span>` : ""}</li>`; }).join("")}</ol><p><strong>${esc(t("mdd_total", { n: km(p.metres), time: C.clock(p.ends * 1000) }))}</strong></p>` : `<p class="sub">${esc(t("mdd_none"))}</p>`;
+  const left = p && p.left_out.length ? `<section class="card" aria-labelledby="c_left"><h3 id="c_left">${esc(t("mdd_left_out"))}</h3>${p.left_out.map((l) => `<div class="row"><div><strong>${esc(num(D.job(l.job)!))}</strong><span class="sub">${esc(t(l.why === "load" ? "mdd_left_load" : "mdd_left_hours"))}</span></div></div>`).join("")}</section>` : "";
+  return `${backLink()}<h2>${esc(t("mdd_route"))}</h2>${noticeHtml(t, { level: "info", text: t("mdd_route_note") })}${pick}<section class="card" aria-label="${esc(t("ppl_estimate"))}"><p><span class="tag">${esc(t("ppl_estimate"))}</span></p>${stops}</section>${left}`;
+}
+
+/** The device side of the Emulator Panel (ts/src/emkit.ts, build section 3A). */
+const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "motion.dispatch_desk", "Dispatch desk", { short_side: 768, touch: true, speaker: true }, "android"), (type, payload, origin) => { LOG.emit(type, payload, origin); });
+KIT.role = () => GATE.role() || null;   // PERMISSIONS UPDATE: only the owner or a manager changes this device's access
+const KW = wireKit(KIT, { t, icon: (id) => icon(id), online: () => S.online, redraw: () => draw() });
+/** The desk is a tablet with a touch screen, or with keys and no touch (catalog/devices.v1.json: the tablet); the panel chooses. */
+const DM = new DeviceMode(DEVICES, "tablet");
+const DEV = wireDevice(DM, { t, icon, screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => back(), redraw: () => draw(), rtl: () => document.getElementById("screen")?.getAttribute("dir") === "rtl" });
+let REFIT: () => void = () => undefined;
+const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document.querySelector(".tab"), screens: [$("#screen")], turn: S.turn, width: 760, sidewaysWidth: 540, shape: { width: 1280, height: 800, device: "tablet" } }, REFIT);
+function draw(): void { drawScreen(); KW.after($("#screen")); wireNotices($("#screen")); if (!GATE.open) TRAIL?.clear("staff_lock"); else TRAIL?.seen(); }
+/** Back and Forward (NAVIGATION UPDATE 102): the board, an open job and the route; Lock clears them. */
+let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
+function startTrail(): void {
+  TRAIL = deviceTrail(HISTORY_RULES, { where: () => (GATE.open ? { id: S.view, path: PATH[S.view], step: S.view === "job" ? "job" : undefined } : null),
+    state: S, keys: ["view", "open", "who"], draw: () => draw(), scroll: () => $("#screen").querySelector<HTMLElement>(".rbody"), device: "tablet" });
+}
+function back(): void { S.msg = ""; S.typed = ""; if (TRAIL?.canBack()) TRAIL.back(); else { S.view = "board"; S.open = ""; draw(); } }
+function drawScreen(): void {
+  const el = $("#screen"); if (!el) return;
+  DEV.draw(el);
+  el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
+  const top = (bar: string): string => `<header class="rtop"><span class="rmark">${icon("product-motion")}</span><strong>${esc(t("mdd_board"))}</strong>${bar}</header>`;
+  if (!GATE.open) el.innerHTML = `${top("")}<div class="rbody">${GATE.view()}</div>${DSH.overlay()}`;
+  else { el.classList.toggle("lowlit", DSH.pictures); const j = job();
+    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${S.view === "route" ? route() : S.view === "job" && j ? detail(j) : board()}</div>${DSH.overlay()}`; }
+  $("#mark").innerHTML = DATA.brand.body;
+  const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
+}
+function act(a: string): void {
+  if (GATE.act(a)) return;
+  const [k = "", v = ""] = a.split(":"); const j = job();
+  if (k === "view") { S.view = v === "route" ? "route" : "board"; S.open = ""; S.msg = ""; S.typed = ""; }
+  else if (k === "open") { const ok = shown().some((y) => y.id === v); S.open = ok ? v : ""; S.view = ok ? "job" : "board"; S.typed = ""; S.msg = ""; }
+  else if (k === "back") { back(); return; }
+  else if (k === "who") { if (CREW.some((d) => d.id === v && d.on_duty)) S.who = v; }
+  else if (k === "offer" && j && !GATE.limited) { D.offer(j.id, v, me()); S.msg = ""; }
+  else if ((k === "change" || k === "settle") && j && !GATE.limited) {
+    const r = k === "change" ? D.change(j.id, v === "cancelled" ? "cancelled" : "waiting", me(), S.typed) : D.settle(j.id, v === "driver" ? "driver" : "office", me(), S.typed);
+    if (r.ok) { S.typed = ""; S.msg = ""; } else if (r.why === "reason_missing") S.msg = t("mdd_reason_need");
+  }
+  draw();
+}
+function panel(): void {
+  $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
+  $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "board", "waiting", "offered", "with_driver", "no_reason", "clash", "failed", "route"], (k) => {
+    if (k === "lock_screen" || k === "duress") { GATE.lockNow(); S.view = "board"; S.open = ""; draw(); return; }   // for duress, type the sample duress PIN shown on the lock
+    GATE.goAfterPin(() => { seed(); S.msg = ""; S.typed = ""; S.open = ""; S.who = "d1"; S.view = k === "route" ? "route" : "board";
+      const [a, b, c, , e] = D.jobs.map((x) => x.id);
+      if (k === "waiting") { S.view = "job"; S.open = c!; }
+      if (k === "offered") { S.view = "job"; S.open = b!; }
+      if (k === "with_driver") { S.view = "job"; S.open = a!; }
+      if (k === "no_reason") { S.view = "job"; S.open = a!; S.msg = t("mdd_reason_need"); }
+      if (k === "clash") { D.change(a!, "waiting", "m1", t("mdd_reason_hint")); D.mark({ job: a!, driver: "d1", state: "on_the_way" }); S.view = "job"; S.open = a!; }
+      if (k === "failed") { D.mark({ job: e!, driver: "d2", state: "failed", reason: "nobody_there" }); S.view = "job"; S.open = e!; }
+      draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
+}
+function main(): void {
+  S.country = DATA.packOrder[0] ?? ""; seed(); panel(); draw();
+  document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (!b || b.hasAttribute("disabled")) return; if (DEV.act(b.dataset["act"] ?? "")) return; if (b.classList.contains("dsh-scrim") && (e.target as HTMLElement).closest("[data-stop]")) return; if (!DSH.act(b.dataset["act"] ?? "")) act(b.dataset["act"] ?? ""); });
+  document.addEventListener("keydown", (e) => { if (GATE.key(e)) return; if (DSH.key(e)) return; DEV.key(e); });
+  (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
+  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (DSH.input(el)) return; if (el.dataset["field"] === "reason") S.typed = plain(el.value).slice(0, 200); });
+  $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; }
+    if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const typing = document.activeElement?.getAttribute("data-field") === "reason"; if (GATE.tick() || (!typing && D.tick().length)) draw(); }, 400);
+  REFIT = fitRig($("#rig"), 760); turnNow();
+}
+main(); startTrail();
+/** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
+watchNames(document.body, () => t);
