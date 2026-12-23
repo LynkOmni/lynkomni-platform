@@ -823,7 +823,8 @@
     "files-signing",
     "survey-page",
     "vcard-card",
-    "motion-driver-phone"
+    "motion-driver-phone",
+    "motion-tracker-phone"
    ],
    "one_place": {
     "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",

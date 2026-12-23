@@ -38,7 +38,8 @@
         "lynk-dscreen",
         "lynk-cdisplay",
         "files-signing",
-        "motion-driver-phone"
+        "motion-driver-phone",
+        "motion-tracker-phone"
       ],
       "switch": "Device settings: Key tones on or off, Vibration on or off, Volume low, medium or high",
       "controls": "manager for the device; the signed-in person's own choice where the manager allows it; customer-facing screens follow the manager",
@@ -55,7 +56,8 @@
         "merchant-phone",
         "stock-scanner",
         "rider-phone",
-        "motion-driver-phone"
+        "motion-driver-phone",
+        "motion-tracker-phone"
       ],
       "switch": "Device settings: Key tones; the manager chooses per-key or same tone",
       "controls": "manager; the person's choice where allowed",

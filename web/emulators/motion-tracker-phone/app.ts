@@ -1,0 +1,147 @@
+/** LynkMotion tracker phone (build section 7B; LOCATION UPDATE, master blueprint section 91, emulator motion.tracker_phone). A
+ *  worker's own phone used as the tracker. The worker agrees first; the position is kept only during the shift, only for the
+ *  owner and managers, and sharing stops in one tap. The phone reports often when moving, less when still and less again on a
+ *  low battery; positions made offline are kept on the phone and sent when a link exists; a position that makes no sense is
+ *  left out and a rough one is kept and marked. All of it comes from the real rules (ts/src/location.ts). A position is never
+ *  in an event, never shown on this page as a place, and never shown to a customer. A child is never tracked. Sample data only. */
+import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
+import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
+import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
+import type { UserState } from "../../../ts/src/pos.js";
+import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
+import { Country, EventLog, Words, applyRoot, esc, fitToWidth, panelChange, panelHtml, stateButtons, appShortFooter } from "../../../ts/src/emulator.js";
+import type { Build, PanelState } from "../../../ts/src/emulator.js";
+import { designedState, panelShell, sampleAccount } from "../../../ts/src/deviceshell.js";
+import type { Entry } from "../../../ts/src/shell.js";
+import { DEVICES } from "../../../ts/src/interfaces.generated.js";
+import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
+import { layoutFor } from "../../../ts/src/interfaces.js";
+import { applyLayout, turnedShape } from "../../../ts/src/turn.js";
+import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
+import { watchNames } from "../../../ts/src/names.js";
+import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
+import { locBatterySays, locJoin, locMayStore, locReportEvery } from "../../../ts/src/location.js";
+import type { LocFix } from "../../../ts/src/location.js";
+
+
+declare const DATA: Build;
+const S: PanelState & { consent: boolean; shift: boolean; moving: boolean; battery: number; said: string; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", consent: true, shift: true, moving: true, battery: 80, said: "", ticks: 0 };
+const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
+const C = new Country(DATA, () => S.country, () => S.lang);
+const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
+const icon = (id: string): string => `<span class="ic" aria-hidden="true">${DATA.icons[id] ?? ""}</span>`;
+const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
+const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); draw(); });
+/** The staff lock (owner rule 2026-11-24): the worker signs in with their own PIN. 8642 is the sample duress PIN: the phone
+ *  looks the same but shows no figures, while the alert leaves silently. Samples only. */
+const STAFF = new StaffLock([
+  { person: "d1", name: "Jean", role: "rider", pin: "1357", duress: "8642" },
+  { person: "m1", name: "Eric", role: "manager", pin: "2580" },
+  { person: "o1", name: "Grace", role: "owner", pin: "4719" },
+]);
+const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "motion-tracker-phone", online: () => S.online, redraw: () => draw(), emit: (type, payload, origin) => { LOG.emit(type, payload, origin); } });
+
+// ---- the real rules of the location core (ts/src/location.ts), with sample positions that never leave this page
+const now = (): number => Math.floor(Date.now() / 1000);
+const KEEP_S = 30 * 86_400;
+let FIXES: LocFix[] = [];
+function seed(): void {
+  const t0 = now(); FIXES = [];
+  for (let i = 0; i < 12; i++) FIXES.push({ device: "p1", seq: i + 1, t: t0 - (12 - i) * 30, lat: 0, lon: i * 300, acc_m: 12, speed_mms: 8000 });
+  FIXES.push({ device: "p1", seq: 13, t: t0 + 9000, lat: 0, lon: 3900, acc_m: 12 });            // from the future: refused
+  FIXES.push({ device: "p1", seq: 14, t: t0 - 5, lat: 0, lon: 4200, acc_m: 900 });              // very rough: kept and marked as uncertain
+}
+const may = (): string => locMayStore("worker", { consent: S.consent, on_shift: S.shift });
+const every = (): number => locReportEvery("plus", S.moving, S.battery);
+const PATH = "/motion";
+
+// ---- the shell parts on this device (41 B): search, help, account, connection chip, first-run card, the screen's address ----
+const shellTitle = (): string => document.querySelector("#screen h1, #screen h2")?.textContent?.trim() || t("sample_shop");
+const DSH = panelShell({
+  st: S, t, icon: (id) => icon(id), clock: (ms) => C.clock(ms),
+  native: () => (DATA.i18n[S.lang]?.native ?? S.lang), region: () => (C.pack().sample ? t("sample_country") : C.pack().name), currency: () => C.pack().currency,
+  pending: () => LOG.pending().count, lastSync: () => LOG.events.find((e) => e.sync === "accepted")?.at ?? null,
+  screen: () => ({ id: "home", title: shellTitle(), path: PATH }),
+  entries: (): Entry[] => [{ id: "home", kind: "action", title: t("title"), act: "home" }],
+  account: () => sampleAccount(t, GATE.role() || "rider", ["rider", "manager", "owner"], t("sample_shop"), S.dark ? "dark" : "light", DATA.i18n[S.lang]?.native ?? S.lang, C.pack().sample ? t("sample_country") : C.pack().name),
+  run: (a) => { act(a); }, redraw: () => draw(),
+});
+
+function home(): string {
+  const shop = t("sample_shop");
+  if (!S.consent) return `<h2>${esc(t("mtp_agree_title"))}</h2><section class="mcard" aria-label="${esc(t("mtp_agree_title"))}"><ul class="facts" data-order="fixed" data-why="steps">
+      <li>${icon("ui-check")}<span>${esc(t("mtp_agree_1"))}</span></li><li>${icon("ui-check")}<span>${esc(t("mtp_agree_2", { shop }))}</span></li><li>${icon("ui-check")}<span>${esc(t("mtp_agree_3"))}</span></li><li>${icon("ui-check")}<span>${esc(t("mtp_agree_4"))}</span></li></ul></section>
+    <div class="mgrid"><button class="primary" data-act="agree">${esc(t("mtp_agree"))}</button></div>${appShortFooter(C)}`;
+  const on = may() === "yes", joined = locJoin(FIXES, "vehicle", now(), KEEP_S), marked = joined.kept.filter((k) => k.state !== "ok").length;
+  const figures = on && !GATE.limited ? `<section class="mcard" aria-label="${esc(t("mtp_on", { shop }))}"><p>${esc(t(S.moving ? "mtp_moving" : "mtp_still"))} · ${esc(t("mtp_pace", { n: every() }))}</p><p>${esc(t("mtp_batt", { n: S.battery }))}</p>
+      <p>${esc(S.online ? t("mtp_sent", { n: joined.kept.length }) : t("mtp_kept", { n: joined.kept.length }))}</p>${marked ? `<p>${esc(t("mtp_marked", { n: marked }))}</p>` : ""}${joined.refused.length ? `<p>${esc(t("mtp_left", { n: joined.refused.length }))}</p>` : ""}</section>` : "";
+  const batt = !on ? "" : S.said === "last_message" ? noticeHtml(t, { level: "warning", text: t("mtp_last") }) : S.said ? noticeHtml(t, { level: "warning", text: t("mtp_low") }) : "";
+  return `<h2>${esc(t(on ? "mtp_on" : "mtp_off", { shop }))}</h2>${on ? "" : `<p>${esc(t("mtp_why_shift"))}</p>`}${batt}${figures}
+    <div class="mgrid"><button class="primary" data-act="${S.shift ? "end" : "start"}">${esc(t(S.shift ? "mtp_end" : "mtp_start"))}</button><button class="secondary" data-act="stop">${esc(t("mtp_stop"))}</button></div>
+    <p class="hint">${esc(t("mtp_agree_2", { shop }))}</p>${appShortFooter(C)}`;
+}
+
+/** The device side of the Emulator Panel (ts/src/emkit.ts, build section 3A). */
+const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "motion.tracker_phone", "Tracker phone", { short_side: 390, touch: true, camera: true, speaker: true }, "android"), (type, payload, origin) => { LOG.emit(type, payload, origin); });
+KIT.role = () => GATE.role() || null;   // PERMISSIONS UPDATE: only the owner or a manager changes this device's access
+const KW = wireKit(KIT, { t, icon: (id) => icon(id), online: () => S.online, redraw: () => draw() });
+/** A worker's phone has a touch screen or a keypad with no touch (catalog/devices.v1.json: the staff phone); the panel chooses. */
+const DM = new DeviceMode(DEVICES, "rider-phone");
+const DEV = wireDevice(DM, { t, icon, screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => back(), redraw: () => draw(), rtl: () => document.getElementById("screen")?.getAttribute("dir") === "rtl" });
+function draw(): void { drawScreen(); KW.after($("#screen")); wireNotices($("#screen")); if (!GATE.open) TRAIL?.clear("staff_lock"); else TRAIL?.seen(); }
+/** Back and Forward (NAVIGATION UPDATE 102): one place, the sharing screen; Lock clears it. */
+let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
+function startTrail(): void {
+  TRAIL = deviceTrail(HISTORY_RULES, { where: () => (GATE.open ? { id: "home", path: PATH } : null),
+    state: S, keys: ["consent"], draw: () => draw(), scroll: () => $("#screen").querySelector<HTMLElement>(".rbody"), device: "phone" });
+}
+function back(): void { if (TRAIL?.canBack()) TRAIL.back(); else draw(); }
+function drawScreen(): void {
+  const el = $("#screen"); if (!el) return;
+  DEV.draw(el);
+  const turned = DM.touch() ? S.turn ?? "upright" : "upright";      // TURN UPDATE 76.8: the phone is tried both ways
+  document.querySelector(".phone")?.setAttribute("data-turn", turned);
+  applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: DM.touch() ? "phone.touch" : "phone.keypad", width: 390, height: 844 })));
+  el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
+  const top = (bar: string): string => `<header class="rtop"><span class="rmark">${icon("product-motion")}</span><strong>${esc(t("title"))}</strong>${bar}</header>`;
+  if (!GATE.open) el.innerHTML = `${top("")}<div class="rbody">${GATE.view()}</div>${DSH.overlay()}`;
+  else { el.classList.toggle("lowlit", DSH.pictures);
+    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${home()}</div>${DSH.overlay()}`; }
+  const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
+}
+function act(a: string): void {
+  if (GATE.act(a)) return;
+  if (a === "agree") { S.consent = true; S.shift = false; }             // agreeing shares nothing by itself: the shift starts it
+  else if (a === "stop") { S.consent = false; S.shift = false; }       // one tap: nothing more is kept from now on
+  else if (a === "start") S.shift = true;
+  else if (a === "end") S.shift = false;
+  else if (a === "back") { back(); return; }
+  draw();
+}
+function panel(): void {
+  $("#panel").innerHTML = panelHtml(DM.touch() ? ["online", "country", "dark", "lang", "turn"] : ["online", "country", "dark", "lang"], S, W, C) + DEV.control();
+  $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "ask", "off_shift", "sharing", "still", "low_battery", "last_message"], (k) => {
+    if (k === "lock_screen" || k === "duress") { GATE.lockNow(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
+    GATE.goAfterPin(() => { seed(); S.consent = k !== "ask"; S.shift = k !== "ask" && k !== "off_shift"; S.moving = k !== "still"; const was = S.battery = 80;
+      S.battery = k === "low_battery" ? 15 : k === "last_message" ? 4 : 80; S.said = locBatterySays(was, S.battery) ?? "";
+      draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
+}
+function main(): void {
+  S.country = DATA.packOrder[0] ?? ""; seed(); panel(); draw();
+  document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (!b || b.hasAttribute("disabled")) return; if (DEV.act(b.dataset["act"] ?? "")) return; if (b.classList.contains("dsh-scrim") && (e.target as HTMLElement).closest("[data-stop]")) return; if (!DSH.act(b.dataset["act"] ?? "")) act(b.dataset["act"] ?? ""); });
+  document.addEventListener("keydown", (e) => { if (GATE.key(e)) return; if (DSH.key(e)) return; DEV.key(e); });
+  (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
+  document.addEventListener("input", (e) => { DSH.input(e.target as HTMLInputElement); });
+  $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; }
+    if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); if (c.dataset["ctl"] === "turn") (window as unknown as { __refit: () => void }).__refit(); });
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (GATE.tick()) draw(); }, 400);
+  const base = Number($("#rig").dataset["width"]) || 400;
+  (window as unknown as { __refit: () => void }).__refit = () => { const r = $("#rig"); document.documentElement.style.setProperty("--fit", String(Math.min(1, (r.clientWidth - 8) / (S.turn === "sideways" ? 800 : base)))); };
+  addEventListener("resize", () => (window as unknown as { __refit: () => void }).__refit());
+  (window as unknown as { __refit: () => void }).__refit();
+}
+void fitToWidth;
+main(); startTrail();
+/** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
+watchNames(document.body, () => t);

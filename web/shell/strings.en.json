@@ -1459,5 +1459,6 @@
  "ppl_qu_j_left_from": "{n} people left while waiting at {section}",
  "ppl_qu_j_hidden": "{n} tickets are in smaller groups and not shown on their own.",
  "ppl_qa_star_hint": "Press * to say a sample question.",
- "emk_em_motion_driver_phone": "Driver app"
+ "emk_em_motion_driver_phone": "Driver app",
+ "emk_em_motion_tracker_phone": "Tracker app"
 }
