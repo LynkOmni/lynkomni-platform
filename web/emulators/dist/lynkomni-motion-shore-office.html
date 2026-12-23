@@ -1577,6 +1577,8 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .lscreen .of-table-wrap { overflow-x: auto; } .lscreen .of-table { font-size: 14px; }
 .lscreen .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; } [data-columns="1"] .two { grid-template-columns: minmax(0, 1fr); }
 .lscreen .of-table th { vertical-align: bottom; } .lscreen .of-table th.of-num { white-space: normal; }
+.lscreen .rbody > *, .lscreen .of-table-wrap { flex: none; }   /* nothing in the scrolling page is squeezed: a table keeps its last row */
+.lscreen:dir(rtl) input::placeholder { font-style: normal; }   /* right-to-left scripts are not slanted: a slant cut the first letter */
 /* script cover */
 :is([lang|="ar"], [lang|="fa"], [lang|="ur"], [lang|="ps"], [lang|="ckb"], [lang|="sd"], [lang|="ug"], [lang|="hi"], [lang|="bn"], [lang|="ta"], [lang|="th"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num) { letter-spacing: 0 !important; text-transform: none !important; }
 :is([lang|="zh-Hans"], [lang|="zh-Hant"], [lang|="ja"], [lang|="ko"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num) { letter-spacing: 0 !important; text-spacing-trim: space-all; }
