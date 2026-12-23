@@ -4174,9 +4174,9 @@
     {
      "id": "every_category",
      "leader": "Goods in most categories",
-     "lynkomni": "Not yet: every category a shop offers: food and drink, groceries, goods, services and digital products, with search and filters",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Every category a shop offers, food and drink, groceries, goods, services and digital products, with search in any script, filters and sorting; paying never moves a result",
+     "built": true,
+     "where": "core/market.py find, ts/src/marketview.ts, web/emulators/shop-page"
     },
     {
      "id": "shopping_helper",
@@ -4202,9 +4202,9 @@
     {
      "id": "compare",
      "leader": "Similar items and unit prices side by side",
-     "lynkomni": "Not yet: compare up to four items side by side with the price for each unit",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Two to four items side by side, with the price for each kilogram, litre, metre or piece, and what is best marked only where it can truly be compared",
+     "built": true,
+     "where": "core/market.py compare, ts/src/marketview.ts mkCompareHtml"
     },
     {
      "id": "true_reviews",

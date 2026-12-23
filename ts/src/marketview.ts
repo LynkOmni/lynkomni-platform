@@ -85,7 +85,7 @@ function browseHtml(s: MkState, w: MkWorld, o: MkLook): string {
   const tools = `<details class="mk-tools"${Object.keys(s.filters).length || s.sort !== "best" ? " open" : ""}><summary>${esc(t("mk_filters"))}</summary><div class="mk-grid">
     <label><span>${esc(t("mk_sort"))}</span><select data-in="mk:sort" data-order="fixed" data-why="most_used">${MARKET.find.sorts.map((x) => opt(x, t(`mk_s_${x}`), x === s.sort)).join("")}</select></label>
     <label><span>${esc(t("mk_way"))}</span><select data-in="mk:way" data-order="alpha">${opt("", t("mk_any"), !s.filters.way)}${ways.map((x) => opt(x.id, x.label, s.filters.way === x.id)).join("")}</select></label>
-    <label><span>${esc(t("mk_price_to"))}</span><input type="text" inputmode="decimal" autocomplete="off" dir="ltr" placeholder="${esc(o.amountHint)}" value="${esc(s.priceText)}" data-in="mk:price" data-unsaved="off"></label>
+    <label for="mkPrice"><span>${esc(t("mk_price_to"))}</span><input id="mkPrice" type="text" inputmode="decimal" autocomplete="off" dir="ltr" placeholder="${esc(o.amountHint)}" value="${esc(s.priceText)}" data-in="mk:price" data-unsaved="off"></label>
     <label class="mk-check"><input type="checkbox" data-act="toggle:mk:stock"${s.filters.in_stock ? " checked" : ""}><span>${esc(t("mk_in_stock"))}</span></label></div>
     <div class="mk-acts"><button type="button" class="${o.btn.secondary}" data-act="mk:search">${esc(t("mk_show"))}</button><button type="button" class="${o.btn.secondary}" data-act="mk:clear">${esc(t("mk_clear"))}</button></div></details>`;
   const res = found.length ? `<ul class="mk-list" data-order="fixed" data-why="most_used">${found.slice(0, MARKET.find.page).map((x) => cardHtml(x, s, w, o)).join("")}</ul>`
