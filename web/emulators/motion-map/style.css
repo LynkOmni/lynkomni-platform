@@ -58,3 +58,4 @@
 .tscreen input[type="range"] { inline-size: 100%; block-size: 44px; accent-color: var(--brand-primary); direction: ltr; }
 .map .foot { fill: var(--bg-surface); stroke: var(--border-subtle); }
 #replay { display: flex; flex-direction: column; gap: 8px; }
+.tscreen[dir="rtl"] .link .ic svg { transform: scaleX(-1); }   /* Back points the way the language reads */
