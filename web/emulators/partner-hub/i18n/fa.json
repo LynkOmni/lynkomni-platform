@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "5ff1e368921d1e2a19a5d96840a6255382278dda6372bd1100a28d276309ca82",
  "texts": {
   "hub_act_add_keys": "کلیدها افزوده شد",
   "hub_act_approve": "تأیید شد",
@@ -189,6 +189,7 @@
   "hub_slot_svc_shop_plugins": "افزونه‌های فروشگاه آنلاین",
   "hub_slot_svc_transport_billers": "صورت‌حساب‌دهندگان کارت حمل‌ونقل، عوارض و پارکینگ",
   "hub_slot_tap_to_pay": "پرداخت لمسی با گوشی",
+  "hub_slot_tax_filing": "ارسال اظهارنامه مالیاتی",
   "hub_slot_transport_data": "داده موقعیت کشتی‌ها و وضعیت پروازها",
   "hub_slot_travel_activities_supplier": "تأمین‌کننده فعالیت‌ها",
   "hub_slot_travel_cover_partner": "شریک بیمه سفر",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "5ff1e368921d1e2a19a5d96840a6255382278dda6372bd1100a28d276309ca82",
  "texts": {
   "hub_act_add_keys": "چابیاں شامل ہوئیں",
   "hub_act_approve": "منظور ہوا",
@@ -189,6 +189,7 @@
   "hub_slot_svc_shop_plugins": "آن لائن دکان کے پلگ ان",
   "hub_slot_svc_transport_billers": "ٹرانسپورٹ کارڈ، ٹول اور پارکنگ کے بل دہندگان",
   "hub_slot_tap_to_pay": "فون سے چھو کر ادائیگی",
+  "hub_slot_tax_filing": "ٹیکس گوشوارے جمع کرانا",
   "hub_slot_transport_data": "جہازوں کے مقام اور پروازوں کی حالت کا ڈیٹا",
   "hub_slot_travel_activities_supplier": "سرگرمیوں کا سپلائر",
   "hub_slot_travel_cover_partner": "سفری بیمہ شراکت دار",

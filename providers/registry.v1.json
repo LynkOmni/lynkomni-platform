@@ -3486,6 +3486,47 @@
     "Set status to contract_signed, then the country switches on by itself"
    ],
    "who_pays": "user"
+  },
+  {
+   "id": "tax_filing",
+   "name": "Tax return filing (tax authority connection)",
+   "kind": "tax_filing",
+   "used_by": [
+    "tax_filing"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.tax_filing_partners:TaxFiling",
+   "sandbox": "services.tax_filing_partners:SandboxTaxFiling",
+   "needed_from_provider": [
+    "the tax authority's own filing connection per country, or a certified filing partner that covers it",
+    "the return's format and box list for each tax, confirmed in writing with the local accountant",
+    "test and live credentials, and the taxpayer's own authorisation where the authority asks for one",
+    "signed notices when a return is accepted, confirmed with its receipt, or refused with the reason",
+    "the fee per filed return, shown to the business first or inside its plan"
+   ],
+   "placeholders": [
+    {
+     "file": "services/tax_filing_partners.py",
+     "token": "SandboxTaxFiling"
+    },
+    {
+     "file": "ts/src/taxreturnlive.ts",
+     "token": "SandboxTaxFiling"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "Enterprise step 11 (ERP-12B, TAX-003): returns are prepared, agreed with the books, reviewed and printed everywhere meanwhile; the business files them itself and may record the authority's reference, always shown as recorded by the business. Only a person files, and only the authority's answer, written by the cloud, moves a filed return on. LynkOmni never claims a return was accepted before the authority answers.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
   }
  ],
  "later": [

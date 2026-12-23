@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "5ff1e368921d1e2a19a5d96840a6255382278dda6372bd1100a28d276309ca82",
  "texts": {
   "hub_act_add_keys": "Chei adăugate",
   "hub_act_approve": "Aprobat",
@@ -189,6 +189,7 @@
   "hub_slot_svc_shop_plugins": "Extensii pentru magazine online",
   "hub_slot_svc_transport_billers": "Încasatori pentru carduri de transport, taxe de drum și parcare",
   "hub_slot_tap_to_pay": "Atinge pentru a plăti pe un telefon",
+  "hub_slot_tax_filing": "Depunerea declarațiilor fiscale",
   "hub_slot_transport_data": "Date despre starea navelor și zborurilor",
   "hub_slot_travel_activities_supplier": "Furnizor de activități",
   "hub_slot_travel_cover_partner": "Partener pentru asigurarea de călătorie",

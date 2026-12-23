@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "5ff1e368921d1e2a19a5d96840a6255382278dda6372bd1100a28d276309ca82",
  "texts": {
   "hub_act_add_keys": "Ключовете са добавени",
   "hub_act_approve": "Одобрено",
@@ -189,6 +189,7 @@
   "hub_slot_svc_shop_plugins": "Добавки за онлайн магазини",
   "hub_slot_svc_transport_billers": "Събирачи за транспортни карти, пътни такси и паркиране",
   "hub_slot_tap_to_pay": "Докоснете за плащане с телефон",
+  "hub_slot_tax_filing": "Подаване на данъчни декларации",
   "hub_slot_transport_data": "Данни за статуса на кораби и полети",
   "hub_slot_travel_activities_supplier": "Доставчик на занимания",
   "hub_slot_travel_cover_partner": "Партньор за туристическа застраховка",

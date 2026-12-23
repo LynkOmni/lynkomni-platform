@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "5ff1e368921d1e2a19a5d96840a6255382278dda6372bd1100a28d276309ca82",
  "texts": {
   "hub_act_add_keys": "Ključevi dodati",
   "hub_act_approve": "Odobreno",
@@ -189,6 +189,7 @@
   "hub_slot_svc_shop_plugins": "Dodaci za internet prodavnice",
   "hub_slot_svc_transport_billers": "Naplaćivači za prevozne kartice, putarine i parking",
   "hub_slot_tap_to_pay": "Dodirni za plaćanje na telefonu",
+  "hub_slot_tax_filing": "Podnošenje poreskih prijava",
   "hub_slot_transport_data": "Podaci o statusu brodova i letova",
   "hub_slot_travel_activities_supplier": "Dobavljač aktivnosti",
   "hub_slot_travel_cover_partner": "Partner za putno osiguranje",

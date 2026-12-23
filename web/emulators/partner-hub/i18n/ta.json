@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "5ff1e368921d1e2a19a5d96840a6255382278dda6372bd1100a28d276309ca82",
  "texts": {
   "hub_act_add_keys": "சாவிகள் சேர்க்கப்பட்டன",
   "hub_act_approve": "ஒப்புதல் அளிக்கப்பட்டது",
@@ -189,6 +189,7 @@
   "hub_slot_svc_shop_plugins": "இணையக் கடை செருகுநிரல்கள்",
   "hub_slot_svc_transport_billers": "போக்குவரத்து அட்டை, சுங்கம், நிறுத்தக் கட்டண வசூலிப்பாளர்கள்",
   "hub_slot_tap_to_pay": "தொலைபேசியால் தட்டிச் செலுத்துதல்",
+  "hub_slot_tax_filing": "வரி அறிக்கைகளைத் தாக்கல் செய்தல்",
   "hub_slot_transport_data": "கப்பல் இருப்பிடம் மற்றும் விமான நிலைத் தரவு",
   "hub_slot_travel_activities_supplier": "செயல்பாடுகள் விநியோகஸ்தர்",
   "hub_slot_travel_cover_partner": "பயணக் காப்பீட்டுக் கூட்டாளர்",

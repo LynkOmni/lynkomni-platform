@@ -652,7 +652,7 @@
    "doors": [],
    "step": 11,
    "text": "Return preparation, reconciliation, review and filing only through a supported integration",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "TAX-004",
@@ -3453,8 +3453,8 @@
    "proves": [
     "TAX-003"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_erp12b.test.ts; project doc claude/lynkomni-erp12b-test.md"
   },
   {
    "id": "ERP-13",

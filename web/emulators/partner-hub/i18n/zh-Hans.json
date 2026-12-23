@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "5ff1e368921d1e2a19a5d96840a6255382278dda6372bd1100a28d276309ca82",
  "texts": {
   "hub_act_add_keys": "已添加密钥",
   "hub_act_approve": "已批准",
@@ -189,6 +189,7 @@
   "hub_slot_svc_shop_plugins": "网店插件",
   "hub_slot_svc_transport_billers": "交通卡、过路费和停车费收费方",
   "hub_slot_tap_to_pay": "手机碰一碰支付",
+  "hub_slot_tax_filing": "纳税申报表提交",
   "hub_slot_transport_data": "船舶位置与航班状态数据",
   "hub_slot_travel_activities_supplier": "活动供应商",
   "hub_slot_travel_cover_partner": "旅行保险合作方",

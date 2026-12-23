@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "5ff1e368921d1e2a19a5d96840a6255382278dda6372bd1100a28d276309ca82",
  "texts": {
   "hub_act_add_keys": "Ua faʻaopoopo ki",
   "hub_act_approve": "Ua faʻamaonia",
@@ -189,6 +189,7 @@
   "hub_slot_svc_shop_plugins": "Faʻaopoopoga mo faleoloa i luga o le initaneti",
   "hub_slot_svc_transport_billers": "Tagata aoina tupe mo kata femalagaaʻi, totogi auala ma paka",
   "hub_slot_tap_to_pay": "Tago e totogi i se telefoni",
+  "hub_slot_tax_filing": "Faauluina o lipoti o lafoga",
   "hub_slot_transport_data": "Faʻamatalaga o le tulaga o vaʻa ma malaga vaalele",
   "hub_slot_travel_activities_supplier": "Kamupani tuʻuina gaoioiga",
   "hub_slot_travel_cover_partner": "Paaga inisiua femalagaaʻi",

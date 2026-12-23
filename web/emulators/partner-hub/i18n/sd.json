@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "5ff1e368921d1e2a19a5d96840a6255382278dda6372bd1100a28d276309ca82",
  "texts": {
   "hub_act_add_keys": "چاٻيون شامل ٿيون",
   "hub_act_approve": "منظور ٿيو",
@@ -189,6 +189,7 @@
   "hub_slot_svc_shop_plugins": "آن لائن دڪان جا پلگ ان",
   "hub_slot_svc_transport_billers": "ٽرانسپورٽ ڪارڊ، ٽول ۽ پارڪنگ جا بل ڏيندڙ",
   "hub_slot_tap_to_pay": "فون سان ڇهي ادائگي",
+  "hub_slot_tax_filing": "ٽيڪس گوشوارا جمع ڪرائڻ",
   "hub_slot_transport_data": "جهازن جي جاءِ ۽ اڏامن جي حالت جي ڊيٽا",
   "hub_slot_travel_activities_supplier": "سرگرمين جو سپلائر",
   "hub_slot_travel_cover_partner": "سفر بيمي جو ڀائيوار",
