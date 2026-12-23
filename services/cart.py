@@ -109,6 +109,15 @@ class Cart:
         if any(s.p.office_money.balance(link["merchant"], v) <= 0 for v in vouchers): raise ValueError("nothing is left on this card")
         c["stored"] = list(vouchers); return s.view(code, t)
 
+    def add_card(s, code, typed, now=None):
+        """Adds the card whose printed code was typed. {refused} when it is not known, holds nothing, or after ten wrong tries."""
+        t = _now(now); link, c = s._cart(code, t); m = link["merchant"]
+        if s.tries.get(link["id"], 0) >= K.CART["codes"]["wrong_tries"]: return {"refused": "too_many_tries"}
+        want = "".join(x for x in str(typed or "").upper() if x.isalnum())
+        hit = [x["id"] for x in s.p.office_money.stored_value(m)["cards"] if len(want) == K.CART["stored"]["code_length"] and secrets.compare_digest(K.card_code(x["id"]).replace("-", "").encode(), want.encode()) and x["held"] - s._waiting(x["id"]) > 0]
+        if len(hit) != 1 or hit[0] in c["stored"]: s.tries[link["id"]] = s.tries.get(link["id"], 0) + 1; return {"refused": "unknown"}
+        return s.use_cards(code, c["stored"] + hit, t)
+
     # ---- ways to pay
     def ways(s, code, buyer=None, now=None):
         t = _now(now); link, _ = s._cart(code, t); country = s.co._biz(link["merchant"])["country"]

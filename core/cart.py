@@ -74,6 +74,12 @@ def offers(offered, basket, step):
 
 
 # ---- gift card or store credit, and another way for the rest -----------------------------------------------------------------------
+def card_code(card_id):
+    """The code printed under a gift card's square code: the last twelve letters and digits of its number, in fours."""
+    t = re.sub(r"[^0-9a-f]", "", str(card_id).lower())[-CART["stored"]["code_length"]:].upper()
+    return "-".join(t[i:i + 4] for i in range(0, len(t), 4))
+
+
 def split(total, stored):
     """{parts: [{id, amount}], rest}: the stored values in the buyer's order, each up to what it holds, then what another way pays."""
     left, parts = whole(total, 0), []

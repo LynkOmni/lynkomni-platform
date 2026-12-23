@@ -182,8 +182,8 @@
   "pay-page": {
    "first_tap": "[data-act=\"ck:continue\"]",
    "root": "#screen",
-   "file_kb": 1500,
-   "file_kb_reason": "New in build section 7 (lane M3): the pay page, Fix my payment and the download page, with the one shared pay step (and the parts it brings), the message part, names with their plain words and its words in all 51 languages."
+   "file_kb": 1620,
+   "file_kb_reason": "LynkCart's basket and subscriptions before paying (section 7, lane M3): the summary, codes, gift cards, saved ways and the seller's colours, with 46 words in all 51 languages. New in build section 7 (lane M3): the pay page, Fix my payment and the download page, with the one shared pay step (and the parts it brings), the message part, names with their plain words and its words in all 51 languages."
   },
   "sentry-control-room": {
    "first_tap": "[data-act=\"pin:1\"]",

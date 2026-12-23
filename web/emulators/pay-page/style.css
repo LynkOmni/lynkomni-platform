@@ -35,8 +35,8 @@
 .ck-sums dt { color: var(--text-secondary); } .ck-sums dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 .ck-total dd, .ck-due dd { font: 700 18px var(--font-heading); }
 .ck-items, .ck-files { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.ck-items li { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: baseline; }
-.ck-qty { color: var(--text-secondary); } .ck-item { overflow-wrap: anywhere; min-inline-size: 0; } .ck-line { font-weight: 600; }
+.ck-items { grid-template-columns: auto 1fr auto; } .ck-items li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: 8px; align-items: baseline; }
+.ck-qty { color: var(--text-secondary); } .ck-item { overflow-wrap: anywhere; min-inline-size: 0; } .ck-line { font-weight: 600; text-align: end; }
 .ck-files li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .ck-files li > span { display: inline-flex; align-items: center; gap: 8px; }
 .ck-field { display: grid; gap: 6px; }
@@ -46,8 +46,16 @@
 .ck-picks { display: flex; flex-wrap: wrap; gap: 8px; }
 .ck-picks button { min-block-size: 48px; padding: 0 14px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 15px var(--font-body); cursor: pointer; }
 .ck-picks button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); color: var(--text-primary); }
+.ck-inline { display: flex; gap: 8px; } .ck-inline input { flex: 1; min-inline-size: 0; } .ck-inline button { flex: none; max-inline-size: 45%; overflow-wrap: anywhere; }
+.ck-used { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; overflow-wrap: anywhere; }
+.ck-text { min-block-size: 44px; padding: 0 8px; border: 0; background: none; color: var(--brand-ink); font: 600 14px var(--font-body); text-decoration: underline; cursor: pointer; }
+.ck-items .ck-text { grid-column: 2 / -1; justify-self: start; padding-inline-start: 0; margin-block: -6px -4px; }
+.ck-offers { display: grid; gap: 8px; padding: 12px; border-radius: var(--radius-control); background: var(--bg-subtle); } .ck-offers h2 { margin: 0; font: 600 15px var(--font-heading); color: var(--text-primary); }
+.ck-offers .ck-item { flex: 1; } .ck-ownrate { display: grid; gap: 4px; }
+.ck-price { margin: 0; font: 700 20px var(--font-heading); overflow-wrap: anywhere; } .ck-facts { margin: 0; padding-inline-start: 18px; display: grid; gap: 6px; }
+.ck-own .ck-head h1 { color: var(--brand-ink); } .ck-own .primary { background: var(--brand-fill); border-color: var(--brand-fill); color: var(--brand-on-fill); }
 .ck-check { display: flex; align-items: center; gap: 10px; min-block-size: 48px; cursor: pointer; }
-.ck-check input { inline-size: 20px; block-size: 20px; flex: none; }
+.ck-check input, .pn-ways input { accent-color: var(--brand-primary); } .ck-check input { inline-size: 20px; block-size: 20px; flex: none; }
 .ck-acts { display: flex; flex-direction: column; gap: 8px; }
 .ck-acts .primary { inline-size: 100%; }
 .pn-pay { width: 100%; box-sizing: border-box; }

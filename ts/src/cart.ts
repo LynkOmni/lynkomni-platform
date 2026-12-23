@@ -3,8 +3,6 @@
  *  cards with another way, this country's ways to pay, saved ways, the buyer's own currency, subscriptions, a seller's domain, figures
  *  and a fair test of two layouts. Whole minor units only; nothing here asks a provider. */
 import { CHECKOUT } from "./checkout.generated.js";
-import { mkRegularDay } from "./market.js";
-import type { MkEvery } from "./market.js";
 
 const CART = CHECKOUT.cart, CA_DAY = 86400;
 const caInt = (n: unknown, least = 1): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= least;
@@ -54,8 +52,6 @@ export function caQuote(amount: number, rate: { num: number; den: number; at: nu
 }
 export const caQuoteOpen = (q: { until: number } | null, now: number): boolean => !!q && now < q.until;
 export const caPlanOk = (every: string, trial: number, amount: number, most: number): "every" | "trial" | "over_most" | null => (!(CART.plan.every as readonly string[]).includes(every) ? "every" : !caInt(trial, 0) || trial > CART.plan.longest_trial_days ? "trial" : amount > most ? "over_most" : null);
-/** The day (from 1 January 1970) of the n-th payment; the first comes when the trial ends. */
-export const caPlanDay = (start: number, trial: number, every: string, n: number): number => mkRegularDay(start + trial, every as MkEvery, n);
 export function caPlanDue(day: number, today: number, told: number | null, amount: number, most: number): "tell" | "pay" | "hold" | "missed" | null {
   if (today < day) return day - today <= CART.plan.tell_days && told === null ? "tell" : null; if (today > day) return "missed"; return amount > most || told === null || amount > told ? "hold" : "pay";
 }

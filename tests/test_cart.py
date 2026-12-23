@@ -99,6 +99,12 @@ class InTheCloud(unittest.TestCase):
         self.assertEqual([x["amount"] for x in self.of("VoucherRedeemed")], [2000])                # once, however often the provider repeats itself
         self.assertEqual([(x["total"], x["by_cards"]) for x in self.of("CartPaid")], [(total, 2000)])
 
+    def test_a_card_is_found_by_its_printed_code_and_guessing_ends(self):
+        card = self.card(1000); code = self.basket(); typed = K.card_code(card); self.assertEqual(typed.replace("-", "").lower(), card[-12:])
+        self.assertEqual(self.c.add_card(code, typed[:-1], T0), {"refused": "unknown"}); self.assertEqual(self.c.add_card(code, typed.lower(), T0)["rest"], 4689)      # 5689 - 1000
+        for _ in range(9): self.assertEqual(self.c.add_card(code, "0000-0000-0000", T0), {"refused": "unknown"})
+        self.assertEqual(self.c.add_card(code, typed, T0), {"refused": "too_many_tries"})
+
     def test_a_card_that_covers_it_all_needs_no_provider(self):
         card = self.card(10000); code = self.basket(); self.c.use_cards(code, [card], T0)
         self.assertEqual(self.c.pay(code, 5689, now=T0), {"paid": True})

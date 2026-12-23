@@ -43,7 +43,7 @@
   "most_lines": 200,
   "offers": { "most": 3 },
   "codes": { "shortest": 4, "longest": 24, "wrong_tries": 10, "refusals": ["unknown", "ended", "used_up", "too_small", "already_used", "too_many_tries"] },
-  "stored": { "most": 5 },
+  "stored": { "most": 5, "code_length": 12 },
   "saved": { "most": 10, "idle_days": 90, "above_times": 2 },
   "rate": { "hold_minutes": 15, "oldest_hours": 36 },
   "plan": { "every": ["week", "two_weeks", "month"], "longest_trial_days": 90, "tell_days": 3, "states": { "waiting": ["on", "stopped"], "on": ["stopped"], "stopped": [] } },
