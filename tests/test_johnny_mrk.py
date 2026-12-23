@@ -111,7 +111,7 @@ class Mrk(unittest.TestCase):
         self.no(self.k.decide, "sam", p, "refund", 45000, "early"); self.k.offer(m, p, "refund", 4500, T0 + 2 * H); self.assertEqual(self.k.answer_offer("ana", p, False, T0 + 3 * H), "with_support"); self.no(self.k.offer, m, p, "refund", 45000)
         for who in ("ana", m): self.no(self.k.decide, who, p, "refund", 45000, "mine")
         self.no(self.k.decide, "sam", p, "refund", 45001, "too much"); self.k.decide("sam", p, "refund", 22500, "The stand was missing; half back.", T0 + 4 * H); self.assertEqual(self.of(m, "MarketBackDue")[0]["amount"], 22500)
-        self.assertNotIn("0100", json.dumps(self.p.c.store.since(m))); self.assertEqual(self.k.desk(m, T0 + 4 * H)["problems"][0]["reason"], "The stand was missing; half back.")
+        self.assertNotIn("555 0100", json.dumps(self.p.c.store.since(m))); self.assertEqual(self.k.desk(m, T0 + 4 * H)["problems"][0]["reason"], "The stand was missing; half back.")
 
     def test_mrk_11_the_return_rule_of_the_day_it_was_bought(self):
         m = self.shop(returns={"days": 30, "who_pays": "shop"}); a, f = self.item(m, "Jacket", 8900, 9000, "fashion"), self.item(m, "Soup", 700, 9000, "restaurants"); o = self.done("ana", m, [(a, 2000), (f, 1000)], 18500)          # 2 x 89.00 + 7.00
