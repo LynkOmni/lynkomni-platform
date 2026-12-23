@@ -2,6 +2,10 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.264.0 (2026-12-23)
+Moderated community (enterprise step 11, Johnny's CRM-08B) (pull request #421, lane M5; merged without the master, records written after).
+- Customers and partners ask and answer in LynkCRM's community; spaces are moderated before or after, private details are refused, reports are settled by a person, best answers become knowledge article drafts and private matters move to support cases. Requirement PRT-002; Johnny's CRM-08B passed.
+
 ## v0.263.0 (2026-12-23)
 Website: developer pages for the APIs, the documentation and the software kits (pull request #420, lane M1; merged without the master, records written after).
 - Every product that has an API is listed from the API register; the pages say "published when the APIs open" until section 11 builds them.
