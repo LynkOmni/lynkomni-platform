@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { mkAlertDue, mkBasketWays, mkBuyAgain, mkCompare, mkCounts, mkDeliveryChoices, mkFind, mkMayMove, mkMayRepeat, mkMayReturn, mkMayReview, mkMostBack, mkOpenCategories, mkOwedBack, mkOwnFee, mkProblemKinds, mkPublicPage, mkRegularDay, mkRegularMost, mkRegularPrice, mkReviewProblem, mkShownState, mkTotals, mkWords } from "../src/market.js";
+import { mkShopNext, mkPerHundred, mkChange, mkFewer, mkAlertDue, mkBasketWays, mkBuyAgain, mkCompare, mkCounts, mkDeliveryChoices, mkFind, mkMayMove, mkMayRepeat, mkMayReturn, mkMayReview, mkMostBack, mkOpenCategories, mkOwedBack, mkOwnFee, mkProblemKinds, mkPublicPage, mkRegularDay, mkRegularMost, mkRegularPrice, mkReviewProblem, mkShownState, mkTotals, mkWords } from "../src/market.js";
 import type { MkListing } from "../src/market.js";
 
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/market.v1.json", import.meta.url), "utf8"));
@@ -24,6 +24,9 @@ test("LynkMarket's orders move, end and pay back like the Python rules", () => {
 test("problems, returns and reviews follow the Python rules", () => {
   same("kinds", V.problem_kinds, (c) => mkProblemKinds(c.step, c.since, c.now)); same("back", V.most_back, (c) => mkMostBack(c.lines, c.delivery, c.already, c.picked)); same("return", V.may_return, (c) => mkMayReturn(c.rule, c.category, c.received, c.now));
   same("review", V.review, (c) => mkReviewProblem(c.stars, c.text)); same("may", V.may_review, (c) => mkMayReview(c.step, c.received, c.now));
+});
+test("what the shop may do next and its figures follow the Python rules", () => {
+  same("next", V.shop_next, (c) => mkShopNext(c.step, c.way)); same("hundred", V.per_hundred, (c) => mkPerHundred(c.part, c.whole)); same("change", V.change, (c) => mkChange(c.now, c.before)); same("fewer", V.fewer, (c) => mkFewer(c.n));
 });
 test("regular orders fall on the same days and prices as the Python rules", () => {
   same("day", V.regular_day, (c) => mkRegularDay(c.first, c.every, c.n)); same("price", V.regular_price, (c) => mkRegularPrice(c.price, c.off)); same("most", V.regular_most, (c) => mkRegularMost(c.total, c.pct)); same("repeat", V.may_repeat, (c) => mkMayRepeat(c.items));

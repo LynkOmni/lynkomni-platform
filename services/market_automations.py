@@ -31,3 +31,10 @@ def register(flow, platform):
         return {"soon": sum(d["what"] == "soon" for d in done), "placed": sum(d["what"] == "placed" for d in done), "held": sum(d["what"] == "held" for d in done), "why": "the buyers asked for these orders to repeat; each is told before and after"} if done else None
 
     flow.handle("regular-orders", regular)
+
+    def clock(kind, subjects, now):
+        """LynkMarket's own clock: holds that ran out, orders and problems nobody answered in time, and the day's visit marks deleted."""
+        if kind == "minutely": k.tick(now)
+        return []
+
+    flow.on_tick.append(clock)

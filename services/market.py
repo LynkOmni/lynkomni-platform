@@ -16,7 +16,7 @@ from contract.tools.validate_contract import uuid7
 from core import market as M
 from core import regions
 from core.reservations import Reservations
-from core.secrethash import code_hash, code_matches
+from core.secrethash import code_hash, code_matches, lookup_digest
 
 O = M.ORDERS
 
@@ -31,6 +31,7 @@ class Market:
         s.pays, s.holds, s.lists, s.alerts = {}, {}, {}, {}
         s.regular = {}
         s.backs, s.problems, s.returns, s.reviews = {}, {}, {}, {}
+        s.visits, s.words, s.today = {}, {}, {}                          # the shop's figures: (merchant, day, listing) -> visits; (merchant, day, digest) -> {n, word}; (day, digest) marks, deleted when their day ends
         s.p.c.store.observers.append(s._follow)
 
     def _follow(s, m, type_, payload, ts):
@@ -67,7 +68,9 @@ class Market:
         id_ = listing or s.p.ids.assign("LST", uuid7())
         x = {"id": id_, "merchant": m, "shop": m, "name": str(name).strip(), "text": text, "category": category, "price": price, "currency": cur, "live": True,
              "listed": old["listed"] if old else _now(now), "ways": ways, "unit": unit, "product": product, "on_hand_milli": on_hand_milli, "in_stock": on_hand_milli is None or on_hand_milli > 0}
-        if old: x.update({k: old[k] for k in ("stars_sum", "reviews") if k in old})          # a changed listing keeps what buyers said
+        if old:
+            x.update({k: old[k] for k in ("stars_sum", "reviews") if k in old})          # a changed listing keeps what buyers said
+            x["prices"] = old.get("prices", []) if old["price"] == price else (old.get("prices", []) + [[_now(now), old["price"]]])[-M.FIGURES["price_changes"]:]
         if not M.ways_of(x): raise ValueError("say how this item is received")
         s.listings[id_] = x
         return id_
@@ -236,6 +239,7 @@ class Market:
         for m, h in s.holds.items(): h.expire(t)
         for o in s.orders.values():
             if o["step"] == "placed" and t >= o["placed_at"] + M.ANSWER_S: s._end(o, "lapsed", None, t); out.append(o["id"])
+        s._forget(t)
         for i, p in s.problems.items():
             if p["step"] == "open" and M.overdue(p["at"], t): s._problem_to(i, "with_support", "cloud", t)      # the shop did not answer in time
         return out
@@ -476,6 +480,73 @@ class Market:
 
     def shop_orders(s, m):
         return [{k: o[k] for k in ("id", "code", "step", "way", "pay", "total", "currency", "refund")} for o in s.orders.values() if o["merchant"] == m and o["placed_at"]]
+
+    # ---- the shop's desk: everything that waits on it, never who bought
+    def desk(s, m, now=None):
+        """The shop's orders, problems, returns and reviews with what it may do next. No name, contact, address or hand-over code."""
+        s._biz(m); t = _now(now); name = lambda i: s.listings[i]["name"]
+        orders = [{"id": o["id"], "code": o["code"], "step": o["step"], "way": o["way"], "pay": o["pay"], "total": o["total"], "currency": o["currency"], "at": o["placed_at"], "why": o["why"], "refund": o["refund"],
+                   "answer_by": o["placed_at"] + M.ANSWER_S if o["step"] == "placed" else None, "next": M.shop_next(o["step"], o["way"]),
+                   "lines": [{"listing": l["listing"], "name": l["name"], "qty_milli": l["qty_milli"], "price": l["price"]} for l in o["lines"]]} for o in s.orders.values() if o["merchant"] == m and o["placed_at"]]
+        problems = [{"id": i, "order": s.orders[p["order"]]["code"], "kind": p["kind"], "want": p["want"], "text": p["text"], "step": p["step"], "offer": p["offer"], "outcome": p["outcome"], "reason": p.get("reason"), "items": sorted(name(x) for x in p["picked"]),
+                     "most": s.most_back(i) if p["step"] == "open" else 0, "currency": s.orders[p["order"]]["currency"], "answer_by": p["at"] + 3600 * M.PROBLEMS["answer_hours"] if p["step"] == "open" else None} for i, p in s.problems.items() if p["merchant"] == m]
+        returns = [{"id": i, "order": s.orders[r["order"]]["code"], "item": name(r["listing"]), "step": r["step"], "who_pays": r["who_pays"], "why": r["why"],
+                    "next": [x for x in M.RETURNS["steps"][r["step"]] if x in M.RETURNS["by"]["shop"]]} for i, r in s.returns.items() if r["merchant"] == m]
+        reviews = [{"id": i, "item": name(r["listing"]), "stars": r["stars"], "text": r["text"], "answer": r["answer"], "pictures": s._shown_pics(i)} for i, r in s.reviews.items() if r["merchant"] == m and not r["removed"]]
+        owed = [{"id": i, "order": s.orders[b["order"]]["code"], "amount": b["amount"], "currency": s.orders[b["order"]]["currency"], "by_hand": b["by_hand"], "state": b["state"]} for i, b in s.backs.items() if s.orders[b["order"]]["merchant"] == m and b["state"] != "returned"]
+        return {"orders": sorted(orders, key=lambda o: (not o["next"], o["answer_by"] or t + 1e9, -o["at"])), "problems": sorted(problems, key=lambda p: (p["step"] != "open", p["answer_by"] or 0)), "returns": returns, "reviews": reviews, "owed": owed,
+                "waiting": sum(o["step"] == "placed" for o in orders) + sum(p["step"] == "open" for p in problems) + sum(r["step"] == "asked" for r in returns)}
+
+    # ---- the shop's figures
+    def _once(s, day, *what):
+        d = lookup_digest("|".join(map(str, (day, *what))))
+        if (day, d) in s.today: return False
+        s.today[(day, d)] = True; return True
+
+    def _forget(s, t):
+        day = int(t // M.DAY)
+        for k in [k for k in s.today if k[0] < day]: del s.today[k]
+        old = day - 2 * M.FIGURES["days"]
+        for table in (s.visits, s.words):
+            for k in [k for k in table if k[1] < old]: del table[k]
+
+    def saw(s, listing, visit, now=None):
+        """An item was opened. `visit` is the page's own random mark for this visit; it is kept only as today's digest."""
+        x, day = s.listings.get(listing), int(_now(now) // M.DAY)
+        if x and s._once(day, "saw", listing, visit): k = (x["merchant"], day, listing); s.visits[k] = s.visits.get(k, 0) + 1
+
+    def looked_for(s, query, found, visit, now=None):
+        """A search that found something. Its words count once for each shop whose items it found, and are kept as words only from the smallest group up."""
+        w, day = " ".join(M.words(query)), int(_now(now) // M.DAY)
+        if not w or len(w) > M.FIGURES["longest_word"] or M.review_problem(1, query): return
+        for m in {s.listings[i]["merchant"] for i in found if i in s.listings}:
+            if not s._once(day, "word", m, w, visit): continue
+            k = (m, day, lookup_digest(m + "|" + w)); r = s.words.setdefault(k, {"n": 0, "word": None}); r["n"] += 1
+            span = sum(v["n"] for (a, d, h), v in s.words.items() if a == m and h == k[2] and d > day - M.FIGURES["days"])
+            if span >= M.FIGURES["smallest"]: r["word"] = w
+
+    def figures(s, m, now=None):
+        """The last days against the days before: what was looked for, seen and bought in this shop. Too few is said as too few."""
+        s._biz(m); day = int(_now(now) // M.DAY); n = M.FIGURES["days"]
+        spans = {"now": range(day - n + 1, day + 1), "before": range(day - 2 * n + 1, day - n + 1)}; sold = {}
+        for o in s.orders.values():
+            if o["merchant"] != m or not o["placed_at"] or o["step"] in ("refused", "cancelled", "lapsed", "failed", "payment_failed"): continue
+            for span, days in spans.items():
+                if int(o["placed_at"] // M.DAY) not in days: continue
+                for l in o["lines"]: c = sold.setdefault((l["listing"], span), {"orders": 0, "qty_milli": 0, "money": 0}); c["orders"] += 1; c["qty_milli"] += l["qty_milli"]; c["money"] += M.line_value(l)
+        zero, rows = {"orders": 0, "qty_milli": 0, "money": 0}, []
+        for i, x in s.listings.items():
+            if x["merchant"] != m: continue
+            seen = {k: sum(s.visits.get((m, d, i), 0) for d in days) for k, days in spans.items()}; a, b = sold.get((i, "now"), zero), sold.get((i, "before"), zero)
+            stars = [r["stars"] for r in s.reviews.values() if r["listing"] == i and not r["removed"] and int(r["at"] // M.DAY) in spans["now"]]
+            was = next((p for t_, p in x.get("prices", []) if int(t_ // M.DAY) in spans["now"]), None)
+            rows.append({"listing": i, "name": x["name"], "seen": None if M.fewer(seen["now"]) else seen["now"], "seen_change": None if M.fewer(seen["now"]) else M.change(seen["now"], seen["before"]), "orders": a["orders"], "orders_change": M.change(a["orders"], b["orders"]), "qty_milli": a["qty_milli"], "money": a["money"], "currency": x["currency"],
+                         "per_hundred": M.per_hundred(a["orders"], seen["now"]), "reviews": len(stars), "stars": M.half_up(10 * sum(stars), len(stars)) if len(stars) >= M.FIGURES["smallest"] else None, "price": x["price"], "price_was": was if was != x["price"] else None})
+        words = {}
+        for (a, d, h), r in s.words.items():
+            if a == m and d in spans["now"]: w = words.setdefault(h, {"n": 0, "word": None}); w["n"] += r["n"]; w["word"] = r["word"] or w["word"]
+        top = sorted(({"word": w["word"], "visits": w["n"]} for w in words.values() if w["word"] and w["n"] >= M.FIGURES["smallest"]), key=lambda w: (-w["visits"], w["word"]))
+        return {"days": n, "items": sorted(rows, key=lambda r: (-r["money"], -(r["seen"] or 0), r["name"])), "words": top[:M.FIGURES["most_words"]], "few_words": len(words) > len(top)}
 
     # ---- regular orders, only under the buyer's own instruction
     def _regular_to(s, rid, state, t):

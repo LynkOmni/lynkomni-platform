@@ -218,3 +218,22 @@ export function mkRegularDay(first: number, every: MkEvery, n: number): number {
 export const mkRegularPrice = (price: number, offBps: number): number => price - halfUp(BigInt(price) * BigInt(offBps), 10000n);
 export const mkMayRepeat = (items: readonly { category: string }[]): boolean => items.length > 0 && items.every((x) => (MARKET.regular.kinds as readonly string[]).includes(CATS[x.category]?.kind ?? ""));
 export const mkRegularMost = (total: number, pct: number): number => total + halfUp(BigInt(total) * BigInt(pct), 100n);
+
+// ---- the shop's own side: the same rules as core/market.py
+export type MkShopAct = MkStep | "hand_over" | "done_online";
+/** What the shop may do with an order now, the good way first. Handing over needs the buyer's own code. */
+export function mkShopNext(step: MkStep, way: string): MkShopAct[] {
+  switch (step) {
+    case "placed": return ["accepted", "refused"];
+    case "accepted": return ["ready", "failed"];
+    case "ready": return [way === "delivery" ? "on_the_way" : way === "online" ? "done_online" : "hand_over", "failed"];
+    case "on_the_way": return ["hand_over", "failed"];
+    default: return [];
+  }
+}
+export const mkFewer = (n: number): boolean => n > 0 && n < MARKET.seller_figures.smallest;
+export const mkPerHundred = (part: number, all: number): number | null => (all >= MARKET.seller_figures.smallest && part <= all ? halfUp(1000n * BigInt(part), BigInt(all)) : null);
+export function mkChange(now: number, before: number): number | null {
+  if (before < MARKET.seller_figures.smallest) return null;
+  return (now >= before ? 1 : -1) * halfUp(100n * BigInt(Math.abs(now - before)), BigInt(before));
+}

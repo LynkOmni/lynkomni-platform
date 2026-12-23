@@ -128,5 +128,13 @@
   "most_choices_pct": [0, 10, 25],
   "most": 20,
   "states": {"waiting": ["on", "stopped"], "on": ["stopped"], "stopped": []}
+ },
+ "seller_figures": {
+  "rule": "A shop sees what buyers looked for, saw and bought from its own shop, never another shop's and never who. Visits are counted once a day for each item; the mark that keeps one visit from counting twice is a digest and is deleted when its day ends. Fewer than five visits is shown as fewer than five, and a searched word shows only from five visits and never when it holds a number to call, an email or a web address. An ended order is not a sale. Nothing is compared when the earlier period is too small.",
+  "days": 28,
+  "smallest": 5,
+  "most_words": 10,
+  "longest_word": 60,
+  "price_changes": 20
  }
 }

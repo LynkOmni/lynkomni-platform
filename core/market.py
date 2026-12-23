@@ -360,3 +360,33 @@ def may_repeat(listings):
 def regular_most(total, pct):
     """The most a buyer agrees to pay each time: today's amount and a share more."""
     return total + half_up(total * pct, 100)
+
+
+# ---- the shop's own side: what it may do next, and its figures ---------------------------------------------------------------
+FIGURES = MARKET["seller_figures"]
+HAND, DONE = "hand_over", "done_online"                     # not steps: the buyer's code, or a service or file given online
+
+
+def shop_next(step, way):
+    """What the shop may do with an order now, the good way first. Handing over needs the buyer's own code."""
+    good = {"placed": "accepted", "accepted": "ready", "ready": {"delivery": "on_the_way", "online": DONE}.get(way, HAND), "on_the_way": HAND}.get(step)
+    bad = {"placed": "refused", "accepted": "failed", "ready": "failed", "on_the_way": "failed"}.get(step)
+    return [good, bad] if good else []
+
+
+def fewer(n):
+    """True when a count is too small to be shown as it is."""
+    return 0 < n < FIGURES["smallest"]
+
+
+def per_hundred(part, whole_):
+    """How many orders for each hundred visits, in tenths, half up; None when the visits are too few or the orders are more."""
+    return half_up(1000 * part, whole_) if whole_ >= FIGURES["smallest"] and part <= whole_ else None
+
+
+def change(now, before):
+    """The change against the period before, in whole hundredths, half away from nothing; None when that period is too small."""
+    if before < FIGURES["smallest"]:
+        return None
+    d = now - before
+    return (1 if d >= 0 else -1) * half_up(100 * abs(d), before)

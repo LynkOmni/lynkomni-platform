@@ -6723,5 +6723,434 @@
    "items": [],
    "out": false
   }
+ ],
+ "shop_next": [
+  {
+   "step": "waiting_payment",
+   "way": "pickup",
+   "out": []
+  },
+  {
+   "step": "waiting_payment",
+   "way": "delivery",
+   "out": []
+  },
+  {
+   "step": "waiting_payment",
+   "way": "at_business",
+   "out": []
+  },
+  {
+   "step": "waiting_payment",
+   "way": "at_customer",
+   "out": []
+  },
+  {
+   "step": "waiting_payment",
+   "way": "online",
+   "out": []
+  },
+  {
+   "step": "placed",
+   "way": "pickup",
+   "out": [
+    "accepted",
+    "refused"
+   ]
+  },
+  {
+   "step": "placed",
+   "way": "delivery",
+   "out": [
+    "accepted",
+    "refused"
+   ]
+  },
+  {
+   "step": "placed",
+   "way": "at_business",
+   "out": [
+    "accepted",
+    "refused"
+   ]
+  },
+  {
+   "step": "placed",
+   "way": "at_customer",
+   "out": [
+    "accepted",
+    "refused"
+   ]
+  },
+  {
+   "step": "placed",
+   "way": "online",
+   "out": [
+    "accepted",
+    "refused"
+   ]
+  },
+  {
+   "step": "accepted",
+   "way": "pickup",
+   "out": [
+    "ready",
+    "failed"
+   ]
+  },
+  {
+   "step": "accepted",
+   "way": "delivery",
+   "out": [
+    "ready",
+    "failed"
+   ]
+  },
+  {
+   "step": "accepted",
+   "way": "at_business",
+   "out": [
+    "ready",
+    "failed"
+   ]
+  },
+  {
+   "step": "accepted",
+   "way": "at_customer",
+   "out": [
+    "ready",
+    "failed"
+   ]
+  },
+  {
+   "step": "accepted",
+   "way": "online",
+   "out": [
+    "ready",
+    "failed"
+   ]
+  },
+  {
+   "step": "ready",
+   "way": "pickup",
+   "out": [
+    "hand_over",
+    "failed"
+   ]
+  },
+  {
+   "step": "ready",
+   "way": "delivery",
+   "out": [
+    "on_the_way",
+    "failed"
+   ]
+  },
+  {
+   "step": "ready",
+   "way": "at_business",
+   "out": [
+    "hand_over",
+    "failed"
+   ]
+  },
+  {
+   "step": "ready",
+   "way": "at_customer",
+   "out": [
+    "hand_over",
+    "failed"
+   ]
+  },
+  {
+   "step": "ready",
+   "way": "online",
+   "out": [
+    "done_online",
+    "failed"
+   ]
+  },
+  {
+   "step": "on_the_way",
+   "way": "pickup",
+   "out": [
+    "hand_over",
+    "failed"
+   ]
+  },
+  {
+   "step": "on_the_way",
+   "way": "delivery",
+   "out": [
+    "hand_over",
+    "failed"
+   ]
+  },
+  {
+   "step": "on_the_way",
+   "way": "at_business",
+   "out": [
+    "hand_over",
+    "failed"
+   ]
+  },
+  {
+   "step": "on_the_way",
+   "way": "at_customer",
+   "out": [
+    "hand_over",
+    "failed"
+   ]
+  },
+  {
+   "step": "on_the_way",
+   "way": "online",
+   "out": [
+    "hand_over",
+    "failed"
+   ]
+  },
+  {
+   "step": "received",
+   "way": "pickup",
+   "out": []
+  },
+  {
+   "step": "received",
+   "way": "delivery",
+   "out": []
+  },
+  {
+   "step": "received",
+   "way": "at_business",
+   "out": []
+  },
+  {
+   "step": "received",
+   "way": "at_customer",
+   "out": []
+  },
+  {
+   "step": "received",
+   "way": "online",
+   "out": []
+  },
+  {
+   "step": "payment_failed",
+   "way": "pickup",
+   "out": []
+  },
+  {
+   "step": "payment_failed",
+   "way": "delivery",
+   "out": []
+  },
+  {
+   "step": "payment_failed",
+   "way": "at_business",
+   "out": []
+  },
+  {
+   "step": "payment_failed",
+   "way": "at_customer",
+   "out": []
+  },
+  {
+   "step": "payment_failed",
+   "way": "online",
+   "out": []
+  },
+  {
+   "step": "refused",
+   "way": "pickup",
+   "out": []
+  },
+  {
+   "step": "refused",
+   "way": "delivery",
+   "out": []
+  },
+  {
+   "step": "refused",
+   "way": "at_business",
+   "out": []
+  },
+  {
+   "step": "refused",
+   "way": "at_customer",
+   "out": []
+  },
+  {
+   "step": "refused",
+   "way": "online",
+   "out": []
+  },
+  {
+   "step": "cancelled",
+   "way": "pickup",
+   "out": []
+  },
+  {
+   "step": "cancelled",
+   "way": "delivery",
+   "out": []
+  },
+  {
+   "step": "cancelled",
+   "way": "at_business",
+   "out": []
+  },
+  {
+   "step": "cancelled",
+   "way": "at_customer",
+   "out": []
+  },
+  {
+   "step": "cancelled",
+   "way": "online",
+   "out": []
+  },
+  {
+   "step": "lapsed",
+   "way": "pickup",
+   "out": []
+  },
+  {
+   "step": "lapsed",
+   "way": "delivery",
+   "out": []
+  },
+  {
+   "step": "lapsed",
+   "way": "at_business",
+   "out": []
+  },
+  {
+   "step": "lapsed",
+   "way": "at_customer",
+   "out": []
+  },
+  {
+   "step": "lapsed",
+   "way": "online",
+   "out": []
+  },
+  {
+   "step": "failed",
+   "way": "pickup",
+   "out": []
+  },
+  {
+   "step": "failed",
+   "way": "delivery",
+   "out": []
+  },
+  {
+   "step": "failed",
+   "way": "at_business",
+   "out": []
+  },
+  {
+   "step": "failed",
+   "way": "at_customer",
+   "out": []
+  },
+  {
+   "step": "failed",
+   "way": "online",
+   "out": []
+  }
+ ],
+ "per_hundred": [
+  {
+   "part": 0,
+   "whole": 0,
+   "out": null
+  },
+  {
+   "part": 1,
+   "whole": 4,
+   "out": null
+  },
+  {
+   "part": 1,
+   "whole": 5,
+   "out": 200
+  },
+  {
+   "part": 3,
+   "whole": 40,
+   "out": 75
+  },
+  {
+   "part": 7,
+   "whole": 6,
+   "out": null
+  },
+  {
+   "part": 6,
+   "whole": 6,
+   "out": 1000
+  },
+  {
+   "part": 1,
+   "whole": 3000,
+   "out": 0
+  }
+ ],
+ "change": [
+  {
+   "now": 9,
+   "before": 4,
+   "out": null
+  },
+  {
+   "now": 9,
+   "before": 5,
+   "out": 80
+  },
+  {
+   "now": 0,
+   "before": 8,
+   "out": -100
+  },
+  {
+   "now": 3,
+   "before": 8,
+   "out": -63
+  },
+  {
+   "now": 13,
+   "before": 8,
+   "out": 63
+  },
+  {
+   "now": 8,
+   "before": 8,
+   "out": 0
+  },
+  {
+   "now": 200,
+   "before": 7,
+   "out": 2757
+  }
+ ],
+ "fewer": [
+  {
+   "n": 0,
+   "out": false
+  },
+  {
+   "n": 1,
+   "out": true
+  },
+  {
+   "n": 4,
+   "out": true
+  },
+  {
+   "n": 5,
+   "out": false
+  }
  ]
 }

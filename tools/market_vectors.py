@@ -82,6 +82,10 @@ def vectors():
     out["regular_price"] = [{"price": p, "off": b, "out": M.regular_price(p, b)} for p in (0, 10, 333, 30000) for b in (0, 500, 1250, 5000)]
     out["regular_most"] = [{"total": n, "pct": c, "out": M.regular_most(n, c)} for n in (58000, 15) for c in M.REGULAR["most_choices_pct"]]
     out["may_repeat"] = [{"items": [{"category": c} for c in x], "out": M.may_repeat([{"category": c} for c in x])} for x in (["pantry"], ["pantry", "lessons"], ["courses"], [])]
+    out["shop_next"] = [{"step": a, "way": w, "out": M.shop_next(a, w)} for a in steps for w in M.MARKET["ways"]]
+    out["per_hundred"] = [{"part": a, "whole": b, "out": M.per_hundred(a, b)} for a, b in ((0, 0), (1, 4), (1, 5), (3, 40), (7, 6), (6, 6), (1, 3000))]
+    out["change"] = [{"now": a, "before": b, "out": M.change(a, b)} for a, b in ((9, 4), (9, 5), (0, 8), (3, 8), (13, 8), (8, 8), (200, 7))]
+    out["fewer"] = [{"n": n, "out": M.fewer(n)} for n in (0, 1, 4, 5)]
     return out
 
 
