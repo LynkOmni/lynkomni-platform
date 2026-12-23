@@ -38,7 +38,7 @@ class Deliveries:
     def _ent(s, merchant):
         b = billing.Billing(s.p.c)
         pos, co = b.entitlement(merchant, "lynkpos"), b.entitlement(merchant, "lynkcheckout")
-        def higher(k):   # the higher of LynkPOS or LynkCheckout (None = unlimited)
+        def higher(k):   # the higher of LynkPOS or LynkCart (None = unlimited)
             a, c = pos.get(k), co.get(k)
             return None if a is None or c is None else max(a, c)
         return {"partner_deliveries_per_month": higher("partner_deliveries_per_month"), "own_riders": higher("own_riders"), "delivery_routing": bool(pos.get("delivery_routing") or co.get("delivery_routing"))}

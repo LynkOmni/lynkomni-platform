@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "32670037767702e8033c9e25891846f525c5a32bff3b141fe43a982b220bb4cc",
  "texts": {
   "account_menu": "اکاؤنٹ",
   "action_add": "پہلا شامل کریں",
@@ -1466,6 +1466,8 @@
   "ppl_qu_j_left_from": "{section} پر انتظار کرتے ہوئے {n} لوگ چلے گئے",
   "ppl_qu_j_hidden": "{n} ٹکٹ چھوٹے گروہوں میں ہیں اور الگ نہیں دکھائے جاتے۔",
   "ppl_qa_star_hint": "مثال کا سوال کہنے کے لیے * دبائیں۔",
-  "emk_em_motion_driver_phone": "ڈرائیور ایپ"
+  "emk_em_motion_driver_phone": "ڈرائیور ایپ",
+  "emk_em_motion_dispatch_desk": "ڈسپیچ ڈیسک",
+  "emk_em_sentry_control_room": "کنٹرول روم"
  }
 }

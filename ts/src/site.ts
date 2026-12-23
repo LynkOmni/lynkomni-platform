@@ -53,7 +53,7 @@ export interface SiteData { products: SiteProduct[]; groups: SiteGroup[]; pages:
   /** The API price list (billing API_PRICES in whole US cents, API_FREE_MONTHLY, the Business discount in basis points, the developer family). */
   api?: { prices: Record<string, number>; free: Record<string, number>; discount_bps: number; family: string; discount_tier: string };
   /** Where a tracking number opens (catalog/addresses.v1.json shop_paths /track/{id}): the host and the kinds of number it takes. */
-  track?: { host: string; kinds: string[] } }
+  track?: { base: string; kinds: string[] } }
 export type DemoDevice = "phone" | "tablet" | "computer";
 /** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
 export interface SiteLook { t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
@@ -196,7 +196,7 @@ export function trackNumber(kinds: string[], typed: string): string | null {
 function trackBoxHtml(d: SiteData, L: SiteLook, help = false): string {
   const t = L.t, k = d.track, a = L.track ?? { q: "", asked: "" };
   if (!k) return "";
-  const id = a.asked ? trackNumber(k.kinds, a.asked) : null, url = id ? `https://${k.host}/track/${id}` : "";
+  const id = a.asked ? trackNumber(k.kinds, a.asked) : null, url = id ? `${k.base}${id}` : "";
   const out = !a.asked ? "" : id ? `<div class="bl-answer" role="status"><p class="ws-addr" translate="no">${esc(id)}</p>${link(url, esc(t("ws_tk_open")), "ws-primary")}</div>`
     : noticeHtml(t, { level: "error", field: "wsTrack", text: t("ws_tk_bad"), how: t("ws_tk_how") });
   const more = help ? `<ul class="ws-tkhelp">${[1, 2, 3].map((i) => `<li>${esc(t(`ws_tk_${i}`))}</li>`).join("")}</ul><p>${link("/how-it-works", esc(t("ws_hiw_nav")), "ws-textlink")}</p>` : "";
@@ -405,7 +405,7 @@ export function namesPageHtml(L: SiteLook): string {
 /** What a served page answers: 200 for a page (a planned page says so plainly), 410 for an address removed for good, 404 for anything else. */
 export function statusOf(d: SiteData, path: string): 200 | 404 | 410 {
   if ((d.gone ?? []).includes(path)) return 410;
-  if (d.track && path.startsWith(`https://${d.track.host}/track/`)) return 200;      // the public tracking page, on the shop's own host
+  if (d.track && path.startsWith(d.track.base)) return 200;      // the public tracking page, on the shop's own host
   if (path === "/" || path === "/pricing" || path === "/motion" || path === "/payments" || path === "/legal/cookies" || path === "/names" || productAt(d, path) || pageAt(d, path) || (d.planned ?? []).includes(path)) return 200;
   return 404;
 }

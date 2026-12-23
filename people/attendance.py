@@ -17,7 +17,7 @@ carries one. In production the vault is encrypted (provider ledger: later)."""
 import hashlib, hmac, json, secrets, time
 
 from contract.tools.validate_contract import uuid4
-from core import attendance as R, regions
+from core import attendance as R, regions, checks as CK
 from services import billing
 
 DAY = 86400
@@ -293,6 +293,8 @@ class Attendance:
     def _flag(s, merchant, record_id, flag, now):
         r = s.db.execute("select flags from at_records where record_id=?", (record_id,)).fetchone(); flags = json.loads(r[0])
         if flag in flags: return None
+        kind, native = ("attend.was_this_you", "not_me") if flag == "not_me" else ("attend.check_in", "flagged")
+        if CK.outcome(kind, native)["acts_alone"]: raise RuntimeError("a flag never acts by itself")   # the one check engine: please_check, the manager looks
         s.db.execute("update at_records set flags=? where record_id=?", (json.dumps(flags + [flag]), record_id))
         eid = s.cloud.event(merchant, "CheckInFlagged", {"record_id": record_id, "flag": flag}, now)
         for mg in s._managers(merchant): s._tell("attend_flag_for_manager", mg, eid, now, record=record_id, business=merchant, role="manager")
@@ -369,6 +371,17 @@ class Attendance:
         if decision not in ("allow", "refuse"): raise ValueError("allow or refuse")
         eid = s.cloud.event(merchant, "VisitorDecision", {"visitor_id": visitor_id, "decision": decision, "by": by}, now)
         s._visitor_decided(merchant, visitor_id, decision, by, eid, _now(now)); s.db.commit()
+        return CK.outcome("attend.visitor", decision)
+    def check_of(s, record_id):
+        """What LynkCheck's engine says of one door record: passed when clean, please_check when it carries a warning sign."""
+        r = s.db.execute("select flags from at_records where record_id=?", (record_id,)).fetchone()
+        if not r: raise KeyError("no such record")
+        flags = json.loads(r[0])
+        return {**CK.outcome("attend.check_in", "flagged" if flags else "clean"), "flags": flags}
+    def please_check(s, merchant):
+        """The door records with a warning sign, for LynkCheck's one list: the record and its signs, never an accusation."""
+        return [{"record_id": rec, "flags": json.loads(f), "check": CK.result("attend.check_in", "flagged")}
+                for rec, f in s.db.execute("select record_id, flags from at_records where merchant=? and flags<>'[]' order by in_at, record_id", (merchant,))]
     def _visitor_decided(s, merchant, visitor_id, decision, by, eid, now):
         r = s.db.execute("select host, state from at_visitors where visitor_id=? and merchant=?", (visitor_id, merchant)).fetchone()
         if not r or r[1] != "waiting_for_manager": return

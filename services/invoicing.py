@@ -1,4 +1,4 @@
-"""LynkInv, the invoicing service (standalone since 2026-11-07, also inside LynkOps and LynkSuite). Public ids are LOINV- (and LOQUO- for quotes) from core/ids.py; payments go through LynkCheckout pay links.
+"""LynkInv, the invoicing service (standalone since 2026-11-07, also inside LynkOps and LynkSuite). Public ids are LOINV- (and LOQUO- for quotes) from core/ids.py; payments go through LynkCart pay links.
 
 Rules: an issued invoice never changes (fix with a credit note); an electronic payment is 'paid' only when the provider confirms it; the printed
 number is a sequential number in the merchant's own series, separate from the random public id; reserved numbers that go unused are voided with a

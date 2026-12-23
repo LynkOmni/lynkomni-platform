@@ -32,7 +32,7 @@ def uses_shell(emulator):
 
 # Word folders a page carries when it uses the module anywhere, even through another shared part (the footer and the
 # shell use ts/src/names.ts): every Lynk name a page shows must carry its plain word (catalog/names.v1.json).
-DEEP_WORDS = (("errorbox", os.path.join("web", "fields")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")), ("outlink", os.path.join("web", "outlink")), ("permissions", os.path.join("web", "permissions")), ("portalbuyer", os.path.join("web", "portal")), ("supplierpage", os.path.join("web", "portal")), ("suggestview", os.path.join("web", "suggest")), ("blogview", os.path.join("web", "blog")), ("ideasview", os.path.join("web", "ideas")), ("menuorder", os.path.join("web", "menuorder")), ("personframe", os.path.join("web", "person")), ("personframe", os.path.join("web", "navigation")))
+DEEP_WORDS = (("errorbox", os.path.join("web", "fields")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")), ("outlink", os.path.join("web", "outlink")), ("permissions", os.path.join("web", "permissions")), ("portalbuyer", os.path.join("web", "portal")), ("supplierpage", os.path.join("web", "portal")), ("suggestview", os.path.join("web", "suggest")), ("blogview", os.path.join("web", "blog")), ("ideasview", os.path.join("web", "ideas")), ("menuorder", os.path.join("web", "menuorder")), ("personframe", os.path.join("web", "person")), ("personframe", os.path.join("web", "navigation")), ("checkoutview", os.path.join("web", "checkout")))
 
 
 def imported_modules(emulator):
@@ -196,7 +196,7 @@ def language_packs(emulator):
 SERVICES = [("pos", "LynkPOS", "product-pos"), ("accountant", "LynkAcc", "product-acc"), ("invoicing", "LynkInv", "product-inv"),
             ("crm", "LynkCRM", "product-crm"), ("inventory", "LynkStock", "product-stock"),
             ("dashboard", "LynkStat", "product-stat"), ("intelligence", "LynkGrow", "product-grow"), ("chat", "LynkChat", "product-chat"),
-            ("payments", "LynkMPay", "product-mpay"), ("paylinks", "LynkCheckout", "product-checkout"), ("loyalty", "LynkRewards", "product-rewards"),
+            ("payments", "LynkMPay", "product-mpay"), ("paylinks", "LynkCart", "product-checkout"), ("loyalty", "LynkRewards", "product-rewards"),
             ("recovery", "LynkRecover", "product-recover"), ("vcard", "LynkVCard", "product-vcard"),
             ("movement", "LynkMotion", "product-motion"), ("movement", "LynkTrace", "product-trace"), ("movement", "LynkGuard", "product-guard"),
             ("movement", "LynkSentry", "product-sentry"),     # LOCATION UPDATE (2026-11-26): four products on the one "movement" service
@@ -391,7 +391,7 @@ def _track_numbers():
     """The numbers the public tracking page opens and its host (catalog/addresses.v1.json shop_paths): never typed in a page."""
     with open(os.path.join(ROOT, "catalog", "addresses.v1.json"), encoding="utf-8") as f:
         paths = json.load(f)["shop_paths"]
-    return {"host": "shop.lynkomni.com", "kinds": sorted(p[len("/track/{"):-1] for p in paths if re.fullmatch(r"/track/\{LO[A-Z]+\}", p))}
+    return {"base": "https://shop.lynkomni.com/track/", "kinds": sorted(p[len("/track/{"):-1] for p in paths if re.fullmatch(r"/track/\{LO[A-Z]+\}", p))}
 
 
 def _plan_finder():

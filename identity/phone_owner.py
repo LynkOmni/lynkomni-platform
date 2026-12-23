@@ -104,6 +104,13 @@ class PhoneOwner:
         r = self.db.execute("select lover, activity, method, state, result, until from po_checks where lover=?", (lover,)).fetchone()
         return None if not r else {"lover": r[0], "activity": r[1], "method": r[2], "state": r[3], "result": r[4], "until": r[5]}
 
+    def check_result(self, lover):
+        """The check as LynkCheck's engine reads it (catalog/checks.v1.json account.phone_owner): passed, not passed or waiting."""
+        from core import checks as CK
+        st = self.state(lover)
+        if not st: raise ValueError("no phone owner check")
+        return {"lover": lover, "activity": st["activity"], **CK.outcome("account.phone_owner", st["result"] or "sent")}
+
     def last(self, person):
         r = self.db.execute("select lover from po_checks where person=? order by requested desc, rowid desc", (person,)).fetchone()
         return None if not r else self.state(r[0])

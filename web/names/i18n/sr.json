@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
+ "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
  "texts": {
   "nm_academy": "Курсеви и обука",
   "nm_acc": "Рачуноводство",
@@ -20,6 +20,7 @@
   "nm_cctv": "Безбедносне камере",
   "nm_cdisplay": "Мали екран изнад касе",
   "nm_chat": "Пословни разговор",
+  "nm_check": "Провера",
   "nm_checkout": "Линкови за плаћање и QR",
   "nm_compare_title": "Који ми треба?",
   "nm_crest": "Кредитна картица",
