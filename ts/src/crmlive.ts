@@ -292,6 +292,23 @@ export class LiveCRM {
     return this.log.filter((e) => into.has(e.rec)).sort((a, b) => b.n - a.n);
   }
 
+  // ---- records from an earlier system (enterprise step 11, MIG-002) --------------------------------------------------------------
+  /** What was done before LynkCRM, kept with its own date: an activity on a contact, or a campaign already sent. */
+  past: { id: string; kind: "activity" | "campaign"; contact: string | null; at: string; text: string; n: number }[] = [];
+  bringPast(o: { kind: "activity" | "campaign"; contact: string | null; at: string; text: string; n?: number }, who: string): Result {
+    if (o.contact && !this.contact(o.contact)) return { ok: false, why: "crl_why_missing" };
+    if (!o.text.trim()) return { ok: false, why: "crl_why_name" };
+    const id = `past-${this.past.length + 1}`; this.past.push({ id, kind: o.kind, contact: o.contact, at: o.at, text: o.text.trim(), n: o.n ?? 0 });
+    if (o.contact) this.note(who, "past_activity", o.contact, { to: o.text.trim(), from: o.at });
+    return { ok: true, id };
+  }
+  /** A yes or no given earlier keeps its own day; the newest answer on a channel is the one that counts, and a no is never lost. */
+  bringConsent(contact: string, channel: string, given: boolean, at: string, who: string): Result {
+    const c = this.contact(contact); if (!c) return { ok: false, why: "crl_why_missing" };
+    if (!(CRM_CHANNELS as readonly string[]).includes(channel)) return { ok: false, why: "crl_why_channel" };
+    c.consents.push({ channel, basis: "asked", ...(given ? {} : { withdrawn: true }), at }); c.consents.sort((a, b) => a.at.localeCompare(b.at) || Number(!!a.withdrawn) - Number(!!b.withdrawn));
+    this.note(who, given ? "consent_given" : "consent_withdrawn", contact, { field: channel }); return { ok: true, id: contact };
+  }
   // ---- bringing many in at once ----------------------------------------------------------------------------------------------
   /** Checks every row first; nothing joins on a dry run, and on a real run only the good rows join, each problem kept with its row. */
   importAccounts(rows: readonly Record<string, string>[], who: string, dry: boolean): ImportReport {
