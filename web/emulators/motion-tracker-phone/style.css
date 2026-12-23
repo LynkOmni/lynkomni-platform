@@ -70,3 +70,4 @@
 .pscreen .big { font: 700 18px/1.35 var(--font-heading); margin: 0; }
 .pscreen .facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .pscreen .facts li { display: flex; gap: 8px; align-items: flex-start; line-height: 1.45; }
+.pscreen .mgrid.one { grid-template-columns: 1fr; } .pscreen .mgrid button { padding-inline: 10px; }   /* one choice alone takes the whole row, so a long word never breaks */

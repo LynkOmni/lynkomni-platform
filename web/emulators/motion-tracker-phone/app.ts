@@ -77,7 +77,7 @@ function home(): string {
   const shop = t("sample_shop");
   if (!AGREED.has(me())) return `<h2>${esc(t("mtp_agree_title"))}</h2><section class="mcard" aria-label="${esc(t("mtp_agree_title"))}"><ul class="facts" data-order="fixed" data-why="steps">
       <li>${icon("ui-check")}<span>${esc(t("mtp_agree_1"))}</span></li><li>${icon("ui-check")}<span>${esc(t("mtp_agree_2", { shop }))}</span></li><li>${icon("ui-check")}<span>${esc(t("mtp_agree_3"))}</span></li><li>${icon("ui-check")}<span>${esc(t("mtp_agree_4"))}</span></li></ul></section>
-    <div class="mgrid"><button class="primary" data-act="agree">${esc(t("mtp_agree"))}</button></div>${appShortFooter(C)}`;
+    <div class="mgrid one"><button class="primary" data-act="agree">${esc(t("mtp_agree"))}</button></div>${appShortFooter(C)}`;
   const on = may() === "yes", joined = locJoin(me() === WORKER ? FIXES : [], "vehicle", now(), KEEP_S), marked = joined.kept.filter((k) => k.state !== "ok").length;
   const figures = on && !GATE.limited ? `<section class="mcard" aria-label="${esc(t("mtp_on", { shop }))}"><p>${esc(t(S.moving ? "mtp_moving" : "mtp_still"))} · ${esc(t("mtp_pace", { n: every() }))}</p><p>${esc(t("mtp_batt", { n: S.battery }))}</p>
       <p>${esc(S.online ? t("mtp_sent", { n: joined.kept.length }) : t("mtp_kept", { n: joined.kept.length }))}</p>${marked ? `<p>${esc(t("mtp_marked", { n: marked }))}</p>` : ""}${joined.refused.length ? `<p>${esc(t("mtp_left", { n: joined.refused.length }))}</p>` : ""}</section>` : "";
