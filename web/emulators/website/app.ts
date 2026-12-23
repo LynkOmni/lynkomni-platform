@@ -19,6 +19,8 @@ import { markFor } from "../../../ts/src/brand.js";
 import { SITE_ORIGIN, addressIn, deviceHere, pageFacts, productDemoHtml, shapeOf, siteHeaderHtml, sitePageHtml, titleOf } from "../../../ts/src/site.js";
 import type { DemoDevice, SiteData, SiteDevice, SiteLook } from "../../../ts/src/site.js";
 import { DemoVote } from "../../../ts/src/votedemo.js";
+import { TemplateDesk, type TplKind } from "../../../ts/src/doctemplates.js";
+import { deliverOutput, type OutputKind } from "../../../ts/src/outputs.js";
 import { wireSiteMotion } from "../../../ts/src/sitemotion.js";
 import { BrowserTrail, HashWindow, MemoryWindow } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
@@ -28,10 +30,11 @@ import { IdeasHost, ideasBoardHtml, ideasBoardTyped, ideasLinksHtml, ideasSheetH
 import type { BoardFilters } from "../../../ts/src/ideasview.js";
 
 declare const DATA: Build & { site: SiteData; blogArt: { light: string; dark: string } };
-const PAGES = ["/", "/pricing", "/payments", "/pos", "/accounting", "/cards", "/motion", "/motion/land", "/blog", "/blog/lynkpos-sells-at-the-counter-and-online-in-one-place", "/blog/topics/run-the-office", "/feedback", "/about", "/names", "/solutions", "/solutions/merchants", "/how-it-works", "/faq", "/start", "/download", "/newsroom", "/investors", "/careers", "/contact", "/support", "/safety", "/trust", "/trust/security", "/trust/disclosure", "/enterprise", "/enterprise/integrations", "/partners", "/partners/accountants", "/agents", "/suppliers", "/ads", "/hardware", "/download/driver", "/brand", "/roadmap", "/developers/api", "/developers/docs", "/developers/sdks", "/marketplace", "/marketplace/delivery", "/solutions/schools", "/solutions/public-bodies", "/solutions/large-organisations", "/ads/policy", "/hardware/check", "/voting/demo", "/voting/directory", "/voting/oversight", "/voting/security", "/voting/transparency", "/voting/verify", "/availability", "/pricing/compare", "/pos/pricing", "/pos/features/devices", "/tools", "/tools/loan-calculator", "/tools/margin-calculator", "/tools/qr-code-maker", "/industries", "/industries/restaurants", "/glossary", "/glossary/margin", "/gps", "/no-such-page"] as const;
+const PAGES = ["/", "/pricing", "/payments", "/pos", "/accounting", "/cards", "/motion", "/motion/land", "/blog", "/blog/lynkpos-sells-at-the-counter-and-online-in-one-place", "/blog/topics/run-the-office", "/feedback", "/about", "/names", "/solutions", "/solutions/merchants", "/how-it-works", "/faq", "/start", "/download", "/newsroom", "/investors", "/careers", "/contact", "/support", "/safety", "/trust", "/trust/security", "/trust/disclosure", "/enterprise", "/enterprise/integrations", "/partners", "/partners/accountants", "/agents", "/suppliers", "/ads", "/hardware", "/download/driver", "/brand", "/roadmap", "/developers/api", "/developers/docs", "/developers/sdks", "/marketplace", "/marketplace/delivery", "/solutions/schools", "/solutions/public-bodies", "/solutions/large-organisations", "/ads/policy", "/hardware/check", "/voting/demo", "/voting/directory", "/voting/oversight", "/voting/security", "/voting/transparency", "/voting/verify", "/availability", "/pricing/compare", "/pos/pricing", "/pos/features/devices", "/tools", "/tools/loan-calculator", "/tools/margin-calculator", "/tools/qr-code-maker", "/industries", "/industries/restaurants", "/glossary", "/glossary/margin", "/templates", "/templates/invoice", "/templates/timesheet", "/gps", "/no-such-page"] as const;
 const S: PanelState & { path: string; shown: "computer" | "phone"; menu: boolean; notified: string[]; device: DemoDevice; offline: boolean; trying: boolean; calc: number; group: string; need: string[]; ask: { q: string; asked: string }; track: { q: string; asked: string }; dev: SiteDevice; compare: string[]; yearly: boolean; cleared: number | null } =
   { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", path: "/", shown: "computer", menu: false, notified: [], device: "phone", offline: false, trying: false, calc: 2, group: "", need: [], ask: { q: "", asked: "" }, track: { q: "", asked: "" }, dev: deviceHere(window), compare: ["lynkacc", "lynkinv", "lynkcrm"], yearly: false, cleared: null };
 const TOOL: { v: Record<string, string>; asked: Record<string, string> | null } = { v: {}, asked: null };   // the free tools: what is typed and what was last worked out, on this page only
+const TPLS = new TemplateDesk(), tplHere = (): TplKind => (DATA.site.templates ?? []).find((y) => y.path === S.path)?.id ?? "invoice";   // the free templates: what is typed, on this page only
 const PRACTICE = new DemoVote();                                            // the demo vote: worked out on this device, never kept or sent
 const DEVICES_ORDER: DemoDevice[] = ["phone", "tablet", "computer"];
 /** The full-screen copy of this page (web/emulators/dist/full/lynkomni-website.html, written by web/build.mjs): the website fills the browser it is opened in,
@@ -50,7 +53,7 @@ const LOG = new EventLog(() => { const el = document.getElementById("log"); if (
 const NEWS = { text: "" };
 const look = (): SiteLook => ({ t, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
   logo: brandMark(DATA.brand.places, "web-header", S.dark, "ws-brand", 120), emblem: markFor(DATA.brand.places, "web-showcase", S.dark, 96).svg,
-  demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, need: S.need, ask: S.ask, track: S.track, dev: S.dev, vote: PRACTICE.view, tool: TOOL, countryName: C.pack().name, compare: S.compare, yearly: S.yearly, yearlyMonths: DATA.site.yearlyMonths, cleared: S.cleared });
+  demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, need: S.need, ask: S.ask, track: S.track, dev: S.dev, vote: PRACTICE.view, tool: TOOL, tpl: TPLS, currency: C.pack().currency, countryName: C.pack().name, compare: S.compare, yearly: S.yearly, yearlyMonths: DATA.site.yearlyMonths, cleared: S.cleared });
 /** LynkBlog (catalog/blog.v1.json): the blog with its two sample posts, published through the engine from the English words, and the
  *  reader's own choices on its pages. */
 const EN = (k: string): string => W.english(k);
@@ -166,6 +169,13 @@ function act(a: string): void {
   else if (v === "dev" && (x === "touch" || x === "keys" || x === "camera" || x === "sound")) S.dev = { ...S.dev, [x]: !S.dev[x] };
   else if (v === "need" && x) S.need = S.need.includes(x) ? S.need.filter((f) => f !== x) : [...S.need, x];   // the plan finder: tick or untick a service
   else if (v === "cmp" && x) S.compare = S.compare.includes(x) ? S.compare.filter((f) => f !== x) : S.compare.length < 3 ? [...S.compare, x] : S.compare;   // Compare Products: at most three
+  else if (v === "tpl") {
+    const kind = tplHere();
+    if (x === "out") { if (TPLS.doc) deliverOutput(TPLS.doc, (a.split(":")[3] ?? "print") as OutputKind); return; }
+    if (x === "g") TPLS.press(kind, a.split(":").slice(3).join(":"));
+    else { const nf = (n: number, places: number, exact: boolean): string => { try { return new Intl.NumberFormat(C.locale(), { minimumFractionDigits: exact ? places : 0, maximumFractionDigits: places }).format(n / 10 ** places); } catch { return String(n / 10 ** places); } };
+      TPLS.make(kind, t, t(["delivery_note", "payslip", "timesheet"].includes(kind) ? `ws_tp_${kind}` : `ws_gl_${kind}`), { lang: S.lang, dir: W.dir(), fmt: nf, currency: C.pack().currency ?? "" }); }
+  }
   else if (v === "tool") TOOL.asked = { ...TOOL.v };
   else if (v === "vote") {
     const redraw = (): void => { if (!S.path.startsWith("/voting/")) return; const at = $("#screen").scrollTop; draw(); $("#screen").scrollTop = at; };
@@ -211,7 +221,7 @@ function main(): void {
     if (h && !h.disabled) { const w = h.dataset["hist"]; if (w === "back") TRAIL.back(); else if (w === "forward") TRAIL.forward(); else { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
     const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? "");
   });
-  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement, k = el.dataset["in"] ?? ""; if (k.startsWith("bl:")) blogInput(blogPage(), S.path, k, el.value); else if (k === "site:ask") S.ask.q = el.value; else if (k === "site:track") S.track.q = el.value; else if (k.startsWith("site:tool:")) TOOL.v[k.slice(10)] = el.value; else if (k === "fk:q") { FB.q = el.value; ideasBoardTyped(document, IH, FB, t, icon, services()); } else if (k.startsWith("fk:")) { IH.input(k, el.value); ideasTyped(document, IH, k, t, icon, serviceName); } });
+  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement, k = el.dataset["in"] ?? ""; if (k.startsWith("bl:")) blogInput(blogPage(), S.path, k, el.value); else if (k === "site:ask") S.ask.q = el.value; else if (k === "site:track") S.track.q = el.value; else if (k.startsWith("site:tpl:v:")) TPLS.v[k.slice(11)] = el.value; else if (k.startsWith("site:tpl:g:")) TPLS.grid(tplHere()).input(k.slice(11), el.value); else if (k.startsWith("site:tool:")) TOOL.v[k.slice(10)] = el.value; else if (k === "fk:q") { FB.q = el.value; ideasBoardTyped(document, IH, FB, t, icon, services()); } else if (k.startsWith("fk:")) { IH.input(k, el.value); ideasTyped(document, IH, k, t, icon, serviceName); } });
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, k = el.dataset?.["in"] ?? ""; if (k === "fk:svc" || k === "fk:st" || k === "fk:sort") { if (k === "fk:svc") FB.service = el.value; else if (k === "fk:st") FB.status = el.value; else FB.sort = el.value as BoardFilters["sort"]; const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } });   // typing on the blog is kept without drawing again
   document.addEventListener("keydown", (e) => { const el = e.target as HTMLInputElement; if (e.key === "Enter" && (el.dataset?.["in"] === "bl:q" || el.dataset?.["in"] === "bl:ask")) { e.preventDefault(); act(el.dataset["in"] === "bl:q" ? "bl:search" : "bl:ask"); return; } if (e.key === "Enter" && (el.dataset?.["in"] === "site:ask" || el.dataset?.["in"] === "site:track")) { e.preventDefault(); act(el.dataset["in"]!); return; } });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && S.menu) { e.preventDefault(); act("site:menu"); document.querySelector<HTMLElement>(".ws-menubtn")?.focus(); } });   // Escape closes the menu (102.6)

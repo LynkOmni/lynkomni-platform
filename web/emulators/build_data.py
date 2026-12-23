@@ -179,6 +179,11 @@ def language_packs(emulator):
             needed = imported_literals(emulator)
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if not k.startswith(out) or k in needed}} for lang, v in shared.items()}
         own = {lang: {**own[lang], "texts": {**shared[lang]["texts"], **own[lang]["texts"]}} for lang in own if lang in shared}
+    typed = [m for m in ("datagrid.ts", "outputs.ts") if imports_part(emulator, m)]
+    if typed and os.path.join("web", "office") not in shared_folders(emulator):          # the editable table and the outputs row bring only their own words
+        keys = tuple(("of_grid_", "of_col_action") if m == "datagrid.ts" else ("of_out_",) for m in typed); keys = tuple(k for x in keys for k in x)
+        office = _packs(os.path.join(ROOT, "web", "office"))
+        own = {lang: {**own[lang], "texts": {**{k: x for k, x in office.get(lang, {}).get("texts", {}).items() if k.startswith(keys)}, **own[lang]["texts"]}} for lang in own}
     carried = [m for m in ("devicenote.ts", "keyboard.ts") if imports_part(emulator, m)]
     if carried:                                                      # the panel's plain lines and the drawn keyboard travel with every page that shows them
         import re
@@ -480,7 +485,7 @@ def site():
     return {"site": {"open": open_, "counts": counts, "recommended": reg["recommended_tier"]["tier"], "yearlyMonths": billing.YEARLY_MONTHS, "suite": suite, "chart": chart, "products": out, "groups": [{"id": g["id"], "label": g["label_key"], "families": g["families"]} for g in groups],
                      "pages": [{k: v for k, v in p.items() if k in ("url", "kind", "title_key", "description_key", "breadcrumb", "langs")} for p in pages if p["breadcrumb"][-1] in built],
                      "planned": sorted(p["breadcrumb"][-1] for p in pages if p["breadcrumb"][-1] not in built),
-                     "gone": _gone_paths(), "solutions": reg["solutions"]["pages"], "contacts": _site_contacts(), "apis": _api_families(), "finder": _plan_finder(), "track": _track_numbers(), "tools": reg["tools"]["list"], "industries": reg["industries"]["pages"], "glossary": reg["glossary"]["terms"], "adPolicy": _ad_policy(), "vote": _vote_facts(), "runs": _emulator_needs(), "deliveryShareBps": billing.SERVICE_FEES["delivery_share_bps"], "api": {"prices": dict(billing.API_PRICES), "free": dict(billing.API_FREE_MONTHLY), "discount_bps": billing.API_BUSINESS_DISCOUNT_BPS, "family": "lynkdev", "discount_tier": "business"}, "sales": {k: reg["sales"][k] for k in ("larger_buyer", "hand_over_page", "next_pages")},
+                     "gone": _gone_paths(), "solutions": reg["solutions"]["pages"], "contacts": _site_contacts(), "apis": _api_families(), "finder": _plan_finder(), "track": _track_numbers(), "tools": reg["tools"]["list"], "templates": reg["templates"]["list"], "industries": reg["industries"]["pages"], "glossary": reg["glossary"]["terms"], "adPolicy": _ad_policy(), "vote": _vote_facts(), "runs": _emulator_needs(), "deliveryShareBps": billing.SERVICE_FEES["delivery_share_bps"], "api": {"prices": dict(billing.API_PRICES), "free": dict(billing.API_FREE_MONTHLY), "discount_bps": billing.API_BUSINESS_DISCOUNT_BPS, "family": "lynkdev", "discount_tier": "business"}, "sales": {k: reg["sales"][k] for k in ("larger_buyer", "hand_over_page", "next_pages")},
                      "storage": _storage_lite()}}
 
 

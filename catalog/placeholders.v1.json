@@ -151,6 +151,7 @@
  "fields": {
   "built": "v0.95.0: counters on fields with a limit (never on sensitive ones), the reason beside a disabled field (data-why, shown once per card), recent searches and suggestions in an empty search box (data-recents, data-suggest), drafts kept on the device (data-draft; long digit runs masked first) and offered back after a crash, a timeout or going offline; all added by ts/src/placeholder.ts enhanceFields after every draw.",
   "no_draft": {
+   "site:tpl:v:": "The free templates of the website say that nothing typed is kept (names and addresses of other people), so no draft is stored on the device; what is typed stays on the page while it is open.",
    "sv:${who === \"k\" ? \"ktext\" : \"ptext\"}": "A customer's own answer, typed on a kiosk or a shared screen: a draft could reach the next person, so none is kept (and an anonymous answer carries nobody)."
   }
  }

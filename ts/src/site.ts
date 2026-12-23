@@ -18,6 +18,8 @@ import { salesAnswer, type SaSales } from "./salesask.js";
 import { canRun, type EmulatorRegister } from "./emulators.js";
 import type { VoteView } from "./votedemo.js";
 import { LOAN_MAX_MONTHS, LOAN_MAX_RATE_BP, loan, margin, plainDigits, readHundredths, type ToolId } from "./freetools.js";
+import { TPL, TPL_LONG, type TemplateDesk, type TplKind } from "./doctemplates.js";
+import { outputsHtml } from "./outputs.js";
 import { QR_MAX_BYTES, qrSvg } from "./qr.js";
 import { format, luhnOk } from "./idformat.js";
 import { noticeHtml } from "./errorbox.js";
@@ -41,7 +43,7 @@ export interface SiteProduct { family: string; name: string; page: string; group
 /** One Solutions page (catalog/site.v1.json solutions): a kind of customer and the products that fit it. */
 export interface SiteSolution { id: string; path: string; entity: string; families: string[] }
 export interface SiteGroup { id: string; label: string; families: string[] }
-export interface SiteData { industries?: { id: string; families: string[] }[]; glossary?: { id: string; family: string }[]; tools?: { id: ToolId; path: string; family: string }[]; vote?: { trustees: number[]; small: number; board: number[]; host: string }; products: SiteProduct[]; groups: SiteGroup[]; pages: SearchPageLite[]; open: Record<string, string[]>;
+export interface SiteData { templates?: { id: TplKind; path: string; family: string }[]; industries?: { id: string; families: string[] }[]; glossary?: { id: string; family: string }[]; tools?: { id: ToolId; path: string; family: string }[]; vote?: { trustees: number[]; small: number; board: number[]; host: string }; products: SiteProduct[]; groups: SiteGroup[]; pages: SearchPageLite[]; open: Record<string, string[]>;
   counts: { products: number; languages: number; packs: number; countries: number }; recommended: string; yearlyMonths: number; suite: { members: string[]; family: string };
   chart: Record<"light" | "dark", { svg: string; alt: string }>;
   /** What the Cookies page lists (catalog/storage.v1.json): every item kept on a device, the three kinds and what LynkOmni never does. */
@@ -67,7 +69,7 @@ export interface SiteData { industries?: { id: string; families: string[] }[]; g
 export type DemoDevice = "phone" | "tablet" | "computer";
 export interface SiteDevice { size: "small" | "phone" | "tablet" | "large"; touch: boolean; keys: boolean; camera: boolean; sound: boolean }
 /** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
-export interface SiteLook { tool?: { v: Record<string, string>; asked: Record<string, string> | null }; countryName?: string; compare?: string[]; vote?: VoteView; t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
+export interface SiteLook { tpl?: TemplateDesk; currency?: string; tool?: { v: Record<string, string>; asked: Record<string, string> | null }; countryName?: string; compare?: string[]; vote?: VoteView; t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
   demo: { device: DemoDevice; offline: boolean; trying: boolean }; calcTier: number; group: string;
   /** Prices for a year (10 months' price, billing YEARLY_MONTHS) instead of a month: the visitor's Monthly or Yearly choice. */
   yearly?: boolean; yearlyMonths?: number;
@@ -656,6 +658,27 @@ function toolPageHtml(d: SiteData, L: SiteLook, x: { id: ToolId; path: string; f
     + reveal(`<article class="ws-panel ws-vt ws-tool"><div class="ws-tlfields">${fields.map(([id, h]) => field(id, h, x.id !== "qr")).join("")}</div>${problems}<p class="ws-ctas"><button type="button" class="ws-primary" data-act="site:tool">${esc(t(x.id === "qr" ? "ws_tl_make" : "ws_tl_calc"))}</button></p>${out}${x.id === "loan" ? `<p class="ws-solopen">${esc(t("ws_tl_note"))}</p>` : ""}<p class="ws-solopen">${esc(t("ws_tl_private"))}</p></article>`)
     + reveal(moreList(L, `web:tool-${x.id}`, [...(d.tools ?? []).filter((y) => y.id !== x.id).map((y): [string, string] => [y.path, t(`ws_tl_${y.id}_nav`)]), ...(p ? [[p.page, p.name] as [string, string]] : [])]));
 }
+/** The free templates (110.9): the everyday documents of a business, filled in here and printed or saved (ts/src/doctemplates.ts). */
+const TPL_OWN: readonly string[] = ["delivery_note", "payslip", "timesheet"];   // the others share their name and meaning with the glossary
+const tplName = (id: TplKind, t: T): string => t(TPL_OWN.includes(id) ? `ws_tp_${id}` : `ws_gl_${id}`), tplIs = (id: TplKind, t: T): string => t(TPL_OWN.includes(id) ? `ws_tp_${id}_is` : `ws_gl_${id}_is`);
+export function templatesHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, cards = menuOrder((d.templates ?? []).map((x) => ({ id: x.id, label: tplName(x.id, t), x })), L.lang).map(({ x, label }) => `<li class="ws-card ws-solcard" data-label="${esc(label)}">${link(x.path, `<strong class="ws-soltitle">${esc(label)}</strong><span class="ws-soltext">${esc(tplIs(x.id, t))}</span>`)}</li>`).join("");
+  return plainHero(L, [["/", t("ws_home")], ["/templates", t("ws_tp_nav")]], t("ws_tp_nav"), t("ws_tp_title"), t("ws_tp_lead"))
+    + reveal(`<ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:templates">${cards}</ul>`) + reveal(moreList(L, "web:templates-more", [["/tools", t("ws_tl_nav")], ["/glossary", t("ws_gl_nav")]]));
+}
+function templateHtml(d: SiteData, L: SiteLook, x: { id: TplKind; path: string; family: string }): string {
+  const t = L.t, D = L.tpl, name = tplName(x.id, t), p = d.products.find((y) => y.family === x.family), k = TPL[x.id];
+  const hero = plainHero(L, [["/", t("ws_home")], ["/templates", t("ws_tp_nav")], [x.path, name]], t("ws_tp_nav"), t("ws_tp_one", { name }), tplIs(x.id, t));
+  if (!D) return hero;
+  const here = D.made === x.id, bad = here ? D.bad : null, doc = here ? D.doc : null;
+  const hint: Record<string, string> = { number: "001", date: "2026-12-01", due: "2026-12-31", valid: "2026-12-31", invoice: "001", period: "2026-12", currency: L.currency ?? "", tax: "18" };
+  const field = (f: string): string => { const id = `wsTpl_${f}`, val = D.v[f] ?? (f === "currency" ? L.currency ?? "" : ""), eg = hint[f] ?? t(f === "from" || f === "supplier" ? "ws_tp_eg_shop" : f === "note" ? "ws_tp_eg_note" : "ws_tp_eg_person"), wrong = bad?.fields[f] ? ' aria-invalid="true"' : "";
+    return `<label class="field" for="${id}"><span>${esc(t(`ws_tp_${f}`))}</span>${TPL_LONG.includes(f) || f === "note" ? `<textarea id="${id}" rows="2" data-in="site:tpl:v:${f}" placeholder="${esc(eg)}" autocomplete="off" dir="auto">${esc(val)}</textarea>` : `<input type="text" id="${id}"${f === "tax" ? ' inputmode="decimal"' : ""} data-in="site:tpl:v:${f}" placeholder="${esc(eg)}" autocomplete="off" dir="auto"${wrong} value="${esc(val)}">`}</label>`; };
+  const row = Math.max(0, (bad?.rows ?? []).findIndex(Boolean)), why = bad?.empty ? "ws_tp_empty" : bad?.rows.find(Boolean), first = `dg-${x.id}-${row}-item`, notes = !bad ? "" : Object.entries(bad.fields).map(([f, how]) => noticeHtml(t, { level: "error", field: `wsTpl_${f}`, text: `${t(`ws_tp_${f}`)}: ${t("ws_tl_bad")}`, how: t(how, { example: num(18, L.locale) }) })).join("") + (why ? noticeHtml(t, { level: "error", field: first, text: bad.empty ? t("ws_tl_bad") : `${t("of_grid_row", { n: row + 1 })}: ${t("ws_tl_bad")}`, how: t(why) }) : "");
+  const paper = !doc ? "" : `<article class="ws-panel ws-paper" role="status"><h2>${esc(doc.title)}</h2>${doc.about.map((l) => `<p>${esc(l)}</p>`).join("")}${doc.sections.map((s) => (s.table ? `<div class="ws-papertable"><table><thead><tr>${s.table.head.map((h, i) => `<th scope="col"${s.table?.num?.includes(i) ? ' class="n"' : ""}>${esc(h)}</th>`).join("")}</tr></thead><tbody>${s.table.rows.map((r) => `<tr>${r.map((c, i) => `<td${s.table?.num?.includes(i) ? ' class="n"' : ""}>${esc(typeof c === "string" ? c : c.text)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : `<h3>${esc(s.heading)}</h3>${(s.lines ?? []).map((l) => `<p>${esc(l)}</p>`).join("")}`)).join("")}</article>${outputsHtml(t, esc, "site:tpl:out", "ws-ghost")}`;
+  return hero + reveal(`<div class="ws-panel ws-vt ws-tool ws-tplform"><div class="ws-tlfields">${k.top.map(field).join("")}</div>${D.grid(x.id).html(t, esc, "site:tpl:g", bad?.rows ?? [])}<div class="ws-tlfields">${k.shape === "money" ? field("tax") : ""}${field("note")}</div>${notes}<p class="ws-ctas"><button type="button" class="ws-primary" data-act="site:tpl:make">${esc(t("ws_tp_make"))}</button></p><p class="ws-solopen">${esc(t("ws_tp_law"))} ${esc(t("ws_tl_private"))}</p></div>${paper}`)
+    + reveal(moreList(L, `web:tpl-${x.id}`, [...(d.templates ?? []).filter((y) => y.id !== x.id).map((y): [string, string] => [y.path, tplName(y.id, t)]), ...(p ? [[p.page, p.name] as [string, string]] : [])]));
+}
 /** Industries (110.9): one page for each kind of business, with what it does here and the products that fit (catalog/site.v1.json). */
 export function industriesHtml(d: SiteData, L: SiteLook): string {
   const t = L.t, cards = menuOrder((d.industries ?? []).map((x) => ({ id: x.id, label: t(`ws_ind_${x.id}`) })), L.lang).map((x) => `<li class="ws-card ws-solcard" data-label="${esc(x.label)}">${link(`/industries/${x.id}`, `<strong class="ws-soltitle">${esc(x.label)}</strong><span class="ws-soltext">${esc(t(`ws_ind_${x.id}_lead`))}</span>`)}</li>`).join("");
@@ -872,7 +895,7 @@ export function solutionsHtml(d: SiteData, L: SiteLook): string {
   const t = L.t, list = menuOrder((d.solutions ?? []).map((x) => ({ id: x.id, label: t(`ws_sol_${x.id}`), x })), L.lang).map((y) => y.x);
   const cards = list.map((x) => `<li class="ws-card ws-solcard" data-label="${esc(t(`ws_sol_${x.id}`))}">${link(x.path, `<strong class="ws-soltitle">${esc(t(`ws_sol_${x.id}`))}</strong><span class="ws-soltext">${esc(t(`ws_sol_${x.id}_lead`))}</span>`)}</li>`).join("");
   return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/solutions", t("ws_solutions")]])}${eyebrow(L.emblem, t("ws_sol_eyebrow"))}<h1 class="ws-display">${esc(t("ws_sol_title"))}</h1>
-    <p class="ws-lead">${esc(t("ws_sol_lead"))}</p></div></div></section>${reveal(`<ul class="ws-cards ws-solcards ws-solhub" data-order="alpha" data-find="off" data-menu="web:solutions">${cards}</ul><p class="ws-solopen">${esc(t("ws_sol_open"))}</p>${moreList(L, "web:solutions-more", [["/industries", t("ws_ind_nav")], ["/glossary", t("ws_gl_nav")], ["/tools", t("ws_tl_nav")], ["/pricing/compare", t("ws_pc_nav")], ["/availability", t("ws_av_nav")]])}`)}`;
+    <p class="ws-lead">${esc(t("ws_sol_lead"))}</p></div></div></section>${reveal(`<ul class="ws-cards ws-solcards ws-solhub" data-order="alpha" data-find="off" data-menu="web:solutions">${cards}</ul><p class="ws-solopen">${esc(t("ws_sol_open"))}</p>${moreList(L, "web:solutions-more", [["/templates", t("ws_tp_nav")], ["/industries", t("ws_ind_nav")], ["/glossary", t("ws_gl_nav")], ["/tools", t("ws_tl_nav")], ["/pricing/compare", t("ws_pc_nav")], ["/availability", t("ws_av_nav")]])}`)}`;
 }
 /** Where each kind of customer goes next, beside every solution. */
 const SOL_MORE: Record<string, [string, string][]> = { large_organisations: [["/enterprise", "ws_ct_ent"], ["/enterprise/integrations", "ws_in_nav"]], suppliers: [["/marketplace", "@market"], ["/suppliers", "ws_su_nav"]],
@@ -909,6 +932,9 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/ads/policy") return adPolicyHtml(d, L);
   if (path === "/hardware/check") return deviceCheckHtml(d, L);
   if (path === "/tools") return toolsHtml(d, L);
+  if (path === "/templates") return templatesHtml(d, L);
+  const tpl = (d.templates ?? []).find((x) => x.path === path);
+  if (tpl) return templateHtml(d, L, tpl);
   if (path === "/industries") return industriesHtml(d, L);
   const ind = path.startsWith("/industries/") ? (d.industries ?? []).find((x) => path === `/industries/${x.id}`) : undefined;
   if (ind) return industryHtml(d, L, ind);
@@ -939,7 +965,7 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   return st === 410 ? goneHtml(L, path) : st === 404 ? notFoundHtml(L, path) : laterHtml(L, path);
 }
 /** The skeleton shape of each page while it waits (ts/src/placeholder.ts). */
-export const shapeOf = (path: string): string => (path === "/pricing" || path.startsWith("/pricing/") || path.endsWith("/pricing") || path === "/legal/cookies" ? "table" : path === "/" || path === "/motion" || path.startsWith("/solutions") || path.startsWith("/industries") ? "cards" : "record");
+export const shapeOf = (path: string): string => (path === "/pricing" || path.startsWith("/pricing/") || path.endsWith("/pricing") || path === "/legal/cookies" ? "table" : path === "/" || path === "/motion" || path.startsWith("/solutions") || path.startsWith("/industries") || path === "/templates" ? "cards" : "record");
 
 /** The title of a page in the reader's language: a product page leads with its name and plain word (catalog/search.v1.json names). */
 export function titleOf(d: SiteData, path: string, t: T): string {

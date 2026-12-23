@@ -1839,6 +1839,131 @@
    "status": "built"
   },
   {
+   "url": "https://lynkomni.com/templates",
+   "kind": "page",
+   "title_key": "seo_title_www-templates",
+   "description_key": "seo_desc_www-templates",
+   "breadcrumb": [
+    "/",
+    "/templates"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/templates/credit-note",
+   "kind": "page",
+   "title_key": "seo_title_www-templates-credit-note",
+   "description_key": "seo_desc_www-templates-credit-note",
+   "breadcrumb": [
+    "/",
+    "/templates",
+    "/templates/credit-note"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/templates/delivery-note",
+   "kind": "page",
+   "title_key": "seo_title_www-templates-delivery-note",
+   "description_key": "seo_desc_www-templates-delivery-note",
+   "breadcrumb": [
+    "/",
+    "/templates",
+    "/templates/delivery-note"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/templates/invoice",
+   "kind": "page",
+   "title_key": "seo_title_www-templates-invoice",
+   "description_key": "seo_desc_www-templates-invoice",
+   "breadcrumb": [
+    "/",
+    "/templates",
+    "/templates/invoice"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/templates/payslip",
+   "kind": "page",
+   "title_key": "seo_title_www-templates-payslip",
+   "description_key": "seo_desc_www-templates-payslip",
+   "breadcrumb": [
+    "/",
+    "/templates",
+    "/templates/payslip"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/templates/purchase-order",
+   "kind": "page",
+   "title_key": "seo_title_www-templates-purchase-order",
+   "description_key": "seo_desc_www-templates-purchase-order",
+   "breadcrumb": [
+    "/",
+    "/templates",
+    "/templates/purchase-order"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/templates/quote",
+   "kind": "page",
+   "title_key": "seo_title_www-templates-quote",
+   "description_key": "seo_desc_www-templates-quote",
+   "breadcrumb": [
+    "/",
+    "/templates",
+    "/templates/quote"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/templates/receipt",
+   "kind": "page",
+   "title_key": "seo_title_www-templates-receipt",
+   "description_key": "seo_desc_www-templates-receipt",
+   "breadcrumb": [
+    "/",
+    "/templates",
+    "/templates/receipt"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/templates/timesheet",
+   "kind": "page",
+   "title_key": "seo_title_www-templates-timesheet",
+   "description_key": "seo_desc_www-templates-timesheet",
+   "breadcrumb": [
+    "/",
+    "/templates",
+    "/templates/timesheet"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
    "url": "https://shop.lynkomni.com/{username}",
    "kind": "site",
    "title_key": "seo_title_shop-username",

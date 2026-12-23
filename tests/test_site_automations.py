@@ -228,6 +228,21 @@ class IndustriesAndGlossary(unittest.TestCase):
         self.assertIn("20%", words["ws_gl_margin_is"]); self.assertIn("25%", words["ws_gl_markup_is"])
 
 
+class FreeTemplates(unittest.TestCase):
+    def test_every_template_has_its_page_words_and_product(self):
+        words = load("web", "emulators", "website", "strings.en.json"); paths = load("catalog", "addresses.v1.json")["website_paths"]; site = load("catalog", "site.v1.json")
+        fams = {p["family"] for p in load("catalog", "products.v1.json")["products"]}; own = {"delivery_note", "payslip", "timesheet"}
+        for x in site["templates"]["list"]:
+            self.assertIn(x["path"], paths); self.assertIn(x["path"], site["built"]); self.assertIn(x["family"], fams)
+            pre = "ws_tp_" if x["id"] in own else "ws_gl_"
+            for k in (pre + x["id"], f"{pre}{x['id']}_is"): self.assertIn(k, words)
+            self.assertNotIn("tax invoice", words[pre + x["id"]].lower())
+
+    def test_nothing_typed_is_sent_or_kept_and_no_sum_uses_floats(self):
+        with open(os.path.join(ROOT, "ts", "src", "doctemplates.ts"), encoding="utf-8") as f: src = f.read()
+        for w in ("fetch(", "localStorage", "keepValue", "parseFloat", "Math.round", "sendBeacon"): self.assertNotIn(w, src)
+
+
 class OnLynkFlow(unittest.TestCase):
     def setUp(self):
         os.environ.pop("LYNK_MODE", None); self.p = Platform(); self.v = str(uuid.uuid4())

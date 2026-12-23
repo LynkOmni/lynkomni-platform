@@ -234,7 +234,16 @@
   "/industries/pharmacies",
   "/industries/restaurants",
   "/industries/salons",
-  "/industries/transport"
+  "/industries/transport",
+  "/templates",
+  "/templates/credit-note",
+  "/templates/delivery-note",
+  "/templates/invoice",
+  "/templates/payslip",
+  "/templates/purchase-order",
+  "/templates/quote",
+  "/templates/receipt",
+  "/templates/timesheet"
  ],
  "app_paths": [
   "/accounting",
