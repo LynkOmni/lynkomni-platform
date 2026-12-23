@@ -1978,6 +1978,9 @@ button, input, select { font: inherit; color: inherit; }
 .sp-callout .lpl, .sp-fact .lpl, .sp-product .lpl { color: inherit; }   /* on the tinted box the plain word keeps the text colour, so it keeps its contrast */
 .sp-alt, .sp-asof { color: var(--text-secondary); font-size: var(--text-14); }
 .sp-code { margin: 0; padding: 10px 12px; border-radius: var(--radius-card); background: var(--bg-subtle); overflow-x: auto; }
+/* Cards still below the screen are laid out when they come near it, so a tap answers sooner (time budget, web/budgets.v1.json). A card in
+   use is always whole: its focus ring and an open list may reach past its edge. */
+.wy-sec > .wy-card:not(:focus-within), .cards > .card:not(:focus-within) { content-visibility: auto; contain-intrinsic-size: auto 320px; }
 /* script cover */
 :is([lang|="ar"], [lang|="fa"], [lang|="ur"], [lang|="ps"], [lang|="ckb"], [lang|="sd"], [lang|="ug"], [lang|="hi"], [lang|="bn"], [lang|="ta"], [lang|="th"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num, .wy-code, .codebox) { letter-spacing: 0 !important; text-transform: none !important; }
 :is([lang|="zh-Hans"], [lang|="zh-Hant"], [lang|="ja"], [lang|="ko"]) :is(h1, h2, h3, h4, h5, h6, .font-heading, .badge-label, .micro-chip, .lf-code, .nbig, .ticket .tnum, .ph-code strong, .rtk, .qpaper .qp-num, .qs-num, .qcd-num, .wy-code, .codebox) { letter-spacing: 0 !important; text-spacing-trim: space-all; }

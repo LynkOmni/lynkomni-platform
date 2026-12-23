@@ -2,6 +2,11 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.282.1 (2026-12-24)
+Account page speed and French wording (train 5; lane M2's fix from pull requests #427 to #429, and Lynk Build M).
+- The account page lays out the cards below the screen only when they come near it, so the first tap answers sooner. The speed check had measured 135 ms against its 120 ms limit on one run.
+- Three French office texts corrected in the translation testing.
+
 ## v0.282.0 (2026-12-23)
 LynkMotion tracker phone (pull request #434, lane M4, section 7B; merged in train 4 of 23 December).
 - A worker's own phone can be the tracker, only after they agree and only during their shift, with sharing stopped in one tap, in all 51 languages.
