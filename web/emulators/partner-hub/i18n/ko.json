@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "5ff1e368921d1e2a19a5d96840a6255382278dda6372bd1100a28d276309ca82",
  "texts": {
   "hub_act_add_keys": "키 추가됨",
   "hub_act_approve": "승인됨",
@@ -189,6 +189,7 @@
   "hub_slot_svc_shop_plugins": "온라인 상점 플러그인",
   "hub_slot_svc_transport_billers": "교통 카드, 통행료, 주차 요금 청구처",
   "hub_slot_tap_to_pay": "휴대폰 터치 결제",
+  "hub_slot_tax_filing": "세금 신고서 제출",
   "hub_slot_transport_data": "선박 위치 및 항공편 상태 데이터",
   "hub_slot_travel_activities_supplier": "액티비티 공급업체",
   "hub_slot_travel_cover_partner": "여행 보험 파트너",

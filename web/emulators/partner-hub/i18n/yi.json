@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "5ff1e368921d1e2a19a5d96840a6255382278dda6372bd1100a28d276309ca82",
  "texts": {
   "hub_act_add_keys": "שליסלען צוגעגעבן",
   "hub_act_approve": "באַשטעטיקט",
@@ -189,6 +189,7 @@
   "hub_slot_svc_shop_plugins": "צוגאָבן פֿאַר אָנליין קראָמען",
   "hub_slot_svc_transport_billers": "רעכענער פֿאַר טראַנספּאָרט קאַרטלעך, שאָסײ געלט און פּאַרקירן",
   "hub_slot_tap_to_pay": "צאָלן מיט אַ ריר פֿון טעלעפֿאָן",
+  "hub_slot_tax_filing": "אַרײַנגעבן שטייער־באַריכטן",
   "hub_slot_transport_data": "דאַטן פֿון שיפֿן אָרט און פֿלי סטאַטוס",
   "hub_slot_travel_activities_supplier": "ליפֿערער פֿון אַקטיוויטעטן",
   "hub_slot_travel_cover_partner": "רייזע פֿאַרזיכערונג שותף",

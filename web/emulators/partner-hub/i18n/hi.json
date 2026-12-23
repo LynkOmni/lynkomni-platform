@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "5ff1e368921d1e2a19a5d96840a6255382278dda6372bd1100a28d276309ca82",
  "texts": {
   "hub_act_add_keys": "चाबियाँ जोड़ी गईं",
   "hub_act_approve": "स्वीकृत",
@@ -189,6 +189,7 @@
   "hub_slot_svc_shop_plugins": "ऑनलाइन दुकान प्लगइन",
   "hub_slot_svc_transport_billers": "ट्रांसपोर्ट कार्ड, टोल और पार्किंग बिलर",
   "hub_slot_tap_to_pay": "फ़ोन से टैप करके भुगतान",
+  "hub_slot_tax_filing": "कर विवरणी दाखिल करना",
   "hub_slot_transport_data": "जहाज़ों की स्थिति और उड़ानों का डेटा",
   "hub_slot_travel_activities_supplier": "गतिविधि आपूर्तिकर्ता",
   "hub_slot_travel_cover_partner": "यात्रा बीमा साझेदार",

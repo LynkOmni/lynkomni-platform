@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "5ff1e368921d1e2a19a5d96840a6255382278dda6372bd1100a28d276309ca82",
  "texts": {
   "hub_act_add_keys": "Ключі додано",
   "hub_act_approve": "Схвалено",
@@ -189,6 +189,7 @@
   "hub_slot_svc_shop_plugins": "Плагіни для інтернет-магазинів",
   "hub_slot_svc_transport_billers": "Оператори транспортних карток, платних доріг і паркування",
   "hub_slot_tap_to_pay": "Безконтактна оплата телефоном",
+  "hub_slot_tax_filing": "Подання податкових декларацій",
   "hub_slot_transport_data": "Дані про положення суден і статус рейсів",
   "hub_slot_travel_activities_supplier": "Постачальник розваг",
   "hub_slot_travel_cover_partner": "Партнер зі страхування подорожей",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "5ff1e368921d1e2a19a5d96840a6255382278dda6372bd1100a28d276309ca82",
  "texts": {
   "hub_act_add_keys": "Anahtarlar eklendi",
   "hub_act_approve": "Onaylandı",
@@ -189,6 +189,7 @@
   "hub_slot_svc_shop_plugins": "Çevrim içi mağaza eklentileri",
   "hub_slot_svc_transport_billers": "Ulaşım kartı, otoyol ve otopark faturacıları",
   "hub_slot_tap_to_pay": "Telefonla temassız ödeme",
+  "hub_slot_tax_filing": "Vergi beyannamesi verme",
   "hub_slot_transport_data": "Gemi konumu ve uçuş durumu verileri",
   "hub_slot_travel_activities_supplier": "Etkinlik tedarikçisi",
   "hub_slot_travel_cover_partner": "Seyahat sigortası ortağı",

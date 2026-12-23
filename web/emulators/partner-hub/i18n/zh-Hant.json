@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "309d46f99f65146bea1777ddd0fe5fde006fc86e28387bd728c287225d54ab17",
+ "source_sha256": "5ff1e368921d1e2a19a5d96840a6255382278dda6372bd1100a28d276309ca82",
  "texts": {
   "hub_act_add_keys": "已新增金鑰",
   "hub_act_approve": "已核准",
@@ -189,6 +189,7 @@
   "hub_slot_svc_shop_plugins": "網店外掛",
   "hub_slot_svc_transport_billers": "交通卡、過路費和停車費收費方",
   "hub_slot_tap_to_pay": "手機感應付款",
+  "hub_slot_tax_filing": "報稅表提交",
   "hub_slot_transport_data": "船舶位置與航班狀態資料",
   "hub_slot_travel_activities_supplier": "活動供應商",
   "hub_slot_travel_cover_partner": "旅行保險合作夥伴",
