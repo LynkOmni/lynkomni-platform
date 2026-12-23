@@ -60,7 +60,7 @@ export class SandboxScreening implements Screening {
   }
 }
 
-const srcDayOk = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
+export const srcDayOk = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
 const srcDays = (a: string, b: string): number => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000);
 /** The same day a number of months later (the last day of the month where that day does not exist). */
 export function srcAddMonths(day: string, months: number): string {
@@ -177,7 +177,7 @@ export class LiveSourcing {
   // ---- sourcing events, sealed bids, evaluation and award (PRC-002) ----------------------------------------------------------------
   createEvent(o: { title: string; kind: EventKind; lines: EventLine[]; closes: string; priceWeight: number; criteria: Criterion[] }, by: string): SrcRes {
     if (!o.title.trim()) return { ok: false, why: "sr_why_title" };
-    if (!(SOURCING.events.kinds as readonly string[]).includes(o.kind)) return { ok: false, why: "acl_why_state" };
+    if (!(SOURCING.events.kinds as readonly string[]).includes(o.kind) || o.kind === "auction") return { ok: false, why: "acl_why_state" };   // an auction is run by ts/src/supacclive.ts
     if (!o.lines.length || o.lines.some((l) => !l.sku.trim() || !Number.isInteger(l.qty) || l.qty <= 0)) return { ok: false, why: "sr_why_lines" };
     if (!srcDayOk(o.closes) || o.closes < this.today()) return { ok: false, why: "sr_why_closes" };
     const ws = [o.priceWeight, ...o.criteria.map((c) => c.weight)];
@@ -186,6 +186,19 @@ export class LiveSourcing {
     const id = `RFQ-${1000 + this.events.length + 1}`;
     this.events.push({ id, title: o.title.trim(), kind: o.kind, lines: o.lines.map((l) => ({ ...l, sku: l.sku.trim() })), closes: o.closes, priceWeight: o.priceWeight, criteria: o.criteria.map((c) => ({ key: c.key.trim(), weight: c.weight })),
       by, state: "draft", invited: [], opener: null, witness: null, openedAt: null, conflicts: {}, scores: [], recommended: null, awardedBy: null, agreement: null, cancelWhy: "" });
+    return { ok: true, id };
+  }
+  /** A closed auction's result (ts/src/supacclive.ts): every supplier's last bid, already open to the business, joins as an opened
+   *  event on price alone, so the recommendation, the second person's approval and the agreement are the ordinary ones. */
+  fromAuction(o: { title: string; lines: EventLine[]; day: string; invited: string[]; bids: { reg: string; lines: BidLine[]; at: string; version: number }[] }, by: string): SrcRes {
+    if (!o.bids.length) return { ok: false, why: "acl_why_state" };
+    const id = `RFQ-${1000 + this.events.length + 1}`;
+    this.events.push({ id, title: o.title, kind: "auction", lines: o.lines.map((l) => ({ ...l })), closes: o.day, priceWeight: 10000, criteria: [], by, state: "opened", invited: [...o.invited], opener: by, witness: null, openedAt: this.today(),
+      conflicts: {}, scores: [], recommended: null, awardedBy: null, agreement: null, cancelWhy: "" });
+    for (const b of o.bids) {
+      this.sealed.set(`${id}/${b.reg}`, { lines: b.lines.map((l) => ({ price: l.price })), note: "" });
+      this.receipts.push({ event: id, reg: b.reg, at: b.at, version: b.version, fingerprint: fp({ e: id, r: b.reg, v: b.version, l: b.lines.map((l) => l.price), n: "" }) });
+    }
     return { ok: true, id };
   }
   invite(id: string, reg: string): SrcRes {
