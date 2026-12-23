@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-vGdXiX9wpmFKWe1saH8nxI/23FXdvkXbjqu6FPknc4E='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-wsn8hDlVC7w8iptr0+i81QWd+4HVaD/D2NT/c7wLCjA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Service Status Page</title>
 <meta name="description" content="Interactive emulator of the public service status page: how every service is for the reader's country, what is happening now with each dated update and what still works, planned work, and every service A to Z with its last 90 days.">
@@ -6115,7 +6115,24 @@ const IDEAS = {
         "many_reports": {
             "window_minutes": 30,
             "count": 20
-        }
+        },
+        "tags": [
+            "leader_gap",
+            "quick_win",
+            "accessibility",
+            "translation",
+            "needs_research",
+            "many_asked"
+        ],
+        "weekly": {
+            "to": [
+                "owner",
+                "feedback_lead"
+            ],
+            "top": 5,
+            "never_empty": true
+        },
+        "drop_compare_days": 28
     },
     "keeping": {
         "suggestions": "until_deleted_or_closed_plus_two_years",
@@ -6466,6 +6483,7 @@ class LiveIdeas {
     views = [];
     staff = new Map();
     asked = new Map();
+    tags = new Map();
     seq = 0;
     acts = new Map();
     constructor(code = "7300") {
@@ -6714,6 +6732,82 @@ class LiveIdeas {
         const days = IDR.keeping.closed_keep_days * ID_DAY;
         this.ideas = this.ideas.filter((i) => !((i.status === "done" || i.status === "not_planned") && now - (i.notes[i.notes.length - 1]?.at ?? i.createdAt) > days));
         this.ratings = this.ratings.filter((r) => now - r.at <= IDR.keeping.ratings_raw_days * ID_DAY);
+    }
+    tag(staff, id, tag, ref = "", at = 0) {
+        const allowed = this.staff.has(staff);
+        this.views.push({ by: staff, what: `tag:${id}`, at, allowed });
+        if (!allowed)
+            return idNo("staff_only");
+        if (!IDR.staff.tags.includes(tag))
+            return idNo("not_a_tag");
+        if (tag === "leader_gap" && !ref.trim())
+            return idNo("needs_ref");
+        const i = this.get(id);
+        if (!i)
+            return idNo("not_found");
+        const m = this.tags.get(id) ?? new Map();
+        m.set(tag, ref.trim());
+        this.tags.set(id, m);
+        return idOk(undefined);
+    }
+    tagged(staff, tag) {
+        if (!this.staff.has(staff))
+            return idNo("staff_only");
+        return idOk([...this.tags].flatMap(([id, m]) => (m.has(tag) ? [{ id, ref: m.get(tag) }] : [])));
+    }
+    manyReports(at) {
+        const M = IDR.staff.many_reports, since = at - M.window_minutes * 60000, low = IDR.rating.low;
+        const by = new Map();
+        for (const r of this.ratings)
+            if (r.at > since && r.at <= at && low.includes(r.stars))
+                by.set(r.service, (by.get(r.service) ?? 0) + 1);
+        for (const i of this.ideas)
+            if (i.createdAt > since && i.createdAt <= at)
+                by.set(i.service, (by.get(i.service) ?? 0) + 1);
+        return [...by].filter(([, n]) => n >= M.count).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([service, count]) => ({ service, count }));
+    }
+    avg100(xs) { return xs.length < IDR.staff.min_group ? null : Math.floor((xs.reduce((s, r) => s + r.stars, 0) * 200 + xs.length) / (2 * xs.length)); }
+    ratingDrops(at) {
+        const week = at - 7 * ID_DAY, back = week - IDR.staff.drop_compare_days * ID_DAY, drop = IDR.rating.drop_alert_points_bp / 100;
+        const out = [];
+        const services = [...new Set(this.ratings.map((r) => r.service))].sort();
+        for (const service of services) {
+            const rs = this.ratings.filter((r) => r.service === service);
+            const groups = [["all", "all", rs]];
+            for (const split of IDR.rating.splits) {
+                const keys = [...new Set(rs.map((r) => String(r.context[split] ?? "")))].filter(Boolean).sort();
+                for (const k of keys)
+                    groups.push([split, k, rs.filter((r) => String(r.context[split] ?? "") === k)]);
+            }
+            for (const [split, key, xs] of groups) {
+                const b = this.avg100(xs.filter((r) => r.at > back && r.at <= week)), n = this.avg100(xs.filter((r) => r.at > week && r.at <= at));
+                if (b !== null && n !== null && b - n >= drop)
+                    out.push({ service, split, key, before100: b, now100: n });
+            }
+        }
+        return out;
+    }
+    replyDue(at) {
+        return this.ideas.filter((i) => !i.mergedInto && i.status === "under_review" && i.notes.every((n) => n.by === "system") && at - i.createdAt >= IDR.staff.reply_target_hours * ID_HOUR).map((i) => i.id);
+    }
+    weeklySummary(staff, at) {
+        const role = this.staff.get(staff), allowed = !!role && IDR.staff.weekly.to.includes(role);
+        this.views.push({ by: staff, what: "weekly", at, allowed });
+        if (!allowed)
+            return idNo("staff_only");
+        const week = at - 7 * ID_DAY, prev = week - 7 * ID_DAY;
+        const newIdeas = this.ideas.filter((i) => i.createdAt > week && i.createdAt <= at).length;
+        const moves = this.events.filter((e) => e.type === "SuggestionStatusChanged" && e.at > week && e.at <= at);
+        const ratings = this.ratings.filter((r) => r.at > week && r.at <= at);
+        if (!newIdeas && !moves.length && !ratings.length)
+            return idOk(null);
+        const services = [...new Set(ratings.map((r) => r.service))].sort().map((service) => {
+            const now100 = this.avg100(ratings.filter((r) => r.service === service));
+            const before = this.avg100(this.ratings.filter((r) => r.service === service && r.at > prev && r.at <= week));
+            return { service, now100, change100: now100 !== null && before !== null ? now100 - before : null };
+        });
+        const top = this.board().slice(0, IDR.staff.weekly.top).filter((i) => i.votes.size >= IDR.staff.min_group).map((i) => ({ id: i.id, votes: i.votes.size }));
+        return idOk({ newIdeas, moved: moves.length, done: moves.filter((e) => e.to === "done").length, top, services });
     }
     draftFrom(said, service) {
         const t = said.trim(), first = t.split(/(?<=[.!?。！？])\s+/u)[0] ?? t;
