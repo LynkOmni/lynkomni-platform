@@ -56,6 +56,16 @@ def problems(r):
         out.append("every harmful category has its own words")
     if "never repeated in the log" not in h.get("rule", "") or "never refuses help" not in h.get("rule", ""):
         out.append("the harmful rule keeps words out of the log and never refuses help")
+    g = r.get("suggest", {})
+    for kind, names in g.get("tools", {}).items():
+        for n in names:
+            if r["tools"].get(n, {}).get("kind") != "draft":
+                out.append(f"suggest {kind}: {n} only drafts")
+    if set(g.get("kinds", [])) - {"unusual"} - set(g.get("tools", {})) or g.get("unusual", {}).get("team_min", 0) < 5 or g.get("forecast", {}).get("min_errors", 0) < 6 or g.get("coding", {}).get("min", 0) < 3:
+        out.append("suggestions: tools for every kind, teams of five, enough past errors and enough history")
+    for phrase in ("changes nothing until a person", "never obeyed", "never guessed", "always shows its range", "never an accusation", "never for one person"):
+        if phrase not in g.get("rule", ""):
+            out.append(f"the suggestions rule says: {phrase}")
     if "not_grounded" not in r.get("grounding", {}).get("rule", ""):
         out.append("answers are grounded")
     ch = r.get("channels", {})
