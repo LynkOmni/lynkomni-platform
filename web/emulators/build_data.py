@@ -415,7 +415,7 @@ def _track_numbers():
     """The numbers the public tracking page opens and its host (catalog/addresses.v1.json shop_paths): never typed in a page."""
     with open(os.path.join(ROOT, "catalog", "addresses.v1.json"), encoding="utf-8") as f:
         paths = json.load(f)["shop_paths"]
-    return {"host": "shop.lynkomni.com", "kinds": sorted(p[len("/track/{"):-1] for p in paths if re.fullmatch(r"/track/\{LO[A-Z]+\}", p))}
+    return {"base": "https://shop.lynkomni.com/track/", "kinds": sorted(p[len("/track/{"):-1] for p in paths if re.fullmatch(r"/track/\{LO[A-Z]+\}", p))}
 
 
 def _plan_finder():
