@@ -33,6 +33,11 @@ def problems(r):
     seen = [x for v in own.values() if isinstance(v, list) for x in v]
     if len(seen) != len(set(seen)):
         out.append("every record kind has exactly one owner")
+    g = r["group_run"]
+    if not g["keepers"] or not set(g["keepers"]) <= set(g["preparers"]) or "staff" in g["preparers"]:
+        out.append("a group run is prepared by an owner, manager or accountant, and bank accounts are kept by an owner or manager")
+    if "withdrawn" not in g["states"] or "withdrawn" not in r["payment_run"]["states"]:
+        out.append("a run that is not sent can be withdrawn")
     if r["payment_run"]["file"] != "pain.001":
         out.append("the bank file is ISO 20022 pain.001")
     return out

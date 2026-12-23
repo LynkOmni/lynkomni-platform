@@ -387,13 +387,14 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   const OFFICE_STATES = OFFICE_SERVICES.flatMap((svc) => OFFICE_PAGES[svc].map((p) => p.id));
   const WORK_STATES = WORK_SERVICES.flatMap((svc) => WORK_PAGES[svc].map((p) => p.id));        // every LynkHR, LynkProj and LynkFiles page too        // every office page, so every check visits it
-  stateButtons($("#stateButtons"), [...PAGES, "why", "new-sale", "sg-open", "sg-first", ...OFFICE_STATES, ...WORK_STATES, ...["pj_portfolio", "pj_plan", "pj_resources", "pj_money", "pj_billing", "acc_projects", "crm_projects", "iv_projects", "hr_projects"].map((x) => `po:${x}`), ...["crm_success", "crm_renewals", "iv_subscriptions", "acc_subscriptions", "pj_onboarding"].map((x) => `cs:${x}`), "co:acc_cycles", "co:acc_costing", "ts:acc_investments", "ag:ag_runs", "inv_record", "crm_record", "crm_lead", "crm_deal", "fl_contract", "acc_send"], function onState(k: string): void {
+  stateButtons($("#stateButtons"), [...PAGES, "why", "new-sale", "sg-open", "sg-first", ...OFFICE_STATES, ...WORK_STATES, ...["pj_portfolio", "pj_plan", "pj_resources", "pj_money", "pj_billing", "acc_projects", "crm_projects", "iv_projects", "hr_projects"].map((x) => `po:${x}`), ...["crm_success", "crm_renewals", "iv_subscriptions", "acc_subscriptions", "pj_onboarding"].map((x) => `cs:${x}`), "co:acc_cycles", "co:acc_costing", "gp:ap_group_runs", "ts:acc_investments", "ag:ag_runs", "inv_record", "crm_record", "crm_lead", "crm_deal", "fl_contract", "acc_send"], function onState(k: string): void {
     if (!lateReady()) { whenLate(() => onState(k)); return; }   // the review buttons that open office pages wait for the later part
     OV.reset();
     const svc = OFFICE_SERVICES.find((x) => OFFICE_PAGES[x].some((p) => p.id === k));
     if (svc) { S.place = svc; S.office = k; draw(); return; }
     const wsv = WORK_SERVICES.find((x) => WORK_PAGES[x].some((p) => p.id === k));
     if (wsv) { S.place = wsv; S.office = k; draw(); return; }
+    if (k.startsWith("gp:")) { if (!OV.gp.sampleOn) OV.act("of:gp:sample"); S.place = "lynkacc"; S.office = k.slice(3); draw(); return; }   // the group payment run sample: Ireland sent, the US part waiting for approval
     if (k === "ag:ag_runs") { if (!OV.ag.sampleOn) OV.act("of:ag:sample"); S.place = "lynkassist"; S.office = "ag_runs"; draw(); return; }   // the agents sample with a plan waiting for Johnny
     if (k.startsWith("co:")) { if (!OV.co.sampleOn) OV.act("of:co:sample"); const c = OV.co.X.cycles.find((x) => x.kind === "reciprocal"); if (k === "co:acc_cycles" && c) { OV.co.open = c.id; OV.act(`of:co:plan:${c.id}`); } S.place = "lynkacc"; S.office = k.slice(3); draw(); return; }   // the controlling sample with its reciprocal cycle run on the plan, and product costing with its variances
     if (k.startsWith("ts:")) { if (!OV.ts.sampleOn) OV.act("of:ts:sample"); const fv = OV.ts.X.investments.find((v) => v.cls !== "amortised_cost"); if (fv) OV.ts.open = fv.id; S.place = "lynkacc"; S.office = k.slice(3); draw(); return; }   // the treasury sample with the bond at fair value open

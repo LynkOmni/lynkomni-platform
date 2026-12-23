@@ -42,6 +42,8 @@ export const taxIdProblem = (t: string): string | null => (/^[A-Za-z0-9]{4,30}$/
 export class LiveSuppliers {
   suppliers: SupplierRec[] = []; changes: SupChange[] = [];
   constructor(public people: readonly SupPerson[], private books: LiveBooks | null, private today: () => string) {}
+  /** The same company's books opened again (after another company was open). */
+  use(b: LiveBooks): void { this.books = b; }
   private role = (who: string): string => this.people.find((p) => p.id === who)?.role ?? "";
   private manages = (who: string): boolean => ["owner", "manager"].includes(this.role(who));
   find = (key: string): SupplierRec | undefined => this.suppliers.find((s) => s.id === key || s.name.toLowerCase() === key.trim().toLowerCase());
