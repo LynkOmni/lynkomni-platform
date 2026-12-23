@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "7a79a4ff578104081a6e40d25ac4011ecf4c8777e9e2b60f9e0854906fb56e29",
+ "source_sha256": "9d7b6da162078c654a188c97e5e02a98ba369171cdf4e89fc265b9c0632f092a",
  "texts": {
   "account_menu": "اڪائونٽ",
   "action_add": "پهريون شامل ڪريو",
@@ -1466,6 +1466,9 @@
   "ppl_qu_j_left_from": "{section} تي انتظار ڪندي {n} ماڻهو هليا ويا",
   "ppl_qu_j_hidden": "{n} ٽڪيٽون ننڍن گروهن ۾ آهن ۽ الڳ نه ڏيکاريون وينديون.",
   "ppl_qa_star_hint": "مثال جو سوال چوڻ لاءِ * دٻايو.",
-  "emk_em_motion_driver_phone": "ڊرائيور ايپ"
+  "emk_em_motion_driver_phone": "ڊرائيور ايپ",
+  "emk_em_motion_dispatch_desk": "موڪلڻ واري ميز",
+  "emk_em_sentry_control_room": "ڪنٽرول روم",
+  "emk_em_motion_tracker_phone": "ٽريڪر ايپ"
  }
 }

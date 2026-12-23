@@ -2684,6 +2684,7 @@
   },
   {
    "id": "support_case",
+   "contract_since": 24,
    "record": null,
    "key": "conversation_id",
    "family": "platform",
@@ -2756,6 +2757,7 @@
   },
   {
    "id": "safety_report",
+   "contract_since": 24,
    "record": null,
    "key": "report_id",
    "family": "platform",

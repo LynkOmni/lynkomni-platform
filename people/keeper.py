@@ -8,7 +8,7 @@ keeper switches off, another added device takes over with the same queue and its
 import copy
 
 from contract.tools.validate_contract import uuid7
-from core import queue_tickets as R
+from core import queue_tickets as R, checks as CK
 from dv.box import LocalRejection
 
 
@@ -136,7 +136,8 @@ class QueueKeeper:
         """Real, for this place and for today, or "Not valid here"."""
         sec, _, code = number.partition("-")
         t = next((x for x in s.tickets.values() if x["first"] == sec and x["code"] == code), None) if R.valid_code(code) else None
-        return {"valid": bool(t) and t["state"] in ("waiting", "called"), "state": t["state"] if t else "not_valid_here"}
+        ok = bool(t) and t["state"] in ("waiting", "called")
+        return {"valid": ok, "state": t["state"] if t else "not_valid_here", "check": CK.result("queue.ticket", "valid" if ok else "not_valid")}   # asked of the one check engine (catalog/checks.v1.json)
 
     # ---- the person on their phone (relayed by the cloud or the building's own network)
     def running_late(s, ticket, from_cloud=False):

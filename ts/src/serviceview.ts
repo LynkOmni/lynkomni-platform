@@ -19,7 +19,7 @@ const SD_ORGS: [string, string][] = [["contoso", "Contoso"], ["fabrikam", "Fabri
 export const SD_PAGES = ["crm_cases", "crm_inbox", "crm_service", "crm_knowledge", "crm_portal", "crm_quality", "crm_visits"] as const;
 const sdEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** Who you can work as (the sample is labelled Sample). */
-const SD_SEATS: readonly { id: string; role: string; name: string }[] = [
+export const SD_SEATS: readonly { id: string; role: string; name: string }[] = [
   { id: "u-owner", role: "owner", name: "of_role_owner" }, { id: "ana", role: "agent", name: "of_sample_staff_1" }, { id: "ben", role: "agent", name: "of_sample_staff_2" },
   { id: "max", role: "lead", name: "wk_sample_staff_3" }, { id: "kim", role: "knowledge_editor", name: "wk_sample_staff_4" }, { id: "lee", role: "qa_reviewer", name: "" },
 ];

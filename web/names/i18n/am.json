@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
+ "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
  "texts": {
   "nm_academy": "ኮርሶች እና ስልጠና",
   "nm_acc": "ሂሳብ አያያዝ",
@@ -20,6 +20,7 @@
   "nm_cctv": "የደህንነት ካሜራዎች",
   "nm_cdisplay": "ከቆጣሪው በላይ ትንሽ ስክሪን",
   "nm_chat": "የንግድ ውይይት",
+  "nm_check": "ማረጋገጫ",
   "nm_checkout": "የክፍያ ማገናኛና QR",
   "nm_compare_title": "የትኛው ያስፈልገኛል?",
   "nm_crest": "የክሬዲት ካርድ",

@@ -380,11 +380,7 @@
    ],
    "step": 11,
    "text": "Bills by hand, e-invoice, file import and photo reading with a person confirming",
-   "status": "accepted",
-   "evidence": {
-    "file": "services/accounting.py",
-    "marker": "def record_bill(s, m, by"
-   }
+   "status": "accepted"
   },
   {
    "id": "AP-003",
@@ -660,7 +656,7 @@
    "doors": [],
    "step": 11,
    "text": "Return preparation, reconciliation, review and filing only through a supported integration",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "TAX-004",
@@ -1783,7 +1779,7 @@
    ],
    "step": 11,
    "text": "Identity resolution with confidence, human review and reversible merges",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "CDP-002",
@@ -1795,7 +1791,7 @@
    ],
    "step": 11,
    "text": "Event collection with consent and audience activation under purpose limits",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "AUT-002",
@@ -1855,7 +1851,7 @@
    ],
    "step": 11,
    "text": "Shared account workspaces, mentions, tasks; email and calendar sync through providers",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "MOB-001",
@@ -1875,7 +1871,7 @@
    "doors": [],
    "step": 11,
    "text": "Customer portal, partner portal and moderated community",
-   "status": "partial",
+   "status": "accepted",
    "evidence": {
     "file": "ts/src/servicelive.ts",
     "marker": "portalCases("
@@ -1926,7 +1922,7 @@
    ],
    "step": 11,
    "text": "Country marketing and retention rules only after legal review; data requests and legal holds",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "MIG-002",
@@ -2276,8 +2272,8 @@
    "proves": [
     "COL-001"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_crm03b.test.ts; project doc claude/lynkomni-crm03b-test.md"
   },
   {
    "id": "CRM-04",
@@ -3100,8 +3096,8 @@
     "CDP-002",
     "PRV-001"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_crm07b.test.ts; project doc claude/lynkomni-crm07b-test.md"
   },
   {
    "id": "CRM-08B",
@@ -3116,8 +3112,8 @@
    "proves": [
     "PRT-002"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_crm08b.test.ts; project doc claude/lynkomni-crm08b-test.md"
   },
   {
    "id": "FLW-01",
@@ -3461,8 +3457,8 @@
    "proves": [
     "TAX-003"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_erp12b.test.ts; project doc claude/lynkomni-erp12b-test.md"
   },
   {
    "id": "ERP-13",

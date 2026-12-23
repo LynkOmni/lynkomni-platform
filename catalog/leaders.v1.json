@@ -992,10 +992,9 @@
     {
      "id": "identity",
      "leader": "Identity resolution and audience activation in a customer data platform",
-     "lynkomni": "Step 11 (task CRM-07B: CDP-001, CDP-002)",
-     "built": false,
-     "where": null,
-     "build_in": "step 11"
+     "lynkomni": "Likely matches across LynkCRM, LynkGrow and forms with their evidence, joined only by a person and undone exactly; audiences used only for the purpose people agreed to",
+     "built": true,
+     "where": "ts/src/cdplive.ts, ts/src/cdpview.ts"
     },
     {
      "id": "live_channels",
@@ -1008,10 +1007,9 @@
     {
      "id": "country_rules",
      "leader": "Country marketing rules",
-     "lynkomni": "Step 11 after legal review (task CRM-07B: PRV-001)",
-     "built": false,
-     "where": null,
-     "build_in": "step 11"
+     "lynkomni": "A country rule counts only once its legal review is recorded by a second person; safe defaults until then",
+     "built": true,
+     "where": "ts/src/cdplive.ts"
     }
    ],
    "tasks_target": 20,
@@ -2598,6 +2596,18 @@
    "compared": "2026-12-22"
   },
   {
+   "id": "lynkcheck",
+   "name": "LynkCheck",
+   "kind": "product",
+   "home_section": "7",
+   "leader": null,
+   "sources": [],
+   "gaps": [],
+   "tasks_target": 20,
+   "johnny_tasks": [],
+   "status": "to_find"
+  },
+  {
    "id": "lynkhr",
    "name": "LynkHR",
    "kind": "product",
@@ -3234,7 +3244,7 @@
   },
   {
    "id": "lynkcheckout",
-   "name": "LynkCheckout",
+   "name": "LynkCart",
    "kind": "engine",
    "home_section": "7",
    "leader": "Stripe Checkout (its maker states more than 125 payment methods, 34 languages and more than 135 currencies)",
@@ -3318,9 +3328,9 @@
     {
      "id": "fix_my_payment",
      "leader": "Declines handled on the page",
-     "lynkomni": "Not yet: the Fix my payment page: why it failed in plain words and what to do next",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "The Fix my payment page: why it failed in plain words (never the provider's code), what to do next, and Try again only where it can help; the link ends by itself and is used once",
+     "built": true,
+     "where": "services/checkout.py fix_link, ts/src/checkoutview.ts ckFixHtml, web/emulators/pay-page"
     },
     {
      "id": "own_look",
@@ -3736,22 +3746,22 @@
      "id": "components",
      "leader": "Components and component groups with five statuses",
      "lynkomni": "Every service of billing.SERVICES in its menu group, with its parts, the five plain states and the worst part setting the service's state; a new service joins by itself",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/status.generated.ts STATUS_SERVICES (every service of billing.SERVICES by name, from tools/status_register.py); ts/src/statuslive.ts stateOf, overall, stWorst; the page's Every service list (ts/src/statusview.ts)"
     },
     {
      "id": "by_country_and_partner",
      "leader": "One page per product, or audience-specific pages by group",
      "lynkomni": "Status per service, per country and per partner slot of the provider ledger, so a person sees what touches them; a partner's name shows only as the ledger allows",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/statuslive.ts StScope (services, countries, partner slot), covers, open, upcoming; the page shows the slot's plain word (stu_p_*), never a partner's name"
     },
     {
      "id": "incident_updates",
      "leader": "Incidents moving through Investigating, Identified, Monitoring and Resolved with updates",
      "lynkomni": "The same four steps, each update dated with what is affected, what still works (offline selling, cash) and what to do meanwhile, in all 51 languages from prepared wordings",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/statuslive.ts confirm, update (catalog/status.v1.json steps, moves); kinds with what still works (works); ts/src/statusview.ts incident card; prepared wordings stu_k_*, stu_step_*, stu_w_* in all 51 languages"
     },
     {
      "id": "templates",
@@ -3764,8 +3774,8 @@
      "id": "maintenance",
      "leader": "Scheduled maintenance with reminders and automatic start and end",
      "lynkomni": "Planned work announced ahead with its window in the reader's own time zone, a reminder before, and start and end written by events, never by the clock alone",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/statuslive.ts plan (48 hours' notice, 8 hours at most, urgent only with its reason), begin and finish by a person, remindDue, plannedState; the page's Planned work in the reader's own time zone (sending the reminder goes with the subscribers gap)"
     },
     {
      "id": "subscribers",
@@ -3778,15 +3788,15 @@
      "id": "history_uptime",
      "leader": "Incident history and the Uptime Showcase of 90 days",
      "lynkomni": "90 days of history per service with each day's state, the share of minutes in whole basis points worked from the incidents themselves, and planned work counted apart",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/statuslive.ts day, history, stPercent (catalog/status.v1.json lost_bp, history); the opened service on the page; ts/test/status_live.test.ts works 9933 basis points by hand"
     },
     {
      "id": "postmortems",
      "leader": "Postmortems published in the incident",
      "lynkomni": "What happened: cause, effect, what was done and what changes, published within the promised days of a major incident and sent to those who followed it",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/statuslive.ts majorMinutes, reviewDue, review (catalog/status.v1.json review: four parts, 5 days) and toldOf for who followed it; What happened on the incident card (sending it goes with the subscribers gap)"
     },
     {
      "id": "from_health_signals",
@@ -3833,7 +3843,7 @@
     "STS-19",
     "STS-20"
    ],
-   "status": "compared"
+   "status": "building"
   },
   {
    "id": "feedback",
@@ -4182,10 +4192,9 @@
     {
      "id": "offline_app",
      "leader": "Reading needs the internet",
-     "lynkomni": "The Saved posts screen in the LynkOmni app, opening saved posts offline",
-     "built": false,
-     "where": "build table 114.3, section 7",
-     "build_in": "7"
+     "lynkomni": "The Saved posts screen in the LynkOmni app: saved posts open offline with their facts as saved; online again a corrected post is fetched afresh and a moved one says where it went; kept only on the device",
+     "built": true,
+     "where": "ts/src/savedposts.ts SavedShelf, spListHtml, spReadHtml; account.lynkomni.com/saved"
     }
    ],
    "tasks_target": 20,

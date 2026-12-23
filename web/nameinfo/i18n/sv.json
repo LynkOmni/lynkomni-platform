@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
+ "source_sha256": "2f7d135a0f8c90d02b61ded00bf026cb4dab74bd0a043486f9bfb77db11523ac",
  "texts": {
   "nma_academy": "Skapa och gå kurser med lektioner och intyg.",
   "nma_acc": "Håll ordning på bokföring, utgifter och rapporter.",
@@ -17,6 +17,7 @@
   "nma_booking": "Boka resor, biljetter och tider på ett ställe.",
   "nma_cctv": "Se, spela in och sök i varje kamera på varje plats på ett ställe.",
   "nma_chat": "Chatta med dina kunder och ditt team i en inkorg.",
+  "nma_check": "Kontrollera personer, företag, dokument, biljetter och produkter på ett ställe.",
   "nma_checkout": "Skicka en betallänk eller visa en QR-kod så att kunder kan betala dig.",
   "nma_crest": "En kreditlina från en licensierad långivare.",
   "nma_crm": "Håll koll på kunder, affärer och uppföljningar.",

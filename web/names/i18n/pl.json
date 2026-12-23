@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
+ "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
  "texts": {
   "nm_academy": "Kursy i szkolenia",
   "nm_acc": "Księgowość",
@@ -20,6 +20,7 @@
   "nm_cctv": "Kamery bezpieczeństwa",
   "nm_cdisplay": "Mały ekran nad stanowiskiem",
   "nm_chat": "Czat firmowy",
+  "nm_check": "Weryfikacja",
   "nm_checkout": "Linki i QR do płatności",
   "nm_compare_title": "Którego potrzebuję?",
   "nm_crest": "Karta kredytowa",

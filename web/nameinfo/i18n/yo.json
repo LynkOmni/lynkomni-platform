@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
+ "source_sha256": "2f7d135a0f8c90d02b61ded00bf026cb4dab74bd0a043486f9bfb77db11523ac",
  "texts": {
   "nma_academy": "Ṣẹ̀dá kí o sì kọ́ ẹ̀kọ́, pẹ̀lú àwọn ìdánilẹ́kọ̀ọ́ àti ìwé ẹ̀rí.",
   "nma_acc": "Jẹ́ kí ìwé owó, ìnáwó àti ìjábọ̀ rẹ wà létòlétò.",
@@ -17,6 +17,7 @@
   "nma_booking": "Ṣe ìforúkọsílẹ̀ ìrìn-àjò, tíkẹ́ẹ̀tì àti ìpàdé ní ibì kan.",
   "nma_cctv": "Wo, gba sílẹ̀ kí o sì wá inú gbogbo kámẹ́rà ní gbogbo ibi ní ibì kan.",
   "nma_chat": "Bá àwọn oníbàárà àti ẹgbẹ́ rẹ sọ̀rọ̀ nínú àpótí kan.",
+  "nma_check": "Jẹ́rìí àwọn ènìyàn, iṣẹ́ òwò, ìwé, tíkẹ́ẹ̀tì àti ọjà ní ibì kan.",
   "nma_checkout": "Fi ìjápọ̀ ìsanwó ránṣẹ́ tàbí fi kóòdù QR hàn kí wọ́n lè sanwó fún ọ.",
   "nma_crest": "Ìwọ̀n kírẹ́dítì láti ọ̀dọ̀ ayánilówó tó ní ìwé àṣẹ.",
   "nma_crm": "Tọpa àwọn oníbàárà rẹ, àdéhùn àti àwọn ohun tó kù láti ṣe.",

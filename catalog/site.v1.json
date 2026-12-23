@@ -41,7 +41,10 @@
   "/hardware",
   "/download/driver",
   "/brand",
-  "/roadmap"
+  "/roadmap",
+  "/developers/api",
+  "/developers/docs",
+  "/developers/sdks"
  ],
  "built_kinds": [
   "product"
@@ -70,7 +73,7 @@
  "payments_page": {
   "path": "/payments",
   "gate": "payments",
-  "rule": "Payments are internal (blueprint section 100): LynkMPay, LynkCheckout and LynkRecover are LynkOmni's own payment engines, never products, so they have no product page, menu entry or price. /payments is the one public page about getting paid: how each service is paid through licensed partners, shown as \"Coming to your country soon.\" with Notify me until a partner is signed."
+  "rule": "Payments are internal (blueprint section 100): LynkMPay, LynkCart and LynkRecover are LynkOmni's own payment engines, never products, so they have no product page, menu entry or price. /payments is the one public page about getting paid: how each service is paid through licensed partners, shown as \"Coming to your country soon.\" with Notify me until a partner is signed."
  },
  "design": {
   "agreed": "2026-11-29 (owner: a $500 billion level website, like the biggest technology companies but unique to LynkOmni)",
@@ -111,7 +114,8 @@
      "lynkrewards",
      "lynkstat",
      "lynkstock",
-     "lynktrace"
+     "lynktrace",
+     "lynkcheck"
     ]
    },
    {
@@ -128,7 +132,8 @@
      "lynkmotion_land",
      "lynkstat",
      "lynkstock",
-     "lynktrace"
+     "lynktrace",
+     "lynkcheck"
     ]
    },
    {
@@ -147,7 +152,8 @@
      "lynkinv",
      "lynkjobs",
      "lynkproject",
-     "lynkvcard"
+     "lynkvcard",
+     "lynkcheck"
     ]
    },
    {
@@ -168,7 +174,8 @@
      "lynkops",
      "lynkproject",
      "lynkstat",
-     "lynksuite"
+     "lynksuite",
+     "lynkcheck"
     ]
    },
    {
@@ -189,7 +196,8 @@
      "lynkschool",
      "lynkstat",
      "lynksurvey",
-     "lynkvote"
+     "lynkvote",
+     "lynkcheck"
     ]
    }
   ]

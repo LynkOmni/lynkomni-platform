@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
+ "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
  "texts": {
   "nm_academy": "Cursussen & training",
   "nm_acc": "Boekhouding",
@@ -20,6 +20,7 @@
   "nm_cctv": "Beveiligingscamera's",
   "nm_cdisplay": "Klein scherm boven de balie",
   "nm_chat": "Zakelijke chat",
+  "nm_check": "Controle",
   "nm_checkout": "Betaallinks en QR",
   "nm_compare_title": "Welke heb ik nodig?",
   "nm_crest": "Creditcard",

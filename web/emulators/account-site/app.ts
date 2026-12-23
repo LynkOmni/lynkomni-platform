@@ -64,6 +64,10 @@ import type { ChatLook, ChatMsg } from "../../../ts/src/chatview.js";
 import { pcControlsHtml, pcDesk, pcFirstContact, pcHeadHtml, pcInboxHtml, pcLookAlike, pcMay } from "../../../ts/src/personchats.js";
 import type { PcLook } from "../../../ts/src/personchats.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
+import { SavedShelf, spListHtml, spReadHtml } from "../../../ts/src/savedposts.js";
+import type { SpAnswer, SpLook } from "../../../ts/src/savedposts.js";
+import { SP_SAMPLE } from "../../../ts/src/savedsample.generated.js";
+import type { BlSaved } from "../../../ts/src/bloglive.js";
 const HEADER_ROOM = { computer: 160, tablet: 160, phone: 160 } as const;   // px the shell header gives its brand place at each size; web-header shows the logo from 96 px (brand/surfaces.v1.json), so every size has room for it
 
 interface CountryPack { code: string; name: string; currency: string; tz: string; locale: string; sample: boolean; card_networks: string[]; wallets: string[]; providers: string[]; ready: Record<string, { ok: boolean; message: string }>; services: { service: string; id?: string; name: string; icon: string; plain: string; href?: string; state: "available" | "coming_soon" }[] }
@@ -375,12 +379,22 @@ function doLock(by: "in_person" | "not_me" | "assist"): void {
 const signedIn = (): boolean => !["signin", "signup", "recover"].includes(S.screen);
 /** The personal account frame (INTERFACE UPDATE 73.9): the five places, the pages of the open one, the one Scan and the pay focus
  *  frame are drawn only by ts/src/personframe.ts on catalog/person-app.v1.json. */
+// Saved posts (section 7): LynkBlog posts kept on this device (ts/src/savedposts.ts); the sample's packs and the cloud's later
+// answers are made by the real LynkBlog engine (tools/saved_sample.mjs), each text as its word name in web/blog.
+const SHELF = new SavedShelf();
+const SPV = { open: null as string | null, told: null as null | { level: "success" | "error"; word: string } };
+const SP_OFFERED = SP_SAMPLE.offered as unknown as readonly BlSaved[];
+const spAnswer = (p: BlSaved): SpAnswer => ((SP_SAMPLE.later as unknown as Record<string, SpAnswer>)[p.key] ?? { state: "current" });
+const spView = () => ({ shelf: SHELF, online: S.link !== "offline", open: SPV.open, offered: SP_OFFERED, told: SPV.told });
+const spLook = (): SpLook => ({ t, esc, icon, tx: (s) => (/^lb_s[12]?_[a-z0-9_]+$/.test(s) ? t(s) : s), btn: { primary: "primary", secondary: "secondary" },
+  date: (ms) => dateOf(ms / 1000), num: (n) => { try { return new Intl.NumberFormat(locale()).format(n); } catch { return String(n); } }, tier: (id) => (id ? t(`plan_${id}`) : ""),
+  usd: (c) => { try { return new Intl.NumberFormat(locale(), { style: "currency", currency: "USD" }).format(c / 100); } catch { return `USD ${(c / 100).toFixed(2)}`; } } });
 const personLook = (): PersonLook => ({ t, icon, lang: isTest() ? "en" : S.lang });
 const turned = (): boolean => S.testSize === "phone_side" && S.size === "phone";      // TURN UPDATE 76.8: the phone turned sideways (844 by 390)
 const pageLayout = () => layoutFor(DEVICES, { interface: S.choice?.interface ?? "universal", ...(turned() ? { width: 844, height: 390 } : { width: { computer: 1280, tablet: 800, phone: 390 }[S.size] ?? 1280, height: { computer: 800, tablet: 1280, phone: 844 }[S.size] ?? 800 }) });
 const placeMenu = (look: "row" | "column" | "list"): string => placeMenuHtml(personLook(), { page: S.screen, look, of: (p) => ({ label: t(`page_${p}`), icon: PAGE_ICON[p as Page] ?? "ui-grid" }) });
 const PAGE_ICON: Record<Page, string> = { overview: "ui-home", profile: "ui-user", security: "ui-lock", businesses: "ui-grid", orders: "ui-cart", transactions: "ui-receipt", wallet: "ui-pay-wallet", billing: "ui-pay-card", memberships: "ui-check", privacy: "ui-doc", permissions: "ui-lock", notifications: "ui-bell", support: "ui-info", payslips: "ui-doc", payments: "ui-pay-instant", start: "ui-bolt", storefront: "ui-cart", trips: "ui-globe", collect: "ui-qr", messages: "product-chat", assist: "product-assist",
-  attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey", invoices: "product-inv", buyers: "product-stock", scan: "ui-qr", me: "ui-user" };
+  attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey", invoices: "product-inv", buyers: "product-stock", scan: "ui-qr", me: "ui-user", saved: "ui-doc" };
 const screenPath = (): string => (S.screen === "signin" ? "/sign-in" : S.screen === "signup" ? "/sign-up" : S.screen === "recover" ? "/recover" : S.screen === "pay" ? "/pay" : pagePath(S.screen));
 const sync = (): SyncInfo => ({ link: S.link, pending: S.pending, lastSync: S.lastSync, dataSaver: false, forcedOffline: false });
 const statePic = (kind: StateKind): Pic | null => {
@@ -539,6 +553,7 @@ function page(): string {
     case "signin": return authSignIn();
     case "signup": return authSignUp();
     case "recover": return authRecover();
+    case "saved": return `${pageTitle("saved")}<div class="sp">${SPV.open ? spReadHtml(spView(), spLook()) : spListHtml(spView(), spLook())}</div>`;
     case "scan": return `${pageTitle("scan")}${oneScanHtml(personLook(), { ...S.scan, online: S.link !== "offline", samples: SCAN_SAMPLES })}`;
     case "me": return `${pageTitle("me")}<div class="card"><h2>${esc(t("person_name"))}</h2><p class="muted"><span dir="ltr">@${esc(S.signUp.username || "grace.k")}</span></p><div class="lynkid-box"><span>${esc(maskId(LYNKID))}</span></div></div>${S.size === "computer" ? "" : `<div class="card pn-mecard">${placeMenu("list")}</div>`}`;
     case "pay": {
@@ -677,7 +692,7 @@ function page(): string {
     }
     case "payslips": return `${pageTitle("payslips")}<div class="card">${rows([kv(esc(t("payslip_line", { period: "2026-10", employer: t("client_pharmacy") })), "LODOC-9001-0044-2814", `<button class="secondary" data-act="open:payslip">${esc(t("switch_to"))}</button>`)])}<p class="muted">${esc(t("payslips_empty"))}</p></div>`;
     case "payments": {
-      if (!ready("paylinks")) return `${pageTitle("payments")}<div class="card">${comingSoon("LynkCheckout", t, statePic("coming_soon"), S.notified.has("paylinks"))}</div>`;
+      if (!ready("paylinks")) return `${pageTitle("payments")}<div class="card">${comingSoon("LynkCart", t, statePic("coming_soon"), S.notified.has("paylinks"))}</div>`;
       return `${pageTitle("payments")}<div class="card"><p class="muted">${esc(t("standing_intro"))}</p>${S.standing.length ? rows(S.standing.map((s, i) => kv(esc(t("standing_line", { merchant: s.merchant, cap: money(s.cap) })), s.active ? ok(t("standing_told")) : off(t("ev_consent_withdrawn")), s.active ? `<button class="secondary" data-act="standing:revoke:${i}">${esc(t("revoke"))}</button>` : ""))) : `<p class="muted">${esc(t("standing_empty"))}</p>`}</div>`;
     }
     case "start": {
@@ -840,6 +855,14 @@ function act(a: string): void {
     }
     case "nav": { if (v === "more") { S.overlay = S.overlay === "pages" ? null : "pages"; draw(); return; } S.screen = pick(SCREENS, v, S.screen); S.overlay = null; draw(); return; }
     case "ptab": { const to = PLACE_START[v]; if (to) S.screen = pick(SCREENS, to, S.screen); S.overlay = null; draw(); return; }
+    case "sp": {   // Saved posts: save (online only), read, remove; online again, the cloud's answer settles each copy
+      const [what = "", key = ""] = v.split(":"); SPV.told = null;
+      if (what === "save" && S.link !== "offline") { const r = SHELF.save(SP_OFFERED.find((x) => x.key === key) ?? null); SPV.told = r.ok ? { level: "success", word: "lb_sv_ok_saved" } : { level: "error", word: r.why }; }
+      if (what === "open" && SHELF.has(key)) { if (S.link !== "offline") SHELF.settle(spAnswer); SPV.open = key; }
+      if (what === "remove" && SHELF.remove(key)) { SPV.open = null; SPV.told = { level: "success", word: "lb_sv_ok_removed" }; }
+      if (what === "back") SPV.open = null;
+      draw(); return;
+    }
     case "scan": {
       const [what = "", x = ""] = v.split(":");
       if (what === "camera") { void camOn(); return; }

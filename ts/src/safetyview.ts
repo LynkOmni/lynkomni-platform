@@ -49,7 +49,7 @@ function sfMine(H: LiveSafety, L: SfLook, st: SfState): string {
 function sfCheck(H: LiveSafety, L: SfLook, st: SfState): string {
   const s = st.checked ? H.status(st.checked) : null;
   const out = !st.checked ? "" : !s ? noticeHtml(L.t, { level: "error", text: L.t("sfr_check_none"), fix: { label: L.t("sfr_check_no"), focus: "sfCheck" } })
-    : noticeHtml(L.t, { level: "info", text: [L.t(`sfr_s_${s.step}`), s.acted === null ? (s.step === "received" ? L.t("sfr_first", { when: L.when(s.due) }) : "") : L.t(s.acted ? "sfr_out_acted" : "sfr_out_none")].filter(Boolean).join(". ").replace("..", ".") });
+    : noticeHtml(L.t, { level: "info", text: [L.t(`sfr_s_${s.step}`), s.acted === null ? (s.step === "received" ? L.t("sfr_first", { when: L.when(s.due) }) : "") : L.t(s.acted ? "sfr_out_acted" : "sfr_out_none")].filter(Boolean).join(". ") });
   return `<section class="sfr-card"><h2>${L.esc(L.t("sfr_check"))}</h2><label class="sfr-field" for="sfCheck"><span>${L.esc(L.t("sfr_check_no"))}</span><input id="sfCheck" data-in="sfr:check" value="${L.esc(st.check)}" placeholder="${L.esc(L.t("sfr_check_hint"))}" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>${out}<div class="sfr-btns">${sfBtn(L, "sfr:check", "sfr_check_go")}</div></section>`;
 }
 /** A decision about the person: what, the rule, the facts, who found it, and another look by someone else. */

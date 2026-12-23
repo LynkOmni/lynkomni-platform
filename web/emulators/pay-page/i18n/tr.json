@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "tr",
+ "native": "Türkçe",
+ "source_sha256": "4b50047c1409a9d78f36e52eb1b6226eb9400b28cb7552b455fe4b7d1a49558a",
+ "texts": {
+  "pp_book": "Yemek tarifi kitabı",
+  "pp_fund": "Okul çatısı fonu",
+  "pp_gift": "Bir iş arkadaşına veda hediyesi",
+  "title": "Ödeme sayfası"
+ }
+}
