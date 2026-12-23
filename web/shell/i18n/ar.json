@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "ba2d7d992926bebda38daf7faffc008c87ff0aa67f297c3f035166b11d08cc45",
+ "source_sha256": "abf1b2a52c1bd445b82b9a8fe0065b1b5753e392b2b3206b1efa143abb2da8b3",
  "texts": {
   "account_menu": "الحساب",
   "action_add": "أضف الأول",
@@ -1467,6 +1467,7 @@
   "ppl_qu_j_hidden": "{n} تذاكر في مجموعات أصغر ولا تُعرض وحدها.",
   "ppl_qa_star_hint": "اضغط * لتقول سؤالًا تجريبيًا.",
   "emk_em_motion_driver_phone": "تطبيق السائق",
-  "emk_em_motion_dispatch_desk": "مكتب التوزيع"
+  "emk_em_motion_dispatch_desk": "مكتب التوزيع",
+  "emk_em_motion_shore_office": "المكتب البري"
  }
 }

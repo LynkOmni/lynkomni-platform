@@ -824,7 +824,8 @@
     "survey-page",
     "vcard-card",
     "motion-driver-phone",
-    "motion-dispatch-desk"
+    "motion-dispatch-desk",
+    "motion-shore-office"
    ],
    "one_place": {
     "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",

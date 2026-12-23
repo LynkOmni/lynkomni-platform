@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "ba2d7d992926bebda38daf7faffc008c87ff0aa67f297c3f035166b11d08cc45",
+ "source_sha256": "abf1b2a52c1bd445b82b9a8fe0065b1b5753e392b2b3206b1efa143abb2da8b3",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Ñawpaq kaqta yapay",
@@ -1467,6 +1467,7 @@
   "ppl_qu_j_hidden": "{n} tiketkunaqa huch'uy huñukunapim kachkan, manataq sapallanku rikuchisqachu.",
   "ppl_qa_star_hint": "* ñit'iy huk qhawarina tapukuyta ninaykipaq.",
   "emk_em_motion_driver_phone": "Chofirpa app",
-  "emk_em_motion_dispatch_desk": "Kachana misa"
+  "emk_em_motion_dispatch_desk": "Kachana misa",
+  "emk_em_motion_shore_office": "Allpapi oficina"
  }
 }

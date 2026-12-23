@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "ba2d7d992926bebda38daf7faffc008c87ff0aa67f297c3f035166b11d08cc45",
+ "source_sha256": "abf1b2a52c1bd445b82b9a8fe0065b1b5753e392b2b3206b1efa143abb2da8b3",
  "texts": {
   "account_menu": "حساب",
   "action_add": "اولین را اضافه کنید",
@@ -1467,6 +1467,7 @@
   "ppl_qu_j_hidden": "{n} نوبت در گروه‌های کوچک‌تر است و جداگانه نشان داده نمی‌شود.",
   "ppl_qa_star_hint": "برای گفتن یک پرسش نمونه * را فشار دهید.",
   "emk_em_motion_driver_phone": "برنامه راننده",
-  "emk_em_motion_dispatch_desk": "میز توزیع"
+  "emk_em_motion_dispatch_desk": "میز توزیع",
+  "emk_em_motion_shore_office": "دفتر ساحلی"
  }
 }
