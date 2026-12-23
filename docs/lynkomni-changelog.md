@@ -8,6 +8,7 @@ After the merge train: the screens fixed inside it, three finished enterprise ta
 - **Lane M5's two fixes** (branch lynkomni-m5-train1-fixes): supplier tables with more than three columns turn into cards on a narrow screen, and the page "Group accounts in several currencies" is named "Group statements" in every language.
 - **Enterprise step 10 is closed** (ERP-02C, ERP-06 and ERP-10 passed). Three step 11 tasks already built and green are now marked passed with their reports: ERP-11C bank feeds (BNK-002), INV-01B e-invoices in the sandbox (TAX-004) and ERP-02B bills by e-invoice or photo (AP-002).
 - **Company facts on the website** (owner, 23 December 2026): the About page and the press text say CruxOmni Group was founded in 2026 by Marvin Nforlem, in every language (the name is never translated). Checked: no public page shows the private address or a full legal name. The Serbian press text had the website address written in Cyrillic; it is lynkomni.com again.
+- **French translation testing, continued:** the twelve packs whose words changed in the train or were new (account, Partner Hub, card, ways in, waiting, shell, tracking, blog, personal app, driver phone, status page, website) were read again and recorded; 27 texts corrected (plan is always formule, Internet with a capital, clearer service and review wording). Two French packs remain: work and office.
 
 ## v0.259.0 (2026-12-23)
 LynkFAQ register and engine (step 1 of 2) (pull request #409; merged in the train of 23 December).
