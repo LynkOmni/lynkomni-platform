@@ -6,6 +6,8 @@ sys.path.insert(0, ROOT)
 from core import market as M
 from services import billing
 
+FIND_SORTS = M.MARKET["find"]["sorts"]
+
 
 def item(i, price=1000, category="pantry", **k):
     return {"id": i, "shop": "Shop", "name": "Rice", "text": "", "category": category, "price": price, "currency": "KES", "live": True, "in_stock": True, "listed": 1, **k}
@@ -25,6 +27,14 @@ class Market(unittest.TestCase):
         self.assertEqual({w for ways in R["kinds"].values() for w in ways}, set(R["ways"]))
         self.assertFalse(R["ways"]["online"]["cash"])                       # cash is only for what is taken or done in person
         self.assertIn(R["delivery"]["share_fee"], billing.SERVICE_FEES)     # LynkOmni's share lives in billing alone
+
+    def test_every_word_the_screens_build_exists_and_none_is_left_over(self):
+        import re
+        with open(os.path.join(ROOT, "web", "market", "strings.en.json"), encoding="utf-8") as f: words = set(json.load(f))
+        src = "".join(open(os.path.join(ROOT, *p), encoding="utf-8").read() for p in (("ts", "src", "marketview.ts"), ("web", "emulators", "shop-page", "app.ts")))
+        used = set(re.findall(r'"(mk_[a-z_]+)"', src)) | {f"mk_c_{c}" for c in M.open_categories()} | {f"mk_g_{g}" for g in M.MARKET["groups"]} | {f"mk_w_{w}" for w in M.MARKET["ways"]} \
+            | {f"mk_s_{x}" for x in FIND_SORTS} | {f"mk_per_{u}" for u in M.MARKET["compare"]["units"]}
+        self.assertEqual((sorted(used - words), sorted(words - used)), ([], []))
 
     def test_a_category_with_its_own_rules_stays_closed(self):
         self.assertEqual(M.find([item("a", category="alcohol"), item("b", category="pharmacy")])["ids"], [])

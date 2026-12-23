@@ -32,7 +32,7 @@ def uses_shell(emulator):
 
 # Word folders a page carries when it uses the module anywhere, even through another shared part (the footer and the
 # shell use ts/src/names.ts): every Lynk name a page shows must carry its plain word (catalog/names.v1.json).
-DEEP_WORDS = (("errorbox", os.path.join("web", "fields")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")), ("outlink", os.path.join("web", "outlink")), ("permissions", os.path.join("web", "permissions")), ("portalbuyer", os.path.join("web", "portal")), ("supplierpage", os.path.join("web", "portal")), ("suggestview", os.path.join("web", "suggest")), ("blogview", os.path.join("web", "blog")), ("ideasview", os.path.join("web", "ideas")), ("menuorder", os.path.join("web", "menuorder")), ("personframe", os.path.join("web", "person")), ("personframe", os.path.join("web", "navigation")))
+DEEP_WORDS = (("errorbox", os.path.join("web", "fields")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")), ("outlink", os.path.join("web", "outlink")), ("permissions", os.path.join("web", "permissions")), ("portalbuyer", os.path.join("web", "portal")), ("supplierpage", os.path.join("web", "portal")), ("suggestview", os.path.join("web", "suggest")), ("blogview", os.path.join("web", "blog")), ("ideasview", os.path.join("web", "ideas")), ("menuorder", os.path.join("web", "menuorder")), ("personframe", os.path.join("web", "person")), ("personframe", os.path.join("web", "navigation")), ("marketview", os.path.join("web", "market")))
 
 
 def imported_modules(emulator):
@@ -534,6 +534,7 @@ def main(emulator):
         # LynkBlog's picture (visuals spot-blog) in both themes, on the pages that draw the blog
         **({"blogArt": {th: svg(visuals.get("spot-blog", th).path) for th in ("light", "dark")}} if imports_part(emulator, "blogview.ts") else {}),
         **(partner_hub() if emulator == "partner-hub" else {}),
+        **({"deliveryShareBps": billing.SERVICE_FEES["delivery_share_bps"]} if emulator == "shop-page" else {}),
         **({"automations": automations(3), "taxBp": tax_rates(), "autoSystem": auto_system()} if emulator == "owner-web" else {}),
         **({"planLimits": plan_limits(), "consentLinks": consent_links()} if emulator in ("owner-web", "merchant-phone") else {}),
         **({"assistLimits": assist_limits(), "taxBp": tax_rates()} if emulator == "merchant-phone" else {}),

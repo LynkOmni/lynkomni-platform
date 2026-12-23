@@ -483,6 +483,7 @@
   "queue-page": "page",
   "survey-page": "page",
   "status-page": "page",
+  "shop-page": "page",
   "browser-frame": "page",
   "website": "page",
   "motion-driver-phone": "device"

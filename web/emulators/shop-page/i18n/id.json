@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "id",
+ "native": "Bahasa Indonesia",
+ "source_sha256": "21338304ca4fdaf03e50d09c8f3adc44386ec13a4640a8d256e256c27dcb4c37",
+ "texts": {
+  "sh_book": "Buku resep",
+  "sh_headphones": "Penyuara telinga",
+  "sh_lesson": "Pelajaran gitar",
+  "sh_music_shop": "Rumah Suara",
+  "title": "Halaman toko"
+ }
+}

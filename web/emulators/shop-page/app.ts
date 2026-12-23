@@ -1,0 +1,183 @@
+/** The shop page (MARKETPLACE UPDATE, blueprint 104; section 7): LynkMarket and a shop as a buyer sees them, with no account needed
+ *  to look (shop.lynkomni.com). The pages are ts/src/marketview.ts on the rules of ts/src/market.ts; the payment is the one shared pay
+ *  focus frame (ts/src/personframe.ts payHtml) and counts only on the provider's answer, which the cloud writes; the sandbox
+ *  provider here answers after a moment. An order gets its tracking code only from LynkOmni. */
+import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
+import type { UserState } from "../../../ts/src/pos.js";
+import { layoutFor } from "../../../ts/src/interfaces.js";
+import { applyLayout, turnedShape } from "../../../ts/src/turn.js";
+import { DEVICES } from "../../../ts/src/interfaces.generated.js";
+import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, pageWaiting, panelChange, panelHtml, publicId, stateButtons, appShortFooter } from "../../../ts/src/emulator.js";
+import type { Build, PanelState } from "../../../ts/src/emulator.js";
+import { brandMark, markFor } from "../../../ts/src/brand.js";
+import { avatarHtml, setBrandPlaceholders } from "../../../ts/src/brandview.js";
+import { mkAct, mkAddress, mkHtml, mkInput, mkReceive, mkStart } from "../../../ts/src/marketview.js";
+import type { MkLook, MkPlace, MkShopInfo, MkState, MkWorld } from "../../../ts/src/marketview.js";
+import type { MkListing } from "../../../ts/src/market.js";
+import { ScreenTrail, wireBrowserBar, wireSystemBack } from "../../../ts/src/history.js";
+import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
+import { focusHeadHtml, payHtml } from "../../../ts/src/personframe.js";
+import { payMove } from "../../../ts/src/personscan.js";
+import type { PayStep } from "../../../ts/src/personscan.js";
+import { paymentOptions } from "../../../ts/src/payments.js";
+import { hintFor } from "../../../ts/src/hints.js";
+import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
+import { PageWait } from "../../../ts/src/placeholder.js";
+import { watchNames } from "../../../ts/src/names.js";
+import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
+
+declare const DATA: Build & { deliveryShareBps: number };
+const SAMPLES = ["home", "search", "nothing_found", "category", "item", "out_of_stock", "shop", "compare", "compare_full", "basket", "basket_empty", "basket_split", "receive", "receive_delivery", "too_far", "pay_review", "pay_waiting", "pay_done", "pay_failed", "ordered"] as const;
+type Sample = (typeof SAMPLES)[number];
+const S: PanelState & { ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", ticks: 0 };
+const M: MkState = mkStart();
+const P = { step: null as PayStep | null, way: "", id: "", at: 0, order: "", sent: false, notified: false, far: false };
+const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
+const C = new Country(DATA, () => S.country, () => S.lang);
+const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
+const icon = (id: string, cls = "ic"): string => `<span class="${cls}" aria-hidden="true">${DATA.icons[id] ?? ""}</span>`;
+const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
+const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); });
+const WAIT = new PageWait();
+const cur = (): string => C.pack().currency;
+const decimals = (): number => { try { return new Intl.NumberFormat("en", { style: "currency", currency: cur() }).resolvedOptions().maximumFractionDigits ?? 2; } catch { return 2; } };
+/** Sample amounts are written in the currency's own smallest unit. */
+const unit = (major: number): number => Math.round(major * 10 ** decimals());
+
+const IDS = ["chicken", "juice", "rice", "rice5", "oil", "soap", "headphones", "lesson", "book"].map((k) => [k, publicId("LST")] as const);
+const ID = Object.fromEntries(IDS) as Record<string, string>;
+function world(): MkWorld {
+  const now = Math.floor(Date.now() / 1000), at = (n: number): number => now - n * 86_400;
+  const L = (k: string, shop: string, name: string, category: string, price: number, n: number, more: Partial<MkListing> = {}): MkListing => ({ id: ID[k]!, shop, name: t("pn_sample", { what: t(name) }), category, price: unit(price), currency: cur(), live: true, in_stock: true, listed: at(n), ...more });
+  const shop = (id: string, word: string, handle: string, metres: number, more: Partial<MkShopInfo>): MkShopInfo => ({ id, name: t(word), handle, metres: P.far ? 90_000 : metres, avatarHtml: avatarHtml({ name: t(word), shape: "square", size: "m" }), ...more });
+  return { currency: cur(), online: S.online, shareBps: DATA.deliveryShareBps,
+    listings: [
+      L("chicken", "kitchen", "p_chicken", "restaurants", 8, 1, { stars_sum: 92, reviews: 20, metres: 900 }), L("juice", "kitchen", "p_juice", "drinks", 2, 5, { stars_sum: 13, reviews: 3, metres: 900 }),
+      L("rice", "corner", "p_rice", "pantry", 3, 9, { unit: { qty_milli: 1000, per: "kg" }, stars_sum: 45, reviews: 10, metres: 2400 }), L("rice5", "kitchen", "p_rice_plate", "restaurants", 5, 3, { metres: 900 }),
+      L("oil", "corner", "p_oil", "pantry", 5, 7, { unit: { qty_milli: 1000, per: "l" }, stars_sum: 33, reviews: 8, metres: 2400 }), L("soap", "corner", "p_soap", "household_supplies", 1, 12, { unit: { qty_milli: 1000, per: "piece" }, metres: 2400, in_stock: false }),
+      L("headphones", "music", "sh_headphones", "electronics", 25, 2, { condition: "new", stars_sum: 42, reviews: 9, metres: 5200, ways: ["pickup", "delivery"] }), L("lesson", "music", "sh_lesson", "lessons", 15, 4, { stars_sum: 49, reviews: 10, metres: 5200, ways: ["at_business", "online"] }),
+      L("book", "kitchen", "sh_book", "ebooks_and_guides", 6, 6),
+    ],
+    shops: [
+      shop("kitchen", "sample_shop", "mamas.kitchen", 900, { own: { rule: "fixed", fee: unit(1.5), free_from: unit(20), by: "own_rider", minutes: 35 }, show_offers: true }),
+      shop("corner", "hint_shop", "corner.shop", 2400, { own: { rule: "distance", base: unit(1), per_km: unit(0.5), most_metres: 10_000, by: "own_rider", minutes: 60 }, show_offers: true, pays_up_to: unit(1) }),
+      shop("music", "sh_music_shop", "sound.house", 5200, { show_offers: true }),
+    ],
+    offers: P.far ? [] : [{ id: "partner-1", verified: true, fee: unit(2.5), minutes: 25, stars: 47 }, { id: "partner-2", verified: true, fee: unit(2), minutes: 70, stars: null }] };
+}
+const look = (): MkLook => ({ t, esc, icon: (id) => icon(id), lang: W.htmlLang(), money: (n) => C.money(n), num: (n, d = 0) => new Intl.NumberFormat(W.htmlLang(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(n), btn: { primary: "primary", secondary: "secondary" }, searchHint: t("p_rice"), amountHint: hintFor("amount", t, W.htmlLang()) });
+/** Digits in any of the page's scripts, one decimal mark, whole minor units; null for anything else. */
+function parse(text: string): number | null {
+  const plain = text.trim().replace(/\p{Nd}/gu, (d) => { let z = d.codePointAt(0)!; while (/\p{Nd}/u.test(String.fromCodePoint(z - 1)) && d.codePointAt(0)! - z < 9) z--; return String(d.codePointAt(0)! - z); }).replace(/[٫,]/g, ".");
+  const m = /^(\d{1,12})(?:\.(\d+))?$/.exec(plain); if (!m || (m[2]?.length ?? 0) > decimals()) return null;
+  return Number(m[1]! + (m[2] ?? "").padEnd(decimals(), "0"));
+}
+const ready = (): boolean => !S.realUser || (C.pack().ready["paylinks"]?.ok ?? false);
+const ways = () => paymentOptions(C.pack(), C.pack().sample).map((m) => ({ id: m.id, label: m.label, icon: m.icon }));
+const shopId = (): string => (M.place.at === "receive" ? M.place.shop : "kitchen");
+const address = (): string => { const w = world(), a = mkAddress(M.place, w); return P.sent ? `/track/${P.order}` : P.step ? a.replace("step=receive", "step=pay") : a; };
+
+function ordered(): void { P.order = publicId("ORD"); P.sent = true; P.step = null; delete M.baskets[shopId()]; }
+/** Asks the provider (the sandbox here): the order waits, and only the provider's answer makes it paid or failed. */
+function send(): void {
+  const r = mkReceive(M, world(), shopId()); if (P.step !== "review" || !S.online || !r.totals) return;
+  P.step = payMove("review", "waiting"); P.id = newId(); const id = P.id;
+  LOG.emit("CheckoutPaymentAsked", { payment_id: id, amount: r.totals.total, currency: cur() }, "server");
+  window.setTimeout(() => {
+    if (P.id !== id || P.step !== "waiting") return;
+    P.step = payMove("waiting", S.fail ? "failed" : "done"); P.at = Date.now();
+    LOG.emit("PaymentStatusChanged", { payment_id: id, from_status: "pending_confirmation", to_status: S.fail ? "failed" : "confirmed", source: "provider_callback" }, "server");
+    draw();
+  }, 1200);
+}
+function body(): string {
+  const w = world();
+  if (P.sent) return `<div class="mk">${noticeHtml(t, { level: "info", text: t("mk_sent"), how: P.order })}<p>${esc(t("mk_track_note"))}</p><div class="mk-acts"><button type="button" class="secondary" data-act="mk:home">${esc(t("mk_browse"))}</button></div></div>`;
+  if (P.step) {
+    const r = mkReceive(M, w, shopId()), pl = { t, icon, lang: W.htmlLang() }, list = ways();
+    if (!ready()) return P.notified ? noticeHtml(t, { level: "success", text: t("done") }) : noticeHtml(t, { level: "info", text: t("coming_soon"), fix: { label: t("notify_me"), act: "notify:pay" } });
+    return (P.step === "review" ? focusHeadHtml(pl, { chip: "", act: "pay:close", cancel: true }) : "") + payHtml(pl, { step: P.step, name: r.shop?.name ?? "", handle: r.shop?.handle ?? "", what: r.lines.map((x) => `${x.x.name} × ${look().num(x.qty)}`).join(", "), amount: C.money(r.totals?.total ?? 0), ways: list, way: P.way || list[0]?.id || "", online: S.online, ...(P.at ? { when: C.clock(P.at) } : {}) })
+      + (P.step === "done" ? `<div class="mk-acts"><button type="button" class="primary" data-act="mk:track">${esc(t("mk_track"))}</button></div>` : "");
+  }
+  return mkHtml(M, w, look());
+}
+const nav = (["back", "forward"] as const).map((k) => `<button type="button" class="navb ${k === "back" ? "bk" : "fwd"}" id="${k === "back" ? "hBack" : "hFwd"}" data-hist="${k}"`);
+function page(): string {
+  return `<div class="urlbar">${nav[0]} aria-label="${esc(t("key_back"))}">${icon("ui-arrow-left")}</button>${nav[1]} aria-label="${esc(t("key_forward"))}">${icon("ui-arrow-left")}</button>${icon("ui-lock")}<span class="u">${esc(`shop.lynkomni.com${address()}`)}</span></div><div class="pbody"><div>${brandMark(DATA.brand.places, "web-header", S.dark, "plogo", 96)}</div>
+    <div class="pwait" data-wait-area data-shape="cards">${body()}</div>${appShortFooter(C)}</div>`;
+}
+setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: markFor(DATA.brand.places, "placeholder-picture", false).svg, cover: markFor(DATA.brand.places, "placeholder-cover", false).svg, edit: DATA.icons["ui-edit"] ?? "" });
+type Copy = { M: MkState; P: typeof P };
+let TRAIL: ScreenTrail<Copy> | null = null, BAR: (() => void) | null = null, shown = "";
+function draw(): void {
+  const el = $("#screen"), was = el.querySelector(".pbody")?.scrollTop ?? 0; el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
+  el.innerHTML = page();
+  const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8
+  applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
+  const a = address(), out = document.getElementById("address"); if (out) out.textContent = `shop.lynkomni.com${a}`;
+  if (a === shown) { const b = el.querySelector(".pbody"); if (b) b.scrollTop = was; }   // the same place keeps its scroll
+  shown = a; wireNotices(el);
+  pageWaiting(WAIT, S, el, t, draw);                                  // PLACEHOLDER UPDATE 83: the page waits well on a first open
+  TRAIL?.seen(); BAR?.();
+}
+function act(a: string): void {
+  const [k = "", ...rest] = a.split(":"), v = rest.join(":");
+  if (k === "notify") P.notified = true;
+  if (k === "mk") {
+    if (v === "track") ordered();
+    else { if (P.sent) { P.sent = false; P.step = null; } const asked = mkAct(M, world(), v); if (asked === "pay") { P.step = "review"; P.at = 0; } if (asked === "cash") { ordered(); LOG.emit("OrderPlaced", { order_id: P.order, pay: "cash_on_receipt" }, "server"); } }
+  }
+  if (k === "pay") { if (v === "send") send(); if (v === "again") P.step = payMove("failed", "review"); if (v === "close") { if (P.step === "done") ordered(); else P.step = null; } }
+  draw();
+}
+function load(k: Sample): void {
+  Object.assign(M, mkStart()); Object.assign(P, { step: null, way: "", id: "", at: 0, order: "", sent: false, notified: false, far: k === "too_far" });
+  const go = (p: MkPlace): void => { M.place = p; }, put = (...ids: string[]): void => ids.forEach((i) => mkAct(M, world(), `add:${ID[i]}`));
+  if (k === "search") M.query = t("p_rice").split(" ")[0] ?? "";
+  if (k === "nothing_found") M.query = "zzzz";
+  if (k === "category") go({ at: "category", id: "pantry" });
+  if (k === "item" || k === "out_of_stock") go({ at: "item", id: ID[k === "item" ? "rice" : "soap"]! });
+  if (k === "shop") go({ at: "shop", id: "kitchen" });
+  if (k === "compare") { M.compare = [ID["rice"]!, ID["oil"]!, ID["headphones"]!]; go({ at: "compare" }); }
+  if (k === "compare_full") { M.compare = [ID["rice"]!, ID["oil"]!, ID["headphones"]!, ID["chicken"]!]; mkAct(M, world(), `compare:${ID["book"]}`); }
+  if (k === "basket") { put("chicken", "chicken", "rice"); go({ at: "basket" }); }
+  if (k === "basket_empty") go({ at: "basket" });
+  if (k === "basket_split") { put("headphones", "lesson"); go({ at: "basket" }); }
+  if (k.startsWith("receive") || k === "too_far" || k.startsWith("pay_")) { put("rice", "oil"); go({ at: "receive", shop: "corner" }); if (k !== "receive") M.way = "delivery"; }
+  if (k.startsWith("pay_")) { P.step = k.slice(4) as PayStep; if (k === "pay_done") P.at = Date.now(); }
+  if (k === "ordered") ordered();
+  if (k !== "compare_full") M.told = null;
+}
+function panel(): void {
+  $("#panel").innerHTML = panelHtml(["online", "firstopen", "fail", "real", "country", "dark", "lang", "turn"], S, W, C) + anyDeviceHtml(t);
+  $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
+  stateButtons($("#stateButtons"), SAMPLES, (k) => { load(k as Sample); draw(); });
+}
+function main(): void {
+  S.country = DATA.packOrder[0] ?? "";
+  load("home"); panel(); draw();
+  TRAIL = new ScreenTrail<Copy>(HISTORY_RULES, {
+    address, snapshot: () => structuredClone({ M, P }), restore: (c) => { const { baskets, compare } = M; Object.assign(M, c.M, { baskets, compare, told: null }); Object.assign(P, c.P); draw(); },   // Back changes the place, never what is in a basket: a sent order is never offered twice
+    view: () => ({ scroll: document.querySelector("#screen .pbody")?.scrollTop ?? 0 }), putView: (v) => { const b = document.querySelector("#screen .pbody"); if (b) b.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; },
+    flowOf: (a) => (/step=(receive|pay)$/.test(a) ? "payment" : null),
+  }, { device: "phone", keys: true });
+  BAR = wireBrowserBar(document, { back: () => TRAIL?.back(), forward: () => TRAIL?.forward(), reload: () => draw(), canBack: () => TRAIL?.canBack() ?? false, canForward: () => TRAIL?.canForward() ?? false });
+  draw(); wireSystemBack($("#screen"), () => TRAIL?.back());
+  document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled") && b.tagName !== "INPUT") act(b.dataset["act"] ?? ""); });
+  $("#screen").addEventListener("change", (e) => {
+    const el = e.target as HTMLInputElement, a = el.dataset["act"] ?? "", f = el.dataset["in"] ?? "";
+    if (a.startsWith("toggle:payway:")) { P.way = a.slice(14); draw(); } else if (a.startsWith("toggle:")) act(a.slice(7));
+    else if (f.startsWith("mk:") && el.tagName === "SELECT" && mkInput(M, f.slice(3), el.value, parse)) draw();
+  });
+  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLInputElement, f = el.dataset["in"] ?? ""; if (f.startsWith("mk:") && el.tagName === "INPUT") mkInput(M, f.slice(3), el.value, parse); });   // typing never redraws: nothing typed is lost
+  $("#screen").addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Enter" && (e.target as HTMLElement).dataset["in"]?.startsWith("mk:")) act("mk:search"); });
+  $("#panel").addEventListener("change", (e) => { panelChange(e.target as HTMLSelectElement, S, DATA) && panel(); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400);
+  fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 400);
+}
+main();
+/** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
+watchNames(document.body, () => t);
+
+/** The device's own on-screen keyboard (owner, 2026-11-27): typing opens the keyboard drawn inside the device screen, never the tester's own. */
+new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k));
