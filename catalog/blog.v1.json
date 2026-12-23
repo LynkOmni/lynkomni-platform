@@ -424,5 +424,11 @@
    "ts/test/bloglive.test.ts",
    "ts/test/johnny_blg01.test.ts"
   ]
+ },
+ "saved": {
+  "rule": "Saved posts (section 7): a person keeps published posts on their own device to read offline. Only the device holds them; nothing about what a person saved or read is sent. A saved copy shows its facts as they were on the day it was saved and says so. Online again, a corrected post is fetched afresh, a moved one shows where it went, and one no longer published says so; the copy is never changed by guess.",
+  "most": 5,
+  "storage_item": "saved_posts",
+  "notes": ["updated", "moved", "gone"]
  }
 }

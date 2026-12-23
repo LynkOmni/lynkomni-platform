@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "47aed652524a969700ddc815e1d1d3e221388ddc469c84dee4db5b05ddd2743b",
+ "source_sha256": "6b3e54840715fafd0d99704bf3f2a5f5b500cfd5375bf43fd00859c941553e3f",
  "texts": {
   "seo_desc_www-about": "LynkOmni आपको अपना व्यवसाय, पैसा और ज़िंदगी एक ही ऐप से चलाने में मदद करता है, ऑनलाइन हो या ऑफ़लाइन। CruxOmni Group का बनाया।",
   "seo_desc_www-ads": "यहाँ विज्ञापन स्क्रीन के विषय से मेल खाते हैं, उसे देखने वाले व्यक्ति से कभी नहीं।",
@@ -195,6 +195,7 @@
   "ws_ck_place_local_storage": "ब्राउज़र स्टोरेज",
   "ws_ck_queue": "बिना नेटवर्क की बिक्री और रिकॉर्ड LynkOmni तक पहुँचने तक रखता है",
   "ws_ck_recent_searches": "आपकी हाल की खोजें",
+  "ws_ck_saved_posts": "LynkBlog के वे लेख जो आपने ऑफ़लाइन पढ़ने के लिए सहेजे",
   "ws_ck_signin": "इस डिवाइस पर आपको साइन इन रखता है",
   "ws_ck_sounds": "आवाज़ और कंपन के आपके चुनाव",
   "ws_ck_synced": "आपके खाते में भी, हर उस डिवाइस पर जहाँ आप साइन इन करें",

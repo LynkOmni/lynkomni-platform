@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "47aed652524a969700ddc815e1d1d3e221388ddc469c84dee4db5b05ddd2743b",
+ "source_sha256": "6b3e54840715fafd0d99704bf3f2a5f5b500cfd5375bf43fd00859c941553e3f",
  "texts": {
   "seo_desc_www-about": "LynkOmni는 하나의 앱으로 사업, 돈, 생활을 온라인이든 오프라인이든 관리하도록 돕습니다. CruxOmni Group이 만듭니다.",
   "seo_desc_www-ads": "이곳의 광고는 화면의 주제에 맞춰지며, 보는 사람에게 맞춰지는 일은 절대 없습니다.",
@@ -195,6 +195,7 @@
   "ws_ck_place_local_storage": "브라우저 저장소",
   "ws_ck_queue": "오프라인으로 한 판매와 기록을 LynkOmni가 받을 때까지 보관",
   "ws_ck_recent_searches": "최근 검색",
+  "ws_ck_saved_posts": "오프라인으로 읽으려고 저장한 LynkBlog 글",
   "ws_ck_signin": "이 기기에서 로그인을 유지",
   "ws_ck_sounds": "소리와 진동 설정",
   "ws_ck_synced": "계정에도 저장되어 로그인하는 모든 기기에서 적용",

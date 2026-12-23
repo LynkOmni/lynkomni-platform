@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "47aed652524a969700ddc815e1d1d3e221388ddc469c84dee4db5b05ddd2743b",
+ "source_sha256": "6b3e54840715fafd0d99704bf3f2a5f5b500cfd5375bf43fd00859c941553e3f",
  "texts": {
   "seo_desc_www-about": "LynkOmni توهان کي پنهنجو ڪاروبار، پئسا ۽ زندگي هڪ ئي ايپ مان هلائڻ ۾ مدد ڪري ٿو، آن لائن هجو يا آف لائن. CruxOmni Group جو ٺاهيل.",
   "seo_desc_www-ads": "هتي اشتهار اسڪرين جي موضوع سان ملن ٿا، ان کي ڏسندڙ ماڻهو سان ڪڏهن به نه.",
@@ -195,6 +195,7 @@
   "ws_ck_place_local_storage": "برائوزر اسٽوريج",
   "ws_ck_queue": "آف لائن ڪيل وڪرو ۽ رڪارڊ LynkOmni تائين پهچڻ تائين رکي ٿو",
   "ws_ck_recent_searches": "توهان جون تازيون ڳولائون",
+  "ws_ck_saved_posts": "LynkBlog جون اهي لکڻيون جيڪي توهان آف لائن پڙهڻ لاءِ محفوظ ڪيون",
   "ws_ck_signin": "توهان کي هن ڊوائيس تي سائن ان رکي ٿو",
   "ws_ck_sounds": "آواز ۽ ٿڙڪڻ جا توهان جا چونڊ",
   "ws_ck_synced": "توهان جي اڪائونٽ ۾ به، هر ان ڊوائيس تي جتي سائن ان ڪريو",

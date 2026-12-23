@@ -313,7 +313,7 @@ class ShellLayout(DarkPass, unittest.TestCase):
 class AccountLayout(DarkPass, unittest.TestCase):
     """LynkOmni Account (build section 2): sign-in, the ten sign-up steps, the Can't sign in? hub, every account page, the
     step-up sheet and the shell's overlays, at computer, tablet and phone size, in every language."""
-    PAGES = ["overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "billing", "memberships", "privacy", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "me", "scan", "pay"]
+    PAGES = ["overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "billing", "memberships", "privacy", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "me", "scan", "pay", "saved"]
 
     def walk(self, pg, lang="en"):
         found = {}
@@ -331,6 +331,11 @@ class AccountLayout(DarkPass, unittest.TestCase):
         pg.click('[data-act="pc:sendmasked"]'); pg.click('[data-act="pc:stop"]'); pg.click('[data-act="pc:mute:hour"]'); check("chat sent hidden")
         pg.click('.ch-more >> nth=0'); check("chat message details"); pg.click('[data-act="pc:closedetails"]')
         pg.click('[data-act="pc:back"]'); pg.click('[data-act="pc:open:support"]'); check("chat with LynkSupport")
+        # section 7: Saved posts (ts/src/savedposts.ts): save two, read a corrected and a moved copy, then the list offline
+        pg.click('#stateButtons button[data-state="saved"]'); pg.click('[data-act^="sp:save:"] >> nth=0'); pg.click('[data-act^="sp:save:"] >> nth=0'); check("saved posts two")
+        pg.click('[data-act^="sp:open:"] >> nth=0'); check("saved post corrected"); pg.click('[data-act="sp:back"]')
+        pg.click('[data-act^="sp:open:"] >> nth=1'); check("saved post moved"); pg.click('[data-act="sp:back"]'); check("saved posts with notes")
+        pg.click('[data-act^="sp:remove:"] >> nth=0'); pg.click('[data-act^="sp:remove:"] >> nth=0'); check("saved posts emptied")
         # section 4C points 3 and 5: the shared sign-up, sign-in and Can't sign in? part (ts/src/waysview.ts)
         # OUTSIDE SIGN-IN UPDATE 101: the start choice, the provider's page (sample), Check your details
         pg.click('#stateButtons button[data-state="signup"]'); check("signup start")
