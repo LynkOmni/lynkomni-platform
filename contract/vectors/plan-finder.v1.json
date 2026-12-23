@@ -1,0 +1,10766 @@
+{
+ "cases": [
+  {
+   "needs": {
+    "lynkacc": "free",
+    "lynkcrm": "free",
+    "lynkinv": "free",
+    "lynkstat": "free"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 2100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 3200
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 5100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 8100,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 20500,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [],
+    "saves_cents": 0,
+    "separate_cents": 0,
+    "total_cents": 0
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "free",
+    "lynkcrm": "free",
+    "lynkinv": "free",
+    "lynkstat": "free"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 21000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 32000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 51000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 133000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 205000,
+      "tier": "max",
+      "total_cents": 205000
+     }
+    ],
+    "period": "year",
+    "picks": [],
+    "saves_cents": 0,
+    "separate_cents": 0,
+    "total_cents": 0
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "plus",
+    "lynkcrm": "plus",
+    "lynkinv": "plus",
+    "lynkstat": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 0,
+      "tier": "plus",
+      "total_cents": 2100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 1100,
+      "tier": "plus",
+      "total_cents": 3200
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 3000,
+      "tier": "pro",
+      "total_cents": 5100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 6000,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 11200,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 18400,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 2100,
+      "family": "lynkops",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 1000,
+    "separate_cents": 3100,
+    "total_cents": 2100
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "plus",
+    "lynkcrm": "plus",
+    "lynkinv": "plus",
+    "lynkstat": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 0,
+      "tier": "plus",
+      "total_cents": 21000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 11000,
+      "tier": "plus",
+      "total_cents": 32000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 30000,
+      "tier": "pro",
+      "total_cents": 51000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 60000,
+      "tier": "pro",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 112000,
+      "tier": "max",
+      "total_cents": 133000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 184000,
+      "tier": "max",
+      "total_cents": 205000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 21000,
+      "family": "lynkops",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 10000,
+    "separate_cents": 31000,
+    "total_cents": 21000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "pro",
+    "lynkcrm": "pro",
+    "lynkinv": "pro",
+    "lynkstat": "pro"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 0,
+      "tier": "pro",
+      "total_cents": 5100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 3000,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 5600,
+      "tier": "plus",
+      "total_cents": 10700
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 6700,
+      "tier": "plus",
+      "total_cents": 11800
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 8200,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 15400,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 5100,
+      "family": "lynkops",
+      "tier": "pro"
+     }
+    ],
+    "saves_cents": 3500,
+    "separate_cents": 8600,
+    "total_cents": 5100
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "pro",
+    "lynkcrm": "pro",
+    "lynkinv": "pro",
+    "lynkstat": "pro"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 0,
+      "tier": "pro",
+      "total_cents": 51000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 30000,
+      "tier": "pro",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 56000,
+      "tier": "plus",
+      "total_cents": 107000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 67000,
+      "tier": "plus",
+      "total_cents": 118000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 82000,
+      "tier": "max",
+      "total_cents": 133000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 154000,
+      "tier": "max",
+      "total_cents": 205000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 51000,
+      "family": "lynkops",
+      "tier": "pro"
+     }
+    ],
+    "saves_cents": 35000,
+    "separate_cents": 86000,
+    "total_cents": 51000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "max",
+    "lynkcrm": "max",
+    "lynkinv": "max",
+    "lynkstat": "max"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 0,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 7200,
+      "tier": "max",
+      "total_cents": 20500
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 11300,
+      "tier": "plus",
+      "total_cents": 24600
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 12400,
+      "tier": "plus",
+      "total_cents": 25700
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 14300,
+      "tier": "pro",
+      "total_cents": 27600
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 17300,
+      "tier": "pro",
+      "total_cents": 30600
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 13300,
+      "family": "lynkops",
+      "tier": "max"
+     }
+    ],
+    "saves_cents": 9200,
+    "separate_cents": 22500,
+    "total_cents": 13300
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "max",
+    "lynkcrm": "max",
+    "lynkinv": "max",
+    "lynkstat": "max"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 0,
+      "tier": "max",
+      "total_cents": 133000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 72000,
+      "tier": "max",
+      "total_cents": 205000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 113000,
+      "tier": "plus",
+      "total_cents": 246000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 124000,
+      "tier": "plus",
+      "total_cents": 257000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 143000,
+      "tier": "pro",
+      "total_cents": 276000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 173000,
+      "tier": "pro",
+      "total_cents": 306000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 133000,
+      "family": "lynkops",
+      "tier": "max"
+     }
+    ],
+    "saves_cents": 92000,
+    "separate_cents": 225000,
+    "total_cents": 133000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "free",
+    "lynkcrm": "free",
+    "lynkinv": "free",
+    "lynkpos": "free",
+    "lynkstat": "free"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 2100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 3200
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 5100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 8100,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 20500,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [],
+    "saves_cents": 0,
+    "separate_cents": 0,
+    "total_cents": 0
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "free",
+    "lynkcrm": "free",
+    "lynkinv": "free",
+    "lynkpos": "free",
+    "lynkstat": "free"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 21000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 32000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 51000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 133000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 205000,
+      "tier": "max",
+      "total_cents": 205000
+     }
+    ],
+    "period": "year",
+    "picks": [],
+    "saves_cents": 0,
+    "separate_cents": 0,
+    "total_cents": 0
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "plus",
+    "lynkcrm": "plus",
+    "lynkinv": "plus",
+    "lynkpos": "plus",
+    "lynkstat": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 0,
+      "tier": "plus",
+      "total_cents": 3200
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 400,
+      "tier": "plus",
+      "total_cents": 3600
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 3400,
+      "tier": "pro",
+      "total_cents": 6600
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 4900,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 11600,
+      "tier": "max",
+      "total_cents": 14800
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 17300,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 3200,
+      "family": "lynksuite",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 1400,
+    "separate_cents": 4600,
+    "total_cents": 3200
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "plus",
+    "lynkcrm": "plus",
+    "lynkinv": "plus",
+    "lynkpos": "plus",
+    "lynkstat": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 0,
+      "tier": "plus",
+      "total_cents": 32000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 4000,
+      "tier": "plus",
+      "total_cents": 36000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 34000,
+      "tier": "pro",
+      "total_cents": 66000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 49000,
+      "tier": "pro",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 116000,
+      "tier": "max",
+      "total_cents": 148000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 173000,
+      "tier": "max",
+      "total_cents": 205000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 32000,
+      "family": "lynksuite",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 14000,
+    "separate_cents": 46000,
+    "total_cents": 32000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "pro",
+    "lynkcrm": "pro",
+    "lynkinv": "pro",
+    "lynkpos": "pro",
+    "lynkstat": "pro"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 0,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 500,
+      "tier": "pro",
+      "total_cents": 8600
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 6100,
+      "tier": "plus",
+      "total_cents": 14200
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 7200,
+      "tier": "plus",
+      "total_cents": 15300
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 8700,
+      "tier": "max",
+      "total_cents": 16800
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 12400,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 8100,
+      "family": "lynksuite",
+      "tier": "pro"
+     }
+    ],
+    "saves_cents": 4000,
+    "separate_cents": 12100,
+    "total_cents": 8100
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "pro",
+    "lynkcrm": "pro",
+    "lynkinv": "pro",
+    "lynkpos": "pro",
+    "lynkstat": "pro"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 0,
+      "tier": "pro",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 5000,
+      "tier": "pro",
+      "total_cents": 86000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 61000,
+      "tier": "plus",
+      "total_cents": 142000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 72000,
+      "tier": "plus",
+      "total_cents": 153000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 87000,
+      "tier": "max",
+      "total_cents": 168000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 124000,
+      "tier": "max",
+      "total_cents": 205000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 81000,
+      "family": "lynksuite",
+      "tier": "pro"
+     }
+    ],
+    "saves_cents": 40000,
+    "separate_cents": 121000,
+    "total_cents": 81000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "max",
+    "lynkcrm": "max",
+    "lynkinv": "max",
+    "lynkpos": "max",
+    "lynkstat": "max"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 0,
+      "tier": "max",
+      "total_cents": 20500
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 1700,
+      "tier": "max",
+      "total_cents": 22200
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 13000,
+      "tier": "plus",
+      "total_cents": 33500
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 14100,
+      "tier": "plus",
+      "total_cents": 34600
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 16000,
+      "tier": "pro",
+      "total_cents": 36500
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 19000,
+      "tier": "pro",
+      "total_cents": 39500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 20500,
+      "family": "lynksuite",
+      "tier": "max"
+     }
+    ],
+    "saves_cents": 10900,
+    "separate_cents": 31400,
+    "total_cents": 20500
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "max",
+    "lynkcrm": "max",
+    "lynkinv": "max",
+    "lynkpos": "max",
+    "lynkstat": "max"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 0,
+      "tier": "max",
+      "total_cents": 205000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 17000,
+      "tier": "max",
+      "total_cents": 222000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 130000,
+      "tier": "plus",
+      "total_cents": 335000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 141000,
+      "tier": "plus",
+      "total_cents": 346000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 160000,
+      "tier": "pro",
+      "total_cents": 365000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 190000,
+      "tier": "pro",
+      "total_cents": 395000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 205000,
+      "family": "lynksuite",
+      "tier": "max"
+     }
+    ],
+    "saves_cents": 109000,
+    "separate_cents": 314000,
+    "total_cents": 205000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "free",
+    "lynkchat": "free",
+    "lynkcrm": "free",
+    "lynkgrow": "free",
+    "lynkinv": "free",
+    "lynkpos": "free",
+    "lynkrewards": "free",
+    "lynkstat": "free",
+    "lynkstock": "free"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 2100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 3200
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 5100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 8100,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 20500,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [],
+    "saves_cents": 0,
+    "separate_cents": 0,
+    "total_cents": 0
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "free",
+    "lynkchat": "free",
+    "lynkcrm": "free",
+    "lynkgrow": "free",
+    "lynkinv": "free",
+    "lynkpos": "free",
+    "lynkrewards": "free",
+    "lynkstat": "free",
+    "lynkstock": "free"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 21000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 32000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 51000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 133000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 205000,
+      "tier": "max",
+      "total_cents": 205000
+     }
+    ],
+    "period": "year",
+    "picks": [],
+    "saves_cents": 0,
+    "separate_cents": 0,
+    "total_cents": 0
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "plus",
+    "lynkchat": "plus",
+    "lynkcrm": "plus",
+    "lynkgrow": "plus",
+    "lynkinv": "plus",
+    "lynkpos": "plus",
+    "lynkrewards": "plus",
+    "lynkstat": "plus",
+    "lynkstock": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynksuite",
+      "extra": [],
+      "more_cents": 0,
+      "tier": "plus",
+      "total_cents": 3200
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 1800,
+      "tier": "plus",
+      "total_cents": 5000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 4800,
+      "tier": "pro",
+      "total_cents": 8000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [],
+      "more_cents": 4900,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 13000,
+      "tier": "max",
+      "total_cents": 16200
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [],
+      "more_cents": 17300,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 3200,
+      "family": "lynksuite",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 2800,
+    "separate_cents": 6000,
+    "total_cents": 3200
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "plus",
+    "lynkchat": "plus",
+    "lynkcrm": "plus",
+    "lynkgrow": "plus",
+    "lynkinv": "plus",
+    "lynkpos": "plus",
+    "lynkrewards": "plus",
+    "lynkstat": "plus",
+    "lynkstock": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynksuite",
+      "extra": [],
+      "more_cents": 0,
+      "tier": "plus",
+      "total_cents": 32000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 18000,
+      "tier": "plus",
+      "total_cents": 50000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 48000,
+      "tier": "pro",
+      "total_cents": 80000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [],
+      "more_cents": 49000,
+      "tier": "pro",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 130000,
+      "tier": "max",
+      "total_cents": 162000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [],
+      "more_cents": 173000,
+      "tier": "max",
+      "total_cents": 205000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 32000,
+      "family": "lynksuite",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 28000,
+    "separate_cents": 60000,
+    "total_cents": 32000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "pro",
+    "lynkchat": "pro",
+    "lynkcrm": "pro",
+    "lynkgrow": "pro",
+    "lynkinv": "pro",
+    "lynkpos": "pro",
+    "lynkrewards": "pro",
+    "lynkstat": "pro",
+    "lynkstock": "pro"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynksuite",
+      "extra": [],
+      "more_cents": 0,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 4600,
+      "tier": "pro",
+      "total_cents": 12700
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 10200,
+      "tier": "plus",
+      "total_cents": 18300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [],
+      "more_cents": 11300,
+      "tier": "plus",
+      "total_cents": 19400
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [],
+      "more_cents": 12400,
+      "tier": "max",
+      "total_cents": 20500
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 12800,
+      "tier": "max",
+      "total_cents": 20900
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 8100,
+      "family": "lynksuite",
+      "tier": "pro"
+     }
+    ],
+    "saves_cents": 8100,
+    "separate_cents": 16200,
+    "total_cents": 8100
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "pro",
+    "lynkchat": "pro",
+    "lynkcrm": "pro",
+    "lynkgrow": "pro",
+    "lynkinv": "pro",
+    "lynkpos": "pro",
+    "lynkrewards": "pro",
+    "lynkstat": "pro",
+    "lynkstock": "pro"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynksuite",
+      "extra": [],
+      "more_cents": 0,
+      "tier": "pro",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 46000,
+      "tier": "pro",
+      "total_cents": 127000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 102000,
+      "tier": "plus",
+      "total_cents": 183000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [],
+      "more_cents": 113000,
+      "tier": "plus",
+      "total_cents": 194000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [],
+      "more_cents": 124000,
+      "tier": "max",
+      "total_cents": 205000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 128000,
+      "tier": "max",
+      "total_cents": 209000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 81000,
+      "family": "lynksuite",
+      "tier": "pro"
+     }
+    ],
+    "saves_cents": 81000,
+    "separate_cents": 162000,
+    "total_cents": 81000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "max",
+    "lynkchat": "max",
+    "lynkcrm": "max",
+    "lynkgrow": "max",
+    "lynkinv": "max",
+    "lynkpos": "max",
+    "lynkrewards": "max",
+    "lynkstat": "max",
+    "lynkstock": "max"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynksuite",
+      "extra": [],
+      "more_cents": 0,
+      "tier": "max",
+      "total_cents": 20500
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 12000,
+      "tier": "max",
+      "total_cents": 32500
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 23300,
+      "tier": "plus",
+      "total_cents": 43800
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [],
+      "more_cents": 24400,
+      "tier": "plus",
+      "total_cents": 44900
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 26300,
+      "tier": "pro",
+      "total_cents": 46800
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [],
+      "more_cents": 29300,
+      "tier": "pro",
+      "total_cents": 49800
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 20500,
+      "family": "lynksuite",
+      "tier": "max"
+     }
+    ],
+    "saves_cents": 21200,
+    "separate_cents": 41700,
+    "total_cents": 20500
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "max",
+    "lynkchat": "max",
+    "lynkcrm": "max",
+    "lynkgrow": "max",
+    "lynkinv": "max",
+    "lynkpos": "max",
+    "lynkrewards": "max",
+    "lynkstat": "max",
+    "lynkstock": "max"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynksuite",
+      "extra": [],
+      "more_cents": 0,
+      "tier": "max",
+      "total_cents": 205000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 120000,
+      "tier": "max",
+      "total_cents": 325000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 233000,
+      "tier": "plus",
+      "total_cents": 438000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [],
+      "more_cents": 244000,
+      "tier": "plus",
+      "total_cents": 449000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 263000,
+      "tier": "pro",
+      "total_cents": 468000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [],
+      "more_cents": 293000,
+      "tier": "pro",
+      "total_cents": 498000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 205000,
+      "family": "lynksuite",
+      "tier": "max"
+     }
+    ],
+    "saves_cents": 212000,
+    "separate_cents": 417000,
+    "total_cents": 205000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "free",
+    "lynkchat": "free",
+    "lynkcrm": "free"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 2100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 3200
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 5100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 8100,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 20500,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [],
+    "saves_cents": 0,
+    "separate_cents": 0,
+    "total_cents": 0
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "free",
+    "lynkchat": "free",
+    "lynkcrm": "free"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 21000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 32000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 51000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 133000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 205000,
+      "tier": "max",
+      "total_cents": 205000
+     }
+    ],
+    "period": "year",
+    "picks": [],
+    "saves_cents": 0,
+    "separate_cents": 0,
+    "total_cents": 0
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "plus",
+    "lynkchat": "plus",
+    "lynkcrm": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 900,
+      "tier": "plus",
+      "total_cents": 2500
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 1600,
+      "tier": "plus",
+      "total_cents": 3200
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 3900,
+      "tier": "pro",
+      "total_cents": 5500
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 6500,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 12100,
+      "tier": "max",
+      "total_cents": 13700
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 18900,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 600,
+      "family": "lynkacc",
+      "tier": "plus"
+     },
+     {
+      "cents": 400,
+      "family": "lynkchat",
+      "tier": "plus"
+     },
+     {
+      "cents": 600,
+      "family": "lynkcrm",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 1600,
+    "total_cents": 1600
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "plus",
+    "lynkchat": "plus",
+    "lynkcrm": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 9000,
+      "tier": "plus",
+      "total_cents": 25000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 16000,
+      "tier": "plus",
+      "total_cents": 32000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 39000,
+      "tier": "pro",
+      "total_cents": 55000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 65000,
+      "tier": "pro",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 121000,
+      "tier": "max",
+      "total_cents": 137000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 189000,
+      "tier": "max",
+      "total_cents": 205000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 6000,
+      "family": "lynkacc",
+      "tier": "plus"
+     },
+     {
+      "cents": 4000,
+      "family": "lynkchat",
+      "tier": "plus"
+     },
+     {
+      "cents": 6000,
+      "family": "lynkcrm",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 16000,
+    "total_cents": 16000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "pro",
+    "lynkchat": "pro",
+    "lynkcrm": "pro"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 1300,
+      "tier": "pro",
+      "total_cents": 6200
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 7000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 9500,
+      "tier": "max",
+      "total_cents": 14400
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 15600,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 1900,
+      "family": "lynkacc",
+      "tier": "pro"
+     },
+     {
+      "cents": 1100,
+      "family": "lynkchat",
+      "tier": "pro"
+     },
+     {
+      "cents": 1900,
+      "family": "lynkcrm",
+      "tier": "pro"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 4900,
+    "total_cents": 4900
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "pro",
+    "lynkchat": "pro",
+    "lynkcrm": "pro"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13000,
+      "tier": "pro",
+      "total_cents": 62000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 70000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "pro",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 95000,
+      "tier": "max",
+      "total_cents": 144000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 156000,
+      "tier": "max",
+      "total_cents": 205000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 19000,
+      "family": "lynkacc",
+      "tier": "pro"
+     },
+     {
+      "cents": 11000,
+      "family": "lynkchat",
+      "tier": "pro"
+     },
+     {
+      "cents": 19000,
+      "family": "lynkcrm",
+      "tier": "pro"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 49000,
+    "total_cents": 49000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "max",
+    "lynkchat": "max",
+    "lynkcrm": "max"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 14600
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 15700
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 3500,
+      "tier": "max",
+      "total_cents": 16000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 17600
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 8000,
+      "tier": "max",
+      "total_cents": 20500
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 8100,
+      "tier": "pro",
+      "total_cents": 20600
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 4900,
+      "family": "lynkacc",
+      "tier": "max"
+     },
+     {
+      "cents": 2700,
+      "family": "lynkchat",
+      "tier": "max"
+     },
+     {
+      "cents": 4900,
+      "family": "lynkcrm",
+      "tier": "max"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 12500,
+    "total_cents": 12500
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "max",
+    "lynkchat": "max",
+    "lynkcrm": "max"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 146000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 157000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 35000,
+      "tier": "max",
+      "total_cents": 160000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 176000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 80000,
+      "tier": "max",
+      "total_cents": 205000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 206000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 49000,
+      "family": "lynkacc",
+      "tier": "max"
+     },
+     {
+      "cents": 27000,
+      "family": "lynkchat",
+      "tier": "max"
+     },
+     {
+      "cents": 49000,
+      "family": "lynkcrm",
+      "tier": "max"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 125000,
+    "total_cents": 125000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkpos": "free",
+    "lynkrewards": "free"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 2100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 3200
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 5100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 8100,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 20500,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [],
+    "saves_cents": 0,
+    "separate_cents": 0,
+    "total_cents": 0
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkpos": "free",
+    "lynkrewards": "free"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 21000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 32000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 51000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 133000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 205000,
+      "tier": "max",
+      "total_cents": 205000
+     }
+    ],
+    "period": "year",
+    "picks": [],
+    "saves_cents": 0,
+    "separate_cents": 0,
+    "total_cents": 0
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkpos": "plus",
+    "lynkrewards": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 1400,
+      "tier": "plus",
+      "total_cents": 3200
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 3900
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 6900
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 6300,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 15100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 18700,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 1500,
+      "family": "lynkpos",
+      "tier": "plus"
+     },
+     {
+      "cents": 300,
+      "family": "lynkrewards",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 1800,
+    "total_cents": 1800
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkpos": "plus",
+    "lynkrewards": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 14000,
+      "tier": "plus",
+      "total_cents": 32000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 39000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 69000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 63000,
+      "tier": "pro",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 151000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 187000,
+      "tier": "max",
+      "total_cents": 205000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 15000,
+      "family": "lynkpos",
+      "tier": "plus"
+     },
+     {
+      "cents": 3000,
+      "family": "lynkrewards",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 18000,
+    "total_cents": 18000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkpos": "pro",
+    "lynkrewards": "pro"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 6500
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 7600
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3700,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 9500
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 17700
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 16100,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 3500,
+      "family": "lynkpos",
+      "tier": "pro"
+     },
+     {
+      "cents": 900,
+      "family": "lynkrewards",
+      "tier": "pro"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 4400,
+    "total_cents": 4400
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkpos": "pro",
+    "lynkrewards": "pro"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 65000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 76000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 37000,
+      "tier": "pro",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 95000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 177000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 161000,
+      "tier": "max",
+      "total_cents": 205000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 35000,
+      "family": "lynkpos",
+      "tier": "pro"
+     },
+     {
+      "cents": 9000,
+      "family": "lynkrewards",
+      "tier": "pro"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 44000,
+    "total_cents": 44000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkpos": "max",
+    "lynkrewards": "max"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 13200
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 14300
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 16200
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 8100,
+      "tier": "pro",
+      "total_cents": 19200
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 9400,
+      "tier": "max",
+      "total_cents": 20500
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 24400
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 8900,
+      "family": "lynkpos",
+      "tier": "max"
+     },
+     {
+      "cents": 2200,
+      "family": "lynkrewards",
+      "tier": "max"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 11100,
+    "total_cents": 11100
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkpos": "max",
+    "lynkrewards": "max"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 132000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 143000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 162000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 192000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 94000,
+      "tier": "max",
+      "total_cents": 205000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 244000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 89000,
+      "family": "lynkpos",
+      "tier": "max"
+     },
+     {
+      "cents": 22000,
+      "family": "lynkrewards",
+      "tier": "max"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 111000,
+    "total_cents": 111000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacademy": "free",
+    "lynkschool": "free"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 2100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 3200
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 5100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 8100,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 20500,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [],
+    "saves_cents": 0,
+    "separate_cents": 0,
+    "total_cents": 0
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacademy": "free",
+    "lynkschool": "free"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 21000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 32000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 51000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 133000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 205000,
+      "tier": "max",
+      "total_cents": 205000
+     }
+    ],
+    "period": "year",
+    "picks": [],
+    "saves_cents": 0,
+    "separate_cents": 0,
+    "total_cents": 0
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacademy": "plus",
+    "lynkschool": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 4000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 5100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 7000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 8100,
+      "tier": "pro",
+      "total_cents": 10000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 15200
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 20500,
+      "tier": "max",
+      "total_cents": 22400
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 1900,
+      "family": "lynkschool",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 1900,
+    "separate_cents": 3800,
+    "total_cents": 1900
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacademy": "plus",
+    "lynkschool": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 40000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 51000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 70000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 100000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 152000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 205000,
+      "tier": "max",
+      "total_cents": 224000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 19000,
+      "family": "lynkschool",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 19000,
+    "separate_cents": 38000,
+    "total_cents": 19000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacademy": "pro",
+    "lynkschool": "pro"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 7600
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 8700
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 10600
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 8100,
+      "tier": "pro",
+      "total_cents": 13600
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 18800
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 20500,
+      "tier": "max",
+      "total_cents": 26000
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 5500,
+      "family": "lynkschool",
+      "tier": "pro"
+     }
+    ],
+    "saves_cents": 4900,
+    "separate_cents": 10400,
+    "total_cents": 5500
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacademy": "pro",
+    "lynkschool": "pro"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 76000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 87000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 106000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 136000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 188000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 205000,
+      "tier": "max",
+      "total_cents": 260000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 55000,
+      "family": "lynkschool",
+      "tier": "pro"
+     }
+    ],
+    "saves_cents": 49000,
+    "separate_cents": 104000,
+    "total_cents": 55000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacademy": "max",
+    "lynkschool": "max"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 16000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 17100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 19000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 8100,
+      "tier": "pro",
+      "total_cents": 22000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 27200
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 20500,
+      "tier": "max",
+      "total_cents": 34400
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 13900,
+      "family": "lynkschool",
+      "tier": "max"
+     }
+    ],
+    "saves_cents": 12900,
+    "separate_cents": 26800,
+    "total_cents": 13900
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacademy": "max",
+    "lynkschool": "max"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 160000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 171000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 190000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 220000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 272000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 205000,
+      "tier": "max",
+      "total_cents": 344000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 139000,
+      "family": "lynkschool",
+      "tier": "max"
+     }
+    ],
+    "saves_cents": 129000,
+    "separate_cents": 268000,
+    "total_cents": 139000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "free"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 2100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 3200
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 5100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 8100,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 20500,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [],
+    "saves_cents": 0,
+    "separate_cents": 0,
+    "total_cents": 0
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "free"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 21000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 32000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 51000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 133000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 205000,
+      "tier": "max",
+      "total_cents": 205000
+     }
+    ],
+    "period": "year",
+    "picks": [],
+    "saves_cents": 0,
+    "separate_cents": 0,
+    "total_cents": 0
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 1500,
+      "tier": "plus",
+      "total_cents": 2100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 2600,
+      "tier": "plus",
+      "total_cents": 3200
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 4500,
+      "tier": "pro",
+      "total_cents": 5100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 7500,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 12700,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 19900,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 600,
+      "family": "lynkacc",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 600,
+    "total_cents": 600
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 15000,
+      "tier": "plus",
+      "total_cents": 21000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 26000,
+      "tier": "plus",
+      "total_cents": 32000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 45000,
+      "tier": "pro",
+      "total_cents": 51000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 75000,
+      "tier": "pro",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 127000,
+      "tier": "max",
+      "total_cents": 133000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 199000,
+      "tier": "max",
+      "total_cents": 205000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 6000,
+      "family": "lynkacc",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 6000,
+    "total_cents": 6000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "pro"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 4000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 3200,
+      "tier": "pro",
+      "total_cents": 5100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 5100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 6200,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 11400,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 18600,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 1900,
+      "family": "lynkacc",
+      "tier": "pro"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 1900,
+    "total_cents": 1900
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "pro"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 40000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 32000,
+      "tier": "pro",
+      "total_cents": 51000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 51000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 62000,
+      "tier": "pro",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 114000,
+      "tier": "max",
+      "total_cents": 133000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 186000,
+      "tier": "max",
+      "total_cents": 205000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 19000,
+      "family": "lynkacc",
+      "tier": "pro"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 19000,
+    "total_cents": 19000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "max"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 7000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 10000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 8100,
+      "tier": "pro",
+      "total_cents": 13000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 8400,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 15600,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 4900,
+      "family": "lynkacc",
+      "tier": "max"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 4900,
+    "total_cents": 4900
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "max"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 70000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 100000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 130000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 84000,
+      "tier": "max",
+      "total_cents": 133000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 156000,
+      "tier": "max",
+      "total_cents": 205000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 49000,
+      "family": "lynkacc",
+      "tier": "max"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 49000,
+    "total_cents": 49000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {},
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 2100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 3200
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 5100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 8100,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 20500,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [],
+    "saves_cents": 0,
+    "separate_cents": 0,
+    "total_cents": 0
+   },
+   "yearly": false
+  },
+  {
+   "needs": {},
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 21000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 32000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 51000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 133000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 205000,
+      "tier": "max",
+      "total_cents": 205000
+     }
+    ],
+    "period": "year",
+    "picks": [],
+    "saves_cents": 0,
+    "separate_cents": 0,
+    "total_cents": 0
+   },
+   "yearly": true
+  },
+  {
+   "needs": {},
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 2100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 3200
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 5100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 8100,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 20500,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [],
+    "saves_cents": 0,
+    "separate_cents": 0,
+    "total_cents": 0
+   },
+   "yearly": false
+  },
+  {
+   "needs": {},
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 21000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 32000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 51000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 133000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 205000,
+      "tier": "max",
+      "total_cents": 205000
+     }
+    ],
+    "period": "year",
+    "picks": [],
+    "saves_cents": 0,
+    "separate_cents": 0,
+    "total_cents": 0
+   },
+   "yearly": true
+  },
+  {
+   "needs": {},
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 2100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 3200
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 5100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 8100,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 20500,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [],
+    "saves_cents": 0,
+    "separate_cents": 0,
+    "total_cents": 0
+   },
+   "yearly": false
+  },
+  {
+   "needs": {},
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 21000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 32000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 51000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 133000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 205000,
+      "tier": "max",
+      "total_cents": 205000
+     }
+    ],
+    "period": "year",
+    "picks": [],
+    "saves_cents": 0,
+    "separate_cents": 0,
+    "total_cents": 0
+   },
+   "yearly": true
+  },
+  {
+   "needs": {},
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 2100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 3200
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 5100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 8100,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 20500,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [],
+    "saves_cents": 0,
+    "separate_cents": 0,
+    "total_cents": 0
+   },
+   "yearly": false
+  },
+  {
+   "needs": {},
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 21000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 32000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 51000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 133000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 205000,
+      "tier": "max",
+      "total_cents": 205000
+     }
+    ],
+    "period": "year",
+    "picks": [],
+    "saves_cents": 0,
+    "separate_cents": 0,
+    "total_cents": 0
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "free",
+    "lynkattend": "free",
+    "lynkinv": "free",
+    "lynkqueue": "free"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 2100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 3200
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 5100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 8100,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 20500,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [],
+    "saves_cents": 0,
+    "separate_cents": 0,
+    "total_cents": 0
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "free",
+    "lynkattend": "free",
+    "lynkinv": "free",
+    "lynkqueue": "free"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 21000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 32000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 51000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 81000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 133000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 205000,
+      "tier": "max",
+      "total_cents": 205000
+     }
+    ],
+    "period": "year",
+    "picks": [],
+    "saves_cents": 0,
+    "separate_cents": 0,
+    "total_cents": 0
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "plus",
+    "lynkattend": "plus",
+    "lynkinv": "plus",
+    "lynkqueue": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkstat"
+      ],
+      "more_cents": 800,
+      "tier": "plus",
+      "total_cents": 12550
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 1900,
+      "tier": "plus",
+      "total_cents": 13650
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkstat"
+      ],
+      "more_cents": 3800,
+      "tier": "pro",
+      "total_cents": 15550
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 6800,
+      "tier": "pro",
+      "total_cents": 18550
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkstat"
+      ],
+      "more_cents": 12000,
+      "tier": "max",
+      "total_cents": 23750
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 19200,
+      "tier": "max",
+      "total_cents": 30950
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 600,
+      "family": "lynkacc",
+      "tier": "plus"
+     },
+     {
+      "cents": 4950,
+      "family": "lynkattend",
+      "tier": "plus"
+     },
+     {
+      "cents": 700,
+      "family": "lynkinv",
+      "tier": "plus"
+     },
+     {
+      "cents": 5500,
+      "family": "lynkqueue",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 11750,
+    "total_cents": 11750
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "plus",
+    "lynkattend": "plus",
+    "lynkinv": "plus",
+    "lynkqueue": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkstat"
+      ],
+      "more_cents": 8000,
+      "tier": "plus",
+      "total_cents": 125500
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 19000,
+      "tier": "plus",
+      "total_cents": 136500
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkstat"
+      ],
+      "more_cents": 38000,
+      "tier": "pro",
+      "total_cents": 155500
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 68000,
+      "tier": "pro",
+      "total_cents": 185500
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkstat"
+      ],
+      "more_cents": 120000,
+      "tier": "max",
+      "total_cents": 237500
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 192000,
+      "tier": "max",
+      "total_cents": 309500
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 6000,
+      "family": "lynkacc",
+      "tier": "plus"
+     },
+     {
+      "cents": 49500,
+      "family": "lynkattend",
+      "tier": "plus"
+     },
+     {
+      "cents": 7000,
+      "family": "lynkinv",
+      "tier": "plus"
+     },
+     {
+      "cents": 55000,
+      "family": "lynkqueue",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 117500,
+    "total_cents": 117500
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "pro",
+    "lynkattend": "pro",
+    "lynkinv": "pro",
+    "lynkqueue": "pro"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkstat"
+      ],
+      "more_cents": 1300,
+      "tier": "pro",
+      "total_cents": 26100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 26900
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 28000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 4300,
+      "tier": "pro",
+      "total_cents": 29100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkstat"
+      ],
+      "more_cents": 9500,
+      "tier": "max",
+      "total_cents": 34300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 16700,
+      "tier": "max",
+      "total_cents": 41500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 1900,
+      "family": "lynkacc",
+      "tier": "pro"
+     },
+     {
+      "cents": 9500,
+      "family": "lynkattend",
+      "tier": "pro"
+     },
+     {
+      "cents": 1900,
+      "family": "lynkinv",
+      "tier": "pro"
+     },
+     {
+      "cents": 11500,
+      "family": "lynkqueue",
+      "tier": "pro"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 24800,
+    "total_cents": 24800
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "pro",
+    "lynkattend": "pro",
+    "lynkinv": "pro",
+    "lynkqueue": "pro"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkstat"
+      ],
+      "more_cents": 13000,
+      "tier": "pro",
+      "total_cents": 261000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 269000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 280000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 43000,
+      "tier": "pro",
+      "total_cents": 291000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkstat"
+      ],
+      "more_cents": 95000,
+      "tier": "max",
+      "total_cents": 343000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 167000,
+      "tier": "max",
+      "total_cents": 415000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 19000,
+      "family": "lynkacc",
+      "tier": "pro"
+     },
+     {
+      "cents": 95000,
+      "family": "lynkattend",
+      "tier": "pro"
+     },
+     {
+      "cents": 19000,
+      "family": "lynkinv",
+      "tier": "pro"
+     },
+     {
+      "cents": 115000,
+      "family": "lynkqueue",
+      "tier": "pro"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 248000,
+    "total_cents": 248000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "max",
+    "lynkattend": "max",
+    "lynkinv": "max",
+    "lynkqueue": "max"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 54600
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 55700
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkstat"
+      ],
+      "more_cents": 3600,
+      "tier": "max",
+      "total_cents": 56100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 57600
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 8100,
+      "tier": "pro",
+      "total_cents": 60600
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 10800,
+      "tier": "max",
+      "total_cents": 63300
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 4900,
+      "family": "lynkacc",
+      "tier": "max"
+     },
+     {
+      "cents": 17900,
+      "family": "lynkattend",
+      "tier": "max"
+     },
+     {
+      "cents": 4800,
+      "family": "lynkinv",
+      "tier": "max"
+     },
+     {
+      "cents": 24900,
+      "family": "lynkqueue",
+      "tier": "max"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 52500,
+    "total_cents": 52500
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "max",
+    "lynkattend": "max",
+    "lynkinv": "max",
+    "lynkqueue": "max"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 546000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 557000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkstat"
+      ],
+      "more_cents": 36000,
+      "tier": "max",
+      "total_cents": 561000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkcrm",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 576000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 606000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 108000,
+      "tier": "max",
+      "total_cents": 633000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 49000,
+      "family": "lynkacc",
+      "tier": "max"
+     },
+     {
+      "cents": 179000,
+      "family": "lynkattend",
+      "tier": "max"
+     },
+     {
+      "cents": 48000,
+      "family": "lynkinv",
+      "tier": "max"
+     },
+     {
+      "cents": 249000,
+      "family": "lynkqueue",
+      "tier": "max"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 525000,
+    "total_cents": 525000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "plus",
+    "lynkcrm": "plus",
+    "lynkinv": "plus",
+    "lynkstat": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 0,
+      "tier": "plus",
+      "total_cents": 2100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 1100,
+      "tier": "plus",
+      "total_cents": 3200
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 3000,
+      "tier": "pro",
+      "total_cents": 5100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 6000,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 11200,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 18400,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 2100,
+      "family": "lynkops",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 1000,
+    "separate_cents": 3100,
+    "total_cents": 2100
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkpos": "plus",
+    "lynkrewards": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 1400,
+      "tier": "plus",
+      "total_cents": 3200
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 3900
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 6900
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 6300,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 15100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 18700,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 1500,
+      "family": "lynkpos",
+      "tier": "plus"
+     },
+     {
+      "cents": 300,
+      "family": "lynkrewards",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 1800,
+    "total_cents": 1800
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacademy": "plus",
+    "lynkschool": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 40000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 51000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 70000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 100000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 152000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 205000,
+      "tier": "max",
+      "total_cents": 224000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 19000,
+      "family": "lynkschool",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 19000,
+    "separate_cents": 38000,
+    "total_cents": 19000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "plus",
+    "lynkcrm": "plus",
+    "lynkinv": "pro",
+    "lynkstat": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 0,
+      "tier": "plus",
+      "total_cents": 4000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 1100,
+      "tier": "pro",
+      "total_cents": 5100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 1100,
+      "tier": "plus",
+      "total_cents": 5100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 4100,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 9300,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 16500,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 1900,
+      "family": "lynkinv",
+      "tier": "pro"
+     },
+     {
+      "cents": 2100,
+      "family": "lynkops",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 300,
+    "separate_cents": 4300,
+    "total_cents": 4000
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkpos": "plus",
+    "lynkrewards": "pro"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 1700,
+      "tier": "plus",
+      "total_cents": 4100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 4500
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 7500
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 5700,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 15700
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 18100,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 1500,
+      "family": "lynkpos",
+      "tier": "plus"
+     },
+     {
+      "cents": 900,
+      "family": "lynkrewards",
+      "tier": "pro"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 2400,
+    "total_cents": 2400
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacademy": "pro",
+    "lynkschool": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 89000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 100000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 119000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 149000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 201000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 205000,
+      "tier": "max",
+      "total_cents": 273000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 49000,
+      "family": "lynkacademy",
+      "tier": "pro"
+     },
+     {
+      "cents": 19000,
+      "family": "lynkschool",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 68000,
+    "total_cents": 68000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "plus",
+    "lynkcrm": "plus",
+    "lynkinv": "max",
+    "lynkstat": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 0,
+      "tier": "plus",
+      "total_cents": 6900
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 1100,
+      "tier": "plus",
+      "total_cents": 8000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 3000,
+      "tier": "pro",
+      "total_cents": 9900
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 6000,
+      "tier": "pro",
+      "total_cents": 12900
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 6400,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 13600,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 4800,
+      "family": "lynkinv",
+      "tier": "max"
+     },
+     {
+      "cents": 2100,
+      "family": "lynkops",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 300,
+    "separate_cents": 7200,
+    "total_cents": 6900
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkpos": "plus",
+    "lynkrewards": "max"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 1700,
+      "tier": "plus",
+      "total_cents": 5400
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 5800
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 8800
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 6600,
+      "tier": "pro",
+      "total_cents": 10300
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 17000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 16800,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 1500,
+      "family": "lynkpos",
+      "tier": "plus"
+     },
+     {
+      "cents": 2200,
+      "family": "lynkrewards",
+      "tier": "max"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 3700,
+    "total_cents": 3700
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacademy": "max",
+    "lynkschool": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 169000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 180000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 199000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 229000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 281000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 205000,
+      "tier": "max",
+      "total_cents": 353000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 129000,
+      "family": "lynkacademy",
+      "tier": "max"
+     },
+     {
+      "cents": 19000,
+      "family": "lynkschool",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 148000,
+    "total_cents": 148000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "pro",
+    "lynkcrm": "plus",
+    "lynkinv": "plus",
+    "lynkstat": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 0,
+      "tier": "plus",
+      "total_cents": 4000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 1100,
+      "tier": "pro",
+      "total_cents": 5100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 1100,
+      "tier": "plus",
+      "total_cents": 5100
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 4100,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 9300,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 16500,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 1900,
+      "family": "lynkacc",
+      "tier": "pro"
+     },
+     {
+      "cents": 2100,
+      "family": "lynkops",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 400,
+    "separate_cents": 4400,
+    "total_cents": 4000
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkpos": "pro",
+    "lynkrewards": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 5600
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 6700
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 4600,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 8600
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 16800
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 17000,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 3500,
+      "family": "lynkpos",
+      "tier": "pro"
+     }
+    ],
+    "saves_cents": 300,
+    "separate_cents": 3800,
+    "total_cents": 3500
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacademy": "plus",
+    "lynkschool": "pro"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 76000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 87000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 106000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 136000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 188000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 205000,
+      "tier": "max",
+      "total_cents": 260000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 55000,
+      "family": "lynkschool",
+      "tier": "pro"
+     }
+    ],
+    "saves_cents": 19000,
+    "separate_cents": 74000,
+    "total_cents": 55000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "pro",
+    "lynkcrm": "plus",
+    "lynkinv": "pro",
+    "lynkstat": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 0,
+      "tier": "pro",
+      "total_cents": 5100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 800,
+      "tier": "plus",
+      "total_cents": 5900
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 1900,
+      "tier": "plus",
+      "total_cents": 7000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 3000,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 8200,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 15400,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 5100,
+      "family": "lynkops",
+      "tier": "pro"
+     }
+    ],
+    "saves_cents": 500,
+    "separate_cents": 5600,
+    "total_cents": 5100
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkpos": "pro",
+    "lynkrewards": "pro"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 6500
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 7600
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3700,
+      "tier": "pro",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 9500
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 17700
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 16100,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 3500,
+      "family": "lynkpos",
+      "tier": "pro"
+     },
+     {
+      "cents": 900,
+      "family": "lynkrewards",
+      "tier": "pro"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 4400,
+    "total_cents": 4400
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacademy": "pro",
+    "lynkschool": "pro"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 76000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 87000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 106000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 136000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 188000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 205000,
+      "tier": "max",
+      "total_cents": 260000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 55000,
+      "family": "lynkschool",
+      "tier": "pro"
+     }
+    ],
+    "saves_cents": 49000,
+    "separate_cents": 104000,
+    "total_cents": 55000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "pro",
+    "lynkcrm": "plus",
+    "lynkinv": "max",
+    "lynkstat": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 300,
+      "tier": "plus",
+      "total_cents": 8800
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 1400,
+      "tier": "pro",
+      "total_cents": 9900
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 1400,
+      "tier": "plus",
+      "total_cents": 9900
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 4400,
+      "tier": "pro",
+      "total_cents": 12900
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 4800,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 12000,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 1900,
+      "family": "lynkacc",
+      "tier": "pro"
+     },
+     {
+      "cents": 600,
+      "family": "lynkcrm",
+      "tier": "plus"
+     },
+     {
+      "cents": 4800,
+      "family": "lynkinv",
+      "tier": "max"
+     },
+     {
+      "cents": 1200,
+      "family": "lynkstat",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 8500,
+    "total_cents": 8500
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkpos": "pro",
+    "lynkrewards": "max"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 7800
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 8900
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 4600,
+      "tier": "pro",
+      "total_cents": 10300
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 10800
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 19000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 14800,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 3500,
+      "family": "lynkpos",
+      "tier": "pro"
+     },
+     {
+      "cents": 2200,
+      "family": "lynkrewards",
+      "tier": "max"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 5700,
+    "total_cents": 5700
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacademy": "max",
+    "lynkschool": "pro"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 205000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 216000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 235000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 265000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 317000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 205000,
+      "tier": "max",
+      "total_cents": 389000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 129000,
+      "family": "lynkacademy",
+      "tier": "max"
+     },
+     {
+      "cents": 55000,
+      "family": "lynkschool",
+      "tier": "pro"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 184000,
+    "total_cents": 184000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "max",
+    "lynkcrm": "plus",
+    "lynkinv": "plus",
+    "lynkstat": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 0,
+      "tier": "plus",
+      "total_cents": 7000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 1100,
+      "tier": "plus",
+      "total_cents": 8100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 3000,
+      "tier": "pro",
+      "total_cents": 10000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 6000,
+      "tier": "pro",
+      "total_cents": 13000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 6300,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 13500,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 4900,
+      "family": "lynkacc",
+      "tier": "max"
+     },
+     {
+      "cents": 2100,
+      "family": "lynkops",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 400,
+    "separate_cents": 7400,
+    "total_cents": 7000
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkpos": "max",
+    "lynkrewards": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 11000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 12100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 14000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 8100,
+      "tier": "pro",
+      "total_cents": 17000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 11600,
+      "tier": "max",
+      "total_cents": 20500
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 22200
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 8900,
+      "family": "lynkpos",
+      "tier": "max"
+     }
+    ],
+    "saves_cents": 300,
+    "separate_cents": 9200,
+    "total_cents": 8900
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacademy": "plus",
+    "lynkschool": "max"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 160000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 171000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 190000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 220000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 272000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 205000,
+      "tier": "max",
+      "total_cents": 344000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 139000,
+      "family": "lynkschool",
+      "tier": "max"
+     }
+    ],
+    "saves_cents": 19000,
+    "separate_cents": 158000,
+    "total_cents": 139000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "max",
+    "lynkcrm": "plus",
+    "lynkinv": "pro",
+    "lynkstat": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 300,
+      "tier": "plus",
+      "total_cents": 8900
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 1400,
+      "tier": "pro",
+      "total_cents": 10000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 1400,
+      "tier": "plus",
+      "total_cents": 10000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 4400,
+      "tier": "pro",
+      "total_cents": 13000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 4700,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 11900,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 4900,
+      "family": "lynkacc",
+      "tier": "max"
+     },
+     {
+      "cents": 600,
+      "family": "lynkcrm",
+      "tier": "plus"
+     },
+     {
+      "cents": 1900,
+      "family": "lynkinv",
+      "tier": "pro"
+     },
+     {
+      "cents": 1200,
+      "family": "lynkstat",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 8600,
+    "total_cents": 8600
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkpos": "max",
+    "lynkrewards": "pro"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 11000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 12100
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 14000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 8100,
+      "tier": "pro",
+      "total_cents": 17000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 11600,
+      "tier": "max",
+      "total_cents": 20500
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 22200
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 8900,
+      "family": "lynkpos",
+      "tier": "max"
+     }
+    ],
+    "saves_cents": 900,
+    "separate_cents": 9800,
+    "total_cents": 8900
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacademy": "pro",
+    "lynkschool": "max"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 160000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 171000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 190000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 220000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 272000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 205000,
+      "tier": "max",
+      "total_cents": 344000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 139000,
+      "family": "lynkschool",
+      "tier": "max"
+     }
+    ],
+    "saves_cents": 49000,
+    "separate_cents": 188000,
+    "total_cents": 139000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynkacc": "max",
+    "lynkcrm": "plus",
+    "lynkinv": "max",
+    "lynkstat": "plus"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 300,
+      "tier": "plus",
+      "total_cents": 11800
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 1400,
+      "tier": "plus",
+      "total_cents": 12900
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 1800,
+      "tier": "max",
+      "total_cents": 13300
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [],
+      "more_cents": 3300,
+      "tier": "pro",
+      "total_cents": 14800
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 6300,
+      "tier": "pro",
+      "total_cents": 17800
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkchat",
+       "lynkgrow",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstock"
+      ],
+      "more_cents": 9000,
+      "tier": "max",
+      "total_cents": 20500
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 4900,
+      "family": "lynkacc",
+      "tier": "max"
+     },
+     {
+      "cents": 600,
+      "family": "lynkcrm",
+      "tier": "plus"
+     },
+     {
+      "cents": 4800,
+      "family": "lynkinv",
+      "tier": "max"
+     },
+     {
+      "cents": 1200,
+      "family": "lynkstat",
+      "tier": "plus"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 11500,
+    "total_cents": 11500
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkpos": "max",
+    "lynkrewards": "max"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 2100,
+      "tier": "plus",
+      "total_cents": 13200
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 3200,
+      "tier": "plus",
+      "total_cents": 14300
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 5100,
+      "tier": "pro",
+      "total_cents": 16200
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 8100,
+      "tier": "pro",
+      "total_cents": 19200
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 9400,
+      "tier": "max",
+      "total_cents": 20500
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 13300,
+      "tier": "max",
+      "total_cents": 24400
+     }
+    ],
+    "period": "month",
+    "picks": [
+     {
+      "cents": 8900,
+      "family": "lynkpos",
+      "tier": "max"
+     },
+     {
+      "cents": 2200,
+      "family": "lynkrewards",
+      "tier": "max"
+     }
+    ],
+    "saves_cents": 0,
+    "separate_cents": 11100,
+    "total_cents": 11100
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacademy": "max",
+    "lynkschool": "max"
+   },
+   "out": {
+    "currency": "USD",
+    "ok": true,
+    "options": [
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 21000,
+      "tier": "plus",
+      "total_cents": 160000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 32000,
+      "tier": "plus",
+      "total_cents": 171000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 51000,
+      "tier": "pro",
+      "total_cents": 190000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 81000,
+      "tier": "pro",
+      "total_cents": 220000
+     },
+     {
+      "bundle": "lynkops",
+      "extra": [
+       "lynkacc",
+       "lynkcrm",
+       "lynkinv",
+       "lynkstat"
+      ],
+      "more_cents": 133000,
+      "tier": "max",
+      "total_cents": 272000
+     },
+     {
+      "bundle": "lynksuite",
+      "extra": [
+       "lynkacc",
+       "lynkchat",
+       "lynkcrm",
+       "lynkgrow",
+       "lynkinv",
+       "lynkpos",
+       "lynkrewards",
+       "lynkstat",
+       "lynkstock"
+      ],
+      "more_cents": 205000,
+      "tier": "max",
+      "total_cents": 344000
+     }
+    ],
+    "period": "year",
+    "picks": [
+     {
+      "cents": 139000,
+      "family": "lynkschool",
+      "tier": "max"
+     }
+    ],
+    "saves_cents": 129000,
+    "separate_cents": 268000,
+    "total_cents": 139000
+   },
+   "yearly": true
+  },
+  {
+   "needs": {
+    "lynksuite": "plus"
+   },
+   "out": {
+    "ok": false,
+    "problems": [
+     "lynksuite: not a product a plan can be found for"
+    ]
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "nothing": "plus"
+   },
+   "out": {
+    "ok": false,
+    "problems": [
+     "nothing: not a product a plan can be found for"
+    ]
+   },
+   "yearly": false
+  },
+  {
+   "needs": {
+    "lynkacc": "gold"
+   },
+   "out": {
+    "ok": false,
+    "problems": [
+     "lynkacc: no plan called gold"
+    ]
+   },
+   "yearly": false
+  }
+ ],
+ "currency": "USD",
+ "data": {
+  "bundles": {
+   "lynkops": [
+    "lynkacc",
+    "lynkinv",
+    "lynkcrm",
+    "lynkstat"
+   ],
+   "lynksuite": [
+    "lynkpos",
+    "lynkacc",
+    "lynkinv",
+    "lynkcrm",
+    "lynkstock",
+    "lynkrewards",
+    "lynkstat",
+    "lynkgrow",
+    "lynkchat",
+    "lynkops"
+   ]
+  },
+  "families": {
+   "lynkacademy": {
+    "cents": [
+     0,
+     1900,
+     4900,
+     12900
+    ],
+    "kind": "office",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkacc": {
+    "cents": [
+     0,
+     600,
+     1900,
+     4900
+    ],
+    "kind": "merchant",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkassist": {
+    "cents": [
+     0,
+     600,
+     1500,
+     3500
+    ],
+    "kind": "merchant",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkattend": {
+    "cents": [
+     0,
+     4950,
+     9500,
+     17900
+    ],
+    "kind": "people",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkbet": {
+    "cents": [
+     0,
+     700,
+     1900,
+     4500
+    ],
+    "kind": "merchant",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkbooking": {
+    "cents": [
+     0,
+     199,
+     399,
+     799
+    ],
+    "kind": "consumer",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkcctv": {
+    "cents": [
+     0,
+     1900,
+     5900,
+     14900
+    ],
+    "kind": "security",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkchat": {
+    "cents": [
+     0,
+     400,
+     1100,
+     2700
+    ],
+    "kind": "merchant",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkcrm": {
+    "cents": [
+     0,
+     600,
+     1900,
+     4900
+    ],
+    "kind": "merchant",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkdev": {
+    "cents": [
+     0,
+     50000,
+     250000,
+     1500000
+    ],
+    "kind": "developer",
+    "tiers": [
+     "free",
+     "starter",
+     "business",
+     "enterprise"
+    ]
+   },
+   "lynkessential": {
+    "cents": [
+     0,
+     299,
+     599,
+     1199
+    ],
+    "kind": "consumer",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkexchange": {
+    "cents": [
+     0,
+     900,
+     2900,
+     7900
+    ],
+    "kind": "money",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkfiles": {
+    "cents": [
+     0,
+     400,
+     1100,
+     2900
+    ],
+    "kind": "office",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkgate": {
+    "cents": [
+     0,
+     2900,
+     8900,
+     24900
+    ],
+    "kind": "security",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkgrow": {
+    "cents": [
+     0,
+     400,
+     1200,
+     3200
+    ],
+    "kind": "merchant",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkguard": {
+    "cents": [
+     0,
+     1500,
+     4900,
+     14900
+    ],
+    "kind": "movement",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkhr": {
+    "cents": [
+     0,
+     900,
+     2900,
+     7900
+    ],
+    "kind": "office",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkinv": {
+    "cents": [
+     0,
+     700,
+     1900,
+     4800
+    ],
+    "kind": "merchant",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkjobs": {
+    "cents": [
+     0,
+     1500,
+     4500,
+     12900
+    ],
+    "kind": "office",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkmotion_air": {
+    "cents": [
+     0,
+     2900,
+     9900,
+     29900
+    ],
+    "kind": "movement",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkmotion_land": {
+    "cents": [
+     0,
+     1500,
+     4900,
+     14900
+    ],
+    "kind": "movement",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkmotion_sea": {
+    "cents": [
+     0,
+     1900,
+     6900,
+     19900
+    ],
+    "kind": "movement",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkops": {
+    "cents": [
+     0,
+     2100,
+     5100,
+     13300
+    ],
+    "kind": "bundle",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkpos": {
+    "cents": [
+     0,
+     1500,
+     3500,
+     8900
+    ],
+    "kind": "merchant",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkproject": {
+    "cents": [
+     0,
+     500,
+     1500,
+     3900
+    ],
+    "kind": "office",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkproperty": {
+    "cents": [
+     0,
+     900,
+     2900,
+     7900
+    ],
+    "kind": "office",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkqueue": {
+    "cents": [
+     0,
+     5500,
+     11500,
+     24900
+    ],
+    "kind": "people",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkrewards": {
+    "cents": [
+     0,
+     300,
+     900,
+     2200
+    ],
+    "kind": "merchant",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkschool": {
+    "cents": [
+     0,
+     1900,
+     5500,
+     13900
+    ],
+    "kind": "office",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynksentry": {
+    "cents": [
+     0,
+     900,
+     2900,
+     7900
+    ],
+    "kind": "movement",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkstat": {
+    "cents": [
+     0,
+     1200,
+     2900,
+     7900
+    ],
+    "kind": "merchant",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkstock": {
+    "cents": [
+     0,
+     300,
+     900,
+     2200
+    ],
+    "kind": "merchant",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynksuite": {
+    "cents": [
+     0,
+     3200,
+     8100,
+     20500
+    ],
+    "kind": "suite",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynksurvey": {
+    "cents": [
+     0,
+     5900,
+     15500,
+     24900
+    ],
+    "kind": "people",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynktrace": {
+    "cents": [
+     0,
+     900,
+     2900,
+     7900
+    ],
+    "kind": "movement",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkvcard": {
+    "cents": [
+     0,
+     400,
+     1200,
+     3000
+    ],
+    "kind": "merchant",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkvote": {
+    "cents": [
+     0,
+     900,
+     2900,
+     9900
+    ],
+    "kind": "people",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   }
+  },
+  "includes": [
+   {
+    "gives": {
+     "lynkrewards": "pro"
+    },
+    "src": "lynkpos",
+    "tier": "max"
+   },
+   {
+    "gives": {
+     "lynkrewards": "plus"
+    },
+    "src": "lynkpos",
+    "tier": "pro"
+   },
+   {
+    "gives": {
+     "lynkacademy": "max"
+    },
+    "src": "lynkschool",
+    "tier": "max"
+   },
+   {
+    "gives": {
+     "lynkacademy": "plus"
+    },
+    "src": "lynkschool",
+    "tier": "plus"
+   },
+   {
+    "gives": {
+     "lynkacademy": "pro"
+    },
+    "src": "lynkschool",
+    "tier": "pro"
+   }
+  ],
+  "kinds": [
+   "bundle",
+   "suite"
+  ],
+  "ops": [
+   "lynkacc",
+   "lynkinv",
+   "lynkcrm",
+   "lynkstat"
+  ],
+  "yearly_months": 10
+ }
+}
