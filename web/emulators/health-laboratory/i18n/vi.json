@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "e00a4cbf5931e75fc34e3a6a5476fb3f64368d81b50a294f58afa7eb2856f903",
+ "source_sha256": "9579f9d26fa8e8dc1b95d27be82c07eb6c101a388f2c34fcef1a2f4c2d8053dc",
  "texts": {
   "lb_above": "Trên mức thường",
   "lb_asked_by": "Do {name} đề xuất",
@@ -38,7 +38,6 @@
   "lb_no_number": "Không có mẫu nào mang số này.",
   "lb_nobody": "Không ai đang chờ.",
   "lb_none": "Chưa ghi gì.",
-  "lb_not_checked": "Chưa khám",
   "lb_not_possible": "Giá trị này không thể có.",
   "lb_not_seen": "Chưa ai xem",
   "lb_not_used": "Không dùng kết quả này",

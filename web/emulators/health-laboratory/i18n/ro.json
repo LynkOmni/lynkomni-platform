@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "e00a4cbf5931e75fc34e3a6a5476fb3f64368d81b50a294f58afa7eb2856f903",
+ "source_sha256": "9579f9d26fa8e8dc1b95d27be82c07eb6c101a388f2c34fcef1a2f4c2d8053dc",
  "texts": {
   "lb_above": "Peste obișnuit",
   "lb_asked_by": "Cerut de {name}",
@@ -38,7 +38,6 @@
   "lb_no_number": "Nicio probă nu are acest număr.",
   "lb_nobody": "Nu așteaptă nimeni.",
   "lb_none": "Nimic notat.",
-  "lb_not_checked": "Neverificat încă",
   "lb_not_possible": "Această valoare nu este posibilă.",
   "lb_not_seen": "Încă nevăzut",
   "lb_not_used": "Nu folosi acest rezultat",

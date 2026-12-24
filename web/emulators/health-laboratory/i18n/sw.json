@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "e00a4cbf5931e75fc34e3a6a5476fb3f64368d81b50a294f58afa7eb2856f903",
+ "source_sha256": "9579f9d26fa8e8dc1b95d27be82c07eb6c101a388f2c34fcef1a2f4c2d8053dc",
  "texts": {
   "lb_above": "Juu ya kawaida",
   "lb_asked_by": "Imeombwa na {name}",
@@ -38,7 +38,6 @@
   "lb_no_number": "Hakuna sampuli yenye namba hii.",
   "lb_nobody": "Hakuna anayesubiri.",
   "lb_none": "Hakuna kilichoandikwa.",
-  "lb_not_checked": "Bado hajapimwa",
   "lb_not_possible": "Thamani hii haiwezekani.",
   "lb_not_seen": "Bado hayajaonwa",
   "lb_not_used": "Usitumie matokeo haya",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "e00a4cbf5931e75fc34e3a6a5476fb3f64368d81b50a294f58afa7eb2856f903",
+ "source_sha256": "9579f9d26fa8e8dc1b95d27be82c07eb6c101a388f2c34fcef1a2f4c2d8053dc",
  "texts": {
   "lb_above": "Ngaphezu kokujwayelekile",
   "lb_asked_by": "Kucelwe ngu-{name}",
@@ -38,7 +38,6 @@
   "lb_no_number": "Alikho isampula elinale nombolo.",
   "lb_nobody": "Akekho olindile.",
   "lb_none": "Akukho okubhaliwe.",
-  "lb_not_checked": "Akakahlolwa",
   "lb_not_possible": "Leli nani alinakwenzeka.",
   "lb_not_seen": "Akukabonwa",
   "lb_not_used": "Ungawusebenzisi lo mphumela",

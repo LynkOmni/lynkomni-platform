@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "e00a4cbf5931e75fc34e3a6a5476fb3f64368d81b50a294f58afa7eb2856f903",
+ "source_sha256": "9579f9d26fa8e8dc1b95d27be82c07eb6c101a388f2c34fcef1a2f4c2d8053dc",
  "texts": {
   "lb_above": "Iznad uobičajenog",
   "lb_asked_by": "Zatražio {name}",
@@ -38,7 +38,6 @@
   "lb_no_number": "Nijedan uzorak nema ovaj broj.",
   "lb_nobody": "Nitko ne čeka.",
   "lb_none": "Ništa nije zapisano.",
-  "lb_not_checked": "Još nije pregledano",
   "lb_not_possible": "Ova vrijednost nije moguća.",
   "lb_not_seen": "Još nije viđeno",
   "lb_not_used": "Nemoj koristiti ovaj nalaz",

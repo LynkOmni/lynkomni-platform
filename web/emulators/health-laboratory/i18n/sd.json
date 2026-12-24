@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "e00a4cbf5931e75fc34e3a6a5476fb3f64368d81b50a294f58afa7eb2856f903",
+ "source_sha256": "9579f9d26fa8e8dc1b95d27be82c07eb6c101a388f2c34fcef1a2f4c2d8053dc",
  "texts": {
   "lb_above": "معمول کان وڌيڪ",
   "lb_asked_by": "درخواست ڏيندڙ: {name}",
@@ -38,7 +38,6 @@
   "lb_no_number": "ڪنهن نموني جو هي نمبر ناهي۔",
   "lb_nobody": "ڪو به انتظار ۾ ناهي.",
   "lb_none": "ڪجهه لکيل ناهي۔",
-  "lb_not_checked": "اڃا معائنو نه ٿيو",
   "lb_not_possible": "هي قدر ممڪن ناهي۔",
   "lb_not_seen": "اڃا نه ڏٺل",
   "lb_not_used": "هي نتيجو استعمال نه ڪريو",

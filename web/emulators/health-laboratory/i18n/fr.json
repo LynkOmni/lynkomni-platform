@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "e00a4cbf5931e75fc34e3a6a5476fb3f64368d81b50a294f58afa7eb2856f903",
+ "source_sha256": "9579f9d26fa8e8dc1b95d27be82c07eb6c101a388f2c34fcef1a2f4c2d8053dc",
  "texts": {
   "lb_above": "Au-dessus de l’habituel",
   "lb_asked_by": "Demandé par {name}",
@@ -38,7 +38,6 @@
   "lb_no_number": "Aucun échantillon n’a ce numéro.",
   "lb_nobody": "Personne n'attend.",
   "lb_none": "Rien de noté.",
-  "lb_not_checked": "Pas encore examiné",
   "lb_not_possible": "Cette valeur est impossible.",
   "lb_not_seen": "Pas encore vu",
   "lb_not_used": "Ne pas utiliser ce résultat",

@@ -16,6 +16,8 @@ export interface MedStray { id: string; no: string; test: string; value: number;
 
 /** 41 with one place is "4.1"; no fractions are ever calculated. */
 export function medValueText(v: number, places: number, dot = "."): string { const s = String(Math.abs(v)).padStart(places + 1, "0"); return `${v < 0 ? "-" : ""}${places ? `${s.slice(0, -places)}${dot}${s.slice(-places)}` : s}`; }
+/** A value and its unit stay in this order inside right-to-left text too: "6.8 mmol/L", never "mmol/L 6.8". */
+export const medKeepOrder = (text: string, dir: "ltr" | "rtl"): string => (dir === "rtl" ? `\u2066${text}\u2069` : text);
 /** "4.1" or "4,1" with one place is 41; more digits than the test has are refused, never rounded. */
 export function medValueRead(s: string, places: number): number | null { const m = /^(\d{1,7})(?:[.,٫](\d+))?$/.exec(s.trim()); if (!m || (m[2]?.length ?? 0) > places) return null; return Number(m[1]! + (m[2] ?? "").padEnd(places, "0")); }
 

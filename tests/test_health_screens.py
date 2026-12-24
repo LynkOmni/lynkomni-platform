@@ -204,6 +204,12 @@ class HealthScreens(unittest.TestCase):
         self.assertIn(w["lb_tick_first"], screen())                                # the name is asked before the tube
         self.assertEqual(self.errors, [])
 
+    def test_a_value_keeps_its_unit_behind_it_in_arabic(self):
+        pg = self.page("health-laboratory")
+        pg.eval_on_selector('[data-ctl="lang"]', "s => { s.value = 'ar'; s.dispatchEvent(new Event('change', { bubbles: true })); }")
+        self.sign(pg, "leo"); self.tap(pg, "view:done")
+        self.assertIn("\u20664.1 mmol/L\u2069", pg.inner_text("#screen"))
+
     def test_the_laboratory_duress_pin_shows_nobody(self):
         pg = self.page("health-laboratory")
         self.sign(pg, "leo", "8642")

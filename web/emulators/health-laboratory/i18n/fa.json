@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "e00a4cbf5931e75fc34e3a6a5476fb3f64368d81b50a294f58afa7eb2856f903",
+ "source_sha256": "9579f9d26fa8e8dc1b95d27be82c07eb6c101a388f2c34fcef1a2f4c2d8053dc",
  "texts": {
   "lb_above": "بیشتر از معمول",
   "lb_asked_by": "درخواست‌کننده: {name}",
@@ -38,7 +38,6 @@
   "lb_no_number": "هیچ نمونه‌ای این شماره را ندارد.",
   "lb_nobody": "کسی منتظر نیست.",
   "lb_none": "چیزی ثبت نشده است.",
-  "lb_not_checked": "هنوز معاینه نشده",
   "lb_not_possible": "این مقدار ممکن نیست.",
   "lb_not_seen": "هنوز دیده نشده",
   "lb_not_used": "از این نتیجه استفاده نشود",

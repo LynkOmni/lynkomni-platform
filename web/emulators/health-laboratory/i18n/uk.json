@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "e00a4cbf5931e75fc34e3a6a5476fb3f64368d81b50a294f58afa7eb2856f903",
+ "source_sha256": "9579f9d26fa8e8dc1b95d27be82c07eb6c101a388f2c34fcef1a2f4c2d8053dc",
  "texts": {
   "lb_above": "Вище звичайного",
   "lb_asked_by": "Запитав: {name}",
@@ -38,7 +38,6 @@
   "lb_no_number": "Зразка з таким номером немає.",
   "lb_nobody": "Ніхто не чекає.",
   "lb_none": "Нічого не записано.",
-  "lb_not_checked": "Ще не оглянуто",
   "lb_not_possible": "Такого значення бути не може.",
   "lb_not_seen": "Ще не переглянуто",
   "lb_not_used": "Не використовувати цей результат",

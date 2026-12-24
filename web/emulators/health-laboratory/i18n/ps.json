@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "e00a4cbf5931e75fc34e3a6a5476fb3f64368d81b50a294f58afa7eb2856f903",
+ "source_sha256": "9579f9d26fa8e8dc1b95d27be82c07eb6c101a388f2c34fcef1a2f4c2d8053dc",
  "texts": {
   "lb_above": "له معمول لوړ",
   "lb_asked_by": "غوښتونکی: {name}",
@@ -38,7 +38,6 @@
   "lb_no_number": "هېڅ نمونه دا شمېره نه لري.",
   "lb_nobody": "هېڅوک په تمه نه دی.",
   "lb_none": "هېڅ نه دي لیکل شوي.",
-  "lb_not_checked": "لا نه دی کتل شوی",
   "lb_not_possible": "دا ارزښت ممکن نه دی.",
   "lb_not_seen": "لا نه دی لیدل شوی",
   "lb_not_used": "دا پایله مه کاروئ",

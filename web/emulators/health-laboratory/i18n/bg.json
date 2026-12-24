@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "e00a4cbf5931e75fc34e3a6a5476fb3f64368d81b50a294f58afa7eb2856f903",
+ "source_sha256": "9579f9d26fa8e8dc1b95d27be82c07eb6c101a388f2c34fcef1a2f4c2d8053dc",
  "texts": {
   "lb_above": "Над обичайното",
   "lb_asked_by": "Поискано от {name}",
@@ -38,7 +38,6 @@
   "lb_no_number": "Няма проба с този номер.",
   "lb_nobody": "Никой не чака.",
   "lb_none": "Нищо не е записано.",
-  "lb_not_checked": "Още непрегледан",
   "lb_not_possible": "Тази стойност не е възможна.",
   "lb_not_seen": "Още невидян",
   "lb_not_used": "Не използвай този резултат",

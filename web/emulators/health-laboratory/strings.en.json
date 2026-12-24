@@ -14,7 +14,6 @@
  "lb_control_again": "Clean the machine and measure it again.",
  "lb_passed": "Passed",
  "lb_failed": "Not passed",
- "lb_not_checked": "Not checked yet",
  "lb_machine": "From the machine",
  "lb_stray_note": "These results fit no tube. A person reads the tube; we never guess.",
  "lb_not_used": "Do not use this result",

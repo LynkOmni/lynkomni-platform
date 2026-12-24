@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "e00a4cbf5931e75fc34e3a6a5476fb3f64368d81b50a294f58afa7eb2856f903",
+ "source_sha256": "9579f9d26fa8e8dc1b95d27be82c07eb6c101a388f2c34fcef1a2f4c2d8053dc",
  "texts": {
   "lb_above": "সাধারণের উপরে",
   "lb_asked_by": "অনুরোধ করেছেন {name}",
@@ -38,7 +38,6 @@
   "lb_no_number": "কোনো নমুনার এই নম্বর নেই।",
   "lb_nobody": "কেউ অপেক্ষায় নেই।",
   "lb_none": "কিছু লেখা নেই।",
-  "lb_not_checked": "এখনও দেখা হয়নি",
   "lb_not_possible": "এই মান সম্ভব নয়।",
   "lb_not_seen": "এখনও কেউ দেখেনি",
   "lb_not_used": "এই ফল ব্যবহার করবেন না",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "e00a4cbf5931e75fc34e3a6a5476fb3f64368d81b50a294f58afa7eb2856f903",
+ "source_sha256": "9579f9d26fa8e8dc1b95d27be82c07eb6c101a388f2c34fcef1a2f4c2d8053dc",
  "texts": {
   "lb_above": "Above usual",
   "lb_asked_by": "Asked by {name}",
@@ -38,7 +38,6 @@
   "lb_no_number": "No sample has this number.",
   "lb_nobody": "Nobody is waiting.",
   "lb_none": "Nothing written down.",
-  "lb_not_checked": "Not checked yet",
   "lb_not_possible": "This value is not possible.",
   "lb_not_seen": "Not seen yet",
   "lb_not_used": "Do not use this result",

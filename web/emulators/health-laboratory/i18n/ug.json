@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "e00a4cbf5931e75fc34e3a6a5476fb3f64368d81b50a294f58afa7eb2856f903",
+ "source_sha256": "9579f9d26fa8e8dc1b95d27be82c07eb6c101a388f2c34fcef1a2f4c2d8053dc",
  "texts": {
   "lb_above": "ئادەتتىكىدىن يۇقىرى",
   "lb_asked_by": "ئىلتىماسچى: {name}",
@@ -38,7 +38,6 @@
   "lb_no_number": "بۇ نومۇرلۇق ئەۋرىشكە يوق.",
   "lb_nobody": "ھېچكىم ساقلىمايۋاتىدۇ.",
   "lb_none": "ھېچنېمە يېزىلمىغان.",
-  "lb_not_checked": "تېخى تەكشۈرۈلمىدى",
   "lb_not_possible": "بۇ قىممەت مۇمكىن ئەمەس.",
   "lb_not_seen": "تېخى كۆرۈلمىدى",
   "lb_not_used": "بۇ نەتىجىنى ئىشلەتمەسلىك",

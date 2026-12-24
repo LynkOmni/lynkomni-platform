@@ -18,6 +18,7 @@ import { qrSvg } from "../../../ts/src/qr.js";
 import { LiveMed } from "../../../ts/src/medcare.js";
 import type { MedRole } from "../../../ts/src/medcare.js";
 
+import { medKeepOrder } from "../../../ts/src/medlab.js";
 import { MED_SAMPLE_LIMITS, medSampleTest } from "../../../ts/src/medsample.js";
 
 declare const DATA: Build;
@@ -47,7 +48,7 @@ function seed(): void {
 }
 const num = (n: number): string => new Intl.NumberFormat(C.locale()).format(n);
 /** A value with its unit, in the reader's own way of writing numbers. */
-const val = (x: string, v: number): string => { const m = medSampleTest(x), n = new Intl.NumberFormat(C.locale(), { minimumFractionDigits: m.places, maximumFractionDigits: m.places }).format(v / 10 ** m.places); return `${n} ${m.unit}`; };
+const val = (x: string, v: number): string => { const m = medSampleTest(x), n = new Intl.NumberFormat(C.locale(), { minimumFractionDigits: m.places, maximumFractionDigits: m.places }).format(v / 10 ** m.places); return medKeepOrder(`${n} ${m.unit}`, W.dir()); };
 const day = (m: number): string => C.date(m * 60_000);
 const placeWord = (p: string): string => t(p === "lake" ? "mh_p_lake" : "mh_p_north");
 const roleWord = (r: MedRole): string => t(r === "doctor" ? "role_doctor" : r === "nurse" ? "role_nurse" : r === "reception" ? "role_reception" : r === "pharmacist" ? "role_pharmacist" : "role_laboratory");

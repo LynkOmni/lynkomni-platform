@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "e00a4cbf5931e75fc34e3a6a5476fb3f64368d81b50a294f58afa7eb2856f903",
+ "source_sha256": "9579f9d26fa8e8dc1b95d27be82c07eb6c101a388f2c34fcef1a2f4c2d8053dc",
  "texts": {
   "lb_above": "Sama da yadda aka saba",
   "lb_asked_by": "{name} ne ya nema",
@@ -38,7 +38,6 @@
   "lb_no_number": "Babu samfuri mai wannan lamba.",
   "lb_nobody": "Babu mai jira.",
   "lb_none": "Ba a rubuta komai ba.",
-  "lb_not_checked": "Ba a duba shi ba tukuna",
   "lb_not_possible": "Wannan adadi ba zai yiwu ba.",
   "lb_not_seen": "Ba a gani ba tukuna",
   "lb_not_used": "Kada a yi amfani da wannan sakamako",

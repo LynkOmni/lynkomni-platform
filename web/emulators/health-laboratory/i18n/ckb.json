@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "e00a4cbf5931e75fc34e3a6a5476fb3f64368d81b50a294f58afa7eb2856f903",
+ "source_sha256": "9579f9d26fa8e8dc1b95d27be82c07eb6c101a388f2c34fcef1a2f4c2d8053dc",
  "texts": {
   "lb_above": "لە سەرووی ئاسایی",
   "lb_asked_by": "داواکار: {name}",
@@ -38,7 +38,6 @@
   "lb_no_number": "هیچ نموونەیەک ئەم ژمارەیەی نییە.",
   "lb_nobody": "کەس چاوەڕێ نییە.",
   "lb_none": "هیچ نەنووسراوە.",
-  "lb_not_checked": "هێشتا نەبینراوە",
   "lb_not_possible": "ئەم بەهایە گونجاو نییە.",
   "lb_not_seen": "هێشتا نەبینراوە لەلایەن کەسەوە",
   "lb_not_used": "ئەم ئەنجامە بەکار مەهێنە",

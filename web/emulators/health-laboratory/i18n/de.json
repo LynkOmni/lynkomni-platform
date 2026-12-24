@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "e00a4cbf5931e75fc34e3a6a5476fb3f64368d81b50a294f58afa7eb2856f903",
+ "source_sha256": "9579f9d26fa8e8dc1b95d27be82c07eb6c101a388f2c34fcef1a2f4c2d8053dc",
  "texts": {
   "lb_above": "Über dem Üblichen",
   "lb_asked_by": "Angefragt von {name}",
@@ -38,7 +38,6 @@
   "lb_no_number": "Keine Probe hat diese Nummer.",
   "lb_nobody": "Niemand wartet.",
   "lb_none": "Nichts notiert.",
-  "lb_not_checked": "Noch nicht untersucht",
   "lb_not_possible": "Dieser Wert ist nicht möglich.",
   "lb_not_seen": "Noch nicht gesehen",
   "lb_not_used": "Dieses Ergebnis nicht verwenden",

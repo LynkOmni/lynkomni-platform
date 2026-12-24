@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "e00a4cbf5931e75fc34e3a6a5476fb3f64368d81b50a294f58afa7eb2856f903",
+ "source_sha256": "9579f9d26fa8e8dc1b95d27be82c07eb6c101a388f2c34fcef1a2f4c2d8053dc",
  "texts": {
   "lb_above": "Hejuru y’ibisanzwe",
   "lb_asked_by": "Byasabwe na {name}",
@@ -38,7 +38,6 @@
   "lb_no_number": "Nta cyitegererezo gifite iyi nomero.",
   "lb_nobody": "Nta wutegereje.",
   "lb_none": "Nta cyanditswe.",
-  "lb_not_checked": "Ntarasuzumwa",
   "lb_not_possible": "Iyi mibare ntishoboka.",
   "lb_not_seen": "Ntikirabonwa",
   "lb_not_used": "Ntukoreshe iki gisubizo",

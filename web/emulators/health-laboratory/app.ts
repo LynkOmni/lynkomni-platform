@@ -25,7 +25,7 @@ import { HwSim, hardwareLineHtml, hardwarePanelHtml, intakeSheetHtml } from "../
 import { medEvent } from "../../../ts/src/medreach.js";
 
 
-import { LiveLab, medValueRead } from "../../../ts/src/medlab.js";
+import { LiveLab, medKeepOrder, medValueRead } from "../../../ts/src/medlab.js";
 import type { MedLabLine } from "../../../ts/src/medlab.js";
 import { MED_SAMPLE_LIMITS, MED_SAMPLE_TESTS, medSampleTest } from "../../../ts/src/medsample.js";
 
@@ -87,7 +87,7 @@ const num = (n: number): string => new Intl.NumberFormat(C.locale()).format(n);
 const testWord = (x: string): string => t(x === "potassium" ? "lb_t_potassium" : x === "haemoglobin" ? "lb_t_haemoglobin" : "lb_t_glucose");
 /** A value with its unit, in the reader's own way of writing numbers. */
 const bare = (x: string, v: number): string => { const p = medSampleTest(x).places; return new Intl.NumberFormat(C.locale(), { minimumFractionDigits: p, maximumFractionDigits: p }).format(v / 10 ** p); };
-const val = (x: string, v: number): string => `${bare(x, v)} ${medSampleTest(x).unit}`;
+const val = (x: string, v: number): string => medKeepOrder(`${bare(x, v)} ${medSampleTest(x).unit}`, W.dir());
 
 const DSH = panelShell({
   st: S, t, icon: (id) => icon(id), clock: (ms) => C.clock(ms),
@@ -143,8 +143,8 @@ function one(): string {
   return `${head}${wait || card("type", t("lb_result"), `${info}${enter(t("lb_save"), true)}`)}${card("away", t("lb_other_lab"), `<div class="inline">${field("place", t("lb_which_lab"), t("lb_p_lake"), { max: 80 })}${btn("away", t("lb_send"))}</div>`)}${refuse}${tube}`;
 }
 function control(): string {
-  return `<h2>${esc(t("lb_controls"))}</h2><p class="sub">${esc(t("lb_control_note"))}</p>${notice()}${hidden() ? "" : MED_SAMPLE_TESTS.map((x) => { const c = L.lastControl(x.id), ok = L.ready(x.id); return card(`q${x.id}`, testWord(x.id), `<p>${ok ? `<span class="tri tri-green">${icon("ui-check")}${esc(t("lb_passed"))}</span>` : c && !c.passed ? `<span class="tri tri-red">${icon("ui-warning")}${esc(t("lb_failed"))}</span>` : `<span class="tri">${esc(t("lb_not_checked"))}</span>`} <span class="sub">${c ? esc(`${val(x.id, c.value)} · ${who(c.by)} · ${C.date(c.at * 60_000)}, ${C.clock(c.at * 60_000)}`) : ""}</span></p>
-    <div class="inline">${field(`c_${x.id}`, `${bare(x.id, x.control.low)} – ${val(x.id, x.control.high)}`, bare(x.id, x.control.low), { max: 8 })}${btn(`control:${x.id}`, t("lb_save"), !ok)}</div>`); }).join("")}`;
+  return `<h2>${esc(t("lb_controls"))}</h2><p class="sub">${esc(t("lb_control_note"))}</p>${notice()}${hidden() ? "" : MED_SAMPLE_TESTS.map((x) => { const c = L.lastControl(x.id), ok = L.ready(x.id); return card(`q${x.id}`, testWord(x.id), `<p>${ok ? `<span class="tri tri-green">${icon("ui-check")}${esc(t("lb_passed"))}</span>` : c && !c.passed ? `<span class="tri tri-red">${icon("ui-warning")}${esc(t("lb_failed"))}</span>` : `<span class="tri">${esc(t("lb_control_first"))}</span>`} <span class="sub">${c ? esc(`${val(x.id, c.value)} · ${who(c.by)} · ${C.date(c.at * 60_000)}, ${C.clock(c.at * 60_000)}`) : ""}</span></p>
+    <div class="inline">${field(`c_${x.id}`, medKeepOrder(`${bare(x.id, x.control.low)} – ${bare(x.id, x.control.high)} ${x.unit}`, W.dir()), bare(x.id, x.control.low), { max: 8 })}${btn(`control:${x.id}`, t("lb_save"), !ok)}</div>`); }).join("")}`;
 }
 function machine(): string {
   const all = hidden() ? [] : L.strays();

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "e00a4cbf5931e75fc34e3a6a5476fb3f64368d81b50a294f58afa7eb2856f903",
+ "source_sha256": "9579f9d26fa8e8dc1b95d27be82c07eb6c101a388f2c34fcef1a2f4c2d8053dc",
  "texts": {
   "lb_above": "보통보다 높음",
   "lb_asked_by": "요청자: {name}",
@@ -38,7 +38,6 @@
   "lb_no_number": "이 번호의 검체가 없습니다.",
   "lb_nobody": "기다리는 사람이 없습니다.",
   "lb_none": "적힌 것이 없습니다.",
-  "lb_not_checked": "아직 확인 안 함",
   "lb_not_possible": "있을 수 없는 값입니다.",
   "lb_not_seen": "아직 아무도 안 봄",
   "lb_not_used": "이 결과 쓰지 않기",

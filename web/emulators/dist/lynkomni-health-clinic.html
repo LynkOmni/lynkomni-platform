@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-aIHFsW8OxiDMBJLGSMbb/iq502HloGV/oyACLZnC5vs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-f9rbdL6GUqp97XT5XLqXKZX8dmmaTOJ6jXdKIv7mzT8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clinic on LynkTab</title>
 <meta name="description" content="Interactive emulator of a clinic's tablet: reception, nurse, doctor, pharmacist and laboratory, each with their own PIN and their own part.">
@@ -10272,6 +10272,7 @@ class LivePharmacy {
 
 const LB = HEALTH_REG.laboratory, lbNo = (why) => ({ ok: false, why });
 function medValueText(v, places, dot = ".") { const s = String(Math.abs(v)).padStart(places + 1, "0"); return `${v < 0 ? "-" : ""}${places ? `${s.slice(0, -places)}${dot}${s.slice(-places)}` : s}`; }
+const medKeepOrder = (text, dir) => (dir === "rtl" ? `\u2066${text}\u2069` : text);
 function medValueRead(s, places) { const m = /^(\d{1,7})(?:[.,٫](\d+))?$/.exec(s.trim()); if (!m || (m[2]?.length ?? 0) > places)
     return null; return Number(m[1] + (m[2] ?? "").padEnd(places, "0")); }
 class LiveLab {
@@ -11244,7 +11245,7 @@ const PATH = { waiting: "/health/waiting", patient: "/health/visit", tests: "/he
 const tabWord = (v) => t(v === "waiting" ? "hc_waiting" : v === "tests" ? "hc_tests" : v === "medicines" ? "hc_medicines" : "hc_open");
 const name = (p) => NAMES[p] ?? NAMES[M.id(p)] ?? "";
 const testWord = (x) => t(x === "potassium" ? "hc_t_potassium" : x === "haemoglobin" ? "hc_t_haemoglobin" : "hc_t_glucose");
-const val = (x, v) => { const m = medSampleTest(x), n = new Intl.NumberFormat(C.locale(), { minimumFractionDigits: m.places, maximumFractionDigits: m.places }).format(v / 10 ** m.places); return `${n} ${m.unit}`; };
+const val = (x, v) => { const m = medSampleTest(x), n = new Intl.NumberFormat(C.locale(), { minimumFractionDigits: m.places, maximumFractionDigits: m.places }).format(v / 10 ** m.places); return medKeepOrder(`${n} ${m.unit}`, W.dir()); };
 const num = (n) => new Intl.NumberFormat(C.locale()).format(n);
 const colourWord = (c) => t(c === "red" ? "hc_c_red" : c === "orange" ? "hc_c_orange" : c === "yellow" ? "hc_c_yellow" : "hc_c_green");
 const colourTag = (c) => `<span class="tri tri-${c}">${esc(colourWord(c))}</span>`;
@@ -11313,7 +11314,7 @@ function medicines() {
 }
 function tests() {
     const all = hidden() ? [] : M.orders(), todo = all.filter((o) => o.result === null);
-    return `<h2>${esc(t("hc_tests"))}</h2>${notice()}${card("todo", t("hc_to_do"), todo.length ? `<ul data-order="fixed" data-why="time_size">${todo.map((o) => `<li class="row"><div><strong>${esc(name(o.p))} · ${esc(testWord(o.test))}</strong><span class="sub">${esc(t("hc_asked_by", { name: who(o.by) }))}</span></div><div class="inline">${field(`r_${o.id}`, `${t("hc_result")} (${medSampleTest(o.test).unit})`, val(o.test, medSampleTest(o.test).usual.low).split(" ")[0], { max: 8 })}${btn(`result:${o.id}`, t("hc_release"), true)}</div></li>`).join("")}</ul>` : `<p class="sub">${esc(t("hc_none"))}</p>`)}
+    return `<h2>${esc(t("hc_tests"))}</h2>${notice()}${card("todo", t("hc_to_do"), todo.length ? `<ul data-order="fixed" data-why="time_size">${todo.map((o) => `<li class="row"><div><strong>${esc(name(o.p))} · ${esc(testWord(o.test))}</strong><span class="sub">${esc(t("hc_asked_by", { name: who(o.by) }))}</span></div><div class="inline">${field(`r_${o.id}`, `${t("hc_result")} (${medSampleTest(o.test).unit})`, medValueText(medSampleTest(o.test).usual.low, medSampleTest(o.test).places), { max: 8 })}${btn(`result:${o.id}`, t("hc_release"), true)}</div></li>`).join("")}</ul>` : `<p class="sub">${esc(t("hc_none"))}</p>`)}
     ${card("done", t("hc_done"), list(all.filter((o) => o.result !== null).map((o) => line(`${name(o.p)} · ${testWord(o.test)}`, `${t("hc_result")}: ${val(o.test, o.result ?? 0)}`, `<span class="tag">${esc(o.confirmed ? t("hc_seen_by", { name: who(o.confirmed.by) }) : t(o.critical ? "hc_calling" : "hc_not_seen"))}</span>`)), t("hc_none")))}`;
 }
 function open() {

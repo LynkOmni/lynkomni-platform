@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-BR1FLB4GDv7XLMsclmMYO+mkJUstswUnVwBqoKii6w4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-OHlUL/fKdUgI7EQKTdROBG8BW0CoALu9gAf7ndWPj4E='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Health on LynkMobile</title>
 <meta name="description" content="Interactive emulator of My health on a person's own phone: medicines, tests, vaccines, an emergency card, sharing and who looked.">
@@ -10201,6 +10201,148 @@ function medTheatre(cases, day, late = {}, urgent) {
     return { slots, waiting_bed: waiting, ends: Object.fromEntries(rooms.map((r) => [r, Math.max(...slots.filter((s) => s.room === r).map((s) => s.to))])), refused };
 }
 
+// ---- ts/src/medlab.js
+
+const LB = HEALTH_REG.laboratory, lbNo = (why) => ({ ok: false, why });
+function medValueText(v, places, dot = ".") { const s = String(Math.abs(v)).padStart(places + 1, "0"); return `${v < 0 ? "-" : ""}${places ? `${s.slice(0, -places)}${dot}${s.slice(-places)}` : s}`; }
+const medKeepOrder = (text, dir) => (dir === "rtl" ? `\u2066${text}\u2069` : text);
+function medValueRead(s, places) { const m = /^(\d{1,7})(?:[.,٫](\d+))?$/.exec(s.trim()); if (!m || (m[2]?.length ?? 0) > places)
+    return null; return Number(m[1] + (m[2] ?? "").padEnd(places, "0")); }
+class LiveLab {
+    M;
+    tests;
+    courier;
+    constructor(M, tests, courier = null) {
+        this.M = M;
+        this.tests = tests;
+        this.courier = courier;
+    }
+    test(id) { return this.tests.find((t) => t.id === id); }
+    static no(op) { return op.replace(":", "-").toUpperCase(); }
+    lines() { return this.M.orders().map((o) => this.line(o)); }
+    waiting() { return this.lines().filter((x) => x.state !== "released").sort((a, b) => Number(b.late) - Number(a.late) || a.order.at - b.order.at); }
+    released() { return this.lines().filter((x) => x.state === "released").sort((a, b) => b.order.released - a.order.released); }
+    line(o) {
+        const x = { order: o, state: "to_take", no: null, value: null, from: null, place: null, refused: null, waited: this.M.clock() - o.at, late: false };
+        let sample = "";
+        for (const e of this.M.of(o.p)) {
+            if (e.d.order !== o.id)
+                continue;
+            if (e.kind === "sample") {
+                sample = e.id;
+                x.state = "taken";
+                x.no = LiveLab.no(e.id);
+                x.value = null;
+                x.from = null;
+                x.place = null;
+                x.refused = null;
+            }
+            if (e.kind === "sample_here" && e.d.sample === sample)
+                x.state = "here";
+            if (e.kind === "sample_refused" && e.d.sample === sample) {
+                x.state = "to_take";
+                x.no = null;
+                x.value = null;
+                x.from = null;
+                x.refused = String(e.d.why);
+            }
+            if (e.kind === "sample_away" && e.d.sample === sample) {
+                x.state = "away";
+                x.place = String(e.d.place);
+            }
+            if (e.kind === "lab_value" && e.d.sample === sample) {
+                x.state = "to_check";
+                x.value = Number(e.d.value);
+                x.from = e.d.from;
+            }
+        }
+        if (o.released !== null) {
+            x.state = "released";
+            x.value = o.result;
+        }
+        x.late = x.state !== "released" && x.waited > (this.test(o.test)?.minutes ?? Infinity);
+        return x;
+    }
+    one(order) { const o = this.M.orders().find((y) => y.id === order); return o && this.line(o); }
+    byNo(no) { const n = no.trim().toUpperCase(); return this.lines().find((x) => x.no === n); }
+    take(by, order, asked) { const x = this.one(order); if (!this.M.can(by, "sample"))
+        return lbNo("role"); if (!x || x.state !== "to_take")
+        return lbNo("unknown"); if (!asked)
+        return lbNo("ask_the_name"); return { ok: true, no: LiveLab.no(this.M.put(by, x.order.p, "sample", { order }).id) }; }
+    arrive(by, no) { const x = this.byNo(no); if (!this.M.can(by, "result"))
+        return lbNo("role"); if (!x)
+        return lbNo("no_such_number"); if (x.state === "taken")
+        this.M.put(by, x.order.p, "sample_here", { order: x.order.id, sample: this.sampleOf(x) }); return { ok: true, order: x.order.id }; }
+    sampleOf(x) { return this.M.of(x.order.p, "sample").filter((e) => e.d.order === x.order.id).at(-1).id; }
+    refuse(by, order, why) { const x = this.one(order); if (!this.M.can(by, "result"))
+        return lbNo("role"); if (!x || !x.no || x.state === "released")
+        return lbNo("unknown"); if (!LB.refuse_whys.includes(why))
+        return lbNo("reason"); this.M.put(by, x.order.p, "sample_refused", { order, sample: this.sampleOf(x), why }); return { ok: true }; }
+    control(by, test, value) { const t = this.test(test); if (!this.M.can(by, "result"))
+        return lbNo("role"); if (!t)
+        return lbNo("unknown"); if (!Number.isSafeInteger(value) || value < 0)
+        return lbNo("number"); const passed = value >= t.control.low && value <= t.control.high; this.M.put(by, "", "lab_control", { test, value, passed }); return { ok: true, passed }; }
+    lastControl(test) { const t = this.test(test), o = this.M.kinds("lab_control").filter((e) => e.d.test === test).at(-1); return !o || !t ? null : { value: Number(o.d.value), passed: o.d.passed === true, at: o.at, by: o.by, now: this.M.clock() - o.at <= t.control_minutes }; }
+    ready(test) { const c = this.lastControl(test); return !!c && c.passed && c.now; }
+    enter(by, order, value) { const x = this.one(order); if (!this.M.can(by, "result"))
+        return lbNo("role"); if (!x || (x.state !== "here" && x.state !== "to_check"))
+        return lbNo("unknown"); return this.keep(by, x, value, x.from === "away" ? "away" : "hand"); }
+    keep(by, x, value, from) {
+        const t = this.test(x.order.test);
+        if (!t)
+            return lbNo("unknown");
+        if (!Number.isSafeInteger(value))
+            return lbNo("number");
+        if (value < t.possible.low || value > t.possible.high)
+            return lbNo("not_possible");
+        if (from !== "away" && !this.ready(t.id))
+            return lbNo("control_first");
+        this.M.put(by, x.order.p, "lab_value", { order: x.order.id, sample: this.sampleOf(x), value, from });
+        return { ok: true };
+    }
+    machine(no, test, value) { const x = this.byNo(no); if (x && x.order.test === test && (x.state === "here" || x.state === "to_check") && this.keep("machine", x, value, "machine").ok)
+        return "kept"; this.M.put("machine", "", "lab_stray", { no: no.trim().toUpperCase(), test, value }); return "stray"; }
+    strays() { const done = new Set(this.M.kinds("lab_stray_done").map((o) => String(o.d.id))); return this.M.kinds("lab_stray").filter((o) => !done.has(o.id)).map((o) => ({ id: o.id, no: String(o.d.no), test: String(o.d.test), value: Number(o.d.value), at: o.at })); }
+    settle(by, id, no) { const s = this.strays().find((x) => x.id === id); if (!this.M.can(by, "result"))
+        return lbNo("role"); if (!s)
+        return lbNo("unknown"); if (no !== null) {
+        const x = this.byNo(no);
+        if (!x)
+            return lbNo("no_such_number");
+        if (x.order.test !== s.test || (x.state !== "here" && x.state !== "to_check"))
+            return lbNo("other_test");
+        const r = this.keep(by, x, s.value, "machine");
+        if (!r.ok)
+            return r;
+    } this.M.put(by, "", "lab_stray_done", { id, no: no?.trim().toUpperCase() ?? null }); return { ok: true }; }
+    before(order) { const o = this.M.orders().find((x) => x.id === order); if (!o)
+        return null; const l = this.M.orders(o.p).filter((x) => x.id !== order && x.test === o.test && x.released !== null && x.at <= o.at).sort((a, b) => a.released - b.released).at(-1); return l ? { value: l.result, at: l.released } : null; }
+    usual(test, value) { const t = this.test(test); return !t ? "usual" : value < t.usual.low ? "below" : value > t.usual.high ? "above" : "usual"; }
+    lookAgain(order) { const x = this.one(order), t = x && this.test(x.order.test); if (!x || !t || x.value === null)
+        return false; const b = this.before(order); return this.M.danger(t.id, x.value) || (!!b && Math.abs(x.value - b.value) > t.jump); }
+    release(by, order, looked = false) { const x = this.one(order); if (!this.M.can(by, "result"))
+        return lbNo("role"); if (!x || x.state !== "to_check" || x.value === null)
+        return lbNo("unknown"); if (x.from !== "away" && !this.ready(x.order.test))
+        return lbNo("control_first"); if (this.lookAgain(order) && !looked)
+        return lbNo("look_again"); return this.M.result(by, order, x.value); }
+    correct(by, order, value, why) { const x = this.one(order), t = x && this.test(x.order.test); if (!this.M.can(by, "result"))
+        return lbNo("role"); if (!x || !t || x.state !== "released")
+        return lbNo("unknown"); if (!why.trim())
+        return lbNo("reason"); if (!Number.isSafeInteger(value) || value === x.value)
+        return lbNo("number"); if (value < t.possible.low || value > t.possible.high)
+        return lbNo("not_possible"); this.M.put(by, x.order.p, "lab_fixed", { order, was: x.value, why: why.trim() }); return this.M.result(by, order, value); }
+    fixed(order) { return this.M.kinds("lab_fixed").filter((o) => o.d.order === order).map((o) => ({ was: Number(o.d.was), why: String(o.d.why), by: o.by, at: o.at })); }
+    sendAway(by, order, place) { const x = this.one(order); if (!this.M.can(by, "result"))
+        return lbNo("role"); if (!x || !x.no || x.state !== "here")
+        return lbNo("unknown"); if (!place.trim())
+        return lbNo("place"); if (this.courier && !this.courier({ ref: x.no }))
+        return lbNo("not_sent"); this.M.put(by, x.order.p, "sample_away", { order, sample: this.sampleOf(x), place: place.trim() }); return { ok: true, ref: x.no }; }
+    back(by, no, value) { const x = this.byNo(no); if (!this.M.can(by, "result"))
+        return lbNo("role"); if (!x)
+        return lbNo("no_such_number"); if (x.state !== "away")
+        return lbNo("unknown"); const r = this.keep(by, x, value, "away"); return r.ok ? { ok: true, order: x.order.id } : r; }
+}
+
 // ---- ts/src/medsample.js
 const MED_SAMPLE_TESTS = [
     { id: "glucose", unit: "mg/dL", places: 0, usual: { low: 70, high: 100 }, possible: { low: 10, high: 900 }, control: { low: 90, high: 110 }, control_minutes: 1440, minutes: 60, jump: 150 },
@@ -10943,6 +11085,7 @@ function wireBrowserBar(doc, ways) {
 
 
 
+
 const S = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "records", days: 7, place: "lake", said: "" };
 const W = new Words(DATA.i18n, () => S.lang);
 const t = W.t;
@@ -10992,7 +11135,7 @@ function seed() {
     M.share(P, "north", now() + 5 * MY_DAY, `person:${P}`);
 }
 const num = (n) => new Intl.NumberFormat(C.locale()).format(n);
-const val = (x, v) => { const m = medSampleTest(x), n = new Intl.NumberFormat(C.locale(), { minimumFractionDigits: m.places, maximumFractionDigits: m.places }).format(v / 10 ** m.places); return `${n} ${m.unit}`; };
+const val = (x, v) => { const m = medSampleTest(x), n = new Intl.NumberFormat(C.locale(), { minimumFractionDigits: m.places, maximumFractionDigits: m.places }).format(v / 10 ** m.places); return medKeepOrder(`${n} ${m.unit}`, W.dir()); };
 const day = (m) => C.date(m * 60_000);
 const placeWord = (p) => t(p === "lake" ? "mh_p_lake" : "mh_p_north");
 const roleWord = (r) => t(r === "doctor" ? "role_doctor" : r === "nurse" ? "role_nurse" : r === "reception" ? "role_reception" : r === "pharmacist" ? "role_pharmacist" : "role_laboratory");

@@ -25,7 +25,7 @@ import { medEvent } from "../../../ts/src/medreach.js";
 import { LivePharmacy } from "../../../ts/src/medpharm.js";
 import { medAskAct, medAskHtml } from "../../../ts/src/medask.js";
 
-import { medValueRead } from "../../../ts/src/medlab.js";
+import { medKeepOrder, medValueRead, medValueText } from "../../../ts/src/medlab.js";
 import { MED_SAMPLE_LIMITS, MED_SAMPLE_TESTS, medSampleTest } from "../../../ts/src/medsample.js";
 
 declare const DATA: Build & { brand: { body: string } };
@@ -79,7 +79,7 @@ const tabWord = (v: View): string => t(v === "waiting" ? "hc_waiting" : v === "t
 const name = (p: string): string => NAMES[p] ?? NAMES[M.id(p)] ?? "";
 const testWord = (x: string): string => t(x === "potassium" ? "hc_t_potassium" : x === "haemoglobin" ? "hc_t_haemoglobin" : "hc_t_glucose");
 /** A value with its unit, in the reader's own way of writing numbers. */
-const val = (x: string, v: number): string => { const m = medSampleTest(x), n = new Intl.NumberFormat(C.locale(), { minimumFractionDigits: m.places, maximumFractionDigits: m.places }).format(v / 10 ** m.places); return `${n} ${m.unit}`; };
+const val = (x: string, v: number): string => { const m = medSampleTest(x), n = new Intl.NumberFormat(C.locale(), { minimumFractionDigits: m.places, maximumFractionDigits: m.places }).format(v / 10 ** m.places); return medKeepOrder(`${n} ${m.unit}`, W.dir()); };
 const num = (n: number): string => new Intl.NumberFormat(C.locale()).format(n);
 /** Every colour has its word beside it, so nothing hangs on the colour alone. */
 const colourWord = (c: MedColour): string => t(c === "red" ? "hc_c_red" : c === "orange" ? "hc_c_orange" : c === "yellow" ? "hc_c_yellow" : "hc_c_green");
@@ -147,7 +147,7 @@ function medicines(): string {
 }
 function tests(): string {
   const all = hidden() ? [] : M.orders(), todo = all.filter((o) => o.result === null);
-  return `<h2>${esc(t("hc_tests"))}</h2>${notice()}${card("todo", t("hc_to_do"), todo.length ? `<ul data-order="fixed" data-why="time_size">${todo.map((o) => `<li class="row"><div><strong>${esc(name(o.p))} · ${esc(testWord(o.test))}</strong><span class="sub">${esc(t("hc_asked_by", { name: who(o.by) }))}</span></div><div class="inline">${field(`r_${o.id}`, `${t("hc_result")} (${medSampleTest(o.test).unit})`, val(o.test, medSampleTest(o.test).usual.low).split(" ")[0]!, { max: 8 })}${btn(`result:${o.id}`, t("hc_release"), true)}</div></li>`).join("")}</ul>` : `<p class="sub">${esc(t("hc_none"))}</p>`)}
+  return `<h2>${esc(t("hc_tests"))}</h2>${notice()}${card("todo", t("hc_to_do"), todo.length ? `<ul data-order="fixed" data-why="time_size">${todo.map((o) => `<li class="row"><div><strong>${esc(name(o.p))} · ${esc(testWord(o.test))}</strong><span class="sub">${esc(t("hc_asked_by", { name: who(o.by) }))}</span></div><div class="inline">${field(`r_${o.id}`, `${t("hc_result")} (${medSampleTest(o.test).unit})`, medValueText(medSampleTest(o.test).usual.low, medSampleTest(o.test).places), { max: 8 })}${btn(`result:${o.id}`, t("hc_release"), true)}</div></li>`).join("")}</ul>` : `<p class="sub">${esc(t("hc_none"))}</p>`)}
     ${card("done", t("hc_done"), list(all.filter((o) => o.result !== null).map((o) => line(`${name(o.p)} · ${testWord(o.test)}`, `${t("hc_result")}: ${val(o.test, o.result ?? 0)}`, `<span class="tag">${esc(o.confirmed ? t("hc_seen_by", { name: who(o.confirmed.by) }) : t(o.critical ? "hc_calling" : "hc_not_seen"))}</span>`)), t("hc_none")))}`;
 }
 function open(): string {
