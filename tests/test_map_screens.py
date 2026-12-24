@@ -172,6 +172,9 @@ class WhenLocationIsOff(unittest.TestCase):
             card = pg.evaluate("""()=>{const q=s=>document.querySelector('#screen '+s).getBoundingClientRect(),m=q('canvas');return [(q('.mp-turn').bottom-m.top)/m.height,(q('.mp-panel').top-m.top)/m.height]}""")
             seen = pg.evaluate(ink)
             self.assertTrue(seen[0] > 0.01 and seen[2] < 0.99 and seen[1] > card[0] and seen[3] < card[1], f"the whole route shows, start to end: {seen} between {card}")
+            ends = pg.evaluate("""()=>{const c=document.querySelector('#screen canvas'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,n={start:0,end:0};
+              for(let k=0;k<d.length;k+=4){if(d[k]===21&&d[k+1]===128&&d[k+2]===61)n.start++;if(d[k]===217&&d[k+1]===45&&d[k+2]===32)n.end++}return n}""")
+            self.assertTrue(ends["start"] > 40 and ends["end"] > 40, f"a green mark where it starts, a red pin where it ends: {ends}")
             act("map:spot:2")
             self.assertTrue(free())
             act("map:follow")
