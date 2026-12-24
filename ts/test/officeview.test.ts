@@ -949,3 +949,24 @@ test("LynkMotion Sea and Air pages: every voyage and flight in one place, who ne
   for (const p of AIR_PAGES) assert.ok(clean("lynkmotion_air", p).includes(EN["vf_sample_on"]!), `${p} is labelled Sample`);
   h = clean("lynkmotion_air", "vf_planes"); assert.ok(h.includes("SAMPLE1") && h.includes(t("vf_height", { n: 3658 }))); v.input("of:vf:ai:who", "Paul"); assert.ok(!clean("lynkmotion_air", "vf_flights").includes(EN["vf_add_craft"]!));
 });
+
+test("LynkTrace: packing against the order, seals, a border paper, a claim and a recalled lot, on the pages", () => {
+  const v = view(), clean = (p: string): string => { const h = v.draw("lynktrace", p); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; }, act = (a: string) => v.act(`of:tc:${a}`), put = (k: string, x: string) => v.input(`of:tc:f:${k}`, x), who = (x: string) => v.input("of:tc:who", x), note = () => v.tc.note!.text;
+  act("sample"); const K = v.tc.care, L = v.tc.X.trace, big = L.shipments.find((s) => s.ref === "CM-1022")!;
+  // the order of CM-1022 says 40 and 8; 10 of the first are packed
+  let h = clean("tc_packing"); assert.ok(h.includes("10/40") && h.includes("0/8")); assert.ok(h.includes(EN["tc_pk_customs"]!));
+  put("kc", "TEA"); act("k:pack"); assert.equal(note(), EN["so_why_line"]); put("kc", "cup-6"); put("kq", "9"); act("k:pack"); assert.equal(note(), EN["mk_why_more"]);
+  put("kp", "2"); put("kc", "cup-6"); put("kq", "8"); act("k:pack"); put("kp", "3"); put("kc", "milk-1l"); put("kq", "10"); act("k:pack"); put("kp", "4"); put("kc", "milk-1l"); put("kq", "10"); act("k:pack"); assert.ok(clean("tc_packing").includes("30/40"));
+  act("k:close"); assert.equal(note(), EN["tc_why_short"]); put("kr", "The rest goes next week"); put("seal1", "S-7"); put("kt", "1"); act("k:close"); assert.equal(K.packing(big.id).closed, true);
+  h = clean("tc_packing"); assert.ok(h.includes("CM-1022 4/4") && h.includes("<svg"));
+  act("k:hand"); assert.equal(note(), EN["tc_why_seal"]); put("seal1", "S-8"); act("k:hand"); assert.equal(note(), EN["tc_why_second"]); put("kw", "eric"); act("k:hand"); assert.ok(clean("tc_packing").includes(EN["tc_pk_seal_off"]!.replace("{n}", "1")));
+  act("k:left"); assert.equal(note(), EN["tc_why_paper"]); put("pf", "CMR-118.pdf"); act("k:paper:0"); act("k:left"); assert.notEqual(big.legs[0]!.left, null);
+  // 6 at 2.00 each: 12.00 at most, already claimed by Eric, so Grace approves it
+  h = clean("tc_claims"); assert.ok(h.includes("$12.00") && h.includes("photo-1.jpg")); put("ca", "12"); put("ct", "RoadCo"); put("cu", "2026-12-20"); put("cs", K.claims[0]!.shipment); put("kp", "1"); act("k:claim"); assert.equal(note(), EN["tc_why_claimed"]);
+  who("eric"); act("k:approve:cl1"); assert.equal(note(), EN["so_why_own"]); who("grace"); act("k:approve:cl1"); act("k:sent:cl1"); put("aw", "part"); put("aa", "7.50"); act("k:answer:cl1"); assert.equal(note(), EN["fa_why_evidence"]); put("ae", "letter.pdf"); act("k:answer:cl1"); assert.deepEqual([K.claims[0]!.state, K.claims[0]!.answer!.amount], ["answered", 750]);
+  // lot 118: 12 in CM-1001 and 6 in CM-1010, both on their way
+  put("rc", "milk-1l"); put("rl", "118"); act("k:reach"); assert.ok(clean("tc_claims").includes(EN["tc_rc_held"]!.replace("{n}", "18"))); act("k:recall"); assert.equal(note(), EN["so_why_reason"]); put("rw", "May have gone sour"); act("k:recall"); assert.equal(K.holds.length, 2);
+  put("fw", "Tested"); act("k:free:0"); assert.equal(note(), EN["so_why_own"]); who("eric"); act("k:free:0"); assert.equal(K.holds.filter((x) => !x.ended).length, 1);
+  // CM-1001 was let go and can be delivered; CM-1010 is still held back
+  who("grace"); const give = (ref: string): string => { put("ws", L.shipments.find((s) => s.ref === ref)!.id); put("code", "K7M4P2"); act("deliver"); return note(); }; assert.deepEqual([give("CM-1010"), give("CM-1001")], [EN["tc_why_held"], EN["so_o_delivered"]]);
+});

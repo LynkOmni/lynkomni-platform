@@ -5,6 +5,7 @@
 import { SHIPPING } from "./shipping.generated.js";
 import { LiveTrace } from "./tracelive.js";
 import type { TrProblem, TrRes, TrShipment, TrStep } from "./tracelive.js";
+import { TP_WHY, TracePack } from "./tracepack.js";
 import { LiveTraceWide } from "./tracewide.js";
 import type { TwFix, TwHeld, TwTender } from "./tracewide.js";
 import { noticeHtml } from "./errorbox.js";
@@ -15,7 +16,7 @@ import { maTrace } from "./moveassist.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export interface TvCtx { t: Tf; icon: (id: string) => string; today: string; /** Minutes between UTC and the business's own time. */ offset?: () => number; currency: () => string; money?: (minor: number, currency: string) => string; minor?: (typed: string, currency: string) => number | null }
-export const TC_PAGES = ["tc_shipments", "tc_windows", "tc_checks", "tc_offers", "tc_shared"] as const;
+export const TC_PAGES = ["tc_shipments", "tc_windows", "tc_checks", "tc_packing", "tc_claims", "tc_offers", "tc_shared"] as const;
 const tvEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const TV_STAFF = [{ id: "grace", role: "owner", word: "of_sample_staff_1", role_word: "of_role_owner" }, { id: "eric", role: "manager", word: "of_sample_staff_2", role_word: "of_role_manager" }] as const;
 const TV_DAY = 86_400, TV_CODE = "K7M4P2";                          // the sample receiver's code; real codes are kept in the cloud, never here
@@ -28,10 +29,16 @@ export class TraceView {
   f: Record<string, string> = {};
   now: number;
   private people: { id: string; role: string }[] = TV_STAFF.map((p) => ({ id: p.id, role: p.role }));
-  private L: LiveTrace; private W: LiveTraceWide;
+  private L: LiveTrace; private W: LiveTraceWide; private P!: TracePack;
   private fresh: { id: string; code: string } | null = null; private seenId = "";
   constructor(private c: TvCtx) { this.now = (tvDay(c.today) ?? 0) + 8 * 3600; this.L = new LiveTrace(this.people, () => this.now); this.W = this.wide(); }
-  private wide(): LiveTraceWide { return new LiveTraceWide(this.L, (_, typed) => this.sampleOn && typed.trim().toUpperCase() === TV_CODE); }
+  private wide(): LiveTraceWide {
+    this.P = new TracePack({ t: this.t, esc: tvEsc, f: this.f, who: () => this.who, staff: () => TV_STAFF.map((p) => [p.id, this.t(p.word)]), now: () => this.now, sample: () => this.sampleOn, field: (...a) => this.field(...a), select: (...a) => this.select(...a), btn: (...a) => this.btn(...a), table: (...a) => this.table(...a), section: (...a) => this.section(...a), none: () => this.none(), top: (p) => this.top(p), said: (r, w) => this.said(r, w),
+      money: (n, cur) => this.money(n, cur), minor: (x, cur) => this.c.minor?.(x, cur) ?? (/^\d{1,9}$/.test(x.trim()) ? Number(x.trim()) * 100 : null), cur: () => this.cur(), when: (x) => this.when(x), day: (x) => { const d = tvDay(x); return d === null ? null : d - this.off(); }, way: (x) => this.way(x), pick: (k, l) => this.pickOne(k, l) }, this.L);
+    const W = new LiveTraceWide(this.L, (_, typed) => this.sampleOn && typed.trim().toUpperCase() === TV_CODE); W.hand = (id, x) => this.P.hand(id, x); return W;
+  }
+  /** The goods themselves: packing, seals, papers, claims and recalls (ts/src/tracecare.ts). */
+  get care(): TracePack["K"] { return this.P.K; }
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   get X(): LiveTraceWide { return this.W; }
   reset(): void { this.note = null; this.open = ""; this.fresh = null; }
@@ -62,7 +69,7 @@ export class TraceView {
     return `<h1>${tvEsc(this.t(`of_page_${page}`))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${tvEsc(this.t("tc_sample_on"))}</span></p>` : ""}<div class="acl-form">${who}</div>${clock}${n}<p class="note">${tvEsc(this.t(`tc_rule_${page.slice(3)}`))}</p>`;
   }
   private said(r: TrRes, word = "acl_ok_kept"): boolean {
-    this.note = r.ok ? { ok: true, text: this.t(word) } : r.why === "not_allowed" ? { ok: false, text: this.t("sd_why_state"), how: this.t("fd_ask_manager") } : { ok: false, text: this.t(TV_WHY[r.why ?? ""] ?? "sd_why_state") };
+    this.note = r.ok ? { ok: true, text: this.t(word) } : r.why === "not_allowed" ? { ok: false, text: this.t("sd_why_state"), how: this.t("fd_ask_manager") } : { ok: false, text: this.t(TV_WHY[r.why ?? ""] ?? TP_WHY[r.why ?? ""] ?? "sd_why_state") };
     return r.ok;
   }
   private ref(id: string): string { return this.L.get(id)?.ref ?? ""; }
@@ -74,7 +81,7 @@ export class TraceView {
   // ---- pages -------------------------------------------------------------------------------------------------------------------
   draw(page: string): string {
     if (!this.L.shipments.length && page !== "tc_shipments") return `${this.top(page)}<div class="of-empty"><p>${tvEsc(this.t("sd_none"))}</p><p class="note">${tvEsc(this.t("tc_first"))}</p><div class="acl-acts">${this.btn("sample", "so_load_sample", "primary")}</div></div>`;
-    return page === "tc_shipments" ? this.shipmentsPage() : page === "tc_windows" ? this.windowsPage() : page === "tc_checks" ? this.checksPage() : page === "tc_offers" ? this.offersPage() : page === "tc_shared" ? this.sharedPage() : "";
+    return page === "tc_shipments" ? this.shipmentsPage() : page === "tc_windows" ? this.windowsPage() : page === "tc_checks" ? this.checksPage() : page === "tc_packing" ? this.P.packing() : page === "tc_claims" ? this.P.claims() : page === "tc_offers" ? this.offersPage() : page === "tc_shared" ? this.sharedPage() : "";
   }
 
   private tg = new DataGrid("tc", [], 0); private tgWhy: (string | null)[] = [];
@@ -136,7 +143,7 @@ export class TraceView {
     const one = !id ? "" : this.section(this.t("tc_for_receiver"), `<div class="acl-form">${this.select("tcWs", "ws", "tc_shipment", list.map((s) => [s.id, `${s.ref} · ${s.legs.at(-1)!.to}`]))}${offered.length ? this.select("tcWp", "wp", "of_page_tc_windows", offered.map((w) => [w.id, this.span(w.from, w.to)])) : ""}</div>
       ${v?.window ? `<p>${tvEsc(this.t("tc_picked", { time: this.span(W.windows.find((w) => w.id === v.window)!.from, W.windows.find((w) => w.id === v.window)!.to) }))} · ${tvEsc(this.t("tc_moved_n", { n: v.moves }))} · ${tvEsc(this.t("tc_missed_n", { n: v.missed }))}</p>` : ""}${offered.length ? "" : `<p class="note">${tvEsc(this.t("tc_no_window"))}</p>`}
       <div class="acl-acts">${offered.length ? this.btn("pick", "tc_pick", "primary") : ""}${v?.window ? this.btn("missed", "tc_p_nobody_home") : ""}</div>
-      <div class="acl-form">${this.field("tcCode", "code", "tc_code", this.sampleOn ? TV_CODE : "ABC234")}</div>${this.sampleOn ? `<p class="note">${tvEsc(this.t("tc_sample_code", { code: TV_CODE }))}</p>` : ""}<div class="acl-acts">${this.btn("deliver", "tc_hand_over", "primary")}${v && v.wrong >= SHIPPING.last_mile.code_tries ? this.btn("unlock", "tc_new_code") : ""}</div>`);
+      <div class="acl-form">${this.field("tcCode", "code", "tc_code", this.sampleOn ? TV_CODE : "ABC234")}</div>${this.P.extra(this.L.get(id)!)}${this.sampleOn ? `<p class="note">${tvEsc(this.t("tc_sample_code", { code: TV_CODE }))}</p>` : ""}<div class="acl-acts">${this.btn("deliver", "tc_hand_over", "primary")}${v && v.wrong >= SHIPPING.last_mile.code_tries ? this.btn("unlock", "tc_new_code") : ""}</div>`);
     return `${this.top("tc_windows")}${rows.length ? this.table(["of_page_tc_windows", "tc_taken", "tc_shipment"], rows) : this.none()}${one}${add}`;
   }
 
@@ -192,6 +199,7 @@ export class TraceView {
     for (const h of [5, 8, 26]) W.offerWindow({ from: t0 + h * H, to: t0 + (h + 2) * H, room: 4, by: "grace" });
     W.pick(b, W.windows[0]!.id); W.wrongNumber("CM-1100"); W.look();
     const big = L.shipments.at(-1)!.id; W.ask({ shipment: big, leg: 0, carriers: ["RoadCo", "SkyCo"], until: t0 + 6 * H, by: "grace" }); this.sampleOffers(W.tenders[0]!);
+    this.P.loadSample(a, b, big);
     W.share({ what: { from: city(1), to: city(2) }, to: this.t("tc_eg_who"), days: 7, digest: shaHex(sha256(shaUtf8("sample"))), by: "grace" });
   }
   private sampleOffers(x: TwTender): void {
@@ -254,6 +262,7 @@ export class TraceView {
     }
     else if (k === "see") this.seenId = this.seenId === v ? "" : v;
     else if (k === "stop") this.said(W.stopShare(v, this.who));
+    else if (k === "k") return this.P.act(v, p[4] ?? "", p.slice(5).join(":"));
     else return false;
     return true;
   }
@@ -262,7 +271,8 @@ export class TraceView {
     const k = key.slice(6);
     if (k === "who") { this.who = value; this.note = null; return true; }
     if (k.startsWith("grid:")) { this.grid().input(k.slice(5), value); return false; }
-    if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return k === "f:ws"; }
+    if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return ["f:ws", "f:ks", "f:kp", "f:cs"].includes(k); }
+    if (k.startsWith("k:")) return this.P.input(k.slice(2), value);
     return false;
   }
 }

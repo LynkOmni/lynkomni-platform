@@ -41,6 +41,8 @@ export class LiveTraceWide {
   tenders: TwTender[] = [];
   private n = 0;
   /** `code`: whether this is the receiver's hand-over code for the shipment, answered where the codes are kept. */
+  /** How a delivery is handed over: LynkTrace's own hand-over, or the one that also reads seals (ts/src/tracecare.ts). */
+  hand: LiveTrace["handOver"] = (id, x) => this.trace.handOver(id, x);
   constructor(public trace: LiveTrace, private code: (shipment: string, typed: string) => boolean = () => false) {}
 
   private may(who: string, roles: readonly string[]): boolean { const r = this.trace.people.find((p) => p.id === who)?.role; return !!r && roles.includes(r); }
@@ -170,7 +172,7 @@ export class LiveTraceWide {
     if (!v) { v = { shipment, window: "", moves: 0, missed: 0, wrong: 0 }; this.visits.push(v); }
     if (v.wrong >= MILE.code_tries) return twNo("code_locked");
     if (!this.code(shipment, x.code)) { v.wrong++; return { ok: false, why: "code_wrong", left: MILE.code_tries - v.wrong }; }
-    const r = this.trace.handOver(shipment, { pieces: x.pieces, from: x.from, to: "receiver", method: "code", proof_ok: true, t: this.trace.now(), by: x.by });
+    const r = this.hand(shipment, { pieces: x.pieces, from: x.from, to: "receiver", method: "code", proof_ok: true, t: this.trace.now(), by: x.by });
     if (r.ok) v.wrong = 0;
     return r;
   }

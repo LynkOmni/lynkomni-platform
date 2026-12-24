@@ -918,6 +918,8 @@
    "items": [
     "tc_windows",
     "tc_checks",
+    "tc_packing",
+    "tc_claims",
     "tc_offers",
     "tc_shared"
    ],

@@ -33,6 +33,9 @@ const trRank = (sorted: readonly number[], bp: number): number => sorted[Math.ma
 
 export class LiveTrace {
   shipments: TrShipment[] = [];
+  /** More checks before pieces change hands or a part of the trip starts (ts/src/tracecare.ts): the reason it may not, or null. */
+  guards: ((x: { what: "hand"; s: TrShipment; pieces: readonly number[]; to: TrHolder } | { what: "leave"; s: TrShipment; leg: number }) => string | null)[] = [];
+  private stop(x: Parameters<LiveTrace["guards"][number]>[0]): string | null { for (const g of this.guards) { const w = g(x); if (w) return w; } return null; }
   private n = 0;
   constructor(public people: readonly { id: string; role: string }[], public now: () => number) {}
 
@@ -104,12 +107,14 @@ export class LiveTrace {
     if (what === "came" && (l.left === null || t < l.left)) return trNo("not_left");
     if (what === "left" && n > 0 && t < s.legs[n - 1]!.came!) return trNo("time");
     if (l[what] !== null) return l[what] === t ? { ok: true } : trNo("already_said");
+    const no = what === "left" ? this.stop({ what: "leave", s, leg: n }) : null; if (no) return trNo(no);
     l[what] = t;
     return { ok: true };
   }
 
   // ---- hand-overs
-  private holder(s: TrShipment, piece: number): TrHolder { return s.hands.filter((h) => h.pieces.includes(piece)).at(-1)?.to ?? "sender"; }
+  /** Who has a piece now, by its last hand-over. */
+  holder(s: TrShipment, piece: number): TrHolder { return s.hands.filter((h) => h.pieces.includes(piece)).at(-1)?.to ?? "sender"; }
 
   /** A hand-over, sealed onto the one before. Handing over what somebody else last had is kept and marked as a gap. */
   handOver(shipment: string, x: { pieces: readonly number[]; from: TrHolder; to: TrHolder; method: TrMethod; proof_ok: boolean; t: number; by: string }): TrRes & { gap?: boolean } {
@@ -122,6 +127,7 @@ export class LiveTrace {
     if (!trWhole(x.t) || x.t > this.now() || x.t < (s.hands.at(-1)?.t ?? 0)) return trNo("time");
     if (pieces.some((p) => this.holder(s, p) === "receiver")) return trNo("delivered");
     if (x.to === "receiver" && !x.proof_ok) return trNo("proof_missing");
+    const no = this.stop({ what: "hand", s, pieces, to: x.to }); if (no) return trNo(no);
     const gap = pieces.some((p) => this.holder(s, p) !== x.from);
     const h = { pieces, from: x.from, to: x.to, method: x.method, t: x.t, by: x.by, gap, before: s.hands.at(-1)?.seal ?? TRC_START };
     const id = `h${++this.n}`;
