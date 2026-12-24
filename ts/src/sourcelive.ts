@@ -230,7 +230,9 @@ export class LiveSourcing {
   /** An evaluator names the suppliers they have a conflict with before scoring; they never score those. */
   declare(id: string, evaluator: string, conflictWith: string[]): SrcRes {
     const e = this.event(id); if (!e || !["opened"].includes(e.state)) return { ok: false, why: "acl_why_state" };
-    e.conflicts[evaluator] = conflictWith.map((k) => this.reg(k)?.id ?? k); return { ok: true };
+    // a conflict once said stays, and what the person had already scored for that supplier no longer counts
+    const all = [...new Set([...(e.conflicts[evaluator] ?? []), ...conflictWith.map((k) => this.reg(k)?.id ?? k)])];
+    e.conflicts[evaluator] = all; e.scores = e.scores.filter((s) => !(s.evaluator === evaluator && all.includes(s.reg))); return { ok: true };
   }
   score(id: string, evaluator: string, reg: string, key: string, score: number): SrcRes {
     const e = this.event(id), r = this.reg(reg); if (!e || !r || e.state !== "opened") return { ok: false, why: "acl_why_state" };
@@ -261,12 +263,14 @@ export class LiveSourcing {
     const e = this.event(id), r = this.reg(reg); if (!e || !r || e.state !== "opened") return { ok: false, why: "acl_why_state" };
     const rk = this.rank(id); if (!rk.some((x) => x.reg === r.id)) return { ok: false, why: "acl_why_state" };
     if (rk[0]!.reg !== r.id && !reason.trim()) return { ok: false, why: "sr_why_reason_not_best" };
+    if (e.conflicts[by]?.includes(r.id)) return { ok: false, why: "sr_why_conflict_award" };
     e.recommended = { reg: r.id, by, reason: reason.trim() }; return { ok: true };
   }
   /** Approves the award (an owner or manager who did not recommend it) and makes the purchase agreement at the bid's prices. */
   award(id: string, who: string, o: { kind: AgreementKind; from: string; to: string; cap: number | null }): SrcRes {
     const e = this.event(id); if (!e || e.state !== "opened" || !e.recommended) return { ok: false, why: "acl_why_state" };
     const bad = this.mayDecide(who, e.recommended.by); if (bad) return { ok: false, why: bad };
+    if (e.conflicts[who]?.includes(e.recommended.reg)) return { ok: false, why: "sr_why_conflict_award" };
     if (!this.eligible(e.recommended.reg)) return { ok: false, why: "sr_why_not_eligible" };
     const b = this.bids(id)!.find((x) => x.reg === e.recommended!.reg)!;
     const a = this.makeAgreement({ kind: o.kind, reg: e.recommended.reg, lines: e.lines.map((l, i) => ({ sku: l.sku, unit: l.unit, price: b.lines[i]!.price })), from: o.from, to: o.to, cap: o.cap, event: e.id }, e.recommended.by, who);
@@ -336,6 +340,8 @@ export class LiveSourcing {
   decideChange(id: string, yes: boolean, who: string): SrcRes {
     const c = this.changes.find((x) => x.id === id); if (!c || c.state !== "waiting") return { ok: false, why: "acl_why_state" };
     const bad = this.mayDecide(who, c.by); if (bad) return { ok: false, why: bad };
+    if (yes && c.field === "cap" && c.value !== null && (c.value as number) < this.agreement(c.agreement)!.used) return { ok: false, why: "sr_why_cap" };   // more was ordered since it was asked
+    if (yes && c.field === "to" && (c.value as string) < this.agreement(c.agreement)!.from) return { ok: false, why: "sr_why_dates" };
     c.state = yes ? "approved" : "rejected"; c.decidedBy = who;
     if (yes) {
       const a = this.agreement(c.agreement)!;

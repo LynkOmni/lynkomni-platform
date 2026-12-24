@@ -771,3 +771,24 @@ test("Supply plan, import costs, warehouse work, changes and maintenance start e
   set("grid:snset:0:lead", "7"); set("grid:snset:0:safety", "5"); set("grid:snset:0:price", "2"); act("settings"); ok(); act("run"); ok(); assert.deepEqual(v.sn.W.plan.latest()!.lines.map((l) => [l.sku, l.qty]), [["PEN", 5_000]]);
   assert.ok(!/MISSING:/.test(v.draw("lynkacc", "st_value")));
 });
+test("A recalled lot is held everywhere from the trace, shows where every unit is, and only someone else lets it go", () => {
+  const v = view(); v.act("of:wh:sample"); v.wh.who = "u-owner"; v.input("of:wh:f:trace", "L2");
+  assert.ok(v.draw("lynkacc", "st_value").includes("Where all of lot L2 is")); assert.ok(v.draw("lynkacc", "st_value").includes("Everything that came in is accounted for"));
+  v.act("of:wh:recall:MED-1"); assert.ok(v.draw("lynkacc", "st_value").includes("Give a reason."));
+  v.input("of:wh:f:rcwhy:MED-1", "Wrong label"); v.act("of:wh:recall:MED-1"); assert.ok(v.draw("lynkacc", "st_value").includes("Lot L2 is now held everywhere.")); assert.ok(v.draw("lynkacc", "st_value").includes("Wrong label"));
+  assert.ok(v.draw("lynkacc", "st_warehouses").includes("On hold")); v.input("of:wh:f:rcwhy:MED-1", "Tested"); v.act("of:wh:recallend:MED-1"); assert.ok(v.draw("lynkacc", "st_value").includes("Someone else must do this"));
+  v.wh.who = "u-jean"; v.act("of:wh:recallend:MED-1"); assert.ok(v.draw("lynkacc", "st_value").includes("Lot L2 can be used again."));
+});
+test("An order for items with serial numbers asks which ones leave and which came back", () => {
+  const v = view(); v.act("of:so:sample"); const S = v.sales.sales, K = v.sales.stock, day = K.moves[0]!.day;
+  K.addItem("CAM", "Camera", { tracking: "serial", costing: "specific" }); K.receive({ sku: "CAM", wh: "MAIN", qty: 3_000, unitCost: 10_000, ref: "GRN-C", day, serials: ["C1", "C2", "C3"] });
+  const like = S.prices[0]!; assert.ok(S.setPrice({ ...like, sku: "CAM", goods: true, wh: "MAIN" }).ok);
+  const o = S.order({ customer: S.profiles.find((p) => p.limit > 0)!.name, lines: [{ sku: "CAM", qty: 2_000, price: 100, discBp: 0 }], by: "u-owner" }); assert.ok(o.ok, o.why);
+  if (S.so(o.id!)!.state === "credit_hold") assert.ok(S.releaseHold(o.id!, "u-jean", "Known customer").ok);
+  v.act(`of:so:deliver:${o.id}`); assert.ok(v.draw("lynkinv", "so_orders").includes('id="soSend0"'));
+  v.act(`of:so:deliver:${o.id}`); assert.ok(v.draw("lynkinv", "so_orders").includes("Name the lot or serial numbers"));
+  v.input("of:so:send:0", "C1, C3"); v.act(`of:so:deliver:${o.id}`); assert.ok(!v.draw("lynkinv", "so_orders").includes('id="soSend0"')); assert.equal(K.onHand("CAM", "MAIN"), 1_000);
+  const inv = S.invoice(o.id!, "u-owner"); assert.ok(inv.ok, inv.why); v.act(`of:so:retopen:${inv.id}`); assert.ok(v.draw("lynkinv", "so_orders").includes('id="soRetIds"'));
+  v.input("of:so:ret:ids", "C2"); v.act(`of:so:return:${inv.id}`); assert.ok(v.draw("lynkinv", "so_orders").includes("was not in this delivery"));
+  v.input("of:so:ret:ids", "C3"); v.act(`of:so:return:${inv.id}`); assert.equal(K.onHand("CAM", "MAIN"), 2_000);
+});
