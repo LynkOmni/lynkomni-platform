@@ -457,6 +457,7 @@ DEVICES = {
     "motion-tracker-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "sentry-control-room": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-dispatch-desk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "motion-shore-office": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "stock-scanner": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "button-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "vcard-card": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),

@@ -1353,9 +1353,9 @@
    "devices": [
     "LynkPC"
    ],
-   "built_in": null,
+   "built_in": "motion-shore-office",
    "build_section": "7B",
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",

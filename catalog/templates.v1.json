@@ -499,6 +499,7 @@
   "motion-tracker-phone": "device",
   "sentry-control-room": "device",
   "motion-dispatch-desk": "device",
+  "motion-shore-office": "device",
   "pay-page": "page",
   "support-page": "page",
   "safety-page": "page",
