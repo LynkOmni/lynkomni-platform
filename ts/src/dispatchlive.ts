@@ -6,11 +6,11 @@ import { MOTION } from "./motion.generated.js";
 import { locDistanceMm } from "./location.js";
 import type { LocPlace } from "./location.js";
 
-const DJ = MOTION.jobs, DR = MOTION.routes;
+const DJ = MOTION.jobs, DROUTE = MOTION.routes;
 export type DsState = (typeof DJ.states)[number];
 export type DsProof = (typeof DJ.proofs)[number];
 export type DsFail = (typeof DJ.fail_reasons)[number];
-export type DsSpeed = keyof typeof DR.speed_mms;
+export type DsSpeed = keyof typeof DROUTE.speed_mms;
 export interface DsRes { ok: boolean; why?: string; id?: string }
 /** A vehicle's outside measures with its load, or the most a place or a road lets in: centimetres and kilograms. */
 export interface DsSize { h_cm?: number; w_cm?: number; l_cm?: number; kg?: number }
@@ -27,8 +27,8 @@ export interface DsPlan { stops: DsPlanStop[]; metres: number; late_s: number; e
 const dsWhole = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
 const dsNo = (why: string): DsRes => ({ ok: false, why });
 /** Metres by road, an estimate until there is a road map: the straight line and the register's part more. */
-export const dsWay = (a: LocPlace, b: LocPlace): number => Math.round((locDistanceMm(a, b) * DR.road_bp) / 10_000 / 1000);
-const dsTime = (metres: number, speed: DsSpeed): number => Math.ceil((metres * 1000) / DR.speed_mms[speed]);
+export const dsWay = (a: LocPlace, b: LocPlace): number => Math.round((locDistanceMm(a, b) * DROUTE.road_bp) / 10_000 / 1000);
+const dsTime = (metres: number, speed: DsSpeed): number => Math.ceil((metres * 1000) / DROUTE.speed_mms[speed]);
 
 /** Which measure is too much for a place, or null. A measure nobody wrote down is never guessed: it does not keep a vehicle out. */
 export function dsTooBig(size: DsSize | undefined, limit: DsSize | undefined): keyof DsSize | null { return (["h_cm", "w_cm", "l_cm", "kg"] as const).find((k) => size?.[k] !== undefined && limit?.[k] !== undefined && size[k]! > limit[k]!) ?? null; }
@@ -193,7 +193,7 @@ export function dsRoute(a: DsRouteAsk): DsPlan {
   for (const s of a.stops) {
     if (dsTooBig(a.size, s.limit)) left_out.push({ job: s.id, why: "size" });
     else if (leg(a.start, s.place) === null || (a.back && leg(s.place, a.back) === null)) left_out.push({ job: s.id, why: "no_road" });
-    else if (take.length >= DR.max_stops) left_out.push({ job: s.id, why: "too_many" });
+    else if (take.length >= DROUTE.max_stops) left_out.push({ job: s.id, why: "too_many" });
     else if (load + s.load > a.room) left_out.push({ job: s.id, why: "load" });
     else { load += s.load; take.push(s); }
   }

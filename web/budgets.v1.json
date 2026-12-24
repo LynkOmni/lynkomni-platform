@@ -200,8 +200,8 @@
   "motion-dispatch-desk": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
-   "file_kb": 1950,
-   "file_kb_reason": "Set on 23 December 2026 (build section 7B, lane M4): the LynkMotion dispatch desk is a staff tablet with the same shared parts and words in all 51 language packs as the driver phone, plus the dispatch engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+   "file_kb": 2120,
+   "file_kb_reason": "Raised to 2120 KB on 24 December 2026 (build section 7B on LynkMap): the map is now LynkMap's own part with its road engine, and the page carries 76 KB of sample streets; a real app gets its areas from LynkOmni's map store. Set on 23 December 2026 (build section 7B, lane M4): the LynkMotion dispatch desk is a staff tablet with the same shared parts and words in all 51 language packs as the driver phone, plus the dispatch engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
   "motion-hangar": {
    "first_tap": "[data-act=\"pin:1\"]",
@@ -260,8 +260,8 @@
   "motion-map": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
-   "file_kb": 1950,
-   "file_kb_reason": "Set on 23 December 2026 (build section 7B, lane M4): the LynkMotion map is a staff tablet with the same shared parts and words in all 51 language packs as the driver phone, plus the location rules; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+   "file_kb": 2120,
+   "file_kb_reason": "Raised to 2120 KB on 24 December 2026 (build section 7B on LynkMap): the map is now LynkMap's own part with its road engine, and the page carries 76 KB of sample streets; a real app gets its areas from LynkOmni's map store. Set on 23 December 2026 (build section 7B, lane M4): the LynkMotion map is a staff tablet with the same shared parts and words in all 51 language packs as the driver phone, plus the location rules; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
   "map-app": {
    "first_tap": "[data-act=\"map:tab:plans\"]",

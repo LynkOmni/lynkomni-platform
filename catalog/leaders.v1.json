@@ -1587,9 +1587,8 @@
     {
      "id": "routing_restrictions",
      "leader": "Routing that avoids restrictions for the vehicle",
-     "lynkomni": "Many stops, time windows, load, driver hours, a vehicle's height, width, length and weight at each place, and a road map's own limits and tolls through one door (ts/src/dispatchlive.ts DsRoad); still to come: LynkMap's roads joined to that door",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Many stops, time windows, load, driver hours, a vehicle's height, width, length and weight at each place, and LynkMap's own roads with their limits and tolls (ts/src/motionroads.ts MotionRoads on ts/src/dispatchlive.ts DsRoad), drawn on the dispatch desk; street data comes from LynkOmni's map store, sample streets until then",
+     "built": true
     },
     {
      "id": "ask_the_fleet",

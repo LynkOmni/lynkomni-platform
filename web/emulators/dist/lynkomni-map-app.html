@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-BuArcsJx723QULpCEjXnkz9Ys8UCRu5vfK+nllxiKBQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Dd3DlG0VGvRlEbyRINelXZW3s4dexCEq9cBRkUZ4H3k='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMap</title>
 <meta name="description" content="Interactive emulator of LynkMap on a person's own phone, tablet or computer: look anywhere in the world, find a way, be guided with no internet, follow what moves and see the plans.">
@@ -10005,6 +10005,25 @@ function mpDraw(g, city, c, style, o = {}, font = "Inter, sans-serif", world = n
         g.strokeStyle = P.route;
         strokes(l, grow(z, [[9, 4], [14, 8], [18, 24]]));
     }
+    for (const p of o.paths ?? [])
+        if (p.pts.length > 1) {
+            near(p.pts);
+            if (p.gap) {
+                g.strokeStyle = P.txt;
+                g.lineWidth = 3;
+                g.setLineDash([3, 8]);
+                g.stroke();
+                g.setLineDash([]);
+            }
+            else {
+                g.strokeStyle = P.route_edge;
+                g.lineWidth = 7;
+                g.stroke();
+                g.strokeStyle = P.route;
+                g.lineWidth = 4;
+                g.stroke();
+            }
+        } // where something has been: a gap is only ever dashed
     if (o.trail && o.trail.length > 1) {
         near(o.trail);
         g.strokeStyle = P.trail;

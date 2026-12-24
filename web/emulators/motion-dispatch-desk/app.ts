@@ -19,6 +19,11 @@ import { turnDevice } from "../../../ts/src/turn.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
+import { FleetMap } from "../../../ts/src/fleetmap.js";
+import type { FmMark, FmShow } from "../../../ts/src/fleetmap.js";
+import type { LocPlace } from "../../../ts/src/location.js";
+import { MotionRoads, mrStreets } from "../../../ts/src/motionroads.js";
+import { MOTION_STREETS } from "../../../ts/src/motionstreets.generated.js";
 import { LiveDispatch, dsRoute } from "../../../ts/src/dispatchlive.js";
 import type { DsDriver, DsFail, DsJob, DsPlan, DsState } from "../../../ts/src/dispatchlive.js";
 import { MOTION } from "../../../ts/src/motion.generated.js";
@@ -44,17 +49,27 @@ const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "motion-d
 // ---- the real engine, with sample data
 const PEOPLE = [{ id: "o1", role: "owner" }, { id: "m1", role: "manager" }, { id: "d1", role: "driver" }, { id: "d2", role: "driver" }, { id: "d3", role: "driver" }];
 const NAME: Record<string, string> = { o1: "Grace", m1: "Eric", d1: "Jean", d2: "Aline", d3: "Paul" };
-const DEPOT = [0, 0] as const;
+/** Sample streets of a city centre (ts/src/motionstreets.generated.ts), opened once; every way between two stops follows them. */
+const STREETS = mrStreets(MOTION_STREETS, "2026-12-24"), ROADS = new MotionRoads(STREETS.net, "car");
+const DEPOT: LocPlace = [-1_293_000, 36_812_000];
+/** Where the sample jobs are, by the number a job carries here. */
+const SPOT: Record<number, LocPlace> = { 1042: [-1_288_000, 36_820_000], 1043: [-1_283_000, 36_826_000], 1044: [-1_276_000, 36_831_000], 1045: [-1_273_000, 36_816_000], 1046: [-1_298_000, 36_831_000], 1047: [-1_281_000, 36_808_000], 1048: [-1_296_000, 36_822_000] };
+/** A sample low bridge on the straightest way out, so the sample shows a high van going round it and a car driving under it. */
+const LOW_CM = 210, LOW = ((): LocPlace | null => {
+  const line = ROADS.line(DEPOT, SPOT[1044]!), mid = line?.[Math.floor(line.length / 2)], node = mid && [...STREETS.net.nodes.values()].find((n) => n.at[0] === mid[0] && n.at[1] === mid[1]);
+  const next = line?.[Math.floor(line.length / 2) + 1], road = node && next && [...STREETS.net.roads.values()].find((r) => [r.a, r.b].includes(node.id) && [r.a, r.b].some((id) => { const at = STREETS.net.nodes.get(id)!.at; return at[0] === next[0] && at[1] === next[1]; }));
+  if (!road) return null; road.h_cm = LOW_CM; return [Math.round((mid![0] + next![0]) / 2), Math.round((mid![1] + next![1]) / 2)];
+})();
 const now = (): number => Math.floor(Date.now() / 1000);
 const me = (): string => (GATE.role() === "owner" ? "o1" : "m1");
 let D = new LiveDispatch(PEOPLE, now), NUM: Record<string, number> = {}, CREW: DsDriver[] = [];
 const SIZE: Record<string, { h_cm: number }> = { d1: { h_cm: 260 }, d2: { h_cm: 190 } };   // 1048 is a garage 210 cm high: Jean's van is too high for it, Aline's car is not
 function seed(): void {
   D = new LiveDispatch(PEOPLE, now); NUM = {};
-  CREW = [{ id: "d1", on_duty: true, place: [0, 5_000], room: 10, skills: [] }, { id: "d2", on_duty: true, place: [0, 40_000], room: 4, skills: [] }, { id: "d3", on_duty: false, place: null, room: 10, skills: [] }];
+  CREW = [{ id: "d1", on_duty: true, place: [-1_291_000, 36_814_000], room: 10, skills: [] }, { id: "d2", on_duty: true, place: [-1_285_000, 36_834_000], room: 4, skills: [] }, { id: "d3", on_duty: false, place: null, room: 10, skills: [] }];
   const t0 = now();
-  ([[1042, 1, 2], [1043, 2, 1], [1044, 3, 3], [1045, 4, 2], [1046, 5, 1], [1047, 2, 12], [1048, 3, 1]] as const).forEach(([n, far, load]) => {
-    const id = D.add({ ref: `job-${n}`, place: [0, far * 10_000], load, stay_s: 300, proof: "code", ...(n === 1045 ? { from: t0, to: t0 + 1800 } : {}), ...(n === 1048 ? { limit: { h_cm: 210 } } : {}), by: "m1" }).id!;
+  ([[1042, 2], [1043, 1], [1044, 3], [1045, 2], [1046, 1], [1047, 12], [1048, 1]] as const).forEach(([n, load]) => {
+    const id = D.add({ ref: `job-${n}`, place: SPOT[n]!, load, stay_s: 300, proof: "code", ...(n === 1045 ? { from: t0, to: t0 + 1800 } : {}), ...(n === 1048 ? { limit: { h_cm: 210 } } : {}), by: "m1" }).id!;
     NUM[id] = n;
   });
   const [a, b, , , e] = D.jobs.map((j) => j.id);
@@ -66,7 +81,7 @@ const AREA: Record<number, string> = { 1042: "area_1", 1043: "area_2", 1044: "ar
 const job = (): DsJob | undefined => D.job(S.open);
 const num = (j: DsJob): string => t("mdd_job", { n: NUM[j.id] ?? 0 });
 const area = (j: DsJob): string => t(AREA[NUM[j.id] ?? 0] ?? "area_1");
-const km = (metres: number): string => new Intl.NumberFormat(C.locale()).format(Math.round(metres / 1000));
+const km = (metres: number): string => new Intl.NumberFormat(C.locale()).format(Math.round(metres / 100) / 10);
 const stateWord = (st: DsState): string => (st === "waiting" ? t("ppl_qu_state_waiting") : st === "offered" ? t("mdd_s_offered") : st === "accepted" ? t("st_accepted") : st === "on_the_way" ? t("mdd_s_on_the_way") : st === "arrived" ? t("mdd_s_arrived") : st === "done" ? t("ppl_at_done") : st === "failed" ? t("st_failed") : t("mdd_cancelled"));
 const whyWord = (w: "off_duty" | "no_position" | "skill" | "room" | "asked_already"): string => t(w === "off_duty" ? "mdd_w_off_duty" : w === "no_position" ? "mdd_w_no_position" : w === "skill" ? "mdd_w_skill" : w === "room" ? "mdd_w_room" : "mdd_w_asked");
 const reasonWord = (r: string): string => { const f = MOTION.jobs.fail_reasons.find((y) => y === r) as DsFail | undefined; return !f ? r : t(f === "nobody_there" ? "mdd_r_nobody_there" : f === "refused" ? "mdd_r_refused" : f === "address_problem" ? "mdd_r_address_problem" : f === "damaged" ? "mdd_r_damaged" : f === "unit_problem" ? "mdd_r_unit_problem" : "mdd_r_unsafe_place"); };
@@ -117,14 +132,24 @@ function plan(): DsPlan | null {
   const d = CREW.find((x) => x.id === S.who && x.on_duty && x.place);
   if (!d || GATE.limited) return null;
   const carrying = D.open(d.id).reduce((s, x) => s + x.load, 0);
-  return dsRoute({ start: d.place!, leave: now(), speed: "vehicle", size: SIZE[d.id] ?? {}, room: d.room - carrying, hours_s: 8 * 3600, back: DEPOT, stops: D.jobs.filter((j) => j.state === "waiting").map((j) => ({ id: j.id, place: j.place, from: j.from, to: j.to, stay_s: j.stay_s, load: j.load, ...(j.limit ? { limit: j.limit } : {}) })) });
+  return dsRoute({ start: d.place!, leave: now(), speed: "vehicle", size: SIZE[d.id] ?? {}, road: ROADS.way, room: d.room - carrying, hours_s: 8 * 3600, back: DEPOT, stops: D.jobs.filter((j) => j.state === "waiting").map((j) => ({ id: j.id, place: j.place, from: j.from, to: j.to, stay_s: j.stay_s, load: j.load, ...(j.limit ? { limit: j.limit } : {}) })) });
+}
+const metre = (cm: number): string => new Intl.NumberFormat(C.locale(), { minimumFractionDigits: 1 }).format(cm / 100);
+const MAP = new FleetMap({ t: { in: () => t("mdd_in"), out: () => t("mdd_out"), all: () => t("mdd_all") }, dark: () => S.dark, locale: () => C.locale(), font: "Inter, sans-serif", still: () => matchMedia("(prefers-reduced-motion: reduce)").matches }, STREETS);
+/** The planned way on LynkMap: the driver, each stop by its place in the order, the depot, and the roads this vehicle may use between them. */
+function onMap(p: DsPlan): FmShow {
+  const d = CREW.find((x) => x.id === S.who)!, size = SIZE[d.id] ?? {}, spots = [d.place!, ...p.stops.map((s) => D.job(s.job)!.place), DEPOT], line: LocPlace[] = [], at = now();
+  spots.slice(1).forEach((b, i) => line.push(...(ROADS.line(spots[i]!, b, size, at) ?? [])));
+  const marks: FmMark[] = [{ id: "depot", at: DEPOT, text: "A", look: "word" }, { id: "who", at: d.place!, text: (NAME[d.id] ?? "").slice(0, 1), look: "moving" }, ...p.stops.map((s, i): FmMark => ({ id: s.job, at: D.job(s.job)!.place, text: new Intl.NumberFormat(C.locale()).format(i + 1), look: "still" }))];
+  if (LOW) marks.push({ id: "low", at: LOW, text: metre(LOW_CM), look: "word" });
+  return { key: `${S.who}/${p.stops.map((s) => s.job).join()}`, label: `${t("mdd_route")}. ${p.stops.map((s, i) => `${i + 1}: ${num(D.job(s.job)!)}`).join(". ")}`, marks, route: line, fit: line.length ? line : [DEPOT, d.place!] };
 }
 function route(): string {
   const p = plan(), duty = CREW.filter((d) => d.on_duty);
   const pick = `<div class="acts" role="group" aria-label="${esc(t("mdd_drivers"))}">${duty.map((d) => `<button class="secondary" data-act="who:${d.id}" aria-pressed="${S.who === d.id}">${esc(NAME[d.id] ?? "")}</button>`).join("")}</div>`;
   const stops = p && p.stops.length ? `<ol data-order="fixed" data-why="steps">${p.stops.map((s) => { const j = D.job(s.job)!; return `<li class="row"><div><strong>${esc(num(j))}</strong><span class="sub">${esc(area(j))} · ${esc(t("mdd_stop_line", { time: C.clock(s.arrive * 1000), n: km(s.metres) }))}</span></div>${s.late_s ? `<span class="tag">${esc(t("mdd_late_by", { n: Math.ceil(s.late_s / 60) }))}</span>` : ""}</li>`; }).join("")}</ol><p><strong>${esc(t("mdd_total", { n: km(p.metres), time: C.clock(p.ends * 1000) }))}</strong></p>` : `<p class="sub">${esc(t("mdd_none"))}</p>`;
   const left = p && p.left_out.length ? `<section class="card" aria-labelledby="c_left"><h3 id="c_left">${esc(t("mdd_left_out"))}</h3>${p.left_out.map((l) => `<div class="row"><div><strong>${esc(num(D.job(l.job)!))}</strong><span class="sub">${esc(t({ load: "mdd_left_load", hours: "mdd_left_hours", too_many: "mdd_left_hours", size: "mdd_left_size", no_road: "mdd_left_road" }[l.why]))}</span></div></div>`).join("")}</section>` : "";
-  return `${backLink()}<h2>${esc(t("mdd_route"))}</h2>${noticeHtml(t, { level: "info", text: t("mdd_route_note") })}${pick}<section class="card" aria-label="${esc(t("ppl_estimate"))}"><p><span class="tag">${esc(t("ppl_estimate"))}</span></p>${stops}</section>${left}`;
+  return `${backLink()}<h2>${esc(t("mdd_route"))}</h2>${noticeHtml(t, { level: "info", text: t("mdd_route_note") })}${pick}<section class="card" aria-label="${esc(t("ppl_estimate"))}"><p><span class="tag">${esc(t("ppl_estimate"))}</span></p>${p ? `<div data-map></div><p class="sub">${esc([...(SIZE[S.who] ? [t("mdd_size", { h: metre(SIZE[S.who]!.h_cm) })] : []), ...(LOW ? [t("mdd_low", { h: metre(LOW_CM) })] : [])].join(" "))}</p>` : ""}${stops}</section>${left}`;
 }
 
 /** The device side of the Emulator Panel (ts/src/emkit.ts, build section 3A). */
@@ -151,7 +176,8 @@ function drawScreen(): void {
   const top = (bar: string): string => `<header class="rtop"><span class="rmark">${icon("product-motion")}</span><strong>${esc(t("mdd_board"))}</strong>${bar}</header>`;
   if (!GATE.open) el.innerHTML = `${top("")}<div class="rbody">${GATE.view()}</div>${DSH.overlay()}`;
   else { el.classList.toggle("lowlit", DSH.pictures); const j = job();
-    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${S.view === "route" ? route() : S.view === "job" && j ? detail(j) : board()}</div>${DSH.overlay()}`; }
+    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${S.view === "route" ? route() : S.view === "job" && j ? detail(j) : board()}</div>${DSH.overlay()}`;
+    const slot = el.querySelector<HTMLElement>("[data-map]"), p = slot && plan(); if (slot && p) MAP.show(slot, onMap(p)); }
   $("#mark").innerHTML = DATA.brand.body;
   const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
 }

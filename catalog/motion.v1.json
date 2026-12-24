@@ -173,7 +173,8 @@
    "vessel": 4000
   },
   "max_stops": 100,
-  "rule": "A planned route puts the fewest late minutes first, then the fewest metres, and is never worse than the order it was given. Without a road map, the way is the straight line and three tenths more at the register's steady speed, and every time is shown as an estimate. Nothing is planned beyond the load or the driver's hours; what does not fit is listed, never dropped. A plan is only a suggestion."
+  "door_max_m": 1000,
+  "rule": "A planned route puts the fewest late minutes first, then the fewest metres, and is never worse than the order it was given. Without a road map, the way is the straight line and three tenths more at the register's steady speed, and every time is shown as an estimate. With LynkMap's roads (ts/src/motionroads.ts) every way uses only roads that let in a vehicle of that height, width, length and weight, with its tolls; a place more than door_max_m from every road has no way, and that is said. Nothing is planned beyond the load or the driver's hours; what does not fit is listed, never dropped. A plan is only a suggestion."
  },
  "coaching": {
   "events": {
