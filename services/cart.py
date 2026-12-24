@@ -138,7 +138,7 @@ class Cart:
             h = H.holds[rid]; H.on_payment(rid, "confirmed" if paid else "failed", t)
             if not paid: continue
             k = (m, h["product"]); s.on_hand[k] -= h["qty_milli"]
-            if s.on_hand[k] < 0: s._emit(m, "StockConflictFlagged", {"product_id": h["product"], "short_milli": -s.on_hand[k], "side": "external"}, t)
+            if s.on_hand[k] < 0: s._emit(m, "StockConflictFlagged", {"product_id": h["product"], "short_milli": -s.on_hand[k], "reason": "late_payment"}, t)
 
     def _holds(s, m):
         if m not in s.holds: s.holds[m] = Reservations(lambda type_, payload: s._emit(m, type_, payload, s._at))
@@ -286,12 +286,13 @@ class Cart:
         x["open"] = False
 
     def start_plan(s, m, buyer, amount, every, trial_days, most, ref, now=None, channel="email", lang="en"):
-        """A subscription waits until the provider holds the buyer's own instruction; `amount` is the price today, `most` the highest they agree to."""
+        """A subscription waits until the provider holds the buyer's own instruction; `amount` is the price today, `most` the highest they agree to.
+        When the first payment comes within the days of notice, the page where they said yes told them its day and amount."""
         t = _now(now); why = K.plan_ok(every, trial_days, amount, most); biz = s.co._biz(m)
         if why: return {"refused": why}
         if not s._has(m, "recurring"): return {"refused": "plan"}
         if not regions.enabled(biz["country"], "paylinks"): return {"refused": "coming_soon"}
-        i = uuid7(); s.plans[i] = {"merchant": m, "buyer": buyer, "amount": amount, "currency": biz["currency"], "every": every, "trial": trial_days, "most": most, "ref": ref, "start": int(t // K.DAY), "n": 0, "told": None, "state": "waiting", "paid": [], "channel": channel, "lang": lang}
+        i = uuid7(); s.plans[i] = {"merchant": m, "buyer": buyer, "amount": amount, "currency": biz["currency"], "every": every, "trial": trial_days, "most": most, "ref": ref, "start": int(t // K.DAY), "n": 0, "told": amount if trial_days <= K.CART["plan"]["tell_days"] else None, "state": "waiting", "paid": [], "channel": channel, "lang": lang}
         s._emit(m, "CartPlanMoved", {"plan": i, "state": "waiting"}, t); return {"plan": i, "first": K.plan_day(int(t // K.DAY), trial_days, every, 0)}
 
     def _plan_to(s, i, state, t):

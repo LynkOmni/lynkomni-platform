@@ -3279,51 +3279,51 @@
     {
      "id": "ways_by_country",
      "leader": "The most fitting payment methods shown first, turned on without code",
-     "lynkomni": "Not yet: the country's own ways to pay from its pack, the ones this buyer used first, and only those the signed provider offers",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "The country's own ways to pay from its pack, only those the signed provider offers, the ones this buyer used first",
+     "built": true,
+     "where": "core/cart.py ways, services/cart.py ways, ts/src/cart.ts caWays"
     },
     {
      "id": "saved_ways",
      "leader": "Payment details saved for next time; one-click payment",
-     "lynkomni": "Not yet: saved ways to pay held by the licensed provider, chosen with one tap and the step-up card where needed",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Saved ways to pay kept by the licensed provider only on the buyer's yes; one tap, with the step-up card for a first use, a much larger amount or after 90 days",
+     "built": true,
+     "where": "services/cart.py keep_way, forget_way; core/cart.py saved_use"
     },
     {
      "id": "own_currency",
      "leader": "The buyer pays in their local currency",
-     "lynkomni": "Not yet: the price in the buyer's currency from a known, dated rate held for a short time; never a guess",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "The price in the buyer's currency from a known, dated rate held for 15 minutes; not shown when no rate is known",
+     "built": true,
+     "where": "core/cart.py quote, services/cart.py in_currency"
     },
     {
      "id": "full_summary",
      "leader": "A summary with tax, delivery, discounts and codes",
-     "lynkomni": "Not yet: one summary with tax, delivery fee, promotions, gift cards and store credit, adding up exactly",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "One summary with items, discount, tax inside or on top, delivery, a tip, gift cards and store credit, adding up exactly",
+     "built": true,
+     "where": "core/cart.py summary, split; ts/src/cartview.ts caBasketHtml"
     },
     {
      "id": "add_ons",
      "leader": "Optional items and upsells",
-     "lynkomni": "Not yet: items the seller offers with the order, never ticked in advance and never on the pay step",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Items the seller offers beside the order, never ticked in advance and never on the pay step",
+     "built": true,
+     "where": "core/cart.py offers, services/cart.py add_offer"
     },
     {
      "id": "split_ways",
      "leader": "One order paid in more than one way",
-     "lynkomni": "Not yet: part gift card or store credit and part another way, each confirmed by itself",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Up to five gift cards or store credit and another way for the rest; the cards are held and used only once the rest is confirmed",
+     "built": true,
+     "where": "services/cart.py pay, _answered"
     },
     {
      "id": "regular_payments",
      "leader": "Subscriptions and free trials",
-     "lynkomni": "Not yet: subscriptions and trials under the buyer's own capped instruction, told before each payment",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Subscriptions and free days under the buyer's own capped instruction, told before each payment, stopped at any time; a rise above what was agreed waits for the buyer",
+     "built": true,
+     "where": "services/cart.py make_plan to plans_day; automation subscription-payment"
     },
     {
      "id": "fix_my_payment",
@@ -3335,9 +3335,9 @@
     {
      "id": "own_look",
      "leader": "15 settings on the full page, 70 on the form; own domain",
-     "lynkomni": "Not yet: the seller's look and domain around the page, never on the pay step itself",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "The seller's colours around the page and its own web address by a checked record, never on the pay step itself",
+     "built": true,
+     "where": "ts/src/cartview.ts caDress, services/cart.py ask_domain, check_domain, address"
     },
     {
      "id": "embedded",
@@ -3349,9 +3349,9 @@
     {
      "id": "tests_and_figures",
      "leader": "Performance reports, recommendations and tests of payment methods",
-     "lynkomni": "Not yet: where buyers stop, by way to pay and country, and a fair test between two layouts; small groups hidden",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Where buyers stop and what each way to pay brings in, and a fair test of two layouts that names a winner only when chance is unlikely; groups below 5 hidden",
+     "built": true,
+     "where": "services/cart.py figures, test_result; core/cart.py funnel, compare; ts/src/cartdesk.ts"
     },
     {
      "id": "tax_handled",
@@ -3369,8 +3369,29 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "compared",
+   "johnny_tasks": [
+    "CRT-01",
+    "CRT-02",
+    "CRT-03",
+    "CRT-04",
+    "CRT-05",
+    "CRT-06",
+    "CRT-07",
+    "CRT-08",
+    "CRT-09",
+    "CRT-10",
+    "CRT-11",
+    "CRT-12",
+    "CRT-13",
+    "CRT-14",
+    "CRT-15",
+    "CRT-16",
+    "CRT-17",
+    "CRT-18",
+    "CRT-19",
+    "CRT-20"
+   ],
+   "status": "building",
    "compared": "2026-12-22"
   },
   {
@@ -4294,7 +4315,28 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": ["MRK-01", "MRK-02", "MRK-03", "MRK-04", "MRK-05", "MRK-06", "MRK-07", "MRK-08", "MRK-09", "MRK-10", "MRK-11", "MRK-12", "MRK-13", "MRK-14", "MRK-15", "MRK-16", "MRK-17", "MRK-18", "MRK-19", "MRK-20"],
+   "johnny_tasks": [
+    "MRK-01",
+    "MRK-02",
+    "MRK-03",
+    "MRK-04",
+    "MRK-05",
+    "MRK-06",
+    "MRK-07",
+    "MRK-08",
+    "MRK-09",
+    "MRK-10",
+    "MRK-11",
+    "MRK-12",
+    "MRK-13",
+    "MRK-14",
+    "MRK-15",
+    "MRK-16",
+    "MRK-17",
+    "MRK-18",
+    "MRK-19",
+    "MRK-20"
+   ],
    "status": "building",
    "compared": "2026-12-22"
   },

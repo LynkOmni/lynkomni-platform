@@ -6686,6 +6686,266 @@
    "proves": [],
    "status": "passed",
    "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "CRT-01",
+   "title": "An order of two hundred lines adds up to the cent",
+   "does": "200 lines of 1 item at 9.99 with 8.88% tax and 7% off the order.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-02",
+   "title": "Two tax rates inside the price and a free item",
+   "does": "A laptop at 1,180.00 with 18% inside, a book at 105.00 with 5% inside and a free cable.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-03",
+   "title": "The price changes while the buyer reads",
+   "does": "The buyer saw 100.00; a code ended before they pressed Pay. Nothing is charged at a price they did not see.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-04",
+   "title": "The last hundred uses of a code in a rush",
+   "does": "120 buyers press Pay in the same minute with a code good for 100.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-05",
+   "title": "One gift card in two browsers",
+   "does": "The same 50.00 card is typed in two windows for two orders of 80.00. It is spent once.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-06",
+   "title": "Five cards then a declined card",
+   "does": "Cards of 10, 20, 30, 40 and 50.00 on an order of 200.00; the bank declines the other 50.00.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-07",
+   "title": "The button is pressed twice",
+   "does": "A double tap never asks the bank twice, and the provider's repeated answer counts once.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-08",
+   "title": "The last item and a late yes",
+   "does": "One coat left. A second buyer waits; the first one's bank answers after the hold ended and the coat was sold.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-09",
+   "title": "Three items and one is short",
+   "does": "Nothing is half held: with 2 of 3 items there, no item is kept from other buyers.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-10",
+   "title": "A saved card in the wrong hands",
+   "does": "A thief has the buyer's phone. A first use, a much larger amount and a long pause all ask for proof.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-11",
+   "title": "A buyer in euros and a rate that moves",
+   "does": "An order of 199.99 shown in euros at 0.9137. The buyer goes for lunch.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-12",
+   "title": "The quote was for another total",
+   "does": "The buyer adds an item after seeing the price in euros. The old euro price is not used.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-13",
+   "title": "A year of payments from the thirty first",
+   "does": "A monthly plan that starts on 31 January 2027: months without a 31st pay on their last day, and nothing drifts.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-14",
+   "title": "Five hundred subscribers and a price rise",
+   "does": "500 buyers at 10.00, each agreed to 12.00. The price goes to 11.00, then to 13.00.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-15",
+   "title": "The service was down for two months",
+   "does": "Missed payments are never taken all at once when it comes back.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-16",
+   "title": "Someone points at a famous domain",
+   "does": "A seller asks for addresses that are not theirs; a record found once is checked again.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-17",
+   "title": "Where buyers stop by way to pay",
+   "does": "40 buyers by card (32 paid), 25 by bank transfer (10 paid) and 3 by QR.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-18",
+   "title": "A test is not won by luck",
+   "does": "Layout A sold to 52 of 1,000, B to 71 of 1,000. It looks 37% better, and it is still chance.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-19",
+   "title": "Nothing personal leaves the checkout",
+   "does": "A whole order with a name-like buyer, a card, a code and a saved way: read every event written.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CRT-20",
+   "title": "A day of sales adds up",
+   "does": "1,000 orders of 12.50 with 3 ways to receive; every tenth is declined, every fifth paid order has a tip of 1.00.",
+   "products": [
+    "lynkcheckout"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCart alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
   }
  ]
 }
