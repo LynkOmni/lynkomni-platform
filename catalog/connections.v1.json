@@ -1137,6 +1137,19 @@
    "build_section": "7B"
   },
   {
+   "id": "attend-sentry",
+   "from": "lynkattend",
+   "to": "lynksentry",
+   "what": "Everyone checked in at a place is asked at once if they are safe",
+   "events": [
+    "CheckedIn",
+    "CheckedOut"
+   ],
+   "planned_events": [],
+   "consent": "none",
+   "build_section": "7B"
+  },
+  {
    "id": "guard-sentry",
    "from": "lynkguard",
    "to": "lynksentry",
