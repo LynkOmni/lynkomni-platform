@@ -912,6 +912,20 @@
    "path": "/guard"
   },
   {
+   "id": "bookings",
+   "blueprint": "64 (BOOKING UPDATE)",
+   "service_section": "8",
+   "items": [
+    "bk_calendar",
+    "bk_waiting",
+    "bk_passes",
+    "bk_reviews",
+    "bk_prices",
+    "bk_setup"
+   ],
+   "path": "/booking"
+  },
+  {
    "id": "shipments",
    "blueprint": "91 (LOCATION UPDATE)",
    "service_section": "7B",

@@ -19,6 +19,7 @@ import { RV_PAGES } from "../src/revview.js";
 import { CS_PAGES } from "../src/successview.js";
 import { SD_PAGES } from "../src/serviceview.js";
 import { GD_PAGES } from "../src/guardview.js";
+import { BO_PAGES } from "../src/bookview.js";
 import { TC_PAGES } from "../src/traceview.js";
 import { DV_PAGES } from "../src/coachview.js";
 import { AIR_PAGES, SEA_PAGES } from "../src/seaairview.js";
@@ -56,7 +57,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(TC_PAGES as readonly string[]).includes(p.id) && !([...DV_PAGES, ...SEA_PAGES, ...AIR_PAGES] as readonly string[]).includes(p.id) && !(GD_PAGES as readonly string[]).includes(p.id) && !(RD_PAGES as readonly string[]).includes(p.id) && !(CU_PAGES as readonly string[]).includes(p.id) && !(DR_PAGES as readonly string[]).includes(p.id) && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EI_PAGES as readonly string[]).includes(p.id) && !(CD_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !([...TC_PAGES, ...BO_PAGES] as readonly string[]).includes(p.id) && !([...DV_PAGES, ...SEA_PAGES, ...AIR_PAGES] as readonly string[]).includes(p.id) && !(GD_PAGES as readonly string[]).includes(p.id) && !(RD_PAGES as readonly string[]).includes(p.id) && !(CU_PAGES as readonly string[]).includes(p.id) && !(DR_PAGES as readonly string[]).includes(p.id) && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EI_PAGES as readonly string[]).includes(p.id) && !(CD_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("the service desk starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
@@ -972,4 +973,23 @@ test("LynkTrace: packing against the order, seals, a border paper, a claim and a
   put("fw", "Tested"); act("k:free:0"); assert.equal(note(), EN["so_why_own"]); who("eric"); act("k:free:0"); assert.equal(K.holds.filter((x) => !x.ended).length, 1);
   // CM-1001 was let go and can be delivered; CM-1010 is still held back
   who("grace"); const give = (ref: string): string => { put("ws", L.shipments.find((s) => s.ref === ref)!.id); put("code", "K7M4P2"); act("deliver"); return note(); }; assert.deepEqual([give("CM-1010"), give("CM-1001")], [EN["tc_why_held"], EN["so_o_delivered"]]);
+});
+
+test("LynkBooking's pages: set up, book at the desk, check the ticket, answer, passes, gifts and shared calendars (section 8)", () => {
+  const v = view(), B = v.bo, clean = (p: string): string => { const h = v.draw("lynkbooking", p); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/MISSING:\w+|.{30}(undefined|NaN)/)?.[0]); return h; }, act = (a: string) => v.act(`of:bo:${a}`), put = (k: string, x: string) => v.input(`of:bo:f:${k}`, x), g = (r: number, k: string, x: string) => v.input(`of:bo:grid:bo:${r}:${k}`, x);
+  const pages = ["bk_day", "bk_calendar", "bk_waiting", "bk_prices", "bk_passes", "bk_reviews", "bk_setup"]; for (const p of pages) clean(p);
+  // from nothing: a chair and a room in one save, a row without a name stays with its reason
+  g(0, "name", "Chair"); g(0, "kind", "person"); g(1, "kind", "room"); g(1, "fits", "2"); act("units"); assert.deepEqual(B.booking.units.map((u) => [u.name, u.kind, u.fits]), [["Chair", "person", 1]]); assert.ok(clean("bk_setup").includes(EN["bo_why_name"]!));
+  g(0, "name", "Room 9"); act("units"); assert.equal(B.booking.units.length, 2);
+  put("sk", "appointment"); put("sn", "Haircut"); put("sp", "12.50"); put("sm", "60"); act("service"); const s = B.booking.services[0]!; assert.deepEqual([s.name, s.price, s.needs.length, s.rule], ["Haircut", 1250, 1, "flexible"]);
+  put("sk", "stay"); put("sp", "80"); put("sd", "20"); act("service"); assert.deepEqual([B.booking.services[1]!.deposit_bp, B.booking.services[1]!.way], [2000, "nights"]);
+  // a booking at the desk: only free times are offered, the ticket's code is shown once, and it works once
+  put("ns", s.id); put("nc", "Lea"); act("new"); const b = B.booking.bookings.at(-1)!; assert.equal(b.state, "confirmed"); const code = clean("bk_day").match(/<code[^>]*>([A-Z0-9]{8})</)![1]!;
+  act(`open:${b.id}`); assert.ok(clean("bk_day").includes(EN["bo_got_cash"]!)); act(`cash:${b.id}`); assert.equal(B.booking.paidIn(b), 1250);
+  put("code", "WRONG"); act("door"); assert.equal(B.note?.ok, false); B.now = b.from; put("code", code.toLowerCase()); act("door"); assert.equal(B.note?.ok, true); put("code", code); act("door"); assert.equal(B.note?.text, EN["bo_d_used"]);
+  // the sample shows every page with something on it
+  act("sample"); for (const p of pages) assert.ok(clean(p).length > 900 && !clean(p).includes("of-empty"), p); const ask = B.booking.bookings.find((x) => x.state === "asked")!; act(`no:${ask.id}`); assert.equal(ask.state, "cancelled"); assert.ok(clean("bk_waiting").includes("Hope Cooperative"));
+  const offered = B.booking.waits[0]!.offer!; act(`take:${offered.booking}`); assert.equal(B.booking.get(offered.booking)!.state, "asked");
+  put("ga", "50"); put("gd", "365"); act("gift"); assert.match(clean("bk_passes"), /<code[^>]*>[A-Z0-9]{10}</); act(`giftcash:${B.more.gifts.at(-1)!.id}`); assert.ok(B.more.gifts.at(-1)!.paid);
+  act("write"); assert.ok(clean("bk_calendar").includes("BEGIN:VCALENDAR")); act("tick:86400"); for (const p of pages) clean(p);
 });

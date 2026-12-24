@@ -466,6 +466,9 @@
   "shipments": {
    "template": "list"
   },
+  "bookings": {
+   "template": "list"
+  },
   "driving": {
    "template": "list"
   },

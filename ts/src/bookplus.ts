@@ -6,7 +6,7 @@ import { BOOKINGS } from "./bookings.generated.js";
 import { bkAt, bkDate, bkDay, bkMinute, bkWeekday } from "./booklive.js";
 import type { Bk, BkAsk, BkRes, BkService, BkSource, LiveBooking } from "./booklive.js";
 
-const P = BOOKINGS.plus;
+const BP_PLUS = BOOKINGS.plus;
 export interface BpRules { min_nights?: number; max_nights?: number; /** Days a stay may not start on (0 is Monday). */ no_arrival?: readonly number[]; notice_s?: number; ahead_days?: number; /** Guests who may arrive at one start time. */ arrive_max?: number }
 export interface BpPass { id: string; name: string; services: string[]; uses: number; days: number; price: number; currency: string; customer: string; paid: { ref: string; t: number } | null }
 export interface BpGift { id: string; digest: string; amount: number; currency: string; until: number; paid: string | null; used: string | null }
@@ -72,7 +72,7 @@ export class LiveBookingPlus {
   repeat(service: string, a: BkAsk & { start: number }, x: { every: number; times: number; customer: string; source: BkSource; all?: boolean }): BkRes & { made?: string[]; missed?: { start: number; why: string }[] } {
     const s = this.book.service(service);
     if (!s || !["time", "table", "thing"].includes(s.way)) return bpNo("no_service");
-    if (!(P.repeat.every_days as readonly number[]).includes(x.every) || !bpWhole(x.times, 2) || x.times > P.repeat.max) return bpNo("times");
+    if (!(BP_PLUS.repeat.every_days as readonly number[]).includes(x.every) || !bpWhole(x.times, 2) || x.times > BP_PLUS.repeat.max) return bpNo("times");
     const zone = this.book.zone(s), day = bkDate(a.start, zone), minute = bkMinute(a.start, zone), made: string[] = [], missed: { start: number; why: string }[] = [];
     for (let i = 0; i < x.times; i++) {
       const start = bkAt(bkDay(day, i * x.every), minute, zone), r = this.book.hold(service, { ...a, start }, { customer: x.customer, source: x.source });
@@ -87,7 +87,7 @@ export class LiveBookingPlus {
     if (!this.desk(x.by)) return bpNo("not_allowed");
     if (!x.name.trim() || !x.customer.trim()) return bpNo("name");
     if (!x.services.length || x.services.some((s) => this.book.service(s)?.currency !== x.currency)) return bpNo("no_service");
-    if (!bpWhole(x.uses, 1) || x.uses > P.uses_max || !bpWhole(x.days, 1) || !bpWhole(x.price)) return bpNo("not_whole");
+    if (!bpWhole(x.uses, 1) || x.uses > BP_PLUS.uses_max || !bpWhole(x.days, 1) || !bpWhole(x.price)) return bpNo("not_whole");
     const id = this.id("ps"); this.passes.push({ id, name: x.name.trim(), services: [...x.services], uses: x.uses, days: x.days, price: x.price, currency: x.currency, customer: x.customer, paid: x.price ? null : { ref: "free", t: this.book.now() } });
     return { ok: true, id };
   }
@@ -120,7 +120,7 @@ export class LiveBookingPlus {
 
   // ---- gifts
   gift(x: { amount: number; currency: string; days: number; code: string }): BkRes {
-    if (!bpWhole(x.amount, 1) || !bpWhole(x.days, 1) || x.days > P.gift_days_max || !x.code.trim()) return bpNo("not_whole");
+    if (!bpWhole(x.amount, 1) || !bpWhole(x.days, 1) || x.days > BP_PLUS.gift_days_max || !x.code.trim()) return bpNo("not_whole");
     const digest = this.digest(x.code);
     if (this.gifts.some((g) => g.digest === digest)) return bpNo("code");
     const id = this.id("gf"); this.gifts.push({ id, digest, amount: x.amount, currency: x.currency, until: this.book.now() + x.days * 86400, paid: null, used: null }); return { ok: true, id };
@@ -165,7 +165,7 @@ export class LiveBookingPlus {
   share(booking: string, who: readonly string[]): BkRes & { parts?: { who: string; amount: number }[] } {
     const b = this.book.get(booking), n = who.length;
     if (!b || b.state !== "held") return bpNo("no_booking");
-    if (n < 2 || n > P.share_max || new Set(who).size !== n || b.quote.total < n) return bpNo("people");
+    if (n < 2 || n > BP_PLUS.share_max || new Set(who).size !== n || b.quote.total < n) return bpNo("people");
     if (b.paid.length || this.shares.some((s) => s.booking === booking)) return bpNo("paid_already");
     const each = Math.floor(b.quote.total / n), odd = b.quote.total - each * n, parts = who.map((w, i) => ({ who: w, amount: each + (i < odd ? 1 : 0), ref: null }));
     const id = this.id("sh"); this.shares.push({ id, booking, parts }); return { ok: true, id, parts: parts.map(({ who: w, amount }) => ({ who: w, amount })) };
@@ -183,7 +183,7 @@ export class LiveBookingPlus {
   // ---- several bookings made as one
   /** All held or none, for one person: a flight's transfer, a room and a tour, or three treatments one after the other. */
   order(list: readonly { service: string; ask: BkAsk }[], customer: string, source: BkSource): BkRes & { totals?: { currency: string; total: number }[]; at?: number } {
-    if (list.length < 2 || list.length > P.order_max) return bpNo("times");
+    if (list.length < 2 || list.length > BP_PLUS.order_max) return bpNo("times");
     const made: string[] = [];
     for (const [i, x] of list.entries()) {
       const r = this.book.hold(x.service, x.ask, { customer, source });
@@ -205,7 +205,7 @@ export class LiveBookingPlus {
       if (!i || !live(b)) return;
       const before = all[i - 1]!;
       if (!live(before)) { trouble.push({ booking: b.id, why: "part_before_gone", short_min: 0 }); return; }
-      const gap = Math.floor((b.from - before.to) / 60), need = travel_min[b.id] ?? P.connect_min;
+      const gap = Math.floor((b.from - before.to) / 60), need = travel_min[b.id] ?? BP_PLUS.connect_min;
       if (this.nightsOver(before, b)) return;                                                              // a tour during a stay is not a clash
       if (gap < 0) trouble.push({ booking: b.id, why: "overlap", short_min: -gap }); else if (gap < need) trouble.push({ booking: b.id, why: "tight", short_min: need - gap });
     });
@@ -217,7 +217,7 @@ export class LiveBookingPlus {
   setForm(service: string, form: readonly { q: string; must: boolean }[], by: string): BkRes {
     if (!this.sets(by)) return bpNo("not_allowed");
     if (!this.book.service(service)) return bpNo("no_service");
-    if (form.length > P.form_max || form.some((f) => !f.q.trim())) return bpNo("form");
+    if (form.length > BP_PLUS.form_max || form.some((f) => !f.q.trim())) return bpNo("form");
     this.forms.set(service, form.map((f) => ({ q: f.q.trim(), must: f.must }))); return { ok: true };
   }
   /** An answer is kept as a reference to where it is stored, never as words here. */
@@ -238,8 +238,8 @@ export class LiveBookingPlus {
     const b = this.book.get(booking);
     if (!b || b.customer !== who) return bpNo("not_allowed");
     if (b.state !== "checked_in") return bpNo("not_there");
-    if (this.book.now() < b.from || this.book.now() > b.to + P.review.days * 86400) return bpNo("time");
-    if (!bpWhole(stars, 1) || stars > P.review.stars) return bpNo("stars");
+    if (this.book.now() < b.from || this.book.now() > b.to + BP_PLUS.review.days * 86400) return bpNo("time");
+    if (!bpWhole(stars, 1) || stars > BP_PLUS.review.stars) return bpNo("stars");
     if (this.reviews.some((r) => r.booking === booking)) return bpNo("already");
     this.reviews.push({ booking, stars, words, t: this.book.now(), reply: null }); return { ok: true };
   }
