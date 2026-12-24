@@ -10949,7 +10949,7 @@
              "known": {
               "type": "array"
              },
-             "pass": {
+             "record": {
               "type": "object"
              },
              "changed_at": {
@@ -10965,7 +10965,7 @@
              "lines",
              "holder",
              "known",
-             "pass",
+             "record",
              "changed_at"
             ]
            }
@@ -11045,7 +11045,7 @@
          "cold_high_tenths": {
           "type": "integer"
          },
-         "pass": {
+         "record": {
           "type": "object"
          }
         },
@@ -11161,7 +11161,7 @@
           "known": {
            "type": "array"
           },
-          "pass": {
+          "record": {
            "type": "object"
           },
           "changed_at": {
@@ -11177,7 +11177,7 @@
           "lines",
           "holder",
           "known",
-          "pass",
+          "record",
           "changed_at"
          ]
         }

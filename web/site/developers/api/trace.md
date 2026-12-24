@@ -50,7 +50,7 @@ curl -X POST "https://api.lynkomni.com/v1/trace/passes" \
 | lines | whole | No |
 | holder | text | Yes |
 | known | list | No |
-| pass | object | No |
+| record | object | No |
 | changed_at | time | No |
 
 ## trace:passes.write
@@ -61,7 +61,7 @@ curl -X POST "https://api.lynkomni.com/v1/trace/passes" \
 | weight_g | whole | Yes |
 | cold_low_tenths | whole | Yes |
 | cold_high_tenths | whole | Yes |
-| pass | object | Yes |
+| record | object | Yes |
 
 ## What your server can hear about
 
