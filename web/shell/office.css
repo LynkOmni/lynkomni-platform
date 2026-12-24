@@ -227,3 +227,10 @@
 /* Customer data (ts/src/cdpview.ts): two records of one person side by side, and a box with its button inside a list row. */
 .cd-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px 24px; overflow-wrap: anywhere; }
 .cd-cell { display: flex; flex-direction: column; gap: 8px; }
+/* LynkDev (ts/src/devview.ts): permissions, keys and code. Code always reads left to right and wraps; nothing scrolls sideways. */
+.dp-code { display: block; margin: 0; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-subtle); color: var(--text-primary); font: 13px/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; direction: ltr; }
+.dp-url { overflow-wrap: anywhere; } .dp-scope { display: inline-flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; min-inline-size: 0; } .dp-scope code { overflow-wrap: anywhere; }
+.dp-ticks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 4px 12px; margin: 0; padding: 0; border: 0; min-inline-size: 0; } .dp-ticks legend { padding: 0; margin-block-end: 4px; font: 600 13px var(--font-body); color: var(--text-secondary); }
+.dp-tick { display: flex; gap: 10px; align-items: center; min-height: 44px; min-inline-size: 0; } .dp-tick input { inline-size: 20px; block-size: 20px; min-height: 0; flex: none; margin: 0; } .dp-tick code { overflow-wrap: anywhere; }
+.dp-list { list-style: none; margin: 0; padding: 0; } .dp-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; padding-block: 8px; border-block-end: 1px solid var(--border-subtle); } .dp-list li:last-child { border-block-end: 0; } .dp-end { margin-inline-start: auto; }
+.dp-once { border-color: var(--status-warning-border); background: var(--status-warning-bg); }

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createHash, createHmac } from "node:crypto";
 import { readFileSync } from "node:fs";
 import * as V from "../src/votecrypto.js";
+import { sha256 } from "../src/sha256.js";
 import * as C from "../src/votecount.js";
 
 const root = new URL("../../..", import.meta.url).pathname;
@@ -16,7 +17,7 @@ const num = (v: any) => ({ ...v, index: Number(v.index) });
 test("the device's own SHA-256 and HMAC agree with Node's", () => {
   for (const s of ["", "abc", "a".repeat(55), "a".repeat(56), "a".repeat(64), "LynkVote · ballot ✓".repeat(9)]) {
     const b = new TextEncoder().encode(s);
-    assert.equal(V.hex(V.sha256(b)), createHash("sha256").update(s).digest("hex"));
+    assert.equal(V.hex(sha256(b)), createHash("sha256").update(s).digest("hex"));
     assert.equal(V.hex(V.hmacSha256(new TextEncoder().encode("key-" + s), b)), createHmac("sha256", "key-" + s).update(s).digest("hex"));
   }
   assert.equal(V.challenge("key", X.vote_id, 10, 255n).toString(16), X.challenge_example);

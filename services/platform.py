@@ -153,6 +153,12 @@ class Platform(_Base):
         register_map_7b(s.flow, s)
         from services.site_automations import register as register_site_5
         register_site_5(s.flow, s)                            # the website's plan finder and sales questions (build section 5)
+        from services.public_check import FakeReports, register as register_check_5
+        s.fake_reports = FakeReports(s)                       # Report a fake on lynkomni.com/verify (LynkCheck, build section 5)
+        register_check_5(s.flow, s)
+        from services.developers import Developers, register as register_dev_11
+        s.developers = Developers(s)                          # LynkDev: the one front door of every API (blueprint 50 and 92; section 11)
+        register_dev_11(s.flow, s)
     def mesh_for(s, ccbox, **kw):
         """A mesh relay whose state is saved in this platform's database."""
         from services.improvements import MeshRelay

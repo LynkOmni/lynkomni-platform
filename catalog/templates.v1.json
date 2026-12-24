@@ -465,6 +465,9 @@
   },
   "suggestions": {
    "template": "settings"
+  },
+  "developers": {
+   "template": "list"
   }
  },
  "places": {

@@ -1397,6 +1397,22 @@
     "cart_figures",
     "cart_address"
    ]
+  },
+  {
+   "id": "developers",
+   "blueprint": "50, 73.9, 92 (build section 11)",
+   "service_section": 11,
+   "items": [
+    "dev_keys",
+    "dev_requests",
+    "dev_try",
+    "dev_places",
+    "dev_record",
+    "dev_notices",
+    "dev_usage",
+    "dev_connected"
+   ],
+   "path": "/developers"
   }
  ],
  "workspaces": "Who the app is for (catalog/workspaces.v1.json): a person, a company or an organisation; the entity changes words, tabs (an office workspace of a person or an organisation shows Books instead of Chats) and categories only.",

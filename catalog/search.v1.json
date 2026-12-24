@@ -1679,6 +1679,696 @@
    "langs": "all",
    "build_section": 14,
    "status": "planned"
+  },
+  {
+   "url": "https://lynkomni.com/voting/demo",
+   "kind": "page",
+   "title_key": "seo_title_www-voting-demo",
+   "description_key": "seo_desc_www-voting-demo",
+   "breadcrumb": [
+    "/",
+    "/voting",
+    "/voting/demo"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/voting/directory",
+   "kind": "page",
+   "title_key": "seo_title_www-voting-directory",
+   "description_key": "seo_desc_www-voting-directory",
+   "breadcrumb": [
+    "/",
+    "/voting",
+    "/voting/directory"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/voting/oversight",
+   "kind": "page",
+   "title_key": "seo_title_www-voting-oversight",
+   "description_key": "seo_desc_www-voting-oversight",
+   "breadcrumb": [
+    "/",
+    "/voting",
+    "/voting/oversight"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/voting/security",
+   "kind": "page",
+   "title_key": "seo_title_www-voting-security",
+   "description_key": "seo_desc_www-voting-security",
+   "breadcrumb": [
+    "/",
+    "/voting",
+    "/voting/security"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/voting/transparency",
+   "kind": "page",
+   "title_key": "seo_title_www-voting-transparency",
+   "description_key": "seo_desc_www-voting-transparency",
+   "breadcrumb": [
+    "/",
+    "/voting",
+    "/voting/transparency"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/voting/verify",
+   "kind": "page",
+   "title_key": "seo_title_www-voting-verify",
+   "description_key": "seo_desc_www-voting-verify",
+   "breadcrumb": [
+    "/",
+    "/voting",
+    "/voting/verify"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/availability",
+   "kind": "page",
+   "title_key": "seo_title_www-availability",
+   "description_key": "seo_desc_www-availability",
+   "breadcrumb": [
+    "/",
+    "/availability"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/pricing/compare",
+   "kind": "pricing",
+   "title_key": "seo_title_www-pricing-compare",
+   "description_key": "seo_desc_www-pricing-compare",
+   "breadcrumb": [
+    "/",
+    "/pricing",
+    "/pricing/compare"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/{product}/pricing",
+   "kind": "page",
+   "title_key": "seo_title_www-product-pricing",
+   "description_key": "seo_desc_www-product-pricing",
+   "breadcrumb": [
+    "/",
+    "/{product}/pricing"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "planned"
+  },
+  {
+   "url": "https://lynkomni.com/{product}/features/{feature}",
+   "kind": "page",
+   "title_key": "seo_title_www-product-features-feature",
+   "description_key": "seo_desc_www-product-features-feature",
+   "breadcrumb": [
+    "/",
+    "/{product}/features/{feature}"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "planned"
+  },
+  {
+   "url": "https://lynkomni.com/tools",
+   "kind": "page",
+   "title_key": "seo_title_www-tools",
+   "description_key": "seo_desc_www-tools",
+   "breadcrumb": [
+    "/",
+    "/tools"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/tools/camera-planner",
+   "kind": "page",
+   "title_key": "seo_title_www-tools-camera-planner",
+   "description_key": "seo_desc_www-tools-camera-planner",
+   "breadcrumb": [
+    "/",
+    "/tools",
+    "/tools/camera-planner"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/tools/chat-button",
+   "kind": "page",
+   "title_key": "seo_title_www-tools-chat-button",
+   "description_key": "seo_desc_www-tools-chat-button",
+   "breadcrumb": [
+    "/",
+    "/tools",
+    "/tools/chat-button"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/tools/buy-button",
+   "kind": "page",
+   "title_key": "seo_title_www-tools-buy-button",
+   "description_key": "seo_desc_www-tools-buy-button",
+   "breadcrumb": [
+    "/",
+    "/tools",
+    "/tools/buy-button"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/tools/loan-calculator",
+   "kind": "page",
+   "title_key": "seo_title_www-tools-loan-calculator",
+   "description_key": "seo_desc_www-tools-loan-calculator",
+   "breadcrumb": [
+    "/",
+    "/tools",
+    "/tools/loan-calculator"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/tools/margin-calculator",
+   "kind": "page",
+   "title_key": "seo_title_www-tools-margin-calculator",
+   "description_key": "seo_desc_www-tools-margin-calculator",
+   "breadcrumb": [
+    "/",
+    "/tools",
+    "/tools/margin-calculator"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/tools/qr-code-maker",
+   "kind": "page",
+   "title_key": "seo_title_www-tools-qr-code-maker",
+   "description_key": "seo_desc_www-tools-qr-code-maker",
+   "breadcrumb": [
+    "/",
+    "/tools",
+    "/tools/qr-code-maker"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/glossary",
+   "kind": "page",
+   "title_key": "seo_title_www-glossary",
+   "description_key": "seo_desc_www-glossary",
+   "breadcrumb": [
+    "/",
+    "/glossary"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/glossary/{term}",
+   "kind": "page",
+   "title_key": "seo_title_www-glossary-term",
+   "description_key": "seo_desc_www-glossary-term",
+   "breadcrumb": [
+    "/",
+    "/glossary",
+    "/glossary/{term}"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "planned"
+  },
+  {
+   "url": "https://lynkomni.com/industries",
+   "kind": "page",
+   "title_key": "seo_title_www-industries",
+   "description_key": "seo_desc_www-industries",
+   "breadcrumb": [
+    "/",
+    "/industries"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/industries/clinics",
+   "kind": "page",
+   "title_key": "seo_title_www-industries-clinics",
+   "description_key": "seo_desc_www-industries-clinics",
+   "breadcrumb": [
+    "/",
+    "/industries",
+    "/industries/clinics"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/industries/construction",
+   "kind": "page",
+   "title_key": "seo_title_www-industries-construction",
+   "description_key": "seo_desc_www-industries-construction",
+   "breadcrumb": [
+    "/",
+    "/industries",
+    "/industries/construction"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/industries/farms",
+   "kind": "page",
+   "title_key": "seo_title_www-industries-farms",
+   "description_key": "seo_desc_www-industries-farms",
+   "breadcrumb": [
+    "/",
+    "/industries",
+    "/industries/farms"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/industries/hotels",
+   "kind": "page",
+   "title_key": "seo_title_www-industries-hotels",
+   "description_key": "seo_desc_www-industries-hotels",
+   "breadcrumb": [
+    "/",
+    "/industries",
+    "/industries/hotels"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/industries/pharmacies",
+   "kind": "page",
+   "title_key": "seo_title_www-industries-pharmacies",
+   "description_key": "seo_desc_www-industries-pharmacies",
+   "breadcrumb": [
+    "/",
+    "/industries",
+    "/industries/pharmacies"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/industries/restaurants",
+   "kind": "page",
+   "title_key": "seo_title_www-industries-restaurants",
+   "description_key": "seo_desc_www-industries-restaurants",
+   "breadcrumb": [
+    "/",
+    "/industries",
+    "/industries/restaurants"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/industries/salons",
+   "kind": "page",
+   "title_key": "seo_title_www-industries-salons",
+   "description_key": "seo_desc_www-industries-salons",
+   "breadcrumb": [
+    "/",
+    "/industries",
+    "/industries/salons"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/industries/transport",
+   "kind": "page",
+   "title_key": "seo_title_www-industries-transport",
+   "description_key": "seo_desc_www-industries-transport",
+   "breadcrumb": [
+    "/",
+    "/industries",
+    "/industries/transport"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/templates",
+   "kind": "page",
+   "title_key": "seo_title_www-templates",
+   "description_key": "seo_desc_www-templates",
+   "breadcrumb": [
+    "/",
+    "/templates"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/templates/credit-note",
+   "kind": "page",
+   "title_key": "seo_title_www-templates-credit-note",
+   "description_key": "seo_desc_www-templates-credit-note",
+   "breadcrumb": [
+    "/",
+    "/templates",
+    "/templates/credit-note"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/templates/delivery-note",
+   "kind": "page",
+   "title_key": "seo_title_www-templates-delivery-note",
+   "description_key": "seo_desc_www-templates-delivery-note",
+   "breadcrumb": [
+    "/",
+    "/templates",
+    "/templates/delivery-note"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/templates/invoice",
+   "kind": "page",
+   "title_key": "seo_title_www-templates-invoice",
+   "description_key": "seo_desc_www-templates-invoice",
+   "breadcrumb": [
+    "/",
+    "/templates",
+    "/templates/invoice"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/templates/payslip",
+   "kind": "page",
+   "title_key": "seo_title_www-templates-payslip",
+   "description_key": "seo_desc_www-templates-payslip",
+   "breadcrumb": [
+    "/",
+    "/templates",
+    "/templates/payslip"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/templates/purchase-order",
+   "kind": "page",
+   "title_key": "seo_title_www-templates-purchase-order",
+   "description_key": "seo_desc_www-templates-purchase-order",
+   "breadcrumb": [
+    "/",
+    "/templates",
+    "/templates/purchase-order"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/templates/quote",
+   "kind": "page",
+   "title_key": "seo_title_www-templates-quote",
+   "description_key": "seo_desc_www-templates-quote",
+   "breadcrumb": [
+    "/",
+    "/templates",
+    "/templates/quote"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/templates/receipt",
+   "kind": "page",
+   "title_key": "seo_title_www-templates-receipt",
+   "description_key": "seo_desc_www-templates-receipt",
+   "breadcrumb": [
+    "/",
+    "/templates",
+    "/templates/receipt"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/templates/timesheet",
+   "kind": "page",
+   "title_key": "seo_title_www-templates-timesheet",
+   "description_key": "seo_desc_www-templates-timesheet",
+   "breadcrumb": [
+    "/",
+    "/templates",
+    "/templates/timesheet"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/check/coverage",
+   "kind": "page",
+   "title_key": "seo_title_www-check-coverage",
+   "description_key": "seo_desc_www-check-coverage",
+   "breadcrumb": [
+    "/",
+    "/check",
+    "/check/coverage"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/verify",
+   "kind": "page",
+   "title_key": "seo_title_www-verify",
+   "description_key": "seo_desc_www-verify",
+   "breadcrumb": [
+    "/",
+    "/verify"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/about/facts",
+   "kind": "company",
+   "title_key": "seo_title_www-about-facts",
+   "description_key": "seo_desc_www-about-facts",
+   "breadcrumb": [
+    "/",
+    "/about",
+    "/about/facts"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/assistant/quality",
+   "kind": "page",
+   "title_key": "seo_title_www-assistant-quality",
+   "description_key": "seo_desc_www-assistant-quality",
+   "breadcrumb": [
+    "/",
+    "/assistant",
+    "/assistant/quality"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/comparisons",
+   "kind": "page",
+   "title_key": "seo_title_www-comparisons",
+   "description_key": "seo_desc_www-comparisons",
+   "breadcrumb": [
+    "/",
+    "/comparisons"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/comparisons/online-only-tills",
+   "kind": "page",
+   "title_key": "seo_title_www-comparisons-online-only-tills",
+   "description_key": "seo_desc_www-comparisons-online-only-tills",
+   "breadcrumb": [
+    "/",
+    "/comparisons",
+    "/comparisons/online-only-tills"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/comparisons/paper-records",
+   "kind": "page",
+   "title_key": "seo_title_www-comparisons-paper-records",
+   "description_key": "seo_desc_www-comparisons-paper-records",
+   "breadcrumb": [
+    "/",
+    "/comparisons",
+    "/comparisons/paper-records"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/comparisons/separate-apps",
+   "kind": "page",
+   "title_key": "seo_title_www-comparisons-separate-apps",
+   "description_key": "seo_desc_www-comparisons-separate-apps",
+   "breadcrumb": [
+    "/",
+    "/comparisons",
+    "/comparisons/separate-apps"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/comparisons/spreadsheets",
+   "kind": "page",
+   "title_key": "seo_title_www-comparisons-spreadsheets",
+   "description_key": "seo_desc_www-comparisons-spreadsheets",
+   "breadcrumb": [
+    "/",
+    "/comparisons",
+    "/comparisons/spreadsheets"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/hardware/works-with",
+   "kind": "page",
+   "title_key": "seo_title_www-hardware-works-with",
+   "description_key": "seo_desc_www-hardware-works-with",
+   "breadcrumb": [
+    "/",
+    "/hardware",
+    "/hardware/works-with"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/hardware/guides",
+   "kind": "page",
+   "title_key": "seo_title_www-hardware-guides",
+   "description_key": "seo_desc_www-hardware-guides",
+   "breadcrumb": [
+    "/",
+    "/hardware",
+    "/hardware/guides"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/hardware/order",
+   "kind": "page",
+   "title_key": "seo_title_www-hardware-order",
+   "description_key": "seo_desc_www-hardware-order",
+   "breadcrumb": [
+    "/",
+    "/hardware",
+    "/hardware/order"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://shop.lynkomni.com/{username}/chat",
+   "kind": "site",
+   "title_key": "seo_title_shop-username-chat",
+   "description_key": "seo_desc_shop-username-chat",
+   "breadcrumb": [
+    "/{username}",
+    "/{username}/chat"
+   ],
+   "langs": "all",
+   "build_section": 7,
+   "status": "planned"
   }
  ]
 }

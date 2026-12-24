@@ -587,6 +587,10 @@
     {
      "file": "services/messages.py",
      "token": "SandboxSender"
+    },
+    {
+     "file": "services/emails.py",
+     "token": "SandboxEmailDoor"
     }
    ],
    "when_off": {
@@ -4427,6 +4431,36 @@
    ],
    "done_when": "A buyer opens a connected supplier's shop through the open standards for this (cXML PunchOut or OCI), the signed basket comes back once and in time through basketBack in the cloud, and tests prove that a changed, late or repeated basket is refused.",
    "blocks_note": "opening a real supplier's shop from LynkStock"
+  },
+  {
+   "id": "webhook_secret_key",
+   "name": "The key that locks webhook signing secrets, in a key service",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "There is no cloud account yet (owner action, Google Cloud account); until then the key comes from the environment (LYNK_SECRETS_KEY), or the development key in tests and sandboxes.",
+   "placeholders": [
+    {
+     "file": "core/secretbox.py",
+     "token": "DEV_KEY"
+    }
+   ],
+   "done_when": "The key is held by a key service, changed on a schedule, and a restore drill opens old secrets with it.",
+   "blocks_note": "sending signed notices to real apps"
+  },
+  {
+   "id": "website_going_live",
+   "name": "Publishing the website and telling search engines",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "There is no hosting account yet (owner action, Google Cloud account) and the search engine accounts are opened when the website goes live (REMINDER items 13 and 18).",
+   "placeholders": [
+    {
+     "file": "services/search_measure.py",
+     "token": "SandboxSearchReports"
+    }
+   ],
+   "done_when": "The deploy step runs tools/publish_site.py with the last published pages.json, puts the files on the static host with their headers and redirects, and only then sends the changed addresses to IndexNow; Search Console and Bing Webmaster read the sitemap, and services/search_measure.py reads their daily reports through a real SearchReports.",
+   "blocks_note": "the website and LynkOmni Lite being open to the public"
   }
  ],
  "user_actions": [
