@@ -6,7 +6,7 @@
  "native": "Română",
  "source_sha256": "fea562d879ee2d7c2b6e52c22d3b41c90391d63a883ac48ae4ea039873f3bcdd",
  "texts": {
-  "mdd_all": "Arată tot",
+  "mdd_all": "Arătați tot",
   "mdd_away": "La {n} km, lucrări deschise: {m}",
   "mdd_board": "Panou de dispecerat",
   "mdd_cancel_job": "Anulați lucrarea",

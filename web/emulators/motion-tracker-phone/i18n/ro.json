@@ -32,11 +32,6 @@
   "mtp_sc_title": "Sunteți în siguranță?",
   "mtp_sc_wait": "Fără internet: răspunsul pleacă imediat ce există o conexiune. Dacă aveți nevoie de ajutor acum, sunați pe cineva.",
   "mtp_sent": "Poziții trimise: {n}",
-  "mtp_start": "Începeți tura mea",
-  "mtp_still": "Stă pe loc",
-  "mtp_stop": "Opriți partajarea",
-  "mtp_why_shift": "Nu sunteți în tură. Nu se păstrează nimic.",
-  "title": "Telefon localizator LynkMotion",
   "mtp_so_ask": "Cereți ajutor acum",
   "mtp_so_call": "Dacă sunteți în pericol, sunați la numărul local de urgență.",
   "mtp_so_count": "Apelul dumneavoastră de ajutor pleacă în {n} s",
@@ -46,6 +41,11 @@
   "mtp_so_quiet": "Trimiteți-l în tăcere",
   "mtp_so_quiet_how": "În tăcere: nu apare nimic pe acest telefon și nimeni nu vă sună sau scrie înapoi.",
   "mtp_so_sent": "Apelul dumneavoastră de ajutor a fost trimis. Persoane anunțate: {n}.",
-  "mtp_so_wait": "Fără internet: apelul de ajutor pleacă imediat ce există o conexiune. Dacă puteți, sunați pe cineva."
+  "mtp_so_wait": "Fără internet: apelul de ajutor pleacă imediat ce există o conexiune. Dacă puteți, sunați pe cineva.",
+  "mtp_start": "Începeți tura mea",
+  "mtp_still": "Stă pe loc",
+  "mtp_stop": "Opriți partajarea",
+  "mtp_why_shift": "Nu sunteți în tură. Nu se păstrează nimic.",
+  "title": "Telefon localizator LynkMotion"
  }
 }
