@@ -18,6 +18,7 @@ import { helpAct, helpPageHtml } from "../../../ts/src/helpview.js";
 import type { HpLook, HpState } from "../../../ts/src/helpview.js";
 import { wireNotices } from "../../../ts/src/errorbox.js";
 import { hardwareArticles } from "../../../ts/src/hardwarehelp.js";
+import { ASSIST_HOW_PATH, assistHowHtml } from "../../../ts/src/assisthow.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { easyAct, ReadAloud } from "../../../ts/src/readaloud.js";
@@ -28,8 +29,8 @@ import type { WrLook } from "../../../ts/src/wrongview.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-type Stage = "visitor" | "signed_in" | "staff" | "found" | "nothing" | "opened" | "what_was_wrong" | "stuck" | "hardware" | "hardware_page" | "answer_wrong" | "answer_checked";
-const STAGES: readonly Stage[] = ["visitor", "signed_in", "staff", "found", "nothing", "opened", "what_was_wrong", "stuck", "hardware", "hardware_page", "answer_wrong", "answer_checked"];
+type Stage = "visitor" | "signed_in" | "staff" | "found" | "nothing" | "opened" | "what_was_wrong" | "stuck" | "hardware" | "hardware_page" | "answer_wrong" | "answer_checked" | "how_assist_works";
+const STAGES: readonly Stage[] = ["visitor", "signed_in", "staff", "found", "nothing", "opened", "what_was_wrong", "stuck", "hardware", "hardware_page", "answer_wrong", "answer_checked", "how_assist_works"];
 /** Every article is listed in catalog/help.v1.json (kind, audience, topic, service); its words are hp_a_<id>_t, _s and _b1, _b2. */
 const ARTICLES = HELP_RULES.articles;
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "visitor", ticks: 0 };
@@ -70,20 +71,23 @@ function sample(): LiveHelp {
 }
 /** Where Talk to support leads, shown in the address bar: the support page is its own emulator. */
 let GO = "";
+/** The page "How LynkAssist works" is open (its own address). */
+let HOW = false;
+const place = (): string => `lynkomni.com${HOW ? ASSIST_HOW_PATH : "/faq"}`;
 function page(): string {
   if (S.online) wrongSend(WR, ASK, V.reader.account, NOW());
   V.online = S.online; V.under = () => { const a = shown(); return a ? wrongAskHtml(WR, wlook(), ASK, V.reader.account, a) : ""; }; if (S.online || V.packDay === "") V.packDay = TODAY;
   const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
-  return `<div class="urlbar">${icon("ui-lock")}<span class="u">${esc(GO || "lynkomni.com/faq")}</span></div><div class="tbody">
+  return `<div class="urlbar">${icon("ui-lock")}<span class="u">${esc(GO || place())}</span></div><div class="tbody">
     <div class="thead">${logo}</div><h1>${esc(t("hp_heading"))}</h1>
-    <div class="twait" data-wait-area data-shape="list">${helpPageHtml(sample(), look(), V)}</div>${appShortFooter(C)}</div>`;
+    <div class="twait" data-wait-area data-shape="list">${HOW ? assistHowHtml(look()) : helpPageHtml(sample(), look(), { ...V, beside: (id) => (id === "assist_how" ? `<div class="hp-btns"><button type="button" data-act="hp:how:open">${esc(t("ah_open"))}</button></div>` : "") })}</div>${appShortFooter(C)}</div>`;
 }
 function draw(): void {
   const el = $("#screen"), body = el.querySelector(".tbody"), top = body ? body.scrollTop : 0;
   el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = page();
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8
   applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
-  const a = document.getElementById("address"); if (a) a.textContent = "lynkomni.com/faq";
+  const a = document.getElementById("address"); if (a) a.textContent = place();
   const again = el.querySelector(".tbody"); if (again) again.scrollTop = top;      // opening a question keeps the reader's place
   wireNotices(el);
   pageWaiting(WAIT, S, el, t, draw);                                               // PLACEHOLDER UPDATE 83
@@ -93,6 +97,7 @@ function act(a: string): void {
   if (a.startsWith("ra:")) { const id = a.slice(3), r = sample().read(id, V.reader, TODAY); if (r) V.aloud!.press(id, [r.title, r.summary, ...r.body].join("\n"), W.htmlLang()); return; }
   if (a.startsWith("aw:")) { if (wrongAskAct(WR, ASK, V.reader.account, shown(), V.asked, S.online, NOW(), a)) draw(); return; }
   if (!a.startsWith("hp:")) return;
+  if (a.startsWith("hp:how:")) { HOW = a === "hp:how:open"; V.aloud!.stop(); draw(); const b = document.querySelector(".tbody"); if (b) b.scrollTop = 0; return; }
   if (a !== "hp:search") ASK.asking = false;
   if (/^hp:(open|search|clear)/.test(a)) V.aloud!.stop();
   const h = sample(), parts = a.split(":");
@@ -104,7 +109,7 @@ function act(a: string): void {
 }
 /** A state of the page for review: who is reading, and where they are in it. */
 function stage(k: Stage): void {
-  S.stage = k; GO = ""; V.aloud!.stop();
+  S.stage = k; GO = ""; HOW = k === "how_assist_works"; V.aloud!.stop();
   const ana: HlpReader = { account: "ana", signedIn: true, businessStaff: false, partner: false, staff: false };
   V.reader = k === "visitor" || k === "nothing" ? VISITOR : k === "staff" ? { ...ana, account: "ben", businessStaff: true } : ana;
   V.q = ""; V.asked = ""; V.open = ""; V.saying = ""; V.stuck = ""; V.service = "";

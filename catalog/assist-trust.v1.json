@@ -78,5 +78,6 @@
   "two_people": ["unsafe"],
   "outcomes": ["fixed", "right"],
   "max_questions": 3
- }
+ },
+ "how_page": {"rule": "The public page \"How LynkAssist works\" (lynkomni.com/faq/how-lynkassist-works). Whoever changes what LynkAssist may do, sees or remembers adds a line here, with its words in every language, in the same change; a line is never removed or reworded.", "log": [{"day": "2026-11-20", "words": "ah_log_sure"}, {"day": "2026-11-24", "words": "ah_log_across"}, {"day": "2026-12-23", "words": "ah_log_wrong"}]}
 }

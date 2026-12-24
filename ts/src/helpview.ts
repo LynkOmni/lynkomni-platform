@@ -17,6 +17,8 @@ export interface HpLook { t: (k: string, v?: Record<string, string | number>) =>
   /** LynkSupport's picture (CHAT IDENTITY 119), handed in by the page: beside what goes with the person to someone who helps. */
   support?: string }
 export interface HpState { reader: HlpReader; q: string; asked: string; open: string; saying: string; stuck: string; online: boolean; packDay: string; service: string; /** A long topic the reader opened. */ more?: string; aloud?: ReadAloud;
+  /** More about one article, handed in by the page: a button to its full page. */
+  beside?: (id: string) => string;
   /** What stands under an answer: That is wrong (ts/src/wrongview.ts), handed in by the page. */
   under?: (a: { id: string; title: string; sentences: string[] }) => string }
 
@@ -41,7 +43,7 @@ function hpStuck(L: HpLook, st: HpState, id: string, title: string): string {
 }
 function hpArticle(H: LiveHelp, L: HpLook, st: HpState, id: string): string {
   const a = H.read(id, st.reader, L.today); if (!a) return "";
-  return `<div class="hp-art">${st.aloud && easyReading() ? easyHtml(L.t, L.esc, [a.summary, ...a.body]) : `<p class="hp-sum">${L.esc(a.summary)}</p>${a.body.map((p) => `<p>${L.esc(p)}</p>`).join("")}`}${st.aloud ? `<div class="hp-btns">${readAloudHtml(L.t, L.esc, st.aloud, id)}${easyButtonHtml(L.t, L.esc)}</div>${readAloudNote(L.t, st.aloud, id)}` : ""}${hpHelpful(H, L, st, id)}${hpStuck(L, st, id, a.title)}</div>`;
+  return `<div class="hp-art">${st.aloud && easyReading() ? easyHtml(L.t, L.esc, [a.summary, ...a.body]) : `<p class="hp-sum">${L.esc(a.summary)}</p>${a.body.map((p) => `<p>${L.esc(p)}</p>`).join("")}`}${st.aloud ? `<div class="hp-btns">${readAloudHtml(L.t, L.esc, st.aloud, id)}${easyButtonHtml(L.t, L.esc)}</div>${readAloudNote(L.t, st.aloud, id)}` : ""}${st.beside?.(id) ?? ""}${hpHelpful(H, L, st, id)}${hpStuck(L, st, id, a.title)}</div>`;
 }
 
 /** The whole help page. Offline, the host hands in the engine filled from the saved pack and says the day it was made. */

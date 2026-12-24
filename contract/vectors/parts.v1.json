@@ -2148,6 +2148,17 @@
   },
   {
    "host": "lynkomni.com",
+   "path": "/faq/how-lynkassist-works",
+   "trail": [
+    "/",
+    "/faq",
+    "/faq/how-lynkassist-works"
+   ],
+   "up": "/faq",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
    "path": "/feedback",
    "trail": [
     "/",
