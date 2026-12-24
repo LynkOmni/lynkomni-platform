@@ -90,6 +90,7 @@ class TwentyTasksOnTheScreen(unittest.TestCase):
         self.assertEqual(len(set(done)), 20)
 
 
+@unittest.skipIf(sync_playwright is None, "needs the browser (CI layout job)")
 class WhenLocationIsOff(unittest.TestCase):
     """MAP-21 on the real screen: with location off everything but guidance works and nothing is asked; each reason has its own words; the
     real position guides, and a rough one never does. Positions are given to the browser as a phone would."""
