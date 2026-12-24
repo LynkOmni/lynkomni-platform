@@ -91,11 +91,11 @@ class PersonSide:
         """The person gave their code at the till before paying: their receipt goes to their wallet. `review` is their own yes to being asked."""
         s.buyers[(m, sale)] = {"person": person, "lang": lang, "review": review is True}
 
-    def claim(s, person, m, sale, lang="en", review=False, now=None):
+    def claim(s, person, m, sale, lang="en", review=None, now=None):
         """The person scanned the receipt afterwards. A receipt belongs to the first person who claims it."""
         had = s.buyers.get((m, sale))
         if had and had["person"] != person: raise PermissionError("this receipt is already in somebody's wallet")
-        s.knows_buyer(m, sale, person, lang, review)
+        s.knows_buyer(m, sale, person, lang, had["review"] if had and review is None else review)          # scanning it again never takes back what they said
         got = next((e["payload"] for e in s.p.c.store.of(m, "ReceiptIssued") if e["payload"]["sale_id"] == sale), None)
         out = s.file(m, got, _now(now)) if got else None
         s.to_review(m, sale, _now(now)); return out

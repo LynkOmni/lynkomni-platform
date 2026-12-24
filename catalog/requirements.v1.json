@@ -7225,7 +7225,7 @@
   {
    "id": "LID-04",
    "title": "A file with 5,000 orders",
-   "does": "12 files that add up to 13,002,500 outside LynkOmni, with nobody else's record in it.",
+   "does": "13 files that add up to 13,002,500 outside LynkOmni, with nobody else's record in it.",
    "products": [
     "lynkid"
    ],
