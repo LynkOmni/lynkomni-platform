@@ -39,6 +39,7 @@
         "lynk-cdisplay",
         "files-signing",
         "motion-driver-phone",
+        "motion-map",
         "motion-tracker-phone",
         "sentry-control-room",
         "motion-dispatch-desk"
@@ -59,6 +60,7 @@
         "stock-scanner",
         "rider-phone",
         "motion-driver-phone",
+        "motion-map",
         "motion-tracker-phone",
         "sentry-control-room",
         "motion-dispatch-desk"
