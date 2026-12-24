@@ -8587,6 +8587,14 @@
   "sn_why_unit": "Escolha uma caixa ou palete aberta desta encomenda.",
   "sn_ws_picked": "Recolhido",
   "wh_mv_landed": "Custo de importação adicionado",
-  "wh_mv_maintenance": "Usado para manutenção"
+  "wh_mv_maintenance": "Usado para manutenção",
+  "ct_f_order": "Como assinam",
+  "ct_o_in_order": "Um a seguir ao outro",
+  "ct_o_together": "Todos ao mesmo tempo",
+  "ct_as_signer_refuse": "Recusar como signatário",
+  "ct_waits_sign": "Ainda não assinado",
+  "ct_old_wording": "Redação mais recente na biblioteca: {list}",
+  "ct_take_new": "Usar a redação mais recente",
+  "ct_waits_partner": "À espera do parceiro de identidade"
  }
 }

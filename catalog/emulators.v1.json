@@ -33,7 +33,8 @@
   "website": "The public website lynkomni.com, open to anyone in any browser; nothing to connect or count.",
   "partner-hub": "LynkOmni's own staff screen in a staff member's browser (staff.lynkomni.com/partner-hub/connect); never assigned to a business.",
   "blog-desk": "LynkOmni's own LynkBlog desk in a staff member's browser (staff.lynkomni.com/blog); never assigned to a business.",
-  "pay-page": "A page a person opens from a pay link on their own phone."
+  "pay-page": "A page a person opens from a pay link on their own phone.",
+  "support-desk": "LynkOmni's own support desk in a staff member's browser (staff.lynkomni.com/support); never assigned to a business."
  },
  "no_panel_services": [
   "lynkacc",

@@ -8587,6 +8587,14 @@
   "sn_why_unit": "Chọn thùng hoặc pa-lét đang mở của đơn này.",
   "sn_ws_picked": "Đã lấy",
   "wh_mv_landed": "Đã cộng chi phí nhập khẩu",
-  "wh_mv_maintenance": "Dùng cho bảo trì"
+  "wh_mv_maintenance": "Dùng cho bảo trì",
+  "ct_f_order": "Cách ký",
+  "ct_o_in_order": "Lần lượt từng người",
+  "ct_o_together": "Tất cả cùng lúc",
+  "ct_as_signer_refuse": "Từ chối với tư cách người ký",
+  "ct_waits_sign": "Chưa ký",
+  "ct_old_wording": "Có lời văn mới hơn trong thư viện: {list}",
+  "ct_take_new": "Dùng lời văn mới nhất",
+  "ct_waits_partner": "Đang chờ đối tác xác minh danh tính"
  }
 }

@@ -21,7 +21,7 @@ def svg(path):
 
 
 # Shared word packs: an emulator that imports the module carries the folder's words too (one translation, used everywhere).
-SHARED_WORDS = (("ts/src/shell.js", os.path.join("web", "shell")), ("ts/src/deviceshell.js", os.path.join("web", "shell")), ("ts/src/queuedesk.js", os.path.join("web", "shell")), ("ts/src/surveydesk.js", os.path.join("web", "shell")), ("ts/src/trackview.js", os.path.join("web", "tracking")), ("ts/src/emulator.js", os.path.join("web", "pos")), ("ts/src/ads.js", os.path.join("web", "pos")), ("ts/src/placeholder.js", os.path.join("web", "wait")), ("ts/src/sharedview.js", os.path.join("web", "shared")), ("ts/src/hints.js", os.path.join("web", "shell")), ("ts/src/footer.js", os.path.join("web", "footer")), ("ts/src/appshell.js", os.path.join("web", "navigation")), ("ts/src/chatview.js", os.path.join("web", "chat")), ("ts/src/assistview.js", os.path.join("web", "assist")), ("ts/src/officeview.js", os.path.join("web", "office")), ("ts/src/officeview.js", os.path.join("web", "portal")), ("ts/src/workview.js", os.path.join("web", "work")), ("ts/src/waysview.js", os.path.join("web", "waysin")), ("ts/src/fields.js", os.path.join("web", "fields")), ("ts/src/emailfield.js", os.path.join("web", "fields")), ("ts/src/surveydesk.js", os.path.join("web", "fields")), ("ts/src/partnerhub.js", os.path.join("web", "shell")), ("ts/src/history.js", os.path.join("web", "shell")), ("ts/src/emkit.js", os.path.join("web", "shell")))   # the device kit's settings words (emk_) live in the shell words   # Partner Hub Connect shows the shell's staff PIN pad
+SHARED_WORDS = (("ts/src/shell.js", os.path.join("web", "shell")), ("ts/src/deviceshell.js", os.path.join("web", "shell")), ("ts/src/queuedesk.js", os.path.join("web", "shell")), ("ts/src/surveydesk.js", os.path.join("web", "shell")), ("ts/src/trackview.js", os.path.join("web", "tracking")), ("ts/src/emulator.js", os.path.join("web", "pos")), ("ts/src/ads.js", os.path.join("web", "pos")), ("ts/src/placeholder.js", os.path.join("web", "wait")), ("ts/src/sharedview.js", os.path.join("web", "shared")), ("ts/src/hints.js", os.path.join("web", "shell")), ("ts/src/footer.js", os.path.join("web", "footer")), ("ts/src/appshell.js", os.path.join("web", "navigation")), ("ts/src/chatview.js", os.path.join("web", "chat")), ("ts/src/assistview.js", os.path.join("web", "assist")), ("ts/src/wrongview.js", os.path.join("web", "assist")), ("ts/src/officeview.js", os.path.join("web", "office")), ("ts/src/officeview.js", os.path.join("web", "portal")), ("ts/src/workview.js", os.path.join("web", "work")), ("ts/src/waysview.js", os.path.join("web", "waysin")), ("ts/src/fields.js", os.path.join("web", "fields")), ("ts/src/emailfield.js", os.path.join("web", "fields")), ("ts/src/surveydesk.js", os.path.join("web", "fields")), ("ts/src/partnerhub.js", os.path.join("web", "shell")), ("ts/src/history.js", os.path.join("web", "shell")), ("ts/src/emkit.js", os.path.join("web", "shell")))   # the device kit's settings words (emk_) live in the shell words   # Partner Hub Connect shows the shell's staff PIN pad
 
 
 def uses_shell(emulator):
@@ -73,11 +73,11 @@ def _packs(base):
 
 # The MASTER UPDATE section 1 parts (the bell, sign-in parts, LynkAssist, breadcrumbs): their words travel only in a file that
 # shows them, so a device that does not import them never carries their words (size budget).
-PART_MODULES = ("devicekit.ts", "signin.ts", "notify.ts", "assist.ts", "breadcrumbs.ts", "attenddesk.ts", "queuedesk.ts", "surveydesk.ts", "peoplehub.ts", "afterpay.ts", "officeview.ts", "workview.ts", "waysview.ts", "ads.ts", "hints.ts", "emkit.ts", "placeholder.ts", "brandview.ts")   # ads and hints: their words travel only with pages that import them
-PART_WORDS = {"signin.ts": ("pin_", "match_"), "notify.ts": ("ntf_", "msg_"), "assist.ts": ("as_",), "breadcrumbs.ts": ("crumbs",), "peopleparts.ts": ("ppl_",),
+PART_MODULES = ("explain.ts", "sentme.ts", "devicekit.ts", "signin.ts", "notify.ts", "assist.ts", "breadcrumbs.ts", "attenddesk.ts", "queuedesk.ts", "surveydesk.ts", "peoplehub.ts", "afterpay.ts", "officeview.ts", "workview.ts", "waysview.ts", "ads.ts", "hints.ts", "emkit.ts", "placeholder.ts", "brandview.ts")   # ads and hints: their words travel only with pages that import them
+PART_WORDS = {"explain.ts": ("ex_",), "sentme.ts": ("sme_",), "signin.ts": ("pin_", "match_"), "notify.ts": ("ntf_", "msg_"), "assist.ts": ("as_",), "breadcrumbs.ts": ("crumbs",), "peopleparts.ts": ("ppl_",),
               "attenddesk.ts": ("ppl_at_",), "queuedesk.ts": ("ppl_qu_",), "surveydesk.ts": ("ppl_sv_",),   # build section 3B: each desk's own words travel only with that desk
               "emkit.ts": ("emk_",), "emulatorpanel.ts": ("emp_",),
-              "appshell.ts": ("nv_",), "chatview.ts": ("ch_",), "assistview.ts": ("at_",), "officeview.ts": ("of_",), "workview.ts": ("wk_",), "waysview.ts": ("wy_",),
+              "appshell.ts": ("nv_",), "chatview.ts": ("ch_",), "assistview.ts": ("at_",), "wrongview.ts": ("aw_",), "officeview.ts": ("of_",), "workview.ts": ("wk_",), "waysview.ts": ("wy_",),
               "fields.ts": ("fd_country", "fd_example", "fd_long", "fd_short", "fd_range", "fd_ok"), "emailfield.ts": ("fd_email",), "errorbox.ts": ("fd_error", "fd_warning", "fd_info", "fd_success", "fd_our_side", "fd_ref", "fd_try_again", "fd_contact_support", "fd_one_to_fix", "fd_things_to_fix", "fd_go_to", "fd_owner_", "fd_choose_other", "fd_type_again", "fd_wait_", "fd_ask_manager", "fd_check_retry", "fd_go_online", "fd_match_retry", "fd_use_", "fd_needs_approval", "fd_sign_in", "fd_smaller_amount", "fd_enter_cash", "fd_add_item"),
               "codefield.ts": ("fd_code",), "history.ts": ("hi_",), "brandview.ts": ("bd_",)}   # section 4C: each field part's words travel only with pages that use it                                                                   # section 4 step B2: the menu words travel only with the app shell                                  # build section 3A: the Emulator Panel's device side and the panel
 
@@ -185,13 +185,26 @@ def language_packs(emulator):
             if not imports_part(emulator, "savedposts.ts"):
                 keep = {k for k in keep if not k.startswith("lb_sv_") or k in imported_literals(emulator)}
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
-        if folder.endswith("shell") and part_words_left_out(emulator):
+        if folder.endswith(("shell", "assist")) and part_words_left_out(emulator):
             out = part_words_left_out(emulator)
             # a word the page's own code uses always stays, even under another part's prefix (owner report 2026-11-19: the queue
             # page borrowed two LynkAttend words, ppl_at_way_whatsapp and ppl_at_way_lynkchat, and showed their raw names)
             needed = imported_literals(emulator)
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if not k.startswith(out) or k in needed}} for lang, v in shared.items()}
         own = {lang: {**own[lang], "texts": {**shared[lang]["texts"], **own[lang]["texts"]}} for lang in own if lang in shared}
+    with open(os.path.join(ROOT, "catalog", "help.v1.json"), encoding="utf-8") as f:
+        helpreg = json.load(f)
+    level = helpreg["offline"]["pages"].get(emulator)
+    if level:                                                        # LynkFAQ's public articles, built into the pages the register names
+        want = {f"hp_a_{a['id']}_{x}" for a in helpreg["articles"] if a["audience"] == "everyone" and (level != "safety" or a["topic"] == "safety") for x in ["t", "s"] + ([f"b{i + 1}" for i in range(a["body"])] if level != "short" else [])}
+        arts = _packs(os.path.join(ROOT, helpreg["articles_from"]))
+        own = {lang: {**own[lang], "texts": {**{k: x for k, x in arts[lang]["texts"].items() if k in want}, **own[lang]["texts"]}} for lang in own}
+    if imports_part(emulator, "explain.ts"):                          # the device's help opens "Working without internet" in place (build section 6)
+        arts = _packs(os.path.join(ROOT, helpreg["articles_from"]))
+        own = {lang: {**own[lang], "texts": {**{k: x for k, x in arts[lang]["texts"].items() if k in ("hp_a_offline_s", "hp_a_offline_b1")}, **own[lang]["texts"]}} for lang in own}
+    if imports_part(emulator, "readaloud.ts"):                        # Read this aloud travels with every page that has it (build section 6)
+        shell = _packs(os.path.join(ROOT, "web", "shell"))
+        own = {lang: {**own[lang], "texts": {**{k: x for k, x in shell[lang]["texts"].items() if k.startswith("ra_")}, **own[lang]["texts"]}} for lang in own}
     carried = [m for m in ("devicenote.ts", "keyboard.ts") if imports_part(emulator, m)]
     if carried:                                                      # the panel's plain lines and the drawn keyboard travel with every page that shows them
         import re
@@ -343,7 +356,7 @@ def _phone(r):
     return {"code": r["code"], "prefix": r["prefix"], "main": r["main"], "mobile": kind(r["mobile"]), "any": kind(r["any"])}
 
 
-def country_packs(phone=True):
+def country_packs(phone=True, safety=False):
     """Every country pack as the emulator's country chooser sees it, the sample pack first. What works in a country is read
     from the provider ledger, so a pack alone never switches a partner-backed method or service on."""
     ITEMS = {i["id"]: i for i in providers.items()}
@@ -367,6 +380,8 @@ def country_packs(phone=True):
             "card_networks": pack.get("card_networks") or [], "wallets": pack.get("wallets") or [], "providers": pack.get("providers") or [],
             # phone numbering rules (section 4C point 1, tools/country_phone.py): dialling code, lengths, groups and sample
             **({"ph": _phone(pack.get("phone"))} if phone else {}),
+            # emergency numbers read from an official source (tools/country_safety.py), only on pages with the report form
+            **({"em": pack["safety"]["emergency"]} if safety and pack["safety"]["confirmed"] else {}),
         }
     return {SAMPLE: out.pop(SAMPLE), **out}
 
@@ -552,7 +567,8 @@ def main(emulator):
     with open(os.path.join(ROOT, "design", "tokens.v1.json"), encoding="utf-8") as f:
         states = json.load(f)["states"]
     icons = {i: brand.icon_svg(i) for i in icons_used(emulator)}
-    packs = country_packs(phone="ts/src/fields.js" in open(os.path.join(ROOT, "web", "emulators", emulator, "app.ts"), encoding="utf-8").read())
+    src = open(os.path.join(ROOT, "web", "emulators", emulator, "app.ts"), encoding="utf-8").read()
+    packs = country_packs(phone="ts/src/fields.js" in src, safety="ts/src/safetyview.js" in src)
     off = providers.when_off("payments")
     pic = {th: visuals.get(off["visual"], th) for th in ("light", "dark")}
     # every screen state's picture (blueprint 41 B: every state is designed), in both themes and the sunlight contrast set

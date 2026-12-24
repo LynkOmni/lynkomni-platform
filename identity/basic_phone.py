@@ -18,6 +18,8 @@ Rules:
 - wrong PINs wait and then lock, never wipe; recovery is online, never on this menu;
 - a duress PIN signs in to a home that looks the same but lists no messages, while the action carries duress so the cloud
   raises the silent alert (owner rule 2026-11-24);
+- help articles are read here too (LynkFAQ, build section 6): the public ones, two titles a page, each with its short answer in the
+  person's language, and the full answer sent as a link; nobody signs in to read them;
 - the help menu is numbered; fixes that need a smartphone are sent as a link or passed to a person, with a case number;
 - the bell is read here too: unread lines, newest and most urgent first; reading one marks it read on every device;
 - no secret ever appears on a page: no PIN, code or card number (only the recovery code, once, on the screen of the person
@@ -29,22 +31,25 @@ from core.ways_in import age_check
 from core import channels
 
 SCREENS = ("welcome", "pin", "locked", "age", "age_month", "age_day", "age_confirm", "too_young", "username", "new_pin", "pin_again", "terms", "created", "home",
-           "messages", "read", "help", "states", "state", "pin_help", "pin_reset", "pin_reset_sent", "pin_reset_shop", "link_sent", "handed", "bye")
+           "messages", "read", "help", "states", "state", "pin_help", "pin_reset", "pin_reset_sent", "pin_reset_shop", "link_sent", "handed", "articles", "article", "bye")
 WELCOME = ("sign_in", "create", "help")
 HOME = ("messages", "help")
-HELP = ("states", "pin_help", "pin_reset", "link", "person")       # section 4C point 5: Reset my PIN by menu number
+HELP = ("states", "pin_help", "pin_reset", "link", "person", "articles")       # section 4C point 5: Reset my PIN by menu number
 STATES = ("queued", "sent", "accepted", "confirmed", "failed")
-MENUS = ("terms", "messages", "read", "help", "states", "state", "pin_help", "pin_reset")   # the menus with a Back line take 00 too
+MENUS = ("terms", "messages", "read", "help", "states", "state", "pin_help", "pin_reset", "articles", "article")   # the menus with a Back line take 00 too
 MAX_LINES = 5                                   # messages listed on one page (a USSD screen holds about 182 characters)
+
+ARTICLES_SHOWN = 2                              # help article titles on one page; 9 shows more
 
 
 def start():
-    return {"screen": "welcome", "signed_in": False, "limited": False, "username": None, "pin": None, "note": None, "pick": None, "back": "welcome", "birth": None}
+    return {"screen": "welcome", "signed_in": False, "limited": False, "username": None, "pin": None, "note": None, "pick": None, "back": "welcome", "birth": None, "at": 0}
 
 
 def page(state, ctx):
     """The page for a state: [(word key, values)]. ctx: age (country's age of majority, never shown), today [y, m, d], age_blocked
     (this number came out under age and no ID check has cleared it), lines [(nid, title)] unread newest first,
+    articles [(id, title, short answer)] the public help articles in the person's language,
     recovery (shown once after sign-up), case (a support case reference after a hand-over), security_unread (an unread security
     alert waits: LynkOmni never texts its own alerts, so it is shown first on the home page)."""
     s, note = state["screen"], ([(state["note"][0], state["note"][1])] if state.get("note") else [])
@@ -88,6 +93,11 @@ def page(state, ctx):
         return [("bp_msg_read", {"title": ctx["lines"][state["pick"]][1]})] + back if state["pick"] is not None and state["pick"] < len(ctx["lines"]) else back
     if s == "help":
         return [("bp_help_title", {})] + [(f"bp_help_{k}", {"n": i + 1}) for i, k in enumerate(HELP)] + back
+    if s == "articles":
+        arts, at = ctx.get("articles", []), state["at"]
+        return [("bp_msg_line", {"n": i + 1, "title": a[1]}) for i, a in enumerate(arts[at:at + ARTICLES_SHOWN])] + ([("ch_more", {"n": channels.MORE})] if len(arts) > ARTICLES_SHOWN else []) + back
+    if s == "article":
+        return [("bp_msg_read", {"title": ctx["articles"][state["pick"]][2]}), ("bp_help_link", {"n": 1})] + back
     if s == "states":
         return [("bp_states_title", {})] + [(f"bp_state_{k}", {"n": i + 1}) for i, k in enumerate(STATES)] + back
     if s == "state":
@@ -115,7 +125,7 @@ def _to(s, screen, note=None):
 
 def step(state, text, ctx):
     """One reply. Returns (state, ends, action or None). Actions: {"sign_in": True}, {"wrong_pin": n_left},
-    {"create": {"username", "pin"}} (the cloud hashes the PIN and never stores it), {"read": nid}, {"send_link": "help"},
+    {"create": {"username", "pin"}} (the cloud hashes the PIN and never stores it), {"read": nid}, {"send_link": "help" or an article's id},
     {"hand_over": "help"}, {"pin_reset": "menu"} (identity/recover.py basic_pin_reset: a code to the phone, then 24 hours). ctx: pin_check(pin) -> "ok" | "duress" | ("wrong", left) | "locked"; username_check(u) -> None or a reason
     word key; taken(u) -> bool."""
     s, t = dict(state), (text or "").strip()
@@ -206,6 +216,19 @@ def step(state, text, ctx):
         if pick == "pin_reset": return _to(s, "pin_reset"), False, None
         if pick == "link": return _to(s, "link_sent"), True, {"send_link": "help"}
         if pick == "person": return _to(s, "handed"), True, {"hand_over": "help"}
+        if pick == "articles" and ctx.get("articles"): s["at"] = 0; return _to(s, "articles"), False, None
+        return s, False, None
+    if scr == "articles":
+        arts = ctx["articles"]
+        if t == "0": return _to(s, "help"), False, None
+        if t == channels.MORE and len(arts) > ARTICLES_SHOWN:      # after the last page, the first again
+            s["at"] = s["at"] + ARTICLES_SHOWN if s["at"] + ARTICLES_SHOWN < len(arts) else 0
+            return s, False, None
+        if num and 1 <= int(t) <= len(arts[s["at"]:s["at"] + ARTICLES_SHOWN]): s["pick"] = s["at"] + int(t) - 1; return _to(s, "article"), False, None
+        return s, False, None
+    if scr == "article":
+        if t == "0": return _to(s, "articles"), False, None
+        if t == "1": return _to(s, "link_sent"), True, {"send_link": ctx["articles"][s["pick"]][0]}
         return s, False, None
     if scr == "states":
         if t == "0": return _to(s, "help"), False, None

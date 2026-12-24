@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "a8f46e162fc12235e3c9941bdfe9c47c9b2336208e1b3865b962884dbbb6af28",
+ "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
  "texts": {
   "at_across_title": "Llapan yanapakuykunapi tapuy",
   "at_after": "Qhipaman",
@@ -113,6 +113,24 @@
   "at_w_payment_failing": "Kay qullqi qayqa mana atikunchu sapa kuti.",
   "at_w_price_below_cost": "Kay chaniqa qampaq chanisqanmanta aswan pisi ({cost}).",
   "at_w_stock_low": "Kay imaqa hukmanta mañakuna kamachisqa uraypi kachkan.",
-  "at_what": "Ima"
+  "at_what": "Ima",
+  "aw_btn": "Chayqa pantasqam",
+  "aw_r_unsafe": "Pitapas ñak'arichinman",
+  "aw_desk": "Pantasqa nisqa kutichiykuna",
+  "aw_n": "Willaykuna: {n}",
+  "aw_fixed": "Kutichiyqa allichasqañam",
+  "aw_right": "Kutichiyqa allinmi",
+  "aw_second": "Huk runam kamachinan.",
+  "aw_first": "Ñawpaqta allichasqa qillqata uyarichiy.",
+  "aw_hint": "Kamachiyqa qayna simanapi tikrakurqan",
+  "aw_ask": "¿Imataq mana allinchu karqan?",
+  "aw_r_fact": "Mana chiqapchu",
+  "aw_r_old": "Mawk'añam",
+  "aw_r_other": "Manam tapuyniyta kutichirqanchu",
+  "aw_r_hard": "Sasam karqan qatipayqa",
+  "aw_when": "Huk runam qhawanqa {when} ñawpaqta.",
+  "aw_offline": "Mana tinkisqachu kachkanki. Qillqasqaykiqa waqaychakun, tinkikuptiykitaq apachikun.",
+  "aw_why": "Imarayku qillqay.",
+  "aw_need": "Ñawpaqta imarayku kasqanta qillqay."
  }
 }

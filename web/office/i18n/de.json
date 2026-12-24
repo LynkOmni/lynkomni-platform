@@ -8587,6 +8587,14 @@
   "sn_why_unit": "Wählen Sie einen offenen Karton oder eine offene Palette dieses Auftrags.",
   "sn_ws_picked": "Entnommen",
   "wh_mv_landed": "Importkosten hinzugefügt",
-  "wh_mv_maintenance": "Für Instandhaltung verbraucht"
+  "wh_mv_maintenance": "Für Instandhaltung verbraucht",
+  "ct_f_order": "Reihenfolge beim Unterschreiben",
+  "ct_o_in_order": "Nacheinander",
+  "ct_o_together": "Alle gleichzeitig",
+  "ct_as_signer_refuse": "Als unterschreibende Person ablehnen",
+  "ct_waits_sign": "Noch nicht unterschrieben",
+  "ct_old_wording": "Neuerer Wortlaut in der Bibliothek: {list}",
+  "ct_take_new": "Neuesten Wortlaut übernehmen",
+  "ct_waits_partner": "Warten auf den Identitätspartner"
  }
 }

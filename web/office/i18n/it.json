@@ -8587,6 +8587,14 @@
   "sn_why_unit": "Scegli un cartone o un pallet aperto di questo ordine.",
   "sn_ws_picked": "Prelevato",
   "wh_mv_landed": "Costo di importazione aggiunto",
-  "wh_mv_maintenance": "Usato per la manutenzione"
+  "wh_mv_maintenance": "Usato per la manutenzione",
+  "ct_f_order": "Come firmano",
+  "ct_o_in_order": "Uno dopo l’altro",
+  "ct_o_together": "Tutti insieme",
+  "ct_as_signer_refuse": "Rifiuta come chi firma",
+  "ct_waits_sign": "Non ancora firmato",
+  "ct_old_wording": "Formulazione più recente nella raccolta: {list}",
+  "ct_take_new": "Usa la formulazione più recente",
+  "ct_waits_partner": "In attesa del partner di identità"
  }
 }

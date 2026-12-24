@@ -8587,6 +8587,14 @@
   "sn_why_unit": "Filifili se pusa poʻo se paleti o tatala o lenei oka.",
   "sn_ws_picked": "Ua piki",
   "wh_mv_landed": "Ua faaopoopo le tau mai fafo",
-  "wh_mv_maintenance": "Faaaogā mo tausiga"
+  "wh_mv_maintenance": "Faaaogā mo tausiga",
+  "ct_f_order": "Auala latou te saini ai",
+  "ct_o_in_order": "Tasi i le isi",
+  "ct_o_together": "O tagata uma i le taimi e tasi",
+  "ct_as_signer_refuse": "Teena o le tagata saini",
+  "ct_waits_sign": "E leʻi sainia",
+  "ct_old_wording": "O loʻo i ai ni upu fou i le faletusi: {list}",
+  "ct_take_new": "Faaaoga upu aupito fou",
+  "ct_waits_partner": "O loʻo faatali mo le paaga o le faasinomaga"
  }
 }

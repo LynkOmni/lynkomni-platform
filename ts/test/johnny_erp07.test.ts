@@ -20,6 +20,7 @@ test("ERP-07: workforce and payroll, the journal agrees to the run, cost on the 
   w.users = [{ id: "owner", role: "owner" }, { id: "johnny", role: "hr" }];
   const pay = new LivePay(w), rail = new SandboxWageRail(); pay.rail = rail; pay.engine = new SandboxPayrollEngine();
   const books = new LiveBooks([{ id: "johnny", role: "manager" }, { id: "owner", role: "owner" }, { id: "acc", role: "manager" }] as never);
+  books.gl.entity = { ...books.gl.entity, currency: "EUR" };
 
   // 1. The organisation: engineering (cost centre CC-ENG) with a lead and two engineers, support (CC-SUP) under the lead.
   w.addUnit({ id: "MS", name: "Microsoft (sample)", kind: "company", parent: null }, "owner");
@@ -142,8 +143,10 @@ test("ERP-07: workforce and payroll, the journal agrees to the run, cost on the 
   for (const s of ["notice_recorded", "equipment_back", "access_closed"]) assert.ok(pay.leavingStep(dan, s, "johnny").ok);
   mar = pay.calculate("2027-03", "johnny"); const M = pay.run(mar.id!)!;
   assert.deepEqual(M.held, []);
-  //    Ben: March 600,000 + transport 20,000 + arrears for February (600,000 − 500,000 paid) 100,000 = 720,000. January is unchanged.
-  assert.deepEqual(M.slips.find((s) => s.person === ben)!.lines.map((l) => [l.kind, l.amount]), [["salary", 600_000], ["allowance", 20_000], ["arrears", 100_000]]);
+  //    Ben: March 600,000 + transport 20,000 + arrears for February (600,000 − 500,000 paid) 100,000, and February's
+  //    300 minutes of overtime at the new pay (7,200,000 × 300 × 15,000 ÷ (2,080 × 60 × 10,000) = 25,961.5 → 25,962, less 21,635 paid) 4,327:
+  //    arrears 104,327, in all 724,327. January is unchanged.
+  assert.deepEqual(M.slips.find((s) => s.person === ben)!.lines.map((l) => [l.kind, l.amount]), [["salary", 600_000], ["allowance", 20_000], ["arrears", 104_327]]);
   //    Cara: 300,000 − 27,692 = 272,308.
   assert.equal(M.slips.find((s) => s.person === cara)!.gross, 272_308);
   //    Dan: 15 of 31 days: 3,900,000 × 15 ÷ 372 = 157,258.06 → 157,258. Unused leave on 15 March: whole months on staff Jan and Feb,
@@ -151,18 +154,18 @@ test("ERP-07: workforce and payroll, the journal agrees to the run, cost on the 
   assert.deepEqual(M.slips.find((s) => s.person === dan)!.lines.map((l) => [l.kind, l.amount]), [["salary", 157_258], ["leave_payout", 30_000]]);
   //    Fay: 10 to 31 March is 22 days: 4,800,000 × 22 ÷ 372 = 283,870.97 → 283,871.
   assert.equal(M.slips.find((s) => s.person === fay)!.gross, 283_871);
-  //    Gross 1,000,000 + 720,000 + 272,308 + 187,258 + 283,871 = 2,463,437.
-  //    Tax 100,000 + 72,000 + 27,231 + 18,726 + 28,387 = 246,344; employee social 50,000 + 36,000 + 13,615 + 9,363 + 14,194 = 123,172;
-  //    employer 80,000 + 57,600 + 21,785 + 14,981 + 22,710 = 197,076; net 2,463,437 − 246,344 − 123,172 = 2,093,921.
-  assert.deepEqual(M.total, { gross: 2_463_437, net: 2_093_921, tax: 246_344, social: 123_172 + 197_076, employer: 197_076, benefits: 15_000, reimbursed: 0, accrued: 0 });
+  //    Gross 1,000,000 + 724,327 + 272,308 + 187,258 + 283,871 = 2,467,764.
+  //    Tax 100,000 + 72,433 + 27,231 + 18,726 + 28,387 = 246,777; employee social 50,000 + 36,216 + 13,615 + 9,363 + 14,194 = 123,388;
+  //    employer 80,000 + 57,946 + 21,785 + 14,981 + 22,710 = 197,422; net 2,467,764 − 246,777 − 123,388 = 2,097,599.
+  assert.deepEqual(M.total, { gross: 2_467_764, net: 2_097_599, tax: 246_777, social: 123_388 + 197_422, employer: 197_422, benefits: 15_000, reimbursed: 0, accrued: 0 });
   assert.ok(pay.approveRun(mar.id!, "owner").ok); const pm = pay.post(mar.id!, books, "johnny"); assert.ok(books.approvePending(pm.id!, "acc").ok);
   assert.equal(pay.calculate("2027-03", "johnny").why, "wf_why_state", "a posted run is never changed");
 
-  // 7. The control check: LynkAcc's payroll accounts agree with the runs. Net still owed: February 1,841,639 + March 2,093,921 =
-  //    3,935,560 (January paid); tax 214,500 + 216,664 + 246,344 = 677,508.
+  // 7. The control check: LynkAcc's payroll accounts agree with the runs. Net still owed: February 1,841,639 + March 2,097,599 =
+  //    3,939,238 (January paid); tax 214,500 + 216,664 + 246,777 = 677,941.
   const rec = pay.reconcile(books);
   assert.ok(rec.every((r) => r.difference === 0), JSON.stringify(rec));
-  assert.equal(rec.find((r) => r.account === "2400")!.books, 3_935_560); assert.equal(rec.find((r) => r.account === "2410")!.books, 677_508);
+  assert.equal(rec.find((r) => r.account === "2400")!.books, 3_939_238); assert.equal(rec.find((r) => r.account === "2410")!.books, 677_941);
   //    Cost by cost centre in the books: CC-SUP 325,000 + 325,000 + 187,258 + 283,871 = 1,121,129.
   assert.equal(books.byDimension("6300", "cost_centre")["CC-SUP"], 1_121_129);
   //    Project cost for LynkProj (wages and employer social): P-AZURE 390,000 + 31,200 (January) + 541,635 + 43,331 (February, all of

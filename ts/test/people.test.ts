@@ -27,6 +27,10 @@ test("LynkAttend: IDCN, easy PINs, sets, the door ladder and checkers agree with
 test("LynkQueue: Lynk Codes, rude-word skipping, blocks, the fair order and put back agree", () => {
   const q = V.queue;
   assert.equal(Q.ALPHABET, q.alphabet); assert.equal(Q.CAPACITY, q.capacity);
+  for (const c of q.line) assert.deepEqual(Q.lineOrder(q.waiting, c.served_since_priority, c.now), c.order);
+  for (const c of q.minutes_left) assert.equal(Q.minutesLeft(c.opens, c.closes, c.minute), c.left, JSON.stringify(c));
+  for (const c of q.learned) { assert.equal(Q.learned(c.h, c.seconds), c.out); assert.equal(Q.usualMinutes(c.out), c.minutes); }
+  for (const c of q.seq_between) assert.equal(Q.seqBetween(c.order, c.ticket, c.seqs, new Set(c.special)), c.out);
   for (const c of q.codes) { assert.equal(Q.code(c.n), c.code); assert.equal(Q.index(c.code), c.n); }
   for (const c of q.next) assert.equal(Q.nextCode(c.after), c.next);
   for (const c of q.sections) assert.equal(Q.validSection(c.s), c.valid, c.s);

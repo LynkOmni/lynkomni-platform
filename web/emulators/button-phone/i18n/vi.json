@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "93ac77e69fe1f55a89f3870f71cac56af944302a8ea58cf74af233e0d9a315ab",
+ "source_sha256": "6ad37e424bf99faf1faf80019ae139e0a1b526fc90bbb438de52d40830bea7f3",
  "texts": {
   "bp_agree": "{n}. Tôi đồng ý",
   "bp_alert": "Có cảnh báo bảo mật đang chờ. Mở Tin nhắn để đọc.",
@@ -22,6 +22,7 @@
   "bp_enter_pin": "Nhập mã PIN của bạn:",
   "bp_handed": "Một nhân viên sẽ gọi hoặc nhắn tin cho bạn. Mã hồ sơ của bạn là {case}.",
   "bp_help": "{n}. Trợ giúp",
+  "bp_help_articles": "{n}. Bài viết trợ giúp",
   "bp_help_link": "{n}. Gửi cho tôi đường liên kết",
   "bp_help_person": "{n}. Nói chuyện với nhân viên",
   "bp_help_pin_help": "{n}. Tôi quên mã PIN",

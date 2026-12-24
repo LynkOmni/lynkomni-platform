@@ -8587,6 +8587,14 @@
   "sn_why_unit": "Zaɓi akwati ko faleti a buɗe na wannan oda.",
   "sn_ws_picked": "An ɗauka",
   "wh_mv_landed": "An ƙara kuɗin shigo da kaya",
-  "wh_mv_maintenance": "An yi amfani da shi wajen kulawa"
+  "wh_mv_maintenance": "An yi amfani da shi wajen kulawa",
+  "ct_f_order": "Yadda za su sa hannu",
+  "ct_o_in_order": "Ɗaya bayan ɗaya",
+  "ct_o_together": "Duka a lokaci guda",
+  "ct_as_signer_refuse": "Ƙi a matsayin mai sa hannu",
+  "ct_waits_sign": "Ba a sa hannu ba tukuna",
+  "ct_old_wording": "Akwai sabbin kalmomi a ɗakin: {list}",
+  "ct_take_new": "Yi amfani da sabbin kalmomi",
+  "ct_waits_partner": "Ana jiran abokin hulɗa na shaida"
  }
 }

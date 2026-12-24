@@ -43,12 +43,20 @@
 .sfr-tick input { flex: none; inline-size: 22px; block-size: 22px; margin: 0; accent-color: var(--brand-primary); }
 .sfr-tick span { min-width: 0; overflow-wrap: anywhere; }
 .sfr-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-.sfr-btns button { min-height: 44px; padding: 8px 14px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; overflow-wrap: anywhere; text-align: start; }
-.sfr-btns button.sfr-primary { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); }
+.sfr-btns a.sfr-call { display: inline-flex; align-items: center; text-decoration: none; }
+.sfr-btns button, .sfr-btns a.sfr-call { min-height: 44px; padding: 8px 14px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; overflow-wrap: anywhere; text-align: start; }
+.sfr-btns button.sfr-primary, .sfr-btns a.sfr-primary { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); }
 .sfr-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); overflow: hidden; }
 .sfr-row { padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--text-primary); overflow-wrap: anywhere; }
+.sfr-help + .sfr-help { border-block-start: 1px solid var(--border-subtle); }
+.sfr-q { inline-size: 100%; min-height: 48px; padding: 10px 12px; border: 0; background: transparent; color: var(--text-primary); font: 600 14px var(--font-body); text-align: start; cursor: pointer; overflow-wrap: anywhere; }
+.sfr-q[aria-expanded="true"] { background: var(--bg-subtle); }
+.sfr-art { margin-block-start: 6px; padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 10px; border-block-start: 1px dashed var(--border-strong); font-size: 14px; }
 .sfr-row + .sfr-row { border-block-start: 1px solid var(--border-subtle); }
 .sfr-step { font-weight: 600; color: var(--brand-ink); }
 .sfr-id { font-size: 12px; color: var(--text-secondary); text-align: start; }
 [dir="rtl"] .sfr-id { text-align: end; }
-.sfr-btns button:focus-visible, .sfr-field textarea:focus-visible, .sfr-field input:focus-visible, .sfr-tick input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.sfr-btns button:focus-visible, .sfr-q:focus-visible, .sfr-btns a:focus-visible, .sfr-field textarea:focus-visible, .sfr-field input:focus-visible, .sfr-tick input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.sfr-art .ra-easy { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 18px; line-height: 1.6; }
+.sfr-art .ra-easy li { overflow-wrap: anywhere; }
+.sfr-art button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }

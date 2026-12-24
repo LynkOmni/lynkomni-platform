@@ -14,6 +14,7 @@ import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { brandMark } from "../../../ts/src/brand.js";
 import { LiveStatus } from "../../../ts/src/statuslive.js";
 import type { StFollow } from "../../../ts/src/statuslive.js";
+import { StatusSignals } from "../../../ts/src/statussignals.js";
 import { statusAct, statusPageHtml } from "../../../ts/src/statusview.js";
 import type { StuLook, StuState } from "../../../ts/src/statusview.js";
 import { wireNotices } from "../../../ts/src/errorbox.js";
@@ -22,10 +23,10 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-type Stage = "normal" | "investigating" | "identified" | "monitoring" | "resolved" | "reviewed" | "planned" | "in_progress" | "running_late" | "elsewhere";
-const STAGES: readonly Stage[] = ["normal", "investigating", "identified", "monitoring", "resolved", "reviewed", "planned", "in_progress", "running_late", "elsewhere"];
+type Stage = "normal" | "investigating" | "identified" | "monitoring" | "resolved" | "reviewed" | "planned" | "in_progress" | "running_late" | "elsewhere" | "following";
+const STAGES: readonly Stage[] = ["normal", "investigating", "identified", "monitoring", "resolved", "reviewed", "planned", "in_progress", "running_late", "elsewhere", "following"];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "identified", ticks: 0 };
-const V: StuState = { account: "reader", open: "", asking: "", online: true, at: 0 };
+const V: StuState = { account: "reader", open: "", asking: "", online: true, at: 0, figures: [] };
 const KEPT: StFollow[] = [];                  // what the reader follows, kept while the sample is rebuilt
 let LAST: LiveStatus | null = null;           // the last status this device received (shown offline)
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -47,7 +48,8 @@ function placeName(code: string): string {
 const look = (): StuLook => ({ t, esc, icon, lang: W.htmlLang(), country: C.pack().code, countryName: placeName(C.pack().code),
   time: (m) => fmt(m * 60000, sameDay(m, NOW) ? { hour: "2-digit", minute: "2-digit" } : { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }),
   date: (d) => fmt(d * DAY * 60000 + 720 * 60000, { day: "numeric", month: "short", year: "numeric" }),
-  countryOf: placeName });
+  countryOf: placeName,
+  ms: (n) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "millisecond", unitDisplay: "long" }).format(n) });
 
 /** The sample status up to a stage, written through the engine's own checks by sample staff: the page holds no step of its own. */
 function sample(stage: Stage): LiveStatus {
@@ -59,7 +61,7 @@ function sample(stage: Stage): LiveStatus {
   const done = st.plan("lead", { services: ["pos", "acc"], countries: [], from: NOW - 9 * DAY, to: NOW - 9 * DAY + 60 }, NOW - 12 * DAY).id ?? "";
   st.begin("eng", done, NOW - 9 * DAY); st.finish("eng", done, NOW - 9 * DAY + 55);
   const steps = ["investigating", "identified", "monitoring", "resolved"] as const, at = steps.indexOf(stage as (typeof steps)[number]);
-  if (at >= 0 || stage === "elsewhere") {
+  if (at >= 0 || stage === "elsewhere" || stage === "following") {
     const id = st.suggest("probe", { kind: "payments_waiting", services: ["pos", "inv"], countries: [stage === "elsewhere" ? other : here], partner: "payments", state: "partly_down", at: NOW - 50 }).id ?? "";
     st.confirm("eng", id, NOW - 46);
     if (at >= 1 || stage === "elsewhere") st.update("eng", id, "identified", NOW - 30);
@@ -77,13 +79,15 @@ function sample(stage: Stage): LiveStatus {
     const id = st.plan("lead", { services: ["chat", "files"], countries: [], from, to: from + 120 }, from - 3 * DAY).id ?? "";
     st.begin("eng", id, from);
   }
-  for (const f of KEPT) st.follow(f.account, f.scope, f.id, f.channel);
+  for (const f of KEPT) st.follow(f.account, f.scope, f.id, f.channel, f.since ?? 0);
   return st;
 }
 function page(): string {
   const st = S.online || !LAST ? sample(S.stage) : LAST;
   if (S.online) LAST = st;
   V.online = S.online; V.at = NOW;
+  // sample readings for opening a page; the other two stay not measured, as on the real page before its first five measurements
+  const G = new StatusSignals(st); [820, 640, 910, 700, 760].forEach((ms, i) => G.measure("page_open", ms, NOW - 9 + i)); V.figures = G.figures(NOW);
   const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
   return `<div class="urlbar">${icon("ui-lock")}<span class="u">status.lynkomni.com</span></div><div class="tbody">
     <div class="thead">${logo}</div><h1>${esc(t("stu_heading"))}</h1>
@@ -109,7 +113,7 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + anyDeviceHtml(t);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), STAGES, (k) => { S.stage = (STAGES as readonly string[]).includes(k) ? (k as Stage) : "normal"; V.open = ""; V.asking = ""; draw(); });
+  stateButtons($("#stateButtons"), STAGES, (k) => { S.stage = (STAGES as readonly string[]).includes(k) ? (k as Stage) : "normal"; V.open = ""; V.asking = ""; KEPT.length = 0; if (k === "following") KEPT.push({ account: V.account, scope: "service", id: "pos", channel: "push", since: 0 }, { account: V.account, scope: "service", id: "acc", channel: "email", since: 0 }, { account: V.account, scope: "country", id: C.pack().code, channel: "bell", since: 0 }); draw(); });
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? "";

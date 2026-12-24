@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "93ac77e69fe1f55a89f3870f71cac56af944302a8ea58cf74af233e0d9a315ab",
+ "source_sha256": "6ad37e424bf99faf1faf80019ae139e0a1b526fc90bbb438de52d40830bea7f3",
  "texts": {
   "bp_agree": "{n}. איך בין מסכים",
   "bp_alert": "אַ זיכערהייט־וואָרענונג וואַרט. עפֿנט מעלדונגען צו לייענען.",
@@ -22,6 +22,7 @@
   "bp_enter_pin": "לייגט אַרײַן אײַער PIN:",
   "bp_handed": "אַ מענטש וועט אײַך אָנקלינגען אָדער שרײַבן. אײַער פֿאַל־נומער איז {case}.",
   "bp_help": "{n}. הילף",
+  "bp_help_articles": "{n}. הילף־אַרטיקלען",
   "bp_help_link": "{n}. שיקט מיר אַ לינק",
   "bp_help_person": "{n}. רעדן מיט אַ מענטש",
   "bp_help_pin_help": "{n}. איך האָב פֿאַרגעסן מײַן PIN",

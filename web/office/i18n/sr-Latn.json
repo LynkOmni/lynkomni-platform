@@ -8587,6 +8587,14 @@
   "sn_why_unit": "Izaberite otvorenu kutiju ili paletu ove porudžbine.",
   "sn_ws_picked": "Sakupljeno",
   "wh_mv_landed": "Dodat trošak uvoza",
-  "wh_mv_maintenance": "Utrošeno za održavanje"
+  "wh_mv_maintenance": "Utrošeno za održavanje",
+  "ct_f_order": "Kako potpisuju",
+  "ct_o_in_order": "Jedan za drugim",
+  "ct_o_together": "Svi odjednom",
+  "ct_as_signer_refuse": "Odbij kao potpisnik",
+  "ct_waits_sign": "Još nije potpisano",
+  "ct_old_wording": "Noviji tekst u biblioteci: {list}",
+  "ct_take_new": "Uzmi najnoviji tekst",
+  "ct_waits_partner": "Čeka se partner za identitet"
  }
 }

@@ -8587,6 +8587,14 @@
   "sn_why_unit": "この注文の開いている箱かパレットを選んでください。",
   "sn_ws_picked": "ピッキング済み",
   "wh_mv_landed": "輸入費用を加算",
-  "wh_mv_maintenance": "保守に使用"
+  "wh_mv_maintenance": "保守に使用",
+  "ct_f_order": "署名の進め方",
+  "ct_o_in_order": "1人ずつ順番に",
+  "ct_o_together": "全員同時に",
+  "ct_as_signer_refuse": "署名者として断る",
+  "ct_waits_sign": "まだ署名されていません",
+  "ct_old_wording": "ライブラリに新しい文言があります: {list}",
+  "ct_take_new": "最新の文言を使う",
+  "ct_waits_partner": "本人確認パートナーを待っています"
  }
 }

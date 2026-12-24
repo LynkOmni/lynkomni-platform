@@ -8587,6 +8587,14 @@
   "sn_why_unit": "請選擇此訂單的一個未關閉紙箱或棧板。",
   "sn_ws_picked": "已揀",
   "wh_mv_landed": "已加入進口費用",
-  "wh_mv_maintenance": "用於維護"
+  "wh_mv_maintenance": "用於維護",
+  "ct_f_order": "簽署方式",
+  "ct_o_in_order": "依次簽署",
+  "ct_o_together": "所有人同時簽署",
+  "ct_as_signer_refuse": "以簽署人身分拒簽",
+  "ct_waits_sign": "尚未簽署",
+  "ct_old_wording": "條款庫中有更新的措辭：{list}",
+  "ct_take_new": "使用最新措辭",
+  "ct_waits_partner": "正在等待身分核驗合作夥伴"
  }
 }

@@ -2372,7 +2372,28 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
+   "johnny_tasks": [
+    "ATT-01",
+    "ATT-02",
+    "ATT-03",
+    "ATT-04",
+    "ATT-05",
+    "ATT-06",
+    "ATT-07",
+    "ATT-08",
+    "ATT-09",
+    "ATT-10",
+    "ATT-11",
+    "ATT-12",
+    "ATT-13",
+    "ATT-14",
+    "ATT-15",
+    "ATT-16",
+    "ATT-17",
+    "ATT-18",
+    "ATT-19",
+    "ATT-20"
+   ],
    "status": "building",
    "compared": "2026-12-18",
    "tasks_in": "6"
@@ -2462,7 +2483,28 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
+   "johnny_tasks": [
+    "QUE-01",
+    "QUE-02",
+    "QUE-03",
+    "QUE-04",
+    "QUE-05",
+    "QUE-06",
+    "QUE-07",
+    "QUE-08",
+    "QUE-09",
+    "QUE-10",
+    "QUE-11",
+    "QUE-12",
+    "QUE-13",
+    "QUE-14",
+    "QUE-15",
+    "QUE-16",
+    "QUE-17",
+    "QUE-18",
+    "QUE-19",
+    "QUE-20"
+   ],
    "status": "building",
    "compared": "2026-12-18",
    "tasks_in": "6"
@@ -2847,9 +2889,27 @@
    "tasks_target": 20,
    "johnny_tasks": [
     "HR-01",
-    "ERP-07"
+    "ERP-07",
+    "HR-02",
+    "HR-03",
+    "HR-04",
+    "HR-05",
+    "HR-06",
+    "HR-07",
+    "HR-08",
+    "HR-09",
+    "HR-10",
+    "HR-11",
+    "HR-12",
+    "HR-13",
+    "HR-14",
+    "HR-15",
+    "HR-16",
+    "HR-17",
+    "HR-18",
+    "HR-19"
    ],
-   "status": "building",
+   "status": "passed",
    "compared": "2026-12-18"
   },
   {
@@ -2944,7 +3004,26 @@
    ],
    "tasks_target": 20,
    "johnny_tasks": [
-    "PRJ-01"
+    "PRJ-01",
+    "PRJ-02",
+    "PRJ-03",
+    "PRJ-04",
+    "PRJ-05",
+    "PRJ-06",
+    "PRJ-07",
+    "PRJ-08",
+    "PRJ-09",
+    "PRJ-10",
+    "PRJ-11",
+    "PRJ-12",
+    "PRJ-13",
+    "PRJ-14",
+    "PRJ-15",
+    "PRJ-16",
+    "PRJ-17",
+    "PRJ-18",
+    "PRJ-19",
+    "PRJ-20"
    ],
    "status": "building",
    "compared": "2026-12-18"
@@ -3192,7 +3271,26 @@
    ],
    "tasks_target": 20,
    "johnny_tasks": [
-    "FIL-01"
+    "FIL-01",
+    "FIL-02",
+    "FIL-03",
+    "FIL-04",
+    "FIL-05",
+    "FIL-06",
+    "FIL-07",
+    "FIL-08",
+    "FIL-09",
+    "FIL-10",
+    "FIL-11",
+    "FIL-12",
+    "FIL-13",
+    "FIL-14",
+    "FIL-15",
+    "FIL-16",
+    "FIL-17",
+    "FIL-18",
+    "FIL-19",
+    "FIL-20"
    ],
    "status": "building",
    "compared": "2026-12-18"
@@ -3606,8 +3704,8 @@
      "id": "categories_sections",
      "leader": "Categories and sections with article lists and reordering",
      "lynkomni": "Help home by service and by task, every list through the shared sorter and long-list part",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/helpview.ts topics and the service chooser; catalog/help.v1.json articles"
     },
     {
      "id": "team_publishing",
@@ -3648,8 +3746,8 @@
      "id": "was_this_helpful",
      "leader": "Article votes and comments",
      "lynkomni": "Was this helpful? with a reason when not, one answer per person per article version, totals hidden below 5, and Still stuck opens support with the article already attached",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/helplive.ts helpful, totals; ts/src/supportauto.ts fromHelp"
     },
     {
      "id": "content_gaps",
@@ -3676,12 +3774,33 @@
      "id": "faq_structured_data",
      "leader": "Help centre pages indexed by search engines",
      "lynkomni": "FAQ structured data built from the same source (SEO UPDATE 97.6), only for public articles",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "tools/help_site_data.py, web/site/faq (one file per language)"
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
+   "johnny_tasks": [
+    "HLP-01",
+    "HLP-02",
+    "HLP-03",
+    "HLP-04",
+    "HLP-05",
+    "HLP-06",
+    "HLP-07",
+    "HLP-08",
+    "HLP-09",
+    "HLP-10",
+    "HLP-11",
+    "HLP-12",
+    "HLP-13",
+    "HLP-14",
+    "HLP-15",
+    "HLP-16",
+    "HLP-17",
+    "HLP-18",
+    "HLP-19",
+    "HLP-20"
+   ],
    "status": "building"
   },
   {
@@ -3745,8 +3864,9 @@
      "id": "entitlement_clocks",
      "leader": "Service-level targets with milestones on cases",
      "lynkomni": "Reply and resolve clocks by support level in business minutes, paused while waiting for the customer, with at-risk and breached shown to staff and the tracker shown to the person",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "build_in": "6",
+     "where": "ts/src/supportlive.ts clocks; ts/src/supportdesk.ts (both clocks, on time, at risk, missed, paused); the tracker support_case"
     },
     {
      "id": "incident_mode",
@@ -3759,8 +3879,9 @@
      "id": "duplicates_reopen",
      "leader": "Case merge and reopen rules",
      "lynkomni": "Joining duplicates keeps both histories; reopening within the window returns to the same person where possible; after it a new linked case opens",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "build_in": "6",
+     "where": "ts/src/supportlive.ts join and write; ts/src/supportdesk.ts (joined only with a reason, both histories kept)"
     },
     {
      "id": "swarming",
@@ -3806,7 +3927,28 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
+   "johnny_tasks": [
+    "SUP-01",
+    "SUP-02",
+    "SUP-03",
+    "SUP-04",
+    "SUP-05",
+    "SUP-06",
+    "SUP-07",
+    "SUP-08",
+    "SUP-09",
+    "SUP-10",
+    "SUP-11",
+    "SUP-12",
+    "SUP-13",
+    "SUP-14",
+    "SUP-15",
+    "SUP-16",
+    "SUP-17",
+    "SUP-18",
+    "SUP-19",
+    "SUP-20"
+   ],
    "status": "building"
   },
   {
@@ -3877,8 +4019,9 @@
      "id": "subscribers",
      "leader": "Subscribers by email, text and webhook, per component",
      "lynkomni": "Tell me about this: per service, country or one incident, by bell, push and email (never text or a call), through the message register with one tap to stop; webhooks for developers through the API",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "build_in": "6",
+     "where": "ts/src/statuslive.ts follow, notices; ts/src/statusview.ts (Tell me about this, What you follow, one tap to stop); catalog/messages.v1.json incident_notice. The developer webhook itself is section 11 (M1)"
     },
     {
      "id": "history_uptime",
@@ -3898,8 +4041,8 @@
      "id": "from_health_signals",
      "leader": "Component automation by email, API or integrations",
      "lynkomni": "A suggested incident from the health signals (CONNECT UPDATE 71.9) that a person confirms; live routes for LynkExchange and the partner slots read from the same signals",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/statussignals.ts read, route; catalog/status.v1.json signals"
     },
     {
      "id": "in_product",
@@ -3912,12 +4055,33 @@
      "id": "metrics",
      "leader": "System metrics such as response time",
      "lynkomni": "Public figures only from real measurements with their time, never a made-up number; a figure not yet measured says so",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/statussignals.ts measure, figures; ts/src/statusview.ts Figures"
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
+   "johnny_tasks": [
+    "STS-01",
+    "STS-02",
+    "STS-03",
+    "STS-04",
+    "STS-05",
+    "STS-06",
+    "STS-07",
+    "STS-08",
+    "STS-09",
+    "STS-10",
+    "STS-11",
+    "STS-12",
+    "STS-13",
+    "STS-14",
+    "STS-15",
+    "STS-16",
+    "STS-17",
+    "STS-18",
+    "STS-19",
+    "STS-20"
+   ],
    "status": "building"
   },
   {
@@ -4485,8 +4649,9 @@
      "id": "urgent_first",
      "leader": "Prioritisation by risk scores",
      "lynkomni": "Danger to a person goes first with its own clock and shows local emergency numbers from the country pack at once; LynkOmni never claims to be an emergency service",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "build_in": "6",
+     "where": "ts/src/safetylive.ts queue, late (its own clock); ts/src/safetyview.ts emergencyHtml; tools/country_safety.py (33 countries read from an official source; the others say to contact local emergency services, with no number)"
     },
     {
      "id": "notice_and_action",
@@ -4541,19 +4706,41 @@
      "id": "tracker",
      "leader": "Case status for moderators",
      "lynkomni": "The safety report tracker for the reporter in the five states (TRACKING UPDATE 72.9), with no detail of the other side",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "catalog/tracking.v1.json safety_report; services/support.py Safety.move"
     },
     {
      "id": "safer_words",
      "leader": "Policy pages",
      "lynkomni": "Safety help for each service (safer betting 86.12, meeting a buyer, job scams, renting) and the safety response in plain-language and read-aloud modes",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "build_in": "6",
+     "where": "catalog/help.v1.json (meet_buyer, fake_job, rent_home, safer_betting, report); ts/src/safetyview.ts Staying safe; ts/src/readaloud.ts (help and safety pages)"
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
+   "johnny_tasks": [
+    "SFT-01",
+    "SFT-02",
+    "SFT-03",
+    "SFT-04",
+    "SFT-05",
+    "SFT-06",
+    "SFT-07",
+    "SFT-08",
+    "SFT-09",
+    "SFT-10",
+    "SFT-11",
+    "SFT-12",
+    "SFT-13",
+    "SFT-14",
+    "SFT-15",
+    "SFT-16",
+    "SFT-17",
+    "SFT-18",
+    "SFT-19",
+    "SFT-20"
+   ],
    "status": "building"
   },
   {

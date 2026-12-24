@@ -8587,6 +8587,14 @@
   "sn_why_unit": "Wybierz otwarty karton lub paletę tego zamówienia.",
   "sn_ws_picked": "Pobrane",
   "wh_mv_landed": "Doliczono koszt importu",
-  "wh_mv_maintenance": "Zużyto do konserwacji"
+  "wh_mv_maintenance": "Zużyto do konserwacji",
+  "ct_f_order": "Sposób podpisywania",
+  "ct_o_in_order": "Jedna osoba po drugiej",
+  "ct_o_together": "Wszyscy naraz",
+  "ct_as_signer_refuse": "Odmów jako podpisujący",
+  "ct_waits_sign": "Jeszcze nie podpisano",
+  "ct_old_wording": "Nowsze brzmienie w bibliotece: {list}",
+  "ct_take_new": "Użyj najnowszego brzmienia",
+  "ct_waits_partner": "Czekamy na partnera tożsamości"
  }
 }

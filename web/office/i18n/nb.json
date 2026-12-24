@@ -8587,6 +8587,14 @@
   "sn_why_unit": "Velg en åpen eske eller pall for denne ordren.",
   "sn_ws_picked": "Plukket",
   "wh_mv_landed": "Importkostnad lagt til",
-  "wh_mv_maintenance": "Brukt til vedlikehold"
+  "wh_mv_maintenance": "Brukt til vedlikehold",
+  "ct_f_order": "Slik signerer de",
+  "ct_o_in_order": "Én etter én",
+  "ct_o_together": "Alle samtidig",
+  "ct_as_signer_refuse": "Avslå som signataren",
+  "ct_waits_sign": "Ikke signert ennå",
+  "ct_old_wording": "Nyere ordlyd i biblioteket: {list}",
+  "ct_take_new": "Bruk den nyeste ordlyden",
+  "ct_waits_partner": "Venter på identitetspartneren"
  }
 }

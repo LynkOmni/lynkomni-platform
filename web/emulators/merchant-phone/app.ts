@@ -54,7 +54,7 @@ import { DeviceMode, deviceChoiceHtml } from "../../../ts/src/devicemode.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { bell } from "../../../ts/src/notify.js";
 import type { Line } from "../../../ts/src/notify.js";
-import { StaffGate, StaffLock, cardFormFields, cardName, cardWord, decideOffline, knowledgeFor, needsManager } from "../../../ts/src/devicekit.js";
+import { StaffGate, StaffLock, cardFormFields, cardName, cardWord, decideOffline, knowledgeFor, packDay, needsManager } from "../../../ts/src/devicekit.js";
 import { PeopleHub, devicesCard, doorWhere, setupCard, surveyCard } from "../../../ts/src/peoplehub.js";
 import { EmulatorPanelDesk, panelPath, panelView } from "../../../ts/src/emulatorpanel.js";
 import type { PanelLook } from "../../../ts/src/emulatorpanel.js";
@@ -828,7 +828,7 @@ const DSH = new DeviceShell({
   account: () => null,
   locale: () => ({ language: PACKS[S.lang]?.native ?? S.lang, region: pack().sample ? t("sample_country") : pack().name, currency: pack().currency, english: S.lang === "en" }),
   run: (a) => { if (a === "pictures") { if (DSH.pictures) S.toggles.add("low_literacy"); else S.toggles.delete("low_literacy"); return; } S.screen = "app"; act(a); }, redraw: () => draw(),
-  lines: () => bellLines(), knowledge: () => knowledgeFor(PACKS, S.lang),
+  lines: () => bellLines(), knowledge: () => knowledgeFor(PACKS, S.lang), packMade: () => packDay(locale()),
   crumbLabel: (p) => { const reg = DATA.screens.find((x) => x.path === p); if (reg && EM_PAGES[reg.id]) return t(reg.id === "emulators" ? "emp_title" : "emp_bar"); if (reg && AT_PAGES[reg.id]) return t(AT_PAGES[reg.id]!.title); if (reg && QU_PAGES[reg.id]) return t(QU_PAGES[reg.id]!.title); if (reg && SV_PAGES[reg.id]) return t(SV_PAGES[reg.id]!.title); return reg ? t("it_" + reg.id) === "it_" + reg.id ? t("tab_" + reg.id) : t("it_" + reg.id) : p === "/" ? t("tab_home") : t("tab_" + (p.split("/")[1] ?? "home")); },
 }, { firstRun: false });
 

@@ -19,7 +19,8 @@
   "signature_request": { "sent_for_signing": { "act": "sign", "page": "/documents" } },
   "document_request": { "doc_asked": { "act": "send", "page": "/documents" } },
   "queue_ticket": { "called": { "act": "ticket", "page": "/tickets" } },
-  "data_request": { "ready_to_download": { "act": "download", "page": "/privacy" } }
+  "data_request": { "ready_to_download": { "act": "download", "page": "/privacy" } },
+  "support_case": {"case_waiting_for_you": {"act": "message", "page": "/support"}}
  },
- "acts": { "collect": "th_collect", "pay": "th_pay", "sign": "th_sign", "send": "th_send", "ticket": "th_ticket", "download": "th_download" }
+ "acts": { "collect": "th_collect", "pay": "th_pay", "sign": "th_sign", "send": "th_send", "ticket": "th_ticket", "download": "th_download", "message": "th_message" }
 }

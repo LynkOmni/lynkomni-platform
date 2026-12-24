@@ -8587,6 +8587,14 @@
   "sn_why_unit": "د دې فرمایش پرانیستی کارتن یا پالېټ وټاکئ.",
   "sn_ws_picked": "راټول شو",
   "wh_mv_landed": "د واردولو لګښت ورزیات شو",
-  "wh_mv_maintenance": "په ساتنه کې وکارېد"
+  "wh_mv_maintenance": "په ساتنه کې وکارېد",
+  "ct_f_order": "څنګه لاسلیک کوي",
+  "ct_o_in_order": "یو په بل پسې",
+  "ct_o_together": "ټول په یو وخت",
+  "ct_as_signer_refuse": "د لاسلیکوونکي په توګه رد کړئ",
+  "ct_waits_sign": "لا نه دی لاسلیک شوی",
+  "ct_old_wording": "په کتابتون کې نوی متن شته: {list}",
+  "ct_take_new": "تر ټولو نوی متن وکاروئ",
+  "ct_waits_partner": "د هویت شریک ته انتظار دی"
  }
 }

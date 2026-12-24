@@ -8587,6 +8587,14 @@
   "sn_why_unit": "请选择此订单的一个未关闭纸箱或托盘。",
   "sn_ws_picked": "已拣",
   "wh_mv_landed": "已加入进口费用",
-  "wh_mv_maintenance": "用于维护"
+  "wh_mv_maintenance": "用于维护",
+  "ct_f_order": "签署方式",
+  "ct_o_in_order": "依次签署",
+  "ct_o_together": "所有人同时签署",
+  "ct_as_signer_refuse": "以签署人身份拒签",
+  "ct_waits_sign": "尚未签署",
+  "ct_old_wording": "条款库中有更新的措辞：{list}",
+  "ct_take_new": "使用最新措辞",
+  "ct_waits_partner": "正在等待身份核验合作伙伴"
  }
 }

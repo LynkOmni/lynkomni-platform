@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "a8f46e162fc12235e3c9941bdfe9c47c9b2336208e1b3865b962884dbbb6af28",
+ "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
  "texts": {
   "at_across_title": "跨服務提問",
   "at_after": "之後",
@@ -113,6 +113,24 @@
   "at_w_payment_failing": "這筆付款一直失敗。",
   "at_w_price_below_cost": "此價格低於您的成本（{cost}）。",
   "at_w_stock_low": "此商品低於補貨水準。",
-  "at_what": "內容"
+  "at_what": "內容",
+  "aw_btn": "這不對",
+  "aw_r_unsafe": "可能會傷害到他人",
+  "aw_desk": "被指出有誤的回答",
+  "aw_n": "檢舉：{n}",
+  "aw_fixed": "回答已更正",
+  "aw_right": "回答正確",
+  "aw_second": "必須由另一個人決定。",
+  "aw_first": "請先發布更正後的文章。",
+  "aw_hint": "規則上週改了",
+  "aw_ask": "哪裡不對？",
+  "aw_r_fact": "內容不實",
+  "aw_r_old": "內容已過時",
+  "aw_r_other": "沒有回答我的問題",
+  "aw_r_hard": "很難看懂",
+  "aw_when": "工作人員最遲在 {when} 查看。",
+  "aw_offline": "您目前離線。您寫的內容會被保存，恢復連線後傳送。",
+  "aw_why": "請寫明原因。",
+  "aw_need": "請先寫明原因。"
  }
 }

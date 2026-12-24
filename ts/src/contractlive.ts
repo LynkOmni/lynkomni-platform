@@ -24,12 +24,12 @@ export interface Obligation { n: number; party: "us" | "them"; text: string; fir
 export interface Contract {
   n: number; kind: string; parent: number | null; title: string; account: string; versions: CtVersion[]; state: string; sign: string | null;
   signedVersion: number | null; active_from: string | null; notice_given: string | null; terminated: string | null; obligations: Obligation[];
-  hold: { by: string; reason: string; at: string } | null; files: string[]; terms_end?: string; history: { at: string; who: string; what: string; note?: string }[];
+  hold: { by: string; reason: string; at: string } | null; files: string[]; terms_end?: string; renewed_with?: number[]; history: { at: string; who: string; what: string; note?: string }[];
 }
 /** What LynkCRM and LynkInv may show of a contract: a frozen copy. */
 export interface ContractCopy { readonly n: number; readonly title: string; readonly kind: string; readonly state: string; readonly end: string; readonly value: number; readonly currency: string; readonly held: boolean }
 
-const ctDayOk = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
+const ctDayOk = (d: string): boolean => { const x = /^\d{4}-\d{2}-\d{2}$/.test(d) ? Date.parse(`${d}T00:00:00Z`) : NaN; return !Number.isNaN(x) && new Date(x).toISOString().slice(0, 10) === d; };
 const ctAddDays = (d: string, n: number): string => new Date(Date.parse(`${d}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 /** The same day n months later, or the month's last day when it has no such day (31 January + 1 month = 28 or 29 February). */
 export function ctAddMonths(d: string, n: number): string {
@@ -39,8 +39,14 @@ export function ctAddMonths(d: string, n: number): string {
   return `${String(yy).padStart(4, "0")}-${String(mm).padStart(2, "0")}-${String(Math.min(day, last)).padStart(2, "0")}`;
 }
 
+/** The end of the next term: a term that ends on the last day of a month always ends on a month's last day (31 May, 30 November, 31 May). */
+export function ctNextEnd(end: string, months: number): string {
+  if (ctAddDays(end, 1).slice(8) !== "01") return ctAddMonths(end, months);
+  return ctAddDays(ctAddMonths(ctAddDays(end, 1), months), -1);
+}
+
 export class LiveContracts {
-  clauses: Clause[] = []; contracts: Contract[] = []; signer: LiveSign;
+  clauses: Clause[] = []; contracts: Contract[] = []; signer: LiveSign; private last = 0;
   constructor(public people: readonly CtPerson[], public today: () => string, signer?: LiveSign) { this.signer = signer ?? new LiveSign(today); }
   contract = (n: number): Contract | undefined => this.contracts.find((c) => c.n === n);
   private role = (who: string): string => this.people.find((p) => p.id === who)?.role ?? "";
@@ -88,21 +94,28 @@ export class LiveContracts {
     }
     const tp = this.termsProblem(o.terms); if (tp) return { ok: false, why: tp };
     const clauses = this.build(o.clauses); if (!clauses || !clauses.length) return { ok: false, why: "ct_why_clause" };
-    const c: Contract = { n: this.contracts.length + 1, kind: o.kind, parent, title: o.title.trim(), account: o.account.trim(), versions: [], state: "draft", sign: null, signedVersion: null,
+    const c: Contract = { n: this.last = Math.max(this.last, ...this.contracts.map((x) => x.n)) + 1, kind: o.kind, parent, title: o.title.trim(), account: o.account.trim(), versions: [], state: "draft", sign: null, signedVersion: null,
       active_from: null, notice_given: null, terminated: null, obligations: [], hold: null, files: [], history: [] };
     c.versions.push({ v: 1, clauses, terms: { ...o.terms }, hash: this.hashOf(c, clauses, o.terms, 1), at: this.today(), by: who });
     this.contracts.push(c); this.note(c, who, "drafted");
     return { ok: true, id: String(c.n) };
   }
-  /** A new version (changed clauses or terms). Never on a signed or held contract; a version out for signature is replaced and its request cancelled. */
+  /** Clauses of the current version whose wording has moved on in the library. */
+  oldClauses(n: number): string[] {
+    const c = this.contract(n); if (!c) return [];
+    return this.current(c).clauses.filter((x) => (this.clauses.find((l) => l.id === x.id)?.versions.at(-1)?.v ?? x.v) > x.v).map((x) => x.id);
+  }
+  /** A new version (changed clauses or terms). The wording of every clause stays exactly as it was unless clauses are given, which takes
+   *  their newest wording from the library: a change of value or date never changes a word by itself. Never on a signed or held contract; a version out for signature is replaced and its request cancelled. */
   revise(n: number, o: { clauses?: string[]; terms?: Partial<Terms> }, who: string): CtRes {
     const c = this.contract(n);
     if (!c) return { ok: false, why: "ct_why_missing" };
     if (this.held(c)) return { ok: false, why: "ct_why_held" };
+    this.settle(n);
     if (!["draft", "out_for_signature"].includes(c.state)) return { ok: false, why: "ct_why_signed" };
     const cur = this.current(c), terms = { ...cur.terms, ...(o.terms ?? {}) }, tp = this.termsProblem(terms);
     if (tp) return { ok: false, why: tp };
-    const clauses = o.clauses ? this.build(o.clauses) : this.build(cur.clauses.map((x) => x.id));
+    const clauses = o.clauses ? this.build(o.clauses) : cur.clauses.map((x) => ({ ...x }));
     if (!clauses || !clauses.length) return { ok: false, why: "ct_why_clause" };
     const v = cur.v + 1;
     if (c.state === "out_for_signature" && c.sign) { this.signer.cancel(c.sign, who); c.sign = null; c.state = "draft"; this.note(c, who, "request_cancelled"); }
@@ -116,31 +129,40 @@ export class LiveContracts {
     if (!c) return { ok: false, why: "ct_why_missing" };
     if (this.held(c)) return { ok: false, why: "ct_why_held" };
     if (c.state !== "draft") return { ok: false, why: c.state === "out_for_signature" ? "ct_why_twice" : "ct_why_signed" };
+    if (c.parent !== null && this.contract(c.parent)?.state !== "active") return { ok: false, why: "ct_why_master_active" };
     const v = this.current(c), r = this.signer.request({ doc: `contract:${c.n}`, version: v.v, hash: v.hash, signers, level, order, by: who });
     if (!r.ok) return { ok: false, why: r.why ?? "sg_why_signers" };
     c.sign = r.id!; c.state = "out_for_signature"; this.note(c, who, "sent", String(v.v));
     return { ok: true, id: String(n) };
   }
-  /** Looks at the signing request: once signed in full on the current version, the contract is in force from that day. */
+  /** Looks at the signing request: once signed in full on the current version, the contract is in force from the day the
+   *  last signature counted, whatever day it is looked at. Under legal hold nothing changes until the hold is lifted. */
   settle(n: number): string {
     const c = this.contract(n);
-    if (!c || c.state !== "out_for_signature" || !c.sign) return c?.state ?? "";
+    if (!c || c.state !== "out_for_signature" || !c.sign || this.held(c)) return c?.state ?? "";
     const r = this.signer.req(c.sign)!, s = this.signer.state(r), v = this.current(c);
     if (s === "completed" && this.signer.complete(c.sign, v.hash)) {
-      c.state = "active"; c.signedVersion = v.v; c.active_from = this.today(); this.note(c, "system", "signed", String(v.v));
+      c.state = "active"; c.signedVersion = v.v; c.active_from = this.signer.signedOn(c.sign) ?? this.today(); this.note(c, "system", "signed", String(v.v));
     } else if (["declined", "expired", "cancelled"].includes(s)) { c.state = "draft"; c.sign = null; this.note(c, "system", s); }
     return c.state;
   }
-  /** The terms in force: the master's signed terms with its signed amendments applied in order. */
+  private amendments(n: number): Contract[] {
+    return this.contracts.filter((x) => x.parent === n && x.kind === "amendment" && x.signedVersion !== null).sort((x, y) => (x.active_from ?? "").localeCompare(y.active_from ?? "") || x.n - y.n);
+  }
+  /** The terms in force: the master's signed terms with its signed amendments applied in order. An automatic renewal moves the end of the
+   *  terms it renewed; an amendment signed after it says its own end. */
   inForce(n: number): Terms | null {
     const c = this.contract(n);
     if (!c || c.signedVersion === null) return null;
     let t = { ...c.versions[c.signedVersion - 1]!.terms };
-    for (const a of this.contracts.filter((x) => x.parent === n && x.kind === "amendment" && x.signedVersion !== null).sort((x, y) => (x.active_from ?? "").localeCompare(y.active_from ?? "") || x.n - y.n)) {
+    const signed = this.amendments(n), before = signed.filter((a) => !c.terms_end || !c.renewed_with || c.renewed_with.includes(a.n)), after = signed.filter((a) => !before.includes(a));
+    const take = (a: Contract): void => {
       const at = a.versions[a.signedVersion! - 1]!.terms;
       t = { ...t, end: at.end, value: at.value, currency: at.currency, renewal: at.renewal, notice_days: at.notice_days, term_months: at.term_months };
-    }
+    };
+    before.forEach(take);
     if (c.terms_end) t.end = c.terms_end;
+    after.forEach(take);
     return t;
   }
 
@@ -155,9 +177,11 @@ export class LiveContracts {
     this.note(c, who, "obligation", o.text.trim());
     return { ok: true, id: String(n) };
   }
-  /** Every date an obligation falls due up to a day (one date when it does not repeat), while the contract is in force. */
+  /** Every date an obligation falls due up to a day (one date when it does not repeat), while the contract is in force:
+   *  nothing falls due after the end of the term or after the day the contract was ended early. */
   dates(c: Contract, o: Obligation, until: string): string[] {
-    const end = this.inForce(c.parent ?? c.n)?.end ?? until, last = until < end ? until : end, out: string[] = [];
+    const end = this.inForce(c.parent ?? c.n)?.end ?? until, stop = c.terminated ?? (c.parent !== null ? this.contract(c.parent)?.terminated : null) ?? until;
+    const last = [until, end, stop].sort()[0]!, out: string[] = [];
     for (let k = 0, d = o.first; d <= last; k++, d = ctAddMonths(o.first, k * o.every_months)) { out.push(d); if (o.every_months === 0) break; }
     return out;
   }
@@ -190,6 +214,8 @@ export class LiveContracts {
     const c = this.contract(n), by = this.noticeBy(n);
     if (!c || !by) return { ok: false, why: "ct_why_missing" };
     if (this.held(c)) return { ok: false, why: "ct_why_held" };
+    if (c.state !== "active") return { ok: false, why: "ct_why_state" };
+    if (c.notice_given) return { ok: true, id: String(n) };
     if (this.today() > by) return { ok: false, why: "ct_why_notice_late" };
     c.notice_given = this.today(); this.note(c, who, "notice");
     return { ok: true, id: String(n) };
@@ -201,7 +227,7 @@ export class LiveContracts {
     for (const c of this.contracts.filter((x) => x.kind === "master" && x.state === "active")) {
       if (this.held(c)) { held.push(c.n); continue; }
       for (let t = this.inForce(c.n)!; day > t.end; t = this.inForce(c.n)!) {
-        if (t.renewal === "auto" && !c.notice_given) { c.terms_end = ctAddMonths(t.end, t.term_months); this.note(c, "system", "renewed", c.terms_end); renewed.push(c.n); }
+        if (t.renewal === "auto" && !c.notice_given) { c.terms_end = ctNextEnd(t.end, t.term_months); c.renewed_with = this.amendments(c.n).map((a) => a.n); this.note(c, "system", "renewed", c.terms_end); renewed.push(c.n); }
         else { c.state = "expired"; this.note(c, "system", "expired"); expired.push(c.n); break; }
       }
     }

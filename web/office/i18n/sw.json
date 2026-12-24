@@ -8587,6 +8587,14 @@
   "sn_why_unit": "Chagua boksi au paleti iliyo wazi ya agizo hili.",
   "sn_ws_picked": "Imechukuliwa",
   "wh_mv_landed": "Gharama ya uagizaji imeongezwa",
-  "wh_mv_maintenance": "Imetumika kwa matengenezo"
+  "wh_mv_maintenance": "Imetumika kwa matengenezo",
+  "ct_f_order": "Jinsi wanavyotia sahihi",
+  "ct_o_in_order": "Mmoja baada ya mwingine",
+  "ct_o_together": "Wote kwa pamoja",
+  "ct_as_signer_refuse": "Kataa kama mtia sahihi",
+  "ct_waits_sign": "Bado haijasainiwa",
+  "ct_old_wording": "Kuna maneno mapya katika maktaba: {list}",
+  "ct_take_new": "Tumia maneno mapya zaidi",
+  "ct_waits_partner": "Tunasubiri mshirika wa utambulisho"
  }
 }

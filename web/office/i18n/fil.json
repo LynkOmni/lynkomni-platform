@@ -8587,6 +8587,14 @@
   "sn_why_unit": "Pumili ng bukas na kahon o paleta ng order na ito.",
   "sn_ws_picked": "Nakuha na",
   "wh_mv_landed": "Idinagdag ang gastos sa import",
-  "wh_mv_maintenance": "Ginamit sa maintenance"
+  "wh_mv_maintenance": "Ginamit sa maintenance",
+  "ct_f_order": "Paano sila pipirma",
+  "ct_o_in_order": "Magkakasunod, isang tao bawat pagkakataon",
+  "ct_o_together": "Lahat nang magkasabay",
+  "ct_as_signer_refuse": "Tumanggi bilang pipirma",
+  "ct_waits_sign": "Hindi pa napirmahan",
+  "ct_old_wording": "May mas bagong pananalita sa aklatan: {list}",
+  "ct_take_new": "Gamitin ang pinakabagong pananalita",
+  "ct_waits_partner": "Hinihintay ang partner sa pagkakakilanlan"
  }
 }

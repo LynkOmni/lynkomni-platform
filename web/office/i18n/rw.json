@@ -8587,6 +8587,14 @@
   "sn_why_unit": "Hitamo ikarito cyangwa palete ifunguye y'iri tumizwa.",
   "sn_ws_picked": "Byatoranyijwe",
   "wh_mv_landed": "Ikiguzi cyo gutumiza hanze cyongeweho",
-  "wh_mv_maintenance": "Byakoreshejwe mu kubungabunga"
+  "wh_mv_maintenance": "Byakoreshejwe mu kubungabunga",
+  "ct_f_order": "Uko basinya",
+  "ct_o_in_order": "Umwe nyuma y’undi",
+  "ct_o_together": "Bose icyarimwe",
+  "ct_as_signer_refuse": "Anga nk’usinya",
+  "ct_waits_sign": "Ntibirasinywa",
+  "ct_old_wording": "Hari amagambo mashya mu bubiko: {list}",
+  "ct_take_new": "Koresha amagambo mashya",
+  "ct_waits_partner": "Dutegereje umufatanyabikorwa ugenzura umwirondoro"
  }
 }

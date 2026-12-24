@@ -8587,6 +8587,14 @@
   "sn_why_unit": "اختر صندوقًا أو منصة مفتوحة لهذا الطلب.",
   "sn_ws_picked": "تم التجميع",
   "wh_mv_landed": "أُضيفت تكلفة استيراد",
-  "wh_mv_maintenance": "استُخدم في الصيانة"
+  "wh_mv_maintenance": "استُخدم في الصيانة",
+  "ct_f_order": "طريقة التوقيع",
+  "ct_o_in_order": "واحدًا بعد الآخر",
+  "ct_o_together": "الجميع في وقت واحد",
+  "ct_as_signer_refuse": "الرفض بصفة الموقّع",
+  "ct_waits_sign": "لم يوقّع بعد",
+  "ct_old_wording": "صياغة أحدث في المكتبة: {list}",
+  "ct_take_new": "استخدام أحدث صياغة",
+  "ct_waits_partner": "بانتظار شريك التحقق من الهوية"
  }
 }

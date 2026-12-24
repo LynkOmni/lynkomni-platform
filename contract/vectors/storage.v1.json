@@ -13,7 +13,8 @@
   "names_welcomed",
   "recent_searches",
   "saved_posts",
-  "sounds"
+  "sounds",
+  "easy_reading"
  ],
  "description": "Which register item a kept key belongs to (core/storage.py is the reference).",
  "item_for": [

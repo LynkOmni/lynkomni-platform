@@ -8587,6 +8587,14 @@
   "sn_why_unit": "이 주문의 열린 상자나 팔레트를 선택하세요.",
   "sn_ws_picked": "피킹 완료",
   "wh_mv_landed": "수입 비용 추가됨",
-  "wh_mv_maintenance": "유지보수에 사용"
+  "wh_mv_maintenance": "유지보수에 사용",
+  "ct_f_order": "서명 방식",
+  "ct_o_in_order": "한 명씩 차례로",
+  "ct_o_together": "모두 동시에",
+  "ct_as_signer_refuse": "서명자로 거절",
+  "ct_waits_sign": "아직 서명하지 않음",
+  "ct_old_wording": "라이브러리에 새 문구가 있습니다: {list}",
+  "ct_take_new": "최신 문구 사용",
+  "ct_waits_partner": "신원 확인 파트너를 기다리는 중입니다"
  }
 }

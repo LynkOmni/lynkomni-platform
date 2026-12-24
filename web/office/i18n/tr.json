@@ -8587,6 +8587,14 @@
   "sn_why_unit": "Bu siparişin açık bir kolisini veya paletini seçin.",
   "sn_ws_picked": "Toplandı",
   "wh_mv_landed": "İthalat maliyeti eklendi",
-  "wh_mv_maintenance": "Bakımda kullanıldı"
+  "wh_mv_maintenance": "Bakımda kullanıldı",
+  "ct_f_order": "Nasıl imzalarlar",
+  "ct_o_in_order": "Birbiri ardına",
+  "ct_o_together": "Hepsi aynı anda",
+  "ct_as_signer_refuse": "İmzalayan olarak reddet",
+  "ct_waits_sign": "Henüz imzalanmadı",
+  "ct_old_wording": "Kitaplıkta daha yeni metin var: {list}",
+  "ct_take_new": "En yeni metni kullan",
+  "ct_waits_partner": "Kimlik ortağı bekleniyor"
  }
 }

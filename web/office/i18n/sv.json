@@ -8587,6 +8587,14 @@
   "sn_why_unit": "Välj en öppen kartong eller pall för denna order.",
   "sn_ws_picked": "Plockad",
   "wh_mv_landed": "Importkostnad tillagd",
-  "wh_mv_maintenance": "Använt för underhåll"
+  "wh_mv_maintenance": "Använt för underhåll",
+  "ct_f_order": "Så skriver de under",
+  "ct_o_in_order": "En efter en",
+  "ct_o_together": "Alla samtidigt",
+  "ct_as_signer_refuse": "Avböj som undertecknaren",
+  "ct_waits_sign": "Inte undertecknat än",
+  "ct_old_wording": "Nyare formulering i biblioteket: {list}",
+  "ct_take_new": "Använd den nyaste formuleringen",
+  "ct_waits_partner": "Väntar på identitetspartnern"
  }
 }

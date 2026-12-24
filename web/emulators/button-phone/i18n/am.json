@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "93ac77e69fe1f55a89f3870f71cac56af944302a8ea58cf74af233e0d9a315ab",
+ "source_sha256": "6ad37e424bf99faf1faf80019ae139e0a1b526fc90bbb438de52d40830bea7f3",
  "texts": {
   "bp_agree": "{n}. እቀበላለሁ",
   "bp_alert": "የደህንነት ማንቂያ እየጠበቀ ነው። ለማንበብ መልእክቶችን ይክፈቱ።",
@@ -22,6 +22,7 @@
   "bp_enter_pin": "PINዎን ያስገቡ፦",
   "bp_handed": "አንድ ሰው ይደውልልዎታል ወይም ይጽፍልዎታል። የጉዳይ ቁጥርዎ {case} ነው።",
   "bp_help": "{n}. እገዛ",
+  "bp_help_articles": "{n}. የእገዛ ጽሑፎች",
   "bp_help_link": "{n}. አገናኝ ይላኩልኝ",
   "bp_help_person": "{n}. ከሰው ጋር ይነጋገሩ",
   "bp_help_pin_help": "{n}. PINዬን ረሳሁ",

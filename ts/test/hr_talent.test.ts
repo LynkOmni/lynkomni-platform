@@ -80,7 +80,7 @@ test("pay equity: the usual pay by group within one job, groups under 5 hidden, 
   an.forEach((p, i) => { assert.ok(pay.setPay({ person: p, from: "2027-01-01", yearly: yearly[i]!, currency: "EUR", reason: "Sample" }, "hr").ok); assert.ok(t.setGroup(p, i < 5 ? "X" : "Y", "hr").ok); });
   const rows = t.equity("hr")!;
   // Y's gap to X: (5,400,000 - 5,000,000) × 10,000 / 5,400,000 = 740.74 → 740 basis points
-  assert.deepEqual(rows, [{ job: "Analyst", groups: [{ group: "X", people: 5, median: 5_400_000, gapBp: 0 }, { group: "Y", people: 5, median: 5_000_000, gapBp: 740 }], hidden: 0 }]);
+  assert.deepEqual(rows, [{ job: "Analyst", currency: "EUR", groups: [{ group: "X", people: 5, median: 5_400_000, gapBp: 0 }, { group: "Y", people: 5, median: 5_000_000, gapBp: 740 }], hidden: 0 }]);
   t.setGroup(an[9]!, "Z", "hr");
   assert.deepEqual(t.equity("owner")![0]!.groups.map((g) => g.group), ["X"], "Y now has 4 and Z 1: both hidden");
   assert.equal(t.equity("owner")![0]!.hidden, 5);

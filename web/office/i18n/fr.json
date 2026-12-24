@@ -8587,6 +8587,14 @@
   "sn_why_unit": "Choisissez un carton ou une palette ouverts de cette commande.",
   "sn_ws_picked": "Prélevé",
   "wh_mv_landed": "Frais d'importation ajoutés",
-  "wh_mv_maintenance": "Utilisé pour la maintenance"
+  "wh_mv_maintenance": "Utilisé pour la maintenance",
+  "ct_f_order": "Ordre de signature",
+  "ct_o_in_order": "L’un après l’autre",
+  "ct_o_together": "Tous en même temps",
+  "ct_as_signer_refuse": "Refuser en tant que signataire",
+  "ct_waits_sign": "Pas encore signé",
+  "ct_old_wording": "Formulation plus récente dans la bibliothèque : {list}",
+  "ct_take_new": "Utiliser la formulation la plus récente",
+  "ct_waits_partner": "En attente du partenaire d’identité"
  }
 }

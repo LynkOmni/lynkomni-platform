@@ -8587,6 +8587,14 @@
   "sn_why_unit": "Pilih kotak atau palet terbuka bagi pesanan ini.",
   "sn_ws_picked": "Sudah diambil",
   "wh_mv_landed": "Kos import ditambah",
-  "wh_mv_maintenance": "Digunakan untuk penyelenggaraan"
+  "wh_mv_maintenance": "Digunakan untuk penyelenggaraan",
+  "ct_f_order": "Cara mereka menandatangani",
+  "ct_o_in_order": "Seorang demi seorang",
+  "ct_o_together": "Semua serentak",
+  "ct_as_signer_refuse": "Tolak sebagai penandatangan",
+  "ct_waits_sign": "Belum ditandatangani",
+  "ct_old_wording": "Ada teks lebih baharu dalam pustaka: {list}",
+  "ct_take_new": "Guna teks terbaharu",
+  "ct_waits_partner": "Menunggu rakan kongsi identiti"
  }
 }

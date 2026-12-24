@@ -8587,6 +8587,14 @@
   "sn_why_unit": "Válassza ki a rendelés egyik nyitott dobozát vagy raklapját.",
   "sn_ws_picked": "Kiszedve",
   "wh_mv_landed": "Importköltség hozzáadva",
-  "wh_mv_maintenance": "Karbantartáshoz felhasználva"
+  "wh_mv_maintenance": "Karbantartáshoz felhasználva",
+  "ct_f_order": "Az aláírás módja",
+  "ct_o_in_order": "Egymás után",
+  "ct_o_together": "Mindenki egyszerre",
+  "ct_as_signer_refuse": "Elutasítás aláíróként",
+  "ct_waits_sign": "Még nincs aláírva",
+  "ct_old_wording": "Újabb szöveg a záradéktárban: {list}",
+  "ct_take_new": "A legújabb szöveg használata",
+  "ct_waits_partner": "Várakozás a személyazonossági partnerre"
  }
 }

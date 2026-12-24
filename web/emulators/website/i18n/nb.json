@@ -567,6 +567,7 @@
   "ws_val6": "Perfeksjon er standarden.",
   "ws_val6_text": "Vi holder hver detalj på nivå med verdens beste selskaper. Vi retter det som er feil før noen må be om det, og vi leverer aldri noe vi ikke ville vært stolte av å vise.",
   "ws_year": "{price} i året",
-  "ws_yearly": "Årlig"
+  "ws_yearly": "Årlig",
+  "ws_ck_easy_reading": "Om hjelpen vises én setning om gangen"
  }
 }

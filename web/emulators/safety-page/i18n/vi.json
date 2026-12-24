@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "797e800fd120b2db10c76ac4eda4343178ed61e56fa6b9d8e98efd595fee6e34",
+ "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
  "texts": {
   "sfr_about": "Quyết định về bạn",
   "sfr_again": "Báo cáo việc khác",
@@ -96,6 +96,9 @@
   "sfr_x_facts": "Nhà sản xuất cho chúng tôi biết túi này là hàng giả.",
   "sfr_x_item": "Túi da",
   "sfr_x_restored": "Biên lai cho thấy túi là hàng thật.",
-  "title": "Trang An toàn"
+  "title": "Trang An toàn",
+  "sfr_call": "Gọi {number}",
+  "sfr_call_in": "Số khẩn cấp tại {country}:",
+  "sfr_stay": "Giữ an toàn"
  }
 }

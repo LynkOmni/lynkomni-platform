@@ -8587,6 +8587,14 @@
   "sn_why_unit": "የዚህን ትዕዛዝ ክፍት ካርቶን ወይም ፓሌት ይምረጡ።",
   "sn_ws_picked": "ተለቅሟል",
   "wh_mv_landed": "የማስመጫ ወጪ ተጨምሯል",
-  "wh_mv_maintenance": "ለጥገና የዋለ"
+  "wh_mv_maintenance": "ለጥገና የዋለ",
+  "ct_f_order": "እንዴት እንደሚፈርሙ",
+  "ct_o_in_order": "አንዱ ከሌላው በኋላ",
+  "ct_o_together": "ሁሉም በአንድ ጊዜ",
+  "ct_as_signer_refuse": "እንደ ፈራሚ እምቢ በል",
+  "ct_waits_sign": "ገና አልተፈረመም",
+  "ct_old_wording": "በቤተ መጻሕፍቱ ውስጥ አዲስ አጻጻፍ አለ፦ {list}",
+  "ct_take_new": "አዲሱን አጻጻፍ ተጠቀም",
+  "ct_waits_partner": "የማንነት አጋሩን በመጠበቅ ላይ"
  }
 }

@@ -567,6 +567,7 @@
   "ws_val6": "Mükemmellik standarttır.",
   "ws_val6_text": "Her ayrıntıyı dünyanın en iyi şirketlerinin düzeyinde tutarız. Yanlışı kimse istemeden düzeltiriz ve göstermekten gurur duymayacağımız hiçbir şeyi yayınlamayız.",
   "ws_year": "Yılda {price}",
-  "ws_yearly": "Yıllık"
+  "ws_yearly": "Yıllık",
+  "ws_ck_easy_reading": "Yardımın her seferinde bir cümle gösterip göstermeyeceği"
  }
 }

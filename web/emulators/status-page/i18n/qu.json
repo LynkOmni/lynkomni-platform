@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "1693a15f34b31d76bc308ec769faa7f0fb44eb3485b1a080f131cb1a1a775399",
+ "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
  "texts": {
   "stu_affects": "Kaykunata tupan",
   "stu_all_normal": "Llapan servicios allinta llamkachkan.",
@@ -15,6 +15,11 @@
   "stu_days": "{n} punchaw",
   "stu_ended": "Tukurqa: {time}",
   "stu_everywhere": "Llapan suyukuna",
+  "stu_fig_message": "Willakuykuna",
+  "stu_fig_page_open": "P'anqata kichay",
+  "stu_fig_sign_in": "Yaykuy",
+  "stu_figures": "Yupaykuna",
+  "stu_figures_note": "Qayna pachapi chiqap tupusqakunap chawpi yupaynin.",
   "stu_follow": "Kaymanta willaway",
   "stu_follow_note": "Imayna willasqa kanaykita akllay. Manam hayk'aqpas SMS nintachu nitaq waqyaywanchu.",
   "stu_following": "Kaymanta willasqa kanki.",
@@ -33,6 +38,7 @@
   "stu_no_share": "Manaraqmi qillqasqa kanchu.",
   "stu_none_now": "Kunanqa manam sasachakuy kanchu.",
   "stu_none_planned": "Manam wakichisqa llamkay kanchu.",
+  "stu_not_measured": "Manaraq tupusqachu.",
   "stu_now": "Kunan kachkaq",
   "stu_offline": "Mana internetniyuqmi kachkanki. Kayqa kay dispositivo chaskisqan qhipa kaqmi.",
   "stu_other_days": "Mana allin karqan punchawkuna",
@@ -88,6 +94,7 @@
   "stu_x_changes": "Musuqyachina punchawkunaqa kunan sapa punchaw qawarisqa.",
   "stu_x_done": "Certificadota musuqyachirqaniku, sapa suyutataq qawarirqaniku.",
   "stu_x_effect": "Musuq yaykuykuna mana atikurqachu. Yaykusqaña dispositivokunaqa llamkarqaraqmi.",
-  "title": "Servicios imayna kasqan panqa"
+  "title": "Servicios imayna kasqan panqa",
+  "stu_mine": "Qatisqaykikuna"
  }
 }

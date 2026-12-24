@@ -8587,6 +8587,14 @@
   "sn_why_unit": "Yan àpótí tàbí pálẹ́ẹ̀tì tó ṣí ti àṣẹ yìí.",
   "sn_ws_picked": "A ti kó o",
   "wh_mv_landed": "A fi owó ìkówọlé kún un",
-  "wh_mv_maintenance": "A lò ó fún ìtọ́jú"
+  "wh_mv_maintenance": "A lò ó fún ìtọ́jú",
+  "ct_f_order": "Bí wọ́n ṣe ń fọwọ́ sí i",
+  "ct_o_in_order": "Ẹnì kan tẹ̀lé ẹnì kejì",
+  "ct_o_together": "Gbogbo wọn lẹ́ẹ̀kan náà",
+  "ct_as_signer_refuse": "Kọ̀ ọ́ bí ẹni tó ń fọwọ́ sí i",
+  "ct_waits_sign": "A kò tíì fọwọ́ sí i",
+  "ct_old_wording": "Ọ̀rọ̀ tuntun wà nínú ilé ìkówèésí: {list}",
+  "ct_take_new": "Lo ọ̀rọ̀ tó tuntun jù",
+  "ct_waits_partner": "À ń dúró de alábàáṣiṣẹ́pọ̀ ìdánimọ̀"
  }
 }

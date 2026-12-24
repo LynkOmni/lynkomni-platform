@@ -1,0 +1,239 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "en",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni helps you run your business, your money and your life, all from one app, online or offline."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I keep selling without internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Sales are saved safely on the device and sent the moment the connection returns."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What do queued, sent, accepted, confirmed and failed mean?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "They are the five states of anything you send."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does LynkOmni hold my money?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Licensed partners hold and move money, never LynkOmni."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does LynkOmni keep on my device?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only what keeps you signed in, your own choices, and work you have not sent yet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does LynkOmni ask for my legal name?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The law and licensed partners need to know who holds an account. Everyone else sees only your display name and username."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I continue with Google, Microsoft or Apple?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. You still confirm your phone number with its own code and choose your own username."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I cannot sign in. What can I do?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Choose Can't sign in? on the sign-in screen. It shows the ways back that you set up, strongest first."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is LynkOmni Lite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The same app, delivered lighter for phones with little space or a weak connection."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What do the Lynk names mean?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Every Lynk name is shown with a plain word that says what it does."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I report a problem or something unsafe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use Report on the listing, shop, message or profile. Your report gets its own reference and you can follow its status."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I know if a service has a problem?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open status.lynkomni.com. It shows every service for your country and what still works."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I reach a person?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open a question here and choose Still stuck. What you asked and what you read go with you."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I meet a buyer or seller safely?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Meet in a busy public place in daylight, and check the item before you pay."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I spot a fake job?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A real employer never asks you to pay to get a job."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I rent a home safely?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "See the home and check who owns it before you pay anything."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I keep betting under control?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Decide how much money and time you can afford to lose before you start, and stop when you reach it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where is my money?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open Track. It shows the step your payment or exchange has reached."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I bring my records from another system?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Send a file, and a report shows what to fix before anything is saved."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can anyone see how I voted?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Your choice is locked on your own device before it is sent."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can a person look again at a decision about me?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Someone who took no part in the decision answers you."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why do I see adverts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Adverts help pay for the free plan. Paid plans have none."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who can see where I am?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only the people you share with, for the time you choose."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I free space on my phone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open Storage in the app and remove the services you do not use."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is this email really from LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni never asks for your password, PIN or codes in a message."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does LynkAssist work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It answers from LynkOmni's own help and your own records, and says how sure it is."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "A check about me did not pass. What can I do?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You see what did not pass, why, and how to fix it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When is a winning bet paid?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "When the betting company confirms the ticket. The shop then pays you once."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Someone is using my name or my ID. What do I do?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Report it on the safety page. If someone got into your account, lock it."
+   }
+  }
+ ]
+}

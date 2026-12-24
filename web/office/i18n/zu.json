@@ -8587,6 +8587,14 @@
   "sn_why_unit": "Khetha ibhokisi noma iphalethi elivuliwe laleli oda.",
   "sn_ws_picked": "Kuqoqiwe",
   "wh_mv_landed": "Izindleko zokungenisa zengeziwe",
-  "wh_mv_maintenance": "Kusetshenziselwe ukunakekela"
+  "wh_mv_maintenance": "Kusetshenziselwe ukunakekela",
+  "ct_f_order": "Indlela abasayina ngayo",
+  "ct_o_in_order": "Oyedwa emva komunye",
+  "ct_o_together": "Bonke ngesikhathi esisodwa",
+  "ct_as_signer_refuse": "Yenqaba njengosayinayo",
+  "ct_waits_sign": "Akukasayinwa",
+  "ct_old_wording": "Kunamagama amasha kumtapo: {list}",
+  "ct_take_new": "Sebenzisa amagama amasha",
+  "ct_waits_partner": "Kulindwe umlingani wobuwena"
  }
 }

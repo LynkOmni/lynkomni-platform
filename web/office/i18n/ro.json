@@ -8587,6 +8587,14 @@
   "sn_why_unit": "Alege o cutie sau un palet deschis al acestei comenzi.",
   "sn_ws_picked": "Cules",
   "wh_mv_landed": "Cost de import adăugat",
-  "wh_mv_maintenance": "Folosit pentru mentenanță"
+  "wh_mv_maintenance": "Folosit pentru mentenanță",
+  "ct_f_order": "Cum semnează",
+  "ct_o_in_order": "Unul după altul",
+  "ct_o_together": "Toți odată",
+  "ct_as_signer_refuse": "Refuzați ca semnatar",
+  "ct_waits_sign": "Încă nesemnat",
+  "ct_old_wording": "Formulare mai nouă în bibliotecă: {list}",
+  "ct_take_new": "Folosiți cea mai nouă formulare",
+  "ct_waits_partner": "Se așteaptă partenerul de identitate"
  }
 }

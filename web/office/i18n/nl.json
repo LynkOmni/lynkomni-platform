@@ -8587,6 +8587,14 @@
   "sn_why_unit": "Kies een open doos of pallet van deze order.",
   "sn_ws_picked": "Verzameld",
   "wh_mv_landed": "Importkosten toegevoegd",
-  "wh_mv_maintenance": "Gebruikt voor onderhoud"
+  "wh_mv_maintenance": "Gebruikt voor onderhoud",
+  "ct_f_order": "Hoe ze tekenen",
+  "ct_o_in_order": "Na elkaar",
+  "ct_o_together": "Allemaal tegelijk",
+  "ct_as_signer_refuse": "Weigeren als ondertekenaar",
+  "ct_waits_sign": "Nog niet getekend",
+  "ct_old_wording": "Nieuwere tekst in de bibliotheek: {list}",
+  "ct_take_new": "Nieuwste tekst gebruiken",
+  "ct_waits_partner": "Wachten op de identiteitspartner"
  }
 }

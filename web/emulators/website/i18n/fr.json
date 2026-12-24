@@ -567,6 +567,7 @@
   "ws_val6": "La perfection est la norme.",
   "ws_val6_text": "Nous tenons chaque détail au niveau des meilleures entreprises du monde. Nous corrigeons ce qui ne va pas avant que quiconque ait à le demander, et nous ne livrons jamais ce que nous ne serions pas fiers de montrer.",
   "ws_year": "{price} par an",
-  "ws_yearly": "Annuel"
+  "ws_yearly": "Annuel",
+  "ws_ck_easy_reading": "Si l'aide s'affiche une phrase à la fois"
  }
 }
