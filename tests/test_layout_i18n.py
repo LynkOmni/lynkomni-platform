@@ -458,6 +458,7 @@ DEVICES = {
     "motion-tracker-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "sentry-control-room": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-dispatch-desk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "motion-hangar": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-flight-ops": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-cockpit": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-shore-office": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),

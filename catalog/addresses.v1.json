@@ -528,7 +528,8 @@
   "/motion/sea/shore",
   "/motion/air/cockpit",
   "/motion/air/operations",
-  "/motion/air/drone"
+  "/motion/air/drone",
+  "/motion/air/hangar"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -872,7 +873,8 @@
    "/motion/sea/shore",
    "/motion/air/cockpit",
    "/motion/air/operations",
-   "/motion/air/drone"
+   "/motion/air/drone",
+   "/motion/air/hangar"
   ],
   "public": {
    "lists": [
