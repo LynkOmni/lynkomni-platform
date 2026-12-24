@@ -3,12 +3,12 @@
  *  rule first; a payment or a refund counts only on the provider's answer, written by the cloud alone, and paid but not opened is
  *  owed back in full; seats, gifts and sponsored places open for one person each, once. Money is whole minor units; LynkOmni's
  *  share is the seller's Storefront plan's and goes back with a refund. The academy that opens the course is a door handed in. */
-import { ACADEMY, ACADEMY_SHARE_BPS } from "./academy.generated.js";
+import { ACADEMY_RULES, ACADEMY_SHARE_BPS } from "./academy.generated.js";
 import { acPrint, acTidy } from "./academy.js";
 import type { AcRes } from "./academylive.js";
 import { dayNumber, fromDayNumber } from "./books.js";
 
-const ASH = ACADEMY.market;
+const ASH = ACADEMY_RULES.market;
 export type AsState = (typeof ASH.states)[number];
 export type AsReason = (typeof ASH.refuse_reasons)[number];
 export interface AsOffer { id: string; seller: string; course: string; title: string; about: string; currency: string; price: number; previews: number; words: boolean; rights: boolean; adult: boolean; state: AsState; refused: AsReason[]; checked: string | null; refundDays: number }

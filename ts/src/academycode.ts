@@ -2,9 +2,9 @@
  *  of Python, inside the page. It knows only its own values: no files, no network, no page, no clock and no way out, and it stops
  *  by itself after most_steps. Never eval, never a script from anywhere. What it does not know it says plainly, with the line.
  *  tests: contract/vectors/academy-code.v1.json holds what real Python prints for the same programs. */
-import { ACADEMY } from "./academy.generated.js";
+import { ACADEMY_RULES } from "./academy.generated.js";
 
-const ACC = ACADEMY.code;
+const ACR = ACADEMY_RULES.code;
 export type AcRunWhy = "words" | "indent" | "name" | "kind" | "zero" | "index" | "key" | "value" | "unknown" | "too_long" | "too_much" | "too_deep";
 export interface AcRun { ok: boolean; out: string; why?: AcRunWhy; line?: number; what?: string; steps: number }
 class AcStop extends Error { constructor(public why: AcRunWhy, public line: number, public what = "") { super(why); } }
@@ -123,7 +123,7 @@ class AcParser {
   target(x: AcEx): void { if (x.t === "tuple") (x.v as AcEx[]).forEach((y) => this.target(y)); else if (x.t !== "name" && x.t !== "at") throw new AcStop("words", x.line, "="); }
   list(): AcEx { const line = this.c.line, a = this.ex(); if (!this.is(",")) return a; const v = [a]; while (this.eat(",")) { if (this.c.k === "nl" || ["=", ":", ")", "]"].some((o) => this.is(o))) break; v.push(this.ex()); } return { t: "tuple", line, v }; }
   ex(): AcEx {
-    if (++this.deep > ACC.most_depth) throw new AcStop("too_deep", this.c.line);
+    if (++this.deep > ACR.most_depth) throw new AcStop("too_deep", this.c.line);
     const line = this.c.line; let a = this.or();
     if (this.eat("if")) { const test = this.or(); this.need("else"); a = { t: "pick", line, a, test, b: this.ex() }; }
     this.deep -= 1; return a;
@@ -212,8 +212,8 @@ function acFloatText(n: number): string {
 class AcMachine {
   out = ""; steps = 0; depth = 0; seen = 0; glob = new Map<string, AcVal>();
   constructor(private typed: string[]) {}
-  tick(line: number): void { if (++this.steps > ACC.most_steps) throw new AcStop("too_long", line); }
-  room(n: number, line: number): void { if (n > ACC.most_items) throw new AcStop("too_much", line); }
+  tick(line: number): void { if (++this.steps > ACR.most_steps) throw new AcStop("too_long", line); }
+  room(n: number, line: number): void { if (n > ACR.most_items) throw new AcStop("too_much", line); }
   text(v: AcVal, line: number, inside = false, deep = 0): string {
     if (deep > 20) throw new AcStop("too_deep", line);
     this.tick(line);
@@ -255,7 +255,7 @@ class AcMachine {
       const x = acI(a), y = acI(b), bits = (n: bigint): number => n.toString(16).length * 4;
       if (op === "+") return x + y; if (op === "-") return x - y;
       if (op === "*") { this.room((bits(x) + bits(y)) / 8, line); return x * y; }
-      if (op === "**") { if (y > 100000n || bits(x) * Number(y) > ACC.most_items * 8) { if (x !== 0n && x !== 1n && x !== -1n) throw new AcStop("too_much", line); } return x === 1n || y === 0n ? 1n : x === 0n ? 0n : x === -1n ? (y % 2n ? -1n : 1n) : x ** y; }
+      if (op === "**") { if (y > 100000n || bits(x) * Number(y) > ACR.most_items * 8) { if (x !== 0n && x !== 1n && x !== -1n) throw new AcStop("too_much", line); } return x === 1n || y === 0n ? 1n : x === 0n ? 0n : x === -1n ? (y % 2n ? -1n : 1n) : x ** y; }
       if (y === 0n) throw new AcStop("zero", line);
       const q = x / y, r = x % y, down = r !== 0n && r < 0n !== y < 0n;
       return op === "%" ? (down ? r + y : r) : down ? q - 1n : q;
@@ -351,7 +351,7 @@ class AcMachine {
     if (f.t === "dot") return this.method(this.ev(f.a as AcEx, env), f.name as string, args, named, L);
     const fn = this.ev(f, env);
     if (fn instanceof AcFn) {
-      if (this.depth >= ACC.most_depth) throw new AcStop("too_deep", L);
+      if (this.depth >= ACR.most_depth) throw new AcStop("too_deep", L);
       const mine = new Map<string, AcVal>(); if (args.length > fn.args.length) throw new AcStop("value", L, fn.name);
       fn.args.forEach((n, i) => { const d = i - (fn.args.length - fn.less.length); if (i < args.length) mine.set(n, args[i]!); else if (named.has(n)) mine.set(n, named.get(n)!); else if (d >= 0) mine.set(n, fn.less[d]!); else throw new AcStop("value", L, fn.name); });
       for (const n of named.keys()) if (!fn.args.includes(n)) throw new AcStop("value", L, n);
@@ -364,7 +364,7 @@ class AcMachine {
   builtin(n: string, a: AcVal[], named: ReadonlyMap<string, AcVal>, L: number): AcVal {
     const one = a[0] as AcVal, need = (lo: number, hi = lo): void => { if (a.length < lo || a.length > hi) throw new AcStop("value", L, n); };
     switch (n) {
-      case "print": { const sep = named.get("sep") ?? " ", end = named.get("end") ?? "\n"; this.out += a.map((x) => this.text(x, L)).join(this.text(sep, L)) + this.text(end, L); if (this.out.length > ACC.most_letters) throw new AcStop("too_much", L); return null; }
+      case "print": { const sep = named.get("sep") ?? " ", end = named.get("end") ?? "\n"; this.out += a.map((x) => this.text(x, L)).join(this.text(sep, L)) + this.text(end, L); if (this.out.length > ACR.most_letters) throw new AcStop("too_much", L); return null; }
       case "input": { need(0, 1); if (a.length) this.out += this.text(one, L); if (this.seen >= this.typed.length) throw new AcStop("value", L, "input"); return this.typed[this.seen++]!; }
       case "len": need(1); if (acNum(one) || one === null) throw new AcStop("kind", L); return BigInt(this.each(one, L).length);
       case "range": { need(1, 3); if (a.some((x) => typeof x !== "bigint")) throw new AcStop("kind", L); const [f, t] = a.length === 1 ? [0n, a[0] as bigint] : [a[0] as bigint, a[1] as bigint], s = (a[2] as bigint | undefined) ?? 1n; if (s === 0n) throw new AcStop("value", L); const count = s > 0n ? (t - f + s - 1n) / s : (f - t - s - 1n) / -s; this.room(count > 1n << 40n ? 1 << 30 : Number(count), L); const out: AcVal[] = []; for (let i = f; s > 0n ? i < t : i > t; i += s) out.push(i); return out; }
@@ -413,7 +413,7 @@ class AcMachine {
 export function acRun(src: string, typed: readonly string[] = []): AcRun {
   const m = new AcMachine([...typed]);
   try {
-    if (src.length > ACC.most_letters) throw new AcStop("too_much", 1);
+    if (src.length > ACR.most_letters) throw new AcStop("too_much", 1);
     const p = new AcParser(acTokens(src)).program();
     const r = m.run(p, m.glob); if (r) throw new AcStop("words", 1, r.k);
     return { ok: true, out: m.out, steps: m.steps };

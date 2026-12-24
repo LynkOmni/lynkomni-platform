@@ -971,11 +971,21 @@
   },
   {
    "id": "academy",
-   "blueprint": "44 I N13",
+   "blueprint": "78 (section 7, ACA-01 to ACA-20); 44 I N13",
    "items": [
+    "ac_courses",
+    "ac_build",
+    "ac_give",
+    "ac_mark",
+    "ac_live",
+    "ac_people",
+    "ac_figures",
+    "ac_sell",
+    "ac_learn",
     "lessons"
    ],
-   "path": "/academy"
+   "path": "/academy",
+   "service_section": 7
   },
   {
    "id": "automations",

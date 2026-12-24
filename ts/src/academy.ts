@@ -3,11 +3,11 @@
  *  remember, the study helper that answers only in the course's own words, practice talks written by the teacher, and a lesson by
  *  text on a basic phone. Pure functions: nothing here is kept, and nothing here decides about a person. Marks are whole
  *  ten-thousandths rounded down once; a pass is always worked on the exact points. */
-import { ACADEMY } from "./academy.generated.js";
+import { ACADEMY_RULES } from "./academy.generated.js";
 import { addMonths, dayNumber, fromDayNumber } from "./books.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
-const AC = ACADEMY;
+const AC = ACADEMY_RULES;
 export type AcQKind = (typeof AC.questions.kinds)[number];
 export type AcLevel = (typeof AC.questions.levels)[number];
 /** A question. right: the option numbers (one, many, yes_no: 0 is yes), the accepted words (short), the number and how far off is still right (number),

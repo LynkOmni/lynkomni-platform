@@ -5,13 +5,13 @@
  *  certificates; skills with consent; live classes; and figures that hide small groups. It works alone: LynkHR's skills record and
  *  the video partner are doors handed in, never brought in as running code. Days are ISO dates, moments are whole milliseconds.
  *  Every refusal is a word the screen explains; nothing here decides about a person by itself. */
-import { ACADEMY, ACADEMY_PLANS } from "./academy.generated.js";
+import { ACADEMY_RULES, ACADEMY_PLANS } from "./academy.generated.js";
 import { acMark, acMinutes, acOpens, acPaper, acPickProblem, acPrint, acTidy, acUntil } from "./academy.js";
 import type { AcAnswer, AcMark, AcPick, AcQuestion, AcRelease, AcTurn } from "./academy.js";
 import type { AcCodeTest } from "./academycode.js";
 import { dayNumber, fromDayNumber } from "./books.js";
 
-const AL = ACADEMY;
+const AL = ACADEMY_RULES;
 export type AcRole = keyof typeof AL.roles;
 export type AcPlan = keyof typeof ACADEMY_PLANS;
 export type AcLessonKind = (typeof AL.course.lesson_kinds)[number];
@@ -44,8 +44,8 @@ export interface AcHrDoor { join(person: string, skill: string, course: string, 
 export interface AcVideoDoor { open(seats: number): string | null }
 export interface AcFigure { name: string; n: number | null; done: number | null; late: number | null; bp: number | null; hidden: boolean }
 
-const no = (why: string): AcRes => ({ ok: false, why });
-const yes = (id?: string): AcRes => (id === undefined ? { ok: true } : { ok: true, id });
+const acNo = (why: string): AcRes => ({ ok: false, why });
+const acYes = (id?: string): AcRes => (id === undefined ? { ok: true } : { ok: true, id });
 const acClone = <T>(x: T): T => JSON.parse(JSON.stringify(x)) as T;
 const acPlus = (d: string, n: number): string => fromDayNumber(dayNumber(d) + n);
 /** Groups too small to show, and one more when the total would give the only hidden one away. */
@@ -61,6 +61,8 @@ export class LiveAcademy {
   told: AcTell[] = []; notes = new Map<string, AcNote[]>(); marks = new Map<string, string[]>(); cards = new Map<string, Record<string, { box: number; due: string }>>(); lives: AcLive[] = []; places: { id: string; name: string }[] = [];
   asks: { id: string; person: string; course: string; lesson: string; text: string; answer: string | null; day: string }[] = []; skills: { person: string; skill: string; course: string; day: string; until: string | null }[] = [];
   log: { day: string; by: string; what: string; about: string; ok: boolean }[] = [];
+  /** The next number for a record made on the page itself. */
+  seq = 0;
   private tries = new Map<string, { e: AcEnrol; t: AcTry }>(); private byPerson = new Map<string, AcCert[]>(); private joined = new Set<string>(); private active = new Map<string, Set<string>>(); private n = 0;
   constructor(public org: string, public plan: AcPlan = "free", public hr: AcHrDoor | null = null, public video: AcVideoDoor | null = null) {}
   private id(p: string): string { this.n += 1; return `${p}-${this.n}`; }
@@ -71,12 +73,12 @@ export class LiveAcademy {
   get limits(): (typeof ACADEMY_PLANS)[AcPlan] { return ACADEMY_PLANS[this.plan]; }
 
   // ---- people, places and outside groups ------------------------------------------------------------------------------------------
-  addUnit(id: string, parent: string | null = null): AcRes { if (this.units.has(id)) return no("same"); if (parent !== null && !this.units.has(parent)) return no("unit"); this.units.set(id, parent); return yes(id); }
-  addGroup(id: string, kind: (typeof AL.groups.kinds)[number], courses: readonly string[] = []): AcRes { if (this.groups.has(id)) return no("same"); this.groups.set(id, { id, kind, courses: [...courses] }); return yes(id); }
+  addUnit(id: string, parent: string | null = null): AcRes { if (this.units.has(id)) return acNo("same"); if (parent !== null && !this.units.has(parent)) return acNo("unit"); this.units.set(id, parent); return acYes(id); }
+  addGroup(id: string, kind: (typeof AL.groups.kinds)[number], courses: readonly string[] = []): AcRes { if (this.groups.has(id)) return acNo("same"); this.groups.set(id, { id, kind, courses: [...courses] }); return acYes(id); }
   addPerson(p: Partial<AcPerson> & { id: string; name: string }): AcRes {
-    if (this.people.has(p.id)) return no("same"); if (p.unit && !this.units.has(p.unit)) return no("unit"); if (p.group && !this.groups.has(p.group)) return no("group");
-    if (p.group && p.role && AL.roles[p.role].sees === "all") return no("role");   // an outside contact never sees the whole organisation
-    this.people.set(p.id, { role: "learner", job: "", unit: "", boss: null, group: null, adult: true, extra: 0, from: "2000-01-01", left: null, ...p }); return yes(p.id);
+    if (this.people.has(p.id)) return acNo("same"); if (p.unit && !this.units.has(p.unit)) return acNo("unit"); if (p.group && !this.groups.has(p.group)) return acNo("group");
+    if (p.group && p.role && AL.roles[p.role].sees === "all") return acNo("role");   // an outside contact never sees the whole organisation
+    this.people.set(p.id, { role: "learner", job: "", unit: "", boss: null, group: null, adult: true, extra: 0, from: "2000-01-01", left: null, ...p }); return acYes(p.id);
   }
   inUnit(unit: string, top: string): boolean { let u: string | null | undefined = unit; for (let i = 0; u && i < 50; i++) { if (u === top) return true; u = this.units.get(u); } return false; }
   /** Whose training this person may see: everyone, the people they teach, the people below them, or only their own; an outside contact only their own group. */
@@ -93,25 +95,25 @@ export class LiveAcademy {
 
   // ---- building a course ----------------------------------------------------------------------------------------------------------
   build(by: string, o: { title: string; langs: readonly string[]; day: string; months?: number | null; skill?: string | null; open?: boolean; groups?: readonly string[]; children?: boolean }): AcRes {
-    if (!this.may(by, "builds")) return no("role");
-    const most = this.limits.own_courses; if (most !== null && this.courses.filter((c) => c.state !== "archived").length >= most) return no("plan");
-    if (!o.langs.length) return no("language");
+    if (!this.may(by, "builds")) return acNo("role");
+    const most = this.limits.own_courses; if (most !== null && this.courses.filter((c) => c.state !== "archived").length >= most) return acNo("plan");
+    if (!o.langs.length) return acNo("language");
     const id = this.id("course");
     this.courses.push({ id, title: o.title, by, teachers: [], langs: [...o.langs], state: "draft", lessons: [], bank: [], versions: [], note: "", months: o.months ?? null, skill: o.skill ?? null, groups: [...(o.groups ?? [])], open: o.open ?? false, sent: null, children: o.children ?? false });
-    this.wrote(o.day, by, "built", id); return yes(id);
+    this.wrote(o.day, by, "built", id); return acYes(id);
   }
   /** The draft may be changed only while it is a draft; a published course gets a new draft with revise. */
   private draft(by: string, id: string): AcCourse | string { const c = this.course(id); if (!c) return "course"; if (!this.may(by, "builds")) return "role"; return c.state === "draft" ? c : "state"; }
   addLesson(by: string, id: string, l: Partial<AcLesson> & { title: string; kind: AcLessonKind }): AcRes {
-    const c = this.draft(by, id); if (typeof c === "string") return no(c); if (c.lessons.length >= AL.course.most_lessons) return no("lessons");
-    const lid = l.id ?? `${id}.l${c.lessons.length + 1}`; if (c.lessons.some((x) => x.id === lid)) return no("same");
-    c.lessons.push({ id: lid, minutes: 5, release: { kind: "all" }, text: {}, ...acClone(l), title: l.title, kind: l.kind } as AcLesson); (c.lessons[c.lessons.length - 1]!).id = lid; return yes(lid);
+    const c = this.draft(by, id); if (typeof c === "string") return acNo(c); if (c.lessons.length >= AL.course.most_lessons) return acNo("lessons");
+    const lid = l.id ?? `${id}.l${c.lessons.length + 1}`; if (c.lessons.some((x) => x.id === lid)) return acNo("same");
+    c.lessons.push({ id: lid, minutes: 5, release: { kind: "all" }, text: {}, ...acClone(l), title: l.title, kind: l.kind } as AcLesson); (c.lessons[c.lessons.length - 1]!).id = lid; return acYes(lid);
   }
-  editLesson(by: string, id: string, lesson: string, x: Partial<AcLesson>): AcRes { const c = this.draft(by, id); if (typeof c === "string") return no(c); const l = c.lessons.find((y) => y.id === lesson); if (!l) return no("lesson"); Object.assign(l, acClone(x), { id: lesson }); return yes(lesson); }
-  moveLesson(by: string, id: string, lesson: string, to: number): AcRes { const c = this.draft(by, id); if (typeof c === "string") return no(c); const i = c.lessons.findIndex((y) => y.id === lesson); if (i < 0) return no("lesson"); const [l] = c.lessons.splice(i, 1); c.lessons.splice(Math.max(0, Math.min(to, c.lessons.length)), 0, l!); return yes(lesson); }
-  dropLesson(by: string, id: string, lesson: string): AcRes { const c = this.draft(by, id); if (typeof c === "string") return no(c); const n = c.lessons.length; c.lessons = c.lessons.filter((x) => x.id !== lesson); return c.lessons.length < n ? yes(lesson) : no("lesson"); }
-  addQuestion(by: string, id: string, x: Omit<AcQuestion, "id"> & { id?: string }): AcRes { const c = this.draft(by, id); if (typeof c === "string") return no(c); const q = { ...acClone(x), id: x.id ?? `${id}.q${c.bank.length + 1}` }; if (c.bank.some((y) => y.id === q.id)) return no("same"); if (!acQuestionOk(q)) return no("question"); c.bank.push(q); return yes(q.id); }
-  setTeachers(by: string, id: string, who: readonly string[]): AcRes { const c = this.course(id); if (!c) return no("course"); if (!this.may(by, "approves")) return no("role"); if (who.some((w) => !this.may(w, "marks"))) return no("teacher"); c.teachers = [...who]; return yes(id); }
+  editLesson(by: string, id: string, lesson: string, x: Partial<AcLesson>): AcRes { const c = this.draft(by, id); if (typeof c === "string") return acNo(c); const l = c.lessons.find((y) => y.id === lesson); if (!l) return acNo("lesson"); Object.assign(l, acClone(x), { id: lesson }); return acYes(lesson); }
+  moveLesson(by: string, id: string, lesson: string, to: number): AcRes { const c = this.draft(by, id); if (typeof c === "string") return acNo(c); const i = c.lessons.findIndex((y) => y.id === lesson); if (i < 0) return acNo("lesson"); const [l] = c.lessons.splice(i, 1); c.lessons.splice(Math.max(0, Math.min(to, c.lessons.length)), 0, l!); return acYes(lesson); }
+  dropLesson(by: string, id: string, lesson: string): AcRes { const c = this.draft(by, id); if (typeof c === "string") return acNo(c); const n = c.lessons.length; c.lessons = c.lessons.filter((x) => x.id !== lesson); return c.lessons.length < n ? acYes(lesson) : acNo("lesson"); }
+  addQuestion(by: string, id: string, x: Omit<AcQuestion, "id"> & { id?: string }): AcRes { const c = this.draft(by, id); if (typeof c === "string") return acNo(c); const q = { ...acClone(x), id: x.id ?? `${id}.q${c.bank.length + 1}` }; if (c.bank.some((y) => y.id === q.id)) return acNo("same"); if (!acQuestionOk(q)) return acNo("question"); c.bank.push(q); return acYes(q.id); }
+  setTeachers(by: string, id: string, who: readonly string[]): AcRes { const c = this.course(id); if (!c) return acNo("course"); if (!this.may(by, "approves")) return acNo("role"); if (who.some((w) => !this.may(w, "marks"))) return acNo("teacher"); c.teachers = [...who]; return acYes(id); }
   /** Everything still missing before a course may be looked at, all at once. */
   problems(id: string): AcProblem[] {
     const c = this.course(id), out: AcProblem[] = []; if (!c) return [{ why: "lessons" }];
@@ -130,17 +132,17 @@ export class LiveAcademy {
     }
     return out;
   }
-  send(by: string, id: string, day: string): AcRes { const c = this.draft(by, id); if (typeof c === "string") return no(c); if (this.problems(id).length) return no("problems"); c.state = "review"; c.sent = by; this.wrote(day, by, "sent", id); return yes(id); }
+  send(by: string, id: string, day: string): AcRes { const c = this.draft(by, id); if (typeof c === "string") return acNo(c); if (this.problems(id).length) return acNo("problems"); c.state = "review"; c.sent = by; this.wrote(day, by, "sent", id); return acYes(id); }
   /** Someone else publishes it or sends it back. retake: from this day, people who learned an earlier version must learn it again. */
   decide(by: string, id: string, publish: boolean, day: string, o: { note?: string; retake?: string | null } = {}): AcRes {
-    const c = this.course(id); if (!c) return no("course"); if (!this.may(by, "approves")) return no("role"); if (c.state !== "review") return no("state");
-    if (by === c.by || by === c.sent) return no("own");
-    if (!publish) { if (!o.note?.trim()) return no("reason"); c.state = "draft"; c.note = o.note; this.wrote(day, by, "sent_back", id); return yes(id); }
+    const c = this.course(id); if (!c) return acNo("course"); if (!this.may(by, "approves")) return acNo("role"); if (c.state !== "review") return acNo("state");
+    if (by === c.by || by === c.sent) return acNo("own");
+    if (!publish) { if (!o.note?.trim()) return acNo("reason"); c.state = "draft"; c.note = o.note; this.wrote(day, by, "sent_back", id); return acYes(id); }
     const lessons = acClone(c.lessons); c.versions.push({ n: c.versions.length + 1, day, by, print: acPrint(c.title, lessons, c.bank), lessons, retake: o.retake ?? null });
-    c.state = "published"; c.note = ""; this.wrote(day, by, "published", id); return yes(id);
+    c.state = "published"; c.note = ""; this.wrote(day, by, "published", id); return acYes(id);
   }
-  revise(by: string, id: string, day: string): AcRes { const c = this.course(id); if (!c) return no("course"); if (!this.may(by, "builds")) return no("role"); if (c.state !== "published") return no("state"); c.state = "draft"; c.by = by; this.wrote(day, by, "revised", id); return yes(id); }
-  archive(by: string, id: string, day: string): AcRes { const c = this.course(id); if (!c) return no("course"); if (!this.may(by, "approves")) return no("role"); c.state = "archived"; this.wrote(day, by, "archived", id); return yes(id); }
+  revise(by: string, id: string, day: string): AcRes { const c = this.course(id); if (!c) return acNo("course"); if (!this.may(by, "builds")) return acNo("role"); if (c.state !== "published") return acNo("state"); c.state = "draft"; c.by = by; this.wrote(day, by, "revised", id); return acYes(id); }
+  archive(by: string, id: string, day: string): AcRes { const c = this.course(id); if (!c) return acNo("course"); if (!this.may(by, "approves")) return acNo("role"); c.state = "archived"; this.wrote(day, by, "archived", id); return acYes(id); }
 
   // ---- who may learn, and the plan ------------------------------------------------------------------------------------------------
   /** Whether a person may open a course: their own group's courses only, for somebody outside; an open course, or one given to them. */
@@ -159,11 +161,11 @@ export class LiveAcademy {
   }
   /** Starts a course on its newest version. On a plan with no extra learners a new learner waits for the next month; nobody already learning ever waits. */
   start(person: string, id: string, day: string): AcRes {
-    if (!this.mayLearn(person, id, day)) return no("not_yours");
-    const c = this.course(id)!, mine = this.enrols.get(person) ?? [], now = mine.find((e) => e.course === id && !e.done); if (now) { this.touch(person, day); return yes(now.id); }
-    if (!mine.some((e) => !e.done) && this.limits.extra_100_learners_cents === null && !this.active.get(day.slice(0, 7))?.has(person) && this.learnersIn(day.slice(0, 7)) >= this.limits.learners_included) return no("plan");
+    if (!this.mayLearn(person, id, day)) return acNo("not_yours");
+    const c = this.course(id)!, mine = this.enrols.get(person) ?? [], now = mine.find((e) => e.course === id && !e.done); if (now) { this.touch(person, day); return acYes(now.id); }
+    if (!mine.some((e) => !e.done) && this.limits.extra_100_learners_cents === null && !this.active.get(day.slice(0, 7))?.has(person) && this.learnersIn(day.slice(0, 7)) >= this.limits.learners_included) return acNo("plan");
     const e: AcEnrol = { id: this.id("learn"), person, course: id, version: c.versions.length, started: day, lessons: {}, tries: [], work: {}, done: null, seen: day };
-    this.enrols.set(person, [...mine, e]); this.touch(person, day); return yes(e.id);
+    this.enrols.set(person, [...mine, e]); this.touch(person, day); return acYes(e.id);
   }
   private touch(person: string, day: string): void { const m = day.slice(0, 7), s = this.active.get(m) ?? new Set<string>(); s.add(person); this.active.set(m, s); }
   enrol(person: string, id: string): AcEnrol | undefined { const m = (this.enrols.get(person) ?? []).filter((e) => e.course === id); return m.find((e) => !e.done) ?? m[m.length - 1]; }
@@ -175,10 +177,10 @@ export class LiveAcademy {
 
   /** A lesson read, watched or tried to its end. Quizzes, exams, assignments and live classes finish only through their own steps. */
   finish(person: string, id: string, lesson: string, day: string): AcRes {
-    const e = this.enrol(person, id); if (!e) return no("not_yours"); if (e.lessons[lesson]) return yes(e.id);
-    const l = this.lessonsOf(e).find((x) => x.id === lesson); if (!l) return no("lesson"); if (["quiz", "exam", "assignment", "live"].includes(l.kind)) return no("own_step");
-    if (!this.opens(e, lesson, day).open) return no("not_open");
-    this.reached(e, lesson, day); return yes(e.id);
+    const e = this.enrol(person, id); if (!e) return acNo("not_yours"); if (e.lessons[lesson]) return acYes(e.id);
+    const l = this.lessonsOf(e).find((x) => x.id === lesson); if (!l) return acNo("lesson"); if (["quiz", "exam", "assignment", "live"].includes(l.kind)) return acNo("own_step");
+    if (!this.opens(e, lesson, day).open) return acNo("not_open");
+    this.reached(e, lesson, day); return acYes(e.id);
   }
   private reached(e: AcEnrol, lesson: string, day: string): void {
     if (!e.lessons[lesson]) e.lessons[lesson] = day; e.seen = day > e.seen ? day : e.seen; this.touch(e.person, day);
@@ -193,28 +195,28 @@ export class LiveAcademy {
   // ---- quizzes, exams and marking -------------------------------------------------------------------------------------------------
   /** Starts a quiz or an exam. An exam needs the cloud for its paper; a supervised one also needs its place and somebody who neither teaches nor wrote the course. */
   sit(person: string, id: string, lesson: string, at: number, day: string, o: { online?: boolean; place?: string; watcher?: string } = {}): AcRes {
-    const e = this.enrol(person, id), c = this.course(id); if (!e || !c) return no("not_yours"); const l = this.lessonsOf(e).find((x) => x.id === lesson); if (!l || (l.kind !== "quiz" && l.kind !== "exam")) return no("lesson");
-    if (e.lessons[lesson]) return no("passed"); if (!this.opens(e, lesson, day).open) return no("not_open");
-    const was = e.tries.filter((t) => t.lesson === lesson), open = was.find((t) => !t.sent); if (open) return yes(open.id);
-    if (was.some((t) => t.mark?.open.length && !t.void)) return no("waits_mark");
-    const counted = was.filter((t) => !t.void); if (counted.length >= (l.attempts ?? AL.marks.attempts_default)) return no("tries");
+    const e = this.enrol(person, id), c = this.course(id); if (!e || !c) return acNo("not_yours"); const l = this.lessonsOf(e).find((x) => x.id === lesson); if (!l || (l.kind !== "quiz" && l.kind !== "exam")) return acNo("lesson");
+    if (e.lessons[lesson]) return acNo("passed"); if (!this.opens(e, lesson, day).open) return acNo("not_open");
+    const was = e.tries.filter((t) => t.lesson === lesson), open = was.find((t) => !t.sent); if (open) return acYes(open.id);
+    if (was.some((t) => t.mark?.open.length && !t.void)) return acNo("waits_mark");
+    const counted = was.filter((t) => !t.void); if (counted.length >= (l.attempts ?? AL.marks.attempts_default)) return acNo("tries");
     if (l.kind === "exam") {
-      if (o.online === false) return no("online");
-      const last = counted[counted.length - 1]; if (last?.sent && at - last.sent < AL.marks.wait_hours * 3600000) return no("wait");
-      if (l.supervised) { if (!this.limits.supervised_exams) return no("plan"); if (!this.places.some((p) => p.id === o.place)) return no("place"); const w = this.people.get(o.watcher ?? ""); if (!w || w.left || w.role === "learner" || w.id === person) return no("watcher"); if (c.teachers.includes(w.id) || c.by === w.id) return no("watcher_teaches"); }
+      if (o.online === false) return acNo("online");
+      const last = counted[counted.length - 1]; if (last?.sent && at - last.sent < AL.marks.wait_hours * 3600000) return acNo("wait");
+      if (l.supervised) { if (!this.limits.supervised_exams) return acNo("plan"); if (!this.places.some((p) => p.id === o.place)) return acNo("place"); const w = this.people.get(o.watcher ?? ""); if (!w || w.left || w.role === "learner" || w.id === person) return acNo("watcher"); if (c.teachers.includes(w.id) || c.by === w.id) return acNo("watcher_teaches"); }
     }
     const t: AcTry = { id: this.id("try"), lesson, paper: acPaper(c.bank, l.picks ?? [], `${e.id}|${lesson}|${was.length + 1}`, was.flatMap((x) => x.paper.ids)), bank: [], answers: {}, by: {}, start: at, ends: l.limit ? at + acMinutes(l.limit, this.people.get(person)!.extra) * 60000 : null, sent: null, mark: null, day, flags: [], place: o.place ?? null, watcher: o.watcher ?? null, late: [], void: false, marker: null, second: null };
-    t.bank = t.paper.ids.map((q) => acClone(c.bank.find((b) => b.id === q)!)); e.tries.push(t); this.tries.set(t.id, { e, t }); this.touch(person, day); return yes(t.id);
+    t.bank = t.paper.ids.map((q) => acClone(c.bank.find((b) => b.id === q)!)); e.tries.push(t); this.tries.set(t.id, { e, t }); this.touch(person, day); return acYes(t.id);
   }
   private tryOf(id: string): { e: AcEnrol; t: AcTry } | null { return this.tries.get(id) ?? null; }
   /** Hands a paper in. Each answer carries the moment the device says it was written; one written after the end is kept and not counted.
    *  When the device's own clock and the cloud disagree by more than the allowed gap, a person looks; nothing fails by itself. */
   handIn(id: string, answers: Readonly<Record<string, { a: AcAnswer; at: number }>>, at: number, day: string, deviceNow = at, decimal: "." | "," = "."): AcRes {
-    const f = this.tryOf(id); if (!f) return no("try"); const { e, t } = f; if (t.sent) return yes(id);
+    const f = this.tryOf(id); if (!f) return acNo("try"); const { e, t } = f; if (t.sent) return acYes(id);
     const off = deviceNow - at, gap = Math.abs(off) > AL.exam.clock_gap_minutes * 60000;
     for (const [q, x] of Object.entries(answers)) { if (!t.paper.ids.includes(q)) continue; if (t.ends !== null && x.at - off > t.ends) t.late.push(q); else t.answers[q] = x.a; }
     if (gap) t.flags.push({ why: "clock", note: "", settled: null, by: null }); if (t.late.length) t.flags.push({ why: "late_answers", note: "", settled: null, by: null });
-    t.sent = at; t.day = day; this.work(e, t, decimal); return yes(id);
+    t.sent = at; t.day = day; this.work(e, t, decimal); return acYes(id);
   }
   private work(e: AcEnrol, t: AcTry, decimal: "." | "," = "."): void {
     const l = this.lessonsOf(e).find((x) => x.id === t.lesson)!; t.mark = acMark(t.bank, t.answers, l.pass ?? AL.marks.pass_default, t.by, decimal);
@@ -224,15 +226,15 @@ export class LiveAcademy {
   explained(id: string, closed: boolean): readonly AcQuestion[] | null { const f = this.tryOf(id); if (!f?.t.sent) return null; const l = this.lessonsOf(f.e).find((x) => x.id === f.t.lesson)!; const more = !f.t.mark?.passed && f.e.tries.filter((t) => t.lesson === l.id && !t.void).length < (l.attempts ?? AL.marks.attempts_default); return l.kind === "exam" ? (closed ? f.t.bank : null) : more ? null : f.t.bank; }
   /** A teacher's points for one open question. */
   markOpen(by: string, id: string, question: string, points: number): AcRes {
-    const f = this.tryOf(id); if (!f) return no("try"); const c = this.course(f.e.course)!; if (!this.may(by, "marks") || (c.teachers.length && !c.teachers.includes(by))) return no("role"); if (by === f.e.person) return no("own");
-    const q = f.t.bank.find((x) => x.id === question); if (!q || q.kind !== "open" || !f.t.mark) return no("question"); if (!Number.isInteger(points) || points < 0 || points > q.points) return no("points"); if (f.t.by[question] !== undefined) return no("marked");
-    f.t.by[question] = points; f.t.marker = by; this.work(f.e, f.t); return yes(id);
+    const f = this.tryOf(id); if (!f) return acNo("try"); const c = this.course(f.e.course)!; if (!this.may(by, "marks") || (c.teachers.length && !c.teachers.includes(by))) return acNo("role"); if (by === f.e.person) return acNo("own");
+    const q = f.t.bank.find((x) => x.id === question); if (!q || q.kind !== "open" || !f.t.mark) return acNo("question"); if (!Number.isInteger(points) || points < 0 || points > q.points) return acNo("points"); if (f.t.by[question] !== undefined) return acNo("marked");
+    f.t.by[question] = points; f.t.marker = by; this.work(f.e, f.t); return acYes(id);
   }
-  flag(by: string, id: string, why: (typeof AL.exam.flags)[number], note: string): AcRes { const f = this.tryOf(id); if (!f) return no("try"); if (f.t.watcher !== by && !this.may(by, "marks")) return no("role"); f.t.flags.push({ why, note, settled: null, by }); return yes(id); }
+  flag(by: string, id: string, why: (typeof AL.exam.flags)[number], note: string): AcRes { const f = this.tryOf(id); if (!f) return acNo("try"); if (f.t.watcher !== by && !this.may(by, "marks")) return acNo("role"); f.t.flags.push({ why, note, settled: null, by }); return acYes(id); }
   /** A person settles the flags on a sitting: it stands, or the learner sits again without losing a try. Never the one who raised them. */
   settle(by: string, id: string, outcome: (typeof AL.exam.outcomes)[number], reason: string, day: string): AcRes {
-    const f = this.tryOf(id); if (!f) return no("try"); if (!this.may(by, "approves")) return no("role"); if (f.t.flags.some((x) => x.by === by && x.settled === null)) return no("own"); if (!reason.trim()) return no("reason"); if (!f.t.flags.some((x) => x.settled === null)) return no("state");
-    for (const x of f.t.flags) if (x.settled === null) x.settled = outcome; if (outcome === "sit_again") f.t.void = true; else this.work(f.e, f.t); this.wrote(day, by, outcome, id); return yes(id);
+    const f = this.tryOf(id); if (!f) return acNo("try"); if (!this.may(by, "approves")) return acNo("role"); if (f.t.flags.some((x) => x.by === by && x.settled === null)) return acNo("own"); if (!reason.trim()) return acNo("reason"); if (!f.t.flags.some((x) => x.settled === null)) return acNo("state");
+    for (const x of f.t.flags) if (x.settled === null) x.settled = outcome; if (outcome === "sit_again") f.t.void = true; else this.work(f.e, f.t); this.wrote(day, by, outcome, id); return acYes(id);
   }
   /** A wrong key found later: every paper that had the question is marked again. Nobody loses a pass or a mark they already had. */
   fixKey(by: string, id: string, question: string, x: Partial<Pick<AcQuestion, "right" | "words" | "number" | "retired">>, day: string): { ok: boolean; why?: string; again: number; passed: string[] } {
@@ -250,30 +252,30 @@ export class LiveAcademy {
   }
 
   // ---- assignments ----------------------------------------------------------------------------------------------------------------
-  giveWork(person: string, id: string, lesson: string, text: string, day: string): AcRes { const e = this.enrol(person, id); if (!e) return no("not_yours"); const l = this.lessonsOf(e).find((x) => x.id === lesson); if (l?.kind !== "assignment") return no("lesson"); if (!text.trim()) return no("empty"); if (e.lessons[lesson]) return no("passed"); if (e.work[lesson] && e.work[lesson]!.points === null && e.work[lesson]!.suggested === null && e.work[lesson]!.text === text) return yes(e.id); e.work[lesson] = { lesson, text, day, points: null, note: "", by: null, suggested: null, second: null }; this.touch(person, day); return yes(e.id); }
+  giveWork(person: string, id: string, lesson: string, text: string, day: string): AcRes { const e = this.enrol(person, id); if (!e) return acNo("not_yours"); const l = this.lessonsOf(e).find((x) => x.id === lesson); if (l?.kind !== "assignment") return acNo("lesson"); if (!text.trim()) return acNo("empty"); if (e.lessons[lesson]) return acNo("passed"); if (e.work[lesson] && e.work[lesson]!.points === null && e.work[lesson]!.suggested === null && e.work[lesson]!.text === text) return acYes(e.id); e.work[lesson] = { lesson, text, day, points: null, note: "", by: null, suggested: null, second: null }; this.touch(person, day); return acYes(e.id); }
   /** LynkAssist's idea of a mark: shown to the teacher only, labelled a suggestion, and it moves nothing. */
-  suggest(person: string, id: string, lesson: string, points: number, note: string): AcRes { const w = this.enrol(person, id)?.work[lesson]; if (!w || w.points !== null) return no("state"); w.suggested = { points, note }; return yes(); }
+  suggest(person: string, id: string, lesson: string, points: number, note: string): AcRes { const w = this.enrol(person, id)?.work[lesson]; if (!w || w.points !== null) return acNo("state"); w.suggested = { points, note }; return acYes(); }
   markWork(by: string, person: string, id: string, lesson: string, points: number, note: string, day: string): AcRes {
-    const e = this.enrol(person, id), c = this.course(id), w = e?.work[lesson]; if (!e || !c || !w) return no("lesson"); if (!this.may(by, "marks") || (c.teachers.length && !c.teachers.includes(by))) return no("role"); if (by === person) return no("own");
-    const l = this.lessonsOf(e).find((x) => x.id === lesson)!, all = l.points ?? AL.questions.max_points; if (!Number.isInteger(points) || points < 0 || points > all) return no("points"); if (w.points !== null) return no("marked");
-    const pass = BigInt(points) * BigInt(AL.marks.full) >= BigInt(l.pass ?? AL.marks.pass_default) * BigInt(all); if (!pass && !note.trim()) return no("reason");   // a mark that does not pass always says why
-    w.points = points; w.note = note; w.by = by; if (pass) this.reached(e, lesson, day); return yes(e.id);
+    const e = this.enrol(person, id), c = this.course(id), w = e?.work[lesson]; if (!e || !c || !w) return acNo("lesson"); if (!this.may(by, "marks") || (c.teachers.length && !c.teachers.includes(by))) return acNo("role"); if (by === person) return acNo("own");
+    const l = this.lessonsOf(e).find((x) => x.id === lesson)!, all = l.points ?? AL.questions.max_points; if (!Number.isInteger(points) || points < 0 || points > all) return acNo("points"); if (w.points !== null) return acNo("marked");
+    const pass = BigInt(points) * BigInt(AL.marks.full) >= BigInt(l.pass ?? AL.marks.pass_default) * BigInt(all); if (!pass && !note.trim()) return acNo("reason");   // a mark that does not pass always says why
+    w.points = points; w.note = note; w.by = by; if (pass) this.reached(e, lesson, day); return acYes(e.id);
   }
   /** The learner asks for a second look; another teacher gives it, and the better mark stays. */
-  askSecond(person: string, id: string, lesson: string, day: string): AcRes { const w = this.enrol(person, id)?.work[lesson]; if (!w || w.points === null) return no("state"); if (w.second) return no("same"); w.second = { asked: day, by: null, was: w.points }; return yes(); }
+  askSecond(person: string, id: string, lesson: string, day: string): AcRes { const w = this.enrol(person, id)?.work[lesson]; if (!w || w.points === null) return acNo("state"); if (w.second) return acNo("same"); w.second = { asked: day, by: null, was: w.points }; return acYes(); }
   second(by: string, person: string, id: string, lesson: string, points: number, note: string, day: string): AcRes {
-    const w = this.enrol(person, id)?.work[lesson]; if (!w?.second || w.second.by) return no("state"); if (by === w.by) return no("own"); if (!this.may(by, "marks")) return no("role");
+    const w = this.enrol(person, id)?.work[lesson]; if (!w?.second || w.second.by) return acNo("state"); if (by === w.by) return acNo("own"); if (!this.may(by, "marks")) return acNo("role");
     const first = w.by, was = w.second.was, asked = w.second.asked; w.points = null; const teachers = this.course(id)!.teachers, r = ((): AcRes => { this.course(id)!.teachers = []; const x = this.markWork(by, person, id, lesson, Math.max(points, was), note || "-", day); this.course(id)!.teachers = teachers; return x; })();
     if (!r.ok) { w.points = was; w.by = first; return r; } w.second = { asked, by, was }; w.by = first; return r;
   }
 
   // ---- training that is given, renewals and proof ---------------------------------------------------------------------------------
   assign(by: string, o: { courses: readonly string[]; to: AcAssign["to"]; days: number; day: string; renew?: boolean }): AcRes {
-    if (!this.may(by, "assigns")) return no("role"); if (!this.limits.assigned_training) return no("plan"); if (!o.courses.length || o.courses.some((c) => !this.course(c)?.versions.length)) return no("course"); if (!Number.isInteger(o.days) || o.days < 1) return no("due");
-    const b = this.people.get(by)!; if (AL.roles[b.role].sees !== "all" && !(o.to.kind === "person" && o.to.id !== by && this.sees(by, o.to.id))) return no("team");
-    if (o.to.kind === "person" ? !this.people.has(o.to.id) : o.to.kind === "unit" ? !this.units.has(o.to.id) : o.to.kind === "group" ? !this.groups.has(o.to.id) : !o.to.id) return no("to");
+    if (!this.may(by, "assigns")) return acNo("role"); if (!this.limits.assigned_training) return acNo("plan"); if (!o.courses.length || o.courses.some((c) => !this.course(c)?.versions.length)) return acNo("course"); if (!Number.isInteger(o.days) || o.days < 1) return acNo("due");
+    const b = this.people.get(by)!; if (AL.roles[b.role].sees !== "all" && !(o.to.kind === "person" && o.to.id !== by && this.sees(by, o.to.id))) return acNo("team");
+    if (o.to.kind === "person" ? !this.people.has(o.to.id) : o.to.kind === "unit" ? !this.units.has(o.to.id) : o.to.kind === "group" ? !this.groups.has(o.to.id) : !o.to.id) return acNo("to");
     if (o.to.kind === "group") { const g = this.groups.get(o.to.id)!; for (const c of o.courses) if (!g.courses.includes(c)) g.courses.push(c); }
-    const id = this.id("give"); this.assigns.push({ id, by, courses: [...o.courses], to: { ...o.to }, days: o.days, from: o.day, renew: o.renew ?? true, told: {}, stopped: null }); this.wrote(o.day, by, "assigned", id); return yes(id);
+    const id = this.id("give"); this.assigns.push({ id, by, courses: [...o.courses], to: { ...o.to }, days: o.days, from: o.day, renew: o.renew ?? true, told: {}, stopped: null }); this.wrote(o.day, by, "assigned", id); return acYes(id);
   }
   private reaches(a: AcAssign, p: AcPerson, day: string): boolean {
     if ((a.stopped && a.stopped <= day) || (p.left && p.left <= day) || p.from > day) return false; const t = a.to;
@@ -301,8 +303,8 @@ export class LiveAcademy {
     }
     return [...out.values()].sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : a.course < b.course ? -1 : 1));
   }
-  askExempt(by: string, person: string, id: string, reason: (typeof AL.compliance.exempt_reasons)[number], until: string, day: string): AcRes { if (by !== person && !this.sees(by, person)) return no("team"); if (until <= day) return no("due"); if (!(AL.compliance.exempt_reasons as readonly string[]).includes(reason)) return no("reason"); const x = this.id("free"); this.exempts.push({ id: x, person, course: id, reason, asked: by, until, by: null, day: null }); return yes(x); }
-  exempt(by: string, id: string, ok: boolean, day: string): AcRes { const x = this.exempts.find((y) => y.id === id); if (!x || x.by) return no("state"); if (!this.may(by, "approves")) return no("role"); if (by === x.asked || by === x.person) return no("own"); if (ok) { x.by = by; x.day = day; } else this.exempts = this.exempts.filter((y) => y !== x); this.wrote(day, by, ok ? "exempted" : "not_exempted", id); return yes(id); }
+  askExempt(by: string, person: string, id: string, reason: (typeof AL.compliance.exempt_reasons)[number], until: string, day: string): AcRes { if (by !== person && !this.sees(by, person)) return acNo("team"); if (until <= day) return acNo("due"); if (!(AL.compliance.exempt_reasons as readonly string[]).includes(reason)) return acNo("reason"); const x = this.id("free"); this.exempts.push({ id: x, person, course: id, reason, asked: by, until, by: null, day: null }); return acYes(x); }
+  exempt(by: string, id: string, ok: boolean, day: string): AcRes { const x = this.exempts.find((y) => y.id === id); if (!x || x.by) return acNo("state"); if (!this.may(by, "approves")) return acNo("role"); if (by === x.asked || by === x.person) return acNo("own"); if (ok) { x.by = by; x.day = day; } else this.exempts = this.exempts.filter((y) => y !== x); this.wrote(day, by, ok ? "exempted" : "not_exempted", id); return acYes(id); }
   /** Once a day: who is reminded, who is late and whose manager is told. Running it twice, or after days without it, tells nobody twice and catches up with one message. */
   tick(day: string): AcTell[] {
     const out: AcTell[] = [];
@@ -328,13 +330,13 @@ export class LiveAcademy {
     const state = x.withdrawn && x.withdrawn.day <= day ? "withdrawn" : x.until && x.until < day ? "expired" : x.until && dayNumber(x.until) - dayNumber(day) <= AL.compliance.renew_open_days ? "expiring" : "valid";
     return { state, course: c.title, organisation: this.org, day: x.day, until: x.until };
   }
-  askWithdraw(by: string, id: string, reason: string): AcRes { const x = this.certs.find((c) => c.id === id); if (!x || x.withdrawn || x.asked) return no("state"); if (!this.may(by, "approves")) return no("role"); if (!reason.trim()) return no("reason"); x.asked = { by, reason }; return yes(id); }
-  withdraw(by: string, id: string, ok: boolean, day: string): AcRes { const x = this.certs.find((c) => c.id === id); if (!x?.asked) return no("state"); if (!this.may(by, "approves")) return no("role"); if (by === x.asked.by || by === x.person) return no("own"); if (ok) x.withdrawn = { day, reason: x.asked.reason, by: x.asked.by, second: by }; x.asked = null; this.wrote(day, by, ok ? "withdrawn" : "kept", id); return yes(id); }
+  askWithdraw(by: string, id: string, reason: string): AcRes { const x = this.certs.find((c) => c.id === id); if (!x || x.withdrawn || x.asked) return acNo("state"); if (!this.may(by, "approves")) return acNo("role"); if (!reason.trim()) return acNo("reason"); x.asked = { by, reason }; return acYes(id); }
+  withdraw(by: string, id: string, ok: boolean, day: string): AcRes { const x = this.certs.find((c) => c.id === id); if (!x?.asked) return acNo("state"); if (!this.may(by, "approves")) return acNo("role"); if (by === x.asked.by || by === x.person) return acNo("own"); if (ok) x.withdrawn = { day, reason: x.asked.reason, by: x.asked.by, second: by }; x.asked = null; this.wrote(day, by, ok ? "withdrawn" : "kept", id); return acYes(id); }
   /** A finished course becomes a skill, and joins LynkHR's record, only with the person's own yes. */
   shareSkill(person: string, id: string, agreed: boolean, day: string): AcRes {
-    const c = this.course(id), v = this.valid(person, id, day); if (!c?.skill) return no("skill"); if (!this.limits.skills_records) return no("plan"); if (!agreed) return no("consent"); if (v === null) return no("not_done"); const until = v === "ever" ? null : v;
-    const had = this.skills.find((s) => s.person === person && s.skill === c.skill); if (had && had.until === until) return yes(); if (had) Object.assign(had, { day, until, course: id }); else this.skills.push({ person, skill: c.skill, course: id, day, until });
-    return this.hr ? this.hr.join(person, c.skill, id, day, until) : yes();
+    const c = this.course(id), v = this.valid(person, id, day); if (!c?.skill) return acNo("skill"); if (!this.limits.skills_records) return acNo("plan"); if (!agreed) return acNo("consent"); if (v === null) return acNo("not_done"); const until = v === "ever" ? null : v;
+    const had = this.skills.find((s) => s.person === person && s.skill === c.skill); if (had && had.until === until) return acYes(); if (had) Object.assign(had, { day, until, course: id }); else this.skills.push({ person, skill: c.skill, course: id, day, until });
+    return this.hr ? this.hr.join(person, c.skill, id, day, until) : acYes();
   }
   /** Skills a job needs that will be missing in the next days unless something is done: counts only. */
   ahead(by: string, days: number = AL.figures.ahead_days, day = ""): { course: string; runs_out: number; missing: number }[] {
@@ -345,7 +347,7 @@ export class LiveAcademy {
 
   // ---- learning paths -------------------------------------------------------------------------------------------------------------
   /** A path: steps in order, and in each step one course or a choice of courses. */
-  addPath(by: string, title: string, steps: readonly (readonly string[])[]): AcRes { if (!this.may(by, "builds")) return no("role"); if (!this.limits.learning_paths) return no("plan"); if (!steps.length || steps.some((s) => !s.length || s.some((c) => !this.course(c)?.versions.length))) return no("course"); const flat = steps.flat(); if (new Set(flat).size < flat.length) return no("path_circle"); const id = this.id("path"); this.paths.push({ id, title, steps: steps.map((s) => [...s]) }); return yes(id); }
+  addPath(by: string, title: string, steps: readonly (readonly string[])[]): AcRes { if (!this.may(by, "builds")) return acNo("role"); if (!this.limits.learning_paths) return acNo("plan"); if (!steps.length || steps.some((s) => !s.length || s.some((c) => !this.course(c)?.versions.length))) return acNo("course"); const flat = steps.flat(); if (new Set(flat).size < flat.length) return acNo("path_circle"); const id = this.id("path"); this.paths.push({ id, title, steps: steps.map((s) => [...s]) }); return acYes(id); }
   /** Where a person is on a path: a step counts when any of its courses counts today. */
   onPath(person: string, id: string, day: string): { step: number; of: number; next: string[] } | null { const p = this.paths.find((x) => x.id === id); if (!p) return null; const i = p.steps.findIndex((s) => !s.some((c) => this.valid(person, c, day) !== null)); return { step: i < 0 ? p.steps.length : i, of: p.steps.length, next: i < 0 ? [] : [...p.steps[i]!] }; }
 
@@ -373,17 +375,17 @@ export class LiveAcademy {
   }
 
   // ---- questions to the teacher, and live classes ---------------------------------------------------------------------------------
-  ask(person: string, id: string, lesson: string, text: string, day: string): AcRes { if (!this.enrol(person, id)) return no("not_yours"); if (!text.trim()) return no("empty"); const x = this.id("ask"); this.asks.push({ id: x, person, course: id, lesson, text, answer: null, day }); return yes(x); }
-  answerAsk(by: string, id: string, text: string): AcRes { const q = this.asks.find((x) => x.id === id), c = q && this.course(q.course); if (!q || !c) return no("state"); if (!this.may(by, "marks") || (c.teachers.length && !c.teachers.includes(by))) return no("role"); if (!text.trim()) return no("empty"); q.answer = text; return yes(id); }
+  ask(person: string, id: string, lesson: string, text: string, day: string): AcRes { if (!this.enrol(person, id)) return acNo("not_yours"); if (!text.trim()) return acNo("empty"); const x = this.id("ask"); this.asks.push({ id: x, person, course: id, lesson, text, answer: null, day }); return acYes(x); }
+  answerAsk(by: string, id: string, text: string): AcRes { const q = this.asks.find((x) => x.id === id), c = q && this.course(q.course); if (!q || !c) return acNo("state"); if (!this.may(by, "marks") || (c.teachers.length && !c.teachers.includes(by))) return acNo("role"); if (!text.trim()) return acNo("empty"); q.answer = text; return acYes(id); }
   /** Answered questions everyone in the course may read: never who asked. */
   answered(id: string): { lesson: string; text: string; answer: string }[] { return this.asks.filter((x) => x.course === id && x.answer).map(({ lesson, text, answer }) => ({ lesson, text, answer: answer! })); }
-  planLive(by: string, o: { course: string; lesson: string; teacher: string; start: number; minutes: number; seats: number; children?: boolean }): AcRes { const c = this.course(o.course); if (!c?.versions.length) return no("course"); if (!this.may(by, "assigns") && !c.teachers.includes(by)) return no("role"); if (!this.may(o.teacher, "marks")) return no("teacher"); if (o.seats < 1 || o.seats > AL.live.most_seats || o.minutes < 1) return no("seats"); if (o.children && !c.children) return no("children"); if (this.lives.some((l) => !l.over && l.teacher === o.teacher && l.start < o.start + o.minutes * 60000 && o.start < l.start + l.minutes * 60000)) return no("clash"); const id = this.id("live"); this.lives.push({ id, course: o.course, lesson: o.lesson, teacher: o.teacher, start: o.start, minutes: o.minutes, seats: o.seats, children: o.children ?? false, going: [], waiting: [], there: {}, room: null, over: false, approved: !o.children }); return yes(id); }
+  planLive(by: string, o: { course: string; lesson: string; teacher: string; start: number; minutes: number; seats: number; children?: boolean }): AcRes { const c = this.course(o.course); if (!c?.versions.length) return acNo("course"); if (!this.may(by, "assigns") && !c.teachers.includes(by)) return acNo("role"); if (!this.may(o.teacher, "marks")) return acNo("teacher"); if (o.seats < 1 || o.seats > AL.live.most_seats || o.minutes < 1) return acNo("seats"); if (o.children && !c.children) return acNo("children"); if (this.lives.some((l) => !l.over && l.teacher === o.teacher && l.start < o.start + o.minutes * 60000 && o.start < l.start + l.minutes * 60000)) return acNo("clash"); const id = this.id("live"); this.lives.push({ id, course: o.course, lesson: o.lesson, teacher: o.teacher, start: o.start, minutes: o.minutes, seats: o.seats, children: o.children ?? false, going: [], waiting: [], there: {}, room: null, over: false, approved: !o.children }); return acYes(id); }
   /** Someone other than the teacher approves a class for children. */
-  approveLive(by: string, id: string): AcRes { const l = this.lives.find((x) => x.id === id); if (!l) return no("state"); if (!this.may(by, "approves")) return no("role"); if (by === l.teacher) return no("own"); l.approved = true; return yes(id); }
-  book(person: string, id: string): AcRes { const l = this.lives.find((x) => x.id === id), p = this.people.get(person); if (!l || l.over || !p) return no("state"); if (!this.enrol(person, l.course)) return no("not_yours"); if (!p.adult && (!l.children || !l.approved)) return no("children"); if (l.going.includes(person) || l.waiting.includes(person)) return yes(id); if (l.going.length < l.seats) { l.going.push(person); return yes(id); } l.waiting.push(person); return { ok: true, id, why: "waiting" }; }
+  approveLive(by: string, id: string): AcRes { const l = this.lives.find((x) => x.id === id); if (!l) return acNo("state"); if (!this.may(by, "approves")) return acNo("role"); if (by === l.teacher) return acNo("own"); l.approved = true; return acYes(id); }
+  book(person: string, id: string): AcRes { const l = this.lives.find((x) => x.id === id), p = this.people.get(person); if (!l || l.over || !p) return acNo("state"); if (!this.enrol(person, l.course)) return acNo("not_yours"); if (!p.adult && (!l.children || !l.approved)) return acNo("children"); if (l.going.includes(person) || l.waiting.includes(person)) return acYes(id); if (l.going.length < l.seats) { l.going.push(person); return acYes(id); } l.waiting.push(person); return { ok: true, id, why: "waiting" }; }
   unbook(person: string, id: string): string | null { const l = this.lives.find((x) => x.id === id); if (!l || l.over) return null; l.waiting = l.waiting.filter((x) => x !== person); if (!l.going.includes(person)) return null; l.going = l.going.filter((x) => x !== person); const n = l.waiting.shift() ?? null; if (n) l.going.push(n); return n; }
   /** Somebody comes into the class or leaves it. A child is let in only when another learner is there too, so nobody under age is alone with one adult. */
-  enter(person: string, id: string, at: number): AcRes { const l = this.lives.find((x) => x.id === id); if (!l || l.over) return no("state"); if (!l.going.includes(person)) return no("not_booked"); if (!l.room) { l.room = this.video ? this.video.open(l.seats) : null; if (!l.room) return no("video"); } if (l.children) { const others = Object.entries(l.there).filter(([k, v]) => k !== person && v.some((x) => x[1] === 0)).length; if (others === 0 && l.going.length < 2) return no("alone"); } const t = (l.there[person] ??= []); if (!t.some((x) => x[1] === 0)) t.push([at, 0]); return yes(l.room); }
+  enter(person: string, id: string, at: number): AcRes { const l = this.lives.find((x) => x.id === id); if (!l || l.over) return acNo("state"); if (!l.going.includes(person)) return acNo("not_booked"); if (!l.room) { l.room = this.video ? this.video.open(l.seats) : null; if (!l.room) return acNo("video"); } if (l.children) { const others = Object.entries(l.there).filter(([k, v]) => k !== person && v.some((x) => x[1] === 0)).length; if (others === 0 && l.going.length < 2) return acNo("alone"); } const t = (l.there[person] ??= []); if (!t.some((x) => x[1] === 0)) t.push([at, 0]); return acYes(l.room); }
   leave(person: string, id: string, at: number): void { const l = this.lives.find((x) => x.id === id); for (const x of l?.there[person] ?? []) if (x[1] === 0) x[1] = Math.max(at, x[0]); }
   /** The class ends: present are those who were there for most of it, coming back after a cut line included. */
   endLive(id: string, at: number, day: string): { present: string[]; absent: string[] } {

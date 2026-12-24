@@ -8365,5 +8365,14 @@
  "of_page_ck_owners": "Business owners",
  "of_page_ck_links": "Connected checks",
  "of_page_ck_figures": "Check figures",
- "of_page_ck_yesno": "Yes or no questions"
+ "of_page_ck_yesno": "Yes or no questions",
+ "of_page_ac_courses": "Courses",
+ "of_page_ac_build": "Course builder",
+ "of_page_ac_give": "Training",
+ "of_page_ac_mark": "Marking",
+ "of_page_ac_live": "Live classes",
+ "of_page_ac_people": "Learners",
+ "of_page_ac_figures": "Progress",
+ "of_page_ac_sell": "Sell courses",
+ "of_page_ac_learn": "Learn"
 }
